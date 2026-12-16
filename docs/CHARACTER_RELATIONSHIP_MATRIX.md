@@ -130,3 +130,12 @@ The authored **The Black Thorn and the Order to Stop** chain converts the Toğru
 ## Veyra Sorn viewpoint synchronization
 
 The [Veyra Sorn chapter](../manuscript/character-development/chapters/20-veyra-sorn-the-ashen-voice.md) provides scene evidence for her existing major-supporting profile. Relationship changes must remain directed and event-based: Veyra's view of Eldar depends on policies and verified outcomes that reach Blackfen; her rivalry with Mirelle remains political and institutional; households represented by the coalition retain independent needs and consent.
+
+
+---
+
+## Full-cast relationship coverage — 17 December 2026
+
+The [Full-Cast Relationship Lattice](../manuscript/character-development/relationship-consequence-architecture.md#8-full-cast-relationship-lattice--17-december-2026) extends the existing directed relationship matrix to the full 100-character registry through canon-backed family edges, explicit command/office distinctions, existing rivals and clearly labelled institutional scene-pairing targets for the 12 regional leaders.
+
+This is a narrative coverage expansion, not a new relationship state model. Trust, standing, deterrence, respect, loyalty, affection and resentment remain the only authoritative dimensions. A role-based interaction is not a pre-existing friendship or feud. Every relationship change still needs a witnessed event, participant-specific interpretation, memory and later behaviour. Cassian's secret remains subject to the existing evidence, exposure and courier gates.

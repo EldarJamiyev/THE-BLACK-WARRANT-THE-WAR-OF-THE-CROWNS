@@ -221,3 +221,49 @@ With Eldar, his voice becomes familiar and immediate. He answers plainly, accept
 Dialogue must preserve the immutable 100/100 Toğrul → Eldar loyalty invariant while allowing other relationship axes to respond to actual conduct. Fear, bribery, another person's rank or simulation drift must not transfer Toğrul's allegiance. A false message claiming to be from Eldar must be authenticated; loyalty does not mean obeying an impostor.
 
 The runtime dossier and voice profile are established. The 10,273-word [Toğrul viewpoint chapter](./chapters/19-togrul-garamov-the-black-thorn.md) and the separate [reference biography](../eldar-garamov/togrul-garamov-the-black-thorn.md) are the narrative sources for future scene development.
+
+
+---
+
+## 12. Full-cast voice and arc integration — 17 December 2026
+
+The literary profile registry now contains an individual profile for every one of the 100 cognitive characters: 88 canonical records and 12 regional leaders. Vane Garamov retains his additional, separate persistent-NPC profile. The expanded profiles are built from the existing character identity, public stance, recorded goal, fear, rivalry, red lines and VOICE_PROFILES. They do not copy hidden operational secrets into public dialogue.
+
+The profile layer now carries four distinct forms of guidance in addition to the existing profile fields:
+
+- **Relationship lenses:** which recorded rivalry or professional pressure can shape the exchange, and which relationship dimensions must remain separate.
+- **Arc stages:** ordinary duty, a credible pressure, a choice that tests a boundary, and aftermath that persists.
+- **Individual voice evidence:** the existing opener and speech pattern, vocabulary and registered limits.
+- **Canon boundaries:** explicit instruction not to convert a rivalry into kinship, suspicion into proof, or an unresolved record into a fact.
+
+The same profile object continues through the existing NPC dossier and cognitive-dialogue integration. The deterministic offline path receives the character's private voice material; the live-provider path receives the concise literary guidance formatted from tension, aim, dialogue method, relationship lens and canon boundary. No second NPC registry, event engine, relationship store or memory system has been introduced.
+
+### 12.1 Dialogue scene grammar by dramatic task
+
+| Dramatic task | What the speaker wants | How the voice should change | Required consequence |
+|---|---|---|---|
+| Ordinary work | Finish a real task, protect a routine, keep a promise or avoid unnecessary attention | Less ceremonial; concrete nouns and incomplete sentences are permitted | Establishes a private life independent of the campaign. |
+| Counsel | Change another person's understanding without taking their authority | Evidence and uncertainty are named; the speaker does not repeat the listener's own doctrine | A decision is clarified, deferred or changed. |
+| Negotiation | Secure a specific term while preserving a fallback | Concessions are conditional and costs are explicit | A commitment, refusal or new bargaining limit remains in memory. |
+| Intimate disagreement | Be heard without surrendering an independent judgement | Familiar shorthand, irritation, warmth, embarrassment or silence may appear | Affection, respect and resentment may move in different directions. |
+| Accusation | Establish what happened and who can prove it | The speaker distinguishes observation, inference and allegation | No verdict precedes evidence; a relationship may still be damaged by the accusation itself. |
+| Crisis | Protect someone or something under time pressure | Rhythm shortens; roles and immediate instructions become clear | The scene changes safety, material state, authority or future options. |
+| Aftermath | Understand what cannot be undone | Fewer speeches; practical details and changed behaviour carry the emotion | Later scenes demonstrate that the event was remembered. |
+
+### 12.2 Anti-homogenisation acceptance
+
+A scene fails review when all characters use the same polished, measured, abstract voice. The writer must test whether the scene's attention pattern is unique to its viewpoint:
+
+- a steward notices missing keys, funding, delivery and staff hours;
+- a physician notices wound severity, fever, recovery and whether the patient can consent;
+- a commander notices orders, fatigue, terrain, readiness and the people who must execute the task;
+- an archivist notices provenance, dates, custody and the difference between a copy and an original;
+- a merchant notices liquidity, obligations, risk and which party carries a loss;
+- a claimant notices recognition, constituency, precedent and the cost of concessions;
+- a local leader notices the household, road, lock, market, well or wayhouse that the distant policy treats as a line on a map.
+
+These are patterns of attention, not rigid catchphrases. Characters may surprise the reader, but their surprise must still arise from their own knowledge, incentives and experience.
+
+### 12.3 Verification contract
+
+The expanded literary-canon test now enumerates all 88 canonical character records and all 12 regional leaders, requires one profile per ID, and checks for individual tension, aim, questions, voice, boundaries, relationship lenses and four-stage arc guidance. It also preserves Vane Garamov's separate profile. This validates data coverage and integration; it does not claim that prose quality, emotional impact or a complete future character arc can be proven by an automated assertion.

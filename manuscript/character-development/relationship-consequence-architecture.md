@@ -164,3 +164,75 @@ The authored **The Black Thorn and the Order to Stop** chain is a concrete examp
 ## Veyra — public-interest consequence integration
 
 The [Veyra Sorn viewpoint chapter](./chapters/20-veyra-sorn-the-ashen-voice.md) expands the existing Blackfen Causeway Witnesses and Frostgate Parish Petitions story material. It distinguishes participant-specific memories: a household may remember relief received or withheld; a worker may remember an accusation that was not proven; a toll official may remember the order and records available at the time; Veyra may remember the political cost of refusing to repeat an unverified allegation. These perspectives must not collapse into a single generic "public opinion" value.
+
+
+---
+
+## 8. Full-cast relationship lattice — 17 December 2026
+
+The complete [100-character journey register](./complete-ensemble-journeys.md) now gives every canonical and regional character a named set of relationship pressure points drawn from the current voice and identity registries. This expands coverage without introducing a second relationship store or pretending that every co-located character is already a friend, enemy or relative.
+
+### 8.1 Household and civil authority
+
+| Directed or reciprocal edge | Established basis | Scene pressure to dramatise | Boundary |
+|---|---|---|---|
+| Eldar ↔ Aliya | Marriage, partnership and distinct sovereign/civil offices | Time, affection, public attention, lawful remit and the cost of a correct but unpopular civil decision | Aliya's Regency Writ is not military command; disagreement is not disloyalty. |
+| Eldar ↔ Serella | Siblings, shared parents and different duties | Memory, precedent, private family language and the limits of what a record can prove | Do not make Serella's caution secret hostility. |
+| Eldar ↔ Toğrul | Full brothers; household champion and sovereign | Protection, waiting for authenticated orders, restraint and the younger brother's life beyond proximity to Eldar | The 100/100 loyalty is Toğrul → Eldar only; no command authority is transferred. |
+| Serella ↔ Toğrul | Full siblings | Different ways of carrying the same family grief; practical cooperation and ordinary affection | Do not force agreement or make either sibling a symbol for the other. |
+| Eldar ↔ Cassian | Cousins with genuine early warmth | Affection, ambition, accountability and what can be known at each point in time | Preserve the sealed inquiry and proof gates. |
+| Aliya ↔ Serella | Civil continuity and dynastic record responsibilities | Urgency versus provenance; both methods must sometimes correct the other | No invented rivalry or automatic agreement. |
+| Eldar ↔ Garran Holt ↔ Ysabet Marlowe | Sovereign, castellan/chief steward and treasury officer in the Keep | The difference between a lawful order, a funded order and a delivered result | Keep Garran's household stewardship distinct from the military chain. |
+| Mistress Elowen ↔ Cedric / Banner recovery | Chief physician and finite military brotherhood | Medical triage, recovery time, readiness pressure and the right of a wounded person to be treated as more than a billet | Do not invent medical outcomes or casualty totals. |
+
+### 8.2 The Banner, the wider army and the work of keeping people alive
+
+| Interaction path | Narrative question | What must remain distinct |
+|---|---|---|
+| Eldar ↔ Cedric ↔ Kael | Can initiative, candid counsel and lawful command coexist when the field is dangerous? | Cedric's command continuity, Kael's tactical role and Eldar's sovereign authority. |
+| Cedric ↔ Aldwin | How can standards survive without turning founding memory into unquestionable doctrine? | Recruitment/annals responsibilities versus field command. |
+| Cedric ↔ Seraphine Ashford | What do cavalry readiness, escort duty and the welfare of mounted soldiers require from the wider command? | Her recorded cavalry office does not create a new Banner strength figure. |
+| Hadran Keld ↔ King Rovan III | How do northern levies, the Monolith watch and the Garam Imperial Army answer to their actual obligations? | Garam Imperial Army, northern levies, Domain security and Black Banner are separate forces. |
+| Hadrik Stonehand ↔ Eldar / Toğrul | How does a maker describe the limits of equipment honestly to the people who rely on it? | Existing commissions only; Hadrik is not Thorgar and Toğrul is not a Banner commander. |
+| Sela Fen ↔ Mistress Elowen / Corvin Hale | How do different medical institutions preserve triage and professional judgement under political pressure? | Do not assume a shared training history or invent a medical conspiracy. |
+
+### 8.3 Information, law, succession and finance
+
+| Interaction path | Narrative pressure | Knowledge rule |
+|---|---|---|
+| Odran Voss ↔ Lucien Veyne | Evidence provenance versus strategic modelling; a useful forecast can rest on a false assumption | Odran does not inherit Lucien's strategy remit; Lucien does not inherit source control. |
+| Odran Voss ↔ Severic Nhal ↔ Mirena Vaust | Competing intelligence methods, source safety, records and jurisdiction | Rivalry is not proof of a joint operation; incomplete intelligence stays incomplete. |
+| Isolde ↔ Edric ↔ Maerwynn | Incumbent control, direct royal-line claim and archival/elder-line argument | Preserve the distinct claimant theories and the four-of-seven recognition threshold. |
+| The seven Electors ↔ all claimants | Each Elector must weigh its own constituency, evidence, lawful remit and implementation cost | No Elector vote is bought or decided solely by reputation. |
+| Edwyn Marr ↔ Edrin Vale ↔ Serella | Legal authentication, heraldic record and dynastic provenance | A genuine seal does not automatically prove the sufficiency of every claim. |
+| Elsbeth Goldmere ↔ Lysa Quill ↔ Aldric Bell | Grain exports, urban bread prices, charter rights and the political cost of a supply promise | Grain, coin and transport are finite; civic voices are not one crowd. |
+| Oswin Ironholt ↔ Varek Ironlung ↔ Severan Korr | Foundry capacity, fuel, labour, military demand and delivery | Production is not delivered stock; never invent simultaneous capacity. |
+| Albrecht Silvermint ↔ Helena Veyrmark ↔ Othmar | Assay, credit, safe-conduct and neutrality | Credit is not coin already delivered; neutrality is not immunity from pressure. |
+
+### 8.4 Regional relationship nodes
+
+These are **scene-pairing targets based on recorded offices and responsibilities**, not newly established personal histories.
+
+| Regional leader | Credible institutional counterpart(s) | Human question |
+|---|---|---|
+| Boren Kael | Rovan III, Hadran Keld, the Rimegard supply offices | Who bears the cost when a lifeline fails before a report admits it? |
+| Maren Coldwell | Eldar's household, Frostgate staff and incoming envoys | When does procedural refusal protect the frontier, and when does it delay a legitimate need? |
+| Qadir al-Senn | Nadir Varkhan, Zahra al-Khalid and the Aurevannis chancery | Can an official preserve an honest account when superiors want a clean answer? |
+| Varek Ironlung | Oswin Ironholt, Severan Korr and foundry labour | What does a military demand cost the people and fuel that make it possible? |
+| Aga Baysal | Arslan Temur, Tumar Bek and Saran Temur | Can shared water law survive fear and competing clan obligations? |
+| Davin Cragborn | Yseld Avarenne, Renna Vale, Mira Solen and Caelia Varden | When is a road improvement a public benefit, and when is it a loss of local authority? |
+| Hesper Vane | Talia Ordel, Cassander Ordel, Jorin Vass and Verena Bargewell | Which safe lock decision disappoints commerce but protects downstream lives? |
+| Torbjorn Saltbeard | Ysra Hald, Hakon Strom, Freya Skarsdottir and Eira Hald | Can harbour profit survive honest manifests and naval readiness? |
+| Astrid Kelp-Eye | Ysra Hald, Hakon Strom and Eira Hald | Who is responsible when a safe route is known but a vessel ignores the warning? |
+| Brenna Moss | Maelin Thornhart, Orren Thornhart, Garran Veld and Sela Fen | Can Guest Right remain meaningful when fear makes hospitality politically costly? |
+| Aldric Bell | Lysa Quill, Edric Aldricson, Tomas Veyr and Goldmere's grain interests | Who speaks for a market when bakers, guilds, veterans and households want different things? |
+| Sorin Blackwater | Dragomir Vuković, Gideon Marches, Valric Thornwall and the Ordel river offices | Can a frontier league preserve autonomy while relying on neighbours for safe passage? |
+
+### 8.5 Relationship completion rules
+
+1. An edge is not a relationship arc until the two people have a scene in which each has an independent objective.
+2. A shared institution creates a possible point of contact, not automatic trust or friendship.
+3. Every consequential interaction must identify who witnessed it, what each participant understood, and what later action proves the memory persisted.
+4. The same event may improve respect while reducing affection, or increase trust while adding resentment about the price paid.
+5. No repair is automatic. An apology, confession, service or victory may begin repair; the other person retains the right to refuse it.
+6. No private household judgment becomes public fact without the existing lawful exposure path.

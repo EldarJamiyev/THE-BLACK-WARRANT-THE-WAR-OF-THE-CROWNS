@@ -251,3 +251,12 @@ Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/chara
 ## Toğrul Garamov — authored campaign arc
 
 **The Black Thorn and the Order to Stop** is a live three-stage, branch-dependent authored arc. Its first stage asks how a yielded sparring exchange is stopped; its second sets the safety and coordination boundary for shared household/Banner training without transferring command; its third lets Toğrul choose a training arrangement that respects those limits. The stages use the existing event-flag and persistent NPC-consequence systems. The arc preserves Toğrul's immutable 100/100 directed loyalty to Eldar, his household-champion role, and his exclusion from Black Banner and Domain-security troop totals.
+
+
+---
+
+## Full 100-character literary coverage — 17 December 2026
+
+The [Complete Ensemble Character Journeys](../manuscript/character-development/complete-ensemble-journeys.md) now provides canon-bounded journey records for every one of the 100 registered cognitive characters (88 canonical records and 12 regional leaders). The existing principal arc bible remains the deeper source for Eldar, Aliya, Serella, Toğrul, Cassian, Cedric, Lucien, the major political cast and historical household figures. The full-cast file extends sourced goals, fears, red lines, rivalry pressure, voice and scene progression to the remaining registry identities.
+
+A profile is not a finished character arc. Completion still requires authored scenes with independent agency, a costly choice, a relationship or institutional consequence, and later behaviour that proves the event was remembered. Where the source establishes a role but not private biography, the journey remains bounded by that role and its documented uncertainty.

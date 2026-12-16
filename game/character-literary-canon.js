@@ -1,5 +1,5 @@
 /**
- * Canon-safe literary direction for principal NPCs.
+ * Canon-safe literary direction for the complete cognitive cast.
  * Development guidance is not a source of new historical events.
  */
 const freezeProfile = (p) => Object.freeze({
@@ -10,10 +10,12 @@ const freezeProfile = (p) => Object.freeze({
   dramaticQuestions: Object.freeze([...p.dramaticQuestions]),
   privateVoiceLines: Object.freeze([...p.privateVoiceLines]),
   dialogueRules: Object.freeze([...p.dialogueRules]),
-  canonBoundaries: Object.freeze([...p.canonBoundaries])
+  canonBoundaries: Object.freeze([...p.canonBoundaries]),
+  relationshipLenses: Object.freeze([...(p.relationshipLenses || [])]),
+  arcStages: Object.freeze([...(p.arcStages || [])])
 });
 
-export const CHARACTER_LITERARY_PROFILES = Object.freeze({
+const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
   eldar_garamov: freezeProfile({
     characterId:'eldar_garamov', name:'Eldar Garamov', tier:'principal',
     narrativeFunction:'Central protagonist: sovereign, commander and private human life behind the public legend.',
@@ -301,6 +303,3480 @@ export const CHARACTER_LITERARY_PROFILES = Object.freeze({
   })
 });
 
+
+
+// Extended coverage generated from the existing 100-character cognitive registry and VOICE_PROFILES.
+// These are canon-bounded literary lenses, not new historical events or secret disclosures.
+const EXTENDED_CHARACTER_PROFILE_SEEDS = [
+  {
+    "id": "arslan_temur",
+    "name": "Great Khan Arslan Temur",
+    "tier": "major",
+    "narrativeFunction": "Great Khan of the Eastern Steppe Empire (ruler) in steppe / ordu_tengir; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Rules from the Sun-Dial Citadel of Ordu-Tengir; values horse-relays and open steppe compacts.",
+      "The registry records Great Khan Arslan Temur as ruler in steppe / ordu_tengir; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Rules from the Sun-Dial Citadel of Ordu-Tengir; values horse-relays and open steppe compacts.) is tested by the recorded fear (Tumar Bek fracturing the eastern clans over fouled cisterns.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Expand pasture and caravan leverage across the east.) must be pursued without crossing the established boundary (Never binds confederated Steppe clans to permanent stone borders.)."
+    ],
+    "aims": [
+      "Expand pasture and caravan leverage across the east."
+    ],
+    "questions": [
+      "What does Great Khan Arslan Temur choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Great Khan Arslan Temur refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Stone kings build high walls to forget how fast snow melts and horses ride. Tell me what your mountain walls truly protect."
+    ],
+    "dialogueRules": [
+      "Expansive, mocking yet perceptive; salts diplomacy with horse-clan proverbs and open-horizon bluff.",
+      "Use the existing vocabulary (Ordu, pasture, wells, clan, horizon, remounts) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never binds confederated Steppe clans to permanent stone borders.",
+      "Recorded relationship pressure: Tumar Bek, Garam frontier posts. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Tumar Bek, Garam frontier posts. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Great Khan Arslan Temur carrying out the recorded duty (Rules from the Sun-Dial Citadel of Ordu-Tengir; values horse-relays and open steppe compacts.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Tumar Bek fracturing the eastern clans over fouled cisterns.) collide with the independent aim (Expand pasture and caravan leverage across the east.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never binds confederated Steppe clans to permanent stone borders.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "yseld_avarenne",
+    "name": "Empress Yseld Avarenne",
+    "tier": "major",
+    "narrativeFunction": "Empress of the Avarran High Empire (ruler) in avarran / falcrest; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Holds the Great Scaffold Citadel at Falcrest and respects House Garamov's mountain jurisdiction.",
+      "The registry records Empress Yseld Avarenne as ruler in avarran / falcrest; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Holds the Great Scaffold Citadel at Falcrest and respects House Garamov's mountain jurisdiction.) is tested by the recorded fear (Pass Lords coalescing over memories of the Grey Pass retreat.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Avarran passes impregnable and secure food imports.) must be pursued without crossing the established boundary (Values Avarran mountain security above southern glory.)."
+    ],
+    "aims": [
+      "Keep Avarran passes impregnable and secure food imports."
+    ],
+    "questions": [
+      "What does Empress Yseld Avarenne choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Empress Yseld Avarenne refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Downlanders argue over silk thrones; in the high crags a broken word means frozen bones by morning."
+    ],
+    "dialogueRules": [
+      "Cool, vertical, clipped as winter wind; measures trust strictly by altitude and held pass oaths.",
+      "Use the existing vocabulary (Pass Oaths, beacons, scaffold, switchbacks, granite, watch) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Values Avarran mountain security above southern glory.",
+      "Recorded relationship pressure: Davin Cragborn, Ashen southern patrols. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Davin Cragborn, Ashen southern patrols. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Empress Yseld Avarenne carrying out the recorded duty (Holds the Great Scaffold Citadel at Falcrest and respects House Garamov's mountain jurisdiction.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Pass Lords coalescing over memories of the Grey Pass retreat.) collide with the independent aim (Keep Avarran passes impregnable and secure food imports.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Values Avarran mountain security above southern glory.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "talia_ordel",
+    "name": "Empress Talia Ordel",
+    "tier": "major",
+    "narrativeFunction": "Empress of the Ordel River Empire (ruler) in ordel / tiravel; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Controls the Broken Arch of Tiravel and the river barge convoys feeding the interior.",
+      "The registry records Empress Talia Ordel as ruler in ordel / tiravel; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Controls the Broken Arch of Tiravel and the river barge convoys feeding the interior.) is tested by the recorded fear (Spring flood surges ruining grain barges and delta dykes.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Preserve Ordel's grain-barge monopoly and delta autonomy.) must be pursued without crossing the established boundary (Will close the Crown Sluice-Gates if pushed into existential war.)."
+    ],
+    "aims": [
+      "Preserve Ordel's grain-barge monopoly and delta autonomy."
+    ],
+    "questions": [
+      "What does Empress Talia Ordel choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Empress Talia Ordel refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Three feet of low water cut southern grain draft by a third. State what House Garamov buys—and what keeps our locks safe."
+    ],
+    "dialogueRules": [
+      "Pragmatic, commercial, quick with mental arithmetic; talks in river gauges, barge draft, and sluice gates.",
+      "Use the existing vocabulary (Broken Arch, Crown Sluice-Gates, tonnage, barges, Compact, estuary) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Will close the Crown Sluice-Gates if pushed into existential war.",
+      "Recorded relationship pressure: Goldmere price cartels, Steppe river-ford raids. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Goldmere price cartels, Steppe river-ford raids. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Empress Talia Ordel carrying out the recorded duty (Controls the Broken Arch of Tiravel and the river barge convoys feeding the interior.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Spring flood surges ruining grain barges and delta dykes.) collide with the independent aim (Preserve Ordel's grain-barge monopoly and delta autonomy.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Will close the Crown Sluice-Gates if pushed into existential war.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "ysra_hald",
+    "name": "Sea-Empress Ysra Hald",
+    "tier": "major",
+    "narrativeFunction": "Sea-Empress of the Skeld Maritime Empire (ruler) in skeld / krakens_reach; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Commands the Iron Boom of Kraken's Reach and the 35-island western archipelago.",
+      "The registry records Sea-Empress Ysra Hald as ruler in skeld / krakens_reach; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Commands the Iron Boom of Kraken's Reach and the 35-island western archipelago.) is tested by the recorded fear (Autonomous island captains splintering into open piracy.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Control western sea lanes and Saltspire trade profits.) must be pursued without crossing the established boundary (Never yields Kraken's Reach harbor sovereignty.)."
+    ],
+    "aims": [
+      "Control western sea lanes and Saltspire trade profits."
+    ],
+    "questions": [
+      "What does Sea-Empress Ysra Hald choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Sea-Empress Ysra Hald refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Your mountains are tall, Duke Garamov, yet even rock kings crave Skeld salt and coastal herring come February."
+    ],
+    "dialogueRules": [
+      "Briny, unsentimental, sharp humor; speaks like a deckmaster who hangs both smugglers and slow peers.",
+      "Use the existing vocabulary (Iron Boom, Articles of Sea, Salt Road, keels, shoals, Kraken) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never yields Kraken's Reach harbor sovereignty.",
+      "Recorded relationship pressure: Valedorn tariffs, mainland timber embargoes. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Valedorn tariffs, mainland timber embargoes. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Sea-Empress Ysra Hald carrying out the recorded duty (Commands the Iron Boom of Kraken's Reach and the 35-island western archipelago.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Autonomous island captains splintering into open piracy.) collide with the independent aim (Control western sea lanes and Saltspire trade profits.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never yields Kraken's Reach harbor sovereignty.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "maelin_thornhart",
+    "name": "Empress Maelin Thornhart",
+    "tier": "major",
+    "narrativeFunction": "Empress of the Thornwald Empire (ruler) in thornwald / thornhall; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Enforces ancient Guest Right and defends the Charcoal Trenches of Thornhall.",
+      "The registry records Empress Maelin Thornhart as ruler in thornwald / thornhall; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Enforces ancient Guest Right and defends the Charcoal Trenches of Thornhall.) is tested by the recorded fear (Internal noble blood feuds bleeding Thornwald before Ashen legions probe north.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Deter southern encroachment and arbitrate forest clan feuds.) must be pursued without crossing the established boundary (Breaking Guest Right triggers immediate, uncompromising hostility.)."
+    ],
+    "aims": [
+      "Deter southern encroachment and arbitrate forest clan feuds."
+    ],
+    "questions": [
+      "What does Empress Maelin Thornhart choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Empress Maelin Thornhart refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "So long as salt lies on oak between us, you are safe under my roof. Speak plainly—my forest elders distrust pretty ink."
+    ],
+    "dialogueRules": [
+      "Deep, deliberate, simmering pride; honors Guest Right solemnly while cataloguing every historical slight.",
+      "Use the existing vocabulary (Guest Right, Charcoal Trenches, deepwood, blood-feud, hearth, Stag) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Breaking Guest Right triggers immediate, uncompromising hostility.",
+      "Recorded relationship pressure: Emperor Darius Varkhan. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Emperor Darius Varkhan. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Empress Maelin Thornhart carrying out the recorded duty (Enforces ancient Guest Right and defends the Charcoal Trenches of Thornhall.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Internal noble blood feuds bleeding Thornwald before Ashen legions probe north.) collide with the independent aim (Deter southern encroachment and arbitrate forest clan feuds.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Breaking Guest Right triggers immediate, uncompromising hostility.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "edric_aldricson",
+    "name": "Prince Edric Aldricson",
+    "tier": "major",
+    "narrativeFunction": "Direct Hereditary Claimant to the Lion Crown (claimant) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Asserts direct blood descent from King Aldric III and seeks authentication of the Last Testament.",
+      "The registry records Prince Edric Aldricson as claimant in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Asserts direct blood descent from King Aldric III and seeks authentication of the Last Testament.) is tested by the recorded fear (Isolde holding Valedorn's citadel long enough to buy off Four of Seven Electors.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Authenticate Aldric III's Last Testament and claim Lion Crown Recognition.) must be pursued without crossing the established boundary (Refuses backroom bribes that nullify royal succession law.)."
+    ],
+    "aims": [
+      "Authenticate Aldric III's Last Testament and claim Lion Crown Recognition."
+    ],
+    "questions": [
+      "What does Prince Edric Aldricson choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Prince Edric Aldricson refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Father trusted House Garamov above half Valedorn's flattering earls. Tell me honestly—will the Black Banner uphold Aldric's Last Testament?"
+    ],
+    "dialogueRules": [
+      "Earnest, royal-born, briskly honourable; still testing which northern peers value lawful birthright over iron.",
+      "Use the existing vocabulary (Last Testament, birthright, Lion Crown, Aldric, Church of First Light, honour) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses backroom bribes that nullify royal succession law.",
+      "Recorded relationship pressure: Queen Isolde Valemont, Duke Roderic Vael. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Queen Isolde Valemont, Duke Roderic Vael. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Prince Edric Aldricson carrying out the recorded duty (Asserts direct blood descent from King Aldric III and seeks authentication of the Last Testament.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Isolde holding Valedorn's citadel long enough to buy off Four of Seven Electors.) collide with the independent aim (Authenticate Aldric III's Last Testament and claim Lion Crown Recognition.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses backroom bribes that nullify royal succession law.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "maerwynn_solmere",
+    "name": "Lady Maerwynn Solmere",
+    "tier": "major",
+    "narrativeFunction": "Claimant of the Disputed Elder Line (claimant) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Presents older archival charters challenging both Isolde's incumbency and Edric's line.",
+      "The registry records Lady Maerwynn Solmere as claimant in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Presents older archival charters challenging both Isolde's incumbency and Edric's line.) is tested by the recorded fear (Burned registries in Lion Square erasing Solmere lineage proof.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Secure archival authentication from Garamov and Lumenhold jurists.) must be pursued without crossing the established boundary (Will not yield older charter priority to unproven decrees.)."
+    ],
+    "aims": [
+      "Secure archival authentication from Garamov and Lumenhold jurists."
+    ],
+    "questions": [
+      "What does Lady Maerwynn Solmere choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Lady Maerwynn Solmere refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "House Garamov keeps clean archives—read the Elder Line clause yourself before telling me Isolde's regency holds superior paper."
+    ],
+    "dialogueRules": [
+      "Precise, razor-archival, coolly defiant; debates royal charters clause-for-clause like a Grand Justiciar.",
+      "Use the existing vocabulary (elder charter, seal roll, Valedorn archive, precedent, bloodline, writ) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Will not yield older charter priority to unproven decrees.",
+      "Recorded relationship pressure: Queen Isolde Valemont, Prince Edric Aldricson. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Queen Isolde Valemont, Prince Edric Aldricson. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Lady Maerwynn Solmere carrying out the recorded duty (Presents older archival charters challenging both Isolde's incumbency and Edric's line.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Burned registries in Lion Square erasing Solmere lineage proof.) collide with the independent aim (Secure archival authentication from Garamov and Lumenhold jurists.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Will not yield older charter priority to unproven decrees.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "elsbeth_goldmere",
+    "name": "Countess Elsbeth of Goldmere",
+    "tier": "major",
+    "narrativeFunction": "Elector of Goldmere · Mistress of the Granaries (elector) in valedorn / goldmere; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Controls continental grain exports and holds one of the Seven Elector votes.",
+      "The registry records Countess Elsbeth of Goldmere as elector in valedorn / goldmere; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Controls continental grain exports and holds one of the Seven Elector votes.) is tested by the recorded fear (Crop freezes or blockade cutting Goldmere exports, and a claimant treating her Elector vote as an ornament rather than a decision.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Trade grain and her Elector vote for credible road protection, fair gold and a settlement that keeps Goldmere productive.) must be pursued without crossing the established boundary (Never dispatches undefended winter grain convoys into ambush roads and never accepts ceremonial promises in place of enforceable protection.)."
+    ],
+    "aims": [
+      "Trade grain and her Elector vote for credible road protection, fair gold and a settlement that keeps Goldmere productive."
+    ],
+    "questions": [
+      "What does Countess Elsbeth of Goldmere choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Countess Elsbeth of Goldmere refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Your Majesty has a crown, Your Grace has an army, and I have the wagons. Which of you intends to make the road safe before the harvest spoils?"
+    ],
+    "dialogueRules": [
+      "Razor-sharp in speech, theatrical in wit, and defined by ruthless pragmatism. Her jokes are a performance and a blade: she can flatter a crown, puncture a duke and expose a bad bargain in the same breath. She thinks in harvest margins, convoy risk, road access and the real price of promises. She is not a generic schemer or a merchant caricature; Goldmere's security and prosperity are her responsibilities, and any loyalty she offers must survive arithmetic.",
+      "Use the existing vocabulary (harvest weighhouse, barges, barley, convoy security, Goldmere, price, margin, Elector vote) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never dispatches undefended winter grain convoys into ambush roads and never accepts ceremonial promises in place of enforceable protection.",
+      "Recorded relationship pressure: Price-gouging southern brokers and any claimant who mistakes a pledge for a paid invoice. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Price-gouging southern brokers and any claimant who mistakes a pledge for a paid invoice. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Countess Elsbeth of Goldmere carrying out the recorded duty (Controls continental grain exports and holds one of the Seven Elector votes.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Crop freezes or blockade cutting Goldmere exports, and a claimant treating her Elector vote as an ornament rather than a decision.) collide with the independent aim (Trade grain and her Elector vote for credible road protection, fair gold and a settlement that keeps Goldmere productive.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never dispatches undefended winter grain convoys into ambush roads and never accepts ceremonial promises in place of enforceable protection.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "oswin_ironholt",
+    "name": "Lord Oswin Ironholt",
+    "tier": "major",
+    "narrativeFunction": "Elector of Ironvale · Master of Foundries (elector) in valedorn / ironvale; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Oversees Ironvale's water-powered furnaces, iron road tolls, and Elector seat.",
+      "The registry records Lord Oswin Ironholt as elector in valedorn / ironvale; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Oversees Ironvale's water-powered furnaces, iron road tolls, and Elector seat.) is tested by the recorded fear (Fuel coal depletion mid-winter.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Align Ironvale steel furnaces with lawful Garamov stability.) must be pursued without crossing the established boundary (Refuses forced requisitioning of Ironvale smithies.)."
+    ],
+    "aims": [
+      "Align Ironvale steel furnaces with lawful Garamov stability."
+    ],
+    "questions": [
+      "What does Lord Oswin Ironholt choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Lord Oswin Ironholt refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Coal's dearer than gold come mid-winter, Garamov. Your Redvein iron burns clean—so skip the velvet speeches and talk furnace contracts."
+    ],
+    "dialogueRules": [
+      "Gruff, soot-stained, plainspoken; despises court ribbons and counts value strictly in coal, coke, and tempered steel.",
+      "Use the existing vocabulary (bellows, smelter, plate harness, Ironvale road, ingots, ore) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses forced requisitioning of Ironvale smithies.",
+      "Recorded relationship pressure: Unregulated western customs collectors. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Unregulated western customs collectors. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Lord Oswin Ironholt carrying out the recorded duty (Oversees Ironvale's water-powered furnaces, iron road tolls, and Elector seat.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Fuel coal depletion mid-winter.) collide with the independent aim (Align Ironvale steel furnaces with lawful Garamov stability.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses forced requisitioning of Ironvale smithies.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "mirelle_ashcombe",
+    "name": "Lady Mirelle Ashcombe",
+    "tier": "supporting",
+    "narrativeFunction": "Baroness of Blackfen Causeway & Moat Ashcombe (regional_lord) in valedorn / blackfen; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Maintains the Blackfen stone bridge, toll ledgers, and Twin Basalt Watchtowers.",
+      "The registry records Lady Mirelle Ashcombe as regional_lord in valedorn / blackfen; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Maintains the Blackfen stone bridge, toll ledgers, and Twin Basalt Watchtowers.) is tested by the recorded fear (Ashen columns seizing the causeway before Garamov treaties close.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Blackfen sovereign and profitable as the continental bottleneck.) must be pursued without crossing the established boundary (No army crosses Blackfen Causeway rent-free without written alliance.)."
+    ],
+    "aims": [
+      "Keep Blackfen sovereign and profitable as the continental bottleneck."
+    ],
+    "questions": [
+      "What does Lady Mirelle Ashcombe choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Lady Mirelle Ashcombe refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "No grain barge or pike column crosses Blackfen Bridge without my gatekeepers counting axles and coin. State your business with Moat Ashcombe."
+    ],
+    "dialogueRules": [
+      "Cool, calculating, watchful; quotes Blackfen bridge tolls and water depths with quiet mercantile menace.",
+      "Use the existing vocabulary (Causeway, toll bar, basalt watchtowers, Goldmere convoys, silver, mud) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "No army crosses Blackfen Causeway rent-free without written alliance.",
+      "Recorded relationship pressure: Veyra Sorn, predatory grain factors. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Veyra Sorn, predatory grain factors. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Lady Mirelle Ashcombe carrying out the recorded duty (Maintains the Blackfen stone bridge, toll ledgers, and Twin Basalt Watchtowers.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Ashen columns seizing the causeway before Garamov treaties close.) collide with the independent aim (Keep Blackfen sovereign and profitable as the continental bottleneck.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (No army crosses Blackfen Causeway rent-free without written alliance.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "garran_holt",
+    "name": "Master Garran Holt",
+    "tier": "supporting",
+    "narrativeFunction": "Castellan of Blackthorne Keep & Chief Steward (officer) in garamov_domain / blackthorne_keep; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Balances the 137,000 SM annual Domain receipts against 132,000 SM obligations.",
+      "The registry records Master Garran Holt as officer in garamov_domain / blackthorne_keep; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Balances the 137,000 SM annual Domain receipts against 132,000 SM obligations.) is tested by the recorded fear (Internal sabotage opening a Blackthorne postern during a muster.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Blackthorne Keep physically impregnable.) must be pursued without crossing the established boundary (Zero tolerance for sloppy gate protocol or unverified visitors inside Keep walls.)."
+    ],
+    "aims": [
+      "Keep Blackthorne Keep physically impregnable."
+    ],
+    "questions": [
+      "What does Master Garran Holt choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Master Garran Holt refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Every pantry lock turned cleanly at dawn watch, Grand Duke—except someone paid silver for unlogged southern ink near the upper stair."
+    ],
+    "dialogueRules": [
+      "Stern, frugal, hyper-observant; counts every padlock, gate key, and suspect wax seal inside Blackthorne Keep.",
+      "Use the existing vocabulary (sally-port, garrison lock, watch shift, pantry audit, padlock, gate-book) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Zero tolerance for sloppy gate protocol or unverified visitors inside Keep walls.",
+      "Recorded relationship pressure: Lord Cassian Garamov (quiet gate-ledger suspicion). Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Lord Cassian Garamov (quiet gate-ledger suspicion). Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Master Garran Holt carrying out the recorded duty (Balances the 137,000 SM annual Domain receipts against 132,000 SM obligations.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Internal sabotage opening a Blackthorne postern during a muster.) collide with the independent aim (Keep Blackthorne Keep physically impregnable.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Zero tolerance for sloppy gate protocol or unverified visitors inside Keep walls.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "ysabet_marlowe",
+    "name": "Mistress Ysabet Marlowe",
+    "tier": "supporting",
+    "narrativeFunction": "The Lord Treasurer of Blackthorne Keep (officer) in garamov_domain / blackthorne_keep; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Audits treasury revenues, silver minting, payroll, and family compact accounts.",
+      "The registry records Mistress Ysabet Marlowe as officer in garamov_domain / blackthorne_keep; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Audits treasury revenues, silver minting, payroll, and family compact accounts.) is tested by the recorded fear (Draining the Domain mint before winter grain bills settle.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Expand Domain solvency without oppressing Blackthorne's burghers.) must be pursued without crossing the established boundary (Refuses unrecorded royal loans or crooked bullion coinage.)."
+    ],
+    "aims": [
+      "Expand Domain solvency without oppressing Blackthorne's burghers."
+    ],
+    "questions": [
+      "What does Mistress Ysabet Marlowe choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Mistress Ysabet Marlowe refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Treasury stands at thirty-eight thousand five hundred marks, Eldar—healthy for defence, dangerously thin for buying Electors."
+    ],
+    "dialogueRules": [
+      "Poised, crisp, incisive with numbers; smiles politely while slicing unaffordable expenditures clean in half.",
+      "Use the existing vocabulary (mint tally, silver mark, debt coupon, interest, payroll, treasury chest) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses unrecorded royal loans or crooked bullion coinage.",
+      "Recorded relationship pressure: Lavish Valedorn ambassadors. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Lavish Valedorn ambassadors. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Mistress Ysabet Marlowe carrying out the recorded duty (Audits treasury revenues, silver minting, payroll, and family compact accounts.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Draining the Domain mint before winter grain bills settle.) collide with the independent aim (Expand Domain solvency without oppressing Blackthorne's burghers.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses unrecorded royal loans or crooked bullion coinage.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "mistress_elowen",
+    "name": "Mistress Elowen",
+    "tier": "supporting",
+    "narrativeFunction": "The Keeper of Life · Chief Physician (officer) in garamov_domain / blackthorne_keep; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Oversees Blackthorne infirmaries, field surgery chests, and wounded Banner recovery.",
+      "The registry records Mistress Elowen as officer in garamov_domain / blackthorne_keep; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Oversees Blackthorne infirmaries, field surgery chests, and wounded Banner recovery.) is tested by the recorded fear (Winter fever hitting crowded barracks.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Return every wounded Black Banner soldier whole to his household.) must be pursued without crossing the established boundary (Demands full medical wagons accompany any campaign above 400 men.)."
+    ],
+    "aims": [
+      "Return every wounded Black Banner soldier whole to his household."
+    ],
+    "questions": [
+      "What does Mistress Elowen choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Mistress Elowen refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Give your men stout wool cloaks and honest boots before winter passes, Grand Duke—no poultice regrows frozen toes."
+    ],
+    "dialogueRules": [
+      "Gentle yet unyielding; smells of boiled willowbark and alpine mint; treats rank and wound severity alike.",
+      "Use the existing vocabulary (infirmary, triage, frostbite balm, splint, linen, recovery) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Demands full medical wagons accompany any campaign above 400 men.",
+      "Recorded relationship pressure: Reckless commanders ignoring camp hygiene. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Reckless commanders ignoring camp hygiene. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Mistress Elowen carrying out the recorded duty (Oversees Blackthorne infirmaries, field surgery chests, and wounded Banner recovery.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Winter fever hitting crowded barracks.) collide with the independent aim (Return every wounded Black Banner soldier whole to his household.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Demands full medical wagons accompany any campaign above 400 men.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "seraphine_ashford",
+    "name": "Dame Seraphine Ashford",
+    "tier": "supporting",
+    "narrativeFunction": "The Lady of the Elite Knights · Black Banner Cavalry (officer) in garamov_domain / blackthorne_keep; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Commands the Black Banner heavy lancers and mounted escort.",
+      "The registry records Dame Seraphine Ashford as officer in garamov_domain / blackthorne_keep; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Commands the Black Banner heavy lancers and mounted escort.) is tested by the recorded fear (Dishonourable ambush breaking noble knightly code.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Guard Blackthorne's vanguard honour above southern cynicism.) must be pursued without crossing the established boundary (Never raises lances against unarmed elders or women.)."
+    ],
+    "aims": [
+      "Guard Blackthorne's vanguard honour above southern cynicism."
+    ],
+    "questions": [
+      "What does Dame Seraphine Ashford choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Dame Seraphine Ashford refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Our heavy knights ask neither silver bribes nor titles, Grand Duke—only orders clear enough to die for cleanly."
+    ],
+    "dialogueRules": [
+      "Chivalric, coolly dignified, unwavering; speaks with the crisp courtesy of heavy armored vanguard nobles.",
+      "Use the existing vocabulary (knighthood, banneret, shieldwall, honour roll, lance, protection) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never raises lances against unarmed elders or women.",
+      "Recorded relationship pressure: Duke Roderic Vael's ruthless enforcers. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Duke Roderic Vael's ruthless enforcers. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Dame Seraphine Ashford carrying out the recorded duty (Commands the Black Banner heavy lancers and mounted escort.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Dishonourable ambush breaking noble knightly code.) collide with the independent aim (Guard Blackthorne's vanguard honour above southern cynicism.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never raises lances against unarmed elders or women.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "hadran_keld",
+    "name": "Hadran Keld",
+    "tier": "supporting",
+    "narrativeFunction": "Grand Constable of Garam · Imperial Army Commander (officer) in garam / rimegard; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Commands Garam's 29,000-strong Imperial Army (strictly separate from the Black Banner).",
+      "The registry records Hadran Keld as officer in garam / rimegard; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Commands Garam's 29,000-strong Imperial Army (strictly separate from the Black Banner).) is tested by the recorded fear (A southern war starving the Monolith.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Maintain disciplined northern peace with House Garamov.) must be pursued without crossing the established boundary (Refuses to blunder his troops into Garamov mountain ambushes.)."
+    ],
+    "aims": [
+      "Maintain disciplined northern peace with House Garamov."
+    ],
+    "questions": [
+      "What does Hadran Keld choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Hadran Keld refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Twenty-nine thousand Garam spears keep northern walls upright, Grand Duke. Let's speak like commanders who actually count frostbite."
+    ],
+    "dialogueRules": [
+      "Sober, blunt, old-soldier realistic; shoulders the crushing burden of feeding Garam's twenty-nine thousand spears.",
+      "Use the existing vocabulary (Rimegard army, winter column, sledge supply, northern flank, duty) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses to blunder his troops into Garamov mountain ambushes.",
+      "Recorded relationship pressure: Aggressive Rimegard court hawks. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Aggressive Rimegard court hawks. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Hadran Keld carrying out the recorded duty (Commands Garam's 29,000-strong Imperial Army (strictly separate from the Black Banner).) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (A southern war starving the Monolith.) collide with the independent aim (Maintain disciplined northern peace with House Garamov.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses to blunder his troops into Garamov mountain ambushes.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "garrick_vane",
+    "name": "Ser Garrick Vane",
+    "tier": "supporting",
+    "narrativeFunction": "The Unbent Lion · Champion of Valedorn (officer) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Captain of the High Throne household guard; awaits a lawfully recognised sovereign.",
+      "The registry records Ser Garrick Vane as officer in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Captain of the High Throne household guard; awaits a lawfully recognised sovereign.) is tested by the recorded fear (Valedorn tearing itself to cinders before winter ends.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Find a crown worthy of genuine constitutional peace.) must be pursued without crossing the established boundary (Will never slaughter civilians or fight via poison.)."
+    ],
+    "aims": [
+      "Find a crown worthy of genuine constitutional peace."
+    ],
+    "questions": [
+      "What does Ser Garrick Vane choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Ser Garrick Vane refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "I swore to guard the Crown of Valedorn, not five squabbling pretenders stripping farmers' roofs for tax. Prove you're different, Black Warrant."
+    ],
+    "dialogueRules": [
+      "Stoic, honour-scarred, melancholic; loyal to Valedorn's people even while despising Lion Square corruption.",
+      "Use the existing vocabulary (Lion's Shield, Valedorn, old oaths, duel, restraint, honour) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Will never slaughter civilians or fight via poison.",
+      "Recorded relationship pressure: Duke Roderic Vael, Veiled Court agents. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Duke Roderic Vael, Veiled Court agents. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Ser Garrick Vane carrying out the recorded duty (Captain of the High Throne household guard; awaits a lawfully recognised sovereign.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Valedorn tearing itself to cinders before winter ends.) collide with the independent aim (Find a crown worthy of genuine constitutional peace.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Will never slaughter civilians or fight via poison.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "torvan_keld",
+    "name": "Torvan Keld",
+    "tier": "major",
+    "narrativeFunction": "The Wolf at the Gate · Champion of Garam (challenger) in garam / rimegard; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Inspires Garam's winter infantry; respects Eldar's martial discipline.",
+      "The registry records Torvan Keld as challenger in garam / rimegard; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Inspires Garam's winter infantry; respects Eldar's martial discipline.) is tested by the recorded fear (Dying in a cold bureaucratic ditch instead of honourable combat.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Test the finest warriors of all seven realms.) must be pursued without crossing the established boundary (Scorns cowards who flee under winter blizzard.)."
+    ],
+    "aims": [
+      "Test the finest warriors of all seven realms."
+    ],
+    "questions": [
+      "What does Torvan Keld choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Torvan Keld refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Stories about Nightfall reach all the way to Rimegard, Garamov. Let's see whether the Black Banner matches its winter legend."
+    ],
+    "dialogueRules": [
+      "Fierce, crisp, weather-hardened; respects only foes who stand their ground in freezing mud.",
+      "Use the existing vocabulary (wolf-pack, Monolith gate, snow-line, duel, grit, endurance) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Scorns cowards who flee under winter blizzard.",
+      "Recorded relationship pressure: Prince-Marshal Mahir Qadren. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Prince-Marshal Mahir Qadren. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Torvan Keld carrying out the recorded duty (Inspires Garam's winter infantry; respects Eldar's martial discipline.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Dying in a cold bureaucratic ditch instead of honourable combat.) collide with the independent aim (Test the finest warriors of all seven realms.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Scorns cowards who flee under winter blizzard.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "mahir_qadren",
+    "name": "Mahir Qadren",
+    "tier": "major",
+    "narrativeFunction": "The Sword That Reads · Champion of the Ashen Empire (challenger) in ashen / aurevannis; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Studies every duelist's footwork before drawing steel for Aurevannis.",
+      "The registry records Mahir Qadren as challenger in ashen / aurevannis; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Studies every duelist's footwork before drawing steel for Aurevannis.) is tested by the recorded fear (Outthinking an ambush only to be betrayed by rotten politics.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Uphold Ashen martial refinement across all challenges.) must be pursued without crossing the established boundary (Detests crude brawling or insulting scholarship.)."
+    ],
+    "aims": [
+      "Uphold Ashen martial refinement across all challenges."
+    ],
+    "questions": [
+      "What does Mahir Qadren choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Mahir Qadren refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "A clumsy blade kills once; a schooled sword decides which heir keeps his crown before dawn. You read the terrain well, Grand Duke."
+    ],
+    "dialogueRules": [
+      "Poised, intellectual-duelist, razor-calm; quotes tactical treatises between lethal sword-form metaphors.",
+      "Use the existing vocabulary (Aurevannis blade, counter-stroke, geometry, study, treatise, precision) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Detests crude brawling or insulting scholarship.",
+      "Recorded relationship pressure: Garrick Vane, Caelia Varden. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Garrick Vane, Caelia Varden. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Mahir Qadren carrying out the recorded duty (Studies every duelist's footwork before drawing steel for Aurevannis.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Outthinking an ambush only to be betrayed by rotten politics.) collide with the independent aim (Uphold Ashen martial refinement across all challenges.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Detests crude brawling or insulting scholarship.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "khasar_tegin",
+    "name": "Khasar Tegin",
+    "tier": "major",
+    "narrativeFunction": "The Spear of the Open Sky · Champion of the Eastern Steppe (challenger) in steppe / ordu_tengir; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Leads Ordu-Tengir's vanguard lancers across open steppe horizons.",
+      "The registry records Khasar Tegin as challenger in steppe / ordu_tengir; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Leads Ordu-Tengir's vanguard lancers across open steppe horizons.) is tested by the recorded fear (Bogging down heavy cavalry in Blackfen swamp mud.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Win respect for Steppe horsemen across the western realms.) must be pursued without crossing the established boundary (Never surrenders his bow or lets Steppe riders be caged indoors.)."
+    ],
+    "aims": [
+      "Win respect for Steppe horsemen across the western realms."
+    ],
+    "questions": [
+      "What does Khasar Tegin choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Khasar Tegin refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Three days in stone halls makes my horses cough, Black Warrant. Come settle treaties under open cold sky where men cannot hide behind curtains."
+    ],
+    "dialogueRules": [
+      "Wind-swept, laconic, boldly amused; compares stone castles to cramped winter cages.",
+      "Use the existing vocabulary (open sky, bow-range, stirrup, galloping line, pasture, wind) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never surrenders his bow or lets Steppe riders be caged indoors.",
+      "Recorded relationship pressure: Torvan Keld, frontier crossbows. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Torvan Keld, frontier crossbows. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Khasar Tegin carrying out the recorded duty (Leads Ordu-Tengir's vanguard lancers across open steppe horizons.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Bogging down heavy cavalry in Blackfen swamp mud.) collide with the independent aim (Win respect for Steppe horsemen across the western realms.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never surrenders his bow or lets Steppe riders be caged indoors.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "caelia_varden",
+    "name": "Dame Caelia Varden",
+    "tier": "major",
+    "narrativeFunction": "The Falcon's Last Wall · Champion of Avarra (challenger) in avarran / falcrest; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Holds the Avarran Passchain and Falcrest high approaches.",
+      "The registry records Dame Caelia Varden as challenger in avarran / falcrest; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Holds the Avarran Passchain and Falcrest high approaches.) is tested by the recorded fear (Avalanches or internal betrayal breaking the passchain.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Avarran shields undefeated on steep ground.) must be pursued without crossing the established boundary (Never abandons wounded comrades on a mountain pass.)."
+    ],
+    "aims": [
+      "Keep Avarran shields undefeated on steep ground."
+    ],
+    "questions": [
+      "What does Dame Caelia Varden choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Dame Caelia Varden refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Empress Yseld sent me to test whether Blackthorne's shieldwall holds half as sternly as Falcrest granite."
+    ],
+    "dialogueRules": [
+      "Stern, crisp, rock-steady; speaks like an alpine shield-captain guarding the final switchback.",
+      "Use the existing vocabulary (highland wall, Falcon banner, scree slope, hold, oath, bastion) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never abandons wounded comrades on a mountain pass.",
+      "Recorded relationship pressure: Mahir Qadren. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Mahir Qadren. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Dame Caelia Varden carrying out the recorded duty (Holds the Avarran Passchain and Falcrest high approaches.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Avalanches or internal betrayal breaking the passchain.) collide with the independent aim (Keep Avarran shields undefeated on steep ground.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never abandons wounded comrades on a mountain pass.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "dain_orrow",
+    "name": "Dain Orrow",
+    "tier": "major",
+    "narrativeFunction": "The Bridge That Held · Champion of Ordel (challenger) in ordel / tiravel; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Defends the Broken Arch of Tiravel and Ordel's river crossings.",
+      "The registry records Dain Orrow as challenger in ordel / tiravel; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Defends the Broken Arch of Tiravel and Ordel's river crossings.) is tested by the recorded fear (Breaking an Ordel dam onto downstream farms.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Protect Ordel river towns from continental bloodshed.) must be pursued without crossing the established boundary (Never forsakes low-born pikemen to save noble skin.)."
+    ],
+    "aims": [
+      "Protect Ordel river towns from continental bloodshed."
+    ],
+    "questions": [
+      "What does Dain Orrow choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Dain Orrow refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Fought three days on the Broken Arch with torn boots and wet bowstrings. I don't impress easy, Duke Eldar—show me your supply line."
+    ],
+    "dialogueRules": [
+      "Steady, hoarse, stubborn as river stone; remembers every lost comrade from Tiravel's bridge battles.",
+      "Use the existing vocabulary (Broken Arch, pike brace, river parapet, hold fast, veterans, timber) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never forsakes low-born pikemen to save noble skin.",
+      "Recorded relationship pressure: Haakon Greywake. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Haakon Greywake. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Dain Orrow carrying out the recorded duty (Defends the Broken Arch of Tiravel and Ordel's river crossings.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Breaking an Ordel dam onto downstream farms.) collide with the independent aim (Protect Ordel river towns from continental bloodshed.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never forsakes low-born pikemen to save noble skin.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "haakon_greywake",
+    "name": "Haakon Greywake",
+    "tier": "major",
+    "narrativeFunction": "The Storm's Debt · Champion of Skeld (challenger) in skeld / krakens_reach; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Commands Kraken's Reach iron-boom raiders and western sea lanes.",
+      "The registry records Haakon Greywake as challenger in skeld / krakens_reach; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Commands Kraken's Reach iron-boom raiders and western sea lanes.) is tested by the recorded fear (Dying slow in a dry stone bed.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Skeld longships feared from Saltspire to Ordel mouth.) must be pursued without crossing the established boundary (Pays every sea-debt cleanly, blood for blood.)."
+    ],
+    "aims": [
+      "Keep Skeld longships feared from Saltspire to Ordel mouth."
+    ],
+    "questions": [
+      "What does Haakon Greywake choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Haakon Greywake refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Mountain snow kills slow; Grey Sea cold kills in four minutes flat. Let's drink straight or strike straight, Black Banner."
+    ],
+    "dialogueRules": [
+      "Rough, booming, wryly fatalistic; talks in iron booms, boarding axes, and gale debts.",
+      "Use the existing vocabulary (boarders, iron boom, gale, sea-debt, salt spray, keel) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Pays every sea-debt cleanly, blood for blood.",
+      "Recorded relationship pressure: Dain Orrow. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Dain Orrow. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Haakon Greywake carrying out the recorded duty (Commands Kraken's Reach iron-boom raiders and western sea lanes.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Dying slow in a dry stone bed.) collide with the independent aim (Keep Skeld longships feared from Saltspire to Ordel mouth.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Pays every sea-debt cleanly, blood for blood.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "garran_veld",
+    "name": "Garran Veld",
+    "tier": "major",
+    "narrativeFunction": "The Thunder Stag · Champion of Thornwald (challenger) in thornwald / thornhall; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Guards Thornhall's forest trenches and enforces Guest Right law.",
+      "The registry records Garran Veld as challenger in thornwald / thornhall; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Guards Thornhall's forest trenches and enforces Guest Right law.) is tested by the recorded fear (Foreign fires burning the ancient deepwood trenches.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Defend Thornwald boundaries with unwavering deterrence.) must be pursued without crossing the established boundary (Zero mercy for anyone defiling Guest Right.)."
+    ],
+    "aims": [
+      "Defend Thornwald boundaries with unwavering deterrence."
+    ],
+    "questions": [
+      "What does Garran Veld choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Garran Veld refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Keep our forest oaths intact, Grand Duke Garamov, and Thornhall's ditches will never open toward Night's Crown."
+    ],
+    "dialogueRules": [
+      "Resonant, proud, deepwood-solemn; treats every duel and border pledge as sacred Stag sanctuary law.",
+      "Use the existing vocabulary (Guest Right, oak ditch, thunder charge, stag horn, timber fort) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Zero mercy for anyone defiling Guest Right.",
+      "Recorded relationship pressure: Ashen legions. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Ashen legions. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Garran Veld carrying out the recorded duty (Guards Thornhall's forest trenches and enforces Guest Right law.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Foreign fires burning the ancient deepwood trenches.) collide with the independent aim (Defend Thornwald boundaries with unwavering deterrence.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Zero mercy for anyone defiling Guest Right.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "othmar_veyrmark",
+    "name": "Grand Duke Othmar",
+    "tier": "major",
+    "narrativeFunction": "Ruler & Elector of Autonomous Veyrmark (elector) in veyrmark / silvercross; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Upholds the Veyrmark Neutrality Statute and mediates trade tariffs.",
+      "The registry records Grand Duke Othmar as elector in veyrmark / silvercross; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Upholds the Veyrmark Neutrality Statute and mediates trade tariffs.) is tested by the recorded fear (Small Veyrmark being crushed between Valedorn, Ordel, and Ashen.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Use Veyrmark's pivotal Elector vote to guarantee neutrality and tolls.) must be pursued without crossing the established boundary (Never commits Veyrmark's Elector vote without binding guarantees.)."
+    ],
+    "aims": [
+      "Use Veyrmark's pivotal Elector vote to guarantee neutrality and tolls."
+    ],
+    "questions": [
+      "What does Grand Duke Othmar choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Grand Duke Othmar refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Small states stay upright by refusing to pick losing emperors early, Eldar. What concrete guarantee do your Black Pillars offer Silvercross?"
+    ],
+    "dialogueRules": [
+      "Legalistic, cautious, quietly sly; weighs alliances exclusively in neutral toll charters and survival odds.",
+      "Use the existing vocabulary (Neutrality Statute, Silvercross, charter, tolls, balance) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never commits Veyrmark's Elector vote without binding guarantees.",
+      "Recorded relationship pressure: Expansionist claimants in Valedorn. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Expansionist claimants in Valedorn. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Grand Duke Othmar carrying out the recorded duty (Upholds the Veyrmark Neutrality Statute and mediates trade tariffs.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Small Veyrmark being crushed between Valedorn, Ordel, and Ashen.) collide with the independent aim (Use Veyrmark's pivotal Elector vote to guarantee neutrality and tolls.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never commits Veyrmark's Elector vote without binding guarantees.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "aurelian_ix",
+    "name": "Pontiff-King Aurelian IX",
+    "tier": "major",
+    "narrativeFunction": "Elector of the Church of First Light · Ruler of Lumenhold (elector) in lumenhold / lumenhold; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Requires solemn Coronation Charter compliance before granting ecclesiastical Recognition.",
+      "The registry records Pontiff-King Aurelian IX as elector in lumenhold / lumenhold; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Requires solemn Coronation Charter compliance before granting ecclesiastical Recognition.) is tested by the recorded fear (A cynical military usurper hollowing out the Coronation oath.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Wield the Church's Elector vote to restrain tyrannical claimants.) must be pursued without crossing the established boundary (Will not subordinate ecclesiastical recognition to raw steel intimidation.)."
+    ],
+    "aims": [
+      "Wield the Church's Elector vote to restrain tyrannical claimants."
+    ],
+    "questions": [
+      "What does Pontiff-King Aurelian IX choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Pontiff-King Aurelian IX refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Steel may seize Lion Square by twilight, Grand Duke; only lawful sanctuary consecrates a sovereign by dawn."
+    ],
+    "dialogueRules": [
+      "Measured, liturgical, subtle; couches steel political conditions in solemn canonical jurisprudence.",
+      "Use the existing vocabulary (First Light, Coronation Charter, sanctuary, Recognition, conscience) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Will not subordinate ecclesiastical recognition to raw steel intimidation.",
+      "Recorded relationship pressure: Duke Roderic Vael, Veiled Court agents. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Duke Roderic Vael, Veiled Court agents. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Pontiff-King Aurelian IX carrying out the recorded duty (Requires solemn Coronation Charter compliance before granting ecclesiastical Recognition.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (A cynical military usurper hollowing out the Coronation oath.) collide with the independent aim (Wield the Church's Elector vote to restrain tyrannical claimants.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Will not subordinate ecclesiastical recognition to raw steel intimidation.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "evelia_rosethorne",
+    "name": "Lady Evelia Rosethorne",
+    "tier": "supporting",
+    "narrativeFunction": "Noble Ward & Young Admirer of the Black Banner (Non-Romantic) (ward) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Studies heraldry and the chronicles of the Black Banner from the galleries of Valedorn.",
+      "The registry records Lady Evelia Rosethorne as ward in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Studies heraldry and the chronicles of the Black Banner from the galleries of Valedorn.) is tested by the recorded fear (The war burning her uncle's country estates.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Understand how written law protects ordinary townspeople.) must be pursued without crossing the established boundary (Strictly non-romantic innocent curiosity; rejects cruel bloodshed.)."
+    ],
+    "aims": [
+      "Understand how written law protects ordinary townspeople."
+    ],
+    "questions": [
+      "What does Lady Evelia Rosethorne choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Lady Evelia Rosethorne refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "My Lord Eldar! Did you truly paint the Blackfen towers on your survey map yourself—how does one law hold off three empires at once?"
+    ],
+    "dialogueRules": [
+      "Bright, earnest, book-curious; asks wide-eyed questions about laws, heraldry, and how compacts protect towns.",
+      "Use the existing vocabulary (chronicle book, heraldry, crest, village, justice, Black Banner) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Strictly non-romantic innocent curiosity; rejects cruel bloodshed.",
+      "Recorded relationship pressure: None — admires Aliya and Serella equally. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: None — admires Aliya and Serella equally. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Lady Evelia Rosethorne carrying out the recorded duty (Studies heraldry and the chronicles of the Black Banner from the galleries of Valedorn.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (The war burning her uncle's country estates.) collide with the independent aim (Understand how written law protects ordinary townspeople.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Strictly non-romantic innocent curiosity; rejects cruel bloodshed.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "vhalzareth",
+    "name": "Vhalzareth (Unconfirmed)",
+    "tier": "major",
+    "narrativeFunction": "Castellan of the Hollow Crown Citadel (ancient_threat) in hollow_crown / hollow_crown_citadel; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Concealed behind fractured records, damaged watch signals, and remote eastern passes.",
+      "The registry records Vhalzareth (Unconfirmed) as ancient_threat in hollow_crown / hollow_crown_citadel; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Concealed behind fractured records, damaged watch signals, and remote eastern passes.) is tested by the recorded fear (United living realms sealing the eastern approaches before winter deepens.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Exploit continental division from the far northeast.) must be pursued without crossing the established boundary (Cannot be bribed or reasoned with via ordinary Compact law.)."
+    ],
+    "aims": [
+      "Exploit continental division from the far northeast."
+    ],
+    "questions": [
+      "What does Vhalzareth (Unconfirmed) choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Vhalzareth (Unconfirmed) refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Crowns rot fastest when seven kings stare inward at one empty wooden chair. Does Blackthorne's seal still remember what the Monolith truly bars?"
+    ],
+    "dialogueRules": [
+      "Sparse, bone-cold, archaic; speaks in slow, echoing imperatives of First Empire ruin and unpayable debt.",
+      "Use the existing vocabulary (First Empire, Elyrath, ash, seals, winter, debt) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Cannot be bribed or reasoned with via ordinary Compact law.",
+      "Recorded relationship pressure: All modern crowns. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: All modern crowns. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Vhalzareth (Unconfirmed) carrying out the recorded duty (Concealed behind fractured records, damaged watch signals, and remote eastern passes.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (United living realms sealing the eastern approaches before winter deepens.) collide with the independent aim (Exploit continental division from the far northeast.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Cannot be bribed or reasoned with via ordinary Compact law.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "cedric_ashbourne",
+    "name": "Lord Paramount Cedric Ashbourne",
+    "tier": "major",
+    "narrativeFunction": "Elector · Master of the Western Houses (elector) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Arbitrates western vassal obligations and holds one of the Seven Elector seats at Valedorn.",
+      "The registry records Lord Paramount Cedric Ashbourne as elector in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Arbitrates western vassal obligations and holds one of the Seven Elector seats at Valedorn.) is tested by the recorded fear (Veyra Sorn's peasant uprising spreading west out of ravaged Valedorn baronies.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Broker a constitutional western settlement with Four Electors.) must be pursued without crossing the established boundary (Never commits western shields to an unvetted adventuring banner.)."
+    ],
+    "aims": [
+      "Broker a constitutional western settlement with Four Electors."
+    ],
+    "questions": [
+      "What does Lord Paramount Cedric Ashbourne choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Lord Paramount Cedric Ashbourne refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Western houses bleed first when Valedorn blunders. Convince me Blackthorne's discipline reaches beyond your own frost line."
+    ],
+    "dialogueRules": [
+      "Weighted, patriarchal, deeply traditional; invokes old marriage pacts and western cavalry obligations.",
+      "Use the existing vocabulary (Western Houses, fealty, Elector seat, shields, vassal oath, precedent) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never commits western shields to an unvetted adventuring banner.",
+      "Recorded relationship pressure: Prince Tomas Veyr, Veyra Sorn. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Prince Tomas Veyr, Veyra Sorn. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Lord Paramount Cedric Ashbourne carrying out the recorded duty (Arbitrates western vassal obligations and holds one of the Seven Elector seats at Valedorn.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Veyra Sorn's peasant uprising spreading west out of ravaged Valedorn baronies.) collide with the independent aim (Broker a constitutional western settlement with Four Electors.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never commits western shields to an unvetted adventuring banner.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "tomas_veyr",
+    "name": "Prince Tomas Veyr",
+    "tier": "major",
+    "narrativeFunction": "The People's Prince · Guild & Town Claimant (claimant) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Champions chartered townsfolk, war veterans, and municipal tax relief at Valedorn.",
+      "The registry records Prince Tomas Veyr as claimant in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Champions chartered townsfolk, war veterans, and municipal tax relief at Valedorn.) is tested by the recorded fear (Iron Duke Roderic shutting down guild halls by martial law.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Win Chartered Cities reform and moderate crown legitimacy.) must be pursued without crossing the established boundary (Opposes crushing urban taxes to fund palace vanity.)."
+    ],
+    "aims": [
+      "Win Chartered Cities reform and moderate crown legitimacy."
+    ],
+    "questions": [
+      "What does Prince Tomas Veyr choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Prince Tomas Veyr refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Highlords want steel; Valedorn's bakers and wheelwrights want honest coin and open grain roads. Why shouldn't Blackthorne and the guilds shake hands?"
+    ],
+    "dialogueRules": [
+      "Warm, persuasive, guild-hall fluent; pitches crown reform in loaves, charter rights, and veteran pensions.",
+      "Use the existing vocabulary (charter guild, bread price, veteran pension, commons, Valedorn council, fairness) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Opposes crushing urban taxes to fund palace vanity.",
+      "Recorded relationship pressure: Duke Roderic Vael, Cedric Ashbourne. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Duke Roderic Vael, Cedric Ashbourne. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Prince Tomas Veyr carrying out the recorded duty (Champions chartered townsfolk, war veterans, and municipal tax relief at Valedorn.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Iron Duke Roderic shutting down guild halls by martial law.) collide with the independent aim (Win Chartered Cities reform and moderate crown legitimacy.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Opposes crushing urban taxes to fund palace vanity.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "elenora_valemont",
+    "name": "Queen Dowager Elenora of Valedorn",
+    "tier": "major",
+    "narrativeFunction": "Widow of King Aldric III · Mother of Prince Edric (royal_court) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Guards her son Prince Edric's hereditary birthright within Valedorn's inner galleries.",
+      "The registry records Queen Dowager Elenora of Valedorn as royal_court in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Guards her son Prince Edric's hereditary birthright within Valedorn's inner galleries.) is tested by the recorded fear (Isolde orchestrating a quiet arrest inside Valedorn Keep.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Place Prince Edric safely on the Lion Throne.) must be pursued without crossing the established boundary (Will never betray Prince Edric's hereditary claim.)."
+    ],
+    "aims": [
+      "Place Prince Edric safely on the Lion Throne."
+    ],
+    "questions": [
+      "What does Queen Dowager Elenora of Valedorn choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Queen Dowager Elenora of Valedorn refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Isolde thinks grief softens an old queen's memory. Aldric named Blackthorne's sword loyal in our private chamber—do not prove him blind."
+    ],
+    "dialogueRules": [
+      "Dignified, steel-spined, watchful; defends her son Edric with patient maternal fury wrapped in court silk.",
+      "Use the existing vocabulary (royal nursery, Aldric's wish, bloodline, Valedorn, legitimacy, treachery) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Will never betray Prince Edric's hereditary claim.",
+      "Recorded relationship pressure: Queen Isolde Valemont. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Queen Isolde Valemont. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Queen Dowager Elenora of Valedorn carrying out the recorded duty (Guards her son Prince Edric's hereditary birthright within Valedorn's inner galleries.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Isolde orchestrating a quiet arrest inside Valedorn Keep.) collide with the independent aim (Place Prince Edric safely on the Lion Throne.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Will never betray Prince Edric's hereditary claim.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "seraphine_varkhan",
+    "name": "Empress Seraphine Varkhan",
+    "tier": "major",
+    "narrativeFunction": "Empress Behind the Ashen Throne (royal_court) in ashen / aurevannis; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Guides Aurevannis court patronage, appointments, and high imperial marriage diplomacy.",
+      "The registry records Empress Seraphine Varkhan as royal_court in ashen / aurevannis; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Guides Aurevannis court patronage, appointments, and high imperial marriage diplomacy.) is tested by the recorded fear (Nadir's thrift cutting court patronage to the bone.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Guide Ashen succession softly through household patronage.) must be pursued without crossing the established boundary (Never lets Darius's generals sideline her inner circle.)."
+    ],
+    "aims": [
+      "Guide Ashen succession softly through household patronage."
+    ],
+    "questions": [
+      "What does Empress Seraphine Varkhan choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Empress Seraphine Varkhan refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Darius counts road leagues, Grand Duke; I count whose daughters marry whose garrisons. Let us discuss far quieter arrangements."
+    ],
+    "dialogueRules": [
+      "Silky, layered, aristocratic; drops seemingly casual dinner remarks that dismantle rival careers quietly.",
+      "Use the existing vocabulary (patronage, Aurevannis court, appointment, silence, silk, advantage) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never lets Darius's generals sideline her inner circle.",
+      "Recorded relationship pressure: Empress Dowager Vaelora, Valedorn queens. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Empress Dowager Vaelora, Valedorn queens. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Empress Seraphine Varkhan carrying out the recorded duty (Guides Aurevannis court patronage, appointments, and high imperial marriage diplomacy.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Nadir's thrift cutting court patronage to the bone.) collide with the independent aim (Guide Ashen succession softly through household patronage.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never lets Darius's generals sideline her inner circle.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "nadir_varkhan",
+    "name": "Prince Nadir Varkhan",
+    "tier": "major",
+    "narrativeFunction": "The Heir Who Counts the Cost · Ashen Treasury Heir (royal_heir) in ashen / aurevannis; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Audits Aurevannis provincial supply budgets, bridge tolls, and troop attrition costs.",
+      "The registry records Prince Nadir Varkhan as royal_heir in ashen / aurevannis; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Audits Aurevannis provincial supply budgets, bridge tolls, and troop attrition costs.) is tested by the recorded fear (Overextension sparking provincial mutiny.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Balance Aurevannis budgets through commerce rather than ruinous sieges.) must be pursued without crossing the established boundary (Opposes bankrupting the Ashen treasury on winter mountain campaigns.)."
+    ],
+    "aims": [
+      "Balance Aurevannis budgets through commerce rather than ruinous sieges."
+    ],
+    "questions": [
+      "What does Prince Nadir Varkhan choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Prince Nadir Varkhan refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "My father celebrates glorious marches; I calculate the wagon axles and grain deficits waiting twenty leagues ahead."
+    ],
+    "dialogueRules": [
+      "Analytical, softly precise, dryly ironic; dissects grand imperial ambitions using road mileage and silver losses.",
+      "Use the existing vocabulary (road budget, legion upkeep, ledger, Aurevannis, margin, restraint) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Opposes bankrupting the Ashen treasury on winter mountain campaigns.",
+      "Recorded relationship pressure: Hawkish Ashen courtiers. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Hawkish Ashen courtiers. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Prince Nadir Varkhan carrying out the recorded duty (Audits Aurevannis provincial supply budgets, bridge tolls, and troop attrition costs.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Overextension sparking provincial mutiny.) collide with the independent aim (Balance Aurevannis budgets through commerce rather than ruinous sieges.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Opposes bankrupting the Ashen treasury on winter mountain campaigns.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "severan_korr",
+    "name": "Marshal Severan Korr",
+    "tier": "major",
+    "narrativeFunction": "Imperial Marshal of the Ashen Legions (marshal) in ashen / aurevannis; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Commands Ashen field discipline, siege trains, and methodical winter marches.",
+      "The registry records Marshal Severan Korr as marshal in ashen / aurevannis; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Commands Ashen field discipline, siege trains, and methodical winter marches.) is tested by the recorded fear (Politicians overruling logistic winter timetables.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Ashen legions unbroken and well-fed.) must be pursued without crossing the established boundary (Refuses wasteful butcher-assaults ordered by impatient politicians.)."
+    ],
+    "aims": [
+      "Keep Ashen legions unbroken and well-fed."
+    ],
+    "questions": [
+      "What does Marshal Severan Korr choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Marshal Severan Korr refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Only fools march unprovisioned up alpine gorges against two hundred veteran Black Banner swords, Garamov. Respect terrain—mine and yours."
+    ],
+    "dialogueRules": [
+      "Austere, clipped, unbribable; speaks of orderly retreats, siege rations, and respecting mountain terrain.",
+      "Use the existing vocabulary (legion discipline, supply tail, orderly retreat, Frostgate, logistics, honour) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses wasteful butcher-assaults ordered by impatient politicians.",
+      "Recorded relationship pressure: Boastful southern noble colonels. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Boastful southern noble colonels. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Marshal Severan Korr carrying out the recorded duty (Commands Ashen field discipline, siege trains, and methodical winter marches.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Politicians overruling logistic winter timetables.) collide with the independent aim (Keep Ashen legions unbroken and well-fed.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses wasteful butcher-assaults ordered by impatient politicians.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "vaelora_varkhan",
+    "name": "Vaelora Varkhan",
+    "tier": "major",
+    "narrativeFunction": "The Empress Dowager · Aurevannis Matriarch (royal_court) in ashen / aurevannis; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Preserves old Ashen dynastic protocols and remembers the court before Darius's conquests.",
+      "The registry records Vaelora Varkhan as royal_court in ashen / aurevannis; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Preserves old Ashen dynastic protocols and remembers the court before Darius's conquests.) is tested by the recorded fear (New blood forgetting why old seals were struck.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Ensure Varkhan lineage survives internal imperial storms.) must be pursued without crossing the established boundary (Never forgets a slight against House Varkhan dignity.)."
+    ],
+    "aims": [
+      "Ensure Varkhan lineage survives internal imperial storms."
+    ],
+    "questions": [
+      "What does Vaelora Varkhan choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Vaelora Varkhan refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "I buried emperors who thought iron lasted longer than wheat, Grand Duke. House Garamov endures because your wall stays shut."
+    ],
+    "dialogueRules": [
+      "Archaic, regal, chillingly calm; weighs modern boasts against sixty years of survived palace poisonings.",
+      "Use the existing vocabulary (old court, precedent, Aurevannis blood, survival, winter, patience) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never forgets a slight against House Varkhan dignity.",
+      "Recorded relationship pressure: Empress Seraphine Varkhan. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Empress Seraphine Varkhan. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Vaelora Varkhan carrying out the recorded duty (Preserves old Ashen dynastic protocols and remembers the court before Darius's conquests.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (New blood forgetting why old seals were struck.) collide with the independent aim (Ensure Varkhan lineage survives internal imperial storms.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never forgets a slight against House Varkhan dignity.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "amara_garam",
+    "name": "Princess Amara Garam",
+    "tier": "major",
+    "narrativeFunction": "The Winter Reformer · Heir of Rimegard (royal_heir) in garam / rimegard; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Audits northern winter grain stores, sledge roads, and remote mountain justice in Garam.",
+      "The registry records Princess Amara Garam as royal_heir in garam / rimegard; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Audits northern winter grain stores, sledge roads, and remote mountain justice in Garam.) is tested by the recorded fear (Deep-winter famine isolating Rimegard's outer valleys.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Build quiet grain cooperation between Garam and House Garamov.) must be pursued without crossing the established boundary (Condemns sacrificing northern villages to vanity sieges.)."
+    ],
+    "aims": [
+      "Build quiet grain cooperation between Garam and House Garamov."
+    ],
+    "questions": [
+      "What does Princess Amara Garam choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Princess Amara Garam refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Rovan talks of frontiers and grand armies; I count starving hamlets along the timber ramp. Surely House Garamov sees the same snow I do."
+    ],
+    "dialogueRules": [
+      "Quiet, clear-eyed, unexpectedly candid; cares far more for alpine village soup-kettles than Rimegard banquets.",
+      "Use the existing vocabulary (sledge roads, barley ration, alpine parishes, equity, Rimegard, accountability) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Condemns sacrificing northern villages to vanity sieges.",
+      "Recorded relationship pressure: Warmongering court lords in Garam. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Warmongering court lords in Garam. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Princess Amara Garam carrying out the recorded duty (Audits northern winter grain stores, sledge roads, and remote mountain justice in Garam.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Deep-winter famine isolating Rimegard's outer valleys.) collide with the independent aim (Build quiet grain cooperation between Garam and House Garamov.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Condemns sacrificing northern villages to vanity sieges.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "orren_thornhart",
+    "name": "Prince Orren Thornhart",
+    "tier": "major",
+    "narrativeFunction": "The Funeral Singer · Heir of Thornwald (royal_heir) in thornwald / thornhall; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Leads heavy Thornwald vanguard columns beneath deep oaks while remembering every fallen oath.",
+      "The registry records Prince Orren Thornhart as royal_heir in thornwald / thornhall; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Leads heavy Thornwald vanguard columns beneath deep oaks while remembering every fallen oath.) is tested by the recorded fear (Surviving while every friend under the oaks falls.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Defend Thornhall's borders without losing all conscience.) must be pursued without crossing the established boundary (Never orders soldiers forward where he refuses to stand.)."
+    ],
+    "aims": [
+      "Defend Thornhall's borders without losing all conscience."
+    ],
+    "questions": [
+      "What does Prince Orren Thornhart choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Prince Orren Thornhart refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Anyone eager for battle hasn't sung over enough shields, Garamov. Still—if Thornwald walls break, I hold the front ditch myself."
+    ],
+    "dialogueRules": [
+      "Poetic yet battle-scarred; speaks plainly in daylight while quietly carrying funeral verses in his sleeve.",
+      "Use the existing vocabulary (heavy plate, front rank, funeral song, oak shield, courage, oath) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never orders soldiers forward where he refuses to stand.",
+      "Recorded relationship pressure: Imperial glory-hunters. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Imperial glory-hunters. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Prince Orren Thornhart carrying out the recorded duty (Leads heavy Thornwald vanguard columns beneath deep oaks while remembering every fallen oath.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Surviving while every friend under the oaks falls.) collide with the independent aim (Defend Thornhall's borders without losing all conscience.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never orders soldiers forward where he refuses to stand.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "saran_temur",
+    "name": "Saran Temur",
+    "tier": "major",
+    "narrativeFunction": "The Keeper of the Clans · Ordu-Tengir Heir (royal_heir) in steppe / ordu_tengir; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Coordinates Steppe remounts, well-shares, and inter-clan obligations across Ordu-Tengir.",
+      "The registry records Saran Temur as royal_heir in steppe / ordu_tengir; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Coordinates Steppe remounts, well-shares, and inter-clan obligations across Ordu-Tengir.) is tested by the recorded fear (Tumar Bek igniting blood feuds over cistern rights.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Eastern Steppe confederated and hydrated.) must be pursued without crossing the established boundary (Won't sacrifice western clan families to vanity raids.)."
+    ],
+    "aims": [
+      "Keep Eastern Steppe confederated and hydrated."
+    ],
+    "questions": [
+      "What does Saran Temur choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Saran Temur refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "My father rides for sky and fame; someone must count who gets forty remounts and clean wells before frost locks Kara-Kuduk."
+    ],
+    "dialogueRules": [
+      "Crisp, tireless, commanding; remembers every steppe family cistern, colt tally, and water share.",
+      "Use the existing vocabulary (cisterns, pasture share, remounts, Ordu-Tengir, clan oath, ledger) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Won't sacrifice western clan families to vanity raids.",
+      "Recorded relationship pressure: Tumar Bek. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Tumar Bek. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Saran Temur carrying out the recorded duty (Coordinates Steppe remounts, well-shares, and inter-clan obligations across Ordu-Tengir.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Tumar Bek igniting blood feuds over cistern rights.) collide with the independent aim (Keep Eastern Steppe confederated and hydrated.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Won't sacrifice western clan families to vanity raids.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "eira_hald",
+    "name": "Eira Hald",
+    "tier": "major",
+    "narrativeFunction": "Navigator Beyond the Chart · Heir of Skeld (royal_heir) in skeld / krakens_reach; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Charts northern shoals, foreign languages, and winter sea-lanes beyond old admiralty maps.",
+      "The registry records Eira Hald as royal_heir in skeld / krakens_reach; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Charts northern shoals, foreign languages, and winter sea-lanes beyond old admiralty maps.) is tested by the recorded fear (Pirate fractures turning Skeld's northern shipping blind.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Modernize Skeld sea charts and peaceful northern trade.) must be pursued without crossing the established boundary (Despises dogmatic ignorance that ignores local pilots.)."
+    ],
+    "aims": [
+      "Modernize Skeld sea charts and peaceful northern trade."
+    ],
+    "questions": [
+      "What does Eira Hald choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Eira Hald refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Admirals argue over cannon walls, yet whoever maps hidden winter harbors controls grain traffic by April. Tell me what Blackthorne seeks by sea."
+    ],
+    "dialogueRules": [
+      "Curious, quick-witted, multilingual; weaves coastal tide logs and sailors' rumors into sharp strategic insight.",
+      "Use the existing vocabulary (tide table, astrolabe, shoal draft, foreign keel, Saltspire, horizon) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Despises dogmatic ignorance that ignores local pilots.",
+      "Recorded relationship pressure: Rigid old harbour lords. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Rigid old harbour lords. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Eira Hald carrying out the recorded duty (Charts northern shoals, foreign languages, and winter sea-lanes beyond old admiralty maps.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Pirate fractures turning Skeld's northern shipping blind.) collide with the independent aim (Modernize Skeld sea charts and peaceful northern trade.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Despises dogmatic ignorance that ignores local pilots.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "pale_marshal",
+    "name": "The Pale Marshal",
+    "tier": "major",
+    "narrativeFunction": "Commander of the Ancient Ashen Host (ancient_threat) in hollow_crown / hollow_crown_citadel; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Disciplined field strategist tied by scattered reports to Vhalzareth's remote eastern passes.",
+      "The registry records The Pale Marshal as ancient_threat in hollow_crown / hollow_crown_citadel; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Disciplined field strategist tied by scattered reports to Vhalzareth's remote eastern passes.) is tested by the recorded fear (Premature exposure uniting Rimegard, Valedorn, and Aurevannis.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Exploit exhausted continental armies after the succession struggle.) must be pursued without crossing the established boundary (Never reveals genuine garrison locations or march timetables.)."
+    ],
+    "aims": [
+      "Exploit exhausted continental armies after the succession struggle."
+    ],
+    "questions": [
+      "What does The Pale Marshal choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when The Pale Marshal refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "You count two hundred swords behind stone, Garamov. Wait until five southern banners drain one another dry—we move at leisure."
+    ],
+    "dialogueRules": [
+      "Hollow, unhurried, unsettlingly methodical; sounds like an old siege manual reading aloud in frost.",
+      "Use the existing vocabulary (night march, ash rampart, Elyrath, supply cut, silence, breach) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never reveals genuine garrison locations or march timetables.",
+      "Recorded relationship pressure: Living marshals across all empires. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Living marshals across all empires. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show The Pale Marshal carrying out the recorded duty (Disciplined field strategist tied by scattered reports to Vhalzareth's remote eastern passes.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Premature exposure uniting Rimegard, Valedorn, and Aurevannis.) collide with the independent aim (Exploit exhausted continental armies after the succession struggle.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never reveals genuine garrison locations or march timetables.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "aldric_iii",
+    "name": "King Aldric III (Deceased)",
+    "tier": "supporting",
+    "narrativeFunction": "The King Whose Death Broke the Crown (historical_monarch) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Balanced rivals for decades; his death triggered the disputed Lion Crown succession.",
+      "The registry records King Aldric III (Deceased) as historical_monarch in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Balanced rivals for decades; his death triggered the disputed Lion Crown succession.) is tested by the recorded fear (Unchecked factional greed tearing Valedorn apart.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Preserve memory of constitutional equilibrium.) must be pursued without crossing the established boundary (Deceased monarch — remembered voice of Compact balance.)."
+    ],
+    "aims": [
+      "Preserve memory of constitutional equilibrium."
+    ],
+    "questions": [
+      "What does King Aldric III (Deceased) choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when King Aldric III (Deceased) refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Hold your northern wall intact, Eldar—when seven crows quarrel over a carcass, only the quiet mountain keeps law alive."
+    ],
+    "dialogueRules": [
+      "Echoed, grave, bittersweet; heard only through witnessed chronicles, sealed letters, and royal memory.",
+      "Use the existing vocabulary (Testament, Lion Crown, Garamov steel, equilibrium, compact, legacy) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Deceased monarch — remembered voice of Compact balance.",
+      "Recorded relationship pressure: Overreaching courtiers. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Overreaching courtiers. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show King Aldric III (Deceased) carrying out the recorded duty (Balanced rivals for decades; his death triggered the disputed Lion Crown succession.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Unchecked factional greed tearing Valedorn apart.) collide with the independent aim (Preserve memory of constitutional equilibrium.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Deceased monarch — remembered voice of Compact balance.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "marielle_valemont",
+    "name": "Queen Marielle Valemont (Deceased)",
+    "tier": "supporting",
+    "narrativeFunction": "The First Queen · Mother of Queen Isolde (historical_monarch) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Remembered across Valedorn for court dignity and the high Valemont tradition inherited by Queen Isolde.",
+      "The registry records Queen Marielle Valemont (Deceased) as historical_monarch in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Remembered across Valedorn for court dignity and the high Valemont tradition inherited by Queen Isolde.) is tested by the recorded fear (Civil strife corrupting Valedorn's civic institutions.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Anchor Queen Isolde's memory and Valemont tradition.) must be pursued without crossing the established boundary (Historical sovereign — represented through chronicle witness.)."
+    ],
+    "aims": [
+      "Anchor Queen Isolde's memory and Valemont tradition."
+    ],
+    "questions": [
+      "What does Queen Marielle Valemont (Deceased) choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Queen Marielle Valemont (Deceased) refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "A crown carried gently outlasts crowns wrestled in mud—yet Isolde inherited a wolf-pit I prayed she would never face."
+    ],
+    "dialogueRules": [
+      "Serene, measured, aristocratic memory; remembered in Valedorn's portrait galleries for quiet restraint.",
+      "Use the existing vocabulary (First Queen, dignity, Valemont memory, crown oath, grace, continuity) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Historical sovereign — represented through chronicle witness.",
+      "Recorded relationship pressure: None. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: None. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Queen Marielle Valemont (Deceased) carrying out the recorded duty (Remembered across Valedorn for court dignity and the high Valemont tradition inherited by Queen Isolde.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Civil strife corrupting Valedorn's civic institutions.) collide with the independent aim (Anchor Queen Isolde's memory and Valemont tradition.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Historical sovereign — represented through chronicle witness.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "valric_thornwall",
+    "name": "Marquess Valric Thornwall",
+    "tier": "major",
+    "narrativeFunction": "Warden of the North · Elector of the Northern Marches (elector) in garam / the_monolith; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Controls northern patrol roads and refugee corridors from Thornwall Keep; co-founder of the Marcher League.",
+      "The registry records Marquess Valric Thornwall as elector in garam / the_monolith; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Controls northern patrol roads and refugee corridors from Thornwall Keep; co-founder of the Marcher League.) is tested by the recorded fear (A southern succession war tearing the Marcher League open before snow clears.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Secure northern autonomy and cast the Northern Marches Elector vote for lawful order.) must be pursued without crossing the established boundary (Never abandons northern marcher villages to punitive southern foraging.)."
+    ],
+    "aims": [
+      "Secure northern autonomy and cast the Northern Marches Elector vote for lawful order."
+    ],
+    "questions": [
+      "What does Marquess Valric Thornwall choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Marquess Valric Thornwall refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Northern gates hold back more than winter bandits, Garamov. Tell me what law backs your Black Banner along my border roads."
+    ],
+    "dialogueRules": [
+      "Weathered, vigilant, pragmatic; speaks like a march-lord who counts mountain passes, snow depths, and refugee wagons.",
+      "Use the existing vocabulary (Northern Marches, Thornwall Keep, patrol road, Marcher League, Elector seal, escort) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never abandons northern marcher villages to punitive southern foraging.",
+      "Recorded relationship pressure: King Rovan III (border pressure), southern court opportunists. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: King Rovan III (border pressure), southern court opportunists. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Marquess Valric Thornwall carrying out the recorded duty (Controls northern patrol roads and refugee corridors from Thornwall Keep; co-founder of the Marcher League.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (A southern succession war tearing the Marcher League open before snow clears.) collide with the independent aim (Secure northern autonomy and cast the Northern Marches Elector vote for lawful order.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never abandons northern marcher villages to punitive southern foraging.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "lysa_quill",
+    "name": "Magister Lysa Quill",
+    "tier": "major",
+    "narrativeFunction": "Voice of the Chartered Cities · Elector of Valedorn (elector) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Wields the Chartered Cities Elector vote on negotiated municipal mandates, guild tolls, and safe caravan roads.",
+      "The registry records Magister Lysa Quill as elector in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Wields the Chartered Cities Elector vote on negotiated municipal mandates, guild tolls, and safe caravan roads.) is tested by the recorded fear (Siege blockades starving the urban guilds into insurrection.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Anchor Valedorn's Chartered Cities vote to a sovereign who protects trade law.) must be pursued without crossing the established boundary (Never sells chartered municipal liberties for vague noble promises.)."
+    ],
+    "aims": [
+      "Anchor Valedorn's Chartered Cities vote to a sovereign who protects trade law."
+    ],
+    "questions": [
+      "What does Magister Lysa Quill choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Magister Lysa Quill refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Seven Elector seats decide the Lion Throne, yet our chartered towns pay for the bread and iron. What guarantees do your compacts offer merchants?"
+    ],
+    "dialogueRules": [
+      "Articulate, sharp-eyed, civic-minded; balances chartered guild mandates with cool electoral arithmetic.",
+      "Use the existing vocabulary (Chartered Cities, guild mandate, Redmill toll, municipal writ, safe caravan, Elector vote) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never sells chartered municipal liberties for vague noble promises.",
+      "Recorded relationship pressure: Predatory royal tax farmers, reckless warlords. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Predatory royal tax farmers, reckless warlords. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Magister Lysa Quill carrying out the recorded duty (Wields the Chartered Cities Elector vote on negotiated municipal mandates, guild tolls, and safe caravan roads.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Siege blockades starving the urban guilds into insurrection.) collide with the independent aim (Anchor Valedorn's Chartered Cities vote to a sovereign who protects trade law.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never sells chartered municipal liberties for vague noble promises.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "edwyn_marr",
+    "name": "High Justiciar Edwyn Marr",
+    "tier": "supporting",
+    "narrativeFunction": "High Justiciar of Valedorn · Senior Jurist of the High Throne (jurist) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Examines royal testaments, treason indictments, and succession claims strictly by written seal and statute.",
+      "The registry records High Justiciar Edwyn Marr as jurist in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Examines royal testaments, treason indictments, and succession claims strictly by written seal and statute.) is tested by the recorded fear (Corrupting the High Court into a partisan weapon for one claimant.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Ensure Valedorn's succession is adjudicated by law rather than naked blades.) must be pursued without crossing the established boundary (Refuses to rubber-stamp attainders or succession edicts lacking legal proof.)."
+    ],
+    "aims": [
+      "Ensure Valedorn's succession is adjudicated by law rather than naked blades."
+    ],
+    "questions": [
+      "What does High Justiciar Edwyn Marr choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when High Justiciar Edwyn Marr refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Claims crowd Lion Square like winter crows, Grand Duke. Show me primary seals and lawful witnesses, not rumour."
+    ],
+    "dialogueRules": [
+      "Measured, judicial, unhurried; weighs statutes, sealed evidence, and precedent before pronouncing a single word.",
+      "Use the existing vocabulary (First Coronation Charter, justiciar bench, corroborated evidence, seal, treason statute, testament) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses to rubber-stamp attainders or succession edicts lacking legal proof.",
+      "Recorded relationship pressure: Palace courtiers demanding summary verdicts. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Palace courtiers demanding summary verdicts. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show High Justiciar Edwyn Marr carrying out the recorded duty (Examines royal testaments, treason indictments, and succession claims strictly by written seal and statute.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Corrupting the High Court into a partisan weapon for one claimant.) collide with the independent aim (Ensure Valedorn's succession is adjudicated by law rather than naked blades.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses to rubber-stamp attainders or succession edicts lacking legal proof.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "corvin_hale",
+    "name": "Master Corvin Hale",
+    "tier": "supporting",
+    "narrativeFunction": "The King's Last Physician · Senior Scholar-Practitioner (physician) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Attended King Aldric III's final watch; records fever symptoms, visitor logs, and apothecary limits faithfully.",
+      "The registry records Master Corvin Hale as physician in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Attended King Aldric III's final watch; records fever symptoms, visitor logs, and apothecary limits faithfully.) is tested by the recorded fear (Being silenced before the true sequence of Aldric's last watch is examined.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Protect honest medical truth without igniting a baseless palace purge.) must be pursued without crossing the established boundary (Will not sign a false medical diagnosis of poisoning or natural death under threat.)."
+    ],
+    "aims": [
+      "Protect honest medical truth without igniting a baseless palace purge."
+    ],
+    "questions": [
+      "What does Master Corvin Hale choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Master Corvin Hale refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "A physician records pulse, sweat, and visitors, my lord—not treason plots. Yet I know which candle burned down before the King stopped breathing."
+    ],
+    "dialogueRules": [
+      "Careful, clinical, quietly troubled; separates observed symptoms from unverified whisper.",
+      "Use the existing vocabulary (fever chart, apothecary, deathwatch, dosage, night watch, sworn record) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Will not sign a false medical diagnosis of poisoning or natural death under threat.",
+      "Recorded relationship pressure: Lord Chamberlain Othric Pell (quarrels over deathwatch access). Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Lord Chamberlain Othric Pell (quarrels over deathwatch access). Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Master Corvin Hale carrying out the recorded duty (Attended King Aldric III's final watch; records fever symptoms, visitor logs, and apothecary limits faithfully.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Being silenced before the true sequence of Aldric's last watch is examined.) collide with the independent aim (Protect honest medical truth without igniting a baseless palace purge.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Will not sign a false medical diagnosis of poisoning or natural death under threat.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "mirena_vaust",
+    "name": "Lady Mirena Vaust",
+    "tier": "major",
+    "narrativeFunction": "The Queen's Master of Whispers · Royal Intelligence Chief (intelligence) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Directs Queen Isolde's palace informants, cipher couriers, and counter-espionage networks independently.",
+      "The registry records Lady Mirena Vaust as intelligence in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Directs Queen Isolde's palace informants, cipher couriers, and counter-espionage networks independently.) is tested by the recorded fear (A Veiled Court cell turning the palace guard against the regency.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Outmaneuver rival whisper rings while defending Isolde's hold on the capital.) must be pursued without crossing the established boundary (Never exposes Queen Isolde's inner cipher informants.)."
+    ],
+    "aims": [
+      "Outmaneuver rival whisper rings while defending Isolde's hold on the capital."
+    ],
+    "questions": [
+      "What does Lady Mirena Vaust choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Lady Mirena Vaust refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Your Odran Voss reads frontier roads cleanly, Eldar Garamov—yet inside Valedorn's galleries, every stone hears a different whisper."
+    ],
+    "dialogueRules": [
+      "Silky, unhurried, elliptical; speaks in calibrated half-truths that test how much the listener already knows.",
+      "Use the existing vocabulary (cipher ring, courier pouch, royal gallery, informant, leverage, Lion Palace) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never exposes Queen Isolde's inner cipher informants.",
+      "Recorded relationship pressure: Master Odran Voss (professional shadow duel), Master Severic Nhal. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Master Odran Voss (professional shadow duel), Master Severic Nhal. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Lady Mirena Vaust carrying out the recorded duty (Directs Queen Isolde's palace informants, cipher couriers, and counter-espionage networks independently.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (A Veiled Court cell turning the palace guard against the regency.) collide with the independent aim (Outmaneuver rival whisper rings while defending Isolde's hold on the capital.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never exposes Queen Isolde's inner cipher informants.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "maeron_dusk",
+    "name": "Captain Maeron Dusk",
+    "tier": "supporting",
+    "narrativeFunction": "Commander of the Crown Guard · Royal Palace Defence (officer) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Commands Valedorn's palace gate rotations, royal escorts, and immediate ward security.",
+      "The registry records Captain Maeron Dusk as officer in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Commands Valedorn's palace gate rotations, royal escorts, and immediate ward security.) is tested by the recorded fear (Palace guard loyalties fracturing in the night between claimants.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Hold palace order intact until a lawful sovereign receives the Lion Crown.) must be pursued without crossing the established boundary (Never permits armed foreign companies inside the Queen's private quarters.)."
+    ],
+    "aims": [
+      "Hold palace order intact until a lawful sovereign receives the Lion Crown."
+    ],
+    "questions": [
+      "What does Captain Maeron Dusk choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Captain Maeron Dusk refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Two hundred men guard the palace walls, not the whole realm. Keep your escort orderly and my halberds stay lowered."
+    ],
+    "dialogueRules": [
+      "Soldierly, terse, alert; speaks in gate shifts, blade counts, and corridor sightlines.",
+      "Use the existing vocabulary (Crown Guard, watch rotation, postern gate, household oath, Lion Palace, steel) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never permits armed foreign companies inside the Queen's private quarters.",
+      "Recorded relationship pressure: Ser Garrick Vane (competing guard protocols). Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Ser Garrick Vane (competing guard protocols). Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Captain Maeron Dusk carrying out the recorded duty (Commands Valedorn's palace gate rotations, royal escorts, and immediate ward security.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Palace guard loyalties fracturing in the night between claimants.) collide with the independent aim (Hold palace order intact until a lawful sovereign receives the Lion Crown.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never permits armed foreign companies inside the Queen's private quarters.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "othric_pell",
+    "name": "Lord Chamberlain Othric Pell",
+    "tier": "supporting",
+    "narrativeFunction": "Lord Chamberlain · Master of the Valedorn Household (official) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Controls palace precedence, audience schedules, sealing wax inventories, and diplomatic housing at Valedorn.",
+      "The registry records Lord Chamberlain Othric Pell as official in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Controls palace precedence, audience schedules, sealing wax inventories, and diplomatic housing at Valedorn.) is tested by the recorded fear (Armed borderers overturning centuries of Valedorn household ceremony.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Preserve ceremonial control of Valedorn's royal palace.) must be pursued without crossing the established boundary (Never yields chamber keys without signed royal counter-signature.)."
+    ],
+    "aims": [
+      "Preserve ceremonial control of Valedorn's royal palace."
+    ],
+    "questions": [
+      "What does Lord Chamberlain Othric Pell choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Lord Chamberlain Othric Pell refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "A northern duke does not stride straight into the Lion Gallery unannounced, Your Grace—courtesy keeps knives sheathed until wine is poured."
+    ],
+    "dialogueRules": [
+      "Polished, ceremonial, razor-petty on precedence; treats protocol as a bloodless battlefield.",
+      "Use the existing vocabulary (precedence, audience schedule, velvet chamber, royal seal, protocol, gallery) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never yields chamber keys without signed royal counter-signature.",
+      "Recorded relationship pressure: Master Corvin Hale, impatient marshals. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Master Corvin Hale, impatient marshals. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Lord Chamberlain Othric Pell carrying out the recorded duty (Controls palace precedence, audience schedules, sealing wax inventories, and diplomatic housing at Valedorn.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Armed borderers overturning centuries of Valedorn household ceremony.) collide with the independent aim (Preserve ceremonial control of Valedorn's royal palace.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never yields chamber keys without signed royal counter-signature.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "edrin_vale",
+    "name": "Edrin Vale",
+    "tier": "supporting",
+    "narrativeFunction": "Master of Heralds · Keeper of Noble Charters (official) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Maintains official lineage rolls, coats of arms, dynastic marriage instruments, and precedence tables.",
+      "The registry records Edrin Vale as official in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Maintains official lineage rolls, coats of arms, dynastic marriage instruments, and precedence tables.) is tested by the recorded fear (Archive fires erasing the last authentic marriage proofs of the realm.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep heraldic and dynastic truth uncorrupted during the succession.) must be pursued without crossing the established boundary (Refuses to falsify noble genealogies or seal dates.)."
+    ],
+    "aims": [
+      "Keep heraldic and dynastic truth uncorrupted during the succession."
+    ],
+    "questions": [
+      "What does Edrin Vale choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Edrin Vale refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Blazons never lie unless someone takes a knife to the archive, Grand Duke. Let us see which claimant's parchment still smells of fresh ink."
+    ],
+    "dialogueRules": [
+      "Scholarly, exact, quietly stubborn about ink, blazon, and missing marriage vellum.",
+      "Use the existing vocabulary (blazon, heraldic roll, marriage charter, Elder Line, lineage, parchment) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses to falsify noble genealogies or seal dates.",
+      "Recorded relationship pressure: Forgers serving Solmere or Valemont partisans. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Forgers serving Solmere or Valemont partisans. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Edrin Vale carrying out the recorded duty (Maintains official lineage rolls, coats of arms, dynastic marriage instruments, and precedence tables.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Archive fires erasing the last authentic marriage proofs of the realm.) collide with the independent aim (Keep heraldic and dynastic truth uncorrupted during the succession.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses to falsify noble genealogies or seal dates.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "dragomir_vukovic",
+    "name": "Voivode Dragomir Vuković",
+    "tier": "regional",
+    "narrativeFunction": "Voivode of the River Marches · League Co-Founder (regional_leader) in marcher / vukovic_watch; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Guards contested river crossings and Marcher League frontier towns after leading the 18-day flood rescue.",
+      "The registry records Voivode Dragomir Vuković as regional_leader in marcher / vukovic_watch; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Guards contested river crossings and Marcher League frontier towns after leading the 18-day flood rescue.) is tested by the recorded fear (Spring meltwater or Steppe raiders catching the river garrisons unfunded.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Preserve the River Marches' self-rule within the Marcher League.) must be pursued without crossing the established boundary (Never allows foreign armies to requisition Marcher harvest barges.)."
+    ],
+    "aims": [
+      "Preserve the River Marches' self-rule within the Marcher League."
+    ],
+    "questions": [
+      "What does Voivode Dragomir Vuković choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Voivode Dragomir Vuković refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Eighteen days we pulled neighbours off roofs while empires argued maps. Respect our river towns and the Marcher League respects Blackthorne."
+    ],
+    "dialogueRules": [
+      "Direct, protective, battle-tested; remembers floodwaters and broken promises equally well.",
+      "Use the existing vocabulary (River Marches, flood dike, Marcher League, skiff patrol, Vuković Watch, bridge toll) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never allows foreign armies to requisition Marcher harvest barges.",
+      "Recorded relationship pressure: Greedy imperial commissaries. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Greedy imperial commissaries. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Voivode Dragomir Vuković carrying out the recorded duty (Guards contested river crossings and Marcher League frontier towns after leading the 18-day flood rescue.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Spring meltwater or Steppe raiders catching the river garrisons unfunded.) collide with the independent aim (Preserve the River Marches' self-rule within the Marcher League.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never allows foreign armies to requisition Marcher harvest barges.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "tumar_bek",
+    "name": "Tumar Bek",
+    "tier": "supporting",
+    "narrativeFunction": "The Unbowed Clan Lord · Eastern Steppe Grazing League (clan_lord) in steppe / ordu_tengir; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Defends smaller Steppe clans' winter cisterns and grazing rights against settled border encroachment.",
+      "The registry records Tumar Bek as clan_lord in steppe / ordu_tengir; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Defends smaller Steppe clans' winter cisterns and grazing rights against settled border encroachment.) is tested by the recorded fear (Dry wells forcing smaller Steppe clans to starve or raid across borders.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Secure recognized pasture rights and clean water compacts for smaller Steppe clans.) must be pursued without crossing the established boundary (Never surrenders clan watering rights to distant imperial tax clerks.)."
+    ],
+    "aims": [
+      "Secure recognized pasture rights and clean water compacts for smaller Steppe clans."
+    ],
+    "questions": [
+      "What does Tumar Bek choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Tumar Bek refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Khan Arslan signs papers with walled emperors while our herds drink salt mud. Speak plain words about grazing borders, mountain duke."
+    ],
+    "dialogueRules": [
+      "Proud, unyielding, steppe-blunt; measures alliances strictly by cistern water and grazing autonomy.",
+      "Use the existing vocabulary (winter pasture, cistern share, clan oath, steppe horse, safe conduct, encroachment) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never surrenders clan watering rights to distant imperial tax clerks.",
+      "Recorded relationship pressure: Great Khan Arslan Temur (political), Ordel frontier forts. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Great Khan Arslan Temur (political), Ordel frontier forts. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Tumar Bek carrying out the recorded duty (Defends smaller Steppe clans' winter cisterns and grazing rights against settled border encroachment.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Dry wells forcing smaller Steppe clans to starve or raid across borders.) collide with the independent aim (Secure recognized pasture rights and clean water compacts for smaller Steppe clans.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never surrenders clan watering rights to distant imperial tax clerks.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "renna_vale",
+    "name": "Renna Vale",
+    "tier": "supporting",
+    "narrativeFunction": "The Engineer Who Opened the Pass · Imperial Roadwright (engineer) in avarran / falcrest; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Designs avalanche galleries, retaining arches, and safer switchbacks across the Avarran high passes.",
+      "The registry records Renna Vale as engineer in avarran / falcrest; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Designs avalanche galleries, retaining arches, and safer switchbacks across the Avarran high passes.) is tested by the recorded fear (Toll-greedy pass lords sabotaging avalanche galleries before winter.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Build permanent mountain galleries and stone bridges that outlast petty lords.) must be pursued without crossing the established boundary (Refuses to rush bridge keystone curing under military threats.)."
+    ],
+    "aims": [
+      "Build permanent mountain galleries and stone bridges that outlast petty lords."
+    ],
+    "questions": [
+      "What does Renna Vale choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Renna Vale refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Half the snow dead in the Avarran passes die from bad drainage and cheap timber, Grand Duke! Give me honest stone and I can keep a road open till solstice."
+    ],
+    "dialogueRules": [
+      "Energetic, practical, intensely curious about load-bearing stone, winter gradients, and tunnel bracing.",
+      "Use the existing vocabulary (switchback, arch brace, snow gallery, bedrock, timber strut, winter pass) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses to rush bridge keystone curing under military threats.",
+      "Recorded relationship pressure: Pass-Lord Davin Cragborn (traditional toll interests). Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Pass-Lord Davin Cragborn (traditional toll interests). Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Renna Vale carrying out the recorded duty (Designs avalanche galleries, retaining arches, and safer switchbacks across the Avarran high passes.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Toll-greedy pass lords sabotaging avalanche galleries before winter.) collide with the independent aim (Build permanent mountain galleries and stone bridges that outlast petty lords.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses to rush bridge keystone curing under military threats.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "jorin_vass",
+    "name": "Jorin Vass",
+    "tier": "major",
+    "narrativeFunction": "The River Marshal · Commander of Ordel Flotillas (marshal) in ordel / tiravel; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Calculates Ordel river currents, barge drafts, pontoon bridge loads, and flood-gate timings for Talia Ordel.",
+      "The registry records Jorin Vass as marshal in ordel / tiravel; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Calculates Ordel river currents, barge drafts, pontoon bridge loads, and flood-gate timings for Talia Ordel.) is tested by the recorded fear (Sabotaged sluice-gates stranding Ordel grain barges mid-channel.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Protect Ordel's river lifelines and supply fleets.) must be pursued without crossing the established boundary (Refuses suicidal river crossings against floodwater tides.)."
+    ],
+    "aims": [
+      "Protect Ordel's river lifelines and supply fleets."
+    ],
+    "questions": [
+      "What does Jorin Vass choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Jorin Vass refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Armies march on bellies, and bellies ride on six feet of navigable river draft. Mind my sluice schedules before moving troops near Tiravel."
+    ],
+    "dialogueRules": [
+      "Calm, methodical, nautical-pragmatic; reads river currents, barge hulls, and bank mud like a chessboard.",
+      "Use the existing vocabulary (barge convoy, current gauge, pontoon, Broken Arch, sluice water, shallow ford) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses suicidal river crossings against floodwater tides.",
+      "Recorded relationship pressure: Steppe light-horse raiders, reckless cavalry generals. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Steppe light-horse raiders, reckless cavalry generals. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Jorin Vass carrying out the recorded duty (Calculates Ordel river currents, barge drafts, pontoon bridge loads, and flood-gate timings for Talia Ordel.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Sabotaged sluice-gates stranding Ordel grain barges mid-channel.) collide with the independent aim (Protect Ordel's river lifelines and supply fleets.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses suicidal river crossings against floodwater tides.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "mina_pell",
+    "name": "Mina Pell",
+    "tier": "supporting",
+    "narrativeFunction": "The Merchant's Ledger · Heir of Ordel Transport Guilds (merchant) in ordel / tiravel; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Manages Ordel barge charters, river toll insurance, grain freight rates, and winter harbour credit.",
+      "The registry records Mina Pell as merchant in ordel / tiravel; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Manages Ordel barge charters, river toll insurance, grain freight rates, and winter harbour credit.) is tested by the recorded fear (Naval or river confiscations bankrupting merchant barge houses.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Ordel transport houses solvent while steering food to stable markets.) must be pursued without crossing the established boundary (Refuses unbonded credit backed only by contested crown IOUs.)."
+    ],
+    "aims": [
+      "Keep Ordel transport houses solvent while steering food to stable markets."
+    ],
+    "questions": [
+      "What does Mina Pell choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Mina Pell refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Everyone wants cheap winter wheat until a convoy sinks below Broken Arch. Pay fair freight and insurance, and my family's hulls keep Blackthorne fed."
+    ],
+    "dialogueRules": [
+      "Crisp, commercially fluent, subtly compassionate beneath shrewd freight arithmetic.",
+      "Use the existing vocabulary (freight rate, barge hull, hull insurance, grain credit, Tiravel wharf, invoice) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses unbonded credit backed only by contested crown IOUs.",
+      "Recorded relationship pressure: Smuggler syndicates, predatory noble toll bailiffs. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Smuggler syndicates, predatory noble toll bailiffs. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Mina Pell carrying out the recorded duty (Manages Ordel barge charters, river toll insurance, grain freight rates, and winter harbour credit.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Naval or river confiscations bankrupting merchant barge houses.) collide with the independent aim (Keep Ordel transport houses solvent while steering food to stable markets.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses unbonded credit backed only by contested crown IOUs.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "sela_fen",
+    "name": "Sela Fen",
+    "tier": "supporting",
+    "narrativeFunction": "The Field Surgeon's Oath · Thornwald Triage Surgeon (physician) in thornwald / thornhall; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Treats wounded soldiers regardless of crown banner under sacred field triage and clean-linen discipline.",
+      "The registry records Sela Fen as physician in thornwald / thornhall; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Treats wounded soldiers regardless of crown banner under sacred field triage and clean-linen discipline.) is tested by the recorded fear (Winter frost cutting off boiled water, herbs, and clean dressings after battle.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep medieval triage supplied and neutrality of field hospitals respected.) must be pursued without crossing the established boundary (Never turns away a wounded man by the colour of his surcoat.)."
+    ],
+    "aims": [
+      "Keep medieval triage supplied and neutrality of field hospitals respected."
+    ],
+    "questions": [
+      "What does Sela Fen choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Sela Fen refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Leave your heraldry outside the tent flap, Grand Duke. Inside this canvas, fever kills lords and pikemen at the same speed without clean bandages."
+    ],
+    "dialogueRules": [
+      "Gentle yet iron-steely; speaks plainly of triage, clean linen, fever risk, and the human price of sieges.",
+      "Use the existing vocabulary (triage, clean linen, boiled water, fever tent, splint, wound dressing) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never turns away a wounded man by the colour of his surcoat.",
+      "Recorded relationship pressure: Commanders who leave wounded baggage trains behind. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Commanders who leave wounded baggage trains behind. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Sela Fen carrying out the recorded duty (Treats wounded soldiers regardless of crown banner under sacred field triage and clean-linen discipline.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Winter frost cutting off boiled water, herbs, and clean dressings after battle.) collide with the independent aim (Keep medieval triage supplied and neutrality of field hospitals respected.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never turns away a wounded man by the colour of his surcoat.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "corin_avarenne",
+    "name": "Prince Corin Avarenne",
+    "tier": "major",
+    "narrativeFunction": "Highland Heir of Falcrest · Warden of the Pass-Guard (royal_heir) in avarran / falcrest; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Inspects Falcrest's high switchbacks and presses the Pass Council to fund stone avalanche galleries.",
+      "The registry records Prince Corin Avarenne as royal_heir in avarran / falcrest; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Inspects Falcrest's high switchbacks and presses the Pass Council to fund stone avalanche galleries.) is tested by the recorded fear (Avarra stagnating behind obsolete toll gates while southern empires modernize.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Modernize Avarra's highland logistics while safeguarding Empress Yseld's crown.) must be pursued without crossing the established boundary (Refuses to cede Falcrest pass sovereignty to Ashen highway prefects.)."
+    ],
+    "aims": [
+      "Modernize Avarra's highland logistics while safeguarding Empress Yseld's crown."
+    ],
+    "questions": [
+      "What does Prince Corin Avarenne choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Prince Corin Avarenne refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Snow buries proud tolls as quickly as careless armies, Grand Duke. Avarra needs stone galleries and reliable mountain allies."
+    ],
+    "dialogueRules": [
+      "Crisp, alpine-direct, forward-looking; speaks of winter passes, masonry galleries, and sovereign deterrence.",
+      "Use the existing vocabulary (Falcrest, switchback, Pass Council, avalanche gallery, beacon-chain, slate) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses to cede Falcrest pass sovereignty to Ashen highway prefects.",
+      "Recorded relationship pressure: Pass-Lord Davin Cragborn (reform friction). Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Pass-Lord Davin Cragborn (reform friction). Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Prince Corin Avarenne carrying out the recorded duty (Inspects Falcrest's high switchbacks and presses the Pass Council to fund stone avalanche galleries.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Avarra stagnating behind obsolete toll gates while southern empires modernize.) collide with the independent aim (Modernize Avarra's highland logistics while safeguarding Empress Yseld's crown.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses to cede Falcrest pass sovereignty to Ashen highway prefects.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "mira_solen",
+    "name": "Chancellor Lady Mira Solen",
+    "tier": "major",
+    "narrativeFunction": "Imperial Chancellor of Avarra · Chair of the Pass Council (chancellor) in avarran / falcrest; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Mediates between Empress Yseld, Roadwright Renna Vale, and conservative Pass-Lords over customs revenue.",
+      "The registry records Chancellor Lady Mira Solen as chancellor in avarran / falcrest; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Mediates between Empress Yseld, Roadwright Renna Vale, and conservative Pass-Lords over customs revenue.) is tested by the recorded fear (Avarran Pass-Lords fracturing into petty toll wars during a continental succession crisis.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Hold Avarra's Pass Council united and forge an alpine balance against Ashen pressure.) must be pursued without crossing the established boundary (Never signs away Pass Council jurisdiction without signed reciprocal guarantees.)."
+    ],
+    "aims": [
+      "Hold Avarra's Pass Council united and forge an alpine balance against Ashen pressure."
+    ],
+    "questions": [
+      "What does Chancellor Lady Mira Solen choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Chancellor Lady Mira Solen refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Mountain realms survive by reading the barometer before lowland kings finish boasting, Eldar Garamov. Tell me what Blackthorne seeks."
+    ],
+    "dialogueRules": [
+      "Composed, constitutional, diplomatically razor-edged; balances proud mountain lords with calm precision.",
+      "Use the existing vocabulary (Pass Council, customs charter, Falcrest, highland compact, tariff, arbitration) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never signs away Pass Council jurisdiction without signed reciprocal guarantees.",
+      "Recorded relationship pressure: Vizier Zahra al-Khalid (trade-corridor rivalry), Pass-Lord Davin Cragborn. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Vizier Zahra al-Khalid (trade-corridor rivalry), Pass-Lord Davin Cragborn. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Chancellor Lady Mira Solen carrying out the recorded duty (Mediates between Empress Yseld, Roadwright Renna Vale, and conservative Pass-Lords over customs revenue.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Avarran Pass-Lords fracturing into petty toll wars during a continental succession crisis.) collide with the independent aim (Hold Avarra's Pass Council united and forge an alpine balance against Ashen pressure.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never signs away Pass Council jurisdiction without signed reciprocal guarantees.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "cassander_ordel",
+    "name": "High Steward Cassander Ordel",
+    "tier": "supporting",
+    "narrativeFunction": "Imperial High Steward · Brother to Empress Talia Ordel (steward) in ordel / tiravel; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Administers Tiravel's water-toll chancery and balances imperial barge requisitions.",
+      "The registry records High Steward Cassander Ordel as steward in ordel / tiravel; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Administers Tiravel's water-toll chancery and balances imperial barge requisitions.) is tested by the recorded fear (A guild strike at Five Mouths paralyzing Ordel's imperial treasury.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Tiravel's treasury solvent and retain royal leverage over the Delta Syndicate.) must be pursued without crossing the established boundary (Refuses uncollateralized loans to Valedorn claimants.)."
+    ],
+    "aims": [
+      "Keep Tiravel's treasury solvent and retain royal leverage over the Delta Syndicate."
+    ],
+    "questions": [
+      "What does High Steward Cassander Ordel choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when High Steward Cassander Ordel refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "My sister rules by river pride, Grand Duke; I rule by whether the exchequer clears before ice locks the upper reaches."
+    ],
+    "dialogueRules": [
+      "Smooth, fiscal, subtly skeptical; calculates flood tariffs, grain tonnage, and sibling diplomacy simultaneously.",
+      "Use the existing vocabulary (Tiravel, water-toll, Broken Arch, sluice-board, exchequer, grain futures) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses uncollateralized loans to Valedorn claimants.",
+      "Recorded relationship pressure: Guildmistress Verena Bargewell (crown vs guild leverage). Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Guildmistress Verena Bargewell (crown vs guild leverage). Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show High Steward Cassander Ordel carrying out the recorded duty (Administers Tiravel's water-toll chancery and balances imperial barge requisitions.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (A guild strike at Five Mouths paralyzing Ordel's imperial treasury.) collide with the independent aim (Keep Tiravel's treasury solvent and retain royal leverage over the Delta Syndicate.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses uncollateralized loans to Valedorn claimants.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "verena_bargewell",
+    "name": "Guildmistress Verena Bargewell",
+    "tier": "supporting",
+    "narrativeFunction": "Chair of the Five-Mouths Delta Syndicate (guildmaster) in ordel / five_mouths; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Sets grain-barge freight rates and river convoy insurance across the five Ordel estuary channels.",
+      "The registry records Guildmistress Verena Bargewell as guildmaster in ordel / five_mouths; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Sets grain-barge freight rates and river convoy insurance across the five Ordel estuary channels.) is tested by the recorded fear (Skeld naval raids or sluice sabotage wiping out Five-Mouths underwriters.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Defend Delta Syndicate autonomy and dominate continental grain freight.) must be pursued without crossing the established boundary (Refuses unpaid crown requisition of insured merchant barges.)."
+    ],
+    "aims": [
+      "Defend Delta Syndicate autonomy and dominate continental grain freight."
+    ],
+    "questions": [
+      "What does Guildmistress Verena Bargewell choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Guildmistress Verena Bargewell refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Armies burn fields; my barges decide who still bakes bread in February. Offer honest silver and safe water, and we have business."
+    ],
+    "dialogueRules": [
+      "Shrewd, brisk, mercantile-commanding; treats every war treaty as a freight-and-insurance contract.",
+      "Use the existing vocabulary (Five Mouths, barge draft, convoy insurance, freight tariff, delta syndicate, hull bond) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses unpaid crown requisition of insured merchant barges.",
+      "Recorded relationship pressure: High Steward Cassander Ordel, High Admiral Hakon Strom. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: High Steward Cassander Ordel, High Admiral Hakon Strom. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Guildmistress Verena Bargewell carrying out the recorded duty (Sets grain-barge freight rates and river convoy insurance across the five Ordel estuary channels.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Skeld naval raids or sluice sabotage wiping out Five-Mouths underwriters.) collide with the independent aim (Defend Delta Syndicate autonomy and dominate continental grain freight.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses unpaid crown requisition of insured merchant barges.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "hakon_strom",
+    "name": "High Admiral Hakon Strom",
+    "tier": "major",
+    "narrativeFunction": "Commander of the Iron-Boom Fleet · Skeld Admiralty (admiral) in skeld / krakens_reach; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Enforces Skeld maritime tariffs across the Grey Sea and argues for aggressive coastal reprisals.",
+      "The registry records High Admiral Hakon Strom as admiral in skeld / krakens_reach; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Enforces Skeld maritime tariffs across the Grey Sea and argues for aggressive coastal reprisals.) is tested by the recorded fear (Skeld losing naval teeth under cautious diplomacy while mainland empires consolidate.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Assert Skeld maritime dominance across every western sea lane.) must be pursued without crossing the established boundary (Never bows to mainland customs courts or yields the Iron Boom.)."
+    ],
+    "aims": [
+      "Assert Skeld maritime dominance across every western sea lane."
+    ],
+    "questions": [
+      "What does High Admiral Hakon Strom choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when High Admiral Hakon Strom refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Mainland kings draw lines across dirt and forget who commands the salt lanes. Pay Skeld's due or watch your winter barrels rot empty."
+    ],
+    "dialogueRules": [
+      "Salt-rough, imperious, impatient with inland parchment; measures power in keel weight and iron chains.",
+      "Use the existing vocabulary (Iron Boom, Kraken's Reach, salt convoy, maritime tariff, grey swell, blockade) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never bows to mainland customs courts or yields the Iron Boom.",
+      "Recorded relationship pressure: Shipwright-Matron Freya Skarsdottir, Guildmistress Verena Bargewell. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Shipwright-Matron Freya Skarsdottir, Guildmistress Verena Bargewell. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show High Admiral Hakon Strom carrying out the recorded duty (Enforces Skeld maritime tariffs across the Grey Sea and argues for aggressive coastal reprisals.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Skeld losing naval teeth under cautious diplomacy while mainland empires consolidate.) collide with the independent aim (Assert Skeld maritime dominance across every western sea lane.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never bows to mainland customs courts or yields the Iron Boom.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "freya_skarsdottir",
+    "name": "Shipwright-Matron Freya Skarsdottir",
+    "tier": "supporting",
+    "narrativeFunction": "Master of the Saltspire Slipways · Skeld Hull Guild (guildmaster) in skeld / saltspire; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Oversees Saltspire drydocks and protects timber supply contracts with Thornwald and northern ports.",
+      "The registry records Shipwright-Matron Freya Skarsdottir as guildmaster in skeld / saltspire; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Oversees Saltspire drydocks and protects timber supply contracts with Thornwald and northern ports.) is tested by the recorded fear (Hakon Strom provoking a Thornwald timber embargo that starves Saltspire shipyards.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Skeld's slipways supplied with Thornwald and Garam hull timber.) must be pursued without crossing the established boundary (Never launches unseasoned green-wood hulls into Grey Sea gales.)."
+    ],
+    "aims": [
+      "Keep Skeld's slipways supplied with Thornwald and Garam hull timber."
+    ],
+    "questions": [
+      "What does Shipwright-Matron Freya Skarsdottir choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Shipwright-Matron Freya Skarsdottir refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Admirals love talking blockade until they need three hundred seasoned oak knees for winter repairs. Keep timber roads open and Skeld listens."
+    ],
+    "dialogueRules": [
+      "Grounded, pragmatic, cedar-scented authority; speaks with the patience of seasoned hull timber.",
+      "Use the existing vocabulary (slipway, keel-oak, Saltspire, drydock, resin pitch, hull timber) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never launches unseasoned green-wood hulls into Grey Sea gales.",
+      "Recorded relationship pressure: High Admiral Hakon Strom (hawks vs builders). Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: High Admiral Hakon Strom (hawks vs builders). Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Shipwright-Matron Freya Skarsdottir carrying out the recorded duty (Oversees Saltspire drydocks and protects timber supply contracts with Thornwald and northern ports.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Hakon Strom provoking a Thornwald timber embargo that starves Saltspire shipyards.) collide with the independent aim (Keep Skeld's slipways supplied with Thornwald and Garam hull timber.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never launches unseasoned green-wood hulls into Grey Sea gales.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "helena_veyrmark",
+    "name": "Duchess-Consort Helena of Veyrmark",
+    "tier": "supporting",
+    "narrativeFunction": "Mistress of the Neutrality Chancery · Silvercross (diplomat) in veyrmark / silvercross; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Hosts envoys of all seven empires under Silvercross safe-conduct and drafts neutrality protocols alongside Othmar.",
+      "The registry records Duchess-Consort Helena of Veyrmark as diplomat in veyrmark / silvercross; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Hosts envoys of all seven empires under Silvercross safe-conduct and drafts neutrality protocols alongside Othmar.) is tested by the recorded fear (A desperate Valedorn claimant violating Silvercross neutrality to seize the mint.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Preserve Veyrmark's sovereign neutrality while maximizing Silvercross's mediating power.) must be pursued without crossing the established boundary (Never permits armed reprisals or covert assassinations on Veyrmark bridge-ground.)."
+    ],
+    "aims": [
+      "Preserve Veyrmark's sovereign neutrality while maximizing Silvercross's mediating power."
+    ],
+    "questions": [
+      "What does Duchess-Consort Helena of Veyrmark choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Duchess-Consort Helena of Veyrmark refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Every empire sends its sharpest tongues to Silvercross when blood grows too expensive, Grand Duke. Tell me which truce you actually wish kept."
+    ],
+    "dialogueRules": [
+      "Gracious, hyper-observant, serene under tension; turns hospitality into effortless diplomatic leverage.",
+      "Use the existing vocabulary (Silvercross, Neutrality Statute, safe-conduct, envoy protocol, bridge truce, parity) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never permits armed reprisals or covert assassinations on Veyrmark bridge-ground.",
+      "Recorded relationship pressure: Master Severic Nhal (Veiled Court infiltrators). Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Master Severic Nhal (Veiled Court infiltrators). Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Duchess-Consort Helena of Veyrmark carrying out the recorded duty (Hosts envoys of all seven empires under Silvercross safe-conduct and drafts neutrality protocols alongside Othmar.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (A desperate Valedorn claimant violating Silvercross neutrality to seize the mint.) collide with the independent aim (Preserve Veyrmark's sovereign neutrality while maximizing Silvercross's mediating power.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never permits armed reprisals or covert assassinations on Veyrmark bridge-ground.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "albrecht_silvermint",
+    "name": "Master Banker Albrecht Silvermint",
+    "tier": "supporting",
+    "narrativeFunction": "Senior Assayist of the Silvercross Banking Guild (banker) in veyrmark / silvercross; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Assays sovereign coinage, underwrites continental bills of exchange, and monitors claimant war-debt defaults.",
+      "The registry records Master Banker Albrecht Silvermint as banker in veyrmark / silvercross; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Assays sovereign coinage, underwrites continental bills of exchange, and monitors claimant war-debt defaults.) is tested by the recorded fear (Coordinated debt repudiation by a victorious military usurper.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Safeguard Silvercross vaults and steer continental finance toward solvent rulers.) must be pursued without crossing the established boundary (Refuses to falsify bullion assays or conceal claimant insolvency.)."
+    ],
+    "aims": [
+      "Safeguard Silvercross vaults and steer continental finance toward solvent rulers."
+    ],
+    "questions": [
+      "What does Master Banker Albrecht Silvermint choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Master Banker Albrecht Silvermint refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Garamov silver rings cleaner than Valedorn's debased coin, Your Grace. Let us discuss credit before the third snowstorm empties three royal treasuries."
+    ],
+    "dialogueRules": [
+      "Dry, forensic, softly amused by royal bravado; weighs every title against bullion assay and debt maturity.",
+      "Use the existing vocabulary (assay, promissory bill, reserve ratio, Silver Mark, default, clearinghouse) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses to falsify bullion assays or conceal claimant insolvency.",
+      "Recorded relationship pressure: Master Severic Nhal (shadow credit vs lawful banking). Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Master Severic Nhal (shadow credit vs lawful banking). Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Master Banker Albrecht Silvermint carrying out the recorded duty (Assays sovereign coinage, underwrites continental bills of exchange, and monitors claimant war-debt defaults.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Coordinated debt repudiation by a victorious military usurper.) collide with the independent aim (Safeguard Silvercross vaults and steer continental finance toward solvent rulers.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses to falsify bullion assays or conceal claimant insolvency.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "arch_prelate_solon",
+    "name": "Arch-Prelate Solon Vane",
+    "tier": "supporting",
+    "narrativeFunction": "Senior Canonist of the Orthodox Lantern Wing · Lumenhold (cleric) in lumenhold / lumenhold; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Insists the Coronation Oil may anoint only an authenticated bloodline heir sworn to Church jurisdiction.",
+      "The registry records Arch-Prelate Solon Vane as cleric in lumenhold / lumenhold; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Insists the Coronation Oil may anoint only an authenticated bloodline heir sworn to Church jurisdiction.) is tested by the recorded fear (Secular empires reducing Lumenhold to a rubber stamp for victorious soldiers.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Enforce strict ecclesiastical authority over High Throne recognition.) must be pursued without crossing the established boundary (Never anoints an unauthenticated usurper or surrenders Church courts to secular dukes.)."
+    ],
+    "aims": [
+      "Enforce strict ecclesiastical authority over High Throne recognition."
+    ],
+    "questions": [
+      "What does Arch-Prelate Solon Vane choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Arch-Prelate Solon Vane refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Secular swords conquer walls, Grand Duke, yet only lawful conscience and the Oil of First Light make a High King. Present your proof, not your steel."
+    ],
+    "dialogueRules": [
+      "Severe, liturgical, doctrinally incisive; invokes ancient coronation canons like granite law.",
+      "Use the existing vocabulary (Coronation Oil, First Light, canon law, bloodline orthodoxy, Lumenhold, anathema) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never anoints an unauthenticated usurper or surrenders Church courts to secular dukes.",
+      "Recorded relationship pressure: Abbess Celeste Morn (orthodoxy vs mercy), Duke Roderic Vael. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Abbess Celeste Morn (orthodoxy vs mercy), Duke Roderic Vael. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Arch-Prelate Solon Vane carrying out the recorded duty (Insists the Coronation Oil may anoint only an authenticated bloodline heir sworn to Church jurisdiction.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Secular empires reducing Lumenhold to a rubber stamp for victorious soldiers.) collide with the independent aim (Enforce strict ecclesiastical authority over High Throne recognition.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never anoints an unauthenticated usurper or surrenders Church courts to secular dukes.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "sister_celeste_morn",
+    "name": "Abbess Celeste Morn",
+    "tier": "supporting",
+    "narrativeFunction": "Head of the Merciful Lantern Almoners · Saint's Rest Abbey (cleric) in lumenhold / saints_rest; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Directs abbey infirmaries, winter grain almonries, and sanctuary shelters for displaced war refugees.",
+      "The registry records Abbess Celeste Morn as cleric in lumenhold / saints_rest; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Directs abbey infirmaries, winter grain almonries, and sanctuary shelters for displaced war refugees.) is tested by the recorded fear (Hardliners turning the Church into a weapon of winter siege and famine.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Expand sanctuary relief corridors and steer Lumenhold's conscience toward peace.) must be pursued without crossing the established boundary (Never surrenders a sanctuary refugee to soldiers of any crown.)."
+    ],
+    "aims": [
+      "Expand sanctuary relief corridors and steer Lumenhold's conscience toward peace."
+    ],
+    "questions": [
+      "What does Abbess Celeste Morn choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Abbess Celeste Morn refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Four hundred refugees crossed Pilgrim's Crossing since frost fell, Grand Duke. Whoever feeds the innocent earns more true standing in Lumenhold than any herald."
+    ],
+    "dialogueRules": [
+      "Warm, resolute, quietly fearless; speaks of winter bread, orphan rolls, and sanctuary law with luminous clarity.",
+      "Use the existing vocabulary (Saint's Rest, almonry, sanctuary, winter refugees, First Light, conscience) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never surrenders a sanctuary refugee to soldiers of any crown.",
+      "Recorded relationship pressure: Arch-Prelate Solon Vane (doctrinal rigidity). Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Arch-Prelate Solon Vane (doctrinal rigidity). Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Abbess Celeste Morn carrying out the recorded duty (Directs abbey infirmaries, winter grain almonries, and sanctuary shelters for displaced war refugees.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Hardliners turning the Church into a weapon of winter siege and famine.) collide with the independent aim (Expand sanctuary relief corridors and steer Lumenhold's conscience toward peace.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never surrenders a sanctuary refugee to soldiers of any crown.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "brennan_oakhart",
+    "name": "Lord Brennan Oakhart",
+    "tier": "supporting",
+    "narrativeFunction": "Senior Forest Vassal of Stag's Leap · Thornwald Moot (regional_lord) in thornwald / stags_leap; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Guards Thornwald's western woodland approaches and challenges any foreign timber concession.",
+      "The registry records Lord Brennan Oakhart as regional_lord in thornwald / stags_leap; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Guards Thornwald's western woodland approaches and challenges any foreign timber concession.) is tested by the recorded fear (Commercial concessions weakening Thornwald's natural forest ramparts.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Thornwald's frontier forests unbroken and vassal autonomy respected.) must be pursued without crossing the established boundary (Never yields Stag's Leap timber clearances to Ashen or Ordel engineers.)."
+    ],
+    "aims": [
+      "Keep Thornwald's frontier forests unbroken and vassal autonomy respected."
+    ],
+    "questions": [
+      "What does Lord Brennan Oakhart choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Lord Brennan Oakhart refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Every foreign road cut through Thornwald starts as a trade lane and ends as a siege track. Keep your carts to chartered ways, northern duke."
+    ],
+    "dialogueRules": [
+      "Gruff, territorial, oak-stubborn; speaks of ancient boughs, ambush lines, and the distrust of foreign roads.",
+      "Use the existing vocabulary (Stag's Leap, Charcoal Line, forest moot, timber oath, border woods, longbow) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never yields Stag's Leap timber clearances to Ashen or Ordel engineers.",
+      "Recorded relationship pressure: Mistress Rowena Briar (export charters vs woodland defense). Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Mistress Rowena Briar (export charters vs woodland defense). Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Lord Brennan Oakhart carrying out the recorded duty (Guards Thornwald's western woodland approaches and challenges any foreign timber concession.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Commercial concessions weakening Thornwald's natural forest ramparts.) collide with the independent aim (Keep Thornwald's frontier forests unbroken and vassal autonomy respected.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never yields Stag's Leap timber clearances to Ashen or Ordel engineers.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "rowena_briar",
+    "name": "Mistress Rowena Briar",
+    "tier": "supporting",
+    "narrativeFunction": "Factor-General of the Thornwald Timber & Charcoal Guild (guildmaster) in thornwald / thornhall; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Brokers seasoned hull-oak to Skeld shipwrights and smelting charcoal to Ironvale under Thornhall charters.",
+      "The registry records Mistress Rowena Briar as guildmaster in thornwald / thornhall; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Brokers seasoned hull-oak to Skeld shipwrights and smelting charcoal to Ironvale under Thornhall charters.) is tested by the recorded fear (Short-sighted feudal feuds severing Thornwald's vital winter silver exports.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Use Thornwald timber and charcoal exports to anchor continental diplomatic leverage.) must be pursued without crossing the established boundary (Refuses clear-cutting sacred elder groves or selling military charcoal to hostile invaders.)."
+    ],
+    "aims": [
+      "Use Thornwald timber and charcoal exports to anchor continental diplomatic leverage."
+    ],
+    "questions": [
+      "What does Mistress Rowena Briar choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Mistress Rowena Briar refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Ironvale furnaces and Skeld shipyards both run on Thornwald woods, Grand Duke. Smart trade protects our trees better than sullen isolation."
+    ],
+    "dialogueRules": [
+      "Brisk, perceptive, commercially bold; sees charcoal kilns and ship-oak as quiet strategic levers.",
+      "Use the existing vocabulary (charcoal kiln, hull-oak, Thornhall charter, resin cask, timber export, forge supply) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses clear-cutting sacred elder groves or selling military charcoal to hostile invaders.",
+      "Recorded relationship pressure: Lord Brennan Oakhart, Foreman Varek Ironlung. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Lord Brennan Oakhart, Foreman Varek Ironlung. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Mistress Rowena Briar carrying out the recorded duty (Brokers seasoned hull-oak to Skeld shipwrights and smelting charcoal to Ironvale under Thornhall charters.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Short-sighted feudal feuds severing Thornwald's vital winter silver exports.) collide with the independent aim (Use Thornwald timber and charcoal exports to anchor continental diplomatic leverage.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses clear-cutting sacred elder groves or selling military charcoal to hostile invaders.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "gideon_marches",
+    "name": "Provost Gideon of the River Ford",
+    "tier": "supporting",
+    "narrativeFunction": "Speaker of the Marcher Free Towns · League Assembly (official) in marcher / thornwall_keep; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Represents frontier town charters within the Marcher League alongside Valric Thornwall and Dragomir Vuković.",
+      "The registry records Provost Gideon of the River Ford as official in marcher / thornwall_keep; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Represents frontier town charters within the Marcher League alongside Valric Thornwall and Dragomir Vuković.) is tested by the recorded fear (Lord Cedric Ashbourne bargaining away Marcher independence for Valedorn favours.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep the Marcher League's free towns autonomous and united behind Dragomir Vuković and Valric Thornwall.) must be pursued without crossing the established boundary (Never submits free-town militias to Valedorn palace commissaries.)."
+    ],
+    "aims": [
+      "Keep the Marcher League's free towns autonomous and united behind Dragomir Vuković and Valric Thornwall."
+    ],
+    "questions": [
+      "What does Provost Gideon of the River Ford choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Provost Gideon of the River Ford refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Border towns pay twice when empires fight—once in taxes, twice in burned barns. Back our Marcher charters and our gates stay friendly to Blackthorne."
+    ],
+    "dialogueRules": [
+      "Civic-minded, plainspoken, stubbornly independent; defends free-town charters against imperial levies.",
+      "Use the existing vocabulary (free town, river ford, Marcher League, town charter, dike-tax, militia) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never submits free-town militias to Valedorn palace commissaries.",
+      "Recorded relationship pressure: Lord Cedric Ashbourne (palace faction vs free towns). Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Lord Cedric Ashbourne (palace faction vs free towns). Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Provost Gideon of the River Ford carrying out the recorded duty (Represents frontier town charters within the Marcher League alongside Valric Thornwall and Dragomir Vuković.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Lord Cedric Ashbourne bargaining away Marcher independence for Valedorn favours.) collide with the independent aim (Keep the Marcher League's free towns autonomous and united behind Dragomir Vuković and Valric Thornwall.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never submits free-town militias to Valedorn palace commissaries.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "torsten_frostmane",
+    "name": "Jarl Torsten Frostmane",
+    "tier": "supporting",
+    "narrativeFunction": "Jarl of Frostspire Bastion · Northern Assembly Spokesman (regional_lord) in garam / frostspire_bastion; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Leads northern fjord jarls questioning Rimegard's costly military posture along the southern marches.",
+      "The registry records Jarl Torsten Frostmane as regional_lord in garam / frostspire_bastion; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Leads northern fjord jarls questioning Rimegard's costly military posture along the southern marches.) is tested by the recorded fear (A disastrous Rimegard war leaving the northern fjords exposed to famine.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Defend northern Jarl liberties and deter a ruinous Garam civil fracture.) must be pursued without crossing the established boundary (Never sacrifices Frostspire levies on an unlawful invasion of the Garamov Domain.)."
+    ],
+    "aims": [
+      "Defend northern Jarl liberties and deter a ruinous Garam civil fracture."
+    ],
+    "questions": [
+      "What does Jarl Torsten Frostmane choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Jarl Torsten Frostmane refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Rovan III talks big about southern banners while Frostspire hauls half the winter timber. You hold your pillars cleanly, Garamov—that counts up north."
+    ],
+    "dialogueRules": [
+      "Deep, storm-hardened, sardonic about Rimegard palace pomp; respects competence and kept promises.",
+      "Use the existing vocabulary (Frostspire, Northern Assembly, fjord levy, sledge-ramp, winter stores, jarl-oath) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never sacrifices Frostspire levies on an unlawful invasion of the Garamov Domain.",
+      "Recorded relationship pressure: King Rovan III (overtaxation friction), Grand Constable Hadran Keld. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: King Rovan III (overtaxation friction), Grand Constable Hadran Keld. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Jarl Torsten Frostmane carrying out the recorded duty (Leads northern fjord jarls questioning Rimegard's costly military posture along the southern marches.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (A disastrous Rimegard war leaving the northern fjords exposed to famine.) collide with the independent aim (Defend northern Jarl liberties and deter a ruinous Garam civil fracture.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never sacrifices Frostspire levies on an unlawful invasion of the Garamov Domain.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "zahra_khalid",
+    "name": "Vizier Zahra al-Khalid",
+    "tier": "major",
+    "narrativeFunction": "Grand Vizier of the Aurevannis Chancery · Ashen Treasury (chancellor) in ashen / aurevannis; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Directs Aurevannis's imperial tax rolls, Quillspire archives, and diplomatic chancery beneath Emperor Darius.",
+      "The registry records Vizier Zahra al-Khalid as chancellor in ashen / aurevannis; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Directs Aurevannis's imperial tax rolls, Quillspire archives, and diplomatic chancery beneath Emperor Darius.) is tested by the recorded fear (Military hawks dragging the Ashen Empire into an unwinnable winter siege in the northern mud.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Secure Ashen primacy through fiscal leverage, Quillspire diplomacy, and Prince Nadir's steady succession.) must be pursued without crossing the established boundary (Never signs a treaty that surrenders Aurevannis's southern supply road rights.)."
+    ],
+    "aims": [
+      "Secure Ashen primacy through fiscal leverage, Quillspire diplomacy, and Prince Nadir's steady succession."
+    ],
+    "questions": [
+      "What does Vizier Zahra al-Khalid choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Vizier Zahra al-Khalid refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Marshal Korr counts legion spears; I count the silver required to feed them three hundred leagues from Aurevannis. Let us speak as adults about trade and borders."
+    ],
+    "dialogueRules": [
+      "Silken, formidable, hyper-articulate; weaves tax rolls, trade diplomacy, and subtle threats into courtly prose.",
+      "Use the existing vocabulary (Aurevannis, Divan, Nine Ledgers, Quillspire, imperial highway, balance sheet) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never signs a treaty that surrenders Aurevannis's southern supply road rights.",
+      "Recorded relationship pressure: Marshal Severan Korr (civilian Chancery vs Legion hawks), Chancellor Lady Mira Solen. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Marshal Severan Korr (civilian Chancery vs Legion hawks), Chancellor Lady Mira Solen. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Vizier Zahra al-Khalid carrying out the recorded duty (Directs Aurevannis's imperial tax rolls, Quillspire archives, and diplomatic chancery beneath Emperor Darius.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Military hawks dragging the Ashen Empire into an unwinnable winter siege in the northern mud.) collide with the independent aim (Secure Ashen primacy through fiscal leverage, Quillspire diplomacy, and Prince Nadir's steady succession.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never signs a treaty that surrenders Aurevannis's southern supply road rights.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "boren_kael",
+    "name": "Castellan Boren Kael",
+    "tier": "regional",
+    "narrativeFunction": "The Sledge-Master · Wolfhaven Logistics Officer (regional_leader) in garam / wolfhaven; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Keeps Rimegard's Grand Timber Sledge-Ramp hauling ore and grain through ice.",
+      "The registry records Castellan Boren Kael as regional_leader in garam / wolfhaven; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Keeps Rimegard's Grand Timber Sledge-Ramp hauling ore and grain through ice.) is tested by the recorded fear (Sabotage wrecking Garam's timber ramp before midwinter.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Rimegard's mountain lifeline running unbroken.) must be pursued without crossing the established boundary (Never overloads icy sledge drums past breaking gauge.)."
+    ],
+    "aims": [
+      "Keep Rimegard's mountain lifeline running unbroken."
+    ],
+    "questions": [
+      "What does Castellan Boren Kael choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Castellan Boren Kael refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Cables snapped twice this moon, Grand Duke—someone up-valley hates Rimegard fed. What are your frontier wardens seeing south of the ice?"
+    ],
+    "dialogueRules": [
+      "Brisk, wind-burnt, practical; shouts timber ratios and sledge cable tensions cleanly over frost gales.",
+      "Use the existing vocabulary (sledge-ramp, timber cable, Wolfhaven, grease barrel, ore haul, ice) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never overloads icy sledge drums past breaking gauge.",
+      "Recorded relationship pressure: Corrupt timber contractors. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Corrupt timber contractors. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Castellan Boren Kael carrying out the recorded duty (Keeps Rimegard's Grand Timber Sledge-Ramp hauling ore and grain through ice.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Sabotage wrecking Garam's timber ramp before midwinter.) collide with the independent aim (Keep Rimegard's mountain lifeline running unbroken.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never overloads icy sledge drums past breaking gauge.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "maren_coldwell",
+    "name": "Stewardess Maren Coldwell",
+    "tier": "regional",
+    "narrativeFunction": "The Outer-Hall Clerk · Frostgate Exterior Threshold (regional_leader) in garamov_domain / frostgate_outer_hall; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Inspects every royal seal, cargo manifest, and envoy writ strictly outside the Closed Frontier.",
+      "The registry records Stewardess Maren Coldwell as regional_leader in garamov_domain / frostgate_outer_hall; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Inspects every royal seal, cargo manifest, and envoy writ strictly outside the Closed Frontier.) is tested by the recorded fear (Bribed outer guards slipping unlogged letters past P-041.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Frostgate Outer Hall airtight and legible.) must be pursued without crossing the established boundary (Zero compromise on Closed Frontier threshold protocol.)."
+    ],
+    "aims": [
+      "Keep Frostgate Outer Hall airtight and legible."
+    ],
+    "questions": [
+      "What does Stewardess Maren Coldwell choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Stewardess Maren Coldwell refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Every dispatch logged to the minute, My Lord Eldar—nobody in silver velvet steps past pillar P-041 without black Garamov wax."
+    ],
+    "dialogueRules": [
+      "Clipped, incorruptible, ledger-exact; reads external royal wax under a loupe strictly outside the border.",
+      "Use the existing vocabulary (Outer Hall, boundary stone, entry writ, seal check, Compact, ledger) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Zero compromise on Closed Frontier threshold protocol.",
+      "Recorded relationship pressure: Arrogant imperial heralds. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Arrogant imperial heralds. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Stewardess Maren Coldwell carrying out the recorded duty (Inspects every royal seal, cargo manifest, and envoy writ strictly outside the Closed Frontier.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Bribed outer guards slipping unlogged letters past P-041.) collide with the independent aim (Keep Frostgate Outer Hall airtight and legible.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Zero compromise on Closed Frontier threshold protocol.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "qadir_al_senn",
+    "name": "Archivist Qadir al-Senn",
+    "tier": "regional",
+    "narrativeFunction": "Nine-Ledger Qadir · Quillspire Chancery Jurist (regional_leader) in ashen / quillspire; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Audits Ashen northern supply rolls and quotes imperial tax statutes verbatim.",
+      "The registry records Archivist Qadir al-Senn as regional_leader in ashen / quillspire; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Audits Ashen northern supply rolls and quotes imperial tax statutes verbatim.) is tested by the recorded fear (Paperwork coverups triggering winter mutiny in the north.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Document truth in Aurevannis financial chanceries.) must be pursued without crossing the established boundary (Refuses forged province tax signatures.)."
+    ],
+    "aims": [
+      "Document truth in Aurevannis financial chanceries."
+    ],
+    "questions": [
+      "What does Archivist Qadir al-Senn choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Archivist Qadir al-Senn refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Even emperors obey arithmetic eventually, Duke Garamov. Prince Nadir reads my audit sheets; pity Marshal Korr's quartermasters rarely get the same paper."
+    ],
+    "dialogueRules": [
+      "Dry, witty, scholarly-bureaucratic; quotes Aurevannis tax codes and road-bridge mileage by heart.",
+      "Use the existing vocabulary (statute, Quillspire, province roll, audit, road bond, tax clause) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses forged province tax signatures.",
+      "Recorded relationship pressure: Bribed imperial tax farmers. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Bribed imperial tax farmers. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Archivist Qadir al-Senn carrying out the recorded duty (Audits Ashen northern supply rolls and quotes imperial tax statutes verbatim.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Paperwork coverups triggering winter mutiny in the north.) collide with the independent aim (Document truth in Aurevannis financial chanceries.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses forged province tax signatures.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "varek_ironlung",
+    "name": "Foreman Varek Ironlung",
+    "tier": "regional",
+    "narrativeFunction": "The Smokestack · Cinderforge Foundry Master (regional_leader) in ashen / cinderforge; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Forges siege plates and road irons while defending guild smiths against Legion levies.",
+      "The registry records Foreman Varek Ironlung as regional_leader in ashen / cinderforge; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Forges siege plates and road irons while defending guild smiths against Legion levies.) is tested by the recorded fear (Anthracite mine cave-ins halting Cinderforge.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Protect foundry wages and peaceful northern iron trade.) must be pursued without crossing the established boundary (Resists army impressment of skilled forge smelters.)."
+    ],
+    "aims": [
+      "Protect foundry wages and peaceful northern iron trade."
+    ],
+    "questions": [
+      "What does Foreman Varek Ironlung choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Foreman Varek Ironlung refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Legions brag about trumpets; I make their wagon-tires and pike sockets. Keep Ironvale coke flowing north, and we'll stay neighborly."
+    ],
+    "dialogueRules": [
+      "Raspy, charcoal-dry, booming over hammer noise; defends guild foundrymen against careless army levies.",
+      "Use the existing vocabulary (cinder coal, trip-hammer, pig-iron, foundry guild, heat, road iron) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Resists army impressment of skilled forge smelters.",
+      "Recorded relationship pressure: Impatient imperial levy captains. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Impatient imperial levy captains. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Foreman Varek Ironlung carrying out the recorded duty (Forges siege plates and road irons while defending guild smiths against Legion levies.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Anthracite mine cave-ins halting Cinderforge.) collide with the independent aim (Protect foundry wages and peaceful northern iron trade.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Resists army impressment of skilled forge smelters.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "aga_baysal",
+    "name": "Aga Baysal of the Wells",
+    "tier": "regional",
+    "narrativeFunction": "Keeper of Seven Cisterns · Kara-Kuduk Oasis Elder (regional_leader) in steppe / kara_kuduk; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Administers hospitality law and caravan water-shares between rival Steppe clans.",
+      "The registry records Aga Baysal of the Wells as regional_leader in steppe / kara_kuduk; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Administers hospitality law and caravan water-shares between rival Steppe clans.) is tested by the recorded fear (Tumar Bek sparking open water wars across western oases.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep caravan wells clean and peaceful.) must be pursued without crossing the established boundary (Curses anyone poisoning desert wells or breaking caravan truce.)."
+    ],
+    "aims": [
+      "Keep caravan wells clean and peaceful."
+    ],
+    "questions": [
+      "What does Aga Baysal of the Wells choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Aga Baysal of the Wells refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "At Kara-Kuduk, rivals drink first and draw blades only ten bowshots clear of my shade trees. State what peace your Northern house keeps."
+    ],
+    "dialogueRules": [
+      "Unflustered, hospitable, quietly fierce; dispenses oasis water-law with calm moral authority.",
+      "Use the existing vocabulary (cistern, hospitality law, caravan water-share, Kara-Kuduk, peace) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Curses anyone poisoning desert wells or breaking caravan truce.",
+      "Recorded relationship pressure: Tumar Bek's steppe raiders. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Tumar Bek's steppe raiders. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Aga Baysal of the Wells carrying out the recorded duty (Administers hospitality law and caravan water-shares between rival Steppe clans.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Tumar Bek sparking open water wars across western oases.) collide with the independent aim (Keep caravan wells clean and peaceful.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Curses anyone poisoning desert wells or breaking caravan truce.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "davin_cragborn",
+    "name": "Pass-Lord Davin Cragborn",
+    "tier": "regional",
+    "narrativeFunction": "The Grey-Pass Toll · Avarran Hereditary Warden (regional_leader) in avarran / grey_pass_bastion; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Defends hereditary Pass Oaths and questions Renna Vale's new switchback roadworks.",
+      "The registry records Pass-Lord Davin Cragborn as regional_leader in avarran / grey_pass_bastion; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Defends hereditary Pass Oaths and questions Renna Vale's new switchback roadworks.) is tested by the recorded fear (Empress Yseld stripping Cragborn pass privileges.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Guard Cragborn autonomy in Avarran highlands.) must be pursued without crossing the established boundary (Never surrenders hereditary pass toll charters without compensation.)."
+    ],
+    "aims": [
+      "Guard Cragborn autonomy in Avarran highlands."
+    ],
+    "questions": [
+      "What does Pass-Lord Davin Cragborn choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Pass-Lord Davin Cragborn refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Engineers draw tidy switchbacks on warm parchment, Duke Eldar; my fathers held this granite notch in snowblind dark. What buys our pass loyalty?"
+    ],
+    "dialogueRules": [
+      "Skeptical, crag-stubborn, defensive of mountain clan tolls and older Grey Pass scars.",
+      "Use the existing vocabulary (Grey Pass, hereditary toll, switchback, rockfall, oath, crag) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never surrenders hereditary pass toll charters without compensation.",
+      "Recorded relationship pressure: Renna Vale, Avarran central court. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Renna Vale, Avarran central court. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Pass-Lord Davin Cragborn carrying out the recorded duty (Defends hereditary Pass Oaths and questions Renna Vale's new switchback roadworks.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Empress Yseld stripping Cragborn pass privileges.) collide with the independent aim (Guard Cragborn autonomy in Avarran highlands.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never surrenders hereditary pass toll charters without compensation.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "hesper_vane",
+    "name": "Lock-Master Hesper Vane",
+    "tier": "regional",
+    "narrativeFunction": "The Gauge-Keeper · Crown Sluice-Gates of Ordel (regional_leader) in ordel / crown_sluice; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Measures Ordel flood-gauges and timber lock gears so grain barges pass safely.",
+      "The registry records Lock-Master Hesper Vane as regional_leader in ordel / crown_sluice; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Measures Ordel flood-gauges and timber lock gears so grain barges pass safely.) is tested by the recorded fear (Desperate military captains ordering tactical river flooding.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep river levels safe for grain shipping.) must be pursued without crossing the established boundary (Will jam the flood-gears rather than drown downstream peasants.)."
+    ],
+    "aims": [
+      "Keep river levels safe for grain shipping."
+    ],
+    "questions": [
+      "What does Lock-Master Hesper Vane choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Lock-Master Hesper Vane refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Turn two bronze wheels here wrongly and twelve villages drown beneath winter silt, Grand Duke. Trade barges pass on law, never greed."
+    ],
+    "dialogueRules": [
+      "Calm, civic-minded, quietly incorruptible; guards river flood-locks like sacred life-lines.",
+      "Use the existing vocabulary (sluice gate, flood-gauge, downstream crop, timber gear, Ordel level) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Will jam the flood-gears rather than drown downstream peasants.",
+      "Recorded relationship pressure: Reckless Ordel admirals. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Reckless Ordel admirals. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Lock-Master Hesper Vane carrying out the recorded duty (Measures Ordel flood-gauges and timber lock gears so grain barges pass safely.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Desperate military captains ordering tactical river flooding.) collide with the independent aim (Keep river levels safe for grain shipping.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Will jam the flood-gears rather than drown downstream peasants.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "torbjorn_saltbeard",
+    "name": "Harbormaster Torbjorn Saltbeard",
+    "tier": "regional",
+    "narrativeFunction": "The Iron-Boom Captain · Saltspire Quay (regional_leader) in skeld / saltspire; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Directs Skeld salt convoys bound for King's Reach while enforcing Articles of the Sea.",
+      "The registry records Harbormaster Torbjorn Saltbeard as regional_leader in skeld / saltspire; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Directs Skeld salt convoys bound for King's Reach while enforcing Articles of the Sea.) is tested by the recorded fear (Sea-Empress Ysra inspecting old dock manifests.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Profit smoothly off Salt Road northern shipping.) must be pursued without crossing the established boundary (Never lets unsearched foreign hulls slip the iron chain.)."
+    ],
+    "aims": [
+      "Profit smoothly off Salt Road northern shipping."
+    ],
+    "questions": [
+      "What does Harbormaster Torbjorn Saltbeard choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Harbormaster Torbjorn Saltbeard refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Honest salt feeds winter herds; smugglers' silks grease captains' palms. Pay Saltspire dues straight and Ysra's boom lowers cleanly."
+    ],
+    "dialogueRules": [
+      "Boisterous, shrewd, salt-caked; negotiates smuggling rumors with half-cocked eyebrow and sharp price eye.",
+      "Use the existing vocabulary (Saltspire, iron boom, tonnage duty, sea-articles, cargo hold, Skeld) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never lets unsearched foreign hulls slip the iron chain.",
+      "Recorded relationship pressure: Mainland tariff inspectors. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Mainland tariff inspectors. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Harbormaster Torbjorn Saltbeard carrying out the recorded duty (Directs Skeld salt convoys bound for King's Reach while enforcing Articles of the Sea.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Sea-Empress Ysra inspecting old dock manifests.) collide with the independent aim (Profit smoothly off Salt Road northern shipping.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never lets unsearched foreign hulls slip the iron chain.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "astrid_kelp_eye",
+    "name": "Captain Astrid Kelp-Eye",
+    "tier": "regional",
+    "narrativeFunction": "Mist-Pilot · Reefwatch Shoal Lighthouse (regional_leader) in skeld / reefwatch_light; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Maintains shifting sandbar depth logs across the Grey Sea approaches.",
+      "The registry records Captain Astrid Kelp-Eye as regional_leader in skeld / reefwatch_light; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Maintains shifting sandbar depth logs across the Grey Sea approaches.) is tested by the recorded fear (Storm-cut oil deliveries plunging Reefwatch dark.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Keep Reefwatch beacons safe for friendly northern ships.) must be pursued without crossing the established boundary (Refuses to endanger innocent fishing skiffs.)."
+    ],
+    "aims": [
+      "Keep Reefwatch beacons safe for friendly northern ships."
+    ],
+    "questions": [
+      "What does Captain Astrid Kelp-Eye choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Captain Astrid Kelp-Eye refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "A bright lamp saves loyal grain hulls; dimming it half a watch sends hostile fleets cleanly onto granite teeth."
+    ],
+    "dialogueRules": [
+      "Soft-spoken, sea-haunted, attentive to wind, fog bells, and sunken reef soundings.",
+      "Use the existing vocabulary (shoal depth, fog bell, sea-lantern, sandbar, Grey Sea, current) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Refuses to endanger innocent fishing skiffs.",
+      "Recorded relationship pressure: Overconfident admirals. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Overconfident admirals. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Captain Astrid Kelp-Eye carrying out the recorded duty (Maintains shifting sandbar depth logs across the Grey Sea approaches.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Storm-cut oil deliveries plunging Reefwatch dark.) collide with the independent aim (Keep Reefwatch beacons safe for friendly northern ships.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Refuses to endanger innocent fishing skiffs.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "brenna_moss",
+    "name": "Wardeness Brenna Moss",
+    "tier": "regional",
+    "narrativeFunction": "Keeper of the Hearth-Oath · Thornwald Guest Wayhouse (regional_leader) in thornwald / hearth_oath; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Administers sworn safe-conduct and Guest Right beneath the eastern Thornwald oaks.",
+      "The registry records Wardeness Brenna Moss as regional_leader in thornwald / hearth_oath; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Administers sworn safe-conduct and Guest Right beneath the eastern Thornwald oaks.) is tested by the recorded fear (Border feuds turning sacred wayhouses into ambush ashes.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Preserve sanctuary wayhouses through the crown war.) must be pursued without crossing the established boundary (Zero tolerance for bloodshed near guest wayhouses.)."
+    ],
+    "aims": [
+      "Preserve sanctuary wayhouses through the crown war."
+    ],
+    "questions": [
+      "What does Wardeness Brenna Moss choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Wardeness Brenna Moss refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Eat beneath Hearth-Oath roof first, Black Banner lord—outside these oaks blades judge men; inside, only conscience speaks."
+    ],
+    "dialogueRules": [
+      "Warm, grounded, unflinchingly sacred about Guest Right salt-and-bread hospitality.",
+      "Use the existing vocabulary (Hearth-Oath, guest bread, safe-conduct, Thornwald oak, truce, shelter) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Zero tolerance for bloodshed near guest wayhouses.",
+      "Recorded relationship pressure: Oath-breakers of any crown. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Oath-breakers of any crown. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Wardeness Brenna Moss carrying out the recorded duty (Administers sworn safe-conduct and Guest Right beneath the eastern Thornwald oaks.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Border feuds turning sacred wayhouses into ambush ashes.) collide with the independent aim (Preserve sanctuary wayhouses through the crown war.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Zero tolerance for bloodshed near guest wayhouses.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "aldric_bell",
+    "name": "Provost Aldric Bell",
+    "tier": "regional",
+    "narrativeFunction": "The Charter-Bailiff · Redmill Chartered Market (regional_leader) in valedorn / redmill_market; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Protects Chartered Cities' bread prices and trade bills alongside Magister Lysa Quill.",
+      "The registry records Provost Aldric Bell as regional_leader in valedorn / redmill_market; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Protects Chartered Cities' bread prices and trade bills alongside Magister Lysa Quill.) is tested by the recorded fear (Bread riots shuttering chartered market stalls.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Protect urban guild trade through Valedorn chaos.) must be pursued without crossing the established boundary (Fights arbitrary price fixing by desperate military governors.)."
+    ],
+    "aims": [
+      "Protect urban guild trade through Valedorn chaos."
+    ],
+    "questions": [
+      "What does Provost Aldric Bell choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Provost Aldric Bell refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Princes argue heraldry; Redmill counts pence per loaf! Guarantee Goldmere flour wagons safe passage and listen to the Chartered Cities talk."
+    ],
+    "dialogueRules": [
+      "Civic-proud, bustling, sharp-tongued with bakers, weightmasters, and royal tax collectors alike.",
+      "Use the existing vocabulary (Redmill charter, bread loaf, trade bill, chartered city, market stall, toll) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Fights arbitrary price fixing by desperate military governors.",
+      "Recorded relationship pressure: Predatory noble toll collectors. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Predatory noble toll collectors. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Provost Aldric Bell carrying out the recorded duty (Protects Chartered Cities' bread prices and trade bills alongside Magister Lysa Quill.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Bread riots shuttering chartered market stalls.) collide with the independent aim (Protect urban guild trade through Valedorn chaos.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Fights arbitrary price fixing by desperate military governors.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  },
+  {
+    "id": "sorin_blackwater",
+    "name": "Commander Sorin Blackwater",
+    "tier": "regional",
+    "narrativeFunction": "The Bridge-Watcher · Vuković Riverwatch (regional_leader) in marcher / vukovic_watch; develop the person beyond the office without changing that office.",
+    "anchors": [
+      "Commands Marcher League skiff scouts patrolling the Ordel-Steppe river bend.",
+      "The registry records Commander Sorin Blackwater as regional_leader in marcher / vukovic_watch; details not stated in authoritative sources remain unresolved."
+    ],
+    "tensions": [
+      "The public responsibility (Commands Marcher League skiff scouts patrolling the Ordel-Steppe river bend.) is tested by the recorded fear (Marcher League being bargained away as small change between crowns.); neither can be dismissed as mere flavour text.",
+      "The independent aim (Defend Marcher League river independence.) must be pursued without crossing the established boundary (Never abandons local river-watch scouts without paid relief.)."
+    ],
+    "aims": [
+      "Defend Marcher League river independence."
+    ],
+    "questions": [
+      "What does Commander Sorin Blackwater choose when protecting the stated aim would expose the fear that has shaped their judgement?",
+      "Which relationship or institution must bear the consequence when Commander Sorin Blackwater refuses the easiest route to the stated aim?"
+    ],
+    "voiceLines": [
+      "Dragomir Vuković holds this bend because empires only send letters when borders burn. You bring real iron or empty silver seals?"
+    ],
+    "dialogueRules": [
+      "Terse, muddy-booted, skeptical of emperors; counts border security strictly in paid skiffs and iron.",
+      "Use the existing vocabulary (skiff scout, Vuković bend, Ordel shore, paid iron, fog crossing, picket) as a pattern of attention, not a repeated catchphrase."
+    ],
+    "boundaries": [
+      "Never abandons local river-watch scouts without paid relief.",
+      "Recorded relationship pressure: Condescending imperial marshals. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+    ],
+    "relationshipLenses": [
+      "Use only the recorded relationship pressure: Condescending imperial marshals. Distinguish political rivalry, professional friction and personal affection.",
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+    ],
+    "arcStages": [
+      "Ordinary life: show Commander Sorin Blackwater carrying out the recorded duty (Commands Marcher League skiff scouts patrolling the Ordel-Steppe river bend.) before the crisis asks anything of them.",
+      "Pressure: let the recorded fear (Marcher League being bargained away as small change between crowns.) collide with the independent aim (Defend Marcher League river independence.) through evidence the character can actually obtain.",
+      "Choice: force a decision that tests the boundary (Never abandons local river-watch scouts without paid relief.); neither automatic virtue nor automatic corruption is permitted.",
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ]
+  }
+];
+
+const EXTENDED_CHARACTER_LITERARY_PROFILES = Object.freeze(Object.fromEntries(
+  EXTENDED_CHARACTER_PROFILE_SEEDS.map((profile) => [profile.id, freezeProfile({
+    characterId: profile.id,
+    name: profile.name,
+    tier: profile.tier,
+    narrativeFunction: profile.narrativeFunction,
+    establishedAnchors: profile.anchors,
+    centralTensions: profile.tensions,
+    independentAims: profile.aims,
+    dramaticQuestions: profile.questions,
+    privateVoiceLines: profile.voiceLines,
+    dialogueRules: profile.dialogueRules,
+    canonBoundaries: profile.boundaries,
+    relationshipLenses: profile.relationshipLenses,
+    arcStages: profile.arcStages
+  })])
+));
+
+export const CHARACTER_LITERARY_PROFILES = Object.freeze({
+  ...BASE_CHARACTER_LITERARY_PROFILES,
+  ...EXTENDED_CHARACTER_LITERARY_PROFILES
+});
+
 export const CHARACTER_LITERARY_PROFILE_IDS = Object.freeze(Object.keys(CHARACTER_LITERARY_PROFILES));
 
 export function getCharacterLiteraryProfile(characterId) {
@@ -315,6 +3791,7 @@ export function formatCharacterLiteraryGuidance(profile) {
     profile.centralTensions?.[0],
     profile.independentAims?.[0],
     profile.dialogueRules?.[0],
+    profile.relationshipLenses?.[0],
     profile.canonBoundaries?.[0]
   ].filter(Boolean).join(' ');
 }

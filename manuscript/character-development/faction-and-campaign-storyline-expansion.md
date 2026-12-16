@@ -188,3 +188,75 @@ The strongest ending is not necessarily the largest battle or the highest throne
 ### The Black Thorn and the Order to Stop
 
 Toğrul's three-stage authored campaign arc makes restraint, training safety and the household/Banner command boundary consequential without creating a new command tier. The player's first choice defines how a yielded sparring exchange is stopped; the second sets how household training coordinates with Banner training without transferring authority; the third lets Toğrul accept a bounded training arrangement. The arc uses real branch prerequisites and persistent NPC consequences. His 100/100 loyalty to Eldar, exclusion from Black Banner strength and lack of independent command remain fixed.
+
+
+---
+
+## 10. Full-cast, thirteen-polity narrative engines — 17 December 2026
+
+The 100-character journey register supplies individual motivation. This section connects those people to the 13 existing political systems without making each polity a costume for one central conspiracy. Every realm must have internal disagreement, material limits, people who disagree with their rulers and consequences that reach ordinary life.
+
+| Polity | Character network grounded in the registries | Story engine and material pressure |
+|---|---|---|
+| Garamov Domain | Eldar, Aliya, Serella, Cassian, Toğrul, Cedric, Lucien, Odran, Garran Holt, Harlan Wycliffe, Ysabet Marlowe, Mistress Elowen, Aldwin, Kael, Seraphine Ashford, Hadrik, Maren Coldwell | Compact sovereignty, lawful passage, winter supply, treasury discipline, medical recovery and household confidentiality. |
+| Garam Empire | King Rovan III, Hadran Keld, Amara Garam, Torsten Frostmane, Valric Thornwall, Torvan Keld, Boren Kael | Northern readiness, levies, the Monolith watch, the timber sledge-ramp, grain stores and the legal boundary between Garam and the Domain. |
+| Valedorn Crownlands | Isolde, Edric, Maerwynn, Elenora, Tomas Veyr, Elsbeth, Mirelle, Cedric Ashbourne, Lysa Quill, Edwyn Marr, Corvin Hale, Mirena Vaust, Maeron Dusk, Othric Pell, Edrin Vale, Veyra, Evelia, Aldric Bell, Garrick Vane | Competing legitimacy, the Lion Palace, testament authentication, Elector recognition, grain distress, charter rights, palace security and local representation. |
+| Ashen Empire | Darius, Seraphine Varkhan, Nadir, Vaelora, Severan Korr, Zahra, Qadir, Varek, Mahir Qadren | Central coordination versus provincial knowledge; treasury, foundry, roads, winter marches, court patronage and military capacity. |
+| Eastern Steppe Empire | Arslan, Saran, Tumar Bek, Khasar Tegin, Aga Baysal | Pasture, water-sharing, remounts, caravan routes, clan autonomy and the danger of turning a local water dispute into a regional war. |
+| Avarran High Empire | Yseld, Corin, Mira Solen, Caelia, Davin Cragborn, Renna Vale | Pass security, road engineering, toll rights, avalanche galleries, food imports and the balance between imperial defence and mountain communities. |
+| Ordel River Empire | Talia, Cassander, Verena, Jorin Vass, Hesper Vane, Dain Orrow, Mina Pell | River level, barge draft, sluice safety, flood risk, grain freight, downstream farms and commercial autonomy. |
+| Skeld Maritime Empire | Ysra, Hakon Strom, Freya Skarsdottir, Haakon Greywake, Eira Hald, Torbjorn Saltbeard, Astrid Kelp-Eye | Sea-lane control, fleet readiness, shipyard timber, harbour manifests, shoal warnings, piracy and the economic cost of naval escalation. |
+| Thornwald Empire | Maelin, Orren, Brennan Oakhart, Rowena Briar, Garran Veld, Brenna Moss, Sela Fen | Guest Right, forest stewardship, timber and charcoal contracts, sanctuary, triage and internal noble feuds. |
+| Principality of Veyrmark | Othmar, Helena and Albrecht Silvermint | Neutrality, safe-conduct, coin assay, credit, sovereign debt and the cost of remaining neutral when every claimant wants finance. |
+| Theocracy of Lumenhold | Aurelian IX, Arch-Prelate Solon Vane, Sister Celeste Morn | Coronation law, authentication, sanctuary, winter almonries and the Church's public credibility as a human institution. Faith remains belief and institution, never supernatural proof. |
+| Marcher League | Dragomir Vuković, Gideon Marches, Sorin Blackwater, Valric Thornwall | Free-town charters, river crossings, flood recovery, skiff patrols, frontier protection and the difficulty of speaking for a confederation. |
+| Hollow Crown remnant | Vhalzareth (unconfirmed) and the existing eastern watch/record references | A bounded, evidence-led mystery involving damaged records and remote approaches. Vhalzareth remains unconfirmed; do not invent a secret identity, supernatural power, omniscient hierarchy or confirmed campaign outcome. |
+
+## 11. Interlocking campaign spine — multiple causes, no master-conspiracy shortcut
+
+The campaign should carry several concurrent conflicts whose outcomes can affect one another without collapsing into a single plot explanation.
+
+### Movement A — The dawn with incomplete knowledge
+
+The campaign begins at Campaign Day 1 · Late Autumn · 06:00 at Blackthorne Keep. Only people physically in Valedorn begin with direct confirmation of King Aldric III's death. Every other character must wait for an actual courier, witness or other valid evidence route. A first act of political leadership may be to refuse to act on a rumour.
+
+### Movement B — The contest over records and authority
+
+The five claimants advance different legal or political arguments. The seven Electors request, challenge or authenticate evidence. A seal, a bloodline, the possession of the palace and a military reputation are all relevant but none substitutes for the four-of-seven recognition rule. Edwyn Marr, Edrin Vale, Serella and the relevant claimants must disagree about the sufficiency and meaning of records without being given information they do not possess.
+
+### Movement C — Winter as a political actor
+
+Goldmere grain, Ordel barges, Skeld salt, Avarran roads, Garam sledge routes, Ironvale steel and Thornwald timber become interdependent. One realm's export decision changes another's prices, readiness and civilian safety. No decree can create a missing harvest, crew, bridge, coal load or wagon.
+
+### Movement D — Local consent and regional refusal
+
+Regional leaders initiate consequences from their actual work. A lock-master may refuse a dangerous flood order; a roadwright may challenge a toll custom; a clerk may reject an invalid writ; a market provost may defend a charter; a well-keeper may mediate water rights. The campaign must allow these decisions to redirect events without forcing every local issue into a royal audience.
+
+### Movement E — Coalition and recognition
+
+The Electors weigh the claimants against their own constituencies. Rulers may send envoys, offer terms or withhold support. Coalitions remain provisional: a common enemy does not erase disputes over jurisdiction, trade, succession, tribute or the military use of force. No claimant receives four votes by authorial convenience.
+
+### Movement F — Intelligence and the danger of premature certainty
+
+Odran, Lucien, Mirena, Severic and the regional clerks operate with different methods, sources and jurisdiction. A verified shipment discrepancy may establish a loss but not its cause. A debt record may demonstrate leverage but not identify every beneficiary. A warning can justify protection before it justifies accusation. The incomplete Graveglass material remains incomplete.
+
+### Movement G — Escalation and the use of force
+
+Military choices must follow command authority, readiness, distance, terrain, logistics and political law. The Black Banner remains a finite sworn brotherhood; the Domain security force, reservists, Garam Imperial Army, Garam levies, Ashen Legions and other polities' forces remain distinct. A victory should create material and relational consequences rather than a universal reset.
+
+### Movement H — Accountability and aftermath
+
+A campaign branch is not complete at the instant of victory or defeat. It must show who receives the news, who pays the debt, which road remains damaged, which household refuses reconciliation, which institution changes its procedure, and which promises remain unfulfilled. No universal reconciliation, claimant fate or final settlement is predetermined.
+
+## 12. Consequence packet for major campaign decisions
+
+Every authored main-story decision should record, where applicable:
+
+- **Material:** grain, coin, transport, fuel, equipment, injury/recovery, route condition or public expenditure that actually changes.
+- **Institutional:** lawful authority, charter, command, recognition, review path or jurisdiction affected.
+- **Knowledge:** who witnessed the action, which message carries it, when it arrives and what the recipient can reasonably infer.
+- **Relational:** the relevant directed changes across trust, standing, deterrence, respect, loyalty, affection and resentment.
+- **Political:** claimant support, local consent, faction cohesion, dissent and the cost of a promise.
+- **Narrative:** the next scene that remembers the decision, including the possibility that a character refuses to forgive or declines to participate.
+
+This structure produces an ensemble of independent people and institutions, not one chain of scripted betrayals. The campaign's ending must remain a consequence of player choices, verified evidence and the world state.

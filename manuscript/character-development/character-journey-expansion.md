@@ -360,3 +360,16 @@ If any item is absent, the gap remains visible in the character register. Do not
 ### Toğrul’s authored campaign journey — The Black Thorn and the Order to Stop
 
 The three-stage authored event arc turns Toğrul's restraint and household-champion boundaries into player-driven campaign consequences. It begins with a supervised sparring session and the need for an explicit yield-and-stop rule; continues with Cedric's request to distinguish training safety coordination from personal command; and ends with Toğrul choosing an appropriate training arrangement. Each follow-up is unlocked by the actual branch chosen in the prior stage. The arc uses the existing event flags, authored consequence profiles and persistent NPC-memory pipeline. It cannot lower Toğrul's immutable 100/100 directed loyalty to Eldar or grant Cedric general command over him.
+
+
+---
+
+## Complete 100-character journey coverage — 17 December 2026
+
+The [Complete Ensemble Character Journeys](./complete-ensemble-journeys.md) now covers the full **100-character runtime population: 88 canon records and 12 regional leaders**. The literary profile registry supplies 100 individual profiles; Vane Garamov retains a separate profile for his special persistent-NPC path.
+
+This coverage expansion closes the previous gap in which 19 literary profiles served a 100-character cognitive population. It does not claim that 100 full viewpoint manuscripts now exist. The current chapter register remains 21 files and 18 distinct viewpoint characters. Each of the additional 82 profiles is a canon-bounded journey lens derived from its existing registry identity, position, goals, fear, rivalries, red lines and voice profile.
+
+The complete ensemble file assigns an individual progression sequence to every registered character: ordinary work, a specific pressure, a choice that tests an established boundary, and an aftermath that must remain visible in later behaviour. All such progression is a writing target until an authored scene and continuity entry establish it.
+
+**Production gate:** no profile-only arc is marked complete. The next literary milestone is scene evidence: distinct private life, independent agency, a difficult choice, a changed relationship or institution, and a later scene that remembers the cost.

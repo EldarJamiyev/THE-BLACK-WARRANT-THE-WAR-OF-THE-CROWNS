@@ -11,7 +11,7 @@ The central gap is converting that information into sustained literary behaviour
 
 The development target is **narrative causality across a character’s life**: established history shapes present priorities; decisions reveal competing values; consequences alter relationships and future behaviour; later scenes acknowledge those consequences without repeating exposition.
 
-This is an initial evidence-based baseline, not a claim that every line of all 99 biographies or every manuscript scene has already received a complete literary edit.
+This is an initial evidence-based baseline, not a claim that every line of all 100 biographies or every manuscript scene has already received a complete literary edit.
 
 ## Evidence inspected
 
@@ -167,3 +167,31 @@ Toğrul Garamov is the 100th cognitive NPC and now has a completed 10,273-word t
 ### Veyra Sorn viewpoint completion
 
 Veyra Sorn now has a 10,578-word third-person-limited viewpoint chapter, [Veyra Sorn — The Ashen Voice](../manuscript/character-development/chapters/20-veyra-sorn-the-ashen-voice.md). It expands her established Blackfen scarcity and border-parish role through independent household perspectives, contested evidence, procedural pressure and the moral risk of turning legitimate anger into collective accusation. The chapter does not invent a Sealed Granary mastermind, new battle, casualty count or political outcome. The 21-file chapter register now totals **276,741 words**, with all 21 files at or above 10,001 words.
+
+
+---
+
+## 17 December 2026 — Full-cast character journey and runtime coverage
+
+### Verified repository state
+
+- The current structured population is **88 canonical character records plus 12 regional leaders = 100 unique cognitive characters**.
+- The literary profile module now contains **101 profiles**: one for each of the 100 registry identities plus Vane Garamov's separate persistent-NPC profile.
+- The 82 previously unprofiled registry characters now receive individual canon-bounded profiles assembled from their existing role, public stance, political goal, recorded fear, rivalry, red lines and voice profile.
+- Every extended profile now carries relationship lenses and a four-stage journey sequence: ordinary work, pressure, choice and aftermath.
+- The complete [100-character journey register](../manuscript/character-development/complete-ensemble-journeys.md), [relationship consequence architecture](../manuscript/character-development/relationship-consequence-architecture.md) and [13-polity campaign expansion](../manuscript/character-development/faction-and-campaign-storyline-expansion.md) have been expanded to interlock the wider cast.
+- The viewpoint register remains **21 chapter files, 18 distinct viewpoint characters and 276,741 whitespace-delimited words**. This is not 100 viewpoint manuscripts and must not be presented as such.
+
+### Runtime integration
+
+The added profiles are consumed through the existing literary-canon lookup. They flow into the already established dossier/cognitive prompt and offline dialogue paths. No new identity registry, NPC memory store, relationship model, event engine, package dependency or game rendering architecture was introduced.
+
+The automated literary-canon test now checks every canonical and regional ID for a complete profile, including tensions, independent aim, dramatic questions, voice, boundaries, relationship lenses and arc stages. The separate Vane profile remains present.
+
+### Editorial correction to earlier scorecards
+
+Earlier 50-point character scorecard values are historical editorial snapshots, not evidence that every character is already better written than the television cast of Game of Thrones. Profile coverage and automated tests prove structural availability only. Literary superiority must be demonstrated through actual scenes and campaign outcomes: distinctive voices, independent agency, emotional contradiction, consequential choices, changed relationships and persistent aftermath. Do not increase scores merely because a profile or chapter exists.
+
+### Remaining quality gate
+
+The new coverage makes the next editorial pass measurable, but the 82 newly profiled characters still require authored scene evidence at the correct narrative horizon. No unsupported private history or outcome has been filled to make the registry appear complete. The setting remains non-supernatural; Eldar remains the singular absolute peak-human; player-controlled succession outcomes remain open; and the protected household and courier boundaries remain binding.

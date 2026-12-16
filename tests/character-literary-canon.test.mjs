@@ -89,3 +89,27 @@ test('Vane literary profile respects the two established lessons and non-office 
   const liveVane = brain.getCharacter('vane_garamov');
   assert.equal(liveVane.literaryProfile.characterId, 'vane_garamov');
 });
+
+
+test('all 100 canonical and regional cognitive characters have individual literary journeys', () => {
+  const registry = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
+  const ids = registry.map((character) => character.id);
+  assert.equal(ids.length, 100);
+  assert.equal(new Set(ids).size, 100);
+  for (const character of registry) {
+    const profile = getCharacterLiteraryProfile(character.id);
+    assert.ok(profile, `missing literary profile for ${character.id}`);
+    assert.ok(profile.narrativeFunction.length > 20);
+    assert.ok(profile.establishedAnchors.length >= 2);
+    assert.ok(profile.centralTensions.length >= 2);
+    assert.ok(profile.independentAims.length >= 1);
+    assert.ok(profile.dramaticQuestions.length >= 2);
+    assert.ok(profile.privateVoiceLines.length >= 1);
+    assert.ok(profile.dialogueRules.length >= 1);
+    assert.ok(profile.canonBoundaries.length >= 2);
+    assert.ok(profile.relationshipLenses.length >= 2);
+    assert.ok(profile.arcStages.length >= 4);
+  }
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 101);
+  assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes('vane_garamov'), 'Vane retains his separate persistent-NPC profile');
+});

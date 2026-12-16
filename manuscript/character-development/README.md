@@ -54,7 +54,7 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **21 of 21 viewpoint chapters at or above 10,001 words**, with the previously omitted Cassian chapter included and the three formerly short chapters expanded. The verified total is **276,741 whitespace-delimited words** across the 20 files.
+The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **21 of 21 viewpoint chapters at or above 10,001 words**, with the previously omitted Cassian chapter included and the three formerly short chapters expanded. The verified total is **276,741 whitespace-delimited words** across the 21 registered files.
 
 The three substantial catch-up expansions now in the chapter files are:
 - [Aldwin Crowe — The Memory That Must Serve](./chapters/15-aldwin-crowe-the-memory-that-must-serve.md) — 10,278 words. Adds evidence-bounded institutional memory, Cedric and Kael collaboration, recruitment history, service recognition and unresolved absence without inventing a roster or death.
@@ -179,3 +179,14 @@ The [Toğrul Garamov viewpoint chapter](./chapters/19-togrul-garamov-the-black-t
 ### Veyra Sorn — completed viewpoint chapter
 
 [Veyra Sorn — The Ashen Voice](./chapters/20-veyra-sorn-the-ashen-voice.md) is the twenty-first registered third-person-limited viewpoint chapter at **10,578 words**. It makes her Blackfen and border-parish advocacy concrete through disputed relief entries, an unauthenticated petition, a delayed relief cart, an incomplete store inspection and the difficulty of fair local hearings. It preserves her established aim of preventing winter starvation without bloody reprisals, her leadership of the decentralized Insurgent Commoners Coalition, and the independent agency of the households she represents. No hidden mastermind, invented coup, predetermined succession or player-controlled outcome is added.
+
+
+---
+
+## Complete ensemble journey expansion — 17 December 2026
+
+The [Complete Ensemble Character Journeys](./complete-ensemble-journeys.md) now contains an individual, canon-bounded narrative journey for all **100 cognitive characters** (88 canon records and 12 regional leaders). The literary profile layer also covers all 100 identities; Vane Garamov retains a separate profile for his dedicated persistent-NPC path.
+
+The 21 registered viewpoint manuscripts remain 21 files and 18 distinct viewpoint characters, totalling 276,741 whitespace-delimited words. The new 100-character coverage does not relabel all NPCs as viewpoint protagonists or pretend that 100 full manuscripts exist. It gives every character a sourced independent aim, psychological pressure, voice, relationship pressure points, canon boundaries and a progression from ordinary work through choice to remembered aftermath.
+
+The existing dossier, cognitive prompt, and deterministic offline dialogue paths reuse the extended literary profiles. Automated tests verify that every canonical and regional registry ID resolves to a complete profile. Literary quality still requires scene-level review and actual campaign consequences.
