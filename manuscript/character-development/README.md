@@ -199,3 +199,14 @@ The existing dossier, cognitive prompt, and deterministic offline dialogue paths
 The [Complete Ensemble Character Journeys](./complete-ensemble-journeys.md) now adds **328 role-specific dramatic scene engines** for the 82 previously unprofiled characters, in addition to their individual goals, fears, boundaries, rivalries and voice patterns. The 19 pre-existing literary profiles now also have explicit relationship lenses and four-stage journey guidance.
 
 These are clearly labelled development targets, not completed historical events or campaign outcomes. The 21 registered viewpoint chapters remain unchanged; the additions do not claim that 100 full viewpoint manuscripts exist.
+
+
+---
+
+## Expanded individual character journeys — 17 December 2026
+
+The new [Expanded Character Journeys master index](./expanded-journeys/README.md) links five substantial, individualized volumes covering all **100 registered cognitive characters** and Vane Garamov's separate persistent-NPC path, plus dedicated [main-storyline](./expanded-journeys/06-main-storyline-weave.md) and [relationship/memory](./expanded-journeys/07-relationship-and-memory-arcs.md) architecture.
+
+The five character volumes contain approximately **15,281 words** of character-specific journey direction; the master index, main-storyline weave and relationship/memory volume add a further **5,998 words**. These are authored development directions, not claims that all proposed scenes have already occurred. They preserve the 21 registered viewpoint manuscripts and do not convert profile-only NPCs into completed viewpoint chapters.
+
+A new compact journey-weave registry connects each of the 101 identity paths to its volume, a dossier focus and canon-safe dialogue guidance. The existing literary profile, dossier, live prompt and NPC memory architecture remain in use; no parallel story or relationship state system has been added. Automated coverage verifies that each of the 100 cognitive IDs and Vane's separate path resolve to a journey entry.

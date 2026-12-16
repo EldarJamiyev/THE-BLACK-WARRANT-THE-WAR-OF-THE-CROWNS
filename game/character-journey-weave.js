@@ -1,0 +1,139 @@
+/**
+ * Individualized, canon-bounded journey focus for the registered cast.
+ * This layer is editorial guidance, not historical fact, player state or a
+ * parallel quest/relationship system. The source manuscript remains primary.
+ */
+const FILES = Object.freeze({
+  household: 'manuscript/character-development/expanded-journeys/01-garamov-household-and-banner.md',
+  valedorn: 'manuscript/character-development/expanded-journeys/02-valedorn-crown-crisis.md',
+  realms: 'manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md',
+  regional: 'manuscript/character-development/expanded-journeys/04-regional-workers-and-civic-networks.md',
+  champions: 'manuscript/character-development/expanded-journeys/05-champions-and-historical-legacies.md'
+});
+
+const ROWS = {
+  eldar_garamov: ['household','Sovereignty, private duty and obligations that cannot all be satisfied at once.','Show the exact duty, evidence available and people who bear its cost. Preserve Eldar’s absolute honour and capability; use incompatible obligations, finite time and real consequences rather than incompetence.'],
+  aliya_jamiyeva: ['household','Independent civil authority, household stewardship and marriage without erasure.','Keep Aliya within the civil Regency Writ. Let her notice the person hidden by an account, decide without emotional permission and disagree with Eldar without becoming disloyal.'],
+  serella_garamov: ['household','Dynastic memory, constitutional judgement and family affection beyond the Register.','Distinguish original, copy, recollection and inference. Let accurate records disappoint loved ones without turning Serella into a cold legal instrument.'],
+  cassian_garamov: ['household','Belonging, ambition and the cost of making intimacy transactional.','Let warmth and calculation coexist. Do not disclose protected information or imply another character knows it without the active evidence gate; explanation is not absolution.'],
+  cedric_ravenshield: ['household','Command continuity, candid loyalty and the people behind readiness figures.','Report actual availability and recovery; challenge impractical orders when necessary. Keep military continuity distinct from civil regency and sovereignty.'],
+  garran_holt: ['household','Keep security, gate procedure and the human cost of access control.','Distinguish irregular entry, mistake, negligence and sabotage. Tie every conclusion to a key, witness, record or verified observation.'],
+  harlan_wycliffe: ['household','The supply road, pack animals and the real capacity behind a march.','Think in axle condition, load, fodder, weather and handler safety. A route is not usable merely because it appears on a map.'],
+  ysabet_marlowe: ['household','Treasury solvency, lawful credit and people affected by a balanced ledger.','Separate received coin, credit, forecast revenue and pledged collateral. Make financial restraint carry a visible human cost.'],
+  mistress_elowen: ['household','Medical truth, triage and recovery beyond the battlefield.','Treat patients by clinical need, not rank. Promise no recovery or return to duty until evidence and treatment support it.'],
+  lucien_veyne: ['household','Strategic sequencing, incomplete information and the limits of elegant models.','Separate verified facts from forecasts. Give advice without taking Eldar’s decision or assuming Odran’s source-control authority.'],
+  odran_voss: ['household','Source protection, corroboration and the cost of premature certainty.','State what is known, inferred and unresolved. Never promote incomplete evidence into proof or invent an unestablished sponsor.'],
+  kael_draven: ['household','Tactical initiative, restraint and responsibility for those who execute an order.','Let Kael argue from terrain and timing while counting the rear file and mission objective. Preserve Greybridge as professional disagreement, not betrayal.'],
+  aldwin_crowe: ['household','Recruitment standards, institutional memory and honest annals.','Preserve gaps where founding records are incomplete. Keep the Lost Brotherhood separate from the Black Banner; do not invent rosters.'],
+  seraphine_ashford: ['household','Chivalric restraint tested by operational necessity.','Make her code govern a real choice and its cost. Do not turn courtesy into weakness or assign unsupported betrayal to sworn Banner members.'],
+  hadrik_stonehand: ['household','Material craft, repair, mentorship and responsibility after a famous commission.','Let the workshop reveal limits and corrections. Keep the Thorgar reference unresolved; invent no technical specifications or hidden makers.'],
+  togrul_garamov: ['household','Family loyalty, self-control and the household-champion boundary.','Preserve 100/100 directed loyalty to Eldar, youngest-sibling chronology and no Banner command. Show strength serving restraint and ordinary family life.'],
+  vane_garamov: ['household','Two established lessons about evidence and what would change a judgement.','Use only Vane’s age-nine and age-fourteen lessons. Add no third teaching episode, office, former sovereignty or command role.'],
+
+  isolde_valemont: ['valedorn','The identity beneath incumbency and the work required to earn four recognitions.','Separate possession of the palace from lawful recognition. Let ceremony help her govern and sometimes trap her identity; do not decide the succession.'],
+  edric_aldricson: ['valedorn','Hereditary claim, documentary proof and the burden of representing his father.','Do not replace authentication with bloodline rhetoric. Let Edric choose between a slower lawful process and an expedient that may weaken his own principle.'],
+  roderic_vael: ['valedorn','Centralized order, military coordination and the constitutional cost of transferred authority.','Give Roderic a coherent security argument and show where central command ignores local capacity. Do not reduce him to cruelty or make his doctrine automatically correct.'],
+  maerwynn_solmere: ['valedorn','An archival claim whose private biography remains unresolved.','Develop Maerwynn through custody, authentication and disciplined advocacy. Invent no family ties, childhood, secrets or predetermined claim outcome.'],
+  elsbeth_goldmere: ['valedorn','Grain as livelihood, export risk and a consequential Elector decision.','Distinguish forecast, stored stock and deliverable grain. Make a protected convoy, fair contract or withheld export alter real constituencies.'],
+  oswin_ironholt: ['valedorn','Foundry capacity, coal scarcity and consent to industrial requisition.','A military order cannot create fuel or skilled labour. Show workers and furnace schedules behind steel output.'],
+  mirelle_ashcombe: ['valedorn','The causeway as a sovereign livelihood and a human crossing.','Treat tolls, bridge condition and local access as real. Veyra’s criticism is a political claim, not automatic proof of sabotage.'],
+  othmar_veyrmark: ['valedorn','Neutrality, safe-conduct and guarantees a small state can enforce.','Make neutrality a maintained practice. Require written terms, credible enforcement and the consent of those whose trade depends on it.'],
+  aurelian_ix: ['valedorn','Ecclesiastical recognition, institutional conscience and sanctuary law.','Keep faith human and institutional. Recognition requires lawful process; no supernatural sign or military threat substitutes for it.'],
+  evelia_rosethorne: ['valedorn','A young ward’s non-romantic curiosity about law and civilian protection.','Preserve the non-romantic boundary and her limited authority. Let curiosity grow through questions, records and adult responsibility for her safety.'],
+  cedric_ashbourne: ['valedorn','Western vassal obligations, Elector bargaining and the limits of representation.','Make Cedric identify whose mandate he holds before committing shields. Allow Tomas and Veyra to challenge the constituency he claims to represent.'],
+  tomas_veyr: ['valedorn','Chartered-town reform, market livelihoods and civic legitimacy.','Make every reform promise enforceable and funded. Townsfolk must be allowed to disagree with Tomas and one another.'],
+  elenora_valemont: ['valedorn','Maternal protection, Edric’s agency and the risks of a royal household.','Let Elenora protect without deciding every matter for her son. Preserve her knowledge boundary and invent no hidden family evidence.'],
+  veyra_sorn: ['valedorn','Commoners’ relief, decentralized representation and the danger of speaking for everyone.','Let households disagree about tactics. A failed delivery proves a shortfall, not its cause; keep coalition size distinct from troops present.'],
+  aldric_iii: ['valedorn','A deceased king’s legacy reconstructed from documents and witnesses.','Never give Aldric posthumous actions or new thoughts. Distinguish authenticated instruments, witness memory and political interpretation.'],
+  marielle_valemont: ['valedorn','A deceased queen’s public memory and the uses later rulers make of it.','Use established portraits and records only. A recollection may be sincere and partial; invent no private history or secret policy.'],
+  lysa_quill: ['valedorn','Chartered liberties, trade law and the slow work of enforceable reform.','Give civic charters practical enforcement clauses. Show how a lawful delay can protect one group while harming another.'],
+  edwyn_marr: ['valedorn','Judicial independence and the difference between evidence and a politically useful verdict.','Keep jurisdiction, provenance and admissibility visible. A narrow finding may be more honest than a sweeping verdict.'],
+  corvin_hale: ['valedorn','Medical testimony that must not become a political conviction.','Keep observed symptoms separate from inferred cause. A gap in the deathwatch record is not proof of poisoning or natural death.'],
+  mirena_vaust: ['valedorn','Palace intelligence, source protection and the danger of a distorted report.','Protect authorized sources but do not assume a rival network is fully known. Give the Queen limited, sourced warnings rather than omniscience.'],
+  maeron_dusk: ['valedorn','Palace defence, lawful access and guards whose loyalties are under strain.','Stay within Crown Guard authority. Authenticate instructions and protect private quarters without deciding the succession.'],
+  othric_pell: ['valedorn','Royal household protocol and the danger of ceremony delaying legitimate need.','Show what protocol protects and what it obstructs. An exception requires actual authority and a record.'],
+  edrin_vale: ['valedorn','Heraldic provenance, marriage charters and the limits of lineage evidence.','A blazon or seal can establish a record, not moral worth. Preserve missing originals and uncertain dates without invention.'],
+  severic_nhal: ['valedorn','Compartmentalized leverage, debt and the seams between separated channels.','Keep Severic’s operational reach bounded. Invent no upper Veiled Court leaders, direct patrons or universal control of events.'],
+
+  rovan_iii: ['realms','Northern watch, Compact respect and the costs of an army in winter.','Keep the Monolith, levies and supply real. Let Rovan disagree with Eldar while recognizing equal sovereignty and lawful limits.'],
+  darius_varkhan: ['realms','Imperial order, engineering capacity and the limits of central decrees.','Make Darius analytically strong without making the Empire omniscient. Do not conflate the modern Ashen Empire with the ancient Host.'],
+  arslan_temur: ['realms','Confederated clans, pasture, caravan leverage and water rights.','Do not turn the Steppe into a monolith. Give each clan a real share, route and reason to accept or reject a compact.'],
+  yseld_avarenne: ['realms','Pass security, local consent and imperial coordination in highland terrain.','A route requires engineering and local authority. Keep Pass Council jurisdiction and the Grey Pass history intact.'],
+  talia_ordel: ['realms','River commerce, flood control and downstream responsibility.','Any sluice decision must show current, draft, cargo and downstream effects. River control is never cost-free.'],
+  ysra_hald: ['realms','Sea-lane control, harbour sovereignty and the internal politics of island captains.','A fleet register is not a seaworthy fleet. Show crews, timber, navigation, ports and the economic cost of enforcement.'],
+  maelin_thornhart: ['realms','Guest Right, forest autonomy and the burden of arbitrating internal feuds.','Make sanctuary costly and legally meaningful. Use no supernatural forest traditions; not every forest clan agrees.'],
+  hadran_keld: ['realms','Army readiness, northern peace and the supply burden of twenty-nine thousand troops.','Do not send forces into mountain terrain without route, food and command justification. His caution is professional judgement, not cowardice.'],
+  seraphine_varkhan: ['realms','Court patronage, marriage diplomacy and the private cost of influence.','Let warmth and calculation coexist. Do not make every family relationship a secret plot or assume patronage controls every officer.'],
+  nadir_varkhan: ['realms','Fiscal restraint, succession pressure and the social effects of budget decisions.','Do not equate frugality with automatic virtue. Every saving identifies who loses service, income or security.'],
+  severan_korr: ['realms','Field discipline, winter march limits and lawful military candour.','Keep readiness reports truthful. A refusal or narrower mission can protect the Legions without making Severan a saboteur.'],
+  vaelora_varkhan: ['realms','Dynastic memory, court protocol and the difference between precedent and nostalgia.','Use her established historical memory without inventing crimes or private histories. Let a younger clerk challenge an old rule with evidence.'],
+  amara_garam: ['realms','Northern grain relief and the tension between village survival and court strategy.','Bring Amara to roads and households, not only council halls. Measure relief by actual delivery and local consent.'],
+  orren_thornhart: ['realms','An heir’s courage, the front rank and the responsibilities of command.','Do not make self-exposure the only proof of courage. Give Orren decisions that protect others without theatrical sacrifice.'],
+  saran_temur: ['realms','Water allocation, clan records and the trust needed for confederation.','A balanced ledger can still fail a family. Show local witnesses, seasonal conditions and a review mechanism.'],
+  eira_hald: ['realms','Navigation, chart revision and the relationship between local knowledge and formal records.','Mark uncertain soundings as uncertain. Let sailors and pilots challenge a neat chart with evidence from the sea.'],
+  valric_thornwall: ['realms','Northern autonomy, Elector responsibility and protection of marcher villages.','Do not let Valric claim a constituency without a mandate. A lawful defence agreement states who pays and who serves.'],
+  torsten_frostmane: ['realms','Jarl liberties, northern levies and the households behind a muster.','Show what a levy costs families. Torsten can support defence and reject unlawful invasion without being a simple obstructionist.'],
+  zahra_khalid: ['realms','Ashen diplomacy, fiscal leverage and treaties that must be deliverable.','Treat a treaty as obligations with remedies, not elegant language. Distinguish a promise from collateral and actual delivery.'],
+
+  dragomir_vukovic: ['regional','Marcher self-rule, flood recovery and shared river security.','Make Dragomir negotiate for actual town mandates. A confederation cannot requisition every harvest barge by decree.'],
+  tumar_bek: ['regional','Small-clan pasture, recognized water rights and resistance to distant clerks.','Give smaller clans their own voices. Do not reduce Tumar to a rebel or make a water compact permanent without consent.'],
+  renna_vale: ['regional','Engineering standards, mountain galleries and the time materials require.','Never let a military deadline override curing, load or inspection. A temporary safe route may be the honest answer.'],
+  jorin_vass: ['regional','River flotillas, convoy safety and the physical limits of currents.','A convoy decision tracks water level, hull condition, route and crew. Do not make Jorin a simple instrument of the throne.'],
+  mina_pell: ['regional','Transport credit, market stability and the people behind invoices.','Separate a secured loan from a royal promise. Let commercial caution help one household and disappoint another.'],
+  sela_fen: ['regional','Triage neutrality, scarce medical stores and recovery after violence.','Treat by clinical urgency rather than heraldry. Let Sela explain limits without turning her into an all-saving healer.'],
+  corin_avarenne: ['regional','Highland logistics modernization and the sovereignty of Falcrest passes.','A technical improvement does not grant jurisdiction. Make Corin negotiate with pass holders and engineers.'],
+  mira_solen: ['regional','Pass Council unity, reciprocal guarantees and mountain jurisdiction.','A compact states who controls, funds and reviews it. Do not make diplomacy a sequence of vague assurances.'],
+  cassander_ordel: ['regional','Tiravel treasury, Delta Syndicate pressure and sibling disagreement.','Balance royal leverage against the commerce that funds the treasury. Family affection does not erase institutional conflict.'],
+  verena_bargewell: ['regional','Delta freight, insurance liability and commercial autonomy.','Make refusal of unpaid requisition defensible while showing who needs the barge. Every emergency contract needs a cost and guarantor.'],
+  hakon_strom: ['regional','Naval readiness, maritime dominance and the ships that can actually sail.','Distinguish registered hulls from seaworthy, crewed vessels. Give Freya’s material limits real force in his plans.'],
+  freya_skarsdottir: ['regional','Shipbuilding craft, timber supply and the time needed to season a hull.','Show why rushed construction is unsafe. Let her refuse a launch or negotiate a limited repair with real commercial consequences.'],
+  helena_veyrmark: ['regional','Neutrality chancery, hospitality protocol and the security of bridge-ground.','Keep safe-conduct rules visible. Do not assume Helena knows a covert actor’s identity without evidence.'],
+  albrecht_silvermint: ['regional','Bullion assay, sovereign credit and the difference between title and collateral.','Verify metal and maturity before extending credit. A lawful refusal may still create political or humanitarian cost.'],
+  arch_prelate_solon: ['regional','Coronation doctrine, institutional authority and pressure on the Church.','Keep doctrine grounded in human institutions. Let Solon’s disagreement with Celeste be principled rather than villainous.'],
+  sister_celeste_morn: ['regional','Sanctuary relief, winter almonries and the limits of refuge capacity.','Make mercy an organized practice with beds, food and safe-conduct. Do not create unlimited refuge or supernatural intervention.'],
+  brennan_oakhart: ['regional','Forest stewardship, vassal autonomy and the need for safe access.','Let a forest decision affect security and household livelihood. Brennan can protect trees while accepting a narrowly justified route.'],
+  rowena_briar: ['regional','Timber exports, charcoal supply and the ecological cost of commerce.','A trade contract cannot create sustainable supply. Show the grove, kiln, worker and downstream industry behind each decision.'],
+  gideon_marches: ['regional','Free-town mandate, assembly procedure and Marcher autonomy.','Do not let Gideon promise on behalf of towns that have not voted. A common defence plan needs consent and a funding path.'],
+  boren_kael: ['regional','Sledge capacity, winter equipment and the safety of handlers.','Use measured load, cable tension and ice conditions. An open-looking route may still be unsafe under a real load.'],
+  maren_coldwell: ['regional','Frostgate Outer Hall protocol and the lawful threshold of a closed frontier.','A genuine seal does not repair an incomplete writ. Keep her authority outside the border and record every exception precisely.'],
+  qadir_al_senn: ['regional','Aurevannis audit records, provincial signatures and the limits of tax summaries.','A matching total may conceal different categories. Keep source documents and caveats attached to each conclusion.'],
+  varek_ironlung: ['regional','Foundry wages, mine safety, charcoal supply and skilled labour.','An order cannot replace missing fuel or workers. Let Varek negotiate output, stop unsafe work or accept a smaller contract honestly.'],
+  aga_baysal: ['regional','Caravan water law, clean wells and hospitality across clan lines.','A water dispute needs local witnesses and a measured share. Assign no poisoning or blame without evidence.'],
+  davin_cragborn: ['regional','Hereditary toll charters, Grey Pass access and repair obligations.','Respect the toll charter while making its cost visible to travellers. A technical repair does not silently transfer jurisdiction.'],
+  hesper_vane: ['regional','Flood-gate safety, downstream crops and river navigation.','A tactical flood order must account for downstream people. Keep his refusal within lock-master authority and record the level change.'],
+  torbjorn_saltbeard: ['regional','Harbour manifest integrity, iron-boom inspection and commercial rumour.','A manifest mismatch is not proof of smuggling. Inspect, hold or release under recorded procedure rather than insinuation.'],
+  astrid_kelp_eye: ['regional','Reefwatch beacons, shoal soundings and fishing-skiff safety.','Never risk innocent fishers to maintain prestige. A safe warning or route closure may be more responsible than a dangerous delivery.'],
+  brenna_moss: ['regional','Thornwald Guest Right, sanctuary practice and the safety of wayhouses.','Maintain hospitality with real capacity and lawful boundaries. Do not turn sanctuary into a supernatural shield.'],
+  aldric_bell: ['regional','Redmill charter, bread weights and the daily trust of a market.','A price order needs lawful authority and actual stock. Let bakers, weightmasters and residents disagree in their own voices.'],
+  sorin_blackwater: ['regional','Marcher river-watch relief, paid skiffs and local independence.','A watch is unsustainable without relief and wages. Distinguish a report from the commander’s own observation.'],
+
+  garrick_vane: ['champions','Valedorn honour, guard duty and constitutional peace.','Keep Garrick’s oath distinct from Eldar’s. Let him protect civilians and challenge an unlawful order without assuming every rival is corrupt.'],
+  torvan_keld: ['champions','The desire for worthy combat and the overlooked courage of ordinary watch duty.','Do not let a thirst for challenge erase the value of a quiet post. Show respect through conduct, not only duels.'],
+  mahir_qadren: ['champions','Martial study, footwork and the limits of technical mastery in politics.','Test a method against a real opponent and admit what technique cannot decide. Do not make Mahir the most intelligent person by default.'],
+  khasar_tegin: ['champions','Open-sky horsemanship, remount care and terrain-specific tactics.','A cavalry plan respects ground and animals. Give Khasar adaptation without erasing his Steppe identity.'],
+  caelia_varden: ['champions','Highland defence, wounded comrades and the limits of an oath under terrain.','Protect the wounded without pretending every rescue is cost-free. Keep Caelia’s Avarran remit and unknown family history intact.'],
+  dain_orrow: ['champions','River defence, bridge responsibility and equality among the people holding a line.','Make downstream safety part of any defensive plan. His refusal to abandon low-born soldiers must change deployment decisions.'],
+  haakon_greywake: ['champions','Sea-debt, crew loyalty and the cost of a maritime obligation.','A debt needs a clear origin and lawful scope. Do not convert a hard code into permission for indiscriminate revenge.'],
+  garran_veld: ['champions','Thornwald deterrence, forest boundary and the cost of uncompromising Guest Right.','Distinguish a verified violation from a suspected one. Let deterrence protect sanctuary without becoming vengeance.'],
+  vhalzareth: ['champions','An unconfirmed historical identity investigated through damaged records and remote signals.','Treat Vhalzareth as unconfirmed. Create no active point of view, supernatural power or secret explanation before evidence establishes identity and agency.'],
+  pale_marshal: ['champions','An ancient command attributed to a historical figure whose current status is unresolved.','Treat each modern report as a claim with provenance. Do not assert that the Pale Marshal is alive, immortal or currently commanding forces.']
+};
+
+const ALL_IDS = Object.freeze(Object.keys(ROWS));
+const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
+  const [volume, dossierSummary, runtimeGuidance] = row;
+  return [characterId, Object.freeze({
+    characterId,
+    document: FILES[volume],
+    dossierSummary,
+    runtimeGuidance
+  })];
+})));
+
+export const EXPANDED_CHARACTER_JOURNEY_IDS = ALL_IDS;
+export const EXPANDED_CHARACTER_JOURNEYS = JOURNEYS;
+
+export function getExpandedCharacterJourney(characterId) {
+  const journey = JOURNEYS[String(characterId || '')];
+  return journey ? { ...journey } : null;
+}

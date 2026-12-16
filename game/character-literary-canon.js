@@ -2,6 +2,8 @@
  * Canon-safe literary direction for the complete cognitive cast.
  * Development guidance is not a source of new historical events.
  */
+import { getExpandedCharacterJourney } from './character-journey-weave.js';
+
 const freezeProfile = (p) => Object.freeze({
   ...p,
   establishedAnchors: Object.freeze([...p.establishedAnchors]),
@@ -4312,9 +4314,13 @@ export const CHARACTER_LITERARY_PROFILES = Object.freeze({
 export const CHARACTER_LITERARY_PROFILE_IDS = Object.freeze(Object.keys(CHARACTER_LITERARY_PROFILES));
 
 export function getCharacterLiteraryProfile(characterId) {
-  const p = CHARACTER_LITERARY_PROFILES[String(characterId || '')];
+  const id = String(characterId || '');
+  const p = CHARACTER_LITERARY_PROFILES[id];
   if (!p) return null;
-  return Object.fromEntries(Object.entries(p).map(([key,value]) => [key, Array.isArray(value) ? [...value] : value]));
+  return {
+    ...Object.fromEntries(Object.entries(p).map(([key,value]) => [key, Array.isArray(value) ? [...value] : value])),
+    expandedJourney: getExpandedCharacterJourney(id)
+  };
 }
 
 export function formatCharacterLiteraryGuidance(profile) {
@@ -4325,6 +4331,8 @@ export function formatCharacterLiteraryGuidance(profile) {
     profile.dialogueRules?.[0],
     profile.relationshipLenses?.[0],
     profile.sceneSeeds?.[0],
-    profile.canonBoundaries?.[0]
+    profile.canonBoundaries?.[0],
+    profile.expandedJourney?.runtimeGuidance,
+    profile.journeyGuidance
   ].filter(Boolean).join(' ');
 }

@@ -7,6 +7,7 @@ import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue } from '../game/gemini-bridge.js';
 import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile, formatCharacterLiteraryGuidance } from '../game/character-literary-canon.js';
 import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
+import { EXPANDED_CHARACTER_JOURNEY_IDS, getExpandedCharacterJourney } from '../game/character-journey-weave.js';
 
 test('literary profiles cover the named principal and major cast with explicit canon boundaries', () => {
   assert.ok(CHARACTER_LITERARY_PROFILE_IDS.length >= 15);
@@ -43,6 +44,8 @@ test('literary guidance reaches the actual cognitive packet and deterministic of
     playerPrompt: 'I want to know what loyalty costs you.'
   });
   assert.equal(packet.speaker.literaryProfile.characterId, 'cedric_ravenshield');
+  assert.ok(packet.speaker.literaryProfile.journeyGuidance.length > 40);
+  assert.ok(formatCharacterLiteraryGuidance(packet.speaker.literaryProfile).includes(packet.speaker.literaryProfile.journeyGuidance));
   const reply = synthesizeOfflineDialogue(packet);
   assert.equal(reply.isOfflineDeterministic, true);
   assert.ok(packet.speaker.literaryProfile.privateVoiceLines.some(line => reply.reply_text.includes(line)));
@@ -64,6 +67,8 @@ test('Cassian literary guidance does not leak protected operational facts', () =
   const dialogueLiteraryProfile = JSON.stringify(packet.speaker.literaryProfile);
   assert.doesNotMatch(dialogueLiteraryProfile, /establishedAnchors|Veiled Court|surety|Severic Nhal/i);
   assert.ok(Array.isArray(packet.speaker.literaryProfile.privateVoiceLines));
+  assert.ok(packet.speaker.literaryProfile.journeyGuidance.length > 40);
+  assert.doesNotMatch(JSON.stringify(packet.speaker.literaryProfile), /establishedAnchors|Veiled Court|surety|Severic Nhal/i);
   assert.ok(!('canonBoundaries' in packet.speaker.literaryProfile));
 });
 
@@ -74,6 +79,7 @@ test('character dossier renders the selected character literary tensions and ind
   assert.match(html, /data-testid="dossier-literary-profile"/);
   assert.ok(html.includes(profile.centralTensions[0]));
   assert.ok(html.includes(profile.independentAims[0]));
+  assert.ok(html.includes(profile.expandedJourney.dossierSummary));
   const cassianProfile = getCharacterLiteraryProfile('cassian_garamov');
   assert.ok(!html.includes(cassianProfile.narrativeFunction), 'The dossier must render only the selected character’s literary profile');
 });
@@ -100,7 +106,13 @@ test('all 100 canonical and regional cognitive characters have individual litera
   assert.equal(new Set(ids).size, 100);
   for (const character of registry) {
     const profile = getCharacterLiteraryProfile(character.id);
+    const journey = getExpandedCharacterJourney(character.id);
     assert.ok(profile, `missing literary profile for ${character.id}`);
+    assert.ok(journey, `missing expanded journey for ${character.id}`);
+    assert.ok(journey.document.endsWith('.md'));
+    assert.ok(journey.dossierSummary.length > 35);
+    assert.ok(journey.runtimeGuidance.length > 60);
+    assert.equal(profile.expandedJourney.document, journey.document);
     assert.ok(profile.narrativeFunction.length > 20);
     assert.ok(profile.establishedAnchors.length >= 2);
     assert.ok(profile.centralTensions.length >= 2);
@@ -115,4 +127,10 @@ test('all 100 canonical and regional cognitive characters have individual litera
   }
   assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 101);
   assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes('vane_garamov'), 'Vane retains his separate persistent-NPC profile');
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 101);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 101);
+  const vaneJourney = getExpandedCharacterJourney('vane_garamov');
+  assert.ok(vaneJourney);
+  assert.match(vaneJourney.runtimeGuidance, /age-nine and age-fourteen/);
+  assert.equal(getExpandedCharacterJourney('not_registered'), null);
 });

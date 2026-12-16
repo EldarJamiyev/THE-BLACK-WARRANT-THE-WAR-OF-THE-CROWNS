@@ -260,3 +260,10 @@ Every authored main-story decision should record, where applicable:
 - **Narrative:** the next scene that remembers the decision, including the possibility that a character refuses to forgive or declines to participate.
 
 This structure produces an ensemble of independent people and institutions, not one chain of scripted betrayals. The campaign's ending must remain a consequence of player choices, verified evidence and the world state.
+
+
+---
+
+## Expanded interlocking storyline — 17 December 2026
+
+The [Expanded Main Storyline Weave](./expanded-journeys/06-main-storyline-weave.md) connects the existing faction and campaign architecture to individually motivated characters across the five claimant positions, seven Electors, winter supply networks, the Compact boundary, the People's Rising and the thirteen polity systems. It preserves player-controlled outcomes, the four-of-seven recognition threshold, courier knowledge boundaries and material limits. These are campaign authoring directions, not new campaign events or a predetermined ending.

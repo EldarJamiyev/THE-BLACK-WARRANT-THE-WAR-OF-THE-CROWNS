@@ -236,3 +236,10 @@ These are **scene-pairing targets based on recorded offices and responsibilities
 4. The same event may improve respect while reducing affection, or increase trust while adding resentment about the price paid.
 5. No repair is automatic. An apology, confession, service or victory may begin repair; the other person retains the right to refuse it.
 6. No private household judgment becomes public fact without the existing lawful exposure path.
+
+
+---
+
+## Expanded relationship and memory journey suite — 17 December 2026
+
+The [expanded directed relationship lattice](./expanded-journeys/07-relationship-and-memory-arcs.md) now specifies the major family, command, intelligence, succession and regional crossings. It is an authoring guide for the existing directed seven-axis relationship model and NPC memory pipeline, not a second relationship engine. Planned encounters remain development targets until they are authored and recorded. Trust, standing, deterrence, respect, loyalty, affection and resentment remain distinct; relationship changes require an event, a credible knowledge path and later evidence of aftermath.

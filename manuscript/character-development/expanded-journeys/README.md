@@ -1,0 +1,69 @@
+# Expanded Character Journeys — Master Index and Editorial Contract
+
+**Date:** 17 December 2026  
+**Scope:** All 100 registered cognitive characters plus Vane Garamov's separate persistent-NPC literary path.  
+**Status:** Authoring expansion. Individual proposed scenes and campaign branches remain development targets until drafted, continuity-checked and reconciled with the appropriate source.
+
+## Purpose
+
+The project already had a 100-character profile register, a complete cognitive-cast literary profile layer and 328 role-specific dramatic scene engines. Those systems established aims, fears, voice patterns, red lines and scene prompts. The gap was that too many journey descriptions still shared a generic four-stage template. This expanded suite replaces that generic direction as the primary authoring guide with individually differentiated conflicts, private motivations, independent actions, relationship collisions, decision forks and remembered consequences.
+
+The aim is not to copy Game of Thrones characters or transplant their plotlines. The aim is to write an original ensemble whose characters can sustain attention when Eldar is absent: each has work, habits, interests, relationships, political judgement, blind spots, boundaries and agency. A title, attribute, tragedy or profile field is not a substitute for a dramatized scene.
+
+## Reading order
+
+| Volume | Coverage | Core purpose |
+|---|---|---|
+| [I — House Garamov, Household and the Black Banner](./01-garamov-household-and-banner.md) | Eldar, Aliya, Serella, Cassian, Toğrul, Vane and the household/Banner circle | Family, sovereignty, civil authority, command, intelligence, logistics, medicine, craft and brotherhood |
+| [II — Valedorn, the Crown Crisis and the Electors](./02-valedorn-crown-crisis.md) | Claimants, Electors, palace officers, legal offices, Veyra and historical Valedorn legacies | Legitimacy, law, civic representation, palace security, memory and public revolt |
+| [III — Sovereigns, Imperial Households and the Seven Realms](./03-sovereigns-and-imperial-houses.md) | Rovan, Darius, Arslan, Yseld, Talia, Ysra, Maelin, heirs, senior officers and regional rulers | Distinct political cultures, imperial continuity, military capacity and regional obligations |
+| [IV — Regional Leaders, Workers and Civic Networks](./04-regional-workers-and-civic-networks.md) | 31 regional, technical, civic, medical, commercial and operational figures | Local agency, infrastructure, trade, relief, public services and consent |
+| [V — Champions, Unconfirmed Figures and Historical Legacies](./05-champions-and-historical-legacies.md) | Eight realm champions plus the Pale Marshal and Vhalzareth evidence problem | Individual martial identities, historical uncertainty and non-supernatural mystery |
+| [VI — Main Storyline Weave](./06-main-storyline-weave.md) | Campaign spine and interlocking political/faction arcs | Multiple simultaneous conflicts, player agency and causal aftermath |
+| [VII — Relationship and Memory Arcs](./07-relationship-and-memory-arcs.md) | Major family, command, political, intelligence and regional relationships | Directed relationship change, memory, conflict, repair and non-resolution |
+
+## Coverage register
+
+The five character volumes contain **101 identity paths**: 100 current cognitive-cast IDs and the special Vane Garamov persistent-NPC path. Vane is not added to the 100-character cognitive population or to any military, household or political office.
+
+- **Volume I:** Eldar Garamov; Aliya Jamiyeva; Cedric Ravenshield; Serella Garamov; Cassian Garamov; Garran Holt; Harlan Wycliffe; Ysabet Marlowe; Mistress Elowen; Lucien Veyne; Odran Voss; Kael Draven; Aldwin Crowe; Seraphine Ashford; Hadrik Stonehand; Toğrul Garamov; Vane Garamov.
+- **Volume II:** Isolde Valemont; Edric Aldricson; Roderic Vael; Maerwynn Solmere; Elsbeth Goldmere; Oswin Ironholt; Mirelle Ashcombe; Othmar of Veyrmark; Aurelian IX; Evelia Rosethorne; Cedric Ashbourne; Tomas Veyr; Elenora of Valedorn; Veyra Sorn; Aldric III; Marielle Valemont; Lysa Quill; Edwyn Marr; Corvin Hale; Mirena Vaust; Maeron Dusk; Othric Pell; Edrin Vale; Severic Nhal.
+- **Volume III:** Rovan III; Darius Varkhan; Arslan Temur; Yseld Avarenne; Talia Ordel; Ysra Hald; Maelin Thornhart; Hadran Keld; Seraphine Varkhan; Nadir Varkhan; Severan Korr; Vaelora Varkhan; Amara Garam; Orren Thornhart; Saran Temur; Eira Hald; Valric Thornwall; Torsten Frostmane; Zahra al-Khalid.
+- **Volume IV:** Dragomir Vuković; Tumar Bek; Renna Vale; Jorin Vass; Mina Pell; Sela Fen; Corin Avarenne; Mira Solen; Cassander Ordel; Verena Bargewell; Hakon Strom; Freya Skarsdottir; Helena of Veyrmark; Albrecht Silvermint; Solon Vane; Celeste Morn; Brennan Oakhart; Rowena Briar; Gideon of the River Ford; Boren Kael; Maren Coldwell; Qadir al-Senn; Varek Ironlung; Aga Baysal; Davin Cragborn; Hesper Vane; Torbjorn Saltbeard; Astrid Kelp-Eye; Brenna Moss; Aldric Bell; Sorin Blackwater.
+- **Volume V:** Garrick Vane; Torvan Keld; Mahir Qadren; Khasar Tegin; Caelia Varden; Dain Orrow; Haakon Greywake; Garran Veld; Vhalzareth (unconfirmed); the Pale Marshal (historical/uncertain).
+
+## What an expanded journey must contain
+
+Each principal and major supporting character needs an individual dramatic engine, not a generic sequence with the name substituted:
+
+1. **A life when the plot is quiet.** Show work, habits, interests, obligations, ordinary relationships and what the character notices before a crisis arrives.
+2. **An interior contradiction.** A desire, fear or protective habit should complicate a real value. Do not add arbitrary trauma or a defect that contradicts established canon.
+3. **Independent agency.** The character can start, refuse, negotiate, delay, investigate, correct, withdraw, ask for help or pursue an objective when Eldar is absent.
+4. **An actual decision.** Give at least two defensible routes with different material, legal, emotional or political costs. Do not write a false choice where every option has the same result.
+5. **Relationship consequence.** Record what each person witnessed, believes, knows and remembers. A shared event can be interpreted differently by the people involved.
+6. **Later proof of change.** A later scene must show that an earlier choice still matters. A promise, refusal, injury, debt, record, resource, habit or boundary should persist.
+7. **A distinct voice.** Speech follows the character's attention, education, region, office, emotional defence and relationship with the listener. Do not make everybody speak in polished maxims.
+8. **A knowledge boundary.** Rumour, inference, memory, testimony and authenticated fact remain different. No character inherits the reader's knowledge.
+
+## Binding constraints
+
+- Eldar remains the singular absolute peak-human standard. His honour, intelligence, courage, physical excellence, mercy, discipline and resolve are not reduced to manufacture difficulty. Dramatic pressure comes from competing duties, material limits, finite time, incomplete information, worthy opposition, lawful constraints and irreversible consequences.
+- The world remains strictly non-supernatural. Faith, ritual, folklore, propaganda and rumours are human beliefs, not proof of magic or divine intervention.
+- The campaign opens on Campaign Day 1 · Late Autumn · 06:00 at Blackthorne Keep. Characters outside Valedorn do not begin with direct confirmation of Aldric III's death. Courier departure, route, arrival, receipt and interpretation are separate events.
+- Four of seven Electors are required for High Throne recognition. Possession of Valedorn, bloodline, the royal seals, a military position and a valid vote are not interchangeable.
+- Aliya's civil Regency Writ and Cedric's military Command Continuity authority remain distinct. Eldar retains sovereign authority. Toğrul is a household champion, not a Banner commander or troop total.
+- The Black Banner remains finite, mortal and subject to readiness, recovery, logistics and casualty consequences. The Lost Brotherhood remains a distinct earlier institution.
+- Do not assign an unsupported betrayal to Aliya, Serella, Cedric, Lucien or a sworn Black Banner member. Do not turn Greybridge's professional disagreement into treachery.
+- Cassian's confidential-inquiry gate remains binding. Only the authorized initial holders possess the protected dossier on Campaign Day 1 · 06:00; others require the established verified evidence, confession or formal exposure path.
+- Vhalzareth remains unconfirmed; the Pale Marshal's status and current agency are not treated as established facts. The deceased historical characters do not acquire posthumous actions or thoughts.
+- Unplaced events, unanswered identities and unresolved records remain unresolved. A proposed branch is not canon until written, checked and entered into the correct source.
+
+## Use with the existing repository
+
+The five volumes are the authoring layer. The current runtime literary profiles remain the compact, machine-consumable character identity layer. The new journey-weave module gives every registered profile a compact, canon-safe journey focus and links it to the relevant volume. Live dialogue receives only the approved compact guidance; it must not receive author-only secret details, future outcomes or unrestricted private biography. Dossiers show the character-specific journey focus. The existing NPC memory and directed relationship systems remain the source of actual campaign memory and relationship state.
+
+Do not add a second relationship engine, quest engine, secret store or parallel story-state system. Use the existing campaign event, NPC memory, knowledge-boundary and relationship architecture.
+
+## Completion is not a word count
+
+A profile is not complete because it has a paragraph. A scene engine is not complete because it has a title. A chapter is complete only under the repository's existing single-viewpoint, chronology and 10,001-word requirements. A campaign branch is complete only when the choice changes the state it claims to change and the aftermath is visible in later play. Automated tests can verify coverage, schema, references, knowledge boundaries and continuity declarations; they cannot prove emotional impact or originality. Those still require scene-level editorial review.

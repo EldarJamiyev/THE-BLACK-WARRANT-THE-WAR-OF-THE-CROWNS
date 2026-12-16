@@ -278,3 +278,12 @@ The 82 additional canonical/regional profiles now carry four **role-specific sce
 The 19 existing literary profiles have also received individual relationship lenses and four-stage arc guidance. In the runtime, the first scene seed is added to the concise literary guidance passed through the existing formatter; all scene seeds remain authoring prompts, not claims that a proposed event has already occurred. The complete [ensemble register](./complete-ensemble-journeys.md) includes the same 328 scene engines under explicit **development target** labels.
 
 No new quest engine or relationship store is introduced. A scene must still be authored, checked against chronology and knowledge boundaries, and connected to a visible consequence before it becomes story canon.
+
+
+---
+
+## 9. Individual journey guidance in the existing runtime — 17 December 2026
+
+The new [expanded journey registry](./expanded-journeys/README.md) gives each registered character a volume reference, a concise dossier focus and a compact dialogue-safe journey instruction. The existing `game/character-literary-canon.js` getter adds that entry to the established literary profile; `game/npc-dossiers.js` continues to provide the selected profile to the dossier and cognitive character; `game/gemini-bridge.js` passes only the compact `journeyGuidance` string into the dialogue packet.
+
+The full journey manuscripts are authoring sources, not prompt payloads. Do not expose full biographies, private secrets, future branch outcomes or canon-boundary author notes to an NPC merely because the profile is available. The Cassian evidence gate, personal memory provenance and current knowledge scope remain authoritative. Offline dialogue remains deterministic and continues to use its existing character-specific behavior. No new persistent fields, relationship dimensions or story-state machine are introduced.

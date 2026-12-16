@@ -865,7 +865,8 @@ export function buildCognitivePromptPacket({
         independentAims: resolvedChar.literaryProfile.independentAims.slice(0, 2),
         dramaticQuestions: resolvedChar.literaryProfile.dramaticQuestions.slice(0, 2),
         privateVoiceLines: resolvedChar.literaryProfile.privateVoiceLines.slice(0, 3),
-        dialogueRules: resolvedChar.literaryProfile.dialogueRules.slice(0, 3)
+        dialogueRules: resolvedChar.literaryProfile.dialogueRules.slice(0, 3),
+        journeyGuidance: resolvedChar.literaryProfile.expandedJourney?.runtimeGuidance || ''
       } : null,
       personality: resolvedChar?.personality || {},
       traitVector: agentProfile?.traitVector || null,

@@ -158,6 +158,10 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                 <ul class="dossier-literary-list">
                   ${dossier.literaryProfile.independentAims.slice(0, 2).map(item => `<li>${esc(item)}</li>`).join('')}
                 </ul>
+                ${dossier.literaryProfile.expandedJourney?.dossierSummary ? `
+                  <div class="intel-meta-line"><strong>Journey focus</strong></div>
+                  <p class="intel-note">${esc(dossier.literaryProfile.expandedJourney.dossierSummary)}</p>
+                ` : ''}
               </div>
             ` : ''}
 

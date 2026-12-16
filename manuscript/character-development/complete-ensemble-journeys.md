@@ -2,6 +2,12 @@
 
 **Status:** Canon-bounded expansion of the complete 100-character cognitive registry. This document turns existing identities, public positions, recorded fears, red lines, rivalries, political goals and voice profiles into individual dramatic journeys. It does not manufacture missing childhoods, family relationships, secret crimes, deaths or campaign outcomes. Journey sequences are development mandates until written, continuity-checked and entered into the appropriate source.
 
+## Expanded individual journey suite — 17 December 2026
+
+The five linked volumes in [Expanded Character Journeys](./expanded-journeys/README.md) now provide individually differentiated interior conflicts, independent decisions, relationship pressure, voice direction, branch costs and aftermath for all 100 cognitive characters plus Vane Garamov's separate persistent-NPC path. The additional [main-storyline weave](./expanded-journeys/06-main-storyline-weave.md) and [relationship/memory arcs](./expanded-journeys/07-relationship-and-memory-arcs.md) connect those lives to the campaign without predetermining player outcomes.
+
+The four-stage sequence retained in the original profile register is a minimum structural lens, not proof of completed characterization. The new volumes replace name-substitution as the primary authoring direction; actual scenes, campaign decisions and remembered aftermath still have to be written and reviewed. Proposed material remains explicitly separate from binding historical canon.
+
 ## 1. Coverage and narrative standard
 
 The current runtime population is **100 characters: 88 canonical character records plus 12 regional leaders**. The literary profile module now covers all 100 identities, while retaining Vane Garamov’s separate profile for his special persistent-NPC path. The 21 registered viewpoint chapters cover 18 distinct viewpoint characters and 276,741 recorded words; that is substantial coverage, not a claim that every NPC has a complete viewpoint manuscript.
