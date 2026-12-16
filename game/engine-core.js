@@ -2009,6 +2009,7 @@ export class GameSimulation {
         } else {
           s.politics.storyFlags[`${active.id}:${choice.id}`] = true;
         }
+        recalculateBudgetProjection(s.economy, s.logistics);
         if (active.campaignEngine) {
           recordCampaignDilemmaResolution(s, active, choice.id, (s.meta.totalDaysElapsed || 0) + 1);
         } else {
@@ -2673,6 +2674,7 @@ export class GameSimulation {
       if (newMonth) {
         const ledgerMsg = tickEconomyMonthly(s.economy, s.logistics);
         this.logChronicle('Treasury', ledgerMsg);
+        recalculateBudgetProjection(s.economy, s.logistics);
       }
 
       this.evaluateCampaignEndings();
