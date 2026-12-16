@@ -190,3 +190,12 @@ The [Complete Ensemble Character Journeys](./complete-ensemble-journeys.md) now 
 The 21 registered viewpoint manuscripts remain 21 files and 18 distinct viewpoint characters, totalling 276,741 whitespace-delimited words. The new 100-character coverage does not relabel all NPCs as viewpoint protagonists or pretend that 100 full manuscripts exist. It gives every character a sourced independent aim, psychological pressure, voice, relationship pressure points, canon boundaries and a progression from ordinary work through choice to remembered aftermath.
 
 The existing dossier, cognitive prompt, and deterministic offline dialogue paths reuse the extended literary profiles. Automated tests verify that every canonical and regional registry ID resolves to a complete profile. Literary quality still requires scene-level review and actual campaign consequences.
+
+
+---
+
+## Full-cast scene engines — 17 December 2026
+
+The [Complete Ensemble Character Journeys](./complete-ensemble-journeys.md) now adds **328 role-specific dramatic scene engines** for the 82 previously unprofiled characters, in addition to their individual goals, fears, boundaries, rivalries and voice patterns. The 19 pre-existing literary profiles now also have explicit relationship lenses and four-stage journey guidance.
+
+These are clearly labelled development targets, not completed historical events or campaign outcomes. The 21 registered viewpoint chapters remain unchanged; the additions do not claim that 100 full viewpoint manuscripts exist.

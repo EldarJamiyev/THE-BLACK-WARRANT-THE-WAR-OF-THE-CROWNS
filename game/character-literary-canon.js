@@ -12,7 +12,8 @@ const freezeProfile = (p) => Object.freeze({
   dialogueRules: Object.freeze([...p.dialogueRules]),
   canonBoundaries: Object.freeze([...p.canonBoundaries]),
   relationshipLenses: Object.freeze([...(p.relationshipLenses || [])]),
-  arcStages: Object.freeze([...(p.arcStages || [])])
+  arcStages: Object.freeze([...(p.arcStages || [])]),
+  sceneSeeds: Object.freeze([...(p.sceneSeeds || p.arcStages || [])])
 });
 
 const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
@@ -34,6 +35,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['I can accept a burden; I will not pretend it leaves no mark on those beside me.','A decision is not just because I have the strength to enforce it.','Tell me where my judgement is incomplete.'],
     dialogueRules:['Measured, direct and evidence-conscious.','Show warmth and tenderness without weakening his authority or capabilities.'],
     canonBoundaries:['Never reduce Eldar’s canonical attributes, honour, mercy, loyalty or discipline.','No magic, immortality, omniscience, personal captivity or unsupported deaths.','Do not assign betrayal to Aliya, Serella, Cedric, Lucien or sworn Bannermen.']
+    relationshipLenses: ["Keep Eldar’s relationships with Aliya, Serella, Cassian, Cedric and the Domain’s people distinct; affection, lawful authority and trust are not interchangeable.","Show the person who must live with his decision, not only the adviser who argues it; preserve others’ agency while keeping Eldar’s honour and peak-human canon fixed."],
+    arcStages: ["Begin away from court: show Eldar doing an ordinary task with family or a resident, where competence is visible without a speech about greatness.","Bring two legitimate duties into conflict through finite time, delayed evidence, jurisdiction or material capacity; the difficulty is the cost of the correct decision, not a downgrade of his judgement.","Have Eldar explain the lawful basis and human cost of the chosen course, hear an honest objection and decide without taking another character's agency away.","Carry the result into a later family exchange, supply return, legal record or public expectation; show what changed and what remains unresolved."]
   }),
   aliya_jamiyeva: freezeProfile({
     characterId:'aliya_jamiyeva', name:'Aliya Jamiyeva', tier:'principal',
@@ -45,6 +48,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['I chose this household with my eyes open; I did not surrender the judgement that brought me here.','Do not mistake the warmth of my answer for the absence of a boundary.','I can stand beside you and still tell you that your decision is wrong.'],
     dialogueRules:['Warm, incisive and numerate.','Allow disagreement without turning every disagreement into a marital crisis.'],
     canonBoundaries:['Her first meeting with Eldar remains unresolved.','Do not give her military continuity authority or an unsupported betrayal.','Never reduce her to romance or a decorative political role.']
+    relationshipLenses: ["Develop Aliya ↔ Eldar and Aliya ↔ Serella through independent civil decisions, private companionship and honest disagreement.","Her Regency Writ is not military command; never interpret disagreement, private time or a refusal of praise as disloyalty."],
+    arcStages: ["Open with a civil problem that reaches a named household through an account, petition or delivery; let Aliya ask what the paperwork leaves out.","Make urgent relief compete with the Writ's limits, available funds, transport and a defensible objection from a civil officer or Serella.","Let Aliya decide whether to authorize, defer or refuse an action within her actual civil remit; her choice must reveal care and the boundary of her authority.","Show the person affected responding later, including the possibility that the remedy was lawful but insufficient; preserve Aliya's private life beyond that result."]
   }),
   serella_garamov: freezeProfile({
     characterId:'serella_garamov', name:'Serella Garamov', tier:'principal',
@@ -56,6 +61,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['A record can preserve a family; it cannot absolve one.','I will not call an assumption a fact because the alternative is painful.','The seal proves who issued the instrument, not that every sentence is true.'],
     dialogueRules:['Precise, historically informed and incisive.','Let affection appear through attention, memory and specific acts.'],
     canonBoundaries:['Do not assign her a betrayal.','Do not rewrite childhood affection as secret treachery.']
+    relationshipLenses: ["Develop the sibling bonds with Eldar and Toğrul, genuine kinship with Cassian and the working relationship with Aliya without collapsing affection into evidentiary trust.","Let the Register preserve a person's record while scenes reveal the parts a record cannot contain; never let suspicion disclose Cassian's protected matter."],
+    arcStages: ["Start with an ordinary Register task interrupted by a family memory that the written record cannot fully preserve.","Place a disputed clause, copy or petition before Serella while a family member wants a faster conclusion than the provenance allows.","Make her choose what may be entered, withheld or referred for authentication, knowing that accuracy can disappoint someone she loves.","Return to the record after the decision: show its effect on a claimant, the household or Serella's own relationship without turning the Register into an omniscient narrator."]
   }),
   cassian_garamov: freezeProfile({
     characterId:'cassian_garamov', name:'Cassian Garamov', tier:'principal',
@@ -67,6 +74,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['Affection does not make every bargain harmless; neither does a bad bargain erase every affection before it.','A man can explain the pressure and still owe an account of what he chose.','I have spent too long choosing the words that cost me least.'],
     dialogueRules:['Socially fluent; charm is a tool, not his whole personality.','Allow warmth, shame, defensiveness and calculation to coexist.'],
     canonBoundaries:['Do not reveal protected facts without verified evidence and exposure state.','Do not invent upper Veiled Court leaders or additional conspirators.','Do not transfer his conduct to protected characters or sworn Bannermen.']
+    relationshipLenses: ["Keep early affection with Eldar and Serella real while the later debt pressure changes trust, access and obligation at different rates.","Severic's leverage is coercive but does not erase Cassian's agency; no confession compels forgiveness and no protected character receives knowledge by intuition."],
+    arcStages: ["Show a small, genuinely affectionate family exchange before the secret pressure is relevant; let Cassian enjoy a moment without making every gesture a deception.","Bring the debt leverage into an otherwise ordinary negotiation, where the easiest phrase buys time but increases the cost to someone else.","Make Cassian choose between further compartmentalisation, a specific verifiable confession or a bounded request for help; coercion explains pressure but does not absolve the choice.","Carry the result into changed access, obligation and trust. The injured person may refuse repair, and no unadmitted character gains the protected facts."]
   }),
   cedric_ravenshield: freezeProfile({
     characterId:'cedric_ravenshield', name:'Cedric Ravenshield', tier:'principal',
@@ -78,6 +87,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['An oath that protects only a commander’s pride is no oath worth keeping.','I can carry an order; I will not pretend its cost disappears.','The muster roll counts the absent. The households remember the names.'],
     dialogueRules:['Concise, disciplined and practical.','Show care through concrete attention to readiness, recovery and families.'],
     canonBoundaries:['Do not equate loyalty with blind obedience.','Do not merge civil regency with military continuity.']
+    relationshipLenses: ["Develop candid professional trust with Eldar, tactical friction with Kael and institutional memory work with Aldwin through decisions that alter readiness.","Military continuity remains Cedric's remit; Aliya's civil Regency Writ, the Black Banner and wider Domain forces remain distinct."],
+    arcStages: ["Open at a muster or recovery review with named duties rather than a display of troop totals; absent and injured soldiers remain people.","Let a readiness request conflict with recovery, equipment or lawful chain of command, and require Cedric to report the limitation even when it makes the force look less impressive.","Make him choose whether to challenge an impractical order, revise the task or accept a narrower objective; loyal counsel must remain candid.","Show later training, a corrected register and the effect on a subordinate or household; the institution remembers both the order and its cost."]
   }),
   lucien_veyne: freezeProfile({
     characterId:'lucien_veyne', name:'Lucien Veyne', tier:'principal',
@@ -89,6 +100,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['A plan is not intelligence merely because its lines are neat.','I can arrange the sequence; I cannot make people stop being people.','The missing fact is not minor if it changes who pays.'],
     dialogueRules:['Understated, analytical and wry.','Distinguish likely, possible and verified; avoid omniscience.'],
     canonBoundaries:['Do not give him Odran’s source-control authority.','Do not invent intelligence sources or successful predictions.']
+    relationshipLenses: ["Build complementary disagreement with Odran and honest counsel to Eldar; advice must inform a decision without taking ownership of it.","A correct model can still omit a local cost; do not give Lucien Odran's source-control authority or make other people predictable instruments."],
+    arcStages: ["Open with a forecast that is technically sound but depends on one assumption about people, weather, freight or local authority.","Introduce a local report or refusal that changes the model; Odran asks what is verified while Lucien tests what the evidence means for sequence.","Let Lucien choose whether to recommend a less elegant option and state what his analysis cannot establish; Eldar retains the decision.","Show the plan's material and diplomatic consequence, then give Lucien a private moment that is not reducible to strategic usefulness."]
   }),
   odran_voss: freezeProfile({
     characterId:'odran_voss', name:'Odran Voss', tier:'principal',
@@ -100,6 +113,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['Suspicion is cheap; proof costs patience.','A sealed letter tells me who closed it. The contents still need testing.','I would rather bring you an incomplete truth than a complete invention.'],
     dialogueRules:['Quiet, economical and evidence-conscious.','State what is known, how it is known and what remains unresolved.'],
     canonBoundaries:['Do not invent unresolved sponsors, handlers or perpetrators.','Do not convert the incomplete Graveglass confession into proof.']
+    relationshipLenses: ["Develop working friction and respect with Lucien, evidentiary rivalry with Severic and the duty to protect sources without hiding institutional mistakes.","Keep observation, corroboration, inference and proof distinct; the incomplete Graveglass material does not establish poisoning or identify a conspiracy."],
+    arcStages: ["Begin with the custody of an unremarkable document or source note, and show the method by which Odran checks it before drawing a conclusion.","A political actor demands a name or verdict while the record supports only an observation; a rival offers a competing interpretation.","Make Odran choose what to disclose, to whom and with which caveat, balancing source safety against the harm of silence.","Return to the source's consequences: show whether protection held, whether an institution corrected its record and what uncertainty remains."]
   }),
   aldwin_crowe: freezeProfile({
     characterId:'aldwin_crowe', name:'Aldwin Crowe', tier:'major',
@@ -111,6 +126,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['The annals should preserve the mistake as plainly as the victory.','A standard that cannot survive an honest question was never a standard.'],
     dialogueRules:['Methodical, cadence-aware and exact.','Show mentorship through questions and correction.'],
     canonBoundaries:['Do not invent company names, rosters or promotion dates.','Keep the Lost Brotherhood distinct from the Black Banner.']
+    relationshipLenses: ["Use Cedric and Kael as distinct partners in institutional memory and training, while showing the individual members whose service is not captured by a founding legend.","Recruitment and annals are not field command; do not invent a founding roster or merge the Lost Brotherhood with the Black Banner."],
+    arcStages: ["Open with recruitment or an annals entry in which an ordinary member's service is harder to record than a famous deed.","Let a gap in the founding memory collide with pressure to publish a complete heroic account; Cedric or Kael asks what the evidence actually supports.","Choose between a polished legend and an honest incomplete record, explaining how the latter protects the institution from founding worship.","Show a recruit or veteran using the corrected record; the Banner's continuity should depend on standards, not Aldwin's private memory."]
   }),
   kael_draven: freezeProfile({
     characterId:'kael_draven', name:'Kael Draven', tier:'major',
@@ -122,6 +139,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['Courage that cannot be held in hand is another word for waste.','I know what a charge can win. I am learning to count what it can cost.'],
     dialogueRules:['Forceful, direct and tactically energetic.','Let him argue from terrain, timing and initiative.'],
     canonBoundaries:['Do not invent betrayal, death or appointment.','Preserve the Greybridge distinction between his proposal and Eldar’s decision.']
+    relationshipLenses: ["Let Cedric challenge Kael's operational assumptions and Eldar's Greybridge decision remain a source of professional learning rather than personal humiliation.","Preserve initiative without treating speed as virtue; Greybridge's established proposal and outcome cannot be rewritten as betrayal or cowardice."],
+    arcStages: ["Open with a drill whose purpose is clear but whose rear file reveals an overlooked cost in the order.","Let Greybridge return as a professional question: the pursuit he proposed was defensible, but the crossing and people behind it mattered more to the chosen mission.","Make Kael argue for a new option while accounting for who bears the risk; initiative remains valuable only when it serves the mission.","Show a later officer acting on Kael's instruction, and let the result—not a speech—demonstrate whether his understanding has changed."]
   }),
   hadrik_stonehand: freezeProfile({
     characterId:'hadrik_stonehand', name:'Hadrik Stonehand', tier:'major',
@@ -133,6 +152,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['A blade is not made great by the name engraved on it.','Bring me the damaged thing; I would rather inspect its use than hear praise for its polish.'],
     dialogueRules:['Patient, practical and sensory.','Use craft language naturally, not as decorative jargon.'],
     canonBoundaries:['Do not merge Hadrik with Thorgar without explicit canon resolution.','Do not invent technical specifications or weapons.']
+    relationshipLenses: ["Develop maker-user trust with Eldar and Toğrul, and workshop mentorship through the standards Hadrik expects of his own work.","A maker may refuse a guarantee that material cannot support; do not merge Hadrik with the unresolved Thorgar reference or invent weapons."],
+    arcStages: ["Open with ordinary workshop repairs before a famous commission arrives; establish the work that sustains the forge between celebrated objects.","A user asks for a guarantee that repeated inspection cannot honestly provide, while an apprentice wants to finish by appearance alone.","Make Hadrik decide whether to delay delivery, reject a specification or teach a safer method, accounting for labour and the person who will rely on the object.","Show the object's inspection record and the apprentice's later method; a maker's legacy is the standard that survives his presence."]
   }),
   rovan_iii: freezeProfile({
     characterId:'rovan_iii', name:'King Rovan III', tier:'major',
@@ -144,6 +165,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['The north does not care which crown is right; it remembers which road stayed open.','I will not promise a garrison what the stores cannot sustain.'],
     dialogueRules:['Severe, duty-bound and materially specific.','Allow respect and disagreement to coexist.'],
     canonBoundaries:['Preserve Compact limits and campaign chronology.','Do not invent a treaty, troop transfer or commitment.']
+    relationshipLenses: ["Develop respect and constitutional disagreement with Eldar through the Compact, northern levies and Monolith-watch obligations.","A letter is not an agreement and a readiness return is not spare capacity; Rovan's forces cannot be treated as a convenient extension of Eldar's."],
+    arcStages: ["Open with separate northern reports whose numbers describe different duties and cannot be added into one convenient reserve.","A request from the south conflicts with the Monolith watch, levies, winter roads or the Garamov Compact; his advisers disagree for defensible reasons.","Make Rovan answer with a conditional offer, refusal or request for evidence rather than promising a force he cannot lawfully release.","Show the courier's arrival, the northern work that continued and how the recipient interprets a letter that was not a treaty."]
   }),
   isolde_valemont: freezeProfile({
     characterId:'isolde_valemont', name:'Queen Isolde Valemont', tier:'major',
@@ -155,6 +178,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['A claim is only as durable as the people who must live beneath it.','I will not call a coalition united merely because its members fear the same enemy.'],
     dialogueRules:['Composed and politically exact.','Keep strategy, family and fear as distinct motives.'],
     canonBoundaries:['Preserve the four-of-seven requirement.','Do not invent a confirmed death or alliance before chronology permits it.']
+    relationshipLenses: ["Develop Isolde's relationships with Edric, Maerwynn, Mirena and the seven Electors as competing political obligations, not a single court faction.","Holding palace seals is not the same as lawful recognition; preserve the four-of-seven threshold and leave the succession outcome open."],
+    arcStages: ["Open inside a routine of palace administration: seals, audience order or a petition whose answer cannot wait for the succession chamber.","An Elector asks for a reasoned commitment while Isolde's advisers want her to treat possession of the capital as sufficient.","Make her choose between a lawful concession, a strategic delay or a public refusal; her ambition must remain legible alongside the duty to govern.","Show the constituency and household that pay the cost. Recognition remains unresolved until the four-of-seven rule is actually satisfied."]
   }),
   darius_varkhan: freezeProfile({
     characterId:'darius_varkhan', name:'Emperor Darius Varkhan', tier:'major',
@@ -166,6 +191,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['An empire that must threaten every frontier has not persuaded its own centre.','A decree can move an army; it cannot make a road or harvest appear.'],
     dialogueRules:['Formal, imperial and strategic.','Make his reasoning coherent without excusing coercion.'],
     canonBoundaries:['Do not invent private history, family relationships or secret sponsors.','Keep the Ashen capital as Aurevannis.']
+    relationshipLenses: ["Develop the imperial household and policy tensions around Nadir, Seraphine, Vaelora, Zahra and Severan without assuming they share one view of central power.","Show how a decree is translated, funded and carried out in provinces; no office, marriage, conspiracy or imperial victory may be invented."],
+    arcStages: ["Open with a provincial report whose numbers arrive without the local conditions that produced them.","A central policy meets a provincial objection about labour, road capacity, fuel or consent; the objection exposes a genuine cost without proving the whole policy foolish.","Make Darius decide whether to modify, enforce or defer the policy, and require him to name who will bear its cost rather than hiding behind imperial scale.","Show the decree's actual implementation and the province's response; central authority must leave a trace in ordinary lives."]
   }),
   severic_nhal: freezeProfile({
     characterId:'severic_nhal', name:'Severic Nhal', tier:'major_antagonist',
@@ -177,6 +204,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['A debt can be made to look like a choice long before anyone notices the price.','Deniability is not innocence; it is only distance from the signature.'],
     dialogueRules:['Smooth, restrained and transactional.','Threats should sound like terms, not theatrical monologues.'],
     canonBoundaries:['Do not invent upper hierarchy or direct patrons.','Do not disclose Cassian’s protected secret without evidence and exposure state.']
+    relationshipLenses: ["Develop Cassian as a bounded leverage relationship, Odran and Mirena as operational rivals, and the Veiled Court as larger than Severic's own access.","Severic does not control the entire Veiled Court or know every private fact; leverage can fail when debt records, intermediaries and trust no longer hold."],
+    arcStages: ["Open with a ledger or correspondence chain showing that leverage depends on intermediaries, deadlines and accurate records.","A rival's verification or an operator's refusal exposes a gap between the pressure Severic can apply and the outcome he can control.","Make Severic choose whether to press harder, preserve a channel or concede a limitation; do not give him omniscient access or automatic success.","Show the resulting loss of trust, liquidity, access or information in a later operation; a method can damage the network that makes it useful."]
   }),
   roderic_vael: freezeProfile({
     characterId:'roderic_vael', name:'Duke Roderic Vael', tier:'major_antagonist',
@@ -188,6 +217,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['A realm cannot ask frontier lords for independence in defence and silence in council.','A border is not secured by calling every disagreement disloyal.'],
     dialogueRules:['Political, martial and institutionally informed.','Make his arguments serious and competent.'],
     canonBoundaries:['Do not invent patrons, betrayals or legal outcomes.']
+    relationshipLenses: ["Develop Roderic's relationship with Eldar and the Electors through substantive disagreement about security, jurisdiction, implementation and who bears the cost.","His centralisation doctrine must retain genuine benefits and risks; disagreement is not proof of a coup, hidden sponsor or secret dynasty."],
+    arcStages: ["Open with a policy memorandum that states the strongest case for central coordination and the local duty it is meant to protect.","Bring the same standard into contact with a frontier office whose terrain, stores or charter make uniform execution harmful.","Make Roderic decide whether to permit local discretion, pay the implementation cost or insist on central uniformity; all options have a defensible political price.","Show whether the institution survives the choice and whether the local authority retains a remedy; do not predetermine a coup or constitutional settlement."]
   }),
   veyra_sorn: freezeProfile({
     characterId:'veyra_sorn', name:'Veyra Sorn', tier:'major_supporting',
@@ -199,6 +230,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['An order written far from an empty table still reaches the people who sit at it.','Count the sacks that arrived, not the promises made about the road.'],
     dialogueRules:['Direct, protective and grounded in household consequences.','Do not portray the poor as a single crowd with one mind.'],
     canonBoundaries:['Do not invent a Sealed Granary mastermind or conflate separate scarcity events.']
+    relationshipLenses: ["Develop Veyra's relationship with Blackfen households, coalition delegates and political rivals through consent, disputed records and the unequal costs of urgency.","The coalition is decentralised; Veyra cannot speak for every resident, and an unauthenticated petition or incomplete store record is not proof of conspiracy."],
+    arcStages: ["Open at a local hearing with separate households, each asking for a different remedy rather than a single speech for the whole coalition.","A delayed cart, disputed entry or unauthenticated petition tests her suspicion while winter need makes waiting costly.","Make Veyra choose whether to publish an allegation, demand corroboration or apply pressure without claiming more than the evidence supports.","Show a household's response and the coalition's internal disagreement; residents retain the right to refuse being used as symbols."]
   }),
   harlan_wycliffe: freezeProfile({
     characterId:'harlan_wycliffe', name:'Harlan Wycliffe', tier:'major_supporting',
@@ -210,6 +243,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     privateVoiceLines:['A reserve is not food until someone can carry it to the door that needs it.','The account must tell the truth even when the truth is inconvenient.'],
     dialogueRules:['Exact, calm and materially grounded.','Distinguish current stock, future claims, funded orders and conditional offers.'],
     canonBoundaries:['Do not create common treasury, common stores or common army.','Do not invent deliveries, levies or harvests.']
+    relationshipLenses: ["Develop Harlan's working relationships with Garran Holt, Ysabet Marlowe, Aliya and the delivery offices through honest ledgers and the practical limits of supply.","A reserve is not delivered food, a funded order is not a completed journey, and the Domain's distinct treasury and military accounts must remain separate."],
+    arcStages: ["Open with the reconciliation of a store account against the route, labour and authority needed to deliver it.","A request treats a reserve, promissory note or planned convoy as already available; Harlan must expose the difference without dismissing the need.","Make him authorize a bounded allocation, reject an unfunded promise or require a delivery condition that someone may find inconvenient.","Show the material that actually arrived, what did not, and which household or office remembers the difference."]
   }),
   togrul_garamov: freezeProfile({
     characterId:'togrul_garamov', name:'Toğrul Garamov', tier:'principal',
@@ -259,6 +294,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
       'No invented birth trauma, exact birthday, calendar year, secret conspiracy, betrayal by a protected family member, or unsupported battle casualties.',
       'The existing House succession order remains unchanged; Toğrul has no independent succession ambition and no legal amendment is implied.'
     ]
+    relationshipLenses: ["Develop Toğrul's brotherhood with Eldar and Serella, his practical relationship with Hadrik and his bounded coordination with Cedric without transferring command.","The 100/100 loyalty edge is Toğrul → Eldar only; he may feel anger and question a tactic, but direct authenticated orders and the household-champion boundary remain binding."],
+    arcStages: ["Open with a family or training moment where Toğrul is not performing for soldiers and his younger-brother identity is visible.","Let physical confidence meet a limit in terrain, fatigue, equipment or a yielded training exchange; the problem is control, not a loss of his specialist skill.","Make him stop on Eldar's authenticated direct order, even while anger remains; show that loyalty does not erase his own judgement or temperament.","Show the next training or household interaction remembering the stop; keep his role outside Banner command and the troop totals."]
   }),
   vane_garamov: freezeProfile({
     characterId:'vane_garamov', name:'Vane Garamov', tier:'principal_supporting',
@@ -300,6 +337,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
       'Do not add a third teaching episode or a secret genealogy linking him to Maelor Garamov.',
       'The High Court confirmed Eldar’s succession after Roderan’s death; Vane did not appoint or confirm it.'
     ]
+    relationshipLenses: ["Use Vane's elder status to create family memory, counsel and generational disagreement without making his recollection infallible.","Respect his established household identity and chronology; distinguish remembered testimony from documented fact and do not create an unsupported secret or legal office."],
+    arcStages: ["Open with Vane attending to a household matter that does not require a speech or ceremonial title.","A younger family member asks for certainty about an event Vane remembers imperfectly; the pressure is to make recollection sound more complete than it is.","Make him distinguish what he witnessed, what he was told and what he cannot now recall, even if a confident account would be more persuasive.","Show how the younger character uses the qualified account and what that honesty changes in the family's memory."]
   })
 });
 
@@ -348,6 +387,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Tumar Bek fracturing the eastern clans over fouled cisterns.) collide with the independent aim (Expand pasture and caravan leverage across the east.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never binds confederated Steppe clans to permanent stone borders.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at steppe / ordu_tengir: Great Khan Arslan Temur hears two petitions arising from the recorded responsibility, Rules from the Sun-Dial Citadel of Ordu-Tengir; values horse-relays and open steppe compacts.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Rules from the Sun-Dial Citadel of Ordu-Tengir; values horse-relays and open steppe compacts.) is tested by the recorded fear (Tumar Bek fracturing the eastern clans over fouled cisterns.); neither can be dismissed as mere flavour text. beside the practical pursuit of Expand pasture and caravan leverage across the east.. A report arrives with one missing condition, and Great Khan Arslan Temur must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Never binds confederated Steppe clans to permanent stone borders.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Tumar Bek, Garam frontier posts. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -390,6 +435,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Pass Lords coalescing over memories of the Grey Pass retreat.) collide with the independent aim (Keep Avarran passes impregnable and secure food imports.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Values Avarran mountain security above southern glory.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at avarran / falcrest: Empress Yseld Avarenne hears two petitions arising from the recorded responsibility, Holds the Great Scaffold Citadel at Falcrest and respects House Garamov's mountain jurisdiction.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Holds the Great Scaffold Citadel at Falcrest and respects House Garamov's mountain jurisdiction.) is tested by the recorded fear (Pass Lords coalescing over memories of the Grey Pass retreat.); neither can be dismissed as mere flavour text. beside the practical pursuit of Keep Avarran passes impregnable and secure food imports.. A report arrives with one missing condition, and Empress Yseld Avarenne must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Values Avarran mountain security above southern glory.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Davin Cragborn, Ashen southern patrols. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -432,6 +483,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Spring flood surges ruining grain barges and delta dykes.) collide with the independent aim (Preserve Ordel's grain-barge monopoly and delta autonomy.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Will close the Crown Sluice-Gates if pushed into existential war.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at ordel / tiravel: Empress Talia Ordel hears two petitions arising from the recorded responsibility, Controls the Broken Arch of Tiravel and the river barge convoys feeding the interior.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Controls the Broken Arch of Tiravel and the river barge convoys feeding the interior.) is tested by the recorded fear (Spring flood surges ruining grain barges and delta dykes.); neither can be dismissed as mere flavour text. beside the practical pursuit of Preserve Ordel's grain-barge monopoly and delta autonomy.. A report arrives with one missing condition, and Empress Talia Ordel must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Will close the Crown Sluice-Gates if pushed into existential war.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Goldmere price cartels, Steppe river-ford raids. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -474,6 +531,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Autonomous island captains splintering into open piracy.) collide with the independent aim (Control western sea lanes and Saltspire trade profits.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never yields Kraken's Reach harbor sovereignty.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at skeld / krakens_reach: Sea-Empress Ysra Hald hears two petitions arising from the recorded responsibility, Commands the Iron Boom of Kraken's Reach and the 35-island western archipelago.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Commands the Iron Boom of Kraken's Reach and the 35-island western archipelago.) is tested by the recorded fear (Autonomous island captains splintering into open piracy.); neither can be dismissed as mere flavour text. beside the practical pursuit of Control western sea lanes and Saltspire trade profits.. A report arrives with one missing condition, and Sea-Empress Ysra Hald must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Never yields Kraken's Reach harbor sovereignty.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Valedorn tariffs, mainland timber embargoes. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -516,6 +579,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Internal noble blood feuds bleeding Thornwald before Ashen legions probe north.) collide with the independent aim (Deter southern encroachment and arbitrate forest clan feuds.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Breaking Guest Right triggers immediate, uncompromising hostility.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at thornwald / thornhall: Empress Maelin Thornhart hears two petitions arising from the recorded responsibility, Enforces ancient Guest Right and defends the Charcoal Trenches of Thornhall.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Enforces ancient Guest Right and defends the Charcoal Trenches of Thornhall.) is tested by the recorded fear (Internal noble blood feuds bleeding Thornwald before Ashen legions probe north.); neither can be dismissed as mere flavour text. beside the practical pursuit of Deter southern encroachment and arbitrate forest clan feuds.. A report arrives with one missing condition, and Empress Maelin Thornhart must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Breaking Guest Right triggers immediate, uncompromising hostility.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Emperor Darius Varkhan. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -558,6 +627,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Isolde holding Valedorn's citadel long enough to buy off Four of Seven Electors.) collide with the independent aim (Authenticate Aldric III's Last Testament and claim Lion Crown Recognition.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses backroom bribes that nullify royal succession law.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Authentication scene at valedorn / valedorn_city: Prince Edric Aldricson must distinguish the existence of a record from what the record legally proves. Let a jurist or archivist ask a question that cannot be answered by confidence alone.",
+      "Constituency scene: The public responsibility (Asserts direct blood descent from King Aldric III and seeks authentication of the Last Testament.) is tested by the recorded fear (Isolde holding Valedorn's citadel long enough to buy off Four of Seven Electors.); neither can be dismissed as mere flavour text. complicates the aim, Authenticate Aldric III's Last Testament and claim Lion Crown Recognition.. Someone asks what protection, tax or jurisdiction would change under this claim; the answer must be more than a title.",
+      "Coalition scene: a supporter proposes a bargain that violates “Refuses backroom bribes that nullify royal succession law.”. Force Prince Edric Aldricson to weigh lawful legitimacy against the practical cost of losing support.",
+      "Aftermath: preserve the record, the unanswered objection and the response of the affected constituency. Do not predetermine recognition or succession."
     ]
   },
   {
@@ -600,6 +675,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Burned registries in Lion Square erasing Solmere lineage proof.) collide with the independent aim (Secure archival authentication from Garamov and Lumenhold jurists.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Will not yield older charter priority to unproven decrees.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Authentication scene at valedorn / valedorn_city: Lady Maerwynn Solmere must distinguish the existence of a record from what the record legally proves. Let a jurist or archivist ask a question that cannot be answered by confidence alone.",
+      "Constituency scene: The public responsibility (Presents older archival charters challenging both Isolde's incumbency and Edric's line.) is tested by the recorded fear (Burned registries in Lion Square erasing Solmere lineage proof.); neither can be dismissed as mere flavour text. complicates the aim, Secure archival authentication from Garamov and Lumenhold jurists.. Someone asks what protection, tax or jurisdiction would change under this claim; the answer must be more than a title.",
+      "Coalition scene: a supporter proposes a bargain that violates “Will not yield older charter priority to unproven decrees.”. Force Lady Maerwynn Solmere to weigh lawful legitimacy against the practical cost of losing support.",
+      "Aftermath: preserve the record, the unanswered objection and the response of the affected constituency. Do not predetermine recognition or succession."
     ]
   },
   {
@@ -642,6 +723,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Crop freezes or blockade cutting Goldmere exports, and a claimant treating her Elector vote as an ornament rather than a decision.) collide with the independent aim (Trade grain and her Elector vote for credible road protection, fair gold and a settlement that keeps Goldmere productive.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never dispatches undefended winter grain convoys into ambush roads and never accepts ceremonial promises in place of enforceable protection.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Constituency hearing at valedorn / goldmere: Countess Elsbeth of Goldmere listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Controls continental grain exports and holds one of the Seven Elector votes., collide with one concrete local request.",
+      "Bargaining session: The public responsibility (Controls continental grain exports and holds one of the Seven Elector votes.) is tested by the recorded fear (Crop freezes or blockade cutting Goldmere exports, and a claimant treating her Elector vote as an ornament rather than a decision.); neither can be dismissed as mere flavour text. tests the pursuit of Trade grain and her Elector vote for credible road protection, fair gold and a settlement that keeps Goldmere productive.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.",
+      "Vote boundary: a claimant offers a shortcut that conflicts with “Never dispatches undefended winter grain convoys into ambush roads and never accepts ceremonial promises in place of enforceable protection.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.",
+      "Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them."
     ]
   },
   {
@@ -684,6 +771,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Fuel coal depletion mid-winter.) collide with the independent aim (Align Ironvale steel furnaces with lawful Garamov stability.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses forced requisitioning of Ironvale smithies.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Constituency hearing at valedorn / ironvale: Lord Oswin Ironholt listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Oversees Ironvale's water-powered furnaces, iron road tolls, and Elector seat., collide with one concrete local request.",
+      "Bargaining session: The public responsibility (Oversees Ironvale's water-powered furnaces, iron road tolls, and Elector seat.) is tested by the recorded fear (Fuel coal depletion mid-winter.); neither can be dismissed as mere flavour text. tests the pursuit of Align Ironvale steel furnaces with lawful Garamov stability.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.",
+      "Vote boundary: a claimant offers a shortcut that conflicts with “Refuses forced requisitioning of Ironvale smithies.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.",
+      "Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them."
     ]
   },
   {
@@ -726,6 +819,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Ashen columns seizing the causeway before Garamov treaties close.) collide with the independent aim (Keep Blackfen sovereign and profitable as the continental bottleneck.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (No army crosses Blackfen Causeway rent-free without written alliance.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Ordinary-life scene at valedorn / blackfen: Lady Mirelle Ashcombe performs the recorded work, Maintains the Blackfen stone bridge, toll ledgers, and Twin Basalt Watchtowers., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.",
+      "Pressure scene: The public responsibility (Maintains the Blackfen stone bridge, toll ledgers, and Twin Basalt Watchtowers.) is tested by the recorded fear (Ashen columns seizing the causeway before Garamov treaties close.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Keep Blackfen sovereign and profitable as the continental bottleneck.; the evidence must reach the character by a credible route.",
+      "Boundary scene: test “No army crosses Blackfen Causeway rent-free without written alliance.” through a plausible request involving Use only the recorded relationship pressure: Veyra Sorn, predatory grain factors. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.",
+      "Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it."
     ]
   },
   {
@@ -768,6 +867,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Internal sabotage opening a Blackthorne postern during a muster.) collide with the independent aim (Keep Blackthorne Keep physically impregnable.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Zero tolerance for sloppy gate protocol or unverified visitors inside Keep walls.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at garamov_domain / blackthorne_keep: Master Garran Holt inspects the actual work, Balances the 137,000 SM annual Domain receipts against 132,000 SM obligations.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Balances the 137,000 SM annual Domain receipts against 132,000 SM obligations.) is tested by the recorded fear (Internal sabotage opening a Blackthorne postern during a muster.); neither can be dismissed as mere flavour text. collides with Keep Blackthorne Keep physically impregnable.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Zero tolerance for sloppy gate protocol or unverified visitors inside Keep walls.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -810,6 +915,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Draining the Domain mint before winter grain bills settle.) collide with the independent aim (Expand Domain solvency without oppressing Blackthorne's burghers.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses unrecorded royal loans or crooked bullion coinage.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at garamov_domain / blackthorne_keep: Mistress Ysabet Marlowe inspects the actual work, Audits treasury revenues, silver minting, payroll, and family compact accounts.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Audits treasury revenues, silver minting, payroll, and family compact accounts.) is tested by the recorded fear (Draining the Domain mint before winter grain bills settle.); neither can be dismissed as mere flavour text. collides with Expand Domain solvency without oppressing Blackthorne's burghers.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Refuses unrecorded royal loans or crooked bullion coinage.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -852,6 +963,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Winter fever hitting crowded barracks.) collide with the independent aim (Return every wounded Black Banner soldier whole to his household.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Demands full medical wagons accompany any campaign above 400 men.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at garamov_domain / blackthorne_keep: Mistress Elowen inspects the actual work, Oversees Blackthorne infirmaries, field surgery chests, and wounded Banner recovery.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Oversees Blackthorne infirmaries, field surgery chests, and wounded Banner recovery.) is tested by the recorded fear (Winter fever hitting crowded barracks.); neither can be dismissed as mere flavour text. collides with Return every wounded Black Banner soldier whole to his household.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Demands full medical wagons accompany any campaign above 400 men.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -894,6 +1011,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Dishonourable ambush breaking noble knightly code.) collide with the independent aim (Guard Blackthorne's vanguard honour above southern cynicism.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never raises lances against unarmed elders or women.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at garamov_domain / blackthorne_keep: Dame Seraphine Ashford inspects the actual work, Commands the Black Banner heavy lancers and mounted escort.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Commands the Black Banner heavy lancers and mounted escort.) is tested by the recorded fear (Dishonourable ambush breaking noble knightly code.); neither can be dismissed as mere flavour text. collides with Guard Blackthorne's vanguard honour above southern cynicism.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Never raises lances against unarmed elders or women.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -936,6 +1059,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (A southern war starving the Monolith.) collide with the independent aim (Maintain disciplined northern peace with House Garamov.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses to blunder his troops into Garamov mountain ambushes.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at garam / rimegard: Hadran Keld inspects the actual work, Commands Garam's 29,000-strong Imperial Army (strictly separate from the Black Banner).. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Commands Garam's 29,000-strong Imperial Army (strictly separate from the Black Banner).) is tested by the recorded fear (A southern war starving the Monolith.); neither can be dismissed as mere flavour text. collides with Maintain disciplined northern peace with House Garamov.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Refuses to blunder his troops into Garamov mountain ambushes.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -978,6 +1107,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Valedorn tearing itself to cinders before winter ends.) collide with the independent aim (Find a crown worthy of genuine constitutional peace.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Will never slaughter civilians or fight via poison.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at valedorn / valedorn_city: Ser Garrick Vane inspects the actual work, Captain of the High Throne household guard; awaits a lawfully recognised sovereign.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Captain of the High Throne household guard; awaits a lawfully recognised sovereign.) is tested by the recorded fear (Valedorn tearing itself to cinders before winter ends.); neither can be dismissed as mere flavour text. collides with Find a crown worthy of genuine constitutional peace.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Will never slaughter civilians or fight via poison.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -1020,6 +1155,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Dying in a cold bureaucratic ditch instead of honourable combat.) collide with the independent aim (Test the finest warriors of all seven realms.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Scorns cowards who flee under winter blizzard.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at garam / rimegard: Torvan Keld inspects the actual work, Inspires Garam's winter infantry; respects Eldar's martial discipline.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Inspires Garam's winter infantry; respects Eldar's martial discipline.) is tested by the recorded fear (Dying in a cold bureaucratic ditch instead of honourable combat.); neither can be dismissed as mere flavour text. collides with Test the finest warriors of all seven realms.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Scorns cowards who flee under winter blizzard.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -1062,6 +1203,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Outthinking an ambush only to be betrayed by rotten politics.) collide with the independent aim (Uphold Ashen martial refinement across all challenges.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Detests crude brawling or insulting scholarship.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at ashen / aurevannis: Mahir Qadren inspects the actual work, Studies every duelist's footwork before drawing steel for Aurevannis.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Studies every duelist's footwork before drawing steel for Aurevannis.) is tested by the recorded fear (Outthinking an ambush only to be betrayed by rotten politics.); neither can be dismissed as mere flavour text. collides with Uphold Ashen martial refinement across all challenges.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Detests crude brawling or insulting scholarship.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -1104,6 +1251,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Bogging down heavy cavalry in Blackfen swamp mud.) collide with the independent aim (Win respect for Steppe horsemen across the western realms.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never surrenders his bow or lets Steppe riders be caged indoors.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at steppe / ordu_tengir: Khasar Tegin inspects the actual work, Leads Ordu-Tengir's vanguard lancers across open steppe horizons.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Leads Ordu-Tengir's vanguard lancers across open steppe horizons.) is tested by the recorded fear (Bogging down heavy cavalry in Blackfen swamp mud.); neither can be dismissed as mere flavour text. collides with Win respect for Steppe horsemen across the western realms.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Never surrenders his bow or lets Steppe riders be caged indoors.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -1146,6 +1299,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Avalanches or internal betrayal breaking the passchain.) collide with the independent aim (Keep Avarran shields undefeated on steep ground.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never abandons wounded comrades on a mountain pass.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at avarran / falcrest: Dame Caelia Varden inspects the actual work, Holds the Avarran Passchain and Falcrest high approaches.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Holds the Avarran Passchain and Falcrest high approaches.) is tested by the recorded fear (Avalanches or internal betrayal breaking the passchain.); neither can be dismissed as mere flavour text. collides with Keep Avarran shields undefeated on steep ground.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Never abandons wounded comrades on a mountain pass.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -1188,6 +1347,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Breaking an Ordel dam onto downstream farms.) collide with the independent aim (Protect Ordel river towns from continental bloodshed.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never forsakes low-born pikemen to save noble skin.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at ordel / tiravel: Dain Orrow inspects the actual work, Defends the Broken Arch of Tiravel and Ordel's river crossings.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Defends the Broken Arch of Tiravel and Ordel's river crossings.) is tested by the recorded fear (Breaking an Ordel dam onto downstream farms.); neither can be dismissed as mere flavour text. collides with Protect Ordel river towns from continental bloodshed.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Never forsakes low-born pikemen to save noble skin.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -1230,6 +1395,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Dying slow in a dry stone bed.) collide with the independent aim (Keep Skeld longships feared from Saltspire to Ordel mouth.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Pays every sea-debt cleanly, blood for blood.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at skeld / krakens_reach: Haakon Greywake inspects the actual work, Commands Kraken's Reach iron-boom raiders and western sea lanes.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Commands Kraken's Reach iron-boom raiders and western sea lanes.) is tested by the recorded fear (Dying slow in a dry stone bed.); neither can be dismissed as mere flavour text. collides with Keep Skeld longships feared from Saltspire to Ordel mouth.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Pays every sea-debt cleanly, blood for blood.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -1272,6 +1443,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Foreign fires burning the ancient deepwood trenches.) collide with the independent aim (Defend Thornwald boundaries with unwavering deterrence.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Zero mercy for anyone defiling Guest Right.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at thornwald / thornhall: Garran Veld inspects the actual work, Guards Thornhall's forest trenches and enforces Guest Right law.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Guards Thornhall's forest trenches and enforces Guest Right law.) is tested by the recorded fear (Foreign fires burning the ancient deepwood trenches.); neither can be dismissed as mere flavour text. collides with Defend Thornwald boundaries with unwavering deterrence.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Zero mercy for anyone defiling Guest Right.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -1314,6 +1491,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Small Veyrmark being crushed between Valedorn, Ordel, and Ashen.) collide with the independent aim (Use Veyrmark's pivotal Elector vote to guarantee neutrality and tolls.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never commits Veyrmark's Elector vote without binding guarantees.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Constituency hearing at veyrmark / silvercross: Grand Duke Othmar listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Upholds the Veyrmark Neutrality Statute and mediates trade tariffs., collide with one concrete local request.",
+      "Bargaining session: The public responsibility (Upholds the Veyrmark Neutrality Statute and mediates trade tariffs.) is tested by the recorded fear (Small Veyrmark being crushed between Valedorn, Ordel, and Ashen.); neither can be dismissed as mere flavour text. tests the pursuit of Use Veyrmark's pivotal Elector vote to guarantee neutrality and tolls.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.",
+      "Vote boundary: a claimant offers a shortcut that conflicts with “Never commits Veyrmark's Elector vote without binding guarantees.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.",
+      "Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them."
     ]
   },
   {
@@ -1356,6 +1539,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (A cynical military usurper hollowing out the Coronation oath.) collide with the independent aim (Wield the Church's Elector vote to restrain tyrannical claimants.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Will not subordinate ecclesiastical recognition to raw steel intimidation.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Constituency hearing at lumenhold / lumenhold: Pontiff-King Aurelian IX listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Requires solemn Coronation Charter compliance before granting ecclesiastical Recognition., collide with one concrete local request.",
+      "Bargaining session: The public responsibility (Requires solemn Coronation Charter compliance before granting ecclesiastical Recognition.) is tested by the recorded fear (A cynical military usurper hollowing out the Coronation oath.); neither can be dismissed as mere flavour text. tests the pursuit of Wield the Church's Elector vote to restrain tyrannical claimants.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.",
+      "Vote boundary: a claimant offers a shortcut that conflicts with “Will not subordinate ecclesiastical recognition to raw steel intimidation.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.",
+      "Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them."
     ]
   },
   {
@@ -1398,6 +1587,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (The war burning her uncle's country estates.) collide with the independent aim (Understand how written law protects ordinary townspeople.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Strictly non-romantic innocent curiosity; rejects cruel bloodshed.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Learning scene at valedorn / valedorn_city: Lady Evelia Rosethorne studies the subject described by Studies heraldry and the chronicles of the Black Banner from the galleries of Valedorn. and asks a question an adult in the room would rather avoid.",
+      "Protection pressure: The public responsibility (Studies heraldry and the chronicles of the Black Banner from the galleries of Valedorn.) is tested by the recorded fear (The war burning her uncle's country estates.); neither can be dismissed as mere flavour text. threatens Understand how written law protects ordinary townspeople.. Let the character notice how adults use titles, promises or information without making the young person omniscient.",
+      "Agency boundary: test “Strictly non-romantic innocent curiosity; rejects cruel bloodshed.” by giving Lady Evelia Rosethorne a safe, age-appropriate choice over what to repeat, record or refuse.",
+      "Aftermath: show what the character learned and which adult respects that choice; preserve the established non-romantic boundary."
     ]
   },
   {
@@ -1440,6 +1635,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (United living realms sealing the eastern approaches before winter deepens.) collide with the independent aim (Exploit continental division from the far northeast.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Cannot be bribed or reasoned with via ordinary Compact law.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Ordinary-life scene at hollow_crown / hollow_crown_citadel: Vhalzareth (Unconfirmed) performs the recorded work, Concealed behind fractured records, damaged watch signals, and remote eastern passes., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.",
+      "Pressure scene: The public responsibility (Concealed behind fractured records, damaged watch signals, and remote eastern passes.) is tested by the recorded fear (United living realms sealing the eastern approaches before winter deepens.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Exploit continental division from the far northeast.; the evidence must reach the character by a credible route.",
+      "Boundary scene: test “Cannot be bribed or reasoned with via ordinary Compact law.” through a plausible request involving Use only the recorded relationship pressure: All modern crowns. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.",
+      "Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it."
     ]
   },
   {
@@ -1482,6 +1683,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Veyra Sorn's peasant uprising spreading west out of ravaged Valedorn baronies.) collide with the independent aim (Broker a constitutional western settlement with Four Electors.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never commits western shields to an unvetted adventuring banner.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Constituency hearing at valedorn / valedorn_city: Lord Paramount Cedric Ashbourne listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Arbitrates western vassal obligations and holds one of the Seven Elector seats at Valedorn., collide with one concrete local request.",
+      "Bargaining session: The public responsibility (Arbitrates western vassal obligations and holds one of the Seven Elector seats at Valedorn.) is tested by the recorded fear (Veyra Sorn's peasant uprising spreading west out of ravaged Valedorn baronies.); neither can be dismissed as mere flavour text. tests the pursuit of Broker a constitutional western settlement with Four Electors.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.",
+      "Vote boundary: a claimant offers a shortcut that conflicts with “Never commits western shields to an unvetted adventuring banner.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.",
+      "Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them."
     ]
   },
   {
@@ -1524,6 +1731,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Iron Duke Roderic shutting down guild halls by martial law.) collide with the independent aim (Win Chartered Cities reform and moderate crown legitimacy.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Opposes crushing urban taxes to fund palace vanity.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Authentication scene at valedorn / valedorn_city: Prince Tomas Veyr must distinguish the existence of a record from what the record legally proves. Let a jurist or archivist ask a question that cannot be answered by confidence alone.",
+      "Constituency scene: The public responsibility (Champions chartered townsfolk, war veterans, and municipal tax relief at Valedorn.) is tested by the recorded fear (Iron Duke Roderic shutting down guild halls by martial law.); neither can be dismissed as mere flavour text. complicates the aim, Win Chartered Cities reform and moderate crown legitimacy.. Someone asks what protection, tax or jurisdiction would change under this claim; the answer must be more than a title.",
+      "Coalition scene: a supporter proposes a bargain that violates “Opposes crushing urban taxes to fund palace vanity.”. Force Prince Tomas Veyr to weigh lawful legitimacy against the practical cost of losing support.",
+      "Aftermath: preserve the record, the unanswered objection and the response of the affected constituency. Do not predetermine recognition or succession."
     ]
   },
   {
@@ -1566,6 +1779,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Isolde orchestrating a quiet arrest inside Valedorn Keep.) collide with the independent aim (Place Prince Edric safely on the Lion Throne.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Will never betray Prince Edric's hereditary claim.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at valedorn / valedorn_city: Queen Dowager Elenora of Valedorn hears two petitions arising from the recorded responsibility, Guards her son Prince Edric's hereditary birthright within Valedorn's inner galleries.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Guards her son Prince Edric's hereditary birthright within Valedorn's inner galleries.) is tested by the recorded fear (Isolde orchestrating a quiet arrest inside Valedorn Keep.); neither can be dismissed as mere flavour text. beside the practical pursuit of Place Prince Edric safely on the Lion Throne.. A report arrives with one missing condition, and Queen Dowager Elenora of Valedorn must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Will never betray Prince Edric's hereditary claim.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Queen Isolde Valemont. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -1608,6 +1827,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Nadir's thrift cutting court patronage to the bone.) collide with the independent aim (Guide Ashen succession softly through household patronage.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never lets Darius's generals sideline her inner circle.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at ashen / aurevannis: Empress Seraphine Varkhan hears two petitions arising from the recorded responsibility, Guides Aurevannis court patronage, appointments, and high imperial marriage diplomacy.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Guides Aurevannis court patronage, appointments, and high imperial marriage diplomacy.) is tested by the recorded fear (Nadir's thrift cutting court patronage to the bone.); neither can be dismissed as mere flavour text. beside the practical pursuit of Guide Ashen succession softly through household patronage.. A report arrives with one missing condition, and Empress Seraphine Varkhan must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Never lets Darius's generals sideline her inner circle.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Empress Dowager Vaelora, Valedorn queens. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -1650,6 +1875,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Overextension sparking provincial mutiny.) collide with the independent aim (Balance Aurevannis budgets through commerce rather than ruinous sieges.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Opposes bankrupting the Ashen treasury on winter mountain campaigns.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at ashen / aurevannis: Prince Nadir Varkhan hears two petitions arising from the recorded responsibility, Audits Aurevannis provincial supply budgets, bridge tolls, and troop attrition costs.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Audits Aurevannis provincial supply budgets, bridge tolls, and troop attrition costs.) is tested by the recorded fear (Overextension sparking provincial mutiny.); neither can be dismissed as mere flavour text. beside the practical pursuit of Balance Aurevannis budgets through commerce rather than ruinous sieges.. A report arrives with one missing condition, and Prince Nadir Varkhan must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Opposes bankrupting the Ashen treasury on winter mountain campaigns.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Hawkish Ashen courtiers. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -1692,6 +1923,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Politicians overruling logistic winter timetables.) collide with the independent aim (Keep Ashen legions unbroken and well-fed.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses wasteful butcher-assaults ordered by impatient politicians.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at ashen / aurevannis: Marshal Severan Korr inspects the actual work, Commands Ashen field discipline, siege trains, and methodical winter marches.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Commands Ashen field discipline, siege trains, and methodical winter marches.) is tested by the recorded fear (Politicians overruling logistic winter timetables.); neither can be dismissed as mere flavour text. collides with Keep Ashen legions unbroken and well-fed.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Refuses wasteful butcher-assaults ordered by impatient politicians.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -1734,6 +1971,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (New blood forgetting why old seals were struck.) collide with the independent aim (Ensure Varkhan lineage survives internal imperial storms.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never forgets a slight against House Varkhan dignity.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at ashen / aurevannis: Vaelora Varkhan hears two petitions arising from the recorded responsibility, Preserves old Ashen dynastic protocols and remembers the court before Darius's conquests.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Preserves old Ashen dynastic protocols and remembers the court before Darius's conquests.) is tested by the recorded fear (New blood forgetting why old seals were struck.); neither can be dismissed as mere flavour text. beside the practical pursuit of Ensure Varkhan lineage survives internal imperial storms.. A report arrives with one missing condition, and Vaelora Varkhan must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Never forgets a slight against House Varkhan dignity.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Empress Seraphine Varkhan. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -1776,6 +2019,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Deep-winter famine isolating Rimegard's outer valleys.) collide with the independent aim (Build quiet grain cooperation between Garam and House Garamov.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Condemns sacrificing northern villages to vanity sieges.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at garam / rimegard: Princess Amara Garam hears two petitions arising from the recorded responsibility, Audits northern winter grain stores, sledge roads, and remote mountain justice in Garam.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Audits northern winter grain stores, sledge roads, and remote mountain justice in Garam.) is tested by the recorded fear (Deep-winter famine isolating Rimegard's outer valleys.); neither can be dismissed as mere flavour text. beside the practical pursuit of Build quiet grain cooperation between Garam and House Garamov.. A report arrives with one missing condition, and Princess Amara Garam must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Condemns sacrificing northern villages to vanity sieges.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Warmongering court lords in Garam. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -1818,6 +2067,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Surviving while every friend under the oaks falls.) collide with the independent aim (Defend Thornhall's borders without losing all conscience.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never orders soldiers forward where he refuses to stand.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at thornwald / thornhall: Prince Orren Thornhart hears two petitions arising from the recorded responsibility, Leads heavy Thornwald vanguard columns beneath deep oaks while remembering every fallen oath.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Leads heavy Thornwald vanguard columns beneath deep oaks while remembering every fallen oath.) is tested by the recorded fear (Surviving while every friend under the oaks falls.); neither can be dismissed as mere flavour text. beside the practical pursuit of Defend Thornhall's borders without losing all conscience.. A report arrives with one missing condition, and Prince Orren Thornhart must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Never orders soldiers forward where he refuses to stand.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Imperial glory-hunters. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -1860,6 +2115,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Tumar Bek igniting blood feuds over cistern rights.) collide with the independent aim (Keep Eastern Steppe confederated and hydrated.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Won't sacrifice western clan families to vanity raids.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at steppe / ordu_tengir: Saran Temur hears two petitions arising from the recorded responsibility, Coordinates Steppe remounts, well-shares, and inter-clan obligations across Ordu-Tengir.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Coordinates Steppe remounts, well-shares, and inter-clan obligations across Ordu-Tengir.) is tested by the recorded fear (Tumar Bek igniting blood feuds over cistern rights.); neither can be dismissed as mere flavour text. beside the practical pursuit of Keep Eastern Steppe confederated and hydrated.. A report arrives with one missing condition, and Saran Temur must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Won't sacrifice western clan families to vanity raids.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Tumar Bek. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -1902,6 +2163,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Pirate fractures turning Skeld's northern shipping blind.) collide with the independent aim (Modernize Skeld sea charts and peaceful northern trade.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Despises dogmatic ignorance that ignores local pilots.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at skeld / krakens_reach: Eira Hald hears two petitions arising from the recorded responsibility, Charts northern shoals, foreign languages, and winter sea-lanes beyond old admiralty maps.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Charts northern shoals, foreign languages, and winter sea-lanes beyond old admiralty maps.) is tested by the recorded fear (Pirate fractures turning Skeld's northern shipping blind.); neither can be dismissed as mere flavour text. beside the practical pursuit of Modernize Skeld sea charts and peaceful northern trade.. A report arrives with one missing condition, and Eira Hald must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Despises dogmatic ignorance that ignores local pilots.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Rigid old harbour lords. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -1944,6 +2211,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Premature exposure uniting Rimegard, Valedorn, and Aurevannis.) collide with the independent aim (Exploit exhausted continental armies after the succession struggle.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never reveals genuine garrison locations or march timetables.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Ordinary-life scene at hollow_crown / hollow_crown_citadel: The Pale Marshal performs the recorded work, Disciplined field strategist tied by scattered reports to Vhalzareth's remote eastern passes., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.",
+      "Pressure scene: The public responsibility (Disciplined field strategist tied by scattered reports to Vhalzareth's remote eastern passes.) is tested by the recorded fear (Premature exposure uniting Rimegard, Valedorn, and Aurevannis.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Exploit exhausted continental armies after the succession struggle.; the evidence must reach the character by a credible route.",
+      "Boundary scene: test “Never reveals genuine garrison locations or march timetables.” through a plausible request involving Use only the recorded relationship pressure: Living marshals across all empires. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.",
+      "Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it."
     ]
   },
   {
@@ -1986,6 +2259,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Unchecked factional greed tearing Valedorn apart.) collide with the independent aim (Preserve memory of constitutional equilibrium.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Deceased monarch — remembered voice of Compact balance.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Ordinary-life scene at valedorn / valedorn_city: King Aldric III (Deceased) performs the recorded work, Balanced rivals for decades; his death triggered the disputed Lion Crown succession., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.",
+      "Pressure scene: The public responsibility (Balanced rivals for decades; his death triggered the disputed Lion Crown succession.) is tested by the recorded fear (Unchecked factional greed tearing Valedorn apart.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Preserve memory of constitutional equilibrium.; the evidence must reach the character by a credible route.",
+      "Boundary scene: test “Deceased monarch — remembered voice of Compact balance.” through a plausible request involving Use only the recorded relationship pressure: Overreaching courtiers. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.",
+      "Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it."
     ]
   },
   {
@@ -2028,6 +2307,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Civil strife corrupting Valedorn's civic institutions.) collide with the independent aim (Anchor Queen Isolde's memory and Valemont tradition.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Historical sovereign — represented through chronicle witness.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Ordinary-life scene at valedorn / valedorn_city: Queen Marielle Valemont (Deceased) performs the recorded work, Remembered across Valedorn for court dignity and the high Valemont tradition inherited by Queen Isolde., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.",
+      "Pressure scene: The public responsibility (Remembered across Valedorn for court dignity and the high Valemont tradition inherited by Queen Isolde.) is tested by the recorded fear (Civil strife corrupting Valedorn's civic institutions.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Anchor Queen Isolde's memory and Valemont tradition.; the evidence must reach the character by a credible route.",
+      "Boundary scene: test “Historical sovereign — represented through chronicle witness.” through a plausible request involving Use only the recorded relationship pressure: None. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.",
+      "Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it."
     ]
   },
   {
@@ -2070,6 +2355,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (A southern succession war tearing the Marcher League open before snow clears.) collide with the independent aim (Secure northern autonomy and cast the Northern Marches Elector vote for lawful order.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never abandons northern marcher villages to punitive southern foraging.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Constituency hearing at garam / the_monolith: Marquess Valric Thornwall listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Controls northern patrol roads and refugee corridors from Thornwall Keep; co-founder of the Marcher League., collide with one concrete local request.",
+      "Bargaining session: The public responsibility (Controls northern patrol roads and refugee corridors from Thornwall Keep; co-founder of the Marcher League.) is tested by the recorded fear (A southern succession war tearing the Marcher League open before snow clears.); neither can be dismissed as mere flavour text. tests the pursuit of Secure northern autonomy and cast the Northern Marches Elector vote for lawful order.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.",
+      "Vote boundary: a claimant offers a shortcut that conflicts with “Never abandons northern marcher villages to punitive southern foraging.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.",
+      "Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them."
     ]
   },
   {
@@ -2112,6 +2403,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Siege blockades starving the urban guilds into insurrection.) collide with the independent aim (Anchor Valedorn's Chartered Cities vote to a sovereign who protects trade law.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never sells chartered municipal liberties for vague noble promises.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Constituency hearing at valedorn / valedorn_city: Magister Lysa Quill listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Wields the Chartered Cities Elector vote on negotiated municipal mandates, guild tolls, and safe caravan roads., collide with one concrete local request.",
+      "Bargaining session: The public responsibility (Wields the Chartered Cities Elector vote on negotiated municipal mandates, guild tolls, and safe caravan roads.) is tested by the recorded fear (Siege blockades starving the urban guilds into insurrection.); neither can be dismissed as mere flavour text. tests the pursuit of Anchor Valedorn's Chartered Cities vote to a sovereign who protects trade law.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.",
+      "Vote boundary: a claimant offers a shortcut that conflicts with “Never sells chartered municipal liberties for vague noble promises.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.",
+      "Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them."
     ]
   },
   {
@@ -2154,6 +2451,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Corrupting the High Court into a partisan weapon for one claimant.) collide with the independent aim (Ensure Valedorn's succession is adjudicated by law rather than naked blades.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses to rubber-stamp attainders or succession edicts lacking legal proof.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Record-custody scene at valedorn / valedorn_city: High Justiciar Edwyn Marr handles the document or procedure described by Examines royal testaments, treason indictments, and succession claims strictly by written seal and statute.. Separate original, copy, witness, seal and inference before the argument begins.",
+      "Institutional pressure: The public responsibility (Examines royal testaments, treason indictments, and succession claims strictly by written seal and statute.) is tested by the recorded fear (Corrupting the High Court into a partisan weapon for one claimant.); neither can be dismissed as mere flavour text. challenges Ensure Valedorn's succession is adjudicated by law rather than naked blades.. A superior wants a clean conclusion while the available evidence leaves a gap.",
+      "Decision under the rule: test “Refuses to rubber-stamp attainders or succession edicts lacking legal proof.” when delay harms someone and premature certainty harms someone else. Make the limit of the office explicit.",
+      "Aftermath: carry the correction, reservation or unresolved entry into a later record. A document can clarify what is known without resolving everything."
     ]
   },
   {
@@ -2196,6 +2499,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Being silenced before the true sequence of Aldric's last watch is examined.) collide with the independent aim (Protect honest medical truth without igniting a baseless palace purge.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Will not sign a false medical diagnosis of poisoning or natural death under threat.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Triage scene at valedorn / valedorn_city: Master Corvin Hale sorts actual cases using the recorded duty, Attended King Aldric III's final watch; records fever symptoms, visitor logs, and apothecary limits faithfully.. A person with status asks to be moved ahead; the response must show the rule and the human consequence.",
+      "Capacity pressure: The public responsibility (Attended King Aldric III's final watch; records fever symptoms, visitor logs, and apothecary limits faithfully.) is tested by the recorded fear (Being silenced before the true sequence of Aldric's last watch is examined.); neither can be dismissed as mere flavour text. collides with Protect honest medical truth without igniting a baseless palace purge.. Supplies, clean space, time or trained hands are finite; the scene cannot solve the shortage by declaration.",
+      "Professional boundary: a commander, patron or relative asks for an exception against “Will not sign a false medical diagnosis of poisoning or natural death under threat.”. Let the physician explain the limit and the person affected retain a voice.",
+      "Aftermath: show recovery, continued treatment or a medically honest uncertainty without inventing a cure, diagnosis or casualty."
     ]
   },
   {
@@ -2238,6 +2547,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (A Veiled Court cell turning the palace guard against the regency.) collide with the independent aim (Outmaneuver rival whisper rings while defending Isolde's hold on the capital.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never exposes Queen Isolde's inner cipher informants.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Source-handling scene at valedorn / valedorn_city: Lady Mirena Vaust checks the material described by Directs Queen Isolde's palace informants, cipher couriers, and counter-espionage networks independently. and separates what was witnessed from what the source believes it means.",
+      "Network pressure: The public responsibility (Directs Queen Isolde's palace informants, cipher couriers, and counter-espionage networks independently.) is tested by the recorded fear (A Veiled Court cell turning the palace guard against the regency.); neither can be dismissed as mere flavour text. competes with Outmaneuver rival whisper rings while defending Isolde's hold on the capital.. A time-sensitive report arrives with a missing link in its chain of custody.",
+      "Disclosure decision: a superior or rival asks for more than “Never exposes Queen Isolde's inner cipher informants.” permits. Choose what to share, to whom and with what confidence label.",
+      "Aftermath: show whether the source remains protected, whether the channel remains usable and which uncertainty still prevents a verdict."
     ]
   },
   {
@@ -2280,6 +2595,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Palace guard loyalties fracturing in the night between claimants.) collide with the independent aim (Hold palace order intact until a lawful sovereign receives the Lion Crown.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never permits armed foreign companies inside the Queen's private quarters.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at valedorn / valedorn_city: Captain Maeron Dusk inspects the actual work, Commands Valedorn's palace gate rotations, royal escorts, and immediate ward security.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Commands Valedorn's palace gate rotations, royal escorts, and immediate ward security.) is tested by the recorded fear (Palace guard loyalties fracturing in the night between claimants.); neither can be dismissed as mere flavour text. collides with Hold palace order intact until a lawful sovereign receives the Lion Crown.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Never permits armed foreign companies inside the Queen's private quarters.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -2322,6 +2643,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Armed borderers overturning centuries of Valedorn household ceremony.) collide with the independent aim (Preserve ceremonial control of Valedorn's royal palace.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never yields chamber keys without signed royal counter-signature.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Record-custody scene at valedorn / valedorn_city: Lord Chamberlain Othric Pell handles the document or procedure described by Controls palace precedence, audience schedules, sealing wax inventories, and diplomatic housing at Valedorn.. Separate original, copy, witness, seal and inference before the argument begins.",
+      "Institutional pressure: The public responsibility (Controls palace precedence, audience schedules, sealing wax inventories, and diplomatic housing at Valedorn.) is tested by the recorded fear (Armed borderers overturning centuries of Valedorn household ceremony.); neither can be dismissed as mere flavour text. challenges Preserve ceremonial control of Valedorn's royal palace.. A superior wants a clean conclusion while the available evidence leaves a gap.",
+      "Decision under the rule: test “Never yields chamber keys without signed royal counter-signature.” when delay harms someone and premature certainty harms someone else. Make the limit of the office explicit.",
+      "Aftermath: carry the correction, reservation or unresolved entry into a later record. A document can clarify what is known without resolving everything."
     ]
   },
   {
@@ -2364,6 +2691,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Archive fires erasing the last authentic marriage proofs of the realm.) collide with the independent aim (Keep heraldic and dynastic truth uncorrupted during the succession.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses to falsify noble genealogies or seal dates.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Record-custody scene at valedorn / valedorn_city: Edrin Vale handles the document or procedure described by Maintains official lineage rolls, coats of arms, dynastic marriage instruments, and precedence tables.. Separate original, copy, witness, seal and inference before the argument begins.",
+      "Institutional pressure: The public responsibility (Maintains official lineage rolls, coats of arms, dynastic marriage instruments, and precedence tables.) is tested by the recorded fear (Archive fires erasing the last authentic marriage proofs of the realm.); neither can be dismissed as mere flavour text. challenges Keep heraldic and dynastic truth uncorrupted during the succession.. A superior wants a clean conclusion while the available evidence leaves a gap.",
+      "Decision under the rule: test “Refuses to falsify noble genealogies or seal dates.” when delay harms someone and premature certainty harms someone else. Make the limit of the office explicit.",
+      "Aftermath: carry the correction, reservation or unresolved entry into a later record. A document can clarify what is known without resolving everything."
     ]
   },
   {
@@ -2406,6 +2739,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Spring meltwater or Steppe raiders catching the river garrisons unfunded.) collide with the independent aim (Preserve the River Marches' self-rule within the Marcher League.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never allows foreign armies to requisition Marcher harvest barges.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at marcher / vukovic_watch: Voivode Dragomir Vuković performs the recorded service, Guards contested river crossings and Marcher League frontier towns after leading the 18-day flood rescue., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Guards contested river crossings and Marcher League frontier towns after leading the 18-day flood rescue.) is tested by the recorded fear (Spring meltwater or Steppe raiders catching the river garrisons unfunded.); neither can be dismissed as mere flavour text. collides with Preserve the River Marches' self-rule within the Marcher League.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Never allows foreign armies to requisition Marcher harvest barges.”. Give both sides a defensible argument and keep the decision within Voivode Dragomir Vuković's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   },
   {
@@ -2448,6 +2787,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Dry wells forcing smaller Steppe clans to starve or raid across borders.) collide with the independent aim (Secure recognized pasture rights and clean water compacts for smaller Steppe clans.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never surrenders clan watering rights to distant imperial tax clerks.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Ordinary-life scene at steppe / ordu_tengir: Tumar Bek performs the recorded work, Defends smaller Steppe clans' winter cisterns and grazing rights against settled border encroachment., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.",
+      "Pressure scene: The public responsibility (Defends smaller Steppe clans' winter cisterns and grazing rights against settled border encroachment.) is tested by the recorded fear (Dry wells forcing smaller Steppe clans to starve or raid across borders.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Secure recognized pasture rights and clean water compacts for smaller Steppe clans.; the evidence must reach the character by a credible route.",
+      "Boundary scene: test “Never surrenders clan watering rights to distant imperial tax clerks.” through a plausible request involving Use only the recorded relationship pressure: Great Khan Arslan Temur (political), Ordel frontier forts. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.",
+      "Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it."
     ]
   },
   {
@@ -2490,6 +2835,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Toll-greedy pass lords sabotaging avalanche galleries before winter.) collide with the independent aim (Build permanent mountain galleries and stone bridges that outlast petty lords.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses to rush bridge keystone curing under military threats.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Inspection scene at avarran / falcrest: Renna Vale examines the structure or route described by Designs avalanche galleries, retaining arches, and safer switchbacks across the Avarran high passes.; the physical evidence matters more than a patron's preferred timetable.",
+      "Design pressure: The public responsibility (Designs avalanche galleries, retaining arches, and safer switchbacks across the Avarran high passes.) is tested by the recorded fear (Toll-greedy pass lords sabotaging avalanche galleries before winter.); neither can be dismissed as mere flavour text. complicates Build permanent mountain galleries and stone bridges that outlast petty lords.. Set safety, toll revenue, labour and access against one another.",
+      "Professional boundary: an authority wants certification despite “Refuses to rush bridge keystone curing under military threats.”. The engineer must choose whether to certify, qualify or refuse the claim.",
+      "Aftermath: record what was actually repaired or left unsafe and who can use the route. Do not invent a finished project."
     ]
   },
   {
@@ -2532,6 +2883,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Sabotaged sluice-gates stranding Ordel grain barges mid-channel.) collide with the independent aim (Protect Ordel's river lifelines and supply fleets.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses suicidal river crossings against floodwater tides.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at ordel / tiravel: Jorin Vass inspects the actual work, Calculates Ordel river currents, barge drafts, pontoon bridge loads, and flood-gate timings for Talia Ordel.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Calculates Ordel river currents, barge drafts, pontoon bridge loads, and flood-gate timings for Talia Ordel.) is tested by the recorded fear (Sabotaged sluice-gates stranding Ordel grain barges mid-channel.); neither can be dismissed as mere flavour text. collides with Protect Ordel's river lifelines and supply fleets.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Refuses suicidal river crossings against floodwater tides.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -2574,6 +2931,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Naval or river confiscations bankrupting merchant barge houses.) collide with the independent aim (Keep Ordel transport houses solvent while steering food to stable markets.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses unbonded credit backed only by contested crown IOUs.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Contract desk at ordel / tiravel: Mina Pell reconciles the recorded work, Manages Ordel barge charters, river toll insurance, grain freight rates, and winter harbour credit., against the goods, labour and coin actually present. A party wants a promise written as if it were already delivered.",
+      "Market pressure: The public responsibility (Manages Ordel barge charters, river toll insurance, grain freight rates, and winter harbour credit.) is tested by the recorded fear (Naval or river confiscations bankrupting merchant barge houses.); neither can be dismissed as mere flavour text. threatens Keep Ordel transport houses solvent while steering food to stable markets.. Reveal who carries the shortfall—worker, buyer, carrier, lender or household—without making every trader dishonest.",
+      "Terms dispute: a powerful client asks for an exception to “Refuses unbonded credit backed only by contested crown IOUs.”. Require a condition, collateral, delivery proof or disclosed risk instead of a vague pledge.",
+      "Aftermath: show the invoice, stock, transport or credit position after the decision and how the counterparty behaves when the next obligation falls due."
     ]
   },
   {
@@ -2616,6 +2979,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Winter frost cutting off boiled water, herbs, and clean dressings after battle.) collide with the independent aim (Keep medieval triage supplied and neutrality of field hospitals respected.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never turns away a wounded man by the colour of his surcoat.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Triage scene at thornwald / thornhall: Sela Fen sorts actual cases using the recorded duty, Treats wounded soldiers regardless of crown banner under sacred field triage and clean-linen discipline.. A person with status asks to be moved ahead; the response must show the rule and the human consequence.",
+      "Capacity pressure: The public responsibility (Treats wounded soldiers regardless of crown banner under sacred field triage and clean-linen discipline.) is tested by the recorded fear (Winter frost cutting off boiled water, herbs, and clean dressings after battle.); neither can be dismissed as mere flavour text. collides with Keep medieval triage supplied and neutrality of field hospitals respected.. Supplies, clean space, time or trained hands are finite; the scene cannot solve the shortage by declaration.",
+      "Professional boundary: a commander, patron or relative asks for an exception against “Never turns away a wounded man by the colour of his surcoat.”. Let the physician explain the limit and the person affected retain a voice.",
+      "Aftermath: show recovery, continued treatment or a medically honest uncertainty without inventing a cure, diagnosis or casualty."
     ]
   },
   {
@@ -2658,6 +3027,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Avarra stagnating behind obsolete toll gates while southern empires modernize.) collide with the independent aim (Modernize Avarra's highland logistics while safeguarding Empress Yseld's crown.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses to cede Falcrest pass sovereignty to Ashen highway prefects.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Audience at avarran / falcrest: Prince Corin Avarenne hears two petitions arising from the recorded responsibility, Inspects Falcrest's high switchbacks and presses the Pass Council to fund stone avalanche galleries.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
+      "Provincial return: put The public responsibility (Inspects Falcrest's high switchbacks and presses the Pass Council to fund stone avalanche galleries.) is tested by the recorded fear (Avarra stagnating behind obsolete toll gates while southern empires modernize.); neither can be dismissed as mere flavour text. beside the practical pursuit of Modernize Avarra's highland logistics while safeguarding Empress Yseld's crown.. A report arrives with one missing condition, and Prince Corin Avarenne must ask who checked it before issuing an instruction.",
+      "Household or council pressure: test the boundary, “Refuses to cede Falcrest pass sovereignty to Ashen highway prefects.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Pass-Lord Davin Cragborn (reform friction). Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
     ]
   },
   {
@@ -2700,6 +3075,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Avarran Pass-Lords fracturing into petty toll wars during a continental succession crisis.) collide with the independent aim (Hold Avarra's Pass Council united and forge an alpine balance against Ashen pressure.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never signs away Pass Council jurisdiction without signed reciprocal guarantees.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Record-custody scene at avarran / falcrest: Chancellor Lady Mira Solen handles the document or procedure described by Mediates between Empress Yseld, Roadwright Renna Vale, and conservative Pass-Lords over customs revenue.. Separate original, copy, witness, seal and inference before the argument begins.",
+      "Institutional pressure: The public responsibility (Mediates between Empress Yseld, Roadwright Renna Vale, and conservative Pass-Lords over customs revenue.) is tested by the recorded fear (Avarran Pass-Lords fracturing into petty toll wars during a continental succession crisis.); neither can be dismissed as mere flavour text. challenges Hold Avarra's Pass Council united and forge an alpine balance against Ashen pressure.. A superior wants a clean conclusion while the available evidence leaves a gap.",
+      "Decision under the rule: test “Never signs away Pass Council jurisdiction without signed reciprocal guarantees.” when delay harms someone and premature certainty harms someone else. Make the limit of the office explicit.",
+      "Aftermath: carry the correction, reservation or unresolved entry into a later record. A document can clarify what is known without resolving everything."
     ]
   },
   {
@@ -2742,6 +3123,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (A guild strike at Five Mouths paralyzing Ordel's imperial treasury.) collide with the independent aim (Keep Tiravel's treasury solvent and retain royal leverage over the Delta Syndicate.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses uncollateralized loans to Valedorn claimants.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Contract desk at ordel / tiravel: High Steward Cassander Ordel reconciles the recorded work, Administers Tiravel's water-toll chancery and balances imperial barge requisitions., against the goods, labour and coin actually present. A party wants a promise written as if it were already delivered.",
+      "Market pressure: The public responsibility (Administers Tiravel's water-toll chancery and balances imperial barge requisitions.) is tested by the recorded fear (A guild strike at Five Mouths paralyzing Ordel's imperial treasury.); neither can be dismissed as mere flavour text. threatens Keep Tiravel's treasury solvent and retain royal leverage over the Delta Syndicate.. Reveal who carries the shortfall—worker, buyer, carrier, lender or household—without making every trader dishonest.",
+      "Terms dispute: a powerful client asks for an exception to “Refuses uncollateralized loans to Valedorn claimants.”. Require a condition, collateral, delivery proof or disclosed risk instead of a vague pledge.",
+      "Aftermath: show the invoice, stock, transport or credit position after the decision and how the counterparty behaves when the next obligation falls due."
     ]
   },
   {
@@ -2784,6 +3171,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Skeld naval raids or sluice sabotage wiping out Five-Mouths underwriters.) collide with the independent aim (Defend Delta Syndicate autonomy and dominate continental grain freight.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses unpaid crown requisition of insured merchant barges.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Contract desk at ordel / five_mouths: Guildmistress Verena Bargewell reconciles the recorded work, Sets grain-barge freight rates and river convoy insurance across the five Ordel estuary channels., against the goods, labour and coin actually present. A party wants a promise written as if it were already delivered.",
+      "Market pressure: The public responsibility (Sets grain-barge freight rates and river convoy insurance across the five Ordel estuary channels.) is tested by the recorded fear (Skeld naval raids or sluice sabotage wiping out Five-Mouths underwriters.); neither can be dismissed as mere flavour text. threatens Defend Delta Syndicate autonomy and dominate continental grain freight.. Reveal who carries the shortfall—worker, buyer, carrier, lender or household—without making every trader dishonest.",
+      "Terms dispute: a powerful client asks for an exception to “Refuses unpaid crown requisition of insured merchant barges.”. Require a condition, collateral, delivery proof or disclosed risk instead of a vague pledge.",
+      "Aftermath: show the invoice, stock, transport or credit position after the decision and how the counterparty behaves when the next obligation falls due."
     ]
   },
   {
@@ -2826,6 +3219,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Skeld losing naval teeth under cautious diplomacy while mainland empires consolidate.) collide with the independent aim (Assert Skeld maritime dominance across every western sea lane.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never bows to mainland customs courts or yields the Iron Boom.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Readiness or craft scene at skeld / krakens_reach: High Admiral Hakon Strom inspects the actual work, Enforces Skeld maritime tariffs across the Grey Sea and argues for aggressive coastal reprisals.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.",
+      "Operational pressure: The public responsibility (Enforces Skeld maritime tariffs across the Grey Sea and argues for aggressive coastal reprisals.) is tested by the recorded fear (Skeld losing naval teeth under cautious diplomacy while mainland empires consolidate.); neither can be dismissed as mere flavour text. collides with Assert Skeld maritime dominance across every western sea lane.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.",
+      "Command boundary: a proposed shortcut presses against “Never bows to mainland customs courts or yields the Iron Boom.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.",
+      "Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive."
     ]
   },
   {
@@ -2868,6 +3267,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Hakon Strom provoking a Thornwald timber embargo that starves Saltspire shipyards.) collide with the independent aim (Keep Skeld's slipways supplied with Thornwald and Garam hull timber.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never launches unseasoned green-wood hulls into Grey Sea gales.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Contract desk at skeld / saltspire: Shipwright-Matron Freya Skarsdottir reconciles the recorded work, Oversees Saltspire drydocks and protects timber supply contracts with Thornwald and northern ports., against the goods, labour and coin actually present. A party wants a promise written as if it were already delivered.",
+      "Market pressure: The public responsibility (Oversees Saltspire drydocks and protects timber supply contracts with Thornwald and northern ports.) is tested by the recorded fear (Hakon Strom provoking a Thornwald timber embargo that starves Saltspire shipyards.); neither can be dismissed as mere flavour text. threatens Keep Skeld's slipways supplied with Thornwald and Garam hull timber.. Reveal who carries the shortfall—worker, buyer, carrier, lender or household—without making every trader dishonest.",
+      "Terms dispute: a powerful client asks for an exception to “Never launches unseasoned green-wood hulls into Grey Sea gales.”. Require a condition, collateral, delivery proof or disclosed risk instead of a vague pledge.",
+      "Aftermath: show the invoice, stock, transport or credit position after the decision and how the counterparty behaves when the next obligation falls due."
     ]
   },
   {
@@ -2910,6 +3315,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (A desperate Valedorn claimant violating Silvercross neutrality to seize the mint.) collide with the independent aim (Preserve Veyrmark's sovereign neutrality while maximizing Silvercross's mediating power.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never permits armed reprisals or covert assassinations on Veyrmark bridge-ground.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Ordinary-life scene at veyrmark / silvercross: Duchess-Consort Helena of Veyrmark performs the recorded work, Hosts envoys of all seven empires under Silvercross safe-conduct and drafts neutrality protocols alongside Othmar., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.",
+      "Pressure scene: The public responsibility (Hosts envoys of all seven empires under Silvercross safe-conduct and drafts neutrality protocols alongside Othmar.) is tested by the recorded fear (A desperate Valedorn claimant violating Silvercross neutrality to seize the mint.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Preserve Veyrmark's sovereign neutrality while maximizing Silvercross's mediating power.; the evidence must reach the character by a credible route.",
+      "Boundary scene: test “Never permits armed reprisals or covert assassinations on Veyrmark bridge-ground.” through a plausible request involving Use only the recorded relationship pressure: Master Severic Nhal (Veiled Court infiltrators). Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.",
+      "Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it."
     ]
   },
   {
@@ -2952,6 +3363,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Coordinated debt repudiation by a victorious military usurper.) collide with the independent aim (Safeguard Silvercross vaults and steer continental finance toward solvent rulers.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses to falsify bullion assays or conceal claimant insolvency.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Contract desk at veyrmark / silvercross: Master Banker Albrecht Silvermint reconciles the recorded work, Assays sovereign coinage, underwrites continental bills of exchange, and monitors claimant war-debt defaults., against the goods, labour and coin actually present. A party wants a promise written as if it were already delivered.",
+      "Market pressure: The public responsibility (Assays sovereign coinage, underwrites continental bills of exchange, and monitors claimant war-debt defaults.) is tested by the recorded fear (Coordinated debt repudiation by a victorious military usurper.); neither can be dismissed as mere flavour text. threatens Safeguard Silvercross vaults and steer continental finance toward solvent rulers.. Reveal who carries the shortfall—worker, buyer, carrier, lender or household—without making every trader dishonest.",
+      "Terms dispute: a powerful client asks for an exception to “Refuses to falsify bullion assays or conceal claimant insolvency.”. Require a condition, collateral, delivery proof or disclosed risk instead of a vague pledge.",
+      "Aftermath: show the invoice, stock, transport or credit position after the decision and how the counterparty behaves when the next obligation falls due."
     ]
   },
   {
@@ -2994,6 +3411,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Secular empires reducing Lumenhold to a rubber stamp for victorious soldiers.) collide with the independent aim (Enforce strict ecclesiastical authority over High Throne recognition.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never anoints an unauthenticated usurper or surrenders Church courts to secular dukes.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Sanctuary or almonry scene at lumenhold / lumenhold: Arch-Prelate Solon Vane faces the practical work described by Insists the Coronation Oil may anoint only an authenticated bloodline heir sworn to Church jurisdiction.; two people who distrust each other still need the same shelter, bread or hearing.",
+      "Institutional pressure: The public responsibility (Insists the Coronation Oil may anoint only an authenticated bloodline heir sworn to Church jurisdiction.) is tested by the recorded fear (Secular empires reducing Lumenhold to a rubber stamp for victorious soldiers.); neither can be dismissed as mere flavour text. collides with Enforce strict ecclesiastical authority over High Throne recognition.. Show the cost of the Church's policy in ordinary lives, not as supernatural proof or divine intervention.",
+      "Boundary scene: a patron or official asks for a compromise against “Never anoints an unauthenticated usurper or surrenders Church courts to secular dukes.”. The character must distinguish canonical authority, personal belief and public duty.",
+      "Aftermath: show who receives sanctuary, who refuses it, what resource was spent and how public confidence changes."
     ]
   },
   {
@@ -3036,6 +3459,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Hardliners turning the Church into a weapon of winter siege and famine.) collide with the independent aim (Expand sanctuary relief corridors and steer Lumenhold's conscience toward peace.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never surrenders a sanctuary refugee to soldiers of any crown.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Sanctuary or almonry scene at lumenhold / saints_rest: Abbess Celeste Morn faces the practical work described by Directs abbey infirmaries, winter grain almonries, and sanctuary shelters for displaced war refugees.; two people who distrust each other still need the same shelter, bread or hearing.",
+      "Institutional pressure: The public responsibility (Directs abbey infirmaries, winter grain almonries, and sanctuary shelters for displaced war refugees.) is tested by the recorded fear (Hardliners turning the Church into a weapon of winter siege and famine.); neither can be dismissed as mere flavour text. collides with Expand sanctuary relief corridors and steer Lumenhold's conscience toward peace.. Show the cost of the Church's policy in ordinary lives, not as supernatural proof or divine intervention.",
+      "Boundary scene: a patron or official asks for a compromise against “Never surrenders a sanctuary refugee to soldiers of any crown.”. The character must distinguish canonical authority, personal belief and public duty.",
+      "Aftermath: show who receives sanctuary, who refuses it, what resource was spent and how public confidence changes."
     ]
   },
   {
@@ -3078,6 +3507,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Commercial concessions weakening Thornwald's natural forest ramparts.) collide with the independent aim (Keep Thornwald's frontier forests unbroken and vassal autonomy respected.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never yields Stag's Leap timber clearances to Ashen or Ordel engineers.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Ordinary-life scene at thornwald / stags_leap: Lord Brennan Oakhart performs the recorded work, Guards Thornwald's western woodland approaches and challenges any foreign timber concession., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.",
+      "Pressure scene: The public responsibility (Guards Thornwald's western woodland approaches and challenges any foreign timber concession.) is tested by the recorded fear (Commercial concessions weakening Thornwald's natural forest ramparts.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Keep Thornwald's frontier forests unbroken and vassal autonomy respected.; the evidence must reach the character by a credible route.",
+      "Boundary scene: test “Never yields Stag's Leap timber clearances to Ashen or Ordel engineers.” through a plausible request involving Use only the recorded relationship pressure: Mistress Rowena Briar (export charters vs woodland defense). Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.",
+      "Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it."
     ]
   },
   {
@@ -3120,6 +3555,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Short-sighted feudal feuds severing Thornwald's vital winter silver exports.) collide with the independent aim (Use Thornwald timber and charcoal exports to anchor continental diplomatic leverage.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses clear-cutting sacred elder groves or selling military charcoal to hostile invaders.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Contract desk at thornwald / thornhall: Mistress Rowena Briar reconciles the recorded work, Brokers seasoned hull-oak to Skeld shipwrights and smelting charcoal to Ironvale under Thornhall charters., against the goods, labour and coin actually present. A party wants a promise written as if it were already delivered.",
+      "Market pressure: The public responsibility (Brokers seasoned hull-oak to Skeld shipwrights and smelting charcoal to Ironvale under Thornhall charters.) is tested by the recorded fear (Short-sighted feudal feuds severing Thornwald's vital winter silver exports.); neither can be dismissed as mere flavour text. threatens Use Thornwald timber and charcoal exports to anchor continental diplomatic leverage.. Reveal who carries the shortfall—worker, buyer, carrier, lender or household—without making every trader dishonest.",
+      "Terms dispute: a powerful client asks for an exception to “Refuses clear-cutting sacred elder groves or selling military charcoal to hostile invaders.”. Require a condition, collateral, delivery proof or disclosed risk instead of a vague pledge.",
+      "Aftermath: show the invoice, stock, transport or credit position after the decision and how the counterparty behaves when the next obligation falls due."
     ]
   },
   {
@@ -3162,6 +3603,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Lord Cedric Ashbourne bargaining away Marcher independence for Valedorn favours.) collide with the independent aim (Keep the Marcher League's free towns autonomous and united behind Dragomir Vuković and Valric Thornwall.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never submits free-town militias to Valedorn palace commissaries.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Record-custody scene at marcher / thornwall_keep: Provost Gideon of the River Ford handles the document or procedure described by Represents frontier town charters within the Marcher League alongside Valric Thornwall and Dragomir Vuković.. Separate original, copy, witness, seal and inference before the argument begins.",
+      "Institutional pressure: The public responsibility (Represents frontier town charters within the Marcher League alongside Valric Thornwall and Dragomir Vuković.) is tested by the recorded fear (Lord Cedric Ashbourne bargaining away Marcher independence for Valedorn favours.); neither can be dismissed as mere flavour text. challenges Keep the Marcher League's free towns autonomous and united behind Dragomir Vuković and Valric Thornwall.. A superior wants a clean conclusion while the available evidence leaves a gap.",
+      "Decision under the rule: test “Never submits free-town militias to Valedorn palace commissaries.” when delay harms someone and premature certainty harms someone else. Make the limit of the office explicit.",
+      "Aftermath: carry the correction, reservation or unresolved entry into a later record. A document can clarify what is known without resolving everything."
     ]
   },
   {
@@ -3204,6 +3651,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (A disastrous Rimegard war leaving the northern fjords exposed to famine.) collide with the independent aim (Defend northern Jarl liberties and deter a ruinous Garam civil fracture.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never sacrifices Frostspire levies on an unlawful invasion of the Garamov Domain.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Ordinary-life scene at garam / frostspire_bastion: Jarl Torsten Frostmane performs the recorded work, Leads northern fjord jarls questioning Rimegard's costly military posture along the southern marches., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.",
+      "Pressure scene: The public responsibility (Leads northern fjord jarls questioning Rimegard's costly military posture along the southern marches.) is tested by the recorded fear (A disastrous Rimegard war leaving the northern fjords exposed to famine.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Defend northern Jarl liberties and deter a ruinous Garam civil fracture.; the evidence must reach the character by a credible route.",
+      "Boundary scene: test “Never sacrifices Frostspire levies on an unlawful invasion of the Garamov Domain.” through a plausible request involving Use only the recorded relationship pressure: King Rovan III (overtaxation friction), Grand Constable Hadran Keld. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.",
+      "Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it."
     ]
   },
   {
@@ -3246,6 +3699,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Military hawks dragging the Ashen Empire into an unwinnable winter siege in the northern mud.) collide with the independent aim (Secure Ashen primacy through fiscal leverage, Quillspire diplomacy, and Prince Nadir's steady succession.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never signs a treaty that surrenders Aurevannis's southern supply road rights.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Record-custody scene at ashen / aurevannis: Vizier Zahra al-Khalid handles the document or procedure described by Directs Aurevannis's imperial tax rolls, Quillspire archives, and diplomatic chancery beneath Emperor Darius.. Separate original, copy, witness, seal and inference before the argument begins.",
+      "Institutional pressure: The public responsibility (Directs Aurevannis's imperial tax rolls, Quillspire archives, and diplomatic chancery beneath Emperor Darius.) is tested by the recorded fear (Military hawks dragging the Ashen Empire into an unwinnable winter siege in the northern mud.); neither can be dismissed as mere flavour text. challenges Secure Ashen primacy through fiscal leverage, Quillspire diplomacy, and Prince Nadir's steady succession.. A superior wants a clean conclusion while the available evidence leaves a gap.",
+      "Decision under the rule: test “Never signs a treaty that surrenders Aurevannis's southern supply road rights.” when delay harms someone and premature certainty harms someone else. Make the limit of the office explicit.",
+      "Aftermath: carry the correction, reservation or unresolved entry into a later record. A document can clarify what is known without resolving everything."
     ]
   },
   {
@@ -3288,6 +3747,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Sabotage wrecking Garam's timber ramp before midwinter.) collide with the independent aim (Keep Rimegard's mountain lifeline running unbroken.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never overloads icy sledge drums past breaking gauge.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at garam / wolfhaven: Castellan Boren Kael performs the recorded service, Keeps Rimegard's Grand Timber Sledge-Ramp hauling ore and grain through ice., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Keeps Rimegard's Grand Timber Sledge-Ramp hauling ore and grain through ice.) is tested by the recorded fear (Sabotage wrecking Garam's timber ramp before midwinter.); neither can be dismissed as mere flavour text. collides with Keep Rimegard's mountain lifeline running unbroken.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Never overloads icy sledge drums past breaking gauge.”. Give both sides a defensible argument and keep the decision within Castellan Boren Kael's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   },
   {
@@ -3330,6 +3795,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Bribed outer guards slipping unlogged letters past P-041.) collide with the independent aim (Keep Frostgate Outer Hall airtight and legible.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Zero compromise on Closed Frontier threshold protocol.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at garamov_domain / frostgate_outer_hall: Stewardess Maren Coldwell performs the recorded service, Inspects every royal seal, cargo manifest, and envoy writ strictly outside the Closed Frontier., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Inspects every royal seal, cargo manifest, and envoy writ strictly outside the Closed Frontier.) is tested by the recorded fear (Bribed outer guards slipping unlogged letters past P-041.); neither can be dismissed as mere flavour text. collides with Keep Frostgate Outer Hall airtight and legible.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Zero compromise on Closed Frontier threshold protocol.”. Give both sides a defensible argument and keep the decision within Stewardess Maren Coldwell's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   },
   {
@@ -3372,6 +3843,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Paperwork coverups triggering winter mutiny in the north.) collide with the independent aim (Document truth in Aurevannis financial chanceries.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses forged province tax signatures.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at ashen / quillspire: Archivist Qadir al-Senn performs the recorded service, Audits Ashen northern supply rolls and quotes imperial tax statutes verbatim., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Audits Ashen northern supply rolls and quotes imperial tax statutes verbatim.) is tested by the recorded fear (Paperwork coverups triggering winter mutiny in the north.); neither can be dismissed as mere flavour text. collides with Document truth in Aurevannis financial chanceries.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Refuses forged province tax signatures.”. Give both sides a defensible argument and keep the decision within Archivist Qadir al-Senn's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   },
   {
@@ -3414,6 +3891,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Anthracite mine cave-ins halting Cinderforge.) collide with the independent aim (Protect foundry wages and peaceful northern iron trade.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Resists army impressment of skilled forge smelters.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at ashen / cinderforge: Foreman Varek Ironlung performs the recorded service, Forges siege plates and road irons while defending guild smiths against Legion levies., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Forges siege plates and road irons while defending guild smiths against Legion levies.) is tested by the recorded fear (Anthracite mine cave-ins halting Cinderforge.); neither can be dismissed as mere flavour text. collides with Protect foundry wages and peaceful northern iron trade.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Resists army impressment of skilled forge smelters.”. Give both sides a defensible argument and keep the decision within Foreman Varek Ironlung's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   },
   {
@@ -3456,6 +3939,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Tumar Bek sparking open water wars across western oases.) collide with the independent aim (Keep caravan wells clean and peaceful.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Curses anyone poisoning desert wells or breaking caravan truce.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at steppe / kara_kuduk: Aga Baysal of the Wells performs the recorded service, Administers hospitality law and caravan water-shares between rival Steppe clans., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Administers hospitality law and caravan water-shares between rival Steppe clans.) is tested by the recorded fear (Tumar Bek sparking open water wars across western oases.); neither can be dismissed as mere flavour text. collides with Keep caravan wells clean and peaceful.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Curses anyone poisoning desert wells or breaking caravan truce.”. Give both sides a defensible argument and keep the decision within Aga Baysal of the Wells's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   },
   {
@@ -3498,6 +3987,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Empress Yseld stripping Cragborn pass privileges.) collide with the independent aim (Guard Cragborn autonomy in Avarran highlands.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never surrenders hereditary pass toll charters without compensation.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at avarran / grey_pass_bastion: Pass-Lord Davin Cragborn performs the recorded service, Defends hereditary Pass Oaths and questions Renna Vale's new switchback roadworks., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Defends hereditary Pass Oaths and questions Renna Vale's new switchback roadworks.) is tested by the recorded fear (Empress Yseld stripping Cragborn pass privileges.); neither can be dismissed as mere flavour text. collides with Guard Cragborn autonomy in Avarran highlands.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Never surrenders hereditary pass toll charters without compensation.”. Give both sides a defensible argument and keep the decision within Pass-Lord Davin Cragborn's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   },
   {
@@ -3540,6 +4035,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Desperate military captains ordering tactical river flooding.) collide with the independent aim (Keep river levels safe for grain shipping.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Will jam the flood-gears rather than drown downstream peasants.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at ordel / crown_sluice: Lock-Master Hesper Vane performs the recorded service, Measures Ordel flood-gauges and timber lock gears so grain barges pass safely., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Measures Ordel flood-gauges and timber lock gears so grain barges pass safely.) is tested by the recorded fear (Desperate military captains ordering tactical river flooding.); neither can be dismissed as mere flavour text. collides with Keep river levels safe for grain shipping.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Will jam the flood-gears rather than drown downstream peasants.”. Give both sides a defensible argument and keep the decision within Lock-Master Hesper Vane's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   },
   {
@@ -3582,6 +4083,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Sea-Empress Ysra inspecting old dock manifests.) collide with the independent aim (Profit smoothly off Salt Road northern shipping.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never lets unsearched foreign hulls slip the iron chain.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at skeld / saltspire: Harbormaster Torbjorn Saltbeard performs the recorded service, Directs Skeld salt convoys bound for King's Reach while enforcing Articles of the Sea., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Directs Skeld salt convoys bound for King's Reach while enforcing Articles of the Sea.) is tested by the recorded fear (Sea-Empress Ysra inspecting old dock manifests.); neither can be dismissed as mere flavour text. collides with Profit smoothly off Salt Road northern shipping.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Never lets unsearched foreign hulls slip the iron chain.”. Give both sides a defensible argument and keep the decision within Harbormaster Torbjorn Saltbeard's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   },
   {
@@ -3624,6 +4131,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Storm-cut oil deliveries plunging Reefwatch dark.) collide with the independent aim (Keep Reefwatch beacons safe for friendly northern ships.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Refuses to endanger innocent fishing skiffs.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at skeld / reefwatch_light: Captain Astrid Kelp-Eye performs the recorded service, Maintains shifting sandbar depth logs across the Grey Sea approaches., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Maintains shifting sandbar depth logs across the Grey Sea approaches.) is tested by the recorded fear (Storm-cut oil deliveries plunging Reefwatch dark.); neither can be dismissed as mere flavour text. collides with Keep Reefwatch beacons safe for friendly northern ships.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Refuses to endanger innocent fishing skiffs.”. Give both sides a defensible argument and keep the decision within Captain Astrid Kelp-Eye's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   },
   {
@@ -3666,6 +4179,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Border feuds turning sacred wayhouses into ambush ashes.) collide with the independent aim (Preserve sanctuary wayhouses through the crown war.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Zero tolerance for bloodshed near guest wayhouses.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at thornwald / hearth_oath: Wardeness Brenna Moss performs the recorded service, Administers sworn safe-conduct and Guest Right beneath the eastern Thornwald oaks., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Administers sworn safe-conduct and Guest Right beneath the eastern Thornwald oaks.) is tested by the recorded fear (Border feuds turning sacred wayhouses into ambush ashes.); neither can be dismissed as mere flavour text. collides with Preserve sanctuary wayhouses through the crown war.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Zero tolerance for bloodshed near guest wayhouses.”. Give both sides a defensible argument and keep the decision within Wardeness Brenna Moss's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   },
   {
@@ -3708,6 +4227,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Bread riots shuttering chartered market stalls.) collide with the independent aim (Protect urban guild trade through Valedorn chaos.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Fights arbitrary price fixing by desperate military governors.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at valedorn / redmill_market: Provost Aldric Bell performs the recorded service, Protects Chartered Cities' bread prices and trade bills alongside Magister Lysa Quill., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Protects Chartered Cities' bread prices and trade bills alongside Magister Lysa Quill.) is tested by the recorded fear (Bread riots shuttering chartered market stalls.); neither can be dismissed as mere flavour text. collides with Protect urban guild trade through Valedorn chaos.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Fights arbitrary price fixing by desperate military governors.”. Give both sides a defensible argument and keep the decision within Provost Aldric Bell's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   },
   {
@@ -3750,6 +4275,12 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Pressure: let the recorded fear (Marcher League being bargained away as small change between crowns.) collide with the independent aim (Defend Marcher League river independence.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Never abandons local river-watch scouts without paid relief.); neither automatic virtue nor automatic corruption is permitted.",
       "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+    ],
+    "sceneSeeds": [
+      "Local work scene at marcher / vukovic_watch: Commander Sorin Blackwater performs the recorded service, Commands Marcher League skiff scouts patrolling the Ordel-Steppe river bend., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.",
+      "Resource pressure: The public responsibility (Commands Marcher League skiff scouts patrolling the Ordel-Steppe river bend.) is tested by the recorded fear (Marcher League being bargained away as small change between crowns.); neither can be dismissed as mere flavour text. collides with Defend Marcher League river independence.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
+      "Jurisdiction test: a distant authority or local rival presses against “Never abandons local river-watch scouts without paid relief.”. Give both sides a defensible argument and keep the decision within Commander Sorin Blackwater's actual remit.",
+      "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
   }
 ];
@@ -3768,7 +4299,8 @@ const EXTENDED_CHARACTER_LITERARY_PROFILES = Object.freeze(Object.fromEntries(
     dialogueRules: profile.dialogueRules,
     canonBoundaries: profile.boundaries,
     relationshipLenses: profile.relationshipLenses,
-    arcStages: profile.arcStages
+    arcStages: profile.arcStages,
+    sceneSeeds: profile.sceneSeeds
   })])
 ));
 
@@ -3792,6 +4324,7 @@ export function formatCharacterLiteraryGuidance(profile) {
     profile.independentAims?.[0],
     profile.dialogueRules?.[0],
     profile.relationshipLenses?.[0],
+    profile.sceneSeeds?.[0],
     profile.canonBoundaries?.[0]
   ].filter(Boolean).join(' ');
 }

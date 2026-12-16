@@ -1,4 +1,6 @@
 import test from 'node:test';
+import { CANON_CHARACTERS } from '../game/canon-data.js';
+import { REGIONAL_LEADERS_12 } from '../game/npc-dossiers.js';
 import assert from 'node:assert/strict';
 import { GameSimulation } from '../game/engine-core.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
@@ -109,6 +111,7 @@ test('all 100 canonical and regional cognitive characters have individual litera
     assert.ok(profile.canonBoundaries.length >= 2);
     assert.ok(profile.relationshipLenses.length >= 2);
     assert.ok(profile.arcStages.length >= 4);
+    assert.ok(profile.sceneSeeds.length >= 3);
   }
   assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 101);
   assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes('vane_garamov'), 'Vane retains his separate persistent-NPC profile');

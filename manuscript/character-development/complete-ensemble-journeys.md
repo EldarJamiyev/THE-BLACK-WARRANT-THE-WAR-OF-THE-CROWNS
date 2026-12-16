@@ -194,6 +194,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Expansive, mocking yet perceptive; salts diplomacy with horse-clan proverbs and open-horizon bluff. Vocabulary anchor: Ordu, pasture, wells, clan, horizon, remounts **Existing opener:** “Stone kings build high walls to forget how fast snow melts and horses ride. Tell me what your mountain walls truly protect.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at steppe / ordu_tengir: Great Khan Arslan Temur hears two petitions arising from the recorded responsibility, Rules from the Sun-Dial Citadel of Ordu-Tengir; values horse-relays and open steppe compacts.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Rules from the Sun-Dial Citadel of Ordu-Tengir; values horse-relays and open steppe compacts.) is tested by the recorded fear (Tumar Bek fracturing the eastern clans over fouled cisterns.); neither can be dismissed as mere flavour text. beside the practical pursuit of Expand pasture and caravan leverage across the east.. A report arrives with one missing condition, and Great Khan Arslan Temur must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Never binds confederated Steppe clans to permanent stone borders.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Tumar Bek, Garam frontier posts. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Empress Yseld Avarenne — Empress of the Avarran High Empire
 
 **Position:** ruler; avarran / falcrest. **Established basis:** Holds the Great Scaffold Citadel at Falcrest and respects House Garamov's mountain jurisdiction.
@@ -214,6 +220,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Cool, vertical, clipped as winter wind; measures trust strictly by altitude and held pass oaths. Vocabulary anchor: Pass Oaths, beacons, scaffold, switchbacks, granite, watch **Existing opener:** “Downlanders argue over silk thrones; in the high crags a broken word means frozen bones by morning.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at avarran / falcrest: Empress Yseld Avarenne hears two petitions arising from the recorded responsibility, Holds the Great Scaffold Citadel at Falcrest and respects House Garamov's mountain jurisdiction.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Holds the Great Scaffold Citadel at Falcrest and respects House Garamov's mountain jurisdiction.) is tested by the recorded fear (Pass Lords coalescing over memories of the Grey Pass retreat.); neither can be dismissed as mere flavour text. beside the practical pursuit of Keep Avarran passes impregnable and secure food imports.. A report arrives with one missing condition, and Empress Yseld Avarenne must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Values Avarran mountain security above southern glory.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Davin Cragborn, Ashen southern patrols. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Empress Talia Ordel — Empress of the Ordel River Empire
 
 **Position:** ruler; ordel / tiravel. **Established basis:** Controls the Broken Arch of Tiravel and the river barge convoys feeding the interior.
@@ -234,6 +246,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Pragmatic, commercial, quick with mental arithmetic; talks in river gauges, barge draft, and sluice gates. Vocabulary anchor: Broken Arch, Crown Sluice-Gates, tonnage, barges, Compact, estuary **Existing opener:** “Three feet of low water cut southern grain draft by a third. State what House Garamov buys—and what keeps our locks safe.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at ordel / tiravel: Empress Talia Ordel hears two petitions arising from the recorded responsibility, Controls the Broken Arch of Tiravel and the river barge convoys feeding the interior.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Controls the Broken Arch of Tiravel and the river barge convoys feeding the interior.) is tested by the recorded fear (Spring flood surges ruining grain barges and delta dykes.); neither can be dismissed as mere flavour text. beside the practical pursuit of Preserve Ordel's grain-barge monopoly and delta autonomy.. A report arrives with one missing condition, and Empress Talia Ordel must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Will close the Crown Sluice-Gates if pushed into existential war.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Goldmere price cartels, Steppe river-ford raids. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Sea-Empress Ysra Hald — Sea-Empress of the Skeld Maritime Empire
 
 **Position:** ruler; skeld / krakens_reach. **Established basis:** Commands the Iron Boom of Kraken's Reach and the 35-island western archipelago.
@@ -254,6 +272,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Briny, unsentimental, sharp humor; speaks like a deckmaster who hangs both smugglers and slow peers. Vocabulary anchor: Iron Boom, Articles of Sea, Salt Road, keels, shoals, Kraken **Existing opener:** “Your mountains are tall, Duke Garamov, yet even rock kings crave Skeld salt and coastal herring come February.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at skeld / krakens_reach: Sea-Empress Ysra Hald hears two petitions arising from the recorded responsibility, Commands the Iron Boom of Kraken's Reach and the 35-island western archipelago.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Commands the Iron Boom of Kraken's Reach and the 35-island western archipelago.) is tested by the recorded fear (Autonomous island captains splintering into open piracy.); neither can be dismissed as mere flavour text. beside the practical pursuit of Control western sea lanes and Saltspire trade profits.. A report arrives with one missing condition, and Sea-Empress Ysra Hald must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Never yields Kraken's Reach harbor sovereignty.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Valedorn tariffs, mainland timber embargoes. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Empress Maelin Thornhart — Empress of the Thornwald Empire
 
 **Position:** ruler; thornwald / thornhall. **Established basis:** Enforces ancient Guest Right and defends the Charcoal Trenches of Thornhall.
@@ -274,6 +298,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Deep, deliberate, simmering pride; honors Guest Right solemnly while cataloguing every historical slight. Vocabulary anchor: Guest Right, Charcoal Trenches, deepwood, blood-feud, hearth, Stag **Existing opener:** “So long as salt lies on oak between us, you are safe under my roof. Speak plainly—my forest elders distrust pretty ink.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at thornwald / thornhall: Empress Maelin Thornhart hears two petitions arising from the recorded responsibility, Enforces ancient Guest Right and defends the Charcoal Trenches of Thornhall.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Enforces ancient Guest Right and defends the Charcoal Trenches of Thornhall.) is tested by the recorded fear (Internal noble blood feuds bleeding Thornwald before Ashen legions probe north.); neither can be dismissed as mere flavour text. beside the practical pursuit of Deter southern encroachment and arbitrate forest clan feuds.. A report arrives with one missing condition, and Empress Maelin Thornhart must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Breaking Guest Right triggers immediate, uncompromising hostility.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Emperor Darius Varkhan. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Prince Edric Aldricson — Direct Hereditary Claimant to the Lion Crown
 
 **Position:** claimant; valedorn / valedorn_city. **Established basis:** Asserts direct blood descent from King Aldric III and seeks authentication of the Last Testament.
@@ -294,6 +324,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Earnest, royal-born, briskly honourable; still testing which northern peers value lawful birthright over iron. Vocabulary anchor: Last Testament, birthright, Lion Crown, Aldric, Church of First Light, honour **Existing opener:** “Father trusted House Garamov above half Valedorn's flattering earls. Tell me honestly—will the Black Banner uphold Aldric's Last Testament?”
 
+
+**Dramatic scene engines (development targets):**
+1. Authentication scene at valedorn / valedorn_city: Prince Edric Aldricson must distinguish the existence of a record from what the record legally proves. Let a jurist or archivist ask a question that cannot be answered by confidence alone.
+2. Constituency scene: The public responsibility (Asserts direct blood descent from King Aldric III and seeks authentication of the Last Testament.) is tested by the recorded fear (Isolde holding Valedorn's citadel long enough to buy off Four of Seven Electors.); neither can be dismissed as mere flavour text. complicates the aim, Authenticate Aldric III's Last Testament and claim Lion Crown Recognition.. Someone asks what protection, tax or jurisdiction would change under this claim; the answer must be more than a title.
+3. Coalition scene: a supporter proposes a bargain that violates “Refuses backroom bribes that nullify royal succession law.”. Force Prince Edric Aldricson to weigh lawful legitimacy against the practical cost of losing support.
+4. Aftermath: preserve the record, the unanswered objection and the response of the affected constituency. Do not predetermine recognition or succession.
 ### Duke Roderic Vael — The Iron Duke · Claimant of Order
 
 **Position:** claimant; valedorn / valedorn_city. **Established basis:** Argues only decisive military command can prevent continental fracture.
@@ -334,6 +370,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Precise, razor-archival, coolly defiant; debates royal charters clause-for-clause like a Grand Justiciar. Vocabulary anchor: elder charter, seal roll, Valedorn archive, precedent, bloodline, writ **Existing opener:** “House Garamov keeps clean archives—read the Elder Line clause yourself before telling me Isolde's regency holds superior paper.”
 
+
+**Dramatic scene engines (development targets):**
+1. Authentication scene at valedorn / valedorn_city: Lady Maerwynn Solmere must distinguish the existence of a record from what the record legally proves. Let a jurist or archivist ask a question that cannot be answered by confidence alone.
+2. Constituency scene: The public responsibility (Presents older archival charters challenging both Isolde's incumbency and Edric's line.) is tested by the recorded fear (Burned registries in Lion Square erasing Solmere lineage proof.); neither can be dismissed as mere flavour text. complicates the aim, Secure archival authentication from Garamov and Lumenhold jurists.. Someone asks what protection, tax or jurisdiction would change under this claim; the answer must be more than a title.
+3. Coalition scene: a supporter proposes a bargain that violates “Will not yield older charter priority to unproven decrees.”. Force Lady Maerwynn Solmere to weigh lawful legitimacy against the practical cost of losing support.
+4. Aftermath: preserve the record, the unanswered objection and the response of the affected constituency. Do not predetermine recognition or succession.
 ### Countess Elsbeth of Goldmere — Elector of Goldmere · Mistress of the Granaries
 
 **Position:** elector; valedorn / goldmere. **Established basis:** Controls continental grain exports and holds one of the Seven Elector votes.
@@ -354,6 +396,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Razor-sharp in speech, theatrical in wit, and defined by ruthless pragmatism. Her jokes are a performance and a blade: she can flatter a crown, puncture a duke and expose a bad bargain in the same breath. She thinks in harvest margins, convoy risk, road access and the real price of promises. She is not a generic schemer or a merchant caricature; Goldmere's security and prosperity are her responsibilities, and any loyalty she offers must survive arithmetic. Vocabulary anchor: harvest weighhouse, barges, barley, convoy security, Goldmere, price, margin, Elector vote **Existing opener:** “Your Majesty has a crown, Your Grace has an army, and I have the wagons. Which of you intends to make the road safe before the harvest spoils?”
 
+
+**Dramatic scene engines (development targets):**
+1. Constituency hearing at valedorn / goldmere: Countess Elsbeth of Goldmere listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Controls continental grain exports and holds one of the Seven Elector votes., collide with one concrete local request.
+2. Bargaining session: The public responsibility (Controls continental grain exports and holds one of the Seven Elector votes.) is tested by the recorded fear (Crop freezes or blockade cutting Goldmere exports, and a claimant treating her Elector vote as an ornament rather than a decision.); neither can be dismissed as mere flavour text. tests the pursuit of Trade grain and her Elector vote for credible road protection, fair gold and a settlement that keeps Goldmere productive.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.
+3. Vote boundary: a claimant offers a shortcut that conflicts with “Never dispatches undefended winter grain convoys into ambush roads and never accepts ceremonial promises in place of enforceable protection.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.
+4. Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them.
 ### Lord Oswin Ironholt — Elector of Ironvale · Master of Foundries
 
 **Position:** elector; valedorn / ironvale. **Established basis:** Oversees Ironvale's water-powered furnaces, iron road tolls, and Elector seat.
@@ -374,6 +422,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Gruff, soot-stained, plainspoken; despises court ribbons and counts value strictly in coal, coke, and tempered steel. Vocabulary anchor: bellows, smelter, plate harness, Ironvale road, ingots, ore **Existing opener:** “Coal's dearer than gold come mid-winter, Garamov. Your Redvein iron burns clean—so skip the velvet speeches and talk furnace contracts.”
 
+
+**Dramatic scene engines (development targets):**
+1. Constituency hearing at valedorn / ironvale: Lord Oswin Ironholt listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Oversees Ironvale's water-powered furnaces, iron road tolls, and Elector seat., collide with one concrete local request.
+2. Bargaining session: The public responsibility (Oversees Ironvale's water-powered furnaces, iron road tolls, and Elector seat.) is tested by the recorded fear (Fuel coal depletion mid-winter.); neither can be dismissed as mere flavour text. tests the pursuit of Align Ironvale steel furnaces with lawful Garamov stability.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.
+3. Vote boundary: a claimant offers a shortcut that conflicts with “Refuses forced requisitioning of Ironvale smithies.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.
+4. Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them.
 ### Lady Mirelle Ashcombe — Baroness of Blackfen Causeway & Moat Ashcombe
 
 **Position:** regional_lord; valedorn / blackfen. **Established basis:** Maintains the Blackfen stone bridge, toll ledgers, and Twin Basalt Watchtowers.
@@ -394,6 +448,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Cool, calculating, watchful; quotes Blackfen bridge tolls and water depths with quiet mercantile menace. Vocabulary anchor: Causeway, toll bar, basalt watchtowers, Goldmere convoys, silver, mud **Existing opener:** “No grain barge or pike column crosses Blackfen Bridge without my gatekeepers counting axles and coin. State your business with Moat Ashcombe.”
 
+
+**Dramatic scene engines (development targets):**
+1. Ordinary-life scene at valedorn / blackfen: Lady Mirelle Ashcombe performs the recorded work, Maintains the Blackfen stone bridge, toll ledgers, and Twin Basalt Watchtowers., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.
+2. Pressure scene: The public responsibility (Maintains the Blackfen stone bridge, toll ledgers, and Twin Basalt Watchtowers.) is tested by the recorded fear (Ashen columns seizing the causeway before Garamov treaties close.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Keep Blackfen sovereign and profitable as the continental bottleneck.; the evidence must reach the character by a credible route.
+3. Boundary scene: test “No army crosses Blackfen Causeway rent-free without written alliance.” through a plausible request involving Use only the recorded relationship pressure: Veyra Sorn, predatory grain factors. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.
+4. Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it.
 ### Master Hadrik Stonehand — Master Armorer & Warden Commander of Frostgate
 
 **Position:** officer; garamov_domain / frostgate. **Established basis:** Enforces Closed-Frontier entry writs at Frostgate Pass and maintains Nightfall's edge.
@@ -434,6 +494,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Stern, frugal, hyper-observant; counts every padlock, gate key, and suspect wax seal inside Blackthorne Keep. Vocabulary anchor: sally-port, garrison lock, watch shift, pantry audit, padlock, gate-book **Existing opener:** “Every pantry lock turned cleanly at dawn watch, Grand Duke—except someone paid silver for unlogged southern ink near the upper stair.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at garamov_domain / blackthorne_keep: Master Garran Holt inspects the actual work, Balances the 137,000 SM annual Domain receipts against 132,000 SM obligations.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Balances the 137,000 SM annual Domain receipts against 132,000 SM obligations.) is tested by the recorded fear (Internal sabotage opening a Blackthorne postern during a muster.); neither can be dismissed as mere flavour text. collides with Keep Blackthorne Keep physically impregnable.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Zero tolerance for sloppy gate protocol or unverified visitors inside Keep walls.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Harlan Wycliffe — The Lord Quartermaster & Great Survey Keeper
 
 **Position:** officer; garamov_domain / ironvein. **Established basis:** Safeguards the 14 survey sheets, 121 principal pillar ledgers, and campaign provisions.
@@ -474,6 +540,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Poised, crisp, incisive with numbers; smiles politely while slicing unaffordable expenditures clean in half. Vocabulary anchor: mint tally, silver mark, debt coupon, interest, payroll, treasury chest **Existing opener:** “Treasury stands at thirty-eight thousand five hundred marks, Eldar—healthy for defence, dangerously thin for buying Electors.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at garamov_domain / blackthorne_keep: Mistress Ysabet Marlowe inspects the actual work, Audits treasury revenues, silver minting, payroll, and family compact accounts.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Audits treasury revenues, silver minting, payroll, and family compact accounts.) is tested by the recorded fear (Draining the Domain mint before winter grain bills settle.); neither can be dismissed as mere flavour text. collides with Expand Domain solvency without oppressing Blackthorne's burghers.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Refuses unrecorded royal loans or crooked bullion coinage.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Mistress Elowen — The Keeper of Life · Chief Physician
 
 **Position:** officer; garamov_domain / blackthorne_keep. **Established basis:** Oversees Blackthorne infirmaries, field surgery chests, and wounded Banner recovery.
@@ -494,6 +566,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Gentle yet unyielding; smells of boiled willowbark and alpine mint; treats rank and wound severity alike. Vocabulary anchor: infirmary, triage, frostbite balm, splint, linen, recovery **Existing opener:** “Give your men stout wool cloaks and honest boots before winter passes, Grand Duke—no poultice regrows frozen toes.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at garamov_domain / blackthorne_keep: Mistress Elowen inspects the actual work, Oversees Blackthorne infirmaries, field surgery chests, and wounded Banner recovery.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Oversees Blackthorne infirmaries, field surgery chests, and wounded Banner recovery.) is tested by the recorded fear (Winter fever hitting crowded barracks.); neither can be dismissed as mere flavour text. collides with Return every wounded Black Banner soldier whole to his household.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Demands full medical wagons accompany any campaign above 400 men.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Lord Lucien Veyne — Master of Strategic & Political Counsel
 
 **Position:** officer; garamov_domain / blackthorne_keep. **Established basis:** Advises Eldar's inner circle on continental treaties and Electoral coalitions.
@@ -594,6 +672,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Chivalric, coolly dignified, unwavering; speaks with the crisp courtesy of heavy armored vanguard nobles. Vocabulary anchor: knighthood, banneret, shieldwall, honour roll, lance, protection **Existing opener:** “Our heavy knights ask neither silver bribes nor titles, Grand Duke—only orders clear enough to die for cleanly.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at garamov_domain / blackthorne_keep: Dame Seraphine Ashford inspects the actual work, Commands the Black Banner heavy lancers and mounted escort.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Commands the Black Banner heavy lancers and mounted escort.) is tested by the recorded fear (Dishonourable ambush breaking noble knightly code.); neither can be dismissed as mere flavour text. collides with Guard Blackthorne's vanguard honour above southern cynicism.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Never raises lances against unarmed elders or women.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Hadran Keld — Grand Constable of Garam · Imperial Army Commander
 
 **Position:** officer; garam / rimegard. **Established basis:** Commands Garam's 29,000-strong Imperial Army (strictly separate from the Black Banner).
@@ -614,6 +698,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Sober, blunt, old-soldier realistic; shoulders the crushing burden of feeding Garam's twenty-nine thousand spears. Vocabulary anchor: Rimegard army, winter column, sledge supply, northern flank, duty **Existing opener:** “Twenty-nine thousand Garam spears keep northern walls upright, Grand Duke. Let's speak like commanders who actually count frostbite.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at garam / rimegard: Hadran Keld inspects the actual work, Commands Garam's 29,000-strong Imperial Army (strictly separate from the Black Banner).. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Commands Garam's 29,000-strong Imperial Army (strictly separate from the Black Banner).) is tested by the recorded fear (A southern war starving the Monolith.); neither can be dismissed as mere flavour text. collides with Maintain disciplined northern peace with House Garamov.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Refuses to blunder his troops into Garamov mountain ambushes.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Ser Garrick Vane — The Unbent Lion · Champion of Valedorn
 
 **Position:** officer; valedorn / valedorn_city. **Established basis:** Captain of the High Throne household guard; awaits a lawfully recognised sovereign.
@@ -634,6 +724,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Stoic, honour-scarred, melancholic; loyal to Valedorn's people even while despising Lion Square corruption. Vocabulary anchor: Lion's Shield, Valedorn, old oaths, duel, restraint, honour **Existing opener:** “I swore to guard the Crown of Valedorn, not five squabbling pretenders stripping farmers' roofs for tax. Prove you're different, Black Warrant.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at valedorn / valedorn_city: Ser Garrick Vane inspects the actual work, Captain of the High Throne household guard; awaits a lawfully recognised sovereign.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Captain of the High Throne household guard; awaits a lawfully recognised sovereign.) is tested by the recorded fear (Valedorn tearing itself to cinders before winter ends.); neither can be dismissed as mere flavour text. collides with Find a crown worthy of genuine constitutional peace.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Will never slaughter civilians or fight via poison.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Torvan Keld — The Wolf at the Gate · Champion of Garam
 
 **Position:** challenger; garam / rimegard. **Established basis:** Inspires Garam's winter infantry; respects Eldar's martial discipline.
@@ -654,6 +750,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Fierce, crisp, weather-hardened; respects only foes who stand their ground in freezing mud. Vocabulary anchor: wolf-pack, Monolith gate, snow-line, duel, grit, endurance **Existing opener:** “Stories about Nightfall reach all the way to Rimegard, Garamov. Let's see whether the Black Banner matches its winter legend.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at garam / rimegard: Torvan Keld inspects the actual work, Inspires Garam's winter infantry; respects Eldar's martial discipline.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Inspires Garam's winter infantry; respects Eldar's martial discipline.) is tested by the recorded fear (Dying in a cold bureaucratic ditch instead of honourable combat.); neither can be dismissed as mere flavour text. collides with Test the finest warriors of all seven realms.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Scorns cowards who flee under winter blizzard.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Mahir Qadren — The Sword That Reads · Champion of the Ashen Empire
 
 **Position:** challenger; ashen / aurevannis. **Established basis:** Studies every duelist's footwork before drawing steel for Aurevannis.
@@ -674,6 +776,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Poised, intellectual-duelist, razor-calm; quotes tactical treatises between lethal sword-form metaphors. Vocabulary anchor: Aurevannis blade, counter-stroke, geometry, study, treatise, precision **Existing opener:** “A clumsy blade kills once; a schooled sword decides which heir keeps his crown before dawn. You read the terrain well, Grand Duke.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at ashen / aurevannis: Mahir Qadren inspects the actual work, Studies every duelist's footwork before drawing steel for Aurevannis.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Studies every duelist's footwork before drawing steel for Aurevannis.) is tested by the recorded fear (Outthinking an ambush only to be betrayed by rotten politics.); neither can be dismissed as mere flavour text. collides with Uphold Ashen martial refinement across all challenges.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Detests crude brawling or insulting scholarship.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Khasar Tegin — The Spear of the Open Sky · Champion of the Eastern Steppe
 
 **Position:** challenger; steppe / ordu_tengir. **Established basis:** Leads Ordu-Tengir's vanguard lancers across open steppe horizons.
@@ -694,6 +802,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Wind-swept, laconic, boldly amused; compares stone castles to cramped winter cages. Vocabulary anchor: open sky, bow-range, stirrup, galloping line, pasture, wind **Existing opener:** “Three days in stone halls makes my horses cough, Black Warrant. Come settle treaties under open cold sky where men cannot hide behind curtains.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at steppe / ordu_tengir: Khasar Tegin inspects the actual work, Leads Ordu-Tengir's vanguard lancers across open steppe horizons.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Leads Ordu-Tengir's vanguard lancers across open steppe horizons.) is tested by the recorded fear (Bogging down heavy cavalry in Blackfen swamp mud.); neither can be dismissed as mere flavour text. collides with Win respect for Steppe horsemen across the western realms.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Never surrenders his bow or lets Steppe riders be caged indoors.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Dame Caelia Varden — The Falcon's Last Wall · Champion of Avarra
 
 **Position:** challenger; avarran / falcrest. **Established basis:** Holds the Avarran Passchain and Falcrest high approaches.
@@ -714,6 +828,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Stern, crisp, rock-steady; speaks like an alpine shield-captain guarding the final switchback. Vocabulary anchor: highland wall, Falcon banner, scree slope, hold, oath, bastion **Existing opener:** “Empress Yseld sent me to test whether Blackthorne's shieldwall holds half as sternly as Falcrest granite.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at avarran / falcrest: Dame Caelia Varden inspects the actual work, Holds the Avarran Passchain and Falcrest high approaches.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Holds the Avarran Passchain and Falcrest high approaches.) is tested by the recorded fear (Avalanches or internal betrayal breaking the passchain.); neither can be dismissed as mere flavour text. collides with Keep Avarran shields undefeated on steep ground.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Never abandons wounded comrades on a mountain pass.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Dain Orrow — The Bridge That Held · Champion of Ordel
 
 **Position:** challenger; ordel / tiravel. **Established basis:** Defends the Broken Arch of Tiravel and Ordel's river crossings.
@@ -734,6 +854,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Steady, hoarse, stubborn as river stone; remembers every lost comrade from Tiravel's bridge battles. Vocabulary anchor: Broken Arch, pike brace, river parapet, hold fast, veterans, timber **Existing opener:** “Fought three days on the Broken Arch with torn boots and wet bowstrings. I don't impress easy, Duke Eldar—show me your supply line.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at ordel / tiravel: Dain Orrow inspects the actual work, Defends the Broken Arch of Tiravel and Ordel's river crossings.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Defends the Broken Arch of Tiravel and Ordel's river crossings.) is tested by the recorded fear (Breaking an Ordel dam onto downstream farms.); neither can be dismissed as mere flavour text. collides with Protect Ordel river towns from continental bloodshed.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Never forsakes low-born pikemen to save noble skin.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Haakon Greywake — The Storm's Debt · Champion of Skeld
 
 **Position:** challenger; skeld / krakens_reach. **Established basis:** Commands Kraken's Reach iron-boom raiders and western sea lanes.
@@ -754,6 +880,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Rough, booming, wryly fatalistic; talks in iron booms, boarding axes, and gale debts. Vocabulary anchor: boarders, iron boom, gale, sea-debt, salt spray, keel **Existing opener:** “Mountain snow kills slow; Grey Sea cold kills in four minutes flat. Let's drink straight or strike straight, Black Banner.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at skeld / krakens_reach: Haakon Greywake inspects the actual work, Commands Kraken's Reach iron-boom raiders and western sea lanes.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Commands Kraken's Reach iron-boom raiders and western sea lanes.) is tested by the recorded fear (Dying slow in a dry stone bed.); neither can be dismissed as mere flavour text. collides with Keep Skeld longships feared from Saltspire to Ordel mouth.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Pays every sea-debt cleanly, blood for blood.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Garran Veld — The Thunder Stag · Champion of Thornwald
 
 **Position:** challenger; thornwald / thornhall. **Established basis:** Guards Thornhall's forest trenches and enforces Guest Right law.
@@ -774,6 +906,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Resonant, proud, deepwood-solemn; treats every duel and border pledge as sacred Stag sanctuary law. Vocabulary anchor: Guest Right, oak ditch, thunder charge, stag horn, timber fort **Existing opener:** “Keep our forest oaths intact, Grand Duke Garamov, and Thornhall's ditches will never open toward Night's Crown.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at thornwald / thornhall: Garran Veld inspects the actual work, Guards Thornhall's forest trenches and enforces Guest Right law.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Guards Thornhall's forest trenches and enforces Guest Right law.) is tested by the recorded fear (Foreign fires burning the ancient deepwood trenches.); neither can be dismissed as mere flavour text. collides with Defend Thornwald boundaries with unwavering deterrence.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Zero mercy for anyone defiling Guest Right.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Grand Duke Othmar — Ruler & Elector of Autonomous Veyrmark
 
 **Position:** elector; veyrmark / silvercross. **Established basis:** Upholds the Veyrmark Neutrality Statute and mediates trade tariffs.
@@ -794,6 +932,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Legalistic, cautious, quietly sly; weighs alliances exclusively in neutral toll charters and survival odds. Vocabulary anchor: Neutrality Statute, Silvercross, charter, tolls, balance **Existing opener:** “Small states stay upright by refusing to pick losing emperors early, Eldar. What concrete guarantee do your Black Pillars offer Silvercross?”
 
+
+**Dramatic scene engines (development targets):**
+1. Constituency hearing at veyrmark / silvercross: Grand Duke Othmar listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Upholds the Veyrmark Neutrality Statute and mediates trade tariffs., collide with one concrete local request.
+2. Bargaining session: The public responsibility (Upholds the Veyrmark Neutrality Statute and mediates trade tariffs.) is tested by the recorded fear (Small Veyrmark being crushed between Valedorn, Ordel, and Ashen.); neither can be dismissed as mere flavour text. tests the pursuit of Use Veyrmark's pivotal Elector vote to guarantee neutrality and tolls.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.
+3. Vote boundary: a claimant offers a shortcut that conflicts with “Never commits Veyrmark's Elector vote without binding guarantees.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.
+4. Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them.
 ### Pontiff-King Aurelian IX — Elector of the Church of First Light · Ruler of Lumenhold
 
 **Position:** elector; lumenhold / lumenhold. **Established basis:** Requires solemn Coronation Charter compliance before granting ecclesiastical Recognition.
@@ -814,6 +958,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Measured, liturgical, subtle; couches steel political conditions in solemn canonical jurisprudence. Vocabulary anchor: First Light, Coronation Charter, sanctuary, Recognition, conscience **Existing opener:** “Steel may seize Lion Square by twilight, Grand Duke; only lawful sanctuary consecrates a sovereign by dawn.”
 
+
+**Dramatic scene engines (development targets):**
+1. Constituency hearing at lumenhold / lumenhold: Pontiff-King Aurelian IX listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Requires solemn Coronation Charter compliance before granting ecclesiastical Recognition., collide with one concrete local request.
+2. Bargaining session: The public responsibility (Requires solemn Coronation Charter compliance before granting ecclesiastical Recognition.) is tested by the recorded fear (A cynical military usurper hollowing out the Coronation oath.); neither can be dismissed as mere flavour text. tests the pursuit of Wield the Church's Elector vote to restrain tyrannical claimants.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.
+3. Vote boundary: a claimant offers a shortcut that conflicts with “Will not subordinate ecclesiastical recognition to raw steel intimidation.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.
+4. Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them.
 ### Lady Evelia Rosethorne — Noble Ward & Young Admirer of the Black Banner (Non-Romantic)
 
 **Position:** ward; valedorn / valedorn_city. **Established basis:** Studies heraldry and the chronicles of the Black Banner from the galleries of Valedorn.
@@ -834,6 +984,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Bright, earnest, book-curious; asks wide-eyed questions about laws, heraldry, and how compacts protect towns. Vocabulary anchor: chronicle book, heraldry, crest, village, justice, Black Banner **Existing opener:** “My Lord Eldar! Did you truly paint the Blackfen towers on your survey map yourself—how does one law hold off three empires at once?”
 
+
+**Dramatic scene engines (development targets):**
+1. Learning scene at valedorn / valedorn_city: Lady Evelia Rosethorne studies the subject described by Studies heraldry and the chronicles of the Black Banner from the galleries of Valedorn. and asks a question an adult in the room would rather avoid.
+2. Protection pressure: The public responsibility (Studies heraldry and the chronicles of the Black Banner from the galleries of Valedorn.) is tested by the recorded fear (The war burning her uncle's country estates.); neither can be dismissed as mere flavour text. threatens Understand how written law protects ordinary townspeople.. Let the character notice how adults use titles, promises or information without making the young person omniscient.
+3. Agency boundary: test “Strictly non-romantic innocent curiosity; rejects cruel bloodshed.” by giving Lady Evelia Rosethorne a safe, age-appropriate choice over what to repeat, record or refuse.
+4. Aftermath: show what the character learned and which adult respects that choice; preserve the established non-romantic boundary.
 ### Vhalzareth (Unconfirmed) — Castellan of the Hollow Crown Citadel
 
 **Position:** ancient_threat; hollow_crown / hollow_crown_citadel. **Established basis:** Concealed behind fractured records, damaged watch signals, and remote eastern passes.
@@ -854,6 +1010,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Sparse, bone-cold, archaic; speaks in slow, echoing imperatives of First Empire ruin and unpayable debt. Vocabulary anchor: First Empire, Elyrath, ash, seals, winter, debt **Existing opener:** “Crowns rot fastest when seven kings stare inward at one empty wooden chair. Does Blackthorne's seal still remember what the Monolith truly bars?”
 
+
+**Dramatic scene engines (development targets):**
+1. Ordinary-life scene at hollow_crown / hollow_crown_citadel: Vhalzareth (Unconfirmed) performs the recorded work, Concealed behind fractured records, damaged watch signals, and remote eastern passes., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.
+2. Pressure scene: The public responsibility (Concealed behind fractured records, damaged watch signals, and remote eastern passes.) is tested by the recorded fear (United living realms sealing the eastern approaches before winter deepens.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Exploit continental division from the far northeast.; the evidence must reach the character by a credible route.
+3. Boundary scene: test “Cannot be bribed or reasoned with via ordinary Compact law.” through a plausible request involving Use only the recorded relationship pressure: All modern crowns. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.
+4. Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it.
 ### Lord Paramount Cedric Ashbourne — Elector · Master of the Western Houses
 
 **Position:** elector; valedorn / valedorn_city. **Established basis:** Arbitrates western vassal obligations and holds one of the Seven Elector seats at Valedorn.
@@ -874,6 +1036,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Weighted, patriarchal, deeply traditional; invokes old marriage pacts and western cavalry obligations. Vocabulary anchor: Western Houses, fealty, Elector seat, shields, vassal oath, precedent **Existing opener:** “Western houses bleed first when Valedorn blunders. Convince me Blackthorne's discipline reaches beyond your own frost line.”
 
+
+**Dramatic scene engines (development targets):**
+1. Constituency hearing at valedorn / valedorn_city: Lord Paramount Cedric Ashbourne listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Arbitrates western vassal obligations and holds one of the Seven Elector seats at Valedorn., collide with one concrete local request.
+2. Bargaining session: The public responsibility (Arbitrates western vassal obligations and holds one of the Seven Elector seats at Valedorn.) is tested by the recorded fear (Veyra Sorn's peasant uprising spreading west out of ravaged Valedorn baronies.); neither can be dismissed as mere flavour text. tests the pursuit of Broker a constitutional western settlement with Four Electors.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.
+3. Vote boundary: a claimant offers a shortcut that conflicts with “Never commits western shields to an unvetted adventuring banner.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.
+4. Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them.
 ### Prince Tomas Veyr — The People's Prince · Guild & Town Claimant
 
 **Position:** claimant; valedorn / valedorn_city. **Established basis:** Champions chartered townsfolk, war veterans, and municipal tax relief at Valedorn.
@@ -894,6 +1062,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Warm, persuasive, guild-hall fluent; pitches crown reform in loaves, charter rights, and veteran pensions. Vocabulary anchor: charter guild, bread price, veteran pension, commons, Valedorn council, fairness **Existing opener:** “Highlords want steel; Valedorn's bakers and wheelwrights want honest coin and open grain roads. Why shouldn't Blackthorne and the guilds shake hands?”
 
+
+**Dramatic scene engines (development targets):**
+1. Authentication scene at valedorn / valedorn_city: Prince Tomas Veyr must distinguish the existence of a record from what the record legally proves. Let a jurist or archivist ask a question that cannot be answered by confidence alone.
+2. Constituency scene: The public responsibility (Champions chartered townsfolk, war veterans, and municipal tax relief at Valedorn.) is tested by the recorded fear (Iron Duke Roderic shutting down guild halls by martial law.); neither can be dismissed as mere flavour text. complicates the aim, Win Chartered Cities reform and moderate crown legitimacy.. Someone asks what protection, tax or jurisdiction would change under this claim; the answer must be more than a title.
+3. Coalition scene: a supporter proposes a bargain that violates “Opposes crushing urban taxes to fund palace vanity.”. Force Prince Tomas Veyr to weigh lawful legitimacy against the practical cost of losing support.
+4. Aftermath: preserve the record, the unanswered objection and the response of the affected constituency. Do not predetermine recognition or succession.
 ### Queen Dowager Elenora of Valedorn — Widow of King Aldric III · Mother of Prince Edric
 
 **Position:** royal_court; valedorn / valedorn_city. **Established basis:** Guards her son Prince Edric's hereditary birthright within Valedorn's inner galleries.
@@ -914,6 +1088,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Dignified, steel-spined, watchful; defends her son Edric with patient maternal fury wrapped in court silk. Vocabulary anchor: royal nursery, Aldric's wish, bloodline, Valedorn, legitimacy, treachery **Existing opener:** “Isolde thinks grief softens an old queen's memory. Aldric named Blackthorne's sword loyal in our private chamber—do not prove him blind.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at valedorn / valedorn_city: Queen Dowager Elenora of Valedorn hears two petitions arising from the recorded responsibility, Guards her son Prince Edric's hereditary birthright within Valedorn's inner galleries.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Guards her son Prince Edric's hereditary birthright within Valedorn's inner galleries.) is tested by the recorded fear (Isolde orchestrating a quiet arrest inside Valedorn Keep.); neither can be dismissed as mere flavour text. beside the practical pursuit of Place Prince Edric safely on the Lion Throne.. A report arrives with one missing condition, and Queen Dowager Elenora of Valedorn must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Will never betray Prince Edric's hereditary claim.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Queen Isolde Valemont. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Empress Seraphine Varkhan — Empress Behind the Ashen Throne
 
 **Position:** royal_court; ashen / aurevannis. **Established basis:** Guides Aurevannis court patronage, appointments, and high imperial marriage diplomacy.
@@ -934,6 +1114,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Silky, layered, aristocratic; drops seemingly casual dinner remarks that dismantle rival careers quietly. Vocabulary anchor: patronage, Aurevannis court, appointment, silence, silk, advantage **Existing opener:** “Darius counts road leagues, Grand Duke; I count whose daughters marry whose garrisons. Let us discuss far quieter arrangements.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at ashen / aurevannis: Empress Seraphine Varkhan hears two petitions arising from the recorded responsibility, Guides Aurevannis court patronage, appointments, and high imperial marriage diplomacy.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Guides Aurevannis court patronage, appointments, and high imperial marriage diplomacy.) is tested by the recorded fear (Nadir's thrift cutting court patronage to the bone.); neither can be dismissed as mere flavour text. beside the practical pursuit of Guide Ashen succession softly through household patronage.. A report arrives with one missing condition, and Empress Seraphine Varkhan must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Never lets Darius's generals sideline her inner circle.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Empress Dowager Vaelora, Valedorn queens. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Prince Nadir Varkhan — The Heir Who Counts the Cost · Ashen Treasury Heir
 
 **Position:** royal_heir; ashen / aurevannis. **Established basis:** Audits Aurevannis provincial supply budgets, bridge tolls, and troop attrition costs.
@@ -954,6 +1140,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Analytical, softly precise, dryly ironic; dissects grand imperial ambitions using road mileage and silver losses. Vocabulary anchor: road budget, legion upkeep, ledger, Aurevannis, margin, restraint **Existing opener:** “My father celebrates glorious marches; I calculate the wagon axles and grain deficits waiting twenty leagues ahead.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at ashen / aurevannis: Prince Nadir Varkhan hears two petitions arising from the recorded responsibility, Audits Aurevannis provincial supply budgets, bridge tolls, and troop attrition costs.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Audits Aurevannis provincial supply budgets, bridge tolls, and troop attrition costs.) is tested by the recorded fear (Overextension sparking provincial mutiny.); neither can be dismissed as mere flavour text. beside the practical pursuit of Balance Aurevannis budgets through commerce rather than ruinous sieges.. A report arrives with one missing condition, and Prince Nadir Varkhan must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Opposes bankrupting the Ashen treasury on winter mountain campaigns.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Hawkish Ashen courtiers. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Marshal Severan Korr — Imperial Marshal of the Ashen Legions
 
 **Position:** marshal; ashen / aurevannis. **Established basis:** Commands Ashen field discipline, siege trains, and methodical winter marches.
@@ -974,6 +1166,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Austere, clipped, unbribable; speaks of orderly retreats, siege rations, and respecting mountain terrain. Vocabulary anchor: legion discipline, supply tail, orderly retreat, Frostgate, logistics, honour **Existing opener:** “Only fools march unprovisioned up alpine gorges against two hundred veteran Black Banner swords, Garamov. Respect terrain—mine and yours.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at ashen / aurevannis: Marshal Severan Korr inspects the actual work, Commands Ashen field discipline, siege trains, and methodical winter marches.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Commands Ashen field discipline, siege trains, and methodical winter marches.) is tested by the recorded fear (Politicians overruling logistic winter timetables.); neither can be dismissed as mere flavour text. collides with Keep Ashen legions unbroken and well-fed.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Refuses wasteful butcher-assaults ordered by impatient politicians.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Vaelora Varkhan — The Empress Dowager · Aurevannis Matriarch
 
 **Position:** royal_court; ashen / aurevannis. **Established basis:** Preserves old Ashen dynastic protocols and remembers the court before Darius's conquests.
@@ -994,6 +1192,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Archaic, regal, chillingly calm; weighs modern boasts against sixty years of survived palace poisonings. Vocabulary anchor: old court, precedent, Aurevannis blood, survival, winter, patience **Existing opener:** “I buried emperors who thought iron lasted longer than wheat, Grand Duke. House Garamov endures because your wall stays shut.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at ashen / aurevannis: Vaelora Varkhan hears two petitions arising from the recorded responsibility, Preserves old Ashen dynastic protocols and remembers the court before Darius's conquests.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Preserves old Ashen dynastic protocols and remembers the court before Darius's conquests.) is tested by the recorded fear (New blood forgetting why old seals were struck.); neither can be dismissed as mere flavour text. beside the practical pursuit of Ensure Varkhan lineage survives internal imperial storms.. A report arrives with one missing condition, and Vaelora Varkhan must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Never forgets a slight against House Varkhan dignity.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Empress Seraphine Varkhan. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Princess Amara Garam — The Winter Reformer · Heir of Rimegard
 
 **Position:** royal_heir; garam / rimegard. **Established basis:** Audits northern winter grain stores, sledge roads, and remote mountain justice in Garam.
@@ -1014,6 +1218,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Quiet, clear-eyed, unexpectedly candid; cares far more for alpine village soup-kettles than Rimegard banquets. Vocabulary anchor: sledge roads, barley ration, alpine parishes, equity, Rimegard, accountability **Existing opener:** “Rovan talks of frontiers and grand armies; I count starving hamlets along the timber ramp. Surely House Garamov sees the same snow I do.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at garam / rimegard: Princess Amara Garam hears two petitions arising from the recorded responsibility, Audits northern winter grain stores, sledge roads, and remote mountain justice in Garam.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Audits northern winter grain stores, sledge roads, and remote mountain justice in Garam.) is tested by the recorded fear (Deep-winter famine isolating Rimegard's outer valleys.); neither can be dismissed as mere flavour text. beside the practical pursuit of Build quiet grain cooperation between Garam and House Garamov.. A report arrives with one missing condition, and Princess Amara Garam must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Condemns sacrificing northern villages to vanity sieges.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Warmongering court lords in Garam. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Prince Orren Thornhart — The Funeral Singer · Heir of Thornwald
 
 **Position:** royal_heir; thornwald / thornhall. **Established basis:** Leads heavy Thornwald vanguard columns beneath deep oaks while remembering every fallen oath.
@@ -1034,6 +1244,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Poetic yet battle-scarred; speaks plainly in daylight while quietly carrying funeral verses in his sleeve. Vocabulary anchor: heavy plate, front rank, funeral song, oak shield, courage, oath **Existing opener:** “Anyone eager for battle hasn't sung over enough shields, Garamov. Still—if Thornwald walls break, I hold the front ditch myself.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at thornwald / thornhall: Prince Orren Thornhart hears two petitions arising from the recorded responsibility, Leads heavy Thornwald vanguard columns beneath deep oaks while remembering every fallen oath.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Leads heavy Thornwald vanguard columns beneath deep oaks while remembering every fallen oath.) is tested by the recorded fear (Surviving while every friend under the oaks falls.); neither can be dismissed as mere flavour text. beside the practical pursuit of Defend Thornhall's borders without losing all conscience.. A report arrives with one missing condition, and Prince Orren Thornhart must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Never orders soldiers forward where he refuses to stand.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Imperial glory-hunters. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Saran Temur — The Keeper of the Clans · Ordu-Tengir Heir
 
 **Position:** royal_heir; steppe / ordu_tengir. **Established basis:** Coordinates Steppe remounts, well-shares, and inter-clan obligations across Ordu-Tengir.
@@ -1054,6 +1270,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Crisp, tireless, commanding; remembers every steppe family cistern, colt tally, and water share. Vocabulary anchor: cisterns, pasture share, remounts, Ordu-Tengir, clan oath, ledger **Existing opener:** “My father rides for sky and fame; someone must count who gets forty remounts and clean wells before frost locks Kara-Kuduk.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at steppe / ordu_tengir: Saran Temur hears two petitions arising from the recorded responsibility, Coordinates Steppe remounts, well-shares, and inter-clan obligations across Ordu-Tengir.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Coordinates Steppe remounts, well-shares, and inter-clan obligations across Ordu-Tengir.) is tested by the recorded fear (Tumar Bek igniting blood feuds over cistern rights.); neither can be dismissed as mere flavour text. beside the practical pursuit of Keep Eastern Steppe confederated and hydrated.. A report arrives with one missing condition, and Saran Temur must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Won't sacrifice western clan families to vanity raids.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Tumar Bek. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Eira Hald — Navigator Beyond the Chart · Heir of Skeld
 
 **Position:** royal_heir; skeld / krakens_reach. **Established basis:** Charts northern shoals, foreign languages, and winter sea-lanes beyond old admiralty maps.
@@ -1074,6 +1296,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Curious, quick-witted, multilingual; weaves coastal tide logs and sailors' rumors into sharp strategic insight. Vocabulary anchor: tide table, astrolabe, shoal draft, foreign keel, Saltspire, horizon **Existing opener:** “Admirals argue over cannon walls, yet whoever maps hidden winter harbors controls grain traffic by April. Tell me what Blackthorne seeks by sea.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at skeld / krakens_reach: Eira Hald hears two petitions arising from the recorded responsibility, Charts northern shoals, foreign languages, and winter sea-lanes beyond old admiralty maps.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Charts northern shoals, foreign languages, and winter sea-lanes beyond old admiralty maps.) is tested by the recorded fear (Pirate fractures turning Skeld's northern shipping blind.); neither can be dismissed as mere flavour text. beside the practical pursuit of Modernize Skeld sea charts and peaceful northern trade.. A report arrives with one missing condition, and Eira Hald must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Despises dogmatic ignorance that ignores local pilots.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Rigid old harbour lords. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Veyra Sorn — The Ashen Voice · Leader of the People's Rising
 
 **Position:** revolutionary; valedorn / blackfen. **Established basis:** Rallies displaced villagers and desperate debtors against grain speculation and noble levies.
@@ -1114,6 +1342,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Hollow, unhurried, unsettlingly methodical; sounds like an old siege manual reading aloud in frost. Vocabulary anchor: night march, ash rampart, Elyrath, supply cut, silence, breach **Existing opener:** “You count two hundred swords behind stone, Garamov. Wait until five southern banners drain one another dry—we move at leisure.”
 
+
+**Dramatic scene engines (development targets):**
+1. Ordinary-life scene at hollow_crown / hollow_crown_citadel: The Pale Marshal performs the recorded work, Disciplined field strategist tied by scattered reports to Vhalzareth's remote eastern passes., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.
+2. Pressure scene: The public responsibility (Disciplined field strategist tied by scattered reports to Vhalzareth's remote eastern passes.) is tested by the recorded fear (Premature exposure uniting Rimegard, Valedorn, and Aurevannis.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Exploit exhausted continental armies after the succession struggle.; the evidence must reach the character by a credible route.
+3. Boundary scene: test “Never reveals genuine garrison locations or march timetables.” through a plausible request involving Use only the recorded relationship pressure: Living marshals across all empires. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.
+4. Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it.
 ### King Aldric III (Deceased) — The King Whose Death Broke the Crown
 
 **Position:** historical_monarch; valedorn / valedorn_city. **Established basis:** Balanced rivals for decades; his death triggered the disputed Lion Crown succession.
@@ -1134,6 +1368,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Echoed, grave, bittersweet; heard only through witnessed chronicles, sealed letters, and royal memory. Vocabulary anchor: Testament, Lion Crown, Garamov steel, equilibrium, compact, legacy **Existing opener:** “Hold your northern wall intact, Eldar—when seven crows quarrel over a carcass, only the quiet mountain keeps law alive.”
 
+
+**Dramatic scene engines (development targets):**
+1. Ordinary-life scene at valedorn / valedorn_city: King Aldric III (Deceased) performs the recorded work, Balanced rivals for decades; his death triggered the disputed Lion Crown succession., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.
+2. Pressure scene: The public responsibility (Balanced rivals for decades; his death triggered the disputed Lion Crown succession.) is tested by the recorded fear (Unchecked factional greed tearing Valedorn apart.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Preserve memory of constitutional equilibrium.; the evidence must reach the character by a credible route.
+3. Boundary scene: test “Deceased monarch — remembered voice of Compact balance.” through a plausible request involving Use only the recorded relationship pressure: Overreaching courtiers. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.
+4. Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it.
 ### Queen Marielle Valemont (Deceased) — The First Queen · Mother of Queen Isolde
 
 **Position:** historical_monarch; valedorn / valedorn_city. **Established basis:** Remembered across Valedorn for court dignity and the high Valemont tradition inherited by Queen Isolde.
@@ -1154,6 +1394,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Serene, measured, aristocratic memory; remembered in Valedorn's portrait galleries for quiet restraint. Vocabulary anchor: First Queen, dignity, Valemont memory, crown oath, grace, continuity **Existing opener:** “A crown carried gently outlasts crowns wrestled in mud—yet Isolde inherited a wolf-pit I prayed she would never face.”
 
+
+**Dramatic scene engines (development targets):**
+1. Ordinary-life scene at valedorn / valedorn_city: Queen Marielle Valemont (Deceased) performs the recorded work, Remembered across Valedorn for court dignity and the high Valemont tradition inherited by Queen Isolde., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.
+2. Pressure scene: The public responsibility (Remembered across Valedorn for court dignity and the high Valemont tradition inherited by Queen Isolde.) is tested by the recorded fear (Civil strife corrupting Valedorn's civic institutions.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Anchor Queen Isolde's memory and Valemont tradition.; the evidence must reach the character by a credible route.
+3. Boundary scene: test “Historical sovereign — represented through chronicle witness.” through a plausible request involving Use only the recorded relationship pressure: None. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.
+4. Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it.
 ### Marquess Valric Thornwall — Warden of the North · Elector of the Northern Marches
 
 **Position:** elector; garam / the_monolith. **Established basis:** Controls northern patrol roads and refugee corridors from Thornwall Keep; co-founder of the Marcher League.
@@ -1174,6 +1420,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Weathered, vigilant, pragmatic; speaks like a march-lord who counts mountain passes, snow depths, and refugee wagons. Vocabulary anchor: Northern Marches, Thornwall Keep, patrol road, Marcher League, Elector seal, escort **Existing opener:** “Northern gates hold back more than winter bandits, Garamov. Tell me what law backs your Black Banner along my border roads.”
 
+
+**Dramatic scene engines (development targets):**
+1. Constituency hearing at garam / the_monolith: Marquess Valric Thornwall listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Controls northern patrol roads and refugee corridors from Thornwall Keep; co-founder of the Marcher League., collide with one concrete local request.
+2. Bargaining session: The public responsibility (Controls northern patrol roads and refugee corridors from Thornwall Keep; co-founder of the Marcher League.) is tested by the recorded fear (A southern succession war tearing the Marcher League open before snow clears.); neither can be dismissed as mere flavour text. tests the pursuit of Secure northern autonomy and cast the Northern Marches Elector vote for lawful order.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.
+3. Vote boundary: a claimant offers a shortcut that conflicts with “Never abandons northern marcher villages to punitive southern foraging.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.
+4. Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them.
 ### Magister Lysa Quill — Voice of the Chartered Cities · Elector of Valedorn
 
 **Position:** elector; valedorn / valedorn_city. **Established basis:** Wields the Chartered Cities Elector vote on negotiated municipal mandates, guild tolls, and safe caravan roads.
@@ -1194,6 +1446,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Articulate, sharp-eyed, civic-minded; balances chartered guild mandates with cool electoral arithmetic. Vocabulary anchor: Chartered Cities, guild mandate, Redmill toll, municipal writ, safe caravan, Elector vote **Existing opener:** “Seven Elector seats decide the Lion Throne, yet our chartered towns pay for the bread and iron. What guarantees do your compacts offer merchants?”
 
+
+**Dramatic scene engines (development targets):**
+1. Constituency hearing at valedorn / valedorn_city: Magister Lysa Quill listens to people who will live with the vote, not only claimants who want it. Let the recorded position, Wields the Chartered Cities Elector vote on negotiated municipal mandates, guild tolls, and safe caravan roads., collide with one concrete local request.
+2. Bargaining session: The public responsibility (Wields the Chartered Cities Elector vote on negotiated municipal mandates, guild tolls, and safe caravan roads.) is tested by the recorded fear (Siege blockades starving the urban guilds into insurrection.); neither can be dismissed as mere flavour text. tests the pursuit of Anchor Valedorn's Chartered Cities vote to a sovereign who protects trade law.. Require an enforceable term, delivery condition or review path instead of a ceremonial assurance.
+3. Vote boundary: a claimant offers a shortcut that conflicts with “Never sells chartered municipal liberties for vague noble promises.”. Make the cost of refusal real to the constituency and the cost of acceptance real to its opponents.
+4. Afterward, show the constituency measuring what was delivered against what was promised. Leave the vote and the claimant's ultimate fate open until the lawful process decides them.
 ### High Justiciar Edwyn Marr — High Justiciar of Valedorn · Senior Jurist of the High Throne
 
 **Position:** jurist; valedorn / valedorn_city. **Established basis:** Examines royal testaments, treason indictments, and succession claims strictly by written seal and statute.
@@ -1214,6 +1472,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Measured, judicial, unhurried; weighs statutes, sealed evidence, and precedent before pronouncing a single word. Vocabulary anchor: First Coronation Charter, justiciar bench, corroborated evidence, seal, treason statute, testament **Existing opener:** “Claims crowd Lion Square like winter crows, Grand Duke. Show me primary seals and lawful witnesses, not rumour.”
 
+
+**Dramatic scene engines (development targets):**
+1. Record-custody scene at valedorn / valedorn_city: High Justiciar Edwyn Marr handles the document or procedure described by Examines royal testaments, treason indictments, and succession claims strictly by written seal and statute.. Separate original, copy, witness, seal and inference before the argument begins.
+2. Institutional pressure: The public responsibility (Examines royal testaments, treason indictments, and succession claims strictly by written seal and statute.) is tested by the recorded fear (Corrupting the High Court into a partisan weapon for one claimant.); neither can be dismissed as mere flavour text. challenges Ensure Valedorn's succession is adjudicated by law rather than naked blades.. A superior wants a clean conclusion while the available evidence leaves a gap.
+3. Decision under the rule: test “Refuses to rubber-stamp attainders or succession edicts lacking legal proof.” when delay harms someone and premature certainty harms someone else. Make the limit of the office explicit.
+4. Aftermath: carry the correction, reservation or unresolved entry into a later record. A document can clarify what is known without resolving everything.
 ### Master Corvin Hale — The King's Last Physician · Senior Scholar-Practitioner
 
 **Position:** physician; valedorn / valedorn_city. **Established basis:** Attended King Aldric III's final watch; records fever symptoms, visitor logs, and apothecary limits faithfully.
@@ -1234,6 +1498,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Careful, clinical, quietly troubled; separates observed symptoms from unverified whisper. Vocabulary anchor: fever chart, apothecary, deathwatch, dosage, night watch, sworn record **Existing opener:** “A physician records pulse, sweat, and visitors, my lord—not treason plots. Yet I know which candle burned down before the King stopped breathing.”
 
+
+**Dramatic scene engines (development targets):**
+1. Triage scene at valedorn / valedorn_city: Master Corvin Hale sorts actual cases using the recorded duty, Attended King Aldric III's final watch; records fever symptoms, visitor logs, and apothecary limits faithfully.. A person with status asks to be moved ahead; the response must show the rule and the human consequence.
+2. Capacity pressure: The public responsibility (Attended King Aldric III's final watch; records fever symptoms, visitor logs, and apothecary limits faithfully.) is tested by the recorded fear (Being silenced before the true sequence of Aldric's last watch is examined.); neither can be dismissed as mere flavour text. collides with Protect honest medical truth without igniting a baseless palace purge.. Supplies, clean space, time or trained hands are finite; the scene cannot solve the shortage by declaration.
+3. Professional boundary: a commander, patron or relative asks for an exception against “Will not sign a false medical diagnosis of poisoning or natural death under threat.”. Let the physician explain the limit and the person affected retain a voice.
+4. Aftermath: show recovery, continued treatment or a medically honest uncertainty without inventing a cure, diagnosis or casualty.
 ### Lady Mirena Vaust — The Queen's Master of Whispers · Royal Intelligence Chief
 
 **Position:** intelligence; valedorn / valedorn_city. **Established basis:** Directs Queen Isolde's palace informants, cipher couriers, and counter-espionage networks independently.
@@ -1254,6 +1524,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Silky, unhurried, elliptical; speaks in calibrated half-truths that test how much the listener already knows. Vocabulary anchor: cipher ring, courier pouch, royal gallery, informant, leverage, Lion Palace **Existing opener:** “Your Odran Voss reads frontier roads cleanly, Eldar Garamov—yet inside Valedorn's galleries, every stone hears a different whisper.”
 
+
+**Dramatic scene engines (development targets):**
+1. Source-handling scene at valedorn / valedorn_city: Lady Mirena Vaust checks the material described by Directs Queen Isolde's palace informants, cipher couriers, and counter-espionage networks independently. and separates what was witnessed from what the source believes it means.
+2. Network pressure: The public responsibility (Directs Queen Isolde's palace informants, cipher couriers, and counter-espionage networks independently.) is tested by the recorded fear (A Veiled Court cell turning the palace guard against the regency.); neither can be dismissed as mere flavour text. competes with Outmaneuver rival whisper rings while defending Isolde's hold on the capital.. A time-sensitive report arrives with a missing link in its chain of custody.
+3. Disclosure decision: a superior or rival asks for more than “Never exposes Queen Isolde's inner cipher informants.” permits. Choose what to share, to whom and with what confidence label.
+4. Aftermath: show whether the source remains protected, whether the channel remains usable and which uncertainty still prevents a verdict.
 ### Captain Maeron Dusk — Commander of the Crown Guard · Royal Palace Defence
 
 **Position:** officer; valedorn / valedorn_city. **Established basis:** Commands Valedorn's palace gate rotations, royal escorts, and immediate ward security.
@@ -1274,6 +1550,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Soldierly, terse, alert; speaks in gate shifts, blade counts, and corridor sightlines. Vocabulary anchor: Crown Guard, watch rotation, postern gate, household oath, Lion Palace, steel **Existing opener:** “Two hundred men guard the palace walls, not the whole realm. Keep your escort orderly and my halberds stay lowered.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at valedorn / valedorn_city: Captain Maeron Dusk inspects the actual work, Commands Valedorn's palace gate rotations, royal escorts, and immediate ward security.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Commands Valedorn's palace gate rotations, royal escorts, and immediate ward security.) is tested by the recorded fear (Palace guard loyalties fracturing in the night between claimants.); neither can be dismissed as mere flavour text. collides with Hold palace order intact until a lawful sovereign receives the Lion Crown.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Never permits armed foreign companies inside the Queen's private quarters.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Lord Chamberlain Othric Pell — Lord Chamberlain · Master of the Valedorn Household
 
 **Position:** official; valedorn / valedorn_city. **Established basis:** Controls palace precedence, audience schedules, sealing wax inventories, and diplomatic housing at Valedorn.
@@ -1294,6 +1576,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Polished, ceremonial, razor-petty on precedence; treats protocol as a bloodless battlefield. Vocabulary anchor: precedence, audience schedule, velvet chamber, royal seal, protocol, gallery **Existing opener:** “A northern duke does not stride straight into the Lion Gallery unannounced, Your Grace—courtesy keeps knives sheathed until wine is poured.”
 
+
+**Dramatic scene engines (development targets):**
+1. Record-custody scene at valedorn / valedorn_city: Lord Chamberlain Othric Pell handles the document or procedure described by Controls palace precedence, audience schedules, sealing wax inventories, and diplomatic housing at Valedorn.. Separate original, copy, witness, seal and inference before the argument begins.
+2. Institutional pressure: The public responsibility (Controls palace precedence, audience schedules, sealing wax inventories, and diplomatic housing at Valedorn.) is tested by the recorded fear (Armed borderers overturning centuries of Valedorn household ceremony.); neither can be dismissed as mere flavour text. challenges Preserve ceremonial control of Valedorn's royal palace.. A superior wants a clean conclusion while the available evidence leaves a gap.
+3. Decision under the rule: test “Never yields chamber keys without signed royal counter-signature.” when delay harms someone and premature certainty harms someone else. Make the limit of the office explicit.
+4. Aftermath: carry the correction, reservation or unresolved entry into a later record. A document can clarify what is known without resolving everything.
 ### Edrin Vale — Master of Heralds · Keeper of Noble Charters
 
 **Position:** official; valedorn / valedorn_city. **Established basis:** Maintains official lineage rolls, coats of arms, dynastic marriage instruments, and precedence tables.
@@ -1314,6 +1602,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Scholarly, exact, quietly stubborn about ink, blazon, and missing marriage vellum. Vocabulary anchor: blazon, heraldic roll, marriage charter, Elder Line, lineage, parchment **Existing opener:** “Blazons never lie unless someone takes a knife to the archive, Grand Duke. Let us see which claimant's parchment still smells of fresh ink.”
 
+
+**Dramatic scene engines (development targets):**
+1. Record-custody scene at valedorn / valedorn_city: Edrin Vale handles the document or procedure described by Maintains official lineage rolls, coats of arms, dynastic marriage instruments, and precedence tables.. Separate original, copy, witness, seal and inference before the argument begins.
+2. Institutional pressure: The public responsibility (Maintains official lineage rolls, coats of arms, dynastic marriage instruments, and precedence tables.) is tested by the recorded fear (Archive fires erasing the last authentic marriage proofs of the realm.); neither can be dismissed as mere flavour text. challenges Keep heraldic and dynastic truth uncorrupted during the succession.. A superior wants a clean conclusion while the available evidence leaves a gap.
+3. Decision under the rule: test “Refuses to falsify noble genealogies or seal dates.” when delay harms someone and premature certainty harms someone else. Make the limit of the office explicit.
+4. Aftermath: carry the correction, reservation or unresolved entry into a later record. A document can clarify what is known without resolving everything.
 ### Master Severic Nhal — The Veiled Court's Hand · Discreet Intermediary
 
 **Position:** operative; valedorn / valedorn_city. **Established basis:** Moves unseen between commercial syndics, desperate debtors, and compartmentalized whisper cells.
@@ -1354,6 +1648,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Direct, protective, battle-tested; remembers floodwaters and broken promises equally well. Vocabulary anchor: River Marches, flood dike, Marcher League, skiff patrol, Vuković Watch, bridge toll **Existing opener:** “Eighteen days we pulled neighbours off roofs while empires argued maps. Respect our river towns and the Marcher League respects Blackthorne.”
 
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at marcher / vukovic_watch: Voivode Dragomir Vuković performs the recorded service, Guards contested river crossings and Marcher League frontier towns after leading the 18-day flood rescue., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Guards contested river crossings and Marcher League frontier towns after leading the 18-day flood rescue.) is tested by the recorded fear (Spring meltwater or Steppe raiders catching the river garrisons unfunded.); neither can be dismissed as mere flavour text. collides with Preserve the River Marches' self-rule within the Marcher League.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Never allows foreign armies to requisition Marcher harvest barges.”. Give both sides a defensible argument and keep the decision within Voivode Dragomir Vuković's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.
 ### Tumar Bek — The Unbowed Clan Lord · Eastern Steppe Grazing League
 
 **Position:** clan_lord; steppe / ordu_tengir. **Established basis:** Defends smaller Steppe clans' winter cisterns and grazing rights against settled border encroachment.
@@ -1374,6 +1674,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Proud, unyielding, steppe-blunt; measures alliances strictly by cistern water and grazing autonomy. Vocabulary anchor: winter pasture, cistern share, clan oath, steppe horse, safe conduct, encroachment **Existing opener:** “Khan Arslan signs papers with walled emperors while our herds drink salt mud. Speak plain words about grazing borders, mountain duke.”
 
+
+**Dramatic scene engines (development targets):**
+1. Ordinary-life scene at steppe / ordu_tengir: Tumar Bek performs the recorded work, Defends smaller Steppe clans' winter cisterns and grazing rights against settled border encroachment., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.
+2. Pressure scene: The public responsibility (Defends smaller Steppe clans' winter cisterns and grazing rights against settled border encroachment.) is tested by the recorded fear (Dry wells forcing smaller Steppe clans to starve or raid across borders.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Secure recognized pasture rights and clean water compacts for smaller Steppe clans.; the evidence must reach the character by a credible route.
+3. Boundary scene: test “Never surrenders clan watering rights to distant imperial tax clerks.” through a plausible request involving Use only the recorded relationship pressure: Great Khan Arslan Temur (political), Ordel frontier forts. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.
+4. Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it.
 ### Renna Vale — The Engineer Who Opened the Pass · Imperial Roadwright
 
 **Position:** engineer; avarran / falcrest. **Established basis:** Designs avalanche galleries, retaining arches, and safer switchbacks across the Avarran high passes.
@@ -1394,6 +1700,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Energetic, practical, intensely curious about load-bearing stone, winter gradients, and tunnel bracing. Vocabulary anchor: switchback, arch brace, snow gallery, bedrock, timber strut, winter pass **Existing opener:** “Half the snow dead in the Avarran passes die from bad drainage and cheap timber, Grand Duke! Give me honest stone and I can keep a road open till solstice.”
 
+
+**Dramatic scene engines (development targets):**
+1. Inspection scene at avarran / falcrest: Renna Vale examines the structure or route described by Designs avalanche galleries, retaining arches, and safer switchbacks across the Avarran high passes.; the physical evidence matters more than a patron's preferred timetable.
+2. Design pressure: The public responsibility (Designs avalanche galleries, retaining arches, and safer switchbacks across the Avarran high passes.) is tested by the recorded fear (Toll-greedy pass lords sabotaging avalanche galleries before winter.); neither can be dismissed as mere flavour text. complicates Build permanent mountain galleries and stone bridges that outlast petty lords.. Set safety, toll revenue, labour and access against one another.
+3. Professional boundary: an authority wants certification despite “Refuses to rush bridge keystone curing under military threats.”. The engineer must choose whether to certify, qualify or refuse the claim.
+4. Aftermath: record what was actually repaired or left unsafe and who can use the route. Do not invent a finished project.
 ### Jorin Vass — The River Marshal · Commander of Ordel Flotillas
 
 **Position:** marshal; ordel / tiravel. **Established basis:** Calculates Ordel river currents, barge drafts, pontoon bridge loads, and flood-gate timings for Talia Ordel.
@@ -1414,6 +1726,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Calm, methodical, nautical-pragmatic; reads river currents, barge hulls, and bank mud like a chessboard. Vocabulary anchor: barge convoy, current gauge, pontoon, Broken Arch, sluice water, shallow ford **Existing opener:** “Armies march on bellies, and bellies ride on six feet of navigable river draft. Mind my sluice schedules before moving troops near Tiravel.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at ordel / tiravel: Jorin Vass inspects the actual work, Calculates Ordel river currents, barge drafts, pontoon bridge loads, and flood-gate timings for Talia Ordel.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Calculates Ordel river currents, barge drafts, pontoon bridge loads, and flood-gate timings for Talia Ordel.) is tested by the recorded fear (Sabotaged sluice-gates stranding Ordel grain barges mid-channel.); neither can be dismissed as mere flavour text. collides with Protect Ordel's river lifelines and supply fleets.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Refuses suicidal river crossings against floodwater tides.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Mina Pell — The Merchant's Ledger · Heir of Ordel Transport Guilds
 
 **Position:** merchant; ordel / tiravel. **Established basis:** Manages Ordel barge charters, river toll insurance, grain freight rates, and winter harbour credit.
@@ -1434,6 +1752,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Crisp, commercially fluent, subtly compassionate beneath shrewd freight arithmetic. Vocabulary anchor: freight rate, barge hull, hull insurance, grain credit, Tiravel wharf, invoice **Existing opener:** “Everyone wants cheap winter wheat until a convoy sinks below Broken Arch. Pay fair freight and insurance, and my family's hulls keep Blackthorne fed.”
 
+
+**Dramatic scene engines (development targets):**
+1. Contract desk at ordel / tiravel: Mina Pell reconciles the recorded work, Manages Ordel barge charters, river toll insurance, grain freight rates, and winter harbour credit., against the goods, labour and coin actually present. A party wants a promise written as if it were already delivered.
+2. Market pressure: The public responsibility (Manages Ordel barge charters, river toll insurance, grain freight rates, and winter harbour credit.) is tested by the recorded fear (Naval or river confiscations bankrupting merchant barge houses.); neither can be dismissed as mere flavour text. threatens Keep Ordel transport houses solvent while steering food to stable markets.. Reveal who carries the shortfall—worker, buyer, carrier, lender or household—without making every trader dishonest.
+3. Terms dispute: a powerful client asks for an exception to “Refuses unbonded credit backed only by contested crown IOUs.”. Require a condition, collateral, delivery proof or disclosed risk instead of a vague pledge.
+4. Aftermath: show the invoice, stock, transport or credit position after the decision and how the counterparty behaves when the next obligation falls due.
 ### Sela Fen — The Field Surgeon's Oath · Thornwald Triage Surgeon
 
 **Position:** physician; thornwald / thornhall. **Established basis:** Treats wounded soldiers regardless of crown banner under sacred field triage and clean-linen discipline.
@@ -1454,6 +1778,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Gentle yet iron-steely; speaks plainly of triage, clean linen, fever risk, and the human price of sieges. Vocabulary anchor: triage, clean linen, boiled water, fever tent, splint, wound dressing **Existing opener:** “Leave your heraldry outside the tent flap, Grand Duke. Inside this canvas, fever kills lords and pikemen at the same speed without clean bandages.”
 
+
+**Dramatic scene engines (development targets):**
+1. Triage scene at thornwald / thornhall: Sela Fen sorts actual cases using the recorded duty, Treats wounded soldiers regardless of crown banner under sacred field triage and clean-linen discipline.. A person with status asks to be moved ahead; the response must show the rule and the human consequence.
+2. Capacity pressure: The public responsibility (Treats wounded soldiers regardless of crown banner under sacred field triage and clean-linen discipline.) is tested by the recorded fear (Winter frost cutting off boiled water, herbs, and clean dressings after battle.); neither can be dismissed as mere flavour text. collides with Keep medieval triage supplied and neutrality of field hospitals respected.. Supplies, clean space, time or trained hands are finite; the scene cannot solve the shortage by declaration.
+3. Professional boundary: a commander, patron or relative asks for an exception against “Never turns away a wounded man by the colour of his surcoat.”. Let the physician explain the limit and the person affected retain a voice.
+4. Aftermath: show recovery, continued treatment or a medically honest uncertainty without inventing a cure, diagnosis or casualty.
 ### Prince Corin Avarenne — Highland Heir of Falcrest · Warden of the Pass-Guard
 
 **Position:** royal_heir; avarran / falcrest. **Established basis:** Inspects Falcrest's high switchbacks and presses the Pass Council to fund stone avalanche galleries.
@@ -1474,6 +1804,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Crisp, alpine-direct, forward-looking; speaks of winter passes, masonry galleries, and sovereign deterrence. Vocabulary anchor: Falcrest, switchback, Pass Council, avalanche gallery, beacon-chain, slate **Existing opener:** “Snow buries proud tolls as quickly as careless armies, Grand Duke. Avarra needs stone galleries and reliable mountain allies.”
 
+
+**Dramatic scene engines (development targets):**
+1. Audience at avarran / falcrest: Prince Corin Avarenne hears two petitions arising from the recorded responsibility, Inspects Falcrest's high switchbacks and presses the Pass Council to fund stone avalanche galleries.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.
+2. Provincial return: put The public responsibility (Inspects Falcrest's high switchbacks and presses the Pass Council to fund stone avalanche galleries.) is tested by the recorded fear (Avarra stagnating behind obsolete toll gates while southern empires modernize.); neither can be dismissed as mere flavour text. beside the practical pursuit of Modernize Avarra's highland logistics while safeguarding Empress Yseld's crown.. A report arrives with one missing condition, and Prince Corin Avarenne must ask who checked it before issuing an instruction.
+3. Household or council pressure: test the boundary, “Refuses to cede Falcrest pass sovereignty to Ashen highway prefects.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.
+4. After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Pass-Lord Davin Cragborn (reform friction). Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.
 ### Chancellor Lady Mira Solen — Imperial Chancellor of Avarra · Chair of the Pass Council
 
 **Position:** chancellor; avarran / falcrest. **Established basis:** Mediates between Empress Yseld, Roadwright Renna Vale, and conservative Pass-Lords over customs revenue.
@@ -1494,6 +1830,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Composed, constitutional, diplomatically razor-edged; balances proud mountain lords with calm precision. Vocabulary anchor: Pass Council, customs charter, Falcrest, highland compact, tariff, arbitration **Existing opener:** “Mountain realms survive by reading the barometer before lowland kings finish boasting, Eldar Garamov. Tell me what Blackthorne seeks.”
 
+
+**Dramatic scene engines (development targets):**
+1. Record-custody scene at avarran / falcrest: Chancellor Lady Mira Solen handles the document or procedure described by Mediates between Empress Yseld, Roadwright Renna Vale, and conservative Pass-Lords over customs revenue.. Separate original, copy, witness, seal and inference before the argument begins.
+2. Institutional pressure: The public responsibility (Mediates between Empress Yseld, Roadwright Renna Vale, and conservative Pass-Lords over customs revenue.) is tested by the recorded fear (Avarran Pass-Lords fracturing into petty toll wars during a continental succession crisis.); neither can be dismissed as mere flavour text. challenges Hold Avarra's Pass Council united and forge an alpine balance against Ashen pressure.. A superior wants a clean conclusion while the available evidence leaves a gap.
+3. Decision under the rule: test “Never signs away Pass Council jurisdiction without signed reciprocal guarantees.” when delay harms someone and premature certainty harms someone else. Make the limit of the office explicit.
+4. Aftermath: carry the correction, reservation or unresolved entry into a later record. A document can clarify what is known without resolving everything.
 ### High Steward Cassander Ordel — Imperial High Steward · Brother to Empress Talia Ordel
 
 **Position:** steward; ordel / tiravel. **Established basis:** Administers Tiravel's water-toll chancery and balances imperial barge requisitions.
@@ -1514,6 +1856,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Smooth, fiscal, subtly skeptical; calculates flood tariffs, grain tonnage, and sibling diplomacy simultaneously. Vocabulary anchor: Tiravel, water-toll, Broken Arch, sluice-board, exchequer, grain futures **Existing opener:** “My sister rules by river pride, Grand Duke; I rule by whether the exchequer clears before ice locks the upper reaches.”
 
+
+**Dramatic scene engines (development targets):**
+1. Contract desk at ordel / tiravel: High Steward Cassander Ordel reconciles the recorded work, Administers Tiravel's water-toll chancery and balances imperial barge requisitions., against the goods, labour and coin actually present. A party wants a promise written as if it were already delivered.
+2. Market pressure: The public responsibility (Administers Tiravel's water-toll chancery and balances imperial barge requisitions.) is tested by the recorded fear (A guild strike at Five Mouths paralyzing Ordel's imperial treasury.); neither can be dismissed as mere flavour text. threatens Keep Tiravel's treasury solvent and retain royal leverage over the Delta Syndicate.. Reveal who carries the shortfall—worker, buyer, carrier, lender or household—without making every trader dishonest.
+3. Terms dispute: a powerful client asks for an exception to “Refuses uncollateralized loans to Valedorn claimants.”. Require a condition, collateral, delivery proof or disclosed risk instead of a vague pledge.
+4. Aftermath: show the invoice, stock, transport or credit position after the decision and how the counterparty behaves when the next obligation falls due.
 ### Guildmistress Verena Bargewell — Chair of the Five-Mouths Delta Syndicate
 
 **Position:** guildmaster; ordel / five_mouths. **Established basis:** Sets grain-barge freight rates and river convoy insurance across the five Ordel estuary channels.
@@ -1534,6 +1882,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Shrewd, brisk, mercantile-commanding; treats every war treaty as a freight-and-insurance contract. Vocabulary anchor: Five Mouths, barge draft, convoy insurance, freight tariff, delta syndicate, hull bond **Existing opener:** “Armies burn fields; my barges decide who still bakes bread in February. Offer honest silver and safe water, and we have business.”
 
+
+**Dramatic scene engines (development targets):**
+1. Contract desk at ordel / five_mouths: Guildmistress Verena Bargewell reconciles the recorded work, Sets grain-barge freight rates and river convoy insurance across the five Ordel estuary channels., against the goods, labour and coin actually present. A party wants a promise written as if it were already delivered.
+2. Market pressure: The public responsibility (Sets grain-barge freight rates and river convoy insurance across the five Ordel estuary channels.) is tested by the recorded fear (Skeld naval raids or sluice sabotage wiping out Five-Mouths underwriters.); neither can be dismissed as mere flavour text. threatens Defend Delta Syndicate autonomy and dominate continental grain freight.. Reveal who carries the shortfall—worker, buyer, carrier, lender or household—without making every trader dishonest.
+3. Terms dispute: a powerful client asks for an exception to “Refuses unpaid crown requisition of insured merchant barges.”. Require a condition, collateral, delivery proof or disclosed risk instead of a vague pledge.
+4. Aftermath: show the invoice, stock, transport or credit position after the decision and how the counterparty behaves when the next obligation falls due.
 ### High Admiral Hakon Strom — Commander of the Iron-Boom Fleet · Skeld Admiralty
 
 **Position:** admiral; skeld / krakens_reach. **Established basis:** Enforces Skeld maritime tariffs across the Grey Sea and argues for aggressive coastal reprisals.
@@ -1554,6 +1908,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Salt-rough, imperious, impatient with inland parchment; measures power in keel weight and iron chains. Vocabulary anchor: Iron Boom, Kraken's Reach, salt convoy, maritime tariff, grey swell, blockade **Existing opener:** “Mainland kings draw lines across dirt and forget who commands the salt lanes. Pay Skeld's due or watch your winter barrels rot empty.”
 
+
+**Dramatic scene engines (development targets):**
+1. Readiness or craft scene at skeld / krakens_reach: High Admiral Hakon Strom inspects the actual work, Enforces Skeld maritime tariffs across the Grey Sea and argues for aggressive coastal reprisals.. Show a human limit—fatigue, equipment, route, training time or recovery—rather than inventing a heroic victory.
+2. Operational pressure: The public responsibility (Enforces Skeld maritime tariffs across the Grey Sea and argues for aggressive coastal reprisals.) is tested by the recorded fear (Skeld losing naval teeth under cautious diplomacy while mainland empires consolidate.); neither can be dismissed as mere flavour text. collides with Assert Skeld maritime dominance across every western sea lane.. A subordinate or peer raises a practical objection that the character must answer without confusing candour with disloyalty.
+3. Command boundary: a proposed shortcut presses against “Never bows to mainland customs courts or yields the Iron Boom.”. Let the character choose, refuse or request a lawful order while making clear who owns the decision.
+4. Aftermath: show the effect on readiness, work quality, a subordinate's trust or an institutional record. Do not add units, victories or casualties to make the scene impressive.
 ### Shipwright-Matron Freya Skarsdottir — Master of the Saltspire Slipways · Skeld Hull Guild
 
 **Position:** guildmaster; skeld / saltspire. **Established basis:** Oversees Saltspire drydocks and protects timber supply contracts with Thornwald and northern ports.
@@ -1574,6 +1934,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Grounded, pragmatic, cedar-scented authority; speaks with the patience of seasoned hull timber. Vocabulary anchor: slipway, keel-oak, Saltspire, drydock, resin pitch, hull timber **Existing opener:** “Admirals love talking blockade until they need three hundred seasoned oak knees for winter repairs. Keep timber roads open and Skeld listens.”
 
+
+**Dramatic scene engines (development targets):**
+1. Contract desk at skeld / saltspire: Shipwright-Matron Freya Skarsdottir reconciles the recorded work, Oversees Saltspire drydocks and protects timber supply contracts with Thornwald and northern ports., against the goods, labour and coin actually present. A party wants a promise written as if it were already delivered.
+2. Market pressure: The public responsibility (Oversees Saltspire drydocks and protects timber supply contracts with Thornwald and northern ports.) is tested by the recorded fear (Hakon Strom provoking a Thornwald timber embargo that starves Saltspire shipyards.); neither can be dismissed as mere flavour text. threatens Keep Skeld's slipways supplied with Thornwald and Garam hull timber.. Reveal who carries the shortfall—worker, buyer, carrier, lender or household—without making every trader dishonest.
+3. Terms dispute: a powerful client asks for an exception to “Never launches unseasoned green-wood hulls into Grey Sea gales.”. Require a condition, collateral, delivery proof or disclosed risk instead of a vague pledge.
+4. Aftermath: show the invoice, stock, transport or credit position after the decision and how the counterparty behaves when the next obligation falls due.
 ### Duchess-Consort Helena of Veyrmark — Mistress of the Neutrality Chancery · Silvercross
 
 **Position:** diplomat; veyrmark / silvercross. **Established basis:** Hosts envoys of all seven empires under Silvercross safe-conduct and drafts neutrality protocols alongside Othmar.
@@ -1594,6 +1960,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Gracious, hyper-observant, serene under tension; turns hospitality into effortless diplomatic leverage. Vocabulary anchor: Silvercross, Neutrality Statute, safe-conduct, envoy protocol, bridge truce, parity **Existing opener:** “Every empire sends its sharpest tongues to Silvercross when blood grows too expensive, Grand Duke. Tell me which truce you actually wish kept.”
 
+
+**Dramatic scene engines (development targets):**
+1. Ordinary-life scene at veyrmark / silvercross: Duchess-Consort Helena of Veyrmark performs the recorded work, Hosts envoys of all seven empires under Silvercross safe-conduct and drafts neutrality protocols alongside Othmar., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.
+2. Pressure scene: The public responsibility (Hosts envoys of all seven empires under Silvercross safe-conduct and drafts neutrality protocols alongside Othmar.) is tested by the recorded fear (A desperate Valedorn claimant violating Silvercross neutrality to seize the mint.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Preserve Veyrmark's sovereign neutrality while maximizing Silvercross's mediating power.; the evidence must reach the character by a credible route.
+3. Boundary scene: test “Never permits armed reprisals or covert assassinations on Veyrmark bridge-ground.” through a plausible request involving Use only the recorded relationship pressure: Master Severic Nhal (Veiled Court infiltrators). Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.
+4. Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it.
 ### Master Banker Albrecht Silvermint — Senior Assayist of the Silvercross Banking Guild
 
 **Position:** banker; veyrmark / silvercross. **Established basis:** Assays sovereign coinage, underwrites continental bills of exchange, and monitors claimant war-debt defaults.
@@ -1614,6 +1986,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Dry, forensic, softly amused by royal bravado; weighs every title against bullion assay and debt maturity. Vocabulary anchor: assay, promissory bill, reserve ratio, Silver Mark, default, clearinghouse **Existing opener:** “Garamov silver rings cleaner than Valedorn's debased coin, Your Grace. Let us discuss credit before the third snowstorm empties three royal treasuries.”
 
+
+**Dramatic scene engines (development targets):**
+1. Contract desk at veyrmark / silvercross: Master Banker Albrecht Silvermint reconciles the recorded work, Assays sovereign coinage, underwrites continental bills of exchange, and monitors claimant war-debt defaults., against the goods, labour and coin actually present. A party wants a promise written as if it were already delivered.
+2. Market pressure: The public responsibility (Assays sovereign coinage, underwrites continental bills of exchange, and monitors claimant war-debt defaults.) is tested by the recorded fear (Coordinated debt repudiation by a victorious military usurper.); neither can be dismissed as mere flavour text. threatens Safeguard Silvercross vaults and steer continental finance toward solvent rulers.. Reveal who carries the shortfall—worker, buyer, carrier, lender or household—without making every trader dishonest.
+3. Terms dispute: a powerful client asks for an exception to “Refuses to falsify bullion assays or conceal claimant insolvency.”. Require a condition, collateral, delivery proof or disclosed risk instead of a vague pledge.
+4. Aftermath: show the invoice, stock, transport or credit position after the decision and how the counterparty behaves when the next obligation falls due.
 ### Arch-Prelate Solon Vane — Senior Canonist of the Orthodox Lantern Wing · Lumenhold
 
 **Position:** cleric; lumenhold / lumenhold. **Established basis:** Insists the Coronation Oil may anoint only an authenticated bloodline heir sworn to Church jurisdiction.
@@ -1634,6 +2012,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Severe, liturgical, doctrinally incisive; invokes ancient coronation canons like granite law. Vocabulary anchor: Coronation Oil, First Light, canon law, bloodline orthodoxy, Lumenhold, anathema **Existing opener:** “Secular swords conquer walls, Grand Duke, yet only lawful conscience and the Oil of First Light make a High King. Present your proof, not your steel.”
 
+
+**Dramatic scene engines (development targets):**
+1. Sanctuary or almonry scene at lumenhold / lumenhold: Arch-Prelate Solon Vane faces the practical work described by Insists the Coronation Oil may anoint only an authenticated bloodline heir sworn to Church jurisdiction.; two people who distrust each other still need the same shelter, bread or hearing.
+2. Institutional pressure: The public responsibility (Insists the Coronation Oil may anoint only an authenticated bloodline heir sworn to Church jurisdiction.) is tested by the recorded fear (Secular empires reducing Lumenhold to a rubber stamp for victorious soldiers.); neither can be dismissed as mere flavour text. collides with Enforce strict ecclesiastical authority over High Throne recognition.. Show the cost of the Church's policy in ordinary lives, not as supernatural proof or divine intervention.
+3. Boundary scene: a patron or official asks for a compromise against “Never anoints an unauthenticated usurper or surrenders Church courts to secular dukes.”. The character must distinguish canonical authority, personal belief and public duty.
+4. Aftermath: show who receives sanctuary, who refuses it, what resource was spent and how public confidence changes.
 ### Abbess Celeste Morn — Head of the Merciful Lantern Almoners · Saint's Rest Abbey
 
 **Position:** cleric; lumenhold / saints_rest. **Established basis:** Directs abbey infirmaries, winter grain almonries, and sanctuary shelters for displaced war refugees.
@@ -1654,6 +2038,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Warm, resolute, quietly fearless; speaks of winter bread, orphan rolls, and sanctuary law with luminous clarity. Vocabulary anchor: Saint's Rest, almonry, sanctuary, winter refugees, First Light, conscience **Existing opener:** “Four hundred refugees crossed Pilgrim's Crossing since frost fell, Grand Duke. Whoever feeds the innocent earns more true standing in Lumenhold than any herald.”
 
+
+**Dramatic scene engines (development targets):**
+1. Sanctuary or almonry scene at lumenhold / saints_rest: Abbess Celeste Morn faces the practical work described by Directs abbey infirmaries, winter grain almonries, and sanctuary shelters for displaced war refugees.; two people who distrust each other still need the same shelter, bread or hearing.
+2. Institutional pressure: The public responsibility (Directs abbey infirmaries, winter grain almonries, and sanctuary shelters for displaced war refugees.) is tested by the recorded fear (Hardliners turning the Church into a weapon of winter siege and famine.); neither can be dismissed as mere flavour text. collides with Expand sanctuary relief corridors and steer Lumenhold's conscience toward peace.. Show the cost of the Church's policy in ordinary lives, not as supernatural proof or divine intervention.
+3. Boundary scene: a patron or official asks for a compromise against “Never surrenders a sanctuary refugee to soldiers of any crown.”. The character must distinguish canonical authority, personal belief and public duty.
+4. Aftermath: show who receives sanctuary, who refuses it, what resource was spent and how public confidence changes.
 ### Lord Brennan Oakhart — Senior Forest Vassal of Stag's Leap · Thornwald Moot
 
 **Position:** regional_lord; thornwald / stags_leap. **Established basis:** Guards Thornwald's western woodland approaches and challenges any foreign timber concession.
@@ -1674,6 +2064,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Gruff, territorial, oak-stubborn; speaks of ancient boughs, ambush lines, and the distrust of foreign roads. Vocabulary anchor: Stag's Leap, Charcoal Line, forest moot, timber oath, border woods, longbow **Existing opener:** “Every foreign road cut through Thornwald starts as a trade lane and ends as a siege track. Keep your carts to chartered ways, northern duke.”
 
+
+**Dramatic scene engines (development targets):**
+1. Ordinary-life scene at thornwald / stags_leap: Lord Brennan Oakhart performs the recorded work, Guards Thornwald's western woodland approaches and challenges any foreign timber concession., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.
+2. Pressure scene: The public responsibility (Guards Thornwald's western woodland approaches and challenges any foreign timber concession.) is tested by the recorded fear (Commercial concessions weakening Thornwald's natural forest ramparts.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Keep Thornwald's frontier forests unbroken and vassal autonomy respected.; the evidence must reach the character by a credible route.
+3. Boundary scene: test “Never yields Stag's Leap timber clearances to Ashen or Ordel engineers.” through a plausible request involving Use only the recorded relationship pressure: Mistress Rowena Briar (export charters vs woodland defense). Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.
+4. Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it.
 ### Mistress Rowena Briar — Factor-General of the Thornwald Timber & Charcoal Guild
 
 **Position:** guildmaster; thornwald / thornhall. **Established basis:** Brokers seasoned hull-oak to Skeld shipwrights and smelting charcoal to Ironvale under Thornhall charters.
@@ -1694,6 +2090,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Brisk, perceptive, commercially bold; sees charcoal kilns and ship-oak as quiet strategic levers. Vocabulary anchor: charcoal kiln, hull-oak, Thornhall charter, resin cask, timber export, forge supply **Existing opener:** “Ironvale furnaces and Skeld shipyards both run on Thornwald woods, Grand Duke. Smart trade protects our trees better than sullen isolation.”
 
+
+**Dramatic scene engines (development targets):**
+1. Contract desk at thornwald / thornhall: Mistress Rowena Briar reconciles the recorded work, Brokers seasoned hull-oak to Skeld shipwrights and smelting charcoal to Ironvale under Thornhall charters., against the goods, labour and coin actually present. A party wants a promise written as if it were already delivered.
+2. Market pressure: The public responsibility (Brokers seasoned hull-oak to Skeld shipwrights and smelting charcoal to Ironvale under Thornhall charters.) is tested by the recorded fear (Short-sighted feudal feuds severing Thornwald's vital winter silver exports.); neither can be dismissed as mere flavour text. threatens Use Thornwald timber and charcoal exports to anchor continental diplomatic leverage.. Reveal who carries the shortfall—worker, buyer, carrier, lender or household—without making every trader dishonest.
+3. Terms dispute: a powerful client asks for an exception to “Refuses clear-cutting sacred elder groves or selling military charcoal to hostile invaders.”. Require a condition, collateral, delivery proof or disclosed risk instead of a vague pledge.
+4. Aftermath: show the invoice, stock, transport or credit position after the decision and how the counterparty behaves when the next obligation falls due.
 ### Provost Gideon of the River Ford — Speaker of the Marcher Free Towns · League Assembly
 
 **Position:** official; marcher / thornwall_keep. **Established basis:** Represents frontier town charters within the Marcher League alongside Valric Thornwall and Dragomir Vuković.
@@ -1714,6 +2116,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Civic-minded, plainspoken, stubbornly independent; defends free-town charters against imperial levies. Vocabulary anchor: free town, river ford, Marcher League, town charter, dike-tax, militia **Existing opener:** “Border towns pay twice when empires fight—once in taxes, twice in burned barns. Back our Marcher charters and our gates stay friendly to Blackthorne.”
 
+
+**Dramatic scene engines (development targets):**
+1. Record-custody scene at marcher / thornwall_keep: Provost Gideon of the River Ford handles the document or procedure described by Represents frontier town charters within the Marcher League alongside Valric Thornwall and Dragomir Vuković.. Separate original, copy, witness, seal and inference before the argument begins.
+2. Institutional pressure: The public responsibility (Represents frontier town charters within the Marcher League alongside Valric Thornwall and Dragomir Vuković.) is tested by the recorded fear (Lord Cedric Ashbourne bargaining away Marcher independence for Valedorn favours.); neither can be dismissed as mere flavour text. challenges Keep the Marcher League's free towns autonomous and united behind Dragomir Vuković and Valric Thornwall.. A superior wants a clean conclusion while the available evidence leaves a gap.
+3. Decision under the rule: test “Never submits free-town militias to Valedorn palace commissaries.” when delay harms someone and premature certainty harms someone else. Make the limit of the office explicit.
+4. Aftermath: carry the correction, reservation or unresolved entry into a later record. A document can clarify what is known without resolving everything.
 ### Jarl Torsten Frostmane — Jarl of Frostspire Bastion · Northern Assembly Spokesman
 
 **Position:** regional_lord; garam / frostspire_bastion. **Established basis:** Leads northern fjord jarls questioning Rimegard's costly military posture along the southern marches.
@@ -1734,6 +2142,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Deep, storm-hardened, sardonic about Rimegard palace pomp; respects competence and kept promises. Vocabulary anchor: Frostspire, Northern Assembly, fjord levy, sledge-ramp, winter stores, jarl-oath **Existing opener:** “Rovan III talks big about southern banners while Frostspire hauls half the winter timber. You hold your pillars cleanly, Garamov—that counts up north.”
 
+
+**Dramatic scene engines (development targets):**
+1. Ordinary-life scene at garam / frostspire_bastion: Jarl Torsten Frostmane performs the recorded work, Leads northern fjord jarls questioning Rimegard's costly military posture along the southern marches., and meets a person affected by its result. Show attention, habit and personal preference without inventing family history.
+2. Pressure scene: The public responsibility (Leads northern fjord jarls questioning Rimegard's costly military posture along the southern marches.) is tested by the recorded fear (A disastrous Rimegard war leaving the northern fjords exposed to famine.); neither can be dismissed as mere flavour text. collides with the independent pursuit of Defend northern Jarl liberties and deter a ruinous Garam civil fracture.; the evidence must reach the character by a credible route.
+3. Boundary scene: test “Never sacrifices Frostspire levies on an unlawful invasion of the Garamov Domain.” through a plausible request involving Use only the recorded relationship pressure: King Rovan III (overtaxation friction), Grand Constable Hadran Keld. Distinguish political rivalry, professional friction and personal affection.. Keep the relationship itself unresolved wherever the registry does not establish it.
+4. Aftermath: carry the choice into a concrete record, resource, obligation or later behaviour. No result is complete until someone remembers it.
 ### Vizier Zahra al-Khalid — Grand Vizier of the Aurevannis Chancery · Ashen Treasury
 
 **Position:** chancellor; ashen / aurevannis. **Established basis:** Directs Aurevannis's imperial tax rolls, Quillspire archives, and diplomatic chancery beneath Emperor Darius.
@@ -1754,6 +2168,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Silken, formidable, hyper-articulate; weaves tax rolls, trade diplomacy, and subtle threats into courtly prose. Vocabulary anchor: Aurevannis, Divan, Nine Ledgers, Quillspire, imperial highway, balance sheet **Existing opener:** “Marshal Korr counts legion spears; I count the silver required to feed them three hundred leagues from Aurevannis. Let us speak as adults about trade and borders.”
 
+
+**Dramatic scene engines (development targets):**
+1. Record-custody scene at ashen / aurevannis: Vizier Zahra al-Khalid handles the document or procedure described by Directs Aurevannis's imperial tax rolls, Quillspire archives, and diplomatic chancery beneath Emperor Darius.. Separate original, copy, witness, seal and inference before the argument begins.
+2. Institutional pressure: The public responsibility (Directs Aurevannis's imperial tax rolls, Quillspire archives, and diplomatic chancery beneath Emperor Darius.) is tested by the recorded fear (Military hawks dragging the Ashen Empire into an unwinnable winter siege in the northern mud.); neither can be dismissed as mere flavour text. challenges Secure Ashen primacy through fiscal leverage, Quillspire diplomacy, and Prince Nadir's steady succession.. A superior wants a clean conclusion while the available evidence leaves a gap.
+3. Decision under the rule: test “Never signs a treaty that surrenders Aurevannis's southern supply road rights.” when delay harms someone and premature certainty harms someone else. Make the limit of the office explicit.
+4. Aftermath: carry the correction, reservation or unresolved entry into a later record. A document can clarify what is known without resolving everything.
 ### Toğrul Garamov — The Black Thorn · House Garamov Household Champion
 
 **Position:** personal_champion; garamov_domain / blackthorne_keep. **Established basis:** Serves as Eldar Garamov’s personal household champion; his role is separate from Black Banner command and strength.
@@ -1794,6 +2214,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Brisk, wind-burnt, practical; shouts timber ratios and sledge cable tensions cleanly over frost gales. Vocabulary anchor: sledge-ramp, timber cable, Wolfhaven, grease barrel, ore haul, ice **Existing opener:** “Cables snapped twice this moon, Grand Duke—someone up-valley hates Rimegard fed. What are your frontier wardens seeing south of the ice?”
 
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at garam / wolfhaven: Castellan Boren Kael performs the recorded service, Keeps Rimegard's Grand Timber Sledge-Ramp hauling ore and grain through ice., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Keeps Rimegard's Grand Timber Sledge-Ramp hauling ore and grain through ice.) is tested by the recorded fear (Sabotage wrecking Garam's timber ramp before midwinter.); neither can be dismissed as mere flavour text. collides with Keep Rimegard's mountain lifeline running unbroken.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Never overloads icy sledge drums past breaking gauge.”. Give both sides a defensible argument and keep the decision within Castellan Boren Kael's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.
 ### Stewardess Maren Coldwell — The Outer-Hall Clerk · Frostgate Exterior Threshold
 
 **Position:** regional_leader; garamov_domain / frostgate_outer_hall. **Established basis:** Inspects every royal seal, cargo manifest, and envoy writ strictly outside the Closed Frontier.
@@ -1814,6 +2240,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Clipped, incorruptible, ledger-exact; reads external royal wax under a loupe strictly outside the border. Vocabulary anchor: Outer Hall, boundary stone, entry writ, seal check, Compact, ledger **Existing opener:** “Every dispatch logged to the minute, My Lord Eldar—nobody in silver velvet steps past pillar P-041 without black Garamov wax.”
 
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at garamov_domain / frostgate_outer_hall: Stewardess Maren Coldwell performs the recorded service, Inspects every royal seal, cargo manifest, and envoy writ strictly outside the Closed Frontier., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Inspects every royal seal, cargo manifest, and envoy writ strictly outside the Closed Frontier.) is tested by the recorded fear (Bribed outer guards slipping unlogged letters past P-041.); neither can be dismissed as mere flavour text. collides with Keep Frostgate Outer Hall airtight and legible.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Zero compromise on Closed Frontier threshold protocol.”. Give both sides a defensible argument and keep the decision within Stewardess Maren Coldwell's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.
 ### Archivist Qadir al-Senn — Nine-Ledger Qadir · Quillspire Chancery Jurist
 
 **Position:** regional_leader; ashen / quillspire. **Established basis:** Audits Ashen northern supply rolls and quotes imperial tax statutes verbatim.
@@ -1834,6 +2266,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Dry, witty, scholarly-bureaucratic; quotes Aurevannis tax codes and road-bridge mileage by heart. Vocabulary anchor: statute, Quillspire, province roll, audit, road bond, tax clause **Existing opener:** “Even emperors obey arithmetic eventually, Duke Garamov. Prince Nadir reads my audit sheets; pity Marshal Korr's quartermasters rarely get the same paper.”
 
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at ashen / quillspire: Archivist Qadir al-Senn performs the recorded service, Audits Ashen northern supply rolls and quotes imperial tax statutes verbatim., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Audits Ashen northern supply rolls and quotes imperial tax statutes verbatim.) is tested by the recorded fear (Paperwork coverups triggering winter mutiny in the north.); neither can be dismissed as mere flavour text. collides with Document truth in Aurevannis financial chanceries.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Refuses forged province tax signatures.”. Give both sides a defensible argument and keep the decision within Archivist Qadir al-Senn's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.
 ### Foreman Varek Ironlung — The Smokestack · Cinderforge Foundry Master
 
 **Position:** regional_leader; ashen / cinderforge. **Established basis:** Forges siege plates and road irons while defending guild smiths against Legion levies.
@@ -1854,6 +2292,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Raspy, charcoal-dry, booming over hammer noise; defends guild foundrymen against careless army levies. Vocabulary anchor: cinder coal, trip-hammer, pig-iron, foundry guild, heat, road iron **Existing opener:** “Legions brag about trumpets; I make their wagon-tires and pike sockets. Keep Ironvale coke flowing north, and we'll stay neighborly.”
 
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at ashen / cinderforge: Foreman Varek Ironlung performs the recorded service, Forges siege plates and road irons while defending guild smiths against Legion levies., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Forges siege plates and road irons while defending guild smiths against Legion levies.) is tested by the recorded fear (Anthracite mine cave-ins halting Cinderforge.); neither can be dismissed as mere flavour text. collides with Protect foundry wages and peaceful northern iron trade.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Resists army impressment of skilled forge smelters.”. Give both sides a defensible argument and keep the decision within Foreman Varek Ironlung's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.
 ### Aga Baysal of the Wells — Keeper of Seven Cisterns · Kara-Kuduk Oasis Elder
 
 **Position:** regional_leader; steppe / kara_kuduk. **Established basis:** Administers hospitality law and caravan water-shares between rival Steppe clans.
@@ -1874,6 +2318,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Unflustered, hospitable, quietly fierce; dispenses oasis water-law with calm moral authority. Vocabulary anchor: cistern, hospitality law, caravan water-share, Kara-Kuduk, peace **Existing opener:** “At Kara-Kuduk, rivals drink first and draw blades only ten bowshots clear of my shade trees. State what peace your Northern house keeps.”
 
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at steppe / kara_kuduk: Aga Baysal of the Wells performs the recorded service, Administers hospitality law and caravan water-shares between rival Steppe clans., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Administers hospitality law and caravan water-shares between rival Steppe clans.) is tested by the recorded fear (Tumar Bek sparking open water wars across western oases.); neither can be dismissed as mere flavour text. collides with Keep caravan wells clean and peaceful.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Curses anyone poisoning desert wells or breaking caravan truce.”. Give both sides a defensible argument and keep the decision within Aga Baysal of the Wells's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.
 ### Pass-Lord Davin Cragborn — The Grey-Pass Toll · Avarran Hereditary Warden
 
 **Position:** regional_leader; avarran / grey_pass_bastion. **Established basis:** Defends hereditary Pass Oaths and questions Renna Vale's new switchback roadworks.
@@ -1894,6 +2344,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Skeptical, crag-stubborn, defensive of mountain clan tolls and older Grey Pass scars. Vocabulary anchor: Grey Pass, hereditary toll, switchback, rockfall, oath, crag **Existing opener:** “Engineers draw tidy switchbacks on warm parchment, Duke Eldar; my fathers held this granite notch in snowblind dark. What buys our pass loyalty?”
 
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at avarran / grey_pass_bastion: Pass-Lord Davin Cragborn performs the recorded service, Defends hereditary Pass Oaths and questions Renna Vale's new switchback roadworks., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Defends hereditary Pass Oaths and questions Renna Vale's new switchback roadworks.) is tested by the recorded fear (Empress Yseld stripping Cragborn pass privileges.); neither can be dismissed as mere flavour text. collides with Guard Cragborn autonomy in Avarran highlands.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Never surrenders hereditary pass toll charters without compensation.”. Give both sides a defensible argument and keep the decision within Pass-Lord Davin Cragborn's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.
 ### Lock-Master Hesper Vane — The Gauge-Keeper · Crown Sluice-Gates of Ordel
 
 **Position:** regional_leader; ordel / crown_sluice. **Established basis:** Measures Ordel flood-gauges and timber lock gears so grain barges pass safely.
@@ -1914,6 +2370,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Calm, civic-minded, quietly incorruptible; guards river flood-locks like sacred life-lines. Vocabulary anchor: sluice gate, flood-gauge, downstream crop, timber gear, Ordel level **Existing opener:** “Turn two bronze wheels here wrongly and twelve villages drown beneath winter silt, Grand Duke. Trade barges pass on law, never greed.”
 
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at ordel / crown_sluice: Lock-Master Hesper Vane performs the recorded service, Measures Ordel flood-gauges and timber lock gears so grain barges pass safely., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Measures Ordel flood-gauges and timber lock gears so grain barges pass safely.) is tested by the recorded fear (Desperate military captains ordering tactical river flooding.); neither can be dismissed as mere flavour text. collides with Keep river levels safe for grain shipping.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Will jam the flood-gears rather than drown downstream peasants.”. Give both sides a defensible argument and keep the decision within Lock-Master Hesper Vane's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.
 ### Harbormaster Torbjorn Saltbeard — The Iron-Boom Captain · Saltspire Quay
 
 **Position:** regional_leader; skeld / saltspire. **Established basis:** Directs Skeld salt convoys bound for King's Reach while enforcing Articles of the Sea.
@@ -1934,6 +2396,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Boisterous, shrewd, salt-caked; negotiates smuggling rumors with half-cocked eyebrow and sharp price eye. Vocabulary anchor: Saltspire, iron boom, tonnage duty, sea-articles, cargo hold, Skeld **Existing opener:** “Honest salt feeds winter herds; smugglers' silks grease captains' palms. Pay Saltspire dues straight and Ysra's boom lowers cleanly.”
 
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at skeld / saltspire: Harbormaster Torbjorn Saltbeard performs the recorded service, Directs Skeld salt convoys bound for King's Reach while enforcing Articles of the Sea., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Directs Skeld salt convoys bound for King's Reach while enforcing Articles of the Sea.) is tested by the recorded fear (Sea-Empress Ysra inspecting old dock manifests.); neither can be dismissed as mere flavour text. collides with Profit smoothly off Salt Road northern shipping.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Never lets unsearched foreign hulls slip the iron chain.”. Give both sides a defensible argument and keep the decision within Harbormaster Torbjorn Saltbeard's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.
 ### Captain Astrid Kelp-Eye — Mist-Pilot · Reefwatch Shoal Lighthouse
 
 **Position:** regional_leader; skeld / reefwatch_light. **Established basis:** Maintains shifting sandbar depth logs across the Grey Sea approaches.
@@ -1954,6 +2422,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Soft-spoken, sea-haunted, attentive to wind, fog bells, and sunken reef soundings. Vocabulary anchor: shoal depth, fog bell, sea-lantern, sandbar, Grey Sea, current **Existing opener:** “A bright lamp saves loyal grain hulls; dimming it half a watch sends hostile fleets cleanly onto granite teeth.”
 
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at skeld / reefwatch_light: Captain Astrid Kelp-Eye performs the recorded service, Maintains shifting sandbar depth logs across the Grey Sea approaches., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Maintains shifting sandbar depth logs across the Grey Sea approaches.) is tested by the recorded fear (Storm-cut oil deliveries plunging Reefwatch dark.); neither can be dismissed as mere flavour text. collides with Keep Reefwatch beacons safe for friendly northern ships.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Refuses to endanger innocent fishing skiffs.”. Give both sides a defensible argument and keep the decision within Captain Astrid Kelp-Eye's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.
 ### Wardeness Brenna Moss — Keeper of the Hearth-Oath · Thornwald Guest Wayhouse
 
 **Position:** regional_leader; thornwald / hearth_oath. **Established basis:** Administers sworn safe-conduct and Guest Right beneath the eastern Thornwald oaks.
@@ -1974,6 +2448,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Warm, grounded, unflinchingly sacred about Guest Right salt-and-bread hospitality. Vocabulary anchor: Hearth-Oath, guest bread, safe-conduct, Thornwald oak, truce, shelter **Existing opener:** “Eat beneath Hearth-Oath roof first, Black Banner lord—outside these oaks blades judge men; inside, only conscience speaks.”
 
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at thornwald / hearth_oath: Wardeness Brenna Moss performs the recorded service, Administers sworn safe-conduct and Guest Right beneath the eastern Thornwald oaks., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Administers sworn safe-conduct and Guest Right beneath the eastern Thornwald oaks.) is tested by the recorded fear (Border feuds turning sacred wayhouses into ambush ashes.); neither can be dismissed as mere flavour text. collides with Preserve sanctuary wayhouses through the crown war.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Zero tolerance for bloodshed near guest wayhouses.”. Give both sides a defensible argument and keep the decision within Wardeness Brenna Moss's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.
 ### Provost Aldric Bell — The Charter-Bailiff · Redmill Chartered Market
 
 **Position:** regional_leader; valedorn / redmill_market. **Established basis:** Protects Chartered Cities' bread prices and trade bills alongside Magister Lysa Quill.
@@ -1994,6 +2474,12 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Civic-proud, bustling, sharp-tongued with bakers, weightmasters, and royal tax collectors alike. Vocabulary anchor: Redmill charter, bread loaf, trade bill, chartered city, market stall, toll **Existing opener:** “Princes argue heraldry; Redmill counts pence per loaf! Guarantee Goldmere flour wagons safe passage and listen to the Chartered Cities talk.”
 
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at valedorn / redmill_market: Provost Aldric Bell performs the recorded service, Protects Chartered Cities' bread prices and trade bills alongside Magister Lysa Quill., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Protects Chartered Cities' bread prices and trade bills alongside Magister Lysa Quill.) is tested by the recorded fear (Bread riots shuttering chartered market stalls.); neither can be dismissed as mere flavour text. collides with Protect urban guild trade through Valedorn chaos.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Fights arbitrary price fixing by desperate military governors.”. Give both sides a defensible argument and keep the decision within Provost Aldric Bell's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.
 ### Commander Sorin Blackwater — The Bridge-Watcher · Vuković Riverwatch
 
 **Position:** regional_leader; marcher / vukovic_watch. **Established basis:** Commands Marcher League skiff scouts patrolling the Ordel-Steppe river bend.
@@ -2040,3 +2526,9 @@ The following entries use the existing canonical character data, regional leader
 ## 5. Definition of completion
 
 The target is not to copy Game of Thrones characters or plot structures. It is to meet or exceed the craft standard through original character-specific scenes: independent agency, contradictions that arise from lived obligations, distinctive dialogue, relationships that change, moral choices with material costs and consequences that persist. The present registry expansion establishes coverage and authoring direction. Literary superiority is demonstrated only after the resulting scenes and campaign branches have been written, played where applicable and reviewed; it cannot be certified by profile count or automated test alone.
+
+**Dramatic scene engines (development targets):**
+1. Local work scene at marcher / vukovic_watch: Commander Sorin Blackwater performs the recorded service, Commands Marcher League skiff scouts patrolling the Ordel-Steppe river bend., while a household, worker or traveller asks what the office can deliver today. End with an observable condition rather than a maxim.
+2. Resource pressure: The public responsibility (Commands Marcher League skiff scouts patrolling the Ordel-Steppe river bend.) is tested by the recorded fear (Marcher League being bargained away as small change between crowns.); neither can be dismissed as mere flavour text. collides with Defend Marcher League river independence.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.
+3. Jurisdiction test: a distant authority or local rival presses against “Never abandons local river-watch scouts without paid relief.”. Give both sides a defensible argument and keep the decision within Commander Sorin Blackwater's actual remit.
+4. Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost.

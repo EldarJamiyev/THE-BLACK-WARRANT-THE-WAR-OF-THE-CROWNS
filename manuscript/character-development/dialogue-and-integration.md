@@ -267,3 +267,14 @@ These are patterns of attention, not rigid catchphrases. Characters may surprise
 ### 12.3 Verification contract
 
 The expanded literary-canon test now enumerates all 88 canonical character records and all 12 regional leaders, requires one profile per ID, and checks for individual tension, aim, questions, voice, boundaries, relationship lenses and four-stage arc guidance. It also preserves Vane Garamov's separate profile. This validates data coverage and integration; it does not claim that prose quality, emotional impact or a complete future character arc can be proven by an automated assertion.
+
+
+---
+
+## 13. Role-specific scene engines for the full cast — 17 December 2026
+
+The 82 additional canonical/regional profiles now carry four **role-specific scene engines each** (328 scene seeds total). Their scene grammar varies by institutional work: rulers hear competing petitions and expose the cost of decrees; Electors require enforceable commitments from claimants; claimants separate document custody from legal sufficiency; regional leaders work through a road, lock, market, forge, well, harbour, wayhouse or bridge; commanders deal with readiness and recovery; physicians face triage capacity; merchants and bankers reconcile delivery, credit and obligation; jurists protect provenance; and intelligence figures preserve source chains and confidence limits.
+
+The 19 existing literary profiles have also received individual relationship lenses and four-stage arc guidance. In the runtime, the first scene seed is added to the concise literary guidance passed through the existing formatter; all scene seeds remain authoring prompts, not claims that a proposed event has already occurred. The complete [ensemble register](./complete-ensemble-journeys.md) includes the same 328 scene engines under explicit **development target** labels.
+
+No new quest engine or relationship store is introduced. A scene must still be authored, checked against chronology and knowledge boundaries, and connected to a visible consequence before it becomes story canon.

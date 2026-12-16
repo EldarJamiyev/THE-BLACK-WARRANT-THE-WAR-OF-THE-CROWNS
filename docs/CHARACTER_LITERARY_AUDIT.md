@@ -195,3 +195,17 @@ Earlier 50-point character scorecard values are historical editorial snapshots, 
 ### Remaining quality gate
 
 The new coverage makes the next editorial pass measurable, but the 82 newly profiled characters still require authored scene evidence at the correct narrative horizon. No unsupported private history or outcome has been filled to make the registry appear complete. The setting remains non-supernatural; Eldar remains the singular absolute peak-human; player-controlled succession outcomes remain open; and the protected household and courier boundaries remain binding.
+
+
+---
+
+## 17 December 2026 — Individual scene-engine expansion
+
+- All 100 cognitive identities have literary profiles; Vane Garamov retains his separate special persistent-NPC profile, giving 101 profile records.
+- All 19 pre-existing profiles now have explicit relationship lenses and four-stage arc guidance.
+- The 82 additional profiles carry 328 role-specific scene engines covering ordinary work, pressure, boundary decisions and consequences, differentiated by office and material responsibility.
+- The full-cast manuscript register contains the same 328 scene engines, explicitly marked as development targets.
+- The literary guidance formatter passes a character's first scene seed through the existing prompt path; no new runtime architecture is introduced.
+- The coverage test now verifies that every one of the 100 canonical/regional identities has individual relationship lenses, arc stages and scene seeds.
+
+Scene seeds are not canon events. They become story only after authored prose, chronology/knowledge review and visible consequence. Profile count and scene prompts do not certify superiority over Game of Thrones; that still requires completed dramatic scenes and sustained campaign outcomes.
