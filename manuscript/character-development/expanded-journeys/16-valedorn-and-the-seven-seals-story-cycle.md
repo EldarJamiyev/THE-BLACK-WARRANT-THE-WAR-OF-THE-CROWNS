@@ -11,7 +11,7 @@ The story's recurring object is a narrow packet of papers that has passed throug
 
 ### 1. Queen Isolde Valemont — The chamber after the visitors leave
 
-**Character ID:** \`isolde_valemont\`  
+**Character ID:** `isolde_valemont`  
 **Story:** The Chamber after the Visitors Leave
 
 Three delegations have left the audience chamber. One asked for a guarantee that the palace will honour trade contracts; one demanded a command hierarchy for the guard; the third wanted a public answer about the succession. Each received a different reply, because the questions are not interchangeable.
@@ -26,7 +26,7 @@ Isolde signs the narrower notice. She does not do so because doubt has become co
 
 ### 2. Prince Edric Aldricson — The answer his father did not write
 
-**Character ID:** \`edric_aldricson\`  
+**Character ID:** `edric_aldricson`  
 **Story:** The Answer His Father Did Not Write
 
 Edric is asked whether he will repeat his father's position in a public declaration. The question sounds respectful. Its purpose is to make the son inherit not only a claim but every old compromise attached to it.
@@ -41,7 +41,7 @@ The statement disappoints people who want an uncomplicated heir. It also gives t
 
 ### 3. Duke Roderic Vael — The command with an expiry
 
-**Character ID:** \`roderic_vael\`  
+**Character ID:** `roderic_vael`  
 **Story:** The Command with an Expiry
 
 Roderic receives a proposal to centralize the security of a road connecting two important districts. The proposal would place the guards under a single command for an indefinite period. The author argues that a divided chain will invite delay and invite violence.
@@ -56,7 +56,7 @@ Roderic chooses the course that makes the centre answer for its own power. He do
 
 ### 4. Lady Maerwynn Solmere — The archive whose silence has a price
 
-**Character ID:** \`maerwynn_solmere\`  
+**Character ID:** `maerwynn_solmere`  
 **Story:** The Archive Whose Silence Has a Price
 
 Maerwynn is given access to a register whose binding shows two periods of repair. A claimant's advocate wants her to declare that the missing leaf must have contained the elder-line entry. Maerwynn refuses. The absence is evidence of loss, not evidence of the words once written on the page.
@@ -69,7 +69,7 @@ She may present the current record with its gaps, delay the claim while seeking 
 
 ### 5. Countess Elsbeth Goldmere — Grain is not a vote
 
-**Character ID:** \`elsbeth_goldmere\`  
+**Character ID:** `elsbeth_goldmere`  
 **Story:** Grain Is Not a Vote
 
 A representative asks Elsbeth to release grain from the Goldmere stores in exchange for a promise of political support. The representative calls the arrangement practical. Elsbeth asks whether the grain is in the store, whether it is fit for issue, whether the road can carry it and who has already purchased a claim against the stock.
@@ -82,7 +82,7 @@ She can release a verifiable surplus under a public contract, retain the stock u
 
 ### 6. Lord Oswin Ironholt — The furnace and the names below it
 
-**Character ID:** \`oswin_ironholt\`  
+**Character ID:** `oswin_ironholt`  
 **Story:** The Furnace and the Names Below It
 
 A military clerk asks Oswin for a delivery schedule. The forecast assumes full charcoal supply and a complete shift. Oswin sets the work roster beside the furnace record. Two workers are absent because the mine gallery has been closed for inspection; the charcoal arrival is not confirmed; one furnace has a cracked lining.
@@ -95,7 +95,7 @@ He can issue a smaller quantity from the working furnace, wait for the mine insp
 
 ### 7. Lady Mirelle Ashcombe — The bridge that keeps two accounts
 
-**Character ID:** \`mirelle_ashcombe\`  
+**Character ID:** `mirelle_ashcombe`  
 **Story:** The Bridge That Keeps Two Accounts
 
 A wagon carrying relief arrives at the Blackfen Causeway with a toll receipt that does not match the bridge ledger. The driver claims to have paid. The toll clerk remembers receiving a coin purse but cannot identify the amount. Veyra's supporters call the difference proof of predatory collection. Mirelle sees a more complicated problem: the bridge must be maintained, the driver may be telling the truth, and a public accusation can make the next crossing unsafe.
@@ -106,7 +106,7 @@ She can suspend the disputed toll and investigate, require the driver to pay und
 
 ### 8. Grand Duke Othmar — Neutrality at the bridge
 
-**Character ID:** \`othmar_veyrmark\`  
+**Character ID:** `othmar_veyrmark`  
 **Story:** Neutrality at the Bridge
 
 An armed delegation seeks safe-conduct through Silvercross. Its letter is properly sealed, but the escort exceeds the number specified in the agreement. The envoy argues that the excess is ceremonial. Othmar knows that allowing armed men to cross under a mismatched writ would make neutrality a phrase rather than a rule.
@@ -119,7 +119,7 @@ Othmar chooses not to improvise a private exception. He asks Helena to read the 
 
 ### 9. Pontiff-King Aurelian IX — The recognition no blade can supply
 
-**Character ID:** \`aurelian_ix\`  
+**Character ID:** `aurelian_ix`  
 **Story:** The Recognition No Blade Can Supply
 
 A petitioner asks Aurelian to announce that the Church recognizes the next sovereign. The petitioner has brought a military letter and a copy of an alleged lineage instrument. The church jurist says that the instrument may be genuine but does not yet establish every condition required by the Coronation Charter.
@@ -132,7 +132,7 @@ The last option is the most politically uncomfortable. It gives the claimant an 
 
 ### 10. Lady Evelia Rosethorne — The question that outgrew admiration
 
-**Character ID:** \`evelia_rosethorne\`  
+**Character ID:** `evelia_rosethorne`  
 **Story:** The Question That Outgrew Admiration
 
 Evelia reads a chronicle passage praising the Black Banner's discipline. The account names the commander and the House but says nothing about the people who brought the wounded back. She asks Serella whether the absence means the rescue was unimportant.
@@ -145,7 +145,7 @@ She can preserve the passage and add a question in her own notes, ask for a supe
 
 ### 11. Lord Paramount Cedric Ashbourne — The shields he cannot promise
 
-**Character ID:** \`cedric_ashbourne\`  
+**Character ID:** `cedric_ashbourne`  
 **Story:** The Shields He Cannot Promise
 
 Cedric Ashbourne enters a meeting with the western houses carrying a proposal to contribute troops to a common Valedorn defence. The document is signed by several lords, but one signature represents a household whose council has not yet been convened. A messenger says the family will agree once the threat is clear.
@@ -158,7 +158,7 @@ He chooses to record the unconfirmed contribution separately. Tomas asks whether
 
 ### 12. Prince Tomas Veyr — The town that disagreed with its prince
 
-**Character ID:** \`tomas_veyr\`  
+**Character ID:** `tomas_veyr`  
 **Story:** The Town That Disagreed with Its Prince
 
 Tomas presents a reform proposal to a chartered market. He expects the bakers to support lower tolls. Instead, several bakers argue that the proposed reduction will cut the fund that pays for the road repairs they need to keep flour arriving. A group of apprentices supports the reform but asks who will compensate them if the guild lowers wages to cover the loss.
@@ -171,7 +171,7 @@ He does not tell the room that disagreement is a gift. He listens, asks for a wr
 
 ### 13. Queen Dowager Elenora — The door she did not close
 
-**Character ID:** \`elenora_valemont\`  
+**Character ID:** `elenora_valemont`  
 **Story:** The Door She Did Not Close
 
 Elenora is asked to keep Edric from attending a legal hearing until his supporters have agreed on a unified position. The person asking is concerned for his safety. The request is not absurd. The palace is tense, and a young claimant can be used by people who speak in his name.
@@ -184,7 +184,7 @@ She does not choose his answer for him. She tells him what she fears, then asks 
 
 ### 14. Veyra Sorn — The assembly that refused her words
 
-**Character ID:** \`veyra_sorn\`  
+**Character ID:** `veyra_sorn`  
 **Story:** The Assembly That Refused Her Words
 
 Veyra prepares a statement for the Blackfen households. A representative asks her to declare that every family supports an immediate refusal of the noble grain levy. The claim would give the movement a simple message. The assembly does not agree.
@@ -197,7 +197,7 @@ She can issue a statement limited to the households that have consented, call an
 
 ### 15. King Aldric III — The record that survives the King
 
-**Character ID:** \`aldric_iii\`  
+**Character ID:** `aldric_iii`  
 **Story:** The Record That Survives the King
 
 This is a historical reconstruction packet, not a new point-of-view scene. No posthumous action or new private thought is assigned to Aldric. The present-day characters compare the established instruments, witness accounts and surviving administrative records that describe his constitutional practice.
@@ -210,7 +210,7 @@ Aldric's legacy can be used to defend continuity, but it cannot be expanded beyo
 
 ### 16. Queen Marielle Valemont — The portrait and the caption
 
-**Character ID:** \`marielle_valemont\`  
+**Character ID:** `marielle_valemont`  
 **Story:** The Portrait and the Caption
 
 This is a historical-memory scene. Marielle is deceased; she receives no new private thought, action or secret policy. Isolde stands before an established portrait while a clerk prepares a public caption that calls her mother the unbroken guardian of the Valemont tradition.
@@ -223,7 +223,7 @@ She can use the traditional wording, publish the narrower source-based descripti
 
 ### 17. Magister Lysa Quill — The charter after the emergency
 
-**Character ID:** \`lysa_quill\`  
+**Character ID:** `lysa_quill`  
 **Story:** The Charter after the Emergency
 
 A municipal charter permits the city to levy a temporary toll for bridge repair. The emergency has ended, but the toll remains in the account. The treasury argues that the money is needed for a second repair. The merchants argue that the temporary measure has become an unapproved permanent tax.
@@ -236,7 +236,7 @@ The simplest answer would be to defend the charter in general terms. Lysa instea
 
 ### 18. High Justiciar Edwyn Marr — The narrow finding
 
-**Character ID:** \`edwyn_marr\`  
+**Character ID:** `edwyn_marr`  
 **Story:** The Narrow Finding
 
 A claimant asks the High Court to declare that a particular royal paper proves the entire succession. Edwyn examines the original available to the court. It proves that an instrument was sealed and entered; it does not include the attached schedule or establish that every condition was met.
@@ -249,7 +249,7 @@ Edwyn can issue a limited authentication, request the missing schedule under con
 
 ### 19. Master Corvin Hale — The physician's line
 
-**Character ID:** \`corvin_hale\`  
+**Character ID:** `corvin_hale`  
 **Story:** The Physician's Line
 
 A court officer asks Corvin to sign a summary that describes Aldric's final illness in the language preferred by the current political faction. Corvin refuses to turn observed symptoms into a diagnosis the medical record cannot support.
@@ -262,7 +262,7 @@ Corvin can submit the complete medical record with its uncertainties, request sw
 
 ### 20. Lady Mirena Vaust — The whisper that arrived incomplete
 
-**Character ID:** \`mirena_vaust\`  
+**Character ID:** `mirena_vaust`  
 **Story:** The Whisper That Arrived Incomplete
 
 A palace informant reports that a messenger met a clerk after the guard rotation. The meeting is confirmed by two observations. The content of the conversation is not. A rival asks Mirena to authorize an arrest before the clerk leaves the palace.
@@ -275,7 +275,7 @@ She can increase observation without detention, question the clerk under an auth
 
 ### 21. Captain Maeron Dusk — The guard who would not choose a King
 
-**Character ID:** \`maeron_dusk\`  
+**Character ID:** `maeron_dusk`  
 **Story:** The Guard Who Would Not Choose a King
 
 Two royal messengers arrive with instructions that appear to conflict. Both carry seals that the gate officer recognizes. One requests a change to the inner watch; the other says the old rotation must remain until the order is confirmed. The guards ask Maeron which claimant they should obey.
@@ -288,7 +288,7 @@ He can maintain the existing rotation while the chancery verifies the conflict, 
 
 ### 22. Lord Chamberlain Othric Pell — The schedule that opened a door
 
-**Character ID:** \`othric_pell\`  
+**Character ID:** `othric_pell`  
 **Story:** The Schedule That Opened a Door
 
 A petitioner arrives while the chamber schedule is already full. The household protocol says the next audience begins after the council. The petitioner carries a document whose deadline is that same day. Othric's first response is to protect the sequence: if every person can interrupt the schedule, the palace loses its order.
@@ -301,7 +301,7 @@ He can correct the category and arrange a limited audience, preserve the schedul
 
 ### 23. Edrin Vale — The arms that could not answer
 
-**Character ID:** \`edrin_vale\`  
+**Character ID:** `edrin_vale`  
 **Story:** The Arms That Could Not Answer
 
 A heraldic roll contains two descriptions of the same house. One appears on a later copy; the other is on a damaged original. A claimant asks Edrin to declare which description proves superior rank. Edrin explains that heraldry can authenticate a recorded armorial fact but cannot decide moral worth or the legal effect of every succession instrument.
@@ -312,7 +312,7 @@ He compares the inks, the seals and the copy history. The damaged original suppo
 
 ### 24. Master Severic Nhal — The channel that left a trace
 
-**Character ID:** \`severic_nhal\`  
+**Character ID:** `severic_nhal`  
 **Story:** The Channel That Left a Trace
 
 A commercial intermediary asks Severic to move a debt instrument through a different chain of hands. The proposed route would reduce the chance that one clerk can reconstruct the obligation, but it introduces another courier and another record. Severic notices that the intermediary has mistaken secrecy for absence.

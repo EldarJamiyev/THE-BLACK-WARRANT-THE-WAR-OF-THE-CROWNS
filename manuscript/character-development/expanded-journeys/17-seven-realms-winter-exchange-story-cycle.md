@@ -11,7 +11,7 @@ This cycle begins when several courts independently receive requests that cannot
 
 ### 1. King Rovan III — The watch that did not ask for glory
 
-**Character ID:** \`rovan_iii\`  
+**Character ID:** `rovan_iii`  
 **Story:** The Watch That Did Not Ask for Glory
 
 A northern report reaches Rovan with a clean total and a vague recommendation to increase the levy. He asks which part of the Monolith watch is failing. The officer's answer is not a single shortage: one post needs provisions, one route needs a repair, and another has enough men but not enough dry shelter to keep them fit for duty.
@@ -24,7 +24,7 @@ Rovan can authorize a narrowly targeted resupply, call the Northern Assembly to 
 
 ### 2. Emperor Darius Varkhan — The order that returned with measurements
 
-**Character ID:** \`darius_varkhan\`  
+**Character ID:** `darius_varkhan`  
 **Story:** The Order That Returned with Measurements
 
 An imperial road decree comes back from a provincial office with a schedule, measurements and a refusal to certify one section. The clerk who drafted the decree calls the refusal obstruction. Darius asks the roadwright to explain the missing work. The answer is plain: the bridge foundation has not cured, the approach needs drainage and the local labour contract does not cover the proposed night shift.
@@ -37,7 +37,7 @@ He chooses the inspection and asks that the inspector report to the provincial o
 
 ### 3. Great Khan Arslan Temur — The council that had no single voice
 
-**Character ID:** \`arslan_temur\`  
+**Character ID:** `arslan_temur`  
 **Story:** The Council That Had No Single Voice
 
 A confederated council receives a request to guarantee a caravan route. The larger clans can provide riders, but a smaller clan says the proposed route crosses the water share on which its winter animals depend. The senior advisers urge Arslan to announce the guarantee first and settle the details later.
@@ -50,7 +50,7 @@ Arslan can guarantee the route only after the water compact is revised, provide 
 
 ### 4. Empress Yseld Avarenne — The pass that could not be bought twice
 
-**Character ID:** \`yseld_avarenne\`  
+**Character ID:** `yseld_avarenne`  
 **Story:** The Pass That Could Not Be Bought Twice
 
 An Ashen envoy offers to fund a new gallery through the Avarran highlands. The price includes a clause granting imperial control over the route until the cost is recovered. The Pass Council objects that the road would be built on Avarran land under a jurisdiction the Empress has not agreed to transfer.
@@ -63,7 +63,7 @@ Yseld can reject the offer, negotiate a loan with Avarran control and defined re
 
 ### 5. Empress Talia Ordel — The floodgate that saved one bank
 
-**Character ID:** \`talia_ordel\`  
+**Character ID:** `talia_ordel`  
 **Story:** The Floodgate That Saved One Bank
 
 A river gauge reports a rise that threatens a lower bank. The first proposal is to close a sluice and protect the imperial warehouse. Hesper's measurements show that the closure will send more water toward fields downstream. Jorin reports that the barge channel will narrow if the gate remains closed. Cassander says the treasury cannot absorb another damaged shipment.
@@ -76,7 +76,7 @@ She can protect the warehouse and fund downstream relief, open the gate in stage
 
 ### 6. Sea-Empress Ysra Hald — The fleet that refused a proud route
 
-**Character ID:** \`ysra_hald\`  
+**Character ID:** `ysra_hald`  
 **Story:** The Fleet That Refused a Proud Route
 
 A captain refuses a scheduled crossing, citing a change in shoal depth. The admiralty calls the refusal an insult to the Sea-Empress. Astrid's beacon notes support the captain's account, but the old chart has not been amended. Hakon wants a demonstration that Skeld still controls its sea lanes. Freya says several hulls are already waiting for repairs and that a ceremonial departure will not make them seaworthy.
@@ -89,7 +89,7 @@ She asks Hakon to name which hulls are fit to sail and asks Astrid to identify t
 
 ### 7. Empress Maelin Thornhart — The guest who could not be made innocent
 
-**Character ID:** \`maelin_thornhart\`  
+**Character ID:** `maelin_thornhart`  
 **Story:** The Guest Who Could Not Be Made Innocent
 
 A household seeks sanctuary under Guest Right. The guests arrive with an armed escort and a history of a border dispute. The wayhouse can shelter the family, but not the entire escort. Brennan insists that the forest boundary must be respected. Rowena warns that closing the road will interrupt a timber contract. Sela asks whether the wounded among the party can be treated without exposing other patients to danger.
@@ -100,7 +100,7 @@ Maelin refuses to call the guests innocent merely because they have requested re
 
 ### 8. Grand Constable Hadran Keld — The army behind the number
 
-**Character ID:** \`hadran_keld\`  
+**Character ID:** `hadran_keld`  
 **Story:** The Army Behind the Number
 
 A request arrives for a large detachment to support the northern watch. Hadran reads the proposal and asks where the troops will sleep, what they will eat, how the road will bear their wagons and which garrisons will be left below their required strength. The staff has counted the army as though every soldier were available for a single task.
@@ -111,7 +111,7 @@ He cannot simply refuse the request; the watch matters. He also cannot pretend t
 
 ### 9. Empress Seraphine Varkhan — The favour that could not be repaid
 
-**Character ID:** \`seraphine_varkhan\`  
+**Character ID:** `seraphine_varkhan`  
 **Story:** The Favour That Could Not Be Repaid
 
 A court patron asks Seraphine to recommend an appointment for a relative of the imperial household. The candidate is capable, but the record is incomplete and another official has served the province longer. The patron describes the recommendation as a small favour. Seraphine knows that a favour made in public becomes an obligation in private.
@@ -122,7 +122,7 @@ She can refuse the recommendation, ask for a comparative review, or support the 
 
 ### 10. Prince Nadir Varkhan — The saving that closed a road
 
-**Character ID:** \`nadir_varkhan\`  
+**Character ID:** `nadir_varkhan`  
 **Story:** The Saving That Closed a Road
 
 Nadir proposes reducing the maintenance allocation for a remote road. The treasury calculation is correct: the road carries less trade than the southern route and has a higher cost per cart. A provincial letter arrives with a different account. The road is the only route by which two communities can reach the winter physician and the store where their grain is held.
@@ -135,7 +135,7 @@ He can preserve the full allocation, fund only the critical bridge and drainage 
 
 ### 11. Marshal Severan Korr — The march that stopped at its limit
 
-**Character ID:** \`severan_korr\`  
+**Character ID:** `severan_korr`  
 **Story:** The March That Stopped at Its Limit
 
 A political officer asks Severan to keep an imperial column moving after the transport animals have fallen behind. The map shows the next halt within reach. The quartermaster says the feed and water for the animals will not last the full movement. The marshal can continue and risk losing the transport capacity, halt and preserve the column, or divide the force so that the forward element reaches the destination while the remainder maintains the supply chain.
@@ -148,7 +148,7 @@ He recommends the halt and a revised timetable. He expects the decision to be cr
 
 ### 12. Vaelora Varkhan — The clause that outlived its purpose
 
-**Character ID:** \`vaelora_varkhan\`  
+**Character ID:** `vaelora_varkhan`  
 **Story:** The Clause That Outlived Its Purpose
 
 A junior clerk asks Vaelora to explain why an old court clause is still copied into appointment papers. Vaelora remembers the court before Darius's conquests and can explain the reason the clause once served. She also sees that the conditions which made it useful have changed.
@@ -161,7 +161,7 @@ She can preserve the clause with an explanation, recommend a review by the appro
 
 ### 13. Princess Amara Garam — The relief that survived the road
 
-**Character ID:** \`amara_garam\`  
+**Character ID:** `amara_garam`  
 **Story:** The Relief That Survived the Road
 
 Amara visits an outer valley where the grain store is still full, but the road is not. The local official says the relief is already provided because the bags were counted at the storehouse. Amara asks the residents whether anyone has received them. The answer is no. The road is blocked by a failed sledge ramp, and the local team does not have the spare timber to repair it.
@@ -172,7 +172,7 @@ She can arrange a smaller hand-carried delivery, request a sledge repair under t
 
 ### 14. Prince Orren Thornhart — The heir who stayed behind the line
 
-**Character ID:** \`orren_thornhart\`  
+**Character ID:** `orren_thornhart`  
 **Story:** The Heir Who Stayed Behind the Line
 
 A forest watch reports a fire risk near a boundary trench. Orren wants to ride to the front and help the men who are clearing the approach. His advisers tell him that an heir should be seen taking the danger personally. The forester points out that the firebreak must be cut from the safe side; a second group needs to protect the water stores.
@@ -183,7 +183,7 @@ Orren can join the front work, supervise the second group, or ask the forest war
 
 ### 15. Saran Temur — The fair share that failed a family
 
-**Character ID:** \`saran_temur\`  
+**Character ID:** `saran_temur`  
 **Story:** The Fair Share That Failed a Family
 
 Saran audits a seasonal water distribution record. Every clan received the proportion specified in the old compact. A small household nevertheless has less water than it needs because the count of animals was updated after the last meeting and the change did not reach the clerk who maintains the schedule.
@@ -196,7 +196,7 @@ Saran can correct the current share, call for a review of the whole distribution
 
 ### 16. Eira Hald — The chart that admitted its blank
 
-**Character ID:** \`eira_hald\`  
+**Character ID:** `eira_hald`  
 **Story:** The Chart That Admitted Its Blank
 
 A navigator brings Eira a chart marked with a clear line through a shoal area. The line has been copied from an older map. Astrid's soundings from the latest watch contradict part of it. The admiralty wants the chart left unchanged until a formal update can be issued; the pilots want a warning placed on every copy immediately.
@@ -209,7 +209,7 @@ She can issue a provisional chart with a warning, close the route pending verifi
 
 ### 17. Marquess Valric Thornwall — The village beneath autonomy
 
-**Character ID:** \`valric_thornwall\`  
+**Character ID:** `valric_thornwall`  
 **Story:** The Village Beneath Autonomy
 
 Valric is asked to endorse a northern defence statement in the name of the Marches. A village representative objects that the statement commits local carts and labour without naming the compensation or the duration. The court calls the objection petty. Valric recognizes the danger: an autonomy charter that can be ignored whenever a central power is frightened is not autonomy.
@@ -220,7 +220,7 @@ He can negotiate a specific contribution with a written end date, ask the Marche
 
 ### 18. Jarl Torsten Frostmane — The levy family
 
-**Character ID:** \`torsten_frostmane\`  
+**Character ID:** `torsten_frostmane`  
 **Story:** The Levy Family
 
 A Jarl's council agrees that the northern watch must be maintained. The disagreement begins when the levy list is read aloud. One household has already supplied a watchman; another is asked to provide a second member while its first is still away. A third household says it can contribute carts but not people.
@@ -231,7 +231,7 @@ Torsten can hold the levy to the current rotation, request an assembly to revise
 
 ### 19. Vizier Zahra al-Khalid — The treaty with a missing remedy
 
-**Character ID:** \`zahra_khalid\`  
+**Character ID:** `zahra_khalid`  
 **Story:** The Treaty with a Missing Remedy
 
 A draft agreement offers a supply corridor in exchange for a fixed payment. Zahra reads the payment clause and asks what happens if the road is closed, the cargo is delayed or one party cannot perform. The negotiator says that a treaty should be written in confident language, not filled with doubts.

@@ -13,7 +13,7 @@ The cycle is deliberately intimate. Its dramatic centre is not whether House Gar
 
 ### 1. Eldar Garamov — The third account
 
-**Character ID:** \`eldar_garamov\`  
+**Character ID:** `eldar_garamov`  
 **Scene:** The Third Account
 
 The first account gives the amount held in the granary. The second gives the amount promised to the winter contract. The third, prepared by a clerk who has never travelled below the Ward in hard weather, subtracts one from the other and calls the remainder available.
@@ -28,7 +28,7 @@ The scene gives Eldar a difficult but fitting choice: he can reserve more stores
 
 ### 2. Aliya Jamiyeva — The names that the ledger omitted
 
-**Character ID:** \`aliya_jamiyeva\`  
+**Character ID:** `aliya_jamiyeva`  
 **Scene:** The Names That the Ledger Omitted
 
 Aliya finds three households compressed into one line. The clerk has not falsified the total; he has treated a shared store-room as a single household. The women who brought the petition are not asking for a larger allowance. They are asking that the record recognise who actually lives there, who has dependants and who can reach the distribution point.
@@ -43,7 +43,7 @@ She can order a provisional household split with a later audit, pause the alloca
 
 ### 3. Serella Garamov — The copy with the wrong fold
 
-**Character ID:** \`serella_garamov\`  
+**Character ID:** `serella_garamov`  
 **Scene:** The Copy with the Wrong Fold
 
 A messenger brings a copy of a parish instrument whose seal appears intact. The fold crosses a line that should have remained visible when the document was closed. Serella does not call it a forgery. She places the copy beside the Register, asks who handled it, and requests the source from which it was copied.
@@ -58,7 +58,7 @@ Serella may certify only the verified portions and preserve the disputed clause,
 
 ### 4. Cassian Garamov — The seat kept for him
 
-**Character ID:** \`cassian_garamov\`  
+**Character ID:** `cassian_garamov`  
 **Scene:** The Seat Kept for Him
 
 At supper, a place is set for Cassian before he arrives. The servant who does it is not signalling secret knowledge; it is an old household habit. Cassian notices the ordinary kindness and feels its weight more sharply than a reprimand. He can still sit among the family. He can still make them laugh. The silver in the locked chest has not changed the childhood memories he genuinely shares with them, but it has changed what he does with the present.
@@ -71,7 +71,7 @@ He has three possible directions, none of them a clean absolution. He can begin 
 
 ### 5. Cedric Ravenshield — The empty place on the roll
 
-**Character ID:** \`cedric_ravenshield\`  
+**Character ID:** `cedric_ravenshield`  
 **Scene:** The Empty Place on the Roll
 
 The muster clerk reports that a company can be made available for the next movement. Cedric asks for the names behind the total. One man is recovering; another has been assigned to the gate; a third is carrying a message whose return is not yet confirmed. The paper has counted all three as available because none is formally absent.
@@ -86,7 +86,7 @@ Cedric can preserve the current recovery rotation and offer a narrower detachmen
 
 ### 6. Garran Holt — The latch that remembered a hand
 
-**Character ID:** \`garran_holt\`  
+**Character ID:** `garran_holt`  
 **Scene:** The Latch That Remembered a Hand
 
 A gate latch is found out of its usual position. The morning watch says the postern was secure; the night watch says it was closed when they left. The castellan is asked to declare whether someone attempted entry. Garran refuses to turn a mechanical observation into an accusation.
@@ -99,7 +99,7 @@ Garran can treat the incident as a correctable procedural breach, suspend the po
 
 ### 7. Harlan Wycliffe — The road behind the number
 
-**Character ID:** \`harlan_wycliffe\`  
+**Character ID:** `harlan_wycliffe`  
 **Scene:** The Road Behind the Number
 
 A dispatch order lists a load that fits the sledge capacity on paper. Harlan visits the yard and finds the axle rating was copied from the earlier inspection, before a repair was completed. The sledge may be safe at the lower load; it has not been certified for the requested one.
@@ -112,7 +112,7 @@ Harlan can reduce the load and make two journeys, wait for a full inspection, or
 
 ### 8. Ysabet Marlowe — The honest deficit
 
-**Character ID:** \`ysabet_marlowe\`  
+**Character ID:** `ysabet_marlowe`  
 **Scene:** The Honest Deficit
 
 Ysabet's treasury sheet balances. The cash is present, the payroll is recorded and the winter contract is valid. The problem is that the contract falls due before a pledged payment can arrive. A courtier proposes that she list the pledge as received revenue so the public report will show no shortfall.
@@ -125,7 +125,7 @@ She can draw down the lawful reserve, renegotiate the delivery schedule, or refu
 
 ### 9. Mistress Elowen — The bed that cannot be promised twice
 
-**Character ID:** \`mistress_elowen\`  
+**Character ID:** `mistress_elowen`  
 **Scene:** The Bed That Cannot Be Promised Twice
 
 Two patients are brought to the infirmary. One is a Banner member recovering from a serious wound; the other is a carter with a fever and a worsening cough. The officer who brought the soldier assumes rank should settle the order. Elowen asks for the symptoms, examines both, and makes the triage decision from clinical need.
@@ -138,7 +138,7 @@ She can keep the soldier under observation and move the carter to a separate war
 
 ### 10. Lucien Veyne — The model that lost a road
 
-**Character ID:** \`lucien_veyne\`  
+**Character ID:** `lucien_veyne`  
 **Scene:** The Model That Lost a Road
 
 Lucien's route model predicts that a relief cart can reach a parish before the next watch. The calculation is correct for the distances entered. A local courier reports that one bridge is passable for foot traffic but not loaded carts. The model has not made an arithmetic error. It has used the wrong assumption.
@@ -151,7 +151,7 @@ Lucien can remove the bridge from the route and recalculate, dispatch a surveyor
 
 ### 11. Odran Voss — The warning that stopped at the door
 
-**Character ID:** \`odran_voss\`  
+**Character ID:** `odran_voss`  
 **Scene:** The Warning That Stopped at the Door
 
 A source sends a warning about a courier's irregular route. The message is specific enough to investigate, but it identifies no confirmed handler and provides no independent corroboration. Odran can see why an ambitious officer would want to call the warning a conspiracy. He also knows how easily a frightened court turns a useful uncertainty into a verdict.
@@ -164,7 +164,7 @@ Odran can keep the source protected and conduct a quiet check, request a second 
 
 ### 12. Kael Draven — The charge that returned
 
-**Character ID:** \`kael_draven\`  
+**Character ID:** `kael_draven`  
 **Scene:** The Charge That Returned
 
 On a training day, Kael sets a pursuit exercise with a clear objective: take the hill marker and return the whole file before the signal ends. The first run succeeds at the marker and fails on the return. The rear group reaches the yard late, tired and separated. Kael is pleased by the speed of the vanguard, then sees that the exercise has rewarded the wrong thing.
@@ -177,7 +177,7 @@ He can keep the speed standard and penalize the rear file, change the signal and
 
 ### 13. Aldwin Crowe — The line that stayed blank
 
-**Character ID:** \`aldwin_crowe\`  
+**Character ID:** `aldwin_crowe`  
 **Scene:** The Line That Stayed Blank
 
 A young Banner member asks Aldwin to add a name to an old founding list. The name appears in a later copy but not in the surviving earlier register. Aldwin recognizes the temptation to close the gap. A complete list looks like a stronger legacy. An honest record admits what cannot be confirmed.
@@ -190,7 +190,7 @@ Aldwin can append the later copy with its provenance, leave the entry open pendi
 
 ### 14. Dame Seraphine Ashford — The escort that did not become a threat
 
-**Character ID:** \`seraphine_ashford\`  
+**Character ID:** `seraphine_ashford`  
 **Scene:** The Escort That Did Not Become a Threat
 
 A relief wagon must cross a crowded yard where a group of petitioners is waiting. A mounted escort asks for a clear lane and suggests that the horses should advance until the crowd moves. Seraphine sees the practical danger: a frightened animal in a compressed crowd can injure people even without a deliberate strike.
@@ -203,7 +203,7 @@ She can halt the wagon until the corridor is clear, use a foot escort to guide i
 
 ### 15. Hadrik Stonehand — The blade returned to the bench
 
-**Character ID:** \`hadrik_stonehand\`  
+**Character ID:** `hadrik_stonehand`  
 **Scene:** The Blade Returned to the Bench
 
 A Banner member brings a blade back because its grip has loosened after repeated use. He is embarrassed and expects Hadrik to blame him for poor care. Hadrik examines the fitting and finds that the repair is sound for ordinary practice but not for the strain of the work the soldier was assigned.
@@ -216,7 +216,7 @@ He may replace the fitting and mark the blade for inspection, issue a different 
 
 ### 16. Toğrul Garamov — The order to remain outside
 
-**Character ID:** \`togrul_garamov\`  
+**Character ID:** `togrul_garamov`  
 **Scene:** The Order to Remain Outside
 
 A disturbance in the outer yard draws Toğrul toward the gate. He sees a familiar servant carrying a bundle and notices an unfamiliar guard trying to stop him. Toğrul's first impulse is to make the problem end with force. He knows he can do that. He also knows Eldar has not given him an order and that the gate belongs to Garran's security responsibility.
@@ -229,7 +229,7 @@ The guard is embarrassed. The servant is angry. Toğrul dislikes the delay, but 
 
 ### 17. Vane Garamov — The question that returns
 
-**Character ID:** \`vane_garamov\`  
+**Character ID:** `vane_garamov`  
 **Scene:** The Question That Returns
 
 Vane sits with a young household member who has repeated a story heard in the corridor. The story is confident and incomplete. Vane does not supply a new lesson or claim a former office. He draws only on the two established lessons that shape his place in the household: the lesson of his ninth year and the lesson of his fourteenth.

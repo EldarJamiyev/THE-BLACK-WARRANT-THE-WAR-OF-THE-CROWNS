@@ -11,7 +11,7 @@ The cycle follows people who do not control the crowns but whose decisions deter
 
 ### 1. Voivode Dragomir Vuković — Three requests before the river rises
 
-**Character ID:** \`dragomir_vukovic\`  
+**Character ID:** `dragomir_vukovic`  
 **Story:** Three Requests before the River Rises
 
 The Marcher assembly receives three petitions before the river changes. One town wants patrol boats; another wants its flood wall repaired; the third refuses to lend harvest barges to an imperial convoy. Dragomir has enough authority to call the meeting, but not enough contributed resources to make all three demands real.
@@ -24,7 +24,7 @@ He can propose a shared watch with named contributions, prioritize the flood rep
 
 ### 2. Tumar Bek — The smaller clan's empty trough
 
-**Character ID:** \`tumar_bek\`  
+**Character ID:** `tumar_bek`  
 **Story:** The Smaller Clan's Empty Trough
 
 A smaller clan sends a representative to Tumar with a complaint about its winter water share. The agreement is clear. The well is not. The number of animals using it has changed since the last count, and the cistern's maintenance was delayed. The representative asks Tumar to grant an emergency share before the animals are driven to another clan's pasture.
@@ -37,7 +37,7 @@ Tumar may mediate a temporary share, call the confederation for a full revision,
 
 ### 3. Renna Vale — The gallery that had to be measured twice
 
-**Character ID:** \`renna_vale\`  
+**Character ID:** `renna_vale`  
 **Story:** The Gallery That Had to Be Measured Twice
 
 Renna's team completes a retaining arch above a high pass. The military inspector wants the road opened. The mason says the mortar has not reached the required condition, while the surveyor identifies a drainage line that may direct thaw-water toward the lower footing.
@@ -50,7 +50,7 @@ She can certify a narrower path that avoids the unfinished section, wait until t
 
 ### 4. Jorin Vass — The river report that contradicted the gauge
 
-**Character ID:** \`jorin_vass\`  
+**Character ID:** `jorin_vass`  
 **Story:** The River Report That Contradicted the Gauge
 
 The gauge says the river is safe for the planned barge draft. The pilots report a changed current at the bend. A convoy captain insists that the measured water level should settle the matter. Jorin takes a small inspection boat with the local pilot and sees the problem: the level is adequate, but a new deposit has altered the channel.
@@ -61,7 +61,7 @@ He does not claim that the gauge is useless. It has measured what it was built t
 
 ### 5. Mina Pell — The small carrier's credit
 
-**Character ID:** \`mina_pell\`  
+**Character ID:** `mina_pell`  
 **Story:** The Small Carrier's Credit
 
 A small transport house asks Mina to extend credit for a grain shipment. The cargo has been contracted, but the buyer's royal note is backed by a contested claimant's promise. The carrier has already paid the crew and hired the animals. Refusal may bankrupt the household; acceptance may turn Mina's guild into the creditor of a claim that no court has recognized.
@@ -72,7 +72,7 @@ She visits the loading yard and asks what part of the cargo is already insured. 
 
 ### 6. Sela Fen — The field hospital without a heraldic gate
 
-**Character ID:** \`sela_fen\`  
+**Character ID:** `sela_fen`  
 **Story:** The Field Hospital without a Heraldic Gate
 
 Two men reach the field infirmary. One wears a noble surcoat and can speak; the other has no visible badge and is barely conscious. A retainer asks Sela to treat the noble first because his household can pay. Sela asks the physician's assistant to record the injuries and begins triage according to clinical urgency.
@@ -85,7 +85,7 @@ She can move the less urgent patient to a separate room, request more supplies f
 
 ### 7. Prince Corin Avarenne — The road that crossed a charter
 
-**Character ID:** \`corin_avarenne\`  
+**Character ID:** `corin_avarenne`  
 **Story:** The Road That Crossed a Charter
 
 Corin supports a new pass road that would shorten the journey to a highland settlement. The engineer's line crosses land held under a local charter. The road is technically possible. The charter's owner argues that the route would divide a grazing area and create a new toll without consent.
@@ -96,7 +96,7 @@ Corin tells the council that modernization will not be achieved by ignoring the 
 
 ### 8. Chancellor Mira Solen — The clause that left room to act
 
-**Character ID:** \`mira_solen\`  
+**Character ID:** `mira_solen`  
 **Story:** The Clause That Left Room to Act
 
 Mira reviews a draft agreement between the Pass Council and a road contractor. The contract is detailed about the fee and vague about who will repair the road if the new work damages an older retaining wall. The contractor says that the clause can be settled later. Mira asks what happens if the damage occurs before the next meeting.
@@ -107,7 +107,7 @@ She can require a performance bond, split the contract into inspected stages, or
 
 ### 9. High Steward Cassander Ordel — The treasury with a river outside
 
-**Character ID:** \`cassander_ordel\`  
+**Character ID:** `cassander_ordel`  
 **Story:** The Treasury with a River Outside
 
 A guild strike slows barge traffic. The treasury reports a shortfall in toll receipts. A court adviser proposes using a royal requisition to move grain through the delta. Cassander knows that requisitioning the barges may move the cargo once while damaging the trade system that pays for future transport.
@@ -118,7 +118,7 @@ His sister's policy is to preserve river commerce; Verena Bargewell is asking fo
 
 ### 10. Guildmistress Verena Bargewell — The emergency shipment that still had a price
 
-**Character ID:** \`verena_bargewell\`  
+**Character ID:** `verena_bargewell`  
 **Story:** The Emergency Shipment That Still Had a Price
 
 A district asks Verena to release grain barges immediately. The cargo is already insured and scheduled for a different buyer. The guild can divert it, but the original contract includes a penalty. A civic representative says that emergency relief should take priority over a private contract. Verena asks who will pay the crew if the guild absorbs the loss.
@@ -129,7 +129,7 @@ She can divert a portion and negotiate a public guarantee, refuse until payment 
 
 ### 11. High Admiral Hakon Strom — The fleet that existed only on paper
 
-**Character ID:** \`hakon_strom\`  
+**Character ID:** `hakon_strom`  
 **Story:** The Fleet That Existed Only on Paper
 
 The admiralty presents a register of vessels available for a patrol. Hakon asks how many have crews, sound hulls, seasoned spars and sufficient stores. The quartermaster gives a smaller number. A political officer says the register is the official record and should be enough.
@@ -140,7 +140,7 @@ Hakon refuses to send unready ships simply to make the fleet appear larger. He c
 
 ### 12. Shipwright-Matron Freya Skarsdottir — The hull that needed another season
 
-**Character ID:** \`freya_skarsdottir\`  
+**Character ID:** `freya_skarsdottir`  
 **Story:** The Hull That Needed Another Season
 
 A new hull is scheduled for launch. The timber looks finished to a visiting official, but Freya finds that one section has not seasoned as expected. The admiral wants the vessel included in the next fleet muster. Freya says that a launch date is not a measurement of seaworthiness.
@@ -151,7 +151,7 @@ She can refuse the launch, approve a restricted test under controlled conditions
 
 ### 13. Duchess-Consort Helena of Veyrmark — The guest who arrived under two seals
 
-**Character ID:** \`helena_veyrmark\`  
+**Character ID:** `helena_veyrmark`  
 **Story:** The Guest Who Arrived under Two Seals
 
 Two delegations arrive at Silvercross with safe-conduct papers that use different forms of address. One believes the other has received a superior place in the audience schedule. Helena's chamberlain asks her to choose which document is valid. The question is not merely ceremonial: the wrong answer may be interpreted as Veyrmark taking sides.
@@ -162,7 +162,7 @@ Helena checks the order of receipt, the safe-conduct terms and the neutrality st
 
 ### 14. Master Banker Albrecht Silvermint — The assay that contradicted the title
 
-**Character ID:** \`albrecht_silvermint\`  
+**Character ID:** `albrecht_silvermint`  
 **Story:** The Assay That Contradicted the Title
 
 A claimant's agent offers a chest of coin as collateral for a loan. The official description states a high silver content. Albrecht's assay shows a lower standard. The agent insists that the coins are accepted in the capital and should be valued at their face amount.
@@ -173,7 +173,7 @@ Albrecht asks whether the coins are legal tender, whether the loan is secured by
 
 ### 15. Arch-Prelate Solon Vane — The doctrine before the person at the door
 
-**Character ID:** \`arch_prelate_solon\`  
+**Character ID:** `arch_prelate_solon`  
 **Story:** The Doctrine before the Person at the Door
 
 A refugee arrives at a church gate with a letter that does not satisfy the sanctuary's usual form. The guard asks Solon whether the person should be admitted. Solon believes the Church's jurisdiction must not be reduced to a tool of secular power. He also knows that an exception can be used by people who do not intend to respect the sanctuary.
@@ -184,7 +184,7 @@ He can grant temporary shelter while the letter is authenticated, refuse entry u
 
 ### 16. Abbess Celeste Morn — The mercy that counted the beds
 
-**Character ID:** \`sister_celeste_morn\`  
+**Character ID:** `sister_celeste_morn`  
 **Story:** The Mercy That Counted the Beds
 
 Celeste's almonry receives more requests than it can meet. One family needs shelter, another needs a winter meal and a third asks for medicine that the infirmary does not have in stock. The volunteers want Celeste to promise that the abbey will take all three. She asks how many beds are free, how much grain remains and whether the physician can provide the requested care.
@@ -197,7 +197,7 @@ Celeste refuses to call a promise merciful if the promise cannot be kept. She re
 
 ### 17. Lord Brennan Oakhart — The forest that was not empty
 
-**Character ID:** \`brennan_oakhart\`  
+**Character ID:** `brennan_oakhart`  
 **Story:** The Forest That Was Not Empty
 
 A timber survey marks a section of woodland as unused. Brennan knows that the map shows tree cover, not the households that gather fuel, the paths used by local workers or the boundary where Guest Right must be observed. Rowena presents a contract that would provide silver for the winter. Brennan asks who measured the harvest's sustainable limit.
@@ -208,7 +208,7 @@ He can refuse the concession, approve a limited cut with local oversight, or pro
 
 ### 18. Mistress Rowena Briar — The charcoal contract that ate its source
 
-**Character ID:** \`rowena_briar\`  
+**Character ID:** `rowena_briar`  
 **Story:** The Charcoal Contract That Ate Its Source
 
 Rowena receives an order for more smelting charcoal. The price is attractive, and the guild can meet it by increasing output. The foresters warn that the proposed harvest would cut the stands needed for next season's supply. The foundry says it cannot lower production without breaking a military contract.
@@ -219,7 +219,7 @@ Rowena can accept the order and secure immediate silver, negotiate a smaller vol
 
 ### 19. Provost Gideon of the River Ford — The town that had not voted
 
-**Character ID:** \`gideon_marches\`  
+**Character ID:** `gideon_marches`  
 **Story:** The Town That Had Not Voted
 
 Gideon presents a resolution to the Marcher assembly. The document says that the free towns have agreed to a common patrol. A representative points out that two towns sent observers, not voting delegates. Gideon has not deliberately falsified the record; he copied a summary that used the word *attended* where it should have said *approved*.
@@ -230,7 +230,7 @@ He can withdraw the resolution, amend it to list the actual supporters, or reque
 
 ### 20. Castellan Boren Kael — The load that broke the schedule
 
-**Character ID:** \`boren_kael\`  
+**Character ID:** `boren_kael`  
 **Story:** The Load That Broke the Schedule
 
 A sledge train is ready to leave Wolfhaven. The manifest says the cargo is within capacity. Boren weighs the loads and finds that two axles are carrying more than the inspected limit. The officer who assembled the train says the total mass is correct. Boren explains that the weight is distributed unevenly and that the steep descent will make the rear sledge pull against the front.
@@ -241,7 +241,7 @@ He can reduce each load and send a second train, transfer the heavy goods to a s
 
 ### 21. Stewardess Maren Coldwell — The seal outside the frontier
 
-**Character ID:** \`maren_coldwell\`  
+**Character ID:** `maren_coldwell`  
 **Story:** The Seal Outside the Frontier
 
 An envoy arrives at Frostgate Outer Hall with a royal seal and an incomplete cargo writ. The envoy insists that the seal should be enough to admit the goods. Maren explains that the Closed Frontier requires both valid authority and a complete manifest. She does not deny the envoy's rank. She refuses to let rank replace the missing document.
@@ -252,7 +252,7 @@ The guard captain asks whether to send the envoy away. Maren offers a lawful alt
 
 ### 22. Archivist Qadir al-Senn — The totals that agreed
 
-**Character ID:** \`qadir_al_senn\`  
+**Character ID:** `qadir_al_senn`  
 **Story:** The Totals That Agreed
 
 Two provincial reports show the same tax total. The imperial summary treats them as corroboration. Qadir examines the categories and discovers that one report counts a bridge toll under transport revenue while the other records it as a local levy. The totals agree because the categories have been rearranged.
@@ -263,7 +263,7 @@ He cannot say that a clerk has stolen anything. He can say that the two reports 
 
 ### 23. Foreman Varek Ironlung — The shift that stopped before the roof
 
-**Character ID:** \`varek_ironlung\`  
+**Character ID:** `varek_ironlung`  
 **Story:** The Shift That Stopped before the Roof
 
 A worker notices a change in the sound of the mine gallery. The shift foreman says the next cart must be filled before the inspection. Varek hears the report and stops the work. The levy captain objects that the foundry cannot meet its order without the ore. Varek asks whether the captain will stand under the same roof.
@@ -274,7 +274,7 @@ The inspection finds a support that needs repair. The delay costs a shift and ma
 
 ### 24. Aga Baysal of the Wells — The well that closed before the caravan
 
-**Character ID:** \`aga_baysal\`  
+**Character ID:** `aga_baysal`  
 **Story:** The Well That Closed before the Caravan
 
 A caravan arrives at a well whose water has become cloudy after maintenance work. The leader asks Aga to open the cistern because the animals have been travelling all day. The well keeper says the water needs to settle and be checked. A clan elder warns that refusing the caravan may create a dispute over hospitality.
@@ -285,7 +285,7 @@ Aga asks for the maintenance record and the witnesses who saw the work. He will 
 
 ### 25. Pass-Lord Davin Cragborn — The toll waiver that had to repair the road
 
-**Character ID:** \`davin_cragborn\`  
+**Character ID:** `davin_cragborn`  
 **Story:** The Toll Waiver That Had to Repair the Road
 
 A group of travellers requests a toll waiver because a landslip has damaged the route. Davin's charter allows a waiver under defined conditions. The tolls also fund maintenance. If he waives every payment without arranging repair funds, the pass becomes less safe for the next travellers.
@@ -296,7 +296,7 @@ He can issue a temporary waiver and draw from the repair reserve, collect a redu
 
 ### 26. Lock-Master Hesper Vane — The gate that could not distinguish a soldier from a field
 
-**Character ID:** \`hesper_vane\`  
+**Character ID:** `hesper_vane`  
 **Story:** The Gate That Could Not Distinguish a Soldier from a Field
 
 An officer requests a sluice adjustment to impede a hostile crossing. Hesper examines the downstream map and sees that the same change will flood low fields. The officer says the fields are outside the military objective. Hesper answers that water does not read maps of military objectives.
@@ -307,7 +307,7 @@ He can refuse the adjustment, propose a smaller change that protects the channel
 
 ### 27. Harbormaster Torbjorn Saltbeard — The manifest with a harmless error
 
-**Character ID:** \`torbjorn_saltbeard\`  
+**Character ID:** `torbjorn_saltbeard`  
 **Story:** The Manifest with a Harmless Error
 
 A merchant vessel's manifest lists one extra crate. The inspector calls it smuggling. The captain says the crate was entered twice because the cargo clerk copied a provisional count into the final sheet. Torbjorn cannot prove the captain is honest from the explanation alone; he also cannot declare guilt from a single mismatch.
@@ -318,7 +318,7 @@ He can hold the vessel for a full inspection, allow the disputed crate to be wei
 
 ### 28. Captain Astrid Kelp-Eye — The beacon that could not ask a fisher to die
 
-**Character ID:** \`astrid_kelp_eye\`  
+**Character ID:** `astrid_kelp_eye`  
 **Story:** The Beacon That Could Not Ask a Fisher to Die
 
 Storm damage has interrupted the oil delivery to a beacon. A fishing skiff offers to carry a small reserve across the shoal. The crew know the local water, but the weather has not settled. The harbour officer says that keeping the beacon dark risks larger ships. Astrid asks whether the skiff can make the route and return before the next change.
@@ -329,7 +329,7 @@ She can keep the beacon closed and warn approaching vessels, send a larger craft
 
 ### 29. Wardeness Brenna Moss — Guest Right with no spare bed
 
-**Character ID:** \`brenna_moss\`  
+**Character ID:** `brenna_moss`  
 **Story:** Guest Right with No Spare Bed
 
 A wayhouse receives more travellers than it can shelter. The last bed is requested by a family with a child who is unwell. A messenger says that a mounted envoy is expected and that the envoy's status should take priority. Brenna checks the room, the food store and the sanctuary rules. She cannot make a second bed appear without taking space from someone already inside.
@@ -340,7 +340,7 @@ She can offer the envoy a place in a nearby barn under safe-conduct, ask another
 
 ### 30. Provost Aldric Bell — The weight that set the price of bread
 
-**Character ID:** \`aldric_bell\`  
+**Character ID:** `aldric_bell`  
 **Story:** The Weight That Set the Price of Bread
 
 A market complaint says that bread has become smaller while the posted price remains unchanged. Aldric checks the public weights. One baker's measure is correct; another's is not; a third has reduced loaf size because flour deliveries have changed. The market wants a single order to restore the old price.
@@ -351,7 +351,7 @@ Aldric asks whether the town has enough flour to enforce the order. The merchant
 
 ### 31. Commander Sorin Blackwater — The scouts who needed relief
 
-**Character ID:** \`sorin_blackwater\`  
+**Character ID:** `sorin_blackwater`  
 **Story:** The Scouts Who Needed Relief
 
 A river-watch report arrives late. It says the scouts have remained on station beyond the planned rotation. The officer who wrote it calls their endurance proof of loyalty. Sorin asks how long their pay and supplies have been delayed. The report does not say.

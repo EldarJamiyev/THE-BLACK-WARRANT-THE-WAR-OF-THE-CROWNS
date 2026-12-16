@@ -11,7 +11,7 @@ The cycle does not arrange a grand tournament and pretend that one duel can sett
 
 ### 1. Ser Garrick Vane — The order with two meanings
 
-**Character ID:** \`garrick_vane\`  
+**Character ID:** `garrick_vane`  
 **Story:** The Order with Two Meanings
 
 Garrick receives a defensive order to protect a claimant's route through a district. The written instruction is lawful within the palace's immediate security remit. Its implementation, however, would move the guard line away from a civilian passage that remains in use. The officer who delivers the order says the district can be cleared by force if necessary.
@@ -24,7 +24,7 @@ He does not challenge the order to prove that he is more honourable than the off
 
 ### 2. Torvan Keld — The watch nobody sang about
 
-**Character ID:** \`torvan_keld\`  
+**Character ID:** `torvan_keld`  
 **Story:** The Watch Nobody Sang About
 
 Torvan expects a challenge from a visiting champion. Instead, he is assigned to an ordinary watch rotation. The post is cold, the report is repetitive and the only interruption is a message that the relief team is delayed. Another warrior jokes that a man with Torvan's reputation should not be standing beside a gate counting carts.
@@ -37,7 +37,7 @@ He can remain and accept the uncelebrated duty, ask for a formal replacement, or
 
 ### 3. Mahir Qadren — The form that could not read a person
 
-**Character ID:** \`mahir_qadren\`  
+**Character ID:** `mahir_qadren`  
 **Story:** The Form That Could Not Read a Person
 
 Mahir studies an opponent's movement and prepares a technical answer. In the practice yard, the opponent changes stance because an old injury makes the expected movement painful. Mahir's notes describe a pattern that no longer applies. He notices the change before the first exchange is over.
@@ -50,7 +50,7 @@ He can continue with a modified exercise, ask the opponent to choose a different
 
 ### 4. Khasar Tegin — The horse that had to return
 
-**Character ID:** \`khasar_tegin\`  
+**Character ID:** `khasar_tegin`  
 **Story:** The Horse That Had to Return
 
 A patrol is asked to take a longer route across open ground. The riders can make the distance, but the remounts have not had enough rest after the previous movement. A commander wants the patrol to arrive before another faction's messenger. Khasar asks for the animals' condition before he agrees.
@@ -63,7 +63,7 @@ He accepts that the report may say the Steppe was slower. He refuses to make the
 
 ### 5. Dame Caelia Varden — The wall that left a way out
 
-**Character ID:** \`caelia_varden\`  
+**Character ID:** `caelia_varden`  
 **Story:** The Wall That Left a Way Out
 
 A highland post reports that a narrow section of the Passchain is blocked by fallen stone. A patrol is still on the far side with a wounded member. The quickest plan is to clear the main track and leave the secondary route closed. Caelia asks whether the wounded person can be moved through that track and whether the slope is safe for the people carrying them.
@@ -74,7 +74,7 @@ An officer says the pass must remain undefeated. Caelia tells him that an unbrok
 
 ### 6. Dain Orrow — The bridge that belonged to both banks
 
-**Character ID:** \`dain_orrow\`  
+**Character ID:** `dain_orrow`  
 **Story:** The Bridge That Belonged to Both Banks
 
 Dain's unit is ordered to hold a river bridge. The northern bank is secure, but people remain on the south approach. A junior officer suggests that the bridge be blocked immediately to prevent a crossing. Dain asks who is still using the road and whether the people can be guided away without entering the river's danger zone.
@@ -85,7 +85,7 @@ The officer says the bridge is a military objective. Dain answers that the bridg
 
 ### 7. Haakon Greywake — The debt that was not paid in blood
 
-**Character ID:** \`haakon_greywake\`  
+**Character ID:** `haakon_greywake`  
 **Story:** The Debt That Was Not Paid in Blood
 
 A captain reports that a merchant has failed to repay a maritime debt. A crew member proposes taking the merchant's cargo as compensation. Haakon asks to see the original terms. The debt was secured by a defined freight obligation; it did not authorize seizure of the merchant's family's property or punishment of the crew.
@@ -96,7 +96,7 @@ Haakon's code values a clean settlement. He also knows how easily a phrase such 
 
 ### 8. Garran Veld — The line between deterrence and vengeance
 
-**Character ID:** \`garran_veld\`  
+**Character ID:** `garran_veld`  
 **Story:** The Line between Deterrence and Vengeance
 
 A guest wayhouse reports that a group of armed travellers violated its boundary. The first witness says they crossed the marker; the second says they were directed there by a guide who claimed the path was public. Garran wants to enforce Guest Right decisively. He also understands that a punishment without a finding can become vengeance wearing the language of law.
@@ -107,7 +107,7 @@ He can secure the wayhouse and hold the travellers for a hearing, escort them aw
 
 ### 9. Vhalzareth — The identity the record could not confirm
 
-**Character ID:** \`vhalzareth\`  
+**Character ID:** `vhalzareth`  
 **Story:** The Identity the Record Could Not Confirm
 
 A researcher compares two damaged references to the Hollow Crown Citadel. One attributes a title to Vhalzareth; the other places the same title in a later copy whose date is uncertain. Neither record establishes a living person, a current command or a supernatural identity. The researcher is tempted to join the entries into a single biography because the resulting story would be easier to explain.
@@ -118,7 +118,7 @@ The archival officer asks what would count as independent corroboration. A physi
 
 ### 10. The Pale Marshal — The command attributed to a shadow in the record
 
-**Character ID:** \`pale_marshal\`  
+**Character ID:** `pale_marshal`  
 **Story:** The Command Attributed to a Shadow
 
 A modern report describes an ancient command as though it had been issued by a single known commander. The report's source is a damaged translation of an older inscription. A second document repeats the translation but cites the first. The researcher who prepared the summary has treated repetition as confirmation.
