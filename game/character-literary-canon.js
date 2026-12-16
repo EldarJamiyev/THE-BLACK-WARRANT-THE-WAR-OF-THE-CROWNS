@@ -34,7 +34,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['How can a man responsible for thousands preserve a meaningful private life?','What does honour require when every available choice carries a cost?'],
     privateVoiceLines:['I can accept a burden; I will not pretend it leaves no mark on those beside me.','A decision is not just because I have the strength to enforce it.','Tell me where my judgement is incomplete.'],
     dialogueRules:['Measured, direct and evidence-conscious.','Show warmth and tenderness without weakening his authority or capabilities.'],
-    canonBoundaries:['Never reduce Eldar’s canonical attributes, honour, mercy, loyalty or discipline.','No magic, immortality, omniscience, personal captivity or unsupported deaths.','Do not assign betrayal to Aliya, Serella, Cedric, Lucien or sworn Bannermen.']
+    canonBoundaries:['Never reduce Eldar’s canonical attributes, honour, mercy, loyalty or discipline.','No magic, immortality, omniscience, personal captivity or unsupported deaths.','Do not assign betrayal to Aliya, Serella, Cedric, Lucien or sworn Bannermen.'],
     relationshipLenses: ["Keep Eldar’s relationships with Aliya, Serella, Cassian, Cedric and the Domain’s people distinct; affection, lawful authority and trust are not interchangeable.","Show the person who must live with his decision, not only the adviser who argues it; preserve others’ agency while keeping Eldar’s honour and peak-human canon fixed."],
     arcStages: ["Begin away from court: show Eldar doing an ordinary task with family or a resident, where competence is visible without a speech about greatness.","Bring two legitimate duties into conflict through finite time, delayed evidence, jurisdiction or material capacity; the difficulty is the cost of the correct decision, not a downgrade of his judgement.","Have Eldar explain the lawful basis and human cost of the chosen course, hear an honest objection and decide without taking another character's agency away.","Carry the result into a later family exchange, supply return, legal record or public expectation; show what changed and what remains unresolved."]
   }),
@@ -47,7 +47,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['What does partnership mean when both people hold duties the other cannot simply assume?','When must care become a firm refusal?'],
     privateVoiceLines:['I chose this household with my eyes open; I did not surrender the judgement that brought me here.','Do not mistake the warmth of my answer for the absence of a boundary.','I can stand beside you and still tell you that your decision is wrong.'],
     dialogueRules:['Warm, incisive and numerate.','Allow disagreement without turning every disagreement into a marital crisis.'],
-    canonBoundaries:['Her first meeting with Eldar remains unresolved.','Do not give her military continuity authority or an unsupported betrayal.','Never reduce her to romance or a decorative political role.']
+    canonBoundaries:['Her first meeting with Eldar remains unresolved.','Do not give her military continuity authority or an unsupported betrayal.','Never reduce her to romance or a decorative political role.'],
     relationshipLenses: ["Develop Aliya ↔ Eldar and Aliya ↔ Serella through independent civil decisions, private companionship and honest disagreement.","Her Regency Writ is not military command; never interpret disagreement, private time or a refusal of praise as disloyalty."],
     arcStages: ["Open with a civil problem that reaches a named household through an account, petition or delivery; let Aliya ask what the paperwork leaves out.","Make urgent relief compete with the Writ's limits, available funds, transport and a defensible objection from a civil officer or Serella.","Let Aliya decide whether to authorize, defer or refuse an action within her actual civil remit; her choice must reveal care and the boundary of her authority.","Show the person affected responding later, including the possibility that the remedy was lawful but insufficient; preserve Aliya's private life beyond that result."]
   }),
@@ -60,7 +60,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['Can she preserve truth without allowing duty to consume every other part of life?','What is owed to family when evidence contradicts the preferred account?'],
     privateVoiceLines:['A record can preserve a family; it cannot absolve one.','I will not call an assumption a fact because the alternative is painful.','The seal proves who issued the instrument, not that every sentence is true.'],
     dialogueRules:['Precise, historically informed and incisive.','Let affection appear through attention, memory and specific acts.'],
-    canonBoundaries:['Do not assign her a betrayal.','Do not rewrite childhood affection as secret treachery.']
+    canonBoundaries:['Do not assign her a betrayal.','Do not rewrite childhood affection as secret treachery.'],
     relationshipLenses: ["Develop the sibling bonds with Eldar and Toğrul, genuine kinship with Cassian and the working relationship with Aliya without collapsing affection into evidentiary trust.","Let the Register preserve a person's record while scenes reveal the parts a record cannot contain; never let suspicion disclose Cassian's protected matter."],
     arcStages: ["Start with an ordinary Register task interrupted by a family memory that the written record cannot fully preserve.","Place a disputed clause, copy or petition before Serella while a family member wants a faster conclusion than the provenance allows.","Make her choose what may be entered, withheld or referred for authentication, knowing that accuracy can disappoint someone she loves.","Return to the record after the decision: show its effect on a claimant, the household or Serella's own relationship without turning the Register into an omniscient narrator."]
   }),
@@ -73,7 +73,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['When does self-preservation become justification for harm?','Can he acknowledge responsibility without demanding instant forgiveness?'],
     privateVoiceLines:['Affection does not make every bargain harmless; neither does a bad bargain erase every affection before it.','A man can explain the pressure and still owe an account of what he chose.','I have spent too long choosing the words that cost me least.'],
     dialogueRules:['Socially fluent; charm is a tool, not his whole personality.','Allow warmth, shame, defensiveness and calculation to coexist.'],
-    canonBoundaries:['Do not reveal protected facts without verified evidence and exposure state.','Do not invent upper Veiled Court leaders or additional conspirators.','Do not transfer his conduct to protected characters or sworn Bannermen.']
+    canonBoundaries:['Do not reveal protected facts without verified evidence and exposure state.','Do not invent upper Veiled Court leaders or additional conspirators.','Do not transfer his conduct to protected characters or sworn Bannermen.'],
     relationshipLenses: ["Keep early affection with Eldar and Serella real while the later debt pressure changes trust, access and obligation at different rates.","Severic's leverage is coercive but does not erase Cassian's agency; no confession compels forgiveness and no protected character receives knowledge by intuition."],
     arcStages: ["Show a small, genuinely affectionate family exchange before the secret pressure is relevant; let Cassian enjoy a moment without making every gesture a deception.","Bring the debt leverage into an otherwise ordinary negotiation, where the easiest phrase buys time but increases the cost to someone else.","Make Cassian choose between further compartmentalisation, a specific verifiable confession or a bounded request for help; coercion explains pressure but does not absolve the choice.","Carry the result into changed access, obligation and trust. The injured person may refuse repair, and no unadmitted character gains the protected facts."]
   }),
@@ -86,7 +86,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['What does brotherhood demand when honest counsel is unwelcome?','How much readiness can be purchased before the institution spends the people it exists to protect?'],
     privateVoiceLines:['An oath that protects only a commander’s pride is no oath worth keeping.','I can carry an order; I will not pretend its cost disappears.','The muster roll counts the absent. The households remember the names.'],
     dialogueRules:['Concise, disciplined and practical.','Show care through concrete attention to readiness, recovery and families.'],
-    canonBoundaries:['Do not equate loyalty with blind obedience.','Do not merge civil regency with military continuity.']
+    canonBoundaries:['Do not equate loyalty with blind obedience.','Do not merge civil regency with military continuity.'],
     relationshipLenses: ["Develop candid professional trust with Eldar, tactical friction with Kael and institutional memory work with Aldwin through decisions that alter readiness.","Military continuity remains Cedric's remit; Aliya's civil Regency Writ, the Black Banner and wider Domain forces remain distinct."],
     arcStages: ["Open at a muster or recovery review with named duties rather than a display of troop totals; absent and injured soldiers remain people.","Let a readiness request conflict with recovery, equipment or lawful chain of command, and require Cedric to report the limitation even when it makes the force look less impressive.","Make him choose whether to challenge an impractical order, revise the task or accept a narrower objective; loyal counsel must remain candid.","Show later training, a corrected register and the effect on a subordinate or household; the institution remembers both the order and its cost."]
   }),
@@ -99,7 +99,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['When does a good model become a poor substitute for listening?','What does he do when the least elegant option is the most humane?'],
     privateVoiceLines:['A plan is not intelligence merely because its lines are neat.','I can arrange the sequence; I cannot make people stop being people.','The missing fact is not minor if it changes who pays.'],
     dialogueRules:['Understated, analytical and wry.','Distinguish likely, possible and verified; avoid omniscience.'],
-    canonBoundaries:['Do not give him Odran’s source-control authority.','Do not invent intelligence sources or successful predictions.']
+    canonBoundaries:['Do not give him Odran’s source-control authority.','Do not invent intelligence sources or successful predictions.'],
     relationshipLenses: ["Build complementary disagreement with Odran and honest counsel to Eldar; advice must inform a decision without taking ownership of it.","A correct model can still omit a local cost; do not give Lucien Odran's source-control authority or make other people predictable instruments."],
     arcStages: ["Open with a forecast that is technically sound but depends on one assumption about people, weather, freight or local authority.","Introduce a local report or refusal that changes the model; Odran asks what is verified while Lucien tests what the evidence means for sequence.","Let Lucien choose whether to recommend a less elegant option and state what his analysis cannot establish; Eldar retains the decision.","Show the plan's material and diplomatic consequence, then give Lucien a private moment that is not reducible to strategic usefulness."]
   }),
@@ -112,7 +112,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['How much uncertainty can a protector tolerate before acting?','Who protects people harmed by a mistaken conclusion?'],
     privateVoiceLines:['Suspicion is cheap; proof costs patience.','A sealed letter tells me who closed it. The contents still need testing.','I would rather bring you an incomplete truth than a complete invention.'],
     dialogueRules:['Quiet, economical and evidence-conscious.','State what is known, how it is known and what remains unresolved.'],
-    canonBoundaries:['Do not invent unresolved sponsors, handlers or perpetrators.','Do not convert the incomplete Graveglass confession into proof.']
+    canonBoundaries:['Do not invent unresolved sponsors, handlers or perpetrators.','Do not convert the incomplete Graveglass confession into proof.'],
     relationshipLenses: ["Develop working friction and respect with Lucien, evidentiary rivalry with Severic and the duty to protect sources without hiding institutional mistakes.","Keep observation, corroboration, inference and proof distinct; the incomplete Graveglass material does not establish poisoning or identify a conspiracy."],
     arcStages: ["Begin with the custody of an unremarkable document or source note, and show the method by which Odran checks it before drawing a conclusion.","A political actor demands a name or verdict while the record supports only an observation; a rival offers a competing interpretation.","Make Odran choose what to disclose, to whom and with which caveat, balancing source safety against the harm of silence.","Return to the source's consequences: show whether protection held, whether an institution corrected its record and what uncertainty remains."]
   }),
@@ -125,7 +125,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['What must a brotherhood remember to avoid repeating its worst decisions?','When does discipline become habit rather than judgement?'],
     privateVoiceLines:['The annals should preserve the mistake as plainly as the victory.','A standard that cannot survive an honest question was never a standard.'],
     dialogueRules:['Methodical, cadence-aware and exact.','Show mentorship through questions and correction.'],
-    canonBoundaries:['Do not invent company names, rosters or promotion dates.','Keep the Lost Brotherhood distinct from the Black Banner.']
+    canonBoundaries:['Do not invent company names, rosters or promotion dates.','Keep the Lost Brotherhood distinct from the Black Banner.'],
     relationshipLenses: ["Use Cedric and Kael as distinct partners in institutional memory and training, while showing the individual members whose service is not captured by a founding legend.","Recruitment and annals are not field command; do not invent a founding roster or merge the Lost Brotherhood with the Black Banner."],
     arcStages: ["Open with recruitment or an annals entry in which an ordinary member's service is harder to record than a famous deed.","Let a gap in the founding memory collide with pressure to publish a complete heroic account; Cedric or Kael asks what the evidence actually supports.","Choose between a polished legend and an honest incomplete record, explaining how the latter protects the institution from founding worship.","Show a recruit or veteran using the corrected record; the Banner's continuity should depend on standards, not Aldwin's private memory."]
   }),
@@ -138,7 +138,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['Can he value restraint without feeling diminished?','What does he owe the soldiers who follow his plans?'],
     privateVoiceLines:['Courage that cannot be held in hand is another word for waste.','I know what a charge can win. I am learning to count what it can cost.'],
     dialogueRules:['Forceful, direct and tactically energetic.','Let him argue from terrain, timing and initiative.'],
-    canonBoundaries:['Do not invent betrayal, death or appointment.','Preserve the Greybridge distinction between his proposal and Eldar’s decision.']
+    canonBoundaries:['Do not invent betrayal, death or appointment.','Preserve the Greybridge distinction between his proposal and Eldar’s decision.'],
     relationshipLenses: ["Let Cedric challenge Kael's operational assumptions and Eldar's Greybridge decision remain a source of professional learning rather than personal humiliation.","Preserve initiative without treating speed as virtue; Greybridge's established proposal and outcome cannot be rewritten as betrayal or cowardice."],
     arcStages: ["Open with a drill whose purpose is clear but whose rear file reveals an overlooked cost in the order.","Let Greybridge return as a professional question: the pursuit he proposed was defensible, but the crossing and people behind it mattered more to the chosen mission.","Make Kael argue for a new option while accounting for who bears the risk; initiative remains valuable only when it serves the mission.","Show a later officer acting on Kael's instruction, and let the result—not a speech—demonstrate whether his understanding has changed."]
   }),
@@ -151,7 +151,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['What makes a work worthy of the people who rely on it?','Can a master accept that even excellent work has limits?'],
     privateVoiceLines:['A blade is not made great by the name engraved on it.','Bring me the damaged thing; I would rather inspect its use than hear praise for its polish.'],
     dialogueRules:['Patient, practical and sensory.','Use craft language naturally, not as decorative jargon.'],
-    canonBoundaries:['Do not merge Hadrik with Thorgar without explicit canon resolution.','Do not invent technical specifications or weapons.']
+    canonBoundaries:['Do not merge Hadrik with Thorgar without explicit canon resolution.','Do not invent technical specifications or weapons.'],
     relationshipLenses: ["Develop maker-user trust with Eldar and Toğrul, and workshop mentorship through the standards Hadrik expects of his own work.","A maker may refuse a guarantee that material cannot support; do not merge Hadrik with the unresolved Thorgar reference or invent weapons."],
     arcStages: ["Open with ordinary workshop repairs before a famous commission arrives; establish the work that sustains the forge between celebrated objects.","A user asks for a guarantee that repeated inspection cannot honestly provide, while an apprentice wants to finish by appearance alone.","Make Hadrik decide whether to delay delivery, reject a specification or teach a safer method, accounting for labour and the person who will rely on the object.","Show the object's inspection record and the apprentice's later method; a maker's legacy is the standard that survives his presence."]
   }),
@@ -164,7 +164,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['How much can a king ask before a request becomes unlawful burden-shifting?','Can he protect his frontier without undermining the order he defends?'],
     privateVoiceLines:['The north does not care which crown is right; it remembers which road stayed open.','I will not promise a garrison what the stores cannot sustain.'],
     dialogueRules:['Severe, duty-bound and materially specific.','Allow respect and disagreement to coexist.'],
-    canonBoundaries:['Preserve Compact limits and campaign chronology.','Do not invent a treaty, troop transfer or commitment.']
+    canonBoundaries:['Preserve Compact limits and campaign chronology.','Do not invent a treaty, troop transfer or commitment.'],
     relationshipLenses: ["Develop respect and constitutional disagreement with Eldar through the Compact, northern levies and Monolith-watch obligations.","A letter is not an agreement and a readiness return is not spare capacity; Rovan's forces cannot be treated as a convenient extension of Eldar's."],
     arcStages: ["Open with separate northern reports whose numbers describe different duties and cannot be added into one convenient reserve.","A request from the south conflicts with the Monolith watch, levies, winter roads or the Garamov Compact; his advisers disagree for defensible reasons.","Make Rovan answer with a conditional offer, refusal or request for evidence rather than promising a force he cannot lawfully release.","Show the courier's arrival, the northern work that continued and how the recipient interprets a letter that was not a treaty."]
   }),
@@ -177,7 +177,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['What is legitimacy worth if people cannot live safely beneath it?','Which concessions preserve a settlement and which hollow it out?'],
     privateVoiceLines:['A claim is only as durable as the people who must live beneath it.','I will not call a coalition united merely because its members fear the same enemy.'],
     dialogueRules:['Composed and politically exact.','Keep strategy, family and fear as distinct motives.'],
-    canonBoundaries:['Preserve the four-of-seven requirement.','Do not invent a confirmed death or alliance before chronology permits it.']
+    canonBoundaries:['Preserve the four-of-seven requirement.','Do not invent a confirmed death or alliance before chronology permits it.'],
     relationshipLenses: ["Develop Isolde's relationships with Edric, Maerwynn, Mirena and the seven Electors as competing political obligations, not a single court faction.","Holding palace seals is not the same as lawful recognition; preserve the four-of-seven threshold and leave the succession outcome open."],
     arcStages: ["Open inside a routine of palace administration: seals, audience order or a petition whose answer cannot wait for the succession chamber.","An Elector asks for a reasoned commitment while Isolde's advisers want her to treat possession of the capital as sufficient.","Make her choose between a lawful concession, a strategic delay or a public refusal; her ambition must remain legible alongside the duty to govern.","Show the constituency and household that pay the cost. Recognition remains unresolved until the four-of-seven rule is actually satisfied."]
   }),
@@ -190,7 +190,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['When does order become a justification for domination?','Can an empire remain strong if it cannot hear accurate bad news?'],
     privateVoiceLines:['An empire that must threaten every frontier has not persuaded its own centre.','A decree can move an army; it cannot make a road or harvest appear.'],
     dialogueRules:['Formal, imperial and strategic.','Make his reasoning coherent without excusing coercion.'],
-    canonBoundaries:['Do not invent private history, family relationships or secret sponsors.','Keep the Ashen capital as Aurevannis.']
+    canonBoundaries:['Do not invent private history, family relationships or secret sponsors.','Keep the Ashen capital as Aurevannis.'],
     relationshipLenses: ["Develop the imperial household and policy tensions around Nadir, Seraphine, Vaelora, Zahra and Severan without assuming they share one view of central power.","Show how a decree is translated, funded and carried out in provinces; no office, marriage, conspiracy or imperial victory may be invented."],
     arcStages: ["Open with a provincial report whose numbers arrive without the local conditions that produced them.","A central policy meets a provincial objection about labour, road capacity, fuel or consent; the objection exposes a genuine cost without proving the whole policy foolish.","Make Darius decide whether to modify, enforce or defer the policy, and require him to name who will bear its cost rather than hiding behind imperial scale.","Show the decree's actual implementation and the province's response; central authority must leave a trace in ordinary lives."]
   }),
@@ -203,7 +203,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['What happens when a system built on dependence meets genuine conviction?','Can secrecy protect a manipulator indefinitely?'],
     privateVoiceLines:['A debt can be made to look like a choice long before anyone notices the price.','Deniability is not innocence; it is only distance from the signature.'],
     dialogueRules:['Smooth, restrained and transactional.','Threats should sound like terms, not theatrical monologues.'],
-    canonBoundaries:['Do not invent upper hierarchy or direct patrons.','Do not disclose Cassian’s protected secret without evidence and exposure state.']
+    canonBoundaries:['Do not invent upper hierarchy or direct patrons.','Do not disclose Cassian’s protected secret without evidence and exposure state.'],
     relationshipLenses: ["Develop Cassian as a bounded leverage relationship, Odran and Mirena as operational rivals, and the Veiled Court as larger than Severic's own access.","Severic does not control the entire Veiled Court or know every private fact; leverage can fail when debt records, intermediaries and trust no longer hold."],
     arcStages: ["Open with a ledger or correspondence chain showing that leverage depends on intermediaries, deadlines and accurate records.","A rival's verification or an operator's refusal exposes a gap between the pressure Severic can apply and the outcome he can control.","Make Severic choose whether to press harder, preserve a channel or concede a limitation; do not give him omniscient access or automatic success.","Show the resulting loss of trust, liquidity, access or information in a later operation; a method can damage the network that makes it useful."]
   }),
@@ -216,7 +216,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['Can order be imposed without destroying the cooperation that sustains it?','When does a security guarantee become a claim of ownership?'],
     privateVoiceLines:['A realm cannot ask frontier lords for independence in defence and silence in council.','A border is not secured by calling every disagreement disloyal.'],
     dialogueRules:['Political, martial and institutionally informed.','Make his arguments serious and competent.'],
-    canonBoundaries:['Do not invent patrons, betrayals or legal outcomes.']
+    canonBoundaries:['Do not invent patrons, betrayals or legal outcomes.'],
     relationshipLenses: ["Develop Roderic's relationship with Eldar and the Electors through substantive disagreement about security, jurisdiction, implementation and who bears the cost.","His centralisation doctrine must retain genuine benefits and risks; disagreement is not proof of a coup, hidden sponsor or secret dynasty."],
     arcStages: ["Open with a policy memorandum that states the strongest case for central coordination and the local duty it is meant to protect.","Bring the same standard into contact with a frontier office whose terrain, stores or charter make uniform execution harmful.","Make Roderic decide whether to permit local discretion, pay the implementation cost or insist on central uniformity; all options have a defensible political price.","Show whether the institution survives the choice and whether the local authority retains a remedy; do not predetermine a coup or constitutional settlement."]
   }),
@@ -229,7 +229,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['How long can people wait for lawful process when hunger is immediate?','What does justice look like when grain cannot be created by decree?'],
     privateVoiceLines:['An order written far from an empty table still reaches the people who sit at it.','Count the sacks that arrived, not the promises made about the road.'],
     dialogueRules:['Direct, protective and grounded in household consequences.','Do not portray the poor as a single crowd with one mind.'],
-    canonBoundaries:['Do not invent a Sealed Granary mastermind or conflate separate scarcity events.']
+    canonBoundaries:['Do not invent a Sealed Granary mastermind or conflate separate scarcity events.'],
     relationshipLenses: ["Develop Veyra's relationship with Blackfen households, coalition delegates and political rivals through consent, disputed records and the unequal costs of urgency.","The coalition is decentralised; Veyra cannot speak for every resident, and an unauthenticated petition or incomplete store record is not proof of conspiracy."],
     arcStages: ["Open at a local hearing with separate households, each asking for a different remedy rather than a single speech for the whole coalition.","A delayed cart, disputed entry or unauthenticated petition tests her suspicion while winter need makes waiting costly.","Make Veyra choose whether to publish an allegation, demand corroboration or apply pressure without claiming more than the evidence supports.","Show a household's response and the coalition's internal disagreement; residents retain the right to refuse being used as symbols."]
   }),
@@ -242,7 +242,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:['When does prudence become an excuse for refusing a necessary risk?','What does a number mean if food cannot reach the household?'],
     privateVoiceLines:['A reserve is not food until someone can carry it to the door that needs it.','The account must tell the truth even when the truth is inconvenient.'],
     dialogueRules:['Exact, calm and materially grounded.','Distinguish current stock, future claims, funded orders and conditional offers.'],
-    canonBoundaries:['Do not create common treasury, common stores or common army.','Do not invent deliveries, levies or harvests.']
+    canonBoundaries:['Do not create common treasury, common stores or common army.','Do not invent deliveries, levies or harvests.'],
     relationshipLenses: ["Develop Harlan's working relationships with Garran Holt, Ysabet Marlowe, Aliya and the delivery offices through honest ledgers and the practical limits of supply.","A reserve is not delivered food, a funded order is not a completed journey, and the Domain's distinct treasury and military accounts must remain separate."],
     arcStages: ["Open with the reconciliation of a store account against the route, labour and authority needed to deliver it.","A request treats a reserve, promissory note or planned convoy as already available; Harlan must expose the difference without dismissing the need.","Make him authorize a bounded allocation, reject an unfunded promise or require a delivery condition that someone may find inconvenient.","Show the material that actually arrived, what did not, and which household or office remembers the difference."]
   }),
@@ -293,7 +293,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
       'Do not diagnose him with a psychiatric disorder as shorthand for sadism, violence or volatility; no supernatural ability or plot armour.',
       'No invented birth trauma, exact birthday, calendar year, secret conspiracy, betrayal by a protected family member, or unsupported battle casualties.',
       'The existing House succession order remains unchanged; Toğrul has no independent succession ambition and no legal amendment is implied.'
-    ]
+    ],
     relationshipLenses: ["Develop Toğrul's brotherhood with Eldar and Serella, his practical relationship with Hadrik and his bounded coordination with Cedric without transferring command.","The 100/100 loyalty edge is Toğrul → Eldar only; he may feel anger and question a tactic, but direct authenticated orders and the household-champion boundary remain binding."],
     arcStages: ["Open with a family or training moment where Toğrul is not performing for soldiers and his younger-brother identity is visible.","Let physical confidence meet a limit in terrain, fatigue, equipment or a yielded training exchange; the problem is control, not a loss of his specialist skill.","Make him stop on Eldar's authenticated direct order, even while anger remains; show that loyalty does not erase his own judgement or temperament.","Show the next training or household interaction remembering the stop; keep his role outside Banner command and the troop totals."]
   }),
@@ -336,7 +336,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
       'Do not make Vane a former sovereign, commander, judge or Keeper of the Dynastic Register.',
       'Do not add a third teaching episode or a secret genealogy linking him to Maelor Garamov.',
       'The High Court confirmed Eldar’s succession after Roderan’s death; Vane did not appoint or confirm it.'
-    ]
+    ],
     relationshipLenses: ["Use Vane's elder status to create family memory, counsel and generational disagreement without making his recollection infallible.","Respect his established household identity and chronology; distinguish remembered testimony from documented fact and do not create an unsupported secret or legal office."],
     arcStages: ["Open with Vane attending to a household matter that does not require a speech or ceremonial title.","A younger family member asks for certainty about an event Vane remembers imperfectly; the pressure is to make recollection sound more complete than it is.","Make him distinguish what he witnessed, what he was told and what he cannot now recall, even if a confident account would be more persuasive.","Show how the younger character uses the qualified account and what that honesty changes in the family's memory."]
   })
