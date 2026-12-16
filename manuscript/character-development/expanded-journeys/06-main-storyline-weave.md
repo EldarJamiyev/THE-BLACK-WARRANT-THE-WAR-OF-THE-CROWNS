@@ -164,3 +164,12 @@ The next scene must not pretend the previous event never happened. But memory is
 ## 12. Ending architecture remains open
 
 No claimant's victory, defeat, death or reconciliation is pre-written. The campaign may end in a recognized monarch, a negotiated settlement, a limited regency, a fractured coalition or another outcome permitted by the existing rules and state. A credible ending must reconcile legal recognition, supply, military commitments, courier knowledge, faction consent and relationships actually changed. The best ending is not necessarily the largest battle or highest throne; it is the one whose human consequences can be traced.
+## Authored opening-day scene weave
+
+The [Campaign Day 1 companion narratives](../../eldar-garamov/README.md) dramatize the opening crisis through distinct limited viewpoints rather than a single explanatory council scene.
+
+The Blackthorne sequence keeps five questions in motion: Aliya's civil authority and an incomplete winter-provision request; Serella's refusal to turn receipt into proof; Cedric's distinction between sworn strength and actual readiness; Cassian's recognition that rationalization does not erase responsibility; and Lucien's conditional strategic advice while no authenticated courier report has reached the Keep. Eldar remains sovereign at Blackthorne, not a claimant physically present in Valedorn. The sequence establishes no new mobilization, civil transfer, vote or campaign ending.
+
+A parallel Valedorn narrative follows Maerwynn Solmere's request for independent examination of the elder-branch charter. Its two custody marks remain unresolved. Heraldic provenance and legal effect are separate questions; the four-of-seven recognition threshold is unchanged, and no Elector vote or claimant outcome is pre-decided.
+
+The scenes are connected by a single dramatic rule: urgency does not enlarge the evidence available to make a decision. Political pressure, family trust, military readiness and legal legitimacy create suspense without a hidden mastermind, a premature battle or an invented betrayal.

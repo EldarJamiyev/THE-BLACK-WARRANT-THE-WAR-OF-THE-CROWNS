@@ -178,3 +178,16 @@ A repair scene needs an acknowledged harm, a specific action, a recipient's choi
 - Professional friction between Kael and Cedric is not disloyalty.
 - Roderan and Elira's established deaths and Eldar's chronology cannot be retconned to simplify a relationship beat.
 - A relationship crossing not already established must be treated as a proposed scene until the actual encounter is written and recorded.
+## Campaign Day 1 — Scene-level memory boundaries
+
+The opening-day companion scenes provide concrete relational material for later memory and consequence work:
+
+- **Aliya and Eldar:** their private exchange confirms that marriage allows disagreement and independent civil judgement; it creates no new office or command.
+- **Aliya and Serella:** a shared document review demonstrates complementary civil and archival methods without merging their responsibilities.
+- **Serella and Eldar:** they distinguish a truthful absence from a missing fact that a later writer might be tempted to invent.
+- **Cedric and Toğrul:** the scene makes their role boundary visible through ordinary conduct; Toğrul remains Eldar's household champion and is not counted as a Banner member.
+- **Cassian and Eldar:** Cassian's partial admission records strain but does not disclose the confidential debt dossier or let Eldar infer facts for which he has no evidence.
+- **Lucien and Odran:** their exchange separates strategic modelling from intelligence-source ownership and prevents an absent report from becoming an accusation.
+- **Maerwynn and the authentication offices:** her request places ambition under independent scrutiny while leaving the charter's authenticity, legal effect and the Electors' decisions open.
+
+These scenes may support episodic memories only when the relevant character witnessed the exchange or received a credible account. They do not create automatic reciprocal feelings, change numeric relationship axes, reveal another character's private thoughts or grant knowledge merely because a reader has seen a different viewpoint.

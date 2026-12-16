@@ -63,3 +63,6 @@ Maerwynn Solmere remains a canon-backed claimant with an archival and elder-line
 Counts use whitespace-separated tokens in the current Markdown files, including headings and front matter. This is the validator's structural measure and is not a substitute for literary review.
 
 **Veyra Sorn has a completed viewpoint chapter** ([10,578 words](./20-veyra-sorn-the-ashen-voice.md)) that complements her existing literary profile and campaign role. It develops her public advocacy, local evidence work and internal conflict without deciding player-controlled political outcomes.
+### Maerwynn Solmere companion-scene status
+
+[The Charter with Two Custody Marks](../../eldar-garamov/companion-scenes/maerwynn-solmere-the-charter-with-two-custody-marks.md) is a campaign-era, third-person-limited companion narrative about the elder-branch charter claim and its authentication requirements. It is not a completed viewpoint chapter and does not supply Maerwynn's childhood, parentage, spouse, exact genealogy or hidden motives. The charter's provenance and legal effect remain unresolved. It is intentionally kept outside the registered 10,001-word completed-chapter set.
