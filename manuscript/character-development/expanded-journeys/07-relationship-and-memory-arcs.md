@@ -191,3 +191,21 @@ The opening-day companion scenes provide concrete relational material for later 
 - **Maerwynn and the authentication offices:** her request places ambition under independent scrutiny while leaving the charter's authenticity, legal effect and the Electors' decisions open.
 
 These scenes may support episodic memories only when the relevant character witnessed the exchange or received a credible account. They do not create automatic reciprocal feelings, change numeric relationship axes, reveal another character's private thoughts or grant knowledge merely because a reader has seen a different viewpoint.
+
+
+## Supplementary pre-campaign history edges — 17 December 2026
+
+The seven scenes in [The Rooms Behind the Crowns](./21-family-histories-and-the-heirs.md) add witnessed foundations to existing relationships. They do not assign numeric relationship deltas; the game must still create any campaign-state change from an actual event and the character's own interpretation.
+
+| Directed relationship | Newly authored shared history | Continuing tension and boundary |
+|---|---|---|
+| Darius → Nadir / Nadir → Darius | An imperial maintenance review exposes how a balanced account can omit workers' lost time. | Darius asks for defensible evidence; Nadir learns that fiscal restraint is not morally neutral. Neither becomes an unquestionable voice of policy. |
+| Seraphine ↔ Vaelora | Both observe the same review through patronage, access and institutional memory. | Their methods remain distinct; the scene does not assert kinship, conspiracy or private hostility. |
+| Arslan ↔ Saran ↔ Khasar | A seasonal cistern allocation is fair on paper but late in practice for a distant household. | Saran's second measure records actual access; it does not settle the separate Tumar Bek dispute or create a permanent border. |
+| Yseld ↔ Corin ↔ Mira ↔ Davin ↔ Renna | A proposed gallery is returned for engineering, toll and jurisdiction review. | Corin's ambition meets real constraints; the proposal remains unapproved and the local charter remains intact. |
+| Talia ↔ Cassander | The siblings refuse to record undelivered Ordel freight as received during a low-water schedule change. | Their trust includes disagreement; the delay is recorded without a permanent closure rule or predetermined commercial result. |
+| Ysra ↔ Eira | A reported northern shoal becomes a qualified chart warning rather than a promised safe passage. | Maternal trust and professional scrutiny remain distinct; no new voyage outcome is asserted. |
+| Maelin ↔ Orren | Guest Right shelters an inconvenient messenger while the wayhouse accounts for the cost to workers and trade. | Orren's concern is not treachery; the guest's claims remain for a proper hearing. No family relation beyond recorded ruler/heir status is inferred. |
+| Isolde ↔ Edric | An earlier household lesson asks each sibling to argue the other's constitutional point. | Their rivalry remains compatible with affection; neither the Last Testament nor the succession is resolved. |
+
+These shared scenes may support memory only for participants and credible recipients. They do not reveal another viewpoint character's private thoughts, grant absent characters knowledge or change the seven relationship axes by editorial fiat.

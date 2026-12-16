@@ -245,3 +245,8 @@ Six additional manuscripts now provide **101 individualized story scenes** for t
 The six documents contribute **26,032 words** of original scene-level material. Each named character receives an individualized conflict, a decision with distinct costs and an aftermath condition. The main storyline connects the scenes through five independent pressures—constitutional succession, winter logistics, local consent, bounded intelligence conflict and the use of force—without inventing a single omnipotent mastermind or predetermining the player's ending.
 
 The existing `game/character-journey-weave.js` now exposes the appropriate `storyCycleDocument` for each character and the shared `mainStoryCycleDocument`. A regression test checks that every canonical and regional cognitive character, plus Vane's separate path, has exactly one story-cycle marker and a valid route. The new materials remain player-contingent; they do not silently alter canon, campaign state or runtime mechanics.
+
+
+## Supplemental dynastic history — 17 December 2026
+
+The new [Volume XXI — The Rooms Behind the Crowns](./expanded-journeys/21-family-histories-and-the-heirs.md) moves beyond the existing campaign-day scene coverage by dramatizing seven undated pre-campaign formative episodes across the Ashen, Steppe, Avarran, Ordel, Skeld, Thornwald and Valedorn households. It adds lived history for existing characters rather than new registries or plot templates. The exact years and ages remain open; kinship is stated only where the canon already establishes it. These are newly authored historical scenes, not future player branches, and they do not alter the viewpoint chapter register or imply that all 100 characters now have complete lifetime biographies.

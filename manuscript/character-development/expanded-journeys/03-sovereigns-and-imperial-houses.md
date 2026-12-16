@@ -142,3 +142,8 @@ Show her comparing a tariff schedule with actual cargo and asking who can enforc
 - The centre and the provinces can both be correct about different parts of a problem.
 - No realm has infinite resources, perfect information or a uniformly obedient population.
 - A diplomatic promise is not a delivered resource. A troop register is not a force already assembled.
+
+
+## Supplemental family-history scenes — Volume XXI
+
+The [Rooms Behind the Crowns](./21-family-histories-and-the-heirs.md) volume provides seven undated pre-campaign scenes for the Ashen, Steppe, Avarran, Ordel, Skeld, Thornwald and Valedorn households. It expands the lived history behind the journeys already outlined here: Nadir's fiscal judgement, Saran's water-share responsibilities, Corin's approach to reform, the Talia–Cassander sibling relationship, Eira's navigation under Ysra's scrutiny, Orren's understanding of Guest Right, and the Isolde–Edric constitutional rivalry. These scenes are additive history, not new realm laws, treaties, wars or campaign branches. Exact chronology and unresolved outcomes remain open.

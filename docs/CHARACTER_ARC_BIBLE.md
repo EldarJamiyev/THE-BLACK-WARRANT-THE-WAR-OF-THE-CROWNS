@@ -272,3 +272,18 @@ The following scene drafts deepen existing arcs without replacing their establis
 - **Empress Talia Ordel and Hesper Vane — [The Water Cannot Be Promised Twice](../manuscript/character-development/expanded-journeys/companion-scenes/talia-ordel-and-hesper-vane-the-water-cannot-be-promised-twice.md):** Talia weighs river policy against downstream obligations while Hesper distinguishes what a lock can safely do from what a contract promises.
 
 These additions use established character roles and story engines. They do not add an independent quest system, preselect a player's decision or change the character registry.
+
+
+## Supplementary dynastic histories — 17 December 2026
+
+[Volume XXI — The Rooms Behind the Crowns](../manuscript/character-development/expanded-journeys/21-family-histories-and-the-heirs.md) adds seven viewpoint-bounded formative episodes for the existing cast:
+
+- **Nadir Varkhan:** fiscal responsibility learned through the human hours missing from a balanced maintenance account; his father Darius, Seraphine and Vaelora retain distinct court responsibilities.
+- **Saran Temur:** the difference between an assigned water share and actual access, examined with Arslan and Khasar without creating a permanent clan settlement.
+- **Corin Avarenne:** ambition tested against engineering evidence, Pass Council jurisdiction and the maintenance burden of a proposed gallery.
+- **Cassander Ordel and Talia Ordel:** a sibling disagreement over an honest freight receipt, water policy and the cost of acknowledging a delay.
+- **Eira Hald and Ysra Hald:** a mother-daughter conflict over the boundary between local testimony, a charted warning and a safe passage.
+- **Orren Thornhart and Maelin Thornhart:** Guest Right tested by an inconvenient guest and the ordinary workers who bear the cost of keeping sanctuary.
+- **Isolde Valemont and Edric Aldricson:** an earlier family lesson in which lawful recognition and evidentiary scrutiny remain competing, legitimate concerns.
+
+The volume adds no unsupported betrayal, marriage, death, casualty, war, treaty or office. The new scenes deepen the existing arcs without selecting any later choice or campaign result.

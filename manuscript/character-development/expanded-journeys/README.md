@@ -121,3 +121,8 @@ Two additional limited-viewpoint scenes deepen the political economy and named c
 ## Companion-scene register
 
 The [campaign companion-scene register](./companion-scenes/README.md) connects the household and Banner, Valedorn succession, imperial coordination, Avarran passage rights and Ordel river governance. These are scene drafts and player-contingent story packets, not additional completed chapters or fixed historical outcomes. Read them with the chronology, knowledge-boundary and relationship contracts above.
+
+
+## Supplementary family-history volume — XXI
+
+[**XXI — The Rooms Behind the Crowns**](./21-family-histories-and-the-heirs.md) adds seven original, third-person-limited pre-campaign histories for Nadir Varkhan, Saran Temur, Corin Avarenne, Cassander Ordel, Eira Hald, Orren Thornhart and Isolde Valemont. The scenes deepen existing dynastic, sibling, parent-child and institutional relationships through specific formative choices and remembered costs. Exact dates remain unassigned. This is a supplementary historical layer, not a seventh campaign-cycle volume, a new runtime story-state system or a completed chapter in the 10,001-word viewpoint register. The scene index, relationship lattice and character arc bible are cross-linked; no future claimant outcome or protected secret is fixed.

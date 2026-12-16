@@ -209,3 +209,13 @@ The new coverage makes the next editorial pass measurable, but the 82 newly prof
 - The coverage test now verifies that every one of the 100 canonical/regional identities has individual relationship lenses, arc stages and scene seeds.
 
 Scene seeds are not canon events. They become story only after authored prose, chronology/knowledge review and visible consequence. Profile count and scene prompts do not certify superiority over Game of Thrones; that still requires completed dramatic scenes and sustained campaign outcomes.
+
+
+## 17 December 2026 — Supplementary family-history scene expansion
+
+- Added [Volume XXI — The Rooms Behind the Crowns](../manuscript/character-development/expanded-journeys/21-family-histories-and-the-heirs.md): seven authored, third-person-limited, undated pre-campaign histories across the Ashen, Steppe, Avarran, Ordel, Skeld, Thornwald and Valedorn households.
+- The scenes give specific formative memories and consequential interpersonal choices to 26 existing characters, including the Varkhan court household, Temur heirship, Avarran Pass Council, Ordel siblings, Hald mother/daughter, Thornwald ruler/heir and Valemont siblings.
+- Integrated the volume into the existing dynasty guide, relationship/memory lattice, character Arc Bible and manuscript navigation. The existing directed relationship model remains authoritative; no automatic relationship values or new runtime memory/event systems were added.
+- A regression test now checks the seven viewpoint labels, chronology/continuity metadata, minimum scene length and navigation links.
+
+This closes a portion of the documented gap between role-specific prompts and dramatized personal history. It does not complete every biography among the 100-character registry, does not change the 21-chapter/10,001-word register, and does not certify comparative literary superiority. The exact years remain open; Eldar's binding chronology, all protected betrayal/secret boundaries, the non-supernatural setting and player-controlled campaign outcomes remain unchanged.
