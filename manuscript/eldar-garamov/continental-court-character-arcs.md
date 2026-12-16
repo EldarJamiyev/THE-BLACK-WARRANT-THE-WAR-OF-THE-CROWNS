@@ -137,3 +137,7 @@ The following campaign-era scenes now dramatize existing arcs without adding a n
 - **Duke Roderic Vael:** [The Command with an Expiry](../character-development/expanded-journeys/companion-scenes/roderic-vael-the-command-with-an-expiry.md).
 
 The scenes retain the distinction between a public claim, legal authority, administrative capacity and Electoral recognition.
+## Companion-scene links — Goldmere and the Veiled Court
+
+- **Countess Elsbeth Goldmere:** [Grain Is Not a Vote](../character-development/expanded-journeys/companion-scenes/elsbeth-goldmere-grain-is-not-a-vote.md) dramatizes her commercial pragmatism, sharp bargaining voice and refusal to turn food or a convoy into a purchased political vote.
+- **Master Severic Nhal:** [The Ledger and the Listener](../character-development/expanded-journeys/companion-scenes/severic-nhal-the-ledger-and-the-listener.md) makes his exacting methods and professional rivalry visible while preserving the Veiled Court's unknown upper hierarchy and Cassian's restricted secret.

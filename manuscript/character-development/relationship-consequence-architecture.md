@@ -274,3 +274,9 @@ These are authored scene consequences, not automatic runtime relationship change
 |---|---|---|---|
 | Isolde Valemont ↔ palace offices, merchants and Elector messenger | The Queen is asked to guarantee contracts, unify guard command and secure Electoral confidence in one audience. | She separates the questions, requests the underlying records and issues a factual notice rather than claiming confidence she has not secured. | No Elector vote, contract payment, new command hierarchy or succession result is established. |
 | Roderic Vael ↔ road offices and emergency coordination staff | The centralist claimant is offered an emergency command without a defined end or independent review. | He requires a stated remit, funding, inspection, complaint path, jurisdiction and renewable term before any order is issued. | No deployment, permanent centralization, coup or final legal settlement is created. |
+### Goldmere and Veiled Court pressures
+
+| Character / institution | Scene pressure | Consequence | Boundary |
+|---|---|---|---|
+| Elsbeth Goldmere ↔ claimant representatives and convoy offices | Grain is offered as political leverage while store, contract and route evidence remain separate. | Elsbeth requires verified stock, obligations, route protection, receiving authority and payment terms before release. | No shipment, implied Elector vote or final alignment is created. |
+| Severic Nhal ↔ Mirena Vaust and Odran Voss | Severic's ledger method meets Mirena's calibrated listening and Odran's provenance-led inquiry. | He corrects unsupported summaries and treats unverified contact as a warning, not a proven exposure. | No upper Veiled Court hierarchy, direct patron, omniscience or wider disclosure of Cassian's secret is added. |

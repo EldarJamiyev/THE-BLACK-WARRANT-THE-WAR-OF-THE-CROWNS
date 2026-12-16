@@ -347,3 +347,7 @@ The following scene texts expand two of the existing campaign arcs without repla
 - [Duke Roderic Vael — The Command with an Expiry](./companion-scenes/roderic-vael-the-command-with-an-expiry.md): centralised command is tested against enforceable limits, local jurisdiction and review.
 
 Neither scene decides the succession, grants an Elector vote, starts a military operation or establishes the eventual fate of either claimant.
+## Companion-scene dramatizations — Goldmere and the Veiled Court
+
+- [Countess Elsbeth Goldmere — Grain Is Not a Vote](./companion-scenes/elsbeth-goldmere-grain-is-not-a-vote.md) dramatizes the distinction between inspected stock, contracted grain and expected delivery; Goldmere's storehouse cannot be exchanged for an implied Elector vote.
+- [Master Severic Nhal — The Ledger and the Listener](./companion-scenes/severic-nhal-the-ledger-and-the-listener.md) dramatizes accurate record-keeping, compartmentalized leverage and the professional tension between Severic, Mirena Vaust and Odran Voss without revealing an upper hierarchy or protected debt secret.

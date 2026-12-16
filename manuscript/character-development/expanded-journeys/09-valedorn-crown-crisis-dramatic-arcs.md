@@ -217,3 +217,7 @@ A campaign branch must leave a consequence that can be seen later: a contract ho
 
 - **Queen Isolde Valemont:** [The Audience without a Seal](./companion-scenes/isolde-valemont-the-audience-without-a-seal.md) dramatizes the three institutional requests, the gap between an audience and earned confidence, and Isolde's decision to issue a narrower factual notice. Her paranoia remains a pressure that can develop through later play; no fall or Electoral result is fixed.
 - **Duke Roderic Vael:** [The Command with an Expiry](./companion-scenes/roderic-vael-the-command-with-an-expiry.md) tests his central-order doctrine against funding, inspection, jurisdiction, complaints and a renewable emergency term. He requires a revised proposal but issues no deployment order or final constitutional settlement.
+## Additional scene dramatizations
+
+- [Countess Elsbeth Goldmere — Grain Is Not a Vote](./companion-scenes/elsbeth-goldmere-grain-is-not-a-vote.md): Goldmere keeps food stock, contracted obligations, forecast deliveries, convoy protection and the Elector's independent judgement in separate accounts.
+- [Master Severic Nhal — The Ledger and the Listener](./companion-scenes/severic-nhal-the-ledger-and-the-listener.md): Severic's leverage depends on accurate evidence and limited access; Mirena's listening methods and Odran's provenance work remain distinct professional pressures.

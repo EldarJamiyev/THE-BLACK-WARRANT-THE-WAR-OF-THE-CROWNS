@@ -114,3 +114,6 @@ Maerwynn receives present-tense political agency here, not an invented private b
 ### Valedorn political companion scenes
 
 Two additional limited-viewpoint scene texts now dramatize the campaign arcs already specified in story-cycle volumes IX and XVI: [Queen Isolde Valemont — The Audience without a Seal](./companion-scenes/isolde-valemont-the-audience-without-a-seal.md) and [Duke Roderic Vael — The Command with an Expiry](./companion-scenes/roderic-vael-the-command-with-an-expiry.md). They preserve open claimant outcomes, evidence boundaries and the four-of-seven recognition requirement.
+### Supporting power-base and covert-operator scenes
+
+Two additional limited-viewpoint scenes deepen the political economy and named covert opposition: [Countess Elsbeth Goldmere — Grain Is Not a Vote](./companion-scenes/elsbeth-goldmere-grain-is-not-a-vote.md) and [Master Severic Nhal — The Ledger and the Listener](./companion-scenes/severic-nhal-the-ledger-and-the-listener.md). They dramatize the established Goldmere supply/vote boundary and Veiled Court compartmentalization without inventing a new faction hierarchy or resolving the crown crisis.
