@@ -117,3 +117,7 @@ Two additional limited-viewpoint scene texts now dramatize the campaign arcs alr
 ### Supporting power-base and covert-operator scenes
 
 Two additional limited-viewpoint scenes deepen the political economy and named covert opposition: [Countess Elsbeth Goldmere — Grain Is Not a Vote](./companion-scenes/elsbeth-goldmere-grain-is-not-a-vote.md) and [Master Severic Nhal — The Ledger and the Listener](./companion-scenes/severic-nhal-the-ledger-and-the-listener.md). They dramatize the established Goldmere supply/vote boundary and Veiled Court compartmentalization without inventing a new faction hierarchy or resolving the crown crisis.
+
+## Companion-scene register
+
+The [campaign companion-scene register](./companion-scenes/README.md) connects the household and Banner, Valedorn succession, imperial coordination, Avarran passage rights and Ordel river governance. These are scene drafts and player-contingent story packets, not additional completed chapters or fixed historical outcomes. Read them with the chronology, knowledge-boundary and relationship contracts above.

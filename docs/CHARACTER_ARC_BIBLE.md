@@ -260,3 +260,15 @@ Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/chara
 The [Complete Ensemble Character Journeys](../manuscript/character-development/complete-ensemble-journeys.md) now provides canon-bounded journey records for every one of the 100 registered cognitive characters (88 canonical records and 12 regional leaders). The existing principal arc bible remains the deeper source for Eldar, Aliya, Serella, Toğrul, Cassian, Cedric, Lucien, the major political cast and historical household figures. The full-cast file extends sourced goals, fears, red lines, rivalry pressure, voice and scene progression to the remaining registry identities.
 
 A profile is not a finished character arc. Completion still requires authored scenes with independent agency, a costly choice, a relationship or institutional consequence, and later behaviour that proves the event was remembered. Where the source establishes a role but not private biography, the journey remains bounded by that role and its documented uncertainty.
+
+## Interlocking campaign-scene additions
+
+The following scene drafts deepen existing arcs without replacing their established anchors or declaring a proposed event to be fixed history:
+
+- **Cedric Ravenshield and Aldwin Crowe — [The Name Behind the Roll](../manuscript/character-development/expanded-journeys/companion-scenes/cedric-ravenshield-the-name-behind-the-roll.md):** Cedric's pressure is whether he can protect readiness without converting a sworn total into a false promise. Aldwin's institutional memory challenges the report, not Cedric's loyalty.
+- **Prince Edric Aldricson — [The Clause and the Crown](../manuscript/character-development/expanded-journeys/companion-scenes/edric-aldricson-the-clause-and-the-crown.md):** His desire for recognition is tested by the difference between a hereditary argument, authenticated wording and the Electors' independent constitutional role.
+- **Duke Roderic Vael and Emperor Darius Varkhan — [The Map within the Order](../manuscript/character-development/expanded-journeys/companion-scenes/roderic-vael-and-darius-varkhan-the-map-within-the-order.md):** Their shared interest in coordination does not erase disagreement over funding, review, jurisdiction and the limits of central power.
+- **Dame Caelia Varden and Davin Cragborn — [The Road Has Two Owners](../manuscript/character-development/expanded-journeys/companion-scenes/caelia-varden-and-davin-cragborn-the-road-has-two-owners.md):** Tactical urgency collides with local maintenance and toll authority; Renna Vale's engineering assessment remains a separate source of fact.
+- **Empress Talia Ordel and Hesper Vane — [The Water Cannot Be Promised Twice](../manuscript/character-development/expanded-journeys/companion-scenes/talia-ordel-and-hesper-vane-the-water-cannot-be-promised-twice.md):** Talia weighs river policy against downstream obligations while Hesper distinguishes what a lock can safely do from what a contract promises.
+
+These additions use established character roles and story engines. They do not add an independent quest system, preselect a player's decision or change the character registry.

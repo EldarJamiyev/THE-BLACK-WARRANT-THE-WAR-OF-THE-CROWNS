@@ -139,3 +139,17 @@ The [Veyra Sorn chapter](../manuscript/character-development/chapters/20-veyra-s
 The [Full-Cast Relationship Lattice](../manuscript/character-development/relationship-consequence-architecture.md#8-full-cast-relationship-lattice--17-december-2026) extends the existing directed relationship matrix to the full 100-character registry through canon-backed family edges, explicit command/office distinctions, existing rivals and clearly labelled institutional scene-pairing targets for the 12 regional leaders.
 
 This is a narrative coverage expansion, not a new relationship state model. Trust, standing, deterrence, respect, loyalty, affection and resentment remain the only authoritative dimensions. A role-based interaction is not a pre-existing friendship or feud. Every relationship change still needs a witnessed event, participant-specific interpretation, memory and later behaviour. Cassian's secret remains subject to the existing evidence, exposure and courier gates.
+
+## Companion-scene relationship audit
+
+The following directed relationship pressures are dramatized in campaign-contingent scenes. They supplement, and do not overwrite, the existing relationship-state contract.
+
+| Relationship | New dramatic evidence to look for | Permitted consequence | Boundary |
+|---|---|---|---|
+| Cedric ↔ Aldwin | How each responds when the other corrects a readiness report; whether the correction is implemented without humiliation | Professional trust, confidence in command records and willingness to challenge assumptions | Never infer Banner betrayal or treat a medical limitation as disloyalty |
+| Isolde ↔ Edric | Whether each allows the Testament's wording and custody limits to be recorded accurately even when inconvenient | Procedural confidence and respect for a truthful position | No implied vote, ruling, reconciliation or predetermined succession |
+| Darius ↔ Roderic | Whether a proposed central instrument includes jurisdiction, funding, inspection, expiry and review | Confidence in a political bargain and respect for constitutional limits | No secret alliance, coup or authority over another sovereign |
+| Caelia ↔ Davin | Whether urgency is translated into a lawful passage request that funds or accounts for maintenance | Mutual respect, credibility of the route request and willingness to negotiate | No automatic toll waiver or conversion of local refusal into rebellion |
+| Talia ↔ Hesper | Whether the ruler acts on a measured report and records the cost borne by cargo and downstream users | Trust in operational candour and in the allocation process | Neither policy authority nor technical expertise erases the other's role |
+
+These are not preset relationship deltas. The campaign must store an actual event, the information available to each participant, that participant's interpretation and observable follow-through before changing any axis.

@@ -259,3 +259,17 @@ Before a story branch is considered complete:
 10. The aftermath must preserve open questions where the evidence remains incomplete.
 
 **Completion means more than a large cast or long manuscript.** A character is better written when a reader can understand the person's independent desire, recognize the voice, see the contradiction, understand the choice and feel its cost in a later scene. The campaign is stronger when the person remains compelling even when Eldar is absent.
+
+## 14. Interlocking pressure points — five scenes, one material world
+
+The campaign's political conflicts must travel through institutions without becoming one conspiracy. Five companion scenes add distinct pressure points that can intersect when player choices and the campaign clock bring them together:
+
+- [The Name Behind the Roll](./companion-scenes/cedric-ravenshield-the-name-behind-the-roll.md) connects Banner readiness to medical recovery, command accountability and the limits of an escort promise. A sworn name is not proof of immediate availability.
+- [The Clause and the Crown](./companion-scenes/edric-aldricson-the-clause-and-the-crown.md) keeps the Testament, palace continuity and hereditary claim in separate evidentiary lanes. A legally relevant document is not an Electoral vote.
+- [The Map within the Order](./companion-scenes/roderic-vael-and-darius-varkhan-the-map-within-the-order.md) makes central coordination a contest over funding, jurisdiction, review and the Compact's limits rather than a simple contest of personalities.
+- [The Road Has Two Owners](./companion-scenes/caelia-varden-and-davin-cragborn-the-road-has-two-owners.md) links military passage to toll funding, inspection and local consent. Route access cannot be detached from the labour that maintains it.
+- [The Water Cannot Be Promised Twice](./companion-scenes/talia-ordel-and-hesper-vane-the-water-cannot-be-promised-twice.md) connects cargo schedules to measured water and downstream obligations. A sovereign order cannot produce water that the river does not carry.
+
+These scenes can form a causal chain without being simultaneous: a readiness decision may limit an escort; a road authority may require a valid exemption or payment; a river schedule may delay cargo; a receiving district may keep that cargo in forecast rather than stock until it is actually received. Goldmere's existing [Grain Is Not a Vote](./companion-scenes/elsbeth-goldmere-grain-is-not-a-vote.md) scene supplies the accounting consequence. The chain can be interrupted, rerouted or resolved through player decisions and verified records.
+
+A delayed convoy is not proof of sabotage. A local refusal is not automatically rebellion. A claimant's urgency does not create jurisdiction. A correct gauge does not settle a political allocation. Each event must record its own authority, evidence, departure, route, condition, arrival, receipt and interpretation. No scene fixes a future vote, treaty, deployment, cargo delivery or faction alignment.

@@ -280,3 +280,17 @@ These are authored scene consequences, not automatic runtime relationship change
 |---|---|---|---|
 | Elsbeth Goldmere ↔ claimant representatives and convoy offices | Grain is offered as political leverage while store, contract and route evidence remain separate. | Elsbeth requires verified stock, obligations, route protection, receiving authority and payment terms before release. | No shipment, implied Elector vote or final alignment is created. |
 | Severic Nhal ↔ Mirena Vaust and Odran Voss | Severic's ledger method meets Mirena's calibrated listening and Odran's provenance-led inquiry. | He corrects unsupported summaries and treats unverified contact as a warning, not a proven exposure. | No upper Veiled Court hierarchy, direct patron, omniscience or wider disclosure of Cassian's secret is added. |
+
+## Cross-faction relationship consequences from the companion-scene suite
+
+The new companion scenes deepen existing relationships through specific disputes rather than arbitrary affinity changes:
+
+| Relationship | Pressure in the scene | What may change | What must not be inferred |
+|---|---|---|---|
+| Cedric ↔ Aldwin | Readiness reporting versus recovery and institutional memory | Professional trust, willingness to challenge a report, confidence in the roster | Betrayal, disloyalty, a new command hierarchy or an actual deployment |
+| Isolde ↔ Edric | Palace custody and continuity versus the hereditary claim and legal examination | Confidence in the process, respect for a truthful statement, willingness to accept review | A final Testament interpretation or Electoral vote |
+| Darius ↔ Roderic | Coordination and central authority versus sovereign limits and review | Respect for the other's doctrine, confidence in a proposed instrument, willingness to cooperate | A secret alliance, coup, unified command or authority over another realm |
+| Caelia ↔ Davin | Military passage versus local toll funding and road maintenance | Respect for each other's constraints, willingness to negotiate lawful passage | A permanent toll exemption, local treason or an engineering certification by the wrong office |
+| Talia ↔ Hesper | Imperial water policy versus measured operation and downstream obligations | Trust in operational reporting, confidence in the allocation process | A fixed water quantity, crop loss, cargo arrival or a right for the operator to replace sovereign policy |
+
+A relationship delta is eligible only after the scene's actual player-selected decision, each character's knowledge of it and a traceable consequence. The same decision can increase professional respect while reducing immediate affection or political confidence. No relationship value should move merely because a scene was read.
