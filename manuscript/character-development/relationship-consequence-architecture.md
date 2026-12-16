@@ -243,3 +243,12 @@ These are **scene-pairing targets based on recorded offices and responsibilities
 ## Expanded relationship and memory journey suite — 17 December 2026
 
 The [expanded directed relationship lattice](./expanded-journeys/07-relationship-and-memory-arcs.md) now specifies the major family, command, intelligence, succession and regional crossings. It is an authoring guide for the existing directed seven-axis relationship model and NPC memory pipeline, not a second relationship engine. Planned encounters remain development targets until they are authored and recorded. Trust, standing, deterrence, respect, loyalty, affection and resentment remain distinct; relationship changes require an event, a credible knowledge path and later evidence of aftermath.
+
+
+---
+
+## Scene-ready relationship crucibles — 17 December 2026
+
+The new [Relational Crucibles, Memory and Repair volume](./expanded-journeys/14-relational-crucibles-and-memory-arcs.md) supplies 15 specific multi-character scenes across the Garamov household, Black Banner command, intelligence, Valedorn succession, imperial courts, seven realms, regional networks and champions. Each scene defines separate objectives, actual knowledge, decision branches and directed aftermath.
+
+The volume supplements the existing seven-axis model; it does not add a second relationship engine. Trust, standing, deterrence, respect, loyalty, affection and resentment change independently. An apology does not force forgiveness, an event does not grant knowledge to an absent character, and a shared scene does not guarantee symmetric relationship changes.

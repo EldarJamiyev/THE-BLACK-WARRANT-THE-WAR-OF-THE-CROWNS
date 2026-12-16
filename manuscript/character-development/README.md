@@ -210,3 +210,22 @@ The new [Expanded Character Journeys master index](./expanded-journeys/README.md
 The five character volumes contain approximately **15,281 words** of character-specific journey direction; the master index, main-storyline weave and relationship/memory volume add a further **5,998 words**. These are authored development directions, not claims that all proposed scenes have already occurred. They preserve the 21 registered viewpoint manuscripts and do not convert profile-only NPCs into completed viewpoint chapters.
 
 A new compact journey-weave registry connects each of the 101 identity paths to its volume, a dossier focus and canon-safe dialogue guidance. The existing literary profile, dossier, live prompt and NPC memory architecture remain in use; no parallel story or relationship state system has been added. Automated coverage verifies that each of the 100 cognitive IDs and Vane's separate path resolve to a journey entry.
+
+
+---
+
+## Scene-ready character and campaign expansion — 17 December 2026
+
+Seven additional authoring volumes now deepen the 101 existing identity paths with specific, conditional stories and aftermath requirements:
+
+- [VIII — House Garamov, Household and the Black Banner](./expanded-journeys/08-household-and-banner-dramatic-arcs.md) — 17 identity paths, including Vane Garamov's separate persistent-NPC reference. Covers civil and military authority, family privacy, professional duty and the Banner's finite readiness.
+- [IX — Valedorn and the Crown Crisis](./expanded-journeys/09-valedorn-crown-crisis-dramatic-arcs.md) — 24 paths across the five claimant positions, Electors, palace, court, Church, intelligence and civic representation. Aldric III and Marielle remain historical figures.
+- [X — Sovereigns and Imperial Houses](./expanded-journeys/10-sovereigns-and-imperial-houses-dramatic-arcs.md) — 19 ruler, heir and senior-office paths across the seven realms.
+- [XI — Regional Workers and Civic Networks](./expanded-journeys/11-regional-workers-and-civic-networks-dramatic-arcs.md) — 31 paths for local, technical, medical, financial, commercial and operational characters.
+- [XII — Realm Champions and Historical Legacies](./expanded-journeys/12-champions-and-historical-legacies-dramatic-arcs.md) — eight champion paths plus evidence-only treatment for Vhalzareth and the Pale Marshal.
+- [XIII — The Winter Ledger and the War of the Crowns](./expanded-journeys/13-winter-ledger-and-war-of-crowns-campaign-arcs.md) — interlocking succession, supply, Compact, civic, intelligence, neutrality and escalation story engines.
+- [XIV — Relational Crucibles, Memory and Repair](./expanded-journeys/14-relational-crucibles-and-memory-arcs.md) — 15 relationship crucibles, directed consequence rules and repair without forced forgiveness.
+
+The seven supplements add **23,956 words** of story and consequence material. The original five identity volumes and their canon-safe profiles remain intact. Runtime journey pointers now reference the new scene-ready character volumes while retaining each foundational volume as a separate reference. All story branches remain conditional: a proposal is not historical canon, a future outcome or a completed playable event until the existing campaign systems record it.
+
+The viewpoint chapter register remains **21/21** at its recorded **276,741 words**. This expansion does not claim that every one of the 100 cognitive characters has a full viewpoint manuscript, nor does it certify literary superiority over another work. It provides distinct story material whose quality must still be proved through implemented branches, later play and scene-level review.

@@ -134,3 +134,22 @@ test('all 100 canonical and regional cognitive characters have individual litera
   assert.match(vaneJourney.runtimeGuidance, /age-nine and age-fourteen/);
   assert.equal(getExpandedCharacterJourney('not_registered'), null);
 });
+
+
+test('expanded journey registry routes every cast group to its scene-ready story supplement', () => {
+  const routes = [
+    ['eldar_garamov', '08-household-and-banner-dramatic-arcs.md'],
+    ['maerwynn_solmere', '09-valedorn-crown-crisis-dramatic-arcs.md'],
+    ['rovan_iii', '10-sovereigns-and-imperial-houses-dramatic-arcs.md'],
+    ['dragomir_vukovic', '11-regional-workers-and-civic-networks-dramatic-arcs.md'],
+    ['garrick_vane', '12-champions-and-historical-legacies-dramatic-arcs.md']
+  ];
+  for (const [id, filename] of routes) {
+    const journey = getExpandedCharacterJourney(id);
+    assert.ok(journey, `missing journey for ${id}`);
+    assert.ok(journey.document.endsWith(filename), `${id} must route to ${filename}`);
+    assert.ok(journey.foundationDocument.endsWith('.md'));
+    assert.ok(journey.campaignDocument.endsWith('13-winter-ledger-and-war-of-crowns-campaign-arcs.md'));
+    assert.ok(journey.relationshipDocument.endsWith('14-relational-crucibles-and-memory-arcs.md'));
+  }
+});

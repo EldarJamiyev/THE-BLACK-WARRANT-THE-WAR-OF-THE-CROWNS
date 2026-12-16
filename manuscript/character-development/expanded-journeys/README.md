@@ -60,10 +60,27 @@ Each principal and major supporting character needs an individual dramatic engin
 
 ## Use with the existing repository
 
-The five volumes are the authoring layer. The current runtime literary profiles remain the compact, machine-consumable character identity layer. The new journey-weave module gives every registered profile a compact, canon-safe journey focus and links it to the relevant volume. Live dialogue receives only the approved compact guidance; it must not receive author-only secret details, future outcomes or unrestricted private biography. Dossiers show the character-specific journey focus. The existing NPC memory and directed relationship systems remain the source of actual campaign memory and relationship state.
+The five foundational volumes and seven scene-ready supplements are the authoring layer. The current runtime literary profiles remain the compact, machine-consumable character identity layer. The new journey-weave module gives every registered profile a compact, canon-safe journey focus and links it to the relevant volume. Live dialogue receives only the approved compact guidance; it must not receive author-only secret details, future outcomes or unrestricted private biography. Dossiers show the character-specific journey focus. The existing NPC memory and directed relationship systems remain the source of actual campaign memory and relationship state.
 
 Do not add a second relationship engine, quest engine, secret store or parallel story-state system. Use the existing campaign event, NPC memory, knowledge-boundary and relationship architecture.
 
 ## Completion is not a word count
 
 A profile is not complete because it has a paragraph. A scene engine is not complete because it has a title. A chapter is complete only under the repository's existing single-viewpoint, chronology and 10,001-word requirements. A campaign branch is complete only when the choice changes the state it claims to change and the aftermath is visible in later play. Automated tests can verify coverage, schema, references, knowledge boundaries and continuity declarations; they cannot prove emotional impact or originality. Those still require scene-level editorial review.
+
+
+## Supplemental scene-ready volumes
+
+The current 101 identity paths now have a second, more scene-specific authoring layer:
+
+| Volume | Coverage | Purpose |
+|---|---|---|
+| [VIII — Household and Banner dramatic arcs](./08-household-and-banner-dramatic-arcs.md) | House Garamov, household and Black Banner | Specific family, civil, command, professional and private-life stories |
+| [IX — Valedorn dramatic arcs](./09-valedorn-crown-crisis-dramatic-arcs.md) | Claimants, Electors, palace, Church and civic offices | Competing legitimacy cases, legal proof, security and representation |
+| [X — Seven Realms dramatic arcs](./10-sovereigns-and-imperial-houses-dramatic-arcs.md) | Sovereigns, heirs and imperial houses | Realm-specific resource systems and political choices |
+| [XI — Regional dramatic arcs](./11-regional-workers-and-civic-networks-dramatic-arcs.md) | 31 regional and civic figures | Infrastructure, relief, trade, medicine and local consent |
+| [XII — Champions and legacies](./12-champions-and-historical-legacies-dramatic-arcs.md) | Champions and uncertain historical figures | Distinct martial lives and strict evidence boundaries |
+| [XIII — Main campaign weave](./13-winter-ledger-and-war-of-crowns-campaign-arcs.md) | Full campaign and factions | Interlocking crises, player choice and persistent aftermath |
+| [XIV — Relationship crucibles](./14-relational-crucibles-and-memory-arcs.md) | Major and supporting relationships | Specific scenes, directed change, memory and repair |
+
+The supplements contribute **23,956 words** of conditional story material. The original five volumes remain the foundation and have not been replaced. The new files do not create new historical facts, set player outcomes, resolve the succession or authorize unrestricted secret disclosure. Character-specific new paths are referenced by the existing journey registry; campaign and relationship documents are editorial sources, not extra NPC prompt payloads.

@@ -263,3 +263,10 @@ The childhood stage now has a dedicated companion interlude: [eldar-garamov/chil
 
 
 The new [Named Adversaries Register](../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md) identifies culpable actors in the formative betrayals, Lost Brotherhood opposition, Frostwall raiders, Culling of the First Cadre, Widow's Notch and Greybridge sabotage. It also distinguishes named perpetrators from cases where evidence does not establish guilt.
+
+
+## Character journey and campaign story supplements
+
+The pre-game historical chronicle remains bounded by its established endpoint. For playable, post-opening story material, use the [Character Development master index](./character-development/README.md) and [Expanded Character Journeys index](./character-development/expanded-journeys/README.md). The added scene-ready volumes cover House Garamov and the Black Banner, the Valedorn claimant crisis, the seven realms, regional and civic characters, champions and uncertain historical figures, the interlocking Winter Ledger campaign and relationship crucibles.
+
+All new campaign scenarios are explicitly conditional. They do not add pre-game biography, establish a future claimant outcome, give characters knowledge without a credible route, or resolve a fact the binding canon leaves open. The 21 registered viewpoint chapters and their 10,001-word completion gate remain separate from profile and campaign-story coverage.

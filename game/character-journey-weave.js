@@ -3,13 +3,25 @@
  * This layer is editorial guidance, not historical fact, player state or a
  * parallel quest/relationship system. The source manuscript remains primary.
  */
+// The foundational five volumes remain available as reference material. The
+// dossier journey path now points to the scene-ready supplements; campaign and
+// relationship volumes are references, never unfiltered NPC prompt content.
 const FILES = Object.freeze({
+  household: 'manuscript/character-development/expanded-journeys/08-household-and-banner-dramatic-arcs.md',
+  valedorn: 'manuscript/character-development/expanded-journeys/09-valedorn-crown-crisis-dramatic-arcs.md',
+  realms: 'manuscript/character-development/expanded-journeys/10-sovereigns-and-imperial-houses-dramatic-arcs.md',
+  regional: 'manuscript/character-development/expanded-journeys/11-regional-workers-and-civic-networks-dramatic-arcs.md',
+  champions: 'manuscript/character-development/expanded-journeys/12-champions-and-historical-legacies-dramatic-arcs.md'
+});
+const FOUNDATION_FILES = Object.freeze({
   household: 'manuscript/character-development/expanded-journeys/01-garamov-household-and-banner.md',
   valedorn: 'manuscript/character-development/expanded-journeys/02-valedorn-crown-crisis.md',
   realms: 'manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md',
   regional: 'manuscript/character-development/expanded-journeys/04-regional-workers-and-civic-networks.md',
   champions: 'manuscript/character-development/expanded-journeys/05-champions-and-historical-legacies.md'
 });
+const CAMPAIGN_STORY_FILE = 'manuscript/character-development/expanded-journeys/13-winter-ledger-and-war-of-crowns-campaign-arcs.md';
+const RELATIONSHIP_STORY_FILE = 'manuscript/character-development/expanded-journeys/14-relational-crucibles-and-memory-arcs.md';
 
 const ROWS = {
   eldar_garamov: ['household','Sovereignty, private duty and obligations that cannot all be satisfied at once.','Show the exact duty, evidence available and people who bear its cost. Preserve Eldar’s absolute honour and capability; use incompatible obligations, finite time and real consequences rather than incompetence.'],
@@ -125,6 +137,9 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
   return [characterId, Object.freeze({
     characterId,
     document: FILES[volume],
+    foundationDocument: FOUNDATION_FILES[volume],
+    campaignDocument: CAMPAIGN_STORY_FILE,
+    relationshipDocument: RELATIONSHIP_STORY_FILE,
     dossierSummary,
     runtimeGuidance
   })];

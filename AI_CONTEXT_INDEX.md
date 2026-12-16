@@ -27,7 +27,7 @@ For every task:
 - [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) — binding Eldar and peak-presence canon.
 - [game/canon-data.js](./game/canon-data.js) — core structured canon, character records, cards and canonical data bridge.
 - [game/character-literary-canon.js](./game/character-literary-canon.js) and [game/character-journey-weave.js](./game/character-journey-weave.js) — compact literary profiles and canon-bounded individual journey guidance.
-- [manuscript/character-development/expanded-journeys/README.md](./manuscript/character-development/expanded-journeys/README.md) — five journey volumes, main-storyline weave and relationship/memory arcs for the complete cast.
+- [manuscript/character-development/expanded-journeys/README.md](./manuscript/character-development/expanded-journeys/README.md) — five foundational cast volumes plus seven scene-ready supplements (Household/Banner, Valedorn, Seven Realms, Regional/Civic, Champions, campaign weave and relationship crucibles) covering the 100-character cognitive registry and Vane's separate persistent-NPC path.
 - [adventure-USN2mtkSgpdm-story-cards-548.json](./adventure-USN2mtkSgpdm-story-cards-548.json) — extended Story Card source; inspect relevant records, not the entire JSON.
 - [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) — political geography, realms, capitals, institutions and world reference.
 - [game/world-gazetteer.js](./game/world-gazetteer.js) — structured canonical location records.

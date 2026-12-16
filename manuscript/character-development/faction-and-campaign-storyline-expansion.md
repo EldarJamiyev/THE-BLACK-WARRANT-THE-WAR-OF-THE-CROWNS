@@ -267,3 +267,12 @@ This structure produces an ensemble of independent people and institutions, not 
 ## Expanded interlocking storyline — 17 December 2026
 
 The [Expanded Main Storyline Weave](./expanded-journeys/06-main-storyline-weave.md) connects the existing faction and campaign architecture to individually motivated characters across the five claimant positions, seven Electors, winter supply networks, the Compact boundary, the People's Rising and the thirteen polity systems. It preserves player-controlled outcomes, the four-of-seven recognition threshold, courier knowledge boundaries and material limits. These are campaign authoring directions, not new campaign events or a predetermined ending.
+
+
+---
+
+## Scene-ready campaign weave — 17 December 2026
+
+The campaign architecture is now accompanied by [The Winter Ledger and the War of the Crowns](./expanded-journeys/13-winter-ledger-and-war-of-crowns-campaign-arcs.md), which expands the succession, supply, Compact, People's Rising, Veiled Debt, neutrality, river/sea, intelligence and escalation movements into conditional story packets with explicit branch costs and implementation contracts. [Relational Crucibles, Memory and Repair](./expanded-journeys/14-relational-crucibles-and-memory-arcs.md) connects those movements through specific multi-character scenes and directed aftermath.
+
+These supplements are campaign-authoring material, not additions to the pre-game historical chronicle, new fixed canon events or predetermined outcomes. The existing event, courier, relationship and memory systems remain authoritative. A branch is not complete until the selected choice changes real state and a later scene remembers it.
