@@ -741,7 +741,7 @@ The watch would continue.
 So would the work of governing it.
 
  
-## XV. The report that came without a conclusion
+## XXI. The report that came without a conclusion
 
 The King's first report of the morning contained more pages than the question required.
 
@@ -801,7 +801,7 @@ Rovan returned to the map. The northern responsibilities were connected by route
 
 He did not yet know what decision the council would make. He did know that the decision should not begin from a false sense of capacity.
 
-## XVI. Hadran Keld and the limit of a number
+## XXII. Hadran Keld and the limit of a number
 
 Hadran Keld arrived with a separate account of the army's readiness. He did not bring a demand for more men. He brought a question about what the King's office intended to count as available.
 
@@ -859,7 +859,7 @@ Hadran accepted the wording.
 
 The King did not need an officer who made the future sound certain. He needed one who could describe what the army could do, what it could not do, and what information would change the answer.
 
-## XVII. The visit remembered without ownership
+## XXIII. The visit remembered without ownership
 
 Rovan remembered his visit to Eldar without turning it into a story in which one sovereign became the judge of another.
 
@@ -901,7 +901,7 @@ Rovan had no wish to turn respect into a political instrument. Eldar could be ad
 
 He returned to the note. The language now described a relationship that could endure disagreement. A friendship that depended on pretending the other sovereign had no independent interests would not be a useful friendship.
 
-## XVIII. The people behind the northern watch
+## XXIV. The people behind the northern watch
 
 A report from the Monolith watch arrived with no urgent request attached.
 
@@ -931,7 +931,7 @@ The adviser returned to the council papers.
 
 Rovan looked again at the report. He did not need to invent an alarm in order to treat the watch seriously. A quiet report was not a wasted report. It was evidence that a standing responsibility had been carried out.
 
-## XIX. The meal that remained a meal
+## XXV. The meal that remained a meal
 
 The King ate later than the household expected.
 
@@ -973,7 +973,7 @@ He did not turn the meal into an occasion for a speech. He asked the servant whe
 
 For a short time, there was no council to convene and no report to revise.
 
-## XX. The letter that was not a treaty
+## XXVI. The letter that was not a treaty
 
 Rovan began a letter to Eldar and stopped before signing it.
 
@@ -1005,7 +1005,7 @@ Rovan did not sign it immediately. He read it once more, looking for a phrase th
 
 The letter would travel when the courier departed. It would arrive according to the route and the weather, not according to the urgency of the writer. Until it reached Blackthorne, Eldar would not know its contents. Rovan did not mistake sending a message for creating a shared understanding.
 
-## XXI. The crown and the obligation that remained
+## XXVII. The crown and the obligation that remained
 
 At the end of the day, Rovan reviewed the records again.
 
@@ -1032,7 +1032,7 @@ So would the work of governing it.
 These additions deepen Rovan's governance, his working relationship with Hadran Keld, his respect for the Garamov Compact and his attention to ordinary northern duties. They do not create a new treaty, joint command, troop transfer, campaign, battle, family history, alliance outcome or succession result. The Monolith watch and northern levies remain distinct duties. At Campaign Day 1, Rovan's knowledge remains bounded by what has physically reached Rimegard; no instant courier knowledge of King Aldric III's death is introduced.
 
 
-## XXII. The petition that concerned a road no map could settle
+## XXVIII. The petition that concerned a road no map could settle
 
 A petition reached Rovan through the northern office. It concerned a road used by several communities and maintained through more than one established obligation. The petitioners wanted the King to confirm that the road would remain available for their ordinary movement through the coming season.
 
@@ -1078,7 +1078,7 @@ Rovan felt the familiar discomfort of refusing a simpler answer. He knew that th
 
 He signed the reply.
 
-## XXIII. The adviser who wanted the King to decide the method
+## XXIX. The adviser who wanted the King to decide the method
 
 The council's next paper asked Rovan to resolve a disagreement between two offices. One wanted to preserve the existing inspection sequence. The other wanted to combine the inspections to reduce administrative delay.
 
@@ -1130,7 +1130,7 @@ The secretary recorded the ruling.
 
 Rovan signed it because the office required a decision, not because the question had become simple.
 
-## XXIV. The scout who could not know the whole frontier
+## XXX. The scout who could not know the whole frontier
 
 A scout's report arrived from a northern route. It described an unfamiliar movement on a distant approach but did not identify the people involved. The observation had been made from a position that limited what could be seen. The scout had recorded the direction, the weather and the period during which the movement remained visible.
 
@@ -1172,7 +1172,7 @@ The King wanted a system that could act quickly without making an unverified int
 
 He ordered the report to be sent to the appropriate watch office. The next decision would depend on what the next observation established.
 
-## XXV. The crown's hour without a council
+## XXXI. The crown's hour without a council
 
 Rovan's private hours were not an additional council.
 
@@ -1196,7 +1196,7 @@ Rovan did not need to turn these thoughts into a speech. He remained seated for 
 
 When the next meeting began, he would ask the first office to state the question it could answer and the second office to identify the evidence that would change its view. He would not expect agreement where the obligations differed. He would expect both sides to describe the consequences honestly.
 
-## XXVI. The price of a public assurance
+## XXXII. The price of a public assurance
 
 A draft announcement arrived before the evening audience. Its author wanted the King to reassure the northern houses that the Crown would respond to every future threat without delay.
 
@@ -1234,7 +1234,7 @@ Rovan considered whether the statement would be quoted against him later. It mig
 
 He asked that the draft, the revision and the reasons for the change remain together in the archive. The public statement would be read. The record would show why it had been written that way.
 
-## XXVII. The message received and the message still travelling
+## XXXIII. The message received and the message still travelling
 
 A courier's return was entered at the end of the day. It confirmed that a message had reached its destination. It did not contain the response that the King had requested, and it did not establish that the recipient had read the full contents.
 
@@ -1262,7 +1262,7 @@ The King returned the register.
 
 A court could mistake a silent interval for a political signal. Rovan would not do so without evidence. A courier had to travel. A recipient had to read. A response had to be considered. The spaces between those acts were part of the world, not an inconvenience the Crown could remove.
 
-## XXVIII. The crown and the work that survived the day
+## XXXIV. The crown and the work that survived the day
 
 When the final report was brought, the northern offices had not solved every question. The levy return was clearer. The Monolith watch had been recorded separately. The road petition had received a practical reply. The scout's observation remained distinct from the officer's interpretation. The revised public assurance had been approved. The diplomatic message was in transit.
 
@@ -1287,7 +1287,7 @@ So would the work of governing it.
 These additions extend Rovan's practical governance and relationships with his offices without creating a new treaty, troop transfer, joint command, battle, family history or campaign outcome. The Compact's legal boundary remains unchanged. All reports and courier knowledge remain time- and source-bounded. The northern levy and Monolith watch remain separate obligations.
 
 
-## XXIX. The record that a future King would need
+## XXXV. The record that a future King would need
 
 Before leaving the chamber, Rovan asked the clerk to place the day's corrected returns together rather than file them under separate headings without a common index. The request was not for a new institution. It was a practical way to make later review possible. A future King might need to know why a levy had not been available, why a road had been restricted or why a report had been treated as an observation rather than an alarm.
 

@@ -652,7 +652,7 @@ She opened the door and returned to the work.
 
 
  
-## XXIV. The audience after the chamber emptied
+## XVI. The audience after the chamber emptied
 
 The last petitioner had left the chamber, but Isolde remained seated.
 
@@ -711,7 +711,7 @@ Isolde sat alone. The crown had not become lighter. The room had become clearer.
 
 Isolde remains the incumbent claimant holding the Valedorn capital apparatus, royal household and palace seals. Four of seven Electors are required for formal High Throne recognition. Her identity conflict concerns the woman, the Queen and the claimant; no secret ancestry is introduced. Her political opponents retain independent claims and motives. The chapter does not add a child, confirm an heir relationship beyond the authoritative registry, settle the succession, establish a new alliance or depict a final fall. Her transformation is an ongoing change in how she understands continuity and coalition, not a completed political outcome.
 
-## XVI. The audience without applause
+## XVII. The audience without applause
 
 The public audience began before the musicians finished their first passage.
 
@@ -747,7 +747,7 @@ The courtier returned.
 
 The envoys entered. The court resumed its formal shape. Isolde greeted them with the cadence expected of the Queen. Beneath it, she kept the memory of the petitions: a government could not ask for recognition while treating the daily work of its own offices as secondary.
 
-## XVII. The western houses and the price of confidence
+## XVIII. The western houses and the price of confidence
 
 The Western Houses wanted assurances about the capital's security and the continuity of their own jurisdictions.
 
@@ -797,7 +797,7 @@ The courtier who had advised a more confident promise remained silent until the 
 
 She did not enjoy saying it. She had spent years learning to command a room. She was learning that a room's response was not the same as a constituency's consent.
 
-## XVIII. The letter from the rival's side
+## XIX. The letter from the rival's side
 
 A letter bearing Edric Aldricson's name reached the palace through a formal channel.
 
@@ -831,7 +831,7 @@ She thought of the name Aldric III. The uncertainty around the King's condition 
 
 A ruler who needed the evidence to agree with her before she allowed anyone to read it was not protecting the Crown. She was protecting her fear.
 
-## XIX. The hard line and the unnecessary wound
+## XX. The hard line and the unnecessary wound
 
 A palace adviser proposed a public warning to the undecided Electors.
 
@@ -869,7 +869,7 @@ She could be cruel. She could also refuse to let cruelty become a substitute for
 
 The distinction was not a victory over fear. It was a choice made while fear remained.
 
-## XX. The room after the council
+## XXI. The room after the council
 
 The council ended with no new recognitions.
 
@@ -895,7 +895,7 @@ She had not renounced the Lion Seat. She had not agreed to an outcome she did no
 
 She would have to earn it in the work.
 
-## XXI. The woman who takes off the crown
+## XXII. The woman who takes off the crown
 
 The crown was removed only after the last dispatch had been sealed.
 
@@ -919,7 +919,7 @@ The woman beneath it was not free of ambition. She was not free of fear. She was
 
 She extinguished the lamp.
 
-## XXII. The first answer after the pause
+## XXIII. The first answer after the pause
 
 The reply to the neutral-procedure proposal arrived before the next council.
 
@@ -963,7 +963,7 @@ The Lion Seat remained hers to defend. It was not hers to define without the rea
 
 She closed the folder and summoned the next report.
 
-## XXIII. The silence after the royal answer
+## XXIV. The silence after the royal answer
 
 The next public statement was shorter than the court had requested.
 

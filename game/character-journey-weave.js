@@ -22,6 +22,14 @@ const FOUNDATION_FILES = Object.freeze({
 });
 const CAMPAIGN_STORY_FILE = 'manuscript/character-development/expanded-journeys/13-winter-ledger-and-war-of-crowns-campaign-arcs.md';
 const RELATIONSHIP_STORY_FILE = 'manuscript/character-development/expanded-journeys/14-relational-crucibles-and-memory-arcs.md';
+const STORY_CYCLE_FILES = Object.freeze({
+  household: 'manuscript/character-development/expanded-journeys/15-household-and-banner-story-cycle.md',
+  valedorn: 'manuscript/character-development/expanded-journeys/16-valedorn-and-the-seven-seals-story-cycle.md',
+  realms: 'manuscript/character-development/expanded-journeys/17-seven-realms-winter-exchange-story-cycle.md',
+  regional: 'manuscript/character-development/expanded-journeys/18-regional-people-and-civic-networks-story-cycle.md',
+  champions: 'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md'
+});
+const MAIN_STORY_CYCLE_FILE = 'manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md';
 
 const ROWS = {
   eldar_garamov: ['household','Sovereignty, private duty and obligations that cannot all be satisfied at once.','Show the exact duty, evidence available and people who bear its cost. Preserve Eldar’s absolute honour and capability; use incompatible obligations, finite time and real consequences rather than incompetence.'],
@@ -140,6 +148,8 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     foundationDocument: FOUNDATION_FILES[volume],
     campaignDocument: CAMPAIGN_STORY_FILE,
     relationshipDocument: RELATIONSHIP_STORY_FILE,
+    storyCycleDocument: STORY_CYCLE_FILES[volume],
+    mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     dossierSummary,
     runtimeGuidance
   })];

@@ -953,7 +953,7 @@ Aldwin extinguished the lamp.
 Tomorrow, the work of remembering would begin again.
 
  
-## XXIII. The man whose name did not become a lesson
+## XXVII. The man whose name did not become a lesson
 
 The register had a space where a name should have been.
 
@@ -1007,7 +1007,7 @@ The exchange was brief. Aldwin knew it would not remain brief once the rule reac
 
 He did not ask Cedric to promise that the matter would end cleanly. They had both learned that a request for certainty could become a demand to invent it.
 
-## XXIV. The oath in the training yard
+## XXVIII. The oath in the training yard
 
 Kael Draven was already on the training ground when Aldwin went down.
 
@@ -1089,7 +1089,7 @@ Kael accepted the suggestion without pretending it had been his own. He returned
 
 Aldwin watched the next attempt. It was slower. It was also clearer. He did not mark the slowness as failure. A drill that exposed a weakness before the field did its work was worth the time it consumed.
 
-## XXV. The founder's account of the six hundred
+## XXIX. The founder's account of the six hundred
 
 A later clerk asked Aldwin whether the first six hundred had been better than the thousand now recorded.
 
@@ -1143,7 +1143,7 @@ The clerk nodded.
 
 Aldwin returned the first register to its place. It had been handled often. Its binding had softened where hands had lifted it, and several pages had been repaired. It was not sacred. It was useful. The people whose service it described had lived beyond its lines.
 
-## XXVI. The member who did not wish to be praised
+## XXX. The member who did not wish to be praised
 
 A member approached Aldwin after the afternoon duty report. The man did not ask for a special audience. He waited until the room had emptied, then asked whether the record of his latest work could be kept without a public commendation.
 
@@ -1199,7 +1199,7 @@ Aldwin wrote the account that evening. He did not remove the man's name from the
 
 A record could honour a person by refusing to make the person into a story they had not chosen.
 
-## XXVII. The memory that had to remain unfinished
+## XXXI. The memory that had to remain unfinished
 
 At the end of the day, Aldwin returned to the register with the blank space.
 

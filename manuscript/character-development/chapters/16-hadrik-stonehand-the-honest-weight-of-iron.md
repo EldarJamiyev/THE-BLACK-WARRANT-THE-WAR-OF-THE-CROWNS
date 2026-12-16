@@ -797,7 +797,7 @@ Hadrik closed the workshop door.
 Tomorrow, the work would begin again.
 
  
-## XVIII. The blade that came back before its owner
+## XXIII. The blade that came back before its owner
 
 The practice sword arrived wrapped in a strip of old cloth.
 
@@ -869,7 +869,7 @@ The sword was wrapped again in clean cloth.
 
 The worker carried the sword to the designated place and waited for the correct receipt. Hadrik watched him complete the transfer. The object had come in with a damaged fitting and would leave with a repair. That was the whole story of the work. It did not need an invented owner or a heroic account of how the damage had occurred.
 
-## XIX. The commission and the person who would carry it
+## XXIV. The commission and the person who would carry it
 
 The name Nightfall had made the workshop familiar to people who had never entered it.
 
@@ -915,7 +915,7 @@ The workshop's reputation had been built on work that did not ask to be admired.
 
 Hadrik returned to the record. Nightfall would be maintained because the sword had to remain a sword, not because it carried a name.
 
-## XX. The request to hurry
+## XXV. The request to hurry
 
 The request arrived in the language of urgency.
 
@@ -985,7 +985,7 @@ After the representative left, the worker asked whether the answer had been too 
 
 "Then severity is not the question. Write what was agreed and make sure the next person knows what remains."
 
-## XXI. The worker who found a mistake
+## XXVI. The worker who found a mistake
 
 The worker returned the next morning with a corrected note.
 
@@ -1047,7 +1047,7 @@ Hadrik understood. He had once thought that a good workshop was one in which the
 
 He placed the corrected file beside the other records.
 
-## XXII. The difference between a maker and an owner
+## XXVII. The difference between a maker and an owner
 
 A visitor asked Hadrik whether he ever regretted that the objects he made became associated with other people.
 
@@ -1073,7 +1073,7 @@ The visitor appeared less impressed than before. Hadrik accepted that.
 
 He preferred a person to leave with a truthful understanding of a crafted object rather than a grand story about it. A sword was not a promise. Armour was not a moral shield. The workshop's work could help a person perform a duty; it could not make the duty disappear.
 
-## XXIII. The bench after the important work
+## XXVIII. The bench after the important work
 
 The workshop did not become quiet when the famous commissions were finished for the day.
 
@@ -1111,7 +1111,7 @@ He had no wish to be known only through Nightfall or the armour. He had a respon
 
 He cleaned the tool and returned it to its place.
 
-## XXIV. The measure of a promise
+## XXIX. The measure of a promise
 
 A younger worker asked whether a master should always guarantee his work.
 
@@ -1161,7 +1161,7 @@ A maker's pride was useful when it made the craftsperson unwilling to accept car
 
 Hadrik added a note to the work order and returned the equipment to the inspection rack. No object left the workshop on the strength of a comforting phrase.
 
-## XXV. The honest weight of iron
+## XXX. The honest weight of iron
 
 At the end of the day, Hadrik walked through the workshop once more.
 
@@ -1184,7 +1184,7 @@ That was the honest weight of iron: not the grandeur of what it represented, but
 These scenes deepen Hadrik's craft philosophy, his teaching relationship with an unnamed workshop worker and his ordinary service beyond famous commissions. They add no new weapon, material specification, hidden maker, family history, named apprentice, technical capability or battle outcome. Nightfall and Eldar's armour remain the established commissions. Thorgar remains unresolved and separate. The scenes do not alter the properties or combat statistics of any object.
 
 
-## XXVI. The inspection that had to be repeated
+## XXXI. The inspection that had to be repeated
 
 The next object on the bench had already been inspected once. Hadrik could see the mark on its record, the date of the examination and the initials of the person who had performed it. The entry was not missing. It was not enough.
 
@@ -1212,7 +1212,7 @@ They checked the object. The condition remained acceptable for its intended use,
 
 The worker wrote again. Hadrik approved the note, then placed the object in the correct return area. He wanted the worker to learn that a craftsperson's report could inform a decision without taking the decision away from the person who held the relevant authority.
 
-## XXVII. The customer who wanted the maker's name
+## XXXII. The customer who wanted the maker's name
 
 A merchant arrived with a small piece of hardware and a request that Hadrik sign the work personally. The object was not unusual. The repair was straightforward. The merchant said that his buyer would pay more if the master smith's name appeared beside the work.
 
@@ -1242,7 +1242,7 @@ The merchant read the record. It was accurate, though less flattering than the s
 
 The merchant took the object and the signed work order. Hadrik watched him leave. He did not resent the desire to attach a respected name to a product. Reputation could help people identify skilled work. The danger came when reputation was allowed to promise more than the work could establish.
 
-## XXVIII. The bench shared without ceremony
+## XXXIII. The bench shared without ceremony
 
 The workshop worker stayed after the ordinary tasks had ended. He had a question about the order in which repairs should be examined when several objects arrived together.
 
@@ -1284,7 +1284,7 @@ The worker looked at the benches. "And when I disagree with your method?"
 
 The answer pleased neither of them as a grand declaration. It was practical. Hadrik preferred it that way.
 
-## XXIX. The door at the end of the shift
+## XXXIV. The door at the end of the shift
 
 When the workshop had closed, Hadrik remained long enough to hear the sounds from the yard diminish. He had no need to turn the silence into a meditation. He counted the tools, checked that the records were secured and left the next day's work in a condition the morning crew could understand.
 

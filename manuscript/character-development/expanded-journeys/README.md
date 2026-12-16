@@ -84,3 +84,23 @@ The current 101 identity paths now have a second, more scene-specific authoring 
 | [XIV — Relationship crucibles](./14-relational-crucibles-and-memory-arcs.md) | Major and supporting relationships | Specific scenes, directed change, memory and repair |
 
 The supplements contribute **23,956 words** of conditional story material. The original five volumes remain the foundation and have not been replaced. The new files do not create new historical facts, set player outcomes, resolve the succession or authorize unrestricted secret disclosure. Character-specific new paths are referenced by the existing journey registry; campaign and relationship documents are editorial sources, not extra NPC prompt payloads.
+
+
+---
+
+## Six-volume authored story cycle — 17 December 2026
+
+The story-cycle layer adds **101 individually identified character scenes** across six new volumes, covering all 100 registered cognitive characters and Vane Garamov's separate persistent-NPC path. These are substantially authored, player-contingent scenes with distinctive conflicts, dialogue, choices and carry-forward consequences—not claims that the events have already happened.
+
+| Volume | Coverage | Narrative focus |
+|---|---|---|
+| [XV — The House That Must Answer](./15-household-and-banner-story-cycle.md) | 17 household and Black Banner identities | Sovereign duty, civil authority, family memory, command, intelligence, craft, medicine and brotherhood |
+| [XVI — Valedorn and the Seven Seals](./16-valedorn-and-the-seven-seals-story-cycle.md) | 24 Valedorn identities | Succession evidence, Elector mandates, legal institutions, palace security, civic representation and the People's Rising |
+| [XVII — The Seven Realms Winter Exchange](./17-seven-realms-winter-exchange-story-cycle.md) | 19 sovereign and imperial-household identities | Separate political cultures, resource exchange, jurisdiction, winter capacity and diplomatic obligations |
+| [XVIII — The People Who Keep the Roads Open](./18-regional-people-and-civic-networks-story-cycle.md) | 31 regional, technical, civic, medical, commercial and operational identities | Infrastructure, public services, markets, sanctuary, local consent and material consequences |
+| [XIX — Oaths without Crowns](./19-champions-and-unconfirmed-legacies-story-cycle.md) | 8 living champions plus 2 uncertain/historical identities | Personal codes, ordinary duty, reputation, evidence and the limits of historical knowledge |
+| [XX — The Winter Ledger and the War of the Crowns](./20-the-winter-ledger-and-war-of-crowns-story-cycle.md) | Full campaign and faction network | Interlocking causes, escalation, summit conditions, branchable endings and persistent aftermath |
+
+**Authored expansion:** 26,032 whitespace-delimited words across the six new documents, including the main campaign spine. Existing viewpoint manuscripts and the 100-character registry are retained. The new scene routes are exposed by the existing journey registry as `storyCycleDocument` and `mainStoryCycleDocument`; they do not create a second quest, relationship, memory or campaign-state system. The cognitive dialogue packet continues to receive compact approved guidance rather than unrestricted author-only story content.
+
+The six volumes explicitly keep each story conditional until the existing game records a real trigger, authorized choice, information route, state change and later memory. The opening courier boundary, four-of-seven Elector threshold, Compact sovereignty, separate civil and military authorities, Cassian's evidence gate, Toğrul's role and loyalty, force accounting, and the non-supernatural setting remain binding.

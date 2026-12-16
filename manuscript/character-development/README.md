@@ -229,3 +229,19 @@ Seven additional authoring volumes now deepen the 101 existing identity paths wi
 The seven supplements add **23,956 words** of story and consequence material. The original five identity volumes and their canon-safe profiles remain intact. Runtime journey pointers now reference the new scene-ready character volumes while retaining each foundational volume as a separate reference. All story branches remain conditional: a proposal is not historical canon, a future outcome or a completed playable event until the existing campaign systems record it.
 
 The viewpoint chapter register remains **21/21** at its recorded **276,741 words**. This expansion does not claim that every one of the 100 cognitive characters has a full viewpoint manuscript, nor does it certify literary superiority over another work. It provides distinct story material whose quality must still be proved through implemented branches, later play and scene-level review.
+
+
+## Full-cast authored story cycle — 17 December 2026
+
+Six additional manuscripts now provide **101 individualized story scenes** for the full 100-character cognitive registry and Vane Garamov's separate persistent-NPC path. The additions are organized into five cast volumes and one connected main-storyline volume:
+
+- [XV — Household and Banner story cycle](./expanded-journeys/15-household-and-banner-story-cycle.md)
+- [XVI — Valedorn and the Seven Seals story cycle](./expanded-journeys/16-valedorn-and-the-seven-seals-story-cycle.md)
+- [XVII — Seven Realms winter exchange story cycle](./expanded-journeys/17-seven-realms-winter-exchange-story-cycle.md)
+- [XVIII — Regional people and civic networks story cycle](./expanded-journeys/18-regional-people-and-civic-networks-story-cycle.md)
+- [XIX — Champions and unconfirmed legacies story cycle](./expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md)
+- [XX — The Winter Ledger and the War of the Crowns](./expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md)
+
+The six documents contribute **26,032 words** of original scene-level material. Each named character receives an individualized conflict, a decision with distinct costs and an aftermath condition. The main storyline connects the scenes through five independent pressures—constitutional succession, winter logistics, local consent, bounded intelligence conflict and the use of force—without inventing a single omnipotent mastermind or predetermining the player's ending.
+
+The existing `game/character-journey-weave.js` now exposes the appropriate `storyCycleDocument` for each character and the shared `mainStoryCycleDocument`. A regression test checks that every canonical and regional cognitive character, plus Vane's separate path, has exactly one story-cycle marker and a valid route. The new materials remain player-contingent; they do not silently alter canon, campaign state or runtime mechanics.

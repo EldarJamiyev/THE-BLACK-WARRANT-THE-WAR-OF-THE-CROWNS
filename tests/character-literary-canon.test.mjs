@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
 import { REGIONAL_LEADERS_12 } from '../game/npc-dossiers.js';
 import assert from 'node:assert/strict';
@@ -152,4 +153,46 @@ test('expanded journey registry routes every cast group to its scene-ready story
     assert.ok(journey.campaignDocument.endsWith('13-winter-ledger-and-war-of-crowns-campaign-arcs.md'));
     assert.ok(journey.relationshipDocument.endsWith('14-relational-crucibles-and-memory-arcs.md'));
   }
+});
+
+
+test('the six-volume authored story cycle covers every cognitive character and Vane exactly once', () => {
+  const registry = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
+  const cycleFiles = [
+    'manuscript/character-development/expanded-journeys/15-household-and-banner-story-cycle.md',
+    'manuscript/character-development/expanded-journeys/16-valedorn-and-the-seven-seals-story-cycle.md',
+    'manuscript/character-development/expanded-journeys/17-seven-realms-winter-exchange-story-cycle.md',
+    'manuscript/character-development/expanded-journeys/18-regional-people-and-civic-networks-story-cycle.md',
+    'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md'
+  ];
+  const cycleContents = new Map(cycleFiles.map(file => [
+    file,
+    readFileSync(new URL('../' + file, import.meta.url), 'utf8')
+  ]));
+  const allIds = [];
+  const tick = String.fromCharCode(96);
+  for (const character of registry) {
+    const journey = getExpandedCharacterJourney(character.id);
+    assert.ok(journey, 'missing journey: ' + character.id);
+    assert.ok(cycleContents.has(journey.storyCycleDocument), 'missing story-cycle route: ' + character.id);
+    assert.ok(journey.mainStoryCycleDocument.endsWith('20-the-winter-ledger-and-war-of-crowns-story-cycle.md'));
+    const marker = '**Character ID:** ' + tick + character.id + tick;
+    assert.ok(cycleContents.get(journey.storyCycleDocument).includes(marker), 'missing authored scene: ' + character.id);
+    assert.equal([...cycleContents.values()].filter(content => content.includes(marker)).length, 1, 'duplicate authored scene: ' + character.id);
+    allIds.push(character.id);
+  }
+
+  const vane = getExpandedCharacterJourney('vane_garamov');
+  assert.ok(vane);
+  assert.equal(vane.storyCycleDocument, cycleFiles[0]);
+  assert.ok(cycleContents.get(vane.storyCycleDocument).includes('**Character ID:** ' + tick + 'vane_garamov' + tick));
+  allIds.push('vane_garamov');
+
+  assert.equal(new Set(allIds).size, 101);
+  assert.deepEqual([...allIds].sort(), [...CHARACTER_LITERARY_PROFILE_IDS].sort());
+  const mainCycle = readFileSync(new URL('../manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md', import.meta.url), 'utf8');
+  assert.match(mainCycle, /The Winter Ledger and the War of the Crowns/);
+  assert.match(mainCycle, /The aftermath contract/i);
+  assert.match(mainCycle, /multiple defensible outcomes/i);
+  assert.match(mainCycle, /A death that has not reached the world/i);
 });
