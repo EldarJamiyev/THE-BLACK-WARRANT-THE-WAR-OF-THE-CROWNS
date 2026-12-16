@@ -85,4 +85,15 @@ Companion scenes are a workspace for character-centred development and emotional
 - [The Crown in Pieces — Continental Court Character Arcs](./continental-court-character-arcs.md) — a campaign-era story guide for Isolde, Cassian, Master Severic Nhal and the Veiled Court, Roderic Vael, Cedric Ravenshield and Elsbeth of Goldmere.
 
 This is a supporting-cast reference, not a completed chapter or a claim that future campaign outcomes have already occurred. It preserves the Day 1 opening, the five competing claims, the four-of-seven Elector threshold, and the unresolved upper hierarchy of the Veiled Court.
+## Campaign Day 1 — Interlocking companion narratives
 
+The following companion scenes develop the opening day's private and institutional pressures without advancing the campaign outcome:
+
+- [The Weight of the Writ — Aliya Jamiyeva](./companion-scenes/aliya-the-weight-of-the-writ.md) — civil authority, the incomplete winter-provision petition, separate accounts, and partnership that preserves Aliya's independent judgement.
+- [The Weight of a Record — Serella Garamov](./companion-scenes/serella-the-weight-of-record.md) — the danger of turning a receipt into a finding, and the boundary between family memory and the dynastic register.
+- [The Names Beneath the Muster — Cedric Ravenshield](./companion-scenes/cedric-the-names-beneath-the-muster.md) — the finite Banner, the 1,000 / 800 / 200 structure, and the distinction between household champion and sworn member.
+- [The Cost of a Bargain — Cassian Garamov](./companion-scenes/cassian-the-cost-of-a-bargain.md) — Cassian's self-knowledge and rationalization while his confidential compromise remains known only through its established evidence gate.
+- [The Shape of Uncertainty — Lucien Veyne](./companion-scenes/lucien-the-shape-of-uncertainty.md) — strategic advice that separates known facts, missing reports, legal thresholds and conditional response.
+- [The Charter with Two Custody Marks — Maerwynn Solmere](./companion-scenes/maerwynn-solmere-the-charter-with-two-custody-marks.md) — a claimant's present-tense struggle to pursue independent authentication without overstating her elder-branch charter.
+
+These are companion narratives, not entries in the 10,001-word completed viewpoint-chapter register. Maerwynn's story does not establish a private biography, authenticate the Solmere charter, secure an Elector vote or decide the succession. The Blackthorne scenes remain before physical confirmation of Aldric III's death; Maerwynn's Valedorn scene is confined to what is directly known within the capital. None of the scenes moves the story beyond the campaign's opening knowledge boundary.

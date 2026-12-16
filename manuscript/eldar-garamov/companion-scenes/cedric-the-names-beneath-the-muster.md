@@ -130,3 +130,80 @@ The Grand Duke moved to the next paper. The exchange was finished; the work was 
 Cedric waited until the door closed. Then he returned to the roster and checked the line one last time. The names were still there. The duties were still distinct. Nothing in the correction made the Banner larger, stronger or more ready than it had been. It made the record more honest.
 
 That was the sort of work a brotherhood required before anyone asked it to ride.
+## The household champion is not a billet
+
+Cedric found Toğrul near the armoury threshold, speaking with a household servant about a strap that had begun to wear at the edge.
+
+The younger Garamov brother was difficult to mistake. His frame filled more of the doorway than most men could manage, but he did not stand in the centre of it. He had moved aside so the servant could pass with a case of tools. Cedric noticed the courtesy because it was practical: a man who understood space did not make every room a contest.
+
+"Captain-General," Toğrul said.
+
+"Toğrul."
+
+There was no salute beyond the acknowledgement due between men with different responsibilities. Cedric did not call him to the roster. Toğrul did not ask to be placed on it.
+
+"Your brother is in the inner rooms," Cedric said. "The household knows where you are."
+
+"I know where he is."
+
+Cedric studied the strap. "That one needs replacing before it fails."
+
+"That is why I brought it here."
+
+The answer was blunt, not hostile. Cedric understood the difference. The household champion was Eldar's younger brother, not a spare Banner fighter and not a unit waiting to be assigned. His presence did not add a man to the sworn total, nor did his physical strength alter the availability of any field billet.
+
+"Do you need anything from the Banner stores?" Cedric asked.
+
+"No."
+
+"Then I will leave the armoury to the armourer."
+
+Toğrul's mouth shifted slightly. "A rare sensible order."
+
+"It was not an order."
+
+"Then a rare sensible observation."
+
+Cedric almost smiled. "Keep it that way."
+
+Toğrul returned to the strap. Cedric continued along the passage with the boundary still clear. A household relationship could place two men in the same corridor without placing them in the same chain of command.
+
+The next question came from a young Bannerman who had been waiting beside the roster table. He wanted to know whether the central cadre would be moved from its current stations. Cedric asked which order he was referring to.
+
+"None yet, sir. I heard talk."
+
+"Then you have heard talk. You have not received an order."
+
+The man nodded. Cedric could see the disappointment. Readiness was easier to endure when a person knew what the waiting was for. It was harder when the only information available was that something might happen elsewhere.
+
+"Your duty remains the duty on your current assignment," Cedric said. "Do not invent a movement and then exhaust yourself preparing for it. Keep your equipment serviceable. Report a real defect. Ask your officer for clarification if a genuine instruction arrives."
+
+"Yes, sir."
+
+Cedric did not tell him that the uncertainty would soon end. It might not. He did not tell him the rumours were false. He had no evidence for that either. He had given the man a boundary he could act within.
+
+## The arithmetic of names
+
+When the room emptied, Cedric compared the roster with the central-cadre assignment sheet. The figures remained one thousand sworn members: eight hundred field billets and two hundred central cadre. He checked the headings again, then checked the copy that would travel to the appropriate offices.
+
+A person could be ready for one task and unavailable for another. A physician might be fit for duty but not a replacement swordsman. An engineer could be essential to a force's movement without ever being counted as an additional field combatant. A man recovering from injury might still hold an obligation to the brotherhood, even when his body could not meet a particular assignment.
+
+Cedric did not need to invent a story for every line to remember that the line represented a life. He had to ensure that no officer used the table to erase distinctions the Banner existed to protect.
+
+Aldwin joined him and read the corrected heading.
+
+"Still the same total," Aldwin said.
+
+"Still the same people."
+
+"Would you rather the political offices saw the full roster?"
+
+"They may see what their authority permits them to see. They do not need private medical detail to understand that readiness is finite."
+
+Aldwin considered this. "Then the summary must be sufficient without becoming an exposure."
+
+"Exactly."
+
+Cedric closed the file. The Banner was not strongest when every person was described as available. It was strongest when its command understood what each person could actually do, what each duty required, and what could not be promised without placing someone else's life behind a false figure.
+
+The roster stayed open for the next verified return. Nothing had been mobilised by rumour. Nothing had been added to the sworn total. The brotherhood remained what it was: finite, disciplined, and answerable for every name it carried.

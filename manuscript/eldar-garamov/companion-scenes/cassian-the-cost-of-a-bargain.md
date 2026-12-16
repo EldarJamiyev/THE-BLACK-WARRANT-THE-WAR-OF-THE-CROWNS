@@ -66,3 +66,72 @@ Outside the room, he put on the expression that had served him for years: courte
 It was not entirely false.
 
 That was what made it useful, and what made it dangerous.
+## The question he did not answer
+
+Eldar found him in the smaller passage between the guest rooms and the household office. Cassian had been returning a routine docket. There was nothing in his hands that should have made him stop.
+
+"You have been avoiding the family table," Eldar said.
+
+Cassian considered a joke. He had several ready, each shaped to make the question lighter than it was. He chose none of them.
+
+"I have been working."
+
+"That is not an answer."
+
+"No." Cassian looked at the closed office door. "It is the answer I have been using."
+
+Eldar did not press him against the wall with another question. He did not summon a guard, and he did not turn a private family exchange into an inquiry. That restraint made the silence harder for Cassian to use.
+
+"Are you in danger?" Eldar asked.
+
+Cassian could have said yes. He could have said that the word was too broad. He could have named the pressure without naming the choice he had made beneath it. The truth was more complicated than either answer, and the question was simple enough that a false certainty would have been obvious.
+
+"I have made obligations I should have examined more carefully," he said.
+
+Eldar's expression did not change at once. "Are they obligations you can fulfil?"
+
+"I do not know."
+
+"Are they lawful?"
+
+Cassian felt the careful rooms around them narrow. He knew how to answer a question that was not the one being asked. He could explain a contract, a surety, an intermediary, a deadline. He could say that the whole arrangement had not been placed before him in one moment. None of that answered the question.
+
+"I need to examine what I can tell you without making another claim I cannot support."
+
+Eldar watched him. "Then do that. Do not borrow certainty from the part you have not examined."
+
+The answer gave Cassian no absolution and no immediate punishment. It offered a path that required him to stop using words as a shield. He did not know whether he could take it.
+
+"Do you want me to ask Serella to preserve a place for you at supper?" Eldar said.
+
+The ordinary nature of the question unsettled him more than an accusation might have. Serella did not know what he was concealing. Aliya did not know. The family table remained a family table, not a tribunal waiting to expose him.
+
+"No," Cassian said, then corrected himself. "I should come without asking her to make an exception."
+
+"Then come."
+
+Eldar moved on. Cassian remained where he was.
+
+The exchange had not disclosed the confidential debt dossier. It had not given Eldar proof, nor had it established the identities or intentions of anyone beyond the knowledge already held by Cassian and Severic. It had, however, made one thing more difficult to avoid: Cassian could no longer pretend that his family had stopped asking whether he was well simply because he had become skilled at appearing occupied.
+
+## The cost of a partial truth
+
+That evening Cassian reviewed a set of routine correspondence. One item required a correction to a delivery description. The original wording could be read as a confirmed receipt, though the paper attached to it showed only that a claim had been submitted. He could have left the sentence. The difference was small, and no one would have blamed him for assuming the copy was accurate.
+
+He changed it.
+
+The action did not repair his own accounts. It did not disclose the private surety or undo the cooperation he had already given. It simply prevented an ordinary paper from saying more than its evidence supported.
+
+He set the corrected copy aside and looked at the other documents. The confidential papers remained separate. Separation had once felt like control. Now it felt like a room with only one door, and he was the person holding the key.
+
+He thought about the conversation with Eldar. The Grand Duke had asked whether the obligations could be fulfilled and whether they were lawful. Cassian had answered that he did not know. It was the most honest answer he had given in some time, and it was still incomplete.
+
+He had not told Eldar what had happened. He had not confessed. He had not asked for help. The first truthful sentence was not the same as the whole truth, and he knew better than to congratulate himself for stopping there.
+
+Yet it had changed the shape of the next decision. He could no longer tell himself that secrecy was harmless because each individual paper had been kept in its own drawer. The burden lay in the pattern, not the filing system.
+
+When he locked the office, he checked the key twice. The habit no longer reassured him. It only reminded him that an obligation could remain concealed from a family while still being carried by the person who had accepted it.
+
+He would have to decide what to do with that knowledge. Not tonight, he told himself.
+
+He recognized the phrase as another postponement.

@@ -258,3 +258,138 @@ Aliya picked up her gloves.
 “Bring me the commitments ledger,” she said. “Then we can see what the number already owes.”
 
 She returned to the table before the morning could turn a partial answer into a promise.
+## The petition at the edge of the ledger
+
+The first petitioner did not ask for an audience with the Grand Duchess. He asked whether the office had received his paper.
+
+Aliya was told this while she was checking the corrected heading. The clerk who brought the question stood with both hands folded around a narrow docket. He had not opened it. He did not appear frightened; he appeared uncertain which part of the morning he was permitted to interrupt.
+
+"Has it been entered?" she asked.
+
+"Received, Your Grace. Not yet assigned."
+
+"Then we know the paper arrived. We do not yet know what the office has decided."
+
+The clerk looked down at the docket. "The petitioner says the matter cannot wait."
+
+"Most matters cannot wait for the person who carries them."
+
+She took the paper. The request concerned winter provisions and the reach of a delivery route. Its wording used the phrase *available reserve* without specifying whether the writer meant grain already inspected, grain committed elsewhere, or grain expected from a future delivery. It did not identify which authority had made the earlier promise. The petitioner's need might be urgent. The account was not yet clear.
+
+Aliya read the document a second time, then placed it beside the current return rather than beneath it.
+
+"Who prepared this statement?"
+
+"The local clerk copied the petition."
+
+"Did the petitioner sign the original?"
+
+"Yes."
+
+"Is the original here?"
+
+"No. It is listed as travelling with the next docket."
+
+"Then mark this as a copy. Do not discard it, and do not describe it as the original."
+
+The clerk waited for the ruling he expected her to give. Aliya could see the question behind his expression: whether she would approve the request, refuse it, or make the paper disappear into the work of another office.
+
+She did none of those things.
+
+"Enter it as urgent and incomplete. Ask the originating office to state the quantity requested, the household or institution responsible for the claim, the source of the estimate, and the authority under which the previous promise was made. Keep any proposed relief separate from the garrison account and the infirmary account. No one is to write that the reserve has been released."
+
+"That may be taken as a refusal."
+
+"It may be taken as a delay. We should not decide what the petitioner will think before he has received an answer. Send the request for the missing information with the reason plainly stated. If an immediate safety concern is recorded, bring that to me separately."
+
+The clerk nodded, though not with the satisfaction of a man who had been given a simple instruction.
+
+Aliya did not blame him. A person who came to an office with a need wanted a decision, not a lesson in account headings. Yet a false promise would not feed anyone. It would only move the disappointment to a later day, when fewer choices might remain.
+
+"One more thing," she said.
+
+He stopped.
+
+"Do not make the petitioner prove his need twice because our office has lost the distinction between the copy and the original. We have enough to request the source. We do not have enough to accuse him of error."
+
+The clerk repeated the instruction before leaving. Aliya watched him check the docket against the receipt book. He had learned the point. Whether the next office would follow it remained to be seen.
+
+She returned to the grain return. The sixteen-week estimate had not lengthened because a petition had arrived. The uncommitted portion had not become larger because a household had written urgently. The figures were still the figures. What had changed was the number of people whose decisions would depend on whether the offices described them honestly.
+
+Serella came in carrying the copy of the receipt.
+
+"Another request?" she asked.
+
+"Yes. It is urgent and incomplete."
+
+"Will you refuse it?"
+
+"I will refuse to pretend that the missing information is already here."
+
+Serella set the receipt down. "That will not be the phrase repeated outside this room."
+
+"No. Outside this room they will repeat the result. We must make sure the result is one we can defend."
+
+Aliya wrote the docket number on the working sheet. She did not enter a quantity, approve a transfer or promise a date. She entered what had actually happened: a request had arrived, its original was not present, its estimate lacked a defined source, and the responsible office had been asked to complete the record.
+
+The entry looked small.
+
+It was not small to the person waiting.
+
+## A room in which she was not the Writ
+
+Later, after the papers had been returned to their offices, Aliya found Eldar in the quiet passage beyond the household rooms. He had taken off his outer cloak. A narrow strip of winter light crossed the stone behind him, and for once he was not looking at a map.
+
+"You have been at the table since dawn," he said.
+
+"So have you."
+
+"I had the reports."
+
+"I had the people who will have to live beneath them."
+
+He accepted the correction without answering too quickly. That was one of the things she trusted in him: he did not always agree, but he could let a sentence stand long enough to examine it.
+
+"Did the petition receive an answer?" he asked.
+
+"It received a request for the information needed to answer it. I will not call that a resolution."
+
+"Nor should you."
+
+She leaned against the window recess. Her hands were cold from the papers and the room. She had not noticed until she stopped working.
+
+"Some will say I have used the Writ to avoid a decision."
+
+"Then they may ask for the decision and its reasons."
+
+"And you?"
+
+"I will ask whether you acted within your authority and whether the account supports what you did. I will not ask you to reach the conclusion I would prefer."
+
+She looked at him. "That is what I need from you. Not agreement. Room to judge."
+
+"You have it."
+
+The words did not solve the day. They did not make the next petition easier, or the stores fuller, or the road more reliable. But she heard no attempt to turn his sovereignty into permission for her to be herself. She could disagree with him without making the disagreement a test of their marriage.
+
+A servant brought two cups and a small plate from the kitchen. Neither of them had asked. The bread was still warm. Eldar moved the plate toward her; she broke the loaf and gave him the larger piece. It was not a ceremony, and neither made it one.
+
+"Will you be at the council later?" he asked.
+
+"If the matter is civil and the office needs the Writ, yes. If it is a military question, Cedric must answer it."
+
+"Good."
+
+"Do not say that as though I have passed an examination."
+
+"I did not."
+
+She smiled despite herself. "You are learning."
+
+"So I am told."
+
+For a short while they ate without discussing the campaign. The room held no grand declaration. It held the ordinary privacy that public duties could consume if no one protected it. Aliya knew that the day would return to the ledgers, and Eldar would return to his reports. She did not need him to pretend otherwise.
+
+When she rose, she took the unanswered petition with her.
+
+The Writ would define what she could decide. It would not decide what she believed. The marriage would give them a shared life. It would not make their judgement identical. She preferred both truths intact.

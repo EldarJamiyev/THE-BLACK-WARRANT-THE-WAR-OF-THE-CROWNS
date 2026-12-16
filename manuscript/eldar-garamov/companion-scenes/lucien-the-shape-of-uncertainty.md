@@ -114,3 +114,76 @@ He returned the marker to the edge of the jurisdiction line.
 It was a small correction. It changed no border, cast no vote and moved no army. It prevented a map from claiming more than it knew.
 
 For now, that was enough.
+## Three plans and one absent report
+
+Lucien returned to the Map-Vault after the first council papers had been carried away. He had not changed the political register. He had changed the order in which he read it.
+
+The four-of-seven recognition threshold remained clear. The roads and jurisdictions remained where the surveys placed them. The list of claimants remained five names long. What had changed was that every possible sequence now depended on a fact that Blackthorne did not possess: what had happened in Valedorn, and what had been authenticated there.
+
+He wrote three headings.
+
+**What can be done now.**
+
+**What requires confirmation.**
+
+**What must not be promised.**
+
+Under the first he placed the continuation of existing lawful duties and the preparation of conditional advice. Under the second he placed any statement about the King's death, the state of the palace, the actions of the Electors and the intentions of the claimants. Under the third he placed troop movements, supply commitments, recognition, treaty guarantees and any public declaration that treated an expected report as though it had arrived.
+
+He read the list aloud once. It sounded less decisive than the speeches he had heard in other courts. It also left fewer hidden assumptions.
+
+A clerk brought him a note asking for an estimate of how soon a message from the capital might arrive. Lucien read the route reference and returned it with a qualification. The existence of a road did not establish that a courier had used it. A usual travel time did not establish when a particular message had been sent. Weather, horse changes, road condition and the sender's decision all mattered.
+
+He did not turn the estimate into a prediction.
+
+Odran entered while Lucien was writing the final sentence.
+
+"You have separated the answers."
+
+"I have separated the questions. We cannot answer the second column with the first."
+
+"Some will call that delay."
+
+"Then they can explain which missing fact they are willing to invent."
+
+Odran looked over the page. "And if a hostile actor uses the delay?"
+
+"That is possible. It is also possible that we would injure ourselves by treating every silence as hostile action. We can prepare for risks without assigning a perpetrator."
+
+Odran said nothing for a moment. Lucien knew the intelligence officer was measuring the boundary between strategic usefulness and source discipline. He did not want Odran to supply an answer he did not have. He wanted him to tell the council exactly what the available sources could support.
+
+"Can you give Eldar a response tree?" Odran asked.
+
+"Yes. Conditional, not predictive. Each branch begins with an authenticated event or a verified failure of communication. The conditions must be visible. I will not put an unnamed enemy behind the blank space."
+
+"Good. I would rather report an absence than invent a hand."
+
+Lucien made room on the page for the source of each future update. The space was not an invitation to guess. It was a place for evidence when evidence arrived.
+
+## Counsel without prophecy
+
+Eldar came later, accompanied by no herald and carrying no ceremonial paper. He read the three headings before sitting.
+
+"Which course do you recommend?" he asked.
+
+"Maintain the duties already authorized. Prepare the conditional branches. Do not announce a recognition position, move forces for an unverified event or promise a supply route that has not been secured."
+
+"What would change that advice?"
+
+"An authenticated message from Valedorn, a verified legal instrument, or a reliable report whose route and source can be tested. Different evidence changes different branches. A report of the King's death does not itself establish the Electors' votes. A claimant's declaration does not establish recognition. A promise of passage does not establish the wagons to use it."
+
+Eldar read the paper again. "And your preferred claimant?"
+
+"My preference is not a fact. If you ask which claim is strongest, I will first ask whether you mean by inheritance, law, political support, practical capacity or the ability to protect the Compact. Those measures may point in different directions."
+
+"Then the council will ask you for a simpler answer."
+
+"I can make the sentence shorter. I cannot make the evidence larger."
+
+Eldar looked at him for a moment. "Keep the distinctions. We will decide when the conditions are met."
+
+Lucien inclined his head. He had not persuaded the Grand Duke to favour a claimant or to reject one. He had made the limits of present knowledge visible. It was not a victory, and it did not need to be.
+
+As Eldar left, Lucien folded the response tree and placed it beside the political register. Each future branch had a condition. None had a result.
+
+For once, the blank space on the page described the world more accurately than a filled one would have done.
