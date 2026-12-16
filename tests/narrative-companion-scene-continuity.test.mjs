@@ -31,7 +31,7 @@ test("campaign companion scenes are substantial, viewpoint-bounded and continuit
     assert.ok(words >= 700, file + " is only " + words + " words");
     assert.match(
       content.slice(content.indexOf("## Continuity note")),
-      /does not|doesn't|invent(?:s|ed)? no|no .{0,40}(?:fixed|established|created)|remains (?:open|unresolved)/i,
+      /does not|doesn't|adds no|invent(?:s|ed)? no|no .{0,40}(?:fixed|established|created)|remains (?:open|unresolved)/i,
       file + " must state its continuity limits"
     );
   }
