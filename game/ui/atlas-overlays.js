@@ -9,6 +9,7 @@ import { esc } from '../ui-chrome.js';
 import { formatArtUrl } from '../canon-data.js';
 import { renderHeraldicBannerHTML } from '../heraldry.js';
 import { renderEntityChronicleHistoryHTML } from './chronicle-history.js';
+import { MAP_LENS_LEGENDS } from '../map-renderer.js';
 import {
   selectAtlasLayerState,
   selectLocationDossier,
@@ -97,6 +98,27 @@ export function renderAtlasOverlayControlsHTML(sim, overlays = DEFAULT_ATLAS_OVE
   `;
 }
 
+export function renderMapLegendHTML(lensId = 'political', compact = false) {
+  const leg = MAP_LENS_LEGENDS[lensId] || MAP_LENS_LEGENDS.political;
+  if (!leg) return '';
+  return `
+    <div class="map-legend-card ${compact ? 'is-compact' : ''}" data-testid="map-legend-card" data-lens="${esc(lensId)}">
+      <div class="map-legend-head">
+        <strong>${esc(leg.title)}</strong>
+        ${compact ? '' : `<small>${esc(leg.subtitle || '')}</small>`}
+      </div>
+      <div class="map-legend-items">
+        ${(leg.items || []).map(it => `
+          <div class="map-legend-row">
+            <span class="map-legend-swatch pattern-${esc(it.pattern || 'solid')}" style="--swatch:${esc(it.color)}"></span>
+            <span>${esc(it.label)}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
 export function renderLocationDossierPanelHTML(sim, locationId) {
   const loc = selectLocationDossier(sim, locationId);
   if (!loc.available) {
@@ -126,6 +148,7 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
           <div style="min-width:0;flex:1">
             <div class="intel-meta-line">
               <button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(loc.polityId)}">${esc(loc.polityName)}</button>
+              ${loc.rulerName ? `<span style="color:var(--ink-muted);font-size:10.5px"> · ${esc(loc.rulerName)}</span>` : ''}
             </div>
             <div style="font-size:10.5px;color:var(--ink-muted);margin-top:2px">${esc(loc.kind)}</div>
             <h4 class="loc-dossier-title">${esc(loc.name)}</h4>
@@ -137,8 +160,17 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
           </div>
         </div>
       </div>
+      ${loc.isOccupied ? `
+        <div class="intel-row-item" data-testid="loc-occupation-banner" style="margin-bottom:8px;border-left:3px solid var(--crimson);background:rgba(130,36,36,0.22);padding:7px 9px;border-radius:4px">
+          <div class="intel-row-title">
+            <strong style="color:#f4b098">⚔ Temporarily Occupied by ${esc(loc.occupierPolityName)}</strong>
+            <span class="intel-meta-inline">Not Annexed</span>
+          </div>
+          <div class="intel-row-sub">Legal Owner remains <strong>${esc(loc.polityName)}</strong> (Day ${loc.occupation?.startedDay || 1}). Permanent ownership transfers only upon ratified Peace Settlement.</div>
+        </div>
+      ` : ''}
 
-      <div class="intel-section-actions" style="margin-bottom:8px">
+      <div class="intel-section-actions" style="margin-bottom:8px;flex-wrap:wrap">
         ${loc.isCanonical
           ? `<button type="button" class="cmd-btn gold" data-action="open-settlement-hub" data-id="${esc(loc.id)}">Enter Seat</button>`
           : ''}
@@ -147,7 +179,14 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
           : '<span class="intel-meta-inline" style="align-self:center;color:var(--gold-bright)">◆ Eldar Stationed Here</span>'}
         ${loc.activeSiege
           ? `<button type="button" class="cmd-btn danger" data-action="open-siege-modal" data-id="${esc(loc.id)}">Manage Siege</button>`
-          : ''}
+          : (loc.controllerPolityId && loc.controllerPolityId !== 'garamov_domain'
+              ? `<button type="button" class="cmd-btn ${loc.siegeEligibility?.ok ? 'danger' : ''}" data-action="start-siege" data-location="${esc(loc.id)}" ${loc.siegeEligibility?.ok ? '' : 'disabled'} title="${esc(loc.siegeEligibility?.ok ? 'Initiate overland siege lines around this fortress' : (loc.siegeEligibility?.reason || 'Siege preconditions not met'))}">Initiate Siege</button>`
+              : '')}
+        ${loc.activeWarId
+          ? `<button type="button" class="cmd-btn gold" data-action="open-peace-conference" data-war-id="${esc(loc.activeWarId)}">Peace Conference</button>`
+          : (loc.controllerPolityId && loc.controllerPolityId !== 'garamov_domain' && loc.controllerPolityId !== 'hollow_crown'
+              ? `<button type="button" class="cmd-btn danger" data-action="declare-war" data-polity="${esc(loc.controllerPolityId)}" ${loc.warDeclarationEligibility?.ok ? '' : 'disabled'} title="${esc(loc.warDeclarationEligibility?.ok ? 'Declare formal war with written Casus Belli' : (loc.warDeclarationEligibility?.reason || 'Cannot declare war'))}">Declare War</button>`
+              : '')}
         ${loc.parentCanonId && !loc.isCanonical
           ? `<button type="button" class="cmd-btn" data-action="focus-location" data-id="${esc(loc.parentCanonId)}">Parent Seat →</button>`
           : ''}

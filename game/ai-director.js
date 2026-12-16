@@ -16,8 +16,13 @@ import {
   findEligibleCausalParent,
   getDirectedRelationship,
   queueEpistemicEvent,
+  recordTerritorialCausalEvent,
   resolvePartyLocation
 } from './living-realm.js';
+import {
+  selectTerritorialStatus,
+  liberateOrRecaptureHolding
+} from './territorial-engine.js';
 
 export function createInitialAutonomousParties(graph) {
   const byId = id => graph.getNode(id);
@@ -196,6 +201,33 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
           electorId: p.electorId || null,
           targetNodeId: p.targetNodeId
         });
+        continue;
+      }
+      if (p.mission === 'recapture_holding' && p.missionTargetId && p.currentNodeId === p.missionTargetId && !p.missionResolved && state) {
+        p.missionResolved = true;
+        const targetId = p.missionTargetId;
+        const playerHere = state.logistics?.playerParty?.locationId === targetId;
+        const terr = selectTerritorialStatus(state, targetId, graph);
+        if (!playerHere && terr && (terr.isOccupied || terr.underSiege) && terr.legalOwnerId === p.polityId) {
+          const libRes = liberateOrRecaptureHolding(state, graph, targetId, p.polityId, { method: 'ai_recapture' });
+          if (libRes.ok) {
+            recordTerritorialCausalEvent(state, graph, {
+              type: 'HOLDING_LIBERATED',
+              title: `${terr.name} Recaptured by ${p.name}`,
+              summary: libRes.message,
+              originNodeId: targetId,
+              affectedEntities: ['garamov_domain', p.polityId, targetId],
+              stateMutations: [`settlementStates.${targetId}.controllerPolityId=${p.polityId}`]
+            });
+            notifications.push({
+              kind: 'military',
+              id: `ai_recapture_${targetId}`,
+              title: `${p.name} Recaptured ${terr.name}`,
+              summary: libRes.message,
+              senderPolity: p.polityId
+            });
+          }
+        }
         continue;
       }
       if (p.payload && !p.payloadDelivered) {
@@ -1207,8 +1239,60 @@ export function tickDailyFactionAI(state, graph, rng) {
 
   const siegePolities = new Set();
   for (const sid of Object.keys(activeSieges)) {
-    const node = graph?.getNode?.(sid);
-    if (node?.polityId) siegePolities.add(node.polityId);
+    const terr = selectTerritorialStatus(state, sid, graph);
+    const livePol = terr?.controllerId || graph?.getNode?.(sid)?.polityId;
+    if (livePol) siegePolities.add(livePol);
+  }
+
+  // 1B. AI Relief & Recapture Dispatch: non-player polities dispatch real field armies along ProvinceGraph
+  // to relieve besieged fortresses or recapture occupied holdings.
+  const lrStates = state.livingRealm?.settlementStates || {};
+  if (graph && Array.isArray(state.parties)) {
+    for (const st of Object.values(lrStates)) {
+      if (!st?.occupation || !st.ownerPolityId || st.ownerPolityId === 'garamov_domain') continue;
+      const ownerPolId = st.ownerPolityId;
+      const existingMission = state.parties.find(pt =>
+        pt && pt.polityId === ownerPolId && pt.mission === 'recapture_holding' && pt.missionTargetId === st.id && !pt.missionResolved
+      );
+      if (existingMission) continue;
+      const ownerPol = POLITIES.find(p => p.id === ownerPolId);
+      const startId = (ownerPol?.capitalId && ownerPol.capitalId !== st.id && !lrStates[ownerPol.capitalId]?.occupation)
+        ? ownerPol.capitalId
+        : Object.values(lrStates).find(x => x.ownerPolityId === ownerPolId && !x.occupation && x.id !== st.id)?.id;
+      if (!startId) continue;
+      const plan = graph.findPath(startId, st.id, {
+        polityId: ownerPolId,
+        hasDomainPermit: Boolean(state.politics?.domainPermits?.includes(ownerPolId)),
+        isWinter
+      });
+      if (plan && Array.isArray(plan.path) && plan.path.length > 1) {
+        const startNode = graph.getNode(startId);
+        state.parties.push({
+          id: `ai_relief_${ownerPolId}_${st.id}_d${(state.meta?.totalDaysElapsed || 0) + 1}`,
+          name: `${ownerPol?.name || ownerPolId} Relief Column`,
+          archetype: 'army',
+          polityId: ownerPolId,
+          color: ownerPol?.color || '#8c3b3b',
+          strength: 280,
+          speedKmDay: MARCH_RATES_KM_DAY.army || 32,
+          startNodeId: startId,
+          homeNodeId: startId,
+          currentNodeId: startId,
+          locationId: startId,
+          targetNodeId: st.id,
+          route: plan.path,
+          routeIndex: 0,
+          edgeProgressKm: 0,
+          x: startNode?.x || 5600,
+          y: startNode?.y || 3200,
+          mission: 'recapture_holding',
+          missionTargetId: st.id,
+          missionResolved: false,
+          stance: 'hostile'
+        });
+        events.push(`${ownerPol?.name || ownerPolId} dispatched a relief column from ${startNode?.name || startId} to recapture ${st.name}.`);
+      }
+    }
   }
 
   const regionMetricsByPolity = {};

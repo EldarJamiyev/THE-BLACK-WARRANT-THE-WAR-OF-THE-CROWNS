@@ -12,6 +12,12 @@
 
 import { CANON_SETTLEMENTS, POLITIES } from './canon-data.js';
 import {
+  selectTerritorialStatus,
+  getDynamicSupplyDepotsForPolity,
+  arePolitiesAtWar,
+  hasActiveTruce
+} from './territorial-engine.js';
+import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
   CHUNK_SIZE,
@@ -753,43 +759,183 @@ export class TerrainChunkBaker {
     return bestId;
   }
 
+  ensureLocToCanonMap() {
+    if (this.locToCanonIdx) return this.locToCanonIdx;
+    const total = this.world?.totalLocations || 0;
+    const { locX, locY, locPolity } = this.world || {};
+    const map = new Int16Array(total);
+    map.fill(-1);
+    const canonPolIdx = CANON_SETTLEMENTS.map(s => getPolityIndexById(s.polityId));
+    for (let i = 0; i < total; i++) {
+      const lx = locX[i];
+      const ly = locY[i];
+      const lp = locPolity[i];
+      let bestSame = -1;
+      let bestSameD = Infinity;
+      let bestAny = 0;
+      let bestAnyD = Infinity;
+      for (let c = 0; c < CANON_SETTLEMENTS.length; c++) {
+        const s = CANON_SETTLEMENTS[c];
+        const dx = lx - s.x;
+        const dy = ly - s.y;
+        const dSq = dx * dx + dy * dy;
+        if (dSq < bestAnyD) {
+          bestAnyD = dSq;
+          bestAny = c;
+        }
+        if (canonPolIdx[c] === lp && dSq < bestSameD) {
+          bestSameD = dSq;
+          bestSame = c;
+        }
+      }
+      map[i] = bestSame >= 0 ? bestSame : bestAny;
+    }
+    this.locToCanonIdx = map;
+    return map;
+  }
+
+  buildLivePolityTables(sim) {
+    const rev = sim?.state?.livingRealm?.territorialRevision ?? 1;
+    if (this._liveTablesRev === rev && this._liveOwnerIdx && this._liveOccIdx) {
+      return { ownerIdx: this._liveOwnerIdx, occIdx: this._liveOccIdx, hasAnyDelta: this._liveHasDelta };
+    }
+    const ownerIdx = new Int8Array(CANON_SETTLEMENTS.length);
+    const occIdx = new Int8Array(CANON_SETTLEMENTS.length);
+    let hasAnyDelta = false;
+    for (let c = 0; c < CANON_SETTLEMENTS.length; c++) {
+      const s = CANON_SETTLEMENTS[c];
+      const baseIdx = getPolityIndexById(s.polityId);
+      const terr = sim?.state ? selectTerritorialStatus(sim.state, s.id, sim.graph) : null;
+      const liveOwner = terr ? getPolityIndexById(terr.legalOwnerId) : baseIdx;
+      const liveOcc = (terr && terr.isOccupied && terr.occupierId) ? getPolityIndexById(terr.occupierId) : -1;
+      ownerIdx[c] = liveOwner >= 0 ? liveOwner : baseIdx;
+      occIdx[c] = liveOcc;
+      if (ownerIdx[c] !== baseIdx || liveOcc >= 0) hasAnyDelta = true;
+    }
+    this._liveTablesRev = rev;
+    this._liveOwnerIdx = ownerIdx;
+    this._liveOccIdx = occIdx;
+    this._liveHasDelta = hasAnyDelta;
+    return { ownerIdx, occIdx, hasAnyDelta };
+  }
+
+  resolveDynamicPolityForLoc(locId, sim) {
+    if (locId < 0) return { ownerIdx: 0, occIdx: -1, canonIdx: -1 };
+    const map = this.ensureLocToCanonMap();
+    const cIdx = map[locId] ?? -1;
+    if (cIdx < 0) {
+      return { ownerIdx: this.world.locPolity[locId] ?? 0, occIdx: -1, canonIdx: -1 };
+    }
+    const { ownerIdx, occIdx } = this.buildLivePolityTables(sim);
+    return { ownerIdx: ownerIdx[cIdx], occIdx: occIdx[cIdx], canonIdx: cIdx };
+  }
+
   resolveLocationRGB(locId, lens, sim) {
     if (locId < 0) return [90, 86, 74];
-    const { locPolity, locTerrain, locSupply, locUnrest, locWeather, locX, locY } = this.world;
-    const pIdx = locPolity[locId];
+    const { locTerrain, locX, locY } = this.world;
+    const { ownerIdx: pIdx, occIdx, canonIdx } = this.resolveDynamicPolityForLoc(locId, sim);
     const pol = POLITIES[pIdx] || POLITIES[0];
     const pid = pol.id;
+    const canonSet = canonIdx >= 0 ? CANON_SETTLEMENTS[canonIdx] : null;
+    const lr = sim?.state?.livingRealm;
+    const liveSt = canonSet ? lr?.settlementStates?.[canonSet.id] : null;
 
     if (lens === 'terrain') {
       return TERRAIN_RGB[locTerrain[locId]] || [96, 112, 92];
     }
     if (lens === 'frontier_writs') {
-      const permits = sim.state.politics.domainPermits;
+      const permits = sim?.state?.politics?.domainPermits || [];
       if (pid === 'garamov_domain') return POLITY_RGB_BY_ID.garamov_domain;
       return permits.includes(pid) ? [68, 152, 102] : [48, 54, 66];
     }
+    if (lens === 'wars_occupation') {
+      if (liveSt?.underSiege) return [214, 72, 66];
+      if (occIdx >= 0) return getPolityRGBByIndex(occIdx);
+      if (pid === 'garamov_domain') return [202, 166, 78];
+      if (sim?.state && (arePolitiesAtWar(sim.state, 'garamov_domain', pid) || pid === 'hollow_crown')) {
+        return [184, 54, 54];
+      }
+      if (sim?.state && hasActiveTruce(sim.state, 'garamov_domain', pid)) {
+        return [132, 148, 164];
+      }
+      const pacts = lr?.diplomaticPacts || [];
+      const isAlly = pacts.some(p => p.status === 'active' && ['alliance', 'defensive_pact'].includes(p.type) && p.parties?.includes('garamov_domain') && p.parties?.includes(pid));
+      if (isAlly) return [64, 152, 104];
+      return [56, 62, 74];
+    }
+    if (lens === 'diplomacy') {
+      if (pid === 'garamov_domain') return [208, 172, 84];
+      if (sim?.state && (arePolitiesAtWar(sim.state, 'garamov_domain', pid) || pid === 'hollow_crown')) return [188, 56, 56];
+      if (sim?.state && hasActiveTruce(sim.state, 'garamov_domain', pid)) return [142, 156, 172];
+      const pacts = lr?.diplomaticPacts || [];
+      if (pacts.some(p => p.status === 'active' && ['alliance', 'defensive_pact'].includes(p.type) && p.parties?.includes('garamov_domain') && p.parties?.includes(pid))) {
+        return [62, 156, 106];
+      }
+      if ((sim?.state?.politics?.domainPermits || []).includes(pid) || pacts.some(p => p.status === 'active' && ['non_aggression', 'trade_treaty', 'convoy_charter'].includes(p.type) && p.parties?.includes('garamov_domain') && p.parties?.includes(pid))) {
+        return [74, 142, 174];
+      }
+      if (pacts.some(p => p.status === 'active' && ['rivalry', 'trade_embargo'].includes(p.type) && p.parties?.includes('garamov_domain') && p.parties?.includes(pid))) {
+        return [192, 128, 52];
+      }
+      return [62, 68, 78];
+    }
+    if (lens === 'claims_dejure') {
+      const claims = liveSt?.claims || [];
+      if (claims.includes('garamov_domain')) return [214, 176, 76];
+      if (claims.length > 0) return [178, 92, 68];
+      return [54, 60, 72];
+    }
     if (lens === 'supply') {
-      const sup = locSupply[locId];
-      return sup > 120 ? [62, 148, 96] : sup > 60 ? [168, 134, 64] : [162, 62, 62];
+      if (liveSt?.underSiege) return [174, 54, 54];
+      const depots = sim?.state ? getDynamicSupplyDepotsForPolity(sim.state, 'garamov_domain') : new Set();
+      if (canonSet && depots.has(canonSet.id)) return [58, 162, 104];
+      const ctrl = liveSt?.controllerPolityId || pid;
+      if (ctrl === 'garamov_domain') return [74, 148, 98];
+      if (sim?.state && (arePolitiesAtWar(sim.state, 'garamov_domain', ctrl) || ctrl === 'hollow_crown')) return [168, 62, 62];
+      const food = liveSt?.foodBalanceT ?? 160;
+      return food > 260 ? [84, 146, 104] : food > 110 ? [168, 134, 64] : [162, 68, 62];
     }
     if (lens === 'pops_unrest') {
-      const u = locUnrest[locId];
-      return u > 30 ? [174, 58, 58] : u > 15 ? [172, 126, 56] : [58, 128, 96];
+      const u = liveSt?.unrest ?? this.world.locUnrest[locId] ?? 12;
+      return u >= 70 ? [184, 48, 48] : u >= 42 ? [196, 106, 48] : u >= 22 ? [174, 138, 58] : [58, 134, 96];
     }
     if (lens === 'electors') {
-      return ELECTOR_POLITY_IDS.has(pid) ? [196, 152, 68] : [46, 54, 68];
+      const electors = sim?.state?.politics?.electors || [];
+      const elMap = { veyrmark: 'veyrmark_elector', lumenhold: 'church_first_light', valedorn: 'goldmere_elector', ordel: 'goldmere_elector', marcher: 'northern_marches', garamov_domain: 'garamov_domain' };
+      const matchEl = electors.find(e => e.id === elMap[pid]);
+      if (pid === 'garamov_domain' || matchEl?.leaning === 'eldar_garamov' || matchEl?.backing === 'eldar') {
+        return [208, 168, 72];
+      }
+      if (ELECTOR_POLITY_IDS.has(pid)) {
+        return matchEl?.leaning && matchEl.leaning !== 'undecided' ? [172, 74, 72] : [144, 126, 86];
+      }
+      return [46, 54, 68];
     }
     if (lens === 'weather') {
-      const w = locWeather[locId];
-      return w >= 2 ? [156, 198, 224] : w === 1 ? [76, 114, 146] : [82, 112, 76];
+      const isWin = Boolean(sim?.state?.weather?.isWinter);
+      const northFactor = locY[locId] / WORLD_HEIGHT;
+      if (isWin && northFactor < 0.58) return [166, 206, 232];
+      if (isWin || northFactor < 0.34) return [84, 126, 158];
+      return [82, 114, 78];
     }
     if (lens === 'trade') {
-      return TRADE_HUB_POLITY_IDS.has(pid) ? [188, 146, 68] : [48, 58, 72];
+      const routes = lr?.tradeRoutes || [];
+      if (canonSet) {
+        const hitRoute = routes.find(r => Array.isArray(r.nodes) && r.nodes.includes(canonSet.id));
+        if (hitRoute) {
+          if (hitRoute.status === 'blockaded' || hitRoute.status === 'disrupted') return [182, 64, 58];
+          if (hitRoute.status === 'strained') return [194, 136, 56];
+          return [204, 164, 74];
+        }
+      }
+      return TRADE_HUB_POLITY_IDS.has(pid) ? [172, 138, 68] : [48, 58, 72];
     }
     if (lens === 'fog_of_war') {
-      const pp = sim.state.logistics.playerParty;
+      const pp = sim?.state?.logistics?.playerParty || { x: 5680, y: 3120 };
       const d = Math.hypot(locX[locId] - pp.x, locY[locId] - pp.y);
-      return (pid === 'garamov_domain' || d < 1650) ? getPolityRGBByIndex(pIdx) : [16, 20, 28];
+      const ctrlIdx = occIdx >= 0 ? occIdx : pIdx;
+      const ctrlId = (POLITIES[ctrlIdx] || pol).id;
+      return (ctrlId === 'garamov_domain' || d < 1650) ? getPolityRGBByIndex(pIdx) : [16, 20, 28];
     }
     return getPolityRGBByIndex(pIdx);
   }
@@ -797,14 +943,26 @@ export class TerrainChunkBaker {
   /**
    * High-craft CK3 / Total War 2048x1024 anti-aliased Political/Data Border Overlay.
    * Keeps 4K Blender terrain sharp underneath while computing razor-sharp L3/L4 borders
-   * via fast 2x2 uniform culling + exact high-res boundary sampling on border strips.
+   * via live territorial revision tracking and 45-degree diagonal occupation hatching.
    */
   getPoliticalOverlaySurface(lens, sim) {
     if (!this.polityOverlayCanvas) return null;
     this.ensureColorMasksBaked();
     const effectiveLens = lens === 'fog_of_war' ? 'political' : lens;
-    const permitsKey = effectiveLens === 'frontier_writs' ? sim.state.politics.domainPermits.join(',') : '';
-    const key = `${effectiveLens}|${permitsKey}`;
+    const terrRev = sim?.state?.livingRealm?.territorialRevision ?? 1;
+    const dayKey = sim?.state?.meta?.totalDaysElapsed ?? 0;
+    const weatherKey = sim?.state?.weather?.isWinter ? 'W' : String(sim?.state?.weather?.season || 'A').slice(0, 3);
+    const permitsKey = effectiveLens === 'frontier_writs' || effectiveLens === 'diplomacy'
+      ? (sim?.state?.politics?.domainPermits || []).join(',')
+      : '';
+    const elecKey = effectiveLens === 'electors'
+      ? (sim?.state?.politics?.electors || []).map(e => `${e.leaning || ''}:${Math.round(e.eldarSupport || 0)}`).join(',')
+      : '';
+    const warsKey = (effectiveLens === 'wars_occupation' || effectiveLens === 'diplomacy')
+      ? (sim?.state?.livingRealm?.activeWars || []).map(w => w.id).join(',')
+      : '';
+    const needsDailyRefresh = ['supply', 'pops_unrest', 'trade', 'weather'].includes(effectiveLens);
+    const key = `${effectiveLens}|tr${terrRev}|${needsDailyRefresh ? `d${dayKey}|${weatherKey}` : ''}|${permitsKey}|${elecKey}|${warsKey}`;
     if (this.polityOverlayKey === key) return this.polityOverlayCanvas;
     this.polityOverlayKey = key;
 
@@ -820,22 +978,34 @@ export class TerrainChunkBaker {
     const isTerrain = effectiveLens === 'terrain';
     const isPolitical = effectiveLens === 'political';
 
-    // Exact 3x3 Voronoi barony + land mask evaluator at 2048x1024 for border strips
-    const cols = 200;
-    const rows = 120;
-    const { locX, locY, locPolity, totalLocations } = this.world;
+    const locToCanon = this.ensureLocToCanonMap();
+    const { ownerIdx: liveOwnerIdx, occIdx: liveOccIdx, hasAnyDelta } = this.buildLivePolityTables(sim);
 
     const skeldIdx = getPolityIndexById('skeld');
     const veyrmarkIdx = getPolityIndexById('veyrmark');
 
-    // Step 1: Build crisp 2048x1024 land & polity masks using coarse uniformity skip
+    // Step 1: Build crisp 2048x1024 land & dynamic legal-owner polity masks
     const hrLand = new Uint8Array(w * h);
     const hrPolity = new Int8Array(w * h);
+    const hrOcc = new Int8Array(w * h);
+    hrOcc.fill(-1);
 
-    const exactSampleAt = (wx, wy) => {
+    const locIdAtCoarse = (px, py) => {
+      const code = this.idBuffer[(py >> 1) * cw + (px >> 1)];
+      return code > 0 ? code - 1 : -1;
+    };
+
+    const exactSampleAt = (wx, wy, px, py) => {
       const land = sampleWorldElevation(wx, wy) >= 0 ? 1 : 0;
-      const pol = land ? resolvePolityIndexAt(wx, wy) : skeldIdx;
-      return { land, pol };
+      if (!land) return { land: 0, pol: skeldIdx, occ: -1 };
+      if (hasAnyDelta) {
+        const lid = locIdAtCoarse(px, py);
+        if (lid >= 0) {
+          const cIdx = locToCanon[lid];
+          if (cIdx >= 0) return { land: 1, pol: liveOwnerIdx[cIdx], occ: liveOccIdx[cIdx] };
+        }
+      }
+      return { land: 1, pol: resolvePolityIndexAt(wx, wy), occ: -1 };
     };
 
     for (let cy = 0; cy < ch; cy++) {
@@ -846,17 +1016,24 @@ export class TerrainChunkBaker {
       for (let cx = 0; cx < cw; cx++) {
         const cIdx = cRow + cx;
         const cLand = this.elevMask[cIdx];
-        const cPol = this.polityMask[cIdx];
-        let uniform = true;
-        const xMin = Math.max(0, cx - 1);
-        const xMax = Math.min(cw - 1, cx + 1);
-        for (let ny = yMin; ny <= yMax && uniform; ny++) {
-          const nRow = ny * cw;
-          for (let nx = xMin; nx <= xMax; nx++) {
-            const ni = nRow + nx;
-            if (this.elevMask[ni] !== cLand || this.polityMask[ni] !== cPol) {
-              uniform = false;
-              break;
+        const coarseCode = this.idBuffer[cIdx];
+        const coarseLoc = coarseCode > 0 ? coarseCode - 1 : -1;
+        const canonIdx = (hasAnyDelta && coarseLoc >= 0) ? locToCanon[coarseLoc] : -1;
+        const cPol = (cLand && canonIdx >= 0) ? liveOwnerIdx[canonIdx] : this.polityMask[cIdx];
+        const cOcc = (cLand && canonIdx >= 0) ? liveOccIdx[canonIdx] : -1;
+
+        let uniform = !hasAnyDelta;
+        if (uniform) {
+          const xMin = Math.max(0, cx - 1);
+          const xMax = Math.min(cw - 1, cx + 1);
+          for (let ny = yMin; ny <= yMax && uniform; ny++) {
+            const nRow = ny * cw;
+            for (let nx = xMin; nx <= xMax; nx++) {
+              const ni = nRow + nx;
+              if (this.elevMask[ni] !== cLand || this.polityMask[ni] !== cPol) {
+                uniform = false;
+                break;
+              }
             }
           }
         }
@@ -865,6 +1042,7 @@ export class TerrainChunkBaker {
             const o = (py0 + dy) * w + cx * 2;
             hrLand[o] = cLand; hrLand[o + 1] = cLand;
             hrPolity[o] = cPol; hrPolity[o + 1] = cPol;
+            hrOcc[o] = cOcc; hrOcc[o + 1] = cOcc;
           }
         } else {
           for (let dy = 0; dy < 2; dy++) {
@@ -873,21 +1051,18 @@ export class TerrainChunkBaker {
             for (let dx = 0; dx < 2; dx++) {
               const px = cx * 2 + dx;
               const wx = ((px + 0.5) / w) * WORLD_WIDTH;
-              const s = exactSampleAt(wx, wy);
+              const s = exactSampleAt(wx, wy, px, py);
               const idx = py * w + px;
               hrLand[idx] = s.land;
               hrPolity[idx] = s.pol;
+              hrOcc[idx] = s.occ;
             }
           }
         }
       }
     }
 
-    // Step 2: Paint razor-sharp L3/L4 inner-edge borders, sepia coastlines & interior tint
-    const locIdAtCoarse = (px, py) => {
-      const code = this.idBuffer[(py >> 1) * cw + (px >> 1)];
-      return code > 0 ? code - 1 : -1;
-    };
+    // Step 2: Paint razor-sharp L3/L4 inner-edge borders, sepia coastlines, interior tint & CK2 diagonal occupation stripes
 
     for (let py = 0; py < h; py++) {
       const rowOff = py * w;
@@ -993,7 +1168,11 @@ export class TerrainChunkBaker {
         }
 
         const locId = locIdAtCoarse(px, py);
-        const rgb = isPolitical ? getPolityRGBByIndex(pol0) : this.resolveLocationRGB(locId, effectiveLens, sim);
+        const occPol = hrOcc[idx];
+        const isStripe = occPol >= 0 && occPol !== pol0 && (((px + py) % 10) < 4);
+        const rgb = isStripe
+          ? getPolityRGBByIndex(occPol)
+          : (isPolitical ? getPolityRGBByIndex(pol0) : this.resolveLocationRGB(locId, effectiveLens, sim));
         if (distBorder === 1) {
           const dashGap = pol0 === veyrmarkIdx && ((px + py) % 10 >= 6);
           if (dashGap) {
@@ -1010,7 +1189,7 @@ export class TerrainChunkBaker {
           data[pOff + 2] = Math.min(255, Math.round(rgb[2] * 1.24));
           data[pOff + 3] = distBorder === 2 ? 185 : 108;
         } else {
-          const interiorAlpha = isPolitical ? 46 : effectiveLens === 'locations_24k' ? 40 : 112;
+          const interiorAlpha = isStripe ? 168 : (isPolitical ? 46 : effectiveLens === 'locations_24k' ? 40 : 112);
           data[pOff] = rgb[0]; data[pOff + 1] = rgb[1]; data[pOff + 2] = rgb[2]; data[pOff + 3] = interiorAlpha;
         }
       }
@@ -1033,7 +1212,8 @@ export class TerrainChunkBaker {
       .filter(r => (r.strength || 0) >= 40)
       .map(r => r.targetId)
       .join(',');
-    const key = `${Math.round(pp.x / 96)}:${Math.round(pp.y / 96)}|${isWinter ? 1 : 0}|${spyKey}`;
+    const terrRev = sim.state.livingRealm?.territorialRevision ?? 1;
+    const key = `${Math.round(pp.x / 96)}:${Math.round(pp.y / 96)}|${isWinter ? 1 : 0}|${spyKey}|tr${terrRev}`;
     if (this.fogMaskKey === key) return this.fogMaskCanvas;
     this.fogMaskKey = key;
 
@@ -1063,9 +1243,10 @@ export class TerrainChunkBaker {
       ctx.fill();
     };
 
-    // Garamov Domain surveyed territory & 31 watch stations
+    // Garamov Domain controlled territory (owned + occupied) & 31 watch stations
     for (const s of CANON_SETTLEMENTS) {
-      if (s.polityId === 'garamov_domain') {
+      const terr = selectTerritorialStatus(sim.state, s.id, sim.graph);
+      if ((terr?.controllerId || s.polityId) === 'garamov_domain') {
         punchCircle(s.x, s.y, s.id === 'blackthorne_keep' ? 980 : 720);
       }
     }
@@ -1101,7 +1282,8 @@ export class TerrainChunkBaker {
     this.ensureColorMasksBaked();
     const effectiveLens = lens === 'fog_of_war' ? 'political' : lens;
     const permitsKey = effectiveLens === 'frontier_writs' ? sim.state.politics.domainPermits.join(',') : '';
-    const key = `${effectiveLens}|${permitsKey}|${this.assetsLoaded ? 1 : 0}`;
+    const terrRev = sim?.state?.livingRealm?.territorialRevision ?? 1;
+    const key = `${effectiveLens}|${permitsKey}|tr${terrRev}|${this.assetsLoaded ? 1 : 0}`;
     if (this.overviewKey === key) return this.overviewCanvas;
     this.overviewKey = key;
 
@@ -1143,9 +1325,9 @@ export class TerrainChunkBaker {
           if (px > 0 && py > 0) {
             const leftLoc = this.lookupLocationIdAtWorld(wx - 16, wy);
             const topLoc = this.lookupLocationIdAtWorld(wx, wy - 16);
-            const p0 = this.world.locPolity[locId];
-            if ((leftLoc >= 0 && this.world.locPolity[leftLoc] !== p0) ||
-                (topLoc >= 0 && this.world.locPolity[topLoc] !== p0)) {
+            const p0 = this.resolveDynamicPolityForLoc(locId, sim).ownerIdx;
+            if ((leftLoc >= 0 && this.resolveDynamicPolityForLoc(leftLoc, sim).ownerIdx !== p0) ||
+                (topLoc >= 0 && this.resolveDynamicPolityForLoc(topLoc, sim).ownerIdx !== p0)) {
               r = r * 0.72 + 34 * 0.28;
               g = g * 0.72 + 28 * 0.28;
               b = b * 0.72 + 22 * 0.28;

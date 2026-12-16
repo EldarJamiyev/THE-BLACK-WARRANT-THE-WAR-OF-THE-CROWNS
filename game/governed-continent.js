@@ -19,6 +19,7 @@ import { POLITIES, CANON_SETTLEMENTS, CANON_CHARACTERS, resolveLocationId } from
 import { ALL_COGNITIVE_NPCS } from './npc-dossiers.js';
 import { getPolityHouses, getPolityInstitutions } from './political-registry.js';
 import { getDefaultExpandedWorld } from './world-expansion.js';
+import { selectTerritorialStatus } from './territorial-engine.js';
 
 export const GOVERNED_LOG_MAX = 40;
 export const GOVERNED_GENERATED_OVERRIDES_MAX = 80;
@@ -538,18 +539,38 @@ export function resolveLocationGovernanceProfile(state, graph, locationId) {
     (infrastructure.roadRepairPct + infrastructure.granaryConditionPct + infrastructure.wallConditionPct + infrastructure.crossingConditionPct) / 4
   );
 
+  const terr = selectTerritorialStatus(state, node.id, graph);
+  const liveOwnerId = terr?.legalOwnerId || node.polityId;
+  const liveControllerId = terr?.controllerId || liveOwnerId;
+  const isOccupied = Boolean(terr?.isOccupied);
+
+  if (authority && liveOwnerId !== node.polityId) {
+    authority = {
+      ...authority,
+      title: resolveAuthorityTitle(liveOwnerId, node)
+    };
+  }
+  if (authority && isOccupied) {
+    authority = {
+      ...authority,
+      title: `Military Administration (${terr.controllerName} Occupation)`
+    };
+  }
+
   const playerNodeId = state?.logistics?.playerParty?.locationId || 'blackthorne_keep';
   const permits = state?.politics?.domainPermits || [];
   const pacts = lr.diplomaticPacts || [];
   const hasTreatyWithPolity = pacts.some(p =>
     p.status === 'active' &&
     (p.type === 'trade_treaty' || p.type === 'non_aggression' || p.type === 'convoy_charter') &&
-    Array.isArray(p.parties) && p.parties.includes('garamov_domain') && p.parties.includes(node.polityId)
+    Array.isArray(p.parties) && p.parties.includes('garamov_domain') && p.parties.includes(liveControllerId)
   );
-  const isHostileSiege = Boolean(state?.logistics?.activeSieges?.[node.id] && node.polityId !== 'garamov_domain');
-  const isDomain = node.polityId === 'garamov_domain';
+  const isHostileSiege = Boolean(state?.logistics?.activeSieges?.[node.id] && liveControllerId !== 'garamov_domain');
+  const isDomain = liveOwnerId === 'garamov_domain' && !isOccupied;
+  const isDomainOccupier = isOccupied && liveControllerId === 'garamov_domain';
+  const isOccupiedByEnemy = liveOwnerId === 'garamov_domain' && isOccupied;
   const isStationedHere = playerNodeId === node.id;
-  const inJurisdiction = isDomain || isStationedHere || hasTreatyWithPolity || permits.includes(node.polityId);
+  const inJurisdiction = !isOccupiedByEnemy && (isDomain || isDomainOccupier || isStationedHere || hasTreatyWithPolity || permits.includes(liveControllerId));
   const isCondemned = node.id === 'widows_notch';
 
   // Compute interactive governance actions with exact costs & legality gating
@@ -567,6 +588,12 @@ export function resolveLocationGovernanceProfile(state, graph, locationId) {
     if (isCondemned && (act.id === 'charter_institution' || act.id === 'grant_civic_relief')) {
       available = false;
       blockedReason = 'Widow’s Notch is permanently sealed and condemned under the Garamov Compact.';
+    } else if (isOccupiedByEnemy) {
+      available = false;
+      blockedReason = `${node.name} is temporarily occupied by ${terr.controllerName}; liberate or conclude peace to restore civil administration.`;
+    } else if (isDomainOccupier && act.id === 'charter_institution') {
+      available = false;
+      blockedReason = 'Law of Occupation: permanent civic institution charters require ratified legal ownership by peace treaty.';
     } else if (isHostileSiege) {
       available = false;
       blockedReason = 'Hostile settlement is currently under active overland siege.';
@@ -603,12 +630,15 @@ export function resolveLocationGovernanceProfile(state, graph, locationId) {
     locationId: node.id,
     locationName: node.name,
     isCanonical,
-    polityId: node.polityId,
+    polityId: liveOwnerId,
+    controllerPolityId: liveControllerId,
+    isOccupied,
+    isDomainOccupier,
     regionId: region?.id || null,
-    regionName: region?.name || node.region || node.polityId,
+    regionName: region?.name || node.region || liveOwnerId,
     countyId: county?.id || null,
     countyName: county?.name || '',
-    jurisdictionType: resolveJurisdictionType(node.polityId, node),
+    jurisdictionType: isOccupied ? 'Temporary Military Occupation' : resolveJurisdictionType(liveOwnerId, node),
     isStationedHere,
     inJurisdiction,
     authority,

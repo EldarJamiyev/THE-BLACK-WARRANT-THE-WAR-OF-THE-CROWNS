@@ -90,6 +90,7 @@ import {
   recordBattleCausalImpact,
   recordPermitChangeCausalImpact,
   recordSiegeCausalImpact,
+  recordTerritorialCausalEvent,
   recordDirectedRelationshipDelta,
   recordPersonalConsequence,
   respondToDiplomaticPact,
@@ -113,6 +114,21 @@ import {
 } from './living-realm.js';
 import { executePlayerGovernanceAction } from './governed-continent.js';
 import { captureAuthoredEventOutcome } from './authored-event-consequences.js';
+import {
+  ensureTerritorialState,
+  selectTerritorialStatus,
+  declarePolityWar,
+  validateSiegePreconditions,
+  establishMilitaryOccupation,
+  liberateOrRecaptureHolding,
+  evaluatePeaceSettlement,
+  ratifyPeaceSettlement,
+  recordWarBattleOutcome,
+  tickWarsTrucesAndOccupationDaily,
+  applyPolitySuccessionOrVassalage,
+  computeTerritorialFiscalImpact,
+  bumpTerritorialRevision
+} from './territorial-engine.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
@@ -163,7 +179,11 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   PLANT_FALSE_INTELLIGENCE: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
   ADJUDICATE_CAPTIVES: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
   INTERDICT_SUPPLY_CORRIDOR: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP,
-  CROSS_REFERENCE_EVIDENCE: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE
+  CROSS_REFERENCE_EVIDENCE: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
+  DECLARE_WAR: DIRTY_ALL,
+  PROPOSE_PEACE: DIRTY_ALL,
+  LIBERATE_HOLDING: DIRTY_ALL,
+  APPLY_SUCCESSION: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE | DIRTY_MAP
 });
 
 export const CAMPAIGN_ENDINGS = Object.freeze([
@@ -1343,7 +1363,13 @@ export class GameSimulation {
       }
 
       case 'START_SIEGE': {
-        const res = this.startOverlandSiege(cmd.settlementId || cmd.locationId || s.logistics.playerParty.locationId);
+        const res = this.startOverlandSiege(
+          cmd.settlementId || cmd.locationId || s.logistics.playerParty.locationId,
+          {
+            attackerPolityId: cmd.attackerPolityId || 'garamov_domain',
+            skipPositionCheck: Boolean(cmd.skipPositionCheck)
+          }
+        );
         commandApplied = Boolean(res.ok);
         feedback = res.message;
         break;
@@ -2157,6 +2183,45 @@ export class GameSimulation {
         break;
       }
 
+      case 'DECLARE_WAR': {
+        const res = this.declareWar(cmd.defenderPolityId || cmd.targetPolityId, {
+          attackerPolityId: cmd.attackerPolityId || 'garamov_domain',
+          casusBelli: cmd.casusBelli,
+          warGoals: cmd.warGoals,
+          warId: cmd.warId,
+          name: cmd.name
+        });
+        commandApplied = Boolean(res.ok);
+        feedback = res.message || res.reason;
+        break;
+      }
+
+      case 'PROPOSE_PEACE': {
+        const res = this.proposePeaceSettlement(cmd.warId, cmd.terms || cmd);
+        commandApplied = Boolean(res.ok);
+        isDuplicate = Boolean(res.duplicate);
+        feedback = res.message || res.reason;
+        break;
+      }
+
+      case 'LIBERATE_HOLDING': {
+        const res = this.liberateHolding(
+          cmd.settlementId || cmd.locationId,
+          cmd.polityId || cmd.actorPolityId || 'garamov_domain',
+          { method: cmd.method || 'recapture' }
+        );
+        commandApplied = Boolean(res.ok);
+        feedback = res.message || res.reason;
+        break;
+      }
+
+      case 'APPLY_SUCCESSION': {
+        const res = this.applySuccessionOrVassalage(cmd.polityId, cmd);
+        commandApplied = Boolean(res.ok);
+        feedback = res.message || res.reason;
+        break;
+      }
+
       default: {
         commandApplied = false;
         feedback = `Unsupported command type: ${cmd.type || 'UNKNOWN'}.`;
@@ -2401,9 +2466,30 @@ export class GameSimulation {
         const mintBonus = Math.round((mods.taxEfficiencyPct || 0) * 12);
         applyTreasuryDelta(s.economy, mintBonus);
       }
+      const terrFiscal = computeTerritorialFiscalImpact(s, 'garamov_domain');
+      if (terrFiscal.dailyNetTerritorialSM !== 0) {
+        applyTreasuryDelta(s.economy, terrFiscal.dailyNetTerritorialSM);
+      }
+      if (terrFiscal.dailyOccupationGrainT > 0 && s.economy.grainStoresT > 0) {
+        s.economy.grainStoresT = Math.max(0, Number((s.economy.grainStoresT - terrFiscal.dailyOccupationGrainT).toFixed(2)));
+      }
       for (const ev of ecoEvents) this.logChronicle('Economy', ev);
       const treatyEvents = tickActiveTreatiesDaily(s);
       for (const te of treatyEvents) this.logChronicle('Diplomacy', te);
+      const warTruceEvents = tickWarsTrucesAndOccupationDaily(s, this.graph, this.rng);
+      for (const wte of warTruceEvents) {
+        this.logChronicle(wte.type === 'LOCAL_REBELLION' ? 'Local Uprising' : 'Diplomacy', wte.text);
+        if (wte.type === 'LOCAL_REBELLION') {
+          recordTerritorialCausalEvent(s, this.graph, {
+            type: 'LOCAL_REBELLION',
+            title: `Partisan Uprising at ${wte.settlementId}`,
+            summary: wte.text,
+            originNodeId: wte.settlementId,
+            affectedEntities: ['garamov_domain', wte.ownerPolityId, wte.settlementId],
+            stateMutations: [`settlementStates.${wte.settlementId}.occupation=null`]
+          });
+        }
+      }
       recordTimelapseKeyframe(s);
 
       const siegeEvents = this.tickActiveSiegesDaily();
@@ -2716,15 +2802,60 @@ export class GameSimulation {
       }
     }
 
-    // Synchronize active overland siege state if the engagement occurred at a besieged stronghold
+    // Synchronize active overland siege state, dynamic garrison casualties, warscore, and military occupation
     const siegeLocId = aftermath.locationId || s.logistics?.playerParty?.locationId || null;
     const activeSiege = siegeLocId && s.logistics?.activeSieges?.[siegeLocId];
+    const locSt = siegeLocId && s.livingRealm?.settlementStates?.[siegeLocId];
+    if (locSt && aftermath.outcome === 'victory') {
+      const defLoss = Math.max(0, (aftermath.enemyLosses || 0) + (aftermath.prisonersCaptured || 0));
+      if (defLoss > 0 && Number.isFinite(locSt.garrisonStrength)) {
+        locSt.garrisonStrength = Math.max(0, locSt.garrisonStrength - defLoss);
+      }
+    }
+    const targetTerrStatus = siegeLocId ? selectTerritorialStatus(s, siegeLocId, this.graph) : null;
+    const defenderPolity = activeSiege?.polityId || targetTerrStatus?.controllerId || null;
+    if (defenderPolity && defenderPolity !== 'garamov_domain') {
+      recordWarBattleOutcome(
+        s,
+        siegeLocId,
+        aftermath.outcome === 'victory' ? 'garamov_domain' : defenderPolity,
+        aftermath.outcome === 'victory' ? defenderPolity : 'garamov_domain',
+        battleId
+      );
+    }
     if (activeSiege && activeSiege.active) {
       if (aftermath.outcome === 'victory') {
         activeSiege.wallIntegrityPct = Math.max(0, (activeSiege.wallIntegrityPct ?? 50) - 25);
         activeSiege.defenderMoralePct = Math.max(0, (activeSiege.defenderMoralePct ?? 50) - 30);
         activeSiege.status = 'breach_taken';
         activeSiege.lastBattleId = battleId;
+        // Winning a walled_siege assault OR breaking walls/morale establishes immediate temporary military occupation
+        const isFortressFall = aftermath.scenarioId === 'walled_siege'
+          || activeSiege.wallIntegrityPct <= 30
+          || activeSiege.defenderMoralePct <= 30;
+        if (isFortressFall) {
+          const occRes = establishMilitaryOccupation(
+            s,
+            this.graph,
+            siegeLocId,
+            activeSiege.attackerPolityId || 'garamov_domain',
+            { method: 'assault_victory', battleId, warId: activeSiege.warId }
+          );
+          if (occRes.ok) {
+            this.logChronicle('Military Occupation', occRes.message);
+            recordTerritorialCausalEvent(s, this.graph, {
+              type: 'HOLDING_OCCUPIED',
+              title: `${activeSiege.settlementName || siegeLocId} Occupied by Assault`,
+              summary: occRes.message,
+              originNodeId: siegeLocId,
+              affectedEntities: [occRes.controllerId, occRes.legalOwnerId, siegeLocId],
+              stateMutations: [
+                `settlementStates.${siegeLocId}.controllerPolityId=${occRes.controllerId}`,
+                `settlementStates.${siegeLocId}.ownerPolityId=${occRes.legalOwnerId}`
+              ]
+            });
+          }
+        }
       } else {
         activeSiege.timberSiegeWorksPct = Math.max(0, (activeSiege.timberSiegeWorksPct ?? 30) - 20);
         activeSiege.defenderMoralePct = Math.min(100, (activeSiege.defenderMoralePct ?? 60) + 12);
@@ -2955,21 +3086,112 @@ export class GameSimulation {
     return { ok: true, message: msg, choice };
   }
 
-  startOverlandSiege(settlementId) {
+  declareWar(defenderPolityId, options = {}) {
+    const s = this.state;
+    const attackerPolityId = options.attackerPolityId || 'garamov_domain';
+    const res = declarePolityWar(s, this.graph, attackerPolityId, defenderPolityId, options);
+    if (!res.ok) return { ok: false, code: res.code, message: res.reason };
+    this.logChronicle('Declaration of War', res.message);
+    recordTerritorialCausalEvent(s, this.graph, {
+      type: 'WAR_DECLARED',
+      title: `Formal War Declared: ${res.war.name}`,
+      summary: res.message,
+      originNodeId: s.logistics?.playerParty?.locationId || 'blackthorne_keep',
+      affectedEntities: [...res.war.attackers, ...res.war.defenders, ...(res.war.warGoals || [])],
+      stateMutations: [`activeWars.add(${res.war.id})`]
+    });
+    this.markDirty(DIRTY_ALL);
+    this.emit('stateChanged', s);
+    return res;
+  }
+
+  proposePeaceSettlement(warId, terms = {}) {
+    const s = this.state;
+    const res = ratifyPeaceSettlement(s, this.graph, warId, terms);
+    if (!res.ok) return res;
+    this.logChronicle('Peace Settlement', res.message);
+    const affectedHoldings = [
+      ...(res.cededDetails || []).map(c => c.holdingId),
+      ...(res.returnedDetails || []).map(r => r.holdingId)
+    ];
+    recordTerritorialCausalEvent(s, this.graph, {
+      type: res.cededDetails?.length ? 'HOLDING_CEDED' : 'PEACE_RATIFIED',
+      title: `Peace Ratified: ${res.war.name}`,
+      summary: res.message,
+      originNodeId: affectedHoldings[0] || s.logistics?.playerParty?.locationId || 'blackthorne_keep',
+      affectedEntities: [...res.war.attackers, ...res.war.defenders, ...affectedHoldings],
+      stateMutations: [
+        `concludedWars.add(${res.war.id})`,
+        ...(res.cededDetails || []).map(c => `settlementStates.${c.holdingId}.ownerPolityId=${c.newOwnerId}`)
+      ]
+    });
+    this.awardSkillXp('diplomacy', 28);
+    recalculateBudgetProjection(s.economy, s.logistics);
+    this.markDirty(DIRTY_ALL);
+    this.emit('stateChanged', s);
+    return res;
+  }
+
+  liberateHolding(settlementId, actorPolityId = 'garamov_domain', options = {}) {
+    const s = this.state;
+    const res = liberateOrRecaptureHolding(s, this.graph, settlementId, actorPolityId, options);
+    if (!res.ok) return res;
+    this.logChronicle(res.liberated ? 'Liberation' : 'Recapture', res.message);
+    recordTerritorialCausalEvent(s, this.graph, {
+      type: res.liberated ? 'HOLDING_LIBERATED' : 'HOLDING_OCCUPIED',
+      title: `${res.liberated ? 'Holding Liberated' : 'Holding Recaptured'}: ${settlementId}`,
+      summary: res.message,
+      originNodeId: settlementId,
+      affectedEntities: [res.legalOwnerId, res.controllerId, settlementId],
+      stateMutations: [`settlementStates.${settlementId}.controllerPolityId=${res.controllerId}`]
+    });
+    recalculateBudgetProjection(s.economy, s.logistics);
+    this.markDirty(DIRTY_ALL);
+    this.emit('stateChanged', s);
+    return res;
+  }
+
+  applySuccessionOrVassalage(polityId, options = {}) {
+    const s = this.state;
+    const res = applyPolitySuccessionOrVassalage(s, this.graph, polityId, options);
+    if (!res.ok) return res;
+    this.logChronicle('Sovereign Succession', res.message);
+    recordTerritorialCausalEvent(s, this.graph, {
+      type: 'RULER_SUCCESSION',
+      title: `Authority Transition: ${polityId}`,
+      summary: res.message,
+      originNodeId: 'valedorn_city',
+      affectedEntities: [polityId, res.liegePolityId].filter(Boolean),
+      stateMutations: [`polityPolitics.${polityId}.rulerId=${res.rulerId || 'updated'}`]
+    });
+    this.markDirty(DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE);
+    this.emit('stateChanged', s);
+    return res;
+  }
+
+  startOverlandSiege(settlementId, options = {}) {
     const s = this.state;
     const targetId = settlementId || s.logistics.playerParty.locationId || 'frostgate';
-    const node = this.graph.getNode(targetId) || CANON_SETTLEMENTS.find(x => x.id === targetId) || { id: targetId, name: targetId, polityId: 'valedorn' };
+    const attackerPolityId = options.attackerPolityId || 'garamov_domain';
+    const pre = validateSiegePreconditions(s, this.graph, targetId, attackerPolityId, options);
+    if (!pre.ok) {
+      if (pre.code === 'already_besieged' && pre.siege) {
+        s.logistics.activeSiege = pre.siege;
+      }
+      return { ok: false, code: pre.code, message: pre.reason, siege: pre.siege || null };
+    }
+    const node = pre.node;
+    const status = pre.status;
     if (!s.logistics.activeSieges || typeof s.logistics.activeSieges !== 'object') {
       s.logistics.activeSieges = {};
-    }
-    if (s.logistics.activeSieges[targetId] && s.logistics.activeSieges[targetId].active) {
-      s.logistics.activeSiege = s.logistics.activeSieges[targetId];
-      return { ok: true, message: `Siege lines are already established around ${node.name}.`, siege: s.logistics.activeSiege };
     }
     const siege = {
       settlementId: targetId,
       settlementName: node.name || targetId,
-      polityId: node.polityId || 'valedorn',
+      polityId: status.controllerId,
+      legalOwnerId: status.legalOwnerId,
+      attackerPolityId,
+      warId: pre.activeWar?.id || null,
       active: true,
       daysElapsed: 0,
       defenderGranaryDays: s.weather.isWinter ? 21 : 28,
@@ -2982,6 +3204,10 @@ export class GameSimulation {
     };
     s.logistics.activeSieges[targetId] = siege;
     s.logistics.activeSiege = siege;
+    if (s.livingRealm?.settlementStates?.[targetId]) {
+      s.livingRealm.settlementStates[targetId].underSiege = true;
+    }
+    bumpTerritorialRevision(s);
     recordSiegeCausalImpact(s, this.graph, siege);
     const msg = `Overland Fortress Siege initiated at ${siege.settlementName}: circumvallation lines dug (${siege.defenderGranaryDays}d defender granary stores remaining).`;
     this.logChronicle('Overland Siege', msg);
@@ -2994,7 +3220,8 @@ export class GameSimulation {
     const s = this.state;
     const targetId = settlementId || s.logistics.activeSiege?.settlementId || s.logistics.playerParty.locationId || 'frostgate';
     if (!s.logistics.activeSieges?.[targetId]) {
-      this.startOverlandSiege(targetId);
+      const started = this.startOverlandSiege(targetId);
+      if (!started.ok) return started;
     }
     const siege = s.logistics.activeSieges[targetId];
     const costSM = workType === 'heavy_trebuchets' ? 600 : 300;
@@ -3031,8 +3258,20 @@ export class GameSimulation {
     delete s.logistics.activeSieges[targetId];
     const remainingKeys = Object.keys(s.logistics.activeSieges || {});
     s.logistics.activeSiege = remainingKeys.length ? s.logistics.activeSieges[remainingKeys[0]] : null;
+    if (s.livingRealm?.settlementStates?.[targetId]) {
+      s.livingRealm.settlementStates[targetId].underSiege = false;
+    }
+    bumpTerritorialRevision(s);
     const msg = `Lifted overland siege lines around ${siege.settlementName}.`;
     this.logChronicle('Overland Siege', msg);
+    recordTerritorialCausalEvent(s, this.graph, {
+      type: 'SIEGE_LIFTED',
+      title: `Siege Lifted at ${siege.settlementName}`,
+      summary: msg,
+      originNodeId: targetId,
+      affectedEntities: [siege.attackerPolityId || 'garamov_domain', siege.polityId || 'valedorn', targetId],
+      stateMutations: [`activeSieges.${targetId}=deleted`]
+    });
     this.emit('stateChanged', s);
     return { ok: true, message: msg };
   }
@@ -3086,17 +3325,33 @@ export class GameSimulation {
           message: `${siege.settlementName} garrison refuses surrender terms while walls (${siege.wallIntegrityPct}%), granary (${siege.defenderGranaryDays}d), and morale (${siege.defenderMoralePct}%) remain high.`
         };
       }
-      siege.status = 'negotiated_surrender';
-      siege.active = false;
-      delete s.logistics.activeSieges[targetId];
-      const remainingKeys = Object.keys(s.logistics.activeSieges || {});
-      s.logistics.activeSiege = remainingKeys.length ? s.logistics.activeSieges[remainingKeys[0]] : null;
+      const occRes = establishMilitaryOccupation(
+        s,
+        this.graph,
+        targetId,
+        siege.attackerPolityId || 'garamov_domain',
+        { method: 'negotiated_surrender', warId: siege.warId }
+      );
       s.logistics.captivesHeld = (s.logistics.captivesHeld || 0) + 12;
-      const msg = `${siege.settlementName} accepted Eldar Garamov's lawful surrender terms without street slaughter — walls preserved, 12 garrison officers taken into honourable custody.`;
+      const msg = `${siege.settlementName} accepted Eldar Garamov's lawful surrender terms without street slaughter — walls preserved, 12 garrison officers taken into honourable custody. ${occRes.message || ''}`.trim();
       this.logChronicle('Negotiated Surrender', msg);
+      recordTerritorialCausalEvent(s, this.graph, {
+        type: 'HOLDING_OCCUPIED',
+        title: `${siege.settlementName} Surrendered & Occupied`,
+        summary: msg,
+        originNodeId: targetId,
+        affectedEntities: [occRes.controllerId || 'garamov_domain', occRes.legalOwnerId || siege.polityId, targetId],
+        stateMutations: [
+          `settlementStates.${targetId}.controllerPolityId=${occRes.controllerId || 'garamov_domain'}`,
+          `settlementStates.${targetId}.ownerPolityId=${occRes.legalOwnerId || siege.polityId}`,
+          `activeSieges.${targetId}=deleted`
+        ]
+      });
       this.awardSkillXp('diplomacy', 22);
+      recalculateBudgetProjection(s.economy, s.logistics);
+      this.markDirty(DIRTY_ALL);
       this.emit('stateChanged', s);
-      return { ok: true, message: msg, surrendered: true };
+      return { ok: true, message: msg, surrendered: true, occupation: occRes.occupation || null, warId: occRes.warId || null };
     }
 
     return { ok: false, message: `Unknown siege operation "${operationType}".` };
@@ -3539,6 +3794,7 @@ export class GameSimulation {
         }
       : { lastKnownSightings: {}, anomalies: [], omniscientMapDebug: false };
     if (parsed.livingRealm) this.state.livingRealm = parsed.livingRealm;
+    ensureTerritorialState(this.state, this.graph);
     this.state.eventEcosystem = ensureCampaignEventState(parsed);
     const baseExpansion = createInitialWorldExpansionState(this.state.meta.seed, this.graph);
     if (parsed.worldExpansion && typeof parsed.worldExpansion === 'object') {

@@ -263,6 +263,8 @@ test('Generation II — Vane Portrait, 4 Chronicle Vignettes, 4 Blender 5.3 Land
   assert.match(swText, /skeld-coastal-harbour\.jpg/);
 
   // 5. Operational Siege Theatre -> Tighten Investment -> Intercept Relief -> Negotiated Surrender -> Captive Jurisprudence
+  sim.enqueueCommand({ type: 'DECLARE_WAR', defenderPolityId: 'valedorn', casusBelli: 'border_claim', warGoals: ['blackfen'] });
+  sim.state.logistics.playerParty.locationId = 'blackfen';
   sim.enqueueCommand({ type: 'START_SIEGE', settlementId: 'blackfen' });
   const invRes = sim.enqueueCommand({ type: 'SIEGE_OPERATION', settlementId: 'blackfen', operationType: 'tighten_investment' });
   assert.equal(invRes.ok, true);

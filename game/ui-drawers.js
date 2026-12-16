@@ -27,6 +27,7 @@ import { REGIONAL_LEADERS_12 } from './npc-dossiers.js';
 import { OUTFITS } from './logistics.js';
 import { BUILDING_CATALOG, CONVOY_CHARTER_TARGETS, previewTradeConvoy, getTotalDomainPopulation, compute30DayForecast, computeReservistLaborPenalty, computeSupplyWarningTier } from './economy.js';
 import { computeAllElectorBreakdowns } from './political-registry.js';
+import { validateWarDeclaration, CASUS_BELLI_CATALOG } from './territorial-engine.js';
 
 function renderBasketSparklineSVG(history = [], strokeCol = '#d4b36e') {
   const pts = Array.isArray(history) && history.length ? history : [1];
@@ -836,6 +837,40 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             `;
           }).join('')}
         </div>
+      </div>
+      <div class="drawer-section" data-testid="diplomacy-wars-and-peace">
+        <h3>Active Wars, Truces &amp; Peace Conferences</h3>
+        ${(() => {
+          const activeWars = s.livingRealm?.activeWars || [];
+          const activeTruces = (s.livingRealm?.activeTruces || []).filter(t => t.status === 'active');
+          const foreignPolities = POLITIES.filter(p => p.id !== 'garamov_domain');
+          return `
+            ${activeWars.length ? activeWars.map(w => `
+              <div style="padding:8px 10px;background:#1e1312;border:1px solid rgba(214,95,95,0.55);border-radius:5px;margin-bottom:6px" data-testid="active-war-card" data-war-id="${esc(w.id)}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                  <strong style="color:#f4b098;font-size:12px">⚔ ${esc(w.name)}</strong>
+                  <span class="tabular" style="font-size:11px;color:var(--gold-bright)">War Score ${w.warScore >= 0 ? '+' : ''}${w.warScore}%</span>
+                </div>
+                <small style="display:block;color:var(--ink-muted);margin:3px 0 6px">Casus Belli: ${esc(w.casusBelliLabel)} · Occupied Holdings: ${(w.occupiedHoldings || []).length} · Started Day ${w.startedDay}</small>
+                <button type="button" class="cmd-btn gold" style="font-size:11px;padding:4px 9px" data-action="open-peace-conference" data-war-id="${esc(w.id)}">Open Peace Conference</button>
+              </div>
+            `).join('') : '<p style="margin:0 0 8px;font-size:11.5px;color:var(--ink-muted)">No active declared wars. Issue a lawful written Casus Belli below or from any foreign stronghold dossier.</p>'}
+            ${activeTruces.length ? `
+              <div style="margin-bottom:8px">
+                ${activeTruces.map(tr => `<div class="kv-row" style="font-size:11px"><span>Sworn Truce (${esc(tr.parties.join(' ↔ '))})</span><strong class="tabular">Holds until Day ${tr.expiresDay}</strong></div>`).join('')}
+              </div>
+            ` : ''}
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 8px;background:#150f0a;border:1px solid var(--border-hairline);border-radius:5px">
+              <select id="declareWarPolitySelect" aria-label="Target polity for war declaration" style="background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;padding:4px 6px;font-size:11px;flex:1;min-width:130px">
+                ${foreignPolities.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}
+              </select>
+              <select id="declareWarCbSelect" aria-label="Casus Belli" style="background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;padding:4px 6px;font-size:11px;flex:1;min-width:140px">
+                ${Object.values(CASUS_BELLI_CATALOG).map(cb => `<option value="${esc(cb.id)}">${esc(cb.label)}</option>`).join('')}
+              </select>
+              <button type="button" class="cmd-btn danger" style="font-size:11px;padding:4px 9px" data-action="declare-war-form" data-testid="btn-declare-war-form">Declare Formal War</button>
+            </div>
+          `;
+        })()}
       </div>
       ${domainPol ? `
         <div class="drawer-section">

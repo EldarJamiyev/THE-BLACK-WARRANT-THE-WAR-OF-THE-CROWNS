@@ -313,14 +313,16 @@ export class L5LivingSettlementController {
     this._onClick = (e) => {
       const pt = this._canvasCoords(e);
       const hit = this._hitTest(pt.x, pt.y);
+      const isPlayerHere = (this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === this.settlementId;
       if (hit?.kind === 'npc') {
-        this.callbacks.onOpenParley?.(hit.actor.id, hit.actor.district.label);
+        this.callbacks.onOpenParley?.(hit.actor.id, hit.actor.district.label, { remoteCourier: !isPlayerHere });
         return;
       }
       if (hit?.kind === 'eldar') {
         this.callbacks.onOpenCouncil?.();
         return;
       }
+      if (!isPlayerHere) return; // Eldar is physically away on campaign — prevent ghost walking
       this.playerTarget = { x: Math.max(60, Math.min(LOGICAL_W - 60, pt.x)), y: Math.max(70, Math.min(LOGICAL_H - 60, pt.y)) };
     };
 
@@ -334,6 +336,8 @@ export class L5LivingSettlementController {
 
     this._onKeyDown = (e) => {
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      const isPlayerHere = (this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === this.settlementId;
+      if (!isPlayerHere) return;
       const k = e.key.toLowerCase();
       if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
         this.keysHeld.add(k);
@@ -393,36 +397,43 @@ export class L5LivingSettlementController {
   }
 
   step(dt) {
-    // 1. Update Eldar movement (WASD or click-to-walk)
+    // 1. Update Eldar movement (WASD or click-to-walk) strictly when physically stationed at this settlement
+    const isPlayerHere = (this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === this.settlementId;
     const speed = 135;
-    let vx = 0;
-    let vy = 0;
-    if (this.keysHeld.has('w') || this.keysHeld.has('arrowup')) vy -= 1;
-    if (this.keysHeld.has('s') || this.keysHeld.has('arrowdown')) vy += 1;
-    if (this.keysHeld.has('a') || this.keysHeld.has('arrowleft')) vx -= 1;
-    if (this.keysHeld.has('d') || this.keysHeld.has('arrowright')) vx += 1;
+    if (isPlayerHere) {
+      let vx = 0;
+      let vy = 0;
+      if (this.keysHeld.has('w') || this.keysHeld.has('arrowup')) vy -= 1;
+      if (this.keysHeld.has('s') || this.keysHeld.has('arrowdown')) vy += 1;
+      if (this.keysHeld.has('a') || this.keysHeld.has('arrowleft')) vx -= 1;
+      if (this.keysHeld.has('d') || this.keysHeld.has('arrowright')) vx += 1;
 
-    if (vx !== 0 || vy !== 0) {
-      const len = Math.hypot(vx, vy);
-      this.playerPos.x = Math.max(55, Math.min(LOGICAL_W - 55, this.playerPos.x + (vx / len) * speed * dt));
-      this.playerPos.y = Math.max(65, Math.min(LOGICAL_H - 55, this.playerPos.y + (vy / len) * speed * dt));
-      stampWearPoint(this.wearGrid, this.playerPos.x, this.playerPos.y, 0.018);
-      this.wearDirty = true;
-    } else if (this.playerTarget) {
-      const dx = this.playerTarget.x - this.playerPos.x;
-      const dy = this.playerTarget.y - this.playerPos.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist <= 4) {
-        this.playerTarget = null;
-      } else {
-        this.playerPos.x += (dx / dist) * speed * dt;
-        this.playerPos.y += (dy / dist) * speed * dt;
-        stampWearPoint(this.wearGrid, this.playerPos.x, this.playerPos.y, 0.016);
+      if (vx !== 0 || vy !== 0) {
+        const len = Math.hypot(vx, vy);
+        this.playerPos.x = Math.max(55, Math.min(LOGICAL_W - 55, this.playerPos.x + (vx / len) * speed * dt));
+        this.playerPos.y = Math.max(65, Math.min(LOGICAL_H - 55, this.playerPos.y + (vy / len) * speed * dt));
+        stampWearPoint(this.wearGrid, this.playerPos.x, this.playerPos.y, 0.018);
         this.wearDirty = true;
+      } else if (this.playerTarget) {
+        const dx = this.playerTarget.x - this.playerPos.x;
+        const dy = this.playerTarget.y - this.playerPos.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist <= 4) {
+          this.playerTarget = null;
+        } else {
+          this.playerPos.x += (dx / dist) * speed * dt;
+          this.playerPos.y += (dy / dist) * speed * dt;
+          stampWearPoint(this.wearGrid, this.playerPos.x, this.playerPos.y, 0.016);
+          this.wearDirty = true;
+        }
       }
+    } else {
+      this.playerTarget = null;
+      this.keysHeld.clear();
     }
 
-    // 2. Step live NPCs gently along scheduled courtyard patrol/errand arcs
+    // 2. Step live NPCs gently along deterministic scheduled courtyard patrol/errand arcs
+    const simHours = Number(this.sim?.state?.meta?.totalHoursElapsed || 0);
     for (const actor of this.npcActors.values()) {
       if (actor.pauseSec > 0) {
         actor.pauseSec -= dt;
@@ -432,9 +443,10 @@ export class L5LivingSettlementController {
       const dy = actor.targetY - actor.y;
       const dist = Math.hypot(dx, dy);
       if (dist < 4) {
+        actor.stepSeq = (actor.stepSeq || 0) + 1;
         actor.pauseSec = 2.5 + ((hashString(actor.id) % 5) * 0.6);
-        // Gentle local stroll inside their scheduled district
-        const angle = (performance.now() * 0.001 + hashString(actor.id)) % (Math.PI * 2);
+        // Deterministic local stroll inside their scheduled district (no wall-clock performance.now drift)
+        const angle = (((hashString(actor.id) + simHours * 31 + actor.stepSeq * 53) % 360) * Math.PI) / 180;
         const d = actor.district;
         actor.targetX = Math.max(70, Math.min(LOGICAL_W - 70, d.x + Math.cos(angle) * (d.w * 0.28)));
         actor.targetY = Math.max(80, Math.min(LOGICAL_H - 70, d.y + Math.sin(angle) * (d.h * 0.26)));
@@ -593,17 +605,21 @@ export class L5LivingSettlementController {
       }, isHover, true);
     }
 
-    // 7. Settlement Atmospheric Condition Badge
+    // 7. Settlement Atmospheric Condition & Physical Presence Badge
     ctx.save();
-    ctx.fillStyle = 'rgba(13, 10, 8, 0.8)';
-    ctx.fillRect(14, 14, 300, 26);
-    ctx.strokeStyle = 'rgba(212, 179, 110, 0.45)';
-    ctx.strokeRect(14, 14, 300, 26);
-    ctx.fillStyle = '#f2e4c7';
+    const badgeW = isPlayerHere ? 360 : 500;
+    ctx.fillStyle = 'rgba(13, 10, 8, 0.86)';
+    ctx.fillRect(14, 14, badgeW, 26);
+    ctx.strokeStyle = isPlayerHere ? 'rgba(212, 179, 110, 0.45)' : 'rgba(214, 148, 72, 0.72)';
+    ctx.strokeRect(14, 14, badgeW, 26);
+    ctx.fillStyle = isPlayerHere ? '#f2e4c7' : '#f8d58a';
     ctx.font = '600 11px Georgia, serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText(`${this.layout.name} · ${cond?.label || 'Prosperous Hub'} · ${isWinter ? 'Winter Frost' : 'Late Autumn'}`, 22, 27);
+    const presenceText = isPlayerHere
+      ? `${this.layout.name} · ${cond?.label || 'Prosperous Hub'} · ${isWinter ? 'Winter Frost' : 'Late Autumn'}`
+      : `${this.layout.name} · Regency Observation (Eldar away at ${String(this.sim?.state?.logistics?.playerParty?.locationId || 'field').replace(/_/g, ' ')})`;
+    ctx.fillText(presenceText, 22, 27);
     ctx.restore();
   }
 

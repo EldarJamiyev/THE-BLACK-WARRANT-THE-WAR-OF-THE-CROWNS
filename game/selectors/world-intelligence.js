@@ -32,6 +32,11 @@ import { getCharacterLiteraryProfile } from '../character-literary-canon.js';
 import { ROUTE_EDGES } from '../province-graph.js';
 import { getDefaultExpandedWorld } from '../world-expansion.js';
 import {
+  selectTerritorialStatus,
+  validateSiegePreconditions,
+  validateWarDeclaration
+} from '../territorial-engine.js';
+import {
   getCharacterLifeSnapshot,
   getDirectedRelationship,
   getNpcEpistemicView,
@@ -93,7 +98,7 @@ export function invalidateSelectorCache(sim) {
 
 function sigClock(sim) {
   const s = sim?.state;
-  return `${s?.meta?.totalDaysElapsed ?? 0}:${s?.meta?.hour ?? 0}:${s?.livingRealm?.tickCounter ?? 0}:${s?.weather?.season || ''}:${s?.weather?.isWinter ? 1 : 0}`;
+  return `${s?.meta?.totalDaysElapsed ?? 0}:${s?.meta?.hour ?? 0}:${s?.livingRealm?.tickCounter ?? 0}:${s?.livingRealm?.territorialRevision ?? 1}:${s?.weather?.season || ''}:${s?.weather?.isWinter ? 1 : 0}`;
 }
 
 function sigChronicle(sim) {
@@ -191,10 +196,10 @@ function sigSettlement(sim, locId) {
   const st = s?.livingRealm?.settlementStates?.[locId];
   const sg = s?.logistics?.activeSieges?.[locId];
   const stSig = st
-    ? `${Math.round(st.unrest ?? 0)}:${Math.round(st.scarcityLevel ?? 0)}:${Math.round(st.garrisonReadiness ?? 0)}:${Math.round(st.tradeIntegrity ?? 0)}:${Math.round((st.harvestYieldRatio ?? 1) * 100)}:${st.foodBalanceT ?? 0}:${st.underSiege ? 1 : 0}`
+    ? `${st.ownerPolityId || ''}:${st.controllerPolityId || ''}:${st.occupation?.occupierPolityId || ''}:${Math.round(st.garrisonStrength ?? 0)}:${Math.round(st.unrest ?? 0)}:${Math.round(st.scarcityLevel ?? 0)}:${Math.round(st.garrisonReadiness ?? 0)}:${Math.round(st.tradeIntegrity ?? 0)}:${Math.round((st.harvestYieldRatio ?? 1) * 100)}:${st.foodBalanceT ?? 0}:${st.underSiege ? 1 : 0}`
     : 'none';
   const ppHere = s?.logistics?.playerParty?.locationId === locId ? 1 : 0;
-  return `${stSig}|${sigSiegeObj(sg)}|p${ppHere}`;
+  return `${stSig}|${sigSiegeObj(sg)}|p${ppHere}|tr${s?.livingRealm?.territorialRevision ?? 1}`;
 }
 
 function sigAllSettlements(sim) {
@@ -2194,9 +2199,17 @@ export function selectLocationDossier(sim, locationId) {
 
     const isCanonical = Boolean(canonSet || settlement.isCanonical !== false);
     const lr = s?.livingRealm;
-    const pol = POLITY_BY_ID.get(settlement.polityId) || POLITIES[0];
+    const terr = s ? selectTerritorialStatus(s, settlement.id, sim?.graph) : null;
+    const liveOwnerId = terr?.legalOwnerId || settlement.polityId;
+    const liveControllerId = terr?.controllerId || liveOwnerId;
+    const pol = POLITY_BY_ID.get(liveOwnerId) || POLITIES[0];
+    const controllerPol = POLITY_BY_ID.get(liveControllerId) || pol;
     const livingSt = lr?.settlementStates?.[settlement.id] || null;
     const activeSiege = s?.logistics?.activeSieges?.[settlement.id] || null;
+    const siegeEligibility = s ? validateSiegePreconditions(s, sim?.graph, settlement.id, 'garamov_domain') : { ok: false, reason: 'Simulation unavailable.' };
+    const warDeclarationEligibility = (s && liveControllerId !== 'garamov_domain')
+      ? validateWarDeclaration(s, 'garamov_domain', liveControllerId, { casusBelli: liveControllerId === 'hollow_crown' ? 'hollow_crown_suppression' : 'border_claim' })
+      : { ok: false, code: 'own_polity', reason: 'Cannot declare war on Garamov Domain.' };
 
     // Spatial 4-tier administrative hierarchy resolution (Polity -> Region -> County -> Site)
     const adminRegion = settlement.regionId
@@ -2274,11 +2287,14 @@ export function selectLocationDossier(sim, locationId) {
         command: 'Garamov Domain'
       });
     }
-    if ((settlement.garrison || 0) > 0) {
+    const liveGarrison = terr?.garrisonStrength ?? (settlement.garrison || 0);
+    if (liveGarrison > 0) {
       forces.push({
-        label: `${settlement.name} Local Garrison`,
-        strength: `${settlement.garrison.toLocaleString()} troops`,
-        command: pol.name
+        label: terr?.isOccupied
+          ? `${settlement.name} Occupying Garrison (${controllerPol.name})`
+          : `${settlement.name} Local Garrison`,
+        strength: `${liveGarrison.toLocaleString()} troops`,
+        command: controllerPol.name
       });
     }
     for (const p of (s?.parties || [])) {
@@ -2292,7 +2308,7 @@ export function selectLocationDossier(sim, locationId) {
     }
 
     // Supply connectivity & regional market access
-    const capId = pol.capitalId || 'blackthorne_keep';
+    const capId = controllerPol.capitalId || pol.capitalId || 'blackthorne_keep';
     const hostileSieged = new Set(Object.keys(s?.logistics?.activeSieges || {}).filter(id => id !== settlement.id));
     const supplyConnected = sim?.graph?.hasSupplyConnection
       ? sim.graph.hasSupplyConnection(settlement.id, new Set([capId]), hostileSieged)
@@ -2547,8 +2563,23 @@ export function selectLocationDossier(sim, locationId) {
       polityId: pol.id,
       polityName: pol.name,
       polityColor: pol.color,
+      controllerPolityId: controllerPol.id,
+      controllerPolityName: controllerPol.name,
+      controllerPolityColor: controllerPol.color,
+      isOccupied: Boolean(terr?.isOccupied),
+      occupierPolityId: terr?.occupierId || null,
+      occupierPolityName: terr?.occupierName || null,
+      occupation: terr?.occupation || null,
+      claims: terr?.claims || [],
+      activeWarId: terr?.activeWarId || null,
+      rulerName: terr?.rulerName || pol.ruler || pol.name,
+      liegePolityId: terr?.liegePolityId || null,
+      authorityScope: terr?.authorityScope || 'foreign_neutral',
+      siegeEligibility,
+      warDeclarationEligibility,
       population: settlement.population || 0,
-      garrison: settlement.garrison || 0,
+      garrison: liveGarrison,
+      garrisonMax: terr?.garrisonMax ?? (settlement.garrison || 0),
       fortLevel: settlement.fortLevel || 1,
       closedFrontier: Boolean(settlement.closedFrontier),
       supplyConnected,

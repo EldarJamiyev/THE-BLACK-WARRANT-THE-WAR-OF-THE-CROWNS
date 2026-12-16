@@ -81,6 +81,37 @@ export function validateCampaignState(state) {
       };
     }
   }
+  // Territorial, war & occupation referential invariants (when livingRealm is present)
+  if (state.livingRealm && typeof state.livingRealm === 'object') {
+    const lr = state.livingRealm;
+    if (lr.settlementStates && typeof lr.settlementStates === 'object') {
+      for (const [sid, st] of Object.entries(lr.settlementStates)) {
+        if (!st || typeof st !== 'object') {
+          return { ok: false, corrupt: true, unsupportedSchema: false, error: `Corrupted settlement state record "${sid}".` };
+        }
+        if (st.ownerPolityId !== undefined && (typeof st.ownerPolityId !== 'string' || !st.ownerPolityId.trim())) {
+          return { ok: false, corrupt: true, unsupportedSchema: false, error: `Corrupted ownerPolityId on settlement "${sid}".` };
+        }
+        if (st.occupation && typeof st.occupation === 'object') {
+          if (!st.occupation.occupierPolityId || st.occupation.occupierPolityId === st.ownerPolityId) {
+            return { ok: false, corrupt: true, unsupportedSchema: false, error: `Corrupted occupation record on settlement "${sid}".` };
+          }
+        }
+      }
+    }
+    if (lr.activeWars !== undefined) {
+      if (!Array.isArray(lr.activeWars)) {
+        return { ok: false, corrupt: true, unsupportedSchema: false, error: 'Corrupted activeWars field: expected array.' };
+      }
+      const seenWarIds = new Set();
+      for (const w of lr.activeWars) {
+        if (!w || typeof w !== 'object' || !w.id || seenWarIds.has(w.id) || !Array.isArray(w.attackers) || !Array.isArray(w.defenders)) {
+          return { ok: false, corrupt: true, unsupportedSchema: false, error: `Corrupted active war entry "${w?.id || 'unknown'}".` };
+        }
+        seenWarIds.add(w.id);
+      }
+    }
+  }
   return { ok: true, corrupt: false, unsupportedSchema: false };
 }
 

@@ -349,3 +349,11 @@ export function breachTreaty(state, treatyId, reason = 'Unilateral revocation') 
     message: `Treaty with ${tr.targetPolityName} revoked (${tr.breachReason}) — Compact Legality -8.`
   };
 }
+
+export {
+  CASUS_BELLI_CATALOG,
+  evaluatePeaceSettlement,
+  ratifyPeaceSettlement,
+  validateWarDeclaration,
+  declarePolityWar
+} from './territorial-engine.js';

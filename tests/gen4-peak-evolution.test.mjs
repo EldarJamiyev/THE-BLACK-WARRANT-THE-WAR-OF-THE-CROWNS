@@ -34,9 +34,9 @@ test('Gen IV Phase 1 (DEF-01..DEF-15): Zero duplicate Context Bar, WCAG contrast
   for (const d of LEFT_DRAWERS) {
     assert.ok(d.hotkey && d.hotkey.startsWith('Alt+'), `Drawer ${d.id} must use browser-safe Alt hotkey, got ${d.hotkey}`);
   }
-  assert.equal(MAP_LENSES.length, 11);
+  assert.equal(MAP_LENSES.length, 14);
   const lensKeys = new Set(MAP_LENSES.map(l => l.key));
-  assert.equal(lensKeys.size, 11, 'All 11 Map Lenses must have unique non-empty keyboard shortcuts');
+  assert.equal(lensKeys.size, 14, 'All 14 Map Lenses must have unique non-empty keyboard shortcuts');
   assert.ok(!lensKeys.has(''), 'No Map Lens may have an empty hotkey');
 
   // DEF-13: Outliner zoom readout displays accurate 1,080 navigable locations (24,000 records) & 1,010 cards

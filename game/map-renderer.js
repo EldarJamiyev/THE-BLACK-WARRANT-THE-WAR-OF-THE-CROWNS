@@ -33,6 +33,7 @@ import {
 } from './world-scale-manifest.js';
 import { ROUTE_EDGES, classifyRoadHierarchyTier, computeCurvedEdgeControlPoints, sampleEdgeCurve, traceEdgePath } from './province-graph.js';
 import { TerrainChunkBaker } from './terrain-baker.js';
+import { selectTerritorialStatus } from './territorial-engine.js';
 import { resolveEffectiveBannerUrl } from './heraldry.js';
 
 export const GRAPHICS_PROFILES = Object.freeze({
@@ -68,7 +69,10 @@ export const GRAPHICS_PROFILES = Object.freeze({
 export const MAP_LENSES = [
   { id: 'political',      label: 'Political',       key: 'Q' },
   { id: 'parchment_atlas',label: 'Parchment',       key: 'O' },
-  { id: 'locations_24k',  label: '24k Locations',   key: 'W' },
+  { id: 'wars_occupation',label: 'Wars & Occ.',     key: 'Z' },
+  { id: 'diplomacy',      label: 'Diplomacy',       key: 'X' },
+  { id: 'claims_dejure',  label: 'Claims & De-Jure',key: 'G' },
+  { id: 'locations_24k',  label: '24k Survey Cells',key: 'W' },
   { id: 'frontier_writs', label: 'Frontier Writs',  key: 'E' },
   { id: 'trade',          label: 'Trade',           key: 'R' },
   { id: 'supply',         label: 'Supply',          key: 'T' },
@@ -78,6 +82,144 @@ export const MAP_LENSES = [
   { id: 'weather',        label: 'Weather',         key: 'K' },
   { id: 'fog_of_war',     label: 'Fog of War',      key: 'F' }
 ];
+
+export const MAP_LENS_LEGENDS = Object.freeze({
+  political: {
+    title: 'Political Realms & Occupation',
+    subtitle: 'Legal realm colour + diagonal hatching for military occupation',
+    items: [
+      { color: '#c6a25c', pattern: 'solid', label: 'Garamov Domain (Legal Owner)' },
+      { color: '#9c4146', pattern: 'solid', label: 'Sovereign Realm Borders' },
+      { color: '#d4b36e', pattern: 'striped', label: 'Temporary Military Occupation (Not Annexed)' },
+      { color: '#e26064', pattern: 'dashed', label: 'Active Overland Siege Ring' }
+    ]
+  },
+  parchment_atlas: {
+    title: 'Illuminated Parchment Atlas',
+    subtitle: 'Surveyed vellum cartography with live borders & occupation hatching',
+    items: [
+      { color: '#d9c69e', pattern: 'solid', label: 'Surveyed Continental Realm' },
+      { color: '#3a2a1a', pattern: 'solid', label: 'Authoritative Realm Frontier' },
+      { color: '#b47840', pattern: 'striped', label: 'Occupied Holding (Pending Peace)' }
+    ]
+  },
+  wars_occupation: {
+    title: 'Wars, Fronts & Occupations',
+    subtitle: 'Active belligerents, occupied holdings, sieges & sworn truces',
+    items: [
+      { color: '#caa64e', pattern: 'solid', label: 'Garamov Domain (Player)' },
+      { color: '#409868', pattern: 'solid', label: 'Allied Belligerents' },
+      { color: '#b83636', pattern: 'solid', label: 'Active Enemy Belligerents' },
+      { color: '#d64842', pattern: 'striped', label: 'Temporarily Occupied Holding' },
+      { color: '#8494a4', pattern: 'solid', label: 'Sworn Truce Active' }
+    ]
+  },
+  diplomacy: {
+    title: 'Diplomatic Standing (13 Polities)',
+    subtitle: 'Live treaties, transit writs, alliances, rivalries & truces',
+    items: [
+      { color: '#d0ac54', pattern: 'solid', label: 'Garamov Domain' },
+      { color: '#3e9c6a', pattern: 'solid', label: 'Alliance / Defensive Pact' },
+      { color: '#4a8eae', pattern: 'solid', label: 'Transit Writ / Trade Compact' },
+      { color: '#c08034', pattern: 'solid', label: 'Rivalry / Trade Embargo' },
+      { color: '#bc3838', pattern: 'solid', label: 'Active War / Hostile' },
+      { color: '#8e9cac', pattern: 'solid', label: 'Active Truce' }
+    ]
+  },
+  claims_dejure: {
+    title: 'Claims & De-Jure Hierarchy',
+    subtitle: 'Registered territorial claims across 68 regions & 420 counties',
+    items: [
+      { color: '#d6b04c', pattern: 'solid', label: 'Garamov Domain Registered Claim' },
+      { color: '#b25c44', pattern: 'solid', label: 'Foreign / Contested Claim' },
+      { color: '#363c48', pattern: 'solid', label: 'Uncontested Holding' }
+    ]
+  },
+  locations_24k: {
+    title: '24,000 Survey Terrain Cells',
+    subtitle: '24,000 spatial cells · 1,080 sites · 420 counties · 68 regions',
+    items: [
+      { color: '#c6a25c', pattern: 'solid', label: 'Canonical Seats (120) & Regional Holdings (960)' },
+      { color: '#6b7a8a', pattern: 'solid', label: 'Survey Terrain Cells (Inspection Only)' }
+    ]
+  },
+  frontier_writs: {
+    title: 'Closed-Frontier Writs (565 km)',
+    subtitle: '121 Pillars · 31 Watch Stations · Revocable Transit Permits',
+    items: [
+      { color: '#c6a25c', pattern: 'solid', label: 'Garamov Closed Sanctuary' },
+      { color: '#449866', pattern: 'solid', label: 'Stamped Transit Writ Active' },
+      { color: '#303642', pattern: 'solid', label: 'No Entry Permit (Interception Enforced)' }
+    ]
+  },
+  trade: {
+    title: 'Continental Trade Corridors',
+    subtitle: 'Live caravan throughput & corridor blockades',
+    items: [
+      { color: '#cca44a', pattern: 'solid', label: 'Open Corridor (Full Flow)' },
+      { color: '#c28838', pattern: 'solid', label: 'Strained Corridor (Price Spike)' },
+      { color: '#b6403a', pattern: 'solid', label: 'Disrupted / Blockaded Corridor' },
+      { color: '#303a48', pattern: 'solid', label: 'Off-Corridor Hinterland' }
+    ]
+  },
+  supply: {
+    title: 'Military Supply & Depots',
+    subtitle: 'Live owned, occupied & allied forward supply reachability',
+    items: [
+      { color: '#3aa268', pattern: 'solid', label: 'Active Friendly / Occupied Supply Depot' },
+      { color: '#a88640', pattern: 'solid', label: 'Stretched Supply / Moderate Stores' },
+      { color: '#ae3636', pattern: 'solid', label: 'Cut Off / Hostile / Besieged Node' }
+    ]
+  },
+  pops_unrest: {
+    title: 'POPs, Scarcity & Unrest',
+    subtitle: 'Live local compliance & partisan uprising risk',
+    items: [
+      { color: '#3a8660', pattern: 'solid', label: 'Calm (0–21% Unrest)' },
+      { color: '#ae8a3a', pattern: 'solid', label: 'Strained (22–41% Unrest)' },
+      { color: '#c46a30', pattern: 'solid', label: 'Volatile (42–69% Unrest)' },
+      { color: '#b83030', pattern: 'solid', label: 'Revolt Risk (70%+ Unrest)' }
+    ]
+  },
+  electors: {
+    title: 'Seven Electors Quorum (4 of 7)',
+    subtitle: 'Live High Throne authentication standings',
+    items: [
+      { color: '#d0a848', pattern: 'solid', label: 'Pledged / Authenticated to Eldar' },
+      { color: '#907e56', pattern: 'solid', label: 'Undecided / Bargaining Open' },
+      { color: '#ac4a48', pattern: 'solid', label: 'Leaning Rival Claimant' },
+      { color: '#2e3644', pattern: 'solid', label: 'Non-Elector Polity' }
+    ]
+  },
+  terrain: {
+    title: 'Physical Terrain & Elevation',
+    subtitle: 'Alpine passes, 18 rivers, marshlands & steppe relief',
+    items: [
+      { color: '#7a8f74', pattern: 'solid', label: 'Highland Valleys & Farmland' },
+      { color: '#5c6b5c', pattern: 'solid', label: 'Deep Forest & Marsh' },
+      { color: '#c4b898', pattern: 'solid', label: 'Steppe Plains & Arid Wastes' },
+      { color: '#dce4ec', pattern: 'solid', label: 'Glacier Peaks & Snowline Passes' }
+    ]
+  },
+  weather: {
+    title: 'Seasonal Weather & Frost',
+    subtitle: 'Live seasonal snowline & winter march-rate impact',
+    items: [
+      { color: '#a6cee8', pattern: 'solid', label: 'Deep Winter / Heavy Snowfall' },
+      { color: '#547e9e', pattern: 'solid', label: 'Highland Frost / Cold Passes' },
+      { color: '#52724e', pattern: 'solid', label: 'Clear / Temperate Campaigning' }
+    ]
+  },
+  fog_of_war: {
+    title: 'Intelligence & Fog of War',
+    subtitle: 'Owned/occupied sightlines, 31 watch stations & spy rings',
+    items: [
+      { color: '#d4b36e', pattern: 'solid', label: 'Direct Observation (Today)' },
+      { color: '#6b7a8c', pattern: 'solid', label: 'Dated Courier / Scout Report' },
+      { color: '#10141c', pattern: 'solid', label: 'Unobserved (Shrouded)' }
+    ]
+  }
+});
 
 /**
  * Style metadata for curved Empire/Polity typography.
@@ -2019,7 +2161,10 @@ export class WorldMapRenderer {
         const isHovered = s.id === this.hoveredSettlementId;
         const isIconicL1 = PRIORITY_SETTLEMENT_IDS.has(s.id) || s.tier === 'capital' || s.id === 'blackfen' || s.id === 'goldmere' || s.id === 'ironvale';
 
-        const pol = polMap.get(s.polityId) || POLITIES[0];
+        const terr = this.sim?.state ? selectTerritorialStatus(this.sim.state, s.id, this.sim.graph) : null;
+        const liveOwnerId = terr?.legalOwnerId || s.polityId;
+        const pol = polMap.get(liveOwnerId) || POLITIES[0];
+        const occupierPol = (terr?.isOccupied && terr.occupierId) ? (polMap.get(terr.occupierId) || null) : null;
         const spriteKind = resolveSettlementSpriteKind(s);
         const isWinterMap = Boolean(this.sim.state.weather?.isWinter || String(this.sim.state.weather?.season || '').includes('Winter'));
         const archSprite = this.terrainBaker.getNamedSeatSprite?.(s.id, isWinterMap) || this.terrainBaker.getArchSprite(spriteKind);
@@ -2089,14 +2234,32 @@ export class WorldMapRenderer {
           ctx.stroke();
         }
 
-        // Painted fluttering Heraldic Banner on Capitals & Blackthorne Keep
-        if (s.tier === 'capital' || s.id === 'blackthorne_keep') {
+        // Occupation ring when temporarily occupied (distinct from legal ownership)
+        if (terr?.isOccupied && occupierPol) {
+          ctx.save();
+          ctx.strokeStyle = occupierPol.color || '#d4b36e';
+          ctx.lineWidth = 2.6 / this.scale;
+          ctx.setLineDash([4 / this.scale, 3 / this.scale]);
+          ctx.beginPath();
+          ctx.ellipse(s.x, s.y + iconH * 0.08, iconW * 0.62, iconW * 0.34, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+        }
+
+        // Painted fluttering Heraldic Banner on Capitals, Blackthorne Keep, Occupied, or Newly Ceded Holdings
+        const ownershipChanged = liveOwnerId !== s.polityId;
+        if (s.tier === 'capital' || s.id === 'blackthorne_keep' || ownershipChanged || terr?.isOccupied) {
           const bw = (13.5 * uiScale) / this.scale;
           const bh = (18.0 * uiScale) / this.scale;
           const bx = s.x - iconW * 0.52;
           const by = s.y - iconH * 0.72;
-          const bannerId = s.id === 'blackthorne_keep' ? 'garamov_domain' : pol.id;
+          const bannerId = liveOwnerId;
           this.drawWorldBannerFlag(ctx, bannerId, bx, by, bw, bh, pol, s.x * 0.01);
+          // Dual banner: smaller occupying force pennant on the right crest when temporarily occupied
+          if (terr?.isOccupied && occupierPol) {
+            this.drawWorldBannerFlag(ctx, occupierPol.id, s.x + iconW * 0.30, by + bh * 0.14, bw * 0.82, bh * 0.82, occupierPol, s.x * 0.01 + 1.4);
+          }
         }
 
         // Framed pure-2D circular JPEG artwork cameo for illustrated locations (Tier 2+ or selected/hovered)
@@ -2166,18 +2329,19 @@ export class WorldMapRenderer {
               break;
             }
           }
-          if (!chosen && !isKey && tier <= 2) {
+          if (!chosen && !isSelected && !isHovered && tier <= 2) {
             continue;
           }
           if (!chosen) chosen = candidates[0];
 
+          const displayLabel = terr?.isOccupied ? `${s.name} [OCC]` : s.name;
           const rx = chosen.cx - boxW * 0.5;
           const ry = chosen.cy - boxH * 0.5;
           const ly = chosen.cy;
           registerLabelBox({
             kind: 'settlement',
             id: s.id,
-            text: s.name,
+            text: displayLabel,
             x1: rx,
             y1: ry,
             x2: rx + boxW,
@@ -2186,22 +2350,22 @@ export class WorldMapRenderer {
 
           ctx.save();
           ctx.fillStyle = isParchment ? 'rgba(241, 229, 198, 0.94)' : 'rgba(26, 20, 14, 0.93)';
-          ctx.strokeStyle = isSelected ? '#f7e1a0' : (s.id === 'blackthorne_keep' || s.tier === 'capital' ? 'rgba(224, 190, 116, 0.85)' : (pol.border || pol.color || '#8f6c30'));
-          ctx.lineWidth = (isSelected || s.tier === 'capital' ? 1.5 : 1.05) / this.scale;
+          ctx.strokeStyle = isSelected ? '#f7e1a0' : (terr?.isOccupied ? (occupierPol?.color || '#e5c16c') : (s.id === 'blackthorne_keep' || s.tier === 'capital' ? 'rgba(224, 190, 116, 0.85)' : (pol.border || pol.color || '#8f6c30')));
+          ctx.lineWidth = (isSelected || s.tier === 'capital' || terr?.isOccupied ? 1.5 : 1.05) / this.scale;
           ctx.beginPath();
           ctx.roundRect(rx, ry, boxW, boxH, 2.5 / this.scale);
           ctx.fill();
           ctx.stroke();
 
-          ctx.fillStyle = s.id === 'blackthorne_keep' ? '#e5c16c' : pol.color;
+          ctx.fillStyle = terr?.isOccupied ? (occupierPol?.color || '#e5c16c') : (liveOwnerId === 'garamov_domain' ? '#e5c16c' : pol.color);
           ctx.beginPath();
           ctx.arc(rx + padX + pipR, ly, pipR, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = isParchment ? '#241a10' : (s.isDomainInterior ? '#f4dfaa' : '#efe7d6');
-          ctx.fillText(s.name, rx + padX + pipR * 2.6, ly);
+          ctx.fillStyle = isParchment ? '#241a10' : (liveOwnerId === 'garamov_domain' ? '#f4dfaa' : '#efe7d6');
+          ctx.fillText(displayLabel, rx + padX + pipR * 2.6, ly);
           ctx.restore();
         }
       }
@@ -2241,7 +2405,8 @@ export class WorldMapRenderer {
           const g = visibleGenerated[gi];
           const isSelected = g.id === this.selectedSettlementId;
           const isHovered = g.id === this.hoveredSettlementId;
-          const pol = polMap.get(g.polityId) || POLITIES[0];
+          const gTerr = this.sim?.state ? selectTerritorialStatus(this.sim.state, g.id, this.sim.graph) : null;
+          const pol = polMap.get(gTerr?.legalOwnerId || g.polityId) || POLITIES[0];
           const spriteKind = resolveSettlementSpriteKind(g);
           const archSprite = (g.tier === 'mine_camp' && this.terrainBaker.getPropSprite('mine-camp'))
             || this.terrainBaker.getArchSprite(spriteKind);

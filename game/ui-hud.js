@@ -44,6 +44,7 @@ export {
   renderDilemmaModalHTML,
   renderBattleAftermathModalHTML,
   renderOverlandSiegeModalHTML,
+  renderPeaceConferenceModalHTML,
   renderCampaignEndingModalHTML,
   renderFrontierInterceptionModalHTML,
   renderAudioMixerModalHTML
@@ -55,6 +56,7 @@ export { renderCharacterDossierModalHTML } from './ui/character-dossier.js';
 export {
   DEFAULT_ATLAS_OVERLAYS,
   renderAtlasOverlayControlsHTML,
+  renderMapLegendHTML,
   renderLocationDossierPanelHTML,
   renderWildernessCellPanelHTML,
   renderLocationBrowserPanelHTML

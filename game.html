@@ -257,7 +257,8 @@
           </div>
 
           <div data-outliner-pane="lenses">
-            <span class="title-field-label" style="margin-bottom:4px">11 Map Lenses (Q–Y, O)</span>
+            <span class="title-field-label" style="margin-bottom:4px">14 Strategic Map Lenses (Q–Y, O, Z, X, G)</span>
+            <div id="outlinerLegendHost" style="margin-bottom:6px"></div>
             <div id="mapLensGrid" class="lens-grid"></div>
           </div>
 
@@ -278,6 +279,20 @@
       <div class="bottom-command-stack">
         <div id="selectedForceStrip" class="selected-force-strip" aria-label="Active Black Banner company telemetry"></div>
         <nav id="bottomRpgDock" class="bottom-rpg-dock" aria-label="Campaign command dock"></nav>
+      </div>
+
+      <!-- Contextual Map Legend & 1-Click Quick Mapmode Strip -->
+      <div id="mapLegendBox" class="map-legend-hud" aria-label="Active map lens legend" data-testid="map-legend-hud"></div>
+      <div id="quickLensBar" class="quick-lens-bar" role="group" aria-label="Quick strategic map lenses" data-testid="quick-lens-bar">
+        <button type="button" class="quick-lens-btn active" data-action="set-lens" data-lens="political" title="Political Realms & Occupation [Q]">Pol</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="wars_occupation" title="Wars, Sieges & Occupations [Z]">War</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="diplomacy" title="Diplomatic Standing [X]">Dip</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="claims_dejure" title="Claims & De-Jure [G]">Clm</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="supply" title="Military Supply & Depots [T]">Sup</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="trade" title="Trade Corridors [R]">Trd</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="pops_unrest" title="POPs & Unrest [Y]">Unr</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="electors" title="Seven Electors [U]">Elc</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="parchment_atlas" title="Parchment Atlas [O]">Map</button>
       </div>
 
       <!-- Responsive Zoom / 4-Tier LOD Bar + Permanent Minimap HUD -->

@@ -4,7 +4,8 @@
  * without pulling the player away from the Canvas2D campaign map.
  */
 
-import { STORY_CARDS, POLITIES } from '../canon-data.js';
+import { STORY_CARDS, POLITIES, CANON_SETTLEMENTS } from '../canon-data.js';
+import { selectTerritorialStatus } from '../territorial-engine.js';
 import { compute30DayForecast, computeReservistLaborPenalty, computeSupplyWarningTier } from '../economy.js';
 import { computeAllElectorBreakdowns } from '../political-registry.js';
 import { formatCanonicalNumber } from '../i18n.js';
@@ -214,6 +215,38 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
       ],
       action: { label: 'Open Chronicle & Decrees', action: 'open-drawer', target: 'chronicle' }
     };
+  }
+
+  if (metric === 'map_holding' && spec.locationId) {
+    const terr = selectTerritorialStatus(s, spec.locationId, sim.graph);
+    if (terr) {
+      const node = sim.graph?.getNode?.(spec.locationId) || CANON_SETTLEMENTS.find(x => x.id === spec.locationId);
+      const st = s.livingRealm?.settlementStates?.[spec.locationId];
+      const sightings = s.intelligence?.lastKnownSightings || {};
+      const ppLoc = s.logistics?.playerParty?.locationId;
+      const isDirectSight = terr.legalOwnerId === 'garamov_domain' || terr.controllerId === 'garamov_domain' || ppLoc === spec.locationId;
+      const intelTag = isDirectSight
+        ? 'Direct Observation (Today)'
+        : (sightings[spec.locationId]?.day ? `Last Scout Report (Day ${sightings[spec.locationId].day})` : 'Dated Gazetteer Estimate');
+      const garrisonLabel = isDirectSight
+        ? `${terr.garrisonStrength.toLocaleString()} troops`
+        : `~${terr.garrisonStrength.toLocaleString()} est. (${intelTag})`;
+      const rows = [
+        { label: 'Legal Owner', value: `${terr.legalOwnerName} (${terr.rulerName})` },
+        ...(terr.isOccupied ? [{ label: 'Military Occupier', value: `${terr.occupierName} (Temporary Occupation — War ${terr.activeWarId || 'Active'})`, cls: 'warn' }] : []),
+        ...(terr.underSiege ? [{ label: 'Active Siege', value: `Day ${terr.activeSiege?.daysElapsed ?? 0} · Walls ${terr.activeSiege?.wallIntegrityPct ?? 90}% · Granary ${terr.activeSiege?.defenderGranaryDays ?? 21}d`, cls: 'warn' }] : []),
+        { label: 'Garrison', value: garrisonLabel },
+        { label: 'Fortification / Terrain', value: `Tier ${node?.fortLevel ?? 1}/5 · ${String(node?.terrain || 'highlands').replace(/_/g, ' ')}` },
+        ...(st ? [{ label: 'Unrest / Scarcity', value: `${Math.round(st.unrest ?? 0)}% unrest · ${Math.round(st.scarcityLevel ?? 0)}% scarcity`, cls: (st.unrest >= 45 || st.scarcityLevel >= 40) ? 'warn' : 'good' }] : []),
+        ...(terr.claims.length ? [{ label: 'Registered Claims', value: terr.claims.map(cid => POLITIES.find(p => p.id === cid)?.name || cid).join(', ') }] : []),
+        { label: 'Intelligence Confidence', value: intelTag }
+      ];
+      return {
+        title: terr.name,
+        badge: terr.isOccupied ? `OCCUPIED · ${terr.occupierName}` : terr.underSiege ? 'UNDER SIEGE' : terr.legalOwnerName,
+        rows
+      };
+    }
   }
 
   if (canonTerm) {

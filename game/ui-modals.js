@@ -40,6 +40,11 @@ import {
 } from './audio.js';
 import { COUNCIL_STANCES } from './war-council-engine.js';
 import { TREATY_CLAUSE_CATALOG, evaluateTreatyAcceptance } from './treaty-engine.js';
+import {
+  selectTerritorialStatus,
+  validateSiegePreconditions,
+  evaluatePeaceSettlement
+} from './territorial-engine.js';
 
 export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}) {
   const isSovereignSeatView = options?.viewMode === 'sovereign_seat' && settlement.id === 'blackthorne_keep';
@@ -214,26 +219,40 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
     `;
   } else if (activeTab === 'garrison') {
     const bb = sim.state.logistics.blackBanner;
+    const terr = selectTerritorialStatus(sim.state, settlement.id, sim.graph);
+    const isDomainControlled = terr?.controllerId === 'garamov_domain';
     tabBody = `
-      <h3 style="margin-top:0;font-family:var(--font-display);color:var(--gold-bright)">Garrison & Black Banner Muster</h3>
-      <div class="kv-row"><span>Settlement Garrison</span><strong>${settlement.garrison.toLocaleString()} troops</strong></div>
-      <div class="kv-row"><span>Black Banner Active Strength</span><strong>${bb.mobilizedStrength} / ${bb.totalSworn} (200 central cadre)</strong></div>
-      <div class="action-row">
-        <button type="button" class="cmd-btn gold" data-action="muster-banner" data-tier="24h">Sound 24h Horn (420)</button>
-        <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="72h">72h Muster (650)</button>
-        <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="7d">7-Day Full Muster (800)</button>
-      </div>
+      <h3 style="margin-top:0;font-family:var(--font-display);color:var(--gold-bright)">Garrison &amp; ${isDomainControlled ? 'Black Banner Muster' : 'Fortress Watch'}</h3>
+      <div class="kv-row"><span>Legal Owner / Controller</span><strong>${esc(terr?.legalOwnerName || settlement.polityId)}${terr?.isOccupied ? ` (Occupied by ${esc(terr.occupierName)})` : ''}</strong></div>
+      <div class="kv-row"><span>Live Settlement Garrison</span><strong>${(terr?.garrisonStrength ?? settlement.garrison ?? 0).toLocaleString()} / ${(terr?.garrisonMax ?? settlement.garrison ?? 0).toLocaleString()} troops</strong></div>
+      ${isDomainControlled ? `
+        <div class="kv-row"><span>Black Banner Active Strength</span><strong>${bb.mobilizedStrength} / ${bb.totalSworn} (200 central cadre)</strong></div>
+        <div class="action-row">
+          <button type="button" class="cmd-btn gold" data-action="muster-banner" data-tier="24h">Sound 24h Horn (420)</button>
+          <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="72h">72h Muster (650)</button>
+          <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="7d">7-Day Full Muster (800)</button>
+        </div>
+      ` : `
+        <p style="font-size:12px;color:var(--ink-muted)">Black Banner mustering is restricted to settlements under Garamov Domain control. This fortress answers to <strong>${esc(terr?.controllerName || 'foreign command')}</strong>.</p>
+      `}
     `;
   } else if (activeTab === 'market') {
     const eco = sim.state.economy;
+    const terr = selectTerritorialStatus(sim.state, settlement.id, sim.graph);
+    const isDomainControlled = terr?.controllerId === 'garamov_domain';
     tabBody = `
-      <h3 style="margin-top:0;font-family:var(--font-display);color:var(--gold-bright)">Market & Grain Exchange</h3>
-      <div class="kv-row"><span>Domain Winter Grain Reserve</span><strong>${Math.round(eco.grainStoresT).toLocaleString()} / ${eco.grainCapacityT.toLocaleString()} t</strong></div>
+      <h3 style="margin-top:0;font-family:var(--font-display);color:var(--gold-bright)">Market &amp; Grain Exchange — ${esc(settlement.name)}</h3>
+      <div class="kv-row"><span>Jurisdiction</span><strong>${esc(terr?.isOccupied ? `Military Occupation (${terr.occupierName})` : (terr?.legalOwnerName || 'Regional Market'))}</strong></div>
       <div class="kv-row"><span>Goldmere Grain Price</span><strong>${eco.marketHistory.goldmereGrainPrice} SM / t</strong></div>
       <div class="kv-row"><span>Ironvale Steel Price</span><strong>${eco.marketHistory.ironvaleSteelPrice} SM / t</strong></div>
-      <div class="action-row">
-        <button type="button" class="cmd-btn gold" data-action="import-grain" data-tonnes="350">Purchase 350 t Grain Convoy</button>
-      </div>
+      ${isDomainControlled ? `
+        <div class="kv-row"><span>Domain Winter Grain Reserve</span><strong>${Math.round(eco.grainStoresT).toLocaleString()} / ${eco.grainCapacityT.toLocaleString()} t</strong></div>
+        <div class="action-row">
+          <button type="button" class="cmd-btn gold" data-action="import-grain" data-tonnes="350">Purchase 350 t Grain Convoy</button>
+        </div>
+      ` : `
+        <p style="font-size:12px;color:var(--ink-muted)">Direct Domain granary procurement operates from Domain-controlled yards (Blackthorne Keep &amp; Frostgate) or ratified bilateral grain treaties.</p>
+      `}
     `;
   } else if (activeTab === 'smithy') {
     tabBody = renderDrawerContent('inventory', sim);
@@ -242,9 +261,17 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
   } else {
     const spec = mapLocationToTacticalSpec(settlement.id);
     const siege = sim.state.logistics.activeSieges?.[settlement.id] || null;
+    const terr = selectTerritorialStatus(sim.state, settlement.id, sim.graph);
+    const siegeCheck = validateSiegePreconditions(sim.state, sim.graph, settlement.id, 'garamov_domain');
     tabBody = `
       <h3 style="margin-top:0;font-family:var(--font-display);color:var(--gold-bright)">Tactical War-Table &amp; Overland Fortress Siege — ${esc(settlement.name)}</h3>
-      <p style="color:var(--ink-muted)">Launch a painted pure-2D 1600×1000 top-down tactical engagement matched to ${esc(settlement.name)}'s geography (${esc(String(settlement.terrain || '').replace(/_/g, ' '))} · Tier ${settlement.fortLevel} defenses), or conduct an Overland Fortress Siege to sap curtain walls and starve defender granaries.</p>
+      <p style="color:var(--ink-muted)">Launch a painted pure-2D 1600×1000 top-down tactical engagement matched to ${esc(settlement.name)}'s geography (${esc(String(settlement.terrain || '').replace(/_/g, ' '))} · Tier ${settlement.fortLevel} defenses), or conduct an Overland Fortress Siege when Eldar's field army invests a hostile stronghold.</p>
+      ${terr?.isOccupied ? `
+        <div style="padding:8px 10px;margin-bottom:10px;background:rgba(130,36,36,0.22);border:1px solid rgba(214,95,95,0.45);border-radius:5px;font-size:12px">
+          <strong style="color:#f4b098">⚔ Temporarily Occupied by ${esc(terr.occupierName)}</strong> — Legal Owner remains ${esc(terr.legalOwnerName)}.
+          ${terr.activeWarId ? `<button type="button" class="cmd-btn gold" style="margin-left:8px;padding:3px 8px;font-size:11px" data-action="open-peace-conference" data-war-id="${esc(terr.activeWarId)}">Open Peace Conference</button>` : ''}
+        </div>
+      ` : ''}
       <div class="action-row" style="margin-bottom:14px">
         <button type="button" class="cmd-btn gold" data-action="launch-battle" data-scenario="${esc(spec.baseScenarioId || 'blackfen_bridge')}" data-location="${esc(settlement.id)}">Open Pure-2D War-Table</button>
         <button type="button" class="cmd-btn" data-action="open-siege-modal" data-location="${esc(settlement.id)}">Open Overland Siege Command</button>
@@ -253,14 +280,14 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
           <strong style="color:var(--gold-bright);font-size:13px">Overland Fortress Siege Status (${esc(settlement.name)})</strong>
           <span style="font-size:11px;color:${siege ? (siege.assaultReady ? 'var(--emerald)' : 'var(--gold)') : 'var(--ink-muted)'}">
-            ${siege ? (siege.assaultReady ? 'BREACH ASSAULT READY' : `ENCIRCLED · DAY ${siege.daysElapsed}`) : 'NOT UNDER SIEGE'}
+            ${siege ? (siege.assaultReady ? 'BREACH ASSAULT READY' : `ENCIRCLED · DAY ${siege.daysElapsed}`) : (terr?.isOccupied ? `OCCUPIED BY ${String(terr.occupierName || '').toUpperCase()}` : 'NOT UNDER SIEGE')}
           </span>
         </div>
         ${siege ? `
           <div class="kv-row"><span>Defender Granary Days Remaining</span><strong class="tabular">${siege.defenderGranaryDays} days</strong></div>
           <div class="kv-row"><span>Timber Siege-Works Progress</span><strong class="tabular">${siege.timberSiegeWorksPct}% (${siege.timberSpentT || 12} t timber)</strong></div>
           <div class="kv-row"><span>Curtain Wall Integrity / Defender Morale</span><strong class="tabular">${siege.wallIntegrityPct}% walls · ${siege.defenderMoralePct}% morale</strong></div>
-          <div class="action-row" style="margin-top:10px">
+          <div class="action-row" style="margin-top:10px;flex-wrap:wrap">
             <button type="button" class="cmd-btn" data-action="advance-siege-works" data-location="${esc(settlement.id)}" data-work="timber_engines">Advance Timber Siege-Works (300 SM)</button>
             <button type="button" class="cmd-btn" data-action="advance-siege-works" data-location="${esc(settlement.id)}" data-work="heavy_trebuchets">Erect Counterweight Trebuchets (600 SM)</button>
             <button type="button" class="cmd-btn ${siege.assaultReady ? 'gold' : ''}" data-action="launch-battle" data-scenario="walled_siege" data-location="${esc(settlement.id)}" ${siege.assaultReady ? '' : 'disabled'} title="${siege.assaultReady ? 'Walls or defender morale weakened — launch 2D Walled Siege assault!' : 'Weaken walls (<=65%) or defender morale (<=55%) or reach 50% siege-works first'}">
@@ -272,9 +299,9 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
             <button type="button" class="cmd-btn danger" data-action="lift-siege" data-location="${esc(settlement.id)}">Lift Siege</button>
           </div>
         ` : `
-          <p style="margin:0 0 10px;font-size:12px;color:var(--ink-muted)">Establish circumvallation lines with the 5th Sappers &amp; Banner Guard to track defender granary days, build timber siege engines, and weaken fortress walls prior to launching the 2D Walled Siege assault.</p>
+          <p style="margin:0 0 10px;font-size:12px;color:var(--ink-muted)">${siegeCheck.ok ? 'Your Black Banner stands ready outside hostile fortifications to establish circumvallation lines.' : esc(siegeCheck.reason)}</p>
           <div class="action-row" style="margin-top:0">
-            <button type="button" class="cmd-btn gold" data-action="start-siege" data-location="${esc(settlement.id)}">Initiate Overland Fortress Siege</button>
+            <button type="button" class="cmd-btn ${siegeCheck.ok ? 'gold' : ''}" data-action="start-siege" data-location="${esc(settlement.id)}" ${siegeCheck.ok ? '' : 'disabled'} title="${esc(siegeCheck.ok ? 'Initiate lawful overland fortress siege' : siegeCheck.reason)}">Initiate Overland Fortress Siege</button>
           </div>
         `}
       </div>
@@ -1655,20 +1682,125 @@ export function renderOverlandSiegeModalHTML(siegeOrSim, simOrLocationId) {
           <div class="kv-row"><span>Fortress Curtain Wall Integrity</span><strong class="tabular" style="color:${activeSiege.wallIntegrityPct <= 65 ? '#e27b7e' : 'var(--ink)'}">${activeSiege.wallIntegrityPct}%</strong></div>
           <div class="kv-row"><span>Defender Garrison Morale</span><strong class="tabular" style="color:${activeSiege.defenderMoralePct <= 55 ? '#e27b7e' : 'var(--ink)'}">${activeSiege.defenderMoralePct}%</strong></div>
           <div class="kv-row"><span>2D Walled Siege Assault Readiness</span><strong style="color:${activeSiege.assaultReady ? 'var(--emerald)' : 'var(--gold)'}">${activeSiege.assaultReady ? 'READY FOR BREACH ASSAULT' : 'Awaiting Wall Breach (<=65%) or Siege-Works (>=50%)'}</strong></div>
-          <div class="action-row" style="margin-top:8px">
+          <div class="action-row" style="margin-top:8px;flex-wrap:wrap">
             <button type="button" class="cmd-btn" data-action="advance-siege-works" data-location="${esc(settlement.id)}" data-work="timber_engines">Advance Timber Mantlets &amp; Rams (300 SM)</button>
             <button type="button" class="cmd-btn" data-action="advance-siege-works" data-location="${esc(settlement.id)}" data-work="heavy_trebuchets">Construct Counterweight Trebuchets (600 SM)</button>
             <button type="button" class="cmd-btn ${activeSiege.assaultReady ? 'gold' : ''}" data-action="launch-battle" data-scenario="walled_siege" data-location="${esc(settlement.id)}" ${activeSiege.assaultReady ? '' : 'disabled'}>
               ${activeSiege.assaultReady ? 'Launch 2D Walled Siege Tactical Battle' : '2D Walled Siege (Weakening Defenses…)'}
             </button>
+            <button type="button" class="cmd-btn" data-action="siege-op" data-id="${esc(settlement.id)}" data-op="tighten_investment">Tighten Investment (250 SM)</button>
+            <button type="button" class="cmd-btn" data-action="siege-op" data-id="${esc(settlement.id)}" data-op="intercept_relief">Intercept Relief (320 SM)</button>
+            <button type="button" class="cmd-btn gold" data-action="siege-op" data-id="${esc(settlement.id)}" data-op="negotiate_surrender">Offer Surrender Terms</button>
             <button type="button" class="cmd-btn danger" data-action="lift-siege" data-location="${esc(settlement.id)}">Lift Siege</button>
           </div>
-        ` : `
-          <p style="margin:0;color:var(--ink-muted)">No active siege lines around ${esc(settlement.name)} yet. Order the 5th Sappers &amp; Banner Guard to encircle the fortress and begin timber siege-works.</p>
-          <div class="action-row">
-            <button type="button" class="cmd-btn gold" data-action="start-siege" data-location="${esc(settlement.id)}">Initiate Overland Fortress Siege</button>
+        ` : (() => {
+          const siegeCheck = validateSiegePreconditions(sim.state, sim.graph, settlement.id, 'garamov_domain');
+          return `
+            <p style="margin:0;color:var(--ink-muted)">${siegeCheck.ok ? `No active siege lines around ${esc(settlement.name)} yet. Order the 5th Sappers & Banner Guard to encircle the fortress.` : esc(siegeCheck.reason)}</p>
+            <div class="action-row">
+              <button type="button" class="cmd-btn ${siegeCheck.ok ? 'gold' : ''}" data-action="start-siege" data-location="${esc(settlement.id)}" ${siegeCheck.ok ? '' : 'disabled'} title="${esc(siegeCheck.ok ? 'Initiate lawful overland fortress siege' : siegeCheck.reason)}">Initiate Overland Fortress Siege</button>
+            </div>
+          `;
+        })()}
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * War & Peace Conference Modal (Age of History 3 / CK2 explicit territorial settlement drafter)
+ */
+export function renderPeaceConferenceModalHTML(sim, warId, draft = {}) {
+  const s = sim?.state;
+  const wars = s?.livingRealm?.activeWars || [];
+  const war = wars.find(w => w.id === warId) || wars[0] || null;
+  if (!war) {
+    return `
+      <div class="settlement-hub" role="dialog" aria-label="Peace Conference" style="max-width:680px" data-testid="peace-conference-modal">
+        <div style="padding:18px">
+          <h2 style="margin-top:0;color:var(--gold-bright)">War &amp; Peace Conference</h2>
+          <p style="color:var(--ink-muted)">No active declared wars currently require peace negotiation.</p>
+          <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+        </div>
+      </div>
+    `;
+  }
+  const peaceType = draft.peaceType || 'negotiated';
+  const cedeHoldings = Array.isArray(draft.cedeHoldings) ? draft.cedeHoldings : [];
+  const warReparationsSM = Number(draft.warReparationsSM || 0);
+  const releaseCaptives = Boolean(draft.releaseCaptives);
+  const truceDays = Number(draft.truceDays || 360);
+
+  const enemySide = new Set(war.attackers.includes('garamov_domain') ? war.defenders : war.attackers);
+  const eligibleHoldings = Object.values(s.livingRealm?.settlementStates || [])
+    .filter(st => enemySide.has(st.ownerPolityId) && (st.occupation?.occupierPolityId === 'garamov_domain' || (st.claims || []).includes('garamov_domain')));
+
+  const evalRes = evaluatePeaceSettlement(s, war.id, {
+    proposerPolityId: 'garamov_domain',
+    peaceType,
+    cedeHoldings,
+    warReparationsSM,
+    releaseCaptives,
+    truceDays
+  });
+
+  return `
+    <div class="settlement-hub" role="dialog" aria-label="War & Peace Conference" style="max-width:900px" data-testid="peace-conference-modal" data-war-id="${esc(war.id)}">
+      <div class="settlement-banner" style="height:150px">
+        <img src="${esc(formatArtUrl(ART_ASSETS.factions.sevenElectors))}" alt="War & Peace Conference" referrerPolicy="no-referrer">
+        <div class="settlement-banner-overlay">
+          <div>
+            <h2>Peace Conference — ${esc(war.name)}</h2>
+            <small style="color:#d6ceb8">Casus Belli: ${esc(war.casusBelliLabel)} · War Score: ${evalRes.proposerWarScore >= 0 ? '+' : ''}${evalRes.proposerWarScore}% · Truce ${truceDays}d</small>
           </div>
-        `}
+          <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+        </div>
+      </div>
+      <div class="settlement-content" style="padding:16px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px">
+        <div>
+          <h3 style="margin:0 0 8px;color:var(--gold-bright);font-size:13px">1. Settlement Type &amp; Territorial Cessions</h3>
+          <div class="action-row" style="margin-top:0;margin-bottom:10px">
+            <button type="button" class="cmd-btn ${peaceType === 'negotiated' ? 'gold' : ''}" data-action="set-peace-type" data-peace-type="negotiated">Negotiated Peace</button>
+            <button type="button" class="cmd-btn ${peaceType === 'white_peace' ? 'gold' : ''}" data-action="set-peace-type" data-peace-type="white_peace">White Peace (Status Quo)</button>
+          </div>
+          ${peaceType === 'negotiated' ? `
+            <div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:6px">Only holdings explicitly checked below transfer legal ownership; all other occupied holdings return to their legal sovereign upon ratification.</div>
+            <div style="display:flex;flex-direction:column;gap:5px;max-height:210px;overflow-y:auto;margin-bottom:10px">
+              ${eligibleHoldings.length ? eligibleHoldings.map(st => {
+                const checked = cedeHoldings.includes(st.id);
+                const occTag = st.occupation?.occupierPolityId === 'garamov_domain' ? 'OCCUPIED' : 'CLAIMED';
+                return `
+                  <button type="button" class="cmd-btn ${checked ? 'gold' : ''}" style="text-align:left;justify-content:space-between;display:flex" data-action="toggle-peace-holding" data-holding-id="${esc(st.id)}">
+                    <span>${checked ? '☑' : '☐'} Cede ${esc(st.name)}</span>
+                    <small style="opacity:0.85">${occTag}</small>
+                  </button>
+                `;
+              }).join('') : '<div class="intel-empty">Occupy an enemy fortress or press a registered claim to demand territorial cession.</div>'}
+            </div>
+            <div class="kv-row">
+              <span>War Reparations</span>
+              <div style="display:flex;gap:4px">
+                ${[0, 500, 1500, 3000].map(amt => `<button type="button" class="cmd-btn ${warReparationsSM === amt ? 'gold' : ''}" style="padding:2px 7px;font-size:11px" data-action="set-peace-reparations" data-amount="${amt}">${amt === 0 ? 'None' : `${amt} SM`}</button>`).join('')}
+              </div>
+            </div>
+          ` : '<p style="font-size:12px;color:var(--ink-muted)">White Peace ends hostilities immediately, restores all temporarily occupied holdings to their legal owners, and establishes a binding truce.</p>'}
+          <div class="action-row" style="margin-top:8px">
+            <button type="button" class="cmd-btn ${releaseCaptives ? 'gold' : ''}" data-action="toggle-peace-captives">${releaseCaptives ? '☑' : '☐'} Parole &amp; Exchange Captives (+10 Acceptance)</button>
+          </div>
+        </div>
+        <div style="padding:10px 12px;background:#16100b;border:1px solid ${evalRes.willAccept ? 'rgba(87,178,120,0.5)' : 'rgba(214,95,95,0.45)'};border-radius:6px;display:flex;flex-direction:column;gap:8px" data-testid="peace-acceptance-breakdown">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="color:var(--gold-bright)">Counterparty Response</strong>
+            <strong class="tabular" style="color:${evalRes.willAccept ? 'var(--emerald)' : '#e27b7e'}">${evalRes.totalScore >= 0 ? `+${evalRes.totalScore}` : evalRes.totalScore} (${evalRes.willAccept ? 'WILL RATIFY' : 'REJECTS'})</strong>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;font-size:11.5px">
+            ${(evalRes.factors || []).map(f => `
+              <div class="kv-row" style="margin:0"><span>${esc(f.label)}</span><strong class="tabular" style="color:${f.delta >= 0 ? 'var(--emerald)' : '#e27b7e'}">${f.delta >= 0 ? `+${f.delta}` : f.delta}</strong></div>
+            `).join('')}
+          </div>
+          <p style="margin:4px 0;font-size:11.5px;color:var(--ink-muted)">${esc(evalRes.summary)}</p>
+          <button type="button" class="cmd-btn gold" data-action="ratify-peace-settlement" data-war-id="${esc(war.id)}" ${evalRes.willAccept ? '' : 'disabled'}>Seal &amp; Ratify Peace Settlement</button>
+        </div>
       </div>
     </div>
   `;

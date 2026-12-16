@@ -1901,6 +1901,7 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
 
   // 6) Overland Fortress Siege State & Modal UI
   const siegeSim = new GameSimulation();
+  siegeSim.state.logistics.playerParty.locationId = 'hollow_crown_citadel';
   assert.equal(siegeSim.executeCommand({ type: 'START_SIEGE', locationId: 'hollow_crown_citadel' }), true);
   const siege = siegeSim.state.logistics.activeSieges.hollow_crown_citadel;
   assert.ok(siege && siege.settlementId === 'hollow_crown_citadel');
@@ -1930,7 +1931,8 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
 test('35. Sprint 3: Full Save/Load Round-Trip for Sprint 2 State, Cognitive Context Injection, 20 Character Artworks, 16 Soundtrack MP3s & Live AI/TTS Diagnostic', async () => {
   // 1) Full Save/Load Round-Trip (exportSnapshot/importSnapshot & toJSON/loadFromSnapshot)
   const sourceSim = new GameSimulation();
-  sourceSim.executeCommand({ type: 'START_SIEGE', locationId: 'frostgate' });
+  sourceSim.declareWar('garamov_domain', { attackerPolityId: 'valedorn', casusBelli: 'border_claim' });
+  sourceSim.executeCommand({ type: 'START_SIEGE', locationId: 'frostgate', attackerPolityId: 'valedorn' });
   sourceSim.executeCommand({ type: 'ADVANCE_SIEGE_WORKS', locationId: 'frostgate' });
   sourceSim.tickActiveSiegesDaily();
 
@@ -2170,6 +2172,8 @@ test('36. Sprint 4 Living Realm: Deterministic 40-Day Soak Test, Identical Seed 
   simC.state.politics.resolvedEventIds = DILEMMA_EVENTS.map(d => d.id);
   const initialGrainPrice = simC.state.economy.marketHistory.goldmereGrainPrice;
   const initialReceipts = simC.state.economy.annualReceiptsSM;
+  simC.declareWar('valedorn', { casusBelli: 'border_claim', warGoals: ['blackfen'] });
+  simC.state.logistics.playerParty.locationId = 'blackfen';
   simC.startOverlandSiege('blackfen');
   simC.stepDay(8);
 
@@ -2551,6 +2555,8 @@ test('43. Sprint 5 Searchable & Filterable World Chronicle: Multi-Facet Filterin
   const { renderWorldChronicleDrawerHTML } = await import('../game/ui/world-chronicle.js');
 
   const sim = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
+  sim.declareWar('valedorn', { casusBelli: 'border_claim', warGoals: ['blackfen'] });
+  sim.state.logistics.playerParty.locationId = 'blackfen';
   sim.enqueueCommand({ type: 'START_SIEGE', settlementId: 'blackfen' });
   sim.stepDay(6);
 
@@ -5179,7 +5185,8 @@ test('86. Ceremonial 5-Ending Unlock Pipeline & Ending III Deterministic Trigger
 test('87. Overland Siege <-> TacticalBattleEngine Coupling & Top Alert Ribbon activeSieges Fix', async () => {
   const { renderTopAlertRibbon } = await import('../game/ui-chrome.js');
   const sim = new GameSimulation({ seed: 87001 });
-  sim.enqueueCommand({ type: 'START_SIEGE', settlementId: 'frostgate' });
+  sim.declareWar('garamov_domain', { attackerPolityId: 'valedorn', casusBelli: 'border_claim', warGoals: ['frostgate'] });
+  sim.enqueueCommand({ type: 'START_SIEGE', settlementId: 'frostgate', attackerPolityId: 'valedorn' });
   sim.flushCommandQueue();
 
   const siege = sim.state.logistics.activeSieges.frostgate;

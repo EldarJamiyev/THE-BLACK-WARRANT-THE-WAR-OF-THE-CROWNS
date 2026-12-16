@@ -1075,8 +1075,8 @@ body[data-state="paused"] #gameShell {
   position: fixed;
   top: 56px;
   right: 10px;
-  width: 262px;
-  max-height: calc(100vh - 304px);
+  width: 292px;
+  max-height: calc(100vh - 332px);
   background: var(--surface-panel);
   border: 1px solid var(--border-hairline);
   border-radius: 6px;
@@ -1543,8 +1543,116 @@ body[data-state="paused"] #gameShell {
 
 body[data-view="seat"] #rightOutliner,
 body[data-view="seat"] .minimap-hud,
+body[data-view="seat"] .map-legend-hud,
+body[data-view="seat"] .quick-lens-bar,
 body[data-view="seat"] .selected-force-strip {
   display: none !important;
+}
+
+/* Contextual Map Legend & 1-Click Quick Mapmode Strip (docked beside minimap with zero HUD overlap) */
+.map-legend-hud {
+  position: fixed;
+  right: 294px;
+  bottom: 96px;
+  width: 228px;
+  z-index: 22;
+  pointer-events: auto;
+}
+
+.map-legend-card {
+  background: rgba(16, 13, 10, 0.92);
+  border: 1px solid rgba(212, 179, 110, 0.42);
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-size: 10.5px;
+  color: #efe4cc;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+}
+
+.map-legend-head strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 2px;
+}
+
+.map-legend-head small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+.map-legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.map-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.2;
+}
+
+.map-legend-swatch {
+  width: 13px;
+  height: 9px;
+  flex: 0 0 13px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 240, 200, 0.35);
+  background: var(--swatch, #c6a25c);
+}
+
+.map-legend-swatch.pattern-striped {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--swatch, #d4b36e) 0px,
+    var(--swatch, #d4b36e) 3px,
+    rgba(28, 22, 18, 0.92) 3px,
+    rgba(28, 22, 18, 0.92) 6px
+  );
+}
+
+.map-legend-swatch.pattern-dashed {
+  background: transparent;
+  border: 1.5px dashed var(--swatch, #e26064);
+}
+
+.quick-lens-bar {
+  position: fixed;
+  right: 294px;
+  bottom: 64px;
+  width: 228px;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 2px;
+  z-index: 22;
+  pointer-events: auto;
+}
+
+.quick-lens-btn {
+  padding: 3px 1px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(18, 14, 10, 0.9);
+  color: #d8ccb4;
+  border: 1px solid rgba(212, 179, 110, 0.32);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.quick-lens-btn.active,
+.quick-lens-btn:hover {
+  background: rgba(86, 62, 26, 0.95);
+  border-color: var(--gold-bright);
+  color: #fff3d2;
 }
 
 .seat-remote-regency-banner {
@@ -1592,7 +1700,7 @@ body[data-view="seat"] .selected-force-strip {
 .l5-canvas-wrap {
   position: relative;
   flex: 1 1 auto;
-  min-height: 360px;
+  min-height: 440px;
   background: #14110e;
   border: 1.5px solid rgba(212, 179, 110, 0.42);
   border-radius: 6px;
@@ -2531,11 +2639,15 @@ body[data-view="seat"] .selected-force-strip {
     top: auto;
     bottom: 0;
     width: 100%;
-    max-height: 78vh;
+    max-height: 62vh;
     border-radius: 12px 12px 0 0;
     z-index: 65;
     transform: translateY(108%);
     transition: transform 0.22s ease;
+  }
+  .map-legend-hud,
+  .quick-lens-bar {
+    display: none;
   }
   .right-outliner.mobile-open {
     transform: translateY(0);

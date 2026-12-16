@@ -31,6 +31,11 @@ import {
   tickGovernedContinentDaily,
   applyNpcCivicDecision
 } from './governed-continent.js';
+import {
+  ensureTerritorialState,
+  getDynamicSupplyDepotsForPolity,
+  arePolitiesAtWar
+} from './territorial-engine.js';
 
 export const SAVE_SCHEMA_VERSION = 4;
 
@@ -799,6 +804,7 @@ export function resolvePartyLocation(party) {
 export function arePolitiesHostile(state, polityA, polityB, includeEmbargo = false) {
   if (!polityA || !polityB || polityA === polityB) return false;
   if (polityA === 'hollow_crown' || polityB === 'hollow_crown') return true;
+  if (arePolitiesAtWar(state, polityA, polityB)) return true;
   const pacts = state?.livingRealm?.diplomaticPacts || [];
   for (const p of pacts) {
     if (p.status !== 'active' || !Array.isArray(p.parties)) continue;
@@ -1104,10 +1110,15 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
     characterLives
   });
 
-  return {
+  const initialLr = {
     schemaVersion: SAVE_SCHEMA_VERSION,
     tickCounter: 0,
     eventSequence: 1,
+    territorialRevision: 1,
+    generatedTerritorialOverrides: {},
+    activeWars: [],
+    concludedWars: [],
+    activeTruces: [],
     seasonModifiers: {
       season: 'Late Autumn',
       harvestYieldMult: 1.0,
@@ -1163,6 +1174,8 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
       supplyLineIntact: true
     }
   };
+  ensureTerritorialState({ livingRealm: initialLr }, graph);
+  return initialLr;
 }
 
 /**
@@ -2275,14 +2288,14 @@ export function queueEpistemicEvent(state, graph, {
     }
   }
   // Cap dispatch queue while protecting targeted/secret/high-priority couriers from broadcast eviction
-  if (lr.pendingDispatches.length > 750) {
+  if (lr.pendingDispatches.length > 280) {
     lr.pendingDispatches.sort((a, b) => {
       const aPrio = (a.kind === 'secret' ? 3 : a.isTargeted ? 2 : 0);
       const bPrio = (b.kind === 'secret' ? 3 : b.isTargeted ? 2 : 0);
       if (aPrio !== bPrio) return bPrio - aPrio;
       return (a.deliverOnDay || 0) - (b.deliverOnDay || 0);
     });
-    lr.pendingDispatches.length = 750;
+    lr.pendingDispatches.length = 280;
   }
   return queuedCount;
 }
@@ -2294,7 +2307,8 @@ export function deliverEpistemicItem(state, npcId, kind, payload) {
   const bucket = kind === 'secret' ? rec.knownSecrets : kind === 'rumor' ? rec.knownRumors : rec.knownFacts;
   if (bucket.some(x => x.eventId === payload.eventId && x.summary === payload.summary)) return false;
   bucket.unshift(payload);
-  if (bucket.length > 40) {
+  const maxBucket = kind === 'secret' ? 32 : 24;
+  if (bucket.length > maxBucket) {
     let evictIdx = -1;
     for (let i = bucket.length - 1; i >= 0; i--) {
       if (String(bucket[i]?.eventId || '').includes('polity_strategic_action')) {
@@ -2303,7 +2317,7 @@ export function deliverEpistemicItem(state, npcId, kind, payload) {
       }
     }
     if (evictIdx >= 0) bucket.splice(evictIdx, 1);
-    else bucket.length = 40;
+    else bucket.length = maxBucket;
   }
   return true;
 }
@@ -2944,53 +2958,69 @@ export function runMilitaryLogisticsPass(state, graph) {
   const playerPolityId = state.meta?.playerPolityId || 'garamov_domain';
   const blockedForPlayer = computeHostileBlockedNodesForPolity(state, graph, playerPolityId, playerNodeId);
 
-  // Single multi-source BFS supply distance field for Eldar's Garamov Domain depots
+  // Dynamic multi-source depot supply field (owned + occupied + allied-access depots)
+  const dynamicDepots = getDynamicSupplyDepotsForPolity(state, playerPolityId);
+  const allFriendlyDepots = new Set([...FRIENDLY_DEPOTS, ...dynamicDepots]);
   const unbesiegedDomainDepots = [];
-  for (const depotId of FRIENDLY_DEPOTS) {
+  for (const depotId of allFriendlyDepots) {
     if (!(activeSieges[depotId] && activeSieges[depotId].active !== false)) {
       unbesiegedDomainDepots.push(depotId);
     }
   }
   let supplyLineIntact = Boolean(
     playerNodeId &&
-    FRIENDLY_DEPOTS.has(playerNodeId) &&
+    allFriendlyDepots.has(playerNodeId) &&
     !(activeSieges[playerNodeId] && activeSieges[playerNodeId].active !== false)
   );
+  let nearestDepotKm = supplyLineIntact ? 0 : Infinity;
+  const maxSupplyReachKm = state.weather?.isWinter ? 680 : 980;
   if (!supplyLineIntact && graph && playerNodeId && unbesiegedDomainDepots.length) {
-    if (typeof graph.computeSupplyReachableSet === 'function') {
-      const playerReachable = graph.computeSupplyReachableSet(unbesiegedDomainDepots, {
-        polityId: playerPolityId,
-        hasDomainPermit: true,
-        blockedNodes: blockedForPlayer
-      });
-      // Player standing on a node can draw supply if that node or an immediate non-sealed neighbor is reachable
-      if (playerReachable.has(playerNodeId)) {
-        supplyLineIntact = true;
+    // Check shortest unblocked distance to any friendly/occupied depot (prevents infinite unpermitted foreign-soil supply)
+    for (const depotId of unbesiegedDomainDepots) {
+      const dKm = computeDistanceKm(graph, playerNodeId, depotId);
+      if (dKm < nearestDepotKm) nearestDepotKm = dKm;
+    }
+    if (nearestDepotKm <= maxSupplyReachKm) {
+      if (typeof graph.computeSupplyReachableSet === 'function') {
+        const playerReachable = graph.computeSupplyReachableSet(unbesiegedDomainDepots, {
+          polityId: playerPolityId,
+          hasDomainPermit: true,
+          blockedNodes: blockedForPlayer
+        });
+        if (playerReachable.has(playerNodeId)) {
+          supplyLineIntact = true;
+        } else {
+          const adj = graph.adj?.get(playerNodeId) || [];
+          for (let i = 0; i < adj.length; i++) {
+            if (!adj[i].sealed && playerReachable.has(adj[i].target)) {
+              supplyLineIntact = true;
+              break;
+            }
+          }
+        }
       } else {
-        const adj = graph.adj?.get(playerNodeId) || [];
-        for (let i = 0; i < adj.length; i++) {
-          if (!adj[i].sealed && playerReachable.has(adj[i].target)) {
+        for (const depotId of unbesiegedDomainDepots) {
+          const path = graph.findPath(playerNodeId, depotId, {
+            polityId: playerPolityId,
+            hasDomainPermit: true,
+            isWinter: Boolean(state.weather?.isWinter),
+            blockedNodes: blockedForPlayer
+          });
+          if (path && path.path?.length && !path.path.some(nid => nid !== playerNodeId && blockedForPlayer.has(nid))) {
             supplyLineIntact = true;
             break;
           }
         }
       }
-    } else {
-      for (const depotId of unbesiegedDomainDepots) {
-        const path = graph.findPath(playerNodeId, depotId, {
-          polityId: playerPolityId,
-          hasDomainPermit: true,
-          isWinter: Boolean(state.weather?.isWinter),
-          blockedNodes: blockedForPlayer
-        });
-        if (path && path.path?.length && !path.path.some(nid => nid !== playerNodeId && blockedForPlayer.has(nid))) {
-          supplyLineIntact = true;
-          break;
-        }
-      }
     }
   }
   pp.supplyLineIntact = supplyLineIntact;
+  pp.nearestDepotKm = Number.isFinite(nearestDepotKm) ? Math.round(nearestDepotKm) : null;
+  pp.supplyCutReason = supplyLineIntact
+    ? null
+    : (nearestDepotKm > maxSupplyReachKm
+      ? `Overextended beyond ${maxSupplyReachKm} km supply-train radius (${Math.round(nearestDepotKm)} km from nearest friendly or occupied depot).`
+      : 'Supply corridor blocked by hostile territory, active siege, or enemy column.');
 
   // Evaluate supply reachability for autonomous field armies using per-polity memoized BFS fields
   const politySupplyFieldCache = new Map();
@@ -4583,6 +4613,43 @@ export function recordSiegeCausalImpact(state, graph, siege) {
     notifyNpcs: ['cedric_ravenshield', 'aliya_jamiyeva', 'elsbeth_goldmere', 'isolde_valemont'],
     emotionalImpact: -0.65,
     salience: 0.88
+  });
+}
+
+/**
+ * Direct Causal & Epistemic Hook for all authoritative territorial transitions:
+ * WAR_DECLARED, HOLDING_OCCUPIED, HOLDING_LIBERATED, PEACE_RATIFIED, HOLDING_CEDED,
+ * LOCAL_REBELLION, and RULER_SUCCESSION. Respects real courier transit & epistemic boundaries.
+ */
+export function recordTerritorialCausalEvent(state, graph, spec = {}) {
+  if (!state?.livingRealm || !spec?.type) return null;
+  const originNodeId = spec.originNodeId || spec.settlementId || 'blackthorne_keep';
+  const defaultRecipients = [
+    'cedric_ravenshield',
+    'aliya_jamiyeva',
+    'serella_garamov',
+    'odran_voss',
+    'isolde_valemont',
+    'darius_varkhan',
+    'rovan_iii',
+    'elsbeth_goldmere'
+  ];
+  const notifyNpcs = Array.isArray(spec.notifyNpcs) && spec.notifyNpcs.length
+    ? spec.notifyNpcs
+    : defaultRecipients;
+  return appendCausalEvent(state, graph, {
+    type: spec.type,
+    title: spec.title || 'Territorial State Change',
+    summary: spec.summary || '',
+    causeEventId: spec.causeEventId || null,
+    affectedEntities: Array.isArray(spec.affectedEntities) ? spec.affectedEntities : [originNodeId],
+    stateMutations: Array.isArray(spec.stateMutations) ? spec.stateMutations : [],
+    cooldownKey: spec.cooldownKey || null,
+    cooldownDays: spec.cooldownDays ?? 0,
+    originNodeId,
+    notifyNpcs,
+    emotionalImpact: spec.emotionalImpact ?? -0.25,
+    salience: spec.salience ?? 0.92
   });
 }
 
@@ -7735,7 +7802,12 @@ export function computeAuthoritativeStateFingerprint(state) {
     military: hashDomain64({ logistics: state.logistics || null, parties: state.parties || [] }),
     politics: hashDomain64({ politics: state.politics || null, dispatchResponses: state.dispatchResponses || {}, worldEvents: state.worldEvents || [], eventEcosystem: state.eventEcosystem || null }),
     livingRealm: hashDomain64({
-      livingRealm: lr,
+      livingRealm: lr && lr.desirePaths
+        ? (() => {
+            const { desirePaths: _cosmeticDesirePaths, ...authoritativeLr } = lr;
+            return authoritativeLr;
+          })()
+        : lr,
       worldExpansion: state.worldExpansion || null,
       intelligence: state.intelligence
         ? { lastKnownSightings: state.intelligence.lastKnownSightings || {}, anomalies: state.intelligence.anomalies || [] }
@@ -8051,10 +8123,21 @@ export function validateSimulationInvariants(state, graph = null) {
     }
   }
 
-  // Settlements ownership & bounded gauges
+  // Settlements ownership, occupation & bounded gauges
   for (const [sid, st] of Object.entries(lr.settlementStates || {})) {
     if (!validPolityIds.has(st.ownerPolityId)) {
       errors.push(`Invalid ownerPolityId "${st.ownerPolityId}" on settlement "${sid}".`);
+    }
+    if (st.controllerPolityId && !validPolityIds.has(st.controllerPolityId)) {
+      errors.push(`Invalid controllerPolityId "${st.controllerPolityId}" on settlement "${sid}".`);
+    }
+    if (st.occupation) {
+      if (!validPolityIds.has(st.occupation.occupierPolityId)) {
+        errors.push(`Invalid occupation.occupierPolityId "${st.occupation.occupierPolityId}" on settlement "${sid}".`);
+      }
+      if (st.occupation.occupierPolityId === st.ownerPolityId) {
+        errors.push(`Settlement "${sid}" cannot be occupied by its own legal owner "${st.ownerPolityId}".`);
+      }
     }
     if (graph && !graph.getNode(sid)) {
       errors.push(`Orphaned settlement node "${sid}" not in ProvinceGraph.`);
@@ -8064,6 +8147,31 @@ export function validateSimulationInvariants(state, graph = null) {
     checkNum(st.garrisonReadiness, `settlement(${sid}).garrisonReadiness`, 0, 100);
     checkNum(st.foodBalanceT, `settlement(${sid}).foodBalanceT`, 0);
     if (st.manpowerPool !== undefined) checkNum(st.manpowerPool, `settlement(${sid}).manpowerPool`, 0);
+    if (st.garrisonStrength !== undefined) checkNum(st.garrisonStrength, `settlement(${sid}).garrisonStrength`, 0);
+  }
+
+  // Active wars & truces referential validation
+  const seenWarIds = new Set();
+  for (const w of (lr.activeWars || [])) {
+    if (!w?.id) {
+      errors.push('Active war missing id.');
+    } else if (seenWarIds.has(w.id)) {
+      errors.push(`Duplicate active war ID: ${w.id}`);
+    } else {
+      seenWarIds.add(w.id);
+    }
+    for (const pid of [...(w.attackers || []), ...(w.defenders || [])]) {
+      if (!validPolityIds.has(pid)) {
+        errors.push(`Invalid belligerent polity "${pid}" in war "${w.id}".`);
+      }
+    }
+  }
+  for (const tr of (lr.activeTruces || [])) {
+    for (const pid of (tr?.parties || [])) {
+      if (!validPolityIds.has(pid)) {
+        errors.push(`Invalid truce polity "${pid}" in truce "${tr.id}".`);
+      }
+    }
   }
 
   // Polity gauges

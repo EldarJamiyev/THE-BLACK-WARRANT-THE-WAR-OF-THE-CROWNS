@@ -74,12 +74,14 @@ import {
   renderDilemmaModalHTML,
   renderBattleAftermathModalHTML,
   renderOverlandSiegeModalHTML,
+  renderPeaceConferenceModalHTML,
   renderCampaignEndingModalHTML,
   renderFrontierInterceptionModalHTML,
   renderAudioMixerModalHTML,
   renderChronicleBookModalHTML,
   renderCharacterDossierModalHTML,
   renderAtlasOverlayControlsHTML,
+  renderMapLegendHTML,
   renderLocationDossierPanelHTML,
   renderWildernessCellPanelHTML,
   renderLocationBrowserPanelHTML,
@@ -371,7 +373,7 @@ class BlackWarrantApp {
             return { ok: true, settlementId: payload.settlementId || 'blackthorne_keep' };
           case 'select_lens':
             this.setLens(payload.lensId || 'political');
-            return { ok: true, lensId: this.mapRenderer?.activeLens };
+            return { ok: true, lensId: this.mapRenderer?.lens };
           case 'open_parley':
             this.openParleyStage(payload.characterId || 'aliya_jamiyeva');
             return { ok: true, characterId: payload.characterId || 'aliya_jamiyeva' };
@@ -766,6 +768,7 @@ class BlackWarrantApp {
 
     // Map lenses
     document.getElementById('mapLensGrid').innerHTML = renderMapLensesHTML(this.mapRenderer.lens);
+    this.syncMapLegendUI(this.mapRenderer.lens);
 
     // Topbar clock & speed buttons
     document.getElementById('btnPauseClock').addEventListener('click', (e) => { e.currentTarget.blur(); this.toggleClockPause(); });
@@ -1594,8 +1597,73 @@ class BlackWarrantApp {
         const res = this.sim.enqueueCommand({ type: 'SIEGE_OPERATION', settlementId: actEl.dataset.id, operationType: actEl.dataset.op });
         if (res?.message) this.showFeedback(res.message);
         this._drawerActionTaken = true;
+        this.markMapDirty();
         this.renderDrawer();
         if (this.activeSettlement) this.renderActiveSettlementHub();
+        if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
+      } else if (action === 'declare-war' || action === 'declare-war-form') {
+        audio.playWarHorn();
+        const targetPolityId = action === 'declare-war-form'
+          ? (document.getElementById('declareWarPolitySelect')?.value || 'hollow_crown')
+          : (actEl.dataset.polity || actEl.dataset.id);
+        const cbId = action === 'declare-war-form'
+          ? (document.getElementById('declareWarCbSelect')?.value || 'border_claim')
+          : (targetPolityId === 'hollow_crown' ? 'hollow_crown_suppression' : 'border_claim');
+        const res = this.sim.enqueueCommand({ type: 'DECLARE_WAR', defenderPolityId: targetPolityId, casusBelli: cbId });
+        if (res?.message) this.showFeedback(res.message);
+        this.markMapDirty();
+        this.renderDrawer();
+        if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
+        this.refreshHUD();
+      } else if (action === 'open-peace-conference') {
+        audio.playClick();
+        const warId = actEl.dataset.warId || this.sim.state.livingRealm?.activeWars?.[0]?.id;
+        this.openPeaceConferenceModal(warId);
+      } else if (action === 'set-peace-type') {
+        audio.playClick();
+        if (this.peaceDraft) {
+          this.peaceDraft.peaceType = actEl.dataset.peaceType || 'negotiated';
+          if (this.peaceDraft.peaceType === 'white_peace') {
+            this.peaceDraft.cedeHoldings = [];
+            this.peaceDraft.warReparationsSM = 0;
+          }
+          this.renderPeaceConferenceModal();
+        }
+      } else if (action === 'toggle-peace-holding') {
+        audio.playClick();
+        const hid = actEl.dataset.holdingId;
+        if (this.peaceDraft && hid) {
+          const list = new Set(this.peaceDraft.cedeHoldings || []);
+          if (list.has(hid)) list.delete(hid);
+          else list.add(hid);
+          this.peaceDraft.cedeHoldings = [...list];
+          this.renderPeaceConferenceModal();
+        }
+      } else if (action === 'set-peace-reparations') {
+        audio.playClick();
+        if (this.peaceDraft) {
+          this.peaceDraft.warReparationsSM = Number(actEl.dataset.amount || 0);
+          this.renderPeaceConferenceModal();
+        }
+      } else if (action === 'toggle-peace-captives') {
+        audio.playClick();
+        if (this.peaceDraft) {
+          this.peaceDraft.releaseCaptives = !this.peaceDraft.releaseCaptives;
+          this.renderPeaceConferenceModal();
+        }
+      } else if (action === 'ratify-peace-settlement') {
+        audio.playSealStamp();
+        const warId = actEl.dataset.warId || this.peaceDraft?.warId;
+        const res = this.sim.enqueueCommand({ type: 'PROPOSE_PEACE', warId, terms: { ...(this.peaceDraft || {}), proposerPolityId: 'garamov_domain' } });
+        if (res?.message) this.showFeedback(res.message);
+        if (res?.ok) {
+          this.peaceDraft = null;
+          this.closeModal();
+        }
+        this.markMapDirty();
+        this.renderDrawer();
+        if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
+        this.refreshHUD();
       } else if (action === 'adjudicate-captives') {
         audio.playClick();
         const res = this.sim.enqueueCommand({ type: 'ADJUDICATE_CAPTIVES', ruling: actEl.dataset.ruling });
@@ -1967,15 +2035,15 @@ class BlackWarrantApp {
           this.closeModal();
         }
         this.refreshHUD();
-      } else if (action === 'open-siege-modal') {
-        audio.playClick();
-        this.openOverlandSiegeModal(actEl.dataset.location || this.activeSettlement?.id);
       } else if (action === 'start-siege') {
         audio.playWarHorn();
         const locId = actEl.dataset.location || this.activeSettlement?.id || this.sim.state.logistics.playerParty.locationId;
-        this.sim.enqueueCommand({ type: 'START_SIEGE', settlementId: locId });
+        const res = this.sim.enqueueCommand({ type: 'START_SIEGE', settlementId: locId });
+        if (res?.message) this.showFeedback(res.message);
+        this.markMapDirty();
         if (this.activeSettlement) this.renderActiveSettlementHub();
-        else this.openOverlandSiegeModal(locId);
+        else if (res?.ok) this.openOverlandSiegeModal(locId);
+        if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
       } else if (action === 'advance-siege-works') {
         audio.playSealStamp();
         const locId = actEl.dataset.location || this.activeSettlement?.id || this.sim.state.logistics.playerParty.locationId;
@@ -2188,8 +2256,15 @@ class BlackWarrantApp {
         const rec = await loadGameSlot(actEl.dataset.slot);
         if (rec?.ok && rec.data) {
           this.sim.importSnapshot(rec.data);
+          if (this.mapRenderer?.terrainBaker) {
+            this.mapRenderer.terrainBaker.polityOverlayKey = '';
+            this.mapRenderer.terrainBaker.overviewKey = '';
+            this.mapRenderer.terrainBaker.fogMaskKey = '';
+          }
+          this.markMapDirty();
           this.showFeedback(`Loaded chronicle: ${rec.label || rec.slotId}`);
           this.refreshHUD();
+          this.refreshOutlinerOnly();
         } else {
           this.showFeedback(rec?.error || `Could not load chronicle slot ${actEl.dataset.slot}.`);
         }
@@ -2901,7 +2976,7 @@ class BlackWarrantApp {
       if (e.key === 'F5') { e.preventDefault(); this.quickSave(); return; }
 
       const k = e.key.toLowerCase();
-      // Map lenses Q W E R T Y O U H K F (all 11 lenses bound)
+      // Map lenses Q W E R T Y O U H K F Z X G (all 14 lenses bound, zero RPG hotkey conflicts)
       const lensMap = {
         q: 'political',
         w: 'locations_24k',
@@ -2913,7 +2988,10 @@ class BlackWarrantApp {
         u: 'electors',
         h: 'terrain',
         k: 'weather',
-        f: 'fog_of_war'
+        f: 'fog_of_war',
+        z: 'wars_occupation',
+        x: 'diplomacy',
+        g: 'claims_dejure'
       };
       if (!e.altKey && !e.ctrlKey && !e.metaKey && lensMap[k]) { this.setLens(lensMap[k]); return; }
 
@@ -2941,10 +3019,52 @@ class BlackWarrantApp {
     });
   }
 
+  syncMapLegendUI(lensId) {
+    const id = lensId || this.mapRenderer?.lens || 'political';
+    const hudBox = document.getElementById('mapLegendBox');
+    if (hudBox) hudBox.innerHTML = renderMapLegendHTML(id, true);
+    const outBox = document.getElementById('outlinerLegendHost');
+    if (outBox) outBox.innerHTML = renderMapLegendHTML(id, false);
+    document.querySelectorAll('#quickLensBar .quick-lens-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lens === id);
+    });
+  }
+
+  openPeaceConferenceModal(warId) {
+    const wars = this.sim?.state?.livingRealm?.activeWars || [];
+    const war = wars.find(w => w.id === warId) || wars[0] || null;
+    if (!war) {
+      this.showFeedback('No active declared war requires a Peace Conference.');
+      return;
+    }
+    const occupied = Object.values(this.sim.state.livingRealm?.settlementStates || {})
+      .filter(st => st.occupation?.occupierPolityId === 'garamov_domain' && st.occupation?.warId === war.id)
+      .map(st => st.id);
+    this.peaceDraft = {
+      warId: war.id,
+      peaceType: 'negotiated',
+      cedeHoldings: occupied,
+      warReparationsSM: 0,
+      releaseCaptives: false,
+      truceDays: 360
+    };
+    this.renderPeaceConferenceModal();
+  }
+
+  renderPeaceConferenceModal() {
+    if (!this.peaceDraft) return;
+    const modal = document.getElementById('modalBackdrop');
+    if (!modal) return;
+    modal.innerHTML = renderPeaceConferenceModalHTML(this.sim, this.peaceDraft.warId, this.peaceDraft);
+    modal.classList.add('open');
+  }
+
   setLens(lensId) {
     this.mapRenderer.lens = lensId;
     this.markMapDirty();
-    document.getElementById('mapLensGrid').innerHTML = renderMapLensesHTML(lensId);
+    const grid = document.getElementById('mapLensGrid');
+    if (grid) grid.innerHTML = renderMapLensesHTML(lensId);
+    this.syncMapLegendUI(lensId);
   }
 
   toggleClockPause() {
@@ -3044,6 +3164,7 @@ class BlackWarrantApp {
 
   captureAtlasCameraSnapshot() {
     if (!this.mapRenderer) return null;
+    const outlinerBody = document.querySelector('#rightOutliner .outliner-body');
     this.atlasCameraSnapshot = {
       camX: this.mapRenderer.camX,
       camY: this.mapRenderer.camY,
@@ -3051,8 +3172,12 @@ class BlackWarrantApp {
       targetCamY: this.mapRenderer.targetCamY ?? this.mapRenderer.camY,
       scale: this.mapRenderer.scale,
       targetScale: this.mapRenderer.targetScale ?? this.mapRenderer.scale,
-      activeLens: this.mapRenderer.activeLens,
-      selectedSettlementId: this.mapRenderer.selectedSettlementId
+      lens: this.mapRenderer.lens,
+      overlayToggles: this.mapRenderer.overlayToggles ? { ...this.mapRenderer.overlayToggles } : null,
+      selectedSettlementId: this.mapRenderer.selectedSettlementId,
+      selectedLocationDossierId: this.selectedLocationDossierId || this.mapRenderer.selectedSettlementId || null,
+      selectedWildernessLocId: this.selectedWildernessLocId ?? null,
+      activeOutlinerTab: outlinerBody?.dataset?.activeTab || 'all'
     };
     return this.atlasCameraSnapshot;
   }
@@ -3066,8 +3191,20 @@ class BlackWarrantApp {
     this.mapRenderer.targetCamY = snap.targetCamY;
     this.mapRenderer.scale = snap.scale;
     this.mapRenderer.targetScale = snap.targetScale;
-    if (snap.activeLens) this.mapRenderer.activeLens = snap.activeLens;
+    if (snap.lens) this.setLens(snap.lens);
+    if (snap.overlayToggles && this.mapRenderer.overlayToggles) {
+      this.mapRenderer.overlayToggles = { ...snap.overlayToggles };
+    }
     this.mapRenderer.selectedSettlementId = snap.selectedSettlementId;
+    this.selectedWildernessLocId = snap.selectedSettlementId ? null : (snap.selectedWildernessLocId ?? null);
+    if (snap.selectedLocationDossierId) {
+      this.selectedLocationDossierId = snap.selectedLocationDossierId;
+      this.refreshLocationDossierOnly();
+    }
+    const outlinerBody = document.querySelector('#rightOutliner .outliner-body');
+    if (outlinerBody && snap.activeOutlinerTab) {
+      outlinerBody.dataset.activeTab = snap.activeOutlinerTab;
+    }
     this.markMapDirty();
     return true;
   }
@@ -3151,9 +3288,13 @@ class BlackWarrantApp {
     const canvas = document.getElementById('l5SettlementCanvas');
     if (!canvas) return;
     this.l5Controller = new L5LivingSettlementController(canvas, this.sim, settlementId, {
-      onOpenParley: (charId, districtLabel) => {
+      onOpenParley: (charId, districtLabel, opts = {}) => {
         audio.playClick();
-        this.showFeedback(`Approaching ${charId.replace(/_/g, ' ')} at ${districtLabel}…`);
+        if (opts.remoteCourier) {
+          this.showFeedback(`Sending sealed courier dispatch to ${charId.replace(/_/g, ' ')} at ${districtLabel} (Eldar is away on campaign)…`);
+        } else {
+          this.showFeedback(`Approaching ${charId.replace(/_/g, ' ')} at ${districtLabel}…`);
+        }
         this.openParleyStage(charId);
       },
       onOpenCouncil: () => {
@@ -4180,6 +4321,17 @@ class BlackWarrantApp {
       btn.classList.toggle('active', !this.sim.state.meta.paused && Number(btn.dataset.speed) === this.sim.state.meta.speed);
     });
     this.updateAudienceBellUI();
+  }
+
+  refreshLocationDossierOnly() {
+    const locHost = document.getElementById('locationDossierHost');
+    if (!locHost) return;
+    if (this.selectedWildernessLocId !== null && this.selectedWildernessLocId >= 0) {
+      locHost.innerHTML = renderWildernessCellPanelHTML(this.world, this.selectedWildernessLocId, this.sim);
+    } else {
+      const targetId = this.selectedLocationDossierId || this.mapRenderer?.selectedSettlementId || 'blackthorne_keep';
+      locHost.innerHTML = renderLocationDossierPanelHTML(this.sim, targetId);
+    }
   }
 
   refreshOutlinerOnly(browserOnly = false, includeBrowser = true) {
