@@ -78,19 +78,19 @@ export const CASUS_BELLI_CATALOG = Object.freeze({
   }
 });
 
-const INITIAL_POLITY_RULERS = Object.freeze({
+export const INITIAL_POLITY_RULERS = Object.freeze({
   garamov_domain: { rulerId: 'eldar_garamov', rulerName: 'Grand Duke Eldar Garamov', heirId: 'aliya_jamiyeva', liegePolityId: null },
-  garam: { rulerId: 'rovan_iii', rulerName: 'King Rovan III', heirId: null, liegePolityId: null },
+  garam: { rulerId: 'rovan_iii', rulerName: 'King Rovan III', heirId: 'amara_garam', liegePolityId: null },
   valedorn: { rulerId: 'isolde_valemont', rulerName: 'Queen Isolde Valemont', heirId: null, liegePolityId: null },
-  ashen: { rulerId: 'darius_varkhan', rulerName: 'Emperor Darius Varkhan', heirId: null, liegePolityId: null },
-  steppe: { rulerId: 'tumen_khan', rulerName: 'Khagan of the Steppe', heirId: null, liegePolityId: null },
-  avarran: { rulerId: 'avarran_emperor', rulerName: 'High Sovereign of Avarran', heirId: null, liegePolityId: null },
-  ordel: { rulerId: 'elsbeth_goldmere', rulerName: 'Countess Elsbeth Goldmere', heirId: null, liegePolityId: null },
-  skeld: { rulerId: 'jarl_skeld', rulerName: 'High Jarl of Skeld', heirId: null, liegePolityId: null },
-  thornwald: { rulerId: 'margrave_thornwald', rulerName: 'Lord of Thornwald', heirId: null, liegePolityId: null },
+  ashen: { rulerId: 'darius_varkhan', rulerName: 'Emperor Darius Varkhan', heirId: 'nadir_varkhan', liegePolityId: null },
+  steppe: { rulerId: 'arslan_temur', rulerName: 'Great Khan Arslan Temur', heirId: 'saran_temur', liegePolityId: null },
+  avarran: { rulerId: 'yseld_avarenne', rulerName: 'Empress Yseld Avarenne', heirId: 'corin_avarenne', liegePolityId: null },
+  ordel: { rulerId: 'talia_ordel', rulerName: 'Empress Talia Ordel', heirId: null, liegePolityId: null },
+  skeld: { rulerId: 'ysra_hald', rulerName: 'Sea-Empress Ysra Hald', heirId: 'eira_hald', liegePolityId: null },
+  thornwald: { rulerId: 'maelin_thornhart', rulerName: 'Empress Maelin Thornhart', heirId: 'orren_thornhart', liegePolityId: null },
   veyrmark: { rulerId: 'othmar_veyrmark', rulerName: 'Grand Duke Othmar of Veyrmark', heirId: null, liegePolityId: null },
-  lumenhold: { rulerId: 'aurelian_ix', rulerName: 'Arch-Prelate Aurelian IX', heirId: null, liegePolityId: null },
-  marcher: { rulerId: 'marquess_north', rulerName: 'Marquess of the Northern Marches', heirId: null, liegePolityId: null },
+  lumenhold: { rulerId: 'aurelian_ix', rulerName: 'Pontiff-King Aurelian IX', heirId: null, liegePolityId: null },
+  marcher: { rulerId: 'dragomir_vukovic', rulerName: 'Voivode Dragomir Vuković', heirId: null, liegePolityId: null },
   hollow_crown: { rulerId: 'vhalzareth', rulerName: 'Vhalzareth (The Hollow Crown)', heirId: null, liegePolityId: null }
 });
 
@@ -209,6 +209,7 @@ export function ensureTerritorialState(state, graph = null) {
       if (pp.liegePolityId === undefined) pp.liegePolityId = defaults.liegePolityId;
     }
   }
+  if (!Array.isArray(lr.pendingPeaceOffers)) lr.pendingPeaceOffers = [];
 
   return lr;
 }
@@ -610,6 +611,63 @@ export function recordWarBattleOutcome(state, locationId, winnerPolityId, loserP
   return war;
 }
 
+function _allocateOccupyingGarrison(state, occupierPolityId, requested) {
+  const desired = Math.max(40, Math.round(Number(requested || 80)));
+  if (occupierPolityId !== 'garamov_domain' || !state?.logistics) {
+    return { assigned: desired, source: null };
+  }
+  const log = state.logistics;
+  const df = log.domainForces;
+  const bb = log.blackBanner;
+  let fromDomainGarrison = 0;
+  let fromBlackBanner = 0;
+  let rem = desired;
+
+  // Prefer drawing from Domain permanent fort garrisons (canonical 250) first, preserving at least 60 home fort guards
+  if (df && Number.isFinite(df.fortGarrisons)) {
+    const availDom = Math.max(0, Math.floor(df.fortGarrisons - 60));
+    fromDomainGarrison = Math.min(rem, availDom);
+    if (fromDomainGarrison > 0) {
+      df.fortGarrisons -= fromDomainGarrison;
+      rem -= fromDomainGarrison;
+    }
+  }
+  // Remainder drawn from mobilized Black Banner field cadre, preserving at least 40 escorts with Eldar
+  if (rem > 0 && bb && Number.isFinite(bb.mobilizedStrength)) {
+    const availBb = Math.max(0, Math.floor(bb.mobilizedStrength - 40));
+    fromBlackBanner = Math.min(rem, availBb);
+    if (fromBlackBanner > 0) {
+      bb.mobilizedStrength -= fromBlackBanner;
+      rem -= fromBlackBanner;
+    }
+  }
+  const actual = Math.max(20, fromDomainGarrison + fromBlackBanner);
+  return {
+    assigned: actual,
+    source: { fromDomainGarrison, fromBlackBanner }
+  };
+}
+
+function _returnOccupyingGarrison(state, occRecord, survivalRatio = 1.0) {
+  if (!occRecord || occRecord.occupierPolityId !== 'garamov_domain' || !occRecord.garrisonSource || !state?.logistics) {
+    return;
+  }
+  const src = occRecord.garrisonSource;
+  const log = state.logistics;
+  const bb = log.blackBanner;
+  const df = log.domainForces;
+  const retBb = Math.max(0, Math.round((src.fromBlackBanner || 0) * survivalRatio));
+  const retDom = Math.max(0, Math.round((src.fromDomainGarrison || 0) * survivalRatio));
+  if (bb && retBb > 0) {
+    const maxSworn = bb.totalSworn || 1000;
+    bb.mobilizedStrength = Math.min(maxSworn, (bb.mobilizedStrength || 0) + retBb);
+  }
+  if (df && retDom > 0 && Number.isFinite(df.fortGarrisons)) {
+    df.fortGarrisons = Math.min(400, (df.fortGarrisons || 0) + retDom);
+  }
+  occRecord.garrisonSource = { fromDomainGarrison: 0, fromBlackBanner: 0 };
+}
+
 /**
  * Establish temporary military occupation after siege surrender or victorious assault.
  * Legal owner (ownerPolityId) is NEVER mutated here — only ratified peace transfers title.
@@ -651,13 +709,21 @@ export function establishMilitaryOccupation(state, graph, settlementId, occupier
     if (decl.ok) war = decl.war;
   }
 
-  const garrisonAssigned = Math.max(40, Math.round(Number(options.garrisonAssigned ?? Math.min(240, Math.max(60, Math.round((node.fortLevel || 2) * 45))))));
+  const prevOcc = st ? st.occupation : lr.generatedTerritorialOverrides[node.id]?.occupation;
+  if (prevOcc) {
+    _returnOccupyingGarrison(state, prevOcc, 0.55);
+  }
+
+  const requestedGarrison = Math.max(40, Math.round(Number(options.garrisonAssigned ?? Math.min(240, Math.max(60, Math.round((node.fortLevel || 2) * 45))))));
+  const alloc = _allocateOccupyingGarrison(state, occupierPolityId, requestedGarrison);
+  const garrisonAssigned = alloc.assigned;
   const occRecord = {
     occupierPolityId,
     warId: war?.id || options.warId || null,
     startedDay: currentDay,
     method: options.method || 'negotiated_surrender',
     garrisonAssigned,
+    garrisonSource: alloc.source,
     resistancePct: options.method === 'negotiated_surrender' ? 18 : 34,
     battleId: options.battleId || null
   };
@@ -717,6 +783,10 @@ export function liberateOrRecaptureHolding(state, graph, settlementId, actorPoli
   }
 
   if (actorPolityId === legalOwnerId) {
+    if (prevOcc) {
+      const survival = options.method === 'ai_recapture' || options.method === 'partisan_uprising' ? 0.65 : 1.0;
+      _returnOccupyingGarrison(state, prevOcc, survival);
+    }
     if (st) {
       st.underSiege = false;
       st.controllerPolityId = legalOwnerId;
@@ -943,6 +1013,7 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
     const newOwner = evalRes.proposerId;
 
     if (st) {
+      if (st.occupation) _returnOccupyingGarrison(state, st.occupation, 1.0);
       st.ownerPolityId = newOwner;
       st.controllerPolityId = newOwner;
       st.occupation = null;
@@ -952,6 +1023,9 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
       st.unrest = clamp((st.unrest || 18) + 6, 0, 100);
       if (!st.claims.includes(prevOwner)) st.claims.push(prevOwner);
     } else {
+      if (lr.generatedTerritorialOverrides[hid]?.occupation) {
+        _returnOccupyingGarrison(state, lr.generatedTerritorialOverrides[hid].occupation, 1.0);
+      }
       lr.generatedTerritorialOverrides[hid] = {
         ...(lr.generatedTerritorialOverrides[hid] || {}),
         ownerPolityId: newOwner,
@@ -982,6 +1056,7 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
   for (const st of Object.values(lr.settlementStates)) {
     if (st.occupation && st.occupation.warId === war.id && !cededSet.has(st.id)) {
       const prevOccId = st.occupation.occupierPolityId;
+      _returnOccupyingGarrison(state, st.occupation, 1.0);
       st.controllerPolityId = st.ownerPolityId;
       st.occupation = null;
       st.underSiege = false;
@@ -996,6 +1071,7 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
   }
   for (const [gid, ov] of Object.entries(lr.generatedTerritorialOverrides)) {
     if (ov.occupation && ov.occupation.warId === war.id && !cededSet.has(gid)) {
+      _returnOccupyingGarrison(state, ov.occupation, 1.0);
       ov.controllerPolityId = ov.ownerPolityId;
       ov.occupation = null;
     }
@@ -1293,5 +1369,182 @@ export function applyPolitySuccessionOrVassalage(state, graph, polityId, options
     rulerName: pp.rulerName,
     liegePolityId: pp.liegePolityId,
     message: `${pp.name} authority updated (${changes.join(', ')}).`
+  };
+}
+
+/**
+ * Reinforce (+delta) or Recall (-delta) troops on an occupied holding using grounded
+ * Domain/Black Banner manpower pools (strictly conserving total manpower).
+ */
+export function adjustOccupationGarrison(state, graph, settlementId, delta, actorPolityId = 'garamov_domain') {
+  const lr = ensureTerritorialState(state, graph);
+  const st = lr.settlementStates?.[settlementId];
+  const ov = !st ? lr.generatedTerritorialOverrides?.[settlementId] : null;
+  const occ = st ? st.occupation : ov?.occupation;
+  if (!occ) return { ok: false, reason: `${settlementId} is not currently under military occupation.` };
+  if (occ.occupierPolityId !== actorPolityId) {
+    return { ok: false, reason: `Only occupying authority (${occ.occupierPolityId}) may adjust this garrison.` };
+  }
+
+  const req = Math.round(Number(delta || 0));
+  if (!req) return { ok: false, reason: 'Specify a non-zero garrison adjustment.' };
+  const log = state.logistics;
+  const bb = log?.blackBanner;
+  const df = log?.domainForces;
+  if (!occ.garrisonSource) occ.garrisonSource = { fromDomainGarrison: 0, fromBlackBanner: 0 };
+
+  let applied = 0;
+  if (req > 0) {
+    let rem = req;
+    if (actorPolityId === 'garamov_domain' && df && Number.isFinite(df.fortGarrisons)) {
+      const takeDom = Math.min(rem, Math.max(0, Math.floor(df.fortGarrisons - 60)));
+      if (takeDom > 0) {
+        df.fortGarrisons -= takeDom;
+        occ.garrisonSource.fromDomainGarrison = (occ.garrisonSource.fromDomainGarrison || 0) + takeDom;
+        rem -= takeDom;
+        applied += takeDom;
+      }
+    }
+    if (rem > 0 && actorPolityId === 'garamov_domain' && bb && Number.isFinite(bb.mobilizedStrength)) {
+      const takeBb = Math.min(rem, Math.max(0, Math.floor(bb.mobilizedStrength - 40)));
+      if (takeBb > 0) {
+        bb.mobilizedStrength -= takeBb;
+        occ.garrisonSource.fromBlackBanner = (occ.garrisonSource.fromBlackBanner || 0) + takeBb;
+        rem -= takeBb;
+        applied += takeBb;
+      }
+    }
+    if (applied <= 0) {
+      return { ok: false, reason: 'No surplus Domain garrison or Black Banner field troops available to detach.' };
+    }
+    occ.garrisonAssigned = (occ.garrisonAssigned || 0) + applied;
+    if (st) st.garrisonStrength = (st.garrisonStrength || 0) + applied;
+    else if (ov) ov.garrisonStrength = (ov.garrisonStrength || 0) + applied;
+    bumpTerritorialRevision(state);
+    return {
+      ok: true,
+      applied,
+      garrisonStrength: st ? st.garrisonStrength : ov?.garrisonStrength,
+      message: `Reinforced occupying garrison at ${st?.name || settlementId} by +${applied} troops (now ${st ? st.garrisonStrength : ov?.garrisonStrength}).`
+    };
+  }
+
+  // Recall (-delta) while keeping minimum 40 watchmen on the ramparts
+  const curStrength = st ? (st.garrisonStrength || occ.garrisonAssigned || 0) : (ov?.garrisonStrength || occ.garrisonAssigned || 0);
+  const maxRecall = Math.max(0, curStrength - 40);
+  const wantRecall = Math.min(Math.abs(req), maxRecall);
+  if (wantRecall <= 0) {
+    return { ok: false, reason: 'Occupying garrison is already at the 40-troop minimum holding watch.' };
+  }
+  let rem = wantRecall;
+  const retBb = Math.min(rem, occ.garrisonSource.fromBlackBanner || 0);
+  if (retBb > 0 && bb) {
+    bb.mobilizedStrength = Math.min(bb.totalSworn || 1000, (bb.mobilizedStrength || 0) + retBb);
+    occ.garrisonSource.fromBlackBanner -= retBb;
+    rem -= retBb;
+    applied += retBb;
+  }
+  const retDom = Math.min(rem, occ.garrisonSource.fromDomainGarrison || 0);
+  if (retDom > 0 && df && Number.isFinite(df.fortGarrisons)) {
+    df.fortGarrisons = Math.min(400, (df.fortGarrisons || 0) + retDom);
+    occ.garrisonSource.fromDomainGarrison -= retDom;
+    rem -= retDom;
+    applied += retDom;
+  }
+  // If any remaining recallable troops were created prior to source tracking, return cleanly to Domain fort garrisons
+  if (rem > 0 && df && Number.isFinite(df.fortGarrisons)) {
+    df.fortGarrisons = Math.min(400, (df.fortGarrisons || 0) + rem);
+    applied += rem;
+  }
+  occ.garrisonAssigned = Math.max(40, (occ.garrisonAssigned || curStrength) - applied);
+  if (st) st.garrisonStrength = Math.max(40, curStrength - applied);
+  else if (ov) ov.garrisonStrength = Math.max(40, curStrength - applied);
+  bumpTerritorialRevision(state);
+  return {
+    ok: true,
+    applied: -applied,
+    garrisonStrength: st ? st.garrisonStrength : ov?.garrisonStrength,
+    message: `Recalled ${applied} occupying troops from ${st?.name || settlementId} back to active reserves (garrison now ${st ? st.garrisonStrength : ov?.garrisonStrength}).`
+  };
+}
+
+/**
+ * Evaluate and execute CALL_ALLY_TO_WAR for an active declared war.
+ */
+export function callAllyToWar(state, graph, warId, allyPolityId, callerPolityId = 'garamov_domain') {
+  const lr = ensureTerritorialState(state, graph);
+  const war = lr.activeWars.find(w => w.id === warId && w.status === 'active');
+  if (!war) return { ok: false, reason: 'Active war not found.' };
+  if (!POLITY_BY_ID.has(allyPolityId)) return { ok: false, reason: `Unknown polity "${allyPolityId}".` };
+  if (war.attackers.includes(allyPolityId) || war.defenders.includes(allyPolityId)) {
+    return { ok: false, duplicate: true, reason: `${POLITY_BY_ID.get(allyPolityId)?.name || allyPolityId} is already a belligerent in ${war.name}.` };
+  }
+  const callerIsAttacker = war.attackers.includes(callerPolityId);
+  const callerIsDefender = war.defenders.includes(callerPolityId);
+  if (!callerIsAttacker && !callerIsDefender) {
+    return { ok: false, reason: 'Only an active belligerent may issue a Call to Arms.' };
+  }
+
+  const pacts = lr.diplomaticPacts || [];
+  const hasAlliance = pacts.some(p =>
+    p.status === 'active'
+    && ['alliance', 'defensive_pact', 'mutual_mountain_defence'].includes(p.type)
+    && Array.isArray(p.parties) && p.parties.includes(callerPolityId) && p.parties.includes(allyPolityId)
+  );
+  if (!hasAlliance) {
+    return { ok: false, reason: `${POLITY_BY_ID.get(allyPolityId)?.name || allyPolityId} holds no active Alliance or Mutual Defence pact with you.` };
+  }
+
+  const enemySide = callerIsAttacker ? war.defenders : war.attackers;
+  const enemyPolId = enemySide[0];
+  if (enemySide.some(eid => hasActiveTruce(state, allyPolityId, eid))) {
+    return { ok: false, reason: `${POLITY_BY_ID.get(allyPolityId)?.name || allyPolityId} is bound by an active truce with the opposing belligerent.` };
+  }
+
+  const allyPol = lr.polityPolitics?.[allyPolityId] || {};
+  const callerPol = lr.polityPolitics?.[callerPolityId] || {};
+  const base = callerIsDefender ? 60 : 48;
+  const legitBonus = Math.round(((callerPol.legitimacy ?? 75) - 55) * 0.45);
+  const exhPenalty = Math.round((allyPol.warExhaustion ?? 10) * 0.55);
+  const score = base + legitBonus - exhPenalty;
+  const allyName = POLITY_BY_ID.get(allyPolityId)?.name || allyPolityId;
+  if (score < 50) {
+    return {
+      ok: false,
+      accepted: false,
+      score,
+      reason: `${allyName} declined the Call to Arms (score ${score}/50 — war exhaustion ${Math.round(allyPol.warExhaustion ?? 10)}%).`
+    };
+  }
+
+  if (callerIsAttacker) war.attackers.push(allyPolityId);
+  else war.defenders.push(allyPolityId);
+
+  const currentDay = getCurrentDay(state);
+  if (enemyPolId) {
+    const existingWarPact = pacts.find(p =>
+      p.status === 'active' && p.type === 'war' && Array.isArray(p.parties) && p.parties.includes(allyPolityId) && p.parties.includes(enemyPolId)
+    );
+    if (!existingWarPact) {
+      pacts.push({
+        id: `pact_war_ally_${war.id}_${allyPolityId}`,
+        type: 'war',
+        label: `Allied Entry into ${war.name}`,
+        parties: [allyPolityId, enemyPolId],
+        status: 'active',
+        signedDay: currentDay,
+        expiresDay: null,
+        terms: `${allyName} honored its sworn alliance to join ${war.name}.`
+      });
+    }
+  }
+  bumpTerritorialRevision(state);
+  return {
+    ok: true,
+    accepted: true,
+    score,
+    warId: war.id,
+    allyPolityId,
+    message: `${allyName} honored its alliance and entered ${war.name} (acceptance ${score}/50).`
   };
 }

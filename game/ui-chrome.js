@@ -7,6 +7,7 @@ import { MAP_LENSES } from './map-renderer.js';
 import { storyCardBridge } from './story-card-bridge.js';
 import { renderHeraldicBannerHTML } from './heraldry.js';
 import { compute30DayForecast, computeSupplyWarningTier } from './economy.js';
+import { computeTerritorialFiscalImpact } from './territorial-engine.js';
 import { t, formatCanonicalNumber } from './i18n.js';
 
 export function esc(v) {
@@ -102,7 +103,7 @@ export function renderTopMetrics(sim) {
   const bb = s.logistics.blackBanner;
   const electorsFor = sim.getElectorSupportCount();
   const grain = Math.round(s.economy.grainStoresT);
-  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter));
+  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'));
   const grainWeeks = forecast.daysUntilGrainDeficit !== null
     ? Math.max(0, Math.round(forecast.daysUntilGrainDeficit / 7))
     : Math.max(0, Math.round((grain / Math.max(1, forecast.grossDailyGrainBurnT || 17)) / 7));
@@ -151,7 +152,7 @@ export function renderTopAlertRibbon(sim) {
   }
 
   const grain = Math.round(s.economy?.grainStoresT || 0);
-  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter));
+  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'));
   const supplyWarn = computeSupplyWarningTier(s.economy, s.logistics, Boolean(s.weather?.isWinter));
   const grainDays = forecast.daysUntilGrainDeficit !== null
     ? Math.max(0, Math.round(forecast.daysUntilGrainDeficit))

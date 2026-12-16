@@ -13,6 +13,8 @@
 import { ART_ASSETS, CANON_CHARACTERS, CANON_SETTLEMENTS, POLITIES, formatArtUrl, resolveLocationId } from './canon-data.js';
 import { generateWorldScaleManifest } from './world-scale-manifest.js';
 import { getDirectedRelationship } from './living-realm.js';
+import { selectTerritorialStatus } from './territorial-engine.js';
+import { buildTooltipDataForTarget } from './ui/tooltip-engine.js';
 import { computeHoveredRoutePreview } from './province-graph.js';
 import {
   GameSimulation,
@@ -75,6 +77,7 @@ import {
   renderBattleAftermathModalHTML,
   renderOverlandSiegeModalHTML,
   renderPeaceConferenceModalHTML,
+  renderFieldEngagementModalHTML,
   renderCampaignEndingModalHTML,
   renderFrontierInterceptionModalHTML,
   renderAudioMixerModalHTML,
@@ -1169,6 +1172,15 @@ class BlackWarrantApp {
           this.selectedWildernessLocId = null;
           this.mapRenderer.selectedSettlementId = set.id;
           this.selectedLocationDossierId = set.id;
+          if (this.mapRenderer.lens === 'diplomacy') {
+            const terr = selectTerritorialStatus(this.sim.state, set.id, this.sim.graph);
+            const clickedPol = terr?.legalOwnerId || set.polityId || 'garamov_domain';
+            if (this.mapRenderer.selectedDiplomacyPolityId !== clickedPol) {
+              this.mapRenderer.selectedDiplomacyPolityId = clickedPol;
+              this.syncMapLegendUI('diplomacy');
+              this.markMapDirty();
+            }
+          }
           const outliner = document.getElementById('rightOutliner');
           if (outliner && outliner.classList.contains('collapsed')) {
             outliner.classList.remove('collapsed');
@@ -1186,6 +1198,15 @@ class BlackWarrantApp {
             audio.playClick();
             this.selectedWildernessLocId = locId;
             this.mapRenderer.selectedSettlementId = null;
+            if (this.mapRenderer.lens === 'diplomacy' && this.mapRenderer.terrainBaker) {
+              const dyn = this.mapRenderer.terrainBaker.resolveDynamicPolityForLoc(locId, this.sim);
+              const polObj = POLITIES[dyn?.ownerIdx ?? 0];
+              if (polObj && this.mapRenderer.selectedDiplomacyPolityId !== polObj.id) {
+                this.mapRenderer.selectedDiplomacyPolityId = polObj.id;
+                this.syncMapLegendUI('diplomacy');
+                this.markMapDirty();
+              }
+            }
             const outliner = document.getElementById('rightOutliner');
             if (outliner && outliner.classList.contains('collapsed')) {
               outliner.classList.remove('collapsed');
@@ -1276,7 +1297,9 @@ class BlackWarrantApp {
     const day = this.sim?.state?.meta?.totalDaysElapsed || 0;
     const season = this.sim?.state?.weather?.season || '';
     const permits = (this.sim?.state?.politics?.domainPermits || []).join(',');
-    const key = `${partyLoc}->${targetId}:${day}:${season}:${permits}`;
+    const terrRev = this.sim?.state?.livingRealm?.territorialRevision ?? 1;
+    const warsCount = (this.sim?.state?.livingRealm?.activeWars || []).length;
+    const key = `${partyLoc}->${targetId}:${day}:${season}:${permits}:tr${terrRev}:w${warsCount}`;
     if (this._routePreviewCache.has(key)) return this._routePreviewCache.get(key);
     const preview = computeHoveredRoutePreview(this.sim, targetId);
     if (this._routePreviewCache.size > 48) {
@@ -1303,10 +1326,15 @@ class BlackWarrantApp {
     if (settlement) {
       const route = !this.dragState ? this.getMemoizedRoutePreview(settlement.id) : null;
       this.setHoveredRoutePreview(route);
-      const pol = POLITIES.find(p => p.id === settlement.polityId);
+      const terr = this.sim?.state ? selectTerritorialStatus(this.sim.state, settlement.id, this.sim.graph) : null;
+      const tipModel = this.sim?.state ? buildTooltipDataForTarget(this.sim, { metric: 'map_holding', locationId: settlement.id }) : null;
+      const liveOwnerId = terr?.legalOwnerId || settlement.polityId || 'garamov_domain';
+      const pol = POLITIES.find(p => p.id === liveOwnerId);
+      const ownerName = terr?.legalOwnerName || pol?.name || liveOwnerId;
       const isCanon = settlement.isCanonical !== false;
       const artSrc = settlement.art ? formatArtUrl(settlement.art) : (isCanon && pol?.art ? formatArtUrl(pol.art) : '');
-      const bannerSrc = `./assets/banners/thumb/${encodeURIComponent(settlement.polityId || 'garamov_domain')}.webp`;
+      const bannerSrc = `./assets/banners/thumb/${encodeURIComponent(liveOwnerId)}.webp`;
+      const occBannerSrc = terr?.isOccupied && terr?.occupierId ? `./assets/banners/thumb/${encodeURIComponent(terr.occupierId)}.webp` : '';
       const tagLabel = isCanon ? '' : ' · Generated';
       const terrRaw = String(settlement.terrain || settlement.kind || '').toLowerCase();
       const hasWaterAngle = settlement.waterAngleDeg != null && Number.isFinite(Number(settlement.waterAngleDeg));
@@ -1320,39 +1348,60 @@ class BlackWarrantApp {
               ? 'Alpine Pass'
               : (settlement.elevationM >= 1800 ? 'Highland Seat' : 'Inland Holding');
       const elevStr = settlement.elevationM != null ? ` · ${Math.round(settlement.elevationM)} m` : '';
-      const readLine = `${settlement.name}, ${settlement.kind} in ${pol?.name || settlement.polityId}, population ${(settlement.population || 0).toLocaleString()}. ${settlement.description || ''}`;
+      const statusPills = [
+        terr?.underSiege ? `<span class="mht-badge warn">UNDER SIEGE (Day ${terr.activeSiege?.daysElapsed ?? 0})</span>` : '',
+        terr?.isOccupied ? `<span class="mht-badge warn">OCCUPIED BY ${escAttr(terr.occupierName)}</span>` : ''
+      ].filter(Boolean).join(' ');
+      const garrisonRow = tipModel?.rows?.find(r => r.label === 'Garrison');
+      const garrisonTxt = garrisonRow ? ` · Garrison ${garrisonRow.value}` : '';
+      const disruptedRoute = (this.sim?.state?.livingRealm?.tradeRoutes || []).find(
+        r => Array.isArray(r.nodes) && r.nodes.includes(settlement.id) && (r.status === 'blockaded' || r.status === 'disrupted')
+      );
+      const extraWarning = disruptedRoute
+        ? `<span class="mht-route warn">Trade disrupted: ${escAttr(disruptedRoute.name || disruptedRoute.id)} (${escAttr(disruptedRoute.status)})</span>`
+        : (this.sim?.state?.weather?.isWinter && (terrRaw.includes('pass') || (settlement.elevationM || 0) >= 1600)
+          ? `<span class="mht-route warn">Winter snowfront: mountain march speed reduced</span>`
+          : '');
+      const readLine = `${settlement.name}, ${settlement.kind}, legal owner ${ownerName}${terr?.isOccupied ? `, currently occupied by ${terr.occupierName}` : ''}, population ${(settlement.population || 0).toLocaleString()}. ${settlement.description || ''}`;
       const routeNote = route
         ? `<span class="mht-route ${route.legalWarning || route.bridgeWarning ? 'warn' : ''}">March: ${route.totalKm} km · ~${route.estimatedDays}d · ${route.grainCostT}t grain${route.bridgeWarning ? ` · ${escAttr(route.bridgeWarning)}` : ''}${route.legalWarning ? ` · ${escAttr(route.legalWarning)}` : ''}</span>`
         : '';
       if (el) {
         el.innerHTML = `
-          <div class="hover-readout-flex">
+          <div class="hover-readout-flex" data-legal-owner="${escAttr(liveOwnerId)}"${terr?.isOccupied ? ` data-occupier="${escAttr(terr.occupierId)}"` : ''}>
             ${artSrc ? `<img class="hover-readout-thumb" src="${escAttr(artSrc)}" alt="${escAttr(settlement.name)}" referrerPolicy="no-referrer">` : ''}
             <div style="flex:1;min-width:0">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
                 <strong>${escAttr(settlement.name)}</strong>
                 <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(settlement.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
               </div>
-              <span style="color:var(--ink-muted)">${escAttr(pol?.shortName || settlement.polityId)} · ${escAttr(hydroTag)}${tagLabel} · Pop ${(settlement.population || 0).toLocaleString()}${elevStr}</span>
+              <span style="color:var(--ink-muted)">${escAttr(pol?.shortName || ownerName)} · ${escAttr(hydroTag)}${tagLabel} · Pop ${(settlement.population || 0).toLocaleString()}${elevStr}</span>
+              ${statusPills ? `<div style="margin-top:2px;display:flex;flex-wrap:wrap;gap:4px">${statusPills}</div>` : ''}
               ${routeNote}
+              ${extraWarning}
             </div>
           </div>
         `;
       }
       if (tip && clientX != null && clientY != null && !this.dragState && !this.isModalCoveringMap()) {
         tip.innerHTML = `
-          <div class="mht-row">
-            <img class="mht-banner" src="${escAttr(bannerSrc)}" alt="" onerror="this.style.display='none'">
+          <div class="mht-row" data-legal-owner="${escAttr(liveOwnerId)}"${terr?.isOccupied ? ` data-occupier="${escAttr(terr.occupierId)}"` : ''}>
+            <div style="display:flex;flex-direction:column;gap:2px;flex-shrink:0">
+              <img class="mht-banner" src="${escAttr(bannerSrc)}" alt="${escAttr(ownerName)}" onerror="this.style.display='none'">
+              ${occBannerSrc ? `<img class="mht-banner" style="width:18px;height:18px;border:1px solid #d94c4c" src="${escAttr(occBannerSrc)}" alt="${escAttr(terr.occupierName)}" onerror="this.style.display='none'">` : ''}
+            </div>
             <div style="min-width:0">
               <strong>${escAttr(settlement.name)}</strong>
-              <small>${escAttr(pol?.name || settlement.polityId)} · ${escAttr(hydroTag)}</small>
-              <span class="mht-stats tabular">Pop ${(settlement.population || 0).toLocaleString()}${settlement.fortLevel ? ` · Fort Lvl ${settlement.fortLevel}` : ''}${elevStr}</span>
+              <small>Legal Owner: ${escAttr(ownerName)} · ${escAttr(hydroTag)}</small>
+              ${statusPills ? `<div style="margin:2px 0;display:flex;flex-wrap:wrap;gap:4px">${statusPills}</div>` : ''}
+              <span class="mht-stats tabular">Pop ${(settlement.population || 0).toLocaleString()}${settlement.fortLevel ? ` · Fort Lvl ${settlement.fortLevel}` : ''}${escAttr(garrisonTxt)}${elevStr}</span>
               ${routeNote}
+              ${extraWarning}
             </div>
           </div>
         `;
-        const x = Math.min(window.innerWidth - 275, Math.max(66, clientX + 16));
-        const y = Math.min(window.innerHeight - 125, Math.max(58, clientY + 14));
+        const x = Math.min(window.innerWidth - 295, Math.max(66, clientX + 16));
+        const y = Math.min(window.innerHeight - 148, Math.max(58, clientY + 14));
         tip.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         tip.classList.add('visible');
         tip.setAttribute('aria-hidden', 'false');
@@ -1364,36 +1413,42 @@ class BlackWarrantApp {
       const route = (info?.isNavigable && info?.id && !this.dragState) ? this.getMemoizedRoutePreview(info.id) : null;
       this.setHoveredRoutePreview(route);
       if (info) {
+        const dyn = this.mapRenderer?.terrainBaker?.resolveDynamicPolityForLoc?.(locId, this.sim) || null;
+        const livePol = dyn ? POLITIES[dyn.ownerIdx] : null;
+        const occPol = (dyn && dyn.occIdx >= 0 && dyn.occIdx !== dyn.ownerIdx) ? POLITIES[dyn.occIdx] : null;
+        const liveOwnerId = livePol?.id || info.polityId || 'garamov_domain';
+        const liveOwnerName = livePol?.name || info.polityName || liveOwnerId;
+        const occNote = occPol ? ` · Occupied by ${occPol.name}` : '';
         const catTag = info.isNavigable ? (info.isCanonical ? 'Canon Seat' : 'Generated Site') : 'Wilderness';
-        const readLine = `${info.name} in ${info.regionName || info.polityName}. Terrain: ${info.terrain}.`;
+        const readLine = `${info.name} in ${liveOwnerName}${occNote}. Terrain: ${info.terrain}.`;
         const routeNote = route
           ? `<span class="mht-route ${route.legalWarning || route.bridgeWarning ? 'warn' : ''}">March: ${route.totalKm} km · ~${route.estimatedDays}d · ${route.grainCostT}t grain</span>`
           : '';
         if (el) {
           el.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px" data-legal-owner="${escAttr(liveOwnerId)}">
               <strong>${escAttr(info.name)}</strong>
               <button type="button" class="rp-mini-btn" data-action="read-text" data-label="${escAttr(info.name)}" data-read-text="${escAttr(readLine)}" title="Read location aloud">🔊</button>
             </div>
-            <span style="color:var(--ink-muted)">${escAttr(info.polityName)} · ${escAttr(info.regionName || info.region)} · ${escAttr(info.terrain)} (${catTag})</span>
+            <span style="color:var(--ink-muted)">${escAttr(liveOwnerName)}${escAttr(occNote)} · ${escAttr(info.regionName || info.region)} · ${escAttr(info.terrain)} (${catTag})</span>
             ${routeNote}
           `;
         }
         if (tip && clientX != null && clientY != null && !this.dragState && !this.isModalCoveringMap() && info.terrain !== 'Coastal Sea') {
-          const bannerSrc = `./assets/banners/thumb/${encodeURIComponent(info.polityId || 'garamov_domain')}.webp`;
+          const bannerSrc = `./assets/banners/thumb/${encodeURIComponent(liveOwnerId)}.webp`;
           tip.innerHTML = `
-            <div class="mht-row">
+            <div class="mht-row" data-legal-owner="${escAttr(liveOwnerId)}">
               <img class="mht-banner" src="${escAttr(bannerSrc)}" alt="" onerror="this.style.display='none'">
               <div style="min-width:0">
                 <strong>${escAttr(info.name)}</strong>
-                <small>${escAttr(info.polityName)} · ${escAttr(info.regionName || info.region)}</small>
+                <small>${escAttr(liveOwnerName)}${escAttr(occNote)} · ${escAttr(info.regionName || info.region)}</small>
                 <span class="mht-stats">${escAttr(info.terrain)} · ${catTag}</span>
                 ${routeNote}
               </div>
             </div>
           `;
-          const x = Math.min(window.innerWidth - 275, Math.max(66, clientX + 16));
-          const y = Math.min(window.innerHeight - 125, Math.max(58, clientY + 14));
+          const x = Math.min(window.innerWidth - 285, Math.max(66, clientX + 16));
+          const y = Math.min(window.innerHeight - 135, Math.max(58, clientY + 14));
           tip.style.transform = `translate3d(${x}px, ${y}px, 0)`;
           tip.classList.add('visible');
           tip.setAttribute('aria-hidden', 'false');
@@ -1619,6 +1674,59 @@ class BlackWarrantApp {
         audio.playClick();
         const warId = actEl.dataset.warId || this.sim.state.livingRealm?.activeWars?.[0]?.id;
         this.openPeaceConferenceModal(warId);
+      } else if (action === 'call-ally-to-war') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({
+          type: 'CALL_ALLY_TO_WAR',
+          warId: actEl.dataset.warId,
+          allyPolityId: actEl.dataset.allyId
+        });
+        if (res?.message) this.showFeedback(res.message);
+        this.markMapDirty();
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'adjust-occupation-garrison') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({
+          type: 'ADJUST_OCCUPATION_GARRISON',
+          locationId: actEl.dataset.location,
+          delta: Number(actEl.dataset.delta || 0)
+        });
+        if (res?.message) this.showFeedback(res.message);
+        this.markMapDirty();
+        if (this.activeSettlement) this.renderActiveSettlementHub();
+        if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
+        this.refreshHUD();
+      } else if (action === 'accept-peace-offer' || action === 'reject-peace-offer') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({
+          type: 'RESPOND_PEACE_OFFER',
+          offerId: actEl.dataset.offerId,
+          decision: action === 'accept-peace-offer' ? 'accept' : 'reject'
+        });
+        if (res?.message) this.showFeedback(res.message);
+        this.markMapDirty();
+        this.renderDrawer();
+        if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
+        this.refreshHUD();
+      } else if (action === 'engagement-tactical') {
+        audio.playWarHorn();
+        const locId = actEl.dataset.location || this.sim.state.logistics?.pendingFieldEngagement?.locationId || 'blackfen';
+        const scenId = actEl.dataset.scenario || 'blackfen_bridge';
+        this.sim.enqueueCommand({ type: 'RESOLVE_FIELD_ENGAGEMENT', mode: 'tactical_resolved' });
+        this.closeModal();
+        this.launchTacticalBattle(scenId, locId);
+      } else if (action === 'engagement-defend' || action === 'engagement-withdraw') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({
+          type: 'RESOLVE_FIELD_ENGAGEMENT',
+          mode: action === 'engagement-defend' ? 'defend_ramparts' : 'withdraw'
+        });
+        this.closeModal();
+        if (res?.message) this.showFeedback(res.message);
+        this.markMapDirty();
+        if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
+        this.refreshHUD();
       } else if (action === 'set-peace-type') {
         audio.playClick();
         if (this.peaceDraft) {
@@ -3021,10 +3129,13 @@ class BlackWarrantApp {
 
   syncMapLegendUI(lensId) {
     const id = lensId || this.mapRenderer?.lens || 'political';
+    const focalPolityId = this.mapRenderer?.selectedDiplomacyPolityId || 'garamov_domain';
+    const focalPolityName = POLITIES.find(p => p.id === focalPolityId)?.name || focalPolityId;
+    const opts = id === 'diplomacy' ? { focalPolityId, focalPolityName } : {};
     const hudBox = document.getElementById('mapLegendBox');
-    if (hudBox) hudBox.innerHTML = renderMapLegendHTML(id, true);
+    if (hudBox) hudBox.innerHTML = renderMapLegendHTML(id, true, opts);
     const outBox = document.getElementById('outlinerLegendHost');
-    if (outBox) outBox.innerHTML = renderMapLegendHTML(id, false);
+    if (outBox) outBox.innerHTML = renderMapLegendHTML(id, false, opts);
     document.querySelectorAll('#quickLensBar .quick-lens-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lens === id);
     });
@@ -3056,6 +3167,17 @@ class BlackWarrantApp {
     const modal = document.getElementById('modalBackdrop');
     if (!modal) return;
     modal.innerHTML = renderPeaceConferenceModalHTML(this.sim, this.peaceDraft.warId, this.peaceDraft);
+    modal.classList.add('open');
+  }
+
+  openFieldEngagementModal() {
+    const eng = this.sim?.state?.logistics?.pendingFieldEngagement;
+    if (!eng || eng.resolved) return;
+    const modal = document.getElementById('modalBackdrop');
+    if (!modal || modal.classList.contains('open')) return;
+    this.sim.state.meta.paused = true;
+    this.refreshClockUI();
+    modal.innerHTML = renderFieldEngagementModalHTML(this.sim);
     modal.classList.add('open');
   }
 
@@ -3291,11 +3413,15 @@ class BlackWarrantApp {
       onOpenParley: (charId, districtLabel, opts = {}) => {
         audio.playClick();
         if (opts.remoteCourier) {
-          this.showFeedback(`Sending sealed courier dispatch to ${charId.replace(/_/g, ' ')} at ${districtLabel} (Eldar is away on campaign)…`);
+          const pLocId = this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep';
+          const plan = this.sim?.graph?.findPath?.(pLocId, settlementId, { polityId: 'garamov_domain', hasDomainPermit: true });
+          const etaDays = Math.max(1, Math.ceil((plan?.totalKm || 120) / 55));
+          this.showFeedback(`Opened Sealed Courier Dispatch to ${charId.replace(/_/g, ' ')} at ${districtLabel} (Courier ETA ~${etaDays}d)…`);
+          this.openParleyStage(charId, { remoteDispatch: true, courierEtaDays: etaDays, remoteSettlementId: settlementId });
         } else {
           this.showFeedback(`Approaching ${charId.replace(/_/g, ' ')} at ${districtLabel}…`);
+          this.openParleyStage(charId);
         }
-        this.openParleyStage(charId);
       },
       onOpenCouncil: () => {
         audio.playClick();
@@ -3345,23 +3471,31 @@ class BlackWarrantApp {
     }
   }
 
-  openParleyStage(charId) {
+  openParleyStage(charId, opts = {}) {
     if (this.activeSettlement) {
       this._returnToSettlement = this.activeSettlement;
     }
     this.activeSettlement = null;
     this.activeParley = this.roleplay.openParley(charId);
+    if (opts?.remoteDispatch && this.activeParley) {
+      this.activeParley.remoteDispatch = true;
+      this.activeParley.courierEtaDays = Math.max(1, Number(opts.courierEtaDays || 2));
+      this.activeParley.remoteSettlementId = opts.remoteSettlementId || 'blackthorne_keep';
+    }
     this.notifyOnboardingAction('open_parley');
     this.activeStance = 'sovereign_law';
     audio.requestContextualMusic({ characterId: charId, polityId: this.activeParley?.character?.polityId });
     if (audio.atmosphereEnabled) {
       audio.startAmbience('great_hall_hearth_air');
     }
+    const openingSpeech = opts?.remoteDispatch
+      ? `[Sealed Courier Dispatch · ~${Math.max(1, Number(opts.courierEtaDays || 2))}d transit] ${this.activeParley.speech}`
+      : this.activeParley.speech;
     this.parleyTranscript = [{
       speaker: this.activeParley.character.name,
-      text: this.activeParley.speech,
+      text: openingSpeech,
       emotion: { primary: this.activeParley.character.toneTag || 'composed', intensity: 0.6 },
-      variants: [this.activeParley.speech],
+      variants: [openingSpeech],
       variantIdx: 0
     }];
     this.parleyThought = null;
@@ -4405,6 +4539,9 @@ class BlackWarrantApp {
     }
     if (this.activeSettlement && (dirtyMask & (DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_SELECTION))) {
       this.renderActiveSettlementHub();
+    }
+    if (this.sim?.state?.logistics?.pendingFieldEngagement && !this.sim.state.logistics.pendingFieldEngagement.resolved) {
+      this.openFieldEngagementModal();
     }
   }
 

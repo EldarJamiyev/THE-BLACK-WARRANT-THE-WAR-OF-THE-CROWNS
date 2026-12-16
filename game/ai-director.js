@@ -21,7 +21,10 @@ import {
 } from './living-realm.js';
 import {
   selectTerritorialStatus,
-  liberateOrRecaptureHolding
+  liberateOrRecaptureHolding,
+  establishMilitaryOccupation,
+  arePolitiesAtWar,
+  validateSiegePreconditions
 } from './territorial-engine.js';
 
 export function createInitialAutonomousParties(graph) {
@@ -208,7 +211,32 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
         const targetId = p.missionTargetId;
         const playerHere = state.logistics?.playerParty?.locationId === targetId;
         const terr = selectTerritorialStatus(state, targetId, graph);
-        if (!playerHere && terr && (terr.isOccupied || terr.underSiege) && terr.legalOwnerId === p.polityId) {
+        if (playerHere && terr && (terr.isOccupied || terr.underSiege) && arePolitiesAtWar(state, 'garamov_domain', p.polityId)) {
+          const day = (state.meta?.totalDaysElapsed || 0) + 1;
+          if (!state.logistics.pendingFieldEngagement || state.logistics.pendingFieldEngagement.resolved) {
+            state.logistics.pendingFieldEngagement = {
+              id: `relief_clash_${p.id}_${targetId}_d${day}`,
+              kind: 'relief_clash',
+              locationId: targetId,
+              locationName: terr.name || targetId,
+              enemyPartyId: p.id,
+              enemyPartyName: p.name,
+              enemyPolityId: p.polityId,
+              enemyStrength: Math.max(120, Math.round(p.strength || 280)),
+              playerStrength: Math.max(40, Math.round(state.logistics?.blackBanner?.mobilizedStrength || 200)),
+              day,
+              resolved: false
+            };
+          }
+          notifications.push({
+            kind: 'field_engagement',
+            id: `relief_clash_${targetId}`,
+            title: `Relief Army Clash at ${terr.name}: ${p.name}`,
+            summary: `${p.name} (${p.strength || 280} troops) has arrived at ${terr.name} to break your hold. Command a Pure-2D relief battle, defend the ramparts, or order a tactical withdrawal.`,
+            senderPolity: p.polityId,
+            locationId: targetId
+          });
+        } else if (!playerHere && terr && (terr.isOccupied || terr.underSiege) && terr.legalOwnerId === p.polityId) {
           const libRes = liberateOrRecaptureHolding(state, graph, targetId, p.polityId, { method: 'ai_recapture' });
           if (libRes.ok) {
             recordTerritorialCausalEvent(state, graph, {
@@ -230,8 +258,110 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
         }
         continue;
       }
+      if (p.mission === 'offensive_siege' && p.missionTargetId && p.currentNodeId === p.missionTargetId && !p.missionResolved && state) {
+        p.missionResolved = true;
+        const targetId = p.missionTargetId;
+        const playerHere = state.logistics?.playerParty?.locationId === targetId;
+        const terr = selectTerritorialStatus(state, targetId, graph);
+        const targetCtrl = terr?.controllerId || terr?.legalOwnerId;
+        if (terr && targetCtrl && arePolitiesAtWar(state, p.polityId, targetCtrl)) {
+          if (playerHere && targetCtrl === 'garamov_domain') {
+            const day = (state.meta?.totalDaysElapsed || 0) + 1;
+            if (!state.logistics.pendingFieldEngagement || state.logistics.pendingFieldEngagement.resolved) {
+              state.logistics.pendingFieldEngagement = {
+                id: `off_clash_${p.id}_${targetId}_d${day}`,
+                kind: 'relief_clash',
+                locationId: targetId,
+                locationName: terr.name || targetId,
+                enemyPartyId: p.id,
+                enemyPartyName: p.name,
+                enemyPolityId: p.polityId,
+                enemyStrength: Math.max(120, Math.round(p.strength || 320)),
+                playerStrength: Math.max(40, Math.round(state.logistics?.blackBanner?.mobilizedStrength || 200)),
+                day,
+                resolved: false
+              };
+            }
+            notifications.push({
+              kind: 'field_engagement',
+              id: `ai_off_clash_${targetId}`,
+              title: `Hostile Advance on ${terr.name}: ${p.name}`,
+              summary: `${p.name} (${p.strength || 320} troops) arrived before ${terr.name} while Eldar holds the walls.`,
+              senderPolity: p.polityId,
+              locationId: targetId
+            });
+          } else {
+            const pre = validateSiegePreconditions(state, graph, targetId, { attackerPolityId: p.polityId, attackerStrength: p.strength || 320 });
+            if (pre.ok) {
+              if (!state.logistics.activeSieges) state.logistics.activeSieges = {};
+              const node = graph.getNode(targetId);
+              const siegeRec = {
+                targetId,
+                targetName: terr.name || targetId,
+                attackerPolityId: p.polityId,
+                defenderPolityId: targetCtrl,
+                warId: pre.activeWar?.id || null,
+                startedDay: (state.meta?.totalDaysElapsed || 0) + 1,
+                daysElapsed: 0,
+                wallIntegrityPct: 100,
+                defenderGranaryDays: Math.max(14, Math.min(45, (node?.fortLevel || 2) * 8)),
+                defenderGarrison: terr.garrisonStrength || 180,
+                attackerStrength: p.strength || 320,
+                active: true,
+                status: 'besieging'
+              };
+              state.logistics.activeSieges[targetId] = siegeRec;
+              if (!state.logistics.activeSiege) state.logistics.activeSiege = siegeRec;
+              if (state.livingRealm?.settlementStates?.[targetId]) {
+                state.livingRealm.settlementStates[targetId].underSiege = true;
+              }
+              notifications.push({
+                kind: 'military',
+                id: `ai_siege_${targetId}`,
+                title: `${p.name} Besieges ${terr.name}`,
+                summary: `${p.name} (${p.strength || 320} troops) invested ${terr.name} in an active overland siege.`,
+                senderPolity: p.polityId,
+                locationId: targetId
+              });
+            } else if ((graph.getNode(targetId)?.fortLevel ?? 1) < 2) {
+              const occ = establishMilitaryOccupation(state, graph, targetId, p.polityId, { method: 'unfortified_capture' });
+              if (occ.ok) {
+                notifications.push({
+                  kind: 'military',
+                  id: `ai_occ_${targetId}`,
+                  title: `${p.name} Occupied ${terr.name}`,
+                  summary: occ.message,
+                  senderPolity: p.polityId,
+                  locationId: targetId
+                });
+              }
+            }
+          }
+        }
+        continue;
+      }
       if (p.payload && !p.payloadDelivered) {
         p.payloadDelivered = true;
+        if (p.payload.kind === 'ai_peace_offer' && state?.livingRealm) {
+          if (!Array.isArray(state.livingRealm.pendingPeaceOffers)) state.livingRealm.pendingPeaceOffers = [];
+          const exists = state.livingRealm.pendingPeaceOffers.some(o => o.warId === p.payload.warId && o.status === 'pending');
+          if (!exists) {
+            state.livingRealm.pendingPeaceOffers.push({
+              id: p.payload.offerId || `offer_${p.payload.warId}_d${(state.meta?.totalDaysElapsed || 0) + 1}`,
+              warId: p.payload.warId,
+              offeringPolityId: p.payload.offeringPolityId,
+              offeringPolityName: p.payload.offeringPolityName,
+              rulerName: p.payload.rulerName,
+              peaceType: p.payload.peaceType || 'negotiated',
+              cedeHoldings: p.payload.cedeHoldings || [],
+              warReparationsSM: p.payload.warReparationsSM || 0,
+              truceDays: p.payload.truceDays || 360,
+              arrivedDay: (state.meta?.totalDaysElapsed || 0) + 1,
+              status: 'pending',
+              summary: p.payload.summary
+            });
+          }
+        }
         notifications.push({
           kind: 'courier',
           id: p.payload.type,
@@ -1291,6 +1421,121 @@ export function tickDailyFactionAI(state, graph, rng) {
           stance: 'hostile'
         });
         events.push(`${ownerPol?.name || ownerPolId} dispatched a relief column from ${startNode?.name || startId} to recapture ${st.name}.`);
+      }
+    }
+
+    // 1C. Offensive AI War Columns & Courier-Delivered AI Peace Offers
+    const activeWars = state.livingRealm?.activeWars || [];
+    for (const war of activeWars) {
+      if (!war || war.status !== 'active') continue;
+      // Evaluate courier-delivered AI Peace Offer when opposing AI belligerent is losing or exhausted
+      const playerIsAttacker = war.attackers.includes('garamov_domain');
+      const playerIsDefender = war.defenders.includes('garamov_domain');
+      if (playerIsAttacker || playerIsDefender) {
+        const enemyId = playerIsAttacker ? war.primaryDefender : war.primaryAttacker;
+        const playerAdvantage = playerIsAttacker ? (war.warScore || 0) : -(war.warScore || 0);
+        const enemyPol = POLITIES.find(p => p.id === enemyId);
+        const enemyPolit = state.livingRealm?.polityPolitics?.[enemyId];
+        const enemyExhaustion = Number(enemyPolit?.warExhaustion || 10);
+        const cooldownOk = !war.lastAiPeaceOfferDay || (currentDay - war.lastAiPeaceOfferDay) >= 30;
+        const alreadyPending = (state.livingRealm.pendingPeaceOffers || []).some(o => o.warId === war.id && o.status === 'pending')
+          || state.parties.some(pt => pt.payload?.kind === 'ai_peace_offer' && pt.payload?.warId === war.id && !pt.payloadDelivered);
+        if (enemyId && enemyId !== 'hollow_crown' && cooldownOk && !alreadyPending && (playerAdvantage >= 35 || enemyExhaustion >= 65)) {
+          const occByPlayer = Object.values(lrStates)
+            .filter(x => x.occupation?.occupierPolityId === 'garamov_domain' && x.occupation?.warId === war.id && x.ownerPolityId === enemyId)
+            .map(x => x.id);
+          const offerCede = occByPlayer.slice(0, 2);
+          const startId = enemyPol?.capitalId || 'valedorn_city';
+          const destId = state.logistics?.playerParty?.locationId || 'blackthorne_keep';
+          const plan = graph.findPath(startId, destId, { polityId: enemyId, hasDomainPermit: true, isWinter });
+          if (plan && Array.isArray(plan.path) && plan.path.length > 1) {
+            const startNode = graph.getNode(startId);
+            const offerRuler = enemyPolit?.rulerName || enemyPol?.name || enemyId;
+            const summary = offerCede.length
+              ? `${offerRuler} of ${enemyPol?.name || enemyId} dispatches sealed peace terms offering to cede ${offerCede.map(id => lrStates[id]?.name || id).join(', ')} plus 400 SM reparations for a 360-day sworn truce.`
+              : `${offerRuler} of ${enemyPol?.name || enemyId} proposes an honorable White Peace and 360-day sworn truce.`;
+            war.lastAiPeaceOfferDay = currentDay;
+            state.parties.push({
+              id: `courier_peace_${war.id}_d${currentDay}`,
+              name: `${enemyPol?.shortName || enemyId} Peace Envoy`,
+              archetype: 'courier',
+              polityId: enemyId,
+              color: '#d9bc7a',
+              strength: 12,
+              speedKmDay: MARCH_RATES_KM_DAY.courier || 55,
+              startNodeId: startId,
+              homeNodeId: startId,
+              currentNodeId: startId,
+              locationId: startId,
+              targetNodeId: destId,
+              route: plan.path,
+              routeIndex: 0,
+              edgeProgressKm: 0,
+              x: startNode?.x || 5600,
+              y: startNode?.y || 3200,
+              payloadDelivered: false,
+              payload: {
+                kind: 'ai_peace_offer',
+                id: `ai_peace_offer_${war.id}`,
+                offerId: `offer_${war.id}_d${currentDay}`,
+                warId: war.id,
+                offeringPolityId: enemyId,
+                offeringPolityName: enemyPol?.name || enemyId,
+                rulerName: offerRuler,
+                peaceType: offerCede.length ? 'negotiated' : 'white_peace',
+                cedeHoldings: offerCede,
+                warReparationsSM: offerCede.length ? 400 : 0,
+                truceDays: 360,
+                title: `Sealed Peace Offer from ${enemyPol?.name || enemyId}`,
+                summary,
+                senderPolity: enemyId
+              }
+            });
+            events.push(`${enemyPol?.name || enemyId} dispatched a sealed peace envoy to Eldar (ETA ~${Math.max(1, Math.ceil((plan.totalKm || 300) / 55))}d).`);
+          }
+        }
+
+        // Offensive AI war column against an undefended enemy border holding when exhaustion is low
+        const enemyColumnExists = state.parties.some(pt =>
+          pt && pt.polityId === enemyId && (pt.mission === 'offensive_siege' || pt.mission === 'recapture_holding') && !pt.missionResolved
+        );
+        if (enemyId && !enemyColumnExists && enemyExhaustion < 60 && (currentDay - (war.startedDay || 1)) >= 6 && currentDay % 7 === 0) {
+          const enemyStart = enemyPol?.capitalId;
+          const borderTarget = Object.values(lrStates).find(x =>
+            x.controllerPolityId === 'garamov_domain' && !x.underSiege && x.id !== 'blackthorne_keep'
+            && (x.id === 'frostgate' || x.id === 'greybridge' || x.id === 'rimegard' || x.ownerPolityId === enemyId)
+          );
+          if (enemyStart && borderTarget && enemyStart !== borderTarget.id) {
+            const offPlan = graph.findPath(enemyStart, borderTarget.id, { polityId: enemyId, hasDomainPermit: true, isWinter });
+            if (offPlan && offPlan.path.length > 1) {
+              const sNode = graph.getNode(enemyStart);
+              state.parties.push({
+                id: `ai_off_${enemyId}_${borderTarget.id}_d${currentDay}`,
+                name: `${enemyPol?.name || enemyId} Vanguard`,
+                archetype: 'army',
+                polityId: enemyId,
+                color: enemyPol?.color || '#8c3b3b',
+                strength: 320,
+                speedKmDay: MARCH_RATES_KM_DAY.army || 32,
+                startNodeId: enemyStart,
+                homeNodeId: enemyStart,
+                currentNodeId: enemyStart,
+                locationId: enemyStart,
+                targetNodeId: borderTarget.id,
+                route: offPlan.path,
+                routeIndex: 0,
+                edgeProgressKm: 0,
+                x: sNode?.x || 5600,
+                y: sNode?.y || 3200,
+                mission: 'offensive_siege',
+                missionTargetId: borderTarget.id,
+                missionResolved: false,
+                stance: 'hostile'
+              });
+              events.push(`${enemyPol?.name || enemyId} marched an offensive column toward ${borderTarget.name}.`);
+            }
+          }
+        }
       }
     }
   }

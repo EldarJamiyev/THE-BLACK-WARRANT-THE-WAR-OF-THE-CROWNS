@@ -113,6 +113,7 @@ import {
   resolveVeyraGrainResponse
 } from './living-realm.js';
 import { executePlayerGovernanceAction } from './governed-continent.js';
+import { compactSnapshotObject, expandSnapshotObject } from './save-compactor.js';
 import { captureAuthoredEventOutcome } from './authored-event-consequences.js';
 import {
   ensureTerritorialState,
@@ -127,7 +128,10 @@ import {
   tickWarsTrucesAndOccupationDaily,
   applyPolitySuccessionOrVassalage,
   computeTerritorialFiscalImpact,
-  bumpTerritorialRevision
+  bumpTerritorialRevision,
+  adjustOccupationGarrison,
+  callAllyToWar,
+  arePolitiesAtWar
 } from './territorial-engine.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
@@ -2222,6 +2226,140 @@ export class GameSimulation {
         break;
       }
 
+      case 'CALL_ALLY_TO_WAR': {
+        const res = callAllyToWar(s, this.graph, cmd.warId, cmd.allyPolityId, cmd.callerPolityId || 'garamov_domain');
+        commandApplied = Boolean(res.ok);
+        isDuplicate = Boolean(res.duplicate);
+        feedback = res.message || res.reason;
+        if (res.ok) {
+          recordTerritorialCausalEvent(s, this.graph, {
+            type: 'CALL_ALLY_TO_WAR',
+            title: `Call to Arms Honored: ${cmd.allyPolityId}`,
+            summary: res.message,
+            originNodeId: s.logistics?.playerParty?.locationId || 'blackthorne_keep',
+            affectedEntities: ['garamov_domain', cmd.allyPolityId],
+            stateMutations: [`activeWars.${cmd.warId}.allies+=${cmd.allyPolityId}`]
+          });
+          this.logChronicle('War Diplomacy', res.message);
+          this.markDirty(DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE);
+        }
+        break;
+      }
+
+      case 'ADJUST_OCCUPATION_GARRISON': {
+        const res = adjustOccupationGarrison(s, this.graph, cmd.settlementId || cmd.locationId, cmd.delta, 'garamov_domain');
+        commandApplied = Boolean(res.ok);
+        feedback = res.message || res.reason;
+        if (res.ok) {
+          this.logChronicle('Occupation', res.message);
+          this.markDirty(DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_ECONOMY);
+        }
+        break;
+      }
+
+      case 'RESOLVE_FIELD_ENGAGEMENT': {
+        const eng = s.logistics?.pendingFieldEngagement;
+        if (!eng || eng.resolved) {
+          commandApplied = false;
+          feedback = 'No active field engagement awaits resolution.';
+          break;
+        }
+        const mode = cmd.mode || 'defend_ramparts';
+        if (mode === 'withdraw') {
+          eng.resolved = true;
+          eng.outcome = 'withdrew';
+          const fallbackLoc = selectTerritorialStatus(s, 'frostgate', this.graph)?.controllerId === 'garamov_domain'
+            ? 'frostgate'
+            : 'blackthorne_keep';
+          const fNode = this.graph.getNode(fallbackLoc);
+          if (fNode && s.logistics?.playerParty) {
+            s.logistics.playerParty.locationId = fallbackLoc;
+            s.logistics.playerParty.currentNodeId = fallbackLoc;
+            s.logistics.playerParty.x = fNode.x;
+            s.logistics.playerParty.y = fNode.y;
+            s.logistics.playerParty.route = [];
+            s.logistics.playerParty.targetNodeId = null;
+          }
+          const terr = selectTerritorialStatus(s, eng.locationId, this.graph);
+          if (terr && (terr.isOccupied || terr.underSiege) && terr.legalOwnerId === eng.enemyPolityId) {
+            liberateOrRecaptureHolding(s, this.graph, eng.locationId, eng.enemyPolityId, { method: 'ai_recapture' });
+          }
+          recordWarBattleOutcome(s, eng.locationId, eng.enemyPolityId, 'garamov_domain', `${eng.id}_withdraw`);
+          s.logistics.pendingFieldEngagement = null;
+          feedback = `Ordered tactical withdrawal from ${eng.locationName} to ${fNode?.name || fallbackLoc}; ${eng.enemyPartyName} reclaimed the ground.`;
+          this.logChronicle('Military', feedback);
+          this.markDirty(DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_POLITICS | DIRTY_CHRONICLE);
+          break;
+        }
+        if (mode === 'defend_ramparts') {
+          eng.resolved = true;
+          const bb = s.logistics.blackBanner;
+          const playerStr = Math.max(40, bb?.mobilizedStrength || eng.playerStrength || 200);
+          const enemyStr = Math.max(100, eng.enemyStrength || 280);
+          // Eldar's 100/100 peak-human command + fortress rampart advantage (1.45x defensive multiplier)
+          const effectivePlayer = playerStr * (eng.kind === 'relief_clash' ? 1.55 : 1.35);
+          const playerWon = effectivePlayer >= enemyStr;
+          const playerLosses = Math.max(4, Math.min(Math.floor(playerStr * 0.25), Math.round(enemyStr * (playerWon ? 0.06 : 0.16))));
+          if (bb && Number.isFinite(bb.mobilizedStrength)) {
+            bb.mobilizedStrength = Math.max(20, bb.mobilizedStrength - playerLosses);
+            bb.wounded = Math.min(bb.totalSworn || 1000, (bb.wounded || 0) + Math.round(playerLosses * 0.6));
+          }
+          const enemyParty = (s.parties || []).find(pt => pt.id === eng.enemyPartyId);
+          if (enemyParty) {
+            enemyParty.strength = Math.max(0, (enemyParty.strength || enemyStr) - Math.round(enemyStr * (playerWon ? 0.45 : 0.20)));
+            enemyParty.missionResolved = true;
+          }
+          if (playerWon) {
+            recordWarBattleOutcome(s, eng.locationId, 'garamov_domain', eng.enemyPolityId, `${eng.id}_defend`);
+            feedback = `Victory at ${eng.locationName}! Eldar repelled ${eng.enemyPartyName} on the ramparts (${playerLosses} Black Banner casualties; enemy relief shattered).`;
+          } else {
+            recordWarBattleOutcome(s, eng.locationId, eng.enemyPolityId, 'garamov_domain', `${eng.id}_defend`);
+            const terr = selectTerritorialStatus(s, eng.locationId, this.graph);
+            if (terr && terr.isOccupied && terr.legalOwnerId === eng.enemyPolityId) {
+              liberateOrRecaptureHolding(s, this.graph, eng.locationId, eng.enemyPolityId, { method: 'ai_recapture' });
+            }
+            feedback = `Defeat at ${eng.locationName}: ${eng.enemyPartyName} broke the perimeter (${playerLosses} Black Banner casualties).`;
+          }
+          s.logistics.pendingFieldEngagement = null;
+          this.logChronicle('Battle', feedback);
+          this.markDirty(DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_POLITICS | DIRTY_CHRONICLE);
+          break;
+        }
+        // Tactical battle already launched/resolved
+        eng.resolved = true;
+        s.logistics.pendingFieldEngagement = null;
+        feedback = `Field engagement at ${eng.locationName} handed to Tactical War-Table.`;
+        break;
+      }
+
+      case 'RESPOND_PEACE_OFFER': {
+        const offers = s.livingRealm?.pendingPeaceOffers || [];
+        const offer = offers.find(o => o.id === cmd.offerId && o.status === 'pending');
+        if (!offer) {
+          commandApplied = false;
+          feedback = 'Pending AI peace offer not found or already resolved.';
+          break;
+        }
+        if (cmd.decision === 'accept') {
+          offer.status = 'accepted';
+          const res = this.proposePeaceSettlement(offer.warId, {
+            peaceType: offer.peaceType,
+            cedeHoldings: offer.cedeHoldings || [],
+            warReparationsSM: offer.warReparationsSM || 0,
+            truceDays: offer.truceDays || 360,
+            forceAccept: true
+          });
+          commandApplied = Boolean(res.ok);
+          feedback = res.message || res.reason;
+        } else {
+          offer.status = 'rejected';
+          feedback = `Declined the sealed peace proposal from ${offer.offeringPolityName}. Hostilities continue.`;
+          this.logChronicle('War Diplomacy', feedback);
+          this.markDirty(DIRTY_POLITICS | DIRTY_CHRONICLE);
+        }
+        break;
+      }
+
       default: {
         commandApplied = false;
         feedback = `Unsupported command type: ${cmd.type || 'UNKNOWN'}.`;
@@ -2622,6 +2760,87 @@ export class GameSimulation {
         if (!visited.includes(toNode.id)) visited.push(toNode.id);
       }
       this.awardSkillXp('logistics', 4);
+
+      // V2-F13: Grounded neutral-soil trespass diplomatic protest & hostile road interception
+      const terrAtNode = selectTerritorialStatus(this.state, toId, this.graph);
+      const nodeCtrl = terrAtNode?.controllerId || toNode.polityId;
+      if (nodeCtrl && nodeCtrl !== 'garamov_domain' && nodeCtrl !== 'hollow_crown') {
+        const atWarHere = arePolitiesAtWar(this.state, 'garamov_domain', nodeCtrl);
+        const permits = this.state.politics?.domainPermits || [];
+        const pacts = this.state.livingRealm?.diplomaticPacts || [];
+        const hasTransitRight = permits.includes(nodeCtrl) || pacts.some(p =>
+          p.status === 'active'
+          && ['alliance', 'defensive_pact', 'mutual_mountain_defence', 'frontier_charter', 'non_aggression'].includes(p.type)
+          && Array.isArray(p.parties) && p.parties.includes('garamov_domain') && p.parties.includes(nodeCtrl)
+        );
+        if (!atWarHere && !hasTransitRight) {
+          const curDay = (this.state.meta?.totalDaysElapsed || 0) + 1;
+          if (!this.state.politics.trespassProtests) this.state.politics.trespassProtests = {};
+          const lastProtestDay = this.state.politics.trespassProtests[nodeCtrl] || -999;
+          if ((curDay - lastProtestDay) >= 30) {
+            this.state.politics.trespassProtests[nodeCtrl] = curDay;
+            const polObj = POLITIES.find(p => p.id === nodeCtrl);
+            const polName = polObj?.name || nodeCtrl;
+            const rulerId = this.state.livingRealm?.polityPolitics?.[nodeCtrl]?.rulerId;
+            if (rulerId) {
+              recordDirectedRelationshipDelta(this.state, rulerId, 'eldar_garamov', { trust: -4, respect: -2 }, `Armed transit through ${toNode.name} without written frontier writ`, curDay);
+            }
+            const msg = `Frontier Protest: ${polName} issued a formal diplomatic protest against Eldar's armed transit across ${toNode.name} without a written transit writ.`;
+            this.logChronicle('Frontier Protest', msg);
+            this.state.alerts.unshift({
+              id: `trespass_${nodeCtrl}_d${curDay}`,
+              kind: 'diplomacy',
+              title: `Frontier Protest from ${polName}`,
+              summary: msg,
+              senderPolity: nodeCtrl,
+              read: false
+            });
+            if (this.state.alerts.length > 24) this.state.alerts.length = 24;
+          }
+        }
+      }
+
+      // Hostile road interception when Eldar's marching army crosses an active enemy army column
+      if (!this.state.logistics.pendingFieldEngagement || this.state.logistics.pendingFieldEngagement.resolved) {
+        const hostileOnRoad = (this.state.parties || []).find(pt =>
+          pt && pt.archetype === 'army' && !pt.missionResolved && (pt.strength || 0) > 0
+          && pt.currentNodeId === toId
+          && (arePolitiesAtWar(this.state, 'garamov_domain', pt.polityId) || pt.polityId === 'hollow_crown')
+        );
+        if (hostileOnRoad) {
+          const curDay = (this.state.meta?.totalDaysElapsed || 0) + 1;
+          pp.route = [];
+          pp.targetNodeId = null;
+          this.state.logistics.pendingFieldEngagement = {
+            id: `road_clash_${hostileOnRoad.id}_${toId}_d${curDay}`,
+            kind: 'road_clash',
+            locationId: toId,
+            locationName: toNode.name || toId,
+            enemyPartyId: hostileOnRoad.id,
+            enemyPartyName: hostileOnRoad.name,
+            enemyPolityId: hostileOnRoad.polityId,
+            enemyStrength: Math.max(120, Math.round(hostileOnRoad.strength || 260)),
+            playerStrength: Math.max(40, Math.round(this.state.logistics?.blackBanner?.mobilizedStrength || 200)),
+            day: curDay,
+            resolved: false
+          };
+          const clashMsg = `Hostile column ${hostileOnRoad.name} (${hostileOnRoad.strength || 260} troops) intercepted Eldar's march at ${toNode.name}!`;
+          this.logChronicle('Road Interception', clashMsg);
+          this.state.alerts.unshift({
+            id: `road_clash_${toId}_d${curDay}`,
+            kind: 'field_engagement',
+            title: `Hostile Interception at ${toNode.name}`,
+            summary: clashMsg,
+            senderPolity: hostileOnRoad.polityId,
+            locationId: toId,
+            read: false
+          });
+          if (this.state.alerts.length > 24) this.state.alerts.length = 24;
+          this.emit('alert', { kind: 'field_engagement', title: `Hostile Interception at ${toNode.name}`, summary: clashMsg, locationId: toId });
+          return;
+        }
+      }
+
       if (pp.routeIndex >= pp.route.length - 1) {
         pp.route = [];
         pp.targetNodeId = null;
@@ -3585,11 +3804,11 @@ export class GameSimulation {
   }
 
   exportSnapshot() {
-    return JSON.stringify(this.state);
+    return JSON.stringify(compactSnapshotObject(this.state));
   }
 
   toJSON() {
-    return JSON.parse(this.exportSnapshot());
+    return JSON.parse(JSON.stringify(this.state));
   }
 
   loadFromSnapshot(snapshot) {
@@ -3598,7 +3817,8 @@ export class GameSimulation {
 
   importSnapshot(jsonStr) {
     const raw = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
-    const parsed = migrateSaveStateToV4(JSON.parse(JSON.stringify(raw || {})), this.graph);
+    const expanded = expandSnapshotObject(raw);
+    const parsed = migrateSaveStateToV4(JSON.parse(JSON.stringify(expanded || {})), this.graph);
     if (!parsed || !parsed.meta || !parsed.logistics || !parsed.economy) {
       throw new Error('Invalid Black Warrant save archive.');
     }

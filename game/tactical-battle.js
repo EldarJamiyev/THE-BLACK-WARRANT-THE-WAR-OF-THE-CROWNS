@@ -382,6 +382,19 @@ export const TERRAIN_TO_SCENARIO_ID = Object.freeze({
   hill_fort: 'walled_siege'
 });
 
+const GENERIC_THEATRE_SUBTITLES = Object.freeze({
+  frostgate_pass: 'Highland Cliff Approach',
+  blackfen_bridge: 'River Causeway & Crossing',
+  valedorn_field: 'Open Continental Field',
+  greybridge_crossing: 'Stone Bridgehead',
+  widows_notch_defile: 'Mountain Defile Ambush',
+  frostwall_breach: 'Fortified Mountain Breach',
+  skeld_coastal_harbour: 'Coastal Harbour Quay',
+  steppe_open_plains: 'Open Steppe Plain',
+  thornwald_deep_forest: 'Deep Woodland Approach',
+  walled_siege: 'Outer Curtain Wall Assault'
+});
+
 /**
  * Resolve any canonical 120-node world settlement into a geography-matched pure-2D War-Table spec.
  */
@@ -393,31 +406,54 @@ export function mapLocationToTacticalSpec(locationId, fallbackScenarioId = 'blac
     return { ...preset, locationId: null, settlementName: preset.title, terrain: preset.terrainType };
   }
   const terrainKey = String(settlement.terrain || '').toLowerCase();
-  const baseId = settlement.id === 'valedorn_city'
-    ? 'valedorn_field'
-    : settlement.id === 'greybridge'
-      ? 'greybridge_crossing'
-      : settlement.id === 'widows_notch' || settlement.id === 'widows_notch_sealfort'
-        ? 'widows_notch_defile'
-        : settlement.id === 'frostwall' || settlement.id === 'blackfang_ridge'
-          ? 'frostwall_breach'
-          : (TERRAIN_TO_SCENARIO_ID[terrainKey]
-            || (terrainKey.includes('harb') || terrainKey.includes('coast') || terrainKey.includes('sea') || terrainKey.includes('port') ? 'skeld_coastal_harbour'
-            : terrainKey.includes('steppe') || terrainKey.includes('grass') ? 'steppe_open_plains'
-            : terrainKey.includes('forest') || terrainKey.includes('timber') || terrainKey.includes('wood') ? 'thornwald_deep_forest'
-            : terrainKey.includes('bridge') || terrainKey.includes('river') || terrainKey.includes('swamp') || terrainKey.includes('marsh') ? 'blackfen_bridge'
-            : terrainKey.includes('mount') || terrainKey.includes('pass') || terrainKey.includes('glacier') || terrainKey.includes('cliff') ? 'frostgate_pass'
-            : terrainKey.includes('wall') || terrainKey.includes('fort') || terrainKey.includes('citadel') || terrainKey.includes('keep') ? 'walled_siege'
-            : 'valedorn_field'));
+  const isFortifiedCitadel = settlement.id === 'hollow_crown_citadel'
+    || (settlement.fortLevel || 1) >= 4
+    || terrainKey.includes('citadel')
+    || terrainKey.includes('keep')
+    || terrainKey.includes('wall');
+  const baseId = settlement.id === 'frostgate'
+    ? 'frostgate_pass'
+    : settlement.id === 'blackfen'
+      ? 'blackfen_bridge'
+      : settlement.id === 'valedorn_city'
+        ? 'valedorn_field'
+        : settlement.id === 'greybridge'
+          ? 'greybridge_crossing'
+          : settlement.id === 'widows_notch' || settlement.id === 'widows_notch_sealfort'
+            ? 'widows_notch_defile'
+            : settlement.id === 'frostwall' || settlement.id === 'blackfang_ridge'
+              ? 'frostwall_breach'
+              : settlement.id === 'hollow_crown_citadel'
+                ? 'walled_siege'
+                : (TERRAIN_TO_SCENARIO_ID[terrainKey]
+                  || (terrainKey.includes('harb') || terrainKey.includes('coast') || terrainKey.includes('sea') || terrainKey.includes('port') ? 'skeld_coastal_harbour'
+                  : terrainKey.includes('steppe') || terrainKey.includes('grass') ? 'steppe_open_plains'
+                  : terrainKey.includes('forest') || terrainKey.includes('timber') || terrainKey.includes('wood') ? 'thornwald_deep_forest'
+                  : terrainKey.includes('bridge') || terrainKey.includes('river') || terrainKey.includes('swamp') || terrainKey.includes('marsh') ? 'blackfen_bridge'
+                  : isFortifiedCitadel ? 'walled_siege'
+                  : terrainKey.includes('mount') || terrainKey.includes('pass') || terrainKey.includes('glacier') || terrainKey.includes('cliff') ? 'frostgate_pass'
+                  : 'valedorn_field'));
   const base = SCENARIOS[baseId] || preset;
   const fortScale = 1 + Math.max(0, (settlement.fortLevel || 1) - 2) * 0.08;
+  const isExactNamedVenue = (settlement.id === 'frostgate' && base.id === 'frostgate_pass')
+    || (settlement.id === 'blackfen' && base.id === 'blackfen_bridge')
+    || (settlement.id === 'greybridge' && base.id === 'greybridge_crossing')
+    || (settlement.id === 'valedorn_city' && base.id === 'valedorn_field')
+    || (settlement.id === 'widows_notch' && base.id === 'widows_notch_defile')
+    || (settlement.id === 'frostwall' && base.id === 'frostwall_breach');
+  const theatreSubtitle = settlement.id === 'hollow_crown_citadel'
+    ? 'Arid Basalt Crag & Obsidian Walls'
+    : (isExactNamedVenue
+      ? base.title.split('—')[0].trim()
+      : (GENERIC_THEATRE_SUBTITLES[base.id] || 'Fortified Approaches'));
   return {
     ...base,
     id: `${base.id}@${settlement.id}`,
     baseScenarioId: base.id,
     locationId: settlement.id,
     settlementName: settlement.name,
-    title: `${settlement.name} — ${base.title.split('—')[0].trim()}`,
+    platePath: settlement.id === 'hollow_crown_citadel' ? './assets/battlefields/hollow-crown-crag.webp' : (base.platePath || null),
+    title: `${settlement.name} — ${theatreSubtitle}`,
     subtitle: `${settlement.subtitle} (${String(settlement.terrain || '').replace(/_/g, ' ')})`,
     enemyName: `${settlement.name} Hostile Column`,
     enemyEncircled: Boolean(settlement.closedFrontier || base.enemyEncircled),

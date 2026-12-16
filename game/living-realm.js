@@ -22,6 +22,7 @@ import {
   buildCharacterCognitiveIdentity
 } from './npc-dossiers.js';
 import { FRIENDLY_DEPOTS, reconcileBlackBannerCompanies } from './logistics.js';
+import { expandSnapshotObject } from './save-compactor.js';
 import { computeReservistLaborPenalty, getTotalDomainPopulation } from './economy.js';
 import {
   GOVERNED_LOG_MAX,
@@ -7293,10 +7294,11 @@ export function recordPermitChangeCausalImpact(state, graph, polityId, granted) 
 /**
  * Cleanly migrate legacy Sprint 1–3 saves (missing schemaVersion or < 4) into Schema v4.
  */
-export function migrateSaveStateToV4(parsed, graph) {
-  if (!parsed || typeof parsed !== 'object') {
+export function migrateSaveStateToV4(rawParsed, graph) {
+  if (!rawParsed || typeof rawParsed !== 'object') {
     throw new Error('Cannot migrate empty save payload.');
   }
+  const parsed = rawParsed._bwCompact ? expandSnapshotObject(rawParsed) : rawParsed;
   const srcVersion = Number(parsed.meta?.schemaVersion || parsed.schemaVersion || 3);
   const baseLiving = createInitialLivingRealmState(graph, parsed.economy, parsed.logistics, parsed.politics);
 
@@ -7588,8 +7590,8 @@ export function canonicalizeAuthoritativeValue(value, seen = new WeakSet()) {
  * Extract the 6 authoritative simulation domains from unified campaign state,
  * excluding transient presentation/UI caches (paused, speed, tutorialStep, debug flags, UI alerts).
  */
-export function extractAuthoritativeDomains(state) {
-  if (!state || typeof state !== 'object') {
+export function extractAuthoritativeDomains(rawState) {
+  if (!rawState || typeof rawState !== 'object') {
     return {
       campaign: null,
       economy: null,
@@ -7599,6 +7601,7 @@ export function extractAuthoritativeDomains(state) {
       npcMemories: null
     };
   }
+  const state = rawState._bwCompact ? expandSnapshotObject(rawState) : rawState;
   const meta = state.meta || {};
   const lr = state.livingRealm || null;
   return {
@@ -7762,13 +7765,14 @@ function hashDomain64(rawObj) {
  * Compute comprehensive 64-bit authoritative state fingerprint across all 6 simulation domains
  * using a zero-clone, zero-JSON-stringify streaming FNV-1a accumulator.
  */
-export function computeAuthoritativeStateFingerprint(state) {
-  if (!state || typeof state !== 'object') {
+export function computeAuthoritativeStateFingerprint(rawState) {
+  if (!rawState || typeof rawState !== 'object') {
     const emptyHash = hashDomain64(null);
     const domains = { campaign: emptyHash, economy: emptyHash, military: emptyHash, politics: emptyHash, livingRealm: emptyHash, npcMemories: emptyHash };
     const composite = `${emptyHash}|${emptyHash}|${emptyHash}|${emptyHash}|${emptyHash}|${emptyHash}`;
     return { fullHash: fnv1a64Hex(composite), checksum8: fnv1a32Hex(composite), domains };
   }
+  const state = rawState._bwCompact ? expandSnapshotObject(rawState) : rawState;
   const meta = state.meta || {};
   const lr = state.livingRealm || null;
   const campaignRaw = {
@@ -8178,6 +8182,12 @@ export function validateSimulationInvariants(state, graph = null) {
   for (const [pid, pol] of Object.entries(lr.polityPolitics || {})) {
     if (!validPolityIds.has(pid)) {
       errors.push(`Orphaned polity ID "${pid}" in polityPolitics.`);
+    }
+    if (pol.rulerId && !validCharacterIds.has(pol.rulerId)) {
+      errors.push(`Unknown rulerId "${pol.rulerId}" on polityPolitics("${pid}").`);
+    }
+    if (pol.heirId && !validCharacterIds.has(pol.heirId)) {
+      errors.push(`Unknown heirId "${pol.heirId}" on polityPolitics("${pid}").`);
     }
     checkNum(pol.legitimacy, `polity(${pid}).legitimacy`, 0, 100);
     checkNum(pol.warExhaustion, `polity(${pid}).warExhaustion`, 0, 100);

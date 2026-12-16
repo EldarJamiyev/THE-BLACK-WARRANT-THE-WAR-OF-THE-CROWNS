@@ -1509,6 +1509,25 @@ body[data-state="paused"] #gameShell {
   background: linear-gradient(180deg, rgba(66, 48, 22, 0.92) 0%, rgba(34, 24, 12, 0.95) 100%) !important;
   font-weight: 700;
   white-space: nowrap;
+  flex-shrink: 0 !important;
+  min-width: max-content;
+}
+
+@media (max-width: 1560px) and (min-width: 1180px) {
+  .hud-topbar {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .topbar-brand-stat {
+    gap: 5px;
+  }
+  .hud-metric {
+    padding: 2px 6px;
+  }
+  .seat-view-toggle {
+    padding: 3px 8px !important;
+    font-size: 11px !important;
+  }
 }
 
 .seat-view-toggle.active {
@@ -4863,14 +4882,22 @@ body[data-view="seat"] .selected-force-strip {
 }
 .chronicle-archive-card-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 8px;
+  gap: 4px 8px;
   color: var(--gold-bright);
   font-size: 12.5px;
 }
 .chronicle-archive-card-head > strong {
   min-width: 0;
+  flex: 1 1 160px;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.chronicle-archive-card-head > .intel-rel-tag {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .chronicle-archive-source {
   margin-top: 3px;

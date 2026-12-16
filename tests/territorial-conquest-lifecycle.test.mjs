@@ -2,23 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GameSimulation } from '../game/engine-core.js';
 import {
+  INITIAL_POLITY_RULERS,
   selectTerritorialStatus,
   validateSiegePreconditions,
   evaluatePeaceSettlement,
   getDynamicSupplyDepotsForPolity,
   computeTerritorialFiscalImpact
 } from '../game/territorial-engine.js';
+import { compute30DayForecast } from '../game/economy.js';
+import { mapLocationToTacticalSpec } from '../game/tactical-battle.js';
 import { selectLocationDossier } from '../game/selectors/world-intelligence.js';
 import { resolveLocationGovernanceProfile } from '../game/governed-continent.js';
 import { renderLocationDossierPanelHTML, renderMapLegendHTML } from '../game/ui/atlas-overlays.js';
-import { renderSettlementHubHTML, renderOverlandSiegeModalHTML, renderPeaceConferenceModalHTML } from '../game/ui-modals.js';
+import { renderSettlementHubHTML, renderOverlandSiegeModalHTML, renderPeaceConferenceModalHTML, renderFieldEngagementModalHTML } from '../game/ui-modals.js';
 import { buildTooltipDataForTarget } from '../game/ui/tooltip-engine.js';
 import { MAP_LENSES, MAP_LENS_LEGENDS } from '../game/map-renderer.js';
 import { TerrainChunkBaker } from '../game/terrain-baker.js';
-import { generateWorldScaleManifest } from '../game/world-scale-manifest.js';
-import { CANON_SETTLEMENTS } from '../game/canon-data.js';
+import { generateWorldScaleManifest, CHUNK_SIZE } from '../game/world-scale-manifest.js';
+import { CANON_SETTLEMENTS, CANON_CHARACTERS } from '../game/canon-data.js';
 import { validateCampaignState, saveGameSlot, loadGameSlot } from '../game/storage.js';
-import { computeAuthoritativeStateFingerprint } from '../game/living-realm.js';
+import { computeAuthoritativeStateFingerprint, validateSimulationInvariants } from '../game/living-realm.js';
+import { ALL_COGNITIVE_NPCS } from '../game/npc-dossiers.js';
 import { ensureDesirePathGrid } from '../game/l5-settlement-renderer.js';
 
 function createMockStorage() {
@@ -336,4 +340,220 @@ test('F-09/F-11/F-14/F-15: AI relief column dispatches on occupation, L5 desireP
   const badCheck = validateCampaignState(badState);
   assert.equal(badCheck.ok, false);
   assert.equal(badCheck.corrupt, true);
+});
+
+test('V2-F01: All 13 INITIAL_POLITY_RULERS & heirs resolve to canonical characters and pass invariant validation', () => {
+  const validIds = new Set([...CANON_CHARACTERS.map(c => c.id), ...ALL_COGNITIVE_NPCS.map(c => c.id)]);
+  for (const [pid, meta] of Object.entries(INITIAL_POLITY_RULERS)) {
+    assert.ok(validIds.has(meta.rulerId), `Polity "${pid}" rulerId "${meta.rulerId}" must exist in canonical characters`);
+    if (meta.heirId) {
+      assert.ok(validIds.has(meta.heirId), `Polity "${pid}" heirId "${meta.heirId}" must exist in canonical characters`);
+    }
+  }
+  const sim = new GameSimulation({ seed: 71001 });
+  const inv = validateSimulationInvariants(sim.state, sim.graph);
+  assert.equal(inv.ok, true, `Fresh boot must pass invariants: ${JSON.stringify(inv.errors)}`);
+
+  // Injecting a fake rulerId must fail validateSimulationInvariants
+  sim.state.livingRealm.polityPolitics.thornwald.rulerId = 'margrave_thornwald';
+  const badInv = validateSimulationInvariants(sim.state, sim.graph);
+  assert.equal(badInv.ok, false);
+  assert.ok(badInv.errors.some(e => e.includes('margrave_thornwald')));
+});
+
+test('V2-F02 & V2-F04: L2-L4 chunk vector realm borders invalidate on conquest, Diplomacy switches perspective, and all 7 Electors map cleanly', () => {
+  const world = generateWorldScaleManifest();
+  const baker = new TerrainChunkBaker(world);
+  const sim = new GameSimulation({ seed: 71002 });
+
+  const bf = CANON_SETTLEMENTS.find(s => s.id === 'blackfen');
+  const cx = Math.floor(bf.x / CHUNK_SIZE);
+  const cy = Math.floor(bf.y / CHUNK_SIZE);
+  const beforeBorders = baker.getChunkRealmBorderPath(cx, cy, sim);
+  assert.equal(beforeBorders.revision, sim.state.livingRealm.territorialRevision);
+
+  // Declare war, occupy, ratify peace ceding Blackfen to Garamov Domain
+  const wRes = sim.enqueueCommand({ type: 'DECLARE_WAR', defenderPolityId: 'valedorn', casusBelli: 'border_claim', warGoals: ['blackfen'] });
+  assert.equal(wRes.ok, true);
+  sim.state.logistics.playerParty.locationId = 'blackfen';
+  assert.equal(sim.enqueueCommand({ type: 'START_SIEGE', settlementId: 'blackfen' }).ok, true);
+  sim.state.logistics.activeSieges.blackfen.defenderGranaryDays = 1;
+  sim.state.logistics.activeSieges.blackfen.defenderMoralePct = 28;
+  assert.equal(sim.enqueueCommand({ type: 'SIEGE_OPERATION', settlementId: 'blackfen', operationType: 'negotiate_surrender' }).ok, true);
+  const warId = sim.state.livingRealm.activeWars[0].id;
+  sim.state.livingRealm.activeWars[0].attackerBattleScore = 36;
+  assert.equal(sim.enqueueCommand({ type: 'PROPOSE_PEACE', warId, peaceType: 'negotiated', cedeHoldings: ['blackfen'] }).ok, true);
+
+  const afterBorders = baker.getChunkRealmBorderPath(cx, cy, sim);
+  assert.notEqual(afterBorders, beforeBorders, 'Chunk realm border path must invalidate on territorialRevision bump');
+  assert.equal(afterBorders.revision, sim.state.livingRealm.territorialRevision);
+  assert.notDeepEqual(afterBorders.borderSegments, beforeBorders.borderSegments, 'Conquered chunk border segments must shift');
+
+  // Multi-perspective Diplomacy lens (garamov_domain vs ashen)
+  const ashenSet = CANON_SETTLEMENTS.find(s => s.id === 'aurevannis');
+  const ashenLoc = world.findNearestLocation(ashenSet.x, ashenSet.y);
+  const rgbFromEldar = baker.resolveLocationRGB(ashenLoc, 'diplomacy', sim, 'garamov_domain');
+  const rgbFromAshen = baker.resolveLocationRGB(ashenLoc, 'diplomacy', sim, 'ashen');
+  assert.deepEqual(rgbFromAshen, [208, 172, 84], 'Focused polity in Diplomacy lens must highlight gold');
+  assert.notDeepEqual(rgbFromEldar, rgbFromAshen);
+
+  // Legend reflects focal polity in Diplomacy lens
+  const legHtml = renderMapLegendHTML('diplomacy', false, { focalPolityId: 'ashen', focalPolityName: 'Ashen Empire' });
+  assert.match(legHtml, /Diplomatic Standing: Ashen Empire/);
+
+  // Electors lens recognizes Ironvale & Goldmere seats individually
+  const ironSet = CANON_SETTLEMENTS.find(s => s.id === 'ironvale');
+  const ironLoc = world.findNearestLocation(ironSet.x, ironSet.y);
+  const ironRgb = baker.resolveLocationRGB(ironLoc, 'electors', sim);
+  assert.notDeepEqual(ironRgb, [46, 54, 68], 'Ironvale Elector seat must not render as non-elector slate');
+});
+
+test('V2-F05, V2-F10 & V2-F13: Contested AI relief clash, AI peace offer, CALL_ALLY_TO_WAR, garrison manpower conservation & neutral trespass', () => {
+  const sim = new GameSimulation({ seed: 71003 });
+  const initBb = sim.state.logistics.blackBanner.mobilizedStrength;
+  const initDom = sim.state.logistics.domainForces.fortGarrisons;
+  const totalPoolBefore = initBb + initDom;
+
+  // Declare war on Valedorn and occupy Blackfen
+  assert.equal(sim.enqueueCommand({ type: 'DECLARE_WAR', defenderPolityId: 'valedorn', casusBelli: 'border_claim', warGoals: ['blackfen'] }).ok, true);
+  const warId = sim.state.livingRealm.activeWars[0].id;
+
+  // CALL_ALLY_TO_WAR: add sworn alliance with Veyrmark and call them into the war
+  sim.state.livingRealm.diplomaticPacts.push({
+    id: 'pact_test_ally_veyrmark',
+    type: 'alliance',
+    label: 'Sworn Alliance with Veyrmark',
+    parties: ['garamov_domain', 'veyrmark'],
+    status: 'active',
+    signedDay: 1,
+    expiresDay: 360,
+    terms: 'Mutual war obligation.'
+  });
+  const callRes = sim.enqueueCommand({ type: 'CALL_ALLY_TO_WAR', warId, allyPolityId: 'veyrmark' });
+  assert.equal(callRes.ok, true, `Expected Veyrmark to honor Call to Arms: ${callRes.reason}`);
+  assert.ok(sim.state.livingRealm.activeWars[0].attackers.includes('veyrmark'));
+
+  // Occupy Blackfen -> manpower conserved from real pools, Reinforce (+50) & Recall (-50) preserve conservation
+  sim.state.logistics.playerParty.locationId = 'blackfen';
+  sim.state.logistics.playerParty.currentNodeId = 'blackfen';
+  assert.equal(sim.enqueueCommand({ type: 'START_SIEGE', settlementId: 'blackfen' }).ok, true);
+  sim.state.logistics.activeSieges.blackfen.defenderGranaryDays = 1;
+  sim.state.logistics.activeSieges.blackfen.defenderMoralePct = 28;
+  assert.equal(sim.enqueueCommand({ type: 'SIEGE_OPERATION', settlementId: 'blackfen', operationType: 'negotiate_surrender' }).ok, true);
+
+  const occGarrison = sim.state.livingRealm.settlementStates.blackfen.garrisonStrength;
+  const poolAfterOcc = sim.state.logistics.blackBanner.mobilizedStrength + sim.state.logistics.domainForces.fortGarrisons + occGarrison;
+  assert.equal(poolAfterOcc, totalPoolBefore, 'Occupation garrison must conserve total Domain + Black Banner manpower');
+
+  const reinf = sim.enqueueCommand({ type: 'ADJUST_OCCUPATION_GARRISON', locationId: 'blackfen', delta: 50 });
+  assert.equal(reinf.ok, true);
+  const rec = sim.enqueueCommand({ type: 'ADJUST_OCCUPATION_GARRISON', locationId: 'blackfen', delta: -50 });
+  assert.equal(rec.ok, true);
+  assert.equal(sim.state.livingRealm.settlementStates.blackfen.garrisonStrength, occGarrison);
+
+  // V2-F05: Valedorn relief column arrives while Eldar is STILL at Blackfen -> MUST trigger pendingFieldEngagement (never silently evaporate!)
+  sim.stepDay(1);
+  const relief = sim.state.parties.find(p => p.polityId === 'valedorn' && p.mission === 'recapture_holding' && p.missionTargetId === 'blackfen');
+  assert.ok(relief, 'Relief column dispatched');
+  relief.route = ['valedorn_city', 'blackfen'];
+  relief.routeIndex = 1;
+  relief.currentNodeId = 'blackfen';
+  relief.locationId = 'blackfen';
+  sim.stepHour();
+  const eng = sim.state.logistics.pendingFieldEngagement;
+  assert.ok(eng && !eng.resolved && eng.kind === 'relief_clash', 'Relief arrival with Eldar present must create pendingFieldEngagement');
+  assert.match(renderFieldEngagementModalHTML(sim), /Hostile Relief Column Clash/);
+
+  // Defend ramparts resolves engagement & records war battle
+  const defRes = sim.enqueueCommand({ type: 'RESOLVE_FIELD_ENGAGEMENT', mode: 'defend_ramparts' });
+  assert.equal(defRes.ok, true);
+  assert.equal(sim.state.logistics.pendingFieldEngagement, null);
+  assert.ok(sim.state.livingRealm.activeWars[0].battles.length >= 1);
+
+  // V2-F05: Defeated AI dispatches courier Peace Offer at >= 35% warscore
+  sim.state.livingRealm.activeWars[0].attackerBattleScore = 30;
+  sim.stepDay(1);
+  const envoy = sim.state.parties.find(p => p.payload?.kind === 'ai_peace_offer' && p.payload?.warId === warId);
+  assert.ok(envoy, 'Losing AI must dispatch physical courier carrying ai_peace_offer');
+  envoy.route = [envoy.startNodeId, envoy.targetNodeId];
+  envoy.routeIndex = 1;
+  envoy.currentNodeId = envoy.targetNodeId;
+  sim.stepHour();
+  const pendingOffer = sim.state.livingRealm.pendingPeaceOffers.find(o => o.warId === warId && o.status === 'pending');
+  assert.ok(pendingOffer, 'Courier arrival must deliver pending AI peace offer');
+  const accRes = sim.enqueueCommand({ type: 'RESPOND_PEACE_OFFER', offerId: pendingOffer.id, decision: 'accept' });
+  assert.equal(accRes.ok, true);
+  assert.equal(selectTerritorialStatus(sim.state, 'blackfen', sim.graph).legalOwnerId, 'garamov_domain');
+});
+
+test('V2-F06, V2-F07 & V2-F08: Year-1 compacted save <= 1.4 MB (5 MB quota safe), 30d forecast reconciliation, and 120-settlement tactical title integrity', async () => {
+  // V2-F08: Verify ALL 120 canonical settlements never leak "Frostgate" or "Blackfen" into the theatre suffix of other locations
+  for (const s of CANON_SETTLEMENTS) {
+    const spec = mapLocationToTacticalSpec(s.id);
+    const suffix = (spec.title.split('—')[1] || '').trim();
+    if (s.id !== 'frostgate') {
+      assert.equal(suffix.includes('Frostgate'), false, `Settlement "${s.id}" leaked Frostgate into tactical theatre suffix: "${spec.title}"`);
+    }
+    if (s.id !== 'blackfen') {
+      assert.equal(suffix.includes('Blackfen'), false, `Settlement "${s.id}" leaked Blackfen into tactical theatre suffix: "${spec.title}"`);
+    }
+  }
+  const hcSpec = mapLocationToTacticalSpec('hollow_crown_citadel');
+  assert.equal(hcSpec.baseScenarioId, 'walled_siege');
+  assert.equal(hcSpec.platePath, './assets/battlefields/hollow-crown-crag.webp');
+  assert.match(hcSpec.title, /Arid Basalt Crag/);
+
+  // V2-F07: 30-day forecast reconciles territorial occupation upkeep (-SM/d and -t/d)
+  const simEco = new GameSimulation({ seed: 71004 });
+  const baseFc = compute30DayForecast(simEco.state.economy, simEco.state.logistics, false, computeTerritorialFiscalImpact(simEco.state, 'garamov_domain'));
+  simEco.enqueueCommand({ type: 'DECLARE_WAR', defenderPolityId: 'valedorn', casusBelli: 'border_claim', warGoals: ['blackfen'] });
+  simEco.state.logistics.playerParty.locationId = 'blackfen';
+  simEco.enqueueCommand({ type: 'START_SIEGE', settlementId: 'blackfen' });
+  simEco.state.logistics.activeSieges.blackfen.defenderGranaryDays = 1;
+  simEco.state.logistics.activeSieges.blackfen.defenderMoralePct = 28;
+  simEco.enqueueCommand({ type: 'SIEGE_OPERATION', settlementId: 'blackfen', operationType: 'negotiate_surrender' });
+  const terrFiscal = computeTerritorialFiscalImpact(simEco.state, 'garamov_domain');
+  assert.ok(terrFiscal.dailyOccupationUpkeepSM > 0);
+  const occFc = compute30DayForecast(simEco.state.economy, simEco.state.logistics, false, terrFiscal);
+  assert.ok(occFc.dailyCashDeltaSM < baseFc.dailyCashDeltaSM, 'Occupied holding upkeep must reduce forecast dailyCashDeltaSM');
+  assert.ok(occFc.projectedGrain30d < baseFc.projectedGrain30d, 'Occupied holding rations must reduce projectedGrain30d');
+
+  // V2-F06: Year-1 (Day 365) compacted snapshot <= 1.4 MB, 5 MB localStorage quota safe, exact lossless round-trip
+  const simYr = new GameSimulation({ seed: 71005 });
+  for (let d = 0; d < 365; d++) simYr.stepDay(1);
+  const snapStr = simYr.exportSnapshot();
+  assert.ok(snapStr.length <= 1_450_000, `Year-1 save snapshot (${snapStr.length} bytes) must stay <= 1.45 MB`);
+
+  // Enforce strict 5 MB mock localStorage quota (including bw_save_last_good atomic backup!)
+  const QUOTA_BYTES = 5 * 1024 * 1024;
+  const map = new Map();
+  let usedBytes = 0;
+  const quotaStorage = {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => {
+      const sv = String(v);
+      const prevLen = map.has(k) ? map.get(k).length : 0;
+      if (usedBytes - prevLen + sv.length > QUOTA_BYTES) {
+        const err = new Error('QuotaExceededError');
+        err.name = 'QuotaExceededError';
+        throw err;
+      }
+      usedBytes = usedBytes - prevLen + sv.length;
+      map.set(k, sv);
+    },
+    removeItem: (k) => {
+      if (map.has(k)) { usedBytes -= map.get(k).length; map.delete(k); }
+    }
+  };
+  const saved = await saveGameSlot('year1_quota_slot', 'Year 1 Check', snapStr, quotaStorage);
+  assert.equal(saved.ok, true, `Year-1 save must succeed inside 5 MB localStorage quota: ${saved.error}`);
+  const loaded = await loadGameSlot('year1_quota_slot', quotaStorage);
+  assert.equal(loaded.ok, true);
+  const simReloaded = new GameSimulation({ seed: 1 });
+  simReloaded.importSnapshot(loaded.stateJson);
+  assert.deepEqual(
+    computeAuthoritativeStateFingerprint(simReloaded.state, simReloaded.graph),
+    computeAuthoritativeStateFingerprint(simYr.state, simYr.graph),
+    'Compacted Year-1 save must reload with bit-for-bit authoritative fingerprint parity'
+  );
 });

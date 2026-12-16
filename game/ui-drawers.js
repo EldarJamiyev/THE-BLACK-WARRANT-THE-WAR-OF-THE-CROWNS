@@ -27,7 +27,7 @@ import { REGIONAL_LEADERS_12 } from './npc-dossiers.js';
 import { OUTFITS } from './logistics.js';
 import { BUILDING_CATALOG, CONVOY_CHARTER_TARGETS, previewTradeConvoy, getTotalDomainPopulation, compute30DayForecast, computeReservistLaborPenalty, computeSupplyWarningTier } from './economy.js';
 import { computeAllElectorBreakdowns } from './political-registry.js';
-import { validateWarDeclaration, CASUS_BELLI_CATALOG } from './territorial-engine.js';
+import { validateWarDeclaration, CASUS_BELLI_CATALOG, computeTerritorialFiscalImpact } from './territorial-engine.js';
 
 function renderBasketSparklineSVG(history = [], strokeCol = '#d4b36e') {
   const pts = Array.isArray(history) && history.length ? history : [1];
@@ -544,12 +544,15 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const reservistsCalled = Number(log.domainForces.reservistsCalled || 0);
     const domainPol = s.livingRealm?.polityPolitics?.garamov_domain || null;
     const tradeFlowPct = Math.round((eco.tradeFlowMultiplier ?? 1) * 100);
-    const forecast = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter));
+    const terrFiscal = computeTerritorialFiscalImpact(s, 'garamov_domain');
+    const forecast = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter), terrFiscal);
     const adv = forecast.adverseScenario;
+    const hasTerrFiscal = (terrFiscal.occupiedHoldings || 0) > 0 || (terrFiscal.extraCededOwned || 0) > 0 || (terrFiscal.lostCoreHoldings || 0) > 0;
     return `
       <div class="drawer-section" data-testid="budget-30d-forecast">
         <h3>30-Day Treasury &amp; Winter Grain Runway Forecast</h3>
         <div class="kv-row"><span>30-Day Projected Treasury</span><strong style="color:${forecast.projectedTreasury30d >= 0 ? 'var(--gold-bright)' : '#e27b7e'}">${forecast.projectedTreasury30d.toLocaleString()} SM (${forecast.dailyCashDeltaSM >= 0 ? '+' : ''}${forecast.dailyCashDeltaSM} SM/day)</strong></div>
+        ${hasTerrFiscal ? `<div class="kv-row" data-testid="budget-territorial-fiscal"><span>Conquest &amp; Occupation Daily Impact</span><strong style="color:${terrFiscal.dailyNetTerritorialSM >= 0 ? 'var(--emerald)' : '#e27b7e'}">${terrFiscal.dailyNetTerritorialSM >= 0 ? '+' : ''}${terrFiscal.dailyNetTerritorialSM} SM/d · -${terrFiscal.dailyOccupationGrainT.toFixed(2)} t/d (${terrFiscal.extraCededOwned} ceded · ${terrFiscal.occupiedHoldings} occupied)</strong></div>` : ''}
         <div class="kv-row"><span>Baseline 30-Day Granary</span><strong style="color:${forecast.projectedGrain30d < 500 ? '#e27b7e' : 'var(--emerald)'}">${forecast.projectedGrain30d.toLocaleString()} t (${forecast.netDailyGrainT >= 0 ? '+' : ''}${forecast.netDailyGrainT} t/day)</strong></div>
         ${adv ? `<div class="kv-row" data-testid="budget-adverse-scenario"><span>Adverse Shock (Deep Winter + 45% Flow)</span><strong style="color:${adv.projectedGrain30d < 500 ? '#e27b7e' : 'var(--gold)'}">${adv.projectedGrain30d.toLocaleString()} t (${adv.daysUntilGrainDeficit === null ? 'Holds 30d+' : `${adv.daysUntilGrainDeficit}d runway`})</strong></div>` : ''}
         <div class="kv-row"><span>Domain Granary Burn / Harvest</span><strong>${forecast.daysUntilGrainDeficit === null ? 'Self-Sustaining' : `${forecast.daysUntilGrainDeficit} days left`} (Burn ${forecast.grossDailyGrainBurnT} t/d · Harvest ${forecast.localDailyHarvestT} t/d)</strong></div>
@@ -647,7 +650,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       <div class="drawer-section">
         <h3>Winter Granary & Frostgate Exchange Yard</h3>
         ${(() => {
-          const fc = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter));
+          const fc = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'));
           const warn = computeSupplyWarningTier(eco, log, Boolean(s.weather?.isWinter));
           const warnColors = {
             nominal: { border: 'rgba(87,178,120,0.38)', bg: '#0c1614', text: '#8ed3a8', label: 'NOMINAL SUPPLY RUNWAY' },
@@ -839,22 +842,52 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         </div>
       </div>
       <div class="drawer-section" data-testid="diplomacy-wars-and-peace">
-        <h3>Active Wars, Truces &amp; Peace Conferences</h3>
+        <h3>Active Wars, Courier Peace Offers &amp; Truces</h3>
         ${(() => {
           const activeWars = s.livingRealm?.activeWars || [];
+          const pendingOffers = (s.livingRealm?.pendingPeaceOffers || []).filter(o => o.status === 'pending');
           const activeTruces = (s.livingRealm?.activeTruces || []).filter(t => t.status === 'active');
           const foreignPolities = POLITIES.filter(p => p.id !== 'garamov_domain');
+          const alliedPolityIds = [...new Set(
+            (s.livingRealm?.diplomaticPacts || [])
+              .filter(p => p.status === 'active' && ['alliance', 'defensive_pact', 'mutual_mountain_defence'].includes(p.type) && Array.isArray(p.parties) && p.parties.includes('garamov_domain'))
+              .flatMap(p => p.parties)
+              .filter(pid => pid !== 'garamov_domain')
+          )];
           return `
-            ${activeWars.length ? activeWars.map(w => `
-              <div style="padding:8px 10px;background:#1e1312;border:1px solid rgba(214,95,95,0.55);border-radius:5px;margin-bottom:6px" data-testid="active-war-card" data-war-id="${esc(w.id)}">
+            ${pendingOffers.length ? pendingOffers.map(of => `
+              <div style="padding:9px 10px;background:#22190e;border:1px solid var(--gold);border-radius:5px;margin-bottom:7px" data-testid="ai-peace-offer-card" data-offer-id="${esc(of.id)}">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                  <strong style="color:#f4b098;font-size:12px">⚔ ${esc(w.name)}</strong>
-                  <span class="tabular" style="font-size:11px;color:var(--gold-bright)">War Score ${w.warScore >= 0 ? '+' : ''}${w.warScore}%</span>
+                  <strong style="color:var(--gold-bright);font-size:12px">✉ Sealed Peace Offer — ${esc(of.offeringPolityName)}</strong>
+                  <span style="font-size:10.5px;color:var(--ink-muted)">Arrived Day ${of.arrivedDay}</span>
                 </div>
-                <small style="display:block;color:var(--ink-muted);margin:3px 0 6px">Casus Belli: ${esc(w.casusBelliLabel)} · Occupied Holdings: ${(w.occupiedHoldings || []).length} · Started Day ${w.startedDay}</small>
-                <button type="button" class="cmd-btn gold" style="font-size:11px;padding:4px 9px" data-action="open-peace-conference" data-war-id="${esc(w.id)}">Open Peace Conference</button>
+                <p style="margin:4px 0 7px;font-size:11.5px;color:var(--ink)">${esc(of.summary)}</p>
+                <div class="action-row" style="gap:6px;flex-wrap:wrap">
+                  <button type="button" class="cmd-btn gold" style="font-size:11px;padding:4px 9px" data-action="accept-peace-offer" data-offer-id="${esc(of.id)}">Accept Terms</button>
+                  <button type="button" class="cmd-btn" style="font-size:11px;padding:4px 9px" data-action="open-peace-conference" data-war-id="${esc(of.warId)}">Counter-Offer</button>
+                  <button type="button" class="cmd-btn danger" style="font-size:11px;padding:4px 9px" data-action="reject-peace-offer" data-offer-id="${esc(of.id)}">Decline</button>
+                </div>
               </div>
-            `).join('') : '<p style="margin:0 0 8px;font-size:11.5px;color:var(--ink-muted)">No active declared wars. Issue a lawful written Casus Belli below or from any foreign stronghold dossier.</p>'}
+            `).join('') : ''}
+            ${activeWars.length ? activeWars.map(w => {
+              const callableAllies = alliedPolityIds.filter(aid => !w.attackers.includes(aid) && !w.defenders.includes(aid));
+              return `
+                <div style="padding:8px 10px;background:#1e1312;border:1px solid rgba(214,95,95,0.55);border-radius:5px;margin-bottom:6px" data-testid="active-war-card" data-war-id="${esc(w.id)}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                    <strong style="color:#f4b098;font-size:12px">⚔ ${esc(w.name)}</strong>
+                    <span class="tabular" style="font-size:11px;color:var(--gold-bright)">War Score ${w.warScore >= 0 ? '+' : ''}${w.warScore}%</span>
+                  </div>
+                  <small style="display:block;color:var(--ink-muted);margin:3px 0 6px">Casus Belli: ${esc(w.casusBelliLabel)} · Occupied Holdings: ${(w.occupiedHoldings || []).length} · Started Day ${w.startedDay}</small>
+                  <div class="action-row" style="gap:6px;flex-wrap:wrap">
+                    <button type="button" class="cmd-btn gold" style="font-size:11px;padding:4px 9px" data-action="open-peace-conference" data-war-id="${esc(w.id)}">Open Peace Conference</button>
+                    ${callableAllies.map(aid => {
+                      const ap = POLITIES.find(x => x.id === aid);
+                      return `<button type="button" class="cmd-btn" style="font-size:11px;padding:4px 9px" data-action="call-ally-to-war" data-war-id="${esc(w.id)}" data-ally-id="${esc(aid)}">Call ${esc(ap?.shortName || aid)} to Arms</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('') : '<p style="margin:0 0 8px;font-size:11.5px;color:var(--ink-muted)">No active declared wars. Issue a lawful written Casus Belli below or from any foreign stronghold dossier.</p>'}
             ${activeTruces.length ? `
               <div style="margin-bottom:8px">
                 ${activeTruces.map(tr => `<div class="kv-row" style="font-size:11px"><span>Sworn Truce (${esc(tr.parties.join(' ↔ '))})</span><strong class="tabular">Holds until Day ${tr.expiresDay}</strong></div>`).join('')}
@@ -871,6 +904,22 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             </div>
           `;
         })()}
+      </div>
+      <div class="drawer-section" data-testid="diplomacy-feudal-succession">
+        <h3>Feudal Hierarchy &amp; Sovereign Succession Ledger</h3>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          ${POLITIES.map(pol => {
+            const pp = s.livingRealm?.polityPolitics?.[pol.id];
+            const heirChar = pp?.heirId ? CANON_CHARACTERS.find(c => c.id === pp.heirId) : null;
+            const liegePol = pp?.liegePolityId ? POLITIES.find(x => x.id === pp.liegePolityId) : null;
+            return `
+              <div class="kv-row" style="font-size:11px;padding:3px 6px;background:#16100a;border-radius:4px">
+                <span><strong>${esc(pol.shortName)}</strong> · ${esc(pp?.rulerName || pol.name)}</span>
+                <span style="color:var(--ink-muted)">Heir: ${esc(heirChar?.name || 'Succession Council')} · ${liegePol ? `Vassal of ${esc(liegePol.shortName)}` : 'Independent'}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
       </div>
       ${domainPol ? `
         <div class="drawer-section">

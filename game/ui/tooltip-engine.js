@@ -5,7 +5,7 @@
  */
 
 import { STORY_CARDS, POLITIES, CANON_SETTLEMENTS } from '../canon-data.js';
-import { selectTerritorialStatus } from '../territorial-engine.js';
+import { selectTerritorialStatus, computeTerritorialFiscalImpact } from '../territorial-engine.js';
 import { compute30DayForecast, computeReservistLaborPenalty, computeSupplyWarningTier } from '../economy.js';
 import { computeAllElectorBreakdowns } from '../political-registry.js';
 import { formatCanonicalNumber } from '../i18n.js';
@@ -112,17 +112,24 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
   const isWinter = /winter|freeze/i.test(s.weather?.season || '') || Boolean(s.weather?.winterActive);
 
   if (metric === 'treasury') {
-    const forecast = compute30DayForecast(s.economy, s.logistics, isWinter);
+    const terrFiscal = computeTerritorialFiscalImpact(s, 'garamov_domain');
+    const forecast = compute30DayForecast(s.economy, s.logistics, isWinter, terrFiscal);
     const projectedNet30d = Math.round((forecast.dailyCashDeltaSM || 0) * 30);
     const resPenalty = computeReservistLaborPenalty(s.logistics);
     const activeRes = resPenalty.called;
     const laborPenalty = eco.weeklyLaborLossSM || 0;
     const netCls = projectedNet30d >= 0 ? 'good' : 'warn';
+    const hasTerrImpact = (terrFiscal.occupiedHoldings || 0) > 0 || (terrFiscal.extraCededOwned || 0) > 0 || (terrFiscal.lostCoreHoldings || 0) > 0;
     return {
       title: 'Sovereign Treasury & Receipts',
       badge: `${formatCanonicalNumber(Math.round(eco.treasurySM || 0))} SM`,
       rows: [
         { label: 'Annual Baseline', value: `${formatCanonicalNumber(eco.annualReceiptsSM || 137000)} in / ${formatCanonicalNumber(eco.annualSpendingSM || 132000)} out` },
+        ...(hasTerrImpact ? [{
+          label: 'Conquest & Occupation Net',
+          value: `${terrFiscal.dailyNetTerritorialSM >= 0 ? '+' : ''}${terrFiscal.dailyNetTerritorialSM} SM/d (${terrFiscal.extraCededOwned} ceded · ${terrFiscal.occupiedHoldings} occupied)`,
+          cls: terrFiscal.dailyNetTerritorialSM >= 0 ? 'good' : 'warn'
+        }] : []),
         { label: '30-Day Net Forecast', value: `${projectedNet30d >= 0 ? '+' : ''}${formatCanonicalNumber(projectedNet30d)} SM`, cls: netCls },
         { label: '30-Day Projected Balance', value: `${formatCanonicalNumber(Math.round(forecast.projectedTreasury30d || 0))} SM` },
         { label: 'Reservist Labor Trade-off', value: activeRes > 0 ? `-${formatCanonicalNumber(Math.round(laborPenalty))} SM/wk (${formatCanonicalNumber(activeRes)} called · -${resPenalty.penaltyPct.toFixed(1)}% mines/farms)` : '0 called (mines & farms full staff)', cls: activeRes > 0 ? 'warn' : 'good' }
@@ -135,7 +142,8 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
   }
 
   if (metric === 'grain') {
-    const forecast = compute30DayForecast(s.economy, s.logistics, isWinter);
+    const terrFiscal = computeTerritorialFiscalImpact(s, 'garamov_domain');
+    const forecast = compute30DayForecast(s.economy, s.logistics, isWinter, terrFiscal);
     const supplyWarn = computeSupplyWarningTier(s.economy, s.logistics, isWinter);
     const stores = Math.round(eco.grainStoresT || 0);
     const dailyBurn = forecast.grossDailyGrainBurnT || (12 + (bb.mobilizedStrength || 200) * 0.015);
@@ -148,6 +156,7 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
       rows: [
         { label: 'Supply Warning Tier', value: supplyWarn.tier === 'nominal' ? 'Nominal' : supplyWarn.tier.replace(/_/g, ' ').toUpperCase(), cls: supplyWarn.tier === 'nominal' ? 'good' : 'warn' },
         { label: 'Daily Domain & Banner Burn', value: `${dailyBurn.toFixed(1)} t / day (~${daysLeft} days)` },
+        ...(terrFiscal.dailyOccupationGrainT > 0 ? [{ label: 'Occupation Garrison Rations', value: `-${terrFiscal.dailyOccupationGrainT.toFixed(2)} t / day (${terrFiscal.occupiedHoldings} occupied)`, cls: 'warn' }] : []),
         { label: '30-Day Projected Stores', value: `${formatCanonicalNumber(Math.round(forecast.projectedGrain30d || 0))} t`, cls: (forecast.projectedGrain30d || 0) < 800 ? 'warn' : 'good' },
         { label: 'Pending Goldmere Convoy', value: `${formatCanonicalNumber(Math.round(eco.pendingGrainImportsT || 0))} t clearing Frostgate` },
         { label: 'Goldmere Corridor & Fodder', value: `${ratio}% flow (${forecast.effectiveCartsDay} carts/d) · ${supplyWarn.fodderDaysRemaining}d fodder`, cls: ratio < 70 ? 'warn' : 'good' }

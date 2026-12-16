@@ -13,6 +13,7 @@
 
 import { formatArtUrl, resolveCharacterIllustratedArt } from './canon-data.js';
 import { selectSettlementPresence, selectSettlementCondition } from './selectors/world-intelligence.js';
+import { selectTerritorialStatus } from './territorial-engine.js';
 
 export const L5_SUPPORTED_SETTLEMENTS = Object.freeze(['blackthorne_keep', 'frostgate']);
 
@@ -549,7 +550,9 @@ export class L5LivingSettlementController {
       ctx.restore();
     }
 
-    // 4. Live Economy & Military Logistics Props (Wagons & Black Banner Drill Ranks)
+    // 4. Live Economy, Military Logistics & Territorial Siege/Occupation State
+    const isPlayerHere = (this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === this.settlementId;
+    const terr = this.sim?.state ? selectTerritorialStatus(this.sim.state, this.settlementId, this.sim.graph) : null;
     const grainWagons = Math.max(1, Math.min(8, Math.round((eco.grainStoresT || 1900) / 320)));
     const grainDist = this.layout.districts.find(d => d.tab === 'market') || this.layout.districts[0];
     for (let i = 0; i < grainWagons; i++) {
@@ -564,18 +567,51 @@ export class L5LivingSettlementController {
       ctx.strokeRect(wx - 14, wy - 7, 28, 14);
     }
 
-    const bannerPatrols = Math.max(2, Math.min(12, Math.round((bb.mobilizedStrength || 200) / 60)));
+    // Honest courtyard troop presence: full Black Banner drill ranks ONLY when Eldar & field cadre are present;
+    // otherwise permanent local Keep Watch garrison only!
+    const activePatrolCount = isPlayerHere
+      ? Math.max(2, Math.min(12, Math.round((bb.mobilizedStrength || 200) / 60)))
+      : Math.max(2, Math.min(4, Math.round((terr?.garrisonStrength || 120) / 80)));
     const milDist = this.layout.districts.find(d => d.tab === 'garrison') || this.layout.districts[0];
-    for (let i = 0; i < bannerPatrols; i++) {
+    for (let i = 0; i < activePatrolCount; i++) {
       const gx = milDist.x - 75 + (i % 4) * 46;
       const gy = milDist.y + 12 + Math.floor(i / 4) * 32;
       ctx.beginPath();
       ctx.arc(gx, gy, 6.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#18181c';
+      ctx.fillStyle = terr?.isOccupied ? '#782226' : (isPlayerHere ? '#18181c' : '#2f353c');
       ctx.fill();
-      ctx.strokeStyle = '#d4b36e';
+      ctx.strokeStyle = terr?.isOccupied ? '#f4b098' : '#d4b36e';
       ctx.lineWidth = 1.5;
       ctx.stroke();
+    }
+
+    // Live siege smoke / occupation heraldry banner inside L5 grounds
+    if (terr?.underSiege || terr?.isOccupied) {
+      ctx.save();
+      if (terr.underSiege) {
+        ctx.fillStyle = 'rgba(42, 34, 30, 0.34)';
+        for (let k = 0; k < 5; k++) {
+          const sx = 140 + k * 230;
+          const sy = 95 + (k % 2) * 38;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 36 + (k % 3) * 14, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.fillStyle = 'rgba(128, 26, 28, 0.90)';
+      ctx.fillRect(14, 46, 390, 24);
+      ctx.strokeStyle = '#f4b098';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(14, 46, 390, 24);
+      ctx.fillStyle = '#fff1e8';
+      ctx.font = '700 11px Georgia, serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      const warBannerText = terr.underSiege
+        ? `⚔ UNDER ACTIVE SIEGE · DAY ${terr.activeSiege?.daysElapsed ?? 0} · WALLS ${terr.activeSiege?.wallIntegrityPct ?? 90}%`
+        : `⚑ OCCUPIED BY ${String(terr.occupierName || 'HOSTILE FORCE').toUpperCase()} (LEGAL OWNER: ${String(terr.legalOwnerName || '').toUpperCase()})`;
+      ctx.fillText(warBannerText, 24, 58);
+      ctx.restore();
     }
 
     // 5. Real Scheduled Named NPCs (Zero Fake Crowds)
@@ -585,7 +621,6 @@ export class L5LivingSettlementController {
     }
 
     // 6. Eldar Garamov Player Token (only when physically present at this settlement)
-    const isPlayerHere = (this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === this.settlementId;
     if (isPlayerHere) {
       const isHover = this.hoveredEntity?.kind === 'eldar';
       if (this.playerTarget) {

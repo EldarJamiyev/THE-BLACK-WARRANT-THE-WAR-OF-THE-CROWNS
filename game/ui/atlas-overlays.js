@@ -98,14 +98,21 @@ export function renderAtlasOverlayControlsHTML(sim, overlays = DEFAULT_ATLAS_OVE
   `;
 }
 
-export function renderMapLegendHTML(lensId = 'political', compact = false) {
+export function renderMapLegendHTML(lensId = 'political', compact = false, opts = {}) {
   const leg = MAP_LENS_LEGENDS[lensId] || MAP_LENS_LEGENDS.political;
   if (!leg) return '';
+  const focalName = lensId === 'diplomacy' && opts?.focalPolityName ? opts.focalPolityName : '';
+  const titleText = focalName ? `Diplomatic Standing: ${focalName}` : leg.title;
+  const subText = focalName
+    ? (opts.focalPolityId && opts.focalPolityId !== 'garamov_domain'
+      ? `Showing allies, wars, vassals & rivalries of ${focalName} (click Domain to reset)`
+      : 'Click any foreign realm on the map to inspect its diplomatic web')
+    : (leg.subtitle || '');
   return `
-    <div class="map-legend-card ${compact ? 'is-compact' : ''}" data-testid="map-legend-card" data-lens="${esc(lensId)}">
+    <div class="map-legend-card ${compact ? 'is-compact' : ''}" data-testid="map-legend-card" data-lens="${esc(lensId)}"${opts?.focalPolityId ? ` data-focal-polity="${esc(opts.focalPolityId)}"` : ''}>
       <div class="map-legend-head">
-        <strong>${esc(leg.title)}</strong>
-        ${compact ? '' : `<small>${esc(leg.subtitle || '')}</small>`}
+        <strong>${esc(titleText)}</strong>
+        ${compact ? (focalName ? `<small>${esc(subText)}</small>` : '') : `<small>${esc(subText)}</small>`}
       </div>
       <div class="map-legend-items">
         ${(leg.items || []).map(it => `

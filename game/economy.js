@@ -632,18 +632,20 @@ export function computeDailyGranaryTransition(economy, logistics, isWinter = fal
  * Distinguishes observed baseline projection, explicit assumptions, military carried-ration boundary,
  * and an adverse-condition stress projection (winter + 50% corridor disruption).
  */
-export function compute30DayForecast(economy, logistics, isWinter = false) {
+export function compute30DayForecast(economy, logistics, isWinter = false, territorialFiscal = null) {
   const proj = computeBudgetProjection(economy, logistics);
   const netAnnualSM = (proj.annualReceipts || 0) - (proj.annualSpending || 0);
-  const dailyCashDeltaSM = Number((netAnnualSM / 365).toFixed(2));
+  const dailyTerrSM = Number(territorialFiscal?.dailyNetTerritorialSM || 0);
+  const dailyTerrGrainT = Math.max(0, Number(territorialFiscal?.dailyOccupationGrainT || 0));
+  const dailyCashDeltaSM = Number(((netAnnualSM / 365) + dailyTerrSM).toFixed(2));
   const projectedTreasury30d = Math.round((economy?.treasurySM || 0) + dailyCashDeltaSM * 30);
   const daysUntilTreasuryDeficit = dailyCashDeltaSM < 0 && (economy?.treasurySM || 0) > 0
     ? Math.floor((economy.treasurySM || 0) / Math.abs(dailyCashDeltaSM))
     : ((economy?.treasurySM || 0) <= 0 ? 0 : null);
 
   const day1 = computeDailyGranaryTransition(economy, logistics, isWinter);
-  // Granary net daily change reconciles strictly with tickEconomyDaily (avoiding double-counting field carried rations)
-  const granaryDailyBurnT = day1.civilianConsumptionT + day1.spoilageT;
+  // Granary net daily change reconciles strictly with tickEconomyDaily + territorial occupation grain upkeep
+  const granaryDailyBurnT = day1.civilianConsumptionT + day1.spoilageT + dailyTerrGrainT;
   const grossBurnT = granaryDailyBurnT + day1.depotMilitaryResupplyT + day1.reservistDailyT;
   const netDailyGrainT = Number((day1.localProductionT - granaryDailyBurnT).toFixed(2));
 
@@ -664,7 +666,7 @@ export function compute30DayForecast(economy, logistics, isWinter = false) {
       grainStoresT: simStoresT,
       pendingGrainImportsT: simPendingT
     });
-    simStoresT = step.closingT;
+    simStoresT = Math.max(0, Number((step.closingT - dailyTerrGrainT).toFixed(2)));
     simPendingT = step.remainingPendingImportsT;
     totalImported30dT += step.importDeliveryT;
     totalSpoilage30dT += step.spoilageT;
@@ -715,11 +717,11 @@ export function compute30DayForecast(economy, logistics, isWinter = false) {
       pendingGrainImportsT: advPendingT,
       tradeFlowMultiplier: advFlow
     });
-    advStoresT = step.closingT;
+    advStoresT = Math.max(0, Number((step.closingT - dailyTerrGrainT).toFixed(2)));
     advPendingT = step.remainingPendingImportsT;
     if (advDeficitDay === null && advStoresT <= 0) advDeficitDay = d;
   }
-  const advNetDailyT = Number((advDay1.localProductionT - advDay1.civilianConsumptionT - advDay1.spoilageT).toFixed(2));
+  const advNetDailyT = Number((advDay1.localProductionT - advDay1.civilianConsumptionT - advDay1.spoilageT - dailyTerrGrainT).toFixed(2));
   let advDaysUntilDeficit = advDeficitDay;
   if (advDaysUntilDeficit === null && advNetDailyT < 0) {
     advDaysUntilDeficit = 30 + Math.max(0, Math.floor((advStoresT + advPendingT) / Math.abs(advNetDailyT)));
@@ -775,6 +777,9 @@ export function compute30DayForecast(economy, logistics, isWinter = false) {
 
   return {
     dailyCashDeltaSM,
+    dailyTerritorialNetSM: dailyTerrSM,
+    dailyOccupationGrainT: dailyTerrGrainT,
+    territorialFiscal: territorialFiscal || null,
     projectedTreasury30d,
     daysUntilTreasuryDeficit,
     currentGrainT: day1.openingT,

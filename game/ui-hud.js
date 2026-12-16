@@ -45,6 +45,7 @@ export {
   renderBattleAftermathModalHTML,
   renderOverlandSiegeModalHTML,
   renderPeaceConferenceModalHTML,
+  renderFieldEngagementModalHTML,
   renderCampaignEndingModalHTML,
   renderFrontierInterceptionModalHTML,
   renderAudioMixerModalHTML

@@ -145,7 +145,8 @@ export const BATTLEFIELD_PLATE_PATHS = Object.freeze({
   walled_siege: './assets/battlefields/walled-siege.webp',
   greybridge_crossing: './assets/battlefields/greybridge-crossing.webp',
   widows_notch_defile: './assets/battlefields/widows-notch-defile.webp',
-  frostwall_breach: './assets/battlefields/frostwall-breach.webp'
+  frostwall_breach: './assets/battlefields/frostwall-breach.webp',
+  hollow_crown_crag: './assets/battlefields/hollow-crown-crag.webp'
 });
 
 export const UNIT_SPRITE_PATHS = Object.freeze({
@@ -247,6 +248,8 @@ export class TerrainChunkBaker {
     this.hdReliefCache = new Map();
     this.hdMaxCached = 16;
     this.borderChunkCache = new Map();
+    this.realmBorderChunkCache = new Map();
+    this._realmBorderRev = -1;
     this.microChunkCache = new Map();
     this.maxMicroChunks = 48;
     this.assetsLoaded = false;
@@ -830,7 +833,7 @@ export class TerrainChunkBaker {
     return { ownerIdx: ownerIdx[cIdx], occIdx: occIdx[cIdx], canonIdx: cIdx };
   }
 
-  resolveLocationRGB(locId, lens, sim) {
+  resolveLocationRGB(locId, lens, sim, focalPolityId = 'garamov_domain') {
     if (locId < 0) return [90, 86, 74];
     const { locTerrain, locX, locY } = this.world;
     const { ownerIdx: pIdx, occIdx, canonIdx } = this.resolveDynamicPolityForLoc(locId, sim);
@@ -864,17 +867,27 @@ export class TerrainChunkBaker {
       return [56, 62, 74];
     }
     if (lens === 'diplomacy') {
-      if (pid === 'garamov_domain') return [208, 172, 84];
-      if (sim?.state && (arePolitiesAtWar(sim.state, 'garamov_domain', pid) || pid === 'hollow_crown')) return [188, 56, 56];
-      if (sim?.state && hasActiveTruce(sim.state, 'garamov_domain', pid)) return [142, 156, 172];
+      const focal = focalPolityId || 'garamov_domain';
+      if (pid === focal) return [208, 172, 84];
+      if (sim?.state && (arePolitiesAtWar(sim.state, focal, pid) || (focal === 'garamov_domain' && pid === 'hollow_crown') || (pid === 'hollow_crown' && focal !== 'hollow_crown'))) {
+        return [188, 56, 56];
+      }
+      if (sim?.state && hasActiveTruce(sim.state, focal, pid)) return [142, 156, 172];
       const pacts = lr?.diplomaticPacts || [];
-      if (pacts.some(p => p.status === 'active' && ['alliance', 'defensive_pact'].includes(p.type) && p.parties?.includes('garamov_domain') && p.parties?.includes(pid))) {
+      if (pacts.some(p => p.status === 'active' && ['alliance', 'defensive_pact', 'mutual_mountain_defence'].includes(p.type) && p.parties?.includes(focal) && p.parties?.includes(pid))) {
         return [62, 156, 106];
       }
-      if ((sim?.state?.politics?.domainPermits || []).includes(pid) || pacts.some(p => p.status === 'active' && ['non_aggression', 'trade_treaty', 'convoy_charter'].includes(p.type) && p.parties?.includes('garamov_domain') && p.parties?.includes(pid))) {
+      const focalPol = lr?.polityPolitics?.[focal];
+      const targetPol = lr?.polityPolitics?.[pid];
+      if (focalPol?.liegePolityId === pid || targetPol?.liegePolityId === focal) {
+        return [112, 148, 212];
+      }
+      const hasPermit = (focal === 'garamov_domain' && (sim?.state?.politics?.domainPermits || []).includes(pid))
+        || (pid === 'garamov_domain' && (sim?.state?.politics?.domainPermits || []).includes(focal));
+      if (hasPermit || pacts.some(p => p.status === 'active' && ['non_aggression', 'trade_treaty', 'convoy_charter', 'frontier_charter'].includes(p.type) && p.parties?.includes(focal) && p.parties?.includes(pid))) {
         return [74, 142, 174];
       }
-      if (pacts.some(p => p.status === 'active' && ['rivalry', 'trade_embargo'].includes(p.type) && p.parties?.includes('garamov_domain') && p.parties?.includes(pid))) {
+      if (pacts.some(p => p.status === 'active' && ['rivalry', 'trade_embargo'].includes(p.type) && p.parties?.includes(focal) && p.parties?.includes(pid))) {
         return [192, 128, 52];
       }
       return [62, 68, 78];
@@ -901,13 +914,24 @@ export class TerrainChunkBaker {
     }
     if (lens === 'electors') {
       const electors = sim?.state?.politics?.electors || [];
-      const elMap = { veyrmark: 'veyrmark_elector', lumenhold: 'church_first_light', valedorn: 'goldmere_elector', ordel: 'goldmere_elector', marcher: 'northern_marches', garamov_domain: 'garamov_domain' };
-      const matchEl = electors.find(e => e.id === elMap[pid]);
-      if (pid === 'garamov_domain' || matchEl?.leaning === 'eldar_garamov' || matchEl?.backing === 'eldar') {
-        return [208, 168, 72];
+      if (pid === 'garamov_domain') return [208, 168, 72];
+      const seatMatches = canonSet ? electors.filter(e => e.seat === canonSet.id) : [];
+      const elMap = { veyrmark: 'veyrmark_elector', lumenhold: 'church_first_light', valedorn: 'western_houses', ordel: 'goldmere_elector', marcher: 'northern_marches', garam: 'ironvale_elector' };
+      const matchEl = seatMatches[0] || electors.find(e => e.id === elMap[pid]);
+      if (seatMatches.length > 0) {
+        const anyEldar = seatMatches.some(e => e.leaning === 'eldar_garamov' || e.backing === 'eldar' || Number(e.eldarSupport || 0) >= 65);
+        const anyRival = seatMatches.some(e => e.leaning && e.leaning !== 'undecided' && e.leaning !== 'eldar_garamov');
+        if (anyEldar) return [208, 168, 72];
+        return anyRival ? [176, 72, 68] : [156, 136, 86];
+      }
+      if (matchEl) {
+        if (matchEl.leaning === 'eldar_garamov' || matchEl.backing === 'eldar' || Number(matchEl.eldarSupport || 0) >= 65) {
+          return [208, 168, 72];
+        }
+        return matchEl.leaning && matchEl.leaning !== 'undecided' ? [172, 74, 72] : [144, 126, 86];
       }
       if (ELECTOR_POLITY_IDS.has(pid)) {
-        return matchEl?.leaning && matchEl.leaning !== 'undecided' ? [172, 74, 72] : [144, 126, 86];
+        return [144, 126, 86];
       }
       return [46, 54, 68];
     }
@@ -945,7 +969,7 @@ export class TerrainChunkBaker {
    * Keeps 4K Blender terrain sharp underneath while computing razor-sharp L3/L4 borders
    * via live territorial revision tracking and 45-degree diagonal occupation hatching.
    */
-  getPoliticalOverlaySurface(lens, sim) {
+  getPoliticalOverlaySurface(lens, sim, focalPolityId = 'garamov_domain') {
     if (!this.polityOverlayCanvas) return null;
     this.ensureColorMasksBaked();
     const effectiveLens = lens === 'fog_of_war' ? 'political' : lens;
@@ -961,8 +985,9 @@ export class TerrainChunkBaker {
     const warsKey = (effectiveLens === 'wars_occupation' || effectiveLens === 'diplomacy')
       ? (sim?.state?.livingRealm?.activeWars || []).map(w => w.id).join(',')
       : '';
+    const dipKey = effectiveLens === 'diplomacy' ? (focalPolityId || 'garamov_domain') : '';
     const needsDailyRefresh = ['supply', 'pops_unrest', 'trade', 'weather'].includes(effectiveLens);
-    const key = `${effectiveLens}|tr${terrRev}|${needsDailyRefresh ? `d${dayKey}|${weatherKey}` : ''}|${permitsKey}|${elecKey}|${warsKey}`;
+    const key = `${effectiveLens}|tr${terrRev}|${needsDailyRefresh ? `d${dayKey}|${weatherKey}` : ''}|${permitsKey}|${elecKey}|${warsKey}|${dipKey}`;
     if (this.polityOverlayKey === key) return this.polityOverlayCanvas;
     this.polityOverlayKey = key;
 
@@ -1140,6 +1165,8 @@ export class TerrainChunkBaker {
 
         if (isParchment) {
           const baseRGB = getPolityRGBByIndex(pol0);
+          const occPol = hrOcc[idx];
+          const isStripe = occPol >= 0 && occPol !== pol0 && (((px + py) % 10) < 4);
           if (distBorder === 1) {
             const dashGap = pol0 === veyrmarkIdx && ((px + py) % 10 >= 6);
             if (dashGap) {
@@ -1147,6 +1174,12 @@ export class TerrainChunkBaker {
             } else {
               data[pOff] = 48; data[pOff + 1] = 32; data[pOff + 2] = 20; data[pOff + 3] = 225;
             }
+          } else if (isStripe) {
+            const occRGB = getPolityRGBByIndex(occPol);
+            data[pOff] = Math.round(occRGB[0] * 0.62 + 124 * 0.38);
+            data[pOff + 1] = Math.round(occRGB[1] * 0.50 + 52 * 0.50);
+            data[pOff + 2] = Math.round(occRGB[2] * 0.45 + 36 * 0.55);
+            data[pOff + 3] = 178;
           } else if (distBorder <= 3) {
             data[pOff] = baseRGB[0]; data[pOff + 1] = baseRGB[1]; data[pOff + 2] = baseRGB[2]; data[pOff + 3] = distBorder === 2 ? 156 : 96;
           } else {
@@ -1172,7 +1205,7 @@ export class TerrainChunkBaker {
         const isStripe = occPol >= 0 && occPol !== pol0 && (((px + py) % 10) < 4);
         const rgb = isStripe
           ? getPolityRGBByIndex(occPol)
-          : (isPolitical ? getPolityRGBByIndex(pol0) : this.resolveLocationRGB(locId, effectiveLens, sim));
+          : (isPolitical ? getPolityRGBByIndex(pol0) : this.resolveLocationRGB(locId, effectiveLens, sim, focalPolityId));
         if (distBorder === 1) {
           const dashGap = pol0 === veyrmarkIdx && ((px + py) % 10 >= 6);
           if (dashGap) {
@@ -1362,10 +1395,10 @@ export class TerrainChunkBaker {
   }
 
   /**
-   * Extract smooth Marching-Squares coastline contours (elev=0) and sharp polity
-   * boundary segments per 512x512 chunk (cached once per chunk for zero L3/L4 pixelation).
+   * Extract immutable Marching-Squares coastline contours (elev=0) & static county segments
+   * per 512x512 chunk (cached once forever), paired with revision-keyed dynamic realm borders.
    */
-  getChunkVectorContours(cx, cy) {
+  _getStaticChunkVectorContours(cx, cy) {
     const key = `${cx}:${cy}`;
     if (this.borderChunkCache.has(key)) {
       return this.borderChunkCache.get(key);
@@ -1381,7 +1414,8 @@ export class TerrainChunkBaker {
     const y0 = cy * CHUNK_SIZE;
 
     const elev = new Float32Array((N + 1) * (N + 1));
-    const pol = new Int8Array((N + 1) * (N + 1));
+    const staticPol = new Int8Array((N + 1) * (N + 1));
+    const sampleLocIds = new Int32Array((N + 1) * (N + 1));
     const reg = new Int16Array((N + 1) * (N + 1));
     let anyLand = false;
     for (let j = 0; j <= N; j++) {
@@ -1393,18 +1427,19 @@ export class TerrainChunkBaker {
         elev[idx] = e;
         if (e >= 0) {
           anyLand = true;
-          pol[idx] = resolvePolityIndexAt(wx, wy);
+          staticPol[idx] = resolvePolityIndexAt(wx, wy);
           const lid = this.lookupLocationIdAtWorld(wx, wy);
+          sampleLocIds[idx] = lid;
           reg[idx] = (lid >= 0 && this.world?.locCounty) ? this.world.locCounty[lid] : -1;
         } else {
-          pol[idx] = -1;
+          staticPol[idx] = -1;
+          sampleLocIds[idx] = -1;
           reg[idx] = -1;
         }
       }
     }
 
     const coastSegments = [];
-    const borderSegments = [];
     const countySegments = [];
     if (anyLand) {
       const interp = (va, vb) => {
@@ -1442,33 +1477,15 @@ export class TerrainChunkBaker {
             }
           }
 
-          const p00 = pol[i00], p10 = pol[i10], p11 = pol[i11], p01 = pol[i01];
-          if (p00 >= 0 && p10 >= 0 && p11 >= 0 && p01 >= 0) {
-            const first = p00;
-            if (p10 !== first || p11 !== first || p01 !== first) {
-              const bpts = [];
-              if (p00 !== p10) bpts.push([wx + step * 0.5, wy]);
-              if (p10 !== p11) bpts.push([wx + step, wy + step * 0.5]);
-              if (p01 !== p11) bpts.push([wx + step * 0.5, wy + step]);
-              if (p00 !== p01) bpts.push([wx, wy + step * 0.5]);
-              if (bpts.length >= 2) {
-                borderSegments.push(bpts[0][0], bpts[0][1], bpts[1][0], bpts[1][1]);
-                if (bpts.length === 4) {
-                  borderSegments.push(bpts[2][0], bpts[2][1], bpts[3][0], bpts[3][1]);
-                }
-              }
-            } else {
-              const c00 = reg[i00], c10 = reg[i10], c11 = reg[i11], c01 = reg[i01];
-              if (c00 >= 0 && (c10 !== c00 || c11 !== c00 || c01 !== c00)) {
-                const cpts = [];
-                if (c00 !== c10) cpts.push([wx + step * 0.5, wy]);
-                if (c10 !== c11) cpts.push([wx + step, wy + step * 0.5]);
-                if (c01 !== c11) cpts.push([wx + step * 0.5, wy + step]);
-                if (c00 !== c01) cpts.push([wx, wy + step * 0.5]);
-                if (cpts.length >= 2) {
-                  countySegments.push(cpts[0][0], cpts[0][1], cpts[1][0], cpts[1][1]);
-                }
-              }
+          const c00 = reg[i00], c10 = reg[i10], c11 = reg[i11], c01 = reg[i01];
+          if (c00 >= 0 && (c10 !== c00 || c11 !== c00 || c01 !== c00)) {
+            const cpts = [];
+            if (c00 !== c10) cpts.push([wx + step * 0.5, wy]);
+            if (c10 !== c11) cpts.push([wx + step, wy + step * 0.5]);
+            if (c01 !== c11) cpts.push([wx + step * 0.5, wy + step]);
+            if (c00 !== c01) cpts.push([wx, wy + step * 0.5]);
+            if (cpts.length >= 2) {
+              countySegments.push(cpts[0][0], cpts[0][1], cpts[1][0], cpts[1][1]);
             }
           }
         }
@@ -1476,7 +1493,6 @@ export class TerrainChunkBaker {
     }
 
     let coastPath2D = null;
-    let borderPath2D = null;
     let countyPath2D = null;
     if (typeof Path2D !== 'undefined') {
       if (coastSegments.length) {
@@ -1484,13 +1500,6 @@ export class TerrainChunkBaker {
         for (let i = 0; i < coastSegments.length; i += 4) {
           coastPath2D.moveTo(coastSegments[i], coastSegments[i + 1]);
           coastPath2D.lineTo(coastSegments[i + 2], coastSegments[i + 3]);
-        }
-      }
-      if (borderSegments.length) {
-        borderPath2D = new Path2D();
-        for (let i = 0; i < borderSegments.length; i += 4) {
-          borderPath2D.moveTo(borderSegments[i], borderSegments[i + 1]);
-          borderPath2D.lineTo(borderSegments[i + 2], borderSegments[i + 3]);
         }
       }
       if (countySegments.length) {
@@ -1502,15 +1511,117 @@ export class TerrainChunkBaker {
       }
     }
 
-    const res = { coastSegments, borderSegments, countySegments, coastPath2D, borderPath2D, countyPath2D };
+    const res = { N, step, x0, y0, anyLand, staticPol, sampleLocIds, coastSegments, countySegments, coastPath2D, countyPath2D };
     this.borderChunkCache.set(key, res);
     return res;
   }
 
   /**
+   * Revision-keyed dynamic realm border vectors for chunk (cx, cy).
+   * Preserves smooth Day-1 hand-calibrated borders on untouched holdings while
+   * immediately redrawing live borders around legally transferred holdings.
+   */
+  getChunkRealmBorderPath(cx, cy, sim = null) {
+    const terrRev = sim?.state?.livingRealm?.territorialRevision ?? 1;
+    if (this._realmBorderRev !== terrRev) {
+      this.realmBorderChunkCache.clear();
+      this._realmBorderRev = terrRev;
+    }
+    const key = `${cx}:${cy}:tr${terrRev}`;
+    if (this.realmBorderChunkCache.has(key)) {
+      return this.realmBorderChunkCache.get(key);
+    }
+    if (this.realmBorderChunkCache.size >= 160) {
+      const oldest = this.realmBorderChunkCache.keys().next().value;
+      this.realmBorderChunkCache.delete(oldest);
+    }
+
+    const base = this._getStaticChunkVectorContours(cx, cy);
+    const { N, step, x0, y0, anyLand, staticPol, sampleLocIds } = base;
+    const borderSegments = [];
+    if (anyLand) {
+      const liveTables = sim?.state ? this.buildLivePolityTables(sim) : null;
+      const hasAnyDelta = Boolean(liveTables?.hasAnyDelta);
+      const pol = hasAnyDelta ? new Int8Array(staticPol.length) : staticPol;
+      if (hasAnyDelta) {
+        for (let idx = 0; idx < staticPol.length; idx++) {
+          const sp = staticPol[idx];
+          if (sp < 0) { pol[idx] = -1; continue; }
+          const lid = sampleLocIds[idx];
+          if (lid >= 0) {
+            const dyn = this.resolveDynamicPolityForLoc(lid, sim);
+            const cIdx = dyn.canonIdx;
+            if (cIdx >= 0 && dyn.ownerIdx !== getPolityIndexById(CANON_SETTLEMENTS[cIdx].polityId)) {
+              pol[idx] = dyn.ownerIdx;
+            } else {
+              pol[idx] = sp;
+            }
+          } else {
+            pol[idx] = sp;
+          }
+        }
+      }
+
+      for (let j = 0; j < N; j++) {
+        const wy = y0 + j * step;
+        for (let i = 0; i < N; i++) {
+          const wx = x0 + i * step;
+          const i00 = j * (N + 1) + i;
+          const i10 = i00 + 1;
+          const i01 = i00 + (N + 1);
+          const i11 = i01 + 1;
+          const p00 = pol[i00], p10 = pol[i10], p11 = pol[i11], p01 = pol[i01];
+          if (p00 >= 0 && p10 >= 0 && p11 >= 0 && p01 >= 0) {
+            if (p10 !== p00 || p11 !== p00 || p01 !== p00) {
+              const bpts = [];
+              if (p00 !== p10) bpts.push([wx + step * 0.5, wy]);
+              if (p10 !== p11) bpts.push([wx + step, wy + step * 0.5]);
+              if (p01 !== p11) bpts.push([wx + step * 0.5, wy + step]);
+              if (p00 !== p01) bpts.push([wx, wy + step * 0.5]);
+              if (bpts.length >= 2) {
+                borderSegments.push(bpts[0][0], bpts[0][1], bpts[1][0], bpts[1][1]);
+                if (bpts.length === 4) {
+                  borderSegments.push(bpts[2][0], bpts[2][1], bpts[3][0], bpts[3][1]);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    let borderPath2D = null;
+    if (typeof Path2D !== 'undefined' && borderSegments.length) {
+      borderPath2D = new Path2D();
+      for (let i = 0; i < borderSegments.length; i += 4) {
+        borderPath2D.moveTo(borderSegments[i], borderSegments[i + 1]);
+        borderPath2D.lineTo(borderSegments[i + 2], borderSegments[i + 3]);
+      }
+    }
+
+    const res = { borderSegments, borderPath2D, revision: terrRev };
+    this.realmBorderChunkCache.set(key, res);
+    return res;
+  }
+
+  getChunkVectorContours(cx, cy, sim = null) {
+    const base = this._getStaticChunkVectorContours(cx, cy);
+    const realm = this.getChunkRealmBorderPath(cx, cy, sim);
+    return {
+      coastSegments: base.coastSegments,
+      countySegments: base.countySegments,
+      coastPath2D: base.coastPath2D,
+      countyPath2D: base.countyPath2D,
+      borderSegments: realm.borderSegments,
+      borderPath2D: realm.borderPath2D,
+      revision: realm.revision
+    };
+  }
+
+  /**
    * Draw razor-sharp anti-aliased vector borders, subtle county limits & coastlines at L2-L4 zoom using cached Path2D.
    */
-  drawChunkVectorBorders(ctx, startCX, endCX, startCY, endCY, isParchment, scale, isTerrain) {
+  drawChunkVectorBorders(ctx, startCX, endCX, startCY, endCY, isParchment, scale, isTerrain, sim = null) {
     if (scale < 0.35) return;
     ctx.save();
     ctx.lineCap = 'round';
@@ -1525,7 +1636,8 @@ export class TerrainChunkBaker {
 
     for (let cy = startCY; cy <= endCY; cy++) {
       for (let cx = startCX; cx <= endCX; cx++) {
-        const contours = this.getChunkVectorContours(cx, cy);
+        const contours = this._getStaticChunkVectorContours(cx, cy);
+        const realmBorders = !isTerrain ? this.getChunkRealmBorderPath(cx, cy, sim) : null;
         if (drawCounties && contours.countyPath2D) {
           ctx.save();
           ctx.strokeStyle = countyStroke;
@@ -1542,13 +1654,13 @@ export class TerrainChunkBaker {
           ctx.lineWidth = Math.max(1.8, 2.0 / scale);
           ctx.stroke(contours.coastPath2D);
         }
-        if (contours.borderPath2D && !isTerrain) {
+        if (realmBorders?.borderPath2D && !isTerrain) {
           ctx.strokeStyle = borderStrokeOuter;
           ctx.lineWidth = Math.max(5.5, 6.4 / scale);
-          ctx.stroke(contours.borderPath2D);
+          ctx.stroke(realmBorders.borderPath2D);
           ctx.strokeStyle = borderStrokeInner;
           ctx.lineWidth = Math.max(2.1, 2.3 / scale);
-          ctx.stroke(contours.borderPath2D);
+          ctx.stroke(realmBorders.borderPath2D);
         }
       }
     }

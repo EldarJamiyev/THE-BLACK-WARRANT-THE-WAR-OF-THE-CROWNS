@@ -417,6 +417,9 @@ export class WorldMapRenderer {
       const cy = Math.max(0, Math.min(CHUNKS_Y - 1, Math.floor(st.y / CHUNK_SIZE)));
       this.settlementChunks[cy * CHUNKS_X + cx].push(st);
     }
+    this.selectedDiplomacyPolityId = 'garamov_domain';
+    this._dynamicPolesRev = -1;
+    this._dynamicPoles = null;
     this.onAssetLoad = null;
     this.terrainBaker.onHdTileLoad = () => {
       if (typeof this.onAssetLoad === 'function') this.onAssetLoad();
@@ -1253,7 +1256,7 @@ export class WorldMapRenderer {
       }
     } else if (hasColorPlates) {
       this.terrainBaker.drawReliefPlates(ctx, 'relief-color', minWX, minWY, maxWX, maxWY, this.scale);
-      const polOverlay = this.terrainBaker.getPoliticalOverlaySurface(this.lens, this.sim);
+      const polOverlay = this.terrainBaker.getPoliticalOverlaySurface(this.lens, this.sim, this.selectedDiplomacyPolityId);
       if (polOverlay) {
         ctx.save();
         ctx.imageSmoothingEnabled = true;
@@ -1296,7 +1299,7 @@ export class WorldMapRenderer {
     const endCY = Math.min(CHUNKS_Y - 1, Math.floor(maxWY / CHUNK_SIZE));
 
     this.terrainBaker.drawVisibleMicroDetail(ctx, minWX, minWY, maxWX, maxWY, startCX, endCX, startCY, endCY, this.scale, isParchment);
-    this.terrainBaker.drawChunkVectorBorders(ctx, startCX, endCX, startCY, endCY, isParchment, this.scale, this.lens === 'terrain');
+    this.terrainBaker.drawChunkVectorBorders(ctx, startCX, endCX, startCY, endCY, isParchment, this.scale, this.lens === 'terrain', this.sim);
 
     if (tier >= 3 || (this.lens === 'locations_24k' && this.scale >= 0.55)) {
       for (let cy = startCY; cy <= endCY; cy++) {
@@ -2545,9 +2548,76 @@ export class WorldMapRenderer {
       }
     }
 
-    // 10. Anchored Curved Serif Empire Typography (Calibrated Visual Poles + Radial AABB De-Collision)
+    // 9C. Live Strategic Lens Overlays: War-Front Army Arcs, Supply Horizon Ring, Revolt Warnings
+    if (this.lens === 'wars_occupation') {
+      const parties = this.sim?.state?.parties || [];
+      for (const party of parties) {
+        if (!party || (party.archetype !== 'army' && party.archetype !== 'patrol')) continue;
+        if (party.missionResolved || !party.targetNodeId) continue;
+        const target = this.sim.graph.getNode(party.targetNodeId);
+        if (!target) continue;
+        ctx.save();
+        ctx.strokeStyle = party.hostile ? 'rgba(232, 86, 86, 0.82)' : 'rgba(218, 186, 108, 0.72)';
+        ctx.lineWidth = 2.4 / this.scale;
+        ctx.setLineDash([10 / this.scale, 7 / this.scale]);
+        ctx.beginPath();
+        ctx.moveTo(party.x, party.y);
+        ctx.lineTo(target.x, target.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+    }
+
+    if (this.lens === 'supply' && this.sim?.state) {
+      const isWinter = Boolean(this.sim.state.weather?.isWinter);
+      const maxReachKm = isWinter ? 680 : 980;
+      const worldPxPerKm = 1.65;
+      const radiusPx = maxReachKm * worldPxPerKm;
+      const pp = this.sim.state.logistics?.playerParty;
+      const anchor = this.sim.graph.getNode(pp?.locationId || 'blackthorne_keep') || CANON_SETTLEMENTS[0];
+      if (anchor) {
+        ctx.save();
+        ctx.strokeStyle = isWinter ? 'rgba(136, 198, 232, 0.56)' : 'rgba(92, 198, 134, 0.54)';
+        ctx.lineWidth = 2.0 / this.scale;
+        ctx.setLineDash([14 / this.scale, 10 / this.scale]);
+        ctx.beginPath();
+        ctx.arc(anchor.x, anchor.y, radiusPx, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+    }
+
+    if (this.lens === 'pops_unrest' && this.sim?.state?.livingRealm?.settlementStates) {
+      const states = this.sim.state.livingRealm.settlementStates;
+      ctx.save();
+      for (const s of CANON_SETTLEMENTS) {
+        const st = states[s.id];
+        if (!st) continue;
+        const revoltHot = (st.unrest ?? 0) >= 70 || (st.occupation?.resistancePct ?? 0) >= 75;
+        if (!revoltHot) continue;
+        if (s.x < minWX - 80 || s.x > maxWX + 80 || s.y < minWY - 80 || s.y > maxWY + 80) continue;
+        const r = 10 / this.scale;
+        ctx.fillStyle = 'rgba(184, 38, 38, 0.92)';
+        ctx.strokeStyle = '#f8e6be';
+        ctx.lineWidth = 1.4 / this.scale;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y - 18 / this.scale, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fff8ea';
+        ctx.font = `700 ${Math.round(11 / this.scale)}px Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('!', s.x, s.y - 18 / this.scale);
+      }
+      ctx.restore();
+    }
+
+    // 10. Anchored Curved Serif Empire Typography (Calibrated Visual Poles + Dynamic Border Recentering)
     if (tier <= 2 && !(isNarrow && tier === 1)) {
-      const visualPoles = getCalibratedPolityVisualPoles();
+      const visualPoles = this.getDynamicPolityLabelPoles();
       const empireFill = isParchment
         ? (tier === 1 ? 'rgba(42, 28, 16, 0.82)' : 'rgba(42, 28, 16, 0.52)')
         : (tier === 1 ? 'rgba(246, 232, 198, 0.86)' : 'rgba(246, 232, 198, 0.56)');
@@ -2561,7 +2631,8 @@ export class WorldMapRenderer {
           continue;
         }
         const style = EMPIRE_LABEL_STYLE[p.id];
-        const pole = visualPoles[p.id] || p.center;
+        const hasPoleEntry = Object.prototype.hasOwnProperty.call(visualPoles, p.id);
+        const pole = hasPoleEntry ? visualPoles[p.id] : p.center;
         if (!style || !pole) continue;
         if (tier < (style.minTier || 1)) continue;
 
@@ -3277,10 +3348,82 @@ export class WorldMapRenderer {
     ctx.restore();
   }
 
+  /**
+   * Compute dynamic polity label visual poles cached by territorialRevision.
+   * Untouched polities retain their exact hand-calibrated Day-1 aesthetic poles;
+   * polities that gain/lose settlements recenter on their owned holdings (or hide at 0).
+   */
+  getDynamicPolityLabelPoles() {
+    const rev = this.sim?.state?.livingRealm?.territorialRevision ?? 1;
+    if (this._dynamicPoles && this._dynamicPolesRev === rev) {
+      return this._dynamicPoles;
+    }
+    const basePoles = getCalibratedPolityVisualPoles();
+    const out = { ...basePoles };
+    const states = this.sim?.state?.livingRealm?.settlementStates;
+    if (!states) {
+      this._dynamicPoles = out;
+      this._dynamicPolesRev = rev;
+      return out;
+    }
+
+    const baseCounts = new Map();
+    const liveOwned = new Map();
+    for (const s of CANON_SETTLEMENTS) {
+      baseCounts.set(s.polityId, (baseCounts.get(s.polityId) || 0) + 1);
+      const ownerId = states[s.id]?.ownerPolityId || s.polityId;
+      if (!liveOwned.has(ownerId)) liveOwned.set(ownerId, []);
+      liveOwned.get(ownerId).push(s);
+    }
+
+    for (const p of POLITIES) {
+      const list = liveOwned.get(p.id) || [];
+      const baseCnt = baseCounts.get(p.id) || 0;
+      if (list.length === 0) {
+        out[p.id] = null;
+        continue;
+      }
+      const unchanged = list.length === baseCnt && list.every(s => s.polityId === p.id);
+      if (unchanged) continue;
+
+      let wxSum = 0;
+      let wySum = 0;
+      let wTot = 0;
+      for (const s of list) {
+        const w = s.tier === 'capital' ? 3 : s.tier === 'fortress' ? 2 : 1;
+        wxSum += s.x * w;
+        wySum += s.y * w;
+        wTot += w;
+      }
+      let cx = wxSum / Math.max(1, wTot);
+      let cy = wySum / Math.max(1, wTot);
+      if (!isLandCoordinate(cx, cy)) {
+        let best = list[0];
+        let bestD = Infinity;
+        for (const s of list) {
+          const d = Math.hypot(s.x - cx, s.y - cy);
+          if (d < bestD) { bestD = d; best = s; }
+        }
+        cx = best.x;
+        cy = best.y;
+      }
+      out[p.id] = { x: Math.round(cx), y: Math.round(cy) };
+    }
+
+    this._dynamicPoles = out;
+    this._dynamicPolesRev = rev;
+    return out;
+  }
+
   _getMinimapBaseSurface(w, h) {
     const pass = this.lens === 'parchment_atlas' ? 'relief-shade' : 'relief-color';
     const hasRelief = this.terrainBaker.hasReliefPlates(pass);
-    const key = `${w}:${h}:${pass}:${hasRelief ? 1 : 0}:${hasRelief ? '' : this.lens}`;
+    const terrRev = this.sim?.state?.livingRealm?.territorialRevision ?? 1;
+    const dipFocus = this.lens === 'diplomacy' ? (this.selectedDiplomacyPolityId || 'garamov_domain') : '';
+    const warsKey = (this.lens === 'wars_occupation' || this.lens === 'diplomacy')
+      ? (this.sim?.state?.livingRealm?.activeWars || []).map(x => x.id).join(',')
+      : '';
+    const key = `${w}:${h}:${pass}:${hasRelief ? 1 : 0}:${this.lens}:tr${terrRev}:${dipFocus}:${warsKey}`;
     if (this._minimapBaseCanvas && this._minimapBaseKey === key) {
       return this._minimapBaseCanvas;
     }
@@ -3310,6 +3453,14 @@ export class WorldMapRenderer {
           }
         }
       }
+      const polOverlay = this.terrainBaker.getPoliticalOverlaySurface(this.lens, this.sim, this.selectedDiplomacyPolityId);
+      if (polOverlay) {
+        bctx.save();
+        bctx.globalAlpha = this.lens === 'terrain' ? 0.24 : 0.62;
+        bctx.imageSmoothingEnabled = true;
+        bctx.drawImage(polOverlay, 0, 0, w, h);
+        bctx.restore();
+      }
     } else {
       const overview = this.terrainBaker.getOverviewSurface(this.lens, this.sim);
       if (overview) {
@@ -3330,11 +3481,26 @@ export class WorldMapRenderer {
     }
 
     for (const s of CANON_SETTLEMENTS) {
-      bctx.fillStyle = s.isDomainInterior ? '#f4d58d' : (s.tier === 'capital' ? '#efe7d6' : 'rgba(224,214,194,0.68)');
-      const r = s.tier === 'capital' ? 2.2 : 1.3;
+      const terr = this.sim?.state ? selectTerritorialStatus(this.sim.state, s.id, this.sim.graph) : null;
+      const isPlayerOwned = terr ? terr.legalOwnerId === 'garamov_domain' : s.isDomainInterior;
+      const isOccupied = Boolean(terr?.isOccupied);
+      const underSiege = Boolean(terr?.underSiege);
+      bctx.fillStyle = underSiege
+        ? '#ff5252'
+        : isOccupied
+          ? '#e8a84a'
+          : isPlayerOwned
+            ? '#f4d58d'
+            : (s.tier === 'capital' ? '#efe7d6' : 'rgba(224,214,194,0.68)');
+      const r = underSiege ? 2.5 : (s.tier === 'capital' ? 2.2 : 1.35);
       bctx.beginPath();
       bctx.arc(s.x * sx, s.y * sy, r, 0, Math.PI * 2);
       bctx.fill();
+      if (isOccupied) {
+        bctx.strokeStyle = '#c83434';
+        bctx.lineWidth = 0.8;
+        bctx.stroke();
+      }
     }
 
     this._minimapBaseCanvas = base;

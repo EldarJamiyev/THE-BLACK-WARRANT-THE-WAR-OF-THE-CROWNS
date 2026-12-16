@@ -268,8 +268,16 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
       <p style="color:var(--ink-muted)">Launch a painted pure-2D 1600×1000 top-down tactical engagement matched to ${esc(settlement.name)}'s geography (${esc(String(settlement.terrain || '').replace(/_/g, ' '))} · Tier ${settlement.fortLevel} defenses), or conduct an Overland Fortress Siege when Eldar's field army invests a hostile stronghold.</p>
       ${terr?.isOccupied ? `
         <div style="padding:8px 10px;margin-bottom:10px;background:rgba(130,36,36,0.22);border:1px solid rgba(214,95,95,0.45);border-radius:5px;font-size:12px">
-          <strong style="color:#f4b098">⚔ Temporarily Occupied by ${esc(terr.occupierName)}</strong> — Legal Owner remains ${esc(terr.legalOwnerName)}.
-          ${terr.activeWarId ? `<button type="button" class="cmd-btn gold" style="margin-left:8px;padding:3px 8px;font-size:11px" data-action="open-peace-conference" data-war-id="${esc(terr.activeWarId)}">Open Peace Conference</button>` : ''}
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+            <span><strong style="color:#f4b098">⚔ Temporarily Occupied by ${esc(terr.occupierName)}</strong> — Legal Owner remains ${esc(terr.legalOwnerName)} · Garrison ${terr.garrisonStrength} troops.</span>
+            <span style="display:flex;gap:5px;flex-wrap:wrap">
+              ${terr.occupierId === 'garamov_domain' ? `
+                <button type="button" class="cmd-btn" style="padding:3px 7px;font-size:11px" data-action="adjust-occupation-garrison" data-location="${esc(settlement.id)}" data-delta="50">Reinforce (+50)</button>
+                <button type="button" class="cmd-btn" style="padding:3px 7px;font-size:11px" data-action="adjust-occupation-garrison" data-location="${esc(settlement.id)}" data-delta="-50">Recall (-50)</button>
+              ` : ''}
+              ${terr.activeWarId ? `<button type="button" class="cmd-btn gold" style="padding:3px 8px;font-size:11px" data-action="open-peace-conference" data-war-id="${esc(terr.activeWarId)}">Open Peace Conference</button>` : ''}
+            </span>
+          </div>
         </div>
       ` : ''}
       <div class="action-row" style="margin-bottom:14px">
@@ -1747,7 +1755,7 @@ export function renderPeaceConferenceModalHTML(sim, warId, draft = {}) {
   return `
     <div class="settlement-hub" role="dialog" aria-label="War & Peace Conference" style="max-width:900px" data-testid="peace-conference-modal" data-war-id="${esc(war.id)}">
       <div class="settlement-banner" style="height:150px">
-        <img src="${esc(formatArtUrl(ART_ASSETS.factions.sevenElectors))}" alt="War & Peace Conference" referrerPolicy="no-referrer">
+        <img src="./assets/plates/peace-conference-table.jpg" alt="War & Peace Conference" referrerPolicy="no-referrer">
         <div class="settlement-banner-overlay">
           <div>
             <h2>Peace Conference — ${esc(war.name)}</h2>
@@ -2124,4 +2132,31 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
     </div>
   `;
 }
+
+export function renderFieldEngagementModalHTML(sim) {
+  const eng = sim?.state?.logistics?.pendingFieldEngagement;
+  if (!eng || eng.resolved) return '';
+  const isRelief = eng.kind === 'relief_clash';
+  const spec = mapLocationToTacticalSpec(eng.locationId);
+  return `
+    <div class="modal-card" style="max-width:640px;padding:18px 20px" data-testid="field-engagement-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-gold);padding-bottom:8px;margin-bottom:12px">
+        <h3 style="margin:0;font-family:var(--font-display);color:var(--gold-bright)">⚔ ${isRelief ? 'Hostile Relief Column Clash' : 'Hostile Army Road Interception'} — ${esc(eng.locationName)}</h3>
+        <span style="font-size:11px;color:#f4b098">Day ${eng.day}</span>
+      </div>
+      <p style="margin:0 0 12px;font-size:13px;line-height:1.5;color:var(--ink)">
+        <strong>${esc(eng.enemyPartyName)}</strong> (${eng.enemyStrength} troops) has engaged Grand Duke Eldar's Black Banner (${eng.playerStrength} mobilized) at <strong>${esc(eng.locationName)}</strong>.
+      </p>
+      <div class="kv-row"><span>Your Command</span><strong>Grand Duke Eldar Garamov · ${eng.playerStrength} Black Banner</strong></div>
+      <div class="kv-row"><span>Opposing Column</span><strong style="color:#f4b098">${esc(eng.enemyPartyName)} · ${eng.enemyStrength} troops</strong></div>
+      <div class="kv-row"><span>Battlefield Theatre</span><strong>${esc(spec.title)}</strong></div>
+      <div class="action-row" style="margin-top:16px;gap:8px;flex-wrap:wrap">
+        <button type="button" class="cmd-btn gold" data-action="engagement-tactical" data-location="${esc(eng.locationId)}" data-scenario="${esc(spec.baseScenarioId || 'blackfen_bridge')}">Command Pure-2D Tactical Battle</button>
+        <button type="button" class="cmd-btn" data-action="engagement-defend">${isRelief ? 'Hold Fortress Ramparts (Command Resolution)' : 'Stand Ground & Repel Column'}</button>
+        <button type="button" class="cmd-btn danger" data-action="engagement-withdraw">Ordered Tactical Withdrawal</button>
+      </div>
+    </div>
+  `;
+}
+
 
