@@ -268,3 +268,9 @@ The companion narratives in [Eldar Garamov's lifetime manuscript](../eldar-garam
 | Maerwynn ↔ the heraldic and legal offices | Her ambition is tested by independent examination of the charter's custody and legal meaning. | The two custody marks remain unresolved; the filing distinguishes a claim from proof and requests separate examination of provenance and legal effect. | No private ancestry, authenticated charter, Elector vote, recognition or succession result is created. |
 
 These are authored scene consequences, not automatic runtime relationship changes. The text does not change trust, respect, affection, loyalty or resentment scores. Runtime memory may record only what a character witnessed or learned through a credible in-world source; it must not expose another viewpoint's private thoughts.
+### Valedorn claimant and institutional pressures
+
+| Character / institution | Scene pressure | Consequence | Boundary |
+|---|---|---|---|
+| Isolde Valemont ↔ palace offices, merchants and Elector messenger | The Queen is asked to guarantee contracts, unify guard command and secure Electoral confidence in one audience. | She separates the questions, requests the underlying records and issues a factual notice rather than claiming confidence she has not secured. | No Elector vote, contract payment, new command hierarchy or succession result is established. |
+| Roderic Vael ↔ road offices and emergency coordination staff | The centralist claimant is offered an emergency command without a defined end or independent review. | He requires a stated remit, funding, inspection, complaint path, jurisdiction and renewable term before any order is issued. | No deployment, permanent centralization, coup or final legal settlement is created. |

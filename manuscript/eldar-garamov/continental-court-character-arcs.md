@@ -129,4 +129,11 @@ The story must preserve Eldar's canon. He remains peak-human, honourable, courag
 - Cedric's defiance remains disciplined military judgement, not a betrayal or mutiny.
 - Do not resolve the 4-of-7 Electoral question, succession, abdication or final campaign outcome in this reference guide.
 - Completed chapters still require one sustained third-person-limited viewpoint and at least 10,001 whitespace-separated words. This arc bible is a reference document, not a completed chapter.
+## Companion-scene links
 
+The following campaign-era scenes now dramatize existing arcs without adding a new claimant, hidden patron or predetermined outcome:
+
+- **Queen Isolde Valemont:** [The Audience without a Seal](../character-development/expanded-journeys/companion-scenes/isolde-valemont-the-audience-without-a-seal.md).
+- **Duke Roderic Vael:** [The Command with an Expiry](../character-development/expanded-journeys/companion-scenes/roderic-vael-the-command-with-an-expiry.md).
+
+The scenes retain the distinction between a public claim, legal authority, administrative capacity and Electoral recognition.

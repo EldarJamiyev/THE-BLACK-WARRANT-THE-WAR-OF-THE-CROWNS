@@ -339,3 +339,11 @@ The same paper may carry a different emotional meaning to a mother, an heir, a j
 - Give every Elector and claimant a constituency that can refuse, negotiate or demand proof.
 - Preserve the distinction between a medical observation, an inference and a legal finding.
 - New scenes remain conditional until the actual campaign selects and records their consequences.
+## Companion-scene dramatizations
+
+The following scene texts expand two of the existing campaign arcs without replacing the player-contingent story-cycle entries:
+
+- [Queen Isolde Valemont — The Audience without a Seal](./companion-scenes/isolde-valemont-the-audience-without-a-seal.md): the Crown's public claim to confidence is tested against the evidence actually returned by the palace, merchants and an Elector's messenger.
+- [Duke Roderic Vael — The Command with an Expiry](./companion-scenes/roderic-vael-the-command-with-an-expiry.md): centralised command is tested against enforceable limits, local jurisdiction and review.
+
+Neither scene decides the succession, grants an Elector vote, starts a military operation or establishes the eventual fate of either claimant.
