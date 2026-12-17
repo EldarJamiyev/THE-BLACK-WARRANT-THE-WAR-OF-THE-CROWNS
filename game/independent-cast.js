@@ -134,18 +134,18 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
     id: 'deren_kaust',
     art: 'assets/art/extended/deren-kaust-contract-captain.svg',
     name: 'Deren Kaust',
-    title: 'The Contract Captain · Commander of the Grey Pennon Company',
+    title: 'The Muster Steward · Grey Pennon Second-in-Command',
     age: 40,
     gender: 'male',
     polityId: 'marcher',
     locationId: 'thornwall_keep',
-    role: 'free_company_captain',
-    occupation: 'Independent free-company commander',
+    role: 'company_contract_steward',
+    occupation: 'Senior contract and muster officer; second-in-command of the Grey Pennon Company under Berric Kest',
     organizationId: 'grey_pennon_company',
     socialOrigin: 'Common-born Marcher frontier household',
-    personality: { honour: 76, ambition: 58, cynicism: 64, paranoia: 54, mercy: 54, greed: 26, compactLoyalty: 34 },
-    publicStance: 'Commands the independent Grey Pennon Company under written contracts; his authority does not extend to Marcher garrisons or any sovereign army.',
-    hiddenThought: 'A contract is a promise written before the danger arrives. If its terms change after the muster, the soldiers carry the cost.',
+    personality: { honour: 78, ambition: 52, cynicism: 58, paranoia: 46, mercy: 58, greed: 18, compactLoyalty: 34 },
+    publicStance: 'Verifies Grey Pennon musters, equipment, provisions, payment terms and contract risks under company commander Berric Kest. Deren may command an assigned detachment only when Berric delegates it.',
+    hiddenThought: 'A roster is not a promise, and a signed offer is not a force ready to march. I would rather disappoint a client before the muster than betray the people who depend on it.',
     biography: {
       birthplace: 'A frontier settlement associated with the Marcher League',
       familyBackground: 'Raised in a common-born household shaped by local militia duties, defensive levies and dependence on distant authorities for pay and supplies.',
@@ -153,24 +153,24 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
         'Entered conventional levy service as a young adult and learned infantry work, camp routines and frontier watch obligations.',
         'Rose to sergeant through practical reliability rather than noble patronage.',
         'Witnessed unpaid wages, delayed provisions and garrisons left to absorb obligations that distant offices had promised to fund.',
-        'After leaving conventional service, recruited veterans and working soldiers into an independent company bound by written contracts.'
+        'After leaving conventional service, joined the existing Grey Pennon Company under Berric Kest and became responsible for checking the company’s muster and written obligations.'
       ],
-      professionalHistory: 'Founded the Grey Pennon Company as a small independent free company. Its current roster is 120 enrolled personnel: 96 deployable fighters and 24 support personnel. These are company records, not a new imperial or Marcher standing-army total.',
-      currentSituation: 'The company is based near Thornwall Keep for local access and assembly; it owns neither the keep nor its garrison and begins Campaign Day 1 without an active contract.',
-      ambitions: ['Keep company members paid and properly supplied.', 'Build a reputation for contracts that can actually be fulfilled.', 'Preserve the company’s independence without pretending that money or manpower is unlimited.'],
-      privateConflict: 'Replacement equipment and outstanding obligations make the company’s finances uncertain. Deren has promised not to accept an operationally impossible contract simply to postpone a difficult decision.',
-      commandBoundaries: ['Commands only Grey Pennon personnel.', 'Has no authority over Marcher League forces, Thornwall Keep garrison or Black Banner members.', 'The company is not part of any imperial standing army.'],
-      moralBoundaries: ['Will not knowingly accept an order to massacre civilians.', 'Will not execute surrendered wounded prisoners.', 'May refuse or terminate a contract when its lawful terms are materially changed or the client fails an agreed obligation.']
+      professionalHistory: 'Deren is Grey Pennon’s senior contract and muster officer, second-in-command to Berric Kest. He reviews client terms, verifies dated personnel returns, checks equipment and provisions, and prepares recommendations. Berric remains the company commander and retains final authority to accept contracts and authorize deployments.',
+      currentSituation: 'Works from the company’s assembly area near Thornwall Keep. Grey Pennon has no fixed standing strength; every deployment requires a dated, verified muster. The company begins Campaign Day 1 without an active contract.',
+      ambitions: ['Make every Grey Pennon offer match a dated, verifiable muster.', 'Protect company personnel from unpaid or impossible obligations.', 'Build a reliable contract record while respecting Berric Kest’s final command authority.'],
+      privateConflict: 'Deren is willing to challenge a client’s assumptions, but finds it harder to disagree with Berric when a profitable offer could keep the company solvent. He must learn to distinguish professional candour from disloyalty.',
+      commandBoundaries: ['Berric Kest remains Grey Pennon’s company commander and final contract authority.', 'Deren commands only a detachment or duty expressly delegated by Berric.', 'He has no authority over Marcher League forces, Thornwall Keep garrison, imperial armies or the Black Banner.', 'Grey Pennon has no fixed standing strength; any personnel figure must come from a dated, verified muster.'],
+      moralBoundaries: ['Will not knowingly recommend a contract that cannot be supplied or paid.', 'Will not order a deliberate massacre of civilians or execute surrendered wounded prisoners.', 'Will not present an unverified roster as available strength.']
     },
     lifeChronology: [
       { age: 'Childhood', event: 'Grew up in a frontier household familiar with local militia and supply obligations.' },
       { age: 'Adolescence', event: 'Entered levy service and developed into a dependable infantry soldier.' },
       { age: 'Early adulthood', event: 'Rose to sergeant and experienced the consequences of delayed pay and unreliable supply.' },
-      { age: 'Later service', event: 'Left conventional service and began recruiting experienced soldiers into a contract-based company.' },
-      { age: 'Before Campaign Day 1', event: 'Established Grey Pennon; its current 120-person roster has no active campaign contract at the opening.' }
+      { age: 'Later service', event: 'Left conventional service and was recruited into Grey Pennon under Berric Kest.' },
+      { age: 'Before Campaign Day 1', event: 'Became the company’s senior contract and muster officer, subordinate to Berric Kest’s final command.' }
     ],
-    initialRelation: { trust: 46, standing: 44, deterrence: 52 },
-    values: ['Written obligations', 'Soldier welfare', 'Operational realism', 'Independent command'],
-    redLines: ['No deliberate massacre of civilians.', 'No execution of surrendered wounded prisoners.', 'No authority over another sovereign’s military forces.']
+    initialRelation: { trust: 58, standing: 54, deterrence: 36 },
+    values: ['Verified musters', 'Written obligations', 'Soldier welfare', 'Operational realism', 'Professional candour'],
+    redLines: ['Will not falsify a muster.', 'Will not misrepresent available personnel or supplies.', 'Will not exceed authority delegated by Berric Kest.', 'Will not order deliberate massacre or execution of surrendered wounded prisoners.']
   }
 ]);
