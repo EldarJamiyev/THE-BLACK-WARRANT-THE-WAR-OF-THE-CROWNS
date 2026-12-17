@@ -476,7 +476,7 @@ test('Ysabet Marlowe has a full-length, role-correct biography routed as authori
   assert.match(chapter, /^### Third-person limited viewpoint: Ysabet Marlowe$/m);
   assert.match(chapter, /^### Chronology: Pre-campaign/m);
   assert.match(chapter, /^### Continuity:/m);
-  assert.match(chapter, /The small-sum discrepancy remains unresolved/);
+  assert.match(chapter, /The treasury did not declare the discrepancy resolved merely because the immediate human pressure had been relieved/);
   assert.match(chapter, /No treasury balance/);
   assert.ok(chapter.trim().split(/\s+/u).filter(Boolean).length >= 10001);
   assert.equal(getExpandedCharacterJourney('eldar_garamov').biographicalManuscriptDocument, null);
