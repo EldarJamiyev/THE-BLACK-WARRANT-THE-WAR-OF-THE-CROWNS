@@ -12,6 +12,8 @@
 
 ## 1. Magister Lysa Quill — The Mark Beside the Number
 
+**Character ID:** `lysa_quill`
+
 **Character ID:** \`lysa_quill\`
 
 ### Third-person limited viewpoint: Magister Lysa Quill
@@ -50,6 +52,8 @@ Lysa remains the Voice of the Chartered Cities and one of the seven Electors. He
 ---
 
 ## 2. High Justiciar Edwyn Marr — The Chair Kept Empty
+
+**Character ID:** `edwyn_marr`
 
 **Character ID:** \`edwyn_marr\`
 
@@ -90,6 +94,8 @@ Edwyn remains High Justiciar and a senior jurist of the High Throne. The scene a
 
 ## 3. Master Corvin Hale — The Weight Between Two Fevers
 
+**Character ID:** `corvin_hale`
+
 **Character ID:** \`corvin_hale\`
 
 ### Third-person limited viewpoint: Master Corvin Hale
@@ -124,6 +130,8 @@ Corvin remains the King's last physician and a careful medical witness. This sce
 ---
 
 ## 4. Lady Mirena Vaust — A Name Left Out of the Message
+
+**Character ID:** `mirena_vaust`
 
 **Character ID:** \`mirena_vaust\`
 
@@ -162,6 +170,8 @@ Mirena remains Queen Isolde's Master of Whispers and directs her own palace inte
 
 ## 5. Captain Maeron Dusk — The Rotation No One Sees
 
+**Character ID:** `maeron_dusk`
+
 **Character ID:** \`maeron_dusk\`
 
 ### Third-person limited viewpoint: Captain Maeron Dusk
@@ -197,6 +207,8 @@ Maeron remains Commander of the Crown Guard with responsibility for palace defen
 
 ## 6. Lord Chamberlain Othric Pell — A Place at the Far End
 
+**Character ID:** `othric_pell`
+
 **Character ID:** \`othric_pell\`
 
 ### Third-person limited viewpoint: Lord Chamberlain Othric Pell
@@ -231,6 +243,8 @@ Othric remains Lord Chamberlain and Master of the Valedorn Household, with the e
 ---
 
 ## 7. Edrin Vale — The Herald and the Unquiet Thread
+
+**Character ID:** `edrin_vale`
 
 **Character ID:** \`edrin_vale\`
 
