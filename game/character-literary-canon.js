@@ -349,7 +349,6 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
 // Extended coverage generated from the current 106-character cognitive registry and VOICE_PROFILES.
 // These are canon-bounded literary lenses, not new historical events or secret disclosures.
 const EXTENDED_CHARACTER_PROFILE_SEEDS = [
-[
   {
     "id": "ilyan_serat",
     "name": "Ilyan Serat",
@@ -631,7 +630,7 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Receive Rhela's careful refusal."
     ]
   }
-],
+  },
   {
     "id": "arslan_temur",
     "name": "Great Khan Arslan Temur",
