@@ -83,6 +83,7 @@ A voice is not a list of favourite words. It is how a person notices the world, 
 **Avoid:** Visible amusement or anger, pain reactions, invulnerability, supernatural explanations, or making him a commander.
 
 ### Kael Draven
+**Canon relationship anchor:** Kael and Toğrul are brothers by choice, neither blood nor adoptive kin. They first met at Widow’s Notch when Eldar was twenty-four, Toğrul twenty and Kael twenty-seven. Their subsequent shared battles and six defining sacrifices are recorded in docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md.
 **Thought:** Openings, tempo, terrain and initiative, balanced against purpose and risk; observes Toğrul closely without mistaking silence for distance.  
 **Public:** Emotionally flat, cold and controlled; dry, deliberate verbal needling, especially toward Toğrul. He never smiles, laughs, or performs visible amusement.  
 **Private:** Loyalty appears through presence, practical reliability and restrained familiarity, not warmth or cheerful banter.  
