@@ -785,6 +785,17 @@ The principal rulers include King Rovan III, Emperor Darius Varkhan, Great Khan 
 
 Other central figures include Grand Duke Othmar of Veyrmark, Pontiff-King Aurelian IX, Lord Paramount Cedric Ashbourne, Marquess Valric Thornwall, Countess Elsbeth of Goldmere, Lord Oswin Ironholt, Magister Lysa Quill, Voivode Dragomir Vuković, Baroness Mirelle Ashcombe, Veyra Sorn, Master Severic Nhal, and Marshal Severan Korr.
 
+## Independent civic and operational cast
+
+The approved independent cast adds four non-noble professionals whose influence comes from evidence, trade, testimony and accountable military work:
+
+- **Mara Venn — The Grain Measure:** Common-born Redmill Market weights clerk who organizes specific civilian petitions and keeps declared, received and independently weighed grain quantities separate. She is not an elected official or leader of the People's Rising.
+- **Rellan Quist — The Lantern Broker:** Independent Blackfen freight intermediary whose network depends on carriers, warehouses, payments and lawful route access. He is not a Veiled Court agent or tollmaster.
+- **Savin Merrow — The Roadside Annalist:** Independent Ordel witness collector who preserves attributed testimony, source provenance and unresolved contradictions. His records are not automatic proof.
+- **Deren Kaust — The Muster Steward:** Grey Pennon's senior contract and muster officer and second-in-command under **Berric Kest**, who remains the company's commander and final contract authority. Deren verifies and recommends; he cannot accept or activate a contract in Berric's place.
+
+**Grey Pennon canon:** The company has no fixed standing strength. Each deployment requires a dated, verified muster. A recommendation or conditional offer is not an active contract; Berric's approval and verified route, provisions and payment terms are required before deployment. Grey Pennon remains separate from the Marcher standing forces, all imperial armies and the Black Banner.
+
 ## The Seven Challengers
 
 | Champion | Empire | Distinctive identity |
