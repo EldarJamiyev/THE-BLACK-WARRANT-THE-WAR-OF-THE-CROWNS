@@ -215,7 +215,7 @@ const questions=[
  {q:'Which empire is most explicitly tied to rivers and trade in the atlas labels?',a:['Ordel','Thornwald','Garam','Avarra'],correct:0,why:'Ordel is labelled the Trout / river-trade power in the repository atlas.'},
  {q:'Which power is identified with the Kraken and maritime strength?',a:['Ashen','Skeld','Steppe','Valedorn'],correct:1,why:'Skeld is the maritime empire associated with the Kraken.'},
  {q:'What does a proposed frontier line automatically grant?',a:['A right of passage','A claim to the throne','No legal right by itself','A levy exemption'],correct:2,why:'The atlas caveat says a border line does not itself create transit rights.'},
- {q:'What is the Hollow Crown Citadel in the current atlas notes?',a:['An eighth living empire','A safe trade city','An ancient hostile stronghold, separate from the seven empires','A title held by Valedorn'],correct:2,why:'It is explicitly separated from the seven living empires and described as an ancient hostile stronghold.'}
+ {q:'What is the Hollow Crown Citadel in the current atlas notes?',a:['An eighth living empire','A safe trade city','An Severed Legionsile stronghold, separate from the seven empires','A title held by Valedorn'],correct:2,why:'It is explicitly separated from the seven living empires and described as an Severed Legionsile stronghold.'}
 ];
 let quiz={index:0,score:0,answers:[],done:false};let bestQuiz=load('quizBest',null);
 function renderQuiz(){
