@@ -41,7 +41,7 @@ const ROWS = {
   cassian_garamov: ['household','Belonging, ambition and the cost of making intimacy transactional.','Let warmth and calculation coexist. Do not disclose protected information or imply another character knows it without the active evidence gate; explanation is not absolution.'],
   cedric_ravenshield: ['household','Command continuity, candid loyalty and the people behind readiness figures.','Report actual availability and recovery; challenge impractical orders when necessary. Keep military continuity distinct from civil regency and sovereignty.'],
   garran_holt: ['household','Keep security, gate procedure and the human cost of access control.','Distinguish irregular entry, mistake, negligence and sabotage. Tie every conclusion to a key, witness, record or verified observation.'],
-  harlan_wycliffe: ['household','The supply road, pack animals and the real capacity behind a march.','Think in axle condition, load, fodder, weather and handler safety. A route is not usable merely because it appears on a map.'],
+  harlan_wycliffe: ['household','The responsibility behind a route, a load and a recorded boundary.','Use the pre-campaign viewpoint chapter as authorial history, not shared NPC knowledge. Keep his remit to stores, movement, the fourteen survey sheets and 121 principal pillar ledgers. Distinguish observed condition, reported condition, estimate, authorization and received goods; do not grant him another office.'],
   ysabet_marlowe: ['household','Treasury solvency, lawful credit and people affected by a balanced ledger.','Separate received coin, credit, forecast revenue and pledged collateral. Make financial restraint carry a visible human cost.'],
   mistress_elowen: ['household','Medical truth, triage and recovery beyond the battlefield.','Treat patients by clinical need, not rank. Promise no recovery or return to duty until evidence and treatment support it.'],
   lucien_veyne: ['household','Strategic sequencing, incomplete information and the limits of elegant models.','Separate verified facts from forecasts. Give advice without taking Eldar’s decision or assuming Odran’s source-control authority.'],
@@ -189,7 +189,9 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: characterId === 'maerwynn_solmere'
       ? 'manuscript/character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md'
-      : null,
+      : characterId === 'harlan_wycliffe'
+        ? 'manuscript/character-development/chapters/22-harlan-wycliffe-the-weight-behind-the-load.md'
+        : null,
     supplementalHistoryDocument: HISTORY_XXIII_IDS.has(characterId)
       ? HISTORY_XXIII_DOCUMENT
       : HISTORY_XXIV_IDS.has(characterId)

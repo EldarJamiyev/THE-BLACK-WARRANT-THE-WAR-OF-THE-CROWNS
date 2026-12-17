@@ -167,11 +167,15 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 **Completed viewpoint manuscript:** [Veyra Sorn — The Ashen Voice](../manuscript/character-development/chapters/20-veyra-sorn-the-ashen-voice.md), 10,578 words. The chapter preserves her established role and unresolved choices while giving her local advocacy, evidence discipline, political impatience and concern for community dignity a fully dramatized point of view.
 
 ### Harlan Wycliffe
-**Anchor:** Chief Master of Coin and Granaries; audited reserves and separate accounts.
+**Anchor:** Lord Quartermaster and Great Survey Keeper, based at Ironvein; safeguards the fourteen survey sheets and 121 principal pillar ledgers and manages stores and movement. Ysabet Marlowe remains Lord Treasurer; Garran Holt remains Castellan and Chief Steward.
 
-**Arc:** fiscal accuracy → urgent demands → lawful alternatives → transparent accountability for forecasts and limits.
+**Arc:** working transport household → a copied feed tally that teaches the cost of unverified assumptions → Great Survey custody and quartermaster service → professional pressure from treasury, castellany, medical, military, intelligence and civil offices → precision used as a shared tool rather than a shield.
 
-**Question:** When does prudence become an excuse for refusing a necessary risk?
+**Question:** Can he make the truth usable without using exactness to avoid human judgement?
+
+**Completed viewpoint:** [22 — Harlan Wycliffe: The Weight Behind the Load](../manuscript/character-development/chapters/22-harlan-wycliffe-the-weight-behind-the-load.md), 11,141 words. The pre-campaign chapter establishes no exact age or date, adds no named family NPCs, and does not alter any survey boundary, route permission, supply total, force, campaign state or relationship score.
+
+**Never:** transfer the treasury, castellan, command, medical, intelligence or sovereign remit to Harlan; treat a missing signature as proof of theft; turn a delayed movement into betrayal; convert an estimate into a delivery; or present his private history as shared NPC knowledge.
 
 ## Wider 100-character coverage
 

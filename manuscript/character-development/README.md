@@ -54,7 +54,7 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **21 of 21 viewpoint chapters at or above 10,001 words**, with the previously omitted Cassian chapter included and the three formerly short chapters expanded. The verified total is **276,741 whitespace-delimited words** across the 21 registered files.
+The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **23 of 23 viewpoint chapters at or above 10,001 words**. The verified total is **301,075 whitespace-delimited words** across the 23 registered files.
 
 The three substantial catch-up expansions now in the chapter files are:
 - [Aldwin Crowe — The Memory That Must Serve](./chapters/15-aldwin-crowe-the-memory-that-must-serve.md) — 10,278 words. Adds evidence-bounded institutional memory, Cedric and Kael collaboration, recruitment history, service recognition and unresolved absence without inventing a roster or death.
@@ -155,12 +155,12 @@ The narrative architecture is now organised into three linked supplements:
 - [Factional Conflict and Main-Storyline Expansion](./faction-and-campaign-storyline-expansion.md) — faction constituencies, institutional limits, succession process, campaign movements and branch aftermath.
 - [Relationship Consequence Architecture](./relationship-consequence-architecture.md) — directed relationship changes, six ensemble triangles, ordinary-life scenes, repair and runtime memory requirements.
 
-The current viewpoint register is 21/21 above the existing word-count gate and includes 276,741 recorded words. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
+The current viewpoint register is 23/23 above the existing word-count gate and includes 301,075 recorded words. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
 
 
 ## Scene-level ensemble expansion — 15 December 2026
 
-In addition to the three catch-up chapter expansions, new viewpoint scenes have been added to Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. The scenes emphasise private life, humour, human-scale work, listening, disagreement, professional responsibility and the cost of authority. They are written within the existing pre-campaign viewpoint horizons and preserve the established continuity limits. The 21-file register now totals **276,741 words**.
+In addition to the three catch-up chapter expansions, new viewpoint scenes have been added to Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. The scenes emphasise private life, humour, human-scale work, listening, disagreement, professional responsibility and the cost of authority. They are written within the existing pre-campaign viewpoint horizons and preserve the established continuity limits. The 23-file register now totals **301,075 words**.
 
 
 The register review also normalised the second Aliya viewpoint chapter's metadata to the same explicit third-person-limited, chronology, continuity and manuscript-status fields used by the chapter validator. No validator requirement was relaxed.
@@ -187,7 +187,7 @@ The [Toğrul Garamov viewpoint chapter](./chapters/19-togrul-garamov-the-black-t
 
 The [Complete Ensemble Character Journeys](./complete-ensemble-journeys.md) now contains an individual, canon-bounded narrative journey for all **100 cognitive characters** (88 canon records and 12 regional leaders). The literary profile layer also covers all 100 identities; Vane Garamov retains a separate profile for his dedicated persistent-NPC path.
 
-The 21 registered viewpoint manuscripts remain 21 files and 18 distinct viewpoint characters, totalling 276,741 whitespace-delimited words. The new 100-character coverage does not relabel all NPCs as viewpoint protagonists or pretend that 100 full manuscripts exist. It gives every character a sourced independent aim, psychological pressure, voice, relationship pressure points, canon boundaries and a progression from ordinary work through choice to remembered aftermath.
+The registered viewpoint manuscripts now comprise 23 files and 20 distinct viewpoint characters, totalling 301,075 whitespace-delimited words. The new 100-character coverage does not relabel all NPCs as viewpoint protagonists or pretend that 100 full manuscripts exist. It gives every character a sourced independent aim, psychological pressure, voice, relationship pressure points, canon boundaries and a progression from ordinary work through choice to remembered aftermath.
 
 The existing dossier, cognitive prompt, and deterministic offline dialogue paths reuse the extended literary profiles. Automated tests verify that every canonical and regional registry ID resolves to a complete profile. Literary quality still requires scene-level review and actual campaign consequences.
 
@@ -228,7 +228,7 @@ Seven additional authoring volumes now deepen the 101 existing identity paths wi
 
 The seven supplements add **23,956 words** of story and consequence material. The original five identity volumes and their canon-safe profiles remain intact. Runtime journey pointers now reference the new scene-ready character volumes while retaining each foundational volume as a separate reference. All story branches remain conditional: a proposal is not historical canon, a future outcome or a completed playable event until the existing campaign systems record it.
 
-The viewpoint chapter register remains **21/21** at its recorded **276,741 words**. This expansion does not claim that every one of the 100 cognitive characters has a full viewpoint manuscript, nor does it certify literary superiority over another work. It provides distinct story material whose quality must still be proved through implemented branches, later play and scene-level review.
+The viewpoint chapter register now stands at **23/23** and **301,075 words**. This expansion does not claim that every one of the 100 cognitive characters has a full viewpoint manuscript, nor does it certify literary superiority over another work. It provides distinct story material whose quality must still be proved through implemented branches, later play and scene-level review.
 
 
 ## Full-cast authored story cycle — 17 December 2026
@@ -276,3 +276,11 @@ The additive [Peak Six programme](./peak-six/README.md) introduces Ilyan Serat, 
 - The chapter develops her upbringing inside the House's estate and archival culture; formative encounters with incomplete accounts and people whose claims are poorly documented; the burned registries in Lion Square without assigning a date, cause or culprit; her ambition and fear of using evidence as a political instrument; and the bounded professional/political relationships with Elsbeth Goldmere, Isolde Valemont, Edric Aldricson and the House adviser.
 - Integrated the chapter into the completed-chapter register, manuscript index, character arc bible, relationship architecture and the existing per-character journey route.
 - The chapter does not invent parentage, exact genealogy, spouse, children, birth date, romantic history, secret conspirators, authenticated charter status, Elector support or a succession result. It does not change NPC relationship values, memory, political state or player outcomes.
+
+
+## Harlan Wycliffe — full-length biography integration
+
+- Added [22 — The Weight Behind the Load](./chapters/22-harlan-wycliffe-the-weight-behind-the-load.md), an 11,141-word pre-campaign, third-person-limited chapter for the existing Lord Quartermaster and Great Survey Keeper.
+- The chapter supplies a working household background, formative transport and survey experiences, an explicit private blind spot, and differentiated professional relationships with existing characters across the quartermaster, treasury, castellany, medical, military, intelligence and civil offices.
+- Corrected Harlan's literary profile and arc bible to match the authoritative role in the character registry. Ysabet Marlowe remains Lord Treasurer; Garran Holt remains Castellan and Chief Steward.
+- Added the existing per-character biography pointer and regression coverage. The route marks the chapter as authorial history, not shared NPC knowledge. No runtime relationship values, memories, stores, routes, survey boundaries, forces or campaign outcomes change.

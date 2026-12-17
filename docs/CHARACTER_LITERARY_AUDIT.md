@@ -180,7 +180,7 @@ Veyra Sorn now has a 10,578-word third-person-limited viewpoint chapter, [Veyra 
 - The 82 previously unprofiled registry characters now receive individual canon-bounded profiles assembled from their existing role, public stance, political goal, recorded fear, rivalry, red lines and voice profile.
 - Every extended profile now carries relationship lenses and a four-stage journey sequence: ordinary work, pressure, choice and aftermath.
 - The complete [100-character journey register](../manuscript/character-development/complete-ensemble-journeys.md), [relationship consequence architecture](../manuscript/character-development/relationship-consequence-architecture.md) and [13-polity campaign expansion](../manuscript/character-development/faction-and-campaign-storyline-expansion.md) have been expanded to interlock the wider cast.
-- The viewpoint register remains **21 chapter files, 18 distinct viewpoint characters and 276,741 whitespace-delimited words**. This is not 100 viewpoint manuscripts and must not be presented as such.
+- The viewpoint register now contains **23 chapter files, 20 distinct viewpoint characters and 301,075 whitespace-delimited words**. This is not 100 viewpoint manuscripts and must not be presented as such.
 
 ### Runtime integration
 
@@ -252,3 +252,14 @@ This adds subjective depth to seven established relationships and institutional 
 - The chapter leaves exact parentage/genealogy, romantic history, the charter's provenance and legal effect, all Elector votes and every claimant/campaign outcome unresolved. No supernatural material or changes to Eldar Garamov's binding canon are introduced.
 
 **Evidence boundary:** The word-count and routing tests establish structural completion and integration, not a certificate of comparative literary superiority. Editorial reading and actual campaign playthrough remain necessary to assess long-term dramatic payoff.
+
+
+## 18 December 2026 — Harlan Wycliffe full-length biography and role correction
+
+- Added [22 — The Weight Behind the Load](../manuscript/character-development/chapters/22-harlan-wycliffe-the-weight-behind-the-load.md), an 11,141-word pre-campaign, third-person-limited biography for an existing major supporting character whose registered role had not yet been fully dramatized in a full-length viewpoint chapter.
+- The chapter follows Harlan from a working transport household into the Great Survey and quartermaster service. It develops the private fear beneath his insistence on exact records, the difference between diligence and distrust, and professional tensions with Garran Holt, Ysabet Marlowe, Mistress Elowen, Cedric Ravenshield, Kael Draven, Seraphine Ashford, Odran Voss, Lucien Veyne and Aliya Jamiyeva.
+- Corrected the literary profile and arc bible: Harlan is the Lord Quartermaster and Great Survey Keeper who safeguards the fourteen survey sheets and 121 principal pillar ledgers. Ysabet Marlowe remains Lord Treasurer; Garran Holt remains Castellan and Chief Steward.
+- Registered the chapter and routed it through the existing per-character biography pointer. The route labels private history as authorial context rather than shared NPC knowledge. Tests verify the role, route, chapter metadata and minimum length.
+- The chapter does not add named family NPCs, exact dates or ages, a romance, a secret faction, new deliveries, route permissions, Survey boundaries, military figures, campaign events, relationship deltas or runtime memories. The existing Volume XXIV Harlan–Ysabet route-and-repair scene remains intact and undated relative to this biography.
+
+**Evidence boundary:** The exact word count and integration tests establish structural completion, not proof of literary superiority. Editorial reading and actual campaign playthrough remain necessary to assess long-running dramatic payoff.

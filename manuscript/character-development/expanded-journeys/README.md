@@ -161,3 +161,8 @@ Six additional canon-bounded journey records route to the [Peak Six character bi
 ## Supplementary route, trade and medical histories — Volume XXVII
 
 [**XXVII — The Routes We Inherit**](./27-the-routes-we-inherit.md) adds eight pre-campaign histories for Renna Vale, Mira Solen, Tumar Bek, Dragomir Vuković, Jorin Vass, Mina Pell, Verena Bargewell and Sela Fen. The scenes deepen family backgrounds, private ambition, engineering and jurisdictional conflict, seasonal water access, local self-rule, river safety, commercial risk and neutral medical care. Four viewpoints share the bounded Grey Linen Charter episode without giving any one character the full account. Exact dates and ages remain open; no campaign event, relationship score, military force, office or faction membership is changed.
+
+
+## Harlan Wycliffe — completed viewpoint biography
+
+[**22 — The Weight Behind the Load**](../chapters/22-harlan-wycliffe-the-weight-behind-the-load.md) is a full-length, pre-campaign biography for the existing Lord Quartermaster and Great Survey Keeper. It develops his family work-yard formation, the distinction between a copied tally and an inspected fact, Great Survey custody, and the professional boundaries between his work and the treasury, castellany, medical, command, intelligence and civil offices. It is registered among completed viewpoint chapters; the chapter's private history is not injected into live NPC knowledge.

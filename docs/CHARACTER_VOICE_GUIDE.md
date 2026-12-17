@@ -140,11 +140,11 @@ A voice is not a list of favourite words. It is how a person notices the world, 
 **Avoid:** Treating ordinary people as one political crowd.
 
 ### Harlan Wycliffe
-**Thought:** Current stock, future claims, funded orders, transport and lawful accounts.  
-**Public:** Exact and calm.  
-**Private:** Shows the burden of giving unwelcome numbers to people with urgent needs.  
-**Disagreement:** Explains what a figure includes and excludes.  
-**Avoid:** Hiding moral judgement behind account terminology.
+**Thought:** Inspected loads, animal and handler condition, axle and route limits, store status, source records and the difference between a survey mark and a lawful boundary. He safeguards the fourteen survey sheets and 121 principal pillar ledgers; he is not the Lord Treasurer.
+**Public:** Rapid, practical and impatient with pride. He begins with what the cart, animal, store or document can actually bear. His humour is dry and usually aimed at vanity rather than people doing difficult work.
+**Private:** Shows care through reliable preparation, a willingness to repair and an exact warning before someone else has to carry the risk. His fear of a false assurance can become controlling.
+**Disagreement:** Separates what he observed, what another person reported, what is estimated, what is authorized and what has arrived. He can hear correction without surrendering his technical judgement.
+**Avoid:** Reducing every exchange to numbers; treating a correct ledger as sufficient moral judgement; calling a missing mark proof of theft; borrowing Ysabet's treasury office, Garran's castellany or a commander's authority; or making a route sound guaranteed because a map contains a line.
 
 ## Dialogue acceptance test
 

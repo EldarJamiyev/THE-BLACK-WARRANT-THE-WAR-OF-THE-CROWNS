@@ -30,8 +30,9 @@ A chapter is registered as complete only when its current file exists on main, e
 | [19 — Toğrul Garamov — The Black Thorn](./19-togrul-garamov-the-black-thorn.md) | Toğrul Garamov | 11,243 | complete |
 | [20 — Veyra Sorn — The Ashen Voice](./20-veyra-sorn-the-ashen-voice.md) | Veyra Sorn | 10,578 | complete |
 | [21 — Lady Maerwynn Solmere — The Silence in the Seal](./21-maerwynn-solmere-the-silence-in-the-seal.md) | Maerwynn Solmere | 12,223 | complete |
+| [22 — Harlan Wycliffe — The Weight Behind the Load](./22-harlan-wycliffe-the-weight-behind-the-load.md) | Harlan Wycliffe | 11,141 | complete |
 
-**Current register total:** 22/22 files meet the 10,001-word minimum; **289,934** whitespace-delimited words across the 22 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 23/23 files meet the 10,001-word minimum; **301,075** whitespace-delimited words across the 23 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 ## Canon and editorial controls
 
@@ -58,6 +59,10 @@ A word-count pass is a structural gate, not a literary-quality certificate. Ever
 ## Maerwynn Solmere — full-length viewpoint completion
 
 [21 — The Silence in the Seal](./21-maerwynn-solmere-the-silence-in-the-seal.md) is a 12,223-word pre-campaign, third-person-limited character chapter. It supplies a lived House Solmere upbringing, formative estate and archival work, the remembered loss of Lion Square registries, the tension between documentary proof and human testimony, political ambition, and bounded relationships with Elsbeth Goldmere, Isolde Valemont, Edric Aldricson and a House Solmere adviser. It does not assign exact dates or age, parents, spouse, children, exact genealogy, a culprit for the registry damage, a pledged Elector vote or a charter/succession outcome. The campaign-day companion scene remains a separate narrative and retains its existing chronology.
+
+## Harlan Wycliffe — full-length viewpoint completion
+
+[22 — The Weight Behind the Load](./22-harlan-wycliffe-the-weight-behind-the-load.md) is an 11,141-word pre-campaign, third-person-limited chapter for the existing Lord Quartermaster and Great Survey Keeper. It develops his working household background, his formative error with a copied feed tally, his care of the fourteen survey sheets and 121 principal pillar ledgers, and his professional relationships with Garran Holt, Ysabet Marlowe, Mistress Elowen, Banner officers, Odran Voss, Lucien Veyne and Aliya Jamiyeva. It preserves the separate treasury, castellany, command, medical, intelligence and civil authorities; no family NPCs are registered, exact age or date is assigned, and no campaign state, delivery, route, survey boundary or relationship score is changed.
 
 ## Counting method
 

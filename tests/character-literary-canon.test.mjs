@@ -438,3 +438,24 @@ test('Volume XXVII adds eight canon-bounded histories and exposes only the exist
     assert.ok(voiceGuide.includes(name), 'missing voice guide entry: '+name);
   }
 });
+
+
+test('Harlan Wycliffe has a full-length, role-correct biography routed as authorial history only', () => {
+  const profile = getCharacterLiteraryProfile('harlan_wycliffe');
+  const journey = getExpandedCharacterJourney('harlan_wycliffe');
+  const chapterPath = 'manuscript/character-development/chapters/22-harlan-wycliffe-the-weight-behind-the-load.md';
+  const chapter = readFileSync(new URL('../' + chapterPath, import.meta.url), 'utf8');
+
+  assert.ok(profile && journey);
+  assert.equal(journey.biographicalManuscriptDocument, chapterPath);
+  assert.equal(profile.expandedJourney.biographicalManuscriptDocument, chapterPath);
+  assert.match(profile.narrativeFunction, /Lord Quartermaster and Great Survey Keeper/);
+  assert.ok(profile.establishedAnchors.some((line) => /fourteen survey sheets and 121 principal pillar ledgers/.test(line)));
+  assert.ok(profile.canonBoundaries.some((line) => /Ysabet Marlowe’s treasury office/.test(line)));
+  assert.match(chapter, /^### Third-person limited viewpoint: Harlan Wycliffe$/m);
+  assert.match(chapter, /^### Chronology: Pre-campaign/m);
+  assert.match(chapter, /^### Continuity:/m);
+  assert.match(chapter, /not the Lord Treasurer/);
+  assert.ok(chapter.trim().split(/\s+/u).filter(Boolean).length >= 10001);
+  assert.equal(getExpandedCharacterJourney('eldar_garamov').biographicalManuscriptDocument, null);
+});
