@@ -6,7 +6,7 @@ import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { CANON_CHARACTERS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT, resolveCharacterIllustratedArt, getPortraitTier } from '../game/canon-data.js';
 import { INDEPENDENT_CAST_4 } from '../game/independent-cast.js';
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossiers.js';
-import { AUTONOMOUS_AGENT_PROFILES } from '../game/living-realm.js';
+import { AUTONOMOUS_AGENT_PROFILES, migrateSaveStateToV4 } from '../game/living-realm.js';
 import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
 import { EXPANDED_CHARACTER_JOURNEY_IDS, getExpandedCharacterJourney } from '../game/character-journey-weave.js';
 import { AUTHORED_EVENT_EXPANSION, AUTHORED_STORY_ARCS } from '../game/authored-event-expansion.js';
@@ -84,8 +84,26 @@ test('Grey Pennon is separately persisted and excluded from existing force total
   assert.equal(state.activeContracts.length, 0);
   assert.equal(state.pendingContracts.length, 0);
   assert.equal(state.finances.openingBalanceSM, null);
-  const roundTrip = expandSnapshotObject(compactSnapshotObject(sim.state));
-  assert.deepEqual(roundTrip.livingRealm.independentCompanies, sim.state.livingRealm.independentCompanies);
+
+  // Existing schema-v4 saves without the new ledger must be hydrated without losing other state.
+  const olderV4 = structuredClone(sim.state);
+  delete olderV4.livingRealm.independentCompanies;
+  const hydrated = migrateSaveStateToV4(olderV4, sim.graph);
+  assert.equal(hydrated.livingRealm.independentCompanies.grey_pennon_company.status, 'uncontracted');
+
+  // Existing contract/payment fields and pending conditional offers must survive migration and compaction.
+  state.pendingContracts.push({
+    id: 'legacy_conditional_offer',
+    status: 'conditional',
+    routeApproval: 'awaiting survey'
+  });
+  state.finances.availableBalanceSM = 75;
+  const beforeMigration = structuredClone(sim.state);
+  const migrated = migrateSaveStateToV4(beforeMigration, sim.graph);
+  assert.equal(migrated.livingRealm.independentCompanies.grey_pennon_company.pendingContracts[0].id, 'legacy_conditional_offer');
+  assert.equal(migrated.livingRealm.independentCompanies.grey_pennon_company.finances.availableBalanceSM, 75);
+  const roundTrip = expandSnapshotObject(compactSnapshotObject(migrated));
+  assert.deepEqual(roundTrip.livingRealm.independentCompanies, migrated.livingRealm.independentCompanies);
 });
 
 test('each new character has a three-stage authored journey with three choices per stage', () => {
