@@ -1,3 +1,5 @@
+import { PEAK_SIX_VOICE_PROFILES, PEAK_SIX_COGNITIVE_ARCHETYPES, PEAK_SIX_CONFLICTING_OBLIGATIONS, PEAK_SIX_NAMED_CHARACTER_SCHEDULES } from './peak-six-character-canon.js';
+
 /**
  * Module 5.1B: Authoritative 100-Character Cognitive Identity & Capability Registry
  * Unifies all 88 Canonical Characters + 12 Regional Leaders (100 total, zero overlap),
@@ -186,6 +188,7 @@ export const REGIONAL_LEADERS_12 = [
 ];
 
 export const VOICE_PROFILES = Object.freeze({
+  ...PEAK_SIX_VOICE_PROFILES,
   eldar_garamov: {
     toneTag: 'The Unconquered Iron Sovereign',
     pitchHz: 112,
@@ -1399,7 +1402,7 @@ export const FEMALE_CHARACTER_IDS = new Set([
   'hesper_vane', 'astrid_kelp_eye', 'brenna_moss',
   'lysa_quill', 'mirena_vaust', 'renna_vale', 'mina_pell', 'sela_fen',
   'mira_solen', 'verena_bargewell', 'freya_skarsdottir', 'helena_veyrmark',
-  'sister_celeste_morn', 'rowena_briar', 'zahra_khalid'
+  'sister_celeste_morn', 'rowena_briar', 'zahra_khalid', 'rhela_taryn'
 ]);
 
 export const VOICE_CAST_POOLS = Object.freeze({
@@ -1505,6 +1508,7 @@ export function resolveCharacterVoiceCast({ characterId = 'narrator', voiceRole 
 }
 
 const ARCHETYPE_PROFILES = Object.freeze({
+  ...PEAK_SIX_COGNITIVE_ARCHETYPES,
   mercantile: Object.freeze({
     ideology: 'Solvent trade ledgers, enforceable contracts, and predictable road tariffs outweigh court slogans.',
     negotiationStyle: 'ledger_and_collateral',
@@ -1614,6 +1618,9 @@ const ARCHETYPE_PROFILES = Object.freeze({
 
 function inferCognitiveArchetype(character = {}, custom = {}) {
   const hay = `${character.title || ''} ${character.role || ''} ${custom.toneTag || ''}`.toLowerCase();
+  if (/scholar|interpreter|comparative jurist|linguist/.test(hay)) return 'scholar';
+  if (/community advocate|customary[- ]rights|local assembly advocate/.test(hay)) return 'community';
+  if (/mercenary|free company|contract captain/.test(hay)) return 'mercenary';
   if (/\b(bank|syndic|merchant|treasur|guild|tariff|coin|bursar|ledger|factor|goldmere|ironvale)\b/.test(hay)) return 'mercantile';
   if (/\b(pontiff|archimandrite|prelate|canon|synod|shrine|cleric|ecclesia|abbot|confessor|priest|sister)\b/.test(hay)) return 'ecclesiastical';
   if (/\b(spy|cipher|whisper|informant|intelligenc|shadow|agent|veiled|spymaster|broker)\b/.test(hay)) return 'spymaster';
@@ -1624,6 +1631,7 @@ function inferCognitiveArchetype(character = {}, custom = {}) {
 }
 
 const CHARACTER_CONFLICTING_OBLIGATIONS = Object.freeze({
+  ...PEAK_SIX_CONFLICTING_OBLIGATIONS,
   togrul_garamov: 'Absolute personal loyalty to Eldar is non-negotiable; his appetite for close violence must remain subordinate to Eldar’s orders, the mission and the safety of others. He holds no command office and must not be used as an independent commander.',
   aliya_jamiyeva: 'Balancing unconditional partnership with Eldar against independent stewardship of the Garamov Domain and granaries during his absences.',
   cassian_garamov: 'Torn between House Garamov kinship and coercive Valedorn surety debts exploited by Severic Nhal.',
@@ -1738,6 +1746,7 @@ export function isDeceasedHistoricalCharacter(character) {
 }
 
 const NAMED_CHARACTER_SCHEDULES = Object.freeze({
+  ...PEAK_SIX_NAMED_CHARACTER_SCHEDULES,
   eldar_garamov: [
     {
       timeBlock: 'dawn', hours: '06:00–11:59',
