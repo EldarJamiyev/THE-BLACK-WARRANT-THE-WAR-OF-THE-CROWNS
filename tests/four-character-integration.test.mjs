@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GameSimulation } from '../game/engine-core.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
-import { CANON_CHARACTERS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT } from '../game/canon-data.js';
+import { CANON_CHARACTERS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT, resolveCharacterIllustratedArt, getPortraitTier } from '../game/canon-data.js';
 import { INDEPENDENT_CAST_4 } from '../game/independent-cast.js';
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossiers.js';
 import { AUTONOMOUS_AGENT_PROFILES } from '../game/living-realm.js';
@@ -117,4 +117,20 @@ test('the nine appended Story Cards preserve original positions and stable gener
     assert.ok(cards.some(card => card.type === 'Character Roleplay Guide' && (card.title || '').startsWith(expected.name + ' —')));
   }
   assert.ok(cards.some(card => card.title === 'Grey Pennon Company — Independent Military Register'));
+});
+
+test('each approved character resolves a dedicated protected-set-independent SVG portrait', () => {
+  const expected = new Map([
+    ['mara_venn', 'assets/art/extended/mara-venn-grain-measure.svg'],
+    ['rellan_quist', 'assets/art/extended/rellan-quist-lantern-broker.svg'],
+    ['savin_merrow', 'assets/art/extended/savin-merrow-roadside-annalist.svg'],
+    ['deren_kaust', 'assets/art/extended/deren-kaust-contract-captain.svg']
+  ]);
+  for (const [id, path] of expected) {
+    const character = CANON_CHARACTERS.find(item => item.id === id);
+    assert.equal(character.art, path);
+    assert.equal(resolveCharacterIllustratedArt(character), path);
+    assert.equal(getPortraitTier(character), 1);
+    assert.ok(readFileSync(new URL('../' + path, import.meta.url), 'utf8').includes('<svg'));
+  }
 });
