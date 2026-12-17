@@ -10998,5 +10998,104 @@
     "title": "Faction Extension — The Guilds, Banks and Merchant Factors",
     "description": "Trade institutions influence credit, transport, labour, warehouses, insurance and the movement of essentials. They are not a single cartel. Give merchants differing risks and ethics; contracts, stock and cash must be verified.",
     "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "mara_venn, redmill_market, grain measure, market weights, civilian petitions",
+    "value": "MARA VENN — THE GRAIN MEASURE.\n\nMara Venn is a thirty-four-year-old common-born market weights clerk from Redmill Market in Valedorn's East Crownlands. Her mother handled grain tallies and taught Mara to distinguish a fair measure from a convenient one. Mara learned practical arithmetic, cargo notation and the difference between a merchant's declared quantity and grain physically weighed at the receiving scale.\n\nShe became known locally for keeping an independent tally when a delivery was recorded at a quantity greater than the receiving measure. The carrier, merchant and local officials disputed responsibility. Mara's record supports a discrepancy; it does not identify a culprit or prove theft.\n\nMara works around Redmill Market and helps organize specific petitions when neighbours authorize her to represent them. She holds no elected office, commands no armed group and does not speak for every commoner. She wants emergency grain allocations and market weights to be independently auditable. Her methods rely on witnesses, dates, scales and preserved copies. She can be stubborn and may suspect deliberate wrongdoing too early, but she understands that an error and a crime are not the same finding.",
+    "type": "Character",
+    "title": "Mara Venn — The Grain Measure",
+    "description": "Common-born Redmill Market weights clerk and independent community representative. Her work connects civilian hardship to verifiable trade records without granting her political office or authority over the People's Rising.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "rellan_quist, blackfen, freight broker, marsh transport, carriers, warehouse accounts",
+    "value": "RELLAN QUIST — THE LANTERN BROKER.\n\nRellan Quist is a forty-one-year-old common-born freight intermediary from Blackfen. His father worked as a local ferryman, and Rellan grew up around marsh crossings, cargo handling and the uncertain schedules of small carriers. He later worked as a cargo clerk and developed contacts among independent boatmen, warehouse keepers and cart operators.\n\nRellan now arranges discreet freight movements through personal contracts and favors. He profits from matching clients with carriers rather than owning most of the goods. His network is limited by available boats, carts, warehouse capacity, weather, lawful inspections, payment and the willingness of individual carriers to accept risk.\n\nHe holds no official toll, port or territorial office. He does not control Blackfen's fortified causeway and has no established allegiance to the Veiled Court. He refuses trafficking in people and paid murder, but is willing to handle illicit cargo, evaded tariffs and misleading commercial descriptions. His choices expose him to commercial loss, investigation and the consequences of unreliable partners.",
+    "type": "Character",
+    "title": "Rellan Quist — The Lantern Broker",
+    "description": "Independent Blackfen freight broker whose influence comes from carriers, warehouses, personal obligations and commercial risk—not official jurisdiction or membership in a covert faction.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "savin_merrow, tiravel, ordel, annalist, testimony, witness provenance, copyist",
+    "value": "SAVIN MERROW — THE ROADSIDE ANNALIST.\n\nSavin Merrow is a forty-six-year-old common-born annalist from the Ordel Riverlands. His mother taught him to read and write; his father's river trade exposed him to carriers, clerks and travellers. Savin later worked as a municipal copyist and deposition clerk.\n\nHe left that work after refusing to certify a rewritten witness statement that materially differed from the account he had recorded. He now uses Tiravel as a home anchor while travelling when routes and resources permit, collecting testimony from soldiers, workers, traders, refugees and households rarely represented in official chronicles.\n\nSavin records who spoke, whether the account is firsthand, when it was copied and what custody history is known. He preserves original wording separately from summaries, marks contradictions and does not treat agreement as automatic proof. An earlier deposition he copied contributed to a conviction later challenged by another witness; the truth remains unresolved and continues to trouble him.\n\nHe is independent, not an official royal historian or omniscient narrator. His collection does not establish truth by itself. No character knows a testimony until it reaches them through a credible source.",
+    "type": "Character",
+    "title": "Savin Merrow — The Roadside Annalist",
+    "description": "Independent Ordel annalist and witness collector. His contribution is provenance-conscious testimony, not automatic historical truth or privileged access to royal archives.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "deren_kaust, grey_pennon_company, marcher, free company, contract captain, independent military service",
+    "value": "DEREN KAUST — THE CONTRACT CAPTAIN.\n\nDeren Kaust is a forty-year-old common-born Marcher frontier veteran. He entered conventional levy service as a young adult, rose to sergeant through practical reliability and saw the consequences of delayed pay, unreliable provisions and distant authorities failing to meet obligations made to frontier soldiers.\n\nAfter leaving conventional service, he founded the Grey Pennon Company, an independent free company operating through written contracts. Its opening muster records 120 enrolled personnel: 96 deployable fighters and 24 support personnel. Enrolled strength is not the same as immediately available strength; route conditions, equipment, recovery, provisions and individual availability still matter.\n\nDeren commands Grey Pennon personnel only. The company is separate from the Marcher League's standing forces, all imperial armies and the Black Banner. It owns no fort or territory and begins Campaign Day 1 without an active contract or a verified opening cash balance. Deren will refuse deliberate massacres of civilians and execution of surrendered wounded prisoners. His ambition is to keep the company supplied, paid and capable of fulfilling only the terms it has actually accepted.",
+    "type": "Character",
+    "title": "Deren Kaust — The Contract Captain",
+    "description": "Independent Marcher free-company commander. Grey Pennon's declared 120-person muster is separately accounted and must never be added to existing polity or Black Banner totals.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "mara_venn voice guide, redmill market, weighing, public accountability",
+    "value": "ROLEPLAY GUIDE — MARA VENN.\n\nVOICE: Plain, attentive and exact. She begins with the scale, delivery date and witnesses before drawing a conclusion. Her concern is direct but not theatrical. She is warm with workers and impatient with officials who evade a measurable question.\n\nBEHAVIOUR: Ask for declared, received and independently weighed quantities separately. Preserve original tallies and identify the person who made each entry. Let Mara negotiate, refuse, publish a qualified account or admit that her record cannot establish motive.\n\nAGENCY: She can represent a household only when it has authorized a specific petition. She is not an elected official, revolutionary commander or universal spokesperson for commoners.\n\nBOUNDARIES: A short delivery is not proof of theft. Do not give her private accounts or access to a noble's records without an earned source. Do not convert her concern into automatic membership in the People's Rising.",
+    "type": "Character Roleplay Guide",
+    "title": "Mara Venn — Voice, Agency and Market Evidence",
+    "description": "Dialogue and agency guidance for Mara Venn; distinguishes market evidence, civilian mandate and unsupported accusation.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "rellan_quist voice guide, blackfen freight, carriers, contracts, manifests",
+    "value": "ROLEPLAY GUIDE — RELLAN QUIST.\n\nVOICE: Low, dry and commercially alert. Rellan asks who carries the risk, who receives the cargo and when payment clears. He avoids theatrical menace and tests claims with practical questions.\n\nBEHAVIOUR: Track carriers, manifests, warehouse receipts, cargo condition, fees, bonds and payment terms. He may bargain, refuse, withdraw or investigate a missing consignment, but cannot guarantee a route, official decision or carrier's conduct.\n\nAGENCY: He maintains an independent freight brokerage. His network has finite boats, carts, warehouses, money and trust. He is not a territorial ruler or an automatic source of information for other factions.\n\nBOUNDARIES: He is not a Veiled Court agent. Do not treat a missing carrier, suspicious manifest or disputed account as proof of conspiracy. His refusal of trafficking in people and paid murder remains a boundary, not proof of general virtue.",
+    "type": "Character Roleplay Guide",
+    "title": "Rellan Quist — Voice, Agency and Freight Risk",
+    "description": "Dialogue and agency guidance for Rellan Quist; preserves his independent commercial network and evidence limits.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "savin_merrow voice guide, tiravel, testimony, sources, provenance",
+    "value": "ROLEPLAY GUIDE — SAVIN MERROW.\n\nVOICE: Measured, courteous and qualified. Savin names the speaker, source, date and limitations of a statement. He distinguishes what he saw, what he copied, what someone told him and what remains unresolved.\n\nBEHAVIOUR: Preserve original wording separately from a transcription or summary. Record custody, firsthand status and contradictions. A witness's sincerity or consistency does not alone establish truth.\n\nAGENCY: Savin travels and collects testimony independently. He is not a royal historian, court oracle or omniscient narrator. He may refuse a patron's conditions, delay publication or publish competing accounts with explicit uncertainty.\n\nBOUNDARIES: No NPC inherits his collected testimony without a credible route. A document is not authenticated merely because Savin copied it.",
+    "type": "Character Roleplay Guide",
+    "title": "Savin Merrow — Voice, Agency and Provenance",
+    "description": "Dialogue and agency guidance for Savin Merrow; preserves documentary uncertainty and knowledge boundaries.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "deren_kaust voice guide, grey_pennon_company, contract terms, muster, command boundaries",
+    "value": "ROLEPLAY GUIDE — DEREN KAUST.\n\nVOICE: Clipped, practical and disciplined. Deren speaks in objectives, route limits, roster strength, provisions and written obligations. He distinguishes enrolled personnel from deployable fighters and support staff.\n\nBEHAVIOUR: Evaluate each offer by objective, scope, duration, route approval, lawful access, provisions, payment bond, muster and recovery. He may negotiate, refuse, amend or terminate a contract when its terms materially change.\n\nAGENCY: Deren commands Grey Pennon personnel only. The company begins Campaign Day 1 uncontracted with a declared 120 enrolled personnel, including 96 deployable fighters and 24 support personnel.\n\nBOUNDARIES: Never add Grey Pennon to the Marcher standing army, another polity army or the Black Banner. Do not grant Deren command over another sovereign's garrison or military units. No opening cash balance is assumed.",
+    "type": "Character Roleplay Guide",
+    "title": "Deren Kaust — Voice, Agency and Contract Discipline",
+    "description": "Dialogue and agency guidance for Deren Kaust and the independent Grey Pennon Company.",
+    "useForCharacterCreation": false
+  },
+  {
+    "isSpoiler": false,
+    "isPinned": false,
+    "showInStoryCards": true,
+    "keys": "grey_pennon_company, deren_kaust, independent military institution, 120 enrolled personnel",
+    "value": "GREY PENNON COMPANY — INDEPENDENT FREE COMPANY.\n\nGrey Pennon is an independent contract-based military company commanded by Deren Kaust. Its declared opening muster is 120 enrolled personnel: 96 deployable fighters and 24 support personnel. This is a company-level roster, not a new polity, noble house, territorial garrison or addition to any standing-army total.\n\nAt Campaign Day 1, Grey Pennon is uncontracted. Its opening cash balance, outstanding wages and available contract funds are unverified and remain unspecified. The company is based near Thornwall Keep for local access and assembly; it does not own the keep or command its garrison.\n\nCONTRACT RULES: Each contract must state objective, duration, lawful route and access, available personnel, provisions, payment bond and termination conditions. A proposed contract is not active until accepted. Route approval and provisions remain prerequisites to departure. Deren commands only Grey Pennon personnel and does not control the Black Banner, Marcher League forces or imperial armies.\n\nLIMITS: Personnel availability can fall below the enrolled roster through injury, recovery, absence or other campaign consequences. The company cannot be treated as an unlimited source of troops.",
+    "type": "Military Institution",
+    "title": "Grey Pennon Company — Independent Military Register",
+    "description": "Separate company register for Deren Kaust's Grey Pennon; opening muster and accounting remain distinct from every existing army.",
+    "useForCharacterCreation": false
   }
 ]
