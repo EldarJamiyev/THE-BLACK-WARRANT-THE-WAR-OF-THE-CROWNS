@@ -1498,7 +1498,6 @@ const SIGNATURE_VOICE_CASTS = Object.freeze({
     elevenlabs: 'N2lVS1w4EtoT3dr4eOWO',
     groq: 'austin',
     openai: 'echo'
-    protectedSecret: 'Grey Pennon\'s replacement equipment and outstanding obligations make its finances uncertain. Deren has not verified an opening cash balance and refuses to promise a contract the company cannot supply.',
   },
   vane_garamov: {
     gemini: 'Orus',
