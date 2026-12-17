@@ -156,3 +156,8 @@ Six additional canon-bounded journey records route to the [Peak Six character bi
 ## Supplementary Valedorn court history — Volume XXVI
 
 [The Docket with Seven Doors](./26-the-docket-with-seven-doors.md) supplies seven connected pre-campaign histories for established Valedorn civic and court figures. It is an authorial supplement, not an additional cognitive registry or a new campaign-state layer. The journey registry routes only the seven named participants to this document through their existing supplemental-history pointer. Its family members and former associates remain historical supporting figures outside the active NPC population.
+
+
+## Supplementary route, trade and medical histories — Volume XXVII
+
+[**XXVII — The Routes We Inherit**](./27-the-routes-we-inherit.md) adds eight pre-campaign histories for Renna Vale, Mira Solen, Tumar Bek, Dragomir Vuković, Jorin Vass, Mina Pell, Verena Bargewell and Sela Fen. The scenes deepen family backgrounds, private ambition, engineering and jurisdictional conflict, seasonal water access, local self-rule, river safety, commercial risk and neutral medical care. Four viewpoints share the bounded Grey Linen Charter episode without giving any one character the full account. Exact dates and ages remain open; no campaign event, relationship score, military force, office or faction membership is changed.

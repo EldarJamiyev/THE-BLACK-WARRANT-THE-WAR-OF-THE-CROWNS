@@ -49,6 +49,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 - **[Peak Six authored pre-campaign scenes — Volume XXV](./character-development/peak-six/authored-viewpoint-scenes.md):** six supplementary third-person-limited histories for the newly integrated characters. These do not count as completed 10,001-word viewpoint chapters.
 - **[Volume XXVI — The Docket with Seven Doors](./character-development/expanded-journeys/26-the-docket-with-seven-doors.md):** seven pre-campaign histories for existing Valedorn officials, with family backgrounds, professional rivalries, one completed adult romance and preserved institutional boundaries.
 
+- **[Volume XXVII — The Routes We Inherit](./character-development/expanded-journeys/27-the-routes-we-inherit.md):** eight pre-campaign histories linking Avarran engineering and jurisdiction, Steppe water access, Marcher river autonomy, Ordel commercial and river obligations, and Thornwald medical supply. The shared Grey Linen Charter is shown through limited viewpoints; no campaign state is prewritten.
+
 ## New full-length character chapter
 
 - **[21 — Maerwynn Solmere: The Silence in the Seal](./character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md):** a 12,223-word pre-campaign viewpoint history of House Solmere's archival culture, Maerwynn's formative decisions, her political ambition and her bounded relationships with existing claimants and allies. Exact genealogy and the disputed charter's legal effect remain unresolved.

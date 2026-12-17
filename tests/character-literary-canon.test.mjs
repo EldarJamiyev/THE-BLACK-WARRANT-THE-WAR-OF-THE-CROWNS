@@ -389,3 +389,52 @@ test('Volume XXVI is discoverable in the manuscript and character-development in
   assert.ok(journeyIndex.includes('Supplementary Valedorn court history — Volume XXVI'));
 });
 
+
+
+test('Volume XXVII adds eight canon-bounded histories and exposes only the existing supplemental-history route', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/27-the-routes-we-inherit.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  assert.equal([...history.matchAll(/^## \d+\./gm)].length, 8);
+  assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 8);
+  assert.match(history, /The setting remains strictly non-supernatural/);
+  assert.match(history, /The Grey Linen Charter is one shared historical shipment viewed from four limited perspectives/);
+  assert.match(history, /does not establish kinship with Valedorn's Lord Chamberlain Othric Pell/);
+  assert.match(history, /No value changes because a reader encounters this volume/);
+
+  const ids = [
+    'renna_vale','mira_solen','tumar_bek','dragomir_vukovic',
+    'jorin_vass','mina_pell','verena_bargewell','sela_fen'
+  ];
+  const scenes = [...history.matchAll(/^## \d+\./gm)].map((m,i,all) =>
+    history.slice(m.index, all[i+1]?.index ?? history.length)
+  );
+  for (let i=0;i<ids.length;i++) {
+    const id=ids[i];
+    const journey=getExpandedCharacterJourney(id);
+    const profile=getCharacterLiteraryProfile(id);
+    assert.ok(journey && profile, 'missing existing character journey/profile: '+id);
+    assert.equal(journey.supplementalHistoryDocument, historyPath, 'wrong history route: '+id);
+    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(history.includes('**Character ID:** ' + String.fromCharCode(96) + id + String.fromCharCode(96)));
+    const scene=scenes[i];
+    const words=scene.trim().split(/\s+/u).filter(Boolean).length;
+    assert.ok(words >= 350, 'Volume XXVII scene below 350 words: '+id);
+    assert.match(scene, /^### Third-person limited viewpoint:/m);
+    assert.match(scene, /^### Chronology: Pre-campaign/m);
+    assert.match(scene, /^### Continuity note$/m);
+  }
+
+  assert.equal(getExpandedCharacterJourney('eldar_garamov').supplementalHistoryDocument, null);
+  const expandedIndex=readFileSync(new URL('../manuscript/character-development/expanded-journeys/README.md',import.meta.url),'utf8');
+  const manuscriptIndex=readFileSync(new URL('../manuscript/INDEX.md',import.meta.url),'utf8');
+  const relationships=readFileSync(new URL('../docs/CHARACTER_RELATIONSHIP_MATRIX.md',import.meta.url),'utf8');
+  const arcBible=readFileSync(new URL('../docs/CHARACTER_ARC_BIBLE.md',import.meta.url),'utf8');
+  const voiceGuide=readFileSync(new URL('../docs/CHARACTER_VOICE_GUIDE.md',import.meta.url),'utf8');
+  assert.match(expandedIndex,/Supplementary route, trade and medical histories — Volume XXVII/);
+  assert.ok(manuscriptIndex.includes('27-the-routes-we-inherit.md'));
+  assert.match(relationships,/Supplementary route and resource relationships — Volume XXVII/);
+  assert.match(arcBible,/Supplementary route and resource histories — Volume XXVII/);
+  for (const name of ['Renna Vale','Mira Solen','Tumar Bek','Dragomir Vuković','Jorin Vass','Mina Pell','Verena Bargewell','Sela Fen']) {
+    assert.ok(voiceGuide.includes(name), 'missing voice guide entry: '+name);
+  }
+});

@@ -228,3 +228,17 @@ With **Chapter 04 (`04-cassian-the-price-of-a-secret.md`)** and the four new **E
 **Public:** Specific, patient and resistant to overstatement.  
 **Private:** More humble about his own errors than his official role suggests; keeps corrections as a guard against vanity.  
 **Avoid:** Treating heraldry as proof of virtue, or making him resolve the missing marriage-roll pages.
+
+
+## Supplementary voice lenses — Volume XXVII
+
+These additions deepen the existing registry voices; they do not replace them.
+
+- **Renna Vale:** notices load, drainage, stone condition and the gap between a drawing and the ground. She is energetic but can become blunt when a political timetable is treated as an engineering measurement. She states uncertainty rather than hiding it.
+- **Mira Solen:** speaks in conditions, jurisdiction and the people who bear delay. Her public restraint can conceal ambition and private regret; she should not sound like a neutral clerk with no personal life.
+- **Tumar Bek:** reasons through seasonal movement, access and the difference between a measured share and a permanent boundary. His pride is defensive, not a licence for empty swagger.
+- **Dragomir Vuković:** starts from the crossing, the household and the maintenance account. He is sceptical of unaccountable extraction, not opposed to every common levy or shared obligation.
+- **Jorin Vass:** uses current, draft, debris lines, gates and safe windows as evidence. His caution is an operational judgement, not timidity or a claim to sovereign authority.
+- **Mina Pell:** separates a promise, a bond, a delivery and a loss. Her commercial precision can carry compassion, but she should not become a sentimental merchant or a caricature of greed.
+- **Verena Bargewell:** translates uncertainty into terms and premiums. Her ambition is real, and so is her responsibility to the syndicate's smaller members; neither should erase the other.
+- **Sela Fen:** speaks plainly about triage, clean linen, water and capacity. Her moral clarity does not give her medical omniscience or unlimited supplies.

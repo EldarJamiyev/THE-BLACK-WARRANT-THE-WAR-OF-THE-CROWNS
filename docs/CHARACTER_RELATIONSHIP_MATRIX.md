@@ -230,3 +230,20 @@ These scenes establish authored history, not current relationship scores. No tru
 | Lysa Quill ↔ Iren Dovel | A completed, mutually chosen adult romance from Lysa's earlier life. | It is not a current affair, marriage, political alliance or campaign obligation. |
 
 The volume's named relatives are historical supporting figures, not new runtime NPCs. The seven axes—trust, standing, deterrence, respect, loyalty, affection and resentment—remain the only relationship dimensions. A future in-game change still requires an actual event, a credible knowledge path, participant-specific interpretation, persistent memory and observable follow-through.
+
+
+## Supplementary route and resource relationships — Volume XXVII
+
+[The Routes We Inherit](../manuscript/character-development/expanded-journeys/27-the-routes-we-inherit.md) adds historical context for eight existing character IDs. It does not change the seven directed relationship dimensions or the Campaign Day 1 baseline.
+
+| Relationship | Historical context | Boundary |
+|---|---|---|
+| Renna Vale ↔ Mira Solen | Engineering limits meet political consent, toll interests and public access. | No completed gallery or transfer of Pass Council jurisdiction. |
+| Mira Solen ↔ Davin Cragborn | Toll revenue and local authority remain real considerations in road reform. | No sabotage, treason or personal hatred. |
+| Tumar Bek ↔ Aga Baysal | A bounded seasonal measure tests whether water can be fairly shared without fixing a permanent border. | No kinship or permanent water compact. |
+| Dragomir Vuković ↔ Marcher local authorities | Shared contributions are legitimate only when local maintenance and accountability remain visible. | No new tax settlement or alliance with Sorin Blackwater. |
+| Jorin Vass ↔ Mina Pell | River safety can delay a charter without voiding the carrier's wages or the merchant's duty to document delivery. | Neither has command authority over the other. |
+| Mina Pell ↔ Verena Bargewell | The Grey Linen Charter places credit and underwriting in professional tension. | Rivalry does not imply cartel, friendship or kinship. |
+| Verena Bargewell ↔ Sela Fen | The cost and timing of safe medical freight reach a neutral field hospital. | Sela does not know Verena's private reasoning. |
+
+These are authored historical foundations, not current numeric states. The Grey Linen Charter is a single delayed delivery viewed from four limited perspectives; it does not create a battle, casualty, medical conspiracy or campaign memory.

@@ -362,3 +362,18 @@ These scenes remain pre-campaign literary history. They do not automatically ent
 Volume XXVI, [The Docket with Seven Doors](../manuscript/character-development/expanded-journeys/26-the-docket-with-seven-doors.md), gives Lysa Quill, Edwyn Marr, Corvin Hale, Mirena Vaust, Maeron Dusk, Othric Pell and Edrin Vale distinct formative histories. Their interior conflicts arise from the daily cost of their existing offices: the difference between a correct account and a complete one, the burden of procedural delay, uncertainty in medical testimony, the danger of protected sources, the human effect of access control, the power of ceremony and the limits of heraldic proof.
 
 Their arcs can collide without merging their authority. Lysa's civic mandate does not decide the court's findings; Edwyn's legal caution does not erase urgent need; Corvin's testimony does not prove a cause he cannot establish; Mirena's intelligence assessment does not become evidence by repetition; Maeron's security duty does not settle succession; Othric's precedence does not create law; and Edrin's records do not decide a claimant's moral worth. These histories are pre-campaign and do not pre-write the result of the War of the Crowns.
+
+
+## Supplementary route and resource histories — Volume XXVII
+
+[**The Routes We Inherit**](../manuscript/character-development/expanded-journeys/27-the-routes-we-inherit.md) gives eight existing characters distinct private histories and formative choices:
+
+- **Renna Vale:** an early engineering error teaches her to record uncertainty and refuse unsafe certification, while leaving toll and access interests a legitimate place in the argument.
+- **Mira Solen:** a family shaped by clerical and customs work teaches her to balance institutional continuity against the people who bear delay; a completed adult romance remains private history, not a present obligation.
+- **Tumar Bek:** seasonal water access forces him to reconcile mobility with measurable fairness without accepting permanent borders.
+- **Dragomir Vuković:** floodplain work shapes his distinction between accountable shared contributions and unconsented extraction.
+- **Jorin Vass:** river evidence teaches him to distinguish an order from a safe crossing.
+- **Mina Pell and Verena Bargewell:** the Grey Linen Charter reveals different but defensible views of credit, insurance, risk and delivery.
+- **Sela Fen:** family linen work and triage experience ground her impartial medical practice in finite supplies and honest records.
+
+These are pre-campaign authorial histories. The Grey Linen Charter remains one limited commercial episode, not a battle or a casualty event. Professional relationships do not become automatic friendship, hatred, kinship or numerical relationship changes. The prose is not added to live NPC knowledge; the journey registry exposes only the existing supplemental-history document pointer.

@@ -172,6 +172,11 @@ const HISTORY_XXV_IDS = new Set([
 const HISTORY_XXV_DOCUMENT = 'manuscript/character-development/peak-six/authored-viewpoint-scenes.md';
 const HISTORY_XXVI_IDS = new Set(['lysa_quill','edwyn_marr','corvin_hale','mirena_vaust','maeron_dusk','othric_pell','edrin_vale']);
 const HISTORY_XXVI_DOCUMENT = 'manuscript/character-development/expanded-journeys/26-the-docket-with-seven-doors.md';
+const HISTORY_XXVII_IDS = new Set([
+  'renna_vale','mira_solen','tumar_bek','dragomir_vukovic',
+  'jorin_vass','mina_pell','verena_bargewell','sela_fen'
+]);
+const HISTORY_XXVII_DOCUMENT = 'manuscript/character-development/expanded-journeys/27-the-routes-we-inherit.md';
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
   return [characterId, Object.freeze({
@@ -193,7 +198,9 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
           ? HISTORY_XXV_DOCUMENT
           : HISTORY_XXVI_IDS.has(characterId)
             ? HISTORY_XXVI_DOCUMENT
-            : null,
+            : HISTORY_XXVII_IDS.has(characterId)
+              ? HISTORY_XXVII_DOCUMENT
+              : null,
     dossierSummary,
     runtimeGuidance
   })];

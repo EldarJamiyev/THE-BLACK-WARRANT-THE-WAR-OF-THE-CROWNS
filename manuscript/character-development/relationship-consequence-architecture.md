@@ -332,3 +332,21 @@ The seven scenes in [The Docket with Seven Doors](./expanded-journeys/26-the-doc
 The volume strengthens four professional edges: Lysa/Edwyn (urgency and procedure), Corvin/Othric (medical privacy and household access), Mirena/Maeron (source protection and security verification), and Othric/Edrin (precedence and heraldic evidence). It also records Lysa's completed adult romance with Iren Dovel. No edge receives a numeric delta, automatic memory or presumed present-day affection. The romance creates no current affair or political obligation.
 
 Keep each office distinct. The Chartered Cities are not a single-minded faction; the High Justiciar does not decide the Elector votes; the Crown Guard does not become an intelligence arm; the chamberlain does not determine medical or legal findings; and heraldry does not establish moral worth. These histories do not explain the missing marriage-roll pages or predetermine any campaign outcome.
+
+
+## Supplementary route and resource relationships — Volume XXVII
+
+[The Routes We Inherit](./expanded-journeys/27-the-routes-we-inherit.md) deepens eight existing identities through bounded pre-campaign history. It adds no relationship axis, score or automatic memory.
+
+| Relationship | Newly authored pressure | Continuing boundary |
+|---|---|---|
+| Renna ↔ Mira | Structural safety must be weighed against lawful funding, toll income and consent. | Neither engineering certification nor chancellery mediation replaces the other's remit. |
+| Mira ↔ Davin | Local toll authority and common passage improvements can impose different costs. | No sabotage, treason or personal hatred is established. |
+| Tumar ↔ Aga | Seasonal mobility and inspectable water allocation must coexist. | No kinship, permanent compact or fixed border. |
+| Dragomir ↔ Marcher local authorities | League contributions must remain accountable to the towns and river works they support. | No new treaty, tax settlement or personal alliance with Sorin Blackwater. |
+| Jorin ↔ Mina | Safe river windows and contractual delivery create competing but legitimate duties. | Neither commands the other; a delayed passage is not proof of sabotage. |
+| Mina ↔ Verena | Freight credit and underwriting expose different ways of assigning commercial risk. | Professional rivalry is not a cartel, kinship or guaranteed market outcome. |
+| Verena ↔ Sela | Insurance terms affect when medical stores reach a field hospital. | Sela does not know Verena's private reasoning or infer malicious intent. |
+| Sela ↔ Elowen / Corvin | Separate medical institutions share constraints of capacity, cleanliness and judgement. | No shared apprenticeship, conspiracy or authority transfer. |
+
+The four Grey Linen viewpoints are one shipment, not four separate events. The characters' private interpretations remain viewpoint-specific. Future relationship changes still require a witnessed event, a credible knowledge path, participant-specific interpretation, persistent memory and observable follow-through.
