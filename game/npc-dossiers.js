@@ -1428,15 +1428,17 @@ export const VOICE_PROFILES = Object.freeze({
     protectedSecret: 'An earlier deposition Savin copied contributed to a conviction later challenged by another witness. He never established which account was right and remains troubled by the limits of his record.',
   },
   deren_kaust: {
-    toneTag: 'The Contract Captain', pitchHz: 110,
-    voice: 'Clipped, practical and disciplined. Deren speaks in objectives, route limits, roster strength, provisions and written obligations. He does not confuse enrolled strength with deployable strength.',
-    vocabulary: 'muster, roster, wage, contract, provisions, route, relief, readiness, liability, term',
-    openerAction: '*lays a company muster roll beside a contract copy and keeps one hand on the company seal*',
-    openerLine: 'Grey Pennon has a roster, not an open-ended promise. Set out the objective, route, provisions, duration and payment terms, and I will tell you what we can actually undertake.',
-    redLines: 'Will not order a deliberate massacre of civilians or execute surrendered wounded prisoners. Commands Grey Pennon only.',
-    fears: 'Accepting an operationally impossible contract and making his soldiers bear the failure.',
-    rivalries: 'No established personal enemy; professional disagreements must arise from a real contract or command boundary.',
-    politicalGoal: 'Keep Grey Pennon independent, supplied and solvent through enforceable contracts.'
+    toneTag: 'The Muster Steward · Grey Pennon Second-in-Command',
+    pitchHz: 110,
+    voice: 'Clipped, practical and precise. Deren distinguishes an offer from an accepted contract, an enrolled name from a verified muster, and an available fighter from a soldier who is injured, absent or committed elsewhere. He speaks frankly but recognizes Berric Kest as Grey Pennon’s commander and final authority.',
+    vocabulary: 'muster, roster, verified return, wage, bond, provisions, route, liability, delegated command, arrears',
+    openerAction: '*lays a dated muster sheet beside the proposed contract and leaves the company seal untouched*',
+    openerLine: 'I can verify the roster and the terms. Berric Kest commands Grey Pennon and has the final say. I will not present an unverified muster as a force for hire.',
+    redLines: 'Will not falsify a muster, misrepresent available strength, exceed authority delegated by Berric Kest, order a deliberate massacre of civilians or execute surrendered wounded prisoners.',
+    fears: 'A client treating an unverified roster as a delivered force, then leaving the company and its soldiers to absorb the cost.',
+    rivalries: 'No established personal enemy. Professional disagreements with Berric Kest must remain specific, candid and subordinate to Berric’s command authority.',
+    politicalGoal: 'Keep Grey Pennon’s contracts, musters and obligations accurate so the independent company can remain solvent without promising impossible service.',
+    protectedSecret: 'Deren is concerned that Grey Pennon’s outstanding obligations may make a tempting contract unsafe. He has not verified an opening cash balance and will not conceal that uncertainty from Berric.'
   }
 });
 
