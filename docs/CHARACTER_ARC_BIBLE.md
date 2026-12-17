@@ -107,9 +107,9 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 **Question:** What must an institution remember to avoid repeating its worst decisions?
 
 ### Kael Draven
-**Anchor:** Frostgate Watch/martial command environment; Greybridge proposal to pursue versus Eldar’s choice to protect the crossing.
+**Anchor:** Frostgate Watch/Black Banner assault command; first met Toğrul at Widow’s Notch when Eldar was twenty-four, Toğrul twenty and Kael twenty-seven; later shared actions at Greybridge, Widow’s Wall, the High Beacon, Blackfang Ridge, the Frostgate switchback and Rill Ford.
 
-**Arc:** tactical initiative → frustration with restraint → learning to evaluate purpose and risk → mature judgement without losing energy.
+**Arc:** tactical initiative → friction with Eldar’s bridge-first decision → chosen brotherhood built through practical protection, restraint and accountability → learning to evaluate purpose and risk without losing energy. Kael remains emotionally flat; his distinct expression is controlled dry provocation, never visible amusement.
 
 **Question:** Can he value restraint without feeling he has surrendered courage?
 
@@ -245,7 +245,7 @@ All new journey work follows the shared progression: public function → private
 
 ## Toğrul Garamov — viewpoint manuscript completion
 
-Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is complete at **10,273 words**. His separate [canon-bound reference biography](../manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md) remains the companion source. The chapter and biography preserve the 100/100 Toğrul → Eldar loyalty invariant, his household-champion role, and all limits on command, Black Banner enrolment, troop totals, succession and knowledge.
+Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is complete at **11,243 words**. His separate [canon-bound reference biography](../manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md) remains the companion source. The chapter and biography preserve the 100/100 Toğrul → Eldar loyalty invariant, his household-champion role, and all limits on command, Black Banner enrolment, troop totals, succession and knowledge.
 
 
 ## Toğrul Garamov — authored campaign arc
