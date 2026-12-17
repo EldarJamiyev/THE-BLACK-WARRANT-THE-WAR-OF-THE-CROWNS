@@ -99,7 +99,7 @@ test("supplementary family-history volume contains seven substantial, bounded pr
 test("complementary history volume contains seven paired, viewpoint-bounded pre-campaign scenes", () => {
   const familyPath = path.join(root, "manuscript/character-development/expanded-journeys/22-the-other-side-of-the-inheritance.md");
   const content = fs.readFileSync(familyPath, "utf8");
-  const sectionHeaders = [...content.matchAll(/^## ([1-7])\\. (.+)$/gm)];
+  const sectionHeaders = [...content.matchAll(/^## ([1-7])\. (.+)$/gm)];
   assert.equal(sectionHeaders.length, 7, "Expected exactly seven complementary viewpoints");
   const expected = [
     ["1", "The hand that did not move", "Emperor Darius Varkhan"],
@@ -122,7 +122,7 @@ test("complementary history volume contains seven paired, viewpoint-bounded pre-
     assert.match(section, /^### Continuity: Complementary viewpoint of an existing .+$/m);
     assert.ok(section.includes("**Viewpoint boundary:**"), "Missing viewpoint boundary: " + viewpoint);
     assert.match(section, /^## Continuity note$/m);
-    const words = section.trim().split(/\\s+/u).filter(Boolean).length;
+    const words = section.trim().split(/\s+/u).filter(Boolean).length;
     assert.ok(words >= 650, viewpoint + " scene is only " + words + " words");
   }
   assert.match(content, /same pre-campaign encounters dramatized in Volume XXI/);
