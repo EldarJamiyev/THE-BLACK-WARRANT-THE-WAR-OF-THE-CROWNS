@@ -1,7 +1,9 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
-import { STORY_CARDS, POLITIES } from "../game/canon-data.js";
+import { STORY_CARDS, POLITIES, CANON_CHARACTERS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT } from "../game/canon-data.js";
+import { ALL_COGNITIVE_NPCS } from "../game/npc-dossiers.js";
+import { AUTONOMOUS_AGENT_PROFILES } from "../game/living-realm.js";
 import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from "../game/world-gazetteer.js";
 import { getDefaultExpandedWorld, validateStrategicLocationGeography } from "../game/world-expansion.js";
 import { sampleEdgeCurve } from "../game/province-graph.js";
@@ -231,7 +233,15 @@ for (const gf of fs.readdirSync("game").filter(f => f.endsWith(".js"))) {
 }
 
 const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
-if (!Array.isArray(ext548) || ext548.length !== 1000) fail("Expected 1000 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
+if (!Array.isArray(ext548) || ext548.length !== 1009) fail("Expected 1,009 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
+if (CANON_EXTENDED_STORY_CARD_COUNT !== 1009 || CANON_TOTAL_STORY_CARD_COUNT !== 1019) fail("Canonical Story Card count constants must be 1,009 extended and 1,019 total.");
+if (CANON_CHARACTERS.length !== 98 || ALL_COGNITIVE_NPCS.length !== 110) fail("Expected 98 canonical characters and 110 unified cognitive profiles.");
+if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 110) fail("Unified cognitive character IDs must be unique.");
+if (AUTONOMOUS_AGENT_PROFILES.length !== 40 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 40) fail("Expected 40 unique autonomous Living Realm profiles.");
+for (const id of ["mara_venn", "rellan_quist", "savin_merrow", "deren_kaust"]) {
+  if (!CANON_CHARACTERS.some(character => character.id === id)) fail("Missing approved canonical character: " + id);
+  if (!AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === id)) fail("Missing approved autonomous profile: " + id);
+}
 const eldarExtendedCard = ext548[547];
 if (!eldarExtendedCard?.value?.includes("At age thirty-two on Campaign Day 1, Eldar is at Blackthorne Keep")) fail("Eldar Extended Story Card must preserve the Day 1 Blackthorne Keep opening");
 if (eldarExtendedCard.value.includes("also identified in the character record as Eldar Jamiyev") || eldarExtendedCard.value.includes("At the current age of thirty-two, Eldar attends the Great Gathering at Valedorn")) fail("Eldar Extended Story Card contains an unsupported alternate-identity assertion or premature Great Gathering placement");
@@ -253,11 +263,11 @@ if (typeSet.size !== lowerTypeSet.size) {
   fail("Case-colliding Story Card types detected in adventure-USN2mtkSgpdm-story-cards-548.json");
 }
 storyCardBridge.loadExtendedCards(ext548);
-if (storyCardBridge.coreCount !== 10 || storyCardBridge.extendedCount !== 1000 || storyCardBridge.totalCount !== 1010) {
-  fail(`storyCardBridge counts mismatch: expected 10/1000/1010, got ${storyCardBridge.coreCount}/${storyCardBridge.extendedCount}/${storyCardBridge.totalCount}`);
+if (storyCardBridge.coreCount !== 10 || storyCardBridge.extendedCount !== 1009 || storyCardBridge.totalCount !== 1019) {
+  fail(`storyCardBridge counts mismatch: expected 10/1009/1019, got ${storyCardBridge.coreCount}/${storyCardBridge.extendedCount}/${storyCardBridge.totalCount}`);
 }
-if (!storyCardBridge.getCardById("SC-001") || !storyCardBridge.getCardById("SC-1000")) {
-  fail("storyCardBridge failed to resolve SC-001 or SC-1000");
+if (!storyCardBridge.getCardById("SC-001") || !storyCardBridge.getCardById("SC-1009")) {
+  fail("storyCardBridge failed to resolve SC-001 or SC-1009");
 }
 
 // Check World Map Territorial Scale, Geometric Partition & Canon Consistency
@@ -533,7 +543,7 @@ for (let r = 0; r < 4; r++) {
   }
 }
 
-pass("Exactly 10 Core Story Cards (game/canon-data.js) + 1,000 Extended Story Cards = 1,010 verified cards (normalized types, SC-001..SC-1000 indexed).");
+pass("Exactly 10 Core Story Cards (game/canon-data.js) + 1,009 Extended Story Cards = 1,019 verified cards (normalized types, SC-001..SC-1009 indexed).");
 pass("Unified 13-Polity registry, website open links, retrieval index, map, Atlas anchors, README, landing page, survey plate and CI are synchronized.");
 pass("239 original JPG/JPEG artworks (107 char + 123 loc + 9 fac) + 77 derived WebP variants, 95+ rich SVG portraits, 20 unique MPEG Layer III MP3s, and all pure-2D modules passed.");
 pass(`World partition verified: Steppe > Ashen > Garam > Ordel > Thornwald > Avarran, 12/12 required adjacencies, 0 Skeld mainland borders, ${GAZETTEER_LOCATIONS.length}/${GAZETTEER_LOCATIONS.length} settlements contained.`);
