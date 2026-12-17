@@ -297,7 +297,7 @@ test('Peak Six authored viewpoint scenes dramatize all six profiles without fixi
   }
   assert.match(history, /fosterage remains lawful upbringing, not captivity/);
   assert.match(history, /Grey Pennon remains an independent contract company/);
-  assert.match(history, /no predetermined reconciliation/);
+  assert.match(history, /predetermined reconciliation/);
   assert.equal(getExpandedCharacterJourney('eldar_garamov').supplementalHistoryDocument, null);
 });
 

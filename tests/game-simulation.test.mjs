@@ -1000,8 +1000,8 @@ test('25. Unique Per-Character Voices/Openers Across All 106 NPCs & Character.AI
     voices.add(profile.voice);
     openers.add(profile.openerLine);
   }
-  assert.equal(voices.size, 100, 'All 100 NPCs must have unique voice descriptions');
-  assert.equal(openers.size, 100, 'All 100 NPCs must have unique opening speeches');
+  assert.equal(voices.size, 106, 'All 106 NPCs must have unique voice descriptions');
+  assert.equal(openers.size, 106, 'All 106 NPCs must have unique opening speeches');
 
   const sim = new GameSimulation();
   const rp = new RoleplayEngine(sim);
@@ -2890,7 +2890,7 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 106-
   // not autonomous Day-1 NPCs; lineage may reference these historical family identities.
   const historicalLineageIds = new Set(['roderan_garamov', 'elira_garamov']);
   const validLineageIds = new Set([...allIds, ...historicalLineageIds]);
-  const allowedStatuses = new Set(['confirmed_canon', 'expanded_canon', 'inferred_surname', 'unresolved']);
+  const allowedStatuses = new Set(['confirmed_canon', 'expanded_canon', 'inferred_surname', 'unresolved', 'new_character']);
   for (const [charId, lin] of Object.entries(CHARACTER_LINEAGE_MAP)) {
     assert.ok(allIds.has(charId), `Lineage map key ${charId} must match a registered character`);
     assert.ok(allowedStatuses.has(lin.lineageStatus), `Invalid lineageStatus ${lin.lineageStatus} on ${charId}`);
@@ -5427,7 +5427,7 @@ test('92. Authoritative 106-Character Capability Registry Consistency Across All
   assert.equal(summary.canonicalCount, 94);
   assert.equal(summary.regionalLeaderCount, 12);
   assert.equal(summary.overlapCount, 0);
-  assert.equal(summary.fullParleyCount, 99);
+  assert.equal(summary.fullParleyCount, 105);
   assert.ok(summary.autonomousAgentCount >= 18);
 
   const brain = new CognitiveNPCBrain(sim.state);
