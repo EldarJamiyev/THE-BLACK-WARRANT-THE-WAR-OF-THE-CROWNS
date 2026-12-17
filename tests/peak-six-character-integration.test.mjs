@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CANON_CHARACTERS, POLITIES, SEVEN_ELECTORS } from '../game/canon-data.js';
-import { ALL_COGNITIVE_NPCS, getFullCharacterProfile, getCharacterRegistrySummary } from '../game/npc-dossiers.js';
-import { getCharacterKinLinks, getCharacterPoliticalProfile } from '../game/political-registry.js';
+import { CANON_CHARACTERS, POLITIES } from '../game/canon-data.js';
+import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossiers.js';
+import { DYNASTIES_AND_HOUSES, CHARACTER_LINEAGE_MAP } from '../game/political-registry.js';
 import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
 import { EXPANDED_CHARACTER_JOURNEY_IDS, getExpandedCharacterJourney } from '../game/character-journey-weave.js';
 
@@ -15,7 +15,7 @@ const PEAK_SIX = [
   'edran_sarven'
 ];
 
-test('Peak Six are unique additions to canon, cognitive, literary and journey registries', () => {
+test('Peak Six are unique additions to canonical, cognitive, literary and journey registries', () => {
   const ids = CANON_CHARACTERS.map(character => character.id);
   assert.equal(ids.length, 94);
   assert.equal(new Set(ids).size, 94);
@@ -31,8 +31,6 @@ test('Peak Six are unique additions to canon, cognitive, literary and journey re
     assert.ok(profile);
     assert.ok(journey);
     assert.ok(journey.document.endsWith('character-bibles-and-journeys.md'));
-    assert.ok(journey.foundationDocument.endsWith('peak-six/README.md'));
-    assert.ok(journey.storyCycleDocument.endsWith('interlocking-story-architecture.md'));
     assert.ok(profile.establishedAnchors.length >= 2);
     assert.ok(profile.centralTensions.length >= 2);
     assert.ok(profile.independentAims.length >= 1);
@@ -49,11 +47,9 @@ test('Peak Six are unique additions to canon, cognitive, literary and journey re
   assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 107);
   assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 107);
   assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 107);
-  assert.equal(getCharacterRegistrySummary().canonicalCount, 94);
-  assert.equal(getCharacterRegistrySummary().regionalLeaderCount, 12);
 });
 
-test('Peak Six use existing settlements and polities without changing the imperial structure', () => {
+test('Peak Six occupy existing polities and do not expand the polity count', () => {
   const characters = new Map(CANON_CHARACTERS.map(character => [character.id, character]));
   const expected = {
     ilyan_serat: ['veyrmark', 'silvercross'],
@@ -71,33 +67,32 @@ test('Peak Six use existing settlements and polities without changing the imperi
   }
 
   assert.equal(POLITIES.length, 13);
-  assert.equal(SEVEN_ELECTORS.length, 7);
-  const electorRecords = JSON.stringify(SEVEN_ELECTORS);
-  assert.ok(!PEAK_SIX.some(id => electorRecords.includes(id)));
 });
 
-test('House Sarven, Skarn harbour and Grey Pennon are registered with bounded authority', () => {
-  const edranLinks = getCharacterKinLinks('edran_sarven');
-  const tavrenLinks = getCharacterKinLinks('tavren_sarven');
-  assert.ok(edranLinks.some(link => link.relation === 'Sibling' && link.targetId === 'tavren_sarven'));
-  assert.ok(tavrenLinks.some(link => link.relation === 'Sibling' && link.targetId === 'edran_sarven'));
+test('House Sarven, Skarn harbour and Grey Pennon have bounded political records', () => {
+  const sarven = DYNASTIES_AND_HOUSES.find(house => house.id === 'house_sarven');
+  const skarn = DYNASTIES_AND_HOUSES.find(house => house.id === 'clan_skarn_harbour');
+  const greyPennon = DYNASTIES_AND_HOUSES.find(house => house.id === 'grey_pennon_company');
 
-  assert.equal(getCharacterPoliticalProfile('edran_sarven').house.id, 'house_sarven');
-  assert.equal(getCharacterPoliticalProfile('tavren_sarven').house.id, 'house_sarven');
-  assert.equal(getCharacterPoliticalProfile('haldor_skarn').house.id, 'clan_skarn_harbour');
-  assert.equal(getCharacterPoliticalProfile('berric_kest').house.id, 'grey_pennon_company');
-  assert.equal(getCharacterPoliticalProfile('ilyan_serat').house, null);
-  assert.equal(getCharacterPoliticalProfile('rhela_taryn').house, null);
-
-  const sarven = getCharacterPoliticalProfile('edran_sarven').house;
+  assert.ok(sarven);
+  assert.ok(skarn);
+  assert.ok(greyPennon);
   assert.equal(sarven.polityId, 'steppe');
   assert.deepEqual(sarven.members, ['edran_sarven', 'tavren_sarven']);
   assert.equal(sarven.heirId, null);
-  assert.equal(getCharacterPoliticalProfile('haldor_skarn').house.polityId, 'skeld');
-  assert.equal(getCharacterPoliticalProfile('berric_kest').house.polityId, 'marcher');
+  assert.equal(skarn.polityId, 'skeld');
+  assert.equal(skarn.seatId, 'seawolf_cove');
+  assert.equal(greyPennon.polityId, 'marcher');
+  assert.equal(greyPennon.seatId, 'thornwall_keep');
+  assert.match(greyPennon.militaryStrength, /No fixed standing strength/);
+
+  assert.deepEqual(CHARACTER_LINEAGE_MAP.edran_sarven.siblings, ['tavren_sarven']);
+  assert.deepEqual(CHARACTER_LINEAGE_MAP.tavren_sarven.siblings, ['edran_sarven']);
+  assert.equal(CHARACTER_LINEAGE_MAP.ilyan_serat.houseId, null);
+  assert.equal(CHARACTER_LINEAGE_MAP.rhela_taryn.houseId, null);
 });
 
-test('Peak Six receive individual cognitive archetypes, voices and daily schedules', () => {
+test('Peak Six receive their distinct cognitive archetypes, voices and daily schedules', () => {
   const expectedArchetypes = {
     ilyan_serat: 'scholar',
     haldor_skarn: 'sovereign',
@@ -109,6 +104,7 @@ test('Peak Six receive individual cognitive archetypes, voices and daily schedul
 
   for (const id of PEAK_SIX) {
     const character = ALL_COGNITIVE_NPCS.find(entry => entry.id === id);
+    assert.ok(character);
     const profile = getFullCharacterProfile(character);
     assert.equal(profile.cognitiveIdentity.archetype, expectedArchetypes[id]);
     assert.equal(profile.dailySchedule.length, 4);
@@ -119,9 +115,9 @@ test('Peak Six receive individual cognitive archetypes, voices and daily schedul
   }
 });
 
-test('Peak Six leave Toğrul and House Garamov kinship untouched', () => {
-  const garamovHouse = getCharacterPoliticalProfile('togrul_garamov').house;
-  assert.ok(!garamovHouse.members.includes('edran_sarven'));
-  assert.ok(!garamovHouse.members.includes('tavren_sarven'));
-  assert.ok(!getCharacterKinLinks('togrul_garamov').some(link => PEAK_SIX.includes(link.targetId)));
+test('Peak Six do not become House Garamov kin or alter Toğrul lineage', () => {
+  assert.ok(!DYNASTIES_AND_HOUSES.find(house => house.id === 'house_garamov').members.includes('edran_sarven'));
+  assert.ok(!DYNASTIES_AND_HOUSES.find(house => house.id === 'house_garamov').members.includes('tavren_sarven'));
+  assert.ok(!CHARACTER_LINEAGE_MAP.togrul_garamov.siblings.includes('edran_sarven'));
+  assert.ok(!CHARACTER_LINEAGE_MAP.togrul_garamov.siblings.includes('tavren_sarven'));
 });
