@@ -294,7 +294,7 @@ export const VOICE_PROFILES = Object.freeze({
     vocabulary: 'Aurevannis, jurisprudence, Southern Supply Road, Phoenix, engineering, rational order',
     openerAction: '*traces the obsidian road inlay across an imperial brass map of Aurevannis with scholarly precision*',
     openerLine: 'Empires fall from muddy roads and sloppy arithmetic, Grand Duke—rarely from lack of courage.',
-    redLines: 'Fiercely rejects any conflation of his modern Ashen Empire with Vhalzareth\'s ancient Host.',
+    redLines: 'Fiercely rejects any conflation of his modern Ashen Empire with Vhalzareth\'s Severed Legions.',
     fears: 'Overextending treasury reserves like past conquerors.',
     rivalries: 'Empress Maelin Thornhart, Prince Nadir Varkhan (fiscal critique)',
     politicalGoal: 'Establish continental hegemony through roads, treaties, and disciplined legions.'

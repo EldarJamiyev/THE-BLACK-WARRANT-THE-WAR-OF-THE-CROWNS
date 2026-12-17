@@ -168,7 +168,7 @@ The following entries use the existing canonical character data, regional leader
 
 **Psychological pressure:** Overextending treasury reserves like past conquerors.
 
-**Moral boundary:** Fiercely rejects any conflation of his modern Ashen Empire with Vhalzareth's ancient Host.
+**Moral boundary:** Fiercely rejects any conflation of his modern Ashen Empire with Vhalzareth’s Severed Legions.
 
 **Relationship field:** Empress Maelin Thornhart, Prince Nadir Varkhan (fiscal critique). Treat this as recorded rivalry or institutional pressure, not proof of private hatred, kinship or secret coordination.
 
@@ -1328,7 +1328,7 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Urgent, fierce, bitingly eloquent; speaks on behalf of empty-bellied villages and broken feudal levies. Vocabulary anchor: bread price, forced levy, Ashen Voice, commons, granary lock, dignity **Existing opener:** “The lords in Valedorn call this a Crown Crisis; out in burned wheat-fields we call it winter theft. Which kind of ruler is Eldar Garamov?”
 
-### The Pale Marshal — Commander of the Ancient Ashen Host
+### The Pale Marshal — Commander of the Severed Legions
 
 **Position:** ancient_threat; hollow_crown / hollow_crown_citadel. **Established basis:** Disciplined field strategist tied by scattered reports to Vhalzareth's remote eastern passes.
 

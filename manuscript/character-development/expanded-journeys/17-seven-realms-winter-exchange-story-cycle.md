@@ -33,7 +33,7 @@ Darius knows the imperial centre needs reliable roads. He also knows that an ord
 
 He chooses the inspection and asks that the inspector report to the provincial office as well as the centre. A minister says this gives the province too much dignity. Darius replies that an accurate report is a form of imperial strength.
 
-**Consequence:** The Ashen Empire remains a centralized power with finite information and capacity. The modern Empire is not conflated with the ancient Ashen Host; no conquest is added.
+**Consequence:** The Ashen Empire remains a centralized power with finite information and capacity. The modern Empire is not conflated with the Severed Legions; no conquest is added.
 
 ### 3. Great Khan Arslan Temur — The council that had no single voice
 

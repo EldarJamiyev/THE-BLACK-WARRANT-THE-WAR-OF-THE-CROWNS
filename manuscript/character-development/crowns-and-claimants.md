@@ -70,7 +70,7 @@ He must not be reduced to “the honourable northern king.” Explore the occasi
 
 ### Emperor Darius Varkhan — the modern Ashen Empire
 
-Darius is a ruler of a large professional military and administrative system. His distinction should come from understanding institutions, infrastructure, engineering, supply and the political uses of fear. The modern Ashen Empire must remain distinct from the ancient Ashen Host.
+Darius is a ruler of a large professional military and administrative system. His distinction should come from understanding institutions, infrastructure, engineering, supply and the political uses of fear. The modern Ashen Empire must remain distinct from the Severed Legions.
 
 Show what his subjects gain from the order he champions, what they lose, which officials translate policy into practice and where his strategic model encounters resistance. He should be able to admire competent opposition without ceasing to be an adversary.
 

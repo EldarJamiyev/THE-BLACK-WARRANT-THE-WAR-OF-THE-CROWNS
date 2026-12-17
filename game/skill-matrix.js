@@ -153,7 +153,7 @@ export const DISCIPLINE_BLUEPRINTS = Object.freeze([
       { id: 'seven_seals', name: 'Seven Seals Forensic Audit', cap5: 'Elyrath Chronology', cap10: 'Truth Behind the Seals' },
       { id: 'seal_forgery', name: 'Charter Authentication & Forgery', cap5: 'Ink & Vellum Assay', cap10: 'Infallible Archivist' },
       { id: 'genealogy', name: 'Dynastic Registers & Bloodlines', cap5: 'Elder Line Audit', cap10: 'Arbitrator of Claims' },
-      { id: 'first_empire', name: 'Forgotten First Empire Lore', cap5: 'Ashen Host Separation', cap10: 'Historian of Elyrath' },
+      { id: 'first_empire', name: 'Forgotten First Empire Lore', cap5: 'Severed Legions Separation', cap10: 'Historian of Elyrath' },
       { id: 'parley_proof', name: 'Evidence Table Presentation', cap5: 'Decisive Folio', cap10: 'Unanswerable Record' },
       { id: 'cairn_ledgers', name: '387 Cairn Ledger Recall', cap5: 'Sector Boundary Recall', cap10: 'Surveyor General' },
       { id: 'read_intent', name: 'Reading Hidden Motives', cap5: 'Court Subtext', cap10: 'Clear Sight of Hearts' },
