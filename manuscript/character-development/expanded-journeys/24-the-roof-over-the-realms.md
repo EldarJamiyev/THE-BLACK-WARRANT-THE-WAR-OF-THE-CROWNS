@@ -88,7 +88,7 @@ The scene deepens the established brotherhood. It adds no parents, spouses, chil
 **Character ID:** `torvan_keld`
 
 ### Third-person limited viewpoint: Torvan Keld
-### Chronology: The same pre-campaign inspection as Scene 1; no additional event
+### Chronology: Pre-campaign; same inspection as Scene 1, with no additional event
 
 Torvan knew what his brother would see first.
 
@@ -198,7 +198,7 @@ Amara's interest in grain cooperation remains an aim, not an enacted treaty or s
 **Character ID:** `rovan_iii`
 
 ### Third-person limited viewpoint: King Rovan III
-### Chronology: The same pre-campaign granary inspection as Scene 3; no additional event
+### Chronology: Pre-campaign; same granary inspection as Scene 3, with no additional event
 
 Rovan had expected his daughter to notice the door.
 
