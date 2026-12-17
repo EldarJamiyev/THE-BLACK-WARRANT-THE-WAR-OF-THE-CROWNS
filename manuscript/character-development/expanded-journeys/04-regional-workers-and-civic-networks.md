@@ -182,13 +182,15 @@ Savin wants to preserve testimony without pretending that a carefully copied sta
 
 His daily work is travel, interviews, copying, comparing dates and seeking the person who can authenticate a document. He is not a royal historian, omniscient narrator or judge. A record collected by Savin is not automatically known to the player, another NPC or the official archive. His earlier experience with a contested deposition should shape his caution without granting him perfect judgement. Later scenes must show whether a witness, patron or archive will still cooperate after he refuses to erase a contradiction.
 
-## 35. Deren Kaust — A contract is not a muster
+## 35. Deren Kaust — The muster must be verified
 
-**Registry:** `deren_kaust`; organization: `grey_pennon_company`.
+**Registry:** `deren_kaust`; organization: `grey_pennon_company`; commander: Berric Kest.
 
-Deren wants Grey Pennon to remain independent, supplied and solvent. Its declared baseline is 120 enrolled personnel: 96 deployable fighters and 24 support personnel. That number is separate from every Marcher, imperial and Black Banner force total. The company begins Campaign Day 1 without an active contract or a verified opening cash balance. Deren commands only Grey Pennon and does not own or command Thornwall Keep or its garrison.
+Deren is Grey Pennon's senior contract and muster officer and second-in-command under Berric Kest. His work is to verify dated personnel returns, equipment, provisions, route conditions and contract terms, then prepare a recommendation for Berric. He is not the company commander and cannot accept a contract or authorize deployment in Berric's place. Berric retains final command and contract authority; Deren may command a detachment only when Berric expressly delegates it.
 
-His ordinary work is inspecting the muster, checking equipment, assessing route and provision plans, reviewing wages and negotiating written terms. Give him a client whose proposed convoy route has not been surveyed and whose payment bond is not funded. He can request evidence, counter with a smaller scope, negotiate staged payment or decline. If a contract is later accepted, record objective, duration, route approval, lawful access, provisions, contracted personnel, payment terms and termination conditions. A contract offer is not an active contract, and enrolled strength is not proof that every fighter can march. His professional differences with Cedric Ravenshield or Hadran Keld should arise only from an actual contract or command issue; there is no automatic feud with the Black Banner.
+Grey Pennon has no fixed standing strength. The company begins Campaign Day 1 uncontracted, with no assumed personnel total or opening cash balance. Every deployment requires a dated, verified muster establishing who is enrolled, available, equipped and fit for the assigned duty. A proposal must also establish objective, duration, lawful route and access, provisions, payment bond and termination conditions.
+
+Give Deren a consortium proposal without a surveyed route or funded bond. He can request the missing evidence, recommend a narrower scope or advise Berric to decline. The next scene should test a revised offer against actual company availability and supply constraints. The final outcome belongs to Berric's approval; even an approved offer remains inactive until the muster, route, provisions and payment conditions are verified. Deren's private tension is whether he can challenge an attractive contract without treating professional candour as disloyalty. Do not invent a feud with the Black Banner or transfer Berric's command authority to Deren.
 
 ## Regional ensemble rules
 
