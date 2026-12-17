@@ -311,7 +311,7 @@ The three experiences share one setting and a common continuity standard. The no
 
 # The story in one account
 
-Long before the seven empires existed, the **Forgotten First Empire** ruled from Elyrath. It built roads, depots, cisterns, records, and military corridors with extraordinary administrative precision. It also used that infrastructure to impose control: settlements were destroyed or absorbed, labour was exploited, and resistance was answered with systematic force. Its most feared commander was Vhalzareth, associated with the ancient Severed Legions.
+Long before the seven empires existed, the **Forgotten First Empire** ruled from Elyrath. It built roads, depots, cisterns, records, and military corridors with extraordinary administrative precision. It also used that infrastructure to impose control: settlements were destroyed or absorbed, labour was exploited, and resistance was answered with systematic force. Its most feared commander was Vhalzareth, associated with the Severed Legions.
 
 Seven peoples eventually formed a coalition and broke Elyrath after years of attrition. They did not destroy everything the First Empire had built. Hidden roads, military records, water systems, and stores remained. The victors feared that one successor ruler might gather this knowledge and recreate the same continental tyranny. They therefore divided custody of the evidence, sealed dangerous routes, and established separate legal and physical safeguards. Over generations, these pragmatic controls became the legend of the **Seven Seals of Vhalzareth**. The legend speaks of curses and enchanted locks; the underlying historical record points to divided archives, engineering, law, and supply infrastructure, not confirmed sorcery.
 
@@ -321,7 +321,7 @@ Within the northern Garam Empire, House Garamov held a distinct compact of its o
 
 Eldar Garamov inherited that domain and its responsibilities. He learned that sovereignty meant more than a sword or a title: it meant keeping the passes, maintaining roads, protecting the granaries, administering justice, paying the garrisons, and ensuring that the people could survive winter. He later forged the **Black Banner**, an independent brotherhood sworn exclusively to him. Its collective mastery became unmatched, but it remained a finite force of people who could be injured, killed, delayed, deceived, exhausted, or deprived of supplies.
 
-The years before the campaign were not peaceful in any simple sense. An earlier incursion linked to the ancient Severed Legions left missing patrols and destroyed signal posts. The modern Ashen Empire was not proven responsible. The Battle of Three Lanterns damaged trust in Valedorn's command and official histories. Eldar's own brotherhood was tested in a brutal assault at Widow's Notch, and he carried a lasting shoulder wound from it. Later, sabotage at Greybridge threatened the Domain's food supply. Eldar chose to hold and rebuild the bridge rather than pursue glory elsewhere, sustaining the winter supply at real human cost.
+The years before the campaign were not peaceful in any simple sense. An earlier incursion linked to the Severed Legions left missing patrols and destroyed signal posts. The modern Ashen Empire was not proven responsible. The Battle of Three Lanterns damaged trust in Valedorn's command and official histories. Eldar's own brotherhood was tested in a brutal assault at Widow's Notch, and he carried a lasting shoulder wound from it. Later, sabotage at Greybridge threatened the Domain's food supply. Eldar chose to hold and rebuild the bridge rather than pursue glory elsewhere, sustaining the winter supply at real human cost.
 
 Eldar's marriage to **Aliya Jamiyeva** changed the life of Blackthorne Keep. Aliya retained her own name, agency, and judgement. Their marriage was not merely a treaty arrangement. Eldar formalized a civil regency for her in the event of his incapacity or prolonged absence, while keeping the Black Banner's military chain of command separate.
 
@@ -350,7 +350,7 @@ The chronology is anchored to historical eras and Eldar's recorded age. No artif
 
 The story begins with the road network of the Forgotten First Empire. Its roads do not follow the land; they cut through it. Villages become depots, ridges are split for military passage, and local lives are subordinated to the movement of imperial supplies. The First Empire creates order, but that order is enforced through exploitation and fear.
 
-The coalition that rises against Elyrath is not a natural alliance of friends. Highlanders, river people, forest fighters, clerics, defecting imperial officers, and other communities cooperate because none can survive alone. Their victory comes after eleven winters of attrition. The final assault breaks Elyrath, but Vhalzareth and disciplined remnants of the ancient Severed Legions withdraw through a hidden route into a remote mountain stronghold. The exhausted victors cannot pursue them.
+The coalition that rises against Elyrath is not a natural alliance of friends. Highlanders, river people, forest fighters, clerics, defecting imperial officers, and other communities cooperate because none can survive alone. Their victory comes after eleven winters of attrition. The final assault breaks Elyrath, but Vhalzareth and disciplined remnants of the Severed Legions withdraw through a hidden route into a remote mountain stronghold. The exhausted victors cannot pursue them.
 
 The chapter establishes the central historical warning: defeating a power is easier than deciding who can safely inherit its tools.
 
@@ -379,7 +379,7 @@ The chapter also establishes the Garamov Compact. House Garamov's domain is a se
 
 Before Eldar's lifetime, remote northern outposts begin to go silent. Patrols disappear, signal posts are destroyed, and isolated attacks occur along routes thought to be abandoned. Survivors and records point toward disciplined attackers who know the old roads and avoid ordinary plunder.
 
-The evidence is incomplete. Officials blame bandits, mercenaries, deserters, or neighbouring states. The chapter warns against confusing the ancient Severed Legions with the modern Ashen Empire. The ancient threat withdraws after probing the frontier and taking records; no reliable total of its strength is established.
+The evidence is incomplete. Officials blame bandits, mercenaries, deserters, or neighbouring states. The chapter warns against confusing the Severed Legions with the modern Ashen Empire. The ancient threat withdraws after probing the frontier and taking records; no reliable total of its strength is established.
 
 The incidents matter because they show that the old system of hidden roads and divided archives may not be entirely dead.
 
@@ -1469,7 +1469,7 @@ The authoritative detail remains in [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CAN
 - A character can only act on information that has reached them through a plausible route.
 - Letters, reports, witnesses, archives, and physical traces can conflict.
 - The Seven Seals remain a historical mystery until the player uncovers evidence.
-- The ancient Severed Legions and the modern Ashen Empire are distinct; responsibility must be established rather than assumed.
+- the Severed Legions and the modern Ashen Empire are distinct; responsibility must be established rather than assumed.
 
 ## Logistics and material limits
 
@@ -1488,7 +1488,7 @@ The authoritative detail remains in [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CAN
 - The Seven Electors are offices, not the seven imperial rulers.
 - A proposed adjacency or route is not automatically a measured border, a road right, or permission for military transit.
 - Blackthorne Keep and Blackthorne Ward are separate places.
-- The modern Ashen Empire is not the ancient Severed Legions.
+- The modern Ashen Empire is not the Severed Legions.
 - The Forgotten First Empire belongs to history, not the present-day roster of living empires.
 
 ## Adding a new character, location, or institution
