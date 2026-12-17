@@ -1,8 +1,8 @@
 /**
- * Module 5.1 & Stage 4 (v2.1): Cognitive NPC Engine (100 Unified Profiles · 7 Axes · 3-Tier Memory)
+ * Module 5.1 & Stage 4 (v2.1): Cognitive NPC Engine (106 Unified Profiles · 7 Axes · 3-Tier Memory)
  * Zero external API keys required for deterministic offline play; seamlessly pairs
  * with live multi-provider AI when running locally.
- *   - Supports all 88 Canonical Characters + 12 Regional Leaders (100 unified cognitive NPCs)
+ *   - Supports all 94 Canonical Characters + 12 Regional Leaders (106 unified cognitive NPCs)
  *   - Isolated Per-NPC 3-Tier Memory:
  *       1. Short-Term Buffer (last 8 verbatim exchanges)
  *       2. Episodic Promise, Grievance & Event Ledger (promises, deadlines, betrayals, evidence)
