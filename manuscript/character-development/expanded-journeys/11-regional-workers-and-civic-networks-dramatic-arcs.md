@@ -209,11 +209,13 @@ Savin's journey should show the work that separates testimony from a verdict. Tw
 
 His private need is to preserve voices that official chronicles omit. His contradiction is that he wants publication to correct historical erasure but knows a copied account can cause harm. His earlier deposition remains a source of caution, not proof that he always judges correctly. Other characters know a statement only after a credible delivery or direct encounter.
 
-## 35. Deren Kaust — A contract is not a muster
+## 35. Deren Kaust — A recommendation is not a contract
 
-Deren's journey follows Grey Pennon from an offer to an enforceable contract. The company has 120 enrolled personnel—96 deployable fighters and 24 support—separate from all Marcher, imperial and Black Banner totals. It begins uncontracted with no verified opening cash balance. His first challenge is an attractive escort proposal without a surveyed route or funded bond. Deren can ask for proof, counter with a smaller scope or decline.
+Deren's journey follows a client offer through muster review and a recommendation to Berric Kest. Berric remains Grey Pennon's company commander and final contract authority; Deren is the senior contract-and-muster officer and second-in-command. He checks what the company can verify, prepares options and reports the risks. He cannot sign or activate a contract in Berric's place.
 
-The contract chain should record objective, duration, route approval, lawful access, contracted personnel, provisions, payment terms and termination conditions. A contract offer is not an accepted contract; acceptance is not proof that the route is passable or the personnel are ready to depart. Deren commands Grey Pennon only and owns no authority over Thornwall Keep or its garrison. Professional disagreement with Cedric Ravenshield or Hadran Keld must arise from a real contract or command issue, not an automatic rivalry.
+Grey Pennon has no fixed standing strength. It begins uncontracted, with no assumed opening headcount or cash balance. Every proposed deployment needs a dated, verified muster; no role may substitute a standing number for that evidence. Deren's first challenge is an escort offer without a surveyed route, funded bond or written provision schedule. He can request evidence, recommend a smaller scope or advise Berric to decline.
+
+The event chain must record the client's objective, duration, route and lawful access, the muster reference and date, equipment and recovery status, provisions, payment bond and termination terms. Deren's choice creates only a pending recommendation. Berric's approval is a separate authority decision; even then, deployment remains blocked until the conditions are verified. No Deren story outcome adds to the Marcher army, any imperial force or the Black Banner.
 
 ## Regional story acceptance gate
 
