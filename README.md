@@ -1,28 +1,179 @@
-<div align="center">
-
-# ♜ THE BLACK WARRANT
-
-## THE WAR OF THE CROWNS
-
-### THE VALEDORN CHRONICLE · BOOK I
-
-**A grounded medieval political epic · A living 2D strategy RPG · A searchable world archive**
-
-*Honour without vanity. Strength without arrogance. Loyalty without blindness. Victory without forgetting its cost.*
-
-<p>
-  <img src="https://img.shields.io/badge/GENRE-Political%20Fantasy%20%7C%20Strategy%20RPG-8f7552?style=for-the-badge&labelColor=15191b" alt="Political fantasy and strategy RPG">
-  <img src="https://img.shields.io/badge/WORLD-7%20EMPIRES%20%7C%2013%20POLITIES-738c80?style=for-the-badge&labelColor=15191b" alt="Seven empires and thirteen polities">
-  <img src="https://img.shields.io/badge/LORE-10%20CORE%20%2B%201%2C000%20EXTENDED-c4a76d?style=for-the-badge&labelColor=15191b" alt="1,010 story cards">
-  <img src="https://img.shields.io/badge/GAME-PURE%202D-7894a6?style=for-the-badge&labelColor=15191b" alt="Pure 2D game">
-  <img src="https://img.shields.io/badge/ENGINE-NODE.JS%2020%2B-769b79?style=for-the-badge&labelColor=15191b" alt="Node.js 20 or later">
+<p align="center">
+  <img src="./assets/art/locations/blackthorne-keep.webp" alt="Blackthorne Keep, ancestral seat of House Garamov" width="100%">
 </p>
 
-[**▶ PLAY THE CAMPAIGN**](./game.html) · [**✦ OPEN THE WORLD ARCHIVE**](./black_warrant_fandom_ultimate.html) · [**⌖ EXPLORE THE ATLAS**](./black_warrant_fandom_ultimate.html#worldmap)
+<h1 align="center">♜ THE BLACK WARRANT</h1>
+<h2 align="center">THE WAR OF THE CROWNS</h2>
+<p align="center">
+  <strong>THE VALEDORN CHRONICLE · BOOK I</strong><br>
+  A grounded medieval political epic · A living 2D strategy RPG · A searchable world archive
+</p>
+<p align="center"><em>Honour without vanity. Strength without arrogance. Loyalty without blindness. Victory without forgetting its cost.</em></p>
 
-[Pre-Game Novel (DOCX)](./The_Black_Warrant_The_War_of_the_Crowns.docx) · [Pre-Game Novel (Markdown)](./docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md) · [Expanded Manuscript Source](./manuscript/README.md) · [Core Canon](./game/canon-data.js) · [1,000 Extended Story Cards](./adventure-USN2mtkSgpdm-story-cards-548.json) · [World Atlas Reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)
+<p align="center">
+  <a href="./game.html"><strong>⚔ ENTER THE CAMPAIGN</strong></a>
+  &nbsp;·&nbsp;
+  <a href="./black_warrant_fandom_ultimate.html"><strong>✦ OPEN THE WORLD ARCHIVE</strong></a>
+  &nbsp;·&nbsp;
+  <a href="./black_warrant_fandom_ultimate.html#worldmap"><strong>⌖ EXPLORE THE ATLAS</strong></a>
+</p>
 
-</div>
+<p align="center">
+  <a href="https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/actions/workflows/validate-world-canon.yml"><img src="https://img.shields.io/github/actions/workflow/status/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/validate-world-canon.yml?branch=main&style=for-the-badge&label=Canon%20%2F%20Simulation%20%2F%20E2E" alt="Canon, simulation and end-to-end workflow status"></a>
+  <a href="https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/actions/workflows/deploy-pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/deploy-pages.yml?branch=main&style=for-the-badge&label=Pages%20deployment" alt="GitHub Pages deployment workflow status"></a>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/ENGINE-Node.js%2020%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 20 or later">
+  <img src="https://img.shields.io/badge/RENDERER-Canvas2D%20%2B%20SVG-536b88?style=flat-square" alt="Canvas 2D and SVG renderer">
+  <img src="https://img.shields.io/badge/RUNTIME%20DEPENDENCIES-0-238636?style=flat-square" alt="Zero runtime dependencies">
+  <img src="https://img.shields.io/badge/WORLD-7%20EMPIRES%20%2F%2013%20POLITIES-8f7552?style=flat-square" alt="Seven empires and thirteen polities">
+  <img src="https://img.shields.io/badge/CANON-1%2C010%20STORY%20CARDS-c4a76d?style=flat-square" alt="One thousand and ten Story Cards">
+  <a href="https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS"><img src="https://img.shields.io/github/stars/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS?style=flat-square&logo=github" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/github/last-commit/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS?style=flat-square" alt="Latest commit">
+</p>
+
+<p align="center">
+  <a href="./The_Black_Warrant_The_War_of_the_Crowns.docx">Pre-Game Novel · DOCX</a>
+  &nbsp;·&nbsp;
+  <a href="./docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md">Pre-Game Novel · Markdown</a>
+  &nbsp;·&nbsp;
+  <a href="./manuscript/README.md">Expanded Manuscript</a>
+  &nbsp;·&nbsp;
+  <a href="./ELDAR_GARAMOV_CANON.md">Binding Eldar Canon</a>
+  &nbsp;·&nbsp;
+  <a href="./adventure-USN2mtkSgpdm-story-cards-548.json">1,000 Extended Story Cards</a>
+  &nbsp;·&nbsp;
+  <a href="./WORLD_ATLAS_SEVEN_EMPIRES.md">World Atlas Reference</a>
+</p>
+
+---
+
+## Project at a glance
+
+| Pillar | Verified project baseline |
+|---|---|
+| **The world** | 7 empires · 13 polities · 7 Electors · 4 votes required to recognize a High Sovereign |
+| **The opening crisis** | Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch) · Blackthorne Keep |
+| **Garamov Domain** | 18,240 km² · 565.0 km surveyed frontier · 31,600 residents |
+| **The Black Banner** | 1,000 sworn members · 200 active central cadre at campaign opening |
+| **World manifest** | 24,000 location records · 16,384 × 8,192 world field · 512 chunks (32 × 16) |
+| **Structured canon** | 10 constitutional core cards + 1,000 extended cards = **1,010 Story Cards** |
+| **Character simulation** | 99 conversational profiles · 36 autonomous Living Realm agents |
+| **Visual library** | 240 original artwork records · 77 derived WebP variants · 119 of 120 canonical settlements with dedicated plates |
+| **The chronicle** | 18 pre-game chapters across six parts; the novel ends at the campaign's opening crisis |
+
+These are repository-backed baselines, not promises of future scope. The campaign is not a fixed coronation narrative: political recognition, military outcomes, alliances, legitimacy and the fate of the High Throne remain consequences of play.
+
+## Explore the world
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="./game.html"><img src="./assets/art/locations/blackthorne-keep.webp" alt="Blackthorne Keep" width="100%"></a>
+      <strong>THE CAMPAIGN</strong><br>
+      Command, govern, travel, negotiate and fight across a living 2D world.
+    </td>
+    <td align="center" width="33%">
+      <a href="./black_warrant_fandom_ultimate.html"><img src="./assets/art/factions/the-great-gathering-of-crowns.webp" alt="The Great Gathering of Crowns" width="100%"></a>
+      <strong>THE WORLD ARCHIVE</strong><br>
+      Search people, places, houses, institutions, events and structured lore.
+    </td>
+    <td align="center" width="33%">
+      <a href="./black_warrant_fandom_ultimate.html#worldmap"><img src="./assets/art/locations/valedorn.webp" alt="Valedorn, the High Capital" width="100%"></a>
+      <strong>THE ATLAS</strong><br>
+      Explore continental geography, political boundaries and strategic locations.
+    </td>
+  </tr>
+</table>
+
+## Technology and architecture
+
+The project deliberately uses a lean, inspectable stack: browser-native ES modules, HTML5 Canvas 2D, SVG, native browser APIs and Node.js built-ins. There is no Three.js, WebGL scene graph, runtime framework or package dependency required to launch the campaign.
+
+~~~mermaid
+flowchart TD
+    UI["game.html · Browser interface"]
+    CORE["EngineCore · Discrete simulation ticks + immutable command queue"]
+    REALM["Living Realm · Seven-pass daily world simulation"]
+    MAP["Map renderer · Canvas2D cartography"]
+    GEO["World manifest + ProvinceGraph"]
+    CANON["canon-data.js · Canonical world and character data"]
+    CARDS["Story Card bridge · 1,010 indexed cards"]
+    SYSTEMS["Economy · Logistics · Politics · Treaties · Autonomous parties"]
+    NPC["NPC dossiers · Directed relationships · Episodic memory · Utility AI"]
+    SERVER["server.mjs · Native Node.js HTTP server"]
+    ADVISER["Optional external language-model adviser"]
+    GUARD["AI Action Validator · Actor authority · Command whitelist · Preconditions"]
+
+    UI --> CORE
+    SERVER --> CORE
+    CORE --> REALM
+    CORE --> CANON
+    REALM --> SYSTEMS
+    REALM --> NPC
+    MAP --> GEO
+    GEO --> CANON
+    CARDS --> CANON
+    ADVISER -. "proposed structured actions only" .-> GUARD
+    GUARD --> CORE
+~~~
+
+### Engineering principles
+
+- **Rendering and simulation are decoupled.** The visual loop can render independently while the simulation advances through defined hourly, daily, weekly, monthly and yearly pulses.
+- **The world has a structured spatial model.** A 16,384 × 8,192 world field is divided into 512 spatial chunks; terrain, location classes, political regions and weighted travel corridors are represented in dedicated modules.
+- **World interaction is data-driven.** The map renderer consumes canonical geography, terrain sampling and route geometry rather than treating the map as a decorative background.
+- **NPCs act within knowledge boundaries.** Directed relationships, individual memory, goals and physical courier propagation prevent every character from automatically knowing every event.
+- **AI is not an authority bypass.** External model output can propose structured actions; the action validator checks actor identity, authority, allowed commands and live preconditions before the engine may execute a command.
+- **Offline play remains available.** Live AI and cloud voice are optional integrations; the core campaign does not require a hosted language model to operate.
+
+## Quick start
+
+**Requirements:** Node.js 20 or later and a modern browser. The game has no runtime package installation step.
+
+~~~bash
+git clone https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS.git
+cd THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS
+npm start
+~~~
+
+Open **[http://127.0.0.1:3000/game.html](http://127.0.0.1:3000/game.html)** after the server starts. On Windows, the repository also includes [PLAY_THE_GAME.bat](./PLAY_THE_GAME.bat); on Linux and macOS, use [play-the-game.sh](./play-the-game.sh).
+
+### Verification commands
+
+~~~bash
+npm run lint
+npm test
+npm run build
+npm run verify:e2e
+~~~
+
+**npm run build** is the repository's canon-and-test validation command; it is not a bundler build. The dedicated GitHub Actions workflow also runs release preflight, multi-year campaign tests and browser end-to-end verification. The status badges above link to the actual workflows.
+
+## Technical constraints
+
+| Area | Implementation |
+|---|---|
+| **Browser runtime** | Vanilla JavaScript ES modules and native browser APIs |
+| **Rendering** | HTML5 Canvas 2D, SVG and locally hosted 2D artwork |
+| **Local server** | Node.js built-ins; server.mjs |
+| **Package dependencies** | Zero runtime dependencies |
+| **World field** | 16,384 × 8,192 · 512 chunks · 24,000 manifest records |
+| **Spatial interaction** | 24-bit RGB location-ID picking |
+| **Simulation** | Discrete time pulses, deterministic world systems and persistent campaign state |
+| **AI integration** | Optional provider bridge with validated action proposals and offline fallbacks |
+| **Verification** | Native Node test suite, lint, canon validators, release preflight and browser E2E |
+
+## Primary project documents
+
+- [AI Context Index](./AI_CONTEXT_INDEX.md) — token-efficient source map, canon precedence, skills and verification workflow.
+- [AGENTS.md](./AGENTS.md) — binding engineering invariants, canon requirements and delivery gates.
+- [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) — authoritative Eldar, House Garamov and Black Banner canon.
+- [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) — continental geography, political order and strategic reference.
+- [Manuscript index and standards](./manuscript/README.md) — manuscript structure, chronology and narrative requirements.
+- [Story Card bridge](./game/story-card-bridge.js) — static card indexing, retrieval and chunking.
+- [World scale manifest](./game/world-scale-manifest.js) — generated world field and spatial dimensions.
+- [Engine core](./game/engine-core.js) · [Living Realm](./game/living-realm.js) · [Map renderer](./game/map-renderer.js).
 
 ---
 
@@ -34,6 +185,8 @@
   <img src="./assets/art/factions/the-great-gathering-of-crowns.webp" alt="The Great Gathering of Crowns" width="31%">
   <img src="./assets/art/factions/black-banner-war-council.webp" alt="The Black Banner War Council" width="31%">
 </div>
+
+---
 
 ## Eldar Garamov — The Absolute Peak-Human Standard
 
@@ -64,6 +217,12 @@ The entire setting is strictly non-supernatural: magic, curses, divine intervent
 
 ## Contents
 
+- [Project at a glance](#project-at-a-glance)
+- [Explore the world](#explore-the-world)
+- [Technology and architecture](#technology-and-architecture)
+- [Quick start](#quick-start)
+- [Technical constraints](#technical-constraints)
+- [Primary project documents](#primary-project-documents)
 - [The project](#the-project)
 - [The story in one account](#the-story-in-one-account)
 - [The complete pre-game chronicle](#the-complete-pre-game-chronicle)
@@ -1075,7 +1234,7 @@ The repository includes locally hosted character, location, faction, battlefield
   <img src="./assets/art/characters/queen-isolde-valemont.jpg" alt="Queen Isolde Valemont" width="32%">
 </div>
 
-The organized art manifest (`assets/art/manifest.json`) indexes all **239 original JPG/JPEG artworks** (**106** characters and companions, **123** locations, and **9** factions), separately tracking **77 derived WebP variants** (58 portrait thumbnails, 11 location WebPs, and 8 faction WebPs) alongside generated SVG portrait files. Across the 120 canonical settlements, **119** have dedicated location plates (`saints_rest` currently uses a fallback scene plate).
+The organized art manifest (`assets/art/manifest.json`) records **240 original artwork entries** (**108** character and fauna records, **123** location and scene records, and **9** faction records), and tracks **77 derived WebP variants** (58 portrait thumbnails, 11 location WebPs, and 8 faction WebPs) alongside generated SVG portrait files. Across the 120 canonical settlements, **119** have dedicated location plates (`saints_rest` currently uses a fallback scene plate).
 
 Character portraits use a multi-tier local fallback strategy:
 
