@@ -312,7 +312,7 @@ test('Toğrul and Kael are chosen brothers, not blood or adoptive kin, with emot
   assert.match(kael.affectProfile.provocation, /deliberate.*dry/i);
   assert.match(VOICE_PROFILES.togrul_garamov.voice, /blank wall/i);
   assert.match(VOICE_PROFILES.togrul_garamov.voice, /never smiles, laughs/i);
-  assert.match(VOICE_PROFILES.kael_draven.voice, /never smiles, laughs/i);
+  assert.match(VOICE_PROFILES.kael_draven.voice, /never smiles, laughs|does not smile, laugh/i);
   assert.match(VOICE_PROFILES.kael_draven.voice, /dry.*provocation/i);
   assert.doesNotMatch(VOICE_PROFILES.kael_draven.openerAction, /grin|smile/i);
   assert.deepEqual(togrul.attributes, TOGRUL_GARAMOV_CANON.attributes);

@@ -58,9 +58,38 @@ export const FRIENDLY_DEPOTS = Object.freeze(new Set([
   'grimwater',
   'greybridge',
   'thornwell',
+  'north_watch',
   'high_crag_quarry',
   'deepvein_camp'
 ]));
+
+/**
+ * Dynamic friendly supply depot resolver honoring live territorial annexations & enemy occupations.
+ */
+export function resolveFriendlyDepots(state, playerPolityId = 'garamov_domain') {
+  const lrSeats = state?.livingRealm?.settlementStates;
+  const tcSeats = state?.territorialControl?.settlements;
+  const depots = new Set();
+  if (lrSeats && typeof lrSeats === 'object' && Object.keys(lrSeats).length > 0) {
+    for (const [seatId, rec] of Object.entries(lrSeats)) {
+      if (!rec) continue;
+      const effective = rec.occupation?.occupierPolityId || rec.controllerPolityId || rec.ownerPolityId;
+      if (effective === playerPolityId) depots.add(seatId);
+    }
+  } else if (tcSeats && typeof tcSeats === 'object' && Object.keys(tcSeats).length > 0) {
+    for (const [seatId, rec] of Object.entries(tcSeats)) {
+      if (!rec) continue;
+      const effective = rec.occupierPolityId || rec.sovereignPolityId;
+      if (effective === playerPolityId) depots.add(seatId);
+    }
+  } else {
+    return new Set(FRIENDLY_DEPOTS);
+  }
+  if (depots.size === 0) {
+    for (const id of FRIENDLY_DEPOTS) depots.add(id);
+  }
+  return depots;
+}
 
 /**
  * Reconcile the 5 Black Banner field companies (c1..c5, 160 max each = 800 field billets)
@@ -334,7 +363,7 @@ export function tickLogisticsHourly(logistics) {
  * - Winter cold attrition (mitigated -50% by Frontier Winter Cloak)
  * - Reservist economic-strain tracker (>30 days disrupts farms/mines)
  */
-export function tickLogisticsDaily(logistics, economy, isWinter = false, isMountain = false, skillMods = {}) {
+export function tickLogisticsDaily(logistics, economy, isWinter = false, isMountain = false, skillMods = {}, territorialControl = null) {
   const bb = logistics.blackBanner;
   const df = logistics.domainForces;
   const pp = logistics.playerParty;
@@ -346,6 +375,9 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
   const dailyFodderNeedT = (activeAnimals * 4.5) / 1000;
 
   const partyNodeId = pp.locationId || pp.currentNodeId;
+  const liveDepots = territorialControl
+    ? resolveFriendlyDepots({ territorialControl }, 'garamov_domain')
+    : FRIENDLY_DEPOTS;
   const depotUnderSiege = Boolean(
     partyNodeId && (
       (logistics.activeSieges?.[partyNodeId] && logistics.activeSieges[partyNodeId].active !== false)
@@ -354,7 +386,7 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
   );
   const atFriendlyDepot = Boolean(
     partyNodeId
-    && FRIENDLY_DEPOTS.has(partyNodeId)
+    && liveDepots.has(partyNodeId)
     && (!pp.route || pp.route.length === 0)
     && !depotUnderSiege
     && pp.supplyLineIntact !== false
@@ -378,7 +410,7 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
     pp.daysWithoutSupply = 0;
     pp.fieldAttritionWarning = null;
   } else {
-    if (depotUnderSiege && FRIENDLY_DEPOTS.has(partyNodeId)) {
+    if (depotUnderSiege && liveDepots.has(partyNodeId)) {
       events.push(`Depot resupply blocked: ${partyNodeId} is under active siege.`);
     }
     pp.continuousFieldDays = Math.max(pp.continuousFieldDays || 0, pp.daysWithoutSupply || 0) + 1;
@@ -460,8 +492,9 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
 
   // Black Banner Replacement Pipeline: permanent veteran deaths enter a slow canon pipeline (20–35 sworn/year, ~1 recruit every 13 days)
   if ((bb.permanentDeaths || 0) > 0 && bb.totalSworn < CANON_ANCHORS.blackBannerSworn) {
-    const trainingBonus = economy?.bannerTrainingBonus ? 4 : 0;
-    const ratePerYear = Math.max(20, Math.min(35, (bb.replacementPoolYear || 28) + trainingBonus));
+    const basePool = Number(bb.replacementPoolYear || 28);
+    const trainingBonus = (economy?.bannerTrainingBonus && basePool <= 28) ? 4 : 0;
+    const ratePerYear = Math.max(20, Math.min(35, basePool + trainingBonus));
     const daysPerRecruit = Math.max(10, Math.round(365 / ratePerYear)); // 13 days at 28/yr (11 days with Training Yard)
     bb.replacementProgressDays = (bb.replacementProgressDays || 0) + 1;
     if (bb.replacementProgressDays >= daysPerRecruit) {

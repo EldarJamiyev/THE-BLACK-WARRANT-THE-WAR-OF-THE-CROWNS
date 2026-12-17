@@ -103,7 +103,7 @@ import {
   generateCognitiveResponse,
   testLiveAiAndVoiceConnection
 } from './gemini-bridge.js';
-import { saveGameSlot, loadGameSlot, listSaveSlots, deleteGameSlot, duplicateGameSlot, triggerJsonExport } from './storage.js';
+import { saveGameSlot, loadGameSlot, loadLatestAutosave, listSaveSlots, deleteGameSlot, duplicateGameSlot, triggerJsonExport } from './storage.js';
 import { audio } from './audio.js';
 import { voiceNarrator, getVoiceSettings, saveVoiceSettings } from './voice-narrator.js';
 import { initLocaleFromEnvironment, setLocale, getLocale, getTextDirection, t } from './i18n.js';
@@ -282,8 +282,12 @@ class BlackWarrantApp {
     const params = new URLSearchParams(window.location.search);
     const focusFactionId = String(params.get('faction') || '').trim();
     const focusSeatId = String(params.get('focus') || '').trim();
+    const wantsQuickLoad = params.get('quickload') === '1';
     this.tutorialCollapsed = false;
-    if (params.get('autostart') === '1' || focusSeatId) {
+    if (wantsQuickLoad) {
+      this.startCampaign();
+      this.quickLoad();
+    } else if (params.get('autostart') === '1' || focusSeatId) {
       this.startCampaign();
       if (focusSeatId) {
         this.focusSettlementById(focusSeatId);
@@ -874,6 +878,12 @@ class BlackWarrantApp {
       e.currentTarget.blur();
       audio.playClick();
       this.quickSave();
+    });
+
+    document.getElementById('btnQuickLoad')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      audio.playClick();
+      this.quickLoad();
     });
 
     document.getElementById('btnMenuPause').addEventListener('click', (e) => {
@@ -1656,7 +1666,7 @@ class BlackWarrantApp {
         this.renderDrawer();
         if (this.activeSettlement) this.renderActiveSettlementHub();
         if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
-      } else if (action === 'declare-war' || action === 'declare-war-form') {
+      } else if (action === 'declare-war' || action === 'declare-war-form' || action === 'declare-war-polity') {
         audio.playWarHorn();
         const targetPolityId = action === 'declare-war-form'
           ? (document.getElementById('declareWarPolitySelect')?.value || 'hollow_crown')
@@ -1664,16 +1674,30 @@ class BlackWarrantApp {
         const cbId = action === 'declare-war-form'
           ? (document.getElementById('declareWarCbSelect')?.value || 'border_claim')
           : (targetPolityId === 'hollow_crown' ? 'hollow_crown_suppression' : 'border_claim');
-        const res = this.sim.enqueueCommand({ type: 'DECLARE_WAR', defenderPolityId: targetPolityId, casusBelli: cbId });
+        const warGoals = actEl.dataset.settlement ? [actEl.dataset.settlement] : undefined;
+        const res = this.sim.enqueueCommand({ type: 'DECLARE_WAR', defenderPolityId: targetPolityId, casusBelli: cbId, warGoals });
         if (res?.message) this.showFeedback(res.message);
         this.markMapDirty();
         this.renderDrawer();
+        if (this.activeSettlement) this.renderActiveSettlementHub();
         if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
         this.refreshHUD();
-      } else if (action === 'open-peace-conference') {
+      } else if (action === 'open-peace-conference' || action === 'propose-peace-war') {
         audio.playClick();
         const warId = actEl.dataset.warId || this.sim.state.livingRealm?.activeWars?.[0]?.id;
         this.openPeaceConferenceModal(warId);
+      } else if (action === 'appoint-steward') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({
+          type: 'APPOINT_STEWARD',
+          settlementId: actEl.dataset.settlement || actEl.dataset.id || this.activeSettlement?.id
+        });
+        if (res?.message) this.showFeedback(res.message);
+        this.markMapDirty();
+        this.renderDrawer();
+        if (this.activeSettlement) this.renderActiveSettlementHub();
+        if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
+        this.refreshHUD();
       } else if (action === 'call-ally-to-war') {
         audio.playClick();
         const res = this.sim.enqueueCommand({
@@ -3082,6 +3106,7 @@ class BlackWarrantApp {
       if (e.key === ' ') { e.preventDefault(); this.toggleClockPause(); return; }
       if (e.key === '1' || e.key === '2' || e.key === '3') { this.setClockSpeed(Number(e.key)); return; }
       if (e.key === 'F5') { e.preventDefault(); this.quickSave(); return; }
+      if (e.key === 'F9') { e.preventDefault(); this.quickLoad(); return; }
 
       const k = e.key.toLowerCase();
       // Map lenses Q W E R T Y O U H K F Z X G (all 14 lenses bound, zero RPG hotkey conflicts)
@@ -4316,6 +4341,45 @@ class BlackWarrantApp {
     return res;
   }
 
+  async quickLoad() {
+    const rec = await loadLatestAutosave();
+    if (!rec) {
+      this.showFeedback('No campaign autosave found in local storage yet. Use Quick Save (F5) first.');
+      return { ok: false, missing: true };
+    }
+    if (!rec.ok || !rec.data) {
+      this.showFeedback(rec.error || 'Autosave data appears corrupted and could not be restored.');
+      return { ok: false, error: rec.error || 'Corrupted autosave' };
+    }
+    try {
+      if (document.body.dataset.state === 'title') {
+        this.startCampaign();
+      }
+      this.sim.importSnapshot(rec.data);
+      const day = (this.sim.state.meta?.totalDaysElapsed || 0) + 1;
+      const locId = this.sim.state.logistics?.playerParty?.locationId || 'blackthorne_keep';
+      const locNode = this.sim.graph?.getNode?.(locId);
+      const locName = locNode?.name || this.sim.state.logistics?.playerParty?.locationName || 'Blackthorne Keep';
+      this.refreshHUD(DIRTY_ALL);
+      if (this.activeDrawer) {
+        this.renderActiveDrawer();
+      }
+      document.getElementById('modalBackdrop')?.classList.remove('open');
+      if (locNode && this.mapRenderer?.centerOn) {
+        this.mapRenderer.centerOn(locNode.x, locNode.y, Math.max(this.mapRenderer.camZoom || 1.15, 1.15));
+      }
+      this.markMapDirty();
+      audio.requestContextualMusic?.({ locationId: locId, isWinter: this.sim.state.weather?.isWinter });
+      audio.playSealStamp?.();
+      this.showFeedback(`Quick-loaded Day ${day} chronicle at ${locName} (${rec.backend || 'localStorage'}).`);
+      return { ok: true, day, locationId: locId, locationName: locName, backend: rec.backend || 'localStorage' };
+    } catch (err) {
+      const message = err?.message || String(err);
+      this.showFeedback(`Quick-load failed: ${message}`);
+      return { ok: false, error: message };
+    }
+  }
+
   async refreshSaveList() {
     this.saveListCache = await listSaveSlots();
     const contBtn = document.getElementById('continueSaveBtn');
@@ -4325,6 +4389,13 @@ class BlackWarrantApp {
       contBtn.title = this.saveListCache.length
         ? `Resume saved chronicle (${this.saveListCache[0]?.label || 'Autosave'})`
         : 'No saved chronicle yet — begins a new Day 1 campaign';
+    }
+    const quickLoadBtn = document.getElementById('btnQuickLoad');
+    if (quickLoadBtn) {
+      const autoSlot = this.saveListCache.find((s) => s.slotId === 'autosave');
+      quickLoadBtn.title = autoSlot
+        ? `Quick Load Latest Autosave: ${autoSlot.label || `Day ${autoSlot.day || 1}`} (F9)`
+        : 'Quick Load Latest Autosave from Local Storage (F9)';
     }
   }
 

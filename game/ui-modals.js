@@ -42,6 +42,7 @@ import { COUNCIL_STANCES } from './war-council-engine.js';
 import { TREATY_CLAUSE_CATALOG, evaluateTreatyAcceptance } from './treaty-engine.js';
 import {
   selectTerritorialStatus,
+  findActiveWarBetween,
   validateSiegePreconditions,
   evaluatePeaceSettlement
 } from './territorial-engine.js';
@@ -123,15 +124,67 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
             <button type="button" class="cmd-btn" style="padding:4px 8px;font-size:11px;flex-shrink:0" data-action="read-text" data-label="${esc(settlement.name)}" data-read-text="${esc(`${settlement.name}, ${settlement.kind} of ${pol.name}. Population ${settlement.population.toLocaleString()}, Garrison ${settlement.garrison.toLocaleString()}. ${settlement.description}`)}">🔊 Read</button>
           </div>
         </div>
-        <div class="artisan-seat-specs-grid">
-          <div class="artisan-spec-cell"><small>Sovereign Polity</small><strong>${esc(pol.name)}</strong></div>
-          <div class="artisan-spec-cell"><small>Canon Region</small><strong>${esc(settlement.region || pol.shortName)}</strong></div>
-          <div class="artisan-spec-cell"><small>Surveyed Works</small><strong>${esc(settlement.infrastructure || settlement.kind)}</strong></div>
-          <div class="artisan-spec-cell"><small>Resident Population</small><strong class="tabular">${settlement.population.toLocaleString()} Souls</strong></div>
-          <div class="artisan-spec-cell"><small>Garrison Strength</small><strong class="tabular">${settlement.garrison.toLocaleString()} Wardens</strong></div>
-          <div class="artisan-spec-cell"><small>Fortification Level</small><strong>Tier ${settlement.fortLevel} / 5</strong></div>
-          <div class="artisan-spec-cell" style="grid-column:1/-1"><small>Frontier Legal Status</small><strong>${settlement.closedFrontier ? 'Closed Frontier (Eldar Writ Required)' : 'Continental Corridor'}</strong></div>
-        </div>
+        ${(() => {
+          const tStatus = selectTerritorialStatus(sim, settlement.id);
+          const tcSeat = sim.state.territorialControl?.settlements?.[settlement.id] || null;
+          const lrSeat = sim.state.livingRealm?.settlementStates?.[settlement.id] || null;
+          const liveOwnerId = tStatus?.legalOwnerId || tcSeat?.sovereignPolityId || settlement.polityId;
+          const liveOccupierId = (tStatus?.isOccupied ? tStatus.occupierId : null)
+            || ((tcSeat?.occupierPolityId && tcSeat.occupierPolityId !== liveOwnerId) ? tcSeat.occupierPolityId : null);
+          const livePol = POLITIES.find(p => p.id === liveOwnerId) || pol;
+          const occPol = liveOccupierId ? POLITIES.find(p => p.id === liveOccupierId) : null;
+          const playerPolId = sim.state.player?.polityId || 'garamov_domain';
+          const isPlayerOwned = liveOwnerId === playerPolId;
+          const isPlayerOccupied = liveOccupierId === playerPolId;
+          const activeWar = findActiveWarBetween(sim.state, playerPolId, liveOwnerId)
+            || (liveOccupierId ? findActiveWarBetween(sim.state, playerPolId, liveOccupierId) : null)
+            || (sim.state.wars || []).find(w => w.status === 'active' && (
+              (w.attackerPolityId === playerPolId && w.defenderPolityId === liveOwnerId) ||
+              (w.defenderPolityId === playerPolId && w.attackerPolityId === liveOwnerId)
+            ))
+            || null;
+          const warScoreVal = activeWar
+            ? (Number.isFinite(activeWar.warScore) ? Math.round(activeWar.warScore) : Math.round(activeWar.warscore || 0))
+            : 0;
+          const liveGarrison = tStatus?.garrisonStrength != null
+            ? tStatus.garrisonStrength
+            : (tcSeat?.garrisonCount != null ? tcSeat.garrisonCount : settlement.garrison);
+          const devPct = Math.round(lrSeat?.devastation ?? tcSeat?.devastationPct ?? 0);
+          const resistPct = Math.round(tStatus?.occupation?.resistancePct ?? lrSeat?.occupation?.resistancePct ?? 0);
+          const interimSteward = lrSeat?.interimSteward || null;
+          return `
+            <div class="artisan-seat-specs-grid">
+              <div class="artisan-spec-cell"><small>Sovereign Polity</small><strong>${esc(livePol.name)}</strong></div>
+              <div class="artisan-spec-cell"><small>Military Control</small><strong>${occPol ? `Occupied by ${esc(occPol.shortName || occPol.name)}${resistPct > 0 ? ` (${resistPct}% Res.)` : ''}` : 'Unoccupied Sovereign Hold'}</strong></div>
+              <div class="artisan-spec-cell"><small>Canon Region</small><strong>${esc(settlement.region || livePol.shortName)}</strong></div>
+              <div class="artisan-spec-cell"><small>Resident Population</small><strong class="tabular">${settlement.population.toLocaleString()} Souls</strong></div>
+              <div class="artisan-spec-cell"><small>Garrison Strength</small><strong class="tabular">${liveGarrison.toLocaleString()} Wardens</strong></div>
+              <div class="artisan-spec-cell"><small>Fortification / Devastation</small><strong>Tier ${settlement.fortLevel} / 5${devPct > 0 ? ` · ${devPct}% Devastated` : ''}</strong></div>
+              ${interimSteward ? `<div class="artisan-spec-cell" style="grid-column:1/-1"><small>Appointed Steward</small><strong>${esc(interimSteward.name)} (Day ${interimSteward.appointedDay})</strong></div>` : ''}
+              ${(locDossier?.keyWorks || settlement.keyWorks || settlement.keyFeature || settlement.subtitle) ? `<div class="artisan-spec-cell" style="grid-column:1/-1"><small>Surveyed Works</small><strong>${esc(locDossier?.keyWorks || settlement.keyWorks || settlement.keyFeature || settlement.subtitle)}</strong></div>` : ''}
+              <div class="artisan-spec-cell" style="grid-column:1/-1"><small>Jurisdiction &amp; Diplomatic Status</small><strong>${isPlayerOwned ? 'Sovereign Garamov Domain' : (isPlayerOccupied ? 'Under Black Banner Military Occupation' : (activeWar ? `Active War (Warscore ${warScoreVal >= 0 ? '+' : ''}${warScoreVal}%)` : (settlement.closedFrontier ? 'Closed Frontier (Eldar Writ Required)' : 'Foreign Sovereign Territory')))}</strong></div>
+            </div>
+            ${!isPlayerOwned ? `
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;padding:8px 10px;background:rgba(20,16,14,0.82);border:1px solid rgba(212,179,110,0.28);border-radius:4px;align-items:center;justify-content:space-between">
+                <span style="font-size:11.5px;color:#dfd4be">
+                  ${isPlayerOccupied
+                    ? `Occupied holding of ${esc(livePol.shortName || livePol.name)} — demand formal cession in a Peace Treaty or appoint an interim military steward (120 SM).`
+                    : activeWar
+                      ? `At war with ${esc(livePol.name)} — march to besiege or negotiate terms (Warscore ${warScoreVal >= 0 ? '+' : ''}${warScoreVal}%).`
+                      : `Foreign sovereign seat of ${esc(livePol.name)} — direct domestic governance requires conquest or Compact charter.`}
+                </span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  ${!activeWar
+                    ? `<button type="button" class="cmd-btn" style="border-color:#c95858;color:#f4a8a8" data-action="declare-war" data-polity="${esc(liveOwnerId)}" data-settlement="${esc(settlement.id)}">⚔ Declare War</button>`
+                    : `<button type="button" class="cmd-btn gold" data-action="open-peace-conference" data-war-id="${esc(activeWar.id)}" data-settlement="${esc(settlement.id)}">⚖ Seal Peace Terms</button>`}
+                  ${isPlayerOccupied
+                    ? `<button type="button" class="cmd-btn" data-action="appoint-steward" data-settlement="${esc(settlement.id)}">♜ ${interimSteward ? 'Reinforce Steward' : 'Appoint Steward'}</button>`
+                    : ''}
+                </div>
+              </div>
+            ` : ''}
+          `;
+        })()}
         ${condition ? `
           <div class="artisan-gov-panel" data-testid="settlement-dynamic-condition" data-condition-state="${esc(condition.stateKey)}" style="margin-top:8px">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px">
@@ -573,6 +626,11 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           </div>
         </div>
         <div>
+          <div style="margin-top:4px;padding:4px 7px;border-radius:4px;font-size:10.5px;border:1px solid ${bridgeState.isRemoteParley ? 'rgba(136,178,214,0.4)' : 'rgba(87,178,120,0.4)'};background:${bridgeState.isRemoteParley ? 'rgba(26,42,58,0.55)' : 'rgba(22,48,34,0.45)'};color:${bridgeState.isRemoteParley ? '#c8e0f4' : '#c6ebd2'}">
+            ${bridgeState.isRemoteParley
+              ? `✉ Sealed Courier Dispatch · ${esc(bridgeState.remoteDistanceNote || 'Cross-border envoy correspondence')}`
+              : '🏛 In-Person Sovereign Audience (Same Seat)'}
+          </div>
           <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap">
             <button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="open-dossier" data-id="${esc(character.id)}">Full Dossier</button>
             ${character.locationId ? `<button type="button" class="cmd-btn" style="padding:3px 8px;font-size:11px" data-action="focus-location" data-id="${esc(character.locationId)}">Locate Seat</button>` : ''}
@@ -1663,12 +1721,15 @@ export function renderBattleAftermathModalHTML(aftermathOrSim, maybeSim) {
 export function renderOverlandSiegeModalHTML(siegeOrSim, simOrLocationId) {
   const isFirstSim = Boolean(siegeOrSim && siegeOrSim.state);
   const sim = isFirstSim ? siegeOrSim : simOrLocationId;
-  const explicitSiege = isFirstSim ? null : (typeof siegeOrSim === 'object' ? siegeOrSim : null);
+  const explicitObj = (!isFirstSim && siegeOrSim && typeof siegeOrSim === 'object') ? siegeOrSim : null;
+  const explicitSiege = (explicitObj && (typeof explicitObj.daysElapsed === 'number' || typeof explicitObj.wallIntegrityPct === 'number' || explicitObj.status))
+    ? explicitObj
+    : null;
   const explicitLocationId = isFirstSim
     ? (typeof simOrLocationId === 'string' ? simOrLocationId : null)
-    : (typeof siegeOrSim === 'string' ? siegeOrSim : null);
+    : (typeof siegeOrSim === 'string' ? siegeOrSim : (explicitObj?.settlementId || null));
   const targetId = explicitLocationId || explicitSiege?.settlementId || sim?.state?.logistics?.playerParty?.locationId || 'frostgate';
-  const activeSiege = explicitSiege || sim?.state?.logistics?.activeSieges?.[targetId] || sim?.state?.logistics?.activeSiege || null;
+  const activeSiege = explicitSiege || sim?.state?.logistics?.activeSieges?.[targetId] || (sim?.state?.logistics?.activeSiege?.settlementId === targetId ? sim.state.logistics.activeSiege : null) || null;
   const settlement = CANON_SETTLEMENTS.find(s => s.id === (activeSiege?.settlementId || targetId)) || CANON_SETTLEMENTS[0];
   return `
     <div class="settlement-hub" role="dialog" aria-label="Overland Fortress Siege — ${esc(settlement.name)}" style="max-width:760px">
@@ -1815,11 +1876,13 @@ export function renderPeaceConferenceModalHTML(sim, warId, draft = {}) {
 }
 
 const ENDING_ART_MAP = {
-  crown_recognition: () => ART_ASSETS.locations.aurevannis || ART_ASSETS.locations.valedorn || ART_ASSETS.locations.blackthorne_keep,
-  northern_bastion: () => ART_ASSETS.locations.blackthorne_keep,
-  shadow_reckoning: () => ART_ASSETS.locations.frostgate || ART_ASSETS.locations.blackthorne_keep,
-  velden_compact: () => ART_ASSETS.locations.valedorn || ART_ASSETS.locations.blackthorne_keep,
-  winter_famine_collapse: () => ART_ASSETS.locations.rimegard || ART_ASSETS.locations.blackthorne_keep
+  crown_recognition: () => ART_ASSETS.locations.valedorn || ART_ASSETS.locations.aurevannis || ART_ASSETS.locations.blackthorneKeep,
+  northern_bastion: () => ART_ASSETS.locations.blackthorneKeep,
+  shadow_reckoning: () => ART_ASSETS.locations.frostgate || ART_ASSETS.locations.blackthorneKeep,
+  velden_compact: () => ART_ASSETS.locations.goldmere || ART_ASSETS.locations.valedorn || ART_ASSETS.locations.blackthorneKeep,
+  kingmaker_compact: () => ART_ASSETS.locations.valedorn || ART_ASSETS.locations.silvercross || ART_ASSETS.locations.blackthorneKeep,
+  eastern_vanguard: () => ART_ASSETS.locations.rimegard || ART_ASSETS.locations.blackthorneKeep,
+  winter_famine_collapse: () => ART_ASSETS.locations.rimegard || ART_ASSETS.locations.blackthorneKeep
 };
 
 export function renderCampaignEndingModalHTML(sim, ending = null) {
@@ -1829,11 +1892,13 @@ export function renderCampaignEndingModalHTML(sim, ending = null) {
     title: 'Campaign Climax Reached',
     epilogue: 'The Chronicle of the Black Warrant turns to a new age.'
   };
-  const electorsBacked = (s.politics?.electors || []).filter(e => e.leaning === 'eldar_garamov' || e.backing === 'eldar').length;
+  const electorsBacked = typeof sim?.getElectorSupportCount === 'function'
+    ? sim.getElectorSupportCount()
+    : (s.politics?.electors || []).filter(e => e.leaning === 'eldar_garamov' || e.backing === 'eldar' || Number(e.eldarSupport || 0) >= 70).length;
   const totalDays = (s.meta?.totalDaysElapsed || 0) + 1;
   const bb = s.logistics?.blackBanner || {};
   const artFn = ENDING_ART_MAP[end.id] || ENDING_ART_MAP.crown_recognition;
-  const artUrl = formatArtUrl(artFn());
+  const artUrl = formatArtUrl(artFn() || ART_ASSETS.locations.blackthorneKeep);
   const isCollapse = end.id === 'winter_famine_collapse';
   const sealLabel = isCollapse ? 'CHRONICLE OF FALL' : 'IMPERIAL SEAL OF COMPLETION';
   return `

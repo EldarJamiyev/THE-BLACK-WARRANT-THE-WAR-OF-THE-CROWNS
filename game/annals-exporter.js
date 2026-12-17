@@ -134,6 +134,56 @@ export function buildSovereignAnnalsMarkdown(state) {
       ];
     }),
     '',
+    ...(() => {
+      const seenActive = new Set();
+      const activeWars = [...(state.livingRealm?.activeWars || []), ...(state.wars || [])]
+        .filter(w => w && (!w.status || w.status === 'active') && !seenActive.has(w.id) && (seenActive.add(w.id), true));
+      const seenConcluded = new Set();
+      const concludedWars = [...(state.livingRealm?.concludedWars || []), ...(state.warHistory || [])]
+        .filter(w => w && !seenConcluded.has(w.id) && (seenConcluded.add(w.id), true));
+      const warRows = [
+        ...activeWars.map(w => {
+          const ws = Number.isFinite(w.warScore) ? Math.round(w.warScore) : Math.round(w.warscore || 0);
+          return `- **[ACTIVE] ${w.name || w.id}** (Day ${w.startedDay || 1} · Warscore ${ws >= 0 ? '+' : ''}${ws}%)`;
+        }),
+        ...concludedWars.map(w => {
+          const ceded = w.peaceTerms?.cededNames || w.peaceTerms?.cededSettlementIds || w.cededSettlementIds || [];
+          return `- **[PEACE] ${w.name || w.id}** (Day ${w.startedDay || 1}–${w.endedDay || '?'} · ${ceded.length ? `Ceded: ${ceded.join(', ')}` : 'White Peace'})`;
+        })
+      ];
+      return [
+        `## Active & Concluded Wars (${activeWars.length + concludedWars.length})`,
+        ...(warRows.length ? warRows : ['- No formal wars declared yet.'])
+      ];
+    })(),
+    '',
+    `## Recorded Field Battles (${(state.battleHistory || state.chronicle?.battleHistory || []).length})`,
+    ...((state.battleHistory || state.chronicle?.battleHistory || []).length
+      ? (state.battleHistory || state.chronicle?.battleHistory || []).slice(-12).map(b => `- **Day ${b.day} · ${b.settlementName}:** ${b.summary}`)
+      : ['- No field battles recorded yet.']),
+    '',
+    ...(() => {
+      const transfers = [];
+      for (const [sid, st] of Object.entries(state.livingRealm?.settlementStates || {})) {
+        if (st?.occupation?.occupierPolityId && st.occupation.occupierPolityId !== st.ownerPolityId) {
+          transfers.push(`- **Day ${st.occupation.occupiedDay || 1} · ${sid}** [OCCUPIED]: ${st.ownerPolityId} → ${st.occupation.occupierPolityId} (Military Occupation${st.interimSteward ? ` · Steward: ${st.interimSteward.name}` : ''})`);
+        }
+      }
+      for (const cw of (state.livingRealm?.concludedWars || [])) {
+        const ceded = cw.peaceTerms?.cededSettlementIds || cw.cededSettlementIds || [];
+        for (const sid of ceded) {
+          transfers.push(`- **Day ${cw.endedDay || '?'} · ${sid}** [CEDED]: Sealed via ${cw.name || cw.id}`);
+        }
+      }
+      for (const tr of (state.territorialControl?.territorialTransfers || []).slice(-16)) {
+        transfers.push(`- **Day ${tr.day} · ${tr.settlementName}** [${String(tr.type).toUpperCase()}]: ${tr.fromPolityId} → ${tr.toPolityId} (${tr.method})`);
+      }
+      return [
+        `## Territorial Occupations & Peace Cessions (${transfers.length})`,
+        ...(transfers.length ? transfers.slice(-20) : ['- Continental borders remain at Day 1 Compact baseline.'])
+      ];
+    })(),
+    '',
     `## Recent Sovereign Chronicle (${chronicle.length} entries)`,
     ...chronicle.map(c => `- **Day ${c.day || 1} (${c.category || 'Record'}):** ${c.text || ''}`),
     ''

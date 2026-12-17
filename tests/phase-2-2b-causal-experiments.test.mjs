@@ -225,7 +225,7 @@ test('Phase 2.2B Gate A: Event library verified (503/1509/17), save schema v4, a
   for (const arc of AUTHORED_STORY_ARCS) {
     assert.equal(arc.stages.length, 3, `Arc ${arc.id} must have 3 ordered stages`);
   }
-  assert.equal(SAVE_SCHEMA_VERSION, 4, 'Save schema must remain version 4');
+  assert.equal(SAVE_SCHEMA_VERSION, 5, 'Save schema must match active version 5');
 
   const eldar = CANON_CHARACTERS.find(c => c.id === 'eldar_garamov');
   assert.ok(eldar, 'Eldar Garamov must exist in CANON_CHARACTERS');
@@ -768,20 +768,21 @@ test('Phase 2.2B Section 7B: Legacy schema-v4 hydration and fail-closed rejectio
   const malformedSim = new GameSimulation({ seed: EXPERIMENT_SEED });
   assert.throws(() => malformedSim.loadFromSnapshot('{not valid json'), /SyntaxError|JSON|Unexpected/);
 
-  // Unsupported future schema v5 must fail closed
-  const futureV5 = JSON.parse(sim.exportSnapshot());
-  futureV5.meta.schemaVersion = 5;
-  const v5Result = await saveGameSlot('phase22b_v5_probe', 'Future Schema Probe', futureV5);
+  // Unsupported future schema (v6) must fail closed
+  const futureVersion = SAVE_SCHEMA_VERSION + 1;
+  const futureSave = JSON.parse(sim.exportSnapshot());
+  futureSave.meta.schemaVersion = futureVersion;
+  const v5Result = await saveGameSlot('phase22b_v5_probe', 'Future Schema Probe', futureSave);
   const v5Load = await loadGameSlot('phase22b_v5_probe');
   let loadFromFutureRejected = false;
   try {
     const fSim = new GameSimulation({ seed: EXPERIMENT_SEED });
-    const loaded = fSim.loadFromSnapshot(JSON.stringify(futureV5));
-    loadFromFutureRejected = !loaded || fSim.state.meta.schemaVersion !== 5;
+    const loaded = fSim.loadFromSnapshot(JSON.stringify(futureSave));
+    loadFromFutureRejected = !loaded || fSim.state.meta.schemaVersion !== futureVersion;
   } catch {
     loadFromFutureRejected = true;
   }
-  assert.equal(loadFromFutureRejected, true, 'Future schema v5 save must fail closed');
+  assert.equal(loadFromFutureRejected, true, 'Future schema save must fail closed');
 
   // Section 8 Regression: Unread alerts & serialized snapshot bit-for-bit parity across save/load continuation
   const parityA = new GameSimulation({ seed: EXPERIMENT_SEED });

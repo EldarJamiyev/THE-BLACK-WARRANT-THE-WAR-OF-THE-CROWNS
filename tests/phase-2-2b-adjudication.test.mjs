@@ -8,6 +8,7 @@ import {
   pickNextTriggeredDilemma
 } from '../game/events-deck.js';
 import {
+  SAVE_SCHEMA_VERSION,
   getDirectedRelationship,
   runAutonomousNpcDecisionPass
 } from '../game/living-realm.js';
@@ -42,11 +43,11 @@ function resolveSelectedStage(simulation, expectedEventId, choiceIndex) {
 function restoreSimulation(simulation) {
   const snapshot = simulation.exportSnapshot();
   const parsed = JSON.parse(snapshot);
-  assert.equal(parsed.meta.schemaVersion, 4, 'Phase 2.2B must remain compatible with schema-v4 saves.');
+  assert.equal(parsed.meta.schemaVersion, SAVE_SCHEMA_VERSION, 'Phase 2.2B must remain compatible with active save schema.');
   const restored = new GameSimulation({ seed: parsed.meta.seed });
   restored.loadFromSnapshot(snapshot);
   assert.equal(restored.state.meta.rngCalls, parsed.meta.rngCalls);
-  assert.equal(restored.state.meta.schemaVersion, 4);
+  assert.equal(restored.state.meta.schemaVersion, SAVE_SCHEMA_VERSION);
   return restored;
 }
 
@@ -327,7 +328,8 @@ test('Phase 2.2B: schema-v4 saves with omitted optional ledgers restore and cont
   for (let hour = 0; hour < 24; hour++) source.stepHour();
 
   const legacyV4 = JSON.parse(source.exportSnapshot());
-  assert.equal(legacyV4.meta.schemaVersion, 4);
+  assert.equal(legacyV4.meta.schemaVersion, SAVE_SCHEMA_VERSION);
+  legacyV4.meta.schemaVersion = 4;
   assert.ok(legacyV4.livingRealm, 'The fixture must be an existing schema-v4 save, not a pre-v4 migration.');
 
   // These ledgers were added after the initial schema-v4 shape and must remain optional
@@ -376,7 +378,7 @@ test('Phase 2.2B: schema-v4 saves with omitted optional ledgers restore and cont
     assert.deepEqual(simulation.state.meta.appliedBattleIds, []);
     assert.deepEqual(simulation.state.worldExpansion.roadConditions, {});
     assert.deepEqual(simulation.state.worldExpansion.visitedGeneratedIds, []);
-    assert.equal(simulation.state.meta.schemaVersion, 4);
+    assert.equal(simulation.state.meta.schemaVersion, SAVE_SCHEMA_VERSION);
     assert.equal(simulation.validateInvariants().ok, true);
   }
 

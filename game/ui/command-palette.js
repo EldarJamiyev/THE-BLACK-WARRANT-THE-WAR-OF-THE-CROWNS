@@ -17,7 +17,8 @@ const SOVEREIGN_COMMANDS = [
   { id: 'cmd_war_council', label: 'Convene Blackthorne War Council', meta: 'Roundtable · Aliya, Cedric, Lucien, Odran', action: 'open-council' },
   { id: 'cmd_muster_24h', label: 'Sound 24h Black Banner Muster (420 Arms)', meta: 'Military · Instant Frontier Readiness', action: 'muster-24h' },
   { id: 'cmd_mixer', label: 'Open 5-Bus Audio Mixer & 40-Track Chronicle', meta: 'Sound · Real Ambience & Soundtrack', action: 'open-mixer' },
-  { id: 'cmd_quicksave', label: 'Quick Save Chronicle [F5]', meta: 'IndexedDB · Autosave Slot', action: 'quick-save' },
+  { id: 'cmd_quicksave', label: 'Quick Save Chronicle [F5]', meta: 'Local Storage · Autosave Slot', action: 'quick-save' },
+  { id: 'cmd_quickload', label: 'Quick Load Latest Autosave [F9]', meta: 'Local Storage · Instant Restore', action: 'quick-load' },
   { id: 'cmd_budget', label: 'Treasury & 30-Day Fiscal Forecast', meta: 'Drawer · Budget & Minting', action: 'open-drawer', target: 'budget' },
   { id: 'cmd_trade', label: 'Grain Supply Chain & Ironvale Exchange', meta: 'Drawer · Trade & Caravans', action: 'open-drawer', target: 'trade' },
   { id: 'cmd_military', label: 'Black Banner Muster & Iron Repair', meta: 'Drawer · Black Banner & Logistics', action: 'open-drawer', target: 'military' },
@@ -297,6 +298,8 @@ export function createCommandPaletteController(getApp) {
       app.refreshHUD?.();
     } else if (item.action === 'quick-save') {
       app.quickSave?.();
+    } else if (item.action === 'quick-load') {
+      app.quickLoad?.();
     } else if (item.action === 'play-track') {
       if (item.target) audio.setMusicTrack(item.target);
       app.showFeedback?.(`Playing track: ${item.label}`, 'gold');

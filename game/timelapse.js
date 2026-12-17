@@ -59,6 +59,26 @@ export function recordTimelapseKeyframe(state, turningPoint = null, captionOverr
   const locObj = CANON_SETTLEMENTS.find(s => s.id === playerLocId);
   const season = String(state.weather?.season || 'Late Autumn');
 
+  const lrSeats = state.livingRealm?.settlementStates;
+  const seatCtrl = (lrSeats && Object.keys(lrSeats).length > 0)
+    ? lrSeats
+    : (state.territorialControl?.settlements || {});
+  const controlledHoldings = Object.values(seatCtrl).filter(
+    r => r && (r.occupation?.occupierPolityId || r.occupierPolityId || r.controllerPolityId || r.ownerPolityId || r.sovereignPolityId) === 'garamov_domain'
+  ).length;
+  const activeWars = (state.livingRealm?.activeWars || state.wars || []).filter(w => w && (!w.status || w.status === 'active')).length;
+  const liveOccupationsCount = Object.values(lrSeats || {}).filter(
+    r => r && r.occupation?.occupierPolityId && r.occupation.occupierPolityId !== r.ownerPolityId
+  ).length;
+  const concludedCessionsCount = (state.livingRealm?.concludedWars || []).reduce(
+    (sum, cw) => sum + ((cw.peaceTerms?.cededSettlementIds || cw.cededSettlementIds || []).length),
+    0
+  );
+  const territorialTransfers = Math.max(
+    (state.territorialControl?.territorialTransfers || []).length,
+    liveOccupationsCount + concludedCessionsCount
+  );
+
   const kf = {
     day,
     season,
@@ -68,11 +88,14 @@ export function recordTimelapseKeyframe(state, turningPoint = null, captionOverr
     electorVotes,
     playerLocId
   };
+  if (controlledHoldings !== 14 || turningPoint) kf.controlledHoldings = controlledHoldings;
+  if (activeWars > 0) kf.activeWars = activeWars;
+  if (territorialTransfers > 0) kf.territorialTransfers = territorialTransfers;
   if (turningPoint) {
     kf.turningPoint = turningPoint;
     kf.caption = String(
       captionOverride ||
-      `Day ${day} (${season}) · ${locObj?.name || playerLocId} · ${electorVotes}/7 Electors`
+      `Day ${day} (${season}) · ${locObj?.name || playerLocId} · ${electorVotes}/7 Electors${activeWars ? ` · ${activeWars} War(s)` : ''}`
     ).slice(0, 120);
   }
 

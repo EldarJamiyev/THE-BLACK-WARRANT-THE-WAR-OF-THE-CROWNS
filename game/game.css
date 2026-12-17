@@ -1571,9 +1571,9 @@ body[data-view="seat"] .selected-force-strip {
 /* Contextual Map Legend & 1-Click Quick Mapmode Strip (docked beside minimap with zero HUD overlap) */
 .map-legend-hud {
   position: fixed;
-  right: 294px;
-  bottom: 96px;
-  width: 228px;
+  right: 244px;
+  bottom: 132px;
+  width: 236px;
   z-index: 22;
   pointer-events: auto;
 }
@@ -1645,9 +1645,9 @@ body[data-view="seat"] .selected-force-strip {
 
 .quick-lens-bar {
   position: fixed;
-  right: 294px;
-  bottom: 64px;
-  width: 228px;
+  right: 244px;
+  bottom: 102px;
+  width: 236px;
   display: grid;
   grid-template-columns: repeat(9, 1fr);
   gap: 2px;
@@ -5537,6 +5537,213 @@ a:focus-visible {
   animation: bwAlertPulse 1.8s ease-in-out infinite;
   border-color: #e25a5e;
 }
+
+/* Phase 7.2 & 7.6: Contextual Map Legend, Live Tooltip Tags & 1440x900 HUD Polish */
+.map-legend-widget {
+  position: fixed;
+  right: 292px;
+  bottom: 58px;
+  z-index: 26;
+  max-width: 248px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(202, 169, 98, 0.34);
+  background: linear-gradient(180deg, rgba(16, 20, 29, 0.90), rgba(11, 14, 21, 0.94));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48);
+  pointer-events: auto;
+  font-size: 11px;
+  color: #e5dcc8;
+}
+
+body[data-view="seat"] .map-legend-widget {
+  display: none !important;
+}
+
+.map-legend-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(202, 169, 98, 0.20);
+}
+
+.map-legend-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #e5c67e;
+}
+
+.legend-live-chip {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(202, 169, 98, 0.14);
+  border: 1px solid rgba(202, 169, 98, 0.35);
+  color: #f4dca0;
+  white-space: nowrap;
+}
+
+.map-legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+
+.map-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: #cfc6b2;
+  white-space: nowrap;
+}
+
+.map-legend-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.mht-control-line {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: #b7c8b9;
+}
+
+.mht-control-line.hostile {
+  color: #f08e8e;
+  font-weight: 600;
+}
+
+/* Phase 7.6: Clean Sovereign Seat clearance & drawer/toast z-index discipline */
+.sovereign-seat-view {
+  left: 236px;
+  right: 12px;
+  padding-left: 0;
+  box-sizing: border-box;
+}
+
+.sovereign-seat-view .artisan-settlement-hub {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+}
+
+.sovereign-seat-view .artisan-hub-3col {
+  grid-template-columns: 194px minmax(0, 1.15fr) 334px;
+}
+
+.map-zoom-controls {
+  z-index: 25;
+}
+
+.tutorial-toast {
+  z-index: 32;
+}
+
+.statecraft-drawer a,
+.drawer-body a {
+  color: #e5c67e;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(229, 198, 126, 0.45);
+}
+
+.statecraft-drawer a:hover,
+.drawer-body a:hover {
+  color: #fff0c7;
+  border-bottom-color: #fff0c7;
+}
+
+.topbar-brand-stat {
+  min-width: 0;
+}
+
+.topbar-crest,
+.seat-view-toggle {
+  flex-shrink: 0 !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 1520px) and (min-width: 960px) {
+  .hud-topbar {
+    gap: 4px;
+    padding: 0 6px;
+  }
+  .topbar-brand-stat {
+    gap: 4px;
+  }
+  .topbar-crest {
+    width: auto !important;
+    min-width: fit-content;
+    padding-right: 4px;
+    gap: 4px;
+  }
+  .topbar-crest span {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .seat-view-toggle {
+    padding: 3px 5px;
+    font-size: 9.5px;
+  }
+  .stat-strip {
+    gap: 2px;
+  }
+  .hud-metric {
+    padding: 2px 4px;
+  }
+  .hud-metric small {
+    font-size: 7.5px;
+  }
+  .hud-metric strong {
+    font-size: 10px;
+  }
+  .top-alert-ribbon {
+    flex-shrink: 0;
+  }
+  .alert-pill {
+    padding: 2px 5px;
+    font-size: 9.5px;
+  }
+  .topbar-clock-controls {
+    gap: 2px;
+  }
+  .hud-topbar .util-btn,
+  .hud-topbar .speed-btn {
+    padding: 2px 4px;
+    min-width: 20px;
+    font-size: 9.5px;
+  }
+  .hud-topbar .clock-readout {
+    font-size: 9.5px;
+    max-width: 222px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 960px) {
+  .map-legend-widget {
+    display: none;
+  }
+  .sovereign-seat-view {
+    left: 6px;
+    right: 6px;
+    padding-left: 0;
+  }
+}
+
 
 
 

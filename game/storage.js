@@ -53,7 +53,7 @@ function resolveStorageOverride(optionsOrStorage) {
   return null;
 }
 
-const MAX_SUPPORTED_SCHEMA_VERSION = 4;
+const MAX_SUPPORTED_SCHEMA_VERSION = 5;
 
 export function validateCampaignState(state) {
   if (!state || typeof state !== 'object' || Array.isArray(state)) {
@@ -237,7 +237,7 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
     bannerTotal: simState.logistics?.blackBanner?.totalSworn ?? 1000,
     electorsBacked,
     endingTitle: latestEnding?.title || null,
-    schemaVersion: simState.meta?.schemaVersion ?? 4,
+    schemaVersion: simState.meta?.schemaVersion ?? 5,
     dailyChecksum: simState.meta?.lastDailyChecksum || null,
     invariantOk: simState.meta?.lastInvariantStatus?.ok !== false,
     payloadDigest: computePayloadDigest(stateJson),
@@ -250,11 +250,35 @@ export async function saveGameSlot(slotId, label, simStateOrJson, optionsOrStora
       if (db) {
         await new Promise((resolve, reject) => {
           const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put(record);
+          const os = tx.objectStore(STORE_NAME);
+          if (slotId !== 'last_good') {
+            const getReq = os.get(slotId);
+            getReq.onsuccess = () => {
+              if (getReq.result && typeof getReq.result === 'object') {
+                os.put({ ...getReq.result, slotId: 'last_good', backupFromSlot: slotId });
+              }
+              os.put(record);
+            };
+            getReq.onerror = () => os.put(record);
+          } else {
+            os.put(record);
+          }
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error || new Error('IndexedDB transaction failed'));
           tx.onabort = () => reject(tx.error || new Error('IndexedDB transaction aborted'));
         });
+        // Best-effort mirror of the latest autosave into localStorage so Quick Load always has
+        // instant localStorage access without ever failing the primary IndexedDB write.
+        if (slotId === 'autosave' && typeof localStorage !== 'undefined' && typeof localStorage.setItem === 'function') {
+          try {
+            const key = `bw_save_${slotId}`;
+            const prev = typeof localStorage.getItem === 'function' ? localStorage.getItem(key) : null;
+            if (prev) {
+              try { localStorage.setItem(LAST_GOOD_KEY, prev); } catch {}
+            }
+            localStorage.setItem(key, JSON.stringify(record));
+          } catch {}
+        }
         return { ok: true, slotId, timestamp: record.timestamp, backend: 'indexeddb', payloadDigest: record.payloadDigest };
       }
     } catch {
@@ -326,6 +350,82 @@ export async function loadGameSlot(slotId, optionsOrStorage = null) {
     }
   }
   return null;
+}
+
+/**
+ * Load the latest campaign autosave snapshot, checking localStorage (`bw_save_autosave`)
+ * directly and comparing against IndexedDB (`autosave`) so Quick Load always restores the
+ * newest verified autosave state.
+ */
+export async function loadLatestAutosave(optionsOrStorage = null) {
+  const storageOverride = resolveStorageOverride(optionsOrStorage);
+  const store = storageOverride || (typeof localStorage !== 'undefined' ? localStorage : null);
+
+  let localResult = null;
+  if (store && typeof store.getItem === 'function') {
+    try {
+      const raw = store.getItem('bw_save_autosave');
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          localResult = {
+            ...decodeAndVerifyRecord(parsed, 'autosave', 'localStorage autosave'),
+            backend: 'localStorage'
+          };
+        } catch (parseErr) {
+          localResult = {
+            ok: false,
+            slotId: 'autosave',
+            record: null,
+            corrupt: true,
+            unsupportedSchema: false,
+            backend: 'localStorage',
+            error: `Corrupted autosave in localStorage: ${parseErr?.message || 'Parse error'}`
+          };
+        }
+      }
+    } catch (err) {
+      localResult = {
+        ok: false,
+        slotId: 'autosave',
+        record: null,
+        backend: 'localStorage',
+        error: `localStorage read failed: ${err?.message || String(err)}`
+      };
+    }
+  }
+
+  let idbResult = null;
+  if (!storageOverride) {
+    try {
+      const db = await openDB();
+      if (db) {
+        const rec = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get('autosave');
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        if (rec) {
+          idbResult = {
+            ...decodeAndVerifyRecord(rec, 'autosave', 'IndexedDB autosave'),
+            backend: 'indexeddb'
+          };
+        }
+      }
+    } catch {
+      // Ignore IndexedDB errors when localStorage fallback is available
+    }
+  }
+
+  if (localResult?.ok && idbResult?.ok) {
+    const localTs = Date.parse(localResult.timestamp || localResult.savedAt || '') || 0;
+    const idbTs = Date.parse(idbResult.timestamp || idbResult.savedAt || '') || 0;
+    return idbTs > localTs ? idbResult : localResult;
+  }
+  if (localResult?.ok) return localResult;
+  if (idbResult?.ok) return idbResult;
+  return localResult || idbResult || null;
 }
 
 export async function listSaveSlots(storageOverride = null) {

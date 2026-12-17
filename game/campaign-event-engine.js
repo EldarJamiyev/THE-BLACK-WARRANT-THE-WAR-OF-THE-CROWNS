@@ -276,14 +276,30 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
     build(state, facts) {
       const siege = facts.siege;
       const settlementId = siege.settlementId || siege.id;
+      const playerPolityId = state?.meta?.playerPolityId || 'garamov_domain';
+      const playerIsBesieger = (siege.attackerPolityId || playerPolityId) === playerPolityId && siege.polityId !== playerPolityId;
+      if (playerIsBesieger) {
+        return {
+          title: 'Besieging Lines at ' + (siege.settlementName || settlementId || 'the Frontier'),
+          category: 'Military & Frontier',
+          summary: 'Your siege trenches around ' + (siege.settlementName || settlementId || 'an enemy fortress') +
+            ' report enemy wall integrity at ' + Math.round(Number(siege.wallIntegrityPct ?? 100)) + '% and defender granaries at ' +
+            Math.round(Number(siege.defenderGranaryDays ?? 0)) + ' days. Your sappers await orders.',
+          choices: [
+            choice('press_sapper_breach', 'Fund heavy sapper galleries to crack the curtain wall', { treasurySM: -320, bannerMorale: 4, siegeDelta: { settlementId, wallIntegrityPct: -12, defenderGranaryDays: -2 } }),
+            choice('open_siege_parley', 'Summon the garrison commander to honourable surrender parley', { legality: 5, honour: 4, siegeDelta: { settlementId, parleyAttempts: 1, defenderMoralePct: -8 } }),
+            choice('cut_relief_roads', 'Deploy outriders to seal enemy relief and foraging roads', { treasurySM: -140, skillPoints: 1, siegeDelta: { settlementId, defenderGranaryDays: -4 } })
+          ]
+        };
+      }
       return {
         title: 'A Field Report from the ' + (siege.settlementName || settlementId || 'Frontier') + ' Siege Lines',
         category: 'Military & Frontier',
         summary: 'The active siege ledger records ' + (siege.settlementName || settlementId || 'an unnamed position') +
-          ', wall integrity ' + Math.round(Number(siege.wallIntegrityPct ?? 100)) + '% and defender reserves of ' +
-          Math.round(Number(siege.defenderGranaryDays ?? 0)) + ' days. The command tent awaits instruction.',
+          ' under enemy investment: wall integrity ' + Math.round(Number(siege.wallIntegrityPct ?? 100)) + '% and defender reserves of ' +
+          Math.round(Number(siege.defenderGranaryDays ?? 0)) + ' days. The garrison awaits instruction.',
         choices: [
-          choice('reinforce_siege_defences', 'Fund immediate repairs and reinforce the garrison', { treasurySM: -350, bannerMorale: 5, honour: 2, siegeDelta: { settlementId, wallIntegrityPct: 8, defenderGranaryDays: 2 } }),
+          choice('reinforce_siege_defences', 'Fund immediate masonry repairs and reinforce the garrison', { treasurySM: -350, bannerMorale: 5, honour: 2, siegeDelta: { settlementId, wallIntegrityPct: 8, defenderGranaryDays: 2 } }),
           choice('open_siege_parley', 'Offer a formal parley under witnessed terms', { legality: 5, honour: 4, siegeDelta: { settlementId, parleyAttempts: 1 } }),
           choice('disrupt_besieger_supply', 'Commit scouts to disrupt the besieger supply train', { treasurySM: -120, dread: 4, skillPoints: 1, siegeDelta: { settlementId, attackerSupplyDays: -2 } })
         ]

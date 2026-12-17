@@ -32,6 +32,7 @@ export const EN_MESSAGES = Object.freeze({
   'ui.topbar.mixer': '♪ Mixer',
   'ui.topbar.audio': 'Audio',
   'ui.topbar.save': 'Save',
+  'ui.topbar.load': 'Load',
   'ui.topbar.menu': 'Menu',
 
   // Left Statecraft Rail (12 Drawers)

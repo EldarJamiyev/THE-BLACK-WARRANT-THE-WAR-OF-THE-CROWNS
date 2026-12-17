@@ -240,7 +240,7 @@ test('all 475 authored events provide three deterministic, event-targeted conseq
     }
   }
   assert.equal(DILEMMA_EVENTS.length, 503, 'consequence profiles must not change the 503-event deck size');
-  assert.equal(sim.state.meta.schemaVersion, 4, 'consequence profiles must not require a save-schema bump');
+  assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
 test('different authored choices change the targeted live settlement, polity, institution and NPC goal', () => {
@@ -317,13 +317,14 @@ test('story-arc follow-ups use persisted observed outcomes after save/load, not 
   assert.ok(contextual.summary.includes(measuredOutcome));
   assert.ok(contextual.summary.includes(stored.observed.settlement.name));
 
-  // A schema-v4 save from before this optional ledger existed must still hydrate.
+  // A schema-v4 save from before this optional ledger existed must still hydrate and migrate to v5.
   const legacySnapshot = JSON.parse(sim.exportSnapshot());
+  legacySnapshot.meta.schemaVersion = 4;
   delete legacySnapshot.politics.authoredEventOutcomes;
   const legacyRestored = new GameSimulation({ seed: 90735 });
   legacyRestored.importSnapshot(legacySnapshot);
   assert.equal(legacyRestored.state.politics.activeDilemma, null);
-  assert.equal(legacyRestored.state.meta.schemaVersion, 4);
+  assert.equal(legacyRestored.state.meta.schemaVersion, 5);
 });
 
 test('authored consequence resolution is deterministic and duplicate application is rejected', () => {

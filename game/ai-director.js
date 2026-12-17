@@ -1690,6 +1690,95 @@ export function tickDailyFactionAI(state, graph, rng) {
         if (regMktStep) stateAffected.push(`worldExpansion.regionalMarketAccess(${pol.id}):${regMktStep > 0 ? '+' : ''}${regMktStep}`);
       }
 
+      // Phase 7.4: Reactive Grand-Strategy War Mobilization & Recapture Targeting
+      const lrWars = Array.isArray(state.livingRealm?.activeWars) ? state.livingRealm.activeWars : [];
+      const combinedWars = lrWars.length > 0 ? lrWars : (state.wars || []);
+      const activeWarsForPol = combinedWars.filter(w => {
+        if (!w || (w.status && w.status !== 'active')) return false;
+        if (Array.isArray(w.attackers) && Array.isArray(w.defenders)) {
+          return w.attackers.includes(pol.id) || w.defenders.includes(pol.id);
+        }
+        return w.attackerPolityId === pol.id || w.defenderPolityId === pol.id;
+      });
+      if (activeWarsForPol.length > 0 && pol.id !== 'garamov_domain') {
+        posture.readiness = Math.min(1.0, Math.round((posture.readiness + 0.04) * 1000) / 1000);
+        const enemyPolityIds = new Set();
+        for (const w of activeWarsForPol) {
+          if (Array.isArray(w.attackers) && Array.isArray(w.defenders)) {
+            const enemies = w.attackers.includes(pol.id) ? w.defenders : w.attackers;
+            for (const eid of enemies) enemyPolityIds.add(eid);
+          } else {
+            const eid = w.attackerPolityId === pol.id ? w.defenderPolityId : w.attackerPolityId;
+            if (eid) enemyPolityIds.add(eid);
+          }
+        }
+        const lrSeats = state.livingRealm?.settlementStates;
+        const useLrSeats = lrSeats && Object.keys(lrSeats).length > 0;
+        const seatEntries = useLrSeats
+          ? Object.entries(lrSeats).map(([id, r]) => ({
+              id,
+              ownerId: r?.ownerPolityId,
+              occupierId: r?.occupation?.occupierPolityId || null
+            }))
+          : Object.values(state.territorialControl?.settlements || {}).map(r => ({
+              id: r?.id,
+              ownerId: r?.sovereignPolityId,
+              occupierId: r?.occupierPolityId || null
+            }));
+        // Prioritize recapturing own occupied settlements first, then contesting enemy frontier holdings
+        const recaptureSeat = seatEntries.find(r => r && r.ownerId === pol.id && r.occupierId && enemyPolityIds.has(r.occupierId));
+        const enemyTargetSeat = recaptureSeat || seatEntries.find(r => r && enemyPolityIds.has(r.ownerId) && !r.occupierId);
+        if (enemyTargetSeat) {
+          const army = (state.parties || []).find(pt => pt.polityId === pol.id && pt.archetype === 'army');
+          const targetSeatId = enemyTargetSeat.id;
+          if (army && targetSeatId && army.targetNodeId !== targetSeatId) {
+            const plan = graph?.findPath?.(army.currentNodeId || army.locationId, targetSeatId, {
+              polityId: pol.id,
+              forceViolation: true
+            });
+            if (plan?.path?.length) {
+              army.targetNodeId = targetSeatId;
+              army.route = plan.path;
+              army.routeIndex = 0;
+              army.edgeProgressKm = 0;
+              stateAffected.push(`warMobilization(${pol.id})->${targetSeatId}`);
+            }
+          }
+        }
+      }
+
+      // Phase 7.4: Regional Unrest >= 85 (Stability <= 15) spawns bounded regional insurgent band (cap 3 active)
+      if (avgStability <= 15 && Array.isArray(state.parties)) {
+        const activeRebels = state.parties.filter(pt => pt.archetype === 'rebel_band');
+        const hasPolRebel = activeRebels.some(pt => pt.originPolityId === pol.id);
+        if (!hasPolRebel && activeRebels.length < 3) {
+          const capNode = graph?.getNode?.(profile.capitalNodeId);
+          if (capNode) {
+            state.parties.push({
+              id: `rebel_${pol.id}_d${currentDay}`,
+              name: `${pol.shortName || pol.name} Tax Insurgents`,
+              archetype: 'rebel_band',
+              polityId: 'hollow_crown',
+              originPolityId: pol.id,
+              color: '#cf4e4e',
+              strength: 180 + Math.round((20 - avgStability) * 14),
+              speedKmDay: 22,
+              x: capNode.x + 28,
+              y: capNode.y - 20,
+              currentNodeId: capNode.id,
+              locationId: capNode.id,
+              targetNodeId: capNode.id,
+              route: [capNode.id],
+              routeIndex: 0,
+              edgeProgressKm: 0,
+              inSupply: true,
+              alertRaised: false
+            });
+            stateAffected.push(`rebellionSpawned(${pol.id})`);
+          }
+        }
+      }
+
       const cdDays = Math.max(2, act.cooldownDays || 4);
       posture.activeActionId = act.id;
       posture.lastAction = act.label;

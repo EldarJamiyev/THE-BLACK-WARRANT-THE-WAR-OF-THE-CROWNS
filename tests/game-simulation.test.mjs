@@ -2637,7 +2637,7 @@ test('44. Sprint 5 Parley Context/Error UI, Court Dashboard Render & 1,000+10 St
   const sim2 = new GameSimulation({ startCharacterId: 'eldar_garamov', toneMode: 'canon_grounded' });
   sim2.importSnapshot(snap);
   assert.equal(sim2.state.meta.totalDaysElapsed, sim.state.meta.totalDaysElapsed);
-  assert.equal(sim2.state.livingRealm.schemaVersion, 4);
+  assert.equal(sim2.state.livingRealm.schemaVersion, SAVE_SCHEMA_VERSION);
 
   assert.equal(STORY_CARDS.length, 10, 'All 10 runtime constitutional Story Cards must remain intact');
   const raw548 = JSON.parse(fs.readFileSync(new URL('../adventure-USN2mtkSgpdm-story-cards-548.json', import.meta.url), 'utf8'));
@@ -5308,7 +5308,7 @@ test('90. Rich Visual Chronicle Save Cards, Watch Lighting Toggle & Duplicate/De
 
   const slots = await listSaveSlots(mockStorage);
   assert.equal(slots.length, 2);
-  assert.equal(slots[0].schemaVersion, 4);
+  assert.equal(slots[0].schemaVersion, SAVE_SCHEMA_VERSION);
   assert.equal(typeof slots[0].electorsBacked, 'number');
   assert.ok(slots[0].locationName && slots[0].locationName.length > 0);
 

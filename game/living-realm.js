@@ -39,7 +39,7 @@ import {
   arePolitiesAtWar
 } from './territorial-engine.js';
 
-export const SAVE_SCHEMA_VERSION = 4;
+export const SAVE_SCHEMA_VERSION = 5;
 
 export const GOAL_ARCHETYPES = Object.freeze([
   'survival',
@@ -7474,6 +7474,18 @@ export function migrateSaveStateToV4(rawParsed, graph) {
   if (!parsed.politics.factionPostures || typeof parsed.politics.factionPostures !== 'object') {
     parsed.politics.factionPostures = {};
   }
+  if (!Array.isArray(parsed.wars)) parsed.wars = [];
+  if (!Array.isArray(parsed.warHistory)) parsed.warHistory = [];
+  if (!Array.isArray(parsed.truces)) parsed.truces = [];
+  if (!Array.isArray(parsed.claims)) parsed.claims = [];
+  if (!Array.isArray(parsed.battleHistory)) {
+    parsed.battleHistory = Array.isArray(parsed.chronicle?.battleHistory)
+      ? [...parsed.chronicle.battleHistory]
+      : [];
+  }
+  if (parsed.chronicle && !Array.isArray(parsed.chronicle)) {
+    delete parsed.chronicle;
+  }
   if (parsed.npcMemories && typeof parsed.npcMemories === 'object') {
     for (const rec of Object.values(parsed.npcMemories)) {
       if (!rec || typeof rec !== 'object' || !rec.conversationThread || typeof rec.conversationThread !== 'object') continue;
@@ -7494,7 +7506,7 @@ export function migrateSaveStateToV4(rawParsed, graph) {
   parsed.meta = {
     ...(parsed.meta || {}),
     schemaVersion: SAVE_SCHEMA_VERSION,
-    version: '4.0.0',
+    version: '5.0.0',
     migratedFromVersion: srcVersion < SAVE_SCHEMA_VERSION ? srcVersion : (parsed.meta?.migratedFromVersion ?? null),
     rngCalls: Number.isFinite(parsed.meta?.rngCalls) ? parsed.meta.rngCalls : 0,
     appliedBattleIds: Array.isArray(parsed.meta?.appliedBattleIds) ? [...parsed.meta.appliedBattleIds] : []
@@ -7502,6 +7514,8 @@ export function migrateSaveStateToV4(rawParsed, graph) {
 
   return parsed;
 }
+
+export const migrateSaveStateToLatest = migrateSaveStateToV4;
 
 const TRANSIENT_STATE_KEYS = new Set([
   '_cache',

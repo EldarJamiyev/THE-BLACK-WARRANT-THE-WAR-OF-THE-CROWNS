@@ -1011,6 +1011,39 @@ export function buildCognitivePromptPacket({
       cassianInquirySummary,
       aliyaRegencyContext,
       veyraGrainContext,
+      activeWarsSummary: [...(lr?.activeWars || []), ...(simState?.wars || [])]
+        .filter((w, idx, arr) => w && (!w.status || w.status === 'active') && arr.findIndex(x => x?.id === w.id) === idx)
+        .map(w => ({
+          id: w.id,
+          name: w.name || w.id,
+          attacker: Array.isArray(w.attackers) ? w.attackers[0] : w.attackerPolityId,
+          defender: Array.isArray(w.defenders) ? w.defenders[0] : w.defenderPolityId,
+          casusBelli: w.casusBelli,
+          warScore: Number.isFinite(w.warScore) ? w.warScore : (w.warscore ?? 0)
+        })),
+      territorialTransfersSummary: [
+        ...Object.entries(lr?.settlementStates || {})
+          .filter(([, st]) => st?.occupation?.occupierPolityId && st.occupation.occupierPolityId !== st.ownerPolityId)
+          .map(([sid, st]) => ({
+            settlementId: sid,
+            type: 'occupation',
+            fromPolityId: st.ownerPolityId,
+            toPolityId: st.occupation.occupierPolityId,
+            day: st.occupation.occupiedDay || 1
+          })),
+        ...(lr?.concludedWars || []).flatMap(cw => (cw.peaceTerms?.cededSettlementIds || cw.cededSettlementIds || []).map(sid => ({
+          settlementId: sid,
+          type: 'peace_cession',
+          warId: cw.id,
+          day: cw.endedDay || 1
+        }))),
+        ...(simState?.territorialControl?.territorialTransfers || [])
+      ].slice(-8),
+      activeTreatiesSummary: [
+        ...(simState?.politics?.activeTreaties || []),
+        ...(lr?.diplomaticPacts || []).filter(p => p.status === 'active')
+      ].slice(0, 8),
+      persistentMemoryHighlights: (simState?.persistentNpcMemories?.[character?.id]?.events || []).slice(-5),
       availableCommandsContext: {
         allowedCommands: [
           'ISSUE_DIPLOMATIC_PERMIT',
@@ -1022,7 +1055,10 @@ export function buildCognitivePromptPacket({
           'RESPOND_TO_PACT',
           'DISPATCH_TRADE_CONVOY',
           'COMMISSION_CHANCERY_INQUIRY',
-          'GOVERN_SETTLEMENT_ACTION'
+          'GOVERN_SETTLEMENT_ACTION',
+          'DECLARE_WAR',
+          'SEAL_PEACE_TREATY',
+          'APPOINT_STEWARD'
         ],
         validPolityIds: ['garam', 'valedorn', 'ashen', 'steppe', 'avarran', 'ordel', 'skeld', 'thornwald', 'veyrmark', 'lumenhold', 'marcher', 'hollow_crown'],
         electorIds: (simState?.politics?.electors || []).map(e => e.id).filter(Boolean),
@@ -1032,7 +1068,7 @@ export function buildCognitivePromptPacket({
         ordinancePolicies: ['regulated', 'prohibition', 'strict_compact', 'open_trade_yard']
       },
       morality: {
-        honour: mor.honour ?? 42,
+        honour: mor.honour ?? 100,
         legality: mor.legality ?? 56,
         dread: mor.dread ?? 18,
         mercy: mor.mercy ?? 22

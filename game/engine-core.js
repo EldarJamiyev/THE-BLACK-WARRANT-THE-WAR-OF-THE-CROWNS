@@ -186,8 +186,12 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   CROSS_REFERENCE_EVIDENCE: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE,
   DECLARE_WAR: DIRTY_ALL,
   PROPOSE_PEACE: DIRTY_ALL,
+  SEAL_PEACE_TREATY: DIRTY_ALL,
   LIBERATE_HOLDING: DIRTY_ALL,
-  APPLY_SUCCESSION: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE | DIRTY_MAP
+  APPLY_SUCCESSION: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE | DIRTY_MAP,
+  CALL_ALLY_TO_WAR: DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE,
+  ADJUST_OCCUPATION_GARRISON: DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_ECONOMY,
+  APPOINT_STEWARD: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP
 });
 
 export const CAMPAIGN_ENDINGS = Object.freeze([
@@ -2201,6 +2205,7 @@ export class GameSimulation {
         break;
       }
 
+      case 'SEAL_PEACE_TREATY':
       case 'PROPOSE_PEACE': {
         const res = this.proposePeaceSettlement(cmd.warId, cmd.terms || cmd);
         commandApplied = Boolean(res.ok);
@@ -2255,6 +2260,66 @@ export class GameSimulation {
           this.logChronicle('Occupation', res.message);
           this.markDirty(DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_ECONOMY);
         }
+        break;
+      }
+
+      case 'APPOINT_STEWARD': {
+        const sid = cmd.settlementId || cmd.locationId || s.logistics?.playerParty?.locationId;
+        const tStatus = selectTerritorialStatus(s, sid, this.graph);
+        const lr = s.livingRealm;
+        const st = lr?.settlementStates?.[sid];
+        if (!tStatus || !st) {
+          commandApplied = false;
+          feedback = 'Cannot appoint a steward: settlement record not found.';
+          break;
+        }
+        const playerPol = s.player?.polityId || 'garamov_domain';
+        const isControlled = tStatus.legalOwnerId === playerPol || (tStatus.isOccupied && tStatus.occupierId === playerPol);
+        if (!isControlled) {
+          commandApplied = false;
+          feedback = `Cannot appoint an interim steward at ${tStatus.name}: holding is neither sovereign Garamov land nor under Black Banner occupation.`;
+          break;
+        }
+        const stipendSM = 120;
+        const curTreasury = Number(s.economy?.treasurySM || 0);
+        if (curTreasury < stipendSM) {
+          commandApplied = false;
+          feedback = `Insufficient treasury (${Math.round(curTreasury)} SM) — sealing an interim stewardship charter requires ${stipendSM} SM.`;
+          break;
+        }
+        const dayNum = Math.max(1, Math.floor(Number(s.meta?.totalDaysElapsed || 0)) + 1);
+        const isOcc = Boolean(tStatus.isOccupied && tStatus.occupierId === playerPol);
+        const stewardName = cmd.stewardName || (isOcc ? 'Provost-Steward Halen Thorne' : 'Bailiff-Steward Maren Ashwood');
+        s.economy.treasurySM = Math.round(curTreasury - stipendSM);
+        st.interimSteward = {
+          name: stewardName,
+          appointedDay: dayNum,
+          kind: isOcc ? 'military_occupation_steward' : 'domain_bailiff',
+          polityId: playerPol
+        };
+        if (st.occupation && typeof st.occupation === 'object') {
+          st.occupation.resistancePct = Math.max(0, Math.round(Number(st.occupation.resistancePct || 0) - 14));
+          st.occupation.stewardName = stewardName;
+        }
+        if (Number.isFinite(st.unrest)) {
+          st.unrest = Math.max(0, Math.round(st.unrest - 10));
+        }
+        commandApplied = true;
+        feedback = `${stewardName} appointed at ${tStatus.name} (-${stipendSM} SM). Local unrest and occupation friction reduced.`;
+        recordTerritorialCausalEvent(s, this.graph, {
+          type: 'APPOINT_STEWARD',
+          title: `Steward Appointed at ${tStatus.name}`,
+          summary: feedback,
+          originNodeId: sid,
+          affectedEntities: [playerPol, tStatus.legalOwnerId, sid],
+          stateMutations: [
+            `settlementStates.${sid}.interimSteward=${stewardName}`,
+            `economy.treasurySM-=${stipendSM}`
+          ]
+        });
+        this.awardSkillXp('stewardship', 12);
+        this.logChronicle('Stewardship', feedback);
+        this.markDirty(DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP);
         break;
       }
 

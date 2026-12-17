@@ -26,30 +26,37 @@
     h1 span{color:#f1dfb2}
     .lede{color:#cfcbc2;font:clamp(16px,2.2vw,19px)/1.65 var(--font-prose,Georgia,"Times New Roman",serif);max-width:720px}
     .realm-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0}
+    .realm-strip-divider{grid-column:1 / -1;display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .realm-strip-divider::before,.realm-strip-divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(212,179,110,.45),transparent)}
     .realm{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:10px 10px 11px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,#ffffff06,#0d101899);color:inherit;font:inherit;cursor:pointer;transition:border-color 180ms cubic-bezier(.22,1,.36,1),background 180ms ease,transform 180ms cubic-bezier(.22,1,.36,1),box-shadow 180ms ease;will-change:transform}
+    .realm--minor{padding:8px 8px 9px;background:linear-gradient(180deg,rgba(212,179,110,.05),rgba(11,14,22,.82));border-color:rgba(212,179,110,.22)}
     .realm:hover{border-color:#e5c67d;background:linear-gradient(155deg,rgba(212,179,110,.16),rgba(24,28,38,.82));transform:translateY(-2px) scale(1.018);box-shadow:0 8px 22px rgba(0,0,0,.38),0 0 16px rgba(212,179,110,.18)}
     .realm:active{transform:translateY(0) scale(.992)}
     .realm:focus-visible{outline:2px solid #f4dfa9;outline-offset:2px;transform:translateY(-1px) scale(1.01)}
     .realm-banner-svg{width:34px;height:44px;margin-bottom:6px;display:block;transform-origin:50% 4px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.55));animation:realmBannerSway 4.8s ease-in-out infinite;will-change:transform}
-    .realm:nth-child(2) .realm-banner-svg{animation-delay:-0.7s}
-    .realm:nth-child(3) .realm-banner-svg{animation-delay:-1.4s}
-    .realm:nth-child(4) .realm-banner-svg{animation-delay:-2.1s}
-    .realm:nth-child(5) .realm-banner-svg{animation-delay:-2.8s}
-    .realm:nth-child(6) .realm-banner-svg{animation-delay:-3.5s}
-    .realm:nth-child(7) .realm-banner-svg{animation-delay:-4.1s}
-    .realm:nth-child(8) .realm-banner-svg{animation-delay:-0.35s}
+    .realm-banner-svg--minor{width:30px;height:39px;margin-bottom:4px}
+    .realm:nth-child(4n+1) .realm-banner-svg{animation-delay:-0.4s}
+    .realm:nth-child(4n+2) .realm-banner-svg{animation-delay:-1.3s}
+    .realm:nth-child(4n+3) .realm-banner-svg{animation-delay:-2.5s}
+    .realm:nth-child(4n) .realm-banner-svg{animation-delay:-3.6s}
     .realm:hover .realm-banner-svg{filter:drop-shadow(0 6px 14px rgba(212,179,110,.38));animation-duration:2.6s}
     @keyframes realmBannerSway{
       0%,100%{transform:rotate(-2.2deg) skewX(-1deg)}
       50%{transform:rotate(2.4deg) skewX(1.2deg)}
     }
     .realm b{display:block;font:600 14.5px var(--font-display,Georgia,"Times New Roman",serif);color:#f1dfb2;transition:color 160ms ease}
+    .realm--minor b{font-size:13.2px}
     .realm:hover b{color:#fbf0d0}
     .realm small{display:block;margin-top:3px;font-size:10.5px;color:var(--muted)}
+    .realm-strip-tooltip{position:fixed;z-index:96;width:min(360px,calc(100vw - 24px));padding:12px 14px;border:1px solid #d4b36ec4;border-radius:8px;background:linear-gradient(160deg,#171b27fc,#0c0f16fc);box-shadow:0 20px 50px rgba(0,0,0,.88),0 0 20px rgba(212,179,110,.2);color:var(--ink);font-size:12px;line-height:1.48;pointer-events:none;opacity:0;transform:translateY(4px) scale(.98);transition:opacity 140ms ease,transform 140ms cubic-bezier(.22,1,.36,1)}
+    .realm-strip-tooltip.visible{opacity:1;transform:translateY(0) scale(1)}
+    .realm-strip-tooltip-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:11px;color:#d8c89e}
+    .realm-strip-tooltip-hint{margin-top:8px;padding-top:6px;border-top:1px solid rgba(212,179,110,.22);font-size:10.8px;color:#e5c67d;font-weight:600}
     .rule{height:1px;background:linear-gradient(90deg,transparent,#d4b36e70,transparent);margin:20px 0}
     .meta{display:flex;flex-wrap:wrap;gap:9px;color:var(--muted);font-size:11px}
     .meta span{padding:5px 9px;border:1px solid var(--line);border-radius:4px}
     .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+    .quick-save-pair{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap}
     a.primary,.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:1px solid var(--gold);border-radius:4px;color:#141008;background:linear-gradient(180deg,#e4c57f,#c79f52);font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;font-family:inherit;transition:transform 160ms cubic-bezier(.22,1,.36,1),filter 160ms ease,box-shadow 160ms ease}
     a.primary:hover,.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(212,179,110,.26)}
     a.secondary,.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:1px solid #d4b36e55;border-radius:4px;color:var(--ink);background:#1b202b;font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer;font-family:inherit;transition:border-color 160ms ease,background 160ms ease,transform 160ms cubic-bezier(.22,1,.36,1)}
@@ -75,7 +82,7 @@
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
     /* Faction Selector Modal & Integrated Lore Glossary Drawer */
-    .modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(6,8,12,.84);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+    .modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(6,8,12,.88);display:none;align-items:center;justify-content:center;padding:18px}
     .modal-backdrop.open{display:flex}
     .faction-modal{position:relative;width:min(1060px,100%);max-height:92vh;background:#12151d;border:1px solid #d4b36e80;border-radius:10px;box-shadow:0 30px 90px #000c;display:flex;flex-direction:column;overflow:hidden}
     .faction-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:#171b26}
@@ -85,8 +92,62 @@
     .btn-glossary-toggle{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid #d4b36e70;border-radius:4px;background:#201d16;color:#f1dfb2;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:background 160ms ease,border-color 160ms ease}
     .btn-glossary-toggle[aria-expanded="true"]{background:#302718;border-color:#efd28c;color:#fff2cc}
     .faction-modal-stage{position:relative;display:flex;flex:1;min-height:0;overflow:hidden}
-    .faction-modal-body{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:0;flex:1;overflow:hidden}
-    .faction-roster{border-right:1px solid var(--line);background:#10131a;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+    .faction-modal-body{display:grid;grid-template-columns:286px minmax(0,1fr);min-height:0;flex:1;overflow:hidden}
+    .faction-roster-pane{border-right:1px solid var(--line);background:#10131a;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+    .faction-military-filter{padding:9px 10px 8px;border-bottom:1px solid var(--line);background:#131722;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+    .mil-filter-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+    .mil-filter-title{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .mil-filter-count{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .mil-filter-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+    .mil-filter-btn{padding:5px 7px;border:1px solid var(--line);border-radius:4px;background:#171c28;color:#cfc7b8;font:600 10.5px inherit;cursor:pointer;text-align:center;transition:border-color 140ms ease,background 140ms ease,color 140ms ease}
+    .mil-filter-btn:hover{border-color:#d4b36e77;background:#1d2332;color:#f3e5c0}
+    .mil-filter-btn[aria-pressed="true"]{border-color:#e5c67d;background:#2a2214;color:#f9e9bd}
+    .mil-filter-row{display:flex;align-items:center;gap:5px}
+    .mil-sort-btn{flex:1;padding:5px 8px;border:1px solid #d4b36e44;border-radius:4px;background:#161b25;color:#dcd3c2;font:600 10.5px inherit;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;transition:border-color 140ms ease,background 140ms ease,color 140ms ease}
+    .mil-sort-btn[aria-pressed="true"]{border-color:#e5c67d;background:#292113;color:#f8e6b8}
+    .mil-min-select{padding:4px 6px;border:1px solid #d4b36e44;border-radius:4px;background:#161b25;color:#f1dfb2;font:600 10.5px inherit;cursor:pointer;font-variant-numeric:tabular-nums}
+    .faction-roster{flex:1;min-height:0;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+    .faction-roster-empty{padding:14px 10px;border:1px dashed rgba(212,179,110,.38);border-radius:6px;background:#141822;color:#cfc7b8;font-size:12px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+    .faction-choice-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px}
+    .faction-troop-tag{font-size:10px;color:#e4c57f;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+    .btn-export-dossier{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid #d4b36e77;border-radius:4px;background:#1b2230;color:#f3e3ba;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:background 150ms ease,border-color 150ms ease,color 150ms ease}
+    .btn-export-dossier:hover{background:#263042;border-color:#efd28c;color:#fff4d2}
+    .btn-compare-realms{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid #d4b36e77;border-radius:4px;background:#1a222d;color:#f3e3ba;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:background 150ms ease,border-color 150ms ease,color 150ms ease}
+    .btn-compare-realms:hover{background:#253140;border-color:#efd28c;color:#fff4d2}
+    .btn-compare-realms[aria-pressed="true"]{background:#302718;border-color:#efd28c;color:#fff2cc;box-shadow:0 0 14px rgba(212,179,110,.22)}
+    .realm-compare-shell{display:flex;flex-direction:column;gap:9px}
+    .realm-compare-controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end;padding:9px 12px;background:#131722;border:1px solid #d4b36e55;border-radius:8px}
+    .realm-compare-picker{display:flex;flex-direction:column;gap:4px;min-width:0}
+    .realm-compare-picker label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .realm-compare-select{width:100%;padding:7px 9px;border:1px solid #d4b36e66;border-radius:5px;background:#171d29;color:#f5e5bd;font:600 12.5px inherit;cursor:pointer}
+    .realm-compare-select:focus-visible{outline:2px solid #efd28c;outline-offset:1px}
+    .realm-compare-swap{padding:7px 11px;border:1px solid #d4b36e66;border-radius:5px;background:#201d16;color:#f5e4b8;font:700 12px inherit;cursor:pointer;white-space:nowrap;transition:background 140ms ease,border-color 140ms ease}
+    .realm-compare-swap:hover{background:#2e2618;border-color:#efd28c}
+    .realm-compare-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .realm-compare-card{padding:9px 12px;background:#161b25;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:7px;display:flex;flex-direction:column;gap:4px;min-width:0}
+    .realm-compare-card-head{display:flex;align-items:center;gap:8px;min-width:0}
+    .realm-compare-card-head h4{margin:0;font:16px/1.18 Georgia,"Times New Roman",serif;color:#f7e8c1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .realm-compare-card-kicker{font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:700}
+    .realm-compare-card-meta{font-size:11.5px;color:#cfc7b8;line-height:1.38}
+    .realm-compare-card-motto{margin:0;font:italic 11.5px/1.35 Georgia,"Times New Roman",serif;color:#b8b2a5}
+    .realm-compare-metrics{display:flex;flex-direction:column;gap:8px}
+    .realm-compare-metric{padding:9px 12px;background:#141823;border:1px solid #d4b36e38;border-radius:7px;display:flex;flex-direction:column;gap:5px}
+    .realm-compare-metric-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .realm-compare-metric-title{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .realm-compare-delta{font-size:11px;color:#d6e4f0;font-variant-numeric:tabular-nums;font-weight:600}
+    .realm-compare-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .realm-compare-side{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .realm-compare-side.is-right{text-align:right}
+    .realm-compare-side-val{font:700 16px/1.15 Georgia,"Times New Roman",serif;color:#f6e7c0;font-variant-numeric:tabular-nums}
+    .realm-compare-side.is-leader .realm-compare-side-val{color:#ffe8a3}
+    .realm-compare-side-sub{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .realm-compare-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center}
+    .realm-compare-bar-track{height:7px;border-radius:4px;background:#0c0f16;border:1px solid rgba(255,255,255,.08);overflow:hidden;display:flex}
+    .realm-compare-bar-track.is-left{justify-content:flex-end}
+    .realm-compare-bar-fill{height:100%;border-radius:3px;transition:width 180ms ease}
+    .realm-compare-summary{padding:9px 12px;background:#1a1915;border:1px solid rgba(212,179,110,.36);border-left:3px solid var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:#dfd6c3}
+    .realm-compare-summary-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .dossier-compare-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;background:#151a25;border:1px solid #d4b36e44;border-radius:6px;font-size:12px;color:#cfc7b8}
     .faction-choice{width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-left:4px solid transparent;border-radius:6px;background:#161a23;color:var(--ink);cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:10px;transition:border-color 150ms ease,background 150ms ease,transform 150ms ease}
     .faction-choice:hover{background:#1d222e;transform:translateX(2px)}
     .faction-choice[aria-selected="true"]{background:#231f17;border-color:#d4b36e90;color:#f7e8c1}
@@ -154,36 +215,52 @@
     .btn-close-modal{padding:9px 14px;border:1px solid var(--line);border-radius:4px;background:#1c212c;color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
 
     /* Integrated Searchable Lore Index & Glossary Drawer */
-    .lore-drawer{position:absolute;inset:0 0 0 auto;width:min(680px,100%);background:#0f131b;border-left:1px solid #d4b36e88;box-shadow:-24px 0 60px rgba(0,0,0,.78);display:flex;flex-direction:column;transform:translateX(102%);opacity:0;pointer-events:none;transition:transform 200ms cubic-bezier(.22,1,.36,1),opacity 180ms ease;z-index:12}
+    .lore-drawer{position:absolute;inset:0 0 0 auto;width:min(740px,100%);background:#0f131b;border-left:1px solid #d4b36e88;box-shadow:-24px 0 60px rgba(0,0,0,.78);display:flex;flex-direction:column;transform:translateX(102%);opacity:0;pointer-events:none;transition:transform 200ms cubic-bezier(.22,1,.36,1),opacity 180ms ease;z-index:12}
     .lore-drawer.open{transform:translateX(0);opacity:1;pointer-events:auto}
     .lore-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#151a25}
     .lore-drawer-head h3{margin:0;font:16px Georgia,"Times New Roman",serif;color:#f5e4b8}
     .lore-drawer-count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
     .lore-drawer-controls{padding:10px 16px;border-bottom:1px solid var(--line);background:#11151f;display:flex;flex-direction:column;gap:8px}
-    .lore-search-input{width:100%;padding:9px 12px;border:1px solid #d4b36e55;border-radius:5px;background:#0a0d13;color:var(--ink);font:13px inherit}
+    .lore-search-row{display:flex;align-items:center;gap:6px}
+    .lore-search-input{flex:1;min-width:0;padding:9px 12px;border:1px solid #d4b36e55;border-radius:5px;background:#0a0d13;color:var(--ink);font:13px inherit}
     .lore-search-input:focus{outline:none;border-color:#efd28c;box-shadow:0 0 0 2px rgba(212,179,110,.22)}
+    .lore-search-clear{padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:#171d29;color:#d6d0c4;font:600 11.5px inherit;cursor:pointer;white-space:nowrap}
+    .lore-search-clear:hover{border-color:#d4b36e77;color:#f5e5bd}
     .lore-cat-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);padding-bottom:6px}
-    .lore-cat-tab{padding:5px 10px;border:1px solid var(--line);border-radius:4px;background:#161b26;color:#c7c1b4;font:600 11.5px inherit;cursor:pointer;transition:border-color 140ms ease,background 140ms ease,color 140ms ease}
+    .lore-cat-tab{padding:5px 9px;border:1px solid var(--line);border-radius:4px;background:#161b26;color:#c7c1b4;font:600 11px inherit;cursor:pointer;font-variant-numeric:tabular-nums;transition:border-color 140ms ease,background 140ms ease,color 140ms ease}
     .lore-cat-tab[aria-selected="true"]{border-color:#e5c67d;background:#272115;color:#f9e9bd}
-    .lore-drawer-grid{display:grid;grid-template-columns:250px minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
+    .lore-drawer-grid{display:grid;grid-template-columns:272px minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
     .lore-index-list{border-right:1px solid var(--line);overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:4px;background:#0d1017}
-    .lore-item-btn{width:100%;text-align:left;padding:8px 10px;border:1px solid transparent;border-left:3px solid transparent;border-radius:4px;background:#141822;color:var(--ink);cursor:pointer;font-family:inherit;transition:background 140ms ease,border-color 140ms ease}
+    .lore-item-row{display:flex;align-items:stretch;gap:4px}
+    .lore-item-btn{flex:1;min-width:0;text-align:left;padding:8px 10px;border:1px solid transparent;border-left:3px solid transparent;border-radius:4px;background:#141822;color:var(--ink);cursor:pointer;font-family:inherit;transition:background 140ms ease,border-color 140ms ease}
     .lore-item-btn:hover{background:#1b2130;border-color:rgba(212,179,110,.26)}
     .lore-item-btn[aria-selected="true"]{background:#231e14;border-color:rgba(212,179,110,.52);border-left-color:#e5c67d}
-    .lore-item-btn strong{display:block;font:600 13px Georgia,"Times New Roman",serif;color:#f3e5c0;line-height:1.25}
+    .lore-item-btn strong{display:block;font:600 12.8px Georgia,"Times New Roman",serif;color:#f3e5c0;line-height:1.25}
     .lore-item-btn small{display:block;margin-top:2px;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .lore-item-snippet{display:block;margin-top:4px;font-size:11px;line-height:1.38;color:#c7c2b6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .lore-bookmark-mini{flex-shrink:0;width:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:4px;background:#141822;color:#938e83;font-size:13px;cursor:pointer;transition:border-color 140ms ease,background 140ms ease,color 140ms ease}
+    .lore-bookmark-mini:hover{border-color:#d4b36e77;color:#f3d488;background:#1e222e}
+    .lore-bookmark-mini[aria-pressed="true"]{border-color:#e5c67d;background:#2a2214;color:#f6d476}
+    .lore-hl{background:rgba(232,193,98,.34);color:#fff6d6;padding:0 2px;border-radius:2px;font-weight:700}
+    .lore-hl.is-active{background:#e4c57f;color:#141008;box-shadow:0 0 0 2px rgba(228,197,127,.45)}
+    .lore-match-bar{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 10px;background:#171c28f7;border:1px solid rgba(212,179,110,.45);border-radius:5px;box-shadow:0 6px 14px rgba(0,0,0,.45);font-size:11.5px;color:#ebd8a3;font-variant-numeric:tabular-nums}
+    .lore-match-nav{display:inline-flex;align-items:center;gap:5px}
+    .lore-match-nav button{padding:3px 8px;border:1px solid #d4b36e55;border-radius:4px;background:#1e2433;color:#f5e4b8;font:600 11px inherit;cursor:pointer}
+    .lore-match-nav button:hover{border-color:#efd28c;background:#2a3142}
     .lore-reader{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
     .lore-reader-head{display:flex;gap:12px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid var(--line)}
     .lore-reader-thumb{width:76px;height:76px;object-fit:cover;border-radius:6px;border:1px solid #d4b36e66;flex-shrink:0;background:#0a0c10}
     .lore-reader-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
     .lore-reader h4{margin:3px 0 4px;font:20px/1.2 Georgia,"Times New Roman",serif;color:#f6e6bc}
     .lore-reader-sub{font-size:12px;color:var(--muted)}
-    .lore-reader-body{margin:0;font:13.5px/1.65 Georgia,"Times New Roman",serif;color:#dcd6c9}
+    .lore-reader-body{margin:0;font:13.5px/1.68 Georgia,"Times New Roman",serif;color:#dcd6c9;white-space:pre-line}
     .lore-reader-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
     .lore-reader-kv div{padding:7px 9px;background:#151924;border:1px solid var(--line);border-radius:4px}
     .lore-reader-kv span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
     .lore-reader-kv strong{display:block;margin-top:2px;font-size:12.5px;color:#efe0b8}
     .lore-reader-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
+    .btn-bookmark-entry{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #d4b36e66;border-radius:4px;background:#1b202b;color:#f1dfb2;font:700 12px inherit;cursor:pointer}
+    .btn-bookmark-entry[aria-pressed="true"]{border-color:#efd28c;background:#302615;color:#ffefb8}
     .lore-empty{padding:18px 12px;color:var(--muted);font-size:12.5px;text-align:center}
 
     @media (prefers-reduced-motion:reduce){
@@ -197,7 +274,8 @@
       .faction-modal-head{padding:12px 14px;flex-wrap:wrap}
       .faction-modal-head .faction-modal-sub{display:none}
       .faction-modal-body{display:flex;flex-direction:column;overflow-y:auto}
-      .faction-roster{border-right:0;border-bottom:1px solid var(--line);flex:0 0 auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:8px 10px;gap:6px}
+      .faction-roster-pane{border-right:0;border-bottom:1px solid var(--line);flex:0 0 auto}
+      .faction-roster{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:8px 10px;gap:6px}
       .faction-choice{min-width:auto;flex:0 0 auto;padding:7px 11px;border-left-width:3px;gap:7px}
       .faction-crest-wrap{width:22px;height:24px}
       .faction-crest-svg{width:20px;height:22px}
@@ -218,6 +296,10 @@
       .timeline-select-row{flex-direction:column;align-items:stretch}
       .timeline-select{max-width:none;width:100%}
       .timeline-filter-summary{margin-left:0}
+      .realm-compare-controls{grid-template-columns:1fr}
+      .realm-compare-cards,.realm-compare-values,.realm-compare-bars{grid-template-columns:1fr}
+      .realm-compare-side.is-right{text-align:left}
+      .realm-compare-bar-track.is-left{justify-content:flex-start}
     }
     @media(max-width:560px){.realm-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
@@ -252,8 +334,8 @@
     </section>
     <h1>THE BLACK <span>WARRANT</span></h1>
     <p class="lede">Seven empires, seven champions, one contested Lion Crown—and an ancient fortress whose history may change every realm.</p>
-    <div class="realm-strip" aria-label="The seven living empires (select any realm to inspect military bonuses and history)">
-      <button type="button" class="realm" data-faction-trigger="garam">
+    <div id="realmStrip" class="realm-strip" aria-label="Seven living empires, minor baronies, and knightly orders (hover or focus any crest to inspect heraldry and troops)">
+      <button type="button" class="realm" data-faction-trigger="garam" data-realm-inspect="garam">
         <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
           <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
           <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
@@ -266,7 +348,7 @@
         </svg>
         <b>Direwolf</b><small>Garam · Winter and honour</small>
       </button>
-      <button type="button" class="realm" data-faction-trigger="ashen">
+      <button type="button" class="realm" data-faction-trigger="ashen" data-realm-inspect="ashen">
         <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
           <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
           <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
@@ -278,7 +360,7 @@
         </svg>
         <b>Phoenix &amp; Quill</b><small>Ashen · Knowledge and conquest</small>
       </button>
-      <button type="button" class="realm" data-faction-trigger="steppe">
+      <button type="button" class="realm" data-faction-trigger="steppe" data-realm-inspect="steppe">
         <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
           <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
           <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
@@ -291,7 +373,7 @@
         </svg>
         <b>Sun &amp; Spear</b><small>Steppe · Freedom and mobility</small>
       </button>
-      <button type="button" class="realm" data-faction-trigger="avarran">
+      <button type="button" class="realm" data-faction-trigger="avarran" data-realm-inspect="avarran">
         <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
           <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
           <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
@@ -302,7 +384,7 @@
         </svg>
         <b>Falcon</b><small>Avarra · Mountain defence</small>
       </button>
-      <button type="button" class="realm" data-faction-trigger="ordel">
+      <button type="button" class="realm" data-faction-trigger="ordel" data-realm-inspect="ordel">
         <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
           <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
           <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
@@ -315,7 +397,7 @@
         </svg>
         <b>Trout</b><small>Ordel · Rivers and trade</small>
       </button>
-      <button type="button" class="realm" data-faction-trigger="skeld">
+      <button type="button" class="realm" data-faction-trigger="skeld" data-realm-inspect="skeld">
         <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
           <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
           <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
@@ -327,7 +409,7 @@
         </svg>
         <b>Kraken</b><small>Skeld · Seas and ships</small>
       </button>
-      <button type="button" class="realm" data-faction-trigger="thornwald">
+      <button type="button" class="realm" data-faction-trigger="thornwald" data-realm-inspect="thornwald">
         <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
           <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
           <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
@@ -339,7 +421,7 @@
         </svg>
         <b>Stag</b><small>Thornwald · Forest warfare</small>
       </button>
-      <button type="button" class="realm" data-faction-trigger="valedorn">
+      <button type="button" class="realm" data-faction-trigger="valedorn" data-realm-inspect="valedorn">
         <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
           <line x1="18" y1="2" x2="18" y2="9" stroke="#d4b36e" stroke-width="1.8" stroke-linecap="round"/>
           <polygon points="18,1 20.5,4.5 18,6 15.5,4.5" fill="#f1dfb2"/>
@@ -351,6 +433,7 @@
         </svg>
         <b>Lion Crown</b><small>Valedorn · Legitimacy</small>
       </button>
+      <div class="realm-strip-divider" aria-hidden="true">Minor Baronies, Sovereign Enclaves &amp; Knightly Orders</div>
     </div>
     <p class="lede">The High Throne of All Crowns stands in Valedorn, the High Capital. Seven constituent empires retain their local rulers beneath the Continental Compact. Launch the pure-2D strategy campaign from Blackthorne Keep or inspect every realm's military bonuses, characters, and imperial glossary first.</p>
     <div class="rule"></div>
@@ -359,12 +442,16 @@
       <a class="primary" href="./game.html">Play 2D Campaign ▸</a>
       <button type="button" id="openFactionModalBtn" class="btn-secondary">Inspect Factions &amp; Bonuses</button>
       <button type="button" id="openLoreGlossaryBtn" class="btn-secondary">Lore Index &amp; Glossary</button>
-      <button type="button" id="quickSaveBtn" class="btn-secondary" title="Save campaign state to Quick Save slot">Quick Save</button>
+      <span class="quick-save-pair">
+        <button type="button" id="quickSaveBtn" class="btn-secondary" title="Save campaign state to Quick Save slot">Quick Save</button>
+        <button type="button" id="quickLoadBtn" class="btn-secondary" title="Instantly restore the latest campaign autosave from local storage" aria-label="Quick Load latest campaign autosave">Quick Load</button>
+      </span>
       <a class="secondary" href="./game.html?chronicle=1">Read Book I Novel</a>
       <a class="secondary" href="./black_warrant_fandom_ultimate.html">Enter Lore Archive ↗</a>
     </div>
     <div id="quickSaveStatus" class="quick-save-status" role="status" aria-live="polite"></div>
   </main>
+  <div id="realmStripTooltip" class="realm-strip-tooltip" role="tooltip" aria-hidden="true"></div>
 
   <!-- Interactive Faction Selector Modal + Integrated Lore Index & Searchable Glossary Drawer -->
   <div id="factionModalBackdrop" class="modal-backdrop" aria-hidden="true">
@@ -372,9 +459,15 @@
       <header class="faction-modal-head">
         <div>
           <h2 id="factionModalTitle">Imperial Faction Selector &amp; Military Dossier</h2>
-          <div class="faction-modal-sub">Inspect unique military bonuses, standing hosts, and historical background across the Continental Compact.</div>
+          <div class="faction-modal-sub">Inspect unique military bonuses, standing hosts, and side-by-side empire comparisons across the Continental Compact.</div>
         </div>
         <div class="faction-modal-head-actions">
+          <button type="button" id="toggleCompareRealmsBtn" class="btn-compare-realms" aria-pressed="false" aria-label="Toggle side-by-side realm comparison across any two empires">
+            ⇄ Compare Realms
+          </button>
+          <button type="button" id="exportFactionDossierBtn" class="btn-export-dossier" aria-label="Export currently viewed imperial faction dossier and military stats as a text summary">
+            ⬇ Export Dossier (.txt)
+          </button>
           <button type="button" id="toggleLoreDrawerBtn" class="btn-glossary-toggle" aria-expanded="false" aria-controls="loreGlossaryDrawer">
             Lore Index &amp; Glossary
           </button>
@@ -383,7 +476,34 @@
       </header>
       <div class="faction-modal-stage">
         <div class="faction-modal-body">
-          <div id="factionRoster" class="faction-roster" role="tablist" aria-label="Playable and rival realms"></div>
+          <div class="faction-roster-pane">
+            <div id="factionMilitaryFilterBar" class="faction-military-filter" role="region" aria-label="Filter realms by military strength and standing troop size">
+              <div class="mil-filter-head">
+                <span class="mil-filter-title">Military Strength Filter</span>
+                <span id="factionFilterCount" class="mil-filter-count">9 of 9 realms</span>
+              </div>
+              <div class="mil-filter-group" role="group" aria-label="Standing troop strength tier">
+                <button type="button" class="mil-filter-btn" data-military-tier="all" aria-pressed="true">All Realms</button>
+                <button type="button" class="mil-filter-btn" data-military-tier="major" aria-pressed="false">Major (≥25k)</button>
+                <button type="button" class="mil-filter-btn" data-military-tier="regional" aria-pressed="false">Regional (10k–24k)</button>
+                <button type="button" class="mil-filter-btn" data-military-tier="cadre" aria-pressed="false">Cadre (&lt;10k)</button>
+              </div>
+              <div class="mil-filter-row">
+                <button type="button" id="toggleMilitarySortBtn" class="mil-sort-btn" style="white-space:nowrap" aria-pressed="false" title="Sort visible realms from largest standing host to smallest">
+                  <span>Sort: Troops</span>
+                  <span id="militarySortIndicator">Canon</span>
+                </button>
+                <label for="militaryMinTroopsSelect" class="sr-only">Minimum standing troops</label>
+                <select id="militaryMinTroopsSelect" class="mil-min-select" aria-label="Minimum standing troop size">
+                  <option value="0">Any size</option>
+                  <option value="10000">≥ 10k</option>
+                  <option value="20000">≥ 20k</option>
+                  <option value="25000">≥ 25k</option>
+                </select>
+              </div>
+            </div>
+            <div id="factionRoster" class="faction-roster" role="tablist" aria-label="Playable and rival realms"></div>
+          </div>
           <div id="factionDetail" class="faction-detail" aria-live="polite"></div>
         </div>
 
@@ -392,18 +512,24 @@
           <div class="lore-drawer-head">
             <div>
               <h3>Imperial Lore Index &amp; Glossary</h3>
-              <div id="loreDrawerCount" class="lore-drawer-count">Loading canonical archive…</div>
+              <div id="loreDrawerCount" class="lore-drawer-count">Loading 1,010 Story Cards &amp; Legal Appendices…</div>
             </div>
             <button type="button" id="closeLoreDrawerBtn" class="btn-close-modal" aria-label="Close lore glossary drawer">Hide Glossary</button>
           </div>
           <div class="lore-drawer-controls">
-            <input type="search" id="loreGlossarySearch" class="lore-search-input" placeholder="Search imperial characters, realms, fortresses, treaties, or terms…" aria-label="Search imperial lore index and glossary">
+            <div class="lore-search-row">
+              <input type="search" id="loreGlossarySearch" class="lore-search-input" placeholder="Full-text search across all 1,010 Story Cards, Legal Appendices, realms &amp; characters…" aria-label="Search imperial lore index, 1,010 story cards, and legal appendices">
+              <button type="button" id="clearLoreSearchBtn" class="lore-search-clear" hidden aria-label="Clear glossary search">Clear</button>
+            </div>
             <div id="loreCatTabs" class="lore-cat-tabs" role="tablist" aria-label="Glossary categories">
               <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="all" aria-selected="true">All</button>
+              <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="story_cards" aria-selected="false">Story Cards (<span id="loreStoryCardTabCount">10</span>)</button>
+              <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="legal_appendices" aria-selected="false">Legal Appendices</button>
+              <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="bookmarks" aria-selected="false">★ Bookmarks (<span id="loreBookmarkTabCount">0</span>)</button>
               <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="characters" aria-selected="false">Characters</button>
               <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="polities" aria-selected="false">Polities</button>
               <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="locations" aria-selected="false">Locations</button>
-              <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="terms" aria-selected="false">Terms &amp; Laws</button>
+              <button type="button" class="lore-cat-tab" role="tab" data-lore-cat="terms" aria-selected="false">Terms</button>
             </div>
           </div>
           <div class="lore-drawer-grid">
@@ -433,9 +559,27 @@
       formatArtUrl
     } from './game/canon-data.js';
     import { audio, SOUNDSCAPE_LAYER_SPECS } from './game/audio.js';
-    import { saveGameSlot, loadGameSlot } from './game/storage.js';
+    import { saveGameSlot, loadGameSlot, loadLatestAutosave } from './game/storage.js';
     import { GameSimulation } from './game/engine-core.js';
-    import { HISTORICAL_MILESTONES_CODEX } from './game/chronicle-book.js';
+    import { HISTORICAL_MILESTONES_CODEX, CHRONICLE_SURVEY_SECTORS } from './game/chronicle-book.js';
+    import {
+      filterAndSortFactions,
+      buildFactionDossierFilename,
+      formatFactionDossierText,
+      compareRealms
+    } from './game/faction-dossier-utils.js';
+    import {
+      highlightMatchingText,
+      buildHighlightedExcerpt,
+      matchesFullTextQuery,
+      loadLoreBookmarks,
+      toggleLoreBookmark,
+      buildLegalAppendices,
+      normalizeAllStoryCardsForGlossary,
+      MINOR_BARONIES_AND_ORDERS,
+      renderMinorBannerSvg,
+      buildRealmStripTooltipData
+    } from './game/lore-glossary-utils.js';
 
     const FACTION_DOSSIER_LORE = {
       garamov_domain: {
@@ -592,24 +736,21 @@
     const factions = SELECTABLE_IDS.map(id => POLITIES.find(p => p.id === id)).filter(Boolean);
     const polityById = new Map(POLITIES.map(p => [p.id, p]));
 
-    // Build unified searchable canonical Lore Index (Characters, Polities, Key Locations, Story Cards & Legal Terms)
+    const LEGAL_APPENDIX_ENTRIES = buildLegalAppendices(SEVEN_ELECTORS, CHRONICLE_SURVEY_SECTORS);
+    const CORE_STORY_CARD_ENTRIES = normalizeAllStoryCardsForGlossary(STORY_CARDS, []);
+    let extendedStoryCardsLoaded = false;
+    let extendedStoryCardsPromise = null;
+    let loreBookmarks = loadLoreBookmarks();
+    let activeReaderMatchIdx = 0;
+
+    // Build unified searchable canonical Lore Index (1,010 Story Cards, Legal Appendices, Characters, Polities, Key Locations & Terms)
     const LORE_ENTRIES = [
+      ...LEGAL_APPENDIX_ENTRIES,
+      ...CORE_STORY_CARD_ENTRIES,
       ...CANON_GLOSSARY_TERMS.map(t => ({
         ...t,
         subtitle: t.tag,
         searchBlob: `${t.title} ${t.tag} ${t.summary} ${t.body}`.toLowerCase()
-      })),
-      ...STORY_CARDS.map(sc => ({
-        id: `card_${sc.id}`,
-        title: sc.title,
-        category: 'terms',
-        tag: `Story Card ${sc.id} · ${sc.type}`,
-        polityId: sc.slug.includes('garamov') || sc.slug.includes('eldar') || sc.slug.includes('black-banner') ? 'garamov_domain' : 'valedorn',
-        art: sc.art || null,
-        summary: sc.summary,
-        body: sc.text,
-        subtitle: sc.evidenceTag || sc.type,
-        searchBlob: `${sc.title} ${sc.type} ${sc.evidenceTag || ''} ${sc.summary} ${sc.text}`.toLowerCase()
       })),
       ...POLITIES.map(p => ({
         id: `pol_${p.id}`,
@@ -681,6 +822,13 @@
     const detailEl = document.getElementById('factionDetail');
     const launchLink = document.getElementById('launchFactionCampaignLink');
     const footerSummary = document.getElementById('factionFooterSummary');
+    const exportFactionDossierBtn = document.getElementById('exportFactionDossierBtn');
+    const toggleCompareRealmsBtn = document.getElementById('toggleCompareRealmsBtn');
+    const factionMilitaryFilterBar = document.getElementById('factionMilitaryFilterBar');
+    const factionFilterCountEl = document.getElementById('factionFilterCount');
+    const toggleMilitarySortBtn = document.getElementById('toggleMilitarySortBtn');
+    const militarySortIndicator = document.getElementById('militarySortIndicator');
+    const militaryMinTroopsSelect = document.getElementById('militaryMinTroopsSelect');
     const soundBtn = document.getElementById('toggleSoundscapeBtn');
     const soundLabel = document.getElementById('soundscapeBtnLabel');
     const soundPresetSelect = document.getElementById('soundscapePresetSelect');
@@ -693,10 +841,15 @@
     const toggleLoreDrawerBtn = document.getElementById('toggleLoreDrawerBtn');
     const closeLoreDrawerBtn = document.getElementById('closeLoreDrawerBtn');
     const loreSearchInput = document.getElementById('loreGlossarySearch');
+    const clearLoreSearchBtn = document.getElementById('clearLoreSearchBtn');
     const loreCatTabs = document.getElementById('loreCatTabs');
     const loreIndexList = document.getElementById('loreIndexList');
     const loreReaderPane = document.getElementById('loreReaderPane');
     const loreDrawerCount = document.getElementById('loreDrawerCount');
+    const loreStoryCardTabCount = document.getElementById('loreStoryCardTabCount');
+    const loreBookmarkTabCount = document.getElementById('loreBookmarkTabCount');
+    const realmStripEl = document.getElementById('realmStrip');
+    const realmStripTooltipEl = document.getElementById('realmStripTooltip');
 
     const TIMELINE_HOUSE_OPTIONS = [
       { id: 'all', label: 'All Imperial Houses' },
@@ -824,6 +977,12 @@
     ];
 
     let selectedId = 'garamov_domain';
+    let compareMode = false;
+    let compareLeftId = 'garamov_domain';
+    let compareRightId = 'ashen';
+    let militaryTierFilter = 'all';
+    let militaryMinTroops = 0;
+    let sortFactionsByStrength = false;
     let timelineFilter = 'all';
     let timelineHouseFilter = 'all';
     let timelineRegionFilter = 'all';
@@ -998,31 +1157,254 @@
       return { filename, textContent };
     }
 
+    function getVisibleFactionEntries() {
+      return filterAndSortFactions(
+        factions,
+        {
+          strengthTier: militaryTierFilter,
+          minTroops: militaryMinTroops,
+          sortByStrength: sortFactionsByStrength
+        },
+        FACTION_DOSSIER_LORE
+      );
+    }
+
+    function exportFactionDossierTxt(polityId = selectedId) {
+      const pol = factions.find(f => f.id === polityId) || factions.find(f => f.id === selectedId) || factions[0];
+      if (!pol) return null;
+      const lore = FACTION_DOSSIER_LORE[pol.id] || null;
+      const crest = getPolityCrestMetadata(pol);
+      const textContent = formatFactionDossierText(pol, {
+        lore,
+        crest,
+        settlements: CANON_SETTLEMENTS,
+        characters: CANON_CHARACTERS,
+        timelineEvents: HISTORICAL_TIMELINE_EVENTS
+      });
+      const filename = buildFactionDossierFilename(pol);
+      const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return { filename, textContent, polityId: pol.id };
+    }
+
+    function pickDefaultCompareRival(polityId) {
+      if (polityId === 'ashen') return 'garam';
+      return 'ashen';
+    }
+
+    function renderRealmComparisonHTML() {
+      const leftPol = factions.find(f => f.id === compareLeftId) || factions[0];
+      const rightPol = factions.find(f => f.id === compareRightId) || factions.find(f => f.id !== leftPol.id) || factions[0];
+      const comparison = compareRealms(leftPol, rightPol, FACTION_DOSSIER_LORE);
+      if (!comparison) return '';
+
+      const optionsFor = (currentId) => factions.map(f =>
+        `<option value="${escapeHtml(f.id)}" ${f.id === currentId ? 'selected' : ''}>${escapeHtml(f.name)} (${escapeHtml(f.capitalName)})</option>`
+      ).join('');
+
+      const metricRows = comparison.metrics.map(m => {
+        let deltaCopy = 'Parity — identical figures';
+        if (m.leader === 'left') {
+          deltaCopy = `▲ ${leftPol.shortName} leads by +${m.absDelta.toLocaleString('en-US')} ${m.unit}${Number.isFinite(m.ratio) && m.ratio > 1 ? ` (${m.ratio}×)` : ''}`;
+        } else if (m.leader === 'right') {
+          deltaCopy = `▲ ${rightPol.shortName} leads by +${m.absDelta.toLocaleString('en-US')} ${m.unit}${Number.isFinite(m.ratio) && m.ratio > 1 ? ` (${m.ratio}×)` : ''}`;
+        }
+        return `
+          <div class="realm-compare-metric" data-compare-metric="${escapeHtml(m.id)}">
+            <div class="realm-compare-metric-head">
+              <span class="realm-compare-metric-title">${escapeHtml(m.label)}</span>
+              <span class="realm-compare-delta">${escapeHtml(deltaCopy)}</span>
+            </div>
+            <div class="realm-compare-values">
+              <div class="realm-compare-side ${m.leader === 'left' ? 'is-leader' : ''}">
+                <span class="realm-compare-side-val">${escapeHtml(m.leftDisplay)}</span>
+                <span class="realm-compare-side-sub">${escapeHtml(m.leftSub || '')}</span>
+              </div>
+              <div class="realm-compare-side is-right ${m.leader === 'right' ? 'is-leader' : ''}">
+                <span class="realm-compare-side-val">${escapeHtml(m.rightDisplay)}</span>
+                <span class="realm-compare-side-sub">${escapeHtml(m.rightSub || '')}</span>
+              </div>
+            </div>
+            <div class="realm-compare-bars" aria-hidden="true">
+              <div class="realm-compare-bar-track is-left">
+                <div class="realm-compare-bar-fill" style="width:${Math.max(4, m.leftPct)}%;background:${escapeHtml(leftPol.border || leftPol.color || '#d4b36e')}"></div>
+              </div>
+              <div class="realm-compare-bar-track is-right">
+                <div class="realm-compare-bar-fill" style="width:${Math.max(4, m.rightPct)}%;background:${escapeHtml(rightPol.border || rightPol.color || '#7aa9d6')}"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const summaryVerdict = comparison.sameRealm
+        ? `Comparing ${leftPol.name} with itself. Choose a second empire on the right to inspect side-by-side differences.`
+        : `${leftPol.shortName} leads in ${comparison.leftLeads.length ? comparison.leftLeads.join(', ') : 'none of the 3 pillars'} · ${rightPol.shortName} leads in ${comparison.rightLeads.length ? comparison.rightLeads.join(', ') : 'none of the 3 pillars'}.`;
+
+      return `
+        <section id="realmComparisonView" class="realm-compare-shell" aria-label="Side-by-side realm comparison">
+          <div class="realm-compare-controls">
+            <div class="realm-compare-picker">
+              <label for="compareLeftSelect">First Empire / Realm</label>
+              <select id="compareLeftSelect" class="realm-compare-select" data-compare-side="left" aria-label="Select first empire to compare">
+                ${optionsFor(leftPol.id)}
+              </select>
+            </div>
+            <button type="button" id="swapCompareRealmsBtn" class="realm-compare-swap" data-compare-swap="1" title="Swap left and right realms" aria-label="Swap left and right realms">⇄ Swap</button>
+            <div class="realm-compare-picker">
+              <label for="compareRightSelect">Second Empire / Realm</label>
+              <select id="compareRightSelect" class="realm-compare-select" data-compare-side="right" aria-label="Select second empire to compare">
+                ${optionsFor(rightPol.id)}
+              </select>
+            </div>
+          </div>
+
+          <div class="realm-compare-cards">
+            <article class="realm-compare-card" style="border-top-color:${escapeHtml(leftPol.border || leftPol.color || '#d4b36e')}">
+              <div class="realm-compare-card-kicker">${escapeHtml(leftPol.kind)} · ${escapeHtml(leftPol.emblem)}</div>
+              <div class="realm-compare-card-head">
+                ${renderPolityCrestSvg(leftPol)}
+                <h4>${escapeHtml(leftPol.name)}</h4>
+              </div>
+              <div class="realm-compare-card-meta">
+                <strong>Ruler:</strong> ${escapeHtml(leftPol.rulerName)}<br>
+                <strong>Capital:</strong> ${escapeHtml(leftPol.capitalName)} · <strong>Tier:</strong> ${escapeHtml(comparison.left.tierLabel)}<br>
+                <strong>Fiscal Base:</strong> ${escapeHtml(comparison.left.sourceLabel)}
+              </div>
+              <p class="realm-compare-card-motto">“${escapeHtml(leftPol.motto)}”</p>
+            </article>
+            <article class="realm-compare-card" style="border-top-color:${escapeHtml(rightPol.border || rightPol.color || '#7aa9d6')}">
+              <div class="realm-compare-card-kicker">${escapeHtml(rightPol.kind)} · ${escapeHtml(rightPol.emblem)}</div>
+              <div class="realm-compare-card-head">
+                ${renderPolityCrestSvg(rightPol)}
+                <h4>${escapeHtml(rightPol.name)}</h4>
+              </div>
+              <div class="realm-compare-card-meta">
+                <strong>Ruler:</strong> ${escapeHtml(rightPol.rulerName)}<br>
+                <strong>Capital:</strong> ${escapeHtml(rightPol.capitalName)} · <strong>Tier:</strong> ${escapeHtml(comparison.right.tierLabel)}<br>
+                <strong>Fiscal Base:</strong> ${escapeHtml(comparison.right.sourceLabel)}
+              </div>
+              <p class="realm-compare-card-motto">“${escapeHtml(rightPol.motto)}”</p>
+            </article>
+          </div>
+
+          <div class="realm-compare-metrics">
+            ${metricRows}
+          </div>
+
+          <div class="realm-compare-summary">
+            <span><strong>Comparison Verdict:</strong> ${escapeHtml(summaryVerdict)}</span>
+            <div class="realm-compare-summary-actions">
+              <button type="button" class="btn-close-modal" data-compare-inspect="${escapeHtml(leftPol.id)}">Inspect ${escapeHtml(leftPol.shortName)} Dossier</button>
+              <button type="button" class="btn-close-modal" data-compare-inspect="${escapeHtml(rightPol.id)}">Inspect ${escapeHtml(rightPol.shortName)} Dossier</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
     window.__BW_LANDING_LORE__ = {
       formatLoreEntryAsText,
       downloadLoreEntryTxt,
-      getSelectedLoreEntry: () => LORE_ENTRIES.find(m => m.id === selectedLoreId) || null
+      formatFactionDossierText,
+      exportFactionDossierTxt,
+      compareRealms,
+      getComparisonState: () => ({ compareMode, compareLeftId, compareRightId }),
+      getVisibleFactions: () => getVisibleFactionEntries().map(e => ({ id: e.polity.id, name: e.polity.name, standingTroops: e.standingTroops, tier: e.tier })),
+      getSelectedLoreEntry: () => LORE_ENTRIES.find(m => m.id === selectedLoreId) || null,
+      getGlossaryState: () => ({
+        totalEntries: LORE_ENTRIES.length,
+        storyCardCount: LORE_ENTRIES.filter(e => e.category === 'story_cards').length,
+        legalAppendixCount: LORE_ENTRIES.filter(e => e.category === 'legal_appendices').length,
+        extendedStoryCardsLoaded,
+        bookmarks: [...loreBookmarks],
+        category: loreCategory,
+        query: loreQuery,
+        selectedLoreId
+      }),
+      toggleBookmark: (entryId) => toggleEntryBookmark(entryId),
+      ensureExtendedStoryCardsLoaded: () => ensureExtendedStoryCardsLoaded()
     };
 
     function renderFactionDetail() {
+      const visibleEntries = getVisibleFactionEntries();
+      if (visibleEntries.length && !visibleEntries.some(e => e.polity.id === selectedId)) {
+        selectedId = visibleEntries[0].polity.id;
+      }
       const pol = factions.find(f => f.id === selectedId) || factions[0];
       const lore = FACTION_DOSSIER_LORE[pol.id] || { bonuses: [], history: '', strengthLabel: `${pol.standingArmy.toLocaleString()} Troops` };
 
-      rosterEl.innerHTML = factions.map(f => `
-        <button
-          type="button"
-          class="faction-choice"
-          role="tab"
-          aria-selected="${f.id === pol.id ? 'true' : 'false'}"
-          data-faction-id="${escapeHtml(f.id)}"
-          style="border-left-color:${escapeHtml(f.color || '#d4b36e')}">
-          ${renderPolityCrestSvg(f)}
-          <span class="faction-choice-copy">
-            <strong>${escapeHtml(f.name)}</strong>
-            <small>${escapeHtml(f.emblem)} · ${escapeHtml(f.capitalName)}</small>
-          </span>
-        </button>
-      `).join('');
+      if (factionFilterCountEl) {
+        factionFilterCountEl.textContent = `${visibleEntries.length} of ${factions.length} realms`;
+      }
+      if (factionMilitaryFilterBar) {
+        factionMilitaryFilterBar.querySelectorAll('[data-military-tier]').forEach(btn => {
+          btn.setAttribute('aria-pressed', btn.dataset.militaryTier === militaryTierFilter ? 'true' : 'false');
+        });
+      }
+      if (toggleMilitarySortBtn) {
+        toggleMilitarySortBtn.setAttribute('aria-pressed', sortFactionsByStrength ? 'true' : 'false');
+      }
+      if (militarySortIndicator) {
+        militarySortIndicator.textContent = sortFactionsByStrength ? 'Largest ↓' : 'Canon';
+      }
+      if (militaryMinTroopsSelect) {
+        militaryMinTroopsSelect.value = String(militaryMinTroops);
+      }
+
+      rosterEl.innerHTML = visibleEntries.length
+        ? visibleEntries.map(entry => {
+            const f = entry.polity;
+            return `
+              <button
+                type="button"
+                class="faction-choice"
+                role="tab"
+                aria-selected="${f.id === pol.id ? 'true' : 'false'}"
+                data-faction-id="${escapeHtml(f.id)}"
+                style="border-left-color:${escapeHtml(f.color || '#d4b36e')}">
+                ${renderPolityCrestSvg(f)}
+                <span class="faction-choice-copy">
+                  <strong>${escapeHtml(f.name)}</strong>
+                  <span class="faction-choice-meta">
+                    <small>${escapeHtml(f.emblem)} · ${escapeHtml(f.capitalName)}</small>
+                    <span class="faction-troop-tag">${entry.standingTroops.toLocaleString('en-US')}</span>
+                  </span>
+                </span>
+              </button>
+            `;
+          }).join('')
+        : `
+          <div class="faction-roster-empty" role="status">
+            <span>No realms match the active military strength and standing troop filters.</span>
+            <button type="button" class="mil-filter-btn" data-military-reset="1">Reset Military Filters</button>
+          </div>
+        `;
+
+      if (toggleCompareRealmsBtn) {
+        toggleCompareRealmsBtn.setAttribute('aria-pressed', compareMode ? 'true' : 'false');
+        toggleCompareRealmsBtn.textContent = compareMode ? '← Back to Dossier' : '⇄ Compare Realms';
+      }
+
+      if (compareMode) {
+        detailEl.innerHTML = renderRealmComparisonHTML();
+        const leftPol = factions.find(f => f.id === compareLeftId) || pol;
+        const rightPol = factions.find(f => f.id === compareRightId) || pol;
+        launchLink.href = `./game.html?autostart=1&faction=${encodeURIComponent(leftPol.id)}`;
+        launchLink.textContent = leftPol.id === 'garamov_domain'
+          ? 'Launch 2D Campaign (Blackthorne Keep) ▸'
+          : `Launch 2D Campaign · Focus: ${leftPol.shortName} ▸`;
+        footerSummary.textContent = `Comparing: ${leftPol.name} vs. ${rightPol.name} · Standing Troops, Treasury Revenue & Geographic Area`;
+        return;
+      }
 
       detailEl.innerHTML = `
         <div class="faction-banner">
@@ -1040,7 +1422,11 @@
           <div class="faction-stat"><span>Ruler</span><strong>${escapeHtml(pol.rulerName)}</strong></div>
           <div class="faction-stat"><span>Capital Seat</span><strong>${escapeHtml(pol.capitalName)}</strong></div>
           <div class="faction-stat"><span>Standing Force</span><strong>${escapeHtml(lore.strengthLabel)}</strong></div>
-          <div class="faction-stat"><span>Population</span><strong>${pol.population.toLocaleString()}</strong></div>
+          <div class="faction-stat"><span>Geographic Area</span><strong>${Number(pol.areaKm2 || 0).toLocaleString('en-US')} km²</strong></div>
+        </div>
+        <div class="dossier-compare-bar">
+          <span>Compare <strong>${escapeHtml(pol.name)}</strong> head-to-head on standing troops, treasury revenue, and geographic area against any rival empire.</span>
+          <button type="button" class="btn-compare-realms" style="padding:6px 11px;font-size:11.5px" data-open-compare="${escapeHtml(pol.id)}">⇄ Compare Side-by-Side</button>
         </div>
         <div>
           <h4 class="faction-section-title">Unique Military &amp; Strategic Bonuses</h4>
@@ -1148,37 +1534,122 @@
       footerSummary.textContent = `Selected: ${pol.name} (${pol.capitalName}) · 4 of 7 Electors required for High Throne recognition`;
     }
 
+    async function ensureExtendedStoryCardsLoaded() {
+      if (extendedStoryCardsLoaded) return true;
+      if (extendedStoryCardsPromise) return extendedStoryCardsPromise;
+      extendedStoryCardsPromise = fetch('./adventure-USN2mtkSgpdm-story-cards-548.json')
+        .then(res => (res.ok ? res.json() : []))
+        .then(raw => {
+          if (Array.isArray(raw) && raw.length) {
+            const normalized = normalizeAllStoryCardsForGlossary([], raw);
+            const existingIds = new Set(LORE_ENTRIES.map(e => e.id));
+            const toAdd = normalized.filter(item => !existingIds.has(item.id));
+            LORE_ENTRIES.push(...toAdd);
+          }
+          extendedStoryCardsLoaded = true;
+          updateLoreTabCounts();
+          if (loreOpen) renderLoreGlossary();
+          return true;
+        })
+        .catch(() => {
+          extendedStoryCardsLoaded = false;
+          extendedStoryCardsPromise = null;
+          return false;
+        });
+      return extendedStoryCardsPromise;
+    }
+
+    function updateLoreTabCounts() {
+      const storyCardTotal = LORE_ENTRIES.filter(e => e.category === 'story_cards').length;
+      if (loreStoryCardTabCount) {
+        loreStoryCardTabCount.textContent = storyCardTotal.toLocaleString('en-US');
+      }
+      if (loreBookmarkTabCount) {
+        loreBookmarkTabCount.textContent = String(loreBookmarks.length);
+      }
+    }
+
+    function toggleEntryBookmark(entryId) {
+      const res = toggleLoreBookmark(loreBookmarks, entryId);
+      loreBookmarks = res.bookmarks;
+      updateLoreTabCounts();
+      if (loreOpen) renderLoreGlossary();
+      return res;
+    }
+
+    function focusActiveReaderMatch(step = 0) {
+      const marks = Array.from(loreReaderPane.querySelectorAll('mark.lore-hl'));
+      if (!marks.length) return;
+      activeReaderMatchIdx = (activeReaderMatchIdx + step + marks.length) % marks.length;
+      marks.forEach((m, idx) => m.classList.toggle('is-active', idx === activeReaderMatchIdx));
+      marks[activeReaderMatchIdx]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      const counter = loreReaderPane.querySelector('#loreMatchCounter');
+      if (counter) {
+        counter.textContent = `Highlight ${activeReaderMatchIdx + 1} of ${marks.length}`;
+      }
+    }
+
     function getFilteredLoreEntries() {
-      const q = loreQuery.trim().toLowerCase();
+      const q = loreQuery.trim();
+      const bookmarkSet = new Set(loreBookmarks);
       return LORE_ENTRIES.filter(entry => {
-        if (loreCategory !== 'all' && entry.category !== loreCategory) return false;
-        if (q && !entry.searchBlob.includes(q)) return false;
+        if (loreCategory === 'bookmarks') {
+          if (!bookmarkSet.has(entry.id)) return false;
+        } else if (loreCategory !== 'all' && entry.category !== loreCategory) {
+          return false;
+        }
+        if (q && !matchesFullTextQuery(entry.searchBlob, q)) return false;
         return true;
       });
     }
 
     function renderLoreGlossary() {
+      updateLoreTabCounts();
+      const q = loreQuery.trim();
+      if (clearLoreSearchBtn) clearLoreSearchBtn.hidden = !q;
+
       const matches = getFilteredLoreEntries();
-      loreDrawerCount.textContent = `${matches.length} of ${LORE_ENTRIES.length} canonical records · ${CANON_CHARACTERS.length} characters · ${CANON_SETTLEMENTS.length} seats`;
+      const storyCardTotal = LORE_ENTRIES.filter(e => e.category === 'story_cards').length;
+      const appendixTotal = LORE_ENTRIES.filter(e => e.category === 'legal_appendices').length;
+      loreDrawerCount.textContent = `${matches.length.toLocaleString('en-US')} of ${LORE_ENTRIES.length.toLocaleString('en-US')} records · ${storyCardTotal.toLocaleString('en-US')} Story Cards · ${appendixTotal} Legal Appendices · ${loreBookmarks.length} Bookmarked`;
 
       if (!matches.some(m => m.id === selectedLoreId)) {
         selectedLoreId = matches[0]?.id || null;
       }
 
-      const visibleMatches = matches.slice(0, 140);
+      const bookmarkSet = new Set(loreBookmarks);
+      const visibleMatches = matches.slice(0, 160);
       loreIndexList.innerHTML = visibleMatches.length
-        ? visibleMatches.map(item => `
-            <button
-              type="button"
-              class="lore-item-btn"
-              role="option"
-              aria-selected="${item.id === selectedLoreId ? 'true' : 'false'}"
-              data-lore-id="${escapeHtml(item.id)}">
-              <strong>${escapeHtml(item.title)}</strong>
-              <small>${escapeHtml(item.subtitle || item.tag)}</small>
-            </button>
-          `).join('')
-        : '<div class="lore-empty">No canonical entries match that search term.</div>';
+        ? visibleMatches.map(item => {
+            const isBookmarked = bookmarkSet.has(item.id);
+            const titleHl = highlightMatchingText(item.title, q).html;
+            const subHl = highlightMatchingText(item.subtitle || item.tag, q).html;
+            const snippetHl = q ? buildHighlightedExcerpt(`${item.summary || ''} ${item.body || ''}`, q, 130).html : '';
+            return `
+              <div class="lore-item-row">
+                <button
+                  type="button"
+                  class="lore-item-btn"
+                  role="option"
+                  aria-selected="${item.id === selectedLoreId ? 'true' : 'false'}"
+                  data-lore-id="${escapeHtml(item.id)}">
+                  <strong>${titleHl}</strong>
+                  <small>${subHl}</small>
+                  ${snippetHl ? `<span class="lore-item-snippet">${snippetHl}</span>` : ''}
+                </button>
+                <button
+                  type="button"
+                  class="lore-bookmark-mini"
+                  data-lore-bookmark-toggle="${escapeHtml(item.id)}"
+                  aria-pressed="${isBookmarked ? 'true' : 'false'}"
+                  aria-label="${isBookmarked ? `Remove bookmark for ${escapeHtml(item.title)}` : `Bookmark ${escapeHtml(item.title)}`}"
+                  title="${isBookmarked ? 'Remove bookmark' : 'Bookmark this record'}">${isBookmarked ? '★' : '☆'}</button>
+              </div>
+            `;
+          }).join('')
+        : (loreCategory === 'bookmarks'
+            ? '<div class="lore-empty">No bookmarked Story Cards or Legal Appendices yet. Click ☆ on any entry to bookmark it directly.</div>'
+            : '<div class="lore-empty">No canonical entries match that search term.</div>');
 
       const active = matches.find(m => m.id === selectedLoreId);
       if (!active) {
@@ -1188,42 +1659,82 @@
 
       const artUrl = active.art ? formatArtUrl(active.art) : '';
       const hasSelectableFaction = active.polityId && factions.some(f => f.id === active.polityId);
+      const isBookmarked = bookmarkSet.has(active.id);
+
+      const tagHl = highlightMatchingText(active.tag, q);
+      const titleHl = highlightMatchingText(active.title, q);
+      const summaryHl = highlightMatchingText(active.summary, q);
+      const bodyHl = highlightMatchingText(active.body, q);
+      const kvRendered = Array.isArray(active.metaPairs) && active.metaPairs.length
+        ? active.metaPairs.map(([k, v]) => {
+            const vHl = highlightMatchingText(v, q);
+            return { k, html: vHl.html, count: vHl.matchCount };
+          })
+        : [];
+      const totalHighlights = tagHl.matchCount + titleHl.matchCount + summaryHl.matchCount + bodyHl.matchCount + kvRendered.reduce((acc, x) => acc + x.count, 0);
+      activeReaderMatchIdx = 0;
+
       loreReaderPane.innerHTML = `
+        ${q && totalHighlights > 0 ? `
+          <div class="lore-match-bar" data-testid="lore-match-bar">
+            <span id="loreMatchCounter">${totalHighlights} full-text highlight${totalHighlights === 1 ? '' : 's'} for “${escapeHtml(q)}”</span>
+            <span class="lore-match-nav">
+              <button type="button" data-lore-match-nav="-1" aria-label="Previous highlighted match">‹ Prev</button>
+              <button type="button" data-lore-match-nav="1" aria-label="Next highlighted match">Next ›</button>
+            </span>
+          </div>
+        ` : ''}
         <div class="lore-reader-head">
           ${artUrl ? `<img class="lore-reader-thumb" src="${escapeHtml(artUrl)}" alt="${escapeHtml(active.title)}" referrerpolicy="no-referrer">` : ''}
           <div style="min-width:0">
-            <div class="lore-reader-kicker">${escapeHtml(active.tag)}</div>
-            <h4>${escapeHtml(active.title)}</h4>
-            <div class="lore-reader-sub">${escapeHtml(active.summary)}</div>
+            <div class="lore-reader-kicker">${tagHl.html}</div>
+            <h4>${titleHl.html}</h4>
+            <div class="lore-reader-sub">${summaryHl.html}</div>
           </div>
         </div>
-        ${Array.isArray(active.metaPairs) && active.metaPairs.length ? `
+        ${kvRendered.length ? `
           <div class="lore-reader-kv">
-            ${active.metaPairs.map(([k, v]) => `<div><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('')}
+            ${kvRendered.map(item => `<div><span>${escapeHtml(item.k)}</span><strong>${item.html}</strong></div>`).join('')}
           </div>
         ` : ''}
-        <p class="lore-reader-body">${escapeHtml(active.body)}</p>
+        <p class="lore-reader-body">${bodyHl.html}</p>
         <div class="lore-reader-actions">
+          <button type="button" id="toggleLoreBookmarkBtn" class="btn-bookmark-entry" data-lore-bookmark-toggle="${escapeHtml(active.id)}" aria-pressed="${isBookmarked ? 'true' : 'false'}" aria-label="${isBookmarked ? `Remove bookmark for ${escapeHtml(active.title)}` : `Bookmark ${escapeHtml(active.title)}`}">${isBookmarked ? '★ Bookmarked' : '☆ Bookmark Record'}</button>
           <button type="button" id="downloadLoreEntryBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px" data-lore-download="${escapeHtml(active.id)}" aria-label="Download ${escapeHtml(active.title)} as text file">⬇ Download Entry (.txt)</button>
           ${hasSelectableFaction ? `<button type="button" class="btn-secondary" style="padding:7px 12px;font-size:12px" data-lore-inspect-faction="${escapeHtml(active.polityId)}">Inspect ${escapeHtml(polityById.get(active.polityId)?.shortName || 'Realm')} Dossier</button>` : ''}
           ${active.locationId ? `<a class="btn-secondary" style="padding:7px 12px;font-size:12px" href="./game.html?autostart=1&focus=${encodeURIComponent(active.locationId)}">Focus Seat in 2D Map ▸</a>` : ''}
         </div>
       `;
+
+      if (q && totalHighlights > 0) {
+        const firstMark = loreReaderPane.querySelector('mark.lore-hl');
+        if (firstMark) firstMark.classList.add('is-active');
+      }
     }
 
-    function setLoreDrawerOpen(nextOpen) {
+    function setLoreDrawerOpen(nextOpen, targetEntryId = null) {
       loreOpen = Boolean(nextOpen);
       hideCrestTooltip();
       loreDrawer.classList.toggle('open', loreOpen);
       loreDrawer.setAttribute('aria-hidden', loreOpen ? 'false' : 'true');
       toggleLoreDrawerBtn.setAttribute('aria-expanded', loreOpen ? 'true' : 'false');
       if (loreOpen) {
+        if (targetEntryId) {
+          loreCategory = 'all';
+          loreQuery = '';
+          if (loreSearchInput) loreSearchInput.value = '';
+          selectedLoreId = targetEntryId;
+          loreCatTabs.querySelectorAll('[data-lore-cat]').forEach(btn => {
+            btn.setAttribute('aria-selected', btn.dataset.loreCat === 'all' ? 'true' : 'false');
+          });
+        }
+        ensureExtendedStoryCardsLoaded();
         renderLoreGlossary();
         setTimeout(() => loreSearchInput?.focus(), 40);
       }
     }
 
-    function openFactionModal(initialId = null, openGlossary = false) {
+    function openFactionModal(initialId = null, openGlossary = false, targetLoreId = null) {
       if (initialId && factions.some(f => f.id === initialId)) {
         selectedId = initialId;
       }
@@ -1231,7 +1742,7 @@
       renderFactionDetail();
       backdrop.classList.add('open');
       backdrop.setAttribute('aria-hidden', 'false');
-      setLoreDrawerOpen(openGlossary);
+      setLoreDrawerOpen(openGlossary, targetLoreId);
       if (!openGlossary) {
         modalEl.focus();
       }
@@ -1246,6 +1757,112 @@
       }
     }
 
+    // Hydrate all remaining minor baronies & knightly orders with animated heraldic banners inside .realm-strip
+    if (realmStripEl) {
+      const minorFragment = document.createElement('template');
+      minorFragment.innerHTML = MINOR_BARONIES_AND_ORDERS.map(spec => `
+        <button
+          type="button"
+          class="realm realm--minor"
+          data-realm-inspect="${escapeHtml(spec.id)}"
+          ${spec.factionTriggerId ? `data-faction-trigger="${escapeHtml(spec.factionTriggerId)}"` : `data-lore-trigger="${escapeHtml(spec.loreEntryId)}"`}
+          aria-label="${escapeHtml(spec.name)} — ${escapeHtml(spec.kind)} (${escapeHtml(spec.seatName)})">
+          ${renderMinorBannerSvg(spec)}
+          <b>${escapeHtml(spec.shortTitle)}</b>
+          <small>${escapeHtml(spec.subtitle)}</small>
+        </button>
+      `).join('');
+      realmStripEl.appendChild(minorFragment.content);
+    }
+
+    function hideRealmStripTooltip() {
+      if (!realmStripTooltipEl) return;
+      realmStripTooltipEl.classList.remove('visible');
+      realmStripTooltipEl.setAttribute('aria-hidden', 'true');
+    }
+
+    function showRealmStripTooltip(anchorEl) {
+      if (!realmStripTooltipEl || !anchorEl) return;
+      const key = anchorEl.dataset.realmInspect || anchorEl.dataset.factionTrigger;
+      const tip = buildRealmStripTooltipData(key, {
+        polityById,
+        factionLore: FACTION_DOSSIER_LORE,
+        crestCharges: HERALDIC_CREST_CHARGES
+      });
+      if (!tip) return;
+      realmStripTooltipEl.innerHTML = `
+        <div class="crest-tooltip-head">
+          <strong>${escapeHtml(tip.name)}</strong>
+          <span>${escapeHtml(tip.kind)}</span>
+        </div>
+        <div class="realm-strip-tooltip-meta">
+          <span><strong>Heraldry:</strong> ${escapeHtml(tip.blazon)}</span>
+          <span>·</span>
+          <span><strong>Seat:</strong> ${escapeHtml(tip.seat)}</span>
+        </div>
+        <div class="crest-tooltip-block">
+          <em>Standing Force &amp; Composition</em>
+          <p>${escapeHtml(tip.troopComposition)}</p>
+        </div>
+        <div class="crest-tooltip-block">
+          <em>Charter &amp; Dynastic Standing</em>
+          <p>${escapeHtml(tip.dynasticHistory)}</p>
+        </div>
+        <div class="realm-strip-tooltip-hint">${escapeHtml(tip.actionHint)}</div>
+      `;
+      realmStripTooltipEl.classList.add('visible');
+      realmStripTooltipEl.setAttribute('aria-hidden', 'false');
+
+      const rect = anchorEl.getBoundingClientRect();
+      const tipW = realmStripTooltipEl.offsetWidth || 350;
+      const tipH = realmStripTooltipEl.offsetHeight || 195;
+      const vw = window.innerWidth || 1440;
+      const vh = window.innerHeight || 900;
+      let left = rect.left + (rect.width - tipW) / 2;
+      left = Math.max(12, Math.min(vw - tipW - 12, left));
+      let top = rect.top - tipH - 10;
+      if (top < 12) {
+        top = Math.min(vh - tipH - 12, rect.bottom + 10);
+      }
+      realmStripTooltipEl.style.left = `${Math.round(left)}px`;
+      realmStripTooltipEl.style.top = `${Math.round(top)}px`;
+    }
+
+    if (realmStripEl) {
+      realmStripEl.addEventListener('pointerover', (e) => {
+        const btn = e.target.closest('.realm[data-realm-inspect]');
+        if (btn) showRealmStripTooltip(btn);
+      });
+      realmStripEl.addEventListener('pointerout', (e) => {
+        const btn = e.target.closest('.realm[data-realm-inspect]');
+        if (btn && (!e.relatedTarget || !btn.contains(e.relatedTarget))) {
+          hideRealmStripTooltip();
+        }
+      });
+      realmStripEl.addEventListener('focusin', (e) => {
+        const btn = e.target.closest('.realm[data-realm-inspect]');
+        if (btn) showRealmStripTooltip(btn);
+      });
+      realmStripEl.addEventListener('focusout', (e) => {
+        const btn = e.target.closest('.realm[data-realm-inspect]');
+        if (btn && (!e.relatedTarget || !btn.contains(e.relatedTarget))) {
+          hideRealmStripTooltip();
+        }
+      });
+      realmStripEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.realm');
+        if (!btn) return;
+        audio.playClick();
+        hideRealmStripTooltip();
+        if (btn.dataset.factionTrigger) {
+          openFactionModal(btn.dataset.factionTrigger, false);
+        } else if (btn.dataset.loreTrigger) {
+          openFactionModal(selectedId, true, btn.dataset.loreTrigger);
+        }
+      });
+      window.addEventListener('scroll', () => hideRealmStripTooltip(), { passive: true });
+    }
+
     document.getElementById('openFactionModalBtn').addEventListener('click', () => {
       audio.playClick();
       openFactionModal(selectedId, false);
@@ -1254,13 +1871,6 @@
     document.getElementById('openLoreGlossaryBtn').addEventListener('click', () => {
       audio.playClick();
       openFactionModal(selectedId, true);
-    });
-
-    document.querySelectorAll('[data-faction-trigger]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        audio.playClick();
-        openFactionModal(btn.dataset.factionTrigger, false);
-      });
     });
 
     toggleLoreDrawerBtn.addEventListener('click', () => {
@@ -1277,6 +1887,14 @@
       renderLoreGlossary();
     });
 
+    clearLoreSearchBtn?.addEventListener('click', () => {
+      audio.playClick();
+      loreQuery = '';
+      loreSearchInput.value = '';
+      renderLoreGlossary();
+      loreSearchInput.focus();
+    });
+
     loreCatTabs.addEventListener('click', (e) => {
       const tab = e.target.closest('[data-lore-cat]');
       if (!tab) return;
@@ -1285,10 +1903,19 @@
       loreCatTabs.querySelectorAll('[data-lore-cat]').forEach(btn => {
         btn.setAttribute('aria-selected', btn === tab ? 'true' : 'false');
       });
+      if (loreCategory === 'story_cards' || loreCategory === 'all') {
+        ensureExtendedStoryCardsLoaded();
+      }
       renderLoreGlossary();
     });
 
     loreIndexList.addEventListener('click', (e) => {
+      const bmBtn = e.target.closest('[data-lore-bookmark-toggle]');
+      if (bmBtn) {
+        audio.playClick();
+        toggleEntryBookmark(bmBtn.dataset.loreBookmarkToggle);
+        return;
+      }
       const btn = e.target.closest('[data-lore-id]');
       if (!btn) return;
       audio.playClick();
@@ -1297,6 +1924,18 @@
     });
 
     loreReaderPane.addEventListener('click', (e) => {
+      const bmBtn = e.target.closest('[data-lore-bookmark-toggle]');
+      if (bmBtn) {
+        audio.playClick();
+        toggleEntryBookmark(bmBtn.dataset.loreBookmarkToggle);
+        return;
+      }
+      const navBtn = e.target.closest('[data-lore-match-nav]');
+      if (navBtn) {
+        audio.playClick();
+        focusActiveReaderMatch(Number(navBtn.dataset.loreMatchNav) || 1);
+        return;
+      }
       const downloadBtn = e.target.closest('[data-lore-download]');
       if (downloadBtn) {
         audio.playClick();
@@ -1319,15 +1958,117 @@
       setLoreDrawerOpen(false);
     });
 
+    // Warm-load all 1,000 extended Story Cards in background so #loreGlossaryDrawer reaches 1,010 Story Cards immediately
+    ensureExtendedStoryCardsLoaded();
+    updateLoreTabCounts();
+
     rosterEl.addEventListener('click', (e) => {
+      const resetBtn = e.target.closest('[data-military-reset]');
+      if (resetBtn) {
+        audio.playClick();
+        militaryTierFilter = 'all';
+        militaryMinTroops = 0;
+        sortFactionsByStrength = false;
+        renderFactionDetail();
+        return;
+      }
       const btn = e.target.closest('[data-faction-id]');
       if (!btn) return;
       audio.playClick();
       selectedId = btn.dataset.factionId;
+      if (compareMode) {
+        compareLeftId = selectedId;
+        if (compareRightId === compareLeftId) {
+          compareRightId = pickDefaultCompareRival(compareLeftId);
+        }
+      }
       renderFactionDetail();
     });
 
+    if (toggleCompareRealmsBtn) {
+      toggleCompareRealmsBtn.addEventListener('click', () => {
+        audio.playClick();
+        compareMode = !compareMode;
+        if (compareMode) {
+          compareLeftId = selectedId;
+          if (!compareRightId || compareRightId === compareLeftId) {
+            compareRightId = pickDefaultCompareRival(compareLeftId);
+          }
+        }
+        renderFactionDetail();
+      });
+    }
+
+    if (factionMilitaryFilterBar) {
+      factionMilitaryFilterBar.addEventListener('click', (e) => {
+        const tierBtn = e.target.closest('[data-military-tier]');
+        if (tierBtn) {
+          audio.playClick();
+          militaryTierFilter = tierBtn.dataset.militaryTier || 'all';
+          renderFactionDetail();
+          return;
+        }
+        const sortBtn = e.target.closest('#toggleMilitarySortBtn');
+        if (sortBtn) {
+          audio.playClick();
+          sortFactionsByStrength = !sortFactionsByStrength;
+          renderFactionDetail();
+        }
+      });
+    }
+
+    if (militaryMinTroopsSelect) {
+      militaryMinTroopsSelect.addEventListener('change', () => {
+        audio.playClick();
+        militaryMinTroops = Number(militaryMinTroopsSelect.value) || 0;
+        renderFactionDetail();
+      });
+    }
+
+    if (exportFactionDossierBtn) {
+      exportFactionDossierBtn.addEventListener('click', () => {
+        audio.playClick();
+        const res = exportFactionDossierTxt(selectedId);
+        if (res) {
+          const originalLabel = exportFactionDossierBtn.textContent;
+          exportFactionDossierBtn.textContent = '✓ Dossier Exported (.txt)';
+          setTimeout(() => {
+            if (exportFactionDossierBtn.isConnected) exportFactionDossierBtn.textContent = originalLabel;
+          }, 1600);
+        }
+      });
+    }
+
     detailEl.addEventListener('click', (e) => {
+      const openCompareBtn = e.target.closest('[data-open-compare]');
+      if (openCompareBtn) {
+        audio.playClick();
+        compareLeftId = openCompareBtn.dataset.openCompare || selectedId;
+        if (!compareRightId || compareRightId === compareLeftId) {
+          compareRightId = pickDefaultCompareRival(compareLeftId);
+        }
+        compareMode = true;
+        renderFactionDetail();
+        return;
+      }
+      const swapCompareBtn = e.target.closest('[data-compare-swap]');
+      if (swapCompareBtn) {
+        audio.playClick();
+        const prevLeft = compareLeftId;
+        compareLeftId = compareRightId;
+        compareRightId = prevLeft;
+        selectedId = compareLeftId;
+        renderFactionDetail();
+        return;
+      }
+      const inspectCompareBtn = e.target.closest('[data-compare-inspect]');
+      if (inspectCompareBtn) {
+        audio.playClick();
+        selectedId = inspectCompareBtn.dataset.compareInspect || selectedId;
+        compareMode = false;
+        renderFactionDetail();
+        return;
+      }
       const resetBtn = e.target.closest('[data-timeline-reset]');
       if (resetBtn) {
         audio.playClick();
@@ -1353,6 +2094,19 @@
     });
 
     detailEl.addEventListener('change', (e) => {
+      if (e.target && e.target.dataset?.compareSide === 'left') {
+        audio.playClick();
+        compareLeftId = e.target.value || compareLeftId;
+        selectedId = compareLeftId;
+        renderFactionDetail();
+        return;
+      }
+      if (e.target && e.target.dataset?.compareSide === 'right') {
+        audio.playClick();
+        compareRightId = e.target.value || compareRightId;
+        renderFactionDetail();
+        return;
+      }
       if (e.target && e.target.dataset?.timelineHouseFilter) {
         audio.playClick();
         timelineHouseFilter = e.target.value || 'all';
@@ -1371,6 +2125,7 @@
 
     const crestTooltipEl = document.getElementById('crestTooltip');
     const quickSaveBtn = document.getElementById('quickSaveBtn');
+    const quickLoadBtn = document.getElementById('quickLoadBtn');
     const quickSaveStatusEl = document.getElementById('quickSaveStatus');
     let activeCrestAnchor = null;
 
@@ -1457,12 +2212,26 @@
       if (crestTooltipEl.classList.contains('visible')) hideCrestTooltip();
     });
 
+    async function refreshLandingQuickLoadHint() {
+      if (!quickLoadBtn) return;
+      try {
+        const rec = await loadLatestAutosave();
+        if (rec?.ok && rec.state) {
+          const day = (rec.state.meta?.totalDaysElapsed || 0) + 1;
+          const locName = rec.locationName || rec.state.logistics?.playerParty?.locationName || 'Blackthorne Keep';
+          quickLoadBtn.title = `Restore Day ${day} autosave at ${locName} (${rec.backend || 'localStorage'})`;
+        } else {
+          quickLoadBtn.title = 'Instantly restore the latest campaign autosave from local storage';
+        }
+      } catch {}
+    }
+
     async function handleQuickSaveFromLanding() {
       if (!quickSaveBtn) return;
       quickSaveBtn.disabled = true;
       quickSaveBtn.textContent = 'Saving…';
       try {
-        const existing = await loadGameSlot('autosave');
+        const existing = await loadLatestAutosave();
         let snapshot = existing?.ok && existing.state ? existing.state : null;
         if (!snapshot) {
           const sim = new GameSimulation();
@@ -1481,6 +2250,7 @@
             quickSaveStatusEl.classList.remove('error');
             quickSaveStatusEl.textContent = `Saved Day ${day} chronicle at ${locName} (${res.backend} · autosave slot ready).`;
           }
+          refreshLandingQuickLoadHint();
           setTimeout(() => {
             if (quickSaveBtn) quickSaveBtn.textContent = 'Quick Save';
           }, 1800);
@@ -1502,10 +2272,60 @@
       }
     }
 
+    async function handleQuickLoadFromLanding() {
+      if (!quickLoadBtn) return null;
+      quickLoadBtn.disabled = true;
+      quickLoadBtn.textContent = 'Loading…';
+      try {
+        const rec = await loadLatestAutosave();
+        if (!rec) {
+          quickLoadBtn.textContent = 'Quick Load';
+          if (quickSaveStatusEl) {
+            quickSaveStatusEl.classList.add('error');
+            quickSaveStatusEl.textContent = 'No campaign autosave found in local storage yet. Click Quick Save or start a campaign first.';
+          }
+          return { ok: false, missing: true };
+        }
+        if (!rec.ok || !rec.state) {
+          quickLoadBtn.textContent = 'Quick Load';
+          if (quickSaveStatusEl) {
+            quickSaveStatusEl.classList.add('error');
+            quickSaveStatusEl.textContent = rec.error || 'Autosave in local storage is corrupted and could not be restored.';
+          }
+          return { ok: false, error: rec.error || 'Corrupted autosave' };
+        }
+        const day = (rec.state.meta?.totalDaysElapsed || 0) + 1;
+        const locName = rec.locationName || rec.state.logistics?.playerParty?.locationName || 'Blackthorne Keep';
+        quickLoadBtn.textContent = '✓ Restoring…';
+        if (quickSaveStatusEl) {
+          quickSaveStatusEl.classList.remove('error');
+          quickSaveStatusEl.textContent = `Restoring Day ${day} chronicle at ${locName} (${rec.backend || 'localStorage'})…`;
+        }
+        window.location.href = './game.html?quickload=1';
+        return { ok: true, day, locationName: locName, backend: rec.backend || 'localStorage' };
+      } catch (err) {
+        quickLoadBtn.textContent = 'Quick Load';
+        if (quickSaveStatusEl) {
+          quickSaveStatusEl.classList.add('error');
+          quickSaveStatusEl.textContent = `Quick Load failed: ${err?.message || String(err)}`;
+        }
+        return { ok: false, error: err?.message || String(err) };
+      } finally {
+        quickLoadBtn.disabled = false;
+      }
+    }
+
     quickSaveBtn?.addEventListener('click', () => {
       audio.playClick();
       handleQuickSaveFromLanding();
     });
+
+    quickLoadBtn?.addEventListener('click', () => {
+      audio.playClick();
+      handleQuickLoadFromLanding();
+    });
+
+    refreshLandingQuickLoadHint();
 
     document.getElementById('closeFactionModalBtn').addEventListener('click', closeFactionModal);
     document.getElementById('closeFactionModalFootBtn').addEventListener('click', closeFactionModal);

@@ -2926,8 +2926,20 @@ export function svgToDataUri(svgMarkup) {
 export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
   vane_garamov: 'assets/art/characters/VANE GARAMOV — Senior Patriarch of House Garamov, Grandfather of Eldar Garamov..jpg',
   torren_blackbanner: 'assets/art/extended/captain-torren.jpg',
-  captain_torren: 'assets/art/extended/captain-torren.jpg'
+  captain_torren: 'assets/art/extended/captain-torren.jpg',
+  ilyan_serat: 'assets/art/characters/Master Banker Albrecht Silvermint — Senior Assayist of the Silvercross Banking Guild.jpg',
+  haldor_skarn: 'assets/art/extended/steward-skeld.jpg',
+  rhela_taryn: 'assets/art/extended/steward-ordel.jpg',
+  berric_kest: 'assets/art/extended/steward-marcher.jpg',
+  tavren_sarven: 'assets/art/extended/steward-steppe.jpg',
+  edran_sarven: 'assets/art/extended/steward-steppe.jpg'
 });
+
+for (const c of CANON_CHARACTERS) {
+  if (!c.art && EXTENDED_CHARACTER_PORTRAITS[c.id]) {
+    c.art = EXTENDED_CHARACTER_PORTRAITS[c.id];
+  }
+}
 
 export const POLITY_STEWARD_PORTRAITS = Object.freeze({
   garamov_domain: 'assets/art/extended/steward-garamov-domain.jpg',

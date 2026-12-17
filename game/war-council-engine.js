@@ -20,56 +20,77 @@ import { computeAllElectorBreakdowns } from './political-registry.js';
 import { recordPrincipalMemory, PERSISTENT_PRINCIPAL_IDS } from './persistent-npc-memory.js';
 import { storyCardBridge } from './story-card-bridge.js';
 
-export const ELECTOR_TREATY_DEMANDS = Object.freeze({
-  elsbeth_goldmere: {
-    electorId: 'elsbeth_goldmere',
+const ELECTOR_DEMAND_SPECS = Object.freeze({
+  goldmere_elector: {
+    electorId: 'goldmere_elector',
+    characterId: 'elsbeth_goldmere',
     demandTitle: 'Goldmere Grain Tariff & Weighbridge Charter',
     clauseType: 'grain_tariff_compact',
     summary: 'Demands audited Goldmere-to-Frostgate grain tariff parity and non-seizure of merchant convoys.',
     breachRisk: 'Requisitioning merchant grain without compensation flips her ballot toward rival claimants.'
   },
-  othmar_veyrmark: {
-    electorId: 'othmar_veyrmark',
+  veyrmark_elector: {
+    electorId: 'veyrmark_elector',
+    characterId: 'othmar_veyrmark',
     demandTitle: 'Veyrmark Neutrality & Pass Guarantee',
     clauseType: 'neutrality_guarantee',
     summary: 'Demands binding assurance that Black Banner forces will not violate Veyrmark border passes.',
     breachRisk: 'Unannounced troop marches near Veyrmark immediately revoke his pledge.'
   },
-  aurelian_ix: {
-    electorId: 'aurelian_ix',
+  church_first_light: {
+    electorId: 'church_first_light',
+    characterId: 'aurelian_ix',
     demandTitle: 'Lumenhold Truce & Cathedral Law',
     clauseType: 'canonical_truce',
     summary: 'Demands lawful restraint in succession tribunals and protection of Lumenhold winter pilgrim roads.',
     breachRisk: 'Unlawful executions or broken truces collapse his ecclesiastical authentication.'
   },
-  oswin_ironholt: {
-    electorId: 'oswin_ironholt',
+  ironvale_elector: {
+    electorId: 'ironvale_elector',
+    characterId: 'oswin_ironholt',
     demandTitle: 'Ironholt Foundry & Mine Security Accord',
     clauseType: 'iron_corridor_accord',
     summary: 'Demands joint iron-corridor patrol security and mutual foundry steel quotas.',
     breachRisk: 'Corridor disruption or steel embargoes push Ironholt into Roderic Vael\'s camp.'
   },
-  mirelle_ashcombe: {
-    electorId: 'mirelle_ashcombe',
-    demandTitle: 'Blackfen Causeway Toll & Maintenance Compact',
+  western_houses: {
+    electorId: 'western_houses',
+    characterId: 'cedric_ashbourne',
+    demandTitle: 'Western Houses Causeway & Levy Charter',
     clauseType: 'causeway_charter',
-    summary: 'Demands imperial treasury contribution toward Blackfen marsh-bridge repair and watchtower pay.',
-    breachRisk: 'Leaving Blackfen infrastructure unaddressed drives Ashcombe into neutrality.'
+    summary: 'Demands imperial treasury respect for Western House levies and marsh-bridge maintenance.',
+    breachRisk: 'Ignoring Western border infrastructure drives Ashbourne into Isolde\'s bloc.'
   },
-  valric_thornwall: {
-    electorId: 'valric_thornwall',
+  northern_marches: {
+    electorId: 'northern_marches',
+    characterId: 'valric_thornwall',
     demandTitle: 'Northern Frontier Mutual Watch Pact',
     clauseType: 'frontier_watch_pact',
     summary: 'Demands clear separation of Garamov Domain watch stations from Garam Imperial garrison zones.',
     breachRisk: 'Border encroachment breaks Garam frontier solidarity.'
   },
-  tomas_veyr: {
-    electorId: 'tomas_veyr',
-    demandTitle: 'Valedorn Chancery Legal Audit & Seal Verification',
+  chartered_cities: {
+    electorId: 'chartered_cities',
+    characterId: 'lysa_quill',
+    demandTitle: 'Valedorn Chartered Cities Legal Audit & Toll Charter',
     clauseType: 'legal_audit_warrant',
-    summary: 'Demands corroborated evidence on King Aldric III\'s final writ before authenticating any crown claim.',
-    breachRisk: 'Suppressing the Seals Inquiry blocks his chancery counter-seal.'
+    summary: 'Demands corroborated evidence on King Aldric III\'s final writ and stable guild customs before authenticating any crown claim.',
+    breachRisk: 'Suppressing the Seals Inquiry or raising arbitrary tariffs blocks guild authentication.'
   }
+});
+
+export const ELECTOR_TREATY_DEMANDS = Object.freeze({
+  ...ELECTOR_DEMAND_SPECS,
+  // Preserve character-ID lookup aliases for backward compatibility
+  elsbeth_goldmere: ELECTOR_DEMAND_SPECS.goldmere_elector,
+  othmar_veyrmark: ELECTOR_DEMAND_SPECS.veyrmark_elector,
+  aurelian_ix: ELECTOR_DEMAND_SPECS.church_first_light,
+  oswin_ironholt: ELECTOR_DEMAND_SPECS.ironvale_elector,
+  cedric_ashbourne: ELECTOR_DEMAND_SPECS.western_houses,
+  mirelle_ashcombe: ELECTOR_DEMAND_SPECS.western_houses,
+  valric_thornwall: ELECTOR_DEMAND_SPECS.northern_marches,
+  lysa_quill: ELECTOR_DEMAND_SPECS.chartered_cities,
+  tomas_veyr: ELECTOR_DEMAND_SPECS.chartered_cities
 });
 
 /**
@@ -418,6 +439,18 @@ export function castGreatGatheringRollCall(sim, options = {}) {
     };
   }
 
+  const currentDayCheck = Math.max(1, Math.floor(Number(sim.state.meta?.totalDaysElapsed || 0)) + 1);
+  const lastRollCallDay = Number(sim.state.politics?.lastGreatGatheringRollCallDay || 0);
+  if (!options.previewOnly && lastRollCallDay > 0 && (currentDayCheck - lastRollCallDay) < 3) {
+    const waitDays = 3 - (currentDayCheck - lastRollCallDay);
+    return {
+      ok: false,
+      cooldownActive: true,
+      waitDays,
+      reason: `The Great Gathering conclave requires ${waitDays} more day(s) of chancery recess before calling another formal roll call.`
+    };
+  }
+
   const stanceId = COUNCIL_STANCES.some(s => s.id === options.stanceId) ? options.stanceId : 'sovereign_law';
   const card = options.evidenceCardId ? storyCardBridge.getCardById?.(options.evidenceCardId) || null : null;
   const cardHaystack = `${card?.title || ''} ${card?.entry || ''}`.toLowerCase();
@@ -462,6 +495,7 @@ export function castGreatGatheringRollCall(sim, options = {}) {
   const currentDay = Math.max(1, Math.floor(Number(sim.state.meta?.totalDaysElapsed || 0)) + 1);
 
   if (!options.previewOnly) {
+    if (sim.state.politics) sim.state.politics.lastGreatGatheringRollCallDay = currentDay;
     for (const pid of ['aurelian_ix', 'elsbeth_goldmere', 'othmar_veyrmark', 'isolde_valemont']) {
       if (PERSISTENT_PRINCIPAL_IDS.includes(pid)) {
         recordPrincipalMemory(sim.state, pid, {
