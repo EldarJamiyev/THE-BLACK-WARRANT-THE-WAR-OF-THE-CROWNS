@@ -10,7 +10,7 @@ The four-stage sequence retained in the original profile register is a minimum s
 
 ## 1. Coverage and narrative standard
 
-The current runtime population is **100 characters: 88 canonical character records plus 12 regional leaders**. The literary profile module now covers all 100 identities, while retaining Vane Garamov’s separate profile for his special persistent-NPC path. The 23 registered viewpoint chapters cover 20 distinct viewpoint characters and 301,075 recorded words; that is substantial coverage, not a claim that every NPC has a complete viewpoint manuscript.
+The current runtime population is **100 characters: 88 canonical character records plus 12 regional leaders**. The literary profile module now covers all 100 identities, while retaining Vane Garamov’s separate profile for his special persistent-NPC path. The 24 registered viewpoint chapters cover 21 distinct viewpoint characters and 312,729 recorded words; that is substantial coverage, not a claim that every NPC has a complete viewpoint manuscript.
 
 The existing principal and major journeys remain in [Character Journey Expansion](./character-journey-expansion.md) and the linked [viewpoint chapters](./chapters/README.md). The 82 additional profile journeys below close the previous runtime-literary coverage gap. The new test checks all 100 canonical and regional IDs against the literary profile registry.
 

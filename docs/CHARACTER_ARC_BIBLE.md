@@ -177,6 +177,17 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 
 **Never:** transfer the treasury, castellan, command, medical, intelligence or sovereign remit to Harlan; treat a missing signature as proof of theft; turn a delayed movement into betrayal; convert an estimate into a delivery; or present his private history as shared NPC knowledge.
 
+### Ysabet Marlowe
+**Anchor:** Lord Treasurer of Blackthorne Keep; audits treasury revenues, silver minting, payroll and family compact accounts. Her recorded fear is draining the Domain mint before winter grain bills settle. Her independent aim is to expand Domain solvency without oppressing Blackthorne's burghers. She refuses unrecorded royal loans and crooked bullion coinage.
+
+**Arc:** a working household that teaches the difference between a promise and a payment → family fracture over an incomplete guarantee → mint and ledger work, where a copied category can injure someone who did not make the error → the small sum nobody wants to claim → an honest deficit that cannot be hidden by relabelling a pledge → professional friction and respect across quartermaster, castellany, medical, civil and strategic offices → precision made humane without sacrificing the record.
+
+**Question:** Can she protect the Domain's solvency without turning the people the treasury serves into entries she is willing to leave waiting?
+
+**Completed viewpoint:** [23 — Ysabet Marlowe: The Silver Before Winter](../manuscript/character-development/chapters/23-ysabet-marlowe-the-silver-before-winter.md), 11,654 words. The pre-campaign chapter adds no House Marlowe, exact age or date, current affair, culprit for the small discrepancy, exact financial total or campaign/elector outcome.
+
+**Never:** count a pledge as received coin; treat an unexplained variance as proof of theft; call a proposed schedule an accepted contract; merge the treasurer's authority with Harlan's quartermaster work, Garran's castellany, Elowen's medicine, Aliya's civil Writ, Lucien's strategic counsel or Eldar's sovereignty; or let a private history become shared NPC knowledge.
+
 ## Wider 100-character coverage
 
 Every registered character must receive a proportionate identity record: verified biography and livelihood; a personal objective beyond pleasing/opposing Eldar; at least one relationship; distinct speech and social register; a daily-life concern affected by material conditions; credible reasons to agree, refuse, negotiate or remain neutral; explicit knowledge and chronology boundaries.

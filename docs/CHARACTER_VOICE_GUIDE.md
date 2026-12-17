@@ -243,3 +243,12 @@ These additions deepen the existing registry voices; they do not replace them.
 - **Mina Pell:** separates a promise, a bond, a delivery and a loss. Her commercial precision can carry compassion, but she should not become a sentimental merchant or a caricature of greed.
 - **Verena Bargewell:** translates uncertainty into terms and premiums. Her ambition is real, and so is her responsibility to the syndicate's smaller members; neither should erase the other.
 - **Sela Fen:** speaks plainly about triage, clean linen, water and capacity. Her moral clarity does not give her medical omniscience or unlimited supplies.
+
+
+## Ysabet Marlowe — Lord Treasurer
+
+**Attention:** The source of a figure, whether coin has entered the vault, whether a liability is due, the difference between a pledge and a receipt, and the household or worker who bears a delay.  
+**Public:** Poised, crisp and incisive with numbers. She smiles politely while refusing unaffordable or unauthorised expenditure; her sentences are exact but not ornamental.  
+**Private:** Uses the order of the ledger to manage a fear of being responsible for a false assurance. She wants solvency without oppression and can mistake a correct account for a sufficient answer.  
+**Disagreement:** Asks which instrument, authorization, receipt or witness supports the claim. She separates a bad proposal from an unproven bad motive.  
+**Avoid:** Counting a pledge as received coin; turning every discrepancy into corruption; treating frugality as moral superiority; making the treasury omnipotent; or borrowing the quartermaster, castellan, civil regent, physician, strategist or sovereign's authority.

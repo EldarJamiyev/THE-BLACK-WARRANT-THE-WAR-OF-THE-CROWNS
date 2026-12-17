@@ -191,7 +191,9 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ? 'manuscript/character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md'
       : characterId === 'harlan_wycliffe'
         ? 'manuscript/character-development/chapters/22-harlan-wycliffe-the-weight-behind-the-load.md'
-        : null,
+        : characterId === 'ysabet_marlowe'
+          ? 'manuscript/character-development/chapters/23-ysabet-marlowe-the-silver-before-winter.md'
+          : null,
     supplementalHistoryDocument: HISTORY_XXIII_IDS.has(characterId)
       ? HISTORY_XXIII_DOCUMENT
       : HISTORY_XXIV_IDS.has(characterId)

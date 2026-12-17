@@ -227,3 +227,7 @@ For every story above, the implementation must record:
 7. What remains unresolved and who has authority to resolve it.
 
 A story is not complete because it has been added to this proposal. It becomes playable only when the existing event and memory architecture implements the choice and its consequences.
+
+### Ysabet Marlowe — full-length scene dramatization
+
+The Small Sum Nobody Wants to Claim is developed in [23 — The Silver Before Winter](../chapters/23-ysabet-marlowe-the-silver-before-winter.md). The viewpoint preserves all three possible explanations for the discrepancy—clerical error, category confusion or concealment—because the surviving evidence does not decide among them. The interim payment is tied to a properly identified source and does not close the final accounting. No culprit, theft finding or surplus is invented.

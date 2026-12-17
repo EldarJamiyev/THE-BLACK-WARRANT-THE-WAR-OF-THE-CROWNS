@@ -166,3 +166,8 @@ Six additional canon-bounded journey records route to the [Peak Six character bi
 ## Harlan Wycliffe — completed viewpoint biography
 
 [**22 — The Weight Behind the Load**](../chapters/22-harlan-wycliffe-the-weight-behind-the-load.md) is a full-length, pre-campaign biography for the existing Lord Quartermaster and Great Survey Keeper. It develops his family work-yard formation, the distinction between a copied tally and an inspected fact, Great Survey custody, and the professional boundaries between his work and the treasury, castellany, medical, command, intelligence and civil offices. It is registered among completed viewpoint chapters; the chapter's private history is not injected into live NPC knowledge.
+
+
+## Ysabet Marlowe — completed viewpoint biography
+
+[**23 — The Silver Before Winter**](../chapters/23-ysabet-marlowe-the-silver-before-winter.md) is an 11,654-word pre-campaign biography for the existing Lord Treasurer of Blackthorne Keep. It develops her working-family origin, formative account-keeping, an incomplete family guarantee, early mint work, a completed adult courtship, the unresolved small-sum audit and the honest-deficit scene. Its Harlan–Ysabet encounter is the complementary viewpoint of the existing account review, not a second event. Treasury and quartermaster authority remain separate; all private family history stays outside live NPC knowledge.

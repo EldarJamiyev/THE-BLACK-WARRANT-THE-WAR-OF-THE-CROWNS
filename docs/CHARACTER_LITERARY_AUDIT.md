@@ -180,7 +180,7 @@ Veyra Sorn now has a 10,578-word third-person-limited viewpoint chapter, [Veyra 
 - The 82 previously unprofiled registry characters now receive individual canon-bounded profiles assembled from their existing role, public stance, political goal, recorded fear, rivalry, red lines and voice profile.
 - Every extended profile now carries relationship lenses and a four-stage journey sequence: ordinary work, pressure, choice and aftermath.
 - The complete [100-character journey register](../manuscript/character-development/complete-ensemble-journeys.md), [relationship consequence architecture](../manuscript/character-development/relationship-consequence-architecture.md) and [13-polity campaign expansion](../manuscript/character-development/faction-and-campaign-storyline-expansion.md) have been expanded to interlock the wider cast.
-- The viewpoint register now contains **23 chapter files, 20 distinct viewpoint characters and 301,075 whitespace-delimited words**. This is not 100 viewpoint manuscripts and must not be presented as such.
+- The viewpoint register now contains **24 chapter files, 21 distinct viewpoint characters and 312,729 whitespace-delimited words**. This is not 100 viewpoint manuscripts and must not be presented as such.
 
 ### Runtime integration
 
@@ -263,3 +263,14 @@ This adds subjective depth to seven established relationships and institutional 
 - The chapter does not add named family NPCs, exact dates or ages, a romance, a secret faction, new deliveries, route permissions, Survey boundaries, military figures, campaign events, relationship deltas or runtime memories. The existing Volume XXIV Harlan–Ysabet route-and-repair scene remains intact and undated relative to this biography.
 
 **Evidence boundary:** The exact word count and integration tests establish structural completion, not proof of literary superiority. Editorial reading and actual campaign playthrough remain necessary to assess long-running dramatic payoff.
+
+
+## 18 December 2026 — Ysabet Marlowe full-length biography and treasury-history dramatization
+
+- Added [23 — The Silver Before Winter](../manuscript/character-development/chapters/23-ysabet-marlowe-the-silver-before-winter.md), an 11,654-word pre-campaign, third-person-limited biography for the existing Lord Treasurer of Blackthorne Keep.
+- The chapter follows Ysabet from a working household that teaches the difference between a promise and a payment through family fracture, mint and ledger work, professional advancement, an adult courtship that ends by mutual choice, the Small Sum Nobody Wants to Claim and the Honest Deficit.
+- It adds a complementary view of the existing Harlan–Ysabet account review, and develops bounded professional relationships with Eldar, Harlan, Garran, Elowen, Aliya, Lucien and the Valedorn ambassadors.
+- Registered and routed the chapter through the existing per-character biography pointer; added exact-count, viewpoint and role regressions; updated the relationship and voice guidance. The biography is authorial context, not shared NPC knowledge.
+- No House Marlowe, named family NPCs, exact ages/dates, current affair, discrepancy culprit, financial totals, taxes, loans, deliveries, Elector votes, permanent policy, relationship delta or campaign outcome is created.
+
+**Evidence boundary:** Chapter length and integration tests establish structural completion, not proof of literary superiority. Editorial review and actual campaign playthrough remain necessary.

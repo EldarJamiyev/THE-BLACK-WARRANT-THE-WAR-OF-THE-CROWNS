@@ -256,3 +256,8 @@ The cycle can branch. A household that chooses early delivery may later face a t
 - Preserve the Black Banner's established force accounting and the Lost Brotherhood's separate identity.
 - Do not create an unrecorded death, battle, casualty, betrayal, weapon, title or family tie.
 - Carry every implemented choice into the existing event, relationship, logistics, memory and chronicle systems; do not make these chapters a parallel state engine.
+
+
+#### Ysabet Marlowe — full-length viewpoint companion
+
+The Honest Deficit is dramatized in [23 — The Silver Before Winter](../chapters/23-ysabet-marlowe-the-silver-before-winter.md). The chapter keeps cash, receivables, pledges, forecasts and accepted schedules distinct. It shows a negotiated change to the sequence of a valid winter contract without pretending that the pledge has already been received, that a supplier has waived an obligation or that a permanent treasury rule has been created.

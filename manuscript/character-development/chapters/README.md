@@ -31,8 +31,9 @@ A chapter is registered as complete only when its current file exists on main, e
 | [20 — Veyra Sorn — The Ashen Voice](./20-veyra-sorn-the-ashen-voice.md) | Veyra Sorn | 10,578 | complete |
 | [21 — Lady Maerwynn Solmere — The Silence in the Seal](./21-maerwynn-solmere-the-silence-in-the-seal.md) | Maerwynn Solmere | 12,223 | complete |
 | [22 — Harlan Wycliffe — The Weight Behind the Load](./22-harlan-wycliffe-the-weight-behind-the-load.md) | Harlan Wycliffe | 11,141 | complete |
+| [23 — Ysabet Marlowe — The Silver Before Winter](./23-ysabet-marlowe-the-silver-before-winter.md) | Ysabet Marlowe | 11,654 | complete |
 
-**Current register total:** 23/23 files meet the 10,001-word minimum; **301,075** whitespace-delimited words across the 23 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 24/24 files meet the 10,001-word minimum; **312,729** whitespace-delimited words across the 24 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 ## Canon and editorial controls
 
@@ -63,6 +64,10 @@ A word-count pass is a structural gate, not a literary-quality certificate. Ever
 ## Harlan Wycliffe — full-length viewpoint completion
 
 [22 — The Weight Behind the Load](./22-harlan-wycliffe-the-weight-behind-the-load.md) is an 11,141-word pre-campaign, third-person-limited chapter for the existing Lord Quartermaster and Great Survey Keeper. It develops his working household background, his formative error with a copied feed tally, his care of the fourteen survey sheets and 121 principal pillar ledgers, and his professional relationships with Garran Holt, Ysabet Marlowe, Mistress Elowen, Banner officers, Odran Voss, Lucien Veyne and Aliya Jamiyeva. It preserves the separate treasury, castellany, command, medical, intelligence and civil authorities; no family NPCs are registered, exact age or date is assigned, and no campaign state, delivery, route, survey boundary or relationship score is changed.
+
+## Ysabet Marlowe — full-length viewpoint completion
+
+[23 — The Silver Before Winter](./23-ysabet-marlowe-the-silver-before-winter.md) is an 11,654-word pre-campaign, third-person-limited chapter for the existing Lord Treasurer of Blackthorne Keep. It develops her modest household background, family fracture over an incomplete guarantee, early mint and ledger work, completed adult courtship, the evidence-bounded small-sum discrepancy and the honest-deficit scene. It deepens her professional relationships with Eldar, Harlan, Garran, Elowen, Aliya, Lucien and the Valedorn ambassadors without merging their offices or deciding political outcomes. It creates no named family NPCs, House Marlowe, exact date or age, current affair, culprit, financial total, vote or campaign event. Private history remains authorial context rather than shared NPC knowledge.
 
 ## Counting method
 

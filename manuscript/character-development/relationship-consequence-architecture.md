@@ -350,3 +350,20 @@ Keep each office distinct. The Chartered Cities are not a single-minded faction;
 | Sela ↔ Elowen / Corvin | Separate medical institutions share constraints of capacity, cleanliness and judgement. | No shared apprenticeship, conspiracy or authority transfer. |
 
 The four Grey Linen viewpoints are one shipment, not four separate events. The characters' private interpretations remain viewpoint-specific. Future relationship changes still require a witnessed event, a credible knowledge path, participant-specific interpretation, persistent memory and observable follow-through.
+
+
+## Ysabet Marlowe — treasury relationships and the cost of an honest account
+
+[**23 — The Silver Before Winter**](./chapters/23-ysabet-marlowe-the-silver-before-winter.md) dramatizes Ysabet's existing Lord Treasurer role and the recorded fear of draining the mint before winter grain bills settle. The chapter adds no relationship axis or automatic value changes.
+
+| Relationship | Authored pressure | Continuing boundary |
+|---|---|---|
+| Ysabet ↔ Eldar | Treasury candour gives the sovereign a usable account of receipts, obligations, reserves and uncertainty. | Ysabet advises and audits; Eldar retains sovereign authority and his binding honour/peak-human canon. |
+| Ysabet ↔ Harlan | A shared account review distinguishes transport capacity from funding and authorization. | The two viewpoint accounts describe the same professional review; no duplicate event or transfer of office. |
+| Ysabet ↔ Garran | Security maintenance and keep operations require a clear distinction between current condition and authorized expenditure. | Garran remains Castellan and Chief Steward; Ysabet does not command gate security. |
+| Ysabet ↔ Elowen | Medical need must be represented accurately without replacing clinical judgement with treasury classification. | Elowen retains triage and medical authority; Ysabet promises no treatment or recovery. |
+| Ysabet ↔ Aliya | Civil notices need to distinguish an approved intention from a funded or completed action. | Aliya retains the Standing Regency Writ; marriage does not merge civil and treasury powers. |
+| Ysabet ↔ Lucien | Strategic comparisons need usable constraints while preserving the difference between resource, forecast and pledge. | Lucien retains strategic counsel, not treasury or intelligence-source authority. |
+| Ysabet ↔ Valedorn ambassadors | Their lavish ceremonial expectations create professional rivalry over the classification of gifts and obligations. | No bribery, secret allegiance, wrongdoing or Elector vote is established. |
+
+The small-sum discrepancy remains unresolved as to cause; a record can support an interim remedy without identifying a culprit. The honest-deficit scene changes a delivery sequence only by agreement and does not turn a pledge into a receipt. Future relationship movement still requires witnessed events, individual knowledge, interpretation, choice, memory and later observable behaviour.
