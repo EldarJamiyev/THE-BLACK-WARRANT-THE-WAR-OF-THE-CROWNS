@@ -652,7 +652,11 @@ export const INITIAL_DIRECTED_EDGES = Object.freeze([
 
   // Marcher League Internal Web
   { fromId: 'valric_thornwall', toId: 'dragomir_vukovic', trust: 78, loyalty: 80, affection: 56, respect: 84, fear: 14, rivalry: 14, bondType: 'league_cofounders', reason: 'Co-founders defending Marcher League frontier autonomy' },
-  { fromId: 'dragomir_vukovic', toId: 'cedric_ashbourne', trust: 36, loyalty: 34, affection: 22, respect: 54, fear: 26, rivalry: 64, bondType: 'league_fracture', reason: 'Distrusts Ashbourne\'s growing alignment with Queen Isolde at Valedorn' }
+  { fromId: 'dragomir_vukovic', toId: 'cedric_ashbourne', trust: 36, loyalty: 34, affection: 22, respect: 54, fear: 26, rivalry: 64, bondType: 'league_fracture', reason: 'Distrusts Ashbourne\'s growing alignment with Queen Isolde at Valedorn' },
+
+  // Grey Pennon command relationship: Berric retains company command; Deren verifies and recommends.
+  { fromId: 'deren_kaust', toId: 'berric_kest', trust: 76, loyalty: 82, affection: 18, respect: 86, fear: 8, rivalry: 6, bondType: 'company_second_in_command', reason: 'Deren is Grey Pennon’s senior contract and muster officer; Berric retains final contract and deployment authority' },
+  { fromId: 'berric_kest', toId: 'deren_kaust', trust: 78, loyalty: 70, affection: 18, respect: 84, fear: 6, rivalry: 4, bondType: 'company_commander_muster_steward', reason: 'Berric relies on Deren’s verified muster and contract reviews while retaining command of Grey Pennon' }
 ]);
 
 const INITIAL_DIPLOMATIC_PACTS = Object.freeze([
