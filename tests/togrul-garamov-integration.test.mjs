@@ -307,7 +307,7 @@ test('Toğrul and Kael are chosen brothers, not blood or adoptive kin, with emot
   assert.equal(togrul.relationshipBond.partnerId, 'kael_draven');
   assert.match(togrul.affectProfile.presentation, /never smiles, laughs/i);
   assert.match(togrul.affectProfile.painPerception, /no physical pain sensation/i);
-  assert.match(togrul.affectProfile.painPerception, /blood loss.*shock.*fatigue/i);
+  assert.match(togrul.affectProfile.painPerception, /bleeding.*shock.*fatigue/i);
   assert.match(kael.affectProfile.presentation, /emotionally flat/i);
   assert.match(kael.affectProfile.provocation, /deliberate.*dry/i);
   assert.match(VOICE_PROFILES.togrul_garamov.voice, /blank wall/i);

@@ -1182,6 +1182,10 @@ export function synthesizeOfflineDialogue(packet) {
   const isNarrate = rpMode === 'narrate';
   const isActionOnly = rpMode === 'do' || (rawPrompt.startsWith('*') && rawPrompt.endsWith('*') && !rawPrompt.slice(1, -1).includes('"'));
   const hasQuestion = rawPrompt.includes('?') || /^(who|what|where|when|why|how|will|do|are|can)\b/i.test(low);
+  const isChosenBrotherhoodQuestion = Boolean(pairReference)
+    && hasQuestion
+    && /\b(brother|brothers|brotherhood|blood|family|friend|friendship|bond|relationship|choice|chosen)\b/.test(low);
+  const hasExplicitThreatAction = /\b(war|kill|blade|sword|hang|crush|siege|march|army|banner|force|warn|threat|burn|execute|seize|spill|murder|attack|slay|behead)\b/.test(low);
   const hasDisrespect = /\b(fool|coward|weak|pathetic|idiot|beggar|dog|traitor|worthless|shut up|kneel|grovel|incompetent|liar)\b/.test(low);
   const hasThreat = /\b(war|kill|blade|sword|hang|crush|siege|march|army|banner|force|warn|threat|blood|burn|execute|seize)\b/.test(low) || stanceId === 'black_warrant';
   const hasPromiseOffer = /\b(i promise|i swear|you have my word|i pledge|on my honour|i guarantee|by day \d+)\b/.test(low);
@@ -1293,7 +1297,7 @@ export function synthesizeOfflineDialogue(packet) {
       ]
     };
   }
-  if (pairReference && !isNarrate && !hasDisrespect && !hasThreat && !hasPromiseOffer && !hasSecretOrBetray && !hasGrainTrade && !hasCrownOrElector) {
+  if (isChosenBrotherhoodQuestion && !isNarrate && !hasDisrespect && !hasExplicitThreatAction && !hasPromiseOffer && !hasSecretOrBetray && !hasGrainTrade && !hasCrownOrElector) {
     reactionIntent = 'chosen_brotherhood_reference';
     emotionPrimary = 'flat_composure';
     intensity = 0.2;
