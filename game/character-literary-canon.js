@@ -2468,7 +2468,7 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     "id": "pale_marshal",
     "name": "The Pale Marshal",
     "tier": "major",
-    "narrativeFunction": "Commander of the Ancient Ashen Host (ancient_threat) in hollow_crown / hollow_crown_citadel; develop the person beyond the office without changing that office.",
+    "narrativeFunction": "Commander of the Severed Legions (ancient_threat) in hollow_crown / hollow_crown_citadel; develop the person beyond the office without changing that office.",
     "anchors": [
       "Disciplined field strategist tied by scattered reports to Vhalzareth's remote eastern passes.",
       "The registry records The Pale Marshal as ancient_threat in hollow_crown / hollow_crown_citadel; details not stated in authoritative sources remain unresolved."
