@@ -69,20 +69,25 @@ test('four new characters initialize independent memory, schedules and autonomou
   }
 });
 
-test('Grey Pennon is separately persisted and excluded from existing force totals', () => {
+test('Grey Pennon preserves Berric Kest command and has no invented fixed strength', () => {
   assert.equal(GREY_PENNON_COMPANY.id, 'grey_pennon_company');
-  assert.equal(GREY_PENNON_COMPANY.enrolledPersonnel, 120);
-  assert.equal(GREY_PENNON_COMPANY.deployableFighters, 96);
-  assert.equal(GREY_PENNON_COMPANY.supportPersonnel, 24);
+  assert.equal(GREY_PENNON_COMPANY.commanderId, 'berric_kest');
+  assert.equal(GREY_PENNON_COMPANY.contractMusterOfficerId, 'deren_kaust');
+  assert.equal(GREY_PENNON_COMPANY.hasFixedStandingStrength, false);
   assert.equal(GREY_PENNON_COMPANY.statusAtCampaignStart, 'uncontracted');
   assert.equal(GREY_PENNON_COMPANY.countsTowardPolityStandingArmy, false);
   assert.equal(GREY_PENNON_COMPANY.countsTowardMarcherStandingArmy, false);
   assert.equal(GREY_PENNON_COMPANY.countsTowardBlackBanner, false);
+  assert.ok(CANON_CHARACTERS.some(character => character.id === 'berric_kest'));
+
   const sim = new GameSimulation({ seed: 20261218 });
   const state = sim.state.livingRealm.independentCompanies.grey_pennon_company;
   assert.equal(state.status, 'uncontracted');
+  assert.equal(state.personnel.enrolled, null);
+  assert.equal(state.personnel.deployableFighters, null);
+  assert.equal(state.personnel.supportPersonnel, null);
   assert.equal(state.activeContracts.length, 0);
-  assert.equal(state.pendingContracts.length, 0);
+  assert.equal(state.pendingOffers.length, 0);
   assert.equal(state.finances.openingBalanceSM, null);
 
   // Existing schema-v4 saves without the new ledger must be hydrated without losing other state.
@@ -91,16 +96,17 @@ test('Grey Pennon is separately persisted and excluded from existing force total
   const hydrated = migrateSaveStateToV4(olderV4, sim.graph);
   assert.equal(hydrated.livingRealm.independentCompanies.grey_pennon_company.status, 'uncontracted');
 
-  // Existing contract/payment fields and pending conditional offers must survive migration and compaction.
-  state.pendingContracts.push({
+  // Existing company data and pending offers must survive migration and compaction.
+  state.pendingOffers.push({
     id: 'legacy_conditional_offer',
-    status: 'conditional',
-    routeApproval: 'awaiting survey'
+    status: 'awaiting_verification_and_commander_review',
+    approvalAuthority: 'berric_kest',
+    active: false
   });
   state.finances.availableBalanceSM = 75;
   const beforeMigration = structuredClone(sim.state);
   const migrated = migrateSaveStateToV4(beforeMigration, sim.graph);
-  assert.equal(migrated.livingRealm.independentCompanies.grey_pennon_company.pendingContracts[0].id, 'legacy_conditional_offer');
+  assert.equal(migrated.livingRealm.independentCompanies.grey_pennon_company.pendingOffers[0].id, 'legacy_conditional_offer');
   assert.equal(migrated.livingRealm.independentCompanies.grey_pennon_company.finances.availableBalanceSM, 75);
   const roundTrip = expandSnapshotObject(compactSnapshotObject(migrated));
   assert.deepEqual(roundTrip.livingRealm.independentCompanies, migrated.livingRealm.independentCompanies);
@@ -121,9 +127,11 @@ test('each new character has a three-stage authored journey with three choices p
   const derenFinal = AUTHORED_EVENT_EXPANSION.find(item => item.chainId === 'grey_pennon_contract_muster' && item.stage === 3);
   assert.ok(derenFinal.choices.every(choice => choice.effects.independentCompanyDelta?.companyId === 'grey_pennon_company'));
   assert.ok(derenFinal.choices.every(choice => choice.effects.bannerMorale === undefined));
-  assert.ok(derenFinal.choices.slice(0, 2).every(choice => choice.effects.independentCompanyDelta.status === 'negotiating'));
-  assert.ok(derenFinal.choices.slice(0, 2).every(choice => choice.effects.independentCompanyDelta.pendingContracts?.[0]?.status === 'conditional'));
-  assert.ok(derenFinal.choices.slice(0, 2).every(choice => choice.effects.independentCompanyDelta.activeContracts?.length === 0));
+  assert.ok(derenFinal.choices.every(choice => choice.effects.independentCompanyDelta.status === 'uncontracted'));
+  assert.ok(derenFinal.choices.slice(0, 2).every(choice => choice.effects.independentCompanyDelta.pendingOffers?.[0]?.status === 'awaiting_verification_and_commander_review'));
+  assert.ok(derenFinal.choices.slice(0, 2).every(choice => choice.effects.independentCompanyDelta.pendingOffers?.[0]?.approvalAuthority === 'berric_kest'));
+  assert.ok(derenFinal.choices.slice(0, 2).every(choice => choice.effects.independentCompanyDelta.pendingOffers?.[0]?.active === false));
+  assert.ok(derenFinal.choices.every(choice => choice.effects.independentCompanyDelta.activeContracts?.length === 0));
 });
 
 test('the nine appended Story Cards preserve original positions and stable generated IDs', () => {
