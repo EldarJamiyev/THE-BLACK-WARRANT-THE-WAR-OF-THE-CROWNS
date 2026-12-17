@@ -542,12 +542,12 @@ export const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
   },
   {
     id: 'deren_kaust', polityId: 'marcher', locationId: 'thornwall_keep',
-    traits: { ambition: 58, honor: 76, cruelty: 12, pragmatism: 92, paranoia: 54, piety: 28, martial: 88, diplomacy: 66 },
-    voiceProfile: { register: 'Free-Company Captain', cadence: 'Clipped, roster-led, operational', formality: 'contract_military', forbiddenTone: 'Black Banner language or claims to sovereign command' },
+    traits: { ambition: 52, honor: 78, cruelty: 8, pragmatism: 94, paranoia: 46, piety: 28, martial: 76, diplomacy: 68 },
+    voiceProfile: { register: 'Grey Pennon Contract & Muster Steward', cadence: 'Clipped, evidence-led, operational', formality: 'contract_military', forbiddenTone: 'Claims of company command or unverified troop strength' },
     goals: [
-      { id: 'survival', weight: 94, label: 'Keep Grey Pennon supplied, paid and fit for its declared roster' },
-      { id: 'wealth', weight: 86, label: 'Secure only contracts whose terms can be funded and delivered' },
-      { id: 'loyalty_duty', weight: 82, label: 'Protect company personnel and enforce the agreed contract terms' }
+      { id: 'survival', weight: 94, label: 'Keep Grey Pennon muster, equipment and provisions accurately verified' },
+      { id: 'wealth', weight: 86, label: 'Prepare only deliverable contract recommendations for Berric Kest' },
+      { id: 'loyalty_duty', weight: 84, label: 'Protect company personnel while respecting Berric Kest’s final command authority' }
     ]
   }
 ]);
