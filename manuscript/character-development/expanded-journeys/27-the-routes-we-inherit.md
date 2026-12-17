@@ -4,7 +4,7 @@
 **Chronology:** Pre-campaign. Exact dates and individual ages remain intentionally unassigned.  
 **Status:** Authored supplementary history for existing character identities; not a new campaign-state layer.
 
-These histories develop private lives behind public offices. They do not add characters to the cognitive registry, create a new faction, change a title, alter a force total, or turn a professional disagreement into a feud. Several scenes share one modest commercial episode—the delayed Grey Linen Charter—but each viewpoint is limited to what that character could have known. The characters did not gather as one council, and none possesses the complete account.
+These histories develop private lives behind public offices. They do not add characters to the cognitive registry, create a new faction, change a title, alter a force total, or turn a professional disagreement into a feud. Several scenes share one modest commercial episode—the delayed Grey Linen Charter—but each viewpoint is limited to what that character could have known. The four Grey Linen viewpoints are one shared historical shipment viewed from four limited perspectives; they do not establish that the four characters met or knew the full account. The characters did not gather as one council, and none possesses the complete account.
 
 ## 1. Renna Vale — The Stone That Would Not Be Hurried
 
