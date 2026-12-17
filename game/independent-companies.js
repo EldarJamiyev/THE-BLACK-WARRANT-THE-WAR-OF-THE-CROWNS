@@ -1,21 +1,21 @@
 /**
- * Independent-company baseline kept separate from every polity army and the Black Banner.
- * The opening roster is a company muster, not a new garrison or standing-army increment.
+ * Grey Pennon is an existing independent free company in canon, led by Berric Kest.
+ * This state layer records its contracts and verified musters without inventing a
+ * permanent strength or adding personnel to any polity army or the Black Banner.
  */
 export const GREY_PENNON_COMPANY = Object.freeze({
   id: 'grey_pennon_company',
   name: 'Grey Pennon Company',
-  commanderId: 'deren_kaust',
+  commanderId: 'berric_kest',
+  contractMusterOfficerId: 'deren_kaust',
   organizationalType: 'independent_free_company',
   homeLocationId: 'thornwall_keep',
-  enrolledPersonnel: 120,
-  deployableFighters: 96,
-  supportPersonnel: 24,
   statusAtCampaignStart: 'uncontracted',
+  hasFixedStandingStrength: false,
   countsTowardPolityStandingArmy: false,
   countsTowardMarcherStandingArmy: false,
   countsTowardBlackBanner: false,
-  authorityBoundary: 'Deren Kaust commands only Grey Pennon personnel. The company has no authority over Thornwall Keep, Marcher League forces, imperial armies or the Black Banner.'
+  authorityBoundary: 'Berric Kest commands Grey Pennon and retains final contract and deployment authority. Deren Kaust verifies musters and terms, and may command a detachment only when Berric delegates it. The company has no authority over Thornwall Keep, Marcher League forces, imperial armies or the Black Banner.'
 });
 
 export function createInitialIndependentCompanyState() {
@@ -25,9 +25,11 @@ export function createInitialIndependentCompanyState() {
       status: 'uncontracted',
       locationId: GREY_PENNON_COMPANY.homeLocationId,
       personnel: {
-        enrolled: GREY_PENNON_COMPANY.enrolledPersonnel,
-        deployableFighters: GREY_PENNON_COMPANY.deployableFighters,
-        supportPersonnel: GREY_PENNON_COMPANY.supportPersonnel
+        enrolled: null,
+        deployableFighters: null,
+        supportPersonnel: null,
+        lastVerifiedMusterId: null,
+        lastVerifiedMusterDay: null
       },
       finances: {
         openingBalanceSM: null,
@@ -36,12 +38,12 @@ export function createInitialIndependentCompanyState() {
         lastAuditedDay: null
       },
       activeContracts: [],
-      pendingContracts: [],
+      pendingOffers: [],
       completedContracts: [],
       lastMuster: {
         day: 1,
-        status: 'recorded_baseline',
-        note: 'Opening roster is a declared company muster; no active contract or verified opening cash balance is assumed.'
+        status: 'not_verified',
+        note: 'Grey Pennon has no fixed standing strength. No opening personnel total or active contract is assumed; each deployment requires a dated, verified muster.'
       }
     }
   };
