@@ -10,8 +10,8 @@
 
 ## 1. Identity & Adversary Collision Controls
 - **Proposed Role:** Hostile warlord and defeated enemy of Eldar.
-- **Canon Collisions:** Modern `Ashen Empire` (`Darius Varkhan`), Ancient `Ashen Host` (`Vhalzareth`), and `docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md`.
-- **Mandatory Control:** Do **NOT** assign Kharzug to the Ashen Empire, the Ancient Ashen Host, the Eastern Steppe, or any existing adversary network without independent primary evidence. `"Iron Wolf"` remains an unverified epithet, not a faction.
+- **Canon Collisions:** Modern `Ashen Empire` (`Darius Varkhan`), Ancient `Severed Legions` (`Vhalzareth`), and `docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md`.
+- **Mandatory Control:** Do **NOT** assign Kharzug to the Ashen Empire, the Severed Legions, the Eastern Steppe, or any existing adversary network without independent primary evidence. `"Iron Wolf"` remains an unverified epithet, not a faction.
 
 ## 2. Chronology & Unresolved Fields
 - **Birth / Death Date, Place, Cause:** `unassigned_unresolved` across all four fields.
