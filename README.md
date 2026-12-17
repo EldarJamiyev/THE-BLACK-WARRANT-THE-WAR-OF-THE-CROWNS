@@ -821,7 +821,7 @@ The opening is deliberately a moment of uncertainty, not a completed political s
 | **Why did Aldric III die?** | The King's illness is real, but irregularities in the final hours have not been conclusively explained. |
 | **What is in the crimson-sealed letter?** | It has been dispatched for Eldar, but Eldar has not received it. |
 | **What did Aldric discover about the Seven Seals?** | Unresolved. Records, physical sites, and conflicting accounts require investigation. |
-| **What remains of Vhalzareth’s Severed Legions?** | Its historical existence and earlier incursions are supported by evidence; its current strength, command, and intentions are not established. |
+| **What remains of Vhalzareth’s Severed Legions?** | Their historical existence and earlier incursions are supported by evidence; their current strength, command, and intentions are not established. |
 | **What will Cassian do?** | His compromise with the Veiled Court exists, but its full extent and consequences have not been exposed to the household. |
 | **What becomes of the People's Rising?** | Its factions and grievances are developing. It may grow, fracture, negotiate, or radicalize. |
 | **Will the Treaty of Blackthorne exist?** | It is a proposed political possibility, not an already signed agreement. |
@@ -1469,7 +1469,7 @@ The authoritative detail remains in [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CAN
 - A character can only act on information that has reached them through a plausible route.
 - Letters, reports, witnesses, archives, and physical traces can conflict.
 - The Seven Seals remain a historical mystery until the player uncovers evidence.
-- the Severed Legions and the modern Ashen Empire are distinct; responsibility must be established rather than assumed.
+- The Severed Legions and the modern Ashen Empire are distinct; responsibility must be established rather than assumed.
 
 ## Logistics and material limits
 
