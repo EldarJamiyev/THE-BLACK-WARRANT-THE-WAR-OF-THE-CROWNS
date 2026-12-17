@@ -397,7 +397,7 @@ test('Volume XXVII adds eight canon-bounded histories and exposes only the exist
   assert.equal([...history.matchAll(/^## \d+\./gm)].length, 8);
   assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 8);
   assert.match(history, /The setting remains strictly non-supernatural/);
-  assert.match(history, /The Grey Linen Charter is one shared historical shipment viewed from four limited perspectives/);
+  assert.match(history, /The four Grey Linen viewpoints are one shared historical shipment viewed from four limited perspectives/);
   assert.match(history, /does not establish kinship with Valedorn's Lord Chamberlain Othric Pell/);
   assert.match(history, /No value changes because a reader encounters this volume/);
 
