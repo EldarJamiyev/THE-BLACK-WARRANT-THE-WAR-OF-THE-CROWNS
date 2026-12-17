@@ -629,7 +629,6 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "See how Tavren's repairs changed the household.",
       "Receive Rhela's careful refusal."
     ]
-  }
   },
   {
     "id": "arslan_temur",
