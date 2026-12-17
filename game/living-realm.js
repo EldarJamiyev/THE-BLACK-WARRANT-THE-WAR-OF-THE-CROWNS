@@ -1,3 +1,4 @@
+import { createInitialIndependentCompanyState } from './independent-companies.js';
 /**
  * Sprint 4: THE LIVING REALM — Unified Deterministic World Simulation Spine
  *
@@ -507,6 +508,46 @@ export const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
     goals: [
       { id: 'usurpation', weight: 76, label: 'Steer Lumenhold\'s Elector vote toward strict bloodline orthodoxy' },
       { id: 'loyalty_duty', weight: 88, label: 'Defend ecclesiastical supremacy over Coronation Oil' }
+    ]
+  },
+  {
+    id: 'mara_venn', polityId: 'valedorn', locationId: 'redmill_market',
+    traits: { ambition: 54, honor: 78, cruelty: 4, pragmatism: 82, paranoia: 38, piety: 44, martial: 12, diplomacy: 70 },
+    voiceProfile: { register: 'Market Weights Clerk', cadence: 'Plain, measured, evidence-first', formality: 'civic_practical', forbiddenTone: 'revolutionary grandstanding or unsupported accusation' },
+    goals: [
+      { id: 'public_order', weight: 90, label: 'Keep market measures and relief tallies independently verifiable' },
+      { id: 'social_stability', weight: 82, label: 'Help households contest documented shortfalls without inciting violence' },
+      { id: 'wealth', weight: 42, label: 'Keep the market working and her own household solvent' }
+    ]
+  },
+  {
+    id: 'rellan_quist', polityId: 'valedorn', locationId: 'blackfen',
+    traits: { ambition: 78, honor: 44, cruelty: 18, pragmatism: 92, paranoia: 68, piety: 20, martial: 22, diplomacy: 78 },
+    voiceProfile: { register: 'Independent Freight Broker', cadence: 'Dry, guarded, transactional', formality: 'commercial_discreet', forbiddenTone: 'omniscient conspiracy or theatrical menace' },
+    goals: [
+      { id: 'wealth', weight: 94, label: 'Keep brokerage contracts profitable and payments collectible' },
+      { id: 'survival', weight: 88, label: 'Protect independent carriers and the reliability of his network' },
+      { id: 'social_stability', weight: 46, label: 'Avoid disputes that expose the whole network or endanger civilians' }
+    ]
+  },
+  {
+    id: 'savin_merrow', polityId: 'ordel', locationId: 'tiravel',
+    traits: { ambition: 38, honor: 86, cruelty: 2, pragmatism: 78, paranoia: 46, piety: 38, martial: 8, diplomacy: 62 },
+    voiceProfile: { register: 'Independent Annalist', cadence: 'Qualified, patient, source-conscious', formality: 'documentary_courteous', forbiddenTone: 'omniscient narrator or unqualified verdict' },
+    goals: [
+      { id: 'public_order', weight: 86, label: 'Preserve attributed witness accounts and their provenance' },
+      { id: 'survival', weight: 68, label: 'Maintain safe travel, working materials and independent access to witnesses' },
+      { id: 'wealth', weight: 28, label: 'Earn enough from copying and travel to sustain the work' }
+    ]
+  },
+  {
+    id: 'deren_kaust', polityId: 'marcher', locationId: 'thornwall_keep',
+    traits: { ambition: 58, honor: 76, cruelty: 12, pragmatism: 92, paranoia: 54, piety: 28, martial: 88, diplomacy: 66 },
+    voiceProfile: { register: 'Free-Company Captain', cadence: 'Clipped, roster-led, operational', formality: 'contract_military', forbiddenTone: 'Black Banner language or claims to sovereign command' },
+    goals: [
+      { id: 'survival', weight: 94, label: 'Keep Grey Pennon supplied, paid and fit for its declared roster' },
+      { id: 'wealth', weight: 86, label: 'Secure only contracts whose terms can be funded and delivered' },
+      { id: 'loyalty_duty', weight: 82, label: 'Protect company personnel and enforce the agreed contract terms' }
     ]
   }
 ]);
@@ -1057,12 +1098,12 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
           eventId: 'ev_canon_dawn_watch',
           summary: prof.polityId === 'garamov_domain'
             ? 'Campaign Day 1 Dawn Watch: Eldar Garamov holds Blackthorne Keep with 200 active Black Banner cadre and 1,900 t winter grain.'
-            : (prof.polityId === 'valedorn' || prof.locationId === 'valedorn_city' || prof.locationId === 'valedorn')
+            : (prof.locationId === 'valedorn_city' || prof.locationId === 'valedorn')
               ? 'King Aldric III has died in Valedorn at Dawn Watch; four of seven Elector votes are required for High Throne recognition.'
               : `Campaign Day 1 Dawn Watch at ${String(prof.locationId || prof.polityId || 'regional seat').replace(/_/g, ' ')}; awaiting sealed couriers from Valedorn and the continental roads.`,
           source: prof.polityId === 'garamov_domain'
             ? 'Blackthorne Keep Ledger'
-            : (prof.polityId === 'valedorn' || prof.locationId === 'valedorn_city' || prof.locationId === 'valedorn')
+            : (prof.locationId === 'valedorn_city' || prof.locationId === 'valedorn')
               ? 'Valedorn Palace Watch'
               : 'Local Seat Ledger',
           tick: 0,
@@ -1105,6 +1146,7 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
     };
   }
 
+  const independentCompanies = createInitialIndependentCompanyState();
   const characterLives = createInitialCharacterLivesState(graph, npcAgents);
   const governedContinent = createInitialGovernedContinentState(graph, economy, logistics, {
     settlementStates,
@@ -1139,6 +1181,7 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
     deliveredPersonalConsequenceIds: [],
     rejectedEpistemicDispatches: [],
     npcAgents,
+    independentCompanies,
     characterLives,
     governedContinent,
     socialEncounterLog: [],
@@ -1189,7 +1232,7 @@ export function ensureNpcEpistemicRecord(state, npcId) {
   if (!lr.epistemicKnowledge[npcId]) {
     const ch = getAuthoritativeCharacter(npcId);
     const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
-    const atValedorn = ch?.polityId === 'valedorn' || ch?.locationId === 'valedorn_city' || ch?.locationId === 'valedorn';
+    const atValedorn = ch?.locationId === 'valedorn_city' || ch?.locationId === 'valedorn';
     const isDomain = ch?.polityId === 'garamov_domain';
     const knowsAldricYet = atValedorn || currentDay >= 4;
     lr.epistemicKnowledge[npcId] = {
@@ -7352,6 +7395,10 @@ export function migrateSaveStateToV4(rawParsed, graph) {
     migrated.npcAgents = {
       ...baseLiving.npcAgents,
       ...(parsed.livingRealm?.npcAgents || {})
+    };
+    migrated.independentCompanies = {
+      ...baseLiving.independentCompanies,
+      ...(parsed.livingRealm?.independentCompanies || {})
     };
     migrated.characterLives = {
       ...baseLiving.characterLives,
