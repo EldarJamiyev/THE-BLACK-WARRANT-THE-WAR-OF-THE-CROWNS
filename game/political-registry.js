@@ -652,6 +652,47 @@ export const DYNASTIES_AND_HOUSES = Object.freeze([
     marriageAlliances: [],
     charterNote: 'Governed strictly by corroborated expedition records and the Seven Seals evidence protocol.'
   }
+  ,
+  {
+    id:'house_sarven', name:'House Sarven', polityId:'steppe',
+    category:'Minor Steppe Household',
+    heraldry:'Two Crossed Reed-Spears beneath a Small Sun',
+    seatId:'ordu_tengir', headId:'tavren_sarven', heirId:null,
+    canonStatus:'new_character',
+    members:['edran_sarven','tavren_sarven'],
+    successionRule:'A modest household inheritance subject to existing Steppe customary law; current household administration does not settle the brothers’ legal claims.',
+    landsSummary:'Household yard and customary grazing/caravan shares within the existing Ordu-Tengir jurisdiction; no separately surveyed territory.',
+    wealthTier:'Small household holdings and variable caravan interests; no independent treasury.',
+    militaryStrength:'No standing army or independent garrison; household service is counted only when individually mustered.',
+    allies:[], rivals:[], marriageAlliances:[],
+    charterNote:'A minor family within the Eastern Steppe Empire, not a new polity. Neither brother is a Lion Crown claimant.'
+  },
+  {
+    id:'clan_skarn_harbour', name:'Skarn Harbour Clan of Sea-Wolf Cove',
+    polityId:'skeld', category:'Semi-Autonomous Clan Harbour',
+    heraldry:'Grey Seal over a Black Tidal Bar',
+    seatId:'seawolf_cove', headId:'haldor_skarn', heirId:null,
+    canonStatus:'new_character', members:['haldor_skarn'],
+    successionRule:'Local Articles-of-the-Sea custom and harbour-clan recognition, subject to Skeld maritime law and Sea-Empress Ysra Hald.',
+    landsSummary:'The existing Sea-Wolf Cove village and harbour jurisdiction only; no new territory or separate polity.',
+    wealthTier:'Fishing dues, harbour services and variable coastal trade; no independent imperial treasury.',
+    militaryStrength:'No separately counted army or fleet; the existing settlement garrison is not Haldor’s personal command.',
+    allies:[], rivals:[], marriageAlliances:[],
+    charterNote:'Haldor’s authority is local and bounded. Sea-Wolf Cove remains within the Skeld Maritime Empire.'
+  },
+  {
+    id:'grey_pennon_company', name:'The Grey Pennon Free Company',
+    polityId:'marcher', category:'Independent Contract Military Company',
+    heraldry:'Weathered Grey Pennon over a Split Iron Ring',
+    seatId:'thornwall_keep', headId:'berric_kest', heirId:null,
+    canonStatus:'new_character', members:['berric_kest'],
+    successionRule:'Company leadership follows its internal contract and muster custom; no hereditary sovereignty is implied.',
+    landsSummary:'No sovereign territory. Thornwall Keep is an operating place for contracts, not company property.',
+    wealthTier:'Variable contract advances and unpaid receivables; no fixed treasury.',
+    militaryStrength:'No fixed standing strength. Each deployment requires a dated, verified muster, payment, equipment, transport and availability check.',
+    allies:[], rivals:[], marriageAlliances:[],
+    charterNote:'The company is not the Black Banner, not a polity army and not automatically available to any ruler.'
+  }
 ]);
 
 export const POLITY_INSTITUTIONS = Object.freeze({
@@ -945,7 +986,13 @@ export const CHARACTER_LINEAGE_MAP = Object.freeze({
 
   // Hollow Crown
   vhalzareth: { houseId: 'hollow_crown_remnant', familyId: 'fam_elyrath_ancient', institutionId: 'hollow_crown', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: ['hollow_crown_remnant'], patronageId: null, lineageStatus: 'unresolved' },
-  pale_marshal: { houseId: 'hollow_crown_remnant', familyId: 'fam_elyrath_ancient', institutionId: 'hollow_crown', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: ['hollow_crown_remnant'], patronageId: 'vhalzareth', lineageStatus: 'unresolved' }
+  pale_marshal: { houseId: 'hollow_crown_remnant', familyId: 'fam_elyrath_ancient', institutionId: 'hollow_crown', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: ['hollow_crown_remnant'], patronageId: 'vhalzareth', lineageStatus: 'unresolved' },
+  ilyan_serat:{houseId:null,familyId:'fam_serat',institutionId:'veyrmark',parents:[],spouses:[],siblings:[],children:[],allegianceHouseIds:[],patronageId:null,lineageStatus:'new_character'},
+  haldor_skarn:{houseId:'clan_skarn_harbour',familyId:'fam_skarn',institutionId:'skeld',parents:[],spouses:[],siblings:[],children:[],allegianceHouseIds:['clan_skarn_harbour'],patronageId:null,lineageStatus:'new_character'},
+  rhela_taryn:{houseId:null,familyId:'fam_taryn',institutionId:'ordel',parents:[],spouses:[],siblings:[],children:[],allegianceHouseIds:[],patronageId:null,lineageStatus:'new_character'},
+  berric_kest:{houseId:'grey_pennon_company',familyId:'fam_kest',institutionId:'marcher',parents:[],spouses:[],siblings:[],children:[],allegianceHouseIds:['grey_pennon_company'],patronageId:null,lineageStatus:'new_character'},
+  tavren_sarven:{houseId:'house_sarven',familyId:'fam_sarven',institutionId:'steppe',parents:[],spouses:[],siblings:['edran_sarven'],children:[],allegianceHouseIds:['house_sarven'],patronageId:null,lineageStatus:'new_character'},
+  edran_sarven:{houseId:'house_sarven',familyId:'fam_sarven',institutionId:'steppe',parents:[],spouses:[],siblings:['tavren_sarven'],children:[],allegianceHouseIds:['house_sarven'],patronageId:null,lineageStatus:'new_character'}
 });
 
 /**
@@ -976,7 +1023,13 @@ export const POLITICAL_ARCHIVE_CARDS = Object.freeze([
   { id: 'pol_ordel_delta_guilds', title: 'Ordel Sluice-Board & Five-Mouths Delta Syndicate', type: 'Institutional Charter', keys: 'ordel, tiravel, five_mouths, talia_ordel, cassander_ordel, verena_bargewell', entry: 'Empress Talia Ordel and High Steward Cassander Ordel govern Ordel\'s 310,000 km² hydraulic empire in uneasy partnership with Guildmistress Verena Bargewell\'s Five-Mouths Delta Syndicate, which finances continental grain barges.', summary: 'River crown and merchant syndicate controlling Ordel freight tonnage.' },
   { id: 'pol_skeld_captains_thing', title: 'Skeld Captains\' Thing & Saltspire Shipwrights', type: 'Institutional Charter', keys: 'skeld, krakens_reach, saltspire, ysra_hald, hakon_strom, freya_skarsdottir', entry: 'Sea-Empress Ysra Hald\'s island empire (180,000 km², zero mainland borders) balances High Admiral Hakon Strom\'s hawkish tariff fleet against Shipwright-Matron Freya Skarsdottir\'s timber-supply shipyards.', summary: 'Maritime naval council and shipyard guild governing Skeld sea lanes.' },
   { id: 'pol_thornwald_forest_moot', title: 'Thornwald Woodland Moot & Timber Guilds', type: 'Institutional Charter', keys: 'thornwald, thornhall, stags_leap, maelin_thornhart, brennan_oakhart, rowena_briar', entry: 'Empress Maelin Thornhart upholds the Charcoal Line and Guest Right while balancing Lord Brennan Oakhart\'s conservative forest vassals against Mistress Rowena Briar\'s cross-border timber & charcoal guild.', summary: 'Woodland crown balancing conservative forest lords with timber exports.' }
-]);
+,
+  {id:'peak_ilyan_serat',title:'Ilyan Serat — The Two-Ledger Witness',type:'New Character Register',keys:'ilyan serat, silvercross, translation, customary law',entry:'Ilyan Serat is a comparative jurist shaped by Ordel written law and Steppe customary testimony. He distinguishes translation, interpretation and proof; he has no universal access to either culture’s records.',summary:'A bicultural legal scholar whose neutrality is tested by the people he understands.'},
+  {id:'peak_haldor_skarn',title:'Jarl Haldor Skarn — Sea-Wolf Cove',type:'New Character Register',keys:'haldor skarn, seawolf cove, skeld, articles of the sea',entry:'Haldor Skarn presides over local harbour custom within Skeld. His chronic inflammatory joint condition requires practical adaptations; it does not establish incapacity, cure, successor or command of the settlement garrison.',summary:'A locally bounded harbour jarl whose illness tests delegation and continuity.'},
+  {id:'peak_rhela_taryn',title:'Rhela Taryn — The River Oath',type:'New Character Register',keys:'rhela taryn, troutmarket, ordel, customary rights',entry:'Rhela Taryn advocates for Troutmarket households through local petitions and customary-rights hearings. Her conflict with Edran Sarven grows from a genuine formative bond and opposing views of hereditary authority, not predetermined betrayal.',summary:'A community advocate whose principles make a once-intimate bond difficult.'},
+  {id:'peak_berric_kest',title:'Berric Kest — The Contract Captain',type:'New Character Register',keys:'berric kest, grey pennon, free company, marcher',entry:'Berric Kest leads the Grey Pennon as an independent contractor. Its strength is never fixed without a dated muster; payment, provisions, transport and terms determine service.',summary:'A commercial military captain whose allegiance follows enforceable obligations and survival.'},
+  {id:'peak_tavren_sarven',title:'Tavren Sarven — The Younger Son',type:'New Character Register',keys:'tavren sarven, house sarven, steppe, inheritance',entry:'Tavren Sarven maintains the modest House Sarven household while his elder brother Edran lives across cultural boundaries. Resentment comes from unequal recognition and responsibility, not predetermined treachery.',summary:'A household steward whose self-worth is strained by sibling comparison.'},
+  {id:'peak_edran_sarven',title:'Edran Sarven — The Heir of Two Fires',type:'New Character Register',keys:'edran sarven, house sarven, steppe, ordel, fosterage',entry:'Edran Sarven is the elder son of a minor Steppe household, fostered by agreement in an Ordel river community. He returns as a fallible warrior-heir with obligations to both communities; he is not a Lion Crown claimant.',summary:'A cross-culturally raised warrior-heir whose birthright and adopted obligations collide.'}]);
 
 const HOUSE_BY_ID = Object.freeze(Object.fromEntries(DYNASTIES_AND_HOUSES.map(h => [h.id, h])));
 
