@@ -9,6 +9,7 @@
 export const INDEPENDENT_CAST_4 = Object.freeze([
   {
     id: 'mara_venn',
+    art: 'assets/art/extended/mara-venn-grain-measure.svg',
     name: 'Mara Venn',
     title: 'The Grain Measure · Market Weights Clerk',
     age: 34,
@@ -48,6 +49,7 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
   },
   {
     id: 'rellan_quist',
+    art: 'assets/art/extended/rellan-quist-lantern-broker.svg',
     name: 'Rellan Quist',
     title: 'The Lantern Broker · Independent Freight Intermediary',
     age: 41,
@@ -88,6 +90,7 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
   },
   {
     id: 'savin_merrow',
+    art: 'assets/art/extended/savin-merrow-roadside-annalist.svg',
     name: 'Savin Merrow',
     title: 'The Roadside Annalist · Independent Witness Collector',
     age: 46,
@@ -129,6 +132,7 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
   },
   {
     id: 'deren_kaust',
+    art: 'assets/art/extended/deren-kaust-contract-captain.svg',
     name: 'Deren Kaust',
     title: 'The Contract Captain · Commander of the Grey Pennon Company',
     age: 40,
