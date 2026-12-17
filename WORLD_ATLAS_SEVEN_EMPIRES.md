@@ -20,7 +20,7 @@ Four of the **Seven Electors** formally recognize a High Sovereign. The seven of
 |---|---|---|
 | High Throne | **Valedorn** | High Capital; seat of the Lion Throne |
 | Garam Empire | **Rimegard** | Imperial capital of King Rovan III |
-| Ashen Empire | **Aurevannis** | Modern capital of Darius Varkhan; not the ancient Severed Legions |
+| Ashen Empire | **Aurevannis** | Modern capital of Darius Varkhan; not the Severed Legions |
 | Eastern Steppe | **Ordu-Tengir** | Seasonal imperial assembly seat; the Great Khan's court remains mobile |
 | Avarran High Empire | **Falcrest** | Avarran High Seat |
 | Ordel River Empire | **Tiravel** | Ordel river capital |
@@ -307,7 +307,7 @@ The Ashen Empire of Emperor Darius Varkhan is a wealthy, expansionist state whos
 **Champion:** **Mahir Qadren — The Sword That Reads.** A soldier-scholar who studies records and fortifications. His analysis can uncover opportunities others miss, but he sometimes treats people as variables in a calculation.  
 **Other key people:** Darius Varkhan, Empress Seraphine Varkhan, Vaelora Varkhan, Marshal Severan Korr, Prince Nadir Varkhan.
 
-The modern Ashen Empire's capital is **Aurevannis**. It is distinct from Vhalzareth's ancient Severed Legions.
+The modern Ashen Empire's capital is **Aurevannis**. It is distinct from Vhalzareth's Severed Legions.
 
 ### 3. Eastern Steppe Empire — The Sun and Spear
 
@@ -405,7 +405,7 @@ The Black Banner remains the greatest combat brotherhood in history: no rival ma
 ### Force-composition clarifications
 
 - **Garam:** The ordinary Imperial Army is King Rovan III's force under Grand Constable Hadran Keld. A muster is not all professional strength. Severe winters, road capacity and imported grain limit how many troops remain concentrated far from their own districts.
-- **Ashen:** Darius Varkhan's modern empire has a large professional army and engineering/administrative apparatus. A field force beyond 30,000–40,000 in one theatre usually requires additional depots, time and secure lines. Vhalzareth's ancient Severed Legions is separate; its true surviving headcount remains unestablished until credible evidence supplies it.
+- **Ashen:** Darius Varkhan's modern empire has a large professional army and engineering/administrative apparatus. A field force beyond 30,000–40,000 in one theatre usually requires additional depots, time and secure lines. Vhalzareth’s Severed Legions are separate; its true surviving headcount remains unestablished until credible evidence supplies it.
 - **Eastern Steppe:** The 90,000–140,000 horse/remount pool is an estimated animal inventory, not an equal number of battle-ready cavalry. Water, pasture, horse health, season and clan consent determine the force that can move together.
 - **Avarra:** Its 35,000–50,000 emergency muster includes local garrisons and noble contingents. The narrow passes prevent all of it from concentrating at one entrance.
 - **Ordel:** Approximately 80–140 registered military river craft support the army; its much larger commercial barge fleet is not automatically state property. Floods, drought and bridge damage can disable a theoretical transport advantage.
@@ -443,7 +443,7 @@ Eldar remains exceptional in the total combination of physical prowess, swordsma
 
 Vhalzareth's Keep is a remote fortress and ancient command centre, not an eighth living empire. Its garrison, stores, routes, and influence are finite. It is frightening because of its defensible terrain, disciplined forces, concealed records, and ability to exploit political division—not because it possesses unlimited strength.
 
-The Forgotten First Empire is historical. The Seven Seals are treated as disputed physical, legal, logistical, or military evidence. The ancient Severed Legions is separate from Darius Varkhan's modern Ashen Empire. Mysteries should be resolved through corroboration, not convenient supernatural explanations.
+The Forgotten First Empire is historical. The Seven Seals are treated as disputed physical, legal, logistical, or military evidence. the Severed Legions are separate from Darius Varkhan's modern Ashen Empire. Mysteries should be resolved through corroboration, not convenient supernatural explanations.
 
 ## Global continuity rules
 
