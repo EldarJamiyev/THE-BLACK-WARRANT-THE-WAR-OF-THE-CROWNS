@@ -8,7 +8,7 @@ These histories develop private lives behind public offices. They do not add cha
 
 ## 1. Renna Vale — The Stone That Would Not Be Hurried
 
-**Character ID:** \`renna_vale\`  
+**Character ID:** `renna_vale`  
 ### Third-person limited viewpoint: Renna Vale
 ### Chronology: Pre-campaign; exact date and Renna's age intentionally unassigned
 
@@ -34,7 +34,7 @@ Renna remains the Imperial Roadwright at Falcrest. The inspection does not ident
 
 ## 2. Chancellor Lady Mira Solen — The Chair Left in the Margin
 
-**Character ID:** \`mira_solen\`  
+**Character ID:** `mira_solen`  
 ### Third-person limited viewpoint: Chancellor Lady Mira Solen
 ### Chronology: Pre-campaign; exact date and Mira's age intentionally unassigned
 
@@ -58,7 +58,7 @@ Mira remains Avarra's Imperial Chancellor and Chair of the Pass Council. Her pas
 
 ## 3. Tumar Bek — The Measure of a Moving Well
 
-**Character ID:** \`tumar_bek\`  
+**Character ID:** `tumar_bek`  
 ### Third-person limited viewpoint: Tumar Bek
 ### Chronology: Pre-campaign; exact date and Tumar's age intentionally unassigned
 
@@ -84,7 +84,7 @@ Tumar remains a clan lord of the Eastern Steppe Grazing League. The scene does n
 
 ## 4. Voivode Dragomir Vuković — The Waterline on a Door
 
-**Character ID:** \`dragomir_vukovic\`  
+**Character ID:** `dragomir_vukovic`  
 ### Third-person limited viewpoint: Voivode Dragomir Vuković
 ### Chronology: Pre-campaign; exact date and Dragomir's age intentionally unassigned
 
@@ -108,7 +108,7 @@ Dragomir remains Voivode of the River Marches and a League Co-Founder. The estab
 
 ## 5. Jorin Vass — The Current Does Not Sign
 
-**Character ID:** \`jorin_vass\`  
+**Character ID:** `jorin_vass`  
 ### Third-person limited viewpoint: Jorin Vass
 ### Chronology: Pre-campaign; exact date and Jorin's age intentionally unassigned
 
@@ -132,7 +132,7 @@ Jorin remains River Marshal and Commander of Ordel Flotillas under Talia Ordel. 
 
 ## 6. Mina Pell — The Price of a Delivered Promise
 
-**Character ID:** \`mina_pell\`  
+**Character ID:** `mina_pell`  
 ### Third-person limited viewpoint: Mina Pell
 ### Chronology: Pre-campaign; exact date and Mina's age intentionally unassigned
 
@@ -158,7 +158,7 @@ Mina remains heir of the Ordel transport guilds and manager of charters, toll in
 
 ## 7. Guildmistress Verena Bargewell — The Premium on a Promise
 
-**Character ID:** \`verena_bargewell\`  
+**Character ID:** `verena_bargewell`  
 ### Third-person limited viewpoint: Guildmistress Verena Bargewell
 ### Chronology: Pre-campaign; exact date and Verena's age intentionally unassigned
 
@@ -184,7 +184,7 @@ Verena remains Chair of the Five-Mouths Delta Syndicate. She retains her commerc
 
 ## 8. Sela Fen — The Linen Without a Banner
 
-**Character ID:** \`sela_fen\`  
+**Character ID:** `sela_fen`  
 ### Third-person limited viewpoint: Sela Fen
 ### Chronology: Pre-campaign; exact date and Sela's age intentionally unassigned
 
@@ -233,7 +233,7 @@ Sela remains Thornwald's Field Surgeon, treating wounded people without regard t
 
 ## Editorial and runtime integration
 
-These eight histories deepen existing identities only. They are not completed 10,001-word viewpoint chapters and do not increase the registered chapter count. The prose is authorial history: it is not automatically known to the player or to any NPC. The existing journey registry exposes only the document path through \`supplementalHistoryDocument\`; the live literary profile continues to supply compact approved guidance, not unrestricted biography.
+These eight histories deepen existing identities only. They are not completed 10,001-word viewpoint chapters and do not increase the registered chapter count. The prose is authorial history: it is not automatically known to the player or to any NPC. The existing journey registry exposes only the document path through `supplementalHistoryDocument`; the live literary profile continues to supply compact approved guidance, not unrestricted biography.
 
 The seven established relationship dimensions—trust, standing, deterrence, respect, loyalty, affection and resentment—remain authoritative. No value changes because a reader encounters this volume. Any campaign change still requires an actual event, a legitimate knowledge path, participant-specific interpretation, a persistent memory and later observable behaviour.
 
