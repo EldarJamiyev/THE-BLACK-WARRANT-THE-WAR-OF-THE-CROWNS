@@ -77,6 +77,22 @@ const OPENING_PROSE = {
   vane_garamov: {
     scene: 'A peat fire burns low in the quiet upper study of Blackthorne Keep. Vane Garamov—Roderan\'s father and Eldar\'s paternal grandfather—sets aside an old watershed survey book without presumption of office.',
     speech: '"You carry the lawful seal of the Domain, Eldar, not I. Before we weigh any report or custom today, tell me plainly who witnessed it and what record stands behind it."'
+  },
+  mara_venn: {
+    scene: 'At Redmill Market, Mara Venn has set a brass weight beside two separate delivery tallies. She leaves the disputed quantity uncircled until the scale has been checked.',
+    speech: '"I have the declared weight and the receiving mark. They do not agree. Hear the measurements first; then decide what the discrepancy proves."'
+  },
+  rellan_quist: {
+    scene: 'In a plain room off Blackfen’s working quay, Rellan Quist keeps a hooded lantern over a cargo ledger and leaves the door unlatched.',
+    speech: '"Before we discuss a load, state its destination, restrictions and payment bond. I can arrange an introduction; I cannot promise a road I do not control."'
+  },
+  savin_merrow: {
+    scene: 'At a rented table near Tiravel’s river quarter, Savin Merrow closes one notebook before opening another marked with the witness’s name.',
+    speech: '"I can identify who gave the account and how I preserved it. Whether the account is true is a different question."'
+  },
+  deren_kaust: {
+    scene: 'Near Thornwall Keep, Deren Kaust lays a company muster roll beside a contract copy. The Grey Pennon remains furled; no client has yet hired it.',
+    speech: '"Grey Pennon has a roster, not an open-ended promise. Give me the objective, route, provisions, duration and payment terms."'
   }
 };
 
