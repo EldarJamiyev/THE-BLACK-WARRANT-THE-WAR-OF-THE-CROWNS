@@ -36,6 +36,7 @@ export function createInitialIndependentCompanyState() {
         lastAuditedDay: null
       },
       activeContracts: [],
+      pendingContracts: [],
       completedContracts: [],
       lastMuster: {
         day: 1,
