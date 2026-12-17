@@ -1,3 +1,4 @@
+import { createInitialIndependentCompanyState } from './independent-companies.js';
 /**
  * Sprint 4: THE LIVING REALM — Unified Deterministic World Simulation Spine
  *
@@ -508,6 +509,46 @@ export const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
       { id: 'usurpation', weight: 76, label: 'Steer Lumenhold\'s Elector vote toward strict bloodline orthodoxy' },
       { id: 'loyalty_duty', weight: 88, label: 'Defend ecclesiastical supremacy over Coronation Oil' }
     ]
+  },
+  {
+    id: 'mara_venn', polityId: 'valedorn', locationId: 'redmill_market',
+    traits: { ambition: 54, honor: 78, cruelty: 4, pragmatism: 82, paranoia: 38, piety: 44, martial: 12, diplomacy: 70 },
+    voiceProfile: { register: 'Market Weights Clerk', cadence: 'Plain, measured, evidence-first', formality: 'civic_practical', forbiddenTone: 'revolutionary grandstanding or unsupported accusation' },
+    goals: [
+      { id: 'public_order', weight: 90, label: 'Keep market measures and relief tallies independently verifiable' },
+      { id: 'social_stability', weight: 82, label: 'Help households contest documented shortfalls without inciting violence' },
+      { id: 'wealth', weight: 42, label: 'Keep the market working and her own household solvent' }
+    ]
+  },
+  {
+    id: 'rellan_quist', polityId: 'valedorn', locationId: 'blackfen',
+    traits: { ambition: 78, honor: 44, cruelty: 18, pragmatism: 92, paranoia: 68, piety: 20, martial: 22, diplomacy: 78 },
+    voiceProfile: { register: 'Independent Freight Broker', cadence: 'Dry, guarded, transactional', formality: 'commercial_discreet', forbiddenTone: 'omniscient conspiracy or theatrical menace' },
+    goals: [
+      { id: 'wealth', weight: 94, label: 'Keep brokerage contracts profitable and payments collectible' },
+      { id: 'survival', weight: 88, label: 'Protect independent carriers and the reliability of his network' },
+      { id: 'social_stability', weight: 46, label: 'Avoid disputes that expose the whole network or endanger civilians' }
+    ]
+  },
+  {
+    id: 'savin_merrow', polityId: 'ordel', locationId: 'tiravel',
+    traits: { ambition: 38, honor: 86, cruelty: 2, pragmatism: 78, paranoia: 46, piety: 38, martial: 8, diplomacy: 62 },
+    voiceProfile: { register: 'Independent Annalist', cadence: 'Qualified, patient, source-conscious', formality: 'documentary_courteous', forbiddenTone: 'omniscient narrator or unqualified verdict' },
+    goals: [
+      { id: 'public_order', weight: 86, label: 'Preserve attributed witness accounts and their provenance' },
+      { id: 'survival', weight: 68, label: 'Maintain safe travel, working materials and independent access to witnesses' },
+      { id: 'wealth', weight: 28, label: 'Earn enough from copying and travel to sustain the work' }
+    ]
+  },
+  {
+    id: 'deren_kaust', polityId: 'marcher', locationId: 'thornwall_keep',
+    traits: { ambition: 52, honor: 78, cruelty: 8, pragmatism: 94, paranoia: 46, piety: 28, martial: 76, diplomacy: 68 },
+    voiceProfile: { register: 'Grey Pennon Contract & Muster Steward', cadence: 'Clipped, evidence-led, operational', formality: 'contract_military', forbiddenTone: 'Claims of company command or unverified troop strength' },
+    goals: [
+      { id: 'survival', weight: 94, label: 'Keep Grey Pennon muster, equipment and provisions accurately verified' },
+      { id: 'wealth', weight: 86, label: 'Prepare only deliverable contract recommendations for Berric Kest' },
+      { id: 'loyalty_duty', weight: 84, label: 'Protect company personnel while respecting Berric Kest’s final command authority' }
+    ]
   }
 ]);
 
@@ -611,7 +652,11 @@ export const INITIAL_DIRECTED_EDGES = Object.freeze([
 
   // Marcher League Internal Web
   { fromId: 'valric_thornwall', toId: 'dragomir_vukovic', trust: 78, loyalty: 80, affection: 56, respect: 84, fear: 14, rivalry: 14, bondType: 'league_cofounders', reason: 'Co-founders defending Marcher League frontier autonomy' },
-  { fromId: 'dragomir_vukovic', toId: 'cedric_ashbourne', trust: 36, loyalty: 34, affection: 22, respect: 54, fear: 26, rivalry: 64, bondType: 'league_fracture', reason: 'Distrusts Ashbourne\'s growing alignment with Queen Isolde at Valedorn' }
+  { fromId: 'dragomir_vukovic', toId: 'cedric_ashbourne', trust: 36, loyalty: 34, affection: 22, respect: 54, fear: 26, rivalry: 64, bondType: 'league_fracture', reason: 'Distrusts Ashbourne\'s growing alignment with Queen Isolde at Valedorn' },
+
+  // Grey Pennon command relationship: Berric retains company command; Deren verifies and recommends.
+  { fromId: 'deren_kaust', toId: 'berric_kest', trust: 76, loyalty: 82, affection: 18, respect: 86, fear: 8, rivalry: 6, bondType: 'company_second_in_command', reason: 'Deren is Grey Pennon’s senior contract and muster officer; Berric retains final contract and deployment authority' },
+  { fromId: 'berric_kest', toId: 'deren_kaust', trust: 78, loyalty: 70, affection: 18, respect: 84, fear: 6, rivalry: 4, bondType: 'company_commander_muster_steward', reason: 'Berric relies on Deren’s verified muster and contract reviews while retaining command of Grey Pennon' }
 ]);
 
 const INITIAL_DIPLOMATIC_PACTS = Object.freeze([
@@ -1057,12 +1102,12 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
           eventId: 'ev_canon_dawn_watch',
           summary: prof.polityId === 'garamov_domain'
             ? 'Campaign Day 1 Dawn Watch: Eldar Garamov holds Blackthorne Keep with 200 active Black Banner cadre and 1,900 t winter grain.'
-            : (prof.polityId === 'valedorn' || prof.locationId === 'valedorn_city' || prof.locationId === 'valedorn')
+            : (prof.locationId === 'valedorn_city' || prof.locationId === 'valedorn')
               ? 'King Aldric III has died in Valedorn at Dawn Watch; four of seven Elector votes are required for High Throne recognition.'
               : `Campaign Day 1 Dawn Watch at ${String(prof.locationId || prof.polityId || 'regional seat').replace(/_/g, ' ')}; awaiting sealed couriers from Valedorn and the continental roads.`,
           source: prof.polityId === 'garamov_domain'
             ? 'Blackthorne Keep Ledger'
-            : (prof.polityId === 'valedorn' || prof.locationId === 'valedorn_city' || prof.locationId === 'valedorn')
+            : (prof.locationId === 'valedorn_city' || prof.locationId === 'valedorn')
               ? 'Valedorn Palace Watch'
               : 'Local Seat Ledger',
           tick: 0,
@@ -1105,6 +1150,7 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
     };
   }
 
+  const independentCompanies = createInitialIndependentCompanyState();
   const characterLives = createInitialCharacterLivesState(graph, npcAgents);
   const governedContinent = createInitialGovernedContinentState(graph, economy, logistics, {
     settlementStates,
@@ -1139,6 +1185,7 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
     deliveredPersonalConsequenceIds: [],
     rejectedEpistemicDispatches: [],
     npcAgents,
+    independentCompanies,
     characterLives,
     governedContinent,
     socialEncounterLog: [],
@@ -1189,7 +1236,7 @@ export function ensureNpcEpistemicRecord(state, npcId) {
   if (!lr.epistemicKnowledge[npcId]) {
     const ch = getAuthoritativeCharacter(npcId);
     const currentDay = (state.meta?.totalDaysElapsed || 0) + 1;
-    const atValedorn = ch?.polityId === 'valedorn' || ch?.locationId === 'valedorn_city' || ch?.locationId === 'valedorn';
+    const atValedorn = ch?.locationId === 'valedorn_city' || ch?.locationId === 'valedorn';
     const isDomain = ch?.polityId === 'garamov_domain';
     const knowsAldricYet = atValedorn || currentDay >= 4;
     lr.epistemicKnowledge[npcId] = {
@@ -7353,6 +7400,10 @@ export function migrateSaveStateToV4(rawParsed, graph) {
       ...baseLiving.npcAgents,
       ...(parsed.livingRealm?.npcAgents || {})
     };
+    migrated.independentCompanies = {
+      ...baseLiving.independentCompanies,
+      ...(parsed.livingRealm?.independentCompanies || {})
+    };
     migrated.characterLives = {
       ...baseLiving.characterLives,
       ...(parsed.livingRealm?.characterLives || {})
@@ -7414,6 +7465,25 @@ export function migrateSaveStateToV4(rawParsed, graph) {
     parsed.livingRealm.archivedCausalEventIndex = {};
   }
 
+  // Add the independent-company ledger to existing schema-v4 saves without resetting any recorded contracts.
+  if (parsed.livingRealm) {
+    const baseCompanies = baseLiving.independentCompanies || {};
+    const savedCompanies = parsed.livingRealm.independentCompanies || {};
+    parsed.livingRealm.independentCompanies = { ...baseCompanies, ...savedCompanies };
+    const baseGreyPennon = baseCompanies.grey_pennon_company;
+    const savedGreyPennon = savedCompanies.grey_pennon_company || {};
+    if (baseGreyPennon) {
+      parsed.livingRealm.independentCompanies.grey_pennon_company = {
+        ...baseGreyPennon,
+        ...savedGreyPennon,
+        personnel: { ...baseGreyPennon.personnel, ...(savedGreyPennon.personnel || {}) },
+        finances: { ...baseGreyPennon.finances, ...(savedGreyPennon.finances || {}) },
+        activeContracts: Array.isArray(savedGreyPennon.activeContracts) ? savedGreyPennon.activeContracts : baseGreyPennon.activeContracts,
+        pendingOffers: Array.isArray(savedGreyPennon.pendingOffers) ? savedGreyPennon.pendingOffers : baseGreyPennon.pendingOffers,
+        completedContracts: Array.isArray(savedGreyPennon.completedContracts) ? savedGreyPennon.completedContracts : baseGreyPennon.completedContracts
+      };
+    }
+  }
   // Ensure new schema-v4 causal fields (corridorDamage, harvestYieldRatio, commercialActivity, consequenceIds) always exist after load/migration
   if (parsed.livingRealm) {
     if (!parsed.livingRealm.corridorDamage || typeof parsed.livingRealm.corridorDamage !== 'object') {

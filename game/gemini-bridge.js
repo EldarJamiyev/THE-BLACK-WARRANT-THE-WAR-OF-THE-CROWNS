@@ -402,7 +402,7 @@ function computeGaramovSpyExposureForSpeaker(resolvedChar, simState, knownEvents
 }
 
 /**
- * Assemble grounded structured prompt packet combining 1,010-card canon,
+ * Assemble grounded structured prompt packet combining 1,019-card canon,
  * 3-tier per-NPC memories, Knowledge Fog-of-War, 4-axis morality, and live world state.
  */
 export function buildCognitivePromptPacket({

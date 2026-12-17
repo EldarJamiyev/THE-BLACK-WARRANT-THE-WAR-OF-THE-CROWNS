@@ -1837,6 +1837,29 @@ export class GameSimulation {
           }
         }
 
+        if (eff.independentCompanyDelta && s.livingRealm?.independentCompanies) {
+          const delta = eff.independentCompanyDelta;
+          const company = s.livingRealm.independentCompanies[delta.companyId];
+          if (company) {
+            if (['uncontracted', 'negotiating', 'contracted', 'suspended'].includes(delta.status)) company.status = delta.status;
+            if (typeof delta.lastDecision === 'string') company.lastDecision = delta.lastDecision;
+            if (Array.isArray(delta.activeContracts)) company.activeContracts = delta.activeContracts.map(item => ({ ...item }));
+            if (Array.isArray(delta.pendingOffers)) company.pendingOffers = delta.pendingOffers.map(item => ({ ...item }));
+            if (Array.isArray(delta.completedContracts)) {
+              const known = new Set((company.completedContracts || []).map(item => item.id));
+              company.completedContracts ||= [];
+              for (const item of delta.completedContracts) if (item?.id && !known.has(item.id)) company.completedContracts.push({ ...item });
+            }
+            if (delta.finance && typeof delta.finance === 'object') {
+              company.finances ||= {};
+              for (const key of ['contractedValueSM', 'receivedPaymentSM', 'outstandingPaymentSM']) {
+                const value = delta.finance[key];
+                if (value === null || (Number.isFinite(Number(value)) && Number(value) >= 0)) company.finances[key] = value === null ? null : Number(value);
+              }
+            }
+            company.lastDecisionDay = (s.meta?.totalDaysElapsed || 0) + 1;
+          }
+        }
         if (eff.npcGoalDelta && s.livingRealm?.npcAgents) {
           const delta = eff.npcGoalDelta;
           const goal = s.livingRealm.npcAgents[delta.id]?.goalStack?.find(item => item.id === delta.goalId);

@@ -360,6 +360,39 @@ He visits the watch post and finds no mutiny, no secret order and no hero's spee
 
 **Consequence:** The watch is a rotation made of people. A report and a commander's observation remain distinct.
 
+
+### 32. Mara Venn — The scale that would not settle
+
+**Opening scene:** At Redmill's receiving table, Mara places the merchant's declared weight beside the receiving clerk's notation. The carrier disputes the tare and the millers ask for an immediate ruling. Mara will not mark the difference as theft.
+
+**Choice fork:** The player can order a witnessed re-weighing, publish a qualified shortfall or suspend the entry for review. The next scene follows the same measuring method with damp grain, where the technical issue is not resolved by a speech. The final scene asks Mara to publish a record that separates verified quantities from unresolved cause.
+
+**Carry-forward:** Preserve the original tally, the second measure, the witnesses and any correction. Household trust changes because people see whether the record was fair, not because Mara gives an eloquent speech. Mara may challenge an official decision but cannot speak for people who did not authorize her petition.
+
+### 33. Rellan Quist — The receipt that never arrived
+
+**Opening scene:** A Blackfen warehouse expects a freight load but receives no carrier's receipt. Rellan has an order copy, a warehouse entry and a message from a boatman; none establishes where the cargo is.
+
+**Choice fork:** The player may pay only the verified portion, advance limited funds against a new receipt or freeze further credit. A second scene compares the warehouse and carrier manifests through a neutral inventory. In the final scene Rellan chooses whether to resume limited freight, transfer the next load or close the account.
+
+**Carry-forward:** Persist the disputed manifest, verified cargo, outstanding obligation and the carrier's willingness to work again. Do not reveal a conspiracy merely because a receipt is absent. Rellan has no official control over the causeway and cannot guarantee another carrier's conduct.
+
+### 34. Savin Merrow — Two witnesses, one copied date
+
+**Opening scene:** Two witnesses give different accounts of a river crossing dispute. Savin records each separately and labels which details are firsthand. A copyist then presents a transcript whose date differs from the original clerk's mark.
+
+**Choice fork:** The player may preserve both testimonies, seek an authenticated addendum or suspend the disputed copy from circulation. The last scene decides whether to publish both attributed versions, publish only corroborated passages or wait for the custody record to improve.
+
+**Carry-forward:** The archive must retain the identity of each source, the original wording, the copy, the custody gap and the unresolved points. A later official may know the account only if it is delivered to them. The story must not turn Savin into an omniscient chronicler or decide which witness lied.
+
+### 35. Deren Kaust — The recommendation before the muster
+
+**Opening scene:** A freight consortium offers Grey Pennon escort work. The draft lacks a surveyed route, funded bond and confirmed provision schedule. Deren checks the latest dated company return and prepares a written risk assessment for Berric Kest, who remains the company commander and final contract authority. Grey Pennon has no fixed standing strength, so the scene uses no assumed headcount.
+
+**Choice fork:** The player may ask Deren to request the missing route, provision, payment and muster evidence; recommend a narrower assignment; or advise Berric to decline. A second scene tests revised client terms against what the company can actually verify. The final scene records Deren's recommendation to Berric. Berric's approval is a separate decision and cannot be presumed by the narration.
+
+**Carry-forward:** Save the recommendation as a pending offer with Berric as approval authority. The company remains uncontracted and has no active contract until Berric approves and the dated muster, lawful route, provisions and funded bond are verified. No invented company size is added to any polity army or the Black Banner. No personnel depart merely because an offer was discussed or a recommendation recorded.
+
 ## Regional cycle — the world answers back
 
 The regional stories are not a collection of minor errands. They are the points at which decisions made by rulers and claimants acquire physical consequences. A court promise can fail because a road is not safe; a naval schedule can fail because timber has not seasoned; a relief order can fail because the store is full but the bridge is closed; a fair share can fail because the ledger is old.
