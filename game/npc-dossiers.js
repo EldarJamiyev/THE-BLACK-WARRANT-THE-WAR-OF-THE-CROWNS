@@ -1401,6 +1401,7 @@ export const VOICE_PROFILES = Object.freeze({
     fears: 'That public trust will be destroyed by a record that overstates what its evidence can prove.',
     rivalries: 'No established personal enemy; professional disputes may arise over verifiable measures.',
     politicalGoal: 'Make market weights and emergency grain allocations independently auditable.'
+    protectedSecret: 'Mara\'s separate tally establishes a discrepancy but does not identify its cause; she is careful not to let private frustration become a public accusation.',
   },
   rellan_quist: {
     toneTag: 'The Lantern Broker', pitchHz: 118,
@@ -1412,6 +1413,7 @@ export const VOICE_PROFILES = Object.freeze({
     fears: 'A missing carrier or unpaid obligation exposing the rest of his network.',
     rivalries: 'No confirmed factional allegiance or established personal enemy; commercial competition remains transactional.',
     politicalGoal: 'Maintain an independent and solvent freight-brokerage network.'
+    protectedSecret: 'An old associate disappeared after a profitable delivery. Rellan has incomplete records and cannot tell whether the cause was debt, arrest, betrayal or unrelated misfortune.',
   },
   savin_merrow: {
     toneTag: 'The Roadside Annalist', pitchHz: 126,
@@ -1423,6 +1425,7 @@ export const VOICE_PROFILES = Object.freeze({
     fears: 'That an attributed record will be mistaken for proof and harm someone who cannot answer it.',
     rivalries: 'No established personal enemy; documentary disagreements must arise from specific records.',
     politicalGoal: 'Preserve independently attributed testimony without claiming authority over its interpretation.'
+    protectedSecret: 'An earlier deposition Savin copied contributed to a conviction later challenged by another witness. He never established which account was right and remains troubled by the limits of his record.',
   },
   deren_kaust: {
     toneTag: 'The Contract Captain', pitchHz: 110,
@@ -1493,6 +1496,7 @@ const SIGNATURE_VOICE_CASTS = Object.freeze({
     elevenlabs: 'N2lVS1w4EtoT3dr4eOWO',
     groq: 'austin',
     openai: 'echo'
+    protectedSecret: 'Grey Pennon\'s replacement equipment and outstanding obligations make its finances uncertain. Deren has not verified an opening cash balance and refuses to promise a contract the company cannot supply.',
   },
   vane_garamov: {
     gemini: 'Orus',
