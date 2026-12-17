@@ -452,7 +452,7 @@ The Forgotten First Empire is historical. The Seven Seals are treated as dispute
 3. **Vhalzareth's Keep is a fortress**, not an empire. The Forgotten First Empire is historical.
 4. **Garam's resources are constrained.** Hardship, military discipline and honour do not remove shortages.
 5. **Three separate military systems:** Garam's 26,000–32,000 standing Imperial Army answers through King Rovan III and Grand Constable Hadran Keld; the 1,000-member Black Banner answers directly to Eldar; the Domain separately maintains 700 permanent territorial/security personnel and 1,200–1,800 emergency reservists.
-6. **Separate ancient and modern Ashen powers:** Vhalzareth's Severed Legions is not Darius's imperial army.
+6. **Separate ancient and modern Ashen powers:** Vhalzareth's Severed Legions are not Darius's imperial army.
 7. **No omnipotence:** armies need food, pay, repair, rest, intelligence, routes, and time.
 8. **Player agency:** never decide Eldar's dialogue, actions, thoughts, feelings, or choices for the player.
 9. **Consequences persist:** casualties, debts, oaths, alliances, public opinion, supply, and political legitimacy must affect later events.
