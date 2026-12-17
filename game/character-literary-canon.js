@@ -4575,7 +4575,7 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Jurisdiction test: a distant authority or local rival presses against “Never abandons local river-watch scouts without paid relief.”. Give both sides a defensible argument and keep the decision within Commander Sorin Blackwater's actual remit.",
       "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
     ]
-  }
+  },
   {
     "id": "mara_venn",
     "name": "Mara Venn",
