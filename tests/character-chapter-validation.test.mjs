@@ -54,7 +54,7 @@ test("completed character chapters are registered, single-viewpoint and at least
     ["16-hadrik-stonehand-the-honest-weight-of-iron.md", "Hadrik Stonehand", 16379],
     ["17-king-rovan-iii-the-crown-and-the-watch.md", "King Rovan III", 17313],
     ["18-roderic-vael-the-measure-of-central-order.md", "Duke Roderic Vael", 17579],
-    ["19-togrul-garamov-the-black-thorn.md", "Toğrul Garamov", 10273],
+    ["19-togrul-garamov-the-black-thorn.md", "Toğrul Garamov", 11243],
     ["20-veyra-sorn-the-ashen-voice.md", "Veyra Sorn", 10578],
     ["21-maerwynn-solmere-the-silence-in-the-seal.md", "Maerwynn Solmere", 12223]
   ];
