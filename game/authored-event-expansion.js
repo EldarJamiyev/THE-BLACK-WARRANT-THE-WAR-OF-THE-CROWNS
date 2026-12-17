@@ -135,7 +135,17 @@ function choiceFlag(arcId, stage, choiceIndex) {
 
 const malformedSeed = flatSeeds.find(({ row }) => !Array.isArray(row));
 if (malformedSeed) {
-  throw new TypeError(`Authored event seed row must be an array: ${malformedSeed.domain}[${malformedSeed.index}] => ${JSON.stringify(malformedSeed.row)}`);
+  const economicIndex = malformedSeed.domain === 'economic' ? malformedSeed.index : -1;
+  const economicProbe = economicIndex >= 0 ? {
+    length: ECONOMIC_EVENT_SEEDS.length,
+    hasOwn: Object.prototype.hasOwnProperty.call(ECONOMIC_EVENT_SEEDS, economicIndex),
+    value: ECONOMIC_EVENT_SEEDS[economicIndex],
+    prototypeHasOwn: Object.prototype.hasOwnProperty.call(Array.prototype, economicIndex),
+    prototypeValue: Array.prototype[economicIndex],
+    mapIsNative: ECONOMIC_EVENT_SEEDS.map === Array.prototype.map,
+    keysAround: Object.keys(ECONOMIC_EVENT_SEEDS).filter(key => Number(key) >= economicIndex - 2 && Number(key) <= economicIndex + 2)
+  } : null;
+  throw new TypeError(`Authored event seed row must be an array: ${malformedSeed.domain}[${malformedSeed.index}] => ${JSON.stringify({ row: malformedSeed.row, economicProbe })}`);
 }
 
 const chains = new Map();
