@@ -837,7 +837,7 @@ Central event cards in the extended archive include the Great Gathering of Crown
 
 The project contains two synchronized mapping experiences sharing the same `16,384 × 8,192` canonical coordinate plane:
 
-1. **The unified reader-facing World Atlas** (`black_warrant_fandom_ultimate.html#worldmap`), layering the baked Blender relief plates beneath interactive SVG polity boundaries, all **18** Catmull-Rom continental watersheds, **120** canonical seats, **190** canonical routes, **1,010** Story Card references, and direct `?focus=<seat>` links into the live campaign.
+1. **The unified reader-facing World Atlas** (`black_warrant_fandom_ultimate.html#worldmap`), layering the baked Blender relief plates beneath interactive SVG polity boundaries, all **18** Catmull-Rom continental watersheds, **120** canonical seats, **190** canonical routes, **1,019** Story Card references, and direct `?focus=<seat>` links into the live campaign.
 2. **The game world map** (`game.html`), a high-resolution Canvas2D simulation surface with 3-tier road cartography, glacial northern sea-lochs, parchment copperplate optics, and **17** architectural miniatures.
 
 <div align="center">
@@ -1201,7 +1201,7 @@ The project intentionally separates compact high-priority canon from the extende
 | Source | Contents | Role |
 |---|---|---|
 | [<code>game/canon-data.js</code>](./game/canon-data.js) | **10 Story Cards** | Compact constitutional and continuity canon used by the runtime and archive. |
-| [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | **1,000 extended Story Cards** | Detailed character, location, history, institution, law, survey, military, and event records. |
+| [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | **1,009 extended Story Cards** | Detailed character, location, history, institution, law, survey, military, and event records. |
 | [<code>game/story-card-bridge.js</code>](./game/story-card-bridge.js) | Core and extended card bridge | Indexes the extended library alongside the core cards, with core canon precedence. |
 | [<code>game/chronicle-book.js</code>](./game/chronicle-book.js) | Book I and reference data | Historical narrative, people, places, milestones, and landmarks. |
 | [<code>WORLD_ATLAS_SEVEN_EMPIRES.md</code>](./WORLD_ATLAS_SEVEN_EMPIRES.md) | Political and geographic atlas | Long-form reference for the world and the Garamov survey. |
@@ -1362,7 +1362,7 @@ From the repository root, with Node.js 20+:
 The canon validator checks, among other things:
 
 - Exactly 10 core Story Cards and their alignment with the embedded archive.
-- The presence and structure of all 1,000 extended Story Cards.
+- The presence and structure of all 1,009 extended Story Cards.
 - Core canon distinctions and Story Card indexing.
 - The 13-entry political registry and nested Garamov Domain.
 - Map regions, settlement containment, political adjacency, and world-scale consistency.
