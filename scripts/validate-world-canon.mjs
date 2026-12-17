@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { STORY_CARDS, POLITIES, CANON_CHARACTERS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT } from "../game/canon-data.js";
 import { ALL_COGNITIVE_NPCS } from "../game/npc-dossiers.js";
 import { AUTONOMOUS_AGENT_PROFILES } from "../game/living-realm.js";
+import { GREY_PENNON_COMPANY } from "../game/independent-companies.js";
 import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from "../game/world-gazetteer.js";
 import { getDefaultExpandedWorld, validateStrategicLocationGeography } from "../game/world-expansion.js";
 import { sampleEdgeCurve } from "../game/province-graph.js";
@@ -238,6 +239,9 @@ if (CANON_EXTENDED_STORY_CARD_COUNT !== 1009 || CANON_TOTAL_STORY_CARD_COUNT !==
 if (CANON_CHARACTERS.length !== 98 || ALL_COGNITIVE_NPCS.length !== 110) fail("Expected 98 canonical characters and 110 unified cognitive profiles.");
 if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 110) fail("Unified cognitive character IDs must be unique.");
 if (AUTONOMOUS_AGENT_PROFILES.length !== 40 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 40) fail("Expected 40 unique autonomous Living Realm profiles.");
+if (GREY_PENNON_COMPANY.commanderId !== "berric_kest" || GREY_PENNON_COMPANY.contractMusterOfficerId !== "deren_kaust" || GREY_PENNON_COMPANY.hasFixedStandingStrength !== false) fail("Grey Pennon command and no-fixed-strength canon must remain under Berric Kest.");
+if (Object.hasOwn(GREY_PENNON_COMPANY, "enrolledPersonnel")) fail("Grey Pennon must not receive an invented permanent headcount.");
+if (!CANON_CHARACTERS.some(character => character.id === "berric_kest")) fail("Existing Grey Pennon commander Berric Kest must remain canonical.");
 for (const id of ["mara_venn", "rellan_quist", "savin_merrow", "deren_kaust"]) {
   if (!CANON_CHARACTERS.some(character => character.id === id)) fail("Missing approved canonical character: " + id);
   if (!AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === id)) fail("Missing approved autonomous profile: " + id);
