@@ -2970,7 +2970,7 @@ export function resolveCharacterIllustratedArt(character) {
   if (
     typeof character.art === 'string' &&
     (character.art.startsWith('assets/art/characters/') || character.art.startsWith('assets/art/extended/')) &&
-    /\.(jpe?g|webp|png)$/i.test(character.art)
+    /\.(jpe?g|webp|png|svg)$/i.test(character.art)
   ) {
     return character.art;
   }
