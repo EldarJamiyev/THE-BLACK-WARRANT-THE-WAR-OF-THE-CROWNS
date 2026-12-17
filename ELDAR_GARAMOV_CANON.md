@@ -231,3 +231,12 @@ This amendment authorises original identities for culpable actors in documented 
 - **The Boy Who Wore His Cloak:** the child's identity remains open; he is a victim of war, not a named antagonist.
 
 The new names are authoritative within this repository from this amendment forward. Their biographies, family connections and later fates remain open unless separately established.
+
+
+## Toğrul–Kael shared-history amendment
+
+The established chosen brotherhood between Toğrul Garamov and Ser Kael Draven now has a documented first meeting and pre-campaign record. They first met at Widow’s Notch Sealfort when Eldar was twenty-four, Toğrul twenty and Kael twenty-seven. Toğrul served in Eldar’s separately assigned household detail; Kael retained his Black Banner assault role. Their local two-versus-six action helped protect the evacuation of the fourteen Domain Wardens. The wider battle remains unchanged: eleven sworn Bannermen killed, twenty-two wounded, and Eldar wounded through the right shoulder-lames.
+
+Their later shared history includes Greybridge, Widow’s Wall, the Forty-League Winter March, the Frostgate Outer Hall Standoff, the High Beacon, the Three-Wagon Ambush, the Frostgate Switchback Retreat, Rill Ford, the Surgeon’s Table and a supervised training bout. Six defining sacrifices are recorded: The Twelve Through the Gate; The Polehammer Left in the Snow; The Captain’s Honest Report; The Last Man Across the Span; The Enemy He Did Not Kill; and The Watch That Was Not His. Detailed locations, named adversaries, factions, ages, objectives, actions, outcomes and evidence boundaries are in [docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md](./docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md).
+
+This addition does not change Toğrul’s 100/100 directed personal loyalty to Eldar, his household-champion role, his exclusion from the Black Banner and Domain-security totals, or his lack of command authority. Kael remains the Black Banner assault commander. The men are equals as chosen brothers, not in military office. Their flat affect, Toğrul’s physical painlessness with real injury consequences, and the non-supernatural human limits of both men remain binding.
