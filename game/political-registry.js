@@ -845,7 +845,7 @@ export const POLITY_INSTITUTIONS = Object.freeze({
     governanceModel: 'Unresolved Ancient Remnant (Pre-Compact Elyrath)',
     council: 'Unverified historical chronicles of Vhalzareth and the Pale Marshal',
     chanceryTreasury: 'None confirmed; subject to Seven Seals archaeological verification',
-    militaryCommand: 'Ancient Ashen Host (historical, strictly separate from Darius Varkhan\'s modern Ashen Empire)',
+    militaryCommand: 'Severed Legions (historical, strictly separate from Darius Varkhan\'s modern Ashen Empire)',
     intelligenceWatch: 'Corroborated expedition reports and coastal beacon warnings only',
     religiousHierarchy: 'Pre-First-Light stone inscriptions (unresolved)',
     civilianGuilds: 'Uninhabited ruins and salvage prohibition zone',
