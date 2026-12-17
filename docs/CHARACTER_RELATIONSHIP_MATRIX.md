@@ -171,3 +171,12 @@ The seven scenes in [The Rooms Behind the Crowns](../manuscript/character-develo
 | Isolde ↔ Edric | An earlier household lesson asks each sibling to argue the other's constitutional point. | Their rivalry remains compatible with affection; neither the Last Testament nor the succession is resolved. |
 
 These shared scenes may support memory only for participants and credible recipients. They do not reveal another viewpoint character's private thoughts, grant absent characters knowledge or change the seven relationship axes by editorial fiat.
+
+
+## Complementary viewpoint audit — Volume XXII
+
+[The Other Side of the Inheritance](../manuscript/character-development/expanded-journeys/22-the-other-side-of-the-inheritance.md) provides a second viewpoint for each of the seven encounters catalogued in Volume XXI. The paired narratives deepen asymmetry: a father and son can experience the same question differently; a ruler and heir can attach different costs to one proposal; siblings can trust one another while remaining in disagreement; and a mother can scrutinize a daughter's work without reducing care to approval.
+
+This is a literary expansion only. The second viewpoint does **not** create a second campaign event, a duplicate memory, or an automatic relationship delta. Each scene states only what its viewpoint character witnesses and privately considers. No other participant's interior thoughts become known to the narrator. The seven existing relationship axes remain authoritative, and a future in-game change still requires an actual event, a legitimate knowledge path, an individual interpretation and an observable consequence.
+
+The pairing does not create kinship beyond the existing canon: Darius/Nadir are father and son; Talia/Cassander are siblings; Ysra/Eira are mother and daughter; Isolde/Edric are siblings. It does not assert a family tie between Maelin and Orren or add a new family relationship to the Temur or Avarran scenes. The existing constraints on protected secrets, unsupported betrayal and unresolved political outcomes remain unchanged.

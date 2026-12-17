@@ -147,3 +147,8 @@ Show her comparing a tariff schedule with actual cargo and asking who can enforc
 ## Supplemental family-history scenes — Volume XXI
 
 The [Rooms Behind the Crowns](./21-family-histories-and-the-heirs.md) volume provides seven undated pre-campaign scenes for the Ashen, Steppe, Avarran, Ordel, Skeld, Thornwald and Valedorn households. It expands the lived history behind the journeys already outlined here: Nadir's fiscal judgement, Saran's water-share responsibilities, Corin's approach to reform, the Talia–Cassander sibling relationship, Eira's navigation under Ysra's scrutiny, Orren's understanding of Guest Right, and the Isolde–Edric constitutional rivalry. These scenes are additive history, not new realm laws, treaties, wars or campaign branches. Exact chronology and unresolved outcomes remain open.
+
+
+## Complementary ruler viewpoints — Volume XXII
+
+[The Other Side of the Inheritance](./22-the-other-side-of-the-inheritance.md) revisits the formative scenes already recorded in Volume XXI from the perspective of the other participant. Darius's view of Nadir's fiscal reasoning, Arslan's view of Saran's access measure and Yseld's view of Corin's proposal deepen the rulers' own duties without rewriting the encounter. Talia, Ysra and Maelin receive the same complementary treatment in their established Ordel, Skeld and Thornwald relationships; Edric's viewpoint completes the paired Valemont sibling lesson. No new office, family tie, law, treaty, route or campaign result is introduced.

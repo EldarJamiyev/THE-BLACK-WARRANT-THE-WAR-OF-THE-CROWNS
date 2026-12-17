@@ -275,3 +275,8 @@ All new campaign scenarios are explicitly conditional. They do not add pre-game 
 ## Supplemental dynastic and family-history scenes
 
 The [supplementary character-history volume XXI — The Rooms Behind the Crowns](./character-development/expanded-journeys/21-family-histories-and-the-heirs.md) adds seven original, undated pre-campaign scenes for existing heirs, rulers and siblings across the Seven Realms. The stories deepen the histories behind the current political conflicts without changing the ancient-era chronology, Eldar Garamov's lifetime canon, the opening courier boundary, the four-of-seven recognition requirement or any unresolved campaign outcome. They remain separate from the 21 registered 10,001-word viewpoint chapters and from the six-volume conditional campaign story cycle.
+
+
+## Complementary viewpoint histories — Volume XXII
+
+[Volume XXII — The Other Side of the Inheritance](./character-development/expanded-journeys/22-the-other-side-of-the-inheritance.md) revisits the seven pre-campaign encounters in Volume XXI through the other participant's third-person-limited perspective: Darius, Arslan, Yseld, Talia, Ysra, Maelin and Edric. The paired accounts distinguish what a person witnesses from what they privately infer. They add no second event, automatic memory, numeric relationship change or predetermined outcome, and remain separate from the 21 registered 10,001-word viewpoint chapters.

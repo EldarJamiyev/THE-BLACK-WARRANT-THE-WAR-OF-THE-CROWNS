@@ -209,3 +209,20 @@ The seven scenes in [The Rooms Behind the Crowns](./21-family-histories-and-the-
 | Isolde ↔ Edric | An earlier household lesson asks each sibling to argue the other's constitutional point. | Their rivalry remains compatible with affection; neither the Last Testament nor the succession is resolved. |
 
 These shared scenes may support memory only for participants and credible recipients. They do not reveal another viewpoint character's private thoughts, grant absent characters knowledge or change the seven relationship axes by editorial fiat.
+
+
+## Complementary pre-campaign viewpoints — Volume XXII
+
+[Volume XXII — The Other Side of the Inheritance](./22-the-other-side-of-the-inheritance.md) returns to the seven shared encounters in Volume XXI through the other participant's point of view. This is a literary pairing, not a second event. The new scenes disclose only the viewpoint character's own interior reasoning; they do not convert that character's interpretation into knowledge of another participant's private thoughts.
+
+| Paired encounter | Complementary viewpoint | Relationship dimension made more legible | Boundary retained |
+|---|---|---|---|
+| Nadir's maintenance review | Darius Varkhan | Paternal authority, evidence and the burden of asking rather than dictating | No allocation or succession outcome |
+| Saran's cistern measure | Arslan Temur | Leadership, local access and the cost of correcting a fair-looking rule | No permanent water compact or clan settlement |
+| Corin's gallery proposal | Yseld Avarenne | Sovereign responsibility, reform and the limits of a central plan | No construction or toll approval |
+| Cassander's freight receipt | Talia Ordel | Sibling trust under conflicting river and contract duties | No closure policy or commercial settlement |
+| Eira's chart warning | Ysra Hald | Maternal concern alongside professional scrutiny | No safe passage or new route |
+| Orren's Guest Right scene | Maelin Thornhart | The cost of maintaining a rule before certainty is possible | No assumed kinship or resolved guest claim |
+| Isolde's constitutional lesson | Edric Aldricson | Sibling rivalry, mutual understanding and the limits of procedure | No Last Testament evidence or succession result |
+
+The paired histories do not set trust, standing, deterrence, respect, loyalty, affection or resentment values. They do not create a new game-memory event, because the second account is not a second occurrence. Any later campaign memory or relationship change must still follow the existing event, knowledge, interpretation and persistence rules.

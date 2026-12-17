@@ -219,3 +219,13 @@ Scene seeds are not canon events. They become story only after authored prose, c
 - A regression test now checks the seven viewpoint labels, chronology/continuity metadata, minimum scene length and navigation links.
 
 This closes a portion of the documented gap between role-specific prompts and dramatized personal history. It does not complete every biography among the 100-character registry, does not change the 21-chapter/10,001-word register, and does not certify comparative literary superiority. The exact years remain open; Eldar's binding chronology, all protected betrayal/secret boundaries, the non-supernatural setting and player-controlled campaign outcomes remain unchanged.
+
+
+## 17 December 2026 — Complementary viewpoint expansion
+
+- Added [Volume XXII — The Other Side of the Inheritance](../manuscript/character-development/expanded-journeys/22-the-other-side-of-the-inheritance.md), seven third-person-limited companion perspectives on the same pre-campaign encounters already authored in Volume XXI.
+- The second viewpoints deepen Darius, Arslan, Yseld, Talia, Ysra, Maelin and Edric, including paternal instruction, Steppe leadership, sovereign responsibility, sibling trust, maternal scrutiny, Guest Right and claimant-sibling disagreement.
+- The scenes are deliberately paired rather than treated as additional historical events. They add no second memory trigger, automatic relationship delta, new family tie, protected secret or player outcome.
+- Extended the narrative continuity test to check the seven viewpoint identities, chronology and continuity labels, minimum scene length and index discoverability.
+
+This adds subjective depth to seven established relationships and institutional encounters. It does not complete every biography in the 100-character registry or claim that the entire cast has equal viewpoint coverage. Existing canon, the 21-chapter/10,001-word register, Eldar's absolute peak-human identity, the non-supernatural boundary and all unresolved campaign decisions remain intact.

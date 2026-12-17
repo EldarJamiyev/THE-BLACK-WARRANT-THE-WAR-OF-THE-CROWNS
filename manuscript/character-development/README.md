@@ -250,3 +250,8 @@ The existing `game/character-journey-weave.js` now exposes the appropriate `stor
 ## Supplemental dynastic history — 17 December 2026
 
 The new [Volume XXI — The Rooms Behind the Crowns](./expanded-journeys/21-family-histories-and-the-heirs.md) moves beyond the existing campaign-day scene coverage by dramatizing seven undated pre-campaign formative episodes across the Ashen, Steppe, Avarran, Ordel, Skeld, Thornwald and Valedorn households. It adds lived history for existing characters rather than new registries or plot templates. The exact years and ages remain open; kinship is stated only where the canon already establishes it. These are newly authored historical scenes, not future player branches, and they do not alter the viewpoint chapter register or imply that all 100 characters now have complete lifetime biographies.
+
+
+## Complementary family and ruler viewpoints — 17 December 2026
+
+[Volume XXII — The Other Side of the Inheritance](./expanded-journeys/22-the-other-side-of-the-inheritance.md) adds seven companion viewpoints to the existing seven histories in Volume XXI. The paired scenes revisit the same encounters from Darius, Arslan, Yseld, Talia, Ysra, Maelin and Edric, allowing their private reasoning and distinct responsibilities to emerge without presenting their interpretations as objective knowledge of another person's mind. No new kinship, relationship score, campaign event or political result is created.

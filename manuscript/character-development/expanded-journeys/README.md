@@ -126,3 +126,8 @@ The [campaign companion-scene register](./companion-scenes/README.md) connects t
 ## Supplementary family-history volume — XXI
 
 [**XXI — The Rooms Behind the Crowns**](./21-family-histories-and-the-heirs.md) adds seven original, third-person-limited pre-campaign histories for Nadir Varkhan, Saran Temur, Corin Avarenne, Cassander Ordel, Eira Hald, Orren Thornhart and Isolde Valemont. The scenes deepen existing dynastic, sibling, parent-child and institutional relationships through specific formative choices and remembered costs. Exact dates remain unassigned. This is a supplementary historical layer, not a seventh campaign-cycle volume, a new runtime story-state system or a completed chapter in the 10,001-word viewpoint register. The scene index, relationship lattice and character arc bible are cross-linked; no future claimant outcome or protected secret is fixed.
+
+
+## Supplementary family-history volume — XXII
+
+[**XXII — The Other Side of the Inheritance**](./22-the-other-side-of-the-inheritance.md) provides seven complementary third-person-limited perspectives on the same pre-campaign encounters in Volume XXI. Darius, Arslan, Yseld, Talia, Ysra, Maelin and Edric each revisit an established event from their own position. The paired structure deepens the Varkhan father–son, Temur leadership, Avarran sovereign–heir, Ordel sibling, Hald mother–daughter, Thornwald ruler–heir and Valemont sibling tensions without adding another incident. It does not create additional kinship, relationship-state changes, a new runtime story system or a campaign outcome. The scenes remain supplementary history and are not part of the 10,001-word viewpoint chapter register.

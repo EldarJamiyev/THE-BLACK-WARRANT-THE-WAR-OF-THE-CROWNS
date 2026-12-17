@@ -94,6 +94,43 @@ test("supplementary family-history volume contains seven substantial, bounded pr
   assert.match(content, /four recognitions out of seven/i);
 });
 
+
+
+test("complementary history volume contains seven paired, viewpoint-bounded pre-campaign scenes", () => {
+  const familyPath = path.join(root, "manuscript/character-development/expanded-journeys/22-the-other-side-of-the-inheritance.md");
+  const content = fs.readFileSync(familyPath, "utf8");
+  const sectionHeaders = [...content.matchAll(/^## ([1-7])\\. (.+)$/gm)];
+  assert.equal(sectionHeaders.length, 7, "Expected exactly seven complementary viewpoints");
+  const expected = [
+    ["1", "The hand that did not move", "Emperor Darius Varkhan"],
+    ["2", "The voice that waited for the water", "Great Khan Arslan Temur"],
+    ["3", "A sovereign's line", "Empress Yseld Avarenne"],
+    ["4", "The river does not sign", "Empress Talia Ordel"],
+    ["5", "The authority to leave a blank", "Sea-Empress Ysra Hald"],
+    ["6", "The cost of an open door", "Empress Maelin Thornhart"],
+    ["7", "The argument he carried", "Prince Edric Aldricson"]
+  ];
+  for (let i = 0; i < sectionHeaders.length; i++) {
+    const start = sectionHeaders[i].index;
+    const end = sectionHeaders[i + 1]?.index ?? content.length;
+    const section = content.slice(start, end);
+    const [number, title, viewpoint] = expected[i];
+    assert.equal(sectionHeaders[i][1], number);
+    assert.equal(sectionHeaders[i][2], title);
+    assert.match(section, new RegExp("^### Third-person limited viewpoint: " + viewpoint + "$", "m"));
+    assert.match(section, /^### Chronology: Pre-campaign; the same unassigned historical encounter as Volume XXI, scene [1-7]$/m);
+    assert.match(section, /^### Continuity: Complementary viewpoint of an existing .+$/m);
+    assert.ok(section.includes("**Viewpoint boundary:**"), "Missing viewpoint boundary: " + viewpoint);
+    assert.match(section, /^## Continuity note$/m);
+    const words = section.trim().split(/\\s+/u).filter(Boolean).length;
+    assert.ok(words >= 650, viewpoint + " scene is only " + words + " words");
+  }
+  assert.match(content, /same pre-campaign encounters dramatized in Volume XXI/);
+  assert.match(content, /They do not create new kinship, private alliances, betrayals, romances, battles, deaths, casualties, offices, laws, treaties, routes, financial settlements or campaign outcomes/);
+  assert.match(content, /They do not alter relationship scores, game memory, secrets or player-controlled state/);
+  assert.match(content, /Eldar Garamov does not appear/);
+});
+
 test("supplementary family histories are discoverable from their existing manuscript indexes", () => {
   const links = [
     "manuscript/character-development/expanded-journeys/README.md",
@@ -102,5 +139,9 @@ test("supplementary family histories are discoverable from their existing manusc
     "manuscript/character-development/expanded-journeys/07-relationship-and-memory-arcs.md",
     "docs/CHARACTER_ARC_BIBLE.md", "docs/CHARACTER_RELATIONSHIP_MATRIX.md", "docs/CHARACTER_LITERARY_AUDIT.md"
   ];
-  for (const file of links) assert.ok(fs.readFileSync(path.join(root, file), "utf8").includes("21-family-histories-and-the-heirs.md"), "Missing Volume XXI link in " + file);
+  for (const file of links) {
+    const indexed = fs.readFileSync(path.join(root, file), "utf8");
+    assert.ok(indexed.includes("21-family-histories-and-the-heirs.md"), "Missing Volume XXI link in " + file);
+    assert.ok(indexed.includes("22-the-other-side-of-the-inheritance.md"), "Missing Volume XXII link in " + file);
+  }
 });

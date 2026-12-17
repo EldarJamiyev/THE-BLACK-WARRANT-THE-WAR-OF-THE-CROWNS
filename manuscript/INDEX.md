@@ -34,3 +34,9 @@ These files are authoring frameworks and development targets, not automatic cano
 ## Current editorial status
 
 The source audit has identified 98 Part I files with 96 distinct legacy numeric labels; legacy labels 21 and 22 each occur twice. Eighteen source files are below 10,001 words and eighty meet that source-length benchmark, but the final chapter count and true expansion requirement remain unassigned pending the scene-level POV and chronology reconstruction.
+
+
+## Supplementary multi-viewpoint histories
+
+- **[Volume XXI — The Rooms Behind the Crowns](./character-development/expanded-journeys/21-family-histories-and-the-heirs.md):** seven undated pre-campaign formative encounters across the Seven Realms.
+- **[Volume XXII — The Other Side of the Inheritance](./character-development/expanded-journeys/22-the-other-side-of-the-inheritance.md):** seven complementary viewpoints revisiting those same encounters without creating a second event or changing campaign state.

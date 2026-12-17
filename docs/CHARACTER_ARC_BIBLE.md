@@ -287,3 +287,18 @@ These additions use established character roles and story engines. They do not a
 - **Isolde Valemont and Edric Aldricson:** an earlier family lesson in which lawful recognition and evidentiary scrutiny remain competing, legitimate concerns.
 
 The volume adds no unsupported betrayal, marriage, death, casualty, war, treaty or office. The new scenes deepen the existing arcs without selecting any later choice or campaign result.
+
+
+## Complementary family and ruler perspectives — Volume XXII
+
+[Volume XXII — The Other Side of the Inheritance](../manuscript/character-development/expanded-journeys/22-the-other-side-of-the-inheritance.md) adds the counterpart viewpoints to the seven pre-campaign encounters in Volume XXI. The new scenes deepen the following existing dramatic foundations:
+
+- **Darius Varkhan:** the difficulty of teaching judgement through questions while retaining responsibility for the final imperial decision.
+- **Arslan Temur:** the difference between a formally fair allocation and access that can actually be used.
+- **Yseld Avarenne:** the sovereign's responsibility to test an heir's proposal without turning technical caution into humiliation or local jurisdiction into an obstacle to be erased.
+- **Talia Ordel:** the emotional cost of allowing a sibling to disagree when river policy and contract obligations cannot be reconciled by a false receipt.
+- **Ysra Hald:** the tension between a mother's care and an admiral's duty to distinguish a warning from a safe channel.
+- **Maelin Thornhart:** the responsibility of upholding Guest Right before certainty, while accounting for the workers who bear its cost.
+- **Edric Aldricson:** the fear that lawful forms can be misused, alongside recognition that scrutiny needs a process independent of the strongest claimant.
+
+These are paired perspectives on the same events, not new history events. They establish no additional family ties, betrayals, romances, deaths, offices, laws, agreements or campaign choices. The first and second viewpoints are each limited to what their respective narrator witnesses and privately reasons.
