@@ -46,6 +46,8 @@
   <a href="./WORLD_ATLAS_SEVEN_EMPIRES.md">World Atlas Reference</a>
 </p>
 
+> **Export note:** The Markdown novel is the current source for the Severed Legions name. The prebuilt DOCX export has not yet been regenerated and may still contain the former faction name.
+
 ---
 
 ## Project at a glance
