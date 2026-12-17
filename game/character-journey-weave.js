@@ -79,7 +79,7 @@ const ROWS = {
   severic_nhal: ['valedorn','Compartmentalized leverage, debt and the seams between separated channels.','Keep Severic’s operational reach bounded. Invent no upper Veiled Court leaders, direct patrons or universal control of events.'],
 
   rovan_iii: ['realms','Northern watch, Compact respect and the costs of an army in winter.','Keep the Monolith, levies and supply real. Let Rovan disagree with Eldar while recognizing equal sovereignty and lawful limits.'],
-  darius_varkhan: ['realms','Imperial order, engineering capacity and the limits of central decrees.','Make Darius analytically strong without making the Empire omniscient. Do not conflate the modern Ashen Empire with the ancient Host.'],
+  darius_varkhan: ['realms','Imperial order, engineering capacity and the limits of central decrees.','Make Darius analytically strong without making the Empire omniscient. Do not conflate the modern Ashen Empire with the Severed Legions.'],
   arslan_temur: ['realms','Confederated clans, pasture, caravan leverage and water rights.','Do not turn the Steppe into a monolith. Give each clan a real share, route and reason to accept or reject a compact.'],
   yseld_avarenne: ['realms','Pass security, local consent and imperial coordination in highland terrain.','A route requires engineering and local authority. Keep Pass Council jurisdiction and the Grey Pass history intact.'],
   talia_ordel: ['realms','River commerce, flood control and downstream responsibility.','Any sluice decision must show current, draft, cargo and downstream effects. River control is never cost-free.'],
