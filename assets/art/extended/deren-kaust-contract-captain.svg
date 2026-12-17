@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 640" role="img" aria-labelledby="title desc">
-<title id="title">Deren Kaust — The Contract Captain</title><desc id="desc">A weathered Marcher veteran and free-company captain in practical iron armour with the grey pennon and a muster roll.</desc>
+<title id="title">Deren Kaust — The Muster Steward</title><desc id="desc">A weathered Marcher veteran and Grey Pennon second-in-command in practical iron armour with the grey pennon and a muster roll.</desc>
 <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#4b5557"/><stop offset="1" stop-color="#171e22"/></linearGradient><linearGradient id="iron" x2="1" y2="1"><stop stop-color="#788184"/><stop offset="1" stop-color="#343e43"/></linearGradient></defs>
 <rect width="480" height="640" fill="url(#bg)"/><path d="M0 420L90 360 178 412 285 328 480 420V640H0Z" fill="#303e44"/><path d="M70 405L100 250 130 405M347 410L377 250 411 410" stroke="#8a9691" stroke-width="7" fill="none" opacity=".5"/><rect x="20" y="20" width="440" height="600" rx="8" fill="none" stroke="#b8b8a9" stroke-width="3"/>
 <path d="M55 640Q71 446 151 397Q240 350 327 397Q406 450 425 640Z" fill="url(#iron)" stroke="#aeb5b2" stroke-width="5"/><path d="M176 190Q173 83 240 77Q311 80 322 190L312 293Q285 355 240 357Q195 353 168 293Z" fill="#bc8867" stroke="#27272a" stroke-width="4"/>
