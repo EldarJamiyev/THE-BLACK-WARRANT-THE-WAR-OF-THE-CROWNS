@@ -302,7 +302,7 @@ Rain had made the stone stair wet and treacherous. The narrowness of the route p
 
 The right shoulder did not become an inconvenience that vanished when the next order was spoken. He carried the pain as he kept the stair-lip until the wounded Wardens and the sealed register cleared the rear postern. The work after the fighting would be different: blood to be cleaned, names entered, wounded placed in care and families told what had happened.
 
-The attackers broke contact without leaving a banner, royal mark or imperial insignia. The names “Veyr” and “Salk” were recorded as field aliases in Odran Voss's disputed investigation. Their legal identities, wider affiliation and sponsor remained unknown. No sponsor was established. The record does not authorize the story to assign the attack to the Veiled Court, a claimant, a current empire or remnants of the ancient Ashen Host.
+The attackers broke contact without leaving a banner, royal mark or imperial insignia. The names “Veyr” and “Salk” were recorded as field aliases in Odran Voss's disputed investigation. Their legal identities, wider affiliation and sponsor remained unknown. No sponsor was established. The record does not authorize the story to assign the attack to the Veiled Court, a claimant, a current empire or remnants of the Severed Legions.
 
 The cost was fixed: eleven Bannermen killed, twenty-two wounded and fourteen Domain Wardens rescued. Eldar was treated by Mistress Elowen in Blackthorne's infirmary. The Chronicle of Fallen Names preserved the dead. Their families were not reduced to an entry in a military ledger. The wounded required treatment, time, reassignment and continuing obligation. The Banner had lost men whose experience could not be replaced by opening a recruitment ledger.
 
