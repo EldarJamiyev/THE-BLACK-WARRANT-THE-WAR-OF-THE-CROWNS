@@ -11,6 +11,7 @@ import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile } from '../
 import { EXPANDED_CHARACTER_JOURNEY_IDS, getExpandedCharacterJourney } from '../game/character-journey-weave.js';
 import { AUTHORED_EVENT_EXPANSION, AUTHORED_STORY_ARCS } from '../game/authored-event-expansion.js';
 import { GREY_PENNON_COMPANY } from '../game/independent-companies.js';
+import { POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
 import { StoryCardBridge } from '../game/story-card-bridge.js';
 import { compactSnapshotObject, expandSnapshotObject } from '../game/save-compactor.js';
 
@@ -157,6 +158,8 @@ test('the nine appended Story Cards preserve original positions and stable gener
     assert.ok(cards.some(card => card.type === 'Character Roleplay Guide' && (card.title || '').startsWith(expected.name + ' —')));
   }
   assert.ok(cards.some(card => card.title === 'Grey Pennon Company — Independent Military Register'));
+  assert.ok(POLITICAL_ARCHIVE_CARDS.some(card => card.id === 'independent_deren_kaust' && card.title === 'Deren Kaust — The Muster Steward'));
+  assert.equal(new Set(POLITICAL_ARCHIVE_CARDS.map(card => card.id)).size, POLITICAL_ARCHIVE_CARDS.length);
 });
 
 test('each approved character resolves a dedicated protected-set-independent SVG portrait', () => {
