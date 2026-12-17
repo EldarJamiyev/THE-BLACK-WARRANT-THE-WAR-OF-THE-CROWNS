@@ -138,3 +138,8 @@ The [campaign companion-scene register](./companion-scenes/README.md) connects t
 [**XXIII — The Hands That Keep the Realms**](./23-the-hands-that-keep-the-realms.md) adds nine viewpoint-bounded pre-campaign histories for established supporting characters: Sister Celeste Morn, Arch-Prelate Solon Vane, Aga Baysal, Freya Skarsdottir, Astrid Kelp-Eye, Torbjorn Saltbeard, Hesper Vane, Maren Coldwell and Brenna Moss. The scenes deepen family backgrounds, formative work, personal contradictions, the Celeste–Solon institutional rivalry, the Skeld shipwright/pilot/harbour tensions, the Steppe water-access disagreement, Ordel river governance, Frostgate's documentary threshold and Thornwald Guest Right.
 
 The volume also records Freya's completed, mutually acknowledged past romance with Rurik Fen. It is not a current affair, marriage, political alliance or runtime NPC relationship. The nine viewpoint scenes are supplementary histories rather than completed 10,001-word viewpoint chapters. No character count, faction membership, office, force total, relationship score or campaign outcome is changed. The new scene interiors remain authorial history and are not added to live NPC prompt payloads.
+
+
+## Peak Six character-journey routing — 17 December 2026
+
+Six additional canon-bounded journey records route to the [Peak Six character bibles](../peak-six/character-bibles-and-journeys.md): Ilyan Serat, Haldor Skarn, Rhela Taryn, Berric Kest, Tavren Sarven and Edran Sarven. These are literary guidance records, not completed 10,001-word viewpoint chapters, autonomous-agent registrations or predetermined campaign outcomes.
