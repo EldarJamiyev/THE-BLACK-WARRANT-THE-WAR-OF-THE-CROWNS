@@ -309,6 +309,7 @@ test('Toğrul and Kael are chosen brothers, not blood or adoptive kin, with emot
   assert.equal(bond.definingSacrifices.length, 6);
   assert.ok(bond.canonicalSharedHistory.some(event => /Veyr and Salk/.test(event.opposition)));
   assert.ok(bond.canonicalSharedHistory.some(event => /Veiled Court/.test(event.opposition)));
+  assert.ok(bond.canonicalSharedHistory.some(event => /Teren Vask and Miraq Dorr/.test(event.opposition)));
   assert.ok(bond.canonicalSharedHistory.some(event => /Duke Roderic Vael/.test(event.opposition)));
   assert.ok(bond.canonicalSharedHistory.some(event => /Marshal Severan Korr/.test(event.opposition)));
   assert.ok(bond.canonicalSharedHistory.some(event => /Kharven Sorn/.test(event.opposition)));
