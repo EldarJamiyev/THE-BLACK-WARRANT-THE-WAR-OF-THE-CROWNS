@@ -7475,6 +7475,7 @@ export function migrateSaveStateToV4(rawParsed, graph) {
         personnel: { ...baseGreyPennon.personnel, ...(savedGreyPennon.personnel || {}) },
         finances: { ...baseGreyPennon.finances, ...(savedGreyPennon.finances || {}) },
         activeContracts: Array.isArray(savedGreyPennon.activeContracts) ? savedGreyPennon.activeContracts : baseGreyPennon.activeContracts,
+        pendingContracts: Array.isArray(savedGreyPennon.pendingContracts) ? savedGreyPennon.pendingContracts : baseGreyPennon.pendingContracts,
         completedContracts: Array.isArray(savedGreyPennon.completedContracts) ? savedGreyPennon.completedContracts : baseGreyPennon.completedContracts
       };
     }
