@@ -56,7 +56,7 @@ const ROWS = {
   isolde_valemont: ['valedorn','The identity beneath incumbency and the work required to earn four recognitions.','Separate possession of the palace from lawful recognition. Let ceremony help her govern and sometimes trap her identity; do not decide the succession.'],
   edric_aldricson: ['valedorn','Hereditary claim, documentary proof and the burden of representing his father.','Do not replace authentication with bloodline rhetoric. Let Edric choose between a slower lawful process and an expedient that may weaken his own principle.'],
   roderic_vael: ['valedorn','Centralized order, military coordination and the constitutional cost of transferred authority.','Give Roderic a coherent security argument and show where central command ignores local capacity. Do not reduce him to cruelty or make his doctrine automatically correct.'],
-  maerwynn_solmere: ['valedorn','An archival claim whose private biography remains unresolved.','Develop Maerwynn through custody, authentication and disciplined advocacy. Invent no family ties, childhood, secrets or predetermined claim outcome.'],
+  maerwynn_solmere: ['valedorn','House Solmere claimant shaped by estate accounting, archival practice and the burden of proving a public claim.','Use the pre-campaign viewpoint chapter as authorial history, not shared NPC knowledge. Deepen the tension between evidentiary restraint and desire for recognition; preserve unknown parentage, exact genealogy and all claimant outcomes.'],
   elsbeth_goldmere: ['valedorn','Grain as livelihood, export risk and a consequential Elector decision.','Distinguish forecast, stored stock and deliverable grain. Make a protected convoy, fair contract or withheld export alter real constituencies.'],
   oswin_ironholt: ['valedorn','Foundry capacity, coal scarcity and consent to industrial requisition.','A military order cannot create fuel or skilled labour. Show workers and furnace schedules behind steel output.'],
   mirelle_ashcombe: ['valedorn','The causeway as a sovereign livelihood and a human crossing.','Treat tolls, bridge condition and local access as real. Veyra’s criticism is a political claim, not automatic proof of sabotage.'],
@@ -180,6 +180,9 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     relationshipDocument: RELATIONSHIP_STORY_FILE,
     storyCycleDocument: STORY_CYCLE_FILES[volume],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
+    biographicalManuscriptDocument: characterId === 'maerwynn_solmere'
+      ? 'manuscript/character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md'
+      : null,
     supplementalHistoryDocument: HISTORY_XXIII_IDS.has(characterId)
       ? HISTORY_XXIII_DOCUMENT
       : HISTORY_XXIV_IDS.has(characterId)

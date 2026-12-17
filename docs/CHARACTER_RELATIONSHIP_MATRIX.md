@@ -201,3 +201,17 @@ The new scenes add historical context, not numerical deltas. They do not directl
 | Berric Kest ↔ prospective employer / company members | Contract terms reveal the dependence of military service on return provisions, pay and a verified muster. | No fixed Grey Pennon strength, permanent alliance or automatic betrayal. |
 
 A paired viewpoint is one shared historical event. It may establish a memory for each participant who witnessed it, but not two copies of the event. Private thoughts remain viewpoint-exclusive; any future campaign relationship change still requires a traceable event, a legitimate knowledge path, an individual interpretation and observable follow-through.
+
+## Maerwynn Solmere — biographical relationship foundations
+
+[The Silence in the Seal](../manuscript/character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md) adds pre-campaign relationship context without changing the directed seven-axis state model.
+
+| Directed relationship | Authored foundation | Continuing boundary |
+|---|---|---|
+| Maerwynn ↔ Elsbeth Goldmere | An existing House alliance is shown through a practical disagreement over grain timing, deliverable stock and a separate legal account. Each can correct the other's blind spot. | Goldmere does not promise its Elector vote; operational cooperation is not a succession endorsement. |
+| Maerwynn ↔ Isolde Valemont | Their exchange distinguishes the capital's duty to keep administration functioning from the claimant's demand to preserve source history and custody. | Political rivalry remains; no private hatred, reconciliation, concession or finding about either claim is inferred. |
+| Maerwynn ↔ Edric Aldricson | A public evidentiary disagreement gives the direct-line argument its strongest honest form while preserving Maerwynn's elder-branch position. | No kinship, secret allegiance, automatic hostility or claim resolution is created. |
+| Maerwynn ↔ House Solmere adviser | Professional loyalty coexists with disagreement over persuasive language, evidence and the risk of overstating the charter. | No betrayal, hidden sponsor or independent runtime NPC is established. |
+| Maerwynn ↔ Edrin Vale / Edwyn Marr | Their existing offices define separate heraldic/provenance and legal remits in the companion narrative. | No personal alliance or private knowledge beyond the recorded process is implied. |
+
+These scenes establish authored history, not current relationship scores. No trust, standing, deterrence, respect, loyalty, affection or resentment value changes merely because the manuscript exists. Runtime changes still require an in-world event, legitimate knowledge, participant-specific interpretation, persistent memory and observable follow-through.

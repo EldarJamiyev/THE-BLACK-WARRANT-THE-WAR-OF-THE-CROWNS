@@ -269,3 +269,10 @@ The additive [Peak Six programme](./peak-six/README.md) introduces Ilyan Serat, 
 - Added [Volume XXIV — The Roof Over the Realms](./expanded-journeys/24-the-roof-over-the-realms.md), nine viewpoint scenes for established household and dynastic characters.
 - Added [Peak Six authored pre-campaign scenes](./peak-six/authored-viewpoint-scenes.md), six third-person-limited vignettes that move the new archetypes from profile/arc guidance into actual dramatized history.
 - Routed all scene participants through the existing per-character journey registry and preserved the six Peak Six full-length manuscript requirement. The new vignettes are not counted as 10,001-word chapters or as runtime campaign memories.
+
+## Maerwynn Solmere — full-length biography integration
+
+- Added [21 — The Silence in the Seal](./chapters/21-maerwynn-solmere-the-silence-in-the-seal.md), a 12,223-word pre-campaign, single-viewpoint chapter for the existing head of House Solmere.
+- The chapter develops her upbringing inside the House's estate and archival culture; formative encounters with incomplete accounts and people whose claims are poorly documented; the burned registries in Lion Square without assigning a date, cause or culprit; her ambition and fear of using evidence as a political instrument; and the bounded professional/political relationships with Elsbeth Goldmere, Isolde Valemont, Edric Aldricson and the House adviser.
+- Integrated the chapter into the completed-chapter register, manuscript index, character arc bible, relationship architecture and the existing per-character journey route.
+- The chapter does not invent parentage, exact genealogy, spouse, children, birth date, romantic history, secret conspirators, authenticated charter status, Elector support or a succession result. It does not change NPC relationship values, memory, political state or player outcomes.

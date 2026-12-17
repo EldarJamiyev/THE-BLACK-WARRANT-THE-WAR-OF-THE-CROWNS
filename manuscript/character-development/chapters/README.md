@@ -29,8 +29,9 @@ A chapter is registered as complete only when its current file exists on main, e
 | [18 — Duke Roderic Vael — The Measure of Central Order](./18-roderic-vael-the-measure-of-central-order.md) | Duke Roderic Vael | 17,579 | complete |
 | [19 — Toğrul Garamov — The Black Thorn](./19-togrul-garamov-the-black-thorn.md) | Toğrul Garamov | 10,273 | complete |
 | [20 — Veyra Sorn — The Ashen Voice](./20-veyra-sorn-the-ashen-voice.md) | Veyra Sorn | 10,578 | complete |
+| [21 — Lady Maerwynn Solmere — The Silence in the Seal](./21-maerwynn-solmere-the-silence-in-the-seal.md) | Maerwynn Solmere | 12,223 | complete |
 
-**Current register total:** 21/21 files meet the 10,001-word minimum; **276,741** whitespace-delimited words across the 21 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 22/22 files meet the 10,001-word minimum; **288,964** whitespace-delimited words across the 22 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 ## Canon and editorial controls
 
@@ -54,9 +55,9 @@ A chapter is registered as complete only when its current file exists on main, e
 
 A word-count pass is a structural gate, not a literary-quality certificate. Every chapter still requires scene-level review for interiority, agency, distinct voice, relationship change, moral pressure, material consequences and continuity. The 100-character registry is the population baseline; it does not imply that all 100 have equal manuscript coverage or completed viewpoint arcs.
 
-## Maerwynn Solmere continuity note
+## Maerwynn Solmere — full-length viewpoint completion
 
-Maerwynn Solmere remains a canon-backed claimant with an archival and elder-line argument, but the checked character-development references do not yet support an invented private biography or a complete viewpoint chapter. No new personal history, family tie, office, secret or outcome is created by this expansion.
+[21 — The Silence in the Seal](./21-maerwynn-solmere-the-silence-in-the-seal.md) is a 12,223-word pre-campaign, third-person-limited character chapter. It supplies a lived House Solmere upbringing, formative estate and archival work, the remembered loss of Lion Square registries, the tension between documentary proof and human testimony, political ambition, and bounded relationships with Elsbeth Goldmere, Isolde Valemont, Edric Aldricson and a House Solmere adviser. It does not assign exact dates or age, parents, spouse, children, exact genealogy, a culprit for the registry damage, a pledged Elector vote or a charter/succession outcome. The campaign-day companion scene remains a separate narrative and retains its existing chronology.
 
 ## Counting method
 

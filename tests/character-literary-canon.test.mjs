@@ -311,3 +311,31 @@ test('supplementary scene volumes are discoverable from the manuscript and Peak 
   assert.ok(journeyIndex.includes('Peak Six authored pre-campaign scenes'));
   assert.ok(peakIndex.includes('authored-viewpoint-scenes.md'));
 });
+
+test('Maerwynn Solmere biography is registered as authoring context without becoming campaign knowledge', () => {
+  const manuscriptPath = 'manuscript/character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md';
+  const manuscript = readFileSync(new URL('../' + manuscriptPath, import.meta.url), 'utf8');
+  const profile = getCharacterLiteraryProfile('maerwynn_solmere');
+  const journey = getExpandedCharacterJourney('maerwynn_solmere');
+
+  assert.ok(profile, 'Maerwynn must retain her existing literary profile');
+  assert.equal(journey.biographicalManuscriptDocument, manuscriptPath);
+  assert.match(journey.runtimeGuidance, /authorial history, not shared NPC knowledge/);
+  assert.match(manuscript, /^### Third-person limited viewpoint: Maerwynn Solmere$/m);
+  assert.match(manuscript, /^### Chronology: Pre-campaign/m);
+  assert.match(manuscript, /exact genealogy/);
+  assert.match(manuscript, /no newly attributed date, cause or culprit/);
+  assert.match(manuscript, /four-of-seven Elector result/);
+  assert.match(manuscript, /No Elector vote was promised/);
+  assert.ok(profile.establishedAnchors.some((line) => /Pre-campaign biography establishes Maerwynn's upbringing/.test(line)));
+  assert.ok(profile.centralTensions.some((line) => /victory could turn the House archive into an instrument/.test(line)));
+  assert.ok(profile.relationshipLenses.some((line) => /does not pledge Elsbeth's Elector vote/.test(line)));
+  assert.ok(manuscript.trim().split(/\s+/u).filter(Boolean).length >= 10001);
+
+  const sim = new GameSimulation({ seed: 20261217 });
+  const brain = new CognitiveNPCBrain(sim.state);
+  const maerwynn = brain.getCharacter('maerwynn_solmere');
+  assert.equal(maerwynn.literaryProfile.characterId, 'maerwynn_solmere');
+  assert.equal(maerwynn.literaryProfile.expandedJourney.biographicalManuscriptDocument, manuscriptPath);
+  assert.equal(maerwynn.literaryProfile.characterId, 'maerwynn_solmere');
+});

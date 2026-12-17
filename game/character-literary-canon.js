@@ -925,11 +925,13 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     "narrativeFunction": "Claimant of the Disputed Elder Line (claimant) in valedorn / valedorn_city; develop the person beyond the office without changing that office.",
     "anchors": [
       "Presents older archival charters challenging both Isolde's incumbency and Edric's line.",
-      "The registry records Lady Maerwynn Solmere as claimant in valedorn / valedorn_city; details not stated in authoritative sources remain unresolved."
+      "Pre-campaign biography establishes Maerwynn's upbringing within House Solmere's household, estates and archival culture, and formative decisions about incomplete records and witness testimony.",
+      "Exact birth date, age, parentage, spouse, children and full genealogy remain unestablished; the elder-branch charter's provenance and legal effect remain unresolved."
     ],
     "tensions": [
       "The public responsibility (Presents older archival charters challenging both Isolde's incumbency and Edric's line.) is tested by the recorded fear (Burned registries in Lion Square erasing Solmere lineage proof.); neither can be dismissed as mere flavour text.",
-      "The independent aim (Secure archival authentication from Garamov and Lumenhold jurists.) must be pursued without crossing the established boundary (Will not yield older charter priority to unproven decrees.)."
+      "The independent aim (Secure archival authentication from Garamov and Lumenhold jurists.) must be pursued without crossing the established boundary (Will not yield older charter priority to unproven decrees.).",
+      "Her desire for the High Throne is sincere, but she fears that victory could turn the House archive into an instrument of her own authority rather than an institution capable of correcting her."
     ],
     "aims": [
       "Secure archival authentication from Garamov and Lumenhold jurists."
@@ -947,11 +949,13 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     ],
     "boundaries": [
       "Will not yield older charter priority to unproven decrees.",
-      "Recorded relationship pressure: Queen Isolde Valemont, Prince Edric Aldricson. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+      "Recorded relationship pressure: Queen Isolde Valemont, Prince Edric Aldricson. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing.",
+      "Do not treat the House Goldmere alliance as a pledged Elector vote or a predetermined political alignment."
     ],
     "relationshipLenses": [
       "Use only the recorded relationship pressure: Queen Isolde Valemont, Prince Edric Aldricson. Distinguish political rivalry, professional friction and personal affection.",
-      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices.",
+      "The established House Solmere–House Goldmere alliance contains practical disagreement and does not pledge Elsbeth's Elector vote."
     ],
     "arcStages": [
       "Ordinary life: show Lady Maerwynn Solmere carrying out the recorded duty (Presents older archival charters challenging both Isolde's incumbency and Edric's line.) before the crisis asks anything of them.",

@@ -313,3 +313,14 @@ Volume XXIII adds formative context for existing relationships and institutional
 | Brenna Moss ↔ Maelin / Rowena / Sela | Guest Right meets finite lodging, forest commerce and medical capacity. | Whether sanctuary terms protect guests without promising what the wayhouse cannot provide. | No new blood-feud or supernatural protection. |
 
 These are authored historical foundations, not preset relationship values. Runtime movement still requires an in-world event, legitimate knowledge, participant-specific interpretation and observable follow-through. The same event may strengthen professional respect while increasing frustration; no axis changes merely because a reader has seen a supplementary scene.
+
+## Maerwynn Solmere — evidence, alliance and claimant rivalry
+
+The full-length pre-campaign chapter [The Silence in the Seal](./chapters/21-maerwynn-solmere-the-silence-in-the-seal.md) establishes several relationship foundations for future scenes:
+
+- **Maerwynn ↔ Elsbeth Goldmere:** the existing House alliance contains practical disagreement. Elsbeth insists on verified stock, route capacity and the human cost of delay; Maerwynn insists an interim supply arrangement must not quietly settle a separate legal question. Cooperation is real but does not bind the Goldmere Elector.
+- **Maerwynn ↔ Isolde Valemont:** the incumbent and the archival claimant disagree about the relationship between working administrative copies and preserved source history. A narrow procedural accommodation does not dissolve rivalry or prove either claimant right.
+- **Maerwynn ↔ Edric Aldricson:** each is required to state the other's evidentiary concern accurately. Their competing claimant theories remain distinct; mutual recognition of an argument is not agreement.
+- **Maerwynn ↔ the House Solmere adviser:** loyalty permits disagreement over whether political force justifies stronger wording than the evidence supports. The tension is professional and ongoing, not betrayal.
+
+The chapter also makes Maerwynn's archive ethics consequential in estate petitions: she must separate title, use, payment, delivery, custody and testimony rather than let one account erase another. These are historical foundations, not preloaded relationship scores or player-state memories. Any campaign consequence still requires the existing trigger → knowledge → interpretation → choice → response → memory → later-behaviour chain. No romance, kinship, secret conspiracy, new faction, Elector commitment or claimant outcome is inferred.

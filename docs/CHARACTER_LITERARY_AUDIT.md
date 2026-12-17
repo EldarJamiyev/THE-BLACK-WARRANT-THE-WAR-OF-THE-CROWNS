@@ -242,3 +242,13 @@ This adds subjective depth to seven established relationships and institutional 
 - Corrected stale 100/99-character comments in the runtime dossier and 100-character comment in the literary-profile module to reflect the current 106-character registry.
 
 **Evidence boundary:** These additions are supplementary historical vignettes, not completed 10,001-word viewpoint chapters, new runtime relationship memories or proof of comparative literary superiority. The tests establish presence, continuity guardrails and integration; literary quality still requires editorial reading and playthrough. The non-supernatural world, Eldar's absolute peak-human canon, established family links, finite armies and player-controlled outcomes remain binding.
+
+## 17 December 2026 — Maerwynn Solmere full-length biography
+
+- Added [21 — The Silence in the Seal](../manuscript/character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md), a 12,223-word pre-campaign, third-person-limited chapter for a major existing claimant whose earlier record explicitly lacked a private biography and a completed viewpoint chapter.
+- The chapter moves beyond her claimant profile into household upbringing, estate work, documentary ethics, material consequences for petitioners, the memory of burned Lion Square registries, ambition, self-deception and relationships with Elsbeth Goldmere, Isolde Valemont, Edric Aldricson and a House Solmere adviser.
+- Registered the chapter as file 22 in the existing completion set; the total is now 288,964 whitespace-delimited words. The existing chapter validator and exact-file register remain authoritative.
+- Added a per-character biographical manuscript route and regression coverage. The route is authoring metadata only: it does not inject private prose into NPC knowledge, alter relationship axes, create campaign memories or change simulation state.
+- The chapter leaves exact parentage/genealogy, romantic history, the charter's provenance and legal effect, all Elector votes and every claimant/campaign outcome unresolved. No supernatural material or changes to Eldar Garamov's binding canon are introduced.
+
+**Evidence boundary:** The word-count and routing tests establish structural completion and integration, not a certificate of comparative literary superiority. Editorial reading and actual campaign playthrough remain necessary to assess long-term dramatic payoff.

@@ -21,7 +21,7 @@ These files are authoring frameworks and development targets, not automatic cano
 
 ## Completed character chapters
 
-- **[Character chapter register](./character-development/chapters/README.md):** twenty independent viewpoint chapters with verified word counts and continuity notes, including Toğrul’s completed 10,273-word third-person-limited chapter. His separate supporting biography remains a canon reference, not an additional viewpoint chapter. Five additional chapters for Eldar, Cassian, Isolde, Caelia and Severic contribute 51,757 new manuscript words.
+- **[Character chapter register](./character-development/chapters/README.md):** twenty-two registered independent viewpoint chapters with verified word counts and continuity notes, including Toğrul’s completed 10,273-word chapter and Maerwynn Solmere’s 12,223-word pre-campaign biography. The Garamov family chronology and the two established narrative tracks remain separate.
 
 ## Structural rules
 
@@ -47,3 +47,7 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 - **[Volume XXIV — The Roof Over the Realms](./character-development/expanded-journeys/24-the-roof-over-the-realms.md):** nine pre-campaign scenes for established northern dynastic and Garamov household characters, including paired viewpoints of the Keld brothers and Rovan/Amara.
 - **[Peak Six authored pre-campaign scenes — Volume XXV](./character-development/peak-six/authored-viewpoint-scenes.md):** six supplementary third-person-limited histories for the newly integrated characters. These do not count as completed 10,001-word viewpoint chapters.
+
+## New full-length character chapter
+
+- **[21 — Maerwynn Solmere: The Silence in the Seal](./character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md):** a 12,223-word pre-campaign viewpoint history of House Solmere's archival culture, Maerwynn's formative decisions, her political ambition and her bounded relationships with existing claimants and allies. Exact genealogy and the disputed charter's legal effect remain unresolved.
