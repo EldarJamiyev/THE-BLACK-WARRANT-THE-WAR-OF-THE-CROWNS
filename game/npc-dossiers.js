@@ -1816,9 +1816,9 @@ const NAMED_CHARACTER_SCHEDULES = Object.freeze({
       activity: 'Closed-Ground Sparring & Silent Combat Practice',
       locationId: 'blackthorne_keep',
       purpose: 'Maintain armoured grappling, weapon retention and close-combat precision under Hadrik’s supervision; Toğrul and Kael practise together when both are present, with no change to either man’s capabilities or command authority.',
-      participants: ['eldar_garamov', 'hadrik_stonehand', 'kael_draven'],
+      participants: ['eldar_garamov', 'hadrik_stonehand', 'kael_draven', 'togrul_garamov'],
       availability: 'available',
-      obligation: 'Improve precision and control; never turn practice into punishment or uncontrolled injury.',
+      obligation: 'Improve precision and control; Hadrik supervises and Eldar retains household authority; never turn practice into punishment or uncontrolled injury.',
       interruptionTriggers: ['eldar_direct_order', 'frontier_alert']
     },
     {
