@@ -16,6 +16,7 @@ import { ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT, ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTE
 import { evaluateDiplomaticThresholds } from './npc-brain.js';
 import { buildCharacterCognitiveIdentity } from './npc-dossiers.js';
 import { formatCharacterLiteraryGuidance } from './character-literary-canon.js';
+import { getTogrulKaelPartnerReferenceReply } from './togrul-kael-brotherhood.js';
 import {
   getDirectedRelationship,
   getNpcEpistemicView,
@@ -846,6 +847,8 @@ export function buildCognitivePromptPacket({
       toneTag: resolvedChar?.toneTag || 'Compact Envoy',
       pitchHz: resolvedChar?.pitchHz || 130,
       voice: resolvedChar?.voice || '',
+      affectProfile: resolvedChar?.affectProfile || null,
+      relationshipBond: resolvedChar?.relationshipBond || null,
       vocabulary: resolvedChar?.vocabulary || '',
       openerAction: resolvedChar?.openerAction || '',
       publicStance: resolvedChar?.publicStance,
@@ -866,6 +869,7 @@ export function buildCognitivePromptPacket({
         dramaticQuestions: resolvedChar.literaryProfile.dramaticQuestions.slice(0, 2),
         privateVoiceLines: resolvedChar.literaryProfile.privateVoiceLines.slice(0, 3),
         dialogueRules: resolvedChar.literaryProfile.dialogueRules.slice(0, 3),
+        relationshipLenses: (resolvedChar.literaryProfile.relationshipLenses || []).slice(0, 3),
         journeyGuidance: resolvedChar.literaryProfile.expandedJourney?.runtimeGuidance || ''
       } : null,
       personality: resolvedChar?.personality || {},
@@ -1149,6 +1153,7 @@ export function synthesizeOfflineDialogue(packet) {
   const literaryProfile = speaker.literaryProfile || null;
   const violentTemperament = cogIdentity?.violentTemperament || {};
   const isTogrul = speaker.id === 'togrul_garamov';
+  const isKael = speaker.id === 'kael_draven';
   const togrulVolatile = isTogrul
     && Number(violentTemperament.sadism ?? p.sadism ?? 0) >= 90
     && Number(violentTemperament.cruelty ?? p.cruelty ?? 0) >= 90
@@ -1171,6 +1176,7 @@ export function synthesizeOfflineDialogue(packet) {
   const v1 = vocabTerms[(seed + 1) % vocabTerms.length] || 'winter';
 
   const rawPrompt = String(playerPrompt || '').trim();
+  const pairReference = getTogrulKaelPartnerReferenceReply(speaker.id, rawPrompt);
   const low = rawPrompt.toLowerCase();
   const isContinue = !rawPrompt || /^(\*?(continue|wait|silence|nods)\*?)$/i.test(rawPrompt);
   const isNarrate = rpMode === 'narrate';
@@ -1231,16 +1237,18 @@ export function synthesizeOfflineDialogue(packet) {
         : `*tilts their chin slightly, weighing the shifting tone across the table*`,
     `*taps two fingers softly against their ink-stained signet, mulling the exact phrasing of your words*`
   ];
-  const beat = isContinue
-    ? pick(altBeats)
-    : hasThreat
-      ? (isTogrul ? `*his jaw tightens; one hand closes around the polehammer haft, then stills beneath your gaze*` : `*tenses along the jaw, resting a steady palm closer to their pommel*`)
-      : (togrulVolatile && hasDisrespect
-          ? `*his jaw locks; his fingers tighten once around the haft, then release*`
-          : pick(altBeats));
+  const beat = isTogrul
+    ? `*his expression remains unchanged; his attention stays fixed on you*`
+    : isKael
+      ? `*his expression remains still; he studies you without visible reaction*`
+      : isContinue
+        ? pick(altBeats)
+        : hasThreat
+          ? `*tenses along the jaw, resting a steady palm closer to their pommel*`
+          : pick(altBeats);
 
-  let emotionPrimary = 'measured';
-  let intensity = 0.55;
+  let emotionPrimary = (isTogrul || isKael) ? 'flat_composure' : 'measured';
+  let intensity = (isTogrul || isKael) ? 0.2 : 0.55;
   let dTrust = traitParanoia >= 70 ? 0 : 1;
   let dStanding = traitPragmatism >= 75 || archetype === 'mercantile' ? 2 : 1;
   let dDeterrence = archetype === 'martial' || traitMartial >= 78 ? 1 : 0;
@@ -1285,7 +1293,12 @@ export function synthesizeOfflineDialogue(packet) {
       ]
     };
   }
-  if (isNarrate && rawPrompt) {
+  if (pairReference && !isNarrate && !hasDisrespect && !hasThreat && !hasPromiseOffer && !hasSecretOrBetray && !hasGrainTrade && !hasCrownOrElector) {
+    reactionIntent = 'chosen_brotherhood_reference';
+    emotionPrimary = 'flat_composure';
+    intensity = 0.2;
+    line = `${beat} "${pairReference}"`;
+  } else if (isNarrate && rawPrompt) {
     reactionIntent = 'scene_reaction';
     emotionPrimary = 'startled_alert';
     intensity = 0.72;
@@ -1304,7 +1317,7 @@ export function synthesizeOfflineDialogue(packet) {
     dStanding = trig.standing;
     dResentment = trig.resentment;
     const rebukeByArchetype = togrulVolatile
-      ? `I heard you, brother. I will not raise a hand against you, but I will not pretend the words did not land. Tell me what you need of me, or leave the anger where it is.`
+      ? `I heard you, brother. The words change nothing. Tell me what you need, or say nothing.`
       : archetype === 'mercantile'
       ? `Contempt never cleared a single invoice on ${v0}, Grand Duke. Keep that tone and every ledger in my counting-house closes until you pay double surety.`
       : archetype === 'ecclesiastical'
@@ -1607,6 +1620,11 @@ export function synthesizeOfflineDialogue(packet) {
     }
   }
 
+  if (isTogrul || isKael) {
+    emotionPrimary = 'flat_composure';
+    intensity = 0.2;
+  }
+
   const fullText = baselineReply
     ? `${baselineReply} ${line}${continuityClause}${lifeContextClause}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`
     : `${line}${continuityClause}${lifeContextClause}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`;
@@ -1697,7 +1715,7 @@ export async function generateCognitiveResponse(params) {
             body: JSON.stringify({
               model: status.model,
               messages: [
-                { role: 'system', content: [`You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}.`, packet.speaker.literaryProfile ? `Character-specific literary guidance: ${formatCharacterLiteraryGuidance(packet.speaker.literaryProfile)} Do not invent events, reveal protected knowledge, or override established canon.` : '', 'Reply in character with *action* and "dialogue". Return ONLY JSON with reply_text, emotional_state, hidden_thought, proposed_actions. If proposing an action, command MUST be one of [ISSUE_DIPLOMATIC_PERMIT, REVOKE_DIPLOMATIC_PERMIT, MUSTER_BANNER, ORDER_GRAIN_IMPORT, COURT_ELECTOR, SET_ORDINANCE, RESPOND_TO_PACT, DISPATCH_TRADE_CONVOY, COMMISSION_CHANCERY_INQUIRY] with valid params (or [] if none).'].filter(Boolean).join(' ') },
+                { role: 'system', content: [`You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}.`, packet.speaker.affectProfile ? `Affect canon: ${JSON.stringify(packet.speaker.affectProfile)}.` : '', packet.speaker.relationshipBond ? `Relationship canon: ${JSON.stringify(packet.speaker.relationshipBond)}. Preserve the non-blood, non-adoptive chosen brotherhood and both men’s distinct roles; do not invent their first meeting, change statistics, or alter appearance.` : '', packet.speaker.literaryProfile ? `Character-specific literary guidance: ${formatCharacterLiteraryGuidance(packet.speaker.literaryProfile)} Do not invent events, reveal protected knowledge, or override established canon.` : '', 'Reply in character with *action* and "dialogue". Return ONLY JSON with reply_text, emotional_state, hidden_thought, proposed_actions. If proposing an action, command MUST be one of [ISSUE_DIPLOMATIC_PERMIT, REVOKE_DIPLOMATIC_PERMIT, MUSTER_BANNER, ORDER_GRAIN_IMPORT, COURT_ELECTOR, SET_ORDINANCE, RESPOND_TO_PACT, DISPATCH_TRADE_CONVOY, COMMISSION_CHANCERY_INQUIRY] with valid params (or [] if none).'].filter(Boolean).join(' ') },
                 { role: 'user', content: packet.playerPrompt || 'Continue.' }
               ],
               max_tokens: isLocalTarget ? 420 : 680,

@@ -23,6 +23,7 @@ import {
 } from './npc-dossiers.js';
 import { FRIENDLY_DEPOTS, reconcileBlackBannerCompanies } from './logistics.js';
 import { expandSnapshotObject } from './save-compactor.js';
+import { recordTogrulKaelSharedExperience } from './togrul-kael-brotherhood.js';
 import { computeReservistLaborPenalty, getTotalDomainPopulation } from './economy.js';
 import {
   GOVERNED_LOG_MAX,
@@ -5868,11 +5869,16 @@ export function runNpcSocialSimulationPass(state, graph, rng = null) {
       }
     }
 
-    const summary = outcome.kind === 'disagreement'
-      ? `${lifeA.name} and ${lifeB.name} clashed during a ${outcome.label.toLowerCase()} at ${locName} over competing priorities.`
-      : sharedFactSummary
-        ? `${lifeA.name} met ${lifeB.name} at ${locName} for ${outcome.label.toLowerCase()} and shared verified dispatches.`
-        : `${lifeA.name} and ${lifeB.name} held a ${outcome.label.toLowerCase()} at ${locName}.`;
+    const isChosenBrotherhoodPair = [lifeA.id, lifeB.id].includes('togrul_garamov') && [lifeA.id, lifeB.id].includes('kael_draven');
+    const summary = isChosenBrotherhoodPair
+      ? (outcome.kind === 'disagreement'
+          ? `${lifeA.name} and ${lifeB.name} disagreed at ${locName}; Kael’s dry provocation received no visible reaction from Toğrul, and neither mistook silence for surrender.`
+          : `Kael Draven met Toğrul Garamov at ${locName}; a dry provocation received no visible reaction, and the two continued in familiar silence.`)
+      : outcome.kind === 'disagreement'
+        ? `${lifeA.name} and ${lifeB.name} clashed during a ${outcome.label.toLowerCase()} at ${locName} over competing priorities.`
+        : sharedFactSummary
+          ? `${lifeA.name} met ${lifeB.name} at ${locName} for ${outcome.label.toLowerCase()} and shared verified dispatches.`
+          : `${lifeA.name} and ${lifeB.name} held a ${outcome.label.toLowerCase()} at ${locName}.`;
 
     const encounterRecord = {
       id: encId,
@@ -5925,6 +5931,18 @@ export function runNpcSocialSimulationPass(state, graph, rng = null) {
 
     lr.socialEncounterLog.unshift(encounterRecord);
     if (lr.socialEncounterLog.length > 48) lr.socialEncounterLog.length = 48;
+
+    if (isChosenBrotherhoodPair) {
+      recordTogrulKaelSharedExperience(state, {
+        eventId: encounterRecord.id,
+        day: encounterRecord.day,
+        kind: outcome.kind === 'disagreement' ? 'shared_disagreement' : 'shared_social_encounter',
+        summary: encounterRecord.summary,
+        source: 'living_realm_social_simulation',
+        provenance: 'direct_experience',
+        participantIds: encounterRecord.participantIds
+      });
+    }
 
     // Emit causal event + localized epistemic dispatch only on major ruptures
     if (outcome.significant) {

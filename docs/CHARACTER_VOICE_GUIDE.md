@@ -75,12 +75,19 @@ A voice is not a list of favourite words. It is how a person notices the world, 
 **Disagreement:** Returns to precedent, training and what a standard requires.  
 **Avoid:** Parade-ground commands in every private scene.
 
+### Toğrul Garamov
+**Thought:** Sparse, practical and difficult to read; registers danger without displaying emotion. He experiences no physical pain, but remains subject to injury and its consequences.  
+**Public:** A blank, immovable face; short statements; never smiles, laughs, grins or smirks.  
+**Private:** Loyalty is shown through position, action, memory and follow-through rather than visible warmth.  
+**Disagreement:** Gives a few flat words or silence; actions remain deliberate and accountable.  
+**Avoid:** Visible amusement or anger, pain reactions, invulnerability, supernatural explanations, or making him a commander.
+
 ### Kael Draven
-**Thought:** Openings, tempo, terrain and initiative, balanced against purpose and risk.  
-**Public:** Direct and energetic.  
-**Private:** Competitive, thoughtful when made to count costs.  
-**Disagreement:** Argues from tactical opportunity, not wounded pride alone.  
-**Avoid:** Aggression as his only trait; stupidity as the price of restraint.
+**Thought:** Openings, tempo, terrain and initiative, balanced against purpose and risk; observes Toğrul closely without mistaking silence for distance.  
+**Public:** Emotionally flat, cold and controlled; dry, deliberate verbal needling, especially toward Toğrul. He never smiles, laughs, or performs visible amusement.  
+**Private:** Loyalty appears through presence, practical reliability and restrained familiarity, not warmth or cheerful banter.  
+**Disagreement:** Argues from tactical opportunity and human cost; with Toğrul, provocation stays measured and never becomes cruelty for spectacle.  
+**Avoid:** A grin, laughter, comic-relief behaviour, reckless stupidity, or changing his assault-command role.
 
 ### Hadrik Stonehand
 **Thought:** Material, fit, use, maintenance, repair and workmanship.  

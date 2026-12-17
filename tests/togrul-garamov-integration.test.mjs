@@ -5,7 +5,8 @@ import path from 'node:path';
 
 import { GameSimulation } from '../game/engine-core.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
-import { getDirectedRelationship, recordDirectedRelationshipDelta } from '../game/living-realm.js';
+import { getDirectedRelationship, recordDirectedRelationshipDelta, runNpcSocialSimulationPass } from '../game/living-realm.js';
+import { getTogrulKaelBondGuidance, ensureTogrulKaelBrotherhoodState, recordTogrulKaelSharedExperience } from '../game/togrul-kael-brotherhood.js';
 import { ALL_COGNITIVE_NPCS, VOICE_PROFILES } from '../game/npc-dossiers.js';
 import { CANON_CHARACTERS, CANON_TOTAL_STORY_CARD_COUNT, ART_ASSETS, STORY_CARDS } from '../game/canon-data.js';
 import { CHARACTER_LINEAGE_MAP } from '../game/political-registry.js';
@@ -17,7 +18,7 @@ import { esc } from '../game/ui-chrome.js';
 import { TacticalBattleEngine } from '../game/tactical-battle.js';
 import { evaluateProposedAIActions, resolveActorAuthority } from '../game/ai-action-validator.js';
 import { RoleplayEngine } from '../game/roleplay-engine.js';
-import { configureGeminiBridge } from '../game/gemini-bridge.js';
+import { configureGeminiBridge, buildCognitivePromptPacket, synthesizeOfflineDialogue } from '../game/gemini-bridge.js';
 import { TOGRUL_GARAMOV_CANON, TOGRUL_GARAMOV_ID, TOGRUL_GARAMOV_PORTRAIT } from '../game/togrul-garamov-canon.js';
 
 test('Toğrul is one canonical Garamov sibling with the supplied official portrait', () => {
@@ -288,4 +289,92 @@ test('offline parley turns Toğrul insults and threats into persistent directed 
   assert.ok(afterThreat.rivalry > afterInsult.rivalry, 'Second hostile interaction must increase directed rivalry again');
   assert.ok(afterThreatMemory.resentment > afterInsultMemory.resentment, 'Second hostile interaction must increase persistent resentment again');
   assert.equal(afterThreat.loyalty, 100);
+});
+
+
+test('Toğrul and Kael are chosen brothers, not blood or adoptive kin, with emotionless voices and unchanged stats, appearances and offices', () => {
+  const sim = new GameSimulation({ seed: 20261217 });
+  const brain = new CognitiveNPCBrain(sim.state);
+  const togrul = brain.getCharacter('togrul_garamov');
+  const kael = brain.getCharacter('kael_draven');
+  const bond = getTogrulKaelBondGuidance('togrul_garamov', sim.state);
+
+  assert.equal(bond.kinship, 'Brothers by choice; neither blood-related nor adoptive kin.');
+  assert.equal(bond.bloodRelation, false);
+  assert.equal(bond.adoptiveRelation, false);
+  assert.equal(bond.firstMeeting.status, 'undocumented');
+  assert.equal(kael.relationshipBond.partnerId, 'togrul_garamov');
+  assert.equal(togrul.relationshipBond.partnerId, 'kael_draven');
+  assert.match(togrul.affectProfile.presentation, /never smiles, laughs/i);
+  assert.match(togrul.affectProfile.painPerception, /no physical pain sensation/i);
+  assert.match(togrul.affectProfile.painPerception, /blood loss.*shock.*fatigue/i);
+  assert.match(kael.affectProfile.presentation, /emotionally flat/i);
+  assert.match(kael.affectProfile.provocation, /deliberate.*dry/i);
+  assert.match(VOICE_PROFILES.togrul_garamov.voice, /blank wall/i);
+  assert.match(VOICE_PROFILES.togrul_garamov.voice, /never smiles, laughs/i);
+  assert.match(VOICE_PROFILES.kael_draven.voice, /never smiles, laughs/i);
+  assert.match(VOICE_PROFILES.kael_draven.voice, /dry.*provocation/i);
+  assert.doesNotMatch(VOICE_PROFILES.kael_draven.openerAction, /grin|smile/i);
+  assert.deepEqual(togrul.attributes, TOGRUL_GARAMOV_CANON.attributes);
+  assert.equal(togrul.art, TOGRUL_GARAMOV_PORTRAIT);
+  assert.equal(togrul.role, 'personal_champion');
+  assert.equal(kael.role, 'officer');
+  assert.equal(kael.title, 'The Edge of the Black Banner · Assault Commander');
+  assert.equal(kael.art, CANON_CHARACTERS.find(character => character.id === 'kael_draven').art);
+  assert.deepEqual(kael.personality, { honour: 84, ambition: 48, cynicism: 46, paranoia: 42, mercy: 40, greed: 8, compactLoyalty: 96 });
+  assert.equal(bond.roleSeparation.togrul_garamov.includes('not a Black Banner member'), true);
+  assert.equal(bond.roleSeparation.kael_draven.includes('assault commander'), true);
+  const dusk = togrul.dailySchedule.find(block => block.timeBlock === 'dusk');
+  assert.ok(dusk.participants.includes('kael_draven'));
+  assert.doesNotMatch(JSON.stringify(bond), /combatMastery|strength|weaponMastery|heightCm|massKg/i);
+});
+
+test('offline dialogue identifies the chosen brotherhood without making either man cheerful', () => {
+  const sim = new GameSimulation({ seed: 20261218 });
+  const brain = new CognitiveNPCBrain(sim.state);
+  const togrul = brain.getCharacter('togrul_garamov');
+  const a = buildCognitivePromptPacket({ character:togrul, record:brain.getRecord('togrul_garamov'), simState:sim.state, graph:sim.graph, playerPrompt:'Is Kael Draven your brother by choice?' });
+  const ar = synthesizeOfflineDialogue(a);
+  assert.equal(ar.reactionIntent, 'chosen_brotherhood_reference');
+  assert.match(ar.reply_text, /not my blood.*stands beside me by choice/i);
+  assert.equal(ar.emotional_state.primary, 'flat_composure');
+
+  const kael = brain.getCharacter('kael_draven');
+  const b = buildCognitivePromptPacket({ character:kael, record:brain.getRecord('kael_draven'), simState:sim.state, graph:sim.graph, playerPrompt:'Is Toğrul your brother by blood or choice?' });
+  const br = synthesizeOfflineDialogue(b);
+  assert.equal(br.reactionIntent, 'chosen_brotherhood_reference');
+  assert.match(br.reply_text, /not my blood.*brother by choice/i);
+  assert.equal(br.emotional_state.primary, 'flat_composure');
+});
+
+test('real co-located social simulation records a deduplicated Toğrul–Kael memory that survives save/load', () => {
+  const sim = new GameSimulation({ seed: 20261219 });
+  ensureTogrulKaelBrotherhoodState(sim.state);
+  const lives = sim.state.livingRealm.characterLives;
+  assert.ok(lives.togrul_garamov && lives.kael_draven);
+  for (const [id, life] of Object.entries(lives)) {
+    life.locationId = (id === 'togrul_garamov' || id === 'kael_draven') ? 'blackthorne_keep' : ('isolated_' + id);
+    life.autonomouslyControlled = id === 'togrul_garamov' || id === 'kael_draven';
+    life.travelStatus = 'stationary';
+  }
+  const pass = runNpcSocialSimulationPass(sim.state, sim.graph);
+  assert.equal(pass.encountersCount, 1);
+  assert.deepEqual(new Set(pass.encounters[0].participantIds), new Set(['kael_draven', 'togrul_garamov']));
+  assert.match(pass.encounters[0].summary, /dry provocation received no visible reaction/i);
+  const bond = sim.state.meta.togrulKaelBrotherhood;
+  assert.equal(bond.sharedEvents.length, 1);
+  assert.equal(bond.sharedEvents[0].eventId, pass.encounters[0].id);
+  assert.equal(bond.sharedEvents[0].source, 'living_realm_social_simulation');
+  assert.equal(bond.sharedEvents[0].provenance, 'direct_experience');
+  const duplicate = recordTogrulKaelSharedExperience(sim.state, {
+    eventId: pass.encounters[0].id, day:pass.encounters[0].day, kind:'shared_social_encounter',
+    summary:pass.encounters[0].summary, source:'living_realm_social_simulation',
+    provenance:'direct_experience', participantIds:pass.encounters[0].participantIds
+  });
+  assert.equal(duplicate.recorded, false);
+  assert.equal(duplicate.duplicate, true);
+  const snapshot = sim.exportSnapshot();
+  const restored = new GameSimulation({ seed: 20261219 });
+  restored.importSnapshot(snapshot);
+  assert.deepEqual(restored.state.meta.togrulKaelBrotherhood, bond);
 });

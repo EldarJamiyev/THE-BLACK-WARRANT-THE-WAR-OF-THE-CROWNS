@@ -196,8 +196,8 @@ export const STORY_CARDS = Object.freeze([
     type: 'Character Register',
     evidenceTag: 'Imperial Heraldic & Champion Rolls',
     art: ART_ASSETS.factions.sevenChallengers,
-    summary: 'The Seven Challengers: Torvan Keld, Mahir Qadren, Khasar Tegin, Dame Caelia Varden, Dain Orrow, Haakon Greywake, Garran Veld — plus court figures and Toğrul Garamov, Eldar’s feared household champion.',
-    text: 'The Seven Challengers: Torvan Keld (Garam), Mahir Qadren (Ashen), Khasar Tegin (Steppe), Dame Caelia Varden (Avarran), Dain Orrow (Ordel), Haakon Greywake (Skeld), Garran Veld (Thornwald). Court figures include Isolde Valemont, Edric Aldricson, Roderic Vael, Maerwynn Solmere, Hadran Keld, Seraphine Varkhan, Nadir Varkhan, Vaelora Varkhan, Ser Garrick Vane, and Edwyn Marr. Toğrul Garamov is the Black Thorn: Eldar’s younger full brother and household front-line champion. His loyalty is 100/100 to Eldar alone; other characters begin with high fear of his violent reputation, but fear can change through witnessed conduct. Toğrul is not a Black Banner member, officer, challenger or commander.'
+    summary: 'The Seven Challengers: Torvan Keld, Mahir Qadren, Khasar Tegin, Dame Caelia Varden, Dain Orrow, Haakon Greywake, Garran Veld — plus court figures, Toğrul Garamov, Eldar’s feared household champion, and his chosen brotherhood with Ser Kael Draven.',
+    text: 'The Seven Challengers: Torvan Keld (Garam), Mahir Qadren (Ashen), Khasar Tegin (Steppe), Dame Caelia Varden (Avarran), Dain Orrow (Ordel), Haakon Greywake (Skeld), Garran Veld (Thornwald). Court figures include Isolde Valemont, Edric Aldricson, Roderic Vael, Maerwynn Solmere, Hadran Keld, Seraphine Varkhan, Nadir Varkhan, Vaelora Varkhan, Ser Garrick Vane, and Edwyn Marr. Toğrul Garamov is the Black Thorn: Eldar’s younger full brother and household front-line champion. His loyalty is 100/100 to Eldar alone; other characters begin with high fear of his violent reputation, but fear can change through witnessed conduct. Toğrul is not a Black Banner member, officer, challenger or commander. Ser Kael Draven, the Black Banner assault commander, is his established chosen brother: they are neither blood-related nor adoptive kin. Their bond does not transfer Kael’s command to Toğrul or enroll Toğrul in the Banner. Their first meeting remains undocumented.'
   },
   {
     id: 7,
@@ -1871,6 +1871,12 @@ export const CORE_CHARACTERS_72 = [
     role: 'officer',
     art: ART_ASSETS.characters.kael,
     personality: { honour: 84, ambition: 48, cynicism: 46, paranoia: 42, mercy: 40, greed: 8, compactLoyalty: 96 },
+    affectProfile: Object.freeze({
+      presentation: 'Emotionally flat and difficult to read, but distinct from Toğrul: Kael uses deliberate verbal needling and calm provocation instead of silence as his primary social expression.',
+      emotionalExpression: 'He never smiles, laughs, grins, or performs visible amusement. His delivery stays cold, dry, measured, and controlled, even when teasing someone he trusts.',
+      provocation: 'He deliberately tests patience with precise, dry remarks, especially Toğrul, whose blank response never unsettles him. This is not cheerful banter or comic relief.',
+      boundary: 'Do not change Kael’s existing personality values, combat profile, portrait, title, office, or command responsibilities.'
+    }),
     publicStance: 'Leads decisive vanguard breaches and shock assaults under Eldar and Cedric.',
     hiddenThought: 'When the Black Warrant draws Nightfall, the front rank never hesitates.',
     initialRelation: { trust: 88, standing: 84, deterrence: 82 }

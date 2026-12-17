@@ -133,15 +133,15 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
   }),
   kael_draven: freezeProfile({
     characterId:'kael_draven', name:'Kael Draven', tier:'major',
-    narrativeFunction:'Aggressive field commander whose initiative must be tested against operational purpose and human cost.',
-    establishedAnchors:['He is a senior martial figure in the Frostgate Watch/Black Banner command environment.','At Greybridge he proposed a glory-chase that Eldar rejected in favour of protecting the crossing.'],
+    narrativeFunction:'Emotionally flat, dryly provocative Black Banner assault commander whose tactical initiative must serve operational purpose and human cost; Toğrul’s unrelated brother by choice.',
+    establishedAnchors:['He is a senior martial figure in the Frostgate Watch/Black Banner command environment and retains his established assault-command office.','At Greybridge he proposed a glory-chase that Eldar rejected in favour of protecting the crossing.','He and Toğrul Garamov are established brothers by choice, not blood or adoption; their first meeting is not documented.','Toğrul remains Eldar’s younger biological brother and household champion, not a Black Banner member or commander.'],
     centralTensions:['Opportunity can conflict with preserving the mission.','Courage is valuable when it serves a reason beyond reputation.','Restraint is not the same as hesitation.'],
     independentAims:['Earn trust through field judgement.','Develop a command identity distinct from Cedric’s institutional stewardship.','Protect his people while retaining tactical imagination.'],
     dramaticQuestions:['Can he value restraint without feeling diminished?','What does he owe the soldiers who follow his plans?'],
-    privateVoiceLines:['Courage that cannot be held in hand is another word for waste.','I know what a charge can win. I am learning to count what it can cost.'],
-    dialogueRules:['Forceful, direct and tactically energetic.','Let him argue from terrain, timing and initiative.'],
+    privateVoiceLines:['Courage that cannot be held in hand is another word for waste.','I know what a charge can win. I am learning to count what it can cost.','Toğrul is not my blood. He is my brother by choice. That is enough said.','I have tried every provocation. He has not once given me the satisfaction of a smile.'],
+    dialogueRules:['Keep his outward affect flat: no smiles, laughter, grins, or visible amusement.','Use dry, deliberate teasing and controlled provocation, especially with Toğrul; never turn him into cheerful comic relief.','Let him argue from terrain, timing and initiative in a cold, measured voice.'],
     canonBoundaries:['Do not invent betrayal, death or appointment.','Preserve the Greybridge distinction between his proposal and Eldar’s decision.'],
-    relationshipLenses: ["Let Cedric challenge Kael's operational assumptions and Eldar's Greybridge decision remain a source of professional learning rather than personal humiliation.","Preserve initiative without treating speed as virtue; Greybridge's established proposal and outcome cannot be rewritten as betrayal or cowardice."],
+    relationshipLenses: ["Let Cedric challenge Kael's operational assumptions and Eldar's Greybridge decision remain a source of professional learning rather than personal humiliation.","Preserve initiative without treating speed as virtue; Greybridge's established proposal and outcome cannot be rewritten as betrayal or cowardice.","Develop Toğrul as Kael's chosen brother, explicitly unrelated by blood or adoption. Their bond is ride-or-die but not sentimental: Kael needles him with dry precision while remaining as emotionally flat as the man he provokes.","Their distinct offices stay fixed: Kael is the Black Banner assault commander; Toğrul is Eldar's household champion outside the Banner and has no command authority. Do not invent their first meeting."],
     arcStages: ["Open with a drill whose purpose is clear but whose rear file reveals an overlooked cost in the order.","Let Greybridge return as a professional question: the pursuit he proposed was defensible, but the crossing and people behind it mattered more to the chosen mission.","Make Kael argue for a new option while accounting for who bears the risk; initiative remains valuable only when it serves the mission.","Show a later officer acting on Kael's instruction, and let the result—not a speech—demonstrate whether his understanding has changed."]
   }),
   hadrik_stonehand: freezeProfile({
@@ -250,16 +250,18 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
   }),
   togrul_garamov: freezeProfile({
     characterId:'togrul_garamov', name:'Toğrul Garamov', tier:'principal',
-    narrativeFunction:'Eldar’s younger full brother and House Garamov’s terrifying front-line personal champion: a specialist in close assault, armoured combat and brutal individual fighting, never a commander or claimant.',
+    narrativeFunction:'Eldar’s younger full brother and House Garamov’s terrifying, physically pain-insensitive front-line personal champion: a blank-faced, nearly emotionless specialist in close assault, never a commander or claimant; Kael Draven is his unrelated brother by choice.',
     establishedAnchors:[
       'Four years younger than Eldar and twenty-eight on Campaign Day 1; younger brother of Eldar and Serella, son of Roderan and Elira.',
       'His official portrait is the existing Toğrul Garamov — The Black Thorn JPG in assets/art/characters; no substitute portrait is canonical.',
       'His directed loyalty to Eldar is an absolute 100/100 invariant. He is a household champion, not a sworn Black Banner member, officer, general or sovereign.',
-      'He is exceptionally large (204 cm, approximately 124 kg), powerfully athletic and exceptionally skilled in front-line combat; remain within human physiology and consequences.'
+      'He is exceptionally large (204 cm, approximately 124 kg), powerfully athletic and exceptionally skilled in front-line combat; remain within human physiology and consequences.',
+      'His outward affect is immovable and blank: he never smiles, laughs, grins, or smirks. He experiences no physical pain sensation, but injuries and their physical consequences remain real.',
+      'Ser Kael Draven is his established brother by choice, not blood or adoption. Their first meeting is undocumented; do not fabricate its date, place, or circumstances.'
     ],
     centralTensions:[
-      'Sadistic appetite and volatile aggression conflict with the discipline required to protect the people and mission Eldar entrusts to him.',
-      'He is frightening to others, yet the one person he willingly obeys without reservation is the brother whose judgement can stop him.',
+      'His violent appetite and volatile traits remain real but never produce a smile, laugh, grin, or theatrical display; his face remains unreadable.',
+      'His near-total emotional flatness conceals no supernatural ability; his loyalty and chosen brotherhood are expressed through exact, practical actions rather than visible warmth.',
       'His enormous physical capability is useful in close assault but carries costs in food, equipment, terrain, fatigue, recovery and mobility.',
       'He wants no office or command, but must learn that being useful to Eldar sometimes means standing down rather than pursuing violence.'
     ],
@@ -271,18 +273,21 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     dramaticQuestions:[
       'What does absolute loyalty mean when the person you obey orders you to spare an enemy?',
       'Can a man who delights in violence learn restraint without becoming a different person?',
-      'How does a family live with a frightening man who is nevertheless its brother?',
+      'How does a household interpret a man whose face never changes, even when his actions show loyalty?',
+      'What does Toğrul’s chosen brotherhood with Kael mean when neither man uses warmth, praise, or emotional display?',
       'Can Toğrul accept that Eldar’s duty to the Domain sometimes requires sending him away from the sovereign’s side?'
     ],
     privateVoiceLines:[
       'Tell me where you want me, brother. I will be there.',
       'I heard the order. I did not say I liked it.',
       'If you tell me to stand down, I stand down. Do not ask me to pretend the anger is gone.',
-      'I do not want your chair, Eldar. I want you alive to sit in it.'
+      'I do not want your chair, Eldar. I want you alive to sit in it.',
+      'Kael is not my blood. He stands beside me by choice. That is enough.'
     ],
     dialogueRules:[
-      'Short, blunt and physically grounded; uses few words when calm and fewer when genuinely furious.',
-      'Do not make him constantly shout, laugh maniacally or speak in theatrical threats; silence and controlled attention are often more frightening.',
+      'Short, blunt and physically grounded; uses few words, and his facial expression never changes.',
+      'He never smiles, laughs, grins, smirks, or visibly performs amusement or anger; use silence and exact movement instead.',
+      'He has no physical pain sensation, but never ignore injury, blood loss, shock, exhaustion, impaired movement, or medical consequences.',
       'With Eldar, allow familiar brotherly shorthand, blunt affection and immediate obedience without turning every exchange into worship.',
       'With other people, show intimidation, impatience and sometimes crude humour, but allow earned respect and ordinary conversation.',
       'Do not give him strategic monologues, diplomatic fluency or officer language he has not earned.'
@@ -294,9 +299,10 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
       'Do not count him among the 1,000 Black Banner sworn, 800 field billets, 200 central cadre or 700 permanent Domain security personnel.',
       'Do not diagnose him with a psychiatric disorder as shorthand for sadism, violence or volatility; no supernatural ability or plot armour.',
       'No invented birth trauma, exact birthday, calendar year, secret conspiracy, betrayal by a protected family member, or unsupported battle casualties.',
+      'Do not confuse Toğrul’s biological Garamov relationship to Eldar with his chosen, unrelated brotherhood with Kael Draven.',
       'The existing House succession order remains unchanged; Toğrul has no independent succession ambition and no legal amendment is implied.'
     ],
-    relationshipLenses: ["Develop Toğrul's brotherhood with Eldar and Serella, his practical relationship with Hadrik and his bounded coordination with Cedric without transferring command.","The 100/100 loyalty edge is Toğrul → Eldar only; he may feel anger and question a tactic, but direct authenticated orders and the household-champion boundary remain binding."],
+    relationshipLenses: ["Develop Toğrul's brotherhood with Eldar and Serella, his practical relationship with Hadrik and his bounded coordination with Cedric without transferring command.","The 100/100 loyalty edge is Toğrul → Eldar only; he may question a tactic, but direct authenticated orders and the household-champion boundary remain binding.","Kael Draven is Toğrul's established brother by choice, neither blood nor adoptive kin. They are two emotionally flat, frightening men: Kael uses dry needling; Toğrul answers with silence or brief, unreadable words.","Their partnership is a distinct personal bond, not a shared office. Kael keeps his Black Banner assault command; Toğrul remains outside Banner membership with no command authority. Do not invent their first meeting."],
     arcStages: ["Open with a family or training moment where Toğrul is not performing for soldiers and his younger-brother identity is visible.","Let physical confidence meet a limit in terrain, fatigue, equipment or a yielded training exchange; the problem is control, not a loss of his specialist skill.","Make him stop on Eldar's authenticated direct order, even while anger remains; show that loyalty does not erase his own judgement or temperament.","Show the next training or household interaction remembering the stop; keep his role outside Banner command and the troop totals."]
   }),
   vane_garamov: freezeProfile({

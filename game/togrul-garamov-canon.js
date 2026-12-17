@@ -28,6 +28,12 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
     appearance: 'Dark, thick hair; deep-set eyes; a weathered, severe expression; large scarred hands; old, earned training and battlefield marks. Use the supplied official portrait as the visual source of truth.',
     groundedLimits: 'An unusually large but human body. Custom-fitted armour, weapons, tack and furniture are practical necessities. His mass increases food, recovery and equipment demands and can disadvantage him in confined, steep or unstable terrain.'
   }),
+  affectProfile: Object.freeze({
+    presentation: 'Nearly absolute flat affect. His face is an immovable, unreadable wall; he never smiles, laughs, grins, smirks, or visibly performs amusement.',
+    emotionalExpression: 'He gives almost no outward evidence of emotion. Loyalty and attachment are expressed through position, action, memory, and obedience to Eldar rather than warmth or facial expression. Do not turn him into a cheerful or theatrically angry character.',
+    painPerception: 'Toğrul experiences no physical pain sensation. This does not prevent injury or remove its consequences: bleeding, tissue damage, shock, fatigue, impaired movement, infection, and medical danger remain fully real.',
+    boundary: 'Do not diagnose or invent a supernatural explanation for his flat affect or lack of physical pain. He remains mortal, cognitively capable, and subject to physical consequences.'
+  }),
   attributes: Object.freeze({
     strength: 99, courage: 99, fearlessness: 100, combatMastery: 98,
     weaponMastery: 98, armouredCombat: 99, grappling: 98, endurance: 94,
@@ -74,9 +80,9 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
     supportingSkills: Object.freeze(['mountain warfare', 'tracking and terrain reading', 'ambush recognition', 'field survival', 'horsemanship', 'weapon care', 'wounded-person extraction', 'basic battlefield first aid'])
   }),
   narrative: Object.freeze({
-    core: 'A physically exceptional, sadistic, volatile and frightening front-line warrior whose absolute personal allegiance is to his older brother Eldar. He is neither a ruler nor a commander and has no ambition for the throne.',
+    core: 'A physically exceptional, nearly expressionless and frightening front-line warrior whose absolute personal allegiance is to his older brother Eldar. His established sadistic and violent traits remain intact, but never produce a smile, laugh, grin, or theatrical display. He is neither a ruler nor a commander and has no ambition for the throne.',
     dramaticContradiction: 'The man who is hardest for the household to restrain is the brother who stops when Eldar tells him to stop. Eldar’s authority over him rests on lifelong trust, candour and family bond, never supernatural control or physical domination.',
-    humanLimits: 'Toğrul can be injured, exhausted, frightened for Eldar, outmanoeuvred, misled, isolated and defeated. He is not invulnerable, omniscient, tireless or a one-man army.',
+    humanLimits: 'Toğrul feels no physical pain, but injury, blood loss, shock, fatigue, impaired movement, infection, and death remain real. He can be outmanoeuvred, misled, isolated and defeated. His blank affect is not invulnerability, omniscience, tirelessness or supernatural power.',
     psychologicalBoundary: 'Sadism, volatility and extreme conduct are authored traits, not a psychiatric diagnosis. Do not use a diagnosis as shorthand for evil or unpredictability.'
   }),
   chronology: Object.freeze([
@@ -93,6 +99,7 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
     'Toğrul is not enrolled in the Black Banner and must not alter any military, household-security or readiness totals.',
     'His loyalty to Eldar is 100/100 and must remain so in the directed NPC relationship and memory state, including after negative opinion deltas.',
     'The official portrait is the exact existing JPG named by TOGRUL_GARAMOV_PORTRAIT. Do not substitute generated, SVG-fallback or unrelated family artwork where his individual portrait is required.',
+    'Toğrul’s affect is nearly absolute and outwardly blank: he never smiles, laughs, grins or smirks. He has no physical pain sensation, but injuries and their consequences remain real; do not make him immune to damage.',
     'Eldar remains the setting’s singular absolute peak-human standard. Toğrul’s exceptional specialist attributes do not equal or exceed Eldar’s overall canon.',
     'No supernatural powers, magic, immortality, impossible strength or guaranteed victories.'
   ])

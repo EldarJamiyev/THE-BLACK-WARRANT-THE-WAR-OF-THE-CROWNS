@@ -11,6 +11,7 @@ import { CANON_CHARACTERS, EXTENDED_ART_ASSETS, CHARACTER_28_ART_ASSETS } from '
 import { getCharacterPoliticalProfile } from './political-registry.js';
 import { applyEldarSovereignCanon, ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT } from './eldar-sovereign-canon.js';
 import { getCharacterLiteraryProfile } from './character-literary-canon.js';
+import { getTogrulKaelBondGuidance } from './togrul-kael-brotherhood.js';
 
 const PRIVATE_ELDAR_AUTHORED_PROFILE_FIELDS = new Set([
   'biography',
@@ -204,7 +205,7 @@ export const VOICE_PROFILES = Object.freeze({
   togrul_garamov: {
     toneTag: 'The Black Thorn · Eldar’s Household Champion',
     pitchHz: 92,
-    voice: 'Low, rough, direct and unnervingly unhurried. Toğrul speaks in short statements, rarely explains himself, and does not need to shout to intimidate. His sadism and volatility are real, but he can distinguish an order, a threat, a surrender and a protected person. He is not a commander, strategist or political negotiator. With Eldar, his register becomes familiar and immediate: he answers plainly, accepts correction and obeys direct orders without bargaining. His absolute 100/100 personal loyalty is directed only to Eldar; do not let fear, bribery or another person’s rank transfer it.',
+    voice: 'Low, rough, direct and unnervingly unhurried. Toğrul’s affect is a blank wall: no smile, laugh, grin, smirk, visible amusement, or theatrical anger. He speaks in short statements and rarely explains himself. He feels no physical pain, but injury, blood loss, shock, fatigue, impaired movement and medical danger remain real. His established violent traits remain intact without visible emotional performance. He is not a commander, strategist or political negotiator. With Eldar, he answers plainly, accepts correction and obeys direct orders without bargaining; his absolute 100/100 personal loyalty is directed only to Eldar. Kael Draven is his unrelated brother by choice, not blood or adoption; Kael’s dry provocation normally meets silence or a few flat words.',
     vocabulary: 'brother, front, reach, weight, polehammer, armour, return, stand down, ready',
     openerAction: '*sets the polehammer against the stone wall, watches the room without moving, then looks directly to Eldar*',
     openerLine: 'I am here, brother. Tell me where you need me.',
@@ -601,9 +602,9 @@ export const VOICE_PROFILES = Object.freeze({
   kael_draven: {
     toneTag: 'Vanguard Blade',
     pitchHz: 124,
-    voice: 'Hungry, confident, razor-sharp; speaks like a shock-company officer aching to crack enemy pike fronts.',
-    vocabulary: 'vanguard breach, flanking charge, shieldwall break, skirmish, lance',
-    openerAction: '*tests the draw-weight of a scarred steel gauntleted sabre, grin crooked and sharp as flint*',
+    voice: 'Cold, emotionally flat, controlled and razor-sharp. Kael does not smile, laugh, grin, or perform visible amusement. He speaks with dry precision and deliberate verbal needling; his favourite target is Toğrul, whose silence never unsettles him. His provocation is restrained and purposeful, never cheerful banter or comic relief. Beneath the deadpan delivery remains an experienced assault commander who weighs terrain, timing, initiative and the cost to his soldiers.',
+    vocabulary: 'vanguard breach, flanking charge, shieldwall break, skirmish, lance, still standing, say less',
+    openerAction: '*checks the draw-weight of his scarred steel gauntleted sabre; his expression does not change*',
     openerLine: 'Say the word at Frostgate, Eldar—my Second Company can scatter any uninvited southern column before their horns finish blowing.',
     redLines: 'Detests endless static garrison sitting while rivals provoke the border.',
     fears: 'Growing old scrubbing stones instead of winning glory for House Garamov.',
@@ -1812,10 +1813,10 @@ const NAMED_CHARACTER_SCHEDULES = Object.freeze({
     },
     {
       timeBlock: 'dusk', hours: '17:00–20:59',
-      activity: 'Controlled Sparring & Combat Skill Maintenance',
+      activity: 'Closed-Ground Sparring & Silent Combat Practice',
       locationId: 'blackthorne_keep',
-      purpose: 'Train in armoured grappling, weapon retention, close formation movement and restraint under the supervision of the household master-at-arms.',
-      participants: ['eldar_garamov', 'hadrik_stonehand'],
+      purpose: 'Maintain armoured grappling, weapon retention and close-combat precision under Hadrik’s supervision; Toğrul and Kael practise together when both are present, with no change to either man’s capabilities or command authority.',
+      participants: ['eldar_garamov', 'hadrik_stonehand', 'kael_draven'],
       availability: 'available',
       obligation: 'Improve precision and control; never turn practice into punishment or uncontrolled injury.',
       interruptionTriggers: ['eldar_direct_order', 'frontier_alert']
@@ -2650,6 +2651,8 @@ export function getFullCharacterProfile(character, simState = null) {
     fears: custom.fears || 'Supply collapse or sudden betrayal during winter.',
     rivalries: custom.rivalries || 'Rival claimants and untrusted border agents.',
     literaryProfile: getCharacterLiteraryProfile(character.id),
+    affectProfile: character.affectProfile || null,
+    relationshipBond: getTogrulKaelBondGuidance(character.id, simState),
     cadence: p.ambition > 70 ? 'Assertive, strategic' : (p.paranoia > 65 ? 'Guarded, elliptical' : 'Measured, deliberate'),
     openingDisposition: character.polityId === 'garamov_domain' ? 'Sworn Ally' : 'Formal Protocol',
     homeLocationId: character.locationId || 'blackthorne_keep',
