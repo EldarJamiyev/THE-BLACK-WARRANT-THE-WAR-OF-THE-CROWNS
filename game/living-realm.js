@@ -7461,6 +7461,24 @@ export function migrateSaveStateToV4(rawParsed, graph) {
     parsed.livingRealm.archivedCausalEventIndex = {};
   }
 
+  // Add the independent-company ledger to existing schema-v4 saves without resetting any recorded contracts.
+  if (parsed.livingRealm) {
+    const baseCompanies = baseLiving.independentCompanies || {};
+    const savedCompanies = parsed.livingRealm.independentCompanies || {};
+    parsed.livingRealm.independentCompanies = { ...baseCompanies, ...savedCompanies };
+    const baseGreyPennon = baseCompanies.grey_pennon_company;
+    const savedGreyPennon = savedCompanies.grey_pennon_company || {};
+    if (baseGreyPennon) {
+      parsed.livingRealm.independentCompanies.grey_pennon_company = {
+        ...baseGreyPennon,
+        ...savedGreyPennon,
+        personnel: { ...baseGreyPennon.personnel, ...(savedGreyPennon.personnel || {}) },
+        finances: { ...baseGreyPennon.finances, ...(savedGreyPennon.finances || {}) },
+        activeContracts: Array.isArray(savedGreyPennon.activeContracts) ? savedGreyPennon.activeContracts : baseGreyPennon.activeContracts,
+        completedContracts: Array.isArray(savedGreyPennon.completedContracts) ? savedGreyPennon.completedContracts : baseGreyPennon.completedContracts
+      };
+    }
+  }
   // Ensure new schema-v4 causal fields (corridorDamage, harvestYieldRatio, commercialActivity, consequenceIds) always exist after load/migration
   if (parsed.livingRealm) {
     if (!parsed.livingRealm.corridorDamage || typeof parsed.livingRealm.corridorDamage !== 'object') {
