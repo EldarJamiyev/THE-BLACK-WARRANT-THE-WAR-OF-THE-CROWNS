@@ -40,8 +40,11 @@ test('the four approved characters are canonical, unique and cognitively registe
     assert.equal(profile.name, expected.name);
     assert.ok(profile.voice);
     assert.ok(Array.isArray(profile.dailySchedule));
-    assert.ok(profile.dailySchedule.length >= 3);
+    assert.equal(profile.dailySchedule.length, 4);
+    assert.ok(profile.dailySchedule[0].activity.length > 10);
     assert.equal(profile.literaryProfile.characterId, expected.id);
+    const requiredWork = { mara_venn: /Weighhouse|Scale/, rellan_quist: /Carrier Dispatch/, savin_merrow: /Copy Desk/, deren_kaust: /Muster/ };
+    assert.match(profile.dailySchedule[0].activity, requiredWork[expected.id]);
   }
 });
 
@@ -79,6 +82,7 @@ test('Grey Pennon is separately persisted and excluded from existing force total
   const state = sim.state.livingRealm.independentCompanies.grey_pennon_company;
   assert.equal(state.status, 'uncontracted');
   assert.equal(state.activeContracts.length, 0);
+  assert.equal(state.pendingContracts.length, 0);
   assert.equal(state.finances.openingBalanceSM, null);
   const roundTrip = expandSnapshotObject(compactSnapshotObject(sim.state));
   assert.deepEqual(roundTrip.livingRealm.independentCompanies, sim.state.livingRealm.independentCompanies);
@@ -99,6 +103,9 @@ test('each new character has a three-stage authored journey with three choices p
   const derenFinal = AUTHORED_EVENT_EXPANSION.find(item => item.chainId === 'grey_pennon_contract_muster' && item.stage === 3);
   assert.ok(derenFinal.choices.every(choice => choice.effects.independentCompanyDelta?.companyId === 'grey_pennon_company'));
   assert.ok(derenFinal.choices.every(choice => choice.effects.bannerMorale === undefined));
+  assert.ok(derenFinal.choices.slice(0, 2).every(choice => choice.effects.independentCompanyDelta.status === 'negotiating'));
+  assert.ok(derenFinal.choices.slice(0, 2).every(choice => choice.effects.independentCompanyDelta.pendingContracts?.[0]?.status === 'conditional'));
+  assert.ok(derenFinal.choices.slice(0, 2).every(choice => choice.effects.independentCompanyDelta.activeContracts?.length === 0));
 });
 
 test('the nine appended Story Cards preserve original positions and stable generated IDs', () => {
