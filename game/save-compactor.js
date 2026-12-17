@@ -272,6 +272,7 @@ const COMPACT_LR_KEYS = [
   'directedRelationships',
   'governedContinent',
   'npcAgents',
+  'independentCompanies',
   'archivedCausalEventIndex',
   'pendingDispatches',
   'causalEvents',
