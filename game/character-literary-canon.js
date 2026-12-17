@@ -346,7 +346,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
 
 
 
-// Extended coverage generated from the existing 100-character cognitive registry and VOICE_PROFILES.
+// Extended coverage generated from the current 106-character cognitive registry and VOICE_PROFILES.
 // These are canon-bounded literary lenses, not new historical events or secret disclosures.
 const EXTENDED_CHARACTER_PROFILE_SEEDS = [
 [

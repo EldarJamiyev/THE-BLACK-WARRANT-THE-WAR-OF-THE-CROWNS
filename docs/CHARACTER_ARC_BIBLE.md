@@ -325,3 +325,22 @@ The volume adds a completed romance but no current affair, marriage, political a
 ### Supporting-cast voice lenses
 
 Celeste speaks from human need and finite capacity; Solon from documentary authority and the cost of ambiguity; Aga from water access and verifiable allocation; Freya from material inspection and contractual time; Astrid from observed soundings and explicit uncertainty; Torbjorn from berth capacity and working wages; Hesper from the full downstream course; Maren from the exact document and missing authority; Brenna from room, food, safe-conduct and the limit of a hearth's protection. These patterns supplement their existing dossier voices rather than replacing them.
+
+
+---
+
+## Supplementary household, dynastic and Peak Six scenes — Volumes XXIV–XXV
+
+[Volume XXIV — The Roof Over the Realms](../manuscript/character-development/expanded-journeys/24-the-roof-over-the-realms.md) dramatizes nine pre-campaign scenes across established relationships and household responsibilities:
+
+- **Hadran and Torvan Keld:** paired perspectives on the boundary between older-brother protection, military command and the champion's independent role. Both viewpoints describe the same inspection; neither creates a second event.
+- **Rovan III and Amara Garam:** paired perspectives on the same granary inspection, where the heir distinguishes stored grain from deliverable supply and a practical proposal from a sovereign agreement.
+- **Seraphine Varkhan:** a family discussion with Darius, Vaelora and Nadir about patronage, fiscal limits and the difference between ceremonial visibility and a meaningful voice.
+- **Garran Holt:** an incomplete postern record is corrected as a process defect, not elevated into evidence of sabotage.
+- **Harlan Wycliffe and Ysabet Marlowe:** the real capacity of a supply road is separated from a route report that says only that a path exists.
+- **Mistress Elowen:** clinical judgement is kept distinct from unit readiness and a patient's worth.
+- **Seraphine Ashford:** chivalric restraint is shown in a road encounter without inventing a battle or casualty.
+
+[Peak Six — Authored Pre-Campaign Viewpoint Scenes](../manuscript/character-development/peak-six/authored-viewpoint-scenes.md) adds six scenes that convert the new character bibles into dramatized memory: Ilyan Serat's source-provenance discipline; Haldor Skarn's lived accommodation and bounded delegation; Rhela Taryn's genuine former bond with Edran under a local-rights dispute; Berric Kest's refusal to promise an unfunded return; Tavren Sarven's household responsibility without a claim by default; and Edran Sarven's respect for the limits of fosterage and community mandate.
+
+These scenes remain pre-campaign literary history. They do not automatically enter NPC knowledge, change relationship scores or establish campaign decisions. The Peak Six full-length viewpoint manuscripts remain outstanding; none of these scenes is counted as a completed 10,001-word chapter. Eldar's immutable peak-human identity, existing family chronology, the non-supernatural setting and all unresolved campaign outcomes remain unchanged.

@@ -1,8 +1,8 @@
 import { PEAK_SIX_VOICE_PROFILES, PEAK_SIX_COGNITIVE_ARCHETYPES, PEAK_SIX_CONFLICTING_OBLIGATIONS, PEAK_SIX_NAMED_CHARACTER_SCHEDULES } from './peak-six-character-canon.js';
 
 /**
- * Module 5.1B: Authoritative 100-Character Cognitive Identity & Capability Registry
- * Unifies all 88 Canonical Characters + 12 Regional Leaders (100 total, zero overlap),
+ * Module 5.1B: Authoritative 106-Character Cognitive Identity & Capability Registry
+ * Unifies all 94 Canonical Characters + 12 Regional Leaders (106 total, zero overlap),
  * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
  * rivalries, secrets, and hourly district schedules.
  */
@@ -2595,7 +2595,7 @@ export function buildIndividualCharacterSchedule(character, custom = {}, cogniti
 }
 
 /**
- * Synthesize a complete 24-trait identity profile for any of the 99 cognitive NPCs.
+ * Synthesize a complete 24-trait identity profile for any of the 106 cognitive NPCs.
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;

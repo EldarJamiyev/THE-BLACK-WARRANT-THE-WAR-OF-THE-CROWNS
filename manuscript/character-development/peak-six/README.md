@@ -1,6 +1,6 @@
 # Peak Six — Original Character Expansion
 
-**Status:** Integrated character foundations; six full-length viewpoint manuscripts and original portrait assets remain outstanding.  
+**Status:** Integrated character foundations plus six authored pre-campaign viewpoint scenes; six full-length viewpoint manuscripts and original portrait assets remain outstanding.  
 **Campaign horizon:** Day 1 · Late Autumn · 06:00.  
 **World boundary:** Seven empires, thirteen polities and existing settlement manifest remain unchanged.
 
@@ -31,6 +31,7 @@ Ilyan's expertise is bounded by languages he has studied, documents he has recei
 
 - [Character bibles and journeys](./character-bibles-and-journeys.md)
 - [Interlocking story architecture](./interlocking-story-architecture.md)
+- [Authored pre-campaign viewpoint scenes](./authored-viewpoint-scenes.md)
 - Runtime identities: `game/peak-six-character-canon.js`
 - Political and kinship records: `game/political-registry.js`
 - Literary guidance: `game/character-literary-canon.js`
@@ -38,6 +39,8 @@ Ilyan's expertise is bounded by languages he has studied, documents he has recei
 
 ## Completion boundary
 
-These bibles and runtime profiles do not substitute for six completed viewpoint manuscripts. A chapter counts as complete only when its saved file exceeds 10,001 whitespace-separated words, uses one controlling third-person-limited viewpoint and passes the existing validators. No chapter count has been increased merely by adding these foundations.
+These bibles, runtime profiles and six supplementary scenes do not substitute for six completed viewpoint manuscripts. A chapter counts as complete only when its saved file exceeds 10,001 whitespace-separated words, uses one controlling third-person-limited viewpoint and passes the existing validators. No chapter count has been increased merely by adding these foundations.
 
 No portrait path is declared in runtime data. The deterministic SVG fallback remains available until original individual 3:4 artwork is actually created, committed and validated.
+
+The six authored vignettes are each third-person-limited and pre-campaign. They dramatize existing anchors without adding a chapter to the 10,001-word register, a new runtime event or a predetermined ending.

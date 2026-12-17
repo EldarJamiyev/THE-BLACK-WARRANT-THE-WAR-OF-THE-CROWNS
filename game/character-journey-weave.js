@@ -25,7 +25,7 @@ const FOUNDATION_FILES = Object.freeze({
 const CAMPAIGN_STORY_FILE = 'manuscript/character-development/expanded-journeys/13-winter-ledger-and-war-of-crowns-campaign-arcs.md';
 const RELATIONSHIP_STORY_FILE = 'manuscript/character-development/expanded-journeys/14-relational-crucibles-and-memory-arcs.md';
 const STORY_CYCLE_FILES = Object.freeze({
-  peak_six:'manuscript/character-development/peak-six/interlocking-story-architecture.md',
+  peak_six:'manuscript/character-development/peak-six/authored-viewpoint-scenes.md',
   household: 'manuscript/character-development/expanded-journeys/15-household-and-banner-story-cycle.md',
   valedorn: 'manuscript/character-development/expanded-journeys/16-valedorn-and-the-seven-seals-story-cycle.md',
   realms: 'manuscript/character-development/expanded-journeys/17-seven-realms-winter-exchange-story-cycle.md',
@@ -161,6 +161,15 @@ const HISTORY_XXIII_IDS = new Set([
   'brenna_moss'
 ]);
 const HISTORY_XXIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/23-the-hands-that-keep-the-realms.md';
+const HISTORY_XXIV_IDS = new Set([
+  'hadran_keld','torvan_keld','rovan_iii','amara_garam','seraphine_varkhan',
+  'garran_holt','harlan_wycliffe','ysabet_marlowe','mistress_elowen','seraphine_ashford'
+]);
+const HISTORY_XXIV_DOCUMENT = 'manuscript/character-development/expanded-journeys/24-the-roof-over-the-realms.md';
+const HISTORY_XXV_IDS = new Set([
+  'ilyan_serat','haldor_skarn','rhela_taryn','berric_kest','tavren_sarven','edran_sarven'
+]);
+const HISTORY_XXV_DOCUMENT = 'manuscript/character-development/peak-six/authored-viewpoint-scenes.md';
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
   return [characterId, Object.freeze({
@@ -171,7 +180,13 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     relationshipDocument: RELATIONSHIP_STORY_FILE,
     storyCycleDocument: STORY_CYCLE_FILES[volume],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
-    supplementalHistoryDocument: HISTORY_XXIII_IDS.has(characterId) ? HISTORY_XXIII_DOCUMENT : null,
+    supplementalHistoryDocument: HISTORY_XXIII_IDS.has(characterId)
+      ? HISTORY_XXIII_DOCUMENT
+      : HISTORY_XXIV_IDS.has(characterId)
+        ? HISTORY_XXIV_DOCUMENT
+        : HISTORY_XXV_IDS.has(characterId)
+          ? HISTORY_XXV_DOCUMENT
+          : null,
     dossierSummary,
     runtimeGuidance
   })];

@@ -180,3 +180,24 @@ These shared scenes may support memory only for participants and credible recipi
 This is a literary expansion only. The second viewpoint does **not** create a second campaign event, a duplicate memory, or an automatic relationship delta. Each scene states only what its viewpoint character witnesses and privately considers. No other participant's interior thoughts become known to the narrator. The seven existing relationship axes remain authoritative, and a future in-game change still requires an actual event, a legitimate knowledge path, an individual interpretation and an observable consequence.
 
 The pairing does not create kinship beyond the existing canon: Darius/Nadir are father and son; Talia/Cassander are siblings; Ysra/Eira are mother and daughter; Isolde/Edric are siblings. It does not assert a family tie between Maelin and Orren or add a new family relationship to the Temur or Avarran scenes. The existing constraints on protected secrets, unsupported betrayal and unresolved political outcomes remain unchanged.
+
+
+---
+
+## Supplementary relationship foundations — Volumes XXIV–XXV
+
+The new scenes add historical context, not numerical deltas. They do not directly write memory or modify any of the seven directed relationship axes.
+
+| Relationship | Newly dramatized foundation | Continuing boundary |
+|---|---|---|
+| Hadran ↔ Torvan Keld | Paired viewpoints of one practice-yard inspection; protection and command are not the same as consent. | Hadran retains Imperial Army command; Torvan retains his distinct champion role. No treachery or office transfer. |
+| Rovan III ↔ Amara Garam | Paired viewpoints of one granary inspection; heirship is tested through evidence, stores and promises. | No grain shipment, Compact exception or succession result. |
+| Seraphine Varkhan ↔ Darius / Vaelora / Nadir | A family debate distinguishes patronage, fiscal caution and the daughter's own voice. | Only established parent/sibling ties; no appointment, marriage or succession decision. |
+| Harlan Wycliffe ↔ Ysabet Marlowe | A route and repair review forces the account to distinguish a mapped path from transport capacity. | Professional collaboration only; no unsupported family tie, fraud or permanent logistics policy. |
+| Rhela Taryn ↔ Edran Sarven | A genuine former intimate bond is tested by a local-rights and household-recognition disagreement. | Not a current affair; no guaranteed reconciliation, betrayal or mandate to speak for all Troutmarket. |
+| Edran Sarven ↔ Tavren Sarven | Two separate viewpoint scenes show how fosterage and household labour shaped unequal experiences. | Brothers remain affectionate and conflicted; inheritance remains unresolved. |
+| Haldor Skarn ↔ Skeld maritime authority | Bounded delegation exposes the difference between local harbour administration and imperial maritime law. | No automatic succession, command of the village garrison or independent fleet. |
+| Ilyan Serat ↔ the parties to a disputed instrument | A source comparison preserves the difference between written terms and witness recollection. | Ilyan cannot infer an absent person's motive or turn translation into a court ruling. |
+| Berric Kest ↔ prospective employer / company members | Contract terms reveal the dependence of military service on return provisions, pay and a verified muster. | No fixed Grey Pennon strength, permanent alliance or automatic betrayal. |
+
+A paired viewpoint is one shared historical event. It may establish a memory for each participant who witnessed it, but not two copies of the event. Private thoughts remain viewpoint-exclusive; any future campaign relationship change still requires a traceable event, a legitimate knowledge path, an individual interpretation and observable follow-through.

@@ -143,3 +143,12 @@ The volume also records Freya's completed, mutually acknowledged past romance wi
 ## Peak Six character-journey routing — 17 December 2026
 
 Six additional canon-bounded journey records route to the [Peak Six character bibles](../peak-six/character-bibles-and-journeys.md): Ilyan Serat, Haldor Skarn, Rhela Taryn, Berric Kest, Tavren Sarven and Edran Sarven. These are literary guidance records, not completed 10,001-word viewpoint chapters, autonomous-agent registrations or predetermined campaign outcomes.
+
+
+## Supplementary household and dynastic histories — Volume XXIV
+
+[**XXIV — The Roof Over the Realms**](./24-the-roof-over-the-realms.md) adds nine pre-campaign viewpoint scenes for Hadran and Torvan Keld, Rovan III and Amara Garam, Seraphine Varkhan, Garran Holt, Harlan Wycliffe, Mistress Elowen and Seraphine Ashford. Paired perspectives revisit the same Keld inspection and the same granary visit; they are not separate events or duplicate relationship triggers. The scenes deepen family and institutional pressure without adding a marriage, command, military force, casualty, grain shipment, sabotage finding, policy or campaign outcome.
+
+## Peak Six authored pre-campaign scenes — Volume XXV
+
+[**XXV — Peak Six: Authored Pre-Campaign Viewpoint Scenes**](../peak-six/authored-viewpoint-scenes.md) adds six dramatized, third-person-limited histories for Ilyan Serat, Haldor Skarn, Rhela Taryn, Berric Kest, Tavren Sarven and Edran Sarven. The stories develop legal provenance, illness and bounded delegation, a genuine former relationship under political disagreement, contract integrity, sibling responsibility and lawful fosterage. They are supplementary vignettes, not the six full-length 10,001-word viewpoint manuscripts.

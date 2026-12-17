@@ -43,3 +43,7 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 
 - **[Volume XXIII — The Hands That Keep the Realms](./character-development/expanded-journeys/23-the-hands-that-keep-the-realms.md):** nine pre-campaign histories for existing regional, ecclesiastical, maritime, river and frontier characters, including family backgrounds, formative experiences, one completed past romance and interconnected professional relationships.
+
+
+- **[Volume XXIV — The Roof Over the Realms](./character-development/expanded-journeys/24-the-roof-over-the-realms.md):** nine pre-campaign scenes for established northern dynastic and Garamov household characters, including paired viewpoints of the Keld brothers and Rovan/Amara.
+- **[Peak Six authored pre-campaign scenes — Volume XXV](./character-development/peak-six/authored-viewpoint-scenes.md):** six supplementary third-person-limited histories for the newly integrated characters. These do not count as completed 10,001-word viewpoint chapters.

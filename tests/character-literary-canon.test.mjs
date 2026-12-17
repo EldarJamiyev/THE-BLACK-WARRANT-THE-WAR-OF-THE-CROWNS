@@ -156,14 +156,15 @@ test('expanded journey registry routes every cast group to its scene-ready story
 });
 
 
-test('the six-volume authored story cycle covers every cognitive character and Vane exactly once', () => {
+test('the authored story cycles and Peak Six scenes cover every cognitive character and Vane exactly once', () => {
   const registry = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
   const cycleFiles = [
     'manuscript/character-development/expanded-journeys/15-household-and-banner-story-cycle.md',
     'manuscript/character-development/expanded-journeys/16-valedorn-and-the-seven-seals-story-cycle.md',
     'manuscript/character-development/expanded-journeys/17-seven-realms-winter-exchange-story-cycle.md',
     'manuscript/character-development/expanded-journeys/18-regional-people-and-civic-networks-story-cycle.md',
-    'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md'
+    'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md',
+    'manuscript/character-development/peak-six/authored-viewpoint-scenes.md'
   ];
   const cycleContents = new Map(cycleFiles.map(file => [
     file,
@@ -233,4 +234,80 @@ test('Volume XXIII adds nine canon-bounded supporting histories without leaking 
     null,
     'the new supplementary document must not alter unrelated character routes'
   );
+});
+
+
+test('Volume XXIV adds nine canon-bounded pre-campaign histories for established household and dynastic characters', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/24-the-roof-over-the-realms.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  assert.equal([...history.matchAll(/^## \\d+\\./gm)].length, 9);
+  assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 9);
+  assert.match(history, /The setting remains strictly non-supernatural/);
+  assert.match(history, /Hadran and Torvan Keld remain brothers/);
+  assert.match(history, /Rovan III remains sovereign of Rimegard and Amara his daughter and heir/);
+  assert.match(history, /Seraphine Varkhan remains Darius and Vaelora's daughter and Nadir's sister/);
+  const ids = [
+    'hadran_keld','torvan_keld','amara_garam','rovan_iii','seraphine_varkhan',
+    'garran_holt','harlan_wycliffe','mistress_elowen','seraphine_ashford'
+  ];
+  for (const id of ids) {
+    const journey = getExpandedCharacterJourney(id);
+    assert.ok(journey, 'missing existing journey: ' + id);
+    assert.equal(journey.supplementalHistoryDocument, historyPath, 'wrong supplementary history route: ' + id);
+  }
+  assert.equal(getExpandedCharacterJourney('ysabet_marlowe').supplementalHistoryDocument, historyPath);
+  assert.equal(getExpandedCharacterJourney('eldar_garamov').supplementalHistoryDocument, null);
+  const scenes = [...history.matchAll(/^## \\d+\\./gm)].map((m,i,all) =>
+    history.slice(m.index, all[i+1]?.index ?? history.length)
+  );
+  for (const scene of scenes) {
+    const words = scene.trim().split(/\\s+/u).filter(Boolean).length;
+    assert.ok(words >= 350, 'Volume XXIV scene below 350 words: ' + scene.split('\\n')[0]);
+    assert.match(scene, /^### Third-person limited viewpoint:/m);
+    assert.match(scene, /^### Chronology: Pre-campaign/m);
+    assert.match(scene, /^### Continuity note$/m);
+  }
+});
+
+test('Peak Six authored viewpoint scenes dramatize all six profiles without fixing their futures', () => {
+  const historyPath = 'manuscript/character-development/peak-six/authored-viewpoint-scenes.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  assert.equal([...history.matchAll(/^## \\d+\\./gm)].length, 6);
+  assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 6);
+  assert.match(history, /not a claim that the six full-length viewpoint manuscripts are complete/);
+  assert.match(history, /No character gains universal language knowledge/);
+  const ids = ['ilyan_serat','haldor_skarn','rhela_taryn','berric_kest','tavren_sarven','edran_sarven'];
+  const scenes = [...history.matchAll(/^## \\d+\\./gm)].map((m,i,all) =>
+    history.slice(m.index, all[i+1]?.index ?? history.length)
+  );
+  for (let i=0;i<ids.length;i++) {
+    const id=ids[i];
+    const journey=getExpandedCharacterJourney(id);
+    const profile=getCharacterLiteraryProfile(id);
+    assert.ok(profile && journey, 'missing Peak Six profile/journey: ' + id);
+    assert.equal(journey.storyCycleDocument, historyPath);
+    assert.equal(journey.supplementalHistoryDocument, historyPath);
+    assert.ok(history.includes('**Character ID:** ' + String.fromCharCode(96) + id + String.fromCharCode(96)));
+    const scene=scenes[i];
+    const words=scene.trim().split(/\\s+/u).filter(Boolean).length;
+    assert.ok(words >= 350, 'Peak Six scene below 350 words: ' + id);
+    assert.match(scene, /^### Third-person limited viewpoint:/m);
+    assert.match(scene, /^### Chronology: Pre-campaign/m);
+    assert.match(scene, /^### Continuity note$/m);
+  }
+  assert.match(history, /fosterage remains lawful upbringing, not captivity/);
+  assert.match(history, /Grey Pennon remains an independent contract company/);
+  assert.match(history, /no guaranteed reconciliation/);
+  assert.equal(getExpandedCharacterJourney('eldar_garamov').supplementalHistoryDocument, null);
+});
+
+test('supplementary scene volumes are discoverable from the manuscript and Peak Six indexes', () => {
+  const manuscriptIndex=readFileSync(new URL('../manuscript/INDEX.md',import.meta.url),'utf8');
+  const journeyIndex=readFileSync(new URL('../manuscript/character-development/expanded-journeys/README.md',import.meta.url),'utf8');
+  const peakIndex=readFileSync(new URL('../manuscript/character-development/peak-six/README.md',import.meta.url),'utf8');
+  assert.ok(manuscriptIndex.includes('24-the-roof-over-the-realms.md'));
+  assert.ok(manuscriptIndex.includes('authored-viewpoint-scenes.md'));
+  assert.ok(journeyIndex.includes('Volume XXIV'));
+  assert.ok(journeyIndex.includes('Peak Six authored pre-campaign scenes'));
+  assert.ok(peakIndex.includes('authored-viewpoint-scenes.md'));
 });

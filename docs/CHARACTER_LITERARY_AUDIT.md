@@ -229,3 +229,16 @@ This closes a portion of the documented gap between role-specific prompts and dr
 - Extended the narrative continuity test to check the seven viewpoint identities, chronology and continuity labels, minimum scene length and index discoverability.
 
 This adds subjective depth to seven established relationships and institutional encounters. It does not complete every biography in the 100-character registry or claim that the entire cast has equal viewpoint coverage. Existing canon, the 21-chapter/10,001-word register, Eldar's absolute peak-human identity, the non-supernatural boundary and all unresolved campaign decisions remain intact.
+
+
+---
+
+## 17 December 2026 — Supplementary scene execution and Peak Six dramatization
+
+- Added **Volume XXIV — The Roof Over the Realms**: nine pre-campaign viewpoint scenes for ten established characters, with paired perspectives of the Keld brothers' inspection and the Rovan/Amara granary visit. The paired scenes are explicitly one event each, not duplicate campaign events.
+- Added **Peak Six — Authored Pre-Campaign Viewpoint Scenes**: six original scenes for Ilyan Serat, Haldor Skarn, Rhela Taryn, Berric Kest, Tavren Sarven and Edran Sarven. This closes the immediate gap between their integrated character bibles and scene-level dramatization.
+- Extended the existing journey registry to link both volumes. The Peak Six route now points to actual authored scenes while retaining the separate interlocking story architecture as the planning source.
+- Added structural regressions for scene counts, third-person-limited labels, minimum scene length, canon boundaries, journey routing, and manuscript-index discoverability. Existing 106-character profile coverage and the six full-length manuscript requirement are preserved.
+- Corrected stale 100/99-character comments in the runtime dossier and 100-character comment in the literary-profile module to reflect the current 106-character registry.
+
+**Evidence boundary:** These additions are supplementary historical vignettes, not completed 10,001-word viewpoint chapters, new runtime relationship memories or proof of comparative literary superiority. The tests establish presence, continuity guardrails and integration; literary quality still requires editorial reading and playthrough. The non-supernatural world, Eldar's absolute peak-human canon, established family links, finite armies and player-controlled outcomes remain binding.

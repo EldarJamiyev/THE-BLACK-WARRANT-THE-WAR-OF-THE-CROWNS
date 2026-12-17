@@ -262,3 +262,10 @@ The new [Volume XXI — The Rooms Behind the Crowns](./expanded-journeys/21-fami
 The additive [Peak Six programme](./peak-six/README.md) introduces Ilyan Serat, Haldor Skarn, Rhela Taryn, Berric Kest, Tavren Sarven and Edran Sarven through the existing canon, political, literary, journey and cognitive-NPC registries. Their character bibles and interlocking story architecture are linked from the new index.
 
 **Completion boundary:** these bibles and runtime profiles are not six completed viewpoint manuscripts. No chapter is counted as complete until its saved file exceeds 10,001 whitespace-separated words, uses one controlling third-person-limited viewpoint and passes the existing validators. The manuscript completion count remains unchanged. Original portrait assets and additional authored campaign events remain separate deliverables.
+
+
+## Supplementary scene execution — 17 December 2026
+
+- Added [Volume XXIV — The Roof Over the Realms](./expanded-journeys/24-the-roof-over-the-realms.md), nine viewpoint scenes for established household and dynastic characters.
+- Added [Peak Six authored pre-campaign scenes](./peak-six/authored-viewpoint-scenes.md), six third-person-limited vignettes that move the new archetypes from profile/arc guidance into actual dramatized history.
+- Routed all scene participants through the existing per-character journey registry and preserved the six Peak Six full-length manuscript requirement. The new vignettes are not counted as 10,001-word chapters or as runtime campaign memories.
