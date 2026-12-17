@@ -240,7 +240,7 @@ test('Volume XXIII adds nine canon-bounded supporting histories without leaking 
 test('Volume XXIV adds nine canon-bounded pre-campaign histories for established household and dynastic characters', () => {
   const historyPath = 'manuscript/character-development/expanded-journeys/24-the-roof-over-the-realms.md';
   const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
-  assert.equal([...history.matchAll(/^## \\d+\\./gm)].length, 9);
+  assert.equal([...history.matchAll(/^## \d+\\./gm)].length, 9);
   assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 9);
   assert.match(history, /The setting remains strictly non-supernatural/);
   assert.match(history, /Hadran and Torvan Keld remain brothers/);
@@ -257,12 +257,12 @@ test('Volume XXIV adds nine canon-bounded pre-campaign histories for established
   }
   assert.equal(getExpandedCharacterJourney('ysabet_marlowe').supplementalHistoryDocument, historyPath);
   assert.equal(getExpandedCharacterJourney('eldar_garamov').supplementalHistoryDocument, null);
-  const scenes = [...history.matchAll(/^## \\d+\\./gm)].map((m,i,all) =>
+  const scenes = [...history.matchAll(/^## \d+\\./gm)].map((m,i,all) =>
     history.slice(m.index, all[i+1]?.index ?? history.length)
   );
   for (const scene of scenes) {
-    const words = scene.trim().split(/\\s+/u).filter(Boolean).length;
-    assert.ok(words >= 350, 'Volume XXIV scene below 350 words: ' + scene.split('\\n')[0]);
+    const words = scene.trim().split(/\s+/u).filter(Boolean).length;
+    assert.ok(words >= 350, 'Volume XXIV scene below 350 words: ' + scene.split('\n')[0]);
     assert.match(scene, /^### Third-person limited viewpoint:/m);
     assert.match(scene, /^### Chronology: Pre-campaign/m);
     assert.match(scene, /^### Continuity note$/m);
@@ -272,12 +272,12 @@ test('Volume XXIV adds nine canon-bounded pre-campaign histories for established
 test('Peak Six authored viewpoint scenes dramatize all six profiles without fixing their futures', () => {
   const historyPath = 'manuscript/character-development/peak-six/authored-viewpoint-scenes.md';
   const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
-  assert.equal([...history.matchAll(/^## \\d+\\./gm)].length, 6);
+  assert.equal([...history.matchAll(/^## \d+\\./gm)].length, 6);
   assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 6);
   assert.match(history, /not a claim that the six full-length viewpoint manuscripts are complete/);
   assert.match(history, /No character gains universal language knowledge/);
   const ids = ['ilyan_serat','haldor_skarn','rhela_taryn','berric_kest','tavren_sarven','edran_sarven'];
-  const scenes = [...history.matchAll(/^## \\d+\\./gm)].map((m,i,all) =>
+  const scenes = [...history.matchAll(/^## \d+\\./gm)].map((m,i,all) =>
     history.slice(m.index, all[i+1]?.index ?? history.length)
   );
   for (let i=0;i<ids.length;i++) {
@@ -289,7 +289,7 @@ test('Peak Six authored viewpoint scenes dramatize all six profiles without fixi
     assert.equal(journey.supplementalHistoryDocument, historyPath);
     assert.ok(history.includes('**Character ID:** ' + String.fromCharCode(96) + id + String.fromCharCode(96)));
     const scene=scenes[i];
-    const words=scene.trim().split(/\\s+/u).filter(Boolean).length;
+    const words=scene.trim().split(/\s+/u).filter(Boolean).length;
     assert.ok(words >= 350, 'Peak Six scene below 350 words: ' + id);
     assert.match(scene, /^### Third-person limited viewpoint:/m);
     assert.match(scene, /^### Chronology: Pre-campaign/m);
