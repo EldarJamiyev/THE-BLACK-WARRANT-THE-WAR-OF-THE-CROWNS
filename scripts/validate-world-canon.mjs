@@ -107,7 +107,7 @@ if (!readme.includes("game/canon-data.js") || !readme.includes("10 Story Cards")
   fail("README or landing page is stale");
 }
 if (!workflow.includes("adventure-USN2mtkSgpdm-story-cards-548.json")) {
-  fail("CI workflow does not watch the 1,000-card JSON");
+  fail("CI workflow does not watch the extended Story Card JSON");
 }
 if (!svg.includes("10 CORE STORY CARDS")) fail("Survey plate count is stale");
 
@@ -545,6 +545,6 @@ for (let r = 0; r < 4; r++) {
 
 pass("Exactly 10 Core Story Cards (game/canon-data.js) + 1,009 Extended Story Cards = 1,019 verified cards (normalized types, SC-001..SC-1009 indexed).");
 pass("Unified 13-Polity registry, website open links, retrieval index, map, Atlas anchors, README, landing page, survey plate and CI are synchronized.");
-pass("239 original JPG/JPEG artworks (107 char + 123 loc + 9 fac) + 77 derived WebP variants, 95+ rich SVG portraits, 20 unique MPEG Layer III MP3s, and all pure-2D modules passed.");
+pass("240 original JPG/JPEG artworks (108 char + 123 loc + 9 fac) + 77 derived WebP variants, 95+ rich SVG portraits, 20 unique MPEG Layer III MP3s, and all pure-2D modules passed.");
 pass(`World partition verified: Steppe > Ashen > Garam > Ordel > Thornwald > Avarran, 12/12 required adjacencies, 0 Skeld mainland borders, ${GAZETTEER_LOCATIONS.length}/${GAZETTEER_LOCATIONS.length} settlements contained.`);
 pass(`Geographic & Blender plate CI gate passed: 0 open-water settlements, 0 dry ports, 0 riverless bridges, 0 invalid land/sea routes across ${allLocations1080.length} nodes & ${allRoutes2110.length} routes, ${MAJOR_RIVERS.length} rivers, 17 sprites, 32 HD plates.`);
