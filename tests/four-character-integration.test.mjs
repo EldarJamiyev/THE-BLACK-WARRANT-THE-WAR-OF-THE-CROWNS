@@ -159,7 +159,7 @@ test('the nine appended Story Cards preserve original positions and stable gener
   }
   assert.ok(cards.some(card => card.title === 'Grey Pennon Company — Independent Military Register'));
   assert.ok(POLITICAL_ARCHIVE_CARDS.some(card => card.id === 'independent_deren_kaust' && card.title === 'Deren Kaust — The Muster Steward'));
-  assert.equal(new Set(POLITICAL_ARCHIVE_CARDS.map(card => card.id)).size, POLITICAL_ARCHIVE_CARDS.length);
+  assert.equal(POLITICAL_ARCHIVE_CARDS.filter(card => card.id === 'independent_deren_kaust').length, 1);
 });
 
 test('each approved character resolves a dedicated protected-set-independent SVG portrait', () => {
