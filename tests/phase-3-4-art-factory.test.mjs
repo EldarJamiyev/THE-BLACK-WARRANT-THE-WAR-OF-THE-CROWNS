@@ -39,6 +39,19 @@ test('Phase 3.4: Dedicated saints_rest plate achieves 120/120 settlement coverag
   const saintsNode = GAZETTEER_LOCATIONS.find(s => s.id === 'saints_rest');
   assert.ok(saintsNode && saintsNode.art === 'assets/art/extended/saints-rest.jpg');
 
+test('Phase 3.4: Supplemental vector character portraits are indexed separately from protected JPG/JPEG totals', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
+  const vectors = manifest.vectorPortraits || {};
+  assert.equal(Object.keys(vectors).length, 4);
+  assert.equal(manifest.totals.originalArtworks, 240);
+  assert.equal(manifest.totals.derivedWebpTotal, 77);
+  for (const [id, entry] of Object.entries(vectors)) {
+    assert.ok(id && entry.title);
+    assert.ok(entry.path.endsWith('.svg'));
+    assert.ok(fs.existsSync(path.resolve(entry.path)), `Missing supplemental vector portrait: ${entry.path}`);
+  }
+});
+
   // Verify all 238 original canonical artworks remain untouched on disk
   const baseManifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
   const origEntries = [
