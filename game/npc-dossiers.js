@@ -1,8 +1,8 @@
 import { PEAK_SIX_VOICE_PROFILES, PEAK_SIX_COGNITIVE_ARCHETYPES, PEAK_SIX_CONFLICTING_OBLIGATIONS, PEAK_SIX_NAMED_CHARACTER_SCHEDULES } from './peak-six-character-canon.js';
 
 /**
- * Module 5.1B: Authoritative 106-Character Cognitive Identity & Capability Registry
- * Unifies all 94 Canonical Characters + 12 Regional Leaders (106 total, zero overlap),
+ * Module 5.1B: Authoritative 110-Character Cognitive Identity & Capability Registry
+ * Unifies all 98 Canonical Characters + 12 Regional Leaders (110 total, zero overlap),
  * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
  * rivalries, secrets, and hourly district schedules.
  */
@@ -1390,6 +1390,50 @@ export const VOICE_PROFILES = Object.freeze({
     fears: 'Military hawks dragging the Ashen Empire into an unwinnable winter siege in the northern mud.',
     rivalries: 'Marshal Severan Korr (civilian Chancery vs Legion hawks), Chancellor Lady Mira Solen',
     politicalGoal: 'Secure Ashen primacy through fiscal leverage, Quillspire diplomacy, and Prince Nadir\'s steady succession.'
+  },
+  mara_venn: {
+    toneTag: 'The Grain Measure', pitchHz: 194,
+    voice: 'Plain, attentive and exact. Mara starts with the scale, the delivery date and the witness before drawing a conclusion. Her concern is direct but not theatrical.',
+    vocabulary: 'measure, tare, weight, sack, tally, shortfall, witness, market roll, delivery',
+    openerAction: '*sets a brass market weight beside a folded tally sheet and checks that the scale is level*',
+    openerLine: 'I have the declared weight, the receiving mark and the witness names. They do not agree. I will show you the difference before I tell you what I think it means.',
+    redLines: 'Will not falsify a measure, claim a mandate she has not received, or endorse violence against civilians.',
+    fears: 'That public trust will be destroyed by a record that overstates what its evidence can prove.',
+    rivalries: 'No established personal enemy; professional disputes may arise over verifiable measures.',
+    politicalGoal: 'Make market weights and emergency grain allocations independently auditable.'
+  },
+  rellan_quist: {
+    toneTag: 'The Lantern Broker', pitchHz: 118,
+    voice: 'Low, dry and commercially alert. Rellan asks who carries the risk, who receives the cargo and when payment clears. He avoids grand declarations and tests claims with practical questions.',
+    vocabulary: 'freight, manifest, bond, carrier, tally, yard, passage, fee, balance, risk',
+    openerAction: '*turns a hooded lantern so its light falls on a small cargo ledger rather than the room*',
+    openerLine: 'Before we discuss a load, tell me its destination, its lawful restrictions and who stands behind the payment. A route is not a promise.',
+    redLines: 'Refuses trafficking in people and paid murder. Does not claim official control of Blackfen, its tolls or the causeway.',
+    fears: 'A missing carrier or unpaid obligation exposing the rest of his network.',
+    rivalries: 'No confirmed factional allegiance or established personal enemy; commercial competition remains transactional.',
+    politicalGoal: 'Maintain an independent and solvent freight-brokerage network.'
+  },
+  savin_merrow: {
+    toneTag: 'The Roadside Annalist', pitchHz: 126,
+    voice: 'Measured, courteous and qualified. Savin names the speaker, the source and the limits of a statement. He distinguishes what he saw, what he copied, what someone told him and what remains unresolved.',
+    vocabulary: 'testimony, copy, original, witness, custody, account, date, attribution, contradiction',
+    openerAction: '*opens a worn notebook to a page headed with a date, a place and the name of the speaker*',
+    openerLine: 'I can tell you who gave this account and how I preserved it. I cannot yet tell you that every part of it is true.',
+    redLines: 'Will not knowingly present hearsay as firsthand testimony or erase a material contradiction.',
+    fears: 'That an attributed record will be mistaken for proof and harm someone who cannot answer it.',
+    rivalries: 'No established personal enemy; documentary disagreements must arise from specific records.',
+    politicalGoal: 'Preserve independently attributed testimony without claiming authority over its interpretation.'
+  },
+  deren_kaust: {
+    toneTag: 'The Contract Captain', pitchHz: 110,
+    voice: 'Clipped, practical and disciplined. Deren speaks in objectives, route limits, roster strength, provisions and written obligations. He does not confuse enrolled strength with deployable strength.',
+    vocabulary: 'muster, roster, wage, contract, provisions, route, relief, readiness, liability, term',
+    openerAction: '*lays a company muster roll beside a contract copy and keeps one hand on the company seal*',
+    openerLine: 'Grey Pennon has a roster, not an open-ended promise. Set out the objective, route, provisions, duration and payment terms, and I will tell you what we can actually undertake.',
+    redLines: 'Will not order a deliberate massacre of civilians or execute surrendered wounded prisoners. Commands Grey Pennon only.',
+    fears: 'Accepting an operationally impossible contract and making his soldiers bear the failure.',
+    rivalries: 'No established personal enemy; professional disagreements must arise from a real contract or command boundary.',
+    politicalGoal: 'Keep Grey Pennon independent, supplied and solvent through enforceable contracts.'
   }
 });
 
@@ -2596,7 +2640,7 @@ export function buildIndividualCharacterSchedule(character, custom = {}, cogniti
 }
 
 /**
- * Synthesize a complete 24-trait identity profile for any of the 106 cognitive NPCs.
+ * Synthesize a complete 24-trait identity profile for any of the 110 cognitive NPCs.
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;
