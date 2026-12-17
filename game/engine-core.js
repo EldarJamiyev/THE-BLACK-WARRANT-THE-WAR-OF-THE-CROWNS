@@ -1844,6 +1844,7 @@ export class GameSimulation {
             if (['uncontracted', 'negotiating', 'contracted', 'suspended'].includes(delta.status)) company.status = delta.status;
             if (typeof delta.lastDecision === 'string') company.lastDecision = delta.lastDecision;
             if (Array.isArray(delta.activeContracts)) company.activeContracts = delta.activeContracts.map(item => ({ ...item }));
+            if (Array.isArray(delta.pendingContracts)) company.pendingContracts = delta.pendingContracts.map(item => ({ ...item }));
             if (Array.isArray(delta.completedContracts)) {
               const known = new Set((company.completedContracts || []).map(item => item.id));
               company.completedContracts ||= [];
