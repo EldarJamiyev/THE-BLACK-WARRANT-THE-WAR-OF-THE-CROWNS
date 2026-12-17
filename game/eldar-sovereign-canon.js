@@ -184,7 +184,7 @@ export const ELDAR_VALUED_PEOPLE = Object.freeze([
 ]);
 
 export const ELDAR_ENEMIES_AND_RIVALS = Object.freeze([
-  Object.freeze({ id: 'vhalzareth', name: 'Vhalzareth & Ancient Ashen Host', title: 'Ashen Warlord', note: 'Existential threat to human civilization.' }),
+  Object.freeze({ id: 'vhalzareth', name: 'Vhalzareth & the Severed Legions', title: 'Ashen Warlord', note: 'Existential threat to human civilization.' }),
   Object.freeze({ id: 'severic_nhal', name: 'Master Severic Nhal', title: 'Ashen High Inquisitor', note: 'Fanatical interrogator employing psychological warfare.' }),
   Object.freeze({ id: 'severan_korr', name: 'Marshal Severan Korr', title: 'Imperial Vanguard Commander', note: 'Formidable tactical adversary in imperial service.' }),
   Object.freeze({ id: 'roderic_vael', name: 'Duke Roderic Vael', title: 'Southern Coalition Leader', note: 'Ambitious lord seeking to subvert domain autonomy.' }),
