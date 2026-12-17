@@ -158,11 +158,11 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 
 86. **Pre-assault situation — PARTIAL.** The sealed 19-km track, warning tower and frontier-register threat are established. Expand the watch-station situation only from source details.
 87. **Sealfort defence before Eldar's arrival — PARTIAL.** Use only established participants and outcomes; do not invent a hidden unit or sponsor.
-88. **Evacuation of fourteen Wardens — ESTABLISHED / SCENE EXPANSION.** Preserve the rescue of fourteen Domain Wardens.
+88. **Evacuation of fourteen Wardens — ESTABLISHED / SCENE EXPANSION.** Preserve the rescue of fourteen Domain Wardens. The approved pair-history addition places twenty-year-old Toğrul in Eldar’s separate household detail and establishes his first meeting with Kael, twenty-seven, at the stair junction. Toğrul is not enrolled in either Banner field company.
 89. **Medical treatment and recovery — ESTABLISHED / PARTIAL.** Eldar is wounded through the right shoulder-lames, changes to his left-hand arming sword, and is treated by the recorded medical officer. Keep the side consistent.
 90. **Chronicle of Fallen Names — ESTABLISHED / SCENE EXPANSION.** Preserve the memorial record for the eleven Bannermen killed.
 91. **Wounded soldiers and families — PARTIAL.** Twenty-two wounded are recorded. Individual family histories require independent evidence.
-92. **Odran Voss investigation — PARTIAL.** Two field commanders are recorded under the operational aliases **“Veyr”** and **“Salk”**; their legal identities, wider affiliation and sponsor remain unknown.
+92. **Odran Voss investigation — PARTIAL.** Two field commanders are recorded under the operational aliases **“Veyr”** and **“Salk”**; their legal identities, wider affiliation and sponsor remain unknown. The pair-history addition uses these aliases only at Widow’s Notch and does not assign the attackers to the Veiled Court, modern Ashen Empire, House Vael or Severed Legions.
 93. **Frontier military implications — PARTIAL.** The track remains condemned and sealed; expand only from registered policy and operational consequences.
 94. **Eldar and survivors — PARTIAL.** His debt to fallen and wounded Bannermen is recorded. Specific survivor dialogues and later lives need source support.
 
@@ -478,3 +478,10 @@ The campaign-era supporting-cast guide is maintained in [The Crown in Pieces](..
 - **Countess Elsbeth of Goldmere — theatrical pragmatism:** sharpen her tongue and scene presence while grounding every bargain in grain, convoy security, road access and her recorded Electoral leverage.
 
 These are authorial arc directions for the future campaign narrative, not completed historical events. The campaign opening remains Campaign Day 1 at Blackthorne Keep; the succession, Electoral result and each character's final outcome remain unresolved. The guide also records identity collision controls: Duke Roderic Vael is distinct from Lord Roderic Vale, and Cedric Ravenshield is distinct from Lord Paramount Cedric Ashbourne.
+
+
+## 12. Toğrul Garamov and Kael Draven — approved shared-history amendment
+
+The pair’s first meeting is established at Widow’s Notch (Eldar 24; Toğrul 20; Kael 27). Their later shared operations and six defining sacrifices are detailed in [the canonical Toğrul–Kael Shared-History Register](./TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md). The record includes the Broken Signal at Widow’s Wall (undated); the Burned Apron at Greybridge (Eldar 28); the Forty-League Winter March (undated); the Frostgate Outer Hall Standoff (undated); the High Beacon action and the Twelve Through the Gate (Eldar 29); the Three-Wagon Ambush at Blackfang Ridge (Eldar 29); the Frostgate Switchback Retreat and Kael’s honest after-action report (Eldar 30); the Rill Ford extraction involving Kharven Sorn (Eldar 30); the Surgeon’s Table; and the Unfinished Training Bout under Hadrik Stonehand.
+
+All age markers are relative to Eldar’s established age; no exact calendar years or days are assigned. Widow’s Notch keeps the recorded eleven Banner dead, twenty-two wounded, fourteen Wardens rescued and Eldar’s right-shoulder wound. Greybridge keeps its four-day duration, four dead, nine wounded and Eldar’s three cracked ribs. The new High Beacon wounded personnel are not Banner casualties. Toğrul remains outside the Banner and its troop totals; Kael retains his assault-command office. Widow’s Notch’s Veyr and Salk aliases, the Rill Ford force’s lack of faction, and every other stated evidence boundary remain binding.
