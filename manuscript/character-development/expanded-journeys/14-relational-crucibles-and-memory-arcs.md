@@ -221,3 +221,20 @@ If a relationship scene depends on information the character does not possess, r
 ## Completion gate
 
 A relationship arc is ready only when a later scene shows how the earlier event changed conduct. A relationship table, character profile or dialogue prompt is not proof of dramatic development. The strongest test is whether each participant still feels like an independent person with their own memory, interpretation, boundaries and right to refuse.
+
+
+## 19. Toğrul and Kael — The Black Thorn & the Vanguard Blade
+
+**Status:** Their pre-campaign shared history is established canon. New future campaign memories must still be created only when both men are actual, confirmed participants.
+
+**First meeting:** Widow’s Notch Sealfort, when Eldar was twenty-four, Toğrul twenty and Kael twenty-seven. Toğrul was in Eldar’s immediate household detail; Kael was in his Black Banner assault role. Their first cooperation was at the stair protecting fourteen Wardens. The attackers’ field leaders remain known only as Veyr and Salk; no faction is confirmed.
+
+**Shared record:** The pair subsequently shared the Greybridge repair defence; the undated lower-relay action at Widow’s Wall; the undated Forty-League Winter March; the undated Frostgate Outer Hall Standoff; the High Beacon defence; the Three-Wagon Ambush at Blackfang Ridge; the Frostgate Switchback Retreat; and the Rill Ford extraction involving Kharven Sorn. Their later non-battle memories include the Surgeon’s Table and a supervised Unfinished Training Bout. The full account, including the Veiled Court and Master Severic Nhal, Duke Roderic Vael and Ducal House Vael, Marshal Severan Korr’s northern command, and Kharven Sorn’s unaffiliated raiding force, is in [the canonical pair-history register](../../../docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md).
+
+**Six defining sacrifices:** The Twelve Through the Gate (mutual); The Polehammer Left in the Snow (Toğrul); The Captain’s Honest Report (Kael); The Last Man Across the Span (Kael); The Enemy He Did Not Kill (Toğrul); and The Watch That Was Not His (Kael). Each has a stated event link and material or professional cost; none grants plot armour.
+
+**Portrayal and agency:** Toğrul’s silence is not rejection and his absence of pain is not absence of injury. Kael’s provocation remains dry, controlled and emotionally flat; he never becomes cheerful comic relief. Neither man uses sentimental speeches to prove the bond. They may operate separately when Eldar’s orders, injury or mission require it.
+
+**Command and accounting:** Toğrul remains a household champion outside the Banner. Eldar alone retains inherent personal command authority over him; any delegated assignment is narrow and explicit. Kael retains his Banner assault-command role and does not own or command Toğrul. No battle adds Toğrul to Banner or Domain-security strength. The established Widow’s Notch and Greybridge casualty totals are fixed. High Beacon’s twelve wounded are Domain personnel, not Banner losses.
+
+**Runtime memory:** The canonical pre-campaign history is static guidance. The shared-experience recorder continues to record only actual simulation events in which both men are confirmed participants. It must not write these historical entries into a save as if they occurred during the current campaign.
