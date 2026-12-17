@@ -21,7 +21,7 @@ These files are authoring frameworks and development targets, not automatic cano
 
 ## Completed character chapters
 
-- **[Character chapter register](./character-development/chapters/README.md):** twenty-two registered independent viewpoint chapters with verified word counts and continuity notes, including Toğrul’s completed 10,273-word chapter and Maerwynn Solmere’s 12,223-word pre-campaign biography. The Garamov family chronology and the two established narrative tracks remain separate.
+- **[Character chapter register](./character-development/chapters/README.md):** twenty-two registered independent viewpoint chapters with verified word counts and continuity notes, including Toğrul’s completed 11,243-word chapter and Maerwynn Solmere’s 12,223-word pre-campaign biography. The Garamov family chronology and the two established narrative tracks remain separate.
 
 ## Structural rules
 
