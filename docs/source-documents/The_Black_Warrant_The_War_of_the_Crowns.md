@@ -462,15 +462,15 @@ The Black Banner’s legend was not born in a parade ground. It was hammered int
 
 The condemned nineteen-kilometre Widow’s Notch Track had been legally sealed for generations, guarded at its narrow rock throat by Widow’s Notch Sealfort where Pillar P-116 overlooked the sheer drop of Widow’s Wall. Late in a wet autumn, an urgent horn-sequence stammered down from Widow’s Wall Tower before cutting off mid-note.
 
-Eldar did not wait for a second message. Within the hour, two field companies of the Black Banner were saddled and moving west along the Crowglass approaches—Eldar riding at the head astride Mortuus in dark-steel barding, Vargan loping silently ahead through the wet ferns with Captain Torren Reed’s advance scouts.
+Eldar did not wait for a second message. Within the hour, two field companies of the Black Banner were saddled and moving west along the Crowglass approaches—Eldar riding at the head astride Mortuus in dark-steel barding, Vargan loping silently ahead through the wet ferns with Captain Torren Reed’s advance scouts. Toğrul rode separately in Eldar’s immediate household detail as the sovereign’s personal champion. He was twenty, trained for close assault, and remained outside the Banner’s sworn establishment and chain of command.
 
 They reached the upper scree two hours after midnight to find the Sealfort’s outer timber gate splintered inward and an armed force of silent, disciplined fighters pushing up the narrow stone stair toward the frontier register room, where a trapped patrol of fourteen Domain Wardens held the inner archway with broken pikes.
 
 Whoever the attackers were, they were not mountain brigands. They moved by muted horn-clicks rather than shouts. Their plate was dark and stripped of heraldry. They ignored the strongbox in the gatehouse completely, driving straight for the iron-bound survey chests and the upper signal room.
 
-“Dismount!” Eldar ordered cleanly, swinging down from Mortuus as Ser Aldwin Crowe formed the infantry shield-wedge behind him and Ser Oswin Fletcher’s archers seized the high slate ledge to their right. “Kael—left flank along the parapet! Seraphine—clear the rear cistern so they cannot fire the timber roof! Pull those Wardens out alive!”
+“Dismount!” Eldar ordered cleanly, swinging down from Mortuus as Ser Aldwin Crowe formed the infantry shield-wedge behind him and Ser Oswin Fletcher’s archers seized the high slate ledge to their right. “Kael—left flank along the parapet! Seraphine—clear the rear cistern so they cannot fire the timber roof! Pull those Wardens out alive!” He turned to Toğrul. “The inner arch is your ground. Keep the Wardens moving. Do not pursue beyond the stair.” The instruction was a bounded household assignment, not a transfer of command to Kael or an enrolment in the Banner.
 
-The next nine hours were a grinding hell of wet stone, iron sparks, and freezing mist.
+The next nine hours were a grinding hell of wet stone, iron sparks, and freezing mist. At the stair junction below the register room, six attackers peeled away from the wider assault and tried to cut across the Wardens’ evacuation path. Kael left the parapet long enough to block their upper angle; Toğrul held the lower step with his polehammer. The stair was too narrow for the six to bring their numbers fully to bear. Kael stopped one from circling behind Toğrul, while Toğrul kept the others from reaching the inner arch. Neither chased them when they broke contact. They held their assigned ground until the last of the fourteen Wardens had passed.
 
 In the narrow throat of the stair, numbers meant less than balance and nerve. Eldar stepped directly into the breach before the broken barbican, Nightfall sweeping in tight, brutal arcs that shattered spear-shafts and drove hardened veteran attackers backward step by bloody step. Even fighting uphill in slick mud, his control was terrifying—not wild fury, but lethal economy, turning an enemy’s own momentum into the stone wall beside him before his blade finished the stroke.
 
@@ -480,7 +480,7 @@ A lesser man would have dropped his greatsword. Eldar shifted his stance half a 
 
 When the Banner’s flanking wedge finally closed around the upper yard, a single crisp double-note sounded from the ridge above. Without panic, without leaving a single wounded man behind to be questioned, the dark-armoured intruders broke contact and vanished backward down the fogbound scree of the condemned track.
 
-No banner was recovered. No dead attacker bore a royal stamp or an imperial tattoo. Whether they had been paid mercenaries hired by a hostile southern faction, deniable scouts probing the Closed Frontier, or an echo of Vhalzareth’s Severed Legions testing old pre-Compact routes remained bitterly disputed in Odran Voss’s reports for years afterward.
+No banner was recovered. No dead attacker bore a royal stamp or an imperial tattoo. Odran Voss’s field notes indexed two field commanders only by the operational aliases “Veyr” and “Salk”; their legal identities, faction, sponsor and wider affiliation could not be verified. Whether the force had been paid by a hostile southern faction, represented deniable scouts probing the Closed Frontier, or echoed Vhalzareth’s Severed Legions testing old pre-Compact routes remained disputed in the reports for years afterward. The ancient Severed Legions were a possible historical explanation, not an established identification and not the modern Ashen Empire.
 
 The cost, however, was written in undeniable ink: eleven sworn members of the Black Banner dead, twenty-two wounded, and Eldar himself laid flat on a canvas cot in Blackthorne’s infirmary while Mistress Elowen drew splintered iron out of his right shoulder with steady, unforgiving hands.
 
@@ -489,6 +489,16 @@ The cost, however, was written in undeniable ink: eleven sworn members of the Bl
 Eldar looked up at the smoked ceiling beams, sweat cold on his brow, and thought of the eleven names Ser Brynn Calder was carving into the Chronicle of Fallen Names that afternoon.
 
 “I will remember,” he said quietly.
+
+Kael found Toğrul later in the infirmary passage. The younger man stood with his damaged gauntlet resting against the wall, his face unchanged. Kael’s expression remained flat.
+
+“You held the stair.”
+
+“It was my ground,” Toğrul answered.
+
+“I will remember that.”
+
+It was not yet brotherhood. It was the first fact each man kept about the other.
 
 CHAPTER XI
 
@@ -561,11 +571,11 @@ One year later, at twenty-eight, that hard-won discipline was tested in mud and 
 
 The western approach across Greybridge Stone Bridge was the Domain’s lifeline for autumn timber, livestock, and vital imported grain—the thirty-five to forty-five percent of the Domain’s annual five-thousand-eight-hundred-to-six-thousand-eight-hundred-tonne staple demand that short mountain summers could never grow alone. In late autumn, paid saboteurs—men Master Odran Voss later traced through three layers of merchant intermediaries to southern commercial speculators hoping to squeeze the north’s winter markets—torched the southern timber bridge-apron at dusk and ambushed a supply convoy retreating down the Greybridge Road.
 
-Eldar rode out immediately with Banner escorts and engineers under Master Edric Stoneward. When they reached the mist-hung riverbank, flames still licked across the shattered western trestle while dark shapes faded back into the wooded gorges beyond the crossing.
+Eldar rode out immediately with Banner escorts and engineers under Master Edric Stoneward. Toğrul rode in the sovereign’s immediate household detail as Eldar’s personal champion; he was neither a Banner escort nor counted in its establishment. When they reached the mist-hung riverbank, flames still licked across the shattered western trestle while dark shapes faded back into the wooded gorges beyond the crossing.
 
-Ser Kael Draven swung down beside Eldar, his battle-axe already out of its loop and his crooked grin sharp in the firelight. “Give me sixty riders, Eldar! Their horses are winded—we catch them in the timber gorge before moonset and hang every last one of them by dawn!”
+Ser Kael Draven swung down beside Eldar, his battle-axe already out of its loop, his expression flat beneath the rain. “Give me sixty riders, Eldar! Their horses are winded—we catch them in the timber gorge before moonset and bring the leaders back for judgment!”
 
-Eldar did not look at the treeline. He looked down at the rushing meltwater chewing at the exposed stone piers, then glanced back at Harlan Wycliffe’s grain tally.
+Eldar did not look at the treeline. He looked down at the rushing meltwater chewing at the exposed stone piers, then glanced back at Harlan Wycliffe’s grain tally. Near the repair line, five of the existing thirty saboteurs tried to reach Stoneward’s workers before the shields were in place. Eldar gave Toğrul one narrow instruction: keep the western approach clear and do not pursue beyond the bank. Kael took the opposite side of the approach. The two men used the bridgework and shield cover to drive the five away from the repair crew; when they withdrew into the gorge, neither man followed. Toğrul did not take orders from Kael, and Kael did not treat the household champion as one of his Banner files.
 
 “If we chase thirty paid raiders into wooded gorges tonight, we may kill half of them by midnight,” Eldar said evenly. “And while we hunt shadows in the dark, the meltwater takes the eastern pier—and by mid-December five thousand people in Grimwater and Ironvein go onto half-rations because the autumn wagons missed the pass before snow-lock.”
 
@@ -575,9 +585,41 @@ For four gruelling days, Black Banner infantry stood locked behind tall iron-rim
 
 Four escort and repair personnel lay dead beneath oilcloth shrouds when the first loaded grain wagons finally rumbled safely across Greybridge; nine more were carried back to Mistress Elowen’s litters. The raiders vanished empty-handed into the autumn rains. And thirty-one thousand six hundred residents of the Garamov Domain ate full rations through the seven-month winter.
 
+Master Odran Voss’s later audit preserved the three merchant intermediaries and southern commercial speculators as the operation’s immediate clients. A separate escrow counterfoil used the blank-wax protocol found in papers tied to the Veiled Court and Master Severic Nhal. That proved a brokerage link in the payment route; it did not prove Nhal had stood among the thirty saboteurs or personally ordered the torching.
+
 Three weeks later, in Aurevannis, a quiet intelligence summary of the Greybridge Supply Operation reached the desk of Marshal Severan Korr. The austere Ashen commander read the dry dispatch twice, dipped his steel nib into charcoal ink, and wrote a single spare sentence in the margin:
 
 He chose the bridge over the glory. Watch him carefully.
+
+In the following winter, at twenty-nine, the first warning of another breach came from the High Beacon at Frostgate Citadel. Seven hired blades working for the Veiled Court under Master Severic Nhal’s direction reached the lower beacon access. Their purpose was not to seize the citadel. They meant to disable the warning sequence, compromise the frontier signal record and leave the watch blind long enough for a sealed courier packet to disappear.
+
+Twelve beacon-workers, wardens and couriers were trapped behind the lower gate after a counterweight jammed. Eldar gave Toğrul a precise assignment: hold the gate clear with Kael until the twelve wounded people were through. Kael did not command him; the two held separate positions under Eldar’s instruction. Toğrul took a deep wound in the thigh. He did not feel it, but blood darkened the leather below his armour and his leg began to fail under load. Kael had a cut across his forearm. He reached the safe side first, looked back, and went down the stair again.
+
+“Move,” Kael said.
+
+Toğrul shifted the gate beam enough for the final litter to pass. Kael reached him on the exposed side and braced his injured leg while the last wounded worker crossed. They withdrew together. The beacon was restored before the next watch period. The twelve wounded were treated; no Banner death or casualty total was added to the official roll.
+
+At Blackthorne Infirmary, Kael was released from immediate treatment first. He remained outside Toğrul’s room and told Mistress Elowen that the second dressing was wet through and the leg was not bearing weight evenly. Toğrul answered that Kael’s forearm needed another inspection. Neither treated Toğrul’s lack of pain as a clean bill of health. The thigh wound bled, restricted his movement and required ordinary care.
+
+Later that year, on the Blackfang Ridge haul road, three supply wagons carrying winter repair tools and provisions were caught at a narrow timber service span by eight route specialists acting under a sealed field warrant bearing Duke Roderic Vael’s signet and identifying Ducal House Vael’s command office. It was a contracted operation, not a march by Vael’s full 5,500 veteran force. The attackers went for the lead wagon first, hoping to seize the tools and force the other two off the road.
+
+The lead axle failed under the strain. Toğrul kept the horses from bolting and stopped the load from turning across the approach. Kael held the far end of the span while the drivers moved the two serviceable wagons through. Toğrul remained on the near side to free the trapped traces. Kael had already reached safety, but returned across the exposed boards when he saw the younger man isolated. They covered the withdrawal together. The drivers and two serviceable wagons reached the next defended point; the damaged axle and one load required recovery work.
+
+At thirty, the pair encountered another Veiled Court operation on the upper Frostgate switchback. Nine hired blades, working on Master Severic Nhal’s instruction, were trying to seize a sealed courier packet recovered after the High Beacon attempt. Kael chose the upper turn to protect a medical litter and the withdrawing patrol, but failed to account for a narrow cutback path. The attackers reached the rear. A blade opened Kael’s lower leg. Toğrul held the turn until the litter passed, then dropped his polehammer in the snow and used both hands to support Kael behind the next stone turn. They did not chase the nine down the slope. They withdrew when the patrol and packet were clear.
+
+Kael’s report afterward named his own route choice, the cutback he had failed to account for and the danger his decision created. He did not blame Toğrul for remaining on the assigned ground or let the rear party carry responsibility for his assessment. The polehammer was recovered by the returning patrol. The report earned Kael professional scrutiny; its value lay in the fact that he did not ask the record to conceal his own decision.
+
+At Rill Ford, also when Eldar was thirty, Kharven Sorn reappeared with six armed followers. Sorn was already named in the earlier account of the Siege of Frostwall; his force had no confirmed faction or outside sponsor, and none was assigned now. The group held a medical attendant and two wounded Domain Wardens. Toğrul disarmed Sorn at close quarters. He could have killed him, but Sorn alone knew where the attendant had been moved. Toğrul kept him alive until he gave the location. Kael recovered the two Wardens and the attendant, and Sorn was transferred to Eldar’s lawful custody. His later fate remained undecided.
+
+Three earlier records were preserved without forcing them into an exact year or order. During the Forty-League Winter March, the established 1,200 infantry and baggage trains crossed Crest of Night in seven days of blizzard with no frozen casualties. Toğrul travelled with Eldar’s household detail while Kael served his vanguard assignment. When a baggage sledge began to slide on a wind-scoured descent, Toğrul braced the load and Kael directed the nearest team to secure the drag-line before the column advanced.
+
+At the Frostgate Outer Hall, Eldar’s established parley faced a hostile coalition of 10,000. This account identifies Duke Roderic Vael and Ducal House Vael as the public political lead and the known organised core; the exact composition of the rest and the terms remained unrecorded. Kael was one of the twelve Black Banner guards. Toğrul stood separately as Eldar’s household champion, not as a thirteenth Banner guard. Neither man moved ahead of Eldar or turned a diplomatic standoff into a fight.
+
+During the separate Ashen border infiltration at Widow’s Wall, a lower relay was attacked by a five-person reconnaissance detachment attributed by its recovered operational cipher to Marshal Severan Korr’s northern command. Korr himself was not present. Kael kept the signal mechanism serviceable while Toğrul held the narrow access stair. Afterward the relief watch was delayed. Kael remained with him until the incoming watch confirmed the signal chain. He did not take the watch officer’s place or alter the roster. He stayed because the handover was not complete. Eldar’s forty-eight-hour watch remained his own feat.
+
+At Blackthorne, Hadrik supervised their practice. During one bout Kael saw Toğrul shift away from the healing thigh and stopped his own attack. Toğrul said the leg could carry him. Hadrik ended the round and ordered another inspection. Kael had no authority over Toğrul, and he did not claim it. The exchange remained unfinished.
+
+The brotherhood had no ceremony. It was not formed by one duel, one rescue or a promise made before witnesses. By the time the campaign opened, each knew what the other would do when the task demanded it. Kael’s voice stayed dry and level. Toğrul’s face remained still. Neither mistook the absence of expression for distance. They called each other brothers by choice. That was enough.
 
 CHAPTER XIII
 
