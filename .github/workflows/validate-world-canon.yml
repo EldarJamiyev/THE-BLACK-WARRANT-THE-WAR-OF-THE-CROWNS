@@ -19,6 +19,8 @@ on:
       - "archive-experience.js"
       - "game/**"
       - "tests/**"
+      - "manuscript/**"
+      - "docs/CHARACTER_*.md"
       - "scripts/**"
       - "assets/**"
       - ".github/workflows/validate-world-canon.yml"
