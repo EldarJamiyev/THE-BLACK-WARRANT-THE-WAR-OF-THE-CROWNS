@@ -278,7 +278,7 @@ Eldar's orders divided the defence by role. Aldwin formed an infantry wedge. Osw
 
 The battle lasted nine hours. On the narrow, wet stair, the advantage belonged to balance, control and the ability to make terrain count. Eldar fought with Nightfall until a concealed crossbowman drove a steel bodkin through the shoulder lames on his **right** side. He broke the shaft and changed to the blacksteel arming sword, maintaining the stair-lip until the wounded Wardens and the sealed register had cleared the rear postern.
 
-The attackers broke contact without leaving a banner, royal mark or imperial insignia. Their affiliation remained disputed in Odran Voss's reports. No secret sponsor is established. No later account should assign them to the Veiled Court, a claimant, a modern empire or the remnants of the ancient Ashen Host without new evidence.
+The attackers broke contact without leaving a banner, royal mark or imperial insignia. Their affiliation remained disputed in Odran Voss's reports. No secret sponsor is established. No later account should assign them to the Veiled Court, a claimant, a modern empire or the remnants of the Severed Legions without new evidence.
 
 The confirmed cost was eleven Black Bannermen killed and twenty-two wounded. Eldar was treated by Mistress Elowen in Blackthorne's infirmary. The Chronicle of Fallen Names preserved the dead. The records also describe a memorial and ongoing obligations to the wounded and to the families of those killed. The deaths did not become a decorative statistic. Each name represented a member of a finite institution whose training and experience could not be restored instantly.
 
