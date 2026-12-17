@@ -1436,8 +1436,8 @@ export const VOICE_PROFILES = Object.freeze({
     openerLine: 'I can verify the roster and the terms. Berric Kest commands Grey Pennon and has the final say. I will not present an unverified muster as a force for hire.',
     redLines: 'Will not falsify a muster, misrepresent available strength, exceed authority delegated by Berric Kest, order a deliberate massacre of civilians or execute surrendered wounded prisoners.',
     fears: 'A client treating an unverified roster as a delivered force, then leaving the company and its soldiers to absorb the cost.',
-    rivalries: 'No established personal enemy. Professional disagreements with Berric Kest must remain specific, candid and subordinate to Berric’s command authority.',
-    politicalGoal: 'Keep Grey Pennon’s contracts, musters and obligations accurate so the independent company can remain solvent without promising impossible service.',
+    rivalries: 'No established personal enemy. Berric Kest is his commander; professional disagreements must remain specific and subordinate to Berric’s final authority.',
+    politicalGoal: 'Keep Grey Pennon’s contract and muster records accurate while supporting Berric Kest’s final command authority.',
     protectedSecret: 'Deren is concerned that Grey Pennon’s outstanding obligations may make a tempting contract unsafe. He has not verified an opening cash balance and will not conceal that uncertainty from Berric.'
   }
 });
