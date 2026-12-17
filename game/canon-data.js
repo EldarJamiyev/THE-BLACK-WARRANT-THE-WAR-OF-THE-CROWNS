@@ -226,8 +226,8 @@ export const STORY_CARDS = Object.freeze([
     type: 'Ancient History and Historical Chronicle',
     evidenceTag: 'Elyrath Survey & Seven Seals Dossier',
     art: ART_ASSETS.locations.hollowCrown,
-    summary: 'Vhalzareth\'s Hollow Crown Citadel and the ancient Ashen Host (Elyrath) are strictly separate from Darius Varkhan\'s modern Ashen Empire. The Seven Seals are evidence-driven.',
-    text: 'The Forgotten First Empire (capital Elyrath) and its ancient Ashen Host are strictly separate from Darius Varkhan\'s modern Ashen Empire. Vhalzareth, the Pale Marshal and Hollow Crown Citadel appear in conflicting accounts. The Seven Seals remain unresolved physical, legal, or logistical evidence with no confirmed magic. Reconstruct events through corroborated records, patrol logs and supply traces.'
+    summary: 'Vhalzareth\'s Hollow Crown Citadel and the Severed Legions (Elyrath) are strictly separate from Darius Varkhan\'s modern Ashen Empire. The Seven Seals are evidence-driven.',
+    text: 'The Forgotten First Empire (capital Elyrath) and its Severed Legions are strictly separate from Darius Varkhan\'s modern Ashen Empire. Vhalzareth, the Pale Marshal and Hollow Crown Citadel appear in conflicting accounts. The Seven Seals remain unresolved physical, legal, or logistical evidence with no confirmed magic. Reconstruct events through corroborated records, patrol logs and supply traces.'
   },
   {
     id: 10,
@@ -503,7 +503,7 @@ export const POLITIES = [
     id: 'hollow_crown',
     name: 'Hollow Crown Citadel',
     shortName: 'Hollow Crown',
-    kind: 'Ancient Hostile Stronghold (Not an Empire)',
+    kind: 'Severed Legionsile Stronghold (Not an Empire)',
     rulerId: 'vhalzareth',
     rulerName: 'Vhalzareth / Pale Marshal (Unconfirmed)',
     capitalId: 'hollow_crown_citadel',
@@ -1189,7 +1189,7 @@ export const CANON_SETTLEMENTS = [
     hasIllustratedPlate: true,
     resources: ['copper', 'stone', 'paper_ink', 'siege_engines'],
     presentCharacters: ['darius_varkhan', 'seraphine_varkhan', 'nadir_varkhan', 'severan_korr', 'vaelora_varkhan', 'mahir_qadren'],
-    description: 'Capital of Emperor Darius Varkhan, Empress Seraphine Varkhan, Prince Nadir, and Marshal Severan Korr—ivory stone, copper-lit avenues, medical academy, and paved supply depots, wholly distinct from Vhalzareth\'s ancient Ashen Host.'
+    description: 'Capital of Emperor Darius Varkhan, Empress Seraphine Varkhan, Prince Nadir, and Marshal Severan Korr—ivory stone, copper-lit avenues, medical academy, and paved supply depots, wholly distinct from Vhalzareth\'s Severed Legions.'
   },
   {
     id: 'ordu_tengir',
@@ -1330,7 +1330,7 @@ export const CANON_SETTLEMENTS = [
     subtitle: "Vhalzareth's Ancient Stronghold (Separate from Modern Ashen)",
     polityId: 'hollow_crown',
     tier: 'fort',
-    kind: 'Ancient Hostile Stronghold',
+    kind: 'Severed Legionsile Stronghold',
     x: 14950, y: 6540,
     population: 4200,
     garrison: 3100,
@@ -1341,7 +1341,7 @@ export const CANON_SETTLEMENTS = [
     hasIllustratedPlate: true,
     resources: ['iron_ore', 'stone'],
     presentCharacters: ['vhalzareth', 'pale_marshal'],
-    description: 'Remote fortress tied to Vhalzareth, the Pale Marshal, and disputed records of the ancient Ashen Host. Finite garrison and routes; not an eighth living empire.'
+    description: 'Remote fortress tied to Vhalzareth, the Pale Marshal, and disputed records of the Severed Legions. Finite garrison and routes; not an eighth living empire.'
   }
 ];
 
@@ -2314,7 +2314,7 @@ export const CORE_CHARACTERS_72 = [
     cardId: 35,
     portraitSvgId: 35,
     name: 'The Pale Marshal',
-    title: 'Commander of the Ancient Ashen Host',
+    title: 'Commander of the Severed Legions',
     polityId: 'hollow_crown',
     locationId: 'hollow_crown_citadel',
     role: 'ancient_threat',
