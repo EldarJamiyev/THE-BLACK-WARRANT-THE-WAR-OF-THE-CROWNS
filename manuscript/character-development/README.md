@@ -185,7 +185,7 @@ The [Toğrul Garamov viewpoint chapter](./chapters/19-togrul-garamov-the-black-t
 
 ## Complete ensemble journey expansion — 17 December 2026
 
-The [Complete Ensemble Character Journeys](./complete-ensemble-journeys.md) now contains an individual, canon-bounded narrative journey for all **100 cognitive characters** (88 canon records and 12 regional leaders). The literary profile layer also covers all 100 identities; Vane Garamov retains a separate profile for his dedicated persistent-NPC path.
+The [Complete Ensemble Character Journeys](./complete-ensemble-journeys.md) now contains an individual, canon-bounded narrative journey for all **104 journey-covered cognitive characters** (92 canonical journey paths and 12 regional leaders). The literary profile layer also covers all 104 journey-covered identities; Vane Garamov retains a separate profile for his dedicated persistent-NPC path.
 
 The 21 registered viewpoint manuscripts remain 21 files and 18 distinct viewpoint characters, totalling 276,741 whitespace-delimited words. The new 100-character coverage does not relabel all NPCs as viewpoint protagonists or pretend that 100 full manuscripts exist. It gives every character a sourced independent aim, psychological pressure, voice, relationship pressure points, canon boundaries and a progression from ordinary work through choice to remembered aftermath.
 
@@ -205,11 +205,11 @@ These are clearly labelled development targets, not completed historical events 
 
 ## Expanded individual character journeys — 17 December 2026
 
-The new [Expanded Character Journeys master index](./expanded-journeys/README.md) links five substantial, individualized volumes covering all **100 registered cognitive characters** and Vane Garamov's separate persistent-NPC path, plus dedicated [main-storyline](./expanded-journeys/06-main-storyline-weave.md) and [relationship/memory](./expanded-journeys/07-relationship-and-memory-arcs.md) architecture.
+The new [Expanded Character Journeys master index](./expanded-journeys/README.md) links five substantial, individualized volumes covering **104 registered cognitive-character journey paths** and Vane Garamov's separate persistent-NPC path, plus dedicated [main-storyline](./expanded-journeys/06-main-storyline-weave.md) and [relationship/memory](./expanded-journeys/07-relationship-and-memory-arcs.md) architecture.
 
 The five character volumes contain approximately **15,281 words** of character-specific journey direction; the master index, main-storyline weave and relationship/memory volume add a further **5,998 words**. These are authored development directions, not claims that all proposed scenes have already occurred. They preserve the 21 registered viewpoint manuscripts and do not convert profile-only NPCs into completed viewpoint chapters.
 
-A new compact journey-weave registry connects each of the 101 identity paths to its volume, a dossier focus and canon-safe dialogue guidance. The existing literary profile, dossier, live prompt and NPC memory architecture remain in use; no parallel story or relationship state system has been added. Automated coverage verifies that each of the 100 cognitive IDs and Vane's separate path resolve to a journey entry.
+A new compact journey-weave registry connects each of the 105 identity paths to its volume, a dossier focus and canon-safe dialogue guidance. The existing literary profile, dossier, live prompt and NPC memory architecture remain in use; no parallel story or relationship state system has been added. Automated coverage verifies that each of the 104 journey-registered cognitive IDs and Vane's separate path resolve to a journey entry.
 
 
 ---
@@ -228,7 +228,7 @@ Seven additional authoring volumes now deepen the 101 existing identity paths wi
 
 The seven supplements add **23,956 words** of story and consequence material. The original five identity volumes and their canon-safe profiles remain intact. Runtime journey pointers now reference the new scene-ready character volumes while retaining each foundational volume as a separate reference. All story branches remain conditional: a proposal is not historical canon, a future outcome or a completed playable event until the existing campaign systems record it.
 
-The viewpoint chapter register remains **21/21** at its recorded **276,741 words**. This expansion does not claim that every one of the 100 cognitive characters has a full viewpoint manuscript, nor does it certify literary superiority over another work. It provides distinct story material whose quality must still be proved through implemented branches, later play and scene-level review.
+The viewpoint chapter register remains **21/21** at its recorded **276,741 words**. This expansion does not claim that every one of the 104 journey-covered cognitive characters has a full viewpoint manuscript, nor does it certify literary superiority over another work. It provides distinct story material whose quality must still be proved through implemented branches, later play and scene-level review.
 
 
 ## Full-cast authored story cycle — 17 December 2026

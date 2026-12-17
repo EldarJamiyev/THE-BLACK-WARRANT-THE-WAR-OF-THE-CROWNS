@@ -159,7 +159,7 @@ for (const chain of chains.values()) {
   }
 }
 
-function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage }) {
+function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta = null }) {
   const config = DOMAIN_CONFIG[domain];
   const choiceId = `${eventId}_${CHOICE_SUFFIXES[choiceIndex]}`;
   const effectProfile = config.effects[choiceIndex](scale);
@@ -198,6 +198,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
         salience: 0.78
       }]
     },
+    ...(companyDelta ? { independentCompanyDelta: companyDelta } : {}),
     chronicle: `${title}: ${choiceLabel}.`,
     ...(choiceFlagKey ? { setsFlag: choiceFlagKey } : {}),
     ...(completionFlag ? { setsFlag: completionFlag } : {})
@@ -213,7 +214,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
 }
 
 function buildAuthoredEvent(seed, expansionIndex) {
-  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null] = seed.row;
+  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null, companyDeltas = null] = seed.row;
   const domain = seed.domain;
   const config = DOMAIN_CONFIG[domain];
   if (!config) throw new Error(`Unknown authored event domain: ${domain}`);
@@ -239,7 +240,7 @@ function buildAuthoredEvent(seed, expansionIndex) {
     : Object.freeze([]);
 
   const choices = Object.freeze(choiceLabels.map((choiceLabel, choiceIndex) =>
-    buildAuthoredChoice({ domain, eventId: id, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage })
+    buildAuthoredChoice({ domain, eventId: id, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta: Array.isArray(companyDeltas) ? companyDeltas[choiceIndex] : null })
   ));
 
   return Object.freeze({
