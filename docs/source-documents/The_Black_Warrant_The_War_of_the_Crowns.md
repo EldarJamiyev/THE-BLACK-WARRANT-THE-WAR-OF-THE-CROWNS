@@ -98,7 +98,7 @@ In the vaulted scriptoria of Aurevannis—built centuries later by men who share
 
 Its capital had been Elyrath, a terraced citadel-city set in the shattered basin beyond the modern caravan routes, and the name scraped half-clean from half its surviving lintels was Vhalzareth.
 
-No living chronicle agreed whether Vhalzareth had been the First Empire’s sole architect, the last ruthless commander of a rotting bureaucracy, or a warlord who seized an already-finished engine of conquest and stripped away its last restraints. Even his enemies wrote of him with a cold, reluctant precision. He did not ride out in gilded plumed helmets like the princelings of later courts. Surviving dispatches from the final coalition described blackened, unadorned plate, an austere command table stocked with road-surveys rather than wine-flagons, and an army—the ancient Severed Legions—that marched in dead silence through sleet and night-fog, never stopping to loot a town when cutting a supply bridge two leagues further on would starve an entire province instead.
+No living chronicle agreed whether Vhalzareth had been the First Empire’s sole architect, the last ruthless commander of a rotting bureaucracy, or a warlord who seized an already-finished engine of conquest and stripped away its last restraints. Even his enemies wrote of him with a cold, reluctant precision. He did not ride out in gilded plumed helmets like the princelings of later courts. Surviving dispatches from the final coalition described blackened, unadorned plate, an austere command table stocked with road-surveys rather than wine-flagons, and an army—the Severed Legions—that marched in dead silence through sleet and night-fog, never stopping to loot a town when cutting a supply bridge two leagues further on would starve an entire province instead.
 
 “He thinks in granaries and axles,” a rebel river-captain named Orren of the Low Fords had written in charcoal on a scrap of calfskin during the seventh year of the coalition war. “Do not meet his spears on the flat stones he paved for them. Burn his ferries. Choke his cisterns. Break the wheels behind his vanguard, and watch how quickly an empire learns the weight of its own iron.”
 
@@ -916,7 +916,7 @@ Voivode Dragomir Vuković & Baroness Mirelle Ashcombe — Administrator of the f
 
 Veyra Sorn & Master Severic Nhal — The Ashen Voice leading elements of the People’s Rising (Sorn); discreet intermediary of the compartmentalized Veiled Court (Nhal).
 
-Vhalzareth & The Pale Marshal — Remote hostile command of the ancient Severed Legions at Hollow Crown Citadel—historically tied to ruined Elyrath and wholly distinct from Darius Varkhan’s modern Ashen Empire.
+Vhalzareth & The Pale Marshal — Remote hostile command of the Severed Legions at Hollow Crown Citadel—historically tied to ruined Elyrath and wholly distinct from Darius Varkhan’s modern Ashen Empire.
 
 APPENDIX II — CONTINENTAL GAZETTEER & SURVEY BASELINE
 
