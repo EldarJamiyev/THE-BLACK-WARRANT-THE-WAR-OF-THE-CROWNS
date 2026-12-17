@@ -1,7 +1,7 @@
 # Expanded Character Journeys — Master Index and Editorial Contract
 
 **Date:** 17 December 2026  
-**Scope:** All 100 registered cognitive characters plus Vane Garamov's separate persistent-NPC literary path.  
+**Scope:** 104 registered cognitive-character journey paths plus Vane Garamov's separate persistent-NPC literary path. The wider runtime now contains 110 cognitive profiles; not every profile is required to have the same manuscript path.  
 **Status:** Authoring expansion. Individual proposed scenes and campaign branches remain development targets until drafted, continuity-checked and reconciled with the appropriate source.
 
 ## Purpose
@@ -17,19 +17,19 @@ The aim is not to copy Game of Thrones characters or transplant their plotlines.
 | [I — House Garamov, Household and the Black Banner](./01-garamov-household-and-banner.md) | Eldar, Aliya, Serella, Cassian, Toğrul, Vane and the household/Banner circle | Family, sovereignty, civil authority, command, intelligence, logistics, medicine, craft and brotherhood |
 | [II — Valedorn, the Crown Crisis and the Electors](./02-valedorn-crown-crisis.md) | Claimants, Electors, palace officers, legal offices, Veyra and historical Valedorn legacies | Legitimacy, law, civic representation, palace security, memory and public revolt |
 | [III — Sovereigns, Imperial Households and the Seven Realms](./03-sovereigns-and-imperial-houses.md) | Rovan, Darius, Arslan, Yseld, Talia, Ysra, Maelin, heirs, senior officers and regional rulers | Distinct political cultures, imperial continuity, military capacity and regional obligations |
-| [IV — Regional Leaders, Workers and Civic Networks](./04-regional-workers-and-civic-networks.md) | 31 regional, technical, civic, medical, commercial and operational figures | Local agency, infrastructure, trade, relief, public services and consent |
+| [IV — Regional Leaders, Workers and Civic Networks](./04-regional-workers-and-civic-networks.md) | 35 regional, technical, civic, medical, commercial and operational figures | Local agency, infrastructure, trade, relief, public services and consent |
 | [V — Champions, Unconfirmed Figures and Historical Legacies](./05-champions-and-historical-legacies.md) | Eight realm champions plus the Pale Marshal and Vhalzareth evidence problem | Individual martial identities, historical uncertainty and non-supernatural mystery |
 | [VI — Main Storyline Weave](./06-main-storyline-weave.md) | Campaign spine and interlocking political/faction arcs | Multiple simultaneous conflicts, player agency and causal aftermath |
 | [VII — Relationship and Memory Arcs](./07-relationship-and-memory-arcs.md) | Major family, command, political, intelligence and regional relationships | Directed relationship change, memory, conflict, repair and non-resolution |
 
 ## Coverage register
 
-The five character volumes contain **101 identity paths**: 100 current cognitive-cast IDs and the special Vane Garamov persistent-NPC path. Vane is not added to the 100-character cognitive population or to any military, household or political office.
+The five character volumes contain **105 identity paths**: 104 registered cognitive-character journey IDs and the special Vane Garamov persistent-NPC path. Vane remains outside the cognitive registry. Vane is not added to the 110-profile cognitive population or to any military, household or political office.
 
 - **Volume I:** Eldar Garamov; Aliya Jamiyeva; Cedric Ravenshield; Serella Garamov; Cassian Garamov; Garran Holt; Harlan Wycliffe; Ysabet Marlowe; Mistress Elowen; Lucien Veyne; Odran Voss; Kael Draven; Aldwin Crowe; Seraphine Ashford; Hadrik Stonehand; Toğrul Garamov; Vane Garamov.
 - **Volume II:** Isolde Valemont; Edric Aldricson; Roderic Vael; Maerwynn Solmere; Elsbeth Goldmere; Oswin Ironholt; Mirelle Ashcombe; Othmar of Veyrmark; Aurelian IX; Evelia Rosethorne; Cedric Ashbourne; Tomas Veyr; Elenora of Valedorn; Veyra Sorn; Aldric III; Marielle Valemont; Lysa Quill; Edwyn Marr; Corvin Hale; Mirena Vaust; Maeron Dusk; Othric Pell; Edrin Vale; Severic Nhal.
 - **Volume III:** Rovan III; Darius Varkhan; Arslan Temur; Yseld Avarenne; Talia Ordel; Ysra Hald; Maelin Thornhart; Hadran Keld; Seraphine Varkhan; Nadir Varkhan; Severan Korr; Vaelora Varkhan; Amara Garam; Orren Thornhart; Saran Temur; Eira Hald; Valric Thornwall; Torsten Frostmane; Zahra al-Khalid.
-- **Volume IV:** Dragomir Vuković; Tumar Bek; Renna Vale; Jorin Vass; Mina Pell; Sela Fen; Corin Avarenne; Mira Solen; Cassander Ordel; Verena Bargewell; Hakon Strom; Freya Skarsdottir; Helena of Veyrmark; Albrecht Silvermint; Solon Vane; Celeste Morn; Brennan Oakhart; Rowena Briar; Gideon of the River Ford; Boren Kael; Maren Coldwell; Qadir al-Senn; Varek Ironlung; Aga Baysal; Davin Cragborn; Hesper Vane; Torbjorn Saltbeard; Astrid Kelp-Eye; Brenna Moss; Aldric Bell; Sorin Blackwater.
+- **Volume IV:** Dragomir Vuković; Tumar Bek; Renna Vale; Jorin Vass; Mina Pell; Sela Fen; Corin Avarenne; Mira Solen; Cassander Ordel; Verena Bargewell; Hakon Strom; Freya Skarsdottir; Helena of Veyrmark; Albrecht Silvermint; Solon Vane; Celeste Morn; Brennan Oakhart; Rowena Briar; Gideon of the River Ford; Boren Kael; Maren Coldwell; Qadir al-Senn; Varek Ironlung; Aga Baysal; Davin Cragborn; Hesper Vane; Torbjorn Saltbeard; Astrid Kelp-Eye; Brenna Moss; Aldric Bell; Sorin Blackwater; Mara Venn; Rellan Quist; Savin Merrow; Deren Kaust.
 - **Volume V:** Garrick Vane; Torvan Keld; Mahir Qadren; Khasar Tegin; Caelia Varden; Dain Orrow; Haakon Greywake; Garran Veld; Vhalzareth (unconfirmed); the Pale Marshal (historical/uncertain).
 
 ## What an expanded journey must contain
@@ -71,14 +71,14 @@ A profile is not complete because it has a paragraph. A scene engine is not comp
 
 ## Supplemental scene-ready volumes
 
-The current 101 identity paths now have a second, more scene-specific authoring layer:
+The current 105 identity paths now have a second, more scene-specific authoring layer:
 
 | Volume | Coverage | Purpose |
 |---|---|---|
 | [VIII — Household and Banner dramatic arcs](./08-household-and-banner-dramatic-arcs.md) | House Garamov, household and Black Banner | Specific family, civil, command, professional and private-life stories |
 | [IX — Valedorn dramatic arcs](./09-valedorn-crown-crisis-dramatic-arcs.md) | Claimants, Electors, palace, Church and civic offices | Competing legitimacy cases, legal proof, security and representation |
 | [X — Seven Realms dramatic arcs](./10-sovereigns-and-imperial-houses-dramatic-arcs.md) | Sovereigns, heirs and imperial houses | Realm-specific resource systems and political choices |
-| [XI — Regional dramatic arcs](./11-regional-workers-and-civic-networks-dramatic-arcs.md) | 31 regional and civic figures | Infrastructure, relief, trade, medicine and local consent |
+| [XI — Regional dramatic arcs](./11-regional-workers-and-civic-networks-dramatic-arcs.md) | 35 regional and civic figures | Infrastructure, relief, trade, medicine and local consent |
 | [XII — Champions and legacies](./12-champions-and-historical-legacies-dramatic-arcs.md) | Champions and uncertain historical figures | Distinct martial lives and strict evidence boundaries |
 | [XIII — Main campaign weave](./13-winter-ledger-and-war-of-crowns-campaign-arcs.md) | Full campaign and factions | Interlocking crises, player choice and persistent aftermath |
 | [XIV — Relationship crucibles](./14-relational-crucibles-and-memory-arcs.md) | Major and supporting relationships | Specific scenes, directed change, memory and repair |
@@ -90,18 +90,18 @@ The supplements contribute **23,956 words** of conditional story material. The o
 
 ## Six-volume authored story cycle — 17 December 2026
 
-The story-cycle layer adds **101 individually identified character scenes** across six new volumes, covering all 100 registered cognitive characters and Vane Garamov's separate persistent-NPC path. These are substantially authored, player-contingent scenes with distinctive conflicts, dialogue, choices and carry-forward consequences—not claims that the events have already happened.
+The story-cycle layer adds **105 individually identified character scenes** across six new volumes, covering the 104 registered cognitive-character journey IDs and Vane Garamov's separate persistent-NPC path. These are substantially authored, player-contingent scenes with distinctive conflicts, dialogue, choices and carry-forward consequences—not claims that the events have already happened.
 
 | Volume | Coverage | Narrative focus |
 |---|---|---|
 | [XV — The House That Must Answer](./15-household-and-banner-story-cycle.md) | 17 household and Black Banner identities | Sovereign duty, civil authority, family memory, command, intelligence, craft, medicine and brotherhood |
 | [XVI — Valedorn and the Seven Seals](./16-valedorn-and-the-seven-seals-story-cycle.md) | 24 Valedorn identities | Succession evidence, Elector mandates, legal institutions, palace security, civic representation and the People's Rising |
 | [XVII — The Seven Realms Winter Exchange](./17-seven-realms-winter-exchange-story-cycle.md) | 19 sovereign and imperial-household identities | Separate political cultures, resource exchange, jurisdiction, winter capacity and diplomatic obligations |
-| [XVIII — The People Who Keep the Roads Open](./18-regional-people-and-civic-networks-story-cycle.md) | 31 regional, technical, civic, medical, commercial and operational identities | Infrastructure, public services, markets, sanctuary, local consent and material consequences |
+| [XVIII — The People Who Keep the Roads Open](./18-regional-people-and-civic-networks-story-cycle.md) | 35 regional, technical, civic, medical, commercial and operational identities | Infrastructure, public services, markets, sanctuary, local consent and material consequences |
 | [XIX — Oaths without Crowns](./19-champions-and-unconfirmed-legacies-story-cycle.md) | 8 living champions plus 2 uncertain/historical identities | Personal codes, ordinary duty, reputation, evidence and the limits of historical knowledge |
 | [XX — The Winter Ledger and the War of the Crowns](./20-the-winter-ledger-and-war-of-crowns-story-cycle.md) | Full campaign and faction network | Interlocking causes, escalation, summit conditions, branchable endings and persistent aftermath |
 
-**Authored expansion:** 26,032 whitespace-delimited words across the six new documents, including the main campaign spine. Existing viewpoint manuscripts and the 100-character registry are retained. The new scene routes are exposed by the existing journey registry as `storyCycleDocument` and `mainStoryCycleDocument`; they do not create a second quest, relationship, memory or campaign-state system. The cognitive dialogue packet continues to receive compact approved guidance rather than unrestricted author-only story content.
+**Authored expansion:** 26,032 whitespace-delimited words across the six new documents, including the main campaign spine. Existing viewpoint manuscripts and the 110-profile registry are retained. The new scene routes are exposed by the existing journey registry as `storyCycleDocument` and `mainStoryCycleDocument`; they do not create a second quest, relationship, memory or campaign-state system. The cognitive dialogue packet continues to receive compact approved guidance rather than unrestricted author-only story content.
 
 The six volumes explicitly keep each story conditional until the existing game records a real trigger, authorized choice, information route, state change and later memory. The opening courier boundary, four-of-seven Elector threshold, Compact sovereignty, separate civil and military authorities, Cassian's evidence gate, Toğrul's role and loyalty, force accounting, and the non-supernatural setting remain binding.
 ## New companion-scene integration — Campaign Day 1
@@ -152,6 +152,7 @@ Six additional canon-bounded journey records route to the [Peak Six character bi
 ## Peak Six authored pre-campaign scenes — Volume XXV
 
 [**XXV — Peak Six: Authored Pre-Campaign Viewpoint Scenes**](../peak-six/authored-viewpoint-scenes.md) adds six dramatized, third-person-limited histories for Ilyan Serat, Haldor Skarn, Rhela Taryn, Berric Kest, Tavren Sarven and Edran Sarven. The stories develop legal provenance, illness and bounded delegation, a genuine former relationship under political disagreement, contract integrity, sibling responsibility and lawful fosterage. They are supplementary vignettes, not the six full-length 10,001-word viewpoint manuscripts.
+
 
 ## Supplementary Valedorn court history — Volume XXVI
 
