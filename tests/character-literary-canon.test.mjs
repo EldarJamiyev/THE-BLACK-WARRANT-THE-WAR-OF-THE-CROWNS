@@ -471,8 +471,8 @@ test('Ysabet Marlowe has a full-length, role-correct biography routed as authori
   assert.equal(journey.biographicalManuscriptDocument, chapterPath);
   assert.equal(profile.expandedJourney.biographicalManuscriptDocument, chapterPath);
   assert.match(profile.narrativeFunction, /Lord Treasurer of Blackthorne Keep/);
-  assert.ok(profile.anchors.some((line) => /Audits treasury revenues, silver minting, payroll, and family compact accounts/.test(line)));
-  assert.ok(profile.boundaries.some((line) => /Refuses unrecorded royal loans or crooked bullion coinage/.test(line)));
+  assert.ok(profile.establishedAnchors.some((line) => /Audits treasury revenues, silver minting, payroll, and family compact accounts/.test(line)));
+  assert.ok(profile.canonBoundaries.some((line) => /Refuses unrecorded royal loans or crooked bullion coinage/.test(line)));
   assert.match(chapter, /^### Third-person limited viewpoint: Ysabet Marlowe$/m);
   assert.match(chapter, /^### Chronology: Pre-campaign/m);
   assert.match(chapter, /^### Continuity:/m);
