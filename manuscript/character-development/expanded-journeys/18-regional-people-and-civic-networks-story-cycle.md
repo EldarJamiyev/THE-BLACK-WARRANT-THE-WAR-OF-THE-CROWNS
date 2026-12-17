@@ -385,13 +385,13 @@ He visits the watch post and finds no mutiny, no secret order and no hero's spee
 
 **Carry-forward:** The archive must retain the identity of each source, the original wording, the copy, the custody gap and the unresolved points. A later official may know the account only if it is delivered to them. The story must not turn Savin into an omniscient chronicler or decide which witness lied.
 
-### 35. Deren Kaust — The terms before the muster
+### 35. Deren Kaust — The recommendation before the muster
 
-**Opening scene:** A freight consortium offers Grey Pennon escort work. The draft contract names a general objective but lacks a surveyed route, funded bond and confirmed provision schedule. Deren lays the muster beside the document: 120 enrolled, 96 deployable fighters and 24 support personnel.
+**Opening scene:** A freight consortium offers Grey Pennon escort work. The draft lacks a surveyed route, funded bond and confirmed provision schedule. Deren checks the latest dated company return and prepares a written risk assessment for Berric Kest, who remains the company commander and final contract authority. Grey Pennon has no fixed standing strength, so the scene uses no assumed headcount.
 
-**Choice fork:** The player may request a survey and bond, counter with a capped scope and staged payment, or decline. A second scene tests revised route and payment terms. The final scene offers a 24-person bounded escort, a 12-person support assignment or refusal. Only the selected contract is recorded as active, and only subject to its stated prerequisites.
+**Choice fork:** The player may ask Deren to request the missing route, provision, payment and muster evidence; recommend a narrower assignment; or advise Berric to decline. A second scene tests revised client terms against what the company can actually verify. The final scene records Deren's recommendation to Berric. Berric's approval is a separate decision and cannot be presumed by the narration.
 
-**Carry-forward:** Update Grey Pennon's independent contract ledger, not any polity army or Black Banner strength. Record route approval as pending until evidence arrives, and do not dispatch personnel merely because the contract was signed. The player must see the consequences of provisions, wages, readiness and termination terms before the company can complete a service.
+**Carry-forward:** Save the recommendation as a pending offer with Berric as approval authority. The company remains uncontracted and has no active contract until Berric approves and the dated muster, lawful route, provisions and funded bond are verified. No invented company size is added to any polity army or the Black Banner. No personnel depart merely because an offer was discussed or a recommendation recorded.
 
 ## Regional cycle — the world answers back
 
