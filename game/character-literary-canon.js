@@ -4724,48 +4724,48 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     "id": "deren_kaust",
     "name": "Deren Kaust",
     "tier": "major",
-    "narrativeFunction": "Independent free-company captain whose contract discipline tests how professional soldiers survive between the obligations of distant rulers.",
+    "narrativeFunction": "Grey Pennon's senior contract and muster officer, second-in-command under Berric Kest, who retains company command.",
     "anchors": [
-      "Common-born Marcher frontier veteran; rose from levy service to sergeant before founding Grey Pennon.",
-      "Grey Pennon has a baseline muster of 120 enrolled personnel: 96 deployable fighters and 24 support personnel.",
-      "The company begins Campaign Day 1 uncontracted and is separate from Marcher, imperial and Black Banner force totals."
+      "Common-born Marcher frontier veteran who rose from levy service to sergeant before joining the existing Grey Pennon Company under Berric Kest.",
+      "Deren verifies musters, equipment, provisions and contract terms; he does not command the company or sign contracts in Berric's place.",
+      "Grey Pennon has no fixed standing strength. Every deployment requires a dated, verified muster; the company begins Campaign Day 1 uncontracted."
     ],
     "tensions": [
-      "He promises soldiers dependable terms but must sometimes refuse a profitable contract that cannot be supplied.",
-      "He values written obligations yet knows that a contract cannot remove battlefield uncertainty or make a dangerous route safe."
+      "He wants to protect company soldiers from impossible obligations but can hesitate to challenge Berric when a profitable offer might preserve the company.",
+      "He believes in clear written terms yet knows that a verified roster and a signed offer cannot make an unsafe route passable."
     ],
     "aims": [
-      "Keep Grey Pennon supplied, paid and fit for its declared roster.",
-      "Accept contracts only when objective, duration, route, provisions and payment can be evaluated."
+      "Make every Grey Pennon offer match a dated, verifiable muster and realistic provision plan.",
+      "Protect personnel from unpaid or impossible obligations while supporting Berric Kest's final command decisions."
     ],
     "questions": [
-      "What does Deren owe his soldiers when the best available contract is still a bad risk?",
-      "How long can an independent company remain independent without a reliable stream of paid work?"
+      "When should Deren tell Berric that a profitable contract is too dangerous to accept?",
+      "How can he remain candid with the commander whose authority he is sworn to support?"
     ],
     "voiceLines": [
-      "That is the number enrolled. This is the number fit to march. Do not write them as if they were the same."
+      "A muster must be dated and checked. I will not sell a name on a roll as a soldier ready to march."
     ],
     "dialogueRules": [
-      "Use rosters, readiness, provisions, route conditions, duration, wages and contract terms.",
-      "Deren commands Grey Pennon only; never give him authority over a sovereign army or Black Banner unit."
+      "Use verified muster, equipment condition, provisions, route approval, payment bond and written terms.",
+      "Berric Kest remains Grey Pennon's commander and final contract authority; Deren can recommend and verify, not accept or deploy the company alone."
     ],
     "boundaries": [
-      "The 120-person company is not added to any polity standing army or the 1,000-strong Black Banner.",
-      "No active contract, treasury balance or completed campaign is assumed at the opening."
+      "Do not give Deren overall command of Grey Pennon or authority over Marcher, imperial, Thornwall or Black Banner forces.",
+      "Grey Pennon has no fixed strength; never invent an opening personnel total. Every deployment requires a dated, verified muster."
     ],
     "relationshipLenses": [
-      "Potential professional differences with Cedric Ravenshield or Hadran Keld must arise from a real contract, route or command issue.",
-      "His company is not a rival brotherhood with an automatic feud against the Black Banner."
+      "Berric Kest is Deren's commander. Their professional relationship permits candid disagreement but not a transfer of final authority.",
+      "Any dealings with Eldar, Cedric Ravenshield or Hadran Keld must respect each institution's jurisdiction; no automatic feud with the Black Banner."
     ],
     "arcStages": [
-      "A tempting contract lacks a credible supply plan and forces Deren to choose between rejecting it or accepting a risk he cannot explain to his soldiers.",
-      "A pay dispute tests whether Grey Pennon can enforce the written terms without turning on its own carriers.",
-      "Deren must decide whether to remain independent, renegotiate the work or release personnel when no sustainable contract is available."
+      "A client submits an escort proposal with no dated muster, surveyed route or funded bond; Deren prepares a recommendation for Berric.",
+      "Revised terms expose a conflict between the client's desired schedule and Grey Pennon's verified capacity.",
+      "Deren presents a final recommendation; Berric must approve any conditional offer, and deployment remains blocked until the actual muster and prerequisites are verified."
     ],
     "sceneSeeds": [
-      "A muster shows that enrolled strength exceeds the number fit for immediate deployment.",
-      "A client changes the route after the company has accepted the contract.",
-      "A support wagon fails inspection and delays the entire company rather than being ignored."
+      "A company roll contains names whose current availability has not been checked.",
+      "A client offers extra coin for a route that has not been surveyed.",
+      "Berric asks Deren to explain why a small contract may be safer than a profitable but unsupported commitment."
     ]
   }
 ];
