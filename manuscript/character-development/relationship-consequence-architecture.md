@@ -324,3 +324,11 @@ The full-length pre-campaign chapter [The Silence in the Seal](./chapters/21-mae
 - **Maerwynn ↔ the House Solmere adviser:** loyalty permits disagreement over whether political force justifies stronger wording than the evidence supports. The tension is professional and ongoing, not betrayal.
 
 The chapter also makes Maerwynn's archive ethics consequential in estate petitions: she must separate title, use, payment, delivery, custody and testimony rather than let one account erase another. These are historical foundations, not preloaded relationship scores or player-state memories. Any campaign consequence still requires the existing trigger → knowledge → interpretation → choice → response → memory → later-behaviour chain. No romance, kinship, secret conspiracy, new faction, Elector commitment or claimant outcome is inferred.
+
+## Volume XXVI — Valedorn's offices and the people between them
+
+The seven scenes in [The Docket with Seven Doors](./expanded-journeys/26-the-docket-with-seven-doors.md) add formative context for Lysa Quill, Edwyn Marr, Corvin Hale, Mirena Vaust, Maeron Dusk, Othric Pell and Edrin Vale. Their shared civic petition is a bounded historical pressure, not a secret alliance or a campaign event.
+
+The volume strengthens four professional edges: Lysa/Edwyn (urgency and procedure), Corvin/Othric (medical privacy and household access), Mirena/Maeron (source protection and security verification), and Othric/Edrin (precedence and heraldic evidence). It also records Lysa's completed adult romance with Iren Dovel. No edge receives a numeric delta, automatic memory or presumed present-day affection. The romance creates no current affair or political obligation.
+
+Keep each office distinct. The Chartered Cities are not a single-minded faction; the High Justiciar does not decide the Elector votes; the Crown Guard does not become an intelligence arm; the chamberlain does not determine medical or legal findings; and heraldry does not establish moral worth. These histories do not explain the missing marriage-roll pages or predetermine any campaign outcome.

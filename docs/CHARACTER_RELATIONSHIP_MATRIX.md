@@ -216,3 +216,17 @@ A paired viewpoint is one shared historical event. It may establish a memory for
 | Maerwynn ↔ Edrin Vale / Edwyn Marr | Their existing offices define separate heraldic/provenance and legal remits in the companion narrative. | No personal alliance or private knowledge beyond the recorded process is implied. |
 
 These scenes establish authored history, not current relationship scores. No trust, standing, deterrence, respect, loyalty, affection or resentment value changes merely because the manuscript exists. Runtime changes still require an in-world event, legitimate knowledge, participant-specific interpretation, persistent memory and observable follow-through.
+
+## Supplementary Valedorn court relationships — Volume XXVI
+
+[The Docket with Seven Doors](../manuscript/character-development/expanded-journeys/26-the-docket-with-seven-doors.md) adds pre-campaign context for seven existing character IDs. It deepens professional relationships without assigning new relationship scores or changing the Day 1 state.
+
+| Relationship | New historical context | Continuing boundary |
+|---|---|---|
+| Lysa Quill ↔ Edwyn Marr | A recurring disagreement over civic urgency, incomplete records and the duty to hear absent testimony. | Professional rivalry is not personal hatred, a unified political bloc or an Elector commitment. |
+| Corvin Hale ↔ Othric Pell | Medical privacy and timely access meet household protocol and document custody. | The physician does not command the household; the chamberlain does not determine medical truth. |
+| Mirena Vaust ↔ Maeron Dusk | Source protection and intelligence caveats meet the Crown Guard's need to authenticate movement. | Neither office absorbs the other's remit; an anonymous warning is not proof. |
+| Othric Pell ↔ Edrin Vale | Audience precedence and household presentation meet heraldic provenance and documentary accuracy. | Neither can validate evidence outside the relevant legal or archival authority. |
+| Lysa Quill ↔ Iren Dovel | A completed, mutually chosen adult romance from Lysa's earlier life. | It is not a current affair, marriage, political alliance or campaign obligation. |
+
+The volume's named relatives are historical supporting figures, not new runtime NPCs. The seven axes—trust, standing, deterrence, respect, loyalty, affection and resentment—remain the only relationship dimensions. A future in-game change still requires an actual event, a credible knowledge path, participant-specific interpretation, persistent memory and observable follow-through.

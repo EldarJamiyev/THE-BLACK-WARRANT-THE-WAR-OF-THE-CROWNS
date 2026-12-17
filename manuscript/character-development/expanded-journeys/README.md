@@ -152,3 +152,7 @@ Six additional canon-bounded journey records route to the [Peak Six character bi
 ## Peak Six authored pre-campaign scenes — Volume XXV
 
 [**XXV — Peak Six: Authored Pre-Campaign Viewpoint Scenes**](../peak-six/authored-viewpoint-scenes.md) adds six dramatized, third-person-limited histories for Ilyan Serat, Haldor Skarn, Rhela Taryn, Berric Kest, Tavren Sarven and Edran Sarven. The stories develop legal provenance, illness and bounded delegation, a genuine former relationship under political disagreement, contract integrity, sibling responsibility and lawful fosterage. They are supplementary vignettes, not the six full-length 10,001-word viewpoint manuscripts.
+
+## Supplementary Valedorn court history — Volume XXVI
+
+[The Docket with Seven Doors](./26-the-docket-with-seven-doors.md) supplies seven connected pre-campaign histories for established Valedorn civic and court figures. It is an authorial supplement, not an additional cognitive registry or a new campaign-state layer. The journey registry routes only the seven named participants to this document through their existing supplemental-history pointer. Its family members and former associates remain historical supporting figures outside the active NPC population.

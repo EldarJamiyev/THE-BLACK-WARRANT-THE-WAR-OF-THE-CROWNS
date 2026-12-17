@@ -339,3 +339,53 @@ test('Maerwynn Solmere biography is registered as authoring context without beco
   assert.equal(maerwynn.literaryProfile.expandedJourney.biographicalManuscriptDocument, manuscriptPath);
   assert.equal(maerwynn.literaryProfile.characterId, 'maerwynn_solmere');
 });
+
+test('Volume XXVI adds seven canon-bounded Valedorn court histories and routes them through the existing journey registry', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/26-the-docket-with-seven-doors.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  assert.equal([...history.matchAll(/^## \d+\./gm)].length, 7);
+  assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 7);
+  assert.match(history, /completed, mutually chosen adult romance/);
+  assert.match(history, /does not explain or identify the three missing pages/);
+  assert.match(history, /The setting remains strictly non-supernatural/);
+  assert.match(history, /None of these histories changes a relationship score/);
+
+  const ids = [
+    'lysa_quill','edwyn_marr','corvin_hale','mirena_vaust',
+    'maeron_dusk','othric_pell','edrin_vale'
+  ];
+  const scenes = [...history.matchAll(/^## \d+\./gm)].map((m,i,all) =>
+    history.slice(m.index, all[i+1]?.index ?? history.length)
+  );
+  for (let i=0;i<ids.length;i++) {
+    const id=ids[i];
+    const journey=getExpandedCharacterJourney(id);
+    const profile=getCharacterLiteraryProfile(id);
+    assert.ok(journey && profile, 'missing existing character journey/profile: '+id);
+    assert.equal(journey.supplementalHistoryDocument, historyPath, 'wrong history route: '+id);
+    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(history.includes('**Character ID:** ' + String.fromCharCode(96) + id + String.fromCharCode(96)));
+    const scene=scenes[i];
+    const words=scene.trim().split(/\s+/u).filter(Boolean).length;
+    assert.ok(words >= 350, 'Volume XXVI scene below 350 words: '+id);
+    assert.match(scene, /^### Third-person limited viewpoint:/m);
+    assert.match(scene, /^### Chronology: Pre-campaign/m);
+    assert.match(scene, /^### Continuity note$/m);
+  }
+
+  assert.equal(getExpandedCharacterJourney('eldar_garamov').supplementalHistoryDocument, null);
+  const matrix=readFileSync(new URL('../docs/CHARACTER_RELATIONSHIP_MATRIX.md',import.meta.url),'utf8');
+  assert.match(matrix,/Supplementary Valedorn court relationships — Volume XXVI/);
+  const voiceGuide=readFileSync(new URL('../docs/CHARACTER_VOICE_GUIDE.md',import.meta.url),'utf8');
+  for (const name of ['Lysa Quill','Edwyn Marr','Corvin Hale','Mirena Vaust','Maeron Dusk','Othric Pell','Edrin Vale']) {
+    assert.ok(voiceGuide.includes(name), 'missing voice guide entry: '+name);
+  }
+});
+
+test('Volume XXVI is discoverable in the manuscript and character-development indexes', () => {
+  const manuscriptIndex=readFileSync(new URL('../manuscript/INDEX.md',import.meta.url),'utf8');
+  const journeyIndex=readFileSync(new URL('../manuscript/character-development/expanded-journeys/README.md',import.meta.url),'utf8');
+  assert.ok(manuscriptIndex.includes('26-the-docket-with-seven-doors.md'));
+  assert.ok(journeyIndex.includes('Supplementary Valedorn court history — Volume XXVI'));
+});
+

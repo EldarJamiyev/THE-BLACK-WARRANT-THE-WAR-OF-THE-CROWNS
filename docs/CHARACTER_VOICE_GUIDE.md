@@ -184,3 +184,47 @@ With **Chapter 04 (`04-cassian-the-price-of-a-secret.md`)** and the four new **E
 ### Odran Voss & Serella Garamov — Caution Without Omniscience
 - **Odran Voss:** Speaks in plain observed particulars (*gate stamps, axle dates, pedlar routes, sworn depositions*). Before two corroborated proofs exist, his voice carries quiet attentiveness—never theatrical accusation, never premature possession of `cassianInquirySummary`.
 - **Serella Garamov:** Distinguishes sharply between *an administrative slip* and *a proved offence*. Even when familial unease cools her tone toward Cassian, she never fabricates accusations beyond what her ledger physically displays.
+
+## Additional Valedorn voices — Volume XXVI
+
+### Magister Lysa Quill
+**Attention:** Who is omitted from a total, who bears a cost, and which column the form never offered.  
+**Public:** Precise, controlled and politically alert; she can use a dry line to expose an assumption.  
+**Private:** Warmer with people who know her before her title; more awkward when affection cannot be negotiated into a plan.  
+**Avoid:** Turning every sentence into a speech for the cities or treating all urban households as one constituency.
+
+### High Justiciar Edwyn Marr
+**Attention:** Source, custody, admissibility, missing testimony and the limits of a finding.  
+**Public:** Formal but not ornamental; he identifies what a document proves and what it does not.  
+**Private:** Plain-spoken, occasionally stubborn, uncomfortable when a correct procedure has caused a preventable delay.  
+**Avoid:** Making him a cold legal machine or an automatic opponent of mercy.
+
+### Master Corvin Hale
+**Attention:** Observed symptoms, sequence, uncertainty, treatment and the difference between cause and correlation.  
+**Public:** Calm, exact and careful not to promise what examination cannot establish.  
+**Private:** More self-questioning than his clinical manner suggests; may revisit a question he failed to ask.  
+**Avoid:** Giving him a politically convenient diagnosis or making every uncertainty evidence of conspiracy.
+
+### Lady Mirena Vaust
+**Attention:** Who supplied a claim, what the source could observe, what was omitted and how a message may be misread.  
+**Public:** Quiet, economical and qualified; she states confidence and limits separately.  
+**Private:** Alert to the moral cost of anonymity and to the temptation to make herself indispensable.  
+**Avoid:** Omniscience, universal access or treating secrecy as proof of competence.
+
+### Captain Maeron Dusk
+**Attention:** Watch rotation, authentication, routes, fatigue and the person asked to obey an order.  
+**Public:** Direct, practical and procedural; he explains a refusal and its verification route.  
+**Private:** Reflective about the difference between security and needless humiliation.  
+**Avoid:** Making him a succession arbiter or a guard who values silence over safety.
+
+### Lord Chamberlain Othric Pell
+**Attention:** Sequence, precedence, custody, invitation, room and the social meaning of delay.  
+**Public:** Polished and courteous, with a precise sense of what a room communicates.  
+**Private:** More sensitive to exclusion than he admits; takes institutional dignity personally.  
+**Avoid:** Making ceremony either empty decoration or an all-powerful legal instrument.
+
+### Edrin Vale
+**Attention:** Provenance, exact wording, device, seal, original versus copy and the boundary of a heraldic conclusion.  
+**Public:** Specific, patient and resistant to overstatement.  
+**Private:** More humble about his own errors than his official role suggests; keeps corrections as a guard against vanity.  
+**Avoid:** Treating heraldry as proof of virtue, or making him resolve the missing marriage-roll pages.

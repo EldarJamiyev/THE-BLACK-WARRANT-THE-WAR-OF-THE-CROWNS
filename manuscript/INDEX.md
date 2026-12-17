@@ -47,6 +47,7 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 - **[Volume XXIV — The Roof Over the Realms](./character-development/expanded-journeys/24-the-roof-over-the-realms.md):** nine pre-campaign scenes for established northern dynastic and Garamov household characters, including paired viewpoints of the Keld brothers and Rovan/Amara.
 - **[Peak Six authored pre-campaign scenes — Volume XXV](./character-development/peak-six/authored-viewpoint-scenes.md):** six supplementary third-person-limited histories for the newly integrated characters. These do not count as completed 10,001-word viewpoint chapters.
+- **[Volume XXVI — The Docket with Seven Doors](./character-development/expanded-journeys/26-the-docket-with-seven-doors.md):** seven pre-campaign histories for existing Valedorn officials, with family backgrounds, professional rivalries, one completed adult romance and preserved institutional boundaries.
 
 ## New full-length character chapter
 
