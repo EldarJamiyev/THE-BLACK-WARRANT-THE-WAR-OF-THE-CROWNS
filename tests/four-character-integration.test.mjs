@@ -38,6 +38,10 @@ test('the four approved characters are canonical, unique and cognitively registe
     const profile = getFullCharacterProfile(character);
     assert.equal(profile.id, expected.id);
     assert.equal(profile.name, expected.name);
+    if (expected.id === 'deren_kaust') {
+      assert.equal(character.role, 'company_contract_steward');
+      assert.match(character.biography.professionalHistory, /Berric Kest remains the company commander/i);
+    }
     assert.ok(profile.voice);
     assert.ok(Array.isArray(profile.dailySchedule));
     assert.equal(profile.dailySchedule.length, 4);
@@ -74,6 +78,7 @@ test('Grey Pennon preserves Berric Kest command and has no invented fixed streng
   assert.equal(GREY_PENNON_COMPANY.commanderId, 'berric_kest');
   assert.equal(GREY_PENNON_COMPANY.contractMusterOfficerId, 'deren_kaust');
   assert.equal(GREY_PENNON_COMPANY.hasFixedStandingStrength, false);
+  assert.equal(Object.hasOwn(GREY_PENNON_COMPANY, 'enrolledPersonnel'), false);
   assert.equal(GREY_PENNON_COMPANY.statusAtCampaignStart, 'uncontracted');
   assert.equal(GREY_PENNON_COMPANY.countsTowardPolityStandingArmy, false);
   assert.equal(GREY_PENNON_COMPANY.countsTowardMarcherStandingArmy, false);
