@@ -255,3 +255,10 @@ The new [Volume XXI — The Rooms Behind the Crowns](./expanded-journeys/21-fami
 ## Complementary family and ruler viewpoints — 17 December 2026
 
 [Volume XXII — The Other Side of the Inheritance](./expanded-journeys/22-the-other-side-of-the-inheritance.md) adds seven companion viewpoints to the existing seven histories in Volume XXI. The paired scenes revisit the same encounters from Darius, Arslan, Yseld, Talia, Ysra, Maelin and Edric, allowing their private reasoning and distinct responsibilities to emerge without presenting their interpretations as objective knowledge of another person's mind. No new kinship, relationship score, campaign event or political result is created.
+
+
+## Peak Six original character expansion — 17 December 2026
+
+The additive [Peak Six programme](./peak-six/README.md) introduces Ilyan Serat, Haldor Skarn, Rhela Taryn, Berric Kest, Tavren Sarven and Edran Sarven through the existing canon, political, literary, journey and cognitive-NPC registries. Their character bibles and interlocking story architecture are linked from the new index.
+
+**Completion boundary:** these bibles and runtime profiles are not six completed viewpoint manuscripts. No chapter is counted as complete until its saved file exceeds 10,001 whitespace-separated words, uses one controlling third-person-limited viewpoint and passes the existing validators. The manuscript completion count remains unchanged. Original portrait assets and additional authored campaign events remain separate deliverables.
