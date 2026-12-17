@@ -145,7 +145,7 @@ test('the nine appended Story Cards preserve original positions and stable gener
   assert.equal(CANON_TOTAL_STORY_CARD_COUNT, 1019);
   assert.equal(cards.length, 1009);
   const bridge = new StoryCardBridge();
-  bridge.loadExtendedCards(cards);
+  assert.equal(bridge.ingestArray(cards), 1009);
   assert.ok(bridge.getCardById('SC-001'));
   assert.ok(bridge.getCardById('SC-1000'));
   assert.ok(bridge.getCardById('SC-1001'));
