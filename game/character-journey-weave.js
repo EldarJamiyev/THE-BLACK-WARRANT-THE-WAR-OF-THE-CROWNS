@@ -7,6 +7,7 @@
 // dossier journey path now points to the scene-ready supplements; campaign and
 // relationship volumes are references, never unfiltered NPC prompt content.
 const FILES = Object.freeze({
+  peak_six:'manuscript/character-development/peak-six/character-bibles-and-journeys.md',
   household: 'manuscript/character-development/expanded-journeys/08-household-and-banner-dramatic-arcs.md',
   valedorn: 'manuscript/character-development/expanded-journeys/09-valedorn-crown-crisis-dramatic-arcs.md',
   realms: 'manuscript/character-development/expanded-journeys/10-sovereigns-and-imperial-houses-dramatic-arcs.md',
@@ -14,6 +15,7 @@ const FILES = Object.freeze({
   champions: 'manuscript/character-development/expanded-journeys/12-champions-and-historical-legacies-dramatic-arcs.md'
 });
 const FOUNDATION_FILES = Object.freeze({
+  peak_six:'manuscript/character-development/peak-six/README.md',
   household: 'manuscript/character-development/expanded-journeys/01-garamov-household-and-banner.md',
   valedorn: 'manuscript/character-development/expanded-journeys/02-valedorn-crown-crisis.md',
   realms: 'manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md',
@@ -23,6 +25,7 @@ const FOUNDATION_FILES = Object.freeze({
 const CAMPAIGN_STORY_FILE = 'manuscript/character-development/expanded-journeys/13-winter-ledger-and-war-of-crowns-campaign-arcs.md';
 const RELATIONSHIP_STORY_FILE = 'manuscript/character-development/expanded-journeys/14-relational-crucibles-and-memory-arcs.md';
 const STORY_CYCLE_FILES = Object.freeze({
+  peak_six:'manuscript/character-development/peak-six/interlocking-story-architecture.md',
   household: 'manuscript/character-development/expanded-journeys/15-household-and-banner-story-cycle.md',
   valedorn: 'manuscript/character-development/expanded-journeys/16-valedorn-and-the-seven-seals-story-cycle.md',
   realms: 'manuscript/character-development/expanded-journeys/17-seven-realms-winter-exchange-story-cycle.md',
@@ -136,7 +139,13 @@ const ROWS = {
   haakon_greywake: ['champions','Sea-debt, crew loyalty and the cost of a maritime obligation.','A debt needs a clear origin and lawful scope. Do not convert a hard code into permission for indiscriminate revenge.'],
   garran_veld: ['champions','Thornwald deterrence, forest boundary and the cost of uncompromising Guest Right.','Distinguish a verified violation from a suspected one. Let deterrence protect sanctuary without becoming vengeance.'],
   vhalzareth: ['champions','An unconfirmed historical identity investigated through damaged records and remote signals.','Treat Vhalzareth as unconfirmed. Create no active point of view, supernatural power or secret explanation before evidence establishes identity and agency.'],
-  pale_marshal: ['champions','An ancient command attributed to a historical figure whose current status is unresolved.','Treat each modern report as a claim with provenance. Do not assert that the Pale Marshal is alive, immortal or currently commanding forces.']
+  pale_marshal: ['champions','An ancient command attributed to a historical figure whose current status is unresolved.','Treat each modern report as a claim with provenance. Do not assert that the Pale Marshal is alive, immortal or currently commanding forces.'],
+  ilyan_serat:['peak_six','Bicultural legal scholarship, source provenance and the risk of mistaking neutrality for moral safety.','Separate original wording, translation, interpretation, witness memory and legal finding; never grant universal language or archive access.'],
+  haldor_skarn:['peak_six','Sea-Wolf Cove local authority, chronic illness, delegation and the obligations of harbour law.','Keep Haldor within existing Skeld law. Illness is not incapacity, cure or automatic succession.'],
+  rhela_taryn:['peak_six','Troutmarket customary rights, community mandate and a genuine bond tested by hereditary politics.','Keep Rhela distinct from Veyra Sorn: local petitions and custom, not mass revolutionary command.'],
+  berric_kest:['peak_six','Independent free-company contracts, payment discipline and the human cost of military commerce.','No fixed strength without dated muster; keep Grey Pennon separate from the Black Banner and imperial armies.'],
+  tavren_sarven:['peak_six','Younger-sibling responsibility, household continuity and resentment that does not dictate treachery.','House Sarven is a minor Steppe household only; never transfer this conflict to Toğrul.'],
+  edran_sarven:['peak_six','Lawful fosterage, Steppe birthright, Ordel upbringing and obligations that do not fit one identity.','Fosterage is not captivity. He is not a Lion Crown claimant or entitled to speak for either culture.']
 };
 
 const ALL_IDS = Object.freeze(Object.keys(ROWS));
