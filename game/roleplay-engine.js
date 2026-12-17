@@ -91,8 +91,8 @@ const OPENING_PROSE = {
     speech: '"I can identify who gave the account and how I preserved it. Whether the account is true is a different question."'
   },
   deren_kaust: {
-    scene: 'Near Thornwall Keep, Deren Kaust lays a company muster roll beside a contract copy. The Grey Pennon remains furled; no client has yet hired it.',
-    speech: '"Grey Pennon has a roster, not an open-ended promise. Give me the objective, route, provisions, duration and payment terms."'
+    scene: 'Near Thornwall Keep, Deren Kaust lays a dated muster sheet beside a draft contract. Berric Kest remains Grey Pennon’s commander; Deren has not been authorized to accept the offer.',
+    speech: '"I can verify the roster and the terms. Berric Kest commands Grey Pennon and has the final say. I will not present an unverified muster as a force for hire."'
   }
 };
 
