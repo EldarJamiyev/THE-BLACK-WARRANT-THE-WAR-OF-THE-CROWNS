@@ -140,6 +140,18 @@ const ROWS = {
 };
 
 const ALL_IDS = Object.freeze(Object.keys(ROWS));
+const HISTORY_XXIII_IDS = new Set([
+  'sister_celeste_morn',
+  'arch_prelate_solon',
+  'aga_baysal',
+  'freya_skarsdottir',
+  'astrid_kelp_eye',
+  'torbjorn_saltbeard',
+  'hesper_vane',
+  'maren_coldwell',
+  'brenna_moss'
+]);
+const HISTORY_XXIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/23-the-hands-that-keep-the-realms.md';
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
   return [characterId, Object.freeze({
@@ -150,6 +162,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     relationshipDocument: RELATIONSHIP_STORY_FILE,
     storyCycleDocument: STORY_CYCLE_FILES[volume],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
+    supplementalHistoryDocument: HISTORY_XXIII_IDS.has(characterId) ? HISTORY_XXIII_DOCUMENT : null,
     dossierSummary,
     runtimeGuidance
   })];

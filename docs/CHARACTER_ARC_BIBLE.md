@@ -302,3 +302,26 @@ The volume adds no unsupported betrayal, marriage, death, casualty, war, treaty 
 - **Edric Aldricson:** the fear that lawful forms can be misused, alongside recognition that scrutiny needs a process independent of the strongest claimant.
 
 These are paired perspectives on the same events, not new history events. They establish no additional family ties, betrayals, romances, deaths, offices, laws, agreements or campaign choices. The first and second viewpoints are each limited to what their respective narrator witnesses and privately reasons.
+
+
+---
+
+## Supporting-cast history expansions — Volume XXIII
+
+[**The Hands That Keep the Realms**](../manuscript/character-development/expanded-journeys/23-the-hands-that-keep-the-realms.md) supplies nine distinct formative histories for established supporting characters.
+
+- **Celeste Morn:** family bread-work and finite almonry stores explain her insistence that sanctuary remain humane and accountable.
+- **Solon Vane:** a childhood lesson in documentary uncertainty explains why he fears discretionary recognition being captured by powerful claimants.
+- **Aga Baysal:** her family water-keeping practice and disagreement with Tumar distinguish assigned shares from actual access.
+- **Freya Skarsdottir:** shipwright family standards, professional tension with Hakon and a completed past romance with Rurik Fen deepen a life not wholly defined by the admiralty.
+- **Astrid Kelp-Eye:** pilot mentorship and uncertain soundings establish why local navigational evidence must be described precisely.
+- **Torbjorn Saltbeard:** harbour-family economics and a manifest error complicate his commercial motives without inventing smuggling.
+- **Hesper Vane:** a formative downstream calculation error explains his insistence on tracing water beyond the immediate gate.
+- **Maren Coldwell:** family recordkeeping and an incomplete cargo writ clarify the exact limits of her Outer Hall authority.
+- **Brenna Moss:** household Guest Right practice explains why sanctuary requires capacity, safe-conduct and enforceable terms.
+
+The volume adds a completed romance but no current affair, marriage, political alliance or new runtime character. It does not assign betrayal to protected characters, alter the Garamov family chronology, resolve a campaign branch or create automatic relationship changes.
+
+### Supporting-cast voice lenses
+
+Celeste speaks from human need and finite capacity; Solon from documentary authority and the cost of ambiguity; Aga from water access and verifiable allocation; Freya from material inspection and contractual time; Astrid from observed soundings and explicit uncertainty; Torbjorn from berth capacity and working wages; Hesper from the full downstream course; Maren from the exact document and missing authority; Brenna from room, food, safe-conduct and the limit of a hearth's protection. These patterns supplement their existing dossier voices rather than replacing them.

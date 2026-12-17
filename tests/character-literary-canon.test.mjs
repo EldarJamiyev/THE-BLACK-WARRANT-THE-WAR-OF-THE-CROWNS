@@ -196,3 +196,41 @@ test('the six-volume authored story cycle covers every cognitive character and V
   assert.match(mainCycle, /multiple defensible outcomes/i);
   assert.match(mainCycle, /A death that has not reached the world/i);
 });
+
+test('Volume XXIII adds nine canon-bounded supporting histories without leaking private prose into dialogue guidance', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/23-the-hands-that-keep-the-realms.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  assert.equal([...history.matchAll(/^## \d+\./gm)].length, 9);
+  assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 9);
+  assert.match(history, /completed, mutually acknowledged relationship/);
+  assert.match(history, /The setting remains strictly non-supernatural/);
+  assert.match(history, /The seven existing relationship dimensions remain authoritative/);
+
+  const ids = [
+    'sister_celeste_morn',
+    'arch_prelate_solon',
+    'aga_baysal',
+    'freya_skarsdottir',
+    'astrid_kelp_eye',
+    'torbjorn_saltbeard',
+    'hesper_vane',
+    'maren_coldwell',
+    'brenna_moss'
+  ];
+  for (const id of ids) {
+    const journey = getExpandedCharacterJourney(id);
+    const profile = getCharacterLiteraryProfile(id);
+    assert.ok(journey, 'missing existing character journey: ' + id);
+    assert.ok(profile, 'missing existing literary profile: ' + id);
+    assert.equal(journey.supplementalHistoryDocument, historyPath);
+    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    const guidance = formatCharacterLiteraryGuidance(profile);
+    assert.doesNotMatch(guidance, /Rurik Fen|Meret Vane|Mara Morn|Darya|Rinna/);
+  }
+
+  assert.equal(
+    getExpandedCharacterJourney('eldar_garamov').supplementalHistoryDocument,
+    null,
+    'the new supplementary document must not alter unrelated character routes'
+  );
+});

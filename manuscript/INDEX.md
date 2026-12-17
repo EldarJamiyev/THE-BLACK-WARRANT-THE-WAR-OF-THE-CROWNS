@@ -40,3 +40,6 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 - **[Volume XXI — The Rooms Behind the Crowns](./character-development/expanded-journeys/21-family-histories-and-the-heirs.md):** seven undated pre-campaign formative encounters across the Seven Realms.
 - **[Volume XXII — The Other Side of the Inheritance](./character-development/expanded-journeys/22-the-other-side-of-the-inheritance.md):** seven complementary viewpoints revisiting those same encounters without creating a second event or changing campaign state.
+
+
+- **[Volume XXIII — The Hands That Keep the Realms](./character-development/expanded-journeys/23-the-hands-that-keep-the-realms.md):** nine pre-campaign histories for existing regional, ecclesiastical, maritime, river and frontier characters, including family backgrounds, formative experiences, one completed past romance and interconnected professional relationships.

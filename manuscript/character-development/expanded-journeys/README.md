@@ -131,3 +131,10 @@ The [campaign companion-scene register](./companion-scenes/README.md) connects t
 ## Supplementary family-history volume — XXII
 
 [**XXII — The Other Side of the Inheritance**](./22-the-other-side-of-the-inheritance.md) provides seven complementary third-person-limited perspectives on the same pre-campaign encounters in Volume XXI. Darius, Arslan, Yseld, Talia, Ysra, Maelin and Edric each revisit an established event from their own position. The paired structure deepens the Varkhan father–son, Temur leadership, Avarran sovereign–heir, Ordel sibling, Hald mother–daughter, Thornwald ruler–heir and Valemont sibling tensions without adding another incident. It does not create additional kinship, relationship-state changes, a new runtime story system or a campaign outcome. The scenes remain supplementary history and are not part of the 10,001-word viewpoint chapter register.
+
+
+## Supplementary supporting-cast history — Volume XXIII
+
+[**XXIII — The Hands That Keep the Realms**](./23-the-hands-that-keep-the-realms.md) adds nine viewpoint-bounded pre-campaign histories for established supporting characters: Sister Celeste Morn, Arch-Prelate Solon Vane, Aga Baysal, Freya Skarsdottir, Astrid Kelp-Eye, Torbjorn Saltbeard, Hesper Vane, Maren Coldwell and Brenna Moss. The scenes deepen family backgrounds, formative work, personal contradictions, the Celeste–Solon institutional rivalry, the Skeld shipwright/pilot/harbour tensions, the Steppe water-access disagreement, Ordel river governance, Frostgate's documentary threshold and Thornwald Guest Right.
+
+The volume also records Freya's completed, mutually acknowledged past romance with Rurik Fen. It is not a current affair, marriage, political alliance or runtime NPC relationship. The nine viewpoint scenes are supplementary histories rather than completed 10,001-word viewpoint chapters. No character count, faction membership, office, force total, relationship score or campaign outcome is changed. The new scene interiors remain authorial history and are not added to live NPC prompt payloads.

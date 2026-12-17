@@ -294,3 +294,22 @@ The new companion scenes deepen existing relationships through specific disputes
 | Talia ↔ Hesper | Imperial water policy versus measured operation and downstream obligations | Trust in operational reporting, confidence in the allocation process | A fixed water quantity, crop loss, cargo arrival or a right for the operator to replace sovereign policy |
 
 A relationship delta is eligible only after the scene's actual player-selected decision, each character's knowledge of it and a traceable consequence. The same decision can increase professional respect while reducing immediate affection or political confidence. No relationship value should move merely because a scene was read.
+
+
+## Supporting-cast relationship extensions — Volume XXIII
+
+Volume XXIII adds formative context for existing relationships and institutional tensions. The seven relationship axes remain unchanged.
+
+| Relationship | New causal foundation | What a future scene may test | Boundary |
+|---|---|---|---|
+| Celeste Morn ↔ Solon Vane | Different family lessons about mercy, records and institutional discretion. | Whether each can acknowledge the human cost of the other's caution. | No secret feud, automatic reconciliation or new doctrine. |
+| Aga Baysal ↔ Tumar Bek | Family water-keeping practice meets the Steppe's need for flexible access across seasonal routes. | Whether an allocation can be made both verifiable and usable. | No poisoning accusation, theft finding or permanent compact. |
+| Freya Skarsdottir ↔ Hakon Strom | Shipwright standards versus visible naval readiness. | Whether fleet plans account for the condition of individual hulls. | Professional rivalry, not treason or kinship. |
+| Freya Skarsdottir ↔ Rurik Fen | A completed, mutually acknowledged past romance shaped by different work and place commitments. | Whether present professional contact can remain fair without pretending the past never mattered. | No current affair, marriage or political alliance. |
+| Astrid Kelp-Eye ↔ Torbjorn Saltbeard | Variable pilot soundings versus harbour schedules and berth commitments. | Whether both can communicate uncertainty in a form the other can responsibly use. | No automatic trust or smuggling accusation. |
+| Astrid Kelp-Eye ↔ Hakon Strom | Local navigation evidence versus naval command's need to demonstrate control. | Whether command distinguishes a refusal based on evidence from insubordination. | No predetermined fleet outcome. |
+| Hesper Vane ↔ Talia / Cassander Ordel | River measurements, downstream land and cargo/treasury obligations. | Whether policy and financial promises account for the full water path. | Hesper does not acquire policy authority. |
+| Maren Coldwell ↔ Serella Garamov | Documentary chain-of-custody and the boundary between an authentic seal and a complete instruction. | Whether the receiving record preserves what was presented, missing and later supplied. | No transfer of jurisdiction or sealed knowledge. |
+| Brenna Moss ↔ Maelin / Rowena / Sela | Guest Right meets finite lodging, forest commerce and medical capacity. | Whether sanctuary terms protect guests without promising what the wayhouse cannot provide. | No new blood-feud or supernatural protection. |
+
+These are authored historical foundations, not preset relationship values. Runtime movement still requires an in-world event, legitimate knowledge, participant-specific interpretation and observable follow-through. The same event may strengthen professional respect while increasing frustration; no axis changes merely because a reader has seen a supplementary scene.
