@@ -186,7 +186,7 @@ test('Phase 6.12: All six Peak Six authored portraits retain raster gameplay fal
 
     const markup = getCharacterPortraitMarkup(character, 'portrait-thumb');
     assert.match(markup, /data-portrait-tier="1"/, `${id} must resolve as Tier 1 illustrated art`);
-    assert.ok(markup.includes(`data-full-art="${formatArtUrl(expectedRaster)}"`, `${id} dossier must retain its raster portrait source`);
+    assert.ok(markup.includes(`data-full-art="${formatArtUrl(expectedRaster)}"`), `${id} dossier must retain its raster portrait source`);
     assert.doesNotMatch(markup, /peak-six-[a-z_]+\.svg/i, `${id} SVG source must not enter the gameplay portrait markup`);
   }
 });
