@@ -157,6 +157,39 @@ Aldric protects guild trade and bread prices during Valedorn's crisis. His fear 
 
 Sorin defends Marcher river independence and refuses to abandon scouts without paid relief. His pressure is the possibility that crowns bargain the League away. Start with a fog patrol whose skiffs are sound but whose crew rotation is overdue. He can request relief, refuse an unsafe order, negotiate with a neighbouring watch or hold a narrow line until a replacement arrives. Dragomir's wider authority does not erase Sorin's local responsibility. The aftermath should name who served, who was relieved and what promise was paid.
 
+
+## 32. Mara Venn — The measure must survive the market
+
+**Registry:** `mara_venn`.
+
+Mara wants market measures and emergency grain allocations to be independently auditable. Her work begins with the actual receiving scale, not a presumption that a missing quantity proves theft. Give her a disputed delivery whose declared measure, receiving mark and carrier's tare do not agree. She can request a witnessed re-weighing, publish the variance as unresolved or suspend the entry pending a lawful review. A second scene should test whether the millers can reproduce the same result with damp grain. The aftermath belongs in the market roll and in the confidence of the households who authorized her petition.
+
+Her ordinary life is market work, checking scales, copying tallies and helping neighbours prepare specific petitions. She is not an elected officer, revolutionary commander or universal spokesperson for commoners. Her relationship with Veyra Sorn, Lysa Quill or Countess Elsbeth must emerge through actual contact and conflicting responsibilities, not assumed friendship or hostility. The central test is whether Mara can keep credibility while admitting the limits of her evidence.
+
+## 33. Rellan Quist — The cost of a route
+
+**Registry:** `rellan_quist`.
+
+Rellan wants his independent freight brokerage to remain solvent without sacrificing the carriers on whom it depends. Start with a cargo that does not arrive with the expected receipt. The record should permit several explanations: delay, damaged cargo, an incomplete loading note or deliberate diversion. He can pay only the verified portion, arrange an independent inventory, offer a limited advance or refuse further credit. Each choice should alter a real commercial obligation and the willingness of carriers or warehouse keepers to work with him.
+
+His ordinary life involves comparing manifests, finding carriers, negotiating fees and settling accounts. He does not control Blackfen's causeway, toll bar or territory and is not a Veiled Court operative. A contact with Mina Pell, Mirelle Ashcombe, Torbjorn Saltbeard or Severic Nhal is only a possible future interaction; it is not an established relationship. His private inquiry into a missing associate must remain uncertain until evidence narrows the possibilities. Do not turn commercial secrecy into proof of a political conspiracy.
+
+## 34. Savin Merrow — The account and the witness
+
+**Registry:** `savin_merrow`.
+
+Savin wants to preserve testimony without pretending that a carefully copied statement becomes true by being archived. Give him two witnesses who describe the same incident in different order, then a copyist whose date differs from the original clerk's mark. He must keep each source attributed, preserve the original and copy separately, record custody gaps and decide whether to publish both accounts with uncertainty visible.
+
+His daily work is travel, interviews, copying, comparing dates and seeking the person who can authenticate a document. He is not a royal historian, omniscient narrator or judge. A record collected by Savin is not automatically known to the player, another NPC or the official archive. His earlier experience with a contested deposition should shape his caution without granting him perfect judgement. Later scenes must show whether a witness, patron or archive will still cooperate after he refuses to erase a contradiction.
+
+## 35. Deren Kaust — A contract is not a muster
+
+**Registry:** `deren_kaust`; organization: `grey_pennon_company`.
+
+Deren wants Grey Pennon to remain independent, supplied and solvent. Its declared baseline is 120 enrolled personnel: 96 deployable fighters and 24 support personnel. That number is separate from every Marcher, imperial and Black Banner force total. The company begins Campaign Day 1 without an active contract or a verified opening cash balance. Deren commands only Grey Pennon and does not own or command Thornwall Keep or its garrison.
+
+His ordinary work is inspecting the muster, checking equipment, assessing route and provision plans, reviewing wages and negotiating written terms. Give him a client whose proposed convoy route has not been surveyed and whose payment bond is not funded. He can request evidence, counter with a smaller scope, negotiate staged payment or decline. If a contract is later accepted, record objective, duration, route approval, lawful access, provisions, contracted personnel, payment terms and termination conditions. A contract offer is not an active contract, and enrolled strength is not proof that every fighter can march. His professional differences with Cedric Ravenshield or Hadran Keld should arise only from an actual contract or command issue; there is no automatic feud with the Black Banner.
+
 ## Regional ensemble rules
 
 - Each regional leader can initiate a local event from their actual work, even when Eldar is absent.
