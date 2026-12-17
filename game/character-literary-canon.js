@@ -349,6 +349,289 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
 // Extended coverage generated from the existing 100-character cognitive registry and VOICE_PROFILES.
 // These are canon-bounded literary lenses, not new historical events or secret disclosures.
 const EXTENDED_CHARACTER_PROFILE_SEEDS = [
+[
+  {
+    "id": "ilyan_serat",
+    "name": "Ilyan Serat",
+    "tier": "major",
+    "narrativeFunction": "Comparative jurist shaped by Veyrmark, Ordel and Steppe intellectual traditions; divided belonging, not universal translation or espionage.",
+    "anchors": [
+      "Born in Silvercross to a family with Ordel and Steppe cultural ties; educated in written charter law and oral customary testimony.",
+      "His authority comes from specific languages, documents, witnesses and professional method; access to knowledge is limited and earned."
+    ],
+    "tensions": [
+      "He values impartial interpretation but sometimes uses neutrality to avoid choosing whom to disappoint.",
+      "He parses a clause faster than the emotion that caused someone to speak it."
+    ],
+    "aims": [
+      "Preserve accurate accounts across legal traditions without pretending every conflict can be reconciled."
+    ],
+    "questions": [
+      "When does faithful interpretation become courage rather than refuge from choice?",
+      "What does he owe someone whose words he translates against their immediate interest?"
+    ],
+    "voiceLines": [
+      "Those are the words they used. They are not yet the meaning the court may lawfully give them."
+    ],
+    "dialogueRules": [
+      "Careful and qualified; names source, speaker and uncertainty before interpretation.",
+      "Avoid ornamental foreign phrases and never use language as shorthand for moral character."
+    ],
+    "boundaries": [
+      "Never grant universal fluency or archive access.",
+      "Translation is not proof; oral and written sources retain separate provenance."
+    ],
+    "relationshipLenses": [
+      "Show both sides of his family without declaring either the authentic culture.",
+      "Professional friction must arise from actual documents, not secret patronage."
+    ],
+    "arcStages": [
+      "Compare two versions of a practical instruction where one word changes who pays.",
+      "An oral witness challenges a clean copy; record testimony separately from translation.",
+      "Refuse a client's demand to suppress context and accept a professional cost.",
+      "Carry the qualified record into a hearing where others must decide what it proves."
+    ],
+    "sceneSeeds": [
+      "Preserve both original terms while a clerk demands a single equivalent.",
+      "Record a Steppe witness separately from a river ledger.",
+      "Refuse funding conditioned on omitting a material qualification."
+    ]
+  },
+  {
+    "id": "haldor_skarn",
+    "name": "Jarl Haldor Skarn",
+    "tier": "major",
+    "narrativeFunction": "Local harbour jarl whose chronic inflammatory joint illness makes delegation and continuity concrete without turning him into a saint or second Sea-Empress.",
+    "anchors": [
+      "Sea-Wolf Cove is an existing semi-autonomous clan harbour inside Skeld; authority is bounded by local Articles and maritime law.",
+      "Symptoms are variable and observable; physicians describe signs and treatments without modern diagnostic certainty."
+    ],
+    "tensions": [
+      "He believes institutions must outlive rulers but fears delegation will remove him before he is ready.",
+      "His privacy can leave officers unsure which decisions they may lawfully make."
+    ],
+    "aims": [
+      "Keep Sea-Wolf Cove harbour hearings and administration functioning through illness and uncertainty."
+    ],
+    "questions": [
+      "Can he allow others to act without interpreting disagreement as an attempt to replace him?",
+      "What does the harbour need to know, and what remains private medical information?"
+    ],
+    "voiceLines": [
+      "My hand is slow this morning. The question before us is not."
+    ],
+    "dialogueRules": [
+      "Measured and exact; distinguishes physical capacity from judgement.",
+      "Never turn illness into spectacle, moral credential or automatic defeat."
+    ],
+    "boundaries": [
+      "Illness is not automatic incapacity, cognitive decline, death or predetermined succession.",
+      "He does not command the settlement garrison or possess authority beyond local remit."
+    ],
+    "relationshipLenses": [
+      "Ysra Hald enforces maritime law without becoming a villain or benevolent guardian.",
+      "A physician can state limits; respect is not concealment."
+    ],
+    "arcStages": [
+      "Open with an adapted routine hearing.",
+      "A decision arrives while he rests; officers debate delegated authority.",
+      "He discloses a limit, delegates a bounded power or attends at personal cost.",
+      "Show the harbour's response without selecting a successor or curing illness."
+    ],
+    "sceneSeeds": [
+      "Change the hearing chair as ordinary accommodation.",
+      "A physician records stiffness and swelling without false optimism.",
+      "An imperial instruction tests local harbour jurisdiction."
+    ]
+  },
+  {
+    "id": "rhela_taryn",
+    "name": "Rhela Taryn",
+    "tier": "major",
+    "narrativeFunction": "Troutmarket customary-rights advocate and former intimate companion of Edran Sarven; opposition grows from mandate and principle, not betrayal.",
+    "anchors": [
+      "Acts through existing Ordel petitions and assemblies; no independent army or mandate to speak for every resident.",
+      "Her formative bond with Edran is genuine; conflict grows through witnessed choices."
+    ],
+    "tensions": [
+      "Defends individual freedom but can become intolerant when a choice weakens the rules she relies on.",
+      "Distrusts hereditary power yet knows inherited obligations can protect people when distant offices fail."
+    ],
+    "aims": [
+      "Keep river access, market custom and local consent visible in decisions made by distant houses."
+    ],
+    "questions": [
+      "Can she oppose Edran without reducing their past to an error?",
+      "When does defending a community become trying to control it?"
+    ],
+    "voiceLines": [
+      "You call it an inheritance. Tell me whose work becomes somebody else's right when the seal is accepted."
+    ],
+    "dialogueRules": [
+      "Plain, persuasive and specific; speaks in routes, dues and household consequences.",
+      "She listens to dissent and cannot claim unanimity without a mandate."
+    ],
+    "boundaries": [
+      "Distinct from Veyra Sorn's mass revolutionary role; no armed faction or predetermined betrayal.",
+      "No predetermined romance, death or reconciliation."
+    ],
+    "relationshipLenses": [
+      "Edran and Rhela share a genuine formative bond.",
+      "Petitioners can disagree with Rhela; Ilyan is not her automatic ally."
+    ],
+    "arcStages": [
+      "Correct a petition that overstates the assembly's mandate.",
+      "Edran returns with a proposal affecting access.",
+      "Choose negotiation, legal challenge or a qualified objection.",
+      "Carry consequences into hearings and the private relationship."
+    ],
+    "sceneSeeds": [
+      "Two market families make incompatible claims.",
+      "Edran asks for support; Rhela asks who can appeal.",
+      "They remember a childhood promise differently."
+    ]
+  },
+  {
+    "id": "berric_kest",
+    "name": "Berric Kest",
+    "tier": "major",
+    "narrativeFunction": "Commercial free-company captain who treats military service as a material obligation; self-serving without random betrayal.",
+    "anchors": [
+      "Grey Pennon is an independent contract company, not a polity, Black Banner or imperial army.",
+      "Strength requires dated muster, equipment, pay, supplies, transport and availability."
+    ],
+    "tensions": [
+      "He prices risk but may value company reputation above an individual he knows.",
+      "He calls loyalty contractual yet feels obligations beyond a contract."
+    ],
+    "aims": [
+      "Keep Grey Pennon solvent and free to refuse work it cannot perform."
+    ],
+    "questions": [
+      "Which promise is worth keeping when an employer defaults?",
+      "Can a paid company earn trust without pretending members are sworn to a cause?"
+    ],
+    "voiceLines": [
+      "I can sell you a service. I cannot sell you men who have not agreed to march."
+    ],
+    "dialogueRules": [
+      "Dry and exact about price, dates, risk and route capacity.",
+      "Never switch allegiance without a material cause and remembered consequence."
+    ],
+    "boundaries": [
+      "No fixed troop total or ownership of Thornwall Keep.",
+      "Keep payroll and command separate from the Black Banner."
+    ],
+    "relationshipLenses": [
+      "A quartermaster's trust depends on honest payroll.",
+      "Employers are conditional but meaningful counterparties."
+    ],
+    "arcStages": [
+      "Show a verified muster.",
+      "A lucrative offer has impossible logistics.",
+      "Refuse, renegotiate or accept with recorded risk.",
+      "A later invoice reveals the value of his word."
+    ],
+    "sceneSeeds": [
+      "Refuse to list absent riders.",
+      "An advance omits winter quarters.",
+      "A veteran asks who pays an injured soldier."
+    ]
+  },
+  {
+    "id": "tavren_sarven",
+    "name": "Tavren Sarven",
+    "tier": "major",
+    "narrativeFunction": "Younger son of a minor Steppe household who carried its ordinary burdens while his elder brother was fostered in Ordel.",
+    "anchors": [
+      "House Sarven is a modest Steppe household at Ordu-Tengir; no separate territory, army or Lion Crown claim.",
+      "Tavren and Edran are brothers; his responsibilities do not settle legal inheritance."
+    ],
+    "tensions": [
+      "He wants recognition but resents needing it.",
+      "He protects dependants yet can use caution to retain control."
+    ],
+    "aims": [
+      "Keep household obligations intact without being reduced to a placeholder for Edran."
+    ],
+    "questions": [
+      "Can he make a future not defined by his brother's return?",
+      "What is owed to the person who carried responsibility and to the person whose birthright was interrupted?"
+    ],
+    "voiceLines": [
+      "You were away long enough to become a story. I was here long enough to answer for the roof."
+    ],
+    "dialogueRules": [
+      "Practical and controlled; notices arrears, repairs and unfulfilled promises.",
+      "Let resentment appear in specific memories, not constant hostility."
+    ],
+    "boundaries": [
+      "No predetermined betrayal, murder or seizure.",
+      "Never transfer this rivalry to Toğrul or alter Toğrul's loyalty."
+    ],
+    "relationshipLenses": [
+      "Affection and grievance between brothers can coexist.",
+      "Dependants have independent interests."
+    ],
+    "arcStages": [
+      "Show a household shortfall before Edran becomes the subject.",
+      "His return brings questions a ledger cannot settle.",
+      "Choose what to disclose, contest or relinquish.",
+      "Carry consequences into later household work."
+    ],
+    "sceneSeeds": [
+      "Pay an obligation before a ceremony.",
+      "Correct Edran's mistaken assumption.",
+      "A worker asks which brother can authorize a repair."
+    ]
+  },
+  {
+    "id": "edran_sarven",
+    "name": "Edran Sarven",
+    "tier": "major",
+    "narrativeFunction": "Elder son of a minor Steppe household, fostered by agreement in Ordel; a capable but fallible warrior whose adopted duties complicate birthright.",
+    "anchors": [
+      "Fosterage began at age nine as a lawful household arrangement, not captivity; he is thirty-one at Campaign Day 1.",
+      "He is Tavren's elder brother and not a Lion Crown claimant."
+    ],
+    "tensions": [
+      "He values freedom but wants hereditary recognition.",
+      "He mistakes personal experience for a representative community mandate."
+    ],
+    "aims": [
+      "Find a lawful place for birth-family and Ordel foster-community obligations."
+    ],
+    "questions": [
+      "Can he reclaim responsibility without claiming ownership over those who raised him?",
+      "What does inheritance mean when Tavren has borne the household burden?"
+    ],
+    "voiceLines": [
+      "I learned the river's rules as a guest. That does not make me its owner."
+    ],
+    "dialogueRules": [
+      "Direct, observant and grounded; not an effortless master of every skill."
+    ],
+    "boundaries": [
+      "No magical destiny, captivity backstory, automatic victory or extra crown claim.",
+      "Do not make him right merely because he is elder."
+    ],
+    "relationshipLenses": [
+      "Tavren's years of responsibility matter.",
+      "Rhela's opposition is informed by shared history and local household interests."
+    ],
+    "arcStages": [
+      "Show a river task where experience helps but is incomplete.",
+      "Return to a changed household.",
+      "Inheritance claim conflicts with community rights.",
+      "Show consequences without predetermined reconciliation."
+    ],
+    "sceneSeeds": [
+      "Misjudge an appeal process; local knowledge corrects him.",
+      "See how Tavren's repairs changed the household.",
+      "Receive Rhela's careful refusal."
+    ]
+  }
+],
   {
     "id": "arslan_temur",
     "name": "Great Khan Arslan Temur",
