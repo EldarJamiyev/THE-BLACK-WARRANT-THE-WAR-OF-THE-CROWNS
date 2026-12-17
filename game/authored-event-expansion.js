@@ -133,6 +133,11 @@ function choiceFlag(arcId, stage, choiceIndex) {
   return `flag_authored_${arcId}_s${stage}_${CHOICE_SUFFIXES[choiceIndex]}`;
 }
 
+const malformedSeed = flatSeeds.find(({ row }) => !Array.isArray(row));
+if (malformedSeed) {
+  throw new TypeError(`Authored event seed row must be an array: ${malformedSeed.domain}[${malformedSeed.index}] => ${JSON.stringify(malformedSeed.row)}`);
+}
+
 const chains = new Map();
 for (const { row } of flatSeeds) {
   const [title, summary, npcId, location, scale, choiceLabels, arcId, arcTitle, stage] = row;
