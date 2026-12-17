@@ -44,3 +44,21 @@ These bibles, runtime profiles and six supplementary scenes do not substitute fo
 No portrait path is declared in runtime data. The deterministic SVG fallback remains available until original individual 3:4 artwork is actually created, committed and validated.
 
 The six authored vignettes are each third-person-limited and pre-campaign. They dramatize existing anchors without adding a chapter to the 10,001-word register, a new runtime event or a predetermined ending.
+
+
+## Integration ledger — 17 December 2026
+
+### Integrated runtime work
+- The six Peak Six identities are registered in the canonical character records and retain their individual voice, cognitive, obligation and schedule data.
+- Six original 3:4 portrait assets are registered under `assets/art/characters/peak-six-*.svg`; they resolve through the illustrated-art path and do not use the legacy `assets/character-portraits/*.svg` fallback.
+- Eighteen authored dilemmas are added: three linked stages for each of Ilyan Serat, Jarl Haldor Skarn, Rhela Taryn, Berric Kest, Tavren Sarven and Edran Sarven.
+- The six arcs use the existing authored-event consequence pipeline, including character deltas, personal consequences, settlement outcomes, chronicle entries, story flags and snapshot persistence.
+- The Peak Six integration test is included in the package test command. Event-registry expectations have been revised for 493 authored events, 23 authored arcs, 27 total arc chains and a 521-event deck.
+
+### Remaining completion gates
+- **Six full biographical manuscripts remain incomplete.** Each character still requires an individually authored chapter exceeding 10,001 words. The existing character bibles and viewpoint scenes are supporting canon, not substitutes for those manuscripts.
+- The new portrait assets are functional original vector illustrations. A final visual-art review against the repository's cinematic semi-realistic concept-art direction remains outstanding.
+- A green, current run of lint, the full automated test suite, build and end-to-end validation has not been recorded in this ledger. Do not treat source edits or test definitions as proof that those commands passed.
+
+### Completion rule
+This integration is not to be marked fully complete until all six long-form manuscripts are registered in the character-journey system, the canonical chapter register and word-count validator; the portrait review is accepted; and the full validation run succeeds on `main`.
