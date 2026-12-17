@@ -609,9 +609,9 @@ The seven empires do not exhaust the political world.
 | **Veyrmark** | Silvercross | An independent sovereign crown-state under Grand Duke Othmar, with a neutrality statute and important trade and banking interests. |
 | **Lumenhold** | Lumenhold | A theocratic crown-state under Pontiff-King Aurelian IX and the Church of the First Light. |
 | **Marcher League** | River and frontier towns | A league of free towns with mutual-defence obligations and internal political tensions. |
-| **Hollow Crown** | Vhalzareth's Keep / Hollow Crown Citadel | An Severed Legionsile stronghold associated with the remnants of the First Empire, not a modern empire. |
+| **Hollow Crown** | Vhalzareth's Keep / Hollow Crown Citadel | An ancient hostile stronghold associated with the remnants of the First Empire, not a modern empire. |
 
-The world registry contains **13 political entities** for map and simulation purposes. This does not mean thirteen equal empires: the categories include the seven empires, the High Capital, a nested sovereign domain, independent crown-states, a league, and an Severed Legionsile remnant.
+The world registry contains **13 political entities** for map and simulation purposes. This does not mean thirteen equal empires: the categories include the seven empires, the High Capital, a nested sovereign domain, independent crown-states, a league, and an ancient hostile remnant.
 
 ## The Seven Electors
 
