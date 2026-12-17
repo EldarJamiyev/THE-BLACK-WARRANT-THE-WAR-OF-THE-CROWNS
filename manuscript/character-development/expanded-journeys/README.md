@@ -24,7 +24,7 @@ The aim is not to copy Game of Thrones characters or transplant their plotlines.
 
 ## Coverage register
 
-The five character volumes contain **105 identity paths**: 104 registered cognitive-character journey IDs and the special Vane Garamov persistent-NPC path. Vane remains outside the cognitive registry. Vane is not added to the 100-character cognitive population or to any military, household or political office.
+The five character volumes contain **105 identity paths**: 104 registered cognitive-character journey IDs and the special Vane Garamov persistent-NPC path. Vane remains outside the cognitive registry. Vane is not added to the 110-profile cognitive population or to any military, household or political office.
 
 - **Volume I:** Eldar Garamov; Aliya Jamiyeva; Cedric Ravenshield; Serella Garamov; Cassian Garamov; Garran Holt; Harlan Wycliffe; Ysabet Marlowe; Mistress Elowen; Lucien Veyne; Odran Voss; Kael Draven; Aldwin Crowe; Seraphine Ashford; Hadrik Stonehand; Toğrul Garamov; Vane Garamov.
 - **Volume II:** Isolde Valemont; Edric Aldricson; Roderic Vael; Maerwynn Solmere; Elsbeth Goldmere; Oswin Ironholt; Mirelle Ashcombe; Othmar of Veyrmark; Aurelian IX; Evelia Rosethorne; Cedric Ashbourne; Tomas Veyr; Elenora of Valedorn; Veyra Sorn; Aldric III; Marielle Valemont; Lysa Quill; Edwyn Marr; Corvin Hale; Mirena Vaust; Maeron Dusk; Othric Pell; Edrin Vale; Severic Nhal.
@@ -101,7 +101,7 @@ The story-cycle layer adds **105 individually identified character scenes** acro
 | [XIX — Oaths without Crowns](./19-champions-and-unconfirmed-legacies-story-cycle.md) | 8 living champions plus 2 uncertain/historical identities | Personal codes, ordinary duty, reputation, evidence and the limits of historical knowledge |
 | [XX — The Winter Ledger and the War of the Crowns](./20-the-winter-ledger-and-war-of-crowns-story-cycle.md) | Full campaign and faction network | Interlocking causes, escalation, summit conditions, branchable endings and persistent aftermath |
 
-**Authored expansion:** 26,032 whitespace-delimited words across the six new documents, including the main campaign spine. Existing viewpoint manuscripts and the 100-character registry are retained. The new scene routes are exposed by the existing journey registry as `storyCycleDocument` and `mainStoryCycleDocument`; they do not create a second quest, relationship, memory or campaign-state system. The cognitive dialogue packet continues to receive compact approved guidance rather than unrestricted author-only story content.
+**Authored expansion:** 26,032 whitespace-delimited words across the six new documents, including the main campaign spine. Existing viewpoint manuscripts and the 110-profile registry are retained. The new scene routes are exposed by the existing journey registry as `storyCycleDocument` and `mainStoryCycleDocument`; they do not create a second quest, relationship, memory or campaign-state system. The cognitive dialogue packet continues to receive compact approved guidance rather than unrestricted author-only story content.
 
 The six volumes explicitly keep each story conditional until the existing game records a real trigger, authorized choice, information route, state change and later memory. The opening courier boundary, four-of-seven Elector threshold, Compact sovereignty, separate civil and military authorities, Cassian's evidence gate, Toğrul's role and loyalty, force accounting, and the non-supernatural setting remain binding.
 ## New companion-scene integration — Campaign Day 1
