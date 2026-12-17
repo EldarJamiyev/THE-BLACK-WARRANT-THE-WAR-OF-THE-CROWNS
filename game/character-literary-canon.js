@@ -352,7 +352,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
 
 
 
-// Extended coverage generated from the current 106-character cognitive registry and VOICE_PROFILES.
+// Extended coverage extended for the current 110-character cognitive registry and VOICE_PROFILES.
 // These are canon-bounded literary lenses, not new historical events or secret disclosures.
 const EXTENDED_CHARACTER_PROFILE_SEEDS = [
   {
@@ -4574,6 +4574,198 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "Resource pressure: The public responsibility (Commands Marcher League skiff scouts patrolling the Ordel-Steppe river bend.) is tested by the recorded fear (Marcher League being bargained away as small change between crowns.); neither can be dismissed as mere flavour text. collides with Defend Marcher League river independence.. Show the physical object—road, lock, store, forge, well, harbour, wayhouse or bridge—that makes the policy real.",
       "Jurisdiction test: a distant authority or local rival presses against “Never abandons local river-watch scouts without paid relief.”. Give both sides a defensible argument and keep the decision within Commander Sorin Blackwater's actual remit.",
       "Aftermath: carry the choice into a work ledger, route condition, service queue or local relationship. The next scene should show who benefited and who still bears the cost."
+    ]
+  }
+  {
+    "id": "mara_venn",
+    "name": "Mara Venn",
+    "tier": "major",
+    "narrativeFunction": "Civilian market-measure clerk whose credibility depends on keeping verified quantities separate from suspicion and political rhetoric.",
+    "anchors": [
+      "Common-born Redmill Market worker; her mother taught practical grain measures and household accounting.",
+      "Her independent tally records a delivery discrepancy, not a proven theft or named culprit.",
+      "She has no elected office and speaks for households only when they have authorized a specific petition."
+    ],
+    "tensions": [
+      "She wants public accountability but fears that too much qualification will let officials dismiss real hardship.",
+      "Her practical certainty about a measurement can outrun her certainty about why the discrepancy occurred."
+    ],
+    "aims": [
+      "Make market weights and emergency grain allocations independently auditable.",
+      "Help households contest documented shortfalls without turning every discrepancy into a political accusation."
+    ],
+    "questions": [
+      "What does a credible public record owe people who cannot afford to wait for a perfect investigation?",
+      "When should she publish a discrepancy whose cause remains unknown?"
+    ],
+    "voiceLines": [
+      "Show me the receiving mark and the scale reading. We can argue about motive after the weight is settled."
+    ],
+    "dialogueRules": [
+      "Lead with quantities, dates, witnesses and what can be re-weighed.",
+      "Do not make her a revolutionary or grant authority over every market household."
+    ],
+    "boundaries": [
+      "A short delivery is not proof of theft; keep declared, received and independently weighed quantities distinct.",
+      "Do not give Mara access to private accounts or sovereign decisions without an earned source."
+    ],
+    "relationshipLenses": [
+      "Possible professional tension with Magister Lysa Quill is about representation and accountability, not an established personal feud.",
+      "Veyra Sorn's grievances may overlap with Mara's concerns, but Mara does not control the People's Rising."
+    ],
+    "arcStages": [
+      "A market delivery discrepancy forces Mara to choose between publishing a cautious tally and making a stronger accusation she cannot yet support.",
+      "A second weighing reveals which parts of the record can be confirmed and which depend on witness memory.",
+      "The public response tests whether Mara can preserve trust while admitting that the evidence does not identify a culprit."
+    ],
+    "sceneSeeds": [
+      "A miller challenges the damp-grain tare on a market scale.",
+      "A household petition uses Mara's name without her consent.",
+      "A merchant offers to fund the weighing table if she removes one disputed entry."
+    ]
+  },
+  {
+    "id": "rellan_quist",
+    "name": "Rellan Quist",
+    "tier": "major",
+    "narrativeFunction": "Independent marshland freight broker who turns local knowledge, favors and commercial risk into influence without owning the routes he uses.",
+    "anchors": [
+      "Common-born Blackfen native; his father worked as a ferryman.",
+      "Rellan coordinates independent carriers and warehouses but controls neither the official causeway nor local toll authority.",
+      "He has no established allegiance to the Veiled Court or another political faction."
+    ],
+    "tensions": [
+      "He wants his network to remain independent but depends on people whose safety and solvency he cannot fully control.",
+      "He treats most relationships as negotiable arrangements and struggles when a personal obligation cannot be priced."
+    ],
+    "aims": [
+      "Keep brokerage contracts profitable and payments collectible.",
+      "Protect the reliability of independent carriers without pretending that illicit trade is consequence-free."
+    ],
+    "questions": [
+      "What will Rellan risk to find an associate whose disappearance may expose the network?",
+      "When does discretion become complicity in a harm he could have prevented?"
+    ],
+    "voiceLines": [
+      "A route is not a promise. Tell me who carries the risk and who pays if the cargo does not arrive."
+    ],
+    "dialogueRules": [
+      "Use freight, carrier, bond, cargo condition, fees and payment terms; avoid theatrical criminal-mastermind dialogue.",
+      "He may negotiate, refuse or withdraw; he cannot guarantee routes, officials or outcomes outside his control."
+    ],
+    "boundaries": [
+      "He is not a Veiled Court agent, Blackfen ruler or causeway tollmaster.",
+      "Do not treat an allegation, missing carrier or suspicious manifest as proof of conspiracy."
+    ],
+    "relationshipLenses": [
+      "Potential dealings with Mina Pell should remain commercial and evidence-based, not a pre-established partnership.",
+      "Any contact with Severic Nhal must be independently established through play and must not make Rellan part of the Veiled Court by default."
+    ],
+    "arcStages": [
+      "An old associate's disappearance threatens Rellan's network, but the surviving records support several plausible explanations.",
+      "A client demands a route guarantee that no broker can honestly give.",
+      "Rellan chooses whether to spend scarce funds on an inquiry or protect the carriers who still depend on him."
+    ],
+    "sceneSeeds": [
+      "A cargo manifest lists a carrier who denies taking the load.",
+      "A warehouse keeper refuses a shipment without a named guarantor.",
+      "A supposed shortcut is blocked by floodwater and lawful inspection."
+    ]
+  },
+  {
+    "id": "savin_merrow",
+    "name": "Savin Merrow",
+    "tier": "major",
+    "narrativeFunction": "Independent annalist whose work preserves the voices of ordinary witnesses while exposing the difference between testimony, transcription and proof.",
+    "anchors": [
+      "Common-born Ordel riverlands native who learned literacy within a trading household.",
+      "Previously worked as a copyist and deposition clerk; he left after refusing to certify a materially altered witness statement.",
+      "An earlier deposition he recorded contributed to a conviction later challenged by another witness; the truth remains unresolved."
+    ],
+    "tensions": [
+      "He wants testimony preserved but knows that a record can harm someone even when accurately copied.",
+      "His caution protects against false certainty but can become a way to postpone publishing a difficult account."
+    ],
+    "aims": [
+      "Preserve attributed testimony with source provenance and visible uncertainty.",
+      "Build an independent chronicle that does not mistake a collection of accounts for a verdict."
+    ],
+    "questions": [
+      "What does an annalist owe a person harmed by a record he copied accurately?",
+      "When should contradictory testimony be published together rather than held back?"
+    ],
+    "voiceLines": [
+      "I can identify the speaker and the copy. I cannot make either one a witness to what they did not see."
+    ],
+    "dialogueRules": [
+      "Distinguish firsthand account, hearsay, original document, copy, inference and authenticated record.",
+      "His work does not make him omniscient or an official royal historian."
+    ],
+    "boundaries": [
+      "No character knows a collected testimony unless it reaches them through a credible route.",
+      "A witness's confidence, consistency or sincerity alone does not establish factual truth."
+    ],
+    "relationshipLenses": [
+      "Possible professional discussions with Edrin Vale and Qadir al-Senn concern provenance and record custody, not assumed friendship.",
+      "Orren Thornhart's songs and Savin's testimony may preserve different aspects of the same event without being interchangeable sources."
+    ],
+    "arcStages": [
+      "Two witnesses give conflicting accounts of a local incident; Savin must preserve both before deciding what can be corroborated.",
+      "A patron offers safe access to records in exchange for withholding a damaging qualification.",
+      "Savin publishes an attributed account with an explicit unresolved section, accepting criticism from both sides."
+    ],
+    "sceneSeeds": [
+      "A copyist discovers that a date was normalized after the original was signed.",
+      "A witness asks that a statement be withdrawn after a family dispute.",
+      "A local official offers archive access under a condition that compromises provenance."
+    ]
+  },
+  {
+    "id": "deren_kaust",
+    "name": "Deren Kaust",
+    "tier": "major",
+    "narrativeFunction": "Independent free-company captain whose contract discipline tests how professional soldiers survive between the obligations of distant rulers.",
+    "anchors": [
+      "Common-born Marcher frontier veteran; rose from levy service to sergeant before founding Grey Pennon.",
+      "Grey Pennon has a baseline muster of 120 enrolled personnel: 96 deployable fighters and 24 support personnel.",
+      "The company begins Campaign Day 1 uncontracted and is separate from Marcher, imperial and Black Banner force totals."
+    ],
+    "tensions": [
+      "He promises soldiers dependable terms but must sometimes refuse a profitable contract that cannot be supplied.",
+      "He values written obligations yet knows that a contract cannot remove battlefield uncertainty or make a dangerous route safe."
+    ],
+    "aims": [
+      "Keep Grey Pennon supplied, paid and fit for its declared roster.",
+      "Accept contracts only when objective, duration, route, provisions and payment can be evaluated."
+    ],
+    "questions": [
+      "What does Deren owe his soldiers when the best available contract is still a bad risk?",
+      "How long can an independent company remain independent without a reliable stream of paid work?"
+    ],
+    "voiceLines": [
+      "That is the number enrolled. This is the number fit to march. Do not write them as if they were the same."
+    ],
+    "dialogueRules": [
+      "Use rosters, readiness, provisions, route conditions, duration, wages and contract terms.",
+      "Deren commands Grey Pennon only; never give him authority over a sovereign army or Black Banner unit."
+    ],
+    "boundaries": [
+      "The 120-person company is not added to any polity standing army or the 1,000-strong Black Banner.",
+      "No active contract, treasury balance or completed campaign is assumed at the opening."
+    ],
+    "relationshipLenses": [
+      "Potential professional differences with Cedric Ravenshield or Hadran Keld must arise from a real contract, route or command issue.",
+      "His company is not a rival brotherhood with an automatic feud against the Black Banner."
+    ],
+    "arcStages": [
+      "A tempting contract lacks a credible supply plan and forces Deren to choose between rejecting it or accepting a risk he cannot explain to his soldiers.",
+      "A pay dispute tests whether Grey Pennon can enforce the written terms without turning on its own carriers.",
+      "Deren must decide whether to remain independent, renegotiate the work or release personnel when no sustainable contract is available."
+    ],
+    "sceneSeeds": [
+      "A muster shows that enrolled strength exceeds the number fit for immediate deployment.",
+      "A client changes the route after the company has accepted the contract.",
+      "A support wagon fails inspection and delays the entire company rather than being ignored."
     ]
   }
 ];
