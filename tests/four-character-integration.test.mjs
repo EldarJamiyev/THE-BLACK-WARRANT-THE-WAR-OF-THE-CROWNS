@@ -6,7 +6,7 @@ import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { CANON_CHARACTERS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT, resolveCharacterIllustratedArt, getPortraitTier } from '../game/canon-data.js';
 import { INDEPENDENT_CAST_4 } from '../game/independent-cast.js';
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossiers.js';
-import { AUTONOMOUS_AGENT_PROFILES, migrateSaveStateToV4 } from '../game/living-realm.js';
+import { AUTONOMOUS_AGENT_PROFILES, INITIAL_DIRECTED_EDGES, migrateSaveStateToV4 } from '../game/living-realm.js';
 import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
 import { EXPANDED_CHARACTER_JOURNEY_IDS, getExpandedCharacterJourney } from '../game/character-journey-weave.js';
 import { AUTHORED_EVENT_EXPANSION, AUTHORED_STORY_ARCS } from '../game/authored-event-expansion.js';
@@ -84,6 +84,8 @@ test('Grey Pennon preserves Berric Kest command and has no invented fixed streng
   assert.equal(GREY_PENNON_COMPANY.countsTowardMarcherStandingArmy, false);
   assert.equal(GREY_PENNON_COMPANY.countsTowardBlackBanner, false);
   assert.ok(CANON_CHARACTERS.some(character => character.id === 'berric_kest'));
+  assert.ok(INITIAL_DIRECTED_EDGES.some(edge => edge.fromId === 'deren_kaust' && edge.toId === 'berric_kest' && edge.bondType === 'company_second_in_command'));
+  assert.ok(INITIAL_DIRECTED_EDGES.some(edge => edge.fromId === 'berric_kest' && edge.toId === 'deren_kaust' && edge.bondType === 'company_commander_muster_steward'));
 
   const sim = new GameSimulation({ seed: 20261218 });
   const state = sim.state.livingRealm.independentCompanies.grey_pennon_company;
