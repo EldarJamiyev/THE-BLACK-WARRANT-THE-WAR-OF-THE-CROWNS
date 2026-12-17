@@ -1,0 +1,120 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { GameSimulation } from '../game/engine-core.js';
+import { CognitiveNPCBrain, getFullCharacterProfile } from '../game/npc-brain.js';
+import { CANON_CHARACTERS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT } from '../game/canon-data.js';
+import { INDEPENDENT_CAST_4 } from '../game/independent-cast.js';
+import { ALL_COGNITIVE_NPCS } from '../game/npc-dossiers.js';
+import { AUTONOMOUS_AGENT_PROFILES } from '../game/living-realm.js';
+import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
+import { EXPANDED_CHARACTER_JOURNEY_IDS, getExpandedCharacterJourney } from '../game/character-journey-weave.js';
+import { AUTHORED_EVENT_EXPANSION, AUTHORED_STORY_ARCS } from '../game/authored-event-expansion.js';
+import { GREY_PENNON_COMPANY } from '../game/independent-companies.js';
+import { StoryCardBridge } from '../game/story-card-bridge.js';
+import { compactSnapshotObject, expandSnapshotObject } from '../game/save-compactor.js';
+
+const APPROVED = Object.freeze([
+  { id: 'mara_venn', name: 'Mara Venn', arc: 'redmill_weighhouse_measure' },
+  { id: 'rellan_quist', name: 'Rellan Quist', arc: 'blackfen_lantern_brokerage' },
+  { id: 'savin_merrow', name: 'Savin Merrow', arc: 'tiravel_annalist_provenance' },
+  { id: 'deren_kaust', name: 'Deren Kaust', arc: 'grey_pennon_contract_muster' }
+]);
+
+test('the four approved characters are canonical, unique and cognitively registered', () => {
+  assert.equal(CANON_CHARACTERS.length, 98);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 110);
+  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 110);
+  assert.equal(INDEPENDENT_CAST_4.length, 4);
+  for (const expected of APPROVED) {
+    const character = CANON_CHARACTERS.find(item => item.id === expected.id);
+    assert.ok(character, `Missing canonical character ${expected.id}`);
+    assert.equal(character.name, expected.name);
+    assert.ok(ALL_COGNITIVE_NPCS.some(item => item.id === expected.id));
+    assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes(expected.id));
+    assert.ok(EXPANDED_CHARACTER_JOURNEY_IDS.includes(expected.id));
+    assert.ok(getCharacterLiteraryProfile(expected.id));
+    assert.ok(getExpandedCharacterJourney(expected.id));
+    const profile = getFullCharacterProfile(character);
+    assert.equal(profile.id, expected.id);
+    assert.equal(profile.name, expected.name);
+    assert.ok(profile.voice);
+    assert.ok(Array.isArray(profile.dailySchedule));
+    assert.ok(profile.dailySchedule.length >= 3);
+    assert.equal(profile.literaryProfile.characterId, expected.id);
+  }
+});
+
+test('four new characters initialize independent memory, schedules and autonomous agent state', () => {
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 40);
+  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 40);
+  const sim = new GameSimulation({ seed: 20261217 });
+  const brain = new CognitiveNPCBrain(sim.state);
+  for (const expected of APPROVED) {
+    assert.equal(brain.getCharacter(expected.id).id, expected.id);
+    assert.equal(brain.getRecord(expected.id).id, expected.id);
+    assert.ok(sim.state.livingRealm.npcAgents[expected.id]);
+    assert.ok(sim.state.livingRealm.epistemicKnowledge[expected.id]);
+    assert.ok(sim.state.npcMemories[expected.id]);
+    assert.ok(sim.state.livingRealm.characterLives[expected.id]);
+  }
+  // Residence in Valedorn's wider polity does not itself grant Dawn Watch news.
+  for (const id of ['mara_venn', 'rellan_quist']) {
+    const fact = sim.state.livingRealm.epistemicKnowledge[id].knownFacts[0];
+    assert.doesNotMatch(fact.summary, /King Aldric III is dead/i);
+    assert.match(fact.summary, /awaiting sealed couriers/i);
+  }
+});
+
+test('Grey Pennon is separately persisted and excluded from existing force totals', () => {
+  assert.equal(GREY_PENNON_COMPANY.id, 'grey_pennon_company');
+  assert.equal(GREY_PENNON_COMPANY.enrolledPersonnel, 120);
+  assert.equal(GREY_PENNON_COMPANY.deployableFighters, 96);
+  assert.equal(GREY_PENNON_COMPANY.supportPersonnel, 24);
+  assert.equal(GREY_PENNON_COMPANY.statusAtCampaignStart, 'uncontracted');
+  assert.equal(GREY_PENNON_COMPANY.countsTowardPolityStandingArmy, false);
+  assert.equal(GREY_PENNON_COMPANY.countsTowardMarcherStandingArmy, false);
+  assert.equal(GREY_PENNON_COMPANY.countsTowardBlackBanner, false);
+  const sim = new GameSimulation({ seed: 20261218 });
+  const state = sim.state.livingRealm.independentCompanies.grey_pennon_company;
+  assert.equal(state.status, 'uncontracted');
+  assert.equal(state.activeContracts.length, 0);
+  assert.equal(state.finances.openingBalanceSM, null);
+  const roundTrip = expandSnapshotObject(compactSnapshotObject(sim.state));
+  assert.deepEqual(roundTrip.livingRealm.independentCompanies, sim.state.livingRealm.independentCompanies);
+});
+
+test('each new character has a three-stage authored journey with three choices per stage', () => {
+  for (const expected of APPROVED) {
+    const arc = AUTHORED_STORY_ARCS.find(item => item.id === expected.arc);
+    assert.ok(arc, `Missing authored arc ${expected.arc}`);
+    assert.equal(arc.stages.length, 3);
+    const stages = AUTHORED_EVENT_EXPANSION.filter(item => item.chainId === expected.arc).sort((a, b) => a.stage - b.stage);
+    assert.deepEqual(stages.map(item => item.stage), [1, 2, 3]);
+    for (const stage of stages) {
+      assert.equal(stage.choices.length, 3);
+      assert.ok(stage.minDay >= 29);
+    }
+  }
+  const derenFinal = AUTHORED_EVENT_EXPANSION.find(item => item.chainId === 'grey_pennon_contract_muster' && item.stage === 3);
+  assert.ok(derenFinal.choices.every(choice => choice.effects.independentCompanyDelta?.companyId === 'grey_pennon_company'));
+  assert.ok(derenFinal.choices.every(choice => choice.effects.bannerMorale === undefined));
+});
+
+test('the nine appended Story Cards preserve original positions and stable generated IDs', () => {
+  const cards = JSON.parse(readFileSync(new URL('../adventure-USN2mtkSgpdm-story-cards-548.json', import.meta.url), 'utf8'));
+  assert.equal(CANON_EXTENDED_STORY_CARD_COUNT, 1009);
+  assert.equal(CANON_TOTAL_STORY_CARD_COUNT, 1019);
+  assert.equal(cards.length, 1009);
+  const bridge = new StoryCardBridge();
+  bridge.loadExtendedCards(cards);
+  assert.ok(bridge.getCardById('SC-001'));
+  assert.ok(bridge.getCardById('SC-1000'));
+  assert.ok(bridge.getCardById('SC-1001'));
+  assert.ok(bridge.getCardById('SC-1009'));
+  for (const expected of APPROVED) {
+    assert.ok(cards.some(card => (card.title || '').startsWith(expected.name + ' —')));
+    assert.ok(cards.some(card => card.type === 'Character Roleplay Guide' && (card.title || '').startsWith(expected.name + ' —')));
+  }
+  assert.ok(cards.some(card => card.title === 'Grey Pennon Company — Independent Military Register'));
+});
