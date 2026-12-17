@@ -39,6 +39,20 @@ test('Phase 3.4: Dedicated saints_rest plate achieves 120/120 settlement coverag
   const saintsNode = GAZETTEER_LOCATIONS.find(s => s.id === 'saints_rest');
   assert.ok(saintsNode && saintsNode.art === 'assets/art/extended/saints-rest.jpg');
 
+
+  // Verify all 240 original canonical artworks remain untouched on disk
+  const baseManifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
+  const origEntries = [
+    ...Object.values(baseManifest.characters || {}),
+    ...Object.values(baseManifest.locations || {}),
+    ...Object.values(baseManifest.factions || {})
+  ];
+  assert.equal(origEntries.length, 240);
+  for (const entry of origEntries) {
+    assert.ok(fs.existsSync(path.resolve(entry.path)), `Protected original artwork missing: ${entry.path}`);
+  }
+});
+
 test('Phase 3.4: Supplemental vector character portraits are indexed separately from protected JPG/JPEG totals', () => {
   const manifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
   const vectors = manifest.vectorPortraits || {};
@@ -52,15 +66,3 @@ test('Phase 3.4: Supplemental vector character portraits are indexed separately 
   }
 });
 
-  // Verify all 238 original canonical artworks remain untouched on disk
-  const baseManifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
-  const origEntries = [
-    ...Object.values(baseManifest.characters || {}),
-    ...Object.values(baseManifest.locations || {}),
-    ...Object.values(baseManifest.factions || {})
-  ];
-  assert.equal(origEntries.length, 240);
-  for (const entry of origEntries) {
-    assert.ok(fs.existsSync(path.resolve(entry.path)), `Protected original artwork missing: ${entry.path}`);
-  }
-});
