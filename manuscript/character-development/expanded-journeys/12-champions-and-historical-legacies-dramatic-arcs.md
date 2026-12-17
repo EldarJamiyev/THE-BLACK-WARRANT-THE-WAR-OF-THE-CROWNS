@@ -78,9 +78,9 @@ The player may fund an archive review, preserve the artifacts, publish a provisi
 
 **Status:** Historical and uncertain. No assumption of present life, immortality or supernatural agency.
 
-**Story: The Translation in the Muster Book.** A modern officer interprets an old Ashen Host doctrine as a current threat. An archivist finds that the translation omits a conditional clause. The officer can keep the warning, revise it, or request a source comparison before changing readiness. A court faction may prefer a terrifying legend because it helps justify a budget or command expansion.
+**Story: The Translation in the Muster Book.** A modern officer interprets an old Severed Legions doctrine as a current threat. An archivist finds that the translation omits a conditional clause. The officer can keep the warning, revise it, or request a source comparison before changing readiness. A court faction may prefer a terrifying legend because it helps justify a budget or command expansion.
 
-The investigation examines date, language, physical custody and the relationship between the ancient Ashen Host and the modern Ashen Empire. It must not collapse them into one institution.
+The investigation examines date, language, physical custody and the relationship between the Severed Legions and the modern Ashen Empire. It must not collapse them into one institution.
 
 **Consequence:** A historically accurate doctrine may still be strategically relevant, but it is not proof that a person is alive or issuing orders. Keep the ancient record separate from modern intelligence. No supernatural return, secret current command or posthumous thought is written.
 
