@@ -156,7 +156,7 @@ export const EXTENDED_JPG_CODEX = [
   { id: 'elenora', path: EXTENDED_ART_ASSETS.elenora, title: 'Queen Dowager Elenora of Valedorn', category: 'Characters', caption: 'Widow of King Aldric III and defender of Prince Edric\'s claim.' },
   { id: 'veyraSorn', path: EXTENDED_ART_ASSETS.veyraSorn, title: 'Veyra Sorn — The Ashen Voice', category: 'Characters', caption: 'Leader of the People\'s Rising across food-scarce Valedorn marches.' },
   { id: 'vhalzareth', path: EXTENDED_ART_ASSETS.vhalzareth, title: 'Vhalzareth — Castellan of Hollow Crown Citadel', category: 'Characters', caption: 'Masked master of the eastern wastes and pre-imperial pass ruins.' },
-  { id: 'paleMarshal', path: EXTENDED_ART_ASSETS.paleMarshal, title: 'The Pale Marshal — Commander of the Severed Legions', category: 'Characters', caption: 'Disputed commander of the ancient eastern host.' },
+  { id: 'paleMarshal', path: EXTENDED_ART_ASSETS.paleMarshal, title: 'The Pale Marshal — Commander of the Severed Legions', category: 'Characters', caption: 'Disputed commander of the Severed Legions.' },
   { id: 'aldricIII', path: EXTENDED_ART_ASSETS.aldricIII, title: 'King Aldric III — The Late Lion King', category: 'Characters', caption: 'Deceased monarch of Valedorn whose death sparked the War of the Crowns.' },
   { id: 'marielle', path: EXTENDED_ART_ASSETS.marielle, title: 'Queen Marielle Valemont — The First Queen', category: 'Characters', caption: 'Late mother of Queen Isolde Valemont and emblem of older Valedorn dignity.' },
   { id: 'greatGathering', path: EXTENDED_ART_ASSETS.greatGathering, title: 'The Great Gathering of Crowns — Valedorn Conclave', category: 'Factions', caption: 'Imperial delegates, Electors, and claimants assembled beneath Valedorn\'s Lion Banners.' }
