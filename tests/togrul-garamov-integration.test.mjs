@@ -302,7 +302,22 @@ test('Toğrul and Kael are chosen brothers, not blood or adoptive kin, with emot
   assert.equal(bond.kinship, 'Brothers by choice; neither blood-related nor adoptive kin.');
   assert.equal(bond.bloodRelation, false);
   assert.equal(bond.adoptiveRelation, false);
-  assert.equal(bond.firstMeeting.status, 'undocumented');
+  assert.equal(bond.firstMeeting.status, 'established');
+  assert.equal(bond.firstMeeting.eventId, 'widows_notch_stair_of_fourteen');
+  assert.match(bond.firstMeeting.chronology, /Eldar age 24; Toğrul age 20; Kael age 27/);
+  assert.equal(bond.canonicalSharedHistory.length, 11);
+  assert.equal(bond.definingSacrifices.length, 6);
+  assert.ok(bond.canonicalSharedHistory.some(event => /Veyr and Salk/.test(event.opposition)));
+  assert.ok(bond.canonicalSharedHistory.some(event => /Veiled Court/.test(event.opposition)));
+  assert.ok(bond.canonicalSharedHistory.some(event => /Duke Roderic Vael/.test(event.opposition)));
+  assert.ok(bond.canonicalSharedHistory.some(event => /Marshal Severan Korr/.test(event.opposition)));
+  assert.ok(bond.canonicalSharedHistory.some(event => /Kharven Sorn/.test(event.opposition)));
+  assert.ok(bond.definingSacrifices.some(event => event.sacrificeId === 'the_twelve_through_the_gate'));
+  assert.ok(bond.definingSacrifices.some(event => event.sacrificeId === 'the_polehammer_left_in_the_snow'));
+  assert.ok(bond.definingSacrifices.some(event => event.sacrificeId === 'the_captains_honest_report'));
+  assert.ok(bond.definingSacrifices.some(event => event.sacrificeId === 'the_last_man_across_the_span'));
+  assert.ok(bond.definingSacrifices.some(event => event.sacrificeId === 'the_enemy_he_did_not_kill'));
+  assert.ok(bond.definingSacrifices.some(event => event.sacrificeId === 'the_watch_that_was_not_his'));
   assert.equal(kael.relationshipBond.partnerId, 'togrul_garamov');
   assert.equal(togrul.relationshipBond.partnerId, 'kael_draven');
   assert.match(togrul.affectProfile.presentation, /never smiles, laughs/i);
@@ -326,6 +341,7 @@ test('Toğrul and Kael are chosen brothers, not blood or adoptive kin, with emot
   assert.equal(bond.roleSeparation.kael_draven.includes('assault commander'), true);
   const dusk = togrul.dailySchedule.find(block => block.timeBlock === 'dusk');
   assert.ok(dusk.participants.includes('kael_draven'));
+  assert.ok(dusk.participants.includes('togrul_garamov'));
   assert.doesNotMatch(JSON.stringify(bond), /combatMastery|strength|weaponMastery|heightCm|massKg/i);
 });
 
