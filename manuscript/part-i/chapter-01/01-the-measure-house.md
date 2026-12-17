@@ -121,7 +121,7 @@ Teren looked at the tiny squares on the plan. He could see no names. The valley 
 
 Merovan did not answer immediately. He turned the plan so that the seal at its foot faced Teren.
 
-The mark belonged to the Office of the Commander of the Ashen Host.
+The mark belonged to the Office of the Commander of the Severed Legions.
 
 Beneath it was a second name: **Vhalzareth**.
 
@@ -795,7 +795,7 @@ The district command sent a team to close the old channel and open the diversion
 
 The foreman read the order aloud.
 
-"By authority of the Imperial Road Office and the Office of the Commander of the Ashen Host, the existing channel is to be closed and the diversion opened. Obstruction of the work will be treated as obstruction of the Crown Road."
+"By authority of the Imperial Road Office and the Office of the Commander of the Severed Legions, the existing channel is to be closed and the diversion opened. Obstruction of the work will be treated as obstruction of the Crown Road."
 
 Rava listened until he finished.
 
