@@ -16,7 +16,6 @@
 
 ### Third-person limited viewpoint: Magister Lysa Quill
 ### Chronology: Pre-campaign; exact date and Lysa's age intentionally unassigned
-### Continuity note
 
 Lysa Quill grew up above a municipal weighing room, in rooms that smelled of damp paper, lamp oil and the iron dust that settled into the cracks of the stone stair. Her father, Joren, checked cart tallies for the city. Her mother, Sella, copied petitions and charter returns for clerks who were too busy to keep their own hands legible. Their work did not make them powerful. It made them difficult to fool, at least when the original page survived.
 
@@ -56,7 +55,6 @@ Lysa remains the Voice of the Chartered Cities and one of the seven Electors. He
 
 ### Third-person limited viewpoint: High Justiciar Edwyn Marr
 ### Chronology: Pre-campaign; exact date and Edwyn's age intentionally unassigned
-### Continuity note
 
 Edwyn Marr's father, Oran, worked a ferry crossing where a traveller could be late for a dozen reasons and still arrive with a lawful claim to passage. His mother, Vessa, dyed wool for households that paid in coin and for households that paid in work. Their house was not a school of law. It was a place where a person learned that a promise often arrived before the money that was supposed to honour it.
 
@@ -96,7 +94,6 @@ Edwyn remains High Justiciar and a senior jurist of the High Throne. The scene a
 
 ### Third-person limited viewpoint: Master Corvin Hale
 ### Chronology: Pre-campaign; exact date and Corvin's age intentionally unassigned
-### Continuity note
 
 Corvin's mother, Anwen, knew the names of common plants and the limits of what she could safely prepare from them. His father, Halen, repaired instruments used by physicians, barbers and midwives. Their household kept a small worktable near a window. It was never a formal infirmary. People came to have a tool mended, a salve prepared or a question answered, and Anwen often sent them to a trained practitioner when the question exceeded her knowledge.
 
@@ -132,7 +129,6 @@ Corvin remains the King's last physician and a careful medical witness. This sce
 
 ### Third-person limited viewpoint: Lady Mirena Vaust
 ### Chronology: Pre-campaign; exact date and Mirena's age intentionally unassigned
-### Continuity note
 
 Mirena grew up in a household where a traveller could arrive with a clean coat and leave with a different story. Her mother, Vara, kept rooms for people who needed a few nights near the capital. Her father, Eren, kept the small accounts and knew which guests were late because they were careless and which were late because a road had closed. Their income depended on discretion, not on pretending every visitor was harmless.
 
@@ -170,7 +166,6 @@ Mirena remains Queen Isolde's Master of Whispers and directs her own palace inte
 
 ### Third-person limited viewpoint: Captain Maeron Dusk
 ### Chronology: Pre-campaign; exact date and Maeron's age intentionally unassigned
-### Continuity note
 
 Maeron's father, Marek, had served on palace watches before age made night shifts harder. His mother, Ilva, kept the household accounts for a lodging house and knew that a rota was only as good as the person who arrived to replace the last worker. Their home was built around hours: meals taken when a shift ended, boots drying near a warm wall, and conversations that stopped when someone had to sleep.
 
@@ -206,7 +201,6 @@ Maeron remains Commander of the Crown Guard with responsibility for palace defen
 
 ### Third-person limited viewpoint: Lord Chamberlain Othric Pell
 ### Chronology: Pre-campaign; exact date and Othric's age intentionally unassigned
-### Continuity note
 
 Othric's parents worked inside the palace household without belonging to the families whose names were read aloud at formal tables. His mother, Della, managed linen and dining-room stores. His father, Perrin, kept the lamps and saw that wax, wick and oil were issued where they were needed. They were not ashamed of their work. They were tired of visitors who treated a clean room as though no one had cleaned it.
 
@@ -242,7 +236,6 @@ Othric remains Lord Chamberlain and Master of the Valedorn Household, with the e
 
 ### Third-person limited viewpoint: Edrin Vale
 ### Chronology: Pre-campaign; exact date and Edrin's age intentionally unassigned
-### Continuity note
 
 Edrin's mother, Etta, repaired ceremonial cloth. His father, Orven, made and replaced the leather straps that held banners to their poles. Neither parent was a herald. They understood that a device could be damaged by rain, soot, careless folding or a person who believed the work beneath them. Edrin learned the difference between a family that owned a banner and the people who kept it from falling apart.
 
