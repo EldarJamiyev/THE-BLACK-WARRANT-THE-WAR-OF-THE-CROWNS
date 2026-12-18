@@ -2730,3 +2730,136 @@ a:focus-visible {
 
 
 
+
+
+/* ==========================================================================
+ * Phase 6.16 — Dossier Image Framing & Vellum Contrast Corrections
+ * Keep landscape source artwork crisp and proportional inside portrait frames:
+ * cover-cropping fills the frame without black bars or non-uniform stretching.
+ * ========================================================================== */
+
+/* The open-book hero portrait is a true 3:4 frame at every viewport size. */
+.artisan-book-portrait {
+  width: clamp(112px, 12vw, 144px) !important;
+  height: auto !important;
+  aspect-ratio: 3 / 4 !important;
+  overflow: hidden;
+  flex: 0 0 auto;
+  background: #21160d !important;
+}
+
+.artisan-book-portrait > .dossier-portrait-img,
+.dossier-companion-portrait img,
+.dialogue-portrait-frame .dialogue-portrait-img,
+.dialogue-portrait-frame svg,
+.codex-art-card.is-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  background: transparent;
+  display: block;
+}
+
+/* Memory/location plates remain landscape; their dimensions no longer follow
+   a source file's intrinsic pixel size, so one large JPG cannot break the page. */
+.artisan-memory-plates-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 9px;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  margin: 8px 0 10px;
+}
+
+.artisan-memory-plate {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(196, 155, 78, 0.34);
+  border-radius: 5px;
+  background: linear-gradient(180deg, #251c14 0%, #18120c 100%);
+  box-shadow: inset 0 1px 0 rgba(230, 198, 124, 0.08), 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+
+.artisan-memory-plate > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 3px;
+  background: #21160d;
+}
+
+.artisan-memory-plate > figcaption {
+  padding: 6px 2px 1px;
+  color: #f2d896;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* Vellum is a light surface: use a dedicated dark semantic palette for values
+   that inherited light-on-dark game HUD colours. The separate oak hero and
+   dark evidence cards intentionally retain their existing light typography. */
+.artisan-book-page-left .intel-row-title,
+.artisan-book-page-left .dossier-dir-metrics strong {
+  color: #241910 !important;
+}
+
+.artisan-book-page-left .intel-meta-inline,
+.artisan-book-page-left .intel-meta-line,
+.artisan-book-page-left .intel-empty,
+.artisan-book-page-left .intel-empty-inline,
+.artisan-book-page-left .dossier-dir-metrics,
+.artisan-book-page-left .dossier-mod-list {
+  color: #58442d !important;
+}
+
+.artisan-book-page-left .dossier-dir-lbl,
+.artisan-book-page-left .epistemic-heading.belief {
+  color: #714d18 !important;
+}
+
+.artisan-book-page-left .epistemic-heading.confirmed {
+  color: #195c38 !important;
+}
+
+.artisan-book-page-left .epistemic-heading.rumor {
+  color: #8a3034 !important;
+}
+
+.artisan-book-page-left .intel-link:hover,
+.artisan-book-page-left .intel-link.muted:hover {
+  color: #441512 !important;
+  text-decoration-color: currentColor !important;
+}
+
+/* The dossier identity band is dark oak nested inside the vellum page; restore
+   its light-on-dark identity colours after the page-level readability rules. */
+.artisan-book-page-left .artisan-book-hero .dossier-name {
+  color: #f2d896 !important;
+}
+
+.artisan-book-page-left .artisan-book-hero .dossier-title,
+.artisan-book-page-left .artisan-book-hero .dossier-kicker {
+  color: #d1c2a6 !important;
+}
+
+.artisan-book-page-left .artisan-book-hero .intel-link,
+.artisan-book-page-left .artisan-book-hero .intel-link.muted {
+  color: #f2d896 !important;
+  text-decoration-color: rgba(242, 216, 150, 0.55);
+}
+
+.artisan-book-page-left .artisan-book-hero .intel-link:hover,
+.artisan-book-page-left .artisan-book-hero .intel-link.muted:hover {
+  color: #fff3d1 !important;
+  text-decoration-color: #fff3d1 !important;
+}
