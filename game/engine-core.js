@@ -1460,7 +1460,10 @@ export class GameSimulation {
         });
         commandApplied = Boolean(res.ok);
         feedback = res.message;
-        if (res.ok) this.logChronicle('Blackthorne Academy', res.message);
+        if (res.ok) {
+          this.logChronicle('Blackthorne Academy', res.message);
+          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+        }
         break;
       }
 
@@ -1468,7 +1471,10 @@ export class GameSimulation {
         const res = setAcademyCandidateTraining(s.academy, cmd.candidateId, Boolean(cmd.active));
         commandApplied = Boolean(res.ok);
         feedback = res.message;
-        if (res.ok) this.logChronicle('Blackthorne Academy', res.message);
+        if (res.ok) {
+          this.logChronicle('Blackthorne Academy', res.message);
+          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+        }
         break;
       }
 
@@ -1484,7 +1490,10 @@ export class GameSimulation {
         const res = examineAcademyCandidate(s.academy, cmd.candidateId, (s.meta?.totalDaysElapsed || 0) + 1);
         commandApplied = Boolean(res.ok);
         feedback = res.message;
-        if (res.ok) this.logChronicle('Black Standard Examination', res.message);
+        if (res.ok) {
+          this.logChronicle('Black Standard Examination', res.message);
+          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+        }
         break;
       }
 
