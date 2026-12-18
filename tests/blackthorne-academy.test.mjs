@@ -176,6 +176,12 @@ test('only an oath-sworn graduate can fill one authenticated vacancy; the 1,000 
   full.permanentDeaths = 1;
   reconcileBlackBannerCompanies(full);
   assert.equal(full.totalSworn, 999);
+  candidate.skills[ACADEMY_COMBAT_SKILLS[0].id] = 90;
+  const staleQualification = inductAcademyGraduate(academy, candidate.id, full, 33);
+  assert.equal(staleQualification.ok, false, 'a score that falls below 91 after oath must block induction');
+  assert.equal(full.totalSworn, 999, 'failed induction must not change any sworn billet');
+  candidate.skills[ACADEMY_COMBAT_SKILLS[0].id] = 91;
+
   const inducted = inductAcademyGraduate(academy, candidate.id, full, 33);
   assert.equal(inducted.ok, true);
   reconcileBlackBannerCompanies(full);
@@ -213,14 +219,14 @@ test('campaign commands, weekly cost, drawer and save restoration preserve Acade
 
   const snapshot = sim.exportSnapshot();
   const restored = new GameSimulation({ seed: 9102 });
-  assert.equal(restored.loadFromSnapshot(snapshot), true);
+  assert.ok(restored.loadFromSnapshot(snapshot));
   assert.deepEqual(restored.state.academy.candidates, sim.state.academy.candidates);
   assert.equal(restored.state.academy.totalTrainingExpenditureSM, sim.state.academy.totalTrainingExpenditureSM);
 
   const legacy = JSON.parse(JSON.stringify(sim.toJSON()));
   delete legacy.academy;
   const legacyRestored = new GameSimulation({ seed: 9102 });
-  assert.equal(legacyRestored.loadFromSnapshot(legacy), true);
+  assert.ok(legacyRestored.loadFromSnapshot(legacy));
   assert.equal(legacyRestored.state.academy.openingRegister.certifiedSwornAtCampaignStart, 1000);
   assert.equal(legacyRestored.state.academy.candidates.length, 0);
   assert.equal(legacyRestored.state.logistics.blackBanner.totalSworn, 1000);
