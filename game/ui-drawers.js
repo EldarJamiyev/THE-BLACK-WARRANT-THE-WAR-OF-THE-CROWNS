@@ -1296,6 +1296,9 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <small style="display:block;color:var(--ink-muted);font-size:11px;margin:-2px 0 8px">A vacancy is restored only by an Academy graduate who passes all twelve independent 91/100 combat thresholds, the conduct review and the Founding Oath. No automatic replacement timer exists.</small>
         <div class="kv-row"><span>Continuous Field March (Without Depot)</span><strong style="color:${fieldDays > maxSafeDays ? '#e27b7e' : 'var(--ink)'}">${fieldDays} / ${maxSafeDays} safe days${fieldDays > maxSafeDays ? ' (Attrition Active!)' : ''}</strong></div>
         <div class="action-row">
+          <button type="button" class="cmd-btn gold" data-action="open-academy">Open Blackthorne Academy · 91+ Qualification</button>
+        </div>
+        <div class="action-row">
           <button type="button" class="cmd-btn gold" data-action="muster-banner" data-tier="24h">24h Vanguard (420)</button>
           <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="72h">72h Force (650)</button>
           <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="7d">7d Full Field (800)</button>
