@@ -27,7 +27,7 @@ export const LEFT_DRAWERS = [
   { id: 'trade',        group: 'domain',     icon: '⇄', label: 'Trade & Caravans',       hotkey: 'Alt+7' },
   { id: 'construction', group: 'domain',     icon: '⌂', label: 'Fief Construction',      hotkey: 'Alt+8' },
   { id: 'intrigue',     group: 'operations', icon: '◈', label: 'Intelligence & Roguery', hotkey: 'Alt+0' },
-  { id: 'academy',      group: 'operations', icon: '⚒', label: 'Blackthorne Academy',      hotkey: 'Alt+[' },
+  { id: 'academy',      group: 'operations', icon: '⚒', label: 'Blackthorne Academy',      hotkey: 'Alt+Q' },
   { id: 'military',     group: 'operations', icon: '⚔', label: 'Black Banner & Logistics', hotkey: 'Alt+-' },
   { id: 'chronicle',    group: 'operations', icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'Alt+=' }
 ];
