@@ -4605,13 +4605,14 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     "tier": "major",
     "narrativeFunction": "Civilian market-measure clerk whose credibility depends on keeping verified quantities separate from suspicion and political rhetoric.",
     "anchors": [
-      "Common-born Redmill Market worker; her mother taught practical grain measures and household accounting.",
+      "Common-born Redmill Market worker; her mother Tella taught grain measures, her father Orlen repaired market carts, and her younger brother Jory knew the cost of delayed work.",
       "Her independent tally records a delivery discrepancy, not a proven theft or named culprit.",
       "She has no elected office and speaks for households only when they have authorized a specific petition."
     ],
     "tensions": [
       "She wants public accountability but fears that too much qualification will let officials dismiss real hardship.",
-      "Her practical certainty about a measurement can outrun her certainty about why the discrepancy occurred."
+      "Her practical certainty about a measurement can outrun her certainty about why the discrepancy occurred.",
+      "She takes pride in being trusted and can become impatient when others reject the cautious answer she believes is fair."
     ],
     "aims": [
       "Make market weights and emergency grain allocations independently auditable.",
@@ -4634,7 +4635,8 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     ],
     "relationshipLenses": [
       "Possible professional tension with Magister Lysa Quill is about representation and accountability, not an established personal feud.",
-      "Veyra Sorn's grievances may overlap with Mara's concerns, but Mara does not control the People's Rising."
+      "Veyra Sorn's grievances may overlap with Mara's concerns, but Mara does not control the People's Rising.",
+      "Countess Elsbeth Goldmere may answer a market-access petition from the grain side; neither woman is a personal enemy or ally by default."
     ],
     "arcStages": [
       "A market delivery discrepancy forces Mara to choose between publishing a cautious tally and making a stronger accusation she cannot yet support.",
@@ -4654,13 +4656,14 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     "tier": "major",
     "narrativeFunction": "Independent marshland freight broker who turns local knowledge, favors and commercial risk into influence without owning the routes he uses.",
     "anchors": [
-      "Common-born Blackfen native; his father worked as a ferryman.",
+      "Common-born Blackfen native; his father Saren ferried local crossings, his mother Hessa maintained ropes and household accounts, and his sister Dessa remembers the cost of delayed cargo.",
       "Rellan coordinates independent carriers and warehouses but controls neither the official causeway nor local toll authority.",
       "He has no established allegiance to the Veiled Court or another political faction."
     ],
     "tensions": [
       "He wants his network to remain independent but depends on people whose safety and solvency he cannot fully control.",
-      "He treats most relationships as negotiable arrangements and struggles when a personal obligation cannot be priced."
+      "He treats most relationships as negotiable arrangements and struggles when a personal obligation cannot be priced.",
+      "He can mistake payment for repair and discretion for independence even when the carrier or warehouse bears the risk of his bargain."
     ],
     "aims": [
       "Keep brokerage contracts profitable and payments collectible.",
@@ -4683,6 +4686,7 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     ],
     "relationshipLenses": [
       "Potential dealings with Mina Pell should remain commercial and evidence-based, not a pre-established partnership.",
+      "A professional disagreement with Mirelle Ashcombe or Hesper Vane may arise over tolls, capacity or manifests; no partnership is pre-established.",
       "Any contact with Severic Nhal must be independently established through play and must not make Rellan part of the Veiled Court by default."
     ],
     "arcStages": [
@@ -4703,13 +4707,14 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     "tier": "major",
     "narrativeFunction": "Independent annalist whose work preserves the voices of ordinary witnesses while exposing the difference between testimony, transcription and proof.",
     "anchors": [
-      "Common-born Ordel riverlands native who learned literacy within a trading household.",
+      "Common-born Ordel riverlands native; his mother Maera taught him to preserve wording, his father Tovan traded along the rivers, and his sister Eda learned the account side of family work.",
       "Previously worked as a copyist and deposition clerk; he left after refusing to certify a materially altered witness statement.",
       "An earlier deposition he recorded contributed to a conviction later challenged by another witness; the truth remains unresolved."
     ],
     "tensions": [
       "He wants testimony preserved but knows that a record can harm someone even when accurately copied.",
-      "His caution protects against false certainty but can become a way to postpone publishing a difficult account."
+      "His caution protects against false certainty but can become a way to postpone publishing a difficult account.",
+      "He fears that his wish to correct historical erasure also protects his own reputation after an earlier deposition contributed to a conviction he cannot explain away."
     ],
     "aims": [
       "Preserve attributed testimony with source provenance and visible uncertainty.",
@@ -4732,7 +4737,8 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     ],
     "relationshipLenses": [
       "Possible professional discussions with Edrin Vale and Qadir al-Senn concern provenance and record custody, not assumed friendship.",
-      "Orren Thornhart's songs and Savin's testimony may preserve different aspects of the same event without being interchangeable sources."
+      "Orren Thornhart's songs and Savin's testimony may preserve different aspects of the same event without being interchangeable sources.",
+      "Contact with Edrin Vale or Edwyn Marr requires a delivered record or actual hearing; neither office automatically receives Savin's notebooks."
     ],
     "arcStages": [
       "Two witnesses give conflicting accounts of a local incident; Savin must preserve both before deciding what can be corroborated.",
@@ -4752,13 +4758,14 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     "tier": "major",
     "narrativeFunction": "Grey Pennon's senior contract and muster officer, second-in-command under Berric Kest, who retains company command.",
     "anchors": [
-      "Common-born Marcher frontier veteran who rose from levy service to sergeant before joining the existing Grey Pennon Company under Berric Kest.",
+      "Common-born Marcher frontier veteran; his father Kell served in local levies, his mother Mera kept wage and supply notes, and his sister Nera remembers his long absences.",
       "Deren verifies musters, equipment, provisions and contract terms; he does not command the company or sign contracts in Berric's place.",
       "Grey Pennon has no fixed standing strength. Every deployment requires a dated, verified muster; the company begins Campaign Day 1 uncontracted."
     ],
     "tensions": [
       "He wants to protect company soldiers from impossible obligations but can hesitate to challenge Berric when a profitable offer might preserve the company.",
-      "He believes in clear written terms yet knows that a verified roster and a signed offer cannot make an unsafe route passable."
+      "He believes in clear written terms yet knows that a verified roster and a signed offer cannot make an unsafe route passable.",
+      "He can become proud of refusing an impossible offer and delay the harder work of finding a safe, affordable alternative."
     ],
     "aims": [
       "Make every Grey Pennon offer match a dated, verifiable muster and realistic provision plan.",
@@ -4781,6 +4788,7 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     ],
     "relationshipLenses": [
       "Berric Kest is Deren's commander. Their professional relationship permits candid disagreement but not a transfer of final authority.",
+      "Their trust began when Berric accepted a corrected muster rather than a flattering total; later disagreement must be earned through actual decisions.",
       "Any dealings with Eldar, Cedric Ravenshield or Hadran Keld must respect each institution's jurisdiction; no automatic feud with the Black Banner."
     ],
     "arcStages": [
