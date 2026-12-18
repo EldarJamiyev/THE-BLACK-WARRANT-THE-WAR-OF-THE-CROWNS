@@ -437,7 +437,8 @@ export class GameSimulation {
     logistics.playerParty.y = startNode.y;
 
     const economy = createInitialEconomyState();
-    recalculateBudgetProjection(economy, logistics);
+    const academy = createInitialAcademyState();
+    recalculateBudgetProjection(economy, logistics, academy);
     const parties = createInitialAutonomousParties(this.graph);
     const livingRealm = createInitialLivingRealmState(this.graph, economy, logistics, null);
     const worldExpansion = createInitialWorldExpansionState(this.seed, this.graph);
@@ -479,7 +480,7 @@ export class GameSimulation {
       logistics,
       economy,
       parties,
-      academy: createInitialAcademyState(),
+      academy,
       politics: {
         electors: SEVEN_ELECTORS.map(e => ({ ...e })),
         domainPermits: [], // polity IDs granted temporary lawful entry
@@ -842,7 +843,7 @@ export class GameSimulation {
           break;
         }
         s.logistics.domainForces.reservistsCalled = target;
-        recalculateBudgetProjection(s.economy, s.logistics);
+        recalculateBudgetProjection(s.economy, s.logistics, s.academy);
         feedback = target > 0
           ? `Domain emergency reservists mobilized: ${target.toLocaleString()} militia (mine, quarry & mill output -${s.economy.activeLaborPenaltyPct.toFixed(1)}% · -${s.economy.weeklyLaborLossSM.toLocaleString()} SM/wk).`
           : 'Domain emergency reservists dismissed back to farms, quarries, and mines (0.0% labor penalty).';
@@ -2852,7 +2853,7 @@ export class GameSimulation {
     if (taxMatch) {
       const bounded = Math.max(6, Math.min(16, Number(taxMatch[1])));
       this.state.economy.taxRatePct = bounded;
-      recalculateBudgetProjection(this.state.economy, this.state.logistics);
+      recalculateBudgetProjection(this.state.economy, this.state.logistics, this.state.academy);
       this._lastDecreeOk = true;
       const msg = `Domain hearth & land assessment set to ${bounded}%.`;
       this.logChronicle('Sovereign Decree', `"${text}" — ${msg}`);
