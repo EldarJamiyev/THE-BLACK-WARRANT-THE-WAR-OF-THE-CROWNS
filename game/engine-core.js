@@ -1909,17 +1909,31 @@ export class GameSimulation {
           const change = eff.institutionDelta;
           const governance = s.livingRealm.governedContinent?.settlementGovernance?.[change.settlementId];
           if (governance) {
-            const institution = governance.institutions?.find(item => item.type === change.institutionType);
-            if (institution) {
-              for (const [deltaField, stateField] of [['healthPctDelta', 'healthPct'], ['staffingPctDelta', 'staffingPct']]) {
-                if (Number.isFinite(Number(change[deltaField]))) {
-                  institution[stateField] = Math.max(0, Math.min(100, Number(institution[stateField] ?? 0) + Number(change[deltaField])));
-                }
+            if (!Array.isArray(governance.institutions)) governance.institutions = [];
+            const institutionType = change.institutionType || 'court';
+            const settlementName = s.livingRealm.settlementStates?.[change.settlementId]?.name
+              || this.graph?.getNode?.(change.settlementId)?.name
+              || change.settlementId;
+            const institution = governance.institutions.find(item => item.type === institutionType)
+              || (() => {
+                const created = {
+                  type: institutionType,
+                  name: `${settlementName} ${String(institutionType).replace(/_/g, ' ')}`,
+                  healthPct: 72,
+                  staffingPct: 72,
+                  pressureState: 'steady'
+                };
+                governance.institutions.push(created);
+                return created;
+              })();
+            for (const [deltaField, stateField] of [['healthPctDelta', 'healthPct'], ['staffingPctDelta', 'staffingPct']]) {
+              if (Number.isFinite(Number(change[deltaField]))) {
+                institution[stateField] = Math.max(0, Math.min(100, Number(institution[stateField] ?? 72) + Number(change[deltaField])));
               }
-              institution.pressureState = institution.healthPct >= 72 ? 'steady' : institution.healthPct >= 48 ? 'strained' : 'imperiled';
-              institution.lastAffectedDay = (s.meta.totalDaysElapsed || 0) + 1;
-              institution.lastActorId = 'eldar_garamov';
             }
+            institution.pressureState = institution.healthPct >= 72 ? 'steady' : institution.healthPct >= 48 ? 'strained' : 'imperiled';
+            institution.lastAffectedDay = (s.meta.totalDaysElapsed || 0) + 1;
+            institution.lastActorId = 'eldar_garamov';
 
             const authorityFields = [
               ['authorityCompliancePctDelta', 'compliancePct'],
