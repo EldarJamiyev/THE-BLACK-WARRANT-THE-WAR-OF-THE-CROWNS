@@ -273,6 +273,7 @@ export function buildAuthoredEventConsequenceProfile({ domain, title, summary, l
     polityDelta: { id: polityId, ...delta.polity },
     institutionDelta: {
       settlementId: profile.settlementId,
+      settlementName: profile.settlementName,
       institutionType: delta.institution.type,
       healthPctDelta: delta.institution.healthPctDelta,
       staffingPctDelta: delta.institution.staffingPctDelta,
