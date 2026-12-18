@@ -423,7 +423,7 @@ export function swearAcademyOath(academyInput, candidateId, day = 0) {
   }
   const oathQualification = getAcademyQualification(candidate);
   if (!oathQualification.qualified || (candidate.conductRecord?.warnings || []).length
-    || candidate.conductRecord?.reviewed !== true || candidate.conductRecord?.reviewStatus !== 'passed' || candidate.conductRecord?.reviewed !== true || candidate.conductRecord?.reviewStatus !== 'passed'
+    || candidate.conductRecord?.reviewed !== true || candidate.conductRecord?.reviewStatus !== 'passed'
     || candidate.conductRecord?.integrity !== 'clear' || candidate.conductRecord?.discipline !== 'clear'
     || candidate.conductRecord?.judgment !== 'satisfactory') {
     return { ok: false, message: 'The candidate no longer meets the independently verified combat and conduct requirements. Return to instruction or review before the oath.' };
@@ -445,6 +445,7 @@ export function inductAcademyGraduate(academyInput, candidateId, blackBanner, da
   const inductionQualification = getAcademyQualification(candidate);
   if (!inductionQualification.qualified
     || (candidate.conductRecord?.warnings || []).length
+    || candidate.conductRecord?.reviewed !== true || candidate.conductRecord?.reviewStatus !== 'passed'
     || candidate.conductRecord?.integrity !== 'clear'
     || candidate.conductRecord?.discipline !== 'clear'
     || candidate.conductRecord?.judgment !== 'satisfactory') {
