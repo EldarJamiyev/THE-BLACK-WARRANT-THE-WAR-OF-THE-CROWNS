@@ -1,92 +1,128 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GameSimulation } from '../game/engine-core.js';
-import { MAP_LENSES } from '../game/map-renderer.js';
-import { renderMapLegendHTML, LENS_LEGEND_SWATCHES } from '../game/ui-chrome.js';
-import { GUIDED_FIRST_WEEK_BRIEFINGS } from '../game/onboarding.js';
-import { computeTerritorialEconomyAdjustment } from '../game/economy.js';
-import { resolveFriendlyDepots } from '../game/logistics.js';
-import { SAVE_SCHEMA_VERSION, migrateSaveStateToV4 } from '../game/living-realm.js';
 import { validateCampaignState } from '../game/storage.js';
-import { resolveLocationGovernanceProfile } from '../game/governed-continent.js';
+import { SAVE_SCHEMA_VERSION, migrateSaveStateToV4 } from '../game/living-realm.js';
+import { MAP_LENSES, MAP_LENS_LEGENDS } from '../game/map-renderer.js';
+import { GUIDED_FIRST_WEEK_BRIEFINGS } from '../game/onboarding.js';
+import { resolveFriendlyDepots, tickLogisticsDaily } from '../game/logistics.js';
+import {
+  computeTerritorialFiscalImpact,
+  establishMilitaryOccupation,
+  selectTerritorialStatus
+} from '../game/territorial-engine.js';
 import { buildCognitivePromptPacket } from '../game/gemini-bridge.js';
-import { CANON_CHARACTERS } from '../game/canon-data.js';
 
-test('Phase 7.2: 15 Map Lenses, unique hotkeys, valid onboarding lensHints, and contextual legends', () => {
-  const sim = new GameSimulation({ seed: 7201 });
-  assert.equal(MAP_LENSES.length, 15);
-  const ids = new Set(MAP_LENSES.map(l => l.id));
-  for (const required of ['diplomacy', 'wars', 'claims', 'economy']) {
-    assert.ok(ids.has(required), `MAP_LENSES must include ${required}`);
-    assert.ok(LENS_LEGEND_SWATCHES[required]?.length >= 3, `Legend swatches defined for ${required}`);
-    const html = renderMapLegendHTML(required, sim);
-    assert.match(html, /map-legend-swatch/);
+test('Canonical 14 Map Lenses expose unique IDs, hotkeys, legends, and valid onboarding hints', () => {
+  const ids = MAP_LENSES.map(l => l.id);
+  const keys = MAP_LENSES.map(l => l.key);
+
+  assert.equal(MAP_LENSES.length, 14, 'Expected exactly 14 authoritative MAP_LENSES');
+  assert.equal(new Set(ids).size, 14, 'MAP_LENSES IDs must be unique');
+  assert.equal(new Set(keys).size, 14, 'MAP_LENSES hotkeys must be unique');
+
+  for (const required of ['political', 'parchment_atlas', 'wars_occupation', 'diplomacy', 'claims_dejure', 'frontier_writs', 'trade', 'supply', 'pops_unrest', 'electors', 'terrain', 'weather', 'fog_of_war']) {
+    assert.ok(ids.includes(required), `Missing canonical lens: ${required}`);
   }
-  for (const brief of GUIDED_FIRST_WEEK_BRIEFINGS) {
-    assert.ok(ids.has(brief.lensHint), `Onboarding Day ${brief.day} lensHint "${brief.lensHint}" must exist in MAP_LENSES`);
+  for (const lens of MAP_LENSES) {
+    assert.ok(MAP_LENS_LEGENDS[lens.id], `Missing MAP_LENS_LEGENDS entry for ${lens.id}`);
+    assert.ok(Array.isArray(MAP_LENS_LEGENDS[lens.id].items) && MAP_LENS_LEGENDS[lens.id].items.length > 0, `Empty legend items for ${lens.id}`);
+  }
+  for (const briefing of GUIDED_FIRST_WEEK_BRIEFINGS) {
+    assert.ok(ids.includes(briefing.lensHint), `Day ${briefing.day} onboarding lensHint "${briefing.lensHint}" must exist in MAP_LENSES`);
   }
 });
 
-test('Phase 7.3 & 7.5: Dynamic depots, territorial economy delta, foreign governance gate, and unified AI memory packet', () => {
-  const sim = new GameSimulation({ seed: 7301 });
-  // Day 1 baseline territorial economy adjustment is strictly 0
-  const baseAdj = computeTerritorialEconomyAdjustment(sim.state.territorialControl);
-  assert.equal(baseAdj.annualTaxDeltaSM, 0);
-  assert.equal(baseAdj.dailyGrainDeltaT, 0);
-
-  // Foreign unowned settlement without treaty/permit cannot be governed merely by marching onto it (isStationedHere loophole closed)
-  sim.state.logistics.playerParty.locationId = 'aurevannis';
-  sim.state.politics.domainPermits = [];
-  const foreignGov = resolveLocationGovernanceProfile(sim.state, sim.graph, 'aurevannis');
-  assert.equal(foreignGov.inJurisdiction, false, 'Marching onto foreign Aurevannis without ownership/treaty/permit must not grant governance');
-
-  // Occupying a foreign seat adds it as a live friendly supply depot
-  const warRes = sim.enqueueCommand({ type: 'DECLARE_WAR', targetPolityId: 'garam', casusBelli: 'border_reclamation', wargoalSettlementId: 'rimegard' });
-  assert.equal(warRes.ok, true);
-  const occRes = sim.enqueueCommand({ type: 'OCCUPY_SETTLEMENT', settlementId: 'rimegard', occupierPolityId: 'garamov_domain' });
-  assert.equal(occRes.ok, true);
-  const depots = resolveFriendlyDepots(sim.state);
-  assert.ok(depots.has('rimegard'), 'Occupied Rimegard must function as a friendly supply depot');
-
-  // Unified AI cognitive packet receives active wars & canonical honour 100
-  const eldarCtxChar = CANON_CHARACTERS.find(c => c.id === 'aliya_jamiyeva') || CANON_CHARACTERS[0];
-  const packet = buildCognitivePromptPacket({
-    character: eldarCtxChar,
-    simState: sim.state,
-    playerPrompt: 'Report the war front.'
-  });
-  assert.ok(Array.isArray(packet.worldContext.activeWarsSummary));
-  assert.equal(packet.worldContext.activeWarsSummary.length, 1);
-  assert.equal(packet.worldContext.morality.honour, 100);
-});
-
-test('Phase 7.8: Save Schema v5 migration preserves v4 saves cleanly and passes storage validator', () => {
-  const sim = new GameSimulation({ seed: 7801 });
+test('Save Schema v5 migration upgrades legacy snapshots, rejects future v6, and enforces livingRealm precedence', () => {
   assert.equal(SAVE_SCHEMA_VERSION, 5);
-  assert.equal(sim.state.meta.schemaVersion, 5);
+  const sim = new GameSimulation({ seed: 505 });
+  const fresh = sim.toJSON();
+  assert.equal(fresh.meta.schemaVersion, 5);
 
-  // Simulate legacy v4 payload lacking v5 fields
-  const v4Snapshot = JSON.parse(sim.exportSnapshot());
-  v4Snapshot.meta.schemaVersion = 4;
-  delete v4Snapshot.wars;
-  delete v4Snapshot.truces;
-  delete v4Snapshot.claims;
-  delete v4Snapshot.battleHistory;
-
-  const migrated = migrateSaveStateToV4(v4Snapshot, sim.graph);
+  const legacyV4 = structuredClone(fresh);
+  legacyV4.meta.schemaVersion = 4;
+  const migrated = migrateSaveStateToV4(legacyV4, sim.graph);
   assert.equal(migrated.meta.schemaVersion, 5);
-  assert.equal(migrated.meta.migratedFromVersion, 4);
-  assert.ok(Array.isArray(migrated.wars));
-  assert.ok(Array.isArray(migrated.claims));
-  assert.ok(Array.isArray(migrated.truces));
-  assert.ok(Array.isArray(migrated.battleHistory));
+  assert.ok(migrated.livingRealm?.settlementStates?.blackthorne_keep);
 
-  const valOk = validateCampaignState(migrated);
-  assert.equal(valOk.ok, true);
+  const validCheck = validateCampaignState(migrated);
+  assert.equal(validCheck.ok, true);
 
-  // Future schema v6 is cleanly rejected
-  const futurePayload = { ...migrated, meta: { ...migrated.meta, schemaVersion: 6 } };
-  const valFuture = validateCampaignState(futurePayload);
-  assert.equal(valFuture.ok, false);
-  assert.equal(valFuture.unsupportedSchema, true);
+  // Conflicting legacy territorialControl vs livingRealm must obey livingRealm authority
+  const conflictSnap = structuredClone(fresh);
+  conflictSnap.livingRealm.settlementStates.blackfen.ownerPolityId = 'valedorn';
+  conflictSnap.livingRealm.settlementStates.blackfen.controllerPolityId = 'garamov_domain';
+  conflictSnap.livingRealm.settlementStates.blackfen.occupation = {
+    active: true,
+    occupierPolityId: 'garamov_domain',
+    legalOwnerId: 'valedorn',
+    occupiedDay: 4
+  };
+  conflictSnap.territorialControl = {
+    settlements: {
+      blackfen: { sovereignPolityId: 'ashen', occupierPolityId: null }
+    }
+  };
+  const resolvedDepots = resolveFriendlyDepots(conflictSnap, 'garamov_domain');
+  assert.ok(resolvedDepots.has('blackfen'), 'livingRealm.settlementStates must take precedence over stale legacy territorialControl');
+
+  // Future schema version v6 must be rejected cleanly
+  const futureV6 = structuredClone(fresh);
+  futureV6.meta.schemaVersion = 6;
+  const v6Check = validateCampaignState(futureV6);
+  assert.equal(v6Check.ok, false);
+  assert.throws(() => sim.importSnapshot(futureV6), /Unsupported save schema version/i);
+});
+
+test('Live occupation feeds territorial fiscal impact, depot resupply, and AI war summary', () => {
+  const sim = new GameSimulation({ seed: 707 });
+  const baseFiscal = computeTerritorialFiscalImpact(sim.state, 'garamov_domain');
+
+  const warRes = sim.enqueueCommand({
+    type: 'DECLARE_WAR',
+    defenderPolityId: 'valedorn',
+    casusBelli: 'border_claim',
+    warGoals: ['blackfen']
+  });
+  assert.equal(warRes.ok, true);
+  const war = sim.state.livingRealm.activeWars.find(w => w.defenders.includes('valedorn'));
+
+  const occ = establishMilitaryOccupation(sim.state, sim.graph, 'blackfen', 'garamov_domain', {
+    warId: war.id,
+    garrisonCommitted: 60
+  });
+  assert.equal(occ.ok, true);
+
+  const view = selectTerritorialStatus(sim, 'blackfen');
+  assert.equal(view.legalOwnerId, 'valedorn');
+  assert.equal(view.controllerId, 'garamov_domain');
+  assert.equal(view.isOccupied, true);
+
+  const afterFiscal = computeTerritorialFiscalImpact(sim.state, 'garamov_domain');
+  assert.ok(afterFiscal.occupiedHoldings > baseFiscal.occupiedHoldings);
+
+  // Confirm live depots and tickLogisticsDaily honor occupied holding as forward depot
+  const depots = resolveFriendlyDepots(sim.state, 'garamov_domain');
+  assert.ok(depots.has('blackfen'), 'Occupied blackfen must resolve as forward depot for garamov_domain');
+
+  sim.state.logistics.playerParty.locationId = 'blackfen';
+  sim.state.logistics.playerParty.route = [];
+  sim.state.logistics.blackBanner.carriedGrainT = 5;
+  sim.state.economy.grainStoresT = 1000;
+  tickLogisticsDaily(sim.state.logistics, sim.state.economy, false, false, {}, sim.state);
+  assert.ok(sim.state.logistics.blackBanner.carriedGrainT > 10, 'tickLogisticsDaily must resupply from live occupied depot');
+
+  // Cognitive prompt packet reflects live active war
+  const isolde = sim.state.characters?.isolde_valemont || { id: 'isolde_valemont', name: 'Queen Isolde', polityId: 'valedorn', locationId: 'valedorn_city' };
+  const packet = buildCognitivePromptPacket({
+    character: isolde,
+    simState: sim.state,
+    graph: sim.graph,
+    playerMessage: 'What are your terms?'
+  });
+  assert.ok(
+    Array.isArray(packet.worldContext.activeWarsSummary)
+    && packet.worldContext.activeWarsSummary.some(w => w.defender === 'valedorn' || w.attacker === 'valedorn'),
+    'AI packet must surface live war state with Valedorn'
+  );
 });

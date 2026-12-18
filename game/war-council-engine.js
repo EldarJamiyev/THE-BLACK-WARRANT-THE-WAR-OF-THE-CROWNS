@@ -15,10 +15,13 @@
  *   - Vane Garamov may offer private household counsel at Blackthorne Keep if invited, with ZERO office or command authority.
  */
 
-import { CANON_CHARACTERS } from './canon-data.js';
+import { CANON_CHARACTERS, POLITIES } from './canon-data.js';
 import { computeAllElectorBreakdowns } from './political-registry.js';
 import { recordPrincipalMemory, PERSISTENT_PRINCIPAL_IDS } from './persistent-npc-memory.js';
 import { storyCardBridge } from './story-card-bridge.js';
+import { applyTreasuryDelta } from './economy.js';
+import { arePolitiesAtWar } from './territorial-engine.js';
+import { appendCausalEvent } from './living-realm.js';
 
 const ELECTOR_DEMAND_SPECS = Object.freeze({
   goldmere_elector: {
@@ -526,3 +529,478 @@ export function castGreatGatheringRollCall(sim, options = {}) {
     recognized: summit.quorumMet
   };
 }
+
+export const ALLIED_VASSAL_COMMANDERS = Object.freeze([
+  {
+    id: 'cedric_ravenshield',
+    name: 'Marshal Cedric Ravenshield',
+    rank: 'Field Marshal of the Black Banner',
+    polityId: 'garamov_domain',
+    polityName: 'Garamov Domain',
+    seatId: 'blackthorne_keep',
+    seatName: 'Blackthorne Keep',
+    specialty: 'Alpine Bastion & Cadre Drill',
+    troops: 420,
+    etaDays: 0,
+    summonCostSM: 0,
+    doctrineBonus: '+12% Black Banner Fortification & Winter Cohesion',
+    summary: 'Commands the central Blackthorne cadre directly beneath Grand Duke Eldar Garamov.'
+  },
+  {
+    id: 'togrul_garamov',
+    name: 'Lord Togrul Garamov',
+    rank: 'Captain of the Grey Watch',
+    polityId: 'garamov_domain',
+    polityName: 'Garamov Domain',
+    seatId: 'frostgate',
+    seatName: 'Frostgate Citadel',
+    specialty: '565 km Frontier Reconnaissance',
+    troops: 260,
+    etaDays: 1,
+    summonCostSM: 120,
+    doctrineBonus: '+18% Frontier Watch Station Intercept & Cairn Security',
+    summary: 'Guards the northern Frostgate pass and 31 boundary watch stations along the closed frontier.'
+  },
+  {
+    id: 'lucien_moreau',
+    name: 'Lord Lucien Moreau',
+    rank: 'Vanguard Quartermaster & Warden Captain',
+    polityId: 'garamov_domain',
+    polityName: 'Garamov Domain',
+    seatId: 'blackthorne_keep',
+    seatName: 'Blackthorne Keep',
+    specialty: 'Convoy Escort & Siege Logistics',
+    troops: 180,
+    etaDays: 0,
+    summonCostSM: 0,
+    doctrineBonus: '-15% Winter Grain Spoilage on Alpine Supply Trains',
+    summary: 'Coordinates armed grain escorts and mountain baggage trains from Blackthorne Keep.'
+  },
+  {
+    id: 'valric_thornwall',
+    name: 'Vanguard-Lord Valric Thornwall',
+    rank: 'Marshal of the Northern Spear-Ban',
+    polityId: 'garam',
+    polityName: 'Garam Empire',
+    seatId: 'rimegard',
+    seatName: 'Rimegard',
+    specialty: 'Winter Heavy Pike & Mountain Columns',
+    troops: 680,
+    etaDays: 2,
+    summonCostSM: 280,
+    doctrineBonus: '+15% Shock Resistance in Snow & Pass Engagements',
+    summary: 'Veteran northern spear-captain operating under Garam Compact military reciprocity.'
+  },
+  {
+    id: 'sorin_blackwater',
+    name: 'Voivode-Captain Sorin Blackwater',
+    rank: 'Commander of the Border Lancers',
+    polityId: 'marcher',
+    polityName: 'Marcher Principalities',
+    seatId: 'blackfen',
+    seatName: 'Blackfen Causeway',
+    specialty: 'Bridgehead & Screening Cavalry',
+    troops: 540,
+    etaDays: 3,
+    summonCostSM: 240,
+    doctrineBonus: '+20% River Crossing Recon & Counter-Raiding Mobility',
+    summary: 'Leads hard-riding border lancers sworn to screen northern river approaches against Hollow Crown raids.'
+  },
+  {
+    id: 'boren_kael',
+    name: 'Castellan Boren Kael',
+    rank: 'Master of Siege Works',
+    polityId: 'valedorn',
+    polityName: 'High Crown of Valedorn',
+    seatId: 'greybridge',
+    seatName: 'Greybridge',
+    specialty: 'Stone Bastions & River Batteries',
+    troops: 390,
+    etaDays: 2,
+    summonCostSM: 210,
+    doctrineBonus: '+22% Siege Defence & Crossing Fortification Speed',
+    summary: 'Specialist engineer-captain versed in masonry repair and fortified stone causeways.'
+  },
+  {
+    id: 'astrid_kelp_eye',
+    name: 'Captain Astrid Kelp-Eye',
+    rank: 'Mist-Pilot & Coastal Scout',
+    polityId: 'skeld',
+    polityName: 'Empire of Skeld',
+    seatId: 'reefwatch_shoal',
+    seatName: 'Reefwatch Shoal',
+    specialty: 'Coastal Supply & Storm Navigation',
+    troops: 310,
+    etaDays: 4,
+    summonCostSM: 260,
+    doctrineBonus: '+15% Maritime Supply Escort & Fog Ambush Prevention',
+    summary: 'Commands swift coastal longships capable of landing winter provisions past blockades.'
+  },
+  {
+    id: 'gideon_frost',
+    name: 'Warden-Knight Gideon Frost',
+    rank: 'Prelate-Captain of the Ridge',
+    polityId: 'avarran',
+    polityName: 'Avarran Empire',
+    seatId: 'highpass_crag',
+    seatName: 'Highpass Crag',
+    specialty: 'High-Altitude Beacon & Ridge Defence',
+    troops: 450,
+    etaDays: 3,
+    summonCostSM: 290,
+    doctrineBonus: '+16% Mountain Pass Defence & Night Watch Signal Relay',
+    summary: 'Highland veteran who relays winter signal fires across the northern granite passes.'
+  }
+]);
+
+export const STRATEGIC_MILITARY_DIRECTIVES = Object.freeze([
+  {
+    id: 'frontier_watch_patrol',
+    name: 'Seal the 565 km Frontier Watch',
+    category: 'Frontier Security',
+    costSM: 180,
+    durationDays: 14,
+    readinessBonus: 8,
+    summary: 'Deploy rotating paired patrols across all 121 pillars, 387 cairns, and 31 watch stations to choke unauthorized crossings.',
+    effectLabel: '+8 Frontier Security · Immediate Interception Readiness (14d)'
+  },
+  {
+    id: 'grain_convoy_escort',
+    name: 'Armed Grain Convoy Escort',
+    category: 'Winter Logistics',
+    costSM: 220,
+    durationDays: 14,
+    readinessBonus: 6,
+    summary: 'Assign Black Banner outriders to escort winter grain wagons along Goldmere–Blackthorne arteries before heavy snows.',
+    effectLabel: '+45 t Secured Winter Reserve · -25% Bandit Interdiction (14d)'
+  },
+  {
+    id: 'frostgate_fortification',
+    name: 'Reinforce Frostgate & Greybridge Approaches',
+    category: 'Fortification',
+    costSM: 320,
+    durationDays: 21,
+    readinessBonus: 12,
+    summary: 'Pre-position timber palisades, ballista bolts, and heated brazier oil along Frostgate Pass and the Greybridge approaches.',
+    effectLabel: '+12 Bastion Defence · +6 Garrison Cohesion (21d)'
+  },
+  {
+    id: 'black_banner_drill',
+    name: 'Winter Nightfall Cadre Drill',
+    category: 'Force Readiness',
+    costSM: 150,
+    durationDays: 10,
+    readinessBonus: 10,
+    summary: 'Conduct disciplined dawn-watch forced marches and shield-wall drills under Eldar Garamov’s personal standard.',
+    effectLabel: '+10 Cadre Drill · +5 Black Banner Morale (10d)'
+  },
+  {
+    id: 'river_corridor_interdiction',
+    name: 'Ordel-Blackfen Corridor Screen',
+    category: 'Reconnaissance',
+    costSM: 260,
+    durationDays: 14,
+    readinessBonus: 9,
+    summary: 'Establish forward courier relays and picket scouts watching Blackfen Causeway and southern troop columns.',
+    effectLabel: '+20% Courier Interception · Early Column Sighting (14d)'
+  },
+  {
+    id: 'winter_forage_reserve',
+    name: 'Quartermaster Winter Forage & Remounts',
+    category: 'Sustainment',
+    costSM: 290,
+    durationDays: 21,
+    readinessBonus: 7,
+    summary: 'Purchase salted meat, horseflesh remounts, and wool cloaks across the ten resident strata under strict weighbridge audit.',
+    effectLabel: '-20% March Attrition · +15% Reserve Remounts (21d)'
+  }
+]);
+
+export function createInitialWarCouncilState() {
+  return {
+    summonedCommanders: {},
+    activeDirectives: {},
+    directiveHistory: []
+  };
+}
+
+export function ensureWarCouncilState(state) {
+  if (!state || typeof state !== 'object') return createInitialWarCouncilState();
+  if (!state.livingRealm || typeof state.livingRealm !== 'object') {
+    state.livingRealm = {};
+  }
+  const wc = state.livingRealm.warCouncil;
+  if (!wc || typeof wc !== 'object') {
+    state.livingRealm.warCouncil = createInitialWarCouncilState();
+    return state.livingRealm.warCouncil;
+  }
+  if (!wc.summonedCommanders || typeof wc.summonedCommanders !== 'object') wc.summonedCommanders = {};
+  if (!wc.activeDirectives || typeof wc.activeDirectives !== 'object') wc.activeDirectives = {};
+  if (!Array.isArray(wc.directiveHistory)) wc.directiveHistory = [];
+  return wc;
+}
+
+export function buildWarCouncilCommandView(state) {
+  const wc = ensureWarCouncilState(state);
+  const treasurySM = Number(state?.economy?.treasurySM ?? 0);
+  const currentDay = Number(state?.meta?.totalDaysElapsed || 0) + 1;
+  const activeWars = Array.isArray(state?.livingRealm?.activeWars) ? state.livingRealm.activeWars : [];
+
+  const commanders = ALLIED_VASSAL_COMMANDERS.map((spec) => {
+    const rec = wc.summonedCommanders[spec.id] || null;
+    const atWarWithPolity = spec.polityId !== 'garamov_domain' && typeof arePolitiesAtWar === 'function'
+      ? arePolitiesAtWar(state, 'garamov_domain', spec.polityId)
+      : false;
+    const status = rec?.status || 'available';
+    const canSummon = status === 'available' && !atWarWithPolity && treasurySM >= spec.summonCostSM;
+    let blockedReason = null;
+    if (atWarWithPolity) blockedReason = `At war with ${spec.polityName}`;
+    else if (status !== 'available') blockedReason = status === 'present' ? 'Present at War Council' : `En route (${rec?.etaRemainingDays || 0}d)`;
+    else if (treasurySM < spec.summonCostSM) blockedReason = `Requires ${spec.summonCostSM} SM`;
+    return {
+      ...spec,
+      status,
+      atWarWithPolity,
+      canSummon,
+      blockedReason,
+      summonedDay: rec?.summonedDay || null,
+      etaRemainingDays: rec?.etaRemainingDays ?? spec.etaDays,
+      arrivedDay: rec?.arrivedDay || null
+    };
+  });
+
+  const directives = STRATEGIC_MILITARY_DIRECTIVES.map((spec) => {
+    const rec = wc.activeDirectives[spec.id] || null;
+    const active = Boolean(rec && rec.active !== false && Number(rec.remainingDays || 0) > 0);
+    const canIssue = !active && treasurySM >= spec.costSM;
+    let blockedReason = null;
+    if (active) blockedReason = `Active (${rec.remainingDays}d left)`;
+    else if (treasurySM < spec.costSM) blockedReason = `Requires ${spec.costSM} SM`;
+    return {
+      ...spec,
+      active,
+      canIssue,
+      blockedReason,
+      issuedDay: rec?.issuedDay || null,
+      remainingDays: rec?.remainingDays || 0
+    };
+  });
+
+  const presentCommanders = commanders.filter(c => c.status === 'present');
+  const enRouteCommanders = commanders.filter(c => c.status === 'en_route');
+  const activeDirectives = directives.filter(d => d.active);
+  const totalSummonedTroops = commanders
+    .filter(c => c.status === 'present' || c.status === 'en_route')
+    .reduce((acc, c) => acc + c.troops, 0);
+
+  return {
+    currentDay,
+    treasurySM,
+    activeWarCount: activeWars.length,
+    commanders,
+    directives,
+    presentCommanders,
+    enRouteCommanders,
+    activeDirectives,
+    totalSummonedTroops,
+    history: wc.directiveHistory.slice(-10).reverse()
+  };
+}
+
+export function summonVassalCommander(state, commanderId, options = {}) {
+  const wc = ensureWarCouncilState(state);
+  const spec = ALLIED_VASSAL_COMMANDERS.find(c => c.id === commanderId);
+  if (!spec) {
+    return { ok: false, reason: `Unknown allied vassal commander: ${commanderId || 'none'}.` };
+  }
+  const currentDay = Number(state?.meta?.totalDaysElapsed || 0) + 1;
+  if (spec.polityId !== 'garamov_domain' && arePolitiesAtWar(state, 'garamov_domain', spec.polityId)) {
+    return {
+      ok: false,
+      reason: `Cannot summon ${spec.name}: active state of war with ${spec.polityName} closes the Compact writ.`
+    };
+  }
+  const existing = wc.summonedCommanders[spec.id];
+  if (existing && (existing.status === 'present' || existing.status === 'en_route')) {
+    return {
+      ok: false,
+      reason: existing.status === 'present'
+        ? `${spec.name} is already seated at the Blackthorne War Council.`
+        : `${spec.name} is already en route (${existing.etaRemainingDays} day(s) remaining).`
+    };
+  }
+  const costSM = Math.max(0, Number(spec.summonCostSM || 0));
+  const treasurySM = Number(state?.economy?.treasurySM ?? 0);
+  if (costSM > 0 && treasurySM < costSM) {
+    return {
+      ok: false,
+      reason: `Insufficient treasury to dispatch courier & billeting silver for ${spec.name} (${costSM} SM required, ${Math.round(treasurySM)} SM available).`
+    };
+  }
+
+  if (costSM > 0 && state?.economy) {
+    applyTreasuryDelta(state.economy, -costSM);
+  }
+
+  const immediate = spec.etaDays <= 0;
+  const record = {
+    id: spec.id,
+    name: spec.name,
+    polityId: spec.polityId,
+    troops: spec.troops,
+    status: immediate ? 'present' : 'en_route',
+    summonedDay: currentDay,
+    etaRemainingDays: immediate ? 0 : spec.etaDays,
+    arrivedDay: immediate ? currentDay : null,
+    costSM
+  };
+  wc.summonedCommanders[spec.id] = record;
+  wc.directiveHistory.push({
+    type: 'summon_commander',
+    id: spec.id,
+    label: spec.name,
+    day: currentDay,
+    status: record.status,
+    costSM
+  });
+  if (wc.directiveHistory.length > 60) wc.directiveHistory.shift();
+
+  if (state?.livingRealm) {
+    appendCausalEvent(state, options.graph || null, {
+      type: 'WAR_COUNCIL_SUMMONS',
+      primaryEntityId: spec.id,
+      title: `Summoned ${spec.name} to Blackthorne War Council`,
+      summary: immediate
+        ? `${spec.name} (${spec.troops} troops) reported immediately to the Blackthorne War Council.`
+        : `Sealed War Council summons dispatched to ${spec.name} (${spec.troops} troops, ${spec.etaDays}-day ride from ${spec.seatName}).`,
+      originNodeId: spec.seatId || 'blackthorne_keep',
+      affectedDomains: ['politics', 'logistics'],
+      affectedEntities: ['garamov_domain', spec.polityId, spec.id],
+      stateMutations: [`livingRealm.warCouncil.summonedCommanders.${spec.id}.status=${record.status}`],
+      cooldownKey: `wc_summon_${spec.id}_d${currentDay}`
+    });
+  }
+
+  return {
+    ok: true,
+    commander: spec,
+    record,
+    message: immediate
+      ? `${spec.name} (${spec.troops} troops) took his seat at the Blackthorne War Council.`
+      : `Sealed summons dispatched to ${spec.name} (${spec.troops} troops; ETA ${spec.etaDays} day${spec.etaDays === 1 ? '' : 's'}).`
+  };
+}
+
+export function issueMilitaryDirective(state, directiveId, options = {}) {
+  const wc = ensureWarCouncilState(state);
+  const spec = STRATEGIC_MILITARY_DIRECTIVES.find(d => d.id === directiveId);
+  if (!spec) {
+    return { ok: false, reason: `Unknown strategic military directive: ${directiveId || 'none'}.` };
+  }
+  const currentDay = Number(state?.meta?.totalDaysElapsed || 0) + 1;
+  const existing = wc.activeDirectives[spec.id];
+  if (existing && existing.active !== false && Number(existing.remainingDays || 0) > 0) {
+    return {
+      ok: false,
+      reason: `Directive "${spec.name}" is already active (${existing.remainingDays} day(s) remaining).`
+    };
+  }
+  const costSM = Math.max(0, Number(spec.costSM || 0));
+  const treasurySM = Number(state?.economy?.treasurySM ?? 0);
+  if (costSM > 0 && treasurySM < costSM) {
+    return {
+      ok: false,
+      reason: `Insufficient treasury to execute "${spec.name}" (${costSM} SM required, ${Math.round(treasurySM)} SM available).`
+    };
+  }
+
+  if (costSM > 0 && state?.economy) {
+    applyTreasuryDelta(state.economy, -costSM);
+  }
+
+  if (spec.id === 'grain_convoy_escort' && state?.economy) {
+    const cap = Number(state.economy.grainCapT || 3400);
+    state.economy.grainStoresT = Math.min(cap, Number(state.economy.grainStoresT || 0) + 45);
+  } else if (spec.id === 'black_banner_drill' && state?.logistics?.blackBanner) {
+    state.logistics.blackBanner.morale = Math.min(100, Number(state.logistics.blackBanner.morale || 78) + 5);
+  }
+
+  const record = {
+    id: spec.id,
+    name: spec.name,
+    category: spec.category,
+    active: true,
+    issuedDay: currentDay,
+    durationDays: spec.durationDays,
+    remainingDays: spec.durationDays,
+    costSM,
+    effectLabel: spec.effectLabel
+  };
+  wc.activeDirectives[spec.id] = record;
+  wc.directiveHistory.push({
+    type: 'military_directive',
+    id: spec.id,
+    label: spec.name,
+    day: currentDay,
+    status: 'active',
+    costSM
+  });
+  if (wc.directiveHistory.length > 60) wc.directiveHistory.shift();
+
+  if (state?.livingRealm) {
+    appendCausalEvent(state, options.graph || null, {
+      type: 'STRATEGIC_MILITARY_DIRECTIVE',
+      primaryEntityId: spec.id,
+      title: `Strategic Directive: ${spec.name}`,
+      summary: `${spec.summary} (${spec.effectLabel}).`,
+      originNodeId: 'blackthorne_keep',
+      affectedDomains: ['logistics', 'politics'],
+      affectedEntities: ['garamov_domain', spec.id],
+      stateMutations: [`livingRealm.warCouncil.activeDirectives.${spec.id}.active=true`],
+      cooldownKey: `wc_directive_${spec.id}_d${currentDay}`
+    });
+  }
+
+  return {
+    ok: true,
+    directive: spec,
+    record,
+    message: `Issued Strategic Directive: ${spec.name} (${spec.durationDays} days · -${costSM} SM).`
+  };
+}
+
+export function tickWarCouncilDaily(state) {
+  const wc = ensureWarCouncilState(state);
+  const currentDay = Number(state?.meta?.totalDaysElapsed || 0) + 1;
+  const events = [];
+
+  for (const [id, rec] of Object.entries(wc.summonedCommanders)) {
+    if (!rec || rec.status !== 'en_route') continue;
+    rec.etaRemainingDays = Math.max(0, Number(rec.etaRemainingDays || 0) - 1);
+    if (rec.etaRemainingDays <= 0) {
+      rec.status = 'present';
+      rec.arrivedDay = currentDay;
+      events.push({
+        type: 'commander_arrived',
+        id,
+        text: `${rec.name} (${rec.troops} troops) arrived at Blackthorne Keep and entered the War Council.`
+      });
+    }
+  }
+
+  for (const [id, rec] of Object.entries(wc.activeDirectives)) {
+    if (!rec || rec.active === false) continue;
+    rec.remainingDays = Math.max(0, Number(rec.remainingDays || 0) - 1);
+    if (rec.remainingDays <= 0) {
+      rec.active = false;
+      events.push({
+        type: 'directive_expired',
+        id,
+        text: `Strategic military directive "${rec.name}" completed its ${rec.durationDays}-day operational term.`
+      });
+    }
+  }
+
+  return events;
+}
+

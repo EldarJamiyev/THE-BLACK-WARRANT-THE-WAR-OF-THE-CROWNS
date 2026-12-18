@@ -38,7 +38,7 @@ import {
   SOUNDSCAPE_PRESETS,
   SOUNDSCAPE_LAYER_SPECS
 } from './audio.js';
-import { COUNCIL_STANCES } from './war-council-engine.js';
+import { COUNCIL_STANCES, buildWarCouncilCommandView } from './war-council-engine.js';
 import { TREATY_CLAUSE_CATALOG, evaluateTreatyAcceptance } from './treaty-engine.js';
 import {
   selectTerritorialStatus,
@@ -1021,23 +1021,106 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
   `;
 }
 
-export function renderWarCouncilHTML(councilData = null, isLoading = false) {
+export function renderWarCouncilHTML(councilData = null, isLoading = false, sim = null) {
   const responses = councilData?.responses || [];
   const rebuttals = councilData?.rebuttals || [];
   const arbitration = councilData?.arbitration || null;
+  const cmdView = sim?.state ? buildWarCouncilCommandView(sim.state) : null;
   return `
-    <div class="settlement-hub" role="dialog" aria-label="Blackthorne War Council Roundtable" style="max-width:980px">
+    <div class="settlement-hub" role="dialog" aria-label="Blackthorne War Council Roundtable" style="max-width:1040px" data-testid="war-council-modal">
       <div class="settlement-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.factions.warCouncil))}" alt="War Council">
         <div class="settlement-banner-overlay">
           <div>
-            <h2>Blackthorne Keep — Multi-Round War Council</h2>
-            <small style="color:#d6ceb8">Round 1 Positions · Round 2 Cross-Rebuttals · Round 3 Sovereign Arbitration</small>
+            <h2>Blackthorne Keep — War Council &amp; Command Deck</h2>
+            <small style="color:#d6ceb8">Summon Allied Vassal Commanders · Issue Strategic Directives · 3-Round Roundtable</small>
           </div>
           <button type="button" class="cmd-btn" data-action="close-modal">Adjourn [Esc]</button>
         </div>
       </div>
       <div class="settlement-content" style="display:flex;flex-direction:column;gap:12px;padding:16px">
+        ${cmdView ? `
+          <section class="wc-command-deck" data-testid="war-council-command-deck" aria-label="Allied Vassal Commanders and Strategic Military Directives">
+            <div class="wc-deck-summary">
+              <div class="wc-summary-chips">
+                <span class="wc-summary-chip">Present Commanders: <strong>${cmdView.presentCommanders.length}</strong></span>
+                <span class="wc-summary-chip">En Route: <strong>${cmdView.enRouteCommanders.length}</strong></span>
+                <span class="wc-summary-chip">Active Directives: <strong>${cmdView.activeDirectives.length}</strong></span>
+                <span class="wc-summary-chip">Allied Troops Mustered: <strong>${cmdView.totalSummonedTroops.toLocaleString()}</strong></span>
+                <span class="wc-summary-chip">Treasury: <strong class="tabular">${Math.round(cmdView.treasurySM).toLocaleString()} SM</strong></span>
+              </div>
+              <small style="color:var(--ink-muted)">Day ${cmdView.currentDay} · Blackthorne Keep Command Authority</small>
+            </div>
+            <div class="wc-deck-columns">
+              <div class="wc-deck-panel">
+                <div class="wc-panel-head">
+                  <strong>Allied Vassal Commanders</strong>
+                  <small>Summon banner marshals &amp; compact allies</small>
+                </div>
+                <div class="wc-card-grid">
+                  ${cmdView.commanders.map(cmdr => {
+                    const statusLabel = cmdr.status === 'present'
+                      ? 'Seated in Council'
+                      : (cmdr.status === 'en_route' ? `En Route (${cmdr.etaRemainingDays}d)` : (cmdr.etaDays === 0 ? 'Immediate' : `${cmdr.etaDays}d Ride`));
+                    return `
+                      <div class="wc-cmd-card is-${esc(cmdr.status)}" data-commander-card="${esc(cmdr.id)}">
+                        <div class="wc-card-top">
+                          <strong>${esc(cmdr.name)}</strong>
+                          <span class="wc-status-badge status-${esc(cmdr.status)}">${esc(statusLabel)}</span>
+                        </div>
+                        <small class="wc-card-meta">${esc(cmdr.rank)} · ${esc(cmdr.polityName)} (${esc(cmdr.seatName)})</small>
+                        <div class="wc-card-stats">
+                          <span>⚔ ${cmdr.troops.toLocaleString()} Troops</span>
+                          <span>${cmdr.summonCostSM > 0 ? `${cmdr.summonCostSM} SM` : 'No Billet Cost'}</span>
+                        </div>
+                        <small class="wc-card-bonus">${esc(cmdr.doctrineBonus)}</small>
+                        <button type="button"
+                          class="cmd-btn ${cmdr.canSummon ? 'gold' : ''}"
+                          data-action="summon-vassal-commander"
+                          data-commander-id="${esc(cmdr.id)}"
+                          data-testid="summon-commander-${esc(cmdr.id)}"
+                          ${cmdr.canSummon ? '' : 'disabled'}>
+                          ${cmdr.status === 'present'
+                            ? '✓ Seated in War Council'
+                            : (cmdr.status === 'en_route'
+                              ? `Courier Dispatched (${cmdr.etaRemainingDays}d)`
+                              : (cmdr.atWarWithPolity ? `Blocked: ${esc(cmdr.blockedReason)}` : `Summon Commander${cmdr.summonCostSM > 0 ? ` (${cmdr.summonCostSM} SM)` : ''}`))}
+                        </button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+              <div class="wc-deck-panel">
+                <div class="wc-panel-head">
+                  <strong>Strategic Military Directives</strong>
+                  <small>Execute theatre orders &amp; winter logistics</small>
+                </div>
+                <div class="wc-card-grid">
+                  ${cmdView.directives.map(dir => `
+                    <div class="wc-dir-card ${dir.active ? 'is-active' : ''}" data-directive-card="${esc(dir.id)}">
+                      <div class="wc-card-top">
+                        <strong>${esc(dir.name)}</strong>
+                        <span class="wc-status-badge ${dir.active ? 'status-present' : 'status-available'}">${dir.active ? `Active (${dir.remainingDays}d)` : `${dir.durationDays}d Term`}</span>
+                      </div>
+                      <small class="wc-card-meta">${esc(dir.category)} · ${dir.costSM} SM</small>
+                      <small class="wc-card-bonus">${esc(dir.effectLabel)}</small>
+                      <p class="wc-card-summary">${esc(dir.summary)}</p>
+                      <button type="button"
+                        class="cmd-btn ${dir.canIssue ? 'gold' : ''}"
+                        data-action="issue-military-directive"
+                        data-directive-id="${esc(dir.id)}"
+                        data-testid="issue-directive-${esc(dir.id)}"
+                        ${dir.canIssue ? '' : 'disabled'}>
+                        ${dir.active ? `✓ Active (${dir.remainingDays}d left)` : `Issue Directive (${dir.costSM} SM)`}
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+        ` : ''}
         <form id="warCouncilForm" class="parley-chat-form">
           <input id="warCouncilInput" type="text" placeholder="Pose a strategic question to your Inner Circle (e.g. Blackfen Bridge, Winter Grain, Rovan's envoy)…" ${isLoading ? 'disabled' : ''}>
           <button type="submit" class="cmd-btn gold" ${isLoading ? 'disabled' : ''}>Convene Round 1</button>

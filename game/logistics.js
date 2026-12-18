@@ -363,7 +363,7 @@ export function tickLogisticsHourly(logistics) {
  * - Winter cold attrition (mitigated -50% by Frontier Winter Cloak)
  * - Reservist economic-strain tracker (>30 days disrupts farms/mines)
  */
-export function tickLogisticsDaily(logistics, economy, isWinter = false, isMountain = false, skillMods = {}, territorialControl = null) {
+export function tickLogisticsDaily(logistics, economy, isWinter = false, isMountain = false, skillMods = {}, territorialStateOrControl = null) {
   const bb = logistics.blackBanner;
   const df = logistics.domainForces;
   const pp = logistics.playerParty;
@@ -375,8 +375,13 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
   const dailyFodderNeedT = (activeAnimals * 4.5) / 1000;
 
   const partyNodeId = pp.locationId || pp.currentNodeId;
-  const liveDepots = territorialControl
-    ? resolveFriendlyDepots({ territorialControl }, 'garamov_domain')
+  const depotSource = territorialStateOrControl
+    ? ((territorialStateOrControl.livingRealm || territorialStateOrControl.territorialControl)
+        ? territorialStateOrControl
+        : { territorialControl: territorialStateOrControl })
+    : null;
+  const liveDepots = depotSource
+    ? resolveFriendlyDepots(depotSource, 'garamov_domain')
     : FRIENDLY_DEPOTS;
   const depotUnderSiege = Boolean(
     partyNodeId && (
@@ -384,11 +389,18 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
       || (logistics.activeSiege && logistics.activeSiege.active !== false && logistics.activeSiege.settlementId === partyNodeId)
     )
   );
-  const atFriendlyDepot = Boolean(
+  const stationedAtUnbesiegedLiveDepot = Boolean(
     partyNodeId
     && liveDepots.has(partyNodeId)
     && (!pp.route || pp.route.length === 0)
     && !depotUnderSiege
+  );
+  if (stationedAtUnbesiegedLiveDepot && pp.supplyLineIntact === false) {
+    pp.supplyLineIntact = true;
+    pp.supplyCutReason = null;
+  }
+  const atFriendlyDepot = Boolean(
+    stationedAtUnbesiegedLiveDepot
     && pp.supplyLineIntact !== false
   );
   const maxSafeFieldDays = isWinter ? 18 : 30;

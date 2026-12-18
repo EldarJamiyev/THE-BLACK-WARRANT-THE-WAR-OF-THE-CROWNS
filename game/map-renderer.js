@@ -322,6 +322,38 @@ export function computeResponsiveZoomLimits(canvasWidth, canvasHeight) {
   };
 }
 
+/**
+ * Pure camera clamping helper that keeps the viewport strictly inside [0..worldWidth] × [0..worldHeight]
+ * based on half-viewport world extents (or centers on the axis when zoomed out beyond world size).
+ */
+export function computeClampedCamera({
+  camX,
+  camY,
+  scale,
+  viewportWidth,
+  viewportHeight,
+  worldWidth = WORLD_WIDTH,
+  worldHeight = WORLD_HEIGHT
+} = {}) {
+  const safeScale = Math.max(0.01, Number(scale) || 0.25);
+  const safeViewW = Math.max(240, Number(viewportWidth) || 1280);
+  const safeViewH = Math.max(240, Number(viewportHeight) || 720);
+  const safeWorldW = Math.max(1, Number(worldWidth) || WORLD_WIDTH);
+  const safeWorldH = Math.max(1, Number(worldHeight) || WORLD_HEIGHT);
+
+  const halfW = (safeViewW * 0.5) / safeScale;
+  const halfH = (safeViewH * 0.5) / safeScale;
+
+  const clampedX = halfW * 2 >= safeWorldW
+    ? safeWorldW * 0.5
+    : Math.max(halfW, Math.min(safeWorldW - halfW, Number.isFinite(camX) ? camX : safeWorldW * 0.5));
+  const clampedY = halfH * 2 >= safeWorldH
+    ? safeWorldH * 0.5
+    : Math.max(halfH, Math.min(safeWorldH - halfH, Number.isFinite(camY) ? camY : safeWorldH * 0.5));
+
+  return { camX: clampedX, camY: clampedY, halfW, halfH };
+}
+
 export class WorldMapRenderer {
   constructor(canvas, worldManifest, sim) {
     this.canvas = canvas;
@@ -842,6 +874,15 @@ export class WorldMapRenderer {
     };
   }
 
+  _getViewportDimensions(viewW = null, viewH = null) {
+    const rect = this.canvas?.getBoundingClientRect?.();
+    const fallbackW = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    const fallbackH = typeof window !== 'undefined' ? window.innerHeight : 720;
+    const w = Math.max(240, Number(viewW) || Number(rect?.width) || Number(this.canvas?.clientWidth) || fallbackW);
+    const h = Math.max(240, Number(viewH) || Number(rect?.height) || Number(this.canvas?.clientHeight) || fallbackH);
+    return { width: w, height: h };
+  }
+
   updateResponsiveLimits(viewW, viewH) {
     const limits = computeResponsiveZoomLimits(viewW, viewH);
     this.fitScale = limits.fitZoom;
@@ -850,6 +891,24 @@ export class WorldMapRenderer {
     this.tierLimits = limits.tiers;
     if (this.scale < this.minScale) this.scale = this.minScale;
     if (this.targetScale < this.minScale) this.targetScale = this.minScale;
+    const clamped = computeClampedCamera({
+      camX: this.camX,
+      camY: this.camY,
+      scale: this.scale,
+      viewportWidth: viewW,
+      viewportHeight: viewH
+    });
+    this.camX = clamped.camX;
+    this.camY = clamped.camY;
+    const clampedTarget = computeClampedCamera({
+      camX: this.targetCamX,
+      camY: this.targetCamY,
+      scale: this.targetScale,
+      viewportWidth: viewW,
+      viewportHeight: viewH
+    });
+    this.targetCamX = clampedTarget.camX;
+    this.targetCamY = clampedTarget.camY;
     return limits;
   }
 
@@ -864,11 +923,19 @@ export class WorldMapRenderer {
   }
 
   animateTo(worldX, worldY, targetScale = null) {
-    this.targetCamX = Math.max(0, Math.min(WORLD_WIDTH, worldX));
-    this.targetCamY = Math.max(0, Math.min(WORLD_HEIGHT, worldY));
     if (targetScale != null) {
       this.targetScale = Math.max(this.minScale, Math.min(this.maxScale, targetScale));
     }
+    const vp = this._getViewportDimensions();
+    const clamped = computeClampedCamera({
+      camX: worldX,
+      camY: worldY,
+      scale: this.targetScale || this.scale,
+      viewportWidth: vp.width,
+      viewportHeight: vp.height
+    });
+    this.targetCamX = clamped.camX;
+    this.targetCamY = clamped.camY;
     this.cameraAnimating = true;
   }
 
@@ -901,11 +968,19 @@ export class WorldMapRenderer {
       this.animateTo(worldX, worldY, targetScale);
       return;
     }
-    this.camX = Math.max(0, Math.min(WORLD_WIDTH, worldX));
-    this.camY = Math.max(0, Math.min(WORLD_HEIGHT, worldY));
     if (targetScale != null) {
       this.scale = Math.max(this.minScale, Math.min(this.maxScale, targetScale));
     }
+    const vp = this._getViewportDimensions();
+    const clamped = computeClampedCamera({
+      camX: worldX,
+      camY: worldY,
+      scale: this.scale,
+      viewportWidth: vp.width,
+      viewportHeight: vp.height
+    });
+    this.camX = clamped.camX;
+    this.camY = clamped.camY;
     this.targetCamX = this.camX;
     this.targetCamY = this.camY;
     this.targetScale = this.scale;
@@ -929,16 +1004,28 @@ export class WorldMapRenderer {
    * Cursor-anchored smooth wheel zoom using exponential damping inside render().
    */
   smoothZoomAt(factor, clientX, clientY) {
-    const rect = this.canvas.getBoundingClientRect();
-    const sx = clientX - rect.left;
-    const sy = clientY - rect.top;
+    const vp = this._getViewportDimensions();
+    const rect = this.canvas?.getBoundingClientRect?.();
+    const rectW = rect?.width > 0 ? rect.width : vp.width;
+    const rectH = rect?.height > 0 ? rect.height : vp.height;
+    const sx = clientX - (rect?.left || 0);
+    const sy = clientY - (rect?.top || 0);
     const baseScale = this.cameraAnimating ? this.targetScale : this.scale;
     const nextScale = Math.max(this.minScale, Math.min(this.maxScale, baseScale * factor));
-    const worldX = (sx - rect.width * 0.5) / this.scale + this.camX;
-    const worldY = (sy - rect.height * 0.5) / this.scale + this.camY;
+    const worldX = (sx - rectW * 0.5) / this.scale + this.camX;
+    const worldY = (sy - rectH * 0.5) / this.scale + this.camY;
     this.targetScale = nextScale;
-    this.targetCamX = Math.max(0, Math.min(WORLD_WIDTH, worldX - (sx - rect.width * 0.5) / nextScale));
-    this.targetCamY = Math.max(0, Math.min(WORLD_HEIGHT, worldY - (sy - rect.height * 0.5) / nextScale));
+    const rawTargetX = worldX - (sx - rectW * 0.5) / nextScale;
+    const rawTargetY = worldY - (sy - rectH * 0.5) / nextScale;
+    const clamped = computeClampedCamera({
+      camX: rawTargetX,
+      camY: rawTargetY,
+      scale: nextScale,
+      viewportWidth: rectW,
+      viewportHeight: rectH
+    });
+    this.targetCamX = clamped.camX;
+    this.targetCamY = clamped.camY;
     this.cameraAnimating = true;
   }
 
@@ -953,8 +1040,16 @@ export class WorldMapRenderer {
   }
 
   clampCamera() {
-    this.camX = Math.max(0, Math.min(WORLD_WIDTH, this.camX));
-    this.camY = Math.max(0, Math.min(WORLD_HEIGHT, this.camY));
+    const vp = this._getViewportDimensions();
+    const clamped = computeClampedCamera({
+      camX: this.camX,
+      camY: this.camY,
+      scale: this.scale,
+      viewportWidth: vp.width,
+      viewportHeight: vp.height
+    });
+    this.camX = clamped.camX;
+    this.camY = clamped.camY;
   }
 
   findSettlementNear(worldX, worldY) {

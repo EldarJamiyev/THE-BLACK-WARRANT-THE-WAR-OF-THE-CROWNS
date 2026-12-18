@@ -15,11 +15,17 @@
     body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 16% -15%,#382027 0,transparent 45%),radial-gradient(ellipse at 95% 10%,#252536 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.7 var(--font-ui,system-ui,-apple-system,"Segoe UI",sans-serif)}
     main{width:min(900px,100%);padding:clamp(22px,5vw,52px);border:1px solid #d4b36e55;border-radius:14px;background:linear-gradient(135deg,#181a22f5,#111319f5);box-shadow:0 25px 80px #0008}
     .eyebrow-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
-    .sigil{display:inline-flex;align-items:center;justify-content:center;font-size:44px;color:var(--gold);line-height:1;width:54px;height:54px;border-radius:8px;border:1px solid rgba(212,179,110,.28);background:radial-gradient(circle at 50% 42%,rgba(212,179,110,.16),rgba(20,23,32,.6) 72%);animation:sigilGoldenPulse 3.6s ease-in-out infinite;transition:transform 180ms cubic-bezier(.22,1,.36,1),filter 180ms ease,border-color 180ms ease;cursor:default;will-change:transform,filter}
-    .sigil:hover{transform:scale(1.07);border-color:rgba(241,223,178,.72);filter:drop-shadow(0 0 14px rgba(212,179,110,.55))}
+    .sigil{display:inline-flex;align-items:center;justify-content:center;font-size:44px;color:var(--gold);line-height:1;width:54px;height:54px;border-radius:8px;border:1px solid rgba(212,179,110,.28);background:radial-gradient(circle at 50% 42%,rgba(212,179,110,.16),rgba(20,23,32,.6) 72%);animation:sigilGoldenPulse 3.6s ease-in-out infinite;transition:transform 180ms cubic-bezier(.22,1,.36,1),filter 180ms ease,border-color 180ms ease,box-shadow 180ms ease;cursor:default;will-change:transform,filter}
+    .sigil:hover,.sigil:focus-visible{transform:scale(1.09);border-color:rgba(241,223,178,.84);animation:sigilFactionPulse 3.2s ease-in-out infinite}
     @keyframes sigilGoldenPulse{
       0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px rgba(212,179,110,.24))}
       50%{transform:scale(1.035);filter:drop-shadow(0 0 14px rgba(235,204,132,.48))}
+    }
+    @keyframes sigilFactionPulse{
+      0%,100%{transform:scale(1.06);border-color:#d4b36e;box-shadow:0 0 16px rgba(212,179,110,.45);filter:drop-shadow(0 0 14px rgba(212,179,110,.72)) hue-rotate(0deg)}
+      25%{transform:scale(1.1);border-color:#7aa9d6;box-shadow:0 0 18px rgba(122,169,214,.55);filter:drop-shadow(0 0 16px rgba(122,169,214,.78)) hue-rotate(14deg)}
+      50%{transform:scale(1.07);border-color:#e0604c;box-shadow:0 0 20px rgba(224,96,76,.55);filter:drop-shadow(0 0 18px rgba(224,96,76,.78)) hue-rotate(-14deg)}
+      75%{transform:scale(1.1);border-color:#67bd98;box-shadow:0 0 18px rgba(103,189,152,.55);filter:drop-shadow(0 0 16px rgba(103,189,152,.78)) hue-rotate(22deg)}
     }
     .eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--gold);font-weight:750}
     h1{margin:12px 0;font:clamp(34px,6.5vw,62px)/.98 var(--font-display,Georgia,"Times New Roman",serif);font-weight:600;letter-spacing:-.02em}
@@ -28,18 +34,31 @@
     .realm-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0}
     .realm-strip-divider{grid-column:1 / -1;display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
     .realm-strip-divider::before,.realm-strip-divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(212,179,110,.45),transparent)}
-    .realm{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:10px 10px 11px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,#ffffff06,#0d101899);color:inherit;font:inherit;cursor:pointer;transition:border-color 180ms cubic-bezier(.22,1,.36,1),background 180ms ease,transform 180ms cubic-bezier(.22,1,.36,1),box-shadow 180ms ease;will-change:transform}
+    .realm{--faction-color:#d4b36e;--faction-glow:#f3d488;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:10px 10px 11px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,#ffffff06,#0d101899);color:inherit;font:inherit;cursor:pointer;transition:border-color 180ms cubic-bezier(.22,1,.36,1),background 180ms ease,transform 180ms cubic-bezier(.22,1,.36,1),box-shadow 180ms ease;will-change:transform}
+    .realm[data-faction-trigger="garam"],.rival-crest-card[data-faction-trigger="garam"],.faction-crest-wrap[data-crest-polity="garam"]{--faction-color:#7aa9d6;--faction-glow:#dbe6f2}
+    .realm[data-faction-trigger="ashen"],.rival-crest-card[data-faction-trigger="ashen"],.faction-crest-wrap[data-crest-polity="ashen"]{--faction-color:#e0604c;--faction-glow:#f5c76b}
+    .realm[data-faction-trigger="steppe"],.rival-crest-card[data-faction-trigger="steppe"],.faction-crest-wrap[data-crest-polity="steppe"]{--faction-color:#e6a83a;--faction-glow:#f7dc84}
+    .realm[data-faction-trigger="avarran"],.rival-crest-card[data-faction-trigger="avarran"],.faction-crest-wrap[data-crest-polity="avarran"]{--faction-color:#98a9cb;--faction-glow:#ebe3cd}
+    .realm[data-faction-trigger="ordel"],.rival-crest-card[data-faction-trigger="ordel"],.faction-crest-wrap[data-crest-polity="ordel"]{--faction-color:#4eb59a;--faction-glow:#c2ece1}
+    .realm[data-faction-trigger="skeld"],.rival-crest-card[data-faction-trigger="skeld"],.faction-crest-wrap[data-crest-polity="skeld"]{--faction-color:#5ba5d9;--faction-glow:#a5d3ef}
+    .realm[data-faction-trigger="thornwald"],.rival-crest-card[data-faction-trigger="thornwald"],.faction-crest-wrap[data-crest-polity="thornwald"]{--faction-color:#68b473;--faction-glow:#e5d8b2}
+    .realm[data-faction-trigger="valedorn"],.rival-crest-card[data-faction-trigger="valedorn"],.faction-crest-wrap[data-crest-polity="valedorn"]{--faction-color:#f0c45c;--faction-glow:#fff1bf}
+    .faction-crest-wrap[data-crest-polity="garamov_domain"]{--faction-color:#c9a45c;--faction-glow:#f5e4b8}
     .realm--minor{padding:8px 8px 9px;background:linear-gradient(180deg,rgba(212,179,110,.05),rgba(11,14,22,.82));border-color:rgba(212,179,110,.22)}
-    .realm:hover{border-color:#e5c67d;background:linear-gradient(155deg,rgba(212,179,110,.16),rgba(24,28,38,.82));transform:translateY(-2px) scale(1.018);box-shadow:0 8px 22px rgba(0,0,0,.38),0 0 16px rgba(212,179,110,.18)}
+    .realm:hover,.realm:focus-visible{border-color:var(--faction-color);background:linear-gradient(155deg,rgba(212,179,110,.16),rgba(24,28,38,.86));transform:translateY(-2px) scale(1.022);box-shadow:0 8px 22px rgba(0,0,0,.42),0 0 18px var(--faction-color);animation:crestFactionPulse 2.1s ease-in-out infinite}
     .realm:active{transform:translateY(0) scale(.992)}
-    .realm:focus-visible{outline:2px solid #f4dfa9;outline-offset:2px;transform:translateY(-1px) scale(1.01)}
+    .realm:focus-visible{outline:2px solid #f4dfa9;outline-offset:2px}
     .realm-banner-svg{width:34px;height:44px;margin-bottom:6px;display:block;transform-origin:50% 4px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.55));animation:realmBannerSway 4.8s ease-in-out infinite;will-change:transform}
     .realm-banner-svg--minor{width:30px;height:39px;margin-bottom:4px}
     .realm:nth-child(4n+1) .realm-banner-svg{animation-delay:-0.4s}
     .realm:nth-child(4n+2) .realm-banner-svg{animation-delay:-1.3s}
     .realm:nth-child(4n+3) .realm-banner-svg{animation-delay:-2.5s}
     .realm:nth-child(4n) .realm-banner-svg{animation-delay:-3.6s}
-    .realm:hover .realm-banner-svg{filter:drop-shadow(0 6px 14px rgba(212,179,110,.38));animation-duration:2.6s}
+    .realm:hover .realm-banner-svg,.realm:focus-visible .realm-banner-svg{filter:drop-shadow(0 0 12px var(--faction-color)) drop-shadow(0 0 6px var(--faction-glow));animation-duration:2.4s}
+    @keyframes crestFactionPulse{
+      0%,100%{border-color:var(--faction-color,#d4b36e);box-shadow:0 8px 20px rgba(0,0,0,.42),0 0 12px var(--faction-color,rgba(212,179,110,.35))}
+      50%{border-color:var(--faction-glow,#f4dfa9);box-shadow:0 10px 26px rgba(0,0,0,.52),0 0 22px var(--faction-glow,rgba(244,223,169,.58))}
+    }
     @keyframes realmBannerSway{
       0%,100%{transform:rotate(-2.2deg) skewX(-1deg)}
       50%{transform:rotate(2.4deg) skewX(1.2deg)}
@@ -151,8 +170,8 @@
     .faction-choice{width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-left:4px solid transparent;border-radius:6px;background:#161a23;color:var(--ink);cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:10px;transition:border-color 150ms ease,background 150ms ease,transform 150ms ease}
     .faction-choice:hover{background:#1d222e;transform:translateX(2px)}
     .faction-choice[aria-selected="true"]{background:#231f17;border-color:#d4b36e90;color:#f7e8c1}
-    .faction-crest-wrap{position:relative;width:28px;height:30px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;cursor:help;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));transition:transform 150ms cubic-bezier(.22,1,.36,1),filter 150ms ease,box-shadow 150ms ease}
-    .faction-crest-wrap:hover,.faction-crest-wrap:focus-visible{transform:scale(1.12);filter:drop-shadow(0 0 8px rgba(226,194,120,.58));outline:1px solid rgba(241,223,178,.72);outline-offset:2px}
+    .faction-crest-wrap{--faction-color:#d4b36e;--faction-glow:#f3d488;position:relative;width:28px;height:30px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;cursor:help;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));transition:transform 150ms cubic-bezier(.22,1,.36,1),filter 150ms ease,box-shadow 150ms ease}
+    .faction-crest-wrap:hover,.faction-crest-wrap:focus-visible{transform:scale(1.15);filter:drop-shadow(0 0 10px var(--faction-color)) drop-shadow(0 0 4px var(--faction-glow));outline:1px solid var(--faction-glow);outline-offset:2px;animation:crestFactionPulse 1.9s ease-in-out infinite}
     .faction-crest-svg{width:26px;height:28px;display:block}
     .crest-tooltip{position:absolute;z-index:40;width:min(330px,calc(100vw - 44px));padding:11px 13px;border:1px solid #d4b36eb5;border-radius:8px;background:linear-gradient(160deg,#181c28fa,#0e1118fa);box-shadow:0 18px 44px rgba(0,0,0,.85),0 0 18px rgba(212,179,110,.18);color:var(--ink);font-size:12px;line-height:1.48;pointer-events:none;opacity:0;transform:translateY(4px) scale(.98);transition:opacity 140ms ease,transform 140ms cubic-bezier(.22,1,.36,1)}
     .crest-tooltip.visible{opacity:1;transform:translateY(0) scale(1)}
@@ -263,9 +282,107 @@
     .btn-bookmark-entry[aria-pressed="true"]{border-color:#efd28c;background:#302615;color:#ffefb8}
     .lore-empty{padding:18px 12px;color:var(--muted);font-size:12.5px;text-align:center}
 
+    /* Main Landing Page Header: Seven Rival Empires Heraldic Crest Bar */
+    .landing-hero-header{margin-bottom:22px}
+    .landing-header-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .btn-codex-header{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #d4b36e88;border-radius:4px;color:#f7e6bb;background:linear-gradient(180deg,#2a2315,#1b170f);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:border-color 160ms ease,background 160ms ease,transform 160ms ease,box-shadow 160ms ease}
+    .btn-codex-header:hover,.btn-codex-header[aria-expanded="true"]{border-color:#f3d790;background:linear-gradient(180deg,#382e1c,#241d12);box-shadow:0 0 16px rgba(212,179,110,.26);transform:translateY(-1px)}
+    .rival-header-panel{margin:16px 0 4px;padding:12px 13px 13px;border:1px solid rgba(212,179,110,.34);border-radius:9px;background:linear-gradient(160deg,rgba(25,29,40,.88),rgba(13,16,24,.94));box-shadow:inset 0 1px 0 rgba(255,244,210,.08)}
+    .rival-header-bar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    .rival-header-bar-title{font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);font-weight:750}
+    .rival-header-bar-sub{font-size:11px;color:var(--muted)}
+    .rival-empires-header-bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+    .rival-crest-card{--faction-color:#d4b36e;--faction-glow:#f3d488;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 5px 9px;border:1px solid rgba(212,179,110,.24);border-radius:7px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(11,14,22,.85));color:inherit;font:inherit;cursor:pointer;transition:transform 180ms cubic-bezier(.22,1,.36,1),border-color 180ms ease,background 180ms ease,box-shadow 180ms ease;will-change:transform}
+    .rival-crest-card:hover,.rival-crest-card:focus-visible{border-color:var(--faction-color);background:linear-gradient(160deg,rgba(212,179,110,.17),rgba(20,24,35,.94));transform:translateY(-3px) scale(1.03);box-shadow:0 10px 22px rgba(0,0,0,.46),0 0 20px var(--faction-color);animation:crestFactionPulse 2s ease-in-out infinite}
+    .rival-coa-wrap{position:relative;width:54px;height:62px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+    .rival-coa-svg{width:50px;height:60px;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.62));transform-origin:50% 14%;animation:rivalCrestBreath 5.2s ease-in-out infinite;will-change:transform}
+    .rival-crest-card:nth-child(odd) .rival-coa-svg{animation-delay:-0.9s}
+    .rival-crest-card:nth-child(3n) .rival-coa-svg{animation-delay:-2.1s}
+    .rival-crest-card:nth-child(5n) .rival-coa-svg{animation-delay:-3.4s}
+    .rival-crest-card:hover .rival-coa-svg,.rival-crest-card:focus-visible .rival-coa-svg{animation-duration:2.4s;filter:drop-shadow(0 0 14px var(--faction-color)) drop-shadow(0 0 6px var(--faction-glow))}
+    .rival-coa-sheen{transform-origin:center;animation:rivalSheenPulse 4.4s ease-in-out infinite}
+    .rival-badge-pin{position:absolute;right:-3px;bottom:1px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 5px rgba(0,0,0,.78));transition:transform 180ms ease}
+    .rival-crest-card:hover .rival-badge-pin{transform:scale(1.14) rotate(-4deg)}
+    .rival-badge-svg{width:22px;height:22px;display:block}
+    .rival-crest-name{display:block;font:650 11.5px/1.18 var(--font-display,Georgia,"Times New Roman",serif);color:#f3e1b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .rival-crest-cap{display:block;margin-top:2px;font-size:9.8px;line-height:1.2;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    @keyframes rivalCrestBreath{
+      0%,100%{transform:translateY(0) rotate(-1.3deg)}
+      50%{transform:translateY(-2.2px) rotate(1.3deg)}
+    }
+    @keyframes rivalSheenPulse{
+      0%,100%{opacity:.07}
+      50%{opacity:.22}
+    }
+
+    /* Interactive War Council Modal (Summon Allied Vassal Commanders & Issue Military Directives) */
+    .war-council-modal{width:min(1040px,100%);max-height:92vh;background:#12151d;border:1px solid #d4b36e88;border-radius:10px;box-shadow:0 30px 90px #000c;display:flex;flex-direction:column;overflow:hidden}
+    .wc-modal-body{padding:16px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+    .wc-status-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid rgba(212,179,110,.36);border-radius:7px;background:#161a24}
+    .wc-status-pills{display:flex;flex-wrap:wrap;gap:7px}
+    .wc-status-pill{padding:4px 9px;border:1px solid var(--line);border-radius:4px;background:#10141d;font-size:11.5px;color:#dfd6c3}
+    .wc-status-pill strong{color:#f4dfa9}
+    .wc-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .wc-section{display:flex;flex-direction:column;gap:8px;min-width:0}
+    .wc-section h3{margin:0;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+    .wc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .wc-card{padding:10px 11px;border:1px solid var(--line);border-radius:7px;background:#161b26;display:flex;flex-direction:column;gap:5px}
+    .wc-card.is-active{border-color:#74c48e88;background:#131f19}
+    .wc-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+    .wc-card-head strong{font:600 13px/1.25 Georgia,"Times New Roman",serif;color:#f4e3b8}
+    .wc-tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#202534;color:#d6d0c4;white-space:nowrap}
+    .wc-card.is-active .wc-tag{background:rgba(116,196,142,.18);color:#9de3b3}
+    .wc-meta{font-size:11px;color:var(--muted)}
+    .wc-effect{font-size:11.5px;color:#bfd5c5;line-height:1.35}
+    .wc-desc{margin:0;font-size:11.5px;color:#cfc7b8;line-height:1.4}
+    .wc-btn{margin-top:auto;padding:7px 10px;border:1px solid #d4b36e77;border-radius:4px;background:#231e14;color:#f6e6be;font:700 11.5px inherit;cursor:pointer;transition:border-color 140ms ease,background 140ms ease}
+    .wc-btn:hover:not(:disabled){border-color:#f2d58b;background:#322818}
+    .wc-btn:disabled{opacity:.65;cursor:default;border-color:#74c48e66;background:#17261e;color:#9de3b3}
+
+    /* Standalone Searchable Historical Codex & Political Glossary Drawer */
+    .codex-backdrop{position:fixed;inset:0;z-index:92;background:rgba(5,7,12,.76);opacity:0;pointer-events:none;transition:opacity 200ms ease}
+    .codex-backdrop.open{opacity:1;pointer-events:auto}
+    .codex-drawer{position:fixed;top:0;right:0;bottom:0;z-index:94;width:min(740px,100vw);background:#10131b;border-left:1px solid #d4b36e88;box-shadow:-26px 0 70px rgba(0,0,0,.88);display:flex;flex-direction:column;transform:translateX(102%);transition:transform 230ms cubic-bezier(.22,1,.36,1)}
+    .codex-drawer.open{transform:translateX(0)}
+    .codex-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#181c28,#131722)}
+    .codex-head h2{margin:0;font:600 20px/1.15 var(--font-display,Georgia,"Times New Roman",serif);color:#f4e2b8}
+    .codex-head-sub{margin-top:4px;font-size:12px;color:var(--muted)}
+    .codex-head-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .codex-stat-tag{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid rgba(212,179,110,.34);border-radius:4px;background:#1b202d;color:#ebd6a4;font-size:10.5px;font-weight:650}
+    .codex-controls{padding:11px 16px;border-bottom:1px solid var(--line);background:#131722;display:flex;flex-direction:column;gap:9px}
+    .codex-search-row{display:flex;align-items:center;gap:8px}
+    .codex-search-input{flex:1;min-width:0;padding:9px 12px;border:1px solid #d4b36e58;border-radius:4px;background:#0c0f16;color:var(--ink);font:13px inherit}
+    .codex-search-input:focus{outline:2px solid #e4c57f;outline-offset:1px;border-color:#f0d48d}
+    .codex-tabs{display:flex;flex-wrap:wrap;gap:6px}
+    .codex-tab{padding:6px 11px;border:1px solid var(--line);border-radius:4px;background:#171c28;color:#d0c9bb;font:650 11.5px inherit;cursor:pointer;transition:border-color 140ms ease,background 140ms ease,color 140ms ease}
+    .codex-tab:hover{border-color:#d4b36e88;color:#f4e3b8}
+    .codex-tab[aria-selected="true"]{border-color:#ebd08b;background:#2d2415;color:#fff0c4}
+    .codex-grid{display:grid;grid-template-columns:265px minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
+    .codex-list{border-right:1px solid var(--line);overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:5px;background:#0e1118}
+    .codex-item{width:100%;text-align:left;padding:9px 10px;border:1px solid transparent;border-radius:5px;background:transparent;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:background 140ms ease,border-color 140ms ease}
+    .codex-item:hover{background:#171c28;border-color:#ffffff1c}
+    .codex-item[aria-selected="true"]{background:#211d15;border-color:#d4b36e88}
+    .codex-item-code{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:750}
+    .codex-item-title{font:650 12.8px/1.28 Georgia,"Times New Roman",serif;color:#f3e4be}
+    .codex-item-snippet{font-size:11px;line-height:1.38;color:var(--muted)}
+    .codex-reader{overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px;background:#11151e}
+    .codex-reader-code{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:750}
+    .codex-reader h3{margin:0;font:600 22px/1.2 var(--font-display,Georgia,"Times New Roman",serif);color:#f7e8c2}
+    .codex-reader-sub{font-size:12.5px;color:#cbbd9a}
+    .codex-reader-summary{margin:0;padding:10px 12px;border-left:3px solid var(--gold);border-radius:0 5px 5px 0;background:#171c29;color:#ece4d4;font-size:13px;line-height:1.58}
+    .codex-reader-body{margin:0;font:13.8px/1.72 var(--font-prose,Georgia,"Times New Roman",serif);color:#dcd6c9;white-space:pre-line}
+    .codex-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .codex-kv div{padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:#151a26}
+    .codex-kv span{display:block;font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+    .codex-kv strong{display:block;margin-top:3px;font-size:12.5px;color:#f1dfb2}
+    .codex-reader-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
+
     @media (prefers-reduced-motion:reduce){
-      .sigil,.realm-banner-svg{animation:none}
-      .sigil,.realm,.realm-banner-svg,.faction-choice,.lore-drawer,a.primary,a.secondary,.btn-secondary,.btn-glossary-toggle{transition:none}
+      .sigil,.sigil:hover,.sigil:focus-visible,.realm:hover,.realm:focus-visible,.realm-banner-svg,.rival-crest-card:hover,.rival-crest-card:focus-visible,.rival-coa-svg,.rival-coa-sheen,.faction-crest-wrap:hover,.faction-crest-wrap:focus-visible{animation:none}
+      .sigil,.realm,.realm-banner-svg,.rival-crest-card,.rival-badge-pin,.faction-choice,.lore-drawer,.codex-drawer,.codex-backdrop,a.primary,a.secondary,.btn-secondary,.btn-glossary-toggle,.btn-codex-header{transition:none}
+    }
+    @media(max-width:860px){
+      .wc-columns,.wc-grid{grid-template-columns:1fr}
     }
 
     @media(max-width:760px){
@@ -300,40 +417,63 @@
       .realm-compare-cards,.realm-compare-values,.realm-compare-bars{grid-template-columns:1fr}
       .realm-compare-side.is-right{text-align:left}
       .realm-compare-bar-track.is-left{justify-content:flex-start}
+      .rival-empires-header-bar{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .codex-drawer{width:100vw;border-left:0}
+      .codex-grid{grid-template-columns:1fr;grid-template-rows:200px minmax(0,1fr)}
+      .codex-list{border-right:0;border-bottom:1px solid var(--line)}
+      .codex-kv{grid-template-columns:1fr}
     }
-    @media(max-width:560px){.realm-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){
+      .realm-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .rival-empires-header-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
   </style>
 </head>
 <body>
   <main>
-    <div class="sigil" aria-hidden="true">♜</div>
-    <div class="eyebrow-row">
-      <div class="eyebrow">The War of the Crowns · Valedorn Chronicle</div>
-      <div class="soundscape-controls">
-        <label for="soundscapePresetSelect" class="sr-only">Soundscape preset</label>
-        <select id="soundscapePresetSelect" class="soundscape-select" aria-label="Soundscape preset">
-          <option value="wind-and-lute">Wind &amp; Lute</option>
-          <option value="tavern">Tavern Ambience</option>
-          <option value="battle-drums">Distant Battle Drums</option>
-        </select>
-        <button type="button" id="toggleSoundscapeBtn" class="btn-soundscape" aria-pressed="false" aria-label="Toggle atmospheric medieval soundscape">
-          <span aria-hidden="true">♫</span>
-          <span id="soundscapeBtnLabel">Soundscape: Wind &amp; Lute (Off)</span>
-        </button>
-        <button type="button" id="toggleSoundscapeMixerBtn" class="btn-soundscape" aria-expanded="false" aria-controls="soundscapeCustomizer" aria-label="Tune individual soundscape layer volumes and frequencies">
-          Tune Mix
+    <header class="landing-hero-header" aria-label="The Black Warrant landing header and Seven Rival Empires heraldry">
+      <div class="landing-header-top">
+        <div class="sigil" aria-hidden="true">♜</div>
+        <button type="button" id="openHistoricalCodexBtn" class="btn-codex-header" aria-expanded="false" aria-controls="historicalCodexDrawer">
+          <span aria-hidden="true">⚖</span>
+          <span>Electors &amp; Frontier Codex</span>
         </button>
       </div>
-    </div>
-    <section id="soundscapeCustomizer" class="soundscape-customizer" aria-label="Soundscape Layer Volume and Frequency Controls" hidden>
-      <div class="soundscape-customizer-head">
-        <span class="soundscape-customizer-title">Independent Soundscape Layer Mixer · Volume &amp; Frequency</span>
-        <button type="button" id="resetSoundscapeLayersBtn" class="soundscape-customizer-reset">Reset Preset Defaults</button>
+      <div class="eyebrow-row">
+        <div class="eyebrow">The War of the Crowns · Valedorn Chronicle</div>
+        <div class="soundscape-controls">
+          <label for="soundscapePresetSelect" class="sr-only">Soundscape preset</label>
+          <select id="soundscapePresetSelect" class="soundscape-select" aria-label="Soundscape preset">
+            <option value="wind-and-lute">Wind &amp; Lute</option>
+            <option value="tavern">Tavern Ambience</option>
+            <option value="battle-drums">Distant Battle Drums</option>
+          </select>
+          <button type="button" id="toggleSoundscapeBtn" class="btn-soundscape" aria-pressed="false" aria-label="Toggle atmospheric medieval soundscape">
+            <span aria-hidden="true">♫</span>
+            <span id="soundscapeBtnLabel">Soundscape: Wind &amp; Lute (Off)</span>
+          </button>
+          <button type="button" id="toggleSoundscapeMixerBtn" class="btn-soundscape" aria-expanded="false" aria-controls="soundscapeCustomizer" aria-label="Tune individual soundscape layer volumes and frequencies">
+            Tune Mix
+          </button>
+        </div>
       </div>
-      <div id="soundscapeLayerGrid" class="soundscape-layer-grid"></div>
-    </section>
-    <h1>THE BLACK <span>WARRANT</span></h1>
-    <p class="lede">Seven empires, seven champions, one contested Lion Crown—and an ancient fortress whose history may change every realm.</p>
+      <section id="soundscapeCustomizer" class="soundscape-customizer" aria-label="Soundscape Layer Volume and Frequency Controls" hidden>
+        <div class="soundscape-customizer-head">
+          <span class="soundscape-customizer-title">Independent Soundscape Layer Mixer · Volume &amp; Frequency</span>
+          <button type="button" id="resetSoundscapeLayersBtn" class="soundscape-customizer-reset">Reset Preset Defaults</button>
+        </div>
+        <div id="soundscapeLayerGrid" class="soundscape-layer-grid"></div>
+      </section>
+      <h1>THE BLACK <span>WARRANT</span></h1>
+      <p class="lede">Seven empires, seven champions, one contested Lion Crown—and an ancient fortress whose history may change every realm.</p>
+      <section class="rival-header-panel" aria-label="Seven Rival Empires Coats of Arms and Heraldic Badges">
+        <div class="rival-header-bar-head">
+          <span class="rival-header-bar-title">Seven Rival Living Empires · Animated Coats of Arms &amp; Badge Emblems</span>
+          <span class="rival-header-bar-sub">Hover any crest to inspect blazon &amp; host · Click to open imperial dossier</span>
+        </div>
+        <div id="rivalEmpiresHeaderBar" class="rival-empires-header-bar" role="group" aria-label="Seven Rival Empires heraldic crests"></div>
+      </section>
+    </header>
     <div id="realmStrip" class="realm-strip" aria-label="Seven living empires, minor baronies, and knightly orders (hover or focus any crest to inspect heraldry and troops)">
       <button type="button" class="realm" data-faction-trigger="garam" data-realm-inspect="garam">
         <svg class="realm-banner-svg" viewBox="0 0 36 48" aria-hidden="true">
@@ -441,6 +581,8 @@
     <div class="actions">
       <a class="primary" href="./game.html">Play 2D Campaign ▸</a>
       <button type="button" id="openFactionModalBtn" class="btn-secondary">Inspect Factions &amp; Bonuses</button>
+      <button type="button" id="openWarCouncilModalBtn" class="btn-secondary" data-testid="open-war-council-modal-btn">⚔ War Council &amp; Directives</button>
+      <button type="button" id="openHistoricalCodexActionBtn" class="btn-secondary">Historical Codex &amp; Frontier Writs</button>
       <button type="button" id="openLoreGlossaryBtn" class="btn-secondary">Lore Index &amp; Glossary</button>
       <span class="quick-save-pair">
         <button type="button" id="quickSaveBtn" class="btn-secondary" title="Save campaign state to Quick Save slot">Quick Save</button>
@@ -452,6 +594,40 @@
     <div id="quickSaveStatus" class="quick-save-status" role="status" aria-live="polite"></div>
   </main>
   <div id="realmStripTooltip" class="realm-strip-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Searchable Historical Codex & Political Glossary Drawer (Seven Electors & House Garamov Closed Frontier Writs) -->
+  <div id="codexDrawerBackdrop" class="codex-backdrop" aria-hidden="true"></div>
+  <aside id="historicalCodexDrawer" class="codex-drawer" role="dialog" aria-modal="true" aria-labelledby="historicalCodexTitle" aria-hidden="true" tabindex="-1">
+    <header class="codex-head">
+      <div>
+        <h2 id="historicalCodexTitle">Historical Codex &amp; Political Glossary</h2>
+        <div id="codexResultCount" class="codex-head-sub">Seven Electors · House Garamov Closed Frontier Writs · Constitutional Glossary</div>
+        <div class="codex-head-badges">
+          <span class="codex-stat-tag">4 of 7 Electors Quorum</span>
+          <span class="codex-stat-tag">18,240 km² · 565.0 km Closed Frontier</span>
+          <span class="codex-stat-tag">121 Pillars · 387 Cairns · 31 Watch Stations</span>
+        </div>
+      </div>
+      <button type="button" id="closeHistoricalCodexBtn" class="btn-close-modal" aria-label="Close Historical Codex drawer">Close [Esc]</button>
+    </header>
+    <div class="codex-controls">
+      <div class="codex-search-row">
+        <label for="codexSearchInput" class="sr-only">Search Seven Electors, Closed Frontier Writs, and Political Glossary</label>
+        <input type="search" id="codexSearchInput" class="codex-search-input" placeholder="Search Seven Electors, 565.0 km sectors, P-116, Frostgate, Black Warrant, Compact…" aria-label="Search Historical Codex and Political Glossary">
+        <button type="button" id="clearCodexSearchBtn" class="lore-search-clear" hidden aria-label="Clear codex search">Clear</button>
+      </div>
+      <div id="codexCatTabs" class="codex-tabs" role="tablist" aria-label="Historical Codex categories">
+        <button type="button" class="codex-tab" role="tab" data-codex-cat="all" aria-selected="true">All Records</button>
+        <button type="button" class="codex-tab" role="tab" data-codex-cat="electors" aria-selected="false">Seven Electors</button>
+        <button type="button" class="codex-tab" role="tab" data-codex-cat="frontier_writs" aria-selected="false">Closed Frontier Writs</button>
+        <button type="button" class="codex-tab" role="tab" data-codex-cat="glossary" aria-selected="false">Political Glossary</button>
+      </div>
+    </div>
+    <div class="codex-grid">
+      <div id="codexEntryList" class="codex-list" role="listbox" aria-label="Matching codex entries"></div>
+      <div id="codexReaderPane" class="codex-reader" aria-live="polite"></div>
+    </div>
+  </aside>
 
   <!-- Interactive Faction Selector Modal + Integrated Lore Index & Searchable Glossary Drawer -->
   <div id="factionModalBackdrop" class="modal-backdrop" aria-hidden="true">
@@ -549,6 +725,42 @@
     </section>
   </div>
 
+  <!-- Interactive War Council Modal (Summon Allied Vassal Commanders & Issue Strategic Military Directives) -->
+  <div id="warCouncilModalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <section id="warCouncilModal" class="war-council-modal" role="dialog" aria-modal="true" aria-labelledby="warCouncilModalTitle" tabindex="-1">
+      <header class="faction-modal-head">
+        <div>
+          <h2 id="warCouncilModalTitle">Blackthorne War Council — Vassal Summons &amp; Strategic Directives</h2>
+          <div class="faction-modal-sub">Summon allied vassal commanders under the Compact and issue theatre military directives ahead of campaign launch.</div>
+        </div>
+        <div class="faction-modal-head-actions">
+          <button type="button" id="resetWarCouncilPlanBtn" class="btn-secondary">Reset Orders</button>
+          <button type="button" id="closeWarCouncilModalBtn" class="btn-close-modal" aria-label="Close War Council modal">Close [Esc]</button>
+        </div>
+      </header>
+      <div class="wc-modal-body">
+        <div id="landingWarCouncilSummary" class="wc-status-strip"></div>
+        <div class="wc-columns">
+          <section class="wc-section" aria-label="Allied Vassal Commanders">
+            <h3>Allied Vassal Commanders</h3>
+            <div id="landingWarCouncilCommanders" class="wc-grid"></div>
+          </section>
+          <section class="wc-section" aria-label="Strategic Military Directives">
+            <h3>Strategic Military Directives</h3>
+            <div id="landingWarCouncilDirectives" class="wc-grid"></div>
+          </section>
+        </div>
+      </div>
+      <footer class="faction-modal-foot">
+        <div class="faction-modal-sub">War Council mobilization orders persist locally and remain editable inside Blackthorne Keep.</div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button type="button" id="closeWarCouncilFootBtn" class="btn-close-modal">Return</button>
+          <a class="primary" href="./game.html?autostart=1&faction=garamov_domain">Launch Campaign with War Council ▸</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+
   <script type="module">
     import {
       POLITIES,
@@ -580,6 +792,18 @@
       renderMinorBannerSvg,
       buildRealmStripTooltipData
     } from './game/lore-glossary-utils.js';
+    import {
+      RIVAL_EMPIRE_CRESTS,
+      renderRivalEmpireCoatOfArmsSvg,
+      renderRivalEmpireBadgeSvg,
+      buildHistoricalCodexEntries,
+      filterAndHighlightCodexEntries,
+      formatCodexEntryText
+    } from './game/heraldry-codex-utils.js';
+    import {
+      ALLIED_VASSAL_COMMANDERS,
+      STRATEGIC_MILITARY_DIRECTIVES
+    } from './game/war-council-engine.js';
 
     const FACTION_DOSSIER_LORE = {
       garamov_domain: {
@@ -1092,7 +1316,7 @@
     function renderPolityCrestSvg(pol) {
       const spec = getPolityCrestMetadata(pol);
       return `
-        <span class="faction-crest-wrap" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(pol.name)} heraldic crest, troop composition, and dynastic history" data-crest-polity="${escapeHtml(pol.id)}">
+        <span class="faction-crest-wrap" tabindex="0" role="button" style="--faction-color:${escapeHtml(spec.trim || '#d4b36e')};--faction-glow:${escapeHtml(spec.field || '#f3d488')}" aria-label="Inspect ${escapeHtml(pol.name)} heraldic crest, troop composition, and dynastic history" data-crest-polity="${escapeHtml(pol.id)}">
           <svg class="faction-crest-svg" viewBox="0 0 24 26" role="img" aria-hidden="true">
             <path d="M3 3.2C3 2.4 3.6 2 4.4 2h15.2c.8 0 1.4.4 1.4 1.2v8.9c0 5.6-3.7 9.9-9 11.9-5.3-2-9-6.3-9-11.9V3.2z" fill="${escapeHtml(spec.field)}" stroke="${escapeHtml(spec.trim)}" stroke-width="1.5"/>
             <path d="M4.8 3.9h14.4v8.1c0 4.5-2.9 8-7.2 9.8-4.3-1.8-7.2-5.3-7.2-9.8V3.9z" fill="none" stroke="rgba(255,244,210,0.22)" stroke-width="0.75"/>
@@ -1764,6 +1988,7 @@
         <button
           type="button"
           class="realm realm--minor"
+          style="--faction-color:${escapeHtml(spec.trim || '#d4b36e')};--faction-glow:${escapeHtml(spec.accent || '#f5e4b8')}"
           data-realm-inspect="${escapeHtml(spec.id)}"
           ${spec.factionTriggerId ? `data-faction-trigger="${escapeHtml(spec.factionTriggerId)}"` : `data-lore-trigger="${escapeHtml(spec.loreEntryId)}"`}
           aria-label="${escapeHtml(spec.name)} — ${escapeHtml(spec.kind)} (${escapeHtml(spec.seatName)})">
@@ -2429,6 +2654,485 @@
 
     renderSoundscapeLayerControls();
     syncSoundscapeButton();
+
+    /* ── Main Landing Page Header: 7 Rival Empires Coats of Arms & Badges ── */
+    const rivalHeaderBarEl = document.getElementById('rivalEmpiresHeaderBar');
+    if (rivalHeaderBarEl) {
+      rivalHeaderBarEl.innerHTML = RIVAL_EMPIRE_CRESTS.map((spec) => `
+        <button type="button"
+          class="rival-crest-card"
+          style="--faction-color:${escapeHtml(spec.palette?.gem || '#d4b36e')};--faction-glow:${escapeHtml(spec.palette?.accent || '#f5e4b8')}"
+          data-rival-empire="${escapeHtml(spec.id)}"
+          data-faction-trigger="${escapeHtml(spec.polityId)}"
+          aria-label="${escapeHtml(spec.name)} — ${escapeHtml(spec.emblemTitle)} coat of arms and ${escapeHtml(spec.badgeTitle)} (${escapeHtml(spec.capital)})">
+          <span class="rival-coa-wrap">
+            ${renderRivalEmpireCoatOfArmsSvg(spec)}
+            <span class="rival-badge-pin" title="${escapeHtml(spec.badgeTitle)}">${renderRivalEmpireBadgeSvg(spec)}</span>
+          </span>
+          <span class="rival-crest-name">${escapeHtml(spec.shortName)}</span>
+          <span class="rival-crest-cap">${escapeHtml(spec.capital)}</span>
+        </button>
+      `).join('');
+
+      const showRivalHeaderTooltip = (btn) => {
+        const spec = RIVAL_EMPIRE_CRESTS.find(c => c.id === btn.dataset.rivalEmpire);
+        if (!spec || !realmStripTooltipEl) return;
+        realmStripTooltipEl.innerHTML = `
+          <div class="crest-tooltip-head">
+            <strong>${escapeHtml(spec.name)}</strong>
+            <span>${escapeHtml(spec.badgeTitle)}</span>
+          </div>
+          <div class="realm-strip-tooltip-meta">
+            <span><strong>Capital:</strong> ${escapeHtml(spec.capital)}</span>
+            <span><strong>Ruler:</strong> ${escapeHtml(spec.ruler)}</span>
+          </div>
+          <div class="crest-tooltip-block">
+            <em>Heraldic Blazon &amp; Motto</em>
+            <p>${escapeHtml(spec.blazon)} — “${escapeHtml(spec.motto)}”</p>
+          </div>
+          <div class="crest-tooltip-block">
+            <em>Standing Host</em>
+            <p>${escapeHtml(spec.strengthLabel)} · ${escapeHtml(spec.summary)}</p>
+          </div>
+          <div class="realm-strip-tooltip-hint">Click to inspect military dossier &amp; bonuses ▸</div>
+        `;
+        realmStripTooltipEl.classList.add('visible');
+        realmStripTooltipEl.setAttribute('aria-hidden', 'false');
+        const rect = btn.getBoundingClientRect();
+        const tipW = realmStripTooltipEl.offsetWidth || 340;
+        const tipH = realmStripTooltipEl.offsetHeight || 180;
+        const left = Math.max(12, Math.min(window.innerWidth - tipW - 12, rect.left + rect.width / 2 - tipW / 2));
+        const belowTop = rect.bottom + 10;
+        const top = belowTop + tipH <= window.innerHeight - 12 ? belowTop : Math.max(12, rect.top - tipH - 10);
+        realmStripTooltipEl.style.left = `${Math.round(left)}px`;
+        realmStripTooltipEl.style.top = `${Math.round(top)}px`;
+      };
+
+      const hideRivalHeaderTooltip = () => {
+        if (!realmStripTooltipEl) return;
+        realmStripTooltipEl.classList.remove('visible');
+        realmStripTooltipEl.setAttribute('aria-hidden', 'true');
+      };
+
+      rivalHeaderBarEl.addEventListener('pointerover', (e) => {
+        const card = e.target.closest('.rival-crest-card');
+        if (card) showRivalHeaderTooltip(card);
+      });
+      rivalHeaderBarEl.addEventListener('pointerout', (e) => {
+        const card = e.target.closest('.rival-crest-card');
+        if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) hideRivalHeaderTooltip();
+      });
+      rivalHeaderBarEl.addEventListener('focusin', (e) => {
+        const card = e.target.closest('.rival-crest-card');
+        if (card) showRivalHeaderTooltip(card);
+      });
+      rivalHeaderBarEl.addEventListener('focusout', (e) => {
+        const card = e.target.closest('.rival-crest-card');
+        if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) hideRivalHeaderTooltip();
+      });
+      rivalHeaderBarEl.addEventListener('click', (e) => {
+        const card = e.target.closest('.rival-crest-card');
+        if (!card) return;
+        hideRivalHeaderTooltip();
+        audio.playClick();
+        openFactionModal(card.dataset.factionTrigger || 'garam');
+      });
+    }
+
+    /* ── Standalone Searchable Historical Codex & Political Glossary Drawer ── */
+    const codexDrawerEl = document.getElementById('historicalCodexDrawer');
+    const codexBackdropEl = document.getElementById('codexDrawerBackdrop');
+    const codexOpenHeaderBtn = document.getElementById('openHistoricalCodexBtn');
+    const codexOpenActionBtn = document.getElementById('openHistoricalCodexActionBtn');
+    const codexCloseBtn = document.getElementById('closeHistoricalCodexBtn');
+    const codexSearchInput = document.getElementById('codexSearchInput');
+    const codexClearSearchBtn = document.getElementById('clearCodexSearchBtn');
+    const codexTabsEl = document.getElementById('codexCatTabs');
+    const codexListEl = document.getElementById('codexEntryList');
+    const codexReaderEl = document.getElementById('codexReaderPane');
+    const codexCountEl = document.getElementById('codexResultCount');
+
+    const HISTORICAL_CODEX_RECORDS = buildHistoricalCodexEntries({
+      electors: SEVEN_ELECTORS,
+      surveySectors: CHRONICLE_SURVEY_SECTORS,
+      polities: POLITIES
+    });
+
+    let codexOpen = false;
+    let codexCategory = 'all';
+    let codexQuery = '';
+    let codexSelectedId = HISTORICAL_CODEX_RECORDS[0]?.id || null;
+
+    function renderCodexReader(entry) {
+      if (!codexReaderEl) return;
+      if (!entry) {
+        codexReaderEl.innerHTML = `<div class="lore-empty">No historical codex records match your search. Try searching “Elector”, “565.0 km”, “Frostgate”, “P-116”, or “Black Warrant”.</div>`;
+        return;
+      }
+      const q = codexQuery.trim();
+      const titleHtml = highlightMatchingText(entry.title, q).html;
+      const subHtml = highlightMatchingText(entry.subtitle || '', q).html;
+      const summaryHtml = highlightMatchingText(entry.summary || '', q).html;
+      const bodyHtml = highlightMatchingText(entry.body || '', q).html;
+      const kvHtml = (entry.metaPairs || []).map(([k, v]) => `
+        <div>
+          <span>${escapeHtml(k)}</span>
+          <strong>${highlightMatchingText(v, q).html}</strong>
+        </div>
+      `).join('');
+      const mapHref = entry.locationId
+        ? `./game.html?autostart=1&focus=${encodeURIComponent(entry.locationId)}`
+        : './game.html?autostart=1';
+      codexReaderEl.innerHTML = `
+        <div class="codex-reader-code">${escapeHtml(entry.code)} · ${escapeHtml(entry.categoryLabel)}</div>
+        <h3>${titleHtml}</h3>
+        <div class="codex-reader-sub">${subHtml}</div>
+        <p class="codex-reader-summary">${summaryHtml}</p>
+        ${kvHtml ? `<div class="codex-kv">${kvHtml}</div>` : ''}
+        <p class="codex-reader-body">${bodyHtml}</p>
+        <div class="codex-reader-actions">
+          <button type="button" id="codexExportEntryBtn" class="btn-bookmark-entry">⬇ Export Entry (.txt)</button>
+          <a class="secondary" style="padding:7px 12px;font-size:12px" href="${mapHref}">Inspect Seat on 2D Map ▸</a>
+        </div>
+      `;
+      const exportBtn = document.getElementById('codexExportEntryBtn');
+      exportBtn?.addEventListener('click', () => {
+        const text = formatCodexEntryText(entry);
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${entry.id}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    }
+
+    function renderHistoricalCodex() {
+      if (!codexListEl || !codexCountEl) return;
+      const filtered = filterAndHighlightCodexEntries(HISTORICAL_CODEX_RECORDS, {
+        category: codexCategory,
+        query: codexQuery
+      });
+      if (codexClearSearchBtn) codexClearSearchBtn.hidden = codexQuery.trim().length === 0;
+      const totalMatches = filtered.reduce((acc, item) => acc + item.matchCount, 0);
+      codexCountEl.textContent = codexQuery.trim()
+        ? `${filtered.length} of ${HISTORICAL_CODEX_RECORDS.length} codex records matched (${totalMatches} highlights)`
+        : `${filtered.length} of ${HISTORICAL_CODEX_RECORDS.length} canonical records · Seven Electors & Closed Frontier Writs`;
+
+      if (!filtered.some(item => item.id === codexSelectedId)) {
+        codexSelectedId = filtered[0]?.id || null;
+      }
+
+      if (!filtered.length) {
+        codexListEl.innerHTML = `<div class="lore-empty">No matching codex records.</div>`;
+        renderCodexReader(null);
+        return;
+      }
+
+      codexListEl.innerHTML = filtered.map((item) => `
+        <button type="button"
+          class="codex-item"
+          role="option"
+          data-codex-id="${escapeHtml(item.id)}"
+          aria-selected="${item.id === codexSelectedId ? 'true' : 'false'}">
+          <span class="codex-item-code">${escapeHtml(item.code)}</span>
+          <span class="codex-item-title">${item.highlightedTitleHtml}</span>
+          <span class="codex-item-snippet">${item.highlightedExcerptHtml}</span>
+        </button>
+      `).join('');
+
+      const activeEntry = filtered.find(item => item.id === codexSelectedId) || filtered[0];
+      renderCodexReader(activeEntry);
+    }
+
+    function setHistoricalCodexOpen(nextOpen, { category = null, query = null } = {}) {
+      codexOpen = Boolean(nextOpen);
+      if (category) {
+        codexCategory = category;
+        codexTabsEl?.querySelectorAll('.codex-tab').forEach((tab) => {
+          tab.setAttribute('aria-selected', tab.dataset.codexCat === codexCategory ? 'true' : 'false');
+        });
+      }
+      if (typeof query === 'string' && codexSearchInput) {
+        codexQuery = query;
+        codexSearchInput.value = query;
+      }
+      codexDrawerEl?.classList.toggle('open', codexOpen);
+      codexBackdropEl?.classList.toggle('open', codexOpen);
+      codexDrawerEl?.setAttribute('aria-hidden', codexOpen ? 'false' : 'true');
+      codexBackdropEl?.setAttribute('aria-hidden', codexOpen ? 'false' : 'true');
+      codexOpenHeaderBtn?.setAttribute('aria-expanded', codexOpen ? 'true' : 'false');
+      if (codexOpen) {
+        renderHistoricalCodex();
+        codexSearchInput?.focus();
+      }
+    }
+
+    codexOpenHeaderBtn?.addEventListener('click', () => {
+      audio.playClick();
+      setHistoricalCodexOpen(!codexOpen);
+    });
+    codexOpenActionBtn?.addEventListener('click', () => {
+      audio.playClick();
+      setHistoricalCodexOpen(true);
+    });
+    codexCloseBtn?.addEventListener('click', () => {
+      audio.playClick();
+      setHistoricalCodexOpen(false);
+    });
+    codexBackdropEl?.addEventListener('click', () => setHistoricalCodexOpen(false));
+    codexSearchInput?.addEventListener('input', () => {
+      codexQuery = codexSearchInput.value;
+      renderHistoricalCodex();
+    });
+    codexClearSearchBtn?.addEventListener('click', () => {
+      codexQuery = '';
+      if (codexSearchInput) {
+        codexSearchInput.value = '';
+        codexSearchInput.focus();
+      }
+      renderHistoricalCodex();
+    });
+    codexTabsEl?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.codex-tab');
+      if (!btn) return;
+      audio.playClick();
+      codexCategory = btn.dataset.codexCat || 'all';
+      codexTabsEl.querySelectorAll('.codex-tab').forEach((tab) => {
+        tab.setAttribute('aria-selected', tab === btn ? 'true' : 'false');
+      });
+      renderHistoricalCodex();
+    });
+    codexListEl?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.codex-item');
+      if (!btn) return;
+      codexSelectedId = btn.dataset.codexId;
+      renderHistoricalCodex();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!codexOpen) return;
+      if (e.key === 'Escape') {
+        setHistoricalCodexOpen(false);
+        codexOpenHeaderBtn?.focus();
+      } else if (e.key === '/' && document.activeElement !== codexSearchInput) {
+        e.preventDefault();
+        codexSearchInput?.focus();
+      }
+    });
+
+    window.__BW_HISTORICAL_CODEX__ = {
+      open: (opts) => setHistoricalCodexOpen(true, opts || {}),
+      close: () => setHistoricalCodexOpen(false),
+      search: (q) => {
+        codexQuery = String(q || '');
+        if (codexSearchInput) codexSearchInput.value = codexQuery;
+        renderHistoricalCodex();
+      },
+      setCategory: (cat) => {
+        codexCategory = String(cat || 'all');
+        codexTabsEl?.querySelectorAll('.codex-tab').forEach((tab) => {
+          tab.setAttribute('aria-selected', tab.dataset.codexCat === codexCategory ? 'true' : 'false');
+        });
+        renderHistoricalCodex();
+      },
+      getState: () => ({
+        open: codexOpen,
+        category: codexCategory,
+        query: codexQuery,
+        selectedId: codexSelectedId,
+        totalRecords: HISTORICAL_CODEX_RECORDS.length,
+        rivalCrestCount: RIVAL_EMPIRE_CRESTS.length
+      })
+    };
+
+    renderHistoricalCodex();
+
+    /* ── Interactive Landing War Council Modal (Vassal Summons & Strategic Directives) ── */
+    const WC_STORAGE_KEY = 'bw_pre_campaign_war_council_v1';
+    const wcBackdropEl = document.getElementById('warCouncilModalBackdrop');
+    const wcModalEl = document.getElementById('warCouncilModal');
+    const wcOpenBtn = document.getElementById('openWarCouncilModalBtn');
+    const wcCloseBtn = document.getElementById('closeWarCouncilModalBtn');
+    const wcCloseFootBtn = document.getElementById('closeWarCouncilFootBtn');
+    const wcResetBtn = document.getElementById('resetWarCouncilPlanBtn');
+    const wcSummaryEl = document.getElementById('landingWarCouncilSummary');
+    const wcCommandersEl = document.getElementById('landingWarCouncilCommanders');
+    const wcDirectivesEl = document.getElementById('landingWarCouncilDirectives');
+
+    function loadLandingWarCouncilPlan() {
+      try {
+        const raw = localStorage.getItem(WC_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return {
+          summonedIds: Array.isArray(parsed?.summonedIds) ? parsed.summonedIds : [],
+          directiveIds: Array.isArray(parsed?.directiveIds) ? parsed.directiveIds : []
+        };
+      } catch (_err) {
+        return { summonedIds: [], directiveIds: [] };
+      }
+    }
+
+    function saveLandingWarCouncilPlan(plan) {
+      try {
+        localStorage.setItem(WC_STORAGE_KEY, JSON.stringify(plan));
+      } catch (_err) {}
+    }
+
+    let landingWarCouncilPlan = loadLandingWarCouncilPlan();
+    let wcLastFocused = null;
+
+    function renderLandingWarCouncil() {
+      const summonedSet = new Set(landingWarCouncilPlan.summonedIds);
+      const directiveSet = new Set(landingWarCouncilPlan.directiveIds);
+      const musteredTroops = ALLIED_VASSAL_COMMANDERS
+        .filter(c => summonedSet.has(c.id))
+        .reduce((acc, c) => acc + c.troops, 0);
+      const committedSilver = ALLIED_VASSAL_COMMANDERS
+        .filter(c => summonedSet.has(c.id))
+        .reduce((acc, c) => acc + c.summonCostSM, 0)
+        + STRATEGIC_MILITARY_DIRECTIVES
+          .filter(d => directiveSet.has(d.id))
+          .reduce((acc, d) => acc + d.costSM, 0);
+
+      if (wcSummaryEl) {
+        wcSummaryEl.innerHTML = `
+          <div class="wc-status-pills">
+            <span class="wc-status-pill">Summoned Commanders: <strong>${summonedSet.size} / ${ALLIED_VASSAL_COMMANDERS.length}</strong></span>
+            <span class="wc-status-pill">Issued Directives: <strong>${directiveSet.size} / ${STRATEGIC_MILITARY_DIRECTIVES.length}</strong></span>
+            <span class="wc-status-pill">Pledged Allied Troops: <strong>${musteredTroops.toLocaleString()}</strong></span>
+            <span class="wc-status-pill">Silver Committed: <strong>${committedSilver.toLocaleString()} SM</strong></span>
+          </div>
+          <span class="faction-modal-sub">Blackthorne Keep · Campaign Day 1 Mobilization</span>
+        `;
+      }
+
+      if (wcCommandersEl) {
+        wcCommandersEl.innerHTML = ALLIED_VASSAL_COMMANDERS.map((cmdr) => {
+          const isSummoned = summonedSet.has(cmdr.id);
+          return `
+            <article class="wc-card ${isSummoned ? 'is-active' : ''}">
+              <div class="wc-card-head">
+                <strong>${escapeHtml(cmdr.name)}</strong>
+                <span class="wc-tag">${isSummoned ? (cmdr.etaDays === 0 ? 'Seated' : `Summoned (${cmdr.etaDays}d)`) : (cmdr.etaDays === 0 ? 'Immediate' : `${cmdr.etaDays}d Ride`)}</span>
+              </div>
+              <div class="wc-meta">${escapeHtml(cmdr.rank)} · ${escapeHtml(cmdr.polityName)} (${escapeHtml(cmdr.seatName)})</div>
+              <div class="wc-effect">⚔ ${cmdr.troops.toLocaleString()} Troops · ${cmdr.summonCostSM > 0 ? `${cmdr.summonCostSM} SM` : 'No Cost'} · ${escapeHtml(cmdr.doctrineBonus)}</div>
+              <p class="wc-desc">${escapeHtml(cmdr.summary)}</p>
+              <button type="button"
+                class="wc-btn"
+                data-landing-summon="${escapeHtml(cmdr.id)}"
+                data-testid="landing-summon-${escapeHtml(cmdr.id)}"
+                ${isSummoned ? 'disabled' : ''}>
+                ${isSummoned ? '✓ Summons Sealed' : `Summon Commander${cmdr.summonCostSM > 0 ? ` (${cmdr.summonCostSM} SM)` : ''}`}
+              </button>
+            </article>
+          `;
+        }).join('');
+      }
+
+      if (wcDirectivesEl) {
+        wcDirectivesEl.innerHTML = STRATEGIC_MILITARY_DIRECTIVES.map((dir) => {
+          const isIssued = directiveSet.has(dir.id);
+          return `
+            <article class="wc-card ${isIssued ? 'is-active' : ''}">
+              <div class="wc-card-head">
+                <strong>${escapeHtml(dir.name)}</strong>
+                <span class="wc-tag">${isIssued ? `Active (${dir.durationDays}d)` : `${dir.durationDays}d Term`}</span>
+              </div>
+              <div class="wc-meta">${escapeHtml(dir.category)} · ${dir.costSM} SM</div>
+              <div class="wc-effect">${escapeHtml(dir.effectLabel)}</div>
+              <p class="wc-desc">${escapeHtml(dir.summary)}</p>
+              <button type="button"
+                class="wc-btn"
+                data-landing-directive="${escapeHtml(dir.id)}"
+                data-testid="landing-directive-${escapeHtml(dir.id)}"
+                ${isIssued ? 'disabled' : ''}>
+                ${isIssued ? '✓ Directive Issued' : `Issue Directive (${dir.costSM} SM)`}
+              </button>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    function openLandingWarCouncilModal() {
+      if (!wcBackdropEl || !wcModalEl) return;
+      wcLastFocused = document.activeElement;
+      renderLandingWarCouncil();
+      wcBackdropEl.classList.add('open');
+      wcBackdropEl.setAttribute('aria-hidden', 'false');
+      wcModalEl.focus();
+    }
+
+    function closeLandingWarCouncilModal() {
+      if (!wcBackdropEl) return;
+      wcBackdropEl.classList.remove('open');
+      wcBackdropEl.setAttribute('aria-hidden', 'true');
+      if (wcLastFocused && typeof wcLastFocused.focus === 'function') {
+        wcLastFocused.focus();
+      }
+    }
+
+    wcOpenBtn?.addEventListener('click', () => {
+      audio.playClick();
+      openLandingWarCouncilModal();
+    });
+    wcCloseBtn?.addEventListener('click', () => {
+      audio.playClick();
+      closeLandingWarCouncilModal();
+    });
+    wcCloseFootBtn?.addEventListener('click', () => {
+      audio.playClick();
+      closeLandingWarCouncilModal();
+    });
+    wcBackdropEl?.addEventListener('click', (e) => {
+      if (e.target === wcBackdropEl) closeLandingWarCouncilModal();
+    });
+    wcResetBtn?.addEventListener('click', () => {
+      audio.playClick();
+      landingWarCouncilPlan = { summonedIds: [], directiveIds: [] };
+      saveLandingWarCouncilPlan(landingWarCouncilPlan);
+      renderLandingWarCouncil();
+    });
+    wcCommandersEl?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-landing-summon]');
+      if (!btn) return;
+      const id = btn.dataset.landingSummon;
+      if (id && !landingWarCouncilPlan.summonedIds.includes(id)) {
+        audio.playSealStamp();
+        landingWarCouncilPlan.summonedIds.push(id);
+        saveLandingWarCouncilPlan(landingWarCouncilPlan);
+        renderLandingWarCouncil();
+      }
+    });
+    wcDirectivesEl?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-landing-directive]');
+      if (!btn) return;
+      const id = btn.dataset.landingDirective;
+      if (id && !landingWarCouncilPlan.directiveIds.includes(id)) {
+        audio.playSealStamp();
+        landingWarCouncilPlan.directiveIds.push(id);
+        saveLandingWarCouncilPlan(landingWarCouncilPlan);
+        renderLandingWarCouncil();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && wcBackdropEl?.classList.contains('open')) {
+        closeLandingWarCouncilModal();
+      }
+    });
+
+    window.__BW_LANDING_WAR_COUNCIL__ = {
+      open: openLandingWarCouncilModal,
+      close: closeLandingWarCouncilModal,
+      getPlan: () => ({
+        summonedIds: [...landingWarCouncilPlan.summonedIds],
+        directiveIds: [...landingWarCouncilPlan.directiveIds]
+      })
+    };
   </script>
 </body>
 </html>

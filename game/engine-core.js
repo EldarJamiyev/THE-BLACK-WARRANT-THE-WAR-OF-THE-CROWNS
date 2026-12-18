@@ -135,6 +135,12 @@ import {
   callAllyToWar,
   arePolitiesAtWar
 } from './territorial-engine.js';
+import {
+  ensureWarCouncilState,
+  summonVassalCommander,
+  issueMilitaryDirective,
+  tickWarCouncilDaily
+} from './war-council-engine.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
@@ -193,7 +199,9 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   APPLY_SUCCESSION: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE | DIRTY_MAP,
   CALL_ALLY_TO_WAR: DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE,
   ADJUST_OCCUPATION_GARRISON: DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_ECONOMY,
-  APPOINT_STEWARD: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP
+  APPOINT_STEWARD: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP,
+  SUMMON_VASSAL_COMMANDER: DIRTY_POLITICS | DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_CHRONICLE,
+  ISSUE_MILITARY_DIRECTIVE: DIRTY_POLITICS | DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_CHRONICLE
 });
 
 export const CAMPAIGN_ENDINGS = Object.freeze([
@@ -509,7 +517,9 @@ export class GameSimulation {
         activeTreaties: [],
         greybridgeRepaired: false,
         watchStationsFortified: 0,
-        lastCipherSweepDay: 0
+        lastCipherSweepDay: 0,
+        factionPostures: {},
+        polityActionLog: []
       },
       dynasty: createInitialDynastyState(),
       morality: {
@@ -2621,6 +2631,30 @@ export class GameSimulation {
         break;
       }
 
+      case 'SUMMON_VASSAL_COMMANDER': {
+        const res = summonVassalCommander(s, cmd.commanderId, { graph: this.graph });
+        commandApplied = Boolean(res.ok);
+        feedback = res.message || res.reason;
+        if (commandApplied) {
+          recalculateBudgetProjection(s.economy, s.logistics);
+          this.logChronicle('War Council', feedback);
+          this.markDirty(DIRTY_POLITICS | DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_CHRONICLE);
+        }
+        break;
+      }
+
+      case 'ISSUE_MILITARY_DIRECTIVE': {
+        const res = issueMilitaryDirective(s, cmd.directiveId, { graph: this.graph });
+        commandApplied = Boolean(res.ok);
+        feedback = res.message || res.reason;
+        if (commandApplied) {
+          recalculateBudgetProjection(s.economy, s.logistics);
+          this.logChronicle('War Council', feedback);
+          this.markDirty(DIRTY_POLITICS | DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_CHRONICLE);
+        }
+        break;
+      }
+
       default: {
         commandApplied = false;
         feedback = `Unsupported command type: ${cmd.type || 'UNKNOWN'}.`;
@@ -2857,7 +2891,7 @@ export class GameSimulation {
       const mods = this.getActiveSkillModifiers();
       const loc = this.graph.getNode(s.logistics.playerParty.locationId);
       const isMountain = loc ? ['mountain_keep', 'mountain_pass', 'glacier_peak', 'cliff_pass'].includes(loc.terrain) : true;
-      const logDaily = tickLogisticsDaily(s.logistics, s.economy, s.weather.isWinter, isMountain, mods);
+      const logDaily = tickLogisticsDaily(s.logistics, s.economy, s.weather.isWinter, isMountain, mods, s);
       for (const ev of logDaily.events) this.logChronicle('Supply', ev);
 
       const ecoEvents = tickEconomyDaily(s.economy, s.logistics, s.weather.isWinter, this.rng, s);
@@ -2906,6 +2940,13 @@ export class GameSimulation {
         this.emit('alert', { kind: 'dynasty', title: regencyTransition.message });
       }
       tickRegionalGeographyDaily(s, this.graph);
+      const wcDailyEvents = tickWarCouncilDaily(s);
+      for (const wcev of wcDailyEvents) {
+        this.logChronicle('War Council', wcev.text);
+        if (wcev.type === 'commander_arrived') {
+          this.emit('alert', { kind: 'military', title: wcev.text });
+        }
+      }
       const ambientIncident = tickCampaignWorldEvents(s);
       if (ambientIncident) this.logChronicle('World Development', ambientIncident.text);
       recalculateBudgetProjection(s.economy, s.logistics);
@@ -4120,6 +4161,13 @@ export class GameSimulation {
   importSnapshot(jsonStr) {
     const raw = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
     const expanded = expandSnapshotObject(raw);
+    const rawSchema = expanded?.meta?.schemaVersion;
+    if (rawSchema !== undefined && rawSchema !== null) {
+      const sv = Number(rawSchema);
+      if (!Number.isInteger(sv) || sv < 1 || sv > SAVE_SCHEMA_VERSION) {
+        throw new Error(`Unsupported save schema version (${rawSchema}); supported versions are 1–${SAVE_SCHEMA_VERSION}.`);
+      }
+    }
     const parsed = migrateSaveStateToV4(JSON.parse(JSON.stringify(expanded || {})), this.graph);
     if (!parsed || !parsed.meta || !parsed.logistics || !parsed.economy) {
       throw new Error('Invalid Black Warrant save archive.');
@@ -4317,6 +4365,7 @@ export class GameSimulation {
       : { lastKnownSightings: {}, anomalies: [], omniscientMapDebug: false };
     if (parsed.livingRealm) this.state.livingRealm = parsed.livingRealm;
     ensureTerritorialState(this.state, this.graph);
+    ensureWarCouncilState(this.state);
     this.state.eventEcosystem = ensureCampaignEventState(parsed);
     const baseExpansion = createInitialWorldExpansionState(this.state.meta.seed, this.graph);
     if (parsed.worldExpansion && typeof parsed.worldExpansion === 'object') {

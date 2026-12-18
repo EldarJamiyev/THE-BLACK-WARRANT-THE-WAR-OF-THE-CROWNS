@@ -1,15 +1,12 @@
 /**
+ * @deprecated Legacy duplicate war/siege prototype (unreferenced by runtime).
+ * Single Authoritative Territorial Truth resides exclusively in `game/territorial-engine.js`
+ * operating on `state.livingRealm.settlementStates`, `state.livingRealm.activeWars`, and
+ * `state.livingRealm.activeTruces`. Do not import or wire this module into live gameplay.
+ *
+ * Original header:
  * Phase 7.1 — Authoritative Territorial Control, War, Siege, Occupation & Peace Engine
  * (game/territorial-war-engine.js)
- *
- * Strictly Pure-2D, zero runtime dependencies, deterministic.
- * Single source of truth for:
- *  - Live settlement & county sovereignty + military occupation (420 counties + 120+ canonical seats)
- *  - Active wars, truces, casus belli, and warscore math
- *  - Deterministic field battle auto-resolution + battleHistory logging
- *  - Siege completion -> occupation/liberation (starvation, negotiated surrender, breach assault)
- *  - Bilateral peace treaties (territorial cession, reparations, vassalage, captive release, white peace, truce locks)
- *  - Holding steward appointments and controlEpoch dirty-region invalidation for TerrainBaker & MapRenderer
  */
 
 import { CANON_SETTLEMENTS, POLITIES } from './canon-data.js';

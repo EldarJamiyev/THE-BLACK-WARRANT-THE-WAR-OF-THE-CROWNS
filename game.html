@@ -39,7 +39,9 @@
         </svg>
         <span class="title-topbar-name">THE BLACK WARRANT: THE WAR OF THE CROWNS</span>
       </div>
+      <div id="titleRivalEmpiresBar" class="title-rival-empires-bar" role="group" aria-label="Seven Rival Empires Animated Coats of Arms and Heraldic Badge Emblems"></div>
       <div class="title-topbar-chips">
+        <button type="button" id="titleOpenHistoricalCodexBtn" class="title-chip-btn title-chip-codex" aria-expanded="false" aria-controls="titleHistoricalCodexDrawer">&#9878; CODEX &amp; WRITS</button>
         <span class="title-chip-static tabular">v1.0.4 &ldquo;VALEDORN&rdquo;</span>
         <button type="button" id="titleAudioToggleBtn" class="title-chip-btn" aria-pressed="true">AUDIO: ON</button>
         <a href="./black_warrant_fandom_ultimate.html" class="title-chip-link">WORLD ARCHIVE</a>
@@ -179,6 +181,7 @@
             <span data-i18n="ui.topbar.house_garamov">House Garamov</span>
           </button>
           <button type="button" id="btnToggleSeatView" class="util-btn seat-view-toggle" data-action="toggle-seat-view" data-testid="btn-toggle-seat-view" title="Switch between Realm Atlas and permanent Sovereign Seat — Blackthorne Keep [V]" aria-label="Enter Sovereign Seat Blackthorne Keep">♜ Enter Seat</button>
+          <button type="button" id="btnOpenWarCouncil" class="util-btn war-council-top-btn" data-action="open-war-council" data-testid="btn-open-war-council" title="Open Blackthorne War Council — Summon Allied Vassal Commanders & Issue Strategic Military Directives" aria-label="Open War Council">⚔ War Council</button>
           <div id="topMetricsStrip" class="stat-strip"></div>
           <div id="topAlertRibbon" class="top-alert-ribbon" aria-label="Urgent sovereign alerts"></div>
         </div>
@@ -215,7 +218,7 @@
         <div id="drawerBody" class="drawer-body"></div>
       </aside>
 
-      <!-- ZONE 3: Right Collapsible Outliner & 11 Map Lenses -->
+      <!-- ZONE 3: Right Collapsible Outliner & 14 Map Lenses -->
       <aside id="rightOutliner" class="right-outliner" aria-label="Map lenses and outliner">
         <div class="outliner-head">
           <strong data-i18n="ui.outliner.title">Atlas & Outliner</strong>
@@ -453,6 +456,41 @@
       </div>
     </div>
   </div>
+
+  <!-- Title Header Rival Crest Tooltip + Searchable Historical Codex & Political Glossary Drawer -->
+  <div id="titleCrestTooltip" class="title-crest-tooltip" role="tooltip" aria-hidden="true"></div>
+  <div id="titleCodexBackdrop" class="title-codex-backdrop" aria-hidden="true"></div>
+  <aside id="titleHistoricalCodexDrawer" class="title-codex-drawer" role="dialog" aria-modal="true" aria-labelledby="titleHistoricalCodexHeading" aria-hidden="true" tabindex="-1">
+    <header class="title-codex-head">
+      <div>
+        <h2 id="titleHistoricalCodexHeading">Historical Codex &amp; Political Glossary</h2>
+        <div id="titleCodexResultCount" class="title-codex-sub">Seven Electors · House Garamov Closed Frontier Writs · Constitutional Glossary</div>
+        <div class="title-codex-badges">
+          <span>4 of 7 Electors Quorum</span>
+          <span>18,240 km² · 565.0 km Closed Frontier</span>
+          <span>121 Pillars · 387 Cairns · 31 Watch Stations</span>
+        </div>
+      </div>
+      <button type="button" id="titleCloseHistoricalCodexBtn" class="title-chip-btn" aria-label="Close Historical Codex drawer">Close [Esc]</button>
+    </header>
+    <div class="title-codex-controls">
+      <div class="title-codex-search-row">
+        <label for="titleCodexSearchInput" class="sr-only">Search Seven Electors, Closed Frontier Writs, and Political Glossary</label>
+        <input type="search" id="titleCodexSearchInput" class="title-codex-search" placeholder="Search Seven Electors, 565.0 km sectors, P-116, Frostgate, Black Warrant, Compact…" aria-label="Search Historical Codex and Political Glossary">
+        <button type="button" id="titleCodexClearBtn" class="title-chip-btn" hidden aria-label="Clear codex search">Clear</button>
+      </div>
+      <div id="titleCodexCatTabs" class="title-codex-tabs" role="tablist" aria-label="Historical Codex categories">
+        <button type="button" class="title-codex-tab" role="tab" data-codex-cat="all" aria-selected="true">All Records</button>
+        <button type="button" class="title-codex-tab" role="tab" data-codex-cat="electors" aria-selected="false">Seven Electors</button>
+        <button type="button" class="title-codex-tab" role="tab" data-codex-cat="frontier_writs" aria-selected="false">Closed Frontier Writs</button>
+        <button type="button" class="title-codex-tab" role="tab" data-codex-cat="glossary" aria-selected="false">Political Glossary</button>
+      </div>
+    </div>
+    <div class="title-codex-grid">
+      <div id="titleCodexEntryList" class="title-codex-list" role="listbox" aria-label="Matching codex entries"></div>
+      <div id="titleCodexReaderPane" class="title-codex-reader" aria-live="polite"></div>
+    </div>
+  </aside>
 
   <script type="module" src="./game/main.js"></script>
 </body>

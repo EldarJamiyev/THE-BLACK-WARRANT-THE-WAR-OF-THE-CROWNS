@@ -1188,6 +1188,11 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
     independentCompanies,
     characterLives,
     governedContinent,
+    warCouncil: {
+      summonedCommanders: {},
+      activeDirectives: {},
+      directiveHistory: []
+    },
     socialEncounterLog: [],
     causalEvents: [
       {
@@ -7497,6 +7502,23 @@ export function migrateSaveStateToV4(rawParsed, graph) {
     }
     if (!Array.isArray(parsed.livingRealm.deliveredPersonalConsequenceIds)) {
       parsed.livingRealm.deliveredPersonalConsequenceIds = [];
+    }
+    if (!parsed.livingRealm.warCouncil || typeof parsed.livingRealm.warCouncil !== 'object') {
+      parsed.livingRealm.warCouncil = {
+        summonedCommanders: {},
+        activeDirectives: {},
+        directiveHistory: []
+      };
+    } else {
+      if (!parsed.livingRealm.warCouncil.summonedCommanders || typeof parsed.livingRealm.warCouncil.summonedCommanders !== 'object') {
+        parsed.livingRealm.warCouncil.summonedCommanders = {};
+      }
+      if (!parsed.livingRealm.warCouncil.activeDirectives || typeof parsed.livingRealm.warCouncil.activeDirectives !== 'object') {
+        parsed.livingRealm.warCouncil.activeDirectives = {};
+      }
+      if (!Array.isArray(parsed.livingRealm.warCouncil.directiveHistory)) {
+        parsed.livingRealm.warCouncil.directiveHistory = [];
+      }
     }
     if (!Array.isArray(parsed.livingRealm.rejectedEpistemicDispatches)) {
       parsed.livingRealm.rejectedEpistemicDispatches = [];

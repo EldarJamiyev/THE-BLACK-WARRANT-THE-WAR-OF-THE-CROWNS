@@ -1667,7 +1667,7 @@ const ARCHETYPE_PROFILES = Object.freeze({
 });
 
 function inferCognitiveArchetype(character = {}, custom = {}) {
-  const hay = `${character.title || ''} ${character.role || ''} ${custom.toneTag || ''}`.toLowerCase();
+  const hay = `${character.title || ''} ${character.role || ''} ${custom.toneTag || ''}`.replace(/_/g, ' ').toLowerCase();
   if (/scholar|interpreter|comparative jurist|linguist/.test(hay)) return 'scholar';
   if (/community advocate|customary[- ]rights|local assembly advocate/.test(hay)) return 'community';
   if (/mercenary|free company|contract captain/.test(hay)) return 'mercenary';

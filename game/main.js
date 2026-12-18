@@ -15,6 +15,7 @@ import { generateWorldScaleManifest } from './world-scale-manifest.js';
 import { getDirectedRelationship } from './living-realm.js';
 import { selectTerritorialStatus } from './territorial-engine.js';
 import { buildTooltipDataForTarget } from './ui/tooltip-engine.js';
+import { initTitleHeraldryAndCodex } from './ui/title-heraldry-codex.js';
 import { computeHoveredRoutePreview } from './province-graph.js';
 import {
   GameSimulation,
@@ -2525,6 +2526,31 @@ class BlackWarrantApp {
       } else if (action === 'open-great-gathering') {
         audio.playWarHorn();
         this.openGreatGatheringModal();
+      } else if (action === 'open-war-council') {
+        audio.playWarHorn();
+        this.openWarCouncilModal();
+      } else if (action === 'summon-vassal-commander') {
+        const commanderId = actEl.dataset.commanderId;
+        if (commanderId) {
+          const res = this.sim.enqueueCommand({ type: 'SUMMON_VASSAL_COMMANDER', commanderId });
+          if (res?.ok) audio.playSealStamp();
+          const backdrop = document.getElementById('modalBackdrop');
+          if (backdrop && backdrop.classList.contains('open')) {
+            backdrop.innerHTML = renderWarCouncilHTML(this.lastWarCouncilResult, false, this.sim);
+          }
+          this.refreshHUD();
+        }
+      } else if (action === 'issue-military-directive') {
+        const directiveId = actEl.dataset.directiveId;
+        if (directiveId) {
+          const res = this.sim.enqueueCommand({ type: 'ISSUE_MILITARY_DIRECTIVE', directiveId });
+          if (res?.ok) audio.playSealStamp();
+          const backdrop = document.getElementById('modalBackdrop');
+          if (backdrop && backdrop.classList.contains('open')) {
+            backdrop.innerHTML = renderWarCouncilHTML(this.lastWarCouncilResult, false, this.sim);
+          }
+          this.refreshHUD();
+        }
       } else if (action === 'cast-summit-roll-call') {
         audio.playSealStamp();
         const stanceSel = document.getElementById('summitStanceSelect');
@@ -2663,8 +2689,8 @@ class BlackWarrantApp {
           motion.lastExecutionStatus = execRes.status;
           motion.lastExecutionMessage = execRes.message;
           const backdrop = document.getElementById('modalBackdrop');
-          if (backdrop && this.lastWarCouncilResult && !backdrop.hidden) {
-            backdrop.innerHTML = renderWarCouncilHTML(this.lastWarCouncilResult, false);
+          if (backdrop && this.lastWarCouncilResult && backdrop.classList.contains('open')) {
+            backdrop.innerHTML = renderWarCouncilHTML(this.lastWarCouncilResult, false, this.sim);
           }
           this.refreshHUD();
           if (execRes.status === 'applied' || execRes.status === 'executed') {
@@ -2793,12 +2819,26 @@ class BlackWarrantApp {
         const q = inp?.value?.trim();
         if (!q) return;
         const backdrop = document.getElementById('modalBackdrop');
-        backdrop.innerHTML = renderWarCouncilHTML(null, true);
+        backdrop.innerHTML = renderWarCouncilHTML(null, true, this.sim);
         const councilRes = await this.roleplay.conveneWarCouncil(undefined, q, (_entry, partial) => {
-          backdrop.innerHTML = renderWarCouncilHTML({ question: q, responses: partial, rebuttals: [] }, partial.length < 4);
+          backdrop.innerHTML = renderWarCouncilHTML({ question: q, responses: partial, rebuttals: [] }, partial.length < 4, this.sim);
         });
         this.lastWarCouncilResult = councilRes;
-        backdrop.innerHTML = renderWarCouncilHTML(councilRes, false);
+        backdrop.innerHTML = renderWarCouncilHTML(councilRes, false, this.sim);
+        if (getVoiceSettings().autoVoice && Array.isArray(councilRes?.responses) && councilRes.responses.length) {
+          voiceNarrator.speakSegments(councilRes.responses.map(r => {
+            const ch = this.roleplay.brain.getCharacter(r.characterId);
+            return {
+              text: r.reply,
+              voiceRole: 'character',
+              characterId: ch?.id || r.characterId,
+              gender: ch?.gender || 'male',
+              pitchHz: ch?.pitchHz || 130,
+              voiceStyle: ch?.voiceStyle || '',
+              label: ch?.name || r.name
+            };
+          }));
+        }
       } else if (e.target && e.target.id === 'warCouncilArbitrationForm') {
         e.preventDefault();
         const stanceSel = document.getElementById('councilStanceSelect');
@@ -2813,23 +2853,9 @@ class BlackWarrantApp {
           audio.playSealStamp();
           if (this.lastWarCouncilResult) this.lastWarCouncilResult.arbitration = res;
           const backdrop = document.getElementById('modalBackdrop');
-          if (backdrop) backdrop.innerHTML = renderWarCouncilHTML(this.lastWarCouncilResult, false);
+          if (backdrop) backdrop.innerHTML = renderWarCouncilHTML(this.lastWarCouncilResult, false, this.sim);
           this.refreshHUD();
           this.showFeedback(`Sovereign Decree sealed (${res.memoryWrites.length} council memories logged).`);
-        }
-        if (getVoiceSettings().autoVoice && Array.isArray(councilRes?.responses) && councilRes.responses.length) {
-          voiceNarrator.speakSegments(councilRes.responses.map(r => {
-            const ch = this.roleplay.brain.getCharacter(r.characterId);
-            return {
-              text: r.reply,
-              voiceRole: 'character',
-              characterId: ch?.id || r.characterId,
-              gender: ch?.gender || 'male',
-              pitchHz: ch?.pitchHz || 130,
-              voiceStyle: ch?.voiceStyle || '',
-              label: ch?.name || r.name
-            };
-          }));
         }
       } else if (e.target && e.target.id === 'writDrafterForm') {
         e.preventDefault();
@@ -3699,7 +3725,7 @@ class BlackWarrantApp {
     this.activeParley = null;
     audio.requestContextualMusic({ eventId: 'war_council' });
     const backdrop = document.getElementById('modalBackdrop');
-    backdrop.innerHTML = renderWarCouncilHTML(null, false);
+    backdrop.innerHTML = renderWarCouncilHTML(this.lastWarCouncilResult || null, false, this.sim);
     backdrop.classList.add('open');
   }
 
@@ -4703,6 +4729,7 @@ class BlackWarrantApp {
 
 window.__BLACK_WARRANT_APP__ = new BlackWarrantApp();
 window.blackWarrantApp = window.__BLACK_WARRANT_APP__;
+initTitleHeraldryAndCodex(window.__BLACK_WARRANT_APP__);
 
 // Phase 5.0 Offline-First PWA Service Worker Registration (skipped cleanly in ?automation=1 / ?nosw=1)
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
