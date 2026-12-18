@@ -631,6 +631,52 @@ function renderCrownCrisisLedgerHTML(sim) {
   '</section>';
 }
 
+
+function renderGaramovDomainOperationsPanel(sim) {
+  const ledger = sim?.state?.politics?.garamovDomainOperations || null;
+  const streams = [
+    { id:'civic', title:'Seven Hearths & civic contribution', characterId:'aveline_dorr', name:'Aveline Dorr', counters:[['auditedContributionSchedules','Audited schedules'],['provisionalContributionPlans','Provisional plans'],['coerciveRequisitions','Coercive requisitions'],['seedSafeguards','Seed safeguards'],['appealRoutes','Appeal routes']] },
+    { id:'court', title:'Garamov High Court', characterId:'halric_sorne', name:'Halric Sorne', counters:[['customaryClaimsReviewed','Customary claims reviewed'],['independentSurveys','Independent surveys'],['witnessHearings','Witness hearings'],['reasonedPrecedents','Reasoned precedents'],['compensationJudgements','Compensation judgements'],['emergencyRestrictions','Emergency restrictions']] },
+    { id:'industry', title:'Ironvein Mining Guilds', characterId:'dorrik_vask', name:'Dorrik Vask', counters:[['galleryInspections','Gallery inspections'],['protectiveClosures','Protective closures'],['repairPrograms','Repair programmes'],['alternativeWorkPlans','Alternative work plans'],['safetyCertifications','Safety certifications'],['productionPressureOrders','Production pressure orders']] },
+    { id:'field', title:'Black Banner · Field Accountability', characterId:'tavian_rusk', name:'Tavian Rusk', counters:[['fieldRollVerifications','Field-roll verifications'],['limitedRecoveryPlans','Limited recovery plans'],['alarmEscalations','Alarm escalations'],['ncoRotationReviews','NCO rotation reviews'],['returningLineProtocolsPublished','Returning Line protocols'],['fieldRollAudits','Field-roll audits'],['prematureVictoryDispatches','Premature victory dispatches']] }
+  ];
+  const history = Array.isArray(ledger?.history) ? ledger.history.slice(0,5) : [];
+  return `
+    <details class="intel-collapsible" data-testid="garamov-domain-operations">
+      <summary>
+        <span>Garamov Domain Institutions · Civic, Court, Industry &amp; Field</span>
+        <span class="intel-meta-inline tabular">${history.length ? history.length + ' recent decisions' : 'No player decision recorded yet'}</span>
+      </summary>
+      <div class="intel-collapsible-body">
+        <p class="intel-note">This ledger records the consequences of player choices. It creates no troops, offices or resources. The Seven Hearths, High Court, Ironvein Guilds and Black Banner retain their existing authority and command boundaries.</p>
+        ${streams.map(stream => {
+          const values = ledger?.streams?.[stream.id] || {};
+          const populated = stream.counters.filter(([key]) => Number(values[key] || 0) > 0);
+          return `
+            <div class="intel-row-item">
+              <div class="intel-row-title">
+                <strong>${esc(stream.title)}</strong>
+                <button type="button" class="intel-link" data-action="open-dossier" data-id="${stream.characterId}">${esc(stream.name)}</button>
+              </div>
+              <div class="intel-row-sub">${populated.length ? populated.map(([key,label]) => `${esc(label)}: ${Number(values[key] || 0)}`).join(' · ') : 'No recorded decision in this track yet.'}</div>
+            </div>
+          `;
+        }).join('')}
+        ${history.length ? `
+          <div class="intel-subhead">Latest institutional consequences</div>
+          ${history.map(item => `
+            <div class="intel-row-item">
+              <div class="intel-row-title"><strong>Day ${Number(item.day || 1)} · ${esc(item.title || 'Domain decision')}</strong><span class="intel-meta-inline">${esc(item.stream || '')}</span></div>
+              <div class="intel-row-sub">${esc(item.choiceLabel || '')}</div>
+              <div class="intel-row-sub">${esc(item.summary || '')}</div>
+            </div>
+          `).join('')}
+        ` : ''}
+      </div>
+    </details>
+  `;
+}
+
 export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
   const s = sim.state;
   const eco = s.economy;
@@ -1068,6 +1114,8 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
           </div>
         </div>
       </details>
+
+      ${renderGaramovDomainOperationsPanel(sim)}
 
       ${(() => {
         const cont = selectContinentalHousesAndInstitutions(sim);
