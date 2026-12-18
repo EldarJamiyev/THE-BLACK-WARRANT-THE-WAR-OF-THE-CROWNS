@@ -823,12 +823,12 @@ function runCampaign(seed, policy) {
     assert.ok(campaignRecord.causalDomainChanges[domain] > 0,
       'The live choice transcript must show before/after changes in ' + domain + ' target state.');
   }
-  assert.equal(DILEMMA_EVENTS.length, 515, 'The authored event ecosystem must contain exactly 515 events.');
-  assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 1545,
-    'The authored event ecosystem must contain exactly 1,509 options.');
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 487);
-  assert.equal(AUTHORED_STORY_ARCS.length, 21);
-  assert.equal(STORY_ARC_CHAINS.length, 25);
+  assert.equal(DILEMMA_EVENTS.length, 551, 'The authored event ecosystem must contain exactly 551 events.');
+  assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 1653,
+    'The authored event ecosystem must contain exactly 1,653 options.');
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 523);
+  assert.equal(AUTHORED_STORY_ARCS.length, 33);
+  assert.equal(STORY_ARC_CHAINS.length, 37);
   for (const chain of AUTHORED_STORY_ARCS) {
     for (let stage = 1; stage <= 3; stage++) {
       assert.ok(campaignRecord.arcStageOutcomes.has(chain.id + ':' + stage),

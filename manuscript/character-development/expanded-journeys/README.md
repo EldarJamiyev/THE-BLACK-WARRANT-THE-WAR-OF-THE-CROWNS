@@ -1,7 +1,7 @@
 # Expanded Character Journeys — Master Index and Editorial Contract
 
 **Date:** 17 December 2026  
-**Scope:** 107 registered cognitive-character journey paths plus Vane Garamov's separate persistent-NPC literary path. The wider runtime now contains 113 cognitive profiles; not every profile is required to have the same manuscript path.  
+**Scope:** 107 registered cognitive-character journey paths plus Vane Garamov's separate persistent-NPC literary path. The wider runtime now contains 116 cognitive profiles; not every profile is required to have the same manuscript path.  
 **Status:** Authoring expansion. Individual proposed scenes and campaign branches remain development targets until drafted, continuity-checked and reconciled with the appropriate source.
 
 ## Purpose
@@ -24,7 +24,7 @@ The aim is not to copy Game of Thrones characters or transplant their plotlines.
 
 ## Coverage register
 
-The five character volumes contain **108 identity paths**: 107 registered cognitive-character journey IDs and the special Vane Garamov persistent-NPC path. Vane remains outside the cognitive registry. Vane is not added to the 113-profile cognitive population or to any military, household or political office.
+The five character volumes contain **117 identity paths**: 116 registered cognitive-character journey IDs and the special Vane Garamov persistent-NPC path. Vane remains outside the cognitive registry. Vane is not added to the 113-profile cognitive population or to any military, household or political office.
 
 - **Volume I:** Eldar Garamov; Aliya Jamiyeva; Cedric Ravenshield; Serella Garamov; Cassian Garamov; Garran Holt; Harlan Wycliffe; Ysabet Marlowe; Mistress Elowen; Lucien Veyne; Odran Voss; Kael Draven; Aldwin Crowe; Seraphine Ashford; Hadrik Stonehand; Toğrul Garamov; Vane Garamov.
 - **Volume II:** Isolde Valemont; Edric Aldricson; Roderic Vael; Maerwynn Solmere; Elsbeth Goldmere; Oswin Ironholt; Mirelle Ashcombe; Othmar of Veyrmark; Aurelian IX; Evelia Rosethorne; Cedric Ashbourne; Tomas Veyr; Elenora of Valedorn; Veyra Sorn; Aldric III; Marielle Valemont; Lysa Quill; Edwyn Marr; Corvin Hale; Mirena Vaust; Maeron Dusk; Othric Pell; Edrin Vale; Severic Nhal.
@@ -101,7 +101,7 @@ The story-cycle layer adds **108 individually identified character scenes** acro
 | [XIX — Oaths without Crowns](./19-champions-and-unconfirmed-legacies-story-cycle.md) | 8 living champions plus 2 uncertain/historical identities | Personal codes, ordinary duty, reputation, evidence and the limits of historical knowledge |
 | [XX — The Winter Ledger and the War of the Crowns](./20-the-winter-ledger-and-war-of-crowns-story-cycle.md) | Full campaign and faction network | Interlocking causes, escalation, summit conditions, branchable endings and persistent aftermath |
 
-**Authored expansion:** 26,032 whitespace-delimited words across the six new documents, including the main campaign spine. Existing viewpoint manuscripts and the 113-profile registry are retained. The new scene routes are exposed by the existing journey registry as `storyCycleDocument` and `mainStoryCycleDocument`; they do not create a second quest, relationship, memory or campaign-state system. The cognitive dialogue packet continues to receive compact approved guidance rather than unrestricted author-only story content.
+**Authored expansion:** 26,032 whitespace-delimited words across the six new documents, including the main campaign spine. Existing viewpoint manuscripts and the 116-profile registry are retained. The new scene routes are exposed by the existing journey registry as `storyCycleDocument` and `mainStoryCycleDocument`; they do not create a second quest, relationship, memory or campaign-state system. The cognitive dialogue packet continues to receive compact approved guidance rather than unrestricted author-only story content.
 
 The six volumes explicitly keep each story conditional until the existing game records a real trigger, authorized choice, information route, state change and later memory. The opening courier boundary, four-of-seven Elector threshold, Compact sovereignty, separate civil and military authorities, Cassian's evidence gate, Toğrul's role and loyalty, force accounting, and the non-supernatural setting remain binding.
 ## New companion-scene integration — Campaign Day 1
@@ -184,3 +184,9 @@ Six additional canon-bounded journey records route to the [Peak Six character bi
 [**The Wall, the Hearth and the Writ**](./29-the-wall-the-hearth-and-the-writ.md) adds canon-bounded pre-campaign histories for Tavian Rusk, Arven Talm, Kerran Vale and the existing Queen Dowager Elenora Valemont. Tavian's Sallow Gallery failure explains his four-load engineering method; Arven's East Lantern Steps misunderstanding explains his concern with consent; Kerran's earlier custody gap explains his private working copy and exacting method; Elenora's household history gives her maternal protection a cost when it becomes control over Edric's access to counsel.
 
 The new histories route into the existing literary-profile and journey systems. Three new independent characters join the canonical cast; Elenora's existing role and claim relationship are deepened without changing her office or the succession. The volume is supplementary pre-campaign history, not four completed 10,001-word viewpoint chapters, not a campaign event that has already happened and not automatic NPC memory. The game remains non-supernatural, Eldar's established identity is unchanged and all player-controlled outcomes remain open.
+
+## Supplementary Garamov Domain character histories — Volume XXIX
+
+[**XXIX — The Four Pillars of the Domain**](./29-the-four-pillars-of-the-domain.md) introduces four approved active characters: Aveline Dorr, Speaker of the Seven Hearths; Halric Sorne, First Justiciar of the Garamov High Court; Dorrik Vask, First Master of the Ironvein Guilds; and Tavian Rusk, Sergeant-Major of the Black Banner and Keeper of the Field Roll. The supplement gives each a bounded office, family history, independent aims, interlocking relationships and a three-stage campaign arc. Tavian’s Returning Line is a non-guaranteed NCO recovery doctrine, not a new troop unit or command tier. The four are integrated into the cognitive registry, autonomy, schedules, literary guidance and authored event engine. Supporting relatives remain literary figures rather than automatic NPCs; the new histories are supplementary and are not registered as 10,001-word completed viewpoint chapters.
+
+[**XXIX — The Four Pillars of the Domain Story Cycle**](./29-the-four-pillars-of-the-domain-story-cycle.md) supplies the linked author-only campaign architecture for the Speaker, First Justiciar, Ironvein Master and Sergeant-Major. It preserves independent offices, relationship pressures and player-determined outcomes.

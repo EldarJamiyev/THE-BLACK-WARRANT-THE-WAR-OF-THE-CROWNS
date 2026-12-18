@@ -795,11 +795,11 @@ test('18. Responsive Fit-to-World Viewport Math & 4-Tier LOD (411×823 Mobile & 
   assert.ok(desktop.tiers.continentalMax < desktop.tiers.regionalMax && desktop.tiers.regionalMax < desktop.tiers.localMax);
 });
 
-test('19. 113 Cognitive NPCs (72 Core + Toğrul + 15 Expanded + 6 Peak Six + 12 Regional Leaders), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
+test('19. 116 Cognitive NPCs (72 Core + Toğrul + 15 Expanded + 6 Peak Six + 12 Regional Leaders), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
   assert.equal(CORE_CHARACTERS_72.length, 72, 'All 72 core characters preserved intact');
   assert.equal(EXPANDED_POLITICAL_CAST_15.length, 15, '15 new political characters across underrepresented realms');
   assert.equal(REGIONAL_LEADERS_12.length, 12, 'All 12 regional leaders preserved intact');
-  assert.equal(ALL_COGNITIVE_NPCS.length, 113, '72 core + Toğrul + 15 expanded + 6 Peak Six + 7 independent + 12 regional leaders = 113 cognitive brains');
+  assert.equal(ALL_COGNITIVE_NPCS.length, 116, '72 core + Toğrul + 15 expanded + 6 Peak Six + 6 independent + 12 regional leaders + 3 additional unique Garamov Domain characters = 116 cognitive brains');
   const sim = new GameSimulation();
   const brain = new CognitiveNPCBrain(sim.state);
 
@@ -989,8 +989,8 @@ test('24. 120-Node Geography Tactical Sync, Mastery Stat Modifiers, Infirmary Re
   assert.ok(html.includes('The Black Warrant Ascendant'), 'Chronicle embeds unlocked ending title');
 });
 
-test('25. Unique Per-Character Voices/Openers Across All 113 NPCs & Character.AI / AI-Dungeon Reactive RP Chat', async () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 113);
+test('25. Unique Per-Character Voices/Openers Across All 116 NPCs & Character.AI / AI-Dungeon Reactive RP Chat', async () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 116);
   const voices = new Set();
   const openers = new Set();
   for (const base of ALL_COGNITIVE_NPCS) {
@@ -1000,8 +1000,8 @@ test('25. Unique Per-Character Voices/Openers Across All 113 NPCs & Character.AI
     voices.add(profile.voice);
     openers.add(profile.openerLine);
   }
-  assert.equal(voices.size, 113, 'All 113 NPCs must have unique voice descriptions');
-  assert.equal(openers.size, 113, 'All 113 NPCs must have unique opening speeches');
+  assert.equal(voices.size, 116, 'All 116 NPCs must have unique voice descriptions');
+  assert.equal(openers.size, 116, 'All 116 NPCs must have unique opening speeches');
 
   const sim = new GameSimulation();
   const rp = new RoleplayEngine(sim);
@@ -1138,7 +1138,7 @@ test('26. OpenAI-Compatible Universal Adapter, OpenRouter Priority, Unlimited Ar
   assert.equal(cleared.trust, 84);
 });
 
-test('27. Cloud Neural TTS Proxy, 113-NPC Strict Gender Casting, Non-Robotic Browser Fallback & LRU Cache', async () => {
+test('27. Cloud Neural TTS Proxy, 116-NPC Strict Gender Casting, Non-Robotic Browser Fallback & LRU Cache', async () => {
   assert.ok(TTS_PROVIDER_CHOICES.length >= 5);
   assert.equal(stripMarkdownForSpeech('*nods* **Hold** the [pass](#x).'), 'nods Hold the pass.');
 
@@ -1157,8 +1157,8 @@ test('27. Cloud Neural TTS Proxy, 113-NPC Strict Gender Casting, Non-Robotic Bro
   assert.equal(splitSegs[1].voiceRole, 'character');
   assert.equal(splitSegs[1].characterId, 'aliya_jamiyeva');
 
-  // Strict 113-NPC gender audit: zero misgendered rulers or expanded political cast
-  assert.equal(FEMALE_CHARACTER_IDS.size, 41);
+  // Strict 116-NPC gender audit: zero misgendered rulers or expanded political cast
+  assert.equal(FEMALE_CHARACTER_IDS.size, 42);
   for (const npc of ALL_COGNITIVE_NPCS) {
     const prof = getFullCharacterProfile(npc);
     const expectFemale = FEMALE_CHARACTER_IDS.has(prof.id);
@@ -1303,7 +1303,7 @@ test('27. Cloud Neural TTS Proxy, 113-NPC Strict Gender Casting, Non-Robotic Bro
   }
 });
 
-test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 539 Dilemma Events, WebP Portrait Thumbs & Adaptive Music', () => {
+test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 551 Dilemma Events, WebP Portrait Thumbs & Adaptive Music', () => {
   // 1) All 4 Blender Cycles battlefields exist & are non-empty
   for (const [id, url] of Object.entries(BATTLEFIELD_PLATE_PATHS)) {
     const rel = url.replace(/^\.\//, '');
@@ -1340,7 +1340,7 @@ test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 539 Dile
   assert.ok(enemy.morale < moraleBefore - 8, `Expected rear attack shock morale drop, got ${moraleBefore} -> ${enemy.morale}`);
 
   // 4) 500 Illustrated Dilemma Events (28 legacy + 472 authored expansion) & Deterministic Trigger/Resolution
-  assert.equal(DILEMMA_EVENTS.length, 539, 'Expected the complete 539-event Royal Court, Frontier & Multi-Stage Arc deck');
+  assert.equal(DILEMMA_EVENTS.length, 551, 'Expected the complete 551-event Royal Court, Frontier & Multi-Stage Arc deck');
   for (const ev of DILEMMA_EVENTS) {
     assert.ok(fs.existsSync(ev.art), `Missing canonical art for dilemma ${ev.id}: ${ev.art}`);
     assert.equal(ev.choices.length, 3, `Dilemma ${ev.id} must offer 3 choices`);
@@ -1472,9 +1472,9 @@ test('29. P0 Server Security: 127.0.0.1 Bind, Per-Launch Token, Origin/Referer G
   }
 });
 
-test('30. P1 Dilemma Idempotency, 1,617-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
-  // 1) 100% deterministic preview-to-effect parity across all 539 dilemmas / 1,617 choices
-  assert.equal(DILEMMA_EVENTS.length, 539);
+test('30. P1 Dilemma Idempotency, 1,653-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
+  // 1) 100% deterministic preview-to-effect parity across all 551 dilemmas / 1,653 choices
+  assert.equal(DILEMMA_EVENTS.length, 551);
   let choiceCount = 0;
   for (const ev of DILEMMA_EVENTS) {
     assert.equal(ev.choices.length, 3);
@@ -1492,7 +1492,7 @@ test('30. P1 Dilemma Idempotency, 1,617-Choice Effect-to-Preview Parity & Rovan 
       );
     }
   }
-  assert.equal(choiceCount, 1617);
+  assert.equal(choiceCount, 1653);
 
   // 2) Rovan's Winter Dispatch fixes (no Clause IV, aligned cost/cart grain import, Rimegard counter-ciphers + 48h envoy delay + 2 Skill Pts)
   const rovanEv = DILEMMA_EVENTS.find(e => e.id === 'evt_rovan_winter_ultimatum');
@@ -1857,9 +1857,9 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
   assert.equal(bb.replacementsInductedTotal, 1);
   assert.equal(bb.totalSworn, 998);
 
-  // 4) 20 Multi-Part Branching Story Chains (4 original + 16 authored expansion arcs)
+  // 4) 37 Multi-Part Branching Story Chains (4 legacy + 33 authored arcs)
   const originalArcIds = new Set(['crimson_letter_conclave', 'shadow_cipher', 'seven_seals_inquiry', 'blackfen_winter_granary']);
-  assert.equal(STORY_ARC_CHAINS.length, 33);
+  assert.equal(STORY_ARC_CHAINS.length, 37);
   assert.equal(STORY_ARC_CHAINS.filter(chain => originalArcIds.has(chain.id)).length, 4);
   for (const chain of STORY_ARC_CHAINS) {
     assert.equal(chain.stages.length, 3, `Story chain ${chain.id} must have 3 linked stages`);
@@ -2825,7 +2825,7 @@ test('46. All 112 Location JPEGs + 7 Anchors (119/120 Illustrated) Integrated 1-
   assert.ok(encHtml.includes('Frostgate'));
 });
 
-test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 113-NPC Cast Consistency & Inter-NPC Living World', async () => {
+test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 116-NPC Cast Consistency & Inter-NPC Living World', async () => {
   const { selectCharacterDossier, selectContinentalHousesAndInstitutions } = await import('../game/selectors/world-intelligence.js');
   const { renderCharacterDossierModalHTML } = await import('../game/ui/character-dossier.js');
   const { renderRoyalCourtDashboardHTML } = await import('../game/ui/court-dashboard.js');
@@ -2841,10 +2841,10 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 113-
   // 2) Cast expansion integrity: zero duplicate IDs, valid locationId & polityId, fixed mismatches
   assert.equal(CORE_CHARACTERS_72.length, 72);
   assert.equal(EXPANDED_POLITICAL_CAST_15.length, 15);
-  assert.equal(CANON_CHARACTERS.length, 101);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 113);
+  assert.equal(CANON_CHARACTERS.length, 104);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 116);
   const allIds = new Set(ALL_COGNITIVE_NPCS.map(c => c.id));
-  assert.equal(allIds.size, 113, 'Zero duplicate IDs across all 113 cognitive NPCs');
+  assert.equal(allIds.size, 116, 'Zero duplicate IDs across all 116 cognitive NPCs');
   const validSettlementIds = new Set(CANON_SETTLEMENTS.map(s => s.id));
   const validPolityIds = new Set(POLITIES.map(p => p.id));
   for (const npc of ALL_COGNITIVE_NPCS) {
@@ -2919,7 +2919,7 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 113-
   assert.ok(borenCards.some(c => c.source === 'political_register'), 'Regional Leader Boren Kael surfaces archival political card');
 
   // 5) Living-World Autonomous Cast (36 agents) & Inter-NPC Directed Graph (>60% non-Eldar edges)
-  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 43, 'The four newly registered characters add four autonomous agents');
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 46, 'The four newly registered characters add four autonomous agents');
   for (const keyRuler of ['ysra_hald', 'maelin_thornhart', 'othmar_veyrmark', 'aurelian_ix', 'cedric_ashbourne', 'valric_thornwall', 'mira_solen', 'hakon_strom']) {
     assert.ok(AUTONOMOUS_AGENT_PROFILES.some(a => a.id === keyRuler), `${keyRuler} promoted to active autonomous agent`);
   }
@@ -2934,10 +2934,10 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 113-
   assert.ok(initialEdgeCount >= 68);
   sim.stepDay(25);
   const inv = validateSimulationInvariants(sim.state);
-  assert.equal(inv.ok, true, `Invariants must hold after 25-day 40-agent run: ${inv.errors?.join('; ')}`);
+  assert.equal(inv.ok, true, `Invariants must hold after 25-day 46-agent run: ${inv.errors?.join('; ')}`);
 
   const agentsList = Object.values(sim.state.livingRealm.npcAgents || {});
-  assert.equal(agentsList.length, 43, 'All 43 autonomous agents instantiated in live state');
+  assert.equal(agentsList.length, 46, 'All 46 autonomous agents instantiated in live state');
   const interNpcEvents = (sim.state.livingRealm.causalEvents || []).filter(
     c => c.type === 'INTER_NPC_RIVALRY_SHIFT' || c.type === 'INTER_NPC_COALITION_MOVE'
   );
@@ -2959,7 +2959,7 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 113-
   assert.deepEqual(
     simRestored.state.livingRealm.npcAgents,
     sim.state.livingRealm.npcAgents,
-    'All 43 autonomous agent states survive JSON save/load identically'
+    'All 46 autonomous agent states survive JSON save/load identically'
   );
   assert.deepEqual(
     simRestored.state.livingRealm.causalEvents,
@@ -3071,7 +3071,7 @@ test('Soundtrack ownership prevents stale media promises and events from overlap
 test('49. All 91 New Artworks (28 Char/Animal + 62 Location + 1 Faction), Companion UI & 3:4 / 16:9 CSS Aspect Ratios', async () => {
   const { renderCharacterDossierModalHTML } = await import('../game/ui/character-dossier.js');
 
-  // 1) All 28 newly added character/animal assets exist on disk and wire all 106/106 cognitive NPCs to Tier 1
+  // 1) All 28 newly added character/animal assets exist on disk and wire all 116/116 cognitive NPCs to Tier 1
   const char28Paths = Object.values(CHARACTER_28_ART_ASSETS);
   assert.equal(char28Paths.length, 28);
   assert.equal(new Set(char28Paths).size, 28);
@@ -5409,7 +5409,7 @@ test('91. Domain-Scoped Selector Cache Invalidation & Selective Memoization Pres
   assert.notEqual(loc1, loc2, 'Location dossier must invalidate when active siege state changes');
 });
 
-test('92. Authoritative 113-Character Capability Registry Consistency Across All Modules', async () => {
+test('92. Authoritative 116-Character Capability Registry Consistency Across All Modules', async () => {
   const {
     ALL_COGNITIVE_NPCS,
     REGIONAL_LEADERS_12,
@@ -5423,15 +5423,15 @@ test('92. Authoritative 113-Character Capability Registry Consistency Across All
 
   const sim = new GameSimulation({ seed: 92001 });
   const summary = getCharacterRegistrySummary(sim.state);
-  assert.equal(summary.totalRegistered, 113);
-  assert.equal(summary.canonicalCount, 101);
+  assert.equal(summary.totalRegistered, 116);
+  assert.equal(summary.canonicalCount, 104);
   assert.equal(summary.regionalLeaderCount, 12);
   assert.equal(summary.overlapCount, 0);
-  assert.equal(summary.fullParleyCount, 109);
+  assert.equal(summary.fullParleyCount, 116);
   assert.ok(summary.autonomousAgentCount >= 18);
 
   const brain = new CognitiveNPCBrain(sim.state);
-  // Every single registered character (all 94 canonical + all 12 regional leaders) must resolve everywhere
+  // Every single registered character (all 104 canonical + all 12 regional leaders) must resolve everywhere
   for (const ch of ALL_COGNITIVE_NPCS) {
     assert.ok(getAuthoritativeCharacter(ch.id), `Missing authoritative record for ${ch.id}`);
     const caps = getCharacterCapabilities(ch.id, sim.state);
@@ -9299,16 +9299,16 @@ test('174. Landing Faction Roster Heraldic SVG Crests & Lore Reader Formatted .t
   assert.ok(indexHtml.includes('formatLoreEntryAsText') && indexHtml.includes('downloadLoreEntryTxt'), 'Lore reader must export selected canonical entry as formatted .txt');
 });
 
-test('175. Living World II: Full-Cast 113-Character Life Tiers, Individualized Schedules & Crisis Interruptions', async () => {
+test('175. Living World II: Full-Cast 116-Character Life Tiers, Individualized Schedules & Crisis Interruptions', async () => {
   const { ALL_COGNITIVE_NPCS, getFullCharacterProfile } = await import('../game/npc-dossiers.js');
   const { evaluateDynamicScheduleForCharacter } = await import('../game/living-realm.js');
 
   const sim = new GameSimulation({ seed: 20261212 });
   const lives = sim.state.livingRealm.characterLives;
   assert.ok(lives && typeof lives === 'object', 'characterLives must initialize on campaign creation');
-  assert.equal(Object.keys(lives).length, ALL_COGNITIVE_NPCS.length, 'All 113 registered characters must have a life record');
+  assert.equal(Object.keys(lives).length, ALL_COGNITIVE_NPCS.length, 'All 116 registered characters must have a life record');
 
-  // Strict tier accounting: 1 player_sovereign (Eldar), 2 historical_record (deceased), 36 strategic_actor, 67 independent_character
+  // Strict tier accounting: 1 player_sovereign (Eldar), 2 historical_record (deceased), 46 strategic_actor, 67 independent_character
   const tierCounts = { player_sovereign: 0, historical_record: 0, strategic_actor: 0, independent_character: 0 };
   for (const life of Object.values(lives)) {
     tierCounts[life.tier] = (tierCounts[life.tier] || 0) + 1;
@@ -9319,7 +9319,7 @@ test('175. Living World II: Full-Cast 113-Character Life Tiers, Individualized S
   assert.equal(lives.eldar_garamov.autonomouslyControlled, false, 'Eldar Garamov must never be autonomously operated');
   assert.equal(tierCounts.historical_record, 2, 'Deceased historical monarchs must remain archived');
   assert.equal(lives.aldric_iii.availability, 'deceased_historical');
-  assert.equal(tierCounts.strategic_actor, 40);
+  assert.equal(tierCounts.strategic_actor, 46);
   assert.equal(tierCounts.independent_character, 67);
 
   // Schedule differentiation: roles must NOT share universal generic boilerplate

@@ -26,10 +26,10 @@ const APPROVED = Object.freeze([
 ]);
 
 test('the seven approved characters are canonical, unique and cognitively registered', () => {
-  assert.equal(CANON_CHARACTERS.length, 101);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 113);
-  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 113);
-  assert.equal(INDEPENDENT_CAST_4.length, 7);
+  assert.equal(CANON_CHARACTERS.length, 104);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 116);
+  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 116);
+  assert.equal(INDEPENDENT_CAST_4.length, 6);
   for (const expected of APPROVED) {
     const character = CANON_CHARACTERS.find(item => item.id === expected.id);
     assert.ok(character, `Missing canonical character ${expected.id}`);
@@ -57,8 +57,8 @@ test('the seven approved characters are canonical, unique and cognitively regist
 });
 
 test('seven new characters initialize independent memory, schedules and autonomous agent state', () => {
-  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 43);
-  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 43);
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 46);
+  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 46);
   const sim = new GameSimulation({ seed: 20261217 });
   const brain = new CognitiveNPCBrain(sim.state);
   for (const expected of APPROVED) {

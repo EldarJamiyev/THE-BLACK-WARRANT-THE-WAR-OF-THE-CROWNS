@@ -40,22 +40,22 @@ test('Phase 0 — Canonical scale copy accurately reports 1,080 navigable locati
   assert.doesNotMatch(html, /&middot;\s*24,000 LOCATIONS\s*&middot;/);
 });
 
-test('Phase 1 — Universal Character Presence: 15 Day-1 Blackthorne figures, 120/120 inhabited seats, dynamic travel & local stewards', () => {
+test('Phase 1 — Universal Character Presence: 17 Day-1 Blackthorne figures, 120/120 inhabited seats, dynamic travel & local stewards', () => {
   const sim = new GameSimulation({ seed: 20261215 });
 
-  // Blackthorne Keep surfaces all 15 Day-1 living figures
+  // Blackthorne Keep surfaces all 17 Day-1 living figures
   const btPresence = selectSettlementPresence(sim, 'blackthorne_keep');
-  assert.equal(btPresence.totalPresentCount, 15);
+  assert.equal(btPresence.totalPresentCount, 17);
   for (const id of [
     'eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield',
     'serella_garamov', 'togrul_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne',
     'odran_voss', 'kael_draven', 'aldwin_crowe', 'ysabet_marlowe',
-    'mistress_elowen', 'seraphine_ashford'
+    'mistress_elowen', 'seraphine_ashford', 'halric_sorne', 'tavian_rusk'
   ]) {
     assert.ok(btPresence.present.some(p => p.id === id), `Blackthorne Keep must present ${id}`);
   }
   const btHtml = renderSettlementHubHTML(CANON_SETTLEMENTS.find(s => s.id === 'blackthorne_keep'), 'lords_hall', sim);
-  assert.match(btHtml, /15 Figures at Blackthorne Keep/);
+  assert.match(btHtml, /17 Figures at Blackthorne Keep/);
   assert.match(btHtml, /Lord Lucien Veyne/);
   assert.match(btHtml, /Master Odran Voss/);
   assert.match(btHtml, /Vane Garamov/);
@@ -306,7 +306,7 @@ test('Generation III — Zero assets/character-portraits in Gameplay, 100% Manhw
     assert.ok(fs.existsSync(new URL(`../${rel}`, import.meta.url)), `Missing Tier-1 portrait for ${k}: ${rel}`);
   }
 
-  // 2. Render ALL 120 Settlement Hubs and ALL 106+1 Character portraits: ZERO occurrences of assets/character-portraits/*.svg!
+  // 2. Render ALL 120 Settlement Hubs and ALL 116 Character portraits: ZERO occurrences of assets/character-portraits/*.svg!
   for (const s of CANON_SETTLEMENTS) {
     const hubHtml = renderSettlementHubHTML(s, 'lords_hall', sim);
     assert.ok(!hubHtml.includes('character-portraits'), `Settlement hub ${s.id} must never reference assets/character-portraits`);

@@ -50,8 +50,8 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.equal(artManifest.characters['eldar-garamov'].webp, 'assets/art/thumbs/eldar-garamov.webp');
 });
 
-test('Toğrul remains a canonical Garamov sibling in the expanded 113-character registry with principal literary guidance and a non-command voice profile', () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 113);
+test('Toğrul remains a canonical Garamov sibling in the expanded 116-character registry with principal literary guidance and a non-command voice profile', () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 116);
   const npc = ALL_COGNITIVE_NPCS.find(character => character.id === TOGRUL_GARAMOV_ID);
   assert.ok(npc);
   assert.equal(npc.role, 'personal_champion');
@@ -166,7 +166,7 @@ test('Book source and canon archive expose the same official portrait and consis
   assert.ok(togrulChapter.trim().split(/\s+/).length >= 10001, 'Toğrul viewpoint chapter must meet the 10,001-word minimum');
   assert.ok(fs.readFileSync(path.resolve('manuscript/character-development/chapters/README.md'), 'utf8').includes('19-togrul-garamov-the-black-thorn.md'));
   assert.ok(archive.includes(TOGRUL_GARAMOV_PORTRAIT));
-  assert.ok(archive.includes('N.ALL_COGNITIVE_NPCS.length===100'));
+  assert.ok(archive.includes('N.ALL_COGNITIVE_NPCS.length===116'));
   assert.ok(archive.includes('originalArtworks===240'));
 });
 

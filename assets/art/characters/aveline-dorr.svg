@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640" role="img" aria-labelledby="title desc">
+<title id="title">Aveline Dorr, Speaker of the Seven Hearths</title><desc id="desc">Portrait of a composed middle-aged woman in forest-green wool, holding a petition in a stone assembly hall.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#53654a"/><stop offset=".55" stop-color="#253b32"/><stop offset="1" stop-color="#15221f"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#d5b77b" stop-opacity=".7"/><stop offset="1" stop-color="#d5b77b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#5d775b"/><stop offset="1" stop-color="#263d35"/></linearGradient>
+ <linearGradient id="hair" x2=".8" y2="1"><stop stop-color="#a45d3e"/><stop offset="1" stop-color="#4f3028"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#edc7a0"/><stop offset="1" stop-color="#b97f61"/></linearGradient>
+</defs>
+<rect width="512" height="640" fill="url(#bg)"/><ellipse cx="260" cy="210" rx="250" ry="270" fill="url(#light)"/>
+<path d="M0 465L82 340 120 320 140 224 372 224 392 322 435 352 512 474V640H0Z" fill="#1a2925"/>
+<path d="M58 640Q76 470 148 407L192 377H320L364 407Q436 470 454 640Z" fill="url(#cloth)" stroke="#b49a69" stroke-width="6"/>
+<path d="M186 390L256 466 326 390 349 640H163Z" fill="#d0c3a1"/><path d="M225 468L256 510 287 468 306 640H206Z" fill="#40513f"/>
+<path d="M144 223Q130 97 258 72Q387 98 370 230L361 354Q343 412 256 426Q169 411 151 354Z" fill="url(#hair)"/>
+<path d="M170 230Q172 120 258 112Q344 114 349 230L340 329Q329 371 258 388Q184 374 174 326Z" fill="url(#skin)"/>
+<path d="M153 224Q149 123 224 87Q291 47 359 118Q388 160 369 253L346 220Q334 167 297 149Q244 202 169 188Z" fill="url(#hair)"/>
+<path d="M167 218Q147 263 162 318L181 350Q174 288 190 243Z" fill="#61382e"/><path d="M344 209Q369 260 348 342L332 360Q345 278 327 238Z" fill="#61382e"/>
+<path d="M194 254Q218 239 239 255" fill="none" stroke="#694338" stroke-width="8" stroke-linecap="round"/><path d="M276 255Q300 239 321 254" fill="none" stroke="#694338" stroke-width="8" stroke-linecap="round"/>
+<path d="M196 277Q218 291 240 277M276 277Q298 291 320 277" fill="none" stroke="#47332e" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="219" cy="279" rx="5" ry="7" fill="#29372e"/><ellipse cx="297" cy="279" rx="5" ry="7" fill="#29372e"/>
+<path d="M256 278L246 321 261 324" fill="none" stroke="#99674f" stroke-width="5" stroke-linecap="round"/><path d="M222 349Q256 361 290 348" fill="none" stroke="#874f43" stroke-width="6" stroke-linecap="round"/>
+<path d="M209 384Q256 408 303 384L314 421Q255 451 198 420Z" fill="#bb8565"/>
+<path d="M122 468Q161 429 200 418L225 456 256 485 287 456 312 418Q356 430 390 468L365 640H147Z" fill="url(#cloth)" stroke="#b49a69" stroke-width="5"/>
+<path d="M146 495Q186 466 212 457L238 492 256 640H165Z" fill="#6e815d"/><path d="M366 495Q326 466 300 457L274 492 256 640H347Z" fill="#314d40"/>
+<path d="M161 484L254 538 351 484" fill="none" stroke="#c3a56f" stroke-width="5"/>
+<path d="M126 504Q184 481 225 494L236 606Q176 627 123 593Z" fill="#e0d4b5" stroke="#8f7a59" stroke-width="5" transform="rotate(-8 180 550)"/>
+<path d="M153 531L203 524M149 550L207 543M146 569L197 562" stroke="#897957" stroke-width="4" stroke-linecap="round"/>
+<circle cx="355" cy="461" r="13" fill="#c3a56f"/><path d="M355 449V473M343 461H367" stroke="#30483c" stroke-width="3"/>
+<path d="M25 80V315M487 80V315" stroke="#c2a36d" stroke-opacity=".35" stroke-width="9"/><path d="M20 80H492" stroke="#c2a36d" stroke-opacity=".5" stroke-width="5"/>
+</svg>

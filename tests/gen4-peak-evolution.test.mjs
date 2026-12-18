@@ -144,6 +144,10 @@ test('Gen IV Phase 6: Zero generic SVG portrait fallbacks & Multi-Year Determini
     'assets/art/extended/savin-merrow-roadside-annalist.svg',
     'assets/art/extended/deren-kaust-contract-captain.svg',
     'assets/art/extended/tavian-rusk-breach-reader.svg',
+    'assets/art/extended/aveline-dorr.svg',
+    'assets/art/extended/dorrik-vask.svg',
+    'assets/art/extended/halric-sorne.svg',
+    'assets/art/extended/tavian-rusk.svg',
     'assets/art/extended/arven-talm-hearth-voice.svg',
     'assets/art/extended/kerran-vale-iron-writ.svg'
   ]);
