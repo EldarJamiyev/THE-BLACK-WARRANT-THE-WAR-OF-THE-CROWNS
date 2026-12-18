@@ -1714,9 +1714,17 @@ export class GameSimulation {
           break;
         }
         const eff = choice.effects || {};
-        if ((eff.treasurySM || 0) < 0 && s.economy.treasurySM + eff.treasurySM < 0) {
+        let campaignTreasuryDelta = Number(eff.treasurySM || 0);
+        if (eff.warCampaignAction?.campaignId === 'war_four_ledgers'
+            && Number(eff.warCampaignAction.stage) === 3
+            && Number(eff.warCampaignAction.choiceIndex) === 1) {
+          const campaignRecord = s.politics.warCampaigns?.find(item => item.id === 'war_four_ledgers');
+          const depositPaid = campaignRecord?.stageHistory?.some(stage => stage.stage === 1 && stage.choiceIndex === 1);
+          if (depositPaid) campaignTreasuryDelta = -650;
+        }
+        if (campaignTreasuryDelta < 0 && s.economy.treasurySM + campaignTreasuryDelta < 0) {
           commandApplied = false;
-          feedback = `Insufficient treasury (${s.economy.treasurySM.toLocaleString()} SM available; ${Math.abs(eff.treasurySM).toLocaleString()} SM required).`;
+          feedback = `Insufficient treasury (${s.economy.treasurySM.toLocaleString()} SM available; ${Math.abs(campaignTreasuryDelta).toLocaleString()} SM required).`;
           break;
         }
         let campaignBattlePayload = null;
@@ -1741,7 +1749,7 @@ export class GameSimulation {
           campaignBattlePayload = campaignResult.battle || null;
           this.logChronicle('War Campaign', campaignResult.message);
         }
-        if (eff.treasurySM) s.economy.treasurySM = Math.max(0, s.economy.treasurySM + eff.treasurySM);
+        if (campaignTreasuryDelta) s.economy.treasurySM = Math.max(0, s.economy.treasurySM + campaignTreasuryDelta);
         if (eff.grainStoresT) {
           const cap = s.economy.grainCapacityT || 2600;
           s.economy.grainStoresT = Math.max(0, Math.min(cap, (s.economy.grainStoresT || 0) + eff.grainStoresT));
