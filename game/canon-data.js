@@ -2795,8 +2795,20 @@ export const EXPANDED_POLITICAL_CAST_15 = [
   }
 ];
 
+export const BLACKTHORNE_ACADEMY_HEADMASTER = {
+  id: 'edran_thalen',
+  name: 'Master Edran Thalen',
+  title: 'The Last Measure · First Preceptor · Keeper of the Seven Courts',
+  polityId: 'garamov_domain',
+  locationId: 'blackthorne_ward',
+  role: 'academy_headmaster',
+  personality: { honour: 94, ambition: 12, cynicism: 18, paranoia: 12, mercy: 82, greed: 0, compactLoyalty: 88 },
+  publicStance: 'Heads the Blackthorne Academy of Arms and Service. He assesses every candidate individually, teaches the Seven Measures and certifies combat mastery without holding field command.',
+  hiddenThought: 'A student’s first score is evidence of where to begin, never a verdict on what they can become.',
+  initialRelation: { trust: 78, standing: 86, deterrence: 28 }
+};
 export const TOGRUL_GARAMOV_CHARACTER = { ...TOGRUL_GARAMOV_CANON };
-export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4];
+export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4, BLACKTHORNE_ACADEMY_HEADMASTER];
 
 // Attach canonical house/family/institution metadata onto every character record
 for (const c of CANON_CHARACTERS) {
