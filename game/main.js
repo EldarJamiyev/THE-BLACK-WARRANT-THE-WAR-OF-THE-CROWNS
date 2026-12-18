@@ -3160,6 +3160,7 @@ class BlackWarrantApp {
           Digit8: 'construction',
           Digit9: 'diplomacy',
           Digit0: 'intrigue',
+          KeyQ: 'academy',
           Minus: 'military',
           Equal: 'chronicle'
         };
