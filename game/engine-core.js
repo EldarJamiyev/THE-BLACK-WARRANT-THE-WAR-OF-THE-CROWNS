@@ -10,6 +10,7 @@
  */
 
 import { CANON_ANCHORS, CANON_SETTLEMENTS, SEVEN_ELECTORS, POLITIES, CANON_CHARACTERS, resolveLocationId } from './canon-data.js';
+import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
 import { createInitialPersistentNpcMemories, ensurePersistentNpcMemories } from './persistent-npc-memory.js';
 import { sealBilateralTreaty, tickActiveTreatiesDaily, breachTreaty } from './treaty-engine.js';
 import { createInitialTimelapseState, ensureTimelapseState, recordTimelapseKeyframe } from './timelapse.js';
@@ -244,16 +245,17 @@ export const CAMPAIGN_ENDINGS = Object.freeze([
 function ensureGeneratedAuthoredSettlementDynamics(state, graph, settlementId) {
   if (!state?.livingRealm || !settlementId) return null;
   const territorial = ensureTerritorialState(state, graph);
-  const existing = territorial?.settlementStates?.[settlementId];
-  if (existing) return existing;
+  const coreSettlement = CANON_SETTLEMENTS.some(item => item.id === settlementId);
+  if (coreSettlement) return territorial?.settlementStates?.[settlementId] || null;
   const node = graph?.getNode?.(settlementId)
-    || graph?.expandedWorld?.getLocation?.(settlementId)
+    || GAZETTEER_LOCATIONS.find(item => item.id === settlementId)
     || null;
   if (!node) return null;
   if (!territorial.generatedTerritorialOverrides || typeof territorial.generatedTerritorialOverrides !== 'object') {
     territorial.generatedTerritorialOverrides = {};
   }
-  const polityId = node.polityId || 'garamov_domain';
+  const baseState = territorial.settlementStates?.[settlementId] || {};
+  const polityId = node.polityId || baseState.polityId || 'garamov_domain';
   const override = territorial.generatedTerritorialOverrides[settlementId]
     || (territorial.generatedTerritorialOverrides[settlementId] = {
       ownerPolityId: polityId,
@@ -263,31 +265,31 @@ function ensureGeneratedAuthoredSettlementDynamics(state, graph, settlementId) {
   if (!override.localDynamics || typeof override.localDynamics !== 'object') {
     const population = Math.max(0, Number(node.population || 2000));
     override.localDynamics = {
+      ...baseState,
       id: settlementId,
-      name: node.name || settlementId,
+      name: node.name || baseState.name || settlementId,
       polityId,
-      foodBalanceT: Math.max(120, Math.round(population * 0.08)),
-      scarcityLevel: 12,
-      unrest: 12,
-      garrisonReadiness: 80,
-      manpowerPool: Math.max(80, Math.round(population * 0.06)),
-      tradeIntegrity: 100,
-      harvestYieldRatio: 1,
-      commercialActivity: 100,
-      institutions: {},
-      authority: { compliancePct: 72, legitimacyPct: 72 },
-      infrastructure: {
+      foodBalanceT: Number.isFinite(Number(baseState.foodBalanceT)) ? baseState.foodBalanceT : Math.max(120, Math.round(population * 0.08)),
+      scarcityLevel: Number.isFinite(Number(baseState.scarcityLevel)) ? baseState.scarcityLevel : 12,
+      unrest: Number.isFinite(Number(baseState.unrest)) ? baseState.unrest : 12,
+      garrisonReadiness: Number.isFinite(Number(baseState.garrisonReadiness)) ? baseState.garrisonReadiness : 80,
+      manpowerPool: Number.isFinite(Number(baseState.manpowerPool)) ? baseState.manpowerPool : Math.max(80, Math.round(population * 0.06)),
+      tradeIntegrity: Number.isFinite(Number(baseState.tradeIntegrity)) ? baseState.tradeIntegrity : 100,
+      harvestYieldRatio: Number.isFinite(Number(baseState.harvestYieldRatio)) ? baseState.harvestYieldRatio : 1,
+      commercialActivity: Number.isFinite(Number(baseState.commercialActivity)) ? baseState.commercialActivity : 100,
+      institutions: baseState.institutions || {},
+      authority: baseState.authority || { compliancePct: 72, legitimacyPct: 72 },
+      infrastructure: baseState.infrastructure || {
         roadRepairPct: 72,
         granaryConditionPct: 72,
         wallConditionPct: 72,
         crossingConditionPct: 72
       },
-      localEconomy: { taxCompliancePct: 72, outputEfficiencyPct: 72 }
+      localEconomy: baseState.localEconomy || { taxCompliancePct: 72, outputEfficiencyPct: 72 }
     };
   }
   return override.localDynamics;
 }
-
 function applyGeneratedAuthoredInstitutionDelta(state, graph, change, day) {
   const dynamics = ensureGeneratedAuthoredSettlementDynamics(state, graph, change?.settlementId);
   if (!dynamics) return false;
@@ -1855,7 +1857,9 @@ export class GameSimulation {
           const changes = Array.isArray(eff.settlementDelta) ? eff.settlementDelta : [eff.settlementDelta];
           for (const change of changes) {
             const settlement = change?.id
-              ? (s.livingRealm.settlementStates?.[change.id] || ensureGeneratedAuthoredSettlementDynamics(s, this.graph, change.id))
+              ? (CANON_SETTLEMENTS.some(item => item.id === change.id)
+                ? s.livingRealm.settlementStates?.[change.id]
+                : ensureGeneratedAuthoredSettlementDynamics(s, this.graph, change.id))
               : null;
             if (!settlement) continue;
             const settlementBounds = {
