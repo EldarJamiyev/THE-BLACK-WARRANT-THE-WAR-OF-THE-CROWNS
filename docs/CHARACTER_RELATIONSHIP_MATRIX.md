@@ -317,3 +317,19 @@ These edges are narrative lenses and initial directed relationship foundations, 
 | Tavian Rusk ↔ Talla Rusk / Marek Rusk / Toren Rusk | Family strain caused by absence and delayed reports; brotherly comparison between Banner and Domain service. | These relatives are authored family figures, not automatic runtime NPCs. |
 
 The initial directed edges are seeded independently in both directions. Future relationship changes still require an in-world event, credible knowledge, participant-specific interpretation and observable follow-through. No automatic friendship, loyalty transfer or reconciliation is implied. Tavian’s appointment does not change Banner totals or command authority.
+
+## Supplementary independent-cast relationship foundations — Volume XXX
+
+[The Accounts Behind the Road](../manuscript/character-development/expanded-journeys/30-the-accounts-behind-the-road.md) adds authored relationship foundations and possible contact paths, not initial numeric relationship changes.
+
+| Relationship | Historical pressure | Boundary |
+|---|---|---|
+| Mara Venn ↔ Veyra Sorn | Both encounter grain grievances and the temptation to turn a repeated shortfall into one political explanation. | Mara is not a member or commander of the People's Rising; Veyra does not control Mara's measurements or mandate. |
+| Mara Venn ↔ Countess Elsbeth Goldmere | Verified stock and household access can be different problems. | Elsbeth's grain authority and Mara's market-measure work remain distinct; no export promise or Elector vote is created. |
+| Rellan Quist ↔ Lady Mirelle Ashcombe | Independent freight depends on a causeway whose maintenance and tolls have legitimate local owners. | Rellan does not control the route; Mirelle is not automatically corrupt or his enemy. |
+| Rellan Quist ↔ Hesper Vane / Mina Pell | Water capacity, manifests and commercial receipts test what a route or contract can deliver. | No partnership, shared secret or access to private records is assumed. |
+| Savin Merrow ↔ Edrin Vale / Edwyn Marr | Testimony, heraldry and admissible records require provenance and limits on what a source proves. | Savin is neither herald nor judge; neither official automatically receives his notebooks. |
+| Deren Kaust ↔ Berric Kest | Professional trust depends on candour when the company needs money and an offer is not yet deliverable. | Berric retains final command and contract authority; Deren verifies and recommends. |
+| Deren Kaust ↔ Tavian Rusk | Their work may intersect around personnel status and field reports after a shared operation or contract. | Grey Pennon remains separate from the Black Banner; no automatic friendship, rivalry or joint command. |
+
+Supporting family members remain authorial relatives, not active NPCs. They receive no schedules, portraits, offices, autonomous-agent profiles or default relationship scores. Runtime changes require an actual interaction, credible information and participant-specific interpretation.
