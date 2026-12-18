@@ -246,7 +246,8 @@ function ensureGeneratedAuthoredSettlementDynamics(state, graph, settlementId) {
   if (!state?.livingRealm || !settlementId) return null;
   const territorial = ensureTerritorialState(state, graph);
   const coreSettlement = CANON_SETTLEMENTS.some(item => item.id === settlementId);
-  if (coreSettlement) return territorial?.settlementStates?.[settlementId] || null;
+  const canonicalState = coreSettlement ? territorial?.settlementStates?.[settlementId] : null;
+  if (canonicalState) return canonicalState;
   const node = graph?.getNode?.(settlementId)
     || GAZETTEER_LOCATIONS.find(item => item.id === settlementId)
     || null;
