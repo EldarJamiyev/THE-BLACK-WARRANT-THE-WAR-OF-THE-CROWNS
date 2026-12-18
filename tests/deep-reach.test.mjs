@@ -66,12 +66,12 @@ test('waterworks repair and extraction safety gates use physical thresholds', ()
   const repair = applyDeepReachOrder(state, 'repair_waterworks', { playerCharacterId: 'eldar_garamov', day: 1 });
   assert.equal(repair.ok, true);
   assert.equal(state.infrastructure.waterControlPct, 91);
+  assert.equal(applyDeepReachOrder(state, 'suspend_extraction', { playerCharacterId: 'eldar_garamov', day: 2 }).ok, true);
   state.infrastructure.structuralIntegrityPct = 42;
   state.infrastructure.waterControlPct = 40;
-  const blocked = applyDeepReachOrder(state, 'resume_extraction', { playerCharacterId: 'eldar_garamov', day: 2 });
+  const blocked = applyDeepReachOrder(state, 'resume_extraction', { playerCharacterId: 'eldar_garamov', day: 3 });
   assert.equal(blocked.ok, false);
-  assert.equal(state.operations.extractionActive, true);
-  assert.equal(applyDeepReachOrder(state, 'suspend_extraction', { playerCharacterId: 'eldar_garamov', day: 3 }).ok, true);
+  assert.equal(state.operations.extractionActive, false);
 });
 
 test('emergency ration transfer is finite, out-of-supply only and cooldown-limited', () => {

@@ -1,6 +1,6 @@
 import { esc } from '../ui-chrome.js';
 import {
-  DEEP_REACH_LAYERS, DEEP_REACH_NODES, DEEP_REACH_CASTES,
+  DEEP_REACH_NODES, DEEP_REACH_CASTES,
   DEEP_REACH_FIVE_MEASURES, DEEP_REACH_TACTICAL_RULES,
   ensureDeepReachState
 } from '../deep-reach.js';
