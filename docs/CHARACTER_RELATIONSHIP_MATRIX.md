@@ -261,7 +261,24 @@ The volume's named relatives are historical supporting figures, not new runtime 
 These are authored historical foundations, not current numeric states. The Grey Linen Charter is a single delayed delivery viewed from four limited perspectives; it does not create a battle, casualty, medical conspiracy or campaign memory.
 
 
-## Garamov Domain — Four new relationship foundations
+## Supplementary Valedorn and civic character relationships — Volume XXVIII
+
+[The Weight of a Name](../manuscript/character-development/expanded-journeys/28-the-weight-of-a-name.md) adds eight pre-campaign histories for existing Valedorn characters. These are authored relationship foundations, not numeric changes or new campaign memories.
+
+| Relationship | Historical pressure | Boundary |
+|---|---|---|
+| Edric Aldricson ↔ Elenora Valemont | Maternal protection meets the adult claimant's need to form his own judgement; affection does not erase disagreement. | Elenora does not decide for Edric; no testamentary knowledge or succession result is added. |
+| Edric Aldricson ↔ Aurelian IX | A hereditary claim seeks a fair hearing from a Church whose constitutional authority must remain independent. | No vote, endorsement or authentication is promised. |
+| Elsbeth Goldmere ↔ Veyra Sorn | Grain access and political accusation challenge the difference between a lawful allocation and usable relief. | Neither speaks for every household; a shortfall is not proof of theft or sabotage. |
+| Elsbeth Goldmere ↔ Oswin Ironholt | Grain and industrial supply depend on honest separation of stored stock, expected material and actual delivery. | No new trade agreement, quota or Elector commitment is created. |
+| Oswin Ironholt ↔ Varek Ironlung | The lord's production ambition is challenged by the foreman's knowledge of material and labour limits. | Varek remains within his existing foundry role; no output or workforce total changes. |
+| Aurelian IX ↔ Tomas Veyr | Church sanctuary and civic reform both claim public good, but neither institution can absorb the other's authority. | No supernatural proof, charter settlement or political bloc is created. |
+| Garrick Vane ↔ Maeron Dusk | Veteran oath and palace security procedure test how a guard distinguishes lawful authority from an urgent claim. | Garrick does not command the Crown Guard; Maeron retains his existing authority. |
+| Mirelle Ashcombe ↔ Veyra Sorn | Local jurisdiction and causeway maintenance meet commoner grievances and the danger of treating accusation as verdict. | No sabotage, corruption finding, uprising outcome or toll-policy change is established. |
+
+These histories do not update trust, standing, deterrence, respect, loyalty, affection or resentment. A later campaign change requires a witnessed or credibly reported event, participant-specific interpretation, persistent memory and observable follow-through. Author-only family and private history is not automatically known to another NPC.
+
+## Supplementary Garamov Domain relationship foundations — Volume XXIX
 
 | Directed relationship | Foundation | Continuing boundary |
 |---|---|---|
