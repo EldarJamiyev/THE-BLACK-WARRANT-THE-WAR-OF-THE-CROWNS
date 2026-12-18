@@ -1014,6 +1014,192 @@ a:focus-visible {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
+/* Keep text colors paired with the material behind them, never with the theme globally. */
+.artisan-book-dossier {
+  --dossier-vellum-ink: #2b2015;
+  --dossier-vellum-muted: #5a4630;
+  --dossier-vellum-accent: #6b201e;
+  --dossier-vellum-green: #24543b;
+  --dossier-oak-ink: #efe5d2;
+  --dossier-oak-muted: #cbbd9f;
+  --dossier-oak-accent: #f0d18a;
+  --dossier-oak-green: #9fd4ad;
+  --dossier-oak-red: #e7a0a0;
+}
+
+.artisan-book-page-left {
+  color: var(--dossier-vellum-ink) !important;
+}
+
+.artisan-book-page-left .dossier-section h3:not(.artisan-book-ribbon),
+.artisan-book-page-left .intel-row-title,
+.artisan-book-page-left .intel-row-title strong,
+.artisan-book-page-left .intel-meta-line,
+.artisan-book-page-left .intel-meta-line strong,
+.artisan-book-page-left .intel-meta-inline,
+.artisan-book-page-left .intel-empty,
+.artisan-book-page-left .intel-empty-inline,
+.artisan-book-page-left .dossier-dir-metrics,
+.artisan-book-page-left .dossier-mod-list,
+.artisan-book-page-left .dossier-literary-list,
+.artisan-book-page-left .dossier-section li {
+  color: var(--dossier-vellum-muted) !important;
+}
+
+.artisan-book-page-left .dossier-section h3:not(.artisan-book-ribbon),
+.artisan-book-page-left .dossier-section .dossier-row-title {
+  color: var(--dossier-vellum-ink) !important;
+}
+
+.artisan-book-page-left .dossier-section .intel-link {
+  color: var(--dossier-vellum-accent) !important;
+  text-decoration-color: rgba(107, 32, 30, 0.42);
+}
+
+.artisan-book-page-left .dossier-section .intel-link:hover {
+  color: #421411 !important;
+  text-decoration-color: currentColor;
+}
+
+.artisan-book-page-left .dossier-trait-item span:first-child,
+.artisan-book-page-left .dossier-section [style*="--gold"],
+.artisan-book-page-left .dossier-section [style*="--emerald"],
+.artisan-book-page-left .dossier-section [style*="--crimson"] {
+  color: var(--dossier-vellum-accent) !important;
+}
+
+.artisan-book-page-left .epistemic-heading.confirmed {
+  color: var(--dossier-vellum-green) !important;
+}
+
+.artisan-book-page-left .epistemic-heading.belief {
+  color: #6d4c13 !important;
+}
+
+.artisan-book-page-left .epistemic-heading.rumor {
+  color: #7d2227 !important;
+}
+
+/* The right-hand page has a pale vellum surround and dark inset reading panels. */
+.artisan-book-page-right {
+  color: var(--dossier-vellum-ink) !important;
+}
+
+.artisan-book-page-right .dossier-section {
+  color: var(--dossier-oak-ink) !important;
+}
+
+.artisan-book-page-right .dossier-section :is(
+  .dossier-prose,
+  .intel-row-title,
+  .intel-row-title strong,
+  .intel-row-sub,
+  .intel-note,
+  .intel-meta-line,
+  .intel-meta-inline,
+  .intel-empty,
+  .intel-empty-inline,
+  .dossier-dir-metrics,
+  .dossier-mod-list,
+  .dossier-literary-list,
+  li
+) {
+  color: var(--dossier-oak-muted) !important;
+}
+
+.artisan-book-page-right .dossier-section :is(
+  h3:not(.artisan-book-ribbon),
+  .intel-subhead,
+  .dossier-dir-lbl
+) {
+  color: var(--dossier-oak-accent) !important;
+}
+
+.artisan-book-page-right .dossier-section .intel-link,
+.artisan-book-page-right .dossier-section [style*="--gold"] {
+  color: var(--dossier-oak-accent) !important;
+}
+
+.artisan-book-page-right .epistemic-heading.confirmed,
+.artisan-book-page-right .dossier-section [style*="--emerald"] {
+  color: var(--dossier-oak-green) !important;
+}
+
+.artisan-book-page-right .epistemic-heading.belief {
+  color: var(--dossier-oak-accent) !important;
+}
+
+.artisan-book-page-right .epistemic-heading.rumor,
+.artisan-book-page-right .dossier-section [style*="--crimson"] {
+  color: var(--dossier-oak-red) !important;
+}
+
+/* Portrait art is deliberately filled into a true 3:4 frame: no black letterboxing,
+   no crop, and no alteration/downscaling of the source artwork. */
+.artisan-book-portrait {
+  width: 96px !important;
+  height: auto !important;
+  aspect-ratio: 3 / 4 !important;
+}
+
+.artisan-book-portrait > .dossier-portrait-img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+  object-position: center;
+  background: transparent !important;
+}
+
+/* Archive plates share a bounded landscape ratio and a consistent two-column strip. */
+.artisan-memory-plates-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 10px;
+  margin: 9px 0 13px;
+}
+
+.artisan-memory-plate {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(196, 155, 78, 0.48);
+  border-radius: 5px;
+  background: #17110c;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+}
+
+.artisan-memory-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  background: #17110c;
+}
+
+.artisan-memory-plate figcaption {
+  min-height: 32px;
+  padding: 6px 8px;
+  color: #e0d0ad;
+  font-size: 10.5px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 600px) {
+  .artisan-memory-plates-strip {
+    gap: 8px;
+  }
+
+  .artisan-memory-plate figcaption {
+    padding: 5px 6px;
+    font-size: 10px;
+  }
+}
+
 .artisan-book-footer {
   display: flex;
   align-items: center;
