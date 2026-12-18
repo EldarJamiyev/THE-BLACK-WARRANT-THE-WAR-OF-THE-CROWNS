@@ -20,20 +20,20 @@ import {
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
   political: 94,
   military: 91,
-  economic: 85,
+  economic: 88,
   diplomatic: 63,
-  social: 57,
+  social: 60,
   dynastic: 44,
   personal: 53
 });
 
-test('authored expansion contains exactly 487 new entries and the complete 515-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 487);
-  assert.equal(DILEMMA_EVENTS.length, 515);
+test('authored expansion contains exactly 487 new entries and the complete 527-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 499);
+  assert.equal(DILEMMA_EVENTS.length, 527);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 487);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 21);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 63);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 499);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 25);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 75);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -71,9 +71,9 @@ test('every authored event has three meaningful options and real NPC consequence
 });
 
 test('all seventeen authored arcs have three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 21);
-  assert.equal(STORY_ARC_CHAINS.length, 25);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 25);
+  assert.equal(AUTHORED_STORY_ARCS.length, 25);
+  assert.equal(STORY_ARC_CHAINS.length, 29);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 29);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -211,7 +211,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 487 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 499 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
