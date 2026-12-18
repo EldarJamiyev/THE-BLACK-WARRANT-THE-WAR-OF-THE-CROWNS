@@ -77,7 +77,7 @@ test('Phase 3.4: Eleven supplemental character JPG profiles are catalogued separ
 
   for (const profile of profiles) {
     assert.ok(profile.title, 'Supplemental profile portrait requires a descriptive title');
-    assert.match(profile.path, /^assets\\/art\\/characters\\/.+\\.jpg$/i);
+    assert.match(profile.path, /^assets\/art\/characters\/.+\.jpg$/i);
     assert.ok(fs.existsSync(path.resolve(profile.path)), `Missing supplemental profile portrait: ${profile.path}`);
   }
 });

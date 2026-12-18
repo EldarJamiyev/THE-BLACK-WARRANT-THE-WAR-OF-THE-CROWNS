@@ -190,7 +190,7 @@ if (supplementalCharacterPortraits.length !== 11) {
   fail(`Expected 11 separately catalogued supplemental character JPG portraits; found ${supplementalCharacterPortraits.length}`);
 }
 for (const portrait of supplementalCharacterPortraits) {
-  if (!portrait.title || !/\\.jpe?g$/i.test(portrait.path || "")) {
+  if (!portrait.title || !/\.jpe?g$/i.test(portrait.path || "")) {
     fail("Invalid supplemental character profile portrait entry: " + JSON.stringify(portrait));
   }
   if (!fs.existsSync(portrait.path)) fail("Missing supplemental character profile portrait: " + portrait.path);
