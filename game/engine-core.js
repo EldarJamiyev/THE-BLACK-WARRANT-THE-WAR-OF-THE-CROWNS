@@ -72,6 +72,7 @@ import {
   enrollAcademyCandidate,
   setAcademyCandidateTraining,
   tickAcademyWeekly,
+  reviewAcademyConduct,
   examineAcademyCandidate,
   swearAcademyOath,
   inductAcademyGraduate
@@ -171,6 +172,7 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   MUSTER_BANNER: DIRTY_LOGISTICS | DIRTY_ALERTS | DIRTY_CHRONICLE,
   ENROLL_ACADEMY_CANDIDATE: DIRTY_LOGISTICS | DIRTY_CHRONICLE,
   SET_ACADEMY_TRAINING: DIRTY_LOGISTICS | DIRTY_CHRONICLE,
+  REVIEW_ACADEMY_CONDUCT: DIRTY_LOGISTICS | DIRTY_CHRONICLE,
   EXAMINE_ACADEMY_CANDIDATE: DIRTY_LOGISTICS | DIRTY_CHRONICLE,
   SWEAR_ACADEMY_OATH: DIRTY_LOGISTICS | DIRTY_CHRONICLE,
   INDUCT_ACADEMY_GRADUATE: DIRTY_LOGISTICS | DIRTY_CHRONICLE | DIRTY_ALERTS,
@@ -1466,6 +1468,14 @@ export class GameSimulation {
         commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) this.logChronicle('Blackthorne Academy', res.message);
+        break;
+      }
+
+      case 'REVIEW_ACADEMY_CONDUCT': {
+        const res = reviewAcademyConduct(s.academy, cmd.candidateId, (s.meta?.totalDaysElapsed || 0) + 1);
+        commandApplied = Boolean(res.ok);
+        feedback = res.message;
+        this.logChronicle('Academy Conduct Review', res.message);
         break;
       }
 
