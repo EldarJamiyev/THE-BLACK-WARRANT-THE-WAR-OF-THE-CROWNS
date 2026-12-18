@@ -352,7 +352,7 @@
    });
    makeMarkers();
    const meta=document.getElementById('worldMapCanonMeta');
-   if(meta)meta.textContent=locations.length+' SEATS · '+rivers.length+' WATERSHEDS · '+routes.length+' ROUTES · 1,025 CARDS';
+   if(meta)meta.textContent=locations.length+' SEATS · '+rivers.length+' WATERSHEDS · '+routes.length+' ROUTES · 1,015 EXTENDED CARDS · 1,025 STORY CARDS';
    window.__worldAtlasUnified={
     totalPlaces:places.length,
     canonicalLocationsCount:locations.length,
