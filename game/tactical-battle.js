@@ -461,6 +461,8 @@ export function mapLocationToTacticalSpec(locationId, fallbackScenarioId = 'blac
   };
 }
 
+const battleOptionsTitle = value => typeof value === 'string' && value.trim().length > 0;
+
 export const FIXED_STEP_DT = 0.01;
 const FIXED_STEP_MICROS = 10000; // 10ms = 0.01s exact integer microseconds
 let nextTacticalBattleSequence = 1;
@@ -494,6 +496,18 @@ export class TacticalBattleEngine {
     } else {
       this.scenario = resolvedSpec;
     }
+    if (battleOptionsTitle(options.battleTitle)) this.scenario.title = options.battleTitle;
+    if (battleOptionsTitle(options.battleSubtitle)) this.scenario.subtitle = options.battleSubtitle;
+    if (options.enemyName) this.scenario.enemyName = options.enemyName;
+    if (Number.isFinite(Number(options.enemyCountScale))) {
+      this.scenario.enemyCountScale = Math.max(1, Math.min(4, Number(options.enemyCountScale)));
+    }
+    this.battleEnemyName = options.enemyName || null;
+    this.enemyCommanderName = options.enemyCommanderName || null;
+    this.campaignId = options.campaignId || null;
+    this.campaignStage = Number.isInteger(Number(options.campaignStage)) ? Number(options.campaignStage) : null;
+    this.campaignCaptureOnDefeat = Boolean(options.campaignCaptureOnDefeat);
+    this.campaignCaptureOnVictory = Boolean(options.campaignCaptureOnVictory);
     this.scenarioId = this.scenario.baseScenarioId || this.scenario.terrainType || this.scenario.id;
     this.locationId = this.scenario.locationId || options.locationId || null;
     this.skillModifiers = options.skillModifiers || {};
@@ -632,6 +646,7 @@ export class TacticalBattleEngine {
       `Deployment Phase at ${this.scenario.title}. Click to position divisions on the west flank or press Start Engagement.`,
       ...this.units.filter(unit => unit.namedChampionId === TOGRUL_GARAMOV_CANON.id).map(() => `Toğrul Garamov · The Black Thorn is attached to 2nd Nightfall Breach: +8% assault, +4% defence and +4 starting morale. Unit manpower is unchanged.`),
       ...siegeNotes,
+      ...(this.enemyCommanderName ? [`Enemy field command: ${this.enemyCommanderName}.`] : []),
       this.enemyEncircled
         ? 'Intelligence confirmed: enemy road line cut! Enemy host suffers -45% encircled starvation penalty & shaken morale.'
         : 'Enemy supply lines remain open. Hold terrain bottlenecks and preserve flank cohesion.'
@@ -972,24 +987,25 @@ export class TacticalBattleEngine {
       : baseEnemyMorale;
     const startMorale = Math.max(24, Math.round(siegeMoraleBlend * starvingMult));
 
+    const enemyPrefix = this.battleEnemyName ? `${this.battleEnemyName} · ` : 'Enemy ';
     const enemyUnits = [
       this.makeUnit({
-        id: 'e_1', side: 'enemy', division: 1, name: 'Enemy Spear Frontline',
+        id: 'e_1', side: 'enemy', division: 1, name: `${enemyPrefix}Spear Frontline`,
         type: 'infantry', policy: 'shield_front', men: Math.round(enemyBase * 0.34), x: 1120, y: 450, facing: Math.PI,
         formation: 'shieldwall', attack: Math.round(16 * supplyMult), defense: Math.round(18 * supplyMult), speed: 48, morale: startMorale, stamina: (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 64 : 95
       }),
       this.makeUnit({
-        id: 'e_2', side: 'enemy', division: 2, name: 'Enemy Assault Column',
+        id: 'e_2', side: 'enemy', division: 2, name: `${enemyPrefix}Assault Column`,
         type: 'heavy_infantry', policy: 'charger', men: Math.round(enemyBase * 0.28), x: 1120, y: 565, facing: Math.PI,
         formation: 'close', attack: Math.round(19 * supplyMult), defense: Math.round(15 * supplyMult), speed: 50, morale: startMorale, stamina: (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 62 : 95
       }),
       this.makeUnit({
-        id: 'e_3', side: 'enemy', division: 3, name: 'Enemy Outrider Flankers',
+        id: 'e_3', side: 'enemy', division: 3, name: `${enemyPrefix}Outrider Flankers`,
         type: 'cavalry', policy: 'flanker', men: Math.round(enemyBase * 0.18), x: 1200, y: 290, facing: Math.PI,
         formation: 'close', attack: Math.round(20 * supplyMult), defense: Math.round(13 * supplyMult), speed: 94, morale: Math.max(20, startMorale - 4), stamina: (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 60 : 95
       }),
       this.makeUnit({
-        id: 'e_4', side: 'enemy', division: 4, name: 'Enemy Crossbow Skirmishers',
+        id: 'e_4', side: 'enemy', division: 4, name: `${enemyPrefix}Crossbow Skirmishers`,
         type: 'archers', policy: 'kiter', men: Math.round(enemyBase * 0.20), x: 1260, y: 505, facing: Math.PI,
         formation: 'loose', attack: Math.round(15 * supplyMult), defense: Math.round(9 * supplyMult), speed: 54, morale: Math.max(20, startMorale - 6), stamina: (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 62 : 95, ammo: 18, maxAmmo: 18, fireAtWill: true
       })
@@ -1743,6 +1759,11 @@ export class TacticalBattleEngine {
       battleSequence: this.battleSequence,
       outcome: resolvedOutcome,
       scenarioId,
+      enemyPolityId: this.enemyPolityId,
+      campaignId: this.campaignId,
+      campaignStage: this.campaignStage,
+      campaignCaptureOnDefeat: this.campaignCaptureOnDefeat,
+      campaignCaptureOnVictory: this.campaignCaptureOnVictory,
       locationId: this.locationId || null,
       title: this.scenario.title,
       elapsedSec: Math.round(this.elapsedSec),
