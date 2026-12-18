@@ -9,6 +9,7 @@ import { GREY_PENNON_COMPANY } from "../game/independent-companies.js";
 import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from "../game/world-gazetteer.js";
 import { getDefaultExpandedWorld, validateStrategicLocationGeography } from "../game/world-expansion.js";
 import { sampleEdgeCurve } from "../game/province-graph.js";
+import { BLACKTHORNE_ACADEMY, ACADEMY_HEADMASTER, ACADEMY_FACILITIES, ACADEMY_MEASURES, ACADEMY_COMBAT_SKILLS, BLACK_BANNER_QUALIFICATION_FLOOR } from "../game/blackthorne-academy.js";
 import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
@@ -256,8 +257,8 @@ for (const gf of fs.readdirSync("game").filter(f => f.endsWith(".js"))) {
 const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
 if (!Array.isArray(ext548) || ext548.length !== 1015) fail("Expected 1,015 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
 if (CANON_EXTENDED_STORY_CARD_COUNT !== 1015 || CANON_TOTAL_STORY_CARD_COUNT !== 1025) fail("Canonical Story Card count constants must be 1,015 extended and 1,025 total.");
-if (CANON_CHARACTERS.length !== 101 || ALL_COGNITIVE_NPCS.length !== 113) fail("Expected 101 canonical characters and 113 unified cognitive profiles.");
-if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 113) fail("Unified cognitive character IDs must be unique.");
+if (CANON_CHARACTERS.length !== 102 || ALL_COGNITIVE_NPCS.length !== 114) fail("Expected 102 canonical characters and 114 unified cognitive profiles.");
+if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 114) fail("Unified cognitive character IDs must be unique.");
 if (AUTONOMOUS_AGENT_PROFILES.length !== 43 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 43) fail("Expected 43 unique autonomous Living Realm profiles.");
 if (INDEPENDENT_CAST_4.length !== 7 || new Set(INDEPENDENT_CAST_4.map(character => character.id)).size !== 7) fail("Expected seven unique approved independent characters (legacy export name retained).");
 if (GREY_PENNON_COMPANY.commanderId !== "berric_kest" || GREY_PENNON_COMPANY.contractMusterOfficerId !== "deren_kaust" || GREY_PENNON_COMPANY.hasFixedStandingStrength !== false) fail("Grey Pennon command and no-fixed-strength canon must remain under Berric Kest.");
