@@ -76,6 +76,9 @@ function moveToNextSelectionWindow(simulation, previousResolutionDay, nextStage)
     Number(nextStage.minDay || 1) - 1
   );
   simulation.state.politics.lastEventDay = previousResolutionDay;
+  if (nextStage.requiredLocationId) {
+    simulation.state.logistics.playerParty.locationId = nextStage.requiredLocationId;
+  }
   simulation.state.politics.activeDilemma = null;
   simulation.state.meta.paused = false;
 }
@@ -243,6 +246,9 @@ test('Phase 2.2B: every existing story chain and each authored branch prerequisi
       blocked.state.politics.storyFlags = {};
       blocked.state.politics.lastEventDay = 0;
       blocked.state.meta.totalDaysElapsed = Number(stages[stageIndex].minDay || 1) + 2;
+      if (stages[stageIndex].requiredLocationId) {
+        blocked.state.logistics.playerParty.locationId = stages[stageIndex].requiredLocationId;
+      }
       assert.equal(
         pickNextTriggeredDilemma(blocked.state),
         null,
