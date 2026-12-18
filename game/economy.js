@@ -1305,7 +1305,7 @@ export function tickEconomyMonthly(economy, logistics, academy = null) {
 
   const debtClause = economy.debtSM > 0 ? ` · Debt: ${economy.debtSM.toLocaleString()} SM (Interest -${interestSM.toLocaleString()} SM)` : '';
   const academyOffsetClause = academyTrainingDirectDebitOffsetSM > 0
-    ? ` · Academy instruction forecast ${academyTrainingDirectDebitOffsetSM.toLocaleString()} SM already cash-debited weekly`
+    ? ` · Academy instruction forecast share ${academyTrainingDirectDebitOffsetSM.toLocaleString()} SM excluded from monthly debit (instruction is paid weekly)`
     : '';
   return `Monthly Domain Ledger reconciled: ${rawMonthlyNet >= 0 ? '+' : ''}${rawMonthlyNet.toLocaleString()} SM (Treasury: ${economy.treasurySM.toLocaleString()} SM${debtClause}${proj.penaltyPct > 0 ? ` · Reservist Labor Penalty -${proj.penaltyPct}%` : ''}${academyOffsetClause}).`;
 }
