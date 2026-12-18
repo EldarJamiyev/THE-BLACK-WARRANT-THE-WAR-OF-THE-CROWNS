@@ -188,7 +188,7 @@ test('candidate instruction is incremental treasury expenditure and is included 
   assert.equal(funded.costSM, 2);
   assert.equal(funded.operatingCostSM, 47);
   assert.equal(academy.totalTrainingExpenditureSM, 2);
-  assert.equal(academy.totalOperatingExpenditureSM, 47);
+  assert.equal(academy.totalOperatingExpenditureSM, 92, 'one 45-SM baseline upkeep week plus one 47-SM operating week');
 });
 
 test('Academy training pauses without funding and never manufactures sworn strength', () => {
