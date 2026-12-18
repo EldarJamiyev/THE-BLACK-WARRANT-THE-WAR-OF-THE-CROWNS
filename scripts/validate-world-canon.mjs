@@ -35,6 +35,7 @@ if (!fs.existsSync(academyPortrait)) fail("Missing original Edran Thalen portrai
 if (BLACKTHORNE_ACADEMY.locationId !== "blackthorne_ward" || BLACKTHORNE_ACADEMY.openingCertifiedSworn !== 1000) fail("Academy location or opening certified register diverges from established canon.");
 if (ACADEMY_HEADMASTER.ageAtCampaignStart !== 56 || ACADEMY_HEADMASTER.id !== "edran_thalen") fail("Edran Thalen's canonical age or identity is inconsistent.");
 if (ACADEMY_FACILITIES.length !== 7 || ACADEMY_MEASURES.length !== 7 || ACADEMY_COMBAT_SKILLS.length !== 12) fail("Academy facilities, Seven Measures or twelve combat disciplines are incomplete.");
+if (!academyModule.includes("maxConcurrentCandidates: 80") || !academyModule.includes("seniorCourtInstructorPosts: 10") || !academyModule.includes("assistantArmsInstructorPosts: 20")) fail("Academy cohort capacity or instructor establishment diverges from its canon.");
 if (BLACK_BANNER_QUALIFICATION_FLOOR !== 91) fail("Black Banner qualification floor must remain 91/100 in every individual combat discipline.");
 for (const required of ["The Seven Courts", "Hall of a Thousand Forms", "Iron Horse Grounds", "Mountain of Trials", "Armourers' Gallery", "House of Recovery", "Hall of the Black Standard", "Cedric Ravenshield", "Kael Draven", "1,000 sworn", "91/100"]) {
   if (!academyCanon.includes(required) && !academyModule.includes(required)) fail("Academy canon is missing a required invariant: " + required);
