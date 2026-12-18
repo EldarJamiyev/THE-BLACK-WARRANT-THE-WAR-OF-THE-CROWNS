@@ -7,6 +7,7 @@ import { DIPLOMATIC_EVENT_SEEDS } from './authored-events/diplomatic.js';
 import { SOCIAL_EVENT_SEEDS } from './authored-events/social.js';
 import { DYNASTIC_EVENT_SEEDS } from './authored-events/dynastic.js';
 import { PERSONAL_EVENT_SEEDS } from './authored-events/personal.js';
+import { GARAMOV_FOUR_SOCIAL_EVENT_SEEDS, GARAMOV_FOUR_POLITICAL_EVENT_SEEDS, GARAMOV_FOUR_ECONOMIC_EVENT_SEEDS, GARAMOV_FOUR_MILITARY_EVENT_SEEDS } from './authored-events/garamov-four.js';
 import { getWarCampaignStageSpec } from './war-campaigns.js';
 
 const CHOICE_SUFFIXES = Object.freeze(['charter', 'balance', 'force']);
@@ -113,11 +114,11 @@ const DOMAIN_CONFIG = Object.freeze({
 });
 
 const DOMAIN_SEEDS = Object.freeze([
-  ['political', POLITICAL_EVENT_SEEDS],
-  ['military', MILITARY_EVENT_SEEDS],
-  ['economic', ECONOMIC_EVENT_SEEDS],
+  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_FOUR_POLITICAL_EVENT_SEEDS]],
+  ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FOUR_MILITARY_EVENT_SEEDS]],
+  ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_FOUR_ECONOMIC_EVENT_SEEDS]],
   ['diplomatic', DIPLOMATIC_EVENT_SEEDS],
-  ['social', SOCIAL_EVENT_SEEDS],
+  ['social', [...SOCIAL_EVENT_SEEDS, ...GARAMOV_FOUR_SOCIAL_EVENT_SEEDS]],
   ['dynastic', DYNASTIC_EVENT_SEEDS],
   ['personal', PERSONAL_EVENT_SEEDS]
 ]);
