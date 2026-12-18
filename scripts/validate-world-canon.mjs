@@ -140,7 +140,7 @@ for (const stale of [
   if (combined.includes(stale)) fail("Stale reference: " + stale);
 }
 // Do not mistake the valid "1,015 Story Cards" total for the obsolete standalone "15 Story Cards" count.
-if (/(^|[^0-9,])15 Story Cards\\b/.test(combined)) {
+if (/(^|[^0-9,])15 Story Cards($|[^a-zA-Z])/.test(combined)) {
   fail("Stale reference: 15 Story Cards");
 }
 
