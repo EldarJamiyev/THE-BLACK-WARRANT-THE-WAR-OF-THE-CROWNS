@@ -1142,21 +1142,41 @@ class BlackWarrantApp {
       // O(1) Hover Location Lookup across 24,000 locations!
       if (e.target === this.canvas) {
         const pt = this.mapRenderer.screenToWorld(e.clientX, e.clientY);
-        const nearSet = this.mapRenderer.findSettlementNear(pt.x, pt.y);
+        const deepReachHit = this.mapRenderer.findDeepReachNear(pt.x, pt.y);
+        const prevDeepReach = this.mapRenderer.hoveredDeepReach;
+        this.mapRenderer.hoveredDeepReach = Boolean(deepReachHit);
+        const nearSet = deepReachHit ? null : this.mapRenderer.findSettlementNear(pt.x, pt.y);
         const prevHoveredSet = this.mapRenderer.hoveredSettlementId;
         this.mapRenderer.hoveredSettlementId = nearSet ? nearSet.id : null;
         const locId = this.mapRenderer.lookupLocationIdO1(pt.x, pt.y);
-        if (this.mapRenderer.hoveredSettlementId !== prevHoveredSet || this.mapRenderer.hoveredLocId !== locId) {
+        if (
+          this.mapRenderer.hoveredSettlementId !== prevHoveredSet ||
+          prevDeepReach !== this.mapRenderer.hoveredDeepReach ||
+          this.mapRenderer.hoveredLocId !== locId
+        ) {
           this.markMapDirty();
         }
         this.mapRenderer.hoveredLocId = locId;
-        this.updateHoverReadout(nearSet, locId, e.clientX, e.clientY);
+        if (deepReachHit) {
+          this.hideMapTooltip();
+          this.setHoveredRoutePreview(null);
+          const readout = document.getElementById('hoverLocationCard');
+          if (readout) {
+            readout.innerHTML = '<div class="hover-readout-flex"><div><strong>The Deep Reach</strong><span style="color:var(--ink-muted)">Subsurface network · Click to enter gameplay</span></div></div>';
+          }
+        } else {
+          this.updateHoverReadout(nearSet, locId, e.clientX, e.clientY);
+        }
       } else {
         this.hideMapTooltip();
       }
     });
 
-    this.canvas.addEventListener('pointerleave', () => this.hideMapTooltip());
+    this.canvas.addEventListener('pointerleave', () => {
+      this.mapRenderer.hoveredDeepReach = false;
+      this.markMapDirty();
+      this.hideMapTooltip();
+    });
 
     window.addEventListener('pointerup', (e) => {
       clearTimeout(this._longPressTimer);
@@ -1178,6 +1198,19 @@ class BlackWarrantApp {
 
       if (wasClick && e.target === this.canvas) {
         const pt = this.mapRenderer.screenToWorld(e.clientX, e.clientY);
+        const deepReachHit = this.mapRenderer.findDeepReachNear(pt.x, pt.y);
+        if (deepReachHit) {
+          audio.playClick();
+          this.mapRenderer.selectedDeepReach = true;
+          this.mapRenderer.hoveredDeepReach = false;
+          this.mapRenderer.selectedSettlementId = null;
+          this.selectedWildernessLocId = null;
+          this.hideMapTooltip();
+          this.openDrawer('underworld');
+          this.showFeedback('Opened The Deep Reach — subsurface operations; no surface settlement, entrance, or march route has been added.');
+          return;
+        }
+        this.mapRenderer.selectedDeepReach = false;
         const set = this.mapRenderer.findSettlementNear(pt.x, pt.y);
         if (set) {
           audio.playClick();
