@@ -1,5 +1,5 @@
 /**
- * UI Drawers: All 12 Paradox Statecraft Drawers, 1,000-Node Mastery Matrix,
+ * UI Drawers: All 13 Paradox Statecraft Drawers, 1,000-Node Mastery Matrix,
  * 1,010-Card Survey Encyclopedia, and complete 240-Artwork Canon Codex.
  */
 
