@@ -259,3 +259,22 @@ The volume's named relatives are historical supporting figures, not new runtime 
 | Verena Bargewell ↔ Sela Fen | The cost and timing of safe medical freight reach a neutral field hospital. | Sela does not know Verena's private reasoning. |
 
 These are authored historical foundations, not current numeric states. The Grey Linen Charter is a single delayed delivery viewed from four limited perspectives; it does not create a battle, casualty, medical conspiracy or campaign memory.
+
+
+## Garamov Domain — Four new relationship foundations
+
+| Directed relationship | Foundation | Continuing boundary |
+|---|---|---|
+| Aveline Dorr ↔ Eldar Garamov | Respect between a lawful sovereign and an independently mandated Speaker who can challenge public policy. | Aveline has no sovereign veto, military command or authority to claim unanimous consent. |
+| Aveline Dorr ↔ Halric Sorne | Shared commitment to the Compact with different instincts about urgent public response and evidentiary order. | A petition is not a judicial finding; the Court cannot dismiss a valid community mandate. |
+| Aveline Dorr ↔ Dorrik Vask | Cooperation on household effects of industry, with disagreement over work stoppages, water and production burdens. | Neither speaks for every household or every guild member. |
+| Halric Sorne ↔ Eldar Garamov | Mutual respect for lawful sovereignty and independent judicial jurisdiction. | The sovereign cannot dictate a finding; the justiciar cannot assume executive or military command. |
+| Halric Sorne ↔ Mira Sorne / Orren Sorne | Affectionate professional disagreement with his advocate daughter; a personal rupture with his younger brother after a separate bench ordered compensation for an unlawful requisition. | Halric did not adjudicate or influence Orren’s case; family history is not evidence in a later case. |
+| Dorrik Vask ↔ Eldar Garamov | Negotiation between sovereign defence requirements and guild consent, safe capacity and enforceable contracts. | Dorrik cannot commandeer mines or guarantee production beyond inspected capacity. |
+| Dorrik Vask ↔ Harlan Wycliffe / Ysabet Marlowe | Practical distinction between surveyed quantities, transport, delivered stock and paid contracts. | Quartermaster and treasury offices retain their existing remits. |
+| Tavian Rusk ↔ Cedric Ravenshield | Senior NCO trust under Cedric’s operational command. | Tavian cannot independently deploy or command the Banner. |
+| Tavian Rusk ↔ Aldwin Crowe | Productive friction between field accountability and formal readiness/deployment records. | Aldwin retains readiness and deployment authority; the Field Roll does not replace the muster. |
+| Tavian Rusk ↔ Kael Draven / Mistress Elowen | Recovery routes meet assault initiative and medical handover. | Kael retains assault command; Elowen determines medical care and capacity. |
+| Tavian Rusk ↔ Talla Rusk / Marek Rusk / Toren Rusk | Family strain caused by absence and delayed reports; brotherly comparison between Banner and Domain service. | These relatives are authored family figures, not automatic runtime NPCs. |
+
+The initial directed edges are seeded independently in both directions. Future relationship changes still require an in-world event, credible knowledge, participant-specific interpretation and observable follow-through. No automatic friendship, loyalty transfer or reconciliation is implied. Tavian’s appointment does not change Banner totals or command authority.
