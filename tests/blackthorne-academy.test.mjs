@@ -298,6 +298,10 @@ test('campaign commands, weekly cost, drawer and save restoration preserve Acade
   assert.equal(applied, true);
   const candidate = sim.state.academy.candidates.find(entry => entry.name === 'Edrin Moss');
   assert.ok(candidate);
+  assert.equal(sim.state.economy.annualAcademyTrainingSM, 104);
+  assert.equal(sim.executeCommand({ type: 'SET_TAX_RATE', rate: 12 }), true);
+  assert.equal(sim.state.economy.annualAcademyTrainingSM, 104,
+    'unrelated treasury and tax recalculation must not erase Academy instruction from the budget');
 
   const initialSpent = sim.state.academy.totalTrainingExpenditureSM;
   for (let hour = 0; hour < 168; hour++) sim.stepHour();
@@ -311,6 +315,8 @@ test('campaign commands, weekly cost, drawer and save restoration preserve Acade
   assert.ok(restored.loadFromSnapshot(snapshot));
   assert.deepEqual(restored.state.academy.candidates, sim.state.academy.candidates);
   assert.equal(restored.state.academy.totalTrainingExpenditureSM, sim.state.academy.totalTrainingExpenditureSM);
+  assert.equal(restored.state.economy.annualAcademyTrainingSM, 104,
+    'save restoration must rebuild the Academy instruction budget projection');
 
   const legacy = JSON.parse(JSON.stringify(sim.toJSON()));
   delete legacy.academy;
