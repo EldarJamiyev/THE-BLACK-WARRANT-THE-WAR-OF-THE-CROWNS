@@ -126,7 +126,6 @@ const combined = html + map + index + readme + atlas;
 for (const stale of [
   "scenario-HR_uSFV2w1N8-story-cards-15.json",
   "scenario-HR_uSFV2w1N8-story-cards-64.json",
-  "15 Story Cards",
   "15 Core Story Cards",
   "15 core cards",
   "20 Core Story Cards",
@@ -139,6 +138,10 @@ for (const stale of [
   "The Great Gathering is in Valedorn"
 ]) {
   if (combined.includes(stale)) fail("Stale reference: " + stale);
+}
+// Do not mistake the valid "1,015 Story Cards" total for the obsolete standalone "15 Story Cards" count.
+if (/(^|[^0-9,])15 Story Cards\\b/.test(combined)) {
+  fail("Stale reference: 15 Story Cards");
 }
 
 if (POLITIES.length !== 13) fail("Expected unified 13-entry POLITIES registry; found " + POLITIES.length);
