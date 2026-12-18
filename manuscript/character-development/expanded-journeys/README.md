@@ -172,3 +172,8 @@ Six additional canon-bounded journey records route to the [Peak Six character bi
 ## Ysabet Marlowe — completed viewpoint biography
 
 [**23 — The Silver Before Winter**](../chapters/23-ysabet-marlowe-the-silver-before-winter.md) is an 11,654-word pre-campaign biography for the existing Lord Treasurer of Blackthorne Keep. It develops her working-family origin, formative account-keeping, an incomplete family guarantee, early mint work, a completed adult courtship, the unresolved small-sum audit and the honest-deficit scene. Its Harlan–Ysabet encounter is the complementary viewpoint of the existing account review, not a second event. Treasury and quartermaster authority remain separate; all private family history stays outside live NPC knowledge.
+
+
+## Supplementary Garamov Domain character histories — Volume XXVIII
+
+[**XXVIII — The Four Pillars of the Domain**](./28-the-four-pillars-of-the-domain.md) introduces four approved active characters: Aveline Dorr, Speaker of the Seven Hearths; Halric Sorne, First Justiciar of the Garamov High Court; Dorrik Vask, First Master of the Ironvein Guilds; and Tavian Rusk, Sergeant-Major of the Black Banner and Keeper of the Field Roll. The supplement gives each a bounded office, family history, independent aims, interlocking relationships and a three-stage campaign arc. Tavian’s Returning Line is a non-guaranteed NCO recovery doctrine, not a new troop unit or command tier. The four are integrated into the cognitive registry, autonomy, schedules, literary guidance and authored event engine. Supporting relatives remain literary figures rather than automatic NPCs; the new histories are supplementary and are not registered as 10,001-word completed viewpoint chapters.
