@@ -92,19 +92,19 @@ test('Phase 6.14: Dossier imagery fills its frames and parchment/oak text pairs 
     return css.slice(openAt + 1, closeAt);
   };
 
-  assert.match(rule('.artisan-book-portrait {'), /aspect-ratio:\\s*3\\s*\\/\\s*4\\s*!important;/,
+  assert.ok(rule('.artisan-book-portrait {').includes('aspect-ratio: 3 / 4 !important;'),
     'Character portrait frame must retain a true 3:4 ratio');
-  assert.match(rule('.artisan-book-portrait > .dossier-portrait-img {'), /object-fit:\\s*fill\\s*!important;/,
+  assert.ok(rule('.artisan-book-portrait > .dossier-portrait-img {').includes('object-fit: fill !important;'),
     'Landscape character art must fill the portrait frame without black bars or cropping');
-  assert.match(rule('.artisan-memory-plates-strip {'), /grid-template-columns:\\s*repeat\\(2,\\s*minmax\\(0,\\s*1fr\\)\\)/,
+  assert.ok(rule('.artisan-memory-plates-strip {').includes('grid-template-columns: repeat(2, minmax(0, 1fr));'),
     'Archival memory plates must use a bounded two-column layout');
-  assert.match(rule('.artisan-memory-plate img {'), /aspect-ratio:\\s*16\\s*\\/\\s*9/,
+  assert.ok(rule('.artisan-memory-plate img {').includes('aspect-ratio: 16 / 9;'),
     'Archival plate images must render in a consistent landscape ratio');
   assert.ok(html.includes('class="artisan-memory-plate"'), 'Character dossier must render archival memory-plate figures');
   assert.ok(html.includes('alt="Blackthorne Keep · Night’s Crown"'), 'Blackthorne Keep must remain a captioned archival plate');
 
   const token = (name) => {
-    const line = css.split('\\n').find(entry => entry.trim().startsWith('--dossier-' + name + ':'));
+    const line = css.split(String.fromCharCode(10)).find(entry => entry.trim().startsWith('--dossier-' + name + ':'));
     assert.ok(line, 'Missing dossier contrast token: ' + name);
     return line.slice(line.indexOf(':') + 1).replace(';', '').trim();
   };
@@ -130,12 +130,12 @@ test('Phase 6.14: Dossier imagery fills its frames and parchment/oak text pairs 
   ];
   for (const [foregroundToken, background] of contrastPairs) {
     const ratio = contrast(token(foregroundToken), background);
-    assert.ok(ratio >= 4.5, `Dossier text token ${foregroundToken} has insufficient contrast: ${ratio.toFixed(2)}:1`);
+    assert.ok(ratio >= 4.5, 'Dossier text token ' + foregroundToken + ' has insufficient contrast: ' + ratio.toFixed(2) + ':1');
   }
 
-  assert.match(rule('.artisan-book-page-left .epistemic-heading.confirmed {'), /var\\(--dossier-vellum-green\\)/,
+  assert.ok(rule('.artisan-book-page-left .epistemic-heading.confirmed {').includes('var(--dossier-vellum-green)'),
     'Green epistemic text on parchment must use a dark, high-contrast color');
-  assert.match(rule('.artisan-book-page-right .epistemic-heading.confirmed {'), /var\\(--dossier-oak-green\\)/,
+  assert.ok(rule('.artisan-book-page-right .epistemic-heading.confirmed {').includes('var(--dossier-oak-green)'),
     'Green epistemic text on dark panels must use a light, high-contrast color');
 });
 
