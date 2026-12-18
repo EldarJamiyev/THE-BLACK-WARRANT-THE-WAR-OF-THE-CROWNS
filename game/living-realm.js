@@ -8282,6 +8282,10 @@ export function validateSimulationInvariants(state, graph = null) {
           errors.push(`Academy invariant violated: ${candidate.id} has advanced beyond training without all twelve ${BLACK_BANNER_QUALIFICATION_FLOOR}+ combat scores and a passed examination.`);
         }
       }
+      if (['qualified', 'oath_sworn', 'sworn'].includes(candidate.status)
+        && (candidate.conductRecord?.reviewed !== true || candidate.conductRecord?.reviewStatus !== 'passed')) {
+        errors.push(`Academy invariant violated: ${candidate.id} advanced without a passed, separately recorded conduct review.`);
+      }
       if (['oath_sworn', 'sworn'].includes(candidate.status) && candidate.oathAccepted !== true) {
         errors.push(`Academy invariant violated: ${candidate.id} advanced without freely accepting the Founding Oath.`);
       }
