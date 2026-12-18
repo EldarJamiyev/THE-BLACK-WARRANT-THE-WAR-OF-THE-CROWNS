@@ -1047,8 +1047,8 @@ a:focus-visible {
 }
 
 .artisan-book-page-left .dossier-section h3:not(.artisan-book-ribbon),
-.artisan-book-page-left .dossier-section .dossier-row-title {
-  color: var(--dossier-vellum-ink) !important;
+.artisan-book-page-left .dossier-dir-lbl {
+  color: var(--dossier-vellum-accent) !important;
 }
 
 .artisan-book-page-left .dossier-section .intel-link {
