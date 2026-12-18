@@ -2804,6 +2804,12 @@ export const BLACKTHORNE_ACADEMY_HEADMASTER = {
   role: 'academy_headmaster',
   personality: { honour: 94, ambition: 12, cynicism: 18, paranoia: 12, mercy: 82, greed: 0, compactLoyalty: 88 },
   publicStance: 'Heads the Blackthorne Academy of Arms and Service. He assesses every candidate individually, teaches the Seven Measures and certifies combat mastery without holding field command.',
+  biography: {
+    ageAtCampaignStart: 56,
+    professionalHistory: 'Born in Blackthorne Ward without noble rank or a celebrated martial tradition, Edran began as a weak student with poor coordination, modest endurance and awkward weapon handling. He rebuilt his own technique through observation, recorded practice and deliberate correction. His defining gift became a precise ability to diagnose why a particular learner fails and adapt instruction to that person. He became First Preceptor of the Blackthorne Academy as the institution developed alongside the Black Banner.',
+    personalHistory: 'Patient, composed and exacting. He refuses to humiliate students for honest failure, but is uncompromising about falsified examinations, concealed mistakes and reckless endangerment. His legacy is measured by the people he teaches to exceed their starting ability.',
+    authorityBoundary: 'Academic instruction, assessment, examination and certification only. No field command, sovereign authority or independent command over sworn Bannermen.'
+  },
   hiddenThought: 'A student’s first score is evidence of where to begin, never a verdict on what they can become.',
   initialRelation: { trust: 78, standing: 86, deterrence: 28 }
 };
