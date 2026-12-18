@@ -116,6 +116,7 @@ import {
 import { executePlayerGovernanceAction } from './governed-continent.js';
 import { compactSnapshotObject, expandSnapshotObject } from './save-compactor.js';
 import { captureAuthoredEventOutcome } from './authored-event-consequences.js';
+import { applyGaramovDomainOperationDelta } from './garamov-domain-operations.js';
 import { applyWarCampaignStageAction, recordWarCampaignBattle } from './war-campaigns.js';
 import {
   ensureTerritorialState,
@@ -2232,6 +2233,16 @@ export class GameSimulation {
             profile: eff.authoredOutcome,
             observed: captureAuthoredEventOutcome(s, eff.authoredOutcome)
           };
+        }
+
+        if (eff.domainOperationDelta) {
+          applyGaramovDomainOperationDelta(s, eff.domainOperationDelta, {
+            day: (s.meta.totalDaysElapsed || 0) + 1,
+            eventId: active.id,
+            title: active.title,
+            choiceLabel: choice.label,
+            location: active.location
+          });
         }
 
         const flagKey = choice.setsFlag || eff.setsFlag || null;
