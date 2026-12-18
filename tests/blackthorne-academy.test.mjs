@@ -19,10 +19,9 @@ import {
 } from '../game/blackthorne-academy.js';
 import { createInitialLogisticsState, reconcileBlackBannerCompanies } from '../game/logistics.js';
 import { CANON_CHARACTERS, resolveCharacterIllustratedArt } from '../game/canon-data.js';
-import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossiers.js';
+import { ALL_COGNITIVE_NPCS, getFullCharacterProfile, VOICE_PROFILES } from '../game/npc-dossiers.js';
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
 import { renderDrawerContent } from '../game/ui-drawers.js';
-import { VOICE_PROFILES } from '../game/npc-dossiers.js';
 import { LEFT_DRAWERS } from '../game/ui-chrome.js';
 
 test('Blackthorne Academy, Edran Thalen and the 91+ standard are canonical and discoverable', () => {
@@ -124,7 +123,8 @@ test('the independent conduct review is a mandatory, separately recorded gate', 
   for (const skill of ACADEMY_COMBAT_SKILLS) candidate.skills[skill.id] = 96;
   candidate.conductRecord.warnings.push('Deliberately falsified a training record.');
   const review = reviewAcademyConduct(academy, candidate.id, 41);
-  assert.equal(review.ok, false);
+  assert.equal(review.ok, true, 'the review action itself is recorded even when the candidate fails');
+  assert.equal(review.passed, false);
   assert.equal(candidate.conductRecord.reviewed, true);
   assert.equal(candidate.conductRecord.reviewStatus, 'failed');
   const exam = examineAcademyCandidate(academy, candidate.id, 42);
