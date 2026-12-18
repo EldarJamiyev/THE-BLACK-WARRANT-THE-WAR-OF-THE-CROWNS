@@ -256,7 +256,7 @@ function buildAuthoredEvent(seed, expansionIndex) {
     summary: `${summary} The matter unfolds at ${location}.`,
     location,
     campaignId: campaignStage ? arcId : null,
-    requiredLocationId: campaignStage?.battle?.locationId || null,
+    requiredLocationId: campaignStage?.battle?.locationId || (stage > 1 ? campaignStage?.locationId || null : null),
     authoredDomain: domain,
     requiresFlag,
     followUpContexts,
