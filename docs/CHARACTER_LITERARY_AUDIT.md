@@ -304,3 +304,13 @@ All four are present in the canonical character and location registries, cogniti
 Tavian is already included within the existing 1,000 sworn. The Returning Line is not a guarantee of survival or a new military formation. Cedric retains operational command and second-in-command status; Aldwin retains deployments, readiness and formal drill administration; Kael retains assault command. No new company, troop billet, force count or readiness clock is created.
 
 The four supplementary family histories are authored supporting figures rather than automatic runtime NPCs. The new histories are not misreported as completed 10,001-word viewpoint chapters. Outcomes remain player- and simulation-dependent; no supernatural element or predetermined betrayal is introduced.
+
+## 19 December 2026 — Independent-cast history and relationship expansion
+
+- Added [Volume XXX — The Accounts Behind the Road](../manuscript/character-development/expanded-journeys/30-the-accounts-behind-the-road.md) for the existing Mara Venn, Rellan Quist, Savin Merrow and Deren Kaust identities.
+- Deepened established family backgrounds, formative choices, private contradictions and bounded professional relationships in the canonical independent-cast source.
+- Routed the four characters to the supplementary history through game/character-journey-weave.js; live dialogue receives only the compact existing literary guidance, not the author-only prose.
+- Added relationship-matrix, arc-bible and voice-guide entries plus a regression test for route completeness, single-viewpoint labels, substantive scene length, private-history isolation and index discoverability.
+- No family members are registered as NPCs; no initial relationship deltas, campaign memories, contracts, deployments, verdicts or political outcomes are created. Savin's challenged deposition and Rellan's missing associate remain unresolved.
+
+**Evidence boundary:** These are supplementary pre-campaign histories, not completed 10,001-word viewpoint chapters. Structural tests do not certify emotional impact; scene-level editorial review and campaign playthrough remain necessary.
