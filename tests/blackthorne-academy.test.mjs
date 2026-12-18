@@ -198,20 +198,39 @@ test('candidate instruction is incremental treasury expenditure and is included 
   // Weekly instruction is already deducted from cash. Monthly reconciliation
   // must retain it in the annual projection without charging it a second time.
   applyTreasuryDelta(economy, -funded.costSM);
+  academy.trainingCashDebitedSinceMonthlyReconciliationSM += funded.costSM;
   const cashAfterWeeklyDebit = economy.treasurySM;
-  const expectedMonthlyNetWithoutDuplicateAcademyCharge =
-    Math.round((baseline.annualReceipts - baseline.annualSpending) / 12);
+  const expectedMonthlyNetAfterActualDebit =
+    Math.round((active.annualReceipts - active.annualSpending) / 12) + funded.costSM;
   tickEconomyMonthly(economy, logistics, academy);
   assert.equal(
     economy.treasurySM,
-    cashAfterWeeklyDebit + expectedMonthlyNetWithoutDuplicateAcademyCharge,
-    'monthly cash reconciliation must not deduct the candidate instruction expense again'
+    cashAfterWeeklyDebit + expectedMonthlyNetAfterActualDebit,
+    'monthly reconciliation must offset the actual weekly debit while retaining the annual Academy forecast'
   );
-  assert.equal(economy.lastMonthlyReconciliation.academyTrainingDirectDebitOffsetSM, 9);
+  assert.equal(economy.lastMonthlyReconciliation.academyTrainingDirectDebitOffsetSM, funded.costSM);
   assert.equal(
     economy.lastMonthlyReconciliation.appliedNet,
-    expectedMonthlyNetWithoutDuplicateAcademyCharge
+    expectedMonthlyNetAfterActualDebit
   );
+  assert.equal(academy.trainingCashDebitedSinceMonthlyReconciliationSM, 0);
+
+  // More candidates can be added during a month; the forecast at month-end must
+  // never be mistaken for instruction that was already paid earlier in that month.
+  const second = enrollAcademyCandidate(academy, { name: 'Brenna Holt', rng: () => 0.5 });
+  assert.equal(second.ok, true);
+  academy.trainingCashDebitedSinceMonthlyReconciliationSM = 6;
+  applyTreasuryDelta(economy, -6);
+  const cashAfterThreeActualPulses = economy.treasurySM;
+  const changedForecast = recalculateBudgetProjection(economy, logistics, academy);
+  const changedForecastMonthlyNet = Math.round(
+    (changedForecast.annualReceipts - changedForecast.annualSpending) / 12
+  );
+  tickEconomyMonthly(economy, logistics, academy);
+  assert.equal(economy.lastMonthlyReconciliation.academyTrainingDirectDebitOffsetSM, 6);
+  assert.equal(economy.lastMonthlyReconciliation.appliedNet, changedForecastMonthlyNet + 6);
+  assert.equal(economy.treasurySM, cashAfterThreeActualPulses + changedForecastMonthlyNet + 6);
+  assert.equal(academy.trainingCashDebitedSinceMonthlyReconciliationSM, 0);
 });
 
 test('Academy training pauses without funding and never manufactures sworn strength', () => {
