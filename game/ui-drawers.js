@@ -1219,7 +1219,11 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             : candidate.status === 'suspended'
               ? `<button type="button" class="cmd-btn" data-action="academy-training-toggle" data-id="${esc(candidate.id)}" data-active="true">Resume Training</button>`
               : candidate.status === 'ready_for_exam'
-                ? `<button type="button" class="cmd-btn gold" data-action="academy-examine" data-id="${esc(candidate.id)}">Conduct Black Standard Examination</button>`
+                ? candidate.conductRecord?.reviewed !== true
+                  ? `<button type="button" class="cmd-btn gold" data-action="academy-conduct-review" data-id="${esc(candidate.id)}">Conduct Integrity &amp; Judgment Review</button>`
+                  : candidate.conductRecord?.reviewStatus === 'passed'
+                    ? `<button type="button" class="cmd-btn gold" data-action="academy-examine" data-id="${esc(candidate.id)}">Conduct Black Standard Examination</button>`
+                    : '<small style="color:#e27b7e">Conduct review not cleared. The candidate is ineligible for the Founding Oath.</small>'
                 : candidate.status === 'qualified'
                   ? `<button type="button" class="cmd-btn gold" data-action="academy-swear" data-id="${esc(candidate.id)}">Swear Founding Oath</button>`
                   : candidate.status === 'oath_sworn'
@@ -1244,6 +1248,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
               </div>
               <div class="action-row" style="margin-top:9px">${actions}</div>
               ${candidate.examination?.passed ? '<small style="display:block;color:var(--emerald);margin-top:5px">Independent examination passed · conduct review cleared.</small>' : ''}
+              ${candidate.conductRecord?.reviewed ? `<small style="display:block;color:${candidate.conductRecord.reviewStatus === 'passed' ? 'var(--emerald)' : '#e27b7e'};margin-top:5px">Independent conduct review: ${esc(candidate.conductRecord.reviewStatus)} · Day ${Number(candidate.conductRecord.reviewDay || 0)} · Edran Thalen + Independent Standards Examiner.</small>` : ''}
               ${candidate.oathAccepted ? '<small style="display:block;color:var(--gold-bright);margin-top:5px">Founding Oath accepted voluntarily.</small>' : ''}
             </div>
           `;
