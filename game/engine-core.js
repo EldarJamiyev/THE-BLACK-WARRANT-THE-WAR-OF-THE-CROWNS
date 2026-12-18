@@ -297,7 +297,7 @@ function applyGeneratedAuthoredInstitutionDelta(state, graph, change, day) {
   const type = change.institutionType || 'court';
   const institution = dynamics.institutions[type] || (dynamics.institutions[type] = {
     type,
-    name: `${dynamics.name} ${String(type).replace(/_/g, ' ')}`,
+    name: `${change.settlementName || dynamics.name} ${String(type).replace(/_/g, ' ')}`,
     healthPct: 72,
     staffingPct: 72,
     pressureState: 'steady'
@@ -1911,7 +1911,8 @@ export class GameSimulation {
           if (governance) {
             if (!Array.isArray(governance.institutions)) governance.institutions = [];
             const institutionType = change.institutionType || 'court';
-            const settlementName = s.livingRealm.settlementStates?.[change.settlementId]?.name
+            const settlementName = change.settlementName
+              || s.livingRealm.settlementStates?.[change.settlementId]?.name
               || this.graph?.getNode?.(change.settlementId)?.name
               || change.settlementId;
             const institution = governance.institutions.find(item => item.type === institutionType)
@@ -1926,6 +1927,9 @@ export class GameSimulation {
                 governance.institutions.push(created);
                 return created;
               })();
+            if (!String(institution.name || '').includes(settlementName)) {
+              institution.name = `${settlementName} ${String(institutionType).replace(/_/g, ' ')}`;
+            }
             for (const [deltaField, stateField] of [['healthPctDelta', 'healthPct'], ['staffingPctDelta', 'staffingPct']]) {
               if (Number.isFinite(Number(change[deltaField]))) {
                 institution[stateField] = Math.max(0, Math.min(100, Number(institution[stateField] ?? 72) + Number(change[deltaField])));
