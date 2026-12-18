@@ -550,7 +550,7 @@ export const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
       { id: 'wealth', weight: 86, label: 'Prepare only deliverable contract recommendations for Berric Kest' },
       { id: 'loyalty_duty', weight: 84, label: 'Protect company personnel while respecting Berric Kest’s final command authority' }
     ]
-  }
+  },
   ...GARAMOV_FOUR_AUTONOMOUS_AGENT_PROFILES
 ]);
 
@@ -658,7 +658,7 @@ export const INITIAL_DIRECTED_EDGES = Object.freeze([
 
   // Grey Pennon command relationship: Berric retains company command; Deren verifies and recommends.
   { fromId: 'deren_kaust', toId: 'berric_kest', trust: 76, loyalty: 82, affection: 18, respect: 86, fear: 8, rivalry: 6, bondType: 'company_second_in_command', reason: 'Deren is Grey Pennon’s senior contract and muster officer; Berric retains final contract and deployment authority' },
-  { fromId: 'berric_kest', toId: 'deren_kaust', trust: 78, loyalty: 70, affection: 18, respect: 84, fear: 6, rivalry: 4, bondType: 'company_commander_muster_steward', reason: 'Berric relies on Deren’s verified muster and contract reviews while retaining command of Grey Pennon' }
+  { fromId: 'berric_kest', toId: 'deren_kaust', trust: 78, loyalty: 70, affection: 18, respect: 84, fear: 6, rivalry: 4, bondType: 'company_commander_muster_steward', reason: 'Berric relies on Deren’s verified muster and contract reviews while retaining command of Grey Pennon' },
   ...GARAMOV_FOUR_INITIAL_DIRECTED_EDGES
 ]);
 
