@@ -1219,6 +1219,11 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
     activeWars: [],
     concludedWars: [],
     activeTruces: [],
+    warCouncil: {
+      summonedCommanders: {},
+      activeDirectives: {},
+      directiveHistory: []
+    },
     seasonModifiers: {
       season: 'Late Autumn',
       harvestYieldMult: 1.0,
@@ -7437,7 +7442,14 @@ export function migrateSaveStateToV4(rawParsed, graph) {
     throw new Error('Cannot migrate empty save payload.');
   }
   const parsed = rawParsed._bwCompact ? expandSnapshotObject(rawParsed) : rawParsed;
-  const srcVersion = Number(parsed.meta?.schemaVersion || parsed.schemaVersion || 3);
+  const rawVer = parsed.meta?.schemaVersion ?? parsed.schemaVersion;
+  if (rawVer !== undefined && rawVer !== null) {
+    const sv = Number(rawVer);
+    if (!Number.isFinite(sv) || sv < 1 || sv > SAVE_SCHEMA_VERSION) {
+      throw new Error(`Unsupported save schema version (${rawVer}); supported versions are 1–${SAVE_SCHEMA_VERSION}.`);
+    }
+  }
+  const srcVersion = Number(rawVer || 3);
   const baseLiving = createInitialLivingRealmState(graph, parsed.economy, parsed.logistics, parsed.politics);
 
   if (!parsed.livingRealm || srcVersion < SAVE_SCHEMA_VERSION) {
@@ -7589,6 +7601,23 @@ export function migrateSaveStateToV4(rawParsed, graph) {
     if (Array.isArray(parsed.livingRealm.causalEvents)) {
       for (const ev of parsed.livingRealm.causalEvents) {
         if (ev && !Array.isArray(ev.consequenceIds)) ev.consequenceIds = [];
+      }
+    }
+    if (!parsed.livingRealm.warCouncil || typeof parsed.livingRealm.warCouncil !== 'object') {
+      parsed.livingRealm.warCouncil = {
+        summonedCommanders: {},
+        activeDirectives: {},
+        directiveHistory: []
+      };
+    } else {
+      if (!parsed.livingRealm.warCouncil.summonedCommanders || typeof parsed.livingRealm.warCouncil.summonedCommanders !== 'object') {
+        parsed.livingRealm.warCouncil.summonedCommanders = {};
+      }
+      if (!parsed.livingRealm.warCouncil.activeDirectives || typeof parsed.livingRealm.warCouncil.activeDirectives !== 'object') {
+        parsed.livingRealm.warCouncil.activeDirectives = {};
+      }
+      if (!Array.isArray(parsed.livingRealm.warCouncil.directiveHistory)) {
+        parsed.livingRealm.warCouncil.directiveHistory = [];
       }
     }
   }

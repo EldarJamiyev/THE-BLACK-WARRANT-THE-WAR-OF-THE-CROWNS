@@ -294,6 +294,7 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
         <div class="action-row" style="margin-top:0;margin-bottom:10px;flex-wrap:wrap">
           <button type="button" class="cmd-btn gold" data-action="open-chronicle-book" data-book-tab="novel">Read Book I (18 Chapters)</button>
           <button type="button" class="cmd-btn" data-action="export-illuminated-chronicle">Export Chronicle (.html)</button>
+          <button type="button" class="cmd-btn" data-action="export-battle-log-txt" data-testid="btn-export-battle-log-txt">Export Battle Log (.txt)</button>
           <button type="button" class="cmd-btn" data-action="export-war-record-md">Export War Record (.md)</button>
           <button type="button" class="cmd-btn" data-action="export-war-record-pdf">Export War Record (.pdf)</button>
         </div>

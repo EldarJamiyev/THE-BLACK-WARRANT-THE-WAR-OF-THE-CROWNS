@@ -157,16 +157,21 @@ export function buildSovereignAnnalsMarkdown(state) {
       ];
     })(),
     '',
-    `## Recorded Field Battles (${(state.battleHistory || state.chronicle?.battleHistory || []).length})`,
-    ...((state.battleHistory || state.chronicle?.battleHistory || []).length
-      ? (state.battleHistory || state.chronicle?.battleHistory || []).slice(-12).map(b => `- **Day ${b.day} · ${b.settlementName}:** ${b.summary}`)
-      : ['- No field battles recorded yet.']),
+    ...(() => {
+      const battles = collectCampaignBattles(state);
+      return [
+        `## Recorded Field Battles (${battles.length})`,
+        ...(battles.length
+          ? battles.slice(-16).map(b => `- **Day ${b.day} · ${b.locationName} (${b.outcome}):** ${b.summary}`)
+          : ['- No field battles recorded yet.'])
+      ];
+    })(),
     '',
     ...(() => {
       const transfers = [];
       for (const [sid, st] of Object.entries(state.livingRealm?.settlementStates || {})) {
         if (st?.occupation?.occupierPolityId && st.occupation.occupierPolityId !== st.ownerPolityId) {
-          transfers.push(`- **Day ${st.occupation.occupiedDay || 1} · ${sid}** [OCCUPIED]: ${st.ownerPolityId} → ${st.occupation.occupierPolityId} (Military Occupation${st.interimSteward ? ` · Steward: ${st.interimSteward.name}` : ''})`);
+          transfers.push(`- **Day ${st.occupation.occupiedDay ?? st.occupation.startedDay ?? 1} · ${sid}** [OCCUPIED]: ${st.ownerPolityId} → ${st.occupation.occupierPolityId} (Military Occupation${st.interimSteward ? ` · Steward: ${st.interimSteward.name}` : ''})`);
         }
       }
       for (const cw of (state.livingRealm?.concludedWars || [])) {
@@ -600,4 +605,171 @@ export function buildChronologicalWarRecordPDF(state) {
   }
   return bytes;
 }
+
+/**
+ * Unify and deduplicate all recorded campaign military engagements across
+ * authoritative `battleAftermaths`, `campaignBattleHistory`, and legacy `battleHistory` stores.
+ */
+export function collectCampaignBattles(state = {}) {
+  const raw = [];
+  const aftermaths = Array.isArray(state?.battleAftermaths) ? state.battleAftermaths : [];
+  const campaignHist = Array.isArray(state?.campaignBattleHistory) ? state.campaignBattleHistory : [];
+  const legacyHist = Array.isArray(state?.battleHistory)
+    ? state.battleHistory
+    : (Array.isArray(state?.chronicle?.battleHistory) ? state.chronicle.battleHistory : []);
+
+  for (const b of aftermaths) {
+    if (!b || typeof b !== 'object') continue;
+    raw.push({
+      id: b.id || `aftermath_${b.day || 1}_${b.settlementId || b.locationId || b.title || 'field'}`,
+      day: Math.max(1, Math.floor(Number(b.day || 1))),
+      season: b.season || state?.weather?.season || 'Late Autumn',
+      title: b.title || b.scenarioTitle || `Engagement at ${b.settlementName || b.locationName || b.settlementId || 'the Frontier'}`,
+      locationName: b.settlementName || b.locationName || b.settlementId || 'Frontier Field',
+      belligerents: b.belligerents || `${b.attackerName || 'House Garamov (Black Banner)'} vs. ${b.defenderName || b.enemyFaction || 'Hostile Force'}`,
+      commander: b.commander || 'Grand Duke Eldar Garamov',
+      enemyCommander: b.enemyCommander || b.opponentCommander || 'Hostile Field Commander',
+      outcome: b.outcome || (b.victory === true ? 'Victory' : b.victory === false ? 'Defeat' : 'Contested'),
+      friendlyCasualties: Number(b.playerCasualties ?? b.friendlyCasualties ?? b.bannerDeaths ?? 0),
+      friendlyWounded: Number(b.playerWounded ?? b.friendlyWounded ?? 0),
+      enemyCasualties: Number(b.enemyCasualties ?? b.opponentCasualties ?? 0),
+      captives: Array.isArray(b.captives) ? b.captives.length : Number(b.captivesTaken ?? 0),
+      lootSM: Number(b.lootSM ?? b.ransomSM ?? 0),
+      warScoreDelta: Number(b.warScoreDelta ?? 0),
+      summary: b.summary || b.narrative || `${b.outcome || 'Engagement'} recorded at ${b.settlementName || b.locationName || 'the frontier'}.`
+    });
+  }
+
+  for (const b of [...campaignHist, ...legacyHist]) {
+    if (!b || typeof b !== 'object') continue;
+    raw.push({
+      id: b.id || `battle_${b.day || 1}_${b.settlementId || b.settlementName || b.title || 'field'}`,
+      day: Math.max(1, Math.floor(Number(b.day || 1))),
+      season: b.season || state?.weather?.season || 'Late Autumn',
+      title: b.title || `Field Battle at ${b.settlementName || b.locationName || 'the Frontier'}`,
+      locationName: b.settlementName || b.locationName || b.settlementId || 'Frontier Field',
+      belligerents: b.belligerents || `${b.attackerPolity || 'House Garamov'} vs. ${b.defenderPolity || b.enemyPolity || 'Hostile Force'}`,
+      commander: b.commander || 'Grand Duke Eldar Garamov',
+      enemyCommander: b.enemyCommander || 'Opposing Commander',
+      outcome: b.outcome || (b.victor === 'garamov_domain' || b.victory === true ? 'Victory' : b.victory === false ? 'Defeat' : 'Recorded'),
+      friendlyCasualties: Number(b.friendlyCasualties ?? b.attackerCasualties ?? b.playerCasualties ?? 0),
+      friendlyWounded: Number(b.friendlyWounded ?? 0),
+      enemyCasualties: Number(b.enemyCasualties ?? b.defenderCasualties ?? 0),
+      captives: Array.isArray(b.captives) ? b.captives.length : Number(b.captivesTaken ?? 0),
+      lootSM: Number(b.lootSM ?? b.reparationsSM ?? 0),
+      warScoreDelta: Number(b.warScoreDelta ?? 0),
+      summary: b.summary || `${b.outcome || 'Battle'} at ${b.settlementName || b.locationName || 'the frontier'}.`
+    });
+  }
+
+  const seen = new Set();
+  const deduped = [];
+  for (const item of raw) {
+    const key = `${item.id}|${item.day}|${String(item.locationName).toLowerCase()}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    deduped.push(item);
+  }
+  deduped.sort((a, b) => a.day - b.day);
+  return deduped;
+}
+
+/**
+ * Build a safe, deterministic filename for plain-text Battle Log exports.
+ */
+export function buildBattleLogFilename(state = {}) {
+  const day = Math.max(1, Math.floor(Number(state?.meta?.totalDaysElapsed || 0)) + 1);
+  const seedCode = formatCampaignSeedCode(state?.meta?.seed || 424242)
+    .replace(/[^A-Za-z0-9_-]/g, '-');
+  return `black-warrant-battle-log-${seedCode}-day-${day}.txt`;
+}
+
+/**
+ * Export the campaign Battle Log and Military Engagement History as a formatted plain-text (.txt) file.
+ */
+export function buildBattleLogText(state = {}) {
+  const day = Math.max(1, Math.floor(Number(state?.meta?.totalDaysElapsed || 0)) + 1);
+  const season = state?.weather?.season || 'Late Autumn';
+  const seedCode = formatCampaignSeedCode(state?.meta?.seed || 424242);
+  const bb = state?.logistics?.blackBanner || {};
+  const dom = state?.logistics?.domainForces || {};
+  const battles = collectCampaignBattles(state);
+
+  const seenWars = new Set();
+  const activeWars = [...(state?.livingRealm?.activeWars || []), ...(state?.wars || [])]
+    .filter(w => w && (!w.status || w.status === 'active') && !seenWars.has(w.id) && (seenWars.add(w.id), true));
+  const seenConcluded = new Set();
+  const concludedWars = [...(state?.livingRealm?.concludedWars || []), ...(state?.warHistory || [])]
+    .filter(w => w && !seenConcluded.has(w.id) && (seenConcluded.add(w.id), true));
+
+  const totalFriendlyDead = battles.reduce((acc, b) => acc + (Number(b.friendlyCasualties) || 0), 0);
+  const totalEnemyDead = battles.reduce((acc, b) => acc + (Number(b.enemyCasualties) || 0), 0);
+  const totalCaptives = battles.reduce((acc, b) => acc + (Number(b.captives) || 0), 0);
+  const victories = battles.filter(b => /victor|won|triumph|decisive/i.test(String(b.outcome))).length;
+
+  const hr = '='.repeat(76);
+  const subHr = '-'.repeat(76);
+  const lines = [
+    hr,
+    'THE BLACK WARRANT: THE WAR OF THE CROWNS — CAMPAIGN BATTLE LOG',
+    hr,
+    `Commander:       Grand Duke Eldar Garamov (Sovereign of Blackthorne Keep)`,
+    `Campaign Date:   Campaign Day ${day} · ${season}`,
+    `Campaign Seed:   ${seedCode}`,
+    `Black Banner:    ${formatCanonicalNumber(bb.mobilizedStrength ?? 200)} active / ${formatCanonicalNumber(bb.totalSworn ?? 1000)} sworn`,
+    `Domain Watch:    ${formatCanonicalNumber(dom.permanentSecurity ?? 450)} permanent garrisons · ${formatCanonicalNumber(dom.reservistsCalled ?? 0)} reservists mobilized`,
+    '',
+    'ENGAGEMENT SUMMARY',
+    subHr,
+    `Total Battles Recorded:    ${battles.length}`,
+    `Recorded Victories:        ${victories}`,
+    `Active Declared Wars:      ${activeWars.length}`,
+    `Concluded Wars / Treaties: ${concludedWars.length}`,
+    `Friendly Casualties:       ${formatCanonicalNumber(totalFriendlyDead)}`,
+    `Opposing Casualties:       ${formatCanonicalNumber(totalEnemyDead)}`,
+    `Captives Taken:            ${formatCanonicalNumber(totalCaptives)}`,
+    ''
+  ];
+
+  lines.push('ACTIVE & CONCLUDED WARS', subHr);
+  if (activeWars.length === 0 && concludedWars.length === 0) {
+    lines.push('No formal continental wars declared on record yet.');
+  } else {
+    for (const w of activeWars) {
+      const ws = Number.isFinite(w.warScore) ? Math.round(w.warScore) : Math.round(w.warscore || 0);
+      lines.push(`[ACTIVE]    ${w.name || w.id} | Started Day ${w.startedDay || 1} | War Score: ${ws >= 0 ? '+' : ''}${ws}%`);
+    }
+    for (const w of concludedWars) {
+      const ceded = w.peaceTerms?.cededNames || w.peaceTerms?.cededSettlementIds || w.cededSettlementIds || [];
+      lines.push(`[CONCLUDED] ${w.name || w.id} | Days ${w.startedDay || 1}-${w.endedDay || '?'} | ${ceded.length ? `Ceded: ${ceded.join(', ')}` : 'White Peace'}`);
+    }
+  }
+  lines.push('');
+
+  lines.push('CHRONOLOGICAL MILITARY ENGAGEMENT HISTORY', subHr);
+  if (battles.length === 0) {
+    lines.push('No field battles or tactical engagements have been fought yet.');
+    lines.push('The Black Banner stands at Dawn Watch readiness inside the 565.0 km Closed Frontier.');
+  } else {
+    battles.forEach((b, idx) => {
+      lines.push(`${idx + 1}. [Day ${b.day} · ${b.season}] ${b.title}`);
+      lines.push(`   Location:     ${b.locationName}`);
+      lines.push(`   Belligerents: ${b.belligerents}`);
+      lines.push(`   Commanders:   ${b.commander} vs. ${b.enemyCommander}`);
+      lines.push(`   Outcome:      ${b.outcome}${b.warScoreDelta ? ` (War Score ${b.warScoreDelta >= 0 ? '+' : ''}${b.warScoreDelta}%)` : ''}`);
+      lines.push(`   Casualties:   Friendly ${formatCanonicalNumber(b.friendlyCasualties)}${b.friendlyWounded ? ` (${formatCanonicalNumber(b.friendlyWounded)} wounded)` : ''} | Enemy ${formatCanonicalNumber(b.enemyCasualties)} | Captives ${formatCanonicalNumber(b.captives)}`);
+      if (b.lootSM > 0) {
+        lines.push(`   Spoils/Ransom: ${formatCanonicalNumber(b.lootSM)} SM`);
+      }
+      lines.push(`   Record:       ${b.summary}`);
+      lines.push('');
+    });
+  }
+
+  lines.push(hr);
+  lines.push('Authenticated by the Blackthorne Chancery · House Garamov Sovereign Archive');
+  lines.push(hr);
+  return lines.join('\n');
+}
+
 

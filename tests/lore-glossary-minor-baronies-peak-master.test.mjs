@@ -65,17 +65,17 @@ test('Full-text search highlighting safely escapes HTML and wraps multi-term mat
   assert.equal(matchesFullTextQuery('Standing Regency of Eldar Garamov', 'standing ashenspire'), false);
 });
 
-test('All 1,010 Story Cards (10 Core + 1,000 Extended) and 6 Legal Appendices normalize cleanly', () => {
+test('All 1,025 Story Cards (10 Core + 1,015 Extended) and 6 Legal Appendices normalize cleanly', () => {
   const extPath = path.resolve(process.cwd(), 'adventure-USN2mtkSgpdm-story-cards-548.json');
   const extendedCards = JSON.parse(fs.readFileSync(extPath, 'utf8'));
   assert.equal(STORY_CARDS.length, 10, '10 Core Story Cards must exist');
-  assert.equal(extendedCards.length, 1000, '1,000 Extended Story Cards must exist');
+  assert.equal(extendedCards.length, 1015, '1,015 Extended Story Cards must exist');
 
   const allCards = normalizeAllStoryCardsForGlossary(STORY_CARDS, extendedCards);
-  assert.equal(allCards.length, 1010, 'Glossary must index all 1,010 Story Cards');
+  assert.equal(allCards.length, 1025, 'Glossary must index all 1,025 Story Cards');
   assert.equal(allCards.filter(c => c.isCoreCard).length, 10);
-  assert.equal(allCards.filter(c => !c.isCoreCard).length, 1000);
-  assert.equal(new Set(allCards.map(c => c.id)).size, 1010, 'All 1,010 Story Card IDs must be unique');
+  assert.equal(allCards.filter(c => !c.isCoreCard).length, 1015);
+  assert.equal(new Set(allCards.map(c => c.id)).size, 1025, 'All 1,025 Story Card IDs must be unique');
 
   const appendices = buildLegalAppendices(SEVEN_ELECTORS, CHRONICLE_SURVEY_SECTORS);
   assert.equal(appendices.length, 6, '6 canonical Legal Appendices expected');

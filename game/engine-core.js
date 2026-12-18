@@ -15,6 +15,8 @@ import { createInitialPersistentNpcMemories, ensurePersistentNpcMemories } from 
 import { sealBilateralTreaty, tickActiveTreatiesDaily, breachTreaty } from './treaty-engine.js';
 import { createInitialTimelapseState, ensureTimelapseState, recordTimelapseKeyframe } from './timelapse.js';
 import { createInitialDeepReachState, ensureDeepReachState, tickDeepReachDaily, applyDeepReachOrder, validateDeepReachState } from './deep-reach.js';
+import { createInitialGaramovDomainOperations, ensureGaramovDomainOperations, applyGaramovDomainOperationDelta } from './garamov-domain-operations.js';
+import { ensureWarCouncilState, summonVassalCommander, issueMilitaryDirective, tickWarCouncilDaily } from './war-council-engine.js';
 import { CHRONICLE_BOOK_META, CHRONICLE_SURVEY_SECTORS, HISTORICAL_MILESTONES_CODEX } from './chronicle-book.js';
 import { createSeededRng } from './world-scale-manifest.js';
 import { ProvinceGraph, PARTY_MARCH_PROFILES } from './province-graph.js';
@@ -196,6 +198,8 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   CALL_ALLY_TO_WAR: DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE,
   ADJUST_OCCUPATION_GARRISON: DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_ECONOMY,
   APPOINT_STEWARD: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP,
+  SUMMON_VASSAL_COMMANDER: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_CHRONICLE,
+  ISSUE_MILITARY_DIRECTIVE: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_CHRONICLE,
   DEEP_REACH_ORDER: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_NPC | DIRTY_CHRONICLE
 });
 
@@ -509,6 +513,9 @@ export class GameSimulation {
         cassianInquiry: createInitialCassianInquiryState(),
         veyraGrainCrisis: createInitialVeyraGrainCrisisState(),
         veiledCourtExposed: false,
+        factionPostures: {},
+        polityActionLog: [],
+        garamovDomainOperations: createInitialGaramovDomainOperations(),
         activeTreaties: [],
         greybridgeRepaired: false,
         watchStationsFortified: 0,
@@ -1995,7 +2002,7 @@ export class GameSimulation {
               if (!localDynamics.institutions || typeof localDynamics.institutions !== 'object') {
                 localDynamics.institutions = {};
               }
-              localDynamics.institutions[institutionType] = institution;
+              localDynamics.institutions[institutionType] = { ...institution };
             }
 
             const authorityFields = [
@@ -2045,6 +2052,16 @@ export class GameSimulation {
               forces.reservistDaysActive = 1;
             }
           }
+        }
+
+        if (eff.domainOperationDelta) {
+          applyGaramovDomainOperationDelta(s, eff.domainOperationDelta, {
+            day: (s.meta.totalDaysElapsed || 0) + 1,
+            eventId: active.id,
+            title: active.title,
+            choiceLabel: choice.label,
+            location: active.location || s.logistics?.playerParty?.locationId || 'blackthorne_keep'
+          });
         }
 
         if (eff.independentCompanyDelta && s.livingRealm?.independentCompanies) {
@@ -2671,6 +2688,28 @@ export class GameSimulation {
         break;
       }
 
+      case 'SUMMON_VASSAL_COMMANDER': {
+        const res = summonVassalCommander(s, cmd.commanderId, { graph: this.graph });
+        commandApplied = Boolean(res.ok);
+        feedback = res.message || res.reason;
+        if (res.ok) {
+          this.awardSkillXp('diplomacy', 10);
+          this.logChronicle('War Council', feedback);
+        }
+        break;
+      }
+
+      case 'ISSUE_MILITARY_DIRECTIVE': {
+        const res = issueMilitaryDirective(s, cmd.directiveId, { graph: this.graph });
+        commandApplied = Boolean(res.ok);
+        feedback = res.message || res.reason;
+        if (res.ok) {
+          this.awardSkillXp('tactics', 12);
+          this.logChronicle('War Council', feedback);
+        }
+        break;
+      }
+
       case 'DEEP_REACH_ORDER': {
         s.deepReach = ensureDeepReachState(s.deepReach);
         const result = applyDeepReachOrder(s.deepReach, cmd.order, {
@@ -2941,6 +2980,8 @@ export class GameSimulation {
       for (const ev of ecoEvents) this.logChronicle('Economy', ev);
       const treatyEvents = tickActiveTreatiesDaily(s);
       for (const te of treatyEvents) this.logChronicle('Diplomacy', te);
+      const warCouncilEvents = tickWarCouncilDaily(s);
+      for (const wce of warCouncilEvents) this.logChronicle('War Council', wce.text);
       const warTruceEvents = tickWarsTrucesAndOccupationDaily(s, this.graph, this.rng);
       for (const wte of warTruceEvents) {
         this.logChronicle(wte.type === 'LOCAL_REBELLION' ? 'Local Uprising' : 'Diplomacy', wte.text);
@@ -4336,6 +4377,7 @@ export class GameSimulation {
       lastResolvedBattleAftermath: hydratedLastAftermath,
       cassianInquiry: ensureCassianInquiryState(parsed),
       veyraGrainCrisis: ensureVeyraGrainCrisisState(parsed),
+      garamovDomainOperations: ensureGaramovDomainOperations(parsed),
       veiledCourtExposed: Boolean(parsed.politics?.veiledCourtExposed),
       activeTreaties: Array.isArray(parsed.politics?.activeTreaties)
         ? JSON.parse(JSON.stringify(parsed.politics.activeTreaties))
@@ -4389,6 +4431,7 @@ export class GameSimulation {
       ? ensureDeepReachState(JSON.parse(JSON.stringify(parsed.deepReach)))
       : createInitialDeepReachState();
     ensureTerritorialState(this.state, this.graph);
+    ensureWarCouncilState(this.state);
     this.state.eventEcosystem = ensureCampaignEventState(parsed);
     const baseExpansion = createInitialWorldExpansionState(this.state.meta.seed, this.graph);
     if (parsed.worldExpansion && typeof parsed.worldExpansion === 'object') {

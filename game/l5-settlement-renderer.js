@@ -224,37 +224,54 @@ export class L5LivingSettlementController {
     }
 
     const hour = Number(this.sim?.state?.meta?.hourOfDay ?? 6);
+    const byDistrict = new Map();
     for (const p of activePeople) {
       if (p.id === 'eldar_garamov') {
         this._getPortraitImage(p);
         continue;
       }
       const district = this._pickDistrictForCharacter(p, hour);
-      const h = hashString(p.id);
-      const offsetX = ((h % 140) - 70);
-      const offsetY = (((h >> 8) % 90) - 45);
-      const targetX = Math.max(85, Math.min(LOGICAL_W - 85, district.x + offsetX));
-      const targetY = Math.max(95, Math.min(LOGICAL_H - 85, district.y + offsetY));
-      const prev = this.npcActors.get(p.id);
-      if (prev) {
-        prev.character = p;
-        prev.district = district;
-        prev.targetX = targetX;
-        prev.targetY = targetY;
-      } else {
-        this.npcActors.set(p.id, {
-          id: p.id,
-          character: p,
-          district,
-          x: targetX + (((h >> 12) % 30) - 15),
-          y: targetY + (((h >> 16) % 30) - 15),
-          targetX,
-          targetY,
-          speed: 34 + (h % 18),
-          pauseSec: (h % 4) * 0.6
-        });
-      }
-      this._getPortraitImage(p);
+      const list = byDistrict.get(district.id) || [];
+      list.push({ p, district });
+      byDistrict.set(district.id, list);
+    }
+
+    for (const group of byDistrict.values()) {
+      group.sort((a, b) => a.p.id.localeCompare(b.p.id));
+      const count = group.length;
+      const cols = Math.min(3, Math.max(1, Math.ceil(Math.sqrt(count))));
+      const colSpacing = 98;
+      const rowSpacing = 62;
+      group.forEach(({ p, district }, idx) => {
+        const h = hashString(p.id);
+        const row = Math.floor(idx / cols);
+        const col = idx % cols;
+        const rowCols = Math.min(cols, count - row * cols);
+        const offsetX = (col - (rowCols - 1) / 2) * colSpacing + ((row % 2) * 14 - 7);
+        const offsetY = 34 + row * rowSpacing;
+        const targetX = Math.max(92, Math.min(LOGICAL_W - 92, district.x + offsetX));
+        const targetY = Math.max(104, Math.min(LOGICAL_H - 72, district.y + offsetY));
+        const prev = this.npcActors.get(p.id);
+        if (prev) {
+          prev.character = p;
+          prev.district = district;
+          prev.targetX = targetX;
+          prev.targetY = targetY;
+        } else {
+          this.npcActors.set(p.id, {
+            id: p.id,
+            character: p,
+            district,
+            x: targetX,
+            y: targetY,
+            targetX,
+            targetY,
+            speed: 32 + (h % 14),
+            pauseSec: 1.4 + (h % 4) * 0.7
+          });
+        }
+        this._getPortraitImage(p);
+      });
     }
     return activePeople.length;
   }
@@ -380,7 +397,9 @@ export class L5LivingSettlementController {
       this.lastFrameMs = performance.now() - t0;
       const perfEl = document.getElementById('l5PerfBadge');
       if (perfEl && Math.floor(ts / 500) !== Math.floor((ts - dt * 1000) / 500)) {
-        perfEl.textContent = `Pure-2D · ${this.lastFrameMs.toFixed(1)} ms · ${this.npcActors.size} Live NPCs`;
+        const isPlayerHere = (this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === this.settlementId;
+        const totalPresent = this.npcActors.size + (isPlayerHere ? 1 : 0);
+        perfEl.textContent = `Pure-2D Living Grounds · ${totalPresent} Figures`;
       }
       this.rafId = requestAnimationFrame(tick);
     };

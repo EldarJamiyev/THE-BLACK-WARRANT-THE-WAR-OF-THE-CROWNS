@@ -92,7 +92,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
             <small style="display:block;color:var(--ink-muted);font-size:11px">Real scheduled figures (${presence.totalPresentCount} present) · Live grain (${Math.round(eco.grainStoresT || 0).toLocaleString()} t) &amp; Banner (${bb.mobilizedStrength || 200} sworn) · Click NPC to Parley · WASD / Click ground to walk · Desire paths wear organically</small>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-            <span class="l5-fps-pill tabular" id="l5PerfBadge">Pure-2D · Ready</span>
+            <span class="l5-fps-pill tabular" id="l5PerfBadge">Pure-2D Living Grounds</span>
             <button type="button" class="cmd-btn" data-action="l5-center-eldar" title="Center camera on Eldar">Center</button>
             <button type="button" class="cmd-btn" data-action="l5-toggle-paths" title="Toggle organic foot-traffic desire path overlay">Desire Paths: ON</button>
             <button type="button" class="cmd-btn gold" data-action="settlement-tab" data-tab="lords_hall">Hall View</button>
@@ -2021,6 +2021,7 @@ export function renderCampaignEndingModalHTML(sim, ending = null) {
         </div>
         <div class="action-row" style="justify-content:flex-end;gap:10px;margin-top:4px;flex-wrap:wrap">
           <button type="button" class="cmd-btn" data-action="ending-export-chronicle">Export Illuminated Chronicle</button>
+          <button type="button" class="cmd-btn" data-action="export-battle-log-txt">Export Battle Log (.txt)</button>
           <button type="button" class="cmd-btn" data-action="export-war-record-md">Export War Record (.md)</button>
           <button type="button" class="cmd-btn" data-action="export-war-record-pdf">Export War Record (.pdf)</button>
           <button type="button" class="cmd-btn" data-action="ending-new-campaign">Begin New Campaign</button>

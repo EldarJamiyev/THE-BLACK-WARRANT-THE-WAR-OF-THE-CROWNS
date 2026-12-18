@@ -94,7 +94,7 @@ export const BOTTOM_DOCK = [
   { id: 'inventory',    key: 'I',  label: '3-Outfits' },
   { id: 'military',     key: 'P',  label: 'Black Banner' },
   { id: 'chronicle',    key: 'J',  label: 'Chronicle' },
-  { id: 'encyclopedia', key: 'N',  label: '1,000 Cards & Art' },
+  { id: 'encyclopedia', key: 'N',  label: '1,025 Cards & Art' },
   { id: 'diplomacy',    key: 'L',  label: 'Electors' },
   { id: 'camp',         key: 'M',  label: 'Camp' },
   { id: 'saves',        key: 'F5', label: 'Save / Export' }
@@ -339,7 +339,9 @@ const LENS_META = {
   electors:        { icon: '✦', short: 'Electors',   desc: 'High Throne Elector seats and live leanings' },
   terrain:         { icon: '⛰', short: 'Terrain',    desc: 'Elevation contours, passes, and fens' },
   weather:         { icon: '☁', short: 'Weather',    desc: 'Seasonal frost, rain, and winter snow fronts' },
-  fog_of_war:      { icon: '◐', short: 'Fog',        desc: 'Courier visibility and watchtower sightlines' }
+  fog_of_war:      { icon: '◐', short: 'Fog',        desc: 'Courier visibility and watchtower sightlines' },
+  economy_wealth:  { icon: '◈', short: 'Economy',    desc: 'Imperial wealth centres, tax cores, and war devastation' },
+  military_garrison:{ icon: '🛡', short: 'Military',  desc: 'Fortified citadels, garrisons, and active siege fronts' }
 };
 
 export const LENS_LEGEND_SWATCHES = Object.freeze({
@@ -428,6 +430,18 @@ export const LENS_LEGEND_SWATCHES = Object.freeze({
   ],
   locations_24k: [
     { color: '#d4b36e', label: '1,080 Navigable · 24k Baronies' }
+  ],
+  economy_wealth: [
+    { color: '#d4ae48', label: 'Imperial Wealth Centre' },
+    { color: '#449866', label: 'Domain Tax Core' },
+    { color: '#b0823a', label: 'Strained Frontier' },
+    { color: '#a83634', label: 'Occupied / Devastated' }
+  ],
+  military_garrison: [
+    { color: '#d0aa4c', label: 'Garamov Stronghold' },
+    { color: '#5486c6', label: 'Major Foreign Citadel' },
+    { color: '#4a9284', label: 'Regional Garrison' },
+    { color: '#d6443e', label: 'Active Siege' }
   ]
 });
 

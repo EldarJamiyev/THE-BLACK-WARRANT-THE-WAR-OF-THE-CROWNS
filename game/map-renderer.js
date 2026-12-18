@@ -81,7 +81,9 @@ export const MAP_LENSES = [
   { id: 'electors',       label: 'Electors',        key: 'U' },
   { id: 'terrain',        label: 'Terrain',         key: 'H' },
   { id: 'weather',        label: 'Weather',         key: 'K' },
-  { id: 'fog_of_war',     label: 'Fog of War',      key: 'F' }
+  { id: 'fog_of_war',     label: 'Fog of War',      key: 'F' },
+  { id: 'economy_wealth', label: 'Economy & Wealth',key: 'V' },
+  { id: 'military_garrison', label: 'Military & Garrisons', key: 'D' }
 ];
 
 export const MAP_LENS_LEGENDS = Object.freeze({
@@ -213,11 +215,32 @@ export const MAP_LENS_LEGENDS = Object.freeze({
   },
   fog_of_war: {
     title: 'Intelligence & Fog of War',
-    subtitle: 'Owned/occupied sightlines, 31 watch stations & spy rings',
+    subtitle: 'Owned/occupied sightlines, 31 watch stations, scouts & allied intelligence',
     items: [
       { color: '#d4b36e', pattern: 'solid', label: 'Direct Observation (Today)' },
       { color: '#6b7a8c', pattern: 'solid', label: 'Dated Courier / Scout Report' },
       { color: '#10141c', pattern: 'solid', label: 'Unobserved (Shrouded)' }
+    ]
+  },
+  economy_wealth: {
+    title: 'Economy, Tax Base & Prosperity',
+    subtitle: 'Imperial wealth centres, domain tax cores & war-devastated holdings',
+    items: [
+      { color: '#d4ae48', pattern: 'solid', label: 'Imperial Trade & Wealth Centre' },
+      { color: '#449866', pattern: 'solid', label: 'Prosperous / Domain Tax Core' },
+      { color: '#b0823a', pattern: 'solid', label: 'Strained Frontier Economy' },
+      { color: '#a83634', pattern: 'solid', label: 'Occupied / War-Devastated' }
+    ]
+  },
+  military_garrison: {
+    title: 'Military Strength & Garrisons',
+    subtitle: 'Fortified citadels, domain strongholds, sieges & occupation garrisons',
+    items: [
+      { color: '#d0aa4c', pattern: 'solid', label: 'Garamov Fortified Stronghold' },
+      { color: '#5486c6', pattern: 'solid', label: 'Major Foreign Citadel (400+ Garrison)' },
+      { color: '#4a9284', pattern: 'solid', label: 'Regional Garrison Hold' },
+      { color: '#c46834', pattern: 'solid', label: 'Occupied Military Garrison' },
+      { color: '#d6443e', pattern: 'solid', label: 'Active Overland Siege' }
     ]
   }
 });
@@ -2713,45 +2736,67 @@ export class WorldMapRenderer {
       }
     }
 
-    // 9C. Live Strategic Lens Overlays: War-Front Army Arcs, Supply Horizon Ring, Revolt Warnings
+    // 9C. Live Strategic Lens Overlays: Road-Following War-Front Arcs, Graph Supply Corridors, Revolt Warnings
     if (this.lens === 'wars_occupation') {
       const parties = this.sim?.state?.parties || [];
       for (const party of parties) {
         if (!party || (party.archetype !== 'army' && party.archetype !== 'patrol')) continue;
-        if (party.missionResolved || !party.targetNodeId) continue;
-        const target = this.sim.graph.getNode(party.targetNodeId);
-        if (!target) continue;
+        if (party.missionResolved || (!party.targetNodeId && !(Array.isArray(party.route) && party.route.length))) continue;
+        const target = party.targetNodeId ? this.sim.graph.getNode(party.targetNodeId) : null;
+        const routeNodes = Array.isArray(party.route)
+          ? party.route.map(nid => this.sim.graph.getNode(nid)).filter(Boolean)
+          : [];
+        if (!target && !routeNodes.length) continue;
         ctx.save();
-        ctx.strokeStyle = party.hostile ? 'rgba(232, 86, 86, 0.82)' : 'rgba(218, 186, 108, 0.72)';
-        ctx.lineWidth = 2.4 / this.scale;
-        ctx.setLineDash([10 / this.scale, 7 / this.scale]);
+        ctx.strokeStyle = party.hostile ? 'rgba(232, 86, 86, 0.85)' : 'rgba(218, 186, 108, 0.78)';
+        ctx.lineWidth = 2.6 / this.scale;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.setLineDash([10 / this.scale, 6 / this.scale]);
         ctx.beginPath();
         ctx.moveTo(party.x, party.y);
-        ctx.lineTo(target.x, target.y);
+        if (routeNodes.length > 0) {
+          for (const rn of routeNodes) {
+            ctx.lineTo(rn.x, rn.y);
+          }
+          if (target && routeNodes[routeNodes.length - 1]?.id !== target.id) {
+            ctx.lineTo(target.x, target.y);
+          }
+        } else if (target) {
+          ctx.lineTo(target.x, target.y);
+        }
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.restore();
       }
     }
 
-    if (this.lens === 'supply' && this.sim?.state) {
-      const isWinter = Boolean(this.sim.state.weather?.isWinter);
-      const maxReachKm = isWinter ? 680 : 980;
-      const worldPxPerKm = 1.65;
-      const radiusPx = maxReachKm * worldPxPerKm;
-      const pp = this.sim.state.logistics?.playerParty;
-      const anchor = this.sim.graph.getNode(pp?.locationId || 'blackthorne_keep') || CANON_SETTLEMENTS[0];
-      if (anchor) {
-        ctx.save();
-        ctx.strokeStyle = isWinter ? 'rgba(136, 198, 232, 0.56)' : 'rgba(92, 198, 134, 0.54)';
-        ctx.lineWidth = 2.0 / this.scale;
-        ctx.setLineDash([14 / this.scale, 10 / this.scale]);
+    if (this.lens === 'supply' && this.sim?.state && this.terrainBaker?.getCachedSupplyReach) {
+      const reach = this.terrainBaker.getCachedSupplyReach(this.sim, 'garamov_domain');
+      ctx.save();
+      ctx.lineCap = 'round';
+      for (const edge of (reach.supplyEdges || [])) {
+        ctx.strokeStyle = edge.ratio <= 0.58
+          ? (reach.isWinter ? 'rgba(130, 198, 232, 0.68)' : 'rgba(84, 202, 134, 0.72)')
+          : 'rgba(216, 168, 72, 0.64)';
+        ctx.lineWidth = (edge.ratio <= 0.58 ? 3.2 : 2.3) / this.scale;
+        ctx.setLineDash(edge.ratio <= 0.58 ? [] : [10 / this.scale, 7 / this.scale]);
         ctx.beginPath();
-        ctx.arc(anchor.x, anchor.y, radiusPx, 0, Math.PI * 2);
+        ctx.moveTo(edge.ax, edge.ay);
+        ctx.lineTo(edge.bx, edge.by);
         ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.restore();
       }
+      ctx.setLineDash([]);
+      for (const dId of (reach.depots || [])) {
+        const node = this.sim.graph.getNode(dId);
+        if (!node) continue;
+        ctx.strokeStyle = reach.isWinter ? 'rgba(156, 214, 242, 0.88)' : 'rgba(98, 224, 148, 0.90)';
+        ctx.lineWidth = 2.4 / this.scale;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, 18 / Math.sqrt(Math.max(0.18, this.scale)), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
     if (this.lens === 'pops_unrest' && this.sim?.state?.livingRealm?.settlementStates) {

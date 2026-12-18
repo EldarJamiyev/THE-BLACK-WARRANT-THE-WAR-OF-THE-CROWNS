@@ -13,7 +13,7 @@
 import { ART_ASSETS, CANON_CHARACTERS, CANON_SETTLEMENTS, POLITIES, formatArtUrl, resolveLocationId } from './canon-data.js';
 import { generateWorldScaleManifest } from './world-scale-manifest.js';
 import { getDirectedRelationship } from './living-realm.js';
-import { selectTerritorialStatus } from './territorial-engine.js';
+import { selectTerritorialStatus, CASUS_BELLI_CATALOG } from './territorial-engine.js';
 import { buildTooltipDataForTarget } from './ui/tooltip-engine.js';
 import { initTitleHeraldryAndCodex } from './ui/title-heraldry-codex.js';
 import { computeHoveredRoutePreview } from './province-graph.js';
@@ -123,6 +123,8 @@ import {
   buildSovereignAnnalsMarkdown,
   buildChronologicalWarRecordMarkdown,
   buildChronologicalWarRecordPDF,
+  buildBattleLogText,
+  buildBattleLogFilename,
   formatCampaignSeedCode,
   parseCampaignSeedCode
 } from './annals-exporter.js';
@@ -2508,6 +2510,17 @@ class BlackWarrantApp {
         a.click();
         URL.revokeObjectURL(url);
         this.showFeedback('Exported Chronological War Record (.md).');
+      } else if (action === 'export-battle-log-txt') {
+        audio.playSealStamp();
+        const txt = buildBattleLogText(this.sim.state);
+        const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = buildBattleLogFilename(this.sim.state);
+        a.click();
+        URL.revokeObjectURL(url);
+        this.showFeedback('Exported Campaign Battle Log (.txt).');
       } else if (action === 'export-war-record-pdf') {
         audio.playSealStamp();
         const pdfBytes = buildChronologicalWarRecordPDF(this.sim.state);
@@ -2941,6 +2954,25 @@ class BlackWarrantApp {
     });
 
     document.addEventListener('change', (e) => {
+      if (e.target && e.target.id === 'declareWarPolitySelect') {
+        const targetId = String(e.target.value || '');
+        const cbSel = document.getElementById('declareWarCbSelect');
+        if (cbSel) {
+          const validCbs = Object.values(CASUS_BELLI_CATALOG).filter(cb =>
+            targetId === 'hollow_crown' ? true : cb.id !== 'hollow_crown_suppression'
+          );
+          const defaultCbId = targetId === 'hollow_crown' ? 'hollow_crown_suppression' : 'border_claim';
+          cbSel.innerHTML = '';
+          for (const cb of validCbs) {
+            const opt = document.createElement('option');
+            opt.value = cb.id;
+            opt.textContent = cb.label;
+            if (cb.id === defaultCbId) opt.selected = true;
+            cbSel.appendChild(opt);
+          }
+        }
+        return;
+      }
       if (e.target && e.target.dataset?.action === 'mixer-soundscape-preset') {
         const presetId = audio.setSoundscapePreset(e.target.value, { autoStart: audio.isSoundscapeActive() });
         const meta = audio.getSoundscapePresetMeta(presetId);
@@ -3178,7 +3210,7 @@ class BlackWarrantApp {
       if (e.key === 'F9') { e.preventDefault(); this.quickLoad(); return; }
 
       const k = e.key.toLowerCase();
-      // Map lenses Q W E R T Y O U H K F Z X G (all 14 lenses bound, zero RPG hotkey conflicts)
+      // Map lenses Q W E R T Y O U H K F Z X G V D (all 16 lenses bound, zero RPG hotkey conflicts)
       const lensMap = {
         q: 'political',
         w: 'locations_24k',
@@ -3193,7 +3225,9 @@ class BlackWarrantApp {
         f: 'fog_of_war',
         z: 'wars_occupation',
         x: 'diplomacy',
-        g: 'claims_dejure'
+        g: 'claims_dejure',
+        v: 'economy_wealth',
+        d: 'military_garrison'
       };
       if (!e.altKey && !e.ctrlKey && !e.metaKey && lensMap[k]) { this.setLens(lensMap[k]); return; }
 
@@ -3420,6 +3454,12 @@ class BlackWarrantApp {
     const outlinerBody = document.querySelector('#rightOutliner .outliner-body');
     if (outlinerBody && snap.activeOutlinerTab) {
       outlinerBody.dataset.activeTab = snap.activeOutlinerTab;
+    }
+    if (typeof this.mapRenderer.updateResponsiveLimits === 'function') {
+      this.mapRenderer.updateResponsiveLimits();
+    }
+    if (typeof this.mapRenderer.clampCamera === 'function') {
+      this.mapRenderer.clampCamera();
     }
     this.markMapDirty();
     return true;

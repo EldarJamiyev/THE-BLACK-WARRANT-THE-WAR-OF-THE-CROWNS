@@ -1777,7 +1777,7 @@ function inferCognitiveArchetype(character = {}, custom = {}) {
   if (/\b(bank|syndic|merchant|treasur|guild|tariff|coin|bursar|ledger|factor|goldmere|ironvale)\b/.test(hay)) return 'mercantile';
   if (/\b(pontiff|archimandrite|prelate|canon|synod|shrine|cleric|ecclesia|abbot|confessor|priest|sister)\b/.test(hay)) return 'ecclesiastical';
   if (/\b(spy|cipher|whisper|informant|intelligenc|shadow|agent|veiled|spymaster|broker)\b/.test(hay)) return 'spymaster';
-  if (/\b(marshal|captain|commander|warden|general|vanguard|hetman|banner|kagan|khan|constable|champion|warrior|assault)\b/.test(hay)) return 'martial';
+  if (/\b(marshal|captain|commander|warden|general|vanguard|hetman|banner|kagan|khan|constable|champion|warrior|warrior_heir|assault)\b/.test(hay)) return 'martial';
   if (/\b(grand duchess|steward|chancellor|regent|castellan|mistress|healer|seneschal)\b/.test(hay) && character.polityId === 'garamov_domain') return 'steward';
   if (/\b(queen|king|regent|emperor|empress|elector|claimant|duke|duchess|archduke|prince|sovereign|jarl)\b/.test(hay)) return 'sovereign';
   return 'diplomat';

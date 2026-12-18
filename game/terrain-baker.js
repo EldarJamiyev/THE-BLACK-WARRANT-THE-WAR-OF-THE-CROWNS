@@ -799,8 +799,13 @@ export class TerrainChunkBaker {
 
   buildLivePolityTables(sim) {
     const rev = sim?.state?.livingRealm?.territorialRevision ?? 1;
-    if (this._liveTablesRev === rev && this._liveOwnerIdx && this._liveOccIdx) {
-      return { ownerIdx: this._liveOwnerIdx, occIdx: this._liveOccIdx, hasAnyDelta: this._liveHasDelta };
+    if (this._liveTablesRev === rev && this._liveOwnerIdx && this._liveOccIdx && this._liveGenOverrides) {
+      return {
+        ownerIdx: this._liveOwnerIdx,
+        occIdx: this._liveOccIdx,
+        genOverrides: this._liveGenOverrides,
+        hasAnyDelta: this._liveHasDelta
+      };
     }
     const ownerIdx = new Int8Array(CANON_SETTLEMENTS.length);
     const occIdx = new Int8Array(CANON_SETTLEMENTS.length);
@@ -815,22 +820,181 @@ export class TerrainChunkBaker {
       occIdx[c] = liveOcc;
       if (ownerIdx[c] !== baseIdx || liveOcc >= 0) hasAnyDelta = true;
     }
+
+    const genOverrides = [];
+    const rawGen = sim?.state?.livingRealm?.generatedTerritorialOverrides || {};
+    for (const [gid, ov] of Object.entries(rawGen)) {
+      if (!ov) continue;
+      const node = sim?.graph?.getNode?.(gid);
+      if (!node || !Number.isFinite(node.x) || !Number.isFinite(node.y)) continue;
+      const baseIdx = getPolityIndexById(node.polityId);
+      const liveOwner = ov.ownerPolityId ? getPolityIndexById(ov.ownerPolityId) : baseIdx;
+      const liveOcc = (ov.occupation?.occupierPolityId && ov.occupation.occupierPolityId !== (ov.ownerPolityId || node.polityId))
+        ? getPolityIndexById(ov.occupation.occupierPolityId)
+        : -1;
+      if ((liveOwner >= 0 && liveOwner !== baseIdx) || liveOcc >= 0) {
+        genOverrides.push({
+          id: gid,
+          x: node.x,
+          y: node.y,
+          radiusSq: 215 * 215,
+          baseIdx,
+          ownerIdx: liveOwner >= 0 ? liveOwner : baseIdx,
+          occIdx: liveOcc
+        });
+        hasAnyDelta = true;
+      }
+    }
+
     this._liveTablesRev = rev;
     this._liveOwnerIdx = ownerIdx;
     this._liveOccIdx = occIdx;
+    this._liveGenOverrides = genOverrides;
     this._liveHasDelta = hasAnyDelta;
-    return { ownerIdx, occIdx, hasAnyDelta };
+    return { ownerIdx, occIdx, genOverrides, hasAnyDelta };
+  }
+
+  getCachedSupplyReach(sim, polityId = 'garamov_domain') {
+    const rev = sim?.state?.livingRealm?.territorialRevision ?? 1;
+    const day = sim?.state?.meta?.totalDaysElapsed ?? 0;
+    const isWinter = Boolean(sim?.state?.weather?.isWinter);
+    const cacheKey = `${polityId}|tr${rev}|d${day}|w${isWinter ? 1 : 0}`;
+    if (this._supplyReachCache?.key === cacheKey) return this._supplyReachCache;
+
+    const depots = sim?.state ? getDynamicSupplyDepotsForPolity(sim.state, polityId) : new Set();
+    const maxReachKm = isWinter ? 680 : 980;
+    const reachableKm = new Map();
+    const supplyEdges = [];
+    const graph = sim?.graph;
+    const lr = sim?.state?.livingRealm;
+    const adj = graph?.adj || graph?.adjacency || null;
+
+    if (graph && adj && depots.size > 0) {
+      const queue = [];
+      for (const dId of depots) {
+        if (!graph.getNode(dId)) continue;
+        reachableKm.set(dId, 0);
+        queue.push({ id: dId, dist: 0 });
+      }
+      while (queue.length > 0) {
+        let bestIdx = 0;
+        for (let i = 1; i < queue.length; i++) {
+          if (queue[i].dist < queue[bestIdx].dist) bestIdx = i;
+        }
+        const cur = queue.splice(bestIdx, 1)[0];
+        if (cur.dist > (reachableKm.get(cur.id) ?? Infinity)) continue;
+        const neighbors = adj.get ? (adj.get(cur.id) || []) : (adj[cur.id] || []);
+        for (const edge of neighbors) {
+          const nextId = edge.to || edge.target || edge.nodeId;
+          if (!nextId) continue;
+          const nextNode = graph.getNode(nextId);
+          if (!nextNode) continue;
+          const nextSt = lr?.settlementStates?.[nextId];
+          if (nextSt?.underSiege) continue;
+          const nextCtrl = nextSt?.occupation?.occupierPolityId || nextSt?.controllerPolityId || nextSt?.ownerPolityId || nextNode.polityId;
+          if (nextCtrl && nextCtrl !== polityId && sim?.state && (arePolitiesAtWar(sim.state, polityId, nextCtrl) || nextCtrl === 'hollow_crown')) {
+            continue;
+          }
+          const stepKm = Math.max(15, Number(edge.distanceKm || edge.km || edge.weight || 90)) * (isWinter && edge.winterPenalty ? 1.25 : 1.0);
+          const nextDist = cur.dist + stepKm;
+          if (nextDist <= maxReachKm && nextDist < (reachableKm.get(nextId) ?? Infinity)) {
+            reachableKm.set(nextId, nextDist);
+            queue.push({ id: nextId, dist: nextDist });
+          }
+        }
+      }
+      const seenEdge = new Set();
+      for (const [nodeId, distKm] of reachableKm.entries()) {
+        const a = graph.getNode(nodeId);
+        if (!a) continue;
+        const neighbors = adj.get ? (adj.get(nodeId) || []) : (adj[nodeId] || []);
+        for (const edge of neighbors) {
+          const nextId = edge.to || edge.target || edge.nodeId;
+          if (!nextId || !reachableKm.has(nextId)) continue;
+          const eKey = nodeId < nextId ? `${nodeId}|${nextId}` : `${nextId}|${nodeId}`;
+          if (seenEdge.has(eKey)) continue;
+          seenEdge.add(eKey);
+          const b = graph.getNode(nextId);
+          if (!b) continue;
+          const maxEndDist = Math.max(distKm, reachableKm.get(nextId));
+          supplyEdges.push({ ax: a.x, ay: a.y, bx: b.x, by: b.y, ratio: Math.min(1, maxEndDist / maxReachKm) });
+        }
+      }
+    }
+
+    const result = { key: cacheKey, depots, reachableKm, supplyEdges, maxReachKm, isWinter };
+    this._supplyReachCache = result;
+    return result;
+  }
+
+  getCachedVisionSources(sim) {
+    const pp = sim?.state?.logistics?.playerParty || { x: 5680, y: 3120 };
+    const rev = sim?.state?.livingRealm?.territorialRevision ?? 1;
+    const day = sim?.state?.meta?.totalDaysElapsed ?? 0;
+    const parties = sim?.state?.parties || [];
+    const cacheKey = `tr${rev}|d${day}|p${Math.round((pp.x || 0) / 30)},${Math.round((pp.y || 0) / 30)}|n${parties.length}`;
+    if (this._visionCache?.key === cacheKey) return this._visionCache.sources;
+
+    const sources = [{ x: pp.x ?? 5680, y: pp.y ?? 3120, rSq: 1050 * 1050 }];
+    const lr = sim?.state?.livingRealm;
+    const pacts = lr?.diplomaticPacts || [];
+    const alliedPolities = new Set();
+    for (const p of pacts) {
+      if (p?.status === 'active' && ['alliance', 'defensive_pact', 'mutual_mountain_defence'].includes(p.type) && p.parties?.includes('garamov_domain')) {
+        for (const pid of p.parties) {
+          if (pid !== 'garamov_domain') alliedPolities.add(pid);
+        }
+      }
+    }
+    for (const s of CANON_SETTLEMENTS) {
+      const st = lr?.settlementStates?.[s.id];
+      const ctrl = st?.occupation?.occupierPolityId || st?.controllerPolityId || st?.ownerPolityId || s.polityId;
+      if (ctrl === 'garamov_domain') {
+        const rad = (s.tier === 'fortress' || s.tier === 'capital' || s.type === 'watch_station') ? 680 : 540;
+        sources.push({ x: s.x, y: s.y, rSq: rad * rad });
+      } else if (alliedPolities.has(ctrl) && (s.tier === 'capital' || s.tier === 'fortress')) {
+        sources.push({ x: s.x, y: s.y, rSq: 520 * 520 });
+      }
+    }
+    for (const party of parties) {
+      if (!party || party.missionResolved || party.hostile) continue;
+      if (party.polityId === 'garamov_domain' || party.faction === 'garamov_domain') {
+        const rad = party.archetype === 'scout' || party.archetype === 'patrol' ? 620 : 480;
+        sources.push({ x: party.x, y: party.y, rSq: rad * rad });
+      }
+    }
+    this._visionCache = { key: cacheKey, sources };
+    return sources;
   }
 
   resolveDynamicPolityForLoc(locId, sim) {
-    if (locId < 0) return { ownerIdx: 0, occIdx: -1, canonIdx: -1 };
+    if (locId < 0) return { ownerIdx: 0, occIdx: -1, canonIdx: -1, genOverride: null };
     const map = this.ensureLocToCanonMap();
     const cIdx = map[locId] ?? -1;
-    if (cIdx < 0) {
-      return { ownerIdx: this.world.locPolity[locId] ?? 0, occIdx: -1, canonIdx: -1 };
+    const { ownerIdx, occIdx, genOverrides } = this.buildLivePolityTables(sim);
+    if (genOverrides && genOverrides.length > 0) {
+      const lx = this.world.locX[locId];
+      const ly = this.world.locY[locId];
+      let bestOv = null;
+      let bestD = Infinity;
+      for (let i = 0; i < genOverrides.length; i++) {
+        const ov = genOverrides[i];
+        const dx = lx - ov.x;
+        const dy = ly - ov.y;
+        const dSq = dx * dx + dy * dy;
+        if (dSq <= ov.radiusSq && dSq < bestD) {
+          bestD = dSq;
+          bestOv = ov;
+        }
+      }
+      if (bestOv) {
+        return { ownerIdx: bestOv.ownerIdx, occIdx: bestOv.occIdx, canonIdx: cIdx, genOverride: bestOv };
+      }
     }
-    const { ownerIdx, occIdx } = this.buildLivePolityTables(sim);
-    return { ownerIdx: ownerIdx[cIdx], occIdx: occIdx[cIdx], canonIdx: cIdx };
+    if (cIdx < 0) {
+      return { ownerIdx: this.world.locPolity[locId] ?? 0, occIdx: -1, canonIdx: -1, genOverride: null };
+    }
+    return { ownerIdx: ownerIdx[cIdx], occIdx: occIdx[cIdx], canonIdx: cIdx, genOverride: null };
   }
 
   resolveLocationRGB(locId, lens, sim, focalPolityId = 'garamov_domain') {
@@ -900,13 +1064,37 @@ export class TerrainChunkBaker {
     }
     if (lens === 'supply') {
       if (liveSt?.underSiege) return [174, 54, 54];
-      const depots = sim?.state ? getDynamicSupplyDepotsForPolity(sim.state, 'garamov_domain') : new Set();
-      if (canonSet && depots.has(canonSet.id)) return [58, 162, 104];
+      const reach = this.getCachedSupplyReach(sim, 'garamov_domain');
+      if (canonSet && reach.depots.has(canonSet.id)) return [58, 168, 106];
+      const distKm = canonSet ? reach.reachableKm.get(canonSet.id) : undefined;
+      if (distKm !== undefined) {
+        return distKm <= reach.maxReachKm * 0.58 ? [76, 152, 102] : [176, 138, 62];
+      }
       const ctrl = liveSt?.controllerPolityId || pid;
       if (ctrl === 'garamov_domain') return [74, 148, 98];
       if (sim?.state && (arePolitiesAtWar(sim.state, 'garamov_domain', ctrl) || ctrl === 'hollow_crown')) return [168, 62, 62];
       const food = liveSt?.foodBalanceT ?? 160;
       return food > 260 ? [84, 146, 104] : food > 110 ? [168, 134, 64] : [162, 68, 62];
+    }
+    if (lens === 'economy_wealth') {
+      if (liveSt?.underSiege || occIdx >= 0 || (liveSt?.devastationPct ?? 0) >= 35) return [168, 54, 52];
+      const prosperity = liveSt?.prosperityPct ?? (canonSet?.tier === 'capital' ? 82 : canonSet?.tier === 'city' ? 72 : 58);
+      if (prosperity >= 76 || (TRADE_HUB_POLITY_IDS.has(pid) && (canonSet?.tier === 'capital' || canonSet?.tier === 'city'))) {
+        return [212, 174, 72];
+      }
+      if (pid === 'garamov_domain' || prosperity >= 60) return [68, 152, 102];
+      return prosperity >= 44 ? [176, 130, 58] : [72, 82, 96];
+    }
+    if (lens === 'military_garrison') {
+      if (liveSt?.underSiege) return [214, 68, 62];
+      if (occIdx >= 0) return [196, 104, 52];
+      const garrison = liveSt?.garrison ?? (canonSet?.garrison || 0);
+      if (pid === 'garamov_domain' && (garrison >= 150 || canonSet?.tier === 'fortress' || canonSet?.tier === 'capital')) {
+        return [208, 170, 76];
+      }
+      if (garrison >= 400 || canonSet?.tier === 'capital' || canonSet?.tier === 'fortress') return [84, 134, 198];
+      if (garrison >= 150 || pid === 'garamov_domain') return [74, 146, 132];
+      return [58, 68, 82];
     }
     if (lens === 'pops_unrest') {
       const u = liveSt?.unrest ?? this.world.locUnrest[locId] ?? 12;
@@ -955,11 +1143,19 @@ export class TerrainChunkBaker {
       return TRADE_HUB_POLITY_IDS.has(pid) ? [172, 138, 68] : [48, 58, 72];
     }
     if (lens === 'fog_of_war') {
-      const pp = sim?.state?.logistics?.playerParty || { x: 5680, y: 3120 };
-      const d = Math.hypot(locX[locId] - pp.x, locY[locId] - pp.y);
       const ctrlIdx = occIdx >= 0 ? occIdx : pIdx;
       const ctrlId = (POLITIES[ctrlIdx] || pol).id;
-      return (ctrlId === 'garamov_domain' || d < 1650) ? getPolityRGBByIndex(pIdx) : [16, 20, 28];
+      if (ctrlId === 'garamov_domain') return getPolityRGBByIndex(pIdx);
+      const sources = this.getCachedVisionSources(sim);
+      const lx = locX[locId];
+      const ly = locY[locId];
+      for (let i = 0; i < sources.length; i++) {
+        const src = sources[i];
+        const dx = lx - src.x;
+        const dy = ly - src.y;
+        if (dx * dx + dy * dy <= src.rSq) return getPolityRGBByIndex(pIdx);
+      }
+      return [16, 20, 28];
     }
     return getPolityRGBByIndex(pIdx);
   }
@@ -1026,6 +1222,8 @@ export class TerrainChunkBaker {
       if (hasAnyDelta) {
         const lid = locIdAtCoarse(px, py);
         if (lid >= 0) {
+          const dyn = this.resolveDynamicPolityForLoc(lid, sim);
+          if (dyn.genOverride) return { land: 1, pol: dyn.ownerIdx, occ: dyn.occIdx };
           const cIdx = locToCanon[lid];
           if (cIdx >= 0) return { land: 1, pol: liveOwnerIdx[cIdx], occ: liveOccIdx[cIdx] };
         }
@@ -1043,9 +1241,14 @@ export class TerrainChunkBaker {
         const cLand = this.elevMask[cIdx];
         const coarseCode = this.idBuffer[cIdx];
         const coarseLoc = coarseCode > 0 ? coarseCode - 1 : -1;
+        const dynCoarse = (hasAnyDelta && cLand && coarseLoc >= 0) ? this.resolveDynamicPolityForLoc(coarseLoc, sim) : null;
         const canonIdx = (hasAnyDelta && coarseLoc >= 0) ? locToCanon[coarseLoc] : -1;
-        const cPol = (cLand && canonIdx >= 0) ? liveOwnerIdx[canonIdx] : this.polityMask[cIdx];
-        const cOcc = (cLand && canonIdx >= 0) ? liveOccIdx[canonIdx] : -1;
+        const cPol = dynCoarse?.genOverride
+          ? dynCoarse.ownerIdx
+          : ((cLand && canonIdx >= 0) ? liveOwnerIdx[canonIdx] : this.polityMask[cIdx]);
+        const cOcc = dynCoarse?.genOverride
+          ? dynCoarse.occIdx
+          : ((cLand && canonIdx >= 0) ? liveOccIdx[canonIdx] : -1);
 
         let uniform = !hasAnyDelta;
         if (uniform) {
@@ -1551,7 +1754,9 @@ export class TerrainChunkBaker {
           if (lid >= 0) {
             const dyn = this.resolveDynamicPolityForLoc(lid, sim);
             const cIdx = dyn.canonIdx;
-            if (cIdx >= 0 && dyn.ownerIdx !== getPolityIndexById(CANON_SETTLEMENTS[cIdx].polityId)) {
+            if (dyn.genOverride) {
+              pol[idx] = dyn.ownerIdx;
+            } else if (cIdx >= 0 && dyn.ownerIdx !== getPolityIndexById(CANON_SETTLEMENTS[cIdx].polityId)) {
               pol[idx] = dyn.ownerIdx;
             } else {
               pol[idx] = sp;

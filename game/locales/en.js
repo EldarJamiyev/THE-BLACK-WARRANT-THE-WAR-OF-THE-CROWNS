@@ -55,7 +55,7 @@ export const EN_MESSAGES = Object.freeze({
   'ui.dock.inventory': '3-Outfits',
   'ui.dock.military': 'Black Banner',
   'ui.dock.chronicle': 'Chronicle',
-  'ui.dock.encyclopedia': '1,000 Cards & Art',
+  'ui.dock.encyclopedia': '1,025 Cards & Art',
   'ui.dock.diplomacy': 'Electors',
   'ui.dock.camp': 'Camp',
   'ui.dock.saves': 'Save / Export',

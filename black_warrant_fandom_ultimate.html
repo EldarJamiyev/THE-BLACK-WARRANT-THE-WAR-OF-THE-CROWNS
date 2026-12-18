@@ -250,16 +250,16 @@
   <article class="panel"><div class="eyebrow">Archive integrity</div><h3>Repository-backed, not fabricated</h3><p class="ca-note">Records below load from the repository's actual JavaScript registries, JSON Story Card archive and Markdown manuscript/source files. Search results and counts reflect the files returned by the site. The page keeps established canon, disputed claims, proposed material and procedural map output visibly distinct.</p><p class="ca-note" id="caLoadStatus">Complete archive data has not been loaded yet. Open this tab to load the canonical registries.</p><button class="ca-action" id="caReload">Reload repository data</button></article>
  </div>
  <div class="ca-kpis" id="caKpis">
-  <div class="ca-kpi"><strong>1,010</strong><span>Canonical story cards</span></div><div class="ca-kpi"><strong>7</strong><span>Living empires</span></div><div class="ca-kpi"><strong>13</strong><span>Political polities</span></div><div class="ca-kpi"><strong>24,000</strong><span>Generated map cells</span></div><div class="ca-kpi"><strong>240</strong><span>Original JPG files</span></div>
+  <div class="ca-kpi"><strong>1,025</strong><span>Canonical story cards</span></div><div class="ca-kpi"><strong>7</strong><span>Living empires</span></div><div class="ca-kpi"><strong>13</strong><span>Political polities</span></div><div class="ca-kpi"><strong>24,000</strong><span>Generated map cells</span></div><div class="ca-kpi"><strong>240</strong><span>Original JPG files</span></div>
  </div>
  <div class="ca-tabs" id="caTabs" role="tablist" aria-label="Complete canon sections">
-  <button class="ca-tab active" data-ca-tab="overview">Overview</button><button class="ca-tab" data-ca-tab="cards">1,010 Story Cards</button><button class="ca-tab" data-ca-tab="people">Characters &amp; companions</button><button class="ca-tab" data-ca-tab="places">Places, routes &amp; survey</button><button class="ca-tab" data-ca-tab="politics">Empires, houses &amp; law</button><button class="ca-tab" data-ca-tab="history">Chronicle &amp; history</button><button class="ca-tab" data-ca-tab="manuscript">Expanded manuscript</button><button class="ca-tab" data-ca-tab="art">Artwork &amp; audio</button><button class="ca-tab" data-ca-tab="systems">Game systems</button><button class="ca-tab" data-ca-tab="sources">Source texts</button>
+  <button class="ca-tab active" data-ca-tab="overview">Overview</button><button class="ca-tab" data-ca-tab="cards">1,025 Story Cards</button><button class="ca-tab" data-ca-tab="people">Characters &amp; companions</button><button class="ca-tab" data-ca-tab="places">Places, routes &amp; survey</button><button class="ca-tab" data-ca-tab="politics">Empires, houses &amp; law</button><button class="ca-tab" data-ca-tab="history">Chronicle &amp; history</button><button class="ca-tab" data-ca-tab="manuscript">Expanded manuscript</button><button class="ca-tab" data-ca-tab="art">Artwork &amp; audio</button><button class="ca-tab" data-ca-tab="systems">Game systems</button><button class="ca-tab" data-ca-tab="sources">Source texts</button>
  </div>
- <div class="ca-toolbar"><button class="ca-action" id="caExportMaster">Export complete canon JSON</button><button class="ca-action" id="caExportCards">Export all 1,010 Story Cards</button><a class="ca-source-link" href="./The_Black_Warrant_The_War_of_the_Crowns.docx">Download pre-game novel DOCX ↗</a><a class="ca-source-link" href="./WORLD_ATLAS_SEVEN_EMPIRES.md" target="_blank" rel="noopener">Open full world atlas source ↗</a></div>
+ <div class="ca-toolbar"><button class="ca-action" id="caExportMaster">Export complete canon JSON</button><button class="ca-action" id="caExportCards">Export all 1,025 Story Cards</button><a class="ca-source-link" href="./The_Black_Warrant_The_War_of_the_Crowns.docx">Download pre-game novel DOCX ↗</a><a class="ca-source-link" href="./WORLD_ATLAS_SEVEN_EMPIRES.md" target="_blank" rel="noopener">Open full world atlas source ↗</a></div>
  <div class="ca-workspace" id="caWorkspace"><div class="panel">Loading the repository-backed Complete Canon library…</div></div>
 </section>
 <section class="view" id="bookone"><div class="section-head"><div><div class="eyebrow">13 · The Valedorn Chronicle · Book I</div><h2>The Black Warrant: Complete Pre-Game Novel</h2></div><p>Six parts and eighteen chapters from the Fall of Elyrath and the Seven Seals to Dawn Watch on Late Autumn Day 1 (06:00), plus Appendix I &amp; II.</p></div><div class="chips" id="bookOneTabs"><button class="chip active" data-b1tab="novel">Novel (Chapters I–XVIII)</button><button class="chip" data-b1tab="milestones">Milestones &amp; Landmarks</button><button class="chip" data-b1tab="dramatis">Appendix I: Dramatis Personae</button><button class="chip" data-b1tab="gazetteer">Appendix II: Gazetteer &amp; Survey</button></div><div id="bookOneRoot"><div class="panel">Loading The Valedorn Chronicle · Book I…</div></div></section>
-<footer class="footer"><span><strong>The Black Warrant Wiki</strong><br>The War of the Crowns · Standalone lore archive</span><span>1,010 canonical Story Cards · full cast and gazetteer · 22 available manuscript files (01–20 and 23–24) · repository asset manifests<br>Curated editorial guides and rankings remain separate from immutable canon</span></footer>
+<footer class="footer"><span><strong>The Black Warrant Wiki</strong><br>The War of the Crowns · Standalone lore archive</span><span>1,025 canonical Story Cards · full cast and gazetteer · 22 available manuscript files (01–20 and 23–24) · repository asset manifests<br>Curated editorial guides and rankings remain separate from immutable canon</span></footer>
 <section class="view" id="peakpresence">
  <div class="section-head"><div><div class="eyebrow">Binding world canon · 25 profiles</div><h2>Peak Presence — the human, physical world.</h2></div><p>House Garamov, Eldar, the Black Banner and the named Domain places are described at the requested peak levels. Every adjective is grounded in human conduct, institutions, engineering, architecture, terrain, weather and reputation.</p></div>
  <div class="callout"><strong>Strictly non-supernatural:</strong> no objectively real magic, curses, divine intervention, miracles, undead, immortal beings or supernatural mechanics exist. “Godlike” is a metaphor for the highest human standard; “unbreakable”, “impregnable”, “impenetrable” and “impassable” are reputational or physical descriptions, never literal invulnerability or impossible access.</div>
@@ -639,8 +639,8 @@ async function loadRepository(){
   }
   const checks=[
    [C.STORY_CARDS.length===10,'10 core Story Cards'],
-   [extended.length===1000,'1,000 extended Story Cards'],
-   [C.CANON_TOTAL_STORY_CARD_COUNT===1010,'1,010 total Story Cards'],
+   [extended.length===1015,'1,015 extended Story Cards'],
+   [C.CANON_TOTAL_STORY_CARD_COUNT===1025,'1,025 total Story Cards'],
    [N.ALL_COGNITIVE_NPCS.length===116,'116 cognitive NPCs'],
    [C.COMPANION_ANIMALS.length>=1,'companion-animal records'],
    [C.POLITIES.length===13,'13 political polities'],
@@ -664,7 +664,7 @@ async function loadRepository(){
   cache.assetIndex={treeSha:ASSET_TREE_REVISION,assetFileCount:assetFiles.length,totalBytes:totalAssetBytes,
    totalMiB:Number((totalAssetBytes/1048576).toFixed(2)),byCategory,byExtension,assets:assetFiles};
   const attributes=Object.values(E.ELDAR_PEAK_HUMAN_ATTRIBUTES||{});
-  status.textContent='Verified repository data: 1,010 Story Cards; 100 cognitive NPCs; '+C.COMPANION_ANIMALS.length+' companions; '+G.GAZETTEER_LOCATIONS.length+' locations; '+G.GAZETTEER_ROUTES.length+' routes; 6 chronicle parts / 18 chapters; 41 real modules; '+assetFiles.length+' embedded asset files.';
+  status.textContent='Verified repository data: 1,025 Story Cards; '+N.ALL_COGNITIVE_NPCS.length+' cognitive NPCs; '+C.COMPANION_ANIMALS.length+' companions; '+G.GAZETTEER_LOCATIONS.length+' locations; '+G.GAZETTEER_ROUTES.length+' routes; 6 chronicle parts / 18 chapters; 41 real modules; '+assetFiles.length+' embedded asset files.';
   kpis.innerHTML=[
    [C.STORY_CARDS.length+' + '+extended.length,'Core / extended Story Cards'],
    [N.ALL_COGNITIVE_NPCS.length,'Cognitive NPCs'],
@@ -775,7 +775,7 @@ function renderOverview(){
  const M=cache.modules,C=M.C,N=M.N,P=M.P,G=M.G,B=M.B,W=M.W,E=M.E;
  const total=C.STORY_CARDS.length+cache.extended.length,artTotal=cache.art.totals&&cache.art.totals.originalArtworks||0;
  const overview=[
-  ['Canonical Story Card archive',total+' source records','10 core Story Cards in game/canon-data.js plus 1,000 extended Story Cards in the committed JSON. The old ten-card view remains a separate set of curated editorial guides.','cards'],
+  ['Canonical Story Card archive',total+' source records','10 core Story Cards in game/canon-data.js plus 1,015 extended Story Cards in the committed JSON. The old ten-card view remains a separate set of curated editorial guides.','cards'],
   ['People, characters and companions',N.ALL_COGNITIVE_NPCS.length+' cognitive NPCs','Full canonical character registry, expanded political cast, regional leaders, character capabilities and companion-animal records.','people'],
   ['Places, routes and survey',G.GAZETTEER_LOCATIONS.length+' locations · '+G.GAZETTEER_ROUTES.length+' routes','Full navigable gazetteer, route/corridor registry, settlement records, survey sectors and named landmarks.','places'],
   ['Political order',C.POLITIES.length+' polities · '+P.DYNASTIES_AND_HOUSES.length+' houses','Seven living empires, Valedorn and other constituent polities, dynasties, noble houses, institutions, lineage, electoral offices and political archive cards.','politics'],
@@ -1026,7 +1026,7 @@ async function exportMaster(){
   sourceModules:systems.map(x=>({module:x[0],description:x[1],path:x[2]}))
  };
  download('black-warrant-complete-canon-export.json',result);
- status.textContent='Complete canon export prepared from verified repository data: 1,010 Story Cards, all registered people/geography/politics/history, 4 full source texts, '+cache.manuscript.length+' available manuscript files, 41 source modules and '+cache.assetIndex.assetFileCount+' asset paths.';
+ status.textContent='Complete canon export prepared from verified repository data: 1,025 Story Cards, all registered people/geography/politics/history, 4 full source texts, '+cache.manuscript.length+' available manuscript files, 41 source modules and '+cache.assetIndex.assetFileCount+' asset paths.';
 }
 async function activate(){if(!await loadRepository())return;await renderTab();}
 function activeTab(tab){

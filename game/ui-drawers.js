@@ -905,7 +905,14 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
                 ${foreignPolities.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}
               </select>
               <select id="declareWarCbSelect" aria-label="Casus Belli" style="background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;padding:4px 6px;font-size:11px;flex:1;min-width:140px">
-                ${Object.values(CASUS_BELLI_CATALOG).map(cb => `<option value="${esc(cb.id)}">${esc(cb.label)}</option>`).join('')}
+                ${(() => {
+                  const firstTargetId = foreignPolities[0]?.id || 'garam';
+                  const validCbs = Object.values(CASUS_BELLI_CATALOG).filter(cb =>
+                    firstTargetId === 'hollow_crown' ? true : cb.id !== 'hollow_crown_suppression'
+                  );
+                  const defaultCbId = firstTargetId === 'hollow_crown' ? 'hollow_crown_suppression' : 'border_claim';
+                  return validCbs.map(cb => `<option value="${esc(cb.id)}"${cb.id === defaultCbId ? ' selected' : ''}>${esc(cb.label)}</option>`).join('');
+                })()}
               </select>
               <button type="button" class="cmd-btn danger" style="font-size:11px;padding:4px 9px" data-action="declare-war-form" data-testid="btn-declare-war-form">Declare Formal War</button>
             </div>
@@ -1247,6 +1254,9 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             <button type="button" class="cmd-btn" data-action="launch-battle" data-scenario="${sc.id}">${esc(sc.title.split('—')[0].trim())}</button>
           `).join('')}
         </div>
+        <div class="action-row" style="margin-top:6px">
+          <button type="button" class="cmd-btn" data-action="export-battle-log-txt" data-testid="btn-export-battle-log-txt">Export Battle Log (.txt)</button>
+        </div>
       </div>
     `;
   }
@@ -1505,6 +1515,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         </div>
         <div class="action-row" style="flex-wrap:wrap">
           <button type="button" class="cmd-btn" data-action="export-save">Export JSON File</button>
+          <button type="button" class="cmd-btn" data-action="export-battle-log-txt" data-testid="btn-export-battle-log-txt">Export Battle Log (.txt)</button>
           <button type="button" class="cmd-btn" data-action="export-war-record-md">Export War Record (.md)</button>
           <button type="button" class="cmd-btn gold" data-action="export-war-record-pdf">Export War Record (.pdf)</button>
           <label class="cmd-btn" style="cursor:pointer">

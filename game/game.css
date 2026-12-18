@@ -1435,8 +1435,10 @@ body[data-state="paused"] #gameShell {
 
 @media (min-width: 1080px) {
   body.drawer-open .tutorial-toast {
-    left: calc(58px + min(440px, calc(100vw - 80px)) + 14px);
-    width: min(330px, calc(100vw - 560px));
+    left: calc(236px + min(440px, calc(100vw - 260px)) + 16px);
+    bottom: 92px;
+    width: min(310px, calc(100vw - 740px));
+    max-height: calc(100vh - 200px);
   }
 }
 
@@ -5720,42 +5722,66 @@ body[data-view="seat"] .map-legend-widget {
     font-size: 9.5px;
   }
   .stat-strip {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-width: 0;
-    overflow-x: auto;
-    gap: 3px;
+    overflow: visible;
+    gap: 2px;
   }
   .hud-metric {
-    padding: 2px 4px;
+    padding: 2px 3px;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+  .hud-metric[data-tooltip-metric="epithet"] strong {
+    max-width: 92px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
   }
   .hud-metric small {
-    font-size: 7.5px;
+    font-size: 7px;
   }
   .hud-metric strong {
-    font-size: 10px;
+    font-size: 9.5px;
   }
   .top-alert-ribbon {
     flex-shrink: 0;
   }
   .alert-pill {
-    padding: 2px 5px;
-    font-size: 9.5px;
+    padding: 2px 4px;
+    font-size: 9px;
   }
   .topbar-clock-controls {
     gap: 2px;
+    flex-shrink: 0;
   }
   .hud-topbar .util-btn,
   .hud-topbar .speed-btn {
-    padding: 2px 4px;
-    min-width: 20px;
-    font-size: 9.5px;
+    padding: 2px 3.5px;
+    min-width: 18px;
+    font-size: 9px;
   }
   .hud-topbar .clock-readout {
-    font-size: 9.5px;
-    max-width: 175px;
+    font-size: 9.2px;
+    max-width: 245px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .title-rival-empires-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+    row-gap: 4px;
+    column-gap: 4px;
+    padding: 2px 4px;
+  }
+  .title-rival-crest-btn {
+    padding: 2px 5px 2px 3px;
   }
 }
 
@@ -5767,6 +5793,24 @@ body[data-view="seat"] .map-legend-widget {
     left: 6px;
     right: 6px;
     padding-left: 0;
+  }
+  .sovereign-seat-view .artisan-hub-3col {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    overflow-y: auto;
+    align-content: start;
+  }
+  .sovereign-seat-view .artisan-hub-3col > :first-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-height: none;
+    overflow: visible;
+  }
+  .sovereign-seat-view .artisan-hub-3col > :first-child > button {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 130px;
+    padding: 6px 8px;
   }
 }
 

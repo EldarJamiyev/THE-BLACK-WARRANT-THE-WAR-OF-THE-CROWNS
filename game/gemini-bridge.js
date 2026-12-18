@@ -10,7 +10,7 @@
 
 import { storyCardBridge } from './story-card-bridge.js';
 import { MARCH_RATES_KM_DAY } from './logistics.js';
-import { resolveLocationId } from './canon-data.js';
+import { CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
 import { getChronicleContextForEntity } from './chronicle-book.js';
 import { ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT, ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT } from './eldar-sovereign-canon.js';
 import { evaluateDiplomaticThresholds } from './npc-brain.js';
@@ -1013,6 +1013,19 @@ export function buildCognitivePromptPacket({
       veyraGrainContext,
       activeWarsSummary: [...(lr?.activeWars || []), ...(simState?.wars || [])]
         .filter((w, idx, arr) => w && (!w.status || w.status === 'active') && arr.findIndex(x => x?.id === w.id) === idx)
+        .filter(w => {
+          const attList = Array.isArray(w.attackers) ? w.attackers : (w.attackerPolityId ? [w.attackerPolityId] : []);
+          const defList = Array.isArray(w.defenders) ? w.defenders : (w.defenderPolityId ? [w.defenderPolityId] : []);
+          const speakerPol = resolvedChar?.polityId || null;
+          if (isGaramovInner && (attList.includes('garamov_domain') || defList.includes('garamov_domain') || isAnonymousSystemQuery)) return true;
+          if (speakerPol && (attList.includes(speakerPol) || defList.includes(speakerPol))) return true;
+          if (spyOnGaramov >= 55 && (attList.includes('garamov_domain') || defList.includes('garamov_domain'))) return true;
+          const wId = String(w.id || '').toLowerCase();
+          const wName = String(w.name || '').toLowerCase();
+          if ((wId && knownEventText.includes(wId)) || (wName && knownEventText.includes(wName))) return true;
+          const curDay = Math.max(1, Math.floor(Number(simState?.meta?.totalDaysElapsed || 0)) + 1);
+          return (curDay - Number(w.startedDay || 1)) >= 14;
+        })
         .map(w => ({
           id: w.id,
           name: w.name || w.id,
@@ -1029,20 +1042,54 @@ export function buildCognitivePromptPacket({
             type: 'occupation',
             fromPolityId: st.ownerPolityId,
             toPolityId: st.occupation.occupierPolityId,
-            day: st.occupation.occupiedDay || 1
+            day: st.occupation.occupiedDay ?? st.occupation.startedDay ?? 1
+          })),
+        ...Object.entries(lr?.generatedTerritorialOverrides || {})
+          .filter(([, ov]) => ov?.occupation?.occupierPolityId && ov.occupation.occupierPolityId !== ov.ownerPolityId)
+          .map(([sid, ov]) => ({
+            settlementId: sid,
+            type: 'occupation',
+            fromPolityId: ov.ownerPolityId,
+            toPolityId: ov.occupation.occupierPolityId,
+            day: ov.occupation.occupiedDay ?? ov.occupation.startedDay ?? 1
           })),
         ...(lr?.concludedWars || []).flatMap(cw => (cw.peaceTerms?.cededSettlementIds || cw.cededSettlementIds || []).map(sid => ({
           settlementId: sid,
           type: 'peace_cession',
+          fromPolityId: cw.defenders?.[0] || null,
+          toPolityId: cw.attackers?.[0] || null,
           warId: cw.id,
           day: cw.endedDay || 1
         }))),
         ...(simState?.territorialControl?.territorialTransfers || [])
-      ].slice(-8),
+      ].filter(tr => {
+        const speakerPol = resolvedChar?.polityId || null;
+        if (isAnonymousSystemQuery) return true;
+        if (isGaramovInner && (tr.fromPolityId === 'garamov_domain' || tr.toPolityId === 'garamov_domain')) return true;
+        if (speakerPol && (tr.fromPolityId === speakerPol || tr.toPolityId === speakerPol)) return true;
+        const sNode = resolveLocationId(tr.settlementId);
+        if (sNode && sNode === speakerNodeId) return true;
+        const sCanon = CANON_SETTLEMENTS.find(s => s.id === tr.settlementId);
+        const sIdLow = String(tr.settlementId || '').toLowerCase();
+        const sNameLow = String(sCanon?.name || '').toLowerCase();
+        if ((sIdLow && knownEventText.includes(sIdLow)) || (sNameLow && knownEventText.includes(sNameLow))) return true;
+        const curDay = Math.max(1, Math.floor(Number(simState?.meta?.totalDaysElapsed || 0)) + 1);
+        return (curDay - Number(tr.day || 1)) >= 14;
+      }).slice(-8),
       activeTreatiesSummary: [
         ...(simState?.politics?.activeTreaties || []),
         ...(lr?.diplomaticPacts || []).filter(p => p.status === 'active')
-      ].slice(0, 8),
+      ].filter(t => {
+        if (!t) return false;
+        if (isAnonymousSystemQuery) return true;
+        if (t.id === 'garamov_compact' || t.id === 'continental_compact') return true;
+        const speakerPol = resolvedChar?.polityId || null;
+        const parties = Array.isArray(t.parties) ? t.parties : [];
+        if (isGaramovInner && (parties.includes('garamov_domain') || t.targetPolityId || !parties.length)) return true;
+        if (speakerPol && (parties.includes(speakerPol) || t.targetPolityId === speakerPol)) return true;
+        const tHay = `${t.id || ''} ${t.name || ''} ${t.partner || ''} ${t.targetPolityName || ''}`.trim().toLowerCase();
+        return Boolean(tHay && tHay.split(/\s+/).some(tok => tok.length >= 5 && knownEventText.includes(tok)));
+      }).slice(0, 8),
       persistentMemoryHighlights: (simState?.persistentNpcMemories?.[character?.id]?.events || []).slice(-5),
       availableCommandsContext: {
         allowedCommands: [

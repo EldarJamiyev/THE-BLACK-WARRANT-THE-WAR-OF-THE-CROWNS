@@ -741,6 +741,15 @@ export function tickGovernedContinentDaily(state, graph = null, _rng = null) {
       inst.healthPct = Math.round(inst.healthPct * 0.82 + target * 0.18);
       inst.staffingPct = Math.round(inst.staffingPct * 0.84 + (inst.healthPct - (unrest >= 55 ? 6 : 0)) * 0.16);
       recomputeInstitutionPressure(inst);
+      if (st?.institutions && st.institutions[inst.type]) {
+        st.institutions[inst.type] = {
+          ...st.institutions[inst.type],
+          name: inst.name,
+          healthPct: inst.healthPct,
+          staffingPct: inst.staffingPct,
+          pressureState: inst.pressureState
+        };
+      }
       instLocalSum += inst.healthPct;
       if (inst.pressureState !== 'steady') strainedInst++;
     }

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0e14">
   <meta name="description" content="A pure-2D medieval grand strategy, overland sandbox RPG, and literary political CRPG set across the Seven Empires, Valedorn's contested Lion Crown, and the surveyed Garamov Domain.">
   <meta property="og:title" content="The Black Warrant: The War of the Crowns">
-  <meta property="og:description" content="Explore 1,010 Story Cards (10 Core + 1,000 Extended), seven rival empires, Valedorn's contested Lion Crown, the surveyed Garamov Domain, and command the Black Banner in the pure-2D strategy RPG.">
+  <meta property="og:description" content="Explore 1,025 Story Cards (10 Core + 1,015 Extended), seven rival empires, Valedorn's contested Lion Crown, the surveyed Garamov Domain, and command the Black Banner in the pure-2D strategy RPG.">
   <title>The Black Warrant: The War of the Crowns</title>
   <link rel="stylesheet" href="./assets/fonts/typography.css">
   <style>
@@ -48,20 +48,24 @@
     .realm:hover,.realm:focus-visible{border-color:var(--faction-color);background:linear-gradient(155deg,rgba(212,179,110,.16),rgba(24,28,38,.86));transform:translateY(-2px) scale(1.022);box-shadow:0 8px 22px rgba(0,0,0,.42),0 0 18px var(--faction-color);animation:crestFactionPulse 2.1s ease-in-out infinite}
     .realm:active{transform:translateY(0) scale(.992)}
     .realm:focus-visible{outline:2px solid #f4dfa9;outline-offset:2px}
-    .realm-banner-svg{width:34px;height:44px;margin-bottom:6px;display:block;transform-origin:50% 4px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.55));animation:realmBannerSway 4.8s ease-in-out infinite;will-change:transform}
+    .realm-banner-svg{width:34px;height:44px;margin-bottom:6px;display:block;transform-origin:50% 4px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.55));animation:realmBannerSway 5.2s cubic-bezier(.45,.05,.55,.95) infinite;transition:transform 280ms cubic-bezier(.22,1,.36,1),filter 280ms cubic-bezier(.22,1,.36,1),opacity 220ms ease;will-change:transform,filter}
     .realm-banner-svg--minor{width:30px;height:39px;margin-bottom:4px}
     .realm:nth-child(4n+1) .realm-banner-svg{animation-delay:-0.4s}
     .realm:nth-child(4n+2) .realm-banner-svg{animation-delay:-1.3s}
     .realm:nth-child(4n+3) .realm-banner-svg{animation-delay:-2.5s}
     .realm:nth-child(4n) .realm-banner-svg{animation-delay:-3.6s}
-    .realm:hover .realm-banner-svg,.realm:focus-visible .realm-banner-svg{filter:drop-shadow(0 0 12px var(--faction-color)) drop-shadow(0 0 6px var(--faction-glow));animation-duration:2.4s}
+    .realm:hover .realm-banner-svg,.realm:focus-visible .realm-banner-svg{filter:drop-shadow(0 6px 14px var(--faction-color)) drop-shadow(0 0 8px var(--faction-glow));animation:realmBannerHover 1.9s cubic-bezier(.37,0,.63,1) infinite}
     @keyframes crestFactionPulse{
       0%,100%{border-color:var(--faction-color,#d4b36e);box-shadow:0 8px 20px rgba(0,0,0,.42),0 0 12px var(--faction-color,rgba(212,179,110,.35))}
       50%{border-color:var(--faction-glow,#f4dfa9);box-shadow:0 10px 26px rgba(0,0,0,.52),0 0 22px var(--faction-glow,rgba(244,223,169,.58))}
     }
     @keyframes realmBannerSway{
-      0%,100%{transform:rotate(-2.2deg) skewX(-1deg)}
-      50%{transform:rotate(2.4deg) skewX(1.2deg)}
+      0%,100%{transform:translateY(0) rotate(-1.8deg) skewX(-0.8deg)}
+      50%{transform:translateY(-1px) rotate(2.1deg) skewX(0.9deg)}
+    }
+    @keyframes realmBannerHover{
+      0%,100%{transform:translateY(-2.5px) scale(1.09) rotate(-2.4deg) skewX(-1.1deg)}
+      50%{transform:translateY(-4px) scale(1.12) rotate(2.6deg) skewX(1.2deg)}
     }
     .realm b{display:block;font:600 14.5px var(--font-display,Georgia,"Times New Roman",serif);color:#f1dfb2;transition:color 160ms ease}
     .realm--minor b{font-size:13.2px}
@@ -282,6 +286,75 @@
     .btn-bookmark-entry[aria-pressed="true"]{border-color:#efd28c;background:#302615;color:#ffefb8}
     .lore-empty{padding:18px 12px;color:var(--muted);font-size:12.5px;text-align:center}
 
+    /* Heraldic Banner Customizer inside Faction Selector Modal */
+    .btn-customize-banner{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid #d4b36e77;border-radius:4px;background:#1e1c29;color:#f3e3ba;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:background 150ms ease,border-color 150ms ease,color 150ms ease}
+    .btn-customize-banner:hover{background:#2b273b;border-color:#efd28c;color:#fff4d2}
+    .btn-customize-banner[aria-pressed="true"]{background:#302718;border-color:#efd28c;color:#fff2cc;box-shadow:0 0 14px rgba(212,179,110,.22)}
+    .heraldic-customizer{display:flex;flex-direction:column;gap:10px;padding-bottom:14px}
+    .hc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:7px;border-bottom:1px solid var(--line)}
+    .hc-head h3{margin:2px 0 0;font:18px/1.2 Georgia,"Times New Roman",serif;color:#f6e6bc}
+    .hc-layout{display:grid;grid-template-columns:214px minmax(0,1fr);gap:12px;align-items:start}
+    .hc-preview-box{position:sticky;top:0;padding:12px 10px;border:1px solid #d4b36e55;border-radius:8px;background:radial-gradient(circle at 50% 35%,rgba(212,179,110,.14),rgba(13,16,24,.94) 72%);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+    .hc-preview-svg{width:124px;height:160px;display:block;filter:drop-shadow(0 12px 22px rgba(0,0,0,.68));transition:transform 180ms ease}
+    .hc-blazon{margin:0;font:italic 11.5px/1.4 Georgia,"Times New Roman",serif;color:#dcd3c0}
+    .hc-swap-row{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;width:100%}
+    .hc-swap-btn{padding:4px 7px;border:1px solid #d4b36e55;border-radius:4px;background:#1a202c;color:#f1dfb2;font:600 10.5px inherit;cursor:pointer;transition:border-color 140ms ease,background 140ms ease}
+    .hc-swap-btn:hover{border-color:#efd28c;background:#262d3d}
+    .hc-controls{display:flex;flex-direction:column;gap:8px;min-width:0}
+    .hc-group{padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#141822;display:flex;flex-direction:column;gap:6px}
+    .hc-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .hc-group-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .hc-color-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .hc-color-slot{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#10141d;display:flex;flex-direction:column;gap:5px}
+    .hc-color-slot-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:#e4dccb;font-weight:600}
+    .hc-color-input{width:28px;height:20px;padding:0;border:1px solid #d4b36e66;border-radius:4px;background:transparent;cursor:pointer}
+    .hc-swatch-row{display:flex;flex-wrap:wrap;gap:4px}
+    .hc-swatch{width:18px;height:18px;padding:0;border-radius:4px;border:1px solid rgba(255,255,255,.22);cursor:pointer;transition:transform 120ms ease,border-color 120ms ease}
+    .hc-swatch:hover{transform:scale(1.12);border-color:#fff}
+    .hc-swatch[aria-pressed="true"]{outline:2px solid #f4dfa9;outline-offset:1px;border-color:#fff}
+    .hc-div-row{display:flex;flex-wrap:wrap;gap:5px}
+    .hc-div-btn{padding:4px 9px;border:1px solid var(--line);border-radius:4px;background:#171c28;color:#d6d0c4;font:600 11px inherit;cursor:pointer}
+    .hc-div-btn[aria-pressed="true"]{border-color:#e5c67d;background:#2a2214;color:#f9e9bd}
+    .hc-emblem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+    .hc-emblem-btn{padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:#171c28;color:#d6d0c4;font:600 10.5px/1.2 inherit;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;transition:border-color 140ms ease,background 140ms ease}
+    .hc-emblem-btn:hover{border-color:#d4b36e77;background:#1e2434}
+    .hc-emblem-btn[aria-pressed="true"]{border-color:#e5c67d;background:#2a2214;color:#f9e9bd}
+    .hc-emblem-btn small{font-size:9.5px;color:var(--muted);font-weight:500}
+    .hc-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:2px 0 4px}
+    .hc-status{font-size:12px;color:#e5c67d;min-height:18px;line-height:1.4}
+
+    /* Interactive Survey Mini-Grid Preview inside Lore Reader */
+    .lore-survey-card{padding:11px 12px;border:1px solid #d4b36e4d;border-radius:7px;background:linear-gradient(160deg,#131824,#0d1119);display:flex;flex-direction:column;gap:10px}
+    .lore-survey-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .lore-survey-kicker{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .lore-survey-title{margin:2px 0 0;font:600 13.5px/1.25 Georgia,"Times New Roman",serif;color:#f5e4b8}
+    .lore-survey-select{padding:5px 8px;border:1px solid #d4b36e55;border-radius:4px;background:#171d2a;color:#f3e5c0;font:600 11.5px inherit;cursor:pointer;max-width:190px}
+    .lore-survey-layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:10px;align-items:start}
+    .lore-survey-grid-wrap{display:flex;flex-direction:column;gap:6px}
+    .lore-survey-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:4px;border:1px solid var(--line);border-radius:6px;background:#0a0d13}
+    .survey-cell-btn{appearance:none;aspect-ratio:1/1;padding:1px;border:1px solid var(--cell-stroke,#526074);border-radius:3px;background:var(--cell-fill,#232b39);color:#e9e3d5;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-family:inherit;line-height:1;transition:transform 110ms ease,border-color 110ms ease,box-shadow 110ms ease}
+    .survey-cell-btn:hover{transform:scale(1.08);z-index:2;border-color:#f4dfa9}
+    .survey-cell-btn.is-center{background:#3c2d15;border-color:#f2d17c;color:#fff2cc}
+    .survey-cell-btn.has-pillar{border-color:#e5b55f;box-shadow:inset 0 0 0 1px rgba(229,181,95,.36)}
+    .survey-cell-btn.has-seat{border-color:#7fb8df}
+    .survey-cell-btn.is-selected{outline:2px solid #fff2cc;outline-offset:1px;z-index:3;box-shadow:0 0 10px rgba(242,209,124,.55)}
+    .survey-cell-icon{font-size:10px;font-weight:700}
+    .survey-cell-btn.has-pillar .survey-cell-icon{color:#f4cf7a}
+    .survey-cell-btn.has-seat .survey-cell-icon{color:#9ad2f5}
+    .survey-cell-tag{font-size:7px;letter-spacing:-.02em;opacity:.88;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .lore-survey-legend{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:10px;color:var(--muted)}
+    .lore-survey-legend .leg-seat{color:#f5d57c}
+    .lore-survey-legend .leg-pillar{color:#e5b55f}
+    .lore-survey-legend .leg-nearby{color:#8dc9f0}
+    .lore-survey-inspector{padding:9px 10px;border:1px solid rgba(212,179,110,.34);border-left:3px solid var(--gold);border-radius:6px;background:#10141e;display:flex;flex-direction:column;gap:6px;font-size:11.5px;min-width:0}
+    .survey-insp-code{font-size:9.8px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+    .lore-survey-inspector strong{font:600 14px/1.25 Georgia,"Times New Roman",serif;color:#f7e8c1}
+    .survey-insp-rows{display:flex;flex-direction:column;gap:4px}
+    .survey-insp-rows div{padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:#151a26}
+    .survey-insp-rows span{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+    .survey-insp-rows b{display:block;font-size:11.5px;color:#e5dcc8;font-weight:600}
+    .survey-insp-foot{font-size:10.5px;line-height:1.42;color:#b7b2a6;border-top:1px solid var(--line);padding-top:5px}
+
     /* Main Landing Page Header: Seven Rival Empires Heraldic Crest Bar */
     .landing-hero-header{margin-bottom:22px}
     .landing-header-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -422,6 +495,8 @@
       .codex-grid{grid-template-columns:1fr;grid-template-rows:200px minmax(0,1fr)}
       .codex-list{border-right:0;border-bottom:1px solid var(--line)}
       .codex-kv{grid-template-columns:1fr}
+      .hc-layout,.hc-color-grid,.lore-survey-layout{grid-template-columns:1fr}
+      .hc-emblem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
     @media(max-width:560px){
       .realm-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -577,7 +652,7 @@
     </div>
     <p class="lede">The High Throne of All Crowns stands in Valedorn, the High Capital. Seven constituent empires retain their local rulers beneath the Continental Compact. Launch the pure-2D strategy campaign from Blackthorne Keep or inspect every realm's military bonuses, characters, and imperial glossary first.</p>
     <div class="rule"></div>
-    <div class="meta"><span>10 Core + 1,000 Story Cards</span><span>Book I: 18-Chapter Novel</span><span>1,080 Strategic Sites · 24,000 Survey Cells</span><span>Offline Strategy RPG</span><span>Player agency preserved</span></div>
+    <div class="meta"><span>10 Core + 1,015 Story Cards</span><span>Book I: 18-Chapter Novel</span><span>1,080 Strategic Sites · 24,000 Survey Cells</span><span>Offline Strategy RPG</span><span>Player agency preserved</span></div>
     <div class="actions">
       <a class="primary" href="./game.html">Play 2D Campaign ▸</a>
       <button type="button" id="openFactionModalBtn" class="btn-secondary">Inspect Factions &amp; Bonuses</button>
@@ -638,6 +713,9 @@
           <div class="faction-modal-sub">Inspect unique military bonuses, standing hosts, and side-by-side empire comparisons across the Continental Compact.</div>
         </div>
         <div class="faction-modal-head-actions">
+          <button type="button" id="toggleBannerCustomizerBtn" class="btn-customize-banner" aria-pressed="false" aria-label="Open heraldic banner customizer to preview and swap crest colors and emblem charges">
+            ⚑ Banner Customizer
+          </button>
           <button type="button" id="toggleCompareRealmsBtn" class="btn-compare-realms" aria-pressed="false" aria-label="Toggle side-by-side realm comparison across any two empires">
             ⇄ Compare Realms
           </button>
@@ -688,13 +766,13 @@
           <div class="lore-drawer-head">
             <div>
               <h3>Imperial Lore Index &amp; Glossary</h3>
-              <div id="loreDrawerCount" class="lore-drawer-count">Loading 1,010 Story Cards &amp; Legal Appendices…</div>
+              <div id="loreDrawerCount" class="lore-drawer-count">Loading 1,025 Story Cards &amp; Legal Appendices…</div>
             </div>
             <button type="button" id="closeLoreDrawerBtn" class="btn-close-modal" aria-label="Close lore glossary drawer">Hide Glossary</button>
           </div>
           <div class="lore-drawer-controls">
             <div class="lore-search-row">
-              <input type="search" id="loreGlossarySearch" class="lore-search-input" placeholder="Full-text search across all 1,010 Story Cards, Legal Appendices, realms &amp; characters…" aria-label="Search imperial lore index, 1,010 story cards, and legal appendices">
+              <input type="search" id="loreGlossarySearch" class="lore-search-input" placeholder="Full-text search across all 1,025 Story Cards, Legal Appendices, realms &amp; characters…" aria-label="Search imperial lore index, 1,025 story cards, and legal appendices">
               <button type="button" id="clearLoreSearchBtn" class="lore-search-clear" hidden aria-label="Clear glossary search">Clear</button>
             </div>
             <div id="loreCatTabs" class="lore-cat-tabs" role="tablist" aria-label="Glossary categories">
@@ -804,6 +882,23 @@
       ALLIED_VASSAL_COMMANDERS,
       STRATEGIC_MILITARY_DIRECTIVES
     } from './game/war-council-engine.js';
+    import {
+      HERALDIC_TINCTURES,
+      HERALDIC_DIVISIONS,
+      HERALDIC_EMBLEMS,
+      getDefaultBannerConfigForFaction,
+      normalizeBannerConfig,
+      swapBannerColors,
+      buildBlazonSummary,
+      renderCustomHeraldicBannerSVG,
+      loadBannerCustomizations,
+      saveBannerCustomizations
+    } from './game/heraldic-customizer.js';
+    import {
+      resolveActiveSettlementForLoreEntry,
+      buildSurveyMiniGridModel,
+      renderSurveyMiniGridHTML
+    } from './game/lore-survey-grid.js';
 
     const FACTION_DOSSIER_LORE = {
       garamov_domain: {
@@ -1048,6 +1143,7 @@
     const footerSummary = document.getElementById('factionFooterSummary');
     const exportFactionDossierBtn = document.getElementById('exportFactionDossierBtn');
     const toggleCompareRealmsBtn = document.getElementById('toggleCompareRealmsBtn');
+    const toggleBannerCustomizerBtn = document.getElementById('toggleBannerCustomizerBtn');
     const factionMilitaryFilterBar = document.getElementById('factionMilitaryFilterBar');
     const factionFilterCountEl = document.getElementById('factionFilterCount');
     const toggleMilitarySortBtn = document.getElementById('toggleMilitarySortBtn');
@@ -1216,6 +1312,14 @@
     let loreCategory = 'all';
     let loreQuery = '';
     let selectedLoreId = LORE_ENTRIES[0]?.id || null;
+    let customizerMode = false;
+    let customBanners = loadBannerCustomizations(window.localStorage);
+    let draftBanner = null;
+    let draftBannerFactionId = null;
+    let customizerStatusMsg = '';
+    let activeSurveySettlementId = null;
+    let activeSurveyForLoreId = null;
+    let selectedSurveyCellKey = '0,0';
 
     const escapeHtml = (v) => String(v ?? '')
       .replace(/&/g, '&amp;')
@@ -1313,7 +1417,25 @@
       };
     }
 
+    function getActiveDraftBanner(factionId) {
+      if (draftBanner && draftBannerFactionId === factionId) return draftBanner;
+      draftBannerFactionId = factionId;
+      draftBanner = normalizeBannerConfig(
+        customBanners[factionId] || getDefaultBannerConfigForFaction(factionId),
+        factionId
+      );
+      return draftBanner;
+    }
+
     function renderPolityCrestSvg(pol) {
+      const customCfg = customBanners[pol.id];
+      if (customCfg) {
+        return `
+          <span class="faction-crest-wrap" tabindex="0" role="button" style="--faction-color:${escapeHtml(customCfg.trimColor)};--faction-glow:${escapeHtml(customCfg.chargeColor)}" aria-label="Inspect ${escapeHtml(pol.name)} custom heraldic crest" data-crest-polity="${escapeHtml(pol.id)}">
+            ${renderCustomHeraldicBannerSVG(customCfg, { factionId: pol.id, uid: `crest_${pol.id}`, compact: true, className: 'faction-crest-svg' })}
+          </span>
+        `;
+      }
       const spec = getPolityCrestMetadata(pol);
       return `
         <span class="faction-crest-wrap" tabindex="0" role="button" style="--faction-color:${escapeHtml(spec.trim || '#d4b36e')};--faction-glow:${escapeHtml(spec.field || '#f3d488')}" aria-label="Inspect ${escapeHtml(pol.name)} heraldic crest, troop composition, and dynastic history" data-crest-polity="${escapeHtml(pol.id)}">
@@ -1323,6 +1445,94 @@
             ${spec.charge}
           </svg>
         </span>
+      `;
+    }
+
+    function renderBannerCustomizerHTML(pol) {
+      const cfg = getActiveDraftBanner(pol.id);
+      const blazon = buildBlazonSummary(cfg, pol.name);
+      const quickTinctures = HERALDIC_TINCTURES.slice(0, 10);
+      const colorSlots = [
+        { key: 'fieldColor', label: 'Primary Field' },
+        { key: 'secondaryColor', label: 'Division Accent' },
+        { key: 'trimColor', label: 'Border & Trim' },
+        { key: 'chargeColor', label: 'Emblem Charge' }
+      ];
+      return `
+        <section class="heraldic-customizer" data-testid="heraldic-banner-customizer" aria-label="Heraldic Banner Customizer for ${escapeHtml(pol.name)}">
+          <div class="hc-head">
+            <div>
+              <div class="faction-kicker">HERALDIC BANNER CUSTOMIZER · ${escapeHtml(pol.shortName)}</div>
+              <h3>${escapeHtml(pol.name)} — Crest &amp; Charge Forge</h3>
+            </div>
+            <button type="button" class="btn-close-modal" data-hc-close="1">← Return to Dossier</button>
+          </div>
+          <div class="hc-layout">
+            <div class="hc-preview-box">
+              <div id="hcLivePreview" data-testid="hc-live-preview">
+                ${renderCustomHeraldicBannerSVG(cfg, { factionId: pol.id, uid: `preview_${pol.id}`, className: 'hc-preview-svg' })}
+              </div>
+              <p id="hcBlazonSummary" class="hc-blazon" data-testid="hc-blazon-summary">${escapeHtml(blazon)}</p>
+              <div class="hc-swap-row">
+                <button type="button" class="hc-swap-btn" data-hc-swap="field_trim">⇄ Swap Field/Trim</button>
+                <button type="button" class="hc-swap-btn" data-hc-swap="field_charge">⇄ Swap Field/Charge</button>
+                <button type="button" class="hc-swap-btn" data-hc-swap="field_secondary">⇄ Swap Field/Accent</button>
+              </div>
+            </div>
+            <div class="hc-controls">
+              <div class="hc-group">
+                <div class="hc-group-head">
+                  <span class="hc-group-label">Crest Tinctures &amp; Swatches</span>
+                </div>
+                <div class="hc-color-grid">
+                  ${colorSlots.map(slot => `
+                    <div class="hc-color-slot">
+                      <div class="hc-color-slot-head">
+                        <span>${escapeHtml(slot.label)}</span>
+                        <input type="color" class="hc-color-input" data-hc-color-input="${slot.key}" value="${escapeHtml(cfg[slot.key])}" aria-label="${escapeHtml(slot.label)} color picker">
+                      </div>
+                      <div class="hc-swatch-row">
+                        ${quickTinctures.map(t => `
+                          <button type="button" class="hc-swatch" data-hc-swatch-field="${slot.key}" data-hc-swatch-hex="${escapeHtml(t.hex)}" aria-pressed="${cfg[slot.key].toLowerCase() === t.hex.toLowerCase() ? 'true' : 'false'}" style="background:${escapeHtml(t.hex)}" title="${escapeHtml(t.name)} (${escapeHtml(t.hex)})" aria-label="Set ${escapeHtml(slot.label)} to ${escapeHtml(t.name)}"></button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="hc-group">
+                <div class="hc-group-head">
+                  <span class="hc-group-label">Banner Field Division</span>
+                </div>
+                <div class="hc-div-row" role="group" aria-label="Banner field division">
+                  ${HERALDIC_DIVISIONS.map(div => `
+                    <button type="button" class="hc-div-btn" data-hc-division="${escapeHtml(div.id)}" aria-pressed="${cfg.division === div.id ? 'true' : 'false'}">${escapeHtml(div.label)}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="hc-group">
+                <div class="hc-group-head">
+                  <span class="hc-group-label">Emblem Charges (${HERALDIC_EMBLEMS.length} Canonical Sigils)</span>
+                </div>
+                <div class="hc-emblem-grid" role="group" aria-label="Heraldic emblem charge selector">
+                  ${HERALDIC_EMBLEMS.map(em => `
+                    <button type="button" class="hc-emblem-btn" data-hc-emblem="${escapeHtml(em.id)}" aria-pressed="${cfg.emblemId === em.id ? 'true' : 'false'}">
+                      <span>${escapeHtml(em.name)}</span>
+                      <small>${escapeHtml(em.houseHint)}</small>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="hc-actions">
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="button" class="btn-primary" style="padding:9px 15px;font-size:12px" data-hc-save="1">✓ Apply to Faction Crest</button>
+                  <button type="button" class="btn-secondary" style="padding:8px 13px;font-size:12px" data-hc-reset="1">↺ Reset to Canon</button>
+                </div>
+                <span id="hcStatusMsg" class="hc-status" role="status" aria-live="polite">${escapeHtml(customizerStatusMsg)}</span>
+              </div>
+            </div>
+          </div>
+        </section>
       `;
     }
 
@@ -1617,6 +1827,20 @@
         toggleCompareRealmsBtn.setAttribute('aria-pressed', compareMode ? 'true' : 'false');
         toggleCompareRealmsBtn.textContent = compareMode ? '← Back to Dossier' : '⇄ Compare Realms';
       }
+      if (toggleBannerCustomizerBtn) {
+        toggleBannerCustomizerBtn.setAttribute('aria-pressed', customizerMode ? 'true' : 'false');
+        toggleBannerCustomizerBtn.textContent = customizerMode ? '← Back to Dossier' : '⚑ Banner Customizer';
+      }
+
+      if (customizerMode) {
+        detailEl.innerHTML = renderBannerCustomizerHTML(pol);
+        launchLink.href = `./game.html?autostart=1&faction=${encodeURIComponent(pol.id)}`;
+        launchLink.textContent = pol.id === 'garamov_domain'
+          ? 'Launch 2D Campaign (Blackthorne Keep) ▸'
+          : `Launch 2D Campaign · Focus: ${pol.shortName} ▸`;
+        footerSummary.textContent = `Customizing Heraldic Banner: ${pol.name} · Preview & swap crest colors, field divisions, and emblem charges`;
+        return;
+      }
 
       if (compareMode) {
         detailEl.innerHTML = renderRealmComparisonHTML();
@@ -1649,8 +1873,11 @@
           <div class="faction-stat"><span>Geographic Area</span><strong>${Number(pol.areaKm2 || 0).toLocaleString('en-US')} km²</strong></div>
         </div>
         <div class="dossier-compare-bar">
-          <span>Compare <strong>${escapeHtml(pol.name)}</strong> head-to-head on standing troops, treasury revenue, and geographic area against any rival empire.</span>
-          <button type="button" class="btn-compare-realms" style="padding:6px 11px;font-size:11.5px" data-open-compare="${escapeHtml(pol.id)}">⇄ Compare Side-by-Side</button>
+          <span>Compare <strong>${escapeHtml(pol.name)}</strong> head-to-head or customize its heraldic banner crest and emblem charges.</span>
+          <span style="display:inline-flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn-customize-banner" style="padding:6px 11px;font-size:11.5px" data-open-customizer="${escapeHtml(pol.id)}">⚑ Customize Banner</button>
+            <button type="button" class="btn-compare-realms" style="padding:6px 11px;font-size:11.5px" data-open-compare="${escapeHtml(pol.id)}">⇄ Compare Side-by-Side</button>
+          </span>
         </div>
         <div>
           <h4 class="faction-section-title">Unique Military &amp; Strategic Bonuses</h4>
@@ -1898,6 +2125,15 @@
       const totalHighlights = tagHl.matchCount + titleHl.matchCount + summaryHl.matchCount + bodyHl.matchCount + kvRendered.reduce((acc, x) => acc + x.count, 0);
       activeReaderMatchIdx = 0;
 
+      if (activeSurveyForLoreId !== active.id) {
+        activeSurveyForLoreId = active.id;
+        const resolvedSeat = resolveActiveSettlementForLoreEntry(active, CANON_SETTLEMENTS);
+        activeSurveySettlementId = resolvedSeat?.id || 'blackthorne_keep';
+        selectedSurveyCellKey = '0,0';
+      }
+      const surveyModel = buildSurveyMiniGridModel(activeSurveySettlementId, { settlements: CANON_SETTLEMENTS });
+      const surveyMiniGridHtml = renderSurveyMiniGridHTML(surveyModel, selectedSurveyCellKey, CANON_SETTLEMENTS);
+
       loreReaderPane.innerHTML = `
         ${q && totalHighlights > 0 ? `
           <div class="lore-match-bar" data-testid="lore-match-bar">
@@ -1922,6 +2158,7 @@
           </div>
         ` : ''}
         <p class="lore-reader-body">${bodyHl.html}</p>
+        ${surveyMiniGridHtml}
         <div class="lore-reader-actions">
           <button type="button" id="toggleLoreBookmarkBtn" class="btn-bookmark-entry" data-lore-bookmark-toggle="${escapeHtml(active.id)}" aria-pressed="${isBookmarked ? 'true' : 'false'}" aria-label="${isBookmarked ? `Remove bookmark for ${escapeHtml(active.title)}` : `Bookmark ${escapeHtml(active.title)}`}">${isBookmarked ? '★ Bookmarked' : '☆ Bookmark Record'}</button>
           <button type="button" id="downloadLoreEntryBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px" data-lore-download="${escapeHtml(active.id)}" aria-label="Download ${escapeHtml(active.title)} as text file">⬇ Download Entry (.txt)</button>
@@ -2149,6 +2386,13 @@
     });
 
     loreReaderPane.addEventListener('click', (e) => {
+      const surveyCellBtn = e.target.closest('[data-survey-cell]');
+      if (surveyCellBtn) {
+        audio.playClick();
+        selectedSurveyCellKey = surveyCellBtn.dataset.surveyCell || '0,0';
+        renderLoreGlossary();
+        return;
+      }
       const bmBtn = e.target.closest('[data-lore-bookmark-toggle]');
       if (bmBtn) {
         audio.playClick();
@@ -2183,7 +2427,16 @@
       setLoreDrawerOpen(false);
     });
 
-    // Warm-load all 1,000 extended Story Cards in background so #loreGlossaryDrawer reaches 1,010 Story Cards immediately
+    loreReaderPane.addEventListener('change', (e) => {
+      if (e.target && e.target.dataset?.surveySeatSelect) {
+        audio.playClick();
+        activeSurveySettlementId = e.target.value || 'blackthorne_keep';
+        selectedSurveyCellKey = '0,0';
+        renderLoreGlossary();
+      }
+    });
+
+    // Warm-load all 1,015 extended Story Cards in background so #loreGlossaryDrawer reaches 1,025 Story Cards immediately
     ensureExtendedStoryCardsLoaded();
     updateLoreTabCounts();
 
@@ -2201,6 +2454,9 @@
       if (!btn) return;
       audio.playClick();
       selectedId = btn.dataset.factionId;
+      draftBanner = null;
+      draftBannerFactionId = null;
+      customizerStatusMsg = '';
       if (compareMode) {
         compareLeftId = selectedId;
         if (compareRightId === compareLeftId) {
@@ -2210,11 +2466,26 @@
       renderFactionDetail();
     });
 
+    if (toggleBannerCustomizerBtn) {
+      toggleBannerCustomizerBtn.addEventListener('click', () => {
+        audio.playClick();
+        customizerMode = !customizerMode;
+        if (customizerMode) {
+          compareMode = false;
+          draftBanner = null;
+          draftBannerFactionId = null;
+          customizerStatusMsg = '';
+        }
+        renderFactionDetail();
+      });
+    }
+
     if (toggleCompareRealmsBtn) {
       toggleCompareRealmsBtn.addEventListener('click', () => {
         audio.playClick();
         compareMode = !compareMode;
         if (compareMode) {
+          customizerMode = false;
           compareLeftId = selectedId;
           if (!compareRightId || compareRightId === compareLeftId) {
             compareRightId = pickDefaultCompareRival(compareLeftId);
@@ -2265,6 +2536,86 @@
     }
 
     detailEl.addEventListener('click', (e) => {
+      const openCustomizerBtn = e.target.closest('[data-open-customizer]');
+      if (openCustomizerBtn) {
+        audio.playClick();
+        selectedId = openCustomizerBtn.dataset.openCustomizer || selectedId;
+        compareMode = false;
+        customizerMode = true;
+        draftBanner = null;
+        draftBannerFactionId = null;
+        customizerStatusMsg = '';
+        renderFactionDetail();
+        return;
+      }
+      const closeCustomizerBtn = e.target.closest('[data-hc-close]');
+      if (closeCustomizerBtn) {
+        audio.playClick();
+        customizerMode = false;
+        customizerStatusMsg = '';
+        renderFactionDetail();
+        return;
+      }
+      const swatchBtn = e.target.closest('[data-hc-swatch-field]');
+      if (swatchBtn) {
+        audio.playClick();
+        const field = swatchBtn.dataset.hcSwatchField;
+        const hex = swatchBtn.dataset.hcSwatchHex;
+        const cur = getActiveDraftBanner(selectedId);
+        draftBanner = normalizeBannerConfig({ ...cur, [field]: hex }, selectedId);
+        customizerStatusMsg = '';
+        renderFactionDetail();
+        return;
+      }
+      const swapBtn = e.target.closest('[data-hc-swap]');
+      if (swapBtn) {
+        audio.playClick();
+        const cur = getActiveDraftBanner(selectedId);
+        draftBanner = swapBannerColors(cur, swapBtn.dataset.hcSwap);
+        customizerStatusMsg = 'Swapped heraldic tinctures.';
+        renderFactionDetail();
+        return;
+      }
+      const divBtn = e.target.closest('[data-hc-division]');
+      if (divBtn) {
+        audio.playClick();
+        const cur = getActiveDraftBanner(selectedId);
+        draftBanner = normalizeBannerConfig({ ...cur, division: divBtn.dataset.hcDivision }, selectedId);
+        customizerStatusMsg = '';
+        renderFactionDetail();
+        return;
+      }
+      const emblemBtn = e.target.closest('[data-hc-emblem]');
+      if (emblemBtn) {
+        audio.playClick();
+        const cur = getActiveDraftBanner(selectedId);
+        draftBanner = normalizeBannerConfig({ ...cur, emblemId: emblemBtn.dataset.hcEmblem }, selectedId);
+        customizerStatusMsg = '';
+        renderFactionDetail();
+        return;
+      }
+      const saveBannerBtn = e.target.closest('[data-hc-save]');
+      if (saveBannerBtn) {
+        audio.playClick();
+        const cur = getActiveDraftBanner(selectedId);
+        customBanners[selectedId] = normalizeBannerConfig(cur, selectedId);
+        saveBannerCustomizations(window.localStorage, customBanners);
+        const pol = factions.find(f => f.id === selectedId);
+        customizerStatusMsg = `✓ Applied custom heraldic banner to ${pol?.name || selectedId}.`;
+        renderFactionDetail();
+        return;
+      }
+      const resetBannerBtn = e.target.closest('[data-hc-reset]');
+      if (resetBannerBtn) {
+        audio.playClick();
+        delete customBanners[selectedId];
+        saveBannerCustomizations(window.localStorage, customBanners);
+        draftBanner = getDefaultBannerConfigForFaction(selectedId);
+        draftBannerFactionId = selectedId;
+        customizerStatusMsg = '↺ Restored canonical faction heraldry.';
+        renderFactionDetail();
+        return;
+      }
       const openCompareBtn = e.target.closest('[data-open-compare]');
       if (openCompareBtn) {
         audio.playClick();
@@ -2272,6 +2623,7 @@
         if (!compareRightId || compareRightId === compareLeftId) {
           compareRightId = pickDefaultCompareRival(compareLeftId);
         }
+        customizerMode = false;
         compareMode = true;
         renderFactionDetail();
         return;
@@ -2315,6 +2667,22 @@
         audio.playClick();
         selectedTimelineId = eventBtn.dataset.timelineEvent;
         renderFactionDetail();
+      }
+    });
+
+    detailEl.addEventListener('input', (e) => {
+      const colorField = e.target?.dataset?.hcColorInput;
+      if (!colorField) return;
+      const cur = getActiveDraftBanner(selectedId);
+      draftBanner = normalizeBannerConfig({ ...cur, [colorField]: e.target.value }, selectedId);
+      const pol = factions.find(f => f.id === selectedId) || factions[0];
+      const previewEl = detailEl.querySelector('#hcLivePreview');
+      const blazonEl = detailEl.querySelector('#hcBlazonSummary');
+      if (previewEl) {
+        previewEl.innerHTML = renderCustomHeraldicBannerSVG(draftBanner, { factionId: pol.id, uid: `preview_${pol.id}`, className: 'hc-preview-svg' });
+      }
+      if (blazonEl) {
+        blazonEl.textContent = buildBlazonSummary(draftBanner, pol.name);
       }
     });
 

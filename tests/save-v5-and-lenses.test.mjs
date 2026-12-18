@@ -13,15 +13,15 @@ import {
 } from '../game/territorial-engine.js';
 import { buildCognitivePromptPacket } from '../game/gemini-bridge.js';
 
-test('Canonical 14 Map Lenses expose unique IDs, hotkeys, legends, and valid onboarding hints', () => {
+test('Canonical 16 Map Lenses expose unique IDs, hotkeys, legends, and valid onboarding hints', () => {
   const ids = MAP_LENSES.map(l => l.id);
   const keys = MAP_LENSES.map(l => l.key);
 
-  assert.equal(MAP_LENSES.length, 14, 'Expected exactly 14 authoritative MAP_LENSES');
-  assert.equal(new Set(ids).size, 14, 'MAP_LENSES IDs must be unique');
-  assert.equal(new Set(keys).size, 14, 'MAP_LENSES hotkeys must be unique');
+  assert.equal(MAP_LENSES.length, 16, 'Expected exactly 16 authoritative MAP_LENSES');
+  assert.equal(new Set(ids).size, 16, 'MAP_LENSES IDs must be unique');
+  assert.equal(new Set(keys).size, 16, 'MAP_LENSES hotkeys must be unique');
 
-  for (const required of ['political', 'parchment_atlas', 'wars_occupation', 'diplomacy', 'claims_dejure', 'frontier_writs', 'trade', 'supply', 'pops_unrest', 'electors', 'terrain', 'weather', 'fog_of_war']) {
+  for (const required of ['political', 'parchment_atlas', 'wars_occupation', 'diplomacy', 'claims_dejure', 'frontier_writs', 'trade', 'supply', 'pops_unrest', 'electors', 'terrain', 'weather', 'fog_of_war', 'economy_wealth', 'military_garrison']) {
     assert.ok(ids.includes(required), `Missing canonical lens: ${required}`);
   }
   for (const lens of MAP_LENSES) {

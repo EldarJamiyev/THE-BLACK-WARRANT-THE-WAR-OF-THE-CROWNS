@@ -608,11 +608,11 @@ test('Audit 10: GameSimulation preserves seed 0, diverges on different seeds, an
   assert.equal(restored.state.meta.lastDailyChecksum, simZeroA.state.meta.lastDailyChecksum);
 });
 
-test('Audit 14 & 15: Landing page og:description matches 1,010 Story Cards and preflight scanner catches generic sk- / sk_ tokens', () => {
+test('Audit 14 & 15: Landing page og:description matches 1,025 Story Cards and preflight scanner catches generic sk- / sk_ tokens', () => {
   const indexHtml = fs.readFileSync('index.html', 'utf8');
   const ogMatch = indexHtml.match(/<meta\s+property=["']og:description["']\s+content=["']([^"']+)["']/i);
   assert.ok(ogMatch, 'index.html must contain og:description meta tag');
-  assert.ok(/1,010\s+Story\s+Cards/i.test(ogMatch[1]), `og:description must reflect 1,010 Story Cards (got: ${ogMatch[1]})`);
+  assert.ok(/1,025\s+Story\s+Cards/i.test(ogMatch[1]), `og:description must reflect 1,025 Story Cards (got: ${ogMatch[1]})`);
 
   const preflightSrc = fs.readFileSync('scripts/release-preflight.mjs', 'utf8');
   assert.ok(preflightSrc.includes('sk-[A-Za-z0-9_-]{16,}'), 'release-preflight.mjs must scan generic sk- tokens');

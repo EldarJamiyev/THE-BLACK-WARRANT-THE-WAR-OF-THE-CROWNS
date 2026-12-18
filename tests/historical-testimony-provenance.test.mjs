@@ -108,7 +108,7 @@ test('Phase 2.3C/2.3D machine-readable documentary ledger preserves all 8 charac
 
 test('Hard canon isolation: none of the 8 unapproved speakers leak into Story Cards or runtime registries, and Master Odran Voss & Eldar peak-human canon remain intact', () => {
   const extendedCards = JSON.parse(fs.readFileSync(EXTENDED_CARDS_PATH, 'utf8'));
-  assert.equal(extendedCards.length, 1000, 'Extended Story Card export must remain strictly 1,000 entries');
+  assert.equal(extendedCards.length, 1015, 'Extended Story Card export must remain strictly 1,015 entries');
 
   const extendedText = JSON.stringify(extendedCards);
   const canonDataText = fs.readFileSync(CANON_DATA_PATH, 'utf8');

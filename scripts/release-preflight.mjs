@@ -90,10 +90,10 @@ try {
   if (fs.existsSync('index.html')) {
     const idxHtml = fs.readFileSync('index.html', 'utf8');
     const ogMatch = idxHtml.match(/<meta\s+property=["']og:description["']\s+content=["']([^"']+)["']/i);
-    if (ogMatch && /1,010\s+Story\s+Cards/i.test(ogMatch[1])) {
-      pass('Landing page OpenGraph metadata matches authoritative 1,010 Story Cards archive.');
+    if (ogMatch && /1,025\s+Story\s+Cards/i.test(ogMatch[1])) {
+      pass('Landing page OpenGraph metadata matches authoritative 1,025 Story Cards archive.');
     } else {
-      fail('Landing page index.html og:description is stale or missing "1,010 Story Cards".');
+      fail('Landing page index.html og:description is stale or missing "1,025 Story Cards".');
     }
   }
 } catch (err) {

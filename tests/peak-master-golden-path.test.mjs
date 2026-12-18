@@ -133,7 +133,7 @@ test('Peak Master Golden Path: Real MARCH_TO -> Remote Siege Rejection -> Arriva
   const charterAction = gov.actions.find(a => a.id === 'charter_institution');
   assert.equal(charterAction.available, false, 'Law of Occupation must block permanent civic charter');
 
-  // 8. Non-omniscient NPC knowledge check: distant Aurevannis sovereign prompt packet
+  // 8. Non-omniscient NPC knowledge check: distant uninvolved Aurevannis sovereign must NOT see same-day Blackfen occupation
   const darius = { id: 'darius_varkhan', name: 'Emperor Darius Varkhan', polityId: 'ashen', locationId: 'aurevannis' };
   const distantPacket = buildCognitivePromptPacket({
     character: darius,
@@ -143,7 +143,20 @@ test('Peak Master Golden Path: Real MARCH_TO -> Remote Siege Rejection -> Arriva
   });
   assert.ok(distantPacket && distantPacket.worldContext, 'Distant sovereign packet must build cleanly');
   assert.ok(Array.isArray(distantPacket.worldContext.activeWarsSummary), 'Packet must include structured activeWarsSummary');
-  assert.ok(distantPacket.worldContext.territorialTransfersSummary.some(t => t.settlementId === targetId && t.type === 'occupation'));
+  assert.equal(
+    distantPacket.worldContext.territorialTransfersSummary.some(t => t.settlementId === targetId && t.type === 'occupation'),
+    false,
+    'Uninvolved distant sovereign in Aurevannis must NOT immediately see same-day Blackfen occupation prior to courier delivery'
+  );
+  // Belligerent Valedorn sovereign DOES know about their own occupied holding
+  const isolde = { id: 'isolde_valemont', name: 'Queen Isolde Valemont', polityId: 'valedorn', locationId: 'valedorn_city' };
+  const belligerentPacket = buildCognitivePromptPacket({
+    character: isolde,
+    simState: sim.state,
+    graph: sim.graph,
+    playerMessage: 'What happened at Blackfen?'
+  });
+  assert.ok(belligerentPacket.worldContext.territorialTransfersSummary.some(t => t.settlementId === targetId && t.type === 'occupation'));
 
   // 9. Occupy a second holding (ironvale) so we prove ONLY ceded holdings transfer at peace and non-ceded revert
   const secondOcc = establishMilitaryOccupation(sim.state, sim.graph, 'ironvale', 'garamov_domain', {
@@ -225,11 +238,11 @@ test('Peak Master Golden Path: Real MARCH_TO -> Remote Siege Rejection -> Arriva
 });
 
 test('14 Map Lenses & Guided Onboarding Contract Certification', () => {
-  assert.equal(MAP_LENSES.length, 14);
+  assert.equal(MAP_LENSES.length, 16);
   const lensSet = new Set(MAP_LENSES.map(l => l.id));
   const keySet = new Set(MAP_LENSES.map(l => l.key));
-  assert.equal(lensSet.size, 14);
-  assert.equal(keySet.size, 14);
+  assert.equal(lensSet.size, 16);
+  assert.equal(keySet.size, 16);
   for (const lens of MAP_LENSES) {
     assert.ok(MAP_LENS_LEGENDS[lens.id], `Missing legend metadata for lens ${lens.id}`);
   }

@@ -1,15 +1,9 @@
 /**
- * Phase 7.1 — Authoritative Territorial Control, War, Siege, Occupation & Peace Engine
- * (game/territorial-war-engine.js)
+ * @deprecated Legacy territorial warfare helpers retained only for backward-compatible unit exports
+ * (`getSiegeEngineeringSupport`, `autoResolveFieldBattle`). All live campaign sovereignty, war,
+ * siege, occupation, and peace authority resides in `game/territorial-engine.js`.
  *
  * Strictly Pure-2D, zero runtime dependencies, deterministic.
- * Single source of truth for:
- *  - Live settlement & county sovereignty + military occupation (420 counties + 120+ canonical seats)
- *  - Active wars, truces, casus belli, and warscore math
- *  - Deterministic field battle auto-resolution + battleHistory logging
- *  - Siege completion -> occupation/liberation (starvation, negotiated surrender, breach assault)
- *  - Bilateral peace treaties (territorial cession, reparations, vassalage, captive release, white peace, truce locks)
- *  - Holding steward appointments and controlEpoch dirty-region invalidation for TerrainBaker & MapRenderer
  */
 
 import { CANON_SETTLEMENTS, POLITIES } from './canon-data.js';

@@ -439,8 +439,9 @@ a:focus-visible {
   }
 
   body.drawer-open .tutorial-toast {
-    left: calc(238px + min(440px, calc(100vw - 320px)) + 10px);
-    width: min(260px, max(200px, calc(100vw - 1180px)));
+    left: calc(238px + min(440px, calc(100vw - 320px)) + 14px);
+    bottom: 108px;
+    width: min(252px, max(200px, calc(100vw - 1190px)));
   }
 }
 

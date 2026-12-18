@@ -482,7 +482,7 @@ export function declarePolityWar(state, graph, attackerPolityId, defenderPolityI
   return {
     ok: true,
     war,
-    message: `Formal War Declared against ${check.defender.name} (${cb.label}). War ID: ${war.id}.`
+    message: `Formal War Declared against ${check.defender.name} under ${cb.label}.`
   };
 }
 
