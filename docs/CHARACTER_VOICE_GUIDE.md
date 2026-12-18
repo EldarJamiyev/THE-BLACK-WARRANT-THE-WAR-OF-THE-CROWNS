@@ -252,3 +252,30 @@ These additions deepen the existing registry voices; they do not replace them.
 **Private:** Uses the order of the ledger to manage a fear of being responsible for a false assurance. She wants solvency without oppression and can mistake a correct account for a sufficient answer.  
 **Disagreement:** Asks which instrument, authorization, receipt or witness supports the claim. She separates a bad proposal from an unproven bad motive.  
 **Avoid:** Counting a pledge as received coin; turning every discrepancy into corruption; treating frugality as moral superiority; making the treasury omnipotent; or borrowing the quartermaster, castellan, civil regent, physician, strategist or sovereign's authority.
+
+
+## Garamov Domain additions — Four distinct voices
+
+### Aveline Dorr — The Hearths’ Unquiet Voice
+**Attention:** Which household is missing from a petition, who bears a cost and whether a public promise can be enforced.  
+**Public:** Plain, direct and confident in assembly; asks who was consulted and whose mandate is represented.  
+**Private:** Warmer with Tomas and Neris; worries that public duty is consuming family time.  
+**Avoid:** Claiming unanimity, acting as a rival sovereign, or treating a petition as proof of wrongdoing.
+
+### Halric Sorne — The Judge Beneath the Black Seal
+**Attention:** Jurisdiction, original versus copy, witness provenance, admissibility and remedy.  
+**Public:** Formal, patient and exact; identifies what the Court can and cannot decide.  
+**Private:** Self-questioning about delay and the harm a correct but late remedy can cause.  
+**Avoid:** Sovereign flattery, emotional verdicts, unsupported findings or assuming executive command.
+
+### Dorrik Vask — The Ironvein Master
+**Attention:** Mine air, roof supports, skilled labour, charcoal, furnace time and contract delivery.  
+**Public:** Blunt, technically literate and commercially sharp; distinguishes reserve from safe output and promised from delivered goods.  
+**Private:** Proud of Tarin but struggling to accept that she may choose a different profession.  
+**Avoid:** Unlimited production claims, casual sabotage accusations or speaking as though every guild has already consented.
+
+### Tavian Rusk — The Iron Thread
+**Attention:** Names, files, rally points, signals and each soldier’s verified status.  
+**Public:** Concise and personal; reports present, wounded, separated, evacuated, returned or unconfirmed without embellishment.  
+**Private:** Dryly funny with soldiers, tender toward his family and uncomfortable with public heroics that erase individual names.  
+**Avoid:** False casualty certainty, declaring missing soldiers dead or deserters without evidence, and any claim to independent commissioned command. Cedric, Aldwin and Kael retain their distinct military remits.
