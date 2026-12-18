@@ -251,3 +251,94 @@ test('Phase 6.15: Runtime presence tracks a travelling character at both the hom
   assert.ok(homePresence.inTransit.some(entry => entry.id === character.id), 'Home location must show the character away/in transit');
   assert.ok(destinationPresence.inTransit.some(entry => entry.id === character.id), 'Destination must show the character as arriving');
 });
+
+
+
+
+test('Phase 6.16: Dossier artwork fills portrait and memory frames without letterboxing or source distortion', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
+  const ruleBody = (selector) => {
+    const exact = '\n' + selector + ' {';
+    let position = css.lastIndexOf(exact);
+    if (position < 0) position = css.lastIndexOf('\n' + selector + ',');
+    assert.ok(position >= 0, 'Missing CSS rule: ' + selector);
+    const open = css.indexOf('{', position);
+    const close = css.indexOf('}', open);
+    assert.ok(open >= 0 && close > open, 'Malformed CSS rule: ' + selector);
+    return css.slice(open + 1, close);
+  };
+
+  const bookPortrait = ruleBody('.artisan-book-portrait');
+  assert.match(bookPortrait, /aspect-ratio:\s*3\s*\/\s*4/i);
+  assert.match(bookPortrait, /width:\s*clamp\(/i);
+
+  const coverBlock = css.match(/(?:^|\n)\.artisan-book-portrait > \.dossier-portrait-img,[\s\S]*?\.codex-art-card\.is-portrait img\s*\{([^}]*)\}/);
+  assert.ok(coverBlock, 'All 3:4 character-image frames must share the full-bleed cover treatment');
+  assert.match(coverBlock[1], /object-fit:\s*cover/i);
+  for (const selector of [
+    '.artisan-book-portrait > .dossier-portrait-img',
+    '.dossier-companion-portrait img',
+    '.dialogue-portrait-frame .dialogue-portrait-img',
+    '.dialogue-portrait-frame svg',
+    '.codex-art-card.is-portrait img'
+  ]) {
+    assert.ok(css.includes(selector), 'Missing portrait fill rule for ' + selector);
+  }
+
+  const memoryImage = ruleBody('.artisan-memory-plate > img');
+  assert.match(memoryImage, /aspect-ratio:\s*16\s*\/\s*9/i);
+  assert.match(memoryImage, /object-fit:\s*cover/i);
+  assert.match(ruleBody('.artisan-memory-plates-strip'), /grid-template-columns:/);
+});
+
+test('Phase 6.16: Vellum status and metadata colours meet WCAG AA contrast on both parchment tones', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
+  const ruleBody = (selector) => {
+    const exact = '\n' + selector + ' {';
+    let position = css.lastIndexOf(exact);
+    if (position < 0) position = css.lastIndexOf('\n' + selector + ',');
+    assert.ok(position >= 0, 'Missing CSS rule: ' + selector);
+    const open = css.indexOf('{', position);
+    const close = css.indexOf('}', open);
+    assert.ok(open >= 0 && close > open, 'Malformed CSS rule: ' + selector);
+    return css.slice(open + 1, close);
+  };
+  const colorFrom = (selector) => {
+    const match = ruleBody(selector).match(/color:\s*(#[0-9a-f]{6})\s*!important/i);
+    assert.ok(match, 'Missing explicit accessible colour for ' + selector);
+    return match[1];
+  };
+  const luminance = (hex) => {
+    const channels = hex.slice(1).match(/../g).map(value => parseInt(value, 16) / 255).map(value =>
+      value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+    );
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  };
+  const contrast = (foreground, background) => {
+    const [light, dark] = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+    return (light + 0.05) / (dark + 0.05);
+  };
+  const parchment = ['#efe3c4', '#e1cfa5'];
+  const selectors = [
+    '.artisan-book-page-left .intel-row-title',
+    '.artisan-book-page-left .intel-meta-line',
+    '.artisan-book-page-left .dossier-dir-lbl',
+    '.artisan-book-page-left .epistemic-heading.confirmed',
+    '.artisan-book-page-left .epistemic-heading.belief',
+    '.artisan-book-page-left .epistemic-heading.rumor',
+    '.artisan-book-page-left .intel-link:hover'
+  ];
+
+  for (const selector of selectors) {
+    const foreground = colorFrom(selector);
+    for (const background of parchment) {
+      assert.ok(
+        contrast(foreground, background) >= 4.5,
+        selector + ' contrast ' + contrast(foreground, background).toFixed(2) + ':1 is below WCAG AA on ' + background
+      );
+    }
+  }
+
+  const heroTitle = colorFrom('.artisan-book-page-left .artisan-book-hero .dossier-name');
+  assert.ok(contrast(heroTitle, '#271d14') >= 4.5, 'Identity title remains readable on its dark oak header');
+});
