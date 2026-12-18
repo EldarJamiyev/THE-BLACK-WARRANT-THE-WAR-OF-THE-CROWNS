@@ -14,6 +14,7 @@ import { ACADEMY_COMBAT_SKILLS, BLACK_BANNER_QUALIFICATION_FLOOR } from './black
  */
 
 import { CANON_ANCHORS, CANON_SETTLEMENTS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
+import { GARAMOV_FOUR_AUTONOMOUS_AGENT_PROFILES, GARAMOV_FOUR_INITIAL_DIRECTED_EDGES } from './garamov-four-character-canon.js';
 import { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 import {
   REGIONAL_LEADERS_12,
@@ -550,20 +551,9 @@ export const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
       { id: 'wealth', weight: 86, label: 'Prepare only deliverable contract recommendations for Berric Kest' },
       { id: 'loyalty_duty', weight: 84, label: 'Protect company personnel while respecting Berric Kest’s final command authority' }
     ]
-  }
-  ,
-  {
-    id: 'tavian_rusk',
-    polityId: 'garamov_domain',
-    locationId: 'ironvein',
-    traits: { ambition: 42, honor: 82, cruelty: 8, pragmatism: 94, paranoia: 46, piety: 28, martial: 12, diplomacy: 54 },
-    voiceProfile: { register: 'Independent Siege Engineer', cadence: 'Measured, material, explicit about what has not been tested', formality: 'technical_plain', forbiddenTone: 'grand command rhetoric' },
-    goals: [
-      { id: 'survival', weight: 88, label: 'Prevent avoidable structural failure and protect work crews' },
-      { id: 'loyalty_duty', weight: 84, label: 'Make every siege inspection traceable to the four-load method' },
-      { id: 'wealth', weight: 28, label: 'Keep independent engineering work solvent without selling unsafe certification' }
-    ]
   },
+  ...GARAMOV_FOUR_AUTONOMOUS_AGENT_PROFILES
+  ,
   {
     id: 'arven_talm',
     polityId: 'lumenhold',
@@ -695,6 +685,7 @@ export const INITIAL_DIRECTED_EDGES = Object.freeze([
   // Grey Pennon command relationship: Berric retains company command; Deren verifies and recommends.
   { fromId: 'deren_kaust', toId: 'berric_kest', trust: 76, loyalty: 82, affection: 18, respect: 86, fear: 8, rivalry: 6, bondType: 'company_second_in_command', reason: 'Deren is Grey Pennon’s senior contract and muster officer; Berric retains final contract and deployment authority' },
   { fromId: 'berric_kest', toId: 'deren_kaust', trust: 78, loyalty: 70, affection: 18, respect: 84, fear: 6, rivalry: 4, bondType: 'company_commander_muster_steward', reason: 'Berric relies on Deren’s verified muster and contract reviews while retaining command of Grey Pennon' },
+  ...GARAMOV_FOUR_INITIAL_DIRECTED_EDGES,
 
   // New specialist relationships; trust is directed and does not grant command or office.
   { fromId: 'tavian_rusk', toId: 'renna_vale', trust: 62, loyalty: 24, affection: 18, respect: 78, fear: 6, rivalry: 32, bondType: 'engineering_review', reason: 'Structural safety and route urgency require both disciplines.' },

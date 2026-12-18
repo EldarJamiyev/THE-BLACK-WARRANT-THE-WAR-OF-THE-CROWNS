@@ -26,10 +26,10 @@ const APPROVED = Object.freeze([
 ]);
 
 test('the seven approved characters are canonical, unique and cognitively registered', () => {
-  assert.equal(CANON_CHARACTERS.length, 102);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 114);
-  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 114);
-  assert.equal(INDEPENDENT_CAST_4.length, 7);
+  assert.equal(CANON_CHARACTERS.length, 105);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 117);
+  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 117);
+  assert.equal(INDEPENDENT_CAST_4.length, 6);
   for (const expected of APPROVED) {
     const character = CANON_CHARACTERS.find(item => item.id === expected.id);
     assert.ok(character, `Missing canonical character ${expected.id}`);
@@ -57,8 +57,8 @@ test('the seven approved characters are canonical, unique and cognitively regist
 });
 
 test('seven new characters initialize independent memory, schedules and autonomous agent state', () => {
-  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 43);
-  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 43);
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 46);
+  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 46);
   const sim = new GameSimulation({ seed: 20261217 });
   const brain = new CognitiveNPCBrain(sim.state);
   for (const expected of APPROVED) {
@@ -175,7 +175,7 @@ test('each approved character resolves a dedicated protected-set-independent SVG
     ['rellan_quist', 'assets/art/extended/rellan-quist-lantern-broker.svg'],
     ['savin_merrow', 'assets/art/extended/savin-merrow-roadside-annalist.svg'],
     ['deren_kaust', 'assets/art/extended/deren-kaust-contract-captain.svg'],
-    ['tavian_rusk', 'assets/art/extended/tavian-rusk-breach-reader.svg'],
+    ['tavian_rusk', 'assets/art/extended/tavian-rusk.svg'],
     ['arven_talm', 'assets/art/extended/arven-talm-hearth-voice.svg'],
     ['kerran_vale', 'assets/art/extended/kerran-vale-iron-writ.svg']
   ]);

@@ -1,7 +1,8 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
-import { STORY_CARDS, POLITIES, CANON_CHARACTERS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT } from "../game/canon-data.js";
+import { STORY_CARDS, POLITIES, CANON_CHARACTERS, CANON_SETTLEMENTS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT } from "../game/canon-data.js";
+import { DYNASTIES_AND_HOUSES } from "../game/political-registry.js";
 import { ALL_COGNITIVE_NPCS } from "../game/npc-dossiers.js";
 import { AUTONOMOUS_AGENT_PROFILES } from "../game/living-realm.js";
 import { INDEPENDENT_CAST_4 } from "../game/independent-cast.js";
@@ -258,17 +259,31 @@ for (const gf of fs.readdirSync("game").filter(f => f.endsWith(".js"))) {
 const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
 if (!Array.isArray(ext548) || ext548.length !== 1015) fail("Expected 1,015 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
 if (CANON_EXTENDED_STORY_CARD_COUNT !== 1015 || CANON_TOTAL_STORY_CARD_COUNT !== 1025) fail("Canonical Story Card count constants must be 1,015 extended and 1,025 total.");
-if (CANON_CHARACTERS.length !== 102 || ALL_COGNITIVE_NPCS.length !== 114) fail("Expected 102 canonical characters and 114 unified cognitive profiles.");
-if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 114) fail("Unified cognitive character IDs must be unique.");
-if (AUTONOMOUS_AGENT_PROFILES.length !== 43 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 43) fail("Expected 43 unique autonomous Living Realm profiles.");
-if (INDEPENDENT_CAST_4.length !== 7 || new Set(INDEPENDENT_CAST_4.map(character => character.id)).size !== 7) fail("Expected seven unique approved independent characters (legacy export name retained).");
+if (CANON_CHARACTERS.length !== 105 || ALL_COGNITIVE_NPCS.length !== 117) fail("Expected 105 canonical characters and 117 unified cognitive profiles.");
+if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 116) fail("Unified cognitive character IDs must be unique.");
+if (AUTONOMOUS_AGENT_PROFILES.length !== 46 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 46) fail("Expected 46 unique autonomous Living Realm profiles.");
+if (INDEPENDENT_CAST_4.length !== 6 || new Set(INDEPENDENT_CAST_4.map(character => character.id)).size !== 6) fail("Expected six unique approved independent cast entries (legacy export name retained).");
 if (GREY_PENNON_COMPANY.commanderId !== "berric_kest" || GREY_PENNON_COMPANY.contractMusterOfficerId !== "deren_kaust" || GREY_PENNON_COMPANY.hasFixedStandingStrength !== false) fail("Grey Pennon command and no-fixed-strength canon must remain under Berric Kest.");
 if (Object.hasOwn(GREY_PENNON_COMPANY, "enrolledPersonnel")) fail("Grey Pennon must not receive an invented permanent headcount.");
 if (!CANON_CHARACTERS.some(character => character.id === "berric_kest")) fail("Existing Grey Pennon commander Berric Kest must remain canonical.");
-for (const id of ["mara_venn", "rellan_quist", "savin_merrow", "deren_kaust", "tavian_rusk", "arven_talm", "kerran_vale"]) {
+for (const id of ["mara_venn", "rellan_quist", "savin_merrow", "deren_kaust", "tavian_rusk", "arven_talm", "kerran_vale", "aveline_dorr", "halric_sorne", "dorrik_vask"]) {
   if (!CANON_CHARACTERS.some(character => character.id === id)) fail("Missing approved canonical character: " + id);
   if (!AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === id)) fail("Missing approved autonomous profile: " + id);
 }
+for (const id of ["aveline_dorr", "halric_sorne", "dorrik_vask", "tavian_rusk"]) {
+  const character = CANON_CHARACTERS.find(entry => entry.id === id);
+  if (!character) fail("Missing approved Garamov character: " + id);
+  if (!ALL_COGNITIVE_NPCS.some(entry => entry.id === id)) fail("Missing cognitive dossier for Garamov character: " + id);
+  if (!AUTONOMOUS_AGENT_PROFILES.some(entry => entry.id === id)) fail("Missing autonomous agent for Garamov character: " + id);
+  const settlement = CANON_SETTLEMENTS.find(entry => entry.id === character.locationId);
+  if (!settlement?.presentCharacters?.includes(id)) fail("Garamov character is not present at their canonical seat: " + id);
+}
+const tavian = CANON_CHARACTERS.find(entry => entry.id === "tavian_rusk");
+if (tavian.role !== "banner_sergeant_major" || !tavian.specialistDoctrine?.name?.includes("Returning Line")) fail("Tavian Rusk must retain his unique senior NCO Returning Line identity.");
+if (!tavian.officeBoundaries?.includes("Cedric remains operational second-in-command")) fail("Tavian must not displace Cedric’s operational command.");
+const blackBanner = DYNASTIES_AND_HOUSES.find(entry => entry.id === "black_banner_brotherhood");
+if (!blackBanner?.members?.includes("tavian_rusk") || !blackBanner.militaryStrength.includes("1,000 sworn veterans")) fail("Tavian must be on the existing Banner roster without increasing its sworn strength.");
+
 const eldarExtendedCard = ext548[547];
 if (!eldarExtendedCard?.value?.includes("At age thirty-two on Campaign Day 1, Eldar is at Blackthorne Keep")) fail("Eldar Extended Story Card must preserve the Day 1 Blackthorne Keep opening");
 if (eldarExtendedCard.value.includes("also identified in the character record as Eldar Jamiyev") || eldarExtendedCard.value.includes("At the current age of thirty-two, Eldar attends the Great Gathering at Valedorn")) fail("Eldar Extended Story Card contains an unsupported alternate-identity assertion or premature Great Gathering placement");

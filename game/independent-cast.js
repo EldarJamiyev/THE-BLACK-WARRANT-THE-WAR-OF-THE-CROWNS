@@ -1,5 +1,5 @@
 /**
- * Seven approved independent characters (INDEPENDENT_CAST_4 remains the legacy export name).
+ * Six independent cast entries (INDEPENDENT_CAST_4 remains the legacy export name).
  *
  * These people are common-born professionals, not new nobles or faction rulers.
  * Their biographies are established canon; future campaign choices remain open.
@@ -174,42 +174,6 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
     redLines: ['Will not falsify a muster.', 'Will not misrepresent available personnel or supplies.', 'Will not exceed authority delegated by Berric Kest.', 'Will not order deliberate massacre or execution of surrendered wounded prisoners.']
   },
 
-  {
-    id: 'tavian_rusk', art: 'assets/art/extended/tavian-rusk-breach-reader.svg',
-    name: 'Tavian Rusk', title: 'The Breach-Reader · Independent Siege Engineer',
-    age: 53, gender: 'male', polityId: 'garamov_domain', locationId: 'ironvein',
-    role: 'siege_engineer', occupation: 'Independent siege and counter-siege engineer',
-    socialOrigin: 'Common-born quarry and roadwright household',
-    personality: { honour: 82, ambition: 42, cynicism: 58, paranoia: 46, mercy: 62, greed: 16, compactLoyalty: 60 },
-    publicStance: 'Inspects the face, joints, foundation and load path separately. Advises on engineering risk but has no military command.',
-    hiddenThought: 'The wall did not fail where I had marked it. It failed where I had not looked. I will not ask another crew to trust a surface I have not tested.',
-    biography: {
-      birthplace: 'A quarry settlement on the Ironvein road',
-      familyBackground: 'His mother kept the quarry tool account; his father repaired ramps and taught him that every visible support rests on another that may not be visible.',
-      formativeExperiences: [
-        'Learned stone grading, timber bracing, drainage and load measurement in quarry work.',
-        'At the Sallow Gallery, a surface-only inspection missed groundwater beneath a temporary support. A partial collapse injured apprentice Evin, who recovered.',
-        'Tavian accepted responsibility, corrected the inspection record and developed a four-load method: face, joints, foundation and load path.',
-        'His method distinguishes a measured weakness from an unsupported prediction; it cannot guarantee a breach.'
-      ],
-      professionalHistory: 'Independent technical specialist, not a commander. He inspects walls, saps and siege works, reports material requirements and marks uncertainty.',
-      currentSituation: 'Based at Ironvein; appears at a siege only under a written, funded assignment.',
-      ambitions: ['Make certification independent of a patron’s preferred answer.', 'Train apprentices to report uncertainty before a failure.', 'Preserve a record of what was actually tested.'],
-      privateConflict: 'His caution protects crews but can delay a sound decision. He fears one more failure and can seek another measurement when delay itself becomes dangerous.',
-      commandBoundaries: ['No troop, garrison or siege command; cannot initiate a siege.', 'An authorized commander assigns and funds his inspection.', 'His method does not create materials, manpower or guaranteed victory.'],
-      moralBoundaries: ['Will not certify an untested foundation.', 'Will not conceal a structural defect.', 'Will not convert technical advice into an order to sacrifice workers or civilians.']
-    },
-    lifeChronology: [
-      { age: 'Childhood', event: 'Learned quarry measures and ramp repair in a working household.' },
-      { age: 'Early adulthood', event: 'Joined road and fortification crews.' },
-      { age: 'Professional setback', event: 'The Sallow Gallery partial collapse injured Evin; he recovered.' },
-      { age: 'Later service', event: 'Accepted responsibility and created the four-load survey.' },
-      { age: 'Before Campaign Day 1', event: 'Works independently from Ironvein under explicit commissions.' }
-    ],
-    initialRelation: { trust: 58, standing: 60, deterrence: 24 },
-    values: ['Measured foundations', 'Honest uncertainty', 'Worker safety', 'Material provenance'],
-    redLines: ['No untested certification.', 'No concealed defects.', 'No troop command.']
-  },
   {
     id: 'arven_talm', art: 'assets/art/extended/arven-talm-hearth-voice.svg',
     name: 'Arven Talm', title: 'The Hearth Voice · First Light Lay Preacher',

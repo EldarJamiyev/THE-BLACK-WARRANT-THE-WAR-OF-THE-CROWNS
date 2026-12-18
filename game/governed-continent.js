@@ -755,6 +755,13 @@ export function tickGovernedContinentDaily(state, graph = null, _rng = null) {
       }
     }
 
+    // Settlement-local and continent-level ledgers can represent the same institutions.
+    // Synchronize their values explicitly so the relationship survives JSON save/reload,
+    // which intentionally does not preserve shared object identity.
+    if (st?.institutions && typeof st.institutions === 'object' && !Array.isArray(st.institutions)) {
+      for (const inst of rec.institutions) st.institutions[inst.type] = { ...inst };
+    }
+
     const avgInst = rec.institutions.length ? instLocalSum / rec.institutions.length : 74;
     const avgInfra = (rec.infrastructure.roadRepairPct + rec.infrastructure.granaryConditionPct + rec.infrastructure.wallConditionPct + rec.infrastructure.crossingConditionPct) / 4;
     infraSum += avgInfra;

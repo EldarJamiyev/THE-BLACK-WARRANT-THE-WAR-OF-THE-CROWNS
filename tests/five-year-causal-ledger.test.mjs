@@ -326,6 +326,7 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     'Reloaded continuation must consume the same deterministic RNG stream at checkpoint ' + checkpointDay);
   assert.equal(leftDay.checksum, rightDay.checksum,
     'Daily authoritative checksums must agree after reload continuation at checkpoint ' + checkpointDay);
+  const continuationDiff = diffAuthoritativeStates(controlContinuationState, left.state);
   assert.equal(controlDay.checksum, leftDay.checksum,
     'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay
       + ': ' + continuationDiff.summary

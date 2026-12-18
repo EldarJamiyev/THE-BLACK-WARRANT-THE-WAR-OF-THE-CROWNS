@@ -1,7 +1,7 @@
 /**
  * Track D: Illustrated Royal Court & Frontier Dilemma Engine (game/events-deck.js)
  *
- * Provides 515 canon-grounded authored campaign dilemmas, augmented by a separate state-driven procedural engine. Events are triggered by days elapsed, winter/autumn shifts,
+ * Provides 551 canon-grounded campaign dilemmas, augmented by a separate state-driven procedural engine. Events are triggered by days elapsed, winter/autumn shifts,
  * frontier security, elector diplomacy, and espionage hooks. Every choice's `effects` object
  * is the single source of truth that deterministically generates its UI `preview` string.
  */
@@ -55,7 +55,11 @@ const NPC_SHORT_LABELS = {
   othmar_veyrmark: 'Othmar',
   veyra_sorn: 'Veyra Sorn',
   aliya_jamiyeva: 'Aliya',
-  cedric_ravenshield: 'Cedric'
+  cedric_ravenshield: 'Cedric',
+  aveline_dorr: 'Aveline Dorr',
+  halric_sorne: 'Halric Sorne',
+  dorrik_vask: 'Dorrik Vask',
+  tavian_rusk: 'Tavian Rusk'
 };
 
 const STORY_FLAG_LABELS = {

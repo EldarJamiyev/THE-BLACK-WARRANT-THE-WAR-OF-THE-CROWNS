@@ -722,8 +722,13 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     'Reloaded continuation must consume the same deterministic RNG stream at checkpoint ' + checkpointDay);
   assert.equal(leftDay.checksum, rightDay.checksum,
     'Daily authoritative checksums must agree after reload continuation at checkpoint ' + checkpointDay);
+  const continuationDiff = diffAuthoritativeStates(controlContinuationState, left.state);
   assert.equal(controlDay.checksum, leftDay.checksum,
-    'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay);
+    'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay
+      + ': ' + continuationDiff.summary
+      + ' | valueA=' + JSON.stringify(continuationDiff.valueA)
+      + ' | valueB=' + JSON.stringify(continuationDiff.valueB)
+      + ' | divergentDomains=' + continuationDiff.divergentDomains.join(','));
   assert.equal(left.state.meta.lastDailyChecksum, controlContinuationState.meta.lastDailyChecksum,
     'Reloaded continuation must produce the identical subsequent lastDailyChecksum at checkpoint ' + checkpointDay);
   assert.equal(right.state.meta.lastDailyChecksum, controlContinuationState.meta.lastDailyChecksum,
@@ -823,15 +828,12 @@ function runCampaign(seed, policy) {
     assert.ok(campaignRecord.causalDomainChanges[domain] > 0,
       'The live choice transcript must show before/after changes in ' + domain + ' target state.');
   }
-  assert.equal(DILEMMA_EVENTS.length, 539, 'The canonical event ecosystem must contain exactly 539 events.');
-  assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 1617,
-    'The canonical event ecosystem must contain exactly 1,617 choices.');
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 511,
-    'The authored expansion must contain exactly 511 independently playable entries.');
-  assert.equal(AUTHORED_STORY_ARCS.length, 29,
-    'The authored story-arc registry must contain all 29 canonical authored arcs.');
-  assert.equal(STORY_ARC_CHAINS.length, 33,
-    'The story-arc registry must retain four legacy arcs plus all 29 authored arcs.');
+  assert.equal(DILEMMA_EVENTS.length, 551, 'The authored event ecosystem must contain exactly 551 events.');
+  assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 1653,
+    'The authored event ecosystem must contain exactly 1,653 options.');
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 523);
+  assert.equal(AUTHORED_STORY_ARCS.length, 33);
+  assert.equal(STORY_ARC_CHAINS.length, 37);
   for (const chain of AUTHORED_STORY_ARCS) {
     for (let stage = 1; stage <= 3; stage++) {
       assert.ok(campaignRecord.arcStageOutcomes.has(chain.id + ':' + stage),

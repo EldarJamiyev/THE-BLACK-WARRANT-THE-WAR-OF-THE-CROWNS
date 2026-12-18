@@ -43,7 +43,7 @@ test('Peak Six are unique additions to canonical, cognitive, literary and journe
     assert.ok(profile.sceneSeeds.length >= 3);
   }
 
-  assert.equal(ALL_COGNITIVE_NPCS.length, 106);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 116);
   assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 107);
   assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 107);
   assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 107);

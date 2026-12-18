@@ -467,3 +467,21 @@ The histories are pre-campaign and do not establish an Elector vote, authenticat
 **Arc:** overlooked and struggling student → systematic study of why instruction fails → development of individualized correction → First Preceptor of the Domain's principal military academy → tests each candidate against the Seven Measures → refuses premature certification when a vacancy or political need creates pressure → leaves a legacy in the people who attain mastery under his instruction.
 
 **Never:** give Edran sovereign authority, field command, a Banner company, captain-general office or an independent faction. He cannot replace Eldar, Cedric Ravenshield or Kael Draven. Never make him supernatural, immortal, physically unlimited or infallibly able to teach every person to completion. Weak candidates receive a genuine opportunity; time, injury, age, resources and personal choice remain real. Every future sworn Bannerman must independently reach 91/100 in all twelve combat disciplines, pass the separate conduct review, swear the Founding Oath and fill a verified vacancy. The 1,000 Day 1 members are already certified graduates; their names and dates remain unassigned.
+
+---
+
+## Supplementary Garamov Domain character journeys — Volume XXIX
+
+### Aveline Dorr — Speaker of the Seven Hearths
+Aveline’s independent arc centres on the difference between a petition and a mandate, and between a lawful decision and a decision whose burdens are visible to the households affected. She can challenge Eldar publicly without becoming a rival sovereign. Her family—Tomas Rell and Neris Dorr—keeps the cost of public representation present in her private life. Her campaign chain moves from the unitemized winter cart levy through disagreement with Halric over hearing order to a petition calendar. No outcome is predetermined.
+
+### Halric Sorne — First Justiciar
+Halric protects independent adjudication under the Garamov Compact. He distinguishes allegation, admissible evidence, finding and remedy, while confronting the cost of procedural delay. His family includes Liora, Mira and his estranged younger brother Orren. The latter’s prior unlawful animal requisition was adjudicated by a separate bench; Halric did not sit on or influence that case. His three-stage arc addresses survey provenance, interim protection and a reasoned High Court finding. The sovereign cannot dictate the Court’s judgment.
+
+### Dorrik Vask — First Master of the Ironvein Guilds
+Dorrik represents mining, smelting and foundry guild interests, not the Domain treasury or military. His history begins with a safety stoppage at Coldflame Drift and continues through his elected guild office, his marriage to assayist Sella and his daughter Tarin’s wish to become a surveyor. His campaign chain tests safe output, competing military and civilian furnace contracts, and a durable work-and-safety charter. Reserves, safe production, promised output and delivered goods remain separate quantities.
+
+### Tavian Rusk — Sergeant-Major of the Black Banner, Keeper of the Field Roll
+Tavian’s exceptional speciality is field continuity rather than duelling fame: the Returning Line teaches NCOs to anchor at defensible ground, count individual statuses accurately and restore formation and command contact. His Greybridge contribution is bounded to recovering and rejoining a separated rear file; it does not alter the operation’s established casualties or Eldar’s actions. Cedric retains operational second command, Aldwin retains deployment/readiness and Kael retains assault command. Tavian remains part of the existing 1,000 sworn, not an additional billet or unit.
+
+All four have independent goals, voice guidance, four-block daily schedules, autonomous decision profiles and choice-driven three-stage campaign arcs. Family members named in their histories remain authored supporting figures, not automatically registered runtime NPCs.

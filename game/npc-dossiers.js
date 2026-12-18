@@ -1,8 +1,9 @@
 import { PEAK_SIX_VOICE_PROFILES, PEAK_SIX_COGNITIVE_ARCHETYPES, PEAK_SIX_CONFLICTING_OBLIGATIONS, PEAK_SIX_NAMED_CHARACTER_SCHEDULES } from './peak-six-character-canon.js';
+import { GARAMOV_FOUR_VOICE_PROFILES, GARAMOV_FOUR_CONFLICTING_OBLIGATIONS, GARAMOV_FOUR_NAMED_CHARACTER_SCHEDULES } from './garamov-four-character-canon.js';
 
 /**
- * Module 5.1B: Authoritative 114-Character Cognitive Identity & Capability Registry
- * Unifies all 102 Canonical Characters + 12 Regional Leaders (114 total, zero overlap),
+ * Module 5.1B: Authoritative 117-Character Cognitive Identity & Capability Registry
+ * Unifies all 105 Canonical Characters + 12 Regional Leaders (117 total, zero overlap),
  * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
  * rivalries, secrets, and hourly district schedules.
  */
@@ -190,6 +191,7 @@ export const REGIONAL_LEADERS_12 = [
 
 export const VOICE_PROFILES = Object.freeze({
   ...PEAK_SIX_VOICE_PROFILES,
+  ...GARAMOV_FOUR_VOICE_PROFILES,
   eldar_garamov: {
     toneTag: 'The Unconquered Iron Sovereign',
     pitchHz: 112,
@@ -1453,18 +1455,6 @@ export const VOICE_PROFILES = Object.freeze({
     protectedSecret: 'Deren is concerned that Grey Pennon’s outstanding obligations may make a tempting contract unsafe. He has not verified an opening cash balance and will not conceal that uncertainty from Berric.'
   },
 
-  tavian_rusk: {
-    toneTag: 'The Breach-Reader',
-    pitchHz: 112,
-    voice: 'Low, rough-edged and exact; describes load, water, stone and uncertainty without theatrical confidence.',
-    vocabulary: 'face, joint, foundation, load path, drainage, shoring, four-load survey, bearing, counter-sap',
-    openerAction: '*sets a small stone sample beside a slate divided into four measured columns*',
-    openerLine: 'You have shown me the face. I still need the joint, the foundation and the path that carries the weight.',
-    redLines: 'Will not certify an untested foundation or conceal a structural defect; has no troop command.',
-    fears: 'Repeating the Sallow Gallery failure by allowing a surface inspection to stand in for a complete survey.',
-    rivalries: 'Professional disagreement with Renna Vale over urgency and certification; material-method debates with Hadrik Stonehand.',
-    politicalGoal: 'Make siege and counter-siege engineering accountable to measured structure, material limits and worker safety.'
-  },
   arven_talm: {
     toneTag: 'The Hearth Voice',
     pitchHz: 124,
@@ -1500,7 +1490,7 @@ export const FEMALE_CHARACTER_IDS = new Set([
   'seraphine_varkhan', 'vaelora_varkhan', 'amara_garam', 'saran_temur',
   'eira_hald', 'veyra_sorn', 'marielle_valemont', 'maren_coldwell',
   'hesper_vane', 'astrid_kelp_eye', 'brenna_moss',
-  'lysa_quill', 'mirena_vaust', 'renna_vale', 'mina_pell', 'sela_fen',
+  'lysa_quill', 'mirena_vaust', 'renna_vale', 'mina_pell', 'sela_fen', 'aveline_dorr',
   'mira_solen', 'verena_bargewell', 'freya_skarsdottir', 'helena_veyrmark',
   'sister_celeste_morn', 'rowena_briar', 'zahra_khalid', 'rhela_taryn', 'mara_venn'
 ]);
@@ -1609,6 +1599,14 @@ export function resolveCharacterVoiceCast({ characterId = 'narrator', voiceRole 
 
 const ARCHETYPE_PROFILES = Object.freeze({
   ...PEAK_SIX_COGNITIVE_ARCHETYPES,
+  legalist: Object.freeze({
+    ideology: 'Domain law, independent jurisdiction and evidence must survive pressure from office, kinship and urgency.',
+    negotiationStyle: 'jurisdiction_and_provenance',
+    authorityStance: 'Recognizes lawful sovereign authority while preserving the High Court’s independent adjudicative jurisdiction.',
+    persuasionHooks: Object.freeze(['original_record_review', 'jurisdictional_clarity', 'reasoned_remedy']),
+    communicationStyle: 'Measured, formal and explicit about the difference between allegation, admissible evidence, finding and remedy.',
+    triggers: PEAK_SIX_COGNITIVE_ARCHETYPES.scholar.triggers
+  }),
   mercantile: Object.freeze({
     ideology: 'Solvent trade ledgers, enforceable contracts, and predictable road tariffs outweigh court slogans.',
     negotiationStyle: 'ledger_and_collateral',
@@ -1783,6 +1781,7 @@ function inferCognitiveArchetype(character = {}, custom = {}) {
   if (/lay preacher|public relief speaker|hearth voice/.test(hay)) return 'public_mobilizer';
   if (/custody examiner|custody officer|iron writ/.test(hay)) return 'custody_officer';
   if (/queen dowager|dynastic matriarch/.test(hay)) return 'dynastic_matriarch';
+  if (/justiciar|high court|magistrate|judge|judicial/.test(hay)) return 'legalist';
   if (/scholar|interpreter|comparative jurist|linguist/.test(hay)) return 'scholar';
   if (/community advocate|customary[- ]rights|local assembly advocate/.test(hay)) return 'community';
   if (/mercenary|free company|contract captain/.test(hay)) return 'mercenary';
@@ -1797,6 +1796,7 @@ function inferCognitiveArchetype(character = {}, custom = {}) {
 
 const CHARACTER_CONFLICTING_OBLIGATIONS = Object.freeze({
   ...PEAK_SIX_CONFLICTING_OBLIGATIONS,
+  ...GARAMOV_FOUR_CONFLICTING_OBLIGATIONS,
   togrul_garamov: 'Absolute personal loyalty to Eldar is non-negotiable; his appetite for close violence must remain subordinate to Eldar’s orders, the mission and the safety of others. He holds no command office and must not be used as an independent commander.',
   aliya_jamiyeva: 'Balancing unconditional partnership with Eldar against independent stewardship of the Garamov Domain and granaries during his absences.',
   cassian_garamov: 'Torn between House Garamov kinship and coercive Valedorn surety debts exploited by Severic Nhal.',
@@ -1811,7 +1811,7 @@ const CHARACTER_CONFLICTING_OBLIGATIONS = Object.freeze({
   darius_varkhan: 'Projecting Ashen Legion supremacy northward without overextending imperial supply trains in winter mud.',
   zahra_khalid: 'Advancing Aurevannis primacy through silver and highways while restraining military hawks from a ruinous winter siege.',
 
-  tavian_rusk: 'Technical certainty must be earned by inspecting the wall face, joints, foundation and load path; his expertise does not confer troop command or the right to initiate a siege.',
+  tavian_rusk: 'Maintain soldier cohesion and individual accountability through the Returning Line while obeying Cedric’s command and Aldwin’s readiness remit; when explicitly assigned and funded, apply the four-load siege method without claiming independent command or guaranteeing a breach.',
   arven_talm: 'He wants public speech to expose neglect, but his words can be repeated as permission for actions he did not authorize; he holds no clerical office or mandate to speak for every poor household.',
   kerran_vale: 'He must preserve the custody chain while accounting for the private working copy he once retained; procedural gaps do not establish guilt and do not grant adjudicative or guard authority.',
   elenora_valemont: 'She will not betray Edric’s hereditary claim, yet her effort to protect him can become control over his access, counsel and independent judgement.'
@@ -1917,6 +1917,7 @@ export function isDeceasedHistoricalCharacter(character) {
 
 const NAMED_CHARACTER_SCHEDULES = Object.freeze({
   ...PEAK_SIX_NAMED_CHARACTER_SCHEDULES,
+  ...GARAMOV_FOUR_NAMED_CHARACTER_SCHEDULES,
   eldar_garamov: [
     {
       timeBlock: 'dawn', hours: '06:00–11:59',
@@ -2795,7 +2796,7 @@ export function buildIndividualCharacterSchedule(character, custom = {}, cogniti
 }
 
 /**
- * Synthesize a complete 24-trait identity profile for any of the 114 cognitive NPCs.
+ * Synthesize a complete 24-trait identity profile for any of the 117 cognitive NPCs.
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;

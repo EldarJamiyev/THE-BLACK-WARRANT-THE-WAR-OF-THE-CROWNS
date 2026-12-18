@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640" role="img" aria-labelledby="title desc">
+<title id="title">Dorrik Vask, First Master of the Ironvein Guilds</title><desc id="desc">Portrait of a broad-shouldered foundry guildmaster in a leather apron with forge light and ironwork behind him.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#4c342b"/><stop offset=".52" stop-color="#25282a"/><stop offset="1" stop-color="#0e171a"/></linearGradient>
+ <radialGradient id="fire"><stop stop-color="#f1a44f" stop-opacity=".9"/><stop offset=".45" stop-color="#b95424" stop-opacity=".5"/><stop offset="1" stop-color="#b95424" stop-opacity="0"/></radialGradient>
+ <linearGradient id="leather" x2="0.7" y2="1"><stop stop-color="#946747"/><stop offset="1" stop-color="#3c2d26"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#d8a783"/><stop offset="1" stop-color="#8b5944"/></linearGradient>
+ <linearGradient id="hair" x2="0" y2="1"><stop stop-color="#5d5145"/><stop offset="1" stop-color="#211f1d"/></linearGradient>
+</defs>
+<rect width="512" height="640" fill="url(#bg)"/><ellipse cx="256" cy="275" rx="250" ry="250" fill="url(#fire)"/>
+<path d="M36 640V192H91V640M421 640V192H476V640" fill="#151a1a" stroke="#8a6a4a" stroke-width="8"/>
+<path d="M66 256H446M66 290H446" stroke="#9e633b" stroke-width="8" opacity=".65"/><path d="M88 256L130 208 172 256 214 208 256 256 298 208 340 256 382 208 424 256" fill="none" stroke="#c0783c" stroke-width="9" opacity=".7"/>
+<path d="M42 640Q67 458 140 414L191 386H321L372 414Q445 458 470 640Z" fill="#273034" stroke="#8b6a4b" stroke-width="5"/>
+<path d="M182 383L256 468 330 383 373 640H139Z" fill="url(#leather)"/>
+<path d="M152 222Q140 97 256 72Q370 97 360 226L351 344Q337 413 256 424Q175 413 161 344Z" fill="url(#hair)"/>
+<path d="M171 217Q174 127 256 116Q338 126 341 217L331 315Q318 382 256 392Q194 382 181 315Z" fill="url(#skin)"/>
+<path d="M157 221Q131 145 171 96Q210 46 272 65Q347 77 364 143L355 245 335 196Q314 156 274 142Q222 168 177 156Z" fill="url(#hair)"/>
+<path d="M176 242Q203 225 235 244M278 244Q310 225 337 242" fill="none" stroke="#46352f" stroke-width="11" stroke-linecap="round"/>
+<path d="M184 266Q211 281 238 267M274 267Q301 281 328 266" fill="none" stroke="#342a27" stroke-width="6"/><ellipse cx="211" cy="270" rx="6" ry="8" fill="#282a27"/><ellipse cx="301" cy="270" rx="6" ry="8" fill="#282a27"/>
+<path d="M256 266L246 313 263 316" fill="none" stroke="#875a43" stroke-width="6" stroke-linecap="round"/>
+<path d="M192 335Q203 310 227 325Q256 340 285 325Q309 310 320 335Q311 393 256 400Q201 393 192 335Z" fill="url(#hair)"/>
+<path d="M210 348Q256 366 302 348" fill="none" stroke="#ac7655" stroke-width="5"/>
+<path d="M210 390Q256 417 302 390L313 436Q256 461 199 436Z" fill="#9d6a50"/>
+<path d="M109 461Q159 430 202 423L256 486 310 423Q353 430 403 461L437 640H75Z" fill="#343a3a"/>
+<path d="M158 447L256 504 354 447 383 640H129Z" fill="url(#leather)" stroke="#c18b55" stroke-width="6"/>
+<path d="M194 462L256 517 318 462" fill="none" stroke="#d0a06a" stroke-width="6"/><path d="M226 512V640M286 512V640" stroke="#2a2622" stroke-width="6"/>
+<path d="M158 543H354M147 577H365" stroke="#b07c4d" stroke-width="5"/>
+<circle cx="386" cy="486" r="25" fill="#b96d35" stroke="#edb66c" stroke-width="6"/><circle cx="386" cy="486" r="10" fill="#f5d18a"/>
+<path d="M386 450V422M386 522V550" stroke="#c78a50" stroke-width="5"/>
+<path d="M32 120L62 90 92 120 62 150Z" fill="#b7713d" opacity=".5"/><path d="M420 92L451 61 482 92 451 123Z" fill="#b7713d" opacity=".5"/>
+</svg>
