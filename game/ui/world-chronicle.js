@@ -61,6 +61,7 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
                 <span class="intel-rel-tag ${activeFormalWar ? 'intel-rel-reported' : 'intel-rel-confirmed'}">${esc(status)}</span>
               </div>
               <p class="intel-note" style="margin:5px 0">${esc(campaign.theatre || '')}</p>
+              <p class="intel-note" style="margin:5px 0"><strong>Field force:</strong> ${esc(campaign.opposingForce || 'No field force recorded yet.')}</p>
               <p class="chronicle-entry-text" style="margin:5px 0">${esc(campaign.cause || '')}</p>
               <div class="kv-row"><span>Belligerents / parties</span><strong>${esc((campaign.belligerents || []).join(' · '))}</strong></div>
               <div class="kv-row"><span>Named leaders</span><strong>${esc((campaign.leaders || []).join(' · '))}</strong></div>
