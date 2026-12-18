@@ -299,7 +299,7 @@ function readFinite(record, field) {
 export function captureAuthoredEventOutcome(state, profile) {
   const livingRealm = state?.livingRealm || {};
   const generatedDynamics = livingRealm.generatedTerritorialOverrides?.[profile?.settlementId]?.localDynamics || null;
-  const settlement = livingRealm.settlementStates?.[profile?.settlementId] || generatedDynamics || null;
+  const settlement = generatedDynamics || livingRealm.settlementStates?.[profile?.settlementId] || null;
   const polity = livingRealm.polityPolitics?.[profile?.polityId] || null;
   const generatedGovernance = generatedDynamics ? {
     authority: generatedDynamics.authority,
