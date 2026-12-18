@@ -1,0 +1,198 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { GameSimulation } from '../game/engine-core.js';
+import {
+  ACADEMY_COMBAT_SKILLS,
+  ACADEMY_MEASURES,
+  BLACK_BANNER_QUALIFICATION_FLOOR,
+  BLACKTHORNE_ACADEMY,
+  ACADEMY_HEADMASTER,
+  createInitialAcademyState,
+  enrollAcademyCandidate,
+  tickAcademyWeekly,
+  examineAcademyCandidate,
+  swearAcademyOath,
+  inductAcademyGraduate,
+  getAcademyQualification
+} from '../game/blackthorne-academy.js';
+import { createInitialLogisticsState, reconcileBlackBannerCompanies } from '../game/logistics.js';
+import { CANON_CHARACTERS, resolveCharacterIllustratedArt } from '../game/canon-data.js';
+import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossiers.js';
+import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
+import { renderDrawerContent } from '../game/ui-drawers.js';
+import { LEFT_DRAWERS } from '../game/ui-chrome.js';
+
+test('Blackthorne Academy, Edran Thalen and the 91+ standard are canonical and discoverable', () => {
+  assert.equal(BLACKTHORNE_ACADEMY.locationId, 'blackthorne_ward');
+  assert.equal(BLACKTHORNE_ACADEMY.headmasterId, 'edran_thalen');
+  assert.equal(BLACKTHORNE_ACADEMY.openingCertifiedSworn, 1000);
+  assert.equal(ACADEMY_HEADMASTER.ageAtCampaignStart, 56);
+  assert.equal(ACADEMY_MEASURES.length, 7);
+  assert.equal(ACADEMY_COMBAT_SKILLS.length, 12);
+  assert.equal(BLACK_BANNER_QUALIFICATION_FLOOR, 91);
+
+  const character = CANON_CHARACTERS.find(entry => entry.id === 'edran_thalen');
+  const npc = ALL_COGNITIVE_NPCS.find(entry => entry.id === 'edran_thalen');
+  assert.ok(character, 'Edran must be in the canonical character registry');
+  assert.ok(npc, 'Edran must be in the cognitive NPC registry');
+  assert.equal(character.name, 'Master Edran Thalen');
+  assert.equal(character.role, 'academy_headmaster');
+  assert.equal(character.locationId, 'blackthorne_ward');
+  assert.equal(resolveCharacterIllustratedArt(character), 'assets/art/extended/edran-thalen.svg');
+
+  const literary = getCharacterLiteraryProfile('edran_thalen');
+  assert.ok(literary);
+  assert.match(literary.narrativeFunction, /teacher/i);
+  assert.ok(literary.canonBoundaries.some(line => /91\/100/.test(line)));
+  const dossier = getFullCharacterProfile(character);
+  assert.equal(dossier.dailySchedule.length, 4);
+  assert.equal(dossier.dailySchedule[0].locationId, 'blackthorne_ward');
+  assert.match(dossier.dailySchedule[0].activity, /Seven Courts/);
+
+  assert.ok(LEFT_DRAWERS.some(drawer => drawer.id === 'academy'));
+  const sim = new GameSimulation({ seed: 9101 });
+  const html = renderDrawerContent('academy', sim);
+  assert.match(html, /Blackthorne Academy of Arms and Service/i);
+  assert.match(html, /Master Edran Thalen/);
+  assert.match(html, /Measure VII/);
+  assert.match(html, /91\/100/);
+  assert.match(html, /Hall of the Black Standard/);
+});
+
+test('a weak recruit can reach the full standard through the Seven Measures, examination and oath', () => {
+  const academy = createInitialAcademyState();
+  const enrollment = enrollAcademyCandidate(academy, {
+    name: 'Aven Rook',
+    day: 1,
+    rng: () => 0
+  });
+  assert.equal(enrollment.ok, true);
+  const candidate = enrollment.candidate;
+  assert.ok(ACADEMY_COMBAT_SKILLS.every(skill => candidate.skills[skill.id] === 5));
+  assert.equal(candidate.measureIndex, 1);
+  assert.equal(candidate.status, 'training');
+
+  let weeks = 0;
+  while (weeks < 420 && candidate.status === 'training') {
+    const pulse = tickAcademyWeekly(academy, 100000, (weeks + 1) * 7);
+    assert.equal(pulse.ok, true);
+    assert.ok(pulse.costSM > 0);
+    weeks++;
+  }
+  assert.equal(candidate.status, 'ready_for_exam', 'the lowest valid starting score must be trainable to completion');
+  assert.ok(candidate.trainingWeeks >= 400 && candidate.trainingWeeks <= 420);
+  assert.ok(ACADEMY_COMBAT_SKILLS.every(skill => candidate.skills[skill.id] >= BLACK_BANNER_QUALIFICATION_FLOOR));
+  assert.equal(getAcademyQualification(candidate).qualified, true);
+  assert.equal(candidate.integratedWeeks, 8);
+
+  const firstSkill = ACADEMY_COMBAT_SKILLS[0].id;
+  candidate.skills[firstSkill] = 90.99;
+  const rejected = examineAcademyCandidate(academy, candidate.id, 4000);
+  assert.equal(rejected.ok, false, 'a single sub-threshold discipline must fail even if all other skills exceed 91');
+  assert.equal(rejected.deficits.length, 1);
+  assert.equal(candidate.status, 'ready_for_exam');
+
+  candidate.skills[firstSkill] = 91;
+  const passed = examineAcademyCandidate(academy, candidate.id, 4001);
+  assert.equal(passed.ok, true);
+  assert.equal(candidate.status, 'qualified');
+  assert.equal(candidate.examination.passed, true);
+
+  const oath = swearAcademyOath(academy, candidate.id, 4002);
+  assert.equal(oath.ok, true);
+  assert.equal(candidate.status, 'oath_sworn');
+  assert.equal(candidate.oathAccepted, true);
+});
+
+test('Academy training pauses without funding and never manufactures sworn strength', () => {
+  const academy = createInitialAcademyState();
+  const enrolled = enrollAcademyCandidate(academy, { name: 'Beren Vale', rng: () => 0.25 });
+  assert.equal(enrolled.ok, true);
+  const candidate = enrolled.candidate;
+  const before = { ...candidate.skills };
+  const pulse = tickAcademyWeekly(academy, 0, 7);
+  assert.equal(pulse.ok, false);
+  assert.equal(pulse.costSM, 0);
+  assert.deepEqual(candidate.skills, before);
+  assert.equal(candidate.trainingWeeks, 0);
+  assert.equal(academy.totalTrainingExpenditureSM, 0);
+
+  const logistics = createInitialLogisticsState();
+  const bb = logistics.blackBanner;
+  bb.permanentDeaths = 1;
+  reconcileBlackBannerCompanies(bb);
+  assert.equal(bb.totalSworn, 999);
+  assert.equal(candidate.status, 'training');
+  assert.equal(bb.totalSworn, 999, 'enrolment and training never change the sworn establishment');
+});
+
+test('only an oath-sworn graduate can fill one authenticated vacancy; the 1,000 cap is absolute', () => {
+  const academy = createInitialAcademyState();
+  const enrolled = enrollAcademyCandidate(academy, { name: 'Cadan Merrow', rng: () => 0 });
+  assert.equal(enrolled.ok, true);
+  const candidate = enrolled.candidate;
+  candidate.status = 'ready_for_exam';
+  candidate.measureIndex = ACADEMY_MEASURES.length;
+  for (const skill of ACADEMY_COMBAT_SKILLS) candidate.skills[skill.id] = 91;
+  assert.equal(examineAcademyCandidate(academy, candidate.id, 30).ok, true);
+  assert.equal(swearAcademyOath(academy, candidate.id, 31).ok, true);
+
+  const fullLogistics = createInitialLogisticsState();
+  const full = fullLogistics.blackBanner;
+  const noVacancy = inductAcademyGraduate(academy, candidate.id, full, 32);
+  assert.equal(noVacancy.ok, false);
+  assert.equal(full.totalSworn, 1000);
+
+  full.permanentDeaths = 1;
+  reconcileBlackBannerCompanies(full);
+  assert.equal(full.totalSworn, 999);
+  const inducted = inductAcademyGraduate(academy, candidate.id, full, 33);
+  assert.equal(inducted.ok, true);
+  reconcileBlackBannerCompanies(full);
+  assert.equal(full.totalSworn, 1000);
+  assert.equal(full.permanentDeaths, 0);
+  assert.equal(full.fieldBillets, 800);
+  assert.equal(full.centralCadre, 200);
+  assert.equal(full.companies.reduce((sum, company) => sum + company.sworn, 0), 800);
+  assert.equal(candidate.status, 'sworn');
+  assert.equal(academy.graduates.length, 1);
+
+  const second = enrollAcademyCandidate(academy, { name: 'Darin Holt', rng: () => 0 });
+  assert.equal(second.ok, true);
+  const blocked = inductAcademyGraduate(academy, second.candidate.id, full, 34);
+  assert.equal(blocked.ok, false, 'an unqualified, un-oathed candidate cannot enter the Brotherhood');
+  assert.equal(full.totalSworn, 1000);
+});
+
+test('campaign commands, weekly cost, drawer and save restoration preserve Academy state', () => {
+  const sim = new GameSimulation({ seed: 9102 });
+  assert.equal(sim.state.academy.openingRegister.certifiedSwornAtCampaignStart, 1000);
+  assert.equal(sim.state.logistics.blackBanner.totalSworn, 1000);
+
+  const applied = sim.executeCommand({ type: 'ENROLL_ACADEMY_CANDIDATE', name: 'Edrin Moss' });
+  assert.equal(applied, true);
+  const candidate = sim.state.academy.candidates.find(entry => entry.name === 'Edrin Moss');
+  assert.ok(candidate);
+
+  const initialSpent = sim.state.academy.totalTrainingExpenditureSM;
+  for (let hour = 0; hour < 168; hour++) sim.stepHour();
+  assert.equal(candidate.trainingWeeks, 1);
+  assert.equal(sim.state.academy.weeksOperated, 1);
+  assert.ok(sim.state.academy.totalTrainingExpenditureSM > initialSpent);
+  assert.equal(sim.state.logistics.blackBanner.totalSworn, 1000);
+
+  const snapshot = sim.exportSnapshot();
+  const restored = new GameSimulation({ seed: 9102 });
+  assert.equal(restored.loadFromSnapshot(snapshot), true);
+  assert.deepEqual(restored.state.academy.candidates, sim.state.academy.candidates);
+  assert.equal(restored.state.academy.totalTrainingExpenditureSM, sim.state.academy.totalTrainingExpenditureSM);
+
+  const legacy = JSON.parse(sim.toJSON());
+  delete legacy.academy;
+  const legacyRestored = new GameSimulation({ seed: 9102 });
+  assert.equal(legacyRestored.loadFromSnapshot(legacy), true);
+  assert.equal(legacyRestored.state.academy.openingRegister.certifiedSwornAtCampaignStart, 1000);
+  assert.equal(legacyRestored.state.academy.candidates.length, 0);
+  assert.equal(legacyRestored.state.logistics.blackBanner.totalSworn, 1000);
+});
