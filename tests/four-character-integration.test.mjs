@@ -182,7 +182,7 @@ test('the eleven supplied JPG portraits are the canonical main images across gam
     ['savin_merrow', 'assets/art/characters/SAVIN MERROW — “THE ROADSIDE ANNALIST”.jpg'],
     ['tavren_sarven', 'assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg'],
     ['edran_sarven', 'assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg'],
-    ['deren_kaust', 'assets/art/extended/deren-kaust-contract-captain.svg']
+    ['deren_kaust', 'assets/art/characters/DEREN KAUST — “THE MUSTER STEWARD”.jpg']
   ]);
   for (const [id, path] of expected) {
     const character = CANON_CHARACTERS.find(item => item.id === id);

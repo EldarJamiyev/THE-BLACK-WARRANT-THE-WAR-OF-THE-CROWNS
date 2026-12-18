@@ -1,6 +1,7 @@
 import { esc } from '../ui-chrome.js';
+import { getCharacterPortraitMarkup } from '../canon-data.js';
 import {
-  DEEP_REACH_NODES, DEEP_REACH_CASTES,
+  KORVIN_VARGA_CHARACTER, DEEP_REACH_NODES, DEEP_REACH_CASTES,
   DEEP_REACH_FIVE_MEASURES, DEEP_REACH_TACTICAL_RULES,
   ensureDeepReachState
 } from '../deep-reach.js';
@@ -11,6 +12,7 @@ const fmt = value => Math.max(0, Number(value) || 0).toLocaleString();
 export function renderDeepReachDrawerHTML(sim) {
   const root = sim?.state || {};
   const state = ensureDeepReachState(root.deepReach);
+  const korvinPortrait = getCharacterPortraitMarkup(KORVIN_VARGA_CHARACTER, 'portrait-dossier');
   const layerRows = state.layers.map((layer, index) => `
     <div class="dr-layer">
       <div class="dr-layer-head"><b>${esc(layer.name)}</b><span>${pct(layer.surveyPct)}% surveyed</span></div>
@@ -55,6 +57,11 @@ export function renderDeepReachDrawerHTML(sim) {
     .dr-stat b{display:block;color:#e4c78e;font-size:17px;font-variant-numeric:tabular-nums}
     .dr-stat span{display:block;color:#a99b84;font-size:9px;text-transform:uppercase;letter-spacing:.6px;margin-top:3px}
     .dr-panel h3{margin:0 0 9px;color:#d8bd89;font:16px Georgia,serif}
+    .dr-identity{display:grid;grid-template-columns:minmax(112px,156px) minmax(0,1fr);gap:12px;align-items:start;margin-bottom:12px}
+    .dr-portrait{aspect-ratio:3/4;overflow:hidden;border:1px solid #8b7047;border-radius:5px;background:#171715;box-shadow:0 4px 13px rgba(0,0,0,.28)}
+    .dr-portrait img{display:block;width:100%;height:100%;object-fit:cover}
+    .dr-identity-copy{min-width:0}
+    @media(max-width:520px){.dr-identity{grid-template-columns:94px minmax(0,1fr);gap:9px}}
     .dr-note{border-left:3px solid #a88a52;background:#2b261d;padding:9px 11px;color:#c6b89f;font-size:11px;line-height:1.5}
     .dr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
     .dr-layer,.dr-node,.dr-item{background:#1d1b18;border:1px solid #40392e;border-radius:4px;padding:9px;margin-bottom:6px}
@@ -87,8 +94,15 @@ export function renderDeepReachDrawerHTML(sim) {
       <div class="dr-stat"><b>${pct(state.infrastructure.structuralIntegrityPct)}%</b><span>Structural integrity</span></div>
     </div>
     <section class="dr-panel">
-      <h3>Korvin Varga — “The Frost-Ledger”</h3>
-      <p class="dr-sub">Age 49 at campaign opening · Former Ironvale Chief Sub-Surface Cartographer · Operational ruler of the Deep Reach.</p>
+      <div class="dr-identity" data-testid="korvin-varga-portrait">
+        <div class="dr-portrait">${korvinPortrait}</div>
+        <div class="dr-identity-copy">
+          <div class="dr-kicker">Operational ruler · Accountable to the Sovereign</div>
+          <h3>Korvin Varga — “The Frost-Ledger”</h3>
+          <p class="dr-sub">Age 49 at campaign opening · Former Ironvale Chief Sub-Surface Cartographer · Operational ruler of the Deep Reach.</p>
+          <p class="dr-sub">He administers the network; Eldar Garamov retains ultimate sovereign authority.</p>
+        </div>
+      </div>
       <div class="dr-two">
         <div class="dr-item"><b>Authority</b><p>Eldar Garamov → Korvin Varga → Five Measures → Sector Wardens → criminal houses and work organizations. Korvin cannot command the Black Banner, Domain forces or sovereign institutions.</p></div>
         <div class="dr-item"><b>Doctrine</b><p>Records before claims; verified routes before movement; finite reserves before promises. Korvin has the most complete modern survey, not a complete map.</p></div>

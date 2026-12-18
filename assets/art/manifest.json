@@ -1,9 +1,9 @@
 {
   "version": "4.0.0",
-  "description": "Complete catalog of 240 protected original JPG/JPEG character, location and faction artworks plus 77 derived WebP variants. Eleven supplemental JPG character profile portraits and four supplemental SVG character portraits are indexed separately and are not counted in protected raster totals.",
+  "description": "Complete catalog of 240 protected original JPG/JPEG character, location and faction artworks plus 77 derived WebP variants. Thirteen supplemental JPG character profile portraits and four supplemental SVG character portraits are indexed separately and are not counted in protected raster totals.",
   "totals": {
     "originalArtworks": 240,
-    "jpg": 252,
+    "jpg": 254,
     "characters": 108,
     "locations": 123,
     "factions": 9,
@@ -17,7 +17,7 @@
     "missingDedicatedSettlementPlates": [
       "saints_rest"
     ],
-    "supplementalCharacterProfilePortraits": 11
+    "supplementalCharacterProfilePortraits": 13
   },
   "characters": {
     "abbess-celeste-morn": {
@@ -1127,6 +1127,14 @@
     "edran-sarven-heir-two-fires": {
       "title": "Edran Sarven — The Heir of Two Fires",
       "path": "assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg"
+    },
+    "korvin-varga-frost-ledger": {
+      "title": "Korvin Varga — The Frost-Ledger",
+      "path": "assets/art/characters/KORVIN VARGA — “THE FROST-LEDGER”.jpg"
+    },
+    "deren-kaust-muster-steward": {
+      "title": "Deren Kaust — The Muster Steward",
+      "path": "assets/art/characters/DEREN KAUST — “THE MUSTER STEWARD”.jpg"
     }
   }
 }

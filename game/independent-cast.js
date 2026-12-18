@@ -132,7 +132,7 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
   },
   {
     id: 'deren_kaust',
-    art: 'assets/art/extended/deren-kaust-contract-captain.svg',
+    art: 'assets/art/characters/DEREN KAUST — “THE MUSTER STEWARD”.jpg',
     name: 'Deren Kaust',
     title: 'The Muster Steward · Grey Pennon Second-in-Command',
     age: 40,

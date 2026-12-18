@@ -2943,6 +2943,8 @@ export function svgToDataUri(svgMarkup) {
 }
 
 export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
+  korvin_varga: 'assets/art/characters/KORVIN VARGA — “THE FROST-LEDGER”.jpg',
+  deren_kaust: 'assets/art/characters/DEREN KAUST — “THE MUSTER STEWARD”.jpg',
   kerran_vale: 'assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg',
   arven_talm: 'assets/art/characters/ARVEN TALM — “THE HEARTH VOICE”.jpg',
   mara_venn: 'assets/art/characters/MARA VENN — “THE GRAIN MEASURE”.jpg',
@@ -3048,7 +3050,9 @@ const CHARACTER_PORTRAITS_WITHOUT_DERIVED_THUMBS = new Set([
   EXTENDED_CHARACTER_PORTRAITS.rellan_quist,
   EXTENDED_CHARACTER_PORTRAITS.savin_merrow,
   EXTENDED_CHARACTER_PORTRAITS.tavren_sarven,
-  EXTENDED_CHARACTER_PORTRAITS.edran_sarven
+  EXTENDED_CHARACTER_PORTRAITS.edran_sarven,
+  EXTENDED_CHARACTER_PORTRAITS.korvin_varga,
+  EXTENDED_CHARACTER_PORTRAITS.deren_kaust
 ]);
 
 export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img') {

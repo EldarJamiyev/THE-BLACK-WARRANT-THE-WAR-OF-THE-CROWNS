@@ -6,6 +6,8 @@ import {
   findDeepReachRoute, tickDeepReachDaily, applyDeepReachOrder, getDeepReachWarSupport
 } from '../game/deep-reach.js';
 import { GameSimulation } from '../game/engine-core.js';
+import { formatArtUrl, getCharacterPortraitMarkup, resolveCharacterIllustratedArt } from '../game/canon-data.js';
+import { renderDeepReachDrawerHTML } from '../game/ui/deep-reach-drawer.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { getAuthoritativeCharacter, ALL_COGNITIVE_NPCS } from '../game/npc-dossiers.js';
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
@@ -87,6 +89,21 @@ test('emergency ration transfer is finite, out-of-supply only and cooldown-limit
   assert.equal(applyDeepReachOrder(state, 'authorize_relief', { playerCharacterId: 'eldar_garamov', day: 2, logistics }).ok, false);
   const supplied = { playerParty: { inSupply: true, daysWithoutSupply: 0 }, blackBanner: { carriedGrainT: 10 } };
   assert.equal(applyDeepReachOrder(state, 'authorize_relief', { playerCharacterId: 'eldar_garamov', day: 35, logistics: supplied }).ok, false);
+});
+
+test('Korvin Varga uses the supplied Frost-Ledger JPG in his live Deep Reach profile', () => {
+  const expectedArt = 'assets/art/characters/KORVIN VARGA — “THE FROST-LEDGER”.jpg';
+  assert.equal(resolveCharacterIllustratedArt(KORVIN_VARGA_CHARACTER), expectedArt);
+  const markup = getCharacterPortraitMarkup(KORVIN_VARGA_CHARACTER, 'portrait-dossier');
+  const imageUrl = formatArtUrl(expectedArt);
+  assert.ok(markup.includes(`data-full-art="${imageUrl}"`));
+  assert.ok(markup.includes(`src="${imageUrl}"`));
+
+  const sim = new GameSimulation();
+  const drawer = renderDeepReachDrawerHTML(sim);
+  assert.match(drawer, /data-testid="korvin-varga-portrait"/);
+  assert.ok(drawer.includes(`data-full-art="${imageUrl}"`));
+  assert.ok(drawer.includes(`src="${imageUrl}"`));
 });
 
 test('Korvin resolves through supplemental character, cognitive memory and literary profile systems', () => {
