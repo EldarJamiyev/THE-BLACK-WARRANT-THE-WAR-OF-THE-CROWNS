@@ -546,7 +546,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const domainPol = s.livingRealm?.polityPolitics?.garamov_domain || null;
     const tradeFlowPct = Math.round((eco.tradeFlowMultiplier ?? 1) * 100);
     const terrFiscal = computeTerritorialFiscalImpact(s, 'garamov_domain');
-    const forecast = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter), terrFiscal);
+    const forecast = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter), terrFiscal, s.academy);
     const adv = forecast.adverseScenario;
     const hasTerrFiscal = (terrFiscal.occupiedHoldings || 0) > 0 || (terrFiscal.extraCededOwned || 0) > 0 || (terrFiscal.lostCoreHoldings || 0) > 0;
     return `
@@ -652,7 +652,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       <div class="drawer-section">
         <h3>Winter Granary & Frostgate Exchange Yard</h3>
         ${(() => {
-          const fc = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'));
+          const fc = compute30DayForecast(eco, log, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'), s.academy);
           const warn = computeSupplyWarningTier(eco, log, Boolean(s.weather?.isWinter));
           const warnColors = {
             nominal: { border: 'rgba(87,178,120,0.38)', bg: '#0c1614', text: '#8ed3a8', label: 'NOMINAL SUPPLY RUNWAY' },
