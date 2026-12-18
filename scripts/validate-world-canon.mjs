@@ -185,6 +185,17 @@ for (const a of artEntries) {
 if (webpCount !== 77) {
   fail(`Expected 77 derived WebP artwork variants in assets/art/manifest.json; found ${webpCount}`);
 }
+const supplementalCharacterPortraits = Object.values(artManifest.supplementalCharacterPortraits || {});
+if (supplementalCharacterPortraits.length !== 11) {
+  fail(`Expected 11 separately catalogued supplemental character JPG portraits; found ${supplementalCharacterPortraits.length}`);
+}
+for (const portrait of supplementalCharacterPortraits) {
+  if (!portrait.title || !/\\.jpe?g$/i.test(portrait.path || "")) {
+    fail("Invalid supplemental character profile portrait entry: " + JSON.stringify(portrait));
+  }
+  if (!fs.existsSync(portrait.path)) fail("Missing supplemental character profile portrait: " + portrait.path);
+  manifestPaths.add(portrait.path);
+}
 for (const dir of ["assets/art/characters", "assets/art/locations", "assets/art/factions"]) {
   for (const f of fs.readdirSync(dir)) {
     if (!/\.(jpe?g)$/i.test(f)) continue;

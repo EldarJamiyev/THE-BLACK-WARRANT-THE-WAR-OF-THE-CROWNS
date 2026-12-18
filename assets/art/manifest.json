@@ -1,9 +1,9 @@
 {
   "version": "4.0.0",
-  "description": "Complete catalog of 240 protected original JPG/JPEG character, location and faction artworks plus 77 derived WebP variants. Four supplemental SVG character portraits are indexed separately under vectorPortraits and are not counted in the protected raster totals.",
+  "description": "Complete catalog of 240 protected original JPG/JPEG character, location and faction artworks plus 77 derived WebP variants. Eleven supplemental JPG character profile portraits and four supplemental SVG character portraits are indexed separately and are not counted in protected raster totals.",
   "totals": {
     "originalArtworks": 240,
-    "jpg": 241,
+    "jpg": 252,
     "characters": 108,
     "locations": 123,
     "factions": 9,
@@ -16,7 +16,8 @@
     "canonicalSettlementsIllustrated": 119,
     "missingDedicatedSettlementPlates": [
       "saints_rest"
-    ]
+    ],
+    "supplementalCharacterProfilePortraits": 11
   },
   "characters": {
     "abbess-celeste-morn": {
@@ -1080,6 +1081,52 @@
     "deren-kaust-the-muster-steward": {
       "title": "Deren Kaust — The Muster Steward",
       "path": "assets/art/extended/deren-kaust-contract-captain.svg"
+    }
+  },
+  "supplementalCharacterPortraits": {
+    "kerran-vale-iron-writ": {
+      "title": "Kerran Vale — The Iron Writ",
+      "path": "assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg"
+    },
+    "arven-talm-hearth-voice": {
+      "title": "Arven Talm — The Hearth Voice",
+      "path": "assets/art/characters/ARVEN TALM — “THE HEARTH VOICE”.jpg"
+    },
+    "mara-venn-grain-measure": {
+      "title": "Mara Venn — The Grain Measure",
+      "path": "assets/art/characters/MARA VENN — “THE GRAIN MEASURE”.jpg"
+    },
+    "aveline-dorr-hearths-unquiet-voice": {
+      "title": "Aveline Dorr — The Hearths’ Unquiet Voice",
+      "path": "assets/art/characters/AVELINE DORR — “THE HEARTHS’ UNQUIET VOICE”.jpg"
+    },
+    "tavian-rusk-iron-thread": {
+      "title": "Tavian Rusk — The Iron Thread",
+      "path": "assets/art/characters/TAVIAN RUSK — “THE IRON THREAD”.jpg"
+    },
+    "dorrik-vask-ironvein-master": {
+      "title": "Dorrik Vask — The Ironvein Master",
+      "path": "assets/art/characters/DORRIK VASK — THE IRONVEIN MASTER.jpg"
+    },
+    "halric-sorne-first-justiciar": {
+      "title": "Halric Sorne — First Justiciar of the Garamov High Court",
+      "path": "assets/art/characters/HALRIC SORNE — FIRST JUSTICIAR OF THE GARAMOV HIGH COURT.jpg"
+    },
+    "rellan-quist-lantern-broker": {
+      "title": "Rellan Quist — The Lantern Broker",
+      "path": "assets/art/characters/RELLAN QUIST — “THE LANTERN BROKER”.jpg"
+    },
+    "savin-merrow-roadside-annalist": {
+      "title": "Savin Merrow — The Roadside Annalist",
+      "path": "assets/art/characters/SAVIN MERROW — “THE ROADSIDE ANNALIST”.jpg"
+    },
+    "tavren-sarven-household-keeper": {
+      "title": "Tavren Sarven — The Keeper of the Household",
+      "path": "assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg"
+    },
+    "edran-sarven-heir-two-fires": {
+      "title": "Edran Sarven — The Heir of Two Fires",
+      "path": "assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg"
     }
   }
 }
