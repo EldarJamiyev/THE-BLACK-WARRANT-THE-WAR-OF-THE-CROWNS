@@ -1,4 +1,5 @@
 import { PEAK_SIX_VOICE_PROFILES, PEAK_SIX_COGNITIVE_ARCHETYPES, PEAK_SIX_CONFLICTING_OBLIGATIONS, PEAK_SIX_NAMED_CHARACTER_SCHEDULES } from './peak-six-character-canon.js';
+import { GARAMOV_FOUR_VOICE_PROFILES, GARAMOV_FOUR_CONFLICTING_OBLIGATIONS, GARAMOV_FOUR_NAMED_CHARACTER_SCHEDULES } from './garamov-four-character-canon.js';
 
 /**
  * Module 5.1B: Authoritative 110-Character Cognitive Identity & Capability Registry
@@ -190,6 +191,7 @@ export const REGIONAL_LEADERS_12 = [
 
 export const VOICE_PROFILES = Object.freeze({
   ...PEAK_SIX_VOICE_PROFILES,
+  ...GARAMOV_FOUR_VOICE_PROFILES,
   eldar_garamov: {
     toneTag: 'The Unconquered Iron Sovereign',
     pitchHz: 112,
@@ -1559,6 +1561,14 @@ export function resolveCharacterVoiceCast({ characterId = 'narrator', voiceRole 
 
 const ARCHETYPE_PROFILES = Object.freeze({
   ...PEAK_SIX_COGNITIVE_ARCHETYPES,
+  legalist: Object.freeze({
+    ideology: 'Domain law, independent jurisdiction and evidence must survive pressure from office, kinship and urgency.',
+    negotiationStyle: 'jurisdiction_and_provenance',
+    authorityStance: 'Recognizes lawful sovereign authority while preserving the High Court’s independent adjudicative jurisdiction.',
+    persuasionHooks: Object.freeze(['original_record_review', 'jurisdictional_clarity', 'reasoned_remedy']),
+    communicationStyle: 'Measured, formal and explicit about the difference between allegation, admissible evidence, finding and remedy.',
+    triggers: PEAK_SIX_COGNITIVE_ARCHETYPES.scholar.triggers
+  }),
   mercantile: Object.freeze({
     ideology: 'Solvent trade ledgers, enforceable contracts, and predictable road tariffs outweigh court slogans.',
     negotiationStyle: 'ledger_and_collateral',
@@ -1668,6 +1678,7 @@ const ARCHETYPE_PROFILES = Object.freeze({
 
 function inferCognitiveArchetype(character = {}, custom = {}) {
   const hay = `${character.title || ''} ${character.role || ''} ${custom.toneTag || ''}`.toLowerCase();
+  if (/justiciar|high court|magistrate|judge|judicial/.test(hay)) return 'legalist';
   if (/scholar|interpreter|comparative jurist|linguist/.test(hay)) return 'scholar';
   if (/community advocate|customary[- ]rights|local assembly advocate/.test(hay)) return 'community';
   if (/mercenary|free company|contract captain/.test(hay)) return 'mercenary';
@@ -1682,6 +1693,7 @@ function inferCognitiveArchetype(character = {}, custom = {}) {
 
 const CHARACTER_CONFLICTING_OBLIGATIONS = Object.freeze({
   ...PEAK_SIX_CONFLICTING_OBLIGATIONS,
+  ...GARAMOV_FOUR_CONFLICTING_OBLIGATIONS,
   togrul_garamov: 'Absolute personal loyalty to Eldar is non-negotiable; his appetite for close violence must remain subordinate to Eldar’s orders, the mission and the safety of others. He holds no command office and must not be used as an independent commander.',
   aliya_jamiyeva: 'Balancing unconditional partnership with Eldar against independent stewardship of the Garamov Domain and granaries during his absences.',
   cassian_garamov: 'Torn between House Garamov kinship and coercive Valedorn surety debts exploited by Severic Nhal.',
@@ -1797,6 +1809,7 @@ export function isDeceasedHistoricalCharacter(character) {
 
 const NAMED_CHARACTER_SCHEDULES = Object.freeze({
   ...PEAK_SIX_NAMED_CHARACTER_SCHEDULES,
+  ...GARAMOV_FOUR_NAMED_CHARACTER_SCHEDULES,
   eldar_garamov: [
     {
       timeBlock: 'dawn', hours: '06:00–11:59',
