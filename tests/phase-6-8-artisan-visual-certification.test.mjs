@@ -251,3 +251,81 @@ test('Phase 6.15: Runtime presence tracks a travelling character at both the hom
   assert.ok(homePresence.inTransit.some(entry => entry.id === character.id), 'Home location must show the character away/in transit');
   assert.ok(destinationPresence.inTransit.some(entry => entry.id === character.id), 'Destination must show the character as arriving');
 });
+
+
+test('Phase 6.16: Dossier artwork fills portrait and memory frames without letterboxing or distortion', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
+  const lastRule = (selector) => {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const rules = [...css.matchAll(new RegExp(`\\${escaped}\\s*\\{([^}]*)\\}`, 'g'))];
+    assert.ok(rules.length, `Missing CSS rule: ${selector}`);
+    return rules.at(-1)[1];
+  };
+
+  const bookPortrait = lastRule('.artisan-book-portrait');
+  assert.match(bookPortrait, /aspect-ratio:\\s*3\\s*\\/\\s*4/i);
+  assert.match(bookPortrait, /width:\\s*clamp\\(/i);
+
+  for (const selector of [
+    '.artisan-book-portrait > .dossier-portrait-img',
+    '.dossier-companion-portrait img',
+    '.dialogue-portrait-frame .dialogue-portrait-img',
+    '.dialogue-portrait-frame svg',
+    '.codex-art-card.is-portrait img'
+  ]) {
+    assert.match(lastRule(selector), /object-fit:\\s*cover/i, `${selector} must fill its frame without black letterboxing`);
+  }
+
+  const memoryImage = lastRule('.artisan-memory-plate > img');
+  assert.match(memoryImage, /aspect-ratio:\\s*16\\s*\\/\\s*9/i);
+  assert.match(memoryImage, /object-fit:\\s*cover/i);
+  assert.match(lastRule('.artisan-memory-plates-strip'), /grid-template-columns:/);
+});
+
+test('Phase 6.16: Vellum status and metadata colours meet WCAG AA contrast on both parchment tones', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
+  const lastRule = (selector) => {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const rules = [...css.matchAll(new RegExp(`\\${escaped}\\s*\\{([^}]*)\\}`, 'g'))];
+    assert.ok(rules.length, `Missing CSS rule: ${selector}`);
+    return rules.at(-1)[1];
+  };
+  const colorFrom = (selector) => {
+    const match = lastRule(selector).match(/color:\\s*(#[0-9a-f]{6})\\s*!important/i);
+    assert.ok(match, `Missing explicit accessible colour for ${selector}`);
+    return match[1];
+  };
+  const luminance = (hex) => {
+    const channels = hex.slice(1).match(/../g).map(value => parseInt(value, 16) / 255).map(value =>
+      value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+    );
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  };
+  const contrast = (foreground, background) => {
+    const [light, dark] = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+    return (light + 0.05) / (dark + 0.05);
+  };
+  const parchment = ['#efe3c4', '#e1cfa5'];
+  const selectors = [
+    '.artisan-book-page-left .intel-row-title',
+    '.artisan-book-page-left .intel-meta-line',
+    '.artisan-book-page-left .dossier-dir-lbl',
+    '.artisan-book-page-left .epistemic-heading.confirmed',
+    '.artisan-book-page-left .epistemic-heading.belief',
+    '.artisan-book-page-left .epistemic-heading.rumor',
+    '.artisan-book-page-left .intel-link:hover'
+  ];
+
+  for (const selector of selectors) {
+    const foreground = colorFrom(selector);
+    for (const background of parchment) {
+      assert.ok(
+        contrast(foreground, background) >= 4.5,
+        `${selector} contrast ${contrast(foreground, background).toFixed(2)}:1 is below WCAG AA on ${background}`
+      );
+    }
+  }
+
+  const heroTitle = colorFrom('.artisan-book-page-left .artisan-book-hero .dossier-name');
+  assert.ok(contrast(heroTitle, '#271d14') >= 4.5, 'Identity title remains readable on its dark oak header');
+});
