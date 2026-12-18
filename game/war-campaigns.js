@@ -371,6 +371,8 @@ export function recordWarCampaignBattle(state, aftermath, currentDay) {
     title: aftermath.title || aftermath.battleTitle || battleId,
     locationId: aftermath.locationId || null,
     enemyPolityId: aftermath.enemyPolityId || null,
+    enemyName: aftermath.enemyName || null,
+    enemyCommanderName: aftermath.enemyCommanderName || null,
     outcome: aftermath.outcome,
     playerLosses: Math.max(0, Number(aftermath.playerLosses || 0)),
     fatalities: Math.max(0, Number(aftermath.fatalities || 0)),
