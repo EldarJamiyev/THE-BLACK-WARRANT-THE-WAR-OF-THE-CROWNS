@@ -325,8 +325,13 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
     'Reloaded continuation must consume the same deterministic RNG stream at checkpoint ' + checkpointDay);
   assert.equal(leftDay.checksum, rightDay.checksum,
     'Daily authoritative checksums must agree after reload continuation at checkpoint ' + checkpointDay);
+  const continuationDiff = diffAuthoritativeStates(controlContinuationState, left.state);
   assert.equal(controlDay.checksum, leftDay.checksum,
-    'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay);
+    'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay
+      + ': ' + continuationDiff.summary
+      + ' | valueA=' + JSON.stringify(continuationDiff.valueA)
+      + ' | valueB=' + JSON.stringify(continuationDiff.valueB)
+      + ' | divergentDomains=' + continuationDiff.divergentDomains.join(','));
   assert.equal(left.state.meta.lastDailyChecksum, controlContinuationState.meta.lastDailyChecksum,
     'Reloaded continuation must produce the identical subsequent lastDailyChecksum at checkpoint ' + checkpointDay);
   assert.equal(right.state.meta.lastDailyChecksum, controlContinuationState.meta.lastDailyChecksum,
