@@ -907,7 +907,7 @@ export class GameSimulation {
         if (res.ok) {
           this.logChronicle('Granary', res.message);
           this.awardSkillXp('logistics', 12);
-          recalculateBudgetProjection(s.economy, s.logistics);
+          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
         }
         break;
       }
@@ -922,7 +922,7 @@ export class GameSimulation {
         if (res.ok) {
           this.logChronicle('Diplomacy', res.message);
           this.awardSkillXp('diplomacy', 16);
-          recalculateBudgetProjection(s.economy, s.logistics);
+          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
         }
         break;
       }
@@ -958,7 +958,7 @@ export class GameSimulation {
             if (r.status === 'strained') r.status = 'open';
           }
         }
-        recalculateBudgetProjection(s.economy, s.logistics);
+        recalculateBudgetProjection(s.economy, s.logistics, s.academy);
         feedback = 'Greybridge Western Crossing reinforced (1,400 SM): western cart flow restored (+8% Domain trade flow).';
         this.logChronicle('Engineering', feedback);
         this.awardSkillXp('stewardship', 14);
@@ -1031,7 +1031,7 @@ export class GameSimulation {
         }
         const bounded = Math.max(6, Math.min(16, Math.round(rawRate)));
         s.economy.taxRatePct = bounded;
-        recalculateBudgetProjection(s.economy, s.logistics);
+        recalculateBudgetProjection(s.economy, s.logistics, s.academy);
         feedback = `Domain hearth & land assessment set to ${s.economy.taxRatePct}%.`;
         break;
       }
@@ -2335,7 +2335,7 @@ export class GameSimulation {
         } else {
           s.politics.storyFlags[`${active.id}:${choice.id}`] = true;
         }
-        recalculateBudgetProjection(s.economy, s.logistics);
+        recalculateBudgetProjection(s.economy, s.logistics, s.academy);
         if (active.campaignEngine) {
           recordCampaignDilemmaResolution(s, active, choice.id, (s.meta.totalDaysElapsed || 0) + 1);
         } else {
@@ -2510,7 +2510,7 @@ export class GameSimulation {
         commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) {
-          recalculateBudgetProjection(s.economy, s.logistics);
+          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
           if (s.livingRealm) {
             runProductionEconomyPass(s, this.graph, { priceAndFlowSyncOnly: true });
           }
@@ -3047,7 +3047,7 @@ export class GameSimulation {
       tickRegionalGeographyDaily(s, this.graph);
       const ambientIncident = tickCampaignWorldEvents(s);
       if (ambientIncident) this.logChronicle('World Development', ambientIncident.text);
-      recalculateBudgetProjection(s.economy, s.logistics);
+      recalculateBudgetProjection(s.economy, s.logistics, s.academy);
 
       // Dynamic Illustrated Royal Court & Frontier Dilemma trigger
       if (!s.politics.activeDilemma) {
@@ -3078,7 +3078,7 @@ export class GameSimulation {
         );
         if (academyPulse.costSM > 0) {
           applyTreasuryDelta(s.economy, -academyPulse.costSM);
-          recalculateBudgetProjection(s.economy, s.logistics);
+          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
           this.logChronicle('Blackthorne Academy', `Weekly instruction and maintenance cost ${academyPulse.costSM.toLocaleString()} Silver Marks for ${academyPulse.trainedCandidateIds.length} active candidate(s).`);
         }
         for (const academyEvent of academyPulse.events || []) {
@@ -3098,7 +3098,7 @@ export class GameSimulation {
       if (newMonth) {
         const ledgerMsg = tickEconomyMonthly(s.economy, s.logistics);
         this.logChronicle('Treasury', ledgerMsg);
-        recalculateBudgetProjection(s.economy, s.logistics);
+        recalculateBudgetProjection(s.economy, s.logistics, s.academy);
       }
 
       this.evaluateCampaignEndings();
@@ -3811,7 +3811,7 @@ export class GameSimulation {
       ]
     });
     this.awardSkillXp('diplomacy', 28);
-    recalculateBudgetProjection(s.economy, s.logistics);
+    recalculateBudgetProjection(s.economy, s.logistics, s.academy);
     this.markDirty(DIRTY_ALL);
     this.emit('stateChanged', s);
     return res;
@@ -3830,7 +3830,7 @@ export class GameSimulation {
       affectedEntities: [res.legalOwnerId, res.controllerId, settlementId],
       stateMutations: [`settlementStates.${settlementId}.controllerPolityId=${res.controllerId}`]
     });
-    recalculateBudgetProjection(s.economy, s.logistics);
+    recalculateBudgetProjection(s.economy, s.logistics, s.academy);
     this.markDirty(DIRTY_ALL);
     this.emit('stateChanged', s);
     return res;
@@ -4033,7 +4033,7 @@ export class GameSimulation {
         ]
       });
       this.awardSkillXp('diplomacy', 22);
-      recalculateBudgetProjection(s.economy, s.logistics);
+      recalculateBudgetProjection(s.economy, s.logistics, s.academy);
       this.markDirty(DIRTY_ALL);
       this.emit('stateChanged', s);
       return { ok: true, message: msg, surrendered: true, occupation: occRes.occupation || null, warId: occRes.warId || null };
@@ -4521,7 +4521,7 @@ export class GameSimulation {
     // Reconcile Black Banner company rosters, fiscal treasury/debt invariant, and budget projection
     reconcileBlackBannerCompanies(this.state.logistics.blackBanner);
     reconcileTreasuryAndDebt(this.state.economy);
-    recalculateBudgetProjection(this.state.economy, this.state.logistics);
+    recalculateBudgetProjection(this.state.economy, this.state.logistics, this.state.academy);
     if (!parsed.intelligence || !parsed.intelligence.lastKnownSightings || Object.keys(parsed.intelligence.lastKnownSightings).length === 0) {
       updateIntelligenceSightings(this.state, this.graph);
     }
