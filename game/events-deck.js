@@ -55,7 +55,11 @@ const NPC_SHORT_LABELS = {
   othmar_veyrmark: 'Othmar',
   veyra_sorn: 'Veyra Sorn',
   aliya_jamiyeva: 'Aliya',
-  cedric_ravenshield: 'Cedric'
+  cedric_ravenshield: 'Cedric',
+  aveline_dorr: 'Aveline Dorr',
+  halric_sorne: 'Halric Sorne',
+  dorrik_vask: 'Dorrik Vask',
+  tavian_rusk: 'Tavian Rusk'
 };
 
 const STORY_FLAG_LABELS = {
