@@ -13,6 +13,7 @@ import { getCharacterPoliticalProfile } from './political-registry.js';
 import { applyEldarSovereignCanon, ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT } from './eldar-sovereign-canon.js';
 import { getCharacterLiteraryProfile } from './character-literary-canon.js';
 import { getTogrulKaelBondGuidance } from './togrul-kael-brotherhood.js';
+import { KORVIN_VARGA_CHARACTER } from './deep-reach.js';
 
 const PRIVATE_ELDAR_AUTHORED_PROFILE_FIELDS = new Set([
   'biography',
@@ -2850,6 +2851,9 @@ export function getFullCharacterProfile(character, simState = null) {
 
 export const ALL_COGNITIVE_NPCS = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
 
+export const SUPPLEMENTAL_COGNITIVE_NPCS = Object.freeze([KORVIN_VARGA_CHARACTER]);
+export const SUPPLEMENTAL_CHARACTER_BY_ID_MAP = new Map(SUPPLEMENTAL_COGNITIVE_NPCS.map(c => [c.id, c]));
+
 const CANON_ID_SET = new Set(CANON_CHARACTERS.map(c => c.id));
 const REGIONAL_LEADER_ID_SET = new Set(REGIONAL_LEADERS_12.map(c => c.id));
 
@@ -2887,13 +2891,22 @@ export const CHARACTER_CAPABILITY_REGISTRY = Object.freeze(
   )
 );
 
+export const SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY = Object.freeze({
+  korvin_varga: Object.freeze({
+    id: 'korvin_varga', name: 'Korvin Varga', polityId: 'garamov_domain', locationId: null,
+    registryTier: 'supplemental_underworld', isCanonical: false, isRegionalLeader: false,
+    isGenerated: false, hasCognitiveProfile: true, hasPersistentMemory: true,
+    canFullParley: true, searchable: true
+  })
+});
+
 export function getAuthoritativeCharacter(charId) {
   if (!charId) return null;
-  return CHARACTER_BY_ID_MAP.get(charId) || null;
+  return CHARACTER_BY_ID_MAP.get(charId) || SUPPLEMENTAL_CHARACTER_BY_ID_MAP.get(charId) || null;
 }
 
 export function getCharacterCapabilities(charId, simState = null) {
-  const base = CHARACTER_CAPABILITY_REGISTRY[charId];
+  const base = CHARACTER_CAPABILITY_REGISTRY[charId] || SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY[charId];
   if (!base) return null;
   const lr = simState?.livingRealm;
   const hasAutonomousAgent = Boolean(lr?.npcAgents?.[charId]);

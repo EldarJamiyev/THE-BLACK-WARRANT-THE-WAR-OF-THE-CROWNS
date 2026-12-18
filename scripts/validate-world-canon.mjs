@@ -4,6 +4,8 @@ import { spawnSync } from "node:child_process";
 import { STORY_CARDS, POLITIES, CANON_CHARACTERS, CANON_SETTLEMENTS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT } from "../game/canon-data.js";
 import { DYNASTIES_AND_HOUSES } from "../game/political-registry.js";
 import { ALL_COGNITIVE_NPCS } from "../game/npc-dossiers.js";
+import { getAuthoritativeCharacter, SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY } from "../game/npc-dossiers.js";
+import { DEEP_REACH_LAYERS, KORVIN_VARGA_CHARACTER, createInitialDeepReachState, validateDeepReachState } from "../game/deep-reach.js";
 import { AUTONOMOUS_AGENT_PROFILES } from "../game/living-realm.js";
 import { INDEPENDENT_CAST_4 } from "../game/independent-cast.js";
 import { GREY_PENNON_COMPANY } from "../game/independent-companies.js";
@@ -238,6 +240,15 @@ for (const gf of fs.readdirSync("game").filter(f => f.endsWith(".js"))) {
 const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
 if (!Array.isArray(ext548) || ext548.length !== 1015) fail("Expected 1,015 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
 if (CANON_EXTENDED_STORY_CARD_COUNT !== 1015 || CANON_TOTAL_STORY_CARD_COUNT !== 1025) fail("Canonical Story Card count constants must be 1,015 extended and 1,025 total.");
+const deepReachInitial = createInitialDeepReachState();
+const deepReachCheck = validateDeepReachState(deepReachInitial);
+if (DEEP_REACH_LAYERS.length !== 5 || DEEP_REACH_LAYERS.reduce((sum, layer) => sum + layer.areaEquivalentKm2, 0) !== 91200) fail("Deep Reach must retain five strata totaling exactly 91,200 km² network-equivalent.");
+if (!deepReachCheck.valid) fail("Deep Reach opening-state invariants failed: " + deepReachCheck.errors.join("; "));
+if (KORVIN_VARGA_CHARACTER.id !== "korvin_varga" || KORVIN_VARGA_CHARACTER.name !== "Korvin Varga" || KORVIN_VARGA_CHARACTER.title !== "The Frost-Ledger · Underworld Sovereign of the Deep Reach") fail("Korvin Varga's canonical identity or title is inconsistent.");
+if (getAuthoritativeCharacter("korvin_varga")?.name !== "Korvin Varga") fail("Korvin Varga must resolve through the authoritative character lookup.");
+if (!SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY.korvin_varga?.hasCognitiveProfile) fail("Korvin Varga's supplemental cognitive capability is missing.");
+if (ALL_COGNITIVE_NPCS.some(character => character.id === "korvin_varga")) fail("Korvin must remain supplemental and must not inflate the canonical cognitive roster.");
+
 if (CANON_CHARACTERS.length !== 104 || ALL_COGNITIVE_NPCS.length !== 116) fail("Expected 104 canonical characters and 116 unified cognitive profiles.");
 if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 116) fail("Unified cognitive character IDs must be unique.");
 if (AUTONOMOUS_AGENT_PROFILES.length !== 46 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 46) fail("Expected 46 unique autonomous Living Realm profiles.");

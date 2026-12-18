@@ -1,8 +1,8 @@
 /**
- * Module 5.1 & Stage 4 (v2.1): Cognitive NPC Engine (106 Unified Profiles · 7 Axes · 3-Tier Memory)
+ * Module 5.1 & Stage 4 (v2.1): Cognitive NPC Engine (116 Canonical/Regional Profiles + Supplemental Profiles · 7 Axes · 3-Tier Memory)
  * Zero external API keys required for deterministic offline play; seamlessly pairs
  * with live multi-provider AI when running locally.
- *   - Supports all 94 Canonical Characters + 12 Regional Leaders (106 unified cognitive NPCs)
+ *   - Supports all 104 Canonical Characters + 12 Regional Leaders (116 canonical cognitive NPCs), plus separately registered supplemental profiles
  *   - Isolated Per-NPC 3-Tier Memory:
  *       1. Short-Term Buffer (last 8 verbatim exchanges)
  *       2. Episodic Promise, Grievance & Event Ledger (promises, deadlines, betrayals, evidence)
@@ -11,7 +11,8 @@
  *   - Anti-Loop Topic Registry so resolved conversations never repeat verbatim
  */
 
-import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from './npc-dossiers.js';
+import { ALL_COGNITIVE_NPCS, SUPPLEMENTAL_COGNITIVE_NPCS, getFullCharacterProfile } from './npc-dossiers.js';
+const COGNITIVE_NPCS = [...ALL_COGNITIVE_NPCS, ...SUPPLEMENTAL_COGNITIVE_NPCS];
 import { CANON_SETTLEMENTS, POLITIES, POLITY_STEWARD_PORTRAITS } from './canon-data.js';
 import {
   recordDirectedRelationshipDelta,
@@ -83,7 +84,7 @@ export class CognitiveNPCBrain {
     if (!this.state.npcMemories) this.state.npcMemories = {};
     if (!this.state.resolvedTopics) this.state.resolvedTopics = {};
 
-    for (const c of ALL_COGNITIVE_NPCS) {
+    for (const c of COGNITIVE_NPCS) {
       if (!this.state.npcMemories[c.id]) {
         const initRel = c.initialRelation || { trust: 50, standing: 50, deterrence: 50 };
         this.state.npcMemories[c.id] = {
@@ -239,12 +240,12 @@ export class CognitiveNPCBrain {
       const localAuth = buildLocalAuthorityCharacter(charId, this.state);
       if (localAuth) return localAuth;
     }
-    const base = ALL_COGNITIVE_NPCS.find(c => c.id === charId) || ALL_COGNITIVE_NPCS[1];
+    const base = COGNITIVE_NPCS.find(c => c.id === charId) || COGNITIVE_NPCS[1];
     return getFullCharacterProfile(base, this.state);
   }
 
   getAllCharacters() {
-    return ALL_COGNITIVE_NPCS.map(c => getFullCharacterProfile(c, this.state));
+    return COGNITIVE_NPCS.map(c => getFullCharacterProfile(c, this.state));
   }
 
   getRecord(charId) {
@@ -687,7 +688,7 @@ export class CognitiveNPCBrain {
       return rec;
     }
 
-    const base = ALL_COGNITIVE_NPCS.find(c => c.id === charId);
+    const base = COGNITIVE_NPCS.find(c => c.id === charId);
     const initRel = base?.initialRelation || { trust: 50, standing: 50, deterrence: 50 };
     const defaultRespect = initRel.respect ?? Math.round((initRel.trust + initRel.standing) * 0.5);
     const defaultLoyalty = charId === 'togrul_garamov' ? 100 : (initRel.loyalty ?? (base?.polityId === 'garamov_domain' ? 78 : 42));

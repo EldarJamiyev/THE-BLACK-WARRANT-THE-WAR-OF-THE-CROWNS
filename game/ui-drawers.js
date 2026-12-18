@@ -1,6 +1,6 @@
 /**
- * UI Drawers: All 12 Paradox Statecraft Drawers, 1,000-Node Mastery Matrix,
- * 1,010-Card Survey Encyclopedia, and complete 240-Artwork Canon Codex.
+ * UI Drawers: 13 Paradox Statecraft Drawers, 1,000-Node Mastery Matrix,
+ * 1,015-Card Survey Encyclopedia, and complete 240-Artwork Canon Codex.
  */
 
 import {
@@ -61,6 +61,8 @@ import { getGeminiBridgeStatus } from './gemini-bridge.js';
 import { esc } from './ui-chrome.js';
 import { renderRoyalCourtDashboardHTML } from './ui/court-dashboard.js';
 import { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';
+import { renderDeepReachDrawerHTML } from './ui/deep-reach-drawer.js';
+import { ensureDeepReachState } from './deep-reach.js';
 import { selectLocationsBrowser, selectContinentalHousesAndInstitutions } from './selectors/world-intelligence.js';
 import { buildDecisionForecastPreview, renderDecisionForecastHTML } from './ui/tooltip-engine.js';
 import {
@@ -302,6 +304,11 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
 
   if (drawerId === 'court') {
     return renderRoyalCourtDashboardHTML(sim, uiFilters);
+  }
+
+  if (drawerId === 'underworld') {
+    s.deepReach = ensureDeepReachState(s.deepReach);
+    return renderDeepReachDrawerHTML(sim);
   }
 
   if (drawerId === 'realm') {

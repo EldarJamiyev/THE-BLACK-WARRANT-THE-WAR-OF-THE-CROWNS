@@ -22,6 +22,7 @@ import { CANON_SETTLEMENTS, POLITIES, formatArtUrl, resolveLocationId } from './
 import { TOGRUL_GARAMOV_CANON, TOGRUL_GARAMOV_PORTRAIT } from './togrul-garamov-canon.js';
 import { resolveEffectiveBannerUrl } from './heraldry.js';
 import { getPeakWorldPresence } from './eldar-sovereign-canon.js';
+import { DEEP_REACH_NODES, DEEP_REACH_TACTICAL_RULES } from './deep-reach.js';
 
 export const BATTLE_W = 1600;
 export const BATTLE_H = 1000;
@@ -2892,3 +2893,27 @@ export function normalizeBattleAftermathResult(raw, options = {}) {
   };
 }
 
+
+/**
+ * Build a restricted tactical-theatre descriptor for a discovered Deep Reach node.
+ * It is separate from the surface settlement and province route graph.
+ */
+export function mapDeepReachTacticalSpec(nodeId) {
+  const node = DEEP_REACH_NODES.find(item => item.id === nodeId);
+  if (!node) return null;
+  return {
+    id: 'deep_reach_gallery',
+    locationId: node.id,
+    title: node.name + ' — Subterranean Engagement',
+    subtitle: 'Restricted sight lines · finite carried supplies · structural and environmental risk',
+    terrainType: 'underground_gallery',
+    isUnderground: true,
+    enemyEncircled: false,
+    enemyCountScale: 0.55,
+    cavalryAllowed: false,
+    artilleryAllowed: false,
+    shieldwallAllowed: false,
+    squareAllowed: false,
+    rules: { ...DEEP_REACH_TACTICAL_RULES }
+  };
+}

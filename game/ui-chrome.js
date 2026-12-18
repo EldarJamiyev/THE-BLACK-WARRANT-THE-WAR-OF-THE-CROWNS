@@ -28,7 +28,8 @@ export const LEFT_DRAWERS = [
   { id: 'construction', group: 'domain',     icon: '⌂', label: 'Fief Construction',      hotkey: 'Alt+8' },
   { id: 'intrigue',     group: 'operations', icon: '◈', label: 'Intelligence & Roguery', hotkey: 'Alt+0' },
   { id: 'military',     group: 'operations', icon: '⚔', label: 'Black Banner & Logistics', hotkey: 'Alt+-' },
-  { id: 'chronicle',    group: 'operations', icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'Alt+=' }
+  { id: 'chronicle',    group: 'operations', icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'Alt+=' },
+  { id: 'underworld',   group: 'operations', icon: '⛏', label: 'The Deep Reach',             hotkey: 'Alt+R' }
 ];
 
 export function renderLeftRailHTML(sim, activeDrawerId = null) {
@@ -58,7 +59,8 @@ export function renderLeftRailHTML(sim, activeDrawerId = null) {
     construction: 'Works & Forts',
     intrigue: 'Ciphers & Watch',
     military: `${s.logistics?.blackBanner?.mobilizedStrength ?? 200}/1,000 Sworn`,
-    chronicle: 'Annals & Cards'
+    chronicle: 'Annals & Cards',
+    underworld: 'Korvin Varga · Frost-Ledger'
   };
   let lastGroup = null;
   const headerHtml = `<div class="rail-section-banner" aria-hidden="true"><span>DOMINION &amp; COURT</span></div>`;

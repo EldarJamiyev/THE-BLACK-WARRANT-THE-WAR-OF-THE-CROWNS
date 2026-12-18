@@ -45,6 +45,7 @@ const DRAWER_DIRTY_MASK = Object.freeze({
   intrigue:     DIRTY_POLITICS | DIRTY_ALERTS | DIRTY_NPC,
   military:     DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_MAP,
   chronicle:    DIRTY_CHRONICLE | DIRTY_POLITICS,
+  underworld:   DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_NPC | DIRTY_CHRONICLE,
   character:    DIRTY_POLITICS | DIRTY_ECONOMY | DIRTY_LOGISTICS,
   inventory:    DIRTY_LOGISTICS | DIRTY_ECONOMY,
   encyclopedia: 0,
@@ -1507,6 +1508,15 @@ class BlackWarrantApp {
       const actEl = e.target.closest('[data-action]');
       if (!actEl) return;
       const action = actEl.dataset.action;
+
+      if (action === 'deep-reach-order') {
+        audio.playSealStamp();
+        const result = this.sim.enqueueCommand({ type: 'DEEP_REACH_ORDER', order: actEl.dataset.order });
+        if (result?.message) this.showFeedback(result.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
+        return;
+      }
 
       if (action === 'close-modal') {
         audio.playClick();

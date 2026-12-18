@@ -1,0 +1,139 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  DEEP_REACH_AREA_EQUIVALENT_KM2, DEEP_REACH_LAYERS, DEEP_REACH_TACTICAL_RULES,
+  KORVIN_VARGA_CHARACTER, createInitialDeepReachState, validateDeepReachState,
+  findDeepReachRoute, tickDeepReachDaily, applyDeepReachOrder, getDeepReachWarSupport
+} from '../game/deep-reach.js';
+import { GameSimulation } from '../game/engine-core.js';
+import { CognitiveNPCBrain } from '../game/npc-brain.js';
+import { getAuthoritativeCharacter, ALL_COGNITIVE_NPCS } from '../game/npc-dossiers.js';
+import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
+import { mapDeepReachTacticalSpec } from '../game/tactical-battle.js';
+
+test('five strata total 91,200 km² network-equivalent without surface expansion', () => {
+  assert.equal(DEEP_REACH_LAYERS.length, 5);
+  assert.equal(DEEP_REACH_LAYERS.reduce((sum, layer) => sum + layer.areaEquivalentKm2, 0), 91_200);
+  const state = createInitialDeepReachState();
+  assert.equal(state.areaEquivalentKm2, DEEP_REACH_AREA_EQUIVALENT_KM2);
+  assert.equal(state.surfaceAccess.domainEntrances, 0);
+  assert.equal(state.surfaceAccess.widowNotchReopened, false);
+  assert.equal(state.surfaceAccess.surfaceSettlementCountAdded, 0);
+  assert.equal(state.surfaceAccess.surfaceProvinceCountAdded, 0);
+  assert.equal(state.workforce.civilianPopulationAddedToDomainCensus, 0);
+  assert.deepEqual(validateDeepReachState(state).errors, []);
+});
+
+test('known-route search excludes restricted, unverified and sealed galleries by default', () => {
+  const state = createInitialDeepReachState();
+  const route = findDeepReachRoute('broken_crown_archive', 'iron_veins_foundry', { knownNodeIds: state.knownNodeIds });
+  assert.deepEqual(route.path, ['broken_crown_archive', 'black_flumes_transfer', 'sunken_veins_mine_7', 'iron_veins_foundry']);
+  assert.equal(route.distanceKm, 52);
+  assert.equal(findDeepReachRoute('iron_veins_foundry', 'last_ledger', { knownNodeIds: state.knownNodeIds }), null);
+  assert.equal(findDeepReachRoute('last_ledger', 'crownless_lower_works', { knownNodeIds: ['last_ledger', 'crownless_lower_works'], includeRestricted: true }), null);
+});
+
+test('daily mining and sales consume finite reserves and remain separate from public Domain treasury', () => {
+  const state = createInitialDeepReachState();
+  const publicEconomy = { treasurySM: 38_500, grainStoresT: 1_900 };
+  const initialPublic = { ...publicEconomy };
+  const initialLiquid = state.economy.liquidReserveSM;
+  const events = tickDeepReachDaily(state, { day: 1, season: 'Late Autumn', isWinter: false });
+  assert.ok(state.economy.liquidReserveSM !== initialLiquid);
+  assert.deepEqual(publicEconomy, initialPublic);
+  assert.ok(state.economy.geologicalReserveKg.uncut_rubies < 2_400);
+  assert.equal(events.length, 0);
+  assert.equal(tickDeepReachDaily(state, { day: 1 }).length, 0, 'same-day pulse must be idempotent');
+  assert.equal(getDeepReachWarSupport(state).available, true);
+});
+
+test('sovereign orders require Eldar and apply bounded internal changes', () => {
+  const state = createInitialDeepReachState();
+  const denied = applyDeepReachOrder(state, 'audit_ledgers', { playerCharacterId: 'korvin_varga', day: 1 });
+  assert.equal(denied.ok, false);
+  const before = state.economy.liquidReserveSM;
+  const audit = applyDeepReachOrder(state, 'audit_ledgers', { playerCharacterId: 'eldar_garamov', day: 1 });
+  assert.equal(audit.ok, true);
+  assert.equal(state.survey.auditsCompleted, 1);
+  assert.equal(state.economy.liquidReserveSM, before - 1_500);
+  const survey = applyDeepReachOrder(state, 'survey_next_sector', { playerCharacterId: 'eldar_garamov', day: 2 });
+  assert.equal(survey.ok, true);
+  assert.equal(state.survey.completedSectors.length, 1);
+});
+
+test('waterworks repair and extraction safety gates use physical thresholds', () => {
+  const state = createInitialDeepReachState();
+  const repair = applyDeepReachOrder(state, 'repair_waterworks', { playerCharacterId: 'eldar_garamov', day: 1 });
+  assert.equal(repair.ok, true);
+  assert.equal(state.infrastructure.waterControlPct, 91);
+  assert.equal(applyDeepReachOrder(state, 'suspend_extraction', { playerCharacterId: 'eldar_garamov', day: 2 }).ok, true);
+  state.infrastructure.structuralIntegrityPct = 42;
+  state.infrastructure.waterControlPct = 40;
+  const blocked = applyDeepReachOrder(state, 'resume_extraction', { playerCharacterId: 'eldar_garamov', day: 3 });
+  assert.equal(blocked.ok, false);
+  assert.equal(state.operations.extractionActive, false);
+});
+
+test('emergency ration transfer is finite, out-of-supply only and cooldown-limited', () => {
+  const state = createInitialDeepReachState();
+  const logistics = {
+    playerParty: { inSupply: false, daysWithoutSupply: 2 },
+    blackBanner: { carriedGrainT: 10 }
+  };
+  const relief = applyDeepReachOrder(state, 'authorize_relief', { playerCharacterId: 'eldar_garamov', day: 1, logistics });
+  assert.equal(relief.ok, true);
+  assert.equal(logistics.blackBanner.carriedGrainT, 12.5);
+  assert.equal(state.economy.emergencyRationsT, 15.5);
+  assert.equal(applyDeepReachOrder(state, 'authorize_relief', { playerCharacterId: 'eldar_garamov', day: 2, logistics }).ok, false);
+  const supplied = { playerParty: { inSupply: true, daysWithoutSupply: 0 }, blackBanner: { carriedGrainT: 10 } };
+  assert.equal(applyDeepReachOrder(state, 'authorize_relief', { playerCharacterId: 'eldar_garamov', day: 35, logistics: supplied }).ok, false);
+});
+
+test('Korvin resolves through supplemental character, cognitive memory and literary profile systems', () => {
+  assert.equal(KORVIN_VARGA_CHARACTER.name, 'Korvin Varga');
+  assert.equal(KORVIN_VARGA_CHARACTER.title, 'The Frost-Ledger · Underworld Sovereign of the Deep Reach');
+  assert.ok(!ALL_COGNITIVE_NPCS.some(character => character.id === 'korvin_varga'));
+  assert.equal(ALL_COGNITIVE_NPCS.length, 116);
+  assert.equal(getAuthoritativeCharacter('korvin_varga').name, 'Korvin Varga');
+  assert.equal(getCharacterLiteraryProfile('korvin_varga').characterId, 'korvin_varga');
+  const sim = new GameSimulation();
+  const brain = new CognitiveNPCBrain(sim.state);
+  assert.equal(brain.getCharacter('korvin_varga').name, 'Korvin Varga');
+  assert.equal(brain.getRecord('korvin_varga').loyalty, 95);
+});
+
+test('campaign command queue initializes, records and executes sovereign Deep Reach orders', () => {
+  const sim = new GameSimulation();
+  assert.ok(sim.state.deepReach);
+  const treasury = sim.state.economy.treasurySM;
+  const result = sim.enqueueCommand({ type: 'DEEP_REACH_ORDER', order: 'audit_ledgers' });
+  assert.equal(result.ok, true);
+  assert.equal(sim.state.deepReach.survey.auditsCompleted, 1);
+  assert.equal(sim.state.economy.treasurySM, treasury);
+  assert.ok(sim.state.chronicleLog.some(entry => entry.category === 'Deep Reach'));
+  assert.deepEqual(sim.validateInvariants().errors, []);
+});
+
+test('Deep Reach state survives export/load and continues from the saved daily ledger', () => {
+  const simA = new GameSimulation({ seed: 20261218 });
+  const authorized = simA.enqueueCommand({ type: 'DEEP_REACH_ORDER', order: 'audit_ledgers' });
+  assert.equal(authorized.ok, true);
+  simA.stepDay(3);
+  const before = JSON.parse(JSON.stringify(simA.state.deepReach));
+  const snapshot = simA.exportSnapshot();
+  const simB = new GameSimulation({ seed: 20261218 });
+  assert.ok(simB.loadFromSnapshot(snapshot));
+  assert.deepEqual(simB.state.deepReach, before);
+  simA.stepDay(1);
+  simB.stepDay(1);
+  assert.deepEqual(simB.state.deepReach, simA.state.deepReach);
+});
+
+test('underground tactical specification is separate and disables surface formations', () => {
+  const spec = mapDeepReachTacticalSpec('sunken_veins_mine_7');
+  assert.equal(spec.isUnderground, true);
+  assert.equal(spec.rules.cavalryAllowed, false);
+  assert.equal(spec.rules.artilleryAllowed, false);
+  assert.equal(DEEP_REACH_TACTICAL_RULES.shieldwallAllowed, false);
+  assert.equal(mapDeepReachTacticalSpec('widows_notch'), null);
+});

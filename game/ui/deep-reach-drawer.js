@@ -1,0 +1,158 @@
+import { esc } from '../ui-chrome.js';
+import {
+  DEEP_REACH_NODES, DEEP_REACH_CASTES,
+  DEEP_REACH_FIVE_MEASURES, DEEP_REACH_TACTICAL_RULES,
+  ensureDeepReachState
+} from '../deep-reach.js';
+
+const pct = value => Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+const fmt = value => Math.max(0, Number(value) || 0).toLocaleString();
+
+export function renderDeepReachDrawerHTML(sim) {
+  const root = sim?.state || {};
+  const state = ensureDeepReachState(root.deepReach);
+  const layerRows = state.layers.map((layer, index) => `
+    <div class="dr-layer">
+      <div class="dr-layer-head"><b>${esc(layer.name)}</b><span>${pct(layer.surveyPct)}% surveyed</span></div>
+      <div class="dr-track"><i style="width:${pct(layer.surveyPct)}%"></i></div>
+      <p>${esc(layer.purpose)}</p>
+      <small>${fmt(layer.areaEquivalentKm2)} km² cumulative stratum-equivalent · ${esc(layer.condition)}</small>
+    </div>`).join('');
+  const nodeRows = DEEP_REACH_NODES.map(node => {
+    const rec = state.nodes[node.id] || {};
+    const discovered = state.knownNodeIds.includes(node.id);
+    return `<div class="dr-node"><b>${esc(discovered ? node.name : (rec.status === 'rumoured' ? 'Rumoured sector' : 'Unsurveyed sector'))}</b><span>${esc(String(rec.status || node.initialStatus).toUpperCase())}</span><p>${esc(discovered ? node.description : 'Location and condition are not established by the current survey.')}</p></div>`;
+  }).join('');
+  const measures = DEEP_REACH_FIVE_MEASURES.map(item => `<div class="dr-item"><b>${esc(item.title)}</b><p>${esc(item.remit)}</p></div>`).join('');
+  const castes = DEEP_REACH_CASTES.map(item => `<div class="dr-item"><b>${esc(item.name)}</b><p>${esc(item.function)}</p></div>`).join('');
+  const stock = Object.entries(state.economy.stockKg).map(([id, amount]) => `<tr><td>${esc(id.replace(/_/g, ' '))}</td><td>${Number(amount || 0).toFixed(2)} kg</td><td>${fmt(state.economy.geologicalReserveKg[id] || 0)} kg</td></tr>`).join('');
+  const reports = state.intelligence.reports.slice(0, 4).map(item => `<div class="dr-item"><b>${esc(item.subject)}</b><p>${esc(item.status.toUpperCase())} · ${pct(item.confidencePct)}% · Day ${fmt(item.day)}. ${esc(item.note)}</p></div>`).join('') || '<p class="dr-muted">No commissioned reports. The archive does not reveal foreign plans without evidence.</p>';
+  const events = state.lastEvents.slice(-4).map(item => `<li>${esc(item)}</li>`).join('') || '<li>No recent incidents recorded.</li>';
+  const party = root.logistics?.playerParty || {};
+  const unsupplied = party.inSupply === false || Number(party.daysWithoutSupply || 0) > 0;
+  const resumeBlocked = state.infrastructure.structuralIntegrityPct < 65 || state.infrastructure.waterControlPct < 60 || state.infrastructure.airQualityPct < 60;
+  const extractOrder = state.operations.extractionActive ? 'suspend_extraction' : 'resume_extraction';
+  const extractLabel = state.operations.extractionActive ? 'Suspend extraction' : 'Resume extraction';
+  const buttons = [
+    ['audit_ledgers', 'Commission Ledgerhouse audit', false, '1,500 internal SM'],
+    ['survey_next_sector', 'Survey next sector', false, '2,800 internal SM'],
+    ['repair_waterworks', 'Repair waterworks', state.economy.repairMaterialsUnits < 1, '2,200 SM + one repair unit'],
+    ['commission_intelligence', 'Commission intelligence review', false, '3,500 internal SM'],
+    [extractOrder, extractLabel, !state.operations.extractionActive && resumeBlocked, 'Sovereign order'],
+    ['authorize_relief', 'Authorize emergency Banner relief', !unsupplied, '2.5 t · out-of-supply only']
+  ].map(([order, label, disabled, cost]) => `<button class="cmd-btn" type="button" data-action="deep-reach-order" data-order="${order}" ${disabled ? 'disabled aria-disabled="true"' : ''}><span>${esc(label)}</span><small>${esc(cost)}</small></button>`).join('');
+  const known = state.knownNodeIds.length;
+  const tactical = DEEP_REACH_TACTICAL_RULES;
+  return `
+  <style>
+    .dr-shell{display:grid;gap:12px;color:var(--ink,#e8dfcc)}
+    .dr-hero{padding:16px;background:linear-gradient(125deg,#171715,#28221b 65%,#171715);border:1px solid #65533b;border-radius:6px}
+    .dr-kicker{color:#c4a36b;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+    .dr-title{font:24px Georgia,serif;margin:5px 0;color:#ead9b5}
+    .dr-sub,.dr-muted{color:#b1a58e;font-size:11px;line-height:1.5}
+    .dr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+    .dr-stat,.dr-panel{background:#201d19;border:1px solid #4b4030;border-radius:5px;padding:10px}
+    .dr-stat b{display:block;color:#e4c78e;font-size:17px;font-variant-numeric:tabular-nums}
+    .dr-stat span{display:block;color:#a99b84;font-size:9px;text-transform:uppercase;letter-spacing:.6px;margin-top:3px}
+    .dr-panel h3{margin:0 0 9px;color:#d8bd89;font:16px Georgia,serif}
+    .dr-note{border-left:3px solid #a88a52;background:#2b261d;padding:9px 11px;color:#c6b89f;font-size:11px;line-height:1.5}
+    .dr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+    .dr-layer,.dr-node,.dr-item{background:#1d1b18;border:1px solid #40392e;border-radius:4px;padding:9px;margin-bottom:6px}
+    .dr-layer-head{display:flex;justify-content:space-between;gap:8px;color:#e4d5b7;font-size:12px}
+    .dr-layer-head span,.dr-node span{color:#b99a62;font-size:9px;letter-spacing:.6px}
+    .dr-track{height:5px;background:#40392e;margin:6px 0;border-radius:6px;overflow:hidden}.dr-track i{display:block;height:100%;background:#a58a58}
+    .dr-layer p,.dr-node p,.dr-item p{margin:4px 0;color:#a99f8e;font-size:10px;line-height:1.45}
+    .dr-layer small{color:#998d7a;font-size:9px}
+    .dr-node b,.dr-item b{font-size:11px;color:#e4d5b7}
+    .dr-node{display:grid;grid-template-columns:1fr auto;gap:2px 8px}.dr-node p{grid-column:1/-1}
+    .dr-orders{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px}
+    .dr-orders button{display:flex;justify-content:space-between;gap:8px;text-align:left}.dr-orders button small{font-size:9px;color:#b7a788;white-space:nowrap}.dr-orders button:disabled{opacity:.42;cursor:not-allowed}
+    .dr-table{width:100%;border-collapse:collapse;font-size:10px}.dr-table th,.dr-table td{border-bottom:1px solid #413a30;padding:7px;text-align:left}.dr-table th{color:#c9af79}.dr-table td{color:#d3c8b5}
+    .dr-events{margin:0;padding-left:18px;color:#c8bda8;font-size:10px;line-height:1.6}
+  </style>
+  <div class="dr-shell" data-testid="deep-reach-drawer">
+    <section class="dr-hero">
+      <div class="dr-kicker">Secret Sovereign Instrument · Restricted Operational Register</div>
+      <h2 class="dr-title">THE DEEP REACH</h2>
+      <div class="dr-kicker">The Frost-Ledger Dominion</div>
+      <p class="dr-sub">The hidden criminal, industrial and intelligence network beneath the northern mountain system. Korvin Varga administers operations; Eldar Garamov retains ultimate sovereign authority.</p>
+      <div class="dr-note">91,200 km² is the cumulative network-equivalent across five strata, not a continuous open cavern or new surface territory. No surface entrance is registered inside the Domain. Widow’s Notch remains sealed.</div>
+    </section>
+    <div class="dr-grid">
+      <div class="dr-stat"><b>91,200 km²</b><span>Five-stratum equivalent</span></div>
+      <div class="dr-stat"><b>3,400 km</b><span>Mapped arterial galleries</span></div>
+      <div class="dr-stat"><b>${known}/${DEEP_REACH_NODES.length}</b><span>Known network nodes</span></div>
+      <div class="dr-stat"><b>${fmt(state.workforce.estimatedAssignedWorkforce)}</b><span>Assigned workforce · not census</span></div>
+      <div class="dr-stat"><b>${fmt(state.economy.liquidReserveSM)} SM</b><span>Internal liquid reserve</span></div>
+      <div class="dr-stat"><b>${pct(state.infrastructure.structuralIntegrityPct)}%</b><span>Structural integrity</span></div>
+    </div>
+    <section class="dr-panel">
+      <h3>Korvin Varga — “The Frost-Ledger”</h3>
+      <p class="dr-sub">Age 49 at campaign opening · Former Ironvale Chief Sub-Surface Cartographer · Operational ruler of the Deep Reach.</p>
+      <div class="dr-two">
+        <div class="dr-item"><b>Authority</b><p>Eldar Garamov → Korvin Varga → Five Measures → Sector Wardens → criminal houses and work organizations. Korvin cannot command the Black Banner, Domain forces or sovereign institutions.</p></div>
+        <div class="dr-item"><b>Doctrine</b><p>Records before claims; verified routes before movement; finite reserves before promises. Korvin has the most complete modern survey, not a complete map.</p></div>
+      </div>
+      <div class="dr-grid">
+        <div class="dr-stat"><b>82</b><span>Trust toward Eldar</span></div>
+        <div class="dr-stat"><b>99</b><span>Respect toward Eldar</span></div>
+        <div class="dr-stat"><b>95</b><span>Loyalty toward Eldar</span></div>
+        <div class="dr-stat"><b>22</b><span>Affection toward Eldar</span></div>
+      </div>
+    </section>
+    <section class="dr-panel">
+      <h3>Five Strata · Separate Underground Cartography</h3>
+      ${layerRows}
+      <p class="dr-muted">This is a separate underground layer, not part of the surface province graph. Surveyed corridors, uncertain branches and sealed works remain distinct.</p>
+    </section>
+    <section class="dr-panel">
+      <h3>Surface and Sovereign Safeguards</h3>
+      <div class="dr-grid">
+        <div class="dr-stat"><b>0</b><span>Entrances inside Domain</span></div>
+        <div class="dr-stat"><b>2</b><span>Recorded external approaches</span></div>
+        <div class="dr-stat"><b>SEALED</b><span>Widow’s Notch</span></div>
+        <div class="dr-stat"><b>0</b><span>New surface settlements</span></div>
+      </div>
+      <p class="dr-muted">External approaches have no assigned surface coordinates or new surface routes. Existing boundary, population, settlement and military counts remain unchanged.</p>
+    </section>
+    <section class="dr-panel">
+      <h3>Sovereign Orders</h3>
+      <p class="dr-muted">Orders are issued by Eldar. Each operation consumes internal funds or finite reserves and leaves a record. Emergency relief is available only to a confirmed out-of-supply field party.</p>
+      <div class="dr-orders">${buttons}</div>
+    </section>
+    <div class="dr-two">
+      <section class="dr-panel"><h3>Known and Restricted Sites</h3>${nodeRows}</section>
+      <section class="dr-panel"><h3>The Five Measures</h3>${measures}</section>
+    </div>
+    <section class="dr-panel">
+      <h3>Criminal and Work Organizations</h3>
+      <div class="dr-two">${castes}</div>
+      <p class="dr-note">Eldar’s sovereign conditions prohibit trafficking, child exploitation, attacks on innocent Domain civilians, unlawful seizure of lawful property and destruction of essential civilian water, grain or medical infrastructure. Coercive labor and disputed debt records are subject to audit; Korvin is accountable for abuses committed under his administration.</p>
+    </section>
+    <section class="dr-panel">
+      <h3>Internal Mineral Ledger</h3>
+      <p class="dr-muted">Stocks and funds are held internally and are not public Domain treasury receipts. Geological reserves are finite. Skeld pearls are imported merchandise, never a locally mined resource.</p>
+      <table class="dr-table"><thead><tr><th>Commodity</th><th>Available stock</th><th>Geological reserve</th></tr></thead><tbody>${stock}</tbody></table>
+      <div class="dr-grid" style="margin-top:8px">
+        <div class="dr-stat"><b>${fmt(state.economy.assetReserveValuationSM)} SM</b><span>Asset valuation · not liquid coin</span></div>
+        <div class="dr-stat"><b>${fmt(state.economy.totalSalesSM)} SM</b><span>Cumulative internal sales</span></div>
+        <div class="dr-stat"><b>${Number(state.economy.emergencyRationsT || 0).toFixed(1)} t</b><span>Emergency grain reserve</span></div>
+        <div class="dr-stat"><b>${fmt(state.economy.repairMaterialsUnits)}</b><span>Repair-material units</span></div>
+      </div>
+    </section>
+    <section class="dr-panel">
+      <h3>Wartime Support · Bounded and Physical</h3>
+      <div class="dr-two">
+        <div class="dr-item"><b>Underground doctrine</b><p>Small infantry detachments, restricted visibility, finite carried supplies and environmental readiness. Cavalry, artillery, shieldwall, square and ordinary heavy formations are not available in the underground theatre.</p></div>
+        <div class="dr-item"><b>Surface-war limits</b><p>The Reach may preserve limited stores, support an unsupplied field party and commission intelligence reviews. It cannot change province ownership, create troops or resolve a siege by itself.</p></div>
+      </div>
+      <p class="dr-muted">Recommended detachment: ${tactical.recommendedDetachmentMin}–${tactical.recommendedDetachmentMax}. Base visibility: ${tactical.visibilityBasePct}%. Physical hazards: ${esc(tactical.hazardModel.join(', '))}.</p>
+    </section>
+    <section class="dr-panel"><h3>Intelligence Reports</h3>${reports}</section>
+    <section class="dr-panel"><h3>Recent Ledger Events</h3><ul class="dr-events">${events}</ul></section>
+    <section class="dr-panel">
+      <h3>Campaign Threads</h3>
+      <div class="dr-two">${state.campaignArcs.map(arc => `<div class="dr-item"><b>${esc(arc.title)}</b><p>${esc(arc.stage.toUpperCase())} · ${esc(arc.summary)}</p></div>`).join('')}</div>
+    </section>
+  </div>`;
+}
