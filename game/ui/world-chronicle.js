@@ -83,6 +83,7 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
                   ${campaign.battles.map(battle => `
                     <div>
                       Day ${esc(battle.day)} · ${esc(battle.title)} · ${esc(String(battle.outcome || '').toUpperCase())}
+                      — ${esc(battle.enemyCommanderName || battle.enemyName || battle.enemyPolityId || 'Recorded opposition')}
                       — ${esc(battle.locationId || 'Recorded theatre')}
                       — ${esc(battle.fatalities)} Domain dead, ${esc(battle.wounded)} wounded, ${esc(battle.enemyLosses)} enemy losses, ${esc(battle.prisonersCaptured)} prisoners.
                     </div>
