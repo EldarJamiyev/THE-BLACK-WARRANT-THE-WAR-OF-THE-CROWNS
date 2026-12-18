@@ -27,6 +27,7 @@ import {
   isDeceasedHistoricalCharacter
 } from '../npc-dossiers.js';
 import { VANE_GARAMOV_CHARACTER } from '../persistent-npc-memory.js';
+import { DEEP_REACH_MAP_LOCATION, KORVIN_VARGA_CHARACTER } from '../deep-reach.js';
 import { buildLocalAuthorityCharacter } from '../npc-brain.js';
 import { getCharacterLiteraryProfile } from '../character-literary-canon.js';
 import { ROUTE_EDGES } from '../province-graph.js';
@@ -63,6 +64,8 @@ for (const c of CANON_CHARACTERS) CHAR_BY_ID.set(c.id, c);
 for (const n of ALL_COGNITIVE_NPCS) {
   if (!CHAR_BY_ID.has(n.id)) CHAR_BY_ID.set(n.id, n);
 }
+// Supplemental underworld ruler remains addressable without joining the surface NPC roster.
+CHAR_BY_ID.set(KORVIN_VARGA_CHARACTER.id, KORVIN_VARGA_CHARACTER);
 
 const SETTLEMENT_BY_ID = new Map(CANON_SETTLEMENTS.map(s => [s.id, s]));
 const POLITY_BY_ID = new Map(POLITIES.map(p => [p.id, p]));
@@ -1713,6 +1716,28 @@ function formatAvailabilityBadge(life, isPlayerMoving = false) {
 export function selectSettlementPresence(sim, locationId) {
   return memoize(sim, 'settlementPresence', String(locationId || ''), () => {
     const s = sim?.state;
+    if (String(locationId || '') === DEEP_REACH_MAP_LOCATION.id) {
+      const korvin = {
+        ...KORVIN_VARGA_CHARACTER,
+        presenceStatus: 'present',
+        presenceLabel: 'At Station · Operational Ruler',
+        currentActivity: 'The Ledgerhouse & Five Measures — Deep Reach administration',
+        homeLocationId: DEEP_REACH_MAP_LOCATION.id,
+        locationId: DEEP_REACH_MAP_LOCATION.id,
+        isVisiting: false
+      };
+      return {
+        settlementId: DEEP_REACH_MAP_LOCATION.id,
+        present: [korvin],
+        innerCircle: [korvin],
+        officersAndCourt: [],
+        visiting: [],
+        localAuthorities: [],
+        inTransit: [],
+        memorials: [],
+        totalPresentCount: 1
+      };
+    }
     const resolvedId = resolveLocationId(locationId) || locationId;
     const settlement = SETTLEMENT_BY_ID.get(locationId) || SETTLEMENT_BY_ID.get(resolvedId) || sim?.graph?.getNode?.(locationId) || null;
     if (!settlement) {
