@@ -115,6 +115,7 @@ import {
 import { executePlayerGovernanceAction } from './governed-continent.js';
 import { compactSnapshotObject, expandSnapshotObject } from './save-compactor.js';
 import { captureAuthoredEventOutcome } from './authored-event-consequences.js';
+import { applyWarCampaignStageAction, recordWarCampaignBattle } from './war-campaigns.js';
 import {
   ensureTerritorialState,
   selectTerritorialStatus,
@@ -1713,6 +1714,28 @@ export class GameSimulation {
           break;
         }
         const eff = choice.effects || {};
+        let campaignBattlePayload = null;
+        if (eff.warCampaignAction) {
+          const campaignResult = applyWarCampaignStageAction(
+            s,
+            eff.warCampaignAction,
+            (s.meta.totalDaysElapsed || 0) + 1,
+            warSpec => this.declareWar(warSpec.defenderPolityId, {
+              attackerPolityId: warSpec.attackerPolityId,
+              casusBelli: warSpec.casusBelli,
+              warGoals: warSpec.warGoals,
+              warId: warSpec.id,
+              name: warSpec.name
+            })
+          );
+          if (!campaignResult.ok) {
+            commandApplied = false;
+            feedback = campaignResult.reason || 'War campaign stage could not be recorded.';
+            break;
+          }
+          campaignBattlePayload = campaignResult.battle || null;
+          this.logChronicle('War Campaign', campaignResult.message);
+        }
         if ((eff.treasurySM || 0) < 0 && s.economy.treasurySM + eff.treasurySM < 0) {
           commandApplied = false;
           feedback = `Insufficient treasury (${s.economy.treasurySM.toLocaleString()} SM available; ${Math.abs(eff.treasurySM).toLocaleString()} SM required).`;
@@ -2023,6 +2046,18 @@ export class GameSimulation {
         s.politics.activeDilemma = null;
         feedback = eff.chronicle || `${active.title}: ${choice.label}`;
         this.logChronicle('Royal Dilemma', feedback);
+        if (campaignBattlePayload) {
+          s.politics.pendingCampaignBattle = {
+            campaignId: campaignBattlePayload.campaignId,
+            stage: campaignBattlePayload.campaignStage,
+            battleId: campaignBattlePayload.battleId,
+            locationId: campaignBattlePayload.locationId,
+            enemyPolityId: campaignBattlePayload.enemyPolityId,
+            title: campaignBattlePayload.battleTitle,
+            status: 'in_progress'
+          };
+          this.emit('launchFrontierBattle', campaignBattlePayload);
+        }
         this.awardSkillXp('compact_law', 10);
         this.evaluateCampaignEndings();
         break;
@@ -3099,16 +3134,43 @@ export class GameSimulation {
       }
     }
     const targetTerrStatus = siegeLocId ? selectTerritorialStatus(s, siegeLocId, this.graph) : null;
-    const defenderPolity = activeSiege?.polityId || targetTerrStatus?.controllerId || null;
-    if (defenderPolity && defenderPolity !== 'garamov_domain') {
+    const battleEnemyPolityId = aftermath.enemyPolityId
+      || (activeSiege?.attackerPolityId && activeSiege.attackerPolityId !== 'garamov_domain' ? activeSiege.attackerPolityId : null)
+      || (activeSiege?.polityId && activeSiege.polityId !== 'garamov_domain' ? activeSiege.polityId : null)
+      || (targetTerrStatus?.controllerId && targetTerrStatus.controllerId !== 'garamov_domain' ? targetTerrStatus.controllerId : null);
+    if (battleEnemyPolityId) {
       recordWarBattleOutcome(
         s,
         siegeLocId,
-        aftermath.outcome === 'victory' ? 'garamov_domain' : defenderPolity,
-        aftermath.outcome === 'victory' ? defenderPolity : 'garamov_domain',
+        aftermath.outcome === 'victory' ? 'garamov_domain' : battleEnemyPolityId,
+        aftermath.outcome === 'victory' ? battleEnemyPolityId : 'garamov_domain',
         battleId
       );
     }
+    const campaignWarId = aftermath.campaignId
+      ? s.politics.warCampaigns?.find(item => item.id === aftermath.campaignId)?.formalWarId
+      : null;
+    if (battleEnemyPolityId && campaignWarId && targetTerrStatus) {
+      const campaignWarIsActive = s.livingRealm?.activeWars?.some(item => item.id === campaignWarId && item.status === 'active');
+      if (campaignWarIsActive && aftermath.outcome === 'defeat' && aftermath.campaignCaptureOnDefeat
+          && targetTerrStatus.legalOwnerId === 'garamov_domain') {
+        const occupation = establishMilitaryOccupation(s, this.graph, siegeLocId, battleEnemyPolityId, {
+          method: 'campaign_breach',
+          battleId,
+          warId: campaignWarId
+        });
+        if (occupation.ok) this.logChronicle('Military Occupation', occupation.message);
+      } else if (campaignWarIsActive && aftermath.outcome === 'victory' && aftermath.campaignCaptureOnVictory
+          && targetTerrStatus.legalOwnerId !== 'garamov_domain') {
+        const occupation = establishMilitaryOccupation(s, this.graph, siegeLocId, 'garamov_domain', {
+          method: 'campaign_countercapture',
+          battleId,
+          warId: campaignWarId
+        });
+        if (occupation.ok) this.logChronicle('Military Occupation', occupation.message);
+      }
+    }
+    recordWarCampaignBattle(s, aftermath, (s.meta.totalDaysElapsed || 0) + 1);
     if (activeSiege && activeSiege.active) {
       if (aftermath.outcome === 'victory') {
         activeSiege.wallIntegrityPct = Math.max(0, (activeSiege.wallIntegrityPct ?? 50) - 25);
