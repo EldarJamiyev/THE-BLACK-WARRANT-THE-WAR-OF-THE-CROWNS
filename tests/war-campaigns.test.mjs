@@ -298,3 +298,142 @@ test('World Chronicle renders named war formations, campaign stages and actual c
   assert.ok(html.includes('310'));
   assert.ok(html.includes('The War of the Black Stair'));
 });
+
+
+test('Steppe campaign opens the formal war at Blackthorne before the Eastwind march and applies local fort consequences', () => {
+  const sim = new GameSimulation({ seed: 20261223 });
+  const opening = DILEMMA_EVENTS.find(event =>
+    event.chainId === 'war_northern_pastures' && event.stage === 1
+  );
+  const steppeStage = DILEMMA_EVENTS.find(event =>
+    event.chainId === 'war_northern_pastures' && event.stage === 2
+  );
+  const authoredStage = AUTHORED_EVENT_EXPANSION.find(event =>
+    event.chainId === 'war_northern_pastures' && event.stage === 2
+  );
+  assert.ok(opening && steppeStage && authoredStage);
+  assert.equal(opening.requiredLocationId, null);
+  assert.equal(steppeStage.requiredLocationId, 'eastwind_beacon');
+  assert.equal(authoredStage.choices[0].effects.authoredOutcome.settlementId, 'eastwind_beacon');
+  assert.equal(authoredStage.choices[0].effects.authoredOutcome.settlementName, 'Eastwind Ridge');
+
+  sim.state.meta.totalDaysElapsed = opening.minDay - 1;
+  sim.state.logistics.playerParty.locationId = 'blackthorne_keep';
+  sim.state.politics.activeDilemma = opening;
+  const openingResult = sim.enqueueCommand({
+    type: 'RESOLVE_DILEMMA',
+    eventId: opening.id,
+    choiceId: opening.choices[0].id
+  });
+  assert.equal(openingResult.ok, true);
+  const war = sim.state.livingRealm.activeWars.find(item => item.id === 'war_northern_pastures_steppe_vs_garamov');
+  assert.ok(war, 'the Steppe war must be declared before crossing into its relay fort');
+  assert.deepEqual(war.attackers, ['steppe']);
+  assert.deepEqual(war.defenders, ['garamov_domain']);
+  assert.deepEqual(war.warGoals, ['eastwind_beacon']);
+
+  sim.state.logistics.playerParty.locationId = 'eastwind_beacon';
+  sim.state.meta.totalDaysElapsed = steppeStage.minDay - 1;
+  sim.state.politics.storyFlags[opening.choices[0].setsFlag] = true;
+  sim.state.politics.activeDilemma = steppeStage;
+  sim.state.politics.resolvedEventIds = sim.state.politics.resolvedEventIds.filter(id => id !== steppeStage.id);
+  const stageResult = sim.enqueueCommand({
+    type: 'RESOLVE_DILEMMA',
+    eventId: steppeStage.id,
+    choiceId: steppeStage.choices[0].id
+  });
+  assert.equal(stageResult.ok, true);
+  const dynamics = sim.state.livingRealm.generatedTerritorialOverrides?.eastwind_beacon?.localDynamics;
+  assert.ok(dynamics, 'the expanded map holding needs its own persistent local simulation state');
+  assert.equal(dynamics.name, 'Eastwind Ridge');
+  assert.ok(dynamics.garrisonReadiness !== 80 || dynamics.unrest !== 12,
+    'the authored stage must alter the actual Eastwind Ridge local state');
+  const outcome = sim.state.politics.authoredEventOutcomes?.war_northern_pastures?.['2'];
+  assert.equal(outcome?.observed?.settlement?.name, 'Eastwind Ridge');
+  assert.ok(outcome?.observed?.institution?.name?.includes('Eastwind Ridge'));
+});
+
+test('Four Ledgers accounts for the 450 SM deposit once and queues exactly 640 tonnes at settlement', () => {
+  const sim = new GameSimulation({ seed: 20261224 });
+  const first = DILEMMA_EVENTS.find(event =>
+    event.chainId === 'war_four_ledgers' && event.stage === 1
+  );
+  const second = DILEMMA_EVENTS.find(event =>
+    event.chainId === 'war_four_ledgers' && event.stage === 2
+  );
+  const third = DILEMMA_EVENTS.find(event =>
+    event.chainId === 'war_four_ledgers' && event.stage === 3
+  );
+  assert.ok(first && second && third);
+  const initialTreasury = sim.state.economy.treasurySM;
+  sim.state.meta.totalDaysElapsed = first.minDay - 1;
+  sim.state.politics.activeDilemma = first;
+  const deposit = sim.enqueueCommand({
+    type: 'RESOLVE_DILEMMA',
+    eventId: first.id,
+    choiceId: first.choices[1].id
+  });
+  assert.equal(deposit.ok, true);
+  assert.equal(initialTreasury - sim.state.economy.treasurySM, 450);
+  assert.equal(sim.state.economy.pendingGrainImportsT || 0, 0);
+  const campaign = sim.state.politics.warCampaigns.find(item => item.id === 'war_four_ledgers');
+  assert.equal(campaign.stageHistory[0].choiceIndex, 1);
+
+  sim.state.logistics.playerParty.locationId = 'frostgate';
+  sim.state.politics.storyFlags[second.choices[0].setsFlag] = true;
+  sim.state.politics.lastEventDay = 0;
+  sim.state.meta.totalDaysElapsed = third.minDay - 1;
+  sim.state.politics.activeDilemma = third;
+  sim.state.politics.resolvedEventIds = sim.state.politics.resolvedEventIds.filter(id => id !== third.id);
+  const settlement = sim.enqueueCommand({
+    type: 'RESOLVE_DILEMMA',
+    eventId: third.id,
+    choiceId: third.choices[1].id
+  });
+  assert.equal(settlement.ok, true);
+  assert.equal(initialTreasury - sim.state.economy.treasurySM, 1100,
+    'the 450 SM deposit must be credited against the 1,100 SM final convoy bill');
+  assert.equal(sim.state.economy.pendingGrainImportsT, 640,
+    'the eleven-barge cargo must be counted exactly once');
+  const route = sim.state.livingRealm.tradeRoutes.find(item => item.id === 'route_goldmere_frostgate');
+  assert.ok(route);
+  assert.ok(route.currentFlowRatio > 0);
+  assert.equal(campaign.stageHistory.length, 2);
+});
+
+test('World Chronicle renders named war formations, campaign stages and actual casualty totals', () => {
+  const sim = new GameSimulation({ seed: 20261225 });
+  sim.state.politics.warCampaigns = [{
+    id: 'war_black_stair',
+    name: 'The War of the Black Stair',
+    theatre: 'Ashen Stair · Frostgate · Greybridge',
+    cause: 'The Ashen Empire demands a permanent frontier garrison.',
+    belligerents: ['Garamov Domain', 'Ashen Empire'],
+    leaders: ['Grand Duke Eldar Garamov', 'Marshal Severan Korr', 'Mahir Qadren'],
+    opposingForce: 'First Cinder Legion · Black Anvil Assault Cohort · Sable Spur Cavalry Wing',
+    stageHistory: [{ stage: 2, day: 41, title: 'First Blood at the Ashen Stair', choiceLabel: 'Hold the Frostgate pass' }],
+    battles: [{
+      battleId: 'battle-register-test',
+      day: 41,
+      title: 'First Blood at the Ashen Stair',
+      locationId: 'frostgate',
+      enemyPolityId: 'ashen',
+      enemyName: 'Ashen Imperial Northern Expeditionary Host',
+      enemyCommanderName: 'Marshal Severan Korr',
+      outcome: 'victory',
+      fatalities: 11,
+      wounded: 22,
+      enemyLosses: 310,
+      prisonersCaptured: 54
+    }],
+    totalDomainFatalities: 11,
+    totalDomainWounded: 22,
+    totalEnemyLosses: 310
+  }];
+  const html = renderWorldChronicleDrawerHTML(sim);
+  assert.ok(html.includes('war-campaign-register'));
+  assert.ok(html.includes('First Cinder Legion'));
+  assert.ok(html.includes('Marshal Severan Korr'));
+  assert.ok(html.includes('The War of the Black Stair'));
+  assert.ok(html.includes('310'));
+});
