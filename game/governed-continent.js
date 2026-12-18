@@ -745,6 +745,16 @@ export function tickGovernedContinentDaily(state, graph = null, _rng = null) {
       if (inst.pressureState !== 'steady') strainedInst++;
     }
 
+    // The same institutions may also be represented in the settlement-local
+    // dynamics ledger (created by authored governance effects). They must be
+    // synchronized by value, not by shared object identity: JSON save/reload
+    // necessarily separates object references.
+    if (st?.institutions && typeof st.institutions === 'object' && !Array.isArray(st.institutions)) {
+      for (const inst of rec.institutions) {
+        st.institutions[inst.type] = { ...inst };
+      }
+    }
+
     const avgInst = rec.institutions.length ? instLocalSum / rec.institutions.length : 74;
     const avgInfra = (rec.infrastructure.roadRepairPct + rec.infrastructure.granaryConditionPct + rec.infrastructure.wallConditionPct + rec.infrastructure.crossingConditionPct) / 4;
     infraSum += avgInfra;
