@@ -10,7 +10,7 @@ These scenes move between family, civic, religious, commercial and security life
 
 ## 1. Prince Edric Aldricson — The Name on the Wrong Side of the Seal
 
-**Character ID:** edric_aldricson
+**Character ID:** `edric_aldricson`
 
 ### Third-person limited viewpoint: Prince Edric Aldricson
 ### Chronology: Pre-campaign; an undated private audience with King Aldric III
@@ -68,7 +68,7 @@ The scene deepens Edric's filial longing, pride, legal seriousness and need for 
 
 ## 2. Queen Dowager Elenora Valemont — A Mother Cannot Sign for Her Son
 
-**Character ID:** elenora_valemont
+**Character ID:** `elenora_valemont`
 
 ### Third-person limited viewpoint: Queen Dowager Elenora Valemont
 ### Chronology: Pre-campaign; a separate, undated family conversation after Edric's legal exercise
@@ -114,7 +114,7 @@ Elenora's maternal protectiveness is developed as both strength and possible con
 
 ## 3. Countess Elsbeth Goldmere — The Measure That Did Not Fit the Granary
 
-**Character ID:** elsbeth_goldmere
+**Character ID:** `elsbeth_goldmere`
 
 ### Third-person limited viewpoint: Countess Elsbeth Goldmere
 ### Chronology: Pre-campaign; an undated review of Goldmere grain access and civic representations
@@ -150,7 +150,7 @@ Elsbeth's private ambition, political independence and conflict between contract
 
 ## 4. Lord Oswin Ironholt — The Furnace Debt
 
-**Character ID:** oswin_ironholt
+**Character ID:** `oswin_ironholt`
 
 ### Third-person limited viewpoint: Lord Oswin Ironholt
 ### Chronology: Pre-campaign; an undated foundry inspection and production review
@@ -194,7 +194,7 @@ Oswin's pride, industrial ambition and dependence on skilled labour are dramatiz
 
 ## 5. His Holiness Aurelian IX — The Sanctuary Is Not a Crown
 
-**Character ID:** aurelian_ix
+**Character ID:** `aurelian_ix`
 
 ### Third-person limited viewpoint: His Holiness Aurelian IX
 ### Chronology: Pre-campaign; an undated ecclesiastical hearing
@@ -236,7 +236,7 @@ Aurelian's sincere religious conviction, political influence and fear of institu
 
 ## 6. Prince Tomas Veyr — The Applause After the Market Closes
 
-**Character ID:** tomas_veyr
+**Character ID:** `tomas_veyr`
 
 ### Third-person limited viewpoint: Prince Tomas Veyr
 ### Chronology: Pre-campaign; an undated chartered-city market assembly
@@ -276,7 +276,7 @@ Tomas's reformist convictions, charm, ambition and appetite for public recogniti
 
 ## 7. Garrick Vane — The Guard Who Kept the Door
 
-**Character ID:** garrick_vane
+**Character ID:** `garrick_vane`
 
 ### Third-person limited viewpoint: Garrick Vane
 ### Chronology: Pre-campaign; an undated palace access review with Captain Maeron Dusk
@@ -316,7 +316,7 @@ Garrick's honour, melancholy and loyalty to Valedorn's people are developed thro
 
 ## 8. Baroness Mirelle Ashcombe — The Toll That Had a Face
 
-**Character ID:** mirelle_ashcombe
+**Character ID:** `mirelle_ashcombe`
 
 ### Third-person limited viewpoint: Baroness Mirelle Ashcombe
 ### Chronology: Pre-campaign; an undated Blackfen toll hearing
