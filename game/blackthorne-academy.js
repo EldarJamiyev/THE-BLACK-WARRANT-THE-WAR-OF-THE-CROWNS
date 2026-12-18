@@ -369,7 +369,7 @@ export function reviewAcademyConduct(academyInput, candidateId, day = 0) {
       : `${candidate.name} did not pass the independent conduct review; no examination qualification or oath eligibility was granted.`
   });
   return {
-    ok: passed,
+    ok: true,
     passed,
     message: passed
       ? `${candidate.name} passed the separate conduct review. The independent Black Standard examination is now available.`
