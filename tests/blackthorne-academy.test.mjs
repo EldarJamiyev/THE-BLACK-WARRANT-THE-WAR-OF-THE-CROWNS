@@ -191,7 +191,7 @@ test('campaign commands, weekly cost, drawer and save restoration preserve Acade
   assert.deepEqual(restored.state.academy.candidates, sim.state.academy.candidates);
   assert.equal(restored.state.academy.totalTrainingExpenditureSM, sim.state.academy.totalTrainingExpenditureSM);
 
-  const legacy = JSON.parse(sim.toJSON());
+  const legacy = JSON.parse(JSON.stringify(sim.toJSON()));
   delete legacy.academy;
   const legacyRestored = new GameSimulation({ seed: 9102 });
   assert.equal(legacyRestored.loadFromSnapshot(legacy), true);
