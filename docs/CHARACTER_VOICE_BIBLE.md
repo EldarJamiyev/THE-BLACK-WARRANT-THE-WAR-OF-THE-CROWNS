@@ -82,3 +82,21 @@ The playable **The Black Thorn and the Order to Stop** arc must preserve the est
 ## Veyra Sorn — viewpoint dialogue guardrail
 
 [Veyra Sorn — The Ashen Voice](../manuscript/character-development/chapters/20-veyra-sorn-the-ashen-voice.md) grounds her urgent, fierce and bitingly eloquent voice in household consequences. She can speak with anger, but her dialogue must distinguish a verified store shortage from an expected delivery, a disputed mark from a proven forgery, and a political accusation from a legal finding. She must never speak for every poor household as though they share one mind.
+
+
+## Additional voices — Volume XXVIII
+
+The eight new viewpoint histories add the following attention patterns to the existing character voice profiles. These notes do not replace their authoritative dossier voices or create catchphrases.
+
+| Character | Attention and rhythm | Pressure behaviour and limit |
+|---|---|---|
+| Prince Edric Aldricson | Formal but increasingly direct; listens for the legal meaning beneath a ceremonial phrase and dislikes being treated as a child. | His need for paternal recognition can sharpen his pride. Keep the Last Testament's status unverified and let him distinguish bloodline from proof. |
+| Queen Dowager Elenora Valemont | Warm, controlled and politically alert; notices the difference between an ordinary kindness and a gesture the court will interpret. | Maternal protection can become control. She can support Edric without speaking in his place or reducing Isolde to an enemy. |
+| Countess Elsbeth Goldmere | Practical, exact and dryly patient; attends to access, obligations, storage and the people who must use a distribution rule. | Resists being turned into a political instrument. She does not equate a recorded stock figure with a delivered allotment or a vote. |
+| Lord Oswin Ironholt | Blunt, material and proud of craft; notices sound, temper, heat, charcoal quality and the difference between a schedule and completed work. | Dislikes public correction but can own a bad forecast. Never makes iron appear by decree or speaks for every foundry worker. |
+| His Holiness Aurelian IX | Solemn and measured without becoming prophetic; distinguishes conviction, doctrine, sanctuary and constitutional authority. | Resists using the Church as a claimant's instrument. No supernatural sign supplies evidence or decides a vote. |
+| Prince Tomas Veyr | Warm, fluent and memorable in public; turns policy into bread, wages, charters and everyday consequences. | Can enjoy applause and must confront its limits. He cannot claim a mandate from people who have not given one. |
+| Garrick Vane | Stoic, spare and observant; sees doors, credentials, guard responsibility and the person affected by a command. | Challenges an unlawful order without claiming command over Maeron Dusk or treating every rival as corrupt. |
+| Baroness Mirelle Ashcombe | Controlled, defensive and locally exact; notices toll records, maintenance burdens, jurisdiction and the dignity attached to office. | Pride can make her mistake a challenge to jurisdiction for an attack on her person. Accusation remains distinct from proof. |
+
+These attention patterns should make the characters recognisable through priorities and rhythm, not repeated slogans. Let them interrupt, evade, concede, become embarrassed, show affection or remain angry when the scene warrants it.
