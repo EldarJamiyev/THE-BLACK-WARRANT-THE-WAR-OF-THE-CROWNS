@@ -1158,7 +1158,7 @@ test('27. Cloud Neural TTS Proxy, 114-NPC Strict Gender Casting, Non-Robotic Bro
   assert.equal(splitSegs[1].characterId, 'aliya_jamiyeva');
 
   // Strict 114-NPC gender audit: zero misgendered rulers or expanded political cast
-  assert.equal(FEMALE_CHARACTER_IDS.size, 41);
+  assert.equal(FEMALE_CHARACTER_IDS.size, 42);
   for (const npc of ALL_COGNITIVE_NPCS) {
     const prof = getFullCharacterProfile(npc);
     const expectFemale = FEMALE_CHARACTER_IDS.has(prof.id);
@@ -1472,7 +1472,7 @@ test('29. P0 Server Security: 127.0.0.1 Bind, Per-Launch Token, Origin/Referer G
   }
 });
 
-test('30. P1 Dilemma Idempotency, 1,581-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
+test('30. P1 Dilemma Idempotency, 1,617-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
   // 1) 100% deterministic preview-to-effect parity across all 539 dilemmas / 1,617 choices
   assert.equal(DILEMMA_EVENTS.length, 539);
   let choiceCount = 0;
@@ -1492,7 +1492,7 @@ test('30. P1 Dilemma Idempotency, 1,581-Choice Effect-to-Preview Parity & Rovan 
       );
     }
   }
-  assert.equal(choiceCount, 1581);
+  assert.equal(choiceCount, 1617);
 
   // 2) Rovan's Winter Dispatch fixes (no Clause IV, aligned cost/cart grain import, Rimegard counter-ciphers + 48h envoy delay + 2 Skill Pts)
   const rovanEv = DILEMMA_EVENTS.find(e => e.id === 'evt_rovan_winter_ultimatum');
