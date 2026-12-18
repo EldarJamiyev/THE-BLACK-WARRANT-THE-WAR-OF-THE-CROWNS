@@ -46,7 +46,7 @@ The Truce of the Three Clans, Ice-Break of Greybridge, Granary Reform, Sunken Ba
 | **War of the Black Stair** | Day 35 — ultimatum | Day 41 — Frostgate battle | Day 48 — Greybridge siege battle |
 | **War of the Crown and the Compact** | Day 58 — Vael articles | Day 64 — Frostgate battle | Day 71 — seven-hundred-step parley |
 | **War of the Four Ledgers** | Day 82 — four manifests | Day 88 — Kraken's Reach convoy battle | Day 95 — Frostgate Exchange settlement |
-| **War of the Northern Pastures** | Day 107 — Five Wells demand | Day 114 — Eastwind battle | Day 121 — second Eastwind battle |
+| **War of the Northern Pastures** | Day 107 — Four Wells demand | Day 114 — Eastwind battle | Day 121 — second Eastwind battle |
 
 These are earliest campaign-day triggers. Battle and parley stages also require the player to reach their named theatre. If the player delays the march, the stage remains pending and appears on the first daily event cycle after arrival. The actual day of resolution is written into the persistent campaign record. No army teleports across the map to satisfy a story beat.
 
@@ -191,23 +191,23 @@ The crisis therefore affects winter food security and trade routes, not just dia
 
 ### Cause
 
-On Campaign Day 107, a sealed demand from Great Khan Arslan Temur reaches Blackthorne Keep through Saran Temur and Tumar Bek. It claims three winter grazing corridors and four named water rights. Khasar Tegin's vanguard is ordered to mark the new pasture line with Steppe standards. Tumar Bek refuses to certify the demand as a lawful clan compact.
+On Campaign Day 107, a sealed demand from Great Khan Arslan Temur reaches Blackthorne Keep through Saran Temur and Tumar Bek. It claims Red Grass Reach, Horsewind Plain and Saltpan Run, plus water rights at Eastwind Spring, Greyglass Well, Tumar's Ford and Saran's Cistern. Tumar Bek refuses to certify the demand as a lawful shared-use compact. Khasar Tegin is ordered to secure Eastwind Ridge, the Steppe's forward relay fort and courier road.
 
 ### Battles
 
-**Day 114 — The Red Grass Field Clash**
+**Day 114 — The Red Grass Field Clash at Eastwind Ridge**
 
-- Theatre: Eastwind Ridge and Eastwind Beacon.
+- Theatre: Eastwind Ridge, the Steppe-owned forward signal fort in the Far Eastern Rim.
 - Commander: Khasar Tegin.
 - Host: the vanguard of Arslan Temur's 8,400-rider expedition.
 - Battlefield: open Steppe plains.
 - Enemy scale: 2.25 times the player's mobilized battle strength.
 - Formation composition: 8% infantry, 6% heavy infantry, 56% cavalry and 30% archers.
-- A Domain victory can establish temporary occupation of Eastwind Beacon.
+- A Domain victory can establish temporary occupation of the Steppe-owned Eastwind Ridge fort. A later Domain defeat can return the relay to Steppe control; the engine avoids allocating a second occupation garrison to a fort already held by the Domain.
 
 **Day 121 — The Second Spear at Eastwind**
 
-- Theatre: Eastwind Beacon.
+- Theatre: Eastwind Ridge and its Steppe relay fort.
 - Commander: Great Khan Arslan Temur.
 - Host: the second Steppe field column.
 - Battlefield: open Steppe plains.
