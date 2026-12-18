@@ -38,7 +38,7 @@ export const DYNASTIES_AND_HOUSES = Object.freeze([
     headId: 'eldar_garamov',
     heirId: 'cedric_ravenshield',
     canonStatus: 'confirmed',
-    members: ['eldar_garamov', 'cedric_ravenshield', 'kael_draven', 'aldwin_crowe', 'seraphine_ashford', 'hadrik_stonehand'],
+    members: ['eldar_garamov', 'cedric_ravenshield', 'kael_draven', 'aldwin_crowe', 'seraphine_ashford', 'hadrik_stonehand', 'tavian_rusk'],
     successionRule: 'Sworn exclusively to Eldar Garamov; Cedric Ravenshield holds operational second command.',
     landsSummary: 'Five 160-strong field company billets plus 200-strong Blackthorne central cadre.',
     wealthTier: 'Funded directly from Domain receipts; forbidden from foreign mercenary hire.',
@@ -881,6 +881,10 @@ export const CHARACTER_LINEAGE_MAP = Object.freeze({
   aldwin_crowe: { houseId: 'black_banner_brotherhood', familyId: 'fam_crowe', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: ['black_banner_brotherhood'], patronageId: 'cedric_ravenshield', lineageStatus: 'confirmed_canon' },
   seraphine_ashford: { houseId: 'black_banner_brotherhood', familyId: 'fam_ashford', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: ['black_banner_brotherhood'], patronageId: 'eldar_garamov', lineageStatus: 'confirmed_canon' },
   maren_coldwell: { houseId: 'house_garamov', familyId: 'fam_coldwell', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: ['house_garamov'], patronageId: 'hadrik_stonehand', lineageStatus: 'confirmed_canon' },
+  aveline_dorr: { houseId: null, familyId: 'fam_dorr', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: [], patronageId: null, lineageStatus: 'expanded_canon' },
+  halric_sorne: { houseId: null, familyId: 'fam_sorne', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: [], patronageId: null, lineageStatus: 'expanded_canon' },
+  dorrik_vask: { houseId: null, familyId: 'fam_vask', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: [], patronageId: null, lineageStatus: 'expanded_canon' },
+  tavian_rusk: { houseId: 'black_banner_brotherhood', familyId: 'fam_rusk', institutionId: 'garamov_domain', parents: [], spouses: [], siblings: [], children: [], allegianceHouseIds: ['black_banner_brotherhood', 'house_garamov'], patronageId: 'cedric_ravenshield', lineageStatus: 'expanded_canon' },
 
   // Garam Empire
   rovan_iii: { houseId: 'house_garam', familyId: 'fam_garam', institutionId: 'garam', parents: [], spouses: [], siblings: [], children: ['amara_garam'], allegianceHouseIds: ['house_garam'], patronageId: null, lineageStatus: 'confirmed_canon' },
