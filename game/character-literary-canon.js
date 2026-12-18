@@ -4616,7 +4616,8 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     "arcStages": [
       "A market delivery discrepancy forces Mara to choose between publishing a cautious tally and making a stronger accusation she cannot yet support.",
       "A second weighing reveals which parts of the record can be confirmed and which depend on witness memory.",
-      "The public response tests whether Mara can preserve trust while admitting that the evidence does not identify a culprit."
+      "The public response tests whether Mara can preserve trust while admitting that the evidence does not identify a culprit.",
+      "Mara helps publish a repeatable weighing procedure and a dated correction trail; households may still disagree about responsibility, and she does not name a culprit without proof."
     ],
     "sceneSeeds": [
       "A miller challenges the damp-grain tare on a market scale.",
@@ -4664,7 +4665,8 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     "arcStages": [
       "An old associate's disappearance threatens Rellan's network, but the surviving records support several plausible explanations.",
       "A client demands a route guarantee that no broker can honestly give.",
-      "Rellan chooses whether to spend scarce funds on an inquiry or protect the carriers who still depend on him."
+      "Rellan chooses whether to spend scarce funds on an inquiry or protect the carriers who still depend on him.",
+      "He closes the account with a verified list of obligations and a revised carrier agreement; the network survives only where counterparties accept the new limits, and the missing associate's fate remains unresolved."
     ],
     "sceneSeeds": [
       "A cargo manifest lists a carrier who denies taking the load.",
@@ -4712,7 +4714,8 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     "arcStages": [
       "Two witnesses give conflicting accounts of a local incident; Savin must preserve both before deciding what can be corroborated.",
       "A patron offers safe access to records in exchange for withholding a damaging qualification.",
-      "Savin publishes an attributed account with an explicit unresolved section, accepting criticism from both sides."
+      "Savin publishes an attributed account with an explicit unresolved section, accepting criticism from both sides.",
+      "A later correction records which claim changed, who supplied the new source and why the original uncertainty was justified; Savin preserves both versions rather than silently rewriting the first record."
     ],
     "sceneSeeds": [
       "A copyist discovers that a date was normalized after the original was signed.",
@@ -4760,7 +4763,8 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     "arcStages": [
       "A client submits an escort proposal with no dated muster, surveyed route or funded bond; Deren prepares a recommendation for Berric.",
       "Revised terms expose a conflict between the client's desired schedule and Grey Pennon's verified capacity.",
-      "Deren presents a final recommendation; Berric must approve any conditional offer, and deployment remains blocked until the actual muster and prerequisites are verified."
+      "Deren presents a final recommendation; Berric must approve any conditional offer, and deployment remains blocked until the actual muster and prerequisites are verified.",
+      "The company reviews the contract after the decision and records the accepted or refused terms, actual personnel return and outstanding obligations; Deren's responsibility remains verification and advice, not final command."
     ],
     "sceneSeeds": [
       "A company roll contains names whose current availability has not been checked.",
