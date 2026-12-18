@@ -1,0 +1,416 @@
+/**
+ * Blackthorne Academy of Arms and Service
+ *
+ * The Academy is the Garamov Domain's official military school and the exclusive
+ * qualification route into the Black Banner. Training is human, finite, costly,
+ * measurable and persisted in campaign saves.
+ */
+
+export const BLACKTHORNE_ACADEMY = Object.freeze({
+  id: 'blackthorne_academy',
+  name: 'Blackthorne Academy of Arms and Service',
+  commonName: 'The Black Banner Academy',
+  locationId: 'blackthorne_ward',
+  polityId: 'garamov_domain',
+  headmasterId: 'edran_thalen',
+  motto: 'No one is born a Black Banner. Every Black Banner is made.',
+  title: 'The Last Measure',
+  foundedBy: 'eldar_garamov',
+  exclusiveBannerQualification: true,
+  openingCertifiedSworn: 1000
+});
+
+export const ACADEMY_HEADMASTER = Object.freeze({
+  id: 'edran_thalen',
+  name: 'Master Edran Thalen',
+  ageAtCampaignStart: 56,
+  title: 'The Last Measure · First Preceptor · Keeper of the Seven Courts',
+  role: 'Headmaster and Principal Martial Instructor of the Blackthorne Academy',
+  origin: 'Garamov Domain',
+  locationId: 'blackthorne_ward',
+  polityId: 'garamov_domain',
+  allegiance: 'House Garamov and Eldar Garamov',
+  commandAuthority: 'Academic instruction, martial assessment, examination and certification only. No field command, sovereign authority, or independent command over sworn Bannermen.',
+  definingTalent: 'A rare diagnostic teacher who identifies the precise technical, physical or decision-making fault holding an individual back, then builds a personal training method around that student. He can develop exceptional skill from a very weak starting point; he does not promise impossible outcomes or overcome every human limitation.',
+  philosophy: 'A weak beginning is a fact. Remaining weak because nobody taught you properly is a failure of instruction.',
+  challenge: 'Give me the weakest recruit in this Domain. Do not tell me what he cannot do. Give me the time, the equipment and the opportunity to teach him. Then judge what he becomes.',
+  personality: ['Composed', 'Observant', 'Patient', 'Demanding', 'Quietly authoritative', 'Never humiliates students for honest failure'],
+  biography: 'Born in Blackthorne Ward to a family without noble rank or a celebrated martial tradition, Edran began as an ungifted and frequently unsuccessful student. Poor coordination, modest endurance and awkward weapon handling made him easy to overlook. He became obsessed with understanding why instruction worked for one student and failed another. He studied balance, timing, distance, defensive habits, conditioning, weapon mechanics, mounted movement and the effects of pressure; he recorded mistakes and compared teaching methods instead of treating one drill as universal. His own abilities became exceptional through deliberate correction, but his defining achievement was the method he developed for teaching others. When Eldar formed the Black Banner, Edran helped establish the Academy as the institution capable of producing and preserving the Brotherhood’s required standard. His exact appointment date and the Academy’s founding year remain unassigned until reconciled with the documented Banner formation chronology.',
+  canonBoundaries: [
+    'No supernatural ability, magic, impossible biology, immortality or guaranteed transformation.',
+    'Weak recruits receive a genuine opportunity to train; injuries, age, ability, time, choice, funding and human limits remain real.',
+    'Edran is not a commander, captain-general, field marshal, sovereign or independent faction leader.',
+    'Eldar remains the sole sovereign authority over the Black Banner; Cedric Ravenshield retains his established command-continuity role and Kael Draven retains assault command.',
+    'The Black Banner remains 1,000 sworn: five 160-person field companies and a 200-person central cadre. Domain security remains a separate 700.',
+    'Toğrul Garamov is not a Black Banner member and must never be included in its rolls.'
+  ]
+});
+
+export const ACADEMY_FACILITIES = Object.freeze([
+  { id: 'seven_courts', name: 'The Seven Courts', purpose: 'Seven dedicated training courts for foundations, balance, weapons, defence, movement, formation work and judgment.' },
+  { id: 'hall_of_a_thousand_forms', name: 'The Hall of a Thousand Forms', purpose: 'A central weapons hall for swords, spears, polearms, axes, hammers, shields, daggers, bows and other documented combat disciplines.' },
+  { id: 'iron_horse_grounds', name: 'The Iron Horse Grounds', purpose: 'Horsemanship, mounted combat, weapon control from horseback and cavalry coordination.' },
+  { id: 'mountain_of_trials', name: 'The Mountain of Trials', purpose: 'Grounded training terrain for steep slopes, narrow passages, unstable footing, weather exposure and difficult visibility.' },
+  { id: 'armourers_gallery', name: "The Armourers' Gallery", purpose: 'Weapon maintenance, armour fitting, balance, equipment familiarity and practical failure recognition.' },
+  { id: 'house_of_recovery', name: 'The House of Recovery', purpose: 'Medical care, rehabilitation, conditioning, injury prevention and supervised return to training.' },
+  { id: 'hall_of_the_black_standard', name: 'The Hall of the Black Standard', purpose: 'Ceremonial and archival hall preserving verified examinations, instructor records, graduate names and the Brotherhood’s institutional history.' }
+]);
+
+export const ACADEMY_COMBAT_SKILLS = Object.freeze([
+  { id: 'sword_mastery', name: 'Sword Mastery' },
+  { id: 'polearm_spear_mastery', name: 'Polearm and Spear Mastery' },
+  { id: 'axe_hammer_mastery', name: 'Axe and Hammer Mastery' },
+  { id: 'shield_defence', name: 'Shield and Defensive Combat' },
+  { id: 'dagger_close_quarters', name: 'Dagger and Close-Quarters Combat' },
+  { id: 'unarmed_grappling', name: 'Unarmed Combat and Grappling' },
+  { id: 'ranged_weapons', name: 'Ranged Weapons' },
+  { id: 'mounted_combat', name: 'Mounted Combat' },
+  { id: 'footwork_balance', name: 'Footwork, Balance and Positioning' },
+  { id: 'combat_endurance', name: 'Combat Endurance and Sustained Performance' },
+  { id: 'weapon_retention', name: 'Weapon Retention and Defensive Recovery' },
+  { id: 'battlefield_formation', name: 'Battlefield and Formation Fighting' }
+]);
+
+export const BLACK_BANNER_QUALIFICATION_FLOOR = 91;
+
+const ALL_SKILL_IDS = Object.freeze(ACADEMY_COMBAT_SKILLS.map(skill => skill.id));
+
+export const ACADEMY_MEASURES = Object.freeze([
+  {
+    id: 'truth_of_the_beginning',
+    name: 'Measure I — The Truth of the Beginning',
+    purpose: 'An honest individual assessment. Edran records the recruit’s real starting position without ridicule or inflated scores.',
+    skillIds: [],
+    assessmentOnly: true
+  },
+  {
+    id: 'reconstruction',
+    name: 'Measure II — The Reconstruction',
+    purpose: 'Rebuild bodily control, balance, coordination, movement, strength, breathing, flexibility and sustainable endurance.',
+    skillIds: ['footwork_balance', 'combat_endurance']
+  },
+  {
+    id: 'language_of_weapons',
+    name: 'Measure III — The Language of Weapons',
+    purpose: 'Teach weapon mechanics, timing, distance, attack recognition, defensive responses and technically sound use of principal weapons.',
+    skillIds: ['sword_mastery', 'polearm_spear_mastery', 'axe_hammer_mastery']
+  },
+  {
+    id: 'breaking_of_habits',
+    name: 'Measure IV — The Breaking of Habits',
+    purpose: 'Correct ingrained faults under pressure, including unreliable defence, poor close-quarters judgment and uncontrolled reactions.',
+    skillIds: ['shield_defence', 'dagger_close_quarters', 'unarmed_grappling']
+  },
+  {
+    id: 'unfamiliar_battlefield',
+    name: 'Measure V — The Unfamiliar Battlefield',
+    purpose: 'Apply skill across distance, mounted movement, difficult terrain, poor visibility, weather and changing formations.',
+    skillIds: ['ranged_weapons', 'mounted_combat']
+  },
+  {
+    id: 'complete_recovery_and_formation',
+    name: 'Measure VI — Retention, Recovery and Formation',
+    purpose: 'Preserve control after contact, recover from disruption, retain equipment and operate as a disciplined member of a formation.',
+    skillIds: ['weapon_retention', 'battlefield_formation']
+  },
+  {
+    id: 'complete_warrior',
+    name: 'Measure VII — The Complete Warrior',
+    purpose: 'Integrate all twelve combat disciplines. The recruit must demonstrate that separate skills function together under pressure, not merely as isolated scores.',
+    skillIds: ALL_SKILL_IDS,
+    integratedWeeksRequired: 8
+  }
+]);
+
+export function createInitialAcademyState() {
+  return {
+    schemaVersion: 1,
+    institution: {
+      ...BLACKTHORNE_ACADEMY,
+      facilityConditionPct: 100,
+      facilities: ACADEMY_FACILITIES.map(item => ({ ...item, conditionPct: 100, operational: true })),
+      staff: [
+        { characterId: 'edran_thalen', office: 'First Preceptor', authority: 'instruction_and_certification' }
+      ]
+    },
+    headmaster: { ...ACADEMY_HEADMASTER, personality: [...ACADEMY_HEADMASTER.personality], canonBoundaries: [...ACADEMY_HEADMASTER.canonBoundaries] },
+    openingRegister: {
+      certifiedSwornAtCampaignStart: 1000,
+      individualNamesReconstructed: false,
+      note: 'The 1,000 sworn members present at Campaign Day 1 are established graduates of the Academy. Their historical individual rolls are not fabricated or backfilled by this addition.'
+    },
+    recruitment: { maxConcurrentCandidates: 6, weeklyMaintenanceSM: 45, weeklyCostPerCandidateSM: 8, trainingGainPerWeek: 1.1 },
+    candidates: [],
+    graduates: [],
+    history: [{
+      id: 'academy_opening_register',
+      day: 0,
+      category: 'Founding Register',
+      text: 'The Academy’s opening register recognizes the existing 1,000 sworn Black Banner members as previously qualified graduates; no new troop numbers are created.'
+    }],
+    nextCandidateSequence: 1,
+    weeksOperated: 0,
+    lastTrainingDay: 0,
+    totalTrainingExpenditureSM: 0,
+    lastWeeklyCostSM: 0
+  };
+}
+
+export function ensureAcademyState(state) {
+  if (!state || typeof state !== 'object') return createInitialAcademyState();
+  if (!state.academy || typeof state.academy !== 'object') state.academy = createInitialAcademyState();
+  const base = createInitialAcademyState();
+  const academy = state.academy;
+  academy.schemaVersion = 1;
+  academy.institution = { ...base.institution, ...(academy.institution || {}) };
+  academy.institution.facilities = Array.isArray(academy.institution.facilities) && academy.institution.facilities.length
+    ? academy.institution.facilities
+    : base.institution.facilities;
+  academy.institution.staff = Array.isArray(academy.institution.staff) ? academy.institution.staff : base.institution.staff;
+  academy.headmaster = { ...base.headmaster, ...(academy.headmaster || {}) };
+  academy.openingRegister = { ...base.openingRegister, ...(academy.openingRegister || {}) };
+  academy.recruitment = { ...base.recruitment, ...(academy.recruitment || {}) };
+  academy.candidates = Array.isArray(academy.candidates) ? academy.candidates : [];
+  academy.graduates = Array.isArray(academy.graduates) ? academy.graduates : [];
+  academy.history = Array.isArray(academy.history) ? academy.history : [];
+  academy.nextCandidateSequence = Math.max(1, Math.floor(Number(academy.nextCandidateSequence) || 1));
+  academy.weeksOperated = Math.max(0, Math.floor(Number(academy.weeksOperated) || 0));
+  academy.totalTrainingExpenditureSM = Math.max(0, Math.floor(Number(academy.totalTrainingExpenditureSM) || 0));
+  for (const candidate of academy.candidates) {
+    if (!candidate || typeof candidate !== 'object') continue;
+    candidate.skills = normalizeCandidateSkills(candidate.skills);
+    candidate.conductRecord = candidate.conductRecord && typeof candidate.conductRecord === 'object'
+      ? candidate.conductRecord
+      : { warnings: [], integrity: 'clear', discipline: 'clear', judgment: 'satisfactory' };
+    if (!Array.isArray(candidate.conductRecord.warnings)) candidate.conductRecord.warnings = [];
+    candidate.trainingWeeks = Math.max(0, Math.floor(Number(candidate.trainingWeeks) || 0));
+    candidate.integratedWeeks = Math.max(0, Math.floor(Number(candidate.integratedWeeks) || 0));
+    candidate.measureIndex = Math.max(1, Math.min(ACADEMY_MEASURES.length, Math.floor(Number(candidate.measureIndex) || 1));
+  }
+  return academy;
+}
+
+function normalizeCandidateSkills(input = {}) {
+  const skills = {};
+  for (const id of ALL_SKILL_IDS) {
+    const value = Number(input[id] ?? 5);
+    skills[id] = Number.isFinite(value) ? Math.max(0, Math.min(100, Number(value.toFixed(2)))) : 5;
+  }
+  return skills;
+}
+
+export function findAcademyCandidate(academy, candidateId) {
+  return ensureAcademyState({ academy }).candidates.find(candidate => candidate.id === candidateId) || null;
+}
+
+export function enrollAcademyCandidate(academyInput, { name, day = 0, rng = null } = {}) {
+  const academy = ensureAcademyState({ academy: academyInput });
+  const candidateName = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 64);
+  if (!candidateName) return { ok: false, message: 'Enter the recruit’s full name before enrolment.' };
+  const active = academy.candidates.filter(candidate => ['training', 'ready_for_exam', 'qualified', 'oath_sworn'].includes(candidate.status)).length;
+  if (active >= academy.recruitment.maxConcurrentCandidates) {
+    return { ok: false, message: `The Academy has reached its ${academy.recruitment.maxConcurrentCandidates}-candidate supervised capacity. Wait for a place to open.` };
+  }
+  if (academy.candidates.some(candidate => candidate.name.toLowerCase() === candidateName.toLowerCase() && candidate.status !== 'withdrawn')) {
+    return { ok: false, message: 'A candidate with that name is already recorded in the Academy register.' };
+  }
+  const random = typeof rng === 'function' ? rng : () => 0.5;
+  const skills = {};
+  for (const id of ALL_SKILL_IDS) {
+    const roll = Number(random());
+    skills[id] = 5 + Math.floor((Number.isFinite(roll) ? Math.max(0, Math.min(0.999999, roll)) : 0.5) * 24);
+  }
+  const sequence = academy.nextCandidateSequence++;
+  const candidate = {
+    id: `academy_recruit_${String(sequence).padStart(4, '0')}`,
+    name: candidateName,
+    origin: 'Garamov Domain volunteer',
+    enrolledDay: Math.max(0, Math.floor(Number(day) || 0)),
+    status: 'training',
+    measureIndex: 1,
+    trainingWeeks: 0,
+    integratedWeeks: 0,
+    skills,
+    conductRecord: { warnings: [], integrity: 'clear', discipline: 'clear', judgment: 'satisfactory' },
+    examination: null,
+    oathAccepted: false,
+    history: [{
+      day: Math.max(0, Math.floor(Number(day) || 0)),
+      measureId: ACADEMY_MEASURES[0].id,
+      text: 'Edran completed the initial assessment and recorded the recruit’s true starting position without judgment or inflated scores.'
+    }]
+  };
+  academy.candidates.push(candidate);
+  academy.history.unshift({
+    id: `academy_enrolment_${candidate.id}`,
+    day: candidate.enrolledDay,
+    category: 'Enrolment',
+    text: `${candidate.name} entered the Academy as a Domain volunteer; individual Seven Measures instruction began from the recorded starting assessment.`
+  });
+  return { ok: true, candidate, message: `${candidate.name} enrolled under Master Edran Thalen. The initial assessment is recorded; Measure II begins at the recruit’s true starting level.` };
+}
+
+export function setAcademyCandidateTraining(academyInput, candidateId, active) {
+  const academy = ensureAcademyState({ academy: academyInput });
+  const candidate = academy.candidates.find(item => item.id === candidateId);
+  if (!candidate) return { ok: false, message: 'Academy candidate not found.' };
+  if (candidate.status === 'sworn' || candidate.status === 'withdrawn' || candidate.status === 'qualified' || candidate.status === 'oath_sworn') {
+    return { ok: false, message: 'This candidate is no longer in active training.' };
+  }
+  if (candidate.status === 'ready_for_exam' && active) return { ok: true, message: `${candidate.name} is ready for the independent examination.` };
+  candidate.status = active ? (candidate.status === 'suspended' ? 'training' : candidate.status) : 'suspended';
+  return { ok: true, message: active ? `${candidate.name} resumed Academy instruction.` : `${candidate.name} was placed on supervised training pause; progress is preserved.` };
+}
+
+export function tickAcademyWeekly(academyInput, availableTreasurySM = 0, day = 0) {
+  const academy = ensureAcademyState({ academy: academyInput });
+  const trainees = academy.candidates.filter(candidate => candidate.status === 'training');
+  if (!trainees.length) {
+    academy.lastWeeklyCostSM = 0;
+    return { ok: true, costSM: 0, events: [], trainedCandidateIds: [] };
+  }
+  const maintenance = Math.max(0, Math.round(Number(academy.recruitment.weeklyMaintenanceSM) || 0));
+  const perCandidate = Math.max(0, Math.round(Number(academy.recruitment.weeklyCostPerCandidateSM) || 0));
+  const costSM = maintenance + perCandidate * trainees.length;
+  if (Number(availableTreasurySM) < costSM) {
+    academy.lastWeeklyCostSM = 0;
+    return {
+      ok: false,
+      costSM: 0,
+      requiredSM: costSM,
+      events: ['The Academy’s weekly training appropriation could not be met. Instruction is paused without losing progress; no candidate receives unpaid or simulated improvement.'],
+      trainedCandidateIds: []
+    };
+  }
+
+  const gain = Math.max(0.1, Math.min(2.5, Number(academy.recruitment.trainingGainPerWeek) || 1.1))
+    * Math.max(0.5, Math.min(1, Number(academy.institution.facilityConditionPct || 100) / 100));
+  const events = [];
+  const trainedCandidateIds = [];
+  for (const candidate of trainees) {
+    const measure = ACADEMY_MEASURES[candidate.measureIndex];
+    if (!measure) {
+      candidate.status = 'ready_for_exam';
+      continue;
+    }
+    if (measure.id === 'complete_warrior') {
+      for (const skillId of ALL_SKILL_IDS) {
+        candidate.skills[skillId] = Math.min(100, Number((candidate.skills[skillId] + gain * 0.2).toFixed(2)));
+      }
+      candidate.integratedWeeks++;
+      if (candidate.integratedWeeks >= measure.integratedWeeksRequired && ALL_SKILL_IDS.every(id => candidate.skills[id] >= BLACK_BANNER_QUALIFICATION_FLOOR)) {
+        candidate.measureIndex = ACADEMY_MEASURES.length;
+        candidate.status = 'ready_for_exam';
+        candidate.history.push({ day, measureId: measure.id, text: 'Completed the integration period: all twelve combat disciplines were demonstrated together, not merely as isolated scores.' });
+        events.push(`${candidate.name} completed Measure VII and is eligible for the independent Black Standard examination.`);
+      }
+    } else {
+      for (const skillId of measure.skillIds) {
+        candidate.skills[skillId] = Math.min(100, Number((candidate.skills[skillId] + gain).toFixed(2)));
+      }
+      if (measure.skillIds.every(id => candidate.skills[id] >= BLACK_BANNER_QUALIFICATION_FLOOR)) {
+        candidate.history.push({ day, measureId: measure.id, text: `${measure.name} completed at or above the ${BLACK_BANNER_QUALIFICATION_FLOOR}/100 discipline floor.` });
+        candidate.measureIndex++;
+        const next = ACADEMY_MEASURES[candidate.measureIndex];
+        events.push(`${candidate.name} completed ${measure.name}; Edran advanced the recruit to ${next?.name || 'the Black Standard examination'}.`);
+      }
+    }
+    candidate.trainingWeeks++;
+    trainedCandidateIds.push(candidate.id);
+  }
+  academy.weeksOperated++;
+  academy.lastTrainingDay = Math.max(0, Math.floor(Number(day) || 0));
+  academy.lastWeeklyCostSM = costSM;
+  academy.totalTrainingExpenditureSM += costSM;
+  return { ok: true, costSM, events, trainedCandidateIds };
+}
+
+export function examineAcademyCandidate(academyInput, candidateId, day = 0) {
+  const academy = ensureAcademyState({ academy: academyInput });
+  const candidate = academy.candidates.find(item => item.id === candidateId);
+  if (!candidate) return { ok: false, message: 'Academy candidate not found.' };
+  const deficits = ACADEMY_COMBAT_SKILLS
+    .filter(skill => Number(candidate.skills?.[skill.id] || 0) < BLACK_BANNER_QUALIFICATION_FLOOR)
+    .map(skill => ({ id: skill.id, name: skill.name, score: Number(candidate.skills?.[skill.id] || 0) }));
+  if (candidate.status !== 'ready_for_exam' || deficits.length > 0) {
+    return {
+      ok: false,
+      deficits,
+      message: deficits.length
+        ? `Examination deferred: ${deficits.length} combat discipline(s) remain below ${BLACK_BANNER_QUALIFICATION_FLOOR}/100. No score is averaged or compensated.`
+        : 'The candidate has not completed all seven measures and cannot yet sit the Black Standard examination.'
+    };
+  }
+  const warnings = candidate.conductRecord?.warnings || [];
+  if (warnings.length || candidate.conductRecord?.integrity !== 'clear' || candidate.conductRecord?.discipline !== 'clear' || candidate.conductRecord?.judgment !== 'satisfactory') {
+    return { ok: false, deficits: [], message: 'The combat threshold is met, but the independent conduct, integrity and judgment review has not cleared the Founding Oath standard.' };
+  }
+  candidate.status = 'qualified';
+  candidate.examination = {
+    day,
+    passed: true,
+    examinerId: 'edran_thalen',
+    independentReview: 'Cleared',
+    qualificationFloor: BLACK_BANNER_QUALIFICATION_FLOOR,
+    skillScores: { ...candidate.skills },
+    result: 'Qualified for the Black Standard oath; membership begins only after the oath and an authenticated vacancy induction.'
+  };
+  candidate.history.push({ day, measureId: 'black_standard_examination', text: 'Passed all twelve individual 91/100 combat-skill thresholds and the separate conduct review.' });
+  academy.history.unshift({ id: `academy_exam_${candidate.id}_${day}`, day, category: 'Black Standard Examination', text: `${candidate.name} passed all twelve combat thresholds and the separate conduct review; sworn membership is not yet granted.` });
+  return { ok: true, candidate, message: `${candidate.name} passed the Black Standard examination. All twelve combat disciplines are at least 91/100; the separate Founding Oath is now available.` };
+}
+
+export function swearAcademyOath(academyInput, candidateId, day = 0) {
+  const academy = ensureAcademyState({ academy: academyInput });
+  const candidate = academy.candidates.find(item => item.id === candidateId);
+  if (!candidate || candidate.status !== 'qualified' || candidate.examination?.passed !== true) {
+    return { ok: false, message: 'Only a candidate who has passed the Black Standard examination may swear the Founding Oath.' };
+  }
+  candidate.oathAccepted = true;
+  candidate.status = 'oath_sworn';
+  candidate.oathDay = day;
+  candidate.history.push({ day, measureId: 'founding_oath', text: 'Accepted the Black Banner Founding Oath: honour without vanity, strength without arrogance, loyalty without blindness, and victory without forgetting its cost.' });
+  academy.history.unshift({ id: `academy_oath_${candidate.id}_${day}`, day, category: 'Founding Oath', text: `${candidate.name} freely swore the Black Banner Founding Oath and awaits a verified sworn vacancy for induction.` });
+  return { ok: true, candidate, message: `${candidate.name} has sworn the Founding Oath. Induction remains subject to an authenticated vacancy.` };
+}
+
+export function inductAcademyGraduate(academyInput, candidateId, blackBanner, day = 0) {
+  const academy = ensureAcademyState({ academy: academyInput });
+  const candidate = academy.candidates.find(item => item.id === candidateId);
+  if (!candidate || candidate.status !== 'oath_sworn' || candidate.oathAccepted !== true || candidate.examination?.passed !== true) {
+    return { ok: false, message: 'Only an examined candidate who has freely sworn the Founding Oath may be inducted.' };
+  }
+  const sworn = Math.max(0, Number(blackBanner?.totalSworn) || 0);
+  const deaths = Math.max(0, Number(blackBanner?.permanentDeaths) || 0);
+  if (sworn >= 1000 || deaths < 1 || sworn < 200) {
+    return { ok: false, message: 'No authenticated Black Banner vacancy is available. A qualified oath-sworn graduate remains on the Academy reserve register; the 1,000-sworn ceiling cannot be exceeded.' };
+  }
+  blackBanner.permanentDeaths = Math.max(0, deaths - 1);
+  blackBanner.totalSworn = Math.min(1000, sworn + 1);
+  blackBanner.fieldBillets = Math.max(0, blackBanner.totalSworn - 200);
+  blackBanner.replacementsInductedTotal = (Number(blackBanner.replacementsInductedTotal) || 0) + 1;
+  candidate.status = 'sworn';
+  candidate.inductedDay = day;
+  candidate.blackBannerRegisterEntry = {
+    candidateId: candidate.id,
+    name: candidate.name,
+    day,
+    allCombatSkillsAtLeast: BLACK_BANNER_QUALIFICATION_FLOOR,
+    examinationId: candidate.examination?.day ?? day,
+    oathAccepted: true
+  };
+  academy.graduates.unshift(candidate.blackBannerRegisterEntry);
+  academy.history.unshift({ id: `academy_induction_${candidate.id}_${day}`, day, category: 'Black Banner Induction', text: `${candidate.name} was entered into the sworn roll after passing every combat threshold, the conduct review and the Founding Oath. One authenticated vacancy was filled; the Brotherhood remains capped at 1,000.` });
+  return { ok: true, candidate, message: `${candidate.name} was inducted into the Black Banner. The verified vacancy is filled; the sworn total is now ${blackBanner.totalSworn}/1,000.` };
+}
+
+export function getAcademyQualification(candidate) {
+  if (!candidate) return { qualified: false, skills: [], deficits: ACADEMY_COMBAT_SKILLS.map(skill => skill.id) };
+  const skills = ACADEMY_COMBAT_SKILLS.map(skill => ({
+    ...skill,
+    score: Number(candidate.skills?.[skill.id] || 0),
+    passed: Number(candidate.skills?.[skill.id] || 0) >= BLACK_BANNER_QUALIFICATION_FLOOR
+  }));
+  const deficits = skills.filter(skill => !skill.passed);
+  return { qualified: deficits.length === 0, skills, deficits };
+}
