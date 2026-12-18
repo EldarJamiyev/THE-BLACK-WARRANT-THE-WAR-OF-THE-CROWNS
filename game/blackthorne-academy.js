@@ -312,8 +312,11 @@ export function tickAcademyWeekly(academyInput, availableTreasurySM = 0, day = 0
   const costSM = perCandidate * trainees.length;
   const operatingCostSM = maintenance + costSM;
   if (Number(availableTreasurySM) < costSM) {
+    academy.weeksOperated++;
+    academy.lastTrainingDay = Math.max(0, Math.floor(Number(day) || 0));
     academy.lastWeeklyCostSM = 0;
     academy.lastWeeklyOperatingCostSM = maintenance;
+    academy.totalOperatingExpenditureSM += maintenance;
     return {
       ok: false,
       costSM: 0,
