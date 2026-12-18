@@ -1292,7 +1292,8 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <div class="kv-row"><span>Campaign Mounts / Carts</span><strong>${bb.mounts} horses · ${bb.baggageCarts} carts</strong></div>
         <div class="kv-row"><span>Field Rations / Fodder</span><strong>${bb.carriedGrainT.toFixed(1)} t · ${bb.carriedFodderT.toFixed(1)} t</strong></div>
         <div class="kv-row"><span>Morale / Infirmary Wounded</span><strong>${bb.morale}% · ${bb.wounded} wounded</strong></div>
-        <div class="kv-row"><span>Fallen Veterans / Canon Replacement Pipeline</span><strong style="color:${(bb.permanentDeaths || 0) > 0 ? '#e27b7e' : 'var(--emerald)'}">${bb.permanentDeaths || 0} fallen (${bb.replacementPoolYear || 28} sworn/yr replacement cadence · ${bb.replacementsInductedTotal || 0} inducted)</strong></div>
+        <div class="kv-row"><span>Permanent Vacancies / Academy Inductions</span><strong style="color:${(bb.permanentDeaths || 0) > 0 ? '#e27b7e' : 'var(--emerald)'}">${bb.permanentDeaths || 0} open · ${bb.replacementsInductedTotal || 0} inducted</strong></div>
+        <small style="display:block;color:var(--ink-muted);font-size:11px;margin:-2px 0 8px">A vacancy is restored only by an Academy graduate who passes all twelve independent 91/100 combat thresholds, the conduct review and the Founding Oath. No automatic replacement timer exists.</small>
         <div class="kv-row"><span>Continuous Field March (Without Depot)</span><strong style="color:${fieldDays > maxSafeDays ? '#e27b7e' : 'var(--ink)'}">${fieldDays} / ${maxSafeDays} safe days${fieldDays > maxSafeDays ? ' (Attrition Active!)' : ''}</strong></div>
         <div class="action-row">
           <button type="button" class="cmd-btn gold" data-action="muster-banner" data-tier="24h">24h Vanguard (420)</button>
