@@ -54,18 +54,18 @@ const ROWS = {
   vane_garamov: ['household','Two established lessons about evidence and what would change a judgement.','Use only Vane’s age-nine and age-fourteen lessons. Add no third teaching episode, office, former sovereignty or command role.'],
 
   isolde_valemont: ['valedorn','The identity beneath incumbency and the work required to earn four recognitions.','Separate possession of the palace from lawful recognition. Let ceremony help her govern and sometimes trap her identity; do not decide the succession.'],
-  edric_aldricson: ['valedorn','Hereditary claim, documentary proof and the burden of representing his father.','Do not replace authentication with bloodline rhetoric. Let Edric choose between a slower lawful process and an expedient that may weaken his own principle.'],
+  edric_aldricson: ['valedorn','The son beneath the hereditary claim: filial longing, independent legal judgement and the burden of representing Aldric III.','Keep the Last Testament unauthenticated until proper evidence establishes otherwise. Separate the desire for paternal recognition from legal proof; let Edric face the strongest argument against his claim without predetermining his answer.'],
   roderic_vael: ['valedorn','Centralized order, military coordination and the constitutional cost of transferred authority.','Give Roderic a coherent security argument and show where central command ignores local capacity. Do not reduce him to cruelty or make his doctrine automatically correct.'],
   maerwynn_solmere: ['valedorn','House Solmere claimant shaped by estate accounting, archival practice and the burden of proving a public claim.','Use the pre-campaign viewpoint chapter as authorial history, not shared NPC knowledge. Deepen the tension between evidentiary restraint and desire for recognition; preserve unknown parentage, exact genealogy and all claimant outcomes.'],
-  elsbeth_goldmere: ['valedorn','Grain as livelihood, export risk and a consequential Elector decision.','Distinguish forecast, stored stock and deliverable grain. Make a protected convoy, fair contract or withheld export alter real constituencies.'],
-  oswin_ironholt: ['valedorn','Foundry capacity, coal scarcity and consent to industrial requisition.','A military order cannot create fuel or skilled labour. Show workers and furnace schedules behind steel output.'],
-  mirelle_ashcombe: ['valedorn','The causeway as a sovereign livelihood and a human crossing.','Treat tolls, bridge condition and local access as real. Veyra’s criticism is a political claim, not automatic proof of sabotage.'],
+  elsbeth_goldmere: ['valedorn','Grain stewardship, electoral independence and accountability to tenants, merchants and city consumers.','Distinguish stock, obligation, forecast and deliverable grain. Do not make the granary a ballot box or pledge her vote; show how a lawful contract can still leave access unfair.'],
+  oswin_ironholt: ['valedorn','Foundry leadership, industrial pride and the workers who carry the cost of an impossible order.','A production board is not delivered steel. Keep charcoal, skilled labour and furnace time finite; let Oswin own a bad forecast without turning him into a saboteur or a flawless industrial patriarch.'],
+  mirelle_ashcombe: ['valedorn','Blackfen causeway jurisdiction, inherited responsibility, toll revenue and the legitimacy of local authority.','Treat tolls, bridge condition and access as real. Mirelle can defend a lawful jurisdiction and still be wrong about its burdens; Veyra’s criticism is a political claim, not proof of sabotage.'],
   othmar_veyrmark: ['valedorn','Neutrality, safe-conduct and guarantees a small state can enforce.','Make neutrality a maintained practice. Require written terms, credible enforcement and the consent of those whose trade depends on it.'],
-  aurelian_ix: ['valedorn','Ecclesiastical recognition, institutional conscience and sanctuary law.','Keep faith human and institutional. Recognition requires lawful process; no supernatural sign or military threat substitutes for it.'],
+  aurelian_ix: ['valedorn','Religious conviction, sanctuary, institutional conscience and the political weight of the Church’s independent authority.','Keep faith human and institutional. Sanctuary capacity is finite, and the Church’s recognition cannot be promised as a private favour or replaced by supernatural proof.'],
   evelia_rosethorne: ['valedorn','A young ward’s non-romantic curiosity about law and civilian protection.','Preserve the non-romantic boundary and her limited authority. Let curiosity grow through questions, records and adult responsibility for her safety.'],
   cedric_ashbourne: ['valedorn','Western vassal obligations, Elector bargaining and the limits of representation.','Make Cedric identify whose mandate he holds before committing shields. Allow Tomas and Veyra to challenge the constituency he claims to represent.'],
-  tomas_veyr: ['valedorn','Chartered-town reform, market livelihoods and civic legitimacy.','Make every reform promise enforceable and funded. Townsfolk must be allowed to disagree with Tomas and one another.'],
-  elenora_valemont: ['valedorn','Maternal protection, Edric’s agency and the risks of a royal household.','Let Elenora protect without deciding every matter for her son. Preserve her knowledge boundary and invent no hidden family evidence.'],
+  tomas_veyr: ['valedorn','Civic reform, public charisma and the gap between applause and an actual town mandate.','Make every reform promise enforceable and funded. Let Tomas enjoy persuasion while confronting the vanity it can feed; never let him speak for a town that has not authorized him.'],
+  elenora_valemont: ['valedorn','Maternal love, court protection, political ambition and Edric’s right to form an independent judgement.','Let Elenora protect without signing decisions for her son. Show where care becomes control, and preserve her independent relationship with Isolde and the unresolved succession.'],
   veyra_sorn: ['valedorn','Commoners’ relief, decentralized representation and the danger of speaking for everyone.','Let households disagree about tactics. A failed delivery proves a shortfall, not its cause; keep coalition size distinct from troops present.'],
   aldric_iii: ['valedorn','A deceased king’s legacy reconstructed from documents and witnesses.','Never give Aldric posthumous actions or new thoughts. Distinguish authenticated instruments, witness memory and political interpretation.'],
   marielle_valemont: ['valedorn','A deceased queen’s public memory and the uses later rulers make of it.','Use established portraits and records only. A recollection may be sincere and partial; invent no private history or secret policy.'],
@@ -130,7 +130,7 @@ const ROWS = {
   aldric_bell: ['regional','Redmill charter, bread weights and the daily trust of a market.','A price order needs lawful authority and actual stock. Let bakers, weightmasters and residents disagree in their own voices.'],
   sorin_blackwater: ['regional','Marcher river-watch relief, paid skiffs and local independence.','A watch is unsustainable without relief and wages. Distinguish a report from the commander’s own observation.'],
 
-  garrick_vane: ['champions','Valedorn honour, guard duty and constitutional peace.','Keep Garrick’s oath distinct from Eldar’s. Let him protect civilians and challenge an unlawful order without assuming every rival is corrupt.'],
+  garrick_vane: ['champions','Valedorn loyalty, an old personal oath, guard procedure and the difference between lawful authority and mere command.','Keep Garrick’s oath distinct from Eldar’s and his role distinct from Maeron Dusk’s Crown Guard command. Let him challenge an unlawful order with evidence, not instinct or universal suspicion.'],
   torvan_keld: ['champions','The desire for worthy combat and the overlooked courage of ordinary watch duty.','Do not let a thirst for challenge erase the value of a quiet post. Show respect through conduct, not only duels.'],
   mahir_qadren: ['champions','Martial study, footwork and the limits of technical mastery in politics.','Test a method against a real opponent and admit what technique cannot decide. Do not make Mahir the most intelligent person by default.'],
   khasar_tegin: ['champions','Open-sky horsemanship, remount care and terrain-specific tactics.','A cavalry plan respects ground and animals. Give Khasar adaptation without erasing his Steppe identity.'],
@@ -181,6 +181,8 @@ const HISTORY_XXVII_IDS = new Set([
   'jorin_vass','mina_pell','verena_bargewell','sela_fen'
 ]);
 const HISTORY_XXVII_DOCUMENT = 'manuscript/character-development/expanded-journeys/27-the-routes-we-inherit.md';
+const HISTORY_XXVIII_IDS = new Set(['edric_aldricson','elenora_valemont','elsbeth_goldmere','oswin_ironholt','aurelian_ix','tomas_veyr','garrick_vane','mirelle_ashcombe']);
+const HISTORY_XXVIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/28-the-weight-of-a-name.md';
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
   return [characterId, Object.freeze({
@@ -208,7 +210,9 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
             ? HISTORY_XXVI_DOCUMENT
             : HISTORY_XXVII_IDS.has(characterId)
               ? HISTORY_XXVII_DOCUMENT
-              : null,
+              : HISTORY_XXVIII_IDS.has(characterId)
+                ? HISTORY_XXVIII_DOCUMENT
+                : null,
     dossierSummary,
     runtimeGuidance
   })];

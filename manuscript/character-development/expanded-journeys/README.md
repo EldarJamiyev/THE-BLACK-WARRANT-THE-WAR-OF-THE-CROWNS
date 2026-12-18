@@ -172,3 +172,8 @@ Six additional canon-bounded journey records route to the [Peak Six character bi
 ## Ysabet Marlowe — completed viewpoint biography
 
 [**23 — The Silver Before Winter**](../chapters/23-ysabet-marlowe-the-silver-before-winter.md) is an 11,654-word pre-campaign biography for the existing Lord Treasurer of Blackthorne Keep. It develops her working-family origin, formative account-keeping, an incomplete family guarantee, early mint work, a completed adult courtship, the unresolved small-sum audit and the honest-deficit scene. Its Harlan–Ysabet encounter is the complementary viewpoint of the existing account review, not a second event. Treasury and quartermaster authority remain separate; all private family history stays outside live NPC knowledge.
+
+
+## Supplementary Valedorn, civic and institutional histories — Volume XXVIII
+
+[**XXVIII — The Weight of a Name**](./28-the-weight-of-a-name.md) adds eight viewpoint-bounded pre-campaign histories for Edric Aldricson, Elenora Valemont, Elsbeth Goldmere, Oswin Ironholt, Aurelian IX, Tomas Veyr, Garrick Vane and Mirelle Ashcombe. The scenes deepen filial ambition, maternal restraint, grain stewardship, industrial pride, religious conscience, civic charisma, oath-bound service and local political authority. They also connect existing relationships without creating new NPC identities or changing numeric relationship state. Private history remains authorial context; no succession, Elector vote, Church endorsement, treaty, uprising result or supernatural event is fixed.

@@ -392,3 +392,19 @@ Their arcs can collide without merging their authority. Lysa's civic mandate doe
 - **Sela Fen:** family linen work and triage experience ground her impartial medical practice in finite supplies and honest records.
 
 These are pre-campaign authorial histories. The Grey Linen Charter remains one limited commercial episode, not a battle or a casualty event. Professional relationships do not become automatic friendship, hatred, kinship or numerical relationship changes. The prose is not added to live NPC knowledge; the journey registry exposes only the existing supplemental-history document pointer.
+
+
+## Supplementary Valedorn character journeys — Volume XXVIII
+
+[**XXVIII — The Weight of a Name**](../manuscript/character-development/expanded-journeys/28-the-weight-of-a-name.md) adds eight distinct pre-campaign viewpoint histories for existing identities:
+
+- **Prince Edric Aldricson:** the need for paternal recognition is separated from the legal proof required by his hereditary claim.
+- **Queen Dowager Elenora Valemont:** maternal protection is shown as both political strength and a temptation to control the son she wants to prepare.
+- **Countess Elsbeth Goldmere:** grain stewardship, electoral independence and accessible relief are placed in direct tension without pledging her vote.
+- **Lord Oswin Ironholt:** industrial pride is tested against the real limits of charcoal, skilled labour, furnace time and honest delivery.
+- **His Holiness Aurelian IX:** sincere faith and sanctuary obligations are distinguished from political leverage and supernatural certainty.
+- **Prince Tomas Veyr:** civic reform remains sincere while public applause exposes the vanity that can attach itself to popular leadership.
+- **Garrick Vane:** loyalty to Valedorn's people is separated from automatic obedience, while his professional boundary with Maeron Dusk is preserved.
+- **Baroness Mirelle Ashcombe:** local authority, toll revenue and inherited responsibility become a layered political opposition to Veyra Sorn rather than a simple villain role.
+
+The histories are pre-campaign and do not establish an Elector vote, authenticated testament, Church endorsement, treaty, industrial delivery, uprising result or campaign outcome. They do not create new runtime character identities or alter any relationship values. Private viewpoint material remains authorial context until a credible in-world knowledge path exists.
