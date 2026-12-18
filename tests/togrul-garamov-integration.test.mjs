@@ -43,7 +43,8 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   const artManifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
   assert.equal(artManifest.characters['togrul-garamov-the-black-thorn'].path, TOGRUL_GARAMOV_PORTRAIT);
   assert.equal(artManifest.totals.originalArtworks, 240);
-  assert.equal(artManifest.totals.jpg, 241);
+  assert.equal(artManifest.totals.supplementalCharacterProfilePortraits, 13);
+  assert.equal(artManifest.totals.jpg, 254);
   assert.equal(artManifest.totals.characters, 108);
   assert.equal(artManifest.characters['eldar-garamov'].path, ART_ASSETS.characters.eldar);
   assert.deepEqual(artManifest.characters['eldar-garamov'].alternatePaths, ['assets/art/characters/eldar-garamov.jpg']);
