@@ -6,5 +6,9 @@
   "game/canon-data.js": "da2de01393a6861f9e3ade9fcd1c1661796afcdd",
   "game/character-journey-weave.js": "99bbffad4085d6c36449bc5516f82b9069c513de",
   "game/character-literary-canon.js": "4b2a8b913840dc42d4f6ce06c4e2c1fa5509e11a",
-  "game/governed-continent.js": "726d645693793e2c2d98d1767a20411f77b57521"
+  "game/governed-continent.js": "726d645693793e2c2d98d1767a20411f77b57521",
+  "tests/game-simulation.test.mjs": "31b93d9e57b3ea9d9fb9635c158b7d60ba4400f9",
+  "tests/phase-6-8-artisan-visual-certification.test.mjs": "09f4cd2f0e235ece553b771ad193baaea829621a",
+  "tests/three-new-archetypes.test.mjs": "5f126a6c814cccaa0d76dbb30f88d0475341d251",
+  "tests/togrul-garamov-integration.test.mjs": "b4db3b6cbc0489e720d1302d7b904dd7aeaf26ac"
 }
