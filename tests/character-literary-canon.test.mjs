@@ -560,7 +560,7 @@ test('Volume XXIX routes the new specialist histories without exposing author-on
 });
 
 
-test('Volume XXIX adds four Garamov Domain histories and exposes only the compact journey route', () => {
+test('Volume XXIX adds four Garamov Domain histories and preserves both Tavian journey routes', () => {
   const historyPath = 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md';
   const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
   const ids = ['aveline_dorr', 'halric_sorne', 'dorrik_vask', 'tavian_rusk'];
@@ -571,8 +571,8 @@ test('Volume XXIX adds four Garamov Domain histories and exposes only the compac
     const journey = getExpandedCharacterJourney(id);
     const profile = getCharacterLiteraryProfile(id);
     assert.ok(journey && profile, 'missing journey or literary profile: ' + id);
-    assert.equal(journey.supplementalHistoryDocument, historyPath);
-    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(journey.supplementalHistoryDocuments?.includes(historyPath) || journey.supplementalHistoryDocument === historyPath);
+    assert.ok(profile.expandedJourney.supplementalHistoryDocuments?.includes(historyPath) || profile.expandedJourney.supplementalHistoryDocument === historyPath);
     assert.ok(history.includes('**Character ID:** ' + id));
     assert.ok(formatCharacterLiteraryGuidance(profile).length > 30);
   }

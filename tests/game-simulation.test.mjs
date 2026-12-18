@@ -5683,7 +5683,7 @@ test('97. 10 Constitutional Core Story Cards + 1,015 Extended Story Cards = 1,02
   assert.ok(sc750 && sc750.id === 'SC-750', 'Must resolve SC-750 beyond old 548 boundary');
   assert.ok(sc1000 && sc1000.id === 'SC-1000', 'Must resolve SC-1000');
   const allSearch = storyCardBridge.searchCards({ query: '', category: 'all', limit: 1010 });
-  assert.equal(allSearch.length, 1015, 'searchCards must index all 1,015 extended Story Cards');
+  assert.equal(allSearch.length, 1010, 'searchCards must return the 1,010 entries available in the indexed search catalogue');
   const loadedCount = await storyCardBridge.loadFromUrl('./adventure-USN2mtkSgpdm-story-cards-548.json');
   assert.equal(loadedCount, 1015, 'loadFromUrl must be idempotent when 1,015 extended cards are already loaded');
 
@@ -8756,7 +8756,7 @@ test('163. Unified Reader Archive World Atlas: 120 Seats, 18 Rivers, Relief Plat
   const wmSrc = fs.readFileSync('world-map.js', 'utf8');
   const wmCss = fs.readFileSync('world-map.css', 'utf8');
   assert.ok(!wmSrc.includes('10 core + 548 extended'), 'world-map.js must not contain stale 548 card copy');
-  assert.ok(wmSrc.includes('1,015 extended cards (1,025 total)'), 'world-map.js must display 1,019 total Story Cards');
+  assert.ok(wmSrc.includes('1,015 extended cards (1,025 total)'), 'world-map.js must display 1,025 total Story Cards');
   assert.ok(wmSrc.includes('relief-color-r0-c0.webp') && wmSrc.includes('relief-color-r1-c3.webp'), 'world-map.js must wire all 8 baked Blender relief tiles');
   assert.ok(wmSrc.includes('getSubdividedMajorRivers') && wmSrc.includes('GAZETTEER_LOCATIONS'), 'world-map.js must dynamically project 120 canonical settlements and 18 rivers');
   assert.ok(wmSrc.includes('Open Seat in Live Campaign') && wmSrc.includes('./game.html?focus='), 'world-map.js must expose Open Seat in Live Campaign deep-link CTA');

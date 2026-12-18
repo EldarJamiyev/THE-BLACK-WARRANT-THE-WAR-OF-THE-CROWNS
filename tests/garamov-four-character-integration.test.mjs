@@ -34,7 +34,7 @@ test('Tavian is a senior noncommissioned specialist without a new command billet
   assert.match(tavian.siegeEngineeringSpecialism.title, /Four-load/);
   assert.equal(tavian.siegeEngineeringSpecialism.method.length, 4);
   assert.match(tavian.siegeEngineeringSpecialism.gameplayBoundary, /explicit paid assignment/);
-  assert.match(tavian.siegeEngineeringSpecialism.gameplayBoundary, /does not initiate a siege/);
+  assert.match(tavian.siegeEngineeringSpecialism.gameplayBoundary, /cannot initiate a siege/);
   const banner = DYNASTIES_AND_HOUSES.find(entry => entry.id === 'black_banner_brotherhood');
   assert.ok(banner.members.includes('tavian_rusk'));
   assert.match(banner.militaryStrength, /1,000 sworn veterans/);

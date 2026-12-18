@@ -175,7 +175,7 @@ test('each approved character resolves a dedicated protected-set-independent SVG
     ['rellan_quist', 'assets/art/extended/rellan-quist-lantern-broker.svg'],
     ['savin_merrow', 'assets/art/extended/savin-merrow-roadside-annalist.svg'],
     ['deren_kaust', 'assets/art/extended/deren-kaust-contract-captain.svg'],
-    ['tavian_rusk', 'assets/art/extended/tavian-rusk-breach-reader.svg'],
+    ['tavian_rusk', 'assets/art/extended/tavian-rusk.svg'],
     ['arven_talm', 'assets/art/extended/arven-talm-hearth-voice.svg'],
     ['kerran_vale', 'assets/art/extended/kerran-vale-iron-writ.svg']
   ]);
