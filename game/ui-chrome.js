@@ -105,7 +105,7 @@ export function renderTopMetrics(sim) {
   const bb = s.logistics.blackBanner;
   const electorsFor = sim.getElectorSupportCount();
   const grain = Math.round(s.economy.grainStoresT);
-  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'));
+  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'), s.academy);
   const grainWeeks = forecast.daysUntilGrainDeficit !== null
     ? Math.max(0, Math.round(forecast.daysUntilGrainDeficit / 7))
     : Math.max(0, Math.round((grain / Math.max(1, forecast.grossDailyGrainBurnT || 17)) / 7));
@@ -154,7 +154,7 @@ export function renderTopAlertRibbon(sim) {
   }
 
   const grain = Math.round(s.economy?.grainStoresT || 0);
-  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'));
+  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'), s.academy);
   const supplyWarn = computeSupplyWarningTier(s.economy, s.logistics, Boolean(s.weather?.isWinter));
   const grainDays = forecast.daysUntilGrainDeficit !== null
     ? Math.max(0, Math.round(forecast.daysUntilGrainDeficit))
