@@ -577,7 +577,8 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       </div>
       <div class="drawer-section">
         <h3>Annual Expenditure Ledger</h3>
-        <div class="kv-row"><span>Black Banner Pay & Family Compact</span><strong>${eco.spendingBreakdown.blackBanner.toLocaleString()} SM</strong></div>
+        <div class="kv-row"><span>Black Banner Pay & Family Compact (includes Academy campus upkeep)</span><strong>${eco.spendingBreakdown.blackBanner.toLocaleString()} SM</strong></div>
+        <div class="kv-row"><span>Blackthorne Academy candidate instruction</span><strong>${Number(eco.annualAcademyTrainingSM || 0).toLocaleString()} SM / yr (${Number(eco.academyTrainingWeeklySM || 0).toLocaleString()} SM / wk)</strong></div>
         <div class="kv-row"><span>Domain Wardens & 7 Fort Garrisons</span><strong>${eco.spendingBreakdown.domainForces.toLocaleString()} SM</strong></div>
         <div class="kv-row"><span>Roads, Bridges & 9 Mines</span><strong>${eco.spendingBreakdown.roadsMines.toLocaleString()} SM</strong></div>
         <div class="kv-row"><span>Grain Imports & Winter Reserves</span><strong>${eco.spendingBreakdown.importsReserves.toLocaleString()} SM</strong></div>
