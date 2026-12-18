@@ -113,28 +113,6 @@ const DOMAIN_CONFIG = Object.freeze({
   }
 });
 
-const DOMAIN_SEEDS = Object.freeze([
-  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS]],
-  ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FIELD_WITH_OPERATIONS]],
-  ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_INDUSTRY_WITH_OPERATIONS]],
-  ['diplomatic', DIPLOMATIC_EVENT_SEEDS],
-  ['social', [...SOCIAL_EVENT_SEEDS, ...GARAMOV_CIVIC_WITH_OPERATIONS]],
-  ['dynastic', DYNASTIC_EVENT_SEEDS],
-  ['personal', PERSONAL_EVENT_SEEDS]
-]);
-
-const flatSeeds = DOMAIN_SEEDS.flatMap(([domain, seeds]) =>
-  seeds.map((row, index) => ({ domain, row, index }))
-);
-
-function eventIdFor(domain, index) {
-  return `evt_authored_${domain}_${String(index + 1).padStart(3, '0')}`;
-}
-
-function choiceFlag(arcId, stage, choiceIndex) {
-  return `flag_authored_${arcId}_s${stage}_${CHOICE_SUFFIXES[choiceIndex]}`;
-}
-
 function withDomainOperationDeltas(rows, stream, characterId, byStage) {
   return rows.map(row => {
     const stage = Number(row[8] || 0);
@@ -228,6 +206,29 @@ const GARAMOV_FIELD_WITH_OPERATIONS = withDomainOperationDeltas(
     ]
   }
 );
+
+const DOMAIN_SEEDS = Object.freeze([
+  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS]],
+  ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FIELD_WITH_OPERATIONS]],
+  ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_INDUSTRY_WITH_OPERATIONS]],
+  ['diplomatic', DIPLOMATIC_EVENT_SEEDS],
+  ['social', [...SOCIAL_EVENT_SEEDS, ...GARAMOV_CIVIC_WITH_OPERATIONS]],
+  ['dynastic', DYNASTIC_EVENT_SEEDS],
+  ['personal', PERSONAL_EVENT_SEEDS]
+]);
+
+const flatSeeds = DOMAIN_SEEDS.flatMap(([domain, seeds]) =>
+  seeds.map((row, index) => ({ domain, row, index }))
+);
+
+function eventIdFor(domain, index) {
+  return `evt_authored_${domain}_${String(index + 1).padStart(3, '0')}`;
+}
+
+function choiceFlag(arcId, stage, choiceIndex) {
+  return `flag_authored_${arcId}_s${stage}_${CHOICE_SUFFIXES[choiceIndex]}`;
+}
+
 
 const malformedSeed = flatSeeds.find(({ row }) => !Array.isArray(row));
 if (malformedSeed) {
