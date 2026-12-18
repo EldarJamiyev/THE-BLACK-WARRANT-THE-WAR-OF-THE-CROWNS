@@ -50,8 +50,8 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.equal(artManifest.characters['eldar-garamov'].webp, 'assets/art/thumbs/eldar-garamov.webp');
 });
 
-test('Toğrul remains the 100th cognitive NPC in the expanded 110-character registry with principal literary guidance and a non-command voice profile', () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 110);
+test('Toğrul remains the 100th cognitive NPC in the expanded 114-character registry with principal literary guidance and a non-command voice profile', () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 114);
   const npc = ALL_COGNITIVE_NPCS.find(character => character.id === TOGRUL_GARAMOV_ID);
   assert.ok(npc);
   assert.equal(npc.role, 'personal_champion');
