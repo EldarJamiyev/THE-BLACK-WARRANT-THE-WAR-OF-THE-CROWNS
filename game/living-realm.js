@@ -2674,7 +2674,10 @@ export function appendCausalEvent(state, graph, ev) {
   }
   const archKeys = Object.keys(lr.archivedCausalEventIndex);
   if (archKeys.length > 420) {
-    // Preserve every archived ancestor referenced directly or transitively by active causalEvents
+    // Preserve every direct reference and every archived ancestor reachable from
+    // active causal events. The former 360-node traversal cutoff could stop before
+    // visiting a directly referenced rootCause, leaving a live event pointing to
+    // an evicted archive entry during long campaigns.
     const protectedIds = new Set();
     const stack = [];
     for (const activeEv of lr.causalEvents) {
@@ -2683,7 +2686,7 @@ export function appendCausalEvent(state, graph, ev) {
         for (const rc of activeEv.rootCauses) stack.push(rc);
       }
     }
-    while (stack.length > 0 && protectedIds.size < 360) {
+    while (stack.length > 0) {
       const refId = stack.pop();
       if (!refId || protectedIds.has(refId)) continue;
       protectedIds.add(refId);
@@ -2702,7 +2705,12 @@ export function appendCausalEvent(state, graph, ev) {
         const eb = lr.archivedCausalEventIndex[b];
         return ((ea?.day || 0) - (eb?.day || 0)) || ((ea?.tick || 0) - (eb?.tick || 0));
       });
-    let excess = archKeys.length - 360;
+    const protectedArchivedCount = [...protectedIds].reduce(
+      (count, id) => count + (lr.archivedCausalEventIndex[id] ? 1 : 0),
+      0
+    );
+    const targetArchiveCount = Math.max(360, protectedArchivedCount);
+    let excess = archKeys.length - targetArchiveCount;
     for (let i = 0; i < evictable.length && excess > 0; i++, excess--) {
       delete lr.archivedCausalEventIndex[evictable[i]];
     }
