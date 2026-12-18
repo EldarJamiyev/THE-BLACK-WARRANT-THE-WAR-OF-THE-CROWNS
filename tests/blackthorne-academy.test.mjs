@@ -84,7 +84,7 @@ test('a weak recruit can reach the full standard through the Seven Measures, exa
     weeks++;
   }
   assert.equal(candidate.status, 'ready_for_exam', 'the lowest valid starting score must be trainable to completion');
-  assert.ok(candidate.trainingWeeks >= 400 && candidate.trainingWeeks <= 420);
+  assert.ok(candidate.trainingWeeks >= 180 && candidate.trainingWeeks <= 190);
   assert.ok(ACADEMY_COMBAT_SKILLS.every(skill => candidate.skills[skill.id] >= BLACK_BANNER_QUALIFICATION_FLOOR));
   assert.equal(getAcademyQualification(candidate).qualified, true);
   assert.equal(candidate.integratedWeeks, 8);
@@ -131,6 +131,23 @@ test('the independent conduct review is a mandatory, separately recorded gate', 
   assert.equal(exam.ok, false);
   assert.match(exam.message, /conduct/i);
   assert.equal(swearAcademyOath(academy, candidate.id, 43).ok, false);
+});
+
+test('the Academy has a credible Domain-scale cohort capacity with role-based faculty', () => {
+  const academy = createInitialAcademyState();
+  assert.equal(academy.recruitment.maxConcurrentCandidates, 80);
+  assert.equal(academy.recruitment.weeklyCostPerCandidateSM, 2);
+  assert.equal(academy.institution.faculty.seniorCourtInstructorPosts, 10);
+  assert.equal(academy.institution.faculty.assistantArmsInstructorPosts, 20);
+  assert.equal(academy.institution.faculty.specialistInstructorPosts, 4);
+  for (let i = 0; i < 80; i++) {
+    const result = enrollAcademyCandidate(academy, { name: `Candidate ${i + 1}`, rng: () => 0 });
+    assert.equal(result.ok, true);
+  }
+  assert.equal(academy.candidates.length, 80);
+  const overflow = enrollAcademyCandidate(academy, { name: 'Candidate 81', rng: () => 0 });
+  assert.equal(overflow.ok, false);
+  assert.match(overflow.message, /80-candidate/);
 });
 
 test('Academy training pauses without funding and never manufactures sworn strength', () => {
