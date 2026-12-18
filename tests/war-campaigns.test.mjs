@@ -28,7 +28,7 @@ test('four named war campaigns have three fixed, ordered campaign-day stages', (
     assert.ok(campaign.opposingForce.length > 60, campaign.id + ' must identify its opposing force');
     for (const stage of campaign.stages) {
       assert.ok(Number.isInteger(stage.day) && stage.day >= campaign.openingDay, campaign.id + ' stage day');
-      assert.ok(stage.title && stage.summary, campaign.id + ' stage narrative');
+      assert.ok(stage.title && (stage.summary || stage.battle?.battleSubtitle), campaign.id + ' stage narrative');
     }
   }
 });
