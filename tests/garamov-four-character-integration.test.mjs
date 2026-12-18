@@ -33,7 +33,7 @@ test('Tavian is a senior noncommissioned specialist without a new command billet
   assert.match(tavian.specialistDoctrine.limits, /does not create additional troops/);
   const banner = DYNASTIES_AND_HOUSES.find(entry => entry.id === 'black_banner_brotherhood');
   assert.ok(banner.members.includes('tavian_rusk'));
-  assert.match(banner.militaryStrength, /1,000 sworn Black Banner/);
+  assert.match(banner.militaryStrength, /1,000 sworn veterans/);
 });
 
 test('four character arcs are wired into the authored event engine with three stages each', () => {
