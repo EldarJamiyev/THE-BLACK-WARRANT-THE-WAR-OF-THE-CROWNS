@@ -1177,10 +1177,12 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           <input id="academyRecruitName" type="text" maxlength="64" autocomplete="off" placeholder="Recruit’s full name" aria-label="Recruit full name" style="flex:1;min-width:160px;padding:9px 10px;background:#17110c;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px">
           <button type="button" class="cmd-btn gold" data-action="academy-enroll">Enrol Candidate</button>
         </div>
-        <div class="kv-row" style="margin-top:8px"><span>Weekly appropriation at current load</span><strong>${weeklyCost.toLocaleString()} SM</strong></div>
-        <div class="kv-row"><span>Academy expenditure to date</span><strong>${Number(academy.totalTrainingExpenditureSM || 0).toLocaleString()} SM</strong></div>
+        <div class="kv-row" style="margin-top:8px"><span>Total weekly operating cost at current load</span><strong>${weeklyCost.toLocaleString()} SM</strong></div>
+        <div class="kv-row"><span>New treasury charge for candidate instruction</span><strong>${(trainedCount * Number(academy.recruitment?.weeklyCostPerCandidateSM ?? 2)).toLocaleString()} SM / week</strong></div>
+        <div class="kv-row"><span>Academy training expenditure to date</span><strong>${Number(academy.totalTrainingExpenditureSM || 0).toLocaleString()} SM</strong></div>
+        <div class="kv-row"><span>Total Academy operating cost recorded</span><strong>${Number(academy.totalOperatingExpenditureSM || 0).toLocaleString()} SM</strong></div>
         <div class="kv-row"><span>Available treasury</span><strong>${Number(eco.treasurySM || 0).toLocaleString()} SM</strong></div>
-        <small style="display:block;color:var(--ink-muted);font-size:11px;margin-top:5px">Weekly cost is ${Number(academy.recruitment?.weeklyMaintenanceSM || 45)} SM maintenance plus ${Number(academy.recruitment?.weeklyCostPerCandidateSM ?? 2)} SM per actively training candidate. If the full appropriation is unavailable, instruction pauses without free progress.</small>
+        <small style="display:block;color:var(--ink-muted);font-size:11px;margin-top:5px">The ${Number(academy.recruitment?.weeklyMaintenanceSM ?? 45)} SM campus upkeep is included in the existing Black Banner operating allocation and is not deducted twice. Each actively training candidate adds ${Number(academy.recruitment?.weeklyCostPerCandidateSM ?? 2)} SM per week to the Domain budget. Underfunded instruction pauses without progress.</small>
       </div>
       <div class="drawer-section" data-testid="academy-seven-measures">
         <h3>The Seven Measures</h3>
