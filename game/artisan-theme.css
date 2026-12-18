@@ -2863,3 +2863,25 @@ a:focus-visible {
   color: #fff3d1 !important;
   text-decoration-color: #fff3d1 !important;
 }
+
+/* The dossier identity portrait intentionally stretches to the entire 3:4 frame.
+   This preserves the full landscape source composition and eliminates letterboxing;
+   only the displayed geometry changes—the original artwork file is untouched. */
+.artisan-book-portrait > .dossier-portrait-img {
+  object-fit: fill !important;
+  object-position: center;
+}
+
+/* Keep ordinary page headings, links and inline gold labels legible on vellum. */
+.artisan-book-page-left .dossier-section h3:not(.artisan-book-ribbon) {
+  color: #241910 !important;
+}
+
+.artisan-book-page-left .dossier-section .intel-link {
+  color: #6e231f !important;
+  text-decoration-color: rgba(110, 35, 31, 0.42);
+}
+
+.artisan-book-page-left .dossier-trait-item span[style*="--gold"] {
+  color: #6b201e !important;
+}
