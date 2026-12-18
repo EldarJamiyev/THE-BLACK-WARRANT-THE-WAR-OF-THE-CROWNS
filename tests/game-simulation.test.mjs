@@ -539,7 +539,7 @@ test('8. 3-Tier Portrait Fallback Chain (Local JPG -> GitHub Pages SVG with Fall
   assert.equal(tier3Html, generateHeraldicPortraitSVG(minor));
 });
 
-test('9. Full 1,000-Card Story Card Ingestion, Survey Pillar/Gateway Indexing & Search', () => {
+test('9. Full 1,009-Card Story Card Ingestion, Survey Pillar/Gateway Indexing & Search', () => {
   const raw548 = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
   assert.equal(raw548.length, 1009);
   const count = storyCardBridge.ingestArray(raw548);
@@ -1340,7 +1340,7 @@ test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 527 Dile
   assert.ok(enemy.morale < moraleBefore - 8, `Expected rear attack shock morale drop, got ${moraleBefore} -> ${enemy.morale}`);
 
   // 4) 500 Illustrated Dilemma Events (28 legacy + 472 authored expansion) & Deterministic Trigger/Resolution
-  assert.equal(DILEMMA_EVENTS.length, 527, 'Expected the complete 515-event Royal Court, Frontier & Multi-Stage Arc deck');
+  assert.equal(DILEMMA_EVENTS.length, 527, 'Expected the complete 527-event Royal Court, Frontier & Multi-Stage Arc deck');
   for (const ev of DILEMMA_EVENTS) {
     assert.ok(fs.existsSync(ev.art), `Missing canonical art for dilemma ${ev.id}: ${ev.art}`);
     assert.equal(ev.choices.length, 3, `Dilemma ${ev.id} must offer 3 choices`);
@@ -5685,7 +5685,7 @@ test('97. 10 Constitutional Core Story Cards + 1,009 Extended Story Cards = 1,01
   const allSearch = storyCardBridge.searchCards({ query: '', category: 'all', limit: 1010 });
   assert.equal(allSearch.length, 1009, 'searchCards must index all 1,009 extended Story Cards');
   const loadedCount = await storyCardBridge.loadFromUrl('./adventure-USN2mtkSgpdm-story-cards-548.json');
-  assert.equal(loadedCount, 1009, 'loadFromUrl must be idempotent when 1,000 extended cards are already loaded');
+  assert.equal(loadedCount, 1009, 'loadFromUrl must be idempotent when 1,009 extended cards are already loaded');
 
   // getCardsForEntity and getGroundedCanonSnippet must retrieve both Core and Extended cards
   const frostgateCards = storyCardBridge.getCardsForEntity('Frostgate', 8);
