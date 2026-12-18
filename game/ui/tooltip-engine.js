@@ -113,7 +113,7 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
 
   if (metric === 'treasury') {
     const terrFiscal = computeTerritorialFiscalImpact(s, 'garamov_domain');
-    const forecast = compute30DayForecast(s.economy, s.logistics, isWinter, terrFiscal);
+    const forecast = compute30DayForecast(s.economy, s.logistics, isWinter, terrFiscal, s.academy);
     const projectedNet30d = Math.round((forecast.dailyCashDeltaSM || 0) * 30);
     const resPenalty = computeReservistLaborPenalty(s.logistics);
     const activeRes = resPenalty.called;
@@ -143,7 +143,7 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
 
   if (metric === 'grain') {
     const terrFiscal = computeTerritorialFiscalImpact(s, 'garamov_domain');
-    const forecast = compute30DayForecast(s.economy, s.logistics, isWinter, terrFiscal);
+    const forecast = compute30DayForecast(s.economy, s.logistics, isWinter, terrFiscal, s.academy);
     const supplyWarn = computeSupplyWarningTier(s.economy, s.logistics, isWinter);
     const stores = Math.round(eco.grainStoresT || 0);
     const dailyBurn = forecast.grossDailyGrainBurnT || (12 + (bb.mobilizedStrength || 200) * 0.015);
