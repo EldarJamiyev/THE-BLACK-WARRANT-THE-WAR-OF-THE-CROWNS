@@ -88,7 +88,7 @@ const svg = read("assets/maps/garamov-domain-survey.svg");
 const workflow = read(".github/workflows/validate-world-canon.yml");
 const archiveExperience = read("archive-experience.js");
 
-import { BLACKTHORNE_ACADEMY, ACADEMY_HEADMASTER, ACADEMY_FACILITIES, ACADEMY_MEASURES, ACADEMY_COMBAT_SKILLS, BLACK_BANNER_QUALIFICATION_FLOOR } from "../game/blackthorne-academy.js";
+
 import { storyCardBridge } from "../game/story-card-bridge.js";
 import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, PEAK_WORLD_PRESENCE_PROFILES, ELDAR_SOVEREIGN_AI_CONTEXT, ELDAR_GARAMOV_BIOGRAPHY, ELDAR_GARAMOV_BIOGRAPHY_CONTEXT, ELDAR_ANIMALS, ELDAR_TRAUMAS_AND_SCARS, getPeakWorldPresence } from "../game/eldar-sovereign-canon.js";
 
