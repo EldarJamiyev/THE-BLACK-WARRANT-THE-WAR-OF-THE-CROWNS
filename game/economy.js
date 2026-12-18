@@ -1246,17 +1246,10 @@ export function tickEconomyMonthly(economy, logistics, academy = null) {
   const alreadyDeducted = Number(economy.monthlyLaborDeductedSM || 0);
   economy.monthlyLaborDeductedSM = 0;
   const rawMonthlyNet = Math.round((proj.annualReceipts - proj.annualSpending) / 12);
-  // Candidate instruction remains in the annual projection, but its funded weekly
-  // debits have already reduced cash. Offset exactly what was paid since the prior
-  // monthly reconciliation; the current candidate count is only a forecast and may
-  // differ from the number of candidates funded during this month.
-  const academyTrainingDirectDebitOffsetSM = Math.max(
-    0,
-    Math.round(Number(academy?.trainingCashDebitedSinceMonthlyReconciliationSM) || 0)
-  );
-  if (academy && typeof academy === 'object') {
-    academy.trainingCashDebitedSinceMonthlyReconciliationSM = 0;
-  }
+  // Candidate instruction is already paid as a weekly treasury debit. Keep its
+  // annualized amount in the budget projection and reverse the full forecast share
+  // at month-end, so the same projected expense is not charged a second time.
+  const academyTrainingDirectDebitOffsetSM = Math.round(Number(proj.annualAcademyTrainingSM || 0) / 12);
   const monthlyNet = rawMonthlyNet + alreadyDeducted + academyTrainingDirectDebitOffsetSM;
   economy.lastMonthlyNetSM = rawMonthlyNet;
 
