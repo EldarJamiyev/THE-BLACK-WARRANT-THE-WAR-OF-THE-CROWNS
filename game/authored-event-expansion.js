@@ -205,6 +205,30 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
     ...(completionFlag ? { setsFlag: completionFlag } : {})
   };
 
+  if (arcId === 'war_four_ledgers') {
+    const policy = stage === 1
+      ? [
+        { flowRatioDelta: -0.05, grainT: 0, treasurySM: 0 },
+        { flowRatioDelta: 0.12, grainT: 640, treasurySM: -450 },
+        { flowRatioDelta: -0.28, grainT: 0, treasurySM: 0 }
+      ][choiceIndex]
+      : stage === 3
+        ? [
+          { flowRatioDelta: 0.28, grainT: 640, treasurySM: 0 },
+          { flowRatioDelta: 0.42, grainT: 640, treasurySM: -1100 },
+          { flowRatioDelta: -0.22, grainT: 0, treasurySM: 0 }
+        ][choiceIndex]
+        : null;
+    if (policy) {
+      effects.treasurySM = Number(effects.treasurySM || 0) + policy.treasurySM;
+      effects.pendingGrainImportsT = Number(effects.pendingGrainImportsT || 0) + policy.grainT;
+      effects.routeDelta = {
+        id: 'route_goldmere_frostgate',
+        flowRatioDelta: policy.flowRatioDelta
+      };
+    }
+  }
+
   return Object.freeze({
     id: choiceId,
     label: choiceLabel,
