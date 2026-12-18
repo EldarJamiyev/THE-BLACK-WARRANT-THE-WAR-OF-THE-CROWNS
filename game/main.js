@@ -734,7 +734,7 @@ class BlackWarrantApp {
         this.openFrontierInterceptionModal(payload);
       }
       if (type === 'launchFrontierBattle' && payload) {
-        this.openBattleTable(payload.scenarioId || 'frostgate_ambush', payload.locationId || 'frostgate');
+        this.openBattleTable(payload.scenarioId || 'frostgate_ambush', payload.locationId || 'frostgate', payload);
       }
       if (type === 'stateChanged' || type === 'tick') {
         this.refreshHUD(dirtyMask || DIRTY_ALL);
@@ -3963,7 +3963,7 @@ class BlackWarrantApp {
     backdrop.classList.add('open');
   }
 
-  openBattleTable(scenarioId, locationId = null) {
+  openBattleTable(scenarioId, locationId = null, battleOptions = {}) {
     this.closeModal();
     this.closeDrawer();
     this.sim.state.meta.paused = true;
@@ -3978,9 +3978,9 @@ class BlackWarrantApp {
         isWinter: Boolean(this.sim.state.weather?.isWinter)
       }));
     }
-    const enemyPolity = locationId
+    const enemyPolity = battleOptions.enemyPolityId || (locationId
       ? (CANON_SETTLEMENTS.find(s => s.id === resolveLocationId(locationId))?.polityId || 'valedorn')
-      : 'valedorn';
+      : 'valedorn');
     const bb = this.sim.state.logistics.blackBanner;
     const eq = this.sim.state.logistics.equipment;
     const pp = this.sim.state.logistics.playerParty;
@@ -3991,12 +3991,22 @@ class BlackWarrantApp {
       locationId,
       playerPolityId: 'black_banner',
       enemyPolityId: enemyPolity === 'garamov_domain' ? 'garam' : enemyPolity,
+      enemyName: battleOptions.enemyName || null,
+      enemyCommanderName: battleOptions.enemyCommanderName || null,
+      battleTitle: battleOptions.battleTitle || null,
+      battleSubtitle: battleOptions.battleSubtitle || null,
+      battleId: battleOptions.battleId || null,
+      campaignId: battleOptions.campaignId || null,
+      campaignStage: battleOptions.campaignStage || null,
+      campaignCaptureOnDefeat: Boolean(battleOptions.captureOnDefeat),
+      campaignCaptureOnVictory: Boolean(battleOptions.captureOnVictory),
+      enemyCountScale: battleOptions.enemyCountScale,
       playerStrength: Math.max(200, bb.mobilizedStrength),
       skillModifiers: this.sim.getActiveSkillModifiers(),
       commanderAttributes: this.sim.state.meta.playerCharacterId === 'eldar_garamov'
         ? (CANON_CHARACTERS.find(character => character.id === 'eldar_garamov')?.attributes || null)
         : null,
-      siegeContext: activeSiege,
+      siegeContext: activeSiege || battleOptions.siegeContext || null,
       campaignContext: {
         operationalFatigue: Math.round(bb.operationalFatigue ?? bb.fatigue ?? 0),
         equipmentDurability: Math.round(eq?.durability?.[activeOutfit] ?? 95),
