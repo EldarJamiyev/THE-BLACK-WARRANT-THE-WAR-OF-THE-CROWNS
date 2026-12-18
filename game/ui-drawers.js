@@ -59,6 +59,7 @@ import {
 import { COURTSHIP_CANDIDATES } from './dynasty-romance.js';
 import { getGeminiBridgeStatus } from './gemini-bridge.js';
 import { esc } from './ui-chrome.js';
+import { ACADEMY_COMBAT_SKILLS, ACADEMY_FACILITIES, ACADEMY_MEASURES, BLACK_BANNER_QUALIFICATION_FLOOR } from './blackthorne-academy.js';
 import { renderRoyalCourtDashboardHTML } from './ui/court-dashboard.js';
 import { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';
 import { selectLocationsBrowser, selectContinentalHousesAndInstitutions } from './selectors/world-intelligence.js';
@@ -1117,6 +1118,142 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         ${s.roguery.hooks.map(h => `
           <div class="timer-item"><strong>${esc(h.target)} (${esc(h.strength)} Hook)</strong><small>${esc(h.detail)}</small></div>
         `).join('')}
+      </div>
+    `;
+  }
+
+
+  if (drawerId === 'academy') {
+    const academy = s.academy || {};
+    const candidates = Array.isArray(academy.candidates) ? academy.candidates : [];
+    const activeCount = candidates.filter(c => ['training', 'ready_for_exam', 'qualified', 'oath_sworn'].includes(c.status)).length;
+    const trainedCount = candidates.filter(c => c.status === 'training').length;
+    const bbState = log.blackBanner || {};
+    const vacancyCount = Math.max(0, Number(bbState.permanentDeaths || 0));
+    const weeklyCost = trainedCount > 0
+      ? Number(academy.recruitment?.weeklyMaintenanceSM || 45) + trainedCount * Number(academy.recruitment?.weeklyCostPerCandidateSM || 8)
+      : 0;
+    const candidateStatus = status => ({
+      training: 'IN TRAINING',
+      suspended: 'TRAINING PAUSED',
+      ready_for_exam: 'READY FOR EXAMINATION',
+      qualified: 'QUALIFIED · OATH PENDING',
+      oath_sworn: 'OATH SWORN · AWAITING VACANCY',
+      sworn: 'SWORN BLACK BANNER',
+      withdrawn: 'WITHDRAWN'
+    }[status] || String(status || 'UNKNOWN').toUpperCase());
+    return `
+      <div class="drawer-hero-banner" data-testid="blackthorne-academy-hero">
+        <div class="drawer-hero-caption">
+          <strong>THE BLACKTHORNE ACADEMY OF ARMS AND SERVICE</strong>
+          <small>Blackthorne Ward · The Black Banner Academy · The Garamov Domain’s principal military school</small>
+        </div>
+      </div>
+      <div class="drawer-section" data-testid="academy-headmaster">
+        <div class="heraldry-header-strip">
+          <div style="width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold-bright);font-size:24px;flex-shrink:0">⚒</div>
+          <div style="min-width:0;flex:1">
+            <h3 style="margin:0 0 4px">Master Edran Thalen — The Last Measure</h3>
+            <p style="margin:0;font-size:12px;color:var(--ink-muted)">Age 56 · First Preceptor · Keeper of the Seven Courts · Principal martial instructor</p>
+          </div>
+        </div>
+        <p style="margin:9px 0 6px;font-size:13px;line-height:1.55">A patient, exacting teacher who began with poor coordination, modest endurance and awkward weapon handling. He rebuilt his own technique through observation and deliberate correction, then developed an individual method for diagnosing what prevents each student from improving. He commands no Banner company and cannot override the established military chain.</p>
+        <blockquote style="margin:8px 0 0;padding:9px 12px;border-left:3px solid var(--gold);background:rgba(184,145,74,.08);font-family:var(--font-serif);font-style:italic">“A weak beginning is a fact. Remaining weak because nobody taught you properly is a failure of instruction.”</blockquote>
+      </div>
+      <div class="drawer-section" data-testid="academy-strength-and-qualification">
+        <h3>The Black Standard — Qualification and Establishment</h3>
+        <div class="kv-row"><span>Opening certified graduates</span><strong>1,000 sworn · already qualified at Campaign Day 1</strong></div>
+        <div class="kv-row"><span>Current sworn strength</span><strong>${Number(bbState.totalSworn || 1000).toLocaleString()} / 1,000</strong></div>
+        <div class="kv-row"><span>Permanent vacancies</span><strong style="color:${vacancyCount ? '#e27b7e' : 'var(--emerald)'}">${vacancyCount}</strong></div>
+        <div class="kv-row"><span>Qualification threshold</span><strong style="color:var(--gold-bright)">Every combat skill ≥ ${BLACK_BANNER_QUALIFICATION_FLOOR}/100</strong></div>
+        <div class="kv-row"><span>Current candidates</span><strong>${activeCount} / ${Number(academy.recruitment?.maxConcurrentCandidates || 6)} supervised places</strong></div>
+        <p style="margin:8px 0 0;font-size:11px;color:var(--ink-muted)">No averaging, honorary admission or temporary modifier. Passing the combat floor is separate from conduct review, the voluntary Founding Oath and induction into a verified vacancy. The Brotherhood remains 1,000 sworn maximum: 800 field billets and 200 central cadre. The 700 Domain security personnel are separate.</p>
+      </div>
+      <div class="drawer-section" data-testid="academy-enrolment">
+        <h3>Enrol a Domain Volunteer</h3>
+        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Enrolment is available from the sovereign seat. Edran records a true initial assessment; starting ability never blocks an opportunity to train. Instruction advances on the weekly simulation pulse and requires funding.</p>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+          <input id="academyRecruitName" type="text" maxlength="64" autocomplete="off" placeholder="Recruit’s full name" aria-label="Recruit full name" style="flex:1;min-width:160px;padding:9px 10px;background:#17110c;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px">
+          <button type="button" class="cmd-btn gold" data-action="academy-enroll">Enrol Candidate</button>
+        </div>
+        <div class="kv-row" style="margin-top:8px"><span>Weekly appropriation at current load</span><strong>${weeklyCost.toLocaleString()} SM</strong></div>
+        <div class="kv-row"><span>Academy expenditure to date</span><strong>${Number(academy.totalTrainingExpenditureSM || 0).toLocaleString()} SM</strong></div>
+        <div class="kv-row"><span>Available treasury</span><strong>${Number(eco.treasurySM || 0).toLocaleString()} SM</strong></div>
+        <small style="display:block;color:var(--ink-muted);font-size:11px;margin-top:5px">Weekly cost is ${Number(academy.recruitment?.weeklyMaintenanceSM || 45)} SM maintenance plus ${Number(academy.recruitment?.weeklyCostPerCandidateSM || 8)} SM per actively training candidate. If the full appropriation is unavailable, instruction pauses without free progress.</small>
+      </div>
+      <div class="drawer-section" data-testid="academy-seven-measures">
+        <h3>The Seven Measures</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+          ${ACADEMY_MEASURES.map((measure, index) => `
+            <div style="padding:8px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:4px">
+              <strong style="font-size:11px;color:var(--gold-bright)">${esc(measure.name)}</strong>
+              <small style="display:block;margin-top:4px;color:var(--ink-muted);line-height:1.4">${esc(measure.purpose)}</small>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="drawer-section" data-testid="academy-facilities">
+        <h3>The Academy Campus — Blackthorne Ward</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+          ${ACADEMY_FACILITIES.map(facility => `
+            <div style="padding:8px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:4px">
+              <div style="display:flex;justify-content:space-between;gap:5px"><strong style="font-size:11px;color:var(--gold-bright)">${esc(facility.name)}</strong><small style="color:var(--emerald)">Operational</small></div>
+              <small style="display:block;margin-top:4px;color:var(--ink-muted);line-height:1.4">${esc(facility.purpose)}</small>
+            </div>
+          `).join('')}
+        </div>
+        <small style="display:block;margin-top:7px;color:var(--ink-muted)">These facilities are parts of Blackthorne Ward, not new settlements or additional fortifications on the Domain survey.</small>
+      </div>
+      <div class="drawer-section" data-testid="academy-candidate-register">
+        <h3>Candidate Register (${candidates.length})</h3>
+        ${candidates.length ? candidates.map(candidate => {
+          const measure = ACADEMY_MEASURES[Number(candidate.measureIndex || 0)];
+          const skillEntries = ACADEMY_COMBAT_SKILLS.map(skill => ({
+            ...skill,
+            score: Math.max(0, Math.min(100, Number(candidate.skills?.[skill.id] || 0)))
+          }));
+          const passedCount = skillEntries.filter(skill => skill.score >= BLACK_BANNER_QUALIFICATION_FLOOR).length;
+          const progress = Math.round((passedCount / ACADEMY_COMBAT_SKILLS.length) * 100);
+          const actions = candidate.status === 'training'
+            ? `<button type="button" class="cmd-btn" data-action="academy-training-toggle" data-id="${esc(candidate.id)}" data-active="false">Pause Training</button>`
+            : candidate.status === 'suspended'
+              ? `<button type="button" class="cmd-btn" data-action="academy-training-toggle" data-id="${esc(candidate.id)}" data-active="true">Resume Training</button>`
+              : candidate.status === 'ready_for_exam'
+                ? `<button type="button" class="cmd-btn gold" data-action="academy-examine" data-id="${esc(candidate.id)}">Conduct Black Standard Examination</button>`
+                : candidate.status === 'qualified'
+                  ? `<button type="button" class="cmd-btn gold" data-action="academy-swear" data-id="${esc(candidate.id)}">Swear Founding Oath</button>`
+                  : candidate.status === 'oath_sworn'
+                    ? `<button type="button" class="cmd-btn gold" data-action="academy-induct" data-id="${esc(candidate.id)}" ${vacancyCount < 1 ? 'disabled title="No permanent vacancy is available"' : ''}>Induct into Sworn Roll</button>`
+                    : '';
+          return `
+            <div style="padding:11px;background:#1b140e;border:1px solid var(--border-hairline);border-radius:5px;margin-bottom:9px" data-candidate-id="${esc(candidate.id)}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:start">
+                <div><strong style="color:var(--gold-bright);font-size:13px">${esc(candidate.name)}</strong><small style="display:block;color:var(--ink-muted);font-size:10px">${esc(candidate.id)} · ${esc(candidate.origin || 'Garamov Domain volunteer')}</small></div>
+                <span style="font-size:10px;color:${candidate.status === 'sworn' ? 'var(--emerald)' : 'var(--gold)'};text-align:right">${esc(candidateStatus(candidate.status))}</span>
+              </div>
+              <div class="kv-row" style="margin-top:7px"><span>Current Measure</span><strong>${esc(measure?.name || (candidate.status === 'sworn' ? 'Graduate' : 'Black Standard Examination'))}</strong></div>
+              <div class="kv-row"><span>Weeks of instruction</span><strong>${Number(candidate.trainingWeeks || 0)} · ${passedCount}/12 skills at 91+</strong></div>
+              <div style="height:7px;background:#090705;border-radius:8px;overflow:hidden;margin:7px 0"><div style="height:100%;width:${progress}%;background:${progress === 100 ? 'var(--emerald)' : 'var(--gold)'}"></div></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px 10px">
+                ${skillEntries.map(skill => `
+                  <div style="display:flex;justify-content:space-between;gap:5px;font-size:10px;border-bottom:1px solid rgba(255,255,255,.05);padding:3px 0">
+                    <span style="color:var(--ink-muted)">${esc(skill.name)}</span>
+                    <strong class="tabular" style="color:${skill.score >= BLACK_BANNER_QUALIFICATION_FLOOR ? 'var(--emerald)' : 'var(--ink)'}">${skill.score.toFixed(1)}</strong>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="action-row" style="margin-top:9px">${actions}</div>
+              ${candidate.examination?.passed ? '<small style="display:block;color:var(--emerald);margin-top:5px">Independent examination passed · conduct review cleared.</small>' : ''}
+              ${candidate.oathAccepted ? '<small style="display:block;color:var(--gold-bright);margin-top:5px">Founding Oath accepted voluntarily.</small>' : ''}
+            </div>
+          `;
+        }).join('') : '<p style="margin:0;color:var(--ink-muted);font-size:12px">No new candidates are enrolled. The 1,000 sworn members at Campaign Day 1 remain recorded as previously certified Academy graduates.</p>'}
+      </div>
+      <div class="drawer-section" data-testid="academy-graduate-roll">
+        <h3>Hall of the Black Standard — Graduate Register</h3>
+        <div class="kv-row"><span>Historical opening graduates</span><strong>1,000 (individual names not reconstructed)</strong></div>
+        <div class="kv-row"><span>Newly inducted graduates</span><strong>${(academy.graduates || []).length}</strong></div>
+        ${(academy.graduates || []).slice(0, 12).map(graduate => `<div class="timer-item"><strong>${esc(graduate.name)}</strong><small>Inducted Day ${Number(graduate.day || 0)} · twelve disciplines ≥ 91 · oath recorded</small></div>`).join('')}
       </div>
     `;
   }
