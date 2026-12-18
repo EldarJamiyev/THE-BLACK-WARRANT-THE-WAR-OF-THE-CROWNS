@@ -39,7 +39,7 @@ if (BLACK_BANNER_QUALIFICATION_FLOOR !== 91) fail("Black Banner qualification fl
 for (const required of ["The Seven Courts", "Hall of a Thousand Forms", "Iron Horse Grounds", "Mountain of Trials", "Armourers' Gallery", "House of Recovery", "Hall of the Black Standard", "Cedric Ravenshield", "Kael Draven", "1,000 sworn", "91/100"]) {
   if (!academyCanon.includes(required) && !academyModule.includes(required)) fail("Academy canon is missing a required invariant: " + required);
 }
-if (!academyCanon.includes("The exact inauguration year") || !academyCanon.includes("not fabricated")) fail("Academy canon must preserve unknown founding chronology and the no-retroactive-name rule.");
+if (!academyCanon.includes("The exact inauguration year") || !academyCanon.includes("without fabricating 1,000 individual names")) fail("Academy canon must preserve unknown founding chronology and the no-retroactive-name rule.");
 if (!academyModule.includes("inductAcademyGraduate") || !academyModule.includes("swearAcademyOath")) fail("Academy simulation is missing the oath and explicit induction path.");
 pass("Blackthorne Academy, Edran Thalen, seven measures, twelve 91+ combat thresholds, campus location and force-count boundaries are enforced");
 
