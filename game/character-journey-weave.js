@@ -33,7 +33,7 @@ const STORY_CYCLE_FILES = Object.freeze({
   realms: 'manuscript/character-development/expanded-journeys/17-seven-realms-winter-exchange-story-cycle.md',
   regional: 'manuscript/character-development/expanded-journeys/18-regional-people-and-civic-networks-story-cycle.md',
   champions: 'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md',
-  domain: 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md'
+  domain: 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain-story-cycle.md'
 });
 const MAIN_STORY_CYCLE_FILE = 'manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md';
 
