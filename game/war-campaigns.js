@@ -183,18 +183,18 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
     belligerents: ['Garamov Domain', 'Eastern Steppe Empire'],
     leaders: ['Grand Duke Eldar Garamov', 'Great Khan Arslan Temur', 'Khasar Tegin', 'Saran Temur', 'Tumar Bek'],
     opposingForce: 'An 8,400-rider Steppe expeditionary host assembled under Great Khan Arslan Temur, with Khasar Tegin commanding the forward tumens and Tumar Bek enforcing the pasture compact.',
-    cause: 'Great Khan Arslan Temur demands permanent use of three named winter grazing corridors and four named water points east of Eastwind Ridge. Tumar Bek refuses to certify the demand as a lawful clan compact. Khasar Tegin takes the vanguard across the surveyed beacon line.',
-    objective: 'Hold the Eastwind Beacon and the Domain’s eastern water approaches, preserve lawful pasture access for local herders, and force a negotiated frontier compact without attempting to conquer the Steppe Empire.',
+    cause: 'Great Khan Arslan Temur demands permanent access to three named grazing corridors — Red Grass Reach, Horsewind Plain and Saltpan Run — and four named water rights at Eastwind Spring, Greyglass Well, Tumar’s Ford and Saran’s Cistern. These routes feed Steppe caravans and Domain herders who trade across the frontier. Tumar Bek refuses to certify the demand as a lawful shared-use compact. Khasar Tegin takes the vanguard to secure the Eastwind Ridge relay fort and its courier road.',
+    objective: 'Break Khasar Tegin’s forward relay at Eastwind Ridge, deny the Steppe Empire unilateral control of Red Grass Reach, Horsewind Plain and Saltpan Run, and force a lawful shared-use water compact without attempting to conquer the Steppe Empire.',
     stages: Object.freeze([
       Object.freeze({
         number: 1, day: 107, kind: 'opening',
-        title: 'The Five Wells Oath',
+        title: 'The Four Wells Oath',
         locationId: 'eastwind_beacon',
-        summary: 'Great Khan Arslan Temur sends Saran Temur and Tumar Bek with a written demand for three winter grazing corridors and four named water rights east of Eastwind Ridge.'
+        summary: 'Great Khan Arslan Temur sends Saran Temur and Tumar Bek with a written demand for Red Grass Reach, Horsewind Plain and Saltpan Run, plus the four water rights at Eastwind Spring, Greyglass Well, Tumar’s Ford and Saran’s Cistern.'
       }),
       Object.freeze({
         number: 2, day: 114, kind: 'battle',
-        title: 'The Red Grass Field Clash',
+        title: 'The Red Grass Field Clash at Eastwind Ridge',
         formalWar: Object.freeze({
           id: 'war_northern_pastures_steppe_vs_garamov',
           name: 'The War of the Northern Pastures',
@@ -214,9 +214,10 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
           enemyCommanderName: 'Khasar Tegin',
           enemyComposition: Object.freeze({ infantry: 0.08, heavyInfantry: 0.06, cavalry: 0.56, archers: 0.30 }),
           battleTitle: 'The Red Grass Field Clash',
-          battleSubtitle: 'Campaign Day 114 · Khasar Tegin leads the vanguard of Arslan Temur’s 8,400-rider expedition.',
+          battleSubtitle: 'Campaign Day 114 · The Black Banner counterstrikes the Steppe relay fort; Khasar Tegin leads Arslan Temur’s 8,400-rider expedition.',
           enemyCountScale: 2.25,
-          captureOnVictory: true
+          captureOnVictory: true,
+          captureOnDefeat: true
         })
       }),
       Object.freeze({
@@ -236,6 +237,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
           battleSubtitle: 'Campaign Day 121 · Arslan Temur commits the second field column to the Eastwind Beacon road.',
           enemyCountScale: 2.35,
           captureOnVictory: true,
+          captureOnDefeat: true,
           requiresActiveWar: true
         })
       })
