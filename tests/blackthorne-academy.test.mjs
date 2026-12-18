@@ -18,7 +18,7 @@ import {
   getAcademyQualification
 } from '../game/blackthorne-academy.js';
 import { createInitialLogisticsState, reconcileBlackBannerCompanies } from '../game/logistics.js';
-import { createInitialEconomyState, recalculateBudgetProjection } from '../game/economy.js';
+import { createInitialEconomyState, recalculateBudgetProjection, compute30DayForecast } from '../game/economy.js';
 import { tickGovernedContinentDaily } from '../game/governed-continent.js';
 import { CANON_CHARACTERS, resolveCharacterIllustratedArt } from '../game/canon-data.js';
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile, VOICE_PROFILES } from '../game/npc-dossiers.js';
@@ -178,6 +178,10 @@ test('candidate instruction is incremental treasury expenditure and is included 
   assert.equal(active.academyTrainingWeeklySM, 2);
   assert.equal(active.annualAcademyTrainingSM, 104);
   assert.equal(active.annualSpending, baseline.annualSpending + 104);
+  const baseForecast = compute30DayForecast(economy, logistics, false, null, createInitialAcademyState());
+  const activeForecast = compute30DayForecast(economy, logistics, false, null, academy);
+  assert.ok(activeForecast.dailyCashDeltaSM < baseForecast.dailyCashDeltaSM,
+    'the 30-day treasury forecast must account for incremental Academy instruction');
   const pause = tickAcademyWeekly(academy, 0, 7);
   assert.equal(pause.ok, false);
   assert.equal(pause.requiredSM, 2);
