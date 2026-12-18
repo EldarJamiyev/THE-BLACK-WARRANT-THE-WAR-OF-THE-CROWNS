@@ -18,7 +18,7 @@ import {
   getAcademyQualification
 } from '../game/blackthorne-academy.js';
 import { createInitialLogisticsState, reconcileBlackBannerCompanies } from '../game/logistics.js';
-import { createInitialEconomyState, recalculateBudgetProjection, compute30DayForecast } from '../game/economy.js';
+import { createInitialEconomyState, recalculateBudgetProjection, compute30DayForecast, tickEconomyMonthly, applyTreasuryDelta } from '../game/economy.js';
 import { tickGovernedContinentDaily } from '../game/governed-continent.js';
 import { appendCausalEvent } from '../game/living-realm.js';
 import { CANON_CHARACTERS, resolveCharacterIllustratedArt } from '../game/canon-data.js';
@@ -194,6 +194,24 @@ test('candidate instruction is incremental treasury expenditure and is included 
   assert.equal(funded.operatingCostSM, 47);
   assert.equal(academy.totalTrainingExpenditureSM, 2);
   assert.equal(academy.totalOperatingExpenditureSM, 92, 'one 45-SM baseline upkeep week plus one 47-SM operating week');
+
+  // Weekly instruction is already deducted from cash. Monthly reconciliation
+  // must retain it in the annual projection without charging it a second time.
+  applyTreasuryDelta(economy, -funded.costSM);
+  const cashAfterWeeklyDebit = economy.treasurySM;
+  const expectedMonthlyNetWithoutDuplicateAcademyCharge =
+    Math.round((baseline.annualReceipts - baseline.annualSpending) / 12);
+  tickEconomyMonthly(economy, logistics, academy);
+  assert.equal(
+    economy.treasurySM,
+    cashAfterWeeklyDebit + expectedMonthlyNetWithoutDuplicateAcademyCharge,
+    'monthly cash reconciliation must not deduct the candidate instruction expense again'
+  );
+  assert.equal(economy.lastMonthlyReconciliation.academyTrainingDirectDebitOffsetSM, 9);
+  assert.equal(
+    economy.lastMonthlyReconciliation.appliedNet,
+    expectedMonthlyNetWithoutDuplicateAcademyCharge
+  );
 });
 
 test('Academy training pauses without funding and never manufactures sworn strength', () => {
