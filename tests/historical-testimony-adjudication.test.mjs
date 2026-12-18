@@ -28,7 +28,7 @@ const expectedNames = [
 
 test("Phase 2.3C adjudicates exactly the eight proposed speakers", () => {
   assert.equal(ledger.phase, "2.3C");
-  assert.equal(ledger.repositorySnapshot.storyCardCount, 1009);
+  assert.equal(ledger.repositorySnapshot.storyCardCount, 1000);
   assert.equal(ledger.subjects.length, 8);
   assert.deepEqual(ledger.subjects.map((subject) => subject.name), expectedNames);
   assert.equal(ledger.outcome.subjectsReviewed, 8);
