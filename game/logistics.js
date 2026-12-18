@@ -219,7 +219,7 @@ export function createInitialLogisticsState() {
       fatigue: 8,
       wounded: 0,
       permanentDeaths: 0,
-      replacementPoolYear: 28, // Legacy save field retained for compatibility; no automatic induction uses this value.
+      replacementPoolYear: 28, // Slow canon replacement pipeline: 20–35 sworn/year (~1 recruit every 13 days)
       replacementProgressDays: 0,
       replacementsInductedTotal: 0
     },
@@ -502,17 +502,30 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
     }
   }
 
-  // Academy-only replacement rule: the former automatic 13-day timer no longer
-  // inducts a recruit. It records how long a permanent vacancy has remained open;
-  // only a graduate who passes all twelve 91+ disciplines, conduct review and the
-  // Founding Oath may fill that vacancy through the explicit Academy induction action.
+  // Black Banner Replacement Pipeline: permanent veteran deaths enter a slow canon pipeline (20–35 sworn/year, ~1 recruit every 13 days)
   if ((bb.permanentDeaths || 0) > 0 && bb.totalSworn < CANON_ANCHORS.blackBannerSworn) {
-    bb.replacementProgressDays = Math.min(3650, (bb.replacementProgressDays || 0) + 1);
-    if (bb.replacementProgressDays === 1 || bb.replacementProgressDays % 30 === 0) {
-      events.push(`Black Banner vacancy remains open for ${bb.replacementProgressDays} day(s). A sworn replacement must graduate from the Blackthorne Academy, meet every 91/100 combat threshold, swear the Founding Oath and receive a recorded induction; no automatic enlistment occurs.`);
+    const basePool = Number(bb.replacementPoolYear || 28);
+    const trainingBonus = (economy?.bannerTrainingBonus && basePool <= 28) ? 4 : 0;
+    const ratePerYear = Math.max(20, Math.min(35, basePool + trainingBonus));
+    const daysPerRecruit = Math.max(10, Math.round(365 / ratePerYear)); // 13 days at 28/yr (11 days with Training Yard)
+    bb.replacementProgressDays = (bb.replacementProgressDays || 0) + 1;
+    if (bb.replacementProgressDays >= daysPerRecruit) {
+      bb.replacementProgressDays -= daysPerRecruit;
+      bb.permanentDeaths = Math.max(0, bb.permanentDeaths - 1);
+      bb.totalSworn = Math.min(CANON_ANCHORS.blackBannerSworn, bb.totalSworn + 1);
+      bb.fieldBillets = Math.min(
+        CANON_ANCHORS.blackBannerFieldBillets,
+        Math.max(0, bb.totalSworn - CANON_ANCHORS.blackBannerCentralCadre)
+      );
+      bb.replacementsInductedTotal = (bb.replacementsInductedTotal || 0) + 1;
+      const depletedCo = (bb.companies || []).find(c => (c.sworn ?? c.strength ?? 0) < (c.max || 160));
+      if (depletedCo) {
+        depletedCo.sworn = Math.min(depletedCo.max || 160, (depletedCo.sworn ?? depletedCo.strength ?? 0) + 1);
+      }
+      if (bb.replacementsInductedTotal % 5 === 0 || bb.permanentDeaths === 0) {
+        events.push(`Black Banner Replacement Pipeline: Probationary sworn recruit inducted (${ratePerYear}/yr cadence · ${bb.permanentDeaths} fallen veteran billets remaining).`);
+      }
     }
-  } else {
-    bb.replacementProgressDays = 0;
   }
 
   reconcileBlackBannerCompanies(bb);
@@ -549,8 +562,7 @@ export function switchOutfit(logistics, outfitId) {
 /**
  * Sync Tactical War-Table casualties, infirmary wounded, and company muster rolls
  * directly back into campaign logistics.
- * Permanent veteran deaths are recorded as open billets. Only a Blackthorne Academy graduate
- * who meets the full 91+ standard, conduct review and Founding Oath can restore a billet.
+ * Permanent veteran deaths are recorded separately from wounded and enter the slow canon replacement pipeline (20–35 sworn/yr).
  */
 export function applyTacticalAftermath(logistics, aftermath) {
   const bb = logistics.blackBanner;

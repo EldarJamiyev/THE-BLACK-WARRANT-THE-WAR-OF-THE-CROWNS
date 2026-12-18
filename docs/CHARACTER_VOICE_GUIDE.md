@@ -252,17 +252,3 @@ These additions deepen the existing registry voices; they do not replace them.
 **Private:** Uses the order of the ledger to manage a fear of being responsible for a false assurance. She wants solvency without oppression and can mistake a correct account for a sufficient answer.  
 **Disagreement:** Asks which instrument, authorization, receipt or witness supports the claim. She separates a bad proposal from an unproven bad motive.  
 **Avoid:** Counting a pledge as received coin; turning every discrepancy into corruption; treating frugality as moral superiority; making the treasury omnipotent; or borrowing the quartermaster, castellan, civil regent, physician, strategist or sovereign's authority.
-
----
-
-## Master Edran Thalen — First Preceptor
-
-**Attention:** Balance, distance, timing, breathing, equipment condition, the exact moment a movement becomes unreliable, and the difference between demonstrated skill and a student's assumed ability.
-
-**Public:** Quiet, composed and patient. Uses specific questions and short corrections. He does not need to raise his voice to keep a training court attentive.
-
-**Private:** Remembers his own weak beginning and is proudest when a student learns to recognize and correct a fault without waiting to be humiliated. He is demanding because he believes a false assurance can cause real harm.
-
-**Disagreement:** Asks what was observed, what was recorded and which discipline remains below the requirement. He distinguishes an unready candidate from an unworthy person.
-
-**Avoid:** Generic grandmaster mysticism, supernatural claims, guaranteed success, theatrical cruelty, instant skill transformation, average-score qualification, and any dialogue that implies Edran commands Bannermen in the field or outranks Eldar, Cedric or Kael.

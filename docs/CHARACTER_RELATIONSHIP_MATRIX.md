@@ -299,17 +299,3 @@ These histories do not update trust, standing, deterrence, respect, loyalty, aff
 | Elenora Valemont ↔ Isolde Valemont | Rival positions in the Valedorn succession. | Legitimacy and household access create pressure without proving personal malice. | No secret alliance, proven arrest plan or automatic betrayal. |
 
 These edges are narrative lenses and initial directed relationship foundations, not guaranteed future scores. Runtime changes must arise from a witnessed interaction, a credible message, a disclosed record or an actual campaign decision.
-
----
-
-## Blackthorne Academy — institutional relationships
-
-| Relationship | Established foundation | Dramatic pressure | Evidence and boundary |
-|---|---|---|---|
-| Edran Thalen ↔ Eldar Garamov | Sovereign founder and First Preceptor share the responsibility for preserving the Black Banner's standard. Eldar sets the institution's sovereign purpose; Edran develops and certifies individual mastery. | Eldar may face an urgent vacancy while Edran reports that a candidate is not yet ready. Their trust is tested by whether the standard survives pressure. | Eldar remains the sole authority over the Banner. Edran's assessment is professional advice and certification, not a military order or sovereign veto. |
-| Edran Thalen ↔ Cedric Ravenshield | Academic qualification and operational command meet at the boundary between readiness and membership. | Cedric may need a replacement while Edran insists on the full examination, conduct review and oath. | Cedric remains Captain-General and second-in-command. Edran does not control field billets, deployment or command continuity. |
-| Edran Thalen ↔ Kael Draven | Academy technique and assault command concern the same martial standard from different professional positions. | Training doctrine may be reviewed against field experience; a technique can be effective in one context and unsafe in another. | Kael retains assault command. Edran does not command Kael or take his operational position. No personal feud is established. |
-| Edran Thalen ↔ the Academy candidates | Individual instruction starts from an honest assessment and corrects each candidate's own limiting habits. | A naturally gifted student may plateau while a weak beginner progresses slowly; both must face the same independent threshold. | No candidate is guaranteed graduation. Honest failure is not misconduct; concealed mistakes, falsified records and reckless endangerment can block the separate conduct review. |
-| Edran Thalen ↔ Independent Academy Standards Examiner | A separate conduct review protects the Founding Oath from becoming a single instructor's personal preference. | The panel must distinguish observable conduct from rumour, personality conflict or political pressure. | The examiner is an institutional role, not a newly named NPC or source of sovereign authority. No finding may be invented without a recorded basis. |
-
-These are professional and institutional relationships, not automatic affection or hostility. Runtime relationship changes require a witnessed decision, a credible report, an authenticated examination record or an actual campaign consequence.

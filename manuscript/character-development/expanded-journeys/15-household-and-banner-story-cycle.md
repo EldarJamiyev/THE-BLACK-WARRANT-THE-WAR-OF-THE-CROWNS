@@ -1,6 +1,6 @@
 # Expanded Character Story Cycle XV — The House That Must Answer
 
-**Coverage:** 18 identity paths in House Garamov, the Black Banner, the Academy and the household circle.  
+**Coverage:** 17 identity paths in House Garamov, the Black Banner and the household circle.  
 **Status:** Original, player-contingent campaign scene drafts. These are new story possibilities, not pre-existing history, fixed outcomes or a second quest system. A scene becomes campaign history only when the existing event system records its actual trigger, authorized choice, knowledge route, state change and aftermath.
 
 ## The cycle: The names beneath the winter account
@@ -261,19 +261,3 @@ The cycle can branch. A household that chooses early delivery may later face a t
 #### Ysabet Marlowe — full-length viewpoint companion
 
 The Honest Deficit is dramatized in [23 — The Silver Before Winter](../chapters/23-ysabet-marlowe-the-silver-before-winter.md). The chapter keeps cash, receivables, pledges, forecasts and accepted schedules distinct. It shows a negotiated change to the sequence of a valid winter contract without pretending that the pledge has already been received, that a supplier has waived an obligation or that a permanent treasury rule has been created.
-
-
-### 18. Master Edran Thalen — The score that did not lie
-
-**Character ID:** `edran_thalen`  
-**Scene:** The Score That Did Not Lie
-
-In the Hall of the Black Standard, Edran lays two assessments side by side. One is an old page from his own student years, its notes plain and unflattering: uncertain balance, poor endurance, awkward weapon handling. The other is a candidate's current record. The young recruit has improved in eleven disciplines and remains one point below the required floor in the twelfth.
-
-An officer asks whether the result can be accepted. The Banner has a vacancy; a company is short; the campaign will not wait for a schoolmaster's pride. Edran does not answer with pride. He points to the missing discipline and asks the officer whether a shield is held by the eleven scores that passed, or by the one movement the recruit still fails to perform under pressure.
-
-He offers the candidate another programme of instruction, a fresh review of the training conditions and the chance to return when the evidence changes. He does not promise that the recruit will pass. He does not call the recruit unworthy. The candidate is asked whether they wish to continue, and the answer is theirs.
-
-Edran's own first assessment remains visible. It is not used to excuse a missing score, nor hidden to make the institution appear infallible. It explains why he refuses to confuse an honest beginning with a final verdict.
-
-**Aftermath to remember:** No sworn billet is filled by this decision. The vacancy remains open until a candidate independently reaches at least 91/100 in every recognized combat discipline, passes the separate conduct review, freely swears the Founding Oath and receives an authenticated induction. Edran's duty is to the truth of the examination; the sovereign and established Banner command retain their respective authority.

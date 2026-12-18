@@ -60,7 +60,7 @@
 | **The Black Banner** | 1,000 sworn members · 200 active central cadre at campaign opening |
 | **World manifest** | 24,000 location records · 16,384 × 8,192 world field · 512 chunks (32 × 16) |
 | **Structured canon** | 10 constitutional core cards + 1,015 extended cards = **1,025 Story Cards** |
-| **Character simulation** | 114 registered cognitive profiles · 40 autonomous Living Realm agents |
+| **Character simulation** | 110 registered cognitive profiles · 40 autonomous Living Realm agents |
 | **Visual library** | 240 original artwork records · 77 derived WebP variants · 119 of 120 canonical settlements with dedicated plates |
 | **The chronicle** | 18 pre-game chapters across six parts; the novel ends at the campaign's opening crisis |
 
@@ -731,16 +731,6 @@ Ordinary readiness is staged rather than instantaneous:
 
 The 200-person central cadre includes command, intelligence, quartermasters, surgeons, armourers, and other specialists. The Banner's quality is founded on selection, training, leadership, cohesion, and accumulated experience. It is not immune to losses, fatigue, bad intelligence, disease, terrain, or supply failure.
 
-### The Blackthorne Academy of Arms and Service
-
-The Domain's principal military school stands within **Blackthorne Ward**. Known also as the Black Banner Academy, it is the exclusive official training and qualification institution for every sworn Bannerman. Its motto is **"No one is born a Black Banner. Every Black Banner is made."** All 1,000 sworn members present at Campaign Day 1 are established Academy graduates; their individual names and graduation dates are not retroactively fabricated.
-
-**Master Edran Thalen**, age 56 at Campaign Day 1, is the First Preceptor, headmaster and Keeper of the Seven Courts. Known as **The Last Measure**, he began as an ungifted student and developed an exceptional method for diagnosing and correcting each learner's particular weaknesses. His achievement is the mastery he develops in others, not an invented record of commanding troops or defeating every warrior. His authority is academic—teaching, assessment, examination and certification only—and does not replace Eldar, Cedric Ravenshield, Kael Draven or any established military command.
-
-The Academy's Seven Measures move from honest initial assessment through physical reconstruction, weapon disciplines, correction of bad habits, unfamiliar battlefield conditions, retention/recovery/formation work and final integration. Its campus facilities are the Seven Courts, Hall of a Thousand Forms, Iron Horse Grounds, Mountain of Trials, Armourers' Gallery, House of Recovery and Hall of the Black Standard. All are facilities within Blackthorne Ward, not additional settlements or fortifications.
-
-Every future sworn member must independently reach **91/100 or higher in all twelve registered combat disciplines**, pass a separate conduct and judgment review, freely swear the Black Banner Founding Oath, and fill an authenticated permanent vacancy. Scores are never averaged; there is no honorary admission or automatic replacement timer. The game tracks named candidates, their twelve scores, curriculum, training weeks, examination, oath, costs and graduate register. The Academy can supervise 80 candidates concurrently through 10 senior court-instructor posts, 20 assistant-instructor posts and four specialist posts under Edran's direction; the posts are not additional named NPCs or troops. The 45-SM weekly campus upkeep is covered by the existing Black Banner operating allocation; active candidate instruction adds 2 SM per recruit per week to the Domain budget. At 80 candidates, total Academy operating cost is 205 SM weekly, of which 160 SM is incremental instruction. Underfunding pauses candidate progress. A recruit starting at 5/100 in every discipline needs approximately 183 funded training weeks (about three and a half years); stronger starting skills can shorten the course. A graduate can restore only one permanent vacancy, and the sworn establishment cannot exceed 1,000. See [the full Academy canon](./docs/BLACKTHORNE_ACADEMY_CANON.md), [the persisted training and qualification system](./game/blackthorne-academy.js), and [Edran Thalen’s companion scene](./manuscript/eldar-garamov/companion-scenes/edran-the-last-measure.md).
-
 ### Command and senior officers
 
 | Person | Responsibility |
@@ -1074,7 +1064,7 @@ The character system combines established dossiers, individual dialogue profiles
 
 ## Conversational profiles and memory
 
-The cognitive NPC engine contains **114 registered profiles** (102 canonical characters plus 12 regional leaders), of which 113 are full-parley NPCs; **40 autonomous Living Realm agents** take scheduled strategic decisions. Eldar remains the player character, not an NPC parley target. The wider Story Card library contains many more named characters and reference entries; a Story Card does not automatically imply an active autonomous agent.
+The cognitive NPC engine contains **110 registered profiles** (98 canonical characters plus 12 regional leaders), of which 109 are full-parley NPCs; **40 autonomous Living Realm agents** take scheduled strategic decisions. Eldar remains the player character, not an NPC parley target. The wider Story Card library contains many more named characters and reference entries; a Story Card does not automatically imply an active autonomous agent.
 
 Each conversational profile can use three memory layers:
 

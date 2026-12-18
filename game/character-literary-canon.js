@@ -79,60 +79,6 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     relationshipLenses: ["Keep early affection with Eldar and Serella real while the later debt pressure changes trust, access and obligation at different rates.","Severic's leverage is coercive but does not erase Cassian's agency; no confession compels forgiveness and no protected character receives knowledge by intuition."],
     arcStages: ["Show a small, genuinely affectionate family exchange before the secret pressure is relevant; let Cassian enjoy a moment without making every gesture a deception.","Bring the debt leverage into an otherwise ordinary negotiation, where the easiest phrase buys time but increases the cost to someone else.","Make Cassian choose between further compartmentalisation, a specific verifiable confession or a bounded request for help; coercion explains pressure but does not absolve the choice.","Carry the result into changed access, obligation and trust. The injured person may refuse repair, and no unadmitted character gains the protected facts."]
   }),
-  edran_thalen: freezeProfile({
-    characterId:'edran_thalen', name:'Master Edran Thalen', tier:'principal',
-    narrativeFunction:'The Blackthorne Academy’s legendary teacher: a diagnostician of human learning whose legacy is measured in the people he develops, not the opponents he defeats.',
-    establishedAnchors:[
-      'Age 56 at Campaign Day 1; born in Blackthorne Ward to a family without noble rank or a celebrated martial tradition.',
-      'Began as an ungifted student with poor coordination, modest endurance and awkward weapon handling; rebuilt his own technique through observation, records and deliberate correction.',
-      'Headmaster and First Preceptor of the Blackthorne Academy of Arms and Service; his authority is confined to instruction, examination and certification.',
-      'The Academy is the exclusive official training route for every sworn Black Banner member; every recognized combat skill must independently reach 91/100 before the Founding Oath and vacancy induction.',
-      'The 1,000 sworn opening Brotherhood are already certified graduates. No individual names or historic graduation dates may be invented.'
-    ],
-    centralTensions:[
-      'He must hold an uncompromising standard without humiliating students or confusing a weak beginning with a weak character.',
-      'A gifted recruit may advance quickly, while a determined beginner may need years; he must protect fairness without pretending time and resources are unlimited.',
-      'His academic authority serves Eldar’s military institution but must never become field command or a rival source of sovereignty.'
-    ],
-    independentAims:[
-      'Make every candidate’s progress measurable, honest and individually taught.',
-      'Preserve the Academy’s methods, examination records and the dignity of its students.',
-      'Keep the Black Banner qualification meaningful: twelve independent combat thresholds, conduct review and voluntary oath.'
-    ],
-    dramaticQuestions:[
-      'Can a teacher preserve a very high standard without turning failure into humiliation?',
-      'What does he owe a student who has the will to continue but may never reach the required threshold?',
-      'When a desperate commander wants a vacancy filled quickly, will he defend an honest examination?'
-    ],
-    privateVoiceLines:[
-      'A weak beginning is a fact. Remaining weak because nobody taught you properly is a failure of instruction.',
-      'Give me the weakest recruit in this Domain. Give me time, equipment and the opportunity to teach him. Then judge what he becomes.',
-      'Ninety-one in eleven disciplines and ninety in the twelfth is not a pass. Averages do not carry a shield for you.',
-      'I can certify a warrior. I cannot command him. That belongs to the sovereign and the oath.'
-    ],
-    dialogueRules:[
-      'Quiet, patient, specific and exact; rarely raises his voice.',
-      'Correct the fault rather than ridicule the student; ask what the student understood before repeating instruction.',
-      'Distinguish observable performance from potential, rumor and reputation.'
-    ],
-    canonBoundaries:[
-      'No supernatural talent, impossible transformation, guaranteed outcome or immunity to injury.',
-      'No field command, captain-general office, sovereign authority or replacement of Cedric Ravenshield or Kael Draven.',
-      'Never lower the 91/100 floor, average away a deficit, or count temporary modifiers as qualification.',
-      'Never create a sworn member without all twelve thresholds, conduct review, the freely sworn Founding Oath and a recorded vacancy.',
-      'Keep the 1,000 sworn, 800 field billets, 200 central cadre and 700 Domain security separate; Toğrul is not a Bannerman.'
-    ],
-    relationshipLenses:[
-      'Respect Eldar as the singular peak-human commander while keeping Edran’s distinct contribution in pedagogy and institutional memory; neither replaces the other.',
-      'Keep professional candour with Cedric and the field commanders; a passed examination is not a field order and an operational need cannot falsify a score.'
-    ],
-    arcStages:[
-      'Show Edran assessing a recruit whose starting scores are poor and identifying a specific, correctable fault without ridicule.',
-      'Let an apparently gifted student reach a plateau while a slower student progresses through individualized instruction; avoid simplistic natural-talent hierarchies.',
-      'Put the standard under pressure when a vacancy is urgent; Edran reports the exact missing discipline and refuses premature certification.',
-      'Let a former weak student pass all twelve thresholds after years of training, then choose whether to swear the oath and await a lawful vacancy.'
-    ]
-  }),
   cedric_ravenshield: freezeProfile({
     characterId:'cedric_ravenshield', name:'Cedric Ravenshield', tier:'principal',
     narrativeFunction:'Captain-General and military continuity custodian whose leadership is measured by the people and institution entrusted to him.',
@@ -406,7 +352,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
 
 
 
-// Extended coverage extended for the current 114-character cognitive registry and VOICE_PROFILES.
+// Extended coverage extended for the current 110-character cognitive registry and VOICE_PROFILES.
 // These are canon-bounded literary lenses, not new historical events or secret disclosures.
 const EXTENDED_CHARACTER_PROFILE_SEEDS = [
   {
