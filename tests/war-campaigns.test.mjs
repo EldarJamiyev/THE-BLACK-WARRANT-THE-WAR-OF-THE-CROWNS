@@ -119,6 +119,7 @@ test('campaign tactical battle preserves commander, enemy polity, stage identity
     battleId: 'campaign_war_northern_pastures_battle_01',
     campaignId: 'war_northern_pastures',
     campaignStage: 2,
+    campaignCaptureOnDefeat: true,
     campaignCaptureOnVictory: true,
     battleTitle: 'The Red Grass Field Clash',
     battleSubtitle: 'Campaign Day 114 · Khasar Tegin commands the forward tumens.'
@@ -131,6 +132,7 @@ test('campaign tactical battle preserves commander, enemy polity, stage identity
   assert.equal(battle.aftermath.campaignId, 'war_northern_pastures');
   assert.equal(battle.aftermath.campaignStage, 2);
   assert.equal(battle.aftermath.campaignCaptureOnVictory, true);
+  assert.equal(battle.aftermath.campaignCaptureOnDefeat, true);
   assert.ok(battle.aftermath.enemyLosses >= 0);
 });
 
