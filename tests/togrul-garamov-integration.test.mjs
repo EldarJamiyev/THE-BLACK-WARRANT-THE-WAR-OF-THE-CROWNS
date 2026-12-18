@@ -42,9 +42,22 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.deepEqual(CHARACTER_LINEAGE_MAP.togrul_garamov.siblings, ['eldar_garamov', 'serella_garamov']);
   const artManifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
   assert.equal(artManifest.characters['togrul-garamov-the-black-thorn'].path, TOGRUL_GARAMOV_PORTRAIT);
-  assert.equal(artManifest.totals.originalArtworks, 240);
-  assert.equal(artManifest.totals.jpg, 241);
+  assert.equal(artManifest.totals.originalArtworks, 240, 'All 240 protected original artwork records remain present');
   assert.equal(artManifest.totals.characters, 108);
+  const manifestArtEntries = ['characters', 'locations', 'factions']
+    .flatMap(category => Object.values(artManifest[category] || {}));
+  const declaredAlternateArtPaths = manifestArtEntries.flatMap(entry => entry.alternatePaths || []);
+  const supplementalPortraits = Object.values(artManifest.supplementalCharacterPortraits || {});
+  assert.equal(
+    artManifest.totals.supplementalCharacterProfilePortraits,
+    supplementalPortraits.length,
+    'Supplemental character profile portrait count must match its manifest records'
+  );
+  assert.equal(
+    artManifest.totals.jpg,
+    manifestArtEntries.length + declaredAlternateArtPaths.length + supplementalPortraits.length,
+    'JPG total must reconcile primary, alternate and supplemental manifest artwork'
+  );
   assert.equal(artManifest.characters['eldar-garamov'].path, ART_ASSETS.characters.eldar);
   assert.deepEqual(artManifest.characters['eldar-garamov'].alternatePaths, ['assets/art/characters/eldar-garamov.jpg']);
   assert.equal(artManifest.characters['eldar-garamov'].webp, 'assets/art/thumbs/eldar-garamov.webp');
