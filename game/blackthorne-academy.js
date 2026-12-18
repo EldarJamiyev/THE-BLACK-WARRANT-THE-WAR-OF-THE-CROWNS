@@ -181,7 +181,7 @@ export function ensureAcademyState(state) {
     candidate.skills = normalizeCandidateSkills(candidate.skills);
     candidate.conductRecord = candidate.conductRecord && typeof candidate.conductRecord === 'object'
       ? candidate.conductRecord
-      : { warnings: [], integrity: 'clear', discipline: 'clear', judgment: 'satisfactory' };
+      : { warnings: [], integrity: 'clear', discipline: 'clear', judgment: 'satisfactory', reviewed: false, reviewStatus: 'pending', reviewDay: null, reviewers: [] };
     if (!Array.isArray(candidate.conductRecord.warnings)) candidate.conductRecord.warnings = [];
     candidate.trainingWeeks = Math.max(0, Math.floor(Number(candidate.trainingWeeks) || 0));
     candidate.integratedWeeks = Math.max(0, Math.floor(Number(candidate.integratedWeeks) || 0));
@@ -231,7 +231,7 @@ export function enrollAcademyCandidate(academyInput, { name, day = 0, rng = null
     trainingWeeks: 0,
     integratedWeeks: 0,
     skills,
-    conductRecord: { warnings: [], integrity: 'clear', discipline: 'clear', judgment: 'satisfactory' },
+    conductRecord: { warnings: [], integrity: 'clear', discipline: 'clear', judgment: 'satisfactory', reviewed: false, reviewStatus: 'pending', reviewDay: null, reviewers: [] },
     examination: null,
     oathAccepted: false,
     history: [{
@@ -332,6 +332,51 @@ export function tickAcademyWeekly(academyInput, availableTreasurySM = 0, day = 0
   return { ok: true, costSM, events, trainedCandidateIds };
 }
 
+export function reviewAcademyConduct(academyInput, candidateId, day = 0) {
+  const academy = ensureAcademyState({ academy: academyInput });
+  const candidate = academy.candidates.find(item => item.id === candidateId);
+  if (!candidate || candidate.status !== 'ready_for_exam') {
+    return { ok: false, message: 'Conduct review is available only after the candidate has completed all seven measures and is ready for the Black Standard examination.' };
+  }
+  const qualification = getAcademyQualification(candidate);
+  if (!qualification.qualified) {
+    return { ok: false, message: 'Conduct review deferred: every combat discipline must independently reach 91/100 before the final review.' };
+  }
+  const record = candidate.conductRecord || {};
+  const warnings = Array.isArray(record.warnings) ? record.warnings : [];
+  const passed = warnings.length === 0
+    && record.integrity === 'clear'
+    && record.discipline === 'clear'
+    && record.judgment === 'satisfactory';
+  record.reviewed = true;
+  record.reviewStatus = passed ? 'passed' : 'failed';
+  record.reviewDay = Math.max(0, Math.floor(Number(day) || 0));
+  record.reviewers = ['Master Edran Thalen · First Preceptor', 'Independent Academy Standards Examiner'];
+  candidate.conductRecord = record;
+  candidate.history.push({
+    day: record.reviewDay,
+    measureId: 'independent_conduct_review',
+    text: passed
+      ? 'Passed the separately recorded integrity, discipline and judgment review with no unresolved warnings.'
+      : 'Did not pass the independent conduct review; the candidate is not eligible for the Founding Oath.'
+  });
+  academy.history.unshift({
+    id: `academy_conduct_${candidate.id}_${record.reviewDay}`,
+    day: record.reviewDay,
+    category: 'Independent Conduct Review',
+    text: passed
+      ? `${candidate.name} passed the integrity, discipline and judgment review; examination eligibility remains subject to the separate Black Standard examination.`
+      : `${candidate.name} did not pass the independent conduct review; no examination qualification or oath eligibility was granted.`
+  });
+  return {
+    ok: passed,
+    passed,
+    message: passed
+      ? `${candidate.name} passed the separate conduct review. The independent Black Standard examination is now available.`
+      : `${candidate.name} did not pass the conduct review. Unresolved warnings or conduct findings prevent qualification and the Founding Oath.`
+  };
+}
+
 export function examineAcademyCandidate(academyInput, candidateId, day = 0) {
   const academy = ensureAcademyState({ academy: academyInput });
   const candidate = academy.candidates.find(item => item.id === candidateId);
@@ -348,9 +393,12 @@ export function examineAcademyCandidate(academyInput, candidateId, day = 0) {
         : 'The candidate has not completed all seven measures and cannot yet sit the Black Standard examination.'
     };
   }
-  const warnings = candidate.conductRecord?.warnings || [];
-  if (warnings.length || candidate.conductRecord?.integrity !== 'clear' || candidate.conductRecord?.discipline !== 'clear' || candidate.conductRecord?.judgment !== 'satisfactory') {
-    return { ok: false, deficits: [], message: 'The combat threshold is met, but the independent conduct, integrity and judgment review has not cleared the Founding Oath standard.' };
+  const conduct = candidate.conductRecord || {};
+  const warnings = Array.isArray(conduct.warnings) ? conduct.warnings : [];
+  if (conduct.reviewed !== true || conduct.reviewStatus !== 'passed'
+    || warnings.length || conduct.integrity !== 'clear'
+    || conduct.discipline !== 'clear' || conduct.judgment !== 'satisfactory') {
+    return { ok: false, deficits: [], message: 'The combat threshold is met, but the separately recorded independent conduct, integrity and judgment review must pass before the Black Standard examination can qualify membership.' };
   }
   candidate.status = 'qualified';
   candidate.examination = {
@@ -375,8 +423,8 @@ export function swearAcademyOath(academyInput, candidateId, day = 0) {
   }
   const oathQualification = getAcademyQualification(candidate);
   if (!oathQualification.qualified || (candidate.conductRecord?.warnings || []).length
-    || candidate.conductRecord?.integrity !== 'clear'
-    || candidate.conductRecord?.discipline !== 'clear'
+    || candidate.conductRecord?.reviewed !== true || candidate.conductRecord?.reviewStatus !== 'passed' || candidate.conductRecord?.reviewed !== true || candidate.conductRecord?.reviewStatus !== 'passed'
+    || candidate.conductRecord?.integrity !== 'clear' || candidate.conductRecord?.discipline !== 'clear'
     || candidate.conductRecord?.judgment !== 'satisfactory') {
     return { ok: false, message: 'The candidate no longer meets the independently verified combat and conduct requirements. Return to instruction or review before the oath.' };
   }
