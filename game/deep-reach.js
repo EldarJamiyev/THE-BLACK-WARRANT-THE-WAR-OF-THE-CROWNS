@@ -31,9 +31,20 @@ export const DEEP_REACH_MAP_LOCATION = Object.freeze({
 
 export function isDeepReachMapLocationHit(worldX, worldY, scale = 1) {
   const safeScale = Math.max(0.16, Number(scale) || 1);
-  const radius = Math.min(120, Math.max(34, 18 / safeScale));
-  return Number.isFinite(worldX) && Number.isFinite(worldY)
-    && Math.hypot(worldX - DEEP_REACH_MAP_LOCATION.x, worldY - DEEP_REACH_MAP_LOCATION.y) <= radius;
+  if (!Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
+  const dx = worldX - DEEP_REACH_MAP_LOCATION.x;
+  const dy = worldY - DEEP_REACH_MAP_LOCATION.y;
+  const markerRadius = Math.min(120, Math.max(34, 18 / safeScale));
+  if (Math.hypot(dx, dy) <= markerRadius) return true;
+
+  // At regional and closer zoom levels, the visible nameplate is part of the clickable target.
+  if (safeScale > 0.28) {
+    const labelLeft = 16 / safeScale;
+    const labelRight = 145 / safeScale;
+    const labelHalfHeight = 18 / safeScale;
+    return dx >= labelLeft && dx <= labelRight && Math.abs(dy) <= labelHalfHeight;
+  }
+  return false;
 }
 
 export const DEEP_REACH_LAYERS = Object.freeze([
