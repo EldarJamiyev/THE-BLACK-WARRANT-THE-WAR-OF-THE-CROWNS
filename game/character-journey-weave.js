@@ -181,6 +181,7 @@ const HISTORY_XXVII_IDS = new Set([
   'jorin_vass','mina_pell','verena_bargewell','sela_fen'
 ]);
 const HISTORY_XXVII_DOCUMENT = 'manuscript/character-development/expanded-journeys/27-the-routes-we-inherit.md';
+// Author-only pre-campaign prose is routed for dossier discovery, never copied into dialogue prompts.
 const HISTORY_XXVIII_IDS = new Set(['edric_aldricson','elenora_valemont','elsbeth_goldmere','oswin_ironholt','aurelian_ix','tomas_veyr','garrick_vane','mirelle_ashcombe']);
 const HISTORY_XXVIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/28-the-weight-of-a-name.md';
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
