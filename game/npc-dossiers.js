@@ -1755,8 +1755,8 @@ const ARCHETYPE_PROFILES = Object.freeze({
     persuasionHooks: Object.freeze(['hereditary_claim', 'private_counsel', 'household_access']),
     communicationStyle: 'Warm, dignified and watchful; softens the room before narrowing who may speak.',
     triggers: Object.freeze({
-      praise: { trust: 1, standing: 1, deterrence: 0, resentment: 0, note: 'Receives courtesy as recognition of her household's standing.' },
-      disrespect: { trust: -4, standing: -4, deterrence: 0, resentment: 5, note: 'Treats public dismissal as a threat to her son's legitimacy.' },
+      praise: { trust: 1, standing: 1, deterrence: 0, resentment: 0, note: 'Receives courtesy as recognition of her household’s standing.' },
+      disrespect: { trust: -4, standing: -4, deterrence: 0, resentment: 5, note: 'Treats public dismissal as a threat to her son’s legitimacy.' },
       threat: { trust: -5, standing: -3, deterrence: 1, resentment: 6, note: 'Restricts access and moves the discussion into private channels.' },
       betrayal: { trust: -12, standing: -7, deterrence: 0, resentment: 12, note: 'Withdraws confidence and keeps the hereditary claim distinct from personal forgiveness.' },
       evidence: { trust: 3, standing: 3, deterrence: 0, resentment: -1, note: 'Wants authenticated records but may resist evidence that limits her influence.' },
