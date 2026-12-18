@@ -24,10 +24,10 @@ const EXPECTED_DOMAIN_COUNTS = Object.freeze({
   diplomatic: 63,
   social: 60,
   dynastic: 44,
-  personal: 53
+  personal: 59
 });
 
-test('authored expansion contains exactly 487 new entries and the complete 527-event deck', () => {
+test('authored expansion contains exactly 499 new entries and the complete 527-event deck', () => {
   assert.equal(AUTHORED_EVENT_EXPANSION.length, 499);
   assert.equal(DILEMMA_EVENTS.length, 527);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
