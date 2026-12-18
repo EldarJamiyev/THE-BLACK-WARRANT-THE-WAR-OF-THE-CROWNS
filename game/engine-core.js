@@ -3079,7 +3079,7 @@ export class GameSimulation {
         if (academyPulse.costSM > 0) {
           applyTreasuryDelta(s.economy, -academyPulse.costSM);
           recalculateBudgetProjection(s.economy, s.logistics, s.academy);
-          this.logChronicle('Blackthorne Academy', `Weekly instruction and maintenance cost ${academyPulse.costSM.toLocaleString()} Silver Marks for ${academyPulse.trainedCandidateIds.length} active candidate(s).`);
+          this.logChronicle('Blackthorne Academy', `Weekly candidate instruction added ${academyPulse.costSM.toLocaleString()} Silver Marks to Domain expenditure for ${academyPulse.trainedCandidateIds.length} active candidate(s). Total Academy operating cost was ${Number(academyPulse.operatingCostSM || academyPulse.costSM).toLocaleString()} SM; fixed campus upkeep is covered within the existing Black Banner allocation.`);
         }
         for (const academyEvent of academyPulse.events || []) {
           this.logChronicle('Blackthorne Academy', academyEvent);
