@@ -2082,7 +2082,9 @@ export class GameSimulation {
               if (!localDynamics.institutions || typeof localDynamics.institutions !== 'object') {
                 localDynamics.institutions = {};
               }
-              localDynamics.institutions[institutionType] = institution;
+              // Save snapshots break shared object identity. Keep the settlement-local
+              // record value-synchronized without aliasing the governed-continent object.
+              localDynamics.institutions[institutionType] = { ...institution };
             }
 
             const authorityFields = [
