@@ -10,6 +10,7 @@
  */
 
 import { CANON_ANCHORS, CANON_SETTLEMENTS, SEVEN_ELECTORS, POLITIES, CANON_CHARACTERS, resolveLocationId } from './canon-data.js';
+import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
 import { createInitialPersistentNpcMemories, ensurePersistentNpcMemories } from './persistent-npc-memory.js';
 import { sealBilateralTreaty, tickActiveTreatiesDaily, breachTreaty } from './treaty-engine.js';
 import { createInitialTimelapseState, ensureTimelapseState, recordTimelapseKeyframe } from './timelapse.js';
@@ -115,6 +116,7 @@ import {
 import { executePlayerGovernanceAction } from './governed-continent.js';
 import { compactSnapshotObject, expandSnapshotObject } from './save-compactor.js';
 import { captureAuthoredEventOutcome } from './authored-event-consequences.js';
+import { applyWarCampaignStageAction, recordWarCampaignBattle } from './war-campaigns.js';
 import {
   ensureTerritorialState,
   selectTerritorialStatus,
@@ -238,6 +240,102 @@ export const CAMPAIGN_ENDINGS = Object.freeze([
     epilogue: 'Empty granaries, shattered coffers, and broken Black Banner morale forced Blackthorne Keep\'s winter gates to open to external receivership.'
   }
 ]);
+
+
+function ensureGeneratedAuthoredSettlementDynamics(state, graph, settlementId) {
+  if (!state?.livingRealm || !settlementId) return null;
+  const territorial = ensureTerritorialState(state, graph);
+  const coreSettlement = CANON_SETTLEMENTS.some(item => item.id === settlementId);
+  const canonicalState = coreSettlement ? territorial?.settlementStates?.[settlementId] : null;
+  if (canonicalState) return canonicalState;
+  const node = graph?.getNode?.(settlementId)
+    || GAZETTEER_LOCATIONS.find(item => item.id === settlementId)
+    || null;
+  if (!node) return null;
+  if (!territorial.generatedTerritorialOverrides || typeof territorial.generatedTerritorialOverrides !== 'object') {
+    territorial.generatedTerritorialOverrides = {};
+  }
+  const baseState = territorial.settlementStates?.[settlementId] || {};
+  const polityId = node.polityId || baseState.polityId || 'garamov_domain';
+  const override = territorial.generatedTerritorialOverrides[settlementId]
+    || (territorial.generatedTerritorialOverrides[settlementId] = {
+      ownerPolityId: polityId,
+      controllerPolityId: polityId,
+      occupation: null
+    });
+  if (!override.localDynamics || typeof override.localDynamics !== 'object') {
+    const population = Math.max(0, Number(node.population || 2000));
+    override.localDynamics = {
+      ...baseState,
+      id: settlementId,
+      name: node.name || baseState.name || settlementId,
+      polityId,
+      foodBalanceT: Number.isFinite(Number(baseState.foodBalanceT)) ? baseState.foodBalanceT : Math.max(120, Math.round(population * 0.08)),
+      scarcityLevel: Number.isFinite(Number(baseState.scarcityLevel)) ? baseState.scarcityLevel : 12,
+      unrest: Number.isFinite(Number(baseState.unrest)) ? baseState.unrest : 12,
+      garrisonReadiness: Number.isFinite(Number(baseState.garrisonReadiness)) ? baseState.garrisonReadiness : 80,
+      manpowerPool: Number.isFinite(Number(baseState.manpowerPool)) ? baseState.manpowerPool : Math.max(80, Math.round(population * 0.06)),
+      tradeIntegrity: Number.isFinite(Number(baseState.tradeIntegrity)) ? baseState.tradeIntegrity : 100,
+      harvestYieldRatio: Number.isFinite(Number(baseState.harvestYieldRatio)) ? baseState.harvestYieldRatio : 1,
+      commercialActivity: Number.isFinite(Number(baseState.commercialActivity)) ? baseState.commercialActivity : 100,
+      institutions: baseState.institutions || {},
+      authority: baseState.authority || { compliancePct: 72, legitimacyPct: 72 },
+      infrastructure: baseState.infrastructure || {
+        roadRepairPct: 72,
+        granaryConditionPct: 72,
+        wallConditionPct: 72,
+        crossingConditionPct: 72
+      },
+      localEconomy: baseState.localEconomy || { taxCompliancePct: 72, outputEfficiencyPct: 72 }
+    };
+  }
+  return override.localDynamics;
+}
+function applyGeneratedAuthoredInstitutionDelta(state, graph, change, day) {
+  const dynamics = ensureGeneratedAuthoredSettlementDynamics(state, graph, change?.settlementId);
+  if (!dynamics) return false;
+  const type = change.institutionType || 'court';
+  const institution = dynamics.institutions[type] || (dynamics.institutions[type] = {
+    type,
+    name: `${dynamics.name} ${String(type).replace(/_/g, ' ')}`,
+    healthPct: 72,
+    staffingPct: 72,
+    pressureState: 'steady'
+  });
+  for (const [deltaField, stateField] of [['healthPctDelta', 'healthPct'], ['staffingPctDelta', 'staffingPct']]) {
+    if (Number.isFinite(Number(change[deltaField]))) {
+      institution[stateField] = Math.max(0, Math.min(100, Number(institution[stateField] ?? 72) + Number(change[deltaField])));
+    }
+  }
+  institution.pressureState = institution.healthPct >= 72 ? 'steady' : institution.healthPct >= 48 ? 'strained' : 'imperiled';
+  institution.lastAffectedDay = day;
+  institution.lastActorId = 'eldar_garamov';
+
+  for (const [deltaField, stateField] of [
+    ['authorityCompliancePctDelta', 'compliancePct'],
+    ['authorityLegitimacyPctDelta', 'legitimacyPct']
+  ]) {
+    if (Number.isFinite(Number(change[deltaField]))) {
+      dynamics.authority[stateField] = Math.max(0, Math.min(100, Number(dynamics.authority[stateField] ?? 72) + Number(change[deltaField])));
+    }
+  }
+
+  const infrastructureFields = new Set(['roadRepairPct', 'granaryConditionPct', 'wallConditionPct', 'crossingConditionPct']);
+  if (infrastructureFields.has(change.infrastructureField) && Number.isFinite(Number(change.infrastructureDelta))) {
+    const field = change.infrastructureField;
+    dynamics.infrastructure[field] = Math.max(0, Math.min(100, Number(dynamics.infrastructure[field] ?? 72) + Number(change.infrastructureDelta)));
+  }
+
+  for (const [deltaField, stateField] of [
+    ['taxCompliancePctDelta', 'taxCompliancePct'],
+    ['outputEfficiencyPctDelta', 'outputEfficiencyPct']
+  ]) {
+    if (Number.isFinite(Number(change[deltaField]))) {
+      dynamics.localEconomy[stateField] = Math.max(0, Math.min(100, Number(dynamics.localEconomy[stateField] ?? 72) + Number(change[deltaField])));
+    }
+  }
+  return true;
+}
 
 export class GameSimulation {
   constructor(options = {}) {
@@ -1713,12 +1811,42 @@ export class GameSimulation {
           break;
         }
         const eff = choice.effects || {};
-        if ((eff.treasurySM || 0) < 0 && s.economy.treasurySM + eff.treasurySM < 0) {
+        let campaignTreasuryDelta = Number(eff.treasurySM || 0);
+        if (eff.warCampaignAction?.campaignId === 'war_four_ledgers'
+            && Number(eff.warCampaignAction.stage) === 3
+            && Number(eff.warCampaignAction.choiceIndex) === 1) {
+          const campaignRecord = s.politics.warCampaigns?.find(item => item.id === 'war_four_ledgers');
+          const depositPaid = campaignRecord?.stageHistory?.some(stage => stage.stage === 1 && stage.choiceIndex === 1);
+          if (depositPaid) campaignTreasuryDelta = -650;
+        }
+        if (campaignTreasuryDelta < 0 && s.economy.treasurySM + campaignTreasuryDelta < 0) {
           commandApplied = false;
-          feedback = `Insufficient treasury (${s.economy.treasurySM.toLocaleString()} SM available; ${Math.abs(eff.treasurySM).toLocaleString()} SM required).`;
+          feedback = `Insufficient treasury (${s.economy.treasurySM.toLocaleString()} SM available; ${Math.abs(campaignTreasuryDelta).toLocaleString()} SM required).`;
           break;
         }
-        if (eff.treasurySM) s.economy.treasurySM = Math.max(0, s.economy.treasurySM + eff.treasurySM);
+        let campaignBattlePayload = null;
+        if (eff.warCampaignAction) {
+          const campaignResult = applyWarCampaignStageAction(
+            s,
+            eff.warCampaignAction,
+            (s.meta.totalDaysElapsed || 0) + 1,
+            warSpec => this.declareWar(warSpec.defenderPolityId, {
+              attackerPolityId: warSpec.attackerPolityId,
+              casusBelli: warSpec.casusBelli,
+              warGoals: warSpec.warGoals,
+              warId: warSpec.id,
+              name: warSpec.name
+            })
+          );
+          if (!campaignResult.ok) {
+            commandApplied = false;
+            feedback = campaignResult.reason || 'War campaign stage could not be recorded.';
+            break;
+          }
+          campaignBattlePayload = campaignResult.battle || null;
+          this.logChronicle('War Campaign', campaignResult.message);
+        }
+        if (campaignTreasuryDelta) s.economy.treasurySM = Math.max(0, s.economy.treasurySM + campaignTreasuryDelta);
         if (eff.grainStoresT) {
           const cap = s.economy.grainCapacityT || 2600;
           s.economy.grainStoresT = Math.max(0, Math.min(cap, (s.economy.grainStoresT || 0) + eff.grainStoresT));
@@ -1726,10 +1854,14 @@ export class GameSimulation {
         if (eff.pendingGrainImportsT) {
           s.economy.pendingGrainImportsT = Math.max(0, (s.economy.pendingGrainImportsT || 0) + eff.pendingGrainImportsT);
         }
-        if (eff.settlementDelta && s.livingRealm?.settlementStates) {
+        if (eff.settlementDelta && s.livingRealm) {
           const changes = Array.isArray(eff.settlementDelta) ? eff.settlementDelta : [eff.settlementDelta];
           for (const change of changes) {
-            const settlement = change?.id ? s.livingRealm.settlementStates[change.id] : null;
+            const settlement = change?.id
+              ? (CANON_SETTLEMENTS.some(item => item.id === change.id)
+                ? s.livingRealm.settlementStates?.[change.id]
+                : ensureGeneratedAuthoredSettlementDynamics(s, this.graph, change.id))
+              : null;
             if (!settlement) continue;
             const settlementBounds = {
               unrest: [0, 100],
@@ -1774,9 +1906,9 @@ export class GameSimulation {
           }
         }
 
-        if (eff.institutionDelta && s.livingRealm?.governedContinent?.settlementGovernance) {
+        if (eff.institutionDelta && s.livingRealm) {
           const change = eff.institutionDelta;
-          const governance = s.livingRealm.governedContinent.settlementGovernance[change.settlementId];
+          const governance = s.livingRealm.governedContinent?.settlementGovernance?.[change.settlementId];
           if (governance) {
             const institution = governance.institutions?.find(item => item.type === change.institutionType);
             if (institution) {
@@ -1815,6 +1947,8 @@ export class GameSimulation {
                 governance.localEconomy[stateField] = Math.max(0, Math.min(100, Number(governance.localEconomy[stateField] ?? 0) + Number(change[deltaField])));
               }
             }
+          } else {
+            applyGeneratedAuthoredInstitutionDelta(s, this.graph, change, (s.meta.totalDaysElapsed || 0) + 1);
           }
         }
 
@@ -2023,6 +2157,18 @@ export class GameSimulation {
         s.politics.activeDilemma = null;
         feedback = eff.chronicle || `${active.title}: ${choice.label}`;
         this.logChronicle('Royal Dilemma', feedback);
+        if (campaignBattlePayload) {
+          s.politics.pendingCampaignBattle = {
+            campaignId: campaignBattlePayload.campaignId,
+            stage: campaignBattlePayload.campaignStage,
+            battleId: campaignBattlePayload.battleId,
+            locationId: campaignBattlePayload.locationId,
+            enemyPolityId: campaignBattlePayload.enemyPolityId,
+            title: campaignBattlePayload.battleTitle,
+            status: 'in_progress'
+          };
+          this.emit('launchFrontierBattle', campaignBattlePayload);
+        }
         this.awardSkillXp('compact_law', 10);
         this.evaluateCampaignEndings();
         break;
@@ -3099,16 +3245,56 @@ export class GameSimulation {
       }
     }
     const targetTerrStatus = siegeLocId ? selectTerritorialStatus(s, siegeLocId, this.graph) : null;
-    const defenderPolity = activeSiege?.polityId || targetTerrStatus?.controllerId || null;
-    if (defenderPolity && defenderPolity !== 'garamov_domain') {
+    const battleEnemyPolityId = aftermath.enemyPolityId
+      || (activeSiege?.attackerPolityId && activeSiege.attackerPolityId !== 'garamov_domain' ? activeSiege.attackerPolityId : null)
+      || (activeSiege?.polityId && activeSiege.polityId !== 'garamov_domain' ? activeSiege.polityId : null)
+      || (targetTerrStatus?.controllerId && targetTerrStatus.controllerId !== 'garamov_domain' ? targetTerrStatus.controllerId : null);
+    if (battleEnemyPolityId) {
       recordWarBattleOutcome(
         s,
         siegeLocId,
-        aftermath.outcome === 'victory' ? 'garamov_domain' : defenderPolity,
-        aftermath.outcome === 'victory' ? defenderPolity : 'garamov_domain',
+        aftermath.outcome === 'victory' ? 'garamov_domain' : battleEnemyPolityId,
+        aftermath.outcome === 'victory' ? battleEnemyPolityId : 'garamov_domain',
         battleId
       );
     }
+    const campaignWarId = aftermath.campaignId
+      ? s.politics.warCampaigns?.find(item => item.id === aftermath.campaignId)?.formalWarId
+      : null;
+    if (battleEnemyPolityId && campaignWarId && targetTerrStatus) {
+      const campaignWarIsActive = s.livingRealm?.activeWars?.some(item => item.id === campaignWarId && item.status === 'active');
+      const enemyAlreadyOccupies = Boolean(targetTerrStatus.isOccupied && targetTerrStatus.occupierId === battleEnemyPolityId);
+      const domainAlreadyOccupies = Boolean(targetTerrStatus.isOccupied && targetTerrStatus.occupierId === 'garamov_domain');
+      if (campaignWarIsActive && aftermath.outcome === 'defeat' && aftermath.campaignCaptureOnDefeat
+          && targetTerrStatus.legalOwnerId === 'garamov_domain' && !enemyAlreadyOccupies) {
+        const occupation = establishMilitaryOccupation(s, this.graph, siegeLocId, battleEnemyPolityId, {
+          method: 'campaign_breach',
+          battleId,
+          warId: campaignWarId
+        });
+        if (occupation.ok) this.logChronicle('Military Occupation', occupation.message);
+      } else if (campaignWarIsActive && aftermath.outcome === 'defeat' && aftermath.campaignCaptureOnDefeat
+          && targetTerrStatus.legalOwnerId !== 'garamov_domain' && domainAlreadyOccupies) {
+        const recapture = liberateOrRecaptureHolding(s, this.graph, siegeLocId, battleEnemyPolityId, {
+          method: 'campaign_ai_recapture'
+        });
+        if (recapture?.ok) this.logChronicle('Military Recapture', recapture.message);
+      } else if (campaignWarIsActive && aftermath.outcome === 'victory' && enemyAlreadyOccupies) {
+        const recapture = liberateOrRecaptureHolding(s, this.graph, siegeLocId, 'garamov_domain', {
+          method: 'campaign_countercapture'
+        });
+        if (recapture?.ok) this.logChronicle('Military Recapture', recapture.message);
+      } else if (campaignWarIsActive && aftermath.outcome === 'victory' && aftermath.campaignCaptureOnVictory
+          && targetTerrStatus.legalOwnerId !== 'garamov_domain' && !domainAlreadyOccupies) {
+        const occupation = establishMilitaryOccupation(s, this.graph, siegeLocId, 'garamov_domain', {
+          method: 'campaign_countercapture',
+          battleId,
+          warId: campaignWarId
+        });
+        if (occupation.ok) this.logChronicle('Military Occupation', occupation.message);
+      }
+    }
+    recordWarCampaignBattle(s, aftermath, (s.meta.totalDaysElapsed || 0) + 1);
     if (activeSiege && activeSiege.active) {
       if (aftermath.outcome === 'victory') {
         activeSiege.wallIntegrityPct = Math.max(0, (activeSiege.wallIntegrityPct ?? 50) - 25);

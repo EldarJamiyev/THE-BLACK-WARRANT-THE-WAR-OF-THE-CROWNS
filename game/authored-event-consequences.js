@@ -1,7 +1,13 @@
 import { CANON_SETTLEMENTS, CANON_CHARACTERS } from './canon-data.js';
+import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
 
 const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const SETTLEMENT_IDS = new Set(CANON_SETTLEMENTS.map(item => item.id));
+const SETTLEMENTS_BY_ID = new Map([
+  ...GAZETTEER_LOCATIONS.map(item => [item.id, item]),
+  ...CANON_SETTLEMENTS.map(item => [item.id, item])
+]);
+const AUTHORED_SETTLEMENTS = [...SETTLEMENTS_BY_ID.values()];
+const SETTLEMENT_IDS = new Set(SETTLEMENTS_BY_ID.keys());
 
 const LOCATION_ALIASES = Object.freeze({
   'blackthorne armoury': 'blackthorne_keep',
@@ -71,16 +77,16 @@ function resolveInstitutionType(topic, settlement) {
 function resolveSettlement(location, npcId, domain) {
   const wanted = normalize(location);
   const alias = LOCATION_ALIASES[wanted];
-  if (alias && SETTLEMENT_IDS.has(alias)) return CANON_SETTLEMENTS.find(item => item.id === alias);
+  if (alias && SETTLEMENTS_BY_ID.has(alias)) return SETTLEMENTS_BY_ID.get(alias);
 
-  const exact = CANON_SETTLEMENTS.find(item =>
+  const exact = AUTHORED_SETTLEMENTS.find(item =>
     item.id === String(location || '').toLowerCase().replace(/[^a-z0-9]+/g, '_')
     || normalize(item.name) === wanted
     || normalize(item.shortName) === wanted
   );
   if (exact) return exact;
 
-  const partial = CANON_SETTLEMENTS
+  const partial = AUTHORED_SETTLEMENTS
     .filter(item => {
       const name = normalize(item.name);
       const shortName = normalize(item.shortName);
@@ -93,7 +99,7 @@ function resolveSettlement(location, npcId, domain) {
   const character = CANON_CHARACTERS.find(item => item.id === npcId);
   const npcLocation = character?.locationId;
   if (npcLocation && SETTLEMENT_IDS.has(npcLocation)) {
-    return CANON_SETTLEMENTS.find(item => item.id === npcLocation);
+    return SETTLEMENTS_BY_ID.get(npcLocation);
   }
 
   const fallbackId = domain === 'military' ? 'blackthorne_keep'
@@ -101,7 +107,7 @@ function resolveSettlement(location, npcId, domain) {
       : domain === 'social' ? 'blackfen'
         : domain === 'political' || domain === 'diplomatic' ? 'valedorn_city'
           : 'blackthorne_keep';
-  return CANON_SETTLEMENTS.find(item => item.id === fallbackId) || CANON_SETTLEMENTS[0];
+  return SETTLEMENTS_BY_ID.get(fallbackId) || CANON_SETTLEMENTS[0];
 }
 
 function classifyTopic(domain, title, summary, location) {
@@ -292,9 +298,16 @@ function readFinite(record, field) {
 
 export function captureAuthoredEventOutcome(state, profile) {
   const livingRealm = state?.livingRealm || {};
-  const settlement = livingRealm.settlementStates?.[profile?.settlementId] || null;
+  const generatedDynamics = livingRealm.generatedTerritorialOverrides?.[profile?.settlementId]?.localDynamics || null;
+  const settlement = generatedDynamics || livingRealm.settlementStates?.[profile?.settlementId] || null;
   const polity = livingRealm.polityPolitics?.[profile?.polityId] || null;
-  const governance = livingRealm.governedContinent?.settlementGovernance?.[profile?.settlementId] || null;
+  const generatedGovernance = generatedDynamics ? {
+    authority: generatedDynamics.authority,
+    institutions: Object.values(generatedDynamics.institutions || {}),
+    infrastructure: generatedDynamics.infrastructure,
+    localEconomy: generatedDynamics.localEconomy
+  } : null;
+  const governance = livingRealm.governedContinent?.settlementGovernance?.[profile?.settlementId] || generatedGovernance;
   const institution = governance?.institutions?.find(item => item.type === profile?.institutionType) || null;
   const npcGoal = livingRealm.npcAgents?.[profile?.npcId]?.goalStack?.find(item => item.id === profile?.goalId) || null;
   const route = livingRealm.tradeRoutes?.find(item => item.id === profile?.routeId) || null;

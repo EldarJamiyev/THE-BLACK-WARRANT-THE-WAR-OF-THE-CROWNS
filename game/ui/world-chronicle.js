@@ -32,6 +32,71 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
     highlightEventId: uiFilters.highlightEventId || null
   };
 
+  const warCampaigns = Array.isArray(s.politics?.warCampaigns) ? s.politics.warCampaigns : [];
+  const campaignRecordsHTML = warCampaigns.length ? `
+    <details class="intel-collapsible" open data-testid="war-campaign-register" style="margin-bottom:10px">
+      <summary>
+        <span>Wars &amp; Campaign Casualty Register (${warCampaigns.length})</span>
+        <span class="intel-meta-inline">Stages · Battles · Losses · Occupation</span>
+      </summary>
+      <div class="intel-collapsible-body">
+        ${warCampaigns.map(campaign => {
+          const activeFormalWar = campaign.formalWarId
+            ? s.livingRealm?.activeWars?.find(war => war.id === campaign.formalWarId && war.status === 'active')
+            : null;
+          const concludedFormalWar = campaign.formalWarId
+            ? s.livingRealm?.concludedWars?.find(war => war.id === campaign.formalWarId)
+            : null;
+          const status = activeFormalWar
+            ? 'FORMAL WAR ACTIVE'
+            : concludedFormalWar
+              ? 'FORMAL WAR CONCLUDED'
+              : campaign.chapterStatus === 'reckoning_recorded'
+                ? 'RECKONING RECORDED'
+                : 'CAMPAIGN RECORD';
+          return `
+            <section class="drawer-section" data-campaign-id="${esc(campaign.id)}" style="margin:8px 0;padding:10px">
+              <div class="intel-row-title" style="align-items:flex-start">
+                <strong>${esc(campaign.name)}</strong>
+                <span class="intel-rel-tag ${activeFormalWar ? 'intel-rel-reported' : 'intel-rel-confirmed'}">${esc(status)}</span>
+              </div>
+              <p class="intel-note" style="margin:5px 0">${esc(campaign.theatre || '')}</p>
+              <p class="intel-note" style="margin:5px 0"><strong>Field force:</strong> ${esc(campaign.opposingForce || 'No field force recorded yet.')}</p>
+              <p class="chronicle-entry-text" style="margin:5px 0">${esc(campaign.cause || '')}</p>
+              <div class="kv-row"><span>Belligerents / parties</span><strong>${esc((campaign.belligerents || []).join(' · '))}</strong></div>
+              <div class="kv-row"><span>Named leaders</span><strong>${esc((campaign.leaders || []).join(' · '))}</strong></div>
+              <div class="kv-row"><span>Recorded stages</span><strong class="tabular">${(campaign.stageHistory || []).length} / 3</strong></div>
+              <div class="kv-row"><span>Domain fatalities</span><strong class="tabular">${Math.round(campaign.totalDomainFatalities || 0)}</strong></div>
+              <div class="kv-row"><span>Domain wounded</span><strong class="tabular">${Math.round(campaign.totalDomainWounded || 0)}</strong></div>
+              <div class="kv-row"><span>Enemy losses</span><strong class="tabular">${Math.round(campaign.totalEnemyLosses || 0)}</strong></div>
+              <div class="kv-row"><span>Resolved battles</span><strong class="tabular">${(campaign.battles || []).length}</strong></div>
+              ${campaign.formalWarId ? `<div class="kv-row"><span>Formal war record</span><strong>${esc(campaign.formalWarId)}</strong></div>` : ''}
+              ${campaign.resolutionChoice ? `<p class="chronicle-causal-line"><strong>Resolution:</strong> ${esc(campaign.resolutionChoice)}</p>` : ''}
+              ${(campaign.stageHistory || []).length ? `
+                <div class="chronicle-causal-line">
+                  <strong>Campaign stages</strong>
+                  ${campaign.stageHistory.map(stage => `<div>Day ${esc(stage.day)} · ${esc(stage.title)} — ${esc(stage.choiceLabel)}</div>`).join('')}
+                </div>
+              ` : ''}
+              ${(campaign.battles || []).length ? `
+                <div class="chronicle-causal-line">
+                  <strong>Battle results</strong>
+                  ${campaign.battles.map(battle => `
+                    <div>
+                      Day ${esc(battle.day)} · ${esc(battle.title)} · ${esc(String(battle.outcome || '').toUpperCase())}
+                      — ${esc(battle.enemyCommanderName || battle.enemyName || battle.enemyPolityId || 'Recorded opposition')}
+                      — ${esc(battle.locationId || 'Recorded theatre')}
+                      — ${esc(battle.fatalities)} Domain dead, ${esc(battle.wounded)} wounded, ${esc(battle.enemyLosses)} enemy losses, ${esc(battle.prisonersCaptured)} prisoners.
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </section>
+          `;
+        }).join('')}
+      </div>
+    </details>
+  ` : '';
   const feed = selectFilteredChronicle(sim, filters);
   const destiny = typeof sim.evaluateCampaignEndings === 'function'
     ? sim.evaluateCampaignEndings()
@@ -84,6 +149,8 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
         </div>
       </div>
     ` : ''}
+
+    ${campaignRecordsHTML}
 
     ${causalChains.length ? `
       <details class="intel-collapsible" open data-testid="chronicle-causal-chains" style="margin-bottom:10px">

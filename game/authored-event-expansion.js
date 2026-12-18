@@ -7,6 +7,7 @@ import { DIPLOMATIC_EVENT_SEEDS } from './authored-events/diplomatic.js';
 import { SOCIAL_EVENT_SEEDS } from './authored-events/social.js';
 import { DYNASTIC_EVENT_SEEDS } from './authored-events/dynastic.js';
 import { PERSONAL_EVENT_SEEDS } from './authored-events/personal.js';
+import { getWarCampaignStageSpec } from './war-campaigns.js';
 
 const CHOICE_SUFFIXES = Object.freeze(['charter', 'balance', 'force']);
 
@@ -198,10 +199,35 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
         salience: 0.78
       }]
     },
+    ...(arcId && arcId.startsWith('war_') ? { warCampaignAction: { campaignId: arcId, stage, choiceIndex, choiceLabel } } : {}),
     chronicle: `${title}: ${choiceLabel}.`,
     ...(choiceFlagKey ? { setsFlag: choiceFlagKey } : {}),
     ...(completionFlag ? { setsFlag: completionFlag } : {})
   };
+
+  if (arcId === 'war_four_ledgers') {
+    const policy = stage === 1
+      ? [
+        { flowRatioDelta: -0.05, grainT: 0, treasurySM: 0 },
+        { flowRatioDelta: 0.12, grainT: 0, treasurySM: -450 },
+        { flowRatioDelta: -0.28, grainT: 0, treasurySM: 0 }
+      ][choiceIndex]
+      : stage === 3
+        ? [
+          { flowRatioDelta: 0.28, grainT: 640, treasurySM: 0 },
+          { flowRatioDelta: 0.42, grainT: 640, treasurySM: -1100 },
+          { flowRatioDelta: -0.22, grainT: 0, treasurySM: 0 }
+        ][choiceIndex]
+        : null;
+    if (policy) {
+      effects.treasurySM = policy.treasurySM;
+      effects.pendingGrainImportsT = Number(effects.pendingGrainImportsT || 0) + policy.grainT;
+      effects.routeDelta = {
+        id: 'route_goldmere_frostgate',
+        flowRatioDelta: policy.flowRatioDelta
+      };
+    }
+  }
 
   return Object.freeze({
     id: choiceId,
@@ -227,6 +253,7 @@ function buildAuthoredEvent(seed, expansionIndex) {
   }
   const id = eventIdFor(domain, seed.index);
   const stage = arcId ? Number(rawStage) : 0;
+  const campaignStage = arcId && arcId.startsWith('war_') ? getWarCampaignStageSpec(arcId, stage) : null;
   const priorStage = arcId && stage > 1 ? chains.get(arcId)?.stages.get(stage - 1) : null;
   const requiresFlag = priorStage
     ? Object.freeze(priorStage.choiceLabels.map((_, choiceIndex) => choiceFlag(arcId, stage - 1, choiceIndex)))
@@ -252,6 +279,8 @@ function buildAuthoredEvent(seed, expansionIndex) {
     minDay,
     summary: `${summary} The matter unfolds at ${location}.`,
     location,
+    campaignId: campaignStage ? arcId : null,
+    requiredLocationId: campaignStage?.battle?.locationId || (stage > 1 ? campaignStage?.locationId || null : null),
     authoredDomain: domain,
     requiresFlag,
     followUpContexts,
