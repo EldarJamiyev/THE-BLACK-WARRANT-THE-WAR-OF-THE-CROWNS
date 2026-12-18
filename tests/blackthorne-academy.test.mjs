@@ -18,6 +18,7 @@ import {
   getAcademyQualification
 } from '../game/blackthorne-academy.js';
 import { createInitialLogisticsState, reconcileBlackBannerCompanies } from '../game/logistics.js';
+import { createInitialEconomyState, recalculateBudgetProjection } from '../game/economy.js';
 import { CANON_CHARACTERS, resolveCharacterIllustratedArt } from '../game/canon-data.js';
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile, VOICE_PROFILES } from '../game/npc-dossiers.js';
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
@@ -150,19 +151,43 @@ test('the Academy has a credible Domain-scale cohort capacity with role-based fa
   assert.match(overflow.message, /80-candidate/);
 });
 
-test('the Academy remains funded and maintained during empty training weeks', () => {
+test('the Academy remains operational during empty training weeks without double-charging campus upkeep', () => {
   const academy = createInitialAcademyState();
-  const pulse = tickAcademyWeekly(academy, 100, 7);
+  const pulse = tickAcademyWeekly(academy, 0, 7);
   assert.equal(pulse.ok, true);
-  assert.equal(pulse.costSM, 45);
+  assert.equal(pulse.costSM, 0, 'fixed campus upkeep is already inside the standing Banner budget');
+  assert.equal(pulse.operatingCostSM, 45);
   assert.deepEqual(pulse.trainedCandidateIds, []);
   assert.equal(academy.weeksOperated, 1);
-  assert.equal(academy.totalTrainingExpenditureSM, 45);
-  const unpaid = tickAcademyWeekly(academy, 0, 14);
-  assert.equal(unpaid.ok, false);
-  assert.equal(unpaid.requiredSM, 45);
-  assert.equal(academy.weeksOperated, 1);
-  assert.equal(academy.totalTrainingExpenditureSM, 45);
+  assert.equal(academy.totalTrainingExpenditureSM, 0);
+  assert.equal(academy.totalOperatingExpenditureSM, 45);
+  assert.equal(academy.lastWeeklyOperatingCostSM, 45);
+});
+
+test('candidate instruction is incremental treasury expenditure and is included in the annual projection', () => {
+  const academy = createInitialAcademyState();
+  const economy = createInitialEconomyState();
+  const logistics = createInitialLogisticsState();
+  const baseline = recalculateBudgetProjection(economy, logistics, academy);
+  assert.equal(baseline.annualAcademyTrainingSM, 0);
+  const enrolled = enrollAcademyCandidate(academy, { name: 'Alden Reed', rng: () => 0.5 });
+  assert.equal(enrolled.ok, true);
+  const active = recalculateBudgetProjection(economy, logistics, academy);
+  assert.equal(active.academyTrainingPlaces, 1);
+  assert.equal(active.academyTrainingWeeklySM, 2);
+  assert.equal(active.annualAcademyTrainingSM, 104);
+  assert.equal(active.annualSpending, baseline.annualSpending + 104);
+  const pause = tickAcademyWeekly(academy, 0, 7);
+  assert.equal(pause.ok, false);
+  assert.equal(pause.requiredSM, 2);
+  assert.equal(pause.operatingCostSM, 45);
+  assert.equal(academy.totalTrainingExpenditureSM, 0);
+  const funded = tickAcademyWeekly(academy, 2, 14);
+  assert.equal(funded.ok, true);
+  assert.equal(funded.costSM, 2);
+  assert.equal(funded.operatingCostSM, 47);
+  assert.equal(academy.totalTrainingExpenditureSM, 2);
+  assert.equal(academy.totalOperatingExpenditureSM, 47);
 });
 
 test('Academy training pauses without funding and never manufactures sworn strength', () => {
