@@ -51,9 +51,9 @@ export const ART_ASSETS = {
     seraphine: 'assets/art/characters/seraphine-ashford.jpg',
     hadran: 'assets/art/characters/hadran-keld.jpg',
     garrick: 'assets/art/characters/garrick-vane.jpg',
-    tavianRusk: 'assets/art/extended/tavian-rusk-breach-reader.svg',
-    arvenTalm: 'assets/art/extended/arven-talm-hearth-voice.svg',
-    kerranVale: 'assets/art/extended/kerran-vale-iron-writ.svg'
+    tavianRusk: 'assets/art/characters/TAVIAN RUSK — “THE IRON THREAD”.jpg',
+    arvenTalm: 'assets/art/characters/ARVEN TALM — “THE HEARTH VOICE”.jpg',
+    kerranVale: 'assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg'
   },
   locations: {
     blackthorneKeep: 'assets/art/locations/blackthorne-keep.jpg',
@@ -2943,6 +2943,17 @@ export function svgToDataUri(svgMarkup) {
 }
 
 export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
+  kerran_vale: 'assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg',
+  arven_talm: 'assets/art/characters/ARVEN TALM — “THE HEARTH VOICE”.jpg',
+  mara_venn: 'assets/art/characters/MARA VENN — “THE GRAIN MEASURE”.jpg',
+  aveline_dorr: 'assets/art/characters/AVELINE DORR — “THE HEARTHS’ UNQUIET VOICE”.jpg',
+  tavian_rusk: 'assets/art/characters/TAVIAN RUSK — “THE IRON THREAD”.jpg',
+  dorrik_vask: 'assets/art/characters/DORRIK VASK — THE IRONVEIN MASTER.jpg',
+  halric_sorne: 'assets/art/characters/HALRIC SORNE — FIRST JUSTICIAR OF THE GARAMOV HIGH COURT.jpg',
+  rellan_quist: 'assets/art/characters/RELLAN QUIST — “THE LANTERN BROKER”.jpg',
+  savin_merrow: 'assets/art/characters/SAVIN MERROW — “THE ROADSIDE ANNALIST”.jpg',
+  tavren_sarven: 'assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg',
+  edran_sarven: 'assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg',
   vane_garamov: 'assets/art/characters/VANE GARAMOV — Senior Patriarch of House Garamov, Grandfather of Eldar Garamov..jpg',
   torren_blackbanner: 'assets/art/extended/captain-torren.jpg',
   captain_torren: 'assets/art/extended/captain-torren.jpg',
@@ -2950,8 +2961,8 @@ export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
   haldor_skarn: 'assets/art/extended/steward-skeld.jpg',
   rhela_taryn: 'assets/art/extended/steward-ordel.jpg',
   berric_kest: 'assets/art/extended/steward-marcher.jpg',
-  tavren_sarven: 'assets/art/extended/steward-steppe.jpg',
-  edran_sarven: 'assets/art/extended/steward-steppe.jpg'
+  tavren_sarven: 'assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg',
+  edran_sarven: 'assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg'
 });
 
 for (const c of CANON_CHARACTERS) {
@@ -3026,6 +3037,22 @@ export function getPortraitTier(character) {
  *           (auto-resolving partial stubs, Vane Garamov, Captain Torren, and all 13 polity civic stewards)
  *   Tier 3: Inline deterministic heraldic shield SVG only for unknown synthetic test objects
  */
+// These canonical portraits have no derived thumbs in extended-manifest.json.
+// Use the original JPG directly in small gameplay slots instead of requesting missing WebP files.
+const CHARACTER_PORTRAITS_WITHOUT_DERIVED_THUMBS = new Set([
+  EXTENDED_CHARACTER_PORTRAITS.kerran_vale,
+  EXTENDED_CHARACTER_PORTRAITS.arven_talm,
+  EXTENDED_CHARACTER_PORTRAITS.mara_venn,
+  EXTENDED_CHARACTER_PORTRAITS.aveline_dorr,
+  EXTENDED_CHARACTER_PORTRAITS.tavian_rusk,
+  EXTENDED_CHARACTER_PORTRAITS.dorrik_vask,
+  EXTENDED_CHARACTER_PORTRAITS.halric_sorne,
+  EXTENDED_CHARACTER_PORTRAITS.rellan_quist,
+  EXTENDED_CHARACTER_PORTRAITS.savin_merrow,
+  EXTENDED_CHARACTER_PORTRAITS.tavren_sarven,
+  EXTENDED_CHARACTER_PORTRAITS.edran_sarven
+]);
+
 export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img') {
   const escAttr = (v) => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const safeName = escAttr(character?.name || 'Envoy');
@@ -3038,7 +3065,7 @@ export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img')
     const fullArtUrl = formatArtUrl(resolvedArt);
     let thumbSrc = fullArtUrl;
     let usesDerivedThumb = false;
-    if (isSmallThumb && !isEldarOfficialPortrait && resolvedArt.startsWith('assets/art/characters/')) {
+    if (isSmallThumb && !isEldarOfficialPortrait && !CHARACTER_PORTRAITS_WITHOUT_DERIVED_THUMBS.has(resolvedArt) && resolvedArt.startsWith('assets/art/characters/')) {
       if (hasLegacyWebpThumb) {
         thumbSrc = formatArtUrl(resolvedArt.replace('assets/art/characters/', 'assets/art/thumbs/').replace(/\.jpg$/i, '.webp'));
         usesDerivedThumb = true;

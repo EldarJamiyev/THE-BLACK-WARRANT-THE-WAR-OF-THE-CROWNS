@@ -9,7 +9,7 @@
 export const INDEPENDENT_CAST_4 = Object.freeze([
   {
     id: 'mara_venn',
-    art: 'assets/art/extended/mara-venn-grain-measure.svg',
+    art: 'assets/art/characters/MARA VENN — “THE GRAIN MEASURE”.jpg',
     name: 'Mara Venn',
     title: 'The Grain Measure · Market Weights Clerk',
     age: 34,
@@ -49,7 +49,7 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
   },
   {
     id: 'rellan_quist',
-    art: 'assets/art/extended/rellan-quist-lantern-broker.svg',
+    art: 'assets/art/characters/RELLAN QUIST — “THE LANTERN BROKER”.jpg',
     name: 'Rellan Quist',
     title: 'The Lantern Broker · Independent Freight Intermediary',
     age: 41,
@@ -90,7 +90,7 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
   },
   {
     id: 'savin_merrow',
-    art: 'assets/art/extended/savin-merrow-roadside-annalist.svg',
+    art: 'assets/art/characters/SAVIN MERROW — “THE ROADSIDE ANNALIST”.jpg',
     name: 'Savin Merrow',
     title: 'The Roadside Annalist · Independent Witness Collector',
     age: 46,
@@ -175,7 +175,7 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
   },
 
   {
-    id: 'arven_talm', art: 'assets/art/extended/arven-talm-hearth-voice.svg',
+    id: 'arven_talm', art: 'assets/art/characters/ARVEN TALM — “THE HEARTH VOICE”.jpg',
     name: 'Arven Talm', title: 'The Hearth Voice · First Light Lay Preacher',
     age: 38, gender: 'male', polityId: 'lumenhold', locationId: 'lumenhold',
     role: 'lay_preacher', occupation: 'Common-born lay preacher and relief speaker',
@@ -210,7 +210,7 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
     redLines: ['No incitement.', 'No false claim of ordination.', 'No exposure without consent.']
   },
   {
-    id: 'kerran_vale', art: 'assets/art/extended/kerran-vale-iron-writ.svg',
+    id: 'kerran_vale', art: 'assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg',
     name: 'Kerran Vale', title: 'The Iron Writ · Crown Custody Examiner',
     age: 45, gender: 'male', polityId: 'valedorn', locationId: 'valedorn_city',
     role: 'crown_custody_examiner', occupation: 'Examiner of document custody and sealed evidence transfers',

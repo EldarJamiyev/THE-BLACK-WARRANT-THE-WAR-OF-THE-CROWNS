@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GameSimulation } from '../game/engine-core.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
-import { CANON_CHARACTERS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT, resolveCharacterIllustratedArt, getPortraitTier } from '../game/canon-data.js';
+import { CANON_CHARACTERS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT, formatArtUrl, getCharacterPortraitMarkup, resolveCharacterIllustratedArt, getPortraitTier } from '../game/canon-data.js';
 import { INDEPENDENT_CAST_4 } from '../game/independent-cast.js';
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossiers.js';
 import { AUTONOMOUS_AGENT_PROFILES, INITIAL_DIRECTED_EDGES, migrateSaveStateToV4 } from '../game/living-realm.js';
@@ -169,21 +169,38 @@ test('the fifteen appended Story Cards preserve original positions and stable ge
   }
 });
 
-test('each approved character resolves a dedicated protected-set-independent SVG portrait', () => {
+test('the eleven supplied JPG portraits are the canonical main images across gameplay profile surfaces', () => {
   const expected = new Map([
-    ['mara_venn', 'assets/art/extended/mara-venn-grain-measure.svg'],
-    ['rellan_quist', 'assets/art/extended/rellan-quist-lantern-broker.svg'],
-    ['savin_merrow', 'assets/art/extended/savin-merrow-roadside-annalist.svg'],
-    ['deren_kaust', 'assets/art/extended/deren-kaust-contract-captain.svg'],
-    ['tavian_rusk', 'assets/art/extended/tavian-rusk.svg'],
-    ['arven_talm', 'assets/art/extended/arven-talm-hearth-voice.svg'],
-    ['kerran_vale', 'assets/art/extended/kerran-vale-iron-writ.svg']
+    ['kerran_vale', 'assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg'],
+    ['arven_talm', 'assets/art/characters/ARVEN TALM — “THE HEARTH VOICE”.jpg'],
+    ['mara_venn', 'assets/art/characters/MARA VENN — “THE GRAIN MEASURE”.jpg'],
+    ['aveline_dorr', 'assets/art/characters/AVELINE DORR — “THE HEARTHS’ UNQUIET VOICE”.jpg'],
+    ['tavian_rusk', 'assets/art/characters/TAVIAN RUSK — “THE IRON THREAD”.jpg'],
+    ['dorrik_vask', 'assets/art/characters/DORRIK VASK — THE IRONVEIN MASTER.jpg'],
+    ['halric_sorne', 'assets/art/characters/HALRIC SORNE — FIRST JUSTICIAR OF THE GARAMOV HIGH COURT.jpg'],
+    ['rellan_quist', 'assets/art/characters/RELLAN QUIST — “THE LANTERN BROKER”.jpg'],
+    ['savin_merrow', 'assets/art/characters/SAVIN MERROW — “THE ROADSIDE ANNALIST”.jpg'],
+    ['tavren_sarven', 'assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg'],
+    ['edran_sarven', 'assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg'],
+    ['deren_kaust', 'assets/art/extended/deren-kaust-contract-captain.svg']
   ]);
   for (const [id, path] of expected) {
     const character = CANON_CHARACTERS.find(item => item.id === id);
+    assert.ok(character, `missing canonical profile ${id}`);
     assert.equal(character.art, path);
     assert.equal(resolveCharacterIllustratedArt(character), path);
     assert.equal(getPortraitTier(character), 1);
-    assert.ok(readFileSync(new URL('../' + path, import.meta.url), 'utf8').includes('<svg'));
+
+    const markup = getCharacterPortraitMarkup(character, 'portrait-thumb');
+    const encodedPath = formatArtUrl(path);
+    assert.ok(markup.includes(`data-full-art="${encodedPath}"`), `${id} profile must expose its canonical full image`);
+    assert.ok(markup.includes(`src="${encodedPath}"`), `${id} gameplay thumbnail must use its verified source image`);
+    if (path.endsWith('.jpg')) {
+      assert.ok(!markup.includes('thumbs-extended/'), `${id} must not request a non-existent derived thumbnail`);
+      const bytes = readFileSync(new URL('../' + path, import.meta.url));
+      assert.deepEqual([...bytes.subarray(0, 2)], [0xff, 0xd8], `${id} asset must be a valid JPEG`);
+    } else {
+      assert.match(readFileSync(new URL('../' + path, import.meta.url), 'utf8'), /<svg/);
+    }
   }
 });

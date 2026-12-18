@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { GameSimulation } from '../game/engine-core.js';
-import { CANON_CHARACTERS } from '../game/canon-data.js';
+import { CANON_CHARACTERS, resolveCharacterIllustratedArt } from '../game/canon-data.js';
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossiers.js';
 import { AUTONOMOUS_AGENT_PROFILES, INITIAL_DIRECTED_EDGES } from '../game/living-realm.js';
 import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
@@ -14,9 +14,9 @@ import { queryCommandPalette } from '../game/ui/command-palette.js';
 import { POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
 
 const NEW_CHARACTERS = Object.freeze([
-  { id: 'tavian_rusk', name: 'Tavian Rusk', role: 'banner_sergeant_major', secondarySpecialism: 'independent_siege_engineering_adviser', arc: 'tavian_rusk_counter_siege' },
-  { id: 'arven_talm', name: 'Arven Talm', role: 'lay_preacher', arc: 'arven_talm_hearth_voice' },
-  { id: 'kerran_vale', name: 'Kerran Vale', role: 'crown_custody_examiner', arc: 'kerran_vale_custody_record' }
+  { id: 'tavian_rusk', name: 'Tavian Rusk', role: 'banner_sergeant_major', portrait: 'assets/art/characters/TAVIAN RUSK — “THE IRON THREAD”.jpg', secondarySpecialism: 'independent_siege_engineering_adviser', arc: 'tavian_rusk_counter_siege' },
+  { id: 'arven_talm', name: 'Arven Talm', role: 'lay_preacher', portrait: 'assets/art/characters/ARVEN TALM — “THE HEARTH VOICE”.jpg', arc: 'arven_talm_hearth_voice' },
+  { id: 'kerran_vale', name: 'Kerran Vale', role: 'crown_custody_examiner', portrait: 'assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg', arc: 'kerran_vale_custody_record' }
 ]);
 
 test('the siege-engineering specialist and two independent archetypes remain canonical, profiled, scheduled and discoverable', () => {
@@ -32,7 +32,8 @@ test('the siege-engineering specialist and two independent archetypes remain can
     assert.equal(character.name, expected.name);
     assert.equal(character.role, expected.role);
     if (expected.secondarySpecialism) assert.equal(character.secondarySpecialism, expected.secondarySpecialism);
-    assert.ok(character.art.endsWith('.svg'));
+    assert.equal(character.art, expected.portrait);
+    assert.equal(resolveCharacterIllustratedArt(character), expected.portrait);
     assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes(expected.id));
     assert.ok(EXPANDED_CHARACTER_JOURNEY_IDS.includes(expected.id));
 

@@ -6,7 +6,7 @@
 export const GARAMOV_FOUR_CHARACTERS = Object.freeze([
   {
     id: 'aveline_dorr',
-    art: 'assets/art/extended/aveline-dorr.svg',
+    art: 'assets/art/characters/AVELINE DORR — “THE HEARTHS’ UNQUIET VOICE”.jpg',
     name: 'Aveline Dorr',
     ageAtCampaignStart: 44,
     gender: 'female',
@@ -24,7 +24,7 @@ export const GARAMOV_FOUR_CHARACTERS = Object.freeze([
   },
   {
     id: 'halric_sorne',
-    art: 'assets/art/extended/halric-sorne.svg',
+    art: 'assets/art/characters/HALRIC SORNE — FIRST JUSTICIAR OF THE GARAMOV HIGH COURT.jpg',
     name: 'Halric Sorne',
     ageAtCampaignStart: 57,
     gender: 'male',
@@ -42,7 +42,7 @@ export const GARAMOV_FOUR_CHARACTERS = Object.freeze([
   },
   {
     id: 'dorrik_vask',
-    art: 'assets/art/extended/dorrik-vask.svg',
+    art: 'assets/art/characters/DORRIK VASK — THE IRONVEIN MASTER.jpg',
     name: 'Dorrik Vask',
     ageAtCampaignStart: 48,
     gender: 'male',
@@ -60,7 +60,7 @@ export const GARAMOV_FOUR_CHARACTERS = Object.freeze([
   },
   {
     id: 'tavian_rusk',
-    art: 'assets/art/extended/tavian-rusk.svg',
+    art: 'assets/art/characters/TAVIAN RUSK — “THE IRON THREAD”.jpg',
     name: 'Tavian Rusk',
     ageAtCampaignStart: 33,
     gender: 'male',
