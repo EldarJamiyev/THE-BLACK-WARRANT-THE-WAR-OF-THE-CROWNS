@@ -1549,6 +1549,9 @@ class BlackWarrantApp {
         audio.playSealStamp();
         this.sim.enqueueCommand({ type: 'MARCH_TO', targetNodeId: actEl.dataset.id });
         this.closeModal();
+      } else if (action === 'open-academy') {
+        audio.playClick();
+        this.openDrawer('academy');
       } else if (action === 'academy-enroll') {
         audio.playClick();
         const recruitName = document.getElementById('academyRecruitName')?.value?.trim() || '';
