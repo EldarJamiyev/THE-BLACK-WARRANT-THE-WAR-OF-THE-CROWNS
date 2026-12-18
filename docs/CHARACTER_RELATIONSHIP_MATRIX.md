@@ -277,3 +277,25 @@ These are authored historical foundations, not current numeric states. The Grey 
 | Mirelle Ashcombe ↔ Veyra Sorn | Local jurisdiction and causeway maintenance meet commoner grievances and the danger of treating accusation as verdict. | No sabotage, corruption finding, uprising outcome or toll-policy change is established. |
 
 These histories do not update trust, standing, deterrence, respect, loyalty, affection or resentment. A later campaign change requires a witnessed or credibly reported event, participant-specific interpretation, persistent memory and observable follow-through. Author-only family and private history is not automatically known to another NPC.
+
+
+---
+
+## Volume XXIX — New relationship foundations and pressure points
+
+| Relationship | Established foundation | Dramatic pressure | Evidence and boundary |
+|---|---|---|---|
+| Tavian Rusk ↔ Renna Vale | Independent engineering and roadwright specialisms meet at route and foundation reviews. | Renna's route urgency can conflict with Tavian's four-load inspection. Each can be right about a different risk. | No automatic betrayal or authority transfer; a disagreement changes professional confidence only through witnessed work. |
+| Tavian Rusk ↔ Hadrik Stonehand | Materials and repair knowledge meet structural and siege engineering. | Timber, iron and stone assumptions can differ without either craft becoming inferior. | No hidden maker, new artefact or transfer of Hadrik's established commissions. |
+| Tavian Rusk ↔ Caelia Varden / Cedric Ravenshield | Technical advice informs defensive decisions. | Safety, readiness, time and material availability can conflict. | Caelia and Cedric retain field and command authority; Tavian advises only. |
+| Arven Talm ↔ Sister Celeste Morn | Lay relief speech meets the practical limits of parish kitchens. | Arven can amplify an appeal; Celeste must account for actual relief capacity and privacy. | No ordination, doctrine, automatic public mandate or relief stock creation. |
+| Arven Talm ↔ Arch-Prelate Solon Vane | Public moral speech meets ordained doctrinal authority. | Solon may question the scope of a lay address; Arven may challenge institutional silence. | No automatic heresy finding, secret church faction or transfer of office. |
+| Arven Talm ↔ Veyra Sorn / Mara Venn | Public rhetoric meets local testimony and verified market measures. | A vivid speech can overstate what a household or a scale record proves. | Neither Arven nor Veyra speaks for every poor household; Mara's measure does not prove motive. |
+| Kerran Vale ↔ Edwyn Marr | Custody examination supports judicial review. | A complete chain is important but does not decide what a document means or what a court should rule. | Edwyn retains judicial authority; Kerran supplies custody facts and qualifications. |
+| Kerran Vale ↔ Maeron Dusk | Security access intersects with the custody of sealed packets. | Speed of access can conflict with named handovers and receipt requirements. | Maeron retains guard/security remit; Kerran does not command guards. |
+| Kerran Vale ↔ Mirena Vaust | Custody review touches records that may contain protected intelligence sources. | Formal completeness can conflict with source protection. | Kerran has no automatic access to protected informants or Mirena's private intelligence. |
+| Kerran Vale ↔ Savin Merrow | Custody and provenance disciplines overlap. | A copy can preserve a statement while failing to prove its origin or truth. | No automatic friendship, shared secret or source disclosure. |
+| Elenora Valemont ↔ Edric Aldricson | Mother and heir; genuine affection and a shared hereditary claim. | Maternal protection can become control over which advisers Edric hears. | Edric retains agency; Elenora's red line against betraying his claim remains fixed. |
+| Elenora Valemont ↔ Isolde Valemont | Rival positions in the Valedorn succession. | Legitimacy and household access create pressure without proving personal malice. | No secret alliance, proven arrest plan or automatic betrayal. |
+
+These edges are narrative lenses and initial directed relationship foundations, not guaranteed future scores. Runtime changes must arise from a witnessed interaction, a credible message, a disclosed record or an actual campaign decision.

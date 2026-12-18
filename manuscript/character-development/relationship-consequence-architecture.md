@@ -367,3 +367,20 @@ The four Grey Linen viewpoints are one shipment, not four separate events. The c
 | Ysabet ↔ Valedorn ambassadors | Their lavish ceremonial expectations create professional rivalry over the classification of gifts and obligations. | No bribery, secret allegiance, wrongdoing or Elector vote is established. |
 
 The small-sum discrepancy remains unresolved as to cause; a record can support an interim remedy without identifying a culprit. The honest-deficit scene changes a delivery sequence only by agreement and does not turn a pledge into a receipt. Future relationship movement still requires witnessed events, individual knowledge, interpretation, choice, memory and later observable behaviour.
+
+
+---
+
+## Volume XXIX — Specialist and public-pressure relationship consequences
+
+The new relationship foundations are deliberately separate from the older seven-axis directed graph. They define what a character may reasonably infer and where a professional disagreement must remain bounded.
+
+**Tavian Rusk.** His inspection can create confidence, delay, disagreement or an explicit record of uncertainty. It cannot give him command of the men who build the works. Renna Vale may disagree with a delayed route decision; Hadrik may dispute a material assessment; Caelia and Cedric may accept or reject advice under their own authority. A siege-engineering benefit is a campaign effect only when Tavian has actually been assigned to that active siege and completed the readiness interval.
+
+**Arven Talm.** A public address can improve visibility of a petition, damage confidence when phrased carelessly or prompt a correction. It does not turn a crowd into one mind. Celeste's relief capacity, Solon's doctrinal office, Veyra's local advocacy and Mara's market evidence remain independent. No audience grants Arven a permanent mandate to speak for everyone who heard him.
+
+**Kerran Vale.** A custody defect can delay certification, preserve an original or prompt an independent review. It cannot by itself prove that a record was altered. Edwyn adjudicates; Maeron controls guard security; Mirena protects her sources; Savin compares provenance. Kerran's unregistered private copy is not a shared memory or known secret until an in-world disclosure path exists.
+
+**Queen Dowager Elenora.** Her maternal affection for Edric may coexist with gatekeeping, selective access and political ambition. Edric can remember both her protection and the cost of being protected without being allowed to choose. Isolde remains an incumbent rival, not a proven conspirator. No event automatically resolves their succession dispute.
+
+The four new three-stage event chains use branch-specific flags and personal consequences. Later scenes must acknowledge the selected branch and its actual witnesses; no branch may silently overwrite a fixed canon event, reveal a protected secret to an unauthorized character or force a reconciliation.

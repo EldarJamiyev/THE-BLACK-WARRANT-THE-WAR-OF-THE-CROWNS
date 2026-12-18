@@ -2043,41 +2043,62 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
     ],
     "tensions": [
       "The public responsibility (Guards her son Prince Edric's hereditary birthright within Valedorn's inner galleries.) is tested by the recorded fear (Isolde orchestrating a quiet arrest inside Valedorn Keep.); neither can be dismissed as mere flavour text.",
-      "The independent aim (Place Prince Edric safely on the Lion Throne.) must be pursued without crossing the established boundary (Will never betray Prince Edric's hereditary claim.)."
+      "The independent aim (Place Prince Edric safely on the Lion Throne.) must be pursued without crossing the established boundary (Will never betray Prince Edric's hereditary claim.).",
+      "Her love for Edric can become a gatekeeping instinct: she decides which advisers he hears and calls the restriction protection.",
+      "She fears that a public loss of control will leave her son exposed, yet the more she curates his world the less she knows whether he trusts her judgement.",
     ],
     "aims": [
-      "Place Prince Edric safely on the Lion Throne."
+      "Place Prince Edric safely on the Lion Throne.",
+      "Preserve Edric's independent judgement while defending his hereditary claim.",
+      "Remain politically consequential after Aldric's death without turning maternal grief into a licence to govern through her son.",
     ],
     "questions": [
       "What does Queen Dowager Elenora of Valedorn choose when protecting the stated aim would expose the fear that has shaped their judgement?",
-      "Which relationship or institution must bear the consequence when Queen Dowager Elenora of Valedorn refuses the easiest route to the stated aim?"
+      "Which relationship or institution must bear the consequence when Queen Dowager Elenora of Valedorn refuses the easiest route to the stated aim?",
+      "Can she protect the heir without making him a prisoner of her protection?",
+      "What will she do when Edric chooses to hear advice she distrusts?",
     ],
     "voiceLines": [
-      "Isolde thinks grief softens an old queen's memory. Aldric named Blackthorne's sword loyal in our private chamber—do not prove him blind."
+      "Isolde thinks grief softens an old queen's memory. Aldric named Blackthorne's sword loyal in our private chamber—do not prove him blind.",
+      "I kept the door shut because I feared what waited beyond it. I did not ask whether he had asked me to.",
+      "A mother's silence can be shelter. It can also be the first wall her son must climb.",
     ],
     "dialogueRules": [
       "Dignified, steel-spined, watchful; defends her son Edric with patient maternal fury wrapped in court silk.",
-      "Use the existing vocabulary (royal nursery, Aldric's wish, bloodline, Valedorn, legitimacy, treachery) as a pattern of attention, not a repeated catchphrase."
+      "Use the existing vocabulary (royal nursery, Aldric's wish, bloodline, Valedorn, legitimacy, treachery) as a pattern of attention, not a repeated catchphrase.",
+      "Let tenderness and control coexist; she can notice an ordinary comfort and still manipulate who receives an audience.",
+      "She never betrays Edric's hereditary claim, but may be wrong about what protects him.",
     ],
     "boundaries": [
       "Will never betray Prince Edric's hereditary claim.",
-      "Recorded relationship pressure: Queen Isolde Valemont. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing."
+      "Recorded relationship pressure: Queen Isolde Valemont. Do not convert rivalry into kinship, secret allegiance or proven wrongdoing.",
+      "Do not resolve the Last Testament, any Elector vote, Church endorsement or succession outcome.",
+      "Do not make Edric a passive instrument; he may refuse, question or independently choose counsel.",
     ],
     "relationshipLenses": [
       "Use only the recorded relationship pressure: Queen Isolde Valemont. Distinguish political rivalry, professional friction and personal affection.",
-      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices."
+      "Build trust, respect, loyalty, affection and resentment separately through witnessed choices.",
+      "Edric is both her beloved son and an adult claimant; she must learn that protecting his claim does not entitle her to make every decision for him.",
+      "Isolde remains a political rival; their conflict is not proof of secret wrongdoing, personal betrayal or an undisclosed pact.",
     ],
     "arcStages": [
       "Ordinary life: show Queen Dowager Elenora of Valedorn carrying out the recorded duty (Guards her son Prince Edric's hereditary birthright within Valedorn's inner galleries.) before the crisis asks anything of them.",
       "Pressure: let the recorded fear (Isolde orchestrating a quiet arrest inside Valedorn Keep.) collide with the independent aim (Place Prince Edric safely on the Lion Throne.) through evidence the character can actually obtain.",
       "Choice: force a decision that tests the boundary (Will never betray Prince Edric's hereditary claim.); neither automatic virtue nor automatic corruption is permitted.",
-      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene."
+      "Aftermath: carry the choice into a changed relationship, resource, obligation or public record; do not erase the cost in the next scene.",
+      "Show Elenora preparing Edric for an audience while privately deciding which adviser he should not hear; the reason is fear, not certainty.",
+      "Edric asks why a meeting was arranged without him. Elenora must choose between defending the protective choice, admitting the control or changing the audience.",
+      "A political opportunity tests whether she can support Edric's independent decision without withdrawing her claim or pretending she agrees.",
+      "Carry the choice into access, trust and public presentation; a loving relationship can remain strained without predetermining their final reconciliation.",
     ],
     "sceneSeeds": [
       "Audience at valedorn / valedorn_city: Queen Dowager Elenora of Valedorn hears two petitions arising from the recorded responsibility, Guards her son Prince Edric's hereditary birthright within Valedorn's inner galleries.. Each petitioner has a defensible need; the scene turns on what the ruler can actually promise.",
       "Provincial return: put The public responsibility (Guards her son Prince Edric's hereditary birthright within Valedorn's inner galleries.) is tested by the recorded fear (Isolde orchestrating a quiet arrest inside Valedorn Keep.); neither can be dismissed as mere flavour text. beside the practical pursuit of Place Prince Edric safely on the Lion Throne.. A report arrives with one missing condition, and Queen Dowager Elenora of Valedorn must ask who checked it before issuing an instruction.",
       "Household or council pressure: test the boundary, “Will never betray Prince Edric's hereditary claim.”, when an adviser offers a politically convenient shortcut. Let the alternative carry a visible cost rather than making the adviser foolish.",
-      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Queen Isolde Valemont. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance."
+      "After the decision, show a named office or constituency adjusting its work. Keep Use only the recorded relationship pressure: Queen Isolde Valemont. Distinguish political rivalry, professional friction and personal affection. as pressure to explore, not as proof of a secret alliance.",
+      "She removes a chair from a meeting room because she fears who might occupy it, then has to explain the choice to Edric.",
+      "Aldric's old correspondence comforts her but does not prove what he would have decided now.",
+      "She must hear her son repeat a political argument she dislikes without interrupting him.",
     ]
   },
   {
@@ -4770,6 +4791,162 @@ const EXTENDED_CHARACTER_PROFILE_SEEDS = [
       "A company roll contains names whose current availability has not been checked.",
       "A client offers extra coin for a route that has not been surveyed.",
       "Berric asks Deren to explain why a small contract may be safer than a profitable but unsupported commitment."
+    ]
+  },
+  {
+    "id": "tavian_rusk",
+    "name": "Tavian Rusk",
+    "tier": "major_supporting",
+    "narrativeFunction": "Independent siege and counter-siege engineer whose four-load survey can change how a commander evaluates an active fortress operation without giving him command.",
+    "anchors": [
+      "Common-born engineer based at Ironvein; works by specific commission rather than holding a military office.",
+      "The Sallow Gallery partial collapse followed a surface-only inspection that missed groundwater; his apprentice Evin was injured and recovered.",
+      "His four-load method separately tests the visible face, joints, foundation and load path."
+    ],
+    "tensions": [
+      "His thoroughness protects workers but can delay a sound operation when the cost of waiting is real.",
+      "He accepts personal responsibility for the Sallow Gallery failure while resisting the temptation to turn caution into permanent refusal.",
+      "He can advise commanders but cannot command troops, initiate a siege or promise a breach."
+    ],
+    "aims": [
+      "Make every structural certification identify which of the four loads was actually inspected.",
+      "Train apprentices to report uncertainty before a failure becomes irreversible."
+    ],
+    "questions": [
+      "When does another measurement prevent a disaster, and when does it merely transfer danger to the people waiting?",
+      "Can he trust another crew without abandoning the standards he built after Sallow Gallery?"
+    ],
+    "voiceLines": [
+      "You have shown me the face. I still need the joint, the foundation and the path that carries the weight.",
+      "A wall does not know what the contract promised. It carries only the load it was built to carry."
+    ],
+    "dialogueRules": [
+      "Use material details and explicit uncertainty; distinguish a visible crack from a proven structural weakness.",
+      "Tavian is an adviser, not a commander. Any gameplay benefit requires his explicit assignment to an active siege."
+    ],
+    "boundaries": [
+      "No troop command, garrison authority, independent siege initiation or automatic campaign presence.",
+      "His four-load survey does not create missing stone, timber, labour, route access or guaranteed victory.",
+      "Keep Evin's recovery established; do not turn the Sallow Gallery accident into an invented death or conspiracy."
+    ],
+    "relationshipLenses": [
+      "Renna Vale challenges whether engineering certainty can be reached before a road or pass decision is required.",
+      "Hadrik Stonehand tests material assumptions; Caelia Varden and Cedric Ravenshield retain their own defensive and command authority."
+    ],
+    "arcStages": [
+      "An active siege reveals a weakness in the visible face, but the foundation and load path remain untested; Tavian offers a bounded inspection rather than a confident prediction.",
+      "The commander must decide whether to fund and assign his four-load survey, proceed on existing information or reinforce without waiting for full certainty.",
+      "The work records what was tested, what remains unknown and which side receives the benefit; the result changes siege engineering only after an explicit assignment and readiness period.",
+      "A later review returns to the people who bore the delay, cost or structural risk; Tavian must account for his recommendation without claiming the commander's decision."
+    ],
+    "sceneSeeds": [
+      "A timber brace sounds sound at the face but moves under a repeated load.",
+      "Renna asks whether a delayed certification protects travellers or closes the only practical route.",
+      "Tavian must tell a commander that the foundation cannot be certified from the battlements."
+    ]
+  },
+  {
+    "id": "arven_talm",
+    "name": "Arven Talm",
+    "tier": "major_supporting",
+    "narrativeFunction": "Lay preacher and relief speaker whose public voice can mobilize attention while remaining answerable to the people who did not consent to be represented.",
+    "anchors": [
+      "Common-born Lumenhold lay preacher raised in Beren and Sella Talm's bakehouse and parish kitchen.",
+      "The East Lantern Steps misunderstanding taught him that a crowd can repeat a speech as an instruction the speaker did not intend.",
+      "He is not ordained, does not make doctrine and commands no militia or parish institution."
+    ],
+    "tensions": [
+      "He wants public speech to expose neglect but enjoys the silence and applause that follow a powerful address.",
+      "He fears that a crowd will treat his rhetoric as permission for action he did not authorize.",
+      "His compassion can tempt him to speak for petitioners who have not asked him to speak."
+    ],
+    "aims": [
+      "Make relief appeals truthful, consent-led and specific about what the Church and civic offices can deliver.",
+      "Give petitioners a public voice without turning their hardship into his personal authority."
+    ],
+    "questions": [
+      "When does speaking for the unheard become speaking over them?",
+      "Can he correct a harmful public misunderstanding without making his own reputation the centre of the correction?"
+    ],
+    "voiceLines": [
+      "Before I speak for anyone, tell me who asked me to speak and who is still waiting outside.",
+      "Applause can fill a square. It cannot carry a loaf to a door."
+    ],
+    "dialogueRules": [
+      "Warm, resonant and vivid; draw attention to ordinary people without claiming a whole parish shares one view.",
+      "Separate lay preaching, ordained doctrine, civic authority and relief distribution."
+    ],
+    "boundaries": [
+      "No ordination, independent doctrine-making, armed following, crowd command or authority over Church relief stores.",
+      "Never convert the East Lantern Steps misunderstanding into a successful uprising or an established conspiracy.",
+      "A public grievance does not itself prove theft, corruption or entitlement to seize property."
+    ],
+    "relationshipLenses": [
+      "Sister Celeste Morn understands the work and limits of relief; Solon Vane questions the doctrinal scope of Arven's speech without becoming a caricature.",
+      "Veyra Sorn insists that local people speak for themselves; Mara Venn insists that a public claim distinguish shortage from proven theft."
+    ],
+    "arcStages": [
+      "A relief gathering asks Arven to describe a shortage, but the people affected have different accounts and not all have consented to public testimony.",
+      "A forceful phrase is repeated outside its original context; Arven must decide whether to clarify, retract, invite named witnesses or let an inaccurate version stand.",
+      "The choice affects public confidence, relief access and the willingness of petitioners to speak; no automatic riot, doctrine or policy is created.",
+      "A later gathering shows who felt represented, who felt used and whether Arven changed the way he asks for consent."
+    ],
+    "sceneSeeds": [
+      "A mother asks Arven not to name her household in a public address.",
+      "Solon questions the line between a lay reading and a doctrinal claim.",
+      "A crowd cheers a sentence Arven immediately wishes he had phrased differently."
+    ]
+  },
+  {
+    "id": "kerran_vale",
+    "name": "Kerran Vale",
+    "tier": "major_supporting",
+    "narrativeFunction": "Crown Custody Examiner who preserves transfer histories and exposes procedural gaps without turning custody review into intelligence, prosecution or judgement.",
+    "anchors": [
+      "Common-born Valedorn examiner raised in a household of bookbinding and petition copying.",
+      "An early custody review relied on a transfer he had not witnessed; the missing handover made the interval unprovable.",
+      "He retained a private working copy of a custody note, a fact he has not disclosed; the copy is not treated as proof of wrongdoing."
+    ],
+    "tensions": [
+      "He demands a complete chain of custody while fearing that his own unrecorded copy exposes a failure in the standard he enforces.",
+      "He wants to protect originals but can become controlling about access and unwilling to trust another custodian.",
+      "A custody gap must be reported honestly without being inflated into an accusation."
+    ],
+    "aims": [
+      "Make sealed transfers traceable to a named custodian, witnessed handover and dated receipt.",
+      "Find a lawful method to account for the private working copy without silently replacing the original."
+    ],
+    "questions": [
+      "Can he admit a procedural failure without allowing others to turn it into a false finding about the document?",
+      "What does he owe to a process whose credibility depends on the one exception he kept private?"
+    ],
+    "voiceLines": [
+      "The words match. The custody does not. We should not pretend those are the same finding.",
+      "A copy can preserve a line of ink. It cannot tell you who held the original."
+    ],
+    "dialogueRules": [
+      "Quiet, clipped and exact; ask for the custodian, handover, seal, original and receipt.",
+      "Do not give him warrants, guard command, judicial power or Mirena's protected intelligence sources."
+    ],
+    "boundaries": [
+      "A custody gap does not prove alteration, forgery, treason or guilt.",
+      "He cannot issue warrants, adjudicate cases, command the Crown Guard or compel intelligence-source disclosure.",
+      "The private working copy remains known only through a credible in-world discovery or confession."
+    ],
+    "relationshipLenses": [
+      "Edwyn Marr retains judicial authority; Maeron Dusk retains guard security; Mirena Vaust protects intelligence sources; Savin Merrow preserves provenance and testimony.",
+      "Kerran's professional cooperation with these figures does not establish friendship, a secret alliance or automatic trust."
+    ],
+    "arcStages": [
+      "A sealed packet arrives with one undocumented interval between the chancery desk and the receiving archive; Kerran records the gap without naming a culprit.",
+      "An official asks him to certify the packet so work can continue; a petitioner asks him to delay everything until the original is found.",
+      "Kerran chooses a bounded custody status, preserving the original and recording the unresolved interval without assuming guilt or demanding protected sources.",
+      "A later review forces him to decide whether his own private working copy belongs in the formal chain; the result changes professional trust but does not predetermine a court ruling."
+    ],
+    "sceneSeeds": [
+      "A receipt carries the correct seal but no witness to the final handover.",
+      "Maeron asks for faster access while Kerran insists the inventory is incomplete.",
+      "Kerran sees a familiar mark on a copy he has never admitted retaining."
     ]
   }
 ];

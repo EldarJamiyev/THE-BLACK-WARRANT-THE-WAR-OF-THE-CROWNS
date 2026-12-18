@@ -18,22 +18,22 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 94,
-  military: 91,
+  political: 97,
+  military: 94,
   economic: 88,
   diplomatic: 63,
-  social: 60,
-  dynastic: 44,
+  social: 63,
+  dynastic: 47,
   personal: 59
 });
 
-test('authored expansion contains exactly 499 new entries and the complete 527-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 499);
-  assert.equal(DILEMMA_EVENTS.length, 527);
+test('authored expansion contains exactly 511 new entries and the complete 539-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 511);
+  assert.equal(DILEMMA_EVENTS.length, 539);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 499);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 25);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 75);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 511);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 29);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 87);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -70,10 +70,10 @@ test('every authored event has three meaningful options and real NPC consequence
   }
 });
 
-test('all seventeen authored arcs have three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 25);
-  assert.equal(STORY_ARC_CHAINS.length, 29);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 29);
+test('all twenty-nine authored arcs have three ordered stages with branch-specific prerequisites', () => {
+  assert.equal(AUTHORED_STORY_ARCS.length, 29);
+  assert.equal(STORY_ARC_CHAINS.length, 33);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 33);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -239,7 +239,7 @@ test('all 499 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 527, 'consequence profiles must not change the 527-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 539, 'consequence profiles must not change the 539-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
@@ -357,4 +357,24 @@ test('authored consequence resolution is deterministic and duplicate application
   });
   assert.equal(after, before, 'a previously resolved authored event must not apply its mechanical effects twice');
   assert.equal(first.state.politics.resolvedEventIds.filter(id => id === event.id).length, 1);
+});
+
+
+test('Volume XXIX character and Elenora arcs have three branch-specific stages', () => {
+  const arcIds = [
+    'tavian_rusk_counter_siege',
+    'arven_talm_hearth_voice',
+    'kerran_vale_custody_record',
+    'elenora_valemont_maternal_power'
+  ];
+  for (const id of arcIds) {
+    const chain = AUTHORED_STORY_ARCS.find(item => item.id === id);
+    assert.ok(chain, 'missing authored story arc ' + id);
+    const stages = chain.stages.map(eventId => DILEMMA_EVENTS.find(event => event.id === eventId));
+    assert.equal(stages.length, 3);
+    assert.deepEqual(stages.map(event => event.stage), [1, 2, 3]);
+    assert.ok(stages.every(event => event.minDay >= 29));
+    assert.ok(stages.every(event => event.choices.length === 3));
+    assert.equal(stages[0].choices[0].effects.npcDelta.id, stages[0].choices[1].effects.npcDelta.id);
+  }
 });

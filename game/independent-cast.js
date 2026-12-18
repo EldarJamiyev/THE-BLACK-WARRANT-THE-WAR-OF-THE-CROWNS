@@ -1,5 +1,5 @@
 /**
- * Four approved independent characters.
+ * Seven approved independent characters (INDEPENDENT_CAST_4 remains the legacy export name).
  *
  * These people are common-born professionals, not new nobles or faction rulers.
  * Their biographies are established canon; future campaign choices remain open.
@@ -172,5 +172,113 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
     initialRelation: { trust: 58, standing: 54, deterrence: 36 },
     values: ['Verified musters', 'Written obligations', 'Soldier welfare', 'Operational realism', 'Professional candour'],
     redLines: ['Will not falsify a muster.', 'Will not misrepresent available personnel or supplies.', 'Will not exceed authority delegated by Berric Kest.', 'Will not order deliberate massacre or execution of surrendered wounded prisoners.']
+  },
+
+  {
+    id: 'tavian_rusk', art: 'assets/art/extended/tavian-rusk-breach-reader.svg',
+    name: 'Tavian Rusk', title: 'The Breach-Reader · Independent Siege Engineer',
+    age: 53, gender: 'male', polityId: 'garamov_domain', locationId: 'ironvein',
+    role: 'siege_engineer', occupation: 'Independent siege and counter-siege engineer',
+    socialOrigin: 'Common-born quarry and roadwright household',
+    personality: { honour: 82, ambition: 42, cynicism: 58, paranoia: 46, mercy: 62, greed: 16, compactLoyalty: 60 },
+    publicStance: 'Inspects the face, joints, foundation and load path separately. Advises on engineering risk but has no military command.',
+    hiddenThought: 'The wall did not fail where I had marked it. It failed where I had not looked. I will not ask another crew to trust a surface I have not tested.',
+    biography: {
+      birthplace: 'A quarry settlement on the Ironvein road',
+      familyBackground: 'His mother kept the quarry tool account; his father repaired ramps and taught him that every visible support rests on another that may not be visible.',
+      formativeExperiences: [
+        'Learned stone grading, timber bracing, drainage and load measurement in quarry work.',
+        'At the Sallow Gallery, a surface-only inspection missed groundwater beneath a temporary support. A partial collapse injured apprentice Evin, who recovered.',
+        'Tavian accepted responsibility, corrected the inspection record and developed a four-load method: face, joints, foundation and load path.',
+        'His method distinguishes a measured weakness from an unsupported prediction; it cannot guarantee a breach.'
+      ],
+      professionalHistory: 'Independent technical specialist, not a commander. He inspects walls, saps and siege works, reports material requirements and marks uncertainty.',
+      currentSituation: 'Based at Ironvein; appears at a siege only under a written, funded assignment.',
+      ambitions: ['Make certification independent of a patron’s preferred answer.', 'Train apprentices to report uncertainty before a failure.', 'Preserve a record of what was actually tested.'],
+      privateConflict: 'His caution protects crews but can delay a sound decision. He fears one more failure and can seek another measurement when delay itself becomes dangerous.',
+      commandBoundaries: ['No troop, garrison or siege command; cannot initiate a siege.', 'An authorized commander assigns and funds his inspection.', 'His method does not create materials, manpower or guaranteed victory.'],
+      moralBoundaries: ['Will not certify an untested foundation.', 'Will not conceal a structural defect.', 'Will not convert technical advice into an order to sacrifice workers or civilians.']
+    },
+    lifeChronology: [
+      { age: 'Childhood', event: 'Learned quarry measures and ramp repair in a working household.' },
+      { age: 'Early adulthood', event: 'Joined road and fortification crews.' },
+      { age: 'Professional setback', event: 'The Sallow Gallery partial collapse injured Evin; he recovered.' },
+      { age: 'Later service', event: 'Accepted responsibility and created the four-load survey.' },
+      { age: 'Before Campaign Day 1', event: 'Works independently from Ironvein under explicit commissions.' }
+    ],
+    initialRelation: { trust: 58, standing: 60, deterrence: 24 },
+    values: ['Measured foundations', 'Honest uncertainty', 'Worker safety', 'Material provenance'],
+    redLines: ['No untested certification.', 'No concealed defects.', 'No troop command.']
+  },
+  {
+    id: 'arven_talm', art: 'assets/art/extended/arven-talm-hearth-voice.svg',
+    name: 'Arven Talm', title: 'The Hearth Voice · First Light Lay Preacher',
+    age: 38, gender: 'male', polityId: 'lumenhold', locationId: 'lumenhold',
+    role: 'lay_preacher', occupation: 'Common-born lay preacher and relief speaker',
+    socialOrigin: 'Bakehouse and parish-kitchen household',
+    personality: { honour: 70, ambition: 68, cynicism: 34, paranoia: 28, mercy: 88, greed: 6, compactLoyalty: 52 },
+    publicStance: 'Speaks at parish kitchens and relief gatherings about hunger and dignity. He holds no ordained office and commands no crowd.',
+    hiddenThought: 'I know how a room changes when people answer together. I am less certain I know what they will do when they leave it.',
+    biography: {
+      birthplace: 'The bakehouse quarter below Lumenhold',
+      familyBackground: 'His parents, Beren and Sella Talm, worked a parish bakehouse and relief kitchen. Beren taught him to measure a loaf before promising it; Sella taught him not to demand that the hungry explain themselves in public.',
+      formativeExperiences: [
+        'As a child he carried bread between the family bakehouse and parish kitchen.',
+        'A lay teacher taught him to read public prayers without claiming doctrinal authority.',
+        'At the East Lantern Steps, a speech demanding a hearing about a locked relief store was repeated as a call to seize it. Arven returned publicly, corrected the meaning and accepted responsibility for imprecise words.',
+        'He learned that a crowd is not one person and applause is not consent, though he still enjoys the attention of public speaking.'
+      ],
+      professionalHistory: 'Lay preacher and relief speaker, not ordained priest, magistrate, doctrinal authority, insurgent commander or militia leader.',
+      currentSituation: 'Moves between Lumenhold parish kitchens and public steps; speaks by invitation and does not represent every poor household.',
+      ambitions: ['Make relief petitions audible without turning hardship into spectacle.', 'Make institutions publish what they can actually deliver.', 'Learn when another person should speak.'],
+      privateConflict: 'He wants to protect the vulnerable but enjoys the moment a crowd falls silent. He fears that being needed may become more important to him than listening.',
+      commandBoundaries: ['No ordination, doctrine-making, armed followers or authority over parish institutions.', 'Public rhetoric does not change stores, law or Church rulings.'],
+      moralBoundaries: ['Will not call for seizure or violence.', 'Will not expose a petitioner without consent.', 'Will publicly correct a harmful misunderstanding.']
+    },
+    lifeChronology: [
+      { age: 'Childhood', event: 'Grew up in the Talm bakehouse and parish kitchen.' },
+      { age: 'Adolescence', event: 'Learned public reading under a lay teacher.' },
+      { age: 'Early adulthood', event: 'Became a relief speaker; the East Lantern Steps misunderstanding changed his use of public language.' },
+      { age: 'Before Campaign Day 1', event: 'Works as an independent speaker whose authority is persuasion and consent only.' }
+    ],
+    initialRelation: { trust: 54, standing: 52, deterrence: 12 },
+    values: ['Public dignity', 'Plain speech', 'Consent', 'Practical relief'],
+    redLines: ['No incitement.', 'No false claim of ordination.', 'No exposure without consent.']
+  },
+  {
+    id: 'kerran_vale', art: 'assets/art/extended/kerran-vale-iron-writ.svg',
+    name: 'Kerran Vale', title: 'The Iron Writ · Crown Custody Examiner',
+    age: 45, gender: 'male', polityId: 'valedorn', locationId: 'valedorn_city',
+    role: 'crown_custody_examiner', occupation: 'Examiner of document custody and sealed evidence transfers',
+    socialOrigin: 'Common-born copyist and bookbinder household',
+    personality: { honour: 86, ambition: 40, cynicism: 54, paranoia: 62, mercy: 58, greed: 8, compactLoyalty: 46 },
+    publicStance: 'Records who received, copied, sealed, moved and returned a document. He records custody gaps but does not decide guilt or command guards.',
+    hiddenThought: 'The second copy may be the only one that survives. That does not make it the original, and it does not make me its owner.',
+    biography: {
+      birthplace: 'A copyists’ lane outside Valedorn’s lower chancery',
+      familyBackground: 'His father, Vale Ordan, repaired bindings and presses; his mother, Mira Vale, copied petitions for people who could not afford a court clerk.',
+      formativeExperiences: [
+        'Learned to mark missing pages rather than replace them with a guess.',
+        'An early betrothal to bookbinder Leora Fen ended by mutual choice because Kerran could not keep chancery work from taking every private hour.',
+        'An early custody review relied on an unobserved handover. The missing entry left the court unable to establish who held the packet during the disputed interval.',
+        'Kerran privately retained a working copy of the transfer note but did not enter it in the chain. The copy is not proof of wrongdoing and remains unknown without a credible disclosure path.'
+      ],
+      professionalHistory: 'Crown Custody Examiner. Examines seals, inventories, handovers and copies; recommends review but is not judge, prosecutor, warrant issuer, prison commander, guard captain or intelligence chief.',
+      currentSituation: 'Works in Valedorn’s chancery custody rooms under a written scope. His private copy remains unreconciled.',
+      ambitions: ['Make every sealed transfer traceable.', 'Keep procedural gaps from being inflated into accusations.', 'Find a lawful way to account for his private copy.'],
+      privateConflict: 'He enforces a standard he once failed and can become controlling about access when questioned.',
+      commandBoundaries: ['No warrants, adjudication, sentencing, guard command or protected-source access.', 'A custody gap does not prove alteration, forgery or guilt.'],
+      moralBoundaries: ['Will not silently replace an original with a copy.', 'Will not conceal a custody gap.', 'Will not expose a protected source to complete a form.']
+    },
+    lifeChronology: [
+      { age: 'Childhood', event: 'Learned binding repair and petition copying.' },
+      { age: 'Early adulthood', event: 'Entered chancery service and learned seals and witnessed transfers.' },
+      { age: 'Formative failure', event: 'An unobserved transfer left a custody gap; he kept a private copy without treating it as proof.' },
+      { age: 'Before Campaign Day 1', event: 'Serves as a Crown Custody Examiner under written scope.' }
+    ],
+    initialRelation: { trust: 56, standing: 58, deterrence: 18 },
+    values: ['Traceable custody', 'Authenticated originals', 'Fair process', 'Source protection'],
+    redLines: ['No copy substituted for an original.', 'No guilt inferred from a gap.', 'No warrant or guard command.']
   }
+
 ]);

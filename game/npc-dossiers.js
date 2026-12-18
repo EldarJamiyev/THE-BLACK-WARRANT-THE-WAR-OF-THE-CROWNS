@@ -1,8 +1,8 @@
 import { PEAK_SIX_VOICE_PROFILES, PEAK_SIX_COGNITIVE_ARCHETYPES, PEAK_SIX_CONFLICTING_OBLIGATIONS, PEAK_SIX_NAMED_CHARACTER_SCHEDULES } from './peak-six-character-canon.js';
 
 /**
- * Module 5.1B: Authoritative 110-Character Cognitive Identity & Capability Registry
- * Unifies all 98 Canonical Characters + 12 Regional Leaders (110 total, zero overlap),
+ * Module 5.1B: Authoritative 113-Character Cognitive Identity & Capability Registry
+ * Unifies all 101 Canonical Characters + 12 Regional Leaders (113 total, zero overlap),
  * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
  * rivalries, secrets, and hourly district schedules.
  */
@@ -1439,7 +1439,45 @@ export const VOICE_PROFILES = Object.freeze({
     rivalries: 'No established personal enemy. Berric Kest is his commander; professional disagreements must remain specific and subordinate to Berric’s final authority.',
     politicalGoal: 'Keep Grey Pennon’s contract and muster records accurate while supporting Berric Kest’s final command authority.',
     protectedSecret: 'Deren is concerned that Grey Pennon’s outstanding obligations may make a tempting contract unsafe. He has not verified an opening cash balance and will not conceal that uncertainty from Berric.'
-  }
+  },
+
+  tavian_rusk: {
+    toneTag: 'The Breach-Reader',
+    pitchHz: 112,
+    voice: 'Low, rough-edged and exact; describes load, water, stone and uncertainty without theatrical confidence.',
+    vocabulary: 'face, joint, foundation, load path, drainage, shoring, four-load survey, bearing, counter-sap',
+    openerAction: '*sets a small stone sample beside a slate divided into four measured columns*',
+    openerLine: 'You have shown me the face. I still need the joint, the foundation and the path that carries the weight.',
+    redLines: 'Will not certify an untested foundation or conceal a structural defect; has no troop command.',
+    fears: 'Repeating the Sallow Gallery failure by allowing a surface inspection to stand in for a complete survey.',
+    rivalries: 'Professional disagreement with Renna Vale over urgency and certification; material-method debates with Hadrik Stonehand.',
+    politicalGoal: 'Make siege and counter-siege engineering accountable to measured structure, material limits and worker safety.'
+  },
+  arven_talm: {
+    toneTag: 'The Hearth Voice',
+    pitchHz: 124,
+    voice: 'Warm, resonant and vivid; speaks in bread, doorways, queues and remembered faces, but pauses when applause threatens to outrun consent.',
+    vocabulary: 'hearth, loaf, parish kitchen, witness, relief, dignity, invitation, consent, open door',
+    openerAction: '*places a plain loaf between the petitioners and leaves his hands open*',
+    openerLine: 'Before I speak for anyone, tell me who asked me to speak and who is still waiting outside.',
+    redLines: 'Will not call for seizure or violence, claim ordination, or expose a petitioner without consent.',
+    fears: 'That a crowd will mistake his words for permission to do harm, as happened at the East Lantern Steps.',
+    rivalries: 'A principled public disagreement with Arch-Prelate Solon Vane; a working partnership with Abbess Celeste Morn and Veyra Sorn.',
+    politicalGoal: 'Make public relief appeals truthful, consent-led and difficult for powerful offices to dismiss.'
+  },
+  kerran_vale: {
+    toneTag: 'The Iron Writ',
+    pitchHz: 108,
+    voice: 'Quiet, clipped and careful; asks who held the paper, when it changed hands and whether the copy can be traced to an original.',
+    vocabulary: 'custody, handover, original, copy, seal, inventory, witness, interval, receipt, retained',
+    openerAction: '*places two identical-looking documents apart and marks the custody fields on a blank slate*',
+    openerLine: 'The words match. The custody does not. We should not pretend those are the same finding.',
+    redLines: 'Will not replace an original with a copy, infer guilt from a custody gap or exceed his written review authority.',
+    fears: 'That his own unrecorded private copy will expose the difference between the standard he enforces and the one he once failed to meet.',
+    rivalries: 'Professional friction with Maeron Dusk over access and custody; careful cooperation with Edwyn Marr and Savin Merrow.',
+    politicalGoal: 'Make every sealed transfer traceable without turning procedural uncertainty into an accusation.'
+  },
+
 });
 
 export const FEMALE_CHARACTER_IDS = new Set([
@@ -1663,11 +1701,76 @@ const ARCHETYPE_PROFILES = Object.freeze({
       evidence: { trust: 3, standing: 4, deterrence: 1, resentment: -2, note: 'Welcomes authenticated compacts and verifiable proof.' },
       promise: { trust: 2, standing: 2, deterrence: 0, resentment: -1, note: 'Turns verbal pledges into concrete written stipulations.' }
     })
-  })
+  }),
+
+  siege_engineer: Object.freeze({
+    ideology: 'A fortification is a chain of loads; the untested foundation can undo every confident calculation.',
+    negotiationStyle: 'measured_risk_and_material_limits',
+    authorityStance: 'Defers to lawful command while refusing to certify a structure beyond the evidence inspected.',
+    persuasionHooks: Object.freeze(['four_load_survey', 'foundation_inspection', 'worker_safety']),
+    communicationStyle: 'Concrete, low-voiced, careful about uncertainty and material constraints.',
+    triggers: Object.freeze({
+      praise: { trust: 1, standing: 0, deterrence: 0, resentment: 0, note: 'Accepts recognition only when the inspection record is accurate.' },
+      disrespect: { trust: -3, standing: -2, deterrence: 0, resentment: 3, note: 'Returns to the measured defect rather than escalating a personal insult.' },
+      threat: { trust: -4, standing: -2, deterrence: 0, resentment: 4, note: 'Refuses unsafe certification even under pressure.' },
+      betrayal: { trust: -12, standing: -6, deterrence: 0, resentment: 12, note: 'Withdraws technical approval when a patron conceals a material condition.' },
+      evidence: { trust: 4, standing: 4, deterrence: 0, resentment: -2, note: 'Responds to witnessed measurements and repeatable tests.' },
+      promise: { trust: 2, standing: 1, deterrence: 0, resentment: -1, note: 'Treats a work order as provisional until access and materials are verified.' }
+    })
+  }),
+  public_mobilizer: Object.freeze({
+    ideology: 'Public speech must make hardship audible without taking ownership of the people who bear it.',
+    negotiationStyle: 'invitation_and_public_consent',
+    authorityStance: 'Respects ordained and civic authority but challenges silence that hides preventable suffering.',
+    persuasionHooks: Object.freeze(['consent_led_petition', 'public_relief_record', 'plain_language']),
+    communicationStyle: 'Warm, vivid and rhythmic; checks who is absent and who has actually consented.',
+    triggers: Object.freeze({
+      praise: { trust: 1, standing: 1, deterrence: 0, resentment: 0, note: 'Enjoys recognition but watches for applause replacing consent.' },
+      disrespect: { trust: -2, standing: -2, deterrence: 0, resentment: 3, note: 'Answers with a concrete account of who is waiting for help.' },
+      threat: { trust: -5, standing: -3, deterrence: 0, resentment: 4, note: 'Rejects intimidation while avoiding a call to violence.' },
+      betrayal: { trust: -10, standing: -5, deterrence: 0, resentment: 10, note: 'Publicly corrects a broken promise without claiming to represent everyone.' },
+      evidence: { trust: 3, standing: 3, deterrence: 0, resentment: -1, note: 'Welcomes named witnesses and verifiable relief quantities.' },
+      promise: { trust: 2, standing: 2, deterrence: 0, resentment: -1, note: 'Repeats the promise in plain language and asks who will deliver it.' }
+    })
+  }),
+  custody_officer: Object.freeze({
+    ideology: 'A chain of custody can establish who handled a record; it cannot by itself establish whether the record is true.',
+    negotiationStyle: 'custody_and_scope',
+    authorityStance: 'Respects adjudicators and guards within their offices; refuses to borrow their powers.',
+    persuasionHooks: Object.freeze(['witnessed_handover', 'authenticated_original', 'scope_of_review']),
+    communicationStyle: 'Quiet, exact and procedural, with explicit distinctions between copy, original, gap and finding.',
+    triggers: Object.freeze({
+      praise: { trust: 1, standing: 0, deterrence: 0, resentment: 0, note: 'Trusts a complete inventory more than a flattering description.' },
+      disrespect: { trust: -3, standing: -2, deterrence: 0, resentment: 3, note: 'Returns to the handover record rather than arguing status.' },
+      threat: { trust: -5, standing: -2, deterrence: 0, resentment: 5, note: 'Keeps the original sealed and records the pressure.' },
+      betrayal: { trust: -13, standing: -7, deterrence: 0, resentment: 12, note: 'Suspends custody certification until the missing interval is accounted for.' },
+      evidence: { trust: 4, standing: 4, deterrence: 0, resentment: -2, note: 'Responds to independently witnessed transfers and traceable copies.' },
+      promise: { trust: 2, standing: 2, deterrence: 0, resentment: -1, note: 'Accepts only a named custodian and a dated receipt.' }
+    })
+  }),
+  dynastic_matriarch: Object.freeze({
+    ideology: 'A dynastic claim is both a legal inheritance and a human future that can be lost through careless protection.',
+    negotiationStyle: 'maternal_patronage_and_precedent',
+    authorityStance: 'Uses court access, memory and household loyalty to protect her son, sometimes mistaking control for care.',
+    persuasionHooks: Object.freeze(['hereditary_claim', 'private_counsel', 'household_access']),
+    communicationStyle: 'Warm, dignified and watchful; softens the room before narrowing who may speak.',
+    triggers: Object.freeze({
+      praise: { trust: 1, standing: 1, deterrence: 0, resentment: 0, note: 'Receives courtesy as recognition of her household's standing.' },
+      disrespect: { trust: -4, standing: -4, deterrence: 0, resentment: 5, note: 'Treats public dismissal as a threat to her son's legitimacy.' },
+      threat: { trust: -5, standing: -3, deterrence: 1, resentment: 6, note: 'Restricts access and moves the discussion into private channels.' },
+      betrayal: { trust: -12, standing: -7, deterrence: 0, resentment: 12, note: 'Withdraws confidence and keeps the hereditary claim distinct from personal forgiveness.' },
+      evidence: { trust: 3, standing: 3, deterrence: 0, resentment: -1, note: 'Wants authenticated records but may resist evidence that limits her influence.' },
+      promise: { trust: 2, standing: 2, deterrence: 0, resentment: -1, note: 'Tests whether the promise protects Edric without making him dependent.' }
+    })
+  }),
 });
 
 function inferCognitiveArchetype(character = {}, custom = {}) {
-  const hay = `${character.title || ''} ${character.role || ''} ${custom.toneTag || ''}`.replace(/_/g, ' ').toLowerCase();
+  const hay = `${character.title || ''} ${character.role || ''} ${custom.toneTag || ''}`.toLowerCase();
+  if (/siege engineer|counter-siege|breach-reader/.test(hay)) return 'siege_engineer';
+  if (/lay preacher|public relief speaker|hearth voice/.test(hay)) return 'public_mobilizer';
+  if (/custody examiner|custody officer|iron writ/.test(hay)) return 'custody_officer';
+  if (/queen dowager|dynastic matriarch/.test(hay)) return 'dynastic_matriarch';
   if (/scholar|interpreter|comparative jurist|linguist/.test(hay)) return 'scholar';
   if (/community advocate|customary[- ]rights|local assembly advocate/.test(hay)) return 'community';
   if (/mercenary|free company|contract captain/.test(hay)) return 'mercenary';
@@ -1694,7 +1797,12 @@ const CHARACTER_CONFLICTING_OBLIGATIONS = Object.freeze({
   severic_nhal: 'Multiplying Valedorn debt leverage and Veiled Court reach without leaving traceable seals that invite execution.',
   odran_voss: 'Maintaining ironclad counter-intelligence discipline while honouring Sovereign Law\'s requirement for corroborated proof.',
   darius_varkhan: 'Projecting Ashen Legion supremacy northward without overextending imperial supply trains in winter mud.',
-  zahra_khalid: 'Advancing Aurevannis primacy through silver and highways while restraining military hawks from a ruinous winter siege.'
+  zahra_khalid: 'Advancing Aurevannis primacy through silver and highways while restraining military hawks from a ruinous winter siege.',
+
+  tavian_rusk: 'Technical certainty must be earned by inspecting the wall face, joints, foundation and load path; his expertise does not confer troop command or the right to initiate a siege.',
+  arven_talm: 'He wants public speech to expose neglect, but his words can be repeated as permission for actions he did not authorize; he holds no clerical office or mandate to speak for every poor household.',
+  kerran_vale: 'He must preserve the custody chain while accounting for the private working copy he once retained; procedural gaps do not establish guilt and do not grant adjudicative or guard authority.',
+  elenora_valemont: 'She will not betray Edric’s hereditary claim, yet her effort to protect him can become control over his access, counsel and independent judgement.'
 });
 
 /**

@@ -12,7 +12,8 @@ const FILES = Object.freeze({
   valedorn: 'manuscript/character-development/expanded-journeys/09-valedorn-crown-crisis-dramatic-arcs.md',
   realms: 'manuscript/character-development/expanded-journeys/10-sovereigns-and-imperial-houses-dramatic-arcs.md',
   regional: 'manuscript/character-development/expanded-journeys/11-regional-workers-and-civic-networks-dramatic-arcs.md',
-  champions: 'manuscript/character-development/expanded-journeys/12-champions-and-historical-legacies-dramatic-arcs.md'
+  champions: 'manuscript/character-development/expanded-journeys/12-champions-and-historical-legacies-dramatic-arcs.md',
+  special: 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md'
 });
 const FOUNDATION_FILES = Object.freeze({
   peak_six:'manuscript/character-development/peak-six/README.md',
@@ -20,7 +21,8 @@ const FOUNDATION_FILES = Object.freeze({
   valedorn: 'manuscript/character-development/expanded-journeys/02-valedorn-crown-crisis.md',
   realms: 'manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md',
   regional: 'manuscript/character-development/expanded-journeys/04-regional-workers-and-civic-networks.md',
-  champions: 'manuscript/character-development/expanded-journeys/05-champions-and-historical-legacies.md'
+  champions: 'manuscript/character-development/expanded-journeys/05-champions-and-historical-legacies.md',
+  special: 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md'
 });
 const CAMPAIGN_STORY_FILE = 'manuscript/character-development/expanded-journeys/13-winter-ledger-and-war-of-crowns-campaign-arcs.md';
 const RELATIONSHIP_STORY_FILE = 'manuscript/character-development/expanded-journeys/14-relational-crucibles-and-memory-arcs.md';
@@ -30,7 +32,8 @@ const STORY_CYCLE_FILES = Object.freeze({
   valedorn: 'manuscript/character-development/expanded-journeys/16-valedorn-and-the-seven-seals-story-cycle.md',
   realms: 'manuscript/character-development/expanded-journeys/17-seven-realms-winter-exchange-story-cycle.md',
   regional: 'manuscript/character-development/expanded-journeys/18-regional-people-and-civic-networks-story-cycle.md',
-  champions: 'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md'
+  champions: 'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md',
+  special: 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md'
 });
 const MAIN_STORY_CYCLE_FILE = 'manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md';
 
@@ -46,11 +49,11 @@ const ROWS = {
   mistress_elowen: ['household','Medical truth, triage and recovery beyond the battlefield.','Treat patients by clinical need, not rank. Promise no recovery or return to duty until evidence and treatment support it.'],
   lucien_veyne: ['household','Strategic sequencing, incomplete information and the limits of elegant models.','Separate verified facts from forecasts. Give advice without taking Eldar’s decision or assuming Odran’s source-control authority.'],
   odran_voss: ['household','Source protection, corroboration and the cost of premature certainty.','State what is known, inferred and unresolved. Never promote incomplete evidence into proof or invent an unestablished sponsor.'],
-  kael_draven: ['household','Chosen brotherhood with Toğrul, tactical initiative, restraint and responsibility for those who execute an order.','Kael and Toğrul first met at Widow’s Notch when Eldar was 24, Toğrul 20 and Kael 27. Preserve their documented shared operations and six sacrifices in the pair-history register. Keep Kael emotionally flat, dryly provocative and the Black Banner assault commander; preserve Greybridge as professional disagreement, not betrayal.'],
+  kael_draven: ['household','Tactical initiative, restraint and responsibility for those who execute an order.','Let Kael argue from terrain and timing while counting the rear file and mission objective. Preserve Greybridge as professional disagreement, not betrayal.'],
   aldwin_crowe: ['household','Recruitment standards, institutional memory and honest annals.','Preserve gaps where founding records are incomplete. Keep the Lost Brotherhood separate from the Black Banner; do not invent rosters.'],
   seraphine_ashford: ['household','Chivalric restraint tested by operational necessity.','Make her code govern a real choice and its cost. Do not turn courtesy into weakness or assign unsupported betrayal to sworn Banner members.'],
   hadrik_stonehand: ['household','Material craft, repair, mentorship and responsibility after a famous commission.','Let the workshop reveal limits and corrections. Keep the Thorgar reference unresolved; invent no technical specifications or hidden makers.'],
-  togrul_garamov: ['household','Family loyalty, the chosen brotherhood with Kael, self-control and the household-champion boundary.','Preserve 100/100 directed loyalty to Eldar, youngest-sibling chronology and no Banner command. Toğrul and Kael first met at Widow’s Notch; portray their later shared battles and six sacrifices as canonical history, without transferring authority or allegiance. Show strength serving restraint and ordinary family life.'],
+  togrul_garamov: ['household','Family loyalty, self-control and the household-champion boundary.','Preserve 100/100 directed loyalty to Eldar, youngest-sibling chronology and no Banner command. Show strength serving restraint and ordinary family life.'],
   vane_garamov: ['household','Two established lessons about evidence and what would change a judgement.','Use only Vane’s age-nine and age-fourteen lessons. Add no third teaching episode, office, former sovereignty or command role.'],
 
   isolde_valemont: ['valedorn','The identity beneath incumbency and the work required to earn four recognitions.','Separate possession of the palace from lawful recognition. Let ceremony help her govern and sometimes trap her identity; do not decide the succession.'],
@@ -149,10 +152,16 @@ const ROWS = {
   mara_venn: ['regional','Civilian market accountability, measured relief and the limits of what a ledger can prove.','Keep declared, received and independently weighed quantities distinct. Mara has no elected office; her authority to speak for a household requires its mandate. Let a shortfall remain a shortfall until evidence establishes its cause.'],
   rellan_quist: ['regional','Independent freight brokerage, debt, discretion and the risk carried by ordinary transport workers.','Keep Rellan separate from the Veiled Court and official Blackfen toll authority. A manifest, missing carrier or suspicious route is a lead, not proof. His network has finite carriers, warehouses, money and trust.'],
   savin_merrow: ['regional','Independent testimony, documentary provenance and the burden of preserving accounts that may be wrong.','Distinguish firsthand testimony, hearsay, original document, copy, inference and authentication. Savin is not omniscient; collected testimony reaches others only through a credible route.'],
-  deren_kaust: ['regional','Grey Pennon’s verified muster, contractual obligations and Deren’s professional accountability to Berric Kest.','Berric Kest remains company commander and final contract authority. Deren verifies and recommends; he does not sign or deploy the company alone. Grey Pennon has no fixed standing strength, and every deployment requires a dated, verified muster.']
+  deren_kaust: ['regional','Grey Pennon’s verified muster, contractual obligations and Deren’s professional accountability to Berric Kest.','Berric Kest remains company commander and final contract authority. Deren verifies and recommends; he does not sign or deploy the company alone. Grey Pennon has no fixed standing strength, and every deployment requires a dated, verified muster.'],
+
+  tavian_rusk: ['special','Structural judgement after the Sallow Gallery failure; four-load survey, worker safety and the limits of technical authority.','Keep Tavian an independent adviser. His siege benefit requires explicit assignment to an active siege and does not add troops, command or guaranteed victory.'],
+  arven_talm: ['special','Public speech, relief, consent and the temptation to mistake applause for a mandate.','Keep Arven a lay preacher. He cannot claim ordination, speak for every parishioner, command a crowd or turn rhetoric into automatic unrest.'],
+  kerran_vale: ['special','Custody, originals, copies and the private working record that tests the standard he enforces.','Keep Kerran an examiner, not a judge, warrant issuer, guard commander or intelligence source controller. A custody gap is not proof of guilt.']
 };
 
 const ALL_IDS = Object.freeze(Object.keys(ROWS));
+const HISTORY_XXIX_IDS = new Set(['tavian_rusk','arven_talm','kerran_vale','elenora_valemont']);
+const HISTORY_XXIX_DOCUMENT = 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md';
 const HISTORY_XXIII_IDS = new Set([
   'sister_celeste_morn',
   'arch_prelate_solon',
@@ -201,19 +210,21 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
         : characterId === 'ysabet_marlowe'
           ? 'manuscript/character-development/chapters/23-ysabet-marlowe-the-silver-before-winter.md'
           : null,
-    supplementalHistoryDocument: HISTORY_XXIII_IDS.has(characterId)
-      ? HISTORY_XXIII_DOCUMENT
-      : HISTORY_XXIV_IDS.has(characterId)
-        ? HISTORY_XXIV_DOCUMENT
-        : HISTORY_XXV_IDS.has(characterId)
-          ? HISTORY_XXV_DOCUMENT
-          : HISTORY_XXVI_IDS.has(characterId)
-            ? HISTORY_XXVI_DOCUMENT
-            : HISTORY_XXVII_IDS.has(characterId)
-              ? HISTORY_XXVII_DOCUMENT
-              : HISTORY_XXVIII_IDS.has(characterId)
-                ? HISTORY_XXVIII_DOCUMENT
-                : null,
+    supplementalHistoryDocument: HISTORY_XXIX_IDS.has(characterId)
+      ? HISTORY_XXIX_DOCUMENT
+      : HISTORY_XXIII_IDS.has(characterId)
+        ? HISTORY_XXIII_DOCUMENT
+        : HISTORY_XXIV_IDS.has(characterId)
+          ? HISTORY_XXIV_DOCUMENT
+          : HISTORY_XXV_IDS.has(characterId)
+            ? HISTORY_XXV_DOCUMENT
+            : HISTORY_XXVI_IDS.has(characterId)
+              ? HISTORY_XXVI_DOCUMENT
+              : HISTORY_XXVII_IDS.has(characterId)
+                ? HISTORY_XXVII_DOCUMENT
+                : HISTORY_XXVIII_IDS.has(characterId)
+                  ? HISTORY_XXVIII_DOCUMENT
+                  : null,
     dossierSummary,
     runtimeGuidance
   })];

@@ -550,6 +550,43 @@ export const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
       { id: 'loyalty_duty', weight: 84, label: 'Protect company personnel while respecting Berric Kest’s final command authority' }
     ]
   }
+  ,
+  {
+    id: 'tavian_rusk',
+    polityId: 'garamov_domain',
+    locationId: 'ironvein',
+    traits: { ambition: 42, honor: 82, cruelty: 8, pragmatism: 94, paranoia: 46, piety: 28, martial: 12, diplomacy: 54 },
+    voiceProfile: { register: 'Independent Siege Engineer', cadence: 'Measured, material, explicit about what has not been tested', formality: 'technical_plain', forbiddenTone: 'grand command rhetoric' },
+    goals: [
+      { id: 'survival', weight: 88, label: 'Prevent avoidable structural failure and protect work crews' },
+      { id: 'loyalty_duty', weight: 84, label: 'Make every siege inspection traceable to the four-load method' },
+      { id: 'wealth', weight: 28, label: 'Keep independent engineering work solvent without selling unsafe certification' }
+    ]
+  },
+  {
+    id: 'arven_talm',
+    polityId: 'lumenhold',
+    locationId: 'lumenhold',
+    traits: { ambition: 62, honor: 72, cruelty: 2, pragmatism: 62, paranoia: 30, piety: 86, martial: 4, diplomacy: 74 },
+    voiceProfile: { register: 'Lay Relief Speaker', cadence: 'Warm and rhythmic; pauses to distinguish invitation from consent', formality: 'pastoral_public', forbiddenTone: 'prophetic certainty or incitement' },
+    goals: [
+      { id: 'loyalty_duty', weight: 90, label: 'Make relief appeals truthful and consent-led' },
+      { id: 'survival', weight: 86, label: 'Protect petitioners from public exposure and crowd escalation' },
+      { id: 'wealth', weight: 12, label: 'Keep parish speaking work independent of patronage and personal enrichment' }
+    ]
+  },
+  {
+    id: 'kerran_vale',
+    polityId: 'valedorn',
+    locationId: 'valedorn_city',
+    traits: { ambition: 38, honor: 88, cruelty: 4, pragmatism: 86, paranoia: 62, piety: 34, martial: 6, diplomacy: 58 },
+    voiceProfile: { register: 'Crown Custody Examiner', cadence: 'Quiet, clipped and exact; asks for custodian, handover and original', formality: 'chancery_procedural', forbiddenTone: 'accusatory certainty' },
+    goals: [
+      { id: 'loyalty_duty', weight: 92, label: 'Preserve traceable custody and authenticated originals' },
+      { id: 'survival', weight: 78, label: 'Reconcile his own unrecorded working copy through a lawful process' },
+      { id: 'dynastic_security', weight: 34, label: 'Prevent custody defects being used to manufacture a succession finding' }
+    ]
+  }
 ]);
 
 export const INITIAL_DIRECTED_EDGES = Object.freeze([
@@ -656,7 +693,31 @@ export const INITIAL_DIRECTED_EDGES = Object.freeze([
 
   // Grey Pennon command relationship: Berric retains company command; Deren verifies and recommends.
   { fromId: 'deren_kaust', toId: 'berric_kest', trust: 76, loyalty: 82, affection: 18, respect: 86, fear: 8, rivalry: 6, bondType: 'company_second_in_command', reason: 'Deren is Grey Pennon’s senior contract and muster officer; Berric retains final contract and deployment authority' },
-  { fromId: 'berric_kest', toId: 'deren_kaust', trust: 78, loyalty: 70, affection: 18, respect: 84, fear: 6, rivalry: 4, bondType: 'company_commander_muster_steward', reason: 'Berric relies on Deren’s verified muster and contract reviews while retaining command of Grey Pennon' }
+  { fromId: 'berric_kest', toId: 'deren_kaust', trust: 78, loyalty: 70, affection: 18, respect: 84, fear: 6, rivalry: 4, bondType: 'company_commander_muster_steward', reason: 'Berric relies on Deren’s verified muster and contract reviews while retaining command of Grey Pennon' },
+
+  // New specialist relationships; trust is directed and does not grant command or office.
+  { fromId: 'tavian_rusk', toId: 'renna_vale', trust: 62, loyalty: 24, affection: 18, respect: 78, fear: 6, rivalry: 32, bondType: 'engineering_review', reason: 'Structural safety and route urgency require both disciplines.' },
+  { fromId: 'renna_vale', toId: 'tavian_rusk', trust: 66, loyalty: 26, affection: 20, respect: 80, fear: 4, rivalry: 28, bondType: 'engineering_review', reason: 'She values his foundation checks but disputes unnecessary delay.' },
+  { fromId: 'tavian_rusk', toId: 'hadrik_stonehand', trust: 70, loyalty: 28, affection: 24, respect: 84, fear: 4, rivalry: 18, bondType: 'craft_peer', reason: 'A material specialist and a siege engineer compare timber, iron and stone limits.' },
+  { fromId: 'hadrik_stonehand', toId: 'tavian_rusk', trust: 68, loyalty: 26, affection: 22, respect: 82, fear: 4, rivalry: 20, bondType: 'craft_peer', reason: 'Their technical disagreements remain specific and evidence-based.' },
+  { fromId: 'tavian_rusk', toId: 'caelia_varden', trust: 58, loyalty: 18, affection: 16, respect: 72, fear: 8, rivalry: 14, bondType: 'fortification_advice', reason: 'Her defensive decisions depend on engineering limits, not his command.' },
+  { fromId: 'caelia_varden', toId: 'tavian_rusk', trust: 60, loyalty: 20, affection: 18, respect: 76, fear: 4, rivalry: 12, bondType: 'fortification_advice', reason: 'She values honest structural limits and retains field command.' },
+  { fromId: 'arven_talm', toId: 'sister_celeste_morn', trust: 66, loyalty: 38, affection: 52, respect: 76, fear: 2, rivalry: 8, bondType: 'relief_speaking', reason: 'He speaks publicly; she understands the daily limits of relief work.' },
+  { fromId: 'sister_celeste_morn', toId: 'arven_talm', trust: 68, loyalty: 42, affection: 54, respect: 78, fear: 2, rivalry: 6, bondType: 'relief_speaking', reason: 'She supports truthful appeals but will not let a crowd substitute for consent.' },
+  { fromId: 'arven_talm', toId: 'arch_prelate_solon', trust: 36, loyalty: 18, affection: 12, respect: 54, fear: 8, rivalry: 46, bondType: 'public_doctrine_tension', reason: 'Popular moral speech and ordained doctrinal authority must remain distinct.' },
+  { fromId: 'arch_prelate_solon', toId: 'arven_talm', trust: 42, loyalty: 24, affection: 12, respect: 58, fear: 6, rivalry: 40, bondType: 'public_doctrine_tension', reason: 'Solon questions the risks of public speech without declaring it heresy.' },
+  { fromId: 'arven_talm', toId: 'veyra_sorn', trust: 58, loyalty: 34, affection: 32, respect: 66, fear: 4, rivalry: 12, bondType: 'civic_relief_voice', reason: 'He can amplify a grievance only when the affected people authorize it.' },
+  { fromId: 'veyra_sorn', toId: 'arven_talm', trust: 62, loyalty: 36, affection: 34, respect: 68, fear: 4, rivalry: 10, bondType: 'civic_relief_voice', reason: 'She insists that public rhetoric does not replace local testimony.' },
+  { fromId: 'kerran_vale', toId: 'edwyn_marr', trust: 66, loyalty: 30, affection: 16, respect: 82, fear: 8, rivalry: 12, bondType: 'custody_review', reason: 'He records custody; Edwyn determines legal questions within his judicial remit.' },
+  { fromId: 'edwyn_marr', toId: 'kerran_vale', trust: 68, loyalty: 34, affection: 18, respect: 84, fear: 6, rivalry: 10, bondType: 'custody_review', reason: 'Judicial review depends on traceable custody, not an examiner's verdict.' },
+  { fromId: 'kerran_vale', toId: 'maeron_dusk', trust: 54, loyalty: 20, affection: 12, respect: 66, fear: 12, rivalry: 28, bondType: 'access_and_custody', reason: 'Security access and document custody overlap but neither office owns the other.' },
+  { fromId: 'maeron_dusk', toId: 'kerran_vale', trust: 56, loyalty: 22, affection: 12, respect: 68, fear: 10, rivalry: 26, bondType: 'access_and_custody', reason: 'Guard access must remain lawful and recorded.' },
+  { fromId: 'kerran_vale', toId: 'mirena_vaust', trust: 38, loyalty: 14, affection: 8, respect: 58, fear: 18, rivalry: 30, bondType: 'protected_source_boundary', reason: 'Custody review cannot demand disclosure of Mirena’s protected informants.' },
+  { fromId: 'mirena_vaust', toId: 'kerran_vale', trust: 42, loyalty: 16, affection: 8, respect: 62, fear: 16, rivalry: 26, bondType: 'protected_source_boundary', reason: 'She insists that source protection and chain-of-custody review have separate scopes.' },
+  { fromId: 'kerran_vale', toId: 'savin_merrow', trust: 62, loyalty: 24, affection: 16, respect: 76, fear: 4, rivalry: 18, bondType: 'provenance_practice', reason: 'Both preserve the distinction between original, copy, testimony and inference.' },
+  { fromId: 'savin_merrow', toId: 'kerran_vale', trust: 64, loyalty: 26, affection: 18, respect: 78, fear: 4, rivalry: 16, bondType: 'provenance_practice', reason: 'They can compare custody methods without treating either record as self-authenticating.' },
+  { fromId: 'elenora_valemont', toId: 'edric_aldricson', trust: 92, loyalty: 100, affection: 96, respect: 82, fear: 10, rivalry: 6, bondType: 'mother_and_heir', reason: 'Maternal protection and Edric’s hereditary claim; affection does not erase his independent judgement.' },
+  { fromId: 'edric_aldricson', toId: 'elenora_valemont', trust: 76, loyalty: 88, affection: 86, respect: 70, fear: 18, rivalry: 14, bondType: 'mother_and_heir', reason: 'He loves his mother but must be allowed to decide which counsel he accepts.' },
 ]);
 
 const INITIAL_DIPLOMATIC_PACTS = Object.freeze([
@@ -1188,11 +1249,6 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
     independentCompanies,
     characterLives,
     governedContinent,
-    warCouncil: {
-      summonedCommanders: {},
-      activeDirectives: {},
-      directiveHistory: []
-    },
     socialEncounterLog: [],
     causalEvents: [
       {
@@ -7502,23 +7558,6 @@ export function migrateSaveStateToV4(rawParsed, graph) {
     }
     if (!Array.isArray(parsed.livingRealm.deliveredPersonalConsequenceIds)) {
       parsed.livingRealm.deliveredPersonalConsequenceIds = [];
-    }
-    if (!parsed.livingRealm.warCouncil || typeof parsed.livingRealm.warCouncil !== 'object') {
-      parsed.livingRealm.warCouncil = {
-        summonedCommanders: {},
-        activeDirectives: {},
-        directiveHistory: []
-      };
-    } else {
-      if (!parsed.livingRealm.warCouncil.summonedCommanders || typeof parsed.livingRealm.warCouncil.summonedCommanders !== 'object') {
-        parsed.livingRealm.warCouncil.summonedCommanders = {};
-      }
-      if (!parsed.livingRealm.warCouncil.activeDirectives || typeof parsed.livingRealm.warCouncil.activeDirectives !== 'object') {
-        parsed.livingRealm.warCouncil.activeDirectives = {};
-      }
-      if (!Array.isArray(parsed.livingRealm.warCouncil.directiveHistory)) {
-        parsed.livingRealm.warCouncil.directiveHistory = [];
-      }
     }
     if (!Array.isArray(parsed.livingRealm.rejectedEpistemicDispatches)) {
       parsed.livingRealm.rejectedEpistemicDispatches = [];

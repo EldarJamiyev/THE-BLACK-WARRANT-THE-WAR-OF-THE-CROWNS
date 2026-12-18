@@ -274,3 +274,17 @@ This adds subjective depth to seven established relationships and institutional 
 - No House Marlowe, named family NPCs, exact ages/dates, current affair, discrepancy culprit, financial totals, taxes, loans, deliveries, Elector votes, permanent policy, relationship delta or campaign outcome is created.
 
 **Evidence boundary:** Chapter length and integration tests establish structural completion, not proof of literary superiority. Editorial review and actual campaign playthrough remain necessary.
+
+
+---
+
+## 18 December 2026 — Specialist, civic and dynastic character expansion
+
+- Added three canon-bounded independent characters to the runtime roster: **Tavian Rusk**, **Arven Talm** and **Kerran Vale**. The registry now contains **101 canonical characters plus 12 regional leaders = 113 cognitive characters**; Vane Garamov retains his separate persistent-NPC path, for 114 literary-profile records.
+- Tavian Rusk is an independent siege and counter-siege engineer. His four-load survey grew from the Sallow Gallery inspection failure; the apprentice injured in the partial collapse recovered. A player must explicitly assign and fund Tavian on a named active siege. The six-percent engineering modifier activates only after the readiness day and does not change troop strength, command or material availability.
+- Arven Talm is a common-born lay preacher whose East Lantern Steps speech was misrepeated as a call to seize a relief store. His public correction, consent boundaries and attraction to public attention provide a civic-mobilizer archetype without creating ordination, doctrine, militia or automatic uprising.
+- Kerran Vale is a Crown Custody Examiner whose prior review exposed an unobserved handover. His private working copy remains a protected authorial fact until a credible disclosure path; a custody gap is not proof of forgery or guilt.
+- Deepened Queen Dowager Elenora Valemont's existing maternal-political arc. She retains her affection for Edric and her refusal to betray his hereditary claim, while her gatekeeping of counsel can strain his independent agency. The Last Testament, Elector votes and succession remain unresolved.
+- Added four branch-dependent three-stage authored event chains across military, social, political and dynastic domains. Added character profiles, journey routing, voice/archetype distinctions, directed relationship foundations, discoverable archive cards and an explicit siege-assignment command.
+- The existing 24 registered viewpoint chapters and their 312,729-word register remain unchanged. The new Volume XXIX is supplementary pre-campaign history, not a claim of four completed full-length viewpoint manuscripts.
+- Validation principle remains unchanged: profile counts, authored event presence and structural tests do not certify literary superiority. Scene-level editing and actual campaign playthrough remain necessary.

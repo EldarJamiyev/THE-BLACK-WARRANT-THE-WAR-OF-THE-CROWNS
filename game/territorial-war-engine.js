@@ -1,12 +1,15 @@
 /**
- * @deprecated Legacy duplicate war/siege prototype (unreferenced by runtime).
- * Single Authoritative Territorial Truth resides exclusively in `game/territorial-engine.js`
- * operating on `state.livingRealm.settlementStates`, `state.livingRealm.activeWars`, and
- * `state.livingRealm.activeTruces`. Do not import or wire this module into live gameplay.
- *
- * Original header:
  * Phase 7.1 — Authoritative Territorial Control, War, Siege, Occupation & Peace Engine
  * (game/territorial-war-engine.js)
+ *
+ * Strictly Pure-2D, zero runtime dependencies, deterministic.
+ * Single source of truth for:
+ *  - Live settlement & county sovereignty + military occupation (420 counties + 120+ canonical seats)
+ *  - Active wars, truces, casus belli, and warscore math
+ *  - Deterministic field battle auto-resolution + battleHistory logging
+ *  - Siege completion -> occupation/liberation (starvation, negotiated surrender, breach assault)
+ *  - Bilateral peace treaties (territorial cession, reparations, vassalage, captive release, white peace, truce locks)
+ *  - Holding steward appointments and controlEpoch dirty-region invalidation for TerrainBaker & MapRenderer
  */
 
 import { CANON_SETTLEMENTS, POLITIES } from './canon-data.js';
@@ -397,6 +400,36 @@ export function occupySettlement(state, settlementId, occupierPolityId, options 
  * Deterministic field battle auto-resolver with grounded military math, real casualties,
  * warscore update, and chronicle.battleHistory logging.
  */
+/**
+ * Explicit, temporary siege-engineering support.
+ * Tavian's assignment affects one active siege only; it never adds troops or command authority.
+ */
+export function getSiegeEngineeringSupport(state, settlementId, currentDay = Math.max(1, Math.floor(Number(state.meta?.totalDaysElapsed || 0)) + 1)) {
+  const siege = state.logistics?.activeSieges?.[settlementId]
+    || (state.logistics?.activeSiege?.settlementId === settlementId ? state.logistics.activeSiege : null);
+  if (!siege || siege.active === false || siege.settlementId !== settlementId) {
+    return { applied: false, reason: 'no_active_siege', multiplier: 1 };
+  }
+  if (siege.engineerId !== 'tavian_rusk') {
+    return { applied: false, reason: 'no_engineer_assigned', multiplier: 1 };
+  }
+  if (!['attacker', 'defender'].includes(siege.engineeringSide)) {
+    return { applied: false, reason: 'invalid_engineering_side', multiplier: 1 };
+  }
+  if (Number(currentDay) < Number(siege.engineerReadyDay || Infinity)) {
+    return { applied: false, reason: 'inspection_not_ready', multiplier: 1, engineerId: 'tavian_rusk', side: siege.engineeringSide };
+  }
+  return {
+    applied: true,
+    reason: 'four_load_survey_ready',
+    engineerId: 'tavian_rusk',
+    side: siege.engineeringSide,
+    multiplier: 1.06,
+    bonusPct: 6,
+    method: siege.engineerMethod || 'four_load_survey'
+  };
+}
+
 export function autoResolveFieldBattle(state, spec = {}) {
   ensureTerritorialWarState(state);
   const currentDay = Math.max(1, Math.floor(Number(state.meta?.totalDaysElapsed || 0)) + 1);
@@ -426,8 +459,11 @@ export function autoResolveFieldBattle(state, spec = {}) {
   const defenderCmdMult = defenderPolityId === 'garamov_domain' ? 1.18 : 1.0;
   const roll = 0.92 + deterministicRoll(state.meta?.seed || 424242, currentDay * 31 + attackerStrength + defenderStrength) * 0.16;
 
-  const attPower = attackerStrength * attackerCmdMult * roll;
-  const defPower = defenderStrength * defenderCmdMult * terrainDefMult;
+  const siegeEngineerSupport = getSiegeEngineeringSupport(state, settlementId, currentDay);
+  const baseAttPower = attackerStrength * attackerCmdMult * roll;
+  const baseDefPower = defenderStrength * defenderCmdMult * terrainDefMult;
+  const attPower = baseAttPower * (siegeEngineerSupport.applied && siegeEngineerSupport.side === 'attacker' ? siegeEngineerSupport.multiplier : 1);
+  const defPower = baseDefPower * (siegeEngineerSupport.applied && siegeEngineerSupport.side === 'defender' ? siegeEngineerSupport.multiplier : 1);
   const attackerWon = attPower >= defPower;
   const ratio = attackerWon ? attPower / Math.max(1, defPower) : defPower / Math.max(1, attPower);
 
@@ -468,6 +504,9 @@ export function autoResolveFieldBattle(state, spec = {}) {
     defenderPolityId,
     attackerStrength,
     defenderStrength,
+    siegeEngineerId: siegeEngineerSupport.applied ? siegeEngineerSupport.engineerId : null,
+    siegeEngineerSide: siegeEngineerSupport.applied ? siegeEngineerSupport.side : null,
+    siegeEngineeringBonusPct: siegeEngineerSupport.applied ? siegeEngineerSupport.bonusPct : 0,
     attackerLosses,
     defenderLosses,
     winnerPolityId,

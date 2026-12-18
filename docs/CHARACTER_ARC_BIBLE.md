@@ -408,3 +408,48 @@ These are pre-campaign authorial histories. The Grey Linen Charter remains one l
 - **Baroness Mirelle Ashcombe:** local authority, toll revenue and inherited responsibility become a layered political opposition to Veyra Sorn rather than a simple villain role.
 
 The histories are pre-campaign and do not establish an Elector vote, authenticated testament, Church endorsement, treaty, industrial delivery, uprising result or campaign outcome. They do not create new runtime character identities or alter any relationship values. Private viewpoint material remains authorial context until a credible in-world knowledge path exists.
+
+
+---
+
+## Volume XXIX — New Specialist and Civic Arcs
+
+### Tavian Rusk — The Breach-Reader
+
+**Established anchors:** Common-born independent siege and counter-siege engineer based at Ironvein. His Sallow Gallery inspection failed to test the foundation; a partial collapse injured apprentice Evin, who recovered. Tavian accepted responsibility and developed the four-load survey: face, joints, foundation and load path.
+
+**Central question:** Can a man whose caution was born from a real failure still make timely decisions when delay carries its own danger?
+
+**Arc:** quarry household and roadwright training → Sallow Gallery failure and honest correction → four-load method → professional disagreement with Renna Vale, Hadrik Stonehand and military officers → explicit commission to an active siege → measured report, uncertainty and consequences for the crew and command.
+
+**Never:** give him troop command, garrison authority, independent siege initiation or automatic campaign presence. His gameplay modifier requires an explicit, paid assignment to a named active siege and a one-day readiness period. It does not increase troop strength or guarantee a breach.
+
+### Arven Talm — The Hearth Voice
+
+**Established anchors:** Common-born Lumenhold lay preacher raised by Beren and Sella Talm in a bakehouse and parish kitchen. The East Lantern Steps misunderstanding taught him that a crowd can repeat a speech as an instruction its speaker did not intend.
+
+**Central question:** Can he make suffering audible without turning the people he serves into an audience for his own ambition?
+
+**Arc:** bread delivery and parish service → public reading under a lay teacher → East Lantern Steps misunderstanding and public correction → work with Celeste Morn, Solon Vane, Veyra Sorn and Mara Venn → consent-led testimony and difficult public speech → consequences for trust, relief requests and his attraction to applause.
+
+**Never:** grant ordination, doctrine-making authority, militia, crowd command or a mandate to speak for all parishioners. His rhetoric does not automatically create unrest or change relief capacity.
+
+### Kerran Vale — The Iron Writ
+
+**Established anchors:** Common-born Valedorn Crown Custody Examiner from a household of bookbinding and petition copying. A prior review relied on an unobserved handover; Kerran retained a private working copy that he has not entered into the official custody chain.
+
+**Central question:** Can he uphold the standard he enforces when the most difficult record to account for is the one he kept himself?
+
+**Arc:** binding and copy work → custody failure and professional shame → private copy retained without accusation → exacting custody practice → friction with Edwyn Marr, Maeron Dusk and Mirena Vaust → a credible disclosure, review or continued silence chosen by the player → consequence for professional trust, never a predetermined verdict.
+
+**Never:** give him warrant, judicial, intelligence-source or guard-command authority. A custody gap is not proof of guilt. The private copy remains unknown until a credible disclosure path exists.
+
+### Queen Dowager Elenora Valemont — The Mother's Seat
+
+**Established anchors:** Widow of Aldric III and mother of Edric Aldricson. She will not betray Edric's hereditary claim. Her political rivalry with Queen Isolde remains a rivalry, not proof of secret wrongdoing.
+
+**Central question:** Can she protect the son she loves without turning his claim into a reason to control his access, counsel and independent judgement?
+
+**Arc:** household life with Aldric and Edric → marginalization in the court after the King's death → maternal protection becomes political gatekeeping → Edric challenges a redirected audience → Elenora chooses whether to restore his access, attend without controlling or preserve her own independent argument.
+
+**Never:** pre-decide Edric's claim, the Last Testament, Elector votes, Church endorsement or the outcome of the succession. Her controlling decisions must not erase her sincere love or Edric's agency.

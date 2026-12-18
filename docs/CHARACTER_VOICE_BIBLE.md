@@ -100,3 +100,17 @@ The eight new viewpoint histories add the following attention patterns to the ex
 | Baroness Mirelle Ashcombe | Controlled, defensive and locally exact; notices toll records, maintenance burdens, jurisdiction and the dignity attached to office. | Pride can make her mistake a challenge to jurisdiction for an attack on her person. Accusation remains distinct from proof. |
 
 These attention patterns should make the characters recognisable through priorities and rhythm, not repeated slogans. Let them interrupt, evade, concede, become embarrassed, show affection or remain angry when the scene warrants it.
+
+
+---
+
+## Volume XXIX — Additional voice lenses
+
+| Character | Attention and rhythm | Pressure behaviour and limit |
+|---|---|---|
+| Tavian Rusk | Low, rough-edged and material; names the face, joint, foundation and load path separately. His sentences are practical and qualified rather than grand. | Under pressure he may request one more measurement, but must acknowledge the cost of delay. He never speaks as a commander or promises a breach. |
+| Arven Talm | Warm, resonant and vivid; speaks through loaves, kitchens, doorways and named needs. He listens for the people who have not yet consented to be represented. | Applause tempts him. When his words are misused, he corrects them publicly and accepts that correction may cost him influence. He is not ordained and does not incite seizure or violence. |
+| Kerran Vale | Quiet, clipped and exact; asks who held the original, when the handover occurred, whether the seal was inspected and which copy is being discussed. | He can become controlling about access because of his own custody failure. A gap is a gap, not proof of a crime. He cannot adjudicate or command guards. |
+| Queen Dowager Elenora | Dignified, warm when she chooses, watchful about seating, access and the order in which counsel reaches Edric. Her language can comfort and narrow a room at the same time. | Maternal fear can become gatekeeping. She may manipulate access, regret it and still defend Edric's hereditary claim. Do not turn her into a caricature or erase Edric's independent voice. |
+
+The new voices should remain distinct from the established cast: Tavian notices the structure beneath the claim; Arven notices who has not consented to the speech; Kerran notices the hand that moved the record; Elenora notices who was permitted to enter the room. These are attention patterns, not catchphrases.

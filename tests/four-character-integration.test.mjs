@@ -19,14 +19,17 @@ const APPROVED = Object.freeze([
   { id: 'mara_venn', name: 'Mara Venn', arc: 'redmill_weighhouse_measure' },
   { id: 'rellan_quist', name: 'Rellan Quist', arc: 'blackfen_lantern_brokerage' },
   { id: 'savin_merrow', name: 'Savin Merrow', arc: 'tiravel_annalist_provenance' },
-  { id: 'deren_kaust', name: 'Deren Kaust', arc: 'grey_pennon_contract_muster' }
+  { id: 'deren_kaust', name: 'Deren Kaust', arc: 'grey_pennon_contract_muster' },
+  { id: 'tavian_rusk', name: 'Tavian Rusk', arc: 'tavian_rusk_counter_siege' },
+  { id: 'arven_talm', name: 'Arven Talm', arc: 'arven_talm_hearth_voice' },
+  { id: 'kerran_vale', name: 'Kerran Vale', arc: 'kerran_vale_custody_record' }
 ]);
 
-test('the four approved characters are canonical, unique and cognitively registered', () => {
-  assert.equal(CANON_CHARACTERS.length, 98);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 110);
-  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 110);
-  assert.equal(INDEPENDENT_CAST_4.length, 4);
+test('the seven approved characters are canonical, unique and cognitively registered', () => {
+  assert.equal(CANON_CHARACTERS.length, 101);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 113);
+  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 113);
+  assert.equal(INDEPENDENT_CAST_4.length, 7);
   for (const expected of APPROVED) {
     const character = CANON_CHARACTERS.find(item => item.id === expected.id);
     assert.ok(character, `Missing canonical character ${expected.id}`);
@@ -49,13 +52,13 @@ test('the four approved characters are canonical, unique and cognitively registe
     assert.ok(profile.dailySchedule[0].activity.length > 10);
     assert.equal(profile.literaryProfile.characterId, expected.id);
     const requiredWork = { mara_venn: /Weighhouse|Scale/, rellan_quist: /Carrier Dispatch/, savin_merrow: /Copy Desk/, deren_kaust: /Muster/ };
-    assert.match(profile.dailySchedule[0].activity, requiredWork[expected.id]);
+    if (requiredWork[expected.id]) assert.match(profile.dailySchedule[0].activity, requiredWork[expected.id]);
   }
 });
 
-test('four new characters initialize independent memory, schedules and autonomous agent state', () => {
-  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 40);
-  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 40);
+test('seven new characters initialize independent memory, schedules and autonomous agent state', () => {
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 43);
+  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 43);
   const sim = new GameSimulation({ seed: 20261217 });
   const brain = new CognitiveNPCBrain(sim.state);
   for (const expected of APPROVED) {
@@ -142,17 +145,18 @@ test('each new character has a three-stage authored journey with three choices p
   assert.ok(derenFinal.choices.every(choice => choice.effects.independentCompanyDelta.activeContracts?.length === 0));
 });
 
-test('the nine appended Story Cards preserve original positions and stable generated IDs', () => {
+test('the fifteen appended Story Cards preserve original positions and stable generated IDs', () => {
   const cards = JSON.parse(readFileSync(new URL('../adventure-USN2mtkSgpdm-story-cards-548.json', import.meta.url), 'utf8'));
-  assert.equal(CANON_EXTENDED_STORY_CARD_COUNT, 1009);
-  assert.equal(CANON_TOTAL_STORY_CARD_COUNT, 1019);
-  assert.equal(cards.length, 1009);
+  assert.equal(CANON_EXTENDED_STORY_CARD_COUNT, 1015);
+  assert.equal(CANON_TOTAL_STORY_CARD_COUNT, 1025);
+  assert.equal(cards.length, 1015);
   const bridge = new StoryCardBridge();
-  assert.equal(bridge.ingestArray(cards), 1009);
+  assert.equal(bridge.ingestArray(cards), 1015);
   assert.ok(bridge.getCardById('SC-001'));
   assert.ok(bridge.getCardById('SC-1000'));
   assert.ok(bridge.getCardById('SC-1001'));
   assert.ok(bridge.getCardById('SC-1009'));
+  assert.ok(bridge.getCardById('SC-1015'));
   for (const expected of APPROVED) {
     assert.ok(cards.some(card => (card.title || '').startsWith(expected.name + ' —')));
     assert.ok(cards.some(card => card.type === 'Character Roleplay Guide' && (card.title || '').startsWith(expected.name + ' —')));
@@ -160,6 +164,9 @@ test('the nine appended Story Cards preserve original positions and stable gener
   assert.ok(cards.some(card => card.title === 'Grey Pennon Company — Independent Military Register'));
   assert.ok(POLITICAL_ARCHIVE_CARDS.some(card => card.id === 'independent_deren_kaust' && card.title === 'Deren Kaust — The Muster Steward'));
   assert.equal(POLITICAL_ARCHIVE_CARDS.filter(card => card.id === 'independent_deren_kaust').length, 1);
+  for (const id of ['independent_tavian_rusk', 'independent_arven_talm', 'independent_kerran_vale']) {
+    assert.equal(POLITICAL_ARCHIVE_CARDS.filter(card => card.id === id).length, 1, `missing or duplicate archive card ${id}`);
+  }
 });
 
 test('each approved character resolves a dedicated protected-set-independent SVG portrait', () => {
@@ -167,7 +174,10 @@ test('each approved character resolves a dedicated protected-set-independent SVG
     ['mara_venn', 'assets/art/extended/mara-venn-grain-measure.svg'],
     ['rellan_quist', 'assets/art/extended/rellan-quist-lantern-broker.svg'],
     ['savin_merrow', 'assets/art/extended/savin-merrow-roadside-annalist.svg'],
-    ['deren_kaust', 'assets/art/extended/deren-kaust-contract-captain.svg']
+    ['deren_kaust', 'assets/art/extended/deren-kaust-contract-captain.svg'],
+    ['tavian_rusk', 'assets/art/extended/tavian-rusk-breach-reader.svg'],
+    ['arven_talm', 'assets/art/extended/arven-talm-hearth-voice.svg'],
+    ['kerran_vale', 'assets/art/extended/kerran-vale-iron-writ.svg']
   ]);
   for (const [id, path] of expected) {
     const character = CANON_CHARACTERS.find(item => item.id === id);

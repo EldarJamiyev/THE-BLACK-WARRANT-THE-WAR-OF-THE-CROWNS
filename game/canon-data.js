@@ -49,7 +49,10 @@ export const ART_ASSETS = {
     aldwin: 'assets/art/characters/aldwin-crowe.jpg',
     seraphine: 'assets/art/characters/seraphine-ashford.jpg',
     hadran: 'assets/art/characters/hadran-keld.jpg',
-    garrick: 'assets/art/characters/garrick-vane.jpg'
+    garrick: 'assets/art/characters/garrick-vane.jpg',
+    tavianRusk: 'assets/art/extended/tavian-rusk-breach-reader.svg',
+    arvenTalm: 'assets/art/extended/arven-talm-hearth-voice.svg',
+    kerranVale: 'assets/art/extended/kerran-vale-iron-writ.svg'
   },
   locations: {
     blackthorneKeep: 'assets/art/locations/blackthorne-keep.jpg',
@@ -243,7 +246,7 @@ export const STORY_CARDS = Object.freeze([
 ]);
 
 export const CANON_CORE_STORY_CARD_COUNT = 10;
-export const CANON_EXTENDED_STORY_CARD_COUNT = 1009;
+export const CANON_EXTENDED_STORY_CARD_COUNT = 1015;
 export const CANON_TOTAL_STORY_CARD_COUNT = CANON_CORE_STORY_CARD_COUNT + CANON_EXTENDED_STORY_CARD_COUNT;
 
 export const POLITIES = [

@@ -100,11 +100,11 @@ test('Vane literary profile respects the two established lessons and non-office 
 });
 
 
-test('all 110 canonical and regional cognitive characters have individual literary journeys', () => {
+test('all 113 canonical and regional cognitive characters have individual literary journeys', () => {
   const registry = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
   const ids = registry.map((character) => character.id);
-  assert.equal(ids.length, 110);
-  assert.equal(new Set(ids).size, 110);
+  assert.equal(ids.length, 113);
+  assert.equal(new Set(ids).size, 113);
   for (const character of registry) {
     const profile = getCharacterLiteraryProfile(character.id);
     const journey = getExpandedCharacterJourney(character.id);
@@ -126,10 +126,10 @@ test('all 110 canonical and regional cognitive characters have individual litera
     assert.ok(profile.arcStages.length >= 4);
     assert.ok(profile.sceneSeeds.length >= 3);
   }
-  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 111);
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 114);
   assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes('vane_garamov'), 'Vane retains his separate persistent-NPC profile');
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 111);
-  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 111);
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 114);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 114);
   const vaneJourney = getExpandedCharacterJourney('vane_garamov');
   assert.ok(vaneJourney);
   assert.match(vaneJourney.runtimeGuidance, /age-nine and age-fourteen/);
@@ -143,7 +143,10 @@ test('expanded journey registry routes every cast group to its scene-ready story
     ['maerwynn_solmere', '09-valedorn-crown-crisis-dramatic-arcs.md'],
     ['rovan_iii', '10-sovereigns-and-imperial-houses-dramatic-arcs.md'],
     ['dragomir_vukovic', '11-regional-workers-and-civic-networks-dramatic-arcs.md'],
-    ['garrick_vane', '12-champions-and-historical-legacies-dramatic-arcs.md']
+    ['garrick_vane', '12-champions-and-historical-legacies-dramatic-arcs.md'],
+    ['tavian_rusk', '29-the-wall-the-hearth-and-the-writ.md'],
+    ['arven_talm', '29-the-wall-the-hearth-and-the-writ.md'],
+    ['kerran_vale', '29-the-wall-the-hearth-and-the-writ.md']
   ];
   for (const [id, filename] of routes) {
     const journey = getExpandedCharacterJourney(id);
@@ -528,4 +531,19 @@ test('Volume XXVIII adds eight canon-bounded histories and exposes only compact,
   assert.match(relationships, /Supplementary Valedorn and civic character relationships — Volume XXVIII/);
   assert.match(arcBible, /Supplementary Valedorn character journeys — Volume XXVIII/);
   assert.match(voiceBible, /Additional voices — Volume XXVIII/);
+});
+
+
+test('Volume XXIX routes the new specialist histories without exposing author-only details as NPC memory', () => {
+  for (const id of ['tavian_rusk', 'arven_talm', 'kerran_vale', 'elenora_valemont']) {
+    const journey = getExpandedCharacterJourney(id);
+    assert.ok(journey);
+    assert.equal(journey.supplementalHistoryDocument, 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md');
+    const profile = getCharacterLiteraryProfile(id);
+    assert.ok(profile.relationshipLenses.length >= 2);
+    assert.ok(profile.arcStages.length >= 4);
+  }
+  const history = readFileSync(new URL('../manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md', import.meta.url), 'utf8');
+  assert.equal([...history.matchAll(/^## \d+\./gm)].length, 4);
+  assert.match(history, /private working copy remains known only through a credible evidence or confession path/i);
 });

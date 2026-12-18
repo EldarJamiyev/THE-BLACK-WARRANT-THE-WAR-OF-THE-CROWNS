@@ -1,6 +1,6 @@
 # Complete Ensemble Character Journeys — The Black Warrant
 
-**Status:** Canon-bounded expansion of the 104 journey-covered characters within the 110-profile cognitive registry. This document turns existing identities, public positions, recorded fears, red lines, rivalries, political goals and voice profiles into individual dramatic journeys. It does not manufacture missing childhoods, family relationships, secret crimes, deaths or campaign outcomes. Journey sequences are development mandates until written, continuity-checked and entered into the appropriate source.
+**Status:** Canon-bounded expansion of the 107 journey-covered characters within the 113-character cognitive registry, plus Vane Garamov's separate persistent-NPC profile. This document turns existing identities, public positions, recorded fears, red lines, rivalries, political goals and voice profiles into individual dramatic journeys. It does not manufacture missing childhoods, family relationships, secret crimes, deaths or campaign outcomes. Journey sequences are development mandates until written, continuity-checked and entered into the appropriate source.
 
 ## Expanded individual journey suite — 17 December 2026
 
@@ -10,7 +10,7 @@ The four-stage sequence retained in the original profile register is a minimum s
 
 ## 1. Coverage and narrative standard
 
-The current runtime population is **100 characters: 88 canonical character records plus 12 regional leaders**. The literary profile module now covers all 100 identities, while retaining Vane Garamov’s separate profile for his special persistent-NPC path. The 24 registered viewpoint chapters cover 21 distinct viewpoint characters and 312,729 recorded words; that is substantial coverage, not a claim that every NPC has a complete viewpoint manuscript.
+The current runtime population is **113 characters: 101 canonical character records plus 12 regional leaders**. The literary profile module now covers all 113 identities, while retaining Vane Garamov’s separate profile for his special persistent-NPC path. The 24 registered viewpoint chapters cover 21 distinct viewpoint characters and 312,729 recorded words; that is substantial coverage, not a claim that every NPC has a complete viewpoint manuscript.
 
 The existing principal and major journeys remain in [Character Journey Expansion](./character-journey-expansion.md) and the linked [viewpoint chapters](./chapters/README.md). The 82 additional profile journeys below close the previous runtime-literary coverage gap. The new test checks all 100 canonical and regional IDs against the literary profile registry.
 
@@ -2545,3 +2545,52 @@ The target is not to copy Game of Thrones characters or plot structures. It is t
 Seven linked supplements now turn the 105 current identity paths into more specific conditional campaign stories: [Household and Banner](./expanded-journeys/08-household-and-banner-dramatic-arcs.md), [Valedorn Crown Crisis](./expanded-journeys/09-valedorn-crown-crisis-dramatic-arcs.md), [Sovereigns and Imperial Houses](./expanded-journeys/10-sovereigns-and-imperial-houses-dramatic-arcs.md), [Regional Workers and Civic Networks](./expanded-journeys/11-regional-workers-and-civic-networks-dramatic-arcs.md), [Champions and Historical Legacies](./expanded-journeys/12-champions-and-historical-legacies-dramatic-arcs.md), [Winter Ledger and War of the Crowns](./expanded-journeys/13-winter-ledger-and-war-of-crowns-campaign-arcs.md), and [Relational Crucibles and Memory](./expanded-journeys/14-relational-crucibles-and-memory-arcs.md).
 
 The supplements add **23,956 words** of authored, player-contingent story material. They provide triggers, character-specific objectives, competing choices, material/legal/relational costs and required later memory. They preserve the current 110-profile cognitive registry plus Vane's separate persistent-NPC path. They do not create a viewpoint chapter for every journey path, invent unrecorded pre-game biography, decide the campaign or certify that every proposed branch is implemented. See the expanded-journeys master index for reading order and continuity gates.
+
+
+---
+
+## Volume XXIX — Three new independent journeys and one expanded dynastic arc
+
+The current runtime roster now includes three additional independent common-born characters. Their individual stories are authorial context and journey guidance, not automatic campaign memories.
+
+### Tavian Rusk — The Breach-Reader
+
+**Position:** Independent siege and counter-siege engineer based at Ironvein. **Established basis:** His Sallow Gallery surface-only inspection failed to test the foundation; a partial collapse injured apprentice Evin, who recovered. Tavian accepted responsibility and developed a four-load survey of the face, joints, foundation and load path.
+
+**Independent aim:** Make each structural certification specific about what was tested and what remains unknown.
+
+**Psychological pressure:** His caution prevents avoidable failure but can delay a decision when delay has its own cost.
+
+**Moral boundary:** He will not conceal a defect, certify an untested foundation or convert technical advice into a military order.
+
+**Journey sequence:** An active siege exposes uncertainty; the player chooses whether to commission and assign the four-load survey; Tavian reports measured limits; a later scene accounts for delay, cost and risk. His gameplay modifier is explicit, paid and limited to one active siege. It adds no troops and grants no command.
+
+### Arven Talm — The Hearth Voice
+
+**Position:** Common-born lay preacher and relief speaker in Lumenhold. **Established basis:** Raised by Beren and Sella Talm in a bakehouse and parish kitchen; his speech at the East Lantern Steps was repeated as a call to seize a relief store, and he publicly corrected the misunderstanding.
+
+**Independent aim:** Make relief appeals truthful, consent-led and specific about what an institution can deliver.
+
+**Psychological pressure:** He enjoys the attention that a powerful speech brings and fears that applause can become a substitute for consent.
+
+**Moral boundary:** No incitement, seizure, ordination claim, doctrine-making or representation of people who have not asked him to speak.
+
+**Journey sequence:** He is asked to name petitioners; a phrase is misrepeated; he chooses how to correct it; later scenes show who felt represented and who felt used.
+
+### Kerran Vale — The Iron Writ
+
+**Position:** Crown Custody Examiner in Valedorn. **Established basis:** Common-born copyist and bookbinder household; a prior review relied on an unobserved handover; Kerran retained a private working copy that is not proof of wrongdoing and is not known to others without a credible disclosure path.
+
+**Independent aim:** Make sealed transfers traceable while accounting lawfully for his own unregistered copy.
+
+**Psychological pressure:** He enforces a standard he once failed and can become controlling about access when questioned.
+
+**Moral boundary:** No warrants, judgements, guard command or protected-source disclosure. A custody gap remains a procedural gap until evidence establishes more.
+
+**Journey sequence:** The player decides how to preserve a disputed packet; access and custody offices negotiate their separate remits; Kerran must decide whether to disclose his copy; later trust changes only through the actual disclosure and review.
+
+### Queen Dowager Elenora Valemont — The Mother's Seat
+
+Elenora's existing journey is supplemented by a maternal-control arc. She genuinely loves Edric and will not betray his hereditary claim. Her protection can nevertheless become gatekeeping when she chooses which advisers reach him. The story tests whether she can restore his independent access to counsel without abandoning her own political argument. No Last Testament ruling, Elector vote, Church endorsement or succession outcome is predetermined.
+
+**Coverage boundary:** This volume adds three profiles and one deeper journey for an existing character. It does not create four full-length viewpoint manuscripts or claim that the new characters have already completed campaign arcs.

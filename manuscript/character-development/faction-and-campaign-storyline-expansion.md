@@ -276,3 +276,24 @@ The [Expanded Main Storyline Weave](./expanded-journeys/06-main-storyline-weave.
 The campaign architecture is now accompanied by [The Winter Ledger and the War of the Crowns](./expanded-journeys/13-winter-ledger-and-war-of-crowns-campaign-arcs.md), which expands the succession, supply, Compact, People's Rising, Veiled Debt, neutrality, river/sea, intelligence and escalation movements into conditional story packets with explicit branch costs and implementation contracts. [Relational Crucibles, Memory and Repair](./expanded-journeys/14-relational-crucibles-and-memory-arcs.md) connects those movements through specific multi-character scenes and directed aftermath.
 
 These supplements are campaign-authoring material, not additions to the pre-game historical chronicle, new fixed canon events or predetermined outcomes. The existing event, courier, relationship and memory systems remain authoritative. A branch is not complete until the selected choice changes real state and a later scene remembers it.
+
+
+---
+
+## Volume XXIX — The Wall, the Hearth and the Writ
+
+These four character lanes create additional pressure without adding a new sovereign faction or fixing the War of the Crowns.
+
+### Tavian Rusk — the engineering commission
+Tavian's four-load survey becomes available only at an active siege where the player explicitly assigns him and pays for the inspection. The report distinguishes face, joints, foundation and load path. It can improve the assigned side's engineering calculation after a readiness day, but it cannot add soldiers, materials, siege days or a guaranteed breach. The choice is between measured delay, a bounded inspection and proceeding with a known uncertainty.
+
+### Arven Talm — public speech and relief
+Arven's public influence is based on invitation, consent and the clarity of his claims. The three-stage chain asks who may be named, how he corrects a phrase that has been misrepeated and whether he will promise a relief quantity that has not been verified. Outcomes change public confidence, willingness to speak and the record of a petition; they do not create an automatic uprising, doctrine or new Church authority.
+
+### Kerran Vale — custody and the state
+Kerran's work intersects with the Crown Guard, High Justiciar and intelligence network without absorbing any of their authority. The chain tests whether the player preserves an original, records a disputed handover and allows an independent review of Kerran's own private copy. A procedural gap cannot become proof of forgery or treason by event text alone.
+
+### Queen Dowager Elenora — maternal access and dynastic politics
+Elenora's chain tests whether she can protect Edric's hereditary claim while allowing him to select counsel and hear arguments she distrusts. The player may encourage disclosure, a witnessed audience or independent counsel. No branch commits an Elector vote, proves wrongdoing by Isolde, decides the Last Testament or resolves the succession.
+
+The story lanes are intended to operate in the existing authored-event engine. Their follow-up events depend on the first choice and use the established relationship, chronicle and personal-consequence paths. They are not parallel quest systems.

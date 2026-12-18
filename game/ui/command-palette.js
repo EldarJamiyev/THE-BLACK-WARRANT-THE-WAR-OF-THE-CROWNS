@@ -16,6 +16,8 @@ const SOVEREIGN_COMMANDS = [
   { id: 'cmd_settlement', label: 'Open Current Settlement Hub', meta: 'Enter Keep / Garrison / Market', action: 'open-settlement' },
   { id: 'cmd_war_council', label: 'Convene Blackthorne War Council', meta: 'Roundtable · Aliya, Cedric, Lucien, Odran', action: 'open-council' },
   { id: 'cmd_muster_24h', label: 'Sound 24h Black Banner Muster (420 Arms)', meta: 'Military · Instant Frontier Readiness', action: 'muster-24h' },
+  { id: 'cmd_tavian_siege_attack', label: 'Assign Tavian Rusk to Attacking Siege Works', meta: 'Military · 240 SM · Four-load inspection; ready next day', action: 'assign-siege-engineer', target: 'attacker' },
+  { id: 'cmd_tavian_siege_defend', label: 'Assign Tavian Rusk to Defending Siege Works', meta: 'Military · 240 SM · Four-load inspection; ready next day', action: 'assign-siege-engineer', target: 'defender' },
   { id: 'cmd_mixer', label: 'Open 5-Bus Audio Mixer & 40-Track Chronicle', meta: 'Sound · Real Ambience & Soundtrack', action: 'open-mixer' },
   { id: 'cmd_quicksave', label: 'Quick Save Chronicle [F5]', meta: 'Local Storage · Autosave Slot', action: 'quick-save' },
   { id: 'cmd_quickload', label: 'Quick Load Latest Autosave [F9]', meta: 'Local Storage · Instant Restore', action: 'quick-load' },
@@ -293,6 +295,11 @@ export function createCommandPaletteController(getApp) {
       app.openWarCouncilModal?.();
     } else if (item.action === 'open-mixer') {
       app.openAudioMixerModal?.();
+    } else if (item.action === 'assign-siege-engineer') {
+      const settlementId = app.sim?.state?.logistics?.activeSiege?.settlementId || app.sim?.state?.logistics?.playerParty?.locationId;
+      const result = app.sim?.enqueueCommand({ type: 'ASSIGN_SIEGE_ENGINEER', settlementId, engineerId: 'tavian_rusk', side: item.target || 'attacker' });
+      app.refreshHUD?.();
+      if (result?.message) app.showFeedback?.(result.message, result.ok ? 'gold' : 'red');
     } else if (item.action === 'muster-24h') {
       app.sim?.enqueueCommand({ type: 'MUSTER_BANNER', tier: '24h', targetTier: '24h' });
       app.refreshHUD?.();

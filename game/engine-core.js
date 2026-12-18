@@ -135,12 +135,6 @@ import {
   callAllyToWar,
   arePolitiesAtWar
 } from './territorial-engine.js';
-import {
-  ensureWarCouncilState,
-  summonVassalCommander,
-  issueMilitaryDirective,
-  tickWarCouncilDaily
-} from './war-council-engine.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
@@ -176,6 +170,7 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   RESPOND_TO_PACT: DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_ALERTS,
   BREACH_PACT: DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_ALERTS,
   START_SIEGE: DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_MAP | DIRTY_ALERTS,
+  ASSIGN_SIEGE_ENGINEER: DIRTY_LOGISTICS | DIRTY_CHRONICLE | DIRTY_MAP,
   ASSAULT_SIEGE: DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_MAP | DIRTY_ALERTS,
   LIFT_SIEGE: DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_ALERTS,
   RESOLVE_DILEMMA: DIRTY_ALL,
@@ -199,9 +194,7 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   APPLY_SUCCESSION: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE | DIRTY_MAP,
   CALL_ALLY_TO_WAR: DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE,
   ADJUST_OCCUPATION_GARRISON: DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_ECONOMY,
-  APPOINT_STEWARD: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP,
-  SUMMON_VASSAL_COMMANDER: DIRTY_POLITICS | DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_CHRONICLE,
-  ISSUE_MILITARY_DIRECTIVE: DIRTY_POLITICS | DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_CHRONICLE
+  APPOINT_STEWARD: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP
 });
 
 export const CAMPAIGN_ENDINGS = Object.freeze([
@@ -517,9 +510,7 @@ export class GameSimulation {
         activeTreaties: [],
         greybridgeRepaired: false,
         watchStationsFortified: 0,
-        lastCipherSweepDay: 0,
-        factionPostures: {},
-        polityActionLog: []
+        lastCipherSweepDay: 0
       },
       dynasty: createInitialDynastyState(),
       morality: {
@@ -1475,6 +1466,52 @@ export class GameSimulation {
         const res = this.resolveBattleAftermath(cmd.choiceId);
         commandApplied = Boolean(res.ok);
         feedback = res.message;
+        break;
+      }
+
+      case 'ASSIGN_SIEGE_ENGINEER': {
+        const settlementId = cmd.settlementId || cmd.locationId || s.logistics.activeSiege?.settlementId;
+        const siege = settlementId && s.logistics.activeSieges?.[settlementId];
+        const side = cmd.side === 'defender' ? 'defender' : 'attacker';
+        if (cmd.engineerId !== 'tavian_rusk') {
+          commandApplied = false;
+          feedback = 'Only Tavian Rusk can perform the registered four-load siege assignment.';
+          break;
+        }
+        if (!siege || siege.active === false) {
+          commandApplied = false;
+          feedback = 'Tavian Rusk can only be assigned to an active, named overland siege.';
+          break;
+        }
+        if (siege.engineerId) {
+          commandApplied = false;
+          feedback = `${siege.settlementName} already has an engineer assigned; complete or lift that siege before reassigning.`;
+          break;
+        }
+        const playerPolityId = s.logistics.playerParty?.polityId || 'garamov_domain';
+        const assignedPolityId = side === 'defender' ? siege.polityId : siege.attackerPolityId;
+        if (assignedPolityId !== playerPolityId) {
+          commandApplied = false;
+          feedback = `Tavian Rusk cannot be assigned to the opposing side at ${siege.settlementName}.`;
+          break;
+        }
+        const costSM = 240;
+        if ((s.economy.treasurySM || 0) < costSM) {
+          commandApplied = false;
+          feedback = `Tavian Rusk's four-load inspection requires ${costSM} SM.`;
+          break;
+        }
+        applyTreasuryDelta(s.economy, -costSM);
+        const assignedDay = Math.max(1, Math.floor(Number(s.meta?.totalDaysElapsed || 0)) + 1);
+        siege.engineerId = 'tavian_rusk';
+        siege.engineeringSide = side;
+        siege.engineerAssignedDay = assignedDay;
+        siege.engineerReadyDay = assignedDay + 1;
+        siege.engineerMethod = 'four_load_survey';
+        commandApplied = true;
+        feedback = `Tavian Rusk assigned to the ${side} at ${siege.settlementName} (-240 SM). His four-load inspection is ready from Campaign Day ${siege.engineerReadyDay}; it adds no troops and does not confer command.`;
+        this.logChronicle('Siege Engineering', feedback);
+        this.emit('stateChanged', s);
         break;
       }
 
@@ -2631,30 +2668,6 @@ export class GameSimulation {
         break;
       }
 
-      case 'SUMMON_VASSAL_COMMANDER': {
-        const res = summonVassalCommander(s, cmd.commanderId, { graph: this.graph });
-        commandApplied = Boolean(res.ok);
-        feedback = res.message || res.reason;
-        if (commandApplied) {
-          recalculateBudgetProjection(s.economy, s.logistics);
-          this.logChronicle('War Council', feedback);
-          this.markDirty(DIRTY_POLITICS | DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_CHRONICLE);
-        }
-        break;
-      }
-
-      case 'ISSUE_MILITARY_DIRECTIVE': {
-        const res = issueMilitaryDirective(s, cmd.directiveId, { graph: this.graph });
-        commandApplied = Boolean(res.ok);
-        feedback = res.message || res.reason;
-        if (commandApplied) {
-          recalculateBudgetProjection(s.economy, s.logistics);
-          this.logChronicle('War Council', feedback);
-          this.markDirty(DIRTY_POLITICS | DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_CHRONICLE);
-        }
-        break;
-      }
-
       default: {
         commandApplied = false;
         feedback = `Unsupported command type: ${cmd.type || 'UNKNOWN'}.`;
@@ -2891,7 +2904,7 @@ export class GameSimulation {
       const mods = this.getActiveSkillModifiers();
       const loc = this.graph.getNode(s.logistics.playerParty.locationId);
       const isMountain = loc ? ['mountain_keep', 'mountain_pass', 'glacier_peak', 'cliff_pass'].includes(loc.terrain) : true;
-      const logDaily = tickLogisticsDaily(s.logistics, s.economy, s.weather.isWinter, isMountain, mods, s);
+      const logDaily = tickLogisticsDaily(s.logistics, s.economy, s.weather.isWinter, isMountain, mods);
       for (const ev of logDaily.events) this.logChronicle('Supply', ev);
 
       const ecoEvents = tickEconomyDaily(s.economy, s.logistics, s.weather.isWinter, this.rng, s);
@@ -2940,13 +2953,6 @@ export class GameSimulation {
         this.emit('alert', { kind: 'dynasty', title: regencyTransition.message });
       }
       tickRegionalGeographyDaily(s, this.graph);
-      const wcDailyEvents = tickWarCouncilDaily(s);
-      for (const wcev of wcDailyEvents) {
-        this.logChronicle('War Council', wcev.text);
-        if (wcev.type === 'commander_arrived') {
-          this.emit('alert', { kind: 'military', title: wcev.text });
-        }
-      }
       const ambientIncident = tickCampaignWorldEvents(s);
       if (ambientIncident) this.logChronicle('World Development', ambientIncident.text);
       recalculateBudgetProjection(s.economy, s.logistics);
@@ -4161,13 +4167,6 @@ export class GameSimulation {
   importSnapshot(jsonStr) {
     const raw = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
     const expanded = expandSnapshotObject(raw);
-    const rawSchema = expanded?.meta?.schemaVersion;
-    if (rawSchema !== undefined && rawSchema !== null) {
-      const sv = Number(rawSchema);
-      if (!Number.isInteger(sv) || sv < 1 || sv > SAVE_SCHEMA_VERSION) {
-        throw new Error(`Unsupported save schema version (${rawSchema}); supported versions are 1–${SAVE_SCHEMA_VERSION}.`);
-      }
-    }
     const parsed = migrateSaveStateToV4(JSON.parse(JSON.stringify(expanded || {})), this.graph);
     if (!parsed || !parsed.meta || !parsed.logistics || !parsed.economy) {
       throw new Error('Invalid Black Warrant save archive.');
@@ -4365,7 +4364,6 @@ export class GameSimulation {
       : { lastKnownSightings: {}, anomalies: [], omniscientMapDebug: false };
     if (parsed.livingRealm) this.state.livingRealm = parsed.livingRealm;
     ensureTerritorialState(this.state, this.graph);
-    ensureWarCouncilState(this.state);
     this.state.eventEcosystem = ensureCampaignEventState(parsed);
     const baseExpansion = createInitialWorldExpansionState(this.state.meta.seed, this.graph);
     if (parsed.worldExpansion && typeof parsed.worldExpansion === 'object') {

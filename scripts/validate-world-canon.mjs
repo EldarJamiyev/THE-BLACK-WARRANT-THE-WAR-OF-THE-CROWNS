@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { STORY_CARDS, POLITIES, CANON_CHARACTERS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT } from "../game/canon-data.js";
 import { ALL_COGNITIVE_NPCS } from "../game/npc-dossiers.js";
 import { AUTONOMOUS_AGENT_PROFILES } from "../game/living-realm.js";
+import { INDEPENDENT_CAST_4 } from "../game/independent-cast.js";
 import { GREY_PENNON_COMPANY } from "../game/independent-companies.js";
 import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from "../game/world-gazetteer.js";
 import { getDefaultExpandedWorld, validateStrategicLocationGeography } from "../game/world-expansion.js";
@@ -234,15 +235,16 @@ for (const gf of fs.readdirSync("game").filter(f => f.endsWith(".js"))) {
 }
 
 const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
-if (!Array.isArray(ext548) || ext548.length !== 1009) fail("Expected 1,009 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
-if (CANON_EXTENDED_STORY_CARD_COUNT !== 1009 || CANON_TOTAL_STORY_CARD_COUNT !== 1019) fail("Canonical Story Card count constants must be 1,009 extended and 1,019 total.");
-if (CANON_CHARACTERS.length !== 98 || ALL_COGNITIVE_NPCS.length !== 110) fail("Expected 98 canonical characters and 110 unified cognitive profiles.");
-if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 110) fail("Unified cognitive character IDs must be unique.");
-if (AUTONOMOUS_AGENT_PROFILES.length !== 40 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 40) fail("Expected 40 unique autonomous Living Realm profiles.");
+if (!Array.isArray(ext548) || ext548.length !== 1015) fail("Expected 1,015 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
+if (CANON_EXTENDED_STORY_CARD_COUNT !== 1015 || CANON_TOTAL_STORY_CARD_COUNT !== 1025) fail("Canonical Story Card count constants must be 1,015 extended and 1,025 total.");
+if (CANON_CHARACTERS.length !== 101 || ALL_COGNITIVE_NPCS.length !== 113) fail("Expected 101 canonical characters and 113 unified cognitive profiles.");
+if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 113) fail("Unified cognitive character IDs must be unique.");
+if (AUTONOMOUS_AGENT_PROFILES.length !== 43 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 43) fail("Expected 43 unique autonomous Living Realm profiles.");
+if (INDEPENDENT_CAST_4.length !== 7 || new Set(INDEPENDENT_CAST_4.map(character => character.id)).size !== 7) fail("Expected seven unique approved independent characters (legacy export name retained).");
 if (GREY_PENNON_COMPANY.commanderId !== "berric_kest" || GREY_PENNON_COMPANY.contractMusterOfficerId !== "deren_kaust" || GREY_PENNON_COMPANY.hasFixedStandingStrength !== false) fail("Grey Pennon command and no-fixed-strength canon must remain under Berric Kest.");
 if (Object.hasOwn(GREY_PENNON_COMPANY, "enrolledPersonnel")) fail("Grey Pennon must not receive an invented permanent headcount.");
 if (!CANON_CHARACTERS.some(character => character.id === "berric_kest")) fail("Existing Grey Pennon commander Berric Kest must remain canonical.");
-for (const id of ["mara_venn", "rellan_quist", "savin_merrow", "deren_kaust"]) {
+for (const id of ["mara_venn", "rellan_quist", "savin_merrow", "deren_kaust", "tavian_rusk", "arven_talm", "kerran_vale"]) {
   if (!CANON_CHARACTERS.some(character => character.id === id)) fail("Missing approved canonical character: " + id);
   if (!AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === id)) fail("Missing approved autonomous profile: " + id);
 }
@@ -267,11 +269,11 @@ if (typeSet.size !== lowerTypeSet.size) {
   fail("Case-colliding Story Card types detected in adventure-USN2mtkSgpdm-story-cards-548.json");
 }
 storyCardBridge.loadExtendedCards(ext548);
-if (storyCardBridge.coreCount !== 10 || storyCardBridge.extendedCount !== 1009 || storyCardBridge.totalCount !== 1019) {
-  fail(`storyCardBridge counts mismatch: expected 10/1009/1019, got ${storyCardBridge.coreCount}/${storyCardBridge.extendedCount}/${storyCardBridge.totalCount}`);
+if (storyCardBridge.coreCount !== 10 || storyCardBridge.extendedCount !== 1015 || storyCardBridge.totalCount !== 1025) {
+  fail(`storyCardBridge counts mismatch: expected 10/1015/1025, got ${storyCardBridge.coreCount}/${storyCardBridge.extendedCount}/${storyCardBridge.totalCount}`);
 }
-if (!storyCardBridge.getCardById("SC-001") || !storyCardBridge.getCardById("SC-1009")) {
-  fail("storyCardBridge failed to resolve SC-001 or SC-1009");
+if (!storyCardBridge.getCardById("SC-001") || !storyCardBridge.getCardById("SC-1015")) {
+  fail("storyCardBridge failed to resolve SC-001 or SC-1015");
 }
 
 // Check World Map Territorial Scale, Geometric Partition & Canon Consistency
@@ -547,7 +549,7 @@ for (let r = 0; r < 4; r++) {
   }
 }
 
-pass("Exactly 10 Core Story Cards (game/canon-data.js) + 1,009 Extended Story Cards = 1,019 verified cards (normalized types, SC-001..SC-1009 indexed).");
+pass("Exactly 10 Core Story Cards (game/canon-data.js) + 1,015 Extended Story Cards = 1,025 verified cards (normalized types, SC-001..SC-1015 indexed).");
 pass("Unified 13-Polity registry, website open links, retrieval index, map, Atlas anchors, README, landing page, survey plate and CI are synchronized.");
 pass("240 original JPG/JPEG artworks (108 char + 123 loc + 9 fac) + 77 derived WebP variants, 95+ rich SVG portraits, 20 unique MPEG Layer III MP3s, and all pure-2D modules passed.");
 pass(`World partition verified: Steppe > Ashen > Garam > Ordel > Thornwald > Avarran, 12/12 required adjacencies, 0 Skeld mainland borders, ${GAZETTEER_LOCATIONS.length}/${GAZETTEER_LOCATIONS.length} settlements contained.`);
