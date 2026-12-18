@@ -504,6 +504,18 @@ export class TacticalBattleEngine {
     }
     this.battleEnemyName = options.enemyName || null;
     this.enemyCommanderName = options.enemyCommanderName || null;
+    const defaultEnemyComposition = { infantry: 0.34, heavyInfantry: 0.28, cavalry: 0.18, archers: 0.20 };
+    const requestedEnemyComposition = options.enemyComposition && typeof options.enemyComposition === 'object'
+      ? options.enemyComposition
+      : defaultEnemyComposition;
+    const enemyCompositionTotal = ['infantry', 'heavyInfantry', 'cavalry', 'archers']
+      .reduce((sum, key) => sum + Math.max(0, Number(requestedEnemyComposition[key]) || 0), 0);
+    this.enemyComposition = enemyCompositionTotal > 0
+      ? Object.fromEntries(['infantry', 'heavyInfantry', 'cavalry', 'archers'].map(key => [
+        key,
+        Math.max(0, Number(requestedEnemyComposition[key]) || 0) / enemyCompositionTotal
+      ]))
+      : defaultEnemyComposition;
     this.campaignId = options.campaignId || null;
     this.campaignStage = Number.isInteger(Number(options.campaignStage)) ? Number(options.campaignStage) : null;
     this.campaignCaptureOnDefeat = Boolean(options.campaignCaptureOnDefeat);
@@ -979,6 +991,10 @@ export class TacticalBattleEngine {
     ];
 
     const enemyBase = Math.round(s * (this.scenario.enemyCountScale || 1.6));
+    const enemyInfantry = Math.round(enemyBase * this.enemyComposition.infantry);
+    const enemyHeavy = Math.round(enemyBase * this.enemyComposition.heavyInfantry);
+    const enemyCavalry = Math.round(enemyBase * this.enemyComposition.cavalry);
+    const enemyArchers = Math.max(0, enemyBase - enemyInfantry - enemyHeavy - enemyCavalry);
     const supplyMult = this.enemyEncircled ? 0.55 : 1.0;
     const baseEnemyMorale = this.enemyEncircled ? 56 : 84;
     const starvingMult = this.siegeContext?.starvingDefenders ? 0.70 : 1.0;
@@ -991,22 +1007,22 @@ export class TacticalBattleEngine {
     const enemyUnits = [
       this.makeUnit({
         id: 'e_1', side: 'enemy', division: 1, name: `${enemyPrefix}Spear Frontline`,
-        type: 'infantry', policy: 'shield_front', men: Math.round(enemyBase * 0.34), x: 1120, y: 450, facing: Math.PI,
+        type: 'infantry', policy: 'shield_front', men: enemyInfantry, x: 1120, y: 450, facing: Math.PI,
         formation: 'shieldwall', attack: Math.round(16 * supplyMult), defense: Math.round(18 * supplyMult), speed: 48, morale: startMorale, stamina: (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 64 : 95
       }),
       this.makeUnit({
         id: 'e_2', side: 'enemy', division: 2, name: `${enemyPrefix}Assault Column`,
-        type: 'heavy_infantry', policy: 'charger', men: Math.round(enemyBase * 0.28), x: 1120, y: 565, facing: Math.PI,
+        type: 'heavy_infantry', policy: 'charger', men: enemyHeavy, x: 1120, y: 565, facing: Math.PI,
         formation: 'close', attack: Math.round(19 * supplyMult), defense: Math.round(15 * supplyMult), speed: 50, morale: startMorale, stamina: (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 62 : 95
       }),
       this.makeUnit({
         id: 'e_3', side: 'enemy', division: 3, name: `${enemyPrefix}Outrider Flankers`,
-        type: 'cavalry', policy: 'flanker', men: Math.round(enemyBase * 0.18), x: 1200, y: 290, facing: Math.PI,
+        type: 'cavalry', policy: 'flanker', men: enemyCavalry, x: 1200, y: 290, facing: Math.PI,
         formation: 'close', attack: Math.round(20 * supplyMult), defense: Math.round(13 * supplyMult), speed: 94, morale: Math.max(20, startMorale - 4), stamina: (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 60 : 95
       }),
       this.makeUnit({
         id: 'e_4', side: 'enemy', division: 4, name: `${enemyPrefix}Crossbow Skirmishers`,
-        type: 'archers', policy: 'kiter', men: Math.round(enemyBase * 0.20), x: 1260, y: 505, facing: Math.PI,
+        type: 'archers', policy: 'kiter', men: enemyArchers, x: 1260, y: 505, facing: Math.PI,
         formation: 'loose', attack: Math.round(15 * supplyMult), defense: Math.round(9 * supplyMult), speed: 54, morale: Math.max(20, startMorale - 6), stamina: (this.enemyEncircled || this.siegeContext?.starvingDefenders) ? 62 : 95, ammo: 18, maxAmmo: 18, fireAtWill: true
       })
     ];
