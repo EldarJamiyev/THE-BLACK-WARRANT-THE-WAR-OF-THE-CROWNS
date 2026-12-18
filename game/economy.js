@@ -467,7 +467,7 @@ export function executeEmergencyGrainOrder(economy, mode = 'frostgate_exchange',
  * Pure, non-mutating budget projection calculation.
  * Used by both compute30DayForecast() (without mutating live state) and recalculateBudgetProjection().
  */
-export function computeBudgetProjection(economy, logistics) {
+export function computeBudgetProjection(economy, logistics, academy = null) {
   const penalty = computeReservistLaborPenalty(logistics);
   const taxMult = (economy?.taxRatePct ?? 10) / 10;
   const tollMult = (economy?.cargoTollPct ?? 3) / 3;
@@ -491,6 +491,14 @@ export function computeBudgetProjection(economy, logistics) {
   );
 
   const reservistExtraSpend = penalty.called * 12;
+  // Academy campus upkeep is already covered by the canonical Black Banner
+  // operating allocation. Only active candidate instruction is incremental.
+  const academyTrainingPlaces = Array.isArray(academy?.candidates)
+    ? academy.candidates.filter(candidate => candidate?.status === 'training').length
+    : 0;
+  const academyTrainingWeeklySM = academyTrainingPlaces
+    * Math.max(0, Number(academy?.recruitment?.weeklyCostPerCandidateSM ?? 2));
+  const annualAcademyTrainingSM = Math.round(academyTrainingWeeklySM * 52);
   const annualSpending = Math.round(
     (spend.blackBanner ?? 40000) +
     (spend.domainForces ?? 26000) +
@@ -498,7 +506,8 @@ export function computeBudgetProjection(economy, logistics) {
     (spend.importsReserves ?? 21000) +
     (spend.civilCourts ?? 16000) +
     (spend.archivesDiplomacy ?? 9000) +
-    reservistExtraSpend
+    reservistExtraSpend +
+    annualAcademyTrainingSM
   );
 
   return {
@@ -507,6 +516,9 @@ export function computeBudgetProjection(economy, logistics) {
     weeklyLaborLossSM,
     annualReceipts,
     annualSpending,
+    annualAcademyTrainingSM,
+    academyTrainingPlaces,
+    academyTrainingWeeklySM,
     weeklyReceiptsSM: Math.round(annualReceipts / 52)
   };
 }
@@ -515,14 +527,17 @@ export function computeBudgetProjection(economy, logistics) {
  * Recalculate annual & weekly SM receipts and spending accounting for active reservist workforce penalty
  * and live ProvinceGraph trade corridor integrity.
  */
-export function recalculateBudgetProjection(economy, logistics) {
+export function recalculateBudgetProjection(economy, logistics, academy = null) {
   ensureCompletedBuildingIds(economy);
-  const proj = computeBudgetProjection(economy, logistics);
+  const proj = computeBudgetProjection(economy, logistics, academy);
   economy.activeLaborPenaltyPct = proj.penaltyPct;
   economy.weeklyLaborLossSM = proj.weeklyLaborLossSM;
   economy.annualReceiptsSM = proj.annualReceipts;
   economy.annualSpendingSM = proj.annualSpending;
   economy.weeklyReceiptsSM = proj.weeklyReceiptsSM;
+  economy.academyTrainingPlaces = proj.academyTrainingPlaces;
+  economy.academyTrainingWeeklySM = proj.academyTrainingWeeklySM;
+  economy.annualAcademyTrainingSM = proj.annualAcademyTrainingSM;
   return proj;
 }
 
