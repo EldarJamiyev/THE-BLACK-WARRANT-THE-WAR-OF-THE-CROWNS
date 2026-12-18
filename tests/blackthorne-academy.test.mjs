@@ -150,6 +150,21 @@ test('the Academy has a credible Domain-scale cohort capacity with role-based fa
   assert.match(overflow.message, /80-candidate/);
 });
 
+test('the Academy remains funded and maintained during empty training weeks', () => {
+  const academy = createInitialAcademyState();
+  const pulse = tickAcademyWeekly(academy, 100, 7);
+  assert.equal(pulse.ok, true);
+  assert.equal(pulse.costSM, 45);
+  assert.deepEqual(pulse.trainedCandidateIds, []);
+  assert.equal(academy.weeksOperated, 1);
+  assert.equal(academy.totalTrainingExpenditureSM, 45);
+  const unpaid = tickAcademyWeekly(academy, 0, 14);
+  assert.equal(unpaid.ok, false);
+  assert.equal(unpaid.requiredSM, 45);
+  assert.equal(academy.weeksOperated, 1);
+  assert.equal(academy.totalTrainingExpenditureSM, 45);
+});
+
 test('Academy training pauses without funding and never manufactures sworn strength', () => {
   const academy = createInitialAcademyState();
   const enrolled = enrollAcademyCandidate(academy, { name: 'Beren Vale', rng: () => 0.25 });
