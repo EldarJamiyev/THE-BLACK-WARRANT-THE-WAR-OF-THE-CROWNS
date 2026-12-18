@@ -162,6 +162,8 @@ export function createInitialAcademyState() {
     lastTrainingDay: 0,
     totalTrainingExpenditureSM: 0,
     totalOperatingExpenditureSM: 0,
+    // Actual funded instruction debits since the last monthly cash reconciliation.
+    trainingCashDebitedSinceMonthlyReconciliationSM: 0,
     lastWeeklyCostSM: 0,
     lastWeeklyOperatingCostSM: 0
   };
@@ -189,6 +191,10 @@ export function ensureAcademyState(state) {
   academy.weeksOperated = Math.max(0, Math.floor(Number(academy.weeksOperated) || 0));
   academy.totalTrainingExpenditureSM = Math.max(0, Math.floor(Number(academy.totalTrainingExpenditureSM) || 0));
   academy.totalOperatingExpenditureSM = Math.max(0, Math.floor(Number(academy.totalOperatingExpenditureSM) || 0));
+  academy.trainingCashDebitedSinceMonthlyReconciliationSM = Math.max(
+    0,
+    Math.round(Number(academy.trainingCashDebitedSinceMonthlyReconciliationSM) || 0)
+  );
   academy.lastWeeklyCostSM = Math.max(0, Math.floor(Number(academy.lastWeeklyCostSM) || 0));
   academy.lastWeeklyOperatingCostSM = Math.max(0, Math.floor(Number(academy.lastWeeklyOperatingCostSM) || 0));
   for (const candidate of academy.candidates) {
