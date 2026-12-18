@@ -2674,27 +2674,40 @@ export function appendCausalEvent(state, graph, ev) {
   }
   const archKeys = Object.keys(lr.archivedCausalEventIndex);
   if (archKeys.length > 420) {
-    // Preserve every direct reference and every archived ancestor reachable from
-    // active causal events. The former 360-node traversal cutoff could stop before
-    // visiting a directly referenced rootCause, leaving a live event pointing to
-    // an evicted archive entry during long campaigns.
+    // Protect every direct reference from active events before following older
+    // ancestry. The former single 360-node walk could stop before processing
+    // later direct rootCauses, while an unbounded transitive walk could grow
+    // across the entire five-year event history. Keep direct references first,
+    // then retain only enough ancestors to reach a bounded protection target.
     const protectedIds = new Set();
     const stack = [];
     for (const activeEv of lr.causalEvents) {
-      if (activeEv?.causeEventId) stack.push(activeEv.causeEventId);
+      if (activeEv?.causeEventId) {
+        protectedIds.add(activeEv.causeEventId);
+        stack.push(activeEv.causeEventId);
+      }
       if (Array.isArray(activeEv?.rootCauses)) {
-        for (const rc of activeEv.rootCauses) stack.push(rc);
+        for (const rc of activeEv.rootCauses) {
+          if (!rc) continue;
+          protectedIds.add(rc);
+          stack.push(rc);
+        }
       }
     }
-    while (stack.length > 0) {
+    const protectionLimit = Math.max(360, protectedIds.size);
+    const visited = new Set();
+    while (stack.length > 0 && protectedIds.size < protectionLimit) {
       const refId = stack.pop();
-      if (!refId || protectedIds.has(refId)) continue;
-      protectedIds.add(refId);
+      if (!refId || visited.has(refId)) continue;
+      visited.add(refId);
       const arch = lr.archivedCausalEventIndex[refId];
       if (arch) {
-        if (arch.causeEventId) stack.push(arch.causeEventId);
-        if (Array.isArray(arch.rootCauses)) {
-          for (const rc of arch.rootCauses) stack.push(rc);
+        const ancestors = [arch.causeEventId, ...(Array.isArray(arch.rootCauses) ? arch.rootCauses : [])];
+        for (const ancestorId of ancestors) {
+          if (!ancestorId || visited.has(ancestorId)) continue;
+          protectedIds.add(ancestorId);
+          stack.push(ancestorId);
+          if (protectedIds.size >= protectionLimit) break;
         }
       }
     }
