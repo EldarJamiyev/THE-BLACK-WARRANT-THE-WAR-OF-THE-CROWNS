@@ -131,7 +131,16 @@ export function createInitialAcademyState() {
       facilities: ACADEMY_FACILITIES.map(item => ({ ...item, conditionPct: 100, operational: true })),
       staff: [
         { characterId: 'edran_thalen', office: 'First Preceptor', authority: 'instruction_and_certification' }
-      ]
+      ],
+      faculty: {
+        seniorCourtInstructorPosts: 10,
+        assistantArmsInstructorPosts: 20,
+        specialistInstructorPosts: 4,
+        candidateCapacity: 80,
+        seniorMentorRatio: '1 senior court instructor per 8 candidates',
+        assistantMentorRatio: '1 assistant arms instructor per 4 candidates',
+        specialistDisciplines: ['Mounted and ranged arms', 'Formation and tactical movement', 'Physical conditioning', 'Recovery and safe return']
+      }
     },
     headmaster: { ...ACADEMY_HEADMASTER, personality: [...ACADEMY_HEADMASTER.personality], canonBoundaries: [...ACADEMY_HEADMASTER.canonBoundaries] },
     openingRegister: {
@@ -139,7 +148,7 @@ export function createInitialAcademyState() {
       individualNamesReconstructed: false,
       note: 'The 1,000 sworn members present at Campaign Day 1 are established graduates of the Academy. Their historical individual rolls are not fabricated or backfilled by this addition.'
     },
-    recruitment: { maxConcurrentCandidates: 6, weeklyMaintenanceSM: 45, weeklyCostPerCandidateSM: 8, trainingGainPerWeek: 1.1 },
+    recruitment: { maxConcurrentCandidates: 80, weeklyMaintenanceSM: 45, weeklyCostPerCandidateSM: 2, trainingGainPerWeek: 2.5 },
     candidates: [],
     graduates: [],
     history: [{
@@ -167,6 +176,7 @@ export function ensureAcademyState(state) {
     ? academy.institution.facilities
     : base.institution.facilities;
   academy.institution.staff = Array.isArray(academy.institution.staff) ? academy.institution.staff : base.institution.staff;
+  academy.institution.faculty = { ...base.institution.faculty, ...(academy.institution.faculty || {}) };
   academy.headmaster = { ...base.headmaster, ...(academy.headmaster || {}) };
   academy.openingRegister = { ...base.openingRegister, ...(academy.openingRegister || {}) };
   academy.recruitment = { ...base.recruitment, ...(academy.recruitment || {}) };
