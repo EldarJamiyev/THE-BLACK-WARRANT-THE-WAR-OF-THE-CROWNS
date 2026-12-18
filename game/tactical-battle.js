@@ -1776,6 +1776,8 @@ export class TacticalBattleEngine {
       outcome: resolvedOutcome,
       scenarioId,
       enemyPolityId: this.enemyPolityId,
+      enemyName: this.battleEnemyName || this.scenario.enemyName || null,
+      enemyCommanderName: this.enemyCommanderName || null,
       campaignId: this.campaignId,
       campaignStage: this.campaignStage,
       campaignCaptureOnDefeat: this.campaignCaptureOnDefeat,
