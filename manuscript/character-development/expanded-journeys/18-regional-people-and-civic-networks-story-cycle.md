@@ -363,6 +363,9 @@ He visits the watch post and finds no mutiny, no secret order and no hero's spee
 
 ### 32. Mara Venn — The scale that would not settle
 
+**Character ID:** `mara_venn`  
+**Story:** Mara Venn — The scale that would not settle
+
 **Opening scene:** At Redmill's receiving table, Mara places the merchant's declared weight beside the receiving clerk's notation. The carrier disputes the tare and the millers ask for an immediate ruling. Mara will not mark the difference as theft.
 
 **Choice fork:** The player can order a witnessed re-weighing, publish a qualified shortfall or suspend the entry for review. The next scene follows the same measuring method with damp grain, where the technical issue is not resolved by a speech. The final scene asks Mara to publish a record that separates verified quantities from unresolved cause.
@@ -370,6 +373,9 @@ He visits the watch post and finds no mutiny, no secret order and no hero's spee
 **Carry-forward:** Preserve the original tally, the second measure, the witnesses and any correction. Household trust changes because people see whether the record was fair, not because Mara gives an eloquent speech. Mara may challenge an official decision but cannot speak for people who did not authorize her petition.
 
 ### 33. Rellan Quist — The receipt that never arrived
+
+**Character ID:** `rellan_quist`  
+**Story:** Rellan Quist — The receipt that never arrived
 
 **Opening scene:** A Blackfen warehouse expects a freight load but receives no carrier's receipt. Rellan has an order copy, a warehouse entry and a message from a boatman; none establishes where the cargo is.
 
@@ -379,6 +385,9 @@ He visits the watch post and finds no mutiny, no secret order and no hero's spee
 
 ### 34. Savin Merrow — Two witnesses, one copied date
 
+**Character ID:** `savin_merrow`  
+**Story:** Savin Merrow — Two witnesses, one copied date
+
 **Opening scene:** Two witnesses give different accounts of a river crossing dispute. Savin records each separately and labels which details are firsthand. A copyist then presents a transcript whose date differs from the original clerk's mark.
 
 **Choice fork:** The player may preserve both testimonies, seek an authenticated addendum or suspend the disputed copy from circulation. The last scene decides whether to publish both attributed versions, publish only corroborated passages or wait for the custody record to improve.
@@ -386,6 +395,9 @@ He visits the watch post and finds no mutiny, no secret order and no hero's spee
 **Carry-forward:** The archive must retain the identity of each source, the original wording, the copy, the custody gap and the unresolved points. A later official may know the account only if it is delivered to them. The story must not turn Savin into an omniscient chronicler or decide which witness lied.
 
 ### 35. Deren Kaust — The recommendation before the muster
+
+**Character ID:** `deren_kaust`  
+**Story:** Deren Kaust — The recommendation before the muster
 
 **Opening scene:** A freight consortium offers Grey Pennon escort work. The draft lacks a surveyed route, funded bond and confirmed provision schedule. Deren checks the latest dated company return and prepares a written risk assessment for Berric Kest, who remains the company commander and final contract authority. Grey Pennon has no fixed standing strength, so the scene uses no assumed headcount.
 
