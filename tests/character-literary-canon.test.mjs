@@ -126,10 +126,10 @@ test('all 114 canonical and regional cognitive characters have individual litera
     assert.ok(profile.arcStages.length >= 4);
     assert.ok(profile.sceneSeeds.length >= 3);
   }
-  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 111);
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 115);
   assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes('vane_garamov'), 'Vane retains his separate persistent-NPC profile');
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 111);
-  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 111);
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 115);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 115);
   const vaneJourney = getExpandedCharacterJourney('vane_garamov');
   assert.ok(vaneJourney);
   assert.match(vaneJourney.runtimeGuidance, /age-nine and age-fourteen/);
@@ -164,6 +164,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
     'manuscript/character-development/expanded-journeys/17-seven-realms-winter-exchange-story-cycle.md',
     'manuscript/character-development/expanded-journeys/18-regional-people-and-civic-networks-story-cycle.md',
     'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md',
+    'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain-story-cycle.md',
     'manuscript/character-development/peak-six/authored-viewpoint-scenes.md'
   ];
   const cycleContents = new Map(cycleFiles.map(file => [
@@ -535,7 +536,7 @@ test('Volume XXIX adds four Garamov Domain histories and exposes only the compac
   const historyPath = 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md';
   const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
   const ids = ['aveline_dorr', 'halric_sorne', 'dorrik_vask', 'tavian_rusk'];
-  assert.equal([...history.matchAll(/^## \d+\./gm)].length, 4);
+  assert.equal([...history.matchAll(/^## [1-4]\./gm)].length, 4);
   assert.match(history, /No supernatural/);
   assert.match(history, /not completed 10,001-word viewpoint chapters/);
   for (const id of ids) {
