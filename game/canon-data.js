@@ -2955,7 +2955,8 @@ export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
   rhela_taryn: 'assets/art/extended/steward-ordel.jpg',
   berric_kest: 'assets/art/extended/steward-marcher.jpg',
   tavren_sarven: 'assets/art/extended/steward-steppe.jpg',
-  edran_sarven: 'assets/art/extended/steward-steppe.jpg'
+  edran_sarven: 'assets/art/extended/steward-steppe.jpg',
+  edran_thalen: 'assets/art/extended/edran-thalen.svg'
 });
 
 for (const c of CANON_CHARACTERS) {
