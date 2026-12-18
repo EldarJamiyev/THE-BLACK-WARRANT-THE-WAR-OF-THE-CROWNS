@@ -343,8 +343,9 @@ test('Steppe campaign opens the formal war at Blackthorne before the Eastwind ma
     choiceId: steppeStage.choices[0].id
   });
   assert.equal(stageResult.ok, true);
-  const dynamics = sim.state.livingRealm.generatedTerritorialOverrides?.eastwind_beacon?.localDynamics;
-  assert.ok(dynamics, 'the expanded map holding needs its own persistent local simulation state');
+  const dynamics = sim.state.livingRealm.generatedTerritorialOverrides?.eastwind_beacon?.localDynamics
+    || sim.state.livingRealm.settlementStates?.eastwind_beacon;
+  assert.ok(dynamics, 'Eastwind Ridge must retain its consequence in the canonical or generated persistent local-state store');
   assert.equal(dynamics.name, 'Eastwind Ridge');
   assert.ok(dynamics.garrisonReadiness !== 80 || dynamics.unrest !== 12,
     'the authored stage must alter the actual Eastwind Ridge local state');
