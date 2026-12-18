@@ -14,6 +14,7 @@ import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
 import { createInitialPersistentNpcMemories, ensurePersistentNpcMemories } from './persistent-npc-memory.js';
 import { sealBilateralTreaty, tickActiveTreatiesDaily, breachTreaty } from './treaty-engine.js';
 import { createInitialTimelapseState, ensureTimelapseState, recordTimelapseKeyframe } from './timelapse.js';
+import { createInitialDeepReachState, ensureDeepReachState, tickDeepReachDaily, applyDeepReachOrder, validateDeepReachState } from './deep-reach.js';
 import { CHRONICLE_BOOK_META, CHRONICLE_SURVEY_SECTORS, HISTORICAL_MILESTONES_CODEX } from './chronicle-book.js';
 import { createSeededRng } from './world-scale-manifest.js';
 import { ProvinceGraph, PARTY_MARCH_PROFILES } from './province-graph.js';
@@ -194,7 +195,8 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   APPLY_SUCCESSION: DIRTY_POLITICS | DIRTY_NPC | DIRTY_CHRONICLE | DIRTY_MAP,
   CALL_ALLY_TO_WAR: DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE,
   ADJUST_OCCUPATION_GARRISON: DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_ECONOMY,
-  APPOINT_STEWARD: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP
+  APPOINT_STEWARD: DIRTY_ECONOMY | DIRTY_POLITICS | DIRTY_CHRONICLE | DIRTY_MAP,
+  DEEP_REACH_ORDER: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_NPC | DIRTY_CHRONICLE
 });
 
 export const CAMPAIGN_ENDINGS = Object.freeze([
@@ -583,6 +585,7 @@ export class GameSimulation {
       },
       livingRealm,
       worldExpansion,
+      deepReach: createInitialDeepReachState(),
       eventEcosystem: createInitialCampaignEventState()
     };
   }
@@ -2668,6 +2671,19 @@ export class GameSimulation {
         break;
       }
 
+      case 'DEEP_REACH_ORDER': {
+        s.deepReach = ensureDeepReachState(s.deepReach);
+        const result = applyDeepReachOrder(s.deepReach, cmd.order, {
+          playerCharacterId: s.meta.playerCharacterId,
+          day: (s.meta.totalDaysElapsed || 0) + 1,
+          logistics: s.logistics
+        });
+        commandApplied = Boolean(result.ok);
+        feedback = result.message;
+        if (result.ok) this.logChronicle('Deep Reach', result.message);
+        break;
+      }
+
       default: {
         commandApplied = false;
         feedback = `Unsupported command type: ${cmd.type || 'UNKNOWN'}.`;
@@ -2908,6 +2924,9 @@ export class GameSimulation {
       for (const ev of logDaily.events) this.logChronicle('Supply', ev);
 
       const ecoEvents = tickEconomyDaily(s.economy, s.logistics, s.weather.isWinter, this.rng, s);
+      s.deepReach = ensureDeepReachState(s.deepReach);
+      const deepReachEvents = tickDeepReachDaily(s.deepReach, { day: s.meta.totalDaysElapsed, season: s.weather.season, isWinter: s.weather.isWinter });
+      for (const event of deepReachEvents) this.logChronicle('Deep Reach', event);
       if ((mods.taxEfficiencyPct || 0) > 0) {
         const mintBonus = Math.round((mods.taxEfficiencyPct || 0) * 12);
         applyTreasuryDelta(s.economy, mintBonus);
@@ -3026,7 +3045,10 @@ export class GameSimulation {
   }
 
   validateInvariants() {
-    return validateSimulationInvariants(this.state, this.graph);
+    this.state.deepReach = ensureDeepReachState(this.state.deepReach);
+    const base = validateSimulationInvariants(this.state, this.graph);
+    const underworld = validateDeepReachState(this.state.deepReach);
+    return { ...base, ok: Boolean(base.ok && underworld.valid), errors: [...(base.errors || []), ...underworld.errors] };
   }
 
   stepPlayerMovementHourly() {

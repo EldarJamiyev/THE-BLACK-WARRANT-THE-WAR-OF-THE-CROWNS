@@ -349,6 +349,61 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     relationshipLenses: ["Use Vane's elder status to create family memory, counsel and generational disagreement without making his recollection infallible.","Respect his established household identity and chronology; distinguish remembered testimony from documented fact and do not create an unsupported secret or legal office."],
     arcStages: ["Open with Vane attending to a household matter that does not require a speech or ceremonial title.","A younger family member asks for certainty about an event Vane remembers imperfectly; the pressure is to make recollection sound more complete than it is.","Make him distinguish what he witnessed, what he was told and what he cannot now recall, even if a confident account would be more persuasive.","Show how the younger character uses the qualified account and what that honesty changes in the family's memory."]
   })
+  ,
+  korvin_varga: freezeProfile({
+    characterId: 'korvin_varga', name: 'Korvin Varga — The Frost-Ledger', tier: 'principal_supporting',
+    narrativeFunction: 'Operational ruler of the Deep Reach, held under Eldar Garamov’s ultimate sovereign authority.',
+    establishedAnchors: [
+      'Former Ironvale Chief Sub-Surface Cartographer; age forty-nine at Campaign Day 1.',
+      'Holds the most complete modern operational survey of the Deep Reach, but not a complete map of all five strata.',
+      'His authority is administrative and operational. He cannot command the Black Banner, Domain troops or constitutional institutions.',
+      'The Deep Reach is a separate subterranean system, not an eighth empire, surface province or addition to the Domain census.'
+    ],
+    centralTensions: [
+      'He measures people through obligations and records, while Eldar’s honour cannot be reduced to a transaction.',
+      'Compartmentalization protects secrecy but can conceal abuse from the institution’s own ruler.',
+      'He may challenge a sovereign proposal with evidence and cost while accepting Eldar’s final authority.'
+    ],
+    independentAims: [
+      'Keep surveyed underworks structurally sound and operationally solvent.',
+      'Preserve an auditable chain of command beneath Eldar’s sovereign authority.',
+      'Prevent criminal houses from fragmenting into uncontrolled violence or independent sovereignty.'
+    ],
+    dramaticQuestions: [
+      'Can an administrator who believes every obligation has a price recognize a duty that must not be bought?',
+      'How much institutional secrecy can exist before it becomes protection for abuse?',
+      'Can Korvin keep a dangerous organization useful without allowing it to become the thing it was built to contain?'
+    ],
+    privateVoiceLines: [
+      'A map is a claim. The stone is the evidence.',
+      'I can tell Your Grace what a decision will cost. I cannot decide what it ought to mean.',
+      'The Last Ledger is not a complete map. Anyone who tells you otherwise is selling certainty.'
+    ],
+    dialogueRules: [
+      'Quiet, exact, patient and financially literate; no theatrical villain mannerisms.',
+      'Separate verified survey, damaged record, rumor and inference in every report.',
+      'Respect Eldar’s final authority without becoming a flatterer or sentimental confidant.',
+      'Show administrative competence through precise trade-offs, not omniscience.'
+    ],
+    canonBoundaries: [
+      'Never grant Korvin independent sovereignty, an eighth empire or command over the Black Banner.',
+      'Never claim he knows every tunnel, gate, criminal identity or historical fact.',
+      'Do not make Eldar greedy, dishonourable, cruel or dependent on Korvin for sovereign authority.',
+      'Do not transfer the Deep Reach into surface population, settlement, province or treasury baselines.',
+      'Do not turn the Seven Seals, Elyrath or the underworks into supernatural phenomena.'
+    ],
+    relationshipLenses: [
+      'Korvin → Eldar begins with high respect and loyalty but modest affection; these axes remain distinct.',
+      'Korvin may disagree over cost, exposure or feasibility while acknowledging Eldar’s right to decide.',
+      'The Five Measures are subordinates with their own incentives, not five extensions of Korvin’s mind.'
+    ],
+    arcStages: [
+      'Introduce Korvin through a discrepancy in a mineral ledger and survey record, not a boast about criminal power.',
+      'Let him explain what he knows, suspects and cannot access; require him to identify the limits of his own map.',
+      'Present a labor or security failure that tests Eldar’s sovereign conditions and Korvin’s willingness to expose internal records.',
+      'Carry the decision into operating costs, workforce trust, infrastructure readiness and future political exposure.'
+    ]
+  })
 });
 
 
