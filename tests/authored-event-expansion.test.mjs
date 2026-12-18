@@ -18,9 +18,9 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 91,
-  military: 85,
-  economic: 82,
+  political: 94,
+  military: 91,
+  economic: 85,
   diplomatic: 63,
   social: 57,
   dynastic: 44,
