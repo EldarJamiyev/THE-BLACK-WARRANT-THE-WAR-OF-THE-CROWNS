@@ -1853,9 +1853,10 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
   for (let d = 0; d < 13; d++) {
     tickLogisticsDaily(pipeSim.state.logistics, pipeSim.state.economy, false);
   }
-  assert.equal(bb.permanentDeaths, 2, 'After 13 days, 1 sworn replacement must graduate from the canon pipeline');
-  assert.equal(bb.replacementsInductedTotal, 1);
-  assert.equal(bb.totalSworn, 998);
+  assert.equal(bb.permanentDeaths, 3, 'A vacancy remains until a Blackthorne Academy graduate passes every qualification and oath step');
+  assert.equal(bb.replacementsInductedTotal, 0, 'The retired automatic replacement timer must never create a sworn member');
+  assert.equal(bb.totalSworn, 997, 'The sworn roll must not refill without an Academy induction');
+  assert.equal(bb.replacementProgressDays, 13, 'The legacy counter now records open-vacancy duration only');
 
   // 4) 20 Multi-Part Branching Story Chains (4 original + 16 authored expansion arcs)
   const originalArcIds = new Set(['crimson_letter_conclave', 'shadow_cipher', 'seven_seals_inquiry', 'blackfen_winter_granary']);
