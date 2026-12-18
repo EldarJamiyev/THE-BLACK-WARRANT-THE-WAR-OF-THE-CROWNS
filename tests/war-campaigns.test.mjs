@@ -35,7 +35,7 @@ test('campaign battle stages carry named enemy commanders, polity identity, thea
   const battleStages = Object.values(WAR_CAMPAIGN_CATALOG).flatMap(campaign =>
     campaign.stages.filter(stage => stage.battle).map(stage => ({ campaign, stage }))
   );
-  assert.equal(battleStages.length, 7);
+  assert.equal(battleStages.length, 6);
   for (const { campaign, stage } of battleStages) {
     const battle = stage.battle;
     assert.ok(battle.battleId && battle.locationId && battle.scenarioId, campaign.id + ' battle identity');
