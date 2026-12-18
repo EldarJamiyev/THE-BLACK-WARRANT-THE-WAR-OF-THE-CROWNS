@@ -5427,11 +5427,11 @@ test('92. Authoritative 114-Character Capability Registry Consistency Across All
   assert.equal(summary.canonicalCount, 102);
   assert.equal(summary.regionalLeaderCount, 12);
   assert.equal(summary.overlapCount, 0);
-  assert.equal(summary.fullParleyCount, 109);
+  assert.equal(summary.fullParleyCount, 113);
   assert.ok(summary.autonomousAgentCount >= 18);
 
   const brain = new CognitiveNPCBrain(sim.state);
-  // Every single registered character (all 94 canonical + all 12 regional leaders) must resolve everywhere
+  // Every single registered character (all 102 canonical + all 12 regional leaders) must resolve everywhere
   for (const ch of ALL_COGNITIVE_NPCS) {
     assert.ok(getAuthoritativeCharacter(ch.id), `Missing authoritative record for ${ch.id}`);
     const caps = getCharacterCapabilities(ch.id, sim.state);
