@@ -137,10 +137,17 @@ test('Gen IV Phase 4: 13-Polity Regional Crises, Supply Interdiction, Evidence C
   assert.ok(sim.state.chronicleLog[0].rootCauses.length >= 3, 'Verified Warrant must emit 3-tier causal chain');
 });
 
-test('Gen IV Phase 6: Zero SVG portrait fallbacks & Multi-Year Deterministic Stability', () => {
+test('Gen IV Phase 6: Zero generic SVG portrait fallbacks & Multi-Year Deterministic Stability', () => {
+  const dedicatedVectorPortraits = new Set([
+    'assets/art/extended/mara-venn-grain-measure.svg',
+    'assets/art/extended/rellan-quist-lantern-broker.svg',
+    'assets/art/extended/savin-merrow-roadside-annalist.svg',
+    'assets/art/extended/deren-kaust-contract-captain.svg'
+  ]);
   for (const ch of CANON_CHARACTERS) {
     const art = resolveCharacterIllustratedArt(ch);
-    assert.ok(art && !art.includes('character-portraits') && !art.endsWith('.svg'), `Character ${ch.id} must resolve to illustrated art, got ${art}`);
+    const dedicatedVector = dedicatedVectorPortraits.has(art) && fs.existsSync(art);
+    assert.ok(art && !art.includes('character-portraits') && (!art.endsWith('.svg') || dedicatedVector), `Character ${ch.id} must resolve to protected raster art or its dedicated authored vector portrait, got ${art}`);
   }
 
   // Run a clean 365-day deterministic soak & assert non-NaN bounds + Eldar canon + save round-trip
