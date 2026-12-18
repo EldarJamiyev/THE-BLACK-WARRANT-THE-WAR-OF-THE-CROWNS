@@ -2,5 +2,9 @@
   "docs/CHARACTER_ARC_BIBLE.md": "c5f912e8b6c769b3edb15915dec42ae6ce6d53db",
   "docs/CHARACTER_LITERARY_AUDIT.md": "e903288e47926a115314a5af412dbcb23bf05f57",
   "docs/CHARACTER_RELATIONSHIP_MATRIX.md": "70f5aae7d6ab576ff23ff3449ccc9e790a2a7525",
-  "docs/CHARACTER_VOICE_GUIDE.md": "93b64659d579ac3fb395e0f6ea85e3dd0d7e32a8"
+  "docs/CHARACTER_VOICE_GUIDE.md": "93b64659d579ac3fb395e0f6ea85e3dd0d7e32a8",
+  "game/canon-data.js": "da2de01393a6861f9e3ade9fcd1c1661796afcdd",
+  "game/character-journey-weave.js": "99bbffad4085d6c36449bc5516f82b9069c513de",
+  "game/character-literary-canon.js": "4b2a8b913840dc42d4f6ce06c4e2c1fa5509e11a",
+  "game/governed-continent.js": "726d645693793e2c2d98d1767a20411f77b57521"
 }
