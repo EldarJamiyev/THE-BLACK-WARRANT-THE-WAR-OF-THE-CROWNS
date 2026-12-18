@@ -912,9 +912,38 @@ test('23. Unified 13-Polity Registry, 1,025-Card Reconciliation & Bidirectional 
     ...Object.values(LOCATION_112_ART_ASSETS),
     ...Object.values(artworkManifest.characters || {}).flatMap(entry => [entry.path, ...(entry.alternatePaths || [])]),
     ...Object.values(artworkManifest.locations || {}).flatMap(entry => [entry.path, ...(entry.alternatePaths || [])]),
-    ...Object.values(artworkManifest.factions || {}).flatMap(entry => [entry.path, ...(entry.alternatePaths || [])])
+    ...Object.values(artworkManifest.factions || {}).flatMap(entry => [entry.path, ...(entry.alternatePaths || [])]),
+    ...Object.values(artworkManifest.supplementalCharacterPortraits || {}).map(entry => entry.path)
   ]);
-  assert.equal(diskImgs.length, 241, 'All 240 manifested artwork records plus one declared alternate portrait are consolidated inside assets/art/{characters,locations,factions}');
+  const manifestArtEntries = ['characters', 'locations', 'factions']
+    .flatMap(category => Object.values(artworkManifest[category] || {}));
+  const declaredAlternateArtPaths = manifestArtEntries.flatMap(entry => entry.alternatePaths || []);
+  const supplementalPortraits = Object.values(artworkManifest.supplementalCharacterPortraits || {});
+  const manifestedJpgPaths = [
+    ...manifestArtEntries.map(entry => entry.path),
+    ...declaredAlternateArtPaths,
+    ...supplementalPortraits.map(entry => entry.path)
+  ];
+  assert.equal(artworkManifest.totals.originalArtworks, 240, 'The protected original artwork baseline must remain 240');
+  assert.equal(
+    artworkManifest.totals.supplementalCharacterProfilePortraits,
+    supplementalPortraits.length,
+    'Manifest supplemental portrait total must match the declared profile portrait records'
+  );
+  assert.equal(
+    artworkManifest.totals.jpg,
+    manifestedJpgPaths.length,
+    'Manifest JPG total must equal primary category artwork, declared alternates and supplemental character portraits'
+  );
+  assert.equal(
+    diskImgs.length,
+    artworkManifest.totals.jpg,
+    'All manifested JPG artwork, declared alternate portraits and supplemental character profile portraits must exist on disk'
+  );
+  const diskImgPaths = new Set(diskImgs);
+  for (const manifestPath of manifestedJpgPaths) {
+    assert.ok(diskImgPaths.has(manifestPath), `Manifested artwork missing from disk: ${manifestPath}`);
+  }
   for (const dp of diskImgs) {
     assert.ok(allMappedPaths.has(dp), `Unused or unreferenced artwork on disk: ${dp}`);
   }
