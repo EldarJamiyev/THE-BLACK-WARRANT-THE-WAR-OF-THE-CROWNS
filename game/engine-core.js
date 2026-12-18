@@ -1714,6 +1714,11 @@ export class GameSimulation {
           break;
         }
         const eff = choice.effects || {};
+        if ((eff.treasurySM || 0) < 0 && s.economy.treasurySM + eff.treasurySM < 0) {
+          commandApplied = false;
+          feedback = `Insufficient treasury (${s.economy.treasurySM.toLocaleString()} SM available; ${Math.abs(eff.treasurySM).toLocaleString()} SM required).`;
+          break;
+        }
         let campaignBattlePayload = null;
         if (eff.warCampaignAction) {
           const campaignResult = applyWarCampaignStageAction(
@@ -1735,11 +1740,6 @@ export class GameSimulation {
           }
           campaignBattlePayload = campaignResult.battle || null;
           this.logChronicle('War Campaign', campaignResult.message);
-        }
-        if ((eff.treasurySM || 0) < 0 && s.economy.treasurySM + eff.treasurySM < 0) {
-          commandApplied = false;
-          feedback = `Insufficient treasury (${s.economy.treasurySM.toLocaleString()} SM available; ${Math.abs(eff.treasurySM).toLocaleString()} SM required).`;
-          break;
         }
         if (eff.treasurySM) s.economy.treasurySM = Math.max(0, s.economy.treasurySM + eff.treasurySM);
         if (eff.grainStoresT) {
