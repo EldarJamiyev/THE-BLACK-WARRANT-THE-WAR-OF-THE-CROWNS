@@ -193,7 +193,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
   assert.ok(cycleContents.get(vane.storyCycleDocument).includes('**Character ID:** ' + tick + 'vane_garamov' + tick));
   allIds.push('vane_garamov');
 
-  assert.equal(new Set(allIds).size, 114);
+  assert.equal(new Set(allIds).size, 115);
   assert.deepEqual([...allIds].sort(), [...CHARACTER_LITERARY_PROFILE_IDS].sort());
   const mainCycle = readFileSync(new URL('../manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md', import.meta.url), 'utf8');
   assert.match(mainCycle, /The Winter Ledger and the War of the Crowns/);
