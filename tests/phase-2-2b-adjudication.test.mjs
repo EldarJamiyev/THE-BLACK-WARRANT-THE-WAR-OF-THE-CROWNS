@@ -220,8 +220,8 @@ test('Phase 2.2B: every existing story chain and each authored branch prerequisi
   assert.equal(DILEMMA_EVENTS.length, 515, 'The canonical dilemma deck must include all 515 events.');
   assert.equal(
     DILEMMA_EVENTS.reduce((total, event) => total + event.choices.length, 0),
-    1_509,
-    'The canonical dilemma deck must include all 1,509 choices.'
+    1_545,
+    'The canonical dilemma deck must include all 1,545 choices.'
   );
   assert.equal(STORY_ARC_CHAINS.length, 25);
   const allEventIds = new Set(DILEMMA_EVENTS.map(event => event.id));
