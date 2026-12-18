@@ -16,7 +16,7 @@ Its three responsibilities are:
 2. Provide professional instruction for Domain military and security personnel—Wardens, engineers, signals staff, military surgeons, scouts and logistics specialists—without merging their establishments with the Black Banner.
 3. Preserve and improve Garamov martial knowledge: weapon practice, physical preparation, formation discipline, mountain movement, field judgment, equipment care and recovery.
 
-The Academy occupies a campus within **Blackthorne Ward**, not a newly invented town, fort, strategic settlement or addition to the surveyed Domain geography. Its training programme was organized alongside the Black Banner's formation and expanded with the Brotherhood over the following years. No exact founding year, inauguration day, construction contract, named battle or unrecorded founder's decree is assigned. The campus grew from existing Blackthorne facilities; the Seven Courts and specialist halls describe its institutional complex, not seven new forts.
+The Academy occupies a campus within **Blackthorne Ward**, not a newly invented town, fort, strategic settlement or addition to the surveyed Domain geography. Its training programme was organized alongside the Black Banner's formation and expanded with the Brotherhood over the following years. **The exact inauguration year and appointment date remain unassigned** until reconciled with the established Black Banner formation chronology. No construction contract, named battle or unrecorded founder's decree is assigned. The campus grew from existing Blackthorne facilities; the Seven Courts and specialist halls describe its institutional complex, not seven new forts.
 
 ## The opening register and the sworn Brotherhood
 
@@ -110,7 +110,7 @@ Every sworn Black Banner member must have **91/100 or higher in every recognized
 
 There is no average score, substitution, exception, honorary admission or offset. A candidate with 100 in eleven skills and 90 in one fails that examination. A 91 in all twelve is the minimum combat result. These are individual recruit qualification scores, not the 1,000-node sovereign mastery matrix, not Eldar's personal character attributes, not company bonuses, and not temporary equipment or formation modifiers.
 
-The combat examination is separate from review of discipline, judgment, integrity and the Founding Oath. Combat numbers alone do not establish trustworthiness or sworn membership.
+The conduct review is a separately recorded step after all twelve combat thresholds are met. Master Edran Thalen and an Independent Academy Standards Examiner record the candidate's integrity, discipline, judgment and unresolved warnings; a failed review blocks the Black Standard examination and oath. Honest difficulty during training is not misconduct. The subsequent combat examination is a distinct decision. Combat numbers alone do not establish trustworthiness or sworn membership.
 
 A passed candidate must freely swear the Black Banner Founding Oath—honour without vanity, strength without arrogance, loyalty without blindness, and victory without forgetting its cost. Only then may the candidate be entered into the sworn roll, and only when an authenticated vacancy exists.
 
