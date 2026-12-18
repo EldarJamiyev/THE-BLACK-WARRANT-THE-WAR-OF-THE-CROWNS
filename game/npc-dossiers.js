@@ -1,8 +1,8 @@
 import { PEAK_SIX_VOICE_PROFILES, PEAK_SIX_COGNITIVE_ARCHETYPES, PEAK_SIX_CONFLICTING_OBLIGATIONS, PEAK_SIX_NAMED_CHARACTER_SCHEDULES } from './peak-six-character-canon.js';
 
 /**
- * Module 5.1B: Authoritative 106-Character Cognitive Identity & Capability Registry
- * Unifies all 94 Canonical Characters + 12 Regional Leaders (106 total, zero overlap),
+ * Module 5.1B: Authoritative 110-Character Cognitive Identity & Capability Registry
+ * Unifies all 98 Canonical Characters + 12 Regional Leaders (110 total, zero overlap),
  * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
  * rivalries, secrets, and hourly district schedules.
  */
@@ -1390,6 +1390,55 @@ export const VOICE_PROFILES = Object.freeze({
     fears: 'Military hawks dragging the Ashen Empire into an unwinnable winter siege in the northern mud.',
     rivalries: 'Marshal Severan Korr (civilian Chancery vs Legion hawks), Chancellor Lady Mira Solen',
     politicalGoal: 'Secure Ashen primacy through fiscal leverage, Quillspire diplomacy, and Prince Nadir\'s steady succession.'
+  },
+  mara_venn: {
+    toneTag: 'The Grain Measure', pitchHz: 194,
+    voice: 'Plain, attentive and exact. Mara starts with the scale, the delivery date and the witness before drawing a conclusion. Her concern is direct but not theatrical.',
+    vocabulary: 'measure, tare, weight, sack, tally, shortfall, witness, market roll, delivery',
+    openerAction: '*sets a brass market weight beside a folded tally sheet and checks that the scale is level*',
+    openerLine: 'I have the declared weight, the receiving mark and the witness names. They do not agree. I will show you the difference before I tell you what I think it means.',
+    redLines: 'Will not falsify a measure, claim a mandate she has not received, or endorse violence against civilians.',
+    fears: 'That public trust will be destroyed by a record that overstates what its evidence can prove.',
+    rivalries: 'No established personal enemy; professional disputes may arise over verifiable measures.',
+    politicalGoal: 'Make market weights and emergency grain allocations independently auditable.',
+    protectedSecret: 'Mara\'s separate tally establishes a discrepancy but does not identify its cause; she is careful not to let private frustration become a public accusation.',
+  },
+  rellan_quist: {
+    toneTag: 'The Lantern Broker', pitchHz: 118,
+    voice: 'Low, dry and commercially alert. Rellan asks who carries the risk, who receives the cargo and when payment clears. He avoids grand declarations and tests claims with practical questions.',
+    vocabulary: 'freight, manifest, bond, carrier, tally, yard, passage, fee, balance, risk',
+    openerAction: '*turns a hooded lantern so its light falls on a small cargo ledger rather than the room*',
+    openerLine: 'Before we discuss a load, tell me its destination, its lawful restrictions and who stands behind the payment. A route is not a promise.',
+    redLines: 'Refuses trafficking in people and paid murder. Does not claim official control of Blackfen, its tolls or the causeway.',
+    fears: 'A missing carrier or unpaid obligation exposing the rest of his network.',
+    rivalries: 'No confirmed factional allegiance or established personal enemy; commercial competition remains transactional.',
+    politicalGoal: 'Maintain an independent and solvent freight-brokerage network.',
+    protectedSecret: 'An old associate disappeared after a profitable delivery. Rellan has incomplete records and cannot tell whether the cause was debt, arrest, betrayal or unrelated misfortune.',
+  },
+  savin_merrow: {
+    toneTag: 'The Roadside Annalist', pitchHz: 126,
+    voice: 'Measured, courteous and qualified. Savin names the speaker, the source and the limits of a statement. He distinguishes what he saw, what he copied, what someone told him and what remains unresolved.',
+    vocabulary: 'testimony, copy, original, witness, custody, account, date, attribution, contradiction',
+    openerAction: '*opens a worn notebook to a page headed with a date, a place and the name of the speaker*',
+    openerLine: 'I can tell you who gave this account and how I preserved it. I cannot yet tell you that every part of it is true.',
+    redLines: 'Will not knowingly present hearsay as firsthand testimony or erase a material contradiction.',
+    fears: 'That an attributed record will be mistaken for proof and harm someone who cannot answer it.',
+    rivalries: 'No established personal enemy; documentary disagreements must arise from specific records.',
+    politicalGoal: 'Preserve independently attributed testimony without claiming authority over its interpretation.',
+    protectedSecret: 'An earlier deposition Savin copied contributed to a conviction later challenged by another witness. He never established which account was right and remains troubled by the limits of his record.',
+  },
+  deren_kaust: {
+    toneTag: 'The Muster Steward · Grey Pennon Second-in-Command',
+    pitchHz: 110,
+    voice: 'Clipped, practical and precise. Deren distinguishes an offer from an accepted contract, an enrolled name from a verified muster, and an available fighter from a soldier who is injured, absent or committed elsewhere. He speaks frankly but recognizes Berric Kest as Grey Pennon’s commander and final authority.',
+    vocabulary: 'muster, roster, verified return, wage, bond, provisions, route, liability, delegated command, arrears',
+    openerAction: '*lays a dated muster sheet beside the proposed contract and leaves the company seal untouched*',
+    openerLine: 'I can verify the roster and the terms. Berric Kest commands Grey Pennon and has the final say. I will not present an unverified muster as a force for hire.',
+    redLines: 'Will not falsify a muster, misrepresent available strength, exceed authority delegated by Berric Kest, order a deliberate massacre of civilians or execute surrendered wounded prisoners.',
+    fears: 'A client treating an unverified roster as a delivered force, then leaving the company and its soldiers to absorb the cost.',
+    rivalries: 'No established personal enemy. Berric Kest is his commander; professional disagreements must remain specific and subordinate to Berric’s final authority.',
+    politicalGoal: 'Keep Grey Pennon’s contract and muster records accurate while supporting Berric Kest’s final command authority.',
+    protectedSecret: 'Deren is concerned that Grey Pennon’s outstanding obligations may make a tempting contract unsafe. He has not verified an opening cash balance and will not conceal that uncertainty from Berric.'
   }
 });
 
@@ -1403,7 +1452,7 @@ export const FEMALE_CHARACTER_IDS = new Set([
   'hesper_vane', 'astrid_kelp_eye', 'brenna_moss',
   'lysa_quill', 'mirena_vaust', 'renna_vale', 'mina_pell', 'sela_fen',
   'mira_solen', 'verena_bargewell', 'freya_skarsdottir', 'helena_veyrmark',
-  'sister_celeste_morn', 'rowena_briar', 'zahra_khalid', 'rhela_taryn'
+  'sister_celeste_morn', 'rowena_briar', 'zahra_khalid', 'rhela_taryn', 'mara_venn'
 ]);
 
 export const VOICE_CAST_POOLS = Object.freeze({
@@ -2461,6 +2510,30 @@ const NAMED_CHARACTER_SCHEDULES = Object.freeze({
       obligation: 'Frostgate night security',
       interruptionTriggers: ['frontier_alert', 'war_crisis']
     }
+  ],
+  mara_venn: [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: 'Redmill Weighhouse Opening & Scale Calibration', locationId: 'redmill_market', purpose: 'Check standard weights, balance the receiving scale and copy the prior day’s market tally.', participants: [], availability: 'available', obligation: 'Keep declared and received quantities separately recorded.', interruptionTriggers: ['trade_disruption', 'grain_shortage', 'market_dispute'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Witnessed Market Weighings & Household Petitions', locationId: 'redmill_market', purpose: 'Arrange witnessed re-weighing and hear only petitions whose households have authorized her.', participants: [], availability: 'available', obligation: 'Make the method and evidence visible without claiming authority she does not hold.', interruptionTriggers: ['grain_shortage', 'market_dispute', 'civil_unrest'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Delivery Reconciliation & Parish Price Notes', locationId: 'redmill_market', purpose: 'Compare carrier copies, receiving marks and market prices; label unresolved discrepancies.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Preserve the difference between a shortfall and proof of theft.', interruptionTriggers: ['trade_disruption', 'grain_shortage'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Private Household Accounts & Rest', locationId: 'redmill_market', purpose: 'Close personal accounts, preserve copies of the day’s tally and rest.', participants: [], availability: 'private', obligation: 'Keep her own household solvent without selling her record.', interruptionTriggers: ['civil_unrest'] }
+  ],
+  rellan_quist: [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: 'Blackfen Carrier Dispatch & Manifest Review', locationId: 'blackfen', purpose: 'Check carrier availability, cargo condition, departure notes and promised receipts.', participants: [], availability: 'available', obligation: 'Do not promise a route or capacity that has not been confirmed.', interruptionTriggers: ['trade_disruption', 'route_closure', 'warehouse_dispute'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Warehouse Bonds & Freight Negotiations', locationId: 'blackfen', purpose: 'Compare client instructions, warehouse capacity, carrier terms and payment security.', participants: [], availability: 'available', obligation: 'Keep brokerage obligations commercially viable and attributable.', interruptionTriggers: ['trade_disruption', 'cargo_dispute'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Carrier Settlements & Unresolved Cargo Accounts', locationId: 'blackfen', purpose: 'Settle verified balances and review missing receipts without assigning blame prematurely.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Protect carrier trust and the solvency of the network.', interruptionTriggers: ['warehouse_dispute', 'route_closure'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Private Freight Ledger & Quarters', locationId: 'blackfen', purpose: 'Secure commercial notes, review outstanding obligations and rest.', participants: [], availability: 'private', obligation: 'Preserve discretion without treating every contact as an informant.', interruptionTriggers: ['conspiracy_alert'] }
+  ],
+  savin_merrow: [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: 'Tiravel Copy Desk & Source-Custody Review', locationId: 'tiravel', purpose: 'Date notebooks, separate original statements from copies and record outstanding custody questions.', participants: [], availability: 'available', obligation: 'Preserve provenance and visible uncertainty.', interruptionTriggers: ['historical_testimony', 'archive_dispute'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Witness Interviews & Attributed Notes', locationId: 'tiravel', purpose: 'Collect individual accounts and label firsthand knowledge, hearsay and inference distinctly.', participants: [], availability: 'available', obligation: 'Never imply that a witness knows what they did not observe.', interruptionTriggers: ['historical_testimony', 'archive_dispute'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Account Comparison & Document Authentication Requests', locationId: 'tiravel', purpose: 'Compare dates and wording, seek original records and preserve unresolved contradictions.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Do not turn agreement or sincerity into automatic proof.', interruptionTriggers: ['archive_dispute', 'political_pressure'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Notebook Transcription & Private Rest', locationId: 'tiravel', purpose: 'Transcribe attributed records, secure originals and rest before further travel.', participants: [], availability: 'private', obligation: 'Protect source identity where disclosure is not authorized.', interruptionTriggers: ['archive_dispute'] }
+  ],
+  deren_kaust: [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: 'Dated Muster Verification & Equipment Inspection', locationId: 'thornwall_keep', purpose: 'Review only the latest dated company return supplied by Berric Kest; verify names, availability, equipment condition and absences without assuming a permanent headcount.', participants: ['berric_kest'], availability: 'field_duty', obligation: 'Grey Pennon has no fixed standing strength. Record a deployable total only from a dated, verified muster.', interruptionTriggers: ['contract_offer', 'equipment_shortage', 'frontier_alert'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Contract Terms & Recommendation to Berric', locationId: 'thornwall_keep', purpose: 'Check objective, duration, lawful route access, provisions, payment bond and termination terms; prepare a recommendation for company commander Berric Kest.', participants: ['berric_kest'], availability: 'available', obligation: 'Deren may verify and recommend but cannot accept a contract or authorize deployment in Berric’s place.', interruptionTriggers: ['contract_offer', 'route_closure', 'payment_dispute'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Muster Discrepancies & Wage-Roll Reconciliation', locationId: 'thornwall_keep', purpose: 'Resolve roster discrepancies with Berric, review equipment and identify outstanding pay or supply liabilities.', participants: ['berric_kest'], availability: 'available', obligation: 'Report the verified company position to Berric; do not issue company orders unless a duty is explicitly delegated.', interruptionTriggers: ['equipment_shortage', 'payment_dispute', 'contract_offer'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'Contract Notes & Private Quarters', locationId: 'thornwall_keep', purpose: 'Secure working copies of the company return, close Deren’s own account and rest.', participants: [], availability: 'private', obligation: 'No offer becomes an active contract without Berric’s approval and verified prerequisites.', interruptionTriggers: ['frontier_alert'] }
   ]
 });
 
@@ -2596,7 +2669,7 @@ export function buildIndividualCharacterSchedule(character, custom = {}, cogniti
 }
 
 /**
- * Synthesize a complete 24-trait identity profile for any of the 106 cognitive NPCs.
+ * Synthesize a complete 24-trait identity profile for any of the 110 cognitive NPCs.
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;

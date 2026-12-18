@@ -68,7 +68,7 @@ test("proposed identities and exact quotation text are traceable to proposal rec
 
 test("rejected submissions have not leaked into Story Cards or structured runtime canon", () => {
   assert.ok(Array.isArray(cards));
-  assert.equal(cards.length, 1000, "The extended Story Card export must remain at its current 1,000-entry cap.");
+  assert.equal(cards.length, 1009, "The extended Story Card export must remain at its current 1,009-entry export.");
 
   const canonicalRecords = `${cardsText}\n${runtimeCanon}\n${politicalRegistry}`;
   for (const name of expectedNames) {

@@ -1,7 +1,7 @@
 /**
- * Module 1B (v2.1): Full 1,000-Card Extended Story Card Bridge & Survey Index
- * Ingests and indexes all 1,000 Story Cards from adventure-USN2mtkSgpdm-story-cards-548.json
- * alongside the 10 Constitutional Core Story Cards (Precedence Tier 1, 1,010 total).
+ * Module 1B (v2.1): Full 1,009-Card Extended Story Card Bridge & Survey Index
+ * Ingests and indexes all 1,009 Story Cards from adventure-USN2mtkSgpdm-story-cards-548.json
+ * alongside the 10 Constitutional Core Story Cards (Precedence Tier 1, 1,019 total).
  * Works 100% statically in browsers (GitHub Pages) and in headless Node tests.
  */
 
@@ -121,7 +121,7 @@ export function getCardExcerpt(cardOrText, query = '', maxChars = DEFAULT_CARD_E
 }
 
 export const STORY_CARD_CATEGORY_LABELS = Object.freeze({
-  all: 'All 1,000',
+  all: 'All 1,009',
   pillar: '121 Pillars (P-001–P-121)',
   gateway: 'Gateways & Crossings (G-01–G-14)',
   survey: 'Survey Ledgers & Sheets',
@@ -427,8 +427,8 @@ export class StoryCardBridge {
   }
 
   /**
-   * Load the 1,000-card JSON from a static relative URL in the browser (or Node fallback).
-   * Idempotent and concurrency-safe: once the 1,000-card archive is loaded, subsequent calls
+   * Load the 1,009-card JSON from a static relative URL in the browser (or Node fallback).
+   * Idempotent and concurrency-safe: once the 1,009-card archive is loaded, subsequent calls
    * return immediately without re-fetching or rebuilding the inverted index.
    */
   async loadFromStaticJSON(url = './adventure-USN2mtkSgpdm-story-cards-548.json', options = {}) {
@@ -665,7 +665,7 @@ export class StoryCardBridge {
   }
 
   /**
-   * Search across the 1,000 extended Story Cards (and optionally the 10 Core Cards).
+   * Search across the 1,009 extended Story Cards (and optionally the 10 Core Cards).
    */
   searchCards({ query = '', category = 'all', includeCore = false, limit = 55 } = {}) {
     const q = String(query || '').trim().toLowerCase();

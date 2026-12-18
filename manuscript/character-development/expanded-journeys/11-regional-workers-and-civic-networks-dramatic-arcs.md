@@ -190,6 +190,33 @@ Every scene should begin with a physical condition—water, stone, a scale, a le
 
 **Consequence:** The watch record shows who served, when relief arrived, who paid and what territory remained observed. Sorin's refusal to abandon scouts is a boundary, not a claim that his crews never become tired.
 
+
+## 32. Mara Venn — The measure must survive the market
+
+Mara's journey should stay at the scale of a market clerk's actual authority. Her work begins with a declared quantity, a receiving mark and a person willing to stand witness. The central pressure is not whether she can denounce a culprit, but whether she can keep public credibility while acknowledging that her tally does not prove motive. Let her organize a witnessed re-weighing, test the method against damp grain, and decide whether to publish a qualified entry. A later scene must show whether the households who authorized her petition still trust her after she refuses to overstate the evidence.
+
+Her private need is a fair process ordinary buyers can use. Her contradiction is that frustration with official evasion can make her too quick to suspect intent. She has no elected office, speaks for no household without a mandate and does not command the People's Rising. A possible disagreement with Lysa Quill, Veyra Sorn or Countess Elsbeth must emerge through play and remain about the specific obligation at issue.
+
+## 33. Rellan Quist — The cost of a route
+
+Rellan's journey follows a freight obligation from offer to receipt. His network has finite carriers, warehouse space, cash and trust; he does not control Blackfen's causeway or toll bar. Begin with a cargo for which the expected receipt is missing. The evidence should allow delay, loading error, damaged goods and diversion as competing explanations. He must decide whether to advance money, demand a neutral inventory, move the next load to another carrier or close the account.
+
+His private need is independence without losing the people who make the network possible. His contradiction is that he treats obligations as negotiable but depends on personal trust when a manifest fails. He is not a Veiled Court operative. Any contact with Mina Pell, Mirelle Ashcombe, Torbjorn Saltbeard or Severic Nhal requires an actual introduction and a plausible information route.
+
+## 34. Savin Merrow — The account and the witness
+
+Savin's journey should show the work that separates testimony from a verdict. Two witnesses disagree about an incident at an Ordel crossing; a copied date then conflicts with the original clerk's mark. Savin preserves the accounts separately, records the custody gap and chooses whether to publish both with a visible qualification or delay until authentication improves. No branch should silently declare which witness is truthful.
+
+His private need is to preserve voices that official chronicles omit. His contradiction is that he wants publication to correct historical erasure but knows a copied account can cause harm. His earlier deposition remains a source of caution, not proof that he always judges correctly. Other characters know a statement only after a credible delivery or direct encounter.
+
+## 35. Deren Kaust — A recommendation is not a contract
+
+Deren's journey follows a client offer through muster review and a recommendation to Berric Kest. Berric remains Grey Pennon's company commander and final contract authority; Deren is the senior contract-and-muster officer and second-in-command. He checks what the company can verify, prepares options and reports the risks. He cannot sign or activate a contract in Berric's place.
+
+Grey Pennon has no fixed standing strength. It begins uncontracted, with no assumed opening headcount or cash balance. Every proposed deployment needs a dated, verified muster; no role may substitute a standing number for that evidence. Deren's first challenge is an escort offer without a surveyed route, funded bond or written provision schedule. He can request evidence, recommend a smaller scope or advise Berric to decline.
+
+The event chain must record the client's objective, duration, route and lawful access, the muster reference and date, equipment and recovery status, provisions, payment bond and termination terms. Deren's choice creates only a pending recommendation. Berric's approval is a separate authority decision; even then, deployment remains blocked until the conditions are verified. No Deren story outcome adds to the Marcher army, any imperial force or the Black Banner.
+
 ## Regional story acceptance gate
 
 Every regional episode must show the material system, the person whose livelihood depends on it, the authority responsible and the evidence that makes the decision possible. A road requires labour and inspection. A ship requires a hull and crew. A market requires actual goods. A hospital requires supplies and safe transport. A charter requires consent and enforcement.

@@ -134,6 +134,21 @@ function choiceFlag(arcId, stage, choiceIndex) {
   return `flag_authored_${arcId}_s${stage}_${CHOICE_SUFFIXES[choiceIndex]}`;
 }
 
+const malformedSeed = flatSeeds.find(({ row }) => !Array.isArray(row));
+if (malformedSeed) {
+  const economicIndex = malformedSeed.domain === 'economic' ? malformedSeed.index : -1;
+  const economicProbe = economicIndex >= 0 ? {
+    length: ECONOMIC_EVENT_SEEDS.length,
+    hasOwn: Object.prototype.hasOwnProperty.call(ECONOMIC_EVENT_SEEDS, economicIndex),
+    value: ECONOMIC_EVENT_SEEDS[economicIndex],
+    prototypeHasOwn: Object.prototype.hasOwnProperty.call(Array.prototype, economicIndex),
+    prototypeValue: Array.prototype[economicIndex],
+    mapIsNative: ECONOMIC_EVENT_SEEDS.map === Array.prototype.map,
+    keysAround: Object.keys(ECONOMIC_EVENT_SEEDS).filter(key => Number(key) >= economicIndex - 2 && Number(key) <= economicIndex + 2)
+  } : null;
+  throw new TypeError(`Authored event seed row must be an array: ${malformedSeed.domain}[${malformedSeed.index}] => ${JSON.stringify({ row: malformedSeed.row, economicProbe })}`);
+}
+
 const chains = new Map();
 for (const { row } of flatSeeds) {
   const [title, summary, npcId, location, scale, choiceLabels, arcId, arcTitle, stage] = row;
@@ -160,7 +175,7 @@ for (const chain of chains.values()) {
   }
 }
 
-function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage }) {
+function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta = null }) {
   const config = DOMAIN_CONFIG[domain];
   const choiceId = `${eventId}_${CHOICE_SUFFIXES[choiceIndex]}`;
   const effectProfile = config.effects[choiceIndex](scale);
@@ -199,6 +214,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
         salience: 0.78
       }]
     },
+    ...(companyDelta ? { independentCompanyDelta: companyDelta } : {}),
     ...(arcId && arcId.startsWith('war_') ? { warCampaignAction: { campaignId: arcId, stage, choiceIndex, choiceLabel } } : {}),
     chronicle: `${title}: ${choiceLabel}.`,
     ...(choiceFlagKey ? { setsFlag: choiceFlagKey } : {}),
@@ -239,7 +255,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
 }
 
 function buildAuthoredEvent(seed, expansionIndex) {
-  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null] = seed.row;
+  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null, companyDeltas = null] = seed.row;
   const domain = seed.domain;
   const config = DOMAIN_CONFIG[domain];
   if (!config) throw new Error(`Unknown authored event domain: ${domain}`);
@@ -266,7 +282,7 @@ function buildAuthoredEvent(seed, expansionIndex) {
     : Object.freeze([]);
 
   const choices = Object.freeze(choiceLabels.map((choiceLabel, choiceIndex) =>
-    buildAuthoredChoice({ domain, eventId: id, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage })
+    buildAuthoredChoice({ domain, eventId: id, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta: Array.isArray(companyDeltas) ? companyDeltas[choiceIndex] : null })
   ));
 
   return Object.freeze({

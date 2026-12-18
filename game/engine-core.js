@@ -297,7 +297,7 @@ function applyGeneratedAuthoredInstitutionDelta(state, graph, change, day) {
   const type = change.institutionType || 'court';
   const institution = dynamics.institutions[type] || (dynamics.institutions[type] = {
     type,
-    name: `${dynamics.name} ${String(type).replace(/_/g, ' ')}`,
+    name: `${change.settlementName || dynamics.name} ${String(type).replace(/_/g, ' ')}`,
     healthPct: 72,
     staffingPct: 72,
     pressureState: 'steady'
@@ -1858,9 +1858,8 @@ export class GameSimulation {
           const changes = Array.isArray(eff.settlementDelta) ? eff.settlementDelta : [eff.settlementDelta];
           for (const change of changes) {
             const settlement = change?.id
-              ? (CANON_SETTLEMENTS.some(item => item.id === change.id)
-                ? s.livingRealm.settlementStates?.[change.id]
-                : ensureGeneratedAuthoredSettlementDynamics(s, this.graph, change.id))
+              ? (s.livingRealm.settlementStates?.[change.id]
+                || ensureGeneratedAuthoredSettlementDynamics(s, this.graph, change.id))
               : null;
             if (!settlement) continue;
             const settlementBounds = {
@@ -1910,16 +1909,43 @@ export class GameSimulation {
           const change = eff.institutionDelta;
           const governance = s.livingRealm.governedContinent?.settlementGovernance?.[change.settlementId];
           if (governance) {
-            const institution = governance.institutions?.find(item => item.type === change.institutionType);
-            if (institution) {
-              for (const [deltaField, stateField] of [['healthPctDelta', 'healthPct'], ['staffingPctDelta', 'staffingPct']]) {
-                if (Number.isFinite(Number(change[deltaField]))) {
-                  institution[stateField] = Math.max(0, Math.min(100, Number(institution[stateField] ?? 0) + Number(change[deltaField])));
-                }
+            if (!Array.isArray(governance.institutions)) governance.institutions = [];
+            const institutionType = change.institutionType || 'court';
+            const settlementName = change.settlementName
+              || s.livingRealm.settlementStates?.[change.settlementId]?.name
+              || this.graph?.getNode?.(change.settlementId)?.name
+              || change.settlementId;
+            const institution = governance.institutions.find(item => item.type === institutionType)
+              || (() => {
+                const created = {
+                  type: institutionType,
+                  name: `${settlementName} ${String(institutionType).replace(/_/g, ' ')}`,
+                  healthPct: 72,
+                  staffingPct: 72,
+                  pressureState: 'steady'
+                };
+                governance.institutions.push(created);
+                return created;
+              })();
+            if (!String(institution.name || '').includes(settlementName)) {
+              institution.name = `${settlementName} ${String(institutionType).replace(/_/g, ' ')}`;
+            }
+            for (const [deltaField, stateField] of [['healthPctDelta', 'healthPct'], ['staffingPctDelta', 'staffingPct']]) {
+              if (Number.isFinite(Number(change[deltaField]))) {
+                institution[stateField] = Math.max(0, Math.min(100, Number(institution[stateField] ?? 72) + Number(change[deltaField])));
               }
-              institution.pressureState = institution.healthPct >= 72 ? 'steady' : institution.healthPct >= 48 ? 'strained' : 'imperiled';
-              institution.lastAffectedDay = (s.meta.totalDaysElapsed || 0) + 1;
-              institution.lastActorId = 'eldar_garamov';
+            }
+            institution.pressureState = institution.healthPct >= 72 ? 'steady' : institution.healthPct >= 48 ? 'strained' : 'imperiled';
+            institution.lastAffectedDay = (s.meta.totalDaysElapsed || 0) + 1;
+            institution.lastActorId = 'eldar_garamov';
+
+            // Keep the settlement-local record synchronized with its governed-continent registry.
+            const localDynamics = ensureGeneratedAuthoredSettlementDynamics(s, this.graph, change.settlementId);
+            if (localDynamics) {
+              if (!localDynamics.institutions || typeof localDynamics.institutions !== 'object') {
+                localDynamics.institutions = {};
+              }
+              localDynamics.institutions[institutionType] = institution;
             }
 
             const authorityFields = [
@@ -1971,6 +1997,29 @@ export class GameSimulation {
           }
         }
 
+        if (eff.independentCompanyDelta && s.livingRealm?.independentCompanies) {
+          const delta = eff.independentCompanyDelta;
+          const company = s.livingRealm.independentCompanies[delta.companyId];
+          if (company) {
+            if (['uncontracted', 'negotiating', 'contracted', 'suspended'].includes(delta.status)) company.status = delta.status;
+            if (typeof delta.lastDecision === 'string') company.lastDecision = delta.lastDecision;
+            if (Array.isArray(delta.activeContracts)) company.activeContracts = delta.activeContracts.map(item => ({ ...item }));
+            if (Array.isArray(delta.pendingOffers)) company.pendingOffers = delta.pendingOffers.map(item => ({ ...item }));
+            if (Array.isArray(delta.completedContracts)) {
+              const known = new Set((company.completedContracts || []).map(item => item.id));
+              company.completedContracts ||= [];
+              for (const item of delta.completedContracts) if (item?.id && !known.has(item.id)) company.completedContracts.push({ ...item });
+            }
+            if (delta.finance && typeof delta.finance === 'object') {
+              company.finances ||= {};
+              for (const key of ['contractedValueSM', 'receivedPaymentSM', 'outstandingPaymentSM']) {
+                const value = delta.finance[key];
+                if (value === null || (Number.isFinite(Number(value)) && Number(value) >= 0)) company.finances[key] = value === null ? null : Number(value);
+              }
+            }
+            company.lastDecisionDay = (s.meta?.totalDaysElapsed || 0) + 1;
+          }
+        }
         if (eff.npcGoalDelta && s.livingRealm?.npcAgents) {
           const delta = eff.npcGoalDelta;
           const goal = s.livingRealm.npcAgents[delta.id]?.goalStack?.find(item => item.id === delta.goalId);

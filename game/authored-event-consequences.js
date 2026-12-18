@@ -273,6 +273,7 @@ export function buildAuthoredEventConsequenceProfile({ domain, title, summary, l
     polityDelta: { id: polityId, ...delta.polity },
     institutionDelta: {
       settlementId: profile.settlementId,
+      settlementName: profile.settlementName,
       institutionType: delta.institution.type,
       healthPctDelta: delta.institution.healthPctDelta,
       staffingPctDelta: delta.institution.staffingPctDelta,
@@ -308,7 +309,12 @@ export function captureAuthoredEventOutcome(state, profile) {
     localEconomy: generatedDynamics.localEconomy
   } : null;
   const governance = livingRealm.governedContinent?.settlementGovernance?.[profile?.settlementId] || generatedGovernance;
-  const institution = governance?.institutions?.find(item => item.type === profile?.institutionType) || null;
+  const settlementInstitutions = Array.isArray(settlement?.institutions)
+    ? settlement.institutions
+    : Object.values(settlement?.institutions || {});
+  const institution = governance?.institutions?.find(item => item.type === profile?.institutionType)
+    || settlementInstitutions.find(item => item?.type === profile?.institutionType)
+    || null;
   const npcGoal = livingRealm.npcAgents?.[profile?.npcId]?.goalStack?.find(item => item.id === profile?.goalId) || null;
   const route = livingRealm.tradeRoutes?.find(item => item.id === profile?.routeId) || null;
   const outcome = {
