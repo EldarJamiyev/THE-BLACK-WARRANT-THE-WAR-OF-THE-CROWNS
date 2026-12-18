@@ -4385,6 +4385,9 @@ export class GameSimulation {
         }
       : { lastKnownSightings: {}, anomalies: [], omniscientMapDebug: false };
     if (parsed.livingRealm) this.state.livingRealm = parsed.livingRealm;
+    this.state.deepReach = parsed.deepReach && typeof parsed.deepReach === 'object'
+      ? ensureDeepReachState(JSON.parse(JSON.stringify(parsed.deepReach)))
+      : createInitialDeepReachState();
     ensureTerritorialState(this.state, this.graph);
     this.state.eventEcosystem = ensureCampaignEventState(parsed);
     const baseExpansion = createInitialWorldExpansionState(this.state.meta.seed, this.graph);

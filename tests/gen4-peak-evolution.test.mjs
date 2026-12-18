@@ -29,8 +29,9 @@ test('Gen IV Phase 1 (DEF-01..DEF-15): Zero duplicate Context Bar, WCAG contrast
   }, sim));
   assert.match(forecastHtml, /color:#f3e8d2/i, 'Forecast card must explicitly set high-contrast light ink color');
 
-  // DEF-05 & DEF-15: All 12 Left-Rail drawers have safe Alt hotkeys (no F11/F12) & all 11 Map Lenses have keys
-  assert.equal(LEFT_DRAWERS.length, 12);
+  // DEF-05 & DEF-15: All 13 Left-Rail drawers have safe Alt hotkeys (no F11/F12) & all 11 Map Lenses have keys
+  assert.equal(LEFT_DRAWERS.length, 13);
+  assert.ok(LEFT_DRAWERS.some(drawer => drawer.id === 'underworld'));
   for (const d of LEFT_DRAWERS) {
     assert.ok(d.hotkey && d.hotkey.startsWith('Alt+'), `Drawer ${d.id} must use browser-safe Alt hotkey, got ${d.hotkey}`);
   }

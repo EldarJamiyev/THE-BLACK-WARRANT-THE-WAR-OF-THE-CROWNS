@@ -114,6 +114,21 @@ test('campaign command queue initializes, records and executes sovereign Deep Re
   assert.deepEqual(sim.validateInvariants().errors, []);
 });
 
+test('Deep Reach state survives export/load and continues from the saved daily ledger', () => {
+  const simA = new GameSimulation({ seed: 20261218 });
+  const authorized = simA.enqueueCommand({ type: 'DEEP_REACH_ORDER', order: 'audit_ledgers' });
+  assert.equal(authorized.ok, true);
+  simA.stepDay(3);
+  const before = JSON.parse(JSON.stringify(simA.state.deepReach));
+  const snapshot = simA.exportSnapshot();
+  const simB = new GameSimulation({ seed: 20261218 });
+  assert.ok(simB.loadFromSnapshot(snapshot));
+  assert.deepEqual(simB.state.deepReach, before);
+  simA.stepDay(1);
+  simB.stepDay(1);
+  assert.deepEqual(simB.state.deepReach, simA.state.deepReach);
+});
+
 test('underground tactical specification is separate and disables surface formations', () => {
   const spec = mapDeepReachTacticalSpec('sunken_veins_mine_7');
   assert.equal(spec.isUnderground, true);

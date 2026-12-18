@@ -113,12 +113,106 @@ const DOMAIN_CONFIG = Object.freeze({
   }
 });
 
+function withDomainOperationDeltas(rows, stream, characterId, byStage) {
+  return rows.map(row => {
+    const stage = Number(row[8] || 0);
+    const choices = byStage[stage];
+    if (!choices) return row;
+    const extended = [...row];
+    while (extended.length < 11) extended.push(null);
+    extended[11] = choices.map(choice => ({
+      stream,
+      characterId,
+      counters: choice.counters,
+      summary: choice.summary
+    }));
+    return extended;
+  });
+}
+
+const GARAMOV_CIVIC_WITH_OPERATIONS = withDomainOperationDeltas(
+  GARAMOV_FOUR_SOCIAL_EVENT_SEEDS, 'civic', 'aveline_dorr', {
+    1: [
+      { counters:{auditedContributionSchedules:1}, summary:'A household-specific contribution schedule is recorded for review.' },
+      { counters:{provisionalContributionPlans:1}, summary:'A provisional contribution plan is recorded pending review.' },
+      { counters:{coerciveRequisitions:1}, summary:'A blanket contribution route is recorded with its coercive cost visible.' }
+    ],
+    2: [
+      { counters:{seedSafeguards:1}, summary:'A verified seed reserve safeguard is added to the contribution record.' },
+      { counters:{compensationPlans:1}, summary:'A smaller in-kind contribution and review are recorded.' },
+      { counters:{unreviewedContributionOrders:1}, summary:'A disputed reserve is collected before independent review.' }
+    ],
+    3: [
+      { counters:{appealRoutes:1}, summary:'A published petition review and appeal route is recorded.' },
+      { counters:{appealRoutes:1}, summary:'Local review is retained with referral to the High Court.' },
+      { counters:{unreviewedContributionOrders:1}, summary:'The register is closed without a further administrative appeal route.' }
+    ]
+  }
+);
+const GARAMOV_COURT_WITH_OPERATIONS = withDomainOperationDeltas(
+  GARAMOV_FOUR_POLITICAL_EVENT_SEEDS, 'court', 'halric_sorne', {
+    1: [
+      { counters:{customaryClaimsReviewed:1}, summary:'The customary claim enters a reasoned High Court review.' },
+      { counters:{temporaryAccessOrders:1}, summary:'Temporary shared access is ordered pending inspection.' },
+      { counters:{routeClosureOrders:1}, summary:'The disputed route is closed pending a later hearing.' }
+    ],
+    2: [
+      { counters:{independentSurveys:1}, summary:'An independent boundary inspection is commissioned.' },
+      { counters:{witnessHearings:1}, summary:'Witness testimony is heard and disagreement remains visible.' },
+      { counters:{proceduralFindings:1}, summary:'A narrow finding is entered while documentary uncertainty remains.' }
+    ],
+    3: [
+      { counters:{reasonedPrecedents:1}, summary:'A reasoned precedent defines passage, timing and review.' },
+      { counters:{compensationJudgements:1}, summary:'A controlled arrangement includes a funded alternative route.' },
+      { counters:{emergencyRestrictions:1}, summary:'A restrictive security remedy is recorded for later review.' }
+    ]
+  }
+);
+const GARAMOV_INDUSTRY_WITH_OPERATIONS = withDomainOperationDeltas(
+  GARAMOV_FOUR_ECONOMIC_EVENT_SEEDS, 'industry', 'dorrik_vask', {
+    1: [
+      { counters:{galleryInspections:1,protectiveClosures:1}, summary:'An inspection is commissioned and the affected gallery is suspended.' },
+      { counters:{continuedExtractionOrders:1}, summary:'Limited extraction continues under temporary supports.' },
+      { counters:{continuedExtractionOrders:1,productionPressureOrders:1}, summary:'Production continues while structural questions remain unresolved.' }
+    ],
+    2: [
+      { counters:{repairPrograms:1}, summary:'Staged repair and temporary wage arrangements are recorded.' },
+      { counters:{alternativeWorkPlans:1}, summary:'Available surface and repair work is scheduled.' },
+      { counters:{productionPressureOrders:1}, summary:'An accelerated output order is recorded without a funded repair settlement.' }
+    ],
+    3: [
+      { counters:{safetyCertifications:1}, summary:'Independent inspection and a dated follow-up are required before reopening.' },
+      { counters:{guildArbitrations:1}, summary:'A staged reopening uses joint guild and Domain inspection records.' },
+      { counters:{emergencyOutputOrders:1}, summary:'Full output is restored on guild assurance before review is complete.' }
+    ]
+  }
+);
+const GARAMOV_FIELD_WITH_OPERATIONS = withDomainOperationDeltas(
+  GARAMOV_FOUR_MILITARY_EVENT_SEEDS, 'field', 'tavian_rusk', {
+    1: [
+      { counters:{fieldRollVerifications:1,limitedRecoveryPlans:1}, summary:'The NCO-led contact and recovery plan is recorded against the verified field roll.' },
+      { counters:{fieldRollVerifications:1}, summary:'The last dispatch is checked before additional movement is ordered.' },
+      { counters:{alarmEscalations:1}, summary:'A full alarm is recorded despite unresolved field status.' }
+    ],
+    2: [
+      { counters:{returningLineProtocolsPublished:1}, summary:'The Returning Line is added to NCO training under the existing readiness programme.' },
+      { counters:{ncoRotationReviews:1}, summary:'A limited company pilot and NCO rotation review are recorded.' },
+      { counters:{limitedRecoveryPlans:1}, summary:'Local rally practice remains optional under existing company procedure.' }
+    ],
+    3: [
+      { counters:{fieldRollAudits:1}, summary:'The field roll is checked before families receive verified notices.' },
+      { counters:{fieldRollVerifications:1}, summary:'Confirmed names are released with a clearly marked supplement process.' },
+      { counters:{prematureVictoryDispatches:1}, summary:'The victory dispatch precedes completion of family status checks.' }
+    ]
+  }
+);
+
 const DOMAIN_SEEDS = Object.freeze([
-  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_FOUR_POLITICAL_EVENT_SEEDS]],
-  ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FOUR_MILITARY_EVENT_SEEDS]],
-  ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_FOUR_ECONOMIC_EVENT_SEEDS]],
+  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS]],
+  ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FIELD_WITH_OPERATIONS]],
+  ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_INDUSTRY_WITH_OPERATIONS]],
   ['diplomatic', DIPLOMATIC_EVENT_SEEDS],
-  ['social', [...SOCIAL_EVENT_SEEDS, ...GARAMOV_FOUR_SOCIAL_EVENT_SEEDS]],
+  ['social', [...SOCIAL_EVENT_SEEDS, ...GARAMOV_CIVIC_WITH_OPERATIONS]],
   ['dynastic', DYNASTIC_EVENT_SEEDS],
   ['personal', PERSONAL_EVENT_SEEDS]
 ]);
@@ -134,6 +228,7 @@ function eventIdFor(domain, index) {
 function choiceFlag(arcId, stage, choiceIndex) {
   return `flag_authored_${arcId}_s${stage}_${CHOICE_SUFFIXES[choiceIndex]}`;
 }
+
 
 const malformedSeed = flatSeeds.find(({ row }) => !Array.isArray(row));
 if (malformedSeed) {
@@ -176,7 +271,7 @@ for (const chain of chains.values()) {
   }
 }
 
-function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta = null }) {
+function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta = null, operationDelta = null }) {
   const config = DOMAIN_CONFIG[domain];
   const choiceId = `${eventId}_${CHOICE_SUFFIXES[choiceIndex]}`;
   const effectProfile = config.effects[choiceIndex](scale);
@@ -216,6 +311,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
       }]
     },
     ...(companyDelta ? { independentCompanyDelta: companyDelta } : {}),
+    ...(operationDelta ? { domainOperationDelta: operationDelta } : {}),
     ...(arcId && arcId.startsWith('war_') ? { warCampaignAction: { campaignId: arcId, stage, choiceIndex, choiceLabel } } : {}),
     chronicle: `${title}: ${choiceLabel}.`,
     ...(choiceFlagKey ? { setsFlag: choiceFlagKey } : {}),
@@ -256,7 +352,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
 }
 
 function buildAuthoredEvent(seed, expansionIndex) {
-  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null, companyDeltas = null] = seed.row;
+  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null, companyDeltas = null, operationDeltas = null] = seed.row;
   const domain = seed.domain;
   const config = DOMAIN_CONFIG[domain];
   if (!config) throw new Error(`Unknown authored event domain: ${domain}`);
@@ -283,7 +379,7 @@ function buildAuthoredEvent(seed, expansionIndex) {
     : Object.freeze([]);
 
   const choices = Object.freeze(choiceLabels.map((choiceLabel, choiceIndex) =>
-    buildAuthoredChoice({ domain, eventId: id, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta: Array.isArray(companyDeltas) ? companyDeltas[choiceIndex] : null })
+    buildAuthoredChoice({ domain, eventId: id, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta: Array.isArray(companyDeltas) ? companyDeltas[choiceIndex] : null, operationDelta: Array.isArray(operationDeltas) ? operationDeltas[choiceIndex] : null })
   ));
 
   return Object.freeze({
