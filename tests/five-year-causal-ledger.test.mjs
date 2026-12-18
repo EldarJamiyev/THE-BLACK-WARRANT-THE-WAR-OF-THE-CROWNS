@@ -316,6 +316,7 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
   const right = replay;
   const leftDay = advanceOneDay(left, policy);
   const rightDay = advanceOneDay(right, policy);
+  const continuationDiff = diffAuthoritativeStates(controlContinuationState, left.state);
   const leftSnapshotDigest = sha256(left.exportSnapshot());
   const rightSnapshotDigest = sha256(right.exportSnapshot());
 
@@ -326,7 +327,11 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
   assert.equal(leftDay.checksum, rightDay.checksum,
     'Daily authoritative checksums must agree after reload continuation at checkpoint ' + checkpointDay);
   assert.equal(controlDay.checksum, leftDay.checksum,
-    'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay);
+    'The uninterrupted source instance and reloaded instance must continue identically at checkpoint ' + checkpointDay
+      + ': ' + continuationDiff.summary
+      + ' | valueA=' + JSON.stringify(continuationDiff.valueA)
+      + ' | valueB=' + JSON.stringify(continuationDiff.valueB)
+      + ' | divergentDomains=' + continuationDiff.divergentDomains.join(','));
   assert.equal(left.state.meta.lastDailyChecksum, controlContinuationState.meta.lastDailyChecksum,
     'Reloaded continuation must produce the identical subsequent lastDailyChecksum at checkpoint ' + checkpointDay);
   assert.equal(right.state.meta.lastDailyChecksum, controlContinuationState.meta.lastDailyChecksum,

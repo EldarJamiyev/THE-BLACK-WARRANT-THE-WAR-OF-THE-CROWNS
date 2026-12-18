@@ -1,4 +1,5 @@
 import { createInitialIndependentCompanyState } from './independent-companies.js';
+import { ACADEMY_COMBAT_SKILLS, BLACK_BANNER_QUALIFICATION_FLOOR } from './blackthorne-academy.js';
 /**
  * Sprint 4: THE LIVING REALM — Unified Deterministic World Simulation Spine
  *
@@ -2673,24 +2674,40 @@ export function appendCausalEvent(state, graph, ev) {
   }
   const archKeys = Object.keys(lr.archivedCausalEventIndex);
   if (archKeys.length > 420) {
-    // Preserve every archived ancestor referenced directly or transitively by active causalEvents
+    // Protect every direct reference from active events before following older
+    // ancestry. The former single 360-node walk could stop before processing
+    // later direct rootCauses, while an unbounded transitive walk could grow
+    // across the entire five-year event history. Keep direct references first,
+    // then retain only enough ancestors to reach a bounded protection target.
     const protectedIds = new Set();
     const stack = [];
     for (const activeEv of lr.causalEvents) {
-      if (activeEv?.causeEventId) stack.push(activeEv.causeEventId);
+      if (activeEv?.causeEventId) {
+        protectedIds.add(activeEv.causeEventId);
+        stack.push(activeEv.causeEventId);
+      }
       if (Array.isArray(activeEv?.rootCauses)) {
-        for (const rc of activeEv.rootCauses) stack.push(rc);
+        for (const rc of activeEv.rootCauses) {
+          if (!rc) continue;
+          protectedIds.add(rc);
+          stack.push(rc);
+        }
       }
     }
-    while (stack.length > 0 && protectedIds.size < 360) {
+    const protectionLimit = Math.max(360, protectedIds.size);
+    const visited = new Set();
+    while (stack.length > 0 && protectedIds.size < protectionLimit) {
       const refId = stack.pop();
-      if (!refId || protectedIds.has(refId)) continue;
-      protectedIds.add(refId);
+      if (!refId || visited.has(refId)) continue;
+      visited.add(refId);
       const arch = lr.archivedCausalEventIndex[refId];
       if (arch) {
-        if (arch.causeEventId) stack.push(arch.causeEventId);
-        if (Array.isArray(arch.rootCauses)) {
-          for (const rc of arch.rootCauses) stack.push(rc);
+        const ancestors = [arch.causeEventId, ...(Array.isArray(arch.rootCauses) ? arch.rootCauses : [])];
+        for (const ancestorId of ancestors) {
+          if (!ancestorId || visited.has(ancestorId)) continue;
+          protectedIds.add(ancestorId);
+          stack.push(ancestorId);
+          if (protectedIds.size >= protectionLimit) break;
         }
       }
     }
@@ -2701,7 +2718,12 @@ export function appendCausalEvent(state, graph, ev) {
         const eb = lr.archivedCausalEventIndex[b];
         return ((ea?.day || 0) - (eb?.day || 0)) || ((ea?.tick || 0) - (eb?.tick || 0));
       });
-    let excess = archKeys.length - 360;
+    const protectedArchivedCount = [...protectedIds].reduce(
+      (count, id) => count + (lr.archivedCausalEventIndex[id] ? 1 : 0),
+      0
+    );
+    const targetArchiveCount = Math.max(360, protectedArchivedCount);
+    let excess = archKeys.length - targetArchiveCount;
     for (let i = 0; i < evictable.length && excess > 0; i++, excess--) {
       delete lr.archivedCausalEventIndex[evictable[i]];
     }
@@ -8255,8 +8277,55 @@ export function validateSimulationInvariants(state, graph = null) {
     }
   }
 
+  // Blackthorne Academy: individual combat floors and oath/induction continuity.
+  // Legacy raw migration fixtures may omit Academy state; live GameSimulation loads
+  // hydrate it before this validator runs.
+  const academy = state.academy;
+  if (academy && typeof academy === 'object') {
+    if (Number(academy.openingRegister?.certifiedSwornAtCampaignStart) !== 1000) {
+      errors.push('Academy invariant violated: opening register must recognize exactly 1,000 already-certified sworn graduates.');
+    }
+    const seenCandidates = new Set();
+    for (const candidate of (Array.isArray(academy.candidates) ? academy.candidates : [])) {
+      if (!candidate?.id || seenCandidates.has(candidate.id)) {
+        errors.push(`Academy invariant violated: missing or duplicate candidate ID "${candidate?.id || 'unknown'}".`);
+        continue;
+      }
+      seenCandidates.add(candidate.id);
+      for (const skill of ACADEMY_COMBAT_SKILLS) {
+        checkNum(candidate.skills?.[skill.id], `academy.candidate(${candidate.id}).skills.${skill.id}`, 0, 100);
+      }
+      const hasAllCombatThresholds = ACADEMY_COMBAT_SKILLS.every(skill =>
+        Number(candidate.skills?.[skill.id] || 0) >= BLACK_BANNER_QUALIFICATION_FLOOR
+      );
+      if (['qualified', 'oath_sworn', 'sworn'].includes(candidate.status)) {
+        if (!hasAllCombatThresholds || candidate.examination?.passed !== true) {
+          errors.push(`Academy invariant violated: ${candidate.id} has advanced beyond training without all twelve ${BLACK_BANNER_QUALIFICATION_FLOOR}+ combat scores and a passed examination.`);
+        }
+      }
+      if (['qualified', 'oath_sworn', 'sworn'].includes(candidate.status)
+        && (candidate.conductRecord?.reviewed !== true || candidate.conductRecord?.reviewStatus !== 'passed')) {
+        errors.push(`Academy invariant violated: ${candidate.id} advanced without a passed, separately recorded conduct review.`);
+      }
+      if (['oath_sworn', 'sworn'].includes(candidate.status) && candidate.oathAccepted !== true) {
+        errors.push(`Academy invariant violated: ${candidate.id} advanced without freely accepting the Founding Oath.`);
+      }
+      if (candidate.status === 'sworn' && !candidate.blackBannerRegisterEntry) {
+        errors.push(`Academy invariant violated: sworn graduate ${candidate.id} has no induction register entry.`);
+      }
+    }
+    const registeredGraduateIds = new Set();
+    for (const graduate of (Array.isArray(academy.graduates) ? academy.graduates : [])) {
+      if (!graduate?.candidateId || registeredGraduateIds.has(graduate.candidateId)) {
+        errors.push(`Academy invariant violated: missing or duplicate graduate register entry "${graduate?.candidateId || 'unknown'}".`);
+      }
+      registeredGraduateIds.add(graduate?.candidateId);
+    }
+  }
+
   // Black Banner 5-company sworn & billet consistency check
   const bb = state.logistics?.blackBanner;
+  if (bb) checkNum(bb.totalSworn, 'logistics.blackBanner.totalSworn', 200, 1000);
   if (bb && Array.isArray(bb.companies) && bb.companies.length === 5 && bb.companies.every(c => typeof c.sworn === 'number')) {
     const swornSum = bb.companies.reduce((s, c) => s + (c.sworn || 0), 0);
     const expectedFieldBillets = Math.max(0, (bb.totalSworn || 1000) - (bb.centralCadre || 200));

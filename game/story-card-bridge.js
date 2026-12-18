@@ -1,6 +1,6 @@
 /**
- * Module 1B (v2.1): Full 1,009-Card Extended Story Card Bridge & Survey Index
- * Ingests and indexes all 1,009 Story Cards from adventure-USN2mtkSgpdm-story-cards-548.json
+ * Module 1B (v2.1): Full 1,015-Card Extended Story Card Bridge & Survey Index
+ * Ingests and indexes all 1,015 Story Cards from adventure-USN2mtkSgpdm-story-cards-548.json
  * alongside the 10 Constitutional Core Story Cards (Precedence Tier 1, 1,019 total).
  * Works 100% statically in browsers (GitHub Pages) and in headless Node tests.
  */
@@ -665,7 +665,7 @@ export class StoryCardBridge {
   }
 
   /**
-   * Search across the 1,009 extended Story Cards (and optionally the 10 Core Cards).
+   * Search across the 1,015 extended Story Cards (and optionally the 10 Core Cards).
    */
   searchCards({ query = '', category = 'all', includeCore = false, limit = 55 } = {}) {
     const q = String(query || '').trim().toLowerCase();

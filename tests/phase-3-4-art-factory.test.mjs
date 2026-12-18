@@ -56,7 +56,7 @@ test('Phase 3.4: Dedicated saints_rest plate achieves 120/120 settlement coverag
 test('Phase 3.4: Supplemental vector character portraits are indexed separately from protected JPG/JPEG totals', () => {
   const manifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
   const vectors = manifest.vectorPortraits || {};
-  assert.equal(Object.keys(vectors).length, 4);
+  assert.equal(Object.keys(vectors).length, 5);
   assert.equal(manifest.totals.originalArtworks, 240);
   assert.equal(manifest.totals.derivedWebpTotal, 77);
   for (const [id, entry] of Object.entries(vectors)) {
