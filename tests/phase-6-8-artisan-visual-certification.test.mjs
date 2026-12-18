@@ -192,7 +192,7 @@ test('Phase 6.12: All six Peak Six authored portraits retain raster gameplay fal
 });
 
 test('Phase 6.13: Every registered cognitive character resolves to an existing illustrated portrait asset', () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 113, 'The authoritative cognitive roster remains 110 characters');
+  assert.equal(ALL_COGNITIVE_NPCS.length, 114, 'The authoritative cognitive roster includes 114 canonical and regional characters');
   const unresolved = ALL_COGNITIVE_NPCS
     .filter(character => {
       const art = resolveCharacterIllustratedArt(character);
@@ -202,7 +202,7 @@ test('Phase 6.13: Every registered cognitive character resolves to an existing i
   assert.deepEqual(unresolved, [], 'Every registered cognitive character must resolve to an existing character artwork file');
 });
 
-test('Phase 6.14: All 113 registered characters remain visible at their canonical home or as an away/memorial record', () => {
+test('Phase 6.14: All 114 registered characters remain visible at their canonical home or as an away/memorial record', () => {
   const sim = new GameSimulation({ seed: 6814 });
   const canonicalIds = new Set(CANON_SETTLEMENTS.map(settlement => settlement.id));
 
