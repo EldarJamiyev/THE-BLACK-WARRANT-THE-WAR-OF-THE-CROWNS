@@ -161,7 +161,9 @@ export function createInitialAcademyState() {
     weeksOperated: 0,
     lastTrainingDay: 0,
     totalTrainingExpenditureSM: 0,
-    lastWeeklyCostSM: 0
+    totalOperatingExpenditureSM: 0,
+    lastWeeklyCostSM: 0,
+    lastWeeklyOperatingCostSM: 0
   };
 }
 
@@ -186,6 +188,9 @@ export function ensureAcademyState(state) {
   academy.nextCandidateSequence = Math.max(1, Math.floor(Number(academy.nextCandidateSequence) || 1));
   academy.weeksOperated = Math.max(0, Math.floor(Number(academy.weeksOperated) || 0));
   academy.totalTrainingExpenditureSM = Math.max(0, Math.floor(Number(academy.totalTrainingExpenditureSM) || 0));
+  academy.totalOperatingExpenditureSM = Math.max(0, Math.floor(Number(academy.totalOperatingExpenditureSM) || 0));
+  academy.lastWeeklyCostSM = Math.max(0, Math.floor(Number(academy.lastWeeklyCostSM) || 0));
+  academy.lastWeeklyOperatingCostSM = Math.max(0, Math.floor(Number(academy.lastWeeklyOperatingCostSM) || 0));
   for (const candidate of academy.candidates) {
     if (!candidate || typeof candidate !== 'object') continue;
     candidate.skills = normalizeCandidateSkills(candidate.skills);
@@ -300,16 +305,21 @@ export function tickAcademyWeekly(academyInput, availableTreasurySM = 0, day = 0
   const trainees = academy.candidates.filter(candidate => candidate.status === 'training');
   const maintenance = Math.max(0, Math.round(Number(academy.recruitment.weeklyMaintenanceSM) || 0));
   const perCandidate = Math.max(0, Math.round(Number(academy.recruitment.weeklyCostPerCandidateSM) || 0));
-  // The Academy remains staffed and maintained even when no candidates are
-  // actively training. Empty weeks still consume the base institutional budget.
-  const costSM = maintenance + perCandidate * trainees.length;
+
+  // Fixed campus upkeep is already contained within the existing Black Banner
+  // operating allocation. Do not deduct it again from the treasury. Only funded
+  // candidate instruction is an incremental expense in the campaign ledger.
+  const costSM = perCandidate * trainees.length;
+  const operatingCostSM = maintenance + costSM;
   if (Number(availableTreasurySM) < costSM) {
     academy.lastWeeklyCostSM = 0;
+    academy.lastWeeklyOperatingCostSM = maintenance;
     return {
       ok: false,
       costSM: 0,
+      operatingCostSM: maintenance,
       requiredSM: costSM,
-      events: ['The Academy’s weekly training appropriation could not be met. Instruction is paused without losing progress; no candidate receives unpaid or simulated improvement.'],
+      events: ['The Academy’s candidate-instruction appropriation could not be met. Instruction is paused without losing progress; fixed campus upkeep remains covered by the standing Black Banner allocation.'],
       trainedCandidateIds: []
     };
   }
@@ -317,9 +327,10 @@ export function tickAcademyWeekly(academyInput, availableTreasurySM = 0, day = 0
   if (!trainees.length) {
     academy.weeksOperated++;
     academy.lastTrainingDay = Math.max(0, Math.floor(Number(day) || 0));
-    academy.lastWeeklyCostSM = costSM;
-    academy.totalTrainingExpenditureSM += costSM;
-    return { ok: true, costSM, events: [], trainedCandidateIds: [] };
+    academy.lastWeeklyCostSM = 0;
+    academy.lastWeeklyOperatingCostSM = maintenance;
+    academy.totalOperatingExpenditureSM += maintenance;
+    return { ok: true, costSM: 0, operatingCostSM: maintenance, events: [], trainedCandidateIds: [] };
   }
 
   const gain = Math.max(0.1, Math.min(2.5, Number(academy.recruitment.trainingGainPerWeek) || 1.1))
@@ -360,8 +371,10 @@ export function tickAcademyWeekly(academyInput, availableTreasurySM = 0, day = 0
   academy.weeksOperated++;
   academy.lastTrainingDay = Math.max(0, Math.floor(Number(day) || 0));
   academy.lastWeeklyCostSM = costSM;
+  academy.lastWeeklyOperatingCostSM = operatingCostSM;
   academy.totalTrainingExpenditureSM += costSM;
-  return { ok: true, costSM, events, trainedCandidateIds };
+  academy.totalOperatingExpenditureSM += operatingCostSM;
+  return { ok: true, costSM, operatingCostSM, events, trainedCandidateIds };
 }
 
 export function reviewAcademyConduct(academyInput, candidateId, day = 0) {
