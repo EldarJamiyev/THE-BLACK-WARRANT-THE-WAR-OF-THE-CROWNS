@@ -512,7 +512,10 @@ test('Volume XXVIII adds eight canon-bounded histories and exposes only compact,
     assert.match(scenes[i], /^### Continuity:/m);
     assert.match(scenes[i], /^### Continuity note$/m);
     assert.ok(scenes[i].trim().split(/\s+/u).filter(Boolean).length >= 350, 'short scene: ' + id);
-    assert.ok(formatCharacterLiteraryGuidance(profile).length > 30);
+    const guidance = formatCharacterLiteraryGuidance(profile);
+    assert.ok(guidance.length > 30);
+    assert.doesNotMatch(guidance, /The seal was not his|A mother could stand beside her son|The applause began before Tomas had finished/i,
+      'author-only viewpoint prose must not be exposed as live NPC guidance: ' + id);
   }
   assert.equal(getExpandedCharacterJourney('eldar_garamov').supplementalHistoryDocument, null);
   const expandedIndex = readFileSync(new URL('../manuscript/character-development/expanded-journeys/README.md', import.meta.url), 'utf8');
