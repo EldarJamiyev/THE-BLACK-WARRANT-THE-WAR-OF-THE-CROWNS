@@ -129,6 +129,7 @@ test('Deep Reach is a clickable subsurface map destination with Korvin in its Co
   assert.equal(DEEP_REACH_MAP_LOCATION.isNavigableSurfaceLocation, false);
   assert.equal(KORVIN_VARGA_CHARACTER.locationId, 'deep_reach');
   assert.equal(isDeepReachMapLocationHit(DEEP_REACH_MAP_LOCATION.x, DEEP_REACH_MAP_LOCATION.y, 1), true);
+  assert.equal(isDeepReachMapLocationHit(DEEP_REACH_MAP_LOCATION.x + 90, DEEP_REACH_MAP_LOCATION.y, 1), true, 'visible regional nameplate must also be clickable');
   assert.equal(isDeepReachMapLocationHit(100, 100, 1), false);
 
   const sim = new GameSimulation();
