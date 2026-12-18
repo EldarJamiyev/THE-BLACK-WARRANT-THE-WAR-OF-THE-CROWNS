@@ -70,11 +70,11 @@ This is not merely a commercial passage request. It attempts to turn a sovereign
 
 | Formation | Strength | Named command |
 |---|---:|---|
-| Imperial legion infantry | 8,000 | Marshal Severan Korr |
-| Assault infantry | 3,600 | Mahir Qadren |
-| Imperial cavalry | 2,400 | Marshal Severan Korr's field command |
-| Crossbow and engineering personnel | 2,000 | Marshal Severan Korr's field command |
-| Siege train and supply personnel | 2,600 | Marshal Severan Korr's field command |
+| First Cinder Legion | 8,000 | Marshal Severan Korr |
+| Black Anvil Assault Cohort | 3,600 | Mahir Qadren |
+| Sable Spur Cavalry Wing | 2,400 | Marshal Severan Korr's field command |
+| Aurevannis Quill Batteries and engineering train | 2,000 | Marshal Severan Korr's field command |
+| Red Furnace Siege and Supply Column | 2,600 | Marshal Severan Korr's field command |
 | **Total** | **18,600** | **Marshal Severan Korr** |
 
 The Ashen expeditionary host is a campaign-level field force, not the entire Ashen standing army. The tactical screen resolves the force committed to the active battlefield sector. Its rendered enemy strength scales from the Black Banner strength the player has actually mobilized.
@@ -107,7 +107,7 @@ The formal declaration is Ashen Empire against Garamov Domain, under the Compact
 
 **Classification:** Claimant-host conflict, not a war declaration against all Valedorn  
 **Principal armed claimant:** Duke Roderic Vael  
-**House Vael field core:** 5,500 veteran pike-and-crossbow personnel  
+**House Vael field core:** 5,500 veterans — the 3,200-strong Iron Pike Square, 1,400 Black Stave Crossbows and 900 Red Mantle Household Reserve  
 **Other political figures:** Queen Isolde Valemont, Prince Edric Aldricson, Lady Maerwynn Solmere and Grand Duke Eldar Garamov.
 
 ### Cause
@@ -144,7 +144,7 @@ The player's choice is stored as the campaign's resolution path. Winning a battl
 **Ordel:** Empress Talia Ordel, River Marshal Jorin Vass and Mina Pell  
 **Skeld:** Sea-Empress Ysra Hald and High Admiral Hakon Strom  
 **Commercial parties:** Guildmistress Verena Bargewell and Countess Elsbeth of Goldmere  
-**Cargo:** eleven barges carrying 640 tonnes of grain.
+**Cargo:** eleven named barges carrying exactly 640 tonnes of grain — ten vessels of 58 tonnes and Ashen Bell at 60 tonnes.
 
 ### Four controlling records
 
@@ -153,7 +153,7 @@ The player's choice is stored as the campaign's resolution path. Winning a battl
 3. Goldmere Grain Writ Ledger.
 4. Garamov Reserve Ledger.
 
-On Campaign Day 82, four sealed manifests reach Blackthorne Keep. Empress Talia Ordel and Sea-Empress Ysra Hald dispute the same eleven-barge cargo. Guildmistress Verena Bargewell holds the convoy insurance. Mina Pell carries the corrected manifest. Countess Elsbeth of Goldmere controls the grain release warrant. River Marshal Jorin Vass holds the Ordel counter-ledger.
+On Campaign Day 82, four sealed manifests reach Blackthorne Keep. Empress Talia Ordel and Sea-Empress Ysra Hald dispute the same eleven-barge cargo. Guildmistress Verena Bargewell holds the convoy insurance. Mina Pell carries the corrected manifest. Countess Elsbeth of Goldmere controls the grain release warrant. River Marshal Jorin Vass holds the Ordel counter-ledger. The 640-tonne cargo comprises Ashen Bell (60 tonnes, Captain Hareth Venn), Measure's Due (58 tonnes, Captain Selka Oris), Winter's Hearth (58 tonnes, Captain Bren Tal), Silver Reed (58 tonnes, Captain Mero Cask), Gold Thread (58 tonnes, Captain Dalen Quist), Blue Oar (58 tonnes, Captain Ressa Pell), Northbound Oath (58 tonnes, Captain Varlan Tern), Red Mill (58 tonnes, Captain Ilyra Fen), Last Granary (58 tonnes, Captain Odrin Mare), Frostward (58 tonnes, Captain Sella Thorn) and The Warrant (58 tonnes, Captain Jorren Vale).
 
 ### Harbour engagement
 
@@ -161,7 +161,7 @@ On Campaign Day 82, four sealed manifests reach Blackthorne Keep. Empress Talia 
 
 - Theatre: Kraken's Reach.
 - Skeld commander: High Admiral Hakon Strom.
-- Opposing force: Strom's Iron-Boom Fleet and Skeld marines.
+- Opposing force: High Admiral Hakon Strom's Iron-Boom Fleet, the 420-marine Chain Guard and the 280-marine Greywake Boarding Company.
 - Battlefield: coastal harbour.
 - Enemy scale: 1.95 times the player's mobilized battle strength.
 - Formation composition: 32% infantry, 30% heavy infantry, 5% cavalry and 33% archers.
@@ -187,7 +187,7 @@ The crisis therefore affects winter food security and trade routes, not just dia
 **Steppe sovereign:** Great Khan Arslan Temur  
 **Forward commander:** Khasar Tegin  
 **Diplomatic and clan figures:** Saran Temur and Tumar Bek  
-**Steppe expedition:** 8,400 riders drawn from the Empire's 19,000-strong standing force.
+**Steppe expedition:** 8,400 riders drawn from the Empire's 19,000-strong standing force — the 2,100-rider Eastwind Tumen, 1,900-rider Red Grass Tumen, 1,600-rider Horsewind Tumen, 1,400-rider Saltpan Tumen and 1,400-rider Sun-Track Remount Guard.
 
 ### Cause
 
@@ -199,7 +199,7 @@ On Campaign Day 107, a sealed demand from Great Khan Arslan Temur reaches Blackt
 
 - Theatre: Eastwind Ridge, the Steppe-owned forward signal fort in the Far Eastern Rim.
 - Commander: Khasar Tegin.
-- Host: the vanguard of Arslan Temur's 8,400-rider expedition.
+- Host: the vanguard of Arslan Temur's 8,400-rider expedition, led by Khasar Tegin.
 - Battlefield: open Steppe plains.
 - Enemy scale: 2.25 times the player's mobilized battle strength.
 - Formation composition: 8% infantry, 6% heavy infantry, 56% cavalry and 30% archers.
@@ -209,7 +209,7 @@ On Campaign Day 107, a sealed demand from Great Khan Arslan Temur reaches Blackt
 
 - Theatre: Eastwind Ridge and its Steppe relay fort.
 - Commander: Great Khan Arslan Temur.
-- Host: the second Steppe field column.
+- Host: Arslan Temur's 2,800-rider relief column — 1,400 Sun-Track Remount Guard riders and 1,400 riders drawn from the Saltpan Tumen.
 - Battlefield: open Steppe plains.
 - Enemy scale: 2.35 times the player's mobilized battle strength.
 - The second battle only launches if the formal Steppe war remains active. A ratified peace settlement prevents it from reopening.
