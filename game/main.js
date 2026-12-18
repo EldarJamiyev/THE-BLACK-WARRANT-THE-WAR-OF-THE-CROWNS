@@ -3993,6 +3993,7 @@ class BlackWarrantApp {
       enemyPolityId: enemyPolity === 'garamov_domain' ? 'garam' : enemyPolity,
       enemyName: battleOptions.enemyName || null,
       enemyCommanderName: battleOptions.enemyCommanderName || null,
+      enemyComposition: battleOptions.enemyComposition || null,
       battleTitle: battleOptions.battleTitle || null,
       battleSubtitle: battleOptions.battleSubtitle || null,
       battleId: battleOptions.battleId || null,
