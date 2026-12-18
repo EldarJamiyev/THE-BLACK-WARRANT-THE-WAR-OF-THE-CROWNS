@@ -1,6 +1,6 @@
 # Expanded Character Story Cycle XV — The House That Must Answer
 
-**Coverage:** 17 identity paths in House Garamov, the Black Banner and the household circle.  
+**Coverage:** 18 identity paths in House Garamov, the Black Banner, the Academy and the household circle.  
 **Status:** Original, player-contingent campaign scene drafts. These are new story possibilities, not pre-existing history, fixed outcomes or a second quest system. A scene becomes campaign history only when the existing event system records its actual trigger, authorized choice, knowledge route, state change and aftermath.
 
 ## The cycle: The names beneath the winter account
