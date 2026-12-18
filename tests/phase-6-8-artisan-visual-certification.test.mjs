@@ -19,9 +19,11 @@ import {
 } from '../game/ui-modals.js';
 import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
 import { renderLeftRailHTML } from '../game/ui-chrome.js';
-import { CANON_SETTLEMENTS } from '../game/canon-data.js';
-import { ALL_COGNITIVE_NPCS } from '../game/npc-dossiers.js';
+import { CANON_SETTLEMENTS, EXTENDED_CHARACTER_PORTRAITS, formatArtUrl, getCharacterPortraitMarkup, resolveCharacterIllustratedArt } from '../game/canon-data.js';
+import { ALL_COGNITIVE_NPCS, isDeceasedHistoricalCharacter } from '../game/npc-dossiers.js';
 import { GameSimulation } from '../game/engine-core.js';
+import { invalidateSelectorCache, selectSettlementPresence } from '../game/selectors/world-intelligence.js';
+import { GAZETTEER_LOCATIONS } from '../game/world-gazetteer.js';
 
 const ROOT = process.cwd();
 
@@ -157,4 +159,95 @@ test('Phase 6.11: Cognitive Engine & Neural Portal Hub renders Artisan cards and
     const relPath = qUrl.slice(3, -1);
     assert.ok(fs.existsSync(path.join(ROOT, relPath)), `Missing precache asset: ${relPath}`);
   }
+});
+
+const PEAK_SIX_PORTRAIT_IDS = Object.freeze([
+  'ilyan_serat',
+  'haldor_skarn',
+  'rhela_taryn',
+  'berric_kest',
+  'tavren_sarven',
+  'edran_sarven'
+]);
+
+test('Phase 6.12: All six Peak Six authored portraits retain raster gameplay fallbacks', () => {
+  const byId = new Map(ALL_COGNITIVE_NPCS.map(character => [character.id, character]));
+  for (const id of PEAK_SIX_PORTRAIT_IDS) {
+    const character = byId.get(id);
+    assert.ok(character, `Peak Six cognitive character missing: ${id}`);
+
+    const sourceSvg = `assets/art/characters/peak-six-${id}.svg`;
+    const expectedRaster = EXTENDED_CHARACTER_PORTRAITS[id];
+    assert.ok(fs.existsSync(path.join(ROOT, sourceSvg)), `Missing authored Peak Six source portrait: ${sourceSvg}`);
+    assert.ok(expectedRaster, `${id} must retain a canonical raster gameplay portrait`);
+    assert.doesNotMatch(expectedRaster, /\.svg$/i, `${id} gameplay portrait must remain raster`);
+    assert.ok(fs.existsSync(path.join(ROOT, expectedRaster)), `Missing raster gameplay portrait: ${expectedRaster}`);
+    assert.equal(resolveCharacterIllustratedArt(character), expectedRaster, `${id} must resolve through the established raster fallback`);
+
+    const markup = getCharacterPortraitMarkup(character, 'portrait-thumb');
+    assert.match(markup, /data-portrait-tier="1"/, `${id} must resolve as Tier 1 illustrated art`);
+    assert.ok(markup.includes(`data-full-art="${formatArtUrl(expectedRaster)}"`), `${id} dossier must retain its raster portrait source`);
+    assert.doesNotMatch(markup, /peak-six-[a-z_]+\.svg/i, `${id} SVG source must not enter the gameplay portrait markup`);
+  }
+});
+
+test('Phase 6.13: Every registered cognitive character resolves to an existing illustrated portrait asset', () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 106, 'The authoritative cognitive roster remains 106 characters');
+  const unresolved = ALL_COGNITIVE_NPCS
+    .filter(character => {
+      const art = resolveCharacterIllustratedArt(character);
+      return !art || !fs.existsSync(path.join(ROOT, art));
+    })
+    .map(character => character.id);
+  assert.deepEqual(unresolved, [], 'Every registered cognitive character must resolve to an existing character artwork file');
+});
+
+test('Phase 6.14: All 106 registered characters remain visible at their canonical home or as an away/memorial record', () => {
+  const sim = new GameSimulation({ seed: 6814 });
+  const canonicalIds = new Set(CANON_SETTLEMENTS.map(settlement => settlement.id));
+
+  assert.equal(CANON_SETTLEMENTS.length, 120, 'The canonical location directory remains 120 locations');
+  assert.equal(new Set(CANON_SETTLEMENTS.map(settlement => settlement.id)).size, 120, 'Canonical location IDs remain unique');
+  assert.equal(GAZETTEER_LOCATIONS.length, 120, 'The authoritative gazetteer remains 120 locations');
+
+  for (const character of ALL_COGNITIVE_NPCS) {
+    const life = sim.state.livingRealm?.characterLives?.[character.id] || null;
+    const isMemorial = isDeceasedHistoricalCharacter(character) || life?.tier === 'historical_record';
+    const homeId = isMemorial
+      ? (character.locationId || life?.homeLocationId)
+      : (life?.homeLocationId || character.locationId);
+
+    assert.ok(homeId, `${character.id} must have a canonical home location`);
+    assert.ok(canonicalIds.has(homeId), `${character.id} has invalid home location: ${homeId}`);
+
+    const presence = selectSettlementPresence(sim, homeId);
+    const records = [...presence.present, ...presence.inTransit, ...presence.memorials]
+      .filter(entry => entry.id === character.id);
+    assert.equal(records.length, 1, `${character.id} must appear exactly once at home or in its away/memorial record`);
+  }
+});
+
+test('Phase 6.15: Runtime presence tracks a travelling character at both the home and intended destination', () => {
+  const sim = new GameSimulation({ seed: 6815 });
+  const character = ALL_COGNITIVE_NPCS.find(entry =>
+    entry.id !== 'eldar_garamov' && !isDeceasedHistoricalCharacter(entry)
+  );
+  assert.ok(character, 'A non-player living character is available for the travel test');
+
+  const life = sim.state.livingRealm.characterLives[character.id];
+  assert.ok(life, `${character.id} must have a live character record`);
+  const homeId = life.homeLocationId || character.locationId;
+  const destination = CANON_SETTLEMENTS.find(settlement => settlement.id !== homeId);
+  assert.ok(destination, 'A distinct canonical destination is available');
+
+  life.locationId = homeId;
+  life.homeLocationId = homeId;
+  life.travelStatus = 'traveling';
+  life.intendedDestinationId = destination.id;
+  invalidateSelectorCache(sim);
+
+  const homePresence = selectSettlementPresence(sim, homeId);
+  const destinationPresence = selectSettlementPresence(sim, destination.id);
+  assert.ok(homePresence.inTransit.some(entry => entry.id === character.id), 'Home location must show the character away/in transit');
+  assert.ok(destinationPresence.inTransit.some(entry => entry.id === character.id), 'Destination must show the character as arriving');
 });

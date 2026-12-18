@@ -1704,7 +1704,7 @@ function formatAvailabilityBadge(life, isPlayerMoving = false) {
 /**
  * Live Settlement Presence Selector — Single Source of Truth for Court & Figures Present.
  * Unifies:
- *  - Live `characterLives` across all 99 cognitive NPCs (excluding deceased historical monarchs from living halls)
+ *  - Live `characterLives` across all 106 registered cognitive NPCs (excluding deceased historical monarchs from living halls)
  *  - Dynamic player position (`logistics.playerParty.locationId` / active march state)
  *  - Grandfather Vane Garamov (`vane_garamov`) at Blackthorne Keep
  *  - Resident Local Civic & Garrison Authorities (`steward_<settlementId>`) so all 120 canonical seats are inhabited
@@ -1769,7 +1769,7 @@ export function selectSettlementPresence(sim, locationId) {
       }
     };
 
-    // 1. Evaluate all 99 cognitive NPCs against live characterLives + player position
+    // 1. Evaluate all 106 registered cognitive NPCs against live characterLives + player position
     for (const c of ALL_COGNITIVE_NPCS) {
       const life = lives[c.id] || null;
       const deceased = isDeceasedHistoricalCharacter(c) || life?.tier === 'historical_record';
