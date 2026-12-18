@@ -545,7 +545,7 @@ test('9. Full 1,000-Card Story Card Ingestion, Survey Pillar/Gateway Indexing & 
   const count = storyCardBridge.ingestArray(raw548);
   assert.equal(count, 1009);
   assert.equal(storyCardBridge.extendedCount, 1009);
-  assert.equal(storyCardBridge.totalCount, 1019, '10 Constitutional Core + 1,000 Extended Story Cards');
+  assert.equal(storyCardBridge.totalCount, 1019, '10 Constitutional Core + 1,009 Extended Story Cards');
 
   // Verify survey pillars (P-001) and gateways (G-01) and character matching
   const p001 = storyCardBridge.getSurveyMarkerCard('P-001');
@@ -799,7 +799,7 @@ test('19. 110 Cognitive NPCs (72 Core + Toğrul + 15 Expanded + 6 Peak Six + 12 
   assert.equal(CORE_CHARACTERS_72.length, 72, 'All 72 core characters preserved intact');
   assert.equal(EXPANDED_POLITICAL_CAST_15.length, 15, '15 new political characters across underrepresented realms');
   assert.equal(REGIONAL_LEADERS_12.length, 12, 'All 12 regional leaders preserved intact');
-  assert.equal(ALL_COGNITIVE_NPCS.length, 110, '72 core + Toğrul + 15 expanded + 6 Peak Six + 12 regional leaders = 106 cognitive brains');
+  assert.equal(ALL_COGNITIVE_NPCS.length, 110, '72 core + Toğrul + 15 expanded + 6 Peak Six + 12 regional leaders = 110 cognitive brains');
   const sim = new GameSimulation();
   const brain = new CognitiveNPCBrain(sim.state);
 
@@ -879,7 +879,7 @@ test('22. 13-Polity Daily Faction AI, Courier Intercept & 30-Day Autonomous Stab
   assert.equal(sim.state.politics.interceptedDispatches.length, 1, 'Courier intercept must capture physical VERIFIED_DOCUMENT evidence');
 });
 
-test('23. Unified 13-Polity Registry, 1,010-Card Reconciliation & Bidirectional ID Alias Bridge', () => {
+test('23. Unified 13-Polity Registry, 1,019-Card Reconciliation & Bidirectional ID Alias Bridge', () => {
   assert.equal(POLITIES.length, 13, 'Unified registry must contain exactly 13 polities (7 empires + 6 polities)');
   assert.ok(POLITIES.some(p => p.id === 'lumenhold' && p.rulerId === 'aurelian_ix'), 'Lumenhold separated from Valedorn');
   assert.ok(POLITIES.some(p => p.id === 'marcher'), 'Marcher League included as distinct polity');
@@ -1000,8 +1000,8 @@ test('25. Unique Per-Character Voices/Openers Across All 110 NPCs & Character.AI
     voices.add(profile.voice);
     openers.add(profile.openerLine);
   }
-  assert.equal(voices.size, 110, 'All 106 NPCs must have unique voice descriptions');
-  assert.equal(openers.size, 110, 'All 106 NPCs must have unique opening speeches');
+  assert.equal(voices.size, 110, 'All 110 NPCs must have unique voice descriptions');
+  assert.equal(openers.size, 110, 'All 110 NPCs must have unique opening speeches');
 
   const sim = new GameSimulation();
   const rp = new RoleplayEngine(sim);
@@ -1474,7 +1474,7 @@ test('29. P0 Server Security: 127.0.0.1 Bind, Per-Launch Token, Origin/Referer G
 
 test('30. P1 Dilemma Idempotency, 1,581-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
   // 1) 100% deterministic preview-to-effect parity across all 527 dilemmas / 1,581 choices
-  assert.equal(DILEMMA_EVENTS.length, 515);
+  assert.equal(DILEMMA_EVENTS.length, 527);
   let choiceCount = 0;
   for (const ev of DILEMMA_EVENTS) {
     assert.equal(ev.choices.length, 3);
@@ -1559,7 +1559,7 @@ test('30. P1 Dilemma Idempotency, 1,581-Choice Effect-to-Preview Parity & Rovan 
   assert.equal(sim.triggerDilemma(), null);
 });
 
-test('31. Forensic Asset Integrity (MPEG-Only Unique MP3s, Rich SVGs, Scene WebPs & Normalized 1,000 Extended Story Cards)', () => {
+test('31. Forensic Asset Integrity (MPEG-Only Unique MP3s, Rich SVGs, Scene WebPs & Normalized 1,009 Extended Story Cards)', () => {
   // 1) All 20 audio MP3s are valid MPEG Layer III (no RIFF WAV stubs) and have unique SHA-256 & sizes
   const audioManifest = JSON.parse(fs.readFileSync('assets/audio/manifest.json', 'utf8'));
   const allAudio = [
@@ -2642,7 +2642,7 @@ test('44. Sprint 5 Parley Context/Error UI, Court Dashboard Render & 1,000+10 St
   assert.equal(STORY_CARDS.length, 10, 'All 10 runtime constitutional Story Cards must remain intact');
   const raw548 = JSON.parse(fs.readFileSync(new URL('../adventure-USN2mtkSgpdm-story-cards-548.json', import.meta.url), 'utf8'));
   const cardCount548 = Array.isArray(raw548) ? raw548.length : (Array.isArray(raw548.cards) ? raw548.cards.length : 0);
-  assert.equal(cardCount548, 1009, 'All 1,000 Extended Story Cards must remain intact');
+  assert.equal(cardCount548, 1009, 'All 1,009 Extended Story Cards must remain intact');
   storyCardBridge.ingestArray(Array.isArray(raw548) ? raw548 : raw548.cards);
   assert.equal(storyCardBridge.extendedCount, 1009);
 });
@@ -2908,7 +2908,7 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 110-
   assert.ok(getCharacterKinLinks('mira_solen').length >= 1);
   assert.ok(getHouseById('house_garamov')?.name.includes('Garamov'));
 
-  // 4) Regional Leaders archival integration preserves Story Card counts (10 Core + 1,000 Extended = 1,010)
+  // 4) Regional Leaders archival integration preserves Story Card counts (10 Core + 1,000 Extended = 1,019)
   const raw548 = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
   storyCardBridge.ingestArray(Array.isArray(raw548) ? raw548 : raw548.cards);
   assert.equal(storyCardBridge.coreCount, 10, '10 Core Story Cards untouched');
@@ -5658,7 +5658,7 @@ test('96. Elector 4-State Legal Separation & Schema v4 Save/Reload Future Determ
   );
 });
 
-test('97. 10 Constitutional Core Story Cards + 1,000 Extended Story Cards = 1,010 Total, SC-1000 Resolution & Loader Idempotency', async () => {
+test('97. 10 Constitutional Core Story Cards + 1,009 Extended Story Cards = 1,019 Total, SC-1000 Resolution & Loader Idempotency', async () => {
   const rawExtended = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
   storyCardBridge.ingestArray(rawExtended);
   assert.equal(STORY_CARDS.length, 10, 'Must provide 10 Constitutional Core Story Cards');
@@ -5683,7 +5683,7 @@ test('97. 10 Constitutional Core Story Cards + 1,000 Extended Story Cards = 1,01
   assert.ok(sc750 && sc750.id === 'SC-750', 'Must resolve SC-750 beyond old 548 boundary');
   assert.ok(sc1000 && sc1000.id === 'SC-1000', 'Must resolve SC-1000');
   const allSearch = storyCardBridge.searchCards({ query: '', category: 'all', limit: 1010 });
-  assert.equal(allSearch.length, 1009, 'searchCards must index all 1,000 extended Story Cards');
+  assert.equal(allSearch.length, 1009, 'searchCards must index all 1,009 extended Story Cards');
   const loadedCount = await storyCardBridge.loadFromUrl('./adventure-USN2mtkSgpdm-story-cards-548.json');
   assert.equal(loadedCount, 1009, 'loadFromUrl must be idempotent when 1,000 extended cards are already loaded');
 
@@ -8752,11 +8752,11 @@ test('162. 2K Tactical War-Table Scenario Separation, Hover Terrain Modifiers & 
   assert.ok(pySrc.includes('2048') && pySrc.includes('1280'), 'blender-bake-battlefields.py must target 2048x1280 2K output');
 });
 
-test('163. Unified Reader Archive World Atlas: 120 Seats, 18 Rivers, Relief Plates, 1,010 Cards & Campaign Deep-Link', () => {
+test('163. Unified Reader Archive World Atlas: 120 Seats, 18 Rivers, Relief Plates, 1,019 Cards & Campaign Deep-Link', () => {
   const wmSrc = fs.readFileSync('world-map.js', 'utf8');
   const wmCss = fs.readFileSync('world-map.css', 'utf8');
   assert.ok(!wmSrc.includes('10 core + 548 extended'), 'world-map.js must not contain stale 548 card copy');
-  assert.ok(wmSrc.includes('1,000 extended cards (1,010 total)'), 'world-map.js must display 1,010 total Story Cards');
+  assert.ok(wmSrc.includes('1,009 extended cards (1,019 total)'), 'world-map.js must display 1,019 total Story Cards');
   assert.ok(wmSrc.includes('relief-color-r0-c0.webp') && wmSrc.includes('relief-color-r1-c3.webp'), 'world-map.js must wire all 8 baked Blender relief tiles');
   assert.ok(wmSrc.includes('getSubdividedMajorRivers') && wmSrc.includes('GAZETTEER_LOCATIONS'), 'world-map.js must dynamically project 120 canonical settlements and 18 rivers');
   assert.ok(wmSrc.includes('Open Seat in Live Campaign') && wmSrc.includes('./game.html?focus='), 'world-map.js must expose Open Seat in Live Campaign deep-link CTA');
