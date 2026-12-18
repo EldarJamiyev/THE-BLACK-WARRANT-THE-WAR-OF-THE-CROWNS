@@ -4915,8 +4915,8 @@ test('76. Phase 2 Domain Dirty-Flag Bitmask & Analytical Non-Blocking Terrain Ba
   sim.flushCommandQueue();
 
   // Analytical TerrainChunkBaker construction should be near-instant (< 40ms even on slow CI)
-  const t0 = performance.now();
   const world = generateWorldScaleManifest(8420914);
+  const t0 = performance.now();
   const baker = new TerrainChunkBaker(world, { chunkRenderSize: 128 });
   const initMs = performance.now() - t0;
   const pickId = baker.lookupLocationIdAtWorld(5680, 3120);
