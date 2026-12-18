@@ -1,4 +1,5 @@
 import { esc } from '../ui-chrome.js';
+import { selectSettlementPresence } from '../selectors/world-intelligence.js';
 import { getCharacterPortraitMarkup } from '../canon-data.js';
 import {
   KORVIN_VARGA_CHARACTER, DEEP_REACH_NODES, DEEP_REACH_CASTES,
@@ -13,6 +14,26 @@ export function renderDeepReachDrawerHTML(sim) {
   const root = sim?.state || {};
   const state = ensureDeepReachState(root.deepReach);
   const korvinPortrait = getCharacterPortraitMarkup(KORVIN_VARGA_CHARACTER, 'portrait-dossier');
+  const courtPresence = selectSettlementPresence(sim, 'deep_reach');
+  const courtFigures = [
+    ...courtPresence.innerCircle,
+    ...courtPresence.officersAndCourt,
+    ...courtPresence.visiting,
+    ...courtPresence.localAuthorities
+  ];
+  const courtFiguresHtml = courtFigures.map(person => [
+    '<article class="dr-presence-card" data-character-id="' + esc(person.id) + '" data-presence-status="' + esc(person.presenceStatus || 'present') + '">',
+    '<div class="dr-presence-portrait">' + getCharacterPortraitMarkup(person, 'portrait-img') + '</div>',
+    '<div class="dr-presence-copy">',
+    '<div class="dr-kicker">' + esc(person.presenceLabel || 'Present') + '</div>',
+    '<b>' + esc(person.name) + '</b>',
+    '<span>' + esc(person.title || person.role || 'Deep Reach Figure') + '</span>',
+    '<p>' + esc(person.currentActivity || 'At station') + '</p>',
+    '<div class="dr-presence-actions">',
+    '<button type="button" class="cmd-btn" data-action="open-dossier" data-id="' + esc(person.id) + '">Dossier</button>',
+    '<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="' + esc(person.id) + '">Parley</button>',
+    '</div></div></article>'
+  ].join('')).join('');
   const layerRows = state.layers.map((layer, index) => `
     <div class="dr-layer">
       <div class="dr-layer-head"><b>${esc(layer.name)}</b><span>${pct(layer.surveyPct)}% surveyed</span></div>
@@ -61,6 +82,16 @@ export function renderDeepReachDrawerHTML(sim) {
     .dr-portrait{aspect-ratio:3/4;overflow:hidden;border:1px solid #8b7047;border-radius:5px;background:#171715;box-shadow:0 4px 13px rgba(0,0,0,.28)}
     .dr-portrait img{display:block;width:100%;height:100%;object-fit:cover}
     .dr-identity-copy{min-width:0}
+    .dr-presence-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+    .dr-presence-head span{color:#a99b84;font-size:9px;text-transform:uppercase;letter-spacing:.6px}
+    .dr-presence-card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;background:#1d1b18;border:1px solid #605039;border-radius:5px;padding:9px}
+    .dr-presence-portrait{width:72px;height:90px;overflow:hidden;background:#171715;border:1px solid #8b7047;border-radius:4px}
+    .dr-presence-portrait img{display:block;width:100%;height:100%;object-fit:cover}
+    .dr-presence-copy{min-width:0;display:grid;gap:3px}
+    .dr-presence-copy>b{color:#e4d5b7;font:15px Georgia,serif}
+    .dr-presence-copy>span{color:#b99a62;font-size:10px}
+    .dr-presence-copy>p{margin:2px 0 5px;color:#a99f8e;font-size:10px;line-height:1.45}
+    .dr-presence-actions{display:flex;gap:6px;flex-wrap:wrap}
     @media(max-width:520px){.dr-identity{grid-template-columns:94px minmax(0,1fr);gap:9px}}
     .dr-note{border-left:3px solid #a88a52;background:#2b261d;padding:9px 11px;color:#c6b89f;font-size:11px;line-height:1.5}
     .dr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
@@ -84,6 +115,13 @@ export function renderDeepReachDrawerHTML(sim) {
       <div class="dr-kicker">The Frost-Ledger Dominion</div>
       <p class="dr-sub">The hidden criminal, industrial and intelligence network beneath the northern mountain system. Korvin Varga administers operations; Eldar Garamov retains ultimate sovereign authority.</p>
       <div class="dr-note">91,200 km² is the cumulative network-equivalent across five strata, not a continuous open cavern or new surface territory. No surface entrance is registered inside the Domain. Widow’s Notch remains sealed.</div>
+    </section>
+    <section class="dr-panel" data-testid="deep-reach-court-presence" aria-label="Court and figures present">
+      <div class="dr-presence-head">
+        <h3>COURT &amp; FIGURES PRESENT</h3>
+        <span>${courtPresence.totalPresentCount} figure${courtPresence.totalPresentCount === 1 ? '' : 's'} stationed here</span>
+      </div>
+      ${courtFiguresHtml || '<p class="dr-muted">No named figures are currently stationed inside the Deep Reach.</p>'}
     </section>
     <div class="dr-grid">
       <div class="dr-stat"><b>91,200 km²</b><span>Five-stratum equivalent</span></div>
