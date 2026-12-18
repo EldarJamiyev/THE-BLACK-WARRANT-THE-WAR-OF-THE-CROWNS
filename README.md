@@ -731,6 +731,16 @@ Ordinary readiness is staged rather than instantaneous:
 
 The 200-person central cadre includes command, intelligence, quartermasters, surgeons, armourers, and other specialists. The Banner's quality is founded on selection, training, leadership, cohesion, and accumulated experience. It is not immune to losses, fatigue, bad intelligence, disease, terrain, or supply failure.
 
+### The Blackthorne Academy of Arms and Service
+
+The Domain's principal military school stands within **Blackthorne Ward**. Known also as the Black Banner Academy, it is the exclusive official training and qualification institution for every sworn Bannerman. Its motto is **"No one is born a Black Banner. Every Black Banner is made."** All 1,000 sworn members present at Campaign Day 1 are established Academy graduates; their individual names and graduation dates are not retroactively fabricated.
+
+**Master Edran Thalen**, age 56 at Campaign Day 1, is the First Preceptor, headmaster and Keeper of the Seven Courts. Known as **The Last Measure**, he began as an ungifted student and developed an exceptional method for diagnosing and correcting each learner's particular weaknesses. His achievement is the mastery he develops in others, not an invented record of commanding troops or defeating every warrior. His authority is academic—teaching, assessment, examination and certification only—and does not replace Eldar, Cedric Ravenshield, Kael Draven or any established military command.
+
+The Academy's Seven Measures move from honest initial assessment through physical reconstruction, weapon disciplines, correction of bad habits, unfamiliar battlefield conditions, retention/recovery/formation work and final integration. Its campus facilities are the Seven Courts, Hall of a Thousand Forms, Iron Horse Grounds, Mountain of Trials, Armourers' Gallery, House of Recovery and Hall of the Black Standard. All are facilities within Blackthorne Ward, not additional settlements or fortifications.
+
+Every future sworn member must independently reach **91/100 or higher in all twelve registered combat disciplines**, pass a separate conduct and judgment review, freely swear the Black Banner Founding Oath, and fill an authenticated permanent vacancy. Scores are never averaged; there is no honorary admission or automatic replacement timer. The game tracks named candidates, their twelve scores, curriculum, training weeks, examination, oath, costs and graduate register. Weekly instruction is funded from the Domain treasury, capacity is limited, and underfunding pauses progress. A graduate can restore only one permanent vacancy, and the sworn establishment cannot exceed 1,000. See [the full Academy canon](./docs/BLACKTHORNE_ACADEMY_CANON.md) and [the persisted training and qualification system](./game/blackthorne-academy.js).
+
 ### Command and senior officers
 
 | Person | Responsibility |
