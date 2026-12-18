@@ -589,3 +589,53 @@ test('Volume XXIX adds four Garamov Domain histories and preserves both Tavian j
     assert.ok(voiceGuide.includes(name), 'missing voice-guide entry: ' + name);
   }
 });
+
+test('Volume XXX deepens four existing independent-cast biographies and keeps author-only prose out of runtime guidance', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/30-the-accounts-behind-the-road.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  const ids = ['mara_venn', 'rellan_quist', 'savin_merrow', 'deren_kaust'];
+  for (const n of [1, 2, 3, 4]) assert.ok(history.includes('## ' + n + '.'));
+  assert.equal(history.split('### Third-person limited viewpoint:').length - 1, 4);
+  assert.ok(history.includes('No numeric relationship state changes'));
+  assert.ok(history.includes('strictly non-supernatural'));
+
+  const starts = [1, 2, 3, 4].map(n => history.indexOf('## ' + n + '.'));
+  const scenes = starts.map((start, i) =>
+    history.slice(start, i === 3 ? history.indexOf('## Relationship bridges', start) : starts[i + 1])
+  );
+
+  for (let i = 0; i < ids.length; i++) {
+    const id = ids[i];
+    const journey = getExpandedCharacterJourney(id);
+    const profile = getCharacterLiteraryProfile(id);
+    assert.ok(journey && profile, 'missing existing independent-cast journey/profile: ' + id);
+    assert.equal(journey.supplementalHistoryDocument, historyPath);
+    assert.ok(journey.supplementalHistoryDocuments?.includes(historyPath));
+    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(profile.expandedJourney.supplementalHistoryDocuments?.includes(historyPath));
+    assert.ok(history.includes('**Character ID:** ' + String.fromCharCode(96) + id + String.fromCharCode(96)));
+    assert.ok(scenes[i].includes('### Third-person limited viewpoint:'));
+    assert.ok(scenes[i].includes('### Chronology: Pre-campaign'));
+    assert.ok(scenes[i].includes('### Continuity note'));
+    assert.ok(scenes[i].length > 1500, 'short authored section: ' + id);
+    assert.ok(profile.relationshipLenses.length >= 2);
+    assert.ok(profile.arcStages.length >= 4);
+    const guidance = formatCharacterLiteraryGuidance(profile);
+    assert.ok(guidance.length > 30);
+    assert.doesNotMatch(guidance, /Tella Venn|Saren Quist|Maera Merrow|Kell Kaust/);
+  }
+
+  const relationships = readFileSync(new URL('../docs/CHARACTER_RELATIONSHIP_MATRIX.md', import.meta.url), 'utf8');
+  const arcBible = readFileSync(new URL('../docs/CHARACTER_ARC_BIBLE.md', import.meta.url), 'utf8');
+  const voiceGuide = readFileSync(new URL('../docs/CHARACTER_VOICE_GUIDE.md', import.meta.url), 'utf8');
+  const expandedIndex = readFileSync(new URL('../manuscript/character-development/expanded-journeys/README.md', import.meta.url), 'utf8');
+  const manuscriptIndex = readFileSync(new URL('../manuscript/INDEX.md', import.meta.url), 'utf8');
+  assert.ok(relationships.includes('Supplementary independent-cast relationship foundations — Volume XXX'));
+  assert.ok(arcBible.includes('Supplementary independent-cast journeys — Volume XXX'));
+  assert.ok(voiceGuide.includes('Independent-cast voices — Volume XXX'));
+  assert.ok(expandedIndex.includes('30-the-accounts-behind-the-road.md'));
+  assert.ok(manuscriptIndex.includes('30-the-accounts-behind-the-road.md'));
+  for (const name of ['Mara Venn', 'Rellan Quist', 'Savin Merrow', 'Deren Kaust']) {
+    assert.ok(voiceGuide.includes(name), 'missing voice entry: ' + name);
+  }
+});
