@@ -558,7 +558,7 @@ test('Phase 2.2B Section 6: Exhaustive audit of all 21 ordered 3-stage story arc
   const legacyChains = STORY_ARC_CHAINS.filter(c => !authoredIds.has(c.id));
   assert.equal(STORY_ARC_CHAINS.length, 25, 'STORY_ARC_CHAINS must reconcile to exactly 25 three-stage chains (4 legacy + 21 authored)');
   assert.equal(legacyChains.length, 4, 'Exactly 4 legacy 3-stage chains must accompany the 21 authored story arcs');
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 487, 'Live registry must confirm exactly 475 authored expansions');
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 487, 'Live registry must confirm exactly 487 authored expansions');
 
   const legacyChainAuditRecords = [];
   for (const chain of legacyChains) {
