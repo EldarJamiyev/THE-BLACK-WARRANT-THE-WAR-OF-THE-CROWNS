@@ -11,6 +11,7 @@ import {
   createInitialAcademyState,
   enrollAcademyCandidate,
   tickAcademyWeekly,
+  reviewAcademyConduct,
   examineAcademyCandidate,
   swearAcademyOath,
   inductAcademyGraduate,
@@ -89,6 +90,12 @@ test('a weak recruit can reach the full standard through the Seven Measures, exa
   assert.equal(getAcademyQualification(candidate).qualified, true);
   assert.equal(candidate.integratedWeeks, 8);
 
+  const conductReview = reviewAcademyConduct(academy, candidate.id, 3999);
+  assert.equal(conductReview.ok, true);
+  assert.equal(candidate.conductRecord.reviewed, true);
+  assert.equal(candidate.conductRecord.reviewStatus, 'passed');
+  assert.deepEqual(candidate.conductRecord.reviewers, ['Master Edran Thalen · First Preceptor', 'Independent Academy Standards Examiner']);
+
   const firstSkill = ACADEMY_COMBAT_SKILLS[0].id;
   candidate.skills[firstSkill] = 90.99;
   const rejected = examineAcademyCandidate(academy, candidate.id, 4000);
@@ -106,6 +113,24 @@ test('a weak recruit can reach the full standard through the Seven Measures, exa
   assert.equal(oath.ok, true);
   assert.equal(candidate.status, 'oath_sworn');
   assert.equal(candidate.oathAccepted, true);
+});
+
+test('the independent conduct review is a mandatory, separately recorded gate', () => {
+  const academy = createInitialAcademyState();
+  const enrolled = enrollAcademyCandidate(academy, { name: 'Maren Holt', rng: () => 0 });
+  const candidate = enrolled.candidate;
+  candidate.status = 'ready_for_exam';
+  candidate.measureIndex = ACADEMY_MEASURES.length;
+  for (const skill of ACADEMY_COMBAT_SKILLS) candidate.skills[skill.id] = 96;
+  candidate.conductRecord.warnings.push('Deliberately falsified a training record.');
+  const review = reviewAcademyConduct(academy, candidate.id, 41);
+  assert.equal(review.ok, false);
+  assert.equal(candidate.conductRecord.reviewed, true);
+  assert.equal(candidate.conductRecord.reviewStatus, 'failed');
+  const exam = examineAcademyCandidate(academy, candidate.id, 42);
+  assert.equal(exam.ok, false);
+  assert.match(exam.message, /conduct/i);
+  assert.equal(swearAcademyOath(academy, candidate.id, 43).ok, false);
 });
 
 test('Academy training pauses without funding and never manufactures sworn strength', () => {
@@ -138,6 +163,7 @@ test('only an oath-sworn graduate can fill one authenticated vacancy; the 1,000 
   candidate.status = 'ready_for_exam';
   candidate.measureIndex = ACADEMY_MEASURES.length;
   for (const skill of ACADEMY_COMBAT_SKILLS) candidate.skills[skill.id] = 91;
+  assert.equal(reviewAcademyConduct(academy, candidate.id, 29).ok, true);
   assert.equal(examineAcademyCandidate(academy, candidate.id, 30).ok, true);
   assert.equal(swearAcademyOath(academy, candidate.id, 31).ok, true);
 
