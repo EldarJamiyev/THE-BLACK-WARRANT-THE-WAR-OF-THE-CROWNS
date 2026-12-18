@@ -1246,7 +1246,11 @@ export function tickEconomyMonthly(economy, logistics, academy = null) {
   const alreadyDeducted = Number(economy.monthlyLaborDeductedSM || 0);
   economy.monthlyLaborDeductedSM = 0;
   const rawMonthlyNet = Math.round((proj.annualReceipts - proj.annualSpending) / 12);
-  const monthlyNet = rawMonthlyNet + alreadyDeducted;
+  // Candidate instruction is posted as a funded weekly treasury debit. Keep it in
+  // the annual budget projection, but add back its monthly forecast share here so
+  // the same instruction is not charged again by monthly reconciliation.
+  const academyTrainingDirectDebitOffsetSM = Math.round(Number(proj.annualAcademyTrainingSM || 0) / 12);
+  const monthlyNet = rawMonthlyNet + alreadyDeducted + academyTrainingDirectDebitOffsetSM;
   economy.lastMonthlyNetSM = rawMonthlyNet;
 
   // Monthly Infirmary supply resupply if Blackthorn Infirmary Expansion is completed
@@ -1280,6 +1284,7 @@ export function tickEconomyMonthly(economy, logistics, academy = null) {
     startingPrincipalDebt,
     rawMonthlyNet,
     appliedNet: monthlyNet,
+    academyTrainingDirectDebitOffsetSM,
     interestSM,
     closingTreasurySM: economy.treasurySM,
     closingDebtSM: economy.debtSM
