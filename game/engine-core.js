@@ -3152,16 +3152,29 @@ export class GameSimulation {
       : null;
     if (battleEnemyPolityId && campaignWarId && targetTerrStatus) {
       const campaignWarIsActive = s.livingRealm?.activeWars?.some(item => item.id === campaignWarId && item.status === 'active');
+      const enemyAlreadyOccupies = Boolean(targetTerrStatus.isOccupied && targetTerrStatus.occupierId === battleEnemyPolityId);
+      const domainAlreadyOccupies = Boolean(targetTerrStatus.isOccupied && targetTerrStatus.occupierId === 'garamov_domain');
       if (campaignWarIsActive && aftermath.outcome === 'defeat' && aftermath.campaignCaptureOnDefeat
-          && targetTerrStatus.legalOwnerId === 'garamov_domain') {
+          && targetTerrStatus.legalOwnerId === 'garamov_domain' && !enemyAlreadyOccupies) {
         const occupation = establishMilitaryOccupation(s, this.graph, siegeLocId, battleEnemyPolityId, {
           method: 'campaign_breach',
           battleId,
           warId: campaignWarId
         });
         if (occupation.ok) this.logChronicle('Military Occupation', occupation.message);
+      } else if (campaignWarIsActive && aftermath.outcome === 'defeat' && aftermath.campaignCaptureOnDefeat
+          && targetTerrStatus.legalOwnerId !== 'garamov_domain' && domainAlreadyOccupies) {
+        const recapture = liberateOrRecaptureHolding(s, this.graph, siegeLocId, battleEnemyPolityId, {
+          method: 'campaign_ai_recapture'
+        });
+        if (recapture?.ok) this.logChronicle('Military Recapture', recapture.message);
+      } else if (campaignWarIsActive && aftermath.outcome === 'victory' && enemyAlreadyOccupies) {
+        const recapture = liberateOrRecaptureHolding(s, this.graph, siegeLocId, 'garamov_domain', {
+          method: 'campaign_countercapture'
+        });
+        if (recapture?.ok) this.logChronicle('Military Recapture', recapture.message);
       } else if (campaignWarIsActive && aftermath.outcome === 'victory' && aftermath.campaignCaptureOnVictory
-          && targetTerrStatus.legalOwnerId !== 'garamov_domain') {
+          && targetTerrStatus.legalOwnerId !== 'garamov_domain' && !domainAlreadyOccupies) {
         const occupation = establishMilitaryOccupation(s, this.graph, siegeLocId, 'garamov_domain', {
           method: 'campaign_countercapture',
           battleId,
