@@ -3061,7 +3061,7 @@ export class GameSimulation {
 
       // 6. Weekly Pulse
       if (s.meta.totalDaysElapsed % 7 === 0) {
-        const weeklyLedgerMsg = tickEconomyWeekly(s.economy, s.logistics);
+        const weeklyLedgerMsg = tickEconomyWeekly(s.economy, s.logistics, s.academy);
         if ((s.logistics.domainForces.reservistsCalled || 0) > 0) {
           this.logChronicle('Treasury', weeklyLedgerMsg);
         }
@@ -3096,7 +3096,7 @@ export class GameSimulation {
 
       // 7. Monthly Pulse
       if (newMonth) {
-        const ledgerMsg = tickEconomyMonthly(s.economy, s.logistics);
+        const ledgerMsg = tickEconomyMonthly(s.economy, s.logistics, s.academy);
         this.logChronicle('Treasury', ledgerMsg);
         recalculateBudgetProjection(s.economy, s.logistics, s.academy);
       }
