@@ -469,3 +469,21 @@ Dorrik represents mining, smelting and foundry guild interests, not the Domain t
 Tavian’s exceptional speciality is field continuity rather than duelling fame: the Returning Line teaches NCOs to anchor at defensible ground, count individual statuses accurately and restore formation and command contact. His Greybridge contribution is bounded to recovering and rejoining a separated rear file; it does not alter the operation’s established casualties or Eldar’s actions. Cedric retains operational second command, Aldwin retains deployment/readiness and Kael retains assault command. Tavian remains part of the existing 1,000 sworn, not an additional billet or unit.
 
 All four have independent goals, voice guidance, four-block daily schedules, autonomous decision profiles and choice-driven three-stage campaign arcs. Family members named in their histories remain authored supporting figures, not automatically registered runtime NPCs.
+
+## Supplementary independent-cast journeys — Volume XXX
+
+[**The Accounts Behind the Road**](../manuscript/character-development/expanded-journeys/30-the-accounts-behind-the-road.md) deepens four existing common-born characters whose occupations connect political decisions to the people who measure, move and record their consequences.
+
+### Mara Venn — The Weight That Would Not Become an Accusation
+Tella Venn's grain-measure discipline, Orlen Venn's cart work and Jory Venn's practical view of delayed wages shape Mara's standards. A wet-grain dispute at sixteen explains why she preserves both readings and refuses to turn a shortfall into a theft claim without proof. Her flaw is not simply caution: she can become impatient and proud of the trust she has earned. She remains a market weights clerk without elected authority.
+
+### Rellan Quist — The Price of a Crossing
+Saren Quist's ferryman work and Hessa Quist's maintenance/accounting discipline explain Rellan's knowledge of load, weather, carrier and payment. An early decision to cover a disputed carrier fee establishes that he understands the risk he sometimes transfers to others. His missing associate remains unresolved. Rellan's ambition for independence is complicated by the obligations his brokerage creates; he is neither a tollmaster nor a Veiled Court operative.
+
+### Savin Merrow — The Copy That Stayed beside the Original
+Maera Merrow's reading lessons, Tovan Merrow's river trade and Eda Merrow's account work ground Savin's interest in testimony. The earlier deposition remains morally unresolved, but this volume deepens his fear that preserving overlooked voices may also protect his reputation. He must decide when a qualified account should be published without converting an annalist into a judge.
+
+### Deren Kaust — The Muster That Had to Be Earned
+Kell Kaust's levy service and Mera Kaust's wage records explain Deren's insistence that promised pay is not received pay. His professional trust with Berric Kest began when Berric accepted a corrected muster rather than a flattering total. Deren's flaw is that refusal can become a point of pride, delaying the work of finding safe terms. Berric remains Grey Pennon's commander and final contract authority; no standing strength is introduced.
+
+These journeys add family and professional history without adding active family NPCs, a faction, deployment, legal verdict, campaign memory or predetermined relationship outcome.
