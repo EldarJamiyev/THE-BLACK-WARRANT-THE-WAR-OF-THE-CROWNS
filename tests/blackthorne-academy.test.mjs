@@ -20,6 +20,7 @@ import {
 import { createInitialLogisticsState, reconcileBlackBannerCompanies } from '../game/logistics.js';
 import { createInitialEconomyState, recalculateBudgetProjection, compute30DayForecast } from '../game/economy.js';
 import { tickGovernedContinentDaily } from '../game/governed-continent.js';
+import { appendCausalEvent } from '../game/living-realm.js';
 import { CANON_CHARACTERS, resolveCharacterIllustratedArt } from '../game/canon-data.js';
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile, VOICE_PROFILES } from '../game/npc-dossiers.js';
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
@@ -260,6 +261,58 @@ test('only an oath-sworn graduate can fill one authenticated vacancy; the 1,000 
   const blocked = inductAcademyGraduate(academy, second.candidate.id, full, 34);
   assert.equal(blocked.ok, false, 'an unqualified, un-oathed candidate cannot enter the Brotherhood');
   assert.equal(full.totalSworn, 1000);
+});
+
+test('causal archive pruning protects every active direct reference without unbounded ancestry traversal', () => {
+  const sim = new GameSimulation({ seed: 9104 });
+  const lr = sim.state.livingRealm;
+  const archived = {};
+  for (let i = 0; i < 700; i++) {
+    const id = `archived_root_${String(i).padStart(4, '0')}`;
+    archived[id] = {
+      id,
+      type: 'ARCHIVED_TEST',
+      day: i + 1,
+      tick: 0,
+      causeEventId: null,
+      rootCauses: []
+    };
+  }
+  const active = [];
+  for (let i = 0; i < 120; i++) {
+    active.push({
+      id: `active_test_${String(i).padStart(3, '0')}`,
+      type: 'ACTIVE_TEST',
+      day: 800,
+      tick: i,
+      causeEventId: null,
+      rootCauses: Array.from({ length: 4 }, (_unused, j) =>
+        `archived_root_${String(i * 4 + j).padStart(4, '0')}`),
+      consequenceIds: []
+    });
+  }
+  lr.archivedCausalEventIndex = archived;
+  lr.causalEvents = active;
+  lr.eventCooldowns = {};
+  lr.eventSequence = 100000;
+  const activeDirectReferences = new Set(active.slice(0, 119).flatMap(event => event.rootCauses));
+
+  const event = appendCausalEvent(sim.state, sim.graph, {
+    type: 'ACADEMY_ARCHIVE_PROTECTION_TEST',
+    title: 'Direct Reference Retention',
+    summary: 'Every active event reference must survive archive compaction.',
+    cooldownKey: 'academy_archive_protection_test'
+  });
+  assert.ok(event);
+  for (const activeEvent of lr.causalEvents) {
+    for (const referenceId of [activeEvent.causeEventId, ...(activeEvent.rootCauses || [])].filter(Boolean)) {
+      assert.ok(lr.archivedCausalEventIndex[referenceId],
+        `active event ${activeEvent.id} must retain directly referenced archived record ${referenceId}`);
+    }
+  }
+  assert.equal(Object.keys(lr.archivedCausalEventIndex).length, 476,
+    'archive size stays proportional to the 476 direct references rather than traversing all historical ancestry');
+  assert.equal(activeDirectReferences.size, 476);
 });
 
 test('settlement-local institution mirrors stay deterministic after a JSON save/load breaks shared references', () => {
