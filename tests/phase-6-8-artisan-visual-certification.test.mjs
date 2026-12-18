@@ -254,13 +254,18 @@ test('Phase 6.15: Runtime presence tracks a travelling character at both the hom
 
 
 
+
 test('Phase 6.16: Dossier artwork fills portrait and memory frames without letterboxing or source distortion', () => {
   const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
   const ruleBody = (selector) => {
-    const escaped = selector.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
-    const matches = [...css.matchAll(new RegExp('(?:^|\\n)' + escaped + '[\\s\\S]*?\\{([^}]*)\\}', 'g'))];
-    assert.ok(matches.length, 'Missing CSS rule: ' + selector);
-    return matches.at(-1)[1];
+    const exact = '\n' + selector + ' {';
+    let position = css.lastIndexOf(exact);
+    if (position < 0) position = css.lastIndexOf('\n' + selector + ',');
+    assert.ok(position >= 0, 'Missing CSS rule: ' + selector);
+    const open = css.indexOf('{', position);
+    const close = css.indexOf('}', open);
+    assert.ok(open >= 0 && close > open, 'Malformed CSS rule: ' + selector);
+    return css.slice(open + 1, close);
   };
 
   const bookPortrait = ruleBody('.artisan-book-portrait');
@@ -289,10 +294,14 @@ test('Phase 6.16: Dossier artwork fills portrait and memory frames without lette
 test('Phase 6.16: Vellum status and metadata colours meet WCAG AA contrast on both parchment tones', () => {
   const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
   const ruleBody = (selector) => {
-    const escaped = selector.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
-    const matches = [...css.matchAll(new RegExp('(?:^|\\n)' + escaped + '[\\s\\S]*?\\{([^}]*)\\}', 'g'))];
-    assert.ok(matches.length, 'Missing CSS rule: ' + selector);
-    return matches.at(-1)[1];
+    const exact = '\n' + selector + ' {';
+    let position = css.lastIndexOf(exact);
+    if (position < 0) position = css.lastIndexOf('\n' + selector + ',');
+    assert.ok(position >= 0, 'Missing CSS rule: ' + selector);
+    const open = css.indexOf('{', position);
+    const close = css.indexOf('}', open);
+    assert.ok(open >= 0 && close > open, 'Malformed CSS rule: ' + selector);
+    return css.slice(open + 1, close);
   };
   const colorFrom = (selector) => {
     const match = ruleBody(selector).match(/color:\s*(#[0-9a-f]{6})\s*!important/i);
