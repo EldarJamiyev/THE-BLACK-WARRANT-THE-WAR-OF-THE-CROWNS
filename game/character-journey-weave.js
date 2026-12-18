@@ -12,7 +12,8 @@ const FILES = Object.freeze({
   valedorn: 'manuscript/character-development/expanded-journeys/09-valedorn-crown-crisis-dramatic-arcs.md',
   realms: 'manuscript/character-development/expanded-journeys/10-sovereigns-and-imperial-houses-dramatic-arcs.md',
   regional: 'manuscript/character-development/expanded-journeys/11-regional-workers-and-civic-networks-dramatic-arcs.md',
-  champions: 'manuscript/character-development/expanded-journeys/12-champions-and-historical-legacies-dramatic-arcs.md'
+  champions: 'manuscript/character-development/expanded-journeys/12-champions-and-historical-legacies-dramatic-arcs.md',
+  domain: 'manuscript/character-development/expanded-journeys/28-the-four-pillars-of-the-domain.md'
 });
 const FOUNDATION_FILES = Object.freeze({
   peak_six:'manuscript/character-development/peak-six/README.md',
@@ -20,7 +21,8 @@ const FOUNDATION_FILES = Object.freeze({
   valedorn: 'manuscript/character-development/expanded-journeys/02-valedorn-crown-crisis.md',
   realms: 'manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md',
   regional: 'manuscript/character-development/expanded-journeys/04-regional-workers-and-civic-networks.md',
-  champions: 'manuscript/character-development/expanded-journeys/05-champions-and-historical-legacies.md'
+  champions: 'manuscript/character-development/expanded-journeys/05-champions-and-historical-legacies.md',
+  domain: 'manuscript/character-development/expanded-journeys/28-the-four-pillars-of-the-domain.md'
 });
 const CAMPAIGN_STORY_FILE = 'manuscript/character-development/expanded-journeys/13-winter-ledger-and-war-of-crowns-campaign-arcs.md';
 const RELATIONSHIP_STORY_FILE = 'manuscript/character-development/expanded-journeys/14-relational-crucibles-and-memory-arcs.md';
@@ -30,11 +32,16 @@ const STORY_CYCLE_FILES = Object.freeze({
   valedorn: 'manuscript/character-development/expanded-journeys/16-valedorn-and-the-seven-seals-story-cycle.md',
   realms: 'manuscript/character-development/expanded-journeys/17-seven-realms-winter-exchange-story-cycle.md',
   regional: 'manuscript/character-development/expanded-journeys/18-regional-people-and-civic-networks-story-cycle.md',
-  champions: 'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md'
+  champions: 'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md',
+  domain: 'manuscript/character-development/expanded-journeys/28-the-four-pillars-of-the-domain.md'
 });
 const MAIN_STORY_CYCLE_FILE = 'manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md';
 
 const ROWS = {
+  aveline_dorr: ['domain','Community representation, local legitimacy and a mandate that must be renewed through real hearings.','Let Aveline challenge policy without claiming unanimity or sovereign veto; petitions create questions, not findings. Keep the Seven Hearths distinct from the High Court.'],
+  halric_sorne: ['domain','Judicial independence, evidentiary discipline and the human cost of delay.','Keep allegation, admissible evidence, finding and remedy separate. The First Justiciar does not command the sovereign or Banner; rulings must follow jurisdiction and evidence.'],
+  dorrik_vask: ['domain','Industrial capacity, mine safety, guild consent and the tension between military supply and civilian contracts.','Distinguish reserve, inspected safe output, promised production and delivered goods. Dorrik cannot commandeer mines or grant unlimited output.'],
+  tavian_rusk: ['domain','The Iron Thread: senior NCO authority, field accountability and disciplined recovery when command signals fail.','Preserve the Returning Line as a recovery doctrine, not a guarantee. Cedric retains operational command; Aldwin retains deployment and readiness; Kael retains assault command. Do not alter Banner totals.'],
   eldar_garamov: ['household','Sovereignty, private duty and obligations that cannot all be satisfied at once.','Show the exact duty, evidence available and people who bear its cost. Preserve Eldar’s absolute honour and capability; use incompatible obligations, finite time and real consequences rather than incompetence.'],
   aliya_jamiyeva: ['household','Independent civil authority, household stewardship and marriage without erasure.','Keep Aliya within the civil Regency Writ. Let her notice the person hidden by an account, decide without emotional permission and disagree with Eldar without becoming disloyal.'],
   serella_garamov: ['household','Dynastic memory, constitutional judgement and family affection beyond the Register.','Distinguish original, copy, recollection and inference. Let accurate records disappoint loved ones without turning Serella into a cold legal instrument.'],
@@ -181,6 +188,8 @@ const HISTORY_XXVII_IDS = new Set([
   'jorin_vass','mina_pell','verena_bargewell','sela_fen'
 ]);
 const HISTORY_XXVII_DOCUMENT = 'manuscript/character-development/expanded-journeys/27-the-routes-we-inherit.md';
+const HISTORY_XXVIII_IDS = new Set(['aveline_dorr','halric_sorne','dorrik_vask','tavian_rusk']);
+const HISTORY_XXVIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/28-the-four-pillars-of-the-domain.md';
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
   return [characterId, Object.freeze({
@@ -208,7 +217,9 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
             ? HISTORY_XXVI_DOCUMENT
             : HISTORY_XXVII_IDS.has(characterId)
               ? HISTORY_XXVII_DOCUMENT
-              : null,
+              : HISTORY_XXVIII_IDS.has(characterId)
+                ? HISTORY_XXVIII_DOCUMENT
+                : null,
     dossierSummary,
     runtimeGuidance
   })];
