@@ -2952,8 +2952,6 @@ export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
   halric_sorne: 'assets/art/characters/HALRIC SORNE — FIRST JUSTICIAR OF THE GARAMOV HIGH COURT.jpg',
   rellan_quist: 'assets/art/characters/RELLAN QUIST — “THE LANTERN BROKER”.jpg',
   savin_merrow: 'assets/art/characters/SAVIN MERROW — “THE ROADSIDE ANNALIST”.jpg',
-  tavren_sarven: 'assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg',
-  edran_sarven: 'assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg',
   vane_garamov: 'assets/art/characters/VANE GARAMOV — Senior Patriarch of House Garamov, Grandfather of Eldar Garamov..jpg',
   torren_blackbanner: 'assets/art/extended/captain-torren.jpg',
   captain_torren: 'assets/art/extended/captain-torren.jpg',
