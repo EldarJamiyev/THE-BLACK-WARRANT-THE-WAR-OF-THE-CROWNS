@@ -2796,26 +2796,8 @@ export const EXPANDED_POLITICAL_CAST_15 = [
   }
 ];
 
-export const BLACKTHORNE_ACADEMY_HEADMASTER = {
-  id: 'edran_thalen',
-  name: 'Master Edran Thalen',
-  title: 'The Last Measure · First Preceptor · Keeper of the Seven Courts',
-  polityId: 'garamov_domain',
-  locationId: 'blackthorne_ward',
-  role: 'academy_headmaster',
-  personality: { honour: 94, ambition: 12, cynicism: 18, paranoia: 12, mercy: 82, greed: 0, compactLoyalty: 88 },
-  publicStance: 'Heads the Blackthorne Academy of Arms and Service. He assesses every candidate individually, teaches the Seven Measures and certifies combat mastery without holding field command.',
-  biography: {
-    ageAtCampaignStart: 56,
-    professionalHistory: 'Born in Blackthorne Ward without noble rank or a celebrated martial tradition, Edran began as a weak student with poor coordination, modest endurance and awkward weapon handling. He rebuilt his own technique through observation, recorded practice and deliberate correction. His defining gift became a precise ability to diagnose why a particular learner fails and adapt instruction to that person. He became First Preceptor of the Blackthorne Academy as the institution developed alongside the Black Banner.',
-    personalHistory: 'Patient, composed and exacting. He refuses to humiliate students for honest failure, but is uncompromising about falsified examinations, concealed mistakes and reckless endangerment. His legacy is measured by the people he teaches to exceed their starting ability.',
-    authorityBoundary: 'Academic instruction, assessment, examination and certification only. No field command, sovereign authority or independent command over sworn Bannermen.'
-  },
-  hiddenThought: 'A student’s first score is evidence of where to begin, never a verdict on what they can become.',
-  initialRelation: { trust: 78, standing: 86, deterrence: 28 }
-};
 export const TOGRUL_GARAMOV_CHARACTER = { ...TOGRUL_GARAMOV_CANON };
-export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4, BLACKTHORNE_ACADEMY_HEADMASTER, ...GARAMOV_FOUR_CHARACTERS];
+export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4, ...GARAMOV_FOUR_CHARACTERS];
 
 // Attach canonical house/family/institution metadata onto every character record
 for (const c of CANON_CHARACTERS) {
@@ -2969,8 +2951,7 @@ export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
   rhela_taryn: 'assets/art/extended/steward-ordel.jpg',
   berric_kest: 'assets/art/extended/steward-marcher.jpg',
   tavren_sarven: 'assets/art/extended/steward-steppe.jpg',
-  edran_sarven: 'assets/art/extended/steward-steppe.jpg',
-  edran_thalen: 'assets/art/extended/edran-thalen.svg'
+  edran_sarven: 'assets/art/extended/steward-steppe.jpg'
 });
 
 for (const c of CANON_CHARACTERS) {

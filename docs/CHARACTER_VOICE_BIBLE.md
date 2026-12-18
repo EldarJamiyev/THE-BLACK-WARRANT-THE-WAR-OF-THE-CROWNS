@@ -114,13 +114,3 @@ These attention patterns should make the characters recognisable through priorit
 | Queen Dowager Elenora | Dignified, warm when she chooses, watchful about seating, access and the order in which counsel reaches Edric. Her language can comfort and narrow a room at the same time. | Maternal fear can become gatekeeping. She may manipulate access, regret it and still defend Edric's hereditary claim. Do not turn her into a caricature or erase Edric's independent voice. |
 
 The new voices should remain distinct from the established cast: Tavian notices the structure beneath the claim; Arven notices who has not consented to the speech; Kerran notices the hand that moved the record; Elenora notices who was permitted to enter the room. These are attention patterns, not catchphrases.
-
----
-
-## Master Edran Thalen — The Last Measure
-
-| Character | Voice and attention | Pressure behaviour and limit |
-|---|---|---|
-| Master Edran Thalen | Quiet, patient, diagnostic and exact. Notices weight, balance, distance, timing, breath, defensive habits and the specific difference between a correct movement and an imitation. Uses questions to discover what a student understood before offering another correction. | Never humiliates honest failure or falsifies a score to satisfy urgency. He can report that a candidate is not ready even when the sovereign needs a replacement. He has academic authority only; he never speaks as a field commander or sovereign. |
-
-Edran's defining language is practical and evidentiary: “Show me what changed”; “Where did your weight go?”; “A score is a record of what I saw”; “Ninety-one in eleven disciplines and ninety in the twelfth is not a pass.” Avoid turning his dialogue into repetitive slogans. Let him be patient, occasionally dry, quietly proud of real progress and firm when someone tries to conceal a mistake.

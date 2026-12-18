@@ -745,16 +745,6 @@ export function tickGovernedContinentDaily(state, graph = null, _rng = null) {
       if (inst.pressureState !== 'steady') strainedInst++;
     }
 
-    // The same institutions may also be represented in the settlement-local
-    // dynamics ledger (created by authored governance effects). They must be
-    // synchronized by value, not by shared object identity: JSON save/reload
-    // necessarily separates object references.
-    if (st?.institutions && typeof st.institutions === 'object' && !Array.isArray(st.institutions)) {
-      for (const inst of rec.institutions) {
-        st.institutions[inst.type] = { ...inst };
-      }
-    }
-
     // Settlement-local and continent-level ledgers can represent the same institutions.
     // Synchronize their values explicitly so the relationship survives JSON save/reload,
     // which intentionally does not preserve shared object identity.

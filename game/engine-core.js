@@ -66,17 +66,6 @@ import {
   reviewAliyaRegencyDecision
 } from './dynasty-romance.js';
 import { MASTERY_MATRIX_1000, computeActiveSkillModifiers } from './skill-matrix.js';
-import {
-  createInitialAcademyState,
-  ensureAcademyState,
-  enrollAcademyCandidate,
-  setAcademyCandidateTraining,
-  tickAcademyWeekly,
-  reviewAcademyConduct,
-  examineAcademyCandidate,
-  swearAcademyOath,
-  inductAcademyGraduate
-} from './blackthorne-academy.js';
 import { normalizeBattleAftermathResult } from './tactical-battle.js';
 import {
   DILEMMA_EVENTS,
@@ -170,12 +159,6 @@ const COMMAND_DIRTY_MASK = Object.freeze({
   REPAIR_EQUIPMENT: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
   SWITCH_OUTFIT: DIRTY_LOGISTICS,
   MUSTER_BANNER: DIRTY_LOGISTICS | DIRTY_ALERTS | DIRTY_CHRONICLE,
-  ENROLL_ACADEMY_CANDIDATE: DIRTY_LOGISTICS | DIRTY_CHRONICLE,
-  SET_ACADEMY_TRAINING: DIRTY_LOGISTICS | DIRTY_CHRONICLE,
-  REVIEW_ACADEMY_CONDUCT: DIRTY_LOGISTICS | DIRTY_CHRONICLE,
-  EXAMINE_ACADEMY_CANDIDATE: DIRTY_LOGISTICS | DIRTY_CHRONICLE,
-  SWEAR_ACADEMY_OATH: DIRTY_LOGISTICS | DIRTY_CHRONICLE,
-  INDUCT_ACADEMY_GRADUATE: DIRTY_LOGISTICS | DIRTY_CHRONICLE | DIRTY_ALERTS,
   CALL_RESERVISTS: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
   MARCH_TO: DIRTY_LOGISTICS | DIRTY_MAP | DIRTY_SELECTION,
   TOGGLE_DELEGATION: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_DYNASTY,
@@ -437,8 +420,7 @@ export class GameSimulation {
     logistics.playerParty.y = startNode.y;
 
     const economy = createInitialEconomyState();
-    const academy = createInitialAcademyState();
-    recalculateBudgetProjection(economy, logistics, academy);
+    recalculateBudgetProjection(economy, logistics);
     const parties = createInitialAutonomousParties(this.graph);
     const livingRealm = createInitialLivingRealmState(this.graph, economy, logistics, null);
     const worldExpansion = createInitialWorldExpansionState(this.seed, this.graph);
@@ -480,7 +462,6 @@ export class GameSimulation {
       logistics,
       economy,
       parties,
-      academy,
       politics: {
         electors: SEVEN_ELECTORS.map(e => ({ ...e })),
         domainPermits: [], // polity IDs granted temporary lawful entry
@@ -843,7 +824,7 @@ export class GameSimulation {
           break;
         }
         s.logistics.domainForces.reservistsCalled = target;
-        recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+        recalculateBudgetProjection(s.economy, s.logistics);
         feedback = target > 0
           ? `Domain emergency reservists mobilized: ${target.toLocaleString()} militia (mine, quarry & mill output -${s.economy.activeLaborPenaltyPct.toFixed(1)}% · -${s.economy.weeklyLaborLossSM.toLocaleString()} SM/wk).`
           : 'Domain emergency reservists dismissed back to farms, quarries, and mines (0.0% labor penalty).';
@@ -907,7 +888,7 @@ export class GameSimulation {
         if (res.ok) {
           this.logChronicle('Granary', res.message);
           this.awardSkillXp('logistics', 12);
-          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+          recalculateBudgetProjection(s.economy, s.logistics);
         }
         break;
       }
@@ -922,7 +903,7 @@ export class GameSimulation {
         if (res.ok) {
           this.logChronicle('Diplomacy', res.message);
           this.awardSkillXp('diplomacy', 16);
-          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+          recalculateBudgetProjection(s.economy, s.logistics);
         }
         break;
       }
@@ -958,7 +939,7 @@ export class GameSimulation {
             if (r.status === 'strained') r.status = 'open';
           }
         }
-        recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+        recalculateBudgetProjection(s.economy, s.logistics);
         feedback = 'Greybridge Western Crossing reinforced (1,400 SM): western cart flow restored (+8% Domain trade flow).';
         this.logChronicle('Engineering', feedback);
         this.awardSkillXp('stewardship', 14);
@@ -1031,7 +1012,7 @@ export class GameSimulation {
         }
         const bounded = Math.max(6, Math.min(16, Math.round(rawRate)));
         s.economy.taxRatePct = bounded;
-        recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+        recalculateBudgetProjection(s.economy, s.logistics);
         feedback = `Domain hearth & land assessment set to ${s.economy.taxRatePct}%.`;
         break;
       }
@@ -1443,77 +1424,6 @@ export class GameSimulation {
         commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) this.logChronicle('Municipal Law', feedback);
-        break;
-      }
-
-      case 'ENROLL_ACADEMY_CANDIDATE': {
-        const currentLocation = s.logistics?.playerParty?.locationId || 'blackthorne_keep';
-        if (!['blackthorne_keep', 'blackthorne_ward'].includes(currentLocation)) {
-          commandApplied = false;
-          feedback = 'Academy enrolment must be authorized from Blackthorne Keep or Blackthorne Ward; the institution is within the sovereign seat.';
-          break;
-        }
-        const res = enrollAcademyCandidate(s.academy, {
-          name: cmd.name,
-          day: (s.meta?.totalDaysElapsed || 0) + 1,
-          rng: this.rng
-        });
-        commandApplied = Boolean(res.ok);
-        feedback = res.message;
-        if (res.ok) {
-          this.logChronicle('Blackthorne Academy', res.message);
-          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
-        }
-        break;
-      }
-
-      case 'SET_ACADEMY_TRAINING': {
-        const res = setAcademyCandidateTraining(s.academy, cmd.candidateId, Boolean(cmd.active));
-        commandApplied = Boolean(res.ok);
-        feedback = res.message;
-        if (res.ok) {
-          this.logChronicle('Blackthorne Academy', res.message);
-          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
-        }
-        break;
-      }
-
-      case 'REVIEW_ACADEMY_CONDUCT': {
-        const res = reviewAcademyConduct(s.academy, cmd.candidateId, (s.meta?.totalDaysElapsed || 0) + 1);
-        commandApplied = Boolean(res.ok);
-        feedback = res.message;
-        this.logChronicle('Academy Conduct Review', res.message);
-        break;
-      }
-
-      case 'EXAMINE_ACADEMY_CANDIDATE': {
-        const res = examineAcademyCandidate(s.academy, cmd.candidateId, (s.meta?.totalDaysElapsed || 0) + 1);
-        commandApplied = Boolean(res.ok);
-        feedback = res.message;
-        if (res.ok) {
-          this.logChronicle('Black Standard Examination', res.message);
-          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
-        }
-        break;
-      }
-
-      case 'SWEAR_ACADEMY_OATH': {
-        const res = swearAcademyOath(s.academy, cmd.candidateId, (s.meta?.totalDaysElapsed || 0) + 1);
-        commandApplied = Boolean(res.ok);
-        feedback = res.message;
-        if (res.ok) this.logChronicle('Black Banner Founding Oath', res.message);
-        break;
-      }
-
-      case 'INDUCT_ACADEMY_GRADUATE': {
-        const res = inductAcademyGraduate(s.academy, cmd.candidateId, s.logistics.blackBanner, (s.meta?.totalDaysElapsed || 0) + 1);
-        commandApplied = Boolean(res.ok);
-        feedback = res.message;
-        if (res.ok) {
-          reconcileBlackBannerCompanies(s.logistics.blackBanner);
-          s.logistics.blackBanner.mobilizedStrength = Math.min(s.logistics.blackBanner.totalSworn, s.logistics.blackBanner.mobilizedStrength);
-          this.logChronicle('Black Banner Induction', res.message);
-        }
         break;
       }
 
@@ -2082,9 +1992,7 @@ export class GameSimulation {
               if (!localDynamics.institutions || typeof localDynamics.institutions !== 'object') {
                 localDynamics.institutions = {};
               }
-              // Save snapshots break shared object identity. Keep the settlement-local
-              // record value-synchronized without aliasing the governed-continent object.
-              localDynamics.institutions[institutionType] = { ...institution };
+              localDynamics.institutions[institutionType] = institution;
             }
 
             const authorityFields = [
@@ -2335,7 +2243,7 @@ export class GameSimulation {
         } else {
           s.politics.storyFlags[`${active.id}:${choice.id}`] = true;
         }
-        recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+        recalculateBudgetProjection(s.economy, s.logistics);
         if (active.campaignEngine) {
           recordCampaignDilemmaResolution(s, active, choice.id, (s.meta.totalDaysElapsed || 0) + 1);
         } else {
@@ -2510,7 +2418,7 @@ export class GameSimulation {
         commandApplied = Boolean(res.ok);
         feedback = res.message;
         if (res.ok) {
-          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+          recalculateBudgetProjection(s.economy, s.logistics);
           if (s.livingRealm) {
             runProductionEconomyPass(s, this.graph, { priceAndFlowSyncOnly: true });
           }
@@ -2864,7 +2772,7 @@ export class GameSimulation {
     if (taxMatch) {
       const bounded = Math.max(6, Math.min(16, Number(taxMatch[1])));
       this.state.economy.taxRatePct = bounded;
-      recalculateBudgetProjection(this.state.economy, this.state.logistics, this.state.academy);
+      recalculateBudgetProjection(this.state.economy, this.state.logistics);
       this._lastDecreeOk = true;
       const msg = `Domain hearth & land assessment set to ${bounded}%.`;
       this.logChronicle('Sovereign Decree', `"${text}" — ${msg}`);
@@ -3047,7 +2955,7 @@ export class GameSimulation {
       tickRegionalGeographyDaily(s, this.graph);
       const ambientIncident = tickCampaignWorldEvents(s);
       if (ambientIncident) this.logChronicle('World Development', ambientIncident.text);
-      recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+      recalculateBudgetProjection(s.economy, s.logistics);
 
       // Dynamic Illustrated Royal Court & Frontier Dilemma trigger
       if (!s.politics.activeDilemma) {
@@ -3061,44 +2969,19 @@ export class GameSimulation {
 
       // 6. Weekly Pulse
       if (s.meta.totalDaysElapsed % 7 === 0) {
-        const weeklyLedgerMsg = tickEconomyWeekly(s.economy, s.logistics, s.academy);
+        const weeklyLedgerMsg = tickEconomyWeekly(s.economy, s.logistics);
         if ((s.logistics.domainForces.reservistsCalled || 0) > 0) {
           this.logChronicle('Treasury', weeklyLedgerMsg);
         }
         const aiEvents = tickUtilityAIWeekly(s, this.graph, this.rng);
         for (const ev of aiEvents) this.logChronicle('Intelligence', ev);
-
-        // Academy instruction is a funded, deterministic weekly pulse. It never
-        // increases sworn strength directly; only a qualified, oath-sworn
-        // graduate can fill a permanent casualty vacancy through explicit induction.
-        const academyPulse = tickAcademyWeekly(
-          s.academy,
-          Number(s.economy?.treasurySM || 0),
-          (s.meta.totalDaysElapsed || 0)
-        );
-        if (academyPulse.costSM > 0) {
-          applyTreasuryDelta(s.economy, -academyPulse.costSM);
-          recalculateBudgetProjection(s.economy, s.logistics, s.academy);
-          this.logChronicle('Blackthorne Academy', `Weekly candidate instruction added ${academyPulse.costSM.toLocaleString()} Silver Marks to Domain expenditure for ${academyPulse.trainedCandidateIds.length} active candidate(s). Total Academy operating cost was ${Number(academyPulse.operatingCostSM || academyPulse.costSM).toLocaleString()} SM; fixed campus upkeep is covered within the existing Black Banner allocation.`);
-        }
-        for (const academyEvent of academyPulse.events || []) {
-          this.logChronicle('Blackthorne Academy', academyEvent);
-          s.alerts.unshift({
-            id: `academy_${s.meta.totalDaysElapsed}_${s.academy.history.length}`,
-            kind: 'academy',
-            title: 'Blackthorne Academy',
-            message: academyEvent,
-            read: false
-          });
-          if (s.alerts.length > 24) s.alerts.length = 24;
-        }
       }
 
       // 7. Monthly Pulse
       if (newMonth) {
-        const ledgerMsg = tickEconomyMonthly(s.economy, s.logistics, s.academy);
+        const ledgerMsg = tickEconomyMonthly(s.economy, s.logistics);
         this.logChronicle('Treasury', ledgerMsg);
-        recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+        recalculateBudgetProjection(s.economy, s.logistics);
       }
 
       this.evaluateCampaignEndings();
@@ -3811,7 +3694,7 @@ export class GameSimulation {
       ]
     });
     this.awardSkillXp('diplomacy', 28);
-    recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+    recalculateBudgetProjection(s.economy, s.logistics);
     this.markDirty(DIRTY_ALL);
     this.emit('stateChanged', s);
     return res;
@@ -3830,7 +3713,7 @@ export class GameSimulation {
       affectedEntities: [res.legalOwnerId, res.controllerId, settlementId],
       stateMutations: [`settlementStates.${settlementId}.controllerPolityId=${res.controllerId}`]
     });
-    recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+    recalculateBudgetProjection(s.economy, s.logistics);
     this.markDirty(DIRTY_ALL);
     this.emit('stateChanged', s);
     return res;
@@ -4033,7 +3916,7 @@ export class GameSimulation {
         ]
       });
       this.awardSkillXp('diplomacy', 22);
-      recalculateBudgetProjection(s.economy, s.logistics, s.academy);
+      recalculateBudgetProjection(s.economy, s.logistics);
       this.markDirty(DIRTY_ALL);
       this.emit('stateChanged', s);
       return { ok: true, message: msg, surrendered: true, occupation: occRes.occupation || null, warId: occRes.warId || null };
@@ -4439,7 +4322,6 @@ export class GameSimulation {
       watchStationsFortified: Math.max(0, Math.min(31, Number(parsed.politics?.watchStationsFortified || 0))),
       lastCipherSweepDay: Math.max(0, Number(parsed.politics?.lastCipherSweepDay || 0))
     };
-    this.state.academy = ensureAcademyState(parsed);
     this.state.pendingBattleAftermath = hydratedPendingAftermath;
     this.state.lastResolvedBattleAftermath = hydratedLastAftermath;
 
@@ -4521,7 +4403,7 @@ export class GameSimulation {
     // Reconcile Black Banner company rosters, fiscal treasury/debt invariant, and budget projection
     reconcileBlackBannerCompanies(this.state.logistics.blackBanner);
     reconcileTreasuryAndDebt(this.state.economy);
-    recalculateBudgetProjection(this.state.economy, this.state.logistics, this.state.academy);
+    recalculateBudgetProjection(this.state.economy, this.state.logistics);
     if (!parsed.intelligence || !parsed.intelligence.lastKnownSightings || Object.keys(parsed.intelligence.lastKnownSightings).length === 0) {
       updateIntelligenceSightings(this.state, this.graph);
     }

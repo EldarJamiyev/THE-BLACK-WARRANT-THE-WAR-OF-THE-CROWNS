@@ -43,7 +43,6 @@ const DRAWER_DIRTY_MASK = Object.freeze({
   construction: DIRTY_ECONOMY,
   diplomacy:    DIRTY_POLITICS | DIRTY_NPC | DIRTY_ALERTS,
   intrigue:     DIRTY_POLITICS | DIRTY_ALERTS | DIRTY_NPC,
-  academy:      DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_CHRONICLE,
   military:     DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_MAP,
   chronicle:    DIRTY_CHRONICLE | DIRTY_POLITICS,
   character:    DIRTY_POLITICS | DIRTY_ECONOMY | DIRTY_LOGISTICS,
@@ -1549,54 +1548,6 @@ class BlackWarrantApp {
         audio.playSealStamp();
         this.sim.enqueueCommand({ type: 'MARCH_TO', targetNodeId: actEl.dataset.id });
         this.closeModal();
-      } else if (action === 'open-academy') {
-        audio.playClick();
-        this.openDrawer('academy');
-      } else if (action === 'academy-enroll') {
-        audio.playClick();
-        const recruitName = document.getElementById('academyRecruitName')?.value?.trim() || '';
-        if (!recruitName) {
-          this.showFeedback('Enter the recruit’s full name before enrolment.');
-          return;
-        }
-        const res = this.sim.enqueueCommand({ type: 'ENROLL_ACADEMY_CANDIDATE', name: recruitName });
-        if (res?.message) this.showFeedback(res.message);
-        this._drawerActionTaken = true;
-        this.renderDrawer();
-      } else if (action === 'academy-training-toggle') {
-        audio.playClick();
-        const res = this.sim.enqueueCommand({
-          type: 'SET_ACADEMY_TRAINING',
-          candidateId: actEl.dataset.id,
-          active: actEl.dataset.active === 'true'
-        });
-        if (res?.message) this.showFeedback(res.message);
-        this._drawerActionTaken = true;
-        this.renderDrawer();
-      } else if (action === 'academy-conduct-review') {
-        audio.playSealStamp();
-        const res = this.sim.enqueueCommand({ type: 'REVIEW_ACADEMY_CONDUCT', candidateId: actEl.dataset.id });
-        if (res?.message) this.showFeedback(res.message);
-        this._drawerActionTaken = true;
-        this.renderDrawer();
-      } else if (action === 'academy-examine') {
-        audio.playSealStamp();
-        const res = this.sim.enqueueCommand({ type: 'EXAMINE_ACADEMY_CANDIDATE', candidateId: actEl.dataset.id });
-        if (res?.message) this.showFeedback(res.message);
-        this._drawerActionTaken = true;
-        this.renderDrawer();
-      } else if (action === 'academy-swear') {
-        audio.playSealStamp();
-        const res = this.sim.enqueueCommand({ type: 'SWEAR_ACADEMY_OATH', candidateId: actEl.dataset.id });
-        if (res?.message) this.showFeedback(res.message);
-        this._drawerActionTaken = true;
-        this.renderDrawer();
-      } else if (action === 'academy-induct') {
-        audio.playWarHorn();
-        const res = this.sim.enqueueCommand({ type: 'INDUCT_ACADEMY_GRADUATE', candidateId: actEl.dataset.id });
-        if (res?.message) this.showFeedback(res.message);
-        this._drawerActionTaken = true;
-        this.renderDrawer();
       } else if (action === 'muster-banner') {
         audio.playWarHorn();
         this.sim.enqueueCommand({ type: 'MUSTER_BANNER', tier: actEl.dataset.tier });
@@ -3160,7 +3111,6 @@ class BlackWarrantApp {
           Digit8: 'construction',
           Digit9: 'diplomacy',
           Digit0: 'intrigue',
-          KeyQ: 'academy',
           Minus: 'military',
           Equal: 'chronicle'
         };

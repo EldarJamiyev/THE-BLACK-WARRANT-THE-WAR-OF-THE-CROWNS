@@ -1,6 +1,6 @@
 {
   "version": "4.0.0",
-  "description": "Complete catalog of 240 protected original JPG/JPEG character, location and faction artworks plus 77 derived WebP variants. Five supplemental SVG character portraits are indexed separately under vectorPortraits and are not counted in the protected raster totals.",
+  "description": "Complete catalog of 240 protected original JPG/JPEG character, location and faction artworks plus 77 derived WebP variants. Four supplemental SVG character portraits are indexed separately under vectorPortraits and are not counted in the protected raster totals.",
   "totals": {
     "originalArtworks": 240,
     "jpg": 241,
@@ -1080,10 +1080,6 @@
     "deren-kaust-the-muster-steward": {
       "title": "Deren Kaust — The Muster Steward",
       "path": "assets/art/extended/deren-kaust-contract-captain.svg"
-    },
-    "edran-thalen-the-last-measure": {
-      "title": "Master Edran Thalen — The Last Measure",
-      "path": "assets/art/extended/edran-thalen.svg"
     }
   }
 }

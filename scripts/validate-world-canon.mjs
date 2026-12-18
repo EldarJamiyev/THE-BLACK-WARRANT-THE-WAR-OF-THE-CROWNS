@@ -10,7 +10,6 @@ import { GREY_PENNON_COMPANY } from "../game/independent-companies.js";
 import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from "../game/world-gazetteer.js";
 import { getDefaultExpandedWorld, validateStrategicLocationGeography } from "../game/world-expansion.js";
 import { sampleEdgeCurve } from "../game/province-graph.js";
-import { BLACKTHORNE_ACADEMY, ACADEMY_HEADMASTER, ACADEMY_FACILITIES, ACADEMY_MEASURES, ACADEMY_COMBAT_SKILLS, BLACK_BANNER_QUALIFICATION_FLOOR } from "../game/blackthorne-academy.js";
 import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
@@ -25,25 +24,6 @@ import {
 const read = p => fs.readFileSync(p, "utf8");
 const fail = m => { console.error("CANON VALIDATION FAILED: " + m); process.exit(1); };
 const pass = m => console.log("✓ " + m);
-
-const academyCanon = read("docs/BLACKTHORNE_ACADEMY_CANON.md");
-const academyModule = read("game/blackthorne-academy.js");
-const academyPortrait = "assets/art/extended/edran-thalen.svg";
-const edran = CANON_CHARACTERS.find(character => character.id === "edran_thalen");
-if (!edran || edran.name !== "Master Edran Thalen" || edran.locationId !== "blackthorne_ward" || edran.role !== "academy_headmaster") fail("Missing or inconsistent canonical Academy headmaster.");
-if (!ALL_COGNITIVE_NPCS.some(character => character.id === "edran_thalen")) fail("Edran Thalen is missing from the cognitive character registry.");
-if (!fs.existsSync(academyPortrait)) fail("Missing original Edran Thalen portrait.");
-if (BLACKTHORNE_ACADEMY.locationId !== "blackthorne_ward" || BLACKTHORNE_ACADEMY.openingCertifiedSworn !== 1000) fail("Academy location or opening certified register diverges from established canon.");
-if (ACADEMY_HEADMASTER.ageAtCampaignStart !== 56 || ACADEMY_HEADMASTER.id !== "edran_thalen") fail("Edran Thalen's canonical age or identity is inconsistent.");
-if (ACADEMY_FACILITIES.length !== 7 || ACADEMY_MEASURES.length !== 7 || ACADEMY_COMBAT_SKILLS.length !== 12) fail("Academy facilities, Seven Measures or twelve combat disciplines are incomplete.");
-if (!academyModule.includes("maxConcurrentCandidates: 80") || !academyModule.includes("seniorCourtInstructorPosts: 10") || !academyModule.includes("assistantArmsInstructorPosts: 20")) fail("Academy cohort capacity or instructor establishment diverges from its canon.");
-if (BLACK_BANNER_QUALIFICATION_FLOOR !== 91) fail("Black Banner qualification floor must remain 91/100 in every individual combat discipline.");
-for (const required of ["The Seven Courts", "Hall of a Thousand Forms", "Iron Horse Grounds", "Mountain of Trials", "Armourers' Gallery", "House of Recovery", "Hall of the Black Standard", "Cedric Ravenshield", "Kael Draven", "1,000 sworn", "91/100"]) {
-  if (!academyCanon.includes(required) && !academyModule.includes(required)) fail("Academy canon is missing a required invariant: " + required);
-}
-if (!academyCanon.includes("The exact inauguration year") || !academyCanon.includes("without fabricating 1,000 individual names")) fail("Academy canon must preserve unknown founding chronology and the no-retroactive-name rule.");
-if (!academyModule.includes("inductAcademyGraduate") || !academyModule.includes("swearAcademyOath")) fail("Academy simulation is missing the oath and explicit induction path.");
-pass("Blackthorne Academy, Edran Thalen, seven measures, twelve 91+ combat thresholds, campus location and force-count boundaries are enforced");
 
 const cards = STORY_CARDS;
 const eldar = (await import('../game/canon-data.js')).CANON_CHARACTERS.find(c => c.id === 'eldar_garamov');
@@ -89,7 +69,6 @@ const atlas = read("WORLD_ATLAS_SEVEN_EMPIRES.md");
 const svg = read("assets/maps/garamov-domain-survey.svg");
 const workflow = read(".github/workflows/validate-world-canon.yml");
 const archiveExperience = read("archive-experience.js");
-
 
 import { storyCardBridge } from "../game/story-card-bridge.js";
 import { ELDAR_PEAK_HUMAN_ATTRIBUTES, ELDAR_CANON_PERSONALITY, ELDAR_FORMATIVE_BETRAYALS, ELDAR_FORMATIVE_BETRAYAL_CONTEXT, PEAK_WORLD_PRESENCE_PROFILES, ELDAR_SOVEREIGN_AI_CONTEXT, ELDAR_GARAMOV_BIOGRAPHY, ELDAR_GARAMOV_BIOGRAPHY_CONTEXT, ELDAR_ANIMALS, ELDAR_TRAUMAS_AND_SCARS, getPeakWorldPresence } from "../game/eldar-sovereign-canon.js";
@@ -259,7 +238,7 @@ for (const gf of fs.readdirSync("game").filter(f => f.endsWith(".js"))) {
 const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
 if (!Array.isArray(ext548) || ext548.length !== 1015) fail("Expected 1,015 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
 if (CANON_EXTENDED_STORY_CARD_COUNT !== 1015 || CANON_TOTAL_STORY_CARD_COUNT !== 1025) fail("Canonical Story Card count constants must be 1,015 extended and 1,025 total.");
-if (CANON_CHARACTERS.length !== 105 || ALL_COGNITIVE_NPCS.length !== 117) fail("Expected 105 canonical characters and 117 unified cognitive profiles.");
+if (CANON_CHARACTERS.length !== 104 || ALL_COGNITIVE_NPCS.length !== 116) fail("Expected 104 canonical characters and 116 unified cognitive profiles.");
 if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 116) fail("Unified cognitive character IDs must be unique.");
 if (AUTONOMOUS_AGENT_PROFILES.length !== 46 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 46) fail("Expected 46 unique autonomous Living Realm profiles.");
 if (INDEPENDENT_CAST_4.length !== 6 || new Set(INDEPENDENT_CAST_4.map(character => character.id)).size !== 6) fail("Expected six unique approved independent cast entries (legacy export name retained).");

@@ -289,20 +289,6 @@ This adds subjective depth to seven established relationships and institutional 
 - The existing 24 registered viewpoint chapters and their 312,729-word register remain unchanged. The new Volume XXIX is supplementary pre-campaign history, not a claim of four completed full-length viewpoint manuscripts.
 - Validation principle remains unchanged: profile counts, authored event presence and structural tests do not certify literary superiority. Scene-level editing and actual campaign playthrough remain necessary.
 
----
-
-## 18 December 2026 — Blackthorne Academy and Master Edran Thalen
-
-- Added **Master Edran Thalen — The Last Measure** as a new canonical and cognitive NPC, with his literary character profile, dedicated voice, daily schedule, original vector portrait and an undated institutional companion narrative. The current registry now contains **102 canonical characters plus 12 regional leaders = 114 cognitive characters**; Vane Garamov remains on his separate persistent-NPC path, giving 115 literary-profile records in total.
-- Established the **Blackthorne Academy of Arms and Service** within Blackthorne Ward as the Garamov Domain's principal military school and exclusive official qualification institution for every sworn Black Banner member. Its seven campus facilities remain components of the existing settlement, not new settlements or fortifications.
-- Added the Seven Measures and twelve independently assessed combat disciplines. Every future sworn Bannerman must reach **91/100 in each discipline**, pass a separately recorded conduct review, freely swear the Founding Oath and fill an authenticated vacancy. There is no averaging, honorary admission or automatic replacement timer.
-- The 1,000 sworn at Campaign Day 1 remain previously qualified graduates; no individual historical names or graduation dates were manufactured. The 800 field billets, 200 central cadre, 700 Domain security personnel and Toğrul's separate household-champion role remain unchanged. Eldar, Cedric Ravenshield and Kael Draven retain their respective authority.
-- Connected Academy candidate records, weekly funded training, save migration, examination, conduct clearance, oath, explicit vacancy induction, UI and regression tests. The Academy can train a very weak starting recruit over a substantial human timescale; training never bypasses biology, injury, cost, recovery or finite capacity.
-- The companion scene is supplemental and undated. It does not change Eldar's fixed biography, the Banner's formation chronology, the Campaign Day 1 endpoint, troop totals or any unresolved historical fact.
-
-**Evidence boundary:** Registry and simulation tests can verify structure and state invariants; they do not certify literary superiority or historical plausibility by themselves. Full campaign playthrough and editorial review remain necessary.
-
----
 
 ## 18 December 2026 — Four approved Garamov Domain character integrations
 

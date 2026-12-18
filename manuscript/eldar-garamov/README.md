@@ -62,13 +62,6 @@ The interlude gives clearer stages for the early household years, small duties, 
 
 This is a supporting biography, not a numbered viewpoint chapter and not part of the 10,001-word completed-chapter register. It does not alter the established House succession order or the Black Banner’s 1,000-sworn strength.
 
-## Blackthorne Academy institutional companion
-
-- [The Last Measure — Master Edran Thalen and the Making of the Black Banner](./companion-scenes/edran-the-last-measure.md) — an institutional character narrative about the Academy's teaching philosophy, Edran's own weak beginning, the Seven Measures, the independent 91/100 combat thresholds and the distinction between academic certification and military command.
-- [Blackthorne Academy canon](../../docs/BLACKTHORNE_ACADEMY_CANON.md) — binding institution, campus facilities, candidate qualification, costs, vacancy induction and continuity boundaries.
-
-This is a supporting narrative and institution record, not a numbered viewpoint chapter or dated addition to Eldar's biography. It creates no founding year, historical graduate name, battle, casualty or alteration to the Campaign Day 1 force totals.
-
 ## Named adversaries
 
 - [../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md](../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md) — authoritative identity register for newly named perpetrators, principal opponents, operational aliases, commercial paymasters and unresolved cases. The names are also inserted into the relevant scenes of the main chronicle.

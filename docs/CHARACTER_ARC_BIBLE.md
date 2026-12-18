@@ -454,22 +454,6 @@ The histories are pre-campaign and do not establish an Elector vote, authenticat
 
 **Never:** pre-decide Edric's claim, the Last Testament, Elector votes, Church endorsement or the outcome of the succession. Her controlling decisions must not erase her sincere love or Edric's agency.
 
----
-
-## Blackthorne Academy — Master Edran Thalen
-
-### Master Edran Thalen — The Last Measure
-
-**Established anchors:** Age 56 at Campaign Day 1; born in Blackthorne Ward to a family without noble rank or a celebrated martial tradition. Began as a poor student with weak coordination, modest endurance and awkward weapon handling. Through observation, recorded attempts and deliberate correction he built an exceptional diagnostic teaching method. He is First Preceptor and headmaster of the Blackthorne Academy of Arms and Service, not a military commander.
-
-**Central question:** Can a teacher preserve an uncompromising standard while ensuring that a student's beginning is never mistaken for the limit of their potential?
-
-**Arc:** overlooked and struggling student → systematic study of why instruction fails → development of individualized correction → First Preceptor of the Domain's principal military academy → tests each candidate against the Seven Measures → refuses premature certification when a vacancy or political need creates pressure → leaves a legacy in the people who attain mastery under his instruction.
-
-**Never:** give Edran sovereign authority, field command, a Banner company, captain-general office or an independent faction. He cannot replace Eldar, Cedric Ravenshield or Kael Draven. Never make him supernatural, immortal, physically unlimited or infallibly able to teach every person to completion. Weak candidates receive a genuine opportunity; time, injury, age, resources and personal choice remain real. Every future sworn Bannerman must independently reach 91/100 in all twelve combat disciplines, pass the separate conduct review, swear the Founding Oath and fill a verified vacancy. The 1,000 Day 1 members are already certified graduates; their names and dates remain unassigned.
-
----
-
 ## Supplementary Garamov Domain character journeys — Volume XXIX
 
 ### Aveline Dorr — Speaker of the Seven Hearths

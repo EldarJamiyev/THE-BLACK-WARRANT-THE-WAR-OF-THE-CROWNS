@@ -316,7 +316,6 @@ function verifyPersistenceCheckpoint(simulation, policy, seed, checkpointDay) {
   const right = replay;
   const leftDay = advanceOneDay(left, policy);
   const rightDay = advanceOneDay(right, policy);
-  const continuationDiff = diffAuthoritativeStates(controlContinuationState, left.state);
   const leftSnapshotDigest = sha256(left.exportSnapshot());
   const rightSnapshotDigest = sha256(right.exportSnapshot());
 
