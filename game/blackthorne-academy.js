@@ -185,7 +185,7 @@ export function ensureAcademyState(state) {
     if (!Array.isArray(candidate.conductRecord.warnings)) candidate.conductRecord.warnings = [];
     candidate.trainingWeeks = Math.max(0, Math.floor(Number(candidate.trainingWeeks) || 0));
     candidate.integratedWeeks = Math.max(0, Math.floor(Number(candidate.integratedWeeks) || 0));
-    candidate.measureIndex = Math.max(1, Math.min(ACADEMY_MEASURES.length, Math.floor(Number(candidate.measureIndex) || 1));
+    candidate.measureIndex = Math.max(1, Math.min(ACADEMY_MEASURES.length, Math.floor(Number(candidate.measureIndex) || 1)));
   }
   return academy;
 }
