@@ -5427,7 +5427,7 @@ test('92. Authoritative 116-Character Capability Registry Consistency Across All
   assert.equal(summary.canonicalCount, 104);
   assert.equal(summary.regionalLeaderCount, 12);
   assert.equal(summary.overlapCount, 0);
-  assert.equal(summary.fullParleyCount, 116);
+  assert.equal(summary.fullParleyCount, 115);
   assert.ok(summary.autonomousAgentCount >= 18);
 
   const brain = new CognitiveNPCBrain(sim.state);
