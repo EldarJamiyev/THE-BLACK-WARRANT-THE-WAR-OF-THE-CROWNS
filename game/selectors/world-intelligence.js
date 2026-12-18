@@ -848,7 +848,7 @@ export function selectEconomicSituation(sim) {
         unrest: Math.round(st.unrest || 0)
       }));
 
-    const forecast = compute30DayForecast(eco, s.logistics, Boolean(s.weather?.isWinter));
+    const forecast = compute30DayForecast(eco, s.logistics, Boolean(s.weather?.isWinter), null, s.academy);
     const annualNet = Math.round((eco.annualReceiptsSM || 0) - (eco.annualSpendingSM || 0));
     const grainT = Math.round(eco.grainStoresT || 0);
     const grainCap = eco.grainCapacityT || 2600;
