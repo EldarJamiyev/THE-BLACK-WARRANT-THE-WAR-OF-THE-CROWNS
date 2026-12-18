@@ -1935,6 +1935,15 @@ export class GameSimulation {
             institution.lastAffectedDay = (s.meta.totalDaysElapsed || 0) + 1;
             institution.lastActorId = 'eldar_garamov';
 
+            // Keep the settlement-local record synchronized with its governed-continent registry.
+            const localDynamics = ensureGeneratedAuthoredSettlementDynamics(s, this.graph, change.settlementId);
+            if (localDynamics) {
+              if (!localDynamics.institutions || typeof localDynamics.institutions !== 'object') {
+                localDynamics.institutions = {};
+              }
+              localDynamics.institutions[institutionType] = institution;
+            }
+
             const authorityFields = [
               ['authorityCompliancePctDelta', 'compliancePct'],
               ['authorityLegitimacyPctDelta', 'legitimacyPct']
