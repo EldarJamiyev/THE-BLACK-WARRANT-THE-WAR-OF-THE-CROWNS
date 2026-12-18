@@ -1,5 +1,5 @@
 /**
- * UI Chrome: Top Sovereign Metrics, Left 12-Tab Statecraft Rail,
+ * UI Chrome: Top Sovereign Metrics, Left Statecraft Rail,
  * Bottom Bannerlord Command Dock, Outliner Timers, and 2-Column Icon-Badge Map Lenses.
  */
 
@@ -27,6 +27,7 @@ export const LEFT_DRAWERS = [
   { id: 'trade',        group: 'domain',     icon: '⇄', label: 'Trade & Caravans',       hotkey: 'Alt+7' },
   { id: 'construction', group: 'domain',     icon: '⌂', label: 'Fief Construction',      hotkey: 'Alt+8' },
   { id: 'intrigue',     group: 'operations', icon: '◈', label: 'Intelligence & Roguery', hotkey: 'Alt+0' },
+  { id: 'academy',      group: 'operations', icon: '⚒', label: 'Blackthorne Academy',      hotkey: 'Alt+[' },
   { id: 'military',     group: 'operations', icon: '⚔', label: 'Black Banner & Logistics', hotkey: 'Alt+-' },
   { id: 'chronicle',    group: 'operations', icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'Alt+=' }
 ];
@@ -57,6 +58,7 @@ export function renderLeftRailHTML(sim, activeDrawerId = null) {
     trade: 'Grain & Convoys',
     construction: 'Works & Forts',
     intrigue: 'Ciphers & Watch',
+    academy: `${(s.academy?.candidates || []).filter(c => c.status === 'training').length}/6 Candidates`,
     military: `${s.logistics?.blackBanner?.mobilizedStrength ?? 200}/1,000 Sworn`,
     chronicle: 'Annals & Cards'
   };
