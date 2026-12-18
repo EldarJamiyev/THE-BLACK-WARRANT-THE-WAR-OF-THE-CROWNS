@@ -377,6 +377,10 @@ test('campaign commands, weekly cost, drawer and save restoration preserve Acade
   assert.equal(sim.executeCommand({ type: 'SET_TAX_RATE', rate: 12 }), true);
   assert.equal(sim.state.economy.annualAcademyTrainingSM, 104,
     'unrelated treasury and tax recalculation must not erase Academy instruction from the budget');
+  const budgetDrawer = renderDrawerContent('budget', sim);
+  assert.match(budgetDrawer, /Blackthorne Academy candidate instruction/);
+  assert.match(budgetDrawer, /104 SM \/ yr/,
+    'the player-facing annual expenditure ledger must display the candidate-instruction allocation');
 
   const initialSpent = sim.state.academy.totalTrainingExpenditureSM;
   for (let hour = 0; hour < 168; hour++) sim.stepHour();
