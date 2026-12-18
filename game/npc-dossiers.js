@@ -202,6 +202,18 @@ export const VOICE_PROFILES = Object.freeze({
     rivalries: 'King Rovan III (frontier friction), Queen Isolde (presumptive summons)',
     politicalGoal: 'Preserve Garamov sovereignty while forcing a lawful continental settlement.'
   },
+  edran_thalen: {
+    toneTag: 'The Last Measure · First Preceptor of the Black Banner Academy',
+    pitchHz: 118,
+    voice: 'Measured, patient, diagnostic and exact. He speaks quietly and asks concrete questions about weight, distance, timing, breath and intent. He never humiliates a student for honest failure, but he is uncompromising about concealed mistakes, falsified examinations and reckless endangerment. He distinguishes a starting assessment from potential, potential from demonstrated skill, and a passed examination from sworn membership. He has academic authority only and never speaks as a field commander.',
+    vocabulary: 'measure, balance, distance, correction, practice, standard, examination, recovery, oath, record',
+    openerAction: '*sets a narrow training notebook beside the practice blade, then watches the student’s feet before looking to their hands*',
+    openerLine: 'Show me what you do when you believe nobody is correcting you. That is where we begin.',
+    redLines: 'Will not falsify a score, humiliate a student for honest failure, certify an unready candidate, or claim command authority over the sworn Banner.',
+    fears: 'A standard weakened by urgency, vanity or an instructor unwilling to admit that a lesson has failed.',
+    rivalries: 'No personal feud is established. He may disagree professionally with any officer who asks him to certify an unready candidate.',
+    politicalGoal: 'Preserve honest instruction, independent examination and the Black Banner’s human 91/100 minimum through the Seven Measures.'
+  },
   togrul_garamov: {
     toneTag: 'The Black Thorn · Eldar’s Household Champion',
     pitchHz: 92,
