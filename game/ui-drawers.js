@@ -1131,7 +1131,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const bbState = log.blackBanner || {};
     const vacancyCount = Math.max(0, Number(bbState.permanentDeaths || 0));
     const weeklyCost = trainedCount > 0
-      ? Number(academy.recruitment?.weeklyMaintenanceSM || 45) + trainedCount * Number(academy.recruitment?.weeklyCostPerCandidateSM || 8)
+      ? Number(academy.recruitment?.weeklyMaintenanceSM || 45) + trainedCount * Number(academy.recruitment?.weeklyCostPerCandidateSM ?? 2)
       : 0;
     const candidateStatus = status => ({
       training: 'IN TRAINING',
@@ -1166,7 +1166,9 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <div class="kv-row"><span>Current sworn strength</span><strong>${Number(bbState.totalSworn || 1000).toLocaleString()} / 1,000</strong></div>
         <div class="kv-row"><span>Permanent vacancies</span><strong style="color:${vacancyCount ? '#e27b7e' : 'var(--emerald)'}">${vacancyCount}</strong></div>
         <div class="kv-row"><span>Qualification threshold</span><strong style="color:var(--gold-bright)">Every combat skill ≥ ${BLACK_BANNER_QUALIFICATION_FLOOR}/100</strong></div>
-        <div class="kv-row"><span>Current candidates</span><strong>${activeCount} / ${Number(academy.recruitment?.maxConcurrentCandidates || 6)} supervised places</strong></div>
+        <div class="kv-row"><span>Current candidates</span><strong>${activeCount} / ${Number(academy.recruitment?.maxConcurrentCandidates || 80)} supervised places</strong></div>
+        <div class="kv-row"><span>Instructor establishment</span><strong>10 senior court · 20 assistant · 4 specialist</strong></div>
+        <small style="display:block;color:var(--ink-muted);font-size:11px;margin-top:4px">Edran directs the method and final standards. Unnamed faculty posts provide individual instruction at a ratio of 1 senior mentor per 8 candidates and 1 assistant instructor per 4; no additional named commander is created.</small>
         <p style="margin:8px 0 0;font-size:11px;color:var(--ink-muted)">No averaging, honorary admission or temporary modifier. Passing the combat floor is separate from conduct review, the voluntary Founding Oath and induction into a verified vacancy. The Brotherhood remains 1,000 sworn maximum: 800 field billets and 200 central cadre. The 700 Domain security personnel are separate.</p>
       </div>
       <div class="drawer-section" data-testid="academy-enrolment">
@@ -1179,7 +1181,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <div class="kv-row" style="margin-top:8px"><span>Weekly appropriation at current load</span><strong>${weeklyCost.toLocaleString()} SM</strong></div>
         <div class="kv-row"><span>Academy expenditure to date</span><strong>${Number(academy.totalTrainingExpenditureSM || 0).toLocaleString()} SM</strong></div>
         <div class="kv-row"><span>Available treasury</span><strong>${Number(eco.treasurySM || 0).toLocaleString()} SM</strong></div>
-        <small style="display:block;color:var(--ink-muted);font-size:11px;margin-top:5px">Weekly cost is ${Number(academy.recruitment?.weeklyMaintenanceSM || 45)} SM maintenance plus ${Number(academy.recruitment?.weeklyCostPerCandidateSM || 8)} SM per actively training candidate. If the full appropriation is unavailable, instruction pauses without free progress.</small>
+        <small style="display:block;color:var(--ink-muted);font-size:11px;margin-top:5px">Weekly cost is ${Number(academy.recruitment?.weeklyMaintenanceSM || 45)} SM maintenance plus ${Number(academy.recruitment?.weeklyCostPerCandidateSM ?? 2)} SM per actively training candidate. If the full appropriation is unavailable, instruction pauses without free progress.</small>
       </div>
       <div class="drawer-section" data-testid="academy-seven-measures">
         <h3>The Seven Measures</h3>
