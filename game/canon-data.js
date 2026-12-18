@@ -11,6 +11,7 @@ import { CHARACTER_LINEAGE_MAP } from './political-registry.js';
 import { TOGRUL_GARAMOV_PORTRAIT, TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 import { PEAK_SIX_CHARACTERS } from './peak-six-character-canon.js';
 import { INDEPENDENT_CAST_4 } from './independent-cast.js';
+import { GARAMOV_FOUR_CHARACTERS } from './garamov-four-character-canon.js';
 export { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 
 export const ART_ASSETS = {
@@ -2793,7 +2794,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
 ];
 
 export const TOGRUL_GARAMOV_CHARACTER = { ...TOGRUL_GARAMOV_CANON };
-export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4];
+export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4, ...GARAMOV_FOUR_CHARACTERS];
 
 // Attach canonical house/family/institution metadata onto every character record
 for (const c of CANON_CHARACTERS) {
@@ -2822,6 +2823,13 @@ for (const c of PEAK_SIX_CHARACTERS) {
 }
 
 for (const c of INDEPENDENT_CAST_4) {
+  const seat = CANON_SETTLEMENTS.find(s => s.id === c.locationId);
+  if (seat && Array.isArray(seat.presentCharacters) && !seat.presentCharacters.includes(c.id)) {
+    seat.presentCharacters.push(c.id);
+  }
+}
+
+for (const c of GARAMOV_FOUR_CHARACTERS) {
   const seat = CANON_SETTLEMENTS.find(s => s.id === c.locationId);
   if (seat && Array.isArray(seat.presentCharacters) && !seat.presentCharacters.includes(c.id)) {
     seat.presentCharacters.push(c.id);
