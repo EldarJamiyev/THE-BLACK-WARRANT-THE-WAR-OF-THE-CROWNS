@@ -183,7 +183,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
     belligerents: ['Garamov Domain', 'Eastern Steppe Empire'],
     leaders: ['Grand Duke Eldar Garamov', 'Great Khan Arslan Temur', 'Khasar Tegin', 'Saran Temur', 'Tumar Bek'],
     opposingForce: 'An 8,400-rider Steppe expeditionary host assembled under Great Khan Arslan Temur: the 2,100-rider Eastwind Tumen, the 1,900-rider Red Grass Tumen, the 1,600-rider Horsewind Tumen, the 1,400-rider Saltpan Tumen and the 1,400-rider Sun-Track Remount Guard. Khasar Tegin commands the forward tumens; Tumar Bek enforces the pasture compact.',
-    cause: 'Great Khan Arslan Temur demands permanent access to three named grazing corridors — Red Grass Reach, Horsewind Plain and Saltpan Run — and four named water rights at Eastwind Spring, Greyglass Well, Tumar’s Ford and Saran’s Cistern. These routes feed Steppe caravans and Domain herders who trade across the frontier. Tumar Bek refuses to certify the demand as a lawful shared-use compact. Khasar Tegin takes the vanguard to secure the Eastwind Ridge relay fort and its courier road.',
+    cause: 'Great Khan Arslan Temur demands permanent access to Red Grass Reach, Horsewind Plain and Saltpan Run, and four water rights at Eastwind Spring, Greyglass Well, Tumar’s Ford and Saran’s Cistern. Khasar Tegin’s 8,400-rider expedition has already crossed the surveyed frontier and raised Steppe standards at all four wells. Its forward relay and supply command remains at Eastwind Ridge. Tumar Bek refuses to certify the occupation as a lawful shared-use compact.',
     objective: 'Break Khasar Tegin’s forward relay at Eastwind Ridge, deny the Steppe Empire unilateral control of Red Grass Reach, Horsewind Plain and Saltpan Run, and force a lawful shared-use water compact without attempting to conquer the Steppe Empire.',
     stages: Object.freeze([
       Object.freeze({
@@ -198,7 +198,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
           warGoals: Object.freeze(['eastwind_beacon'])
         }),
         locationId: 'blackthorne_keep',
-        summary: 'Great Khan Arslan Temur sends Saran Temur and Tumar Bek with a written demand for Red Grass Reach, Horsewind Plain and Saltpan Run, plus the four water rights at Eastwind Spring, Greyglass Well, Tumar’s Ford and Saran’s Cistern. Eldar rejects the unilateral claim under the frontier Compact; the Eastern Steppe Empire declares its formal campaign against the Domain.'
+        summary: 'Great Khan Arslan Temur sends Saran Temur and Tumar Bek with his written demand for Red Grass Reach, Horsewind Plain and Saltpan Run, plus Eastwind Spring, Greyglass Well, Tumar’s Ford and Saran’s Cistern. Khasar Tegin’s riders have already crossed the surveyed frontier and raised Steppe standards at the four wells. Eldar rejects the unilateral claim under the frontier Compact; the Eastern Steppe Empire declares its formal campaign against the Domain.'
       }),
       Object.freeze({
         number: 2, day: 114, kind: 'battle',
