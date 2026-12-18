@@ -50,7 +50,7 @@ test('institutional decision ledger survives compacted save/load and is visible 
   const restored = expandSnapshotObject(compactSnapshotObject(sim.state));
   assert.deepEqual(getGaramovDomainOperations(restored), before);
 
-  const html = renderRoyalCourtDashboardHTML(sim, { courtTab:'briefing' });
+  const html = renderRoyalCourtDashboardHTML(sim, { courtTab:'realm_intel' });
   assert.match(html, /garamov-domain-operations/);
   assert.match(html, /Tavian Rusk/);
   assert.match(html, /Field-roll verifications: 1/);
