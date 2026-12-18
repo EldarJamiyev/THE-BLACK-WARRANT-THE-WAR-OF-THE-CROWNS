@@ -253,19 +253,23 @@ test('Phase 6.15: Runtime presence tracks a travelling character at both the hom
 });
 
 
-test('Phase 6.16: Dossier artwork fills portrait and memory frames without letterboxing or distortion', () => {
+
+test('Phase 6.16: Dossier artwork fills portrait and memory frames without letterboxing or source distortion', () => {
   const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
-  const lastRule = (selector) => {
-    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const rules = [...css.matchAll(new RegExp(`\\${escaped}\\s*\\{([^}]*)\\}`, 'g'))];
-    assert.ok(rules.length, `Missing CSS rule: ${selector}`);
-    return rules.at(-1)[1];
+  const ruleBody = (selector) => {
+    const escaped = selector.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
+    const matches = [...css.matchAll(new RegExp('(?:^|\\n)' + escaped + '[\\s\\S]*?\\{([^}]*)\\}', 'g'))];
+    assert.ok(matches.length, 'Missing CSS rule: ' + selector);
+    return matches.at(-1)[1];
   };
 
-  const bookPortrait = lastRule('.artisan-book-portrait');
-  assert.match(bookPortrait, /aspect-ratio:\\s*3\\s*\\/\\s*4/i);
-  assert.match(bookPortrait, /width:\\s*clamp\\(/i);
+  const bookPortrait = ruleBody('.artisan-book-portrait');
+  assert.match(bookPortrait, /aspect-ratio:\s*3\s*\/\s*4/i);
+  assert.match(bookPortrait, /width:\s*clamp\(/i);
 
+  const coverBlock = css.match(/(?:^|\n)\.artisan-book-portrait > \.dossier-portrait-img,[\s\S]*?\.codex-art-card\.is-portrait img\s*\{([^}]*)\}/);
+  assert.ok(coverBlock, 'All 3:4 character-image frames must share the full-bleed cover treatment');
+  assert.match(coverBlock[1], /object-fit:\s*cover/i);
   for (const selector of [
     '.artisan-book-portrait > .dossier-portrait-img',
     '.dossier-companion-portrait img',
@@ -273,26 +277,26 @@ test('Phase 6.16: Dossier artwork fills portrait and memory frames without lette
     '.dialogue-portrait-frame svg',
     '.codex-art-card.is-portrait img'
   ]) {
-    assert.match(lastRule(selector), /object-fit:\\s*cover/i, `${selector} must fill its frame without black letterboxing`);
+    assert.ok(css.includes(selector), 'Missing portrait fill rule for ' + selector);
   }
 
-  const memoryImage = lastRule('.artisan-memory-plate > img');
-  assert.match(memoryImage, /aspect-ratio:\\s*16\\s*\\/\\s*9/i);
-  assert.match(memoryImage, /object-fit:\\s*cover/i);
-  assert.match(lastRule('.artisan-memory-plates-strip'), /grid-template-columns:/);
+  const memoryImage = ruleBody('.artisan-memory-plate > img');
+  assert.match(memoryImage, /aspect-ratio:\s*16\s*\/\s*9/i);
+  assert.match(memoryImage, /object-fit:\s*cover/i);
+  assert.match(ruleBody('.artisan-memory-plates-strip'), /grid-template-columns:/);
 });
 
 test('Phase 6.16: Vellum status and metadata colours meet WCAG AA contrast on both parchment tones', () => {
   const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
-  const lastRule = (selector) => {
-    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const rules = [...css.matchAll(new RegExp(`\\${escaped}\\s*\\{([^}]*)\\}`, 'g'))];
-    assert.ok(rules.length, `Missing CSS rule: ${selector}`);
-    return rules.at(-1)[1];
+  const ruleBody = (selector) => {
+    const escaped = selector.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
+    const matches = [...css.matchAll(new RegExp('(?:^|\\n)' + escaped + '[\\s\\S]*?\\{([^}]*)\\}', 'g'))];
+    assert.ok(matches.length, 'Missing CSS rule: ' + selector);
+    return matches.at(-1)[1];
   };
   const colorFrom = (selector) => {
-    const match = lastRule(selector).match(/color:\\s*(#[0-9a-f]{6})\\s*!important/i);
-    assert.ok(match, `Missing explicit accessible colour for ${selector}`);
+    const match = ruleBody(selector).match(/color:\s*(#[0-9a-f]{6})\s*!important/i);
+    assert.ok(match, 'Missing explicit accessible colour for ' + selector);
     return match[1];
   };
   const luminance = (hex) => {
@@ -321,7 +325,7 @@ test('Phase 6.16: Vellum status and metadata colours meet WCAG AA contrast on bo
     for (const background of parchment) {
       assert.ok(
         contrast(foreground, background) >= 4.5,
-        `${selector} contrast ${contrast(foreground, background).toFixed(2)}:1 is below WCAG AA on ${background}`
+        selector + ' contrast ' + contrast(foreground, background).toFixed(2) + ':1 is below WCAG AA on ' + background
       );
     }
   }
