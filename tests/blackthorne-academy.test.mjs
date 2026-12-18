@@ -195,42 +195,45 @@ test('candidate instruction is incremental treasury expenditure and is included 
   assert.equal(academy.totalTrainingExpenditureSM, 2);
   assert.equal(academy.totalOperatingExpenditureSM, 92, 'one 45-SM baseline upkeep week plus one 47-SM operating week');
 
-  // Weekly instruction is already deducted from cash. Monthly reconciliation
-  // must retain it in the annual projection without charging it a second time.
+  // Weekly instruction is already deducted from cash. Month-end reconciliation
+  // must reverse the entire annualized forecast share so it is not charged again.
   applyTreasuryDelta(economy, -funded.costSM);
-  academy.trainingCashDebitedSinceMonthlyReconciliationSM += funded.costSM;
-  const cashAfterWeeklyDebit = economy.treasurySM;
-  const expectedMonthlyNetAfterActualDebit =
-    Math.round((active.annualReceipts - active.annualSpending) / 12) + funded.costSM;
-  tickEconomyMonthly(economy, logistics, academy);
-  assert.equal(
-    economy.treasurySM,
-    cashAfterWeeklyDebit + expectedMonthlyNetAfterActualDebit,
-    'monthly reconciliation must offset the actual weekly debit while retaining the annual Academy forecast'
-  );
-  assert.equal(economy.lastMonthlyReconciliation.academyTrainingDirectDebitOffsetSM, funded.costSM);
-  assert.equal(
-    economy.lastMonthlyReconciliation.appliedNet,
-    expectedMonthlyNetAfterActualDebit
-  );
-  assert.equal(academy.trainingCashDebitedSinceMonthlyReconciliationSM, 0);
+  const cashAfterFirstWeeklyDebit = economy.treasurySM;
 
-  // More candidates can be added during a month; the forecast at month-end must
-  // never be mistaken for instruction that was already paid earlier in that month.
+  // Candidate count may change during the month. Two more funded pulses with two
+  // active candidates debit 8 SM; the month-end projection now reflects 208 SM/year.
   const second = enrollAcademyCandidate(academy, { name: 'Brenna Holt', rng: () => 0.5 });
   assert.equal(second.ok, true);
-  academy.trainingCashDebitedSinceMonthlyReconciliationSM = 6;
-  applyTreasuryDelta(economy, -6);
-  const cashAfterThreeActualPulses = economy.treasurySM;
+  const secondPulse = tickAcademyWeekly(academy, 4, 21);
+  assert.equal(secondPulse.ok, true);
+  assert.equal(secondPulse.costSM, 4);
+  applyTreasuryDelta(economy, -secondPulse.costSM);
+  const thirdPulse = tickAcademyWeekly(academy, 4, 28);
+  assert.equal(thirdPulse.ok, true);
+  assert.equal(thirdPulse.costSM, 4);
+  applyTreasuryDelta(economy, -thirdPulse.costSM);
+
+  const cashAfterWeeklyDebits = economy.treasurySM;
   const changedForecast = recalculateBudgetProjection(economy, logistics, academy);
+  assert.equal(changedForecast.academyTrainingPlaces, 2);
+  assert.equal(changedForecast.annualAcademyTrainingSM, 208);
   const changedForecastMonthlyNet = Math.round(
     (changedForecast.annualReceipts - changedForecast.annualSpending) / 12
   );
+  const academyForecastOffset = Math.round(changedForecast.annualAcademyTrainingSM / 12);
   tickEconomyMonthly(economy, logistics, academy);
-  assert.equal(economy.lastMonthlyReconciliation.academyTrainingDirectDebitOffsetSM, 6);
-  assert.equal(economy.lastMonthlyReconciliation.appliedNet, changedForecastMonthlyNet + 6);
-  assert.equal(economy.treasurySM, cashAfterThreeActualPulses + changedForecastMonthlyNet + 6);
-  assert.equal(academy.trainingCashDebitedSinceMonthlyReconciliationSM, 0);
+  const expectedMonthEndNet = changedForecastMonthlyNet + academyForecastOffset;
+  const baselineMonthlyNet = Math.round((baseline.annualReceipts - baseline.annualSpending) / 12);
+  assert.equal(economy.lastMonthlyReconciliation.academyTrainingDirectDebitOffsetSM, academyForecastOffset);
+  assert.equal(economy.lastMonthlyReconciliation.appliedNet, expectedMonthEndNet);
+  assert.ok(Math.abs(expectedMonthEndNet - baselineMonthlyNet) <= 1,
+    'month-end must cancel the projected Academy expense irrespective of the changed candidate count');
+  assert.equal(economy.treasurySM, cashAfterWeeklyDebits + expectedMonthEndNet,
+    'the only Academy cash expense in the month should be the actual funded weekly pulses');
+  assert.equal(
+    cashAfterWeeklyDebits,
+    cashAfterFirstWeeklyDebit - secondPulse.costSM - thirdPulse.costSM
+  );
 });
 
 test('Academy training pauses without funding and never manufactures sworn strength', () => {
