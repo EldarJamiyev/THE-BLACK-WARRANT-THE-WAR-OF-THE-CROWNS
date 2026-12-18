@@ -30,6 +30,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
       Object.freeze({
         number: 2, day: 41, kind: 'battle',
         title: 'First Blood at the Ashen Stair',
+        summary: 'At the Ashen Stair below Frostgate, Marshal Severan Korr commits the First Cinder Legion and Mahir Qadren’s Black Anvil vanguard against the Domain’s defended pass. The campaign records the engagement; its result remains for play to determine.',
         formalWar: Object.freeze({
           id: 'war_black_stair_ashen_vs_garamov',
           name: 'The War of the Black Stair',
@@ -57,6 +58,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
       Object.freeze({
         number: 3, day: 48, kind: 'battle',
         title: 'The Siege Lines Below Greybridge',
+        summary: 'Korr brings the Ashen siege train against Greybridge Bastion and its western supply crossing. The recorded wall, granary and siege-work conditions establish the opening state, not a predetermined capture.',
         battle: Object.freeze({
           battleId: 'campaign_war_black_stair_battle_02',
           campaignId: 'war_black_stair',
@@ -105,6 +107,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
       Object.freeze({
         number: 2, day: 64, kind: 'battle',
         title: 'The Pike Wall at Frostgate',
+        summary: 'Duke Roderic Vael commits House Vael’s 5,500-veteran pike-and-crossbow host against the Compact gate. The claimant host’s battlefield conduct and the Domain’s response remain unresolved until the player acts.',
         battle: Object.freeze({
           battleId: 'campaign_war_crown_compact_battle_01',
           campaignId: 'war_crown_compact',
@@ -150,6 +153,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
       Object.freeze({
         number: 2, day: 88, kind: 'battle',
         title: 'The Iron Boom Convoy Engagement',
+        summary: 'High Admiral Hakon Strom’s Iron-Boom Fleet and marines intercept the eleven-barge winter grain convoy at Kraken’s Reach. The encounter concerns passage, cargo and convoy protection; it does not itself declare a war on all of Skeld or Ordel.',
         battle: Object.freeze({
           battleId: 'campaign_war_four_ledgers_battle_01',
           campaignId: 'war_four_ledgers',
@@ -203,6 +207,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
       Object.freeze({
         number: 2, day: 114, kind: 'battle',
         title: 'The Red Grass Field Clash at Eastwind Ridge',
+        summary: 'Khasar Tegin’s forward tumens meet the Black Banner near Eastwind Beacon as the Domain contests the Steppe relay and the four occupied wells. Victory, defeat and the fate of the fort are determined through the live battle.',
         battle: Object.freeze({
           battleId: 'campaign_war_northern_pastures_battle_01',
           campaignId: 'war_northern_pastures',
@@ -224,6 +229,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
       Object.freeze({
         number: 3, day: 121, kind: 'battle',
         title: 'The Second Spear at Eastwind',
+        summary: 'Great Khan Arslan Temur commits a second field column to the Eastwind Beacon road. The engagement follows the first battle’s recorded losses and territorial state rather than resetting the campaign.',
         battle: Object.freeze({
           battleId: 'campaign_war_northern_pastures_battle_02',
           campaignId: 'war_northern_pastures',
