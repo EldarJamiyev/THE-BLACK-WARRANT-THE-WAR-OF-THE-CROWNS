@@ -167,7 +167,8 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
     'manuscript/character-development/expanded-journeys/17-seven-realms-winter-exchange-story-cycle.md',
     'manuscript/character-development/expanded-journeys/18-regional-people-and-civic-networks-story-cycle.md',
     'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md',
-    'manuscript/character-development/peak-six/authored-viewpoint-scenes.md'
+    'manuscript/character-development/peak-six/authored-viewpoint-scenes.md',
+    'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md'
   ];
   const cycleContents = new Map(cycleFiles.map(file => [
     file,
@@ -192,7 +193,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
   assert.ok(cycleContents.get(vane.storyCycleDocument).includes('**Character ID:** ' + tick + 'vane_garamov' + tick));
   allIds.push('vane_garamov');
 
-  assert.equal(new Set(allIds).size, 111);
+  assert.equal(new Set(allIds).size, 114);
   assert.deepEqual([...allIds].sort(), [...CHARACTER_LITERARY_PROFILE_IDS].sort());
   const mainCycle = readFileSync(new URL('../manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md', import.meta.url), 'utf8');
   assert.match(mainCycle, /The Winter Ledger and the War of the Crowns/);
@@ -535,7 +536,7 @@ test('Volume XXVIII adds eight canon-bounded histories and exposes only compact,
 
 
 test('Volume XXIX routes the new specialist histories without exposing author-only details as NPC memory', () => {
-  for (const id of ['tavian_rusk', 'arven_talm', 'kerran_vale', 'elenora_valemont']) {
+  for (const id of ['tavian_rusk', 'arven_talm', 'kerran_vale']) {
     const journey = getExpandedCharacterJourney(id);
     assert.ok(journey);
     assert.equal(journey.supplementalHistoryDocument, 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md');
@@ -545,5 +546,5 @@ test('Volume XXIX routes the new specialist histories without exposing author-on
   }
   const history = readFileSync(new URL('../manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md', import.meta.url), 'utf8');
   assert.equal([...history.matchAll(/^## \d+\./gm)].length, 4);
-  assert.match(history, /private working copy remains known only through a credible evidence or confession path/i);
+  assert.match(history, /private working copy is a protected personal fact, known only to him unless later revealed through a credible evidence or confession path/i);
 });

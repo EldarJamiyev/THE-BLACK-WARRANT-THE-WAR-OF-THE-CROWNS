@@ -142,7 +142,10 @@ test('Gen IV Phase 6: Zero generic SVG portrait fallbacks & Multi-Year Determini
     'assets/art/extended/mara-venn-grain-measure.svg',
     'assets/art/extended/rellan-quist-lantern-broker.svg',
     'assets/art/extended/savin-merrow-roadside-annalist.svg',
-    'assets/art/extended/deren-kaust-contract-captain.svg'
+    'assets/art/extended/deren-kaust-contract-captain.svg',
+    'assets/art/extended/tavian-rusk-breach-reader.svg',
+    'assets/art/extended/arven-talm-hearth-voice.svg',
+    'assets/art/extended/kerran-vale-iron-writ.svg'
   ]);
   for (const ch of CANON_CHARACTERS) {
     const art = resolveCharacterIllustratedArt(ch);

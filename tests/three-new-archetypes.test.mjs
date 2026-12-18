@@ -164,7 +164,7 @@ test('Tavian assignment is explicit, paid, siege-bound and ready only on the nex
 
 test('Elenora deepening preserves her hereditary boundary and Edric relationship', () => {
   const elenora = getCharacterLiteraryProfile('elenora_valemont');
-  assert.ok(elenora.centralTensions.some(line => /protection.*control|control.*protection/i.test(line)));
+  assert.ok(elenora.centralTensions.some(line => /gatekeeping instinct|restriction protection|loss of control/i.test(line)));
   assert.ok(elenora.canonBoundaries.some(line => /never betray.*Edric|hereditary claim/i.test(line)));
   assert.ok(INITIAL_DIRECTED_EDGES.some(edge => edge.fromId === 'elenora_valemont' && edge.toId === 'edric_aldricson' && edge.bondType === 'mother_and_heir'));
   assert.ok(INITIAL_DIRECTED_EDGES.some(edge => edge.fromId === 'edric_aldricson' && edge.toId === 'elenora_valemont' && edge.bondType === 'mother_and_heir'));

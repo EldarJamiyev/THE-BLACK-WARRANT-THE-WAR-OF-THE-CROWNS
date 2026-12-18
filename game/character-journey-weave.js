@@ -160,7 +160,7 @@ const ROWS = {
 };
 
 const ALL_IDS = Object.freeze(Object.keys(ROWS));
-const HISTORY_XXIX_IDS = new Set(['tavian_rusk','arven_talm','kerran_vale','elenora_valemont']);
+const HISTORY_XXIX_IDS = new Set(['tavian_rusk','arven_talm','kerran_vale']);
 const HISTORY_XXIX_DOCUMENT = 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md';
 const HISTORY_XXIII_IDS = new Set([
   'sister_celeste_morn',

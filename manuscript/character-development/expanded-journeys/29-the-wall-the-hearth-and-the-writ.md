@@ -12,6 +12,8 @@
 
 ### Third-person limited viewpoint: Tavian Rusk
 
+**Character ID:** `tavian_rusk`
+
 The gallery had been inspected from the side that was easiest to reach.
 
 Tavian had known that before the first timber was lifted into position. He had seen the outer face, the joints visible from the working platform and the braces that carried the weight above the passage. The report described the foundation as sound. The report did not say that anyone had exposed it.
@@ -61,6 +63,8 @@ Tavian's four-load survey is an original professional method, not supernatural i
 ## 2. Arven Talm — The Lantern Steps
 
 ### Third-person limited viewpoint: Arven Talm
+
+**Character ID:** `arven_talm`
 
 The first loaf was still warm when Sella told her son to stop watching the queue and look at the person standing in front of him.
 
@@ -113,6 +117,8 @@ Arven is a common-born lay preacher and relief speaker. He is not ordained, does
 ## 3. Kerran Vale — The Second Copy
 
 ### Third-person limited viewpoint: Kerran Vale
+
+**Character ID:** `kerran_vale`
 
 His father taught him to mend a binding without pretending the missing page had never been there.
 
