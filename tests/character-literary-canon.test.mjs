@@ -100,11 +100,11 @@ test('Vane literary profile respects the two established lessons and non-office 
 });
 
 
-test('all 113 canonical and regional cognitive characters have individual literary journeys', () => {
+test('all 114 canonical and regional cognitive characters have individual literary journeys', () => {
   const registry = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
   const ids = registry.map((character) => character.id);
-  assert.equal(ids.length, 113);
-  assert.equal(new Set(ids).size, 113);
+  assert.equal(ids.length, 114);
+  assert.equal(new Set(ids).size, 114);
   for (const character of registry) {
     const profile = getCharacterLiteraryProfile(character.id);
     const journey = getExpandedCharacterJourney(character.id);
@@ -126,10 +126,10 @@ test('all 113 canonical and regional cognitive characters have individual litera
     assert.ok(profile.arcStages.length >= 4);
     assert.ok(profile.sceneSeeds.length >= 3);
   }
-  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 114);
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 115);
   assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes('vane_garamov'), 'Vane retains his separate persistent-NPC profile');
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 114);
-  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 114);
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 115);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 115);
   const vaneJourney = getExpandedCharacterJourney('vane_garamov');
   assert.ok(vaneJourney);
   assert.match(vaneJourney.runtimeGuidance, /age-nine and age-fourteen/);
