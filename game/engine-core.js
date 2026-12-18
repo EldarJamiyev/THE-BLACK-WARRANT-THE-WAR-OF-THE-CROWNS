@@ -1858,9 +1858,8 @@ export class GameSimulation {
           const changes = Array.isArray(eff.settlementDelta) ? eff.settlementDelta : [eff.settlementDelta];
           for (const change of changes) {
             const settlement = change?.id
-              ? (CANON_SETTLEMENTS.some(item => item.id === change.id)
-                ? s.livingRealm.settlementStates?.[change.id]
-                : ensureGeneratedAuthoredSettlementDynamics(s, this.graph, change.id))
+              ? (s.livingRealm.settlementStates?.[change.id]
+                || ensureGeneratedAuthoredSettlementDynamics(s, this.graph, change.id))
               : null;
             if (!settlement) continue;
             const settlementBounds = {
