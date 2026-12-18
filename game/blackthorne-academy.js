@@ -366,6 +366,13 @@ export function swearAcademyOath(academyInput, candidateId, day = 0) {
   if (!candidate || candidate.status !== 'qualified' || candidate.examination?.passed !== true) {
     return { ok: false, message: 'Only a candidate who has passed the Black Standard examination may swear the Founding Oath.' };
   }
+  const oathQualification = getAcademyQualification(candidate);
+  if (!oathQualification.qualified || (candidate.conductRecord?.warnings || []).length
+    || candidate.conductRecord?.integrity !== 'clear'
+    || candidate.conductRecord?.discipline !== 'clear'
+    || candidate.conductRecord?.judgment !== 'satisfactory') {
+    return { ok: false, message: 'The candidate no longer meets the independently verified combat and conduct requirements. Return to instruction or review before the oath.' };
+  }
   candidate.oathAccepted = true;
   candidate.status = 'oath_sworn';
   candidate.oathDay = day;
@@ -379,6 +386,14 @@ export function inductAcademyGraduate(academyInput, candidateId, blackBanner, da
   const candidate = academy.candidates.find(item => item.id === candidateId);
   if (!candidate || candidate.status !== 'oath_sworn' || candidate.oathAccepted !== true || candidate.examination?.passed !== true) {
     return { ok: false, message: 'Only an examined candidate who has freely sworn the Founding Oath may be inducted.' };
+  }
+  const inductionQualification = getAcademyQualification(candidate);
+  if (!inductionQualification.qualified
+    || (candidate.conductRecord?.warnings || []).length
+    || candidate.conductRecord?.integrity !== 'clear'
+    || candidate.conductRecord?.discipline !== 'clear'
+    || candidate.conductRecord?.judgment !== 'satisfactory') {
+    return { ok: false, message: 'Induction refused: current skill scores or conduct no longer satisfy the Black Standard examination. No sworn billet has changed.' };
   }
   const sworn = Math.max(0, Number(blackBanner?.totalSworn) || 0);
   const deaths = Math.max(0, Number(blackBanner?.permanentDeaths) || 0);
