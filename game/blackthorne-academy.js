@@ -183,6 +183,22 @@ export function ensureAcademyState(state) {
       ? candidate.conductRecord
       : { warnings: [], integrity: 'clear', discipline: 'clear', judgment: 'satisfactory', reviewed: false, reviewStatus: 'pending', reviewDay: null, reviewers: [] };
     if (!Array.isArray(candidate.conductRecord.warnings)) candidate.conductRecord.warnings = [];
+    if (typeof candidate.conductRecord.reviewed !== 'boolean') {
+      const legacyPassedGate = ['qualified', 'oath_sworn', 'sworn'].includes(candidate.status)
+        && candidate.examination?.passed === true
+        && candidate.conductRecord.warnings.length === 0
+        && candidate.conductRecord.integrity === 'clear'
+        && candidate.conductRecord.discipline === 'clear'
+        && candidate.conductRecord.judgment === 'satisfactory';
+      candidate.conductRecord.reviewed = legacyPassedGate;
+      candidate.conductRecord.reviewStatus = legacyPassedGate ? 'passed' : 'pending';
+      candidate.conductRecord.reviewDay = null;
+      candidate.conductRecord.reviewers = legacyPassedGate ? ['Legacy Black Standard conduct gate (pre-recorded)'] : [];
+    }
+    if (!['pending', 'passed', 'failed'].includes(candidate.conductRecord.reviewStatus)) {
+      candidate.conductRecord.reviewStatus = candidate.conductRecord.reviewed ? 'passed' : 'pending';
+    }
+    if (!Array.isArray(candidate.conductRecord.reviewers)) candidate.conductRecord.reviewers = [];
     candidate.trainingWeeks = Math.max(0, Math.floor(Number(candidate.trainingWeeks) || 0));
     candidate.integratedWeeks = Math.max(0, Math.floor(Number(candidate.integratedWeeks) || 0));
     candidate.measureIndex = Math.max(1, Math.min(ACADEMY_MEASURES.length, Math.floor(Number(candidate.measureIndex) || 1)));
