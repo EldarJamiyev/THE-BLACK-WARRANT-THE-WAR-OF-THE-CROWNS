@@ -35,6 +35,7 @@ import { ROUTE_EDGES, classifyRoadHierarchyTier, computeCurvedEdgeControlPoints,
 import { TerrainChunkBaker } from './terrain-baker.js';
 import { selectTerritorialStatus } from './territorial-engine.js';
 import { resolveEffectiveBannerUrl } from './heraldry.js';
+import { DEEP_REACH_MAP_LOCATION, isDeepReachMapLocationHit } from './deep-reach.js';
 
 export const GRAPHICS_PROFILES = Object.freeze({
   low: Object.freeze({
@@ -391,6 +392,8 @@ export class WorldMapRenderer {
     };
     this.hoveredLocId = -1;
     this.hoveredSettlementId = null;
+    this.hoveredDeepReach = false;
+    this.selectedDeepReach = false;
     this.hoveredRoutePreview = null;
     this.selectedSettlementId = 'blackthorne_keep';
     this.useNatoCounters = false;
@@ -1050,6 +1053,13 @@ export class WorldMapRenderer {
     });
     this.camX = clamped.camX;
     this.camY = clamped.camY;
+  }
+
+  findDeepReachNear(worldX, worldY) {
+    if (this.overlayToggles?.settlements === false) return null;
+    return isDeepReachMapLocationHit(worldX, worldY, this.scale)
+      ? DEEP_REACH_MAP_LOCATION
+      : null;
   }
 
   findSettlementNear(worldX, worldY) {
@@ -2607,6 +2617,66 @@ export class WorldMapRenderer {
       }
     }
 
+    // 9A-4. Dedicated subsurface destination marker. This is a gameplay locator, not a surface settlement.
+    const deepReach = DEEP_REACH_MAP_LOCATION;
+    if (
+      showSettlementOverlay &&
+      deepReach.x >= minWX - 180 && deepReach.x <= maxWX + 180 &&
+      deepReach.y >= minWY - 180 && deepReach.y <= maxWY + 180
+    ) {
+      const px = 1 / Math.max(0.16, this.scale);
+      const radius = 13 * px;
+      const highlighted = this.hoveredDeepReach || this.selectedDeepReach;
+      ctx.save();
+      ctx.fillStyle = isParchment ? 'rgba(48, 35, 31, 0.96)' : 'rgba(19, 18, 24, 0.96)';
+      ctx.strokeStyle = highlighted ? '#f5dfaa' : '#b99a69';
+      ctx.lineWidth = (highlighted ? 2.5 : 1.8) * px;
+      ctx.setLineDash([4 * px, 3 * px]);
+      ctx.beginPath();
+      ctx.arc(deepReach.x, deepReach.y, radius * 1.45, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.arc(deepReach.x, deepReach.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Descending tunnel glyph: deliberately unlike a city, fort, or surface-access icon.
+      ctx.beginPath();
+      ctx.moveTo(deepReach.x, deepReach.y - 6 * px);
+      ctx.lineTo(deepReach.x, deepReach.y + 1 * px);
+      ctx.moveTo(deepReach.x - 5 * px, deepReach.y - 1 * px);
+      ctx.lineTo(deepReach.x, deepReach.y + 5 * px);
+      ctx.lineTo(deepReach.x + 5 * px, deepReach.y - 1 * px);
+      ctx.strokeStyle = '#e0c38d';
+      ctx.lineWidth = 2 * px;
+      ctx.stroke();
+
+      if (tier >= 2 || highlighted) {
+        const label = 'THE DEEP REACH';
+        const fs = Math.max(9, 10.5 * px);
+        ctx.font = '700 ' + fs + 'px Cinzel, Georgia, serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        const tx = deepReach.x + 19 * px;
+        const ty = deepReach.y - 1 * px;
+        const padX = 6 * px;
+        const padY = 3.5 * px;
+        const width = ctx.measureText(label).width + padX * 2;
+        const height = fs + padY * 2;
+        ctx.fillStyle = isParchment ? 'rgba(237, 224, 196, 0.94)' : 'rgba(19, 18, 24, 0.94)';
+        ctx.strokeStyle = highlighted ? '#f5dfaa' : 'rgba(185, 154, 105, 0.82)';
+        ctx.lineWidth = 1.1 * px;
+        ctx.beginPath();
+        ctx.roundRect(tx, ty - height * 0.5, width, height, 3 * px);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = isParchment ? '#2a2119' : '#e7d1a6';
+        ctx.fillText(label, tx + padX, ty);
+      }
+      ctx.restore();
+    }
+
     // 9B. Sprint 5 Overlay: Explicitly Marked Disputed / Unresolved Frontiers & Active Courier Route Lines
     if (showFrontierOverlay) {
       const valNode = this.sim.graph.getNode('valedorn_city');
@@ -3598,6 +3668,15 @@ export class WorldMapRenderer {
       }
     }
 
+    // Subsurface locator is drawn on the minimap but is not counted as a surface settlement.
+    bctx.fillStyle = '#8d7195';
+    bctx.strokeStyle = '#e2c99a';
+    bctx.lineWidth = 0.9;
+    bctx.beginPath();
+    bctx.arc(DEEP_REACH_MAP_LOCATION.x * sx, DEEP_REACH_MAP_LOCATION.y * sy, 2.4, 0, Math.PI * 2);
+    bctx.fill();
+    bctx.stroke();
+
     this._minimapBaseCanvas = base;
     this._minimapBaseKey = key;
     return base;
@@ -3666,6 +3745,14 @@ export class WorldMapRenderer {
       mctx.beginPath();
       mctx.arc(pp.x * sx, pp.y * sy, 3.2, 0, Math.PI * 2);
       mctx.fill();
+      mctx.stroke();
+    }
+
+    if (this.selectedDeepReach) {
+      mctx.strokeStyle = '#f5dfaa';
+      mctx.lineWidth = 1.2;
+      mctx.beginPath();
+      mctx.arc(DEEP_REACH_MAP_LOCATION.x * sx, DEEP_REACH_MAP_LOCATION.y * sy, 4.1, 0, Math.PI * 2);
       mctx.stroke();
     }
 
