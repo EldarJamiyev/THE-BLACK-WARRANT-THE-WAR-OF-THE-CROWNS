@@ -19,6 +19,7 @@ import {
 } from '../game/blackthorne-academy.js';
 import { createInitialLogisticsState, reconcileBlackBannerCompanies } from '../game/logistics.js';
 import { createInitialEconomyState, recalculateBudgetProjection } from '../game/economy.js';
+import { tickGovernedContinentDaily } from '../game/governed-continent.js';
 import { CANON_CHARACTERS, resolveCharacterIllustratedArt } from '../game/canon-data.js';
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile, VOICE_PROFILES } from '../game/npc-dossiers.js';
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
@@ -255,6 +256,37 @@ test('only an oath-sworn graduate can fill one authenticated vacancy; the 1,000 
   const blocked = inductAcademyGraduate(academy, second.candidate.id, full, 34);
   assert.equal(blocked.ok, false, 'an unqualified, un-oathed candidate cannot enter the Brotherhood');
   assert.equal(full.totalSworn, 1000);
+});
+
+test('settlement-local institution mirrors stay deterministic after a JSON save/load breaks shared references', () => {
+  const source = new GameSimulation({ seed: 9103 });
+  const settlement = source.state.livingRealm.settlementStates.frostgate;
+  const governance = source.state.livingRealm.governedContinent.settlementGovernance.frostgate;
+  const governedRoads = governance.institutions.find(item => item.type === 'roads');
+  assert.ok(governedRoads);
+  settlement.institutions = { roads: governedRoads };
+  assert.equal(settlement.institutions.roads, governedRoads, 'fixture reproduces the old live-session alias');
+
+  const snapshot = source.exportSnapshot();
+  const restored = new GameSimulation({ seed: 9103 });
+  assert.ok(restored.loadFromSnapshot(snapshot));
+  const restoredSettlement = restored.state.livingRealm.settlementStates.frostgate;
+  const restoredGovernedRoads = restored.state.livingRealm.governedContinent.settlementGovernance.frostgate.institutions.find(item => item.type === 'roads');
+  assert.notEqual(restoredSettlement.institutions.roads, restoredGovernedRoads, 'JSON load must not preserve JavaScript object identity');
+  assert.equal(restoredSettlement.institutions.roads.healthPct, restoredGovernedRoads.healthPct);
+
+  tickGovernedContinentDaily(source.state, source.graph);
+  tickGovernedContinentDaily(restored.state, restored.graph);
+
+  const sourceRoads = source.state.livingRealm.governedContinent.settlementGovernance.frostgate.institutions.find(item => item.type === 'roads');
+  const restoredRoads = restored.state.livingRealm.governedContinent.settlementGovernance.frostgate.institutions.find(item => item.type === 'roads');
+  assert.equal(source.state.livingRealm.settlementStates.frostgate.institutions.roads.healthPct, sourceRoads.healthPct);
+  assert.equal(restored.state.livingRealm.settlementStates.frostgate.institutions.roads.healthPct, restoredRoads.healthPct);
+  assert.equal(
+    restored.state.livingRealm.settlementStates.frostgate.institutions.roads.healthPct,
+    source.state.livingRealm.settlementStates.frostgate.institutions.roads.healthPct,
+    'restored and uninterrupted campaigns must retain the same institution health'
+  );
 });
 
 test('campaign commands, weekly cost, drawer and save restoration preserve Academy state', () => {
