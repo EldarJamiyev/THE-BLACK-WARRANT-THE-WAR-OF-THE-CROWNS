@@ -33,7 +33,7 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
         'Became a market weights clerk and kept a separate copy of disputed delivery measurements.',
         'Earned local trust by preserving the difference between a declared quantity and a quantity independently weighed.'
       ],
-      formativeDispute: 'At sixteen, a rain-damaged Redmill delivery produced two different weighings. The wet sacks, declared tare and receiving scale could each explain part of the difference. Tella Venn recorded both readings and the witnesses; the cart was held, and Orlen Venn lost the next days carting work. The discrepancy remains a shortfall, not proof of theft or a named culprit.',
+      formativeDispute: 'At sixteen, a rain-damaged Redmill delivery produced two different weighings. The wet sacks, declared tare and receiving scale could each explain part of the difference. Tella Venn recorded both readings and the witnesses; the cart was held, and Orlen Venn lost the following day's carting work. The discrepancy remains a shortfall, not proof of theft or a named culprit.',
       currentSituation: 'Works around Redmill Market and organizes witnessed re-weighing or petitions when neighbours authorize her to represent a specific complaint.',
       ambitions: ['Make emergency grain measures independently verifiable.', 'Create a transparent public record of relief allocations.', 'Ensure that ordinary households can challenge an administrative error without being presumed dishonest.'],
       privateConflict: 'She knows that public credibility depends on admitting what her records cannot prove, yet fears that officials will use every qualification to dismiss the underlying grievance. She takes pride in being trusted and can become impatient when others reject the cautious answer she believes is fair.',
@@ -70,7 +70,7 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
       formativeExperiences: [
         'Learned boat handling, cargo notation and the practical limits of marsh transport in his father’s work.',
         'Served as a cargo clerk and intermediary between carriers and merchants.',
-        'Watched his father refuse a crossing whose declared load exceeded the boats safe capacity, despite the client threatening to hire another ferryman.',
+        'Watched his father refuse a crossing whose declared load exceeded the safe carrying capacity of the boat, despite the client threatening to hire another ferryman.',
         'Once advanced his own share to a carrier after a client disputed an agreed fee; the decision cost most of his profit and taught him that a broker cannot transfer every risk to the person doing the work.',
         'Built contacts among boatmen, warehouse keepers, cart drivers and toll-yard workers.',
         'Shifted from clerical brokerage to arranging discreet freight movements for clients who preferred not to publicize their cargo or route.'
