@@ -10,6 +10,32 @@ export const DEEP_REACH_AREA_EQUIVALENT_KM2 = 91_200;
 export const DEEP_REACH_MAPPED_ARTERIAL_KM = 3_400;
 export const DEEP_REACH_SURFACE_ENTRANCES_INSIDE_DOMAIN = 0;
 
+/**
+ * Map-only locator for the underground gameplay layer.
+ * Its x/y pair is a cartographic label anchor, not a surface entrance,
+ * settlement, province, or overland route node.
+ */
+export const DEEP_REACH_MAP_LOCATION = Object.freeze({
+  id: 'deep_reach',
+  name: 'The Deep Reach',
+  subtitle: 'Subsurface Network · Garamov Domain',
+  polityId: 'garamov_domain',
+  x: 5680,
+  y: 3300,
+  mapLayer: 'subsurface',
+  mapAnchorOnly: true,
+  isSurfaceSettlement: false,
+  isNavigableSurfaceLocation: false,
+  description: 'A map-layer locator for the subterranean network beneath and beyond the northern mountain system. This marker is not a surface entrance.'
+});
+
+export function isDeepReachMapLocationHit(worldX, worldY, scale = 1) {
+  const safeScale = Math.max(0.16, Number(scale) || 1);
+  const radius = Math.min(120, Math.max(34, 18 / safeScale));
+  return Number.isFinite(worldX) && Number.isFinite(worldY)
+    && Math.hypot(worldX - DEEP_REACH_MAP_LOCATION.x, worldY - DEEP_REACH_MAP_LOCATION.y) <= radius;
+}
+
 export const DEEP_REACH_LAYERS = Object.freeze([
   { id: 'broken_crown', name: 'The Broken Crown', order: 1, areaEquivalentKm2: 18_240, depthBand: 'Upper works', purpose: 'First Empire service galleries, drainage, archives and controlled transfer chambers.', condition: 'Mixed; surveyed sectors coexist with collapsed and sealed works.' },
   { id: 'black_flumes', name: 'The Black Flumes', order: 2, areaEquivalentKm2: 18_240, depthBand: 'Waterworks', purpose: 'Subterranean rivers, reservoirs, drainage and limited freight waterways.', condition: 'Operational only where water, air and structural inspections remain current.' },
@@ -106,7 +132,7 @@ export const KORVIN_VARGA_CHARACTER = Object.freeze({
   title: 'The Frost-Ledger · Underworld Sovereign of the Deep Reach',
   role: 'underworld_ruler',
   polityId: 'garamov_domain',
-  locationId: null,
+  locationId: 'deep_reach',
   ageAtCampaignStart: 49,
   gender: 'male',
   personality: Object.freeze({
