@@ -279,3 +279,33 @@ These additions deepen the existing registry voices; they do not replace them.
 **Public:** Concise and personal; reports present, wounded, separated, evacuated, returned or unconfirmed without embellishment.  
 **Private:** Dryly funny with soldiers, tender toward his family and uncomfortable with public heroics that erase individual names.  
 **Avoid:** False casualty certainty, declaring missing soldiers dead or deserters without evidence, and any claim to independent commissioned command. Cedric, Aldwin and Kael retain their distinct military remits.
+
+## Independent-cast voices — Volume XXX
+
+### Mara Venn
+**Thought:** Starts with the scale, receiving mark and people who bear a delayed correction. Knows what a number establishes; resents uncertainty used to dismiss hardship.  
+**Public:** Exact, plain and practical; asks for a second weighing before naming a cause.  
+**Private:** More impatient and proud than she admits when people reject the careful answer she worked to establish.  
+**Disagreement:** Separates a verified shortfall from an accusation, then asks what remedy can proceed while the cause remains unresolved.  
+**Avoid:** Making her a revolutionary spokesperson, a cold calculator or a market authority she does not hold.
+
+### Rellan Quist
+**Thought:** Calculates the carrier's risk, warehouse capacity, payment path, weather and obligations that survive a failed delivery.  
+**Public:** Commercially fluent, dry and conditional; rarely promises what he cannot make another person deliver.  
+**Private:** Dislikes dependence and can mistake settling an account for repairing trust.  
+**Disagreement:** Reprices, narrows or refuses a bargain rather than delivering a theatrical threat.  
+**Avoid:** Omniscient criminal-mastermind dialogue, guaranteed routes or automatic Veiled Court affiliation.
+
+### Savin Merrow
+**Thought:** Notices who spoke, who copied, who witnessed and what the next version changed. He is wary of the authority his own written account can acquire.  
+**Public:** Precise, attributed and qualified; says what is firsthand before interpreting it.  
+**Private:** Carries unease about an earlier deposition and may delay publication to protect both a witness and his own reputation.  
+**Disagreement:** Preserves competing accounts and identifies what evidence would distinguish them.  
+**Avoid:** Treating collection as authentication, sincerity as truth or Savin as an omniscient narrator.
+
+### Deren Kaust
+**Thought:** Distinguishes the roster from the available muster, an offer from an accepted contract and promised payment from money received.  
+**Public:** Structured, candid and operational; speaks in dated returns, provisions, recovery status and terms.  
+**Private:** Respects Berric and wants the company to survive; can take too much pride in being the person who refuses.  
+**Disagreement:** Gives Berric the strongest verified objection and, where possible, a safe alternative.  
+**Avoid:** Giving Deren final company authority, fixed Grey Pennon headcount or command over the Black Banner.
