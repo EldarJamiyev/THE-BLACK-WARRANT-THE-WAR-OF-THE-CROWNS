@@ -189,20 +189,20 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
       Object.freeze({
         number: 1, day: 107, kind: 'opening',
         title: 'The Four Wells Oath',
-        locationId: 'eastwind_beacon',
-        summary: 'Great Khan Arslan Temur sends Saran Temur and Tumar Bek with a written demand for Red Grass Reach, Horsewind Plain and Saltpan Run, plus the four water rights at Eastwind Spring, Greyglass Well, Tumar’s Ford and Saran’s Cistern.'
-      }),
-      Object.freeze({
-        number: 2, day: 114, kind: 'battle',
-        title: 'The Red Grass Field Clash at Eastwind Ridge',
         formalWar: Object.freeze({
           id: 'war_northern_pastures_steppe_vs_garamov',
           name: 'The War of the Northern Pastures',
           attackerPolityId: 'steppe',
           defenderPolityId: 'garamov_domain',
           casusBelli: 'frontier_violation',
-          warGoals: Object.freeze(['blackthorne_keep'])
+          warGoals: Object.freeze(['eastwind_beacon'])
         }),
+        locationId: 'blackthorne_keep',
+        summary: 'Great Khan Arslan Temur sends Saran Temur and Tumar Bek with a written demand for Red Grass Reach, Horsewind Plain and Saltpan Run, plus the four water rights at Eastwind Spring, Greyglass Well, Tumar’s Ford and Saran’s Cistern. Eldar rejects the unilateral claim under the frontier Compact; the Eastern Steppe Empire declares its formal campaign against the Domain.'
+      }),
+      Object.freeze({
+        number: 2, day: 114, kind: 'battle',
+        title: 'The Red Grass Field Clash at Eastwind Ridge',
         battle: Object.freeze({
           battleId: 'campaign_war_northern_pastures_battle_01',
           campaignId: 'war_northern_pastures',
@@ -217,7 +217,8 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
           battleSubtitle: 'Campaign Day 114 · The Black Banner counterstrikes the Steppe relay fort; Khasar Tegin leads Arslan Temur’s 8,400-rider expedition.',
           enemyCountScale: 2.25,
           captureOnVictory: true,
-          captureOnDefeat: true
+          captureOnDefeat: true,
+          requiresActiveWar: true
         })
       }),
       Object.freeze({
