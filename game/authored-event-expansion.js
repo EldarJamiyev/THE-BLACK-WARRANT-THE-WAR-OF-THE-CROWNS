@@ -209,7 +209,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
     const policy = stage === 1
       ? [
         { flowRatioDelta: -0.05, grainT: 0, treasurySM: 0 },
-        { flowRatioDelta: 0.12, grainT: 640, treasurySM: -450 },
+        { flowRatioDelta: 0.12, grainT: 0, treasurySM: -450 },
         { flowRatioDelta: -0.28, grainT: 0, treasurySM: 0 }
       ][choiceIndex]
       : stage === 3
@@ -220,7 +220,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
         ][choiceIndex]
         : null;
     if (policy) {
-      effects.treasurySM = Number(effects.treasurySM || 0) + policy.treasurySM;
+      effects.treasurySM = policy.treasurySM;
       effects.pendingGrainImportsT = Number(effects.pendingGrainImportsT || 0) + policy.grainT;
       effects.routeDelta = {
         id: 'route_goldmere_frostgate',
