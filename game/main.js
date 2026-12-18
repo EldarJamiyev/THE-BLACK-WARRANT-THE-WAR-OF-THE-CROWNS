@@ -1573,6 +1573,12 @@ class BlackWarrantApp {
         if (res?.message) this.showFeedback(res.message);
         this._drawerActionTaken = true;
         this.renderDrawer();
+      } else if (action === 'academy-conduct-review') {
+        audio.playSealStamp();
+        const res = this.sim.enqueueCommand({ type: 'REVIEW_ACADEMY_CONDUCT', candidateId: actEl.dataset.id });
+        if (res?.message) this.showFeedback(res.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
       } else if (action === 'academy-examine') {
         audio.playSealStamp();
         const res = this.sim.enqueueCommand({ type: 'EXAMINE_ACADEMY_CANDIDATE', candidateId: actEl.dataset.id });
