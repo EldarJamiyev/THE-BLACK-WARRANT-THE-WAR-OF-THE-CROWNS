@@ -647,8 +647,8 @@ export function computeDailyGranaryTransition(economy, logistics, isWinter = fal
  * Distinguishes observed baseline projection, explicit assumptions, military carried-ration boundary,
  * and an adverse-condition stress projection (winter + 50% corridor disruption).
  */
-export function compute30DayForecast(economy, logistics, isWinter = false, territorialFiscal = null) {
-  const proj = computeBudgetProjection(economy, logistics);
+export function compute30DayForecast(economy, logistics, isWinter = false, territorialFiscal = null, academy = null) {
+  const proj = computeBudgetProjection(economy, logistics, academy);
   const netAnnualSM = (proj.annualReceipts || 0) - (proj.annualSpending || 0);
   const dailyTerrSM = Number(territorialFiscal?.dailyNetTerritorialSM || 0);
   const dailyTerrGrainT = Math.max(0, Number(territorialFiscal?.dailyOccupationGrainT || 0));
@@ -1088,7 +1088,7 @@ export function applyTreasuryDelta(economy, deltaSM) {
 export function tickEconomyDaily(economy, logistics, isWinter, rng, state = null) {
   const events = [];
   ensureCompletedBuildingIds(economy);
-  recalculateBudgetProjection(economy, logistics);
+  recalculateBudgetProjection(economy, logistics, state?.academy || null);
 
   // Sync passive completed building bonuses onto logistics if completed prior to this tick
   if (hasCompletedBuilding(economy, 'signal_beacon') && logistics?.domainForces) {
@@ -1217,8 +1217,8 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng, state = null
  * so tickEconomyMonthly() never double-deducts the same workforce penalty.
  * Allows treasurySM to enter deficit and records unpaid shortfalls in debtSM rather than silently clamping to 0.
  */
-export function tickEconomyWeekly(economy, logistics) {
-  const proj = recalculateBudgetProjection(economy, logistics);
+export function tickEconomyWeekly(economy, logistics, academy = null) {
+  const proj = recalculateBudgetProjection(economy, logistics, academy);
   if (logistics?.equipment) {
     const baseWeeklyIronT = hasCompletedBuilding(economy, 'ironvein_sluice') ? 0.65 : 0.35;
     const laborMult = Math.max(0.5, 1 - (proj.penaltyPct || 0) / 100);
@@ -1241,8 +1241,8 @@ export function tickEconomyWeekly(economy, logistics) {
  *   - Accrues 3% monthly interest strictly on actual outstanding debt principal.
  *   - Retires debt out of positive cash surplus cleanly without double-counting.
  */
-export function tickEconomyMonthly(economy, logistics) {
-  const proj = recalculateBudgetProjection(economy, logistics);
+export function tickEconomyMonthly(economy, logistics, academy = null) {
+  const proj = recalculateBudgetProjection(economy, logistics, academy);
   const alreadyDeducted = Number(economy.monthlyLaborDeductedSM || 0);
   economy.monthlyLaborDeductedSM = 0;
   const rawMonthlyNet = Math.round((proj.annualReceipts - proj.annualSpending) / 12);
