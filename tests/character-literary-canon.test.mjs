@@ -100,11 +100,11 @@ test('Vane literary profile respects the two established lessons and non-office 
 });
 
 
-test('all 110 canonical and regional cognitive characters have individual literary journeys', () => {
+test('all 114 canonical and regional cognitive characters have individual literary journeys', () => {
   const registry = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
   const ids = registry.map((character) => character.id);
-  assert.equal(ids.length, 110);
-  assert.equal(new Set(ids).size, 110);
+  assert.equal(ids.length, 114);
+  assert.equal(new Set(ids).size, 114);
   for (const character of registry) {
     const profile = getCharacterLiteraryProfile(character.id);
     const journey = getExpandedCharacterJourney(character.id);
