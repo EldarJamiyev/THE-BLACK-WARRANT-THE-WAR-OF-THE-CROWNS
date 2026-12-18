@@ -24,17 +24,19 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
     hiddenThought: 'A number can be wrong without a thief behind it. I will not call a short measure theft until I can show who weighed it, when and with which scale.',
     biography: {
       birthplace: 'Redmill Market, East Crownlands',
-      familyBackground: 'Raised in a working household connected to the grain market. Her mother handled grain tallies and taught Mara to distinguish a fair measure from a convenient one.',
+      familyBackground: 'Raised in a Redmill working household. Her mother Tella Venn kept grain tallies; her father Orlen Venn repaired market carts and carried seasonal loads; her younger brother Jory Venn learned the cost of delayed market work.',
       formativeExperiences: [
         'As a child, watched ordinary households adjust meals when flour prices rose or a delivery failed.',
         'Learned market arithmetic, weighing practice and cargo notation through practical work rather than formal court schooling.',
+        'At sixteen, repeated a wet-grain weighing that could not establish where a discrepancy entered the chain; she preserved both readings rather than accuse the carrier.',
+        'Saw her father lose a day of carting work while a disputed delivery was held for review, learning that evidentiary restraint also has a human cost.',
         'Became a market weights clerk and kept a separate copy of disputed delivery measurements.',
         'Earned local trust by preserving the difference between a declared quantity and a quantity independently weighed.'
       ],
-      formativeDispute: 'A grain delivery was entered in the market record at a quantity greater than the amount recorded at the receiving scales. Responsibility was disputed among carrier, merchant and local officials. Mara preserved her own tally; the discrepancy remains evidence of a shortfall, not proof of theft.',
+      formativeDispute: 'At sixteen, a rain-damaged Redmill delivery produced two different weighings. The wet sacks, declared tare and receiving scale could each explain part of the difference. Tella Venn recorded both readings and the witnesses; the cart was held, and Orlen Venn lost the next days carting work. The discrepancy remains a shortfall, not proof of theft or a named culprit.',
       currentSituation: 'Works around Redmill Market and organizes witnessed re-weighing or petitions when neighbours authorize her to represent a specific complaint.',
       ambitions: ['Make emergency grain measures independently verifiable.', 'Create a transparent public record of relief allocations.', 'Ensure that ordinary households can challenge an administrative error without being presumed dishonest.'],
-      privateConflict: 'She knows that public credibility depends on admitting what her records cannot prove, yet fears that officials will use every qualification to dismiss the underlying grievance.',
+      privateConflict: 'She knows that public credibility depends on admitting what her records cannot prove, yet fears that officials will use every qualification to dismiss the underlying grievance. She takes pride in being trusted and can become impatient when others reject the cautious answer she believes is fair.',
       limitations: ['No elected office or authority over Redmill Market.', 'No command over the People’s Rising or any armed group.', 'No automatic access to noble treasury or private storehouse records.']
     },
     lifeChronology: [
@@ -64,17 +66,19 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
     hiddenThought: 'A route is worth nothing until a carrier will take it, a warehouse will receive it and someone can settle the account.',
     biography: {
       birthplace: 'Blackfen, the Marsh Throat',
-      familyBackground: 'His father worked as a local ferryman. Rellan grew up around marsh crossings, cargo handling and the uncertain schedules of small carriers.',
+      familyBackground: 'His father Saren Quist worked as a local ferryman; his mother Hessa Quist maintained ropes, canvas and household accounts; his older sister Dessa Quist knew the cost of delayed cargo and unpaid carriers.',
       formativeExperiences: [
         'Learned boat handling, cargo notation and the practical limits of marsh transport in his father’s work.',
         'Served as a cargo clerk and intermediary between carriers and merchants.',
+        'Watched his father refuse a crossing whose declared load exceeded the boats safe capacity, despite the client threatening to hire another ferryman.',
+        'Once advanced his own share to a carrier after a client disputed an agreed fee; the decision cost most of his profit and taught him that a broker cannot transfer every risk to the person doing the work.',
         'Built contacts among boatmen, warehouse keepers, cart drivers and toll-yard workers.',
         'Shifted from clerical brokerage to arranging discreet freight movements for clients who preferred not to publicize their cargo or route.'
       ],
       professionalHistory: 'Built a small, independent network of transport contacts. He profits from arranging movement and information rather than owning most of the goods he brokers.',
       currentSituation: 'Operates from Blackfen through personal contracts and favors. He does not control the fortified causeway, official toll collection or the territory itself.',
       ambitions: ['Keep his transport contacts solvent and dependable.', 'Build a brokerage that survives changes of ruler and tariff.', 'Accumulate enough capital to refuse clients whose terms threaten the network.'],
-      privateConflict: 'An old associate disappeared after a profitable delivery. Rellan has incomplete records and cannot determine whether the cause was debt, arrest, betrayal or an unrelated misfortune.',
+      privateConflict: 'An old associate disappeared after a profitable delivery. Rellan has incomplete records and cannot determine whether the cause was debt, arrest, betrayal or an unrelated misfortune. He fears that the network he built to avoid dependence has made him responsible for people whose risks he cannot see, and he sometimes mistakes paying a debt for repairing trust.',
       moralBoundaries: ['Refuses trafficking in people and paid murder.', 'Will handle illicit cargo, evaded tariffs and false commercial descriptions; these activities remain subject to investigation and consequence.'],
       limitations: ['Not a Veiled Court agent or leader.', 'No official authority over Blackfen or its tolls.', 'No guaranteed control of any route, warehouse or carrier.']
     },
@@ -105,17 +109,18 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
     hiddenThought: 'A testimony can be sincere and still be mistaken. My duty is to preserve what was said, who said it and what can actually be checked.',
     biography: {
       birthplace: 'Ordel Riverlands',
-      familyBackground: 'Born into a modest river-trading family. His mother taught him to read and write; his father’s trade exposed him to carriers, clerks and travellers.',
+      familyBackground: 'Born into a modest Ordel river-trading household. His mother Maera Merrow taught him to read and preserve wording; his father Tovan Merrow worked along the rivers; his younger sister Eda Merrow learned the account side of family work.',
       formativeExperiences: [
         'Learned literacy and copying from his mother and practical recordkeeping from river merchants.',
         'Worked as a municipal copyist and deposition clerk, recording witness statements and administrative documents.',
-        'Refused to certify a rewritten witness statement that differed materially from the account he had recorded; his employment ended soon afterward.',
+        'Refused to certify a rewritten witness statement that changed what the witness had personally seen into what the witness appeared to know; his employment ended soon afterward.',
+        'An earlier deposition he recorded contributed to a local conviction later challenged by another witness. The truth remains unresolved, and he cannot assume accurate transcription absolved him of all responsibility.',
         'Began travelling to preserve testimony from soldiers, workers, traders, refugees and households rarely represented in official chronicles.'
       ],
       professionalHistory: 'Uses notebooks, attributed statements, dated copies and source descriptions. He keeps contradictions visible rather than silently selecting the most convenient version.',
       currentSituation: 'Uses Tiravel as a home anchor while travelling when routes and resources permit. His work is independent, not commissioned by the Ordel throne.',
       ambitions: ['Preserve testimony from people outside court and military archives.', 'Record source provenance and uncertainty.', 'Build an independent chronicle without claiming that collection alone establishes truth.'],
-      privateConflict: 'An earlier deposition he recorded contributed to a local conviction. A later witness contradicted it, and Savin never established which account was correct. He continues to carry responsibility for the limits of his own record.',
+      privateConflict: 'An earlier deposition he recorded contributed to a local conviction. A later witness contradicted it, and Savin never established which account was correct. He continues to carry responsibility for the limits of his own record and fears that his desire to preserve overlooked voices may also protect his own reputation.',
       methods: ['Record the speaker and whether the account is firsthand.', 'Keep original wording separate from a copy or summary.', 'Compare accounts without treating agreement as automatic proof.', 'Mark unresolved contradictions and missing custody history.'],
       limitations: ['Not an omniscient narrator or official royal historian.', 'Cannot authenticate a document without a credible chain of custody.', 'Cannot know an event merely because he later records competing accounts.']
     },
@@ -148,17 +153,19 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
     hiddenThought: 'A roster is not a promise, and a signed offer is not a force ready to march. I would rather disappoint a client before the muster than betray the people who depend on it.',
     biography: {
       birthplace: 'A frontier settlement associated with the Marcher League',
-      familyBackground: 'Raised in a common-born household shaped by local militia duties, defensive levies and dependence on distant authorities for pay and supplies.',
+      familyBackground: 'Raised in a common-born Marcher frontier household. His father Kell Kaust served in local levies; his mother Mera Kaust kept wage and supply notes; his younger sister Nera Kaust remembers the long absences that Deren explains as duty.',
       formativeExperiences: [
         'Entered conventional levy service as a young adult and learned infantry work, camp routines and frontier watch obligations.',
         'Rose to sergeant through practical reliability rather than noble patronage.',
+        'Refused to sign a return showing that his levy unit had received its full allowance while the pay had not arrived; he kept the outstanding amount visible without urging desertion or abandoning the watch.',
+        'Learned that a roster, a promised payment and an available soldier are three different things, each requiring its own evidence.',
         'Witnessed unpaid wages, delayed provisions and garrisons left to absorb obligations that distant offices had promised to fund.',
         'After leaving conventional service, joined the existing Grey Pennon Company under Berric Kest and became responsible for checking the company’s muster and written obligations.'
       ],
       professionalHistory: 'Deren is Grey Pennon’s senior contract and muster officer, second-in-command to Berric Kest. He reviews client terms, verifies dated personnel returns, checks equipment and provisions, and prepares recommendations. Berric Kest remains the company commander and retains final authority to accept contracts and authorize deployments.',
       currentSituation: 'Works from the company’s assembly area near Thornwall Keep. Grey Pennon has no fixed standing strength; every deployment requires a dated, verified muster. The company begins Campaign Day 1 without an active contract.',
       ambitions: ['Make every Grey Pennon offer match a dated, verifiable muster.', 'Protect company personnel from unpaid or impossible obligations.', 'Build a reliable contract record while respecting Berric Kest’s final command authority.'],
-      privateConflict: 'Deren is willing to challenge a client’s assumptions, but finds it harder to disagree with Berric when a profitable offer could keep the company solvent. He must learn to distinguish professional candour from disloyalty.',
+      privateConflict: 'Deren is willing to challenge a client’s assumptions, but finds it harder to disagree with Berric when a profitable offer could keep the company solvent. He must learn to distinguish professional candour from disloyalty. He can also become proud of refusing an impossible offer and delay the harder work of finding safe terms that might make a contract possible.',
       commandBoundaries: ['Berric Kest remains Grey Pennon’s company commander and final contract authority.', 'Deren commands only a detachment or duty expressly delegated by Berric.', 'He has no authority over Marcher League forces, Thornwall Keep garrison, imperial armies or the Black Banner.', 'Grey Pennon has no fixed standing strength; any personnel figure must come from a dated, verified muster.'],
       moralBoundaries: ['Will not knowingly recommend a contract that cannot be supplied or paid.', 'Will not order a deliberate massacre of civilians or execute surrendered wounded prisoners.', 'Will not present an unverified roster as available strength.']
     },
