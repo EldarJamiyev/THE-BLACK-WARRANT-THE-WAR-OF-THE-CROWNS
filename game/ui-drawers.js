@@ -1126,13 +1126,12 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
   if (drawerId === 'academy') {
     const academy = s.academy || {};
     const candidates = Array.isArray(academy.candidates) ? academy.candidates : [];
-    const activeCount = candidates.filter(c => ['training', 'ready_for_exam', 'qualified', 'oath_sworn'].includes(c.status)).length;
+    const activeCount = candidates.filter(c => ['training', 'ready_for_exam'].includes(c.status)).length;
     const trainedCount = candidates.filter(c => c.status === 'training').length;
     const bbState = log.blackBanner || {};
     const vacancyCount = Math.max(0, Number(bbState.permanentDeaths || 0));
-    const weeklyCost = trainedCount > 0
-      ? Number(academy.recruitment?.weeklyMaintenanceSM || 45) + trainedCount * Number(academy.recruitment?.weeklyCostPerCandidateSM ?? 2)
-      : 0;
+    const weeklyCost = Number(academy.recruitment?.weeklyMaintenanceSM ?? 45)
+      + trainedCount * Number(academy.recruitment?.weeklyCostPerCandidateSM ?? 2);
     const candidateStatus = status => ({
       training: 'IN TRAINING',
       suspended: 'TRAINING PAUSED',
