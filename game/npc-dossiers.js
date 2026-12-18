@@ -2,8 +2,8 @@ import { PEAK_SIX_VOICE_PROFILES, PEAK_SIX_COGNITIVE_ARCHETYPES, PEAK_SIX_CONFLI
 import { GARAMOV_FOUR_VOICE_PROFILES, GARAMOV_FOUR_CONFLICTING_OBLIGATIONS, GARAMOV_FOUR_NAMED_CHARACTER_SCHEDULES } from './garamov-four-character-canon.js';
 
 /**
- * Module 5.1B: Authoritative 110-Character Cognitive Identity & Capability Registry
- * Unifies all 98 Canonical Characters + 12 Regional Leaders (110 total, zero overlap),
+ * Module 5.1B: Authoritative 114-Character Cognitive Identity & Capability Registry
+ * Unifies all 102 Canonical Characters + 12 Regional Leaders (114 total, zero overlap),
  * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
  * rivalries, secrets, and hourly district schedules.
  */
