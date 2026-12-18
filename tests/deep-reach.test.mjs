@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEEP_REACH_AREA_EQUIVALENT_KM2, DEEP_REACH_LAYERS, DEEP_REACH_TACTICAL_RULES,
+  DEEP_REACH_MAP_LOCATION, isDeepReachMapLocationHit,
   KORVIN_VARGA_CHARACTER, createInitialDeepReachState, validateDeepReachState,
   findDeepReachRoute, tickDeepReachDaily, applyDeepReachOrder, getDeepReachWarSupport
 } from '../game/deep-reach.js';
 import { GameSimulation } from '../game/engine-core.js';
-import { formatArtUrl, getCharacterPortraitMarkup, resolveCharacterIllustratedArt } from '../game/canon-data.js';
+import { CANON_SETTLEMENTS, formatArtUrl, getCharacterPortraitMarkup, resolveCharacterIllustratedArt } from '../game/canon-data.js';
+import { selectSettlementPresence } from '../game/selectors/world-intelligence.js';
 import { renderDeepReachDrawerHTML } from '../game/ui/deep-reach-drawer.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { getAuthoritativeCharacter, ALL_COGNITIVE_NPCS } from '../game/npc-dossiers.js';
@@ -117,6 +119,34 @@ test('Korvin resolves through supplemental character, cognitive memory and liter
   const brain = new CognitiveNPCBrain(sim.state);
   assert.equal(brain.getCharacter('korvin_varga').name, 'Korvin Varga');
   assert.equal(brain.getRecord('korvin_varga').loyalty, 95);
+});
+
+test('Deep Reach is a clickable subsurface map destination with Korvin in its Court & Figures Present panel', () => {
+  assert.equal(DEEP_REACH_MAP_LOCATION.id, 'deep_reach');
+  assert.equal(DEEP_REACH_MAP_LOCATION.polityId, 'garamov_domain');
+  assert.equal(DEEP_REACH_MAP_LOCATION.mapAnchorOnly, true);
+  assert.equal(DEEP_REACH_MAP_LOCATION.isSurfaceSettlement, false);
+  assert.equal(DEEP_REACH_MAP_LOCATION.isNavigableSurfaceLocation, false);
+  assert.equal(KORVIN_VARGA_CHARACTER.locationId, 'deep_reach');
+  assert.equal(isDeepReachMapLocationHit(DEEP_REACH_MAP_LOCATION.x, DEEP_REACH_MAP_LOCATION.y, 1), true);
+  assert.equal(isDeepReachMapLocationHit(100, 100, 1), false);
+
+  const sim = new GameSimulation();
+  assert.equal(sim.graph.getNode('deep_reach'), null, 'the underground layer must not become an overland route node');
+  assert.equal(CANON_SETTLEMENTS.some(location => location.id === 'deep_reach'), false, 'the marker must not inflate surface settlement counts');
+
+  const presence = selectSettlementPresence(sim, 'deep_reach');
+  assert.equal(presence.settlementId, 'deep_reach');
+  assert.equal(presence.totalPresentCount, 1);
+  assert.equal(presence.innerCircle[0].id, 'korvin_varga');
+  assert.equal(presence.innerCircle[0].presenceStatus, 'present');
+  assert.equal(selectSettlementPresence(sim, 'blackthorne_keep').present.some(person => person.id === 'korvin_varga'), false);
+
+  const drawer = renderDeepReachDrawerHTML(sim);
+  assert.match(drawer, /COURT &amp; FIGURES PRESENT/);
+  assert.match(drawer, /data-character-id="korvin_varga"/);
+  assert.match(drawer, /data-action="open-dossier" data-id="korvin_varga"/);
+  assert.match(drawer, /data-action="open-parley" data-id="korvin_varga"/);
 });
 
 test('campaign command queue initializes, records and executes sovereign Deep Reach orders', () => {
