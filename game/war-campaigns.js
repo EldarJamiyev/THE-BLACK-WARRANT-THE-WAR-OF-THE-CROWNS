@@ -17,7 +17,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
     theatre: 'Ashen Stair · Frostgate · Greybridge',
     belligerents: ['Garamov Domain', 'Ashen Empire'],
     leaders: ['Grand Duke Eldar Garamov', 'Emperor Darius Varkhan', 'Marshal Severan Korr', 'Mahir Qadren', 'Prince Nadir Varkhan'],
-    opposingForce: '18,600-person Ashen Northern Expeditionary Host: 8,000 legion infantry, 3,600 assault infantry, 2,400 cavalry, 2,000 crossbow and engineering personnel, and 2,600 siege-train and supply personnel.',
+    opposingForce: '18,600-person Ashen Northern Expeditionary Host: the 8,000-strong First Cinder Legion; the 3,600-strong Black Anvil Assault Cohort under Mahir Qadren; the 2,400-strong Sable Spur Cavalry Wing; the 2,000-strong Aurevannis Quill Batteries and engineering train; and the 2,600-strong Red Furnace Siege and Supply Column.',
     cause: 'Emperor Darius Varkhan demands a permanent Ashen inspection garrison, a three-year military road charter, and access to the authenticated 565-kilometre Garamov frontier survey. Marshal Severan Korr delivers the ultimatum under imperial seal. Eldar refuses the demand because the First Garamov Compact does not permit unilateral foreign garrison or inspection rights.',
     objective: 'Keep the Compact frontier closed to foreign military occupation, preserve Frostgate and Greybridge, and force the Ashen Empire to withdraw its expeditionary host.',
     stages: Object.freeze([
@@ -92,7 +92,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
     theatre: 'Valedorn Crownlands · Blackfen · Frostgate Outer Hall',
     belligerents: ['Garamov Domain', 'Ducal House Vael and its claimant host'],
     leaders: ['Grand Duke Eldar Garamov', 'Duke Roderic Vael', 'Queen Isolde Valemont', 'Prince Edric Aldricson', 'Lady Maerwynn Solmere'],
-    opposingForce: 'House Vael’s established 5,500-veteran pike-and-crossbow core. The earlier 10,000-person hostile coalition at Frostgate Outer Hall remains a separate recorded standoff; this campaign does not silently assign the other 4,500 to House Vael.',
+    opposingForce: 'House Vael’s 5,500-veteran host: the 3,200-strong Iron Pike Square, the 1,400-strong Black Stave Crossbows and the 900-strong Red Mantle Household Reserve. The earlier 10,000-person hostile coalition at Frostgate Outer Hall remains a separate recorded standoff; this campaign does not silently assign the other 4,500 to House Vael.',
     cause: 'Following King Aldric III’s death, Duke Roderic Vael turns his central-command claim into armed coercion. He demands compulsory military passage through the Garamov Domain and authority to overrule the First Garamov Compact in the name of continental unity.',
     objective: 'Defend the Compact without declaring the whole Valedorn Crownlands an enemy, expose the legal limits of Roderic’s authority, and prevent the claimant crisis from consuming Frostgate.',
     stages: Object.freeze([
@@ -137,7 +137,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
     theatre: 'Goldmere · Tiravel · Kraken’s Reach · Frostgate Exchange Yard',
     belligerents: ['Garamov Domain as a protected grain customer and convoy partner', 'Ordel river interests', 'Skeld maritime command'],
     leaders: ['Grand Duke Eldar Garamov', 'Empress Talia Ordel', 'Sea-Empress Ysra Hald', 'Jorin Vass', 'High Admiral Hakon Strom', 'Guildmistress Verena Bargewell', 'Mina Pell', 'Countess Elsbeth of Goldmere'],
-    opposingForce: 'High Admiral Hakon Strom’s Iron-Boom Fleet and named Skeld marine companies; the Ordel counterparty is commanded by River Marshal Jorin Vass. This is a convoy and blockade conflict, not a formal Garamov–Skeld war.',
+    opposingForce: 'High Admiral Hakon Strom’s Iron-Boom Fleet, the 420-marine Chain Guard and the 280-marine Greywake Boarding Company; the Ordel counterparty is commanded by River Marshal Jorin Vass. This is a convoy and blockade conflict, not a formal Garamov–Skeld war. The eleven-barge convoy carries 640 tonnes: Ashen Bell (60t, Captain Hareth Venn), Measure’s Due (58t, Captain Selka Oris), Winter’s Hearth (58t, Captain Bren Tal), Silver Reed (58t, Captain Mero Cask), Gold Thread (58t, Captain Dalen Quist), Blue Oar (58t, Captain Ressa Pell), Northbound Oath (58t, Captain Varlan Tern), Red Mill (58t, Captain Ilyra Fen), Last Granary (58t, Captain Odrin Mare), Frostward (58t, Captain Sella Thorn) and The Warrant (58t, Captain Jorren Vale).',
     cause: 'Sea-Empress Ysra Hald uses the Kraken’s Reach Iron Boom to delay the eleven-barge winter grain convoy insured through Guildmistress Verena Bargewell. Empress Talia Ordel orders River Marshal Jorin Vass to hold the counter-ledger and refuses the Skeld toll demand. Mina Pell carries the disputed manifests; Countess Elsbeth of Goldmere controls the grain release warrant.',
     objective: 'Keep the winter grain corridor open, verify all four competing ledgers, and avoid allowing a commercial blockade to become a false legal war against either entire empire.',
     stages: Object.freeze([
@@ -182,7 +182,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
     theatre: 'Eastwind Ridge · Eastwind Beacon · Ordu-Tengir approaches',
     belligerents: ['Garamov Domain', 'Eastern Steppe Empire'],
     leaders: ['Grand Duke Eldar Garamov', 'Great Khan Arslan Temur', 'Khasar Tegin', 'Saran Temur', 'Tumar Bek'],
-    opposingForce: 'An 8,400-rider Steppe expeditionary host assembled under Great Khan Arslan Temur, with Khasar Tegin commanding the forward tumens and Tumar Bek enforcing the pasture compact.',
+    opposingForce: 'An 8,400-rider Steppe expeditionary host assembled under Great Khan Arslan Temur: the 2,100-rider Eastwind Tumen, the 1,900-rider Red Grass Tumen, the 1,600-rider Horsewind Tumen, the 1,400-rider Saltpan Tumen and the 1,400-rider Sun-Track Remount Guard. Khasar Tegin commands the forward tumens; Tumar Bek enforces the pasture compact.',
     cause: 'Great Khan Arslan Temur demands permanent access to three named grazing corridors — Red Grass Reach, Horsewind Plain and Saltpan Run — and four named water rights at Eastwind Spring, Greyglass Well, Tumar’s Ford and Saran’s Cistern. These routes feed Steppe caravans and Domain herders who trade across the frontier. Tumar Bek refuses to certify the demand as a lawful shared-use compact. Khasar Tegin takes the vanguard to secure the Eastwind Ridge relay fort and its courier road.',
     objective: 'Break Khasar Tegin’s forward relay at Eastwind Ridge, deny the Steppe Empire unilateral control of Red Grass Reach, Horsewind Plain and Saltpan Run, and force a lawful shared-use water compact without attempting to conquer the Steppe Empire.',
     stages: Object.freeze([
@@ -213,7 +213,7 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
           enemyName: 'Khasar Tegin’s Steppe Expeditionary Tumens',
           enemyCommanderName: 'Khasar Tegin',
           enemyComposition: Object.freeze({ infantry: 0.08, heavyInfantry: 0.06, cavalry: 0.56, archers: 0.30 }),
-          battleTitle: 'The Red Grass Field Clash',
+          battleTitle: 'The Red Grass Field Clash at Eastwind Ridge',
           battleSubtitle: 'Campaign Day 114 · The Black Banner counterstrikes the Steppe relay fort; Khasar Tegin leads Arslan Temur’s 8,400-rider expedition.',
           enemyCountScale: 2.25,
           captureOnVictory: true,
