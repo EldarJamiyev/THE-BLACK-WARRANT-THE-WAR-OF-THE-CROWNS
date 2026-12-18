@@ -166,6 +166,8 @@ const ROWS = {
 };
 
 const ALL_IDS = Object.freeze(Object.keys(ROWS));
+const HISTORY_XXX_IDS = new Set(['mara_venn','rellan_quist','savin_merrow','deren_kaust']);
+const HISTORY_XXX_DOCUMENT = 'manuscript/character-development/expanded-journeys/30-the-accounts-behind-the-road.md';
 const HISTORY_XXIX_IDS = new Set(['tavian_rusk','arven_talm','kerran_vale']);
 const HISTORY_XXIX_DOCUMENT = 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md';
 const HISTORY_XXIII_IDS = new Set([
@@ -222,11 +224,14 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
           ? 'manuscript/character-development/chapters/23-ysabet-marlowe-the-silver-before-winter.md'
           : null,
     supplementalHistoryDocuments: [
+      ...(HISTORY_XXX_IDS.has(characterId) ? [HISTORY_XXX_DOCUMENT] : []),
       ...(HISTORY_XXIX_IDS.has(characterId) ? [HISTORY_XXIX_DOCUMENT] : []),
       ...(HISTORY_DOMAIN_XXIX_IDS.has(characterId) ? [HISTORY_DOMAIN_XXIX_DOCUMENT] : [])
     ],
-    supplementalHistoryDocument: HISTORY_XXIX_IDS.has(characterId)
-      ? HISTORY_XXIX_DOCUMENT
+    supplementalHistoryDocument: HISTORY_XXX_IDS.has(characterId)
+      ? HISTORY_XXX_DOCUMENT
+      : HISTORY_XXIX_IDS.has(characterId)
+        ? HISTORY_XXIX_DOCUMENT
       : HISTORY_DOMAIN_XXIX_IDS.has(characterId)
         ? HISTORY_DOMAIN_XXIX_DOCUMENT
         : HISTORY_XXIII_IDS.has(characterId)
