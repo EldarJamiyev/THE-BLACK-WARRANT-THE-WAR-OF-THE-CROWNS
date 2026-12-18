@@ -110,7 +110,7 @@ test('resolving the Ashen field order declares the named formal war and opens it
   const war = sim.state.livingRealm.activeWars.find(item => item.id === 'war_black_stair_ashen_vs_garamov');
   assert.ok(war, 'the Ashen Empire must enter the authoritative territorial war engine');
   assert.deepEqual(war.attackers, ['ashen']);
-  assert.deepEqual(war.defenders, ['garamov_domain']);
+  assert.deepEqual(war.defenders, ['garamov_domain', 'ordel'], 'Ordel joins the defender coalition under the existing alliance; the Domain remains the primary defender.');
   const campaign = sim.state.politics.warCampaigns.find(item => item.id === 'war_black_stair');
   assert.ok(campaign);
   assert.equal(campaign.formalWarId, war.id);
@@ -207,7 +207,7 @@ test('Four Wells stage declares the Steppe war before the player marches to its 
   const war = sim.state.livingRealm.activeWars.find(item => item.id === 'war_northern_pastures_steppe_vs_garamov');
   assert.ok(war, 'the formal Steppe war must begin before the march into Eastwind Ridge');
   assert.deepEqual(war.attackers, ['steppe']);
-  assert.deepEqual(war.defenders, ['garamov_domain']);
+  assert.deepEqual(war.defenders, ['garamov_domain', 'ordel'], 'Ordel joins the defender coalition under the existing alliance; the Domain remains the primary defender.');
   assert.deepEqual(war.warGoals, ['eastwind_beacon']);
   assert.equal(sim.state.politics.warCampaigns.find(item => item.id === 'war_northern_pastures').formalWarId, war.id);
   assert.equal(battleEvent.requiredLocationId, 'eastwind_beacon');
@@ -329,7 +329,7 @@ test('Steppe campaign opens the formal war at Blackthorne before the Eastwind ma
   const war = sim.state.livingRealm.activeWars.find(item => item.id === 'war_northern_pastures_steppe_vs_garamov');
   assert.ok(war, 'the Steppe war must be declared before crossing into its relay fort');
   assert.deepEqual(war.attackers, ['steppe']);
-  assert.deepEqual(war.defenders, ['garamov_domain']);
+  assert.deepEqual(war.defenders, ['garamov_domain', 'ordel'], 'Ordel joins the defender coalition under the existing alliance; the Domain remains the primary defender.');
   assert.deepEqual(war.warGoals, ['eastwind_beacon']);
 
   sim.state.logistics.playerParty.locationId = 'eastwind_beacon';
