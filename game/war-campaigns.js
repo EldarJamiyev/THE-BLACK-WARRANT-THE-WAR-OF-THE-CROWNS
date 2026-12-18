@@ -318,6 +318,24 @@ export function applyWarCampaignStageAction(state, action, currentDay, declareWa
     const active = state.livingRealm?.activeWars?.some(item => item.id === record.formalWarId && item.status === 'active');
     if (!active) battle = null;
   }
+  if (stage.kind === 'reckoning') {
+    record.resolutionChoice = String(action.choiceLabel || `Choice ${choiceIndex + 1}`);
+    record.chapterStatus = 'reckoning_recorded';
+    if (campaign.id === 'war_crown_compact') {
+      record.outcomePath = [
+        'vael_articles_referred_to_high_court',
+        'monitored_house_vael_withdrawal',
+        'armed_claim_continues'
+      ][choiceIndex];
+    } else if (campaign.id === 'war_four_ledgers') {
+      record.outcomePath = [
+        'neutral_four_party_convoy_charter',
+        'verified_fees_paid_and_cargo_released',
+        'skeld_convoy_privileges_suspended'
+      ][choiceIndex];
+    }
+  }
+
   if (battle) {
     state.politics.pendingCampaignBattle = {
       campaignId: campaign.id,
@@ -328,8 +346,6 @@ export function applyWarCampaignStageAction(state, action, currentDay, declareWa
       title: battle.battleTitle,
       status: 'ready'
     };
-  } else if (stage.kind === 'reckoning') {
-    record.chapterStatus = 'reckoning_recorded';
   }
   return {
     ok: true,
