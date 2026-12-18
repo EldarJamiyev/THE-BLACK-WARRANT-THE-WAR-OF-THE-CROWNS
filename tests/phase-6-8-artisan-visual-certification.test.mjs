@@ -255,7 +255,7 @@ test('Phase 6.15: Runtime presence tracks a travelling character at both the hom
 
 
 
-test('Phase 6.16: Dossier artwork fills portrait and memory frames without letterboxing or source distortion', () => {
+test('Phase 6.16: Dossier artwork stretches the identity portrait and bounds landscape memory plates', () => {
   const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
   const ruleBody = (selector) => {
     const exact = '\n' + selector + ' {';
@@ -275,6 +275,10 @@ test('Phase 6.16: Dossier artwork fills portrait and memory frames without lette
   const coverBlock = css.match(/(?:^|\n)\.artisan-book-portrait > \.dossier-portrait-img,[\s\S]*?\.codex-art-card\.is-portrait img\s*\{([^}]*)\}/);
   assert.ok(coverBlock, 'All 3:4 character-image frames must share the full-bleed cover treatment');
   assert.match(coverBlock[1], /object-fit:\s*cover/i);
+  assert.ok(
+    ruleBody('.artisan-book-portrait > .dossier-portrait-img').includes('object-fit: fill !important;'),
+    'Dossier identity artwork must stretch to the full 3:4 frame without black letterboxing'
+  );
   for (const selector of [
     '.artisan-book-portrait > .dossier-portrait-img',
     '.dossier-companion-portrait img',
@@ -326,7 +330,10 @@ test('Phase 6.16: Vellum status and metadata colours meet WCAG AA contrast on bo
     '.artisan-book-page-left .epistemic-heading.confirmed',
     '.artisan-book-page-left .epistemic-heading.belief',
     '.artisan-book-page-left .epistemic-heading.rumor',
-    '.artisan-book-page-left .intel-link:hover'
+    '.artisan-book-page-left .intel-link:hover',
+    '.artisan-book-page-left .dossier-section h3:not(.artisan-book-ribbon)',
+    '.artisan-book-page-left .dossier-section .intel-link',
+    '.artisan-book-page-left .dossier-trait-item span[style*="--gold"]'
   ];
 
   for (const selector of selectors) {
