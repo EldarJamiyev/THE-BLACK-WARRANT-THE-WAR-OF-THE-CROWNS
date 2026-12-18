@@ -18,22 +18,22 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 94,
-  military: 91,
-  economic: 88,
+  political: 97,
+  military: 94,
+  economic: 91,
   diplomatic: 63,
-  social: 60,
+  social: 63,
   dynastic: 44,
   personal: 59
 });
 
-test('authored expansion contains exactly 499 new entries and the complete 527-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 499);
-  assert.equal(DILEMMA_EVENTS.length, 527);
+test('authored expansion contains exactly 511 new entries and the complete 539-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 511);
+  assert.equal(DILEMMA_EVENTS.length, 539);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 499);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 25);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 75);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 511);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 29);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 87);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -70,9 +70,9 @@ test('every authored event has three meaningful options and real NPC consequence
   }
 });
 
-test('all seventeen authored arcs have three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 25);
-  assert.equal(STORY_ARC_CHAINS.length, 29);
+test('all twenty-nine authored arcs have three ordered stages with branch-specific prerequisites', () => {
+  assert.equal(AUTHORED_STORY_ARCS.length, 29);
+  assert.equal(STORY_ARC_CHAINS.length, 33);
   assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 29);
 
   for (const chain of AUTHORED_STORY_ARCS) {
