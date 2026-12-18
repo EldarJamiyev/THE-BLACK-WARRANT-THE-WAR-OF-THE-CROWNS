@@ -84,19 +84,19 @@ test('Phase 6.14: Dossier imagery fills its frames and parchment/oak text pairs 
   const sim = new GameSimulation({ seed: 6814 });
   const html = renderCharacterDossierModalHTML(sim, 'eldar_garamov');
 
-  assert.match(css, /\.artisan-book-portrait\\s*\\{[^}]*aspect-ratio:\\s*3\\s*\\/\\s*4\\s*!important;/is,
+  assert.match(css, /\.artisan-book-portrait\s*\\{[^}]*aspect-ratio:\s*3\s*\\/\s*4\s*!important;/is,
     'Character portrait frame must retain a true 3:4 ratio');
-  assert.match(css, /\.artisan-book-portrait\\s*>\\s*\.dossier-portrait-img\\s*\\{[^}]*object-fit:\\s*fill\\s*!important;/is,
+  assert.match(css, /\.artisan-book-portrait\s*>\s*\.dossier-portrait-img\s*\\{[^}]*object-fit:\s*fill\s*!important;/is,
     'Landscape character art must fill the portrait frame without black bars or cropping');
-  assert.match(css, /\.artisan-memory-plates-strip\\s*\\{[^}]*grid-template-columns:\\s*repeat\\(2,\\s*minmax\\(0,\\s*1fr\\)\\)/is,
+  assert.match(css, /\.artisan-memory-plates-strip\s*\\{[^}]*grid-template-columns:\s*repeat\\(2,\s*minmax\\(0,\s*1fr\\)\\)/is,
     'Archival memory plates must use a bounded two-column layout');
-  assert.match(css, /\.artisan-memory-plate img\\s*\\{[^}]*aspect-ratio:\\s*16\\s*\\/\\s*9/ is,
+  assert.match(css, /\.artisan-memory-plate img\s*\\{[^}]*aspect-ratio:\s*16\s*\\/\s*9/is,
     'Archival plate images must render in a consistent landscape ratio');
-  assert.match(html, /class="artisan-memory-plate"[\\s\\S]*?alt="Blackthorne Keep · Night’s Crown"/,
+  assert.match(html, /class="artisan-memory-plate"[\s\S]*?alt="Blackthorne Keep · Night’s Crown"/,
     'Blackthorne Keep must remain present as a captioned archival plate');
 
   const token = (name) => {
-    const match = css.match(new RegExp('--dossier-' + name + ':\\\\s*(#[0-9a-f]{6})', 'i'));
+    const match = css.match(new RegExp('--dossier-' + name + ':\\\s*(#[0-9a-f]{6})', 'i'));
     assert.ok(match, 'Missing dossier contrast token: ' + name);
     return match[1];
   };
@@ -126,9 +126,9 @@ test('Phase 6.14: Dossier imagery fills its frames and parchment/oak text pairs 
     assert.ok(ratio >= 4.5, `Dossier text token ${foregroundToken} has insufficient contrast: ${ratio.toFixed(2)}:1`);
   }
 
-  assert.match(css, /\.artisan-book-page-left \.epistemic-heading\.confirmed\\s*\\{[^}]*var\\(--dossier-vellum-green\\)/is,
+  assert.match(css, /\.artisan-book-page-left \.epistemic-heading\.confirmed\s*\\{[^}]*var\\(--dossier-vellum-green\\)/is,
     'Green epistemic text on parchment must use a dark, high-contrast color');
-  assert.match(css, /\.artisan-book-page-right \.epistemic-heading\.confirmed\\s*\\{[^}]*var\\(--dossier-oak-green\\)/is,
+  assert.match(css, /\.artisan-book-page-right \.epistemic-heading\.confirmed\s*\\{[^}]*var\\(--dossier-oak-green\\)/is,
     'Green epistemic text on dark panels must use a light, high-contrast color');
 });
 
