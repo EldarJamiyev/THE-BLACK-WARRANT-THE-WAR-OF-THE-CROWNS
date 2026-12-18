@@ -1452,7 +1452,7 @@ export const FEMALE_CHARACTER_IDS = new Set([
   'seraphine_varkhan', 'vaelora_varkhan', 'amara_garam', 'saran_temur',
   'eira_hald', 'veyra_sorn', 'marielle_valemont', 'maren_coldwell',
   'hesper_vane', 'astrid_kelp_eye', 'brenna_moss',
-  'lysa_quill', 'mirena_vaust', 'renna_vale', 'mina_pell', 'sela_fen',
+  'lysa_quill', 'mirena_vaust', 'renna_vale', 'mina_pell', 'sela_fen', 'aveline_dorr',
   'mira_solen', 'verena_bargewell', 'freya_skarsdottir', 'helena_veyrmark',
   'sister_celeste_morn', 'rowena_briar', 'zahra_khalid', 'rhela_taryn', 'mara_venn'
 ]);
