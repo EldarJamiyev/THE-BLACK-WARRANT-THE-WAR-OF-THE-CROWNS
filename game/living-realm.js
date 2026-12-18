@@ -13,6 +13,7 @@ import { createInitialIndependentCompanyState } from './independent-companies.js
  */
 
 import { CANON_ANCHORS, CANON_SETTLEMENTS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
+import { GARAMOV_FOUR_AUTONOMOUS_AGENT_PROFILES, GARAMOV_FOUR_INITIAL_DIRECTED_EDGES } from './garamov-four-character-canon.js';
 import { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 import {
   REGIONAL_LEADERS_12,
@@ -549,20 +550,9 @@ export const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
       { id: 'wealth', weight: 86, label: 'Prepare only deliverable contract recommendations for Berric Kest' },
       { id: 'loyalty_duty', weight: 84, label: 'Protect company personnel while respecting Berric Kest’s final command authority' }
     ]
-  }
-  ,
-  {
-    id: 'tavian_rusk',
-    polityId: 'garamov_domain',
-    locationId: 'ironvein',
-    traits: { ambition: 42, honor: 82, cruelty: 8, pragmatism: 94, paranoia: 46, piety: 28, martial: 12, diplomacy: 54 },
-    voiceProfile: { register: 'Independent Siege Engineer', cadence: 'Measured, material, explicit about what has not been tested', formality: 'technical_plain', forbiddenTone: 'grand command rhetoric' },
-    goals: [
-      { id: 'survival', weight: 88, label: 'Prevent avoidable structural failure and protect work crews' },
-      { id: 'loyalty_duty', weight: 84, label: 'Make every siege inspection traceable to the four-load method' },
-      { id: 'wealth', weight: 28, label: 'Keep independent engineering work solvent without selling unsafe certification' }
-    ]
   },
+  ...GARAMOV_FOUR_AUTONOMOUS_AGENT_PROFILES
+  ,
   {
     id: 'arven_talm',
     polityId: 'lumenhold',
@@ -694,6 +684,7 @@ export const INITIAL_DIRECTED_EDGES = Object.freeze([
   // Grey Pennon command relationship: Berric retains company command; Deren verifies and recommends.
   { fromId: 'deren_kaust', toId: 'berric_kest', trust: 76, loyalty: 82, affection: 18, respect: 86, fear: 8, rivalry: 6, bondType: 'company_second_in_command', reason: 'Deren is Grey Pennon’s senior contract and muster officer; Berric retains final contract and deployment authority' },
   { fromId: 'berric_kest', toId: 'deren_kaust', trust: 78, loyalty: 70, affection: 18, respect: 84, fear: 6, rivalry: 4, bondType: 'company_commander_muster_steward', reason: 'Berric relies on Deren’s verified muster and contract reviews while retaining command of Grey Pennon' },
+  ...GARAMOV_FOUR_INITIAL_DIRECTED_EDGES,
 
   // New specialist relationships; trust is directed and does not grant command or office.
   { fromId: 'tavian_rusk', toId: 'renna_vale', trust: 62, loyalty: 24, affection: 18, respect: 78, fear: 6, rivalry: 32, bondType: 'engineering_review', reason: 'Structural safety and route urgency require both disciplines.' },
@@ -2673,24 +2664,40 @@ export function appendCausalEvent(state, graph, ev) {
   }
   const archKeys = Object.keys(lr.archivedCausalEventIndex);
   if (archKeys.length > 420) {
-    // Preserve every archived ancestor referenced directly or transitively by active causalEvents
+    // Protect every direct reference from active events before following older
+    // ancestry. The former single 360-node walk could stop before processing
+    // later direct rootCauses, while an unbounded transitive walk could grow
+    // across the entire five-year event history. Keep direct references first,
+    // then retain only enough ancestors to reach a bounded protection target.
     const protectedIds = new Set();
     const stack = [];
     for (const activeEv of lr.causalEvents) {
-      if (activeEv?.causeEventId) stack.push(activeEv.causeEventId);
+      if (activeEv?.causeEventId) {
+        protectedIds.add(activeEv.causeEventId);
+        stack.push(activeEv.causeEventId);
+      }
       if (Array.isArray(activeEv?.rootCauses)) {
-        for (const rc of activeEv.rootCauses) stack.push(rc);
+        for (const rc of activeEv.rootCauses) {
+          if (!rc) continue;
+          protectedIds.add(rc);
+          stack.push(rc);
+        }
       }
     }
-    while (stack.length > 0 && protectedIds.size < 360) {
+    const protectionLimit = Math.max(360, protectedIds.size);
+    const visited = new Set();
+    while (stack.length > 0 && protectedIds.size < protectionLimit) {
       const refId = stack.pop();
-      if (!refId || protectedIds.has(refId)) continue;
-      protectedIds.add(refId);
+      if (!refId || visited.has(refId)) continue;
+      visited.add(refId);
       const arch = lr.archivedCausalEventIndex[refId];
       if (arch) {
-        if (arch.causeEventId) stack.push(arch.causeEventId);
-        if (Array.isArray(arch.rootCauses)) {
-          for (const rc of arch.rootCauses) stack.push(rc);
+        const ancestors = [arch.causeEventId, ...(Array.isArray(arch.rootCauses) ? arch.rootCauses : [])];
+        for (const ancestorId of ancestors) {
+          if (!ancestorId || visited.has(ancestorId)) continue;
+          protectedIds.add(ancestorId);
+          stack.push(ancestorId);
+          if (protectedIds.size >= protectionLimit) break;
         }
       }
     }
@@ -2701,7 +2708,12 @@ export function appendCausalEvent(state, graph, ev) {
         const eb = lr.archivedCausalEventIndex[b];
         return ((ea?.day || 0) - (eb?.day || 0)) || ((ea?.tick || 0) - (eb?.tick || 0));
       });
-    let excess = archKeys.length - 360;
+    const protectedArchivedCount = [...protectedIds].reduce(
+      (count, id) => count + (lr.archivedCausalEventIndex[id] ? 1 : 0),
+      0
+    );
+    const targetArchiveCount = Math.max(360, protectedArchivedCount);
+    let excess = archKeys.length - targetArchiveCount;
     for (let i = 0; i < evictable.length && excess > 0; i++, excess--) {
       delete lr.archivedCausalEventIndex[evictable[i]];
     }

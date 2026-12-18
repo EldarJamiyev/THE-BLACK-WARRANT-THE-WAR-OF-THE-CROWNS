@@ -100,11 +100,11 @@ test('Vane literary profile respects the two established lessons and non-office 
 });
 
 
-test('all 113 canonical and regional cognitive characters have individual literary journeys', () => {
+test('all 116 canonical and regional cognitive characters have individual literary journeys', () => {
   const registry = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
   const ids = registry.map((character) => character.id);
-  assert.equal(ids.length, 113);
-  assert.equal(new Set(ids).size, 113);
+  assert.equal(ids.length, 116);
+  assert.equal(new Set(ids).size, 116);
   for (const character of registry) {
     const profile = getCharacterLiteraryProfile(character.id);
     const journey = getExpandedCharacterJourney(character.id);
@@ -126,10 +126,10 @@ test('all 113 canonical and regional cognitive characters have individual litera
     assert.ok(profile.arcStages.length >= 4);
     assert.ok(profile.sceneSeeds.length >= 3);
   }
-  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 114);
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 117);
   assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes('vane_garamov'), 'Vane retains his separate persistent-NPC profile');
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 114);
-  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 114);
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 117);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 117);
   const vaneJourney = getExpandedCharacterJourney('vane_garamov');
   assert.ok(vaneJourney);
   assert.match(vaneJourney.runtimeGuidance, /age-nine and age-fourteen/);
@@ -144,6 +144,9 @@ test('expanded journey registry routes every cast group to its scene-ready story
     ['rovan_iii', '10-sovereigns-and-imperial-houses-dramatic-arcs.md'],
     ['dragomir_vukovic', '11-regional-workers-and-civic-networks-dramatic-arcs.md'],
     ['garrick_vane', '12-champions-and-historical-legacies-dramatic-arcs.md'],
+    ['aveline_dorr', '29-the-four-pillars-of-the-domain.md'],
+    ['halric_sorne', '29-the-four-pillars-of-the-domain.md'],
+    ['dorrik_vask', '29-the-four-pillars-of-the-domain.md'],
     ['tavian_rusk', '29-the-wall-the-hearth-and-the-writ.md'],
     ['arven_talm', '29-the-wall-the-hearth-and-the-writ.md'],
     ['kerran_vale', '29-the-wall-the-hearth-and-the-writ.md']
@@ -168,7 +171,8 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
     'manuscript/character-development/expanded-journeys/18-regional-people-and-civic-networks-story-cycle.md',
     'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md',
     'manuscript/character-development/peak-six/authored-viewpoint-scenes.md',
-    'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md'
+    'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md',
+    'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain-story-cycle.md'
   ];
   const cycleContents = new Map(cycleFiles.map(file => [
     file,
@@ -183,7 +187,13 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
     assert.ok(journey.mainStoryCycleDocument.endsWith('20-the-winter-ledger-and-war-of-crowns-story-cycle.md'));
     const marker = '**Character ID:** ' + tick + character.id + tick;
     assert.ok(cycleContents.get(journey.storyCycleDocument).includes(marker), 'missing authored scene: ' + character.id);
-    assert.equal([...cycleContents.values()].filter(content => content.includes(marker)).length, 1, 'duplicate authored scene: ' + character.id);
+    const sceneDocuments = [journey.storyCycleDocument, ...(journey.supplementalStoryCycleDocuments || [])];
+    for (const document of sceneDocuments) {
+      assert.ok(cycleContents.has(document), 'missing supplemental story-cycle route: ' + character.id);
+      assert.ok(cycleContents.get(document).includes(marker), 'missing supplemental authored scene: ' + character.id);
+    }
+    const expectedSceneCount = character.id === 'tavian_rusk' ? 2 : 1;
+    assert.equal([...cycleContents.values()].filter(content => content.includes(marker)).length, expectedSceneCount, 'unexpected duplicate authored scene: ' + character.id);
     allIds.push(character.id);
   }
 
@@ -193,7 +203,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
   assert.ok(cycleContents.get(vane.storyCycleDocument).includes('**Character ID:** ' + tick + 'vane_garamov' + tick));
   allIds.push('vane_garamov');
 
-  assert.equal(new Set(allIds).size, 114);
+  assert.equal(new Set(allIds).size, 117);
   assert.deepEqual([...allIds].sort(), [...CHARACTER_LITERARY_PROFILE_IDS].sort());
   const mainCycle = readFileSync(new URL('../manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md', import.meta.url), 'utf8');
   assert.match(mainCycle, /The Winter Ledger and the War of the Crowns/);
@@ -227,8 +237,8 @@ test('Volume XXIII adds nine canon-bounded supporting histories without leaking 
     const profile = getCharacterLiteraryProfile(id);
     assert.ok(journey, 'missing existing character journey: ' + id);
     assert.ok(profile, 'missing existing literary profile: ' + id);
-    assert.equal(journey.supplementalHistoryDocument, historyPath);
-    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(journey.supplementalHistoryDocuments?.includes(historyPath) || journey.supplementalHistoryDocument === historyPath);
+    assert.ok(profile.expandedJourney.supplementalHistoryDocuments?.includes(historyPath) || profile.expandedJourney.supplementalHistoryDocument === historyPath);
     const guidance = formatCharacterLiteraryGuidance(profile);
     assert.doesNotMatch(guidance, /Rurik Fen|Meret Vane|Mara Morn|Darya|Rinna/);
   }
@@ -547,4 +557,35 @@ test('Volume XXIX routes the new specialist histories without exposing author-on
   const history = readFileSync(new URL('../manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md', import.meta.url), 'utf8');
   assert.equal([...history.matchAll(/^## \d+\./gm)].length, 4);
   assert.match(history, /private working copy is a protected personal fact, known only to him unless later revealed through a credible evidence or confession path/i);
+});
+
+
+test('Volume XXIX adds four Garamov Domain histories and preserves both Tavian journey routes', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  const ids = ['aveline_dorr', 'halric_sorne', 'dorrik_vask', 'tavian_rusk'];
+  assert.equal([...history.matchAll(/^## [1-4]\./gm)].length, 4);
+  assert.match(history, /No supernatural/);
+  assert.match(history, /not completed 10,001-word viewpoint chapters/);
+  for (const id of ids) {
+    const journey = getExpandedCharacterJourney(id);
+    const profile = getCharacterLiteraryProfile(id);
+    assert.ok(journey && profile, 'missing journey or literary profile: ' + id);
+    assert.ok(journey.supplementalHistoryDocuments?.includes(historyPath) || journey.supplementalHistoryDocument === historyPath);
+    assert.ok(profile.expandedJourney.supplementalHistoryDocuments?.includes(historyPath) || profile.expandedJourney.supplementalHistoryDocument === historyPath);
+    assert.ok(history.includes('**Character ID:** ' + id));
+    assert.ok(formatCharacterLiteraryGuidance(profile).length > 30);
+  }
+  const expandedIndex = readFileSync(new URL('../manuscript/character-development/expanded-journeys/README.md', import.meta.url), 'utf8');
+  const manuscriptIndex = readFileSync(new URL('../manuscript/INDEX.md', import.meta.url), 'utf8');
+  const relationships = readFileSync(new URL('../docs/CHARACTER_RELATIONSHIP_MATRIX.md', import.meta.url), 'utf8');
+  const arcBible = readFileSync(new URL('../docs/CHARACTER_ARC_BIBLE.md', import.meta.url), 'utf8');
+  const voiceGuide = readFileSync(new URL('../docs/CHARACTER_VOICE_GUIDE.md', import.meta.url), 'utf8');
+  assert.ok(expandedIndex.includes('29-the-four-pillars-of-the-domain.md'));
+  assert.ok(manuscriptIndex.includes('29-the-four-pillars-of-the-domain.md'));
+  assert.match(relationships, /Supplementary Garamov Domain relationship foundations — Volume XXIX/);
+  assert.match(arcBible, /Supplementary Garamov Domain character journeys — Volume XXIX/);
+  for (const name of ['Aveline Dorr', 'Halric Sorne', 'Dorrik Vask', 'Tavian Rusk']) {
+    assert.ok(voiceGuide.includes(name), 'missing voice-guide entry: ' + name);
+  }
 });

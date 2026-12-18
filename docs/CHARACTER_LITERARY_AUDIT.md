@@ -288,3 +288,19 @@ This adds subjective depth to seven established relationships and institutional 
 - Added four branch-dependent three-stage authored event chains across military, social, political and dynastic domains. Added character profiles, journey routing, voice/archetype distinctions, directed relationship foundations, discoverable archive cards and an explicit siege-assignment command.
 - The existing 24 registered viewpoint chapters and their 312,729-word register remain unchanged. The new Volume XXIX is supplementary pre-campaign history, not a claim of four completed full-length viewpoint manuscripts.
 - Validation principle remains unchanged: profile counts, authored event presence and structural tests do not certify literary superiority. Scene-level editing and actual campaign playthrough remain necessary.
+
+
+## 18 December 2026 — Four approved Garamov Domain character integrations
+
+The current runtime population is now **102 canonical characters + 12 regional leaders = 114 cognitive characters**, with **44 autonomous agents**. Four approved characters have been added without replacing any existing character or altering the world’s established political, military or economic totals:
+
+- **Aveline Dorr:** Speaker of the Seven Hearths; community petitions, household impact, local legitimacy and customary-rights representation.
+- **Halric Sorne:** First Justiciar of the Garamov High Court; independent judicial review, evidence provenance, appeals and remedies under the First Compact.
+- **Dorrik Vask:** First Master of the Ironvein Guilds; mine safety, inspected production capacity, guild consent, industrial labour and military/civil contracts.
+- **Tavian Rusk:** Sergeant-Major of the Black Banner, Keeper of the Field Roll, “The Iron Thread”; formalises Rusk’s Returning Line—Anchor, Count, Return—as an NCO recovery and accountability doctrine.
+
+All four are present in the canonical character and location registries, cognitive dossiers, autonomous-agent profiles, daily schedules, directed relationships, literary profiles, journey routing, political lineage/organization data and the authored-event engine. Each has a three-stage choice-driven campaign arc and an original illustrated SVG portrait.
+
+Tavian is already included within the existing 1,000 sworn. The Returning Line is not a guarantee of survival or a new military formation. Cedric retains operational command and second-in-command status; Aldwin retains deployments, readiness and formal drill administration; Kael retains assault command. No new company, troop billet, force count or readiness clock is created.
+
+The four supplementary family histories are authored supporting figures rather than automatic runtime NPCs. The new histories are not misreported as completed 10,001-word viewpoint chapters. Outcomes remain player- and simulation-dependent; no supernatural element or predetermined betrayal is introduced.

@@ -14,23 +14,24 @@ import { queryCommandPalette } from '../game/ui/command-palette.js';
 import { POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
 
 const NEW_CHARACTERS = Object.freeze([
-  { id: 'tavian_rusk', name: 'Tavian Rusk', role: 'siege_engineer', arc: 'tavian_rusk_counter_siege' },
+  { id: 'tavian_rusk', name: 'Tavian Rusk', role: 'banner_sergeant_major', secondarySpecialism: 'independent_siege_engineering_adviser', arc: 'tavian_rusk_counter_siege' },
   { id: 'arven_talm', name: 'Arven Talm', role: 'lay_preacher', arc: 'arven_talm_hearth_voice' },
   { id: 'kerran_vale', name: 'Kerran Vale', role: 'crown_custody_examiner', arc: 'kerran_vale_custody_record' }
 ]);
 
-test('three independent archetypes are canonical, profiled, scheduled and discoverable', () => {
-  assert.equal(CANON_CHARACTERS.length, 101);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 113);
-  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 113);
-  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 43);
-  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 43);
+test('the siege-engineering specialist and two independent archetypes remain canonical, profiled, scheduled and discoverable', () => {
+  assert.equal(CANON_CHARACTERS.length, 104);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 116);
+  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 116);
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 46);
+  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 46);
 
   for (const expected of NEW_CHARACTERS) {
     const character = CANON_CHARACTERS.find(item => item.id === expected.id);
     assert.ok(character, 'missing canonical character ' + expected.id);
     assert.equal(character.name, expected.name);
     assert.equal(character.role, expected.role);
+    if (expected.secondarySpecialism) assert.equal(character.secondarySpecialism, expected.secondarySpecialism);
     assert.ok(character.art.endsWith('.svg'));
     assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes(expected.id));
     assert.ok(EXPANDED_CHARACTER_JOURNEY_IDS.includes(expected.id));

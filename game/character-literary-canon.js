@@ -3,6 +3,7 @@
  * Development guidance is not a source of new historical events.
  */
 import { getExpandedCharacterJourney } from './character-journey-weave.js';
+import { GARAMOV_FOUR_LITERARY_PROFILES } from './garamov-four-character-canon.js';
 
 const freezeProfile = (p) => Object.freeze({
   ...p,
@@ -4972,7 +4973,8 @@ const EXTENDED_CHARACTER_LITERARY_PROFILES = Object.freeze(Object.fromEntries(
 
 export const CHARACTER_LITERARY_PROFILES = Object.freeze({
   ...BASE_CHARACTER_LITERARY_PROFILES,
-  ...EXTENDED_CHARACTER_LITERARY_PROFILES
+  ...EXTENDED_CHARACTER_LITERARY_PROFILES,
+  ...GARAMOV_FOUR_LITERARY_PROFILES
 });
 
 export const CHARACTER_LITERARY_PROFILE_IDS = Object.freeze(Object.keys(CHARACTER_LITERARY_PROFILES));

@@ -13,7 +13,8 @@ const FILES = Object.freeze({
   realms: 'manuscript/character-development/expanded-journeys/10-sovereigns-and-imperial-houses-dramatic-arcs.md',
   regional: 'manuscript/character-development/expanded-journeys/11-regional-workers-and-civic-networks-dramatic-arcs.md',
   champions: 'manuscript/character-development/expanded-journeys/12-champions-and-historical-legacies-dramatic-arcs.md',
-  special: 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md'
+  special: 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md',
+  domain: 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md'
 });
 const FOUNDATION_FILES = Object.freeze({
   peak_six:'manuscript/character-development/peak-six/README.md',
@@ -22,7 +23,8 @@ const FOUNDATION_FILES = Object.freeze({
   realms: 'manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md',
   regional: 'manuscript/character-development/expanded-journeys/04-regional-workers-and-civic-networks.md',
   champions: 'manuscript/character-development/expanded-journeys/05-champions-and-historical-legacies.md',
-  special: 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md'
+  special: 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md',
+  domain: 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md'
 });
 const CAMPAIGN_STORY_FILE = 'manuscript/character-development/expanded-journeys/13-winter-ledger-and-war-of-crowns-campaign-arcs.md';
 const RELATIONSHIP_STORY_FILE = 'manuscript/character-development/expanded-journeys/14-relational-crucibles-and-memory-arcs.md';
@@ -33,11 +35,15 @@ const STORY_CYCLE_FILES = Object.freeze({
   realms: 'manuscript/character-development/expanded-journeys/17-seven-realms-winter-exchange-story-cycle.md',
   regional: 'manuscript/character-development/expanded-journeys/18-regional-people-and-civic-networks-story-cycle.md',
   champions: 'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md',
-  special: 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md'
+  special: 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md',
+  domain: 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain-story-cycle.md'
 });
 const MAIN_STORY_CYCLE_FILE = 'manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md';
 
 const ROWS = {
+  aveline_dorr: ['domain','Community representation, local legitimacy and a mandate that must be renewed through real hearings.','Let Aveline challenge policy without claiming unanimity or sovereign veto; petitions create questions, not findings. Keep the Seven Hearths distinct from the High Court.'],
+  halric_sorne: ['domain','Judicial independence, evidentiary discipline and the human cost of delay.','Keep allegation, admissible evidence, finding and remedy separate. The First Justiciar does not command the sovereign or Banner; rulings must follow jurisdiction and evidence.'],
+  dorrik_vask: ['domain','Industrial capacity, mine safety, guild consent and the tension between military supply and civilian contracts.','Distinguish reserve, inspected safe output, promised production and delivered goods. Dorrik cannot commandeer mines or grant unlimited output.'],
   eldar_garamov: ['household','Sovereignty, private duty and obligations that cannot all be satisfied at once.','Show the exact duty, evidence available and people who bear its cost. Preserve Eldar’s absolute honour and capability; use incompatible obligations, finite time and real consequences rather than incompetence.'],
   aliya_jamiyeva: ['household','Independent civil authority, household stewardship and marriage without erasure.','Keep Aliya within the civil Regency Writ. Let her notice the person hidden by an account, decide without emotional permission and disagree with Eldar without becoming disloyal.'],
   serella_garamov: ['household','Dynastic memory, constitutional judgement and family affection beyond the Register.','Distinguish original, copy, recollection and inference. Let accurate records disappoint loved ones without turning Serella into a cold legal instrument.'],
@@ -154,7 +160,7 @@ const ROWS = {
   savin_merrow: ['regional','Independent testimony, documentary provenance and the burden of preserving accounts that may be wrong.','Distinguish firsthand testimony, hearsay, original document, copy, inference and authentication. Savin is not omniscient; collected testimony reaches others only through a credible route.'],
   deren_kaust: ['regional','Grey Pennon’s verified muster, contractual obligations and Deren’s professional accountability to Berric Kest.','Berric Kest remains company commander and final contract authority. Deren verifies and recommends; he does not sign or deploy the company alone. Grey Pennon has no fixed standing strength, and every deployment requires a dated, verified muster.'],
 
-  tavian_rusk: ['special','Structural judgement after the Sallow Gallery failure; four-load survey, worker safety and the limits of technical authority.','Keep Tavian an independent adviser. His siege benefit requires explicit assignment to an active siege and does not add troops, command or guaranteed victory.'],
+  tavian_rusk: ['special','Senior NCO command-continuity and field accountability through Rusk’s Returning Line, combined with the four-load siege survey shaped by the Sallow Gallery failure.','Keep Tavian inside the existing 1,000 sworn and under Cedric, Aldwin and Kael’s established command boundaries. His technical siege benefit requires explicit paid assignment to an active siege and a readiness day; it adds no troops, command or guaranteed breach.'],
   arven_talm: ['special','Public speech, relief, consent and the temptation to mistake applause for a mandate.','Keep Arven a lay preacher. He cannot claim ordination, speak for every parishioner, command a crowd or turn rhetoric into automatic unrest.'],
   kerran_vale: ['special','Custody, originals, copies and the private working record that tests the standard he enforces.','Keep Kerran an examiner, not a judge, warrant issuer, guard commander or intelligence source controller. A custody gap is not proof of guilt.']
 };
@@ -193,6 +199,8 @@ const HISTORY_XXVII_DOCUMENT = 'manuscript/character-development/expanded-journe
 // Author-only pre-campaign prose is routed for dossier discovery, never copied into dialogue prompts.
 const HISTORY_XXVIII_IDS = new Set(['edric_aldricson','elenora_valemont','elsbeth_goldmere','oswin_ironholt','aurelian_ix','tomas_veyr','garrick_vane','mirelle_ashcombe']);
 const HISTORY_XXVIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/28-the-weight-of-a-name.md';
+const HISTORY_DOMAIN_XXIX_IDS = new Set(['aveline_dorr','halric_sorne','dorrik_vask','tavian_rusk']);
+const HISTORY_DOMAIN_XXIX_DOCUMENT = 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md';
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
   return [characterId, Object.freeze({
@@ -202,6 +210,9 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     campaignDocument: CAMPAIGN_STORY_FILE,
     relationshipDocument: RELATIONSHIP_STORY_FILE,
     storyCycleDocument: STORY_CYCLE_FILES[volume],
+    supplementalStoryCycleDocuments: HISTORY_DOMAIN_XXIX_IDS.has(characterId) && HISTORY_XXIX_IDS.has(characterId)
+      ? [STORY_CYCLE_FILES.domain]
+      : [],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: characterId === 'maerwynn_solmere'
       ? 'manuscript/character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md'
@@ -210,9 +221,15 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
         : characterId === 'ysabet_marlowe'
           ? 'manuscript/character-development/chapters/23-ysabet-marlowe-the-silver-before-winter.md'
           : null,
+    supplementalHistoryDocuments: [
+      ...(HISTORY_XXIX_IDS.has(characterId) ? [HISTORY_XXIX_DOCUMENT] : []),
+      ...(HISTORY_DOMAIN_XXIX_IDS.has(characterId) ? [HISTORY_DOMAIN_XXIX_DOCUMENT] : [])
+    ],
     supplementalHistoryDocument: HISTORY_XXIX_IDS.has(characterId)
       ? HISTORY_XXIX_DOCUMENT
-      : HISTORY_XXIII_IDS.has(characterId)
+      : HISTORY_DOMAIN_XXIX_IDS.has(characterId)
+        ? HISTORY_DOMAIN_XXIX_DOCUMENT
+        : HISTORY_XXIII_IDS.has(characterId)
         ? HISTORY_XXIII_DOCUMENT
         : HISTORY_XXIV_IDS.has(characterId)
           ? HISTORY_XXIV_DOCUMENT
