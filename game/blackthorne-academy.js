@@ -233,7 +233,7 @@ export function enrollAcademyCandidate(academyInput, { name, day = 0, rng = null
   const academy = ensureAcademyState({ academy: academyInput });
   const candidateName = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 64);
   if (!candidateName) return { ok: false, message: 'Enter the recruit’s full name before enrolment.' };
-  const active = academy.candidates.filter(candidate => ['training', 'ready_for_exam', 'qualified', 'oath_sworn'].includes(candidate.status)).length;
+  const active = academy.candidates.filter(candidate => ['training', 'ready_for_exam'].includes(candidate.status)).length;
   if (active >= academy.recruitment.maxConcurrentCandidates) {
     return { ok: false, message: `The Academy has reached its ${academy.recruitment.maxConcurrentCandidates}-candidate supervised capacity. Wait for a place to open.` };
   }
@@ -286,7 +286,7 @@ export function setAcademyCandidateTraining(academyInput, candidateId, active) {
   if (candidate.status === 'ready_for_exam' && active) return { ok: true, message: `${candidate.name} is ready for the independent examination.` };
   if (active && candidate.status === 'suspended') {
     const activeCount = academy.candidates.filter(item => item.id !== candidateId
-      && ['training', 'ready_for_exam', 'qualified', 'oath_sworn'].includes(item.status)).length;
+      && ['training', 'ready_for_exam'].includes(item.status)).length;
     if (activeCount >= academy.recruitment.maxConcurrentCandidates) {
       return { ok: false, message: `The Academy’s ${academy.recruitment.maxConcurrentCandidates} supervised places are occupied. A place must open before this candidate can resume instruction.` };
     }
@@ -298,12 +298,10 @@ export function setAcademyCandidateTraining(academyInput, candidateId, active) {
 export function tickAcademyWeekly(academyInput, availableTreasurySM = 0, day = 0) {
   const academy = ensureAcademyState({ academy: academyInput });
   const trainees = academy.candidates.filter(candidate => candidate.status === 'training');
-  if (!trainees.length) {
-    academy.lastWeeklyCostSM = 0;
-    return { ok: true, costSM: 0, events: [], trainedCandidateIds: [] };
-  }
   const maintenance = Math.max(0, Math.round(Number(academy.recruitment.weeklyMaintenanceSM) || 0));
   const perCandidate = Math.max(0, Math.round(Number(academy.recruitment.weeklyCostPerCandidateSM) || 0));
+  // The Academy remains staffed and maintained even when no candidates are
+  // actively training. Empty weeks still consume the base institutional budget.
   const costSM = maintenance + perCandidate * trainees.length;
   if (Number(availableTreasurySM) < costSM) {
     academy.lastWeeklyCostSM = 0;
@@ -314,6 +312,14 @@ export function tickAcademyWeekly(academyInput, availableTreasurySM = 0, day = 0
       events: ['The Academy’s weekly training appropriation could not be met. Instruction is paused without losing progress; no candidate receives unpaid or simulated improvement.'],
       trainedCandidateIds: []
     };
+  }
+
+  if (!trainees.length) {
+    academy.weeksOperated++;
+    academy.lastTrainingDay = Math.max(0, Math.floor(Number(day) || 0));
+    academy.lastWeeklyCostSM = costSM;
+    academy.totalTrainingExpenditureSM += costSM;
+    return { ok: true, costSM, events: [], trainedCandidateIds: [] };
   }
 
   const gain = Math.max(0.1, Math.min(2.5, Number(academy.recruitment.trainingGainPerWeek) || 1.1))
