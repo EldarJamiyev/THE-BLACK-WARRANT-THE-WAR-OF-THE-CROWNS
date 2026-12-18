@@ -219,7 +219,7 @@ export function createInitialLogisticsState() {
       fatigue: 8,
       wounded: 0,
       permanentDeaths: 0,
-      replacementPoolYear: 28, // Slow canon replacement pipeline: 20–35 sworn/year (~1 recruit every 13 days)
+      replacementPoolYear: 28, // Legacy save field retained for compatibility; no automatic induction uses this value.
       replacementProgressDays: 0,
       replacementsInductedTotal: 0
     },
@@ -549,7 +549,8 @@ export function switchOutfit(logistics, outfitId) {
 /**
  * Sync Tactical War-Table casualties, infirmary wounded, and company muster rolls
  * directly back into campaign logistics.
- * Permanent veteran deaths are recorded separately from wounded and enter the slow canon replacement pipeline (20–35 sworn/yr).
+ * Permanent veteran deaths are recorded as open billets. Only a Blackthorne Academy graduate
+ * who meets the full 91+ standard, conduct review and Founding Oath can restore a billet.
  */
 export function applyTacticalAftermath(logistics, aftermath) {
   const bb = logistics.blackBanner;
