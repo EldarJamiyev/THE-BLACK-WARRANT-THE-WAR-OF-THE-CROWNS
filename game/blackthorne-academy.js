@@ -258,6 +258,13 @@ export function setAcademyCandidateTraining(academyInput, candidateId, active) {
     return { ok: false, message: 'This candidate is no longer in active training.' };
   }
   if (candidate.status === 'ready_for_exam' && active) return { ok: true, message: `${candidate.name} is ready for the independent examination.` };
+  if (active && candidate.status === 'suspended') {
+    const activeCount = academy.candidates.filter(item => item.id !== candidateId
+      && ['training', 'ready_for_exam', 'qualified', 'oath_sworn'].includes(item.status)).length;
+    if (activeCount >= academy.recruitment.maxConcurrentCandidates) {
+      return { ok: false, message: `The Academy’s ${academy.recruitment.maxConcurrentCandidates} supervised places are occupied. A place must open before this candidate can resume instruction.` };
+    }
+  }
   candidate.status = active ? (candidate.status === 'suspended' ? 'training' : candidate.status) : 'suspended';
   return { ok: true, message: active ? `${candidate.name} resumed Academy instruction.` : `${candidate.name} was placed on supervised training pause; progress is preserved.` };
 }
