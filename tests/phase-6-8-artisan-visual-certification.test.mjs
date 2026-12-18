@@ -255,7 +255,7 @@ test('Phase 6.15: Runtime presence tracks a travelling character at both the hom
 
 
 
-test('Phase 6.16: Dossier artwork fills portrait and memory frames without letterboxing or cropping the dossier image', () => {
+test('Phase 6.16: Dossier artwork stretches the identity portrait and bounds landscape memory plates', () => {
   const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
   const ruleBody = (selector) => {
     const exact = '\n' + selector + ' {';
