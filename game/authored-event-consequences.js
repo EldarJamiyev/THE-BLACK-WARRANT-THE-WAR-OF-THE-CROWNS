@@ -298,9 +298,16 @@ function readFinite(record, field) {
 
 export function captureAuthoredEventOutcome(state, profile) {
   const livingRealm = state?.livingRealm || {};
-  const settlement = livingRealm.settlementStates?.[profile?.settlementId] || null;
+  const generatedDynamics = livingRealm.generatedTerritorialOverrides?.[profile?.settlementId]?.localDynamics || null;
+  const settlement = livingRealm.settlementStates?.[profile?.settlementId] || generatedDynamics || null;
   const polity = livingRealm.polityPolitics?.[profile?.polityId] || null;
-  const governance = livingRealm.governedContinent?.settlementGovernance?.[profile?.settlementId] || null;
+  const generatedGovernance = generatedDynamics ? {
+    authority: generatedDynamics.authority,
+    institutions: Object.values(generatedDynamics.institutions || {}),
+    infrastructure: generatedDynamics.infrastructure,
+    localEconomy: generatedDynamics.localEconomy
+  } : null;
+  const governance = livingRealm.governedContinent?.settlementGovernance?.[profile?.settlementId] || generatedGovernance;
   const institution = governance?.institutions?.find(item => item.type === profile?.institutionType) || null;
   const npcGoal = livingRealm.npcAgents?.[profile?.npcId]?.goalStack?.find(item => item.id === profile?.goalId) || null;
   const route = livingRealm.tradeRoutes?.find(item => item.id === profile?.routeId) || null;
