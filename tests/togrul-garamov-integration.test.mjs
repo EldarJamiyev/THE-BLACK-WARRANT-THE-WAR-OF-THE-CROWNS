@@ -32,7 +32,7 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.equal(TOGRUL_GARAMOV_PORTRAIT, ART_ASSETS.characters.togrul);
   assert.ok(fs.existsSync(path.resolve(TOGRUL_GARAMOV_PORTRAIT)), 'Official Toğrul JPG must exist in the repository');
   assert.equal(CANON_CHARACTERS.filter(character => character.id === TOGRUL_GARAMOV_ID).length, 1);
-  assert.equal(CANON_TOTAL_STORY_CARD_COUNT, 1010);
+  assert.equal(CANON_TOTAL_STORY_CARD_COUNT, 1019);
   const castCard = STORY_CARDS.find(card => card.id === 6);
   assert.ok(castCard.text.includes('Toğrul Garamov'));
   assert.ok(castCard.text.includes('not a Black Banner member'));
@@ -50,8 +50,8 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.equal(artManifest.characters['eldar-garamov'].webp, 'assets/art/thumbs/eldar-garamov.webp');
 });
 
-test('Toğrul remains the 100th cognitive NPC in the expanded 106-character registry with principal literary guidance and a non-command voice profile', () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 106);
+test('Toğrul remains the 100th cognitive NPC in the expanded 110-character registry with principal literary guidance and a non-command voice profile', () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 110);
   const npc = ALL_COGNITIVE_NPCS.find(character => character.id === TOGRUL_GARAMOV_ID);
   assert.ok(npc);
   assert.equal(npc.role, 'personal_champion');
