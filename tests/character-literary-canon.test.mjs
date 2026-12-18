@@ -100,11 +100,11 @@ test('Vane literary profile respects the two established lessons and non-office 
 });
 
 
-test('all 106 canonical and regional cognitive characters have individual literary journeys', () => {
+test('all 110 canonical and regional cognitive characters have individual literary journeys', () => {
   const registry = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
   const ids = registry.map((character) => character.id);
-  assert.equal(ids.length, 106);
-  assert.equal(new Set(ids).size, 106);
+  assert.equal(ids.length, 110);
+  assert.equal(new Set(ids).size, 110);
   for (const character of registry) {
     const profile = getCharacterLiteraryProfile(character.id);
     const journey = getExpandedCharacterJourney(character.id);
@@ -126,10 +126,10 @@ test('all 106 canonical and regional cognitive characters have individual litera
     assert.ok(profile.arcStages.length >= 4);
     assert.ok(profile.sceneSeeds.length >= 3);
   }
-  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 107);
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 111);
   assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes('vane_garamov'), 'Vane retains his separate persistent-NPC profile');
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 107);
-  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 107);
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 111);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 111);
   const vaneJourney = getExpandedCharacterJourney('vane_garamov');
   assert.ok(vaneJourney);
   assert.match(vaneJourney.runtimeGuidance, /age-nine and age-fourteen/);
@@ -189,7 +189,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
   assert.ok(cycleContents.get(vane.storyCycleDocument).includes('**Character ID:** ' + tick + 'vane_garamov' + tick));
   allIds.push('vane_garamov');
 
-  assert.equal(new Set(allIds).size, 107);
+  assert.equal(new Set(allIds).size, 111);
   assert.deepEqual([...allIds].sort(), [...CHARACTER_LITERARY_PROFILE_IDS].sort());
   const mainCycle = readFileSync(new URL('../manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md', import.meta.url), 'utf8');
   assert.match(mainCycle, /The Winter Ledger and the War of the Crowns/);
