@@ -8757,7 +8757,7 @@ test('163. Unified Reader Archive World Atlas: 120 Seats, 18 Rivers, Relief Plat
   const wmSrc = fs.readFileSync('world-map.js', 'utf8');
   const wmCss = fs.readFileSync('world-map.css', 'utf8');
   assert.ok(!wmSrc.includes('10 core + 548 extended'), 'world-map.js must not contain stale 548 card copy');
-  assert.ok(wmSrc.includes('1,015 extended cards (1,025 total)'), 'world-map.js must display 1,019 total Story Cards');
+  assert.ok(wmSrc.includes('1,015 EXTENDED CARDS · 1,025 STORY CARDS'), 'world-map.js must show the canonical extended and total Story Card counts');
   assert.ok(wmSrc.includes('relief-color-r0-c0.webp') && wmSrc.includes('relief-color-r1-c3.webp'), 'world-map.js must wire all 8 baked Blender relief tiles');
   assert.ok(wmSrc.includes('getSubdividedMajorRivers') && wmSrc.includes('GAZETTEER_LOCATIONS'), 'world-map.js must dynamically project 120 canonical settlements and 18 rivers');
   assert.ok(wmSrc.includes('Open Seat in Live Campaign') && wmSrc.includes('./game.html?focus='), 'world-map.js must expose Open Seat in Live Campaign deep-link CTA');
