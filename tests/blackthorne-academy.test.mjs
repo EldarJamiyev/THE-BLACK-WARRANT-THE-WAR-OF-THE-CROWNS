@@ -21,6 +21,7 @@ import { CANON_CHARACTERS, resolveCharacterIllustratedArt } from '../game/canon-
 import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossiers.js';
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
 import { renderDrawerContent } from '../game/ui-drawers.js';
+import { VOICE_PROFILES } from '../game/npc-dossiers.js';
 import { LEFT_DRAWERS } from '../game/ui-chrome.js';
 
 test('Blackthorne Academy, Edran Thalen and the 91+ standard are canonical and discoverable', () => {
@@ -41,6 +42,8 @@ test('Blackthorne Academy, Edran Thalen and the 91+ standard are canonical and d
   assert.equal(character.locationId, 'blackthorne_ward');
   assert.equal(resolveCharacterIllustratedArt(character), 'assets/art/extended/edran-thalen.svg');
 
+  assert.match(VOICE_PROFILES.edran_thalen.voice, /patient/i);
+  assert.match(VOICE_PROFILES.edran_thalen.redLines, /falsify a score/i);
   const literary = getCharacterLiteraryProfile('edran_thalen');
   assert.ok(literary);
   assert.match(literary.narrativeFunction, /teacher/i);
