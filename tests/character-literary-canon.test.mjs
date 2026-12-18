@@ -481,3 +481,82 @@ test('Ysabet Marlowe has a full-length, role-correct biography routed as authori
   assert.ok(chapter.trim().split(/\s+/u).filter(Boolean).length >= 10001);
   assert.equal(getExpandedCharacterJourney('eldar_garamov').biographicalManuscriptDocument, null);
 });
+
+
+test('Volume XXVIII adds eight canon-bounded histories and exposes only compact, safe runtime journey guidance', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/28-the-weight-of-a-name.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  const ids = [
+    'edric_aldricson','elenora_valemont','elsbeth_goldmere','oswin_ironholt',
+    'aurelian_ix','tomas_veyr','garrick_vane','mirelle_ashcombe'
+  ];
+  assert.equal([...history.matchAll(/^## \d+\./gm)].length, 8);
+  assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 8);
+  assert.match(history, /The setting remains strictly non-supernatural|no supernatural event or power is objective fact/i);
+  assert.match(history, /Aldric III's Last Testament remains subject to authentication/);
+  assert.match(history, /four of seven Electors/);
+  assert.match(history, /No numeric relationship axis, NPC memory, secret-holder list/);
+  const scenes = [...history.matchAll(/^## \d+\./gm)].map((m,i,all) =>
+    history.slice(m.index, all[i+1]?.index ?? history.length)
+  );
+  for (let i=0;i<ids.length;i++) {
+    const id = ids[i];
+    const journey = getExpandedCharacterJourney(id);
+    const profile = getCharacterLiteraryProfile(id);
+    assert.ok(journey && profile, 'missing existing character journey/profile: ' + id);
+    assert.equal(journey.supplementalHistoryDocument, historyPath, 'wrong history route: ' + id);
+    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(history.includes('**Character ID:** ' + String.fromCharCode(96) + id + String.fromCharCode(96)));
+    assert.match(scenes[i], /^### Third-person limited viewpoint:/m);
+    assert.match(scenes[i], /^### Chronology: Pre-campaign/m);
+    assert.match(scenes[i], /^### Continuity:/m);
+    assert.match(scenes[i], /^### Continuity note$/m);
+    assert.ok(scenes[i].trim().split(/\s+/u).filter(Boolean).length >= 350, 'short scene: ' + id);
+    const guidance = formatCharacterLiteraryGuidance(profile);
+    assert.ok(guidance.length > 30);
+    assert.doesNotMatch(guidance, /The seal was not his|A mother could stand beside her son|The applause began before Tomas had finished/i,
+      'author-only viewpoint prose must not be exposed as live NPC guidance: ' + id);
+  }
+  assert.equal(getExpandedCharacterJourney('eldar_garamov').supplementalHistoryDocument, null);
+  const expandedIndex = readFileSync(new URL('../manuscript/character-development/expanded-journeys/README.md', import.meta.url), 'utf8');
+  const manuscriptIndex = readFileSync(new URL('../manuscript/INDEX.md', import.meta.url), 'utf8');
+  const relationships = readFileSync(new URL('../docs/CHARACTER_RELATIONSHIP_MATRIX.md', import.meta.url), 'utf8');
+  const arcBible = readFileSync(new URL('../docs/CHARACTER_ARC_BIBLE.md', import.meta.url), 'utf8');
+  const voiceBible = readFileSync(new URL('../docs/CHARACTER_VOICE_BIBLE.md', import.meta.url), 'utf8');
+  assert.ok(expandedIndex.includes('28-the-weight-of-a-name.md'));
+  assert.ok(manuscriptIndex.includes('28-the-weight-of-a-name.md'));
+  assert.match(relationships, /Supplementary Valedorn and civic character relationships — Volume XXVIII/);
+  assert.match(arcBible, /Supplementary Valedorn character journeys — Volume XXVIII/);
+  assert.match(voiceBible, /Additional voices — Volume XXVIII/);
+});
+
+
+test('Volume XXIX adds four Garamov Domain histories and exposes only the compact journey route', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  const ids = ['aveline_dorr', 'halric_sorne', 'dorrik_vask', 'tavian_rusk'];
+  assert.equal([...history.matchAll(/^## \d+\./gm)].length, 4);
+  assert.match(history, /No supernatural/);
+  assert.match(history, /not completed 10,001-word viewpoint chapters/);
+  for (const id of ids) {
+    const journey = getExpandedCharacterJourney(id);
+    const profile = getCharacterLiteraryProfile(id);
+    assert.ok(journey && profile, 'missing journey or literary profile: ' + id);
+    assert.equal(journey.supplementalHistoryDocument, historyPath);
+    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(history.includes('**Character ID:** ' + id));
+    assert.ok(formatCharacterLiteraryGuidance(profile).length > 30);
+  }
+  const expandedIndex = readFileSync(new URL('../manuscript/character-development/expanded-journeys/README.md', import.meta.url), 'utf8');
+  const manuscriptIndex = readFileSync(new URL('../manuscript/INDEX.md', import.meta.url), 'utf8');
+  const relationships = readFileSync(new URL('../docs/CHARACTER_RELATIONSHIP_MATRIX.md', import.meta.url), 'utf8');
+  const arcBible = readFileSync(new URL('../docs/CHARACTER_ARC_BIBLE.md', import.meta.url), 'utf8');
+  const voiceGuide = readFileSync(new URL('../docs/CHARACTER_VOICE_GUIDE.md', import.meta.url), 'utf8');
+  assert.ok(expandedIndex.includes('29-the-four-pillars-of-the-domain.md'));
+  assert.ok(manuscriptIndex.includes('29-the-four-pillars-of-the-domain.md'));
+  assert.match(relationships, /Supplementary Garamov Domain relationship foundations — Volume XXIX/);
+  assert.match(arcBible, /Supplementary Garamov Domain character journeys — Volume XXIX/);
+  for (const name of ['Aveline Dorr', 'Halric Sorne', 'Dorrik Vask', 'Tavian Rusk']) {
+    assert.ok(voiceGuide.includes(name), 'missing voice-guide entry: ' + name);
+  }
+});
