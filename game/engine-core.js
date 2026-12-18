@@ -240,6 +240,100 @@ export const CAMPAIGN_ENDINGS = Object.freeze([
   }
 ]);
 
+
+function ensureGeneratedAuthoredSettlementDynamics(state, graph, settlementId) {
+  if (!state?.livingRealm || !settlementId) return null;
+  const territorial = ensureTerritorialState(state, graph);
+  const existing = territorial?.settlementStates?.[settlementId];
+  if (existing) return existing;
+  const node = graph?.getNode?.(settlementId)
+    || graph?.expandedWorld?.getLocation?.(settlementId)
+    || null;
+  if (!node) return null;
+  if (!territorial.generatedTerritorialOverrides || typeof territorial.generatedTerritorialOverrides !== 'object') {
+    territorial.generatedTerritorialOverrides = {};
+  }
+  const polityId = node.polityId || 'garamov_domain';
+  const override = territorial.generatedTerritorialOverrides[settlementId]
+    || (territorial.generatedTerritorialOverrides[settlementId] = {
+      ownerPolityId: polityId,
+      controllerPolityId: polityId,
+      occupation: null
+    });
+  if (!override.localDynamics || typeof override.localDynamics !== 'object') {
+    const population = Math.max(0, Number(node.population || 2000));
+    override.localDynamics = {
+      id: settlementId,
+      name: node.name || settlementId,
+      polityId,
+      foodBalanceT: Math.max(120, Math.round(population * 0.08)),
+      scarcityLevel: 12,
+      unrest: 12,
+      garrisonReadiness: 80,
+      manpowerPool: Math.max(80, Math.round(population * 0.06)),
+      tradeIntegrity: 100,
+      harvestYieldRatio: 1,
+      commercialActivity: 100,
+      institutions: {},
+      authority: { compliancePct: 72, legitimacyPct: 72 },
+      infrastructure: {
+        roadRepairPct: 72,
+        granaryConditionPct: 72,
+        wallConditionPct: 72,
+        crossingConditionPct: 72
+      },
+      localEconomy: { taxCompliancePct: 72, outputEfficiencyPct: 72 }
+    };
+  }
+  return override.localDynamics;
+}
+
+function applyGeneratedAuthoredInstitutionDelta(state, graph, change, day) {
+  const dynamics = ensureGeneratedAuthoredSettlementDynamics(state, graph, change?.settlementId);
+  if (!dynamics) return false;
+  const type = change.institutionType || 'court';
+  const institution = dynamics.institutions[type] || (dynamics.institutions[type] = {
+    type,
+    name: `${dynamics.name} ${String(type).replace(/_/g, ' ')}`,
+    healthPct: 72,
+    staffingPct: 72,
+    pressureState: 'steady'
+  });
+  for (const [deltaField, stateField] of [['healthPctDelta', 'healthPct'], ['staffingPctDelta', 'staffingPct']]) {
+    if (Number.isFinite(Number(change[deltaField]))) {
+      institution[stateField] = Math.max(0, Math.min(100, Number(institution[stateField] ?? 72) + Number(change[deltaField])));
+    }
+  }
+  institution.pressureState = institution.healthPct >= 72 ? 'steady' : institution.healthPct >= 48 ? 'strained' : 'imperiled';
+  institution.lastAffectedDay = day;
+  institution.lastActorId = 'eldar_garamov';
+
+  for (const [deltaField, stateField] of [
+    ['authorityCompliancePctDelta', 'compliancePct'],
+    ['authorityLegitimacyPctDelta', 'legitimacyPct']
+  ]) {
+    if (Number.isFinite(Number(change[deltaField]))) {
+      dynamics.authority[stateField] = Math.max(0, Math.min(100, Number(dynamics.authority[stateField] ?? 72) + Number(change[deltaField])));
+    }
+  }
+
+  const infrastructureFields = new Set(['roadRepairPct', 'granaryConditionPct', 'wallConditionPct', 'crossingConditionPct']);
+  if (infrastructureFields.has(change.infrastructureField) && Number.isFinite(Number(change.infrastructureDelta))) {
+    const field = change.infrastructureField;
+    dynamics.infrastructure[field] = Math.max(0, Math.min(100, Number(dynamics.infrastructure[field] ?? 72) + Number(change.infrastructureDelta)));
+  }
+
+  for (const [deltaField, stateField] of [
+    ['taxCompliancePctDelta', 'taxCompliancePct'],
+    ['outputEfficiencyPctDelta', 'outputEfficiencyPct']
+  ]) {
+    if (Number.isFinite(Number(change[deltaField]))) {
+      dynamics.localEconomy[stateField] = Math.max(0, Math.min(100, Number(dynamics.localEconomy[stateField] ?? 72) + Number(change[deltaField])));
+    }
+  }
+  return true;
+}
+
 export class GameSimulation {
   constructor(options = {}) {
     const opts = (typeof options === 'number' && Number.isFinite(options))
@@ -1757,10 +1851,12 @@ export class GameSimulation {
         if (eff.pendingGrainImportsT) {
           s.economy.pendingGrainImportsT = Math.max(0, (s.economy.pendingGrainImportsT || 0) + eff.pendingGrainImportsT);
         }
-        if (eff.settlementDelta && s.livingRealm?.settlementStates) {
+        if (eff.settlementDelta && s.livingRealm) {
           const changes = Array.isArray(eff.settlementDelta) ? eff.settlementDelta : [eff.settlementDelta];
           for (const change of changes) {
-            const settlement = change?.id ? s.livingRealm.settlementStates[change.id] : null;
+            const settlement = change?.id
+              ? (s.livingRealm.settlementStates?.[change.id] || ensureGeneratedAuthoredSettlementDynamics(s, this.graph, change.id))
+              : null;
             if (!settlement) continue;
             const settlementBounds = {
               unrest: [0, 100],
@@ -1805,9 +1901,9 @@ export class GameSimulation {
           }
         }
 
-        if (eff.institutionDelta && s.livingRealm?.governedContinent?.settlementGovernance) {
+        if (eff.institutionDelta && s.livingRealm) {
           const change = eff.institutionDelta;
-          const governance = s.livingRealm.governedContinent.settlementGovernance[change.settlementId];
+          const governance = s.livingRealm.governedContinent?.settlementGovernance?.[change.settlementId];
           if (governance) {
             const institution = governance.institutions?.find(item => item.type === change.institutionType);
             if (institution) {
@@ -1846,6 +1942,8 @@ export class GameSimulation {
                 governance.localEconomy[stateField] = Math.max(0, Math.min(100, Number(governance.localEconomy[stateField] ?? 0) + Number(change[deltaField])));
               }
             }
+          } else {
+            applyGeneratedAuthoredInstitutionDelta(s, this.graph, change, (s.meta.totalDaysElapsed || 0) + 1);
           }
         }
 
