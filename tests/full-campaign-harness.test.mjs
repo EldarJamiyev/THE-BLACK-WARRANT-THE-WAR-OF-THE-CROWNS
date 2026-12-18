@@ -826,9 +826,12 @@ function runCampaign(seed, policy) {
   assert.equal(DILEMMA_EVENTS.length, 539, 'The canonical event ecosystem must contain exactly 539 events.');
   assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 1617,
     'The canonical event ecosystem must contain exactly 1,617 choices.');
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 487);
-  assert.equal(AUTHORED_STORY_ARCS.length, 21);
-  assert.equal(STORY_ARC_CHAINS.length, 25);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 511,
+    'The authored expansion must contain exactly 511 independently playable entries.');
+  assert.equal(AUTHORED_STORY_ARCS.length, 29,
+    'The authored story-arc registry must contain all 29 canonical authored arcs.');
+  assert.equal(STORY_ARC_CHAINS.length, 33,
+    'The story-arc registry must retain four legacy arcs plus all 29 authored arcs.');
   for (const chain of AUTHORED_STORY_ARCS) {
     for (let stage = 1; stage <= 3; stage++) {
       assert.ok(campaignRecord.arcStageOutcomes.has(chain.id + ':' + stage),
