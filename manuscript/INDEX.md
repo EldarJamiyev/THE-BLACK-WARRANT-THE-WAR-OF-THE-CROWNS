@@ -54,3 +54,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## New full-length character chapter
 
 - **[21 — Maerwynn Solmere: The Silence in the Seal](./character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md):** a 12,223-word pre-campaign viewpoint history of House Solmere's archival culture, Maerwynn's formative decisions, her political ambition and her bounded relationships with existing claimants and allies. Exact genealogy and the disputed charter's legal effect remain unresolved.
+
+
+- **[Volume XXVIII — The Weight of a Name](./character-development/expanded-journeys/28-the-weight-of-a-name.md):** eight pre-campaign histories for existing Valedorn characters. Family protection, claimant identity, grain stewardship, industrial ambition, religious conscience, civic reform, guard duty and local jurisdiction are explored without resolving the succession or changing campaign state.
+
+- **[Volume XXIX — The Four Pillars of the Domain](./character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md):** four approved Garamov Domain histories covering Seven Hearths representation, independent High Court justice, Ironvein industrial leadership and the Black Banner’s exceptional senior NCO. The supplement has bounded offices, family histories, independent aims, relationships and player-driven campaign arcs; supporting relatives are not automatically runtime NPCs, and the histories are not mislabelled as completed full-length viewpoint chapters.
