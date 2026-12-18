@@ -5,7 +5,7 @@
 
 ## 1. Aveline Dorr — The Petition Which Reached the Keep
 
-**Character ID:** \`aveline_dorr\`
+**Character ID:** `aveline_dorr`
 
 Aveline begins the campaign in Grimwater Basin, reviewing three household petitions about an unitemized winter cart levy. She knows which households signed, which witnesses were present and which copies of the collection record have reached her. She does not know whether the disputed levy was unauthorized, entered in another book or collected under a valid emergency order.
 
@@ -17,7 +17,7 @@ Her private story runs alongside the office. Tomas wants a family supper without
 
 ## 2. Halric Sorne — The Original and the Copy
 
-**Character ID:** \`halric_sorne\`
+**Character ID:** `halric_sorne`
 
 Halric begins at Blackthorne Keep with the High Court docket and the authenticated instruments available to it. A claimant tenders a certified copy of an old boundary survey as though it were the original. Halric identifies a difference in the seal impression. The difference may reflect ordinary copying, damage or an alteration; the Court has not yet established which explanation is supported.
 
@@ -29,7 +29,7 @@ Mira challenges her father to make remedies timely without sacrificing proof. Or
 
 ## 3. Dorrik Vask — The Furnace Week
 
-**Character ID:** \`dorrik_vask\`
+**Character ID:** `dorrik_vask`
 
 Dorrik begins in Ironvein Redoubt, where the next shift at the lower Coldflame Drift cannot be certified until a failed air and ventilation check is independently examined. The safe output estimate falls. The mine’s entire reserve, the upper workings and the condition of every shaft are not thereby settled.
 
@@ -41,7 +41,7 @@ Sella questions Dorrik’s tendency to use leverage before exhausting negotiatio
 
 ## 4. Tavian Rusk — The Iron Thread
 
-**Character ID:** \`tavian_rusk\`
+**Character ID:** `tavian_rusk`
 
 Tavian begins at Blackthorne Keep as the Black Banner’s Sergeant-Major and Keeper of the Field Roll. He is not a new company commander. Cedric retains operational command and second-in-command status; Aldwin retains deployments, readiness and formal drill administration; Kael retains assault command.
 
