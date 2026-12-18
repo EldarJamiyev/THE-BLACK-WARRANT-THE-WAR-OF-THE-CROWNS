@@ -259,7 +259,7 @@ const tavian = CANON_CHARACTERS.find(entry => entry.id === "tavian_rusk");
 if (tavian.role !== "banner_sergeant_major" || !tavian.specialistDoctrine?.name?.includes("Returning Line")) fail("Tavian Rusk must retain his unique senior NCO Returning Line identity.");
 if (!tavian.officeBoundaries?.includes("Cedric remains operational second-in-command")) fail("Tavian must not displace Cedric’s operational command.");
 const blackBanner = DYNASTIES_AND_HOUSES.find(entry => entry.id === "black_banner_brotherhood");
-if (!blackBanner?.members?.includes("tavian_rusk") || !blackBanner.militaryStrength.includes("1,000 sworn Black Banner")) fail("Tavian must be on the existing Banner roster without increasing its sworn strength.");
+if (!blackBanner?.members?.includes("tavian_rusk") || !blackBanner.militaryStrength.includes("1,000 sworn veterans")) fail("Tavian must be on the existing Banner roster without increasing its sworn strength.");
 
 const eldarExtendedCard = ext548[547];
 if (!eldarExtendedCard?.value?.includes("At age thirty-two on Campaign Day 1, Eldar is at Blackthorne Keep")) fail("Eldar Extended Story Card must preserve the Day 1 Blackthorne Keep opening");
