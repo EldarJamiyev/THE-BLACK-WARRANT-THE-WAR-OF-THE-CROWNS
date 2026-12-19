@@ -6,7 +6,7 @@
 
 **Viewpoint and knowledge:** Each section is third-person limited to its named viewpoint. A character may interpret another person's words and conduct, but cannot know unspoken motives. No private thought is shared automatically between viewpoints.
 
-**Continuity:** Queen Isolde remains the incumbent ruler holding the capital's royal apparatus; Edric remains a hereditary claimant; Elenora remains his mother and a defender of his claim; Maerwynn remains a separate claimant whose archival claim is unresolved. The Last Testament remains unauthenticated, four of seven Electors remain necessary for recognition, and no succession result is settled. Mirena's source identities and the upper Veiled Court remain protected. Othric's protocol does not become law, intelligence or judicial authority. No betrayal, romance, alliance, vote, arrest, treaty, coup or supernatural event is established.
+**Continuity:** Queen Isolde remains the incumbent ruler holding the capital's royal apparatus; Edric remains a hereditary claimant; Elenora remains his mother and a defender of his claim; Maerwynn remains a separate claimant whose archival claim is unresolved. This cycle creates no new kinship or romance among these characters. The Last Testament remains unauthenticated, four of seven Electors remain necessary for recognition, and no succession result is settled. Mirena's source identities and the upper Veiled Court remain protected. Othric's protocol does not become law, intelligence or judicial authority. No betrayal, romance, alliance, vote, arrest, treaty, coup or supernatural event is established.
 
 ---
 
@@ -30,9 +30,9 @@ That distinction mattered to him. Isolde could see it in the way he waited for h
 
 "And the hearth?"
 
-"Your mother's household."
+"The Queen Dowager's household."
 
-"My mother-in-law's household," Isolde corrected, then regretted the precision. Elenora was the King's widow and Edric's mother. The title did not become less complicated because Isolde disliked the way it divided the room.
+Isolde repeated the title, then let the matter stand. It was accurate; the room did not need another relationship implied by a chair.
 
 Othric moved the chair a little. "It can be changed."
 

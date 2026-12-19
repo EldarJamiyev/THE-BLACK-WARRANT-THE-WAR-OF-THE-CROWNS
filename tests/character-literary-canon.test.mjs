@@ -657,12 +657,13 @@ test('Volume XXXII adds six canon-bounded Valedorn court histories without chang
   const historyPath = 'manuscript/character-development/expanded-journeys/32-the-space-between-two-queens.md';
   const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
   const ids = ['isolde_valemont','elenora_valemont','edric_aldricson','maerwynn_solmere','mirena_vaust','othric_pell'];
-  assert.equal([...history.matchAll(/^## \\d+\\./gm)].length, 6);
+  assert.equal(history.split('\n').filter((line) => /^## [0-9]+\./.test(line)).length, 6);
   assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 6);
   assert.match(history, /The Last Testament remains unauthenticated/);
   assert.match(history, /four of seven Electors/);
   assert.match(history, /strictly non-supernatural/);
   assert.match(history, /authorial history/);
+  assert.doesNotMatch(history, /mother-in-law|secret marriage|romantic compact/i);
   for (const id of ids) {
     const journey = getExpandedCharacterJourney(id);
     const profile = getCharacterLiteraryProfile(id);
