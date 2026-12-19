@@ -19,15 +19,19 @@ test('House Garamov consolidates domestic occupations into existing named office
   const alistair = getHouseholdOfficeById('chancellor');
   const malcolm = getHouseholdOfficeById('house_marshal');
 
-  assert.equal(mathias.holderId, 'mathias_wrenford');
+  assert.equal(mathias.holderId, null);
+  assert.equal(mathias.holderCardTitle, 'Lord Mathias Wrenford — The Steady Hand');
   assert.match(mathias.additionalDuties.join(' '), /cellar and pantry staff/);
   assert.match(mathias.additionalDuties.join(' '), /chamberlain work/);
   assert.equal(garran.holderId, 'garran_holt');
   assert.match(garran.additionalDuties.join(' '), /masons, carpenters/);
-  assert.equal(tristan.holderId, 'tristan_valehart');
+  assert.equal(tristan.holderId, null);
+  assert.equal(tristan.holderCardTitle, 'Ser Tristan Valehart — Keeper of the Stables');
   assert.match(tristan.additionalDuties.join(' '), /farriers/);
-  assert.equal(alistair.holderId, 'alistair_penrose');
-  assert.equal(malcolm.holderId, 'malcolm_greymark');
+  assert.equal(alistair.holderId, null);
+  assert.equal(alistair.holderCardTitle, 'Lord Alistair Penrose — Keeper of the Seal');
+  assert.equal(malcolm.holderId, null);
+  assert.equal(malcolm.holderCardTitle, 'Ser Malcolm Greymark — The House Marshal');
 
   assert.equal(HOUSEHOLD_STAFFING_POLICY.namedCharacterCreation, 'prohibited_for_ordinary_household_occupations');
   assert.ok(HOUSEHOLD_STAFFING_POLICY.unnamedServiceGroups.includes('cellarers_and_pantry_workers'));
@@ -64,13 +68,13 @@ test('sovereign family, regency and military command boundaries remain intact', 
 
 test('household appointments are attached to dynasty state and migrate older saves safely', () => {
   const initial = createInitialHouseholdAdministrationState();
-  assert.equal(initial.appointments.seneschal, 'mathias_wrenford');
-  assert.equal(initial.appointments.civil_regent, 'aliya_jamiyeva');
+  assert.deepEqual(initial.appointments.seneschal, { source:'story_card', key:'Lord Mathias Wrenford — The Steady Hand' });
+  assert.deepEqual(initial.appointments.civil_regent, { source:'runtime_character', key:'aliya_jamiyeva' });
   assert.equal(initial.appointments.forest_estates, null);
 
   const oldDynasty = { regencyWritActive: true, regency: { inEffect: true, regentId: 'aliya_jamiyeva' } };
   const migrated = ensureHouseholdAdministrationState(oldDynasty);
-  assert.equal(migrated.appointments.castellan, 'garran_holt');
+  assert.deepEqual(migrated.appointments.castellan, { source:'runtime_character', key:'garran_holt' });
   assert.deepEqual(oldDynasty.regency, { inEffect: true, regentId: 'aliya_jamiyeva' });
   migrated.reviewHistory.push({ day: 12, note: 'existing record' });
   assert.equal(ensureHouseholdAdministrationState(oldDynasty).reviewHistory.length, 1);
