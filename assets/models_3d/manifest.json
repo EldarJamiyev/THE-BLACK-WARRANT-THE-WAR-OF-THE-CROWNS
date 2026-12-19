@@ -94,18 +94,22 @@
       "id": "widows_notch",
       "path": "assets/models_3d/widows-notch.glb",
       "type": "architecture",
-      "sourceProvider": "blender-5.3-studio-8k",
+      "sourceProvider": "sketchfab-cc-by",
       "masterBakeRes": 8192,
       "webTextureRes": 4096,
-      "vertices": 1652,
-      "triangles": 3236,
+      "vertices": 32413,
+      "triangles": 64999,
       "hasUvs": true,
       "nanVertices": 0,
-      "albedoStdDev": 0.2151,
-      "groundedDeltaZ": 0.0034,
-      "fileSizeMB": 5.886,
+      "albedoStdDev": 0.116,
+      "groundedDeltaZ": 0.0006,
+      "fileSizeMB": 4.463,
       "qaPass": true,
-      "qaSheet": "C:/Users/eldar/.gemini/antigravity/brain/5c788834-ec30-44a2-a930-600b3e56f500/scratch/qa_widows_notch.png"
+      "qaSheet": "scratch/qa/widows_notch_sketchfab.png",
+      "sourceUrl": "https://sketchfab.com/3d-models/ruined-stone-bridge-broken-arch-57fa861b90ff4793bccf7930a43c8bd0",
+      "sourceLicense": "CC-BY-4.0",
+      "sourceAuthor": "Pigcraft",
+      "sourceUid": "57fa861b90ff4793bccf7930a43c8bd0"
     }
   }
 }
