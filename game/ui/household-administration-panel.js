@@ -69,6 +69,14 @@ export function renderHouseholdAdministrationPanel(sim) {
       '</div>';
   }).join('');
 
+  const unfilledRolesHtml = Object.values(HOUSEHOLD_STAFFING_POLICY.unfilledRoles || {}).map(role =>
+    '<div class="intel-row-item" data-testid="household-unfilled-role">' +
+      '<strong>' + esc(role.label || 'Unfilled household role') + ' · Unfilled</strong>' +
+      '<div class="intel-row-sub">No assigned holder.</div>' +
+      '<div class="intel-row-sub" style="color:var(--ink-muted)">' + esc(role.note || 'This position remains open.') + '</div>' +
+    '</div>'
+  ).join('');
+
   return '<details class="intel-collapsible" open data-testid="garamov-household-organization">' +
     '<summary><span>House Garamov · Household, Court &amp; Citadel Offices</span>' +
     '<span class="intel-meta-inline">' + HOUSEHOLD_OFFICE_ASSIGNMENTS.length + ' existing office-holders · ' +
@@ -79,6 +87,8 @@ export function renderHouseholdAdministrationPanel(sim) {
       groupHtml +
       '<div class="intel-subhead">Consolidated service groups</div>' +
       serviceGroupsHtml +
+      '<div class="intel-subhead">Unfilled household posts</div>' +
+      unfilledRolesHtml +
       '<div class="intel-row-item" data-testid="household-staffing-policy">' +
         '<strong>No one-character-per-occupation rule</strong>' +
         '<div class="intel-row-sub">' + esc(HOUSEHOLD_STAFFING_POLICY.namedCharacterCreation.replaceAll('_', ' ')) + '.</div>' +

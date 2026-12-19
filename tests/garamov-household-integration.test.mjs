@@ -164,5 +164,8 @@ test('Royal Court Council view displays existing officers and consolidated unnam
   assert.match(html, /Inner Household Watch/);
   assert.match(html, /kitchen workers, cellarers, pantry staff/);
   assert.match(html, /no one-character-per-occupation rule/i);
+  assert.match(html, /Male Personal Retainer/);
+  assert.match(html, /Unfilled/);
+  assert.match(html, /No assigned holder/);
   assert.doesNotMatch(html, /Mathias Wrenford|Malcolm Greymark|Alistair Penrose|Hugh Fenmere|Isolde Fenwick|Roland Ashcombe/);
 });
