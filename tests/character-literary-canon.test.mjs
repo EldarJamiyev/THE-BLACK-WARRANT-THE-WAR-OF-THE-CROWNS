@@ -173,11 +173,11 @@ test('expanded journey registry routes every cast group to its scene-ready story
 test('Volume XXXIV routes five existing champions to author-only family histories', () => {
   const historyPath = 'manuscript/character-development/expanded-journeys/34-the-lives-behind-the-oaths.md';
   const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
-  assert.equal([...history.matchAll(/^## \\d+\\./gm)].length, 5);
+  assert.equal([...history.matchAll(/^## \d+\./gm)].length, 5);
   assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 5);
   assert.match(history, /authorial supporting figures/i);
   assert.match(history, /strictly non-supernatural/i);
-  assert.match(history, /not copied into shared NPC knowledge/i);
+  assert.match(history, /not be copied into dialogue prompts as shared NPC knowledge/i);
   const ids = ['mahir_qadren','khasar_tegin','dain_orrow','haakon_greywake','garran_veld'];
   for (const id of ids) {
     const journey = getExpandedCharacterJourney(id);
