@@ -13,7 +13,7 @@ function normalizeTerms(entityName = '', aliases = []) {
   return [...new Set(raw)];
 }
 
-export function getRelatedChronicleChapters(entityName = '', aliases = [], limit = 18) {
+export function getRelatedChronicleChapters(entityName = '', aliases = [], limit = Number.MAX_SAFE_INTEGER) {
   const terms = normalizeTerms(entityName, aliases).map(t => t.toLowerCase());
   if (!terms.length) return [];
 
