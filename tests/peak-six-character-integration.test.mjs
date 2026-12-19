@@ -17,8 +17,8 @@ const PEAK_SIX = [
 
 test('Peak Six are unique additions to canonical, cognitive, literary and journey registries', () => {
   const ids = CANON_CHARACTERS.map(character => character.id);
-  assert.equal(ids.length, 104);
-  assert.equal(new Set(ids).size, 104);
+  assert.equal(ids.length, 123);
+  assert.equal(new Set(ids).size, 123);
 
   for (const id of PEAK_SIX) {
     assert.ok(ids.includes(id), `canonical character missing: ${id}`);
@@ -43,10 +43,10 @@ test('Peak Six are unique additions to canonical, cognitive, literary and journe
     assert.ok(profile.sceneSeeds.length >= 3);
   }
 
-  assert.equal(ALL_COGNITIVE_NPCS.length, 116);
-  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 117);
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 117);
-  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 117);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 135);
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 136);
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 136);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 136);
 });
 
 test('Peak Six occupy existing polities and do not expand the polity count', () => {
