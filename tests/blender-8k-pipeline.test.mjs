@@ -33,6 +33,30 @@ test('Local 8K Blender 5.3 pipeline enforces sequential lock, Dual-UV bake, Blen
   assert.match(skill, /CC-BY/);
   assert.doesNotMatch(skill, /FAL_KEY|REPLICATE_API_TOKEN|HF_TOKEN|Blender MCP/);
 });
+
+test('Poly Haven acquisition supports 8K-to-1K PBR maps, provenance, and repository-relative caches', () => {
+  const py = fs.readFileSync(path.join(ROOT, 'scripts/fetch-cc0-pbr.py'), 'utf8');
+  for (const id of ['stone_wall', 'roof_slates_02', 'rock_06', 'bark_brown_02', 'cobblestone_floor_08']) assert.ok(py.includes(id));
+  for (const resolution of ['8k', '4k', '2k', '1k']) assert.ok(py.includes(resolution));
+  for (const map of ['diff', 'nor_gl', 'rough', 'ao', 'metal', 'arm', 'disp']) assert.ok(py.includes(`"${map}"`));
+  assert.match(py, /TheBlackWarrant-LocalBlenderStudio/);
+  assert.match(py, /image_is_readable/);
+  assert.doesNotMatch(py, /C:\\\\Users\\\\eldar|antigravity/i);
+  const lib = fs.readFileSync(path.join(ROOT, 'scripts/blender_studio_lib.py'), 'utf8');
+  assert.match(lib, /apply_geometric_displacement/);
+  assert.match(lib, /ScannedGeometricDisplacement/);
+});
+
+test('Sketchfab acquisition uses authenticated Data and Download API v3 with safe archive extraction', () => {
+  const fetcher = fs.readFileSync(path.join(ROOT, 'scripts/fetch-sketchfab-models.mjs'), 'utf8');
+  assert.match(fetcher, /\/v3\/models\//);
+  assert.match(fetcher, /Authorization: `Token \$\{token\}`/);
+  assert.match(fetcher, /\/download/);
+  assert.match(fetcher, /allowedLicense/);
+  assert.match(fetcher, /extract-sketchfab-archive\.py/);
+  const extractor = fs.readFileSync(path.join(ROOT, 'scripts/extract-sketchfab-archive.py'), 'utf8');
+  assert.match(extractor, /Unsafe archive member/);
+  assert.match(extractor, /Referenced dependencies/);
 });
 
 test('Self-hosted Three.js ESM + Draco WASM vendor bundle exists with zero npm runtime dependencies', () => {
@@ -66,6 +90,7 @@ test('All 6 sequentially baked Draco GLB models pass QA manifest verification & 
   for (const id of expectedIds) {
     const rec = data.models?.[id];
     assert.ok(rec, `Missing model record in manifest.json: ${id}`);
+    assert.ok(rec.sourceProvider, `${id} must record sourceProvider provenance`);
     assert.equal(rec.qaPass, true, `${id} must have qaPass === true`);
     assert.equal(rec.nanVertices, 0, `${id} must have 0 NaN vertices`);
     assert.equal(rec.hasUvs, true, `${id} must have valid UV layer`);

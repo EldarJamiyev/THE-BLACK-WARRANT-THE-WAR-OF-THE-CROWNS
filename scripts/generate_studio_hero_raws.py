@@ -71,6 +71,18 @@ def make_frost_heather_mat():
 
 
 def make_alpine_rock_mat():
+    cc0 = lib.make_cc0_box_pbr_mat(
+        "AlpineBasaltCrag_CC0",
+        "cliff_rock",
+        tex_scale=1.35,
+        tint_col=(0.30, 0.32, 0.38, 1.0),
+        tint_mix=0.58,
+        rough_min=0.72,
+        rough_max=0.96,
+        normal_strength=0.62,
+    )
+    if cc0 is not None:
+        return cc0
     m = bpy.data.materials.new("AlpineBasaltCrag")
     nt = m.node_tree
     bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
@@ -140,7 +152,8 @@ def build_blackthorne_keep_raw():
             v.co.z = 1.65 + (z - 0.22) * 0.22
         else:
             v.co.z = (z + 1.0) * 1.35 + rng.uniform(-0.12, 0.12)
-    add_mesh("AlpineCragBase", bm, mat_crag)
+    crag = add_mesh("AlpineCragBase", bm, mat_crag)
+    lib.apply_geometric_displacement(crag, "cliff_rock", strength=0.12, subdivisions=1)
 
     # 2. Curtain Walls + Battlement Merlons + Buttresses
     bm = bmesh.new()
@@ -274,7 +287,8 @@ def build_widows_notch_raw():
             v.co.x = v.co.x * 2.4 + side * 3.8 + rng.uniform(-0.12, 0.12)
             v.co.y = v.co.y * 2.1 + rng.uniform(-0.12, 0.12)
             v.co.z = (v.co.z + 1.0) * 1.65 + rng.uniform(-0.08, 0.08)
-    add_mesh("GorgeCrags", bm_crag, mat_crag)
+    crags = add_mesh("GorgeCrags", bm_crag, mat_crag)
+    lib.apply_geometric_displacement(crags, "cliff_rock", strength=0.16, subdivisions=1)
 
     # Broken Viaduct Piers & Shattered Arch Cantilevers + Fallen Masonry
     bm_st = bmesh.new()

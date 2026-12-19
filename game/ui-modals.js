@@ -184,6 +184,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
         <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-muted);">
           <span><strong>Controls:</strong> Drag to Orbit 360° · Scroll to Zoom · Live Weather: ${esc(seasonName)}</span>
           <span><strong>Master Pipeline:</strong> 8192×8192 Cycles PBR → 4K WebP + Draco GLB</span>
+          <span>Surface materials: <a href="https://polyhaven.com/license" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">Poly Haven CC0</a></span>
         </div>
       </div>
     `;

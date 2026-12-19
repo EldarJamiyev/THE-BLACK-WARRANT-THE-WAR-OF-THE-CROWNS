@@ -203,17 +203,49 @@ def apply_bevel(obj, width=0.0075, segments=2):
 
 PBR_CACHE_DEFAULT = os.environ.get(
     'BW_PBR_CACHE',
-    r'C:\Users\eldar\.gemini\antigravity\brain\96ff49a2-a4d1-4945-a2a9-d9de2ea46ac3\scratch\pbr_cache',
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scratch', 'pbr-cache'),
 )
 
 
 def _find_pbr_map(role, map_key):
     role_dir = os.path.join(PBR_CACHE_DEFAULT, role)
-    for ext in ('jpg', 'png'):
+    for ext in ('png', 'jpg', 'exr'):
         p = os.path.join(role_dir, f'{map_key}.{ext}')
         if os.path.exists(p):
             return p
     return None
+
+
+def apply_geometric_displacement(obj, role, strength=0.08, subdivisions=1):
+    """Apply scanned displacement to geometry (not a shader bump); intended for cliffs/terrain."""
+    disp_path = _find_pbr_map(role, 'disp')
+    if not disp_path or obj.type != 'MESH':
+        return False
+    image = bpy.data.images.load(disp_path, check_existing=True)
+    image.colorspace_settings.name = 'Non-Color'
+    texture = bpy.data.textures.new(f'{role}_Displacement', type='IMAGE')
+    texture.image = image
+    if len(obj.data.uv_layers) == 0:
+        obj.data.uv_layers.new(name='DisplacementUV')
+        bpy.context.view_layer.objects.active = obj
+        obj.select_set(True)
+        bpy.ops.object.mode_set(mode='EDIT')
+        bpy.ops.uv.smart_project(island_margin=0.01)
+        bpy.ops.object.mode_set(mode='OBJECT')
+        obj.select_set(False)
+    if subdivisions > 0:
+        sub = obj.modifiers.new('ScannedCliffSubdivisions', 'SUBSURF')
+        sub.levels = subdivisions
+        sub.render_levels = subdivisions
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.modifier_apply(modifier=sub.name)
+    mod = obj.modifiers.new('ScannedGeometricDisplacement', 'DISPLACE')
+    mod.texture = texture
+    mod.texture_coords = 'UV'
+    mod.strength = strength
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    return True
 
 
 def make_cc0_box_pbr_mat(
@@ -233,6 +265,9 @@ def make_cc0_box_pbr_mat(
         return None
     nor_path = _find_pbr_map(role, 'nor_gl')
     rough_path = _find_pbr_map(role, 'rough')
+    ao_path = _find_pbr_map(role, 'ao')
+    metal_path = _find_pbr_map(role, 'metal')
+    arm_path = _find_pbr_map(role, 'arm')
 
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
@@ -291,6 +326,42 @@ def make_cc0_box_pbr_mat(
         links.new(r_map.outputs['Result'], bsdf.inputs['Roughness'])
     else:
         bsdf.inputs['Roughness'].default_value = (rough_min + rough_max) * 0.5
+
+    if arm_path:
+        arm = nodes.new('ShaderNodeTexImage')
+        arm.image = bpy.data.images.load(arm_path, check_existing=True)
+        arm.image.colorspace_settings.name = 'Non-Color'
+        arm.projection = 'BOX'
+        arm.projection_blend = 0.28
+        links.new(mp.outputs['Vector'], arm.inputs['Vector'])
+        separate = nodes.new('ShaderNodeSeparateColor')
+        separate.mode = 'RGB'
+        links.new(arm.outputs['Color'], separate.inputs['Color'])
+        if not rough_path:
+            links.new(separate.outputs['Green'], bsdf.inputs['Roughness'])
+        if not metal_path:
+            links.new(separate.outputs['Blue'], bsdf.inputs['Metallic'])
+        if not ao_path:
+            ao_path = arm_path
+
+    if metal_path:
+        tm = nodes.new('ShaderNodeTexImage')
+        tm.image = bpy.data.images.load(metal_path, check_existing=True)
+        tm.image.colorspace_settings.name = 'Non-Color'
+        tm.projection = 'BOX'
+        tm.projection_blend = 0.28
+        links.new(mp.outputs['Vector'], tm.inputs['Vector'])
+        links.new(tm.outputs['Color'], bsdf.inputs['Metallic'])
+
+    if ao_path:
+        ta = nodes.new('ShaderNodeTexImage')
+        ta.image = bpy.data.images.load(ao_path, check_existing=True)
+        ta.image.colorspace_settings.name = 'Non-Color'
+        ta.projection = 'BOX'
+        ta.projection_blend = 0.28
+        links.new(mp.outputs['Vector'], ta.inputs['Vector'])
+        ao_mix = mix_rgba(nt, 0.55, base_col, ta.outputs['Color'], blend_type='MULTIPLY')
+        links.new(ao_mix, bsdf.inputs['Base Color'])
 
     if nor_path:
         tn = nodes.new('ShaderNodeTexImage')
