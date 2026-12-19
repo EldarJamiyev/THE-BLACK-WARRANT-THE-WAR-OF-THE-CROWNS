@@ -263,8 +263,8 @@ if (getAuthoritativeCharacter("korvin_varga")?.name !== "Korvin Varga") fail("Ko
 if (!SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY.korvin_varga?.hasCognitiveProfile) fail("Korvin Varga's supplemental cognitive capability is missing.");
 if (ALL_COGNITIVE_NPCS.some(character => character.id === "korvin_varga")) fail("Korvin must remain supplemental and must not inflate the canonical cognitive roster.");
 
-if (CANON_CHARACTERS.length !== 107 || ALL_COGNITIVE_NPCS.length !== 119) fail("Expected 107 canonical characters and 119 unified cognitive profiles.");
-if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 119) fail("Unified cognitive character IDs must be unique.");
+if (CANON_CHARACTERS.length !== 126 || ALL_COGNITIVE_NPCS.length !== 138) fail("Expected 126 canonical characters and 138 unified cognitive profiles.");
+if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 138) fail("Unified cognitive character IDs must be unique.");
 if (AUTONOMOUS_AGENT_PROFILES.length !== 46 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 46) fail("Expected 46 unique autonomous Living Realm profiles.");
 if (INDEPENDENT_CAST_4.length !== 6 || new Set(INDEPENDENT_CAST_4.map(character => character.id)).size !== 6) fail("Expected six unique approved independent cast entries (legacy export name retained).");
 if (GREY_PENNON_COMPANY.commanderId !== "berric_kest" || GREY_PENNON_COMPANY.contractMusterOfficerId !== "deren_kaust" || GREY_PENNON_COMPANY.hasFixedStandingStrength !== false) fail("Grey Pennon command and no-fixed-strength canon must remain under Berric Kest.");
