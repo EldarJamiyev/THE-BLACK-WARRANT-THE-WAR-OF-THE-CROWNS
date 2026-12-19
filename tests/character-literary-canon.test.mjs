@@ -81,14 +81,17 @@ test('character dossier renders the selected character literary tensions and ind
   const html = renderCharacterDossierModalHTML(sim, 'aliya_jamiyeva');
   const profile = getCharacterLiteraryProfile('aliya_jamiyeva');
   assert.match(html, /data-testid="dossier-literary-profile"/);
+  const escapeForHTML = (value) => String(value).replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
   for (const item of profile.centralTensions) {
-    assert.ok(html.includes(item), `missing full central tension: ${item}`);
+    assert.ok(html.includes(escapeForHTML(item)), `missing full central tension: ${item}`);
   }
   for (const item of profile.independentAims) {
-    assert.ok(html.includes(item), `missing full independent aim: ${item}`);
+    assert.ok(html.includes(escapeForHTML(item)), `missing full independent aim: ${item}`);
   }
   for (const item of profile.dramaticQuestions || []) {
-    assert.ok(html.includes(item), `missing full dramatic question: ${item}`);
+    assert.ok(html.includes(escapeForHTML(item)), `missing full dramatic question: ${item}`);
   }
   assert.ok(html.includes(profile.expandedJourney.dossierSummary));
   const cassianProfile = getCharacterLiteraryProfile('cassian_garamov');
