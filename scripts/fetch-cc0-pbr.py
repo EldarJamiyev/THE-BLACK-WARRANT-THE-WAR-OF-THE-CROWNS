@@ -129,7 +129,25 @@ def main() -> int:
 
     manifest_path = CACHE_DIR / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    public_manifest = {
+        "schemaVersion": 1,
+        "provider": "Poly Haven",
+        "license": "CC0 1.0 Universal",
+        "assets": {},
+    }
+    for role, entry in manifest["assets"].items():
+        public_manifest["assets"][role] = {
+            "assetId": entry["assetId"],
+            "sourceUrl": entry["sourceUrl"],
+            "license": entry["license"],
+            "maps": entry["maps"],
+            **({"error": entry["error"]} if entry.get("error") else {}),
+        }
+    public_path = ROOT / "assets" / "models_3d" / "material-sources.json"
+    public_path.parent.mkdir(parents=True, exist_ok=True)
+    public_path.write_text(json.dumps(public_manifest, indent=2) + "\n", encoding="utf-8")
     print(f"Poly Haven manifest: {manifest_path}")
+    print(f"Repository provenance manifest: {public_path}")
     if failures:
         print(f"{len(failures)} required material acquisition(s) failed.")
         return 1
