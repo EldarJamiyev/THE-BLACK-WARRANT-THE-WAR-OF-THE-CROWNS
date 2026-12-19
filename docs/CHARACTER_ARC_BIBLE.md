@@ -523,3 +523,28 @@ Kerran remains burdened by the private working copy he retained outside the offi
 
 ### Interlocking scene contract
 The nine viewpoints show how a maintenance commission can be experienced differently by those who authorise, manufacture, inspect, move, weigh, muster, record and review its components. No one character owns the whole truth. Future scenes must preserve distinct remits, knowledge routes and the unresolved matters listed in the cycle's continuity ledger.
+
+
+## Supplementary Character Story Cycle XXXII — The Space Between Two Queens
+
+The six-scene Valedorn cycle deepens six existing characters through the same pre-campaign court environment while preserving separate viewpoints and motives.
+
+### Queen Isolde Valemont — incumbent authority without certainty
+Isolde's ceremony is both a governing tool and a defence against being treated as a temporary occupant of the Lion Seat. She understands that Elenora's maternal fear is legitimate without accepting Elenora's choices as automatically wise. Her ambition is not reduced to vanity: she wants an office capable of protecting the people whose lives depend on it. Keep the difference between public legitimacy, possession of the palace and lawful recognition visible.
+
+### Queen Dowager Elenora Valemont — protection, relevance and maternal control
+Elenora's love for Edric is genuine. Her fear of being displaced after Aldric's death can intensify her need to curate the counsel her son receives. She must be capable of noticing the difference between a danger she can demonstrate and one she fears. Do not turn her into a secretly disloyal mother; her refusal to betray Edric's hereditary claim remains fixed.
+
+### Prince Edric Aldricson — a person beneath the hereditary claim
+Edric wants his father's confidence and his own judgement to be taken seriously. His desire for recognition as a person is not a retreat from his claim. He can respect Isolde's actual responsibilities, recognise Maerwynn's dignity and still maintain his own position. Do not authenticate the Last Testament or decide his response to the strongest argument against his claim.
+
+### Lady Maerwynn Solmere — courtesy without surrender
+Maerwynn can recognise the humanity and institutional skill of rivals without yielding her own claim. Her restraint is not passivity: she refuses to turn a greeting, seating arrangement or rumour into evidence. Preserve the unknown genealogy and the unresolved provenance and legal effect of the elder-branch charter.
+
+### Lady Mirena Vaust — useful intelligence without manufactured certainty
+Mirena's central temptation is to make herself indispensable by supplying an answer more conclusive than the source permits. Her family lesson about privacy remains active in her professional life. She must distinguish observation, source interpretation and assessment; source protection is not a licence to injure unnamed people through unqualified reporting.
+
+### Lord Chamberlain Othric Pell — protocol as a human instrument
+Othric understands how a room can make people welcome, small, visible or excluded. He protects ceremonial order without treating it as law, intelligence or adjudication. His sensitivity to exclusion should create concrete attention to the guest and servant alike, not an all-powerful chamberlain.
+
+**Scene mandate:** use meals, quiet rooms, the small courtesies of court, pauses, remembered domestic objects and imperfect conversations. Do not repeat the same report/audit/correction scene engine for all six. Let each character have a different emotional defence and a different way of avoiding a direct answer.

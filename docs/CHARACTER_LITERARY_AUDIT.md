@@ -327,3 +327,15 @@ The four supplementary family histories are authored supporting figures rather t
 - No runtime character, family NPC, relationship value, campaign memory, route, resource total, contract deployment, court finding, vote, betrayal or unresolved campaign outcome was added or changed.
 
 **Evidence boundary:** The new file establishes a bounded set of authored pre-campaign scenes. Route and regression assertions establish discoverability and structural integration, not a claim that the entire cognitive cast has equal viewpoint coverage or that comparative literary superiority has been proven. Local Node validation remains required before a passing result can be claimed.
+
+
+## 19 December 2026 — Valedorn court character deepening, Story Cycle XXXII
+
+- Added [Volume XXXII — The Space Between Two Queens](../manuscript/character-development/expanded-journeys/32-the-space-between-two-queens.md), six third-person-limited pre-campaign scenes for Isolde Valemont, Elenora Valemont, Edric Aldricson, Maerwynn Solmere, Mirena Vaust and Othric Pell.
+- The cycle expands the incumbent Queen's relationship to ceremony, the Dowager's fear of political irrelevance beneath maternal protection, Edric's desire to be heard as a person as well as a claimant, Maerwynn's courtesy without surrender, Mirena's temptation to manufacture certainty and Othric's sensitivity to exclusion.
+- Updated the Arc Bible, Relationship Matrix and Voice Guide with each character's dramatic pressure, relationship boundaries and distinctive attention/rhythm.
+- Routed the author-only cycle through the six existing character dossiers. The new prose is not copied into NPC dialogue prompts, private memory, public knowledge or numerical relationship state.
+- Added regression coverage for all six routes, third-person-limited sections, private-history isolation and unresolved succession/evidence boundaries.
+- No runtime identities, relationships, numeric state, secret holders, campaign events, votes, legal findings, treaty, alliance, betrayal, arrest or player outcome were added or changed. The Last Testament and Maerwynn's charter remain unresolved.
+
+**Editorial boundary:** The cycle expands six existing characters through ordinary court interaction rather than adding a new archetype or copying a Game of Thrones plot. Structural checks establish route and continuity integrity, not a claim of literary superiority. Scene-level review and campaign play remain necessary.
