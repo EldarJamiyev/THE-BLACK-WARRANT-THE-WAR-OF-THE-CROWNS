@@ -30,6 +30,7 @@ import { VANE_GARAMOV_CHARACTER } from '../persistent-npc-memory.js';
 import { DEEP_REACH_MAP_LOCATION, KORVIN_VARGA_CHARACTER } from '../deep-reach.js';
 import { buildLocalAuthorityCharacter } from '../npc-brain.js';
 import { getCharacterLiteraryProfile } from '../character-literary-canon.js';
+import { buildCharacterDossierNarrative, buildLocationDossierNarrative } from '../dossier-narrative-weave.js';
 import { ROUTE_EDGES } from '../province-graph.js';
 import { getDefaultExpandedWorld } from '../world-expansion.js';
 import {
@@ -1361,6 +1362,7 @@ export function selectCharacterDossier(sim, characterId) {
       ? agent.goalStack.map(g => ({ id: g.id, label: g.label, weight: g.weight, priority: g.priority }))
       : unavailable('No autonomous ambition stack registered.');
 
+    const literaryProfile = getCharacterLiteraryProfile(character.id);
     const storySections = {
       biography: {
         summary: summaryText || 'No extended biographical entry is archived for this figure yet.',
@@ -1459,6 +1461,19 @@ export function selectCharacterDossier(sim, characterId) {
       }
       : unavailable('No daily life record available yet.');
 
+    storySections.biography.narrative = buildCharacterDossierNarrative({
+      character,
+      literaryProfile,
+      summary: summaryText,
+      polityName: pol?.name || 'Independent',
+      locationName: currentLocNode?.name || loc?.name || 'Uncharted Seat',
+      relationships,
+      ambitions: Array.isArray(ambitions) ? ambitions : [],
+      dailySchedule: characterLife?.available === false ? [] : (characterLife?.dailySchedule || []),
+      characterLife,
+      matchedCards
+    });
+
     return {
       available: true,
       id: character.id,
@@ -1476,7 +1491,7 @@ export function selectCharacterDossier(sim, characterId) {
       lifeChronology: character.lifeChronology || character.biography?.chronology || null,
       voiceProfile,
       cognitiveIdentity,
-      literaryProfile: getCharacterLiteraryProfile(character.id),
+      literaryProfile,
       characterLife,
       commitments: {
         activePromises,
@@ -2559,6 +2574,29 @@ export function selectLocationDossier(sim, locationId) {
         tradeCorridors
       }
     };
+
+    storySections.overview.narrative = buildLocationDossierNarrative({
+      location: { ...settlement, isCanonical, description: overviewText },
+      polityName: pol.name,
+      regionName: adminRegion?.name || settlement.region || pol.name,
+      countyName: adminCounty?.name || '',
+      roleEmphasis,
+      presentCharacters,
+      seatedHouses,
+      localInstitutions,
+      forces,
+      connections,
+      tradeCorridors,
+      linkedEvents,
+      conditions: livingSt ? {
+        available: true,
+        unrest: Math.round(livingSt.unrest ?? 0),
+        scarcityLevel: Math.round(livingSt.scarcityLevel ?? 0),
+        garrisonReadiness: Math.round(livingSt.garrisonReadiness ?? 80)
+      } : { available: false },
+      marketAccessPct: regMarket,
+      regionalStabilityPct: regStability
+    });
 
     const resources = Array.isArray(settlement.resources) ? [...settlement.resources] : [];
     const playerHere = s?.logistics?.playerParty?.locationId === settlement.id;
