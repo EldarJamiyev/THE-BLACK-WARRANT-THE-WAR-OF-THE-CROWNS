@@ -43,10 +43,7 @@ from blender_studio_lib import (
 
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, '..'))
 OUT_DIR = os.path.join(ROOT_DIR, 'assets', 'sprites', 'seats', 'landmarks')
-SCRATCH_DIR = os.environ.get(
-    'BW_SCRATCH_DIR',
-    r'C:\Users\eldar\.gemini\antigravity\brain\6ffab12f-0e6b-462a-b9b1-fd00cad77595\scratch'
-)
+SCRATCH_DIR = os.environ.get('BW_SCRATCH_DIR', os.path.join(ROOT_DIR, 'scratch'))
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(SCRATCH_DIR, exist_ok=True)
 

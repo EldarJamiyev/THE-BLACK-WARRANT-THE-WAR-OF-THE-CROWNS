@@ -9,20 +9,20 @@
       "license": "CC0",
       "maps": {
         "diff": {
-          "path": "textures-2d/alpine_rock/diff.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/rock_06/rock_06_diff_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 32792303,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/alpine_rock/diff.png"
         },
         "nor_gl": {
-          "path": "textures-2d/alpine_rock/nor_gl.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/rock_06/rock_06_nor_gl_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 24429085,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/alpine_rock/nor_gl.png"
         }
       }
     },
@@ -32,20 +32,20 @@
       "license": "CC0",
       "maps": {
         "diff": {
-          "path": "textures-2d/meadow_grass/diff.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/aerial_grass_rock/aerial_grass_rock_diff_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 98214149,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/meadow_grass/diff.png"
         },
         "nor_gl": {
-          "path": "textures-2d/meadow_grass/nor_gl.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/aerial_grass_rock/aerial_grass_rock_nor_gl_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 102797112,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/meadow_grass/nor_gl.png"
         }
       }
     },
@@ -55,20 +55,20 @@
       "license": "CC0",
       "maps": {
         "diff": {
-          "path": "textures-2d/forest_floor/diff.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/forrest_ground_01/forrest_ground_01_diff_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 102458993,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/forest_floor/diff.png"
         },
         "nor_gl": {
-          "path": "textures-2d/forest_floor/nor_gl.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/forrest_ground_01/forrest_ground_01_nor_gl_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 105711162,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/forest_floor/nor_gl.png"
         }
       }
     },
@@ -78,20 +78,20 @@
       "license": "CC0",
       "maps": {
         "diff": {
-          "path": "textures-2d/marsh_mud/diff.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/aerial_mud_1/aerial_mud_1_diff_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 33261556,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/marsh_mud/diff.png"
         },
         "nor_gl": {
-          "path": "textures-2d/marsh_mud/nor_gl.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/aerial_mud_1/aerial_mud_1_nor_gl_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 25733358,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/marsh_mud/nor_gl.png"
         }
       }
     },
@@ -101,20 +101,20 @@
       "license": "CC0",
       "maps": {
         "diff": {
-          "path": "textures-2d/steppe_sand/diff.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/sand_01/sand_01_diff_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 99094006,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/steppe_sand/diff.png"
         },
         "nor_gl": {
-          "path": "textures-2d/steppe_sand/nor_gl.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/sand_01/sand_01_nor_gl_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 84001062,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/steppe_sand/nor_gl.png"
         }
       }
     },
@@ -124,20 +124,20 @@
       "license": "CC0",
       "maps": {
         "diff": {
-          "path": "textures-2d/alpine_snow/diff.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_02/snow_02_diff_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 19466528,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/alpine_snow/diff.png"
         },
         "nor_gl": {
-          "path": "textures-2d/alpine_snow/nor_gl.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_02/snow_02_nor_gl_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 34244190,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/alpine_snow/nor_gl.png"
         }
       }
     },
@@ -147,22 +147,23 @@
       "license": "CC0",
       "maps": {
         "diff": {
-          "path": "textures-2d/imperial_cobble/diff.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/cobblestone_floor_08/cobblestone_floor_08_diff_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 27535490,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/imperial_cobble/diff.png"
         },
         "nor_gl": {
-          "path": "textures-2d/imperial_cobble/nor_gl.png",
           "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/cobblestone_floor_08/cobblestone_floor_08_nor_gl_4k.png",
           "resolution": "4k",
           "format": "png",
           "bytes": 31988323,
-          "imageValidated": true
+          "imageValidated": true,
+          "cachePath": "textures-2d/imperial_cobble/nor_gl.png"
         }
       }
     }
-  }
+  },
+  "cacheRoot": "scratch/pbr-cache (override with BW_PBR_CACHE)"
 }

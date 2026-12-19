@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+<title id="title">Ser Tristan Valehart — Keeper of the Stables</title><desc id="desc">Waist-up illustrated portrait of a weathered stablemaster in a dark leather riding coat, with a horse and stable lantern behind him.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#514133"/><stop offset=".52" stop-color="#29251f"/><stop offset="1" stop-color="#100f0d"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#d39b51" stop-opacity=".4"/><stop offset="1" stop-color="#d39b51" stop-opacity="0"/></radialGradient>
+ <linearGradient id="coat" x2="1" y2="1"><stop stop-color="#72513a"/><stop offset=".55" stop-color="#423226"/><stop offset="1" stop-color="#211c18"/></linearGradient>
+ <linearGradient id="skin" x2="1" y2="1"><stop stop-color="#e5bd99"/><stop offset=".55" stop-color="#b98262"/><stop offset="1" stop-color="#78503e"/></linearGradient>
+ <linearGradient id="hair" x2="0" y2="1"><stop stop-color="#68452e"/><stop offset="1" stop-color="#2c211b"/></linearGradient>
+ <linearGradient id="horse" x2="1" y2="1"><stop stop-color="#876044"/><stop offset=".6" stop-color="#4b3022"/><stop offset="1" stop-color="#241a16"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<rect width="900" height="1200" fill="url(#bg)"/><ellipse cx="455" cy="420" rx="430" ry="470" fill="url(#glow)"/>
+<path d="M72 0V1200M828 0V1200" stroke="#c0945e" stroke-opacity=".35" stroke-width="5"/>
+<!-- stable timber and lantern -->
+<path d="M80 210L450 35L820 210V760H80Z" fill="#171613" opacity=".45" stroke="#9b7147" stroke-width="8"/>
+<path d="M90 300H810M90 680H810M180 230V760M720 230V760" stroke="#9a744c" stroke-opacity=".7" stroke-width="15"/>
+<path d="M692 170H770L785 230L770 302H692L677 230Z" fill="#29231b" stroke="#d0a15e" stroke-width="8"/>
+<path d="M710 198H750L761 229L750 273H710L699 229Z" fill="#e4ad5e" opacity=".65"/>
+<!-- horse head silhouette -->
+<path d="M115 600Q98 458 205 360Q270 280 338 332Q383 365 366 434Q345 490 307 523L300 678L245 718L201 650Q150 645 115 600Z" fill="url(#horse)" stroke="#a17a51" stroke-width="6" opacity=".78"/>
+<path d="M205 362L164 255L244 314L282 280L304 367" fill="#503424" stroke="#a17a51" stroke-width="7"/>
+<path d="M166 488Q211 448 255 466" fill="none" stroke="#201812" stroke-width="10"/>
+<circle cx="272" cy="444" r="10" fill="#d8ad6d"/>
+<path d="M186 575Q243 609 314 563" stroke="#211812" stroke-width="16" fill="none"/>
+<!-- subject -->
+<ellipse cx="485" cy="1076" rx="295" ry="67" fill="#000" opacity=".55" filter="url(#shadow)"/>
+<path d="M170 1200Q188 900 272 795Q330 733 396 720H504Q570 733 628 795Q712 900 730 1200Z" fill="url(#coat)" stroke="#b08a5b" stroke-width="7"/>
+<path d="M365 744L450 858L535 744L575 1200H325Z" fill="#c6ad86"/>
+<path d="M392 766L450 870L508 766L483 1200H417Z" fill="#4c392a" stroke="#b58a56" stroke-width="5"/>
+<path d="M388 688H512L522 803Q450 852 378 803Z" fill="url(#skin)"/>
+<ellipse cx="344" cy="478" rx="30" ry="60" fill="#a97355"/><ellipse cx="556" cy="478" rx="30" ry="60" fill="#a97355"/>
+<path d="M319 335Q342 198 450 188Q560 194 581 336L565 533Q544 659 450 694Q356 659 334 533Z" fill="url(#skin)" stroke="#593e30" stroke-width="5"/>
+<!-- dark auburn hair -->
+<path d="M311 436Q289 277 384 205Q454 160 526 202Q618 255 590 449L557 367Q528 295 451 284Q374 287 340 373Z" fill="url(#hair)" stroke="#30231d" stroke-width="5"/>
+<path d="M333 301Q367 210 450 206Q528 208 570 300Q512 275 457 281Q384 267 333 301Z" fill="#785035" opacity=".8"/>
+<path d="M345 563Q369 689 450 710Q532 689 555 563Q542 752 450 770Q358 752 345 563Z" fill="#5a3c2d"/>
+<path d="M379 628Q450 675 521 628" fill="none" stroke="#b38a65" stroke-width="10" stroke-linecap="round"/>
+<!-- face -->
+<path d="M365 448Q393 428 425 449M475 449Q507 428 535 448" fill="none" stroke="#5f4131" stroke-width="10" stroke-linecap="round"/>
+<path d="M367 481Q395 469 423 481M477 481Q505 469 533 481" fill="none" stroke="#302720" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="400" cy="480" rx="7" ry="5" fill="#d7c9a5"/><ellipse cx="506" cy="480" rx="7" ry="5" fill="#d7c9a5"/>
+<path d="M452 489L432 557Q450 569 469 557" stroke="#875d47" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M409 612Q450 624 491 612" stroke="#4e3028" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M378 598Q392 676 450 684Q508 676 522 598Q505 710 450 720Q395 710 378 598Z" fill="#604332" opacity=".9"/>
+<!-- leather harness & reins -->
+<path d="M222 850Q335 918 444 1002" stroke="#bb955f" stroke-width="18" fill="none"/>
+<path d="M242 842Q350 910 458 996" stroke="#241a14" stroke-width="5" fill="none"/>
+<circle cx="311" cy="891" r="24" fill="#b58a52" stroke="#e0bf81" stroke-width="6"/>
+<path d="M310 915V958L342 984" fill="none" stroke="#d0a76a" stroke-width="7"/>
+<!-- curry comb -->
+<path d="M590 922Q662 885 713 930L697 1039Q636 1076 583 1023Z" fill="#533d2d" stroke="#b68a53" stroke-width="7"/>
+<path d="M610 942L685 1006M602 974L679 1036M644 924L710 984" stroke="#d0ae75" stroke-width="5"/>
+<rect x="74" y="72" width="752" height="1056" rx="12" fill="none" stroke="#c6a56d" stroke-opacity=".65" stroke-width="5"/>
+</svg>

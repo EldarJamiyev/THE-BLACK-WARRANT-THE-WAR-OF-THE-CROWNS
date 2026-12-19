@@ -60,7 +60,7 @@
 | **The Black Banner** | 1,000 sworn members · 200 active central cadre at campaign opening |
 | **World manifest** | 24,000 location records · 16,384 × 8,192 world field · 512 chunks (32 × 16) |
 | **Structured canon** | 10 constitutional core cards + 1,015 extended cards = **1,025 Story Cards** |
-| **Character simulation** | 110 registered cognitive profiles · 40 autonomous Living Realm agents |
+| **Character simulation** | 119 registered profiles (cognitive NPCs) · 40 autonomous Living Realm agents |
 | **Visual library** | 240 original artwork records · 77 derived WebP variants · 119 of 120 canonical settlements with dedicated plates |
 | **The chronicle** | 18 pre-game chapters across six parts; the novel ends at the campaign's opening crisis |
 
@@ -171,6 +171,7 @@ npm run verify:e2e
 - [AI Context Index](./AI_CONTEXT_INDEX.md) — token-efficient source map, canon precedence, skills and verification workflow.
 - [AGENTS.md](./AGENTS.md) — binding engineering invariants, canon requirements and delivery gates.
 - [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) — authoritative Eldar, House Garamov and Black Banner canon.
+- [Garamov Household Administration](./docs/GARAMOV_HOUSEHOLD_ADMINISTRATION.md) — consolidated domestic offices, unnamed service groups and protected jurisdiction boundaries.
 - [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) — continental geography, political order and strategic reference.
 - [Manuscript index and standards](./manuscript/README.md) — manuscript structure, chronology and narrative requirements.
 - [Story Card bridge](./game/story-card-bridge.js) — static card indexing, retrieval and chunking.

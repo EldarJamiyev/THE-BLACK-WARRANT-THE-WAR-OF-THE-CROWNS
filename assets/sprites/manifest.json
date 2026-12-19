@@ -1,93 +1,882 @@
 {
-  "version": "3.0.0",
+  "version": "4.0.0",
+  "catalogGenerator": "scripts/build-2d-asset-catalogs.py",
   "sprites": {
-    "mountain-peak": {
-      "id": "mountain-peak",
-      "svg": "assets/sprites/mountain-peak.svg"
-    },
-    "mountain-ridge": {
-      "id": "mountain-ridge",
-      "svg": "assets/sprites/mountain-ridge.svg"
-    },
-    "pine-cluster": {
-      "id": "pine-cluster",
-      "svg": "assets/sprites/pine-cluster.svg"
-    },
-    "citadel-keep": {
-      "id": "citadel-keep",
-      "svg": "assets/sprites/citadel-keep.svg"
-    },
-    "watchtower": {
-      "id": "watchtower",
-      "svg": "assets/sprites/watchtower.svg"
-    },
-    "stone-bridge": {
-      "id": "stone-bridge",
-      "svg": "assets/sprites/stone-bridge.svg"
-    },
-    "mine-wheel": {
-      "id": "mine-wheel",
-      "svg": "assets/sprites/mine-wheel.svg"
-    },
-    "granary-mill": {
-      "id": "granary-mill",
-      "svg": "assets/sprites/granary-mill.svg"
-    },
-    "harbor-anchor": {
-      "id": "harbor-anchor",
-      "svg": "assets/sprites/harbor-anchor.svg"
-    },
     "ancient-ruin": {
       "id": "ancient-ruin",
-      "svg": "assets/sprites/ancient-ruin.svg"
+      "svg": "assets/sprites/ancient-ruin.svg",
+      "sha256": "5f4351c459558b063f4eaebd2f5efc22bb84f6f6af17afb9ad3dbc34f2a44524"
     },
     "boundary-pillar": {
       "id": "boundary-pillar",
-      "svg": "assets/sprites/boundary-pillar.svg"
+      "svg": "assets/sprites/boundary-pillar.svg",
+      "sha256": "62544adc606652981700068d63ad79ba7987d643b14087897f6f743746ca9d80"
     },
-    "compass-rose": {
-      "id": "compass-rose",
-      "svg": "assets/sprites/compass-rose.svg"
-    },
-    "weapon-nightfall": {
-      "id": "weapon-nightfall",
-      "svg": "assets/sprites/weapon-nightfall.svg"
-    },
-    "outfit-war-harness": {
-      "id": "outfit-war-harness",
-      "svg": "assets/sprites/outfit-war-harness.svg"
-    },
-    "outfit-court-regalia": {
-      "id": "outfit-court-regalia",
-      "svg": "assets/sprites/outfit-court-regalia.svg"
-    },
-    "outfit-winter-cloak": {
-      "id": "outfit-winter-cloak",
-      "svg": "assets/sprites/outfit-winter-cloak.svg"
+    "citadel-keep": {
+      "id": "citadel-keep",
+      "svg": "assets/sprites/citadel-keep.svg",
+      "sha256": "ac97a946116c8a95d8bf332055c05527c9d2382805999601b9d3dfe80a82d81f"
     },
     "commodity-grain": {
       "id": "commodity-grain",
-      "svg": "assets/sprites/commodity-grain.svg"
-    },
-    "commodity-steel": {
-      "id": "commodity-steel",
-      "svg": "assets/sprites/commodity-steel.svg"
-    },
-    "commodity-silver": {
-      "id": "commodity-silver",
-      "svg": "assets/sprites/commodity-silver.svg"
-    },
-    "commodity-timber": {
-      "id": "commodity-timber",
-      "svg": "assets/sprites/commodity-timber.svg"
+      "svg": "assets/sprites/commodity-grain.svg",
+      "sha256": "34c227fb52103a0c8a0e728df26164bcc0eafbae2d6f2a8de958ed155153f17c"
     },
     "commodity-horses": {
       "id": "commodity-horses",
-      "svg": "assets/sprites/commodity-horses.svg"
+      "svg": "assets/sprites/commodity-horses.svg",
+      "sha256": "7c6171e794c7987c7b6d83d6ea633e31e85f7eeee1b8e79ed861569f63fc92f9"
     },
     "commodity-salt": {
       "id": "commodity-salt",
-      "svg": "assets/sprites/commodity-salt.svg"
+      "svg": "assets/sprites/commodity-salt.svg",
+      "sha256": "5e25c26463908fd4ca60776bd940964952a7139a8b5f50e443064d9265e16ee5"
+    },
+    "commodity-silver": {
+      "id": "commodity-silver",
+      "svg": "assets/sprites/commodity-silver.svg",
+      "sha256": "47c171aa21f870f4bddc4a35fc03746093ce38f124064f3fd0ed0ed3aec08715"
+    },
+    "commodity-steel": {
+      "id": "commodity-steel",
+      "svg": "assets/sprites/commodity-steel.svg",
+      "sha256": "fce424a6d33aacc50233eca471afcf91d5df0b45a6eaf68bfc8ab1e4932702d7"
+    },
+    "commodity-timber": {
+      "id": "commodity-timber",
+      "svg": "assets/sprites/commodity-timber.svg",
+      "sha256": "58ee2c804b77ddcef27979ad3a073fde2924550a50c877ec230dd29f423bb162"
+    },
+    "compass-rose": {
+      "id": "compass-rose",
+      "svg": "assets/sprites/compass-rose.svg",
+      "sha256": "ffb1114d59bc90829651e1417b655c81a22af282133c9c09dab0a0ddd6a42b9d"
+    },
+    "granary-mill": {
+      "id": "granary-mill",
+      "svg": "assets/sprites/granary-mill.svg",
+      "sha256": "bc66e12cba754d86cb949993f59da2a3a4bc1a684426e20343815c8da88276a6"
+    },
+    "harbor-anchor": {
+      "id": "harbor-anchor",
+      "svg": "assets/sprites/harbor-anchor.svg",
+      "sha256": "31d36db9bd00f8ced3b905ca82785832b4cd2ad5856f0e9d5b4ea31caf3293b8"
+    },
+    "mine-wheel": {
+      "id": "mine-wheel",
+      "svg": "assets/sprites/mine-wheel.svg",
+      "sha256": "283d044afc241825be6b8db4b71fcf483892f91edb40ba97d172758fc80c4e41"
+    },
+    "mountain-peak": {
+      "id": "mountain-peak",
+      "svg": "assets/sprites/mountain-peak.svg",
+      "sha256": "e52e1254323828ffed5b56c72bb8bcf83ed4538107768a531729222e0f626702"
+    },
+    "mountain-ridge": {
+      "id": "mountain-ridge",
+      "svg": "assets/sprites/mountain-ridge.svg",
+      "sha256": "e92a7bfe51d9861b2a68396b6d86adfda8374fee96ce783e5ccf30ed7d9de160"
+    },
+    "outfit-court-regalia": {
+      "id": "outfit-court-regalia",
+      "svg": "assets/sprites/outfit-court-regalia.svg",
+      "sha256": "66b19d3ea489cb93705acbc9379ce8aa145c68b5b102ae1a90eb858ea214780b"
+    },
+    "outfit-war-harness": {
+      "id": "outfit-war-harness",
+      "svg": "assets/sprites/outfit-war-harness.svg",
+      "sha256": "ff70eaf0cf984707019e24e5a290762b2959a8692ca5cbcef43f6394622b60e7"
+    },
+    "outfit-winter-cloak": {
+      "id": "outfit-winter-cloak",
+      "svg": "assets/sprites/outfit-winter-cloak.svg",
+      "sha256": "af1002e993de17dc47a8d631792f0810f39663d5b9048c36a2d02f82ee076cf0"
+    },
+    "pine-cluster": {
+      "id": "pine-cluster",
+      "svg": "assets/sprites/pine-cluster.svg",
+      "sha256": "6195ef4c54f953b6b3f8da8e0390ea798a4e3f00daf7050f5f8c364215e420b9"
+    },
+    "stone-bridge": {
+      "id": "stone-bridge",
+      "svg": "assets/sprites/stone-bridge.svg",
+      "sha256": "0bf5b80b0cc45b9dd0f1be30b04e0cfae4e1e6a58562367cd265d3c1fd75d620"
+    },
+    "watchtower": {
+      "id": "watchtower",
+      "svg": "assets/sprites/watchtower.svg",
+      "sha256": "9ee7a2b51f665c22738cce34467420a3a5493932900c8683bd6f20a2e50f0129"
+    },
+    "weapon-nightfall": {
+      "id": "weapon-nightfall",
+      "svg": "assets/sprites/weapon-nightfall.svg",
+      "sha256": "36c2d77e6e9637731752dd00b7993f193eea9e7592ea6498c4ae74c682b909f0"
+    }
+  },
+  "images": {
+    "black-banner-wax-seal": {
+      "id": "black-banner-wax-seal",
+      "image": "assets/sprites/black-banner-wax-seal.png",
+      "sha256": "2e182d99dfd7b94b0a8297c6d5a20bacba0a5951f463c22053cb4a6d0c77e139"
+    }
+  },
+  "collections": {
+    "architectural": {
+      "path": "assets/sprites/architectural/",
+      "manifest": null,
+      "assetCount": 17,
+      "assets": [
+        {
+          "path": "assets/sprites/architectural/alpine-pass-fort.png",
+          "bytes": 318317,
+          "sha256": "49529134bca66823c34abca24be3ae7f410e78191aca9745c434110ac3922a15",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/ancient-ruin.png",
+          "bytes": 304566,
+          "sha256": "7e3ad8b5040afcc291dc6cf11edab1957030d13df4bb5c974dcc4bea53f70e2a",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/army-banner.png",
+          "bytes": 175036,
+          "sha256": "646bf3645fef5f58bd1ced1a9dff99de6fbcac8fd318968efe77cdd192f4ae5e",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/blackthorne-keep.png",
+          "bytes": 257445,
+          "sha256": "ebda45d0652e98c87a9452810dee4b22d19d1a7352c4fafc6047909c6c06fbba",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/boundary-pillar.png",
+          "bytes": 205722,
+          "sha256": "4722d66dab23d73f0337b5e17ea250d7391eb03d90e404dc71f75a95a7495d3d",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/coastal-fortress.png",
+          "bytes": 298543,
+          "sha256": "3fde0ee6120e95dd7fd2cf8490e63347457161ee7cb28c12f3c9c67178c3fe68",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/courier-rider.png",
+          "bytes": 234258,
+          "sha256": "ca979d54fea6ba18de310fe6305b38b119ca4e2e6d66391f57c761036f7b99b1",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/estate-village.png",
+          "bytes": 325554,
+          "sha256": "0c9cdca8722415c9f170708eab6fec357d90e73c6c563192cdb4e4a2cce73fdd",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/fortress-crossing.png",
+          "bytes": 252362,
+          "sha256": "93076b50c0630dcd2b2f266d2a0fb3d782f5fedb0fb4a9070a5c73b96a4d2c6c",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/harbor-port.png",
+          "bytes": 273211,
+          "sha256": "eedf86ac1bc7d39db9702bba44660d3e7283a0dd7e4ea1674056fa2d845afeff",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/imperial-capital.png",
+          "bytes": 310733,
+          "sha256": "683ca1e1fba0b14936f0f05cc09d0f9e37b8821fc17008a53ec7a480ca43b476",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/river-port.png",
+          "bytes": 255714,
+          "sha256": "95f93bcf3f7b549ac3567838d0a8e5fff00e27f6334223d427bac3fac11e7aed",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/steppe-ordu.png",
+          "bytes": 278552,
+          "sha256": "a8b3d2cc5f6cdfdabdfd900db6c29013adf98ad5061bdcff69dbae7dfa33560e",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/stone-bridge.png",
+          "bytes": 267466,
+          "sha256": "04acb4f509ac15956488f75355cd42f4f5927817d89b612fbf09076764229777",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/walled-citadel-sprawl.png",
+          "bytes": 278954,
+          "sha256": "fc4131a016a2dab8d780aeb126d367a65c453af5b0ebab3834cb02eb07341ee8",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/walled-city.png",
+          "bytes": 301239,
+          "sha256": "0e84e5183b1ed89abffaa05aff43dd6809d11e9208683ff8f5a2464595168bdf",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/architectural/watchtower.png",
+          "bytes": 253007,
+          "sha256": "e84052a27d87662b976179bbd67c4c73c45023f46ae00a2b8bb9043286cde742",
+          "width": 512,
+          "height": 512,
+          "format": "PNG",
+          "alpha": true
+        }
+      ]
+    },
+    "props": {
+      "path": "assets/sprites/props/",
+      "manifest": null,
+      "assetCount": 15,
+      "assets": [
+        {
+          "path": "assets/sprites/props/alpine-crag.png",
+          "bytes": 61451,
+          "sha256": "6bbab2533f9d33b9a03e6e024ccdc72ff9026d5ceb14cfdbce5a2bfdc5f9f04c",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/farmland-plots.png",
+          "bytes": 58703,
+          "sha256": "4f70d31f9c6f6732c27e49a3a013fd9872c6bf010e7e2ccfe2a614381c81509c",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/frontier/basalt-boundary-pillar.webp",
+          "bytes": 12818,
+          "sha256": "35a6df6ef77c9d29345eb40c9788ae2538d4119d750ba8897e131d0a63f0f0fa",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/frontier/black-pine-bough.webp",
+          "bytes": 11004,
+          "sha256": "884a3f0014c9734590dba3266185c3c67d696bdc35d357d9c3f1ce381292220b",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/frontier/frontier-cairn-cluster.webp",
+          "bytes": 10808,
+          "sha256": "0b1f46ee35399c5267862957956df38967ca261f7963059cc8db94cab6f002a0",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/frontier/watch-brazier-heather.webp",
+          "bytes": 10348,
+          "sha256": "92300c0958aa08215560333051b3d861a062ca66ea4fca0ce1984933377e060a",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/hamlet-village.png",
+          "bytes": 58530,
+          "sha256": "af57f3b2d5fc45e8aa677288b136fb36cef69330b970b1dfd742e44576699c7a",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/marsh-reeds.png",
+          "bytes": 51309,
+          "sha256": "d280efa63fb140b93613e67865bcd71533be97c928cd5259c2f753f3061f418a",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/merchant-ship.png",
+          "bytes": 51665,
+          "sha256": "8d02ed52449ded3f3465435a6f6fee49856b0b759cb20398dd20f86d59d5ade0",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/mine-camp.png",
+          "bytes": 58838,
+          "sha256": "4b58ac63a5a844f10a3d61cee34b1365b571ce400a2cf544a9ba64654f5b5dd9",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/oak-forest.png",
+          "bytes": 64159,
+          "sha256": "b1b1f01280912246142f3458ffcb90b1728c1da07b4ea5bcd652745414917961",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/pine-dense.png",
+          "bytes": 65059,
+          "sha256": "0ce88fd707b908b2b04ef351402457415875a996e55af49ade2f502bbd7a2329",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/pine-snow.png",
+          "bytes": 66064,
+          "sha256": "dfdd5626e1087e576c874a95d55f9db8ada9ecfd153626f22763217456ac80a5",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/river-barge.png",
+          "bytes": 37211,
+          "sha256": "3c74ceec0a20a52072d0b3b49b47601a249253ae72c9fa16e435b290a7241e76",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/props/trade-wagon.png",
+          "bytes": 47428,
+          "sha256": "c3080e56e7ed520cf495f2d314399e99cc55e4decd9d473fc28ec7f452d9fdfa",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        }
+      ]
+    },
+    "seats": {
+      "path": "assets/sprites/seats/",
+      "manifest": "assets/sprites/seats/manifest.json",
+      "assetCount": 39,
+      "assets": [
+        {
+          "path": "assets/sprites/seats/aurevannis.png",
+          "bytes": 93015,
+          "sha256": "e534b9b7a5af3639d90fed070a2d7c173708ffde033a5ee9c00186f0de8972bc",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/aurevannis.webp",
+          "bytes": 58546,
+          "sha256": "700014cb969b556179182e55d4fe361707b5dc8fef1f1439b60331cc81a8aec9",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/blackthorne-keep-winter.webp",
+          "bytes": 47376,
+          "sha256": "7f8ed083a31e0fb2d6bd5339fff2a1f1bf3ba14da567f1dd08f27a6d48a8c06b",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/blackthorne-keep.png",
+          "bytes": 92767,
+          "sha256": "28aa9864a1e2ac5e400bbefa038e664f5816d556ce8b5165f8a26ca961177eec",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/blackthorne-keep.webp",
+          "bytes": 45724,
+          "sha256": "2ef15ba8f32a0a1ae5e4d5bfcf36925d092169fad24a929980fabbaa6ced091e",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/falcrest-winter.webp",
+          "bytes": 48860,
+          "sha256": "7faa4c50189c8f9b2a05b65e1474b234b30978e4b9c0bb46473746e012e0ba7a",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/falcrest.png",
+          "bytes": 85260,
+          "sha256": "5b1c8a2c9ff770fdefa24c183b9cd4a08252306418e6fa7ff74312182b93e2ea",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/falcrest.webp",
+          "bytes": 48808,
+          "sha256": "d76aeff35c8c3d15f0fd2029879be335e2a4c5be47dc944bbf7274b61aa0bdee",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/frostgate-citadel-winter.webp",
+          "bytes": 48866,
+          "sha256": "5cc7443af621cfb3443f112a80c01330e63f7d7033d63b8fbfb676317963034a",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/frostgate-citadel.png",
+          "bytes": 92381,
+          "sha256": "8ff37d397013a035f0b6943783658103a93d3d2983d56caa2004f0f0b1af90c0",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/frostgate-citadel.webp",
+          "bytes": 48734,
+          "sha256": "018482596d5bcebab451b67265edb15556d7e113cb30aa8406bf77ab23fbce7f",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/hollow-crown-citadel-winter.webp",
+          "bytes": 54328,
+          "sha256": "11328a96ebcbad02dc0a4c9cd390090be7a20ba7ff5253f9b43919359162e3e0",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/hollow-crown-citadel.png",
+          "bytes": 87318,
+          "sha256": "379046be3125e16f9a58783a36a3d89e85ba8a36f383a456ec15dbc2308c20fa",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/hollow-crown-citadel.webp",
+          "bytes": 51852,
+          "sha256": "8d89a621f5eadc0c18b518f16907cb517afc0af5d0f9142c4a6d9774e36da3dd",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/krakens-reach.png",
+          "bytes": 80111,
+          "sha256": "75017eaefc3df8acc010065c433ef9ade59e014001fd694942fc37829960775c",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/krakens-reach.webp",
+          "bytes": 47760,
+          "sha256": "14f37658fb71ea887b405aaae276d35be7a3cc2c4fc2b800e12ccde887dcb221",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/landmarks/ashen-stair-fort.webp",
+          "bytes": 39716,
+          "sha256": "dca6298636a87407d231df5eb6db472230a564517ef24d8d4520872880b3449c",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/landmarks/blackfen-towers.webp",
+          "bytes": 36888,
+          "sha256": "681500e60b53e09ecc6484e69d84d7efb85c7fd67b8e0b5fd2909e59ba99b793",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/landmarks/goldmere-granary.webp",
+          "bytes": 39736,
+          "sha256": "d0b4fc3998cb20cba53cc3aad247d7d8249b3b4836f31f2e3378c5c9d141a4fd",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/landmarks/greybridge-arch.webp",
+          "bytes": 31536,
+          "sha256": "5f5ced36bd04d8eaf6d7431adecfe7c17153f0ce39568cdecf7fee01f69df574",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/landmarks/grimwater-mill.webp",
+          "bytes": 34890,
+          "sha256": "36e7aff1ae358244a6b4de17db4a50dece536f6bcf633dc67ddf2bcaa5205b3b",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/landmarks/ironvein-redoubt.webp",
+          "bytes": 40538,
+          "sha256": "791f67c9fe9a48eec8c2f0e4e1b3d0405d1d0a3336f3ceb1eab84538e4e06b26",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/landmarks/rimewatch-fort.webp",
+          "bytes": 39728,
+          "sha256": "511a61a9e6ac57bdb5223d49b18ab6ca6bb7ba97e85218db6d3ae1d3cdeb4db1",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/landmarks/widows-notch-sealfort.webp",
+          "bytes": 52162,
+          "sha256": "26a2ad13495e432d04ab98766c68101ec5f53ca40a03a316f60811ed4e18ba49",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/lumenhold.png",
+          "bytes": 82590,
+          "sha256": "4d26c68fa25eec8569939fa136f50064534266a267b4db46f90958e33d48161f",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/lumenhold.webp",
+          "bytes": 58698,
+          "sha256": "94833fa221e9b4105e463aa8fe1e30272bac13c10d956831e5854785a2e89e25",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/ordu-tengir.png",
+          "bytes": 67382,
+          "sha256": "6d8d7c54b480caaf92f51258f3cde863c9ec97e0d36682803c06c94589a3458e",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/ordu-tengir.webp",
+          "bytes": 50900,
+          "sha256": "4c2a8989898c9fade27489174f26bdaaf0367adc84d36c934667e791ef6609b1",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/rimegard-winter.webp",
+          "bytes": 53158,
+          "sha256": "2155d8291fc20d6ecf6cdcd8df71feda1219e1b41f08c3b9cd543a70a4b9ac89",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/rimegard.png",
+          "bytes": 83355,
+          "sha256": "64077d25b498fe9e9dba6a7973523a066727978b32a71c47322c73a43a5b7041",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/rimegard.webp",
+          "bytes": 53384,
+          "sha256": "2c1a0bcc8f876221965b1feffd9d6b5c896918ce36cba9ea7c7132fb74eb023d",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/silvercross.png",
+          "bytes": 82087,
+          "sha256": "3b13e2fb1a6edda03be47d9ba0c1d4615e62440bab2be2d7b575ab957f20bcbf",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/silvercross.webp",
+          "bytes": 38946,
+          "sha256": "ec3a1aaa43a5d39a86b3835e0fd9a7d6093fb7ff776d8ea3a5ec81b88243a8a2",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/thornhall.png",
+          "bytes": 84298,
+          "sha256": "4f8da3be1b6a54224277b68a302332515cb0c59ad63f0dd5ed090e8711c1d3fc",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/thornhall.webp",
+          "bytes": 57516,
+          "sha256": "7c7b705bdbc22a93e704cb671cfbd6c51d4c438100494e0a4b5dfeb902d959cd",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/tiravel.png",
+          "bytes": 81282,
+          "sha256": "3183e712ae2a8ea3605ad1e5ba316b259d4dae2d6d731d00b9dcc15ed792f489",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/tiravel.webp",
+          "bytes": 48050,
+          "sha256": "9a0f0a6629fcfb73896cda0c4f52a78d777e2b791a5b88846d6d846885a19587",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/valedorn-city.png",
+          "bytes": 90208,
+          "sha256": "8c46a7f160aca625c3aab0da10ce17742d31fa1f319294859196dab755312b60",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/seats/valedorn-city.webp",
+          "bytes": 57230,
+          "sha256": "70a1ef2668e49e429c44b2588588baedb223573666b710436287c0fd95626a11",
+          "width": 512,
+          "height": 512,
+          "format": "WEBP",
+          "alpha": true
+        }
+      ]
+    },
+    "units": {
+      "path": "assets/sprites/units/",
+      "manifest": "assets/sprites/units/manifest.json",
+      "assetCount": 12,
+      "assets": [
+        {
+          "path": "assets/sprites/units/avarran_lancers.png",
+          "bytes": 450107,
+          "sha256": "a6de8e0302f57370346896aa78c3c74a90937ab5e7f9aad9776e98abd3f628e6",
+          "width": 1536,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/units/avarran_lancers.svg",
+          "bytes": 4467,
+          "sha256": "81ef2e64627a549560591514dbbdc1a66e647687cb4c40c1f1c8a35e4c84fecb",
+          "format": "SVG"
+        },
+        {
+          "path": "assets/sprites/units/black_banner.png",
+          "bytes": 369701,
+          "sha256": "f28938984ad1ee591cec9b3899a7e73640085a2cdf46d795404b2ac456810ed2",
+          "width": 1536,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/units/black_banner.svg",
+          "bytes": 4309,
+          "sha256": "2bab71ab95ce65bfce927db507475a59cc4819273d3035e143518690e305676f",
+          "format": "SVG"
+        },
+        {
+          "path": "assets/sprites/units/domain_wardens.png",
+          "bytes": 317759,
+          "sha256": "1ac2a99ea9748567e7fdc636ead7fd7784a8476f8564a5f5995a2a62f6814d92",
+          "width": 1536,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/units/domain_wardens.svg",
+          "bytes": 3760,
+          "sha256": "82e9fc394570769b50e9f3db05ec5dc72e21893cded813933927a64a0f84a714",
+          "format": "SVG"
+        },
+        {
+          "path": "assets/sprites/units/ordel_pikemen.png",
+          "bytes": 265271,
+          "sha256": "3766b61bced3f5ea0eca38a32bf8df0fdf430927357be08115d80d79d7fbbde9",
+          "width": 1536,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/units/ordel_pikemen.svg",
+          "bytes": 3760,
+          "sha256": "ab8cabb3e24546f9e6001e28927c38bbe5603f1b00e5cccbe6a5be597081bd3a",
+          "format": "SVG"
+        },
+        {
+          "path": "assets/sprites/units/steppe_horse_archers.png",
+          "bytes": 488433,
+          "sha256": "bd37f27053ffbe6038c1539dd1112ecdeb1e91a01e07a6295285afc89d3394f9",
+          "width": 1536,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/units/steppe_horse_archers.svg",
+          "bytes": 4332,
+          "sha256": "9c2cc36501128b1c162e5ddecbdf90fffea227f0f774f9c521259dfae91ca3f6",
+          "format": "SVG"
+        },
+        {
+          "path": "assets/sprites/units/thornwald_vanguard.png",
+          "bytes": 534799,
+          "sha256": "635b4382e9bd016218e2385186e556c04043c217852a31655e1628a3214d2748",
+          "width": 1536,
+          "height": 256,
+          "format": "PNG",
+          "alpha": true
+        },
+        {
+          "path": "assets/sprites/units/thornwald_vanguard.svg",
+          "bytes": 4309,
+          "sha256": "003ba4f93ebbcd9ec0c001551648d7ff76f886cd193d4db205c0d711d3632391",
+          "format": "SVG"
+        }
+      ]
     }
   }
 }

@@ -85,8 +85,8 @@ test('approved Blackthorne court cast is canonical, cognitive, searchable and se
     assert.ok(character.officeBoundaries?.length > 30, `missing authority boundaries: ${id}`);
   }
 
-  assert.equal(CANON_CHARACTERS.length, 123);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 135);
+  assert.equal(CANON_CHARACTERS.length, 126);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 138);
   assert.equal(AUTONOMOUS_AGENT_PROFILES.filter(profile => EXPECTED_IDS.includes(profile.id)).length, 19);
 });
 

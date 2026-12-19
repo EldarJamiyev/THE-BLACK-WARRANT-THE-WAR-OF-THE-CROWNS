@@ -1,10 +1,11 @@
 import { PEAK_SIX_VOICE_PROFILES, PEAK_SIX_COGNITIVE_ARCHETYPES, PEAK_SIX_CONFLICTING_OBLIGATIONS, PEAK_SIX_NAMED_CHARACTER_SCHEDULES } from './peak-six-character-canon.js';
 import { GARAMOV_FOUR_VOICE_PROFILES, GARAMOV_FOUR_CONFLICTING_OBLIGATIONS, GARAMOV_FOUR_NAMED_CHARACTER_SCHEDULES } from './garamov-four-character-canon.js';
+import { BLACKTHORNE_HOUSEHOLD_VOICE_PROFILES, BLACKTHORNE_HOUSEHOLD_NAMED_SCHEDULES } from './blackthorne-household-canon.js';
 import { BLACKTHORNE_COURT_VOICE_PROFILES, BLACKTHORNE_COURT_CONFLICTING_OBLIGATIONS, BLACKTHORNE_COURT_NAMED_CHARACTER_SCHEDULES } from './blackthorne-court-cast.js';
 
 /**
- * Module 5.1B: Authoritative 135-Character Cognitive Identity & Capability Registry
- * Unifies all 123 Canonical Characters + 12 Regional Leaders (135 total, zero overlap),
+ * Module 5.1B: Authoritative 138-Character Cognitive Identity & Capability Registry
+ * Unifies all 126 Canonical Characters + 12 Regional Leaders (138 total, zero overlap),
  * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
  * rivalries, secrets, and hourly district schedules.
  */
@@ -194,6 +195,7 @@ export const REGIONAL_LEADERS_12 = [
 export const VOICE_PROFILES = Object.freeze({
   ...PEAK_SIX_VOICE_PROFILES,
   ...GARAMOV_FOUR_VOICE_PROFILES,
+  ...BLACKTHORNE_HOUSEHOLD_VOICE_PROFILES,
   ...BLACKTHORNE_COURT_VOICE_PROFILES,
   eldar_garamov: {
     toneTag: 'The Unconquered Iron Sovereign',
@@ -1474,7 +1476,7 @@ export const VOICE_PROFILES = Object.freeze({
 });
 
 export const FEMALE_CHARACTER_IDS = new Set([
-  'aliya_jamiyeva', 'serella_garamov', 'isolde_valemont', 'yseld_avarenne',
+  'aliya_jamiyeva', 'serella_garamov', 'isolde_valemont', 'isolde_fenwick', 'yseld_avarenne',
   'talia_ordel', 'ysra_hald', 'maelin_thornhart', 'maerwynn_solmere',
   'elsbeth_goldmere', 'mirelle_ashcombe', 'ysabet_marlowe', 'mistress_elowen',
   'seraphine_ashford', 'caelia_varden', 'evelia_rosethorne', 'elenora_valemont',
@@ -1914,6 +1916,7 @@ export function isDeceasedHistoricalCharacter(character) {
 const NAMED_CHARACTER_SCHEDULES = Object.freeze({
   ...PEAK_SIX_NAMED_CHARACTER_SCHEDULES,
   ...GARAMOV_FOUR_NAMED_CHARACTER_SCHEDULES,
+  ...BLACKTHORNE_HOUSEHOLD_NAMED_SCHEDULES,
   ...BLACKTHORNE_COURT_NAMED_CHARACTER_SCHEDULES,
   eldar_garamov: [
     {
@@ -2734,8 +2737,8 @@ function resolveScheduleTemplateKey(character, cognitiveIdentity) {
   if (role === 'intelligence' || role === 'operative' || role === 'companion_intrigue' || role === 'revolutionary') return 'intelligence';
   if (role === 'jurist' || role === 'chancellor' || role === 'diplomat' || role === 'companion_advisor') return 'jurist';
   if (role === 'admiral') return 'admiral';
-  if (role === 'steward' || role === 'official' || role === 'engineer' || role === 'companion_spouse') return 'steward';
-  if (role === 'physician') return 'physician';
+  if (role === 'household_seneschal' || role === 'household_stablemaster' || role === 'steward' || role === 'official' || role === 'engineer' || role === 'companion_spouse') return 'steward';
+  if (role === 'household_physician' || role === 'physician') return 'physician';
   if (role === 'royal_court' || role === 'royal_heir' || role === 'ward') return 'royal_court';
   const arch = cognitiveIdentity?.archetype || 'noble_house';
   if (arch === 'martial') return 'marshal';
@@ -2787,7 +2790,7 @@ export function buildIndividualCharacterSchedule(character, custom = {}, cogniti
 }
 
 /**
- * Synthesize a complete 24-trait identity profile for any of the 135 cognitive NPCs.
+ * Synthesize a complete 24-trait identity profile for any of the 138 cognitive NPCs.
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;
