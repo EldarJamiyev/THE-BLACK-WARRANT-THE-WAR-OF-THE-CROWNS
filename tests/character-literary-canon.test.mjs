@@ -1,7 +1,10 @@
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { CANON_CHARACTERS } from '../game/canon-data.js';
-import { REGIONAL_LEADERS_12 } from '../game/npc-dossiers.js';
+import { CANON_CHARACTERS, CANON_SETTLEMENTS } from '../game/canon-data.js';
+import { ALL_COGNITIVE_NPCS, REGIONAL_LEADERS_12, SUPPLEMENTAL_COGNITIVE_NPCS } from '../game/npc-dossiers.js';
+import { VANE_GARAMOV_CHARACTER } from '../game/persistent-npc-memory.js';
+import { GAZETTEER_LOCATIONS } from '../game/world-gazetteer.js';
+import { buildCharacterDossierNarrative, buildLocationDossierNarrative } from '../game/dossier-narrative-weave.js';
 import assert from 'node:assert/strict';
 import { GameSimulation } from '../game/engine-core.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
@@ -10,7 +13,8 @@ import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile, formatChar
 import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
 import { STORY_CARDS } from '../game/canon-data.js';
 import { StoryCardBridge } from '../game/story-card-bridge.js';
-import { renderEntityChronicleHistoryHTML } from '../game/ui/chronicle-history.js';
+import { renderEntityChronicleHistoryHTML, renderNarrativeSectionsHTML } from '../game/ui/chronicle-history.js';
+import { renderLocationDossierPanelHTML } from '../game/ui/atlas-overlays.js';
 import { EXPANDED_CHARACTER_JOURNEY_IDS, getExpandedCharacterJourney } from '../game/character-journey-weave.js';
 
 test('literary profiles cover the named principal and major cast with explicit canon boundaries', () => {
@@ -830,5 +834,102 @@ test('entity chronicle panels open the complete archival text on selection', () 
   });
   assert.match(html, /<details class="chronicle-full-record" open>/);
   assert.ok(html.includes('The complete second paragraph'));
+});
+
+test('every gameplay character receives an individual deep, canon-grounded dossier narrative', () => {
+  const uniqueCharacters = [...new Map([
+    ...ALL_COGNITIVE_NPCS,
+    ...SUPPLEMENTAL_COGNITIVE_NPCS,
+    VANE_GARAMOV_CHARACTER
+  ].filter(Boolean).map(character => [character.id, character])).values()];
+  assert.ok(uniqueCharacters.length >= 120, 'the complete gameplay cast must be included');
+
+  for (const character of uniqueCharacters) {
+    const narrative = buildCharacterDossierNarrative({
+      character,
+      literaryProfile: getCharacterLiteraryProfile(character.id),
+      summary: character.biography?.summary || character.bio || character.startSummary || character.publicStance,
+      polityName: character.polityId,
+      locationName: character.locationId
+    });
+    assert.equal(narrative.sections.length, 6, `missing narrative sections for ${character.id}`);
+    assert.ok(narrative.wordCount >= 300, `${character.id} received only ${narrative.wordCount} words`);
+    assert.ok(narrative.sections.every(section => section.paragraphs.length >= 1), `empty narrative section for ${character.id}`);
+    assert.match(narrative.statusLabel, /narrative expansion/i);
+  }
+
+  const eldar = buildCharacterDossierNarrative({
+    character: uniqueCharacters.find(c => c.id === 'eldar_garamov'),
+    literaryProfile: getCharacterLiteraryProfile('eldar_garamov')
+  });
+  assert.match(eldar.sections.flatMap(section => section.paragraphs).join(' '), /absolute peak-human/i);
+
+  const togrul = buildCharacterDossierNarrative({
+    character: uniqueCharacters.find(c => c.id === 'togrul_garamov'),
+    literaryProfile: getCharacterLiteraryProfile('togrul_garamov')
+  });
+  assert.match(togrul.sections.flatMap(section => section.paragraphs).join(' '), /not a Black Banner/i);
+
+  const aliya = buildCharacterDossierNarrative({
+    character: uniqueCharacters.find(c => c.id === 'aliya_jamiyeva'),
+    literaryProfile: getCharacterLiteraryProfile('aliya_jamiyeva')
+  });
+  assert.match(aliya.sections.flatMap(section => section.paragraphs).join(' '), /Standing Regency Writ/i);
+});
+
+test('every gazetteer and canonical location receives a detailed location dossier narrative', () => {
+  const uniqueLocations = [...new Map([
+    ...GAZETTEER_LOCATIONS,
+    ...CANON_SETTLEMENTS
+  ].filter(location => location && location.id).map(location => [location.id, location])).values()];
+  assert.ok(uniqueLocations.length >= 300, 'the complete selectable location registry must be covered');
+
+  for (const location of uniqueLocations) {
+    const narrative = buildLocationDossierNarrative({
+      location: {
+        ...location,
+        isCanonical: location.canonStatus !== 'GENERATED'
+      },
+      polityName: location.polityId,
+      regionName: location.region
+    });
+    assert.equal(narrative.sections.length, 6, `missing location sections for ${location.id}`);
+    assert.ok(narrative.wordCount >= 300, `${location.id} received only ${narrative.wordCount} words`);
+    assert.ok(narrative.sections.every(section => section.paragraphs.length >= 1), `empty location section for ${location.id}`);
+    assert.ok(narrative.note.length > 40, `missing narrative boundary note for ${location.id}`);
+  }
+
+  const generated = buildLocationDossierNarrative({
+    location: { id: 'survey_test', name: 'Survey Test', kind: 'Survey Holding', isCanonical: false, canonStatus: 'GENERATED' }
+  });
+  assert.match(generated.statusLabel, /survey narrative/i);
+  assert.match(generated.note, /generated holding/i);
+  assert.doesNotMatch(generated.sections.flatMap(section => section.paragraphs).join(' '), /founder Maelor|founded in [0-9]/i);
+});
+
+test('gameplay character and location click-throughs render the generated full narratives', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+  const characterHtml = renderCharacterDossierModalHTML(sim, 'aliya_jamiyeva');
+  assert.match(characterHtml, /data-testid="full-character-narrative"/);
+  assert.match(characterHtml, /The person behind the title/);
+  assert.match(characterHtml, /Choices that remain open/);
+
+  const locationHtml = renderLocationDossierPanelHTML(sim, 'blackthorne_keep');
+  assert.match(locationHtml, /data-testid="full-location-narrative"/);
+  assert.match(locationHtml, /The place in its region/);
+  assert.match(locationHtml, /The place as the campaign changes/);
+});
+
+test('expanded narrative HTML escapes authored and record-derived text', () => {
+  const html = renderNarrativeSectionsHTML({
+    title: '<script>alert(1)</script>',
+    statusLabel: 'Narrative',
+    note: 'Safe note',
+    wordCount: 301,
+    sections: [{ heading: '<img src=x onerror=alert(1)>', paragraphs: ['<script>not executable</script>'] }]
+  });
+  assert.doesNotMatch(html, /<script>|<img /);
+  assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
+  assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;'));
 });
 
