@@ -171,6 +171,7 @@ npm run verify:e2e
 - [AI Context Index](./AI_CONTEXT_INDEX.md) — token-efficient source map, canon precedence, skills and verification workflow.
 - [AGENTS.md](./AGENTS.md) — binding engineering invariants, canon requirements and delivery gates.
 - [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) — authoritative Eldar, House Garamov and Black Banner canon.
+- [Garamov Household Administration](./docs/GARAMOV_HOUSEHOLD_ADMINISTRATION.md) — consolidated domestic offices, unnamed service groups and protected jurisdiction boundaries.
 - [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) — continental geography, political order and strategic reference.
 - [Manuscript index and standards](./manuscript/README.md) — manuscript structure, chronology and narrative requirements.
 - [Story Card bridge](./game/story-card-bridge.js) — static card indexing, retrieval and chunking.
@@ -1064,7 +1065,7 @@ The character system combines established dossiers, individual dialogue profiles
 
 ## Conversational profiles and memory
 
-The cognitive NPC engine contains **119 registered profiles** (107 canonical characters and 12 regional leaders), of which 118 are full-parley NPCs; **46 autonomous Living Realm agents** take scheduled strategic decisions. Eldar remains the player character, not an NPC parley target. The wider Story Card library contains many more named characters and reference entries; a Story Card does not automatically imply an active autonomous agent.
+The cognitive NPC engine contains **116 registered profiles** (canonical characters, expanded political cast, and regional leaders), of which 115 are full-parley NPCs; **40 autonomous Living Realm agents** take scheduled strategic decisions. Eldar remains the player character, not an NPC parley target. The wider Story Card library contains many more named characters and reference entries; a Story Card does not automatically imply an active autonomous agent.
 
 Each conversational profile can use three memory layers:
 
