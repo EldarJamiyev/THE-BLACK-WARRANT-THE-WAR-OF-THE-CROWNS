@@ -732,7 +732,7 @@ test('Volume XXXIII adds Korvin Varga authorial history and routes it without le
   const profile = getCharacterLiteraryProfile('korvin_varga');
 
   assert.ok(journey, 'Korvin must have an individual journey route');
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 120, 'supplemental Korvin must not alter the established 139-character journey registry');
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 139, 'supplemental Korvin must not alter the established 139-character journey registry');
   assert.ok(!EXPANDED_CHARACTER_JOURNEY_IDS.includes('korvin_varga'), 'Korvin remains supplemental rather than a canonical cognitive-registry entry');
   assert.ok(profile, 'Korvin must retain his supplemental literary profile');
   assert.equal(journey.document, historyPath);
