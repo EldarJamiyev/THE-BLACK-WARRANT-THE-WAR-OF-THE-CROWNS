@@ -82,6 +82,7 @@ The current 108 identity paths now have a second, more scene-specific authoring 
 | [XII — Champions and legacies](./12-champions-and-historical-legacies-dramatic-arcs.md) | Champions and uncertain historical figures | Distinct martial lives and strict evidence boundaries |
 | [XIII — Main campaign weave](./13-winter-ledger-and-war-of-crowns-campaign-arcs.md) | Full campaign and factions | Interlocking crises, player choice and persistent aftermath |
 | [XIV — Relationship crucibles](./14-relational-crucibles-and-memory-arcs.md) | Major and supporting relationships | Specific scenes, directed change, memory and repair |
+| [XXXI — The Marks We Could Not Make](./31-the-marks-we-could-not-make.md) | Nine existing characters | Connected roadwork, payment, testimony and custody scenes |
 
 The supplements contribute **23,956 words** of conditional story material. The original five volumes remain the foundation and have not been replaced. The new files do not create new historical facts, set player outcomes, resolve the succession or authorize unrestricted secret disclosure. Character-specific new paths are referenced by the existing journey registry; campaign and relationship documents are editorial sources, not extra NPC prompt payloads.
 
@@ -194,3 +195,13 @@ The new histories route into the existing literary-profile and journey systems. 
 ## Supplementary independent-cast histories — Volume XXX
 
 [**The Accounts Behind the Road**](./30-the-accounts-behind-the-road.md) deepens four existing common-born characters: Mara Venn, Rellan Quist, Savin Merrow and Deren Kaust. It adds pre-campaign family and formative histories, psychological contradictions, professional relationships and conditional cross-cast contact paths. The existing supplemental-history route exposes the author-only document pointer; the volume does not add active NPCs, relationship scores, campaign memories, a new faction or a 10,001-word viewpoint chapter.
+
+---
+
+## Supplementary story cycle XXXI — The Marks We Could Not Make
+
+[**The Marks We Could Not Make**](./31-the-marks-we-could-not-make.md) adds scene-level, pre-campaign material for **Aveline Dorr, Halric Sorne, Dorrik Vask, Tavian Rusk, Rellan Quist, Mara Venn, Deren Kaust, Savin Merrow and Kerran Vale**.
+
+Eight viewpoints intersect through an earlier, bounded road-maintenance commission: civic representation, judicial independence, guild output, engineering inspection, brokerage, weights, muster and testimony each record a different part of the same work. Kerran's Valedorn vignette is a separate custody episode; it does not imply that he handled the Domain documents.
+
+The cycle adds domestic friction, professional respect, pride, delayed payment, fear of public irrelevance and the difference between a promise and a received thing. It does not create a culprit, disclose Kerran's retained copy, settle the later petition, resolve Savin's contested deposition or Rellan's missing associate, change a runtime relationship value or predetermine a campaign outcome.
