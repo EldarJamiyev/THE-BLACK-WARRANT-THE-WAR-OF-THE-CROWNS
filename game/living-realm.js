@@ -15,6 +15,7 @@ import { createInitialIndependentCompanyState } from './independent-companies.js
 import { CANON_ANCHORS, CANON_SETTLEMENTS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
 import { GARAMOV_FOUR_AUTONOMOUS_AGENT_PROFILES, GARAMOV_FOUR_INITIAL_DIRECTED_EDGES } from './garamov-four-character-canon.js';
 import { BLACKTHORNE_COURT_INITIAL_DIRECTED_EDGES } from './blackthorne-court-cast.js';
+import { BLACKTHORNE_COURT_AUTONOMOUS_AGENT_PROFILES } from './blackthorne-court-cast.js';
 import { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 import {
   REGIONAL_LEADERS_12,
@@ -552,8 +553,8 @@ export const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
       { id: 'loyalty_duty', weight: 84, label: 'Protect company personnel while respecting Berric Kest’s final command authority' }
     ]
   },
-  ...GARAMOV_FOUR_AUTONOMOUS_AGENT_PROFILES
-  ,
+  ...GARAMOV_FOUR_AUTONOMOUS_AGENT_PROFILES,
+  ...BLACKTHORNE_COURT_AUTONOMOUS_AGENT_PROFILES,
   {
     id: 'arven_talm',
     polityId: 'lumenhold',
