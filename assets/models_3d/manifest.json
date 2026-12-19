@@ -13,10 +13,10 @@
       "triangles": 15572,
       "hasUvs": true,
       "nanVertices": 0,
-      "albedoStdDev": 0.0,
+      "albedoStdDev": 0.2395,
       "groundedDeltaZ": 0.0011,
       "fileSizeMB": 6.283,
-      "qaPass": false,
+      "qaPass": true,
       "qaSheet": "C:/Users/eldar/.gemini/antigravity/brain/5c788834-ec30-44a2-a930-600b3e56f500/scratch/qa_blackthorne_keep.png"
     },
     "black_pine": {
@@ -39,19 +39,19 @@
     "basalt_pillar": {
       "id": "basalt_pillar",
       "path": "assets/models_3d/basalt-pillar.glb",
-      "type": "hero",
+      "type": "architecture",
       "sourceProvider": "blender-5.3-studio-8k",
       "masterBakeRes": 4096,
       "webTextureRes": 2048,
-      "vertices": 266,
-      "triangles": 504,
+      "vertices": 588,
+      "triangles": 1148,
       "hasUvs": true,
       "nanVertices": 0,
-      "albedoStdDev": 0.2021,
-      "groundedDeltaZ": 0.0297,
-      "fileSizeMB": 1.456,
+      "albedoStdDev": 0.189,
+      "groundedDeltaZ": 0.0,
+      "fileSizeMB": 1.805,
       "qaPass": true,
-      "qaSheet": "C:/Users/eldar/.gemini/antigravity/brain/5c788834-ec30-44a2-a930-600b3e56f500/scratch/qa_basalt_pillar.png"
+      "qaSheet": "C:/Users/eldar/.gemini/antigravity/brain/5c788834-ec30-44a2-a930-600b3e56f500/scratch/qa_basalt_pillar_v2.png"
     },
     "frontier_cairn": {
       "id": "frontier_cairn",
@@ -73,19 +73,36 @@
     "watch_brazier_heather": {
       "id": "watch_brazier_heather",
       "path": "assets/models_3d/watch-brazier-heather.glb",
-      "type": "hero",
+      "type": "architecture",
       "sourceProvider": "blender-5.3-studio-8k",
       "masterBakeRes": 4096,
       "webTextureRes": 2048,
-      "vertices": 3552,
-      "triangles": 6912,
+      "vertices": 4212,
+      "triangles": 8232,
       "hasUvs": true,
       "nanVertices": 0,
-      "albedoStdDev": 0.3459,
-      "groundedDeltaZ": 0.035,
-      "fileSizeMB": 0.705,
+      "albedoStdDev": 0.2594,
+      "groundedDeltaZ": 0.0017,
+      "fileSizeMB": 0.687,
       "qaPass": true,
-      "qaSheet": "C:/Users/eldar/.gemini/antigravity/brain/5c788834-ec30-44a2-a930-600b3e56f500/scratch/qa_watch_brazier_heather.png"
+      "qaSheet": "C:/Users/eldar/.gemini/antigravity/brain/5c788834-ec30-44a2-a930-600b3e56f500/scratch/qa_watch_brazier_heather_v2.png"
+    },
+    "widows_notch": {
+      "id": "widows_notch",
+      "path": "assets/models_3d/widows-notch.glb",
+      "type": "architecture",
+      "sourceProvider": "blender-5.3-studio-8k",
+      "masterBakeRes": 8192,
+      "webTextureRes": 4096,
+      "vertices": 1652,
+      "triangles": 3236,
+      "hasUvs": true,
+      "nanVertices": 0,
+      "albedoStdDev": 0.2151,
+      "groundedDeltaZ": 0.0034,
+      "fileSizeMB": 5.886,
+      "qaPass": true,
+      "qaSheet": "C:/Users/eldar/.gemini/antigravity/brain/5c788834-ec30-44a2-a930-600b3e56f500/scratch/qa_widows_notch.png"
     }
   }
 }
