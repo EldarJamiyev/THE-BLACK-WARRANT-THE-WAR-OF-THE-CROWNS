@@ -333,3 +333,20 @@ The initial directed edges are seeded independently in both directions. Future r
 | Deren Kaust ↔ Tavian Rusk | Their work may intersect around personnel status and field reports after a shared operation or contract. | Grey Pennon remains separate from the Black Banner; no automatic friendship, rivalry or joint command. |
 
 Supporting family members remain authorial relatives, not active NPCs. They receive no schedules, portraits, offices, autonomous-agent profiles or default relationship scores. Runtime changes require an actual interaction, credible information and participant-specific interpretation.
+
+---
+
+## Supplementary relationship edges — Story Cycle XXXI
+
+| Relationship | Authored foundation | Dramatic pressure | Evidence required before change |
+|---|---|---|---|
+| Aveline Dorr ↔ Halric Sorne | A pre-campaign petition brings Aveline's representative role into contact with Halric's judicial independence. | Aveline fears delay can silence a lawful grievance; Halric fears pressure can turn procedure into a verdict before evidence. | The actual petition, docket date, jurisdiction and each person's own conduct. No automatic trust or hostility. |
+| Dorrik Vask ↔ Tavian Rusk | A maintenance commission brings guild output and engineering inspection into direct professional contact. | Dorrik must not promise uninspected production; Tavian must not turn justified caution into indefinite obstruction. | Inspected material, tested load, defined work limits and the actual receiving record. |
+| Rellan Quist ↔ Mara Venn | Brokerage departure terms and receiving measurements answer different questions. | Rellan wants the arrangement commercially legible; Mara refuses to treat a departure declaration as proof of receipt. | Both records, carrier testimony and repeated measurements. The scene does not create romance or permanent trust. |
+| Deren Kaust ↔ Savin Merrow | The muster and witness account describe different parts of the same work. | Deren wants a correct status record that does not delay wages; Savin wants testimony preserved without turning inference into fact. | Dated muster, actual payment receipt, firsthand statement and chain of custody. |
+| Dorrik Vask ↔ Sella Vask | Their established marriage includes disagreement over assay, promised output and their daughter's independent interests. | Shared standards can create trust and irritation; Dorrik's wish to remain necessary can become possessive. | Repeated conduct and direct conversation. Do not infer a marital rupture or decide Tarin's vocation. |
+| Aveline Dorr ↔ Tomas Rell and Neris Dorr | Family life exposes the cost of Aveline's public work and the limits of her mandate. | Public usefulness can crowd out private presence; family questions do not cancel her authority. | Actual time, commitments and conversation. |
+
+### Continuity boundaries for the new edges
+
+These are literary foundations, not initial relationship deltas. No character receives automatic memory of another viewpoint's private thoughts. The Domain petition does not grant Aveline judicial authority or let Halric dictate policy. Dorrik does not control engineering certification; Tavian does not command guild production. Berric Kest retains Grey Pennon's command and final contract authority; Deren remains a verifier and recommender. Kerran's private copy remains unknown until a credible disclosure path exists.
