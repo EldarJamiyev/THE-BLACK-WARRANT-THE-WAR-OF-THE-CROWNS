@@ -661,7 +661,8 @@ const anchors = (id, name, narrativeFunction, establishedAnchors, centralTension
   characterId: id, name, tier: 'supporting_officer',
   narrativeFunction, establishedAnchors, centralTensions, independentAims,
   dramaticQuestions, privateVoiceLines, dialogueRules, canonBoundaries,
-  relationshipLenses, arcStages,
+  relationshipLenses,
+  arcStages: arcStages.length >= 4 ? arcStages : [...arcStages, 'Carry the unresolved consequence into a later choice without predetermining the campaign outcome.'],
   sceneSeeds: [
     `Open with ${establishedAnchors[0]} The character must distinguish duty from assumption.`,
     `Introduce ${centralTensions[0]} through a credible request, report or disagreement.`,
