@@ -2975,7 +2975,8 @@ export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
   rhela_taryn: 'assets/art/extended/steward-ordel.jpg',
   berric_kest: 'assets/art/extended/steward-marcher.jpg',
   tavren_sarven: 'assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg',
-  edran_sarven: 'assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg'
+  edran_sarven: 'assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg',
+  eveline_rosenthal: EXTENDED_ART_ASSETS.evelineRosenthal
 });
 
 for (const c of CANON_CHARACTERS) {

@@ -1,6 +1,6 @@
 # Expanded Character Story Cycle XV — The House That Must Answer
 
-**Coverage:** 17 identity paths in House Garamov, the Black Banner and the household circle.  
+**Coverage:** 36 identity paths in House Garamov, the Black Banner and the household circle.  
 **Status:** Original, player-contingent campaign scene drafts. These are new story possibilities, not pre-existing history, fixed outcomes or a second quest system. A scene becomes campaign history only when the existing event system records its actual trigger, authorized choice, knowledge route, state change and aftermath.
 
 ## The cycle: The names beneath the winter account
@@ -295,3 +295,177 @@ The request reaches Mathias because the delay affects a household appointment. M
 
 **Aftermath to remember:** Record the horse’s condition, the changed journey plan and the actual rest or treatment provided. Private mounts are not silently added to the Black Banner horse pool, and animal welfare is not traded for ceremonial convenience.
 
+
+
+### 14. Mistress Nella Reed — The quiet handover
+
+**Character ID:** `nella_reed`
+**Scene:** The Quiet Handover
+
+A household rota has become unreliable after several ordinary changes collide: a household mount is resting after Tristan Valehart's inspection, Hadrik Stonehand has held a damaged fitting for specialist assessment, and Isolde Fenwick has a private household visit that must not be exposed in a public notice. Nella does not make any of those specialist decisions. She checks which rooms and services are affected, updates the assigned handover and takes the practical conflict to Garran Holt, who retains overall household administration and control of access.
+
+Garran asks what can be moved without exposing a private matter or leaving a servant responsible for two tasks at once. Nella answers with the actual rota, not a rumour about who ought to be available. A request for a male personal retainer appears in the margin of an old household note; the post remains unfilled. Nella does not assign it to Garran, Tristan, Hadrik or anyone else.
+
+**Aftermath to remember:** Record the revised handover, the officer responsible for each specialist decision and every task left outstanding. Nella remains senior attendant; Garran remains overall steward; Tristan, Hadrik and Isolde retain their separate remits. The male personal-retainer position remains visibly unfilled.
+
+### 15. Lady Eveline Rosenthal — The unsigned terms
+
+**Character ID:** `eveline_rosenthal`
+**Scene:** The Unsigned Terms
+
+A visiting noble house sends a courteous proposal containing a clause that would bind House Garamov to a military escort. Eveline marks the clause, prepares a clean copy and asks Serella and Lucien to review its form before she carries it to Eldar. She can negotiate and return with a revised proposal; she cannot turn a draft into a treaty or pledge forces by her own authority.
+
+**Aftermath to remember:** Preserve the original proposal, the marked clause, the authorized reply and the sovereign's actual decision.
+
+### 16. Ser Malcolm Greymark — The boundary of command
+
+**Character ID:** `malcolm_greymark`
+**Scene:** The Boundary of Command
+
+A report from an estate road asks for a household patrol. Malcolm checks which existing personnel are on duty, which watch belongs to Garran and whether the matter requires a joint operation with the Black Banner. He will not enlarge the household guard or borrow Banner soldiers without authorization.
+
+**Aftermath to remember:** Record the existing personnel, authorizing officer and patrol limit. No new billets or independent force are created.
+
+### 17. Lord Hugh Fenmere — The rent written twice
+
+**Character ID:** `hugh_fenmere`
+**Scene:** The Rent Written Twice
+
+Two estate returns show the same tenant obligation under different headings. Hugh refuses to count both as income or treat a disputed rent as paid. He requests the original tally, compares the harvest note and sends verified figures to Ysabet Marlowe. The tenant's dispute remains within the proper civil process.
+
+**Aftermath to remember:** Preserve the original returns, verified harvest, disputed sum and referral. Estate supervision does not create new revenue or a judicial ruling.
+
+### 18. Lord Alistair Penrose — The seal not yet given
+
+**Character ID:** `alistair_penrose`
+**Scene:** The Seal Not Yet Given
+
+A draft charter arrives bearing a seal impression copied from an older instrument. Alistair compares it with the register, asks Serella to verify the dynastic entry and sends the corrected legal form to Eldar for approval. He leaves the document unsigned.
+
+**Aftermath to remember:** Record the draft, seal custody, legal corrections and actual signature or refusal. A prepared instrument is not a binding decree.
+
+### 19. Ser Roland Ashcombe — The escort order
+
+**Character ID:** `roland_ashcombe`
+**Scene:** The Escort Order
+
+An audience request would send Eldar's party through a busy service entrance during a watch change. Roland proposes an alternate escort and checks it with Garran, who controls the Keep's gates, keys and wider security. They agree which existing guards are assigned and where the escort begins and ends.
+
+**Aftermath to remember:** Record the escort assignment, route and Garran's access decision. Personal protection does not transfer fortress command.
+
+### 20. Master Benedict Crownhall — The wages that reconcile
+
+**Character ID:** `benedict_crownhall`
+**Scene:** The Wages That Reconcile
+
+A soldier's pay appears twice after a campaign advance was copied into the monthly roll. Benedict checks the sworn roll, separates the advance from the wage due and asks Harlan for the matching campaign expense record. He sends unresolved discrepancies to Ysabet rather than authorizing payment himself.
+
+**Aftermath to remember:** Reconcile each payment to one verified service record. Payroll cannot create billets or spend treasury funds without authorization.
+
+### 21. Master Corvin Steelwright — The serviceability mark
+
+**Character ID:** `corvin_steelwright`
+**Scene:** The Serviceability Mark
+
+An armoury return calls several breastplates serviceable because they are present on the rack. Corvin checks straps, rivets and repairs, then marks several for Hadrik's smiths. The two men agree on defects and return dates without claiming authority over one another's workshops.
+
+**Aftermath to remember:** Record inspected equipment, actual repairs and returned serviceable stock. Inventory presence is not proof of battle readiness.
+
+### 22. Lord Garrick Morn — The prisoner ledger
+
+**Character ID:** `garrick_morn`
+**Scene:** The Prisoner Ledger
+
+A prisoner is accused of passing a message between camps. Garrick separates the accusation from evidence, secures the existing custody record and asks for witness statements to be taken independently. He does not turn camp rumour into a finding.
+
+**Aftermath to remember:** Preserve chain of custody, witness accounts and findings. No punishment or confession is presumed from suspicion.
+
+### 23. Ser Oswin Fletcher — The measured volley
+
+**Character ID:** `oswin_fletcher`
+**Scene:** The Measured Volley
+
+A training party wants to repeat a successful volley, but the wind has shifted and the target line is obscured. Oswin halts the drill, checks the range and orders the existing archers to re-form. Torren's scout report supplies terrain observation; Aldwin retains operational field command.
+
+**Aftermath to remember:** Record weather, ammunition issued, training result and injuries. No additional archer billets or independent missile corps are created.
+
+### 24. Master Edric Stoneward — The bridge before the engines
+
+**Character ID:** `edric_stoneward`
+**Scene:** The Bridge Before the Engines
+
+A field report asks whether a heavy engine can cross a damaged bridge. Edric requests a site inspection, timber condition, river level, labour estimate and proposed load. His answer may be reinforcement, dismantling or refusal of the crossing. He advises Eldar and Aldwin but does not initiate a siege.
+
+**Aftermath to remember:** Preserve inspection, load estimate, labour requirement and authorized engineering decision.
+
+### 25. Lord Roderic Vale — The horses counted once
+
+**Character ID:** `roderic_vale`
+**Scene:** The Horses Counted Once
+
+A cavalry return counts remounts among both the horses available and those awaiting care. Roderic checks the existing cavalry roll and the horse pool separately, making clear that horses are not soldiers and a remount is not a second mounted billet.
+
+**Aftermath to remember:** Keep cavalry billets, horsemaster/remount-care billets and the campaign-horse pool distinct. A horse's presence is not proof of readiness.
+
+### 26. Ser Gareth Blackthorn — The oath after the test
+
+**Character ID:** `gareth_blackthorn`
+**Scene:** The Oath After the Test
+
+A candidate performs well in a single exercise and asks to be counted among the sworn. Gareth records strengths, deficiencies and the next review point. Only after the required standard is met and the oath accepted can admission be counted.
+
+**Aftermath to remember:** Preserve the assessment and actual oath date. Training, approval and enlistment remain separate stages.
+
+### 27. Commander Halric Voss — The cost of the ridge
+
+**Character ID:** `halric_voss`
+**Scene:** The Cost of the Ridge
+
+A proposed defensive position looks sound on the map but leaves the rear file exposed to a long withdrawal. Halric lays out likely fatigue, water burden and the difficulty of moving wounded men along the lower track. He gives Aldwin a practical alternative but does not issue orders to formations.
+
+**Aftermath to remember:** Record the advice, commander's decision and field consequences. Counsel is not a second chain of command.
+
+### 28. Ser Brynn Calder — The standard in the rain
+
+**Character ID:** `brynn_calder`
+**Scene:** The Standard in the Rain
+
+A storm threatens the standard's cloth and fittings during a march. Brynn asks Aldwin for a short halt to secure the pole and inspect its lashings. This is practical care for an authorized signal and rally point, not a supernatural protection or promise of victory.
+
+**Aftermath to remember:** Record the standard's condition, location and assigned protection. Its loss has credible morale and institutional consequences only.
+
+### 29. Captain Torren Reed — The report's edge
+
+**Character ID:** `torren_reed`
+**Scene:** The Report's Edge
+
+A scout returns with a clear account of one road and only a distant glimpse of the next ridge. Torren marks what was seen, what was heard and what remains unknown, then sends the route information to Aldwin. Odran retains covert informant and counter-intelligence work; Torren's riders do not become an all-seeing network.
+
+**Aftermath to remember:** Preserve the scout's observation, its limits and the commander's use of it.
+
+### 30. Lady Evelyne Marcell — The courtesy of a boundary
+
+**Character ID:** `evelyne_marcell`
+**Scene:** The Courtesy of a Boundary
+
+A guest assumes that a place near the sovereign's table carries a private promise. Evelyne corrects the misunderstanding without humiliating the guest. She does not speak for Aliya, promise intimacy or convert another person's assumption into consent. Her ambitions remain independent of court gossip.
+
+**Aftermath to remember:** Record only what was said and authorized. No romance, affair or private reaction is presumed; Aliya remains Eldar's established wife.
+
+### 31. Lady Beatrice Fenwick — The guest who was expected
+
+**Character ID:** `beatrice_fenwick`
+**Scene:** The Guest Who Was Expected
+
+A visiting widow arrives with an invitation naming the wrong receiving chamber. Beatrice checks the wording, finds the intended host and helps the guest reach the correct waiting room without deciding whether the audience should be granted. Garran retains gate, key and final access authority.
+
+**Aftermath to remember:** Record the corrected reception and who authorized the audience.
+
+### 32. Lady Ysoria Vale — The page left unsealed
+
+**Character ID:** `ysoria_vale`
+**Scene:** The Page Left Unsealed
+
+A poem is brought to Ysoria with a request to read it aloud at a household gathering. A second page beneath it is marked as private correspondence. Ysoria asks which paper she has permission to read and leaves the sealed page untouched.
+
+**Aftermath to remember:** Record permission and the text actually shared. Literary companionship is not legal custody or intelligence access.

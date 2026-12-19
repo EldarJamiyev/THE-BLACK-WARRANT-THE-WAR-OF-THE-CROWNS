@@ -37,7 +37,6 @@ test('every named household office is held by an existing registered character',
     'Malcolm Greymark',
     'Alistair Penrose',
     'Hugh Fenmere',
-    'Isolde Fenwick',
     'Roland Ashcombe'
   ]) {
     assert.equal(authoredMap.includes(inventedName), false, inventedName + ' must not be introduced by this change');
@@ -76,7 +75,7 @@ test('Nella Reed, Tristan Valehart and Isolde Fenwick hold distinct, canon-regis
   assert.equal(getHouseholdOfficeById('chief_steward').holderId, 'garran_holt');
   assert.equal(getHouseholdOfficeById('armorer').holderId, 'hadrik_stonehand');
   assert.equal(getHouseholdOfficeById('chief_physician').holderId, 'mistress_elowen');
-  assert.match(getHouseholdOfficeById('chief_physician').boundaries.join(' '), /Mistress Isolde Fenwick/i);
+  assert.match(getHouseholdOfficeById('chief_physician').boundaries.join(' '), /Isolde Fenwick/i);
   assert.deepEqual(HOUSEHOLD_SERVICE_GROUPS.find(group => group.id === 'stables_and_mounts').coordinatorIds, ['tristan_valehart', 'garran_holt', 'harlan_wycliffe']);
   assert.deepEqual(HOUSEHOLD_SERVICE_GROUPS.find(group => group.id === 'medical_service').coordinatorIds, ['isolde_fenwick', 'mistress_elowen']);
   assert.ok(HOUSEHOLD_SERVICE_GROUPS.find(group => group.id === 'domestic_retinue').coordinatorIds.includes('nella_reed'));

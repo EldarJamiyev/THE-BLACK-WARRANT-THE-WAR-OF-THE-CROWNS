@@ -131,7 +131,7 @@ test('the Ladies of Blackthorne Keep are three distinct, individually playable h
   const evelyne = CHARACTER_BY_ID_MAP.get('evelyne_marcell');
   assert.equal(evelyne.age, 18);
   assert.match(evelyne.officeBoundaries, /not an automatic romantic partner/i);
-  assert.match(evelyne.officeBoundaries, /Aliya is his wife/i);
+  assert.match(evelyne.officeBoundaries, /Aliya is Eldar’s established wife/i);
   assert.ok(!evelyne.officeBoundaries.includes('automatic affair'));
 });
 
