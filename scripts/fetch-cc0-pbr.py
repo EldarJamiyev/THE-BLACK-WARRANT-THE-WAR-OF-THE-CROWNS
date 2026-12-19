@@ -1,105 +1,140 @@
-"""
-Offline CC0 PBR Material Cache Downloader (Poly Haven Public API -> scratch/pbr_cache/)
-Strictly offline build utility for Blender 5.3 Cycles rendering. Never used at runtime.
+"""Fetch verified Poly Haven CC0 PBR materials into a portable local cache."""
 
-Downloads 1K/2K albedo/normal/roughness PBR maps for:
-  - castle_brick_02 / stone_wall (ashlar masonry)
-  - roof_slates_02 (slate roof tiles)
-  - rock_06 / cliff_rock (alpine cliff basalt)
-  - snow_02 (mountain snow & frost crust)
-  - brown_mud_03 (blackfen marsh mud)
-  - leaves_forest_ground (woodland floor)
-  - cobblestone_floor_08 (fortress courtyard & king's road)
-  - bark_brown_02 (rough timber & tree bark)
-  - grass_path_2 (autumn pasture)
-"""
+from __future__ import annotations
 
-import os
 import json
+import os
+import pathlib
+import tempfile
+import urllib.error
 import urllib.request
 
-CACHE_DIR = os.environ.get(
-    'BW_PBR_CACHE',
-    r'C:\Users\eldar\.gemini\antigravity\brain\96ff49a2-a4d1-4945-a2a9-d9de2ea46ac3\scratch\pbr_cache',
-)
-os.makedirs(CACHE_DIR, exist_ok=True)
-
-POLYHAVEN_ASSETS = {
-    'ashlar_stone': 'stone_wall',
-    'slate_roof': 'roof_slates_02',
-    'cliff_rock': 'rock_06',
-    'snow_crust': 'snow_02',
-    'marsh_mud': 'brown_mud_03',
-    'forest_floor': 'leaves_forest_ground',
-    'cobblestone': 'cobblestone_floor_08',
-    'rough_timber': 'bark_brown_02',
-    'meadow_grass': 'grass_path_2',
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+CACHE_DIR = pathlib.Path(os.environ.get("BW_PBR_CACHE", ROOT / "scratch" / "pbr-cache"))
+BASE = "https://api.polyhaven.com"
+USER_AGENT = "TheBlackWarrant-LocalBlenderStudio/2.0 (CC0 material acquisition)"
+RESOLUTIONS = ("8k", "4k", "2k", "1k")
+ASSETS = {
+    "ashlar_stone": "stone_wall",
+    "slate_roof": "roof_slates_02",
+    "cliff_rock": "rock_06",
+    "rough_timber": "bark_brown_02",
+    "cobblestone": "cobblestone_floor_08",
 }
+CHANNELS = {
+    "diff": ("Diffuse", "diffuse", "Color", "color", "col", "albedo"),
+    "nor_gl": ("nor_gl", "NormalGL", "normal_gl", "Normal", "normal"),
+    "rough": ("Rough", "rough", "roughness"),
+    "ao": ("AO", "ao", "AmbientOcclusion", "ambient_occlusion"),
+    "metal": ("Metal", "metal", "Metallic", "metallic"),
+    "arm": ("ARM", "arm", "ORM", "orm"),
+    "disp": ("Disp", "disp", "Displacement", "displacement", "Height", "height"),
+}
+FORMAT_ORDER = ("png", "jpg", "exr")
 
-HEADERS = {'User-Agent': 'TheBlackWarrant-OfflineBlenderStudio/1.0'}
+
+def request(url: str, timeout: int = 45) -> bytes:
+    if not url.startswith("https://"):
+        raise ValueError(f"Refusing non-HTTPS asset URL: {url}")
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as response:
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status} from {url}")
+        return response.read()
 
 
-def fetch_json(url, timeout=20):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode('utf-8'))
+def image_is_readable(data: bytes, ext: str) -> bool:
+    signatures = {
+        "png": data.startswith(b"\x89PNG\r\n\x1a\n"),
+        "jpg": data.startswith(b"\xff\xd8\xff"),
+        "exr": data.startswith(b"\x76\x2f\x31\x01"),
+    }
+    if not signatures.get(ext, False):
+        return False
+    try:
+        from PIL import Image
+        import io
 
-
-def download_file(url, dest_path, timeout=45):
-    if os.path.exists(dest_path) and os.path.getsize(dest_path) > 10_000:
+        with Image.open(io.BytesIO(data)) as image:
+            image.verify()
         return True
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = resp.read()
-    with open(dest_path, 'wb') as f:
-        f.write(data)
-    return os.path.getsize(dest_path) > 10_000
+    except ImportError:
+        # Blender performs a full image decode before baking. Here verify format headers
+        # and the advertised resolution so truncated/HTML error responses are rejected.
+        if ext == "png" and len(data) >= 24:
+            return int.from_bytes(data[16:20], "big") > 0 and int.from_bytes(data[20:24], "big") > 0
+        return len(data) > 4096
+    except Exception:
+        return False
 
 
-def pick_map_url(files_json, channel_candidates):
-    for ch in channel_candidates:
-        block = files_json.get(ch)
+def select_file(files: dict, candidates: tuple[str, ...]):
+    for channel in candidates:
+        block = files.get(channel)
         if not isinstance(block, dict):
             continue
-        for res in ('1k', '2k'):
-            res_block = block.get(res)
-            if not isinstance(res_block, dict):
+        for resolution in RESOLUTIONS:
+            levels = block.get(resolution)
+            if not isinstance(levels, dict):
                 continue
-            for fmt in ('jpg', 'png'):
-                fmt_block = res_block.get(fmt)
-                if isinstance(fmt_block, dict) and fmt_block.get('url'):
-                    return fmt_block['url'], fmt
-    return None, None
+            for fmt in FORMAT_ORDER:
+                entry = levels.get(fmt)
+                if isinstance(entry, dict) and entry.get("url"):
+                    return resolution, fmt, entry
+    return None
 
 
-def main():
-    manifest = {}
-    for role, asset_id in POLYHAVEN_ASSETS.items():
-        role_dir = os.path.join(CACHE_DIR, role)
-        os.makedirs(role_dir, exist_ok=True)
-        entry = {'asset_id': asset_id, 'maps': {}}
+def atomic_write(path: pathlib.Path, data: bytes):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        tmp.write(data)
+        tmp_path = pathlib.Path(tmp.name)
+    tmp_path.replace(path)
+
+
+def main() -> int:
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    manifest = {"schemaVersion": 1, "provider": "Poly Haven", "license": "CC0", "assets": {}}
+    failures = []
+    for role, asset_id in ASSETS.items():
+        entry = {"assetId": asset_id, "license": "CC0", "sourceUrl": f"https://polyhaven.com/a/{asset_id}", "maps": {}}
         try:
-            files = fetch_json(f'https://api.polyhaven.com/files/{asset_id}')
-            for map_key, candidates in (
-                ('diff', ['Diffuse', 'diff', 'col', 'albedo']),
-                ('nor_gl', ['nor_gl', 'Normal', 'nor_dx']),
-                ('rough', ['Rough', 'rough', 'roughness']),
-            ):
-                url, ext = pick_map_url(files, candidates)
-                if not url:
+            files = json.loads(request(f"{BASE}/files/{asset_id}").decode("utf-8"))
+            for map_name, candidates in CHANNELS.items():
+                selected = select_file(files, candidates)
+                if not selected:
                     continue
-                dst = os.path.join(role_dir, f'{map_key}.{ext}')
-                if download_file(url, dst):
-                    entry['maps'][map_key] = dst
-            print(f'PBR {role} ({asset_id}): {list(entry["maps"].keys())}')
-        except Exception as exc:
-            print(f'WARN PBR {role} ({asset_id}): {exc}')
-        manifest[role] = entry
+                resolution, ext, metadata = selected
+                data = request(metadata["url"])
+                if len(data) < 4096 or not image_is_readable(data, ext):
+                    raise ValueError(f"Unreadable or undersized {map_name} map for {asset_id}")
+                rel = pathlib.Path(role) / f"{map_name}.{ext}"
+                atomic_write(CACHE_DIR / rel, data)
+                entry["maps"][map_name] = {
+                    "path": rel.as_posix(),
+                    "url": metadata["url"],
+                    "resolution": resolution,
+                    "format": ext,
+                    "bytes": len(data),
+                    "imageValidated": True,
+                }
+            if not {"diff", "nor_gl", "rough"}.issubset(entry["maps"]):
+                raise RuntimeError("Required diffuse, normal GL, and roughness maps were not all available")
+            print(f"{role} ({asset_id}): {len(entry['maps'])} maps at {sorted({m['resolution'] for m in entry['maps'].values()})}")
+        except (urllib.error.URLError, TimeoutError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
+            failures.append(f"{asset_id}: {exc}")
+            entry["error"] = str(exc)
+            print(f"FAILED {asset_id}: {exc}")
+        manifest["assets"][role] = entry
 
-    with open(os.path.join(CACHE_DIR, 'manifest.json'), 'w', encoding='utf-8') as f:
-        json.dump(manifest, f, indent=2)
-    print(f'Cached Poly Haven CC0 manifest at {os.path.join(CACHE_DIR, "manifest.json")}')
+    manifest_path = CACHE_DIR / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"Poly Haven manifest: {manifest_path}")
+    if failures:
+        print(f"{len(failures)} required material acquisition(s) failed.")
+        return 1
+    return 0
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    raise SystemExit(main())
