@@ -103,7 +103,10 @@ def parse_args():
     p.add_argument("--qa-sheet", default="", help="Output path for 4-angle + wireframe QA contact sheet PNG")
     p.add_argument("--qa-json", default="", help="Output path for numeric qa_report.json")
     p.add_argument("--register-id", default="", help="Register verified model ID in assets/models_3d/manifest.json")
-    p.add_argument("--source-provider", default="cloud-ai-3d", help="Provenance label for manifest")
+    p.add_argument("--source-provider", default="local-blender-procedural", help="Provenance label for manifest")
+    p.add_argument("--source-url", default="", help="Source model or material URL")
+    p.add_argument("--source-license", default="", help="Source license identifier")
+    p.add_argument("--source-author", default="", help="Source author for attribution")
     p.add_argument("--reuse-master-maps", action="store_true", help="Reuse existing 8K PNG maps in --master-dir/textures_8k if present")
     p.add_argument("--require-pass", action="store_true", help="Exit code 3 if any QA check fails")
     return p.parse_args(argv)
@@ -557,7 +560,7 @@ def render_4angle_qa_sheet(obj, qa_sheet_path):
     bpy.data.images.remove(sheet)
 
 
-def update_manifest(register_id, rel_output, qa_report, provider):
+def update_manifest(register_id, rel_output, qa_report, provider, source_url="", source_license="", source_author=""):
     os.makedirs(os.path.dirname(MANIFEST_PATH), exist_ok=True)
     if os.path.exists(MANIFEST_PATH):
         with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
@@ -565,7 +568,7 @@ def update_manifest(register_id, rel_output, qa_report, provider):
     else:
         data = {"schemaVersion": 1, "pipeline": "universal_8k_pipeline.py", "models": {}}
 
-    data.setdefault("models", {})[register_id] = {
+    record = {
         "id": register_id,
         "path": rel_output.replace("\\", "/"),
         "type": qa_report["assetType"],
@@ -582,6 +585,13 @@ def update_manifest(register_id, rel_output, qa_report, provider):
         "qaPass": qa_report["pass"],
         "qaSheet": qa_report.get("qaSheet", ""),
     }
+    if source_url:
+        record["sourceUrl"] = source_url
+    if source_license:
+        record["sourceLicense"] = source_license
+    if source_author:
+        record["sourceAuthor"] = source_author
+    data.setdefault("models", {})[register_id] = record
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
@@ -648,10 +658,13 @@ def main():
 
         abs_out = os.path.abspath(args.output)
         os.makedirs(os.path.dirname(abs_out), exist_ok=True)
+        candidate_out = abs_out + ".candidate"
+        if os.path.exists(candidate_out):
+            os.remove(candidate_out)
         bpy.ops.object.select_all(action="DESELECT")
         hero.select_set(True)
         bpy.ops.export_scene.gltf(
-            filepath=abs_out,
+            filepath=candidate_out,
             export_format="GLB",
             use_selection=True,
             export_image_format="WEBP",
@@ -670,7 +683,7 @@ def main():
         verts = len(hero.data.vertices)
         tris = sum(max(1, len(p.vertices) - 2) for p in hero.data.polygons)
         uv_layers = len(hero.data.uv_layers)
-        file_mb = os.path.getsize(abs_out) / (1024 * 1024)
+        file_mb = os.path.getsize(candidate_out) / (1024 * 1024)
 
         failures = []
         if verts <= 0 or tris <= 0:
@@ -712,9 +725,13 @@ def main():
         with open(qa_json_path, "w", encoding="utf-8") as f:
             json.dump(qa_report, f, indent=2)
 
-        if args.register_id:
-            rel_out = os.path.relpath(abs_out, REPO_ROOT)
-            update_manifest(args.register_id, rel_out, qa_report, args.source_provider)
+        if qa_report["pass"]:
+            os.replace(candidate_out, abs_out)
+            if args.register_id:
+                rel_out = os.path.relpath(abs_out, REPO_ROOT)
+                update_manifest(args.register_id, rel_out, qa_report, args.source_provider, args.source_url, args.source_license, args.source_author)
+        elif os.path.exists(candidate_out):
+            os.remove(candidate_out)
 
         print(json.dumps(qa_report, indent=2))
         clear_scene()

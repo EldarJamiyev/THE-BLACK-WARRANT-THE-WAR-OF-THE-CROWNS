@@ -53,16 +53,25 @@ if (fs.existsSync(modelsManifestPath)) {
   const entries = Object.entries(m3d.models || {});
   const badModels = [];
   for (const [id, rec] of entries) {
-    const fileOk = rec.path && fs.existsSync(rec.path);
-    const sizeOk = fileOk && (fs.statSync(rec.path).size / (1024 * 1024)) <= 20;
+    const abs = rec.path ? path.resolve(rec.path) : '';
+    const root = path.resolve('.');
+    const contained = abs && abs.startsWith(`${root}${path.sep}`);
+    const fileOk = contained && fs.existsSync(abs);
+    const sizeOk = fileOk && (fs.statSync(abs).size / (1024 * 1024)) <= 20;
     const qaOk = rec.qaPass === true && rec.nanVertices === 0 && rec.hasUvs === true && Number(rec.masterBakeRes || 0) >= 4096;
-    if (!fileOk || !sizeOk || !qaOk) badModels.push(id);
+    const resolutionOk = rec.type !== 'architecture' || Number(rec.masterBakeRes || 0) >= 8192;
+    const provenanceOk = Boolean(rec.sourceProvider);
+    if (!fileOk || !sizeOk || !qaOk || !resolutionOk || !provenanceOk) badModels.push(id);
   }
+  const requiredIds = ['blackthorne_keep', 'widows_notch', 'black_pine', 'basalt_pillar', 'frontier_cairn', 'watch_brazier_heather'];
+  for (const id of requiredIds) if (!m3d.models?.[id]) badModels.push(`${id} (missing manifest record)`);
   if (badModels.length === 0) {
     pass(`8K Blender 3D runtime manifest verified: ${entries.length}/${entries.length} Draco GLB assets passed QA.`);
   } else {
     fail(`Unverified or invalid 3D GLB assets in assets/models_3d/manifest.json: ${badModels.join(', ')}`);
   }
+} else {
+  fail('Required runtime 3D manifest is missing: assets/models_3d/manifest.json.');
 }
 
 // 3. Git tracked .env & secret hygiene check (with filesystem fallback if .git is absent)

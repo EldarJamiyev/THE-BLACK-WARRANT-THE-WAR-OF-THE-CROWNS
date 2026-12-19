@@ -24,8 +24,8 @@ const fail = (m) => {
 };
 
 if (!fs.existsSync(MANIFEST)) {
-  pass('No runtime 3D models registered yet (assets/models_3d/manifest.json absent).');
-  process.exit(0);
+  fail('Required runtime 3D manifest is missing: assets/models_3d/manifest.json.');
+  process.exit(1);
 }
 
 const data = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
@@ -33,9 +33,15 @@ const entries = Object.entries(data.models || {});
 if (entries.length === 0) {
   fail('assets/models_3d/manifest.json exists but contains 0 models.');
 }
+const requiredIds = ['blackthorne_keep', 'widows_notch', 'black_pine', 'basalt_pillar', 'frontier_cairn', 'watch_brazier_heather'];
+for (const id of requiredIds) if (!data.models?.[id]) fail(`Required runtime model is missing from manifest: ${id}.`);
 
 for (const [id, rec] of entries) {
   const abs = path.resolve(ROOT, rec.path || '');
+  if (abs !== ROOT && !abs.startsWith(`${ROOT}${path.sep}`)) {
+    fail(`[${id}] Runtime path escapes repository root: ${rec.path}`);
+    continue;
+  }
   if (!fs.existsSync(abs)) {
     fail(`[${id}] Missing GLB file: ${rec.path}`);
     continue;
@@ -54,7 +60,9 @@ for (const [id, rec] of entries) {
   if (rec.nanVertices !== 0) fail(`[${id}] nanVertices=${rec.nanVertices} (must be 0)`);
   if (rec.hasUvs !== true) fail(`[${id}] Missing UV map`);
   if (Number(rec.masterBakeRes || 0) < 4096) fail(`[${id}] masterBakeRes=${rec.masterBakeRes} (< 4096)`);
+  if (rec.type === 'architecture' && Number(rec.masterBakeRes || 0) < 8192) fail(`[${id}] architecture masterBakeRes=${rec.masterBakeRes} (< 8192)`);
   if (Number(rec.albedoStdDev || 0) <= 0.008) fail(`[${id}] albedoStdDev=${rec.albedoStdDev} (blank bake risk)`);
+  if (!rec.sourceProvider) fail(`[${id}] Missing sourceProvider provenance.`);
   pass(`[${id}] ${rec.triangles} tris | master ${rec.masterBakeRes}px -> web ${rec.webTextureRes}px | ${sizeMB.toFixed(2)} MB | QA PASS`);
 }
 
