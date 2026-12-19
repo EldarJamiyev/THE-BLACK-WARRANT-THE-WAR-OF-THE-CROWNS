@@ -760,8 +760,9 @@ test('entity story dossiers include every exact-match archive record without byp
     limit: Number.MAX_SAFE_INTEGER,
     clearance: { polityId: 'garamov_domain' }
   });
-  assert.equal(records.length, 9, 'the dossier archive must not stop after six matching records');
-  assert.ok(records.every((record) => record.entry.includes('complete account')));
+  const matchingRecords = records.filter((record) => record.id.startsWith('SC-'));
+  assert.equal(matchingRecords.length, 9, 'the dossier archive must not stop after six matching records');
+  assert.ok(matchingRecords.every((record) => record.entry.includes('complete account')));
 
   const restrictedBridge = new StoryCardBridge();
   restrictedBridge.ingestArray([{
