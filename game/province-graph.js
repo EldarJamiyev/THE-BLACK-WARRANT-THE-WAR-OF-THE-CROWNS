@@ -13,7 +13,7 @@
  */
 
 import { CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
-import { GAZETTEER_ROUTES } from './world-gazetteer.js';
+import { GAZETTEER_ROUTES, GAZETTEER_LOCATION_FEATURES, GAZETTEER_ROUTE_NETWORKS } from './world-gazetteer.js';
 import { getDefaultExpandedWorld, buildExpandedWorldRegistry } from './world-expansion.js';
 import { sampleWorldElevation } from './world-scale-manifest.js';
 
@@ -310,6 +310,8 @@ export class ProvinceGraph {
       || (seed != null ? buildExpandedWorldRegistry(seed) : getDefaultExpandedWorld());
 
     this.expandedWorld = expanded;
+    this.locationFeatures = GAZETTEER_LOCATION_FEATURES;
+    this.routeNetworks = GAZETTEER_ROUTE_NETWORKS;
     this.nodes = new Map();
     this.adj = new Map();
     this.edges = [];
