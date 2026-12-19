@@ -14,6 +14,7 @@ import { createInitialIndependentCompanyState } from './independent-companies.js
 
 import { CANON_ANCHORS, CANON_SETTLEMENTS, POLITIES, CANON_CHARACTERS } from './canon-data.js';
 import { GARAMOV_FOUR_AUTONOMOUS_AGENT_PROFILES, GARAMOV_FOUR_INITIAL_DIRECTED_EDGES } from './garamov-four-character-canon.js';
+import { BLACKTHORNE_COURT_INITIAL_DIRECTED_EDGES } from './blackthorne-court-cast.js';
 import { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 import {
   REGIONAL_LEADERS_12,
@@ -685,6 +686,7 @@ export const INITIAL_DIRECTED_EDGES = Object.freeze([
   { fromId: 'deren_kaust', toId: 'berric_kest', trust: 76, loyalty: 82, affection: 18, respect: 86, fear: 8, rivalry: 6, bondType: 'company_second_in_command', reason: 'Deren is Grey Pennon’s senior contract and muster officer; Berric retains final contract and deployment authority' },
   { fromId: 'berric_kest', toId: 'deren_kaust', trust: 78, loyalty: 70, affection: 18, respect: 84, fear: 6, rivalry: 4, bondType: 'company_commander_muster_steward', reason: 'Berric relies on Deren’s verified muster and contract reviews while retaining command of Grey Pennon' },
   ...GARAMOV_FOUR_INITIAL_DIRECTED_EDGES,
+  ...BLACKTHORNE_COURT_INITIAL_DIRECTED_EDGES,
 
   // New specialist relationships; trust is directed and does not grant command or office.
   { fromId: 'tavian_rusk', toId: 'renna_vale', trust: 62, loyalty: 24, affection: 18, respect: 78, fear: 6, rivalry: 32, bondType: 'engineering_review', reason: 'Structural safety and route urgency require both disciplines.' },
