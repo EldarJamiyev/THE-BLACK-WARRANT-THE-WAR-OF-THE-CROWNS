@@ -32,19 +32,24 @@ async function api(url) {
   return response;
 }
 function normalizedLicense(model) {
-  const raw = model.license?.slug || model.license?.name || model.license || '';
-  return String(raw).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const raw = model.license?.slug || model.license?.name || model.license?.label || model.license || '';
+  const value = String(raw).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (value === 'cc-attribution') return 'cc-by';
+  if (value === 'cc0' || value === 'cc-zero') return 'cc0';
+  return value;
 }
 function attribution(model) {
+  const nameSlug = String(model.name || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) || 'model';
+  const license = normalizedLicense(model);
   return {
     uid: model.uid,
     title: model.name,
     author: model.user?.displayName || model.user?.username || model.author || 'Unknown',
     authorUrl: model.user?.profileUrl || model.user?.profile_url || null,
-    modelUrl: model.viewerUrl || model.viewer_url || `https://sketchfab.com/3d-models/${model.uid}`,
-    license: normalizedLicense(model),
+    modelUrl: model.viewerUrl || model.viewer_url || `https://sketchfab.com/3d-models/${nameSlug}-${model.uid}`,
+    license,
     licenseLabel: model.license?.label || model.license?.name || normalizedLicense(model),
-    licenseUrl: model.license?.url || null,
+    licenseUrl: model.license?.url || (license === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : license === 'cc-by' ? 'https://creativecommons.org/licenses/by/4.0/' : null),
   };
 }
 function explicitlyDownloadable(model) {
