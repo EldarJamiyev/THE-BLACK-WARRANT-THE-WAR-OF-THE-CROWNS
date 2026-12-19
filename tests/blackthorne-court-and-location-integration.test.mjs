@@ -20,6 +20,7 @@ import {
 import {
   GAZETTEER_LOCATION_FEATURES,
   GAZETTEER_ROUTE_NETWORKS,
+  GAZETTEER_LOCATIONS,
   GAZETTEER_ROUTES
 } from '../game/world-gazetteer.js';
 import { buildExpandedWorldRegistry } from '../game/world-expansion.js';
@@ -127,7 +128,7 @@ test('the Ladies of Blackthorne Keep are three distinct, individually playable h
 
   const evelyne = CHARACTER_BY_ID_MAP.get('evelyne_marcell');
   assert.equal(evelyne.age, 18);
-  assert.match(evelyne.officeBoundaries, /no automatic romantic relationship/i);
+  assert.match(evelyne.officeBoundaries, /not an automatic romantic partner/i);
   assert.match(evelyne.officeBoundaries, /Aliya is his wife/i);
   assert.ok(!evelyne.officeBoundaries.includes('automatic affair'));
 });
@@ -167,7 +168,7 @@ test('Blackthorne Vault and Private Chambers are integrated as restricted interi
 
 test('Salt Road and Ordel ferry/gauge systems reference only existing route and location records', () => {
   const routeIds = new Set(GAZETTEER_ROUTES.map(route => route.id));
-  const locationIds = new Set(CANON_SETTLEMENTS.map(location => location.id));
+  const locationIds = new Set(GAZETTEER_LOCATIONS.map(location => location.id));
   const saltRoad = GAZETTEER_ROUTE_NETWORKS.find(network => network.id === 'salt_road');
   const borderPaths = GAZETTEER_ROUTE_NETWORKS.find(network => network.id === 'borderland_minor_paths');
   const ordel = GAZETTEER_ROUTE_NETWORKS.find(network => network.id === 'ordel_river_ferry_gauge');
