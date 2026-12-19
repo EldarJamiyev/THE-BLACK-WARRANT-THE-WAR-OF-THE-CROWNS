@@ -159,6 +159,14 @@ test('expanded journey registry routes every cast group to its scene-ready story
     assert.ok(journey.campaignDocument.endsWith('13-winter-ledger-and-war-of-crowns-campaign-arcs.md'));
     assert.ok(journey.relationshipDocument.endsWith('14-relational-crucibles-and-memory-arcs.md'));
   }
+  const volumeXXXIIds = ['aveline_dorr','halric_sorne','dorrik_vask','tavian_rusk','mara_venn','rellan_quist','savin_merrow','deren_kaust','kerran_vale'];
+  const volumeXXXIPath = 'manuscript/character-development/expanded-journeys/31-the-marks-we-could-not-make.md';
+  for (const id of volumeXXXIIds) {
+    const journey = getExpandedCharacterJourney(id);
+    assert.ok(journey.supplementalHistoryDocuments.includes(volumeXXXIPath), 'missing supplementary history route for ' + id);
+    assert.ok(journey.supplementalStoryCycleDocuments.includes(volumeXXXIPath), 'missing supplementary story-cycle route for ' + id);
+    assert.equal(journey.supplementalHistoryDocument, volumeXXXIPath);
+  }
 });
 
 
@@ -172,13 +180,15 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
     'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md',
     'manuscript/character-development/peak-six/authored-viewpoint-scenes.md',
     'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md',
-    'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain-story-cycle.md'
+    'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain-story-cycle.md',
+    'manuscript/character-development/expanded-journeys/31-the-marks-we-could-not-make.md'
   ];
   const cycleContents = new Map(cycleFiles.map(file => [
     file,
     readFileSync(new URL('../' + file, import.meta.url), 'utf8')
   ]));
   const allIds = [];
+  const volumeXXXIIds = new Set(['aveline_dorr','halric_sorne','dorrik_vask','tavian_rusk','mara_venn','rellan_quist','savin_merrow','deren_kaust','kerran_vale']);
   const tick = String.fromCharCode(96);
   for (const character of registry) {
     const journey = getExpandedCharacterJourney(character.id);
@@ -192,7 +202,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
       assert.ok(cycleContents.has(document), 'missing supplemental story-cycle route: ' + character.id);
       assert.ok(cycleContents.get(document).includes(marker), 'missing supplemental authored scene: ' + character.id);
     }
-    const expectedSceneCount = character.id === 'tavian_rusk' ? 2 : 1;
+    const expectedSceneCount = character.id === 'tavian_rusk' ? 3 : volumeXXXIIds.has(character.id) ? 2 : 1;
     assert.equal([...cycleContents.values()].filter(content => content.includes(marker)).length, expectedSceneCount, 'unexpected duplicate authored scene: ' + character.id);
     allIds.push(character.id);
   }
