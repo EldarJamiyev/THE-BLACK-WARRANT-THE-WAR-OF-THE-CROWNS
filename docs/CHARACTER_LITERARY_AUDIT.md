@@ -314,3 +314,16 @@ The four supplementary family histories are authored supporting figures rather t
 - No family members are registered as NPCs; no initial relationship deltas, campaign memories, contracts, deployments, verdicts or political outcomes are created. Savin's challenged deposition and Rellan's missing associate remain unresolved.
 
 **Evidence boundary:** These are supplementary pre-campaign histories, not completed 10,001-word viewpoint chapters. Structural tests do not certify emotional impact; scene-level editorial review and campaign playthrough remain necessary.
+
+---
+
+## 19 December 2026 — Interlocking pre-campaign story cycle XXXI
+
+- Added [Volume XXXI — The Marks We Could Not Make](../manuscript/character-development/expanded-journeys/31-the-marks-we-could-not-make.md), an authored pre-campaign cycle for nine existing characters: Aveline Dorr, Halric Sorne, Dorrik Vask, Tavian Rusk, Rellan Quist, Mara Venn, Deren Kaust, Savin Merrow and Kerran Vale.
+- The roadwork sequence connects civic representation, judicial independence, guild production, engineering inspection, freight brokerage, weighing, contractor muster and testimony without assigning one character omniscient knowledge. Kerran's custody vignette remains a separate Valedorn episode; his retained copy is not disclosed.
+- Added journey-weave references so each of the nine existing dossiers can discover the new supplementary history and story-cycle document. The source remains authorial; the prose is not injected wholesale into NPC dialogue or private memory.
+- Expanded the Character Arc Bible, Relationship Matrix, Voice Bible and Voice Guide with the new internal contradictions, family pressures, professional edges, voice distinctions and continuity limits.
+- Updated tests/character-literary-canon.test.mjs to require the new document, verify all nine supplementary routes and ensure each existing journey has the expected number of authored scene references.
+- No runtime character, family NPC, relationship value, campaign memory, route, resource total, contract deployment, court finding, vote, betrayal or unresolved campaign outcome was added or changed.
+
+**Evidence boundary:** The new file establishes a bounded set of authored pre-campaign scenes. Route and regression assertions establish discoverability and structural integration, not a claim that the entire cognitive cast has equal viewpoint coverage or that comparative literary superiority has been proven. Local Node validation remains required before a passing result can be claimed.
