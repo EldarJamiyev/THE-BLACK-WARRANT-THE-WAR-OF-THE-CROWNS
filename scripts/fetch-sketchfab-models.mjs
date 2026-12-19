@@ -108,7 +108,7 @@ const candidates = searchResults.filter((m) => explicitlyDownloadable(m) && allo
   const relevance = terms.reduce((score, term) => score + (text.includes(term) ? 1 : 0), 0);
   return { ...item, downloadable: true, vertices: m.vertexCount ?? m.vertex_count ?? null, faces: m.faceCount ?? m.face_count ?? null, relevance, thumbnail: m.thumbnails?.images?.[0]?.url || null };
 }).filter((m) => m.relevance > 0).sort((a, b) => (a.license === 'cc0' ? 0 : 1) - (b.license === 'cc0' ? 0 : 1) || b.relevance - a.relevance || (a.faces ?? Infinity) - (b.faces ?? Infinity));
-console.log(JSON.stringify({
+const result = {
   query,
   searchResultCount: searchResults.length,
   candidateCount: candidates.length,
@@ -121,4 +121,9 @@ console.log(JSON.stringify({
     downloadable: m.downloadable,
   })),
   candidates: candidates.slice(0, 20),
-}, null, 2));
+};
+if (args.includes('--compact')) {
+  result.candidates = result.candidates.map(({ uid, title, author, modelUrl, license, licenseLabel, vertices, faces, relevance }) => ({ uid, title, author, modelUrl, license, licenseLabel, vertices, faces, relevance }));
+  result.rejectedSamples = [];
+}
+console.log(JSON.stringify(result, null, 2));

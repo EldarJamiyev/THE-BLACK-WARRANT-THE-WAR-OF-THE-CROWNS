@@ -185,6 +185,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           <span><strong>Controls:</strong> Drag to Orbit 360° · Scroll to Zoom · Live Weather: ${esc(seasonName)}</span>
           <span><strong>Master Pipeline:</strong> 8192×8192 Cycles PBR → 4K WebP + Draco GLB</span>
           <span>Surface materials: <a href="https://polyhaven.com/license" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">Poly Haven CC0</a></span>
+          <span>Keep geometry: <a href="https://sketchfab.com/3d-models/burg-breuberg-odenwald-hesse-898e963b9a4d4962927211c9c6b11f96" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">Burg Breuberg by Dok11 · CC BY 4.0</a></span>
         </div>
       </div>
     `;

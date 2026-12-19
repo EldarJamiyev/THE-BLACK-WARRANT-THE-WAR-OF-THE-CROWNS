@@ -105,6 +105,7 @@ def parse_args():
     p.add_argument("--register-id", default="", help="Register verified model ID in assets/models_3d/manifest.json")
     p.add_argument("--source-provider", default="local-blender-procedural", help="Provenance label for manifest")
     p.add_argument("--source-url", default="", help="Source model or material URL")
+    p.add_argument("--source-uid", default="", help="Source model UID, such as a Sketchfab UID")
     p.add_argument("--source-license", default="", help="Source license identifier")
     p.add_argument("--source-author", default="", help="Source author for attribution")
     p.add_argument("--reuse-master-maps", action="store_true", help="Reuse existing 8K PNG maps in --master-dir/textures_8k if present")
@@ -196,7 +197,7 @@ def sanitize_and_budget(obj, asset_type):
             sub.render_levels = 1
             bpy.ops.object.modifier_apply(modifier=sub.name)
     elif poly_count > cap:
-        ratio = max(0.08, min(0.98, cap / float(poly_count)))
+        ratio = max(0.005, min(0.98, cap / float(poly_count)))
         dec = obj.modifiers.new(name="BudgetDecimate", type="DECIMATE")
         dec.decimate_type = "COLLAPSE"
         dec.ratio = ratio
@@ -351,13 +352,45 @@ def _bake_metallic_via_emit(obj, mats, img_name, res, out_dir):
     return img, filepath
 
 
+def _bake_albedo_via_emit(obj, mats, img_name, res, out_dir):
+    """Bake only the Principled base color so unlit/imported materials keep their texture."""
+    saved_links = []
+    temp_emits = []
+    for mat in mats:
+        nt = mat.node_tree
+        if not nt:
+            continue
+        output = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None)
+        bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if not output or not bsdf:
+            continue
+        surface = output.inputs["Surface"]
+        previous = surface.links[0].from_socket if surface.is_linked else None
+        saved_links.append((nt, surface, previous))
+        emit = nt.nodes.new("ShaderNodeEmission")
+        base = bsdf.inputs.get("Base Color")
+        if base and base.is_linked:
+            nt.links.new(base.links[0].from_socket, emit.inputs["Color"])
+        elif base:
+            emit.inputs["Color"].default_value = base.default_value
+        nt.links.new(emit.outputs["Emission"], surface)
+        temp_emits.append((nt, emit))
+    img, filepath = _bake_single_pass(obj, mats, img_name, "EMIT", res, out_dir, colorspace="sRGB", is_float=False)
+    for nt, emit in temp_emits:
+        nt.nodes.remove(emit)
+    for nt, surface, previous in saved_links:
+        if previous:
+            nt.links.new(previous, surface)
+    return img, filepath
+
+
 def bake_8k_master_maps(obj, master_tex_dir, asset_name, res, ao_samples=4):
     os.makedirs(master_tex_dir, exist_ok=True)
     mats = _get_or_init_materials(obj)
     maps = {}
     paths = {}
     # Deterministic surface passes: 1 spp + no denoiser = razor-sharp & 25x faster at 8192x8192!
-    maps["albedo"], paths["albedo"] = _bake_single_pass(obj, mats, f"{asset_name}_albedo_{res}", "DIFFUSE", res, master_tex_dir, "sRGB", False, samples=1, denoise=False)
+    maps["albedo"], paths["albedo"] = _bake_albedo_via_emit(obj, mats, f"{asset_name}_albedo_{res}", res, master_tex_dir)
     maps["roughness"], paths["roughness"] = _bake_single_pass(obj, mats, f"{asset_name}_roughness_{res}", "ROUGHNESS", res, master_tex_dir, "Non-Color", False, samples=1, denoise=False)
     maps["metallic"], paths["metallic"] = _bake_metallic_via_emit(obj, mats, f"{asset_name}_metallic_{res}", res, master_tex_dir)
     if _has_emissive_material(mats):
@@ -570,13 +603,13 @@ def render_4angle_qa_sheet(obj, qa_sheet_path):
         except OSError:
             pass
     sheet.pixels.foreach_set(canvas.ravel())
-    sheet.filepath_raw = qa_sheet_path
+    sheet.filepath_raw = os.path.abspath(qa_sheet_path)
     sheet.file_format = "PNG"
     sheet.save()
     bpy.data.images.remove(sheet)
 
 
-def update_manifest(register_id, rel_output, qa_report, provider, source_url="", source_license="", source_author=""):
+def update_manifest(register_id, rel_output, qa_report, provider, source_url="", source_license="", source_author="", source_uid=""):
     os.makedirs(os.path.dirname(MANIFEST_PATH), exist_ok=True)
     if os.path.exists(MANIFEST_PATH):
         with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
@@ -607,6 +640,8 @@ def update_manifest(register_id, rel_output, qa_report, provider, source_url="",
         record["sourceLicense"] = source_license
     if source_author:
         record["sourceAuthor"] = source_author
+    if source_uid:
+        record["sourceUid"] = source_uid
     data.setdefault("models", {})[register_id] = record
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
@@ -685,7 +720,8 @@ def main():
 
         abs_out = os.path.abspath(args.output)
         os.makedirs(os.path.dirname(abs_out), exist_ok=True)
-        candidate_out = abs_out + ".candidate"
+        output_root, output_ext = os.path.splitext(abs_out)
+        candidate_out = f"{output_root}.candidate{output_ext or '.glb'}"
         if os.path.exists(candidate_out):
             os.remove(candidate_out)
         bpy.ops.object.select_all(action="DESELECT")
@@ -756,7 +792,7 @@ def main():
             os.replace(candidate_out, abs_out)
             if args.register_id:
                 rel_out = os.path.relpath(abs_out, REPO_ROOT)
-                update_manifest(args.register_id, rel_out, qa_report, args.source_provider, args.source_url, args.source_license, args.source_author)
+                update_manifest(args.register_id, rel_out, qa_report, args.source_provider, args.source_url, args.source_license, args.source_author, args.source_uid)
         elif os.path.exists(candidate_out):
             os.remove(candidate_out)
 

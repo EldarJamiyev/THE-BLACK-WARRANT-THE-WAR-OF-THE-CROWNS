@@ -18,6 +18,9 @@ test('Local 8K Blender 5.3 pipeline enforces sequential lock, Dual-UV bake, Blen
   assert.match(py, /foreach_get/, 'Must use numpy C-buffer foreach_get for 8K pixel checks');
   assert.match(py, /export_image_format="AUTO"/, 'Must use valid Blender 5.3 glTF image format enum');
   assert.match(py, /sys\.exit\(3\)/, 'Must exit with code 3 when --require-pass fails');
+  assert.match(py, /_bake_albedo_via_emit/);
+  assert.match(py, /ratio = max\(0\.005/);
+  assert.match(py, /--export-master-glb/);
 
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   assert.match(pkg.scripts['gen:3d'], /generate-local-3d\.mjs/);
@@ -45,18 +48,22 @@ test('Poly Haven acquisition supports 8K-to-1K PBR maps, provenance, and reposit
   const lib = fs.readFileSync(path.join(ROOT, 'scripts/blender_studio_lib.py'), 'utf8');
   assert.match(lib, /apply_geometric_displacement/);
   assert.match(lib, /ScannedGeometricDisplacement/);
+  const verify = fs.readFileSync(path.join(ROOT, 'scripts/verify-3d-assets.mjs'), 'utf8');
+  assert.match(verify, /Required runtime 3D manifest is missing/);
+  assert.match(verify, /Required runtime model is missing from manifest/);
 });
 
 test('Sketchfab acquisition uses authenticated Data and Download API v3 with safe archive extraction', () => {
   const fetcher = fs.readFileSync(path.join(ROOT, 'scripts/fetch-sketchfab-models.mjs'), 'utf8');
-  assert.match(fetcher, /\/v3\/models\//);
+  assert.match(fetcher, /api\.sketchfab\.com\/v3/);
+  assert.match(fetcher, /\$\{API\}\/models\//);
   assert.match(fetcher, /Authorization: `Token \$\{token\}`/);
   assert.match(fetcher, /\/download/);
   assert.match(fetcher, /allowedLicense/);
   assert.match(fetcher, /extract-sketchfab-archive\.py/);
   const extractor = fs.readFileSync(path.join(ROOT, 'scripts/extract-sketchfab-archive.py'), 'utf8');
   assert.match(extractor, /Unsafe archive member/);
-  assert.match(extractor, /Referenced dependencies/);
+  assert.match(extractor, /referenced dependencies/i);
 });
 
 test('Self-hosted Three.js ESM + Draco WASM vendor bundle exists with zero npm runtime dependencies', () => {
@@ -91,6 +98,7 @@ test('All 6 sequentially baked Draco GLB models pass QA manifest verification & 
     const rec = data.models?.[id];
     assert.ok(rec, `Missing model record in manifest.json: ${id}`);
     assert.ok(rec.sourceProvider, `${id} must record sourceProvider provenance`);
+    if (rec.type === 'architecture') assert.equal(rec.masterBakeRes, 8192, `${id} architecture must have an 8K master`);
     assert.equal(rec.qaPass, true, `${id} must have qaPass === true`);
     assert.equal(rec.nanVertices, 0, `${id} must have 0 NaN vertices`);
     assert.equal(rec.hasUvs, true, `${id} must have valid UV layer`);

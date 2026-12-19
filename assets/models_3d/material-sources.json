@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "license": "CC0",
+  "assets": {
+    "ashlar_stone": {
+      "assetId": "stone_wall",
+      "license": "CC0",
+      "sourceUrl": "https://polyhaven.com/a/stone_wall",
+      "maps": {
+        "diff": {
+          "path": "ashlar_stone/diff.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/stone_wall/stone_wall_diff_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 337559405,
+          "imageValidated": true
+        },
+        "nor_gl": {
+          "path": "ashlar_stone/nor_gl.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/stone_wall/stone_wall_nor_gl_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 140310981,
+          "imageValidated": true
+        },
+        "rough": {
+          "path": "ashlar_stone/rough.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/stone_wall/stone_wall_rough_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 90682860,
+          "imageValidated": true
+        },
+        "ao": {
+          "path": "ashlar_stone/ao.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/stone_wall/stone_wall_ao_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 83419997,
+          "imageValidated": true
+        },
+        "arm": {
+          "path": "ashlar_stone/arm.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/stone_wall/stone_wall_arm_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 146744573,
+          "imageValidated": true
+        },
+        "disp": {
+          "path": "ashlar_stone/disp.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/stone_wall/stone_wall_disp_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 28367909,
+          "imageValidated": true
+        }
+      }
+    },
+    "slate_roof": {
+      "assetId": "roof_slates_02",
+      "license": "CC0",
+      "sourceUrl": "https://polyhaven.com/a/roof_slates_02",
+      "maps": {
+        "diff": {
+          "path": "slate_roof/diff.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/roof_slates_02/roof_slates_02_diff_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 340739935,
+          "imageValidated": true
+        },
+        "nor_gl": {
+          "path": "slate_roof/nor_gl.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/roof_slates_02/roof_slates_02_nor_gl_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 354511846,
+          "imageValidated": true
+        },
+        "rough": {
+          "path": "slate_roof/rough.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/roof_slates_02/roof_slates_02_rough_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 112737251,
+          "imageValidated": true
+        },
+        "ao": {
+          "path": "slate_roof/ao.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/roof_slates_02/roof_slates_02_ao_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 304931298,
+          "imageValidated": true
+        },
+        "arm": {
+          "path": "slate_roof/arm.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/roof_slates_02/roof_slates_02_arm_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 255854349,
+          "imageValidated": true
+        },
+        "disp": {
+          "path": "slate_roof/disp.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/roof_slates_02/roof_slates_02_disp_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 74230118,
+          "imageValidated": true
+        }
+      }
+    },
+    "cliff_rock": {
+      "assetId": "rock_06",
+      "license": "CC0",
+      "sourceUrl": "https://polyhaven.com/a/rock_06",
+      "maps": {
+        "diff": {
+          "path": "cliff_rock/diff.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/rock_06/rock_06_diff_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 110090734,
+          "imageValidated": true
+        },
+        "nor_gl": {
+          "path": "cliff_rock/nor_gl.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/rock_06/rock_06_nor_gl_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 78374430,
+          "imageValidated": true
+        },
+        "rough": {
+          "path": "cliff_rock/rough.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/rock_06/rock_06_rough_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 121052409,
+          "imageValidated": true
+        },
+        "ao": {
+          "path": "cliff_rock/ao.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/rock_06/rock_06_ao_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 51173874,
+          "imageValidated": true
+        },
+        "arm": {
+          "path": "cliff_rock/arm.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/rock_06/rock_06_arm_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 93352706,
+          "imageValidated": true
+        },
+        "disp": {
+          "path": "cliff_rock/disp.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/rock_06/rock_06_disp_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 76974809,
+          "imageValidated": true
+        }
+      }
+    },
+    "rough_timber": {
+      "assetId": "bark_brown_02",
+      "license": "CC0",
+      "sourceUrl": "https://polyhaven.com/a/bark_brown_02",
+      "maps": {
+        "diff": {
+          "path": "rough_timber/diff.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/bark_brown_02/bark_brown_02_diff_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 96605126,
+          "imageValidated": true
+        },
+        "nor_gl": {
+          "path": "rough_timber/nor_gl.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/bark_brown_02/bark_brown_02_nor_gl_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 124382855,
+          "imageValidated": true
+        },
+        "rough": {
+          "path": "rough_timber/rough.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/bark_brown_02/bark_brown_02_rough_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 27628720,
+          "imageValidated": true
+        },
+        "ao": {
+          "path": "rough_timber/ao.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/bark_brown_02/bark_brown_02_ao_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 64234199,
+          "imageValidated": true
+        },
+        "arm": {
+          "path": "rough_timber/arm.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/bark_brown_02/bark_brown_02_arm_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 88083577,
+          "imageValidated": true
+        },
+        "disp": {
+          "path": "rough_timber/disp.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/bark_brown_02/bark_brown_02_disp_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 26417360,
+          "imageValidated": true
+        }
+      }
+    },
+    "cobblestone": {
+      "assetId": "cobblestone_floor_08",
+      "license": "CC0",
+      "sourceUrl": "https://polyhaven.com/a/cobblestone_floor_08",
+      "maps": {
+        "diff": {
+          "path": "cobblestone/diff.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/cobblestone_floor_08/cobblestone_floor_08_diff_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 94630713,
+          "imageValidated": true
+        },
+        "nor_gl": {
+          "path": "cobblestone/nor_gl.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/cobblestone_floor_08/cobblestone_floor_08_nor_gl_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 125414215,
+          "imageValidated": true
+        },
+        "rough": {
+          "path": "cobblestone/rough.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/cobblestone_floor_08/cobblestone_floor_08_rough_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 33876761,
+          "imageValidated": true
+        },
+        "ao": {
+          "path": "cobblestone/ao.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/cobblestone_floor_08/cobblestone_floor_08_ao_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 58798846,
+          "imageValidated": true
+        },
+        "arm": {
+          "path": "cobblestone/arm.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/cobblestone_floor_08/cobblestone_floor_08_arm_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 86699491,
+          "imageValidated": true
+        },
+        "disp": {
+          "path": "cobblestone/disp.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/cobblestone_floor_08/cobblestone_floor_08_disp_8k.png",
+          "resolution": "8k",
+          "format": "png",
+          "bytes": 58232122,
+          "imageValidated": true
+        }
+      }
+    }
+  },
+  "cacheRoot": "scratch/pbr-cache"
+}
