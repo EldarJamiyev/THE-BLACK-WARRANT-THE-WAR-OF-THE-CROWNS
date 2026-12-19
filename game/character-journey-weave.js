@@ -177,6 +177,8 @@ const HISTORY_XXXII_IDS = new Set(['isolde_valemont','elenora_valemont','edric_a
 const HISTORY_XXXII_DOCUMENT = 'manuscript/character-development/expanded-journeys/32-the-space-between-two-queens.md';
 const HISTORY_XXXIII_IDS = new Set(['korvin_varga']);
 const HISTORY_XXXIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md';
+const HISTORY_XXXIV_IDS = new Set(['mahir_qadren','khasar_tegin','dain_orrow','haakon_greywake','garran_veld']);
+const HISTORY_XXXIV_DOCUMENT = 'manuscript/character-development/expanded-journeys/34-the-lives-behind-the-oaths.md';
 const HISTORY_XXIX_IDS = new Set(['tavian_rusk','arven_talm','kerran_vale']);
 const HISTORY_XXIX_DOCUMENT = 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md';
 const HISTORY_XXIII_IDS = new Set([
@@ -224,7 +226,8 @@ const HISTORY_ROUTES = [
   [HISTORY_XXX_IDS, HISTORY_XXX_DOCUMENT],
   [HISTORY_XXXI_IDS, HISTORY_XXXI_DOCUMENT],
   [HISTORY_XXXII_IDS, HISTORY_XXXII_DOCUMENT],
-  [HISTORY_XXXIII_IDS, HISTORY_XXXIII_DOCUMENT]
+  [HISTORY_XXXIII_IDS, HISTORY_XXXIII_DOCUMENT],
+  [HISTORY_XXXIV_IDS, HISTORY_XXXIV_DOCUMENT]
 ];
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
