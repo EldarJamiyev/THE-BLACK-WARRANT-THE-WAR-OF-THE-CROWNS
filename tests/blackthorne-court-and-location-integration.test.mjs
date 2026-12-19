@@ -97,6 +97,7 @@ test('the 19 approved Blackthorne people are canonical, cognitive, autonomous an
     assert.deepEqual(profile.dailySchedule.map(block => block.timeBlock), ['dawn', 'midday', 'dusk', 'night']);
     assert.ok(profile.literaryProfile?.expandedJourney, `missing literary journey: ${id}`);
     assert.ok(profile.literaryProfile.sceneSeeds?.length >= 3, `missing scene seeds: ${id}`);
+    assert.ok(profile.literaryProfile.arcStages?.length >= 4, `missing four-stage narrative arc: ${id}`);
     assert.ok(character.officeBoundaries?.length > 30, `missing office boundaries: ${id}`);
     if (id === 'roland_ashcombe') assert.match(character.officeBoundaries, /Toğrul Garamov retains the separate Household Champion remit/i);
     if (id === 'corvin_steelwright') assert.match(character.officeBoundaries, /Hadrik remains House Garamov’s Master Armorer and Master Smith/i);
