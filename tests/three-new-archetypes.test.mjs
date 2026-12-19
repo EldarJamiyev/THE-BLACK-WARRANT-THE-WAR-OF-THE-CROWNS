@@ -20,9 +20,9 @@ const NEW_CHARACTERS = Object.freeze([
 ]);
 
 test('the siege-engineering specialist and two independent archetypes remain canonical, profiled, scheduled and discoverable', () => {
-  assert.equal(CANON_CHARACTERS.length, 104);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 116);
-  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 116);
+  assert.equal(CANON_CHARACTERS.length, 107);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 119);
+  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 119);
   assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 46);
   assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 46);
 
