@@ -228,13 +228,14 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
           `}
       </div>
 
-      <div class="intel-subhead" data-loc-section="history" data-testid="loc-history-section">2. History &amp; Origins</div>
+      <div class="intel-subhead" data-loc-section="history" data-testid="loc-history-section">2. Full History, Origins &amp; Canonical Records</div>
       ${renderEntityChronicleHistoryHTML({
         entityName: loc.isCanonical ? loc.name : '',
         aliases: loc.isCanonical ? [loc.plateTitle, loc.subtitle].filter(Boolean) : [],
         cards: loc.storySections?.history?.matchedCards || [],
         emptyMessage: loc.storySections?.history?.emptyMessage || (loc.isCanonical ? 'No archived Story Cards are linked directly to this canonical site yet.' : 'No separate historical chronicle or noble dynasty is recorded for this regional holding.'),
-        emptyTestId: 'loc-history-empty'
+        emptyTestId: 'loc-history-empty',
+        expandRecords: true
       })}
 
       <div class="intel-subhead" data-loc-section="architecture">3. Architecture &amp; Defences</div>
