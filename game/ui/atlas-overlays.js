@@ -8,7 +8,7 @@
 import { esc } from '../ui-chrome.js';
 import { formatArtUrl } from '../canon-data.js';
 import { renderHeraldicBannerHTML } from '../heraldry.js';
-import { renderEntityChronicleHistoryHTML } from './chronicle-history.js';
+import { renderEntityChronicleHistoryHTML, renderNarrativeSectionsHTML } from './chronicle-history.js';
 import { MAP_LENS_LEGENDS } from '../map-renderer.js';
 import {
   selectAtlasLayerState,
@@ -227,6 +227,7 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
             <div><small>Supply / Market</small><strong>${loc.supplyConnected ? 'Linked' : 'Cut Off'} · ${loc.marketAccessPct}%</strong></div>
           `}
       </div>
+      ${renderNarrativeSectionsHTML(loc.storySections?.overview?.narrative, 'full-location-narrative')}
 
       <div class="intel-subhead" data-loc-section="history" data-testid="loc-history-section">2. Full History, Origins &amp; Canonical Records</div>
       ${renderEntityChronicleHistoryHTML({
