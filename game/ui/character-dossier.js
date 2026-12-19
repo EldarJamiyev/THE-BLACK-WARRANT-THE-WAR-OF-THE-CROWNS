@@ -14,7 +14,7 @@ import { COMPANION_ANIMALS, formatArtUrl, getCharacterPortraitMarkup } from '../
 import { esc } from '../ui-chrome.js';
 import { selectCharacterDossier } from '../selectors/world-intelligence.js';
 import { getCharacterOrganizationBanner, renderHeraldicBannerHTML } from '../heraldry.js';
-import { renderEntityChronicleHistoryHTML } from './chronicle-history.js';
+import { renderEntityChronicleHistoryHTML, renderNarrativeSectionsHTML } from './chronicle-history.js';
 import { getVisibleProvenanceLedger } from '../persistent-npc-memory.js';
 
 const TITLE_PREFIXES = new Set([
@@ -138,6 +138,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
             <div class="dossier-section" data-dossier-section="biography-personality">
               <h3 class="artisan-book-ribbon">I. Biography &amp; Personality</h3>
               <p class="dossier-prose artisan-dropcap">${esc(dossier.storySections?.biography?.summary || dossier.summary || 'No extended biographical entry is archived for this figure yet.')}</p>
+              ${renderNarrativeSectionsHTML(dossier.storySections?.biography?.narrative, 'full-character-narrative')}
             ${dossier.voiceProfile && dossier.voiceProfile.available !== false ? `
               <div class="intel-meta-line" style="margin-bottom:10px">
                 <span>Register: ${esc(dossier.voiceProfile.register || 'Court')}</span>
