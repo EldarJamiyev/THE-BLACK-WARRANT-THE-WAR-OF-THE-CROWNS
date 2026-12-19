@@ -1485,7 +1485,7 @@ export const FEMALE_CHARACTER_IDS = new Set([
   'hesper_vane', 'astrid_kelp_eye', 'brenna_moss',
   'lysa_quill', 'mirena_vaust', 'renna_vale', 'mina_pell', 'sela_fen', 'aveline_dorr',
   'mira_solen', 'verena_bargewell', 'freya_skarsdottir', 'helena_veyrmark',
-  'sister_celeste_morn', 'rowena_briar', 'zahra_khalid', 'rhela_taryn', 'mara_venn'
+  'sister_celeste_morn', 'rowena_briar', 'zahra_khalid', 'rhela_taryn', 'mara_venn', 'eveline_rosenthal', 'evelyne_marcell', 'beatrice_fenwick', 'nella_reed', 'ysoria_vale'
 ]);
 
 export const VOICE_CAST_POOLS = Object.freeze({
