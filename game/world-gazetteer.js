@@ -6884,3 +6884,97 @@ export const GAZETTEER_ROUTES = [
     "tollOwner": null
   }
 ];
+
+
+/**
+ * Non-coordinate features belonging to existing surveyed map locations.
+ * These are intentionally not independent map nodes: they inherit the parent's
+ * position and jurisdiction, and never fabricate a coordinate or settlement.
+ */
+export const GAZETTEER_LOCATION_FEATURES = Object.freeze([
+  Object.freeze({
+    id: 'garamov_family_vault',
+    name: 'The Garamov Family Vault',
+    parentLocationId: 'blackthorne_keep',
+    featureKind: 'restricted_interior',
+    districtId: 'family_vault',
+    mapPresentation: 'blackthorne_keep_interior',
+    accessRule: 'Restricted House interior. Eldar and explicitly authorized House family may enter; others require permission. Access does not authenticate any document found inside.',
+    description: 'A protected chamber beneath an older wing of Blackthorne Keep, used for family remembrance, burial records, signet rings, heirlooms and selected sealed papers. Its contents must be examined and authenticated; the vault is not an automatic source of proof or a device for revealing unresolved secrets.',
+    searchable: true
+  }),
+  Object.freeze({
+    id: 'eldar_aliya_private_chambers',
+    name: 'Eldar and Aliya’s Private Chambers',
+    parentLocationId: 'blackthorne_keep',
+    featureKind: 'private_household_interior',
+    districtId: 'private_chambers',
+    mapPresentation: 'blackthorne_keep_interior',
+    accessRule: 'Private suite belonging to Eldar and Aliya. Entry by another person requires explicit invitation or a clearly authorized household duty; neither courtesy nor office grants automatic access.',
+    description: 'A secluded suite within Blackthorne Keep overlooking the valley, reserved for private conversation, companionship, correspondence and rest. Political events may intrude, but the chambers remain distinct from public court and sovereign offices.',
+    searchable: true
+  }),
+  Object.freeze({
+    id: 'ordel_ferry_ledger_gauge',
+    name: 'Ordel Ferry Ledger and River-Gauge Marks',
+    parentLocationId: 'tiravel',
+    relatedLocationIds: Object.freeze(['crown_sluice', 'floodgate_keep', 'millreach', 'troutmarket']),
+    featureKind: 'river_infrastructure_and_record',
+    mapPresentation: 'parent_location_detail',
+    linkedRouteIds: Object.freeze(['edge_136_crown_sluice_to_floodgate_keep','edge_138_floodgate_keep_to_tiravel','edge_141_silverford_to_tiravel','edge_142_tiravel_to_millreach','edge_143_tiravel_to_troutmarket']),
+    accessRule: 'Publicly inspectable operational records under Ordel river and ferry law; individual manifests and passenger details remain subject to lawful custody and privacy.',
+    description: 'The ferry ledger records crew, direction, time, passengers, animals, cargo, fees, water state, weather and damage. Fixed gauge marks record the date, river level, rain, current and debris. A gauge is an observation, not a flood prediction; a planned departure is not a completed passage.',
+    searchable: true
+  })
+]);
+
+/**
+ * Route networks describe how existing or deterministically generated corridors
+ * are used. They do not invent direct links, route lengths, or map coordinates.
+ */
+export const GAZETTEER_ROUTE_NETWORKS = Object.freeze([
+  Object.freeze({
+    id: 'borderland_minor_paths',
+    name: 'Borderland Minor Roads, Market Paths, Fords and Drovers’ Tracks',
+    networkKind: 'generated_local_transport',
+    routeHierarchy: 'local',
+    corridorType: 'local_parish',
+    generationSource: 'game/world-expansion.js',
+    generatedEdgeMatch: Object.freeze({ roadHierarchy: 'local', corridorType: 'local_parish' }),
+    routeKinds: Object.freeze(['farm tracks','market paths','timber drags','charcoal lanes','drovers’ routes','footpaths','footbridges','fords','seasonal shortcuts']),
+    accessAndUse: 'Existing customary use does not automatically create a public right of way. Footpaths may not carry pack animals; fords change with water; timber drags can damage crops; military traffic can damage fences, harvests and local trust.',
+    operationalLimits: 'Generated only where the deterministic terrain and route validator finds a viable connection. A local track is not automatically a wagon road or all-weather passage.',
+    routeIds: Object.freeze([])
+  }),
+  Object.freeze({
+    id: 'salt_road',
+    name: 'The Salt Road',
+    networkKind: 'trade_route_network',
+    commodity: 'salt',
+    routeIds: Object.freeze(['edge_119_ordu_tengir_to_saltpan_station','edge_132_eastwind_beacon_to_saltpan_station','edge_133_saltpan_station_to_iron_hoof_ford','edge_171_krakens_reach_to_saltspire','edge_182_saltspire_to_reefwatch_light','edge_184_saltspire_to_copper_bay','edge_185_iron_tide_to_saltspire']),
+    anchorLocationIds: Object.freeze(['ordu_tengir','saltpan_station','eastwind_beacon','iron_hoof_ford','krakens_reach','saltspire','reefwatch_light','copper_bay','iron_tide']),
+    topologyNote: 'A network of inland salt-producing, caravan and maritime branches, not a single newly surveyed road or an invented direct land connection between every anchor.',
+    accessAndUse: 'Traffic depends on existing route condition, tolls, weather, safety, alternative markets and available carriers. Salt demand and transport capacity are finite; excessive levies can divert trade.',
+    operationalLimits: 'Only the listed existing corridors are assigned to this network; no route length, coordinates or new settlement are inferred.'
+  }),
+  Object.freeze({
+    id: 'ordel_river_ferry_gauge',
+    name: 'Ordel River Ferries and Gauge Network',
+    networkKind: 'river_transport_and_observation',
+    commodity: 'river_freight_and_passage',
+    routeIds: Object.freeze(['edge_136_crown_sluice_to_floodgate_keep','edge_138_floodgate_keep_to_tiravel','edge_141_silverford_to_tiravel','edge_142_tiravel_to_millreach','edge_143_tiravel_to_troutmarket']),
+    anchorLocationIds: Object.freeze(['crown_sluice','floodgate_keep','tiravel','silverford','millreach','troutmarket']),
+    featureIds: Object.freeze(['ordel_ferry_ledger_gauge']),
+    operationalLimits: 'The river graph provides navigable corridors, not guaranteed ferry capacity or a confirmed departure. Ferries, crews, current, water level and weather must be checked separately.'
+  })
+]);
+
+// Attach network membership to already surveyed corridors. Pathfinding continues
+// to use each corridor's existing endpoints, tier, distance and movement costs.
+const _routeNetworksById = new Map(
+  GAZETTEER_ROUTE_NETWORKS.flatMap(network => (network.routeIds || []).map(routeId => [routeId, network.id]))
+);
+for (const route of GAZETTEER_ROUTES) {
+  const networkId = _routeNetworksById.get(route.id);
+  if (networkId) route.routeNetworkIds = [networkId];
+}
