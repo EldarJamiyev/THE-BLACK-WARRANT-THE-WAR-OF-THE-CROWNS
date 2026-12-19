@@ -41,6 +41,7 @@ def main() -> None:
     sprite_root = ROOT / "assets" / "sprites"
     sprites = inventory(sprite_root, "assets/sprites")
     root_entries = {}
+    root_images = {}
     collections = {}
     for record in sprites:
         path = pathlib.PurePosixPath(record["path"])
@@ -49,7 +50,7 @@ def main() -> None:
             if path.suffix == ".svg":
                 root_entries[path.stem] = {"id": path.stem, "svg": record["path"], "sha256": record["sha256"]}
             elif path.name == "black-banner-wax-seal.png":
-                root_entries["black-banner-wax-seal"] = {"id": "black-banner-wax-seal", "image": record["path"], "sha256": record["sha256"]}
+                root_images[path.stem] = {"id": path.stem, "image": record["path"], "sha256": record["sha256"]}
         else:
             group = parts[0]
             collections.setdefault(group, []).append(record)
@@ -57,6 +58,7 @@ def main() -> None:
         "version": "4.0.0",
         "catalogGenerator": "scripts/build-2d-asset-catalogs.py",
         "sprites": dict(sorted(root_entries.items())),
+        "images": dict(sorted(root_images.items())),
         "collections": {
             group: {
                 "path": f"assets/sprites/{group}/",

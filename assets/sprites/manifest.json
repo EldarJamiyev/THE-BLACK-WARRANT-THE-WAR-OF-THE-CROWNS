@@ -7,11 +7,6 @@
       "svg": "assets/sprites/ancient-ruin.svg",
       "sha256": "5f4351c459558b063f4eaebd2f5efc22bb84f6f6af17afb9ad3dbc34f2a44524"
     },
-    "black-banner-wax-seal": {
-      "id": "black-banner-wax-seal",
-      "image": "assets/sprites/black-banner-wax-seal.png",
-      "sha256": "2e182d99dfd7b94b0a8297c6d5a20bacba0a5951f463c22053cb4a6d0c77e139"
-    },
     "boundary-pillar": {
       "id": "boundary-pillar",
       "svg": "assets/sprites/boundary-pillar.svg",
@@ -116,6 +111,13 @@
       "id": "weapon-nightfall",
       "svg": "assets/sprites/weapon-nightfall.svg",
       "sha256": "36c2d77e6e9637731752dd00b7993f193eea9e7592ea6498c4ae74c682b909f0"
+    }
+  },
+  "images": {
+    "black-banner-wax-seal": {
+      "id": "black-banner-wax-seal",
+      "image": "assets/sprites/black-banner-wax-seal.png",
+      "sha256": "2e182d99dfd7b94b0a8297c6d5a20bacba0a5951f463c22053cb4a6d0c77e139"
     }
   },
   "collections": {
