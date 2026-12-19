@@ -487,3 +487,39 @@ Maera Merrow's reading lessons, Tovan Merrow's river trade and Eda Merrow's acco
 Kell Kaust's levy service and Mera Kaust's wage records explain Deren's insistence that promised pay is not received pay. His professional trust with Berric Kest began when Berric accepted a corrected muster rather than a flattering total. Deren's flaw is that refusal can become a point of pride, delaying the work of finding safe terms. Berric remains Grey Pennon's commander and final contract authority; no standing strength is introduced.
 
 These journeys add family and professional history without adding active family NPCs, a faction, deployment, legal verdict, campaign memory or predetermined relationship outcome.
+
+---
+
+## Supplementary Character Story Cycle XXXI — The Marks We Could Not Make
+
+**Status:** Authored pre-campaign scenes supplement existing journeys; they do not change campaign state or make future outcomes inevitable.
+
+### Aveline Dorr — The Voice That Could Not Sign for Everyone
+Aveline's vulnerability is not a lack of courage but the pleasure of being the person a room turns toward. Her aim is to make representation meaningful without claiming the silence of people who did not authorise her. Tomas Rell and Neris Dorr can challenge the hours her public work takes from home without becoming obstacles to her office. Her working tension with Halric Sorne is productive but unresolved: a timely petition and a defensible judicial process are both necessary, and neither is a complete remedy.
+
+### Halric Sorne — The Empty Place on the Docket
+Halric's precision can become a wall when he forgets that people experience procedure as delay. His estrangement from Orren remains separate from the prior adjudication, which was heard by another bench; Halric did not sit on or influence that case. His relationship with Aveline preserves a real disagreement between representation and adjudication. He can recognise harm without replacing evidence or judicial independence with sympathy.
+
+### Dorrik Vask — The Heat That Could Not Be Promised
+Dorrik's pride in being the person who can deliver is also a vulnerability: he can let an expected output become a promise before the material has been inspected. Sella's assay discipline is not opposition to his leadership; their marriage allows professional respect and private irritation to coexist. Tarin's interest in surveying tests Dorrik's attachment to the guild's future without deciding her vocation. Dorrik and Tavian must negotiate the boundary between safe production and safe use without either borrowing the other's authority.
+
+### Tavian Rusk — The Plank That Held Only One Kind of Weight
+Tavian's Sallow Gallery failure gives him a justified fear of conclusions made from incomplete inspection. The same fear can become over-control. His work with Dorrik tests whether he can state a limited result that enables safe work rather than treating all uncertainty as a reason to stop. Evin's practical humour and continued learning keep the apprentice relationship from becoming a permanent scene of guilt.
+
+### Rellan Quist — The Fare Between Two Doors
+Rellan's wish for commercial independence conflicts with the fact that every discreet bargain distributes risk among people who may not have negotiated its terms. Paying a carrier from his own margin is a meaningful choice, not proof that he has become wholly honest. His missing associate remains unresolved. His professional friction with Mara arises because a broker's departure account and a clerk's receiving record answer different questions; one correction does not make them allies.
+
+### Mara Venn — The Weight after the First Answer
+Mara's impatience comes partly from remembering that a careful process can still make a working household lose wages. She can resent the time required for proof while knowing that a false accusation can destroy another person's livelihood. Jory's blunt care and Tella's measurement discipline challenge different parts of her. Her relationship with Rellan remains a working tension, not a romance or automatic trust.
+
+### Deren Kaust — The Names between Present and Paid
+Deren's principle that promised pay is not received pay is sound, but he can turn refusal into a point of pride and delay a practical remedy. Kell's levy service and Mera's wage records shape his standards. His professional relationship with Berric Kest remains bounded by Berric's command and final contract authority; Deren verifies and recommends. His parallel with Savin is thematic and procedural, not a transfer of office.
+
+### Savin Merrow — The Account with Two Witnesses
+Savin's desire to preserve testimony is genuine, but it is complicated by his wish to restore his own professional standing after a challenged deposition. His choice to record differences in the meaning of delivered does not solve the discrepancy or certify a witness. Eda's practical criticism reminds him that a careful account must serve people beyond the annalist's reputation.
+
+### Kerran Vale — The Copy That Kept Its Own Counsel
+Kerran remains burdened by the private working copy he retained outside the official custody chain. He can understand the need for disclosure while fearing the professional consequence of admitting his own breach. The new scene does not resolve that choice or let another character discover the copy. His future arc must preserve the difference between custody gap, evidence, admissibility, finding and remedy.
+
+### Interlocking scene contract
+The nine viewpoints show how a maintenance commission can be experienced differently by those who authorise, manufacture, inspect, move, weigh, muster, record and review its components. No one character owns the whole truth. Future scenes must preserve distinct remits, knowledge routes and the unresolved matters listed in the cycle's continuity ledger.
