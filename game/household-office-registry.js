@@ -44,7 +44,8 @@ export const HOUSEHOLD_OFFICE_ASSIGNMENTS = Object.freeze([
     id: 'seneschal',
     department: 'Household & Domestic Administration',
     office: 'Seneschal · Master of the Household',
-    holderId: 'mathias_wrenford',
+    holderId: null,
+    holderCardTitle: 'Lord Mathias Wrenford — The Steady Hand',
     holderName: 'Lord Mathias Wrenford',
     scope: 'Household administration, servants, domestic schedules, kitchens, household stores, procurement coordination, routine maintenance schedules and administrative reporting.',
     additionalDuties: ['Coordinates cellar and pantry staff, salt-meat and root-store inventories, table provisioning and routine issue records.', 'Performs the functional chamberlain work: audience schedules, household precedence, guest accommodation and retainer assignments.', 'Coordinates ladies-in-waiting and chamber attendants as an existing unnamed household staff group, respecting Aliya and Serella’s personal authority.'],
@@ -64,7 +65,8 @@ export const HOUSEHOLD_OFFICE_ASSIGNMENTS = Object.freeze([
     id: 'house_marshal',
     department: 'Household Military & Protection',
     office: 'House Marshal',
-    holderId: 'malcolm_greymark',
+    holderId: null,
+    holderCardTitle: 'Ser Malcolm Greymark — The House Marshal',
     holderName: 'Ser Malcolm Greymark',
     scope: 'Household soldiers, estate garrisons and House retainers when separately mustered under House authority.',
     additionalDuties: ['Coordinates House-force readiness with Garran’s keep security and with the Black Banner only when Eldar authorizes a unified operation.'],
@@ -74,7 +76,8 @@ export const HOUSEHOLD_OFFICE_ASSIGNMENTS = Object.freeze([
     id: 'chancellor',
     department: 'Law, Seals & Diplomacy',
     office: 'Chancellor · Keeper of the Seal',
-    holderId: 'alistair_penrose',
+    holderId: null,
+    holderCardTitle: 'Lord Alistair Penrose — Keeper of the Seal',
     holderName: 'Lord Alistair Penrose',
     scope: 'Official correspondence, charters, decrees, treaties, contracts, legal records, seals and formal delegations.',
     additionalDuties: ['Maintains the legal instruments governing the Regency Writ, succession and House judgments with Serella.'],
@@ -104,7 +107,8 @@ export const HOUSEHOLD_OFFICE_ASSIGNMENTS = Object.freeze([
     id: 'lands_warden',
     department: 'Treasury & Provisioning',
     office: 'Warden of the Lands',
-    holderId: 'hugh_fenmere',
+    holderId: null,
+    holderCardTitle: 'Lord Hugh Fenmere — Warden of the Lands',
     holderName: 'Lord Hugh Fenmere',
     scope: 'Rural estates, tenant farms, village harvests, rents, agricultural conditions, land disputes and local granary reporting.',
     additionalDuties: ['Coordinates harvest forecasts and rural replenishment with Mathias and audited valuations with Ysabet.'],
@@ -114,7 +118,8 @@ export const HOUSEHOLD_OFFICE_ASSIGNMENTS = Object.freeze([
     id: 'stablemaster',
     department: 'Stables, Craft & Health',
     office: 'Keeper of the Stables',
-    holderId: 'tristan_valehart',
+    holderId: null,
+    holderCardTitle: 'Ser Tristan Valehart — Keeper of the Stables',
     holderName: 'Ser Tristan Valehart',
     scope: 'Private household stables, family and messenger mounts, breeding stock, grooms, saddlery, animal care and mounted travel preparation.',
     additionalDuties: ['The existing stable staff include unnamed farriers, grooms and tack repairers; Tristan schedules their work and certifies mounts as fit for household travel.', 'Coordinates with Harlan when household animals are considered for campaign transport.'],
@@ -144,7 +149,8 @@ export const HOUSEHOLD_OFFICE_ASSIGNMENTS = Object.freeze([
     id: 'household_physician',
     department: 'Stables, Craft & Health',
     office: 'Resident Household Physician',
-    holderId: 'isolde_fenwick',
+    holderId: null,
+    holderCardTitle: 'Mistress Isolde Fenwick — The Quiet Healer',
     holderName: 'Mistress Isolde Fenwick',
     scope: 'Private medical care for Eldar, Serella, household members and castle servants, including preventive care, recuperation and continuity of treatment.',
     additionalDuties: ['Consults Mistress Elowen when a case requires infirmary capacity or specialist support.'],
@@ -154,7 +160,8 @@ export const HOUSEHOLD_OFFICE_ASSIGNMENTS = Object.freeze([
     id: 'personal_guard',
     department: 'Household Military & Protection',
     office: 'Commander of the Personal Guard',
-    holderId: 'roland_ashcombe',
+    holderId: null,
+    holderCardTitle: 'Ser Roland Ashcombe — The Shield at the Door',
     holderName: 'Ser Roland Ashcombe',
     scope: 'Personal protection details for Eldar, Serella and the immediate household, including escorts and audience security.',
     additionalDuties: ['Coordinates protective posts and visitor movement with Garran.'],
@@ -200,7 +207,11 @@ export function createInitialHouseholdAdministrationState() {
   return {
     version: 1,
     appointments: Object.fromEntries(
-      HOUSEHOLD_OFFICE_ASSIGNMENTS.map(office => [office.id, office.holderId])
+      HOUSEHOLD_OFFICE_ASSIGNMENTS.map(office => [office.id,
+        office.holderId
+          ? { source: 'runtime_character', key: office.holderId }
+          : (office.holderCardTitle ? { source: 'story_card', key: office.holderCardTitle } : null)
+      ])
     ),
     lastReviewedDay: null,
     reviewHistory: []
@@ -216,7 +227,9 @@ export function ensureHouseholdAdministrationState(dynastyState) {
   if (!state.appointments || typeof state.appointments !== 'object') state.appointments = {};
   for (const office of HOUSEHOLD_OFFICE_ASSIGNMENTS) {
     if (!Object.hasOwn(state.appointments, office.id)) {
-      state.appointments[office.id] = office.holderId;
+      state.appointments[office.id] = office.holderId
+        ? { source: 'runtime_character', key: office.holderId }
+        : (office.holderCardTitle ? { source: 'story_card', key: office.holderCardTitle } : null);
     }
   }
   if (!Number.isFinite(Number(state.lastReviewedDay))) state.lastReviewedDay = null;
@@ -231,8 +244,16 @@ export function getHouseholdOfficeById(officeId) {
 
 export function getHouseholdOfficeAssignments(dynastyState = null) {
   const state = dynastyState ? ensureHouseholdAdministrationState(dynastyState) : null;
-  return HOUSEHOLD_OFFICE_ASSIGNMENTS.map(office => ({
-    ...office,
-    assignedHolderId: state ? state.appointments[office.id] : office.holderId
-  }));
+  return HOUSEHOLD_OFFICE_ASSIGNMENTS.map(office => {
+    const appointment = state ? state.appointments[office.id] : null;
+    return {
+      ...office,
+      assignedHolderId: appointment?.source === 'runtime_character'
+        ? appointment.key
+        : office.holderId,
+      assignedHolderCardTitle: appointment?.source === 'story_card'
+        ? appointment.key
+        : office.holderCardTitle || null
+    };
+  });
 }
