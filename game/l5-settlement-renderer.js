@@ -35,7 +35,9 @@ export const L5_SETTLEMENT_LAYOUTS = Object.freeze({
       { id: 'barracks_yard', label: 'Black Banner Drill Square', tab: 'garrison', x: 1030, y: 315, w: 260, h: 200, color: '#3b322b' },
       { id: 'granary_vaults', label: 'Winter Granary & Vaults', tab: 'market', x: 245, y: 585, w: 250, h: 155, color: '#463b2a' },
       { id: 'smithy_works', label: 'Armoury & Fief Forge', tab: 'smithy', x: 1020, y: 605, w: 235, h: 145, color: '#412f28' },
-      { id: 'gatehouse', label: 'Blackthorne Gatehouse & Watch', tab: 'war_table', x: 640, y: 710, w: 310, h: 105, color: '#3d3730' }
+      { id: 'gatehouse', label: 'Blackthorne Gatehouse & Watch', tab: 'war_table', x: 640, y: 710, w: 310, h: 105, color: '#3d3730' },
+      { id: 'family_vault', label: 'Garamov Family Vault · Restricted', tab: 'history', x: 475, y: 490, w: 255, h: 125, color: '#3a332d', featureId: 'garamov_family_vault' },
+      { id: 'private_chambers', label: 'Eldar & Aliya’s Private Chambers', tab: 'lords_hall', x: 940, y: 175, w: 250, h: 125, color: '#3d302d', featureId: 'eldar_aliya_private_chambers' }
     ]),
     spawnPoint: { x: 640, y: 390 }
   }),
@@ -57,8 +59,8 @@ export const L5_SETTLEMENT_LAYOUTS = Object.freeze({
 });
 
 const CHARACTER_DISTRICT_PREFS = Object.freeze({
-  eldar_garamov: ['great_hall', 'barracks_yard', 'gatehouse', 'rose_garden'],
-  aliya_jamiyeva: ['rose_garden', 'great_hall', 'granary_vaults'],
+  eldar_garamov: ['great_hall', 'barracks_yard', 'gatehouse', 'rose_garden', 'family_vault', 'private_chambers'],
+  aliya_jamiyeva: ['rose_garden', 'great_hall', 'granary_vaults', 'family_vault', 'private_chambers'],
   cedric_ravenshield: ['barracks_yard', 'gatehouse', 'great_hall'],
   serella_garamov: ['great_hall', 'rose_garden', 'granary_vaults'],
   cassian_garamov: ['gatehouse', 'great_hall', 'exchange_yard'],
@@ -73,7 +75,26 @@ const CHARACTER_DISTRICT_PREFS = Object.freeze({
   hadrik_stonehand: ['smithy_works', 'granary_vaults', 'gatehouse'],
   harlan_wycliffe: ['granary_vaults', 'exchange_yard', 'great_hall'],
   ysabet_marlowe: ['great_hall', 'rose_garden', 'granary_vaults'],
-  mistress_elowen: ['rose_garden', 'granary_vaults', 'great_hall']
+  mistress_elowen: ['rose_garden', 'granary_vaults', 'great_hall'],
+  eveline_rosenthal: ['great_hall', 'rose_garden'],
+  malcolm_greymark: ['gatehouse', 'barracks_yard', 'great_hall'],
+  hugh_fenmere: ['granary_vaults', 'great_hall'],
+  alistair_penrose: ['great_hall', 'family_vault'],
+  roland_ashcombe: ['gatehouse', 'great_hall', 'rose_garden'],
+  benedict_crownhall: ['granary_vaults', 'great_hall'],
+  corvin_steelwright: ['smithy_works', 'barracks_yard'],
+  garrick_morn: ['gatehouse', 'barracks_yard', 'great_hall'],
+  oswin_fletcher: ['barracks_yard', 'gatehouse'],
+  edric_stoneward: ['smithy_works', 'barracks_yard'],
+  roderic_vale: ['barracks_yard', 'gatehouse'],
+  gareth_blackthorn: ['barracks_yard', 'smithy_works'],
+  halric_voss: ['great_hall', 'barracks_yard'],
+  brynn_calder: ['great_hall', 'barracks_yard'],
+  torren_reed: ['gatehouse', 'barracks_yard'],
+  evelyne_marcell: ['great_hall', 'rose_garden'],
+  beatrice_fenwick: ['great_hall', 'rose_garden'],
+  nella_reed: ['great_hall', 'rose_garden'],
+  ysoria_vale: ['great_hall', 'rose_garden']
 });
 
 function hashString(str) {
