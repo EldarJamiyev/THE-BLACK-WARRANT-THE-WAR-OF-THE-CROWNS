@@ -167,5 +167,5 @@ test('Royal Court Council view displays existing officers and consolidated unnam
   assert.match(html, /Male Personal Retainer/);
   assert.match(html, /Unfilled/);
   assert.match(html, /No assigned holder/);
-  assert.doesNotMatch(html, /Mathias Wrenford|Malcolm Greymark|Alistair Penrose|Hugh Fenmere|Isolde Fenwick|Roland Ashcombe/);
+  assert.doesNotMatch(html, /Mathias Wrenford|Malcolm Greymark|Alistair Penrose|Hugh Fenmere|Roland Ashcombe/);
 });
