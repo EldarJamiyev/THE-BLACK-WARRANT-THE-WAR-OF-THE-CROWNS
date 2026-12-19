@@ -6459,3 +6459,70 @@ body[data-view="seat"] .map-legend-widget {
 
 
 
+
+
+/* Long-form player-facing character and location dossier narratives */
+.dossier-expanded-narrative {
+  margin: 12px 0 16px;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--gold);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.035);
+  min-width: 0;
+}
+.dossier-expanded-narrative-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  margin-bottom: 6px;
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.035em;
+}
+.dossier-narrative-note {
+  margin: 0 0 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.dossier-narrative-section {
+  margin: 10px 0 0;
+}
+.dossier-narrative-section .intel-subhead {
+  margin: 0 0 6px;
+}
+.dossier-narrative-section .dossier-prose {
+  margin: 0 0 9px;
+  font-family: var(--font-prose);
+  font-size: 13px;
+  line-height: 1.68;
+  overflow-wrap: anywhere;
+}
+.artisan-book-page-left .dossier-expanded-narrative {
+  color: #2b1f14;
+  border-color: rgba(116, 85, 38, 0.34);
+  border-left-color: #8b642b;
+  background: rgba(92, 66, 30, 0.055);
+}
+.artisan-book-page-left .dossier-expanded-narrative-head {
+  color: #6b201e;
+}
+.artisan-book-page-left .dossier-narrative-section .intel-subhead {
+  color: #6b201e;
+  border-bottom-color: rgba(107, 32, 30, 0.22);
+}
+.artisan-book-page-left .dossier-narrative-section .dossier-prose {
+  color: #2b1f14;
+}
+@media (max-width: 600px) {
+  .dossier-expanded-narrative {
+    padding: 9px;
+    margin: 10px 0 13px;
+  }
+  .dossier-narrative-section .dossier-prose {
+    font-size: 12.5px;
+    line-height: 1.62;
+  }
+}
