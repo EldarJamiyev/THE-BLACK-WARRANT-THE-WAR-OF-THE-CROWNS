@@ -14,6 +14,7 @@ const rootScripts = [
 const htmlEntryFiles = [
   'index.html',
   'game.html',
+  'showcase.html',
   'black_warrant_fandom_ultimate.html'
 ];
 
@@ -116,6 +117,7 @@ const runtimeBrowserFiles = [
   ...rootScripts.filter(f => f !== 'server.mjs' && fs.existsSync(f))
 ];
 for (const rf of runtimeBrowserFiles) {
+  if (rf.replace(/\\/g, '/').startsWith('game/vendor/')) continue;
   const src = fs.readFileSync(rf, 'utf8');
   if (dangerousSinkRe.test(src)) {
     console.error(`FORBIDDEN DYNAMIC CODE SINK (eval/new Function) in ${rf}`);

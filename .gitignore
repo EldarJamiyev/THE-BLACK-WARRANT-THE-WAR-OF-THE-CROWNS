@@ -10,3 +10,7 @@ artifacts/verify-*.png
 *.log
 __pycache__/
 *.pyc
+*.blend1
+.blender-8k.lock
+assets/studio_8k_master/
+scratch/raw_3d/

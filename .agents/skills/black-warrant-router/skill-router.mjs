@@ -97,11 +97,11 @@ export const SKILL_CATALOG = Object.freeze([
   },
   {
     id: 'blender-studio',
-    keywords: ['blender', 'cycles', 'agx', 'pbr', 'bake', 'relief', '3d bake'],
-    pathPatterns: [/^scripts\/bake-/i, /^scripts\/extract-artisan-sprites\.py$/i],
-    contextFiles: ['assets/sprites/seats/manifest.json', 'assets/battlefields/manifest.json'],
-    gates: ['npm run lint', 'npm run build'],
-    reason: 'Offline Blender 5.3 Cycles AgX baking for static 2D plates and sprites'
+    keywords: ['blender', 'cycles', 'agx', 'pbr', 'bake', 'relief', '3d', 'glb', 'gltf', '8k', 'mesh', 'trellis', 'hunyuan', 'tripo', 'model', 'uv', 'retopo', 'diorama', 'three', 'webgl', 'showcase'],
+    pathPatterns: [/^scripts\/bake-/i, /^scripts\/universal_8k_pipeline\.py$/i, /^scripts\/generate_cloud_3d\.mjs$/i, /^scripts\/blender-/i, /^assets\/models_3d\//i, /^game\/scene3d\//i, /^showcase\.html$/i],
+    contextFiles: ['scripts/universal_8k_pipeline.py', 'scripts/generate_cloud_3d.mjs', 'assets/models_3d/manifest.json'],
+    gates: ['npm run lint', 'npm run verify:3d', 'npm run release:check'],
+    reason: 'Mandatory Cloud-3D -> sequential 8K Blender 5.3 Cycles AgX sanitize/bake/QA & WebGL2 GLB pipeline'
   },
   {
     id: 'architecture-code-quality',

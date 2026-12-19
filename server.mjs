@@ -85,7 +85,10 @@ const MIME = {
   '.ico': 'image/x-icon',
   '.md': 'text/markdown; charset=utf-8',
   '.pdf': 'application/pdf',
-  '.woff2': 'font/woff2'
+  '.woff2': 'font/woff2',
+  '.glb': 'model/gltf-binary',
+  '.gltf': 'model/gltf+json',
+  '.wasm': 'application/wasm'
 };
 
 // Bounded sliding-window rate limiter with stale-key eviction & max tracked client cap

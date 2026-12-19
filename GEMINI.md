@@ -7,7 +7,7 @@ Read [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md) after AGENTS.md. Use its task-
 
 ## Automatic Skill Routing
 On every non-trivial task, automatically route via `.agents/skills/black-warrant-router/SKILL.md` (or `npm run route:skills -- --task "..."`) to apply passive `context-token-optimization` + `repo-map` (`npm run repo:map`) and select only the smallest **1–3** matching skills in `.agents/skills/`.
-All skills are **strictly advisory and subordinate** to `AGENTS.md` invariants, canon rules, pure-2D Canvas2D/SVG zero-build architecture, and `npm run lint` / `npm test` / `npm run build` gates:
+All skills are **strictly advisory and subordinate** to `AGENTS.md` invariants, canon rules, Hybrid 2D/3D + Mandatory 8K Blender 5.3 Studio rules, zero-npm-dependency architecture, and `npm run lint` / `npm run verify:3d` / `npm run release:check` / `npm test` / `npm run build` gates:
 - **Always-On Passive Rules**: `context-token-optimization` (progressive disclosure, observation masking, Caveman Lite brevity), `repo-map` (zero-dependency JS/MJS symbol map)
 - **Core Domain Skills**: `game-ai`, `save-systems`, `game-ui-ux`, `camera-systems`, `performance-optimization`, `create-game-assets`, `blender-studio`
 - **Engineering, Narrative & Autonomous Skills**: `systematic-debugging-tdd`, `architecture-code-quality`, `narrative-lore-consistency`, `autonomous-execution-loop`
@@ -19,6 +19,9 @@ All skills are **strictly advisory and subordinate** to `AGENTS.md` invariants, 
 - Simulation tests: `npm test`
 - Full canon + test build: `npm run build`
 - Bake 2D textures/sprites: `node scripts/bake-2d-assets.mjs`
+- Generate cloud AI 3D base mesh: `npm run gen:3d -- --image <path> --out <raw.glb>`
+- Run sequential 8K Blender 5.3 bake + QA: `npm run bake:8k -- --input <raw.glb> --output <out.glb> --type hero`
+- Verify 3D asset QA manifests: `npm run verify:3d`
 - Bake voices/SFX/ambience: `node scripts/bake-audio.mjs`
 
 

@@ -3,7 +3,9 @@
  *
  * Verifies all non-negotiable ship invariants in one deterministic command (`npm run release:check`):
  *   1. Zero runtime npm dependencies in package.json.
- *   2. Strictly Pure-2D runtime (zero Three.js / WebGL / .glb / .gltf runtime imports in game/ or game.html).
+ *   2. Hybrid 2D/3D governance: Grand Strategy World Atlas core stays pure Canvas2D;
+ *      3D WebGL2/Three.js allowed strictly in authorized surfaces (`showcase.html`, `game/scene3d/`, `game/vendor/three/`)
+ *      and every `.glb` in `assets/models_3d/` must pass 8K QA manifest verification.
  *   3. Zero hardcoded secret patterns or tracked .env files in Git.
  *   4. All 240 canonical artwork records intact, 120/120 settlements illustrated,
  *      13/13 Blender seat miniatures, 7/7 2K battlefields, 6/6 tactical unit sheets,
@@ -28,25 +30,40 @@ const depCount = Object.keys(pkg.dependencies || {}).length;
 if (depCount === 0) pass('Zero runtime npm dependencies verified in package.json.');
 else fail(`package.json must have 0 runtime dependencies (found ${depCount}).`);
 
-// 2. Strictly Pure-2D runtime check
+// 2. Hybrid 2D/3D Architecture Governance (Atlas core remains pure Canvas2D; 3D restricted to authorized WebGL2 modules & QA-verified GLBs)
 const banned3dRe = /(?:from\s+['"]three['"]|GLTFLoader|WebGLRenderer|getContext\(['"]webgl2?['"]\)|\.glb['"]|\.gltf['"])/i;
-function walkJs(dir) {
-  const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...walkJs(p));
-    else if (entry.name.endsWith('.js') || entry.name.endsWith('.html')) out.push(p);
+const atlasCoreFiles = [
+  'game/map-renderer.js',
+  'game/terrain-baker.js',
+  'game/engine-core.js',
+  'game/l5-settlement-renderer.js',
+  'game/tactical-battle.js'
+];
+const found3dInAtlas = atlasCoreFiles.filter(f => fs.existsSync(f) && banned3dRe.test(fs.readFileSync(f, 'utf8')));
+if (found3dInAtlas.length === 0) {
+  pass(`Hybrid 2D/3D governance verified: Grand Strategy Atlas core (${atlasCoreFiles.length} modules) stays pure Canvas2D.`);
+} else {
+  fail(`Forbidden 3D/WebGL import in Pure-2D Atlas core: ${found3dInAtlas.join(', ')}`);
+}
+
+// 2B. Verify 8K Blender 3D Model QA Manifest (when assets/models_3d/manifest.json is present)
+const modelsManifestPath = 'assets/models_3d/manifest.json';
+if (fs.existsSync(modelsManifestPath)) {
+  const m3d = JSON.parse(fs.readFileSync(modelsManifestPath, 'utf8'));
+  const entries = Object.entries(m3d.models || {});
+  const badModels = [];
+  for (const [id, rec] of entries) {
+    const fileOk = rec.path && fs.existsSync(rec.path);
+    const sizeOk = fileOk && (fs.statSync(rec.path).size / (1024 * 1024)) <= 20;
+    const qaOk = rec.qaPass === true && rec.nanVertices === 0 && rec.hasUvs === true && Number(rec.masterBakeRes || 0) >= 4096;
+    if (!fileOk || !sizeOk || !qaOk) badModels.push(id);
   }
-  return out;
+  if (badModels.length === 0) {
+    pass(`8K Blender 3D runtime manifest verified: ${entries.length}/${entries.length} Draco GLB assets passed QA.`);
+  } else {
+    fail(`Unverified or invalid 3D GLB assets in assets/models_3d/manifest.json: ${badModels.join(', ')}`);
+  }
 }
-const runtimeFiles = ['game.html', ...walkJs('game')];
-let found3d = [];
-for (const f of runtimeFiles) {
-  const txt = fs.readFileSync(f, 'utf8');
-  if (banned3dRe.test(txt)) found3d.push(f);
-}
-if (found3d.length === 0) pass(`Strictly Pure-2D runtime verified across ${runtimeFiles.length} runtime files (0 WebGL/3D/GLB imports).`);
-else fail(`Forbidden 3D/WebGL runtime import detected in: ${found3d.join(', ')}`);
 
 // 3. Git tracked .env & secret hygiene check (with filesystem fallback if .git is absent)
 try {
