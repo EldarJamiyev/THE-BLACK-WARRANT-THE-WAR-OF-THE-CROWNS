@@ -125,6 +125,9 @@ def export_all_glb(filename):
     out = os.path.join(OUT_DIR, filename)
     blend_out = os.path.splitext(out)[0] + ".blend"
     bpy.ops.wm.save_as_mainfile(filepath=blend_out)
+    if os.environ.get("BW_EXPORT_RAW_GLB") != "1":
+        print(f"RAW_BLEND_READY: {blend_out} (full-resolution source maps retained)")
+        return
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=True)
     print(f"RAW_EXPORTED: {blend_out} + {out}")
