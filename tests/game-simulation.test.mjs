@@ -190,6 +190,7 @@ import {
   OPENROUTER_FREE_MODEL_CHOICES
 } from '../game/gemini-bridge.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
+import { selectSettlementPresence } from '../game/selectors/world-intelligence.js';
 import { validateAndExecuteAIActions } from '../game/ai-action-validator.js';
 import { computeResponsiveZoomLimits, MAP_LENSES } from '../game/map-renderer.js';
 import {
@@ -795,11 +796,11 @@ test('18. Responsive Fit-to-World Viewport Math & 4-Tier LOD (411×823 Mobile & 
   assert.ok(desktop.tiers.continentalMax < desktop.tiers.regionalMax && desktop.tiers.regionalMax < desktop.tiers.localMax);
 });
 
-test('19. 116 Cognitive NPCs (72 Core + Toğrul + 15 Expanded + 6 Peak Six + 12 Regional Leaders), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
+test('19. 119 Cognitive NPCs (72 Core + Toğrul + 15 Expanded + 6 Peak Six + 12 Regional Leaders), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
   assert.equal(CORE_CHARACTERS_72.length, 72, 'All 72 core characters preserved intact');
   assert.equal(EXPANDED_POLITICAL_CAST_15.length, 15, '15 new political characters across underrepresented realms');
   assert.equal(REGIONAL_LEADERS_12.length, 12, 'All 12 regional leaders preserved intact');
-  assert.equal(ALL_COGNITIVE_NPCS.length, 116, '72 core + Toğrul + 15 expanded + 6 Peak Six + 6 independent + 12 regional leaders + 3 additional unique Garamov Domain characters = 116 cognitive brains');
+  assert.equal(ALL_COGNITIVE_NPCS.length, 119, '107 canonical characters + 12 regional leaders = 119 cognitive brains, including the three live Blackthorne household professionals');
   const sim = new GameSimulation();
   const brain = new CognitiveNPCBrain(sim.state);
 
@@ -837,6 +838,58 @@ test('19. 116 Cognitive NPCs (72 Core + Toğrul + 15 Expanded + 6 Peak Six + 12 
   assert.equal(restoredRec.shortTerm.length, 8);
   assert.equal(restoredRec.episodic[0].summary, 'Deliver 200t Ironvein tools');
   assert.equal(restoredRec.longTermSummary, rec.longTermSummary);
+});
+
+
+test('Blackthorne household professionals are live Officers & Court with separate civilian remits', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+  const keep = CANON_SETTLEMENTS.find(entry => entry.id === 'blackthorne_keep');
+  assert.ok(keep, 'Blackthorne Keep must remain a canonical settlement');
+
+  const expected = [
+    ['mathias_wrenford', 'Lord Mathias Wrenford', 'household_seneschal'],
+    ['isolde_fenwick', 'Mistress Isolde Fenwick', 'household_physician'],
+    ['tristan_valehart', 'Ser Tristan Valehart', 'household_stablemaster']
+  ];
+  const presence = selectSettlementPresence(sim, 'blackthorne_keep');
+
+  for (const [id, name, role] of expected) {
+    const character = CANON_CHARACTERS.find(entry => entry.id === id);
+    assert.ok(character, id + ' must be in CANON_CHARACTERS');
+    assert.equal(character.name, name);
+    assert.equal(character.role, role);
+    assert.equal(character.locationId, 'blackthorne_keep');
+    assert.ok(ALL_COGNITIVE_NPCS.some(entry => entry.id === id), id + ' must be a cognitive NPC');
+    assert.ok(keep.presentCharacters.includes(id), id + ' must be in Blackthorne Keep static presence');
+    
+    const life = sim.state.livingRealm.characterLives[id];
+    assert.ok(life, id + ' must receive a campaign-start character-life record');
+    assert.equal(life.homeLocationId, 'blackthorne_keep');
+    assert.equal(life.locationId, 'blackthorne_keep');
+    assert.equal(life.tier, 'independent_character', id + ' is household staff, not a strategic ruler or military commander');
+    assert.equal(life.autonomouslyControlled, true);
+    assert.equal(life.travelStatus, 'stationary');
+    assert.deepEqual(life.schedule.map(block => block.timeBlock), ['dawn', 'midday', 'dusk', 'night']);
+    assert.ok(life.schedule.every(block => block.locationId === 'blackthorne_keep'), id + ' must have a valid local daily schedule');
+    assert.ok(presence.present.some(entry => entry.id === id), id + ' must appear in live location presence');
+    assert.ok(presence.officersAndCourt.some(entry => entry.id === id), id + ' must be classified under Officers & Court');
+    assert.ok(!presence.innerCircle.some(entry => entry.id === id), id + ' must not be promoted into the sovereign inner circle');
+    assert.ok(getFullCharacterProfile(character), id + ' must resolve to a full cognitive dossier');
+  }
+
+  assert.ok(presence.innerCircle.some(entry => entry.id === 'garran_holt'), 'Garran retains his established inner-circle priority');
+  assert.ok(presence.officersAndCourt.some(entry => entry.id === 'mistress_elowen'), 'Elowen remains in the Officers & Court group');
+  assert.ok(FEMALE_CHARACTER_IDS.has('isolde_fenwick'), 'Isolde must resolve to the female voice cast');
+
+  const mathias = CANON_CHARACTERS.find(entry => entry.id === 'mathias_wrenford');
+  const isolde = CANON_CHARACTERS.find(entry => entry.id === 'isolde_fenwick');
+  const tristan = CANON_CHARACTERS.find(entry => entry.id === 'tristan_valehart');
+  assert.match(mathias.officeBoundaries, /Garran Holt remains Castellan/);
+  assert.match(mathias.officeBoundaries, /Ysabet Marlowe retains treasury/);
+  assert.match(isolde.officeBoundaries, /Elowen remains Blackthorne’s Chief Physician/);
+  assert.match(isolde.officeBoundaries, /cannot command the infirmary/);
+  assert.match(tristan.officeBoundaries, /Seraphine Ashford retains command/);
+  assert.match(tristan.officeBoundaries, /separate from the Black Banner campaign horse pool/);
 });
 
 test('20. Knowledge Fog-of-War Blocks Undelivered Distant News Until Courier Travel Time Elapses', () => {
@@ -989,8 +1042,8 @@ test('24. 120-Node Geography Tactical Sync, Mastery Stat Modifiers, Infirmary Re
   assert.ok(html.includes('The Black Warrant Ascendant'), 'Chronicle embeds unlocked ending title');
 });
 
-test('25. Unique Per-Character Voices/Openers Across All 116 NPCs & Character.AI / AI-Dungeon Reactive RP Chat', async () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 116);
+test('25. Unique Per-Character Voices/Openers Across All 119 NPCs & Character.AI / AI-Dungeon Reactive RP Chat', async () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 119);
   const voices = new Set();
   const openers = new Set();
   for (const base of ALL_COGNITIVE_NPCS) {
@@ -1000,8 +1053,8 @@ test('25. Unique Per-Character Voices/Openers Across All 116 NPCs & Character.AI
     voices.add(profile.voice);
     openers.add(profile.openerLine);
   }
-  assert.equal(voices.size, 116, 'All 116 NPCs must have unique voice descriptions');
-  assert.equal(openers.size, 116, 'All 116 NPCs must have unique opening speeches');
+  assert.equal(voices.size, 119, 'All 119 NPCs must have unique voice descriptions');
+  assert.equal(openers.size, 119, 'All 119 NPCs must have unique opening speeches');
 
   const sim = new GameSimulation();
   const rp = new RoleplayEngine(sim);
