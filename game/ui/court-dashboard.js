@@ -35,6 +35,7 @@ import {
 import { getGuidedFirstWeekBriefing } from '../onboarding.js';
 import { AUTHORED_EVENT_EXPANSION } from '../authored-event-expansion.js';
 import { evaluateGreatGatheringBargains } from '../war-council-engine.js';
+import { renderHouseholdAdministrationPanel } from './household-administration-panel.js';
 
 function entityLinkButton(ref, label) {
   if (!ref || !ref.id) return esc(label);
@@ -1182,6 +1183,7 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
     `;
   } else {
     bodyHTML = `
+      ${renderHouseholdAdministrationPanel(sim)}
       <div class="drawer-section">
         <h3>Sovereign Council &amp; Literary Parley (${council.length} Sworn Officers)</h3>
         <p class="intel-note">Inspect any adviser's full character dossier (relationships, beliefs, memories) or open a 3-column Parley.</p>
