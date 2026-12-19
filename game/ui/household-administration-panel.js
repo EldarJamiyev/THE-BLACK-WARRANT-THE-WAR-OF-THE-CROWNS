@@ -1,5 +1,5 @@
 import { CANON_CHARACTERS } from '../canon-data.js';
-import { esc } from './ui-chrome.js';
+import { esc } from '../ui-chrome.js';
 import {
   HOUSEHOLD_OFFICE_ASSIGNMENTS,
   HOUSEHOLD_STAFFING_POLICY,
