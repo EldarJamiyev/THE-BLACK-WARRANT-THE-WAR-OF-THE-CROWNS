@@ -17,8 +17,8 @@ const PEAK_SIX = [
 
 test('Peak Six are unique additions to canonical, cognitive, literary and journey registries', () => {
   const ids = CANON_CHARACTERS.map(character => character.id);
-  assert.equal(ids.length, 104);
-  assert.equal(new Set(ids).size, 104);
+  assert.equal(ids.length, 107);
+  assert.equal(new Set(ids).size, 107);
 
   for (const id of PEAK_SIX) {
     assert.ok(ids.includes(id), `canonical character missing: ${id}`);
