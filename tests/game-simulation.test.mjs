@@ -2973,7 +2973,7 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 138-
   assert.ok(borenCards.some(c => c.source === 'political_register'), 'Regional Leader Boren Kael surfaces archival political card');
 
   // 5) Living-World Autonomous Cast (36 agents) & Inter-NPC Directed Graph (>60% non-Eldar edges)
-  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 46, 'The four newly registered characters add four autonomous agents');
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 65, 'The four established Garamov additions and 19 new Blackthorne officers are all autonomous agents');
   for (const keyRuler of ['ysra_hald', 'maelin_thornhart', 'othmar_veyrmark', 'aurelian_ix', 'cedric_ashbourne', 'valric_thornwall', 'mira_solen', 'hakon_strom']) {
     assert.ok(AUTONOMOUS_AGENT_PROFILES.some(a => a.id === keyRuler), `${keyRuler} promoted to active autonomous agent`);
   }
@@ -9360,9 +9360,9 @@ test('175. Living World II: Full-Cast 119-Character Life Tiers, Individualized S
   const sim = new GameSimulation({ seed: 20261212 });
   const lives = sim.state.livingRealm.characterLives;
   assert.ok(lives && typeof lives === 'object', 'characterLives must initialize on campaign creation');
-  assert.equal(Object.keys(lives).length, ALL_COGNITIVE_NPCS.length, 'All 119 registered characters must have a life record');
+  assert.equal(Object.keys(lives).length, ALL_COGNITIVE_NPCS.length, 'All 138 registered characters must have a life record');
 
-  // Strict tier accounting: 1 player_sovereign (Eldar), 2 historical_record (deceased), 46 strategic_actor, 70 independent_character
+  // Strict tier accounting: 1 player_sovereign (Eldar), 2 historical_record (deceased), 65 strategic_actor, 70 independent_character
   const tierCounts = { player_sovereign: 0, historical_record: 0, strategic_actor: 0, independent_character: 0 };
   for (const life of Object.values(lives)) {
     tierCounts[life.tier] = (tierCounts[life.tier] || 0) + 1;
@@ -9373,7 +9373,7 @@ test('175. Living World II: Full-Cast 119-Character Life Tiers, Individualized S
   assert.equal(lives.eldar_garamov.autonomouslyControlled, false, 'Eldar Garamov must never be autonomously operated');
   assert.equal(tierCounts.historical_record, 2, 'Deceased historical monarchs must remain archived');
   assert.equal(lives.aldric_iii.availability, 'deceased_historical');
-  assert.equal(tierCounts.strategic_actor, 46);
+  assert.equal(tierCounts.strategic_actor, 65);
   assert.equal(tierCounts.independent_character, 70);
 
   // Schedule differentiation: roles must NOT share universal generic boilerplate
