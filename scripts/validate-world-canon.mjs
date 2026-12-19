@@ -282,6 +282,22 @@ for (const id of ["aveline_dorr", "halric_sorne", "dorrik_vask", "tavian_rusk"])
   const settlement = CANON_SETTLEMENTS.find(entry => entry.id === character.locationId);
   if (!settlement?.presentCharacters?.includes(id)) fail("Garamov character is not present at their canonical seat: " + id);
 }
+
+for (const [id, role] of [
+  ["mathias_wrenford", "household_seneschal"],
+  ["isolde_fenwick", "household_physician"],
+  ["tristan_valehart", "household_stablemaster"]
+]) {
+  const character = CANON_CHARACTERS.find(entry => entry.id === id);
+  if (!character || character.role !== role || character.locationId !== "blackthorne_keep") {
+    fail("Missing or incorrectly assigned Blackthorne household professional: " + id);
+  }
+  if (!ALL_COGNITIVE_NPCS.some(entry => entry.id === id)) fail("Household professional is not in the cognitive NPC roster: " + id);
+  if (AUTONOMOUS_AGENT_PROFILES.some(entry => entry.id === id)) fail("Civilian household professional must not become a strategic command agent: " + id);
+  const keep = CANON_SETTLEMENTS.find(entry => entry.id === "blackthorne_keep");
+  if (!keep?.presentCharacters?.includes(id)) fail("Household professional is missing from Blackthorne Keep's static presence list: " + id);
+  if (!character.art || !fs.existsSync(character.art)) fail("Household professional portrait asset is missing: " + id);
+}
 const tavian = CANON_CHARACTERS.find(entry => entry.id === "tavian_rusk");
 if (tavian.role !== "banner_sergeant_major" || !tavian.specialistDoctrine?.name?.includes("Returning Line")) fail("Tavian Rusk must retain his unique senior NCO Returning Line identity.");
 if (!tavian.officeBoundaries?.includes("Cedric remains operational second-in-command")) fail("Tavian must not displace Cedric’s operational command.");
