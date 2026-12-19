@@ -105,9 +105,10 @@ test('the occupation register is persisted through the existing campaign save/lo
   );
 
   // An older save without this optional field hydrates from the economy defaults.
-  delete snapshot.economy.civicOccupations;
+  const legacySnapshot = JSON.parse(snapshot);
+  delete legacySnapshot.economy.civicOccupations;
   const legacy = new GameSimulation({ seed: 20261220 });
-  assert.ok(legacy.loadFromSnapshot(snapshot));
+  assert.ok(legacy.loadFromSnapshot(legacySnapshot));
   assert.ok(legacy.state.economy.civicOccupations);
   assert.equal(validateCivicOccupationState(legacy.state.economy.civicOccupations).valid, true);
 });
