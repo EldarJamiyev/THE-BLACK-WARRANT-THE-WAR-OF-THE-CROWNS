@@ -294,3 +294,7 @@ The latest supplementary authored cycle is [Volume XXXI — The Marks We Could N
 ## Supplementary Deep Reach history — 19 December 2026
 
 [Volume XXXIII — The Account Beneath the Mountain](./expanded-journeys/33-the-account-beneath-the-mountain.md) adds four canon-bounded scenes for Korvin Varga and connects his existing supplemental literary profile to the central journey registry. It develops family influence, professional failure, the Five Measures' institutional tensions and the Korvin–Eldar authority relationship. These are supplementary pre-campaign histories, not completed 10,001-word viewpoint chapters, runtime memories or predetermined campaign outcomes.
+
+## Supplementary champion histories — 20 December 2026
+
+[Volume XXXIV — The Lives Behind the Oaths](./expanded-journeys/34-the-lives-behind-the-oaths.md) adds pre-campaign family and formative histories for five existing champions whose public martial identities previously had comparatively sparse private biography: Mahir Qadren, Khasar Tegin, Dain Orrow, Haakon Greywake and Garran Veld. The author-only histories are connected to the existing character journey registry as supplemental dossier references; they are not live NPC memories or dialogue prompt content. Family members and Haakon's former partner remain authorial supporting figures rather than new runtime characters. The established champion roles, relationships, red lines and unresolved campaign outcomes remain unchanged.
