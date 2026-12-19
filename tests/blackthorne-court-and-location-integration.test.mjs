@@ -11,7 +11,7 @@ import {
   CHARACTER_CAPABILITY_REGISTRY,
   getFullCharacterProfile
 } from '../game/npc-dossiers.js';
-import { INITIAL_DIRECTED_EDGES } from '../game/living-realm.js';
+import { INITIAL_DIRECTED_EDGES, AUTONOMOUS_AGENT_PROFILES } from '../game/living-realm.js';
 import { selectSettlementPresence } from '../game/selectors/world-intelligence.js';
 import {
   BLACKTHORNE_COURT_CHARACTERS,
@@ -69,6 +69,7 @@ test('approved Blackthorne court cast is canonical, cognitive, searchable and se
     assert.ok(character, `missing authoritative character record: ${id}`);
     assert.ok(canonicalIds.has(id), `not in canonical cast: ${id}`);
     assert.ok(cognitiveIds.has(id), `not in cognitive cast: ${id}`);
+    assert.ok(AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === id), `missing autonomous agent: ${id}`);
     assert.equal(CHARACTER_CAPABILITY_REGISTRY[id].searchable, true);
     assert.equal(character.locationId, 'blackthorne_keep');
     assert.ok(keep.presentCharacters.includes(id), `not in Blackthorne live presence list: ${id}`);
@@ -86,6 +87,7 @@ test('approved Blackthorne court cast is canonical, cognitive, searchable and se
 
   assert.equal(CANON_CHARACTERS.length, 123);
   assert.equal(ALL_COGNITIVE_NPCS.length, 135);
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.filter(profile => EXPECTED_IDS.includes(profile.id)).length, 19);
 });
 
 test('the new household and officer cast appears in Officers, Counsel & Wardens at Blackthorne Keep', () => {
