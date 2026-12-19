@@ -269,6 +269,8 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
               <div class="artisan-spec-cell"><small>Fortification / Devastation</small><strong>Tier ${settlement.fortLevel} / 5${devPct > 0 ? ` · ${devPct}% Devastated` : ''}</strong></div>
               ${interimSteward ? `<div class="artisan-spec-cell" style="grid-column:1/-1"><small>Appointed Steward</small><strong>${esc(interimSteward.name)} (Day ${interimSteward.appointedDay})</strong></div>` : ''}
               ${(locDossier?.keyWorks || settlement.keyWorks || settlement.keyFeature || settlement.subtitle) ? `<div class="artisan-spec-cell" style="grid-column:1/-1"><small>Surveyed Works</small><strong>${esc(locDossier?.keyWorks || settlement.keyWorks || settlement.keyFeature || settlement.subtitle)}</strong></div>` : ''}
+              ${(locDossier?.locationFeatures || []).length ? `<div class="artisan-spec-cell" style="grid-column:1/-1"><small>Interior &amp; Site Features</small><strong>${locDossier.locationFeatures.map(feature => esc(feature.name)).join(" · ")}</strong><small>${locDossier.locationFeatures.map(feature => esc(feature.accessRule || feature.description)).join(" ")}</small></div>` : ""}
+              ${(locDossier?.routeNetworks || []).length ? `<div class="artisan-spec-cell" style="grid-column:1/-1"><small>Connected Route Networks</small><strong>${locDossier.routeNetworks.map(network => esc(network.name)).join(" · ")}</strong><small>${locDossier.routeNetworks.map(network => esc(network.operationalLimits || network.topologyNote || network.accessAndUse || "")).join(" ")}</small></div>` : ""}
               <div class="artisan-spec-cell" style="grid-column:1/-1"><small>Jurisdiction &amp; Diplomatic Status</small><strong>${isPlayerOwned ? 'Sovereign Garamov Domain' : (isPlayerOccupied ? 'Under Black Banner Military Occupation' : (activeWar ? `Active War (Warscore ${warScoreVal >= 0 ? '+' : ''}${warScoreVal}%)` : (settlement.closedFrontier ? 'Closed Frontier (Eldar Writ Required)' : 'Foreign Sovereign Territory')))}</strong></div>
             </div>
             ${!isPlayerOwned ? `
@@ -552,6 +554,9 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
               </article>
             `;
             const sections = [];
+            if (presence.socialGroups?.length) {
+              sections.push(...presence.socialGroups.map(group => `<div class="artisan-court-band-head"><span>${esc(group.name)}</span><em>${group.memberIds.length} Members</em></div><p class="intel-note" style="margin:4px 8px 8px">${esc(group.description)}</p>`));
+            }
             if (presence.innerCircle.length) {
               sections.push(`<div class="artisan-court-band-head"><span>${settlement.id === 'blackthorne_keep' ? 'Inner Circle &amp; House Garamov' : 'Sovereign Court &amp; Principals'}</span><em>${presence.innerCircle.length}</em></div><div class="artisan-court-grid">${presence.innerCircle.map(p => renderCourtCard(p)).join('')}</div>`);
             }
