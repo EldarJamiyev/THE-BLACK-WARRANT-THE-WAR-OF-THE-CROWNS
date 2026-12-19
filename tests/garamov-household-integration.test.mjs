@@ -19,6 +19,7 @@ const characterIds = new Set(CANON_CHARACTERS.map(character => character.id));
 
 test('every named household office is held by an existing registered character', () => {
   assert.ok(HOUSEHOLD_OFFICE_ASSIGNMENTS.length >= 10);
+  assert.equal(HOUSEHOLD_OFFICE_ASSIGNMENTS.some(office => office.holderId === 'halric_sorne'), false, 'the First Justiciar remains independent of the household');
   for (const office of HOUSEHOLD_OFFICE_ASSIGNMENTS) {
     assert.ok(office.holderId, office.id + ' must have an existing holder');
     assert.ok(characterIds.has(office.holderId), office.holderId + ' must already exist in CANON_CHARACTERS');
