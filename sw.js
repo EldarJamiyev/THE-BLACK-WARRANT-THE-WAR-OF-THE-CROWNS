@@ -8,7 +8,7 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.17.1';
+const CACHE_VERSION = 'bw-artisan-v6.17.2';
 const PRECACHE_URLS = [
   './game.html',
   './showcase.html',
@@ -31,6 +31,25 @@ const PRECACHE_URLS = [
   './assets/art/extended/mathias-wrenford-steady-hand.svg',
   './assets/art/extended/isolde-fenwick-quiet-healer.svg',
   './assets/art/extended/tristan-valehart-keeper-of-the-stables.svg',
+  './assets/art/extended/eveline-rosenthal-silver-envoy.svg',
+  './assets/art/extended/malcolm-greymark-house-marshal.svg',
+  './assets/art/extended/hugh-fenmere-warden-of-lands.svg',
+  './assets/art/extended/alistair-penrose-keeper-of-seal.svg',
+  './assets/art/extended/roland-ashcombe-shield-at-door.svg',
+  './assets/art/extended/benedict-crownhall-keeper-of-purse.svg',
+  './assets/art/extended/corvin-steelwright-steel-keeper.svg',
+  './assets/art/extended/garrick-morn-black-gavel.svg',
+  './assets/art/extended/oswin-fletcher-ravens-reach.svg',
+  './assets/art/extended/edric-stoneward-stonebreaker.svg',
+  './assets/art/extended/roderic-vale-black-spur.svg',
+  './assets/art/extended/gareth-blackthorn-iron-hand.svg',
+  './assets/art/extended/halric-voss-reluctant-veteran.svg',
+  './assets/art/extended/brynn-calder-standard-bearer.svg',
+  './assets/art/extended/torren-reed-master-of-scouts.svg',
+  './assets/art/extended/evelyne-marcell-velvet-rose.svg',
+  './assets/art/extended/beatrice-fenwick-household-courtesy.svg',
+  './assets/art/extended/nella-reed-senior-attendant.svg',
+  './assets/art/extended/ysoria-vale-literate-companion.svg',
   './assets/art/extended/captain-torren.jpg',
   './assets/art/extended/steward-ashen.jpg',
   './assets/art/extended/steward-steppe.jpg',
