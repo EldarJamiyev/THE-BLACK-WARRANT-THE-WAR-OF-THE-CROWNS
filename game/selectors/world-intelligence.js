@@ -14,10 +14,12 @@
 import {
   CANON_CHARACTERS,
   CANON_SETTLEMENTS,
+  CANON_SOCIAL_GROUPS,
   POLITIES,
   STORY_CARDS,
   resolveLocationId
 } from '../canon-data.js';
+import { GAZETTEER_LOCATION_FEATURES, GAZETTEER_ROUTE_NETWORKS } from '../world-gazetteer.js';
 import {
   ALL_COGNITIVE_NPCS,
   VOICE_PROFILES,
@@ -1759,6 +1761,8 @@ export function selectSettlementPresence(sim, locationId) {
         localAuthorities: [],
         inTransit: [],
         memorials: [],
+        socialGroups: [],
+        locationFeatures: [],
         totalPresentCount: 1
       };
     }
@@ -1774,6 +1778,8 @@ export function selectSettlementPresence(sim, locationId) {
         localAuthorities: [],
         inTransit: [],
         memorials: [],
+        socialGroups: [],
+        locationFeatures: [],
         totalPresentCount: 0
       };
     }
@@ -1818,7 +1824,7 @@ export function selectSettlementPresence(sim, locationId) {
       }
     };
 
-    // 1. Evaluate all 106 registered cognitive NPCs against live characterLives + player position
+    // 1. Evaluate all 138 registered cognitive NPCs against live characterLives + player position
     for (const c of ALL_COGNITIVE_NPCS) {
       const life = lives[c.id] || null;
       const deceased = isDeceasedHistoricalCharacter(c) || life?.tier === 'historical_record';
@@ -1939,6 +1945,8 @@ export function selectSettlementPresence(sim, locationId) {
       localAuthorities,
       inTransit,
       memorials,
+      socialGroups: CANON_SOCIAL_GROUPS.filter(group => group.locationId === sid),
+      locationFeatures: GAZETTEER_LOCATION_FEATURES.filter(feature => feature.parentLocationId === sid),
       totalPresentCount
     };
   });
@@ -2280,6 +2288,8 @@ export function selectLocationDossier(sim, locationId) {
           nodeId: other.id,
           name: other.name,
           tier: edge.tier || 'road',
+
+          routeNetworkIds: edge.routeNetworkIds || [],
           distanceKm: edge.distanceKm || Math.round(Math.hypot(other.x - settlement.x, other.y - settlement.y) * 0.12),
           sealed: Boolean(edge.sealed),
           isCanonical: other.isCanonical !== false
@@ -2299,6 +2309,8 @@ export function selectLocationDossier(sim, locationId) {
             nodeId: other.id,
             name: other.name,
             tier: edge.tier || 'road',
+
+            routeNetworkIds: edge.routeNetworkIds || [],
             distanceKm: edge.distanceKm || Math.round(Math.hypot(other.x - settlement.x, other.y - settlement.y) * 0.12),
             sealed: Boolean(edge.sealed),
             isCanonical: true
@@ -2660,6 +2672,9 @@ export function selectLocationDossier(sim, locationId) {
       activeSiege,
       connections,
       tradeCorridors,
+      locationFeatures: GAZETTEER_LOCATION_FEATURES.filter(feature => feature.parentLocationId === settlement.id),
+      routeNetworks: GAZETTEER_ROUTE_NETWORKS.filter(network => (network.anchorLocationIds || []).includes(settlement.id) || connections.some(connection => (connection.routeNetworkIds || []).includes(network.id))),
+      socialGroups: CANON_SOCIAL_GROUPS.filter(group => group.locationId === settlement.id),
       presentCharacters,
       seatedHouses,
       localInstitutions,
