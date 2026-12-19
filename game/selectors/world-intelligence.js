@@ -2264,6 +2264,7 @@ export function selectLocationDossier(sim, locationId) {
           nodeId: other.id,
           name: other.name,
           tier: edge.tier || 'road',
+          routeNetworkIds: edge.routeNetworkIds || [],
           distanceKm: edge.distanceKm || Math.round(Math.hypot(other.x - settlement.x, other.y - settlement.y) * 0.12),
           sealed: Boolean(edge.sealed),
           isCanonical: other.isCanonical !== false
@@ -2283,6 +2284,7 @@ export function selectLocationDossier(sim, locationId) {
             nodeId: other.id,
             name: other.name,
             tier: edge.tier || 'road',
+            routeNetworkIds: edge.routeNetworkIds || [],
             distanceKm: edge.distanceKm || Math.round(Math.hypot(other.x - settlement.x, other.y - settlement.y) * 0.12),
             sealed: Boolean(edge.sealed),
             isCanonical: true
@@ -2639,7 +2641,7 @@ export function selectLocationDossier(sim, locationId) {
       connections,
       tradeCorridors,
       locationFeatures: GAZETTEER_LOCATION_FEATURES.filter(feature => feature.parentLocationId === settlement.id),
-      routeNetworks: GAZETTEER_ROUTE_NETWORKS.filter(network => (network.anchorLocationIds || []).includes(settlement.id)),
+      routeNetworks: GAZETTEER_ROUTE_NETWORKS.filter(network => (network.anchorLocationIds || []).includes(settlement.id) || connections.some(connection => (connection.routeNetworkIds || []).includes(network.id))),
       socialGroups: CANON_SOCIAL_GROUPS.filter(group => group.locationId === settlement.id),
       presentCharacters,
       seatedHouses,
