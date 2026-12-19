@@ -20,6 +20,7 @@
     "fetch:pbr": "python scripts/fetch-cc0-pbr.py",
     "fetch:pbr:2d": "python scripts/fetch-cc0-pbr.py --profile 2d",
     "build:2d-textures": "uv run --script scripts/build-2d-textures.py",
+    "catalog:2d-assets": "uv run --script scripts/build-2d-asset-catalogs.py",
     "fetch:cc0-assets": "node scripts/fetch-cc0-assets.mjs",
     "fetch:sketchfab": "node scripts/fetch-sketchfab-models.mjs",
     "bake:8k": "node scripts/run-blender-bake.mjs",

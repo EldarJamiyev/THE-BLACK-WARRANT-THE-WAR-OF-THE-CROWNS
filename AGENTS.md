@@ -4,12 +4,13 @@
 1. **Hybrid 2D/3D Architecture & Mandatory 8K Blender 5.3 Pipeline**:
    - **Grand Strategy World Atlas Core (`game/map-renderer.js`, `game/terrain-baker.js`, `game/engine-core.js`)**: Remains pure HTML5 2D Canvas (`< 4 ms` frame budget), upgraded with 8K Cycles AgX relief plates and 8K-derived sprites.
    - **Real-Time 3D Surfaces (`showcase.html`, `game/scene3d/`, Sovereign Seat 3D Diorama)**: Authorized to use WebGL2 + local self-hosted Three.js ESM (`game/vendor/three/`, zero npm runtime dependencies) loading Draco-compressed `.glb` assets with automatic Pure-2D fallback.
-   - **Mandatory 8K Cloud-3D + Blender 5.3 Studio Rule**:
+   - **Free Blender 5.3 Studio Rule**:
      - Respect `ALLOW_LAN=0` and `ALLOW_LOCAL_LLM=0` strictly. Never call localhost/LAN LLMs.
      - NEVER build complex organic, character, fauna, foliage, ruin, weapon, or hero models purely from raw `bpy` primitives. Procedural `bpy` is permitted ONLY for modular architecture blockouts, heightfields, or rigid trim.
-     - **Step 1 (Base Mesh)**: Generate high-detail base `.glb` meshes via Blender MCP `generate_3d` OR `node scripts/generate_cloud_3d.mjs` using `.env` failover (`FAL_KEY` `fal-ai/trellis` / `fal-ai/hunyuan3d/v2` → `REPLICATE_API_TOKEN` → `HF_TOKEN`).
+     - **Step 1 (Base Mesh)**: Prefer legally downloadable Sketchfab geometry with verified permission and retained attribution, then Poly Haven CC0 geometry, then improve the local Blender builders. Paid cloud generation is never part of the default workflow.
      - **Step 2 (Sequential 8K Blender Server)**: Pass every raw `.glb` **sequentially (strictly ONE Blender 5.3 process at a time — never parallel Blender instances on 32 GB RAM)** through `blender.exe --background --python scripts/universal_8k_pipeline.py -- --input <raw.glb> --output <runtime.glb> --master-dir <8k_dir> --type <architecture|hero|foliage|character|interior> --res 8192 --require-pass`.
-     - **Step 3 (Automated Numeric & Visual QA)**: Require `qa_report.json` (`pass: true`, `0` NaN vertices, valid UVs, grounded `Z=0`, non-blank baked maps) AND visually inspect the 4-angle + wireframe contact sheet via `read_file` or MCP `look` before marking any 3D asset complete.
+     - **Step 3 (Automated Numeric & Visual QA)**: Require `qa_report.json` (`pass: true`, `0` NaN vertices, valid UVs, grounded `Z=0`, non-blank baked maps) AND visually inspect the 4-angle + wireframe contact sheet before marking any 3D asset complete.
+     - Use `npm run gen:3d` for local generation. The paid cloud script is an isolated, explicitly optional legacy utility and must not be invoked by default generation, build, skill-routing, or release tasks.
 2. **Zero Runtime Dependencies**: `package.json` must remain dependency-free (`node server.mjs` and browser ES6 modules run with pure Node built-ins, native browser APIs, and self-hosted vendor ESM in `game/vendor/`).
 3. **Canon Truth**:
    - Core Story Cards (`10` cards) and Extended Story Cards (`adventure-USN2mtkSgpdm-story-cards-548.json`, `1,015` cards; `1,025` total) are canon truth.

@@ -3,33 +3,16 @@
  *
  * Strictly Zero-3D: Generates 100% static offline 2D cartographic textures (assets/textures/)
  * and transparent 2D painted map stamps + paper-doll icons (assets/sprites/).
- * Reads HF_TOKEN from local .env.local / .env (never hardcoded, never committed)
- * with deterministic high-craft procedural PNG/WEBP/SVG synthesis so every asset
+ * Uses deterministic high-craft procedural PNG/WEBP/SVG synthesis so every asset
  * builds reliably offline or under API rate limits.
  * Does NOT touch any of the 52 canonical JPG artworks in assets/art/.
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import zlib from 'node:zlib';
-
-function loadLocalEnv() {
-  const env = {};
-  for (const file of ['.env.local', '.env']) {
-    if (fs.existsSync(file)) {
-      const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
-      for (const line of lines) {
-        const trimmed = line.trim();
-        if (!trimmed || trimmed.startsWith('#') || !trimmed.includes('=')) continue;
-        const idx = trimmed.indexOf('=');
-        const key = trimmed.slice(0, idx).trim();
-        const val = trimmed.slice(idx + 1).trim().replace(/^['"]|['"]$/g, '');
-        if (key && val && !env[key]) env[key] = val;
-      }
-    }
-  }
-  return env;
-}
 
 /**
  * Pure Node RGBA -> PNG encoder (zero external npm dependencies required).
@@ -159,78 +142,17 @@ function bakeProceduralTexture(spec) {
   return encodeRGBAtoPNG(size, size, rgba);
 }
 
-async function tryFalTexture(falKey, prompt) {
-  if (!falKey) return null;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+function writeWebpFromPng(pngBytes, outputPath) {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bw-texture-'));
+  const pngPath = path.join(tempDir, 'texture.png');
   try {
-    const resp = await fetch('https://fal.run/fal-ai/flux/schnell', {
-      method: 'POST',
-      headers: {
-        Authorization: `Key ${falKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        prompt,
-        image_size: { width: 256, height: 256 },
-        num_inference_steps: 4,
-        num_images: 1
-      }),
-      signal: controller.signal
-    });
-    if (resp.ok) {
-      const data = await resp.json();
-      const imgUrl = data?.images?.[0]?.url;
-      if (imgUrl) {
-        const imgResp = await fetch(imgUrl, { signal: controller.signal });
-        if (imgResp.ok) {
-          const ab = await imgResp.arrayBuffer();
-          if (ab.byteLength > 512) return Buffer.from(ab);
-        }
-      }
-    }
-  } catch {
-    // Graceful failover to next provider or procedural baker
+    fs.writeFileSync(pngPath, pngBytes);
+    const script = 'from PIL import Image; import sys; Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2], "WEBP", quality=92, method=6)';
+    const result = spawnSync('uv', ['run', '--with', 'Pillow', 'python', '-c', script, pngPath, outputPath], { encoding: 'utf8' });
+    if (result.status !== 0) throw new Error(`WebP conversion failed: ${result.stderr || result.error || 'uv returned a non-zero exit code'}`);
   } finally {
-    clearTimeout(timer);
+    fs.rmSync(tempDir, { recursive: true, force: true });
   }
-  return null;
-}
-
-async function tryHuggingFaceTexture(hfToken, prompt) {
-  if (!hfToken) return null;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 4500);
-  try {
-    const resp = await fetch(
-      'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${hfToken}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          inputs: prompt,
-          parameters: { width: 256, height: 256, num_inference_steps: 4 }
-        }),
-        signal: controller.signal
-      }
-    );
-    clearTimeout(timer);
-    if (resp.ok) {
-      const ctype = resp.headers.get('content-type') || '';
-      if (ctype.includes('image')) {
-        const ab = await resp.arrayBuffer();
-        if (ab.byteLength > 512) return Buffer.from(ab);
-      }
-    }
-  } catch {
-    // Graceful fallback to procedural cartographic texture baker
-  } finally {
-    clearTimeout(timer);
-  }
-  return null;
 }
 
 const TEXTURE_SPECS = [
@@ -436,31 +358,25 @@ const SPRITE_SVGS = {
 };
 
 async function main() {
-  const env = loadLocalEnv();
   const force = process.argv.includes('--force');
-  const falKey = env.FAL_KEY || process.env.FAL_KEY || null;
-  const hfToken = env.HF_TOKEN || process.env.HF_TOKEN || null;
 
   fs.mkdirSync('assets/textures', { recursive: true });
   fs.mkdirSync('assets/sprites', { recursive: true });
 
-  const textureManifest = { version: '3.1.0', textures: {} };
+  const previousTextureManifest = fs.existsSync('assets/textures/manifest.json')
+    ? JSON.parse(fs.readFileSync('assets/textures/manifest.json', 'utf8'))
+    : {};
+  const textureManifest = { ...previousTextureManifest, version: '4.0.0', textures: { ...(previousTextureManifest.textures || {}) } };
   for (const spec of TEXTURE_SPECS) {
     const pngPath = path.join('assets/textures', `${spec.id}.png`);
     const webpPath = path.join('assets/textures', `${spec.id}.webp`);
-    let source = 'existing_baked_cache';
+    const prior = textureManifest.textures[spec.id];
+    let source = prior?.source || 'existing_baked_cache';
     if (force || !fs.existsSync(pngPath) || !fs.existsSync(webpPath)) {
-      let buf = await tryFalTexture(falKey, spec.prompt);
-      source = buf ? 'fal_flux_2d' : null;
-      if (!buf) {
-        buf = await tryHuggingFaceTexture(hfToken, spec.prompt);
-        source = buf ? 'huggingface_flux_2d' : 'procedural_2d_cartography_baker';
-      }
-      if (!buf) {
-        buf = bakeProceduralTexture(spec);
-      }
+      const buf = bakeProceduralTexture(spec);
+      source = 'procedural_2d_cartography_baker';
       fs.writeFileSync(pngPath, buf);
-      fs.writeFileSync(webpPath, buf);
+      writeWebpFromPng(buf, webpPath);
     }
     textureManifest.textures[spec.id] = {
       id: spec.id,
@@ -471,14 +387,16 @@ async function main() {
   }
   fs.writeFileSync('assets/textures/manifest.json', JSON.stringify(textureManifest, null, 2));
 
-  const spriteManifest = { version: '3.0.0', sprites: {} };
+  const previousSpriteManifest = fs.existsSync('assets/sprites/manifest.json')
+    ? JSON.parse(fs.readFileSync('assets/sprites/manifest.json', 'utf8'))
+    : {};
+  const spriteManifest = { ...previousSpriteManifest, version: '4.0.0', sprites: { ...(previousSpriteManifest.sprites || {}) } };
   for (const [id, svg] of Object.entries(SPRITE_SVGS)) {
     const svgPath = path.join('assets/sprites', `${id}.svg`);
-    fs.writeFileSync(svgPath, svg.trim());
-    spriteManifest.sprites[id] = {
-      id,
-      svg: `assets/sprites/${id}.svg`
-    };
+    if (!fs.existsSync(svgPath)) fs.writeFileSync(svgPath, svg.trim());
+    if (!spriteManifest.sprites[id]) {
+      spriteManifest.sprites[id] = { id, svg: `assets/sprites/${id}.svg` };
+    }
   }
   fs.writeFileSync('assets/sprites/manifest.json', JSON.stringify(spriteManifest, null, 2));
 

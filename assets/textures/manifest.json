@@ -1,5 +1,10 @@
 {
-  "version": "3.1.0",
+  "version": "4.0.0",
+  "generator": "scripts/build-2d-textures.py",
+  "colorSpace": "sRGB albedo masters; tangent-space normal maps remain Non-Color source data in the local cache",
+  "masterResolutionPx": 4096,
+  "runtimeResolutionPx": 1024,
+  "credit": "Surface textures: Poly Haven, CC0 1.0 Universal. See pbr-sources.json for asset IDs and source URLs.",
   "textures": {
     "parchment-grain": {
       "id": "parchment-grain",
@@ -36,6 +41,236 @@
       "png": "assets/textures/basalt-masonry.png",
       "webp": "assets/textures/basalt-masonry.webp",
       "source": "existing_baked_cache"
+    }
+  },
+  "microTextures": {
+    "alpine-rock": {
+      "path": "assets/textures/micro/alpine-rock.webp",
+      "width": 1024,
+      "height": 1024,
+      "sourceAssetId": "rock_06",
+      "sourceUrl": "https://polyhaven.com/a/rock_06",
+      "license": "CC0 1.0 Universal",
+      "sourceMaps": [
+        "diff",
+        "nor_gl"
+      ],
+      "normalInterpretation": "Non-Color OpenGL tangent-space normal; baked as subtle NW diffuse relief",
+      "edgeDelta": 0.05047,
+      "format": "WebP"
+    },
+    "meadow-grass": {
+      "path": "assets/textures/micro/meadow-grass.webp",
+      "width": 1024,
+      "height": 1024,
+      "sourceAssetId": "aerial_grass_rock",
+      "sourceUrl": "https://polyhaven.com/a/aerial_grass_rock",
+      "license": "CC0 1.0 Universal",
+      "sourceMaps": [
+        "diff",
+        "nor_gl"
+      ],
+      "normalInterpretation": "Non-Color OpenGL tangent-space normal; baked as subtle NW diffuse relief",
+      "edgeDelta": 0.0354,
+      "format": "WebP"
+    },
+    "forest-floor": {
+      "path": "assets/textures/micro/forest-floor.webp",
+      "width": 1024,
+      "height": 1024,
+      "sourceAssetId": "forrest_ground_01",
+      "sourceUrl": "https://polyhaven.com/a/forrest_ground_01",
+      "license": "CC0 1.0 Universal",
+      "sourceMaps": [
+        "diff",
+        "nor_gl"
+      ],
+      "normalInterpretation": "Non-Color OpenGL tangent-space normal; baked as subtle NW diffuse relief",
+      "edgeDelta": 0.05834,
+      "format": "WebP"
+    },
+    "marsh-mud": {
+      "path": "assets/textures/micro/marsh-mud.webp",
+      "width": 512,
+      "height": 512,
+      "source": "existing_reviewed_game_texture"
+    },
+    "steppe-sand": {
+      "path": "assets/textures/micro/steppe-sand.webp",
+      "width": 1024,
+      "height": 1024,
+      "sourceAssetId": "sand_01",
+      "sourceUrl": "https://polyhaven.com/a/sand_01",
+      "license": "CC0 1.0 Universal",
+      "sourceMaps": [
+        "diff",
+        "nor_gl"
+      ],
+      "normalInterpretation": "Non-Color OpenGL tangent-space normal; baked as subtle NW diffuse relief",
+      "edgeDelta": 0.03638,
+      "format": "WebP"
+    },
+    "alpine-snow": {
+      "path": "assets/textures/micro/alpine-snow.webp",
+      "width": 1024,
+      "height": 1024,
+      "sourceAssetId": "snow_02",
+      "sourceUrl": "https://polyhaven.com/a/snow_02",
+      "license": "CC0 1.0 Universal",
+      "sourceMaps": [
+        "diff",
+        "nor_gl"
+      ],
+      "normalInterpretation": "Non-Color OpenGL tangent-space normal; baked as subtle NW diffuse relief",
+      "edgeDelta": 0.01601,
+      "format": "WebP"
+    },
+    "imperial-cobble": {
+      "path": "assets/textures/micro/imperial-cobble.webp",
+      "width": 1024,
+      "height": 1024,
+      "sourceAssetId": "cobblestone_floor_08",
+      "sourceUrl": "https://polyhaven.com/a/cobblestone_floor_08",
+      "license": "CC0 1.0 Universal",
+      "sourceMaps": [
+        "diff",
+        "nor_gl"
+      ],
+      "normalInterpretation": "Non-Color OpenGL tangent-space normal; baked as subtle NW diffuse relief",
+      "edgeDelta": 0.03067,
+      "format": "WebP"
+    }
+  },
+  "masters": {
+    "rock_06": {
+      "path": "assets/textures/masters/rock_06-4k.webp",
+      "width": 4096,
+      "height": 4096,
+      "sourceAssetId": "rock_06",
+      "sourceUrl": "https://polyhaven.com/a/rock_06",
+      "license": "CC0 1.0 Universal",
+      "sourceResolution": "8k",
+      "format": "WebP"
+    },
+    "aerial_grass_rock": {
+      "path": "assets/textures/masters/aerial_grass_rock-4k.webp",
+      "width": 4096,
+      "height": 4096,
+      "sourceAssetId": "aerial_grass_rock",
+      "sourceUrl": "https://polyhaven.com/a/aerial_grass_rock",
+      "license": "CC0 1.0 Universal",
+      "sourceResolution": "4k",
+      "format": "WebP",
+      "normalMap": {
+        "cachePath": "textures-2d/meadow_grass/nor_gl.png",
+        "interpretation": "Non-Color, OpenGL tangent-space normal",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/aerial_grass_rock/aerial_grass_rock_nor_gl_4k.png",
+        "resolution": "4k"
+      }
+    },
+    "forrest_ground_01": {
+      "path": "assets/textures/masters/forrest_ground_01-4k.webp",
+      "width": 4096,
+      "height": 4096,
+      "sourceAssetId": "forrest_ground_01",
+      "sourceUrl": "https://polyhaven.com/a/forrest_ground_01",
+      "license": "CC0 1.0 Universal",
+      "sourceResolution": "4k",
+      "format": "WebP",
+      "normalMap": {
+        "cachePath": "textures-2d/forest_floor/nor_gl.png",
+        "interpretation": "Non-Color, OpenGL tangent-space normal",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/forrest_ground_01/forrest_ground_01_nor_gl_4k.png",
+        "resolution": "4k"
+      }
+    },
+    "aerial_mud_1": {
+      "path": "assets/textures/masters/aerial_mud_1-4k.webp",
+      "width": 4096,
+      "height": 4096,
+      "sourceAssetId": "aerial_mud_1",
+      "sourceUrl": "https://polyhaven.com/a/aerial_mud_1",
+      "license": "CC0 1.0 Universal",
+      "sourceResolution": "4k",
+      "format": "WebP",
+      "normalMap": {
+        "cachePath": "textures-2d/marsh_mud/nor_gl.png",
+        "interpretation": "Non-Color, OpenGL tangent-space normal",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/aerial_mud_1/aerial_mud_1_nor_gl_4k.png",
+        "resolution": "4k"
+      }
+    },
+    "sand_01": {
+      "path": "assets/textures/masters/sand_01-4k.webp",
+      "width": 4096,
+      "height": 4096,
+      "sourceAssetId": "sand_01",
+      "sourceUrl": "https://polyhaven.com/a/sand_01",
+      "license": "CC0 1.0 Universal",
+      "sourceResolution": "4k",
+      "format": "WebP",
+      "normalMap": {
+        "cachePath": "textures-2d/steppe_sand/nor_gl.png",
+        "interpretation": "Non-Color, OpenGL tangent-space normal",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/sand_01/sand_01_nor_gl_4k.png",
+        "resolution": "4k"
+      }
+    },
+    "snow_02": {
+      "path": "assets/textures/masters/snow_02-4k.webp",
+      "width": 4096,
+      "height": 4096,
+      "sourceAssetId": "snow_02",
+      "sourceUrl": "https://polyhaven.com/a/snow_02",
+      "license": "CC0 1.0 Universal",
+      "sourceResolution": "4k",
+      "format": "WebP",
+      "normalMap": {
+        "cachePath": "textures-2d/alpine_snow/nor_gl.png",
+        "interpretation": "Non-Color, OpenGL tangent-space normal",
+        "sourceUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_02/snow_02_nor_gl_4k.png",
+        "resolution": "4k"
+      }
+    },
+    "cobblestone_floor_08": {
+      "path": "assets/textures/masters/cobblestone_floor_08-4k.webp",
+      "width": 4096,
+      "height": 4096,
+      "sourceAssetId": "cobblestone_floor_08",
+      "sourceUrl": "https://polyhaven.com/a/cobblestone_floor_08",
+      "license": "CC0 1.0 Universal",
+      "sourceResolution": "8k",
+      "format": "WebP"
+    },
+    "stone_wall": {
+      "path": "assets/textures/masters/stone_wall-4k.webp",
+      "width": 4096,
+      "height": 4096,
+      "sourceAssetId": "stone_wall",
+      "sourceUrl": "https://polyhaven.com/a/stone_wall",
+      "license": "CC0 1.0 Universal",
+      "sourceResolution": "8k",
+      "format": "WebP"
+    },
+    "roof_slates_02": {
+      "path": "assets/textures/masters/roof_slates_02-4k.webp",
+      "width": 4096,
+      "height": 4096,
+      "sourceAssetId": "roof_slates_02",
+      "sourceUrl": "https://polyhaven.com/a/roof_slates_02",
+      "license": "CC0 1.0 Universal",
+      "sourceResolution": "8k",
+      "format": "WebP"
+    },
+    "bark_brown_02": {
+      "path": "assets/textures/masters/bark_brown_02-4k.webp",
+      "width": 4096,
+      "height": 4096,
+      "sourceAssetId": "bark_brown_02",
+      "sourceUrl": "https://polyhaven.com/a/bark_brown_02",
+      "license": "CC0 1.0 Universal",
+      "sourceResolution": "8k",
+      "format": "WebP"
     }
   }
 }

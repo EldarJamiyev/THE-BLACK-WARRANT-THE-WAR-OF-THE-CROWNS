@@ -103,6 +103,13 @@ def main() -> int:
 
     stage = args.staging.resolve()
     stage.mkdir(parents=True, exist_ok=True)
+    # Remove obsolete files from earlier staging versions; only the current approved
+    # output set is copied into the repository when --apply is used.
+    for stale_name in (
+        "alpine-snow.png", "alpine-snow.webp", "basalt-masonry.png",
+        "basalt-masonry.webp", "blackfen-marsh.png", "blackfen-marsh.webp",
+    ):
+        (stage / stale_name).unlink(missing_ok=True)
     manifest = {
         "version": "4.0.0",
         "generator": "scripts/build-2d-textures.py",
@@ -114,6 +121,7 @@ def main() -> int:
         "microTextures": json.loads((ROOT / "assets" / "textures" / "manifest.json").read_text(encoding="utf-8")).get("microTextures", {}),
         "masters": {},
     }
+    output_map: dict[str, np.ndarray] = {}
 
     for role, spec in MATERIALS.items():
         diffuse_path = files[role].get("diff")
@@ -145,6 +153,46 @@ def main() -> int:
             "sourceUrl": source_manifest["assets"][role]["maps"]["nor_gl"]["url"],
             "resolution": source_manifest["assets"][role]["maps"]["nor_gl"]["resolution"],
         }
+
+        micro_rel = pathlib.Path("micro") / f"{spec['micro']}.webp"
+        if role == "marsh_mud":
+            # The scanned mud surface has strong directional striations. Keep the
+            # established marsh tile until it has a reviewed, less repetitive bake.
+            existing = ROOT / "assets" / "textures" / "micro" / f"{spec['micro']}.webp"
+            with Image.open(existing) as image:
+                image.verify()
+            shutil.copy2(existing, stage / micro_rel)
+            with Image.open(existing) as image:
+                width, height = image.size
+            manifest["microTextures"][spec["micro"]] = {
+                "path": f"assets/textures/micro/{spec['micro']}.webp",
+                "width": width,
+                "height": height,
+                "source": "existing_reviewed_game_texture",
+            }
+        else:
+            diff_small = resize_rgb(diff, RUNTIME_SIZE).astype(np.float32) / 255.0
+            normal_small = resize_rgb(normal, RUNTIME_SIZE).astype(np.float32) / 255.0
+            normal_vec = normal_small * 2.0 - 1.0
+            normal_vec /= np.maximum(np.linalg.norm(normal_vec, axis=2, keepdims=True), 1e-5)
+            nw = (-normal_vec[..., 0] * 0.7071 + normal_vec[..., 1] * 0.7071)
+            linear = to_linear(grade(np.round(diff_small * 255).astype(np.uint8), spec["sat"], spec["tint"]))
+            shaded = np.clip(linear * (1.0 + nw[..., None] * 0.12), 0.0, 1.0)
+            runtime = np.round(np.clip(to_srgb(shaded), 0, 1) * 255).astype(np.uint8)
+            output_map[role] = runtime
+            encode_webp(runtime, stage / micro_rel, 92)
+            manifest["microTextures"][spec["micro"]] = {
+                "path": f"assets/textures/{micro_rel.as_posix()}",
+                "width": RUNTIME_SIZE,
+                "height": RUNTIME_SIZE,
+                "sourceAssetId": spec["asset"],
+                "sourceUrl": source_manifest["assets"][role]["sourceUrl"],
+                "license": "CC0 1.0 Universal",
+                "sourceMaps": ["diff", "nor_gl"],
+                "normalInterpretation": "Non-Color OpenGL tangent-space normal; baked as subtle NW diffuse relief",
+                "edgeDelta": round(edge_delta(runtime), 5),
+                "format": "WebP",
+            }
 
     # Include the already acquired stone, roofing, and timber sources as clean 4K masters.
     old_sources = json.loads((CACHE / "manifest.json").read_text(encoding="utf-8"))
@@ -178,14 +226,17 @@ def main() -> int:
     (stage / "pbr-sources.json").write_text(json.dumps(source_manifest, indent=2) + "\n", encoding="utf-8")
 
     if args.apply:
+        approved = {
+            pathlib.Path("manifest.json"),
+            pathlib.Path("pbr-sources.json"),
+            *[p.relative_to(stage) for p in (stage / "masters").glob("*.webp")],
+            *[p.relative_to(stage) for p in (stage / "micro").glob("*.webp")],
+        }
         for path in stage.rglob("*"):
-            if not path.is_file():
+            if not path.is_file() or path.relative_to(stage) not in approved:
                 continue
             relative = path.relative_to(stage)
-            if relative.name in {"manifest.json", "pbr-sources.json"}:
-                dest = ROOT / "assets" / "textures" / relative.name
-            else:
-                dest = ROOT / "assets" / "textures" / relative
+            dest = ROOT / "assets" / "textures" / relative
             dest.parent.mkdir(parents=True, exist_ok=True)
             with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as tmp:
                 temp_path = pathlib.Path(tmp.name)

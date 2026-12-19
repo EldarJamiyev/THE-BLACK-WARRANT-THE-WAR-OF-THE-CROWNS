@@ -20,7 +20,7 @@ import {
 
 const W = Number(process.argv[2]) || 2048;
 const H = Number(process.argv[3]) || 1024;
-const OUT_DIR = process.argv[4] || 'C:/Users/eldar/.gemini/antigravity/brain/96ff49a2-a4d1-4945-a2a9-d9de2ea46ac3/scratch';
+const OUT_DIR = path.resolve(process.argv[4] || path.join(process.cwd(), 'scratch'));
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const world = generateWorldScaleManifest(8420914);

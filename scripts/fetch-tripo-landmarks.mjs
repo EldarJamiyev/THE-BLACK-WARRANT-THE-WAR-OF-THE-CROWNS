@@ -10,7 +10,7 @@ import process from 'node:process';
 const ROOT_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const ENV_PATH = path.join(ROOT_DIR, '.env');
 const CACHE_DIR = process.env.BW_TRIPO_CACHE
-  || 'C:/Users/eldar/.gemini/antigravity/brain/96ff49a2-a4d1-4945-a2a9-d9de2ea46ac3/scratch/blender-cache';
+  || path.join(ROOT_DIR, 'scratch', 'blender-cache');
 
 fs.mkdirSync(CACHE_DIR, { recursive: true });
 

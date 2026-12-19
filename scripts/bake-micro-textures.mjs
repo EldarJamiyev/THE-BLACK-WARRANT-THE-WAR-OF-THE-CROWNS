@@ -15,20 +15,19 @@ import process from 'node:process';
 import { spawn } from 'node:child_process';
 import { findChromiumBinary } from './verify-playwright.mjs';
 
-const SCRATCH_DIR = process.env.BW_SCRATCH_DIR
-  || 'C:/Users/eldar/.gemini/antigravity/brain/96ff49a2-a4d1-4945-a2a9-d9de2ea46ac3/scratch';
-const CACHE_TEX_DIR = path.join(SCRATCH_DIR, 'pbr-cache', 'textures');
+const PBR_CACHE = path.resolve(process.env.BW_PBR_CACHE || path.join(process.cwd(), 'scratch', 'pbr-cache'));
+const CACHE_TEX_DIR = path.join(PBR_CACHE, 'textures-2d');
 const OUT_DIR = path.join(process.cwd(), 'assets', 'textures', 'micro');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const JOBS = [
-  { id: 'alpine-rock',     src: 'aerial_rocks_02',   contrast: 1.25, sat: 0.72, normalMix: 0.34, q: 0.86 },
+  { id: 'alpine-rock',     src: 'alpine_rock',       contrast: 1.25, sat: 0.72, normalMix: 0.34, q: 0.86 },
   { id: 'meadow-grass',    src: 'aerial_grass_rock', contrast: 1.15, sat: 0.85, normalMix: 0.24, q: 0.86 },
   { id: 'forest-floor',    src: 'forrest_ground_01', contrast: 1.20, sat: 0.82, normalMix: 0.28, q: 0.86 },
   { id: 'marsh-mud',       src: 'aerial_mud_1',      contrast: 1.18, sat: 0.78, normalMix: 0.26, q: 0.86 },
-  { id: 'steppe-sand',     src: 'coast_sand_01',     contrast: 1.15, sat: 0.88, normalMix: 0.26, q: 0.86 },
+  { id: 'steppe-sand',     src: 'steppe_sand',       contrast: 1.15, sat: 0.88, normalMix: 0.26, q: 0.86 },
   { id: 'alpine-snow',     src: 'snow_02',           contrast: 1.12, sat: 0.45, normalMix: 0.30, q: 0.86 },
-  { id: 'imperial-cobble', src: 'cobblestone_04',    contrast: 1.28, sat: 0.76, normalMix: 0.40, q: 0.88 }
+  { id: 'imperial-cobble', src: 'imperial_cobble',   contrast: 1.28, sat: 0.76, normalMix: 0.40, q: 0.88 }
 ];
 
 const server = http.createServer((req, res) => {
@@ -100,12 +99,13 @@ try {
   await sendCdp('Runtime.enable');
 
   for (const job of JOBS) {
-    const diffPath = fs.existsSync(path.join(CACHE_TEX_DIR, job.src, 'diffuse.jpg'))
-      ? `${job.src}/diffuse.jpg`
-      : `${job.src}/diffuse.png`;
-    const normPath = fs.existsSync(path.join(CACHE_TEX_DIR, job.src, 'normal.jpg'))
-      ? `${job.src}/normal.jpg`
-      : (fs.existsSync(path.join(CACHE_TEX_DIR, job.src, 'normal.png')) ? `${job.src}/normal.png` : '');
+    const diffPath = `${job.src}/diff.png`;
+    const normPath = `${job.src}/nor_gl.png`;
+    for (const file of [diffPath, normPath]) {
+      if (!fs.existsSync(path.join(CACHE_TEX_DIR, file))) {
+        throw new Error(`Missing verified Poly Haven source ${file}; run npm run fetch:pbr:2d first.`);
+      }
+    }
 
     const expr = `(async () => {
       const load = (u) => new Promise((res, rej) => {
@@ -116,7 +116,7 @@ try {
       });
       const diff = await load(${JSON.stringify(diffPath)});
       const norm = ${normPath ? `await load(${JSON.stringify(normPath)})` : 'null'};
-      const S = 512;
+      const S = 1024;
       const c = document.createElement('canvas');
       c.width = S; c.height = S;
       const ctx = c.getContext('2d');
