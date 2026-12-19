@@ -12,7 +12,7 @@
 
 ## 1. Aveline Dorr — The Voice That Could Not Sign for Everyone
 
-**Character ID:** aveline_dorr
+**Character ID:** `aveline_dorr`
 
 ### Third-person limited viewpoint: Aveline Dorr
 
@@ -58,7 +58,7 @@ That evening, Aveline returned to a supper that had been kept warm badly and lov
 
 ## 2. Dorrik Vask — The Heat That Could Not Be Promised
 
-**Character ID:** dorrik_vask
+**Character ID:** `dorrik_vask`
 
 ### Third-person limited viewpoint: Dorrik Vask
 
@@ -118,7 +118,7 @@ Sella gave him the small nod she used when a matter was settled but not forgotte
 
 ## 3. Tavian Rusk — The Plank That Held Only One Kind of Weight
 
-**Character ID:** tavian_rusk
+**Character ID:** `tavian_rusk`
 
 ### Third-person limited viewpoint: Tavian Rusk
 
@@ -170,7 +170,7 @@ When he finally left, the heavier cart was still waiting. It would wait until th
 
 ## 4. Rellan Quist — The Fare Between Two Doors
 
-**Character ID:** rellan_quist
+**Character ID:** `rellan_quist`
 
 ### Third-person limited viewpoint: Rellan Quist
 
@@ -214,7 +214,7 @@ Not every unfinished matter was a debt he could collect. Some were only facts he
 
 ## 5. Mara Venn — The Weight after the First Answer
 
-**Character ID:** mara_venn
+**Character ID:** `mara_venn`
 
 ### Third-person limited viewpoint: Mara Venn
 
@@ -258,7 +258,7 @@ She did not feel proud of it. She felt tired, and then relieved that the line sa
 
 ## 6. Deren Kaust — The Names between Present and Paid
 
-**Character ID:** deren_kaust
+**Character ID:** `deren_kaust`
 
 ### Third-person limited viewpoint: Deren Kaust
 
@@ -304,7 +304,7 @@ Deren accepted the instruction. It was harder to remember than a mistake.
 
 ## 7. Savin Merrow — The Account with Two Witnesses
 
-**Character ID:** savin_merrow
+**Character ID:** `savin_merrow`
 
 ### Third-person limited viewpoint: Savin Merrow
 
@@ -342,7 +342,7 @@ The account did not settle the dispute. It stopped the next person from claiming
 
 ## 8. Halric Sorne — The Empty Place on the Docket
 
-**Character ID:** halric_sorne
+**Character ID:** `halric_sorne`
 
 ### Third-person limited viewpoint: Halric Sorne
 
@@ -382,7 +382,7 @@ Halric watched her fold the receipt and put it away. He had not given her the an
 
 ## 9. Kerran Vale — The Copy That Kept Its Own Counsel
 
-**Character ID:** kerran_vale
+**Character ID:** `kerran_vale`
 
 ### Third-person limited viewpoint: Kerran Vale
 
@@ -431,3 +431,4 @@ This cycle adds authored history and scene evidence for the following connection
 These scenes are authored pre-campaign history. They may inform future literary interpretation only where the character has a credible route to remember or communicate the event. The prose is not injected wholesale into other NPCs' knowledge. No initial relationship values, campaign memory, faction membership, resource delivery, route permission, contract deployment, court ruling, public accusation or player outcome is created by this file.
 
 The central lesson is not that every missing mark hides a villain. A road, a payment, a weight, a testimony and a custody chain can all be incomplete for different reasons. The characters become more revealing not when one of them solves every discrepancy, but when each accepts the limits of the responsibility actually entrusted to them.
+
