@@ -25,7 +25,6 @@ This change adds **no named character, portrait, family member, marriage, pregna
 | Master Hadrik Stonehand | Master Armorer and Frostgate Warden Commander | Specialist metalwork, armour, weapons, forge assistants and repair fittings; not a general construction manager. |
 | Mistress Elowen | Chief Physician and Keeper of Life | Clinical leadership for infirmary, household and Domain medical care using existing unnamed medical staff. |
 | Lord Lucien Veyne | Master of Strategic and Political Counsel | Continental diplomacy, treaty strategy and political counsel; not a judicial officer or intelligence-source custodian. |
-| Halric Sorne | First Justiciar of the Garamov High Court | Independent adjudication of matters properly within the Court’s jurisdiction. |
 
 The office map does not create replacement titles for these characters. Garran’s existing Chief Steward work carries the practical chamberlain and domestic scheduling functions. Aliya and Serella retain personal authority over their own attendants. Ysabet retains financial audit. Harlan retains military quartermaster scope. Elowen remains the established chief physician.
 
@@ -57,7 +56,7 @@ Aliya’s civil remit and Ysabet’s financial audit connect household needs to 
 
 ### Records, law and diplomacy
 
-Serella retains dynastic and constitutional records; Lucien provides political and diplomatic counsel; Halric adjudicates; Odran protects intelligence sources and verifies sensitive information. Scribes, copyists, interpreters, couriers and audience attendants remain unnamed. A household copy, a diplomatic proposal and a judicial finding are not interchangeable records.
+Serella retains dynastic and constitutional records; Lucien provides political and diplomatic counsel; the independent High Court adjudicates through First Justiciar Halric Sorne; Odran protects intelligence sources and verifies sensitive information. Halric’s judicial office is not a household appointment. Scribes, copyists, interpreters, couriers and audience attendants remain unnamed. A household copy, a diplomatic proposal and a judicial finding are not interchangeable records.
 
 ### Culture, scholarship and religious observance
 
