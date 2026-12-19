@@ -2988,10 +2988,10 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 138-
   assert.ok(initialEdgeCount >= 68);
   sim.stepDay(25);
   const inv = validateSimulationInvariants(sim.state);
-  assert.equal(inv.ok, true, `Invariants must hold after 25-day 46-agent run: ${inv.errors?.join('; ')}`);
+  assert.equal(inv.ok, true, `Invariants must hold after 25-day 65-agent run: ${inv.errors?.join('; ')}`);
 
   const agentsList = Object.values(sim.state.livingRealm.npcAgents || {});
-  assert.equal(agentsList.length, 46, 'All 46 autonomous agents instantiated in live state');
+  assert.equal(agentsList.length, 65, 'All 65 autonomous agents instantiated in live state');
   const interNpcEvents = (sim.state.livingRealm.causalEvents || []).filter(
     c => c.type === 'INTER_NPC_RIVALRY_SHIFT' || c.type === 'INTER_NPC_COALITION_MOVE'
   );
@@ -5463,7 +5463,7 @@ test('91. Domain-Scoped Selector Cache Invalidation & Selective Memoization Pres
   assert.notEqual(loc1, loc2, 'Location dossier must invalidate when active siege state changes');
 });
 
-test('92. Authoritative 119-Character Capability Registry Consistency Across All Modules', async () => {
+test('92. Authoritative 138-Character Capability Registry Consistency Across All Modules', async () => {
   const {
     ALL_COGNITIVE_NPCS,
     REGIONAL_LEADERS_12,
@@ -5477,15 +5477,15 @@ test('92. Authoritative 119-Character Capability Registry Consistency Across All
 
   const sim = new GameSimulation({ seed: 92001 });
   const summary = getCharacterRegistrySummary(sim.state);
-  assert.equal(summary.totalRegistered, 119);
-  assert.equal(summary.canonicalCount, 107);
+  assert.equal(summary.totalRegistered, 138);
+  assert.equal(summary.canonicalCount, 126);
   assert.equal(summary.regionalLeaderCount, 12);
   assert.equal(summary.overlapCount, 0);
-  assert.equal(summary.fullParleyCount, 118);
+  assert.equal(summary.fullParleyCount, 137);
   assert.ok(summary.autonomousAgentCount >= 18);
 
   const brain = new CognitiveNPCBrain(sim.state);
-  // Every single registered character (all 107 canonical + all 12 regional leaders) must resolve everywhere
+  // Every single registered character (all 126 canonical + all 12 regional leaders) must resolve everywhere
   for (const ch of ALL_COGNITIVE_NPCS) {
     assert.ok(getAuthoritativeCharacter(ch.id), `Missing authoritative record for ${ch.id}`);
     const caps = getCharacterCapabilities(ch.id, sim.state);
