@@ -565,8 +565,9 @@ export class StoryCardBridge {
     name = '',
     aliases = [],
     isCanonical = true,
-    limit = 6,
-    clearance = null
+    limit = Number.MAX_SAFE_INTEGER,
+    clearance = null,
+    surveyCodes = []
   } = {}) {
     if (entityType === 'location' && isCanonical === false) return [];
     const rawName = String(name || '').trim();
@@ -600,6 +601,11 @@ export class StoryCardBridge {
       rx: makeBoundaryRx(text)
     }));
     const normId = String(id || '').trim().toLowerCase();
+    const normalizedSurveyCodes = new Set(
+      (Array.isArray(surveyCodes) ? surveyCodes : [surveyCodes])
+        .filter(Boolean)
+        .map(code => String(code).trim().toLowerCase())
+    );
 
     const pool = [
       ...this.coreCards.map(c => ({
@@ -607,8 +613,8 @@ export class StoryCardBridge {
         index: c.id,
         title: c.title,
         keys: c.title,
-        entry: c.summary,
-        excerpt: c.summary,
+        entry: c.text || c.summary,
+        excerpt: getCardExcerpt({ entry: c.text || c.summary || '' }, rawName, 420),
         type: c.type || 'Core Canon',
         category: 'core',
         source: 'core_canon',
@@ -640,6 +646,9 @@ export class StoryCardBridge {
       }
       if (normId && card.surveyCode && card.surveyCode.toLowerCase() === normId) {
         score += 25;
+      }
+      if (card.surveyCode && normalizedSurveyCodes.has(String(card.surveyCode).toLowerCase())) {
+        score += 60;
       }
 
       const minThreshold = phrases.some(p => p.isMultiWord) ? 8 : 12;

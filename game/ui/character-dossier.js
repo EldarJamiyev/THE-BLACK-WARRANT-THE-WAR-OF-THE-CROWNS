@@ -152,18 +152,33 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                 <p class="intel-note">${esc(dossier.literaryProfile.narrativeFunction)}</p>
                 <div class="intel-meta-line"><strong>Central tensions</strong></div>
                 <ul class="dossier-literary-list">
-                  ${dossier.literaryProfile.centralTensions.slice(0, 2).map(item => `<li>${esc(item)}</li>`).join('')}
+                  ${(dossier.literaryProfile.centralTensions || []).map(item => `<li>${esc(item)}</li>`).join('')}
                 </ul>
                 <div class="intel-meta-line"><strong>Independent aims</strong></div>
                 <ul class="dossier-literary-list">
-                  ${dossier.literaryProfile.independentAims.slice(0, 2).map(item => `<li>${esc(item)}</li>`).join('')}
+                  ${(dossier.literaryProfile.independentAims || []).map(item => `<li>${esc(item)}</li>`).join('')}
                 </ul>
+                ${dossier.literaryProfile.dramaticQuestions?.length ? `
+                  <div class="intel-meta-line"><strong>Questions that define this character</strong></div>
+                  <ul class="dossier-literary-list">
+                    ${dossier.literaryProfile.dramaticQuestions.map(item => `<li>${esc(item)}</li>`).join('')}
+                  </ul>
+                ` : ''}
                 ${dossier.literaryProfile.expandedJourney?.dossierSummary ? `
                   <div class="intel-meta-line"><strong>Journey focus</strong></div>
                   <p class="intel-note">${esc(dossier.literaryProfile.expandedJourney.dossierSummary)}</p>
                 ` : ''}
               </div>
             ` : ''}
+
+            <div class="intel-subhead">Complete Character Story &amp; Canonical Chronicles</div>
+            ${renderEntityChronicleHistoryHTML({
+              entityName: dossier.name,
+              aliases: dossier.character?.aliases || [],
+              cards: dossier.matchedCards,
+              emptyMessage: dossier.storySections?.personalChronicle?.emptyCardsMessage || 'No archived Story Cards are linked directly to this figure yet.',
+              expandRecords: true
+            })}
 
             <div class="intel-subhead">Established Trait Vector</div>
             ${Array.isArray(dossier.traits) ? `
@@ -639,7 +654,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
           })()}
 
           <div class="dossier-section" data-dossier-section="personal-chronicle" data-testid="dossier-personal-chronicle">
-            <h3 class="artisan-book-ribbon">5. Personal Chronicle &amp; Story Cards (${dossier.matchedCards.length})</h3>
+            <h3 class="artisan-book-ribbon">5. Personal Chronicle &amp; Campaign Memory</h3>
             <div class="intel-subhead">Long-Term Salient Memories</div>
             <div class="artisan-memory-plates-strip" aria-label="Illustrated archival plates">
               ${memoryPlates.map(mp => `
@@ -663,13 +678,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
               </div>
             `).join('') : `<div class="intel-empty">${esc(dossier.memories.episodic.reason)}</div>`}
 
-            <div class="intel-subhead">Canonical History &amp; Chronicle Archive</div>
-            ${renderEntityChronicleHistoryHTML({
-              entityName: dossier.name,
-              aliases: dossier.character?.aliases || [],
-              cards: dossier.matchedCards,
-              emptyMessage: dossier.storySections?.personalChronicle?.emptyCardsMessage || 'No archived Story Cards are linked directly to this figure yet.'
-            })}
+
           </div>
         </section>
       </div>

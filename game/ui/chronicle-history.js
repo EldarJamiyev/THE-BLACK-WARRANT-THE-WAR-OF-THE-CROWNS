@@ -13,7 +13,7 @@ function normalizeTerms(entityName = '', aliases = []) {
   return [...new Set(raw)];
 }
 
-export function getRelatedChronicleChapters(entityName = '', aliases = [], limit = 6) {
+export function getRelatedChronicleChapters(entityName = '', aliases = [], limit = Number.MAX_SAFE_INTEGER) {
   const terms = normalizeTerms(entityName, aliases).map(t => t.toLowerCase());
   if (!terms.length) return [];
 
@@ -47,7 +47,8 @@ export function renderEntityChronicleHistoryHTML({
   aliases = [],
   cards = [],
   emptyMessage = 'No archived Story Cards are linked directly to this record yet.',
-  emptyTestId = ''
+  emptyTestId = '',
+  expandRecords = false
 } = {}) {
   const chapters = getRelatedChronicleChapters(entityName, aliases);
   const safeCards = Array.isArray(cards) ? cards.filter(Boolean) : [];
@@ -93,8 +94,8 @@ export function renderEntityChronicleHistoryHTML({
                 <div class="chronicle-archive-source">${esc(sourceLabel)}${card.id ? ` · #${esc(card.id)}` : ''}</div>
                 ${excerpt ? `<div class="chronicle-archive-excerpt">${esc(excerpt)}</div>` : ''}
                 ${paragraphs.length ? `
-                  <details class="chronicle-full-record">
-                    <summary>Read complete archival record</summary>
+                  <details class="chronicle-full-record"${expandRecords ? ' open' : ''}>
+                    <summary>${expandRecords ? 'Collapse complete archival record' : 'Read complete archival record'}</summary>
                     <div class="chronicle-full-record-body">
                       ${paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
                     </div>

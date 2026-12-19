@@ -59,6 +59,28 @@ import {
   ensureGovernedContinentState
 } from '../governed-continent.js';
 
+function getPlayerNarrativeArchiveClearance(state) {
+  // Read the already-recorded player knowledge directly. The public dossier
+  // selectors must remain pure and must never lazily create epistemic records.
+  const currentDay = (state?.meta?.totalDaysElapsed || 0) + 1;
+  const playerKnowledge = state?.livingRealm?.epistemicKnowledge?.eldar_garamov;
+  const knownSecretsText = (playerKnowledge?.knownSecrets || [])
+    .filter(secret => Boolean(secret) && Number(secret.day ?? 1) <= currentDay)
+    .map(secret => [
+      secret.id,
+      secret.eventId,
+      secret.title,
+      secret.summary,
+      secret.description,
+      secret.source
+    ].filter(Boolean).join(' '))
+    .join(' ');
+
+  // Campaign dossiers are read from Eldar's player perspective. Domain records
+  // remain available to their sovereign; restricted secrets require discovery.
+  return { polityId: 'garamov_domain', knownSecretsText };
+}
+
 const CHAR_BY_ID = new Map();
 for (const c of CANON_CHARACTERS) CHAR_BY_ID.set(c.id, c);
 for (const n of ALL_COGNITIVE_NPCS) {
@@ -1117,6 +1139,7 @@ export function selectCharacterDossier(sim, characterId) {
     const memRec = s?.npcMemories?.[characterId] || null;
     const agent = lr?.npcAgents?.[characterId] || null;
     const epistemic = s ? getNpcEpistemicView(s, characterId) : null;
+    const playerArchiveClearance = getPlayerNarrativeArchiveClearance(s);
 
     // Collect all directed relationships involving this character (both A -> B and B -> A)
     const counterpartIds = new Set();
@@ -1275,7 +1298,8 @@ export function selectCharacterDossier(sim, characterId) {
           name: character.name,
           aliases: character.aliases || [],
           isCanonical: true,
-          limit: 6
+          limit: Number.MAX_SAFE_INTEGER,
+          clearance: playerArchiveClearance
         })
       : [];
 
@@ -2357,9 +2381,15 @@ export function selectLocationDossier(sim, locationId) {
           entityType: 'location',
           id: settlement.id,
           name: settlement.name,
-          aliases: [settlement.plateTitle].filter(Boolean),
+          aliases: [
+            settlement.plateTitle,
+            settlement.subtitle,
+            ...(Array.isArray(settlement.aliases) ? settlement.aliases : [])
+          ].filter(Boolean),
           isCanonical: true,
-          limit: 6
+          limit: Number.MAX_SAFE_INTEGER,
+          surveyCodes: settlement.storyCardId != null ? [`CORE-${settlement.storyCardId}`] : [],
+          clearance: getPlayerNarrativeArchiveClearance(s)
         })
       : [];
 

@@ -8,6 +8,9 @@ import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue } from '../game/gemini-bridge.js';
 import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile, formatCharacterLiteraryGuidance } from '../game/character-literary-canon.js';
 import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
+import { STORY_CARDS } from '../game/canon-data.js';
+import { StoryCardBridge } from '../game/story-card-bridge.js';
+import { renderEntityChronicleHistoryHTML } from '../game/ui/chronicle-history.js';
 import { EXPANDED_CHARACTER_JOURNEY_IDS, getExpandedCharacterJourney } from '../game/character-journey-weave.js';
 
 test('literary profiles cover the named principal and major cast with explicit canon boundaries', () => {
@@ -78,8 +81,23 @@ test('character dossier renders the selected character literary tensions and ind
   const html = renderCharacterDossierModalHTML(sim, 'aliya_jamiyeva');
   const profile = getCharacterLiteraryProfile('aliya_jamiyeva');
   assert.match(html, /data-testid="dossier-literary-profile"/);
-  assert.ok(html.includes(profile.centralTensions[0]));
-  assert.ok(html.includes(profile.independentAims[0]));
+  const biographyStart = html.indexOf('data-dossier-section="biography-personality"');
+  const biographyEnd = html.indexOf('Established Trait Vector', biographyStart);
+  assert.ok(biographyStart >= 0 && biographyEnd > biographyStart, 'full character history must be placed inside Biography & Personality');
+  assert.ok(html.slice(biographyStart, biographyEnd).includes('Complete Character Story &amp; Canonical Chronicles'));
+  assert.ok(html.indexOf('5. Personal Chronicle &amp; Campaign Memory') > biographyEnd, 'the later section should remain dedicated to campaign memory');
+  const escapeForHTML = (value) => String(value).replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
+  for (const item of profile.centralTensions) {
+    assert.ok(html.includes(escapeForHTML(item)), `missing full central tension: ${item}`);
+  }
+  for (const item of profile.independentAims) {
+    assert.ok(html.includes(escapeForHTML(item)), `missing full independent aim: ${item}`);
+  }
+  for (const item of profile.dramaticQuestions || []) {
+    assert.ok(html.includes(escapeForHTML(item)), `missing full dramatic question: ${item}`);
+  }
   assert.ok(html.includes(profile.expandedJourney.dossierSummary));
   const cassianProfile = getCharacterLiteraryProfile('cassian_garamov');
   assert.ok(!html.includes(cassianProfile.narrativeFunction), 'The dossier must render only the selected character’s literary profile');
@@ -732,3 +750,85 @@ test('Volume XXXIII adds Korvin Varga authorial history and routes it without le
   assert.equal(getExpandedCharacterJourney('eldar_garamov').supplementalHistoryDocument, null,
     'Korvin history must not alter unrelated character routes');
 });
+
+test('entity story dossiers include every exact-match archive record without bypassing clearance', () => {
+  const bridge = new StoryCardBridge();
+  bridge.ingestArray(Array.from({ length: 9 }, (_, index) => ({
+    title: `Mara Venn — Grain Measure Record ${index + 1}`,
+    keys: 'Mara Venn, grain measure',
+    entry: `Full archival record ${index + 1}. The complete account remains available to the reader.`,
+    type: 'Canonical Character History'
+  })));
+
+  const records = bridge.getVerifiedCardsForEntity({
+    entityType: 'character',
+    id: 'mara_venn',
+    name: 'Mara Venn',
+    isCanonical: true,
+    limit: Number.MAX_SAFE_INTEGER,
+    clearance: { polityId: 'garamov_domain' }
+  });
+  const matchingRecords = records.filter((record) => record.id.startsWith('SC-'));
+  assert.equal(matchingRecords.length, 9, 'the dossier archive must not stop after six matching records');
+  assert.ok(matchingRecords.every((record) => record.entry.includes('complete account')));
+
+  const restrictedBridge = new StoryCardBridge();
+  restrictedBridge.ingestArray([{
+    title: 'Cassian Garamov — Veiled Court Secret',
+    keys: 'Cassian Garamov, Veiled Court, secret account',
+    entry: 'A restricted record that must remain hidden until Eldar has discovered it.',
+    type: 'Restricted Character History'
+  }]);
+  const request = {
+    entityType: 'character',
+    id: 'cassian_garamov',
+    name: 'Cassian Garamov',
+    isCanonical: true,
+    limit: Number.MAX_SAFE_INTEGER
+  };
+  const unknownRestrictedRecords = restrictedBridge.getVerifiedCardsForEntity({
+    ...request,
+    clearance: { polityId: 'garamov_domain', knownSecretsText: '' }
+  }).filter((record) => record.id.startsWith('SC-'));
+  assert.equal(unknownRestrictedRecords.length, 0, 'unknown restricted records must not appear in the player dossier');
+  const discoveredRestrictedRecords = restrictedBridge.getVerifiedCardsForEntity({
+    ...request,
+    clearance: { polityId: 'garamov_domain', knownSecretsText: 'Cassian Garamov Veiled Court account' }
+  }).filter((record) => record.id.startsWith('SC-'));
+  assert.equal(discoveredRestrictedRecords.length, 1, 'a discovered secret may be read from the archive');
+});
+
+test('location dossiers can resolve their declared core card to the complete canonical text', () => {
+  const source = STORY_CARDS[0];
+  assert.ok(source, 'the core Story Card register must be populated');
+  const bridge = new StoryCardBridge();
+  const records = bridge.getVerifiedCardsForEntity({
+    entityType: 'location',
+    id: 'archive_site',
+    name: 'Archive Site',
+    isCanonical: true,
+    surveyCodes: [`CORE-${source.id}`],
+    limit: Number.MAX_SAFE_INTEGER,
+    clearance: { polityId: 'garamov_domain' }
+  });
+  const linked = records.find((record) => record.id === `CORE-${source.id}`);
+  assert.ok(linked, 'the explicitly linked core Story Card must be attached');
+  assert.equal(linked.entry, source.text || source.summary, 'the full core text, not only its summary, must be returned');
+});
+
+test('entity chronicle panels open the complete archival text on selection', () => {
+  const html = renderEntityChronicleHistoryHTML({
+    entityName: 'Mara Venn',
+    cards: [{
+      id: 'SC-TEST-001',
+      title: 'Mara Venn — Complete Account',
+      type: 'Canonical Character History',
+      excerpt: 'The opening summary.',
+      entry: 'The opening summary.\\n\\nThe complete second paragraph, which must remain readable without another expansion click.'
+    }],
+    expandRecords: true
+  });
+  assert.match(html, /<details class="chronicle-full-record" open>/);
+  assert.ok(html.includes('The complete second paragraph'));
+});
+
