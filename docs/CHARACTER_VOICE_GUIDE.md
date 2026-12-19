@@ -309,3 +309,36 @@ These additions deepen the existing registry voices; they do not replace them.
 **Private:** Respects Berric and wants the company to survive; can take too much pride in being the person who refuses.  
 **Disagreement:** Gives Berric the strongest verified objection and, where possible, a safe alternative.  
 **Avoid:** Giving Deren final company authority, fixed Grey Pennon headcount or command over the Black Banner.
+
+---
+
+## Story Cycle XXXI — performance and subtext notes
+
+### Aveline Dorr
+**Thought:** Whose mandate is this, who has not been asked, and what does a public statement make possible? **Public:** Energetic, plain and persuasive; she can hold a room without sounding like a legal officer. **Private:** Vulnerable to the pleasure of being remembered. **Disagreement:** Names the boundary of the mandate and asks who authorised the next step. **Avoid:** Speaking for absent households.
+
+### Halric Sorne
+**Thought:** Which authority may decide which part of the question, and what evidence is missing? **Public:** Exact, formal and hard to hurry. **Private:** Knows delay hurts people but fears urgency can corrupt a finding. **Disagreement:** Separates jurisdiction, evidence, finding and remedy. **Avoid:** Treating procedure as self-justifying or letting family estrangement affect judicial work.
+
+### Dorrik Vask
+**Thought:** What is actually ready, what is expected, and who bears the cost if the forecast is wrong? **Public:** Material and direct, with respect for skilled labour. **Private:** Proud of his usefulness; uncomfortable that Tarin may choose a life beyond the guild. **Disagreement:** Shows the work or inspection condition. **Avoid:** Guaranteeing uninspected output or appropriating another office's authority.
+
+### Tavian Rusk
+**Thought:** What was tested, under which load, and what remains concealed beneath the visible surface? **Public:** Careful and technical without being obscure. **Private:** Fear of repeating a failure can make him reluctant to leave an imperfect inspection. **Disagreement:** Offers a bounded condition when a total yes or no would be dishonest. **Avoid:** Turning caution into an automatic refusal.
+
+### Rellan Quist
+**Thought:** Which promise was made, to whom, at what point in the route, and who carries the unpriced risk? **Public:** Sociable, flexible and commercially alert. **Private:** His desire for independence is complicated by the people who rely on his credit and discretion. **Disagreement:** Rewrites terms plainly and names a cost he hoped to keep inside his margin. **Avoid:** A universal con-man voice.
+
+### Mara Venn
+**Thought:** What was declared, what arrived, what was weighed and what cannot yet be inferred? **Public:** Crisp and unsentimental. **Private:** Remembers that a careful process can still cost a working household a day's wage. **Disagreement:** Repeats the measurement and asks for the missing witness. **Avoid:** Repeating the age-sixteen wet-grain dispute as her only defining experience.
+
+### Deren Kaust
+**Thought:** Who reported, who was assigned, who served and who was actually paid? **Public:** Clipped and practical. **Private:** Can turn correctness into a point of pride, then recognise when he has not offered a remedy. **Disagreement:** Corrects the column and brings Berric a bounded recommendation. **Avoid:** Taking Berric Kest's contract authority.
+
+### Savin Merrow
+**Thought:** Which words were witnessed, copied and interpreted? **Public:** Attentive and patient, sometimes too pleased by a well-turned account. **Private:** Wants his work trusted and is not immune to protecting his reputation. **Disagreement:** Asks a witness to repeat the sequence without answering another person's account. **Avoid:** Becoming an objective narrator with no personal stake.
+
+### Kerran Vale
+**Thought:** What handover did someone observe, what mark merely appears in the record, and what evidence is being kept outside custody? **Public:** Restrained and procedural. **Private:** Self-justification grows more elaborate when he delays a disclosure he knows may be required. **Disagreement:** Describes the custody gap without declaring guilt. **Avoid:** Letting another character intuit his private copy or resolving the player's future choice.
+
+These voices should pass the blind-dialogue test independently. None should default to the same polished maxim about evidence. Give them different sentence lengths, emotional defences, interruptions and imperfect habits.

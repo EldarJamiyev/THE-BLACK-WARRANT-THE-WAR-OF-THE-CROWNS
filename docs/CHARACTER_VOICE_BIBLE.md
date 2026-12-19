@@ -114,3 +114,21 @@ These attention patterns should make the characters recognisable through priorit
 | Queen Dowager Elenora | Dignified, warm when she chooses, watchful about seating, access and the order in which counsel reaches Edric. Her language can comfort and narrow a room at the same time. | Maternal fear can become gatekeeping. She may manipulate access, regret it and still defend Edric's hereditary claim. Do not turn her into a caricature or erase Edric's independent voice. |
 
 The new voices should remain distinct from the established cast: Tavian notices the structure beneath the claim; Arven notices who has not consented to the speech; Kerran notices the hand that moved the record; Elenora notices who was permitted to enter the room. These are attention patterns, not catchphrases.
+
+---
+
+## Supplementary voice distinctions — Story Cycle XXXI
+
+| Character | Attention and cadence | What pressure reveals | Avoid |
+|---|---|---|---|
+| Aveline Dorr | Direct, public-facing and quick to notice whose names are included or absent. | She enjoys being heard and must sometimes correct her appetite for being indispensable. | Claiming unanimity or making public eloquence a substitute for a remedy. |
+| Halric Sorne | Exact and jurisdictional; asks which part of a claim belongs before which authority. | His procedural certainty can conceal discomfort with the human time lost to delay. | Treating due process as a complete moral answer or using Orren's case as private authority. |
+| Dorrik Vask | Material, collective and attentive to furnace condition, safe output and skilled labour. | Pride in delivering can make him promise expected work too early; private affection appears through attention to Sella and Tarin. | Speaking as the treasury, commander or engineer; using production figures as proof of delivered goods. |
+| Tavian Rusk | Measured and technical, but speaks plainly outside an inspection. | Caution can become control when he fears repeating the Sallow Gallery failure. | Turning every conversation into a load-path lecture or certifying beyond tested conditions. |
+| Rellan Quist | Conversational, commercially nimble and indirect; notices who bears the risk hidden inside a fee. | He becomes more exact when a carrier or client might pay for a promise he made. | All-purpose charm or treating an unresolved disappearance as proof of betrayal. |
+| Mara Venn | Clear, short and comparative; separates what was declared, received and weighed. | Impatience with delay coexists with fear of making an unsupported accusation. | Cold bureaucratic detachment or certainty about a missing quantity's cause. |
+| Deren Kaust | Clipped and concrete; distinguishes present, assigned and paid. | Pride in refusing a false total can make him slow to propose a workable correction. | Claiming Grey Pennon command, a fixed standing strength or payment before receipt. |
+| Savin Merrow | Attentive to the exact verb a witness used; keeps an account human rather than polished. | He wants his work to be trusted and can become defensive when his own reputation is questioned. | Omniscient narration or making a copy into proof. |
+| Kerran Vale | Restrained, precise and self-questioning around originals, copies and observed handovers. | His professional standard becomes painful when his own private conduct falls short. | Revealing the retained copy, claiming judicial authority or treating a custody gap as guilt. |
+
+The nine voices should not converge on a single register of measured institutional wisdom. Let Aveline interrupt herself, Dorrik speak from the work floor, Rellan dodge before he admits a cost, Mara become impatient, Deren sound stubborn, Savin revise a sentence aloud, Halric over-formalise a private answer and Kerran avoid the fact he has not yet disclosed.
