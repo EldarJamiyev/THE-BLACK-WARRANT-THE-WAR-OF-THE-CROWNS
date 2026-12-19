@@ -58,7 +58,10 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
   const condition = selectSettlementCondition(sim, settlement.id);
   const tabs = [
     { id: 'lords_hall', icon: '🏛', label: "Lord's Hall & Governance" },
-    ...(isSovereignSeatView ? [{ id: 'command_chamber', icon: '🔭', label: 'Command Chamber [E]' }] : []),
+    ...(isSovereignSeatView ? [
+      { id: 'command_chamber', icon: '🔭', label: 'Command Chamber [E]' },
+      { id: 'diorama_3d', icon: '🏰', label: '3D Keep Diorama [8K]' }
+    ] : []),
     ...(supportsL5Grounds ? [{ id: 'living_grounds', icon: '🧭', label: settlement.id === 'blackthorne_keep' ? 'Keep Grounds [L5]' : 'Frostgate Yard [L5]' }] : []),
     { id: 'history', icon: '📖', label: 'History & Chronicle' },
     { id: 'garrison', icon: '🛡', label: 'Garrison & Muster' },
@@ -157,6 +160,30 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           <div class="stat-pill"><span>Black Banner Active</span><strong>${bb.mobilizedStrength || 200} / 1,000 Sworn</strong></div>
           <div class="stat-pill"><span>Highland Watch Network</span><strong>31 Stations · 121 Pillars · 387 Cairns</strong></div>
           <div class="stat-pill"><span>Elector Recognition</span><strong>${electorsCount} / 7 Electors (4 Needed)</strong></div>
+        </div>
+      </div>
+    `;
+  } else if (activeTab === 'diorama_3d' && isSovereignSeatView) {
+    const watchBeaconsLit = sim.state?.livingRealm?.watchBeaconsLit !== false;
+    tabBody = `
+      <div class="diorama-3d-shell" data-testid="seat-diorama-3d-shell" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <strong style="color:var(--gold-bright);font-family:var(--font-display);font-size:15px;">Blackthorne Keep — Real-Time 3D Diorama (8K Blender 5.3 Master)</strong>
+            <small id="seatDiorama3dStatus" style="display:block;color:var(--ink-muted);font-size:11.5px;">Initializing WebGL2 Draco GLB viewport…</small>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="cmd-btn ${watchBeaconsLit ? 'gold' : ''}" data-action="toggle-watch-beacons" data-testid="btn-diorama-beacons">${watchBeaconsLit ? '🔥 Beacons Lit' : '🌑 Beacons Dark'}</button>
+            <a href="./showcase.html" class="cmd-btn" style="text-decoration:none;">✦ Full 3D Frontier Showcase</a>
+            <button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="lords_hall">Lord&rsquo;s Hall</button>
+          </div>
+        </div>
+        <div style="position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(212,179,110,0.45);background:#070a10;height:420px;box-shadow:0 18px 40px rgba(0,0,0,0.65);">
+          <canvas id="seatDiorama3dCanvas" data-testid="seat-diorama-3d-canvas" style="width:100%;height:100%;display:block;" aria-label="Interactive 3D Blackthorne Keep Diorama"></canvas>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-muted);">
+          <span><strong>Controls:</strong> Drag to Orbit 360° · Scroll to Zoom · Live Weather: ${esc(seasonName)}</span>
+          <span><strong>Master Pipeline:</strong> 8192×8192 Cycles PBR → 4K WebP + Draco GLB</span>
         </div>
       </div>
     `;

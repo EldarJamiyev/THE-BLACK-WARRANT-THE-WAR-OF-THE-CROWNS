@@ -8,6 +8,8 @@ Distilled from verified Blender 5.3.0 (`C:/Program Files/Blender Foundation/Blen
 - **ShaderNodeMix RGBA Sockets**: ALWAYS use `mix_rgba()` (`inputs[0]` Factor, `inputs[6]` A, `inputs[7]` B, `outputs[2]` Result). Never index `inputs['A']` by name (hits Float sockets and collapses colors).
 - **Non-Color Maps**: Every normal, roughness, metallic, AO, height, or mask image MUST set `img.colorspace_settings.name = 'Non-Color'`.
 - **Compositor / Eevee / Rigging**: Use `scene.compositing_node_group` (not `scene.node_tree`), `BLENDER_EEVEE` (not `BLENDER_EEVEE_NEXT`), `channelbags` (not legacy `action.fcurves`), and `bone collections` (not legacy bone layers).
+- **glTF Export & Fast Pixel Inspection**: `export_image_format` only accepts `('AUTO', 'JPEG', 'WEBP', 'NONE')` (never `'PNG'`); ALWAYS read/write `image.pixels` via `numpy` `foreach_get`/`foreach_set` (never iterate `image.pixels[i]` in Python on 8K images!).
+- **Edit-Mode RNA Safety**: Capture `uv_name = str(uv.name)` BEFORE `bpy.ops.object.mode_set(mode='EDIT')` because Edit Mode reallocates mesh UV buffers.
 
 ## 2. Dual-UV Non-Destructive Baking (Critical!)
 Never overwrite `uv_layers[0]` before baking a textured AI `.glb`!

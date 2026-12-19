@@ -28,6 +28,7 @@ import os
 import sys
 import time
 import bpy
+import numpy as np
 from mathutils import Vector
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -103,6 +104,7 @@ def parse_args():
     p.add_argument("--qa-json", default="", help="Output path for numeric qa_report.json")
     p.add_argument("--register-id", default="", help="Register verified model ID in assets/models_3d/manifest.json")
     p.add_argument("--source-provider", default="cloud-ai-3d", help="Provenance label for manifest")
+    p.add_argument("--reuse-master-maps", action="store_true", help="Reuse existing 8K PNG maps in --master-dir/textures_8k if present")
     p.add_argument("--require-pass", action="store_true", help="Exit code 3 if any QA check fails")
     return p.parse_args(argv)
 
@@ -282,14 +284,16 @@ def _bake_single_pass(obj, mats, img_name, bake_type, res, out_dir, colorspace="
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.bake(type=bake_type)
 
-    filepath = os.path.join(out_dir, f"{img_name}.png")
+    filepath = os.path.abspath(os.path.join(out_dir, f"{img_name}.png"))
     img.filepath_raw = filepath
     img.file_format = "PNG"
-    img.save()
+    img.save(filepath=filepath)
+    if not os.path.exists(filepath):
+        img.save_render(filepath)
 
     for nt, tn in temp_nodes:
         nt.nodes.remove(tn)
-    print(f"[8k-bake] {img_name} ({bake_type} @ {res}px, {samples}spp) done in {time.time() - t_pass:.1f}s", flush=True)
+    print(f"[8k-bake] {img_name} ({bake_type} @ {res}px, {samples}spp) -> {os.path.getsize(filepath)}B in {time.time() - t_pass:.1f}s", flush=True)
     return img, filepath
 
 
@@ -436,24 +440,25 @@ def create_web_resized_maps(master_paths, web_res):
     return web_maps
 
 
-def compute_albedo_stddev(img):
-    """Sample pixels from albedo image to prove bake is non-blank (catches solid-black UV bugs!)."""
-    w, h = img.size
-    if w == 0 or h == 0:
+def compute_albedo_stddev(img_path):
+    """Load saved albedo PNG from absolute path & sample via C-buffer foreach_get (0.08s at 8K!)."""
+    abs_p = os.path.abspath(img_path)
+    if not os.path.exists(abs_p):
         return 0.0
-    px = img.pixels
-    total = w * h
-    step = max(1, total // 4096)
-    vals = []
-    for i in range(0, total, step):
-        idx = i * 4
-        lum = 0.2126 * px[idx] + 0.7152 * px[idx + 1] + 0.0722 * px[idx + 2]
-        vals.append(lum)
-    if not vals:
-        return 0.0
-    mean = sum(vals) / len(vals)
-    var = sum((v - mean) ** 2 for v in vals) / len(vals)
-    return math.sqrt(var)
+    img = bpy.data.images.load(abs_p, check_existing=False)
+    try:
+        w, h = img.size
+        if w == 0 or h == 0:
+            return 0.0
+        buf = np.empty(w * h * 4, dtype=np.float32)
+        img.pixels.foreach_get(buf)
+        rgba = buf.reshape((-1, 4))
+        step = max(1, rgba.shape[0] // 8192)
+        samp = rgba[::step]
+        lum = 0.2126 * samp[:, 0] + 0.7152 * samp[:, 1] + 0.0722 * samp[:, 2]
+        return float(np.std(lum))
+    finally:
+        bpy.data.images.remove(img)
 
 
 def render_4angle_qa_sheet(obj, qa_sheet_path):
@@ -525,23 +530,23 @@ def render_4angle_qa_sheet(obj, qa_sheet_path):
         bpy.ops.render.render(write_still=True)
         tile_imgs.append(tpath)
 
-    # Assemble 2x2 contact sheet using Blender Image API (zero PIL dependency!)
-    sheet = bpy.data.images.new("QA_Sheet", width=tile_w * 2, height=tile_h * 2, alpha=False)
-    out_px = [0.05] * (tile_w * 2 * tile_h * 2 * 4)
+    # Assemble 2x2 contact sheet using fast numpy foreach_get/foreach_set (0.02s!)
+    sheet_w, sheet_h = tile_w * 2, tile_h * 2
+    sheet = bpy.data.images.new("QA_Sheet", width=sheet_w, height=sheet_h, alpha=False)
+    canvas = np.full((sheet_h, sheet_w, 4), 0.05, dtype=np.float32)
+    canvas[:, :, 3] = 1.0
     positions = [(0, tile_h), (tile_w, tile_h), (0, 0), (tile_w, 0)]
     for tpath, (ox, oy) in zip(tile_imgs, positions):
         ti = bpy.data.images.load(tpath, check_existing=False)
-        src = list(ti.pixels)
-        for row in range(tile_h):
-            src_start = row * tile_w * 4
-            dst_start = ((oy + row) * (tile_w * 2) + ox) * 4
-            out_px[dst_start:dst_start + tile_w * 4] = src[src_start:src_start + tile_w * 4]
+        tbuf = np.empty(tile_w * tile_h * 4, dtype=np.float32)
+        ti.pixels.foreach_get(tbuf)
+        canvas[oy:oy + tile_h, ox:ox + tile_w, :] = tbuf.reshape((tile_h, tile_w, 4))
         bpy.data.images.remove(ti)
         try:
             os.remove(tpath)
         except OSError:
             pass
-    sheet.pixels = out_px
+    sheet.pixels.foreach_set(canvas.ravel())
     sheet.filepath_raw = qa_sheet_path
     sheet.file_format = "PNG"
     sheet.save()
@@ -601,10 +606,22 @@ def main():
         bake_uv_name, _ = prepare_dual_uv(hero, args.type)
         setup_cycles_bake(args.res, args.samples)
 
-        master_dir = args.master_dir or os.path.join(REPO_ROOT, "assets", "studio_8k_master", hero.name)
+        master_dir = os.path.abspath(args.master_dir) if args.master_dir else os.path.join(REPO_ROOT, "assets", "studio_8k_master", hero.name)
         master_tex_dir = os.path.join(master_dir, "textures_8k")
-        master_maps, master_paths = bake_8k_master_maps(hero, master_tex_dir, hero.name, args.res, ao_samples=min(8, max(4, args.samples)))
-        albedo_std = compute_albedo_stddev(master_maps["albedo"])
+        expected_keys = ["albedo", "roughness", "metallic", "emissive", "normal", "ao"]
+        reused = False
+        if args.reuse_master_maps and all(os.path.exists(os.path.join(master_tex_dir, f"{hero.name}_{k}_{args.res}.png")) for k in expected_keys):
+            master_maps, master_paths = {}, {}
+            for k in expected_keys:
+                p = os.path.join(master_tex_dir, f"{hero.name}_{k}_{args.res}.png")
+                im = bpy.data.images.load(p, check_existing=False)
+                im.colorspace_settings.name = "sRGB" if k in ("albedo", "emissive") else "Non-Color"
+                master_maps[k], master_paths[k] = im, p
+            reused = True
+            print(f"[8k-bake] Reused existing 8K master maps from {master_tex_dir}", flush=True)
+        if not reused:
+            master_maps, master_paths = bake_8k_master_maps(hero, master_tex_dir, hero.name, args.res, ao_samples=min(8, max(4, args.samples)))
+        albedo_std = compute_albedo_stddev(master_paths["albedo"])
 
         # Finalize UV & export 8K Master GLB locally (gitignored archive)
         finalize_uv_and_rebuild_material(hero, bake_uv_name, master_maps, f"{hero.name}_8K_Master")
@@ -615,7 +632,7 @@ def main():
             filepath=master_glb,
             export_format="GLB",
             use_selection=True,
-            export_image_format="PNG",
+            export_image_format="AUTO",
             export_draco_mesh_compression_enable=True,
             export_draco_mesh_compression_level=6,
         )

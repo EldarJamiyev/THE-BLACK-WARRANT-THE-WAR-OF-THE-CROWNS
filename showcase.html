@@ -27,8 +27,9 @@
     <div id="bwLoaderReadout" class="bw-loader-readout">0 km / 565 km</div>
   </div>
 
-  <!-- Full-Viewport Pure-2D Canvas Stage -->
-  <main class="bw-stage" aria-label="Blackthorne Keep Interactive Pure-2D Stage">
+  <!-- Full-Viewport Hybrid 3D WebGL2 + Pure-2D Cockpit Stage -->
+  <main class="bw-stage" aria-label="Blackthorne Keep Interactive 3D & Pure-2D Stage">
+    <canvas id="showcase3dCanvas" class="bw-stage-3d" data-testid="showcase-3d-canvas" aria-hidden="true"></canvas>
     <canvas id="showcaseCanvas" data-testid="showcase-canvas"></canvas>
 
     <!-- Opening Dark Frost-Pool Prompt -->

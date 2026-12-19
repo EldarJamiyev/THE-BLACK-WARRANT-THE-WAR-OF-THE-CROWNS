@@ -44,12 +44,13 @@ test('All 6-stage Blackthorne showcase references, Blender renders & highland fr
   }
 });
 
-test('Showcase HTML & Pure-2D engine preserve Pure-2D zero-dependency invariants and portal links', () => {
-  const banned3d = /(three\.min\.js|GLTFLoader|WebGLRenderer|new\s+THREE\.|\.glb\b|\.gltf\b)/i;
-  for (const rel of ['showcase.html', 'game/showcase.css', 'game/blackthorne-showcase.js']) {
-    const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-    assert.equal(banned3d.test(text), false, `Banned 3D reference found in ${rel}`);
-  }
+test('Showcase HTML & Hybrid 2D/3D engine preserve zero-npm-dependency invariants and portal links', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  assert.equal(Object.keys(pkg.dependencies || {}).length, 0, 'package.json must keep 0 runtime npm dependencies');
+
+  const stage3dSrc = fs.readFileSync(path.join(ROOT, 'game/scene3d/blackthorne-stage-3d.js'), 'utf8');
+  assert.match(stage3dSrc, /\.\.\/vendor\/three\/three\.module\.min\.js/, 'Must load self-hosted Three.js ESM');
+  assert.match(stage3dSrc, /blackthorne-keep\.glb/, 'Must load 8K-baked Blackthorne Keep GLB');
 
   const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const gameHtml = fs.readFileSync(path.join(ROOT, 'game.html'), 'utf8');

@@ -3524,16 +3524,43 @@ class BlackWarrantApp {
       || CANON_SETTLEMENTS.find(s => s.id === 'blackthorne_keep');
     if (!blackthorne) return;
     this.destroyL5Grounds();
+    this.destroySeatDiorama3D();
     seatViewEl.hidden = false;
     seatViewEl.innerHTML = renderSettlementHubHTML(blackthorne, this.sovereignSeatTab || 'lords_hall', this.sim, { viewMode: 'sovereign_seat' });
     if (this.sovereignSeatTab === 'living_grounds') {
       this.mountActiveL5Grounds('blackthorne_keep');
+    } else if (this.sovereignSeatTab === 'diorama_3d') {
+      this.mountSeatDiorama3D();
+    }
+  }
+
+  destroySeatDiorama3D() {
+    if (this.seatDiorama3D) {
+      try { this.seatDiorama3D.destroy(); } catch {}
+      this.seatDiorama3D = null;
+    }
+  }
+
+  async mountSeatDiorama3D() {
+    this.destroySeatDiorama3D();
+    const canvas = document.getElementById('seatDiorama3dCanvas');
+    const statusEl = document.getElementById('seatDiorama3dStatus');
+    if (!canvas) return;
+    try {
+      const mod = await import('./scene3d/sovereign-seat-diorama-3d.js');
+      if (this.activeViewMode !== 'seat' || this.sovereignSeatTab !== 'diorama_3d') return;
+      this.seatDiorama3D = new mod.SovereignSeatDiorama3D(canvas, this.sim, (msg) => {
+        if (statusEl) statusEl.textContent = msg;
+      });
+    } catch {
+      if (statusEl) statusEl.textContent = 'WebGL2 unavailable on this browser — use Command Chamber [E].';
     }
   }
 
   returnToRealmAtlas() {
     if (this.activeViewMode !== 'seat') return;
     this.destroyL5Grounds();
+    this.destroySeatDiorama3D();
     this.activeViewMode = 'atlas';
     document.body.dataset.view = 'atlas';
     const seatViewEl = document.getElementById('sovereignSeatView');

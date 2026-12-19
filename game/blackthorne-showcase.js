@@ -14,6 +14,8 @@
  *   with curved-glass bow hover, loose particle cursor trail, field notes, and Return to Frontier
  */
 
+import { BlackthorneStage3D } from './scene3d/blackthorne-stage-3d.js';
+
 const ASSET_MANIFEST = {
   heroLit: './assets/showcase/blackthorne-hero-lit.webp',
   heroUnlit: './assets/showcase/blackthorne-hero-unlit.webp',
@@ -373,6 +375,16 @@ class BeaconAudioEngine {
  */
 class BlackthorneShowcaseApp {
   constructor() {
+    this.canvas3d = document.getElementById('showcase3dCanvas');
+    this.stage3d = null;
+    try {
+      if (this.canvas3d) {
+        this.stage3d = new BlackthorneStage3D(this.canvas3d);
+      }
+    } catch {
+      this.stage3d = null; // Graceful Pure-2D fallback if WebGL2 is unavailable
+    }
+
     this.canvas = document.getElementById('showcaseCanvas');
     this.ctx = this.canvas.getContext('2d');
     this.irisCanvas = document.getElementById('irisCanvas');
@@ -455,6 +467,8 @@ class BlackthorneShowcaseApp {
     // Expose read-only diagnostic hook for E2E verification
     window.__bwShowcase = {
       getState: () => ({
+        renderMode: this.stage3d ? 'webgl2-3d' : 'canvas-2d',
+        modelsLoaded: this.stage3d ? this.stage3d.modelsLoaded : 0,
         beaconLit: this.beaconLit,
         beaconsActive: this.beaconsActive,
         stage: this.stage,
@@ -650,6 +664,7 @@ class BlackthorneShowcaseApp {
     });
     this.vw = w;
     this.vh = h;
+    if (this.stage3d) this.stage3d.resize(w, h);
   }
 
   _bindEvents() {
@@ -1177,74 +1192,69 @@ class BlackthorneShowcaseApp {
     const ctx = this.ctx;
     const w = this.vw;
     const h = this.vh;
-
-    // 1. Night Alpine Sky Gradient (darkens when unlit, opens to twilight slate-blue when beacon lights)
     const glow = this.beaconGlow;
-    const sky = ctx.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, glow > 0.05 ? '#070b14' : '#030406');
-    sky.addColorStop(0.58, `rgb(${Math.round(8 + glow * 16)}, ${Math.round(11 + glow * 21)}, ${Math.round(18 + glow * 32)})`);
-    sky.addColorStop(1, '#080b10');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, w, h);
 
-    // Expanding warm beacon + cold moonlight atmospheric halo
-    if (glow > 0.01) {
-      const cx = w * 0.5 - this.cam.parallaxX * 26;
-      const cy = h * 0.46 - this.cam.parallaxY * 18;
-      const rad = Math.max(w, h) * (0.25 + glow * 0.65);
-      const aura = ctx.createRadialGradient(cx, cy, 12, cx, cy, rad);
-      if (this.beaconsActive) {
-        aura.addColorStop(0, `rgba(226, 141, 59, ${(0.26 * glow).toFixed(3)})`);
-        aura.addColorStop(0.32, `rgba(116, 152, 198, ${(0.14 * glow).toFixed(3)})`);
-      } else {
-        aura.addColorStop(0, `rgba(120, 156, 196, ${(0.15 * glow).toFixed(3)})`);
-        aura.addColorStop(0.38, `rgba(48, 66, 94, ${(0.1 * glow).toFixed(3)})`);
-      }
-      aura.addColorStop(1, 'rgba(6, 7, 10, 0)');
-      ctx.fillStyle = aura;
+    // When Real-Time WebGL2 3D Stage is active, clear 2D overlay canvas transparently
+    // so the live 8K-baked 3D Draco GLB scene shines behind the cockpit & opening vignette!
+    if (this.stage3d && this.stage3d.ready) {
+      ctx.clearRect(0, 0, w, h);
+    } else {
+      // 1. Night Alpine Sky Gradient (Pure-2D Graceful Fallback)
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, glow > 0.05 ? '#070b14' : '#030406');
+      sky.addColorStop(0.58, `rgb(${Math.round(8 + glow * 16)}, ${Math.round(11 + glow * 21)}, ${Math.round(18 + glow * 32)})`);
+      sky.addColorStop(1, '#080b10');
+      ctx.fillStyle = sky;
       ctx.fillRect(0, 0, w, h);
-    }
 
-    // 2. Distant Night's Crown Mountain Ridges (shift smoothly with parallax & heading)
-    if (glow > 0.05) {
-      const headingShift = this.explore.blend * (this.explore.heading * 260);
-      this._drawMountainRidge(ctx, w, h, h * 0.61, 54, headingShift * 0.35 + this.cam.parallaxX * 16, `rgba(18, 25, 38, ${(0.88 * glow).toFixed(2)})`, 0.0042);
-      this._drawMountainRidge(ctx, w, h, h * 0.69, 42, headingShift * 0.68 + this.cam.parallaxX * 30, `rgba(13, 18, 28, ${(0.95 * glow).toFixed(2)})`, 0.0068);
-    }
-
-    // 3. Gliding Northern Ravens & Distant Mountain Eagle
-    if (glow > 0.2) {
-      this._drawWildlife(ctx, w, h, glow);
-    }
-
-    // 4. Blackthorne Keep Turntable (Stages 0–2, fading cleanly into Frontier on Stage 3)
-    const keepAlpha = 1 - this.explore.blend;
-    if (keepAlpha > 0.01) {
-      ctx.save();
-      ctx.globalAlpha = keepAlpha;
-      this._drawBlackthorneKeep(ctx, w, h, glow);
-      ctx.restore();
-    }
-
-    // 5. Playable Northern Frontier Survey World (Stage 3)
-    if (this.explore.blend > 0.01) {
-      ctx.save();
-      ctx.globalAlpha = this.explore.blend;
-      this._drawFrontierWorld(ctx, w, h, now);
-      ctx.restore();
-    }
-
-    // 6. Drifting Winter Snow Motes
-    if (glow > 0.06) {
-      ctx.save();
-      ctx.fillStyle = '#dce7f5';
-      for (const m of this.snowMotes) {
-        ctx.globalAlpha = m.alpha * glow * (1 - this.explore.cockpitBlend * 0.65);
-        ctx.beginPath();
-        ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
-        ctx.fill();
+      if (glow > 0.01) {
+        const cx = w * 0.5 - this.cam.parallaxX * 26;
+        const cy = h * 0.46 - this.cam.parallaxY * 18;
+        const rad = Math.max(w, h) * (0.25 + glow * 0.65);
+        const aura = ctx.createRadialGradient(cx, cy, 12, cx, cy, rad);
+        if (this.beaconsActive) {
+          aura.addColorStop(0, `rgba(226, 141, 59, ${(0.26 * glow).toFixed(3)})`);
+          aura.addColorStop(0.32, `rgba(116, 152, 198, ${(0.14 * glow).toFixed(3)})`);
+        } else {
+          aura.addColorStop(0, `rgba(120, 156, 196, ${(0.15 * glow).toFixed(3)})`);
+          aura.addColorStop(0.38, `rgba(48, 66, 94, ${(0.1 * glow).toFixed(3)})`);
+        }
+        aura.addColorStop(1, 'rgba(6, 7, 10, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, w, h);
       }
-      ctx.restore();
+
+      if (glow > 0.05) {
+        const headingShift = this.explore.blend * (this.explore.heading * 260);
+        this._drawMountainRidge(ctx, w, h, h * 0.61, 54, headingShift * 0.35 + this.cam.parallaxX * 16, `rgba(18, 25, 38, ${(0.88 * glow).toFixed(2)})`, 0.0042);
+        this._drawMountainRidge(ctx, w, h, h * 0.69, 42, headingShift * 0.68 + this.cam.parallaxX * 30, `rgba(13, 18, 28, ${(0.95 * glow).toFixed(2)})`, 0.0068);
+      }
+      if (glow > 0.2) this._drawWildlife(ctx, w, h, glow);
+
+      const keepAlpha = 1 - this.explore.blend;
+      if (keepAlpha > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = keepAlpha;
+        this._drawBlackthorneKeep(ctx, w, h, glow);
+        ctx.restore();
+      }
+      if (this.explore.blend > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = this.explore.blend;
+        this._drawFrontierWorld(ctx, w, h, now);
+        ctx.restore();
+      }
+      if (glow > 0.06) {
+        ctx.save();
+        ctx.fillStyle = '#dce7f5';
+        for (const m of this.snowMotes) {
+          ctx.globalAlpha = m.alpha * glow * (1 - this.explore.cockpitBlend * 0.65);
+          ctx.beginPath();
+          ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
     }
 
     // 7. Great Hall Sovereign War-Table Cockpit Frame (Stage 3 + [E])
@@ -1530,6 +1540,22 @@ class BlackthorneShowcaseApp {
     const dt = Math.min(0.05, Math.max(0.001, (now - this._lastTime) / 1000));
     this._lastTime = now;
     this._updateSimulation(dt, now);
+    if (this.stage3d && this.stage3d.ready && this.iris.state !== 'open_archive') {
+      this.stage3d.render({
+        beaconGlow: this.beaconGlow,
+        beaconsActive: this.beaconsActive,
+        camAngle: this.cam.angle,
+        camZoom: this.cam.zoom,
+        camOffsetY: this.cam.offsetY,
+        parallaxX: this.cam.parallaxX,
+        parallaxY: this.cam.parallaxY,
+        exploreBlend: this.explore.blend,
+        exploreX: this.explore.x,
+        exploreZ: this.explore.z,
+        exploreHeading: this.explore.heading,
+        cockpitBlend: this.explore.cockpitBlend,
+      }, dt, now * 0.001);
+    }
     this._drawStage(now);
     this._drawIris();
     this._drawArchiveParticles();
