@@ -98,6 +98,9 @@ test('the 19 approved Blackthorne people are canonical, cognitive, autonomous an
     assert.ok(profile.literaryProfile?.expandedJourney, `missing literary journey: ${id}`);
     assert.ok(profile.literaryProfile.sceneSeeds?.length >= 3, `missing scene seeds: ${id}`);
     assert.ok(character.officeBoundaries?.length > 30, `missing office boundaries: ${id}`);
+    if (id === 'roland_ashcombe') assert.match(character.officeBoundaries, /Toğrul Garamov retains the separate Household Champion remit/i);
+    if (id === 'corvin_steelwright') assert.match(character.officeBoundaries, /Hadrik remains House Garamov’s Master Armorer and Master Smith/i);
+    if (id === 'roderic_vale') assert.match(character.officeBoundaries, /Seraphine Ashford retains direct command/i);
   }
 
   assert.equal(CANON_CHARACTERS.length, 126);
@@ -150,7 +153,10 @@ test('new directed relationships preserve sovereign and existing institutional a
     ['benedict_crownhall', 'ysabet_marlowe'],
     ['oswin_fletcher', 'aldwin_crowe'],
     ['torren_reed', 'odran_voss'],
-    ['evelyne_marcell', 'aliya_jamiyeva']
+    ['evelyne_marcell', 'aliya_jamiyeva'],
+    ['roland_ashcombe', 'togrul_garamov'],
+    ['corvin_steelwright', 'hadrik_stonehand'],
+    ['roderic_vale', 'seraphine_ashford']
   ]) {
     assert.ok(edges.has(pair[0] + '->' + pair[1]));
   }
