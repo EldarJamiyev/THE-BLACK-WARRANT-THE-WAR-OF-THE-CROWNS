@@ -81,6 +81,11 @@ test('character dossier renders the selected character literary tensions and ind
   const html = renderCharacterDossierModalHTML(sim, 'aliya_jamiyeva');
   const profile = getCharacterLiteraryProfile('aliya_jamiyeva');
   assert.match(html, /data-testid="dossier-literary-profile"/);
+  const biographyStart = html.indexOf('data-dossier-section="biography-personality"');
+  const biographyEnd = html.indexOf('Established Trait Vector', biographyStart);
+  assert.ok(biographyStart >= 0 && biographyEnd > biographyStart, 'full character history must be placed inside Biography & Personality');
+  assert.ok(html.slice(biographyStart, biographyEnd).includes('Complete Character Story &amp; Canonical Chronicles'));
+  assert.ok(html.indexOf('5. Personal Chronicle &amp; Campaign Memory') > biographyEnd, 'the later section should remain dedicated to campaign memory');
   const escapeForHTML = (value) => String(value).replace(/[&<>"']/g, character => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[character]);
