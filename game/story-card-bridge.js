@@ -614,7 +614,7 @@ export class StoryCardBridge {
         title: c.title,
         keys: c.title,
         entry: c.text || c.summary,
-        excerpt: getCardExcerpt(c.text || c.summary || '', rawName, 420),
+        excerpt: getCardExcerpt({ entry: c.text || c.summary || '' }, rawName, 420),
         type: c.type || 'Core Canon',
         category: 'core',
         source: 'core_canon',
