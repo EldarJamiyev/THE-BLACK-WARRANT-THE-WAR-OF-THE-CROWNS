@@ -1768,6 +1768,7 @@ const ARCHETYPE_PROFILES = Object.freeze({
 
 function inferCognitiveArchetype(character = {}, custom = {}) {
   const hay = `${character.title || ''} ${character.role || ''} ${custom.toneTag || ''}`.toLowerCase();
+  if (/estate_warden|warden of the lands|land steward/.test(hay)) return 'steward';
   if (/siege engineer|counter-siege|breach-reader|master of engineers|stonebreaker/.test(hay)) return 'siege_engineer';
   if (/paymaster|keeper of the purse/.test(hay)) return 'mercantile';
   if (/armourer|armorer|steel keeper/.test(hay)) return 'martial';
