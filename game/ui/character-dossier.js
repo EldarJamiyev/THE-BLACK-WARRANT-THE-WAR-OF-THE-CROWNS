@@ -152,12 +152,18 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                 <p class="intel-note">${esc(dossier.literaryProfile.narrativeFunction)}</p>
                 <div class="intel-meta-line"><strong>Central tensions</strong></div>
                 <ul class="dossier-literary-list">
-                  ${dossier.literaryProfile.centralTensions.slice(0, 2).map(item => `<li>${esc(item)}</li>`).join('')}
+                  ${(dossier.literaryProfile.centralTensions || []).map(item => `<li>${esc(item)}</li>`).join('')}
                 </ul>
                 <div class="intel-meta-line"><strong>Independent aims</strong></div>
                 <ul class="dossier-literary-list">
-                  ${dossier.literaryProfile.independentAims.slice(0, 2).map(item => `<li>${esc(item)}</li>`).join('')}
+                  ${(dossier.literaryProfile.independentAims || []).map(item => `<li>${esc(item)}</li>`).join('')}
                 </ul>
+                ${dossier.literaryProfile.dramaticQuestions?.length ? `
+                  <div class="intel-meta-line"><strong>Questions that define this character</strong></div>
+                  <ul class="dossier-literary-list">
+                    ${dossier.literaryProfile.dramaticQuestions.map(item => `<li>${esc(item)}</li>`).join('')}
+                  </ul>
+                ` : ''}
                 ${dossier.literaryProfile.expandedJourney?.dossierSummary ? `
                   <div class="intel-meta-line"><strong>Journey focus</strong></div>
                   <p class="intel-note">${esc(dossier.literaryProfile.expandedJourney.dossierSummary)}</p>
@@ -668,7 +674,8 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
               entityName: dossier.name,
               aliases: dossier.character?.aliases || [],
               cards: dossier.matchedCards,
-              emptyMessage: dossier.storySections?.personalChronicle?.emptyCardsMessage || 'No archived Story Cards are linked directly to this figure yet.'
+              emptyMessage: dossier.storySections?.personalChronicle?.emptyCardsMessage || 'No archived Story Cards are linked directly to this figure yet.',
+              expandRecords: true
             })}
           </div>
         </section>
