@@ -2,14 +2,14 @@ import { CANON_CHARACTERS } from '../canon-data.js';
 import { esc } from '../ui-chrome.js';
 import {
   HOUSEHOLD_OFFICE_ASSIGNMENTS,
+  HOUSEHOLD_SERVICE_GROUPS,
   HOUSEHOLD_STAFFING_POLICY,
   getHouseholdOfficeAssignments
 } from '../household-office-registry.js';
 
 /**
- * Read-only court presentation of the canonical office map.
- * Story-Card-only officers remain visible by name; only runtime-registered
- * characters receive dossier links. The panel creates no NPCs or state.
+ * Read-only court presentation of existing offices and unnamed service groups.
+ * It never creates an NPC, staff member, troop, resource or appointment.
  */
 export function renderHouseholdAdministrationPanel(sim) {
   const dynasty = sim?.state?.dynasty || {};
@@ -50,18 +50,39 @@ export function renderHouseholdAdministrationPanel(sim) {
     return '<div class="intel-subhead">' + esc(department) + '</div>' + rows;
   }).join('');
 
+  const serviceGroupsHtml = HOUSEHOLD_SERVICE_GROUPS.map(group => {
+    const coordinators = group.coordinatorIds
+      .map(id => CANON_CHARACTERS.find(character => character.id === id))
+      .filter(Boolean);
+    const coordinatorHtml = coordinators.length
+      ? '<div class="intel-row-sub">Existing coordinators: ' + coordinators.map(character =>
+          '<button type="button" class="intel-link" data-action="open-dossier" data-id="' +
+          esc(character.id) + '">' + esc(character.name) + '</button>'
+        ).join(' · ') + '</div>'
+      : '';
+    return '<div class="intel-row-item" data-testid="household-service-group-' + esc(group.id) + '">' +
+      '<strong>' + esc(group.name) + '</strong>' +
+      '<div class="intel-row-sub">' + esc(group.description) + '</div>' +
+      coordinatorHtml +
+      '<div class="intel-row-sub">Existing unnamed occupations: ' + group.occupations.map(esc).join(' · ') + '</div>' +
+      '<div class="intel-row-sub" style="color:var(--ink-muted)">Boundaries: ' + group.boundaries.map(esc).join(' ') + '</div>' +
+      '</div>';
+  }).join('');
+
   return '<details class="intel-collapsible" open data-testid="garamov-household-organization">' +
     '<summary><span>House Garamov · Household, Court &amp; Citadel Offices</span>' +
-    '<span class="intel-meta-inline">' + HOUSEHOLD_OFFICE_ASSIGNMENTS.length + ' consolidated assignments</span></summary>' +
+    '<span class="intel-meta-inline">' + HOUSEHOLD_OFFICE_ASSIGNMENTS.length + ' existing office-holders · ' +
+      HOUSEHOLD_SERVICE_GROUPS.length + ' service groups</span></summary>' +
     '<div class="intel-collapsible-body">' +
       '<div class="kv-row"><span>Regency authority</span><strong>' + esc(regencyLabel) + '</strong></div>' +
-      '<p class="intel-note">Existing House officers carry related responsibilities; unnamed service staff remain unnamed. This roster creates no new named characters, soldiers, resource pools or rival command structures.</p>' +
+      '<p class="intel-note">Related responsibilities are consolidated into existing named officers. Ordinary occupations remain unnamed staff groups. This map creates no new character, soldier, resource pool or rival command structure.</p>' +
       groupHtml +
+      '<div class="intel-subhead">Consolidated service groups</div>' +
+      serviceGroupsHtml +
       '<div class="intel-row-item" data-testid="household-staffing-policy">' +
-        '<strong>Consolidated service roles — no additional named officers</strong>' +
-        '<div class="intel-row-sub">Cellarers and pantry workers, kitchen staff, chamber attendants and ladies-in-waiting, masons, carpenters, roofers, farriers, grooms, forge assistants, foresters and licensed huntsmen remain unnamed staff groups under the established officers.</div>' +
-        '<div class="intel-row-sub">Chamberlain duties are handled by the Seneschal; cellar and pantry oversight by the Seneschal; farriers by existing stable staff; masonry and carpentry coordination by the Castellan. Falconry is optional, not a standing office. No permanent court chaplain is added under current Compact arrangements.</div>' +
-        '<div class="intel-row-sub">' + esc(HOUSEHOLD_STAFFING_POLICY.wardPolicy) + ' ' + esc(HOUSEHOLD_STAFFING_POLICY.consortPolicy) + '</div>' +
+        '<strong>No one-character-per-occupation rule</strong>' +
+        '<div class="intel-row-sub">' + esc(HOUSEHOLD_STAFFING_POLICY.namedCharacterCreation.replaceAll('_', ' ')) + '.</div>' +
+        '<div class="intel-row-sub">Eldar remains married to Aliya; there is no child or direct descendant at Campaign Day 1. Serella remains the established House heir.</div>' +
       '</div>' +
     '</div>' +
   '</details>';
