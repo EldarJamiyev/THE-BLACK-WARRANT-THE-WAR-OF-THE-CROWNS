@@ -171,6 +171,7 @@ npm run verify:e2e
 - [AI Context Index](./AI_CONTEXT_INDEX.md) — token-efficient source map, canon precedence, skills and verification workflow.
 - [AGENTS.md](./AGENTS.md) — binding engineering invariants, canon requirements and delivery gates.
 - [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) — authoritative Eldar, House Garamov and Black Banner canon.
+- [Garamov Household Administration](./docs/GARAMOV_HOUSEHOLD_ADMINISTRATION.md) — consolidated domestic offices, unnamed service groups and protected jurisdiction boundaries.
 - [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) — continental geography, political order and strategic reference.
 - [Manuscript index and standards](./manuscript/README.md) — manuscript structure, chronology and narrative requirements.
 - [Story Card bridge](./game/story-card-bridge.js) — static card indexing, retrieval and chunking.
