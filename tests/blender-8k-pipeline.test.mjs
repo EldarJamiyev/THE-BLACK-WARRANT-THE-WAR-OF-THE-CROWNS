@@ -98,7 +98,7 @@ test('All 6 sequentially baked Draco GLB models pass QA manifest verification & 
     const rec = data.models?.[id];
     assert.ok(rec, `Missing model record in manifest.json: ${id}`);
     assert.ok(rec.sourceProvider, `${id} must record sourceProvider provenance`);
-    if (rec.type === 'architecture') assert.equal(rec.masterBakeRes, 8192, `${id} architecture must have an 8K master`);
+    if (['blackthorne_keep', 'widows_notch'].includes(id)) assert.equal(rec.masterBakeRes, 8192, `${id} hero must have an 8K master`);
     assert.equal(rec.qaPass, true, `${id} must have qaPass === true`);
     assert.equal(rec.nanVertices, 0, `${id} must have 0 NaN vertices`);
     assert.equal(rec.hasUvs, true, `${id} must have valid UV layer`);

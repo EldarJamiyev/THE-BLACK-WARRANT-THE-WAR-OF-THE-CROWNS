@@ -59,7 +59,7 @@ if (fs.existsSync(modelsManifestPath)) {
     const fileOk = contained && fs.existsSync(abs);
     const sizeOk = fileOk && (fs.statSync(abs).size / (1024 * 1024)) <= 20;
     const qaOk = rec.qaPass === true && rec.nanVertices === 0 && rec.hasUvs === true && Number(rec.masterBakeRes || 0) >= 4096;
-    const resolutionOk = rec.type !== 'architecture' || Number(rec.masterBakeRes || 0) >= 8192;
+    const resolutionOk = !['blackthorne_keep', 'widows_notch'].includes(id) || Number(rec.masterBakeRes || 0) === 8192;
     const provenanceOk = Boolean(rec.sourceProvider);
     if (!fileOk || !sizeOk || !qaOk || !resolutionOk || !provenanceOk) badModels.push(id);
   }

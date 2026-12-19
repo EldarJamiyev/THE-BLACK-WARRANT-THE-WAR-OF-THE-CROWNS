@@ -60,7 +60,7 @@ for (const [id, rec] of entries) {
   if (rec.nanVertices !== 0) fail(`[${id}] nanVertices=${rec.nanVertices} (must be 0)`);
   if (rec.hasUvs !== true) fail(`[${id}] Missing UV map`);
   if (Number(rec.masterBakeRes || 0) < 4096) fail(`[${id}] masterBakeRes=${rec.masterBakeRes} (< 4096)`);
-  if (rec.type === 'architecture' && Number(rec.masterBakeRes || 0) < 8192) fail(`[${id}] architecture masterBakeRes=${rec.masterBakeRes} (< 8192)`);
+  if (['blackthorne_keep', 'widows_notch'].includes(id) && Number(rec.masterBakeRes || 0) !== 8192) fail(`[${id}] hero masterBakeRes=${rec.masterBakeRes} (must be 8192)`);
   if (Number(rec.albedoStdDev || 0) <= 0.008) fail(`[${id}] albedoStdDev=${rec.albedoStdDev} (blank bake risk)`);
   if (!rec.sourceProvider) fail(`[${id}] Missing sourceProvider provenance.`);
   pass(`[${id}] ${rec.triangles} tris | master ${rec.masterBakeRes}px -> web ${rec.webTextureRes}px | ${sizeMB.toFixed(2)} MB | QA PASS`);

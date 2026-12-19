@@ -49,7 +49,7 @@ function attribution(model) {
     modelUrl: model.viewerUrl || model.viewer_url || `https://sketchfab.com/3d-models/${nameSlug}-${model.uid}`,
     license,
     licenseLabel: model.license?.label || model.license?.name || normalizedLicense(model),
-    licenseUrl: model.license?.url || (license === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : license === 'cc-by' ? 'https://creativecommons.org/licenses/by/4.0/' : null),
+    licenseUrl: (model.license?.url || (license === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : license === 'cc-by' ? 'https://creativecommons.org/licenses/by/4.0/' : null))?.replace(/^http:/, 'https:'),
   };
 }
 function explicitlyDownloadable(model) {
