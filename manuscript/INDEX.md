@@ -62,3 +62,7 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 - **[Volume XXIX — The Four Pillars of the Domain Story Cycle](./character-development/expanded-journeys/29-the-four-pillars-of-the-domain-story-cycle.md):** an author-only interconnected campaign structure linking the Speaker, First Justiciar, Ironvein Master and Black Banner Sergeant-Major through player-driven institutional and personal consequences.
 
 - **[Volume XXX — The Accounts Behind the Road](./character-development/expanded-journeys/30-the-accounts-behind-the-road.md):** pre-campaign family and formative histories for Mara Venn, Rellan Quist, Savin Merrow and Deren Kaust, with conditional links across grain, freight, testimony and mercenary contracting. This is a supplementary history volume, not four completed full-length viewpoint chapters.
+
+## Supplementary Deep Reach character history
+
+- **[Volume XXXIII — The Account Beneath the Mountain](./character-development/expanded-journeys/33-the-account-beneath-the-mountain.md):** four pre-campaign, third-person-limited scenes for Korvin Varga, deepening his Ironvale family formation, surveyor's formative error, the Five Measures' competing institutional incentives and his relationship to Eldar's sovereign authority. Korvin remains a supplemental character; the Five Measures and family members do not become new active NPCs.

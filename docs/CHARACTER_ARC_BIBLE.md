@@ -548,3 +548,13 @@ Mirena's central temptation is to make herself indispensable by supplying an ans
 Othric understands how a room can make people welcome, small, visible or excluded. He protects ceremonial order without treating it as law, intelligence or adjudication. His sensitivity to exclusion should create concrete attention to the guest and servant alike, not an all-powerful chamberlain.
 
 **Scene mandate:** use meals, quiet rooms, the small courtesies of court, pauses, remembered domestic objects and imperfect conversations. Do not repeat the same report/audit/correction scene engine for all six. Let each character have a different emotional defence and a different way of avoiding a direct answer.
+
+## Supplementary Deep Reach character expansion — Volume XXXIII
+
+### Korvin Varga — The Frost-Ledger
+
+Korvin's new authorial history gives his established Ironvale cartographic career a formative professional failure: an inherited survey was no longer an accurate description of a gallery, and his demand for corroboration delayed a practical response. He owns both the inherited record's limits and his own hesitation. His family background—an instrument-repairing mother, a wage-conscious supply-accounting father and an elder sister who kept the household book—explains his divided understanding of measurement, livelihood and obligation. These relatives remain authorial supporting figures, not runtime NPCs.
+
+The Five Measures now have a dramatized institutional origin within the existing seventeen-year consolidation period. Their established remits create separate incentives and friction; they are not five copies of Korvin, five new registered characters or an independent council above him. His central contradiction is institutional: he designed compartmentalization to prevent capture, but his position at the centre of every unresolved dispute can also protect him from scrutiny.
+
+The Korvin–Eldar relationship is developed as high respect and loyalty with comparatively little affection. Eldar's existing sovereign prohibitions are shown as limits that cannot be priced away. No numeric relationship value, completed labor reform, new treaty, private NPC memory or Deep Reach campaign result is established. The wider labor audit, mineral-ledger investigation and future fate of the network remain player-contingent.

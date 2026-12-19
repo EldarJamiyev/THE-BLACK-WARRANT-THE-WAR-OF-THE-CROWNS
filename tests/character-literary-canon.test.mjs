@@ -680,3 +680,27 @@ test('Volume XXXII adds six canon-bounded Valedorn court histories without chang
   assert.equal(getExpandedCharacterJourney('cassian_garamov').supplementalHistoryDocuments.includes(historyPath), false);
   assert.doesNotMatch(history, /Last Testament authenticated|four Electors have pledged|Isolde abdicates|Edric is crowned|Maerwynn is crowned/i);
 });
+
+test('Volume XXXIII adds Korvin Varga authorial history and routes it without leaking private family material', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  const journey = getExpandedCharacterJourney('korvin_varga');
+  const profile = getCharacterLiteraryProfile('korvin_varga');
+
+  assert.ok(journey, 'Korvin must have an individual journey route');
+  assert.ok(profile, 'Korvin must retain his supplemental literary profile');
+  assert.equal(journey.document, historyPath);
+  assert.equal(journey.storyCycleDocument, historyPath);
+  assert.equal(journey.supplementalHistoryDocument, historyPath);
+  assert.ok(journey.supplementalHistoryDocuments.includes(historyPath));
+  assert.ok(journey.supplementalStoryCycleDocuments.includes(historyPath));
+  assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+  assert.equal(history.split('### Third-person limited viewpoint: Korvin Varga').length - 1, 4);
+  assert.match(history, /The Five Measures are existing offices\/remits/);
+  assert.match(history, /The Crownless Deep remain unmapped/);
+  assert.match(history, /No path is selected by this pre-campaign history/);
+  assert.match(history, /Eldar Garamov's conditions for the Deep Reach/);
+  assert.doesNotMatch(formatCharacterLiteraryGuidance(profile), /instrument-repairing mother|household book|elder sister/);
+  assert.equal(getExpandedCharacterJourney('eldar_garamov').supplementalHistoryDocument, null,
+    'Korvin history must not alter unrelated character routes');
+});

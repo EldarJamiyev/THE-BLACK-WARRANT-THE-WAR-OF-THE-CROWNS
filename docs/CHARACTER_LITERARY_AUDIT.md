@@ -339,3 +339,13 @@ The four supplementary family histories are authored supporting figures rather t
 - No runtime identities, relationships, numeric state, secret holders, campaign events, votes, legal findings, treaty, alliance, betrayal, arrest or player outcome were added or changed. The Last Testament and Maerwynn's charter remain unresolved.
 
 **Editorial boundary:** The cycle expands six existing characters through ordinary court interaction rather than adding a new archetype or copying a Game of Thrones plot. Structural checks establish route and continuity integrity, not a claim of literary superiority. Scene-level review and campaign play remain necessary.
+
+## 19 December 2026 — Korvin Varga's literary journey integration
+
+- Added [XXXIII — The Account Beneath the Mountain](../manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md), four third-person-limited, pre-campaign scenes for the existing supplemental character Korvin Varga.
+- The scenes develop his formative Ironvale survey error and professional self-correction, family influence, the institutional logic and weakness of the Five Measures, and his respect-based loyalty to Eldar Garamov.
+- Routed Korvin through the existing `game/character-journey-weave.js` path and the existing supplemental literary profile. Only the compact role summary and safe runtime guidance are available to NPC dialogue; authorial family material remains in the history document.
+- Added regression coverage for the four scenes, dossier journey pointers, author-only family separation, the existing Five Measures remit boundaries, the unmapped Crownless Deep and unresolved campaign outcomes.
+- No new active NPC, surface entrance, route, settlement, province, population, workforce total, relationship score, campaign memory, secret holder, treaty, arrest, death or labor-reform result was added. Eldar's binding canon and all Deep Reach campaign arcs remain unchanged.
+
+**Editorial boundary:** This closes a literary-routing gap, not a claim that Korvin's full lifetime or all five Measures' future officeholders are complete. Structural tests validate discoverability and boundaries; emotional impact and campaign payoff still require scene-level review and play.

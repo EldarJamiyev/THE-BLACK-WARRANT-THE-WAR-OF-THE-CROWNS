@@ -14,7 +14,8 @@ const FILES = Object.freeze({
   regional: 'manuscript/character-development/expanded-journeys/11-regional-workers-and-civic-networks-dramatic-arcs.md',
   champions: 'manuscript/character-development/expanded-journeys/12-champions-and-historical-legacies-dramatic-arcs.md',
   special: 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md',
-  domain: 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md'
+  domain: 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md',
+  deep_reach: 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md'
 });
 const FOUNDATION_FILES = Object.freeze({
   peak_six:'manuscript/character-development/peak-six/README.md',
@@ -24,7 +25,8 @@ const FOUNDATION_FILES = Object.freeze({
   regional: 'manuscript/character-development/expanded-journeys/04-regional-workers-and-civic-networks.md',
   champions: 'manuscript/character-development/expanded-journeys/05-champions-and-historical-legacies.md',
   special: 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md',
-  domain: 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md'
+  domain: 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md',
+  deep_reach: 'docs/DEEP_REACH_EXPANSION.md'
 });
 const CAMPAIGN_STORY_FILE = 'manuscript/character-development/expanded-journeys/13-winter-ledger-and-war-of-crowns-campaign-arcs.md';
 const RELATIONSHIP_STORY_FILE = 'manuscript/character-development/expanded-journeys/14-relational-crucibles-and-memory-arcs.md';
@@ -36,11 +38,13 @@ const STORY_CYCLE_FILES = Object.freeze({
   regional: 'manuscript/character-development/expanded-journeys/18-regional-people-and-civic-networks-story-cycle.md',
   champions: 'manuscript/character-development/expanded-journeys/19-champions-and-unconfirmed-legacies-story-cycle.md',
   special: 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md',
-  domain: 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain-story-cycle.md'
+  domain: 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain-story-cycle.md',
+  deep_reach: 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md'
 });
 const MAIN_STORY_CYCLE_FILE = 'manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md';
 
 const ROWS = {
+  korvin_varga: ['deep_reach','Deep Reach administration, institutional secrecy, family distance and the limits of operational power.','Treat Korvin as a cautious, exact administrator whose loyalty to Eldar rests on respect for accountable authority, not affection or flattery. Distinguish the Five Measures by their existing remits and conflicting institutional incentives. Keep survey knowledge finite, operational authority subordinate, and authorial family history outside shared NPC knowledge.'],
   aveline_dorr: ['domain','Community representation, local legitimacy and a mandate that must be renewed through real hearings.','Let Aveline challenge policy without claiming unanimity or sovereign veto; petitions create questions, not findings. Keep the Seven Hearths distinct from the High Court.'],
   halric_sorne: ['domain','Judicial independence, evidentiary discipline and the human cost of delay.','Keep allegation, admissible evidence, finding and remedy separate. The First Justiciar does not command the sovereign or Banner; rulings must follow jurisdiction and evidence.'],
   dorrik_vask: ['domain','Industrial capacity, mine safety, guild consent and the tension between military supply and civilian contracts.','Distinguish reserve, inspected safe output, promised production and delivered goods. Dorrik cannot commandeer mines or grant unlimited output.'],
@@ -172,6 +176,8 @@ const HISTORY_XXXI_IDS = new Set(['aveline_dorr','halric_sorne','dorrik_vask','t
 const HISTORY_XXXI_DOCUMENT = 'manuscript/character-development/expanded-journeys/31-the-marks-we-could-not-make.md';
 const HISTORY_XXXII_IDS = new Set(['isolde_valemont','elenora_valemont','edric_aldricson','maerwynn_solmere','mirena_vaust','othric_pell']);
 const HISTORY_XXXII_DOCUMENT = 'manuscript/character-development/expanded-journeys/32-the-space-between-two-queens.md';
+const HISTORY_XXXIII_IDS = new Set(['korvin_varga']);
+const HISTORY_XXXIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md';
 const HISTORY_XXIX_IDS = new Set(['tavian_rusk','arven_talm','kerran_vale']);
 const HISTORY_XXIX_DOCUMENT = 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md';
 const HISTORY_XXIII_IDS = new Set([
@@ -218,7 +224,8 @@ const HISTORY_ROUTES = [
   [HISTORY_DOMAIN_XXIX_IDS, HISTORY_DOMAIN_XXIX_DOCUMENT],
   [HISTORY_XXX_IDS, HISTORY_XXX_DOCUMENT],
   [HISTORY_XXXI_IDS, HISTORY_XXXI_DOCUMENT],
-  [HISTORY_XXXII_IDS, HISTORY_XXXII_DOCUMENT]
+  [HISTORY_XXXII_IDS, HISTORY_XXXII_DOCUMENT],
+  [HISTORY_XXXIII_IDS, HISTORY_XXXIII_DOCUMENT]
 ];
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
@@ -236,7 +243,8 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     supplementalStoryCycleDocuments: [
       ...(HISTORY_DOMAIN_XXIX_IDS.has(characterId) && HISTORY_XXIX_IDS.has(characterId) ? [STORY_CYCLE_FILES.domain] : []),
       ...(HISTORY_XXXI_IDS.has(characterId) ? [HISTORY_XXXI_DOCUMENT] : []),
-      ...(HISTORY_XXXII_IDS.has(characterId) ? [HISTORY_XXXII_DOCUMENT] : [])
+      ...(HISTORY_XXXII_IDS.has(characterId) ? [HISTORY_XXXII_DOCUMENT] : []),
+      ...(HISTORY_XXXIII_IDS.has(characterId) ? [HISTORY_XXXIII_DOCUMENT] : [])
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: characterId === 'maerwynn_solmere'

@@ -290,3 +290,7 @@ The additive [Peak Six programme](./peak-six/README.md) introduces Ilyan Serat, 
 ## Expanded journey index update
 
 The latest supplementary authored cycle is [Volume XXXI — The Marks We Could Not Make](./expanded-journeys/31-the-marks-we-could-not-make.md). It deepens nine existing characters through canon-bounded pre-campaign scenes and is indexed in the [Expanded Character Journeys master index](./expanded-journeys/README.md). These are supplementary story-cycle scenes, not additional completed 10,001-word viewpoint chapters.
+
+## Supplementary Deep Reach history — 19 December 2026
+
+[Volume XXXIII — The Account Beneath the Mountain](./expanded-journeys/33-the-account-beneath-the-mountain.md) adds four canon-bounded scenes for Korvin Varga and connects his existing supplemental literary profile to the central journey registry. It develops family influence, professional failure, the Five Measures' institutional tensions and the Korvin–Eldar authority relationship. These are supplementary pre-campaign histories, not completed 10,001-word viewpoint chapters, runtime memories or predetermined campaign outcomes.

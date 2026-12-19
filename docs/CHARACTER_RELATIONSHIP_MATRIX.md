@@ -367,3 +367,16 @@ The six scenes deepen existing court relationships. These are authorial historic
 | Othric Pell ↔ Isolde / Elenora / Edric / Maerwynn | Othric's ceremonial work affects how each person is received and how the room's status can be interpreted. | His office shapes access and precedence but does not determine law, intelligence, succession or the merits of a claim. | No independent authority beyond the established chamberlain remit. |
 
 **State rule:** All seven relationship dimensions remain unchanged unless a future campaign event supplies a credible occurrence, participant-specific interpretation, knowledge path, persistent memory and observable consequence. The scenes add history and dramatic pressure only.
+
+## Korvin Varga and the Deep Reach — supplementary relationship foundations
+
+| Relationship / institutional edge | Established or newly dramatized foundation | Pressure and distinction | State boundary |
+|---|---|---|---|
+| Korvin Varga ↔ Eldar Garamov | Korvin's established high respect and loyalty are grounded in Eldar's sovereign limits and insistence on accountable records. | Korvin can argue about cost, disclosure and operational feasibility; Eldar retains final sovereign authority. Respect is not affection, and loyalty is not sentimental dependence. | Preserve the existing initial relationship values. No automatic delta, memory, treaty or completed labor reform. |
+| Korvin Varga ↔ First Measure | Personnel rolls, contracts and internal adjudication require legible obligations. | A complete register can delay urgent work; incomplete rolls can hide people and claims. | The Measure remains an existing remit, not a newly named NPC. |
+| Korvin Varga ↔ Second Measure | Extraction, reserves, workshops and material accounting depend on finite inputs. | Production pressure can conflict with safety, maintenance and civilian obligations. | No output, reserve or delivery total changes. |
+| Korvin Varga ↔ Third Measure | Freight, drainage, navigation and infrastructure maintenance determine whether a surveyed route is usable. | A route on a map is not automatically safe or currently passable. | No new route, entrance or coordinate is created. |
+| Korvin Varga ↔ Fourth Measure | Intelligence validation and source protection preserve compartments. | Secrecy can protect sources but also shelter poor inference or internal abuse. | No source identity or secret-holder list is disclosed. |
+| Korvin Varga ↔ Fifth Measure | Internal security and contractor discipline protect the network. | Enforcement can become coercive unless detention, contract action and emergency response remain reviewable. | No independent police sovereignty, arrest or campaign action is created. |
+
+The Five Measures remain roles with differentiated institutional incentives, not five newly invented character biographies. Their officeholders can receive individual identities only through a later, deliberate canon and registry change. The new family history remains authorial context; it does not create runtime relatives or initial relationship edges.

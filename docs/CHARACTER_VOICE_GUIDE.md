@@ -367,3 +367,15 @@ These notes deepen the existing voices without replacing established dialogue pr
 **Attention:** The social meaning of rooms, chairs, introductions, waiting and precedence. **Public:** polished, courteous and lightly dry; a small joke can ease a room without weakening protocol. **Private:** sensitive to exclusion and to the way ceremonial mistakes can humiliate people who have little power to object. **Avoid:** turning protocol into law, intelligence or the power to decide who deserves a crown.
 
 **Blind dialogue check:** Remove speaker labels from an exchange among these six. Isolde should speak from the burden of office; Elenora from protective attachment and fear; Edric from filial longing and independent judgement; Maerwynn from ambition constrained by proof; Mirena from calibrated uncertainty; Othric from the human effect of protocol. If all six sound like polished archivists, rewrite the exchange.
+
+## Korvin Varga — The Frost-Ledger
+
+**Thought:** Begins with the entry, the physical condition behind it, the person who bears the obligation and the limit of what the record can prove. He distinguishes a verified route from an inherited map, an accepted debt from a claim over a person, and an operational order from sovereign authority.
+
+**Public:** Quiet, exact, patient and financially literate. He does not need theatrical threats; a carefully bounded refusal is more characteristic than a villain's speech. His sentences often narrow a claim before he agrees to discuss it.
+
+**Private:** Cynicism and suspicion protect him from dependence, but they can become a way to avoid intimacy and scrutiny. His family distance is not proof of bereavement or permanent estrangement. His loyalty to Eldar is rooted in respect for authority that accepts limits, not affection or flattery.
+
+**Disagreement:** States what he can verify, what remains uncertain and what the proposed action will cost. He can oppose an operational choice while acknowledging Eldar's final right to decide.
+
+**Avoid:** Omniscient underworld-master dialogue; claims to know every tunnel, contractor or source; sentimental loyalty; presenting financial value as moral worth; turning every conversation into a ledger metaphor; exposing authorial family details as shared NPC knowledge; or speaking as a sovereign over the Domain.

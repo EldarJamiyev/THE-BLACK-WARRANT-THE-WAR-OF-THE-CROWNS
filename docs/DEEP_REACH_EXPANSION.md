@@ -43,3 +43,11 @@ The Underworld drawer exposes the five strata, survey progress, known/restricted
 - `scripts/validate-world-canon.mjs`, `tests/deep-reach.test.mjs`: protected-world and behavior checks.
 
 The implementation remains pure 2D, dependency-free and strictly non-supernatural. Tests must report actual outcomes; no unrun command may be described as passed.
+
+## Literary history and character accountability — Volume XXXIII
+
+[**XXXIII — The Account Beneath the Mountain**](../manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md) adds four authorial, third-person-limited pre-campaign scenes for Korvin Varga. It deepens the already-established Ironvale cartographic career, gives him a bounded family background, dramatizes the existing Five Measures as competing institutional remits, and develops his respect-based loyalty to Eldar.
+
+The Five Measures remain the existing five portfolios—administration, extraction/industry, transport/waterworks, intelligence validation and internal security. They are not promoted into five new named NPCs. Korvin's relatives are authorial supporting figures only. Neither the family scenes nor the institutional history add runtime memories, relationship-score changes, active workforce members or campaign outcomes.
+
+The new journey route is deliberately separate from the cognitive cast's canonical roster: Korvin remains a supplemental Deep Reach character with his existing literary profile and persistent memory. His dossier can discover the authorial-history pointer; the private scenes are not copied into dialogue prompts or shared NPC knowledge. The available mineral-ledger, labor-audit, underground-war and fate-of-the-Deep-Reach arcs remain unresolved. The five strata, surface-access restrictions, finite resources and sovereign chain of command are unchanged.
