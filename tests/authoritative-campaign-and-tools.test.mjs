@@ -325,12 +325,12 @@ test('Feature 2: Interactive Lore Reader Survey Mini-Grid shows 49 surveyed cell
   assert.ok(regionalModel.pillars.length >= 4);
 });
 
-test('Stage 6 Canon & HTML Reconciliation: 1,025 Story Cards, 119 cognitive NPCs, and landing page tool wiring', () => {
+test('Stage 6 Canon & HTML Reconciliation: 1,025 Story Cards, 138 cognitive NPCs, and landing page tool wiring', () => {
   const extendedCards = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
   assert.equal(STORY_CARDS.length, 10);
   assert.equal(extendedCards.length, 1015);
   assert.equal(CANON_TOTAL_STORY_CARD_COUNT, 1025);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 119);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 138);
 
   const indexHtml = fs.readFileSync('index.html', 'utf8');
   assert.ok(indexHtml.includes('id="toggleBannerCustomizerBtn"'));
@@ -342,12 +342,12 @@ test('Stage 6 Canon & HTML Reconciliation: 1,025 Story Cards, 119 cognitive NPCs
   const wikiHtml = fs.readFileSync('black_warrant_fandom_ultimate.html', 'utf8');
   assert.ok(wikiHtml.includes('extended.length===1015'));
   assert.ok(wikiHtml.includes('C.CANON_TOTAL_STORY_CARD_COUNT===1025'));
-  assert.ok(wikiHtml.includes('N.ALL_COGNITIVE_NPCS.length===119'));
+  assert.ok(wikiHtml.includes('N.ALL_COGNITIVE_NPCS.length===138'));
 
   const agentsMd = fs.readFileSync('AGENTS.md', 'utf8');
   assert.ok(agentsMd.includes('1,015') && agentsMd.includes('1,025'));
 
   const readmeMd = fs.readFileSync('README.md', 'utf8');
   assert.ok(readmeMd.includes('1%2C025%20STORY%20CARDS'));
-  assert.ok(readmeMd.includes('119 registered profiles'));
+  assert.ok(readmeMd.includes('138 registered profiles'));
 });
