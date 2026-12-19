@@ -1,24 +1,41 @@
 ---
 name: blender-studio
-description: Mandatory Cloud-3D to sequential Blender 5.3 8K Cycles AgX sanitize, dual-UV bake, QA & Draco GLB/2D pipeline.
+description: Free-source, sequential Blender 5.3 asset acquisition, 8K bake, QA, and Draco GLB export.
 ---
 
-# Blender 5.3 Mandatory 8K Studio Pipeline (Hybrid 2D/3D)
+# Blender 5.3 Local 8K Studio Pipeline
 
-Every 3D hero, ruin, character, fauna, or foliage asset MUST follow this exact sequential 3-step pipeline. Never build complex organic/hero models purely from raw `bpy` primitives, and **NEVER run parallel Blender 5.3 processes** on 32 GB RAM (process strictly one asset at a time).
+Use one Blender process at a time for generation and baking. Never invoke paid cloud 3D generation by default. Keep `ALLOW_LAN=0` and `ALLOW_LOCAL_LLM=0`.
 
-## Non-Negotiable 3-Step Execution Order
-1. **Cloud AI Base Mesh (`ALLOW_LAN=0`, `ALLOW_LOCAL_LLM=0`)**:
-   - Prefer Blender MCP `generate_3d` (when live) OR `npm run gen:3d -- --image <ref.jpg> --out scratch/raw_3d/<id>.glb` (failover: `FAL_KEY` `fal-ai/trellis` / `fal-ai/hunyuan3d/v2` → `REPLICATE_API_TOKEN` → `HF_TOKEN`).
-   - Procedural `bpy` is permitted ONLY for modular architecture massing/blockout before detailing, terrain heightfields, or rigid architectural trim.
-2. **Sequential 8K Blender 5.3 Sanitize + Dual-UV Bake + Draco Export**:
-   - Run **one asset at a time** via `npm run bake:8k -- --input scratch/raw_3d/<id>.glb --output assets/models_3d/<id>.glb --master-dir assets/studio_8k_master/<id> --type <architecture|hero|foliage|character|interior> --res 8192 --require-pass`.
-   - Pipeline acquires `.blender-8k.lock`, clears scene/orphans before & after, grounds pivot to `Z = 0`, preserves named sub-parts (`--preserve-parts`), runs **Dual-UV non-destructive baking** (`UVMap_8K_Bake` target while Cycles samples incoming UV), bakes 5 8K maps (`albedo`, `roughness`, `metallic`, `normal`, `ao`) on `CPU` + OpenImageDenoise across ALL material slots, saves 8K master archive, and exports ORM-packed WebP (`4096px` hero / `2048px` prop) + Draco `.glb` (`<= 20 MB`).
-3. **Numeric & Visual QA Sign-Off (Exit Code `3` on Failure)**:
-   - Verify `qa_report.json` (`pass: true`, `verts > 0`, `uvLayers > 0`, `nanVertices === 0`, non-blank albedo variance, grounded `Z=0`) AND register in `assets/models_3d/manifest.json`.
-   - Visually inspect the generated 4-angle + wireframe contact sheet via `read_file` or Blender MCP `look` before marking complete.
+## Source priority
+1. Authenticated Sketchfab models only when the model is downloadable, the specific license permits use, geometry and textures pass inspection, and provenance/attribution are recorded.
+2. Poly Haven CC0 materials and downloadable geometry where it fits the asset.
+3. The detailed local Blender builders in `scripts/generate_studio_hero_raws.py`, improved and used as a controlled fallback.
 
-## Progressive-Disclosure References (Read Only What You Need)
-- [Blender 5.3 Breaking API & Baking Guardrails](./references/blender-53-api.md)
-- [Cloud AI 3D Provider Failover & Multi-View Prompts](./references/cloud-3d-providers.md)
-- [Triangle Budgets, Real-World Scale & WebGL2 Tiers](./references/asset-budgets.md)
+No API key alone establishes download permission. Prefer CC0; accept CC-BY only when attribution is retained in `CREDITS.md` and the relevant in-app credits. Never accept NC, ND, unknown, or non-downloadable assets.
+
+## Acquisition
+- Run `npm run fetch:pbr` to acquire the five approved Poly Haven PBR sets. The cache defaults to `scratch/pbr-cache` and can be overridden with `BW_PBR_CACHE`.
+- Run `npm run fetch:cc0-assets` for optional Poly Haven geometry.
+- Run `npm run fetch:sketchfab -- --search "medieval castle fortress"` to inspect candidates; download only an explicitly selected UID with `--download <uid>`.
+- Keep archives and unbaked source files in ignored `scratch/` paths. Store source IDs, URLs, license, author, attribution, channels, maps, and resolution in manifests.
+
+## Generation and bake
+1. `npm run gen:3d` runs the local Blender procedural builders and writes raw GLBs under `scratch/raw_3d/`. It does not call cloud providers.
+2. Bake assets sequentially through `npm run bake:8k -- --input <raw.glb> --output assets/models_3d/<id>.glb --master-dir assets/studio_8k_master/<id> --type architecture --res 8192 --web-res 4096 --require-pass --register-id <id> --source-provider <provenance>`.
+3. Preserve the incoming UVs and material slots, use the dedicated `UVMap_8K_Bake`, CPU Cycles and AgX, and retain the sequential lock and Blender 5.3 API guards.
+4. Use actual geometric displacement selectively for scanned cliff/terrain surfaces. A normal-map bump alone is not geometric displacement.
+
+## Acceptance
+- Required hero masters: 8192×8192; runtime textures: 4096; runtime Draco GLB <=20 MB.
+- Require non-empty geometry, valid UVs, zero NaN vertices, albedo standard deviation >0.008, grounding within 0.05 m, and accurate source provenance.
+- Generate and inspect fresh four-angle and wireframe QA sheets. Reject blank backgrounds, floating pieces, clipping, broken silhouettes, visible texture repetition, bad scale, and primitive-looking fallback castles.
+- Do not replace a valid manifest model until the replacement passes every numeric and visual check.
+- Run `npm run verify:3d`; it must fail when required manifests or runtime assets are missing.
+
+## Default commands
+- Raw generation: `npm run gen:3d`
+- 8K bake: `npm run bake:8k -- --help`
+- Runtime verification: `npm run verify:3d`
+
+The paid cloud script is isolated as the explicitly optional legacy command `npm run gen:3d:legacy:cloud`; it is not part of the default route, skill workflow, build, or release process.

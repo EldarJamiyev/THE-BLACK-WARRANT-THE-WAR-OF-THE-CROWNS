@@ -10,7 +10,7 @@ import { renderSettlementHubHTML } from '../game/ui-modals.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-test('Mandatory 8K Blender 5.3 pipeline enforces sequential lock, Dual-UV bake, Blender 5.3 APIs & QA exit 3', () => {
+test('Local 8K Blender 5.3 pipeline enforces sequential lock, Dual-UV bake, Blender 5.3 APIs & QA exit 3', () => {
   const py = fs.readFileSync(path.join(ROOT, 'scripts/universal_8k_pipeline.py'), 'utf8');
   assert.match(py, /\.blender-8k\.lock/, 'Must enforce single-instance sequential Blender lockfile');
   assert.match(py, /use_clamp_overlap\s*=\s*True/, 'Must use Blender 5.3 Bevel use_clamp_overlap API');
@@ -19,11 +19,20 @@ test('Mandatory 8K Blender 5.3 pipeline enforces sequential lock, Dual-UV bake, 
   assert.match(py, /export_image_format="AUTO"/, 'Must use valid Blender 5.3 glTF image format enum');
   assert.match(py, /sys\.exit\(3\)/, 'Must exit with code 3 when --require-pass fails');
 
-  const cloudJs = fs.readFileSync(path.join(ROOT, 'scripts/generate_cloud_3d.mjs'), 'utf8');
-  assert.match(cloudJs, /Blocked local\/LAN host under ALLOW_LAN=0/);
-  assert.match(cloudJs, /FAL_KEY/);
-  assert.match(cloudJs, /REPLICATE_API_TOKEN/);
-  assert.match(cloudJs, /HF_TOKEN/);
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  assert.match(pkg.scripts['gen:3d'], /generate-local-3d\.mjs/);
+  assert.doesNotMatch(pkg.scripts['gen:3d'], /cloud/i);
+  assert.match(pkg.scripts['gen:3d:legacy:cloud'], /generate_cloud_3d\.mjs/);
+  const localJs = fs.readFileSync(path.join(ROOT, 'scripts/generate-local-3d.mjs'), 'utf8');
+  assert.match(localJs, /ALLOW_LAN: '0'/);
+  assert.match(localJs, /ALLOW_LOCAL_LLM: '0'/);
+  assert.doesNotMatch(localJs, /FAL_KEY|REPLICATE_API_TOKEN|HF_TOKEN|Blender MCP/);
+  const skill = fs.readFileSync(path.join(ROOT, '.agents/skills/blender-studio/SKILL.md'), 'utf8');
+  assert.match(skill, /Source priority/);
+  assert.match(skill, /npm run fetch:pbr/);
+  assert.match(skill, /CC-BY/);
+  assert.doesNotMatch(skill, /FAL_KEY|REPLICATE_API_TOKEN|HF_TOKEN|Blender MCP/);
+});
 });
 
 test('Self-hosted Three.js ESM + Draco WASM vendor bundle exists with zero npm runtime dependencies', () => {

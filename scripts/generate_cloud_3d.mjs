@@ -20,6 +20,11 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
+if (process.env.BW_ENABLE_LEGACY_PAID_3D !== '1') {
+  console.error('Legacy paid cloud generation is disabled. Set BW_ENABLE_LEGACY_PAID_3D=1 for this process to opt in explicitly.');
+  process.exit(2);
+}
+
 const ALLOWED_CLOUD_3D_HOSTS = new Set([
   'queue.fal.run',
   'fal.run',
