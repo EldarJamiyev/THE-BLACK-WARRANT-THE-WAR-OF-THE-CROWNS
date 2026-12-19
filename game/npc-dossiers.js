@@ -1,5 +1,6 @@
 import { PEAK_SIX_VOICE_PROFILES, PEAK_SIX_COGNITIVE_ARCHETYPES, PEAK_SIX_CONFLICTING_OBLIGATIONS, PEAK_SIX_NAMED_CHARACTER_SCHEDULES } from './peak-six-character-canon.js';
 import { GARAMOV_FOUR_VOICE_PROFILES, GARAMOV_FOUR_CONFLICTING_OBLIGATIONS, GARAMOV_FOUR_NAMED_CHARACTER_SCHEDULES } from './garamov-four-character-canon.js';
+import { BLACKTHORNE_COURT_VOICE_PROFILES, BLACKTHORNE_COURT_CONFLICTING_OBLIGATIONS, BLACKTHORNE_COURT_NAMED_CHARACTER_SCHEDULES } from './blackthorne-court-cast.js';
 
 /**
  * Module 5.1B: Authoritative 116-Character Cognitive Identity & Capability Registry
@@ -193,6 +194,7 @@ export const REGIONAL_LEADERS_12 = [
 export const VOICE_PROFILES = Object.freeze({
   ...PEAK_SIX_VOICE_PROFILES,
   ...GARAMOV_FOUR_VOICE_PROFILES,
+  ...BLACKTHORNE_COURT_VOICE_PROFILES,
   eldar_garamov: {
     toneTag: 'The Unconquered Iron Sovereign',
     pitchHz: 112,
@@ -1766,7 +1768,10 @@ const ARCHETYPE_PROFILES = Object.freeze({
 
 function inferCognitiveArchetype(character = {}, custom = {}) {
   const hay = `${character.title || ''} ${character.role || ''} ${custom.toneTag || ''}`.toLowerCase();
-  if (/siege engineer|counter-siege|breach-reader/.test(hay)) return 'siege_engineer';
+  if (/siege engineer|counter-siege|breach-reader|master of engineers|stonebreaker/.test(hay)) return 'siege_engineer';
+  if (/paymaster|keeper of the purse/.test(hay)) return 'mercantile';
+  if (/armourer|armorer|steel keeper/.test(hay)) return 'martial';
+  if (/master of arms|standard-bearer|master of scouts|scoutmaster|cavalry/.test(hay)) return 'martial';
   if (/lay preacher|public relief speaker|hearth voice/.test(hay)) return 'public_mobilizer';
   if (/custody examiner|custody officer|iron writ/.test(hay)) return 'custody_officer';
   if (/queen dowager|dynastic matriarch/.test(hay)) return 'dynastic_matriarch';
@@ -1786,6 +1791,7 @@ function inferCognitiveArchetype(character = {}, custom = {}) {
 const CHARACTER_CONFLICTING_OBLIGATIONS = Object.freeze({
   ...PEAK_SIX_CONFLICTING_OBLIGATIONS,
   ...GARAMOV_FOUR_CONFLICTING_OBLIGATIONS,
+  ...BLACKTHORNE_COURT_CONFLICTING_OBLIGATIONS,
   togrul_garamov: 'Absolute personal loyalty to Eldar is non-negotiable; his appetite for close violence must remain subordinate to Eldar’s orders, the mission and the safety of others. He holds no command office and must not be used as an independent commander.',
   aliya_jamiyeva: 'Balancing unconditional partnership with Eldar against independent stewardship of the Garamov Domain and granaries during his absences.',
   cassian_garamov: 'Torn between House Garamov kinship and coercive Valedorn surety debts exploited by Severic Nhal.',
@@ -1907,6 +1913,7 @@ export function isDeceasedHistoricalCharacter(character) {
 const NAMED_CHARACTER_SCHEDULES = Object.freeze({
   ...PEAK_SIX_NAMED_CHARACTER_SCHEDULES,
   ...GARAMOV_FOUR_NAMED_CHARACTER_SCHEDULES,
+  ...BLACKTHORNE_COURT_NAMED_CHARACTER_SCHEDULES,
   eldar_garamov: [
     {
       timeBlock: 'dawn', hours: '06:00–11:59',
