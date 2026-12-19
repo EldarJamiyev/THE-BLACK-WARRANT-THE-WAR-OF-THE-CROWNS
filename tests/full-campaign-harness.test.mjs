@@ -19,7 +19,8 @@ import {
 import {
   DILEMMA_EVENTS,
   STORY_ARC_CHAINS,
-  hasRequiredStoryFlag
+  hasRequiredStoryFlag,
+  pickNextTriggeredDilemma
 } from '../game/events-deck.js';
 import {
   AUTHORED_EVENT_EXPANSION_STATS,
@@ -633,8 +634,38 @@ function resolveActiveDilemma(simulation, policy, campaignRecord = null) {
   return true;
 }
 
+function routeToNextLocationGatedAuthoredStage(simulation) {
+  const state = simulation.state;
+  const party = state.logistics?.playerParty;
+  if (!party || state.politics?.activeDilemma || (party.route || []).length > 0) return;
+  if (pickNextTriggeredDilemma(state)) return;
+  const day = numberOrZero(state.meta?.totalDaysElapsed) + 1;
+  const resolved = new Set(state.politics?.resolvedEventIds || []);
+  const storyFlags = state.politics?.storyFlags || {};
+  const next = DILEMMA_EVENTS.find(event => event.chainId
+    && event.requiredLocationId
+    && !resolved.has(event.id)
+    && day >= numberOrZero(event.minDay)
+    && hasRequiredStoryFlag(storyFlags, event.requiresFlag)
+    && party.locationId !== event.requiredLocationId);
+  if (!next) return;
+
+  // The campaign harness plays the travel step through the same authoritative
+  // MARCH_TO command and hourly movement used by the game. This lets location-
+  // gated authored stages occur without forcing their event or outcome.
+  const result = simulation.enqueueCommand({
+    type: 'MARCH_TO',
+    targetNodeId: next.requiredLocationId
+  });
+  assert.equal(result.ok, true,
+    'Campaign travel must reach the location-gated authored stage ' + next.id + ': ' + String(result.message || ''));
+  assert.ok((party.route || []).length > 0,
+    'Campaign travel must use a real route for authored stage ' + next.id);
+}
+
 function advanceOneDay(simulation, policy, campaignRecord = null) {
   const startingDay = numberOrZero(simulation.state.meta.totalDaysElapsed);
+  routeToNextLocationGatedAuthoredStage(simulation);
 
   for (let hour = 0; hour < 24; hour++) {
     resolveActiveDilemma(simulation, policy, campaignRecord);
