@@ -108,6 +108,7 @@ def parse_args():
     p.add_argument("--source-license", default="", help="Source license identifier")
     p.add_argument("--source-author", default="", help="Source author for attribution")
     p.add_argument("--reuse-master-maps", action="store_true", help="Reuse existing 8K PNG maps in --master-dir/textures_8k if present")
+    p.add_argument("--export-master-glb", action="store_true", help="Also export the 8K master GLB (memory-intensive; off by default)")
     p.add_argument("--require-pass", action="store_true", help="Exit code 3 if any QA check fails")
     return p.parse_args(argv)
 
@@ -262,6 +263,20 @@ def _get_or_init_materials(obj):
     return mats
 
 
+def _has_emissive_material(mats):
+    for mat in mats:
+        if not mat.node_tree:
+            continue
+        for node in mat.node_tree.nodes:
+            if node.type != "BSDF_PRINCIPLED":
+                continue
+            strength = node.inputs.get("Emission Strength")
+            color = node.inputs.get("Emission Color") or node.inputs.get("Emission")
+            if strength and float(strength.default_value) > 0.001 and color and (color.is_linked or max(color.default_value[:3]) > 0.001):
+                return True
+    return False
+
+
 def _bake_single_pass(obj, mats, img_name, bake_type, res, out_dir, colorspace="sRGB", is_float=False, samples=1, denoise=False):
     t_pass = time.time()
     scene = bpy.context.scene
@@ -345,7 +360,8 @@ def bake_8k_master_maps(obj, master_tex_dir, asset_name, res, ao_samples=4):
     maps["albedo"], paths["albedo"] = _bake_single_pass(obj, mats, f"{asset_name}_albedo_{res}", "DIFFUSE", res, master_tex_dir, "sRGB", False, samples=1, denoise=False)
     maps["roughness"], paths["roughness"] = _bake_single_pass(obj, mats, f"{asset_name}_roughness_{res}", "ROUGHNESS", res, master_tex_dir, "Non-Color", False, samples=1, denoise=False)
     maps["metallic"], paths["metallic"] = _bake_metallic_via_emit(obj, mats, f"{asset_name}_metallic_{res}", res, master_tex_dir)
-    maps["emissive"], paths["emissive"] = _bake_single_pass(obj, mats, f"{asset_name}_emissive_{res}", "EMIT", res, master_tex_dir, "sRGB", False, samples=1, denoise=False)
+    if _has_emissive_material(mats):
+        maps["emissive"], paths["emissive"] = _bake_single_pass(obj, mats, f"{asset_name}_emissive_{res}", "EMIT", res, master_tex_dir, "sRGB", False, samples=1, denoise=False)
     maps["normal"], paths["normal"] = _bake_single_pass(obj, mats, f"{asset_name}_normal_{res}", "NORMAL", res, master_tex_dir, "Non-Color", False, samples=1, denoise=False)
     # Monte Carlo Ambient Occlusion: bake crisp denoised AO at half-res (4096px for 8K) then save clean 8K master
     ao_res = min(res, 2048)
@@ -622,7 +638,10 @@ def main():
 
         master_dir = os.path.abspath(args.master_dir) if args.master_dir else os.path.join(REPO_ROOT, "assets", "studio_8k_master", hero.name)
         master_tex_dir = os.path.join(master_dir, "textures_8k")
-        expected_keys = ["albedo", "roughness", "metallic", "emissive", "normal", "ao"]
+        materials = _get_or_init_materials(hero)
+        expected_keys = ["albedo", "roughness", "metallic", "normal", "ao"]
+        if _has_emissive_material(materials):
+            expected_keys.insert(3, "emissive")
         reused = False
         if args.reuse_master_maps and all(os.path.exists(os.path.join(master_tex_dir, f"{hero.name}_{k}_{args.res}.png")) for k in expected_keys):
             master_maps, master_paths = {}, {}
@@ -637,21 +656,29 @@ def main():
             master_maps, master_paths = bake_8k_master_maps(hero, master_tex_dir, hero.name, args.res, ao_samples=min(8, max(4, args.samples)))
         albedo_std = compute_albedo_stddev(master_paths["albedo"])
 
-        # Finalize UV & export 8K Master GLB locally (gitignored archive)
-        finalize_uv_and_rebuild_material(hero, bake_uv_name, master_maps, f"{hero.name}_8K_Master")
-        master_glb = os.path.join(master_dir, f"{hero.name}_master_{args.res}.glb")
-        bpy.ops.object.select_all(action="DESELECT")
-        hero.select_set(True)
-        bpy.ops.export_scene.gltf(
-            filepath=master_glb,
-            export_format="GLB",
-            use_selection=True,
-            export_image_format="AUTO",
-            export_draco_mesh_compression_enable=True,
-            export_draco_mesh_compression_level=6,
-        )
+        # Keep the 8K master maps as the local master archive. A monolithic 8K-textured
+        # GLB makes Blender's glTF exporter allocate another 1 GiB image buffer per map.
+        if args.export_master_glb:
+            finalize_uv_and_rebuild_material(hero, bake_uv_name, master_maps, f"{hero.name}_8K_Master")
+            master_glb = os.path.join(master_dir, f"{hero.name}_master_{args.res}.glb")
+            bpy.ops.object.select_all(action="DESELECT")
+            hero.select_set(True)
+            bpy.ops.export_scene.gltf(
+                filepath=master_glb,
+                export_format="GLB",
+                use_selection=True,
+                export_image_format="AUTO",
+                export_draco_mesh_compression_enable=True,
+                export_draco_mesh_compression_level=6,
+            )
 
-        # Build web-ready runtime GLB from exact 8K master (4096px hero / 2048px foliage WebP + Draco L6)
+        # Release the full-resolution pixel buffers before creating the smaller runtime textures.
+        for master_img in list(master_maps.values()):
+            if master_img and master_img.name in bpy.data.images:
+                bpy.data.images.remove(master_img, do_unlink=True)
+        master_maps.clear()
+
+        # Build web-ready runtime GLB from exact 8K master PNGs (4096px hero / 2048px foliage + Draco L6)
         web_res = args.web_res if args.web_res > 0 else (2048 if args.type == "foliage" else 4096)
         web_maps = create_web_resized_maps(master_paths, web_res)
         finalize_uv_and_rebuild_material(hero, bake_uv_name, web_maps, f"{hero.name}_Web_{web_res}")
