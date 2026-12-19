@@ -453,7 +453,11 @@ def compute_albedo_stddev(img_path):
         buf = np.empty(w * h * 4, dtype=np.float32)
         img.pixels.foreach_get(buf)
         rgba = buf.reshape((-1, 4))
-        step = max(1, rgba.shape[0] // 8192)
+        # Use an odd/co-prime stride (never a multiple of power-of-2 width 8192!)
+        # so sampling sweeps diagonally across all columns & rows.
+        step = max(1, (rgba.shape[0] // 8192) + 17)
+        if step % 2 == 0:
+            step += 1
         samp = rgba[::step]
         lum = 0.2126 * samp[:, 0] + 0.7152 * samp[:, 1] + 0.0722 * samp[:, 2]
         return float(np.std(lum))
