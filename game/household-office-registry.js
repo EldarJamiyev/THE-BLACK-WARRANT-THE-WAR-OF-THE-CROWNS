@@ -1,218 +1,69 @@
 /**
  * Canonical household and citadel duty map for House Garamov.
- *
- * This module consolidates occupations into the existing named household and
- * Domain institutions. It does not create character profiles, extra soldiers,
- * a new court faction, or new resource pools.
- *
- * Story Card identities remain authoritative for named officers whose dossiers
- * are not part of the compact runtime character roster.
+ * Responsibilities are consolidated into existing offices and institutions.
+ * Ordinary staff remain unnamed service groups; no NPCs, soldiers, buildings
+ * or resource pools are created here.
  */
 
 export const HOUSEHOLD_OFFICE_ASSIGNMENTS = Object.freeze([
-  {
-    id: 'sovereign',
-    department: 'Sovereignty & Regency',
-    office: 'Grand Duke · Sovereign of the Garamov Domain',
-    holderId: 'eldar_garamov',
-    holderName: 'Eldar Garamov',
-    scope: 'Final sovereign authority under the Garamov Compact; final authority over House appointments, Domain policy and the Black Banner.',
-    additionalDuties: ['Final authorization of extraordinary expenditure, charters and external treaties.'],
-    boundaries: ['Does not rule the whole Garam Empire.', 'The Black Banner remains separately sworn to Eldar; it is not the Domain household guard.']
-  },
-  {
-    id: 'civil_regent',
-    department: 'Sovereignty & Regency',
-    office: 'Grand Duchess · Standing Civil Regent',
-    holderId: 'aliya_jamiyeva',
-    holderName: 'Aliya Jamiyeva',
-    scope: 'Civil administration under the Standing Regency Writ, including household and civic continuity, winter-granary stewardship, fiscal choices and rationing.',
-    additionalDuties: ['Directs her own private household and its attendants.', 'Receives household petitions and oversees court hospitality with the Seneschal.'],
-    boundaries: ['The Writ activates under its existing 14-day absence or severe-incapacity rules.', 'Civil regency does not transfer command of the Black Banner, the Domain garrison or field forces.']
-  },
-  {
-    id: 'dynastic_register',
-    department: 'Sovereignty & Regency',
-    office: 'Heir Apparent · Keeper of the Dynastic Register',
-    holderId: 'serella_garamov',
-    holderName: 'Serella Garamov',
-    scope: 'Established House heir, dynastic records, authenticated lineage documents, succession law and House counsel.',
-    additionalDuties: ['Reviews the documentary basis of proposed dynastic agreements and family wards.'],
-    boundaries: ['Serella remains the established heir; do not invent a son or change succession order.', 'Her position does not make her a military commander or an automatic marriage asset.']
-  },
-  {
-    id: 'seneschal',
-    department: 'Household & Domestic Administration',
-    office: 'Seneschal · Master of the Household',
-    holderId: null,
-    holderCardTitle: 'Lord Mathias Wrenford — The Steady Hand',
-    holderName: 'Lord Mathias Wrenford',
-    scope: 'Household administration, servants, domestic schedules, kitchens, household stores, procurement coordination, routine maintenance schedules and administrative reporting.',
-    additionalDuties: ['Coordinates cellar and pantry staff, salt-meat and root-store inventories, table provisioning and routine issue records.', 'Performs the functional chamberlain work: audience schedules, household precedence, guest accommodation and retainer assignments.', 'Coordinates ladies-in-waiting and chamber attendants as an existing unnamed household staff group, respecting Aliya and Serella’s personal authority.'],
-    boundaries: ['Does not replace Ysabet’s treasury authority, Harlan’s field quartermaster role or Garran’s fortress-security command.', 'No separate named pantler, cellarer or chamberlain is created.']
-  },
-  {
-    id: 'castellan',
-    department: 'Citadel Security & Works',
-    office: 'Castellan · Chief Steward of the Keep',
-    holderId: 'garran_holt',
-    holderName: 'Master Garran Holt',
-    scope: 'Blackthorne Keep gates, keys, watch rotations, restricted rooms, garrison routines, visitor security, siege readiness and physical maintenance coordination.',
-    additionalDuties: ['Coordinates existing unnamed masons, carpenters, roofers and repair crews for frost damage, walls, stairs, bridges, roofs and defensive timberwork.', 'Controls physical access to the armory, cellar entrances, cisterns and secured stores in coordination with their custodians.'],
-    boundaries: ['His “Chief Steward” title is restricted to fortress operations and works; Mathias remains House Seneschal.', 'Does not command the Black Banner’s field army or replace Ser Malcolm’s House-force remit.']
-  },
-  {
-    id: 'house_marshal',
-    department: 'Household Military & Protection',
-    office: 'House Marshal',
-    holderId: null,
-    holderCardTitle: 'Ser Malcolm Greymark — The House Marshal',
-    holderName: 'Ser Malcolm Greymark',
-    scope: 'Household soldiers, estate garrisons and House retainers when separately mustered under House authority.',
-    additionalDuties: ['Coordinates House-force readiness with Garran’s keep security and with the Black Banner only when Eldar authorizes a unified operation.'],
-    boundaries: ['Does not command the Black Banner, Garam Imperial Army or all 700 Domain permanent security personnel by virtue of this office.']
-  },
-  {
-    id: 'chancellor',
-    department: 'Law, Seals & Diplomacy',
-    office: 'Chancellor · Keeper of the Seal',
-    holderId: null,
-    holderCardTitle: 'Lord Alistair Penrose — Keeper of the Seal',
-    holderName: 'Lord Alistair Penrose',
-    scope: 'Official correspondence, charters, decrees, treaties, contracts, legal records, seals and formal delegations.',
-    additionalDuties: ['Maintains the legal instruments governing the Regency Writ, succession and House judgments with Serella.'],
-    boundaries: ['A draft, courier report or unsealed copy is not binding merely because it has been prepared.', 'Does not assume a clerical office or independent power to alter the Compact.']
-  },
-  {
-    id: 'treasurer',
-    department: 'Treasury & Provisioning',
-    office: 'Lord Treasurer',
-    holderId: 'ysabet_marlowe',
-    holderName: 'Mistress Ysabet Marlowe',
-    scope: 'House and Domain accounts, receipts, payroll, minting, debts, supplier contracts, budget oversight and financial audit.',
-    additionalDuties: ['Audits household cellar and pantry valuations, spoilage write-offs and procurement costs with Mathias.', 'Reviews stable, repair and household service expenditure without assuming technical command of those departments.'],
-    boundaries: ['Money recorded in the ledger is not the same as food, fuel, tack or materials physically available.']
-  },
-  {
-    id: 'quartermaster',
-    department: 'Treasury & Provisioning',
-    office: 'Lord Quartermaster',
-    holderId: 'harlan_wycliffe',
-    holderName: 'Harlan Wycliffe',
-    scope: 'Black Banner campaign supply, ammunition, wagons, pack animals, military stores, field rations and transport plans.',
-    additionalDuties: ['Advises on pack-train capacity, fodder availability and campaign remount requirements with Tristan Valehart.'],
-    boundaries: ['Military field stores remain distinct from Mathias’s domestic pantry and cellar accounts.', 'Does not take command of household stable staff or the House Marshal’s retainers.']
-  },
-  {
-    id: 'lands_warden',
-    department: 'Treasury & Provisioning',
-    office: 'Warden of the Lands',
-    holderId: null,
-    holderCardTitle: 'Lord Hugh Fenmere — Warden of the Lands',
-    holderName: 'Lord Hugh Fenmere',
-    scope: 'Rural estates, tenant farms, village harvests, rents, agricultural conditions, land disputes and local granary reporting.',
-    additionalDuties: ['Coordinates harvest forecasts and rural replenishment with Mathias and audited valuations with Ysabet.'],
-    boundaries: ['Does not personally control the Keep’s sealed master stores or authorize expenditure outside delegated limits.']
-  },
-  {
-    id: 'stablemaster',
-    department: 'Stables, Craft & Health',
-    office: 'Keeper of the Stables',
-    holderId: null,
-    holderCardTitle: 'Ser Tristan Valehart — Keeper of the Stables',
-    holderName: 'Ser Tristan Valehart',
-    scope: 'Private household stables, family and messenger mounts, breeding stock, grooms, saddlery, animal care and mounted travel preparation.',
-    additionalDuties: ['The existing stable staff include unnamed farriers, grooms and tack repairers; Tristan schedules their work and certifies mounts as fit for household travel.', 'Coordinates with Harlan when household animals are considered for campaign transport.'],
-    boundaries: ['Private household and breeding records remain separate from the Black Banner campaign horse pool.', 'No new named farrier or Master of Horse is introduced.']
-  },
-  {
-    id: 'armorer',
-    department: 'Stables, Craft & Health',
-    office: 'Master Smith & Armorer',
-    holderId: 'hadrik_stonehand',
-    holderName: 'Master Hadrik Stonehand',
-    scope: 'House forge, weapons, armor, Nightfall, Black Warrant armor and selected equipment maintenance.',
-    additionalDuties: ['Coordinates existing unnamed forge assistants and repair hands; supplies and fits ironwork needed by the Keep’s maintenance crews.'],
-    boundaries: ['Hadrik is a craft master, not the Castellan, stablemaster or commander of the Banner’s armourer roster.']
-  },
-  {
-    id: 'chief_physician',
-    department: 'Stables, Craft & Health',
-    office: 'Chief Physician · Keeper of Life',
-    holderId: 'mistress_elowen',
-    holderName: 'Mistress Elowen',
-    scope: 'Clinical leadership for Blackthorn Infirmary, triage, medicine stores, care standards and medical coordination for the Domain’s residents and service personnel.',
-    additionalDuties: ['Coordinates medical supplies and referrals with the household physician.'],
-    boundaries: ['Does not command military units; medical authority is professional and clinical.']
-  },
-  {
-    id: 'household_physician',
-    department: 'Stables, Craft & Health',
-    office: 'Resident Household Physician',
-    holderId: null,
-    holderCardTitle: 'Mistress Isolde Fenwick — The Quiet Healer',
-    holderName: 'Mistress Isolde Fenwick',
-    scope: 'Private medical care for Eldar, Serella, household members and castle servants, including preventive care, recuperation and continuity of treatment.',
-    additionalDuties: ['Consults Mistress Elowen when a case requires infirmary capacity or specialist support.'],
-    boundaries: ['This narrows the existing overlap: Elowen leads the infirmary and Domain clinical service; Isolde leads private household care.']
-  },
-  {
-    id: 'personal_guard',
-    department: 'Household Military & Protection',
-    office: 'Commander of the Personal Guard',
-    holderId: null,
-    holderCardTitle: 'Ser Roland Ashcombe — The Shield at the Door',
-    holderName: 'Ser Roland Ashcombe',
-    scope: 'Personal protection details for Eldar, Serella and the immediate household, including escorts and audience security.',
-    additionalDuties: ['Coordinates protective posts and visitor movement with Garran.'],
-    boundaries: ['Personal guard assignments are not the Keep garrison or Black Banner field command.']
-  },
-  {
-    id: 'forest_estates',
-    department: 'Estates & Seasonal Services',
-    office: 'Houndsgate Lodge · Licensed Hunting & Forest Service',
-    holderId: null,
-    holderName: 'Existing Houndsgate Lodge staff',
-    scope: 'Existing foresters and licensed huntsmen support lawful hunting, woodland records, forest patrols and seasonal game supply under the estate’s charter.',
-    additionalDuties: ['Falconry may be used only as an optional household pastime if separately supported by established content; it is not a required permanent office.'],
-    boundaries: ['No named huntsman or falconer is added.', 'Hunting rights do not override forest, tenant, safety or conservation obligations.']
-  }
+  { id:'sovereign', department:'Sovereignty & House', office:'Grand Duke · Sovereign of the Garamov Domain', holderId:'eldar_garamov', holderName:'Eldar Garamov', scope:'Final sovereign authority under the Garamov Compact and direct command of the Black Banner.', additionalDuties:['Approves extraordinary House appointments, external treaties and major obligations within the Compact.'], boundaries:['Does not rule the whole Garam Empire.','The Black Banner remains its own sworn military institution, not domestic staff or the Keep watch.'] },
+  { id:'civil_regent', department:'Sovereignty & House', office:'Grand Duchess · Standing Civil Regent', holderId:'aliya_jamiyeva', holderName:'Aliya Jamiyeva', scope:'Civil continuity under the Standing Regency Writ, household petitions, winter-granary policy and public welfare within her lawful remit.', additionalDuties:['Directs her own personal attendants and private household.','Shares responsibility for court hospitality, family observances and household culture without surrendering her independent judgement.'], boundaries:['The Writ retains its existing legal trigger and limits.','Civil regency does not transfer command of the Black Banner, Domain security or field forces.'] },
+  { id:'dynastic_register', department:'Sovereignty & House', office:'Keeper of the Dynastic Register · House Adviser', holderId:'serella_garamov', holderName:'Serella Garamov', scope:'The established House heir; authenticated lineage, succession records, family instruments and constitutional memory.', additionalDuties:['Reviews provenance and legal status of dynastic records, family correspondence and proposed succession instruments.'], boundaries:['Serella remains the established heir at Campaign Day 1.','Do not invent a child, change the succession order or turn her into a marriage asset.'] },
+  { id:'chief_steward', department:'Household & Citadel Administration', office:'Castellan · Chief Steward of Blackthorne Keep', holderId:'garran_holt', holderName:'Master Garran Holt', scope:'The Keep’s physical administration, keys, gates, watch routines, restricted rooms, domestic service coordination, guest accommodation and maintenance scheduling.', additionalDuties:['Carries the functional chamberlain duties within his existing Chief Steward office: household schedules, audience arrangements, precedence, guest rooms and service rosters.','Coordinates unnamed housekeepers, valets, chamber attendants, kitchen workers, cellarers, pantry staff, laundry workers, hall servants, grooms and farriers.','Coordinates existing unnamed masons, carpenters, roofers, glaziers and general repair crews for the Keep and its immediate works.','Arranges household stables and animal-care schedules; Harlan Wycliffe remains responsible for military transport and campaign supply.'], boundaries:['This expands related duties within Garran’s existing title; it does not create a separate Seneschal, Lord Chamberlain or Master of Horse.','Aliya and Serella retain personal authority over their own attendants.','Ysabet Marlowe audits expenditure; Garran does not acquire the treasury.','Garran does not command the Black Banner’s field army.'] },
+  { id:'treasurer', department:'Treasury & Provisioning', office:'Lord Treasurer', holderId:'ysabet_marlowe', holderName:'Mistress Ysabet Marlowe', scope:'Domain and House receipts, accounts, payroll, minting, debts, supplier agreements and financial audit.', additionalDuties:['Audits household provisioning costs, wages, spoilage and repair contracts with Garran and the relevant custodians.'], boundaries:['Financial authorization remains distinct from physical custody, completed delivery and technical control of a service.'] },
+  { id:'quartermaster', department:'Military Logistics', office:'Lord Quartermaster · Great Survey Keeper', holderId:'harlan_wycliffe', holderName:'Harlan Wycliffe', scope:'Black Banner campaign provisions, survey custody, wagons, pack animals, field rations, transport plans and military stores.', additionalDuties:['Coordinates campaign remounts and military fodder requirements with the household stable staff when a campaign requires them.'], boundaries:['Field stores remain separate from the domestic pantry, cellar and family provisions.','Does not take command of the Keep’s grooms or domestic staff.'] },
+  { id:'intelligence', department:'Information & Security', office:'Master of Intelligence & Informant Network', holderId:'odran_voss', holderName:'Master Odran Voss', scope:'Cipher rings, informant handling, border reports, courier verification and corroborated threat intelligence.', additionalDuties:['Advises Garran on information relevant to guest screening, access risk and protection planning.'], boundaries:['Intelligence does not itself confer command over guards, household staff or the Black Banner.','Rumour and suspicion are not proof.'] },
+  { id:'household_champion', department:'Information & Security', office:'Household Champion · The Black Thorn', holderId:'togrul_garamov', holderName:'Toğrul Garamov', scope:'Eldar’s personal household champion and immediate physical protector when present.', additionalDuties:['May accompany Eldar during household movement, private audiences or travel when assigned by Eldar.'], boundaries:['Toğrul has no independent guard command or general security authority.','He remains outside the 1,000 sworn Black Banner and the 700 permanent Domain security personnel.'] },
+  { id:'armorer', department:'Craft & Health', office:'Master Armorer · Master Smith', holderId:'hadrik_stonehand', holderName:'Master Hadrik Stonehand', scope:'Weapons, armour, Nightfall, the Black Warrant armour, forge standards and specialist metalwork.', additionalDuties:['Coordinates existing unnamed forge assistants and repair hands; supplies appropriate ironwork for Garran’s repair crews.'], boundaries:['Hadrik’s craft authority does not make him Castellan, stablemaster or commander of the Black Banner.'] },
+  { id:'chief_physician', department:'Craft & Health', office:'Chief Physician · Keeper of Life', holderId:'mistress_elowen', holderName:'Mistress Elowen', scope:'Blackthorne Infirmary, clinical standards, triage, medical stores, recovery and medical coordination for household members, servants and Domain personnel.', additionalDuties:['Uses existing unnamed nurses, attendants, apothecary workers and surgical assistants as clinical capacity requires.'], boundaries:['There is no separate named private physician in this expansion.','Clinical authority is independent of military command, treasury audit and household discipline.'] },
+  { id:'strategic_counsel', department:'Law, Records & Diplomacy', office:'Master of Strategic & Political Counsel', holderId:'lucien_veyne', holderName:'Lord Lucien Veyne', scope:'Continental diplomacy, political analysis, treaty strategy and counsel to the sovereign.', additionalDuties:['Coordinates the policy substance of formal audiences with Eldar and Aliya; Serella preserves the House documentary record.'], boundaries:['Does not acquire the High Court’s judicial authority, Serella’s dynastic custody or Odran’s protected intelligence-source authority.'] },
+  { id:'independent_justice', department:'Law, Records & Diplomacy', office:'First Justiciar of the Garamov High Court', holderId:'halric_sorne', holderName:'Halric Sorne', scope:'Independent adjudication under the Garamov Compact and the Court’s established procedure.', additionalDuties:['Receives properly submitted household, land, employment and charter disputes where the Court has jurisdiction.'], boundaries:['The sovereign and household officers cannot dictate judicial findings or bypass lawful process.'] }
+]);
+
+export const HOUSEHOLD_SERVICE_GROUPS = Object.freeze([
+  { id:'domestic_retinue', department:'Household & Domestic Service', name:'Private and Domestic Retinue', coordinatorIds:['garran_holt','aliya_jamiyeva','serella_garamov'], occupations:['housekeeper','personal valet','chamber attendants','ladies-in-waiting','laundry and wardrobe workers','kitchen staff','bakers','cellarers','pantry workers','hall and table servants'], description:'Existing unnamed household employees carry daily domestic work. Garran coordinates staffing and service; Aliya and Serella direct their own attendants and retain private authority.', boundaries:['No separate named butler, housekeeper, valet, pantler, cellarer or chamberlain is created.','Household provisioning is not the Black Banner field ration account.'] },
+  { id:'inner_household_watch', department:'Citadel Security', name:'Inner Household Watch', coordinatorIds:['garran_holt','odran_voss','togrul_garamov'], occupations:['door and passage watches','guest identification','key custody','night watch rotations','courier verification','audience access control'], description:'Garran controls physical access and watch routines; Odran provides corroborated intelligence and courier checks; Toğrul is Eldar’s personal champion, not a watch commander.', boundaries:['Any guards assigned to inner posts are drawn from existing Domain security personnel and counted within the existing 700, never added on top.','Toğrul is not included in either the 700 Domain security or the 1,000 sworn Black Banner.'] },
+  { id:'stables_and_mounts', department:'Stables & Transport', name:'Household Stables and Animal Care', coordinatorIds:['garran_holt','harlan_wycliffe'], occupations:['grooms','farriers','saddlers','stable hands','feed and bedding attendants','messenger-mount handlers'], description:'Existing stable staff care for household horses and tack under the Chief Steward’s administration. Harlan becomes involved only when campaign transport, pack capacity or military remount requirements apply.', boundaries:['No separate named stablemaster, farrier or veterinary officer is created.','Private household mounts remain distinct from the Black Banner campaign horse pool.'] },
+  { id:'medical_service', department:'Health & Recovery', name:'Household and Infirmary Care', coordinatorIds:['mistress_elowen'], occupations:['nurses','infirmary attendants','apothecary workers','surgical assistants','linen and sanitation workers'], description:'Mistress Elowen retains clinical leadership and may direct existing support staff across household and infirmary care according to capacity and need.', boundaries:['No second named physician is introduced and clinical decisions are not transferred to domestic staff.'] },
+  { id:'craft_and_works', department:'Craft, Estates & Infrastructure', name:'Repair, Forge and Estate Work', coordinatorIds:['garran_holt','hadrik_stonehand'], occupations:['masons','carpenters','roofers','glaziers','smith assistants','stonecutters','millwrights','road and bridge repair crews'], description:'Garran schedules and inspects Keep works; Hadrik handles specialist metalwork and armour; established guilds and local workshops provide skilled labour and materials.', boundaries:['Dorrik Vask retains his Ironvein guild authority; this map does not transfer guild command to the Keep.','No new named master mason, carpenter, engineer or foreman is created.'] },
+  { id:'provisions_and_lands', department:'Civil Provisioning', name:'Food, Market and Rural Reporting', coordinatorIds:['aliya_jamiyeva','ysabet_marlowe'], occupations:['village reeves','farm stewards','millers','market clerks','weighers','bakers','cart crews','wood and fuel workers'], description:'Aliya’s civil remit, Ysabet’s financial audit and existing local offices connect household needs to rural production, market measurement, lawful purchase and actual delivery.', boundaries:['Mara Venn retains her market and grain-measure authority; she is not reassigned as House steward or estate warden.','Do not invent extra grain, treasury reserves, farms, labour totals or delivery capacity.'] },
+  { id:'records_and_diplomacy', department:'Records, Law & Diplomacy', name:'House Records and Formal Audiences', coordinatorIds:['serella_garamov','lucien_veyne','halric_sorne','odran_voss'], occupations:['scribes','copyists','record custodians','interpreters','couriers','audience attendants'], description:'Existing officers preserve distinct jurisdictions: Serella holds dynastic records, Lucien provides political counsel, Halric adjudicates, and Odran protects intelligence sources and verifies sensitive messages.', boundaries:['No separate named Chancellor, Master of Seals, royal scribe or spymaster is created.','A household copy, a diplomatic proposal and a judicial finding are different kinds of record.'] },
+  { id:'culture_and_observance', department:'Culture & Household Observance', name:'Court Culture, Music and Religious Observance', coordinatorIds:['aliya_jamiyeva','garran_holt'], occupations:['commissioned musicians','poets and reciters','storytellers','feast and festival workers','visiting scholars','visiting clergy'], description:'Aliya and Garran coordinate hospitality and ceremonial arrangements. Performers and scholars may be engaged as groups or invited for particular occasions; religious observance remains within the setting’s established faith institutions.', boundaries:['No named jester, court musician, permanent chaplain or new chapel location is created by this registry.','Faith and ritual remain human cultural practice; no supernatural abilities or events are introduced.'] }
 ]);
 
 export const HOUSEHOLD_STAFFING_POLICY = Object.freeze({
   namedCharacterCreation: 'prohibited_for_ordinary_household_occupations',
   unnamedServiceGroups: Object.freeze([
-    'cellarers_and_pantry_workers',
-    'kitchen_staff',
-    'chamber_attendants_and_ladies_in_waiting',
-    'masons_carpenters_roofers_and_general_repair_crews',
-    'farriers_grooms_and_tack_repairers',
-    'forge_assistants_and_repair_hands',
-    'licensed_foresters_and_huntsmen'
+    'housekeepers_valets_and_chamber_attendants','laundry_wardrobe_and_hall_service','kitchen_cellar_and_pantry_workers',
+    'grooms_farriers_saddlers_and_stable_hands','inner_household_watch_from_existing_domain_security',
+    'nurses_infirmary_attendants_and_apothecary_workers','masons_carpenters_roofers_glaziers_and_repair_crews',
+    'forge_assistants_and_local_guild_workers','village_reeves_farm_stewards_millers_and_market_workers',
+    'scribes_copyists_interpreters_and_couriers','commissioned_musicians_poets_storytellers_and_visiting_clergy'
   ]),
   consolidatedDuties: Object.freeze({
-    chamberlain: 'seneschal',
-    cellarer: 'seneschal_under_custodian_ledgers',
-    pantler: 'seneschal_under_household_provisioning',
-    farrier: 'stablemaster_existing_staff',
-    master_mason_and_carpenter: 'castellan_existing_repair_crews',
-    falconer: 'optional_not_a_standing_office',
-    chaplain: 'no_permanent_office_under_current_compact_conscience_toleration'
+    chamberlain:'garran_holt_existing_castellan_and_chief_steward',
+    household_provisioning:'garran_holt_with_aliya_jamiyeva_and_ysabet_marlowe_within_their_distinct_remits',
+    stable_administration:'garran_holt_existing_chief_steward_with_harlan_wycliffe_campaign_interface',
+    personal_protection:'garran_holt_physical_access_odran_voss_intelligence_togrul_garamov_personal_champion',
+    domestic_medicine:'mistress_elowen_existing_chief_physician',
+    forge_and_maintenance:'hadrik_stonehand_specialist_metalwork_garran_holt_keep_works',
+    court_culture:'aliya_jamiyeva_and_garran_holt_with_commissioned_unnamed_performers',
+    spiritual_observance:'existing_faith_institutions_and_visiting_clergy_no_new_named_office'
   }),
-  wardPolicy: 'Evelia Rosethorne remains an existing non-romantic noble ward; wardship is not silently converted into hostage custody.',
-  consortPolicy: 'Aliya Jamiyeva retains independent identity, civil authority and personal household; Serella Garamov remains the established heir.'
+  familyCanon: Object.freeze({
+    spouseId:'aliya_jamiyeva', marriageAge:31, campaignOpeningAge:32, directChildrenAtCampaignOpening:0,
+    establishedHouseHeirId:'serella_garamov',
+    policy:'No second wife, affair, concubine, bastard, pregnancy or child is invented by this household expansion. Any future child must arise from a separately authored and chronologically valid campaign event.'
+  })
 });
 
 export function createInitialHouseholdAdministrationState() {
   return {
     version: 1,
-    appointments: Object.fromEntries(
-      HOUSEHOLD_OFFICE_ASSIGNMENTS.map(office => [office.id,
-        office.holderId
-          ? { source: 'runtime_character', key: office.holderId }
-          : (office.holderCardTitle ? { source: 'story_card', key: office.holderCardTitle } : null)
-      ])
-    ),
+    appointments: Object.fromEntries(HOUSEHOLD_OFFICE_ASSIGNMENTS.map(office => [
+      office.id,
+      { source:'runtime_character', key:office.holderId }
+    ])),
     lastReviewedDay: null,
     reviewHistory: []
   };
@@ -225,11 +76,14 @@ export function ensureHouseholdAdministrationState(dynastyState) {
     state = dynastyState.householdAdministration = createInitialHouseholdAdministrationState();
   }
   if (!state.appointments || typeof state.appointments !== 'object') state.appointments = {};
+  const activeIds = new Set(HOUSEHOLD_OFFICE_ASSIGNMENTS.map(office => office.id));
+  for (const id of Object.keys(state.appointments)) {
+    if (!activeIds.has(id)) delete state.appointments[id];
+  }
   for (const office of HOUSEHOLD_OFFICE_ASSIGNMENTS) {
-    if (!Object.hasOwn(state.appointments, office.id)) {
-      state.appointments[office.id] = office.holderId
-        ? { source: 'runtime_character', key: office.holderId }
-        : (office.holderCardTitle ? { source: 'story_card', key: office.holderCardTitle } : null);
+    const appointment = state.appointments[office.id];
+    if (!appointment || appointment.source !== 'runtime_character' || typeof appointment.key !== 'string') {
+      state.appointments[office.id] = { source:'runtime_character', key:office.holderId };
     }
   }
   if (!Number.isFinite(Number(state.lastReviewedDay))) state.lastReviewedDay = null;
@@ -246,14 +100,6 @@ export function getHouseholdOfficeAssignments(dynastyState = null) {
   const state = dynastyState ? ensureHouseholdAdministrationState(dynastyState) : null;
   return HOUSEHOLD_OFFICE_ASSIGNMENTS.map(office => {
     const appointment = state ? state.appointments[office.id] : null;
-    return {
-      ...office,
-      assignedHolderId: appointment?.source === 'runtime_character'
-        ? appointment.key
-        : office.holderId,
-      assignedHolderCardTitle: appointment?.source === 'story_card'
-        ? appointment.key
-        : office.holderCardTitle || null
-    };
+    return { ...office, assignedHolderId: appointment?.source === 'runtime_character' ? appointment.key : office.holderId };
   });
 }
