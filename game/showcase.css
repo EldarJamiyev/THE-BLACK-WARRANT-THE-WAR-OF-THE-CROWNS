@@ -1,0 +1,875 @@
+/* ==========================================================================
+   THE BLACK WARRANT: BLACKTHORNE KEEP CINEMATIC SHOWCASE & SOVEREIGN ARCHIVE
+   Strictly Pure-2D Canvas2D + SVG + Hardware-Accelerated CSS
+   Copperplate/Cinzel Engraved Aesthetic · Dark Obsidian, Warm Brass, Champagne Gold
+   ========================================================================== */
+
+:root {
+  --bw-obsidian: #06070a;
+  --bw-charcoal: #101216;
+  --bw-slate: #181c23;
+  --bw-gold: #d4b36e;
+  --bw-champagne: #ebd8a8;
+  --bw-amber: #e28d3b;
+  --bw-ink: #f0ebe0;
+  --bw-muted: #a49f94;
+  --bw-hairline: rgba(212, 179, 110, 0.24);
+  --font-engraved: var(--font-display, "Cinzel", "Copperplate", "Trajan Pro", Georgia, serif);
+  --font-body: var(--font-ui, system-ui, -apple-system, "Segoe UI", sans-serif);
+  --font-chronicle: var(--font-prose, Georgia, "Times New Roman", serif);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bw-obsidian);
+  color: var(--bw-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* ---------- ENGRAVED FRONTIER SURVEY LOADER ---------- */
+.bw-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(circle at 50% 48%, #10131a 0%, #050608 72%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  transition: opacity 650ms ease, visibility 650ms ease;
+}
+.bw-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.bw-gauge-svg {
+  width: 176px;
+  height: 176px;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.85));
+}
+.bw-gauge-needle {
+  transform-origin: 100px 100px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bw-loader-kicker {
+  font-family: var(--font-engraved);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--bw-gold);
+}
+.bw-loader-readout {
+  font-family: var(--font-engraved);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: var(--bw-champagne);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- FULL-VIEWPORT PURE-2D STAGE ---------- */
+.bw-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: var(--bw-obsidian);
+  overflow: hidden;
+}
+#showcaseCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+#showcaseCanvas.is-dragging { cursor: grabbing; }
+#showcaseCanvas.is-unlit { cursor: pointer; }
+
+/* Opening Dark-Pool Prompt */
+.bw-beacon-prompt {
+  position: fixed;
+  left: 50%;
+  bottom: 14vh;
+  transform: translateX(-50%);
+  z-index: 18;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(235, 216, 168, 0.42);
+  background: rgba(8, 10, 14, 0.78);
+  color: var(--bw-champagne);
+  font-family: var(--font-engraved);
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 36px rgba(212, 179, 110, 0.18);
+  transition: opacity 550ms ease, transform 320ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+.bw-beacon-prompt:hover,
+.bw-beacon-prompt:focus-visible {
+  border-color: var(--bw-champagne);
+  box-shadow: 0 0 44px rgba(226, 141, 59, 0.36);
+  transform: translateX(-50%) scale(1.03);
+  outline: none;
+}
+.bw-beacon-prompt .beacon-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bw-amber);
+  box-shadow: 0 0 12px var(--bw-amber);
+  animation: beaconPulse 2.1s ease-in-out infinite;
+}
+@keyframes beaconPulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.38); opacity: 1; }
+}
+.bw-beacon-prompt.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(10px);
+}
+
+/* ---------- SLIM ENGRAVED HEADER ---------- */
+.bw-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 3vw, 38px);
+  background: linear-gradient(180deg, rgba(6, 8, 12, 0.86) 0%, rgba(6, 8, 12, 0.0) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+.bw-header.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.bw-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--bw-champagne);
+  font-family: var(--font-engraved);
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.bw-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bw-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--bw-hairline);
+  background: rgba(14, 17, 23, 0.72);
+  color: var(--bw-ink);
+  font-family: var(--font-engraved);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+.bw-pill-btn:hover,
+.bw-pill-btn:focus-visible {
+  border-color: var(--bw-champagne);
+  color: var(--bw-champagne);
+  background: rgba(28, 24, 18, 0.86);
+  outline: none;
+}
+.bw-pill-btn.gold {
+  border-color: rgba(212, 179, 110, 0.65);
+  background: linear-gradient(180deg, rgba(84, 62, 28, 0.88), rgba(44, 31, 14, 0.94));
+  color: var(--bw-champagne);
+}
+
+/* ---------- HERO EDITORIAL OVERLAY ---------- */
+.bw-hero-copy {
+  position: fixed;
+  left: clamp(22px, 5vw, 72px);
+  top: clamp(92px, 16vh, 168px);
+  max-width: 470px;
+  z-index: 16;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+  transition: opacity 720ms ease, transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bw-hero-copy.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.bw-hero-kicker {
+  font-family: var(--font-engraved);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--bw-gold);
+  margin-bottom: 10px;
+}
+.bw-hero-title {
+  margin: 0 0 14px;
+  font-family: var(--font-engraved);
+  font-size: clamp(32px, 4.8vw, 58px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: 0.08em;
+  color: var(--bw-champagne);
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.85);
+}
+.bw-hero-desc {
+  margin: 0 0 22px;
+  font-family: var(--font-chronicle);
+  font-size: clamp(14.5px, 1.35vw, 17px);
+  line-height: 1.64;
+  color: rgba(235, 229, 214, 0.86);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.88);
+}
+.bw-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.bw-cta-primary {
+  padding: 12px 22px;
+  border-radius: 4px;
+  border: 1px solid var(--bw-champagne);
+  background: linear-gradient(180deg, rgba(112, 82, 34, 0.92), rgba(54, 38, 16, 0.96));
+  color: #fff6df;
+  font-family: var(--font-engraved);
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.bw-cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(212, 179, 110, 0.26);
+}
+
+/* ---------- SLOW MARQUEE HERALDIC STRIP ---------- */
+.bw-marquee-strip {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  z-index: 15;
+  overflow: hidden;
+  border-top: 1px solid rgba(212, 179, 110, 0.18);
+  background: linear-gradient(180deg, rgba(8, 10, 14, 0.42), rgba(8, 10, 14, 0.88));
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 650ms ease;
+}
+.bw-marquee-strip.is-visible { opacity: 1; }
+.bw-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  white-space: nowrap;
+  will-change: transform;
+  animation: bwMarqueeLTR 46s linear infinite;
+}
+@keyframes bwMarqueeLTR {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+.bw-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-engraved);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(235, 216, 168, 0.72);
+}
+.bw-marquee-item img {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+/* ---------- CAMERA STAGE PROGRESS & EXPLORATION HUD ---------- */
+.bw-stage-rail {
+  position: fixed;
+  right: clamp(14px, 2.5vw, 32px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 550ms ease;
+}
+.bw-stage-rail.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.bw-stage-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 179, 110, 0.55);
+  background: rgba(12, 14, 19, 0.65);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 200ms ease, background 200ms ease, border-color 200ms ease;
+}
+.bw-stage-dot.active {
+  background: var(--bw-champagne);
+  border-color: var(--bw-champagne);
+  transform: scale(1.3);
+  box-shadow: 0 0 12px rgba(235, 216, 168, 0.65);
+}
+
+.bw-explore-hud {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%) translateY(14px);
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+body.is-cockpit .bw-telemetry-bar {
+  display: none;
+}
+.bw-explore-hud.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.bw-telemetry-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 179, 110, 0.36);
+  background: rgba(9, 11, 16, 0.84);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.bw-telemetry-bar strong {
+  font-family: var(--font-engraved);
+  color: var(--bw-champagne);
+  font-variant-numeric: tabular-nums;
+}
+.bw-key-guides {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bw-muted);
+}
+.bw-key-guides kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid rgba(212, 179, 110, 0.48);
+  background: rgba(24, 20, 14, 0.85);
+  color: var(--bw-champagne);
+  font-family: var(--font-engraved);
+  font-size: 10.5px;
+  margin-right: 4px;
+}
+.bw-archive-cue {
+  font-family: var(--font-engraved);
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(235, 216, 168, 0.78);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 10px;
+  animation: cueFloat 2.4s ease-in-out infinite;
+}
+@keyframes cueFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.72; }
+  50% { transform: translateY(3px); opacity: 1; }
+}
+
+/* Contextual Landmark Caption */
+.bw-landmark-caption {
+  position: fixed;
+  left: 50%;
+  top: 78px;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 21;
+  max-width: 540px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 179, 110, 0.30);
+  background: rgba(9, 11, 16, 0.76);
+  backdrop-filter: blur(8px);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 550ms ease, transform 550ms ease;
+}
+.bw-landmark-caption.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.bw-landmark-caption strong {
+  display: block;
+  font-family: var(--font-engraved);
+  font-size: 12px;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--bw-champagne);
+  margin-bottom: 3px;
+}
+.bw-landmark-caption span {
+  font-family: var(--font-chronicle);
+  font-size: 13px;
+  color: rgba(236, 229, 214, 0.86);
+}
+
+/* ---------- FUNCTIONAL GREAT HALL WAR-TABLE COCKPIT INSTRUMENTS ---------- */
+.bw-cockpit-instruments {
+  position: fixed;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%) translateY(18px);
+  z-index: 23;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vw, 60px);
+  padding: 14px 28px 32px;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 179, 110, 0.30);
+  background: rgba(12, 10, 9, 0.78);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 480ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bw-cockpit-instruments.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.bw-brass-pod {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 179, 110, 0.72);
+  background: radial-gradient(circle at 40% 34%, #241d15 0%, #0d0b09 78%);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9), 0 8px 24px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.bw-brass-pod-label {
+  position: absolute;
+  bottom: -20px;
+  font-family: var(--font-engraved);
+  font-size: 9.5px;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--bw-gold);
+  white-space: nowrap;
+}
+.bw-beacon-switch-btn {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 179, 110, 0.72);
+  background: radial-gradient(circle at 40% 34%, #2b1d12 0%, #0d0b09 78%);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9), 0 8px 24px rgba(0, 0, 0, 0.72);
+  color: var(--bw-champagne);
+  font-family: var(--font-engraved);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  position: relative;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 140ms ease;
+}
+.bw-beacon-switch-btn.is-on {
+  border-color: var(--bw-amber);
+  box-shadow: inset 0 0 18px rgba(226, 141, 59, 0.35), 0 0 24px rgba(226, 141, 59, 0.38);
+}
+.bw-beacon-switch-btn:active { transform: scale(0.95); }
+
+/* ---------- SHRINKING CHAMPAGNE-GOLD OVAL IRIS OVERLAY ---------- */
+.bw-iris-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 35;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.bw-iris-canvas.is-active { opacity: 1; }
+
+/* ---------- FULL-SCREEN SOVEREIGN ARCHIVE SECTION (STAGE 6) ---------- */
+.bw-archive-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: radial-gradient(ellipse at 50% 30%, #191c22 0%, #0e1014 78%);
+  overflow-y: auto;
+  overflow-x: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 680ms ease, visibility 680ms ease;
+}
+.bw-archive-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+#archiveParticleCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bw-archive-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 74px;
+}
+
+.bw-archive-stage {
+  position: relative;
+  flex: 1;
+  min-height: calc(100vh - 210px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px clamp(18px, 4vw, 64px);
+  overflow: hidden;
+}
+
+/* Peeking Previous / Next Angled Neighbor Fragments */
+.bw-archive-peek {
+  position: absolute;
+  width: 240px;
+  height: 138px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(235, 216, 168, 0.22);
+  opacity: 0.34;
+  cursor: pointer;
+  transition: opacity 280ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: #14171d;
+}
+.bw-archive-peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.75) brightness(0.75);
+}
+.bw-archive-peek:hover { opacity: 0.65; }
+.bw-archive-peek--prev {
+  top: -32px;
+  left: clamp(20px, 6vw, 90px);
+  transform: rotate(-7deg);
+}
+.bw-archive-peek--next {
+  bottom: -32px;
+  right: clamp(20px, 6vw, 90px);
+  transform: rotate(7deg);
+}
+
+/* 3-Column Archive Row: Wide Curved-Glass Card | Center Title/Action | Square Emblem Tile */
+.bw-archive-grid {
+  width: min(1240px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.85fr) minmax(190px, 0.58fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 44px);
+  transition: opacity 340ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bw-archive-grid.is-shifting {
+  opacity: 0.15;
+  transform: translateY(18px);
+}
+
+/* Wide Cinematic Image Card with Curved-Glass Lens Bow Hover */
+.bw-glass-card {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(235, 216, 168, 0.26);
+  background: #14171d;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
+  transform-style: preserve-3d;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 340ms ease, border-color 280ms ease, box-shadow 340ms ease;
+  cursor: pointer;
+}
+.bw-glass-card.is-hovered {
+  border-radius: 26px / 22px;
+  border-color: rgba(235, 216, 168, 0.72);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 34px rgba(235, 216, 168, 0.18), inset 0 0 0 1px rgba(255, 244, 212, 0.32);
+}
+.bw-glass-card img {
+  width: 108%;
+  height: 108%;
+  margin: -4%;
+  object-fit: cover;
+  transition: transform 220ms ease-out;
+  will-change: transform;
+}
+.bw-glass-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 245, 218, 0.24) 0%, rgba(235, 216, 168, 0.06) 36%, transparent 68%);
+}
+.bw-glass-card.is-hovered .bw-glass-rim { opacity: 1; }
+
+/* Center Title & View Entry Action */
+.bw-archive-center {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bw-archive-index {
+  font-family: var(--font-engraved);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--bw-gold);
+}
+.bw-archive-title {
+  margin: 0;
+  font-family: var(--font-engraved);
+  font-size: clamp(24px, 2.7vw, 38px);
+  line-height: 1.08;
+  letter-spacing: 0.06em;
+  color: var(--bw-champagne);
+}
+.bw-archive-sub {
+  margin: 0;
+  font-family: var(--font-chronicle);
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: rgba(226, 220, 206, 0.80);
+}
+.bw-archive-entry-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Square Heraldic Emblem Tile on Right */
+.bw-emblem-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 179, 110, 0.30);
+  background: radial-gradient(circle at 46% 42%, #20242d 0%, #12141a 78%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.56);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 280ms ease;
+  cursor: pointer;
+}
+.bw-emblem-tile.is-hovered {
+  border-color: rgba(235, 216, 168, 0.72);
+  box-shadow: 0 24px 62px rgba(0, 0, 0, 0.72), 0 0 26px rgba(235, 216, 168, 0.16);
+}
+.bw-emblem-tile svg {
+  width: 68%;
+  height: 68%;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72));
+}
+.bw-emblem-caption {
+  font-family: var(--font-engraved);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bw-gold);
+  text-align: center;
+}
+
+/* Field Note Lightbox Modal */
+.bw-entry-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(6, 8, 12, 0.88);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 280ms ease, visibility 280ms ease;
+}
+.bw-entry-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.bw-entry-modal-card {
+  width: min(920px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 179, 110, 0.45);
+  background: linear-gradient(180deg, #171a21, #101217);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85);
+}
+.bw-entry-modal-card img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  display: block;
+}
+.bw-entry-modal-body {
+  padding: 22px 26px 26px;
+}
+.bw-entry-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.bw-entry-modal-head h3 {
+  margin: 0;
+  font-family: var(--font-engraved);
+  color: var(--bw-champagne);
+  letter-spacing: 0.08em;
+}
+.bw-entry-modal-body p {
+  margin: 0;
+  font-family: var(--font-chronicle);
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: #ddd6c6;
+}
+
+/* Compact Charcoal Footer */
+.bw-archive-footer {
+  border-top: 1px solid rgba(212, 179, 110, 0.20);
+  background: rgba(11, 13, 17, 0.94);
+  padding: 22px clamp(18px, 4vw, 64px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bw-footer-brand strong {
+  display: block;
+  font-family: var(--font-engraved);
+  font-size: 14px;
+  letter-spacing: 0.24em;
+  color: var(--bw-champagne);
+}
+.bw-footer-brand small {
+  color: var(--bw-muted);
+  font-size: 12px;
+}
+.bw-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .bw-archive-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .bw-emblem-tile {
+    max-width: 180px;
+    margin: 0 auto;
+  }
+  .bw-archive-peek { display: none; }
+  .bw-cockpit-instruments {
+    bottom: 94px;
+    gap: 14px;
+  }
+  .bw-brass-pod, .bw-beacon-switch-btn {
+    width: 86px;
+    height: 86px;
+  }
+}

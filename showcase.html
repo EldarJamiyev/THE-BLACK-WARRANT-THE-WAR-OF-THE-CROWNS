@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06070a">
+  <meta name="description" content="The Black Warrant: The War of the Crowns — Interactive Pure-2D Blackthorne Keep Showcase, Great Hall Sovereign War-Table & Sovereign Frontier Archive.">
+  <title>Blackthorne Keep Showcase — The Black Warrant: The War of the Crowns</title>
+  <link rel="icon" type="image/png" href="./assets/sprites/black-banner-wax-seal.png">
+  <link rel="stylesheet" href="./assets/fonts/typography.css">
+  <link rel="stylesheet" href="./game/showcase.css">
+</head>
+<body>
+  <!-- Engraved 565 km Frontier Survey Gauge Loader -->
+  <div id="bwLoader" class="bw-loader" role="status" aria-live="polite" data-testid="showcase-loader">
+    <svg class="bw-gauge-svg" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(212,179,110,0.34)" stroke-width="2"/>
+      <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(235,216,168,0.18)" stroke-width="1" stroke-dasharray="3 6"/>
+      <path d="M 32 145 A 82 82 0 1 1 168 145" fill="none" stroke="rgba(212,179,110,0.65)" stroke-width="3" stroke-linecap="round"/>
+      <g id="bwGaugeNeedle" class="bw-gauge-needle" style="transform: rotate(-125deg)">
+        <polygon points="100,26 104,104 100,114 96,104" fill="#ebd8a8"/>
+        <circle cx="100" cy="100" r="8" fill="#d4b36e" stroke="#18120a" stroke-width="2"/>
+      </g>
+      <text x="100" y="156" text-anchor="middle" fill="#a49f94" font-size="9" letter-spacing="2.4">565 KM FRONTIER</text>
+    </svg>
+    <div class="bw-loader-kicker">House Garamov · Sovereign Survey</div>
+    <div id="bwLoaderReadout" class="bw-loader-readout">0 km / 565 km</div>
+  </div>
+
+  <!-- Full-Viewport Pure-2D Canvas Stage -->
+  <main class="bw-stage" aria-label="Blackthorne Keep Interactive Pure-2D Stage">
+    <canvas id="showcaseCanvas" data-testid="showcase-canvas"></canvas>
+
+    <!-- Opening Dark Frost-Pool Prompt -->
+    <button type="button" id="btnLightBeacon" class="bw-beacon-prompt" data-testid="btn-light-beacon">
+      <span class="beacon-dot" aria-hidden="true"></span>
+      <span>Click to Light the Beacon</span>
+    </button>
+
+    <!-- Slim Engraved Header -->
+    <header id="bwHeader" class="bw-header" data-testid="showcase-header">
+      <a href="./index.html" class="bw-brand">
+        <span>♜</span>
+        <span>THE BLACK WARRANT</span>
+      </a>
+      <nav class="bw-header-nav" aria-label="Showcase navigation">
+        <button type="button" id="btnToggleSound" class="bw-pill-btn" aria-pressed="true" data-testid="btn-sound-toggle">Sound: On</button>
+        <button type="button" id="btnOpenArchiveNav" class="bw-pill-btn" data-testid="btn-open-archive">Sovereign Archive</button>
+        <a href="./game.html?autostart=1" class="bw-pill-btn gold" data-testid="link-launch-campaign">Begin Day 1 Campaign →</a>
+      </nav>
+    </header>
+
+    <!-- Hero Editorial Copy -->
+    <section id="bwHeroCopy" class="bw-hero-copy" aria-label="Blackthorne Keep Introduction" data-testid="showcase-hero">
+      <div class="bw-hero-kicker">Sovereign Seat · 18,240 km² Surveyed Domain</div>
+      <h1 class="bw-hero-title">BLACKTHORNE KEEP</h1>
+      <p class="bw-hero-desc">
+        Perched upon the dark-basalt shoulder of Night&rsquo;s Crown Ridge, House Garamov&rsquo;s seat commands a 565-kilometer closed frontier, 121 boundary pillars, 387 stone cairns, and 31 highland watch stations.
+      </p>
+      <div class="bw-hero-actions">
+        <button type="button" id="btnExploreKeep" class="bw-cta-primary" data-testid="btn-explore-keep">Inspect Blackthorne Keep</button>
+        <a href="./game.html?autostart=1" class="bw-pill-btn">Enter Grand Strategy</a>
+      </div>
+    </section>
+
+    <!-- Camera Arc Step Dots -->
+    <aside id="bwStageRail" class="bw-stage-rail" aria-label="Camera tour stages">
+      <button type="button" class="bw-stage-dot active" data-stage="0" title="Hero Approach" aria-label="Stage 0: Hero"></button>
+      <button type="button" class="bw-stage-dot" data-stage="1" title="Move 1: South Gatehouse & Great Hall" aria-label="Stage 1: South Gatehouse"></button>
+      <button type="button" class="bw-stage-dot" data-stage="2" title="Move 2: Battlements & East Flank" aria-label="Stage 2: East Flank"></button>
+      <button type="button" class="bw-stage-dot" data-stage="3" title="Move 3: Frontier Survey & Cockpit" aria-label="Stage 3: Frontier Survey"></button>
+    </aside>
+
+    <!-- Contextual Frontier Landmark Caption -->
+    <div id="bwLandmarkCaption" class="bw-landmark-caption" aria-live="polite" data-testid="landmark-caption">
+      <strong id="bwCaptionTitle">Blackthorne Vale</strong>
+      <span id="bwCaptionBody">Highland watch stations guard the approaches below Night&rsquo;s Crown Ridge.</span>
+    </div>
+
+    <!-- Functional Great Hall Sovereign War-Table Cockpit Instruments -->
+    <div id="bwCockpitInstruments" class="bw-cockpit-instruments" aria-label="Great Hall Sovereign War-Table Instruments" data-testid="cockpit-instruments">
+      <!-- 1. Live Brass Pace Gauge -->
+      <div class="bw-brass-pod" title="Live Scout & Frontier Survey Pace">
+        <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(212,179,110,0.45)" stroke-width="1.5"/>
+          <path d="M 22 86 A 44 44 0 1 1 98 86" fill="none" stroke="rgba(235,216,168,0.65)" stroke-width="2.5"/>
+          <g id="cockpitSpeedNeedle" style="transform-origin:60px 60px;transform:rotate(-120deg)">
+            <polygon points="60,20 63,62 60,68 57,62" fill="#e28d3b"/>
+            <circle cx="60" cy="60" r="5" fill="#ebd8a8"/>
+          </g>
+          <text id="cockpitSpeedVal" x="60" y="96" text-anchor="middle" fill="#ebd8a8" font-size="11" font-family="Georgia,serif">0 km/d</text>
+        </svg>
+        <span class="bw-brass-pod-label">Survey Pace</span>
+      </div>
+
+      <!-- 2. Live Brass Frontier Compass -->
+      <div class="bw-brass-pod" title="Live Frontier Bearing Compass">
+        <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(212,179,110,0.45)" stroke-width="1.5"/>
+          <text x="60" y="21" text-anchor="middle" fill="#ebd8a8" font-size="10">N</text>
+          <text x="102" y="64" text-anchor="middle" fill="#a49f94" font-size="9">E</text>
+          <text x="60" y="106" text-anchor="middle" fill="#a49f94" font-size="9">S</text>
+          <text x="18" y="64" text-anchor="middle" fill="#a49f94" font-size="9">W</text>
+          <g id="cockpitCompassRose" style="transform-origin:60px 60px;transform:rotate(0deg)">
+            <polygon points="60,24 65,60 60,54 55,60" fill="#e28d3b"/>
+            <polygon points="60,96 65,60 60,66 55,60" fill="#7c8798"/>
+            <circle cx="60" cy="60" r="4.5" fill="#ebd8a8"/>
+          </g>
+        </svg>
+        <span class="bw-brass-pod-label" id="cockpitHeadingLabel">Bearing 000° N</span>
+      </div>
+
+      <!-- 3. Clickable Exterior Watch-Brazier Beacon Lever -->
+      <button type="button" id="btnCockpitBeaconSwitch" class="bw-beacon-switch-btn is-on" aria-pressed="true" data-testid="btn-cockpit-beacon">
+        <span style="font-size:20px" aria-hidden="true">🔥</span>
+        <span id="cockpitBeaconState">Beacons On</span>
+        <span class="bw-brass-pod-label">Signal Braziers</span>
+      </button>
+    </div>
+
+    <!-- Playable Exploration HUD & Key Guides -->
+    <div id="bwExploreHud" class="bw-explore-hud" data-testid="explore-hud">
+      <div class="bw-telemetry-bar">
+        <span>Pace <strong id="hudSpeed">0 km/d</strong></span>
+        <span>·</span>
+        <span>Bearing <strong id="hudBearing">000° N</strong></span>
+        <span>·</span>
+        <span>Sector <strong id="hudSector">Blackthorne Ridge</strong></span>
+        <span>·</span>
+        <span>View <strong id="hudViewMode">Exterior Survey</strong></span>
+      </div>
+      <div class="bw-key-guides">
+        <span><kbd>W</kbd>Advance</span>
+        <span><kbd>A</kbd><kbd>D</kbd>Steer</span>
+        <span><kbd>E</kbd>Great Hall War-Table</span>
+      </div>
+      <button type="button" id="btnScrollToArchiveCue" class="bw-archive-cue" data-testid="archive-scroll-cue">↓ Scroll to Sovereign Archive ↓</button>
+    </div>
+
+    <!-- Slow-Moving Bottom Heraldic Strip -->
+    <div id="bwMarqueeStrip" class="bw-marquee-strip" aria-label="Seven Empires and House Garamov">
+      <div id="bwMarqueeTrack" class="bw-marquee-track"></div>
+    </div>
+  </main>
+
+  <!-- Champagne-Gold Oval Iris Transition Overlay -->
+  <canvas id="irisCanvas" class="bw-iris-canvas" aria-hidden="true"></canvas>
+
+  <!-- Stage 6: Full-Screen Sovereign Archive + Footer -->
+  <section id="bwArchiveOverlay" class="bw-archive-overlay" aria-label="Sovereign Frontier Archive" data-testid="sovereign-archive">
+    <canvas id="archiveParticleCanvas" aria-hidden="true"></canvas>
+    <div class="bw-archive-shell">
+      <div id="bwArchiveStage" class="bw-archive-stage">
+        <button type="button" id="archivePeekPrev" class="bw-archive-peek bw-archive-peek--prev" aria-label="Previous archive entry"></button>
+        <div id="bwArchiveGrid" class="bw-archive-grid">
+          <div id="archiveGlassCard" class="bw-glass-card" tabindex="0" role="button" aria-label="View entry field note" data-testid="archive-glass-card">
+            <img id="archiveCardImg" src="./assets/showcase/refs/blackthorne-ref-front.jpg" alt="Archive plate">
+            <div class="bw-glass-rim"></div>
+          </div>
+          <div class="bw-archive-center">
+            <div id="archiveIndex" class="bw-archive-index">ENTRY 01 / 04</div>
+            <h2 id="archiveTitle" class="bw-archive-title">Blackthorne Keep</h2>
+            <p id="archiveSub" class="bw-archive-sub"></p>
+            <div class="bw-archive-entry-nav">
+              <button type="button" id="btnViewEntry" class="bw-cta-primary" data-testid="btn-view-entry">View entry</button>
+              <button type="button" id="btnArchivePrev" class="bw-pill-btn" aria-label="Previous entry">↑ Prev</button>
+              <button type="button" id="btnArchiveNext" class="bw-pill-btn" aria-label="Next entry">↓ Next</button>
+            </div>
+          </div>
+          <div id="archiveEmblemTile" class="bw-emblem-tile" tabindex="0" role="button" aria-label="Inspect heraldic emblem" data-testid="archive-emblem-tile">
+            <div id="archiveEmblemSvg"></div>
+            <span id="archiveEmblemCaption" class="bw-emblem-caption">Obsidian Seat</span>
+          </div>
+        </div>
+        <button type="button" id="archivePeekNext" class="bw-archive-peek bw-archive-peek--next" aria-label="Next archive entry"></button>
+      </div>
+
+      <footer class="bw-archive-footer" data-testid="archive-footer">
+        <div class="bw-footer-brand">
+          <strong>THE BLACK WARRANT</strong>
+          <small>The War of the Crowns · Pure-2D Medieval Grand Strategy &amp; Sovereign Chronicle</small>
+        </div>
+        <div class="bw-footer-actions">
+          <button type="button" id="btnReturnFrontier" class="bw-pill-btn gold" data-testid="btn-return-frontier">Return to Frontier</button>
+          <button type="button" id="btnBackToTop" class="bw-pill-btn" data-testid="btn-back-to-top">Back to Top</button>
+          <a href="./game.html?autostart=1" class="bw-pill-btn">Launch Day 1 Campaign</a>
+          <button type="button" id="btnFooterSound" class="bw-pill-btn" aria-pressed="true">Sound: On</button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Archive Entry Field Note Lightbox -->
+  <div id="bwEntryModal" class="bw-entry-modal" role="dialog" aria-modal="true" aria-label="Sovereign Archive Field Note" data-testid="archive-entry-modal">
+    <div class="bw-entry-modal-card">
+      <img id="entryModalImg" src="" alt="">
+      <div class="bw-entry-modal-body">
+        <div class="bw-entry-modal-head">
+          <h3 id="entryModalTitle"></h3>
+          <button type="button" id="btnCloseEntryModal" class="bw-pill-btn">Close [Esc]</button>
+        </div>
+        <p id="entryModalNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./game/blackthorne-showcase.js"></script>
+</body>
+</html>

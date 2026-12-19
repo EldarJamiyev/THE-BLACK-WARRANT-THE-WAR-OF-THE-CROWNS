@@ -139,6 +139,7 @@ const ROOT_REALPATH = fs.realpathSync(__dirname);
 const PUBLIC_ROOT_FILES = new Set([
   'game.html',
   'index.html',
+  'showcase.html',
   'black_warrant_fandom_ultimate.html',
   'sw.js',
   'manifest.webmanifest',

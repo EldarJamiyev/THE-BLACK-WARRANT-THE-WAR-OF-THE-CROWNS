@@ -8,12 +8,21 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.16.0';
+const CACHE_VERSION = 'bw-artisan-v6.17.0';
 const PRECACHE_URLS = [
   './game.html',
+  './showcase.html',
   './assets/fonts/typography.css',
   './game/game.css',
   './game/artisan-theme.css',
+  './game/showcase.css',
+  './game/blackthorne-showcase.js',
+  './assets/showcase/great-hall-cockpit-frame.png',
+  './assets/showcase/widows-notch-ruin.webp',
+  './assets/sprites/props/frontier/black-pine-bough.webp',
+  './assets/sprites/props/frontier/basalt-boundary-pillar.webp',
+  './assets/sprites/props/frontier/frontier-cairn-cluster.webp',
+  './assets/sprites/props/frontier/watch-brazier-heather.webp',
   './manifest.webmanifest',
   './assets/art/main-menu-stage.webp',
   './assets/art/characters/VANE GARAMOV — Senior Patriarch of House Garamov, Grandfather of Eldar Garamov..jpg',

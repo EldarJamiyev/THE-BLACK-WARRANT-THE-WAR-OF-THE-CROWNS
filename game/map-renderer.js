@@ -3279,6 +3279,11 @@ export class WorldMapRenderer {
       ctx.stroke();
     }
 
+    // 14A. Living Northern Frontier Props (4 Blender highland assets) & Ambient Ravens/Eagle at L2–L4
+    if (this.scale >= 0.34 && maxWX > 4950 && minWX < 7650 && maxWY > 1250 && minWY < 3250) {
+      this._drawNorthernFrontierLife(ctx, minWX, minWY, maxWX, maxWY);
+    }
+
     // 14B. Dedicated Lightweight Fog-of-War Mask Compositor (lens === 'fog_of_war')
     if (this.lens === 'fog_of_war') {
       const fogMask = this.terrainBaker.getFogMaskSurface(this.sim);
@@ -3815,5 +3820,70 @@ export class WorldMapRenderer {
     mctx.strokeStyle = '#f2d382';
     mctx.lineWidth = 1.5;
     mctx.strokeRect(vx, vy, Math.max(4, vw), Math.max(4, vh));
+  }
+
+  /**
+   * Stage 4 & 5 Pure-2D Living Northern Frontier Overlay (L2–L4, Garamov Domain & Night's Crown).
+   * Draws wind-swaying Blender highland frontier props (pine, pillars, cairns, heather braziers)
+   * and gliding northern ravens + mountain eagle with strict viewport culling (< 0.15 ms cost).
+   */
+  _drawNorthernFrontierLife(ctx, minWX, minWY, maxWX, maxWY) {
+    const props = this.terrainBaker?.frontierPropSprites;
+    const t = this.animTime || 0;
+    const beaconsLit = this.sim?.state?.livingRealm?.watchBeaconsLit !== false;
+
+    if (props) {
+      const frontierSpots = [
+        { k: 'frontier-pine',    x: 5985, y: 2040, s: 44, sway: 0.045 },
+        { k: 'frontier-pine',    x: 6120, y: 1965, s: 40, sway: 0.05 },
+        { k: 'frontier-pillar',  x: 6265, y: 2110, s: 34, sway: 0 },
+        { k: 'frontier-cairn',   x: 6040, y: 2215, s: 32, sway: 0 },
+        { k: 'frontier-brazier', x: 6185, y: 2085, s: 34, sway: 0.015 },
+        { k: 'frontier-pillar',  x: 6510, y: 2260, s: 34, sway: 0 },
+        { k: 'frontier-brazier', x: 6435, y: 2330, s: 34, sway: 0.015 },
+        { k: 'frontier-cairn',   x: 6620, y: 2180, s: 32, sway: 0 },
+        { k: 'frontier-pine',    x: 6720, y: 2090, s: 42, sway: 0.045 },
+        { k: 'widows-notch-ruin', x: 6815, y: 2375, s: 64, sway: 0 }
+      ];
+      for (let i = 0; i < frontierSpots.length; i++) {
+        const sp = frontierSpots[i];
+        if (sp.x < minWX - 80 || sp.x > maxWX + 80 || sp.y < minWY - 80 || sp.y > maxWY + 80) continue;
+        const img = props[sp.k];
+        if (!img || !img.complete || !img.naturalWidth) continue;
+        ctx.save();
+        ctx.translate(sp.x, sp.y);
+        if (sp.sway) ctx.rotate(Math.sin(t * 1.45 + i * 1.3) * sp.sway);
+        ctx.globalAlpha = 0.88;
+        ctx.drawImage(img, -sp.s * 0.5, -sp.s * 0.82, sp.s, sp.s);
+        if (sp.k === 'frontier-brazier' && beaconsLit) {
+          const glowR = sp.s * 0.85;
+          const g = ctx.createRadialGradient(0, -sp.s * 0.45, 2, 0, -sp.s * 0.45, glowR);
+          g.addColorStop(0, 'rgba(236, 152, 62, 0.34)');
+          g.addColorStop(1, 'rgba(236, 152, 62, 0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(-glowR, -sp.s * 0.45 - glowR, glowR * 2, glowR * 2);
+        }
+        ctx.restore();
+      }
+    }
+
+    // Gliding northern ravens & lone ridge eagle circling Night's Crown Ridge
+    ctx.save();
+    ctx.strokeStyle = 'rgba(24, 30, 42, 0.72)';
+    ctx.lineWidth = Math.max(1.2, 1.5 / this.scale);
+    for (let b = 0; b < 5; b++) {
+      const ang = t * (0.24 + b * 0.03) + b * 1.25;
+      const rx = 6260 + Math.cos(ang) * (240 + b * 55);
+      const ry = 2050 + Math.sin(ang * 0.85) * (135 + b * 28);
+      if (rx < minWX - 40 || rx > maxWX + 40 || ry < minWY - 40 || ry > maxWY + 40) continue;
+      const span = b === 0 ? 15 / Math.sqrt(this.scale) : 9 / Math.sqrt(this.scale);
+      const flap = Math.sin(t * (b === 0 ? 2.4 : 5.2) + b) * (span * 0.32);
+      ctx.beginPath();
+      ctx.moveTo(rx - span, ry + flap);
+      ctx.quadraticCurveTo(rx - span * 0.35, ry - span * 0.25, rx, ry);
+      ctx.quadraticCurveTo(rx + span * 0.35, ry - span * 0.25, rx + span, ry + flap);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 }

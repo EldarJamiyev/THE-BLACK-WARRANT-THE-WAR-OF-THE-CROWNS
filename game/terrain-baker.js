@@ -59,6 +59,14 @@ export const PROP_SPRITE_PATHS = Object.freeze({
   'river-barge':    './assets/sprites/props/river-barge.png'
 });
 
+export const FRONTIER_PROP_SPRITE_PATHS = Object.freeze({
+  'frontier-pine':    './assets/sprites/props/frontier/black-pine-bough.webp',
+  'frontier-pillar':  './assets/sprites/props/frontier/basalt-boundary-pillar.webp',
+  'frontier-cairn':   './assets/sprites/props/frontier/frontier-cairn-cluster.webp',
+  'frontier-brazier': './assets/sprites/props/frontier/watch-brazier-heather.webp',
+  'widows-notch-ruin':'./assets/showcase/widows-notch-ruin.webp'
+});
+
 export const BAKED_TEXTURE_PATHS = Object.freeze({
   parchment: './assets/textures/parchment-grain.webp',
   ocean: './assets/textures/ocean-bathymetry.webp',
@@ -242,6 +250,7 @@ export class TerrainChunkBaker {
     this.namedSeatSprites = {};
     this.namedSeatWinterSprites = {};
     this.propSprites = {};
+    this.frontierPropSprites = {};
     this.battlePlates = {};
     this.unitSprites = {};
     this.reliefPlates = { 'relief-color': [], 'relief-shade': [] };
@@ -333,6 +342,16 @@ export class TerrainChunkBaker {
       img.onerror = onDone;
       img.src = url;
       this.propSprites[key] = img;
+    }
+
+    for (const [key, url] of Object.entries(FRONTIER_PROP_SPRITE_PATHS)) {
+      pending++;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = onDone;
+      img.onerror = onDone;
+      img.src = url;
+      this.frontierPropSprites[key] = img;
     }
 
     for (const [key, url] of Object.entries(BAKED_SPRITE_PATHS)) {

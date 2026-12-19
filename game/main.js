@@ -1566,6 +1566,15 @@ class BlackWarrantApp {
       } else if (action === 'exit-sovereign-seat') {
         audio.playClick();
         this.returnToRealmAtlas();
+      } else if (action === 'toggle-watch-beacons') {
+        audio.playClick();
+        if (!this.sim.state.livingRealm) this.sim.state.livingRealm = {};
+        const nextVal = this.sim.state.livingRealm.watchBeaconsLit === false;
+        this.sim.state.livingRealm.watchBeaconsLit = nextVal;
+        this.showFeedback(nextVal
+          ? '31 Highland Watch Braziers lit across Night’s Crown & the 565 km frontier.'
+          : 'Highland Watch Braziers dimmed for night-march concealment.');
+        if (this.activeViewMode === 'seat') this.renderSovereignSeatView();
       } else if (action === 'l5-center-eldar') {
         audio.playClick();
         this.l5Controller?.centerOnEldar();
@@ -3168,6 +3177,15 @@ class BlackWarrantApp {
         return;
       }
 
+      // Inside Sovereign Seat: [E] toggles Great Hall Command Chamber War-Table Cockpit
+      if (!e.altKey && !e.ctrlKey && !e.metaKey && kLower === 'e' && this.activeViewMode === 'seat') {
+        e.preventDefault();
+        audio.playClick();
+        this.sovereignSeatTab = this.sovereignSeatTab === 'command_chamber' ? 'lords_hall' : 'command_chamber';
+        this.renderSovereignSeatView();
+        return;
+      }
+
       // While walking inside L5 Living Settlement Grounds, reserve WASD & Arrows exclusively for movement
       if (this.l5Controller?.running && ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(kLower)) {
         return;
@@ -3491,6 +3509,7 @@ class BlackWarrantApp {
     else if (!this.sovereignSeatTab) this.sovereignSeatTab = 'lords_hall';
     document.body.dataset.view = 'seat';
     this.syncSeatToggleButton();
+    audio.setInteriorAcousticMode(true);
     audio.requestContextualMusic({ locationId: 'blackthorne_keep', polityId: 'garamov_domain' });
     if (audio.atmosphereEnabled) {
       audio.setRegionAmbience('garamov_domain', 'fortress', 'hub');
@@ -3524,6 +3543,7 @@ class BlackWarrantApp {
     }
     this.syncSeatToggleButton();
     this.restoreAtlasCameraSnapshot();
+    audio.setInteriorAcousticMode(false);
     const partyLoc = this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep';
     audio.requestContextualMusic({ locationId: partyLoc, isWinter: this.sim?.state?.weather?.isWinter });
     if (audio.atmosphereEnabled) {

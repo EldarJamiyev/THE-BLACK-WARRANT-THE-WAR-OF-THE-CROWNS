@@ -804,14 +804,19 @@ export class MultiChannelAudioEngine {
       const master = this.ctx.createGain();
       const music = this.ctx.createGain();
       const ambience = this.ctx.createGain();
+      const ambienceFilter = this.ctx.createBiquadFilter();
+      ambienceFilter.type = 'lowpass';
+      ambienceFilter.frequency.value = this.interiorAcousticMode ? 420 : 18000;
+      ambienceFilter.Q.value = 0.65;
       const voice = this.ctx.createGain();
       const sfx = this.ctx.createGain();
       music.connect(master);
-      ambience.connect(master);
+      ambience.connect(ambienceFilter);
+      ambienceFilter.connect(master);
       voice.connect(master);
       sfx.connect(master);
       master.connect(this.ctx.destination);
-      this.buses = { master, music, ambience, voice, sfx };
+      this.buses = { master, music, ambience, ambienceFilter, voice, sfx };
       this.syncBusGains();
     }
     if (this.ctx.state === 'suspended') {
@@ -836,8 +841,25 @@ export class MultiChannelAudioEngine {
     this.buses.master.gain.setTargetAtTime(this.muted ? 0 : this.volumes.master, now, 0.04);
     this.buses.music.gain.setTargetAtTime(this.volumes.music * duckMult, now, rampTime);
     this.buses.ambience.gain.setTargetAtTime(this.volumes.ambience * duckMult, now, rampTime);
+    if (this.buses.ambienceFilter) {
+      this.buses.ambienceFilter.frequency.setTargetAtTime(this.interiorAcousticMode ? 420 : 18000, now, 0.25);
+    }
     this.buses.voice.gain.setTargetAtTime(this.volumes.voice, now, 0.04);
     this.buses.sfx.gain.setTargetAtTime(this.volumes.sfx, now, 0.04);
+  }
+
+  /**
+   * Smoothly crossfades exterior wind ambience between muffled Great Hall interior (420 Hz lowpass)
+   * and open Northern March exterior (18 kHz full-range). Safe no-op if audio context is inactive.
+   */
+  setInteriorAcousticMode(isInterior) {
+    this.interiorAcousticMode = Boolean(isInterior);
+    if (!this.ctx || !this.buses?.ambienceFilter) return this.interiorAcousticMode;
+    const now = this.ctx.currentTime;
+    const targetFreq = this.interiorAcousticMode ? 420 : 18000;
+    this.buses.ambienceFilter.frequency.cancelScheduledValues(now);
+    this.buses.ambienceFilter.frequency.setTargetAtTime(targetFreq, now, 0.28);
+    return this.interiorAcousticMode;
   }
 
   duckUnderVoice(active, autoReleaseMs = 4500) {

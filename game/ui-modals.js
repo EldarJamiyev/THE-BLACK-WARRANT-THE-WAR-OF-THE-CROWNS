@@ -58,6 +58,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
   const condition = selectSettlementCondition(sim, settlement.id);
   const tabs = [
     { id: 'lords_hall', icon: '🏛', label: "Lord's Hall & Governance" },
+    ...(isSovereignSeatView ? [{ id: 'command_chamber', icon: '🔭', label: 'Command Chamber [E]' }] : []),
     ...(supportsL5Grounds ? [{ id: 'living_grounds', icon: '🧭', label: settlement.id === 'blackthorne_keep' ? 'Keep Grounds [L5]' : 'Frostgate Yard [L5]' }] : []),
     { id: 'history', icon: '📖', label: 'History & Chronicle' },
     { id: 'garrison', icon: '🛡', label: 'Garrison & Muster' },
@@ -83,7 +84,83 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
   const specBattle = mapLocationToTacticalSpec(settlement.id);
 
   let tabBody = '';
-  if (activeTab === 'living_grounds' && supportsL5Grounds) {
+  if (activeTab === 'command_chamber' && isSovereignSeatView) {
+    const watchBeaconsLit = sim.state?.livingRealm?.watchBeaconsLit !== false;
+    const hour = Number(sim.state?.meta?.hourOfDay ?? 6);
+    const dialAngle = Math.round(((hour % 24) / 24) * 360 - 180);
+    const watchLabel = hour < 6 ? 'Deep Watch' : hour < 12 ? 'Dawn Watch' : hour < 18 ? 'High Day' : 'Dusk Watch';
+    const party = sim.state?.logistics?.playerParty || {};
+    const targetNode = party.targetNodeId ? sim.graph?.getNode?.(party.targetNodeId) : null;
+    const originNode = playerLocNode || settlement;
+    let bearingDeg = 0;
+    let bearingTarget = 'Northern March';
+    if (targetNode && originNode && (targetNode.x !== originNode.x || targetNode.y !== originNode.y)) {
+      const rad = Math.atan2(targetNode.x - originNode.x, -(targetNode.y - originNode.y));
+      bearingDeg = Math.round(((rad * 180 / Math.PI) % 360 + 360) % 360);
+      bearingTarget = targetNode.name || targetNode.id;
+    }
+    const cardinal = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(bearingDeg / 45) % 8];
+    const bearingStr = `${String(bearingDeg).padStart(3, '0')}° ${cardinal}`;
+    const backdropImg = watchBeaconsLit ? './assets/showcase/blackthorne-hero-lit.webp' : './assets/showcase/blackthorne-hero-unlit.webp';
+    tabBody = `
+      <div class="command-chamber-shell" data-testid="command-chamber-cockpit" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <strong style="color:var(--gold-bright);font-family:var(--font-display);font-size:15px;">Great Hall Sovereign War-Table — Command Chamber [E]</strong>
+            <small style="display:block;color:var(--ink-muted);font-size:11.5px;">Live instruments bound directly to Campaign Day ${dayNum} · ${esc(seasonName)} · 31 Highland Watch Stations · 565 km Frontier</small>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="./showcase.html" class="cmd-btn" style="text-decoration:none;">✦ Full Cinematic Showcase</a>
+            <button type="button" class="cmd-btn gold" data-action="settlement-tab" data-tab="lords_hall">Return to Lord&rsquo;s Hall [E]</button>
+          </div>
+        </div>
+        <div style="position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(212,179,110,0.45);background:#070a10;aspect-ratio:16/9;max-height:420px;box-shadow:0 18px 40px rgba(0,0,0,0.65);">
+          <img src="${backdropImg}" alt="Night's Crown outlook from Blackthorne Great Hall" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:${watchBeaconsLit ? 'brightness(0.95) saturate(1.06)' : 'brightness(0.45) saturate(0.75)'};transition:filter 400ms ease;">
+          <img src="./assets/showcase/great-hall-cockpit-frame.png" alt="Blackthorne Great Hall Gothic lancet window frame and oak war-table" style="position:relative;z-index:2;width:100%;height:100%;object-fit:cover;pointer-events:none;">
+          <div style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;width:min(94%,740px);">
+            <div style="background:rgba(12,14,19,0.92);border:1px solid rgba(212,179,110,0.48);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:12px;min-width:190px;">
+              <svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(212,179,110,0.5)" stroke-width="1.5"/>
+                <g style="transform-origin:40px 40px;transform:rotate(${dialAngle}deg)">
+                  <polygon points="40,12 43,42 40,46 37,42" fill="#e28d3b"/>
+                  <circle cx="40" cy="40" r="4" fill="#ebd8a8"/>
+                </g>
+              </svg>
+              <div>
+                <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a49f94;">Campaign Watch</div>
+                <strong style="color:#f3e2b7;font-size:13px;">Day ${dayNum} · ${String(hour).padStart(2, '0')}:00</strong>
+                <div style="font-size:11px;color:#cbb98c;">${esc(watchLabel)} · ${esc(seasonName)}</div>
+              </div>
+            </div>
+            <div style="background:rgba(12,14,19,0.92);border:1px solid rgba(212,179,110,0.48);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:12px;min-width:195px;">
+              <svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(212,179,110,0.5)" stroke-width="1.5"/>
+                <text x="40" y="16" text-anchor="middle" fill="#ebd8a8" font-size="8">N</text>
+                <g style="transform-origin:40px 40px;transform:rotate(${bearingDeg}deg)">
+                  <polygon points="40,17 44,40 40,36 36,40" fill="#e28d3b"/>
+                  <polygon points="40,63 44,40 40,44 36,40" fill="#7c8798"/>
+                </g>
+              </svg>
+              <div>
+                <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a49f94;">Host Bearing</div>
+                <strong style="color:#f3e2b7;font-size:13px;">${esc(bearingStr)}</strong>
+                <div style="font-size:11px;color:#cbb98c;">${esc(bearingTarget)}</div>
+              </div>
+            </div>
+            <button type="button" class="cmd-btn ${watchBeaconsLit ? 'gold' : ''}" data-action="toggle-watch-beacons" data-testid="btn-seat-watch-beacons" aria-pressed="${watchBeaconsLit ? 'true' : 'false'}" style="min-width:190px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px;">
+              <span style="font-size:16px;">${watchBeaconsLit ? '🔥 Beacons Lit' : '🌑 Beacons Dark'}</span>
+              <span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.85;">31 Highland Watch Braziers</span>
+            </button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:12px;">
+          <div class="stat-pill"><span>Black Banner Active</span><strong>${bb.mobilizedStrength || 200} / 1,000 Sworn</strong></div>
+          <div class="stat-pill"><span>Highland Watch Network</span><strong>31 Stations · 121 Pillars · 387 Cairns</strong></div>
+          <div class="stat-pill"><span>Elector Recognition</span><strong>${electorsCount} / 7 Electors (4 Needed)</strong></div>
+        </div>
+      </div>
+    `;
+  } else if (activeTab === 'living_grounds' && supportsL5Grounds) {
     tabBody = `
       <div class="l5-grounds-shell" data-testid="l5-living-settlement-shell" data-l5-settlement="${esc(settlement.id)}">
         <div class="l5-grounds-toolbar">

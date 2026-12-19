@@ -17,6 +17,7 @@ const DIST = path.join(ROOT, 'dist');
 const INCLUDE_FILES = [
   'index.html',
   'game.html',
+  'showcase.html',
   'black_warrant_fandom_ultimate.html',
   'manifest.webmanifest',
   'sw.js',
