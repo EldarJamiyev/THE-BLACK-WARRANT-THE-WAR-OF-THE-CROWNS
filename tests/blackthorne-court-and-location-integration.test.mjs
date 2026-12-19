@@ -210,6 +210,13 @@ test('Salt Road, Skeld maritime and Ordel river networks bind to existing survey
 
   const saltRoute = GAZETTEER_ROUTES.find(route => route.id === salt.routeIds[0]);
   assert.ok(saltRoute.routeNetworkIds.includes('salt_road'));
+
+  const sim = new GameSimulation({ seed: 20261220 });
+  const tiravelDossier = selectLocationDossier(sim, 'tiravel');
+  assert.ok(tiravelDossier.locationFeatures.some(feature => feature.id === 'ordel_ferry_ledger_gauge'));
+  assert.ok(tiravelDossier.routeNetworks.some(network => network.id === 'ordel_river_ferry_gauge'));
+  const saltStationDossier = selectLocationDossier(sim, 'saltpan_station');
+  assert.ok(saltStationDossier.routeNetworks.some(network => network.id === 'salt_road'));
 });
 
 test('deterministically generated local parish tracks enter the Borderland Minor Paths network', () => {
