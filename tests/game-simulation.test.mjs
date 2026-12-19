@@ -2972,7 +2972,7 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 138-
   const borenCards = storyCardBridge.getCardsForEntity('Boren Kael');
   assert.ok(borenCards.some(c => c.source === 'political_register'), 'Regional Leader Boren Kael surfaces archival political card');
 
-  // 5) Living-World Autonomous Cast (36 agents) & Inter-NPC Directed Graph (>60% non-Eldar edges)
+  // 5) Living-World Autonomous Cast (65 agents) & Inter-NPC Directed Graph (>60% non-Eldar edges)
   assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 65, 'The four established Garamov additions and 19 new Blackthorne officers are all autonomous agents');
   for (const keyRuler of ['ysra_hald', 'maelin_thornhart', 'othmar_veyrmark', 'aurelian_ix', 'cedric_ashbourne', 'valric_thornwall', 'mira_solen', 'hakon_strom']) {
     assert.ok(AUTONOMOUS_AGENT_PROFILES.some(a => a.id === keyRuler), `${keyRuler} promoted to active autonomous agent`);
