@@ -60,8 +60,12 @@ import {
 } from '../governed-continent.js';
 
 function getPlayerNarrativeArchiveClearance(state) {
-  const playerKnowledge = state ? getNpcEpistemicView(state, 'eldar_garamov') : null;
+  // Read the already-recorded player knowledge directly. The public dossier
+  // selectors must remain pure and must never lazily create epistemic records.
+  const currentDay = (state?.meta?.totalDaysElapsed || 0) + 1;
+  const playerKnowledge = state?.livingRealm?.epistemicKnowledge?.eldar_garamov;
   const knownSecretsText = (playerKnowledge?.knownSecrets || [])
+    .filter(secret => Boolean(secret) && Number(secret.day ?? 1) <= currentDay)
     .map(secret => [
       secret.id,
       secret.eventId,
