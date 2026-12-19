@@ -67,6 +67,9 @@ test('Phase 6.8: Settlement Hub renders 3-column Blackthorne Keep hall with 6+ f
   assert.match(html, /artisan-vellum-sheet/, 'Renders vellum scroll lore panel');
   assert.match(html, /Eldar Garamov/, 'Displays Eldar Garamov in Blackthorne Keep');
   assert.match(html, /Aliya Jamiyeva/, 'Displays Aliya Jamiyeva in Blackthorne Keep');
+  assert.match(html, /Lord Mathias Wrenford/, 'Displays the Seneschal in the Officers, Counsel & Wardens band');
+  assert.match(html, /Mistress Isolde Fenwick/, 'Displays the resident physician in the Officers, Counsel & Wardens band');
+  assert.match(html, /Ser Tristan Valehart/, 'Displays the Keeper of the Stables in the Officers, Counsel & Wardens band');
 });
 
 test('Phase 6.8: Character Dossier renders open two-page archival book with dropcap & epistemic separation', () => {
@@ -192,7 +195,7 @@ test('Phase 6.12: All six Peak Six authored portraits retain raster gameplay fal
 });
 
 test('Phase 6.13: Every registered cognitive character resolves to an existing illustrated portrait asset', () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 116, 'The authoritative cognitive roster remains 116 characters');
+  assert.equal(ALL_COGNITIVE_NPCS.length, 119, 'The authoritative cognitive roster remains 119 characters');
   const unresolved = ALL_COGNITIVE_NPCS
     .filter(character => {
       const art = resolveCharacterIllustratedArt(character);
@@ -202,7 +205,7 @@ test('Phase 6.13: Every registered cognitive character resolves to an existing i
   assert.deepEqual(unresolved, [], 'Every registered cognitive character must resolve to an existing character artwork file');
 });
 
-test('Phase 6.14: All 116 registered characters remain visible at their canonical home or as an away/memorial record', () => {
+test('Phase 6.14: All 119 registered characters remain visible at their canonical home or as an away/memorial record', () => {
   const sim = new GameSimulation({ seed: 6814 });
   const canonicalIds = new Set(CANON_SETTLEMENTS.map(settlement => settlement.id));
 

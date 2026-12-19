@@ -1064,7 +1064,7 @@ The character system combines established dossiers, individual dialogue profiles
 
 ## Conversational profiles and memory
 
-The cognitive NPC engine contains **116 registered profiles** (canonical characters, expanded political cast, and regional leaders), of which 115 are full-parley NPCs; **40 autonomous Living Realm agents** take scheduled strategic decisions. Eldar remains the player character, not an NPC parley target. The wider Story Card library contains many more named characters and reference entries; a Story Card does not automatically imply an active autonomous agent.
+The cognitive NPC engine contains **119 registered profiles** (107 canonical characters and 12 regional leaders), of which 118 are full-parley NPCs; **46 autonomous Living Realm agents** take scheduled strategic decisions. Eldar remains the player character, not an NPC parley target. The wider Story Card library contains many more named characters and reference entries; a Story Card does not automatically imply an active autonomous agent.
 
 Each conversational profile can use three memory layers:
 

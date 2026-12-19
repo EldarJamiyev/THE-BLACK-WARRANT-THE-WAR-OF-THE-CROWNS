@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+<title id="title">Lord Mathias Wrenford — The Steady Hand</title><desc id="desc">Waist-up illustrated portrait of a seasoned House Garamov seneschal in dark wool and brass, holding a household daybook.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#202b3a"/><stop offset=".55" stop-color="#101722"/><stop offset="1" stop-color="#080d15"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#b88b4a" stop-opacity=".35"/><stop offset="1" stop-color="#b88b4a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="coat" x2="1" y2="1"><stop stop-color="#424b53"/><stop offset=".5" stop-color="#202a34"/><stop offset="1" stop-color="#121a24"/></linearGradient>
+ <linearGradient id="skin" x2="1" y2="1"><stop stop-color="#e0b995"/><stop offset=".55" stop-color="#bd8b6d"/><stop offset="1" stop-color="#805744"/></linearGradient>
+ <linearGradient id="hair" x2="0" y2="1"><stop stop-color="#d0c8b5"/><stop offset=".55" stop-color="#777a7b"/><stop offset="1" stop-color="#393e46"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="900" height="1200" fill="url(#bg)"/><ellipse cx="450" cy="410" rx="410" ry="480" fill="url(#glow)"/>
+<path d="M52 0V1200M848 0V1200M70 100H830M70 1090H830" stroke="#b88b4a" stroke-opacity=".3" stroke-width="5"/>
+<path d="M95 0V730Q450 260 805 730V0" fill="#28313d" opacity=".45"/>
+<path d="M145 220H260V700H145ZM640 220H755V700H640Z" fill="#111923" stroke="#8b714a" stroke-opacity=".48" stroke-width="7"/>
+<g opacity=".6" stroke="#c0a06a" fill="none" stroke-width="5"><path d="M160 275H245M655 275H740M160 630H245M655 630H740"/><path d="M182 310V590M218 310V590M678 310V590M714 310V590"/></g>
+<ellipse cx="450" cy="1060" rx="285" ry="65" fill="#000" opacity=".55" filter="url(#shadow)"/>
+<!-- shoulders and body -->
+<path d="M170 1200Q184 905 260 800Q315 735 390 720H510Q585 735 640 800Q716 905 730 1200Z" fill="url(#coat)" stroke="#9a815b" stroke-width="7"/>
+<path d="M345 738L450 860L555 738L600 1200H300Z" fill="#d0c3a4" opacity=".88"/>
+<path d="M385 746L450 850L515 746L488 1200H412Z" fill="#1b2735" stroke="#b18d55" stroke-width="5"/>
+<path d="M420 845L450 885L480 845L466 1200H434Z" fill="#947446"/>
+<path d="M227 870Q285 800 360 812L410 940L360 1010L220 950Z" fill="#35414a" stroke="#7e6c51" stroke-width="5"/>
+<path d="M673 870Q615 800 540 812L490 940L540 1010L680 950Z" fill="#35414a" stroke="#7e6c51" stroke-width="5"/>
+<!-- neck, face and ears -->
+<path d="M393 655H507L518 790Q450 842 382 790Z" fill="url(#skin)"/>
+<ellipse cx="343" cy="490" rx="35" ry="65" fill="#a8755b"/><ellipse cx="557" cy="490" rx="35" ry="65" fill="#a8755b"/>
+<path d="M322 332Q345 190 450 192Q565 188 584 342L573 532Q548 662 450 696Q352 662 327 532Z" fill="url(#skin)" stroke="#503d36" stroke-width="5"/>
+<!-- hair swept back, greying -->
+<path d="M315 450Q281 270 380 205Q455 157 534 211Q613 275 585 448L555 370Q526 303 460 293Q379 289 344 379Z" fill="url(#hair)" stroke="#424950" stroke-width="5"/>
+<path d="M328 315Q368 210 455 212Q526 203 566 300Q507 266 456 275Q377 265 328 315Z" fill="#dad2bd" opacity=".8"/>
+<path d="M326 395Q318 530 354 617L325 590Q289 495 301 402Z" fill="#85888a"/>
+<path d="M571 390Q583 520 545 618L574 594Q612 492 597 398Z" fill="#85888a"/>
+<!-- features -->
+<path d="M365 453Q398 428 426 454M476 454Q507 427 535 451" fill="none" stroke="#514039" stroke-width="12" stroke-linecap="round"/>
+<path d="M366 482Q395 468 422 483M479 482Q505 467 532 482" fill="none" stroke="#332d2d" stroke-width="8" stroke-linecap="round"/>
+<circle cx="400" cy="480" r="7" fill="#d6c7a8"/><circle cx="505" cy="480" r="7" fill="#d6c7a8"/>
+<path d="M453 485L432 558Q450 572 469 558" fill="none" stroke="#8c5e49" stroke-width="8" stroke-linecap="round"/>
+<path d="M408 612Q450 630 492 610" fill="none" stroke="#65413b" stroke-width="8" stroke-linecap="round"/>
+<path d="M371 587Q390 646 450 655Q510 646 529 587Q517 693 450 704Q383 693 371 587Z" fill="#aeb1ac" opacity=".82"/>
+<path d="M380 628Q450 666 520 628" fill="none" stroke="#6e777b" stroke-width="18" stroke-linecap="round"/>
+<!-- daybook and keys -->
+<path d="M575 900Q648 850 728 904L714 1092Q645 1055 574 1100Z" fill="#563c2d" stroke="#c3a36b" stroke-width="8"/>
+<path d="M650 890V1080" stroke="#d7bd8a" stroke-width="6"/><path d="M600 940L635 925M600 975L635 960M600 1010L635 995" stroke="#e2cf9e" stroke-width="5"/>
+<path d="M245 862Q278 895 306 930" fill="none" stroke="#b18b51" stroke-width="11"/>
+<circle cx="304" cy="936" r="18" fill="none" stroke="#d6b46e" stroke-width="7"/><path d="M304 954V1000L326 1022M304 982L282 1004" stroke="#d6b46e" stroke-width="7" fill="none"/>
+<rect x="74" y="72" width="752" height="1056" rx="12" fill="none" stroke="#c6a56d" stroke-opacity=".62" stroke-width="5"/>
+</svg>
