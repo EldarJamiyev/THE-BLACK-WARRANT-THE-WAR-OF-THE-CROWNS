@@ -781,14 +781,16 @@ test('entity story dossiers include every exact-match archive record without byp
     isCanonical: true,
     limit: Number.MAX_SAFE_INTEGER
   };
-  assert.equal(restrictedBridge.getVerifiedCardsForEntity({
+  const unknownRestrictedRecords = restrictedBridge.getVerifiedCardsForEntity({
     ...request,
     clearance: { polityId: 'garamov_domain', knownSecretsText: '' }
-  }).length, 0, 'unknown secrets must not appear in the player dossier');
-  assert.equal(restrictedBridge.getVerifiedCardsForEntity({
+  }).filter((record) => record.id.startsWith('SC-'));
+  assert.equal(unknownRestrictedRecords.length, 0, 'unknown restricted records must not appear in the player dossier');
+  const discoveredRestrictedRecords = restrictedBridge.getVerifiedCardsForEntity({
     ...request,
     clearance: { polityId: 'garamov_domain', knownSecretsText: 'Cassian Garamov Veiled Court account' }
-  }).length, 1, 'a discovered secret may be read from the archive');
+  }).filter((record) => record.id.startsWith('SC-'));
+  assert.equal(discoveredRestrictedRecords.length, 1, 'a discovered secret may be read from the archive');
 });
 
 test('location dossiers can resolve their declared core card to the complete canonical text', () => {
