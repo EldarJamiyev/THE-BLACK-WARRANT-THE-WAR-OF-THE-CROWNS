@@ -2952,6 +2952,9 @@ export function svgToDataUri(svgMarkup) {
 
 export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
   korvin_varga: 'assets/art/characters/KORVIN VARGA — “THE FROST-LEDGER”.jpg',
+  mathias_wrenford: 'assets/art/extended/mathias-wrenford-steady-hand.svg',
+  isolde_fenwick: 'assets/art/extended/isolde-fenwick-quiet-healer.svg',
+  tristan_valehart: 'assets/art/extended/tristan-valehart-keeper-of-the-stables.svg',
   deren_kaust: 'assets/art/characters/DEREN KAUST — “THE MUSTER STEWARD”.jpg',
   kerran_vale: 'assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg',
   arven_talm: 'assets/art/characters/ARVEN TALM — “THE HEARTH VOICE”.jpg',
