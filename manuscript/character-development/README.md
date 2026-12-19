@@ -284,3 +284,9 @@ The additive [Peak Six programme](./peak-six/README.md) introduces Ilyan Serat, 
 - The chapter supplies a working household background, formative transport and survey experiences, an explicit private blind spot, and differentiated professional relationships with existing characters across the quartermaster, treasury, castellany, medical, military, intelligence and civil offices.
 - Corrected Harlan's literary profile and arc bible to match the authoritative role in the character registry. Ysabet Marlowe remains Lord Treasurer; Garran Holt remains Castellan and Chief Steward.
 - Added the existing per-character biography pointer and regression coverage. The route marks the chapter as authorial history, not shared NPC knowledge. No runtime relationship values, memories, stores, routes, survey boundaries, forces or campaign outcomes change.
+
+---
+
+## Expanded journey index update
+
+The latest supplementary authored cycle is [Volume XXXI — The Marks We Could Not Make](./expanded-journeys/31-the-marks-we-could-not-make.md). It deepens nine existing characters through canon-bounded pre-campaign scenes and is indexed in the [Expanded Character Journeys master index](./expanded-journeys/README.md). These are supplementary story-cycle scenes, not additional completed 10,001-word viewpoint chapters.
