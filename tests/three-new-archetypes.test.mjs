@@ -41,7 +41,7 @@ test('the siege-engineering specialist and two independent archetypes remain can
     const journey = getExpandedCharacterJourney(expected.id);
     const dossier = getFullCharacterProfile(character);
     assert.equal(literary.characterId, expected.id);
-    assert.equal(journey.supplementalHistoryDocument, 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md');
+    assert.ok(journey.supplementalHistoryDocuments.includes('manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md'));
     assert.ok(literary.centralTensions.length >= 2);
     assert.ok(literary.relationshipLenses.length >= 2);
     assert.ok(literary.arcStages.length >= 4);

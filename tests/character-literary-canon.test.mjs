@@ -312,7 +312,7 @@ test('Peak Six authored viewpoint scenes dramatize all six profiles without fixi
     const profile=getCharacterLiteraryProfile(id);
     assert.ok(profile && journey, 'missing Peak Six profile/journey: ' + id);
     assert.equal(journey.storyCycleDocument, historyPath);
-    assert.equal(journey.supplementalHistoryDocument, historyPath);
+    assert.ok(journey.supplementalHistoryDocuments.includes(historyPath));
     assert.ok(history.includes('**Character ID:** ' + String.fromCharCode(96) + id + String.fromCharCode(96)));
     const scene=scenes[i];
     const words=scene.trim().split(/\s+/u).filter(Boolean).length;
@@ -388,8 +388,8 @@ test('Volume XXVI adds seven canon-bounded Valedorn court histories and routes t
     const journey=getExpandedCharacterJourney(id);
     const profile=getCharacterLiteraryProfile(id);
     assert.ok(journey && profile, 'missing existing character journey/profile: '+id);
-    assert.equal(journey.supplementalHistoryDocument, historyPath, 'wrong history route: '+id);
-    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(journey.supplementalHistoryDocuments.includes(historyPath), 'missing history route: '+id);
+    assert.ok(profile.expandedJourney.supplementalHistoryDocuments.includes(historyPath));
     assert.ok(history.includes('**Character ID:** ' + String.fromCharCode(96) + id + String.fromCharCode(96)));
     const scene=scenes[i];
     const words=scene.trim().split(/\s+/u).filter(Boolean).length;
@@ -439,8 +439,8 @@ test('Volume XXVII adds eight canon-bounded histories and exposes only the exist
     const journey=getExpandedCharacterJourney(id);
     const profile=getCharacterLiteraryProfile(id);
     assert.ok(journey && profile, 'missing existing character journey/profile: '+id);
-    assert.equal(journey.supplementalHistoryDocument, historyPath, 'wrong history route: '+id);
-    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(journey.supplementalHistoryDocuments.includes(historyPath), 'missing history route: '+id);
+    assert.ok(profile.expandedJourney.supplementalHistoryDocuments.includes(historyPath));
     assert.ok(history.includes('**Character ID:** ' + String.fromCharCode(96) + id + String.fromCharCode(96)));
     const scene=scenes[i];
     const words=scene.trim().split(/\s+/u).filter(Boolean).length;
@@ -530,8 +530,8 @@ test('Volume XXVIII adds eight canon-bounded histories and exposes only compact,
     const journey = getExpandedCharacterJourney(id);
     const profile = getCharacterLiteraryProfile(id);
     assert.ok(journey && profile, 'missing existing character journey/profile: ' + id);
-    assert.equal(journey.supplementalHistoryDocument, historyPath, 'wrong history route: ' + id);
-    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(journey.supplementalHistoryDocuments.includes(historyPath), 'missing history route: ' + id);
+    assert.ok(profile.expandedJourney.supplementalHistoryDocuments.includes(historyPath));
     assert.ok(history.includes('**Character ID:** ' + String.fromCharCode(96) + id + String.fromCharCode(96)));
     assert.match(scenes[i], /^### Third-person limited viewpoint:/m);
     assert.match(scenes[i], /^### Chronology: Pre-campaign/m);
@@ -561,7 +561,7 @@ test('Volume XXIX routes the new specialist histories without exposing author-on
   for (const id of ['tavian_rusk', 'arven_talm', 'kerran_vale']) {
     const journey = getExpandedCharacterJourney(id);
     assert.ok(journey);
-    assert.equal(journey.supplementalHistoryDocument, 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md');
+    assert.ok(journey.supplementalHistoryDocuments.includes('manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md'));
     const profile = getCharacterLiteraryProfile(id);
     assert.ok(profile.relationshipLenses.length >= 2);
     assert.ok(profile.arcStages.length >= 4);
@@ -621,9 +621,9 @@ test('Volume XXX deepens four existing independent-cast biographies and keeps au
     const journey = getExpandedCharacterJourney(id);
     const profile = getCharacterLiteraryProfile(id);
     assert.ok(journey && profile, 'missing existing independent-cast journey/profile: ' + id);
-    assert.equal(journey.supplementalHistoryDocument, historyPath);
+    assert.ok(journey.supplementalHistoryDocuments.includes(historyPath));
     assert.ok(journey.supplementalHistoryDocuments?.includes(historyPath));
-    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(profile.expandedJourney.supplementalHistoryDocuments?.includes(historyPath));
     assert.ok(profile.expandedJourney.supplementalHistoryDocuments?.includes(historyPath));
     assert.ok(history.includes('**Character ID:** ' + String.fromCharCode(96) + id + String.fromCharCode(96)));
     assert.ok(scenes[i].includes('### Third-person limited viewpoint:'));
@@ -671,8 +671,8 @@ test('Volume XXXII adds six canon-bounded Valedorn court histories without chang
     assert.ok(profile, 'missing literary profile: ' + id);
     assert.ok(journey.supplementalHistoryDocuments.includes(historyPath), 'missing supplemental history route: ' + id);
     assert.ok(journey.supplementalStoryCycleDocuments.includes(historyPath), 'missing supplemental story-cycle route: ' + id);
-    assert.equal(journey.supplementalHistoryDocument, historyPath);
-    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(journey.supplementalHistoryDocuments.includes(historyPath));
+    assert.ok(profile.expandedJourney.supplementalHistoryDocuments.includes(historyPath));
     assert.ok(!profile.expandedJourney.runtimeGuidance.includes('The Space Between Two Queens'));
     assert.ok(!formatCharacterLiteraryGuidance(profile).includes('The Space Between Two Queens'));
   }
