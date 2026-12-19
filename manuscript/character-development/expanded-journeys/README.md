@@ -205,3 +205,10 @@ The new histories route into the existing literary-profile and journey systems. 
 Eight viewpoints intersect through an earlier, bounded road-maintenance commission: civic representation, judicial independence, guild output, engineering inspection, brokerage, weights, muster and testimony each record a different part of the same work. Kerran's Valedorn vignette is a separate custody episode; it does not imply that he handled the Domain documents.
 
 The cycle adds domestic friction, professional respect, pride, delayed payment, fear of public irrelevance and the difference between a promise and a received thing. It does not create a culprit, disclose Kerran's retained copy, settle the later petition, resolve Savin's contested deposition or Rellan's missing associate, change a runtime relationship value or predetermine a campaign outcome.
+
+
+## Supplementary Valedorn court story cycle — Volume XXXII
+
+[**XXXII — The Space Between Two Queens**](./32-the-space-between-two-queens.md) adds six viewpoint-bounded pre-campaign scenes for Queen Isolde Valemont, Queen Dowager Elenora Valemont, Prince Edric Aldricson, Lady Maerwynn Solmere, Lady Mirena Vaust and Lord Chamberlain Othric Pell. The cycle explores maternal protection becoming control, a claimant's desire to be recognised as a person, the incumbent Queen's fear that ceremony may substitute for legitimacy, the dignity of a political rival, the temptation to make intelligence indispensable and the power of protocol to include or exclude.
+
+The six views are distinct interpretations of ordinary court life, not omniscient accounts. They establish no alliance, romance, betrayal, arrest, testamentary evidence, Elector vote, claimant recognition or succession outcome. The new prose is author-only history, routed to the six existing dossiers without entering NPC prompt payloads, shared memory or numerical relationship state. All existing legal, political and knowledge boundaries remain in force.

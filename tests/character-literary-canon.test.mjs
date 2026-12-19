@@ -181,7 +181,8 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
     'manuscript/character-development/peak-six/authored-viewpoint-scenes.md',
     'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md',
     'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain-story-cycle.md',
-    'manuscript/character-development/expanded-journeys/31-the-marks-we-could-not-make.md'
+    'manuscript/character-development/expanded-journeys/31-the-marks-we-could-not-make.md',
+    'manuscript/character-development/expanded-journeys/32-the-space-between-two-queens.md'
   ];
   const cycleContents = new Map(cycleFiles.map(file => [
     file,
@@ -189,6 +190,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
   ]));
   const allIds = [];
   const volumeXXXIIds = new Set(['aveline_dorr','halric_sorne','dorrik_vask','tavian_rusk','mara_venn','rellan_quist','savin_merrow','deren_kaust','kerran_vale']);
+  const volumeXXXIIIds = new Set(['isolde_valemont','elenora_valemont','edric_aldricson','maerwynn_solmere','mirena_vaust','othric_pell']);
   const tick = String.fromCharCode(96);
   for (const character of registry) {
     const journey = getExpandedCharacterJourney(character.id);
@@ -202,7 +204,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
       assert.ok(cycleContents.has(document), 'missing supplemental story-cycle route: ' + character.id);
       assert.ok(cycleContents.get(document).includes(marker), 'missing supplemental authored scene: ' + character.id);
     }
-    const expectedSceneCount = character.id === 'tavian_rusk' ? 3 : volumeXXXIIds.has(character.id) ? 2 : 1;
+    const expectedSceneCount = (character.id === 'tavian_rusk' ? 3 : volumeXXXIIds.has(character.id) ? 2 : 1) + (volumeXXXIIIds.has(character.id) ? 1 : 0);
     assert.equal([...cycleContents.values()].filter(content => content.includes(marker)).length, expectedSceneCount, 'unexpected duplicate authored scene: ' + character.id);
     allIds.push(character.id);
   }
@@ -648,4 +650,33 @@ test('Volume XXX deepens four existing independent-cast biographies and keeps au
   for (const name of ['Mara Venn', 'Rellan Quist', 'Savin Merrow', 'Deren Kaust']) {
     assert.ok(voiceGuide.includes(name), 'missing voice entry: ' + name);
   }
+});
+
+
+test('Volume XXXII adds six canon-bounded Valedorn court histories without changing claimant outcomes or runtime knowledge', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/32-the-space-between-two-queens.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  const ids = ['isolde_valemont','elenora_valemont','edric_aldricson','maerwynn_solmere','mirena_vaust','othric_pell'];
+  assert.equal(history.split('\n').filter((line) => /^## [0-9]+\./.test(line)).length, 6);
+  assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 6);
+  assert.match(history, /The Last Testament remains unauthenticated/);
+  assert.match(history, /four of seven Electors/);
+  assert.match(history, /strictly non-supernatural/);
+  assert.match(history, /authorial history/);
+  assert.doesNotMatch(history, /mother-in-law|secret marriage|romantic compact/i);
+  for (const id of ids) {
+    const journey = getExpandedCharacterJourney(id);
+    const profile = getCharacterLiteraryProfile(id);
+    assert.ok(journey, 'missing journey: ' + id);
+    assert.ok(profile, 'missing literary profile: ' + id);
+    assert.ok(journey.supplementalHistoryDocuments.includes(historyPath), 'missing supplemental history route: ' + id);
+    assert.ok(journey.supplementalStoryCycleDocuments.includes(historyPath), 'missing supplemental story-cycle route: ' + id);
+    assert.equal(journey.supplementalHistoryDocument, historyPath);
+    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(!profile.expandedJourney.runtimeGuidance.includes('The Space Between Two Queens'));
+    assert.ok(!formatCharacterLiteraryGuidance(profile).includes('The Space Between Two Queens'));
+  }
+  assert.equal(getExpandedCharacterJourney('eldar_garamov').supplementalHistoryDocuments.includes(historyPath), false);
+  assert.equal(getExpandedCharacterJourney('cassian_garamov').supplementalHistoryDocuments.includes(historyPath), false);
+  assert.doesNotMatch(history, /Last Testament authenticated|four Electors have pledged|Isolde abdicates|Edric is crowned|Maerwynn is crowned/i);
 });

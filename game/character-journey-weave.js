@@ -170,6 +170,8 @@ const HISTORY_XXX_IDS = new Set(['mara_venn','rellan_quist','savin_merrow','dere
 const HISTORY_XXX_DOCUMENT = 'manuscript/character-development/expanded-journeys/30-the-accounts-behind-the-road.md';
 const HISTORY_XXXI_IDS = new Set(['aveline_dorr','halric_sorne','dorrik_vask','tavian_rusk','mara_venn','rellan_quist','savin_merrow','deren_kaust','kerran_vale']);
 const HISTORY_XXXI_DOCUMENT = 'manuscript/character-development/expanded-journeys/31-the-marks-we-could-not-make.md';
+const HISTORY_XXXII_IDS = new Set(['isolde_valemont','elenora_valemont','edric_aldricson','maerwynn_solmere','mirena_vaust','othric_pell']);
+const HISTORY_XXXII_DOCUMENT = 'manuscript/character-development/expanded-journeys/32-the-space-between-two-queens.md';
 const HISTORY_XXIX_IDS = new Set(['tavian_rusk','arven_talm','kerran_vale']);
 const HISTORY_XXIX_DOCUMENT = 'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md';
 const HISTORY_XXIII_IDS = new Set([
@@ -216,7 +218,8 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     storyCycleDocument: STORY_CYCLE_FILES[volume],
     supplementalStoryCycleDocuments: [
       ...(HISTORY_DOMAIN_XXIX_IDS.has(characterId) && HISTORY_XXIX_IDS.has(characterId) ? [STORY_CYCLE_FILES.domain] : []),
-      ...(HISTORY_XXXI_IDS.has(characterId) ? [HISTORY_XXXI_DOCUMENT] : [])
+      ...(HISTORY_XXXI_IDS.has(characterId) ? [HISTORY_XXXI_DOCUMENT] : []),
+      ...(HISTORY_XXXII_IDS.has(characterId) ? [HISTORY_XXXII_DOCUMENT] : [])
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: characterId === 'maerwynn_solmere'
@@ -227,13 +230,16 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
           ? 'manuscript/character-development/chapters/23-ysabet-marlowe-the-silver-before-winter.md'
           : null,
     supplementalHistoryDocuments: [
+      ...(HISTORY_XXXII_IDS.has(characterId) ? [HISTORY_XXXII_DOCUMENT] : []),
       ...(HISTORY_XXXI_IDS.has(characterId) ? [HISTORY_XXXI_DOCUMENT] : []),
       ...(HISTORY_XXX_IDS.has(characterId) ? [HISTORY_XXX_DOCUMENT] : []),
       ...(HISTORY_XXIX_IDS.has(characterId) ? [HISTORY_XXIX_DOCUMENT] : []),
       ...(HISTORY_DOMAIN_XXIX_IDS.has(characterId) ? [HISTORY_DOMAIN_XXIX_DOCUMENT] : [])
     ],
-    supplementalHistoryDocument: HISTORY_XXXI_IDS.has(characterId)
-      ? HISTORY_XXXI_DOCUMENT
+    supplementalHistoryDocument: HISTORY_XXXII_IDS.has(characterId)
+      ? HISTORY_XXXII_DOCUMENT
+      : HISTORY_XXXI_IDS.has(characterId)
+        ? HISTORY_XXXI_DOCUMENT
       : HISTORY_XXX_IDS.has(characterId)
         ? HISTORY_XXX_DOCUMENT
       : HISTORY_XXIX_IDS.has(characterId)

@@ -350,3 +350,20 @@ Supporting family members remain authorial relatives, not active NPCs. They rece
 ### Continuity boundaries for the new edges
 
 These are literary foundations, not initial relationship deltas. No character receives automatic memory of another viewpoint's private thoughts. The Domain petition does not grant Aveline judicial authority or let Halric dictate policy. Dorrik does not control engineering certification; Tavian does not command guild production. Berric Kest retains Grey Pennon's command and final contract authority; Deren remains a verifier and recommender. Kerran's private copy remains unknown until a credible disclosure path exists.
+
+
+## Supplementary relationship foundations — Story Cycle XXXII
+
+The six scenes deepen existing court relationships. These are authorial historical contexts, not runtime relationship changes.
+
+| Relationship | Added dramatic foundation | Pressure and distinction | Boundary |
+|---|---|---|---|
+| Isolde Valemont ↔ Elenora Valemont | Two royal women carry different forms of continuity: incumbent government and the memory/protection of the late King's household. | Isolde can recognise Elenora's maternal fear while resenting the control it can exercise; Elenora can respect Isolde's competence while fearing her own political displacement. | Rivalry is not automatic hatred, conspiracy or betrayal. Neither woman gains the other's private thoughts. |
+| Elenora Valemont ↔ Edric Aldricson | Their genuine mother-son attachment is placed beside Edric's need to choose his own counsel. | Elenora's protective instinct may be mixed with fear of becoming irrelevant; Edric can love her while refusing to let her decide every audience. | Elenora never betrays his hereditary claim. No automatic reconciliation or relationship-score change. |
+| Isolde Valemont ↔ Edric Aldricson | Incumbent authority and hereditary claim remain politically opposed, while each can recognise the other's actual responsibilities. | Acknowledgement is not allegiance; courteous conduct is not a constitutional concession. | No secret compact, testament authentication, vote or succession outcome. |
+| Isolde Valemont ↔ Maerwynn Solmere | The Queen's control of the royal household meets a rival claimant's insistence on accurate naming and fair process. | Isolde may respect Maerwynn's restraint without accepting her claim; Maerwynn may respect ceremony without mistaking it for recognition. | No alliance, endorsement, Elector commitment or authenticated charter. |
+| Maerwynn Solmere ↔ Edric Aldricson | Two claimants recognise the pressure of being treated as a public claim before being heard as a person. | Shared experience does not create friendship or common legal standing. | No pact, romantic connection, shared strategy or change in either claim. |
+| Mirena Vaust ↔ Isolde Valemont | The Queen needs intelligence that is useful without becoming a substitute for judgement. | Mirena's desire to be indispensable can conflict with her duty to preserve source limits; Isolde may be frustrated by qualified answers while needing them. | No source identity exposed; no automatic trust/loyalty delta or private knowledge transfer. |
+| Othric Pell ↔ Isolde / Elenora / Edric / Maerwynn | Othric's ceremonial work affects how each person is received and how the room's status can be interpreted. | His office shapes access and precedence but does not determine law, intelligence, succession or the merits of a claim. | No independent authority beyond the established chamberlain remit. |
+
+**State rule:** All seven relationship dimensions remain unchanged unless a future campaign event supplies a credible occurrence, participant-specific interpretation, knowledge path, persistent memory and observable consequence. The scenes add history and dramatic pressure only.

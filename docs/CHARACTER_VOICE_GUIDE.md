@@ -342,3 +342,28 @@ These additions deepen the existing registry voices; they do not replace them.
 **Thought:** What handover did someone observe, what mark merely appears in the record, and what evidence is being kept outside custody? **Public:** Restrained and procedural. **Private:** Self-justification grows more elaborate when he delays a disclosure he knows may be required. **Disagreement:** Describes the custody gap without declaring guilt. **Avoid:** Letting another character intuit his private copy or resolving the player's future choice.
 
 These voices should pass the blind-dialogue test independently. None should default to the same polished maxim about evidence. Give them different sentence lengths, emotional defences, interruptions and imperfect habits.
+
+
+## Story Cycle XXXII — viewpoint-derived voice and subtext calibration
+
+These notes deepen the existing voices without replacing established dialogue profiles.
+
+### Queen Isolde Valemont
+**Attention:** What a room communicates, whether ceremony serves the office, and whether the people governed can distinguish continuity from possession. **Public:** measured and formally composed; she uses ceremony to give a conversation shape but does not need to turn every sentence into a proclamation. **Private:** more self-conscious about being remembered as a caretaker than she admits; can resent being read as temporary even when her own decisions contribute to that impression. **Avoid:** equating ambition with vanity or treating the incumbent office as proof that the succession question is settled.
+
+### Queen Dowager Elenora Valemont
+**Attention:** Who can reach Edric, who may influence him and whether protection has become a form of control. **Public:** dignified, watchful and maternal without being sentimental; she can make a polite question carry a firm boundary. **Private:** her fear of political irrelevance can disguise itself as concern for her son. She is capable of recognising the mixture without instantly overcoming it. **Avoid:** making her a secretly disloyal mother, a one-note manipulator or an automatic enemy of Isolde.
+
+### Prince Edric Aldricson
+**Attention:** Whether he is being heard as a person, a son or a claimant; he notices when other people answer the legal claim instead of the question he asked. **Public:** earnest and direct, with a restrained dry humour when the room permits it. **Private:** wants his father's confidence but resists inheriting every opinion along with the name. **Avoid:** making every line about the Last Testament, treating respect for a rival as surrender, or turning frustration with Elenora into rejection of her.
+
+### Lady Maerwynn Solmere
+**Attention:** Whether a courtesy has been mistaken for recognition, and whether a claim is being described more confidently than its evidence permits. **Public:** poised, exact and courteous without softening her ambition. **Private:** recognises that the archive she wants authenticated could become an instrument of her own authority. **Avoid:** making restraint passive, making every rival dishonest or granting her knowledge of another person's private motive.
+
+### Lady Mirena Vaust
+**Attention:** The boundary between observed conduct and the conclusion a report invites. **Public:** quiet and carefully qualified; her most useful answer may be the one that preserves what is not known. **Private:** dislikes being unnecessary and can be tempted to sound more conclusive than the source allows. **Avoid:** omniscience, source exposure, or the assumption that secrecy itself proves competence.
+
+### Lord Chamberlain Othric Pell
+**Attention:** The social meaning of rooms, chairs, introductions, waiting and precedence. **Public:** polished, courteous and lightly dry; a small joke can ease a room without weakening protocol. **Private:** sensitive to exclusion and to the way ceremonial mistakes can humiliate people who have little power to object. **Avoid:** turning protocol into law, intelligence or the power to decide who deserves a crown.
+
+**Blind dialogue check:** Remove speaker labels from an exchange among these six. Isolde should speak from the burden of office; Elenora from protective attachment and fear; Edric from filial longing and independent judgement; Maerwynn from ambition constrained by proof; Mirena from calibrated uncertainty; Othric from the human effect of protocol. If all six sound like polished archivists, rewrite the exchange.
