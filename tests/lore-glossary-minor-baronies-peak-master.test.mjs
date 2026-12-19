@@ -16,6 +16,8 @@ import {
   normalizeAllStoryCardsForGlossary,
   MINOR_BARONIES_AND_ORDERS,
   renderMinorBannerSvg,
+  renderSkirmishBannerIconSvg,
+  resolveGaramovDomainBannerStats,
   buildRealmStripTooltipData
 } from '../game/lore-glossary-utils.js';
 import {
@@ -126,6 +128,62 @@ test('Minor baronies and knightly orders provide 12 unique animated SVG banners 
 
   const majorTip = buildRealmStripTooltipData('ashen', { polityById });
   assert.ok(majorTip && majorTip.seat.includes('Aurevannis'), 'Ashen Empire capital must be Aurevannis');
+});
+
+test('Garamov Domain realm strip tooltip reports authoritative troop morale & weekly upkeep and animates skirmish banner icon on hover', () => {
+  const sim = new GameSimulation({ seed: 20260419 });
+  const polityById = new Map(POLITIES.map(p => [p.id, p]));
+
+  // 1. Day 1 canon baseline reconciles strictly with authoritative GameSimulation state
+  const day1Stats = resolveGaramovDomainBannerStats();
+  const simDay1Stats = resolveGaramovDomainBannerStats(sim.state);
+  const expectedWeeklyUpkeep = Math.round(
+    (sim.state.economy.spendingBreakdown.blackBanner + sim.state.economy.spendingBreakdown.domainForces) / 52
+  );
+  assert.equal(day1Stats.troopMoralePct, sim.state.logistics.blackBanner.morale);
+  assert.equal(day1Stats.troopMoralePct, 94);
+  assert.equal(day1Stats.weeklyUpkeepSM, expectedWeeklyUpkeep);
+  assert.equal(day1Stats.weeklyUpkeepSM, 1269);
+  assert.equal(day1Stats.weeklyUpkeepLabel, '1,269 SM/wk');
+  assert.equal(simDay1Stats.troopMoralePct, 94);
+  assert.equal(simDay1Stats.weeklyUpkeepSM, 1269);
+  assert.match(simDay1Stats.sourceLabel, /Live Autosave · Day 1/);
+
+  // 2. Live campaign changes (morale drop + called reservists) reflect dynamically in tooltip data
+  sim.state.meta.totalDaysElapsed = 11;
+  sim.state.logistics.blackBanner.morale = 78;
+  sim.state.logistics.domainForces.reservistsCalled = 1200;
+  const liveTip = buildRealmStripTooltipData('garamov_domain', { polityById, savedState: sim.state });
+  assert.ok(liveTip?.militaryStats, 'Garamov Domain tooltip must include militaryStats');
+  assert.equal(liveTip.militaryStats.troopMoralePct, 78);
+  assert.equal(liveTip.militaryStats.moraleBand, 'Steady');
+  assert.equal(liveTip.militaryStats.weeklyUpkeepSM, Math.round((40000 + 26000 + 1200 * 12) / 52));
+  assert.match(liveTip.militaryStats.weeklyUpkeepBreakdown, /Reservists/);
+  assert.match(liveTip.militaryStats.sourceLabel, /Day 12/);
+
+  // Non-Garamov entries do not fabricate Garamov-specific militaryStats
+  const otherTip = buildRealmStripTooltipData('veyrmark', { polityById, savedState: sim.state });
+  assert.equal(otherTip.militaryStats, undefined);
+
+  // 3. Skirmish banner icon SVG renders valid inline heraldic crossed-blades & war-pennon geometry
+  const garamovSpec = MINOR_BARONIES_AND_ORDERS.find(m => m.id === 'garamov_domain');
+  assert.equal(garamovSpec?.hasSkirmishBannerIcon, true);
+  const skirmishSvg = renderSkirmishBannerIconSvg(garamovSpec);
+  assert.match(skirmishSvg, /^<svg\b/);
+  assert.match(skirmishSvg, /realm-skirmish-banner-icon/);
+  assert.match(skirmishSvg, /skirmish-pennon-cloth/);
+  assert.match(skirmishSvg, /skirmish-blade-left/);
+  assert.match(skirmishSvg, /skirmish-blade-right/);
+  assert.match(skirmishSvg, /<\/svg>$/);
+
+  // 4. Landing page HTML/CSS wires hover/focus skirmish icon animations, reduced-motion guard, and tooltip stats
+  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  assert.match(html, /@keyframes garamovSkirmishBannerFlourish/);
+  assert.match(html, /@keyframes garamovSkirmishPennonWave/);
+  assert.match(html, /\.realm\[data-realm-inspect="garamov_domain"\]:hover \.realm-skirmish-badge/);
+  assert.match(html, /prefers-reduced-motion:reduce[\s\S]*garamov_domain"\]:hover \.realm-skirmish-badge/);
+  assert.match(html, /data-stat="troop-morale"[\s\S]*Troop Morale/);
+  assert.match(html, /data-stat="weekly-upkeep"[\s\S]*Weekly Upkeep/);
 });
 
 test('Peak Master unification: war declaration, occupation, dynamic depots, APPOINT_STEWARD, Settlement Hub, Legend, Annals, and Timelapse stay synchronized', () => {

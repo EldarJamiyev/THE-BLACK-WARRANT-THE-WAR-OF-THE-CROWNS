@@ -157,6 +157,6 @@ These are narrative relationship foundations. They do not seed trust, respect, a
 - The four histories are pre-campaign, third-person-limited supplements, not completed 10,001-word viewpoint chapters.
 - Family members named above are not added to the cognitive registry or given independent schedules, portraits, offices or dialogue.
 - Private family history is not automatically shared knowledge. A character may speak of their own past, but other NPCs learn it only through a credible conversation, message or record.
-- No relationship score, campaign memory, secret-holder list, election vote, contract, shipment, market ruling, verdict or military deployment changes because the reader encounters this volume.
+- No numeric relationship state changes, campaign memory, secret-holder list, election vote, contract, shipment, market ruling, verdict or military deployment changes because the reader encounters this volume.
 - The setting remains strictly non-supernatural. No new active faction or hidden conspiracy is introduced.
 - Existing canon and every unresolved campaign outcome remain in force.

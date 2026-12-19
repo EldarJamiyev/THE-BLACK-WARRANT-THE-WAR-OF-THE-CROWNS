@@ -5724,20 +5724,16 @@ body[data-view="seat"] .map-legend-widget {
   .stat-strip {
     flex: 0 1 auto;
     min-width: 0;
-    overflow: visible;
+    overflow: hidden;
     gap: 2px;
   }
   .hud-metric {
-    padding: 2px 3px;
+    padding: 2px 4px;
     min-width: 0;
     flex-shrink: 0;
   }
-  .hud-metric[data-tooltip-metric="epithet"] strong {
-    max-width: 92px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    display: block;
+  .hud-metric[data-tooltip-metric="epithet"] {
+    display: none;
   }
   .hud-metric small {
     font-size: 7px;
@@ -5749,7 +5745,7 @@ body[data-view="seat"] .map-legend-widget {
     flex-shrink: 0;
   }
   .alert-pill {
-    padding: 2px 4px;
+    padding: 2px 5px;
     font-size: 9px;
   }
   .topbar-clock-controls {
@@ -5758,13 +5754,13 @@ body[data-view="seat"] .map-legend-widget {
   }
   .hud-topbar .util-btn,
   .hud-topbar .speed-btn {
-    padding: 2px 3.5px;
+    padding: 2px 4px;
     min-width: 18px;
     font-size: 9px;
   }
   .hud-topbar .clock-readout {
     font-size: 9.2px;
-    max-width: 245px;
+    max-width: 268px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

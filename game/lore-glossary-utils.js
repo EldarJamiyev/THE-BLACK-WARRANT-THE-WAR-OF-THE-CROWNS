@@ -394,6 +394,9 @@ export const MINOR_BARONIES_AND_ORDERS = Object.freeze([
     field: '#141720',
     fieldInner: '#212736',
     trim: '#e4c57f',
+    hasSkirmishBannerIcon: true,
+    troopMoralePct: 94,
+    weeklyUpkeepSM: 1269,
     troopComposition: '200 active Black Banner central cadre at Blackthorne Keep (1,000 total sworn) + 700 Domain garrison wardens guarding 121 pillars & 31 watch stations.',
     dynasticHistory: 'House Garamov governs 18,240 km² and a 565.0 km closed frontier independently under the First Compact and Black Warrant; Grand Duchess Aliya Jamiyeva holds the Standing Regency Writ.',
     chargeSvg: '<path d="M18 13.5 L23 17.5 L21.8 25 L18 29.2 L14.2 25 L13 17.5 Z" fill="#e4c57f"/><path d="M18 16.5 V26.2 M15.2 20.5 H20.8" stroke="#141720" stroke-width="1.5" stroke-linecap="round"/>'
@@ -610,6 +613,101 @@ export const MINOR_BARONIES_AND_ORDERS = Object.freeze([
 ]);
 
 /**
+ * Authoritative Garamov Domain troop morale & weekly military upkeep readout.
+ * Reconciles with game/logistics.js (Day 1 Black Banner morale 94%) and
+ * game/economy.js (40,000 SM/yr Black Banner + 26,000 SM/yr Domain Security = 1,269 SM/wk,
+ * plus 12 SM/yr per mobilized emergency reservist), and dynamically reflects a saved
+ * campaign state when provided.
+ */
+export function resolveGaramovDomainBannerStats(savedState = null) {
+  const hasSavedMorale = Number.isFinite(Number(savedState?.logistics?.blackBanner?.morale));
+  const troopMoralePct = hasSavedMorale
+    ? Math.max(0, Math.min(100, Math.round(Number(savedState.logistics.blackBanner.morale))))
+    : 94;
+
+  const moraleBand = troopMoralePct >= 90
+    ? 'Resolute'
+    : troopMoralePct >= 75
+      ? 'Steady'
+      : troopMoralePct >= 55
+        ? 'Strained'
+        : 'Shaken';
+
+  const moraleState = troopMoralePct >= 80
+    ? 'high'
+    : troopMoralePct >= 55
+      ? 'warn'
+      : 'critical';
+
+  const spend = savedState?.economy?.spendingBreakdown || {};
+  const blackBannerAnnualSM = Number.isFinite(Number(spend.blackBanner)) ? Math.max(0, Number(spend.blackBanner)) : 40000;
+  const domainForcesAnnualSM = Number.isFinite(Number(spend.domainForces)) ? Math.max(0, Number(spend.domainForces)) : 26000;
+  const reservistsCalled = Number.isFinite(Number(savedState?.logistics?.domainForces?.reservistsCalled))
+    ? Math.max(0, Math.round(Number(savedState.logistics.domainForces.reservistsCalled)))
+    : 0;
+  const reservistAnnualSM = reservistsCalled * 12;
+
+  const blackBannerWeeklySM = Math.round(blackBannerAnnualSM / 52);
+  const domainForcesWeeklySM = Math.round(domainForcesAnnualSM / 52);
+  const reservistWeeklySM = Math.round(reservistAnnualSM / 52);
+  const weeklyUpkeepSM = Math.round((blackBannerAnnualSM + domainForcesAnnualSM + reservistAnnualSM) / 52);
+
+  const hasSavedState = Boolean(hasSavedMorale || Number.isFinite(Number(spend.blackBanner)));
+  const dayNum = hasSavedState ? Math.max(1, Math.round(Number(savedState?.meta?.totalDaysElapsed || 0)) + 1) : 1;
+
+  const breakdownParts = [
+    `${blackBannerWeeklySM.toLocaleString('en-US')} Banner`,
+    `${domainForcesWeeklySM.toLocaleString('en-US')} Garrison`
+  ];
+  if (reservistWeeklySM > 0) {
+    breakdownParts.push(`${reservistWeeklySM.toLocaleString('en-US')} Reservists`);
+  }
+
+  return {
+    troopMoralePct,
+    moraleBand,
+    moraleState,
+    troopMoraleLabel: `${troopMoralePct}% · ${moraleBand}`,
+    blackBannerWeeklySM,
+    domainForcesWeeklySM,
+    reservistWeeklySM,
+    weeklyUpkeepSM,
+    weeklyUpkeepLabel: `${weeklyUpkeepSM.toLocaleString('en-US')} SM/wk`,
+    weeklyUpkeepBreakdown: breakdownParts.join(' · '),
+    sourceLabel: hasSavedState ? `Live Autosave · Day ${dayNum}` : 'Day 1 Canon Baseline'
+  };
+}
+
+/**
+ * Render an inline heraldic skirmish banner icon SVG (crossed blades + swallowtail
+ * Black Banner war-pennon) for the Garamov Domain realm card in `.realm-strip`.
+ */
+export function renderSkirmishBannerIconSvg(spec = null) {
+  const trim = escapeHtmlText(spec?.trim || '#e4c57f');
+  const field = escapeHtmlText(spec?.field || '#141720');
+  return `
+    <svg class="realm-skirmish-banner-icon" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+      <circle cx="14" cy="14" r="12.6" fill="#0d111a" stroke="${trim}" stroke-opacity="0.72" stroke-width="1.15"/>
+      <g class="skirmish-blade-left">
+        <line x1="6.8" y1="21.2" x2="19.8" y2="7.4" stroke="#dde5ef" stroke-width="1.65" stroke-linecap="round"/>
+        <line x1="7.8" y1="17.1" x2="11.4" y2="20.7" stroke="${trim}" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <g class="skirmish-blade-right">
+        <line x1="21.2" y1="21.2" x2="8.2" y2="7.4" stroke="#c8d4e3" stroke-width="1.65" stroke-linecap="round"/>
+        <line x1="20.2" y1="17.1" x2="16.6" y2="20.7" stroke="${trim}" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <g class="skirmish-pennon-cloth">
+        <line x1="11.2" y1="5.2" x2="11.2" y2="22.8" stroke="${trim}" stroke-width="1.5" stroke-linecap="round"/>
+        <polygon points="11.2,4 12.7,6.3 11.2,7.3 9.7,6.3" fill="#f7e7be"/>
+        <path d="M11.6 7.4 L22.2 9.4 L19.1 12.1 L22.2 14.8 L11.6 16.6 Z" fill="${field}" stroke="${trim}" stroke-width="1.1" stroke-linejoin="round"/>
+        <path d="M12.4 9.5 L19.6 10.7 L17.4 12.1 L19.6 13.5 L12.4 14.6 Z" fill="#9a2f32" opacity="0.82"/>
+        <polygon points="15.4,10.7 16.8,12.1 15.4,13.5 14,12.1" fill="#f5de9c"/>
+      </g>
+    </svg>
+  `.trim();
+}
+
+/**
  * Render an animated medieval hanging banner SVG crest for a minor barony or knightly order.
  */
 export function renderMinorBannerSvg(spec) {
@@ -633,9 +731,12 @@ export function renderMinorBannerSvg(spec) {
  * Resolve rich interactive tooltip inspection metadata for any button in `.realm-strip`
  * (covers both the 8 major empires and all 12 minor baronies & knightly orders).
  */
-export function buildRealmStripTooltipData(id, { polityById = new Map(), factionLore = {}, crestCharges = {} } = {}) {
+export function buildRealmStripTooltipData(id, { polityById = new Map(), factionLore = {}, crestCharges = {}, savedState = null } = {}) {
   const minor = MINOR_BARONIES_AND_ORDERS.find(m => m.id === id);
   if (minor) {
+    const militaryStats = minor.id === 'garamov_domain'
+      ? resolveGaramovDomainBannerStats(savedState)
+      : null;
     return {
       id: minor.id,
       name: minor.name,
@@ -645,6 +746,7 @@ export function buildRealmStripTooltipData(id, { polityById = new Map(), faction
       leader: minor.leaderName,
       troopComposition: minor.troopComposition,
       dynasticHistory: minor.dynasticHistory,
+      ...(militaryStats ? { militaryStats } : {}),
       actionHint: minor.factionTriggerId
         ? 'Click to open full Faction Dossier'
         : 'Click to inspect canonical entry in Lore Glossary'

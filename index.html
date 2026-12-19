@@ -67,6 +67,34 @@
       0%,100%{transform:translateY(-2.5px) scale(1.09) rotate(-2.4deg) skewX(-1.1deg)}
       50%{transform:translateY(-4px) scale(1.12) rotate(2.6deg) skewX(1.2deg)}
     }
+    .realm-skirmish-badge{position:absolute;top:6px;right:6px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;pointer-events:none;transform-origin:50% 50%;transition:transform 220ms cubic-bezier(.22,1,.36,1),filter 220ms ease,opacity 180ms ease;will-change:transform,filter}
+    .realm-skirmish-banner-icon{width:24px;height:24px;display:block;overflow:visible;filter:drop-shadow(0 2px 5px rgba(0,0,0,.62));transform-origin:50% 50%;transition:transform 220ms cubic-bezier(.22,1,.36,1),filter 220ms ease;will-change:transform,filter}
+    .realm-skirmish-banner-icon .skirmish-pennon-cloth{transform-box:fill-box;transform-origin:15% 45%;will-change:transform}
+    .realm-skirmish-banner-icon .skirmish-blade-left,.realm-skirmish-banner-icon .skirmish-blade-right{transform-box:fill-box;transform-origin:50% 50%;will-change:transform}
+    .realm[data-realm-inspect="garamov_domain"]:hover .realm-skirmish-badge,.realm[data-realm-inspect="garamov_domain"]:focus-visible .realm-skirmish-badge{animation:garamovSkirmishBannerFlourish 1.35s cubic-bezier(.37,0,.63,1) infinite}
+    .realm[data-realm-inspect="garamov_domain"]:hover .realm-skirmish-banner-icon,.realm[data-realm-inspect="garamov_domain"]:focus-visible .realm-skirmish-banner-icon{filter:drop-shadow(0 0 8px rgba(244,213,132,.85)) drop-shadow(0 3px 8px rgba(154,47,50,.55))}
+    .realm[data-realm-inspect="garamov_domain"]:hover .skirmish-pennon-cloth,.realm[data-realm-inspect="garamov_domain"]:focus-visible .skirmish-pennon-cloth{animation:garamovSkirmishPennonWave 0.95s ease-in-out infinite}
+    .realm[data-realm-inspect="garamov_domain"]:hover .skirmish-blade-left,.realm[data-realm-inspect="garamov_domain"]:focus-visible .skirmish-blade-left{animation:garamovSkirmishBladeLeftClash 1.15s ease-in-out infinite}
+    .realm[data-realm-inspect="garamov_domain"]:hover .skirmish-blade-right,.realm[data-realm-inspect="garamov_domain"]:focus-visible .skirmish-blade-right{animation:garamovSkirmishBladeRightClash 1.15s ease-in-out infinite}
+    @keyframes garamovSkirmishBannerFlourish{
+      0%,100%{transform:translateY(-1px) scale(1.12) rotate(-4deg)}
+      35%{transform:translateY(-3px) scale(1.22) rotate(5deg)}
+      70%{transform:translateY(-1.5px) scale(1.16) rotate(-2deg)}
+    }
+    @keyframes garamovSkirmishPennonWave{
+      0%,100%{transform:rotate(-3deg) skewX(-4deg)}
+      50%{transform:rotate(4deg) skewX(6deg)}
+    }
+    @keyframes garamovSkirmishBladeLeftClash{
+      0%,100%{transform:rotate(0deg) scale(1)}
+      40%{transform:rotate(-6deg) scale(1.05)}
+      65%{transform:rotate(3deg) scale(1.02)}
+    }
+    @keyframes garamovSkirmishBladeRightClash{
+      0%,100%{transform:rotate(0deg) scale(1)}
+      40%{transform:rotate(6deg) scale(1.05)}
+      65%{transform:rotate(-3deg) scale(1.02)}
+    }
     .realm b{display:block;font:600 14.5px var(--font-display,Georgia,"Times New Roman",serif);color:#f1dfb2;transition:color 160ms ease}
     .realm--minor b{font-size:13.2px}
     .realm:hover b{color:#fbf0d0}
@@ -74,6 +102,15 @@
     .realm-strip-tooltip{position:fixed;z-index:96;width:min(360px,calc(100vw - 24px));padding:12px 14px;border:1px solid #d4b36ec4;border-radius:8px;background:linear-gradient(160deg,#171b27fc,#0c0f16fc);box-shadow:0 20px 50px rgba(0,0,0,.88),0 0 20px rgba(212,179,110,.2);color:var(--ink);font-size:12px;line-height:1.48;pointer-events:none;opacity:0;transform:translateY(4px) scale(.98);transition:opacity 140ms ease,transform 140ms cubic-bezier(.22,1,.36,1)}
     .realm-strip-tooltip.visible{opacity:1;transform:translateY(0) scale(1)}
     .realm-strip-tooltip-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:11px;color:#d8c89e}
+    .realm-strip-tooltip-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;padding:7px 9px;border:1px solid rgba(212,179,110,.34);border-radius:6px;background:linear-gradient(180deg,rgba(22,27,39,.94),rgba(13,17,25,.96));font-variant-numeric:tabular-nums}
+    .realm-strip-stat-cell{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .realm-strip-stat-label{font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:#cbb98c;font-weight:700}
+    .realm-strip-stat-value{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:750;color:#f6e6be;line-height:1.2}
+    .realm-strip-stat-value.is-high{color:#9de3b3}
+    .realm-strip-stat-value.is-warn{color:#f2c97d}
+    .realm-strip-stat-value.is-critical{color:#ef8e8e}
+    .realm-strip-stat-dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:currentColor}
+    .realm-strip-stat-sub{font-size:10px;color:#b8b2a6;line-height:1.25}
     .realm-strip-tooltip-hint{margin-top:8px;padding-top:6px;border-top:1px solid rgba(212,179,110,.22);font-size:10.8px;color:#e5c67d;font-weight:600}
     .rule{height:1px;background:linear-gradient(90deg,transparent,#d4b36e70,transparent);margin:20px 0}
     .meta{display:flex;flex-wrap:wrap;gap:9px;color:var(--muted);font-size:11px}
@@ -451,8 +488,8 @@
     .codex-reader-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
 
     @media (prefers-reduced-motion:reduce){
-      .sigil,.sigil:hover,.sigil:focus-visible,.realm:hover,.realm:focus-visible,.realm-banner-svg,.rival-crest-card:hover,.rival-crest-card:focus-visible,.rival-coa-svg,.rival-coa-sheen,.faction-crest-wrap:hover,.faction-crest-wrap:focus-visible{animation:none}
-      .sigil,.realm,.realm-banner-svg,.rival-crest-card,.rival-badge-pin,.faction-choice,.lore-drawer,.codex-drawer,.codex-backdrop,a.primary,a.secondary,.btn-secondary,.btn-glossary-toggle,.btn-codex-header{transition:none}
+      .sigil,.sigil:hover,.sigil:focus-visible,.realm:hover,.realm:focus-visible,.realm-banner-svg,.realm[data-realm-inspect="garamov_domain"]:hover .realm-skirmish-badge,.realm[data-realm-inspect="garamov_domain"]:focus-visible .realm-skirmish-badge,.realm[data-realm-inspect="garamov_domain"]:hover .skirmish-pennon-cloth,.realm[data-realm-inspect="garamov_domain"]:focus-visible .skirmish-pennon-cloth,.realm[data-realm-inspect="garamov_domain"]:hover .skirmish-blade-left,.realm[data-realm-inspect="garamov_domain"]:focus-visible .skirmish-blade-left,.realm[data-realm-inspect="garamov_domain"]:hover .skirmish-blade-right,.realm[data-realm-inspect="garamov_domain"]:focus-visible .skirmish-blade-right,.rival-crest-card:hover,.rival-crest-card:focus-visible,.rival-coa-svg,.rival-coa-sheen,.faction-crest-wrap:hover,.faction-crest-wrap:focus-visible{animation:none}
+      .sigil,.realm,.realm-banner-svg,.realm-skirmish-badge,.realm-skirmish-banner-icon,.rival-crest-card,.rival-badge-pin,.faction-choice,.lore-drawer,.codex-drawer,.codex-backdrop,a.primary,a.secondary,.btn-secondary,.btn-glossary-toggle,.btn-codex-header{transition:none}
     }
     @media(max-width:860px){
       .wc-columns,.wc-grid{grid-template-columns:1fr}
@@ -868,6 +905,7 @@
       normalizeAllStoryCardsForGlossary,
       MINOR_BARONIES_AND_ORDERS,
       renderMinorBannerSvg,
+      renderSkirmishBannerIconSvg,
       buildRealmStripTooltipData
     } from './game/lore-glossary-utils.js';
     import {
@@ -2218,17 +2256,21 @@
       }
     }
 
+    let latestAutosaveState = null;
+
     // Hydrate all remaining minor baronies & knightly orders with animated heraldic banners inside .realm-strip
     if (realmStripEl) {
       const minorFragment = document.createElement('template');
       minorFragment.innerHTML = MINOR_BARONIES_AND_ORDERS.map(spec => `
         <button
           type="button"
-          class="realm realm--minor"
+          class="realm realm--minor${spec.hasSkirmishBannerIcon ? ' realm--garamov-domain' : ''}"
           style="--faction-color:${escapeHtml(spec.trim || '#d4b36e')};--faction-glow:${escapeHtml(spec.accent || '#f5e4b8')}"
           data-realm-inspect="${escapeHtml(spec.id)}"
+          ${spec.hasSkirmishBannerIcon ? 'data-skirmish-banner="true"' : ''}
           ${spec.factionTriggerId ? `data-faction-trigger="${escapeHtml(spec.factionTriggerId)}"` : `data-lore-trigger="${escapeHtml(spec.loreEntryId)}"`}
           aria-label="${escapeHtml(spec.name)} — ${escapeHtml(spec.kind)} (${escapeHtml(spec.seatName)})">
+          ${spec.hasSkirmishBannerIcon ? `<span class="realm-skirmish-badge" aria-hidden="true">${renderSkirmishBannerIconSvg(spec)}</span>` : ''}
           ${renderMinorBannerSvg(spec)}
           <b>${escapeHtml(spec.shortTitle)}</b>
           <small>${escapeHtml(spec.subtitle)}</small>
@@ -2249,9 +2291,28 @@
       const tip = buildRealmStripTooltipData(key, {
         polityById,
         factionLore: FACTION_DOSSIER_LORE,
-        crestCharges: HERALDIC_CREST_CHARGES
+        crestCharges: HERALDIC_CREST_CHARGES,
+        savedState: latestAutosaveState
       });
       if (!tip) return;
+      const statsHtml = tip.militaryStats
+        ? `
+        <div class="realm-strip-tooltip-stats" data-tooltip-stats="garamov_domain">
+          <div class="realm-strip-stat-cell" data-stat="troop-morale">
+            <span class="realm-strip-stat-label">Troop Morale</span>
+            <strong class="realm-strip-stat-value is-${escapeHtml(tip.militaryStats.moraleState)}">
+              <span class="realm-strip-stat-dot" aria-hidden="true"></span>
+              ${escapeHtml(tip.militaryStats.troopMoraleLabel)}
+            </strong>
+            <span class="realm-strip-stat-sub">${escapeHtml(tip.militaryStats.sourceLabel)}</span>
+          </div>
+          <div class="realm-strip-stat-cell" data-stat="weekly-upkeep">
+            <span class="realm-strip-stat-label">Weekly Upkeep</span>
+            <strong class="realm-strip-stat-value">${escapeHtml(tip.militaryStats.weeklyUpkeepLabel)}</strong>
+            <span class="realm-strip-stat-sub">${escapeHtml(tip.militaryStats.weeklyUpkeepBreakdown)}</span>
+          </div>
+        </div>`
+        : '';
       realmStripTooltipEl.innerHTML = `
         <div class="crest-tooltip-head">
           <strong>${escapeHtml(tip.name)}</strong>
@@ -2262,6 +2323,7 @@
           <span>·</span>
           <span><strong>Seat:</strong> ${escapeHtml(tip.seat)}</span>
         </div>
+        ${statsHtml}
         <div class="crest-tooltip-block">
           <em>Standing Force &amp; Composition</em>
           <p>${escapeHtml(tip.troopComposition)}</p>
@@ -2810,10 +2872,12 @@
       try {
         const rec = await loadLatestAutosave();
         if (rec?.ok && rec.state) {
+          latestAutosaveState = rec.state;
           const day = (rec.state.meta?.totalDaysElapsed || 0) + 1;
           const locName = rec.locationName || rec.state.logistics?.playerParty?.locationName || 'Blackthorne Keep';
           quickLoadBtn.title = `Restore Day ${day} autosave at ${locName} (${rec.backend || 'localStorage'})`;
         } else {
+          latestAutosaveState = null;
           quickLoadBtn.title = 'Instantly restore the latest campaign autosave from local storage';
         }
       } catch {}
