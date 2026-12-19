@@ -19,7 +19,9 @@
  */
 
 import { POLITIES, CANON_SETTLEMENTS } from './canon-data.js';
-import { GAZETTEER_ROUTES } from './world-gazetteer.js';
+import { GAZETTEER_ROUTES, GAZETTEER_ROUTE_NETWORKS } from './world-gazetteer.js';
+
+const MINOR_PATH_NETWORK = GAZETTEER_ROUTE_NETWORKS.find(network => network.id === 'borderland_minor_paths');
 import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
@@ -1374,6 +1376,7 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
       corridorType: terrainMeta.tier === 'sea' ? 'maritime_local' : terrainMeta.tier === 'river' ? 'river_local' : roadHierarchy === 'regional' ? 'regional_county' : 'local_parish',
       tier: terrainMeta.tier,
       roadHierarchy,
+      ...(roadHierarchy === 'local' && MINOR_PATH_NETWORK ? { routeNetworkIds: [MINOR_PATH_NETWORK.id], supportedRouteKinds: [...MINOR_PATH_NETWORK.routeKinds] } : {}),
       distanceKm,
       baseMovementCost: terrainMeta.baseMovementCost,
       winterPenalty: terrainMeta.winterPenalty,
