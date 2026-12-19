@@ -44,7 +44,6 @@ const STORY_CYCLE_FILES = Object.freeze({
 const MAIN_STORY_CYCLE_FILE = 'manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md';
 
 const ROWS = {
-  korvin_varga: ['deep_reach','Deep Reach administration, institutional secrecy, family distance and the limits of operational power.','Treat Korvin as a cautious, exact administrator whose loyalty to Eldar rests on respect for accountable authority, not affection or flattery. Distinguish the Five Measures by their existing remits and conflicting institutional incentives. Keep survey knowledge finite, operational authority subordinate, and authorial family history outside shared NPC knowledge.'],
   aveline_dorr: ['domain','Community representation, local legitimacy and a mandate that must be renewed through real hearings.','Let Aveline challenge policy without claiming unanimity or sovereign veto; petitions create questions, not findings. Keep the Seven Hearths distinct from the High Court.'],
   halric_sorne: ['domain','Judicial independence, evidentiary discipline and the human cost of delay.','Keep allegation, admissible evidence, finding and remedy separate. The First Justiciar does not command the sovereign or Banner; rulings must follow jurisdiction and evidence.'],
   dorrik_vask: ['domain','Industrial capacity, mine safety, guild consent and the tension between military supply and civilian contracts.','Distinguish reserve, inspected safe output, promised production and delivered goods. Dorrik cannot commandeer mines or grant unlimited output.'],
@@ -264,7 +263,26 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
 export const EXPANDED_CHARACTER_JOURNEY_IDS = ALL_IDS;
 export const EXPANDED_CHARACTER_JOURNEYS = JOURNEYS;
 
+const SUPPLEMENTAL_JOURNEYS = Object.freeze({
+  korvin_varga: Object.freeze({
+    characterId: 'korvin_varga',
+    document: 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md',
+    foundationDocument: 'docs/DEEP_REACH_EXPANSION.md',
+    campaignDocument: CAMPAIGN_STORY_FILE,
+    relationshipDocument: RELATIONSHIP_STORY_FILE,
+    storyCycleDocument: 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md',
+    supplementalStoryCycleDocuments: ['manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md'],
+    mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
+    biographicalManuscriptDocument: null,
+    supplementalHistoryDocuments: ['manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md'],
+    supplementalHistoryDocument: 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md',
+    dossierSummary: 'Deep Reach administration, institutional secrecy, family distance and the limits of operational power.',
+    runtimeGuidance: 'Treat Korvin as a cautious, exact administrator whose loyalty to Eldar rests on respect for accountable authority, not affection or flattery. Distinguish the Five Measures by their existing remits and conflicting institutional incentives. Keep survey knowledge finite, operational authority subordinate, and authorial family history outside shared NPC knowledge.'
+  })
+});
+
 export function getExpandedCharacterJourney(characterId) {
-  const journey = JOURNEYS[String(characterId || '')];
+  const id = String(characterId || '');
+  const journey = JOURNEYS[id] || SUPPLEMENTAL_JOURNEYS[id];
   return journey ? { ...journey } : null;
 }
