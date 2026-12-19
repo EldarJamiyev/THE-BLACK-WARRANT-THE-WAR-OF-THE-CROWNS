@@ -20,7 +20,7 @@
     "fetch:pbr": "python scripts/fetch-cc0-pbr.py",
     "fetch:cc0-assets": "node scripts/fetch-cc0-assets.mjs",
     "fetch:sketchfab": "node scripts/fetch-sketchfab-models.mjs",
-    "bake:8k": "\"C:/Program Files/Blender Foundation/Blender 5.3/blender.exe\" --background --python-exit-code 1 --python scripts/universal_8k_pipeline.py --",
+    "bake:8k": "node scripts/run-blender-bake.mjs",
     "verify:3d": "node scripts/verify-3d-assets.mjs",
     "release:check": "node scripts/release-preflight.mjs",
     "package:static": "node scripts/package-static-dist.mjs",
