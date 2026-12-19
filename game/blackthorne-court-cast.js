@@ -285,7 +285,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
     publicStance: 'Keeps familiar household routines running and assists with practical arrangements and discreet domestic matters.',
     hiddenThought: 'A small duty done at the right hour can prevent a larger embarrassment before anyone sees it.',
     socialGroupId: 'blackthorne_keep_ladies',
-    officeBoundaries: 'Nella is a senior attendant, not a spymaster or an authority over the whole household. She does not access private correspondence or chambers without permission, create staff headcounts, override the Seneschal or Castellan, or treat gossip as verified fact.',
+    officeBoundaries: 'Nella is a senior attendant, not a spymaster or an authority over the whole household. She does not access private correspondence or chambers without permission, create staff headcounts, override Garran Holt's authority as Castellan and Chief Steward, displace Aliya and Serella's authority over their own attendants, or treat gossip as verified fact.',
     initialRelation: { trust: 76, standing: 74, deterrence: 4, respect: 78, loyalty: 88, affection: 16, fear: 1, resentment: 2 }
   },
   {

@@ -128,6 +128,11 @@ test('the Ladies of Blackthorne Keep are three distinct, individually playable h
     assert.ok(member.officeBoundaries);
   }
 
+  const nella = CHARACTER_BY_ID_MAP.get('nella_reed');
+  assert.equal(nella.role, 'senior_household_attendant');
+  assert.equal(nella.title, 'The Quiet Routine · Senior Household Attendant');
+  assert.match(nella.officeBoundaries, /Garran Holt's authority as Castellan and Chief Steward/i);
+
   const evelyne = CHARACTER_BY_ID_MAP.get('evelyne_marcell');
   assert.equal(evelyne.age, 18);
   assert.match(evelyne.officeBoundaries, /not an automatic romantic partner/i);
