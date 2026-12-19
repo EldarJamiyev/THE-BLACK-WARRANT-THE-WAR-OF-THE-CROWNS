@@ -3,8 +3,8 @@ import { GARAMOV_FOUR_VOICE_PROFILES, GARAMOV_FOUR_CONFLICTING_OBLIGATIONS, GARA
 import { BLACKTHORNE_COURT_VOICE_PROFILES, BLACKTHORNE_COURT_CONFLICTING_OBLIGATIONS, BLACKTHORNE_COURT_NAMED_CHARACTER_SCHEDULES } from './blackthorne-court-cast.js';
 
 /**
- * Module 5.1B: Authoritative 116-Character Cognitive Identity & Capability Registry
- * Unifies all 104 Canonical Characters + 12 Regional Leaders (116 total, zero overlap),
+ * Module 5.1B: Authoritative 135-Character Cognitive Identity & Capability Registry
+ * Unifies all 123 Canonical Characters + 12 Regional Leaders (135 total, zero overlap),
  * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
  * rivalries, secrets, and hourly district schedules.
  */
@@ -2786,7 +2786,7 @@ export function buildIndividualCharacterSchedule(character, custom = {}, cogniti
 }
 
 /**
- * Synthesize a complete 24-trait identity profile for any of the 116 cognitive NPCs.
+ * Synthesize a complete 24-trait identity profile for any of the 135 cognitive NPCs.
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;
