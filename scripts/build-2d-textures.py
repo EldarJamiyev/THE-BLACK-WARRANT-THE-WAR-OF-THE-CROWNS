@@ -106,15 +106,14 @@ def main() -> int:
     manifest = {
         "version": "4.0.0",
         "generator": "scripts/build-2d-textures.py",
-        "colorSpace": "sRGB albedo; OpenGL tangent normals used only for baked NW micro-relief",
+        "colorSpace": "sRGB albedo masters; tangent-space normal maps remain Non-Color source data in the local cache",
         "masterResolutionPx": MASTER_SIZE,
         "runtimeResolutionPx": RUNTIME_SIZE,
         "credit": "Surface textures: Poly Haven, CC0 1.0 Universal. See pbr-sources.json for asset IDs and source URLs.",
         "textures": json.loads((ROOT / "assets" / "textures" / "manifest.json").read_text(encoding="utf-8"))["textures"],
-        "microTextures": {},
+        "microTextures": json.loads((ROOT / "assets" / "textures" / "manifest.json").read_text(encoding="utf-8")).get("microTextures", {}),
         "masters": {},
     }
-    output_map: dict[str, np.ndarray] = {}
 
     for role, spec in MATERIALS.items():
         diffuse_path = files[role].get("diff")
@@ -123,8 +122,9 @@ def main() -> int:
             raise ValueError(f"{role} needs both a diffuse and OpenGL normal map")
         diff = load_rgb(diffuse_path)
         normal = load_rgb(normal_path)
-        graded = grade(diff, spec["sat"], spec["tint"])
-        master = resize_rgb(np.round(graded * 255).astype(np.uint8), MASTER_SIZE)
+        # Preserve the source scan as the master. Runtime color grading belongs in a
+        # separately reviewed game texture, never in the provenance master.
+        master = resize_rgb(diff, MASTER_SIZE)
         slug = spec["asset"]
         master_rel = pathlib.Path("masters") / f"{slug}-4k.webp"
         encode_webp(master, stage / master_rel, 95)
@@ -139,59 +139,11 @@ def main() -> int:
             "format": "WebP",
         }
 
-        # Bake restrained NW directional relief in linear light from the scanned normal map.
-        diff_small = resize_rgb(diff, RUNTIME_SIZE).astype(np.float32) / 255.0
-        normal_small = resize_rgb(normal, RUNTIME_SIZE).astype(np.float32) / 255.0
-        normal_vec = normal_small * 2.0 - 1.0
-        normal_vec /= np.maximum(np.linalg.norm(normal_vec, axis=2, keepdims=True), 1e-5)
-        nw = (-normal_vec[..., 0] * 0.7071 + normal_vec[..., 1] * 0.7071)
-        linear = to_linear(grade(np.round(diff_small * 255).astype(np.uint8), spec["sat"], spec["tint"]))
-        shaded = np.clip(linear * (1.0 + nw[..., None] * 0.12), 0.0, 1.0)
-        runtime = np.round(np.clip(to_srgb(shaded), 0, 1) * 255).astype(np.uint8)
-        output_map[role] = runtime
-        micro_rel = pathlib.Path("micro") / f"{spec['micro']}.webp"
-        encode_webp(runtime, stage / micro_rel, 92)
-        manifest["microTextures"][spec["micro"]] = {
-            "path": f"assets/textures/{micro_rel.as_posix()}",
-            "width": RUNTIME_SIZE,
-            "height": RUNTIME_SIZE,
-            "sourceAssetId": spec["asset"],
-            "sourceUrl": source_manifest["assets"][role]["sourceUrl"],
-            "license": "CC0 1.0 Universal",
-            "sourceMaps": ["diff", "nor_gl"],
-            "normalInterpretation": "Non-Color OpenGL tangent-space normal; baked as subtle NW diffuse relief",
-            "edgeDelta": round(edge_delta(runtime), 5),
-            "format": "WebP",
-        }
-
-    # Replace only the three broad terrain surfaces with matching scanned albedo; retain the
-    # existing parchment, ocean, and forest canopy cartographic treatments.
-    macro_roles = {"alpine-snow": "alpine_snow", "blackfen-marsh": "marsh_mud", "basalt-masonry": "stone_wall"}
-    root_manifest = json.loads((ROOT / "assets" / "textures" / "manifest.json").read_text(encoding="utf-8"))
-    for texture_id, source_role in macro_roles.items():
-        if source_role in output_map:
-            source = output_map[source_role]
-            source_asset = MATERIALS[source_role]["asset"]
-            source_url = source_manifest["assets"][source_role]["sourceUrl"]
-        else:
-            stone = load_rgb(CACHE / "ashlar_stone" / "diff.png")
-            stone = grade(stone, 0.72, (0.94, 0.97, 1.03))
-            source = resize_rgb(np.round(stone * 255).astype(np.uint8), RUNTIME_SIZE)
-            source_asset = "stone_wall"
-            source_url = json.loads((CACHE / "manifest.json").read_text(encoding="utf-8"))["assets"]["ashlar_stone"]["sourceUrl"]
-        stem = stage / texture_id
-        Image.fromarray(source, mode="RGB").save(stem.with_suffix(".png"), "PNG", optimize=True)
-        Image.fromarray(source, mode="RGB").save(stem.with_suffix(".webp"), "WEBP", quality=92, method=6, exact=True)
-        prior = root_manifest["textures"][texture_id]
-        manifest["textures"][texture_id] = {
-            **prior,
-            "width": RUNTIME_SIZE,
-            "height": RUNTIME_SIZE,
-            "source": "polyhaven_cc0_pbr",
-            "sourceAssetId": source_asset,
-            "sourceUrl": source_url,
-            "license": "CC0 1.0 Universal",
-            "master": f"assets/textures/masters/{source_asset}-4k.webp",
+        manifest["masters"][slug]["normalMap"] = {
+            "cachePath": source_manifest["assets"][role]["maps"]["nor_gl"]["path"],
+            "interpretation": "Non-Color, OpenGL tangent-space normal",
+            "sourceUrl": source_manifest["assets"][role]["maps"]["nor_gl"]["url"],
+            "resolution": source_manifest["assets"][role]["maps"]["nor_gl"]["resolution"],
         }
 
     # Include the already acquired stone, roofing, and timber sources as clean 4K masters.
@@ -216,6 +168,11 @@ def main() -> int:
             "format": "WebP",
         }
 
+    # Keep repository paths distinct from local cache paths in checked-in provenance.
+    for record in source_manifest["assets"].values():
+        for map_record in record.get("maps", {}).values():
+            map_record["cachePath"] = map_record.pop("path")
+    source_manifest["cacheRoot"] = "scratch/pbr-cache (override with BW_PBR_CACHE)"
     manifest_path = stage / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (stage / "pbr-sources.json").write_text(json.dumps(source_manifest, indent=2) + "\n", encoding="utf-8")
@@ -235,7 +192,7 @@ def main() -> int:
             shutil.copy2(path, temp_path)
             temp_path.replace(dest)
 
-    print(f"Staged {len(manifest['masters'])} 4K material masters and {len(manifest['microTextures'])} 1024px micro textures at {stage}")
+    print(f"Staged {len(manifest['masters'])} 4K material masters; existing runtime textures are preserved at {stage}")
     print("Applied to assets/textures" if args.apply else "No project files changed; inspect staging, then rerun with --apply")
     return 0
 
