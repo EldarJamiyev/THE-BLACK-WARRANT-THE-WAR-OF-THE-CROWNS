@@ -196,12 +196,21 @@ export function buildCharacterDossierNarrative(input = {}) {
           : role === 'ruler'
             ? 'The burdens described here do not make this ruler omnipotent. Administrative orders require officers, records, transport, money, local compliance and time; the realm’s future is not fixed by the ruler’s title.'
             : 'This portrait distinguishes the character’s established public remit from the possibilities that may emerge when the campaign places that remit under pressure.';
+  const characterSpecificCanon = character.id === 'eldar_garamov'
+    ? 'Eldar Garamov is the setting’s singular absolute peak-human standard: his honour, judgement, courage, discipline, leadership and relevant physical and martial capabilities remain at the human ceiling. This is a statement of extraordinary human excellence, never magic, immortality, omniscience or immunity to time, injury, law, terrain, supply or consequence.'
+    : character.id === 'togrul_garamov'
+      ? 'Toğrul is Eldar’s younger full brother and personal household champion. His directed personal loyalty to Eldar is immutable at 100/100, but he is not a Black Banner sworn member, officer or commander and is not counted in the Banner’s 1,000 sworn strength. His formidable violence remains human, bounded by injury, fatigue, terrain and judgement.'
+      : character.id === 'aliya_jamiyeva'
+        ? 'Aliya remains an independent person and co-protagonist with her own name, civil judgement and authority. Her Standing Regency Writ concerns civil continuity; it does not grant military command or erase Eldar’s separate command charter.'
+        : character.id === 'korvin_varga'
+          ? 'Korvin Varga’s established remit is tied to the Deep Reach and its concealed extraction and brokerage networks. The Frost-Ledger may be described through known offices and operations, but unmapped routes, private sources and future choices remain unresolved.'
+          : '';
   const sections = [
     {
       heading: 'The person behind the title',
       paragraphs: [
         name + ' is recorded as ' + title + ', operating within ' + polity + ' and associated with ' + location + '. ' + frame.office,
-        summary || (text(character.publicStance) || (name + ' is known in the current register through the work attached to this office.')) + ' ' + roleNarrative
+        (summary || text(character.publicStance) || (name + ' is known in the current register through the work attached to this office.')) + ' ' + roleNarrative + (characterSpecificCanon ? ' ' + characterSpecificCanon : '')
       ]
     },
     {
@@ -335,8 +344,8 @@ export function buildLocationDossierNarrative(input = {}) {
     corridors.length ? 'Trade-corridor records also connect the site to ' + corridors.join(', ') + '.' : 'No named trade corridor is attached in the current view.',
     'A road is not a guarantee of safe travel: traffic depends on weather, maintenance, political permission, bridge capacity, escorts, toll rules and the current condition of the route.'
   ].join(' ');
-  const condition = input.conditions || {};
-  const liveCondition = condition.available !== false
+  const condition = input.conditions || null;
+  const liveCondition = condition?.available === true
     ? 'The live campaign view records market access at ' + Number(input.marketAccessPct ?? 0) + '% and regional stability at ' + Number(input.regionalStabilityPct ?? 0) + '%. Current unrest is ' + Number(condition.unrest ?? 0) + '%, scarcity is ' + Number(condition.scarcityLevel ?? 0) + '% and garrison readiness is ' + Number(condition.garrisonReadiness ?? 0) + '%. These values describe the current simulation state, not an eternal feature of the place.'
     : 'The campaign does not currently expose a full condition ledger for this place. No present-day crisis or prosperity level is invented.';
   const eventParagraph = events.length
