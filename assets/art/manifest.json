@@ -1081,6 +1081,18 @@
     "deren-kaust-the-muster-steward": {
       "title": "Deren Kaust — The Muster Steward",
       "path": "assets/art/extended/deren-kaust-contract-captain.svg"
+    },
+    "mathias-wrenford-steady-hand": {
+      "title": "Lord Mathias Wrenford — The Steady Hand",
+      "path": "assets/art/extended/mathias-wrenford-steady-hand.svg"
+    },
+    "isolde-fenwick-quiet-healer": {
+      "title": "Mistress Isolde Fenwick — The Quiet Healer",
+      "path": "assets/art/extended/isolde-fenwick-quiet-healer.svg"
+    },
+    "tristan-valehart-keeper-of-the-stables": {
+      "title": "Ser Tristan Valehart — Keeper of the Stables",
+      "path": "assets/art/extended/tristan-valehart-keeper-of-the-stables.svg"
     }
   },
   "supplementalCharacterPortraits": {

@@ -140,7 +140,10 @@ test('Gen IV Phase 4: 13-Polity Regional Crises, Supply Interdiction, Evidence C
 
 test('Gen IV Phase 6: Zero generic SVG portrait fallbacks & Multi-Year Deterministic Stability', () => {
   const dedicatedVectorPortraits = new Set([
-    'assets/art/extended/deren-kaust-contract-captain.svg'
+    'assets/art/extended/deren-kaust-contract-captain.svg',
+    'assets/art/extended/mathias-wrenford-steady-hand.svg',
+    'assets/art/extended/isolde-fenwick-quiet-healer.svg',
+    'assets/art/extended/tristan-valehart-keeper-of-the-stables.svg'
   ]);
   for (const ch of CANON_CHARACTERS) {
     const art = resolveCharacterIllustratedArt(ch);

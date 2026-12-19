@@ -263,8 +263,8 @@ if (getAuthoritativeCharacter("korvin_varga")?.name !== "Korvin Varga") fail("Ko
 if (!SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY.korvin_varga?.hasCognitiveProfile) fail("Korvin Varga's supplemental cognitive capability is missing.");
 if (ALL_COGNITIVE_NPCS.some(character => character.id === "korvin_varga")) fail("Korvin must remain supplemental and must not inflate the canonical cognitive roster.");
 
-if (CANON_CHARACTERS.length !== 104 || ALL_COGNITIVE_NPCS.length !== 116) fail("Expected 104 canonical characters and 116 unified cognitive profiles.");
-if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 116) fail("Unified cognitive character IDs must be unique.");
+if (CANON_CHARACTERS.length !== 107 || ALL_COGNITIVE_NPCS.length !== 119) fail("Expected 107 canonical characters and 119 unified cognitive profiles.");
+if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 119) fail("Unified cognitive character IDs must be unique.");
 if (AUTONOMOUS_AGENT_PROFILES.length !== 46 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 46) fail("Expected 46 unique autonomous Living Realm profiles.");
 if (INDEPENDENT_CAST_4.length !== 6 || new Set(INDEPENDENT_CAST_4.map(character => character.id)).size !== 6) fail("Expected six unique approved independent cast entries (legacy export name retained).");
 if (GREY_PENNON_COMPANY.commanderId !== "berric_kest" || GREY_PENNON_COMPANY.contractMusterOfficerId !== "deren_kaust" || GREY_PENNON_COMPANY.hasFixedStandingStrength !== false) fail("Grey Pennon command and no-fixed-strength canon must remain under Berric Kest.");
@@ -281,6 +281,22 @@ for (const id of ["aveline_dorr", "halric_sorne", "dorrik_vask", "tavian_rusk"])
   if (!AUTONOMOUS_AGENT_PROFILES.some(entry => entry.id === id)) fail("Missing autonomous agent for Garamov character: " + id);
   const settlement = CANON_SETTLEMENTS.find(entry => entry.id === character.locationId);
   if (!settlement?.presentCharacters?.includes(id)) fail("Garamov character is not present at their canonical seat: " + id);
+}
+
+for (const [id, role] of [
+  ["mathias_wrenford", "household_seneschal"],
+  ["isolde_fenwick", "household_physician"],
+  ["tristan_valehart", "household_stablemaster"]
+]) {
+  const character = CANON_CHARACTERS.find(entry => entry.id === id);
+  if (!character || character.role !== role || character.locationId !== "blackthorne_keep") {
+    fail("Missing or incorrectly assigned Blackthorne household professional: " + id);
+  }
+  if (!ALL_COGNITIVE_NPCS.some(entry => entry.id === id)) fail("Household professional is not in the cognitive NPC roster: " + id);
+  if (AUTONOMOUS_AGENT_PROFILES.some(entry => entry.id === id)) fail("Civilian household professional must not become a strategic command agent: " + id);
+  const keep = CANON_SETTLEMENTS.find(entry => entry.id === "blackthorne_keep");
+  if (!keep?.presentCharacters?.includes(id)) fail("Household professional is missing from Blackthorne Keep's static presence list: " + id);
+  if (!character.art || !fs.existsSync(character.art)) fail("Household professional portrait asset is missing: " + id);
 }
 const tavian = CANON_CHARACTERS.find(entry => entry.id === "tavian_rusk");
 if (tavian.role !== "banner_sergeant_major" || !tavian.specialistDoctrine?.name?.includes("Returning Line")) fail("Tavian Rusk must retain his unique senior NCO Returning Line identity.");
