@@ -2898,7 +2898,7 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 119-
   assert.equal(CANON_CHARACTERS.length, 107);
   assert.equal(ALL_COGNITIVE_NPCS.length, 119);
   const allIds = new Set(ALL_COGNITIVE_NPCS.map(c => c.id));
-  assert.equal(allIds.size, 116, 'Zero duplicate IDs across all 119 cognitive NPCs');
+  assert.equal(allIds.size, 119, 'Zero duplicate IDs across all 119 cognitive NPCs');
   const validSettlementIds = new Set(CANON_SETTLEMENTS.map(s => s.id));
   const validPolityIds = new Set(POLITIES.map(p => p.id));
   for (const npc of ALL_COGNITIVE_NPCS) {
