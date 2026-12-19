@@ -70,6 +70,26 @@ test('Phase 6.8: Settlement Hub renders 3-column Blackthorne Keep hall with 6+ f
   assert.match(html, /Lord Mathias Wrenford/, 'Displays the Seneschal in the Officers, Counsel & Wardens band');
   assert.match(html, /Mistress Isolde Fenwick/, 'Displays the resident physician in the Officers, Counsel & Wardens band');
   assert.match(html, /Ser Tristan Valehart/, 'Displays the Keeper of the Stables in the Officers, Counsel & Wardens band');
+  assert.match(html, /Lady Eveline Rosenthal/, 'Eveline Rosenthal appears in the court');
+  assert.match(html, /Ser Malcolm Greymark/, 'Malcolm Greymark appears in the court');
+  assert.match(html, /Lord Hugh Fenmere/, 'Hugh Fenmere appears in the court');
+  assert.match(html, /Lord Alistair Penrose/, 'Alistair Penrose appears in the court');
+  assert.match(html, /Ser Roland Ashcombe/, 'Roland Ashcombe appears in the court');
+  assert.match(html, /Master Benedict Crownhall/, 'Benedict Crownhall appears in the court');
+  assert.match(html, /Master Corvin Steelwright/, 'Corvin Steelwright appears in the court');
+  assert.match(html, /Lord Garrick Morn/, 'Garrick Morn appears in the court');
+  assert.match(html, /Ser Oswin Fletcher/, 'Oswin Fletcher appears in the court');
+  assert.match(html, /Master Edric Stoneward/, 'Edric Stoneward appears in the court');
+  assert.match(html, /Lord Roderic Vale/, 'Roderic Vale appears in the court');
+  assert.match(html, /Ser Gareth Blackthorn/, 'Gareth Blackthorn appears in the court');
+  assert.match(html, /Commander Halric Voss/, 'Halric Voss appears in the court');
+  assert.match(html, /Ser Brynn Calder/, 'Brynn Calder appears in the court');
+  assert.match(html, /Captain Torren Reed/, 'Torren Reed appears in the court');
+  assert.match(html, /Lady Evelyne Marcell/, 'Evelyne Marcell appears in the court');
+  assert.match(html, /Lady Beatrice Fenwick/, 'Beatrice Fenwick appears in the court');
+  assert.match(html, /Mistress Nella Reed/, 'Nella Reed appears in the court');
+  assert.match(html, /Lady Ysoria Vale/, 'Ysoria Vale appears in the court');
+  assert.match(html, /The Ladies of Blackthorne Keep/, 'Renders the Ladies of Blackthorne Keep social circle');
 });
 
 test('Phase 6.8: Character Dossier renders open two-page archival book with dropcap & epistemic separation', () => {
