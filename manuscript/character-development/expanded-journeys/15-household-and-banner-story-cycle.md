@@ -261,3 +261,37 @@ The cycle can branch. A household that chooses early delivery may later face a t
 #### Ysabet Marlowe — full-length viewpoint companion
 
 The Honest Deficit is dramatized in [23 — The Silver Before Winter](../chapters/23-ysabet-marlowe-the-silver-before-winter.md). The chapter keeps cash, receivables, pledges, forecasts and accepted schedules distinct. It shows a negotiated change to the sequence of a valid winter contract without pretending that the pledge has already been received, that a supplier has waived an obligation or that a permanent treasury rule has been created.
+
+### 11. Lord Mathias Wrenford — The work between doors
+
+**Character ID:** `mathias_wrenford`  
+**Scene:** The Work Between Doors
+
+The morning service roll is correct, but it is not yet a picture of the day. A linen delivery is late, one servant has been kept beyond a fair shift, and a repair request has reached the Seneschal without the Treasurer’s approval. Mathias does not turn the page into a list of failures. He asks who carried the load, who is still waiting, what can be reassigned without harming another duty, and which cost must be submitted rather than assumed.
+
+Garran Holt objects when a proposed service route would pass through a controlled corridor during a watch change. Mathias accepts the security reason but asks for a workable window instead of an impossible instruction. Ysabet Marlowe, when consulted, distinguishes a necessary request from an authorized expense. Mathias records the difference and returns to the staff rota. The household is not made efficient by pretending that time, money and labour are unlimited.
+
+**Aftermath to remember:** Record the actual handover, the person who completed the task and the expenditure still awaiting approval. Mathias coordinates the household; he does not inherit Garran’s keys, Ysabet’s treasury authority or Aliya’s civil writ.
+
+### 12. Mistress Isolde Fenwick — The familiar pain
+
+**Character ID:** `isolde_fenwick`  
+**Scene:** The Familiar Pain
+
+A familiar injury is not necessarily a healed one. During a quiet household round, Isolde notices that a patient has adapted a movement to avoid tenderness. She asks when the stiffness began, what makes it worse, how sleep has changed and whether the pain has been concealed because a public duty seemed more important. She does not promise that a poultice or rest will restore what an old wound has altered.
+
+The case remains private while it is safe to do so. When the signs exceed the care she can reasonably provide, Isolde consults Mistress Elowen and agrees a clinical handover. Elowen retains authority over the infirmary and its triage; Isolde continues the household follow-up and keeps the private record accurate. Their professional disagreement concerns the safest course for the patient, never a contest for rank.
+
+**Aftermath to remember:** Symptoms, treatment, referral and recovery are separate facts. Do not invent a cure, a modern diagnosis or a guaranteed return to full activity. Private medical care does not replace Elowen’s institutional medical remit.
+
+### 13. Ser Tristan Valehart — The mount that waited
+
+**Character ID:** `tristan_valehart`  
+**Scene:** The Mount That Waited
+
+A household journey is planned before the upper road worsens, but the horse chosen for it shows a change in gait during the morning inspection. The animal is obedient and saddled; neither fact makes it fit to travel. Tristan checks the hoof, shoe, tack and recent exertion, then explains that the planned departure must be delayed or a different rested mount selected. He gives the rider a practical choice, not a comforting false assurance.
+
+The request reaches Mathias because the delay affects a household appointment. Mathias revises the service schedule and records the consequence without asking Tristan to certify an unsafe animal. Seraphine Ashford is informed only where the boundary with military horse readiness matters; Banner cavalry command and campaign horse accounting remain outside Tristan’s civilian stable office.
+
+**Aftermath to remember:** Record the horse’s condition, the changed journey plan and the actual rest or treatment provided. Private mounts are not silently added to the Black Banner horse pool, and animal welfare is not traded for ceremonial convenience.
+
