@@ -2729,8 +2729,8 @@ function resolveScheduleTemplateKey(character, cognitiveIdentity) {
   if (role === 'intelligence' || role === 'operative' || role === 'companion_intrigue' || role === 'revolutionary') return 'intelligence';
   if (role === 'jurist' || role === 'chancellor' || role === 'diplomat' || role === 'companion_advisor') return 'jurist';
   if (role === 'admiral') return 'admiral';
-  if (role === 'steward' || role === 'official' || role === 'engineer' || role === 'companion_spouse') return 'steward';
-  if (role === 'physician') return 'physician';
+  if (role === 'household_seneschal' || role === 'household_stablemaster' || role === 'steward' || role === 'official' || role === 'engineer' || role === 'companion_spouse') return 'steward';
+  if (role === 'household_physician' || role === 'physician') return 'physician';
   if (role === 'royal_court' || role === 'royal_heir' || role === 'ward') return 'royal_court';
   const arch = cognitiveIdentity?.archetype || 'noble_house';
   if (arch === 'martial') return 'marshal';
