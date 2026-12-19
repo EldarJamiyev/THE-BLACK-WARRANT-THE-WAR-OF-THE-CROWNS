@@ -64,6 +64,10 @@ test('Phase 3.4: Supplemental vector character portraits are indexed separately 
     assert.ok(entry.path.endsWith('.svg'));
     assert.ok(fs.existsSync(path.resolve(entry.path)), `Missing supplemental vector portrait: ${entry.path}`);
   }
+  const serviceWorker = fs.readFileSync(path.resolve('sw.js'), 'utf8');
+  for (const id of ['mathias-wrenford-steady-hand', 'isolde-fenwick-quiet-healer', 'tristan-valehart-keeper-of-the-stables']) {
+    assert.ok(serviceWorker.includes(vectors[id].path), `New household portrait is not precached: ${id}`);
+  }
 });
 
 
