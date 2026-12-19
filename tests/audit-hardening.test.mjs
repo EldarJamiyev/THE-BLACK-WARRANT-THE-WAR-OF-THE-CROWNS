@@ -132,7 +132,7 @@ test('Audit 1 & 2 & 11: HTTP server blocks dotfiles, traversal, symlink escapes,
   const port = typeof addr === 'object' && addr ? addr.port : 0;
   assert.ok(port > 0, 'Ephemeral test server must bind cleanly');
 
-  const tmpSymlink = path.resolve('public', '__audit_symlink_escape_test.json');
+  const tmpSymlink = path.resolve('public', '__audit_symlink_escape_test');
   try {
     // 1. Sensitive dotfiles & server/repo internals must return 403
     const forbiddenPaths = [
@@ -158,17 +158,25 @@ test('Audit 1 & 2 & 11: HTTP server blocks dotfiles, traversal, symlink escapes,
     const malformedRes = await httpRequest(port, '/%E0%A4%A');
     assert.equal(malformedRes.status, 400, 'Malformed URI encoding must return HTTP 400');
 
-    // 3. Symlink inside public/ escaping to package.json outside public allowlist must return 403
+    // 3. Directory symlink inside public/ escaping to package.json outside public allowlist must return 403.
+    // Windows junctions exercise the same path escape without requiring Developer Mode/admin symlink privilege.
     try {
-      if (fs.existsSync(tmpSymlink)) fs.unlinkSync(tmpSymlink);
-      fs.symlinkSync(path.resolve('package.json'), tmpSymlink);
-      const symRes = await httpRequest(port, '/public/__audit_symlink_escape_test.json');
+      if (fs.existsSync(tmpSymlink)) {
+        if (process.platform === 'win32') fs.rmdirSync(tmpSymlink);
+        else fs.unlinkSync(tmpSymlink);
+      }
+      fs.symlinkSync(path.resolve('.'), tmpSymlink, process.platform === 'win32' ? 'junction' : 'dir');
+      const escapedPackagePath = '/public/__audit_symlink_escape_test/package.json';
+      const symRes = await httpRequest(port, escapedPackagePath);
       assert.equal(symRes.status, 403, 'Symlink pointing outside public allowlist must return HTTP 403');
-      const resolvedCheck = safeResolve('/public/__audit_symlink_escape_test.json');
+      const resolvedCheck = safeResolve(escapedPackagePath);
       assert.equal(resolvedCheck.ok, false);
       assert.equal(resolvedCheck.status, 403);
     } finally {
-      if (fs.existsSync(tmpSymlink)) fs.unlinkSync(tmpSymlink);
+      if (fs.existsSync(tmpSymlink)) {
+        if (process.platform === 'win32') fs.rmdirSync(tmpSymlink);
+        else fs.unlinkSync(tmpSymlink);
+      }
     }
 
     // 4. Legitimate public web assets still return 200

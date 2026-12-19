@@ -209,6 +209,19 @@ const HISTORY_DOMAIN_XXIX_IDS = new Set(['aveline_dorr','halric_sorne','dorrik_v
 const HISTORY_DOMAIN_XXIX_DOCUMENT = 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md';
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
+  const supplementalHistoryDocument = [
+    [HISTORY_XXIII_IDS, HISTORY_XXIII_DOCUMENT],
+    [HISTORY_XXIV_IDS, HISTORY_XXIV_DOCUMENT],
+    [HISTORY_XXV_IDS, HISTORY_XXV_DOCUMENT],
+    [HISTORY_XXVI_IDS, HISTORY_XXVI_DOCUMENT],
+    [HISTORY_XXVII_IDS, HISTORY_XXVII_DOCUMENT],
+    [HISTORY_XXVIII_IDS, HISTORY_XXVIII_DOCUMENT],
+    [HISTORY_XXIX_IDS, HISTORY_XXIX_DOCUMENT],
+    [HISTORY_DOMAIN_XXIX_IDS, HISTORY_DOMAIN_XXIX_DOCUMENT],
+    [HISTORY_XXX_IDS, HISTORY_XXX_DOCUMENT],
+    [HISTORY_XXXI_IDS, HISTORY_XXXI_DOCUMENT],
+    [HISTORY_XXXII_IDS, HISTORY_XXXII_DOCUMENT]
+  ].find(([ids]) => ids.has(characterId))?.[1] || null;
   return [characterId, Object.freeze({
     characterId,
     document: FILES[volume],
@@ -236,29 +249,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XXIX_IDS.has(characterId) ? [HISTORY_XXIX_DOCUMENT] : []),
       ...(HISTORY_DOMAIN_XXIX_IDS.has(characterId) ? [HISTORY_DOMAIN_XXIX_DOCUMENT] : [])
     ],
-    supplementalHistoryDocument: HISTORY_XXXII_IDS.has(characterId)
-      ? HISTORY_XXXII_DOCUMENT
-      : HISTORY_XXXI_IDS.has(characterId)
-        ? HISTORY_XXXI_DOCUMENT
-      : HISTORY_XXX_IDS.has(characterId)
-        ? HISTORY_XXX_DOCUMENT
-      : HISTORY_XXIX_IDS.has(characterId)
-        ? HISTORY_XXIX_DOCUMENT
-      : HISTORY_DOMAIN_XXIX_IDS.has(characterId)
-        ? HISTORY_DOMAIN_XXIX_DOCUMENT
-        : HISTORY_XXIII_IDS.has(characterId)
-        ? HISTORY_XXIII_DOCUMENT
-        : HISTORY_XXIV_IDS.has(characterId)
-          ? HISTORY_XXIV_DOCUMENT
-          : HISTORY_XXV_IDS.has(characterId)
-            ? HISTORY_XXV_DOCUMENT
-            : HISTORY_XXVI_IDS.has(characterId)
-              ? HISTORY_XXVI_DOCUMENT
-              : HISTORY_XXVII_IDS.has(characterId)
-                ? HISTORY_XXVII_DOCUMENT
-                : HISTORY_XXVIII_IDS.has(characterId)
-                  ? HISTORY_XXVIII_DOCUMENT
-                  : null,
+    supplementalHistoryDocument,
     dossierSummary,
     runtimeGuidance
   })];

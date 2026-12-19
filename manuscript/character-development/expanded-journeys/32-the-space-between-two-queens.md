@@ -12,7 +12,7 @@
 
 ## 1. Queen Isolde Valemont — The Room That Could Not Decide for Her
 
-**Character ID:** isolde_valemont
+**Character ID:** `isolde_valemont`
 
 ### Third-person limited viewpoint: Queen Isolde Valemont
 
@@ -70,7 +70,7 @@ The scene develops Isolde's ambition, self-consciousness about public ceremony a
 
 ## 2. Queen Dowager Elenora Valemont — The Hand That Held Too Tightly
 
-**Character ID:** elenora_valemont
+**Character ID:** `elenora_valemont`
 
 ### Third-person limited viewpoint: Queen Dowager Elenora Valemont
 
@@ -162,7 +162,7 @@ The scene deepens Elenora's fear of political irrelevance and the way maternal p
 
 ## 3. Prince Edric Aldricson — A Name That Could Not Answer
 
-**Character ID:** edric_aldricson
+**Character ID:** `edric_aldricson`
 
 ### Third-person limited viewpoint: Prince Edric Aldricson
 
@@ -222,7 +222,7 @@ The scene deepens Edric's need for recognition as a person, not only as Aldric's
 
 ## 4. Lady Maerwynn Solmere — The Courtesy of a Rival
 
-**Character ID:** maerwynn_solmere
+**Character ID:** `maerwynn_solmere`
 
 ### Third-person limited viewpoint: Lady Maerwynn Solmere
 
@@ -274,7 +274,7 @@ The scene deepens Maerwynn's ability to recognise a rival's dignity while pursui
 
 ## 5. Lady Mirena Vaust — The Answer She Wanted to Give
 
-**Character ID:** mirena_vaust
+**Character ID:** `mirena_vaust`
 
 ### Third-person limited viewpoint: Lady Mirena Vaust
 
@@ -344,7 +344,7 @@ The scene extends Mirena's established tension between source protection, accoun
 
 ## 6. Lord Chamberlain Othric Pell — The Place at the Table
 
-**Character ID:** othric_pell
+**Character ID:** `othric_pell`
 
 ### Third-person limited viewpoint: Lord Chamberlain Othric Pell
 

@@ -108,6 +108,7 @@ def parse_args():
     p.add_argument("--source-uid", default="", help="Source model UID, such as a Sketchfab UID")
     p.add_argument("--source-license", default="", help="Source license identifier")
     p.add_argument("--source-author", default="", help="Source author for attribution")
+    p.add_argument("--source-materials", default="", help="Comma-separated material asset IDs used by the model")
     p.add_argument("--reuse-master-maps", action="store_true", help="Reuse existing 8K PNG maps in --master-dir/textures_8k if present")
     p.add_argument("--export-master-glb", action="store_true", help="Also export the 8K master GLB (memory-intensive; off by default)")
     p.add_argument("--require-pass", action="store_true", help="Exit code 3 if any QA check fails")
@@ -492,6 +493,22 @@ def create_web_resized_maps(master_paths, web_res):
     return web_maps
 
 
+def normalize_master_map_dimensions(master_paths, master_res):
+    """Upscale the lower-memory AO bake into the required master-map dimensions."""
+    ao_path = master_paths.get("ao")
+    if not ao_path or not os.path.isfile(ao_path):
+        raise RuntimeError("Missing master AO map")
+    image = bpy.data.images.load(ao_path, check_existing=False)
+    width, height = (int(v) for v in image.size)
+    if (width, height) != (master_res, master_res):
+        image.scale(master_res, master_res)
+        image.filepath_raw = ao_path
+        image.file_format = "PNG"
+        image.save()
+        print(f"[8k-bake] Normalized AO master map {width}x{height} -> {master_res}x{master_res}", flush=True)
+    bpy.data.images.remove(image, do_unlink=True)
+
+
 def compute_albedo_stddev(img_path):
     """Load saved albedo PNG from absolute path & sample via C-buffer foreach_get (0.08s at 8K!)."""
     abs_p = os.path.abspath(img_path)
@@ -609,7 +626,7 @@ def render_4angle_qa_sheet(obj, qa_sheet_path):
     bpy.data.images.remove(sheet)
 
 
-def update_manifest(register_id, rel_output, qa_report, provider, source_url="", source_license="", source_author="", source_uid=""):
+def update_manifest(register_id, rel_output, qa_report, provider, source_url="", source_license="", source_author="", source_uid="", source_materials=""):
     os.makedirs(os.path.dirname(MANIFEST_PATH), exist_ok=True)
     if os.path.exists(MANIFEST_PATH):
         with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
@@ -642,6 +659,8 @@ def update_manifest(register_id, rel_output, qa_report, provider, source_url="",
         record["sourceAuthor"] = source_author
     if source_uid:
         record["sourceUid"] = source_uid
+    if source_materials:
+        record["sourceMaterials"] = [x.strip() for x in source_materials.split(",") if x.strip()]
     data.setdefault("models", {})[register_id] = record
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
@@ -712,6 +731,8 @@ def main():
             if master_img and master_img.name in bpy.data.images:
                 bpy.data.images.remove(master_img, do_unlink=True)
         master_maps.clear()
+
+        normalize_master_map_dimensions(master_paths, args.res)
 
         # Build web-ready runtime GLB from exact 8K master PNGs (4096px hero / 2048px foliage + Draco L6)
         web_res = args.web_res if args.web_res > 0 else (2048 if args.type == "foliage" else 4096)
@@ -792,7 +813,7 @@ def main():
             os.replace(candidate_out, abs_out)
             if args.register_id:
                 rel_out = os.path.relpath(abs_out, REPO_ROOT)
-                update_manifest(args.register_id, rel_out, qa_report, args.source_provider, args.source_url, args.source_license, args.source_author, args.source_uid)
+                update_manifest(args.register_id, rel_out, qa_report, args.source_provider, args.source_url, args.source_license, args.source_author, args.source_uid, args.source_materials)
         elif os.path.exists(candidate_out):
             os.remove(candidate_out)
 

@@ -20,75 +20,97 @@
       "qaSheet": "scratch/qa/blackthorne_keep_sketchfab.png",
       "sourceUrl": "https://sketchfab.com/3d-models/burg-breuberg-odenwald-hesse-898e963b9a4d4962927211c9c6b11f96",
       "sourceLicense": "CC-BY-4.0",
-      "sourceAuthor": "Dok11"
+      "sourceAuthor": "Dok11",
+      "sourceUid": "898e963b9a4d4962927211c9c6b11f96",
+      "sourceMaterials": [
+        "stone_wall",
+        "roof_slates_02",
+        "rock_06"
+      ]
     },
     "black_pine": {
       "id": "black_pine",
       "path": "assets/models_3d/black-pine.glb",
       "type": "foliage",
-      "sourceProvider": "blender-5.3-studio-8k",
+      "sourceProvider": "local-blender-5.3-polyhaven-cc0",
       "masterBakeRes": 4096,
       "webTextureRes": 2048,
       "vertices": 952,
       "triangles": 1604,
       "hasUvs": true,
       "nanVertices": 0,
-      "albedoStdDev": 0.2695,
+      "albedoStdDev": 0.2427,
       "groundedDeltaZ": 0.0,
-      "fileSizeMB": 0.752,
+      "fileSizeMB": 0.789,
       "qaPass": true,
-      "qaSheet": "C:/Users/eldar/.gemini/antigravity/brain/5c788834-ec30-44a2-a930-600b3e56f500/scratch/qa_black_pine.png"
+      "qaSheet": "scratch/qa/black_pine.png",
+      "sourceMaterials": [
+        "bark_brown_02",
+        "rock_06"
+      ]
     },
     "basalt_pillar": {
       "id": "basalt_pillar",
       "path": "assets/models_3d/basalt-pillar.glb",
       "type": "architecture",
-      "sourceProvider": "blender-5.3-studio-8k",
+      "sourceProvider": "local-blender-5.3-polyhaven-cc0",
       "masterBakeRes": 4096,
       "webTextureRes": 2048,
       "vertices": 588,
       "triangles": 1148,
       "hasUvs": true,
       "nanVertices": 0,
-      "albedoStdDev": 0.189,
+      "albedoStdDev": 0.195,
       "groundedDeltaZ": 0.0,
-      "fileSizeMB": 1.805,
+      "fileSizeMB": 2.201,
       "qaPass": true,
-      "qaSheet": "C:/Users/eldar/.gemini/antigravity/brain/5c788834-ec30-44a2-a930-600b3e56f500/scratch/qa_basalt_pillar_v2.png"
+      "qaSheet": "scratch/qa/basalt_pillar.png",
+      "sourceMaterials": [
+        "stone_wall",
+        "rock_06"
+      ]
     },
     "frontier_cairn": {
       "id": "frontier_cairn",
       "path": "assets/models_3d/frontier-cairn.glb",
       "type": "foliage",
-      "sourceProvider": "blender-5.3-studio-8k",
+      "sourceProvider": "local-blender-5.3-polyhaven-cc0",
       "masterBakeRes": 4096,
       "webTextureRes": 2048,
       "vertices": 420,
       "triangles": 800,
       "hasUvs": true,
       "nanVertices": 0,
-      "albedoStdDev": 0.1733,
+      "albedoStdDev": 0.2119,
       "groundedDeltaZ": 0.0,
-      "fileSizeMB": 1.215,
+      "fileSizeMB": 1.943,
       "qaPass": true,
-      "qaSheet": "C:/Users/eldar/.gemini/antigravity/brain/5c788834-ec30-44a2-a930-600b3e56f500/scratch/qa_frontier_cairn.png"
+      "qaSheet": "scratch/qa/frontier_cairn.png",
+      "sourceMaterials": [
+        "rock_06",
+        "cobblestone_floor_08"
+      ]
     },
     "watch_brazier_heather": {
       "id": "watch_brazier_heather",
       "path": "assets/models_3d/watch-brazier-heather.glb",
       "type": "architecture",
-      "sourceProvider": "blender-5.3-studio-8k",
+      "sourceProvider": "local-blender-5.3-polyhaven-cc0",
       "masterBakeRes": 4096,
       "webTextureRes": 2048,
       "vertices": 4212,
       "triangles": 8232,
       "hasUvs": true,
       "nanVertices": 0,
-      "albedoStdDev": 0.2594,
+      "albedoStdDev": 0.2581,
       "groundedDeltaZ": 0.0017,
-      "fileSizeMB": 0.687,
+      "fileSizeMB": 1.094,
       "qaPass": true,
-      "qaSheet": "C:/Users/eldar/.gemini/antigravity/brain/5c788834-ec30-44a2-a930-600b3e56f500/scratch/qa_watch_brazier_heather_v2.png"
+      "qaSheet": "scratch/qa/watch_brazier_heather.png",
+      "sourceMaterials": [
+        "bark_brown_02",
+        "stone_wall"
+      ]
     },
     "widows_notch": {
       "id": "widows_notch",
@@ -109,7 +131,11 @@
       "sourceUrl": "https://sketchfab.com/3d-models/ruined-stone-bridge-broken-arch-57fa861b90ff4793bccf7930a43c8bd0",
       "sourceLicense": "CC-BY-4.0",
       "sourceAuthor": "Pigcraft",
-      "sourceUid": "57fa861b90ff4793bccf7930a43c8bd0"
+      "sourceUid": "57fa861b90ff4793bccf7930a43c8bd0",
+      "sourceMaterials": [
+        "rock_06",
+        "stone_wall"
+      ]
     }
   }
 }
