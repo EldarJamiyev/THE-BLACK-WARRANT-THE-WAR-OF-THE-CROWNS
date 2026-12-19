@@ -1376,7 +1376,7 @@ export function buildExpandedWorldRegistry(seed = EXPANSION_DEFAULT_SEED) {
       corridorType: terrainMeta.tier === 'sea' ? 'maritime_local' : terrainMeta.tier === 'river' ? 'river_local' : roadHierarchy === 'regional' ? 'regional_county' : 'local_parish',
       tier: terrainMeta.tier,
       roadHierarchy,
-      ...(roadHierarchy === 'local' && MINOR_PATH_NETWORK ? { routeNetworkIds: [MINOR_PATH_NETWORK.id], routeKinds: [...MINOR_PATH_NETWORK.routeKinds] } : {}),
+      ...(roadHierarchy === 'local' && MINOR_PATH_NETWORK ? { routeNetworkIds: [MINOR_PATH_NETWORK.id], supportedRouteKinds: [...MINOR_PATH_NETWORK.routeKinds] } : {}),
       distanceKm,
       baseMovementCost: terrainMeta.baseMovementCost,
       winterPenalty: terrainMeta.winterPenalty,
