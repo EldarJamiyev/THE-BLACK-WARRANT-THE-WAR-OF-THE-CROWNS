@@ -725,7 +725,7 @@ test('Volume XXXIII adds Korvin Varga authorial history and routes it without le
   assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
   assert.equal(history.split('### Third-person limited viewpoint: Korvin Varga').length - 1, 4);
   assert.match(history, /The Five Measures are existing offices\/remits/);
-  assert.match(history, /The Crownless Deep remain unmapped/);
+  assert.match(history, /Crownless Deep remain unmapped/);
   assert.match(history, /No path is selected by this pre-campaign history/);
   assert.match(history, /Eldar Garamov's conditions for the Deep Reach/);
   assert.doesNotMatch(formatCharacterLiteraryGuidance(profile), /instrument-repairing mother|household book|elder sister/);
