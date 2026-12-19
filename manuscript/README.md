@@ -280,3 +280,7 @@ The [supplementary character-history volume XXI — The Rooms Behind the Crowns]
 ## Complementary viewpoint histories — Volume XXII
 
 [Volume XXII — The Other Side of the Inheritance](./character-development/expanded-journeys/22-the-other-side-of-the-inheritance.md) revisits the seven pre-campaign encounters in Volume XXI through the other participant's third-person-limited perspective: Darius, Arslan, Yseld, Talia, Ysra, Maelin and Edric. The paired accounts distinguish what a person witnesses from what they privately infer. They add no second event, automatic memory, numeric relationship change or predetermined outcome, and remain separate from the 21 registered 10,001-word viewpoint chapters.
+
+## Supplementary champion histories — Volume XXXIV
+
+[**The Lives Behind the Oaths**](./character-development/expanded-journeys/34-the-lives-behind-the-oaths.md) adds canon-bounded pre-campaign family and formative histories for five existing realm champions: Mahir Qadren, Khasar Tegin, Dain Orrow, Haakon Greywake and Garran Veld. These biographies deepen private motivation and peer relationships without changing the campaign opening, existing champion roles, force totals, runtime NPC population or player-controlled outcomes. Authorial family figures and a completed past romance remain outside live NPC knowledge and memory until a valid in-world disclosure path exists.
