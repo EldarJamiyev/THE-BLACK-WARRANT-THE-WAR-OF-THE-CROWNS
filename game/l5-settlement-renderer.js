@@ -62,7 +62,7 @@ const CHARACTER_DISTRICT_PREFS = Object.freeze({
   eldar_garamov: ['great_hall', 'barracks_yard', 'gatehouse', 'rose_garden', 'family_vault', 'private_chambers'],
   aliya_jamiyeva: ['rose_garden', 'great_hall', 'granary_vaults', 'family_vault', 'private_chambers'],
   cedric_ravenshield: ['barracks_yard', 'gatehouse', 'great_hall'],
-  serella_garamov: ['great_hall', 'rose_garden', 'granary_vaults'],
+  serella_garamov: ['great_hall', 'rose_garden', 'granary_vaults', 'family_vault'],
   cassian_garamov: ['gatehouse', 'great_hall', 'exchange_yard'],
   vane_garamov: ['great_hall', 'rose_garden', 'barracks_yard'],
   garran_holt: ['granary_vaults', 'great_hall', 'smithy_works'],
