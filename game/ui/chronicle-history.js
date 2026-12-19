@@ -42,6 +42,30 @@ function splitArchivalParagraphs(card) {
   return raw.split(/\n{2,}|\r?\n(?=[A-Z0-9*—-])/).map(p => p.trim()).filter(Boolean);
 }
 
+/**
+ * Render the complete generated narrative in the open dossier reading flow.
+ * Entity data remains plain text until escaped here.
+ */
+export function renderNarrativeSectionsHTML(narrative, testId = 'expanded-dossier-narrative') {
+  if (!narrative || !Array.isArray(narrative.sections) || !narrative.sections.length) return '';
+  return `
+    <div class="dossier-expanded-narrative" data-testid="${esc(testId)}">
+      <div class="dossier-expanded-narrative-head">
+        <strong>${esc(narrative.title || 'Expanded Narrative')}</strong>
+        <span class="intel-rel-tag">${esc(narrative.statusLabel || 'Narrative Expansion')}</span>
+        ${narrative.wordCount ? `<span class="intel-meta-inline tabular">${Number(narrative.wordCount).toLocaleString()} words</span>` : ''}
+      </div>
+      ${narrative.note ? `<p class="intel-note dossier-narrative-note">${esc(narrative.note)}</p>` : ''}
+      ${narrative.sections.map(section => `
+        <section class="dossier-narrative-section">
+          <div class="intel-subhead">${esc(section.heading || 'Further Reading')}</div>
+          ${(Array.isArray(section.paragraphs) ? section.paragraphs : []).filter(Boolean).map(paragraph => `<p class="dossier-prose">${esc(paragraph)}</p>`).join('')}
+        </section>
+      `).join('')}
+    </div>
+  `;
+}
+
 export function renderEntityChronicleHistoryHTML({
   entityName = '',
   aliases = [],
