@@ -796,11 +796,11 @@ test('18. Responsive Fit-to-World Viewport Math & 4-Tier LOD (411×823 Mobile & 
   assert.ok(desktop.tiers.continentalMax < desktop.tiers.regionalMax && desktop.tiers.regionalMax < desktop.tiers.localMax);
 });
 
-test('19. 119 Cognitive NPCs (72 Core + Toğrul + 15 Expanded + 6 Peak Six + 12 Regional Leaders), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
+test('19. 138 Cognitive NPCs (126 Canonical + 12 Regional Leaders), Cassian Secret Guard & 3-Tier Memory Round-Trip', () => {
   assert.equal(CORE_CHARACTERS_72.length, 72, 'All 72 core characters preserved intact');
   assert.equal(EXPANDED_POLITICAL_CAST_15.length, 15, '15 new political characters across underrepresented realms');
   assert.equal(REGIONAL_LEADERS_12.length, 12, 'All 12 regional leaders preserved intact');
-  assert.equal(ALL_COGNITIVE_NPCS.length, 138, '126 canonical characters + 12 regional leaders = 138 cognitive brains, including the three live Blackthorne household professionals');
+  assert.equal(ALL_COGNITIVE_NPCS.length, 138, '126 canonical characters + 12 regional leaders = 138 cognitive brains, including the integrated Blackthorne court and household cast');
   const sim = new GameSimulation();
   const brain = new CognitiveNPCBrain(sim.state);
 
@@ -2973,7 +2973,7 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 138-
   assert.ok(borenCards.some(c => c.source === 'political_register'), 'Regional Leader Boren Kael surfaces archival political card');
 
   // 5) Living-World Autonomous Cast (36 agents) & Inter-NPC Directed Graph (>60% non-Eldar edges)
-  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 65, 'The four newly registered characters add four autonomous agents');
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 65, 'The 19 court-cast records add 19 autonomous agents');
   for (const keyRuler of ['ysra_hald', 'maelin_thornhart', 'othmar_veyrmark', 'aurelian_ix', 'cedric_ashbourne', 'valric_thornwall', 'mira_solen', 'hakon_strom']) {
     assert.ok(AUTONOMOUS_AGENT_PROFILES.some(a => a.id === keyRuler), `${keyRuler} promoted to active autonomous agent`);
   }
@@ -5463,7 +5463,7 @@ test('91. Domain-Scoped Selector Cache Invalidation & Selective Memoization Pres
   assert.notEqual(loc1, loc2, 'Location dossier must invalidate when active siege state changes');
 });
 
-test('92. Authoritative 119-Character Capability Registry Consistency Across All Modules', async () => {
+test('92. Authoritative 138-Character Capability Registry Consistency Across All Modules', async () => {
   const {
     ALL_COGNITIVE_NPCS,
     REGIONAL_LEADERS_12,
@@ -9360,7 +9360,7 @@ test('175. Living World II: Full-Cast 119-Character Life Tiers, Individualized S
   const sim = new GameSimulation({ seed: 20261212 });
   const lives = sim.state.livingRealm.characterLives;
   assert.ok(lives && typeof lives === 'object', 'characterLives must initialize on campaign creation');
-  assert.equal(Object.keys(lives).length, ALL_COGNITIVE_NPCS.length, 'All 119 registered characters must have a life record');
+  assert.equal(Object.keys(lives).length, ALL_COGNITIVE_NPCS.length, 'All 138 registered characters must have a life record');
 
   // Strict tier accounting: 1 player_sovereign (Eldar), 2 historical_record (deceased), 46 strategic_actor, 70 independent_character
   const tierCounts = { player_sovereign: 0, historical_record: 0, strategic_actor: 0, independent_character: 0 };
