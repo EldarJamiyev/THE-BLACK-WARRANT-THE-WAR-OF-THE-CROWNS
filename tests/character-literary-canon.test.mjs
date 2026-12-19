@@ -170,6 +170,32 @@ test('expanded journey registry routes every cast group to its scene-ready story
 });
 
 
+test('Volume XXXIV routes five existing champions to author-only family histories', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/34-the-lives-behind-the-oaths.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  assert.equal([...history.matchAll(/^## \\d+\\./gm)].length, 5);
+  assert.equal([...history.matchAll(/^### Third-person limited viewpoint:/gm)].length, 5);
+  assert.match(history, /authorial supporting figures/i);
+  assert.match(history, /strictly non-supernatural/i);
+  assert.match(history, /not copied into shared NPC knowledge/i);
+  const ids = ['mahir_qadren','khasar_tegin','dain_orrow','haakon_greywake','garran_veld'];
+  for (const id of ids) {
+    const journey = getExpandedCharacterJourney(id);
+    const profile = getCharacterLiteraryProfile(id);
+    assert.ok(journey, 'missing existing champion journey: ' + id);
+    assert.ok(profile, 'missing existing champion profile: ' + id);
+    assert.ok(journey.supplementalHistoryDocuments.includes(historyPath), 'missing history route: ' + id);
+    assert.equal(journey.supplementalHistoryDocument, historyPath);
+    assert.equal(profile.expandedJourney.supplementalHistoryDocument, historyPath);
+    assert.ok(!(journey.supplementalStoryCycleDocuments || []).includes(historyPath), 'biography must not be misclassified as a campaign story cycle');
+  }
+  const mahirGuidance = formatCharacterLiteraryGuidance(getCharacterLiteraryProfile('mahir_qadren'));
+  const haakonGuidance = formatCharacterLiteraryGuidance(getCharacterLiteraryProfile('haakon_greywake'));
+  assert.ok(!mahirGuidance.includes('Rafi Qadren') && !mahirGuidance.includes('Nadira Qadren'));
+  assert.ok(!haakonGuidance.includes('Mera Eik'), 'author-only past romance must not leak into live dialogue guidance');
+});
+
+
 test('the authored story cycles and Peak Six scenes cover every cognitive character and Vane exactly once', () => {
   const registry = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
   const cycleFiles = [
