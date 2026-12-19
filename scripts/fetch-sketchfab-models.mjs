@@ -101,10 +101,24 @@ endpoint.searchParams.set('downloadable', 'true');
 endpoint.searchParams.set('count', '40');
 const response = await api(endpoint.toString());
 const payload = await response.json();
-const candidates = (payload.results || []).filter((m) => explicitlyDownloadable(m) && allowedLicense(m)).map((m) => {
+const searchResults = payload.results || [];
+const candidates = searchResults.filter((m) => explicitlyDownloadable(m) && allowedLicense(m)).map((m) => {
   const item = attribution(m);
   const text = `${item.title} ${m.description || ''} ${(m.tags || []).map((t) => typeof t === 'string' ? t : t.name).join(' ')}`.toLowerCase();
   const relevance = terms.reduce((score, term) => score + (text.includes(term) ? 1 : 0), 0);
   return { ...item, downloadable: true, vertices: m.vertexCount ?? m.vertex_count ?? null, faces: m.faceCount ?? m.face_count ?? null, relevance, thumbnail: m.thumbnails?.images?.[0]?.url || null };
 }).filter((m) => m.relevance > 0).sort((a, b) => (a.license === 'cc0' ? 0 : 1) - (b.license === 'cc0' ? 0 : 1) || b.relevance - a.relevance || (a.faces ?? Infinity) - (b.faces ?? Infinity));
-console.log(JSON.stringify({ query, candidateCount: candidates.length, candidates: candidates.slice(0, 20) }, null, 2));
+console.log(JSON.stringify({
+  query,
+  searchResultCount: searchResults.length,
+  candidateCount: candidates.length,
+  rejectedSamples: candidates.length ? [] : searchResults.slice(0, 5).map((m) => ({
+    uid: m.uid,
+    title: m.name,
+    license: m.license,
+    isDownloadable: m.isDownloadable,
+    is_downloadable: m.is_downloadable,
+    downloadable: m.downloadable,
+  })),
+  candidates: candidates.slice(0, 20),
+}, null, 2));
