@@ -86,6 +86,7 @@ test('the 19 approved Blackthorne people are canonical, cognitive, autonomous an
     assert.ok(cognitiveIds.has(id), `not in cognitive cast: ${id}`);
     assert.equal(CHARACTER_CAPABILITY_REGISTRY[id]?.searchable, true, `not searchable: ${id}`);
     assert.equal(character.locationId, 'blackthorne_keep', `wrong home location: ${id}`);
+    assert.ok(character.art?.startsWith('assets/art/extended/'), `missing dedicated portrait path: ${id}`);
     assert.ok(keep.presentCharacters.includes(id), `not in Blackthorne presence registry: ${id}`);
     assert.ok(AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === id), `missing Living Realm agent: ${id}`);
 
