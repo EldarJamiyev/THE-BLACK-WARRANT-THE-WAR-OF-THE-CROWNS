@@ -12,6 +12,7 @@ import { TOGRUL_GARAMOV_PORTRAIT, TOGRUL_GARAMOV_CANON } from './togrul-garamov-
 import { PEAK_SIX_CHARACTERS } from './peak-six-character-canon.js';
 import { INDEPENDENT_CAST_4 } from './independent-cast.js';
 import { GARAMOV_FOUR_CHARACTERS } from './garamov-four-character-canon.js';
+import { BLACKTHORNE_HOUSEHOLD_CHARACTERS } from './blackthorne-household-canon.js';
 export { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 
 export const ART_ASSETS = {
@@ -906,7 +907,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.blackthorneKeep,
     hasIllustratedPlate: true,
     resources: ['iron_ore', 'silver', 'slate', 'timber'],
-    presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne', 'odran_voss', 'kael_draven', 'aldwin_crowe', 'ysabet_marlowe', 'mistress_elowen', 'seraphine_ashford'],
+    presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne', 'odran_voss', 'kael_draven', 'aldwin_crowe', 'ysabet_marlowe', 'mistress_elowen', 'seraphine_ashford', 'mathias_wrenford', 'isolde_fenwick', 'tristan_valehart'],
     description: 'Eldar Garamov\'s ancestral fortress built of Graveglass Quarry stone and Slate Widow roofing above Blackthorne Ward (4,400 residents), housing the Great Survey Archive, Garamov Mint, Garamov Family Vault, Winter Reserve Granaries, Blackthorne Infirmary, Black Banner Bastion, and Aliya\'s Rose Garden.'
   },
   {
@@ -2797,7 +2798,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
 ];
 
 export const TOGRUL_GARAMOV_CHARACTER = { ...TOGRUL_GARAMOV_CANON };
-export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4, ...GARAMOV_FOUR_CHARACTERS];
+export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4, ...GARAMOV_FOUR_CHARACTERS, ...BLACKTHORNE_HOUSEHOLD_CHARACTERS];
 
 // Attach canonical house/family/institution metadata onto every character record
 for (const c of CANON_CHARACTERS) {
@@ -2833,6 +2834,13 @@ for (const c of INDEPENDENT_CAST_4) {
 }
 
 for (const c of GARAMOV_FOUR_CHARACTERS) {
+  const seat = CANON_SETTLEMENTS.find(s => s.id === c.locationId);
+  if (seat && Array.isArray(seat.presentCharacters) && !seat.presentCharacters.includes(c.id)) {
+    seat.presentCharacters.push(c.id);
+  }
+}
+
+for (const c of BLACKTHORNE_HOUSEHOLD_CHARACTERS) {
   const seat = CANON_SETTLEMENTS.find(s => s.id === c.locationId);
   if (seat && Array.isArray(seat.presentCharacters) && !seat.presentCharacters.includes(c.id)) {
     seat.presentCharacters.push(c.id);
