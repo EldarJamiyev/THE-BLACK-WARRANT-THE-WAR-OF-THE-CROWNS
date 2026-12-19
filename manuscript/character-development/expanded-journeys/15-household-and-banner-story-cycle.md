@@ -295,3 +295,174 @@ The request reaches Mathias because the delay affects a household appointment. M
 
 **Aftermath to remember:** Record the horse’s condition, the changed journey plan and the actual rest or treatment provided. Private mounts are not silently added to the Black Banner horse pool, and animal welfare is not traded for ceremonial convenience.
 
+### 14. Lady Eveline Rosenthal — The proposal and the seal
+
+**Character ID:** `eveline_rosenthal`  
+**Scene:** The Proposal and the Seal
+
+A sealed dispatch reaches the Keep with terms that appear generous until Eveline compares the wording of its accompanying letter with the draft instrument. One passage would allow a foreign party to describe a provisional audience as a concluded agreement. Eveline marks the discrepancy, records who supplied each document and asks Lord Lucien Veyne to assess the strategic implications. She consults Serella on the proper House form, then places the proposal before Eldar without presenting it as accepted.
+
+**Aftermath to remember:** A proposal was received and examined; no treaty, troop pledge or entry permission exists unless Eldar expressly authorizes it. Eveline’s courtesy must never be mistaken for sovereign consent.
+
+### 15. Ser Malcolm Greymark — The post that cannot be doubled
+
+**Character ID:** `malcolm_greymark`  
+**Scene:** The Post That Cannot Be Doubled
+
+Malcolm reviews a household-security return that assigns the same small detachment to an estate-road patrol and a gate relief at overlapping hours. He lays both lists beside Garran Holt’s watch schedule and asks which duty is to be covered before a transfer is approved. He does not improve the report by counting one guard twice. The practical answer is a revised rota and a clear record of the post left unassigned until relief can be arranged.
+
+**Aftermath to remember:** House and Domain security remain within their established personnel totals. Malcolm coordinates assigned security; Garran retains the Keep’s keys, access control and fortress watch. Neither office creates additional soldiers or takes command of the Black Banner.
+
+### 16. Lord Hugh Fenmere — The measure before the rent
+
+**Character ID:** `hugh_fenmere`  
+**Scene:** The Measure Before the Rent
+
+Two estate returns arrive with different figures for the same grain store. Hugh checks the weigh marks, distinguishes the quantity physically counted from the tenant’s harvest estimate, and leaves the unexplained difference open rather than naming a culprit. He asks for the original delivery notes and prepares a short report for Mistress Ysabet Marlowe. A rent entry is not treated as money received, and the House is not promised grain that has yet to be harvested or delivered.
+
+**Aftermath to remember:** Measured stock, forecast yield, rent due and collected revenue remain separate facts. Hugh protects productive land and tenant obligations through evidence; Ysabet retains treasury authority and expenditure approval.
+
+### 17. Lord Alistair Penrose — The seal that stayed in its box
+
+**Character ID:** `alistair_penrose`  
+**Scene:** The Seal That Stayed in Its Box
+
+Two copies of a House instrument are brought to the chancery table. Their wording is nearly identical, but one lacks a witness reference and the other has a seal impression whose custody is not recorded. Alistair refuses to treat either copy as an executed original. He compares the register entries, asks Serella to verify the dynastic reference and prepares a corrected draft for Eldar’s consideration. The seal remains secured until the authority and chain of execution are clear.
+
+**Aftermath to remember:** Correct wording does not create authority. Alistair prepares and authenticates House instruments; he does not ratify treaties, alter the Dynastic Register or grant entry rights without Eldar’s decision.
+
+### 18. Ser Roland Ashcombe — The assigned door
+
+**Character ID:** `roland_ashcombe`  
+**Scene:** The Assigned Door
+
+A private audience and a household departure are scheduled close together. Roland checks which members of the personal detail are assigned to each movement and refuses to send the same guard to both places. He reports the uncovered interval to Garran rather than quietly assuming the Castellan’s gate watch can be borrowed. Once the duty is clarified, Roland positions the escort where it can see the approach without turning an ordinary household passage into a show of force.
+
+**Aftermath to remember:** Roland protects the people explicitly assigned to him. Garran remains responsible for the Keep’s gates, keys, access control and fortress security; no separate garrison is created.
+
+### 19. Master Benedict Crownhall — The name without a receipt
+
+**Character ID:** `benedict_crownhall`  
+**Scene:** The Name Without a Receipt
+
+During the Banner pay reconciliation, one sworn name appears on the wage roll and on an approved payment schedule but has no matching receipt. Benedict marks the entry as unresolved instead of deleting the obligation or counting the sum as delivered. He compares the sworn roll with Harlan Wycliffe’s campaign account and submits the discrepancy to Ysabet Marlowe for treasury review. The ledger remains open until the payment’s actual status is established.
+
+**Aftermath to remember:** A wage due, a payment authorized, a payment issued and a receipt acknowledged are different states. Benedict administers payroll; Ysabet retains treasury authorization and Harlan retains quartermaster delivery records. The Banner budget and sworn strength do not increase.
+
+### 20. Master Corvin Steelwright — The buckle under the light
+
+**Character ID:** `corvin_steelwright`  
+**Scene:** The Buckle Under the Light
+
+A repaired harness buckle appears sound at first glance, but Corvin finds that its pin does not seat cleanly under pressure. He marks the item as awaiting repair rather than returning it to the serviceable store. Hadrik Stonehand examines the metalwork while Harlan’s inventory records the item as temporarily unavailable. Corvin gives the workshop a realistic completion estimate and refuses to certify the piece merely because a departure is expected.
+
+**Aftermath to remember:** Equipment in storage is not automatically serviceable. Corvin certifies only inspected repairs and works within existing armoury and repair billets; he does not authorize new procurement or add Banner personnel.
+
+### 21. Lord Garrick Morn — The charge before the finding
+
+**Character ID:** `garrick_morn`  
+**Scene:** The Charge Before the Finding
+
+A written allegation against a respected Banner member reaches the provost office. Garrick separates the accusation from the witness statements, preserves the original evidence packet and records who has handled it. He asks for the soldier’s account before deciding whether a formal charge is supported. His questions are severe but procedural; the accused’s service record is neither proof of innocence nor proof of guilt.
+
+**Aftermath to remember:** Allegation, evidence, finding and remedy remain distinct. Garrick’s jurisdiction is Banner discipline and custody under its established laws; he does not command extra troops or exercise civil authority over Domain residents.
+
+### 22. Ser Oswin Fletcher — The wind across the practice range
+
+**Character ID:** `oswin_fletcher`  
+**Scene:** The Wind Across the Practice Range
+
+A change in the valley wind alters the line of an afternoon practice volley. Oswin suspends the next firing sequence long enough to check the flags, range marks and condition of the strings. He records which equipment is ready and which needs service, then sends Aldwin Crowe an honest readiness note. He does not claim that a clear practice target guarantees the same result from a ridge, street or rain-darkened field.
+
+**Aftermath to remember:** Ranged strength remains within the existing Black Banner establishment and ammunition must be accounted for. Oswin trains and coordinates the ranged arm; Aldwin retains operational field command.
+
+### 23. Master Edric Stoneward — The wall behind the drawing
+
+**Character ID:** `edric_stoneward`  
+**Scene:** The Wall Behind the Drawing
+
+A fortress sketch marks a promising point for a possible approach, but the measurements cover only the visible face of the wall. Edric asks for the internal inspection, foundation evidence and material notes before offering a structural conclusion. He explains which details are measured, which are estimated and which remain unknown. His report gives Eldar and Aldwin options for further survey; it does not claim that a breach is certain or that a siege has begun.
+
+**Aftermath to remember:** Engineering advice is bounded by inspection, materials, labour and time. The established engineering billets remain inside the 1,000 sworn Banner, and Edric cannot initiate a siege or replace Aldwin’s field command.
+
+### 24. Lord Roderic Vale — The remount that needed rest
+
+**Character ID:** `roderic_vale`  
+**Scene:** The Remount That Needed Rest
+
+Before a mounted exercise, Roderic receives a report that one of the available horses has been worked hard on the previous day. The animal is saddled and responsive, but its condition is not yet suitable for another demanding ride. Roderic checks the gait, feed, water and tack, then adjusts the exercise to use a rested mount. He records the delay as a readiness fact rather than hiding it to satisfy the timetable.
+
+**Aftermath to remember:** Cavalry readiness depends on riders and animals. Existing cavalry billets and campaign-horse pools remain unchanged; horses are not soldiers, and Aldwin retains field command.
+
+### 25. Ser Gareth Blackthorn — The trial repeated
+
+**Character ID:** `gareth_blackthorn`  
+**Scene:** The Trial Repeated
+
+A candidate performs well in the opening drill but loses control of a sparring exchange when the position changes. Gareth stops the trial, explains the specific failure and records what the candidate did correctly as well as what must improve. He offers another period of training instead of lowering the standard or promising immediate admission. The candidate leaves with a clear requirement and no false claim that the oath has already been accepted.
+
+**Aftermath to remember:** Assessment, training and sworn admission are separate steps. The established intake and 18–30 month training period remain constraints; candidates are not added to the 1,000 sworn members before qualification and oath.
+
+### 26. Commander Halric Voss — The marker on the exposed flank
+
+**Character ID:** `halric_voss`  
+**Scene:** The Marker on the Exposed Flank
+
+During a quiet review of the formation board, Halric places a marker on a flank whose relief route is longer than the map first suggests. He explains how fatigue and the time required to bring reserves forward could change the position. He does not claim that the plan must fail; he offers the evidence and an alternative deployment for Aldwin to consider. His counsel is direct without turning disagreement into a personal challenge.
+
+**Aftermath to remember:** Halric’s experience informs decisions but does not make him infallible. He remains a senior officer and adviser; Aldwin retains field command, Cedric retains command continuity and Eldar retains sovereign authority.
+
+### 27. Ser Brynn Calder — The standard’s fastening
+
+**Character ID:** `brynn_calder`  
+**Scene:** The Standard’s Fastening
+
+Before a formal formation, Brynn checks the crowned-raven standard’s fastening and the assigned escort. One tie has loosened, and he asks for it to be repaired before the cloth is raised. He confirms the standard’s condition and location with the officer responsible for the order. The men see the familiar emblem, but Brynn does not claim that the cloth protects its bearer from ordinary danger or decides what the line will do.
+
+**Aftermath to remember:** The standard carries institutional meaning and physical risk. Brynn follows Aldwin’s operational orders and assigned protection; it grants no command and has no supernatural effect.
+
+### 28. Captain Torren Reed — The trail that ended at the ridge
+
+**Character ID:** `torren_reed`  
+**Scene:** The Trail That Ended at the Ridge
+
+A scout returns with a report of fresh tracks leading toward a ridge, but snow has erased the route beyond the last visible mark. Torren records the time, weather, source and exact limit of the observation. He asks whether another patrol has independent evidence before the report is presented to Aldwin. Odran Voss may compare the information with covert sources, but Torren does not claim to know what lies beyond the ridge.
+
+**Aftermath to remember:** Field observation, second-hand report and inference must remain distinguishable. Torren leads the existing scout element; Odran retains covert intelligence and Aldwin decides how reconnaissance informs field operations.
+
+### 29. Lady Evelyne Marcell — The invitation she could refuse
+
+**Character ID:** `evelyne_marcell`  
+**Scene:** The Invitation She Could Refuse
+
+Evelyne receives an invitation to a small household gathering and decides which conversation she wishes to join. A guest tries to draw her into discussing another person’s private letter; she declines, explaining that courtesy does not make a confidence hers to repeat. Her attention moves instead to a question about correspondence and the expectations placed upon young women at court. She leaves the exchange with her own opinion intact, rather than becoming a symbol of someone else’s plan.
+
+**Aftermath to remember:** Evelyne is eighteen, socially capable and independent. No affair, romantic relationship, consent, jealousy or reaction from Aliya is presumed. Aliya remains Eldar’s established wife, and Evelyne decides her own boundaries.
+
+### 30. Lady Beatrice Fenwick — The place prepared for a guest
+
+**Character ID:** `beatrice_fenwick`  
+**Scene:** The Place Prepared for a Guest
+
+Beatrice reviews the order of chairs for a visiting noble household. A place is prepared near the host, but the guest’s invitation has not yet been confirmed. Beatrice asks the receiving officer to distinguish a courteous arrangement from a promise of access or political standing. She adjusts the seating to preserve the guest’s dignity while leaving the decision about the audience to the person authorized to grant it.
+
+**Aftermath to remember:** Beatrice assists with etiquette and guest reception. She does not authorize entry, conduct diplomacy or speak for Aliya or Eldar without a specific delegation.
+
+### 31. Mistress Nella Reed — The room ready, the papers untouched
+
+**Character ID:** `nella_reed`  
+**Scene:** The Room Ready, the Papers Untouched
+
+An instruction about a room change reaches the household service rota after the first preparation has begun. Nella checks which tasks have been completed, passes the revised request to the staff already assigned and records what remains unfinished. A sealed packet lies on the desk; she leaves it exactly where its owner placed it. Her competence is shown in the order of the work and the accuracy of the handover, not in discovering information she has no right to read.
+
+**Aftermath to remember:** Nella maintains practical household routines and respects privacy. She is not a spymaster, has no automatic access to private correspondence and does not create new staff totals.
+
+### 32. Lady Ysoria Vale — The copy and the original
+
+**Character ID:** `ysoria_vale`  
+**Scene:** The Copy and the Original
+
+At an invited reading, Ysoria notices that a copied passage does not match the wording in the original document. She marks the line for its owner, but does not decide which version is authoritative or open the sealed paper beside it. The difference may be a copying error, an intentional revision or an incomplete excerpt; she refuses to name a cause without evidence. She offers to read the corrected text aloud once the owner has decided what may be shared.
+
+**Aftermath to remember:** Reading and copying do not confer ownership or legal authority. Ysoria assists when invited, protects sealed correspondence and does not turn a copy into an authenticated original.
+
