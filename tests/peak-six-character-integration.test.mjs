@@ -43,10 +43,10 @@ test('Peak Six are unique additions to canonical, cognitive, literary and journe
     assert.ok(profile.sceneSeeds.length >= 3);
   }
 
-  assert.equal(ALL_COGNITIVE_NPCS.length, 116);
-  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 117);
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 117);
-  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 117);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 119);
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 120);
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 120);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 120);
 });
 
 test('Peak Six occupy existing polities and do not expand the polity count', () => {
