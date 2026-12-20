@@ -568,6 +568,33 @@ export function registerTwoHearthsArticles(simOrState, { docketId = '', courtDec
   articles.status = 'ratified';
   return { ok: true, articles, message: 'The Articles are registered. Aliya’s Writ, Serella’s heir status and Mirelle’s Blackfen jurisdiction remain unchanged; Church recognition remains unresolved.' };
 }
+/** Final terms require separate affirmative signatures from Eldar, Aliya and Mirelle. */
+export function ratifyTwoHearthsMarriageContract(simOrState, { contractId = '', signatures = {} } = {}) {
+  const state = unwrapDynastySimulation(simOrState);
+  if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
+  const dyn = state.dynasty || (state.dynasty = createInitialDynastyState());
+  const articles = ensureTwoHearthsState(dyn);
+  if (articles.status !== 'ratified') return { ok: false, message: 'The Articles of the Two Hearths must be High-Court registered before final contract signatures.' };
+  if (articles.consent?.aliya_jamiyeva?.status !== 'granted' || articles.consent?.mirelle_ashcombe?.status !== 'granted') {
+    return { ok: false, message: 'The separate prior consent record from Aliya and Mirelle is required.' };
+  }
+  const contract = dyn.marriageContracts?.find(item => item.id === contractId && item.candidateId === 'mirelle_ashcombe');
+  if (!contract || contract.status !== 'drafted') return { ok: false, message: 'A current draft of the Mirelle marriage contract is required.' };
+  const requiredSignatures = ['eldar_garamov', 'aliya_jamiyeva', 'mirelle_ashcombe'];
+  if (!requiredSignatures.every(id => signatures[id] === true)) {
+    return { ok: false, message: 'Final contract ratification requires separate affirmative signatures from Eldar, Aliya and Mirelle.' };
+  }
+  contract.signatures = Object.fromEntries(requiredSignatures.map(id => [id, true]));
+  contract.status = 'ratified';
+  contract.ratifiedDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  contract.signedDay = contract.ratifiedDay;
+  return {
+    ok: true,
+    contract,
+    message: 'The final contract terms are separately accepted by Eldar, Aliya and Mirelle. No dowry, grain, title or jurisdiction is transferred by signature alone; a separate wedding action is still required.'
+  };
+}
+
 export function solemnizeTwoHearthsMarriage(simOrState, { candidateId = 'mirelle_ashcombe' } = {}) {
   const state = unwrapDynastySimulation(simOrState);
   if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
@@ -575,7 +602,10 @@ export function solemnizeTwoHearthsMarriage(simOrState, { candidateId = 'mirelle
   const articles = ensureTwoHearthsState(dyn);
   if (candidateId !== 'mirelle_ashcombe' || articles.status !== 'ratified') return { ok: false, message: 'The Articles must be ratified before a wedding can be solemnized.' };
   if (articles.consent.aliya_jamiyeva.status !== 'granted' || articles.consent.mirelle_ashcombe.status !== 'granted') return { ok: false, message: 'Both women’s recorded consent is required.' };
-  if (!dyn.marriageContracts?.some(contract => contract.candidateId === candidateId && contract.status === 'ratified')) return { ok: false, message: 'A ratified adult marriage contract is required first.' };
+  const finalContract = dyn.marriageContracts?.find(contract => contract.candidateId === candidateId && contract.status === 'ratified');
+  if (!finalContract || !['eldar_garamov', 'aliya_jamiyeva', 'mirelle_ashcombe'].every(id => finalContract.signatures?.[id] === true)) {
+    return { ok: false, message: 'A final adult contract with separate Eldar, Aliya and Mirelle signatures is required first.' };
+  }
   if (!Array.isArray(dyn.spouseIds)) dyn.spouseIds = ['aliya_jamiyeva'];
   if (!dyn.spouseIds.includes(candidateId)) dyn.spouseIds.push(candidateId);
   dyn.spouseId = 'aliya_jamiyeva';
