@@ -65,6 +65,12 @@ function collectDossierManuscriptSources(journey) {
   add('Main connected story cycle', journey.mainStoryCycleDocument, 'The wider connected campaign story.');
   (journey.supplementalStoryCycleDocuments || []).forEach(path => add('Supplementary story-cycle account', path, 'Additional scenes or connected character accounts.'));
   (journey.supplementalHistoryDocuments || []).forEach(path => add('Supplementary character history', path, 'Additional historical or viewpoint material.'));
+  if (journey.characterId === 'eldar_garamov') {
+    add('Eldar Garamov — Historical Biography', 'docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md', 'The source-aware lifetime biography and its established 22-movement architecture.');
+    add('Eldar Garamov — Biographical Epic Register', 'docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md', 'The structured biographical record and source-status distinctions.');
+    add('Eldar Garamov — Biography Canon Ledger', 'docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md', 'Open questions, chronology limits and evidence boundaries.');
+    add('Eldar Garamov — Historical Testimony Provenance', 'docs/ELDAR_GARAMOV_HISTORICAL_TESTIMONY_CHRONOLOGY_PROVENANCE_MATRIX.md', 'Speaker, chronology and provenance controls for historical testimony.');
+  }
   return sources;
 }
 
