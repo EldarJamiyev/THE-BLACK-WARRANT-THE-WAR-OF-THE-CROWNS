@@ -213,7 +213,10 @@ export function createInitialMartialRegisterCourierParties(graph, registerState,
       delivery.dispatchedDay = register.issuedDay;
       parties.push(party);
     } else {
-      delivery.status = 'route_unavailable';
+      delivery.status = 'awaiting_outer_hall_handoff';
+      delivery.originLocationId = 'frostgate_outer_hall';
+      delivery.routeStage = 'local_domain_relay';
+      delivery.handoffReason = 'No lawful foreign courier path; dispatch is deferred to Domain messengers at Frostgate Outer Hall.';
     }
   }
   return parties;
@@ -223,8 +226,10 @@ export function createMartialRegisterDomainRelayCouriers(graph, registerState, {
   const register = registerState?.documentId === MARTIAL_REGISTER_DOCUMENT_ID ? registerState : createInitialMartialRegisterState();
   const parties = [];
   for (const location of GAZETTEER_LOCATIONS) {
-    if (!isDomainInteriorLocation(graph, location)) continue;
     const delivery = register.deliveries[location.id];
+    const requiresDomainRelay = isDomainInteriorLocation(graph, location)
+      || delivery?.status === 'awaiting_outer_hall_handoff';
+    if (!requiresDomainRelay) continue;
     if (delivery?.status === 'delivered' || delivery?.status === 'in_transit') continue;
     const party = buildCourierParty(graph, {
       locationId: location.id,

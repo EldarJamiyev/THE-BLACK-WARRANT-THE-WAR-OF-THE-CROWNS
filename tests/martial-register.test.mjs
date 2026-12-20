@@ -96,6 +96,7 @@ test('new campaigns register the document at Valedorn and dispatch physical cour
     && party.polityId === 'garamov_domain'
   );
   assert.ok(domainRelays.length > 0, 'the Outer Hall handover must launch local Domain messengers');
+  assert.ok(Object.values(register.deliveries).every(item => item.status !== 'awaiting_outer_hall_handoff' || domainRelays.some(party => party.targetNodeId === item.locationId)), 'every location awaiting local handover must receive a Domain courier dispatch');
   assert.ok(domainRelays.every(party => party.startNodeId === 'frostgate_outer_hall' && party.hasDomainPermit));
   assert.ok(domainRelays.every(party => {
     const target = GAZETTEER_LOCATIONS.find(location => location.id === party.targetNodeId);
