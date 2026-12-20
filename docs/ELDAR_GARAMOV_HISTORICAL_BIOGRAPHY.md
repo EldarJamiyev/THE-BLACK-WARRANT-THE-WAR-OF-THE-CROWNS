@@ -284,7 +284,9 @@ The confirmed cost was eleven Black Bannermen killed and twenty-two wounded. Eld
 
 The current binding canon resolves the Widow's Notch injury as a right-shoulder wound. The original novel's right-shoulder scene and the updated runtime scar matrix now agree: Eldar's chronic shoulder ache is on the right, in cold and damp conditions. The former left-shoulder runtime entry has been superseded.
 
-# The Red Thaw of Frostgate — age twenty-five
+# Part XII — The other recorded campaigns and feats
+
+## The Red Thaw of Frostgate — age twenty-five
 
 The Red Thaw of Frostgate, also called the War of the Broken Compact, is the established age-twenty-five campaign between Widow's Notch at twenty-four and the winter-crossing error at twenty-six. Its complete literary account is [The Red Thaw of Frostgate](../manuscript/eldar-garamov/red-thaw-of-frostgate.md), with the chronological interlude embedded in the lifetime chronicle.
 
@@ -298,7 +300,7 @@ King Orsovan died in single combat while armed and actively resisting after refu
 
 The event is separate from Frostgate Relief, Widow's Notch, the Siege of Frostwall, Shaft Nine, the age-twenty-six winter-crossing error, Duchess Elira's age-twenty-seven death and Greybridge at age twenty-eight. None of their fixed outcomes, casualty figures or causes are altered.
 
-# Part XII — The other recorded campaigns and feats
+
 
 The runtime registry preserves ten major feats. They belong to Eldar's lifetime, but their exact dates and relative order are not fixed. They are presented here as separate episodes, not forced into an artificial timeline. They should eventually receive full dramatic scenes with verified participants, operational context, decisions and aftermath; where those details are not presently documented, they remain to be researched rather than invented.
 
