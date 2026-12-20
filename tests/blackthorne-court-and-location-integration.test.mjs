@@ -428,7 +428,7 @@ test('opening Blackthorne presence is grouped by institution with no duplicate c
   assert.equal(sectionOf('tristan_valehart'),'keep-service-inner-household');
   assert.equal(sectionOf('evelyne_marcell'),'visiting-supplemental');
   assert.equal(people.find(person => person.id === 'evelyne_marcell')?.storyCardOnly,true);
-  assert.equal(people.find(person => person.id === 'tavian_rusk')?.courtSubsectionId,'senior-discipline');
+  assert.equal(people.find(person => person.id === 'tavian_rusk')?.courtSubsectionId,'high-command');
 });
 
 test('court sections respond to live location and presence without changing canonical office data', () => {
