@@ -231,7 +231,7 @@ The historical records must not be compressed into one event:
 - The hostile field leaders were recorded only as **"Veyr" and "Salk"**. Their legal identities, affiliation and sponsor remain unconfirmed.
 - Eldar's later **48-hour Night Watch of Widow's Wall** was a separate operation involving a five-person Ashen reconnaissance detachment attributed by recovered cipher to Marshal Severan Korr's northern command; Korr was not physically present.
 
-Torren Reed verifies later watch returns; the Domain Wardens Registry preserves Warden duty and casualty entries; Odran protects the source chain. Ser Garrick Vane, the Valedorn **Unbent Lion**, is a separate character and not a Domain Warden or member of House Garamov. Vane Garamov is Eldar's paternal grandfather. Garrick Morn is a separate Black Banner provost. Do not merge these names or records.
+Torren Reed verifies later watch returns; the Domain Wardens Registry preserves Warden duty and casualty entries; Odran protects the source chain. Ser Garrick Vane, the Valedorn **Unbent Lion**, has a separate Three Lanterns record of refusing to endorse a sanitised official account. That record is a parallel example of evidentiary integrity, not a Widow's Notch Domain Warden entry. The Domain Wardens Registry separately preserves the fourteen rescued Wardens and Sealfort duty record. Vane Garamov is Eldar's paternal grandfather; Garrick Morn is a separate Black Banner provost.
 
 **Expansion target:** post-battle memorial and maintenance, the Warden register, signal duty at Widow's Wall and a lawful observation inspection from permitted ground. Do not create a new fight at the Sealfort, a new casualty list or a surface/underground entry through the condemned track.
 
