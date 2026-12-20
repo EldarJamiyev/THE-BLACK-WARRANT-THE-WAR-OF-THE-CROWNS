@@ -138,7 +138,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     characterId:'kael_draven', name:'Kael Draven', tier:'major',
     narrativeFunction:'Emotionally flat founding Black Banner assault commander: a frontier-born professional whose instinct for decisive action is disciplined by mission purpose, honest reporting and responsibility for the soldiers who follow him; Toğrul’s unrelated brother by choice.',
     establishedAnchors:[
-      'Kael was born to a minor frontier landholding family outside the Garamov Domain; the family's exact settlement, names, genealogy and his birth date remain unassigned.',
+      'Kael was born to a minor frontier landholding family outside the Garamov Domain; the family\'s exact settlement, names, genealogy and his birth date remain unassigned.',
       'Before the Black Banner, he served as a junior officer in a conventional northern Garam garrison. The Three-Day Authorization ended with a burned supply depot and nineteen garrison soldiers killed after a three-day delay; his approximately six-hour relief estimate was an opportunity, not a guaranteed outcome. He rejected a quiet promotion and resigned.',
       'He served in the broader Garam frontier environment alongside or adjacent to Torvan Keld, whose shared hardship taught him the value and limits of endurance without a viable supply decision.',
       'He was present in the military environment of the established, pre-Banner, undated Siege of Frostwall and witnessed Eldar prioritize the larger civilian settlement before reaching Frostwall Watch at dawn. No casualty total or new sponsor is added.',
@@ -199,8 +199,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
     ],
     arcStages:[
       "Begin with the modest frontier holding, practical household work and earned knighthood; show what he learned about equipment, stores, maintenance and the cost of service.",
-      "Show conventional northern service, Torvan Keld's shared hardship and the Three-Day Authorization. Do not turn the six-hour estimate into a guaranteed counterfactual.",
-      "Place Kael within the established pre-Banner Siege of Frostwall and let Eldar's choice complicate his belief that only immediate action is courageous.",
+      "Show conventional northern service, Torvan Keld\'s shared hardship and the Three-Day Authorization. Do not turn the six-hour estimate into a guaranteed counterfactual.",
+      "Place Kael within the established pre-Banner Siege of Frostwall and let Eldar\'s choice complicate his belief that only immediate action is courageous.",
       "Show his questions to Odran and Aldwin, his decision to join, and his free acceptance of the exact Founding Oath.",
       "Preserve Widow’s Notch as the first Toğrul meeting and retain every later shared event; give the private casualty notebook a truthful, evidence-bounded purpose.",
       "Let Greybridge remain the central lesson: maintain offensive imagination while understanding that protecting the crossing was the mission Eldar chose.",
