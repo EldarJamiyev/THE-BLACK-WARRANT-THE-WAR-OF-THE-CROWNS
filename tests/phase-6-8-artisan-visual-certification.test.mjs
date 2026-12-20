@@ -377,14 +377,17 @@ test('Phase 6.16: Vellum status and metadata colours meet WCAG AA contrast on bo
 test('Phase 6.17: Shared settlement and Deep Reach court cards avoid compressed columns', () => {
   const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
   const ruleBody = (selector) => {
-    const escaped = selector.replace(/[.*+?^\u0024{}()|[\\]\\]/g, '\\$&');
-    const match = css.match(new RegExp('(?:^|\\n)' + escaped + '\\s*\\{([^}]*)\\}'));
-    assert.ok(match, 'Missing court sizing rule: ' + selector);
-    return match[1];
+    const marker = '\\n' + selector + ' {';
+    const position = css.lastIndexOf(marker);
+    assert.ok(position >= 0, 'Missing court sizing rule: ' + selector);
+    const open = css.indexOf('{', position);
+    const close = css.indexOf('}', open);
+    assert.ok(open >= 0 && close > open, 'Malformed court sizing rule: ' + selector);
+    return css.slice(open + 1, close);
   };
 
   const courtRail = ruleBody('.artisan-hub-court');
-  assert.match(courtRail, /min-width:\\s*0/i, 'The fixed-width settlement court rail must be allowed to size within its grid track');
+  assert.match(courtRail, /min-width:\\s*0/i, 'The settlement court rail must size within its grid track');
 
   const grid = ruleBody('.artisan-court-grid');
   assert.match(
