@@ -33,6 +33,167 @@ function shortGivenName(fullName = '') {
   return parts[parts.length - 1];
 }
 
+
+function formatDossierFieldLabel(value = '') {
+  return String(value || '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').replace(/^./, char => char.toUpperCase());
+}
+
+function renderDossierProfileList(label, values, testId = '') {
+  if (!Array.isArray(values) || !values.length) return '';
+  return '<section class="dossier-expanded-reading"' + (testId ? ' data-testid="' + esc(testId) + '"' : '') + '>'
+    + '<div class="intel-subhead">' + esc(label) + '</div>'
+    + '<ul class="dossier-literary-list">' + values.map(item => '<li>' + esc(item) + '</li>').join('') + '</ul>'
+    + '</section>';
+}
+
+function collectDossierManuscriptSources(journey) {
+  if (!journey) return [];
+  const sources = [];
+  const seen = new Set();
+  const add = (label, path, note = '') => {
+    const value = String(path || '').replace(/^\.\//, '');
+    if (!(value.startsWith('manuscript/') || value.startsWith('docs/')) || !value.endsWith('.md') || value.split('/').some(part => !part || part === '.' || part === '..') || seen.has(value)) return;
+    seen.add(value);
+    sources.push({ label, path: value, note });
+  };
+  add('Individual character journey', journey.document, journey.dossierSummary);
+  add('Character foundation and early-life reference', journey.foundationDocument, 'Foundational character and cast reference.');
+  add('Dedicated biographical chapter', journey.biographicalManuscriptDocument, 'Long-form biographical chapter.');
+  add('Character-specific campaign arc', journey.campaignDocument, 'Campaign context and consequential story threads.');
+  add('Relationship and memory cycle', journey.relationshipDocument, 'Relationship development and memory consequences.');
+  add('Character story cycle', journey.storyCycleDocument, 'Authored scenes and long-form story-cycle material.');
+  add('Main connected story cycle', journey.mainStoryCycleDocument, 'The wider connected campaign story.');
+  (journey.supplementalStoryCycleDocuments || []).forEach(path => add('Supplementary story-cycle account', path, 'Additional scenes or connected character accounts.'));
+  (journey.supplementalHistoryDocuments || []).forEach(path => add('Supplementary character history', path, 'Additional historical or viewpoint material.'));
+  if (journey.characterId === 'eldar_garamov') {
+    add('Eldar Garamov — Historical Biography', 'docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md', 'The source-aware lifetime biography and its established 22-movement architecture.');
+    add('Eldar Garamov — Biographical Epic Register', 'docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md', 'The structured biographical record and source-status distinctions.');
+    add('Eldar Garamov — Biography Canon Ledger', 'docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md', 'Open questions, chronology limits and evidence boundaries.');
+    add('Eldar Garamov — Historical Testimony Provenance', 'docs/ELDAR_GARAMOV_HISTORICAL_TESTIMONY_CHRONOLOGY_PROVENANCE_MATRIX.md', 'Speaker, chronology and provenance controls for historical testimony.');
+  }
+  return sources;
+}
+
+function renderDossierManuscriptSources(profile) {
+  const sources = collectDossierManuscriptSources(profile?.expandedJourney);
+  if (!sources.length) return '';
+  return '<section class="dossier-manuscript-index" data-testid="dossier-manuscript-index">'
+    + '<div class="intel-subhead">Read the Complete Manuscript Archive</div>'
+    + '<p class="intel-note">These authored source chapters open inside the game. They are archive material for the reader, not automatic knowledge held by the character.</p>'
+    + '<div class="dossier-manuscript-link-list">'
+    + sources.map(source => '<div class="dossier-manuscript-link-row"><div><strong>' + esc(source.label) + '</strong>'
+      + (source.note ? '<small>' + esc(source.note) + '</small>' : '')
+      + '<small class="dossier-manuscript-path">' + esc(source.path) + '</small></div>'
+      + '<button type="button" class="cmd-btn gold" data-action="read-dossier-manuscript" data-path="' + esc(source.path) + '" data-title="' + esc(source.label) + '">Read →</button></div>').join('')
+    + '</div></section>';
+}
+
+
+function renderDossierNarrativeBiography(profile) {
+  if (!profile) return '';
+  const paragraphs = [];
+  const add = (lead, values, tail = '') => {
+    if (!Array.isArray(values) || !values.length) return;
+    paragraphs.push(lead + values.join(' ') + tail);
+  };
+  if (profile.narrativeFunction) {
+    paragraphs.push('The narrative centre of this life is established as follows: ' + profile.narrativeFunction
+      + ' This describes the character’s place in the wider human and political story; it does not prescribe a final choice or outcome.');
+  }
+  add('The biography rests on these established life, identity and continuity anchors: ', profile.establishedAnchors,
+    ' Together they form the record that later scenes must respect.');
+  add('The defining pressures in this character’s public and private life are: ', profile.centralTensions,
+    ' These pressures can change through play, but they are not interchangeable or resolved by assumption.');
+  add('The character’s independent aims are: ', profile.independentAims,
+    ' These goals belong to the character and should not be reduced to automatic obedience or a single political function.');
+  add('The relationships that shape this life are understood through: ', profile.relationshipLenses,
+    ' Each bond retains its own history, limits and direction; one relationship does not determine another.');
+  add('The personal voice and convictions beneath the public role are recorded in these terms: ', profile.privateVoiceLines,
+    ' They provide interior texture without granting the character knowledge they have not earned.');
+  add('In conversation, the character’s established manner is governed by: ', profile.dialogueRules,
+    ' Speech should remain consistent with that temperament, vocabulary and authority.');
+  add('The long-form arc is arranged around these stages of pressure and change: ', profile.arcStages,
+    ' The stages describe a possible structure for development, not a forced campaign result.');
+  add('The story leaves these dramatic questions open: ', profile.dramaticQuestions,
+    ' Their answers must emerge from the manuscript, canon and player-driven events rather than being assumed in advance.');
+  add('The record supports further scenes built around: ', profile.sceneSeeds,
+    ' These are prompts for meaningful development, not events that have already happened.');
+  add('Finally, continuity is protected by these explicit boundaries: ', profile.canonBoundaries,
+    ' They preserve the difference between recorded fact, character belief, authorial design and unresolved possibility.');
+  return '<section class="dossier-biography-narrative" data-testid="dossier-biographical-narrative">'
+    + '<div class="intel-subhead">Expanded Biographical Narrative</div>'
+    + '<p class="intel-note">A continuous reading synthesized from this character’s established canon, literary profile and personal arc. It expands the presentation without inventing a new fixed past.</p>'
+    + paragraphs.map(paragraph => '<p>' + esc(paragraph) + '</p>').join('')
+    + '</section>';
+}
+
+function renderDossierLiteraryExpansion(profile) {
+  if (!profile) return '';
+  const sections = [
+    renderDossierProfileList('Established Biography, Canon & Personal Anchors', profile.establishedAnchors, 'dossier-established-anchors'),
+    renderDossierProfileList('Deep Character Tensions', profile.centralTensions, 'dossier-central-tensions-full'),
+    renderDossierProfileList('Independent Goals and Long-Term Aims', profile.independentAims, 'dossier-independent-aims-full'),
+    renderDossierProfileList('Defining Questions', profile.dramaticQuestions, 'dossier-dramatic-questions-full'),
+    renderDossierProfileList('Private Voice and Personal Convictions', profile.privateVoiceLines, 'dossier-private-voice-lines'),
+    renderDossierProfileList('Dialogue, Temperament and Speech Rules', profile.dialogueRules, 'dossier-dialogue-rules'),
+    renderDossierProfileList('Relationship Lenses and Important Bonds', profile.relationshipLenses, 'dossier-relationship-lenses'),
+    renderDossierProfileList('Long-Form Character Arc', profile.arcStages, 'dossier-arc-stages'),
+    renderDossierProfileList('Scene and Story Seeds', profile.sceneSeeds, 'dossier-scene-seeds'),
+    renderDossierProfileList('Canon, Continuity and Knowledge Boundaries', profile.canonBoundaries, 'dossier-canon-boundaries')
+  ].filter(Boolean).join('');
+  const journey = profile.expandedJourney;
+  const journeySummary = journey?.dossierSummary
+    ? '<p class="intel-note dossier-journey-summary">' + esc(journey.dossierSummary) + '</p>'
+    : '';
+  const journeyGuidance = journey?.runtimeGuidance
+    ? '<details class="dossier-journey-guidance"><summary>Additional narrative and continuity guidance</summary><p>' + esc(journey.runtimeGuidance) + '</p></details>'
+    : '';
+  return '<div class="dossier-expanded-literary-record" data-testid="dossier-expanded-literary-record">'
+    + renderDossierNarrativeBiography(profile)
+    + '<div data-testid="dossier-literary-profile">'
+    + sections + journeySummary + journeyGuidance
+    + '</div>'
+    + renderDossierManuscriptSources(profile)
+    + '</div>';
+}
+
+function renderDossierBiographicalRecord(biography, lifeChronology) {
+  const record = biography && typeof biography === 'object' ? biography : null;
+  const sections = [];
+  if (record) {
+    for (const [key, value] of Object.entries(record)) {
+      if (['summary', 'chronology'].includes(key) || value == null || value === '') continue;
+      const label = formatDossierFieldLabel(key);
+      if (Array.isArray(value)) {
+        if (!value.length) continue;
+        sections.push(renderDossierProfileList(label, value.map(item => {
+          if (typeof item === 'string') return item;
+          if (item && typeof item === 'object') return Object.entries(item).map(([k, v]) => formatDossierFieldLabel(k) + ': ' + String(v ?? '')).join(' · ');
+          return String(item);
+        })));
+      } else if (typeof value === 'string' || typeof value === 'number') {
+        sections.push('<div class="intel-row-item"><div class="intel-row-title"><strong>' + esc(label) + '</strong></div><div class="intel-row-sub">' + esc(value) + '</div></div>');
+      }
+    }
+  } else if (typeof biography === 'string' && biography.trim()) {
+    sections.push('<p class="dossier-prose">' + esc(biography) + '</p>');
+  }
+  const chronology = Array.isArray(lifeChronology) ? lifeChronology : (Array.isArray(record?.chronology) ? record.chronology : []);
+  if (chronology.length) {
+    sections.push('<div class="intel-subhead">Age-Anchored Life Chronology</div>'
+      + '<p class="intel-note">Chronology preserves the age markers and ordering present in the source record. It does not infer calendar birth dates, exact years or undated events, and it does not create new canon.</p>'
+      + '<div class="dossier-life-chronology">'
+      + chronology.map(item => '<article class="intel-row-item" data-timeline-age="' + esc(item.age ?? '') + '">'
+        + '<div class="intel-row-title"><strong>' + esc(item.age != null ? 'Age ' + item.age : 'Undated') + ' · ' + esc(item.title || item.label || 'Life event') + '</strong></div>'
+        + '<div class="intel-row-sub">' + esc(item.record || item.summary || item.description || '') + '</div></article>').join('')
+      + '</div>');
+  }
+  if (!sections.length) return '';
+  return '<div class="dossier-biographical-record" data-testid="dossier-full-biographical-record">'
+    + '<div class="intel-subhead">Biographical Detail and Life Chronology</div>'
+    + sections.join('') + '</div>';
+}
+
 function renderDirectionMiniRow(label, edge) {
   if (!edge || edge.available === false) {
     return `<div class="dossier-dir-row"><span class="dossier-dir-lbl">${esc(label)}</span><span class="intel-empty-inline">No Verified Reports</span></div>`;
@@ -78,7 +239,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
   ];
 
   return `
-    <div class="dossier-modal artisan-book-dossier artisan-oak-frame" role="dialog" aria-label="Character Dossier: ${esc(dossier.name)}" data-testid="character-dossier-modal">
+    <div class="dossier-modal artisan-book-dossier artisan-oak-frame" role="dialog" aria-label="Character Dossier: ${esc(dossier.name)}" data-testid="character-dossier-modal" data-character-id="${esc(dossier.id)}">
       <div class="artisan-book-topbar">
         <div class="artisan-book-topbar-brand">
           <img class="artisan-book-topbar-crest" src="./assets/banners/thumb/${esc(dossier.polityId || 'garamov_domain')}.webp" alt="" onerror="this.style.display='none'">
@@ -146,30 +307,8 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
               </div>
             ` : ''}
 
-            ${dossier.literaryProfile ? `
-              <div class="dossier-literary-guidance" data-testid="dossier-literary-profile" style="margin:10px 0;padding:10px;border-left:2px solid var(--gold);background:rgba(0,0,0,.035)">
-                <div class="intel-subhead">Narrative Identity &amp; Independent Aims</div>
-                <p class="intel-note">${esc(dossier.literaryProfile.narrativeFunction)}</p>
-                <div class="intel-meta-line"><strong>Central tensions</strong></div>
-                <ul class="dossier-literary-list">
-                  ${(dossier.literaryProfile.centralTensions || []).map(item => `<li>${esc(item)}</li>`).join('')}
-                </ul>
-                <div class="intel-meta-line"><strong>Independent aims</strong></div>
-                <ul class="dossier-literary-list">
-                  ${(dossier.literaryProfile.independentAims || []).map(item => `<li>${esc(item)}</li>`).join('')}
-                </ul>
-                ${dossier.literaryProfile.dramaticQuestions?.length ? `
-                  <div class="intel-meta-line"><strong>Questions that define this character</strong></div>
-                  <ul class="dossier-literary-list">
-                    ${dossier.literaryProfile.dramaticQuestions.map(item => `<li>${esc(item)}</li>`).join('')}
-                  </ul>
-                ` : ''}
-                ${dossier.literaryProfile.expandedJourney?.dossierSummary ? `
-                  <div class="intel-meta-line"><strong>Journey focus</strong></div>
-                  <p class="intel-note">${esc(dossier.literaryProfile.expandedJourney.dossierSummary)}</p>
-                ` : ''}
-              </div>
-            ` : ''}
+            ${renderDossierLiteraryExpansion(dossier.literaryProfile)}
+            ${renderDossierBiographicalRecord(dossier.biography, dossier.lifeChronology)}
 
             <div class="intel-subhead">Complete Character Story &amp; Canonical Chronicles</div>
             ${renderEntityChronicleHistoryHTML({
@@ -313,24 +452,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
             ` : ''}
           </div>
 
-          ${dossier.id === 'eldar_garamov' && dossier.biography ? `
-            <div class="dossier-section" data-testid="dossier-eldar-biography" data-dossier-section="eldar-biography">
-              <h3>Pre-Campaign Life Chronicle</h3>
-              <p class="dossier-prose">${esc(dossier.biography.summary)}</p>
-              <div class="intel-subhead">Upbringing &amp; Education</div>
-              ${(dossier.biography.upbringing || []).map(item => `
-                <div class="intel-row-item"><div class="intel-row-sub">${esc(item)}</div></div>
-              `).join('')}
-              <div class="intel-subhead" style="margin-top:10px">Age-Anchored Timeline</div>
-              ${(dossier.lifeChronology || []).map(item => `
-                <div class="intel-row-item" data-timeline-age="${esc(item.age)}">
-                  <div class="intel-row-title"><strong>${esc(item.age)} · ${esc(item.title)}</strong></div>
-                  <div class="intel-row-sub">${esc(item.record)}</div>
-                </div>
-              `).join('')}
-              <div class="intel-note">Calendar birth date and exact years are not established. Unaged events remain undated; this chronology does not create new canon.</div>
-            </div>
-          ` : ''}
+
 
           <div class="dossier-section" data-testid="dossier-house-lineage" data-dossier-section="political-position">
             <h3>3. Political Position — House, Lineage &amp; Institutional Standing</h3>
@@ -382,7 +504,8 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
             ` : `<div class="intel-empty">${esc(dossier.politicalStanding?.reason || 'No registered noble house or institutional charter on file.')}</div>`}
           </div>
 
-          ${dossier.id === 'eldar_garamov' ? `
+          ${(dossier.id === 'eldar_garamov' || dossier.traumasAndScars || dossier.featsAndMilestones || dossier.characterMatrix || dossier.favouriteLocations || dossier.valuedPeople || dossier.enemiesAndRivals || dossier.mealsAndDrinks || dossier.animals || dossier.weaponsAndCombat) ? `
+            ${dossier.id === 'eldar_garamov' ? `
             <div class="dossier-section" data-testid="dossier-companions">
               <h3>Sworn War-Mount &amp; Hound Companion</h3>
               <div class="dossier-companions-grid">
@@ -400,6 +523,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                 `).join('')}
               </div>
             </div>
+            ` : ''}
 
             ${dossier.traumasAndScars ? `
               <div class="dossier-section" data-testid="dossier-traumas-scars">
