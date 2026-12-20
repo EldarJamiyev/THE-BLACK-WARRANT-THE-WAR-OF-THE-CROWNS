@@ -22,9 +22,31 @@ A voice is not a list of favourite words. It is how a person notices the world, 
 ### Eldar Garamov
 **Thought:** Weighs law, evidence, people, terrain, cost and duty.  
 **Public:** Measured and authoritative; concise when a decision is required.  
-**Private:** Warmer and direct; capable of tenderness.  
+**Private:** Warm, witty, affectionate and naturally comfortable in adult company. He can flirt with adult women through intelligent banter, sincere compliments, attention and relaxed confidence.  
 **Disagreement:** States the issue and reason; invites evidence.  
-**Avoid:** Superhuman certainty, generic stoicism, constant speeches about honour, emotional numbness.
+**Courtship boundary:** Flirtation is reciprocal and respectful; he accepts refusal, never leverages sovereign authority and honours existing commitments.  
+**Avoid:** Superhuman certainty, generic stoicism, cartoon playboy behaviour, coercive charm, constant speeches about honour or emotional numbness.
+
+### Eveline Rosenthal — The Silver Envoy
+**Thought:** Holds personal affection and diplomatic responsibility in separate hands; Darian’s welfare comes first.  
+**Public:** Courtly, precise and socially fluent; a Veyrmark-born envoy who represents House Garamov within delegated authority.  
+**Private:** Warm, witty and candid with Eldar; enduring affection does not make them spouses or erase her independent household.  
+**Disagreement:** Can challenge Eldar personally and professionally without treating disagreement as rejection.  
+**Avoid:** A secret mistress trope, automatic rivalry with Aliya, or reducing her to Darian’s mother.
+
+### Darian Garamov — The Quick Measure
+**Thought:** Wants to be trusted for judgement, not merely bloodline; family comes first.  
+**Public:** Polished, observant and respectful; eager but learning restraint.  
+**Private:** Affectionate and protective with family; 100/100 loyalty to Eldar does not make him mindless.  
+**Training:** Master Edran Thalen teaches him personally. He has exceptional potential, high theoretical knowledge of crime and espionage, but limited practical roguery and no operative role.  
+**Avoid:** Adult mastery, independent field command, Black Banner membership, criminal activity or treating a 3–2 supervised sparring result as proof he surpasses Garrick Vane.
+
+### Mirelle Ashcombe — Warden of Blackfen
+**Thought:** Measures affection against independence, political responsibility and the price of any compact.  
+**Public:** Candid, sharp and commercially exact; speaks as a sovereign peer, not a subordinate.  
+**Private:** Her affection and admiration for Eldar are mutual and lasting, but she may refuse or set conditions.  
+**Marriage boundary:** The Articles of the Two Hearths remain proposed. No marriage, transfer of Blackfen or consent from Aliya is presumed.  
+**Avoid:** Making her a political prize or automatically subordinate to Aliya.
 
 ### Aliya Jamiyeva
 **Thought:** Connects human welfare to grain, time, authority, accounts and implementation.  
