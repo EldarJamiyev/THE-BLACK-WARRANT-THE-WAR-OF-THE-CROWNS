@@ -458,7 +458,7 @@ export function isAllowedLlmBaseUrl(rawUrl, options = {}) {
   return false;
 }
 
-function buildStructuredDialoguePrompts(packet = {}) {
+export function buildStructuredDialoguePrompts(packet = {}) {
   const speaker = packet.speaker || {};
   const world = packet.worldContext || {};
   const relation = packet.relation || {};
@@ -484,6 +484,8 @@ function buildStructuredDialoguePrompts(packet = {}) {
     relationshipNote,
     'CHARACTER CANON: ' + JSON.stringify(buildDialogueIdentity(speaker)),
     packet.scene ? 'CURRENT DIALOGUE SCENE: ' + JSON.stringify(packet.scene) : '',
+    packet.boundary ? 'CURRENT PERSONAL BOUNDARY: ' + JSON.stringify(packet.boundary) + '. Respect declined decisions.' : '',
+    packet.canonFacts?.length ? 'VERIFIED FACTS: ' + JSON.stringify(packet.canonFacts) : '',
     packet.rewriteOf ? 'Rewrite the prior reply without changing its decisions or outcomes: ' + String(packet.rewriteOf).slice(0, 1000) : '',
     speaker.toneTag ? `Signature Tone: ${speaker.toneTag}` : '',
     speaker.voice ? `Speaking cadence & rhythm: ${speaker.voice}` : '',
@@ -537,7 +539,7 @@ function buildStructuredDialoguePrompts(packet = {}) {
         '- COMMISSION_CHANCERY_INQUIRY: { targetId: "<polityId|npcId>", subject: "<short audit subject>", costSM: 250 }'
       ].join('\n');
     })(),
-    'Return ONLY valid JSON (no prose outside JSON) with keys: reply_text (string), emotional_state ({primary, intensity}), hidden_thought (string), conversational_intent (string), relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]), scene_update ({room, decision}) only for an explicitly requested room transition; decision is accepted or declined. Do not infer completed actions from requests.'
+    'Return ONLY valid JSON (no prose outside JSON) with keys: reply_text (string), emotional_state ({primary, intensity}), hidden_thought (string), conversational_intent (string), relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]), boundary_decision (accepted, declined, or undecided for a specific intimacy request), scene_update ({room, decision}) only for an explicitly requested room transition; decision is accepted or declined. Do not infer completed actions from requests.'
   ].filter(Boolean).join('\n');
 
   return { system, user, historyMessages };
@@ -620,6 +622,7 @@ const GEMINI_RESPONSE_SCHEMA = {
         }
       }
     },
+    boundary_decision: { type: 'STRING' },
     scene_update: { type: 'OBJECT', properties: { room: { type: 'STRING' }, decision: { type: 'STRING' } } },
     follow_up_hooks: { type: 'ARRAY', items: { type: 'STRING' } }
   }
@@ -658,6 +661,7 @@ function normalizeStructuredReply(rawObj, fallbackSpeakerId, providerMode, provi
     whisper_advice: String(obj.whisperAdvice || ''),
     conversational_intent: String(obj.conversational_intent || 'dialogue'),
     scene_update: obj.scene_update || null,
+    boundary_decision: obj.boundary_decision || null,
     relationship_deltas: deltas,
     memory_writes: memWrites,
     proposed_actions: Array.isArray(obj.proposed_actions) ? obj.proposed_actions.slice(0, 3) : [],

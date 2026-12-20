@@ -7,6 +7,7 @@
  *   - Strict Anti-Loop Topic Registry: once a topic or evidence confrontation is resolved, it never repeats verbatim
  */
 
+import { requestedDialogueRoom, resolveDialogueScene, isBlockedIntimacyRequest, validateDialogueContinuity, isIntimacyRequest, resolveDialogueBoundary } from './dialogue-runtime.js';
 import { STORY_CARDS, CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
 import { CognitiveNPCBrain, evaluateDiplomaticThresholds } from './npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue, generateCognitiveResponse } from './gemini-bridge.js';
@@ -367,12 +368,25 @@ export class RoleplayEngine {
     const character = this.brain.getCharacter(charId);
     const record = this.brain.getRecord(charId);
 
+    const priorTurn = record.lastDialogueTurn;
+    const preview = Boolean(options.previewOnly);
+    const contextRecord = preview && priorTurn ? { ...record, shortTerm: priorTurn.shortTerm, dialogueScene: priorTurn.scene } : { ...record };
+    const playerLocation = resolveLocationId(this.sim.state.logistics?.playerParty?.locationId || 'blackthorne_keep');
+    const npcLocation = resolveLocationId(this.sim.state.livingRealm?.characterLives?.[charId]?.locationId || character.locationId || '');
+    const coLocated = Boolean(npcLocation && playerLocation === npcLocation);
+    const previousScene = contextRecord.dialogueScene;
+    const scene = previousScene?.locationId === playerLocation ? previousScene : { locationId: playerLocation, room: 'audience_chamber', revision: 0 };
+    contextRecord.dialogueScene = coLocated ? scene : null;
+    const turnSnapshot = { shortTerm: structuredClone(contextRecord.shortTerm || []), scene: contextRecord.dialogueScene ? { ...contextRecord.dialogueScene } : null };
     if (charId === 'vane_garamov') {
-      ensurePersistentNpcMemories(this.sim.state);
-      const vaneOut = generateVaneGroundedResponse(this.sim.state, cleanText, {
+      const vaneState = preview ? structuredClone(this.sim.state) : this.sim.state;
+      ensurePersistentNpcMemories(vaneState);
+      const vaneOut = generateVaneGroundedResponse(vaneState, cleanText, {
         stanceId,
         attachedEvidenceIds
       });
+      if (preview) return { reply: vaneOut.reply_text, mode: 'GROUNDED_PREVIEW' };
+      record.lastDialogueTurn = { ...turnSnapshot, reply: vaneOut.reply_text };
       record.turnCount = (record.turnCount || 0) + 1;
       record.shortTerm.push({ player: cleanText, npc: vaneOut.reply_text, day: (this.sim.state.meta.totalDaysElapsed || 0) + 1 });
       if (record.shortTerm.length > 16) record.shortTerm.shift();
@@ -401,10 +415,16 @@ export class RoleplayEngine {
       .filter(Boolean)
       .map(c => `Card #${c.id} (${c.evidenceTag}): ${c.summary}`);
 
-    const rankedMemories = this.brain.getRelevantMemories(charId, cleanText, 5);
-    const aiOut = await generateCognitiveResponse({
+    const memoryBrain = preview ? Object.assign(Object.create(this.brain), { state: { ...this.sim.state, npcMemories: { ...this.sim.state.npcMemories, [charId]: structuredClone(record) } } }) : this.brain;
+    const rankedMemories = memoryBrain.getRelevantMemories(charId, cleanText, 5);
+    const intimacyRequested = isIntimacyRequest(cleanText);
+    const priorBoundary = record.dialogueBoundary;
+    const blockedBoundary = intimacyRequested && priorBoundary?.decision === 'declined';
+    const aiOut = (isBlockedIntimacyRequest(cleanText, character) || blockedBoundary) ? {
+    } : await generateCognitiveResponse({
       character,
-      record,
+      record: contextRecord,
+      rewriteOf: preview ? priorTurn?.reply || null : null,
       simState: this.sim.state,
       graph: this.sim.graph,
       stanceId,
@@ -427,6 +447,13 @@ export class RoleplayEngine {
       };
     }
 
+    const facts = charId === 'eveline_rosenthal' || charId === 'darian_garamov' ? [{ name: 'Darian', age: this.brain.getCharacter('darian_garamov').age }] : [];
+    const continuityError = validateDialogueContinuity(aiOut.reply_text || aiOut.text, facts, contextRecord.dialogueScene);
+    if (continuityError) return { error: true, errorCode: 422, errorMessage: continuityError + '. Please retry the reply.' };
+    if (preview) return { reply: aiOut.reply_text || aiOut.text, mode: aiOut.mode, previewOnly: true };
+    const explicitRefusal = /\b(?:no,? not (?:tonight|now)|i (?:do not|don't|will not|won't) (?:consent|want|agree)|i have not agreed)\b/i.test(aiOut.reply_text || aiOut.text || '');
+    record.dialogueBoundary = resolveDialogueBoundary(priorBoundary, blockedBoundary || explicitRefusal || aiOut.mode === 'BOUNDARY' ? 'declined' : aiOut.boundary_decision, intimacyRequested);
+    record.dialogueScene = coLocated ? resolveDialogueScene(scene, aiOut.scene_update, { coLocated, requestedRoom: requestedDialogueRoom(cleanText) }) : null;
     const currentDay = (this.sim.state.meta.totalDaysElapsed || 0) + 1;
     const reaction = this.brain.evaluateReactionToUtterance(charId, cleanText, {
       stanceId,
@@ -641,6 +668,25 @@ export class RoleplayEngine {
       deltas: { trust: dTrust, standing: dStanding, deterrence: dDeterrence, resentment: dResentment },
       record: updated
     };
+  }
+
+  acceptDialogueWording(charId, original, replacement) {
+    const rec = this.brain.getRecord(charId);
+    const last = rec.lastDialogueTurn;
+    if (!last || last.reply !== original || typeof replacement !== 'string' || !replacement.trim()) return false;
+    const entry = rec.shortTerm?.at(-1);
+    const archived = rec.archiveLog?.at(-1);
+    if (charId === 'vane_garamov' && entry?.npc) entry.npc = replacement;
+    else if (entry?.speaker === charId) entry.text = replacement.slice(0, 320);
+    else return false;
+    if (archived) {
+      archived.npc = replacement.slice(0, 380);
+      rec._archiveIndexedCount = -1;
+      this.brain._ensureArchiveIndex(rec);
+    }
+    last.reply = replacement;
+    this.sim.emit('stateChanged', this.sim.state);
+    return true;
   }
 
   /**

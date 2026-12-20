@@ -11,6 +11,7 @@
  *   - Anti-Loop Topic Registry so resolved conversations never repeat verbatim
  */
 
+import { dialogueConceptTerms } from './dialogue-runtime.js';
 import { ALL_COGNITIVE_NPCS, SUPPLEMENTAL_COGNITIVE_NPCS, getFullCharacterProfile } from './npc-dossiers.js';
 const COGNITIVE_NPCS = [...ALL_COGNITIVE_NPCS, ...SUPPLEMENTAL_COGNITIVE_NPCS];
 import { CANON_SETTLEMENTS, POLITIES, POLITY_STEWARD_PORTRAITS } from './canon-data.js';
@@ -480,6 +481,7 @@ export class CognitiveNPCBrain {
     const rec = this.getRecord(charId);
     const currentDay = (this.state.meta?.totalDaysElapsed || 0) + 1;
     const terms = [...new Set(String(queryText || '').toLowerCase().split(/\W+/).filter(w => w.length >= 3))];
+    const conceptTerms = dialogueConceptTerms(queryText).filter(t => !terms.includes(t));
     const ep = getNpcEpistemicView(this.state, charId);
     const knownSecretIds = new Set((ep?.knownSecrets || []).map(s => s.eventId).filter(Boolean));
     const candidates = [];
@@ -491,7 +493,8 @@ export class CognitiveNPCBrain {
       for (const t of terms) {
         if (hay.includes(t)) hits++;
       }
-      return hits * 3.2;
+      const related = conceptTerms.filter(t => hay.includes(t)).length;
+      return hits * 3.2 + Math.min(2, related * 0.7);
     };
 
     const recencyBoost = (day, salience = 0.6) => {
@@ -593,7 +596,7 @@ export class CognitiveNPCBrain {
       let candidateIndices = [];
       if (terms.length > 0) {
         const matchedSet = new Set();
-        for (const t of terms) {
+        for (const t of [...terms, ...conceptTerms]) {
           const direct = indexMap[t];
           if (Array.isArray(direct)) {
             for (const idx of direct) matchedSet.add(idx);
@@ -670,6 +673,8 @@ export class CognitiveNPCBrain {
     if (scope === 'transcript_only') {
       const rec = this.getRecord(charId);
       rec.shortTerm = [];
+      delete rec.lastDialogueTurn;
+      delete rec.dialogueScene;
       rec.archiveLog = [];
       rec.archiveIndex = {};
       rec.archiveStemIndex = {};

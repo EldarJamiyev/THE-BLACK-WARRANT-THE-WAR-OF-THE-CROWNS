@@ -2431,6 +2431,8 @@ class BlackWarrantApp {
         if (actEl.dataset.char && !this.parleyBridgeState.isLoading) {
           await this.handleRegenerateParley(actEl.dataset.char);
         }
+      } else if (action === 'resolve-parley-preview') {
+        this.resolveParleyPreview(actEl.dataset.char, actEl.dataset.apply === 'true');
       } else if (action === 'swipe-variant') {
         const dir = Number(actEl.dataset.dir) || 1;
         this.swipeParleyVariant(dir);
@@ -4001,41 +4003,36 @@ class BlackWarrantApp {
   }
 
   async handleRegenerateParley(charId) {
-    let lastNpcIdx = -1;
-    for (let i = this.parleyTranscript.length - 1; i > 0; i--) {
-      if (this.parleyTranscript[i]?.speaker !== 'Eldar') { lastNpcIdx = i; break; }
-    }
-    if (lastNpcIdx < 1) return;
-    const lastInput = this.parleyBridgeState.lastPlayerPrompt || { text: '', rpMode: 'say' };
+    const target = this.parleyTranscript.at(-1);
+    if (!target || target.speaker === 'Eldar' || !this.parleyBridgeState.lastPlayerPrompt) return;
+    const lastInput = this.parleyBridgeState.lastPlayerPrompt;
     this.parleyBridgeState.variationCount = (this.parleyBridgeState.variationCount || 0) + 1;
     this.parleyBridgeState.isLoading = true;
     this.renderActiveParley();
-    const res = await this.roleplay.submitPlayerMessage(
-      charId,
-      lastInput.text || '*pauses for another angle*',
-      [],
-      this.activeStance,
-      { rpMode: lastInput.rpMode || 'say', variationSeed: this.parleyBridgeState.variationCount, allowEmptyContinue: true }
-    );
-    this.parleyBridgeState.isLoading = false;
-    if (res) {
-      const target = this.parleyTranscript[lastNpcIdx];
-      if (target && typeof target === 'object') {
-        if (!Array.isArray(target.variants)) target.variants = [target.text];
-        target.variants.push(res.reply);
-        target.variantIdx = target.variants.length - 1;
-        target.text = res.reply;
-        target.emotion = res.emotionalState || target.emotion;
-      }
-      this.parleyBridgeState.modeBadge = res.mode || this.parleyBridgeState.modeBadge;
-      this.parleyBridgeState.followUpHooks = res.followUpHooks || [];
+    try {
+      const res = await this.roleplay.submitPlayerMessage(charId, lastInput.text, [], this.activeStance, {
+        rpMode: lastInput.rpMode || 'say', variationSeed: this.parleyBridgeState.variationCount, previewOnly: true
+      });
+      if (res?.reply) target.preview = res.reply;
+      else if (res?.error) this.showFeedback(res.errorMessage || 'Could not generate an alternative.');
+    } catch (err) {
+      this.showFeedback(err?.message || 'Could not generate an alternative.');
+    } finally {
+      this.parleyBridgeState.isLoading = false;
+      this.renderActiveParley();
     }
+  }
+
+  resolveParleyPreview(charId, apply) {
+    const target = this.parleyTranscript.at(-1);
+    if (!target?.preview) return;
+    if (apply && this.roleplay.acceptDialogueWording(charId, target.text, target.preview)) {
+      target.text = target.preview;
+      target.variants = [target.text];
+      target.variantIdx = 0;
+    }
+    delete target.preview;
     this.renderActiveParley();
-    const pane = document.getElementById('parleyScrollPane');
-    if (pane) pane.scrollTop = pane.scrollHeight;
-    if (res && !res.error && getVoiceSettings().autoVoice) {
-      voiceNarrator.speakParleyMessage(res.reply, this.activeParley?.character);
-    }
   }
 
   swipeParleyVariant(dir) {

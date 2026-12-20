@@ -830,19 +830,6 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
               <span style="font-family:var(--font-display);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold)">Sovereign Parley Stage</span>
-              <span class="ai-status-pill ${isLive ? 'live' : 'offline'}" data-testid="ai-mode-badge">${esc(modeBadge.replace(/_/g, ' '))}</span>
-              <select id="parleyQuickModelSelect" class="rp-model-select" aria-label="Switch AI model">
-                <option value="auto::${esc(OPENROUTER_FREE_MODEL_CHOICES[0])}" ${userCfg.preset === 'auto' ? 'selected' : ''}>Auto: Free Cloud + Local</option>
-                ${OPENROUTER_FREE_MODEL_CHOICES.map(m => `<option value="openrouter::${esc(m)}" ${(userCfg.preset === 'openrouter' && activeModel === m) ? 'selected' : ''}>OR Free: ${esc(m.split('/').pop().replace(':free', ''))}</option>`).join('')}
-                <option value="openrouter_roleplay::${esc(userCfg.openrouterCustomModel || 'cognitivecomputations/dolphin-mistral-24b-venice-edition')}" ${userCfg.preset === 'openrouter_roleplay' ? 'selected' : ''}>OR Roleplay: ${esc((userCfg.openrouterCustomModel || 'dolphin-mistral-24b-venice-edition').split('/').pop())}</option>
-                <option value="ollama::dolphin-mistral:7b" ${userCfg.preset === 'ollama' ? 'selected' : ''}>Ollama Local (11434): dolphin-mistral:7b</option>
-                <option value="locally_uncensored::qwen-3.5-9b-abliterated" ${userCfg.preset === 'locally_uncensored' ? 'selected' : ''}>Local Uncensored (8129): Qwen 3.5 9B Abliterated</option>
-                <option value="groq::openai/gpt-oss-120b" ${userCfg.preset === 'groq' ? 'selected' : ''}>Groq: GPT-OSS 120B</option>
-                <option value="mistral::mistral-small-latest" ${userCfg.preset === 'mistral' ? 'selected' : ''}>Mistral Backup: Small Latest</option>
-                <option value="offline::offline-deterministic" ${userCfg.preset === 'offline' ? 'selected' : ''}>Offline Built-In Engine</option>
-                ${(!OPENROUTER_FREE_MODEL_CHOICES.includes(activeModel) && !['auto', 'openrouter_roleplay', 'locally_uncensored', 'ollama', 'groq', 'mistral', 'offline'].includes(userCfg.preset))
-                  ? `<option value="custom::${esc(activeModel)}" selected>${esc(activeModel)}</option>` : ''}
-              </select>
             </div>
             <div style="display:flex;gap:5px;flex-wrap:wrap">
               <button type="button" class="cmd-btn" data-action="open-ai-settings">AI Settings</button>
@@ -856,17 +843,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
                 <span class="parley-posture ${esc(contextCue.postureTone)}">Standing: ${esc(contextCue.posture)}</span>
                 <span class="intel-meta-inline">${esc(contextCue.contextTags.join(' · '))}</span>
               </div>
-              <div class="parley-context-why">
-                ${esc(contextCue.reasons.slice(0, 2).join(' · '))}
-              </div>
-              <div class="parley-provider-line">
-                <span>${contextCue.providerStatus.isOffline
-                  ? 'Engine: Built-In Offline Cognitive Engine (deterministic, zero network required)'
-                  : `Engine: ${esc(contextCue.providerStatus.label)}`}</span>
-                ${contextCue.providerStatus.hasError
-                  ? `<span style="color:var(--crimson)"> · Live provider error active (fallback available below)</span>`
-                  : ''}
-              </div>
+
             </div>
           ` : ''}
           <p class="scene-narration">${formatRoleplayProse(scene)}</p>
@@ -886,7 +863,6 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
             return `
               <blockquote class="npc-speech-block">
                 <div class="npc-msg-meta">
-                  ${emo ? `<span class="npc-emotion-pill">${esc(emo)}</span>` : ''}
                   <button type="button" class="rp-mini-btn" data-action="speak-message" data-msg-idx="${idx}" title="Speak aloud in ${esc(character.name)}'s pitch">Voice</button>
                   ${isLatestNpc ? `
                     <span class="rp-swipe-controls">
@@ -896,6 +872,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
                   ` : ''}
                 </div>
                 <div>${formatRoleplayProse(shownText)}</div>
+                ${obj.preview && isLatestNpc ? `<div class="parley-wording-preview"><strong>Alternative wording</strong><div>${formatRoleplayProse(obj.preview)}</div><small>Existing game outcomes remain unchanged.</small><div><button type="button" class="rp-mini-btn" data-action="resolve-parley-preview" data-char="${character.id}" data-apply="true">Use wording</button> <button type="button" class="rp-mini-btn" data-action="resolve-parley-preview" data-char="${character.id}" data-apply="false">Discard</button></div></div>` : ''}
               </blockquote>
             `;
           }).join('')}

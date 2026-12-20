@@ -40,3 +40,34 @@ export function resolveDialogueScene(scene, proposal, { coLocated = false, reque
       !ROOMS.has(proposal.room) || proposal.room !== requestedRoom || proposal.room === scene.room) return scene;
   return { ...scene, room: proposal.room, revision: (Number(scene.revision) || 0) + 1 };
 }
+// Conservative checks for explicitly stated facts and coercive requests.
+export function isBlockedIntimacyRequest(text, speaker = {}) {
+  const t = String(text || '').toLowerCase();
+  const intimate = isIntimacyRequest(t) || /\b(bed|sleep with)\b/.test(t);
+  const coercive = /\b(by force|force (?:him|her|them|you)|without (?:his|her|their|your) consent|against (?:his|her|their|your) will)\b/.test(t);
+  const minor = speaker.minorLocked === true || (Number.isFinite(speaker.age) && speaker.age < 18);
+  return (coercive && (intimate || /\b(take|grab|hold)\b/.test(t))) || (minor && intimate);
+export function validateDialogueContinuity(text, facts = [], scene = null) {
+  const words = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+  const value = String(text || '');
+  for (const fact of Array.isArray(facts) ? facts : []) {
+    if (!/^[a-z ]+$/i.test(fact.name || '') || !Number.isFinite(fact.age)) continue;
+    const pattern = new RegExp('\\b' + fact.name + '\\s+(?:is|was|turns|turned)\\s+(?:aged?\\s+)?(\\d{1,3}|' + words.join('|') + ')\\b', 'gi');
+    for (const match of value.matchAll(pattern)) {
+      const age = /^\d+$/.test(match[1]) ? Number(match[1]) : words.indexOf(match[1].toLowerCase());
+      if (age !== fact.age) return 'Contradictory age for ' + fact.name;
+    }
+  }
+  if (scene?.room === 'private_chambers' && /\b(?:set|sets|setting|place|places|placing)\b[^.!?]{0,55}\b(?:on|against) the (?:map|council) table\b/i.test(value)) return 'Action refers to a different room';
+  return null;
+export function dialogueConceptTerms(text) {
+  const groups = [ ['child','children','son','daughter','parent','father','mother','family','darian'], ['promise','promised','oath','pledge','vow','commitment'], ['marriage','married','wife','husband','spouse'], ['trade','merchant','commerce','market','goods'], ['grain','food','harvest','hunger','bread'], ['war','battle','campaign','fighting','siege'] ];
+  const tokens = new Set(String(text || '').toLowerCase().split(/\W+/));
+  return [...new Set(groups.filter(group => group.some(word => tokens.has(word))).flat())];
+export function isIntimacyRequest(text) {
+  return /\b(sex|sexual|intimacy|kiss|undress|pleasure|fuck|suck)\b/i.test(String(text || ''));
+export function resolveDialogueBoundary(previous, decision, requested) {
+  if (!requested) return previous || null;
+  if (previous?.decision === 'declined') return previous;
+  if (!['accepted', 'declined', 'undecided'].includes(decision)) return previous || null;
+  return { topic: 'intimacy', decision };

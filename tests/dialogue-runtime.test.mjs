@@ -36,3 +36,53 @@ test('scene transitions require a co-located participant and explicit acceptance
   assert.deepEqual(resolveDialogueScene(scene, { ...proposal, decision: 'declined' }, { coLocated: true, requestedRoom: 'private_chambers' }), scene);
   assert.equal(resolveDialogueScene(scene, proposal, { coLocated: true, requestedRoom: 'private_chambers' }).room, 'private_chambers');
 });
+
+import { isBlockedIntimacyRequest, validateDialogueContinuity, resolveDialogueBoundary, requestedDialogueRoom, dialogueConceptTerms } from '../game/dialogue-runtime.js';
+import { buildStructuredDialoguePrompts } from '../server.mjs';
+import { GameSimulation } from '../game/engine-core.js';
+import { RoleplayEngine } from '../game/roleplay-engine.js';
+import { buildCognitivePromptPacket } from '../game/gemini-bridge.js';
+
+test('actual prompt carries recent turns and canonical identity', () => {
+  const sim = new GameSimulation({ seed: 90210 });
+  const rp = new RoleplayEngine(sim);
+  const character = rp.brain.getCharacter('eveline_rosenthal');
+  const record = rp.brain.getRecord(character.id);
+  rp.brain.recordExchange(character.id, { playerText: 'How are you?', npcReply: 'Well, Eldar.', day: 1 });
+  const packet = buildCognitivePromptPacket({ character, record, simState: sim.state });
+  const prompts = buildStructuredDialoguePrompts(packet);
+  assert.deepEqual(prompts.historyMessages.map(m => m.role), ['user', 'assistant']);
+  assert.match(prompts.system, /former_companion_and_co_parent/);
+  assert.match(prompts.system, /"age":31/);
+  assert.match(prompts.system, /"name":"Darian","age":13/);
+});
+
+test('continuity checks reject contradictory ages and displaced props', () => {
+  assert.ok(validateDialogueContinuity('Darian is seven.', [{ name: 'Darian', age: 13 }]));
+  assert.equal(validateDialogueContinuity('Darian is thirteen.', [{ name: 'Darian', age: 13 }]), null);
+  assert.ok(validateDialogueContinuity('I set the seal on the map table.', [], { room: 'private_chambers' }));
+  assert.equal(requestedDialogueRoom('come to bed'), 'private_chambers');
+});
+
+test('coercion and underage intimacy are blocked and refusals persist', () => {
+  assert.equal(isBlockedIntimacyRequest('I take her by force', { age: 31 }), true);
+  assert.equal(isBlockedIntimacyRequest('I want sex', { age: 13 }), true);
+  const refusal = resolveDialogueBoundary(null, 'declined', true);
+  assert.deepEqual(resolveDialogueBoundary(refusal, 'accepted', true), refusal);
+  assert.ok(dialogueConceptTerms('How is my son?').includes('family'));
+});
+
+test('regeneration does not alter campaign state and wording is applied once', async () => {
+  const sim = new GameSimulation({ seed: 90211 });
+  const rp = new RoleplayEngine(sim);
+  const id = 'vane_garamov';
+  const first = await rp.submitPlayerMessage(id, 'What is the First Compact?');
+  const before = JSON.stringify(sim.state);
+  const preview = await rp.submitPlayerMessage(id, 'What is the First Compact?', [], 'sovereign_law', { previewOnly: true });
+  assert.ok(preview.reply);
+  assert.equal(JSON.stringify(sim.state), before);
+  const turns = rp.brain.getRecord(id).turnCount;
+  assert.equal(rp.acceptDialogueWording(id, first.reply, preview.reply), true);
+  assert.equal(rp.brain.getRecord(id).turnCount, turns);
+  assert.equal(rp.acceptDialogueWording(id, first.reply, preview.reply + ' changed'), false);
+});

@@ -2913,7 +2913,7 @@ export function getFullCharacterProfile(character, simState = null) {
     rivalries: custom.rivalries || 'Rival claimants and untrusted border agents.',
     literaryProfile: getCharacterLiteraryProfile(character.id),
     affectProfile: character.affectProfile || null,
-    relationshipBond: getTogrulKaelBondGuidance(character.id, simState),
+    relationshipBond: character.relationshipBond || getTogrulKaelBondGuidance(character.id, simState),
     cadence: p.ambition > 70 ? 'Assertive, strategic' : (p.paranoia > 65 ? 'Guarded, elliptical' : 'Measured, deliberate'),
     openingDisposition: character.id === 'darian_garamov' ? 'Protected Dynastic Family Youth' : (character.polityId === 'garamov_domain' ? 'Sworn Ally' : 'Formal Protocol'),
     homeLocationId: character.locationId || 'blackthorne_keep',
