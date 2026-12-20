@@ -126,6 +126,90 @@ export function renderMapLegendHTML(lensId = 'political', compact = false, opts 
   `;
 }
 
+
+function renderLocationNarrative(loc) {
+  const paragraphs = [];
+  const region = loc.countyName ? loc.countyName + ', ' + (loc.regionName || loc.region) : (loc.regionName || loc.region || loc.polityName);
+  const title = loc.subtitle ? ' (' + loc.subtitle + ')' : '';
+  const role = loc.roleEmphasis?.summary || 'Its place is defined by its surveyed geography, population and connections.';
+  paragraphs.push(loc.name + title + ' is recorded as a ' + String(loc.kind || loc.tier || 'settlement').toLowerCase()
+    + ' in ' + region + ', within ' + loc.polityName + '. ' + role);
+  const population = loc.population > 0 ? loc.population.toLocaleString() + ' residents' : 'no population figure in the active settlement record';
+  const garrison = loc.garrison > 0 ? loc.garrison.toLocaleString() + ' garrisoned troops' : 'no separate garrison figure recorded';
+  paragraphs.push('The current register records ' + population + ' and ' + garrison + '. The site stands on ' + String(loc.terrain || 'unclassified terrain').replace(/_/g, ' ')
+    + ' at approximately ' + (loc.elevationM || 0) + ' metres. These figures describe the present survey and campaign state, not a claim about its entire past.');
+  if (loc.infrastructure || loc.resources?.length || loc.economicRole) {
+    const works = [loc.infrastructure, loc.economicRole].filter(Boolean).join('; ');
+    const resources = loc.resources?.length ? 'Recorded resources include ' + loc.resources.join(', ') + '.' : '';
+    paragraphs.push([works ? 'Its recorded works and civic or military infrastructure are ' + works + '.' : '', resources].filter(Boolean).join(' '));
+  }
+  const corridors = (loc.tradeCorridors || []).map(item => item.name + ' (' + String(item.status || 'open') + ')');
+  const networks = (loc.routeNetworks || []).map(item => item.name);
+  const roads = (loc.connections || []).map(item => item.name + ' (' + item.distanceKm + ' km' + (item.sealed ? ', sealed' : '') + ')');
+  const movement = [];
+  if (roads.length) movement.push('surveyed connections to ' + roads.join(', '));
+  if (corridors.length) movement.push('trade corridors ' + corridors.join(', '));
+  if (networks.length) movement.push('named transport systems ' + networks.join(', '));
+  if (movement.length) paragraphs.push('The site’s wider role is shaped by ' + movement.join('; ') + '. These links indicate recorded connections, not guaranteed safe passage or unlimited carrying capacity.');
+  else paragraphs.push('No connected road, named route network or active trade corridor is presently attached to this site in the selected survey.');
+  if (loc.isOccupied) paragraphs.push('The location is currently occupied by ' + (loc.occupierPolityName || 'a recorded occupying authority') + ', while its legal owner remains ' + loc.polityName + '. Occupation is distinct from ratified annexation.');
+  if (loc.matchedCards?.length) paragraphs.push('The archive holds ' + loc.matchedCards.length + ' verified Story Card record(s) directly linked to this place; the full entries are reproduced in the historical record below.');
+  else if (!loc.isCanonical) paragraphs.push('This is a generated regional holding rather than a separate canonical seat. Its descriptive account is compiled from the current survey and simulation records; no independent founding chronicle is asserted.');
+  else paragraphs.push('No separately linked Story Card currently supplies a longer founding or dynastic chronicle for this seat. The dossier preserves that gap rather than inventing founders, dates or events.');
+  return '<div class="loc-dossier-narrative" data-testid="loc-full-narrative">'
+    + paragraphs.map(item => '<p>' + esc(item) + '</p>').join('')
+    + '<p class="loc-dossier-record-boundary">Archive distinction: surveyed facts, current campaign conditions, authored Story Cards and unrecorded history are kept separate.</p>'
+    + '</div>';
+}
+
+function renderLocationFeatureArchive(loc) {
+  const features = loc.locationFeatures || [];
+  if (!features.length) return '';
+  return '<section data-testid="loc-feature-archive">'
+    + '<div class="intel-subhead" data-loc-section="interiors">Named Interiors, Works &amp; Special Features (' + features.length + ')</div>'
+    + features.map(feature => '<article class="loc-dossier-feature">'
+      + '<strong>' + esc(feature.name) + '</strong>'
+      + '<small class="loc-dossier-detail-label">' + esc(String(feature.featureKind || 'surveyed feature').replace(/_/g, ' ')) + '</small>'
+      + '<p>' + esc(feature.description || 'No separate descriptive entry is recorded.') + '</p>'
+      + (feature.accessRule ? '<p><strong>Access &amp; custody:</strong> ' + esc(feature.accessRule) + '</p>' : '')
+      + (feature.relatedLocationIds?.length ? '<details><summary>Related surveyed locations (' + feature.relatedLocationIds.length + ')</summary><p>' + esc(feature.relatedLocationIds.join(', ')) + '</p></details>' : '')
+      + '</article>').join('')
+    + '</section>';
+}
+
+function renderLocationRouteArchive(loc) {
+  const networks = loc.routeNetworks || [];
+  if (!networks.length) return '';
+  return '<section data-testid="loc-route-network-archive">'
+    + '<div class="intel-subhead" data-loc-section="route-networks">Named Route Networks (' + networks.length + ')</div>'
+    + networks.map(network => '<article class="loc-dossier-network">'
+      + '<strong>' + esc(network.name) + '</strong>'
+      + '<small class="loc-dossier-detail-label">' + esc([network.networkKind, network.routeHierarchy, network.corridorType, network.commodity].filter(Boolean).join(' · ').replace(/_/g, ' ')) + '</small>'
+      + (network.topologyNote ? '<p>' + esc(network.topologyNote) + '</p>' : '')
+      + (network.accessAndUse ? '<p><strong>Use &amp; access:</strong> ' + esc(network.accessAndUse) + '</p>' : '')
+      + (network.operationalLimits ? '<p><strong>Operational limits:</strong> ' + esc(network.operationalLimits) + '</p>' : '')
+      + (network.routeKinds?.length ? '<p><strong>Recorded route types:</strong> ' + esc(network.routeKinds.join(', ')) + '</p>' : '')
+      + (network.anchorLocationIds?.length ? '<p><strong>Network anchors:</strong> ' + esc(network.anchorLocationIds.join(', ')) + '</p>' : '')
+      + (network.routeIds?.length ? '<details><summary>Exact route register (' + network.routeIds.length + ' links)</summary><p>' + esc(network.routeIds.join(', ')) + '</p></details>' : '')
+      + '</article>').join('')
+    + '</section>';
+}
+
+function renderLocationSocialGroups(loc) {
+  const groups = loc.socialGroups || [];
+  if (!groups.length) return '';
+  return '<section data-testid="loc-social-groups">'
+    + '<div class="intel-subhead" data-loc-section="social-groups">Local Social Circles &amp; Community Groups (' + groups.length + ')</div>'
+    + groups.map(group => '<article class="loc-dossier-social-group"><strong>' + esc(group.name) + '</strong>'
+      + '<small class="loc-dossier-detail-label">' + esc(String(group.kind || 'community group').replace(/_/g, ' ')) + '</small>'
+      + '<p>' + esc(group.description || 'No separate group description is recorded.') + '</p>'
+      + (group.memberIds?.length ? '<div class="loc-dossier-member-links">'
+        + group.memberIds.map(id => '<button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="' + esc(id) + '">' + esc(id.replace(/_/g, ' ')) + '</button>').join('')
+        + '</div>' : '')
+      + '</article>').join('')
+    + '</section>';
+}
+
 export function renderLocationDossierPanelHTML(sim, locationId) {
   const loc = selectLocationDossier(sim, locationId);
   if (!loc.available) {
@@ -217,6 +301,7 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
         </div>
       ` : ''}
       ${loc.description ? `<p class="loc-dossier-desc">${esc(loc.description)}</p>` : ''}
+      ${renderLocationNarrative(loc)}
       <div class="loc-kv-grid tabular">
         ${loc.roleEmphasis?.priorityHighlights?.length
           ? loc.roleEmphasis.priorityHighlights.map(h => `<div><small>${esc(h.label)}</small><strong>${esc(h.value)}</strong></div>`).join('')
@@ -229,6 +314,7 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
       </div>
 
       <div class="intel-subhead" data-loc-section="history" data-testid="loc-history-section">2. Full History, Origins &amp; Canonical Records</div>
+      ${loc.storySections?.history?.canonSummary ? '<p class="loc-dossier-desc" data-testid="loc-canon-summary">' + esc(loc.storySections.history.canonSummary) + '</p>' : ''}
       ${renderEntityChronicleHistoryHTML({
         entityName: loc.isCanonical ? loc.name : '',
         aliases: loc.isCanonical ? [loc.plateTitle, loc.subtitle].filter(Boolean) : [],
@@ -249,6 +335,9 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
         <div class="kv-row"><span>Readiness / Trade Integrity</span><strong class="tabular">${cond.garrisonReadiness}% · ${cond.tradeIntegrity}%</strong></div>
         ${cond.underSiege ? `<div class="kv-row"><span>Siege Status</span><strong style="color:var(--crimson)">UNDER SIEGE</strong></div>` : ''}
       ` : `<div class="intel-empty">${esc(loc.conditions.reason)}</div>`}
+
+      ${renderLocationFeatureArchive(loc)}
+      ${renderLocationRouteArchive(loc)}
 
       <div class="intel-subhead" data-loc-section="people">4. People &amp; Institutions</div>
       ${loc.forces.map(f => `
@@ -276,6 +365,8 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
           `).join('')}
         </div>
       ` : '<div class="intel-empty">No named court figures stationed here.</div>'}
+
+      ${renderLocationSocialGroups(loc)}
 
       ${loc.governance ? (() => {
         const gov = loc.governance;
@@ -343,7 +434,7 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
       <div class="intel-subhead" data-loc-section="connections">6. Connections &amp; Trade (${loc.connections.length})</div>
       ${loc.connections.length ? `
         <div class="intel-entity-strip">
-          ${loc.connections.slice(0, 8).map(cn => `
+          ${loc.connections.map(cn => `
             <button type="button" class="intel-entity-btn" data-action="focus-location" data-id="${esc(cn.nodeId)}" title="${esc(cn.tier)} · ${cn.distanceKm} km${cn.sealed ? ' · Sealed' : ''}${cn.isCanonical ? '' : ' · Generated'}">
               ${esc(cn.name)} (${cn.distanceKm} km)${cn.sealed ? ' · Sealed' : ''}
             </button>
