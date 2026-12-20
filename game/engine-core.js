@@ -1344,7 +1344,7 @@ export class GameSimulation {
           twoHearthsArticles.highCourt?.status !== 'submitted' ||
           twoHearthsArticles.highCourt?.caseId !== kase.id ||
           twoHearthsArticles.highCourt?.docketId !== kase.docketId ||
-          !twoHearthsArticles.stateNecessity?.established ||
+          !twoHearthsArticles.stateNecessity?.submitted ||
           twoHearthsArticles.consent?.aliya_jamiyeva?.status !== 'granted' ||
           twoHearthsArticles.consent?.mirelle_ashcombe?.status !== 'granted' ||
           !['ratify_two_hearths_articles', 'reject_two_hearths_articles'].includes(ch.id)
@@ -1364,6 +1364,12 @@ export class GameSimulation {
             decision: ratified ? 'ratified' : 'rejected',
             ruling: ch.label,
             decidedDay: (s.meta?.totalDaysElapsed || 0) + 1
+          };
+          twoHearthsArticles.stateNecessity = {
+            ...twoHearthsArticles.stateNecessity,
+            established: ratified,
+            reviewedBy: 'Domain High Court',
+            reviewedDay: (s.meta?.totalDaysElapsed || 0) + 1
           };
           feedback = ratified
             ? 'The Domain High Court ratified the Articles of the Two Hearths. Final contract signatures and a separate solemnization are still required.'
