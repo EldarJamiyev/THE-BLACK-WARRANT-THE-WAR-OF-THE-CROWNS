@@ -996,7 +996,7 @@ test('Kael Draven Chapter 25, dossier route and literary guidance preserve canon
   assert.deepEqual(kael.personality, {
     honour: 84, ambition: 48, cynicism: 46, paranoia: 42, mercy: 40, greed: 8, compactLoyalty: 96
   });
-  assert.match(kael.hiddenThought, /last man can still hold/i);
+  assert.match(kael.hiddenThought, /front rank never hesitates/i);
   assert.match(VOICE_PROFILES.kael_draven.fears, /men behind him/i);
   assert.match(VOICE_PROFILES.kael_draven.politicalGoal, /no sovereign or political ambition/i);
 
