@@ -360,6 +360,59 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
 // These are canon-bounded literary lenses, not new historical events or secret disclosures.
 const EXTENDED_CHARACTER_PROFILE_SEEDS = [
   {
+    "id": "darian_garamov",
+    "name": "Darian Garamov",
+    "tier": "household_youth",
+    "narrativeFunction": "Acknowledged natural son of Eldar Garamov and supervised student of the House; a young person whose agency must not be reduced to bloodline or succession.",
+    "anchors": [
+      "Thirteen years old at Campaign Day 1; openly acknowledged by Eldar as his natural son by Lady Eveline Rosenthal.",
+      "Eveline is his mother and independent co-parent; Aliya is Eldar's established wife and a trusted adult in the household.",
+      "Serella remains the established House heir; Darian has no automatic succession claim.",
+      "Master Edran Thalen teaches him personally under supervision; Darian is not a Black Banner candidate or member."
+    ],
+    "tensions": [
+      "Wants Eldar to trust his judgement while learning that loyalty is not the same as unquestioning obedience.",
+      "His exceptional potential creates pressure to prove himself before his age and experience justify it.",
+      "He is intellectually curious about roguery and espionage but must distinguish recognition and theory from harmful operational practice."
+    ],
+    "aims": [
+      "Become worthy of his family's trust through learning, restraint, protection and honest judgement.",
+      "Develop broad education without becoming a political instrument or premature soldier."
+    ],
+    "questions": [
+      "Can Darian accept a limit as an act of care rather than a judgement that he is incapable?",
+      "How can he protect his family without confusing courage with taking risks he does not yet understand?"
+    ],
+    "voiceLines": [
+      "I know what the method is called, Father. Master Edran says knowing its name is not the same as knowing what it costs."
+    ],
+    "dialogueRules": [
+      "Polished for his age, observant and curious; he may question an instruction respectfully.",
+      "Keep his confidence youthful and earned; do not give him adult cynicism or omniscient intelligence."
+    ],
+    "boundaries": [
+      "No romance, criminal conduct, field intelligence operations, command authority or automatic Black Banner membership.",
+      "The supervised 3–2 sparring result against Garrick Vane is a narrow training exhibition, not adult battlefield superiority."
+    ],
+    "relationshipLenses": [
+      "Eldar is his acknowledged father; the 100/100 bond does not remove Darian's conscience or developing judgement.",
+      "Eveline remains his mother; Aliya is a trusted stepfamily adult by choice, not a replacement mother.",
+      "Edran is a personal instructor; Garrick is a senior champion who recognizes one promising point-win."
+    ],
+    "arcStages": [
+      "Ask to observe a lesson and accept that observation carries responsibilities.",
+      "Win a supervised practice exchange, then examine the technical reason and the limits of the result.",
+      "Study the theory of criminal and espionage methods through defensive recognition, without being allowed to execute them.",
+      "Choose family protection through a lawful, age-appropriate action rather than an unsupervised mission."
+    ],
+    "sceneSeeds": [
+      "Eldar watches Darian put away the practice sword before trying to explain the point he won.",
+      "Eveline asks Darian whether he wants her to attend his next lesson, leaving the choice to him.",
+      "Aliya asks him to check a household map and praises the question he notices rather than the answer he guesses.",
+      "Edran refuses to let a promising student repeat a risky drill simply to satisfy pride."
+    ]
+  },
+  {
     "id": "ilyan_serat",
     "name": "Ilyan Serat",
     "tier": "major",
