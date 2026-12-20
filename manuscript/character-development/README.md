@@ -54,11 +54,11 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **25 of 25 single-viewpoint chapter files at or above 10,001 words**, representing **21 distinct viewpoint characters**. The verified total is **323,057 whitespace-delimited words** across the 25 registered files.
+The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **25 of 25 single-viewpoint chapter files at or above 10,001 words**, representing **21 distinct viewpoint characters**. The verified total is **323,041 whitespace-delimited words** across the 25 registered files.
 
 The three substantial catch-up expansions now in the chapter files are:
 - [Aldwin Crowe — The Memory That Must Serve](./chapters/15-aldwin-crowe-the-memory-that-must-serve.md) — 14,279 words. Adds evidence-bounded institutional memory, Cedric and Kael collaboration, recruitment history, service recognition and unresolved absence without inventing a roster or death.
-- [Aldwin Crowe — The Hours That Do Not Belong to the Banner](./chapters/15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md) — 10,328 words. A separate personal-life companion about his earlier professional disappointments, ordinary private routine, woodworking interest, civilian companionship and relationships beyond his office. Exact age and family circumstances remain unresolved.
+- [Aldwin Crowe — The Hours That Do Not Belong to the Banner](./chapters/15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md) — 10,312 words. A separate personal-life companion about his earlier professional disappointments, ordinary private routine, woodworking interest, civilian companionship and relationships beyond his office. Exact age and family circumstances remain unresolved.
 - [Hadrik Stonehand — The Honest Weight of Iron](./chapters/16-hadrik-stonehand-the-honest-weight-of-iron.md) — 10,088 words. Adds workshop mentorship, repeated inspection, famous commissions versus ordinary repairs, and honest limits on a maker's promise.
 - [King Rovan III — The Crown and the Watch](./chapters/17-king-rovan-iii-the-crown-and-the-watch.md) — 10,191 words. Adds northern governance, readiness and courier limits, respect for the Compact, administrative correction and the distinction between correspondence and agreement.
 
