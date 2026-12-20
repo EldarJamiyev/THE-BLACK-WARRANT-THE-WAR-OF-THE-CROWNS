@@ -20,6 +20,11 @@ import {
   IRONVEIN_ARMOUR_CHAIN_SEEDS,
   GREYBRIDGE_WINTER_GRAIN_SEEDS
 } from './authored-events/garamov-domain-integration.js';
+import {
+  MARA_MARKET_MEASURE_SEEDS, RELLAN_FREIGHT_BOND_SEEDS, SAVIN_TESTIMONY_PROVENANCE_SEEDS,
+  DEREN_MUSTER_AUTHORITY_SEEDS, GARRAN_KEEP_ACCESS_SEEDS, ELOWEN_CLINICAL_RECOVERY_SEEDS,
+  ESTATE_ROAD_CROSSING_SEEDS, DEEP_REACH_SAFE_WORK_SEEDS, WIDOWS_WALL_MAINTENANCE_SEEDS
+} from './authored-events/garamov-domain-completion.js';
 import { getWarCampaignStageSpec } from './war-campaigns.js';
 
 const CHOICE_SUFFIXES = Object.freeze(['charter', 'balance', 'force']);
@@ -410,12 +415,59 @@ const GREYBRIDGE_WITH_OPERATIONS = withDomainOperationDeltas(
   }
 );
 
+const MARA_MARKET_WITH_OPERATIONS = withDomainOperationDeltas(MARA_MARKET_MEASURE_SEEDS, 'civic', 'mara_venn', {
+  1: [{ counters:{marketMeasureReviews:1}, summary:'The declared load, receiving mark and independent scale are entered as separate evidence.' }, { counters:{marketMeasureReviews:1}, summary:'Only the confirmed portion is retained for a second weighing.' }, { counters:{marketMeasureReviews:1}, summary:'The public figure is carried forward with the incomplete measurement visible.' }],
+  2: [{ counters:{marketReceiptReconciliations:1}, summary:'Expected cargo is separated from physically weighed and accepted stock.' }, { counters:{marketReceiptReconciliations:1}, summary:'A verified partial receipt is published with the remaining balance open.' }, { counters:{marketReceiptReconciliations:1}, summary:'The forecast is recorded as pending rather than received.' }],
+  3: [{ counters:{marketMeasureReviews:1}, summary:'The household mandate and original measure accompany the petition.' }, { counters:{appealRoutes:1}, summary:'The corrected receipt retains a household appeal route.' }, { counters:{unreviewedContributionOrders:1}, summary:'The allocation is closed on a copied tally without the requested hearing.' }]
+});
+const RELLAN_FREIGHT_WITH_OPERATIONS = withDomainOperationDeltas(RELLAN_FREIGHT_BOND_SEEDS, 'civic', 'rellan_quist', {
+  1: [{ counters:{carrierBondReviews:1}, summary:'A limited carrier bond records the named party, route restrictions and failure condition.' }, { counters:{carrierBondReviews:1}, summary:'A smaller verified consignment is entered with finite carrier capacity.' }, { counters:{carrierBondReviews:1}, summary:'An over-broad guarantee is recorded as exceeding the broker authority.' }],
+  2: [{ counters:{freightHandoverAudits:1}, summary:'Dispatched, crossed and accepted quantities remain separate.' }, { counters:{freightHandoverAudits:1}, summary:'Only the receiving store confirmed quantity is released.' }, { counters:{freightHandoverAudits:1}, summary:'The unverified manifest remains visibly unresolved.' }],
+  3: [{ counters:{dispatchReceiptReconciliations:1}, summary:'Treasury review receives only the verified delivery and the open carrier claim.' }, { counters:{dispatchReceiptReconciliations:1}, summary:'A limited contract amendment requires a new receiving record.' }, { counters:{dispatchReceiptReconciliations:1}, summary:'The contract is marked prematurely settled before the records agree.' }]
+});
+const SAVIN_TESTIMONY_WITH_OPERATIONS = withDomainOperationDeltas(SAVIN_TESTIMONY_PROVENANCE_SEEDS, 'court', 'savin_merrow', {
+  1: [{ counters:{testimonyProvenanceReviews:1}, summary:'The witness direct or indirect knowledge is recorded without a finding of truth.' }, { counters:{testimonyProvenanceReviews:1}, summary:'A second independent witness is sought before publication.' }, { counters:{testimonyProvenanceReviews:1}, summary:'A persuasive account is published as fact without corroboration.' }],
+  2: [{ counters:{sourceCopyComparisons:1}, summary:'The original and copy remain side by side with a dated provenance note.' }, { counters:{sourceCopyComparisons:1}, summary:'The corrected transcription preserves the earlier wording.' }, { counters:{sourceCopyComparisons:1}, summary:'A copy replaces the original without a custody record.' }],
+  3: [{ counters:{witnessConsentChecks:1}, summary:'The record preserves the witness agreed limits on quotation and identification.' }, { counters:{publicRecordCorrections:1}, summary:'A redacted extract is published only after wording consent is checked.' }, { counters:{witnessConsentChecks:1}, summary:'The witness is named without the requested consent.' }]
+});
+const DEREN_MUSTER_WITH_OPERATIONS = withDomainOperationDeltas(DEREN_MUSTER_AUTHORITY_SEEDS, 'field', 'deren_kaust', {
+  1: [{ counters:{greyPennonMusterVerifications:1}, summary:'A dated muster is returned for verification and Berric Kest retains acceptance.' }, { counters:{greyPennonMusterVerifications:1}, summary:'Only checked names and current availability enter the report.' }, { counters:{greyPennonMusterVerifications:1}, summary:'An undated total is presented as ready strength.' }],
+  2: [{ counters:{companyAuthorityChecks:1}, summary:'The outdated copy is replaced and the commander review remains required.' }, { counters:{companyAuthorityChecks:1}, summary:'Unconfirmed names remain pending and the task scope is reduced.' }, { counters:{companyAuthorityChecks:1}, summary:'The earlier total is retained despite changes to availability.' }],
+  3: [{ counters:{musterContractAudits:1}, summary:'The verified muster and revised contract are referred to Berric for acceptance.' }, { counters:{musterContractAudits:1}, summary:'A narrower task is returned for the commander express approval.' }, { counters:{musterContractAudits:1}, summary:'Verification is treated as contract authority without the commander consent.' }]
+});
+const GARRAN_ACCESS_WITH_OPERATIONS = withDomainOperationDeltas(GARRAN_KEEP_ACCESS_SEEDS, 'civic', 'garran_holt', {
+  1: [{ counters:{householdAccessReviews:1}, summary:'The key, schedule and handover are reconciled before access changes.' }, { counters:{householdAccessReviews:1}, summary:'Schedule circulation is limited to offices with a recorded need.' }, { counters:{householdAccessReviews:1}, summary:'An irregular annotation is treated as hostile intent without corroboration.' }],
+  2: [{ counters:{staffRotaReviews:1}, summary:'A guest arrangement is changed inside approved household space with an updated handover.' }, { counters:{staffRotaReviews:1}, summary:'Repair and access schedules remain visible to the authorised household offices.' }, { counters:{staffRotaReviews:1}, summary:'A household duty rota is misrepresented as a new military detachment.' }],
+  3: [{ counters:{householdAccessReviews:1}, summary:'Verified routine entries close while the unresolved signature remains open.' }, { counters:{householdAccessReviews:1}, summary:'A second authorised witness is required for the disputed handover.' }, { counters:{householdAccessReviews:1}, summary:'An exception is closed without its original custody record.' }]
+});
+const ELOWEN_RECOVERY_WITH_OPERATIONS = withDomainOperationDeltas(ELOWEN_CLINICAL_RECOVERY_SEEDS, 'civic', 'mistress_elowen', {
+  1: [{ counters:{medicalRecoveryReviews:1}, summary:'Clinical triage orders include a timed review for every waiting patient.' }, { counters:{medicalRecoveryReviews:1}, summary:'The medical minimum is protected and non-urgent treatment is deferred safely.' }, { counters:{medicalRecoveryReviews:1}, summary:'Treatment is promised without checking the staff or stock actually available.' }],
+  2: [{ counters:{clinicalSupplyReconciliations:1}, summary:'Only received medicine is counted; payment, dispatch and receipt remain distinct.' }, { counters:{clinicalSupplyReconciliations:1}, summary:'Treatment is prioritised against confirmed stock and a dated review.' }, { counters:{clinicalSupplyReconciliations:1}, summary:'An authorised purchase is incorrectly treated as a delivered medicine packet.' }],
+  3: [{ counters:{medicalRecoveryReviews:1}, summary:'The patient remains on a documented recovery plan pending clinical review.' }, { counters:{medicalRecoveryReviews:1}, summary:'Restricted duties are limited to the documented safe condition.' }, { counters:{medicalRecoveryReviews:1}, summary:'Full duty is granted to restore a schedule without clinical evidence.' }]
+});
+const ESTATE_ROADS_WITH_OPERATIONS = withDomainOperationDeltas(ESTATE_ROAD_CROSSING_SEEDS, 'civic', 'harlan_wycliffe', {
+  1: [{ counters:{estateMaintenancePlans:1}, summary:'Seven estate ledgers retain their own measured yields and distinct materials.' }, { counters:{estateMaintenancePlans:1}, summary:'Only confirmed receipts are published and disputed entries are inspected.' }, { counters:{estateMaintenancePlans:1}, summary:'Forecasts from separate estates are combined as immediately available stock.' }],
+  2: [{ counters:{roadCrossingInspections:1,routeConditionReviews:1}, summary:'Only the inspected road segment receives a verified condition update.' }, { counters:{roadCrossingInspections:1}, summary:'An existing lawful connection is prioritised without adding a route.' }, { counters:{routeConditionReviews:1}, summary:'Unreconciled segments are combined into an unsupported journey length.' }],
+  3: [{ counters:{roadCrossingInspections:1}, summary:'Each crossing retains its separate permission and inspection result.' }, { counters:{estateDeliveryNotices:1}, summary:'Seasonal and controlled approaches receive notices without a change to access rights.' }, { counters:{roadCrossingInspections:1}, summary:'A maintenance order is incorrectly treated as authority to reopen Widow of Notch.' }]
+});
+const DEEP_REACH_WITH_OPERATIONS = withDomainOperationDeltas(DEEP_REACH_SAFE_WORK_SEEDS, 'industry', 'harlan_wycliffe', {
+  1: [{ counters:{deepReachHazardInspections:1}, summary:'The Five Measures retain separate portfolios and the underground survey remains incomplete.' }, { counters:{deepReachHazardInspections:1}, summary:'Only confirmed safe-work sectors enter the published operating plan.' }, { counters:{deepReachHazardInspections:1}, summary:'A single portfolio clearance is treated as authority over all galleries.' }],
+  2: [{ counters:{airWaterSafetyReviews:1,deepReachSafetyClosures:1}, summary:'The affected sector is suspended until separate air, water and structural checks are current.' }, { counters:{airWaterSafetyReviews:1}, summary:'Unrelated verified work continues under its existing permits.' }, { counters:{airWaterSafetyReviews:1}, summary:'One current safety record is incorrectly used to certify other hazards.' }],
+  3: [{ counters:{reserveWorkLimitReviews:1}, summary:'The production schedule is limited to safe output and accepted stock.' }, { counters:{reserveWorkLimitReviews:1}, summary:'A smaller schedule excludes unresolved supply entries.' }, { counters:{reserveWorkLimitReviews:1}, summary:'Forecast reserve is recorded as immediately available finished material.' }]
+});
+const WIDOWS_WALL_WITH_OPERATIONS = withDomainOperationDeltas(WIDOWS_WALL_MAINTENANCE_SEEDS, 'field', 'torren_reed', {
+  1: [{ counters:{reliefWitnessVerifications:1}, summary:'The original watch log and relief witness are checked before the report is confirmed.' }, { counters:{reliefWitnessVerifications:1}, summary:'Direct observation is separated from the relay copy.' }, { counters:{reliefWitnessVerifications:1}, summary:'A general alarm is raised with uncertainty preserved.' }],
+  2: [{ counters:{widowWallMaintenanceInspections:1}, summary:'Masonry and signal fittings are inspected from the permitted approach.' }, { counters:{widowWallMaintenanceInspections:1}, summary:'The visible defect is recorded for a separate Warden visit.' }, { counters:{sealedRouteBoundaryChecks:1}, summary:'The condemned track remains sealed; no shortcut is authorised.' }],
+  3: [{ counters:{sealedRouteBoundaryChecks:1}, summary:'The memorial notice cites the existing authenticated registry.' }, { counters:{widowWallMaintenanceInspections:1}, summary:'The Warden custodian confirms wording before publication.' }, { counters:{sealedRouteBoundaryChecks:1}, summary:'An unverified account is excluded from the memorial roll.' }]
+});
+
 const INTEGRATED_GARAMOV_DOMAIN_SEEDS = Object.freeze({
-  political: [...WHITEBARROW_WITH_OPERATIONS, ...COURIER_ACCESS_WITH_OPERATIONS],
-  military: [...FROST_LEDGER_WITH_OPERATIONS, ...FRONTIER_WATCH_WITH_OPERATIONS, ...READINESS_WITH_OPERATIONS],
-  economic: [...IRONVEIN_WITH_OPERATIONS, ...GREYBRIDGE_WITH_OPERATIONS],
+  political: [...WHITEBARROW_WITH_OPERATIONS, ...COURIER_ACCESS_WITH_OPERATIONS, ...SAVIN_TESTIMONY_WITH_OPERATIONS],
+  military: [...FROST_LEDGER_WITH_OPERATIONS, ...FRONTIER_WATCH_WITH_OPERATIONS, ...READINESS_WITH_OPERATIONS, ...DEREN_MUSTER_WITH_OPERATIONS, ...WIDOWS_WALL_WITH_OPERATIONS],
+  economic: [...IRONVEIN_WITH_OPERATIONS, ...GREYBRIDGE_WITH_OPERATIONS, ...RELLAN_FREIGHT_WITH_OPERATIONS, ...ESTATE_ROADS_WITH_OPERATIONS, ...DEEP_REACH_WITH_OPERATIONS],
   dynastic: [...FAMILY_REGISTER_WITH_OPERATIONS, ...REGENCY_DRILL_WITH_OPERATIONS],
-  personal: ACADEMY_WITH_OPERATIONS
+  personal: ACADEMY_WITH_OPERATIONS,
+  social: [...MARA_MARKET_WITH_OPERATIONS, ...GARRAN_ACCESS_WITH_OPERATIONS, ...ELOWEN_RECOVERY_WITH_OPERATIONS]
 });
 
 const DOMAIN_SEEDS = Object.freeze([

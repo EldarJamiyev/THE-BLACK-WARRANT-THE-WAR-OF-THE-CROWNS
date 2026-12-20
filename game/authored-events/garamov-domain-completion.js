@@ -270,7 +270,7 @@ export const ELOWEN_CLINICAL_RECOVERY_SEEDS = [
       "Protect the medical minimum and defer non-urgent treatment that can safely wait",
       "Promise the same treatment to every petitioner without checking staff or stock"
     ],
-    "eloweN_clinical_recovery_and_supply",
+    "elowen_clinical_recovery_and_supply",
     "The Infirmary's Measure of Recovery",
     1,
     133
@@ -286,7 +286,7 @@ export const ELOWEN_CLINICAL_RECOVERY_SEEDS = [
       "Prioritise the patients whose care depends on the confirmed stock and publish a review",
       "Record the full order as received because the treasury approved its cost"
     ],
-    "eloweN_clinical_recovery_and_supply",
+    "elowen_clinical_recovery_and_supply",
     "The Infirmary's Measure of Recovery",
     2,
     135
@@ -302,7 +302,7 @@ export const ELOWEN_CLINICAL_RECOVERY_SEEDS = [
       "Permit restricted duties only where the recorded condition makes them safe",
       "Clear the patient for full duty to restore the household's published schedule"
     ],
-    "eloweN_clinical_recovery_and_supply",
+    "elowen_clinical_recovery_and_supply",
     "The Infirmary's Measure of Recovery",
     3,
     137
