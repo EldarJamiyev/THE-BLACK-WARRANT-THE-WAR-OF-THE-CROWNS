@@ -21,7 +21,6 @@ export const DEFAULT_ATLAS_OVERLAYS = Object.freeze({
   settlements: true,
   frontiers: true,
   trade: true,
-  couriers: true,
   flashpoints: true,
   watchLighting: true,
   characterPresence: false
@@ -51,11 +50,6 @@ export function renderAtlasOverlayControlsHTML(sim, overlays = DEFAULT_ATLAS_OVE
       id: 'trade',
       label: 'Trade Corridors',
       meta: `${c.activeTrade} open · ${c.disruptedTrade} disrupted`
-    },
-    {
-      id: 'couriers',
-      label: 'Courier Routes',
-      meta: `${c.couriers} active`
     },
     {
       id: 'flashpoints',
