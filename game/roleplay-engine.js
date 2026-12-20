@@ -433,7 +433,7 @@ export class RoleplayEngine {
     const noPriorTopic = isConversationRecallRequest(cleanText) && !hasPriorConversationTopic(contextRecord.shortTerm);
     const aiOut = noPriorTopic ? { reply_text: 'We have not settled on a subject yet.', mode: 'GROUNDED_RECALL', relationship_deltas: {}, memory_writes: [], proposed_actions: [] } : (isBlockedIntimacyRequest(cleanText, character) || blockedBoundary) ? {
       reply_text: 'I have not agreed to that.', mode: 'BOUNDARY', relationship_deltas: { trust: -6, resentment: 6 }, memory_writes: [], proposed_actions: []
-    } : await generateCognitiveResponse({
+    } : await (options.generateResponse || generateCognitiveResponse)({
       character,
       record: contextRecord,
       rewriteOf: preview ? priorTurn?.reply || null : null,
