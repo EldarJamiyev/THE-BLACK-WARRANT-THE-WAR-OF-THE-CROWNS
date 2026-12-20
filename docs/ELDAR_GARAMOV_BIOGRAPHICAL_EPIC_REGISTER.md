@@ -490,3 +490,6 @@ All age markers are relative to Eldar’s established age; no exact calendar yea
 ## 13. The Years of the Fractured Crown — pre-death context
 
 [Volume XXXV — The Years of the Fractured Crown](../manuscript/character-development/expanded-journeys/35-the-years-of-the-fractured-crown.md) connects Eldar's established pre-campaign history with the pre-Aldric court, frontier and supply crises. It does not add a new age assignment to undated events or replace the existing biography. Widow's Notch remains age 24 with its exact wound and losses; Greybridge remains age 28 with its four-day repair, four dead, nine wounded and three cracked ribs; marriage and the Regency/Continuity instruments remain age 31; the novel still ends at Aldric's death on Campaign Day 1 at 06:00.
+
+
+The [Eldar Garamov Combat and Duel Evidence Dossier](./ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md) supplies a canon-bounded treatment of the recorded Duel of the Seven Captains and separates it from the Widow's Notch and Greybridge field operations. It does not invent named opponents, injuries, weapons or duel sequences.
