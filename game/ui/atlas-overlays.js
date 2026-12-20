@@ -282,7 +282,7 @@ function renderOfficialNoticesArchive(notices = []) {
         + '</div>'
         + (delivered ? '<details class="chronicle-full-record"><summary>Read the official document, ranking and signatures (' + notice.ranking.length + ' names)</summary><div class="chronicle-full-record-body">' + rankingRows
           + '<p><strong>Registrar declaration:</strong> ' + esc(notice.registrarDeclaration || '') + '</p>'
-          + '<p><strong>High Law confirmation:</strong> ' + esc(notice.highLawConfirmation?.authorityTitle || 'High Justiciar of Valedorn') + ' — ' + esc(notice.highLawConfirmation?.scope || '') + '</p>'
+          + '<p><strong>High Law confirmation:</strong> ' + esc(notice.highLawConfirmation?.authorityName || 'High Justiciar Edwyn Marr') + ' — ' + esc(notice.highLawConfirmation?.scope || '') + '</p>'
           + '<p><strong>Technical review:</strong> ' + esc(notice.technicalDeclaration || '') + '</p>'
           + '<p><strong>Assessment limits:</strong> ' + esc(notice.assessment?.limitation || '') + '</p>'
           + '</div></details>' : '')

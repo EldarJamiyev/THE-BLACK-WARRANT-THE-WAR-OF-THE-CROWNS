@@ -30,7 +30,7 @@ test('the Valedorn first edition is legally registered, Kerran-authenticated and
     'eldar_garamov', 'togrul_garamov', 'kael_draven', 'mahir_qadren'
   ]);
   assert.match(MARTIAL_REGISTER_DOCUMENT.ranking[2].basis, /91\/100.*twelve/i);
-  assert.match(MARTIAL_REGISTER_DOCUMENT.ranking[2].basis, /not proof by itself/i);
+  assert.match(MARTIAL_REGISTER_DOCUMENT.ranking[2].basis, /does not prove superiority/i);
   assert.match(MARTIAL_REGISTER_DOCUMENT.ranking[1].basis, /not a formal duel/i);
   assert.match(MARTIAL_REGISTER_DOCUMENT.registrarDeclaration, /does not make me the judge/i);
   assert.match(MARTIAL_REGISTER_DOCUMENT.distribution, /Frostgate Outer Hall/i);
