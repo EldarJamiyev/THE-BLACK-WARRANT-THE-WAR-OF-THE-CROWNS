@@ -6,7 +6,7 @@
 export const MARA_MARKET_MEASURE_SEEDS = [
   [
     "The Weight That Does Not Match",
-    "At Blackthorne Ward, Mara Venn compares a declared load, the receiving mark and an independently checked scale. The figures differ, but the discrepancy alone proves neither theft nor deliberate under-measurement; the household that supplied the load has not authorised anyone to speak in its name.",
+    "At Redmill Market, Mara Venn compares a declared load, the receiving mark and an independently checked scale. The figures differ, but the discrepancy alone proves neither theft nor deliberate under-measurement; the household that supplied the load has not authorised anyone to speak in its name.",
     "mara_venn",
     "Redmill Market",
     2,
@@ -57,7 +57,7 @@ export const MARA_MARKET_MEASURE_SEEDS = [
 export const RELLAN_FREIGHT_BOND_SEEDS = [
   [
     "The Carrier's Bond Has a Limit",
-    "At Frostgate Exchange Yard, Rellan Quist checks a freight bond against the carrier, load, declared destination and stated road restrictions. His brokerage can arrange an introduction and record a bond; it cannot command a road, certify a toll, compel a carrier or guarantee safe passage.",
+    "At Blackfen, Rellan Quist checks a freight bond against the carrier, load, declared destination and stated road restrictions. His brokerage can arrange an introduction and record a bond; it cannot command a road, certify a toll, compel a carrier or guarantee safe passage.",
     "rellan_quist",
     "Blackfen",
     2,
@@ -395,7 +395,7 @@ export const DEEP_REACH_SAFE_WORK_SEEDS = [
   ],
   [
     "Reserve Output Cannot Exceed Safe, Verified Capacity",
-    "The Iron Veins workshop requests materials against a proposed production schedule. Korvin's office must separate reserve estimates, safely extracted output, accepted stock, contracted delivery and inspected finished work. No new tunnel, surface entrance, workforce total or unlimited commodity production is created by the review.",
+    "A workshop at Ironvein Forge Row requests material attributed to the Iron Veins against a proposed production schedule. Korvin's office must separate reserve estimates, safely extracted output, accepted stock, contracted delivery and inspected finished work. No new tunnel, surface entrance, workforce total or unlimited commodity production is created by the review.",
     "harlan_wycliffe",
     "Ironvein Forge Row",
     2,
