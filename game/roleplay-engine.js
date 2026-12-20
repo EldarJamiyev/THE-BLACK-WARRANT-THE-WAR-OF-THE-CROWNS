@@ -49,8 +49,8 @@ const OPENING_PROSE = {
     speech: '"Four hundred twenty sworn blades can ride in twenty-four hours, Eldar; six hundred fifty in seventy-two; the full eight hundred field billets in seven days. Tell me our doctrine before the southern couriers reach the Outer Hall."'
   },
   serella_garamov: {
-    scene: 'Serella Garamov closes the iron-bound Dynastic Register beside the hearth, her eyes sharp on the unsealed southern letters resting on the desk.',
-    speech: '"King Aldric III is dead, and half the continent already speaks as though your seat belongs in Isolde\'s hall. Our Compact copy is authenticated—let no one draft your choices by rumour."'
+    scene: 'Serella Garamov pauses beside the open Dynastic Register in the quiet records room; the Rose Garden lies beyond the inner arcade, and unverified southern dispatches remain separate from authenticated House instruments.',
+    speech: '"Reports from Valedorn describe King Aldric III\'s failing health, but Blackthorne has no physical confirmation of his death. Our Compact copy is authenticated; we will not let expectation become a legal fact."'
   },
   cassian_garamov: {
     scene: 'Cassian leans near the narrow lancet window overlooking Blackthorne Ward, turning an uninked silver signet between gloved fingers.',
