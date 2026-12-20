@@ -94,6 +94,7 @@ import {
   initTooltipEngine,
   createCommandPaletteController
 } from './ui-hud.js';
+import { isAllowedDossierManuscriptPath, renderDossierManuscriptReaderHTML } from './ui/dossier-manuscript-reader.js';
 import {
   AI_ENGINE_PRESETS,
   OPENROUTER_FREE_MODEL_CHOICES,
@@ -1553,7 +1554,44 @@ class BlackWarrantApp {
         return;
       }
 
-      if (action === 'close-modal') {
+      if (action === 'read-dossier-manuscript') {
+        audio.playClick();
+        const sourcePath = String(actEl.dataset.path || '');
+        const title = String(actEl.dataset.title || 'Archive Manuscript');
+        const backdrop = document.getElementById('modalBackdrop');
+        if (!backdrop || !isAllowedDossierManuscriptPath(sourcePath)) {
+          this.showFeedback('This manuscript path is not available in the public archive.');
+          return;
+        }
+        backdrop.querySelector('[data-testid="dossier-manuscript-reader"]')?.remove();
+        backdrop.insertAdjacentHTML('beforeend', renderDossierManuscriptReaderHTML({
+          title,
+          sourcePath,
+          markdown: '# Opening archive manuscript…'
+        }));
+        const reader = backdrop.querySelector('[data-testid="dossier-manuscript-reader"]');
+        try {
+          const response = await fetch('./' + sourcePath, { credentials: 'same-origin' });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const markdown = await response.text();
+          if (reader?.isConnected) {
+            reader.outerHTML = renderDossierManuscriptReaderHTML({ title, sourcePath, markdown });
+          }
+        } catch (error) {
+          if (reader?.isConnected) {
+            reader.outerHTML = renderDossierManuscriptReaderHTML({
+              title,
+              sourcePath,
+              error: 'The archive manuscript could not be loaded. ' + String(error?.message || error)
+            });
+          }
+        }
+        return;
+      } else if (action === 'close-dossier-manuscript') {
+        audio.playClick();
+        actEl.closest('[data-testid="dossier-manuscript-reader"]')?.remove();
+        return;
+      } else if (action === 'close-modal') {
         audio.playClick();
         this.closeModal();
       } else if (action === 'toggle-seat-view') {
@@ -3146,6 +3184,12 @@ class BlackWarrantApp {
 
       // Escape closes commandPalette -> modal -> drawer -> Sovereign Seat -> Pause Menu
       if (e.key === 'Escape') {
+        const manuscriptReader = document.querySelector('[data-testid="dossier-manuscript-reader"]');
+        if (manuscriptReader) {
+          manuscriptReader.remove();
+          e.preventDefault();
+          return;
+        }
         if (this.commandPalette?.isOpen()) {
           this.commandPalette.close();
         } else if (document.getElementById('modalBackdrop').classList.contains('open')) {
