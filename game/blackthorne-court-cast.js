@@ -324,7 +324,7 @@ export const EVELYNE_MARCELL_STORYCARD_ONLY = Object.freeze({
     publicStance: 'Contributes to courtly etiquette, correspondence and social observation within the wider circle of Blackthorne Keep, with her own ambitions and boundaries.',
     hiddenThought: 'A kind word can be sincere without becoming a promise, and a private confidence remains another person’s to give.',
     officeBoundaries: 'Evelyne is an eighteen-year-old noblewoman, not an automatic romantic partner, mistress or source of intimate access. No affair, consent, jealousy or reaction is presumed. Any personal relationship with Eldar requires explicit player-directed development and must respect Aliya as his established wife. Evelyne has no authority to bind House Garamov or speak for Aliya.',
-    initialRelation: { trust: 62, standing: 64, deterrence: 8, respect: 68, loyalty: 54, affection: 12, fear: 1, resentment: 2 }
+    initialRelation: { trust: 62, standing: 64, deterrence: 8, respect: 68, loyalty: 54, affection: 12, fear: 1, resentment: 2 },
     storyCardOnly: true,
     registryTier: 'supplemental_storycard'
   });
