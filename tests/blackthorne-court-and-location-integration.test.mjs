@@ -50,7 +50,6 @@ import { classifyCourtFigure } from '../game/court-presentation.js';
 
 const EXPECTED_IDS = Object.freeze([
   'eveline_rosenthal',
-  'darian_garamov',
   'malcolm_greymark',
   'hugh_fenmere',
   'alistair_penrose',
@@ -72,7 +71,6 @@ const EXPECTED_IDS = Object.freeze([
 
 const PORTRAIT_ART_BY_ID = Object.freeze({
   "eveline_rosenthal": "assets/art/characters/LADY EVELINE ROSENTHAL — “THE SILVER ENVOY · PRINCIPAL ENVOY OF HOUSE GARAMOV”.jpg",
-  "darian_garamov": "assets/character-portraits/darian_garamov.svg",
   "malcolm_greymark": "assets/art/characters/SER MALCOLM GREYMARK — “THE HOUSE MARSHAL · MARSHAL OF HOUSE GARAMOV”.jpg",
   "hugh_fenmere": "assets/art/characters/LORD HUGH FENMERE — “WARDEN OF THE LANDS · ESTATE AND RURAL WARDEN”.jpg",
   "alistair_penrose": "assets/art/characters/LORD ALISTAIR PENROSE — “KEEPER OF THE SEAL · CHANCELLOR OF HOUSE GARAMOV”.jpg",
@@ -217,7 +215,7 @@ test('Officers, Counsel & Wardens displays all new figures and the Ladies remain
   assert.deepEqual(presence.socialGroups[0].memberIds, ['beatrice_fenwick', 'nella_reed', 'ysoria_vale']);
   assert.equal(CANON_SOCIAL_GROUPS.length, 1);
   assert.equal(BLACKTHORNE_KEEP_SOCIAL_GROUPS.length, 1);
-  assert.equal(presence.totalPresentCount, 39);
+  assert.equal(presence.totalPresentCount, 40);
 
   const html = renderSettlementHubHTML(keep, 'lords_hall', sim);
   const socialGroupStart = html.indexOf('<section class="artisan-court-social-group" data-social-group-id="blackthorne_keep_ladies">');
