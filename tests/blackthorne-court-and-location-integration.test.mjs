@@ -39,7 +39,7 @@ import {
 import { buildExpandedWorldRegistry } from '../game/world-expansion.js';
 import { L5_SETTLEMENT_LAYOUTS } from '../game/l5-settlement-renderer.js';
 import { GameSimulation } from '../game/engine-core.js';
-import { selectSettlementPresence, selectLocationDossier } from '../game/selectors/world-intelligence.js';
+import { selectSettlementPresence, selectLocationDossier, selectLocationsBrowser } from '../game/selectors/world-intelligence.js';
 import { renderSettlementHubHTML } from '../game/ui-modals.js';
 import { renderLocationDossierPanelHTML } from '../game/ui/atlas-overlays.js';
 import { StoryCardBridge } from '../game/story-card-bridge.js';
@@ -295,6 +295,30 @@ test('every canonical location opens a complete site narrative and every attache
       assert.ok(html.includes(escaped(group.description)), 'missing full social-group description ' + group.id);
     }
   }
+});
+
+
+test('generated holdings open detailed dossiers without invented canonical history', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+  const browser = selectLocationsBrowser(sim, { scope: 'generated' });
+  assert.equal(browser.available, true);
+  assert.equal(browser.generatedCount, 960);
+  assert.equal(browser.locations.length, 960);
+  const samples = [browser.locations[0], browser.locations[Math.floor(browser.locations.length / 2)], browser.locations.at(-1)];
+  const ids = new Set();
+  for (const site of samples) {
+    if (!site || ids.has(site.id)) continue;
+    ids.add(site.id);
+    const dossier = selectLocationDossier(sim, site.id);
+    assert.equal(dossier.available, true, 'missing generated holding dossier: ' + site.id);
+    assert.equal(dossier.isCanonical, false);
+    const html = renderLocationDossierPanelHTML(sim, site.id);
+    assert.match(html, /data-testid="loc-full-narrative"/);
+    assert.match(html, /Regional Holding Scope/);
+    assert.match(html, /generated regional holding rather than a separate canonical seat/);
+    assert.match(html, /No archived Story Cards are linked directly to this canonical site yet|No separate historical chronicle or noble dynasty is recorded for this regional holding/);
+  }
+  assert.ok(ids.size >= 2, 'expected more than one generated-location sample');
 });
 
 test('Salt Road, Skeld maritime and Ordel river networks bind to existing surveyed geography', () => {
