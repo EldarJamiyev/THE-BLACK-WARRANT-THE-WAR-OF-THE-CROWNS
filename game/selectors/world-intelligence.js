@@ -1368,34 +1368,6 @@ export function selectCharacterDossier(sim, characterId) {
       ? agent.goalStack.map(g => ({ id: g.id, label: g.label, weight: g.weight, priority: g.priority }))
       : unavailable('No autonomous ambition stack registered.');
 
-    const registerDelivery = s?.martialRegister?.documentId === MARTIAL_REGISTER_DOCUMENT.id
-      ? (s.martialRegister.deliveries?.[settlement.id] || null)
-      : null;
-    const playerCanReadRegister = s?.logistics?.playerParty?.locationId === settlement.id
-      && registerDelivery?.status === 'delivered';
-    const officialNotices = registerDelivery ? [{
-      documentId: MARTIAL_REGISTER_DOCUMENT.id,
-      title: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.title : null,
-      subtitle: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.subtitle : null,
-      institution: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.institution : null,
-      publicationLocationName: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.publicationLocationName : null,
-      registrarId: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.registrarId : null,
-      registrarName: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.registrarName : null,
-      registrarTitle: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.registrarTitle : null,
-      registrarDeclaration: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.registrarDeclaration : null,
-      technicalDeclaration: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.technicalDeclaration : null,
-      highLawConfirmation: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.highLawConfirmation : null,
-      assessment: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.assessment : null,
-      legalConfirmerId: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.legalConfirmerId : null,
-      legalConfirmerName: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.legalConfirmerName : null,
-      status: playerCanReadRegister ? registerDelivery.status : 'unconfirmed_here',
-      arrivalDay: playerCanReadRegister ? registerDelivery.arrivalDay : null,
-      delivered: registerDelivery.status === 'delivered',
-      playerHere: s?.logistics?.playerParty?.locationId === settlement.id,
-      playerCanRead: playerCanReadRegister,
-      ranking: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.ranking : []
-    }] : [];
-
     const storySections = {
       biography: {
         summary: summaryText || 'No extended biographical entry is archived for this figure yet.',
@@ -2568,6 +2540,34 @@ export function selectLocationDossier(sim, locationId) {
       priorityHighlights,
       unrecordedFields
     };
+
+    const registerDelivery = s?.martialRegister?.documentId === MARTIAL_REGISTER_DOCUMENT.id
+      ? (s.martialRegister.deliveries?.[settlement.id] || null)
+      : null;
+    const playerCanReadRegister = s?.logistics?.playerParty?.locationId === settlement.id
+      && registerDelivery?.status === 'delivered';
+    const officialNotices = registerDelivery ? [{
+      documentId: MARTIAL_REGISTER_DOCUMENT.id,
+      title: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.title : null,
+      subtitle: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.subtitle : null,
+      institution: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.institution : null,
+      publicationLocationName: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.publicationLocationName : null,
+      registrarId: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.registrarId : null,
+      registrarName: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.registrarName : null,
+      registrarTitle: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.registrarTitle : null,
+      registrarDeclaration: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.registrarDeclaration : null,
+      technicalDeclaration: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.technicalDeclaration : null,
+      highLawConfirmation: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.highLawConfirmation : null,
+      assessment: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.assessment : null,
+      legalConfirmerId: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.legalConfirmerId : null,
+      legalConfirmerName: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.legalConfirmerName : null,
+      status: playerCanReadRegister ? registerDelivery.status : 'unconfirmed_here',
+      arrivalDay: playerCanReadRegister ? registerDelivery.arrivalDay : null,
+      delivered: registerDelivery.status === 'delivered',
+      playerHere: s?.logistics?.playerParty?.locationId === settlement.id,
+      playerCanRead: playerCanReadRegister,
+      ranking: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.ranking : []
+    }] : [];
 
     const storySections = {
       overview: {
