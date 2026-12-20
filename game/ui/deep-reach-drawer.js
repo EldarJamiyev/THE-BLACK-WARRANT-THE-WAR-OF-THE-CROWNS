@@ -1,4 +1,5 @@
 import { esc } from '../ui-chrome.js';
+import { renderCourtPresenceHTML } from './court-presence.js';
 import { selectSettlementPresence } from '../selectors/world-intelligence.js';
 import { getCharacterPortraitMarkup } from '../canon-data.js';
 import {
@@ -15,25 +16,7 @@ export function renderDeepReachDrawerHTML(sim) {
   const state = ensureDeepReachState(root.deepReach);
   const korvinPortrait = getCharacterPortraitMarkup(KORVIN_VARGA_CHARACTER, 'portrait-dossier');
   const courtPresence = selectSettlementPresence(sim, 'deep_reach');
-  const courtFigures = [
-    ...courtPresence.innerCircle,
-    ...courtPresence.officersAndCourt,
-    ...courtPresence.visiting,
-    ...courtPresence.localAuthorities
-  ];
-  const courtFiguresHtml = courtFigures.map(person => [
-    '<article class="dr-presence-card" data-character-id="' + esc(person.id) + '" data-presence-status="' + esc(person.presenceStatus || 'present') + '">',
-    '<div class="dr-presence-portrait">' + getCharacterPortraitMarkup(person, 'portrait-img') + '</div>',
-    '<div class="dr-presence-copy">',
-    '<div class="dr-kicker">' + esc(person.presenceLabel || 'Present') + '</div>',
-    '<b>' + esc(person.name) + '</b>',
-    '<span>' + esc(person.title || person.role || 'Deep Reach Figure') + '</span>',
-    '<p>' + esc(person.currentActivity || 'At station') + '</p>',
-    '<div class="dr-presence-actions">',
-    '<button type="button" class="cmd-btn" data-action="open-dossier" data-id="' + esc(person.id) + '">Dossier</button>',
-    '<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="' + esc(person.id) + '">Parley</button>',
-    '</div></div></article>'
-  ].join('')).join('');
+  const courtFiguresHtml = renderCourtPresenceHTML(courtPresence, { variant: 'deep-reach', locationName: 'Deep Reach' });
   const layerRows = state.layers.map((layer, index) => `
     <div class="dr-layer">
       <div class="dr-layer-head"><b>${esc(layer.name)}</b><span>${pct(layer.surveyPct)}% surveyed</span></div>

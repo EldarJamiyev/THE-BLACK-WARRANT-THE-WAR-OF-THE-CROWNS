@@ -32,6 +32,35 @@ import {
   DIRTY_ALL
 } from './engine-core.js';
 
+
+function updateCourtPresenceFilter(root) {
+  if (!root) return;
+  const category = root.dataset.activeCourtFilter || 'all';
+  const query = String(root.querySelector('[data-court-search]')?.value || '').trim().toLocaleLowerCase();
+  let visible = 0;
+  for (const card of root.querySelectorAll('[data-court-person]')) {
+    const matchCategory = category === 'all' || card.dataset.courtCategory === category;
+    const text = String(card.dataset.courtSearchText || card.textContent || '').toLocaleLowerCase();
+    card.hidden = !(matchCategory && (!query || text.includes(query)));
+    if (!card.hidden) visible++;
+  }
+  for (const group of root.querySelectorAll('[data-court-subgroup]')) {
+    group.hidden = !group.querySelector('[data-court-person]:not([hidden])');
+  }
+  for (const section of root.querySelectorAll('[data-court-section]')) {
+    const hasVisible = Boolean(section.querySelector('[data-court-person]:not([hidden])'));
+    section.hidden = !hasVisible;
+    if (hasVisible && query) section.open = true;
+  }
+  const empty = root.querySelector('[data-court-empty]');
+  if (empty) empty.hidden = visible > 0;
+  for (const button of root.querySelectorAll('[data-court-filter]')) {
+    const active = button.dataset.courtFilter === category;
+    button.classList.toggle('is-active',active);
+    button.setAttribute('aria-pressed',active ? 'true' : 'false');
+  }
+}
+
 const DRAWER_DIRTY_MASK = Object.freeze({
   court:        DIRTY_POLITICS | DIRTY_ALERTS | DIRTY_NPC,
   realm:        DIRTY_POLITICS | DIRTY_ECONOMY,
@@ -1513,6 +1542,15 @@ class BlackWarrantApp {
 
   bindGlobalDelegatedClicks() {
     document.addEventListener('click', async (e) => {
+      const courtFilter = e.target.closest('[data-court-filter]');
+      if (courtFilter) {
+        const root = courtFilter.closest('[data-court-root]');
+        if (root) {
+          root.dataset.activeCourtFilter = courtFilter.dataset.courtFilter || 'all';
+          updateCourtPresenceFilter(root);
+          return;
+        }
+      }
       // Left rail drawer toggle
       const railBtn = e.target.closest('[data-drawer]');
       if (railBtn) {
@@ -2819,7 +2857,9 @@ class BlackWarrantApp {
 
     // Live search inputs inside Encyclopedia (1,019 Story Cards), Character (1,000 Skills) & Book I Reader
     document.addEventListener('input', (e) => {
-      if (e.target && e.target.id === 'cardSearchInput') {
+      if (e.target && e.target.matches && e.target.matches('[data-court-search]')) {
+        updateCourtPresenceFilter(e.target.closest('[data-court-root]'));
+      } else if (e.target && e.target.id === 'cardSearchInput') {
         const pos = e.target.selectionStart;
         this.uiFilters.cardQuery = e.target.value;
         this.renderDrawer();

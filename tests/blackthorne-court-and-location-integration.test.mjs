@@ -46,6 +46,7 @@ import { renderSettlementHubHTML } from '../game/ui-modals.js';
 import { renderLocationDossierPanelHTML } from '../game/ui/atlas-overlays.js';
 import { StoryCardBridge } from '../game/story-card-bridge.js';
 import { POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
+import { classifyCourtFigure } from '../game/court-presentation.js';
 
 const EXPECTED_IDS = Object.freeze([
   'eveline_rosenthal',
@@ -403,4 +404,86 @@ test('deterministically generated local parish tracks enter the Borderland Minor
   assert.ok(localPaths.length > 0);
   assert.ok(localPaths.every(route => route.corridorType === 'local_parish'));
   assert.ok(localPaths.every(route => route.distanceKm > 0));
+});
+
+
+test('opening Blackthorne presence is grouped by institution with no duplicate character cards', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+  const presence = selectSettlementPresence(sim,'blackthorne_keep');
+  assert.equal(presence.totalPresentCount,39);
+  assert.ok(Array.isArray(presence.courtSections));
+  const people = presence.courtSections.flatMap(section => section.subgroups.flatMap(group => group.people));
+  const ids = people.map(person => person.id);
+  const expectedIds = [...presence.present,...presence.localAuthorities].map(person => person.id);
+  for (const id of expectedIds) assert.ok(ids.includes(id),'missing displayed figure: '+id);
+  assert.equal(new Set(ids).size,ids.length,'court sections must not duplicate a figure');
+  const sectionOf = id => people.find(person => person.id === id)?.courtSectionId;
+  assert.equal(sectionOf('eldar_garamov'),'sovereign-seat');
+  assert.equal(sectionOf('aliya_jamiyeva'),'grand-ducal-house');
+  assert.equal(sectionOf('togrul_garamov'),'grand-ducal-house');
+  assert.equal(sectionOf('halric_sorne'),'garamov-high-court');
+  assert.equal(sectionOf('tavian_rusk'),'black-banner');
+  assert.equal(sectionOf('cedric_ravenshield'),'black-banner');
+  assert.equal(sectionOf('mathias_wrenford'),'state-offices-counsel');
+  assert.equal(sectionOf('tristan_valehart'),'keep-service-inner-household');
+  assert.equal(sectionOf('evelyne_marcell'),'visiting-supplemental');
+  assert.equal(people.find(person => person.id === 'evelyne_marcell')?.storyCardOnly,true);
+  assert.equal(people.find(person => person.id === 'tavian_rusk')?.courtSubsectionId,'high-command');
+  const bySection = id => presence.courtSections.find(section => section.id === id);
+  const byGroup = (sectionId,groupId) => bySection(sectionId)?.subgroups.find(group => group.id === groupId)?.people.length || 0;
+  assert.equal(bySection('grand-ducal-house')?.count,5);
+  assert.equal(byGroup('state-offices-counsel','great-offices'),6);
+  assert.equal(byGroup('state-offices-counsel','sovereign-council'),3);
+  assert.equal(bySection('garamov-high-court')?.count,1);
+  assert.equal(byGroup('black-banner','high-command'),4);
+  assert.equal(byGroup('black-banner','specialist-command'),5);
+  assert.equal(byGroup('black-banner','senior-discipline'),4);
+  assert.equal(byGroup('black-banner','military-administration'),2);
+  assert.equal(byGroup('keep-service-inner-household','keep-service'),4);
+  assert.equal(byGroup('keep-service-inner-household','inner-household-circle'),3);
+});
+
+
+test('every canonical settlement and Deep Reach share the same unique court-presence projection', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+  for (const settlement of CANON_SETTLEMENTS) {
+    const presence = selectSettlementPresence(sim,settlement.id);
+    assert.ok(Array.isArray(presence.courtSections),settlement.id + ' must expose courtSections');
+    const displayed = presence.courtSections.flatMap(section => section.subgroups.flatMap(group => group.people));
+    const displayedIds = displayed.map(person => person.id).sort();
+    const expectedIds = [...new Set([
+      ...(presence.present || []),
+      ...(presence.localAuthorities || []),
+      ...(presence.inTransit || []),
+      ...(presence.memorials || [])
+    ].map(person => person.id))].sort();
+    assert.deepEqual(displayedIds,expectedIds,settlement.id + ' must display every live presence record exactly once');
+    assert.equal(new Set(displayedIds).size,displayedIds.length,settlement.id + ' must not duplicate a person across institutions');
+  }
+  const deepReach = selectSettlementPresence(sim,'deep_reach');
+  const deepPeople = deepReach.courtSections.flatMap(section => section.subgroups.flatMap(group => group.people));
+  assert.equal(deepReach.totalPresentCount,1);
+  assert.deepEqual(deepPeople.map(person => person.id),['korvin_varga']);
+  assert.equal(deepPeople[0]?.courtSectionId,'state-offices-counsel');
+  assert.equal(deepPeople[0]?.courtSubsectionId,'deep-reach-administration');
+});
+
+test('court sections respond to live location and presence without changing canonical office data', () => {
+  const visitingCastellan = classifyCourtFigure({
+    id:'garran_holt',name:'Master Garran Holt',title:'Castellan of Blackthorne Keep',
+    role:'officer',polityId:'garamov_domain',homeLocationId:'blackthorne_keep',
+    locationId:'frostgate',isVisiting:true,presenceStatus:'visiting'
+  },{settlementId:'frostgate',polityId:'garamov_domain'});
+  assert.equal(visitingCastellan.courtSectionId,'visiting-supplemental');
+  const absentBannerOfficer = classifyCourtFigure({
+    id:'tavian_rusk',name:'Tavian Rusk',title:'Sergeant-Major of the Black Banner',
+    role:'banner_sergeant_major',polityId:'garamov_domain',homeLocationId:'blackthorne_keep',
+    locationId:'frostgate',presenceStatus:'in_transit'
+  },{settlementId:'blackthorne_keep',polityId:'garamov_domain'});
+  assert.equal(absentBannerOfficer.courtSectionId,'away-in-transit-memorials');
+  const localRuler = classifyCourtFigure({
+    id:'rovan_iii',name:'King Rovan III',title:'King of Garam',role:'monarch',
+    polityId:'garam',homeLocationId:'rimegard',locationId:'rimegard',presenceStatus:'present'
+  },{settlementId:'rimegard',polityId:'garam'});
+  assert.equal(localRuler.courtSectionId,'sovereign-seat');
 });
