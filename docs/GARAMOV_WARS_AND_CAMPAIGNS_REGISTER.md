@@ -39,6 +39,18 @@ The Truce of the Three Clans, Ice-Break of Greybridge, Granary Reform, Sunken Ba
 
 **Historical boundary:** Several old entries deliberately leave an exact date, identity, sponsor or later fate open. This integration does not falsify those old records. The four new campaigns below have fixed Campaign Day anchors and named principal commanders. Their stage dates are part of the playable campaign chronology, not invented pre-campaign history.
 
+## Pre-Aldric conflicts — historical context, not new formal war declarations
+
+The pre-game record is expanded in [The Years of the Fractured Crown](../manuscript/character-development/expanded-journeys/35-the-years-of-the-fractured-crown.md). Its three named conflicts are retrospective descriptions of already-established history or regional crises, not new continent-wide declarations:
+
+- **The War of the Sealed Throat:** the existing nine-hour Widow's Notch assault and relief at Eldar age 24. It retains the fourteen rescued Wardens, eleven Banner dead, twenty-two wounded, Eldar's right shoulder-lames wound and the unconfirmed Veyr/Salk aliases.
+- **The War of the Granaries:** the Great Flood and Winter of Broken Granaries, a regional food, transport and civic crisis. The People's Rising remains decentralised; Elsbeth's grain ledgers distinguish received, contracted and expected stock.
+- **The Northern Corridor Trade and Sabotage Crisis:** the existing Greybridge Supply Operation at Eldar age 28. It retains the thirty saboteurs, named field leaders and paymasters, four-day repair, four dead, nine wounded and Eldar's three cracked ribs. It is not a formal Ashen–Garamov or Steppe–Garamov war.
+
+The associated court rivalries are also pre-Aldric: Isolde and Elenora's palace-access dispute; Garrick Vane's refusal and the separate roles of Edwyn Marr and Othric Pell; Rovan and Eldar's existing Frostgate Outer Hall armed peace; Darius/Roderic/Eldar's unresolved road-mandate disagreement; Cassian/Nhal's protected information path; and Elsbeth/Veyra's conflict over grain release and local grievances. These are undated where the source chronology is undated. The volume adds no exact calendar year, new casualty total, extra army, new treaty or secret identity disclosure.
+
+**Day 1 carry-forward:** These histories do not automatically reduce the opening treasury, grain, Banner strength, garrison, population or readiness. They do not move the later playable wars: War of the Black Stair (Campaign Day 35), War of the Crown and the Compact (Day 58), War of the Four Ledgers (Day 82) and War of the Northern Pastures (Day 107).
+
 ## 3. Campaign calendar
 
 | Campaign | Stage I | Stage II | Stage III |
