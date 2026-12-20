@@ -33,8 +33,9 @@ A chapter is registered as complete only when its current file exists on main, e
 | [22 — Harlan Wycliffe — The Weight Behind the Load](./22-harlan-wycliffe-the-weight-behind-the-load.md) | Harlan Wycliffe | 11,141 | complete |
 | [23 — Ysabet Marlowe — The Silver Before Winter](./23-ysabet-marlowe-the-silver-before-winter.md) | Ysabet Marlowe | 11,654 | complete |
 | [24 — Serella Garamov — The Hours the Register Cannot Hold](./24-serella-the-hours-the-register-cannot-hold.md) | Serella Garamov | 13,465 | complete |
+| [25 — Ser Kael Draven — The Measure Before the Charge](./25-kael-draven-the-measure-before-the-charge.md) | Kael Draven | 16,999 | complete |
 
-**Current register total:** 25/25 files meet the 10,001-word minimum; **326,194** whitespace-delimited words across the 25 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 26/26 files meet the 10,001-word minimum; **343,193** whitespace-delimited words across the 26 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 ## Canon and editorial controls
 
@@ -57,6 +58,11 @@ A chapter is registered as complete only when its current file exists on main, e
 ## Serella Garamov — second full-length chapter
 
 [24 — The Hours the Register Cannot Hold](./24-serella-the-hours-the-register-cannot-hold.md) is a 13,465-word, third-person-limited second chapter for Serella. It develops the eldest daughter's own life beyond the Dynastic Register: her distinct relationships with Roderan and Elira, her adult identity after Eldar's lawful succession, private interests in architecture, history, gardening and music, a past courtship that she ends rather than allow it to become a political instrument, her decision to remain at Blackthorne during Elira's final illness, and her fear for Eldar and Toğrul through Widow's Notch and Greybridge. It deepens her friendships with Aliya, Elowen and Ysabet, her relationship with Eveline and Darian, and her early warmth and later uncertainty with Cassian. It preserves the Day 1 knowledge boundary, does not disclose Cassian's protected dealings, does not change succession or institutional authority, and adds no named NPC, office, force or campaign outcome.
+
+
+## Kael Draven — pre-Banner viewpoint chapter
+
+[25 — The Measure Before the Charge](./25-kael-draven-the-measure-before-the-charge.md) is a 16,999-word third-person-limited pre-campaign biography. It establishes Kael's minor frontier landholding origin, conventional northern Garam service, the Three-Day Authorization, his observation of Torvan Keld and the undated Siege of Frostwall, his recruitment and voluntary Founding Oath, and his private responsibilities as assault commander. It preserves Chapter 14's Greybridge arc, Widow's Notch as the first meeting with Toğrul, all six existing shared sacrifices, and every established casualty and office boundary. Conditional Vael, Mahir and civilian/merchant scenarios are registered separately and are not treated as completed history.
 
 ## Editorial interpretation
 
