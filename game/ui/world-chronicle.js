@@ -35,6 +35,9 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
   };
 
   const warCampaigns = Array.isArray(s.politics?.warCampaigns) ? s.politics.warCampaigns : [];
+  const playerRegisterLocationId = s.logistics?.playerParty?.locationId || null;
+  const playerRegisterDelivery = s.martialRegister?.deliveries?.[playerRegisterLocationId] || null;
+  const playerHasMartialRegister = playerRegisterDelivery?.status === 'delivered';
   const historicalCampaignRecordsHTML = HISTORICAL_CAMPAIGN_REGISTER.length ? `
     <details class="intel-collapsible" data-testid="historical-campaign-register" style="margin-bottom:10px">
       <summary>
