@@ -222,7 +222,7 @@ The following three names are useful historical shorthand. They do not represent
 
 **Classification:** Regional food emergency, civic resistance and decentralised uprising; not a continent-wide interstate war.
 
-**Trigger:** Three weeks of severe rain cause the Great Flood of the River Marches. Bridges, roads and barges are damaged; settlements are inundated; local stores are drawn down by relief and repair; the following winter brings shortages.
+**Trigger:** The established 18-day period of river flooding causes the Great Flood of the River Marches. Bridges, roads and barges are damaged; settlements are inundated; local stores are drawn down by relief and repair; the following winter brings shortages.
 
 **Principal figures:** Voivode Dragomir Vuković, Countess Elsbeth Goldmere, Veyra Sorn and the established civic and commercial figures connected with grain measurement and transport.
 
