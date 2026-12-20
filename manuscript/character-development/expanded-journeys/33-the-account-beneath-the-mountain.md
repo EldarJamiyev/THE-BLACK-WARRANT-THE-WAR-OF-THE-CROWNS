@@ -201,7 +201,7 @@ Keep these distinctions active:
 - **The Second Measure:** needs finite reserves, safe production and dependable inputs; output must not become the only measure of institutional success.
 - **The Third Measure:** protects route integrity, drainage, freight and maintenance; it can obstruct profitable movement for sound physical reasons.
 - **The Fourth Measure:** protects sources and validates information; compartmentalization can become a refuge from scrutiny.
-- **The Fifth Measure:** protects people and facilities; security can overreach unless detention and enforcement remain reviewable.
+- **The Fifth Measure:** protects people, facilities and worksite safety; access controls must remain proportionate, documented, reviewable and limited to delegated facilities.
 - **The family above ground:** remains a source of formative obligation and unresolved distance, not a secret network or an automatic campaign contact.
 - **Romance:** no romantic history is established here. Do not add one merely to fill an archetype; any later relationship needs its own evidence, chronology, consent and consequences.
 
