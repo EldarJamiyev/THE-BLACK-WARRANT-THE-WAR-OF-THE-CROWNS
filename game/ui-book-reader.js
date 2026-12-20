@@ -1,6 +1,6 @@
 /**
  * UI Book Reader: Full Book I Pre-War Historical Epic Novel (Chapters I-XVIII plus historical interludes),
- * 10 Pre-War Milestones, Appendix I Dramatis Personae, and Appendix II Gazetteer & Survey.
+ * ${HISTORICAL_MILESTONES_CODEX.length} Pre-War Milestones, Appendix I Dramatis Personae, and Appendix II Gazetteer & Survey.
  */
 
 import {
@@ -90,7 +90,7 @@ export function renderChronicleBookModalHTML(bookState = {}) {
       <div class="chronicle-book-prose" style="flex:1;min-height:0">
         <div class="chronicle-book-article" style="max-width:920px">
           <div class="book-epigraph-box"><strong>Chronicle Edition Note:</strong> ${esc(CHRONICLE_BOOK_META.editionNote)}</div>
-          <h3 style="font-family:var(--font-display);color:var(--gold-bright);margin:6px 0 0">Ten Canonical Pre-War Milestones</h3>
+          <h3 style="font-family:var(--font-display);color:var(--gold-bright);margin:6px 0 0">${HISTORICAL_MILESTONES_CODEX.length} Canonical Pre-War Milestones</h3>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px">
             ${HISTORICAL_MILESTONES_CODEX.map(ms => `
               <div style="padding:12px;background:#151a25;border:1px solid var(--border-hairline);border-radius:6px">
