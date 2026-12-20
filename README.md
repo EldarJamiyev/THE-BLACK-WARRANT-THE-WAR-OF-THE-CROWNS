@@ -174,6 +174,7 @@ npm run verify:e2e
 - [Garamov Household Administration](./docs/GARAMOV_HOUSEHOLD_ADMINISTRATION.md) — consolidated domestic offices, unnamed service groups and protected jurisdiction boundaries.
 - [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) — continental geography, political order and strategic reference.
 - [Manuscript index and standards](./manuscript/README.md) — manuscript structure, chronology and narrative requirements.
+- [Kael Draven Canon Expansion](./docs/KAEL_DRAVEN_CANON_EXPANSION.md) — pre-Banner history, command ethics, relationship boundaries and conditional campaign hooks.
 - [Story Card bridge](./game/story-card-bridge.js) — static card indexing, retrieval and chunking.
 - [World scale manifest](./game/world-scale-manifest.js) — generated world field and spatial dimensions.
 - [Engine core](./game/engine-core.js) · [Living Realm](./game/living-realm.js) · [Map renderer](./game/map-renderer.js).
