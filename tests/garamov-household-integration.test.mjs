@@ -288,7 +288,7 @@ test('Dynasty drawer renders live Two Hearths and Darian gameplay controls throu
     type: 'private_parley', authority: 'roleplay_engine', participantId: 'mirelle_ashcombe', decision: 'GRANTED'
   }).ok, true);
   html = renderDrawerContent('dynasty', sim);
-  assert.match(html, /data-action="ask-two-hearths-consent"/);
+  assert.doesNotMatch(html, /data-action="ask-two-hearths-consent"/, 'both women have already given their separate responses');
   assert.doesNotMatch(html, /data-action="record-two-hearths-consent"/, 'the player cannot record consent on another person’s behalf');
   assert.match(html, /data-action="register-two-hearths-articles"/);
 
