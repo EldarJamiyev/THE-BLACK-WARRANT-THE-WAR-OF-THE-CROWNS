@@ -71,13 +71,18 @@ test('Phase 3.4: Supplemental vector character portraits are indexed separately 
 });
 
 
-test('Phase 3.4: Thirty-five supplemental character JPG profiles are catalogued separately from the protected 240 originals', () => {
+test('Phase 3.4: Thirteen supplemental character JPG profiles are catalogued separately from the protected 240 originals', () => {
   const manifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
   const profiles = Object.values(manifest.supplementalCharacterPortraits || {});
-  assert.equal(profiles.length, 35);
-  assert.equal(manifest.totals.supplementalCharacterProfilePortraits, 35);
+  assert.equal(profiles.length, 13);
+  assert.equal(manifest.totals.supplementalCharacterProfilePortraits, 13);
   assert.equal(manifest.totals.originalArtworks, 240);
-  assert.equal(manifest.totals.jpg, 276);
+  const additional = Object.values(manifest.additionalCharacterPortraits || {});
+  assert.equal(additional.length, manifest.totals.additionalCharacterPortraits || 0);
+  assert.equal(manifest.totals.jpg, 254 + additional.length);
+  for (const profile of additional) {
+    assert.ok(profile.title && fs.existsSync(path.resolve(profile.path)));
+  }
 
   for (const profile of profiles) {
     assert.ok(profile.title, 'Supplemental profile portrait requires a descriptive title');

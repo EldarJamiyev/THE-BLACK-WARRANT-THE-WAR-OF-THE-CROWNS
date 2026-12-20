@@ -816,7 +816,24 @@ export class TerrainChunkBaker {
     return map;
   }
 
+  // Revisions are local to a campaign. A loaded save can share the previous
+  // campaign's revision while describing a different world.
+  ensureLiveRealmCache(sim) {
+    const realm = sim?.state?.livingRealm || sim?.state || null;
+    if (this._cachedLiveRealm === realm) return;
+    this._cachedLiveRealm = realm;
+    this._liveTablesRev = -1;
+    this._supplyReachCache = null;
+    this._visionCache = null;
+    this._realmBorderRev = -1;
+    this.realmBorderChunkCache?.clear();
+    this.polityOverlayKey = '';
+    this.overviewKey = '';
+    this.fogMaskKey = '';
+  }
+
   buildLivePolityTables(sim) {
+    this.ensureLiveRealmCache(sim);
     const rev = sim?.state?.livingRealm?.territorialRevision ?? 1;
     if (this._liveTablesRev === rev && this._liveOwnerIdx && this._liveOccIdx && this._liveGenOverrides) {
       return {
@@ -874,6 +891,7 @@ export class TerrainChunkBaker {
   }
 
   getCachedSupplyReach(sim, polityId = 'garamov_domain') {
+    this.ensureLiveRealmCache(sim);
     const rev = sim?.state?.livingRealm?.territorialRevision ?? 1;
     const day = sim?.state?.meta?.totalDaysElapsed ?? 0;
     const isWinter = Boolean(sim?.state?.weather?.isWinter);
@@ -947,6 +965,7 @@ export class TerrainChunkBaker {
   }
 
   getCachedVisionSources(sim) {
+    this.ensureLiveRealmCache(sim);
     const pp = sim?.state?.logistics?.playerParty || { x: 5680, y: 3120 };
     const rev = sim?.state?.livingRealm?.territorialRevision ?? 1;
     const day = sim?.state?.meta?.totalDaysElapsed ?? 0;
@@ -1107,7 +1126,7 @@ export class TerrainChunkBaker {
     if (lens === 'military_garrison') {
       if (liveSt?.underSiege) return [214, 68, 62];
       if (occIdx >= 0) return [196, 104, 52];
-      const garrison = liveSt?.garrison ?? (canonSet?.garrison || 0);
+      const garrison = liveSt?.garrisonStrength ?? (canonSet?.garrison || 0);
       if (pid === 'garamov_domain' && (garrison >= 150 || canonSet?.tier === 'fortress' || canonSet?.tier === 'capital')) {
         return [208, 170, 76];
       }
@@ -1184,10 +1203,7 @@ export class TerrainChunkBaker {
    * Keeps 4K Blender terrain sharp underneath while computing razor-sharp L3/L4 borders
    * via live territorial revision tracking and 45-degree diagonal occupation hatching.
    */
-  getPoliticalOverlaySurface(lens, sim, focalPolityId = 'garamov_domain') {
-    if (!this.polityOverlayCanvas) return null;
-    this.ensureColorMasksBaked();
-    const effectiveLens = lens === 'fog_of_war' ? 'political' : lens;
+  getLensStateKey(effectiveLens, sim, focalPolityId = 'garamov_domain') {
     const terrRev = sim?.state?.livingRealm?.territorialRevision ?? 1;
     const dayKey = sim?.state?.meta?.totalDaysElapsed ?? 0;
     const weatherKey = sim?.state?.weather?.isWinter ? 'W' : String(sim?.state?.weather?.season || 'A').slice(0, 3);
@@ -1201,8 +1217,22 @@ export class TerrainChunkBaker {
       ? (sim?.state?.livingRealm?.activeWars || []).map(w => w.id).join(',')
       : '';
     const dipKey = effectiveLens === 'diplomacy' ? (focalPolityId || 'garamov_domain') : '';
-    const needsDailyRefresh = ['supply', 'pops_unrest', 'trade', 'weather'].includes(effectiveLens);
-    const key = `${effectiveLens}|tr${terrRev}|${needsDailyRefresh ? `d${dayKey}|${weatherKey}` : ''}|${permitsKey}|${elecKey}|${warsKey}|${dipKey}`;
+    const needsDailyRefresh = ['supply', 'pops_unrest', 'trade', 'weather', 'economy_wealth', 'military_garrison', 'wars_occupation', 'diplomacy'].includes(effectiveLens);
+    const diplomaticKey = ['diplomacy', 'wars_occupation'].includes(effectiveLens)
+      ? JSON.stringify([
+        (sim?.state?.livingRealm?.diplomaticPacts || []).map(p => [p.type, p.status, p.parties]),
+        (sim?.state?.livingRealm?.activeTruces || []).map(t => [t.status, t.expiresDay, t.parties]),
+        Object.entries(sim?.state?.livingRealm?.polityPolitics || {}).map(([id, p]) => [id, p.liegePolityId])
+      ]) : '';
+    return `${effectiveLens}|tr${terrRev}|${needsDailyRefresh ? `d${dayKey}|${weatherKey}` : ''}|${permitsKey}|${elecKey}|${warsKey}|${dipKey}|${diplomaticKey}`;
+  }
+
+  getPoliticalOverlaySurface(lens, sim, focalPolityId = 'garamov_domain') {
+    this.ensureLiveRealmCache(sim);
+    if (!this.polityOverlayCanvas) return null;
+    this.ensureColorMasksBaked();
+    const effectiveLens = lens === 'fog_of_war' ? 'political' : lens;
+    const key = this.getLensStateKey(effectiveLens, sim, focalPolityId);
     if (this.polityOverlayKey === key) return this.polityOverlayCanvas;
     this.polityOverlayKey = key;
 
@@ -1460,6 +1490,7 @@ export class TerrainChunkBaker {
    * active Black Banner scouts, and spy networks >= 40 without reallocating 2048x1024 buffers.
    */
   getFogMaskSurface(sim) {
+    this.ensureLiveRealmCache(sim);
     if (!this.fogMaskCanvas || !sim?.state) return null;
     const pp = sim.state.logistics?.playerParty || { x: 5680, y: 3120 };
     const isWinter = Boolean(sim.state.weather?.isWinter);
@@ -1533,12 +1564,11 @@ export class TerrainChunkBaker {
    * Fallback 1024x512 NW-hillshaded overview surface while 4K plates download or in headless tests.
    */
   getOverviewSurface(lens, sim) {
+    this.ensureLiveRealmCache(sim);
     if (!this.overviewCanvas) return null;
     this.ensureColorMasksBaked();
     const effectiveLens = lens === 'fog_of_war' ? 'political' : lens;
-    const permitsKey = effectiveLens === 'frontier_writs' ? sim.state.politics.domainPermits.join(',') : '';
-    const terrRev = sim?.state?.livingRealm?.territorialRevision ?? 1;
-    const key = `${effectiveLens}|${permitsKey}|tr${terrRev}|${this.assetsLoaded ? 1 : 0}`;
+    const key = `${this.getLensStateKey(effectiveLens, sim)}|${this.assetsLoaded ? 1 : 0}`;
     if (this.overviewKey === key) return this.overviewCanvas;
     this.overviewKey = key;
 
@@ -1744,6 +1774,7 @@ export class TerrainChunkBaker {
    * immediately redrawing live borders around legally transferred holdings.
    */
   getChunkRealmBorderPath(cx, cy, sim = null) {
+    this.ensureLiveRealmCache(sim);
     const terrRev = sim?.state?.livingRealm?.territorialRevision ?? 1;
     if (this._realmBorderRev !== terrRev) {
       this.realmBorderChunkCache.clear();
