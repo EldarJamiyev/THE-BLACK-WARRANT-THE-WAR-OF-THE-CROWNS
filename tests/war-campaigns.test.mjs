@@ -48,6 +48,14 @@ test('Red Thaw is a completed historical campaign, fully searchable and visible 
   assert.equal(record.outcome.enemyKilled + record.outcome.enemySurrendered, 14000);
   assert.equal(record.outcome.enemyKilled, 5200);
   assert.equal(record.outcome.enemySurrendered, 8800);
+  assert.equal(record.casualtyAccounting.status, 'provisional_estimate');
+  assert.equal(record.outcome.blackBannerMobilized, 650);
+  assert.equal(record.outcome.blackBannerKilled + record.outcome.blackBannerWounded + record.outcome.blackBannerNoKilledOrWoundedEntry, 650);
+  assert.equal(record.outcome.domainDefendersMobilized, 400);
+  assert.equal(record.outcome.domainDefendersKilled + record.outcome.domainDefendersNotRecordedKilled, 400);
+  assert.equal(record.deepReachOperation.name, 'Frost-Ledger Closure');
+  assert.equal(record.deepReachOperation.commander, 'Korvin Varga');
+  assert.match(record.deepReachOperation.scope, /External Deep Reach/);
   assert.equal(record.outcome.blackBannerKilled, 34);
   assert.equal(record.outcome.blackBannerWounded, 71);
   assert.equal(record.outcome.domainDefendersKilled, 48);
@@ -70,7 +78,7 @@ test('Red Thaw is a completed historical campaign, fully searchable and visible 
   assert.ok(ids.indexOf('ch_11a') < ids.indexOf('ch_12'));
   const interlude = CHRONICLE_BOOK_CHAPTERS.find(chapter => chapter.id === 'ch_11a');
   assert.equal(interlude.number, 11.5);
-  assert.ok(interlude.entities.includes('King Orsovan'));
+  assert.ok(interlude.entities.includes('the unnamed former King of Garam'));
   assert.ok(interlude.entities.includes('King Rovan III'));
   assert.ok(HISTORICAL_MILESTONES_CODEX.some(milestone =>
     milestone.id === 'ms_red_thaw_frostgate' && milestone.era === 'Eldar Age 25'
@@ -90,13 +98,17 @@ test('Red Thaw is a completed historical campaign, fully searchable and visible 
   const rovan = ELDAR_VALUED_PEOPLE.find(person => person.id === 'rovan_iii');
   assert.equal(rovan?.name, 'King Rovan III');
   assert.ok(!rovan?.title?.includes('Crown Heir'));
-  assert.ok(ELDAR_ENEMIES_AND_RIVALS.some(enemy => enemy.id === 'king_orsovan'));
+  assert.ok(ELDAR_ENEMIES_AND_RIVALS.some(enemy => enemy.id === 'rovan_iii_predecessor'));
 
   const sim = new GameSimulation({ seed: 20261220 });
   const chronicleHTML = renderWorldChronicleDrawerHTML(sim);
   assert.ok(chronicleHTML.includes('historical-campaign-register'));
   assert.ok(chronicleHTML.includes('Pre-Campaign Historical Conflicts'));
-  assert.ok(chronicleHTML.includes('5,200 invaders killed'));
+  assert.ok(chronicleHTML.includes('5,200 provisionally estimated dead'));
+  assert.ok(chronicleHTML.includes('Provisional historical accounting'));
+  assert.ok(chronicleHTML.includes('Frost-Ledger Closure'));
+  assert.ok(chronicleHTML.includes('650 mobilized'));
+  assert.ok(chronicleHTML.includes('400 deployed'));
   assert.ok(chronicleHTML.includes('8,800 surrendered'));
   assert.ok(chronicleHTML.includes('270 Wardens/boundary patrols + 130 fort-garrison personnel (400 total)'));
   assert.ok(chronicleHTML.includes('not active wars') || chronicleHTML.includes('Not active wars'));
