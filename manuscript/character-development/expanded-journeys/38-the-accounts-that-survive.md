@@ -11,7 +11,7 @@ This volume gives the supporting cast independent work, judgement and limits. It
 
 The following boundaries govern every scene:
 
-- Mara Venn is a Redmill Market weights clerk. She keeps declared, received and independently weighed quantities distinct, and speaks for a household only when that household has given her a mandate. She is not an elected official or the leader of a public movement.
+- Mara Venn is a Blackthorne Ward weights clerk. She keeps declared, received and independently weighed quantities distinct, and speaks for a household only when that household has given her a mandate. She is not an elected official or the leader of a public movement.
 - Rellan Quist is an independent freight intermediary. He can introduce carriers, record terms and negotiate a bond. He does not command a road, levy a toll, compel a carrier or guarantee safe passage.
 - Savin Merrow is an independent annalist and collector of attributed testimony. His notebook preserves provenance; it does not replace an original, authenticate a seal or decide a court case.
 - Deren Kaust is Grey Pennon's Muster Steward and senior contract officer under Berric Kest. Berric remains the company's commander and final contract and deployment authority. Grey Pennon has no fixed standing strength that can be silently assumed from an old return.
@@ -30,7 +30,7 @@ The following boundaries govern every scene:
 
 ## I. The Weight Between Two Marks
 ### Controlling viewpoint: Mara Venn
-### Location: Redmill Market
+### Location: Blackthorne Ward
 
 The brass weight had a shallow dent beside its maker's mark. Mara had noticed it before the first cart reached the stall, and she had set it aside rather than let a busy morning decide its history for her.
 
@@ -74,7 +74,7 @@ He folded the receipt carefully. Mara placed the dented weight back in its tray,
 
 ## II. The Lantern Is Not a Road
 ### Controlling viewpoint: Rellan Quist
-### Location: Blackfen's working quay
+### Location: Frostgate Exchange Yard
 
 Rellan kept the lamp low over the contract because the man opposite him had brought a copy with three different hands in the margin.
 
@@ -160,7 +160,7 @@ He tied the original and its copy in separate wrappers. The record remained impe
 
 ## IV. A Muster Is Not a Company
 ### Controlling viewpoint: Deren Kaust
-### Location: Thornwall Keep
+### Location: Blackthorne Ward
 
 Deren had three copies of the Grey Pennon return and trusted none of them until he had checked the date at the top.
 

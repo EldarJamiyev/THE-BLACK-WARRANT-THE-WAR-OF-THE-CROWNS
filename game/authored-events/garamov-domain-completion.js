@@ -6,9 +6,9 @@
 export const MARA_MARKET_MEASURE_SEEDS = [
   [
     "The Weight That Does Not Match",
-    "At Redmill Market, Mara Venn compares a declared load, the receiving mark and an independently checked scale. The figures differ, but the discrepancy alone proves neither theft nor deliberate under-measurement; the household that supplied the load has not authorised anyone to speak in its name.",
+    "At Blackthorne Ward, Mara Venn compares a declared load, the receiving mark and an independently checked scale. The figures differ, but the discrepancy alone proves neither theft nor deliberate under-measurement; the household that supplied the load has not authorised anyone to speak in its name.",
     "mara_venn",
-    "Redmill Market",
+    "Blackthorne Ward",
     2,
     [
       "Pause the disputed quantity for an independent re-weigh with both parties present",
@@ -57,9 +57,9 @@ export const MARA_MARKET_MEASURE_SEEDS = [
 export const RELLAN_FREIGHT_BOND_SEEDS = [
   [
     "The Carrier's Bond Has a Limit",
-    "At Blackfen's working quay, Rellan Quist checks a freight bond against the carrier, load, declared destination and stated road restrictions. His brokerage can arrange an introduction and record a bond; it cannot command a road, certify a toll, compel a carrier or guarantee safe passage.",
+    "At Frostgate Exchange Yard, Rellan Quist checks a freight bond against the carrier, load, declared destination and stated road restrictions. His brokerage can arrange an introduction and record a bond; it cannot command a road, certify a toll, compel a carrier or guarantee safe passage.",
     "rellan_quist",
-    "Blackfen Working Quay",
+    "Frostgate Exchange Yard",
     2,
     [
       "Record a limited bond with the named carrier and a clear failure condition",
@@ -161,7 +161,7 @@ export const DEREN_MUSTER_AUTHORITY_SEEDS = [
     "The Muster Sheet Has No Commander's Seal",
     "Deren Kaust compares a Grey Pennon muster sheet with dated names, availability and the terms proposed by a prospective employer. The company has no fixed standing strength; Berric Kest remains Grey Pennon's commander and final contract authority. Deren verifies and recommends, but cannot accept the offer or deploy the company alone.",
     "deren_kaust",
-    "Thornwall Keep",
+    "Blackthorne Ward",
     2,
     [
       "Return the sheet for a dated verification and leave acceptance to Berric Kest",
@@ -193,7 +193,7 @@ export const DEREN_MUSTER_AUTHORITY_SEEDS = [
     "The Contract Must Name Its Actual Authority",
     "The proposed contract now states a task, duration, payment schedule and route limitation. Deren can identify omissions and recommend an amendment; only Berric Kest may accept on the company's behalf. No Grey Pennon strength or deployment is implied until a dated muster and valid acceptance exist.",
     "deren_kaust",
-    "Thornwall Keep",
+    "Blackthorne Ward",
     2,
     [
       "Refer the revised contract to Berric with the verified muster attached",
@@ -397,7 +397,7 @@ export const DEEP_REACH_SAFE_WORK_SEEDS = [
     "Reserve Output Cannot Exceed Safe, Verified Capacity",
     "The Iron Veins workshop requests materials against a proposed production schedule. Korvin's office must separate reserve estimates, safely extracted output, accepted stock, contracted delivery and inspected finished work. No new tunnel, surface entrance, workforce total or unlimited commodity production is created by the review.",
     "harlan_wycliffe",
-    "Iron Veins Foundry",
+    "Iron Veins",
     2,
     [
       "Limit the schedule to safe output and stock already accepted into the recorded store",
