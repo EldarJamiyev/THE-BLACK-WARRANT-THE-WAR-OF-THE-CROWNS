@@ -1464,7 +1464,7 @@ export class GameSimulation {
         break;
       }
       case 'RECORD_TWO_HEARTHS_CONSENT': {
-        const res = recordTwoHearthsConsent(s, cmd.participantId, cmd.granted, cmd.note || '');
+        const res = recordTwoHearthsConsent(s, cmd.participantId, cmd.granted, cmd.note || '', cmd.source || null);
         commandApplied = Boolean(res.ok); feedback = res.message;
         if (res.ok) this.logChronicle('Articles of the Two Hearths', feedback);
         break;
