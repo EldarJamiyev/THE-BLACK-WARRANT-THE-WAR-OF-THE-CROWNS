@@ -252,6 +252,62 @@ export const WAR_CAMPAIGN_CATALOG = Object.freeze({
   })
 });
 
+/**
+ * Completed pre-campaign conflicts are archival history, not live campaign
+ * declarations. They must never be inserted into WAR_CAMPAIGN_CATALOG or
+ * passed to the active territorial-war engine.
+ */
+export const HISTORICAL_CAMPAIGN_REGISTER = Object.freeze([
+  Object.freeze({
+    id: 'historical_red_thaw_frostgate',
+    name: 'The Red Thaw of Frostgate — The War of the Broken Compact',
+    status: 'completed_pre_campaign',
+    era: 'Eldar age 25 · Late winter · Seven years before Campaign Day 1',
+    theatre: 'Frostgate Watershed · Frostgate Citadel · Whitebarrow · Gatewatch',
+    belligerents: Object.freeze(['Garamov Domain', 'King Orsovan’s coalition of allied Lesser Crown contingents']),
+    leaders: Object.freeze([
+      'Eldar Garamov',
+      'King Orsovan (unnamed Lesser Crown)',
+      'King Rovan III (Garam; defensive containment outside the Domain)',
+      'Cedric Ravenshield',
+      'Ser Kael Draven',
+      'Toğrul Garamov (household champion)',
+      'Torren Reed',
+      'Harlan Wycliffe',
+      'Korvin Varga'
+    ]),
+    cause: 'King Orsovan’s foreign coalition attempted to occupy the sovereign Garamov Domain under a disputed mineral-survey claim, violated the closed frontier and committed atrocities at Whitebarrow and Gatewatch. The Compact was never lawfully revoked.',
+    opposingForce: '14,000-person foreign coalition: 4,500 vanguard; 5,500 supporting host; 4,000 rear and logistics formation. This force is not Garam’s Imperial Army.',
+    domainForce: '650 sworn Black Banner members within the existing 72-hour readiness ceiling, plus 400 existing Domain defenders: 270 Wardens/boundary personnel and 130 fort-garrison personnel. Toğrul is outside both totals.',
+    commandAndSupport: 'Eldar retained supreme command; Cedric remained second-in-command; Kael led the assault; Torren supplied reconnaissance; Harlan managed stores and movement; Korvin directed verified external Deep Reach intelligence and route denial. The Deep Reach had no registered entrance inside the Domain and supplied no troops.',
+    outcome: Object.freeze({
+      enemyInitialStrength: 14000,
+      enemyKilled: 5200,
+      enemySurrendered: 8800,
+      blackBannerKilled: 34,
+      blackBannerWounded: 71,
+      domainDefendersKilled: 48,
+      domainWounded: null,
+      civilianCasualties: null,
+      invaderAccountingReconciles: true
+    }),
+    politicalSettlement: 'Orsovan died while armed and actively resisting after refusing the opportunity to surrender. Rovan III was already King of Garam, did not order the invasion, contained the foreign threat on the Garam side of the frontier and reaffirmed the existing Compact. No Garam Imperial Army formation entered the Domain without Eldar’s express permission. Whitebarrow/Gatewatch restitution was recorded separately from Domain taxation and mineral revenue.',
+    continuity: Object.freeze([
+      'Separate from Frostgate Relief at Eldar age 18.',
+      'Separate from Widow’s Notch at age 24 and its fixed 11 dead, 22 wounded, 14 Wardens rescued and right-shoulder-lames wound.',
+      'Precedes the age-26 winter-crossing error, age-27 death of Elira and age-28 Greybridge operation.',
+      'Separate from the pre-Banner Siege of Frostwall and Shaft Nine.',
+      'Rovan III remains the King of Garam on Campaign Day 1.',
+      'Does not add to the 1,000-sworn Banner, 700 permanent Domain-security personnel or mapped-polity counts.'
+    ]),
+    sourcePath: 'manuscript/eldar-garamov/red-thaw-of-frostgate.md'
+  })
+]);
+
+export function getHistoricalCampaignRecord(campaignId) {
+  return HISTORICAL_CAMPAIGN_REGISTER.find(record => record.id === campaignId) || null;
+}
+
 export function getWarCampaignStageSpec(campaignId, stageNumber) {
   const campaign = WAR_CAMPAIGN_CATALOG[campaignId];
   if (!campaign) return null;
