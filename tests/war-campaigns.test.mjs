@@ -5,12 +5,18 @@ import { GameSimulation } from '../game/engine-core.js';
 import { TacticalBattleEngine } from '../game/tactical-battle.js';
 import { AUTHORED_EVENT_EXPANSION } from '../game/authored-event-expansion.js';
 import { renderWorldChronicleDrawerHTML } from '../game/ui/world-chronicle.js';
+import { renderChronicleBookModalHTML } from '../game/ui-book-reader.js';
+import { CHRONICLE_BOOK_CHAPTERS, HISTORICAL_MILESTONES_CODEX } from '../game/chronicle-book.js';
+import { StoryCardBridge } from '../game/story-card-bridge.js';
+import { ELDAR_VALUED_PEOPLE, ELDAR_ENEMIES_AND_RIVALS } from '../game/eldar-sovereign-canon.js';
 import {
   DILEMMA_EVENTS,
   pickNextTriggeredDilemma
 } from '../game/events-deck.js';
 import {
   WAR_CAMPAIGN_CATALOG,
+  HISTORICAL_CAMPAIGN_REGISTER,
+  getHistoricalCampaignRecord,
   applyWarCampaignStageAction,
   recordWarCampaignBattle
 } from '../game/war-campaigns.js';
@@ -31,6 +37,60 @@ test('four named war campaigns have three fixed, ordered campaign-day stages', (
       assert.ok(stage.title && (stage.summary || stage.battle?.battleSubtitle), campaign.id + ' stage narrative');
     }
   }
+});
+
+test('Red Thaw is a completed historical campaign, fully searchable and visible without entering the live war engine', () => {
+  const record = getHistoricalCampaignRecord('historical_red_thaw_frostgate');
+  assert.ok(record);
+  assert.equal(record.status, 'completed_pre_campaign');
+  assert.equal(record.era, 'Eldar age 25 · Late winter · Seven years before Campaign Day 1');
+  assert.equal(record.outcome.enemyInitialStrength, 14000);
+  assert.equal(record.outcome.enemyKilled + record.outcome.enemySurrendered, 14000);
+  assert.equal(record.outcome.enemyKilled, 5200);
+  assert.equal(record.outcome.enemySurrendered, 8800);
+  assert.equal(record.outcome.blackBannerKilled, 34);
+  assert.equal(record.outcome.blackBannerWounded, 71);
+  assert.equal(record.outcome.domainDefendersKilled, 48);
+  assert.equal(record.outcome.domainWounded, null);
+  assert.equal(record.outcome.civilianCasualties, null);
+  assert.equal(HISTORICAL_CAMPAIGN_REGISTER.length, 1);
+  assert.equal(WAR_CAMPAIGN_CATALOG[record.id], undefined,
+    'a completed age-25 war must not become a redeclarable Day 1 campaign');
+
+  const ids = CHRONICLE_BOOK_CHAPTERS.map(chapter => chapter.id);
+  assert.ok(ids.indexOf('ch_11') < ids.indexOf('ch_11a'));
+  assert.ok(ids.indexOf('ch_11a') < ids.indexOf('ch_12'));
+  const interlude = CHRONICLE_BOOK_CHAPTERS.find(chapter => chapter.id === 'ch_11a');
+  assert.equal(interlude.number, 11.5);
+  assert.ok(interlude.entities.includes('King Orsovan'));
+  assert.ok(interlude.entities.includes('King Rovan III'));
+  assert.ok(HISTORICAL_MILESTONES_CODEX.some(milestone =>
+    milestone.id === 'ms_red_thaw_frostgate' && milestone.era === 'Eldar Age 25'
+  ));
+
+  const bookHTML = renderChronicleBookModalHTML({ tab: 'novel', chapterNum: 11.5 });
+  assert.ok(bookHTML.includes('The Red Thaw of Frostgate'));
+  assert.ok(bookHTML.includes('INTERLUDE XI-A'));
+  assert.ok(bookHTML.includes('Entry 12 of 19'));
+
+  const archive = new StoryCardBridge().politicalRegisterCards;
+  const archiveCard = archive.find(card => card.id === 'pol_red_thaw_frostgate');
+  assert.ok(archiveCard);
+  assert.ok(archiveCard.searchText.includes('whitebarrow'));
+  assert.ok(archiveCard.searchText.includes('korvin varga'));
+
+  const rovan = ELDAR_VALUED_PEOPLE.find(person => person.id === 'rovan_iii');
+  assert.equal(rovan?.name, 'King Rovan III');
+  assert.ok(!rovan?.title?.includes('Crown Heir'));
+  assert.ok(ELDAR_ENEMIES_AND_RIVALS.some(enemy => enemy.id === 'king_orsovan'));
+
+  const sim = new GameSimulation({ seed: 20261220 });
+  const chronicleHTML = renderWorldChronicleDrawerHTML(sim);
+  assert.ok(chronicleHTML.includes('historical-campaign-register'));
+  assert.ok(chronicleHTML.includes('PRE-CAMPAIGN HISTORICAL CONFLICTS'));
+  assert.ok(chronicleHTML.includes('5,200 invaders killed'));
+  assert.ok(chronicleHTML.includes('8,800 surrendered'));
+  assert.ok(chronicleHTML.includes('not active wars') || chronicleHTML.includes('Not active wars'));
 });
 
 test('campaign battle stages carry named enemy commanders, polity identity, theatre and force composition', () => {
