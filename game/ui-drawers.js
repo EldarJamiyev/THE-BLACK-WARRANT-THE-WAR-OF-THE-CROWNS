@@ -57,6 +57,7 @@ import {
   computeActiveSkillModifiers
 } from './skill-matrix.js';
 import { COURTSHIP_CANDIDATES } from './dynasty-romance.js';
+import { DARIAN_GARAMOV_TRAINING_PROFILE } from './blackthorne-academy.js';
 import { getGeminiBridgeStatus } from './gemini-bridge.js';
 import { esc } from './ui-chrome.js';
 import { renderRoyalCourtDashboardHTML } from './ui/court-dashboard.js';
@@ -399,6 +400,24 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
 
   if (drawerId === 'dynasty') {
     const dyn = s.dynasty || {};
+    const articles = dyn.articlesOfTwoHearths || {
+      status: 'proposed',
+      stateNecessity: { established: false, evidence: null },
+      consent: {
+        aliya_jamiyeva: { status: 'pending' },
+        mirelle_ashcombe: { status: 'pending' }
+      },
+      highCourt: { status: 'pending', docketId: null }
+    };
+    const marriageContracts = dyn.marriageContracts || dyn.activeContracts || [];
+    const mirelleContract = marriageContracts.find(contract => contract.candidateId === 'mirelle_ashcombe');
+    const articleStatus = String(articles.status || 'proposed').replace(/_/g, ' ').toUpperCase();
+    const darianTraining = dyn.darianTraining || {};
+    const darianSkill = key => Number(darianTraining[key] ?? DARIAN_GARAMOV_TRAINING_PROFILE.currentAbility[key] ?? 0);
+    const currentCampaignDay = Number(s.meta?.totalDaysElapsed || 0);
+    const lastDarianSessionDay = darianTraining.lastSessionDay ?? darianTraining.trainingSessions?.[0]?.day;
+    const darianTrainedToday = lastDarianSessionDay !== undefined && Number(lastDarianSessionDay) === currentCampaignDay;
+    const darianIsBannerEnrolled = Boolean(darianTraining.blackBannerCandidate || darianTraining.blackBannerMember);
     return `
       <div class="drawer-hero-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.characters.eldarAliya))}" alt="Eldar and Aliya of House Garamov" referrerPolicy="no-referrer">
@@ -432,7 +451,8 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Negotiate consenting-adult diplomatic marriage contracts or inspect canonical kin/ward protections.</p>
         <div style="display:flex;flex-direction:column;gap:7px">
           ${COURTSHIP_CANDIDATES.map(cand => {
-            const existingContract = (dyn.activeContracts || []).find(ct => ct.candidateId === cand.id);
+            const existingContract = marriageContracts.find(ct => ct.candidateId === cand.id);
+            const isCurrentSpouse = Boolean(cand.alreadySpouse || (dyn.spouseIds || []).includes(cand.id));
             const isKinOrMinorLocked = !cand.romanceEligible || cand.kinLocked || cand.minorLocked || cand.age < 18;
             const charObj = CANON_CHARACTERS.find(c => c.id === cand.id) || { id: cand.id, name: cand.name, polityId: cand.polityId, role: 'noble', art: cand.art || null };
             return `
@@ -445,16 +465,16 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
                       <strong style="font-size:12px;color:var(--gold-bright)">${esc(cand.name)} (Age ${cand.age})</strong>
                       <span style="font-size:11px;color:${isKinOrMinorLocked ? '#d98a6c' : 'var(--emerald)'}">
-                        ${cand.minorLocked ? 'Minor Ward (Protected · Non-Romantic)' : cand.kinLocked ? 'House Garamov Kin (Non-Romantic)' : cand.alreadySpouse ? 'Sovereign Spouse' : 'Consenting Adult Alliance'}
+                        ${cand.minorLocked ? 'Minor Ward (Protected · Non-Romantic)' : cand.kinLocked ? 'House Garamov Kin (Non-Romantic)' : isCurrentSpouse ? 'Sovereign Spouse' : 'Consenting Adult Alliance'}
                       </span>
                     </div>
                   </div>
                 </div>
                 <small style="display:block;color:var(--ink-muted);margin:2px 0 6px">${esc(cand.summary)}</small>
-                ${(!isKinOrMinorLocked && !cand.alreadySpouse)
+                ${(!isKinOrMinorLocked && !isCurrentSpouse)
                   ? existingContract
-                    ? `<small style="color:var(--gold-bright)">✓ Sealed Contract (${esc(existingContract.termsSummary)})</small>`
-                    : `<button type="button" class="cmd-btn gold" data-action="draft-marriage-contract" data-id="${cand.id}">Seal Alliance Contract (${cand.dowrySM.toLocaleString()} SM)</button>`
+                    ? `<small style="color:var(--gold-bright)">${existingContract.status === 'drafted' ? 'Draft Contract · Signatures Pending' : '✓ Sealed Contract'} (${esc(existingContract.termsSummary)})</small>`
+                    : `<button type="button" class="cmd-btn gold" data-action="draft-marriage-contract" data-id="${cand.id}">Draft Alliance Contract</button>`
                   : ''
                 }
               </div>
