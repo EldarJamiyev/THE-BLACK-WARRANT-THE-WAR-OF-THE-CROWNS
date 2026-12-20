@@ -18,6 +18,7 @@ import { DARIAN_GARAMOV_TRAINING_PROFILE, recordDarianTrainingSession } from '..
 import { INITIAL_DIRECTED_EDGES } from '../game/living-realm.js';
 import { compactSnapshotObject, expandSnapshotObject } from '../game/save-compactor.js';
 import { renderRoyalCourtDashboardHTML } from '../game/ui/court-dashboard.js';
+import { renderDrawerContent } from '../game/ui-drawers.js';
 import {
   HOUSEHOLD_OFFICE_ASSIGNMENTS,
   HOUSEHOLD_SERVICE_GROUPS,
@@ -229,4 +230,17 @@ test('Darian family canon, supervised training and marriage guardrails remain co
   assert.equal(lesson.training.blackBannerMember, false);
   assert.equal(recordDarianTrainingSession(trainingState, 'horsemanship', 3).ok, false, 'Darian may not stack multiple lessons on one campaign day');
   assert.equal(recordDarianTrainingSession(trainingState, 'operative_infiltration', 4).ok, false);
+});
+
+test('Dynasty drawer renders live Two Hearths and Darian gameplay controls', () => {
+  const sim = new GameSimulation();
+  const html = renderDrawerContent('dynasty', sim);
+
+  assert.match(html, /data-testid="two-hearths-articles-panel"/);
+  assert.match(html, /Articles of the Two Hearths/);
+  assert.match(html, /data-action="record-two-hearths-necessity"/);
+  assert.match(html, /data-testid="darian-training-panel"/);
+  assert.match(html, /data-action="train-darian"/);
+  assert.match(html, /Master Edran Thalen/);
+  assert.doesNotMatch(html, /\\?\$\{(?:articles|darian)/, 'Template expressions must be evaluated before markup is returned');
 });
