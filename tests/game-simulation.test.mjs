@@ -800,7 +800,7 @@ test('19. 137 Cognitive NPCs (72 Core + Toğrul + 15 Expanded + 6 Peak Six + 18 
   assert.equal(CORE_CHARACTERS_72.length, 72, 'All 72 core characters preserved intact');
   assert.equal(EXPANDED_POLITICAL_CAST_15.length, 15, '15 new political characters across underrepresented realms');
   assert.equal(REGIONAL_LEADERS_12.length, 12, 'All 12 regional leaders preserved intact');
-  assert.equal(ALL_COGNITIVE_NPCS.length, 137, '125 canonical characters + 12 regional leaders = 137 cognitive brains, including the three existing household professionals and 18 new Blackthorne main-cast characters');
+  assert.equal(ALL_COGNITIVE_NPCS.length, 138, '126 canonical characters + 12 regional leaders = 138 cognitive brains, including the three existing household professionals and 18 new Blackthorne main-cast characters');
   const sim = new GameSimulation();
   const brain = new CognitiveNPCBrain(sim.state);
 
@@ -1045,7 +1045,7 @@ test('24. 120-Node Geography Tactical Sync, Mastery Stat Modifiers, Infirmary Re
 });
 
 test('25. Unique Per-Character Voices/Openers Across All 137 NPCs & Character.AI / AI-Dungeon Reactive RP Chat', async () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 137);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 138);
   const voices = new Set();
   const openers = new Set();
   for (const base of ALL_COGNITIVE_NPCS) {
@@ -2903,10 +2903,10 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 137-
   // 2) Cast expansion integrity: zero duplicate IDs, valid locationId & polityId, fixed mismatches
   assert.equal(CORE_CHARACTERS_72.length, 72);
   assert.equal(EXPANDED_POLITICAL_CAST_15.length, 15);
-  assert.equal(CANON_CHARACTERS.length, 125);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 137);
+  assert.equal(CANON_CHARACTERS.length, 126);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 138);
   const allIds = new Set(ALL_COGNITIVE_NPCS.map(c => c.id));
-  assert.equal(allIds.size, 137, 'Zero duplicate IDs across all 137 cognitive NPCs');
+  assert.equal(allIds.size, 137, 'Zero duplicate IDs across all 138 cognitive NPCs');
   const validSettlementIds = new Set(CANON_SETTLEMENTS.map(s => s.id));
   const validPolityIds = new Set(POLITIES.map(p => p.id));
   for (const npc of ALL_COGNITIVE_NPCS) {
