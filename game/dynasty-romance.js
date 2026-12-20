@@ -140,23 +140,6 @@ export const COURTSHIP_CANDIDATES = Object.freeze([
     houseBenefit: 'Strictly non-romantic mentorship/court ward status under Domain law',
     summary: 'Strictly non-romantic mentorship/court ward status under Domain law'
   },
-  {
-    id: 'darian_garamov',
-    name: 'Darian Garamov',
-    age: 13,
-    art: null,
-    status: 'Acknowledged Natural Son & Supervised House Youth (Strictly Non-Romantic)',
-    eligibleForMaritalScenes: false,
-    eligibleForNewMarriageContract: false,
-    romanceEligible: false,
-    alreadySpouse: false,
-    kinLocked: true,
-    minorLocked: true,
-    polityId: 'garamov_domain',
-    dowrySM: 0,
-    houseBenefit: 'Family education and supervised Academy instruction only; no command or succession entitlement',
-    summary: 'Acknowledged natural son; excluded from romance and marriage mechanics by age and kinship guardrails'
-  }
 ]);
 
 export const ROSE_GARDEN_SCENES = Object.freeze([
