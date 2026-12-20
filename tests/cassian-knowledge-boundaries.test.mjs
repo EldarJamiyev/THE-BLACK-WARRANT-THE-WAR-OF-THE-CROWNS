@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { GameSimulation } from '../game/engine-core.js';
+import { OPENING_PROSE } from '../game/roleplay-engine.js';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue } from '../game/gemini-bridge.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
@@ -98,6 +99,14 @@ test('3. Private judicial containment keeps secret protected from outsiders even
   assert.ok(buildCognitivePromptPacket({ character: aliya, simState: sim.state, playerPrompt: 'Speak of the inquiry.' }).worldContext.cassianInquirySummary, 'Explicit confrontation witness Aliya has authorized access');
   assert.equal(buildCognitivePromptPacket({ character: roderic, simState: sim.state, playerPrompt: 'Speak of traitors.' }).worldContext.cassianInquirySummary, null, 'Outsider Roderic must NOT see privately judged Cassian secret');
   assert.equal(buildCognitivePromptPacket({ character: serella, simState: sim.state, playerPrompt: 'Speak of Cassian.' }).worldContext.cassianInquirySummary, null, 'Unbriefed Serella must not automatically gain secret inquiry context without witness/briefing');
+});
+
+test('Serella opening dialogue respects the unconfirmed Day 1 courier boundary', () => {
+  const opening = OPENING_PROSE.serella_garamov;
+  assert.ok(opening);
+  assert.match(opening.speech, /reports from Valedorn describe King Aldric III's failing health/i);
+  assert.match(opening.speech, /no physical confirmation of his death/i);
+  assert.doesNotMatch(opening.speech, /King Aldric III is dead/i);
 });
 
 test('4. Campaign Day 1 06:00 initial memories respect physical courier geography for King Aldric III death', () => {
