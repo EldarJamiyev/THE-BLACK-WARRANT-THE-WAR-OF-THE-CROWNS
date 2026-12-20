@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   DEEP_REACH_AREA_EQUIVALENT_KM2, DEEP_REACH_LAYERS, DEEP_REACH_TACTICAL_RULES,
   DEEP_REACH_MAP_LOCATION, isDeepReachMapLocationHit,
-  KORVIN_VARGA_CHARACTER, createInitialDeepReachState, validateDeepReachState,
+  KORVIN_VARGA_CHARACTER, createInitialDeepReachState, ensureDeepReachState, validateDeepReachState,
   findDeepReachRoute, tickDeepReachDaily, applyDeepReachOrder, getDeepReachWarSupport
 } from '../game/deep-reach.js';
 import { GameSimulation } from '../game/engine-core.js';
@@ -34,6 +34,24 @@ test('five strata total 91,200 km² network-equivalent without surface expansion
   assert.equal(state.surfaceAccess.surfaceProvinceCountAdded, 0);
   assert.equal(state.workforce.civilianPopulationAddedToDomainCensus, 0);
   assert.deepEqual(validateDeepReachState(state).errors, []);
+});
+
+test('legacy Deep Reach saves migrate old station and imported-stock keys without quantity loss', () => {
+  const state = createInitialDeepReachState();
+  state.nodes.quiet_knives_chambers = { status: 'discovered', discoveredDay: 12, confidencePct: 70 };
+  delete state.nodes.survey_wardens_station;
+  state.knownNodeIds.push('quiet_knives_chambers');
+  state.economy.stockKg.laundered_skeld_pearls = 7;
+  delete state.economy.stockKg.imported_skeld_pearls;
+  state.economy.geologicalReserveKg.laundered_skeld_pearls = 0;
+  delete state.economy.geologicalReserveKg.imported_skeld_pearls;
+  ensureDeepReachState(state);
+  assert.deepEqual(state.nodes.survey_wardens_station, { status: 'discovered', discoveredDay: 12, confidencePct: 70 });
+  assert.ok(!Object.hasOwn(state.nodes, 'quiet_knives_chambers'));
+  assert.ok(state.knownNodeIds.includes('survey_wardens_station'));
+  assert.ok(!state.knownNodeIds.includes('quiet_knives_chambers'));
+  assert.equal(state.economy.stockKg.imported_skeld_pearls, 7);
+  assert.ok(!Object.hasOwn(state.economy.stockKg, 'laundered_skeld_pearls'));
 });
 
 test('known-route search excludes restricted, unverified and sealed galleries by default', () => {
@@ -111,6 +129,7 @@ test('Korvin Varga uses the supplied Frost-Ledger JPG in his live Deep Reach pro
 
   const sim = new GameSimulation();
   const drawer = renderDeepReachDrawerHTML(sim);
+  assert.doesNotMatch(drawer.toLowerCase(), /criminal|smuggl|assassin|underworld/);
   assert.match(drawer, /data-testid="korvin-varga-portrait"/);
   assert.ok(drawer.includes(`data-full-art="${imageUrl}"`));
   assert.ok(drawer.includes(`src="${imageUrl}"`));
