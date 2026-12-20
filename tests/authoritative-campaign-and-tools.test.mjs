@@ -325,7 +325,7 @@ test('Feature 2: Interactive Lore Reader Survey Mini-Grid shows 49 surveyed cell
   assert.ok(regionalModel.pillars.length >= 4);
 });
 
-test('Stage 6 Canon & HTML Reconciliation: 1,025 Story Cards, 137 cognitive NPCs, and landing page tool wiring', () => {
+test('Stage 6 Canon & HTML Reconciliation: 1,025 Story Cards, 138 cognitive NPCs, and landing page tool wiring', () => {
   const extendedCards = JSON.parse(fs.readFileSync('adventure-USN2mtkSgpdm-story-cards-548.json', 'utf8'));
   assert.equal(STORY_CARDS.length, 10);
   assert.equal(extendedCards.length, 1015);
@@ -349,5 +349,5 @@ test('Stage 6 Canon & HTML Reconciliation: 1,025 Story Cards, 137 cognitive NPCs
 
   const readmeMd = fs.readFileSync('README.md', 'utf8');
   assert.ok(readmeMd.includes('1%2C025%20STORY%20CARDS'));
-  assert.ok(readmeMd.includes('137 registered profiles'));
+  assert.ok(readmeMd.includes('138 registered profiles'));
 });
