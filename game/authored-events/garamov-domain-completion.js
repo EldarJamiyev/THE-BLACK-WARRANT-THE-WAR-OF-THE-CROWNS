@@ -312,7 +312,7 @@ export const ELOWEN_CLINICAL_RECOVERY_SEEDS = [
 export const ESTATE_ROAD_CROSSING_SEEDS = [
   [
     "Seven Estates Require Seven Different Accounts",
-    "Harlan Wycliffe compares the estate ledgers for Blackthorn Demesne, High Barrow, Frostmeadow, Alderbreak, Redwake Hall, Stonevein Grange and Houndsgate Lodge. Grazing, fodder, timber, workshops, stone and forestry are not interchangeable stores. A measured yield, an estimate, a rent due and a collected payment remain separate records.",
+    "Harlan Wycliffe compares the estate ledgers for Blackthorn Demesne, High Barrow, Frostmeadow, Alderbreak, Redwake Hall, Stonevein Grange and Houndsgate Lodge, alongside the twelve registered hamlets whose petitions and maintenance returns must remain attached to their own records. Grazing, fodder, timber, workshops, stone and forestry are not interchangeable stores. A measured yield, an estimate, a rent due and a collected payment remain separate records.",
     "harlan_wycliffe",
     "Houndsgate Lodge",
     2,
