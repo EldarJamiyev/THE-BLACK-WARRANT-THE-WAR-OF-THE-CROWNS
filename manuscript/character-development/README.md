@@ -54,10 +54,11 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **24 of 24 viewpoint chapters at or above 10,001 words**. The verified total is **312,729 whitespace-delimited words** across the 24 registered files.
+The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **25 of 25 single-viewpoint chapter files at or above 10,001 words**, representing **21 distinct viewpoint characters**. The verified total is **323,057 whitespace-delimited words** across the 25 registered files.
 
 The three substantial catch-up expansions now in the chapter files are:
-- [Aldwin Crowe — The Memory That Must Serve](./chapters/15-aldwin-crowe-the-memory-that-must-serve.md) — 10,278 words. Adds evidence-bounded institutional memory, Cedric and Kael collaboration, recruitment history, service recognition and unresolved absence without inventing a roster or death.
+- [Aldwin Crowe — The Memory That Must Serve](./chapters/15-aldwin-crowe-the-memory-that-must-serve.md) — 14,279 words. Adds evidence-bounded institutional memory, Cedric and Kael collaboration, recruitment history, service recognition and unresolved absence without inventing a roster or death.
+- [Aldwin Crowe — The Hours That Do Not Belong to the Banner](./chapters/15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md) — 10,328 words. A separate personal-life companion about his earlier professional disappointments, ordinary private routine, woodworking interest, civilian companionship and relationships beyond his office. Exact age and family circumstances remain unresolved.
 - [Hadrik Stonehand — The Honest Weight of Iron](./chapters/16-hadrik-stonehand-the-honest-weight-of-iron.md) — 10,088 words. Adds workshop mentorship, repeated inspection, famous commissions versus ordinary repairs, and honest limits on a maker's promise.
 - [King Rovan III — The Crown and the Watch](./chapters/17-king-rovan-iii-the-crown-and-the-watch.md) — 10,191 words. Adds northern governance, readiness and courier limits, respect for the Compact, administrative correction and the distinction between correspondence and agreement.
 
@@ -155,7 +156,7 @@ The narrative architecture is now organised into three linked supplements:
 - [Factional Conflict and Main-Storyline Expansion](./faction-and-campaign-storyline-expansion.md) — faction constituencies, institutional limits, succession process, campaign movements and branch aftermath.
 - [Relationship Consequence Architecture](./relationship-consequence-architecture.md) — directed relationship changes, six ensemble triangles, ordinary-life scenes, repair and runtime memory requirements.
 
-The current viewpoint register is 24/24 above the existing word-count gate and includes 312,729 recorded words. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
+The current viewpoint register is 25/25 above the existing word-count gate and includes 323,057 recorded words across 21 distinct viewpoint characters. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
 
 
 ## Scene-level ensemble expansion — 15 December 2026
@@ -298,3 +299,8 @@ The latest supplementary authored cycle is [Volume XXXI — The Marks We Could N
 ## Supplementary champion histories — 20 December 2026
 
 [Volume XXXIV — The Lives Behind the Oaths](./expanded-journeys/34-the-lives-behind-the-oaths.md) adds pre-campaign family and formative histories for five existing champions whose public martial identities previously had comparatively sparse private biography: Mahir Qadren, Khasar Tegin, Dain Orrow, Haakon Greywake and Garran Veld. The author-only histories are connected to the existing character journey registry as supplemental dossier references; they are not live NPC memories or dialogue prompt content. Family members and Haakon's former partner remain authorial supporting figures rather than new runtime characters. The established champion roles, relationships, red lines and unresolved campaign outcomes remain unchanged.
+
+
+## Aldwin Crowe — personal-life companion manuscript — 20 December 2026
+
+The completed [15B companion chapter, *The Hours That Do Not Belong to the Banner*](./chapters/15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md), adds 10,328 words of single-viewpoint personal narrative alongside the existing 14,279-word institutional chapter. It is a second chapter for the same viewpoint character, so the register now contains 25 chapter files and 21 distinct viewpoint characters. The companion does not assign Aldwin an exact age, birthplace, spouse, children or family history; it does not invent a named former commander, campaign or casualty. It preserves the established Black Banner command structure, strength and founding history.
