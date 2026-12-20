@@ -650,6 +650,7 @@ a:focus-visible {
 }
 
 .artisan-hub-court {
+  min-width: 0;
   background: linear-gradient(180deg, #211912 0%, #16110c 100%);
   border-left: 1.5px solid var(--brass-dark);
   display: flex;
@@ -680,8 +681,18 @@ a:focus-visible {
 
 .artisan-court-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* The court rail is intentionally narrow; only add a second card column when
+     each card can keep its portrait rail and readable text/actions. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.artisan-court-grid > * {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .artisan-court-card {
@@ -782,6 +793,8 @@ a:focus-visible {
   padding: 6px 7px 5px;
   text-align: center;
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .artisan-court-meta strong {
@@ -802,15 +815,19 @@ a:focus-visible {
 
 .artisan-court-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
   padding: 0 6px 6px;
+  min-width: 0;
 }
 
 .artisan-court-actions .cmd-btn {
+  min-width: 0;
   padding: 4px 4px;
   font-size: 10px;
   text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .artisan-hub-footer {
@@ -2917,7 +2934,7 @@ a:focus-visible {
 .artisan-court-section[open] > .artisan-court-section-head::before { content:'▾'; }
 .artisan-court-section-head span { flex:1; }
 .artisan-court-section-head em { font:10px var(--font-mono,monospace); color:var(--ink-muted); font-style:normal; }
-.artisan-court-section-body { padding:2px 5px 6px; }
+.artisan-court-section-body { padding:2px 5px 6px; min-width:0; }
 .artisan-court-subgroup { margin:2px 0 5px; }
 .artisan-court-office-label { color:#c9af79 !important; }
 .artisan-court-card.is-sovereign { display:grid; grid-template-columns:86px minmax(0,1fr); grid-template-rows:1fr auto; }
