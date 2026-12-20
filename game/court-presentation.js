@@ -123,9 +123,9 @@ export function classifyCourtFigure(person = {},context = {}) {
   else if (person.storyCardOnly) sectionId = 'visiting-supplemental';
   else if (id === 'eldar_garamov') sectionId = 'sovereign-seat';
   else if (visiting) sectionId = 'visiting-supplemental';
-  else if (samePolity && (['ruler','monarch','sovereign','emperor','king'].includes(role) || titleSuggestsRuler)) sectionId = 'sovereign-seat';
   else if (HOUSE_IDS.has(id) || role === 'house_elder' || role === 'personal_champion'
     || ['companion_spouse','companion_advisor','companion_intrigue'].includes(role)) sectionId = 'grand-ducal-house';
+  else if (samePolity && (['ruler','monarch','sovereign','emperor','king'].includes(role) || titleSuggestsRuler)) sectionId = 'sovereign-seat';
   else if (id === 'halric_sorne' && (samePolity || person.polityId === 'garamov_domain')) sectionId = 'garamov-high-court';
   else if (BANNER_COMMAND.has(id) || BANNER_SPECIALIST.has(id) || BANNER_SENIOR.has(id) || BANNER_ADMIN.has(id) || role.startsWith('banner_')) sectionId = 'black-banner';
   else if (HOUSEHOLD_SERVICE.has(id) || role.startsWith('household_')

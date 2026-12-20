@@ -60,7 +60,8 @@ function renderSubgroup(section,group,variant) {
   const heading = 'artisan-court-band-head';
   const grid = 'artisan-court-grid';
   const card = deep ? deepReachCard : settlementCard;
-  const content = '<div class="' + heading + '"><span>' + esc(group.title) + '</span><em>' + group.people.length + '</em></div>'
+  const groupHeading = group.id === 'inner-household-circle' ? group.title + ' · The Ladies of Blackthorne Keep' : group.title;
+  const content = '<div class="' + heading + '"><span>' + esc(groupHeading) + '</span><em>' + group.people.length + '</em></div>'
     + '<div class="' + grid + '">' + group.people.map(person => card(person,section)).join('') + '</div>';
   if (!deep && group.id === 'inner-household-circle') {
     return '<div data-court-subgroup><section class="artisan-court-social-group" data-social-group-id="blackthorne_keep_ladies">' + content + '</section></div>';
