@@ -1,6 +1,6 @@
 # Garamov Domain — Character, Location and Story Priority Audit
 
-**Assessment date:** 20 December 2026  
+**Assessment date:** 21 December 2026  
 **Purpose:** A canon-grounded guide to the Domain's most consequential people, underappreciated characters, and the next worthwhile story and reference expansions. This is an editorial assessment, not a new constitutional instrument, character registry, campaign event or ranking of combat ability.
 
 ## 1. How to read this assessment
@@ -344,16 +344,17 @@ Use these documents as the first reference points before changing the correspond
 - [World atlas](../WORLD_ATLAS_SEVEN_EMPIRES.md)
 - [AI context index](../AI_CONTEXT_INDEX.md)
 
-**Editorial status:** This audit consolidates and prioritises existing information. It adds no new character, office, family relationship, map location, population, military unit, resource total, battle, casualty, relationship value or campaign outcome. Proposed expansions remain proposals until separately authored, continuity-checked and integrated.
+**Editorial status:** This audit remains a priority and continuity reference, not a new constitutional instrument. The executed material is listed in Sections 11–12 and is implemented through existing characters, locations, save state, authored events and institutional ledgers. It creates no new runtime character, office, relationship, map location, population, military unit, resource total, battle, casualty, relationship value or predetermined campaign outcome. Authorial manuscript scenes remain separate from campaign memories.
 
 
 ## 11. Integrated story and gameplay records
 
-The following story cycle and player-choice arcs are now integrated into the existing manuscript and authored-event systems:
+The following two supplementary story cycles and nineteen Domain-focused player-choice arcs are integrated into the existing manuscript and authored-event systems.
 
 | Story / gameplay thread | Principal people | Existing systems and records affected | What remains protected |
 |---|---|---|---|
 | The Records That Remain (Volume XXXVII) | Vane, Serella, Halric, Aveline, Torren, Harlan, Korvin, Hadrik, Dorrik, Edran, Tristan, Eveline, Darian, Aliya, Odran, Garran, Cedric, Aldwin, Tavian, Ysabet, Elowen | Character dossier manuscript paths, author-only story archive and expanded journey index | No new pre-campaign memories injected into NPC prompts; no new full-length viewpoint chapter claimed |
+| The Accounts That Survive (Volume XXXVIII) | Mara, Rellan, Savin, Deren, Garran, Elowen, Harlan, Korvin, Dorrik, Hadrik, Ysabet, Torren, Aveline, Halric, Cedric, Aldwin, Kael, Tavian, Eldar, Aliya, Serella, Toğrul | Supplementary dossier routing, author-only story archive, nine new three-stage event chains and the existing operation ledger | No new full-length viewpoint chapter, runtime character, campaign memory, office, route or predetermined outcome |
 | Whitebarrow restitution and tax separation | Halric, Ysabet, Aveline | Court operation ledger and three-stage political story arc | No invented restitution aggregate, tax offset, completed payment or court verdict |
 | Frost-Ledger / Great Survey reconciliation | Harlan, with Korvin's existing external operation record | Field operation ledger and three-stage military story arc | No internal Deep Reach entrance, route edge or complete underworks map |
 | Frontier signal verification | Torren, Odran, Cedric | Field operation ledger and three-stage military story arc | No invented attack, watch garrison or hostile attribution |
@@ -364,5 +365,57 @@ The following story cycle and player-choice arcs are now integrated into the exi
 | Academy examination and equipment serviceability | Edran, Tristan, Hadrik | Field operation ledger and three-stage personal story arc | No qualification by average; no automatic oath or new vacancy |
 | Ironvein armour chain | Dorrik, Hadrik, Ysabet | Industry operation ledger and three-stage economic story arc | No mine tonnage, uninspected fuel, free delivery or unlimited production |
 | Greybridge winter-grain corridor | Harlan, Ysabet, Aveline | Civic operation ledger and three-stage economic story arc | Forecast cargo is not stock; no new annual grain or opening-store number |
+| Market measure and relief receipt | Mara Venn | Civic operation ledger; three-stage market and household-measure arc | No household mandate inferred; no discrepancy treated as proof of theft |
+| Freight bond and receiving mark | Rellan Quist | Civic operation ledger; three-stage carrier, crossing and receipt arc | A broker cannot command roads, force carriers or certify completed delivery |
+| Testimony provenance and public record | Savin Merrow | Court operation ledger; three-stage evidence, copying and consent arc | Notebook is not a judicial finding; witness identity requires consent |
+| Grey Pennon muster and contract | Deren Kaust, Berric Kest | Field operation ledger; three-stage muster verification and contract-authority arc | Berric retains final command and acceptance; no fixed company strength is invented |
+| Keep access and household routine | Garran Holt | Civic operation ledger; three-stage keys, guest arrangements and duty-rota arc | No secret exposure; no household rota becomes a military unit |
+| Clinical recovery and medical supply | Mistress Elowen | Civic operation ledger; three-stage triage, receipt and return-to-duty arc | No instant healing; only physically received medical stock is counted |
+| Seven estates, road segments and five crossings | Harlan Wycliffe | Civic operation ledger; three-stage maintenance and permission arc | No invented continuous route; crossing permissions and Widow's Notch closure remain unchanged |
+| Deep Reach Five Measures and safe work | Korvin Varga, Harlan Wycliffe | Industry operation ledger; three-stage portfolio, hazard and finite-output arc | No completed underground map, no internal entrance, no unlimited reserves or merged portfolio authority |
+| Widow's Wall and sealed-track inspection | Torren Reed, Aveline Dorr, Halric Sorne | Field operation ledger; three-stage witness, maintenance and memorial arc | Widow's Notch remains sealed; no invented hostile identity or casualty entry |
 
-The four institutional streams—civic, court, industry and field—persist through the existing Garamov Domain operation ledger and display their counters and recent decisions in the Royal Court. The new event arcs are three-stage, branch-dependent authored dilemmas; they do not create an alternate quest engine. Each accepted player choice records the actual counter and summary permitted by the existing command path. Manuscript scenes remain authorial context and are not copied wholesale into NPC memories.
+The four institutional streams—civic, court, industry and field—persist through the existing Garamov Domain operation ledger and display their counters and recent decisions in the Royal Court. The nineteen Domain-focused story arcs are three-stage, branch-dependent authored dilemmas; they do not create an alternate quest engine. Each accepted player choice records a bounded counter, participant consequence and summary through the existing command path. Manuscript scenes remain authorial context and are not copied wholesale into NPC memories.
+
+## 12. Execution reconciliation — 21 December 2026
+
+### Character priorities
+
+| Audit priority | Executed integration |
+|---|---|
+| Vane Garamov, Serella Garamov and Halric Sorne | Volume XXXVII source-provenance scenes and existing Register/Court boundaries; the original Vane lessons remain the only two established mentorship episodes |
+| Aveline Dorr and Halric Sorne | Whitebarrow restitution/tax-separation chain and Volume XXXVII community/court scenes |
+| Master Edran Thalen, Ser Tristan Valehart and Hadrik Stonehand | Academy twelve-skill and conduct-review chain; separate stables, examiner and armoury responsibilities retained |
+| Korvin Varga and Harlan Wycliffe | Volume XXXVII external Frost-Ledger and survey reconciliation; Volume XXXVIII Five Measures and hazard/safe-output cycle |
+| Odran Voss and Garran Holt | Existing courier/access-compartmentalisation chain; Volume XXXVIII adds routine key, guest and household-access work without exposing Cassian's protected secret |
+| Torren Reed | Existing frontier watch verification chain; Volume XXXVIII adds Widow's Shelf relief-witness, permitted-ground inspection and memorial-register work |
+| Garran Holt and Mistress Elowen | Volume XXXVIII Keep-access and clinical-recovery scenes and playable chains |
+| Dorrik Vask, Hadrik Stonehand and Ysabet Marlowe | Existing Ironvein armour chain, Volume XXXVII industrial context and Volume XXXVIII extraction, craft, payment and delivery viewpoints |
+| Tavian Rusk, Aldwin Crowe and Harlan Wycliffe | Existing Banner readiness and Returning Line chain; the readiness gates, central cadre, finite Banner and campaign-horse pool remain unchanged |
+| Mara Venn, Rellan Quist, Deren Kaust and Savin Merrow | Existing formative profiles and Volume XXXVIII's four separate playable story chains, with their distinct authority limits |
+| Cedric Ravenshield, Aldwin Crowe and Kael Draven | Existing command and readiness material plus Volume XXXVIII field-accountability scene; command offices remain distinct |
+| Serella, Aliya, Toğrul and Eldar | Existing full-length chapters and Volume XXXVI/XXXVII foundations plus Volume XXXVIII household scene; no succession or relationship order is changed |
+
+### Location and institutional priorities
+
+| Audit location | Executed systems and story coverage |
+|---|---|
+| Blackthorne Ward and Blackthorne Academy | Existing Ward/Keep map distinction, Academy qualification path and Edran/Tristan/Hadrik roles; triage and market receipt decisions are added without duplicating Keep buildings |
+| Blackthorne Keep | Existing Great Survey Archive, household panel and access controls; Garran's keys, guest arrangements and domestic duty rota gain authored choices |
+| Frostgate and Rimegate Road | Existing four-stage physical gate chain, seasonal weather state, pathfinding and road-condition restrictions; new stories preserve the 112-kilometre Rimegate segment and watch/relay provenance |
+| Greybridge and winter-grain corridor | Existing dispatch/receipt and grain-store distinctions; freight and estate decisions keep forecast, dispatch, crossing, acceptance and physical stock separate |
+| Widow's Notch and Widow's Wall | Existing sealed/condemned status and separate Warden register; inspection and memorial story never opens the nineteen-kilometre track |
+| Deep Reach | Existing five-stratum underground graph, compartmentalised organisations, incomplete survey and external Frost-Ledger; safe-work choices distinguish air, water, structure, permits and finite output |
+| Ironvein and Forge Row | Existing eleven mine/quarry material statuses and industry systems; choices separate safe extraction, accepted stock, fuel, fabrication, serviceability and payment |
+| Seven estates, roads, hamlets and crossings | Seven estate purposes, twelve hamlets, named segment registers and five crossing permissions are used in a new three-stage reconciliation arc without adding settlements, routes or resource totals |
+
+### Event deck and persistent records
+
+The nine new arcs add 27 authored event stages and 81 branch choices. The existing campaign event deck is now **611 total events**: 28 legacy events and **583 authored expansions**, with **1,833 choice options**, **53 authored three-stage arcs** and **57 total three-stage chains** including the four legacy chains. These counts are enforced by authored-event, causal, adjudication and full-campaign tests.
+
+The nine new arcs add bounded counters to the existing four persistent streams. The Royal Court displays the new civic, court, industry and field counters with recent decision summaries. Domain operation records survive the existing compacted save/load path. No save-schema bump, second quest engine, new troop formation, extra mine output or new campaign resource pool is required.
+
+### Verification status
+
+The code changes and regression assertions are on the audit-completion branch. They are not treated as verified on the main branch until the pull request's full GitHub Actions run completes. A green canon/build/simulation job alone is not a green CI result; the Playwright browser verifier must also pass. The previously missing Parley quick-model selector has been added to the rendered dialogue UI and its visual regression test, but its end-to-end repair remains subject to the new workflow run.
+

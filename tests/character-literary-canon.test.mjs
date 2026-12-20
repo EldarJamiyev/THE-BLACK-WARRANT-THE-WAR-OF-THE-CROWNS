@@ -935,7 +935,7 @@ test('Volume XXXVIII is routed as supplementary authorial history to the support
     assert.ok(journey.supplementalStoryCycleDocuments.includes(historyPath), 'missing story-cycle route for ' + id);
   }
   const korvin = getExpandedCharacterJourney('korvin_varga');
-  assert.ok(korvin.supplementalHistoryDocuments.includes(historyPath), 'Korvin's supplemental journey retains the shared Domain cycle');
+  assert.ok(korvin.supplementalHistoryDocuments.includes(historyPath), "Korvin's supplemental journey retains the shared Domain cycle");
   assert.equal(korvin.document, 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md');
   assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 140, 'supplemental Volume XXXVIII routing does not inflate the 140-character registry');
   assert.equal(isAllowedDossierManuscriptPath(historyPath), true);
