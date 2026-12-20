@@ -266,7 +266,7 @@ test('Vault and Private Chambers are restricted L5 interior features, not invent
 test('every canonical location opens a complete site narrative and every attached archive record', () => {
   const sim = new GameSimulation({ seed: 20261220 });
   assert.equal(CANON_SETTLEMENTS.length, 120);
-  const escaped = value => String(value ?? '').replace(/[&<>\"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' })[character]);
+  const escaped = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
   for (const settlement of CANON_SETTLEMENTS) {
     const dossier = selectLocationDossier(sim, settlement.id);
