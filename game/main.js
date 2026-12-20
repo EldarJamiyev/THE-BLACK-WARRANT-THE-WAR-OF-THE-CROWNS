@@ -1753,6 +1753,19 @@ class BlackWarrantApp {
           'Use GRANTED only if you freely and independently consent; use DECLINED if you refuse; use UNDECIDED if you need time, information or changed terms. Follow the first line with your reasons in your own voice. Do not claim consent on another person’s behalf.'
         ].join(' ');
         await this.handleFreeTextParley(participantId, question, { twoHearthsConsentRequest: true });
+      } else if (action === 'ask-two-hearths-church-recognition') {
+        audio.playSealStamp();
+        this.openParleyStage('aurelian_ix');
+        const question = [
+          'Eldar respectfully requests the Church of the First Light’s formal recognition ruling on the Articles of the Two Hearths.',
+          'The Domain High Court has ratified the Articles, and Eldar, Grand Duchess Aliya Jamiyeva and Lady Mirelle Ashcombe have separately signed the final civil contract.',
+          'You are Pontiff-King Aurelian IX, the competent Church authority. State the Church’s own decision without changing the separate civil Court record, Aliya’s Regency Writ, Serella’s heir status, Mirelle’s Blackfen jurisdiction or any property.',
+          'Begin your reply with exactly one first line: CHURCH RECOGNITION: RECOGNIZED, CHURCH RECOGNITION: NOT_RECOGNIZED, CHURCH RECOGNITION: NO_JURISDICTION, or CHURCH RECOGNITION: UNDECIDED.',
+          'Choose only the outcome that reflects your independent ecclesiastical ruling. If you need further evidence or will not decide, use UNDECIDED. Follow the first line with your reasons and any conditions in your own voice.'
+        ].join(' ');
+        await this.handleFreeTextParley('aurelian_ix', question, { twoHearthsChurchRecognitionRequest: true });
+        this.renderDrawer();
+        this.refreshHUD();
       } else if (action === 'register-two-hearths-articles') {
         audio.playSealStamp();
         const docketId = document.getElementById('twoHearthsDocketId')?.value?.trim() || '';
@@ -3917,6 +3930,7 @@ class BlackWarrantApp {
     if (res?.error) {
       this.parleyBridgeState.lastError = { code: res.errorCode, message: res.errorMessage };
       if (extraOpts.twoHearthsConsentRequest) this.showFeedback('No consent was recorded because the private Parley response did not complete.');
+      if (extraOpts.twoHearthsChurchRecognitionRequest) this.showFeedback('No Church ruling was recorded because Aurelian’s private Parley response did not complete.');
     } else if (res) {
       if (extraOpts.twoHearthsConsentRequest) {
         const firstLine = String(res.reply || '').split(/\r?\n/, 1)[0].trim();
@@ -3933,6 +3947,32 @@ class BlackWarrantApp {
           this.showFeedback(consentResult?.message || 'Her private Parley decision has been submitted to the dynastic record.');
         } else {
           this.showFeedback('No explicit consent or refusal was given. Her decision remains pending.');
+        }
+      }
+      if (extraOpts.twoHearthsChurchRecognitionRequest) {
+        const firstLine = String(res.reply || '').split(/\r?\n/, 1)[0].trim();
+        const decisionMatch = firstLine.match(/^\*{0,2}CHURCH\s+RECOGNITION:\s*(RECOGNIZED|NOT_RECOGNIZED|NO_JURISDICTION|UNDECIDED)\*{0,2}$/i);
+        if (decisionMatch && decisionMatch[1].toUpperCase() !== 'UNDECIDED' && charId === 'aurelian_ix') {
+          const decision = decisionMatch[1].toUpperCase();
+          const recognitionStatus = ({
+            RECOGNIZED: 'recognized',
+            NOT_RECOGNIZED: 'not_recognized',
+            NO_JURISDICTION: 'no_jurisdiction'
+          })[decision];
+          const recognitionResult = this.sim.enqueueCommand({
+            type: 'RECORD_TWO_HEARTHS_CHURCH_RECOGNITION',
+            recognitionStatus,
+            rulingText: res.reply,
+            source: {
+              type: 'private_parley',
+              authority: 'Pontiff-King Aurelian IX',
+              participantId: 'aurelian_ix',
+              decision: recognitionStatus
+            }
+          });
+          this.showFeedback(recognitionResult?.message || 'Aurelian’s ecclesiastical ruling has been submitted to the dynastic record.');
+        } else {
+          this.showFeedback('No explicit Church ruling was issued. Recognition remains unresolved and the wedding remains locked.');
         }
       }
       const nextRec = this.sim.state.npcMemories?.[charId] || prevSnap;
