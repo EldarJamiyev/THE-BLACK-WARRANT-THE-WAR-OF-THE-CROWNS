@@ -2886,3 +2886,53 @@ a:focus-visible {
 .artisan-book-page-left .dossier-trait-item span[style*="--gold"] {
   color: #6b201e !important;
 }
+
+
+/* Context-derived institutional court register shared by all settlement locations. */
+.artisan-court-controls { display:grid; gap:6px; margin:4px 0 8px; }
+.artisan-court-search {
+  width:100%; min-width:0; box-sizing:border-box; padding:7px 9px;
+  color:var(--ink,#e8dfcc); background:rgba(14,11,8,.82);
+  border:1px solid rgba(196,155,78,.45); border-radius:4px; font-size:11px;
+}
+.artisan-court-filters { display:flex; flex-wrap:wrap; gap:4px; }
+.court-filter-chip {
+  border:1px solid rgba(196,155,78,.34); border-radius:999px; padding:4px 7px;
+  background:rgba(27,21,15,.8); color:var(--ink-muted,#b7a98e); font-size:9px;
+  line-height:1.2; cursor:pointer;
+}
+.court-filter-chip.is-active {
+  border-color:var(--gold-bright,#d6b36d); color:var(--gold-bright,#d6b36d);
+  background:rgba(196,155,78,.12);
+}
+.artisan-court-section { margin:7px 0; border:1px solid rgba(196,155,78,.25); border-radius:4px; background:rgba(14,11,8,.18); }
+.artisan-court-section > summary { list-style:none; cursor:pointer; }
+.artisan-court-section > summary::-webkit-details-marker { display:none; }
+.artisan-court-section-head {
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+  padding:7px 8px; color:var(--gold-bright); font:600 10px var(--font-display);
+  letter-spacing:.07em; text-transform:uppercase; border-bottom:1px solid rgba(196,155,78,.2);
+}
+.artisan-court-section-head::before { content:'▸'; color:var(--gold); margin-right:4px; }
+.artisan-court-section[open] > .artisan-court-section-head::before { content:'▾'; }
+.artisan-court-section-head span { flex:1; }
+.artisan-court-section-head em { font:10px var(--font-mono,monospace); color:var(--ink-muted); font-style:normal; }
+.artisan-court-section-body { padding:2px 5px 6px; }
+.artisan-court-subgroup { margin:2px 0 5px; }
+.artisan-court-office-label { color:#c9af79 !important; }
+.artisan-court-card.is-sovereign { display:grid; grid-template-columns:86px minmax(0,1fr); grid-template-rows:1fr auto; }
+.artisan-court-card.is-sovereign .artisan-court-portrait { grid-row:1 / span 2; height:122px; border-right:1px solid rgba(196,155,78,.34); }
+.artisan-court-card.is-sovereign .artisan-court-meta { text-align:left; align-self:center; }
+.artisan-court-card.is-sovereign .artisan-court-meta strong { font-size:13px; }
+.artisan-court-card.is-sovereign .artisan-court-actions { grid-column:2; }
+.artisan-court-card.is-compact-seat { max-width:330px; display:grid; grid-template-columns:66px minmax(0,1fr); }
+.artisan-court-card.is-compact-seat .artisan-court-portrait { height:88px; grid-row:span 2; }
+.artisan-court-card.is-compact-seat .artisan-court-meta { text-align:left; }
+.artisan-court-card.is-compact-seat .artisan-court-actions { grid-column:2; }
+.artisan-court-presence [hidden], .artisan-court-section[hidden],
+.artisan-court-subgroup[hidden], .artisan-court-social-group[hidden],
+.artisan-court-storycard-only[hidden], .artisan-court-card[hidden] { display:none !important; }
+@media (max-width:480px) {
+  .artisan-court-filters { gap:3px; }
+  .court-filter-chip { font-size:8px; padding:4px 6px; }
+}

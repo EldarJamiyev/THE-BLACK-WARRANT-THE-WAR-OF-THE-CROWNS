@@ -61,6 +61,7 @@ import {
   resolveLocationGovernanceProfile,
   ensureGovernedContinentState
 } from '../governed-continent.js';
+import { attachCourtPresentation } from '../court-presentation.js';
 
 function getPlayerNarrativeArchiveClearance(state) {
   // Read the already-recorded player knowledge directly. The public dossier
@@ -1754,7 +1755,7 @@ export function selectSettlementPresence(sim, locationId) {
         locationId: DEEP_REACH_MAP_LOCATION.id,
         isVisiting: false
       };
-      return {
+      return attachCourtPresentation({
         settlementId: DEEP_REACH_MAP_LOCATION.id,
         present: [korvin],
         innerCircle: [korvin],
@@ -1766,12 +1767,12 @@ export function selectSettlementPresence(sim, locationId) {
         socialGroups: [],
         locationFeatures: [],
         totalPresentCount: 1
-      };
+      }, 'garamov_domain');
     }
     const resolvedId = resolveLocationId(locationId) || locationId;
     const settlement = SETTLEMENT_BY_ID.get(locationId) || SETTLEMENT_BY_ID.get(resolvedId) || sim?.graph?.getNode?.(locationId) || null;
     if (!settlement) {
-      return {
+      return attachCourtPresentation({
         settlementId: locationId,
         present: [],
         innerCircle: [],
@@ -1783,7 +1784,7 @@ export function selectSettlementPresence(sim, locationId) {
         socialGroups: [],
         locationFeatures: [],
         totalPresentCount: 0
-      };
+      }, null);
     }
 
     const sid = settlement.id;
@@ -1950,7 +1951,7 @@ export function selectSettlementPresence(sim, locationId) {
     officersAndCourt.sort((a, b) => a.name.localeCompare(b.name));
 
     const totalPresentCount = present.length + localAuthorities.length;
-    return {
+    return attachCourtPresentation({
       settlementId: sid,
       present,
       innerCircle,
@@ -1962,7 +1963,7 @@ export function selectSettlementPresence(sim, locationId) {
       socialGroups: CANON_SOCIAL_GROUPS.filter(group => group.locationId === sid),
       locationFeatures: GAZETTEER_LOCATION_FEATURES.filter(feature => feature.parentLocationId === sid),
       totalPresentCount
-    };
+    }, settlement.polityId || null);
   });
 }
 
