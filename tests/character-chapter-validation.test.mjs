@@ -6,7 +6,7 @@ test("completed character chapters are registered, single-viewpoint and at least
   const result = validateCharacterChapters();
   const chapters = new Map(result.chapters.map((chapter) => [chapter.file, chapter]));
 
-  assert.equal(result.chapter_count, 25);
+  assert.equal(result.chapter_count, 26);
   assert.equal(result.minimum_words, 10001);
   assert.equal(result.all_chapters_meet_minimum, true);
   assert.deepEqual([...chapters.keys()].sort(), [
@@ -34,7 +34,8 @@ test("completed character chapters are registered, single-viewpoint and at least
     "21-maerwynn-solmere-the-silence-in-the-seal.md",
     "22-harlan-wycliffe-the-weight-behind-the-load.md",
     "23-ysabet-marlowe-the-silver-before-winter.md",
-    "24-serella-the-hours-the-register-cannot-hold.md"
+    "24-serella-the-hours-the-register-cannot-hold.md",
+    "25-kael-draven-the-measure-before-the-charge.md"
   ]);
 
   const expected = [
@@ -62,7 +63,8 @@ test("completed character chapters are registered, single-viewpoint and at least
     ["21-maerwynn-solmere-the-silence-in-the-seal.md", "Maerwynn Solmere", 12223],
     ["22-harlan-wycliffe-the-weight-behind-the-load.md", "Harlan Wycliffe", 11141],
     ["23-ysabet-marlowe-the-silver-before-winter.md", "Ysabet Marlowe", 11654],
-    ["24-serella-the-hours-the-register-cannot-hold.md", "Serella Garamov", 13465]
+    ["24-serella-the-hours-the-register-cannot-hold.md", "Serella Garamov", 13465],
+    ["25-kael-draven-the-measure-before-the-charge.md", "Kael Draven", 16999]
   ];
 
   for (const [file, viewpoint, words] of expected) {
@@ -70,5 +72,5 @@ test("completed character chapters are registered, single-viewpoint and at least
     assert.equal(chapters.get(file).words, words);
   }
 
-  assert.equal(result.chapters.reduce((sum, chapter) => sum + chapter.words, 0), 326194);
+  assert.equal(result.chapters.reduce((sum, chapter) => sum + chapter.words, 0), 343193);
 });
