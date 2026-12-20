@@ -1,3 +1,4 @@
+import { recordDarianTrainingSession } from './blackthorne-academy.js';
 /**
  * Module 3 & Stage 1: Discrete Atomic Tick Simulation Core & Immutable Command Queue
  * Visual rendering (60 FPS) is strictly decoupled from simulation logic.
@@ -66,7 +67,11 @@ import {
   hostRoyalWeddingEvent,
   setMunicipalOrdinance,
   tickStandingRegencyDaily,
-  reviewAliyaRegencyDecision
+  reviewAliyaRegencyDecision,
+  recordTwoHearthsStateNecessity,
+  recordTwoHearthsConsent,
+  registerTwoHearthsArticles,
+  solemnizeTwoHearthsMarriage
 } from './dynasty-romance.js';
 import { MASTERY_MATRIX_1000, computeActiveSkillModifiers } from './skill-matrix.js';
 import { normalizeBattleAftermathResult } from './tactical-battle.js';
@@ -1418,6 +1423,36 @@ export class GameSimulation {
         break;
       }
 
+      case 'RECORD_TWO_HEARTHS_STATE_NECESSITY': {
+        const res = recordTwoHearthsStateNecessity(s, cmd.evidence);
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) this.logChronicle('Articles of the Two Hearths', feedback);
+        break;
+      }
+      case 'RECORD_TWO_HEARTHS_CONSENT': {
+        const res = recordTwoHearthsConsent(s, cmd.participantId, cmd.granted, cmd.note || '');
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) this.logChronicle('Articles of the Two Hearths', feedback);
+        break;
+      }
+      case 'REGISTER_TWO_HEARTHS_ARTICLES': {
+        const res = registerTwoHearthsArticles(s, { docketId: cmd.docketId || '', courtDecision: cmd.courtDecision || '' });
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) { this.logChronicle('High Court Registration', feedback); this.awardSkillXp('diplomacy', 18); }
+        break;
+      }
+      case 'SOLEMNIZE_TWO_HEARTHS_MARRIAGE': {
+        const res = solemnizeTwoHearthsMarriage(s, { candidateId: cmd.candidateId || 'mirelle_ashcombe' });
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) this.logChronicle('Dynastic Marriage', feedback);
+        break;
+      }
+      case 'RECORD_DARIAN_TRAINING_SESSION': {
+        const res = recordDarianTrainingSession(s, cmd.drillId || 'blade_foundations', s.meta?.totalDaysElapsed || 0);
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) this.logChronicle('Household Training', feedback);
+        break;
+      }
       case 'HOST_ROYAL_WEDDING': {
         const res = hostRoyalWeddingEvent(s, cmd.tier || 'standard');
         commandApplied = Boolean(res.ok);
