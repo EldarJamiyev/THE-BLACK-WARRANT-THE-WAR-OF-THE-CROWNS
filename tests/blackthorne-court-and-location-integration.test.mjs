@@ -429,6 +429,18 @@ test('opening Blackthorne presence is grouped by institution with no duplicate c
   assert.equal(sectionOf('evelyne_marcell'),'visiting-supplemental');
   assert.equal(people.find(person => person.id === 'evelyne_marcell')?.storyCardOnly,true);
   assert.equal(people.find(person => person.id === 'tavian_rusk')?.courtSubsectionId,'high-command');
+  const bySection = id => presence.courtSections.find(section => section.id === id);
+  const byGroup = (sectionId,groupId) => bySection(sectionId)?.subgroups.find(group => group.id === groupId)?.people.length || 0;
+  assert.equal(bySection('grand-ducal-house')?.count,5);
+  assert.equal(byGroup('state-offices-counsel','great-offices'),6);
+  assert.equal(byGroup('state-offices-counsel','sovereign-council'),3);
+  assert.equal(bySection('garamov-high-court')?.count,1);
+  assert.equal(byGroup('black-banner','high-command'),4);
+  assert.equal(byGroup('black-banner','specialist-command'),5);
+  assert.equal(byGroup('black-banner','senior-discipline'),4);
+  assert.equal(byGroup('black-banner','military-administration'),2);
+  assert.equal(byGroup('keep-service-inner-household','keep-service'),4);
+  assert.equal(byGroup('keep-service-inner-household','inner-household-circle'),3);
 });
 
 test('court sections respond to live location and presence without changing canonical office data', () => {
