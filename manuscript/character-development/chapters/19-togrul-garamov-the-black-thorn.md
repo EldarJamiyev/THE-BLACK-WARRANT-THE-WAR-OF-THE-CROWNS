@@ -961,7 +961,7 @@ The brotherhood had no ceremony. It was not formed by one duel, one rescue or a 
 
 ## Supplemental second expansion
 
-The dedicated companion [The Man Beyond the Black Thorn](../expanded-journeys/35-the-man-beyond-the-black-thorn.md) extends Toğrul's ordinary family life, the consequences of intimidation, independent fieldcraft, Hadrik's workshop, player-contingent Darian scenes and the non-combat dimension of his chosen brotherhood with Kael. Its campaign opportunities are not pre-existing memories; the existing six sacrifices and chronology remain governed by the shared-history register.
+The dedicated companion [The Man Beyond the Black Thorn](../expanded-journeys/36-the-man-beyond-the-black-thorn.md) extends Toğrul's ordinary family life, the consequences of intimidation, independent fieldcraft, Hadrik's workshop, player-contingent Darian scenes and the non-combat dimension of his chosen brotherhood with Kael. Its campaign opportunities are not pre-existing memories; the existing six sacrifices and chronology remain governed by the shared-history register.
 
 ## Continuity note
 
