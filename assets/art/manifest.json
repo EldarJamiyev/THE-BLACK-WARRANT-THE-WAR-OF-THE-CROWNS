@@ -3,7 +3,7 @@
   "description": "Catalog of 240 protected original JPG/JPEG artworks and 77 derived WebP variants, with separately indexed supplemental character portraits.",
   "totals": {
     "originalArtworks": 240,
-    "jpg": 276,
+    "jpg": 277,
     "characters": 108,
     "locations": 123,
     "factions": 9,
@@ -18,7 +18,7 @@
       "saints_rest"
     ],
     "supplementalCharacterProfilePortraits": 13,
-    "additionalCharacterPortraits": 22
+    "additionalCharacterPortraits": 23
   },
   "characters": {
     "abbess-celeste-morn": {
@@ -1314,6 +1314,10 @@
     "ser-tristan-valehart-keeper-of-the-stables": {
       "title": "SER TRISTAN VALEHART — “KEEPER OF THE STABLES”",
       "path": "assets/art/characters/SER TRISTAN VALEHART — “KEEPER OF THE STABLES”.jpg"
+    },
+    "darian-garamov-acknowledged-son-house-garamov": {
+      "title": "Darian Garamov — The Acknowledged Son of House Garamov",
+      "path": "assets/art/characters/Darian Garamov — The Acknowledged Son of House Garamov.jpg"
     }
   }
 }
