@@ -2785,14 +2785,25 @@ export function applySeasonEnvironmentPass(state) {
   const snow = Number(w.northSnowFront ?? 0.42);
 
   const harvestYieldMult = season === 'High Summer' ? 1.18 : season === 'Late Autumn' ? 0.96 : isWinter ? 0.62 : 0.85;
-  const roadAttritionMult = isWinter ? round1(1.35 + snow * 0.45) : round1(1.0 + snow * 0.15);
-  const campaignSupplyCostMult = isWinter ? round1(1.30 + snow * 0.35) : 1.0;
+  const baseRoadAttritionMult = isWinter ? round1(1.35 + snow * 0.45) : round1(1.0 + snow * 0.15);
+  const baseCampaignSupplyCostMult = isWinter ? round1(1.30 + snow * 0.35) : 1.0;
+  const blackfrostSeverity = clamp(Number(state.blackfrost?.overallSeverity || 0),0,100);
+  const blackfrostRoads = Object.values(state.blackfrost?.roads || {});
+  const blackfrostClosedRoads = blackfrostRoads.filter(road => road.status === 'closed' || road.status === 'seasonal_closed').length;
+  const blackfrostRestrictedRoads = blackfrostRoads.filter(road => ['ice_restricted','convoy_only','pack_only','seasonal'].includes(road.status)).length;
+  const blackfrostRoadStress = Math.min(1.48,1 + blackfrostSeverity / 100 * 0.22 + blackfrostClosedRoads * 0.018 + blackfrostRestrictedRoads * 0.008);
+  const blackfrostSupplyStress = Math.min(1.36,1 + blackfrostSeverity / 100 * 0.16 + blackfrostClosedRoads * 0.014 + blackfrostRestrictedRoads * 0.006);
+  const roadAttritionMult = round1(baseRoadAttritionMult * blackfrostRoadStress);
+  const campaignSupplyCostMult = round1(baseCampaignSupplyCostMult * blackfrostSupplyStress);
 
   lr.seasonModifiers = {
     season,
     harvestYieldMult: round1(harvestYieldMult),
     roadAttritionMult,
-    campaignSupplyCostMult
+    campaignSupplyCostMult,
+    blackfrostSeverity,
+    blackfrostClosedRoads,
+    blackfrostRestrictedRoads
   };
   return lr.seasonModifiers;
 }

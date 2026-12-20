@@ -51,7 +51,7 @@ test('Phase 6.8: Left Statecraft Rail preserves all 13 drawers with labeled oak-
   const sim = new GameSimulation({ seed: 6801 });
   const html = renderLeftRailHTML(sim, 'court', { court: 2 });
   const matches = html.match(/data-drawer="/g) || [];
-  assert.equal(matches.length, 13, 'All 13 LEFT_DRAWERS, including the Deep Reach, must remain mounted');
+  assert.equal(matches.length, 14, 'All 14 LEFT_DRAWERS, including the Deep Reach and Blackfrost Frontier, must remain mounted');
   assert.match(html, /artisan-wax-seal/, 'Active drawer renders crimson wax seal');
   assert.match(html, /rail-btn-title/, 'Rail buttons render labeled oak-and-brass text');
 });

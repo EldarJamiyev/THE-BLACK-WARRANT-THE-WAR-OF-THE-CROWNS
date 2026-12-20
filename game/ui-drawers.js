@@ -63,6 +63,7 @@ import { esc } from './ui-chrome.js';
 import { renderRoyalCourtDashboardHTML } from './ui/court-dashboard.js';
 import { renderWorldChronicleDrawerHTML } from './ui/world-chronicle.js';
 import { renderDeepReachDrawerHTML } from './ui/deep-reach-drawer.js';
+import { renderBlackfrostDrawerHTML } from './ui/blackfrost-drawer.js';
 import { ensureDeepReachState } from './deep-reach.js';
 import { selectLocationsBrowser, selectContinentalHousesAndInstitutions } from './selectors/world-intelligence.js';
 import { buildDecisionForecastPreview, renderDecisionForecastHTML } from './ui/tooltip-engine.js';
@@ -302,6 +303,10 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
   const log = s.logistics;
   const bb = log.blackBanner;
   const guidanceLevel = s.meta?.guidanceLevel || 'standard';
+
+  if (drawerId === 'frontier') {
+    return renderBlackfrostDrawerHTML(sim);
+  }
 
   if (drawerId === 'court') {
     return renderRoyalCourtDashboardHTML(sim, uiFilters);
