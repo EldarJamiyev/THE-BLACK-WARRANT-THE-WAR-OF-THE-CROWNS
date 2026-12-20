@@ -9370,7 +9370,7 @@ test('175. Living World II: Full-Cast 138-Character Life Tiers, Individualized S
   assert.ok(lives && typeof lives === 'object', 'characterLives must initialize on campaign creation');
   assert.equal(Object.keys(lives).length, ALL_COGNITIVE_NPCS.length, 'All 138 registered characters must have a life record');
 
-  // Strict tier accounting: 1 player_sovereign (Eldar), 2 historical_record (deceased), 64 strategic_actor, 70 independent_character
+  // Strict tier accounting: 1 player_sovereign (Eldar), 2 historical_record (deceased), 64 strategic_actor, 71 independent_character
   const tierCounts = { player_sovereign: 0, historical_record: 0, strategic_actor: 0, independent_character: 0 };
   for (const life of Object.values(lives)) {
     tierCounts[life.tier] = (tierCounts[life.tier] || 0) + 1;
@@ -9382,7 +9382,7 @@ test('175. Living World II: Full-Cast 138-Character Life Tiers, Individualized S
   assert.equal(tierCounts.historical_record, 2, 'Deceased historical monarchs must remain archived');
   assert.equal(lives.aldric_iii.availability, 'deceased_historical');
   assert.equal(tierCounts.strategic_actor, 64);
-  assert.equal(tierCounts.independent_character, 70);
+  assert.equal(tierCounts.independent_character, 71);
 
   // Schedule differentiation: roles must NOT share universal generic boilerplate
   const elsbethProfile = getFullCharacterProfile(ALL_COGNITIVE_NPCS.find(c => c.id === 'elsbeth_goldmere'), sim.state);
