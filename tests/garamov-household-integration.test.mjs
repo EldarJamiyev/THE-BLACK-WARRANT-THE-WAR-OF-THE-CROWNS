@@ -233,10 +233,12 @@ test('Darian family canon, supervised training and marriage guardrails remain co
     contractId: drafted.contract.id,
     signatures: { eldar_garamov: true, aliya_jamiyeva: true, mirelle_ashcombe: true }
   }).ok, true);
-  assert.equal(solemnizeTwoHearthsMarriage(marriageState).ok, true);
-  assert.deepEqual(marriageState.dynasty.spouseIds, ['aliya_jamiyeva', 'mirelle_ashcombe']);
+  const prematureWedding = solemnizeTwoHearthsMarriage(marriageState);
+  assert.equal(prematureWedding.ok, false, 'High Court ratification and contract signatures do not decide Church recognition');
+  assert.match(prematureWedding.message, /Church of the First Light recognition question remains unresolved/);
+  assert.deepEqual(marriageState.dynasty.spouseIds, ['aliya_jamiyeva'], 'Aliya remains the only recorded spouse until the separate recognition issue is resolved');
   assert.equal(marriageState.dynasty.spouseId, 'aliya_jamiyeva', 'Aliya remains the established primary wife');
-  assert.equal(marriageState.dynasty.articlesOfTwoHearths.status, 'solemnized');
+  assert.equal(marriageState.dynasty.articlesOfTwoHearths.status, 'ratified');
 
   const trainingState = { dynasty: createInitialDynastyState() };
   const lesson = recordDarianTrainingSession(trainingState, 'roguery_knowledge', 3);
@@ -299,5 +301,6 @@ test('Dynasty drawer renders live Two Hearths and Darian gameplay controls throu
     signatures: { eldar_garamov: true, aliya_jamiyeva: true, mirelle_ashcombe: true }
   }).ok, true);
   html = renderDrawerContent('dynasty', sim);
-  assert.match(html, /data-action="solemnize-two-hearths-marriage"/);
+  assert.match(html, /Church recognition remains unresolved/);
+  assert.doesNotMatch(html, /data-action="solemnize-two-hearths-marriage"/, 'the wedding action remains locked pending an authoritative Church decision');
 });
