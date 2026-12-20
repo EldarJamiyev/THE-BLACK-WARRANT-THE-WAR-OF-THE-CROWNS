@@ -17,8 +17,8 @@ test('Courier deliveries stay on the map as parties without drawing the Valedorn
   const register = fs.readFileSync(path.join(ROOT, 'game/martial-register.js'), 'utf8');
 
   assert.doesNotMatch(renderer, /showCourierOverlay/);
-  assert.doesNotMatch(overlays, /id:\\s*'couriers'[\\s\\S]{0,100}Courier Routes/);
-  assert.match(renderer, /party\\.archetype === 'courier'/, 'Courier parties must remain part of map entity rendering');
+  assert.doesNotMatch(overlays, /id:\s*'couriers'[\s\S]{0,100}Courier Routes/);
+  assert.match(renderer, /party\.archetype === 'courier'/, 'Courier parties must remain part of map entity rendering');
   assert.match(register, /createInitialMartialRegisterCourierParties/, 'Courier delivery simulation must remain intact');
 });
 
