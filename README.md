@@ -340,6 +340,12 @@ At **Late Autumn Dawn Watch, Campaign Day 1, 06:00**, Aldric III dies. The High 
 
 ---
 
+## Pre-Aldric historical supplements
+
+The supplementary [Volume XXXV — The Years of the Fractured Crown](./manuscript/character-development/expanded-journeys/35-the-years-of-the-fractured-crown.md) develops the court rivalries, frontier crises, supply conflicts and constitutional disputes that precede King Aldric III's final breath. It is an authoring and continuity supplement, not an extension of the eighteen-chapter novel. The novel still ends at Campaign Day 1 · Late Autumn · 06:00; the succession and playable campaign remain open.
+
+The supplement preserves the existing ages, injuries, casualties, the 1,000 sworn Black Banner, the four-of-seven Elector rule, the Closed-Frontier Law and the later Campaign Day 35 / 58 / 82 / 107 war triggers.
+
 # The complete pre-game chronicle
 
 The manuscript is titled **The Valedorn Chronicle · Book I: The Black Warrant — The War of the Crowns**. It is a complete pre-game historical novel, not a scripted ending for the game. Its six parts contain eighteen chapters, followed by dramatis personae and a geographic appendix.
