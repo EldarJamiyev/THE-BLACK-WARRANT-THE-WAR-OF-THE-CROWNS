@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { embedDialogueText, embeddingSimilarity, cachedMemoryEmbedding } from '../game/dialogue-embeddings.js';
+import { prepareDialogueSpace, projectDialogueSpace, parseSceneAction, applySceneAction, applyAcceptedInvitation, sceneRoute } from '../game/dialogue-space.js';
+import { GameSimulation } from '../game/engine-core.js';
+import { RoleplayEngine } from '../game/roleplay-engine.js';
+
+test('local embeddings rank domain paraphrases and cache deterministically', () => {
+  const query = embedDialogueText('mother child lessons');
+  assert.ok(embeddingSimilarity(query, embedDialogueText('father son education')) >
+    embeddingSimilarity(query, embedDialogueText('merchant grain market')));
+  const cache = {};
+  assert.deepEqual(cachedMemoryEmbedding(cache, 'family'), cachedMemoryEmbedding(cache, 'family'));
+  assert.equal(Object.keys(cache).length, 1);
+});
+
+test('spatial actions require routes, presence and possession', () => {
+  const space = prepareDialogueSpace(null, 'blackthorne_keep', 'eveline_rosenthal');
+  assert.deepEqual(sceneRoute('audience_chamber', 'private_chambers'), ['audience_chamber', 'hall', 'private_chambers']);
+  assert.equal(applySceneAction(space, 'eldar_garamov', parseSceneAction('I pick up the envoy seal')).ok, false);
+  assert.equal(applySceneAction(space, 'eveline_rosenthal', { kind: 'putdown', object: 'envoy seal' }).ok, true);
+  assert.equal(applySceneAction(space, 'eldar_garamov', parseSceneAction('I pick up the envoy seal')).ok, true);
+  assert.equal(applySceneAction(space, 'eldar_garamov', parseSceneAction('I walk to the hall')).ok, true);
+  assert.equal(projectDialogueSpace(space, 'eveline_rosenthal').together, false);
+  assert.equal(applyAcceptedInvitation(space, 'eveline_rosenthal', 'study'), false);
+  assert.equal(applySceneAction(space, 'eldar_garamov', parseSceneAction('I return to the audience chamber')).ok, true);
+  assert.equal(applyAcceptedInvitation(space, 'eveline_rosenthal', 'private_chambers'), true);
+  assert.equal(projectDialogueSpace(space, 'eveline_rosenthal').room, 'private_chambers');
+  assert.equal(parseSceneAction('I do not walk to the hall'), null);
+});
+
+test('player movement, separation and posture survive save/load', async () => {
+  const sim = new GameSimulation({ seed: 90301 });
+  const rp = new RoleplayEngine(sim);
+  const id = 'eveline_rosenthal';
+  const move = await rp.submitPlayerMessage(id, 'I walk to the hall', [], 'sovereign_law', { rpMode: 'do' });
+  assert.equal(move.mode, 'SCENE_ACTION');
+  const separated = await rp.submitPlayerMessage(id, 'Good morning');
+  assert.equal(separated.error, true);
+  const restored = new GameSimulation({ seed: 90302 });
+  restored.loadFromSnapshot(sim.toJSON());
+  const next = new RoleplayEngine(restored);
+  const back = await next.submitPlayerMessage(id, 'I return to the audience chamber', [], 'sovereign_law', { rpMode: 'do' });
+  assert.equal(back.mode, 'SCENE_ACTION');
+  await next.submitPlayerMessage(id, 'I sit down', [], 'sovereign_law', { rpMode: 'do' });
+  assert.equal(restored.state.livingRealm.dialogueSpaces.blackthorne_keep.actors.eldar_garamov.posture, 'seated');
+});
