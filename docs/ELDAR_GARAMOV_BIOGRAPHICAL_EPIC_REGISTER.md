@@ -137,6 +137,18 @@ These ten feats are already in `ELDAR_FEATS_AND_MILESTONES`. They belong in the 
 - **Rescue of the Sunken Barge — UNDATED.** Eldar enters the Rill's glacial rapids and rescues a royal treasury barge; the royal owner and context remain unresolved.
 - **Standard of the Thousand — UNDATED / LONG-ARC MILESTONE.** The Black Banner becomes the world's most disciplined combat brotherhood; the growth timeline is established broadly, not as a dated single battle.
 
+### Established age-25 campaign — The Red Thaw of Frostgate
+
+**ESTABLISHED / COMPLETE HISTORICAL CAMPAIGN.** This event belongs between Widow's Notch at age twenty-four and the winter-crossing error at age twenty-six. Its full narrative is recorded in [The Red Thaw of Frostgate](../manuscript/eldar-garamov/red-thaw-of-frostgate.md), with the historical campaign record in the game archive and the age-25 Chronicle interlude.
+
+King Orsovan of an unnamed, unsurveyed Lesser Crown led a 14,000-person foreign coalition (4,500 vanguard, 5,500 supporting host and 4,000 rear/logistics formation). It was not Garam's Imperial Army and does not add a mapped polity or surveyed border. At Whitebarrow and Gatewatch, the vanguard committed atrocities and deliberately destroyed Whitebarrow's communal winter granary; no exact civilian casualty total is established.
+
+Eldar invoked the Black Warrant against armed invading formations that continued to fight, while preserving the surrender opportunity and custody protections for those who laid down their weapons. The campaign-wide enemy ledger records 5,200 dead and 8,800 surrendered. The Black Banner lost 34 killed and 71 wounded. The 400 Domain defenders comprised exactly 270 Wardens/boundary patrols and 130 existing fort-garrison personnel; 48 Domain defenders were killed, and no Domain wounded total is inferred. The 650 Bannermen were drawn from the existing 1,000-sworn establishment. Toğrul served as Eldar's household champion and is excluded from all force totals.
+
+Eldar retained supreme command; Cedric Ravenshield remained second-in-command; Kael Draven led the assault; Torren Reed supplied reconnaissance; Harlan Wycliffe managed stores and civilian provisions; Korvin Varga directed only verified external Deep Reach intelligence and route denial. King Rovan III was already King of Garam, did not order the invasion and remained outside the Domain with Garam's forces on the imperial side of the frontier. He reaffirmed the existing Compact. Restitution was owed by Orsovan's defeated Lesser Crown, separately from Domain taxation and Garam's treasury. Orsovan died while armed and actively resisting after refusing the opportunity to surrender; Eldar did not execute a prisoner.
+
+Keep this campaign distinct from Frostgate Relief, Widow's Notch, the Siege of Frostwall, Shaft Nine, the age-26 crossing error, Elira's death at age twenty-seven and Greybridge at age twenty-eight. None of those events' established causes, outcomes or casualty figures changes.
+
 For each eventual literary scene, develop only what sources support: objective, terrain, weather, known participants, actual decision, operational cost, records and later reputation. Unknown details stay unknown.
 
 ## 8. Ten additional traumatic events — separate from the ten betrayals
