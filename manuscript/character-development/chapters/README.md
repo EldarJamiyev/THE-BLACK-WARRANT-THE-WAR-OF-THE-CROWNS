@@ -32,8 +32,9 @@ A chapter is registered as complete only when its current file exists on main, e
 | [21 — Lady Maerwynn Solmere — The Silence in the Seal](./21-maerwynn-solmere-the-silence-in-the-seal.md) | Maerwynn Solmere | 12,223 | complete |
 | [22 — Harlan Wycliffe — The Weight Behind the Load](./22-harlan-wycliffe-the-weight-behind-the-load.md) | Harlan Wycliffe | 11,141 | complete |
 | [23 — Ysabet Marlowe — The Silver Before Winter](./23-ysabet-marlowe-the-silver-before-winter.md) | Ysabet Marlowe | 11,654 | complete |
+| [24 — Ser Kael Draven — The Measure Before the Charge](./24-kael-draven-the-measure-before-the-charge.md) | Kael Draven | 16,999 | complete |
 
-**Current register total:** 24/24 files meet the 10,001-word minimum; **312,729** whitespace-delimited words across the 24 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 25/25 files meet the 10,001-word minimum; **329,728** whitespace-delimited words across the 25 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 ## Canon and editorial controls
 
