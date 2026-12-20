@@ -413,31 +413,29 @@ test('Phase 6.17: Every settlement court figure uses the same portrait-first sov
     'Compact-seat figures must not receive a smaller 66px portrait override'
   );
 
-  const characterFor = (id, flags = {}) => {
-    const character = ALL_COGNITIVE_NPCS.find(entry => entry.id === id);
-    assert.ok(character, 'Expected character exists in the canonical roster: ' + id);
-    return { ...character, presenceStatus: 'present', presenceLabel: 'Present', ...flags };
+  const sim = new GameSimulation({ seed: 6817 });
+  const presence = selectSettlementPresence(sim, 'blackthorne_keep');
+  const people = presence.courtSections.flatMap(section =>
+    section.subgroups.flatMap(group => group.people)
+  );
+  const personFor = id => {
+    const person = people.find(entry => entry.id === id);
+    assert.ok(person, 'Expected opening-state court figure exists: ' + id);
+    return person;
   };
-  const people = [
-    characterFor('eldar_garamov', { courtIsHero: true }),
-    characterFor('aliya_jamiyeva'),
-    characterFor('halric_sorne', { courtIsCompact: true })
-  ];
-  const html = renderCourtPresenceHTML({
-    courtSections: [{
-      id: 'portrait-layout-regression',
-      category: 'state-law',
-      title: 'Portrait Layout Regression',
-      count: people.length,
-      defaultOpen: true,
-      subgroups: [{ id: 'all-variants', title: 'All Card Variants', people }]
-    }]
-  }, { variant: 'settlement-hub', locationName: 'Layout Test' });
 
-  assert.equal((html.match(/class="artisan-court-card/g) || []).length, 3);
+  assert.equal(personFor('eldar_garamov').courtIsHero, true);
+  assert.equal(personFor('halric_sorne').courtIsCompact, true);
+  assert.equal(personFor('aliya_jamiyeva').courtIsHero, false);
+
+  const html = renderCourtPresenceHTML(presence, {
+    variant: 'settlement-hub',
+    locationName: 'Blackthorne Keep'
+  });
   assert.match(html, /class="artisan-court-card is-sovereign"[^>]*data-character-id="eldar_garamov"/);
   assert.match(html, /class="artisan-court-card"[^>]*data-character-id="aliya_jamiyeva"/);
   assert.match(html, /class="artisan-court-card is-compact-seat"[^>]*data-character-id="halric_sorne"/);
+
 
   const deepReach = fs.readFileSync(path.join(ROOT, 'game', 'ui', 'deep-reach-drawer.js'), 'utf8');
   assert.ok(
