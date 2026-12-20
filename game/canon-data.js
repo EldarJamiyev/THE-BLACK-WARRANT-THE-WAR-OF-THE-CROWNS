@@ -2979,7 +2979,7 @@ export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
   tavren_sarven: 'assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg',
   edran_sarven: 'assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg',
   eveline_rosenthal: 'assets/art/extended/eveline-rosenthal-silver-envoy.svg',
-  darian_garamov: 'assets/art/extended/darian-garamov.svg',
+  darian_garamov: 'assets/art/characters/Darian Garamov — The Acknowledged Son of House Garamov.jpg',
   malcolm_greymark: 'assets/art/extended/malcolm-greymark-house-marshal.svg',
   hugh_fenmere: 'assets/art/extended/hugh-fenmere-warden-of-lands.svg',
   alistair_penrose: 'assets/art/extended/alistair-penrose-keeper-of-seal.svg',

@@ -5,7 +5,7 @@
 export const GARAMOV_FAMILY_CHARACTERS = [
   {
     id: 'darian_garamov',
-    art: 'assets/art/extended/darian-garamov.svg',
+    art: 'assets/art/characters/Darian Garamov — The Acknowledged Son of House Garamov.jpg',
     name: 'Darian Garamov',
     title: 'The Acknowledged Son of House Garamov',
     gender: 'male',
