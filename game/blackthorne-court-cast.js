@@ -14,7 +14,7 @@ const keep = 'blackthorne_keep';
 export const BLACKTHORNE_COURT_CHARACTERS = [
   {
     id: 'eveline_rosenthal',
-    art: 'assets/art/extended/eveline-rosenthal-silver-envoy.svg',
+    art: 'assets/art/characters/LADY EVELINE ROSENTHAL — “THE SILVER ENVOY · PRINCIPAL ENVOY OF HOUSE GARAMOV”.jpg',
     name: 'Lady Eveline Rosenthal',
     title: 'The Silver Envoy · Principal Envoy of House Garamov',
     gender: 'female',
@@ -30,7 +30,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'malcolm_greymark',
-    art: 'assets/art/extended/malcolm-greymark-house-marshal.svg',
+    art: 'assets/art/characters/SER MALCOLM GREYMARK — “THE HOUSE MARSHAL · MARSHAL OF HOUSE GARAMOV”.jpg',
     name: 'Ser Malcolm Greymark',
     title: 'The House Marshal · Marshal of House Garamov',
     gender: 'male',
@@ -46,7 +46,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'hugh_fenmere',
-    art: 'assets/art/extended/hugh-fenmere-warden-of-lands.svg',
+    art: 'assets/art/characters/LORD HUGH FENMERE — “WARDEN OF THE LANDS · ESTATE AND RURAL WARDEN”.jpg',
     name: 'Lord Hugh Fenmere',
     title: 'Warden of the Lands · Estate and Rural Warden',
     gender: 'male',
@@ -62,7 +62,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'alistair_penrose',
-    art: 'assets/art/extended/alistair-penrose-keeper-of-seal.svg',
+    art: 'assets/art/characters/LORD ALISTAIR PENROSE — “KEEPER OF THE SEAL · CHANCELLOR OF HOUSE GARAMOV”.jpg',
     name: 'Lord Alistair Penrose',
     title: 'Keeper of the Seal · Chancellor of House Garamov',
     gender: 'male',
@@ -78,7 +78,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'roland_ashcombe',
-    art: 'assets/art/extended/roland-ashcombe-shield-at-door.svg',
+    art: 'assets/art/characters/SER ROLAND ASHCOMBE — “THE SHIELD AT THE DOOR · CAPTAIN OF THE HOUSEHOLD GUARD”.jpg',
     name: 'Ser Roland Ashcombe',
     title: 'The Shield at the Door · Captain of the Household Guard',
     gender: 'male',
@@ -94,7 +94,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'benedict_crownhall',
-    art: 'assets/art/extended/benedict-crownhall-keeper-of-purse.svg',
+    art: 'assets/art/characters/MASTER BENEDICT CROWNHALL — “KEEPER OF THE PURSE · BLACK BANNER PAYMASTER”.jpg',
     name: 'Master Benedict Crownhall',
     title: 'Keeper of the Purse · Black Banner Paymaster',
     gender: 'male',
@@ -110,7 +110,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'corvin_steelwright',
-    art: 'assets/art/extended/corvin-steelwright-steel-keeper.svg',
+    art: 'assets/art/characters/MASTER CORVIN STEELWRIGHT — “THE STEEL KEEPER · BANNER ARMOURY CUSTODIAN”.jpg',
     name: 'Master Corvin Steelwright',
     title: 'The Steel Keeper · Banner Armoury Custodian',
     gender: 'male',
@@ -126,7 +126,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'garrick_morn',
-    art: 'assets/art/extended/garrick-morn-black-gavel.svg',
+    art: 'assets/art/characters/LORD GARRICK MORN — “THE BLACK GAVEL · PROVOST MARSHAL OF THE BLACK BANNER”.jpg',
     name: 'Lord Garrick Morn',
     title: 'The Black Gavel · Provost Marshal of the Black Banner',
     gender: 'male',
@@ -142,7 +142,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'oswin_fletcher',
-    art: 'assets/art/extended/oswin-fletcher-ravens-reach.svg',
+    art: 'assets/art/characters/SER OSWIN FLETCHER — “THE RAVEN'S REACH · COMMANDER OF THE BANNER ARCHERS”.jpg',
     name: 'Ser Oswin Fletcher',
     title: 'The Raven’s Reach · Commander of the Banner Archers',
     gender: 'male',
@@ -158,7 +158,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'edric_stoneward',
-    art: 'assets/art/extended/edric-stoneward-stonebreaker.svg',
+    art: 'assets/art/characters/MASTER EDRIC STONEWARD — “THE STONEBREAKER · BANNER MASTER OF ENGINEERS”.jpg',
     name: 'Master Edric Stoneward',
     title: 'The Stonebreaker · Banner Master of Engineers',
     gender: 'male',
@@ -174,7 +174,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'roderic_vale',
-    art: 'assets/art/extended/roderic-vale-black-spur.svg',
+    art: 'assets/art/characters/LORD RODERIC VALE — “THE BLACK SPUR · COMMANDER OF THE BANNER CAVALRY”.jpg',
     name: 'Lord Roderic Vale',
     title: 'The Black Spur · Commander of the Banner Cavalry',
     gender: 'male',
@@ -190,7 +190,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'gareth_blackthorn',
-    art: 'assets/art/extended/gareth-blackthorn-iron-hand.svg',
+    art: 'assets/art/characters/SER GARETH BLACKTHORN — “THE IRON HAND · MASTER OF ARMS”.jpg',
     name: 'Ser Gareth Blackthorn',
     title: 'The Iron Hand · Master of Arms',
     gender: 'male',
@@ -206,7 +206,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'halric_voss',
-    art: 'assets/art/extended/halric-voss-reluctant-veteran.svg',
+    art: 'assets/art/characters/COMMANDER HALRIC VOSS — “THE RELUCTANT VETERAN · SENIOR BANNER OFFICER”.jpg',
     name: 'Commander Halric Voss',
     title: 'The Reluctant Veteran · Senior Banner Officer',
     gender: 'male',
@@ -223,7 +223,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'brynn_calder',
-    art: 'assets/art/extended/brynn-calder-standard-bearer.svg',
+    art: 'assets/art/characters/SER BRYNN CALDER — “THE STANDARD-BEARER · KEEPER OF THE CROWNED RAVEN”.jpg',
     name: 'Ser Brynn Calder',
     title: 'The Standard-Bearer · Keeper of the Crowned Raven',
     gender: 'male',
@@ -240,7 +240,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'torren_reed',
-    art: 'assets/art/extended/torren-reed-master-of-scouts.svg',
+    art: 'assets/art/characters/CAPTAIN TORREN REED — “MASTER OF SCOUTS · BLACK BANNER RECONNAISSANCE CAPTAIN”.jpg',
     name: 'Captain Torren Reed',
     title: 'Master of Scouts · Black Banner Reconnaissance Captain',
     gender: 'male',
@@ -257,7 +257,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'beatrice_fenwick',
-    art: 'assets/art/extended/beatrice-fenwick-household-courtesy.svg',
+    art: 'assets/art/characters/LADY BEATRICE FENWICK — “THE HOUSEHOLD'S COURTESY · SENIOR LADY OF THE INNER HOUSEHOLD”.jpg',
     name: 'Lady Beatrice Fenwick',
     title: 'The Household’s Courtesy · Senior Lady of the Inner Household',
     gender: 'female',
@@ -274,7 +274,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'nella_reed',
-    art: 'assets/art/extended/nella-reed-senior-attendant.svg',
+    art: 'assets/art/characters/MISTRESS NELLA REED — “THE QUIET ROUTINE · SENIOR HOUSEHOLD ATTENDANT”.jpg',
     name: 'Mistress Nella Reed',
     title: 'The Quiet Routine · Senior Household Attendant',
     gender: 'female',
@@ -291,7 +291,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'ysoria_vale',
-    art: 'assets/art/extended/ysoria-vale-literate-companion.svg',
+    art: 'assets/art/characters/LADY YSORIA VALE — “THE LITERATE COMPANION · LADY OF THE INNER HOUSEHOLD”.jpg',
     name: 'Lady Ysoria Vale',
     title: 'The Literate Companion · Lady of the Inner Household',
     gender: 'female',
@@ -311,7 +311,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
 /** Separate story-card-only court figure; deliberately excluded from the main NPC and agent rosters. */
 export const EVELYNE_MARCELL_STORYCARD_ONLY = Object.freeze({
     id: 'evelyne_marcell',
-    art: 'assets/art/extended/evelyne-marcell-velvet-rose.svg',
+    art: 'assets/art/characters/LADY EVELYNE MARCELL — “THE VELVET ROSE · COURTLY CONFIDANTE”.jpg',
     name: 'Lady Evelyne Marcell',
     title: 'The Velvet Rose · Courtly Confidante',
     gender: 'female',
