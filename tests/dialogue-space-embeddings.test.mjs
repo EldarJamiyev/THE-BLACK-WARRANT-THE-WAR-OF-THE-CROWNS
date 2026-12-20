@@ -45,3 +45,24 @@ test('player movement, separation and posture survive save/load', async () => {
   await next.submitPlayerMessage(id, 'I sit down', [], 'sovereign_law', { rpMode: 'do' });
   assert.equal(restored.state.livingRealm.dialogueSpaces.blackthorne_keep.actors.eldar_garamov.posture, 'seated');
 });
+
+import { saveDialogueSpace } from '../game/dialogue-space.js';
+import { isConversationRecallRequest, hasPriorConversationTopic } from '../game/dialogue-runtime.js';
+
+test('stale spatial writes are rejected and reclining requires private chambers', () => {
+  const state = { livingRealm: {} };
+  const first = prepareDialogueSpace(null, 'blackthorne_keep', 'eveline_rosenthal');
+  const stale = prepareDialogueSpace(null, 'blackthorne_keep', 'eveline_rosenthal');
+  assert.equal(saveDialogueSpace(state, first), true);
+  assert.equal(saveDialogueSpace(state, stale), false);
+  assert.equal(applySceneAction(first, 'eldar_garamov', parseSceneAction('I get into bed')).ok, false);
+  assert.equal(applyAcceptedInvitation(first, 'eveline_rosenthal', 'private_chambers'), true);
+  assert.equal(applySceneAction(first, 'eldar_garamov', parseSceneAction('I get into bed')).ok, true);
+});
+
+test('recall does not invent a topic from movement alone', async () => {
+  assert.equal(isConversationRecallRequest('What were we discussing?'), false);
+  assert.equal(isConversationRecallRequest('What were we discussing before we moved?'), false);
+  assert.equal(isConversationRecallRequest('What were we discussing about the court?'), true);
+  assert.equal(hasPriorConversationTopic([{ speaker: 'Eldar', text: 'Come to the private chambers.' }]), false);
+});
