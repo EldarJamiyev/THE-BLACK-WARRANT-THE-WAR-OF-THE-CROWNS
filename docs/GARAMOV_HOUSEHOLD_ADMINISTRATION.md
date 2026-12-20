@@ -8,7 +8,7 @@
 
 House Garamov is a living sovereign household, not a checklist that requires one named character for every medieval occupation. This expansion consolidates related work into existing offices and established institutions. The everyday workforce consists of unnamed retainers, servants, artisans, local officials and contracted workers.
 
-This change adds **no named character, portrait, family member, marriage, pregnancy, soldier, unit, building, resource pool or independent faction**. A new named character may be considered only when an independent story or gameplay need exists and the addition is separately approved, documented and integrated.
+This household-office consolidation creates no new named staff office, military unit, resource pool, building or independent faction. The separately documented family addition of Darian Garamov is an acknowledged minor with no House office, command authority or military headcount. The Articles of the Two Hearths remain a proposal until the required consent, court and contract stages are completed; no marriage is created by this document.
 
 ## Existing named office-holders
 
