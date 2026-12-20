@@ -18,7 +18,7 @@ The chronicle covers childhood and family foundations, including Toğrul as Elda
 
 ## Character Excellence Programme
 
-The cast-wide development framework is indexed at [manuscript/character-development/README.md](../character-development/README.md). The [Garamov family and Black Banner atlas](../character-development/garamov-circle.md) defines individual character mandates while preserving this directory's fixed biography and unresolved facts. The [ensemble arc map](../character-development/ensemble-arcs.md) supplies connected scene architecture. These are authoring frameworks, not retroactive canon changes; all new scenes must be checked against the canon hierarchy below.
+The cast-wide development framework is indexed at [manuscript/character-development/README.md](../character-development/README.md). Serella's personal arc now has a second full-length viewpoint chapter, [The Hours the Register Cannot Hold](../character-development/chapters/24-serella-the-hours-the-register-cannot-hold.md), complementing her existing Keeper chapter and preserving the distinction between her private life and constitutional office. The [Garamov family and Black Banner atlas](../character-development/garamov-circle.md) defines individual character mandates while preserving this directory's fixed biography and unresolved facts. The [ensemble arc map](../character-development/ensemble-arcs.md) supplies connected scene architecture. These are authoring frameworks, not retroactive canon changes; all new scenes must be checked against the canon hierarchy below.
 
 ## Canon hierarchy
 

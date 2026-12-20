@@ -54,9 +54,11 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **25 of 25 single-viewpoint chapter files at or above 10,001 words**, representing **21 distinct viewpoint characters**. The verified total is **323,041 whitespace-delimited words** across the 25 registered files.
+The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **26 of 26 single-viewpoint chapter files at or above 10,001 words**, representing **21 distinct viewpoint characters**. The verified total is **336,506 whitespace-delimited words** across the 26 registered files.
 
-The three substantial catch-up expansions now in the chapter files are:
+Serella's second full-length chapter, [The Hours the Register Cannot Hold](./chapters/24-serella-the-hours-the-register-cannot-hold.md), gives her a fuller life beyond the archive: the firstborn daughter's family relationships, independent interests and ambitions, past courtship, friendships, fear for her brothers, and evidence-bounded personal choices. It is a separate viewpoint manuscript and does not replace her existing Keeper chapter.
+
+The substantial catch-up expansions now in the chapter files include:
 - [Aldwin Crowe — The Memory That Must Serve](./chapters/15-aldwin-crowe-the-memory-that-must-serve.md) — 14,279 words. Adds evidence-bounded institutional memory, Cedric and Kael collaboration, recruitment history, service recognition and unresolved absence without inventing a roster or death.
 - [Aldwin Crowe — The Hours That Do Not Belong to the Banner](./chapters/15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md) — 10,312 words. A separate personal-life companion about his earlier professional disappointments, ordinary private routine, woodworking interest, civilian companionship and relationships beyond his office. Exact age and family circumstances remain unresolved.
 - [Hadrik Stonehand — The Honest Weight of Iron](./chapters/16-hadrik-stonehand-the-honest-weight-of-iron.md) — 10,088 words. Adds workshop mentorship, repeated inspection, famous commissions versus ordinary repairs, and honest limits on a maker's promise.
@@ -156,12 +158,12 @@ The narrative architecture is now organised into three linked supplements:
 - [Factional Conflict and Main-Storyline Expansion](./faction-and-campaign-storyline-expansion.md) — faction constituencies, institutional limits, succession process, campaign movements and branch aftermath.
 - [Relationship Consequence Architecture](./relationship-consequence-architecture.md) — directed relationship changes, six ensemble triangles, ordinary-life scenes, repair and runtime memory requirements.
 
-The current viewpoint register is 25/25 above the existing word-count gate and includes 323,041 recorded words across 21 distinct viewpoint characters. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
+The current viewpoint register is 26/26 above the existing word-count gate and includes 336,506 recorded words across 21 distinct viewpoint characters. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
 
 
 ## Scene-level ensemble expansion — 15 December 2026
 
-In addition to the three catch-up chapter expansions, new viewpoint scenes have been added to Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. The scenes emphasise private life, humour, human-scale work, listening, disagreement, professional responsibility and the cost of authority. They are written within the existing pre-campaign viewpoint horizons and preserve the established continuity limits. The 24-file register now totals **312,729 words**.
+In addition to the three catch-up chapter expansions, new viewpoint scenes have been added to Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. The scenes emphasise private life, humour, human-scale work, listening, disagreement, professional responsibility and the cost of authority. They are written within the existing pre-campaign viewpoint horizons and preserve the established continuity limits. The 26-file register now totals **336,506 words**.
 
 
 The register review also normalised the second Aliya viewpoint chapter's metadata to the same explicit third-person-limited, chronology, continuity and manuscript-status fields used by the chapter validator. No validator requirement was relaxed.
@@ -188,7 +190,7 @@ The [Toğrul Garamov viewpoint chapter](./chapters/19-togrul-garamov-the-black-t
 
 The [Complete Ensemble Character Journeys](./complete-ensemble-journeys.md) now contains an individual, canon-bounded narrative journey for all **100 cognitive characters** (88 canon records and 12 regional leaders). The literary profile layer also covers all 100 identities; Vane Garamov retains a separate profile for his dedicated persistent-NPC path.
 
-The registered viewpoint manuscripts now comprise 24 files and 21 distinct viewpoint characters, totalling 312,729 whitespace-delimited words. The new 100-character coverage does not relabel all NPCs as viewpoint protagonists or pretend that 100 full manuscripts exist. It gives every character a sourced independent aim, psychological pressure, voice, relationship pressure points, canon boundaries and a progression from ordinary work through choice to remembered aftermath.
+The registered viewpoint manuscripts now comprise 26 files and 21 distinct viewpoint characters, totalling 336,506 whitespace-delimited words. The new 100-character coverage does not relabel all NPCs as viewpoint protagonists or pretend that 100 full manuscripts exist. It gives every character a sourced independent aim, psychological pressure, voice, relationship pressure points, canon boundaries and a progression from ordinary work through choice to remembered aftermath.
 
 The existing dossier, cognitive prompt, and deterministic offline dialogue paths reuse the extended literary profiles. Automated tests verify that every canonical and regional registry ID resolves to a complete profile. Literary quality still requires scene-level review and actual campaign consequences.
 
@@ -229,7 +231,7 @@ Seven additional authoring volumes now deepen the 101 existing identity paths wi
 
 The seven supplements add **23,956 words** of story and consequence material. The original five identity volumes and their canon-safe profiles remain intact. Runtime journey pointers now reference the new scene-ready character volumes while retaining each foundational volume as a separate reference. All story branches remain conditional: a proposal is not historical canon, a future outcome or a completed playable event until the existing campaign systems record it.
 
-The viewpoint chapter register now stands at **24/24** and **312,729 words**. This expansion does not claim that every one of the 100 cognitive characters has a full viewpoint manuscript, nor does it certify literary superiority over another work. It provides distinct story material whose quality must still be proved through implemented branches, later play and scene-level review.
+The viewpoint chapter register now stands at **26/26** and **336,506 words**. This expansion does not claim that every one of the 100 cognitive characters has a full viewpoint manuscript, nor does it certify literary superiority over another work. It provides distinct story material whose quality must still be proved through implemented branches, later play and scene-level review.
 
 
 ## Full-cast authored story cycle — 17 December 2026

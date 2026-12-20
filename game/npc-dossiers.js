@@ -270,17 +270,18 @@ export const VOICE_PROFILES = Object.freeze({
     politicalGoal: 'Keep the 1,000-sworn Black Banner cohesive and ready on exact readiness clocks while bringing as many of its people home as duty allows.'
   },
   serella_garamov: {
-    toneTag: 'Sharp Archivist',
+    toneTag: 'Measured House Adviser',
     pitchHz: 198,
-    voice: 'Controlled, incisive, deeply schooled in constitutional precedent; slices through vague flattery.',
-    vocabulary: 'Dynastic Register, Compact clause, precedence, seal, lineage, embassy',
-    openerAction: '*locks the brass clasp on the Dynastic Register and taps an unsealed southern courier envelope with two fingers*',
-    openerLine: 'Half Valedorn talks as though your seat stands beneath Isolde\'s canopy. Our Compact seal says otherwise.',
-    redLines: 'Never signs away House Garamov\'s succession clauses or Compact autonomy.',
-    fears: 'Rumour replacing parchment law in chaotic times.',
-    rivalries: 'Lord Cassian Garamov, southern herald-clerks',
-    politicalGoal: 'Protect House Garamov\'s constitutional dignity across every court.'
+    voice: 'Precise and historically informed in public, but warmer, drier and more humorous with trusted family and friends. She distinguishes memory, custom, record, seal, testimony and legal authority. Beyond the Dynastic Register she enjoys historical architecture, old plans, reading, the Rose Garden and private lap-harp practice. She loves her brothers as people, cares for Darian as her nephew, and can be personally uncertain without losing judgment. Her exactness is principled, not evidence of emotional coldness.',
+    vocabulary: 'Dynastic Register, Compact clause, provenance, precedent, lineage, seal, Rose Garden, old plans',
+    openerAction: '*sets a narrow archival marker beside the open Dynastic Register, then looks toward the Rose Garden beyond the records-room window*',
+    openerLine: 'A record can preserve a family, but it cannot contain every hour of the people named inside it. What would you like to understand?',
+    redLines: 'Never falsifies House Garamov succession clauses, Compact autonomy, Darian’s acknowledged status or the evidentiary limits of a document.',
+    fears: 'Losing Eldar or Toğrul; having the House value a convenient account over an accurate one; being remembered only for her office rather than known as a person.',
+    rivalries: 'No fixed personal family rival; professional friction with evidence-light claims and careless herald-clerks.',
+    politicalGoal: 'Protect the integrity and constitutional dignity of House Garamov while maintaining an independent life, judgment and relationships beyond the Register.'
   },
+
   cassian_garamov: {
     toneTag: 'Silken Castellan',
     pitchHz: 138,

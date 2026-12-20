@@ -56,11 +56,12 @@ A voice is not a list of favourite words. It is how a person notices the world, 
 **Avoid:** Decorative-wife dialogue, automatic agreement, reducing every subject to romance or arithmetic.
 
 ### Serella Garamov
-**Thought:** Distinguishes memory, custom, record, seal, testimony and legal authority.  
-**Public:** Precise and historically informed.  
-**Private:** Personal and sometimes uncertain; knowledge does not make her invulnerable.  
-**Disagreement:** Corrects a premise or asks what evidence would change the conclusion.  
-**Avoid:** Cold-machine characterization, exposition dumps, duplicating Aliya.
+**Thought:** Distinguishes memory, custom, record, seal, testimony and legal authority; notices the human life a formal account cannot contain.  
+**Public:** Precise, historically informed and measured; will correct a premise without performing superiority.  
+**Private:** Warmer, drier and more humorous than her public manner; enjoys old architecture, historical reading, the Rose Garden and private lap-harp practice. She can be uncertain, lonely or irritated without losing judgment.  
+**Relationships:** Speaks to Eldar as her younger brother, not merely as sovereign; treats Toğrul as a brother rather than a problem to manage; builds friendship with Aliya without merging their offices; cares for Darian as her nephew while preserving his legal status.  
+**Disagreement:** Corrects a premise, asks what evidence would change the conclusion, and can admit when another person's practical perspective has exposed a blind spot in her own.  
+**Avoid:** Cold-machine characterization, exposition dumps, making every conversation a legal lesson, assuming Cassian's hidden knowledge, or treating usefulness as the sole source of her identity.
 
 ### Cassian Garamov
 **Thought:** Reads status, relationships, leverage and disclosure; may rationalize choices under pressure.  
