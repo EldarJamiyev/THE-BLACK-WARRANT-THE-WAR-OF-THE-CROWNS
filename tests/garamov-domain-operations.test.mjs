@@ -51,11 +51,14 @@ test('institutional arc choices write bounded, attributed decision records to th
 
 test('institutional decision ledger survives compacted save/load and is visible in Royal Court', () => {
   const sim = new GameSimulation({ seed: 20261219 });
-  const event = AUTHORED_EVENT_EXPANSION.find(entry => entry.chainId === 'rusk_returning_line' && entry.stage === 1);
-  const choice = event.choices[0];
-  sim.state.politics.activeDilemma = event;
-  sim.state.politics.resolvedEventIds = sim.state.politics.resolvedEventIds.filter(id => id !== event.id);
-  assert.equal(sim.enqueueCommand({ type:'RESOLVE_DILEMMA', eventId:event.id, choiceId:choice.id }).ok, true);
+  for (const item of CASES) {
+    const event = AUTHORED_EVENT_EXPANSION.find(entry => entry.chainId === item.arc && entry.stage === 1);
+    const choice = event.choices[0];
+    sim.state.politics.activeDilemma = event;
+    sim.state.politics.resolvedEventIds = sim.state.politics.resolvedEventIds.filter(id => id !== event.id);
+    assert.equal(sim.enqueueCommand({ type:'RESOLVE_DILEMMA', eventId:event.id, choiceId:choice.id }).ok, true,
+      'the displayed institutional decision must resolve: ' + item.arc);
+  }
 
   const before = getGaramovDomainOperations(sim.state);
   const restored = expandSnapshotObject(compactSnapshotObject(sim.state));
