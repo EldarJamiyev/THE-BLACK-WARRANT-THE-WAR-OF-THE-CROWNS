@@ -521,7 +521,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
                 ? '<p style="font-size:11px;color:var(--emerald);margin:5px 0">Final contract signatures recorded. The wedding remains a separate action.</p>' + (articles.status === 'ratified'
                   ? (['recognized', 'not_recognized', 'no_jurisdiction'].includes(articles.churchRecognition?.status)
                     ? '<button type="button" class="cmd-btn gold" data-action="solemnize-two-hearths-marriage">Solemnize Second Marriage</button>'
-                    : '<small style="display:block;color:var(--gold-bright);margin-top:6px">Church recognition remains unresolved. The wedding is locked until the competent Church authority records its decision.</small>')
+                    : '<small style="display:block;color:var(--gold-bright);margin-top:6px">Church recognition remains unresolved. Seek a formal decision from Pontiff-King Aurelian IX; the wedding remains locked until the Church records its outcome.</small><button type="button" class="cmd-btn gold" data-action="open-parley" data-id="aurelian_ix">Parley with Pontiff-King Aurelian IX</button>')
                   : '')
                 : ''
             ) + '</div>'
