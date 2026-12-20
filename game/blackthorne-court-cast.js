@@ -28,7 +28,8 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
     publicStance: 'Represents House Garamov in authorized noble audiences, embassies, correspondence and negotiations. Of Veyrmark noble origin, she is Darian Garamov’s mother and Eldar’s acknowledged adult former companion.',
     hiddenThought: 'I can still love the man and disagree with the Grand Duke; neither truth erases the envoy, the mother or the woman.',
     officeBoundaries: 'Eveline negotiates only within Eldar’s instructions. She cannot ratify treaties, pledge forces, alter the Compact, authorize entry, claim a wife’s authority or convert affection into political consent.',
-    initialRelation: { trust: 100, standing: 100, deterrence: 24, respect: 100, loyalty: 92, affection: 100, fear: 0, resentment: 0 }
+    initialRelation: { trust: 100, standing: 100, deterrence: 24, respect: 100, loyalty: 92, affection: 100, fear: 0, resentment: 0 },
+    initialRelationFromEldar: { trust: 100, loyalty: 100, respect: 100, affection: 100 }
   },
   {
     id: 'malcolm_greymark',
@@ -609,7 +610,7 @@ const edge = (fromId, toId, bondType, reason, trust = 70, loyalty = 82, respect 
 export const BLACKTHORNE_COURT_INITIAL_DIRECTED_EDGES = [
   ...BLACKTHORNE_COURT_CHARACTERS.flatMap(c => [
     edge(c.id, 'eldar_garamov', 'household_or_officer_service', 'The character serves within an established House Garamov or Black Banner institution under Eldar’s sovereign authority.', c.initialRelation.trust, c.initialRelation.loyalty, c.initialRelation.respect, c.initialRelation.affection ?? 10),
-    edge('eldar_garamov', c.id, 'sovereign_officer_or_household_trust', 'Eldar recognizes the character’s recorded duties and boundaries without transferring authority beyond the established office.', 78, 88, 82, c.initialRelation.affection ?? 10)
+    edge('eldar_garamov', c.id, 'sovereign_officer_or_household_trust', 'Eldar recognizes the character’s recorded duties and boundaries without transferring authority beyond the established office.', c.initialRelationFromEldar?.trust ?? 78, c.initialRelationFromEldar?.loyalty ?? 88, c.initialRelationFromEldar?.respect ?? 82, c.initialRelationFromEldar?.affection ?? 10)
   ]),
   edge('eveline_rosenthal','serella_garamov','dynastic_and_diplomatic_coordination','Eveline consults Serella on dynastic protocol and formal court matters.',76,84,84),
   edge('serella_garamov','eveline_rosenthal','diplomatic_protocol','Serella advises on House history and dynastic protocol; treaty authority remains with Eldar.',74,82,82),
