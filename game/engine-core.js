@@ -71,6 +71,7 @@ import {
   recordTwoHearthsStateNecessity,
   recordTwoHearthsConsent,
   registerTwoHearthsArticles,
+  ratifyTwoHearthsMarriageContract,
   solemnizeTwoHearthsMarriage
 } from './dynasty-romance.js';
 import { MASTERY_MATRIX_1000, computeActiveSkillModifiers } from './skill-matrix.js';
@@ -1439,6 +1440,12 @@ export class GameSimulation {
         const res = registerTwoHearthsArticles(s, { docketId: cmd.docketId || '', courtDecision: cmd.courtDecision || '' });
         commandApplied = Boolean(res.ok); feedback = res.message;
         if (res.ok) { this.logChronicle('High Court Registration', feedback); this.awardSkillXp('diplomacy', 18); }
+        break;
+      }
+      case 'RATIFY_TWO_HEARTHS_MARRIAGE_CONTRACT': {
+        const res = ratifyTwoHearthsMarriageContract(s, { contractId: cmd.contractId || '', signatures: cmd.signatures || {} });
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) this.logChronicle('Two Hearths Contract Signatures', feedback);
         break;
       }
       case 'SOLEMNIZE_TWO_HEARTHS_MARRIAGE': {
