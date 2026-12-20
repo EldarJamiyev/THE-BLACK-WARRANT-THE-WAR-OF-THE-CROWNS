@@ -1747,7 +1747,7 @@ class BlackWarrantApp {
       } else if (action === 'register-two-hearths-articles') {
         audio.playSealStamp();
         const docketId = document.getElementById('twoHearthsDocketId')?.value?.trim() || '';
-        const res = this.sim.enqueueCommand({ type: 'REGISTER_TWO_HEARTHS_ARTICLES', docketId, courtDecision: 'ratified' });
+        const res = this.sim.enqueueCommand({ type: 'REGISTER_TWO_HEARTHS_ARTICLES', docketId });
         if (res?.message) this.showFeedback(res.message);
         this.renderDrawer();
         this.refreshHUD();
