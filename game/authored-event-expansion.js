@@ -258,7 +258,7 @@ const FROST_LEDGER_WITH_OPERATIONS = withDomainOperationDeltas(
   }
 );
 const FRONTIER_WATCH_WITH_OPERATIONS = withDomainOperationDeltas(
-  FRONTIER_WATCH_VERIFICATION_SEEDS, 'field', 'torren_reed', {
+  FRONTIER_WATCH_VERIFICATION_SEEDS, 'field', 'odran_voss', {
     1: [
       { counters:{watchSignalVerifications:1}, summary:'A rotating watch report is held until the original station log and relief witness arrive.' },
       { counters:{watchSignalVerifications:1}, summary:'Odran's second-source check is requested without moving the watch.' },
@@ -353,11 +353,11 @@ const READINESS_WITH_OPERATIONS = withDomainOperationDeltas(
   }
 );
 const ACADEMY_WITH_OPERATIONS = withDomainOperationDeltas(
-  BLACKTHORNE_ACADEMY_QUALIFICATION_SEEDS, 'field', 'edran_thalen', {
+  BLACKTHORNE_ACADEMY_QUALIFICATION_SEEDS, 'field', 'eldar_garamov', {
     1: [
-      { counters:{academyQualificationAssessments:1}, summary:'All twelve skill marks are recorded separately against the 91/100 floor.' },
-      { counters:{academyQualificationAssessments:1}, summary:'A supervised re-examination is scheduled for the skill below threshold.' },
-      { counters:{academyQualificationAssessments:1}, summary:'The candidate remains outside the oath process until every threshold is met.' }
+      { counters:{academyStandardsReviews:1}, summary:'All twelve skill marks are recorded separately against the 91/100 floor.' },
+      { counters:{academyStandardsReviews:1}, summary:'A supervised re-examination is scheduled for the skill below threshold.' },
+      { counters:{academyStandardsReviews:1}, summary:'The candidate remains outside the oath process until every threshold is met.' }
     ],
     2: [
       { counters:{mountedAssessmentReviews:1}, summary:'The rider's mark remains separate from the stable condition report.' },
