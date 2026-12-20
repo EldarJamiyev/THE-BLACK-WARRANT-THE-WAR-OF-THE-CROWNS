@@ -344,7 +344,7 @@ At **Late Autumn Dawn Watch, Campaign Day 1, 06:00**, Aldric III dies. The High 
 
 The supplementary [Volume XXXV — The Years of the Fractured Crown](./manuscript/character-development/expanded-journeys/35-the-years-of-the-fractured-crown.md) develops the court rivalries, frontier crises, supply conflicts and constitutional disputes that precede King Aldric III's final breath. It is an authoring and continuity supplement, not an extension of the eighteen-chapter novel. The novel still ends at Campaign Day 1 · Late Autumn · 06:00; the succession and playable campaign remain open.
 
-The supplement preserves the existing ages, injuries, casualties, the 1,000 sworn Black Banner, the four-of-seven Elector rule, the Closed-Frontier Law and the later Campaign Day 35 / 58 / 82 / 107 war triggers.
+The supplement preserves the existing ages, injuries, casualties, the 1,000 sworn Black Banner, the four-of-seven Elector rule, the Closed-Frontier Law and the later Campaign Day 35 / 58 / 82 / 107 war triggers. The companion [Eldar Garamov Combat and Duel Evidence Dossier](./docs/ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md) preserves the undated Seven Captains feat while keeping proposed duelists and unsupported battle details uncanonized.
 
 # The complete pre-game chronicle
 
