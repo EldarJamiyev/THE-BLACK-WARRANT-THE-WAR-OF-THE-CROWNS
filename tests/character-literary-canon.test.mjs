@@ -959,6 +959,11 @@ test('Kael Draven expansion preserves the chapter, canon boundaries and live lit
   assert.ok(profile.independentAims.some(item => /bring the people entrusted to it home/i));
   assert.ok(profile.canonBoundaries.some(item => /conditional Vael, Mahir/i));
   assert.match(formatCharacterLiteraryGuidance(profile), /stopping conditions/i);
+  const kaelJourney = getExpandedCharacterJourney('kael_draven');
+  assert.equal(kaelJourney.biographicalManuscriptDocument, 'manuscript/character-development/chapters/24-kael-draven-the-measure-before-the-charge.md');
+  const kaelSimulation = new GameSimulation({ seed: 20261220 });
+  const kaelDossier = renderCharacterDossierModalHTML(kaelSimulation, 'kael_draven');
+  assert.ok(kaelDossier.includes(kaelJourney.biographicalManuscriptDocument), 'Kael dossier must expose the new full biography to the in-game reader');
 
   const kaelRecord = CANON_CHARACTERS.find(character => character.id === 'kael_draven');
   assert.equal(kaelRecord.title, 'The Edge of the Black Banner · Assault Commander');
