@@ -3184,6 +3184,12 @@ class BlackWarrantApp {
 
       // Escape closes commandPalette -> modal -> drawer -> Sovereign Seat -> Pause Menu
       if (e.key === 'Escape') {
+        const manuscriptReader = document.querySelector('[data-testid="dossier-manuscript-reader"]');
+        if (manuscriptReader) {
+          manuscriptReader.remove();
+          e.preventDefault();
+          return;
+        }
         if (this.commandPalette?.isOpen()) {
           this.commandPalette.close();
         } else if (document.getElementById('modalBackdrop').classList.contains('open')) {
