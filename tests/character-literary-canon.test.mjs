@@ -898,7 +898,6 @@ test('Volume XXXVII is routed as supplementary authorial history to the existing
     const journey = getExpandedCharacterJourney(id);
     assert.ok(journey, 'missing Volume XXXVII dossier route for ' + id);
     assert.ok(journey.supplementalHistoryDocuments.includes(historyPath), 'missing supplementary history path for ' + id);
-    assert.ok(journey.supplementalStoryCycleDocuments.includes(historyPath), 'missing supplementary story-cycle path for ' + id);
   }
   assert.equal(getExpandedCharacterJourney('korvin_varga').document,
     'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md',
@@ -906,6 +905,8 @@ test('Volume XXXVII is routed as supplementary authorial history to the existing
   assert.equal(getExpandedCharacterJourney('korvin_varga').supplementalHistoryDocument,
     'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md');
   assert.equal(getExpandedCharacterJourney('edran_thalen').document, 'docs/BLACKTHORNE_ACADEMY_CANON.md');
+  assert.ok(getExpandedCharacterJourney('korvin_varga').supplementalStoryCycleDocuments.includes(historyPath));
+  assert.ok(getExpandedCharacterJourney('edran_thalen').supplementalStoryCycleDocuments.includes(historyPath));
   assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 140, 'supplemental Edran and Korvin routes do not inflate the 140-character registry');
   assert.equal(isAllowedDossierManuscriptPath(historyPath), true);
   assert.match(history, /Frost-Ledger Closure & Five Measures Audit/);
