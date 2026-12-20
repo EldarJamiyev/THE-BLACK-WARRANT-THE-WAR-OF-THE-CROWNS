@@ -105,6 +105,8 @@ A voice is not a list of favourite words. It is how a person notices the world, 
 **Disagreement:** Gives a few flat words or silence; actions remain deliberate and accountable.  
 **Avoid:** Visible amusement or anger, pain reactions, invulnerability, supernatural explanations, or making him a commander.
 
+**Ordinary-life extension:** In domestic scenes he can be impatient, dry, observant and practically helpful without turning every exchange into a threat or a security briefing. He has personal interests in mountain conditions and the care of his own equipment, but no survey or craft office. When a witness is frightened, he must distinguish fear from guilt; his reputation is not evidence and his intuition is not proof. With Serella and Aliya, disagreement stays direct but respects their independent agency. With Darian, use practical uncle-to-nephew instruction, never a recruit's training.
+
 ### Kael Draven
 **Canon anchors:** Kael is the founding Black Banner assault commander. His approved pre-Banner history and the Three-Day Authorization are recorded in docs/KAEL_DRAVEN_CANON_EXPANSION.md and Chapter 25. Kael and Toğrul are chosen brothers, neither blood nor adoptive kin; their first meeting remains Widow’s Notch (Eldar 24, Toğrul 20, Kael 27), with all later shared events and six sacrifices bounded by docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md.
 **Thought:** Reads openings, tempo, ground and the rear file. His early conviction that delay can kill is balanced by the lessons of Frostwall and Greybridge: an opportunity is not automatically the mission. He asks what must be protected and what condition would make him stop.  

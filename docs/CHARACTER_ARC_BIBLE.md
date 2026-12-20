@@ -57,6 +57,8 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 
 **Never:** reduce Toğrul’s loyalty to Eldar below 100/100; transfer that loyalty to another person; grant inherent command authority; include him in the 1,000 sworn Black Banner or 700 permanent Domain-security personnel; alter the established succession order; make him superior to Eldar’s singular overall peak-human standing; introduce supernatural strength, immunity, unsupported casualty counts, hidden family betrayals or additional unapproved historical battles. The approved Toğrul–Kael events are the explicit canonical additions and are bounded by the shared-history register.
 
+**Second expansion — The Man Beyond the Black Thorn:** The companion journey at [Volume XXXVI](../manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md) develops ordinary family life, Toğrul's intimidation costs, private mountain fieldcraft, practical work with Hadrik, separate disagreements with Serella and Aliya, and non-combat depth in his chosen brotherhood with Kael. Its Darian and witness-consequence stories are campaign-contingent, not pre-existing memories. It does not change his 100/100 directed loyalty, title, office, command boundary, physical profile, troop accounting or any of the six registered sacrifices.
+
 ### Cassian Garamov — The Man Between Affection and Leverage
 **Established anchors:** Eldar’s cousin; genuine early family relationship; later compromise involving Veiled Court influence and coercive surety-debt pressure connected to Severic Nhal; concealed information subject to evidence/exposure rules.
 
@@ -262,12 +264,14 @@ All new journey work follows the shared progression: public function → private
 
 ## Toğrul Garamov — viewpoint manuscript completion
 
-Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is complete at **11,243 words**. His separate [canon-bound reference biography](../manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md) remains the companion source. The chapter and biography preserve the 100/100 Toğrul → Eldar loyalty invariant, his household-champion role, and all limits on command, Black Banner enrolment, troop totals, succession and knowledge.
+Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is complete at **11,301 words**. His separate [canon-bound reference biography](../manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md) remains the companion source. The chapter and biography preserve the 100/100 Toğrul → Eldar loyalty invariant, his household-champion role, and all limits on command, Black Banner enrolment, troop totals, succession and knowledge.
 
 
 ## Toğrul Garamov — authored campaign arc
 
 **The Black Thorn and the Order to Stop** is a live three-stage, branch-dependent authored arc. Its first stage asks how a yielded sparring exchange is stopped; its second sets the safety and coordination boundary for shared household/Banner training without transferring command; its third lets Toğrul choose a training arrangement that respects those limits. The stages use the existing event-flag and persistent NPC-consequence systems. The arc preserves Toğrul's immutable 100/100 directed loyalty to Eldar, his household-champion role, and his exclusion from Black Banner and Domain-security troop totals.
+
+**The Witness Who Changed His Answer** is a separate three-stage, branch-dependent authored arc. It explores how Toğrul's intimidating presence can make a household witness less candid and an account less reliable. The player chooses a response, a verification procedure and a lasting role boundary for Toğrul. Fear is never treated as proof of guilt; Garran, Odran and the proper record-holders retain their existing remits. All three stages write participant-specific consequences through the existing event and memory pipeline. The new arc does not replace or extend the existing training arc.
 
 
 ---
