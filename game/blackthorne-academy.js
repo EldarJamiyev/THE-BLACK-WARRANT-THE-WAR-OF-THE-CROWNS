@@ -46,6 +46,22 @@ export const ACADEMY_HEADMASTER = Object.freeze({
   ]
 });
 
+
+export const DARIAN_GARAMOV_TRAINING_PROFILE = Object.freeze({
+  id: 'darian_garamov', ageAtCampaignStart: 13, personalInstructorId: 'edran_thalen',
+  supervision: 'required', academyRecruit: false, blackBannerCandidate: false, blackBannerMember: false, commandAuthority: false,
+  currentAbility: Object.freeze({ bladeTechnique: 67, footwork: 79, horsemanship: 73, tacticalReading: 84, rhetoric: 88, rogueryKnowledge: 86, practicalRoguery: 24 }),
+  potential: Object.freeze({ overall: 99, martial: 97, intelligence: 96, horsemanship: 94, rogueryKnowledge: 92 }),
+  familyDisposition: Object.freeze({ loyaltyToEldar: 100, obedienceToDirectParentalInstruction: 100, familyFirst: true, protective: true }),
+  rogueryBoundary: 'Understands crimes, spy methods, coded networks and counter-surveillance as subjects of study. Knowledge is not field competence: practical infiltration, criminal activity, intelligence operations and source handling are neither authorized nor claimed.',
+  comparativeBoundary: 'Exceptional potential is not adult mastery. Darian is thirteen and remains far below Eldar’s completed peak-human capability.',
+  sparringRecord: Object.freeze({
+    opponentId: 'garrick_vane', result: 'win', score: '3–2',
+    format: 'supervised points exhibition with blunted practice weapons and padded protection',
+    dateStatus: 'pre-campaign; exact calendar date unassigned', instructorId: 'edran_thalen',
+    interpretation: 'A narrow technical win earned through footwork and a feint. Garrick remains the more experienced senior champion and superior real-combatant; no injury, rank change or authority transfer resulted.'
+  })
+});
 export const ACADEMY_FACILITIES = Object.freeze([
   { id: 'seven_courts', name: 'The Seven Courts', purpose: 'Seven dedicated training courts for foundations, balance, weapons, defence, movement, formation work and judgment.' },
   { id: 'hall_of_a_thousand_forms', name: 'The Hall of a Thousand Forms', purpose: 'A central weapons hall for swords, spears, polearms, axes, hammers, shields, daggers, bows and other documented combat disciplines.' },
@@ -521,6 +537,31 @@ export function inductAcademyGraduate(academyInput, candidateId, blackBanner, da
   academy.graduates.unshift(candidate.blackBannerRegisterEntry);
   academy.history.unshift({ id: `academy_induction_${candidate.id}_${day}`, day, category: 'Black Banner Induction', text: `${candidate.name} was entered into the sworn roll after passing every combat threshold, the conduct review and the Founding Oath. One authenticated vacancy was filled; the Brotherhood remains capped at 1,000.` });
   return { ok: true, candidate, message: `${candidate.name} was inducted into the Black Banner. The verified vacancy is filled; the sworn total is now ${blackBanner.totalSworn}/1,000.` };
+}
+
+
+/** Supervised family instruction; never inserts Darian into the Academy recruit roster. */
+export function recordDarianTrainingSession(simOrState, drillId = 'blade_foundations', day = 0) {
+  const state = simOrState?.state && typeof simOrState.state === 'object' ? simOrState.state : simOrState;
+  if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
+  state.dynasty ||= {};
+  const training = state.dynasty.darianTraining ||= { instructorId: 'edran_thalen', supervised: true, blackBannerCandidate: false, blackBannerMember: false, trainingSessions: [] };
+  if (training.instructorId !== 'edran_thalen' || training.blackBannerCandidate || training.blackBannerMember) return { ok: false, message: 'Darian’s lessons must remain under Master Edran and outside Banner recruitment.' };
+  const lessons = {
+    blade_foundations: { key: 'bladeTechnique', cap: 97, note: 'Measure, footwork, guard recovery and restraint.' },
+    horsemanship: { key: 'horsemanship', cap: 94, note: 'Seat, rein control, animal welfare and safe dismounts.' },
+    tactical_reading: { key: 'tacticalReading', cap: 96, note: 'Routes, terrain, reports and inference limits.' },
+    rhetoric: { key: 'rhetoric', cap: 96, note: 'Precise speech, listening, argument and respectful disagreement.' },
+    roguery_knowledge: { key: 'rogueryKnowledge', cap: 92, note: 'Crimes, spy methods, codes and defensive recognition; no operation.' }
+  };
+  const lesson = lessons[drillId];
+  if (!lesson) return { ok: false, message: 'Unknown lesson. Criminal, infiltration or intelligence operations are unavailable to Darian.' };
+  const baseline = Number(training[lesson.key] ?? DARIAN_GARAMOV_TRAINING_PROFILE.currentAbility[lesson.key] ?? 0);
+  training[lesson.key] = Math.min(lesson.cap, baseline + 0.5);
+  const record = { day: Math.max(0, Math.floor(Number(day) || 0)), instructorId: 'edran_thalen', drillId, text: lesson.note, before: baseline, after: training[lesson.key] };
+  training.trainingSessions ||= [];
+  training.trainingSessions.unshift(record);
+  return { ok: true, record, training, message: `Master Edran Thalen recorded a supervised ${drillId.replace(/_/g, ' ')} lesson for Darian. No Banner or Domain force total changed.` };
 }
 
 export function getAcademyQualification(candidate) {
