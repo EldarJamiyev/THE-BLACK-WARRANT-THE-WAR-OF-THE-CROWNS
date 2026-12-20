@@ -30,6 +30,7 @@ import {
 } from '../npc-dossiers.js';
 import { VANE_GARAMOV_CHARACTER } from '../persistent-npc-memory.js';
 import { DEEP_REACH_MAP_LOCATION, KORVIN_VARGA_CHARACTER } from '../deep-reach.js';
+import { EVELYNE_MARCELL_STORYCARD_ONLY } from '../blackthorne-court-cast.js';
 import { buildLocalAuthorityCharacter } from '../npc-brain.js';
 import { getCharacterLiteraryProfile } from '../character-literary-canon.js';
 import { ROUTE_EDGES } from '../province-graph.js';
@@ -90,6 +91,7 @@ for (const n of ALL_COGNITIVE_NPCS) {
 }
 // Supplemental underworld ruler remains addressable without joining the surface NPC roster.
 CHAR_BY_ID.set(KORVIN_VARGA_CHARACTER.id, KORVIN_VARGA_CHARACTER);
+CHAR_BY_ID.set(EVELYNE_MARCELL_STORYCARD_ONLY.id, EVELYNE_MARCELL_STORYCARD_ONLY);
 
 const SETTLEMENT_BY_ID = new Map(CANON_SETTLEMENTS.map(s => [s.id, s]));
 const POLITY_BY_ID = new Map(POLITIES.map(p => [p.id, p]));
@@ -1733,7 +1735,7 @@ function formatAvailabilityBadge(life, isPlayerMoving = false) {
 /**
  * Live Settlement Presence Selector — Single Source of Truth for Court & Figures Present.
  * Unifies:
- *  - Live `characterLives` across all 119 registered cognitive NPCs (excluding deceased historical monarchs from living halls)
+ *  - Live `characterLives` across all 137 registered cognitive NPCs (excluding deceased historical monarchs from living halls)
  *  - Dynamic player position (`logistics.playerParty.locationId` / active march state)
  *  - Grandfather Vane Garamov (`vane_garamov`) at Blackthorne Keep
  *  - Resident Local Civic & Garrison Authorities (`steward_<settlementId>`) so all 120 canonical seats are inhabited
@@ -1908,6 +1910,18 @@ export function selectSettlementPresence(sim, locationId) {
       pushLiving(vaneCard, {
         availability: 'available',
         currentActivity: 'Upper Solar & Courtyard — Household Elder Counsel',
+        homeLocationId: 'blackthorne_keep',
+        travelStatus: 'stationary'
+      }, false, false);
+
+      // Evelyne remains a separate story-card figure, not a canonical or autonomous NPC.
+      pushLiving({
+        ...EVELYNE_MARCELL_STORYCARD_ONLY,
+        storyCardOnly: true,
+        locationId: 'blackthorne_keep'
+      }, {
+        availability: 'available',
+        currentActivity: 'Courtly Correspondence & Independent Social Duties',
         homeLocationId: 'blackthorne_keep',
         travelStatus: 'stationary'
       }, false, false);
