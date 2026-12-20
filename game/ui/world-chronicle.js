@@ -55,11 +55,12 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
             <div class="kv-row"><span>Domain deployment</span><strong>${esc(record.domainForce)}</strong></div>
             <div class="kv-row"><span>Domain defender breakdown</span><strong>${record.domainDefenderComposition.wardensAndBoundaryPatrols} Wardens/boundary patrols + ${record.domainDefenderComposition.fortGarrison} fort-garrison personnel (${record.domainDefenderComposition.total} total)</strong></div>
             <p class="intel-note" style="margin:6px 0">${esc(record.commandAndSupport)}</p>
+            <p class="intel-note" style="margin:6px 0">Deep Reach operation: <strong>${esc(record.deepReachOperation.name)}</strong> · Commander: ${esc(record.deepReachOperation.commander)} · ${esc(record.deepReachOperation.scope)} · ${esc(record.deepReachOperation.limits)}</p>
             <div class="chronicle-causal-line">
-              <strong>Final historical accounting</strong>
-              <div>${record.outcome.enemyKilled.toLocaleString('en-US')} invaders killed · ${record.outcome.enemySurrendered.toLocaleString('en-US')} surrendered · ${record.outcome.enemyInitialStrength.toLocaleString('en-US')} original coalition</div>
-              <div>${record.outcome.blackBannerKilled} Bannermen killed · ${record.outcome.blackBannerWounded} wounded · ${record.outcome.domainDefendersKilled} Domain defenders killed</div>
-              <div>Domain wounded and civilian casualty totals: not specified in the authoritative record.</div>
+              <strong>Provisional historical accounting · Pending roll verification</strong>
+              <div>Enemy: ${record.outcome.enemyKilled.toLocaleString('en-US')} provisionally estimated dead + ${record.outcome.enemySurrendered.toLocaleString('en-US')} surrendered = ${record.outcome.enemyInitialStrength.toLocaleString('en-US')} original coalition.</div>
+              <div>Black Banner: ${record.outcome.blackBannerMobilized} mobilized = ${record.outcome.blackBannerKilled} provisionally killed + ${record.outcome.blackBannerWounded} wounded + ${record.outcome.blackBannerNoKilledOrWoundedEntry} without a killed-or-wounded entry in this estimate.</div>
+              <div>Domain defence: ${record.outcome.domainDefendersMobilized} deployed = ${record.outcome.domainDefendersKilled} provisionally killed + ${record.outcome.domainDefendersNotRecordedKilled} not recorded killed; Domain wounded remain unverified. No exact civilian death total is established.</div>
             </div>
             <p class="chronicle-entry-text" style="margin:6px 0">${esc(record.politicalSettlement)}</p>
             <div class="chronicle-causal-line">
