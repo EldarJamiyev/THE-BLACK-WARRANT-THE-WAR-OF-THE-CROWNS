@@ -8,6 +8,7 @@ import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue } from '../game/gemini-bridge.js';
 import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile, formatCharacterLiteraryGuidance } from '../game/character-literary-canon.js';
 import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
+import { isAllowedDossierManuscriptPath, renderDossierMarkdown, renderDossierManuscriptReaderHTML } from '../game/ui/dossier-manuscript-reader.js';
 import { STORY_CARDS } from '../game/canon-data.js';
 import { StoryCardBridge } from '../game/story-card-bridge.js';
 import { renderEntityChronicleHistoryHTML } from '../game/ui/chronicle-history.js';
@@ -99,8 +100,51 @@ test('character dossier renders the selected character literary tensions and ind
     assert.ok(html.includes(escapeForHTML(item)), `missing full dramatic question: ${item}`);
   }
   assert.ok(html.includes(profile.expandedJourney.dossierSummary));
+  for (const field of ['establishedAnchors', 'privateVoiceLines', 'dialogueRules', 'relationshipLenses', 'arcStages', 'sceneSeeds', 'canonBoundaries']) {
+    for (const item of profile[field] || []) {
+      assert.ok(html.includes(escapeForHTML(item)), 'missing complete ' + field + ' entry: ' + item);
+    }
+  }
+  assert.match(html, /data-testid="dossier-expanded-literary-record"/);
+  assert.match(html, /data-testid="dossier-manuscript-index"/);
+  assert.match(html, /data-action="read-dossier-manuscript"/);
+  assert.ok(html.includes(profile.expandedJourney.document));
+
   const cassianProfile = getCharacterLiteraryProfile('cassian_garamov');
   assert.ok(!html.includes(cassianProfile.narrativeFunction), 'The dossier must render only the selected character’s literary profile');
+});
+
+
+test('short individual biographies expose the full literary dossier and manuscript chapters in gameplay', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+  const html = renderCharacterDossierModalHTML(sim, 'nella_reed');
+  const profile = getCharacterLiteraryProfile('nella_reed');
+  assert.match(html, /data-character-id="nella_reed"/);
+  assert.match(html, /I\. Biography &amp; Personality/);
+  assert.match(html, /Read the Complete Manuscript Archive/);
+  assert.ok(html.includes(profile.expandedJourney.document));
+  for (const item of profile.establishedAnchors) assert.ok(html.includes(item));
+  for (const item of profile.arcStages) assert.ok(html.includes(item));
+});
+
+test('the in-game archive reader validates public source paths and escapes manuscript markup', () => {
+  assert.equal(isAllowedDossierManuscriptPath('manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md'), true);
+  assert.equal(isAllowedDossierManuscriptPath('docs/DEEP_REACH_EXPANSION.md'), true);
+  assert.equal(isAllowedDossierManuscriptPath('../../.env'), false);
+  assert.equal(isAllowedDossierManuscriptPath('https://example.com/story.md'), false);
+  assert.equal(isAllowedDossierManuscriptPath('game/main.js'), false);
+
+  const rendered = renderDossierMarkdown('# A Recorded Life\n\nA **verified** account with <script>alert(1)</script>.\n\n- First entry\n- Second entry');
+  assert.match(rendered, /<h2>A Recorded Life<\/h2>/);
+  assert.match(rendered, /<strong>verified<\/strong>/);
+  assert.match(rendered, /&lt;script&gt;/);
+  assert.doesNotMatch(rendered, /<script>/);
+  assert.match(rendered, /<ul>/);
+
+  const reader = renderDossierManuscriptReaderHTML({ title: 'Archive <Title>', sourcePath: 'manuscript/story.md', markdown: '# Chapter' });
+  assert.match(reader, /Archive &lt;Title&gt;/);
+  assert.match(reader, /data-action="close-dossier-manuscript"/);
+  assert.match(reader, /<h2>Chapter<\/h2>/);
 });
 
 test('Vane literary profile respects the two established lessons and non-office role', () => {
