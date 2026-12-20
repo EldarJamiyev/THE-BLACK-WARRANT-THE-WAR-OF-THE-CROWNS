@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
-import { REGIONAL_LEADERS_12 } from '../game/npc-dossiers.js';
+import { REGIONAL_LEADERS_12, VOICE_PROFILES } from '../game/npc-dossiers.js';
 import assert from 'node:assert/strict';
 import { GameSimulation } from '../game/engine-core.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
@@ -963,3 +963,47 @@ test('entity chronicle panels open the complete archival text on selection', () 
   assert.ok(html.includes('The complete second paragraph'));
 });
 
+
+test('Kael Draven Chapter 25, dossier route and literary guidance preserve canon boundaries', () => {
+  const chapterPath = new URL('../manuscript/character-development/chapters/25-kael-draven-the-measure-before-the-charge.md', import.meta.url);
+  const chapter = readFileSync(chapterPath, 'utf8');
+  assert.equal(chapter.trim().split(/\s+/).filter(Boolean).length, 16999);
+  assert.match(chapter, /^### Third-person limited viewpoint: Kael Draven$/m);
+  assert.match(chapter, /The Three-Day Authorization/);
+  assert.match(chapter, /Torvan Keld/);
+  assert.match(chapter, /Siege of Frostwall/);
+  assert.match(chapter, /It established no victor, injury, ranking change or new combat achievement/i);
+
+  const profile = getCharacterLiteraryProfile('kael_draven');
+  assert.match(profile.narrativeFunction, /founding Black Banner assault commander/i);
+  assert.ok(profile.establishedAnchors.some(item => /Three-Day Authorization/.test(item)));
+  assert.ok(profile.establishedAnchors.some(item => /Torvan Keld/.test(item)));
+  assert.ok(profile.establishedAnchors.some(item => /Siege of Frostwall/.test(item)));
+  assert.ok(profile.independentAims.some(item => /bring the people entrusted to it home/i));
+  assert.ok(profile.canonBoundaries.some(item => /conditional Vael, Mahir/i));
+  assert.match(formatCharacterLiteraryGuidance(profile), /stopping conditions/i);
+
+  const journey = getExpandedCharacterJourney('kael_draven');
+  const document = 'manuscript/character-development/chapters/25-kael-draven-the-measure-before-the-charge.md';
+  assert.equal(journey.biographicalManuscriptDocument, document);
+  assert.ok(existsSync(document));
+  const sim = new GameSimulation({ seed: 20261220 });
+  const html = renderCharacterDossierModalHTML(sim, 'kael_draven');
+  assert.ok(html.includes(document), 'Kael dossier must expose Chapter 25 to the in-game reader');
+
+  const kael = CANON_CHARACTERS.find(character => character.id === 'kael_draven');
+  assert.equal(kael.title, 'The Edge of the Black Banner · Assault Commander');
+  assert.deepEqual(kael.personality, {
+    honour: 84, ambition: 48, cynicism: 46, paranoia: 42, mercy: 40, greed: 8, compactLoyalty: 96
+  });
+  assert.match(kael.hiddenThought, /front rank never hesitates/i);
+  assert.match(VOICE_PROFILES.kael_draven.fears, /men behind him/i);
+  assert.match(VOICE_PROFILES.kael_draven.politicalGoal, /no sovereign or political ambition/i);
+
+  const cedric = getCharacterLiteraryProfile('cedric_ravenshield');
+  assert.doesNotMatch(formatCharacterLiteraryGuidance(cedric), /Three-Day Authorization|nineteen garrison soldiers/i);
+
+  const canon = readFileSync(new URL('../docs/KAEL_DRAVEN_CANON_EXPANSION.md', import.meta.url), 'utf8');
+  assert.match(canon, /Conditional campaign scenarios — not pre-campaign history/);
+  assert.match(canon, /The Deep Reach remains a lawful subsurface engineering/i);
+});
