@@ -344,7 +344,8 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
     'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain-story-cycle.md',
     'manuscript/character-development/expanded-journeys/31-the-marks-we-could-not-make.md',
     'manuscript/character-development/expanded-journeys/32-the-space-between-two-queens.md',
-    'manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'
+    'manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md',
+    'manuscript/character-development/expanded-journeys/38-the-accounts-that-survive.md'
   ];
   const cycleContents = new Map(cycleFiles.map(file => [
     file,
@@ -353,6 +354,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
   const allIds = [];
   const volumeXXXIIds = new Set(['aveline_dorr','halric_sorne','dorrik_vask','tavian_rusk','mara_venn','rellan_quist','savin_merrow','deren_kaust','kerran_vale']);
   const volumeXXXIIIds = new Set(['isolde_valemont','elenora_valemont','edric_aldricson','maerwynn_solmere','mirena_vaust','othric_pell']);
+  const volumeXXXVIIIIds = new Set(['mara_venn','rellan_quist','savin_merrow','deren_kaust','garran_holt','mistress_elowen','harlan_wycliffe','dorrik_vask','hadrik_stonehand','ysabet_marlowe','torren_reed','aveline_dorr','halric_sorne','cedric_ravenshield','aldwin_crowe','kael_draven','tavian_rusk','eldar_garamov','aliya_jamiyeva','serella_garamov','togrul_garamov']);
   const tick = String.fromCharCode(96);
   for (const character of registry) {
     const journey = getExpandedCharacterJourney(character.id);
@@ -366,7 +368,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
       assert.ok(cycleContents.has(document), 'missing supplemental story-cycle route: ' + character.id);
       assert.ok(cycleContents.get(document).includes(marker), 'missing supplemental authored scene: ' + character.id);
     }
-    const expectedSceneCount = (character.id === 'tavian_rusk' ? 3 : volumeXXXIIds.has(character.id) ? 2 : 1) + (volumeXXXIIIds.has(character.id) ? 1 : 0) + (character.id === 'togrul_garamov' ? 1 : 0);
+    const expectedSceneCount = (character.id === 'tavian_rusk' ? 3 : volumeXXXIIds.has(character.id) ? 2 : 1) + (volumeXXXIIIds.has(character.id) ? 1 : 0) + (volumeXXXVIIIIds.has(character.id) ? 1 : 0) + (character.id === 'togrul_garamov' ? 1 : 0);
     assert.equal([...cycleContents.values()].filter(content => content.includes(marker)).length, expectedSceneCount, 'unexpected duplicate authored scene: ' + character.id);
     allIds.push(character.id);
   }

@@ -29,6 +29,9 @@ The following boundaries govern every scene:
 ---
 
 ## I. The Weight Between Two Marks
+**Character ID:** `mara_venn`
+
+
 ### Controlling viewpoint: Mara Venn
 ### Location: Blackthorne Ward
 
@@ -73,6 +76,9 @@ He folded the receipt carefully. Mara placed the dented weight back in its tray,
 ---
 
 ## II. The Lantern Is Not a Road
+**Character ID:** `rellan_quist`
+
+
 ### Controlling viewpoint: Rellan Quist
 ### Location: Frostgate Exchange Yard
 
@@ -115,6 +121,9 @@ The factor left without the broad guarantee he had wanted. Rellan watched him go
 ---
 
 ## III. The Annalist's Margin
+**Character ID:** `savin_merrow`
+
+
 ### Controlling viewpoint: Savin Merrow
 ### Location: Gatewatch
 
@@ -159,6 +168,9 @@ He tied the original and its copy in separate wrappers. The record remained impe
 ---
 
 ## IV. A Muster Is Not a Company
+**Character ID:** `deren_kaust`
+
+
 ### Controlling viewpoint: Deren Kaust
 ### Location: Blackthorne Ward
 
@@ -199,6 +211,11 @@ When the new sheet was ready, he left the acceptance line blank. A steward's han
 ---
 
 ## V. The Key, the Bed and the Medicine Chest
+**Character ID:** `garran_holt`
+
+**Character ID:** `mistress_elowen`
+
+
 ### Controlling viewpoints: Garran Holt and Mistress Elowen
 ### Locations: Blackthorne Keep; Blackthorn Infirmary and Herb House, Blackthorne Ward
 
@@ -231,6 +248,11 @@ The two problems were not the same. Garran was responsible for keys and access. 
 ---
 
 ## VI. The Five Measures and the Closed Page
+**Character ID:** `harlan_wycliffe`
+
+**Character ID:** `korvin_varga`
+
+
 ### Controlling viewpoints: Harlan Wycliffe and Korvin Varga
 ### Location: The Deep Reach; Great Survey Archive, Blackthorne Keep
 
@@ -261,6 +283,13 @@ When Harlan returned the folios to their covers, Korvin kept the unresolved note
 ---
 
 ## VII. Iron, Coin and the Order That Waits
+**Character ID:** `dorrik_vask`
+
+**Character ID:** `hadrik_stonehand`
+
+**Character ID:** `ysabet_marlowe`
+
+
 ### Controlling viewpoints: Dorrik Vask, Hadrik Stonehand and Ysabet Marlowe
 ### Location: Ironvein Redoubt and Ironvein Forge Row
 
@@ -289,6 +318,13 @@ The forge fire was still burning when they left. It produced no armour while the
 ---
 
 ## VIII. The Wall That Must Not Open
+**Character ID:** `torren_reed`
+
+**Character ID:** `aveline_dorr`
+
+**Character ID:** `halric_sorne`
+
+
 ### Controlling viewpoints: Torren Reed, Aveline Dorr and Halric Sorne
 ### Locations: Widow's Shelf Post; Widow's Wall Tower; Hall of Petitions and High Court
 
@@ -317,6 +353,15 @@ Widow's Wall remained a place to watch and maintain. Widow's Notch remained clos
 ---
 
 ## IX. The Measure of Readiness
+**Character ID:** `cedric_ravenshield`
+
+**Character ID:** `aldwin_crowe`
+
+**Character ID:** `kael_draven`
+
+**Character ID:** `tavian_rusk`
+
+
 ### Controlling viewpoints: Cedric Ravenshield, Aldwin Crowe, Kael Draven and Tavian Rusk
 ### Location: Black Banner training ground, Blackthorne Keep
 
@@ -345,6 +390,15 @@ The exercise was recorded as complete. Its future consequences remained for camp
 ---
 
 ## X. The Room Outside the Register
+**Character ID:** `eldar_garamov`
+
+**Character ID:** `aliya_jamiyeva`
+
+**Character ID:** `serella_garamov`
+
+**Character ID:** `togrul_garamov`
+
+
 ### Controlling viewpoints: Eldar Garamov, Aliya Jamiyeva, Serella Garamov and Toğrul Garamov
 ### Location: Blackthorne Keep
 
