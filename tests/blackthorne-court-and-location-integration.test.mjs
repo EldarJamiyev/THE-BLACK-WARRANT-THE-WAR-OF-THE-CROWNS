@@ -76,7 +76,7 @@ const RESERVED_IDS = Object.freeze([
 test('the 18 approved Blackthorne main characters are canonical, cognitive, autonomous and individually profiled', () => {
   const moduleIds = BLACKTHORNE_COURT_CHARACTERS.map(character => character.id);
   assert.equal(moduleIds.length, 18);
-  assert.equal(new Set(moduleIds).size, 19);
+  assert.equal(new Set(moduleIds).size, 18);
   assert.deepEqual([...moduleIds].sort(), [...EXPECTED_IDS].sort());
   for (const id of RESERVED_IDS) {
     assert.ok(!moduleIds.includes(id), `reserved manual character was added to the court module: ${id}`);
