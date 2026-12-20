@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEEP_REACH_AREA_EQUIVALENT_KM2, DEEP_REACH_LAYERS, DEEP_REACH_TACTICAL_RULES,
+  DEEP_REACH_AREA_EQUIVALENT_KM2, DEEP_REACH_LAYERS, DEEP_REACH_WORK_ORGANIZATIONS, DEEP_REACH_CAMPAIGN_ARCS, DEEP_REACH_TACTICAL_RULES,
   DEEP_REACH_MAP_LOCATION, isDeepReachMapLocationHit,
   KORVIN_VARGA_CHARACTER, createInitialDeepReachState, ensureDeepReachState, validateDeepReachState,
   findDeepReachRoute, tickDeepReachDaily, applyDeepReachOrder, getDeepReachWarSupport
 } from '../game/deep-reach.js';
+import { POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
 import { GameSimulation } from '../game/engine-core.js';
 import { CANON_SETTLEMENTS, formatArtUrl, getCharacterPortraitMarkup, resolveCharacterIllustratedArt } from '../game/canon-data.js';
 import { selectSettlementPresence } from '../game/selectors/world-intelligence.js';
@@ -21,6 +22,20 @@ test('the Deep Reach is a lawful subsurface service, not a criminal underworld',
   const source = JSON.stringify({ character: KORVIN_VARGA_CHARACTER });
   assert.doesNotMatch(source.toLowerCase(), /criminal|smuggl|assassin/);
   assert.ok(DEEP_REACH_LAYERS.some(layer => /water|engineering|service|works/i.test(layer.purpose)));
+});
+
+test('Deep Reach runtime and political archive contain only lawful service organizations', () => {
+  const definitions = JSON.stringify({
+    groups: DEEP_REACH_WORK_ORGANIZATIONS,
+    arcs: DEEP_REACH_CAMPAIGN_ARCS,
+    korvin: KORVIN_VARGA_CHARACTER
+  });
+  assert.doesNotMatch(definitions.toLowerCase(), /criminal|smuggl|assassin|contract-violence|quiet knives|debt crews|underworld/);
+  assert.ok(DEEP_REACH_WORK_ORGANIZATIONS.some(item => item.id === 'survey_wardens'));
+  assert.ok(DEEP_REACH_WORK_ORGANIZATIONS.some(item => item.id === 'wage_crews'));
+  const archive = POLITICAL_ARCHIVE_CARDS.filter(card => card.id.startsWith('pol_deep_reach_') || card.id === 'pol_korvin_varga');
+  assert.ok(archive.length >= 15);
+  assert.doesNotMatch(JSON.stringify(archive).toLowerCase(), /criminal|smuggl|assassin|contract-violence|quiet knives|debt crews|underworld/);
 });
 
 test('five strata total 91,200 km² network-equivalent without surface expansion', () => {
