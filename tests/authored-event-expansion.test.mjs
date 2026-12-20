@@ -131,6 +131,13 @@ test('the nineteen Garamov Domain integration arcs preserve their named institut
   }
 
   const byChain = id => AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === id);
+  const firstStageLocation = id => byChain(id).find(event => event.stage === 1)?.location;
+  assert.equal(firstStageLocation('mara_market_measure_and_relief'), 'Redmill Market',
+    'Mara retains her established Redmill Market workplace');
+  assert.equal(firstStageLocation('rellan_freight_bond_and_delivery'), 'Blackfen',
+    'Rellan retains his established Blackfen base');
+  assert.equal(firstStageLocation('deren_grey_pennon_muster_and_contract'), 'Thornwall Keep',
+    'Deren retains his established Grey Pennon muster site');
   const whitebarrow = byChain('whitebarrow_restitution_audit');
   assert.ok(whitebarrow.some(event => /surviving administrations|indemnity/i.test(event.summary + ' ' + event.title)));
   assert.ok(whitebarrow.every(event => !/final restitution total|fixed indemnity sum/i.test(event.summary)));

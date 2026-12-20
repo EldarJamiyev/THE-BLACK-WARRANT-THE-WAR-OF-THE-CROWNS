@@ -11,7 +11,7 @@ This volume gives the supporting cast independent work, judgement and limits. It
 
 The following boundaries govern every scene:
 
-- Mara Venn is a market weights clerk in Blackthorne Ward. She keeps declared, received and independently weighed quantities distinct, and speaks for a household only when that household has given her a mandate. She is not an elected official or the leader of a public movement.
+- Mara Venn is a Redmill Market weights clerk. She keeps declared, received and independently weighed quantities distinct, and speaks for a household only when that household has given her a mandate. She is not an elected official or the leader of a public movement.
 - Rellan Quist is an independent freight intermediary. He can introduce carriers, record terms and negotiate a bond. He does not command a road, levy a toll, compel a carrier or guarantee safe passage.
 - Savin Merrow is an independent annalist and collector of attributed testimony. His notebook preserves provenance; it does not replace an original, authenticate a seal or decide a court case.
 - Deren Kaust is Grey Pennon's Muster Steward and senior contract officer under Berric Kest. Berric remains the company's commander and final contract and deployment authority. Grey Pennon has no fixed standing strength that can be silently assumed from an old return.
@@ -172,7 +172,7 @@ He tied the original and its copy in separate wrappers. The record remained impe
 
 
 ### Controlling viewpoint: Deren Kaust
-### Location: Blackthorne Ward
+### Location: Thornwall Keep
 
 Deren had three copies of the Grey Pennon return and trusted none of them until he had checked the date at the top.
 
