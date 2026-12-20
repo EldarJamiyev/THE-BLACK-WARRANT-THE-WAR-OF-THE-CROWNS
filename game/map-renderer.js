@@ -3568,7 +3568,18 @@ export class WorldMapRenderer {
    * Untouched polities retain their exact hand-calibrated Day-1 aesthetic poles;
    * polities that gain/lose settlements recenter on their owned holdings (or hide at 0).
    */
+  ensureLiveRealmCache() {
+    const realm = this.sim?.state?.livingRealm || this.sim?.state || null;
+    if (this._cachedLiveRealm === realm) return;
+    this._cachedLiveRealm = realm;
+    this._dynamicPoles = null;
+    this._dynamicPolesRev = -1;
+    this._minimapBaseCanvas = null;
+    this._minimapBaseKey = '';
+  }
+
   getDynamicPolityLabelPoles() {
+    this.ensureLiveRealmCache();
     const rev = this.sim?.state?.livingRealm?.territorialRevision ?? 1;
     if (this._dynamicPoles && this._dynamicPolesRev === rev) {
       return this._dynamicPoles;
@@ -3631,6 +3642,7 @@ export class WorldMapRenderer {
   }
 
   _getMinimapBaseSurface(w, h) {
+    this.ensureLiveRealmCache();
     const pass = this.lens === 'parchment_atlas' ? 'relief-shade' : 'relief-color';
     const hasRelief = this.terrainBaker.hasReliefPlates(pass);
     const terrRev = this.sim?.state?.livingRealm?.territorialRevision ?? 1;
