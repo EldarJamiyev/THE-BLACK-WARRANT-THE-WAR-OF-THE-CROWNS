@@ -3930,7 +3930,6 @@ class BlackWarrantApp {
     if (res?.error) {
       this.parleyBridgeState.lastError = { code: res.errorCode, message: res.errorMessage };
       if (extraOpts.twoHearthsConsentRequest) this.showFeedback('No consent was recorded because the private Parley response did not complete.');
-      if (extraOpts.twoHearthsChurchRecognitionRequest) this.showFeedback('No Church ruling was recorded because the private Parley response did not complete.');
       if (extraOpts.twoHearthsChurchRecognitionRequest) this.showFeedback('No Church ruling was recorded because Aurelian’s private Parley response did not complete.');
     } else if (res) {
       if (extraOpts.twoHearthsConsentRequest) {
@@ -3950,32 +3949,7 @@ class BlackWarrantApp {
           this.showFeedback('No explicit consent or refusal was given. Her decision remains pending.');
         }
       }
-      if (extraOpts.twoHearthsChurchRecognitionRequest) {
-        const firstLine = String(res.reply || '').split(/\r?\n/, 1)[0].trim();
-        const decisionMatch = firstLine.match(/^\*{0,2}CHURCH\s+RECOGNITION:\s*(RECOGNIZED|NOT_RECOGNIZED|NO_JURISDICTION|UNDECIDED)\*{0,2}$/i);
-        if (decisionMatch && decisionMatch[1].toUpperCase() !== 'UNDECIDED' && charId === 'aurelian_ix') {
-          const decision = decisionMatch[1].toUpperCase();
-          const recognitionStatus = ({
-            RECOGNIZED: 'recognized',
-            NOT_RECOGNIZED: 'not_recognized',
-            NO_JURISDICTION: 'no_jurisdiction'
-          })[decision];
-          const recognitionResult = this.sim.enqueueCommand({
-            type: 'RECORD_TWO_HEARTHS_CHURCH_RECOGNITION',
-            recognitionStatus,
-            rulingText: res.reply,
-            source: {
-              type: 'private_parley',
-              authority: 'Pontiff-King Aurelian IX',
-              participantId: 'aurelian_ix',
-              decision: recognitionStatus
-            }
-          });
-          this.showFeedback(recognitionResult?.message || 'Aurelian’s ecclesiastical ruling has been submitted to the dynastic record.');
-        } else {
-          this.showFeedback('No explicit Church ruling was issued. Recognition remains unresolved and the wedding remains locked.');
-        }
-      }
+
       if (extraOpts.twoHearthsChurchRecognitionRequest) {
         const firstLine = String(res.reply || '').split(/\r?\n/, 1)[0].trim();
         const decisionMatch = firstLine.match(/^\*{0,2}CHURCH\s+RECOGNITION:\s*(RECOGNIZED|NOT_RECOGNIZED|NO_JURISDICTION|UNDECIDED)\*{0,2}$/i);
