@@ -519,12 +519,30 @@ export function ensureTwoHearthsState(dynasty) {
   dynasty.spouseId = 'aliya_jamiyeva';
   if (!Array.isArray(dynasty.children)) dynasty.children = ['darian_garamov'];
   if (!dynasty.children.includes('darian_garamov')) dynasty.children.push('darian_garamov');
-  dynasty.articlesOfTwoHearths ||= {
-    status: 'proposed', candidateId: 'mirelle_ashcombe',
+  const existing = dynasty.articlesOfTwoHearths && typeof dynasty.articlesOfTwoHearths === 'object'
+    ? dynasty.articlesOfTwoHearths : {};
+  const defaults = {
+    status: 'proposed',
+    candidateId: 'mirelle_ashcombe',
     stateNecessity: { established: false, evidence: null, recordedDay: null },
-    consent: { aliya_jamiyeva: { status: 'pending', recordedDay: null, note: null }, mirelle_ashcombe: { status: 'pending', recordedDay: null, note: null } },
+    consent: {
+      aliya_jamiyeva: { status: 'pending', recordedDay: null, note: null },
+      mirelle_ashcombe: { status: 'pending', recordedDay: null, note: null }
+    },
     highCourt: { status: 'pending', docketId: null, decision: null, registeredDay: null },
-    churchRecognition: { status: 'unresolved', authority: 'Church of the First Light' }, articlesVersion: 1
+    churchRecognition: { status: 'unresolved', authority: 'Church of the First Light' },
+    articlesVersion: 1
+  };
+  dynasty.articlesOfTwoHearths = {
+    ...defaults,
+    ...existing,
+    stateNecessity: { ...defaults.stateNecessity, ...(existing.stateNecessity || {}) },
+    consent: {
+      aliya_jamiyeva: { ...defaults.consent.aliya_jamiyeva, ...(existing.consent?.aliya_jamiyeva || {}) },
+      mirelle_ashcombe: { ...defaults.consent.mirelle_ashcombe, ...(existing.consent?.mirelle_ashcombe || {}) }
+    },
+    highCourt: { ...defaults.highCourt, ...(existing.highCourt || {}) },
+    churchRecognition: { ...defaults.churchRecognition, ...(existing.churchRecognition || {}) }
   };
   return dynasty.articlesOfTwoHearths;
 }
@@ -537,6 +555,9 @@ export function recordTwoHearthsStateNecessity(simOrState, evidence) {
   const text = String(evidence || '').trim();
   if (text.length < 40) return { ok: false, message: 'Record a specific, verifiable state necessity of at least forty characters.' };
   if (['ratified', 'solemnized', 'declined'].includes(articles.status)) return { ok: false, message: articles.status === 'declined' ? 'A recorded refusal ends this proposal; a new lawful proposal requires a separately reviewed process.' : 'Registered Articles cannot be rewritten through the proposal step.' };
+  if (['aliya_jamiyeva', 'mirelle_ashcombe'].some(id => articles.consent[id]?.status !== 'pending')) {
+    return { ok: false, message: 'The evidence record is locked once either woman has responded; a new proposal requires a separate reviewed process.' };
+  }
   articles.stateNecessity = { established: true, evidence: text, recordedDay: (state.meta?.totalDaysElapsed || 0) + 1 };
   articles.status = 'awaiting_consent';
   return { ok: true, articles, message: 'The public necessity is recorded for review; it does not compel either woman to consent.' };
@@ -560,6 +581,8 @@ export function registerTwoHearthsArticles(simOrState, { docketId = '', courtDec
   if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
   const dyn = state.dynasty || (state.dynasty = createInitialDynastyState());
   const articles = ensureTwoHearthsState(dyn);
+  if (['ratified', 'solemnized', 'declined'].includes(articles.status)) return { ok: false, message: 'These Articles have already been resolved and cannot be re-registered.' };
+  if (articles.status !== 'awaiting_high_court') return { ok: false, message: 'Both separately recorded consents are required before High Court registration.' };
   if (!articles.stateNecessity?.established) return { ok: false, message: 'Registration requires a documented state necessity.' };
   if (articles.consent?.aliya_jamiyeva?.status !== 'granted' || articles.consent?.mirelle_ashcombe?.status !== 'granted') return { ok: false, message: 'Registration requires Aliya’s and Mirelle’s separately recorded consent.' };
   const docket = String(docketId || '').trim();
