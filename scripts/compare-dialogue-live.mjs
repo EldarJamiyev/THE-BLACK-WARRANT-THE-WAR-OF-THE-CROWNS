@@ -18,10 +18,10 @@ if (!args.includes('--live') || !args.includes('--output') || !output) {
   const env = loadLocalEnv();
   const candidates = [
     { provider: 'groq', model: 'openai/gpt-oss-120b', env: { GROQ_API_KEY: env.GROQ_API_KEY } },
-    { provider: 'mistral', model: 'mistral-small-latest', env: { MISTRAL_API_KEY: env.MISTRAL_API_KEY } }
+    { provider: 'groq', model: 'openai/gpt-oss-20b', env: { GROQ_API_KEY: env.GROQ_API_KEY } }
   ];
   const models = candidates.filter(c => Object.values(c.env).every(Boolean));
-  if (models.length < 2) throw new Error('Configured Groq and Mistral keys are required.');
+  if (models.length < 2) throw new Error('A configured Groq key is required.');
   const ordered = [...models].sort(() => crypto.randomInt(2) ? 1 : -1);
   const review = [], key = {}, metrics = [];
   for (let index = 0; index < ordered.length; index++) {

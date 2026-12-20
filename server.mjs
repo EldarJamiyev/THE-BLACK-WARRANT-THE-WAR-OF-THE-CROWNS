@@ -922,7 +922,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
   // 3. Tier 2 Fast Cloud Overflow: Groq Open-Weights
   const groqKey = (preset === 'groq' && cfg.apiKey) ? cfg.apiKey : env.GROQ_API_KEY;
   if (groqKey && preset !== 'gemini' && preset !== 'mistral') {
-    const rawGroqList = [...new Set([preset === 'groq' ? cfg.model : null, ...GROQ_OPEN_MODELS].filter(Boolean))];
+    const rawGroqList = preset === 'groq' && cfg.strictEndpoint && cfg.model ? [cfg.model] : [...new Set([preset === 'groq' ? cfg.model : null, ...GROQ_OPEN_MODELS].filter(Boolean))];
     const groqList = prioritizeHealthy(rawGroqList, m => `llm:groq:${m}`, useCooldown && preset === 'auto');
     for (const model of groqList) {
       const out = await callOpenAICompatibleEndpoint({
