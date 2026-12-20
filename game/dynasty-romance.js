@@ -646,6 +646,66 @@ export function registerTwoHearthsArticles(simOrState, { docketId = '' } = {}) {
     message: `Petition ${docket} filed. The Articles remain unratified until the Domain High Court records its ruling in the Realm docket.`
   };
 }
+/** Record the Church's formal recognition outcome only from Pontiff-King Aurelian IX's private Parley. */
+export function recordTwoHearthsChurchRecognition(simOrState, { decision = '', note = '', source = null } = {}) {
+  const state = unwrapDynastySimulation(simOrState);
+  if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
+  const dyn = state.dynasty || (state.dynasty = createInitialDynastyState());
+  const articles = ensureTwoHearthsState(dyn);
+  const allowed = ['recognized', 'not_recognized', 'no_jurisdiction'];
+  if (!allowed.includes(decision)) return { ok: false, message: 'The Church outcome must be recognized, not recognized or no jurisdiction.' };
+  const expectedMarker = decision.toUpperCase();
+  if (
+    source?.type !== 'private_parley' ||
+    source?.participantId !== 'aurelian_ix' ||
+    source?.authority !== 'roleplay_engine' ||
+    source?.decision !== expectedMarker
+  ) {
+    return { ok: false, message: 'Church recognition can only be recorded from Pontiff-King Aurelian IX’s own explicit private Parley ruling.' };
+  }
+  if (articles.status !== 'ratified' || articles.highCourt?.status !== 'ratified' || articles.stateNecessity?.established !== true) {
+    return { ok: false, message: 'The High Court must first ratify the Articles and establish the submitted public necessity.' };
+  }
+  if (articles.consent?.aliya_jamiyeva?.status !== 'granted' || articles.consent?.mirelle_ashcombe?.status !== 'granted') {
+    return { ok: false, message: 'Both women’s independently recorded private Parley consents are required before ecclesiastical review.' };
+  }
+  const finalContract = dyn.marriageContracts?.find(contract =>
+    contract.candidateId === 'mirelle_ashcombe' &&
+    contract.status === 'ratified' &&
+    ['eldar_garamov', 'aliya_jamiyeva', 'mirelle_ashcombe'].every(id => contract.signatures?.[id] === true)
+  );
+  if (!finalContract) return { ok: false, message: 'A separately signed final marriage contract is required before the Church issues its recognition outcome.' };
+  if (articles.churchRecognition?.status !== 'unresolved') {
+    return { ok: false, message: 'The Church has already recorded its outcome; a new ruling requires a separate ecclesiastical appeal.' };
+  }
+  const recordedDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  articles.churchRecognition = {
+    status: decision,
+    authority: 'Church of the First Light',
+    participantId: 'aurelian_ix',
+    authorityName: 'Pontiff-King Aurelian IX',
+    recordedBy: 'roleplay_engine',
+    recordedDay,
+    ruling: String(note || '').trim().slice(0, 1600),
+    source: {
+      type: source.type,
+      authority: source.authority,
+      participantId: source.participantId,
+      decision: source.decision,
+      recordedDay
+    }
+  };
+  return {
+    ok: true,
+    articles,
+    message: decision === 'recognized'
+      ? 'Pontiff-King Aurelian IX has recorded the Church of the First Light’s recognition. The separate wedding action is now available.'
+      : decision === 'not_recognized'
+        ? 'Pontiff-King Aurelian IX has declined ecclesiastical recognition. A secular marriage remains a separate legal question and cannot be described as Church-recognized.'
+        : 'Pontiff-King Aurelian IX has declared no ecclesiastical jurisdiction over this proposed marriage. The secular legal status must remain distinct from Church recognition.'
+  };
+}
+
 /** Final terms require separate affirmative signatures from Eldar, Aliya and Mirelle. */
 export function ratifyTwoHearthsMarriageContract(simOrState, { contractId = '', signatures = {} } = {}) {
   const state = unwrapDynastySimulation(simOrState);
