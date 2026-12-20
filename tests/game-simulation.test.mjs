@@ -9084,6 +9084,9 @@ test('Eldar biography, chronology, continuity and dossier canon are globally int
   assert.match(ELDAR_SOVEREIGN_AI_CONTEXT, /VERIFIED ELDAR GARAMOV BIOGRAPHY AND PRE-CAMPAIGN CHRONOLOGY/);
   assert.ok(ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT.includes('Peak Godlike'));
   assert.ok(ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT.includes('Frostgate Relief'));
+  assert.match(ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT, /Darian Garamov, age thirteen.*acknowledged natural son/i);
+  assert.match(ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT, /Serella remains the established House heir/i);
+  assert.doesNotMatch(ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT, /No direct child or descendant exists/);
   assert.ok(!ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT.includes('The Unanswered Call'), 'private call must not enter universal NPC knowledge');
   assert.ok(!ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT.includes('The Trusted Friend'), 'private betrayal must not enter universal NPC knowledge');
 });
