@@ -137,12 +137,14 @@ function renderLocationNarrative(loc) {
   const population = loc.population > 0 ? loc.population.toLocaleString() + ' residents' : 'no population figure in the active settlement record';
   const garrison = loc.garrison > 0 ? loc.garrison.toLocaleString() + ' garrisoned troops' : 'no separate garrison figure recorded';
   paragraphs.push('The current register records ' + population + ' and ' + garrison + '. The site stands on ' + String(loc.terrain || 'unclassified terrain').replace(/_/g, ' ')
-    + ' at approximately ' + (loc.elevationM || 0) + ' metres. These figures describe the present survey and campaign state, not a claim about its entire past.');
+    + ' at approximately ' + (loc.elevationM != null ? loc.elevationM : 'unrecorded') + ' metres. These figures describe the present survey and campaign state, not a claim about its entire past.');
   if (loc.infrastructure || loc.resources?.length || loc.economicRole) {
     const works = [loc.infrastructure, loc.economicRole].filter(Boolean).join('; ');
     const resources = loc.resources?.length ? 'Recorded resources include ' + loc.resources.join(', ') + '.' : '';
     paragraphs.push([works ? 'Its recorded works and civic or military infrastructure are ' + works + '.' : '', resources].filter(Boolean).join(' '));
   }
+  paragraphs.push('The current authority register names ' + (loc.rulerName || loc.polityName) + ' as the recorded ruler or sovereign authority. Legal owner: ' + loc.polityName + '; current controller: ' + (loc.controllerPolityName || loc.polityName) + '. The distinction matters wherever command, occupation or local jurisdiction differs.');
+  paragraphs.push('Regional access indicators show market access at ' + loc.marketAccessPct + '%, regional stability at ' + loc.regionalStabilityPct + '% and supply connection ' + (loc.supplyConnected ? 'available' : 'interrupted') + '. These are live strategic measures, not permanent properties of the place.');
   const corridors = (loc.tradeCorridors || []).map(item => item.name + ' (' + String(item.status || 'open') + ')');
   const networks = (loc.routeNetworks || []).map(item => item.name);
   const roads = (loc.connections || []).map(item => item.name + ' (' + item.distanceKm + ' km' + (item.sealed ? ', sealed' : '') + ')');
@@ -450,7 +452,7 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
             </div>
             ${gov.recentCivicActions.length ? `
               <div style="margin-top:6px">
-                ${gov.recentCivicActions.slice(0, 3).map(lg => `
+                ${gov.recentCivicActions.map(lg => `
                   <div class="intel-row-sub">Day ${lg.day} · <strong>${esc(lg.actorName)}</strong>: ${esc(lg.summary)}</div>
                 `).join('')}
               </div>
