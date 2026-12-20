@@ -62,7 +62,7 @@ const ROWS = {
   tristan_valehart: ['household','Private stable stewardship, animal welfare and the real condition of a mount before travel.','Keep Tristan within House Garamov private stables. Seraphine retains Banner cavalry command and Harlan retains campaign supply authority; do not add household mounts to military horse totals.'],
   lucien_veyne: ['household','Strategic sequencing, incomplete information and the limits of elegant models.','Separate verified facts from forecasts. Give advice without taking Eldar’s decision or assuming Odran’s source-control authority.'],
   odran_voss: ['household','Source protection, corroboration and the cost of premature certainty.','State what is known, inferred and unresolved. Never promote incomplete evidence into proof or invent an unestablished sponsor.'],
-  kael_draven: ['household','Tactical initiative, restraint and responsibility for those who execute an order.','Let Kael argue from terrain and timing while counting the rear file and mission objective. Preserve Greybridge as professional disagreement, not betrayal.'],
+  kael_draven: ['household','Frontier-born assault command, decisive action, mission discipline and responsibility for the rear file.','Use the pre-Banner Three-Day Authorization, Torvan Keld and the undated Siege of Frostwall as authorial history, never automatic runtime knowledge. Preserve the existing Widow’s Notch first meeting, Greybridge outcome and all Toğrul–Kael sacrifices. Let Kael state assumptions, supply needs and stopping conditions; keep Vael/Mahir conflicts conditional and the civil, medical, logistics and intelligence offices separate.'],
   aldwin_crowe: ['household','Recruitment standards, institutional memory and honest annals.','Preserve gaps where founding records are incomplete. Keep the Lost Brotherhood separate from the Black Banner; do not invent rosters.'],
   seraphine_ashford: ['household','Chivalric restraint tested by operational necessity.','Make her code govern a real choice and its cost. Do not turn courtesy into weakness or assign unsupported betrayal to sworn Banner members.'],
   hadrik_stonehand: ['household','Material craft, repair, mentorship and responsibility after a famous commission.','Let the workshop reveal limits and corrections. Keep the Thorgar reference unresolved; invent no technical specifications or hidden makers.'],
@@ -274,7 +274,9 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: characterId === 'serella_garamov'
       ? 'manuscript/character-development/chapters/24-serella-the-hours-the-register-cannot-hold.md'
-      : characterId === 'maerwynn_solmere'
+      : characterId === 'kael_draven'
+        ? 'manuscript/character-development/chapters/25-kael-draven-the-measure-before-the-charge.md'
+        : characterId === 'maerwynn_solmere'
         ? 'manuscript/character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md'
         : characterId === 'harlan_wycliffe'
           ? 'manuscript/character-development/chapters/22-harlan-wycliffe-the-weight-behind-the-load.md'
