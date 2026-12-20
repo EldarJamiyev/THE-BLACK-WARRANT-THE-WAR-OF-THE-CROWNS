@@ -142,7 +142,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'oswin_fletcher',
-    art: 'assets/art/characters/SER OSWIN FLETCHER — “THE RAVEN'S REACH · COMMANDER OF THE BANNER ARCHERS”.jpg',
+    art: 'assets/art/characters/SER OSWIN FLETCHER — “THE RAVEN\'S REACH · COMMANDER OF THE BANNER ARCHERS”.jpg',
     name: 'Ser Oswin Fletcher',
     title: 'The Raven’s Reach · Commander of the Banner Archers',
     gender: 'male',
@@ -257,7 +257,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
   },
   {
     id: 'beatrice_fenwick',
-    art: 'assets/art/characters/LADY BEATRICE FENWICK — “THE HOUSEHOLD'S COURTESY · SENIOR LADY OF THE INNER HOUSEHOLD”.jpg',
+    art: 'assets/art/characters/LADY BEATRICE FENWICK — “THE HOUSEHOLD\'S COURTESY · SENIOR LADY OF THE INNER HOUSEHOLD”.jpg',
     name: 'Lady Beatrice Fenwick',
     title: 'The Household’s Courtesy · Senior Lady of the Inner Household',
     gender: 'female',
