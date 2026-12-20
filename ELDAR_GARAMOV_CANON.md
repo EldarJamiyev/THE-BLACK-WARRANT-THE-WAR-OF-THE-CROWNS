@@ -34,7 +34,7 @@ The **Red Thaw of Frostgate**, formally recorded as **The War of the Broken Comp
 - The campaign-wide invading-coalition accounting is 5,200 dead and 8,800 surrendered. Black Banner losses are 34 killed and 71 wounded. Domain defender deaths are 48. Do not infer a Domain wounded total or collapse these totals into a single battle.
 - Orsovan died in single combat while armed and actively resisting after refusing the opportunity to surrender. Eldar did not execute a prisoner.
 - Rovan's forces remained on the Garam side of the frontier to contain the foreign threat and protect ordinary imperial territory. No Garam imperial unit entered the Garamov Domain without Eldar's express permission. Rovan reaffirmed the existing Compact; he did not create, replace or amend it.
-- The Crown's restitution for Whitebarrow and Gatewatch is separate from Domain taxation, mining revenue and ordinary military accounts. The Whitebarrow Proceedings distinguish command responsibility from individual guilt.
+- Restitution for Whitebarrow and Gatewatch is an obligation of Orsovan's defeated Lesser Crown, separate from Domain taxation, mining revenue and ordinary Garam military accounts; it is not charged to Rovan's treasury. The Whitebarrow Proceedings distinguish command responsibility from individual guilt.
 - This campaign is separate from Frostgate Relief (age eighteen), Widow's Notch (age twenty-four), the age-twenty-six winter-crossing error, Elira's death (age twenty-seven), Greybridge (age twenty-eight), the Siege of Frostwall and Shaft Nine. None of those events' fixed outcomes or casualties change.
 
 ## Toğrul Garamov — binding family and character canon
