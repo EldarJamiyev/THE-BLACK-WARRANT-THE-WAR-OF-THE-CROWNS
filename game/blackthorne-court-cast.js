@@ -31,25 +31,6 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
     initialRelation: { trust: 100, standing: 100, deterrence: 24, respect: 100, loyalty: 92, affection: 100, fear: 0, resentment: 0 }
   },
   {
-    id: 'darian_garamov',
-    art: 'assets/character-portraits/darian_garamov.svg',
-    name: 'Darian Garamov',
-    title: 'The Acknowledged Son of House Garamov',
-    gender: 'male',
-    age: 13,
-    ageAtCampaignStart: 13,
-    minorLocked: true,
-    polityId: 'garamov_domain',
-    locationId: keep,
-    role: 'dynastic_family_youth',
-    occupation: 'Acknowledged natural son; supervised student of House and Academy disciplines',
-    personality: { honour: 92, ambition: 48, cynicism: 12, paranoia: 8, mercy: 82, greed: 0, compactLoyalty: 100, pragmatism: 78 },
-    publicStance: 'Eldar Garamov’s openly acknowledged natural son by Lady Eveline Rosenthal. Studies at Blackthorne Keep and the Blackthorne Academy under adult supervision. He has no House office, command, field deployment or Black Banner membership.',
-    hiddenThought: 'I want Father to trust my judgement, not merely praise my blood. The people in this House matter more than proving myself in front of them.',
-    officeBoundaries: 'Darian has no command or independent access to protected sources. His study of crimes, spycraft, coded networks and counter-surveillance is theoretical and defensive. He is not a rogue, criminal, spy, assassin or operative; lessons create no military headcount.',
-    initialRelation: { trust: 100, standing: 100, deterrence: 12, respect: 100, loyalty: 100, affection: 100, fear: 0, resentment: 0 }
-  },
-  {
     id: 'malcolm_greymark',
     art: 'assets/art/characters/SER MALCOLM GREYMARK — “THE HOUSE MARSHAL · MARSHAL OF HOUSE GARAMOV”.jpg',
     name: 'Ser Malcolm Greymark',
@@ -621,14 +602,14 @@ export const BLACKTHORNE_COURT_CONFLICTING_OBLIGATIONS = Object.freeze({
   ysoria_vale: 'Offer reading and literary companionship while respecting the ownership, provenance and privacy of every text.'
 });
 
-const edge = (fromId, toId, bondType, reason, trust = 70, loyalty = 82, respect = 78) => ({
-  fromId, toId, trust, loyalty, affection: 10, respect, fear: 3, rivalry: 4, bondType, reason
+const edge = (fromId, toId, bondType, reason, trust = 70, loyalty = 82, respect = 78, affection = 10) => ({
+  fromId, toId, trust, loyalty, affection, respect, fear: 3, rivalry: 4, bondType, reason
 });
 
 export const BLACKTHORNE_COURT_INITIAL_DIRECTED_EDGES = [
   ...BLACKTHORNE_COURT_CHARACTERS.flatMap(c => [
-    edge(c.id, 'eldar_garamov', 'household_or_officer_service', 'The character serves within an established House Garamov or Black Banner institution under Eldar’s sovereign authority.', c.initialRelation.trust, c.initialRelation.loyalty, c.initialRelation.respect),
-    edge('eldar_garamov', c.id, 'sovereign_officer_or_household_trust', 'Eldar recognizes the character’s recorded duties and boundaries without transferring authority beyond the established office.', 78, 88, 82)
+    edge(c.id, 'eldar_garamov', 'household_or_officer_service', 'The character serves within an established House Garamov or Black Banner institution under Eldar’s sovereign authority.', c.initialRelation.trust, c.initialRelation.loyalty, c.initialRelation.respect, c.initialRelation.affection ?? 10),
+    edge('eldar_garamov', c.id, 'sovereign_officer_or_household_trust', 'Eldar recognizes the character’s recorded duties and boundaries without transferring authority beyond the established office.', 78, 88, 82, c.initialRelation.affection ?? 10)
   ]),
   edge('eveline_rosenthal','serella_garamov','dynastic_and_diplomatic_coordination','Eveline consults Serella on dynastic protocol and formal court matters.',76,84,84),
   edge('serella_garamov','eveline_rosenthal','diplomatic_protocol','Serella advises on House history and dynastic protocol; treaty authority remains with Eldar.',74,82,82),
