@@ -336,15 +336,18 @@ A future operation may use verified galleries to move maintenance parties, inspe
 A subterranean operation is a limited engineering and small-detachment problem, not an automatic assassination or siege victory.
 
 ### D. “The Three Field Duels”
+**Status: The proposed three named duels are NOT CANONIZED.**
 
-**Status: NOT CANONIZED as the proposed set of named duels.**
+The repository does establish the **Duel of the Seven Captains**: Eldar defeated seven Northern Raider champions successively in single combat at Frostgate. Their names, weapons, exact sequence, individual motives and material cost remain open. Do not fill those gaps with Ser Corvus, Vharak or Maelor Vance.
 
-- **Ser Corvus of the Iron Pike:** Do not place him at Widow's Notch or replace Veyr and Salk with him. The existing record does not establish a duel there, and the hostile commanders' identities remain unresolved.
-- **Vharak the Red-Handed:** The Steppe war-chief, his three courier-relay attacks and the 600-rider withdrawal are not currently established. A leader's death would not automatically cause every rider to disperse.
-- **Lord Commander Maelor Vance:** No authenticated supply-map treason case, trial-by-combat jurisdiction or lawful sentence is established. Eldar cannot assume jurisdiction over a Valedorn officer simply because a narrative duel would be dramatic.
+For a scene-ready breakdown of the existing seven-captain feat and two separate demonstrations of field command, use [Eldar Garamov — Combat and Duel Evidence Dossier](../../../docs/ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md). It distinguishes the seven established duels from Widow’s Notch and Greybridge, which are battles/operations rather than additional single combats. It also provides clearly labelled draft NPC reactions without presenting them as historical quotations or automatic NPC memories.
 
-The safe alternative is a combat-and-command dossier built from the recorded Widow's Notch, Greybridge and other established operations. It can demonstrate Eldar's exceptional capability through decisions, positioning, discipline, rescue and the cost of battle without inventing three convenient duels or new dead opponents.
+The three proposed opponents remain unresolved:
+- **Ser Corvus of the Iron Pike:** not established at Widow’s Notch; Veyr and Salk remain the only recorded field-command aliases there.
+- **Vharak the Red-Handed:** no verified Steppe raid or duel record currently establishes him.
+- **Lord Commander Maelor Vance:** no authenticated supply-map treason case, jurisdiction or lawful sentence establishes this proposed execution.
 
+The existing Frostwall/Rill Ford record remains separate: Toğrul disarmed Kharven Sorn and kept him alive during the extraction. It is not an Eldar duel or an execution.
 ---
 
 ## 7. Deep Reach continuity lock
