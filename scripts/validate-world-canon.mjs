@@ -2,10 +2,10 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { STORY_CARDS, POLITIES, CANON_CHARACTERS, CANON_SETTLEMENTS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT } from "../game/canon-data.js";
-import { DYNASTIES_AND_HOUSES } from "../game/political-registry.js";
+import { DYNASTIES_AND_HOUSES, POLITICAL_ARCHIVE_CARDS } from "../game/political-registry.js";
 import { ALL_COGNITIVE_NPCS } from "../game/npc-dossiers.js";
 import { getAuthoritativeCharacter, SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY } from "../game/npc-dossiers.js";
-import { DEEP_REACH_LAYERS, KORVIN_VARGA_CHARACTER, createInitialDeepReachState, validateDeepReachState } from "../game/deep-reach.js";
+import { DEEP_REACH_LAYERS, DEEP_REACH_WORK_ORGANIZATIONS, DEEP_REACH_CAMPAIGN_ARCS, KORVIN_VARGA_CHARACTER, createInitialDeepReachState, validateDeepReachState } from "../game/deep-reach.js";
 import { AUTONOMOUS_AGENT_PROFILES } from "../game/living-realm.js";
 import { INDEPENDENT_CAST_4 } from "../game/independent-cast.js";
 import { GREY_PENNON_COMPANY } from "../game/independent-companies.js";
@@ -263,7 +263,17 @@ if (getAuthoritativeCharacter("korvin_varga")?.name !== "Korvin Varga") fail("Ko
 if (!SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY.korvin_varga?.hasCognitiveProfile) fail("Korvin Varga's supplemental cognitive capability is missing.");
 if (ALL_COGNITIVE_NPCS.some(character => character.id === "korvin_varga")) fail("Korvin must remain supplemental and must not inflate the canonical cognitive roster.");
 if (KORVIN_VARGA_CHARACTER.role !== "subsurface_steward") fail("Korvin must retain his bounded subsurface-steward role.");
-if (JSON.stringify(DEEP_REACH_LAYERS).toLowerCase().includes("criminal") || JSON.stringify(KORVIN_VARGA_CHARACTER).toLowerCase().includes("smuggl")) fail("Deep Reach must not be described as a criminal underworld or smuggling operation.");
+const deepReachForbiddenTerms = /criminal|smuggl|assassin|contract-violence|quiet knives|debt crews|underworld/i;
+const deepReachDefinitions = JSON.stringify({
+  layers: DEEP_REACH_LAYERS,
+  workOrganizations: DEEP_REACH_WORK_ORGANIZATIONS,
+  campaignArcs: DEEP_REACH_CAMPAIGN_ARCS,
+  steward: KORVIN_VARGA_CHARACTER
+});
+if (deepReachForbiddenTerms.test(deepReachDefinitions)) fail("Deep Reach runtime definitions must describe a lawful subsurface service, not criminal/underworld activity.");
+const deepReachArchive = POLITICAL_ARCHIVE_CARDS.filter(card => card.id.startsWith("pol_deep_reach_") || card.id === "pol_korvin_varga");
+if (deepReachArchive.length < 15 || deepReachForbiddenTerms.test(JSON.stringify(deepReachArchive))) fail("Deep Reach political archive is incomplete or retains criminal-underworld descriptions.");
+if (!DEEP_REACH_WORK_ORGANIZATIONS.some(item => item.id === "survey_wardens") || !DEEP_REACH_WORK_ORGANIZATIONS.some(item => item.id === "wage_crews")) fail("Deep Reach must retain lawful survey and contract work organizations.");
 
 if (CANON_CHARACTERS.length !== 107 || ALL_COGNITIVE_NPCS.length !== 119) fail("Expected 107 canonical characters and 119 unified cognitive profiles.");
 if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 119) fail("Unified cognitive character IDs must be unique.");
