@@ -44,9 +44,9 @@ When he returned to the council, he placed the survey claim beside the Whitebarr
 
 ### III. The Warrant
 
-The Black Warrant was issued as a sovereign wartime directive, not as permission for indiscriminate killing.
+The Black Warrant was issued as a sovereign wartime execution order against the designated invading force. Its feared maxim was no quarter to armed formations that continued to fight inside the Domain. It was not permission to attack civilians or unrelated noncombatants, nor did it turn an unarmed man already disarmed and placed in custody into an active combatant. The surviving coalition would be given a clear opportunity to lay down its weapons; men who accepted would be registered and held rather than attacked after surrender.
 
-Its purposes were written plainly: repel the foreign invasion; protect the Domain’s inhabitants and remaining stores; preserve evidence of the breach and the atrocity; capture responsible commanders where possible; and bring those accused of crimes before lawful judgment. Surrendered soldiers, prisoners, the wounded and civilians were not to be treated as lawful targets. The order did not declare every man in Orsovan’s host personally guilty of Whitebarrow.
+Its purposes were written plainly: repel the foreign invasion; protect the Domain’s inhabitants and remaining stores; preserve evidence of the breach and the atrocity; capture responsible commanders where possible; and bring those accused of crimes before lawful judgment. The Warrant did not declare every man in Orsovan’s host personally guilty of Whitebarrow. It distinguished armed resistance from surrender and individual criminal responsibility from ordinary service.
 
 Eldar signed the Warrant and read its terms to the assembled officers. The order was absolute in its objective, not careless in its means. Any armed formation continuing the invasion would be opposed. Men who laid down their weapons would be disarmed, counted and protected under custody rules.
 
