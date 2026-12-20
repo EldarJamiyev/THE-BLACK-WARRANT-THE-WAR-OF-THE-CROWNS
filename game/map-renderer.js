@@ -408,7 +408,6 @@ export class WorldMapRenderer {
       settlements: true,
       frontiers: true,
       trade: true,
-      couriers: true,
       flashpoints: true,
       watchLighting: true,
       characterPresence: false
@@ -1824,7 +1823,6 @@ export class WorldMapRenderer {
     const showTradeOverlay = this.overlayToggles?.trade !== false;
     const showFrontierOverlay = this.overlayToggles?.frontiers !== false;
     const showSettlementOverlay = this.overlayToggles?.settlements !== false;
-    const showCourierOverlay = this.overlayToggles?.couriers !== false;
     const showFlashpointOverlay = this.overlayToggles?.flashpoints !== false;
 
     const roadData = this.getCachedRoadAndBridgeData();
@@ -2717,24 +2715,8 @@ export class WorldMapRenderer {
       }
     }
 
-    if (showCourierOverlay) {
-      const isWinterDelay = this.sim.state.weather?.season === 'Winter' || (this.sim.state.livingRealm?.seasonModifiers?.roadAttritionMult || 1) > 1.15;
-      for (const party of (this.sim.state.parties || [])) {
-        if (party.archetype !== 'courier' || party.payloadDelivered) continue;
-        const target = this.sim.graph.getNode(party.targetNodeId);
-        if (!target) continue;
-        ctx.save();
-        ctx.strokeStyle = isWinterDelay ? 'rgba(232, 164, 78, 0.72)' : 'rgba(244, 217, 146, 0.65)';
-        ctx.lineWidth = 2.0 / this.scale;
-        ctx.setLineDash([8 / this.scale, 8 / this.scale]);
-        ctx.beginPath();
-        ctx.moveTo(party.x, party.y);
-        ctx.lineTo(target.x, target.y);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.restore();
-      }
-    }
+    // Couriers remain visible as moving parties, but intentionally have no map-wide origin-to-destination connector.
+    // The martial register dispatches many riders from Valedorn at once; drawing each as a straight chord creates a false starburst.
 
     // 9C. Live Strategic Lens Overlays: Road-Following War-Front Arcs, Graph Supply Corridors, Revolt Warnings
     if (this.lens === 'wars_occupation') {
