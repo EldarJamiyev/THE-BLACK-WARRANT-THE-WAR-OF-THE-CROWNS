@@ -120,7 +120,8 @@ test('Phase 6.8: Candlelit Sovereign Parley Stage preserves 7-axis gauges and wa
     interjection: null
   }, 'sovereign_law', ['We hold the Compact by law and by watch.'], null, { sim });
   assert.match(html, /artisan-parley-stage/, 'Parley stage uses candlelit artisan frame');
-  assert.match(html, /data-testid="ai-mode-badge"/, 'Parley visibly identifies its active AI mode');  assert.match(html, /id="parleyQuickModelSelect"/, 'Parley renders the selector wired to the delegated change handler');
+  assert.match(html, /data-testid="ai-mode-badge"/, 'Parley visibly identifies its active AI mode');
+  assert.match(html, /id="parleyQuickModelSelect"/, 'Parley renders the selector wired to the delegated change handler');
   assert.match(html, /data-testid="parley-quick-model-switcher"/, 'Quick model selector has a testable wrapper');
   assert.match(html, /aria-label="Quick Parley AI model"/, 'Quick model selector is accessible');
   assert.match(html, /OFFLINE FALLBACK|LIVE (?:LOCAL|OLLAMA|OPENROUTER|GEMINI|GROQ|MISTRAL|ANTHROPIC|CUSTOM|CLOUD|OPENAI_COMPAT)/i,

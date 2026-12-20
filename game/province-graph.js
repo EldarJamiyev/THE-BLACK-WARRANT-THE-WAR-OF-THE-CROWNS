@@ -446,9 +446,17 @@ export class ProvinceGraph {
 
     // Road condition penalty (100 = pristine, 20 = heavily damaged -> up to 1.65x cost)
     const ek = edgeKey(edge.from, edge.target || edge.to);
-    const cond = roadConditions && typeof roadConditions[ek] === 'number'
-      ? Math.max(15, Math.min(100, roadConditions[ek]))
+    const storedRoadCondition = roadConditions && typeof roadConditions[ek] === 'number'
+      ? roadConditions[ek]
       : (edge.roadCondition ?? 100);
+    // World expansion stores sparse wear as a 0.65–1.0 fraction; static edge data
+    // and older saves may use a 15–100 percentage. Normalize both to one scale.
+    const roadConditionPct = storedRoadCondition >= 0 && storedRoadCondition <= 1
+      ? storedRoadCondition * 100
+      : storedRoadCondition;
+    const cond = Number.isFinite(roadConditionPct)
+      ? Math.max(15, Math.min(100, roadConditionPct))
+      : 100;
     const damageMult = 1.0 + ((100 - cond) / 100) * 0.65;
 
     // Route congestion penalty if multiple forces crowd a narrow pass/road
