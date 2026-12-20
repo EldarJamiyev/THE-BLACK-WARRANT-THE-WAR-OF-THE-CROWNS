@@ -105,6 +105,8 @@ test('character dossier renders the selected character literary tensions and ind
       assert.ok(html.includes(escapeForHTML(item)), 'missing complete ' + field + ' entry: ' + item);
     }
   }
+  assert.match(html, /data-testid="dossier-biographical-narrative"/);
+  assert.match(html, /Expanded Biographical Narrative/);
   assert.match(html, /data-testid="dossier-expanded-literary-record"/);
   assert.match(html, /data-testid="dossier-manuscript-index"/);
   assert.match(html, /data-action="read-dossier-manuscript"/);
@@ -122,6 +124,7 @@ test('short individual biographies expose the full literary dossier and manuscri
   assert.match(html, /data-character-id="nella_reed"/);
   assert.match(html, /I\. Biography &amp; Personality/);
   assert.match(html, /Read the Complete Manuscript Archive/);
+  assert.match(html, /data-testid="dossier-biographical-narrative"/);
   assert.ok(html.includes(profile.expandedJourney.document));
   for (const item of profile.establishedAnchors) assert.ok(html.includes(item));
   for (const item of profile.arcStages) assert.ok(html.includes(item));
