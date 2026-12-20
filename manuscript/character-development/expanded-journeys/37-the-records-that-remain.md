@@ -309,7 +309,7 @@ It was a simple word, but Harlan wrote it slowly.
 ---
 
 
-### Interlude — The External Ledger's Limit
+### Interlude — Frost-Ledger Closure & Five Measures Audit
 #### Controlling viewpoint: Korvin Varga
 #### Location: a surveyed working room in the Broken Crown, Deep Reach
 
@@ -607,7 +607,7 @@ Odran closed the cabinet and kept the original packet sealed.
 
 ---
 
-## IX. Two Instruments on the Same Table  
+## IX. Standing Regency Writ & Command Continuity Drills  
 ### Controlling viewpoint: Aliya Jamiyeva  
 ### Locations: Blackthorne Keep, civil office and Black Banner Bastion
 
@@ -661,7 +661,7 @@ Serella sealed the corrected exercise copy, not the hypothetical date. She added
 
 ---
 
-## X. The Roll Before the Herald  
+## X. Muster Readiness Staged Gates — 24h / 72h / 7d  
 ### Controlling viewpoint: Aldwin Crowe  
 ### Locations: Black Banner Bastion, Blackthorne Keep; Frostgate muster court
 
