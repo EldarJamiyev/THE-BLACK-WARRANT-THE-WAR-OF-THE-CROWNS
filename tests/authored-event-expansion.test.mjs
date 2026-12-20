@@ -24,16 +24,16 @@ const EXPECTED_DOMAIN_COUNTS = Object.freeze({
   diplomatic: 63,
   social: 66,
   dynastic: 47,
-  personal: 59
+  personal: 62
 });
 
-test('authored expansion contains exactly 523 new entries and the complete 551-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 523);
-  assert.equal(DILEMMA_EVENTS.length, 551);
+test('authored expansion contains exactly 526 new entries and the complete 554-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 526);
+  assert.equal(DILEMMA_EVENTS.length, 554);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 523);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 33);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 99);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 526);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 34);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 102);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -70,10 +70,10 @@ test('every authored event has three meaningful options and real NPC consequence
   }
 });
 
-test('all thirty-three authored arcs have three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 33);
-  assert.equal(STORY_ARC_CHAINS.length, 37);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 37);
+test('all thirty-four authored arcs have three ordered stages with branch-specific prerequisites', () => {
+  assert.equal(AUTHORED_STORY_ARCS.length, 34);
+  assert.equal(STORY_ARC_CHAINS.length, 38);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 38);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -96,7 +96,7 @@ test('all thirty-three authored arcs have three ordered stages with branch-speci
 
 test('Toğrul restraint arc is a live three-stage chain with persistent loyalty and explicit command limits', () => {
   const chain = AUTHORED_STORY_ARCS.find(item => item.id === 'togrul_restraint_order');
-  assert.ok(chain, 'Toğrul must have a registered authored journey arc');
+  assert.ok(chain, "Toğrul's original restraint journey must remain registered");
   assert.equal(chain.stages.length, 3);
 
   const stages = chain.stages.map(id => DILEMMA_EVENTS.find(event => event.id === id));
@@ -211,7 +211,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 523 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 526 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
@@ -239,7 +239,7 @@ test('all 523 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 551, 'consequence profiles must not change the 551-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 554, 'consequence profiles must not change the 554-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
@@ -378,3 +378,29 @@ test('Volume XXIX character and Elenora arcs have three branch-specific stages',
     assert.equal(stages[0].choices[0].effects.npcDelta.id, stages[0].choices[1].effects.npcDelta.id);
   }
 });
+
+test('Toğrul witness-consequence arc is branch-dependent and preserves his fixed loyalty', () => {
+  const arc = AUTHORED_STORY_ARCS.find(item => item.id === 'togrul_witness_consequence');
+  assert.ok(arc, 'Toğrul must have a second authored story arc about the consequences of intimidation');
+  assert.equal(arc.stages.length, 3);
+  const stages = arc.stages.map(id => DILEMMA_EVENTS.find(event => event.id === id));
+  assert.ok(stages.every(Boolean));
+  assert.deepEqual(stages.map(event => event.stage), [1, 2, 3]);
+  assert.deepEqual(stages.map(event => event.minDay), [217, 219, 221]);
+  assert.ok(stages.every(event => event.choices.every(choice => choice.effects.npcDelta.id === 'togrul_garamov')));
+  assert.ok(stages[1].requiresFlag.every(flag => flag.startsWith('flag_authored_togrul_witness_consequence_s1_')));
+  assert.ok(stages[2].requiresFlag.every(flag => flag.startsWith('flag_authored_togrul_witness_consequence_s2_')));
+
+  const sim = new GameSimulation({ seed: 20261220 });
+  const selected = stages[0].choices[2];
+  sim.state.politics.activeDilemma = stages[0];
+  sim.state.politics.resolvedEventIds = sim.state.politics.resolvedEventIds.filter(id => id !== stages[0].id);
+  const result = sim.enqueueCommand({ type: 'RESOLVE_DILEMMA', eventId: stages[0].id, choiceId: selected.id });
+  assert.equal(result.ok, true);
+  assert.equal(sim.state.politics.storyFlags[selected.setsFlag], true);
+  assert.equal(getDirectedRelationship(sim.state, 'togrul_garamov', 'eldar_garamov').loyalty, 100);
+  assert.equal(sim.state.npcMemories.togrul_garamov.loyalty, 100);
+  const followUp = resolveDynamicDilemmaEvent(stages[1], sim.state);
+  assert.ok(followUp.summary.includes(selected.label));
+});
+

@@ -230,3 +230,9 @@ The six views are distinct interpretations of ordinary court life, not omniscien
 ## Eldar combat history and duel evidence
 
 The [Eldar Garamov Combat and Duel Evidence Dossier](../../../docs/ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md) distinguishes the established Duel of the Seven Captains from the separate Widow's Notch battle and Greybridge supply operation. It keeps opponent identities, duel details and costs open where the canon does not provide them; draft NPC reactions are explicitly non-historical dialogue options.
+
+## Supplemental character expansion — Toğrul Garamov
+
+[Volume XXXVI — The Man Beyond the Black Thorn](./36-the-man-beyond-the-black-thorn.md) is a dedicated second expansion companion for Toğrul Garamov. It deepens ordinary Garamov family life, his distinct relationships with Serella and Aliya, his private fieldcraft and workshop interests, the psychological cost of intimidation, a non-combat Kael scene and a player-contingent uncle-nephew path with Darian. Its new three-stage witness-consequence arc is integrated through the existing authored event deck and participant-specific memory system. The journey registry routes this companion to Toğrul's dialogue guidance; it does not create a parallel quest or relationship system.
+
+The volume preserves Toğrul's 100/100 directed loyalty to Eldar, household-champion role, exclusion from the Black Banner and Domain-security totals, and the six established Toğrul–Kael sacrifices. It adds no new battle, troop total, command office, succession claim, or pre-campaign memory for a campaign-contingent scene.

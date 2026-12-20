@@ -314,7 +314,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
   }),
   togrul_garamov: freezeProfile({
     characterId:'togrul_garamov', name:'Toğrul Garamov', tier:'principal',
-    narrativeFunction:'Eldar’s younger full brother and House Garamov’s terrifying, physically pain-insensitive front-line personal champion: a blank-faced, nearly emotionless specialist in close assault, never a commander or claimant; Kael Draven is his unrelated brother by choice.',
+    narrativeFunction:'Eldar’s younger full brother and House Garamov’s terrifying, physically pain-insensitive household champion: a blank-faced and volatile close-assault specialist whose ordinary family life, intimidation costs and chosen brotherhood with Kael matter beyond his reputation; never a commander or claimant.',
     establishedAnchors:[
       'Four years younger than Eldar and twenty-eight on Campaign Day 1; younger brother of Eldar and Serella, son of Roderan and Elira.',
       'His official portrait is the existing Toğrul Garamov — The Black Thorn JPG in assets/art/characters; no substitute portrait is canonical.',
@@ -327,19 +327,28 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
       'His violent appetite and volatile traits remain real but never produce a smile, laugh, grin, or theatrical display; his face remains unreadable.',
       'His near-total emotional flatness conceals no supernatural ability; his loyalty and chosen brotherhood are expressed through exact, practical actions rather than visible warmth.',
       'His enormous physical capability is useful in close assault but carries costs in food, equipment, terrain, fatigue, recovery and mobility.',
-      'He wants no office or command, but must learn that being useful to Eldar sometimes means standing down rather than pursuing violence.'
+      'He wants no office or command, but must learn that being useful to Eldar sometimes means standing down rather than pursuing violence.',
+      'His reputation can make honest testimony harder to obtain; intimidation may produce silence, changed answers and long-lived fear rather than reliable information.',
+      'His independent identity grows through ordinary household routines, mountain fieldcraft and practical craft interests without creating a new office or command.',
+      'His absolute loyalty to Eldar does not erase personal judgement, ordinary preferences or the responsibility to recognise when his presence is counterproductive.'
     ],
     independentAims:[
       'Remain at Eldar’s side as a personal champion and front-line protector.',
       'Become a more controlled, reliable and technically complete warrior without losing his fierce temperament.',
-      'Protect the family’s safety without claiming their authority or making decisions that belong to Eldar.'
+      'Protect the family’s safety without claiming their authority or making decisions that belong to Eldar.',
+      'Maintain personal interests in mountain conditions, fieldcraft and the care of his own equipment without turning them into a survey or armorer office.',
+      'Be a reliable uncle to Darian when the player creates the opportunity, without treating the boy as a soldier.'
     ],
     dramaticQuestions:[
       'What does absolute loyalty mean when the person you obey orders you to spare an enemy?',
       'Can a man who delights in violence learn restraint without becoming a different person?',
       'How does a household interpret a man whose face never changes, even when his actions show loyalty?',
       'What does Toğrul’s chosen brotherhood with Kael mean when neither man uses warmth, praise, or emotional display?',
-      'Can Toğrul accept that Eldar’s duty to the Domain sometimes requires sending him away from the sovereign’s side?'
+      'Can Toğrul accept that Eldar’s duty to the Domain sometimes requires sending him away from the sovereign’s side?',
+      'What happens when Toğrul’s intimidating reputation causes a witness to change an answer and leaves the household with less reliable information?',
+      'Can he respect Serella’s precision and Aliya’s independent civil judgement without treating either as a challenge to Eldar?',
+      'What parts of his life would remain if no one needed him as a champion for a day?',
+      'Can Kael disagree with him plainly and remain his brother by choice without either man needing a speech of reconciliation?'
     ],
     privateVoiceLines:[
       'Tell me where you want me, brother. I will be there.',
@@ -354,7 +363,9 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
       'He has no physical pain sensation, but never ignore injury, blood loss, shock, exhaustion, impaired movement, or medical consequences.',
       'With Eldar, allow familiar brotherly shorthand, blunt affection and immediate obedience without turning every exchange into worship.',
       'With other people, show intimidation, impatience and sometimes crude humour, but allow earned respect and ordinary conversation.',
-      'Do not give him strategic monologues, diplomatic fluency or officer language he has not earned.'
+      'Do not give him strategic monologues, diplomatic fluency or officer language he has not earned.',
+      'In domestic scenes, let him be ordinary, impatient, dry and observant; do not turn every exchange into a threat or a security briefing.',
+      'When a witness is frightened, distinguish fear from guilt. His reputation is not evidence and his intuition is not proof.'
     ],
     canonBoundaries:[
       'Never give Toğrul inherent command authority, a sovereign title, independent faction leadership or ambition for Eldar’s throne.',
@@ -366,8 +377,8 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
       'Do not confuse Toğrul’s biological Garamov relationship to Eldar with his chosen, unrelated brotherhood with Kael Draven.',
       'The existing House succession order remains unchanged; Toğrul has no independent succession ambition and no legal amendment is implied.'
     ],
-    relationshipLenses: ["Develop Toğrul's brotherhood with Eldar and Serella, his practical relationship with Hadrik and his bounded coordination with Cedric without transferring command.","The 100/100 loyalty edge is Toğrul → Eldar only; he may question a tactic, but direct authenticated orders and the household-champion boundary remain binding.","Kael Draven is Toğrul's established brother by choice, neither blood nor adoptive kin. They are two emotionally flat, frightening men: Kael uses dry needling; Toğrul answers with silence or brief, unreadable words.","Their partnership is a distinct personal bond, not a shared office. Kael keeps his Black Banner assault command; Toğrul remains outside Banner membership with no command authority. Widow’s Notch is their first meeting; later shared operations and six defining sacrifices are recorded in the canonical relationship module."],
-    arcStages: ["Open with a family or training moment where Toğrul is not performing for soldiers and his younger-brother identity is visible.","Let physical confidence meet a limit in terrain, fatigue, equipment or a yielded training exchange; the problem is control, not a loss of his specialist skill.","Make him stop on Eldar's authenticated direct order, even while anger remains; show that loyalty does not erase his own judgement or temperament.","Show the next training or household interaction remembering the stop; keep his role outside Banner command and the troop totals."]
+    relationshipLenses: ["Develop Toğrul's brotherhood with Eldar and Serella, his practical relationship with Hadrik and his bounded coordination with Cedric without transferring command.","The 100/100 loyalty edge is Toğrul → Eldar only; he may question a tactic, but direct authenticated orders and the household-champion boundary remain binding.","Kael Draven is Toğrul's established brother by choice, neither blood nor adoptive kin. They are two emotionally flat, frightening men: Kael uses dry needling; Toğrul answers with silence or brief, unreadable words.","Their partnership is a distinct personal bond, not a shared office. Kael keeps his Black Banner assault command; Toğrul remains outside Banner membership with no command authority. Widow’s Notch is their first meeting; later shared operations and six defining sacrifices are recorded in the canonical relationship module.","Serella is an elder sister with her own work and judgement; Aliya is an independent Grand Duchess whose civil authority is not subordinate to Toğrul.","Darian is a minor nephew, not a recruit. Any teaching memory is created only through a player-triggered scene and must remain practical, safe and non-military."],
+    arcStages: ["Open with a family or ordinary household moment where Toğrul is not performing for soldiers and his younger-brother identity is visible.","Let physical confidence meet a limit in terrain, fatigue, equipment or a yielded training exchange; the problem is control, not a loss of his specialist skill.","Make him stop on Eldar's authenticated direct order, even while anger remains; show that loyalty does not erase his own judgement or temperament.","Show the next training or household interaction remembering the stop; keep his role outside Banner command and the troop totals.","Let intimidation compromise the reliability of a witness account. The player decides how to protect testimony without treating fear as guilt.","Give Serella and Aliya separate, meaningful disagreements with him; neither is his commander or a substitute for Eldar.","Develop private practical work with Hadrik and time alone in the mountains without inventing a new office or survey.","Let Kael and Toğrul disagree after an established operation and leave the conversation unfinished without weakening their chosen brotherhood.","Offer Darian a player-contingent practical lesson that never turns him into a child soldier."]
   }),
   vane_garamov: freezeProfile({
     characterId:'vane_garamov', name:'Vane Garamov', tier:'principal_supporting',

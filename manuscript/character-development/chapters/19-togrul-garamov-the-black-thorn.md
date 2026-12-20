@@ -923,7 +923,7 @@ The Black Thorn was still a dangerous man. His temper had not vanished. His atta
 He left the weapon with the note and went to wash.
 
 
-## XIX. The man who stayed
+## XXVI. The man who stayed
 
 The first thing Toğrul remembered about Kael Draven was not his name. It was the sound of boots crossing wet stone from the parapet to the stair.
 
@@ -958,6 +958,10 @@ At Rill Ford, Kharven Sorn was already disarmed. Toğrul could have finished the
 During a later practice bout, Kael saw Toğrul shift away from the healing thigh and stopped his attack. Toğrul said the leg could carry him. Master Hadrik Stonehand ended the round and ordered another inspection. Kael had no authority to overrule Eldar or Hadrik, and he did not claim it. The exchange remained unfinished.
 
 The brotherhood had no ceremony. It was not formed by one duel, one rescue or a promise made before witnesses. By the time the campaign opened, each knew what the other would do when the task demanded it. Kael could needle him without expecting a smile. Toğrul could answer with silence without being mistaken for distance. They called each other brothers by choice. That was enough.
+
+## Supplemental second expansion
+
+The dedicated companion [The Man Beyond the Black Thorn](../expanded-journeys/36-the-man-beyond-the-black-thorn.md) extends Toğrul's ordinary family life, the consequences of intimidation, independent fieldcraft, Hadrik's workshop, player-contingent Darian scenes and the non-combat dimension of his chosen brotherhood with Kael. Its campaign opportunities are not pre-existing memories; the existing six sacrifices and chronology remain governed by the shared-history register.
 
 ## Continuity note
 
