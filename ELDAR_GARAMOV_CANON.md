@@ -17,6 +17,26 @@ His moral profile is principled rather than self-serving: honour, mercy, loyalty
 ## Grounded-world boundary
 Eldar is not supernatural, magical, immortal, omniscient, or exempt from causality. "Godlike" describes the awe, excellence, stature, and impact of the greatest conceivable human being. He remains subject to human biology, finite information, time, terrain, logistics, political law, uncertainty, and consequences. Challenges must come from worthy opposition, difficult trade-offs, incomplete information, scale, and moral cost—not from arbitrarily making Eldar incompetent or dishonourable.
 
+## Age-25 historical campaign — The Red Thaw of Frostgate
+
+The **Red Thaw of Frostgate**, formally recorded as **The War of the Broken Compact**, is an established pre-campaign event in Eldar's life at age twenty-five. It follows the separate Widow's Notch battle at age twenty-four and precedes the age-twenty-six winter-crossing decision. The complete companion account is [manuscript/eldar-garamov/red-thaw-of-frostgate.md](./manuscript/eldar-garamov/red-thaw-of-frostgate.md).
+
+### Binding facts and continuity
+
+- The aggressor is **King Orsovan**, ruler of an unnamed, unsurveyed Lesser Crown, leading a 14,000-person coalition assembled from allied lesser-crown contingents. This is a foreign coalition, not Garam's Imperial Army and not a new mapped empire or polity.
+- **King Rovan III is already King of Garam** at this point in Eldar's life. He remains King throughout and on Campaign Day 1. He did not order the invasion or the Whitebarrow and Gatewatch atrocities. Do not transfer Orsovan's actions to Rovan or invent a Garam succession crisis.
+- The coalition's vanguard massacred civilians at Whitebarrow and Gatewatch and deliberately destroyed Whitebarrow's communal winter granary. Do not invent a precise civilian death count.
+- Eldar invoked the Black Warrant as a bounded sovereign wartime directive to repel the invasion, protect civilians, preserve evidence, capture responsible commanders where possible and protect prisoners, wounded and surrendered combatants. It is not a blanket execution order.
+- The 14,000 invading coalition is recorded as 4,500 vanguard, 5,500 supporting host and 4,000 rear/logistics formation. These are components of one total, not extra formations.
+- The Black Banner deployment was 650 sworn members within its established 72-hour readiness ceiling, not an increase to the 1,000-sworn establishment. Eldar retained supreme command; Cedric Ravenshield remained second-in-command; Kael Draven retained the assault command.
+- The 400 Domain defenders were 270 Wardens/boundary personnel and 130 personnel drawn from existing fort garrisons. They were not 400 additional Wardens. Toğrul Garamov, age twenty-one, remained Eldar's household champion, outside both force totals and without command authority.
+- Torren Reed provided reconnaissance; Harlan Wycliffe managed provisions, stores and movement; Korvin Varga coordinated a limited external Deep Reach survey/intelligence/route-denial operation using verified passages only. The Deep Reach had no registered entrance inside the surveyed Domain. It did not create troops, command the Banner, provide a tunnel under Frostgate or bypass the closed frontier.
+- The campaign-wide invading-coalition accounting is 5,200 dead and 8,800 surrendered. Black Banner losses are 34 killed and 71 wounded. Domain defender deaths are 48. Do not infer a Domain wounded total or collapse these totals into a single battle.
+- Orsovan died in single combat while armed and actively resisting after refusing the opportunity to surrender. Eldar did not execute a prisoner.
+- Rovan's forces remained on the Garam side of the frontier to contain the foreign threat and protect ordinary imperial territory. No Garam imperial unit entered the Garamov Domain without Eldar's express permission. Rovan reaffirmed the existing Compact; he did not create, replace or amend it.
+- The Crown's restitution for Whitebarrow and Gatewatch is separate from Domain taxation, mining revenue and ordinary military accounts. The Whitebarrow Proceedings distinguish command responsibility from individual guilt.
+- This campaign is separate from Frostgate Relief (age eighteen), Widow's Notch (age twenty-four), the age-twenty-six winter-crossing error, Elira's death (age twenty-seven), Greybridge (age twenty-eight), the Siege of Frostwall and Shaft Nine. None of those events' fixed outcomes or casualties change.
+
 ## Toğrul Garamov — binding family and character canon
 
 **Toğrul Garamov, The Black Thorn, is Eldar’s younger full brother and the youngest of the three Garamov siblings.** Serella is four years older than Eldar; Toğrul is four years younger. The sibling order is Serella, Eldar, Toğrul. Grand Duke Roderan Garamov and Duchess Elira Garamov are the parents of all three. Cassian remains their cousin, not Toğrul’s brother.
