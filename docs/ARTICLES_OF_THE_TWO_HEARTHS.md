@@ -25,7 +25,7 @@ Mirelle remains Warden of Blackfen and retains her jurisdiction, property, title
 
 ### Article IV — Consent and refusal
 
-Aliya's consent and Mirelle's consent must be separately informed, explicit, uncoerced and recorded. Silence, courtesy, affection, political pressure, household duty or Eldar's sovereign authority cannot be interpreted as consent. Either woman may decline. A refusal ends the proposal without retaliation or loss of existing rights. Consent to the Articles is not consent to a particular dowry, residence, contract clause or ceremonial arrangement; those terms require their own agreement.
+Aliya's consent and Mirelle's consent must be separately informed, explicit, uncoerced and recorded. Each woman is asked in her own private Parley; the player cannot mark consent or refusal on her behalf. Only a clear first-line decision generated in that participant's own response is recorded with the response text, participant identity and campaign day. An undecided, ambiguous or failed Parley response leaves consent pending. Silence, courtesy, affection, political pressure, household duty or Eldar's sovereign authority cannot be interpreted as consent. Either woman may decline. A refusal ends the proposal without retaliation or loss of existing rights. Consent to the Articles is not consent to a particular dowry, residence, contract clause or ceremonial arrangement; those terms require their own agreement.
 
 ### Article V — State necessity
 
