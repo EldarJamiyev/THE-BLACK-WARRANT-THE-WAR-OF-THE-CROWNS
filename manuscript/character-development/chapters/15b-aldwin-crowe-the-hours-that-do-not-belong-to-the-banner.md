@@ -58,7 +58,7 @@ The object waiting on the bench in his quarters was not valuable.
 
 It was a small wooden box, plain enough to be overlooked, with a lid that no longer sat evenly. One corner had begun to separate from its joint. The hinge was sound, but the wood beside it had shifted, and the lid caught when he tried to close it. It had been made for practical use and had received practical treatment for as long as Aldwin had owned it.
 
-He had not acquired it as a keepsake. He did not remember who had first made it, and he would not invent a story simply because the object had remained in his possession. It held a few personal tools, spare cord, chalk and small things he preferred not to leave loose among the papers of his office.
+He had not acquired it as a keepsake. He knew little about its making. It had simply proved useful, and over time he had kept it. It held a few personal tools, spare cord, chalk and small things he preferred not to leave loose among the papers of his office.
 
 He had tried to repair it himself.
 
@@ -1246,7 +1246,7 @@ Aldwin looked at the bench. "I have work for tomorrow."
 
 The joiner returned to the tools. Aldwin did not ask for another lesson. He stood beside the bench and watched the last of the work being put away.
 
-There were parts of his life he had not examined. His family circumstances remained what the records made them: unestablished. His age remained unassigned in the dedicated biography. His earlier commissions had cost him positions, but the precise conversations and identities behind those losses did not become clearer merely because he now wished to understand himself better. He would not invent them.
+There were parts of his life he had not examined. The earlier commissions had cost him positions, but the precise conversations and identities behind those losses did not become clearer merely because he now wished to understand himself better. He would not make a cleaner story of them than his memory could support.
 
 He had, however, learned something about the present.
 
