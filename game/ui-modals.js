@@ -558,7 +558,22 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
               sections.push(`<div class="artisan-court-band-head"><span>${settlement.id === 'blackthorne_keep' ? 'Inner Circle &amp; House Garamov' : 'Sovereign Court &amp; Principals'}</span><em>${presence.innerCircle.length}</em></div><div class="artisan-court-grid">${presence.innerCircle.map(p => renderCourtCard(p)).join('')}</div>`);
             }
             if (presence.officersAndCourt.length) {
-              sections.push(`<div class="artisan-court-band-head"><span>Officers, Counsel &amp; Wardens</span><em>${presence.officersAndCourt.length}</em></div>${(presence.socialGroups || []).map(group => `<div class="artisan-court-band-head"><span>${esc(group.name)}</span><em>${group.memberIds.length} Members</em></div><p class="intel-note" style="margin:4px 8px 8px">${esc(group.description)}</p>`).join('')}<div class="artisan-court-grid">${presence.officersAndCourt.map(p => renderCourtCard(p)).join('')}</div>`);
+              const groupedMemberIds = new Set((presence.socialGroups || []).flatMap(group => {
+                const memberIds = new Set(group.memberIds || []);
+                return presence.officersAndCourt.filter(person => memberIds.has(person.id)).map(person => person.id);
+              }));
+              const groupSections = (presence.socialGroups || []).map(group => {
+                const memberIds = new Set(group.memberIds || []);
+                const members = presence.officersAndCourt.filter(person => memberIds.has(person.id));
+                if (!members.length) return '';
+                return `<section class="artisan-court-social-group" data-social-group-id="${esc(group.id)}">
+                  <div class="artisan-court-band-head"><span>${esc(group.name)}</span><em>${members.length} Present · ${memberIds.size} Members</em></div>
+                  <p class="intel-note" style="margin:4px 8px 8px">${esc(group.description)}</p>
+                  <div class="artisan-court-grid">${members.map(person => renderCourtCard(person)).join('')}</div>
+                </section>`;
+              }).join('');
+              const ungroupedOfficers = presence.officersAndCourt.filter(person => !groupedMemberIds.has(person.id));
+              sections.push(`<div class="artisan-court-band-head"><span>Officers, Counsel &amp; Wardens</span><em>${presence.officersAndCourt.length}</em></div>${groupSections}${ungroupedOfficers.length ? `<div class="artisan-court-grid">${ungroupedOfficers.map(person => renderCourtCard(person)).join('')}</div>` : ''}`);
             }
             if (presence.visiting.length) {
               sections.push(`<div class="artisan-court-band-head"><span>Visiting Envoys &amp; Guests</span><em>${presence.visiting.length}</em></div><div class="artisan-court-grid">${presence.visiting.map(p => renderCourtCard(p)).join('')}</div>`);
