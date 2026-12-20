@@ -215,7 +215,7 @@ test('Phase 6.12: All six Peak Six authored portraits retain raster gameplay fal
 });
 
 test('Phase 6.13: Every registered cognitive character resolves to an existing illustrated portrait asset', () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 138, 'The authoritative cognitive roster remains 137 characters');
+  assert.equal(ALL_COGNITIVE_NPCS.length, 138, 'The authoritative cognitive roster remains 138 characters');
   const unresolved = ALL_COGNITIVE_NPCS
     .filter(character => {
       const art = resolveCharacterIllustratedArt(character);
