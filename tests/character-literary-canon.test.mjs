@@ -130,6 +130,23 @@ test('short individual biographies expose the full literary dossier and manuscri
   for (const item of profile.arcStages) assert.ok(html.includes(item));
 });
 
+
+test('all 137 canonical and regional characters render their full biography and manuscript archive', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+  const cast = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
+  assert.equal(cast.length, 137);
+  for (const character of cast) {
+    const profile = getCharacterLiteraryProfile(character.id);
+    assert.ok(profile, 'missing literary profile: ' + character.id);
+    const html = renderCharacterDossierModalHTML(sim, character.id);
+    assert.match(html, new RegExp('data-character-id="' + character.id + '"'), 'missing dossier: ' + character.id);
+    assert.match(html, /data-testid="dossier-biographical-narrative"/, 'missing continuous biography: ' + character.id);
+    assert.match(html, /data-testid="dossier-expanded-literary-record"/, 'missing structured literary details: ' + character.id);
+    assert.match(html, /data-testid="dossier-manuscript-index"/, 'missing manuscript archive: ' + character.id);
+    assert.ok(html.includes(profile.expandedJourney.document), 'missing individual journey document: ' + character.id);
+  }
+});
+
 test('the in-game archive reader validates public source paths and escapes manuscript markup', () => {
   assert.equal(isAllowedDossierManuscriptPath('manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md'), true);
   assert.equal(isAllowedDossierManuscriptPath('docs/DEEP_REACH_EXPANSION.md'), true);
