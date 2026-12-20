@@ -10,6 +10,18 @@ import { audio } from '../game/audio.js';
 
 const ROOT = process.cwd();
 
+
+test('Courier deliveries stay on the map as parties without drawing the Valedorn starburst overlay', () => {
+  const renderer = fs.readFileSync(path.join(ROOT, 'game/map-renderer.js'), 'utf8');
+  const overlays = fs.readFileSync(path.join(ROOT, 'game/ui/atlas-overlays.js'), 'utf8');
+  const register = fs.readFileSync(path.join(ROOT, 'game/martial-register.js'), 'utf8');
+
+  assert.doesNotMatch(renderer, /showCourierOverlay/);
+  assert.doesNotMatch(overlays, /id:\s*'couriers'[\s\S]{0,100}Courier Routes/);
+  assert.match(renderer, /party\.archetype === 'courier'/, 'Courier parties must remain part of map entity rendering');
+  assert.match(register, /createInitialMartialRegisterCourierParties/, 'Courier delivery simulation must remain intact');
+});
+
 test('Phase 4.5.1 — Parchment Atlas Bezier control points strictly clamp perpendicular offset <= 0.14 * chordLength', () => {
   const cases = [
     { a: { x: 1000, y: 1000 }, b: { x: 1080, y: 1020 }, edge: { curveBend: 0.45, tier: 'minor' } },
