@@ -518,7 +518,11 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             (mirelleContract.status === 'drafted'
               ? '<p style="font-size:11px;color:var(--ink-muted);margin:6px 0">Final terms require three separate affirmative signatures. This draft transfers no coin, grain, title or jurisdiction.</p><div style="display:flex;flex-direction:column;gap:4px;font-size:11px"><label><input type="checkbox" id="twoHearthsSignEldar"> Eldar Garamov — final acceptance</label><label><input type="checkbox" id="twoHearthsSignAliya"> Grand Duchess Aliya — final acceptance</label><label><input type="checkbox" id="twoHearthsSignMirelle"> Lady Mirelle — final acceptance</label></div><button type="button" class="cmd-btn gold" data-action="ratify-two-hearths-contract" data-contract-id="' + esc(mirelleContract.id) + '" style="margin-top:6px">Ratify Three-Signature Contract</button>'
               : mirelleContract.status === 'ratified'
-                ? '<p style="font-size:11px;color:var(--emerald);margin:5px 0">Final contract signatures recorded. The wedding remains a separate action.</p>' + (articles.status === 'ratified' ? '<button type="button" class="cmd-btn gold" data-action="solemnize-two-hearths-marriage">Solemnize Second Marriage</button>' : '')
+                ? '<p style="font-size:11px;color:var(--emerald);margin:5px 0">Final contract signatures recorded. The wedding remains a separate action.</p>' + (articles.status === 'ratified'
+                  ? (['recognized', 'not_recognized', 'no_jurisdiction'].includes(articles.churchRecognition?.status)
+                    ? '<button type="button" class="cmd-btn gold" data-action="solemnize-two-hearths-marriage">Solemnize Second Marriage</button>'
+                    : '<small style="display:block;color:var(--gold-bright);margin-top:6px">Church recognition remains unresolved. The wedding is locked until the competent Church authority records its decision.</small>')
+                  : '')
                 : ''
             ) + '</div>'
           : articles.status === 'ratified'
