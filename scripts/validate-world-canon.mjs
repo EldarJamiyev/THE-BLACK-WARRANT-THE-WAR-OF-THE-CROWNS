@@ -2,15 +2,17 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { STORY_CARDS, POLITIES, CANON_CHARACTERS, CANON_SETTLEMENTS, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT } from "../game/canon-data.js";
-import { DYNASTIES_AND_HOUSES } from "../game/political-registry.js";
+import { DYNASTIES_AND_HOUSES, POLITICAL_ARCHIVE_CARDS } from "../game/political-registry.js";
+import { EVELYNE_MARCELL_STORYCARD_ONLY } from "../game/blackthorne-court-cast.js";
 import { ALL_COGNITIVE_NPCS } from "../game/npc-dossiers.js";
 import { getAuthoritativeCharacter, SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY } from "../game/npc-dossiers.js";
-import { DEEP_REACH_LAYERS, KORVIN_VARGA_CHARACTER, createInitialDeepReachState, validateDeepReachState } from "../game/deep-reach.js";
+import { DEEP_REACH_LAYERS, DEEP_REACH_WORK_ORGANIZATIONS, DEEP_REACH_CAMPAIGN_ARCS, KORVIN_VARGA_CHARACTER, createInitialDeepReachState, validateDeepReachState } from "../game/deep-reach.js";
 import { AUTONOMOUS_AGENT_PROFILES } from "../game/living-realm.js";
 import { INDEPENDENT_CAST_4 } from "../game/independent-cast.js";
 import { GREY_PENNON_COMPANY } from "../game/independent-companies.js";
 import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from "../game/world-gazetteer.js";
 import { getDefaultExpandedWorld, validateStrategicLocationGeography } from "../game/world-expansion.js";
+import { HISTORICAL_CAMPAIGN_REGISTER } from "../game/war-campaigns.js";
 import { sampleEdgeCurve } from "../game/province-graph.js";
 import {
   WORLD_WIDTH,
@@ -26,6 +28,36 @@ import {
 const read = p => fs.readFileSync(p, "utf8");
 const fail = m => { console.error("CANON VALIDATION FAILED: " + m); process.exit(1); };
 const pass = m => console.log("✓ " + m);
+
+const redThawRecord = HISTORICAL_CAMPAIGN_REGISTER.find(item => item.id === "historical_red_thaw_frostgate");
+if (!redThawRecord || redThawRecord.status !== "completed_pre_campaign") fail("Red Thaw must remain a completed pre-campaign historical record");
+const redThawOutcome = redThawRecord.outcome;
+if (redThawOutcome.enemyInitialStrength !== 14000 || redThawOutcome.enemyKilled + redThawOutcome.enemySurrendered !== redThawOutcome.enemyInitialStrength) fail("Red Thaw enemy return must reconcile to the 14,000-person coalition");
+if (redThawOutcome.blackBannerMobilized !== 650 || redThawOutcome.blackBannerKilled + redThawOutcome.blackBannerWounded + redThawOutcome.blackBannerNoKilledOrWoundedEntry !== 650) fail("Red Thaw Banner casualty return must reconcile to 650 mobilized Bannermen");
+if (redThawOutcome.domainDefendersMobilized !== 400 || redThawOutcome.domainDefendersKilled + redThawOutcome.domainDefendersNotRecordedKilled !== 400) fail("Red Thaw Domain-defender return must reconcile to 400 deployed defenders");
+if (redThawRecord.domainDefenderComposition.total !== 400 || redThawRecord.domainDefenderComposition.wardensAndBoundaryPatrols !== 270 || redThawRecord.domainDefenderComposition.fortGarrison !== 130) fail("Red Thaw Domain-defender composition must remain 270 Wardens/boundary + 130 fort garrison");
+if (redThawRecord.casualtyAccounting?.status !== "provisional_estimate" || redThawOutcome.domainWounded !== null || redThawOutcome.civilianCasualties !== null) fail("Red Thaw casualty estimates must remain provisional and unknown totals must remain null");
+if (redThawRecord.deepReachOperation?.name !== "Frost-Ledger Closure" || redThawRecord.deepReachOperation.commander !== "Korvin Varga" || !/External Deep Reach/.test(redThawRecord.deepReachOperation.scope)) fail("Korvin Varga's external Frost-Ledger Closure operation is missing or over-scoped");
+const redThawCorpus = [
+  read("manuscript/eldar-garamov/red-thaw-of-frostgate.md"),
+  read("manuscript/eldar-garamov/the-making-of-the-unconquered.md"),
+  read("ELDAR_GARAMOV_CANON.md"),
+  read("WORLD_ATLAS_SEVEN_EMPIRES.md"),
+  read("docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md"),
+  read("docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md"),
+  read("docs/ELDAR_GARAMOV_POLITICAL_LEGACY.md"),
+  read("game/chronicle-book.js"),
+  read("game/eldar-sovereign-canon.js"),
+  read("game/political-registry.js"),
+  read("game/world-gazetteer.js"),
+  read("game/ui/world-chronicle.js")
+].join("\n");
+if (redThawCorpus.includes("King Orsovan") || redThawCorpus.includes("Orsovan") || redThawCorpus.includes("king_orsovan")) fail("Superseded Orsovan antagonist remains in the Red Thaw canon");
+if (!redThawCorpus.includes("unnamed former King of Garam") || !redThawCorpus.includes("predecessor of King Rovan III")) fail("Red Thaw must identify Rovan III's unnamed predecessor as the former King antagonist");
+if (!redThawCorpus.includes("Frost-Ledger Closure") || !redThawCorpus.includes("Korvin Varga")) fail("Red Thaw's Korvin Varga / Frost-Ledger Closure narrative is missing");
+if (!redThawCorpus.includes("no registered entrance inside the surveyed Domain")) fail("Deep Reach must retain its no-registered-Domain-entrance constraint");
+if (!redThawCorpus.includes("King Rovan III") || !redThawCorpus.includes("Campaign Day 1")) fail("Rovan III's established royal title or campaign-opening chronology has been altered");
+pass("Age-25 Red Thaw predecessor identity, external Deep Reach operation and provisional force/casualty reconciliations are enforced");
 
 const cards = STORY_CARDS;
 const eldar = (await import('../game/canon-data.js')).CANON_CHARACTERS.find(c => c.id === 'eldar_garamov');
@@ -258,14 +290,32 @@ const deepReachInitial = createInitialDeepReachState();
 const deepReachCheck = validateDeepReachState(deepReachInitial);
 if (DEEP_REACH_LAYERS.length !== 5 || DEEP_REACH_LAYERS.reduce((sum, layer) => sum + layer.areaEquivalentKm2, 0) !== 91200) fail("Deep Reach must retain five strata totaling exactly 91,200 km² network-equivalent.");
 if (!deepReachCheck.valid) fail("Deep Reach opening-state invariants failed: " + deepReachCheck.errors.join("; "));
-if (KORVIN_VARGA_CHARACTER.id !== "korvin_varga" || KORVIN_VARGA_CHARACTER.name !== "Korvin Varga" || KORVIN_VARGA_CHARACTER.title !== "The Frost-Ledger · Underworld Sovereign of the Deep Reach") fail("Korvin Varga's canonical identity or title is inconsistent.");
+if (KORVIN_VARGA_CHARACTER.id !== "korvin_varga" || KORVIN_VARGA_CHARACTER.name !== "Korvin Varga" || KORVIN_VARGA_CHARACTER.title !== "The Frost-Ledger · Steward of the Deep Reach") fail("Korvin Varga's canonical identity or title is inconsistent.");
 if (getAuthoritativeCharacter("korvin_varga")?.name !== "Korvin Varga") fail("Korvin Varga must resolve through the authoritative character lookup.");
 if (!SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY.korvin_varga?.hasCognitiveProfile) fail("Korvin Varga's supplemental cognitive capability is missing.");
+if (KORVIN_VARGA_CHARACTER.role !== "subsurface_steward") fail("Korvin must retain his bounded subsurface-steward role.");
+const deepReachForbiddenTerms = /criminal|smuggl|assassin|contract-violence|quiet knives|debt crews|underworld/i;
+const deepReachDefinitions = JSON.stringify({
+  layers: DEEP_REACH_LAYERS,
+  workOrganizations: DEEP_REACH_WORK_ORGANIZATIONS,
+  campaignArcs: DEEP_REACH_CAMPAIGN_ARCS,
+  steward: KORVIN_VARGA_CHARACTER
+});
+if (deepReachForbiddenTerms.test(deepReachDefinitions)) fail("Deep Reach runtime definitions must describe a lawful subsurface service, not criminal/underworld activity.");
+const deepReachArchive = POLITICAL_ARCHIVE_CARDS.filter(card => card.id.startsWith("pol_deep_reach_") || card.id === "pol_korvin_varga");
+if (deepReachArchive.length < 15 || deepReachForbiddenTerms.test(JSON.stringify(deepReachArchive))) fail("Deep Reach political archive is incomplete or retains criminal-underworld descriptions.");
+if (!DEEP_REACH_WORK_ORGANIZATIONS.some(item => item.id === "survey_wardens") || !DEEP_REACH_WORK_ORGANIZATIONS.some(item => item.id === "wage_crews")) fail("Deep Reach must retain lawful survey and contract work organizations.");
 if (ALL_COGNITIVE_NPCS.some(character => character.id === "korvin_varga")) fail("Korvin must remain supplemental and must not inflate the canonical cognitive roster.");
+if (EVELYNE_MARCELL_STORYCARD_ONLY.id !== "evelyne_marcell" || EVELYNE_MARCELL_STORYCARD_ONLY.storyCardOnly !== true) fail("Lady Evelyne Marcell must remain the separate story-card-only court figure.");
+if (CANON_CHARACTERS.some(character => character.id === "evelyne_marcell") || ALL_COGNITIVE_NPCS.some(character => character.id === "evelyne_marcell") || AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === "evelyne_marcell")) fail("Lady Evelyne Marcell must not inflate the main, cognitive or autonomous character rosters.");
+if (getAuthoritativeCharacter("evelyne_marcell")?.storyCardOnly !== true) fail("Lady Evelyne Marcell must resolve through the supplemental story-card lookup.");
+const evelyneCapabilities = SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY.evelyne_marcell;
+if (evelyneCapabilities?.isCanonical !== false || evelyneCapabilities?.hasCognitiveProfile !== false || evelyneCapabilities?.canFullParley !== false || evelyneCapabilities?.searchable !== true) fail("Lady Evelyne Marcell's story-card-only capability boundaries are inconsistent.");
+if (!POLITICAL_ARCHIVE_CARDS.some(card => card.id === "pol_evelyne_marcell")) fail("Lady Evelyne Marcell's supplemental archive card is missing.");
 
-if (CANON_CHARACTERS.length !== 107 || ALL_COGNITIVE_NPCS.length !== 119) fail("Expected 107 canonical characters and 119 unified cognitive profiles.");
-if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 119) fail("Unified cognitive character IDs must be unique.");
-if (AUTONOMOUS_AGENT_PROFILES.length !== 46 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 46) fail("Expected 46 unique autonomous Living Realm profiles.");
+if (CANON_CHARACTERS.length !== 125 || ALL_COGNITIVE_NPCS.length !== 137) fail("Expected 125 canonical characters and 137 unified cognitive profiles.");
+if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 137) fail("Unified cognitive character IDs must be unique.");
+if (AUTONOMOUS_AGENT_PROFILES.length !== 64 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 64) fail("Expected 64 unique autonomous Living Realm profiles.");
 if (INDEPENDENT_CAST_4.length !== 6 || new Set(INDEPENDENT_CAST_4.map(character => character.id)).size !== 6) fail("Expected six unique approved independent cast entries (legacy export name retained).");
 if (GREY_PENNON_COMPANY.commanderId !== "berric_kest" || GREY_PENNON_COMPANY.contractMusterOfficerId !== "deren_kaust" || GREY_PENNON_COMPANY.hasFixedStandingStrength !== false) fail("Grey Pennon command and no-fixed-strength canon must remain under Berric Kest.");
 if (Object.hasOwn(GREY_PENNON_COMPANY, "enrolledPersonnel")) fail("Grey Pennon must not receive an invented permanent headcount.");
