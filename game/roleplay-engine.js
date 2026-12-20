@@ -1312,7 +1312,10 @@ export class RoleplayEngine {
    * Generate a grounded tactical/political companion whisper anchored to active co-located companions.
    */
   askCoLocatedCompanionWhisper(targetCharId, topicHint = '') {
-    return this.getCompanionInterjection(targetCharId);
+    const counsel = this.getCompanionInterjection(targetCharId);
+    if (!counsel) return null;
+    const location = /\b(Frostgate|Blackfen|Veyrmark|Blackthorne)\b/i.exec(String(topicHint || ''))?.[1];
+    return location ? { ...counsel, note: 'Regarding ' + location + ': ' + counsel.note } : counsel;
 
   }
 
