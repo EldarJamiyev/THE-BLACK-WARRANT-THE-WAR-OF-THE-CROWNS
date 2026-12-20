@@ -33,7 +33,7 @@ The proposal must identify a concrete public interest that can be examined: for 
 
 ### Article VI — High Court registration
 
-The High Court must issue a docket, examine the evidence, verify both consents, hear the affected jurisdictions and record an explicit decision. Only an affirmative lawful registration moves the Articles from proposed to ratified. A contract may then be drafted and reviewed. The marriage itself remains a separate act and must be recorded only after the contract is validly concluded and all required recognition is resolved.
+The High Court must issue a docket, examine the evidence, verify both consents, hear the affected jurisdictions and record an explicit decision. Only an affirmative lawful registration moves the Articles from proposed to ratified. A contract may then be drafted and reviewed. The draft creates no dowry, grain transfer, property right or jurisdiction change. Its final terms require separate recorded acceptance by Eldar, Aliya and Mirelle; an unsigned draft is not binding. Only after the contract is explicitly ratified may the player choose a separate wedding action. The marriage itself remains a separate act and must be recorded only after the contract is validly concluded and all required recognition is resolved.
 
 ### Article VII — Succession and the Dynastic Register
 
