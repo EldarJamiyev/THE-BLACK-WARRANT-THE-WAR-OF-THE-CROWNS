@@ -539,7 +539,7 @@ export function recordTwoHearthsStateNecessity(simOrState, evidence) {
   const articles = ensureTwoHearthsState(dyn);
   const text = String(evidence || '').trim();
   if (text.length < 40) return { ok: false, message: 'Record a specific, verifiable state necessity of at least forty characters.' };
-  if (['ratified', 'solemnized'].includes(articles.status)) return { ok: false, message: 'Registered Articles cannot be rewritten through the proposal step.' };
+  if (['ratified', 'solemnized', 'declined'].includes(articles.status)) return { ok: false, message: articles.status === 'declined' ? 'A recorded refusal ends this proposal; a new lawful proposal requires a separately reviewed process.' : 'Registered Articles cannot be rewritten through the proposal step.' };
   articles.stateNecessity = { established: true, evidence: text, recordedDay: (state.meta?.totalDaysElapsed || 0) + 1 };
   articles.status = 'awaiting_consent';
   return { ok: true, articles, message: 'The public necessity is recorded for review; it does not compel either woman to consent.' };
@@ -551,6 +551,7 @@ export function recordTwoHearthsConsent(simOrState, participantId, granted, note
   const articles = ensureTwoHearthsState(dyn);
   if (!['aliya_jamiyeva', 'mirelle_ashcombe'].includes(participantId)) return { ok: false, message: 'Only Aliya or Mirelle may record their own consent.' };
   if (['ratified', 'solemnized'].includes(articles.status)) return { ok: false, message: 'Registered Articles require a lawful amendment or dissolution process.' };
+  if (articles.status === 'declined') return { ok: false, message: 'A recorded refusal ends this proposal; no later consent entry can overwrite it.' };
   if (!articles.stateNecessity?.established) return { ok: false, message: 'A state necessity must be recorded before asking for consent.' };
   articles.consent[participantId] = { status: granted === true ? 'granted' : 'declined', recordedDay: (state.meta?.totalDaysElapsed || 0) + 1, note: String(note || '').trim() };
   if (granted !== true) articles.status = 'declined';
