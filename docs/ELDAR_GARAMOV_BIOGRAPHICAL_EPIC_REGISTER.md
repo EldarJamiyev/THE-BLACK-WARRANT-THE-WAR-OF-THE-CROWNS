@@ -166,6 +166,18 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 93. **Frontier military implications — PARTIAL.** The track remains condemned and sealed; expand only from registered policy and operational consequences.
 94. **Eldar and survivors — PARTIAL.** His debt to fallen and wounded Bannermen is recorded. Specific survivor dialogues and later lives need source support.
 
+### Established age-25 campaign — The Red Thaw of Frostgate
+
+**ESTABLISHED / COMPLETE HISTORICAL CAMPAIGN.** This event belongs between Widow’s Notch at age twenty-four and the winter-crossing error at age twenty-six. The full companion narrative is [The Red Thaw of Frostgate](../manuscript/eldar-garamov/red-thaw-of-frostgate.md); the conflict remains a completed pre-campaign historical record, not a live Day 1 war.
+
+The unnamed former King of Garam, predecessor of King Rovan III, led a 14,000-person coalition of allied Lesser Crown contingents and contracted formations: 4,500 vanguard, 5,500 supporting host and 4,000 rear/logistics. He was no longer the reigning sovereign; Rovan III already ruled before Eldar’s age-twenty meeting. The former King’s personal name and the circumstances/date of the succession remain unspecified. The coalition was not Garam’s Imperial Army and adds no mapped polity or surveyed border. Its vanguard committed atrocities at Whitebarrow and Gatewatch and destroyed Whitebarrow’s communal winter granary; no exact civilian casualty total is established.
+
+Eldar invoked the Black Warrant against armed invading formations that continued to fight, while preserving surrender and custody protections for those who laid down their weapons. The provisional theatre return estimates 5,200 enemy dead and 8,800 surrendered, reconciling to 14,000. Of 650 mobilized Bannermen, 34 are provisionally recorded killed and 71 wounded, with 545 not entered as killed or wounded in the estimate. The 650 were drawn from the existing 1,000-sworn establishment. The 400 Domain defenders were drawn from the existing 700-person security establishment: 270 Wardens/boundary personnel and 130 existing fort-garrison personnel. Of those 400, 48 are provisionally recorded killed and 352 are not recorded killed; their wounded total remains unverified. These are provisional returns, not completed named-roll results.
+
+Eldar retained supreme command; Cedric Ravenshield remained second-in-command; Kael Draven led the assault; Torren Reed supplied reconnaissance; Harlan Wycliffe managed stores and civilian provisions; Korvin Varga directed the external Deep Reach **Frost-Ledger Closure**, limited to verified intelligence and denial of confirmed supply passages beyond the closed Domain frontier. The Deep Reach had no registered entrance inside the surveyed Domain, no complete map and no troops. Toğrul, age twenty-one, served separately as Eldar’s household champion and was excluded from all force and casualty totals. The former King died while armed and actively resisting after refusing to surrender. Restitution for Whitebarrow and Gatewatch was to be assessed against surviving administrations of participating allied Lesser Crown contingents, not paid by Rovan’s Garam treasury.
+
+Keep this campaign distinct from Frostgate Relief, Widow’s Notch, the Siege of Frostwall, Shaft Nine, the age-26 crossing error, Elira’s death at twenty-seven and Greybridge at twenty-eight. None of those events’ established causes, outcomes or casualty figures changes.
+
 ## 10. Ages 26–28 — failure, grief and responsibility
 
 95. **Original survey and route-transfer decision — ESTABLISHED / PARTIAL.** The best available survey and Eldar's route decision are established at a high level; exact survey wording remains open.

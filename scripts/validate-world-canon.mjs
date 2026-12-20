@@ -12,6 +12,7 @@ import { INDEPENDENT_CAST_4 } from "../game/independent-cast.js";
 import { GREY_PENNON_COMPANY } from "../game/independent-companies.js";
 import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from "../game/world-gazetteer.js";
 import { getDefaultExpandedWorld, validateStrategicLocationGeography } from "../game/world-expansion.js";
+import { HISTORICAL_CAMPAIGN_REGISTER } from "../game/war-campaigns.js";
 import { sampleEdgeCurve } from "../game/province-graph.js";
 import {
   WORLD_WIDTH,
@@ -27,6 +28,36 @@ import {
 const read = p => fs.readFileSync(p, "utf8");
 const fail = m => { console.error("CANON VALIDATION FAILED: " + m); process.exit(1); };
 const pass = m => console.log("✓ " + m);
+
+const redThawRecord = HISTORICAL_CAMPAIGN_REGISTER.find(item => item.id === "historical_red_thaw_frostgate");
+if (!redThawRecord || redThawRecord.status !== "completed_pre_campaign") fail("Red Thaw must remain a completed pre-campaign historical record");
+const redThawOutcome = redThawRecord.outcome;
+if (redThawOutcome.enemyInitialStrength !== 14000 || redThawOutcome.enemyKilled + redThawOutcome.enemySurrendered !== redThawOutcome.enemyInitialStrength) fail("Red Thaw enemy return must reconcile to the 14,000-person coalition");
+if (redThawOutcome.blackBannerMobilized !== 650 || redThawOutcome.blackBannerKilled + redThawOutcome.blackBannerWounded + redThawOutcome.blackBannerNoKilledOrWoundedEntry !== 650) fail("Red Thaw Banner casualty return must reconcile to 650 mobilized Bannermen");
+if (redThawOutcome.domainDefendersMobilized !== 400 || redThawOutcome.domainDefendersKilled + redThawOutcome.domainDefendersNotRecordedKilled !== 400) fail("Red Thaw Domain-defender return must reconcile to 400 deployed defenders");
+if (redThawRecord.domainDefenderComposition.total !== 400 || redThawRecord.domainDefenderComposition.wardensAndBoundaryPatrols !== 270 || redThawRecord.domainDefenderComposition.fortGarrison !== 130) fail("Red Thaw Domain-defender composition must remain 270 Wardens/boundary + 130 fort garrison");
+if (redThawRecord.casualtyAccounting?.status !== "provisional_estimate" || redThawOutcome.domainWounded !== null || redThawOutcome.civilianCasualties !== null) fail("Red Thaw casualty estimates must remain provisional and unknown totals must remain null");
+if (redThawRecord.deepReachOperation?.name !== "Frost-Ledger Closure" || redThawRecord.deepReachOperation.commander !== "Korvin Varga" || !/External Deep Reach/.test(redThawRecord.deepReachOperation.scope)) fail("Korvin Varga's external Frost-Ledger Closure operation is missing or over-scoped");
+const redThawCorpus = [
+  read("manuscript/eldar-garamov/red-thaw-of-frostgate.md"),
+  read("manuscript/eldar-garamov/the-making-of-the-unconquered.md"),
+  read("ELDAR_GARAMOV_CANON.md"),
+  read("WORLD_ATLAS_SEVEN_EMPIRES.md"),
+  read("docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md"),
+  read("docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md"),
+  read("docs/ELDAR_GARAMOV_POLITICAL_LEGACY.md"),
+  read("game/chronicle-book.js"),
+  read("game/eldar-sovereign-canon.js"),
+  read("game/political-registry.js"),
+  read("game/world-gazetteer.js"),
+  read("game/ui/world-chronicle.js")
+].join("\n");
+if (redThawCorpus.includes("King Orsovan") || redThawCorpus.includes("Orsovan") || redThawCorpus.includes("king_orsovan")) fail("Superseded Orsovan antagonist remains in the Red Thaw canon");
+if (!redThawCorpus.includes("unnamed former King of Garam") || !redThawCorpus.includes("predecessor of King Rovan III")) fail("Red Thaw must identify Rovan III's unnamed predecessor as the former King antagonist");
+if (!redThawCorpus.includes("Frost-Ledger Closure") || !redThawCorpus.includes("Korvin Varga")) fail("Red Thaw's Korvin Varga / Frost-Ledger Closure narrative is missing");
+if (!redThawCorpus.includes("no registered entrance inside the surveyed Domain")) fail("Deep Reach must retain its no-registered-Domain-entrance constraint");
+if (!redThawCorpus.includes("King Rovan III") || !redThawCorpus.includes("Campaign Day 1")) fail("Rovan III's established royal title or campaign-opening chronology has been altered");
+pass("Age-25 Red Thaw predecessor identity, external Deep Reach operation and provisional force/casualty reconciliations are enforced");
 
 const cards = STORY_CARDS;
 const eldar = (await import('../game/canon-data.js')).CANON_CHARACTERS.find(c => c.id === 'eldar_garamov');

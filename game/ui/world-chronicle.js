@@ -12,6 +12,7 @@
  */
 
 import { esc } from '../ui-chrome.js';
+import { HISTORICAL_CAMPAIGN_REGISTER } from '../war-campaigns.js';
 import { renderHeraldicBannerHTML } from '../heraldry.js';
 import {
   selectFilteredChronicle,
@@ -33,6 +34,46 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
   };
 
   const warCampaigns = Array.isArray(s.politics?.warCampaigns) ? s.politics.warCampaigns : [];
+  const historicalCampaignRecordsHTML = HISTORICAL_CAMPAIGN_REGISTER.length ? `
+    <details class="intel-collapsible" data-testid="historical-campaign-register" style="margin-bottom:10px">
+      <summary>
+        <span>Pre-Campaign Historical Conflicts (${HISTORICAL_CAMPAIGN_REGISTER.length})</span>
+        <span class="intel-meta-inline">Completed history · Not active wars</span>
+      </summary>
+      <div class="intel-collapsible-body">
+        ${HISTORICAL_CAMPAIGN_REGISTER.map(record => `
+          <section class="drawer-section" data-historical-campaign-id="${esc(record.id)}" style="margin:8px 0;padding:10px">
+            <div class="intel-row-title" style="align-items:flex-start">
+              <strong>${esc(record.name)}</strong>
+              <span class="intel-rel-tag intel-rel-confirmed">COMPLETED · PRE-CAMPAIGN</span>
+            </div>
+            <p class="intel-note" style="margin:5px 0">${esc(record.era)} · ${esc(record.theatre)}</p>
+            <p class="chronicle-entry-text" style="margin:5px 0">${esc(record.cause)}</p>
+            <div class="kv-row"><span>Belligerents</span><strong>${esc(record.belligerents.join(' · '))}</strong></div>
+            <div class="kv-row"><span>Command and witnesses</span><strong>${esc(record.leaders.join(' · '))}</strong></div>
+            <div class="kv-row"><span>Foreign coalition</span><strong>${esc(record.opposingForce)}</strong></div>
+            <div class="kv-row"><span>Domain deployment</span><strong>${esc(record.domainForce)}</strong></div>
+            <div class="kv-row"><span>Domain defender breakdown</span><strong>${record.domainDefenderComposition.wardensAndBoundaryPatrols} Wardens/boundary patrols + ${record.domainDefenderComposition.fortGarrison} fort-garrison personnel (${record.domainDefenderComposition.total} total)</strong></div>
+            <p class="intel-note" style="margin:6px 0">${esc(record.commandAndSupport)}</p>
+            <p class="intel-note" style="margin:6px 0">Deep Reach operation: <strong>${esc(record.deepReachOperation.name)}</strong> · Commander: ${esc(record.deepReachOperation.commander)} · ${esc(record.deepReachOperation.scope)} · ${esc(record.deepReachOperation.limits)}</p>
+            <div class="chronicle-causal-line">
+              <strong>Provisional historical accounting · Pending roll verification</strong>
+              <div>Enemy: ${record.outcome.enemyKilled.toLocaleString('en-US')} provisionally estimated dead + ${record.outcome.enemySurrendered.toLocaleString('en-US')} surrendered = ${record.outcome.enemyInitialStrength.toLocaleString('en-US')} original coalition.</div>
+              <div>Black Banner: ${record.outcome.blackBannerMobilized} mobilized = ${record.outcome.blackBannerKilled} provisionally killed + ${record.outcome.blackBannerWounded} wounded + ${record.outcome.blackBannerNoKilledOrWoundedEntry} without a killed-or-wounded entry in this estimate.</div>
+              <div>Domain defence: ${record.outcome.domainDefendersMobilized} deployed = ${record.outcome.domainDefendersKilled} provisionally killed + ${record.outcome.domainDefendersNotRecordedKilled} not recorded killed; Domain wounded remain unverified. No exact civilian death total is established.</div>
+            </div>
+            <p class="chronicle-entry-text" style="margin:6px 0">${esc(record.politicalSettlement)}</p>
+            <div class="chronicle-causal-line">
+              <strong>Continuity boundaries</strong>
+              ${record.continuity.map(item => `<div>• ${esc(item)}</div>`).join('')}
+            </div>
+            <p class="intel-note" style="margin:6px 0">Full narrative: <span class="tabular">${esc(record.sourcePath)}</span></p>
+          </section>
+        `).join('')}
+      </div>
+    </details>
+  ` : '';
+
   const campaignRecordsHTML = warCampaigns.length ? `
     <details class="intel-collapsible" open data-testid="war-campaign-register" style="margin-bottom:10px">
       <summary>
@@ -150,6 +191,7 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
       </div>
     ` : ''}
 
+    ${historicalCampaignRecordsHTML}
     ${campaignRecordsHTML}
 
     ${causalChains.length ? `

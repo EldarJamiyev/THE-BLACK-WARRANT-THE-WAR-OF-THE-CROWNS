@@ -389,7 +389,7 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Communal Granary, Seed-Grain Register",
     "canonStatus": "CANON-PROMOTED",
-    "description": "Whitebarrow (Terrace of Seed) — Village in Frostgate Reach. Pop 1,080, Garrison 25. Communal Granary, Seed-Grain Register."
+    "description": "Whitebarrow (Terrace of Seed) — Village in Frostgate Reach. Pop 1,080, Garrison 25. Communal Granary, Seed-Grain Register. During the Red Thaw of Frostgate (Eldar age 25), the former King’s coalition vanguard massacred civilians and destroyed the communal winter granary; reconstruction and restitution assessed against surviving administrations of participating allied Lesser Crown contingents were separately recorded, not charged to Rovan’s Garam treasury. Population, garrison and current infrastructure remain the Campaign Day 1 register, not an immediate post-war count."
   },
   {
     "id": "wolfcross",
