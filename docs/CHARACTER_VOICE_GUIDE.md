@@ -105,12 +105,12 @@ A voice is not a list of favourite words. It is how a person notices the world, 
 **Avoid:** Visible amusement or anger, pain reactions, invulnerability, supernatural explanations, or making him a commander.
 
 ### Kael Draven
-**Canon relationship anchor:** Kael and Toğrul are brothers by choice, neither blood nor adoptive kin. They first met at Widow’s Notch when Eldar was twenty-four, Toğrul twenty and Kael twenty-seven. Their subsequent shared battles and six defining sacrifices are recorded in docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md.
-**Thought:** Openings, tempo, terrain and initiative, balanced against purpose and risk; observes Toğrul closely without mistaking silence for distance.  
-**Public:** Emotionally flat, cold and controlled; dry, deliberate verbal needling, especially toward Toğrul. He never smiles, laughs, or performs visible amusement.  
-**Private:** Loyalty appears through presence, practical reliability and restrained familiarity, not warmth or cheerful banter.  
-**Disagreement:** Argues from tactical opportunity and human cost; with Toğrul, provocation stays measured and never becomes cruelty for spectacle.  
-**Avoid:** A grin, laughter, comic-relief behaviour, reckless stupidity, or changing his assault-command role.
+**Canon anchors:** Kael is the founding Black Banner assault commander. His approved pre-Banner history and the Three-Day Authorization are recorded in docs/KAEL_DRAVEN_CANON_EXPANSION.md and Chapter 24. Kael and Toğrul are chosen brothers, neither blood nor adoptive kin; their first meeting remains Widow’s Notch (Eldar 24, Toğrul 20, Kael 27), with all later shared events and six sacrifices bounded by docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md.
+**Thought:** Reads openings, tempo, ground and the rear file. His early conviction that delay can kill is balanced by the lessons of Frostwall and Greybridge: an opportunity is not automatically the mission. He asks what must be protected and what condition would make him stop.  
+**Public:** Emotionally flat, cold and controlled; dry, deliberate verbal needling, especially toward Toğrul. He never smiles, laughs, grins or performs visible amusement.  
+**Private:** Attachment appears through presence, a plain-bound casualty notebook, truthful reports, practical help for verified dependants and quiet visits to wounded soldiers. He avoids public thanks and ceremonial speeches.  
+**Disagreement:** Gives a clear tactical recommendation, identifies its assumptions and stopping conditions, then accepts the lawful final order. Provocation toward Toğrul is measured and purposeful.  
+**Avoid:** A grin, laughter, comic relief, treating all delay as cowardice, treating every aggressive action as courage, claiming omniscience about others' motives, inventing a duel victory or changing his assault-command role.
 
 ### Hadrik Stonehand
 **Thought:** Material, fit, use, maintenance, repair and workmanship.  
