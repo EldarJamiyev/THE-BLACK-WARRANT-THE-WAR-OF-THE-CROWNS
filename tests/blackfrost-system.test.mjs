@@ -32,7 +32,6 @@ test('daily weather is deterministic, sector-specific, bounded and produces pers
     economy:{treasurySM:1000}, blackfrost:createInitialBlackfrostState(), alerts:[], worldEvents:[]
   });
   const a=makeRoot(), b=makeRoot();
-  const seeded=()=>0.93;
   tickBlackfrostDaily(a); tickBlackfrostDaily(b);
   assert.deepEqual(a.blackfrost.sectors,b.blackfrost.sectors);
   assert.equal(a.meta.rngCalls,37,'Blackfrost must not consume the main campaign random stream.');
