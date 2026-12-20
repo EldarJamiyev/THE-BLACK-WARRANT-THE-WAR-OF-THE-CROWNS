@@ -3490,6 +3490,7 @@ class BlackWarrantApp {
     btn.textContent = isSeat ? '◫ World Atlas' : '♜ Enter Seat';
     btn.classList.toggle('active', isSeat);
     btn.setAttribute('aria-pressed', isSeat ? 'true' : 'false');
+    btn.setAttribute('aria-label', isSeat ? 'Return to Realm Atlas' : 'Enter Sovereign Seat Blackthorne Keep');
     btn.title = isSeat
       ? 'Return to Realm Atlas preserving exact camera, zoom & selection [V]'
       : 'Enter permanent Sovereign Seat — Blackthorne Keep [V]';
