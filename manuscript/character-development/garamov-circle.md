@@ -97,22 +97,29 @@ Aliya's speech should be attentive to consequences and practical particulars. Sh
 
 ### Fixed identity
 
-Serella is Eldar's elder sister, four years older, and serves as Keeper of the Dynastic Register and House Adviser. She maintains authenticated Compact copies and chairs the Regency Council under the established registry. Her personality data currently gives her high ambition, cynicism and vigilance; those dimensions should be rendered as specific habits and history, not flattened into distrust.
+Serella is Eldar's elder sister, four years older, and serves as Keeper of the Dynastic Register and House Adviser. She maintains authenticated Compact copies and chairs the Regency Council under the established registry. She remains the established House heir. Her high ambition, vigilance and exacting judgment must be expressed through specific choices and habits, not flattened into distrust or a cold-machine personality.
 
 ### Dramatic engine
 
-Serella understands continuity as a living obligation. A record can preserve justice, but it can also be used selectively. A succession rule can protect a house, but it can also become a weapon in a family dispute. Her work is to preserve the difference.
+Serella understands continuity as a living obligation, but she is not the Register's human embodiment. She is a woman whose life has been shaped by being the eldest daughter, by the deaths of her parents, by watching her brothers assume dangerous responsibilities and by learning to protect a private identity alongside public duty. She wants her work to matter, but she also wants to be wanted when she has nothing to offer.
 
-### Scene agenda
+Her tension is not duty versus family in a simplistic sense. She loves the House and chooses to serve it. The conflict is the quiet cost of becoming indispensable: people can remember her office more readily than her interests, and she sometimes has to remind herself that a free afternoon, a friendship, music, a book or a private affection is not an institutional failure.
 
-1. Childhood scenes showing how she and Eldar learned differently in the same household.
-2. A scene where she detects a discrepancy in a record and must distinguish error, negligence, ambiguity and deliberate alteration.
-3. A council scene where she states a position Eldar does not initially share and argues from documents and precedent.
-4. A scene with Aliya in which both women exercise their own authority rather than competing over the same role.
-5. A private scene with Cassian in which their family history complicates her assessment of his political contacts.
-6. An aftermath scene in which a correct record protects someone who may not like Serella personally.
+### Scene agenda and completed second chapter
 
-Do not assign Serella an unsupported betrayal, secret conspiracy or automatic hostility to Aliya. Her complexity should arise from judgement, duty, family memory and independent ambition.
+[The Hours the Register Cannot Hold](./chapters/24-serella-the-hours-the-register-cannot-hold.md) is the second full-length viewpoint chapter. It complements [The Keeper of the Register](./chapters/02-serella-the-keeper-of-the-register.md) and develops the following scene families:
+
+1. Childhood as the eldest child without turning Serella into Eldar and Toğrul's second mother; distinct relationships with Roderan and Elira; grief and the lawful confirmation of Eldar's succession when she is twenty-four.
+2. Personal interests outside office: the existing Rose Garden, historical architecture, old plans, reading and private lap-harp practice; riding remains ordinary competent horsemanship, not a military command role.
+3. An unnamed past courtship connected to a scholarly household in Veyrmark. It ends because political expectations begin treating Serella's position as leverage, not because the other person is secretly villainous. No spouse, child, new House or succession alteration is created.
+4. Her choice to remain at Blackthorne during Elira's final illness, without turning that choice into a debt Eldar owes her or claiming it changed the illness's outcome.
+5. Her different experiences of waiting during the established Widow's Notch and Greybridge operations, with all existing events, injuries and figures unchanged.
+6. Ordinary sibling relationships with Eldar and Toğrul; private friendship with Aliya; respectful co-operation with Eveline and affection for Darian; trust and humour with Elowen and Ysabet.
+7. The Thornwell petition, where Serella protects proper recording and referral while the competent court—not Serella acting alone—decides the case.
+8. A source-limited report handled through the responsible offices, with Odran retaining intelligence verification and Serella retaining her evidentiary and constitutional remit.
+9. Cassian's genuine early family warmth and the limited unease Serella actually observes. She does not know his concealed surety debt, Severic Nhal correspondence or Veiled Court dealings at Campaign Day 1.
+
+Do not assign Serella an unsupported betrayal, secret conspiracy or automatic hostility to Aliya. Do not make her the civil regent, a judge by convenience, an intelligence officer or a commander. Her relationships must not erase the separate offices of Aliya, Odran, Elowen, Ysabet or Eldar.
 
 ## 4. Cassian Garamov — The Envoy with Veiled Court Ties
 

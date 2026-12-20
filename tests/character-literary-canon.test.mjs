@@ -13,6 +13,7 @@ import { STORY_CARDS } from '../game/canon-data.js';
 import { StoryCardBridge } from '../game/story-card-bridge.js';
 import { renderEntityChronicleHistoryHTML } from '../game/ui/chronicle-history.js';
 import { EXPANDED_CHARACTER_JOURNEY_IDS, getExpandedCharacterJourney } from '../game/character-journey-weave.js';
+import { PRINCIPAL_MEMORY_PROFILES } from '../game/persistent-npc-memory.js';
 
 test('literary profiles cover the named principal and major cast with explicit canon boundaries', () => {
   assert.ok(CHARACTER_LITERARY_PROFILE_IDS.length >= 15);
@@ -193,6 +194,30 @@ test('the in-game archive reader validates public source paths and escapes manus
   assert.match(reader, /Archive &lt;Title&gt;/);
   assert.match(reader, /data-action="close-dossier-manuscript"/);
   assert.match(reader, /<h2>Chapter<\/h2>/);
+});
+
+test('Serella dossier and persistent NPC memory include her full life beyond the Register', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+  const journey = getExpandedCharacterJourney('serella_garamov');
+  const document = 'manuscript/character-development/chapters/24-serella-the-hours-the-register-cannot-hold.md';
+  assert.equal(journey.biographicalManuscriptDocument, document);
+  assert.ok(existsSync(document));
+  const html = renderCharacterDossierModalHTML(sim, 'serella_garamov');
+  assert.ok(html.includes(document), 'Serella dossier must expose the second full-length manuscript');
+
+  const memory = PRINCIPAL_MEMORY_PROFILES.serella_garamov;
+  assert.ok(memory.establishedSphere.includes('personal_interests'));
+  assert.ok(memory.establishedSphere.includes('private_friendships'));
+  assert.ok(memory.hardKnowledgeBoundaries.includes('cassian_sealed_surety_debt'));
+  assert.ok(memory.hardKnowledgeBoundaries.includes('cassian_confidential_merchant_correspondence'));
+  const topics = memory.autobiographical.map(item => item.topic);
+  assert.ok(topics.includes('family_memory'));
+  assert.ok(topics.includes('personal_interests'));
+  assert.ok(topics.includes('private_friendships'));
+  const summaries = memory.autobiographical.map(item => item.summary).join(' ');
+  assert.match(summaries, /lap-harp/);
+  assert.match(summaries, /Darian/);
+  assert.match(summaries, /Silvercross/);
 });
 
 test('Vane literary profile respects the two established lessons and non-office role', () => {
