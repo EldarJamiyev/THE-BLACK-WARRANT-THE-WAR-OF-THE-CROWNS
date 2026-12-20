@@ -308,6 +308,59 @@ It was a simple word, but Harlan wrote it slowly.
 
 ---
 
+
+### Interlude — The External Ledger's Limit
+#### Controlling viewpoint: Korvin Varga
+#### Location: a surveyed working room in the Broken Crown, Deep Reach
+
+Korvin Varga read the Frost-Ledger Closure as he read every old work order: first for what it permitted, then for what it did not.
+
+The external passage had been verified. The supply transfer had been interrupted. The closure was successful against the passage the surveyors had actually confirmed. The record did not say that every nearby gallery had been mapped, that the two compartmentalised external approaches had been located on the surface, or that an entrance existed within the Garamov Domain.
+
+He placed a thin metal weight on the page so the edge would not lift in the damp air.
+
+Five strata were entered in the master index: the Broken Crown, the Black Flumes, the Sunken Veins, the Iron Veins and the Crownless Deep. The accumulated figure of 91,200 square kilometres described five overlapping network-equivalent layers, each measured against the Domain's 18,240-square-kilometre surface scale. It did not describe a single cavern floor. Approximately 3,400 kilometres of arterial galleries had been mapped. The map beyond them remained incomplete.
+
+One of the younger clerks had written *closed route to the surface* in a margin.
+
+Korvin crossed out *the surface*.
+
+"Why?" the clerk asked.
+
+"We closed a verified passage beyond the frontier. We did not close the entire surface."
+
+"But the operation was called the Frost-Ledger Closure."
+
+"The ledger is a title. It is not a licence to exaggerate the work."
+
+The clerk looked at the correction.
+
+"Then what should I write?"
+
+"Write the passage that was verified. Write the closure order. Write the date of that operation as established in the original campaign record. Write what remains unlocated. Do not turn the name of the operation into a map."
+
+Korvin opened the Five Measures register. Administration held the personnel rolls, service terms, accounts and adjudication. Mining held finite reserves, production quality and material accounting. Navigation held freight schedules, waterways, drainage and maintenance. Intelligence handled validation, source protection and information custody. Safety held facility access, emergency response and reviewable inspection. Five portfolios, each with a defined purpose. None was a second sovereign. None could order a surface force or issue a Banner deployment.
+
+The Great Survey's surface sheets were Harlan Wycliffe's custody. Fourteen district sheets, G-01 through G-14; 121 principal pillars, P-001 through P-121. Korvin knew the sheet identifiers because they appeared in the external comparison schedule. He did not possess the right to redraw them. Harlan's ledger could establish the surface boundary and its pillars; Korvin's ledger could establish a limited set of verified external works. Their agreement would be meaningful precisely because each kept its own evidence.
+
+A clerk brought a proposal to consolidate the external passage list with the surface survey.
+
+Korvin read the proposal and set it aside.
+
+"An index can refer to another record without absorbing it."
+
+"The same sovereign governs both."
+
+"The same sovereign does not make two separate maps into one map."
+
+"Would it not be more useful?"
+
+"It would be more convenient. Those are different things."
+
+He required the external list to retain its restricted classification and the survey reference to remain a cross-reference, not a plotted entrance. The two approaches that lacked coordinates remained labels. The Crownless Deep stayed the least understood stratum. No new passage was authorised, and the sealed Widow's Notch did not become a door because an old file mentioned the mountain.
+
+When he signed the correction, he did not think of himself as denying Harlan information. He was preventing a false certainty from travelling under the protection of a true name. The Frost-Ledger Closure had done what it was ordered to do. That was enough. It did not have to become larger in the retelling to justify the work.
+
 ## V. Iron, Fuel and the Thing That Arrives  
 ### Controlling viewpoint: Hadrik Stonehand  
 ### Locations: Ironvein Redoubt; Ironvein Forge Row; Deep Crown Mine; Coldflame Drift
