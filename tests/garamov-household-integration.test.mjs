@@ -323,9 +323,11 @@ test('Dynasty drawer renders live Two Hearths and Darian gameplay controls throu
   assert.match(html, /Church recognition remains unresolved/);
   assert.match(html, /data-action="ask-two-hearths-church-recognition"/, 'Aurelian IX must issue an explicit Church ruling through Parley');
   assert.doesNotMatch(html, /data-action="solemnize-two-hearths-marriage"/, 'the wedding action remains locked pending an authoritative Church decision');
-  assert.equal(recordTwoHearthsChurchRecognition(sim, 'recognized', 'The Church recognizes the Articles.').ok, false, 'Church recognition cannot be player-entered without the Pontiff-King source');
-  assert.equal(recordTwoHearthsChurchRecognition(sim, 'recognized', 'The Church of the First Light recognizes the Articles of the Two Hearths.', {
-    type: 'private_parley', authority: 'Pontiff-King Aurelian IX', participantId: 'aurelian_ix', decision: 'recognized'
+  assert.equal(recordTwoHearthsChurchRecognition(sim, { decision: 'recognized', note: 'An unsupported player-entered claim.' }).ok, false, 'Church recognition cannot be player-entered without Aurelian’s Parley source');
+  assert.equal(recordTwoHearthsChurchRecognition(sim, {
+    decision: 'recognized',
+    note: 'The Church of the First Light recognizes the Articles of the Two Hearths.',
+    source: { type: 'private_parley', authority: 'roleplay_engine', participantId: 'aurelian_ix', decision: 'RECOGNIZED' }
   }).ok, true);
   html = renderDrawerContent('dynasty', sim);
   assert.match(html, /Church ruling recorded: recognized/);
