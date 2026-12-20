@@ -128,10 +128,11 @@ export function classifyCourtFigure(person = {},context = {}) {
   else if (samePolity && (['ruler','monarch','sovereign','emperor','king'].includes(role) || titleSuggestsRuler)) sectionId = 'sovereign-seat';
   else if (id === 'halric_sorne' && (samePolity || person.polityId === 'garamov_domain')) sectionId = 'garamov-high-court';
   else if (BANNER_COMMAND.has(id) || BANNER_SPECIALIST.has(id) || BANNER_SENIOR.has(id) || BANNER_ADMIN.has(id) || role.startsWith('banner_')) sectionId = 'black-banner';
+  else if (STATE_GROUP[id]) sectionId = 'state-offices-counsel';
   else if (HOUSEHOLD_SERVICE.has(id) || role.startsWith('household_')
     || ['household_guard_captain','senior_household_attendant','household_companion'].includes(role)
     || /chief physician|resident physician|medical service/i.test(title)) sectionId = 'keep-service-inner-household';
-  else if (STATE_ROLES.has(role) || STATE_GROUP[id] || person.presenceStatus === 'local_authority') sectionId = 'state-offices-counsel';
+  else if (STATE_ROLES.has(role) || person.presenceStatus === 'local_authority') sectionId = 'state-offices-counsel';
   else if (['royal_court','royal_heir','claimant'].includes(role)) sectionId = 'grand-ducal-house';
   else sectionId = 'state-offices-counsel';
 
