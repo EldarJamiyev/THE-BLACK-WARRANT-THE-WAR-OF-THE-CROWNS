@@ -84,7 +84,7 @@ export const DEEP_REACH_FIVE_MEASURES = Object.freeze([
   { id: 'second_measure', title: 'The Second Measure', remit: 'Mining, mineral reserves, workshops, production quality and material accounting.' },
   { id: 'third_measure', title: 'The Third Measure', remit: 'Navigation, freight schedules, waterways, drainage and infrastructure maintenance.' },
   { id: 'fourth_measure', title: 'The Fourth Measure', remit: 'Intelligence validation, counterintelligence, source protection and information custody.' },
-  { id: 'fifth_measure', title: 'The Fifth Measure', remit: 'Internal security, contractor discipline, detention standards and emergency response.' }
+  { id: 'fifth_measure', title: 'The Fifth Measure', remit: 'Site safety, lawful facility access, emergency response and reviewable protection procedures.' }
 ]);
 
 export const DEEP_REACH_CASTES = Object.freeze([
@@ -94,7 +94,7 @@ export const DEEP_REACH_CASTES = Object.freeze([
   { id: 'black_flume_crews', name: 'The Black Flume Crews', function: 'Waterway maintenance, freight handling and controlled underground transport.' },
   { id: 'deepwrights', name: 'The Deepwrights', function: 'Engineers, miners, surveyors, repair crews and industrial specialists.' },
   { id: 'survey_wardens', name: 'The Survey Wardens', function: 'Trained route inspectors who verify passage condition, maintain restricted worksite access and record safety closures under Korvin’s delegated authority.' },
-  { id: 'iron_hands', name: 'The Iron Hands', function: 'Internal security, facility protection, lawful detention and enforcement of Korvin’s operating orders.' },
+  { id: 'iron_hands', name: 'The Iron Hands', function: 'Lawful facility protection, safety enforcement and emergency access control under Korvin’s delegated operating orders.' },
   { id: 'wage_crews', name: 'The Contract Crews', function: 'Skilled and general work teams engaged under recorded terms, transparent compensation, safe-work requirements and reviewable grievance procedures.' }
 ]);
 
