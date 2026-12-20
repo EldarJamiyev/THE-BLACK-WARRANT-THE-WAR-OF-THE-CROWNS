@@ -34,7 +34,7 @@ A chapter is registered as complete only when its current file exists on main, e
 | [23 — Ysabet Marlowe — The Silver Before Winter](./23-ysabet-marlowe-the-silver-before-winter.md) | Ysabet Marlowe | 11,654 | complete |
 | [24 — Serella Garamov — The Hours the Register Cannot Hold](./24-serella-the-hours-the-register-cannot-hold.md) | Serella Garamov | 13,465 | complete |
 
-**Current register total:** 25/25 files meet the 10,001-word minimum; **326,194** whitespace-delimited words across the 24 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 25/25 files meet the 10,001-word minimum; **326,194** whitespace-delimited words across the 25 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 ## Canon and editorial controls
 
