@@ -61,8 +61,8 @@ test('stale spatial writes are rejected and reclining requires private chambers'
 });
 
 test('recall does not invent a topic from movement alone', async () => {
-  assert.equal(isConversationRecallRequest('What were we discussing?'), false);
-  assert.equal(isConversationRecallRequest('What were we discussing before we moved?'), false);
+  assert.equal(isConversationRecallRequest('What were we discussing?'), true);
+  assert.equal(isConversationRecallRequest('What were we discussing before we moved?'), true);
   assert.equal(isConversationRecallRequest('What were we discussing about the court?'), true);
   assert.equal(hasPriorConversationTopic([{ speaker: 'Eldar', text: 'Come to the private chambers.' }]), false);
 });

@@ -82,7 +82,7 @@ export function resolveDialogueBoundary(previous, decision, requested) {
 }
 
 export function isConversationRecallRequest(text) {
-  return /\bwhat (?:were|had) we (?:been )?(?:talking|discussing|speaking) (?:about|of)\b/i.test(String(text || ''));
+  return /\bwhat (?:were|had) we (?:been )?(?:talking|discussing|speaking)(?:\s+(?:about|of|before)\b|\s*[?.!]|\s*$)/i.test(String(text || ''));
 }
 export function hasPriorConversationTopic(entries) {
   return (Array.isArray(entries) ? entries : []).some(entry => {
