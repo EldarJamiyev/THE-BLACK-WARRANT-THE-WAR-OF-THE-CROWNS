@@ -136,16 +136,77 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
   }),
   kael_draven: freezeProfile({
     characterId:'kael_draven', name:'Kael Draven', tier:'major',
-    narrativeFunction:'Emotionally flat, dryly provocative Black Banner assault commander whose tactical initiative must serve operational purpose and human cost; Toğrul’s unrelated brother by choice.',
-    establishedAnchors:['He is a senior martial figure in the Frostgate Watch/Black Banner command environment and retains his established assault-command office.','At Greybridge he proposed a glory-chase that Eldar rejected in favour of protecting the crossing.','He and Toğrul Garamov are established brothers by choice, neither blood nor adoptive kin. They first met at Widow’s Notch when Eldar was twenty-four, Toğrul twenty and Kael twenty-seven; the bond grew through later shared operations.','Toğrul remains Eldar’s younger biological brother and household champion, not a Black Banner member or commander.'],
-    centralTensions:['Opportunity can conflict with preserving the mission.','Courage is valuable when it serves a reason beyond reputation.','Restraint is not the same as hesitation.'],
-    independentAims:['Earn trust through field judgement.','Develop a command identity distinct from Cedric’s institutional stewardship.','Protect his people while retaining tactical imagination.'],
-    dramaticQuestions:['Can he value restraint without feeling diminished?','What does he owe the soldiers who follow his plans?'],
-    privateVoiceLines:['Courage that cannot be held in hand is another word for waste.','I know what a charge can win. I am learning to count what it can cost.','Toğrul is not my blood. He is my brother by choice. That is enough said.','I have tried every provocation. He has not once given me the satisfaction of a smile.'],
-    dialogueRules:['Keep his outward affect flat: no smiles, laughter, grins, or visible amusement.','Use dry, deliberate teasing and controlled provocation, especially with Toğrul; never turn him into cheerful comic relief.','Let him argue from terrain, timing and initiative in a cold, measured voice.'],
-    canonBoundaries:['Do not invent betrayal, death or appointment.','Preserve the Greybridge distinction between his proposal and Eldar’s decision.'],
-    relationshipLenses: ["Let Cedric challenge Kael's operational assumptions and Eldar's Greybridge decision remain a source of professional learning rather than personal humiliation.","Preserve initiative without treating speed as virtue; Greybridge's established proposal and outcome cannot be rewritten as betrayal or cowardice.","Develop Toğrul as Kael’s chosen brother, explicitly unrelated by blood or adoption. Their first meeting is established at Widow’s Notch; Greybridge, the lower Widow’s Wall relay, the High Beacon, Blackfang Ridge, the Frostgate switchback and Rill Ford supply later shared history. Their bond is ride-or-die but not sentimental: Kael needles him with dry precision while remaining emotionally flat.","Their distinct offices stay fixed: Kael is the Black Banner assault commander; Toğrul is Eldar’s household champion outside the Banner and has no command authority. Use the canonical history and sacrifice register; do not create extra dates, casualties or powers."],
-    arcStages: ["Open with a drill whose purpose is clear but whose rear file reveals an overlooked cost in the order.","Let Greybridge return as a professional question: the pursuit he proposed was defensible, but the crossing and people behind it mattered more to the chosen mission.","Make Kael argue for a new option while accounting for who bears the risk; initiative remains valuable only when it serves the mission.","Show a later officer acting on Kael's instruction, and let the result—not a speech—demonstrate whether his understanding has changed."]
+    narrativeFunction:'Emotionally flat founding Black Banner assault commander: a frontier-born professional whose instinct for decisive action is disciplined by mission purpose, honest reporting and responsibility for the soldiers who follow him; Toğrul’s unrelated brother by choice.',
+    establishedAnchors:[
+      'Kael was born to a minor frontier landholding family outside the Garamov Domain; the family\'s exact settlement, names, genealogy and his birth date remain unassigned.',
+      'Before the Black Banner, he served as a junior officer in a conventional northern Garam garrison. The Three-Day Authorization ended with a burned supply depot and nineteen garrison soldiers killed after a three-day delay; his approximately six-hour relief estimate was an opportunity, not a guaranteed outcome. He rejected a quiet promotion and resigned.',
+      'He served in the broader Garam frontier environment alongside or adjacent to Torvan Keld, whose shared hardship taught him the value and limits of endurance without a viable supply decision.',
+      'He was present in the military environment of the established, pre-Banner, undated Siege of Frostwall and witnessed Eldar prioritize the larger civilian settlement before reaching Frostwall Watch at dawn. No casualty total or new sponsor is added.',
+      'He joined during the Black Banner’s early formation, freely swore the Founding Oath and became its founding assault commander. His three-year age difference from Eldar is preserved at the Widow’s Notch anchor.',
+      'At Greybridge he proposed pursuit; Eldar declined it in favour of protecting the crossing. The established four-day operation, four escort/repair dead, nine wounded and Eldar’s three cracked ribs remain unchanged.',
+      'He and Toğrul Garamov are brothers by choice, neither blood nor adoptive kin. They first met at Widow’s Notch when Eldar was twenty-four, Toğrul twenty and Kael twenty-seven; all later shared actions and sacrifices remain in the canonical register.',
+      'The pre-campaign practice exchange with Ser Garrick Vane at Frostgate Outer Hall is not a formal duel and has no winner, injury or ranking result.'
+    ],
+    centralTensions:[
+      'The Three-Day Authorization taught him that avoidable hesitation can kill; Frostwall and Greybridge taught him that immediate action can also neglect the larger duty.',
+      'An opportunity is not an objective in itself. Speed, aggression and hardship are not proof that an action serves the mission.',
+      'He must preserve initiative while stating assumptions, supply needs, stopping conditions and the human cost before others carry his plan.',
+      'He wants the people entrusted to his command to return, yet cannot promise that every operation will spare them.'
+    ],
+    independentAims:[
+      'Keep the vanguard effective and bring the people entrusted to it home whenever the mission and conditions permit.',
+      'Preserve honest reporting, accurate casualty memory and an institution capable of learning from error.',
+      'Support verified dependants from his own lawful means without creating a public pension, treasury entitlement or new office.',
+      'Remain an exceptional assault commander without seeking sovereignty, political office, the Captain-General’s position or command over the whole Banner.'
+    ],
+    dramaticQuestions:[
+      'Can he preserve the courage to act quickly while accepting that responsibility sometimes requires him to hold, stop or leave an opportunity unused?',
+      'How does a commander remember the dead without using them to win an argument about an untested alternative?',
+      'Can he protect people without treating civil authority, medical judgement or logistics as subordinate to his impatience?'
+    ],
+    privateVoiceLines:[
+      'A six-hour estimate is not a guarantee. It is still a recommendation somebody must answer.',
+      'I know what a charge can win. I am learning to count what it can cost.',
+      'The first man through a breach is not the whole formation.',
+      'Toğrul is not my blood. He is my brother by choice. That is enough said.',
+      'A charge is only as sound as the ground the last man can still hold.'
+    ],
+    dialogueRules:[
+      'Keep his outward affect flat: no smiles, laughter, grins or visible amusement. When recommending an operation, state the objective, assumptions, supply needs and stopping conditions.',
+      'Use cold, precise speech and dry, controlled provocation, especially with Toğrul; never turn him into cheerful comic relief.',
+      'Let him argue from terrain, timing, objective, readiness, supply, the rear file and the conditions that would require an order to stop.',
+      'He can speak about his own Three-Day Authorization, Torvan, Frostwall and Greybridge, but other NPCs do not automatically know his private history.',
+      'A declined proposal is not betrayal. He makes a clear recommendation, then executes the lawful final order without theatrical resentment.'
+    ],
+    canonBoundaries:[
+      'Keep the Three-Day Authorization pre-Banner and undated. Preserve the three-day delay, nineteen conventional garrison dead, burned depot and approximately six-hour relief estimate; do not invent a guaranteed counterfactual victory, names, location, raiders or sponsor.',
+      'Keep the Siege of Frostwall undated, pre-Banner and separate from Frostgate Relief, Shaft Nine, Widow’s Notch and Greybridge. Do not add casualty figures or a new faction.',
+      'Preserve all existing Banner strength, readiness, company, command, casualty and battle records. Kael remains assault commander; Cedric remains Captain-General and second-in-command.',
+      'Do not change Kael’s existing personality values, combat profile, portrait, title, office, command responsibilities or relationship scores.',
+      'Preserve Toğrul’s exclusive 100/100 loyalty to Eldar and his exclusion from Banner and Domain-security totals; Kael cannot command him.',
+      'Do not create a second Captain’s Honest Report, a formal duel with Garrick, a Kael appearance in the Battle of Three Lanterns or an unapproved victory over a named champion.',
+      'Do not turn conditional Vael, Mahir, bribery, merchant, Academy or civilian-sledge scenarios into fixed pre-campaign history.',
+      'The Deep Reach remains a lawful engineering and logistics service, not a criminal network or military command.'
+    ],
+    relationshipLenses:[
+      "Let Cedric challenge Kael's operational assumptions while respecting Kael's independent tactical value. Their friction is professional, not personal hatred or command rivalry.",
+      "Preserve Eldar's Greybridge decision as a final command and Kael's proposal as a defensible alternative, not betrayal or cowardice. Kael must not claim to know Eldar's private thoughts.",
+      "Develop Toğrul as Kael’s chosen brother, explicitly unrelated by blood or adoption. Their first meeting is Widow’s Notch; the later shared actions and six sacrifices remain exactly as registered.",
+      "Keep Kael and Torvan Keld respectful: shared endurance and offensive initiative are distinct contributions, not a formal rivalry or contest.",
+      "The Frostgate practice exchange with Garrick Vane is a doctrinal contrast only. Do not assert a duel result, injury or ranking change.",
+      "Harlan supplies transport and supply facts; Elowen decides clinical fitness; Odran handles intelligence verification; Serella, Garran and Ysabet retain their respective records, household and treasury remits.",
+      "Aliya's civil authority is independent. The Standing Regency Writ must be validly active before any Writ-based civil action; Kael has no right to requisition civilian resources by rank."
+    ],
+    arcStages:[
+      "Begin with the modest frontier holding, practical household work and earned knighthood; show what he learned about equipment, stores, maintenance and the cost of service.",
+      "Show conventional northern service, Torvan Keld\'s shared hardship and the Three-Day Authorization. Do not turn the six-hour estimate into a guaranteed counterfactual.",
+      "Place Kael within the established pre-Banner Siege of Frostwall and let Eldar\'s choice complicate his belief that only immediate action is courageous.",
+      "Show his questions to Odran and Aldwin, his decision to join, and his free acceptance of the exact Founding Oath.",
+      "Preserve Widow’s Notch as the first Toğrul meeting and retain every later shared event; give the private casualty notebook a truthful, evidence-bounded purpose.",
+      "Let Greybridge remain the central lesson: maintain offensive imagination while understanding that protecting the crossing was the mission Eldar chose.",
+      "Show ordinary private habits, medical visits, accurate reports, verified help for dependants and distinct relationships with Cedric, Harlan, Elowen, Serella, Garran and Garrick.",
+      "Keep the Roderic Vael and Mahir Qadren conflicts, merchant approaches, Academy endowment and civilian requisition as conditional player-facing scenarios; never pre-author their outcomes."
+    ]
   }),
   hadrik_stonehand: freezeProfile({
     characterId:'hadrik_stonehand', name:'Hadrik Stonehand', tier:'major',
