@@ -1,5 +1,6 @@
 import http from 'node:http';
 import { normalizeDialogueHistory, buildDialogueIdentity } from './game/dialogue-runtime.js';
+import { NATURAL_DIALOGUE_GUIDANCE } from './game/dialogue-style.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -478,7 +479,8 @@ export function buildStructuredDialoguePrompts(packet = {}) {
 
   const system = [
     `You are roleplaying as ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in The Black Warrant: The War of the Crowns (dark, grounded medieval political strategy CRPG, zero magic).`,
-    'Respond naturally in character. Use concise dialogue or occasional scene-appropriate action. Avoid repetitive gestures and sensory descriptions. A request is not a completed action. Respect refusals and do not invent consent or relationship facts.',
+    NATURAL_DIALOGUE_GUIDANCE,
+    'A request is not a completed action. Do not invent consent or relationship facts.' ,
     'Recall only topics evidenced in the supplied conversation or memories. If no prior topic is recorded, say so. Never invent a discussion, agreement or event to fill a gap.',
     'ANTI-LOOP RULE: Never repeat phrasing, sentence structures, or opening actions already present in your recent turns above. Move the conversation and dramatic stakes forward every turn.',
     'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain (closed 565 km frontier, 1,000 sworn Black Banner, 200 central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. Never volunteer Lord Cassian\'s Veiled Court collusion unless directly confronted with evidence.',
@@ -1003,7 +1005,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
   if (geminiKey && preset !== 'mistral') {
     const geminiModelsRaw = ['gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-3.5-flash-lite'];
     if (requestedModel && /^gemini-/i.test(requestedModel)) geminiModelsRaw.unshift(requestedModel);
-    const geminiModels = prioritizeHealthy([...new Set(geminiModelsRaw)], m => `llm:gemini:${m}`, useCooldown && preset === 'auto');
+    const geminiModels = prioritizeHealthy(preset === 'gemini' && cfg.strictEndpoint && requestedModel ? [requestedModel] : [...new Set(geminiModelsRaw)], m => `llm:gemini:${m}`, useCooldown && preset === 'auto');
     for (const model of geminiModels) {
       try {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`;

@@ -75,3 +75,34 @@ test('narration cannot repeatedly move an unrecorded prop or actor', () => {
   assert.equal(validateSceneNarration('I set down my envoy seal.', scene, { kind: 'putdown', object: 'eveline_envoy_seal' }, null), null);
   assert.ok(validateSceneNarration('I walk to the hall.', scene, null, null));
 });
+
+import { casualOfflineReply, NATURAL_DIALOGUE_GUIDANCE } from '../game/dialogue-style.js';
+import { isIntimacyRequest } from '../game/dialogue-runtime.js';
+
+test('casual speech and discussion of sex are not treated as coercion', () => {
+  assert.equal(isIntimacyRequest('Sex is normal, bro.'), false);
+  assert.equal(isIntimacyRequest('Can we talk about sex?'), false);
+  assert.equal(isIntimacyRequest('Do you want sex?'), true);
+  assert.equal(casualOfflineReply({ speaker: { id: 'eveline_rosenthal', age: 31 }, playerPrompt: 'How are you baby?' }), "I'm all right, Eldar. How about you?");
+  assert.equal(casualOfflineReply({ speaker: { age: 13 }, playerPrompt: 'Can we talk about sex?' }), null);
+  assert.match(NATURAL_DIALOGUE_GUIDANCE, /contractions/);
+});
+
+import { polishNeutralDiscussion } from '../game/dialogue-style.js';
+import { synthesizeOfflineDialogue } from '../game/gemini-bridge.js';
+
+test('neutral adult discussion avoids lectures while preserving refusals', () => {
+  const speaker = { age: 31, id: 'eveline_rosenthal' };
+  const input = 'Can we talk about sex?';
+  assert.equal(polishNeutralDiscussion('We can talk, but keep it civil and within reason. What aspect did you want to discuss?', input, speaker), 'Sure. What did you have in mind?');
+  assert.equal(polishNeutralDiscussion("I'd rather not talk about it.", input, speaker), "I'd rather not talk about it.");
+  assert.equal(polishNeutralDiscussion('We can talk, but keep it civil and within reason.', input, { age: 13 }), 'We can talk, but keep it civil and within reason.');
+});
+
+test('offline personal dialogue does not expose hidden thoughts', () => {
+  const packet = { speaker: { id: 'eveline_rosenthal', age: 31, hiddenThought: 'PRIVATE_CANON_SENTINEL' },
+    playerPrompt: 'A personal question about your feelings', stanceId: 'private_candor',
+    relation: {}, canonSnippets: [], worldContext: { season: 'Winter', grainStoresT: 100, blackBannerReady: 200 } };
+  const result = synthesizeOfflineDialogue(packet);
+  assert.doesNotMatch(result.reply_text, /PRIVATE_CANON_SENTINEL|gilded ink/);
+});

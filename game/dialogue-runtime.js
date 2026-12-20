@@ -72,7 +72,12 @@ export function dialogueConceptTerms(text) {
 }
 
 export function isIntimacyRequest(text) {
-  return /\b(sex|sexual|intimacy|kiss|undress|pleasure|fuck|suck)\b/i.test(String(text || ''));
+  const value = String(text || '').trim();
+  if (/\b(?:talk|discuss|speak|conversation|question|thoughts?)\b[^.!?]{0,25}\b(?:sex|sexual|intimacy)\b/i.test(value)) return false;
+  if (/\b(?:sex|sexual|intimacy)\b/i.test(value)) {
+    return /^(?:sex|intimacy)[.!?]*$|\b(?:have|want|wish for|would you like|interested in|have some)\s+(?:to have\s+)?(?:sex|intimacy)\b/i.test(value);
+  }
+  return /\b(?:kiss|undress|pleasure|fuck|suck)\b/i.test(value);
 }
 export function resolveDialogueBoundary(previous, decision, requested) {
   if (!requested) return previous || null;

@@ -18,6 +18,7 @@ import { ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT, ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTE
 import { evaluateDiplomaticThresholds } from './npc-brain.js';
 import { buildCharacterCognitiveIdentity } from './npc-dossiers.js';
 import { formatCharacterLiteraryGuidance } from './character-literary-canon.js';
+import { NATURAL_DIALOGUE_GUIDANCE, casualOfflineReply } from './dialogue-style.js';
 import { getTogrulKaelPartnerReferenceReply } from './togrul-kael-brotherhood.js';
 import {
   getDirectedRelationship,
@@ -1239,6 +1240,14 @@ function resolveSpeakerArchetype(speaker = {}) {
  */
 export function synthesizeOfflineDialogue(packet) {
   const { speaker, relation, worldContext, stanceId, topicLabel, playerPrompt, baselineReply, canonSnippets, rpMode = 'say', variationSeed = 0 } = packet;
+  const casualReply = casualOfflineReply(packet);
+  if (casualReply) return {
+    source: 'offline_cognitive_engine', engineKind: 'deterministic_rule_engine', isLiveLLM: false,
+    isOfflineDeterministic: true, mode: 'OFFLINE_FALLBACK', provider: 'offline',
+    text: casualReply, reply: casualReply, reply_text: casualReply,
+    emotional_state: { primary: 'casual', intensity: 0.4 }, hidden_thought: '',
+    relationship_deltas: {}, memory_writes: [], proposed_actions: [], follow_up_hooks: []
+  };
   const name = speaker.name || 'The Envoy';
   const firstName = name.split(' ')[0];
   const p = speaker.personality || {};
@@ -1373,6 +1382,7 @@ export function synthesizeOfflineDialogue(packet) {
   let dResentment = 0;
 
   let line = '';
+  let concisePersonal = false;
   if (speaker.isLocalAuthority) {
     reactionIntent = 'local_steward_report';
     emotionPrimary = hasThreat ? 'guarded_compliance' : 'dutiful_candor';
@@ -1598,11 +1608,12 @@ export function synthesizeOfflineDialogue(packet) {
     };
     line = `${beat} "Valedorn counts four Elector hands before anyone wears Gold safely, Grand Duke. ${speaker.politicalGoal || speaker.publicStance} Watch ${speaker.rivalries || 'quiet rivals at court'} carefully—one misstep over ${v0} hands the initiative away before spring."`;
   } else if (hasPersonal || isActionOnly) {
-    emotionPrimary = p.mercy > 60 ? 'earnest' : 'candid';
-    intensity = 0.68;
-    dTrust += Number(relation?.trust ?? 50) >= 60 ? 3 : 2;
-    const personalVoiceLine = literaryProfile?.privateVoiceLines?.length ? pick(literaryProfile.privateVoiceLines) : '';
-    line = `${beat} "${isActionOnly ? 'I read your gesture plainly without scribes staring over my collar. ' : ''}Speaking openly past gilded ink: ${speaker.hiddenThought || speaker.publicStance} ${personalVoiceLine} What keeps me awake across ${season} is simple—${speaker.fears || `keeping ${v0} unbroken`}."`;
+    emotionPrimary = 'candid';
+    intensity = 0.55;
+    line = /\b(?:loyalty|loyal)\b/.test(low) && speaker.id === 'cedric_ravenshield'
+      ? "It means I'll tell you when I think you're wrong. I'd rather have that argument than let a bad decision stand."
+      : isActionOnly ? "I saw that. What do you need?" : "I'm listening. What's on your mind?";
+    concisePersonal = true;
   } else if (hasQuestion) {
     emotionPrimary = 'attentive';
     intensity = 0.60;
@@ -1728,7 +1739,7 @@ export function synthesizeOfflineDialogue(packet) {
     intensity = 0.2;
   }
 
-  const fullText = baselineReply
+  const fullText = concisePersonal ? line : baselineReply
     ? `${baselineReply} ${line}${continuityClause}${lifeContextClause}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`
     : `${line}${continuityClause}${lifeContextClause}${postureClause}${traitLens ? ` ${traitLens}` : ''}${seatAndPactClause}${uncertaintyClause}${memoryClause}`;
 
@@ -1818,7 +1829,7 @@ export async function generateCognitiveResponse(params) {
             body: JSON.stringify({
               model: status.model,
               messages: [
-                { role: 'system', content: [`You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}.`, packet.speaker.affectProfile ? `Affect canon: ${JSON.stringify(packet.speaker.affectProfile)}.` : '', packet.speaker.relationshipBond ? `Relationship canon: ${JSON.stringify(packet.speaker.relationshipBond)}. Preserve the explicit relationship facts; do not infer marriage or consent.` : '', packet.speaker.literaryProfile ? `Character-specific literary guidance: ${formatCharacterLiteraryGuidance(packet.speaker.literaryProfile)} Do not invent events, reveal protected knowledge, or override established canon.` : '', 'Reply naturally in character, using action only when useful. Return ONLY JSON with reply_text, emotional_state, hidden_thought, proposed_actions and optional physical_action ({kind: move|posture|pickup|putdown, object, posture, room}), boundary_decision (accepted, declined or undecided) and scene_update ({room, decision: accepted or declined}) for an explicitly requested room transition. Do not invent consent or completed actions. If proposing an action, command MUST be one of [ISSUE_DIPLOMATIC_PERMIT, REVOKE_DIPLOMATIC_PERMIT, MUSTER_BANNER, ORDER_GRAIN_IMPORT, COURT_ELECTOR, SET_ORDINANCE, RESPOND_TO_PACT, DISPATCH_TRADE_CONVOY, COMMISSION_CHANCERY_INQUIRY] with valid params (or [] if none).'].filter(Boolean).join(' ') },
+                { role: 'system', content: [NATURAL_DIALOGUE_GUIDANCE, `You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}.`, packet.speaker.affectProfile ? `Affect canon: ${JSON.stringify(packet.speaker.affectProfile)}.` : '', packet.speaker.relationshipBond ? `Relationship canon: ${JSON.stringify(packet.speaker.relationshipBond)}. Preserve the explicit relationship facts; do not infer marriage or consent.` : '', packet.speaker.literaryProfile ? `Character-specific literary guidance: ${formatCharacterLiteraryGuidance(packet.speaker.literaryProfile)} Do not invent events, reveal protected knowledge, or override established canon.` : '', 'Reply naturally in character, using action only when useful. Return ONLY JSON with reply_text, emotional_state, hidden_thought, proposed_actions and optional physical_action ({kind: move|posture|pickup|putdown, object, posture, room}), boundary_decision (accepted, declined or undecided) and scene_update ({room, decision: accepted or declined}) for an explicitly requested room transition. Do not invent consent or completed actions. If proposing an action, command MUST be one of [ISSUE_DIPLOMATIC_PERMIT, REVOKE_DIPLOMATIC_PERMIT, MUSTER_BANNER, ORDER_GRAIN_IMPORT, COURT_ELECTOR, SET_ORDINANCE, RESPOND_TO_PACT, DISPATCH_TRADE_CONVOY, COMMISSION_CHANCERY_INQUIRY] with valid params (or [] if none).'].filter(Boolean).join(' ') },
                 ...normalizeDialogueHistory(packet.relation?.shortTermTurns, packet.speaker.id),
                 { role: 'user', content: [ 'Character canon: ' + JSON.stringify(buildDialogueIdentity(packet.speaker)), packet.scene ? 'Current scene: ' + JSON.stringify(packet.scene) : '', packet.matureDialogue ? 'Adult consensual intimacy may be described in character. Respect age, kinship, consent and provider rules.' : 'Keep intimacy non-explicit.', packet.boundary ? 'Current boundary: ' + JSON.stringify(packet.boundary) : '', packet.canonFacts?.length ? 'Verified facts: ' + JSON.stringify(packet.canonFacts) : '', packet.relation?.recentMemories?.length ? 'Relevant memories: ' + JSON.stringify(packet.relation.recentMemories) : '', packet.canonSnippets?.length ? 'Verified context: ' + JSON.stringify(packet.canonSnippets) : '', packet.rewriteOf ? 'Rewrite without changing prior outcomes: ' + packet.rewriteOf : '', packet.playerPrompt || 'Continue.' ].filter(Boolean).join('\n') }
               ],

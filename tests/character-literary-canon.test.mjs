@@ -53,7 +53,8 @@ test('literary guidance reaches the actual cognitive packet and deterministic of
   assert.ok(formatCharacterLiteraryGuidance(packet.speaker.literaryProfile).includes(packet.speaker.literaryProfile.journeyGuidance));
   const reply = synthesizeOfflineDialogue(packet);
   assert.equal(reply.isOfflineDeterministic, true);
-  assert.ok(packet.speaker.literaryProfile.privateVoiceLines.some(line => reply.reply_text.includes(line)));
+  assert.match(reply.reply_text, /tell you when I think you're wrong/);
+  assert.ok(!packet.speaker.literaryProfile.privateVoiceLines.some(line => reply.reply_text.includes(line)));
 });
 
 test('Cassian literary guidance does not leak protected operational facts', () => {

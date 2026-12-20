@@ -7,6 +7,7 @@
  *   - Strict Anti-Loop Topic Registry: once a topic or evidence confrontation is resolved, it never repeats verbatim
  */
 
+import { polishNeutralDiscussion } from './dialogue-style.js';
 import { validateSceneNarration } from './dialogue-scene-validation.js';
 import { prepareDialogueSpace, projectDialogueSpace, parseSceneAction, applySceneAction, applyAcceptedInvitation, saveDialogueSpace } from './dialogue-space.js';
 import { isConversationRecallRequest, hasPriorConversationTopic, requestedDialogueRoom, isBlockedIntimacyRequest, validateDialogueContinuity, isIntimacyRequest, resolveDialogueBoundary } from './dialogue-runtime.js';
@@ -460,6 +461,7 @@ export class RoleplayEngine {
       };
     }
 
+    if (aiOut.reply_text) aiOut.reply_text = polishNeutralDiscussion(aiOut.reply_text, cleanText, character, aiOut);
     const facts = charId === 'eveline_rosenthal' || charId === 'darian_garamov' ? [{ name: 'Darian', age: this.brain.getCharacter('darian_garamov').age }] : [];
     const continuityError = validateDialogueContinuity(aiOut.reply_text || aiOut.text, facts, contextRecord.dialogueScene) || validateSceneNarration(aiOut.reply_text || aiOut.text, contextRecord.dialogueScene, aiOut.physical_action, aiOut.scene_update);
     if (continuityError) return { error: true, errorCode: 422, errorMessage: continuityError + '. Please retry the reply.' };

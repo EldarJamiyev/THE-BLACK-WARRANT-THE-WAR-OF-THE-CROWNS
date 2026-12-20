@@ -27,3 +27,11 @@ Use npm run dialogue:evaluate -- --input captured-runs.json for deterministic ch
 ## Regression checks
 
 Run npm test, npm run lint, npm run verify:3d, npm run release:check and npm run build. Tests cover scene routes, possession, separation, save/load, embedding similarity, history, refusal persistence and preview isolation.
+
+## Conversational style
+
+All live provider paths share guidance for short spoken sentences, contractions, idioms and relationship-appropriate register. Formal profile examples are characterization guidance. Adult discussions of sex should not trigger automatic lectures or refusals. A limited cleanup removes a generic civility warning from neutral adult discussion while preserving explicit refusals. The offline engine has concise everyday replies and no longer quotes hidden thoughts in its generic personal-dialogue branch.
+
+The live large-model sample produced two replies before a rate limit. Its second reply added an unnecessary civility warning, which motivated the targeted cleanup. The smaller Groq model was rate-limited and the Gemini attempt timed out. Offline play passed the casual greeting and neutral discussion checks. Live style quality still needs broader review after provider capacity returns.
+
+For a short live sample run node scripts/play-dialogue-live.mjs --live --large --short --output <file>. Provider requests may incur charges.
