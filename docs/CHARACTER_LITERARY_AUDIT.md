@@ -101,7 +101,7 @@ Scored strictly on what is **actually demonstrated** in completed manuscript pro
 | **Odran Voss** | 3 | 4 | 3 | 3 | 4 | 4 | 4 | 2 | 4 | 4 | **35/50** | Queued (`06-odran`, >= 10,001 words) |
 | **Lucien Veyne** | 3 | 4 | 3 | 4 | 4 | 3 | 4 | 2 | 4 | 3 | **34/50** | Queued (Principal Counsel Arc) |
 | **Aldwin Crowe** | 3 | 3 | 3 | 3 | 3 | 4 | 3 | 2 | 4 | 3 | **31/50** | Queued (`07-aldwin`, Black Banner Arc) |
-| **Kael Draven** | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 4 | 3 | **30/50** | Queued (Black Banner Officer Arc) |
+| **Kael Draven** | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 4 | 3 | **30/50** | Drafted: Chapter 24 (16,999 words); CI and editorial review pending |
 | **King Rovan III** | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 2 | 4 | 4 | **37/50** | Queued (`08-rovan`, Imperial Arc) |
 | **Queen Isolde Valemont** | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 2 | 4 | 4 | **36/50** | Queued (Valedorn Claimant Arc) |
 | **Emperor Darius Varkhan** | 3 | 4 | 3 | 3 | 4 | 4 | 4 | 3 | 4 | 4 | **36/50** | 3-Stage Customs Chain Live |
