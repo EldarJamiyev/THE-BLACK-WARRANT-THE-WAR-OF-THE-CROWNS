@@ -22,7 +22,7 @@ const HOUSEHOLD_CIRCLE = new Set(['beatrice_fenwick','nella_reed','ysoria_vale']
 const STATE_GROUP = Object.freeze({
   alistair_penrose:'great-offices',ysabet_marlowe:'great-offices',garran_holt:'great-offices',
   mathias_wrenford:'great-offices',malcolm_greymark:'great-offices',hugh_fenmere:'great-offices',
-  harlan_wycliffe:'great-offices',harkan_wycliffe:'great-offices',hadrik_stonehand:'great-offices',
+  harlan_wycliffe:'domain-logistics',hadrik_stonehand:'domain-wardens-frontier',
   lucien_veyne:'sovereign-council',odran_voss:'sovereign-council',eveline_rosenthal:'sovereign-council',
   aveline_dorr:'civic-guild-institutions',dorrik_vask:'civic-guild-institutions',
   mara_venn:'civic-guild-institutions',arven_talm:'civic-guild-institutions',
@@ -33,6 +33,8 @@ const STATE_GROUP = Object.freeze({
 const STATE_GROUPS = Object.freeze([
   {id:'great-offices',title:'The Great Offices'},
   {id:'sovereign-council',title:"The Sovereign's Council & Intelligence"},
+  {id:'domain-logistics',title:'Domain Logistics & Quartermaster Service'},
+  {id:'domain-wardens-frontier',title:'Frontier Wardens & Domain Security'},
   {id:'civic-guild-institutions',title:'Civic, Guild & Regional Institutions'},
   {id:'academy-professional-orders',title:'Academy & Professional Orders'},
   {id:'independent-contract-figures',title:'Independent Companies, Trade & Contracts'},
@@ -69,8 +71,15 @@ const STATE_ROLES = new Set([
 ]);
 const ORDER = Object.freeze({
   eldar_garamov:1,rovan_iii:2,aliya_jamiyeva:10,vane_garamov:20,serella_garamov:30,
-  cassian_garamov:40,togrul_garamov:50,cedric_ravenshield:10,aldwin_crowe:20,
-  kael_draven:30,tavian_rusk:40
+  cassian_garamov:40,togrul_garamov:50,
+  alistair_penrose:10,ysabet_marlowe:20,garran_holt:30,mathias_wrenford:40,malcolm_greymark:50,hugh_fenmere:60,
+  lucien_veyne:10,odran_voss:20,eveline_rosenthal:30,
+  cedric_ravenshield:10,aldwin_crowe:20,kael_draven:30,tavian_rusk:40,
+  roderic_vale:10,seraphine_ashford:20,oswin_fletcher:30,edric_stoneward:40,torren_reed:50,
+  garrick_morn:10,gareth_blackthorn:20,halric_voss:30,brynn_calder:40,
+  benedict_crownhall:10,corvin_steelwright:20,
+  roland_ashcombe:10,mistress_elowen:20,isolde_fenwick:30,tristan_valehart:40,
+  beatrice_fenwick:10,ysoria_vale:20,nella_reed:30
 });
 
 function groupIdFor(person,sectionId) {
