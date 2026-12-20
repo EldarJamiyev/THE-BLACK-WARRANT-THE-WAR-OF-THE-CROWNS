@@ -66,7 +66,7 @@ Torren Reed’s scouts watched the roads and ridges. They reported the distance 
 
 The Domain’s defenders evacuated surviving households from the exposed parts of Whitebarrow and Gatewatch where movement remained possible. Wounded people and children were given priority. The village’s remaining grain and seed were recorded before distribution. Harlan refused a proposal to destroy every exposed store. He separated civilian provisions from military caches, moved what could safely be moved, and denied the enemy access only where the store could not be protected. He knew that a defensive victory could still become a winter defeat if the Domain consumed its own seed.
 
-When the storm arrived, the vanguard was committed beyond the easiest point of withdrawal. Snow, ice and constricted roads prevented the foreign host from concentrating all its strength in one place. Frostgate Citadel’s established gateworks, the prepared defensive positions and controlled obstacles slowed the vanguard. The defenders did not claim that the mountain was impassable. They made each further movement costly and kept the rear formations from supporting the leading troops as quickly as their commanders expected.
+When the three-day northern storm arrived, the vanguard was committed beyond the easiest point of withdrawal. Snow, ice and constricted roads prevented the foreign host from concentrating all its strength in one place. Frostgate Citadel’s established gateworks, the prepared defensive positions and controlled obstacles slowed the vanguard. The defenders did not claim that the mountain was impassable. They made each further movement costly and kept the rear formations from supporting the leading troops as quickly as their commanders expected.
 
 ### V. The Frost-Ledger
 
