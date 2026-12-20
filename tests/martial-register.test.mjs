@@ -142,7 +142,11 @@ test('new campaigns register the document at Valedorn and dispatch physical cour
   assert.equal(summary.total, GAZETTEER_LOCATIONS.length);
   assert.ok(summary.delivered >= 2);
   assert.ok(summary.inTransit > 0);
-  assert.equal(summary.routeUnavailable, 0, 'every surveyed location must have a courier route or lawful Domain relay');
+  assert.equal(
+    summary.routeUnavailable,
+    0,
+    `Every surveyed location must have a courier route or lawful Domain relay. Unreachable: ${Object.values(register.deliveries).filter(item => item.status === 'route_unavailable').map(item => item.locationId).join(', ')}`
+  );
 });
 
 test('the martial register and its courier ledger survive save/load and old-save migration', () => {
