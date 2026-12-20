@@ -227,5 +227,6 @@ test('Darian family canon, supervised training and marriage guardrails remain co
   assert.equal(lesson.training.rogueryKnowledge, 86.5);
   assert.equal(lesson.training.blackBannerCandidate, false);
   assert.equal(lesson.training.blackBannerMember, false);
+  assert.equal(recordDarianTrainingSession(trainingState, 'horsemanship', 3).ok, false, 'Darian may not stack multiple lessons on one campaign day');
   assert.equal(recordDarianTrainingSession(trainingState, 'operative_infiltration', 4).ok, false);
 });
