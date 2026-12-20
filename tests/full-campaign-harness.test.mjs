@@ -861,7 +861,7 @@ function runCampaign(seed, policy) {
   }
   assert.equal(DILEMMA_EVENTS.length, 584, 'The authored event ecosystem must contain exactly 584 events.');
   assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 1752,
-    'The authored event ecosystem must contain exactly 1,662 options.');
+    'The authored event ecosystem must contain exactly 1,752 options.');
   assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 556);
   assert.equal(AUTHORED_STORY_ARCS.length, 44);
   assert.equal(STORY_ARC_CHAINS.length, 48);
