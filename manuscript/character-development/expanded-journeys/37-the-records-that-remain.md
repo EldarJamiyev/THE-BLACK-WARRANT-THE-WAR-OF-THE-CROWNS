@@ -830,7 +830,7 @@ Annual staple need is estimated at 5,800–6,800 tonnes. A normal local harvest 
 
 The established assets are **Widow's Notch Sealfort**, **Widow's Wall Tower**, **Widow's Shelf Post** and **Stone Widow Notch, P-116**. The nineteen-kilometre Widow's Notch Track is condemned, sealed and not lawful traffic. The existence of the Sealfort, the station and the pillar does not turn the old track into an open crossing.
 
-The age-twenty-four nine-hour defence, fourteen Wardens rescued, eleven Bannermen killed and twenty-two wounded remain fixed. Toğrul was in Eldar's separate household detail and was not enrolled in a Banner field company. The later forty-eight-hour Night Watch of Widow's Wall remains a separate event. The Domain Wardens Registry is not the same record as the Valedorn martial history of Ser Garrick Vane, the Unbent Lion. Do not confuse him with Vane Garamov, Garrick Morn or any Warden-roll identity.
+The age-twenty-four nine-hour defence, fourteen Wardens rescued, eleven Bannermen killed and twenty-two wounded remain fixed. Toğrul was in Eldar's separate household detail and was not enrolled in a Banner field company. The later forty-eight-hour Night Watch of Widow's Wall remains a separate event. The Domain Wardens Registry preserves the fourteen rescued Wardens and Sealfort duty record. Ser Garrick Vane, the Valedorn Unbent Lion, has a separate Three Lanterns record of refusing to endorse a sanitised official account; that testimony can be compared as an example of record integrity, but it is not a Widow's Notch Warden entry or evidence about the Sealfort attack. Do not confuse him with Vane Garamov, Eldar's paternal grandfather, or Garrick Morn, the Black Banner provost.
 
 ### Ironvein, its mines and quarries
 
