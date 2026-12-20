@@ -69,3 +69,16 @@ The four characters meet through one pressure system without becoming a single f
 Eldar can hear each of them without surrendering sovereign authority. Their offices remain independent and bounded. No one automatically agrees with another; no relationship changes without an event and a credible interpretation. The player’s choices decide which institutions gain trust, which promises are kept and who bears the cost.
 
 **Continuity restrictions:** No supernatural element, automatic betrayal, invented casualty figure, change to the 1,000-sworn Banner, change to the established Greybridge casualty record, judicial verdict or industrial output is prewritten. Supporting family members remain literary figures unless separately approved for runtime integration.
+
+
+## 6. Darian Garamov — The Quick Measure
+
+**Character ID:** `darian_garamov`
+
+Darian is thirteen at Campaign Day 1. His father has acknowledged him openly, his mother is Lady Eveline Rosenthal, and his place in the household is not a secret to be discovered by the player. He is bright, articulate and intensely protective of his family. His absolute affection and loyalty toward Eldar do not make him a mindless instrument; he is expected to learn why an instruction exists and to develop judgement of his own.
+
+Master Edran Thalen, First Preceptor of the Blackthorne Academy, teaches Darian personally. This is a supervised family-education arrangement, not an Academy recruit slot, Banner application or military appointment. Darian studies blade foundations, horsemanship, map-reading, rhetoric and the theory of criminal and espionage methods. He recognizes patterns and terminology unusually well for his age, but practical roguery remains limited. He is not a criminal, spy, operative or member of Odran Voss’s intelligence network.
+
+Before the campaign opens, Darian won a supervised 3–2 points exhibition against Ser Garrick Vane. Blunted practice weapons and padded protection were used. The narrow result came from footwork and a well-timed feint; Garrick remains the far more experienced senior champion. No injury, promotion, command authority or military strength resulted. Serella remains the established House heir, and Darian has no automatic succession claim.
+
+His story cycle follows the difference between talent and readiness. Darian must be allowed to be exceptional without being made an adult by narrative convenience. His choices remain age-appropriate, supervised and consequential without turning him into a recruit or a convenient plot device.

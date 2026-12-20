@@ -83,6 +83,7 @@ const CHARACTER_DISTRICT_PREFS = Object.freeze({
   ysabet_marlowe: ['great_hall', 'rose_garden', 'granary_vaults'],
   mistress_elowen: ['rose_garden', 'granary_vaults', 'great_hall'],
   eveline_rosenthal: ['great_hall', 'rose_garden'],
+  darian_garamov: ['great_hall', 'barracks_yard'],
   malcolm_greymark: ['gatehouse', 'barracks_yard', 'great_hall'],
   hugh_fenmere: ['granary_vaults', 'great_hall'],
   alistair_penrose: ['great_hall', 'gatehouse'],

@@ -130,6 +130,14 @@ After Frostgate Relief, the operation came under scrutiny because two escorts ha
 
 The missing companion remains unidentified. The episode must not be assigned to a named friend, family member or future Bannerman. Eldar's response is part of the record: he did not conceal the casualty figures or transfer blame to an absent person.
 
+## The Silvercross Years — age nineteen
+
+During Eldar’s nineteenth year, he formed a consensual adult relationship with Lady Eveline Rosenthal, then eighteen, a young woman of Veyrmark noble origin whose education and diplomatic aptitude later brought her into House Garamov’s service as the Silver Envoy. Their connection began through conversation, trade correspondence and repeated diplomatic visits. Eveline was not a ward, dependent child or political prize; she was an adult with her own family, judgement and future.
+
+Their son, Darian, was born while Eldar was nineteen. Eldar acknowledged paternity openly, entered the child in the Dynastic Register and accepted the continuing duties of fatherhood. The relationship did not become a secret court scandal or a succession shortcut. Eveline retained her name, family identity and independent household; she and Eldar agreed to raise Darian with candour and to keep his welfare separate from court leverage. Their romantic relationship later ended respectfully, but affection and mutual admiration endured.
+
+The acknowledged natural status is a fact of parentage, not an automatic inheritance grant. Darian is not a legitimate heir by virtue of acknowledgement alone. Serella remains the established House heir at Campaign Day 1. Any future change would require a separate, explicit High Court process under the Domain’s succession law. The exact calendar date and birth day remain unassigned.
+
 ## The Loyalty Test — age nineteen
 
 Eldar protected a friend's private secret after a disagreement strained their relationship. The friend later exposed Eldar's private vulnerabilities in an attempt to gain leverage. Eldar did not retaliate by revealing the confidence he had promised to keep.
@@ -415,6 +423,18 @@ Aliya also challenged Eldar's habit of carrying every burden himself. In the nov
 The Standing Regency Writ formalized this understanding. Aliya was named first civil Regent during confirmed incapacity or imprisonment, or when Eldar was away and unreachable for fourteen consecutive days. Her authority covers routine civil continuity: courts, accounts, stores, household affairs, budgeted defence and ordinary diplomacy. It does not make her sovereign by marriage, permit her to alter the Compact or succession, permanently cede territory, exceed emergency limits or issue a new offensive Black Warrant in Eldar's name. The Banner's military continuity remains a separate office under Cedric and the Command Continuity Charter.
 
 The marriage therefore changed Eldar's private life and strengthened the Domain's continuity without dissolving the independence of those around him. Aliya is not his possession. Serella is not merely a keeper of his private history. Cedric is not an extension of his will. Their loyalty and counsel matter because they remain people with their own duties and judgments.
+
+Aliya knew before their marriage that Darian existed and that Eldar had acknowledged him. She entered the marriage with that knowledge and retained the right to define her own relationship with the boy. Over time she chose to treat him as a valued member of the household; she is not his biological mother, and the story does not impose an automatic maternal bond upon her. Eveline remains Darian’s mother and an independent adult co-parent. The Standing Regency Writ is unchanged.
+
+## Darian Garamov — The Quick Measure
+
+Darian is thirteen at Campaign Day 1. He is bright, observant, disciplined and protective of his family. He has 100/100 loyalty to Eldar and treats family welfare as his first priority, but he is not a mindless obedient instrument. He has exceptional potential in martial skill, reasoning and horsemanship, not completed adult mastery. His personal instructor is Master Edran Thalen, First Preceptor of the Blackthorne Academy.
+
+Darian won a supervised 3–2 points sparring exhibition against Ser Garrick Vane. The bout used blunted practice weapons, padded protection and an instructor’s control; the result came from a well-timed feint and footwork. It did not establish that Darian is the better soldier, champion or battlefield combatant. Garrick remains vastly more experienced and senior. The sparring record is a promising training result, not a change of rank or command authority.
+
+Darian studies the theory of crime, espionage, codes, illicit networks and counter-surveillance. His roguery knowledge is unusually strong for his age; practical execution remains limited. He is not a rogue operative, criminal, spy or member of Odran Voss’s intelligence network. He does not command, deploy or count toward the Black Banner’s 1,000 sworn or the Domain’s 700 permanent security personnel. He is not yet a Banner candidate. Any later application must be voluntary, age-appropriate and subject to the full existing qualification and oath process.
+
+Mirelle Ashcombe’s mutual affection with Eldar is also acknowledged as a living relationship, but she is only a prospective second wife. The proposed Articles of the Two Hearths are not yet ratified. No consent is presumed from Aliya or Mirelle; no marriage, title or jurisdiction has been transferred. The Church of the First Light’s doctrinal recognition remains unresolved.
 
 # Part XIX — House Garamov, family, counsel and the Veiled Court
 

@@ -1729,9 +1729,83 @@ class BlackWarrantApp {
       } else if (action === 'send-campaign-letter') {
         audio.playSealStamp();
         this.sim.enqueueCommand({ type: 'VISIT_ROSE_GARDEN', kind: 'campaign_letter' });
+      } else if (action === 'record-two-hearths-necessity') {
+        audio.playSealStamp();
+        const evidence = document.getElementById('twoHearthsNecessityEvidence')?.value?.trim() || '';
+        const res = this.sim.enqueueCommand({ type: 'RECORD_TWO_HEARTHS_STATE_NECESSITY', evidence });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'ask-two-hearths-consent') {
+        audio.playSealStamp();
+        const participantId = actEl.dataset.person;
+        const participantName = participantId === 'aliya_jamiyeva' ? 'Grand Duchess Aliya Jamiyeva' : participantId === 'mirelle_ashcombe' ? 'Lady Mirelle Ashcombe' : null;
+        if (!participantName) {
+          this.showFeedback('Unknown Two Hearths participant.');
+          return;
+        }
+        this.openParleyStage(participantId);
+        const question = [
+          'Eldar asks you privately, without pressure, whether you personally consent to the proposed Articles of the Two Hearths.',
+          'The proposal would preserve Aliya’s existing first-wife and Standing Civil Regent position, preserve Mirelle’s Blackfen title and jurisdiction, create no automatic dowry or property transfer, and remain subject to High Court review and a separate contract.',
+          'Your answer is your own. A refusal or request for time changes none of your existing rights, titles, household position or protection.',
+          'Begin your reply with exactly one first line: CONSENT DECISION: GRANTED, CONSENT DECISION: DECLINED, or CONSENT DECISION: UNDECIDED.',
+          'Use GRANTED only if you freely and independently consent; use DECLINED if you refuse; use UNDECIDED if you need time, information or changed terms. Follow the first line with your reasons in your own voice. Do not claim consent on another person’s behalf.'
+        ].join(' ');
+        await this.handleFreeTextParley(participantId, question, { twoHearthsConsentRequest: true });
+      } else if (action === 'ask-two-hearths-church-recognition') {
+        audio.playSealStamp();
+        this.openParleyStage('aurelian_ix');
+        const question = [
+          'Eldar respectfully requests the Church of the First Light’s formal recognition ruling on the Articles of the Two Hearths.',
+          'The Domain High Court has ratified the Articles, and Eldar, Grand Duchess Aliya Jamiyeva and Lady Mirelle Ashcombe have separately signed the final civil contract.',
+          'You are Pontiff-King Aurelian IX, the competent Church authority. State the Church’s own decision without changing the separate civil Court record, Aliya’s Regency Writ, Serella’s heir status, Mirelle’s Blackfen jurisdiction or any property.',
+          'Begin your reply with exactly one first line: CHURCH RECOGNITION: RECOGNIZED, CHURCH RECOGNITION: NOT_RECOGNIZED, CHURCH RECOGNITION: NO_JURISDICTION, or CHURCH RECOGNITION: UNDECIDED.',
+          'Choose only the outcome that reflects your independent ecclesiastical ruling. If you need further evidence or will not decide, use UNDECIDED. Follow the first line with your reasons and any conditions in your own voice.'
+        ].join(' ');
+        await this.handleFreeTextParley('aurelian_ix', question, { twoHearthsChurchRecognitionRequest: true });
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'register-two-hearths-articles') {
+        audio.playSealStamp();
+        const docketId = document.getElementById('twoHearthsDocketId')?.value?.trim() || '';
+        const res = this.sim.enqueueCommand({ type: 'REGISTER_TWO_HEARTHS_ARTICLES', docketId });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'ratify-two-hearths-contract') {
+        audio.playSealStamp();
+        const signatures = {
+          eldar_garamov: Boolean(document.getElementById('twoHearthsSignEldar')?.checked),
+          aliya_jamiyeva: Boolean(document.getElementById('twoHearthsSignAliya')?.checked),
+          mirelle_ashcombe: Boolean(document.getElementById('twoHearthsSignMirelle')?.checked)
+        };
+        const res = this.sim.enqueueCommand({
+          type: 'RATIFY_TWO_HEARTHS_MARRIAGE_CONTRACT',
+          contractId: actEl.dataset.contractId,
+          signatures
+        });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'solemnize-two-hearths-marriage') {
+        audio.playSealStamp();
+        const res = this.sim.enqueueCommand({ type: 'SOLEMNIZE_TWO_HEARTHS_MARRIAGE', candidateId: 'mirelle_ashcombe' });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'train-darian') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({ type: 'RECORD_DARIAN_TRAINING_SESSION', drillId: actEl.dataset.drill });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
       } else if (action === 'draft-marriage-contract') {
         audio.playSealStamp();
-        this.sim.enqueueCommand({ type: 'DRAFT_MARRIAGE_CONTRACT', candidateId: actEl.dataset.id });
+        const res = this.sim.enqueueCommand({ type: 'DRAFT_MARRIAGE_CONTRACT', candidateId: actEl.dataset.id });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
       } else if (action === 'host-wedding') {
         audio.playWarHorn();
         this.sim.enqueueCommand({ type: 'HOST_ROYAL_WEDDING', tier: actEl.dataset.tier });
@@ -3855,7 +3929,43 @@ class BlackWarrantApp {
     }
     if (res?.error) {
       this.parleyBridgeState.lastError = { code: res.errorCode, message: res.errorMessage };
+      if (extraOpts.twoHearthsConsentRequest) this.showFeedback('No consent was recorded because the private Parley response did not complete.');
+      if (extraOpts.twoHearthsChurchRecognitionRequest) this.showFeedback('No Church ruling was recorded because Aurelian’s private Parley response did not complete.');
     } else if (res) {
+      if (extraOpts.twoHearthsConsentRequest) {
+        const firstLine = String(res.reply || '').split(/\r?\n/, 1)[0].trim();
+        const decisionMatch = firstLine.match(/^\*{0,2}CONSENT\s+DECISION:\s*(GRANTED|DECLINED|UNDECIDED)\*{0,2}$/i);
+        if (decisionMatch && decisionMatch[1].toUpperCase() !== 'UNDECIDED' && ['aliya_jamiyeva', 'mirelle_ashcombe'].includes(charId)) {
+          const decision = decisionMatch[1].toUpperCase();
+          const consentResult = this.sim.enqueueCommand({
+            type: 'RECORD_TWO_HEARTHS_CONSENT',
+            participantId: charId,
+            granted: decision === 'GRANTED',
+            note: res.reply,
+            source: { type: 'private_parley', authority: 'roleplay_engine', participantId: charId, decision }
+          });
+          this.showFeedback(consentResult?.message || 'Her private Parley decision has been submitted to the dynastic record.');
+        } else {
+          this.showFeedback('No explicit consent or refusal was given. Her decision remains pending.');
+        }
+      }
+
+      if (extraOpts.twoHearthsChurchRecognitionRequest) {
+        const firstLine = String(res.reply || '').split(/\r?\n/, 1)[0].trim();
+        const decisionMatch = firstLine.match(/^\*{0,2}CHURCH\s+RECOGNITION:\s*(RECOGNIZED|NOT_RECOGNIZED|NO_JURISDICTION|UNDECIDED)\*{0,2}$/i);
+        if (decisionMatch && decisionMatch[1].toUpperCase() !== 'UNDECIDED' && charId === 'aurelian_ix') {
+          const decision = decisionMatch[1].toUpperCase();
+          const churchResult = this.sim.enqueueCommand({
+            type: 'RECORD_TWO_HEARTHS_CHURCH_RECOGNITION',
+            decision: decision.toLowerCase(),
+            note: res.reply,
+            source: { type: 'private_parley', authority: 'roleplay_engine', participantId: 'aurelian_ix', decision }
+          });
+          this.showFeedback(churchResult?.message || 'Pontiff-King Aurelian IX’s private ruling has been submitted to the dynastic record.');
+        } else {
+          this.showFeedback('No explicit Church ruling was given. Recognition remains unresolved.');
+        }
+      }
       const nextRec = this.sim.state.npcMemories?.[charId] || prevSnap;
       const nextDir = getDirectedRelationship(this.sim.state, charId, 'eldar_garamov') || {};
       const deltaObj = {

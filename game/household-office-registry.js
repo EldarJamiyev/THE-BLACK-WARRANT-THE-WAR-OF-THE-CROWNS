@@ -50,9 +50,10 @@ export const HOUSEHOLD_STAFFING_POLICY = Object.freeze({
     spiritual_observance:'existing_faith_institutions_and_visiting_clergy_no_new_named_office'
   }),
   familyCanon: Object.freeze({
-    spouseId:'aliya_jamiyeva', marriageAge:31, campaignOpeningAge:32, directChildrenAtCampaignOpening:0,
+    spouseId:'aliya_jamiyeva', marriageAge:31, campaignOpeningAge:32, directChildrenAtCampaignOpening:1,
+    acknowledgedNaturalChildId:'darian_garamov', acknowledgedNaturalChildMotherId:'eveline_rosenthal',
     establishedHouseHeirId:'serella_garamov',
-    policy:'No second wife, affair, concubine, bastard, pregnancy or child is invented by this household expansion. Any future child must arise from a separately authored and chronologically valid campaign event.'
+    policy:'Darian is Eldar’s acknowledged natural son by Eveline Rosenthal, with no automatic succession claim. Aliya remains Eldar’s established first wife and Standing Civil Regent. Mirelle Ashcombe is only a prospective second wife under the proposed Articles; no marriage exists until both women consent and the High Court registers it.'
   })
 });
 

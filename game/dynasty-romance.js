@@ -15,8 +15,8 @@ import { createInitialHouseholdAdministrationState, ensureHouseholdAdministratio
 
 export const DYNASTIC_GUARDRAILS = Object.freeze({
   minimumMarriageAge: 18,
-  kinLockedIds: ['serella_garamov', 'cassian_garamov'],
-  nonRomanticMinorIds: ['evelia_rosethorne'],
+  kinLockedIds: ['serella_garamov', 'cassian_garamov', 'darian_garamov'],
+  nonRomanticMinorIds: ['evelia_rosethorne', 'darian_garamov'],
   establishedSpouseId: 'aliya_jamiyeva'
 });
 
@@ -58,19 +58,19 @@ export const COURTSHIP_CANDIDATES = Object.freeze([
   {
     id: 'eveline_rosenthal',
     name: 'Lady Eveline Rosenthal (The Silver Envoy)',
-    age: 26,
+    age: 31,
     art: EXTENDED_ART_ASSETS.evelineRosenthal,
-    status: 'Consenting Adult Noble Envoy (Candidate for Dynastic House Match)',
+    status: 'Acknowledged Natural Son’s Mother & Enduring Adult Companion (Not a Wife)',
     eligibleForMaritalScenes: false,
-    eligibleForNewMarriageContract: true,
+    eligibleForNewMarriageContract: false,
     romanceEligible: true,
     alreadySpouse: false,
     kinLocked: false,
     minorLocked: false,
     polityId: 'veyrmark',
-    dowrySM: 4200,
-    houseBenefit: '+4,200 SM Dowry Charter · Silvercross Trade Tariff Exemption · +10 Veyrmark Standing',
-    summary: '+4,200 SM Dowry Charter · Silvercross Trade Tariff Exemption · +10 Veyrmark Standing'
+    dowrySM: 0,
+    houseBenefit: 'Enduring mutual affection and acknowledged co-parenting; no new marriage contract',
+    summary: 'Adult former companion and Darian’s mother; not a current or prospective wife'
   },
   {
     id: 'mirelle_ashcombe',
@@ -86,8 +86,8 @@ export const COURTSHIP_CANDIDATES = Object.freeze([
     minorLocked: false,
     polityId: 'valedorn',
     dowrySM: 3500,
-    houseBenefit: 'Blackfen Bridge Toll Waiver · +180 t Grain Corridor Priority · +12 Causeway Security',
-    summary: 'Blackfen Bridge Toll Waiver · +180 t Grain Corridor Priority · +12 Causeway Security'
+    houseBenefit: 'Blackfen Bridge Toll Waiver · +180 t Grain Corridor Priority · +12 Causeway Security; marriage remains conditional on the Articles of the Two Hearths',
+    summary: 'Prospective adult dynastic match; Blackfen jurisdiction remains independent'
   },
   {
     id: 'serella_garamov',
@@ -139,7 +139,7 @@ export const COURTSHIP_CANDIDATES = Object.freeze([
     dowrySM: 0,
     houseBenefit: 'Strictly non-romantic mentorship/court ward status under Domain law',
     summary: 'Strictly non-romantic mentorship/court ward status under Domain law'
-  }
+  },
 ]);
 
 export const ROSE_GARDEN_SCENES = Object.freeze([
@@ -208,6 +208,24 @@ export function createInitialDynastyState() {
     householdPresenceSummary: getPeakWorldPresence('garamov_household').groundedExpression,
     householdAdministration: createInitialHouseholdAdministrationState(),
     spouseId: 'aliya_jamiyeva',
+    spouseIds: ['aliya_jamiyeva'],
+    children: ['darian_garamov'],
+    darianTraining: {
+      instructorId: 'edran_thalen', supervised: true, blackBannerCandidate: false, blackBannerMember: false,
+      trainingSessions: [], bladeTechnique: 67, footwork: 79, horsemanship: 73, tacticalReading: 84,
+      rhetoric: 88, rogueryKnowledge: 86, practicalRoguery: 24,
+      potential: { overall: 99, martial: 97, intelligence: 96, horsemanship: 94, rogueryKnowledge: 92 },
+      familyDisposition: { loyaltyToEldar: 100, obedienceToDirectParentalInstruction: 100, familyFirst: true, protective: true },
+      sparringRecord: { opponentId: 'garrick_vane', result: 'darian_narrow_supervised_points_win', score: '3–2', instructorId: 'edran_thalen', conditions: 'Supervised exhibition with blunted practice weapons and padded protection. A narrow technical win only; Garrick retains the greater experience and battlefield ability. No injury or rank change.' }
+    },
+    articlesOfTwoHearths: {
+      status: 'proposed', candidateId: 'mirelle_ashcombe',
+      stateNecessity: { submitted: false, established: false, evidence: null, recordedDay: null, reviewedBy: null, reviewedDay: null },
+      consent: { aliya_jamiyeva: { status: 'pending', recordedDay: null, note: null }, mirelle_ashcombe: { status: 'pending', recordedDay: null, note: null } },
+      highCourt: { status: 'pending', docketId: null, decision: null, registeredDay: null },
+      churchRecognition: { status: 'unresolved', authority: 'Church of the First Light' },
+      articlesVersion: 1
+    },
     aliyaBond: 86,
     dynasticLegitimacy: 84,
     familyCohesion: 82,
@@ -233,7 +251,7 @@ export function createInitialDynastyState() {
     },
     bannerCustodyDaysOnDeath: 60,
     successionOrder: [
-      'Eligible Adult Descendants of Eldar & Aliya',
+      'Legally eligible descendants under High Court-confirmed succession law; acknowledged natural children have no automatic claim',
       'Serella Garamov (Chairs 60-Day Regency Council)',
       'Cassian Garamov (Garamov Collateral Line)',
       'Domain High Court-Confirmed Adult Dynast'
@@ -258,7 +276,7 @@ export function validateCourtshipEligibility(candidateId, actionType = 'marriage
     return {
       allowed: false,
       eligible: false,
-      reason: `Hard Guardrail — Blocked by Canon & Consent Law: ${c.name} (age ${c.age}) is strictly a non-romantic young ward/admirer.`
+      reason: `Hard Guardrail — Blocked by Canon & Consent Law: ${c.name} is under the minimum marriage age or explicitly protected as non-romantic.`
     };
   }
   if (c.kinLocked || DYNASTIC_GUARDRAILS.kinLockedIds.includes(c.id)) {
@@ -375,6 +393,10 @@ export function draftMarriageContract(simOrState, candidateId, terms = {}) {
     return { ok: false, message: check.reason };
   }
   const dyn = simState.dynasty || (simState.dynasty = createInitialDynastyState());
+  ensureTwoHearthsState(dyn);
+  if (candidateId === 'mirelle_ashcombe' && dyn.articlesOfTwoHearths.status !== 'ratified') {
+    return { ok: false, message: 'The Articles of the Two Hearths must be ratified before a second marriage contract with Lady Mirelle Ashcombe can be drafted.' };
+  }
   if (!Array.isArray(dyn.marriageContracts)) dyn.marriageContracts = [];
   dyn.activeContracts = dyn.marriageContracts;
 
@@ -382,31 +404,45 @@ export function draftMarriageContract(simOrState, candidateId, terms = {}) {
     return { ok: false, message: `A signed dynastic contract with ${check.candidate.name} is already on the register.` };
   }
 
-  const dowrySM = Math.max(1500, Math.min(8000, Number(terms.dowrySM) || check.candidate.dowrySM || 3500));
-  const grainCharterT = Math.max(0, Math.min(250, Number(terms.grainCharterT) || 120));
+  const isTwoHearths = candidateId === 'mirelle_ashcombe';
+  const dowrySM = isTwoHearths
+    ? Math.max(0, Math.min(8000, Number(terms.dowrySM) || 0))
+    : Math.max(1500, Math.min(8000, Number(terms.dowrySM) || check.candidate.dowrySM || 3500));
+  const grainCharterT = isTwoHearths
+    ? Math.max(0, Math.min(250, Number(terms.grainCharterT) || 0))
+    : Math.max(0, Math.min(250, Number(terms.grainCharterT) || 120));
+  const proposedDay = (simState.meta?.totalDaysElapsed || 0) + 1;
   const contract = {
-    id: `contract_${candidateId}_${(simState.meta?.totalDaysElapsed || 0) + 1}`,
+    id: `contract_${candidateId}_${proposedDay}`,
     candidateId,
     candidateName: check.candidate.name,
     polityId: check.candidate.polityId,
     dowrySM,
     grainCharterT,
-    termsSummary: `+${dowrySM.toLocaleString()} SM Dowry · +${grainCharterT} t Grain`,
-    status: 'ratified',
-    signedDay: (simState.meta?.totalDaysElapsed || 0) + 1
+    termsSummary: isTwoHearths
+      ? `Proposed terms · ${dowrySM.toLocaleString()} SM · ${grainCharterT} t grain · separate signatures required`
+      : `+${dowrySM.toLocaleString()} SM Dowry · +${grainCharterT} t Grain`,
+    status: isTwoHearths ? 'drafted' : 'ratified',
+    draftedDay: proposedDay,
+    signedDay: isTwoHearths ? null : proposedDay,
+    ...(isTwoHearths ? { signatures: { eldar_garamov: false, aliya_jamiyeva: false, mirelle_ashcombe: false } } : {})
   };
   dyn.marriageContracts.push(contract);
-  simState.economy.treasurySM += dowrySM;
-  simState.economy.grainStoresT = Math.min(
-    simState.economy.grainCapacityT,
-    simState.economy.grainStoresT + grainCharterT
-  );
-  simState.morality.legality = Math.min(100, simState.morality.legality + 5);
+  if (!isTwoHearths) {
+    simState.economy.treasurySM += dowrySM;
+    simState.economy.grainStoresT = Math.min(
+      simState.economy.grainCapacityT,
+      simState.economy.grainStoresT + grainCharterT
+    );
+    simState.morality.legality = Math.min(100, simState.morality.legality + 5);
+  }
 
   return {
     ok: true,
     contract,
-    message: `Ratified consenting-adult dynastic charter with ${check.candidate.name} (+${dowrySM.toLocaleString()} SM dowry, +${grainCharterT} t grain charter).`
+    message: isTwoHearths
+      ? `Drafted a proposed marriage contract with ${check.candidate.name}. No dowry, grain or authority is transferred; Eldar, Aliya and Mirelle must separately accept the final terms.`
+      : `Ratified consenting-adult dynastic charter with ${check.candidate.name} (+${dowrySM.toLocaleString()} SM dowry, +${grainCharterT} t grain charter).`
   };
 }
 
@@ -471,6 +507,253 @@ export function hostRoyalWeddingEvent(simOrState, tierOrOpts = 'standard') {
     wedding: record,
     message: `${cfg.label} held (-${cfg.costSM.toLocaleString()} SM, -${cfg.grainT} t grain, +${cfg.electorBoost} Elector support). ${securitySummary}`
   };
+}
+
+
+
+/** Migrate dynasty saves while preserving Aliya as Eldar's established primary wife. */
+export function ensureTwoHearthsState(dynasty) {
+  if (!dynasty || typeof dynasty !== 'object') return null;
+  if (!Array.isArray(dynasty.spouseIds)) dynasty.spouseIds = [dynasty.spouseId || 'aliya_jamiyeva'];
+  if (!dynasty.spouseIds.includes('aliya_jamiyeva')) dynasty.spouseIds.unshift('aliya_jamiyeva');
+  dynasty.spouseId = 'aliya_jamiyeva';
+  if (!Array.isArray(dynasty.children)) dynasty.children = ['darian_garamov'];
+  if (!dynasty.children.includes('darian_garamov')) dynasty.children.push('darian_garamov');
+  const existing = dynasty.articlesOfTwoHearths && typeof dynasty.articlesOfTwoHearths === 'object'
+    ? dynasty.articlesOfTwoHearths : {};
+  const defaults = {
+    status: 'proposed',
+    candidateId: 'mirelle_ashcombe',
+    stateNecessity: { submitted: false, established: false, evidence: null, recordedDay: null, reviewedBy: null, reviewedDay: null },
+    consent: {
+      aliya_jamiyeva: { status: 'pending', recordedDay: null, note: null },
+      mirelle_ashcombe: { status: 'pending', recordedDay: null, note: null }
+    },
+    highCourt: { status: 'pending', docketId: null, decision: null, registeredDay: null },
+    churchRecognition: { status: 'unresolved', authority: 'Church of the First Light' },
+    articlesVersion: 1
+  };
+  dynasty.articlesOfTwoHearths = {
+    ...defaults,
+    ...existing,
+    stateNecessity: {
+      ...defaults.stateNecessity,
+      ...(existing.stateNecessity || {}),
+      submitted: existing.stateNecessity?.submitted ?? Boolean(existing.stateNecessity?.evidence),
+      established: existing.stateNecessity?.reviewedBy === 'Domain High Court' && existing.stateNecessity?.established === true
+    },
+    consent: {
+      aliya_jamiyeva: { ...defaults.consent.aliya_jamiyeva, ...(existing.consent?.aliya_jamiyeva || {}) },
+      mirelle_ashcombe: { ...defaults.consent.mirelle_ashcombe, ...(existing.consent?.mirelle_ashcombe || {}) }
+    },
+    highCourt: { ...defaults.highCourt, ...(existing.highCourt || {}) },
+    churchRecognition: { ...defaults.churchRecognition, ...(existing.churchRecognition || {}) }
+  };
+  return dynasty.articlesOfTwoHearths;
+}
+function unwrapDynastySimulation(simOrState) { return simOrState?.state && typeof simOrState.state === 'object' ? simOrState.state : simOrState; }
+export function recordTwoHearthsStateNecessity(simOrState, evidence) {
+  const state = unwrapDynastySimulation(simOrState);
+  if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
+  const dyn = state.dynasty || (state.dynasty = createInitialDynastyState());
+  const articles = ensureTwoHearthsState(dyn);
+  const text = String(evidence || '').trim();
+  if (text.length < 40) return { ok: false, message: 'Record a specific, verifiable state necessity of at least forty characters.' };
+  if (['ratified', 'solemnized', 'declined'].includes(articles.status)) return { ok: false, message: articles.status === 'declined' ? 'A recorded refusal ends this proposal; a new lawful proposal requires a separately reviewed process.' : 'Registered Articles cannot be rewritten through the proposal step.' };
+  if (['aliya_jamiyeva', 'mirelle_ashcombe'].some(id => articles.consent[id]?.status !== 'pending')) {
+    return { ok: false, message: 'The evidence record is locked once either woman has responded; a new proposal requires a separate reviewed process.' };
+  }
+  articles.stateNecessity = { submitted: true, established: false, evidence: text, recordedDay: (state.meta?.totalDaysElapsed || 0) + 1, reviewedBy: null, reviewedDay: null };
+  articles.status = 'awaiting_consent';
+  return { ok: true, articles, message: 'The public-necessity statement is submitted as an exhibit for High Court review; it is not yet a judicial finding and does not compel either woman to consent.' };
+}
+export function recordTwoHearthsConsent(simOrState, participantId, granted, note = '', source = null) {
+  const state = unwrapDynastySimulation(simOrState);
+  if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
+  const dyn = state.dynasty || (state.dynasty = createInitialDynastyState());
+  const articles = ensureTwoHearthsState(dyn);
+  if (!['aliya_jamiyeva', 'mirelle_ashcombe'].includes(participantId)) return { ok: false, message: 'Only Aliya or Mirelle may record their own consent.' };
+  const expectedDecision = granted === true ? 'GRANTED' : 'DECLINED';
+  if (
+    source?.type !== 'private_parley' ||
+    source?.participantId !== participantId ||
+    source?.authority !== 'roleplay_engine' ||
+    source?.decision !== expectedDecision
+  ) {
+    return { ok: false, message: 'Consent can only be recorded from that participant’s own explicit private Parley decision.' };
+  }
+  if (['ratified', 'solemnized'].includes(articles.status)) return { ok: false, message: 'Registered Articles require a lawful amendment or dissolution process.' };
+  if (articles.status === 'declined') return { ok: false, message: 'A recorded refusal ends this proposal; no later consent entry can overwrite it.' };
+  if (!articles.stateNecessity?.submitted) return { ok: false, message: 'A public-necessity exhibit must be submitted before asking for consent.' };
+  const recordedDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  articles.consent[participantId] = {
+    status: granted === true ? 'granted' : 'declined',
+    recordedDay,
+    note: String(note || '').trim().slice(0, 1200),
+    source: {
+      type: source.type,
+      authority: source.authority,
+      participantId,
+      decision: source.decision,
+      recordedDay
+    }
+  };
+  if (granted !== true) articles.status = 'declined';
+  else articles.status = articles.consent.aliya_jamiyeva.status === 'granted' && articles.consent.mirelle_ashcombe.status === 'granted' ? 'awaiting_high_court' : 'awaiting_other_consent';
+  return { ok: true, articles, message: granted === true ? 'Her explicit private Parley consent is recorded; the other woman’s decision and High Court review remain outstanding.' : 'She declined. The proposed second marriage cannot proceed.' };
+}
+export function registerTwoHearthsArticles(simOrState, { docketId = '' } = {}) {
+  const state = unwrapDynastySimulation(simOrState);
+  if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
+  const dyn = state.dynasty || (state.dynasty = createInitialDynastyState());
+  const articles = ensureTwoHearthsState(dyn);
+  if (['ratified', 'solemnized', 'declined'].includes(articles.status)) return { ok: false, message: 'These Articles have already been resolved and cannot be re-registered.' };
+  if (articles.status !== 'awaiting_high_court') return { ok: false, message: 'Both separately recorded consents are required before High Court registration.' };
+  if (!articles.stateNecessity?.submitted) return { ok: false, message: 'Registration requires a submitted public-necessity exhibit for the Court to review.' };
+  if (articles.consent?.aliya_jamiyeva?.status !== 'granted' || articles.consent?.mirelle_ashcombe?.status !== 'granted') return { ok: false, message: 'Registration requires Aliya’s and Mirelle’s separately recorded consent.' };
+  const docket = String(docketId || '').trim();
+  if (!/^[A-Za-z0-9][A-Za-z0-9._/-]{5,79}$/.test(docket)) return { ok: false, message: 'Enter a valid High Court docket reference of 6–80 letters, numbers or docket separators.' };
+
+  const politics = state.politics || (state.politics = {});
+  const highCourtCases = Array.isArray(politics.highCourtCases) ? politics.highCourtCases : (politics.highCourtCases = []);
+  const caseId = 'case_two_hearths_articles';
+  if (articles.highCourt?.status === 'submitted' || highCourtCases.some(kase => kase.id === caseId || kase.docketId === docket)) {
+    return { ok: false, message: 'The Articles already have a High Court docket entry; resolve that case before taking another step.' };
+  }
+
+  highCourtCases.unshift({
+    id: caseId,
+    docketId: docket,
+    title: 'Articles of the Two Hearths — High Court Petition',
+    summary: `Docket ${docket}. Submitted public-necessity exhibit: ${articles.stateNecessity.evidence}. The Court must examine this claim and the separate consent of Grand Duchess Aliya and Lady Mirelle. A ruling cannot alter Serella’s established heir status, Aliya’s Regency Writ or Blackfen jurisdiction.`,
+    resolved: false,
+    choices: [
+      { id: 'ratify_two_hearths_articles', label: 'Ratify the Articles after review of necessity and both consents', legality: 2, honour: 2, dread: 0, mercy: 1, treasury: 0 },
+      { id: 'reject_two_hearths_articles', label: 'Reject the petition; the proposed second marriage cannot proceed', legality: 1, honour: 2, dread: 0, mercy: 1, treasury: 0 }
+    ]
+  });
+
+  articles.highCourt = {
+    status: 'submitted',
+    docketId: docket,
+    decision: null,
+    registeredDay: (state.meta?.totalDaysElapsed || 0) + 1,
+    caseId
+  };
+  return {
+    ok: true,
+    articles,
+    message: `Petition ${docket} filed. The Articles remain unratified until the Domain High Court records its ruling in the Realm docket.`
+  };
+}
+/** Record the Church's formal recognition outcome only from Pontiff-King Aurelian IX's private Parley. */
+export function recordTwoHearthsChurchRecognition(simOrState, { decision = '', note = '', source = null } = {}) {
+  const state = unwrapDynastySimulation(simOrState);
+  if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
+  const dyn = state.dynasty || (state.dynasty = createInitialDynastyState());
+  const articles = ensureTwoHearthsState(dyn);
+  const allowed = ['recognized', 'not_recognized', 'no_jurisdiction'];
+  if (!allowed.includes(decision)) return { ok: false, message: 'The Church outcome must be recognized, not recognized or no jurisdiction.' };
+  const expectedMarker = decision.toUpperCase();
+  if (
+    source?.type !== 'private_parley' ||
+    source?.participantId !== 'aurelian_ix' ||
+    source?.authority !== 'roleplay_engine' ||
+    source?.decision !== expectedMarker
+  ) {
+    return { ok: false, message: 'Church recognition can only be recorded from Pontiff-King Aurelian IX’s own explicit private Parley ruling.' };
+  }
+  if (articles.status !== 'ratified' || articles.highCourt?.status !== 'ratified' || articles.stateNecessity?.established !== true) {
+    return { ok: false, message: 'The High Court must first ratify the Articles and establish the submitted public necessity.' };
+  }
+  if (articles.consent?.aliya_jamiyeva?.status !== 'granted' || articles.consent?.mirelle_ashcombe?.status !== 'granted') {
+    return { ok: false, message: 'Both women’s independently recorded private Parley consents are required before ecclesiastical review.' };
+  }
+  const finalContract = dyn.marriageContracts?.find(contract =>
+    contract.candidateId === 'mirelle_ashcombe' &&
+    contract.status === 'ratified' &&
+    ['eldar_garamov', 'aliya_jamiyeva', 'mirelle_ashcombe'].every(id => contract.signatures?.[id] === true)
+  );
+  if (!finalContract) return { ok: false, message: 'A separately signed final marriage contract is required before the Church issues its recognition outcome.' };
+  if (articles.churchRecognition?.status !== 'unresolved') {
+    return { ok: false, message: 'The Church has already recorded its outcome; a new ruling requires a separate ecclesiastical appeal.' };
+  }
+  const recordedDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  articles.churchRecognition = {
+    status: decision,
+    authority: 'Church of the First Light',
+    participantId: 'aurelian_ix',
+    authorityName: 'Pontiff-King Aurelian IX',
+    recordedBy: 'roleplay_engine',
+    recordedDay,
+    ruling: String(note || '').trim().slice(0, 1600),
+    source: {
+      type: source.type,
+      authority: source.authority,
+      participantId: source.participantId,
+      decision: source.decision,
+      recordedDay
+    }
+  };
+  return {
+    ok: true,
+    articles,
+    message: decision === 'recognized'
+      ? 'Pontiff-King Aurelian IX has recorded the Church of the First Light’s recognition. The separate wedding action is now available.'
+      : decision === 'not_recognized'
+        ? 'Pontiff-King Aurelian IX has declined ecclesiastical recognition. A secular marriage remains a separate legal question and cannot be described as Church-recognized.'
+        : 'Pontiff-King Aurelian IX has declared no ecclesiastical jurisdiction over this proposed marriage. The secular legal status must remain distinct from Church recognition.'
+  };
+}
+
+/** Final terms require separate affirmative signatures from Eldar, Aliya and Mirelle. */
+export function ratifyTwoHearthsMarriageContract(simOrState, { contractId = '', signatures = {} } = {}) {
+  const state = unwrapDynastySimulation(simOrState);
+  if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
+  const dyn = state.dynasty || (state.dynasty = createInitialDynastyState());
+  const articles = ensureTwoHearthsState(dyn);
+  if (articles.status !== 'ratified') return { ok: false, message: 'The Articles of the Two Hearths must be High-Court registered before final contract signatures.' };
+  if (articles.consent?.aliya_jamiyeva?.status !== 'granted' || articles.consent?.mirelle_ashcombe?.status !== 'granted') {
+    return { ok: false, message: 'The separate prior consent record from Aliya and Mirelle is required.' };
+  }
+  const contract = dyn.marriageContracts?.find(item => item.id === contractId && item.candidateId === 'mirelle_ashcombe');
+  if (!contract || contract.status !== 'drafted') return { ok: false, message: 'A current draft of the Mirelle marriage contract is required.' };
+  const requiredSignatures = ['eldar_garamov', 'aliya_jamiyeva', 'mirelle_ashcombe'];
+  if (!requiredSignatures.every(id => signatures[id] === true)) {
+    return { ok: false, message: 'Final contract ratification requires separate affirmative signatures from Eldar, Aliya and Mirelle.' };
+  }
+  contract.signatures = Object.fromEntries(requiredSignatures.map(id => [id, true]));
+  contract.status = 'ratified';
+  contract.ratifiedDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  contract.signedDay = contract.ratifiedDay;
+  return {
+    ok: true,
+    contract,
+    message: 'The final contract terms are separately accepted by Eldar, Aliya and Mirelle. No dowry, grain, title or jurisdiction is transferred by signature alone; a separate wedding action is still required.'
+  };
+}
+
+export function solemnizeTwoHearthsMarriage(simOrState, { candidateId = 'mirelle_ashcombe' } = {}) {
+  const state = unwrapDynastySimulation(simOrState);
+  if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
+  const dyn = state.dynasty || (state.dynasty = createInitialDynastyState());
+  const articles = ensureTwoHearthsState(dyn);
+  if (candidateId !== 'mirelle_ashcombe' || articles.status !== 'ratified') return { ok: false, message: 'The Articles must be ratified before a wedding can be solemnized.' };
+  if (articles.consent.aliya_jamiyeva.status !== 'granted' || articles.consent.mirelle_ashcombe.status !== 'granted') return { ok: false, message: 'Both women’s recorded consent is required.' };
+  if (!['recognized', 'not_recognized', 'no_jurisdiction'].includes(articles.churchRecognition?.status)) {
+    return { ok: false, message: 'The Church of the First Light recognition question remains unresolved. The wedding cannot be recorded until its competent authority issues an outcome.' };
+  }
+  const finalContract = dyn.marriageContracts?.find(contract => contract.candidateId === candidateId && contract.status === 'ratified');
+  if (!finalContract || !['eldar_garamov', 'aliya_jamiyeva', 'mirelle_ashcombe'].every(id => finalContract.signatures?.[id] === true)) {
+    return { ok: false, message: 'A final adult contract with separate Eldar, Aliya and Mirelle signatures is required first.' };
+  }
+  if (!Array.isArray(dyn.spouseIds)) dyn.spouseIds = ['aliya_jamiyeva'];
+  if (!dyn.spouseIds.includes(candidateId)) dyn.spouseIds.push(candidateId);
+  dyn.spouseId = 'aliya_jamiyeva';
+  articles.status = 'solemnized';
+  dyn.completedWeddings ||= [];
+  dyn.completedWeddings.unshift({ id: `two_hearths_wedding_${(state.meta?.totalDaysElapsed || 0) + 1}`, label: 'The Articles of the Two Hearths — Marriage to Lady Mirelle Ashcombe', day: (state.meta?.totalDaysElapsed || 0) + 1, costSM: 0, grainT: 0, securityPassed: false, securitySummary: 'No military strength is created or changed.' });
+  return { ok: true, message: 'Mirelle is recorded as a second wife. Aliya remains first wife and Standing Civil Regent; Mirelle retains Blackfen jurisdiction.' };
 }
 
 /**

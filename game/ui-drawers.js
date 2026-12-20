@@ -57,6 +57,7 @@ import {
   computeActiveSkillModifiers
 } from './skill-matrix.js';
 import { COURTSHIP_CANDIDATES } from './dynasty-romance.js';
+import { DARIAN_GARAMOV_TRAINING_PROFILE } from './blackthorne-academy.js';
 import { getGeminiBridgeStatus } from './gemini-bridge.js';
 import { esc } from './ui-chrome.js';
 import { renderRoyalCourtDashboardHTML } from './ui/court-dashboard.js';
@@ -399,6 +400,28 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
 
   if (drawerId === 'dynasty') {
     const dyn = s.dynasty || {};
+    const articles = dyn.articlesOfTwoHearths || {
+      status: 'proposed',
+      stateNecessity: { submitted: false, established: false, evidence: null },
+      consent: {
+        aliya_jamiyeva: { status: 'pending' },
+        mirelle_ashcombe: { status: 'pending' }
+      },
+      highCourt: { status: 'pending', docketId: null }
+    };
+    const marriageContracts = dyn.marriageContracts || dyn.activeContracts || [];
+    const mirelleContract = marriageContracts.find(contract => contract.candidateId === 'mirelle_ashcombe');
+    const articleStatus = String(articles.status || 'proposed').replace(/_/g, ' ').toUpperCase();
+    const darianTraining = dyn.darianTraining || {};
+    const darianSkill = key => Number(darianTraining[key] ?? DARIAN_GARAMOV_TRAINING_PROFILE.currentAbility[key] ?? 0);
+    const currentCampaignDay = Number(s.meta?.totalDaysElapsed || 0);
+    const lastDarianSessionDay = darianTraining.lastSessionDay ?? darianTraining.trainingSessions?.[0]?.day;
+    const darianTrainedToday = lastDarianSessionDay !== undefined && Number(lastDarianSessionDay) === currentCampaignDay;
+    const darianIsBannerEnrolled = Boolean(darianTraining.blackBannerCandidate || darianTraining.blackBannerMember);
+    const articlesLocked = ['ratified', 'solemnized', 'declined'].includes(articles.status);
+    const necessityMarkup = articles.stateNecessity?.submitted
+      ? `<div style="padding:7px 8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px;margin-bottom:7px"><strong style="font-size:10px;color:var(--gold);text-transform:uppercase">${articles.stateNecessity.established ? 'Accepted by Domain High Court' : 'Submitted for High Court Review'}</strong><div style="font-size:11px;color:var(--ink-muted);margin-top:3px">${esc(articles.stateNecessity.evidence || '')}</div></div>`
+      : `<label for="twoHearthsNecessityEvidence" style="display:block;font-size:11px;color:var(--ink-muted);margin-bottom:4px">Document the specific public necessity (not personal desire)</label><textarea id="twoHearthsNecessityEvidence" rows="3" maxlength="700" placeholder="Describe a verifiable security, grain-corridor or constitutional necessity..." style="width:100%;box-sizing:border-box;background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;padding:7px;font:inherit;font-size:11px" ${articlesLocked ? 'disabled' : ''}></textarea><button type="button" class="cmd-btn" data-action="record-two-hearths-necessity" style="margin-top:5px" ${articlesLocked ? 'disabled' : ''}>Record Public Necessity</button>`;
     return `
       <div class="drawer-hero-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.characters.eldarAliya))}" alt="Eldar and Aliya of House Garamov" referrerPolicy="no-referrer">
@@ -432,7 +455,8 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">Negotiate consenting-adult diplomatic marriage contracts or inspect canonical kin/ward protections.</p>
         <div style="display:flex;flex-direction:column;gap:7px">
           ${COURTSHIP_CANDIDATES.map(cand => {
-            const existingContract = (dyn.activeContracts || []).find(ct => ct.candidateId === cand.id);
+            const existingContract = marriageContracts.find(ct => ct.candidateId === cand.id);
+            const isCurrentSpouse = Boolean(cand.alreadySpouse || (dyn.spouseIds || []).includes(cand.id));
             const isKinOrMinorLocked = !cand.romanceEligible || cand.kinLocked || cand.minorLocked || cand.age < 18;
             const charObj = CANON_CHARACTERS.find(c => c.id === cand.id) || { id: cand.id, name: cand.name, polityId: cand.polityId, role: 'noble', art: cand.art || null };
             return `
@@ -445,21 +469,97 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
                       <strong style="font-size:12px;color:var(--gold-bright)">${esc(cand.name)} (Age ${cand.age})</strong>
                       <span style="font-size:11px;color:${isKinOrMinorLocked ? '#d98a6c' : 'var(--emerald)'}">
-                        ${cand.minorLocked ? 'Minor Ward (Protected · Non-Romantic)' : cand.kinLocked ? 'House Garamov Kin (Non-Romantic)' : cand.alreadySpouse ? 'Sovereign Spouse' : 'Consenting Adult Alliance'}
+                        ${cand.minorLocked ? 'Minor Ward (Protected · Non-Romantic)' : cand.kinLocked ? 'House Garamov Kin (Non-Romantic)' : isCurrentSpouse ? 'Sovereign Spouse' : 'Consenting Adult Alliance'}
                       </span>
                     </div>
                   </div>
                 </div>
                 <small style="display:block;color:var(--ink-muted);margin:2px 0 6px">${esc(cand.summary)}</small>
-                ${(!isKinOrMinorLocked && !cand.alreadySpouse)
+                ${(!isKinOrMinorLocked && !isCurrentSpouse)
                   ? existingContract
-                    ? `<small style="color:var(--gold-bright)">✓ Sealed Contract (${esc(existingContract.termsSummary)})</small>`
-                    : `<button type="button" class="cmd-btn gold" data-action="draft-marriage-contract" data-id="${cand.id}">Seal Alliance Contract (${cand.dowrySM.toLocaleString()} SM)</button>`
+                    ? `<small style="color:var(--gold-bright)">${existingContract.status === 'drafted' ? 'Draft Contract · Signatures Pending' : '✓ Sealed Contract'} (${esc(existingContract.termsSummary)})</small>`
+                    : `<button type="button" class="cmd-btn gold" data-action="draft-marriage-contract" data-id="${cand.id}" ${cand.id === "mirelle_ashcombe" && articles.status !== "ratified" ? "disabled title=\"Requires ratified Articles of the Two Hearths\"" : ""}>${cand.id === "mirelle_ashcombe" ? "Draft Mirelle Contract · No Transfer" : "Draft Alliance Contract"}</button>`
                   : ''
                 }
               </div>
             `;
           }).join('')}
+        </div>
+      </div>
+      <div class="drawer-section" data-testid="two-hearths-articles-panel">
+        <h3>Articles of the Two Hearths — Proposed Second Marriage</h3>
+        <div class="kv-row"><span>Legal Status</span><strong style="color:${articles.status === 'solemnized' ? 'var(--emerald)' : articles.status === 'declined' ? '#d98a6c' : 'var(--gold-bright)'}">${esc(articleStatus)}</strong></div>
+        <p style="margin:4px 0 8px;font-size:11px;color:var(--ink-muted)">Mirelle remains Warden of Blackfen. This route cannot reduce Aliya’s Standing Regency Writ, change Serella’s heir status, or transfer Blackfen jurisdiction. Each woman must answer privately in her own Parley; the player cannot record consent on her behalf.</p>
+        ${necessityMarkup}
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+          ${[
+            { id: 'aliya_jamiyeva', label: 'Grand Duchess Aliya — Existing First Wife & Civil Regent' },
+            { id: 'mirelle_ashcombe', label: 'Lady Mirelle Ashcombe — Warden of Blackfen' }
+          ].map(person => {
+            const consent = articles.consent?.[person.id] || { status: 'pending' };
+            const locked = ['declined','ratified','solemnized'].includes(articles.status);
+            const canRespond = articles.stateNecessity?.submitted && consent.status === 'pending' && !locked;
+            const responseButtons = canRespond
+              ? '<button type="button" class="cmd-btn gold" data-action="ask-two-hearths-consent" data-person="' + person.id + '">Ask in Private Parley</button>'
+              : '';
+            return '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px"><span style="flex:1;min-width:180px;font-size:11px">' + esc(person.label) + '</span><strong style="font-size:10px;color:' + (consent.status === 'granted' ? 'var(--emerald)' : consent.status === 'declined' ? '#d98a6c' : 'var(--gold-bright)') + '">' + esc(String(consent.status || 'pending').toUpperCase()) + '</strong>' + responseButtons + '</div>';
+          }).join('')}
+        </div>
+        ${articles.status === 'awaiting_high_court' && articles.highCourt?.status !== 'submitted'
+          ? '<div style="margin-top:8px;padding:8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px"><label for="twoHearthsDocketId" style="display:block;font-size:11px;color:var(--ink-muted);margin-bottom:4px">High Court docket reference</label><input id="twoHearthsDocketId" type="text" maxlength="80" placeholder="e.g. HC-GAR-0001" style="width:100%;box-sizing:border-box;background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;padding:6px;font:inherit;font-size:11px"><button type="button" class="cmd-btn gold" data-action="register-two-hearths-articles" style="margin-top:5px">File Petition for High Court Review</button></div>'
+          : articles.highCourt?.status === 'submitted'
+            ? '<small style="display:block;color:var(--gold-bright);margin-top:6px">Petition filed under docket ' + esc(articles.highCourt.docketId) + '. Await the Court’s recorded ruling in the Realm → Domain High Court Docket.</small>'
+            : articles.highCourt?.docketId
+              ? '<small style="display:block;color:var(--emerald);margin-top:6px">High Court docket: ' + esc(articles.highCourt.docketId) + ' · ' + esc(articles.highCourt.decision || '') + '</small>'
+              : ''
+        }
+        ${mirelleContract
+          ? '<div style="margin-top:8px;padding:8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px" data-testid="two-hearths-contract"><strong style="display:block;color:var(--gold-bright);font-size:11px">Mirelle Marriage Contract · ' + esc(String(mirelleContract.status || 'unknown').toUpperCase()) + '</strong><small style="display:block;color:var(--ink-muted);margin-top:3px">' + esc(mirelleContract.termsSummary || 'No terms recorded') + '</small>' +
+            (mirelleContract.status === 'drafted'
+              ? '<p style="font-size:11px;color:var(--ink-muted);margin:6px 0">Final terms require three separate affirmative signatures. This draft transfers no coin, grain, title or jurisdiction.</p><div style="display:flex;flex-direction:column;gap:4px;font-size:11px"><label><input type="checkbox" id="twoHearthsSignEldar"> Eldar Garamov — final acceptance</label><label><input type="checkbox" id="twoHearthsSignAliya"> Grand Duchess Aliya — final acceptance</label><label><input type="checkbox" id="twoHearthsSignMirelle"> Lady Mirelle — final acceptance</label></div><button type="button" class="cmd-btn gold" data-action="ratify-two-hearths-contract" data-contract-id="' + esc(mirelleContract.id) + '" style="margin-top:6px">Ratify Three-Signature Contract</button>'
+              : mirelleContract.status === 'ratified'
+                ? '<p style="font-size:11px;color:var(--emerald);margin:5px 0">Final contract signatures recorded. The wedding remains a separate action.</p>' + (articles.status === 'ratified'
+                  ? (['recognized', 'not_recognized', 'no_jurisdiction'].includes(articles.churchRecognition?.status)
+                    ? '<small style="display:block;color:var(--emerald);margin:6px 0">Church ruling recorded: ' + esc(String(articles.churchRecognition.status).replace(/_/g, ' ')) + ' · Pontiff-King Aurelian IX</small><button type="button" class="cmd-btn gold" data-action="solemnize-two-hearths-marriage">Solemnize Second Marriage</button>'
+                    : '<small style="display:block;color:var(--gold-bright);margin-top:6px">Church recognition remains unresolved. Seek a formal decision from Pontiff-King Aurelian IX; the wedding remains locked until the Church records its outcome.</small><button type="button" class="cmd-btn gold" data-action="ask-two-hearths-church-recognition">Request formal Church ruling from Pontiff-King Aurelian IX</button>')
+                  : '')
+                : ''
+            ) + '</div>'
+          : articles.status === 'ratified'
+            ? '<small style="display:block;color:var(--ink-muted);margin-top:6px">Draft the non-binding contract from Mirelle’s candidate card above.</small>'
+            : ''
+        }
+        ${articles.status === 'solemnized'
+          ? '<strong style="display:block;color:var(--emerald);margin-top:8px">Second marriage recorded; Aliya remains first wife and Standing Civil Regent.</strong>'
+          : articles.status === 'declined'
+            ? '<strong style="display:block;color:#d98a6c;margin-top:8px">The proposal was declined and cannot proceed.</strong>'
+            : ''
+        }
+      </div>
+      <div class="drawer-section" data-testid="darian-training-panel">
+        <h3>Darian Garamov — The Quick Measure</h3>
+        <div class="kv-row"><span>Age / Status</span><strong>13 · Acknowledged natural son · Not a House heir</strong></div>
+        <div class="kv-row"><span>Personal Instructor</span><strong>Master Edran Thalen</strong></div>
+        <div class="kv-row"><span>Loyalty / Parental Obedience</span><strong>100 / 100</strong></div>
+        <div class="kv-row"><span>Potential</span><strong>${DARIAN_GARAMOV_TRAINING_PROFILE.potential.overall}/100 · Martial ${DARIAN_GARAMOV_TRAINING_PROFILE.potential.martial} · Intelligence ${DARIAN_GARAMOV_TRAINING_PROFILE.potential.intelligence}</strong></div>
+        <div class="kv-row"><span>Blade / Footwork / Horsemanship</span><strong>${darianSkill('bladeTechnique')} / ${darianSkill('footwork')} / ${darianSkill('horsemanship')}</strong></div>
+        <div class="kv-row"><span>Roguery Knowledge / Practical Roguery</span><strong>${darianSkill('rogueryKnowledge')} / ${darianSkill('practicalRoguery')}</strong></div>
+        <div class="kv-row"><span>Black Banner</span><strong>Not a candidate · Not a member</strong></div>
+        <p style="margin:5px 0 7px;font-size:11px;color:var(--ink-muted)">His supervised 3–2 points exhibition against Ser Garrick Vane was a narrow technical training win, not battlefield superiority. Roguery is studied as theory and defensive recognition, not practiced as crime or intelligence operations.</p>
+        ${darianTrainedToday
+          ? '<small style="display:block;color:var(--gold-bright);margin-bottom:5px">Today’s supervised lesson is complete. Darian needs time to recover before another session.</small>'
+          : darianIsBannerEnrolled
+            ? '<small style="display:block;color:#d98a6c;margin-bottom:5px">Family training is suspended while formal Banner status is active.</small>'
+            : '<small style="display:block;color:var(--ink-muted);margin-bottom:5px">One supervised lesson may be recorded per campaign day.</small>'
+        }
+        <div class="action-row" style="flex-wrap:wrap">
+          ${[
+            ['blade_foundations','Blade Foundations'],
+            ['horsemanship','Horsemanship'],
+            ['tactical_reading','Maps & Tactics'],
+            ['rhetoric','Rhetoric'],
+            ['roguery_knowledge','Roguery Theory']
+          ].map(([drill,label]) => '<button type="button" class="cmd-btn" data-action="train-darian" data-drill="' + drill + '"' + (darianTrainedToday || darianIsBannerEnrolled ? ' disabled' : '') + '>' + label + '</button>').join('')}
         </div>
       </div>
       <div class="drawer-section">

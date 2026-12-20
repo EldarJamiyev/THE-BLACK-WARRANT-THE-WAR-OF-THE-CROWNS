@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" role="img" aria-labelledby="title desc">
+<title id="title">Darian Garamov — The Acknowledged Son of House Garamov</title>
+<desc id="desc">A thoughtful thirteen-year-old northern noble youth in charcoal riding and training clothes, standing in the stone library at Blackthorne Keep. Grounded medieval portrait, not a warrior adult.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39434c"/><stop offset=".48" stop-color="#1b252d"/><stop offset="1" stop-color="#090e13"/></linearGradient>
+  <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78818a"/><stop offset="1" stop-color="#272f36"/></linearGradient>
+  <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#414b55"/><stop offset=".6" stop-color="#242d36"/><stop offset="1" stop-color="#111820"/></linearGradient>
+  <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0c2a6"/><stop offset=".55" stop-color="#c39b7e"/><stop offset="1" stop-color="#a57f67"/></linearGradient>
+  <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#725137"/><stop offset=".55" stop-color="#493427"/><stop offset="1" stop-color="#241b18"/></linearGradient>
+  <linearGradient id="leather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#644b37"/><stop offset="1" stop-color="#2c211b"/></linearGradient>
+  <radialGradient id="warm" cx=".52" cy=".42" r=".62"><stop offset="0" stop-color="#d4b786" stop-opacity=".42"/><stop offset="1" stop-color="#d4b786" stop-opacity="0"/></radialGradient>
+  <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs>
+<rect width="420" height="520" fill="url(#bg)"/>
+<circle cx="213" cy="198" r="190" fill="url(#warm)"/>
+<path d="M24 0h50v520H24zM345 0h48v520h-48z" fill="#0b1116" opacity=".42"/>
+<path d="M42 75h68v260H42zM315 55h60v270h-60z" fill="url(#stone)" opacity=".25"/>
+<path d="M54 82h43M54 112h43M54 142h43M324 68h41M324 98h41M324 128h41" stroke="#aeb5b8" opacity=".24" stroke-width="3"/>
+<path d="M0 426h420v94H0z" fill="#111820"/>
+<path d="M130 0v340M286 0v340" stroke="#0d141a" stroke-width="5" opacity=".25"/>
+<path d="M43 320h75M302 314h77" stroke="#b0a58f" opacity=".18" stroke-width="2"/>
+<ellipse cx="213" cy="485" rx="132" ry="21" fill="#03070a" opacity=".7" filter="url(#shadow)"/>
+<path d="M106 520q7-116 41-150 26-24 66-25 43 0 69 25 37 39 42 150z" fill="url(#cloth)" stroke="#71808a" stroke-width="2"/>
+<path d="M169 356l43 69 42-69-16-21h-52z" fill="#4a5660" stroke="#9a9b91" stroke-width="2"/>
+<path d="M203 416l9 11 9-11 21 104h-59z" fill="#7a2630" opacity=".9"/>
+<path d="M154 214q-10-79 14-111 19-25 50-27 38-2 60 29 18 26 9 105l-13 92q-11 46-55 53-42-8-55-52z" fill="url(#skin)"/>
+<path d="M143 190q-13-94 22-129 22-22 55-22 44 0 66 36 13 25 6 93-9-24-26-40-20 17-56 20-31 2-67 42z" fill="url(#hair)"/>
+<path d="M150 151q-10 39-1 84l15-3q-5-44 7-68M278 144q12 33 1 88l-16-4q7-45-8-69" fill="url(#hair)"/>
+<path d="M167 180q15-9 31-3M231 177q17-8 31 1" stroke="#594034" stroke-width="6" stroke-linecap="round"/>
+<path d="M171 195q12-8 24 0M237 194q12-8 23 0" stroke="#34434a" stroke-width="5" stroke-linecap="round"/>
+<circle cx="185" cy="194" r="4" fill="#26313a"/><circle cx="248" cy="193" r="4" fill="#26313a"/>
+<path d="M215 198q-7 26-7 39l12 4" stroke="#9a725d" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M190 259q23 13 47-1" stroke="#805c4e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M173 295q42 22 83-2l11 35q-48 40-101 0z" fill="url(#hair)" opacity=".82"/>
+<path d="M108 403q-33 13-47 57l24 18q26-37 54-46M313 404q31 14 48 55l-24 18q-26-37-54-45" fill="url(#cloth)" stroke="#596773" stroke-width="3"/>
+<path d="M94 467l24-30 20 15-17 42M327 466l-25-28-20 16 19 40" fill="#202b34"/>
+<path d="M118 505h185" stroke="#9a7b52" stroke-width="3" opacity=".75"/>
+<path d="M71 385l33-16 27 19-34 20zM309 374l38 15-25 25-33-20z" fill="#8c2631" opacity=".75"/>
+<path d="M158 355l54 71 54-71" fill="none" stroke="#8996a0" stroke-width="2" opacity=".5"/>
+<path d="M150 380l-17 65 24 27 22-82M275 380l17 65-24 27-22-82" fill="none" stroke="url(#leather)" stroke-width="7"/>
+<path d="M82 214q18-23 37-21M298 206q19-12 35 4" stroke="#b9a788" stroke-opacity=".25" stroke-width="2" fill="none"/>
+<path d="M55 462q28-10 55 2M313 465q24-13 54-3" stroke="#8d9aa3" stroke-opacity=".18" stroke-width="2"/>
+<path d="M0 18h420M0 502h420" stroke="#a88e69" stroke-opacity=".2" stroke-width="2"/>
+<path d="M36 35h348v450H36z" stroke="#b3a07d" stroke-opacity=".09" fill="none" stroke-width="2"/>
+<path d="M42 0v520M378 0v520" stroke="#c6b38e" opacity=".08" stroke-width="1"/>
+<path d="M69 350h282" stroke="#9eacb6" opacity=".1" stroke-width="1"/>
+<text x="210" y="480" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#d9ccb0" opacity=".01">Darian Garamov</text>
+</svg>

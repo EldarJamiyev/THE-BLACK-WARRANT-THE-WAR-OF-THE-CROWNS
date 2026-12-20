@@ -8,7 +8,7 @@
 
 House Garamov is a living sovereign household, not a checklist that requires one named character for every medieval occupation. This expansion consolidates related work into existing offices and established institutions. The everyday workforce consists of unnamed retainers, servants, artisans, local officials and contracted workers.
 
-This change adds **no named character, portrait, family member, marriage, pregnancy, soldier, unit, building, resource pool or independent faction**. A new named character may be considered only when an independent story or gameplay need exists and the addition is separately approved, documented and integrated.
+This household-office consolidation creates no new named staff office, military unit, resource pool, building or independent faction. The separately documented family addition of Darian Garamov is an acknowledged minor with no House office, command authority or military headcount. The Articles of the Two Hearths remain a proposal until the required consent, court and contract stages are completed; no marriage is created by this document.
 
 ## Existing named office-holders
 
@@ -78,9 +78,11 @@ These people are valuable because their existing expertise remains consequential
 
 ## Family, marriage and succession guardrails
 
-Eldar remains married to Aliya Jamiyeva, whom he married at age 31. The campaign opens when he is 32. Canon explicitly establishes no direct child or descendant at the Campaign Day 1 opening, and Serella remains the established House heir in the current registry.
+Eldar married Aliya Jamiyeva at age 31; the campaign opens when he is 32. He has one direct child at the Campaign Day 1 opening: Darian Garamov, age thirteen, an acknowledged natural son by Lady Eveline Rosenthal. Darian has no automatic succession claim. Serella remains the established House heir in the current registry.
 
-This household expansion does not add a second wife, lover, concubine, bastard, pregnancy, child or new succession claimant. Any future child must arise from a separately authored, chronologically valid campaign event. The existing unanswered-call identity and Eldar and Aliya’s unresolved first-meeting history remain open.
+Eveline is an adult former companion and Darian’s mother; she and Eldar retain mutual affection and cooperative co-parenting. Aliya knew Darian existed before the marriage and remains Eldar’s first wife, independent Grand Duchess and Standing Civil Regent. Mirelle Ashcombe is a prospective second wife only. The proposed Articles of the Two Hearths have not been ratified, neither woman’s consent is assumed, no wedding is scheduled, and the Church of the First Light’s recognition is unresolved. No second wife, lover or concubine has been added to the Day 1 household.
+
+Any later child, legitimization or change to succession must arise from a separately authored, chronologically valid event and the required High Court process. The existing unanswered-call identity and Eldar and Aliya’s unresolved first-meeting history remain open.
 
 ## Jurisdiction and resource boundaries
 

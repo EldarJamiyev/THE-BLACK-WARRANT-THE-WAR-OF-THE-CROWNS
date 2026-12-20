@@ -145,6 +145,7 @@ test('Gen IV Phase 6: Zero generic SVG portrait fallbacks & Multi-Year Determini
     'assets/art/extended/isolde-fenwick-quiet-healer.svg',
     'assets/art/extended/tristan-valehart-keeper-of-the-stables.svg',
     'assets/art/extended/eveline-rosenthal-silver-envoy.svg',
+    'assets/art/extended/darian-garamov.svg',
     'assets/art/extended/malcolm-greymark-house-marshal.svg',
     'assets/art/extended/hugh-fenmere-warden-of-lands.svg',
     'assets/art/extended/alistair-penrose-keeper-of-seal.svg',

@@ -1,3 +1,4 @@
+import { recordDarianTrainingSession } from './blackthorne-academy.js';
 /**
  * Module 3 & Stage 1: Discrete Atomic Tick Simulation Core & Immutable Command Queue
  * Visual rendering (60 FPS) is strictly decoupled from simulation logic.
@@ -66,7 +67,13 @@ import {
   hostRoyalWeddingEvent,
   setMunicipalOrdinance,
   tickStandingRegencyDaily,
-  reviewAliyaRegencyDecision
+  reviewAliyaRegencyDecision,
+  recordTwoHearthsStateNecessity,
+  recordTwoHearthsConsent,
+  registerTwoHearthsArticles,
+  ratifyTwoHearthsMarriageContract,
+  recordTwoHearthsChurchRecognition,
+  solemnizeTwoHearthsMarriage
 } from './dynasty-romance.js';
 import { MASTERY_MATRIX_1000, computeActiveSkillModifiers } from './skill-matrix.js';
 import { normalizeBattleAftermathResult } from './tactical-battle.js';
@@ -1329,15 +1336,54 @@ export class GameSimulation {
           feedback = `Invalid High Court ruling choice: ${cmd.choiceId || 'none'}.`;
           break;
         }
+        const twoHearthsArticles = kase.id === 'case_two_hearths_articles'
+          ? s.dynasty?.articlesOfTwoHearths
+          : null;
+        if (kase.id === 'case_two_hearths_articles' && (
+          !twoHearthsArticles ||
+          twoHearthsArticles.status !== 'awaiting_high_court' ||
+          twoHearthsArticles.highCourt?.status !== 'submitted' ||
+          twoHearthsArticles.highCourt?.caseId !== kase.id ||
+          twoHearthsArticles.highCourt?.docketId !== kase.docketId ||
+          !twoHearthsArticles.stateNecessity?.submitted ||
+          twoHearthsArticles.consent?.aliya_jamiyeva?.status !== 'granted' ||
+          twoHearthsArticles.consent?.mirelle_ashcombe?.status !== 'granted' ||
+          !['ratify_two_hearths_articles', 'reject_two_hearths_articles'].includes(ch.id)
+        )) {
+          commandApplied = false;
+          feedback = 'The Two Hearths petition no longer satisfies its recorded evidence, consent and docket requirements; the Court cannot issue this ruling.';
+          break;
+        }
         kase.resolved = true;
         kase.ruling = ch.label;
+        if (twoHearthsArticles) {
+          const ratified = ch.id === 'ratify_two_hearths_articles';
+          twoHearthsArticles.status = ratified ? 'ratified' : 'declined';
+          twoHearthsArticles.highCourt = {
+            ...twoHearthsArticles.highCourt,
+            status: ratified ? 'ratified' : 'rejected',
+            decision: ratified ? 'ratified' : 'rejected',
+            ruling: ch.label,
+            decidedDay: (s.meta?.totalDaysElapsed || 0) + 1
+          };
+          twoHearthsArticles.stateNecessity = {
+            ...twoHearthsArticles.stateNecessity,
+            established: ratified,
+            reviewedBy: 'Domain High Court',
+            reviewedDay: (s.meta?.totalDaysElapsed || 0) + 1
+          };
+          feedback = ratified
+            ? 'The Domain High Court ratified the Articles of the Two Hearths. Final contract signatures and a separate solemnization are still required.'
+            : 'The Domain High Court rejected the Articles of the Two Hearths. The proposed second marriage cannot proceed.';
+        } else {
+          feedback = `High Court ruling sealed on "${kase.title}".`;
+        }
         s.morality.legality = Math.max(-100, Math.min(100, s.morality.legality + (ch.legality || 0)));
         s.morality.honour = Math.max(-100, Math.min(100, s.morality.honour + (ch.honour || 0)));
         s.morality.dread = Math.max(-100, Math.min(100, s.morality.dread + (ch.dread || 0)));
         s.morality.mercy = Math.max(-100, Math.min(100, s.morality.mercy + (ch.mercy || 0)));
         s.economy.treasurySM = Math.max(0, s.economy.treasurySM + (ch.treasury || 0));
         this.awardSkillXp('compact_law', 18);
-        feedback = `High Court ruling sealed on "${kase.title}".`;
         this.logChronicle('High Court', `${kase.title}: ${ch.label}`);
         break;
       }
@@ -1418,6 +1464,52 @@ export class GameSimulation {
         break;
       }
 
+      case 'RECORD_TWO_HEARTHS_STATE_NECESSITY': {
+        const res = recordTwoHearthsStateNecessity(s, cmd.evidence);
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) this.logChronicle('Articles of the Two Hearths', feedback);
+        break;
+      }
+      case 'RECORD_TWO_HEARTHS_CONSENT': {
+        const res = recordTwoHearthsConsent(s, cmd.participantId, cmd.granted, cmd.note || '', cmd.source || null);
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) this.logChronicle('Articles of the Two Hearths', feedback);
+        break;
+      }
+      case 'REGISTER_TWO_HEARTHS_ARTICLES': {
+        const res = registerTwoHearthsArticles(s, { docketId: cmd.docketId || '', courtDecision: cmd.courtDecision || '' });
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) { this.logChronicle('High Court Registration', feedback); this.awardSkillXp('diplomacy', 18); }
+        break;
+      }
+      case 'RATIFY_TWO_HEARTHS_MARRIAGE_CONTRACT': {
+        const res = ratifyTwoHearthsMarriageContract(s, { contractId: cmd.contractId || '', signatures: cmd.signatures || {} });
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) this.logChronicle('Two Hearths Contract Signatures', feedback);
+        break;
+      }
+      case 'RECORD_TWO_HEARTHS_CHURCH_RECOGNITION': {
+        const res = recordTwoHearthsChurchRecognition(s, {
+          decision: cmd.decision || '',
+          note: cmd.note || '',
+          source: cmd.source || null
+        });
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) this.logChronicle('Church of the First Light Recognition', feedback);
+        break;
+      }
+      case 'SOLEMNIZE_TWO_HEARTHS_MARRIAGE': {
+        const res = solemnizeTwoHearthsMarriage(s, { candidateId: cmd.candidateId || 'mirelle_ashcombe' });
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) this.logChronicle('Dynastic Marriage', feedback);
+        break;
+      }
+      case 'RECORD_DARIAN_TRAINING_SESSION': {
+        const res = recordDarianTrainingSession(s, cmd.drillId || 'blade_foundations', s.meta?.totalDaysElapsed || 0);
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) this.logChronicle('Household Training', feedback);
+        break;
+      }
       case 'HOST_ROYAL_WEDDING': {
         const res = hostRoyalWeddingEvent(s, cmd.tier || 'standard');
         commandApplied = Boolean(res.ok);

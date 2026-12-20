@@ -318,8 +318,13 @@ const evelyneCapabilities = SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY.evelyne_m
 if (evelyneCapabilities?.isCanonical !== false || evelyneCapabilities?.hasCognitiveProfile !== false || evelyneCapabilities?.canFullParley !== false || evelyneCapabilities?.searchable !== true) fail("Lady Evelyne Marcell's story-card-only capability boundaries are inconsistent.");
 if (!POLITICAL_ARCHIVE_CARDS.some(card => card.id === "pol_evelyne_marcell")) fail("Lady Evelyne Marcell's supplemental archive card is missing.");
 
-if (CANON_CHARACTERS.length !== 125 || ALL_COGNITIVE_NPCS.length !== 137) fail("Expected 125 canonical characters and 137 unified cognitive profiles.");
-if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 137) fail("Unified cognitive character IDs must be unique.");
+if (CANON_CHARACTERS.length !== 126 || ALL_COGNITIVE_NPCS.length !== 138) fail("Expected 126 canonical characters and 138 unified cognitive profiles.");
+const darianCanon = CANON_CHARACTERS.find(character => character.id === "darian_garamov");
+if (!darianCanon || darianCanon.age !== 13 || darianCanon.minorLocked !== true) fail("Darian must remain a thirteen-year-old protected family youth at Campaign Day 1.");
+if (!ALL_COGNITIVE_NPCS.some(character => character.id === "darian_garamov")) fail("Darian's cognitive dossier is missing.");
+if (!ALL_COGNITIVE_NPCS.some(character => character.id === "eveline_rosenthal" && character.age === 31)) fail("Eveline Rosenthal's Day 1 age and adult profile must be synchronized.");
+
+if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 138) fail("Unified cognitive character IDs must be unique.");
 if (AUTONOMOUS_AGENT_PROFILES.length !== 64 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 64) fail("Expected 64 unique autonomous Living Realm profiles.");
 if (INDEPENDENT_CAST_4.length !== 6 || new Set(INDEPENDENT_CAST_4.map(character => character.id)).size !== 6) fail("Expected six unique approved independent cast entries (legacy export name retained).");
 if (GREY_PENNON_COMPANY.commanderId !== "berric_kest" || GREY_PENNON_COMPANY.contractMusterOfficerId !== "deren_kaust" || GREY_PENNON_COMPANY.hasFixedStandingStrength !== false) fail("Grey Pennon command and no-fixed-strength canon must remain under Berric Kest.");
