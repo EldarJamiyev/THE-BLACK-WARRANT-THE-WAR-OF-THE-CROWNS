@@ -39,7 +39,7 @@ export function renderChronicleBookModalHTML(bookState = {}) {
     bodyHTML = `
       <div class="chronicle-book-layout">
         <aside class="chronicle-book-sidebar" aria-label="Book I Table of Contents">
-          <input id="bookSearchInput" type="search" value="${esc(query)}" placeholder="Search 19 narrative entries, names, deeds…" aria-label="Search Book I chapters" style="width:100%;padding:7px 9px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
+          <input id="bookSearchInput" type="search" value="${esc(query)}" placeholder="Search ${CHRONICLE_BOOK_CHAPTERS.length} narrative entries, names, deeds…" aria-label="Search Book I chapters" style="width:100%;padding:7px 9px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
           <div style="display:flex;flex-wrap:wrap;gap:4px">
             <button type="button" class="cmd-btn ${partId === 'all' ? 'gold' : ''}" data-action="book-part-filter" data-part="all" style="font-size:11px;padding:3px 7px">All (${CHRONICLE_BOOK_CHAPTERS.length})</button>
             ${CHRONICLE_BOOK_PARTS.map((p, idx) => `
