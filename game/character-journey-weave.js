@@ -278,7 +278,9 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
         ? 'manuscript/character-development/chapters/22-harlan-wycliffe-the-weight-behind-the-load.md'
         : characterId === 'ysabet_marlowe'
           ? 'manuscript/character-development/chapters/23-ysabet-marlowe-the-silver-before-winter.md'
-          : null,
+          : characterId === 'darian_garamov'
+            ? 'manuscript/eldar-garamov/the-silver-envoy-and-the-quick-measure.md'
+            : null,
     supplementalHistoryDocuments,
     supplementalHistoryDocument,
     dossierSummary,
