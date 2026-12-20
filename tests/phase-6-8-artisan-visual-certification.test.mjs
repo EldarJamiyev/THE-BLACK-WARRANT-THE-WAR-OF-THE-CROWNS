@@ -372,3 +372,51 @@ test('Phase 6.16: Vellum status and metadata colours meet WCAG AA contrast on bo
   const heroTitle = colorFrom('.artisan-book-page-left .artisan-book-hero .dossier-name');
   assert.ok(contrast(heroTitle, '#271d14') >= 4.5, 'Identity title remains readable on its dark oak header');
 });
+
+
+test('Phase 6.17: Shared settlement and Deep Reach court cards avoid compressed columns', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
+  const ruleBody = (selector) => {
+    const marker = String.fromCharCode(10) + selector + ' {';
+    const position = css.indexOf(marker);
+    assert.ok(position >= 0, 'Missing court sizing rule: ' + selector);
+    const open = css.indexOf('{', position);
+    const close = css.indexOf('}', open);
+    assert.ok(open >= 0 && close > open, 'Malformed court sizing rule: ' + selector);
+    return css.slice(open + 1, close);
+  };
+
+  assert.ok(ruleBody('.artisan-hub-court').includes('min-width: 0;'));
+
+  const grid = ruleBody('.artisan-court-grid');
+  assert.ok(
+    grid.includes('grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));'),
+    'Court cards must stack until each card has enough width for its portrait and copy'
+  );
+  assert.ok(grid.includes('width: 100%;'));
+  assert.ok(grid.includes('min-width: 0;'));
+
+  const gridItem = ruleBody('.artisan-court-grid > *');
+  assert.ok(gridItem.includes('min-width: 0;'), 'Settlement and Deep Reach card roots must not impose min-content width');
+  assert.ok(gridItem.includes('box-sizing: border-box;'));
+
+  const meta = ruleBody('.artisan-court-meta');
+  assert.ok(meta.includes('min-width: 0;'));
+  assert.ok(meta.includes('overflow-wrap: anywhere;'), 'Long names and offices must wrap rather than force a card wider');
+
+  const actions = ruleBody('.artisan-court-actions');
+  assert.ok(actions.includes('grid-template-columns: repeat(2, minmax(0, 1fr));'));
+  assert.ok(actions.includes('min-width: 0;'));
+  const actionButton = ruleBody('.artisan-court-actions .cmd-btn');
+  assert.ok(actionButton.includes('min-width: 0;'));
+  assert.ok(actionButton.includes('white-space: normal;'));
+
+  assert.ok(
+    css.includes('.artisan-court-card.is-sovereign { display:grid; grid-template-columns:86px minmax(0,1fr);'),
+    'The sovereign portrait rail must retain its established 86px size'
+  );
+  assert.ok(
+    css.includes('.artisan-court-card.is-compact-seat { max-width:330px; display:grid; grid-template-columns:66px minmax(0,1fr);'),
+    'Compact institutional portrait rails must retain their established 66px size'
+  );
+});
