@@ -15,6 +15,17 @@ import {
 import { buildCognitivePromptPacket } from '../game/gemini-bridge.js';
 import { CANON_SETTLEMENTS, POLITIES } from '../game/canon-data.js';
 import { renderSettlementHubHTML } from '../game/ui-modals.js';
+import { isPartyAtLivingGrounds } from '../game/l5-settlement-renderer.js';
+
+test('Living grounds allow local interaction only at a reached settlement', () => {
+  const party = { locationId: 'blackthorne_keep', route: ['blackthorne_keep', 'frostgate'], edgeProgressKm: 0 };
+  assert.equal(isPartyAtLivingGrounds(party, 'blackthorne_keep'), true);
+  party.edgeProgressKm = 0.5;
+  assert.equal(isPartyAtLivingGrounds(party, 'blackthorne_keep'), false);
+  assert.equal(isPartyAtLivingGrounds(party, 'frostgate'), false);
+  Object.assign(party, { locationId: 'frostgate', route: [], edgeProgressKm: 0 });
+  assert.equal(isPartyAtLivingGrounds(party, 'frostgate'), true);
+});
 
 test('Settlement header follows legal ownership and labels temporary control', () => {
   const sim = new GameSimulation({ seed: 710 });

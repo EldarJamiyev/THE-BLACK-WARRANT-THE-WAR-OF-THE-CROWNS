@@ -17,6 +17,12 @@ import { selectTerritorialStatus } from './territorial-engine.js';
 
 export const L5_SUPPORTED_SETTLEMENTS = Object.freeze(['blackthorne_keep', 'frostgate']);
 
+export function isPartyAtLivingGrounds(party, settlementId) {
+  if (!party || party.locationId !== settlementId) return false;
+  // locationId remains the last reached node while the party travels along an edge.
+  return !(party.route?.length > 1 && Number(party.edgeProgressKm) > 0);
+}
+
 const WEAR_W = 160;
 const WEAR_H = 100;
 const LOGICAL_W = 1280;
@@ -312,7 +318,7 @@ export class L5LivingSettlementController {
         return { kind: 'npc', actor };
       }
     }
-    const isPlayerHere = (this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === this.settlementId;
+    const isPlayerHere = isPartyAtLivingGrounds(this.sim?.state?.logistics?.playerParty, this.settlementId);
     if (isPlayerHere && Math.hypot(this.playerPos.x - x, this.playerPos.y - y) <= 28) {
       return { kind: 'eldar' };
     }
@@ -352,7 +358,7 @@ export class L5LivingSettlementController {
     this._onClick = (e) => {
       const pt = this._canvasCoords(e);
       const hit = this._hitTest(pt.x, pt.y);
-      const isPlayerHere = (this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === this.settlementId;
+      const isPlayerHere = isPartyAtLivingGrounds(this.sim?.state?.logistics?.playerParty, this.settlementId);
       if (hit?.kind === 'npc') {
         this.callbacks.onOpenParley?.(hit.actor.id, hit.actor.district.label, { remoteCourier: !isPlayerHere });
         return;
@@ -375,7 +381,7 @@ export class L5LivingSettlementController {
 
     this._onKeyDown = (e) => {
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
-      const isPlayerHere = (this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === this.settlementId;
+      const isPlayerHere = isPartyAtLivingGrounds(this.sim?.state?.logistics?.playerParty, this.settlementId);
       if (!isPlayerHere) return;
       const k = e.key.toLowerCase();
       if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
@@ -418,7 +424,7 @@ export class L5LivingSettlementController {
       this.lastFrameMs = performance.now() - t0;
       const perfEl = document.getElementById('l5PerfBadge');
       if (perfEl && Math.floor(ts / 500) !== Math.floor((ts - dt * 1000) / 500)) {
-        const isPlayerHere = (this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === this.settlementId;
+        const isPlayerHere = isPartyAtLivingGrounds(this.sim?.state?.logistics?.playerParty, this.settlementId);
         const totalPresent = this.npcActors.size + (isPlayerHere ? 1 : 0);
         perfEl.textContent = `Pure-2D Living Grounds · ${totalPresent} Figures`;
       }
@@ -439,7 +445,7 @@ export class L5LivingSettlementController {
 
   step(dt) {
     // 1. Update Eldar movement (WASD or click-to-walk) strictly when physically stationed at this settlement
-    const isPlayerHere = (this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === this.settlementId;
+    const isPlayerHere = isPartyAtLivingGrounds(this.sim?.state?.logistics?.playerParty, this.settlementId);
     const speed = 135;
     if (isPlayerHere) {
       let vx = 0;
@@ -591,7 +597,7 @@ export class L5LivingSettlementController {
     }
 
     // 4. Live Economy, Military Logistics & Territorial Siege/Occupation State
-    const isPlayerHere = (this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep') === this.settlementId;
+    const isPlayerHere = isPartyAtLivingGrounds(this.sim?.state?.logistics?.playerParty, this.settlementId);
     const terr = this.sim?.state ? selectTerritorialStatus(this.sim.state, this.settlementId, this.sim.graph) : null;
     const grainWagons = Math.max(1, Math.min(8, Math.round((eco.grainStoresT || 1900) / 320)));
     const grainDist = this.layout.districts.find(d => d.tab === 'market') || this.layout.districts[0];
