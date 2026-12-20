@@ -330,7 +330,7 @@ test('Stage 6 Canon & HTML Reconciliation: 1,025 Story Cards, 137 cognitive NPCs
   assert.equal(STORY_CARDS.length, 10);
   assert.equal(extendedCards.length, 1015);
   assert.equal(CANON_TOTAL_STORY_CARD_COUNT, 1025);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 137);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 138);
 
   const indexHtml = fs.readFileSync('index.html', 'utf8');
   assert.ok(indexHtml.includes('id="toggleBannerCustomizerBtn"'));
@@ -342,7 +342,7 @@ test('Stage 6 Canon & HTML Reconciliation: 1,025 Story Cards, 137 cognitive NPCs
   const wikiHtml = fs.readFileSync('black_warrant_fandom_ultimate.html', 'utf8');
   assert.ok(wikiHtml.includes('extended.length===1015'));
   assert.ok(wikiHtml.includes('C.CANON_TOTAL_STORY_CARD_COUNT===1025'));
-  assert.ok(wikiHtml.includes('N.ALL_COGNITIVE_NPCS.length===137'));
+  assert.ok(wikiHtml.includes('N.ALL_COGNITIVE_NPCS.length===138'));
 
   const agentsMd = fs.readFileSync('AGENTS.md', 'utf8');
   assert.ok(agentsMd.includes('1,015') && agentsMd.includes('1,025'));
