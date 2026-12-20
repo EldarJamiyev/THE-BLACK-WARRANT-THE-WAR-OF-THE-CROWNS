@@ -1335,15 +1335,48 @@ export class GameSimulation {
           feedback = `Invalid High Court ruling choice: ${cmd.choiceId || 'none'}.`;
           break;
         }
+        const twoHearthsArticles = kase.id === 'case_two_hearths_articles'
+          ? s.dynasty?.articlesOfTwoHearths
+          : null;
+        if (kase.id === 'case_two_hearths_articles' && (
+          !twoHearthsArticles ||
+          twoHearthsArticles.status !== 'awaiting_high_court' ||
+          twoHearthsArticles.highCourt?.status !== 'submitted' ||
+          twoHearthsArticles.highCourt?.caseId !== kase.id ||
+          twoHearthsArticles.highCourt?.docketId !== kase.docketId ||
+          !twoHearthsArticles.stateNecessity?.established ||
+          twoHearthsArticles.consent?.aliya_jamiyeva?.status !== 'granted' ||
+          twoHearthsArticles.consent?.mirelle_ashcombe?.status !== 'granted' ||
+          !['ratify_two_hearths_articles', 'reject_two_hearths_articles'].includes(ch.id)
+        )) {
+          commandApplied = false;
+          feedback = 'The Two Hearths petition no longer satisfies its recorded evidence, consent and docket requirements; the Court cannot issue this ruling.';
+          break;
+        }
         kase.resolved = true;
         kase.ruling = ch.label;
+        if (twoHearthsArticles) {
+          const ratified = ch.id === 'ratify_two_hearths_articles';
+          twoHearthsArticles.status = ratified ? 'ratified' : 'declined';
+          twoHearthsArticles.highCourt = {
+            ...twoHearthsArticles.highCourt,
+            status: ratified ? 'ratified' : 'rejected',
+            decision: ratified ? 'ratified' : 'rejected',
+            ruling: ch.label,
+            decidedDay: (s.meta?.totalDaysElapsed || 0) + 1
+          };
+          feedback = ratified
+            ? 'The Domain High Court ratified the Articles of the Two Hearths. Final contract signatures and a separate solemnization are still required.'
+            : 'The Domain High Court rejected the Articles of the Two Hearths. The proposed second marriage cannot proceed.';
+        } else {
+          feedback = `High Court ruling sealed on "${kase.title}".`;
+        }
         s.morality.legality = Math.max(-100, Math.min(100, s.morality.legality + (ch.legality || 0)));
         s.morality.honour = Math.max(-100, Math.min(100, s.morality.honour + (ch.honour || 0)));
         s.morality.dread = Math.max(-100, Math.min(100, s.morality.dread + (ch.dread || 0)));
         s.morality.mercy = Math.max(-100, Math.min(100, s.morality.mercy + (ch.mercy || 0)));
         s.economy.treasurySM = Math.max(0, s.economy.treasurySM + (ch.treasury || 0));
         this.awardSkillXp('compact_law', 18);
-        feedback = `High Court ruling sealed on "${kase.title}".`;
         this.logChronicle('High Court', `${kase.title}: ${ch.label}`);
         break;
       }
