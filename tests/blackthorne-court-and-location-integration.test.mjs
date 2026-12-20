@@ -5,7 +5,9 @@ import {
   CANON_CHARACTERS,
   CANON_SETTLEMENTS,
   CANON_SOCIAL_GROUPS,
+  resolveCharacterIllustratedArt
 } from '../game/canon-data.js';
+import { existsSync } from 'node:fs';
 import {
   ALL_COGNITIVE_NPCS,
   CHARACTER_BY_ID_MAP,
@@ -66,6 +68,31 @@ const EXPECTED_IDS = Object.freeze([
   'ysoria_vale'
 ]);
 
+const PORTRAIT_ART_BY_ID = Object.freeze({
+  "eveline_rosenthal": "assets/art/characters/LADY EVELINE ROSENTHAL — “THE SILVER ENVOY · PRINCIPAL ENVOY OF HOUSE GARAMOV”.jpg",
+  "malcolm_greymark": "assets/art/characters/SER MALCOLM GREYMARK — “THE HOUSE MARSHAL · MARSHAL OF HOUSE GARAMOV”.jpg",
+  "hugh_fenmere": "assets/art/characters/LORD HUGH FENMERE — “WARDEN OF THE LANDS · ESTATE AND RURAL WARDEN”.jpg",
+  "alistair_penrose": "assets/art/characters/LORD ALISTAIR PENROSE — “KEEPER OF THE SEAL · CHANCELLOR OF HOUSE GARAMOV”.jpg",
+  "roland_ashcombe": "assets/art/characters/SER ROLAND ASHCOMBE — “THE SHIELD AT THE DOOR · CAPTAIN OF THE HOUSEHOLD GUARD”.jpg",
+  "benedict_crownhall": "assets/art/characters/MASTER BENEDICT CROWNHALL — “KEEPER OF THE PURSE · BLACK BANNER PAYMASTER”.jpg",
+  "corvin_steelwright": "assets/art/characters/MASTER CORVIN STEELWRIGHT — “THE STEEL KEEPER · BANNER ARMOURY CUSTODIAN”.jpg",
+  "garrick_morn": "assets/art/characters/LORD GARRICK MORN — “THE BLACK GAVEL · PROVOST MARSHAL OF THE BLACK BANNER”.jpg",
+  "oswin_fletcher": "assets/art/characters/SER OSWIN FLETCHER — “THE RAVEN'S REACH · COMMANDER OF THE BANNER ARCHERS”.jpg",
+  "edric_stoneward": "assets/art/characters/MASTER EDRIC STONEWARD — “THE STONEBREAKER · BANNER MASTER OF ENGINEERS”.jpg",
+  "roderic_vale": "assets/art/characters/LORD RODERIC VALE — “THE BLACK SPUR · COMMANDER OF THE BANNER CAVALRY”.jpg",
+  "gareth_blackthorn": "assets/art/characters/SER GARETH BLACKTHORN — “THE IRON HAND · MASTER OF ARMS”.jpg",
+  "halric_voss": "assets/art/characters/COMMANDER HALRIC VOSS — “THE RELUCTANT VETERAN · SENIOR BANNER OFFICER”.jpg",
+  "brynn_calder": "assets/art/characters/SER BRYNN CALDER — “THE STANDARD-BEARER · KEEPER OF THE CROWNED RAVEN”.jpg",
+  "torren_reed": "assets/art/characters/CAPTAIN TORREN REED — “MASTER OF SCOUTS · BLACK BANNER RECONNAISSANCE CAPTAIN”.jpg",
+  "beatrice_fenwick": "assets/art/characters/LADY BEATRICE FENWICK — “THE HOUSEHOLD'S COURTESY · SENIOR LADY OF THE INNER HOUSEHOLD”.jpg",
+  "nella_reed": "assets/art/characters/MISTRESS NELLA REED — “THE QUIET ROUTINE · SENIOR HOUSEHOLD ATTENDANT”.jpg",
+  "ysoria_vale": "assets/art/characters/LADY YSORIA VALE — “THE LITERATE COMPANION · LADY OF THE INNER HOUSEHOLD”.jpg",
+  "evelyne_marcell": "assets/art/characters/LADY EVELYNE MARCELL — “THE VELVET ROSE · COURTLY CONFIDANTE”.jpg",
+  "tristan_valehart": "assets/art/characters/SER TRISTAN VALEHART — “KEEPER OF THE STABLES”.jpg",
+  "isolde_fenwick": "assets/art/characters/MISTRESS ISOLDE FENWICK — “THE QUIET HEALER”.jpg",
+  "mathias_wrenford": "assets/art/characters/LORD MATHIAS WRENFORD — “THE STEADY HAND”.jpg"
+});
+
 const STORYCARD_ONLY_ID = 'evelyne_marcell';
 
 const RESERVED_IDS = Object.freeze([
@@ -95,7 +122,11 @@ test('the 18 approved Blackthorne main characters are canonical, cognitive, auto
     assert.ok(cognitiveIds.has(id), `not in cognitive cast: ${id}`);
     assert.equal(CHARACTER_CAPABILITY_REGISTRY[id]?.searchable, true, `not searchable: ${id}`);
     assert.equal(character.locationId, 'blackthorne_keep', `wrong home location: ${id}`);
-    assert.ok(character.art?.startsWith('assets/art/extended/'), `missing dedicated portrait path: ${id}`);
+    const expectedPortrait = PORTRAIT_ART_BY_ID[id];
+    assert.ok(expectedPortrait, `missing expected portrait mapping: ${id}`);
+    assert.equal(character.art, expectedPortrait, `wrong dedicated portrait path: ${id}`);
+    assert.equal(resolveCharacterIllustratedArt(character), expectedPortrait, `portrait resolver did not use the new image: ${id}`);
+    assert.ok(existsSync(new URL(`../${expectedPortrait}`, import.meta.url)), `portrait file is missing from the repository: ${expectedPortrait}`);
     assert.ok(keep.presentCharacters.includes(id), `not in Blackthorne presence registry: ${id}`);
     assert.ok(AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === id), `missing Living Realm agent: ${id}`);
 
@@ -125,6 +156,9 @@ test('Lady Evelyne Marcell remains separately searchable and story-card-only', (
   const figure = EVELYNE_MARCELL_STORYCARD_ONLY;
   assert.equal(figure.id, STORYCARD_ONLY_ID);
   assert.equal(figure.storyCardOnly, true);
+  assert.equal(figure.art, PORTRAIT_ART_BY_ID[STORYCARD_ONLY_ID]);
+  assert.equal(resolveCharacterIllustratedArt(figure), PORTRAIT_ART_BY_ID[STORYCARD_ONLY_ID]);
+  assert.ok(existsSync(new URL(`../${figure.art}`, import.meta.url)));
   assert.equal(figure.age, 18);
   assert.equal(figure.locationId, 'blackthorne_keep');
   assert.ok(!CANON_CHARACTERS.some(character => character.id === STORYCARD_ONLY_ID));
@@ -157,6 +191,9 @@ test('the three user-reserved household professionals remain the existing distin
     assert.ok(record, `existing reserved record disappeared: ${id}`);
     assert.equal(record.role, role);
     assert.equal(record.locationId, 'blackthorne_keep');
+    assert.equal(record.art, PORTRAIT_ART_BY_ID[id], `wrong household portrait path: ${id}`);
+    assert.equal(resolveCharacterIllustratedArt(record), PORTRAIT_ART_BY_ID[id]);
+    assert.ok(existsSync(new URL(`../${record.art}`, import.meta.url)), `household portrait file is missing: ${record.art}`);
   }
   assert.ok(!BLACKTHORNE_COURT_CHARACTERS.some(character => RESERVED_IDS.includes(character.id)));
 });
