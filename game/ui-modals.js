@@ -868,6 +868,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
                     <span class="rp-swipe-controls">
                       ${variants.length > 1 ? `<button type="button" class="rp-mini-btn" data-action="swipe-variant" data-dir="-1" aria-label="Previous reply">◀</button><span class="tabular">${vIdx + 1}/${variants.length}</span><button type="button" class="rp-mini-btn" data-action="swipe-variant" data-dir="1" aria-label="Next reply">▶</button>` : ''}
                       <button type="button" class="rp-mini-btn" data-action="regenerate-parley" data-char="${character.id}" ${isLoading ? 'disabled' : ''}>↻ Regenerate</button>
+                      <button type="button" class="rp-mini-btn" data-action="open-ai-settings">Change model</button>
                     </span>
                   ` : ''}
                 </div>

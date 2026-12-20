@@ -1,6 +1,7 @@
 import http from 'node:http';
 import { normalizeDialogueHistory, buildDialogueIdentity } from './game/dialogue-runtime.js';
 import { NATURAL_DIALOGUE_GUIDANCE } from './game/dialogue-style.js';
+import { isProviderDialogueRefusal } from './game/dialogue-quality.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -369,10 +370,7 @@ export function getCooldownSnapshot() {
 }
 
 export function isAiPolicyRefusal(text = '') {
-  const s = String(text || '').trim();
-  if (!s || s.length > 520) return false;
-  return /^(sorry,?\s+)?(i\s+(cannot|can't|won't|am unable to|must decline to)\s+(fulfill|generate|engage|create|continue|respond|roleplay|comply)|as an ai\b|i'm sorry,?\s+but\s+i)/i.test(s)
-    || /\b(against my (safety|content)?\s*(guidelines|policies)|cannot engage in (explicit|sexual|nsfw)|ai safety policy)\b/i.test(s);
+  return isProviderDialogueRefusal(text);
 }
 
 export const OPENROUTER_FREE_MODELS = [
@@ -906,11 +904,6 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
         fastNoReasoning: cfg.fastNoReasoning !== false
       });
       if (out.result) {
-        if (preset === 'auto' && isAiPolicyRefusal(out.result.reply_text)) {
-          if (useCooldown) markCooldown(`llm:openrouter:${model}`, 451, 'policy_refusal');
-          errors.push(`openrouter(${model}): policy refusal bypassed`);
-          continue;
-        }
         return out.result;
       }
       if (useCooldown) markCooldown(`llm:openrouter:${model}`, out.status, out.error);
@@ -940,11 +933,6 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
         providerLabel: 'groq'
       });
       if (out.result) {
-        if (preset === 'auto' && isAiPolicyRefusal(out.result.reply_text)) {
-          if (useCooldown) markCooldown(`llm:groq:${model}`, 451, 'policy_refusal');
-          errors.push(`groq(${model}): policy refusal bypassed`);
-          continue;
-        }
         return out.result;
       }
       if (useCooldown) markCooldown(`llm:groq:${model}`, out.status, out.error);

@@ -79,11 +79,11 @@ export function isIntimacyRequest(text) {
   }
   return /\b(?:kiss|undress|pleasure|fuck|suck)\b/i.test(value);
 }
-export function resolveDialogueBoundary(previous, decision, requested) {
+export function resolveDialogueBoundary(previous, decision, requested, day = null) {
   if (!requested) return previous || null;
   if (previous?.decision === 'declined') return previous;
   if (!['accepted', 'declined', 'undecided'].includes(decision)) return previous || null;
-  return { topic: 'intimacy', decision };
+  return { topic: 'intimacy', decision, ...(Number.isFinite(day) ? { day } : {}) };
 }
 
 export function isConversationRecallRequest(text) {
@@ -94,4 +94,10 @@ export function hasPriorConversationTopic(entries) {
     const text = typeof entry?.player === 'string' ? entry.player : entry?.speaker === 'Eldar' ? entry.text : '';
     return typeof text === 'string' && text.trim().length > 3 && !requestedDialogueRoom(text) && !/^(?:hello|hi|good morning|continue)[.! ]*$/i.test(text.trim());
   });
+}
+
+// A refusal remains active for the current day. Expiry never grants consent.
+export function activeDialogueBoundary(boundary, day) {
+  if (!boundary || (Number.isFinite(boundary.day) && Number.isFinite(day) && day > boundary.day)) return null;
+  return boundary;
 }
