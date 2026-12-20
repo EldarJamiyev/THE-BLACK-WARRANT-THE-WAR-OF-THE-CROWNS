@@ -386,27 +386,37 @@ test('Phase 6.17: Shared settlement and Deep Reach court cards avoid compressed 
     return css.slice(open + 1, close);
   };
 
-  const courtRail = ruleBody('.artisan-hub-court');
-  assert.match(courtRail, /min-width:\\s*0/i, 'The settlement court rail must size within its grid track');
+  assert.ok(ruleBody('.artisan-hub-court').includes('min-width: 0;'));
 
   const grid = ruleBody('.artisan-court-grid');
-  assert.match(
-    grid,
-    /grid-template-columns:\\s*repeat\\(auto-fit,\\s*minmax\\(min\\(100%,\\s*230px\\),\\s*1fr\\)\\)/i,
+  assert.ok(
+    grid.includes('grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));'),
     'Court cards must stack until each card has enough width for its portrait and copy'
   );
-  assert.match(grid, /min-width:\\s*0/i);
-  assert.match(grid, /width:\\s*100%/i);
+  assert.ok(grid.includes('width: 100%;'));
+  assert.ok(grid.includes('min-width: 0;'));
 
   const gridItem = ruleBody('.artisan-court-grid > *');
-  assert.match(gridItem, /min-width:\\s*0/i, 'Settlement and Deep Reach card roots must not impose min-content width');
-  assert.match(gridItem, /box-sizing:\\s*border-box/i);
+  assert.ok(gridItem.includes('min-width: 0;'), 'Settlement and Deep Reach card roots must not impose min-content width');
+  assert.ok(gridItem.includes('box-sizing: border-box;'));
 
   const meta = ruleBody('.artisan-court-meta');
-  assert.match(meta, /min-width:\\s*0/i);
-  assert.match(meta, /overflow-wrap:\\s*anywhere/i, 'Long names and offices must wrap rather than force a card wider');
+  assert.ok(meta.includes('min-width: 0;'));
+  assert.ok(meta.includes('overflow-wrap: anywhere;'), 'Long names and offices must wrap rather than force a card wider');
 
   const actions = ruleBody('.artisan-court-actions');
-  assert.match(actions, /repeat\\(2,\\s*minmax\\(0,\\s*1fr\\)\\)/i, 'Action buttons must share available width without intrinsic expansion');
-  assert.match(ruleBody('.artisan-court-actions .cmd-btn'), /min-width:\\s*0/i);
+  assert.ok(actions.includes('grid-template-columns: repeat(2, minmax(0, 1fr));'));
+  assert.ok(actions.includes('min-width: 0;'));
+  const actionButton = ruleBody('.artisan-court-actions .cmd-btn');
+  assert.ok(actionButton.includes('min-width: 0;'));
+  assert.ok(actionButton.includes('white-space: normal;'));
+
+  assert.ok(
+    css.includes('.artisan-court-card.is-sovereign { display:grid; grid-template-columns:86px minmax(0,1fr);'),
+    'The sovereign portrait rail must retain its established 86px size'
+  );
+  assert.ok(
+    css.includes('.artisan-court-card.is-compact-seat { max-width:330px; display:grid; grid-template-columns:66px minmax(0,1fr);'),
+    'Compact institutional portrait rails must retain their established 66px size'
+  );
 });
