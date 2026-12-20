@@ -267,7 +267,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
     ...(HISTORY_XXXVII_IDS.has(characterId) ? [HISTORY_XXXVII_DOCUMENT] : [])
   ];
-  const supplementalHistoryDocument = supplementalHistoryDocuments.at(-1) || null;
+  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT).at(-1) || null;
   return [characterId, Object.freeze({
     characterId,
     document: FILES[volume],
@@ -281,7 +281,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XXXII_IDS.has(characterId) ? [HISTORY_XXXII_DOCUMENT] : []),
       ...(HISTORY_XXXIII_IDS.has(characterId) ? [HISTORY_XXXIII_DOCUMENT] : []),
       ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
-      ...(HISTORY_XXXVII_IDS.has(characterId) ? [HISTORY_XXXVII_DOCUMENT] : [])
+
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: characterId === 'serella_garamov'
