@@ -60,6 +60,8 @@ The Church of the First Light's doctrine on a second recognized marriage is not 
 - **ratified:** High Court has registered the Articles; a second marriage contract may be drafted.
 - **solemnized:** separate marriage contract and wedding have been validly recorded.
 - **declined:** either woman refused; proposal cannot proceed.
-- **unresolved:** an external authority, including the Church of the First Light, has not determined its recognition.
+- **unresolved:** the Articles' separate `churchRecognition.status` remains unresolved; the competent Church authority has not determined its recognition.
+
+The opening `churchRecognition.status` is `unresolved`, with Pontiff-King Aurelian IX as the existing Church authority. A completed ecclesiastical decision must be recorded as `recognized`, `not_recognized` or `no_jurisdiction`, with its dated source and ruling. A High Court docket or player-entered reference is not Church approval. Until a documented Church outcome exists, the wedding action remains locked.
 
 **Current opening-state value:** `proposed`. Aliya and Mirelle's recorded consent values are both `pending`; no second marriage exists.
