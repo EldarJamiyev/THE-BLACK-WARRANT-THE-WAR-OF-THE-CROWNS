@@ -86,7 +86,7 @@ Vane Garamov retains his dedicated persistent-NPC implementation and evidence le
 
 This branch adds `game/character-literary-canon.js`, attaches its profiles to NPC dossiers and cognitive dialogue packets, uses private-voice material in deterministic offline personal dialogue, and adds automated tests. The Arc Bible, Relationship Matrix and Voice Guide define the story work. Aliya’s first companion scene is deliberately marked as a development fragment, not a completed chapter.
 
-## Measurable 50-Point Character Quality Audit Scorecard (Live Baseline)
+## Historical 50-Point Character Quality Audit Scorecard (superseded baseline)
 
 Scored strictly on what is **actually demonstrated** in completed manuscript prose (`manuscript/character-development/chapters/`) and runtime dialogue/agency (`game/character-literary-canon.js`, `game/living-realm.js`, `game/npc-brain.js`), across the 10 editorial dimensions (0–5 each; target `>= 40/50` per principal):
 
@@ -349,3 +349,14 @@ The four supplementary family histories are authored supporting figures rather t
 - No new active NPC, surface entrance, route, settlement, province, population, workforce total, relationship score, campaign memory, secret holder, treaty, arrest, death or labor-reform result was added. Eldar's binding canon and all Deep Reach campaign arcs remain unchanged.
 
 **Editorial boundary:** This closes a literary-routing gap, not a claim that Korvin's full lifetime or all five Measures' future officeholders are complete. Structural tests validate discoverability and boundaries; emotional impact and campaign payoff still require scene-level review and play.
+
+
+---
+
+## 20 December 2026 — Garamov Domain priority synthesis
+
+The current role-based assessment is now consolidated in [Garamov Domain — Character, Location and Story Priority Audit](./GARAMOV_DOMAIN_PRIORITY_AUDIT.md). It separates Domain-wide institutional importance from the preferred central ensemble, identifies underappreciated Domain and wider-world characters, and ranks the next character and location story opportunities.
+
+The current saved-file chapter register is 27/27 complete at 353,563 whitespace-delimited words. The earlier 50-point table in this document is retained as a historical editorial snapshot; it has not been rescored and must not be presented as a live comparative ranking. Chapter completion, profile coverage and automated routing do not themselves certify literary quality.
+
+The new priority audit is an editorial reference only. It does not create or alter canon, offices, map geography, population, military totals, relationships, private knowledge or campaign outcomes.
