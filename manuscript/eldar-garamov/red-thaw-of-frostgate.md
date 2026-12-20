@@ -4,7 +4,7 @@
 **Chronology:** Eldar Garamov, age twenty-five; Toğrul Garamov, age twenty-one; Ser Kael Draven, age twenty-eight. Late winter, seven years before Campaign Day 1. No calendar year is asserted.  
 **Status:** Historical companion narrative and campaign record.  
 **Viewpoint:** Close third-person limited, centred on Eldar Garamov.  
-**Canon boundary:** This is a foreign invasion led by King Orsovan of an unnamed Lesser Crown and a coalition of allied lesser-crown contingents. King Rovan III is already King of Garam at this point in Eldar’s life and remains so. Rovan is not the aggressor, does not order the Whitebarrow atrocity, and is not killed, deposed or displaced. The coalition’s territory and exact border are not added to the surveyed world map.
+**Canon boundary:** The invasion was led by the unnamed former King of Garam, the predecessor of King Rovan III, who was no longer the reigning sovereign. Rovan III had already ruled Garam since before Eldar’s twentieth year and remains King throughout the Red Thaw and on Campaign Day 1. The record does not establish the former King’s personal name, the date or manner in which his reign ended, or his intervening whereabouts; none is invented here. He led a 14,000-person coalition of allied Lesser Crown contingents and contracted formations. Rovan did not order the invasion or the Whitebarrow and Gatewatch atrocities. No new mapped polity, surveyed border, succession crisis or alternate Garam ruler is created.
 
 ---
 
@@ -22,9 +22,9 @@ The clerk insisted that the Crown’s claim was an administrative correction, no
 
 Eldar returned the paper without breaking its seal. The claim would be registered, the copies compared, and the delegation received under the law of the Outer Hall. No assessor would cross the boundary without an express writ.
 
-That evening, a second report arrived. The foreign force of King Orsovan, ruler of a Lesser Crown whose borders were not part of the Domain’s detailed survey, had assembled with allied contingents. It was not a Garam imperial levy. Its officers had been observed carrying copied versions of the same mineral claim.
+That evening, a second report arrived. The unnamed former King of Garam, predecessor of King Rovan III, had assembled a 14,000-person coalition from allied Lesser Crown contingents and contracted formations. He was no longer the reigning sovereign: Rovan III had ruled Garam since before Eldar’s twentieth year. The former King’s personal name, the circumstances and date of his departure from the throne, and his intervening whereabouts were not established by the reports and were not supplied by Eldar. The coalition was not a Garam Imperial levy. Its officers had been observed carrying copied versions of the same mineral claim.
 
-Eldar sent the evidence to Odran Voss for authentication and ordered the frontier watches to report movement without provoking it. He also sent a formal notice to Rimegard. King Rovan III had ruled Garam since before Eldar’s twentieth year; there was no succession crisis to exploit and no reason to disguise the identity of the lawful King. The question was whether the foreign crown would be stopped before its claim became an invasion.
+Eldar sent the evidence to Odran Voss for authentication and ordered the frontier watches to report movement without provoking it. He also sent a formal notice to Rimegard. King Rovan III had ruled Garam since before Eldar’s twentieth year; the former King’s armed claim did not reopen the succession, create a vacancy or suspend the Compact. The question was whether the coalition would be stopped before its survey claim became an invasion.
 
 ### II. Whitebarrow
 
@@ -46,7 +46,7 @@ When he returned to the council, he placed the survey claim beside the Whitebarr
 
 The Black Warrant was issued as a sovereign wartime execution order against the designated invading force. Its feared maxim was no quarter to armed formations that continued to fight inside the Domain. It was not permission to attack civilians or unrelated noncombatants, nor did it turn an unarmed man already disarmed and placed in custody into an active combatant. The surviving coalition would be given a clear opportunity to lay down its weapons; men who accepted would be registered and held rather than attacked after surrender.
 
-Its purposes were written plainly: repel the foreign invasion; protect the Domain’s inhabitants and remaining stores; preserve evidence of the breach and the atrocity; capture responsible commanders where possible; and bring those accused of crimes before lawful judgment. The Warrant did not declare every man in Orsovan’s host personally guilty of Whitebarrow. It distinguished armed resistance from surrender and individual criminal responsibility from ordinary service.
+Its purposes were written plainly: repel the foreign invasion; protect the Domain’s inhabitants and remaining stores; preserve evidence of the breach and the atrocity; capture responsible commanders where possible; and bring those accused of crimes before lawful judgment. The Warrant did not declare every man in the former King’s host personally guilty of Whitebarrow. It distinguished armed resistance from surrender and individual criminal responsibility from ordinary service.
 
 Eldar signed the Warrant and read its terms to the assembled officers. The order was absolute in its objective, not careless in its means. Any armed formation continuing the invasion would be opposed. Men who laid down their weapons would be disarmed, counted and protected under custody rules.
 
@@ -58,7 +58,7 @@ Ser Kael Draven retained his assault remit. Captain Torren Reed was tasked with 
 
 ### IV. The mountain did not become a wall
 
-Orsovan’s vanguard advanced through the Frostgate approach. The main host and rear logistics formations followed at a pace set by the road, the wagons and the weather. The 14,000-person coalition was divided for operational purposes: a 4,500-person vanguard, a 5,500-person supporting host, and a 4,000-person rear and logistical formation. The figures describe the foreign coalition, not Garam’s Imperial Army.
+the former King’s vanguard advanced through the Frostgate approach. The main host and rear logistics formations followed at a pace set by the road, the wagons and the weather. The 14,000-person coalition was divided for operational purposes: a 4,500-person vanguard, a 5,500-person supporting host, and a 4,000-person rear and logistical formation. The figures describe the foreign coalition, not Garam’s Imperial Army.
 
 Wolf’s Saddle remained what the survey said it was: an approved pack-traffic route with sharply limited capacity. It could carry small guided parties and reconnaissance, not a mass of heavy wagons or an army column. The enemy could use smaller detachments there only at a cost in time, exposure and coordination. The principal pressure therefore fell on the Frostgate approach.
 
@@ -68,7 +68,7 @@ The Domain’s defenders evacuated surviving households from the exposed parts o
 
 When the three-day northern storm arrived, the vanguard was committed beyond the easiest point of withdrawal. Snow, ice and constricted roads prevented the foreign host from concentrating all its strength in one place. Frostgate Citadel’s established gateworks, the prepared defensive positions and controlled obstacles slowed the vanguard. The defenders did not claim that the mountain was impassable. They made each further movement costly and kept the rear formations from supporting the leading troops as quickly as their commanders expected.
 
-### V. The Frost-Ledger
+### V. The Frost-Ledger Closure
 
 Korvin Varga did not offer Eldar a secret tunnel beneath the Citadel. The Deep Reach had no registered entrance inside the surveyed Domain, and Korvin did not pretend to possess a complete map of the northern underworks.
 
@@ -78,7 +78,7 @@ The foreign supply officers had relied on a partial understanding of abandoned g
 
 Korvin compared the available survey fragments, corroborated reports from the external transfer points, and identified the routes that the Deep Reach could lawfully and physically deny under Eldar’s authority. He ordered only confirmed passages closed or withheld from the foreign supply operation. The safe routes used by Deep Reach personnel were kept separate. His report labelled uncertain galleries as uncertain.
 
-The effect was not a subterranean assault. It was the interruption of a supply assumption on which Orsovan’s host had relied. The foreign vanguard could not be replenished as planned, and the rear formation could not repair the separation quickly enough to restore a single coordinated advance.
+The effect was not a subterranean assault. It was the interruption of a supply assumption on which the former King’s host had relied. The foreign vanguard could not be replenished as planned, and the rear formation could not repair the separation quickly enough to restore a single coordinated advance.
 
 Korvin’s record became known as the Frost-Ledger Closure. It recorded what had been inspected, what had been denied, what had failed, and what remained unverified. The network did not create soldiers, change surface ownership or bypass the closed frontier. Korvin did not command Cedric, Kael or the Wardens.
 
@@ -92,37 +92,37 @@ On the immediate household flank, Toğrul fought as Eldar’s personal champion.
 
 Eldar directed the wider battle and moved where the command situation required his presence. His right shoulder still carried the old consequences of Widow’s Notch; the injury did not reduce his canonical ability, but it remained a physical condition that armourers and physicians had to account for. His decisions were made against finite time, imperfect reports, weather and the need to protect the surviving settlements. He did not confuse personal courage with the right to spend other people’s lives.
 
-### VII. Orsovan
+### VII. The Former King
 
-The foreign King remained with the surviving command. As the vanguard’s position collapsed, Orsovan tried to withdraw with his household knights. Eldar’s force reached him before he could leave the field.
+The former King remained with the surviving command. As the vanguard’s position collapsed, the former King tried to withdraw with his household knights. Eldar’s force reached him before he could leave the field.
 
-Eldar offered him the opportunity to surrender and answer for Whitebarrow and Gatewatch. Orsovan refused. He claimed that royal authority made the invasion lawful and that the Compact was a local instrument that could be brushed aside by a stronger Crown. He offered ransom and concessions. Eldar rejected the premise that the dead could be compensated by another transfer of mining rights.
+Eldar offered him the opportunity to surrender and answer for Whitebarrow and Gatewatch. The former King refused. He claimed that royal authority made the invasion lawful and that the Compact was a local instrument that could be brushed aside by a stronger Crown. He offered ransom and concessions. Eldar rejected the premise that the dead could be compensated by another transfer of mining rights.
 
-Orsovan attacked while still armed and resisting capture. Eldar met him in single combat and killed him. The death occurred during active resistance; Eldar did not execute a surrendered prisoner. The surviving witnesses recorded the exchange:
+The former King attacked while still armed and resisting capture. Eldar met him in single combat and killed him. The death occurred during active resistance; Eldar did not execute a surrendered prisoner. The surviving witnesses recorded the exchange:
 
 “You burned the Compact at Whitebarrow. Now answer the Warrant.”
 
-The royal standard fell with Orsovan. The title that followed Eldar across the courts was not one he had sought: Kingslayer.
+The royal standard fell with the former King. The title that followed Eldar across the courts was not one he had sought: Kingslayer.
 
 ### VIII. The surrender and the count
 
-Orsovan’s death did not end the fighting at once. Some formations continued to resist; others no longer had reliable orders or a workable route of retreat. The storm, damaged transport and the collapse of the forward command made an organized withdrawal increasingly difficult. The remaining officers were given clear surrender terms through authenticated channels. The Domain’s defenders did not treat every soldier as a murderer because he had served in the coalition.
+The former King’s death did not end the fighting at once. Some formations continued to resist; others no longer had reliable orders or a workable route of retreat. The storm, damaged transport and the collapse of the forward command made an organized withdrawal increasingly difficult. The remaining officers were given clear surrender terms through authenticated channels. The Domain’s defenders did not treat every soldier as a murderer because he had served in the coalition.
 
-The final campaign accounting records 5,200 enemy dead across the full operation, including the fighting and failed withdrawal, and 8,800 who surrendered. These figures total the original 14,000-person invading coalition. They are not the result of one assault in one gorge. Surrendered personnel were disarmed, registered and separated according to status. The wounded received care. Officers credibly implicated in the atrocities were held for investigation; ordinary soldiers were not condemned without evidence.
+The provisional theatre return estimates 5,200 enemy dead across the full operation, including the fighting and failed withdrawal, and 8,800 who surrendered. The estimate reconciles to the original 14,000-person invading coalition; it is an operational return, not a completed named-roll or custody-roll audit. It is not the result of one assault in one gorge. Some surrendered personnel may themselves have been wounded, but no separate enemy-wounded total is established. Surrendered personnel were disarmed, registered and separated according to status. The wounded received care. Officers credibly implicated in the atrocities were held for investigation; ordinary soldiers were not condemned without evidence.
 
-The Black Banner lost 34 killed and had 71 wounded. The Domain defenders lost 48 killed. The 400 Domain defenders in the campaign accounting comprised 270 Wardens and 130 fort-garrison personnel. The wounded Domain total is not fixed by this register and must not be inferred as zero. Toğrul is not added to any of these unit totals. Eldar is not counted as an ordinary troop.
+The provisional return records 34 Bannermen killed and 71 wounded among the 650 mobilized. The arithmetic remainder is 545 deployed Bannermen without a killed-or-wounded entry in this estimate; it is not a claim that every such man returned unwounded or that the named rolls are complete. Of the 400 Domain defenders—270 Wardens and boundary personnel and 130 existing fort-garrison personnel—48 are provisionally recorded killed and 352 are not recorded killed in this return. Their wounded total remains unverified and is not treated as zero. Toğrul is not added to either force or casualty ledger. Eldar is not counted as an ordinary troop.
 
 The losses were entered by name. The dead were not turned into a number that could be used to make the victory sound clean. Their families were notified, their benefits were entered under the proper obligations, and the wounded were given treatment and time to recover. The Banner’s existing 1,000-sworn establishment was not automatically replenished by these records; later recruitment and readiness had to be earned and recorded separately.
 
 ### IX. Rimegard and the Compact
 
-King Rovan III had not ordered Orsovan’s invasion. He remained King of Garam and acted as the lawful sovereign responsible for the ordinary imperial territory around the Domain. His forces operated on the Garam side of the frontier to contain the foreign coalition’s wider movements and prevent the conflict from spreading into ordinary Garam provinces. They did not enter the Garamov Domain without Eldar’s express permission and did not command the Black Banner.
+King Rovan III had not ordered the former King’s invasion. He remained King of Garam and acted as the lawful sovereign responsible for the ordinary imperial territory around the Domain. His forces operated on the Garam side of the frontier to contain the foreign coalition’s wider movements and prevent the conflict from spreading into ordinary Garam provinces. They did not enter the Garamov Domain without Eldar’s express permission and did not command the Black Banner.
 
 When the result was known, Rovan issued a proclamation condemning the invasion and requiring the foreign coalition to cease its operations and withdraw from Garam’s approaches. He recognized that the Garamov Compact remained in force. The Crown’s reaffirmation did not create the Compact, amend it or grant Eldar a new title. It acknowledged a constitutional settlement that had never been lawfully extinguished.
 
 The two authorities exchanged formal notices through the Frostgate Outer Hall. Rovan’s delegation was received outside the closed frontier. The Crown accepted that military occupation could not create lawful ownership, that the Domain’s mining and internal administrative rights remained under its established jurisdiction, and that the Black Banner answered only to Eldar.
 
-The Whitebarrow and Gatewatch restitution was recorded separately from ordinary Domain taxation and mineral revenue. The defeated Lesser Crown’s surviving royal administration accepted the obligation through the post-war settlement; the contribution did not come from Rovan’s Garam treasury and was not a purchase of authority over the Domain. The funds were assigned to household rebuilding, the granary, seed, tools, medical care and the restoration of local livelihoods. No successor, new ruler or dynastic outcome is established here, and no payment converted the damaged villages into imperial property.
+Restitution for Whitebarrow and Gatewatch was to be assessed against the surviving administrations of the participating allied Lesser Crown contingents under the Whitebarrow Proceedings. The obligation was recorded separately from ordinary Domain taxation and mineral revenue; it did not come from Rovan’s Garam treasury and was not a purchase of authority over the Domain. The funds were assigned to household rebuilding, the granary, seed, tools, medical care and the restoration of local livelihoods. No successor, new ruler or dynastic outcome is established here, and no payment converted the damaged villages into imperial property.
 
 The Whitebarrow Proceedings distinguished the responsibility of the sovereign who ordered the invasion from that of commanders who planned or carried out the atrocities. Individual soldiers were not treated as collectively guilty without evidence. The dead could not be restored by a judgment, but the record would not be falsified to make the Crown’s shame easier to bear.
 
