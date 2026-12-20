@@ -220,11 +220,11 @@ test('Phase 2.2B: autonomous NPC ambition changes real action selection, relatio
 test('Phase 2.2B: every existing story chain and each authored branch prerequisite resolves through the live selector and command path', {
   timeout: 120000
 }, () => {
-  assert.equal(DILEMMA_EVENTS.length, 584, 'The canonical dilemma deck must include all 554 events.');
+  assert.equal(DILEMMA_EVENTS.length, 584, 'The canonical dilemma deck must include all 584 events.');
   assert.equal(
     DILEMMA_EVENTS.reduce((total, event) => total + event.choices.length, 0),
     1_752,
-    'The canonical dilemma deck must include all 1,662 choices.'
+    'The canonical dilemma deck must include all 1,752 choices.'
   );
   assert.equal(STORY_ARC_CHAINS.length, 48);
   const allEventIds = new Set(DILEMMA_EVENTS.map(event => event.id));
