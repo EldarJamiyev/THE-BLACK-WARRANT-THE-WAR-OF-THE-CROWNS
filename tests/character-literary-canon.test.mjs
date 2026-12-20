@@ -259,6 +259,20 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
   assert.ok(cycleContents.get(vane.storyCycleDocument).includes('**Character ID:** ' + tick + 'vane_garamov' + tick));
   allIds.push('vane_garamov');
 
+  // Evelyne is not a canonical or autonomous NPC, but her separately indexed
+  // story-card record retains one authored, canon-bounded viewpoint scene.
+  const evelyne = getExpandedCharacterJourney('evelyne_marcell');
+  assert.ok(evelyne, 'missing supplemental story-card journey for Evelyne');
+  assert.ok(cycleContents.has(evelyne.storyCycleDocument), 'missing Evelyne story-cycle route');
+  const evelyneMarker = '**Character ID:** ' + tick + 'evelyne_marcell' + tick;
+  assert.ok(cycleContents.get(evelyne.storyCycleDocument).includes(evelyneMarker), 'missing Evelyne authored scene');
+  for (const document of evelyne.supplementalStoryCycleDocuments || []) {
+    assert.ok(cycleContents.has(document), 'missing Evelyne supplemental story-cycle route');
+    assert.ok(cycleContents.get(document).includes(evelyneMarker), 'missing Evelyne supplemental authored scene');
+  }
+  assert.equal([...cycleContents.values()].filter(content => content.includes(evelyneMarker)).length, 1, 'Evelyne must have exactly one authored story-card scene');
+  allIds.push('evelyne_marcell');
+
   assert.equal(new Set(allIds).size, 139);
   assert.deepEqual([...allIds].sort(), [...CHARACTER_LITERARY_PROFILE_IDS].sort());
   const mainCycle = readFileSync(new URL('../manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md', import.meta.url), 'utf8');
