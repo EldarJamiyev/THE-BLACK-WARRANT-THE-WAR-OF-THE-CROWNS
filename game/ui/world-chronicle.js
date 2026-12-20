@@ -53,6 +53,7 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
             <div class="kv-row"><span>Command and witnesses</span><strong>${esc(record.leaders.join(' · '))}</strong></div>
             <div class="kv-row"><span>Foreign coalition</span><strong>${esc(record.opposingForce)}</strong></div>
             <div class="kv-row"><span>Domain deployment</span><strong>${esc(record.domainForce)}</strong></div>
+            <div class="kv-row"><span>Domain defender breakdown</span><strong>${record.domainDefenderComposition.wardensAndBoundaryPatrols} Wardens/boundary patrols + ${record.domainDefenderComposition.fortGarrison} fort-garrison personnel (${record.domainDefenderComposition.total} total)</strong></div>
             <p class="intel-note" style="margin:6px 0">${esc(record.commandAndSupport)}</p>
             <div class="chronicle-causal-line">
               <strong>Final historical accounting</strong>
