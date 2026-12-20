@@ -21,7 +21,7 @@ These files are authoring frameworks and development targets, not automatic cano
 
 ## Completed character chapters
 
-- **[Character chapter register](./character-development/chapters/README.md):** twenty-four registered independent viewpoint chapters with verified word counts and continuity notes, including Toğrul’s 11,243-word chapter, Maerwynn Solmere’s 12,223-word pre-campaign biography, Harlan Wycliffe’s 11,141-word quartermaster history and Ysabet Marlowe’s 11,654-word treasurer biography. The Garamov family chronology and the two established narrative tracks remain separate.
+- **[Character chapter register](./character-development/chapters/README.md):** twenty-four registered independent viewpoint chapters with verified word counts and continuity notes, including Toğrul’s 11,301-word chapter, Maerwynn Solmere’s 12,223-word pre-campaign biography, Harlan Wycliffe’s 11,141-word quartermaster history and Ysabet Marlowe’s 11,654-word treasurer biography. The Garamov family chronology and the two established narrative tracks remain separate.
 
 ## Structural rules
 
