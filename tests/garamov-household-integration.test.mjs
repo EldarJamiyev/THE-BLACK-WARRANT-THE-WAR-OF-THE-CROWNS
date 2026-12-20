@@ -11,6 +11,7 @@ import {
   recordTwoHearthsStateNecessity,
   recordTwoHearthsConsent,
   registerTwoHearthsArticles,
+  ratifyTwoHearthsMarriageContract,
   solemnizeTwoHearthsMarriage
 } from '../game/dynasty-romance.js';
 import { DARIAN_GARAMOV_TRAINING_PROFILE, recordDarianTrainingSession } from '../game/blackthorne-academy.js';
@@ -203,7 +204,18 @@ test('Darian family canon, supervised training and marriage guardrails remain co
   assert.equal(recordTwoHearthsConsent(state, 'mirelle_ashcombe', true, 'I agree to continue negotiations on these stated terms.').ok, true);
   assert.equal(state.dynasty.articlesOfTwoHearths.status, 'awaiting_high_court');
   assert.equal(registerTwoHearthsArticles(state, { docketId: 'HC-GAR-0001', courtDecision: 'ratified' }).ok, true);
-  assert.equal(draftMarriageContract(state, 'mirelle_ashcombe').ok, true);
+  const drafted = draftMarriageContract(state, 'mirelle_ashcombe');
+  assert.equal(drafted.ok, true);
+  assert.equal(drafted.contract.status, 'drafted');
+  assert.equal(drafted.contract.dowrySM, 0);
+  assert.equal(drafted.contract.grainCharterT, 0);
+  assert.equal(state.economy.treasurySM, 20000, 'a draft cannot create or transfer a dowry');
+  assert.equal(state.economy.grainStoresT, 500, 'a draft cannot transfer grain');
+  assert.equal(solemnizeTwoHearthsMarriage(state).ok, false, 'a draft cannot be treated as a completed contract');
+  assert.equal(ratifyTwoHearthsMarriageContract(state, {
+    contractId: drafted.contract.id,
+    signatures: { eldar_garamov: true, aliya_jamiyeva: true, mirelle_ashcombe: true }
+  }).ok, true);
   assert.equal(solemnizeTwoHearthsMarriage(state).ok, true);
   assert.deepEqual(state.dynasty.spouseIds, ['aliya_jamiyeva', 'mirelle_ashcombe']);
   assert.equal(state.dynasty.spouseId, 'aliya_jamiyeva', 'Aliya remains the established primary wife');
