@@ -1,6 +1,6 @@
 /**
  * UI Book Reader: Full Book I Pre-War Historical Epic Novel (Chapters I-XVIII plus historical interludes),
- * ${HISTORICAL_MILESTONES_CODEX.length} Pre-War Milestones, Appendix I Dramatis Personae, and Appendix II Gazetteer & Survey.
+ * Canonical Pre-War Milestones, Appendix I Dramatis Personae, and Appendix II Gazetteer & Survey.
  */
 
 import {
