@@ -576,7 +576,7 @@ export function recordTwoHearthsConsent(simOrState, participantId, granted, note
   else articles.status = articles.consent.aliya_jamiyeva.status === 'granted' && articles.consent.mirelle_ashcombe.status === 'granted' ? 'awaiting_high_court' : 'awaiting_other_consent';
   return { ok: true, articles, message: granted === true ? 'Consent recorded for this participant only; the other woman’s decision and High Court review remain outstanding.' : 'Consent was declined. The proposed second marriage cannot proceed.' };
 }
-export function registerTwoHearthsArticles(simOrState, { docketId = '', courtDecision = '' } = {}) {
+export function registerTwoHearthsArticles(simOrState, { docketId = '' } = {}) {
   const state = unwrapDynastySimulation(simOrState);
   if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
   const dyn = state.dynasty || (state.dynasty = createInitialDynastyState());
@@ -586,10 +586,39 @@ export function registerTwoHearthsArticles(simOrState, { docketId = '', courtDec
   if (!articles.stateNecessity?.established) return { ok: false, message: 'Registration requires a documented state necessity.' };
   if (articles.consent?.aliya_jamiyeva?.status !== 'granted' || articles.consent?.mirelle_ashcombe?.status !== 'granted') return { ok: false, message: 'Registration requires Aliya’s and Mirelle’s separately recorded consent.' };
   const docket = String(docketId || '').trim();
-  if (docket.length < 6 || courtDecision !== 'ratified') return { ok: false, message: 'A verifiable High Court docket and explicit ratification are required.' };
-  articles.highCourt = { status: 'ratified', docketId: docket, decision: 'ratified', registeredDay: (state.meta?.totalDaysElapsed || 0) + 1 };
-  articles.status = 'ratified';
-  return { ok: true, articles, message: 'The Articles are registered. Aliya’s Writ, Serella’s heir status and Mirelle’s Blackfen jurisdiction remain unchanged; Church recognition remains unresolved.' };
+  if (!/^[A-Za-z0-9][A-Za-z0-9._/-]{5,79}$/.test(docket)) return { ok: false, message: 'Enter a valid High Court docket reference of 6–80 letters, numbers or docket separators.' };
+
+  const politics = state.politics || (state.politics = {});
+  const highCourtCases = Array.isArray(politics.highCourtCases) ? politics.highCourtCases : (politics.highCourtCases = []);
+  const caseId = 'case_two_hearths_articles';
+  if (articles.highCourt?.status === 'submitted' || highCourtCases.some(kase => kase.id === caseId || kase.docketId === docket)) {
+    return { ok: false, message: 'The Articles already have a High Court docket entry; resolve that case before taking another step.' };
+  }
+
+  highCourtCases.unshift({
+    id: caseId,
+    docketId: docket,
+    title: 'Articles of the Two Hearths — High Court Petition',
+    summary: `Docket ${docket}. The Court must examine the recorded public necessity and the separate consent of Grand Duchess Aliya and Lady Mirelle. A ruling cannot alter Serella’s established heir status, Aliya’s Regency Writ or Blackfen jurisdiction.`,
+    resolved: false,
+    choices: [
+      { id: 'ratify_two_hearths_articles', label: 'Ratify the Articles after review of necessity and both consents', legality: 2, honour: 2, dread: 0, mercy: 1, treasury: 0 },
+      { id: 'reject_two_hearths_articles', label: 'Reject the petition; the proposed second marriage cannot proceed', legality: 1, honour: 2, dread: 0, mercy: 1, treasury: 0 }
+    ]
+  });
+
+  articles.highCourt = {
+    status: 'submitted',
+    docketId: docket,
+    decision: null,
+    registeredDay: (state.meta?.totalDaysElapsed || 0) + 1,
+    caseId
+  };
+  return {
+    ok: true,
+    articles,
+    message: `Petition ${docket} filed. The Articles remain unratified until the Domain High Court records its ruling in the Realm docket.`
+  };
 }
 /** Final terms require separate affirmative signatures from Eldar, Aliya and Mirelle. */
 export function ratifyTwoHearthsMarriageContract(simOrState, { contractId = '', signatures = {} } = {}) {
