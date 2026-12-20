@@ -14,6 +14,7 @@ import { INDEPENDENT_CAST_4 } from './independent-cast.js';
 import { GARAMOV_FOUR_CHARACTERS } from './garamov-four-character-canon.js';
 import { BLACKTHORNE_HOUSEHOLD_CHARACTERS } from './blackthorne-household-canon.js';
 import { BLACKTHORNE_COURT_CHARACTERS, BLACKTHORNE_KEEP_SOCIAL_GROUPS as BLACKTHORNE_KEEP_SOCIAL_GROUPS_DATA } from './blackthorne-court-cast.js';
+import { GARAMOV_FAMILY_CHARACTERS } from './garamov-family-canon.js';
 export { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 
 export const ART_ASSETS = {
@@ -2801,7 +2802,7 @@ export const EXPANDED_POLITICAL_CAST_15 = [
 export const TOGRUL_GARAMOV_CHARACTER = { ...TOGRUL_GARAMOV_CANON };
 export const CANON_SOCIAL_GROUPS = [...BLACKTHORNE_KEEP_SOCIAL_GROUPS_DATA];
 
-export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4, ...GARAMOV_FOUR_CHARACTERS, ...BLACKTHORNE_HOUSEHOLD_CHARACTERS, ...BLACKTHORNE_COURT_CHARACTERS];
+export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4, ...GARAMOV_FOUR_CHARACTERS, ...BLACKTHORNE_HOUSEHOLD_CHARACTERS, ...BLACKTHORNE_COURT_CHARACTERS, ...GARAMOV_FAMILY_CHARACTERS];
 
 // Attach canonical house/family/institution metadata onto every character record
 for (const c of CANON_CHARACTERS) {
@@ -2978,6 +2979,7 @@ export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
   tavren_sarven: 'assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg',
   edran_sarven: 'assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg',
   eveline_rosenthal: 'assets/art/extended/eveline-rosenthal-silver-envoy.svg',
+  darian_garamov: 'assets/art/extended/darian-garamov.svg',
   malcolm_greymark: 'assets/art/extended/malcolm-greymark-house-marshal.svg',
   hugh_fenmere: 'assets/art/extended/hugh-fenmere-warden-of-lands.svg',
   alistair_penrose: 'assets/art/extended/alistair-penrose-keeper-of-seal.svg',
