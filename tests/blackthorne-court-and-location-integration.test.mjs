@@ -41,6 +41,7 @@ import { L5_SETTLEMENT_LAYOUTS } from '../game/l5-settlement-renderer.js';
 import { GameSimulation } from '../game/engine-core.js';
 import { selectSettlementPresence, selectLocationDossier } from '../game/selectors/world-intelligence.js';
 import { renderSettlementHubHTML } from '../game/ui-modals.js';
+import { renderLocationDossierPanelHTML } from '../game/ui/atlas-overlays.js';
 import { StoryCardBridge } from '../game/story-card-bridge.js';
 import { POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
 
@@ -259,6 +260,40 @@ test('Vault and Private Chambers are restricted L5 interior features, not invent
     'garamov_family_vault',
     'eldar_aliya_private_chambers'
   ]));
+});
+
+
+test('every canonical location opens a complete site narrative and every attached archive record', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+  assert.equal(CANON_SETTLEMENTS.length, 120);
+
+  for (const settlement of CANON_SETTLEMENTS) {
+    const dossier = selectLocationDossier(sim, settlement.id);
+    assert.equal(dossier.available, true, 'missing selected location dossier: ' + settlement.id);
+    const html = renderLocationDossierPanelHTML(sim, settlement.id);
+    assert.match(html, /data-testid="loc-full-narrative"/, 'missing compiled narrative: ' + settlement.id);
+
+    for (const feature of dossier.locationFeatures || []) {
+      assert.ok(html.includes(feature.name), 'missing named feature ' + feature.id + ' at ' + settlement.id);
+      if (feature.description) assert.ok(html.includes(feature.description), 'missing full feature description ' + feature.id);
+      if (feature.accessRule) assert.ok(html.includes(feature.accessRule), 'missing feature access rule ' + feature.id);
+    }
+    for (const network of dossier.routeNetworks || []) {
+      assert.ok(html.includes(network.name), 'missing route network ' + network.id + ' at ' + settlement.id);
+      if (network.accessAndUse) assert.ok(html.includes(network.accessAndUse), 'missing route-use record ' + network.id);
+      if (network.operationalLimits) assert.ok(html.includes(network.operationalLimits), 'missing route limits ' + network.id);
+    }
+    for (const connection of dossier.connections || []) {
+      assert.ok(html.includes(connection.name), 'missing surveyed connection ' + connection.nodeId + ' at ' + settlement.id);
+    }
+    for (const event of dossier.linkedEvents || []) {
+      if (event.title) assert.ok(html.includes(event.title), 'missing linked chronicle event ' + event.id);
+    }
+    for (const group of dossier.socialGroups || []) {
+      assert.ok(html.includes(group.name), 'missing local social group ' + group.id);
+      assert.ok(html.includes(group.description), 'missing full social-group description ' + group.id);
+    }
+  }
 });
 
 test('Salt Road, Skeld maritime and Ordel river networks bind to existing surveyed geography', () => {
