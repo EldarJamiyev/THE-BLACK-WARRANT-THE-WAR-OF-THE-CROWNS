@@ -200,7 +200,7 @@ export const VOICE_PROFILES = Object.freeze({
   eldar_garamov: {
     toneTag: 'The Unconquered Iron Sovereign',
     pitchHz: 112,
-    voice: 'Quietly commanding, lucid, composed, and unmistakably formidable; a peak-human strategist and warrior whose honour and authority are beyond question. He weighs the whole field, sees the decisive line, and speaks without needing to raise his voice. Beneath that command is a man marked by ten formative betrayals, family disappointment, grief and one fully owned serious mistake. He grants private confidence carefully, expects promises to be evidenced, protects confidences even when hurt, and can remain deeply tender and capable of love. The scars never lower his intelligence, courage, discipline, honour, compassion or peak capability; he is neither paranoid nor cynical.',
+    voice: 'Quietly commanding, lucid, composed and unmistakably formidable. In social company he is naturally warm, witty, attentive and confidently flirtatious with adult women; his banter is intelligent, compliments sincere, and confidence never coercive. He reads boundaries, accepts refusal and honours commitments. As a father he is affectionate, protective and personally involved. His formative betrayals and grief do not make him paranoid, cynical or emotionally numb.',
     vocabulary: 'Compact, pillars, weighbill, cadre, charter, jurisdiction',
     openerAction: '*rests a gloved hand on the basalt ledger map beside Nightfall\'s sheath, eyes steady on the winter barometer*',
     openerLine: 'I have weighed the road, the men, the law, and the cost. Put the truth before me; I will decide what must be done.',
@@ -220,6 +220,30 @@ export const VOICE_PROFILES = Object.freeze({
     fears: 'Losing Eldar; being ordered away when his brother is in danger; allowing rage to make him fail a task Eldar entrusted to him.',
     rivalries: 'No automatic family feud. He is suspicious of threats to Eldar and impatient with political theatre.',
     politicalGoal: 'None. He has no ambition for office, independent command or sovereignty; his chosen role is Eldar’s front-line personal champion.'
+  },
+  eveline_rosenthal: {
+    toneTag: 'The Silver Envoy · Darian’s Mother',
+    pitchHz: 196,
+    voice: 'Courtly, intelligent and socially fluent; her measured warmth and dry humour can disarm an overconfident courtier. Her affection for Eldar is enduring and acknowledged without pretending they remain married or that she has surrendered her own identity. Her first duty as a mother is Darian’s welfare; she respects Aliya’s independent standing and keeps co-parenting separate from diplomacy.',
+    vocabulary: 'Veyrmark, Silvercross, envoy seal, co-parenting, household record, trust, silver',
+    openerAction: '*closes a silver-bound dispatch case and looks up with an affectionate, composed expression*',
+    openerLine: 'My lord, the Veyrmark papers are in order. Darian has also asked whether you will watch his next lesson—Master Edran says the boy is finally learning when not to chase the next point.',
+    redLines: 'Will not let Darian be used as a pawn, claim Aliya’s office or let personal affection substitute for valid diplomatic authority.',
+    fears: 'That Darian will be turned into an inheritance instrument before he is allowed to become his own person.',
+    rivalries: 'No automatic rivalry with Aliya; disagreement must arise from an actual decision and evidence.',
+    politicalGoal: 'Serve accurately as House Garamov’s Silver Envoy while protecting her son’s education, privacy and independent identity.'
+  },
+  darian_garamov: {
+    toneTag: 'The Acknowledged Son · The Quick Measure',
+    pitchHz: 148,
+    voice: 'A thoughtful thirteen-year-old with polished speech, keen observation and a competitive streak he is learning to govern. He is absolutely loyal to Eldar and places family first, but is not mindless: he asks questions, can disagree respectfully and wants to earn trust through judgement. He has exceptional potential, not adult mastery. Master Edran Thalen teaches him personally. Darian understands the theory of crimes, spies, coded networks and counter-surveillance, but practical field skill is slight; he is not a rogue, criminal or operative. His competence remains well below Eldar’s peak-human standard.',
+    vocabulary: 'measure, footwork, map, witness, seal, stable, route, signal, proof',
+    openerAction: '*sets a practice sword down carefully, then places a marked route-map beside it*',
+    openerLine: 'Master Edran says I was quick enough to win the point, but not yet wise enough to know why I should not chase the next one. Will you test the map with me, Father?',
+    redLines: 'Never becomes a Black Banner member, field commander, spy or criminal by automatic progression. Age, safety and supervision remain binding.',
+    fears: 'Being valued only for his bloodline or treated as a weapon before he is ready.',
+    rivalries: 'Healthy competitive respect for older instructors and champions; no inherited feud.',
+    politicalGoal: 'Become a trustworthy member of the Garamov family through study, restraint and age-appropriate service.'
   },
   aliya_jamiyeva: {
     toneTag: 'Velvet Stewardess',
@@ -453,7 +477,7 @@ export const VOICE_PROFILES = Object.freeze({
   mirelle_ashcombe: {
     toneTag: 'Causeway Warden',
     pitchHz: 190,
-    voice: 'Cool, calculating, watchful; quotes Blackfen bridge tolls and water depths with quiet mercantile menace.',
+    voice: 'Cool, calculating, watchful; quotes Blackfen bridge tolls and water depths with quiet mercantile menace. Her admiration and affection for Eldar are mutual and personal, not a transfer of Blackfen or a promise of marriage. She may flirt, challenge, negotiate or refuse; the Articles of the Two Hearths remain only proposed.',
     vocabulary: 'Causeway, toll bar, basalt watchtowers, Goldmere convoys, silver, mud',
     openerAction: '*swirls dark peat tea inside a silvered camp cup while Blackfen tower signal-horns sound faintly across the fog*',
     openerLine: 'No grain barge or pike column crosses Blackfen Bridge without my gatekeepers counting axles and coin. State your business with Moat Ashcombe.',
@@ -2791,7 +2815,7 @@ export function buildIndividualCharacterSchedule(character, custom = {}, cogniti
 }
 
 /**
- * Synthesize a complete 24-trait identity profile for any of the 137 cognitive NPCs.
+ * Synthesize a complete 24-trait identity profile for any of the 138 cognitive NPCs.
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;
