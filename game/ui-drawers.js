@@ -418,6 +418,10 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const lastDarianSessionDay = darianTraining.lastSessionDay ?? darianTraining.trainingSessions?.[0]?.day;
     const darianTrainedToday = lastDarianSessionDay !== undefined && Number(lastDarianSessionDay) === currentCampaignDay;
     const darianIsBannerEnrolled = Boolean(darianTraining.blackBannerCandidate || darianTraining.blackBannerMember);
+    const articlesLocked = ['ratified', 'solemnized', 'declined'].includes(articles.status);
+    const necessityMarkup = articles.stateNecessity?.established
+      ? `<div style="padding:7px 8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px;margin-bottom:7px"><strong style="font-size:10px;color:var(--gold);text-transform:uppercase">Recorded State Necessity</strong><div style="font-size:11px;color:var(--ink-muted);margin-top:3px">${esc(articles.stateNecessity.evidence || '')}</div></div>`
+      : `<label for="twoHearthsNecessityEvidence" style="display:block;font-size:11px;color:var(--ink-muted);margin-bottom:4px">Document the specific public necessity (not personal desire)</label><textarea id="twoHearthsNecessityEvidence" rows="3" maxlength="700" placeholder="Describe a verifiable security, grain-corridor or constitutional necessity..." style="width:100%;box-sizing:border-box;background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;padding:7px;font:inherit;font-size:11px" ${articlesLocked ? 'disabled' : ''}></textarea><button type="button" class="cmd-btn" data-action="record-two-hearths-necessity" style="margin-top:5px" ${articlesLocked ? 'disabled' : ''}>Record Public Necessity</button>`;
     return `
       <div class="drawer-hero-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.characters.eldarAliya))}" alt="Eldar and Aliya of House Garamov" referrerPolicy="no-referrer">
@@ -486,10 +490,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         <h3>Articles of the Two Hearths — Proposed Second Marriage</h3>
         <div class="kv-row"><span>Legal Status</span><strong style="color:${articles.status === 'solemnized' ? 'var(--emerald)' : articles.status === 'declined' ? '#d98a6c' : 'var(--gold-bright)'}">${esc(articleStatus)}</strong></div>
         <p style="margin:4px 0 8px;font-size:11px;color:var(--ink-muted)">Mirelle remains Warden of Blackfen. This route cannot reduce Aliya’s Standing Regency Writ, change Serella’s heir status, or transfer Blackfen jurisdiction. No consent, dowry or wedding is presumed.</p>
-        ${articles.stateNecessity?.established
-          ? '<div style="padding:7px 8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px;margin-bottom:7px"><strong style="font-size:10px;color:var(--gold);text-transform:uppercase">Recorded State Necessity</strong><div style="font-size:11px;color:var(--ink-muted);margin-top:3px">' + esc(articles.stateNecessity.evidence || '') + '</div></div>'
-          : '<label for="twoHearthsNecessityEvidence" style="display:block;font-size:11px;color:var(--ink-muted);margin-bottom:4px">Document the specific public necessity (not personal desire)</label><textarea id="twoHearthsNecessityEvidence" rows="3" maxlength="700" placeholder="Describe a verifiable security, grain-corridor or constitutional necessity..." style="width:100%;box-sizing:border-box;background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;padding:7px;font:inherit;font-size:11px" ${['ratified','solemnized','declined'].includes(articles.status) ? 'disabled' : ''}></textarea><button type="button" class="cmd-btn" data-action="record-two-hearths-necessity" style="margin-top:5px" ${['ratified','solemnized','declined'].includes(articles.status) ? 'disabled' : ''}>Record Public Necessity</button>'
-        }
+        ${necessityMarkup}
         <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
           ${[
             { id: 'aliya_jamiyeva', label: 'Grand Duchess Aliya — Existing First Wife & Civil Regent' },
