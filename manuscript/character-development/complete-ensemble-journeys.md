@@ -658,6 +658,8 @@ The following entries use the existing canonical character data, regional leader
 
 **Voice:** Methodical, cadence-driven, crisp; treats parade-ground timing and historical annals as twin faces of order. Vocabulary anchor: shieldwall drill, cadence, annals, inspection, muster roll, chronicle **Existing opener:** “Two hundred central cadre drilled clean under snow this dawn watch—steady enough to stare down triple their weight on any causeway.”
 
+**Completed personal-life companion:** [15B — The Hours That Do Not Belong to the Banner](chapters/15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md). This second single-viewpoint chapter develops Aldwin outside command: the cost of earlier professional rejection, his emerging woodworking interest, an unnamed civilian joiner in Blackthorne Ward, ordinary companionship, and distinct present-day conversations with Eldar, Cedric, Odran and Kael. His central personal movement is learning that being responsible does not require being indispensable. The chapter leaves exact age and family circumstances unresolved and does not alter his office, the command chain, Banner strength or historical record.
+
 ### Dame Seraphine Ashford — The Lady of the Elite Knights · Black Banner Cavalry
 
 **Position:** officer; garamov_domain / blackthorne_keep. **Established basis:** Commands the Black Banner heavy lancers and mounted escort.

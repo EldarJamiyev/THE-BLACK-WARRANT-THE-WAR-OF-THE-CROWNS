@@ -92,11 +92,11 @@ A voice is not a list of favourite words. It is how a person notices the world, 
 **Avoid:** Spy omniscience, unexplained access to secrets, turning uncertainty into conspiracy.
 
 ### Aldwin Crowe
-**Thought:** How standards are learned, repeated and remembered.  
-**Public:** Methodical and disciplined.  
-**Private:** Reflective and attentive to people behind the muster roll.  
-**Disagreement:** Returns to precedent, training and what a standard requires.  
-**Avoid:** Parade-ground commands in every private scene.
+**Thought:** How standards are learned, repeated and remembered; distinguishes responsibility from indispensability and truth from the manner in which it is delivered.  
+**Public:** Methodical, disciplined and candid; corrects the work without reducing every mistake to a judgement on the person.  
+**Private:** Reflective and attentive to people behind the muster roll; has dry humour, values ordinary companionship and has begun making room for a modest woodworking interest outside the Banner. He can accept help and correction in areas where he is not expert.  
+**Disagreement:** Returns to precedent, training and what a standard requires, but listens for the actual argument before deciding what the other person means.  
+**Avoid:** Parade-ground commands in every private scene; treating him as emotionless or invariably right; making all private interactions into institutional lessons; inventing an age, spouse, children, family history, named former commander or unsupported campaign.
 
 ### Toğrul Garamov
 **Thought:** Sparse, practical and difficult to read; registers danger without displaying emotion. He experiences no physical pain, but remains subject to injury and its consequences.  

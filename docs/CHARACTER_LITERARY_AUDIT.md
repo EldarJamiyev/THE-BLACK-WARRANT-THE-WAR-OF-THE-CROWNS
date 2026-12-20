@@ -100,7 +100,7 @@ Scored strictly on what is **actually demonstrated** in completed manuscript pro
 | **Vane Garamov** | 4 | 4 | 4 | 5 | 5 | 4 | 3 | 3 | 4 | 4 | **40/50** | Dedicated Persistent NPC Spec (10/10) |
 | **Odran Voss** | 3 | 4 | 3 | 3 | 4 | 4 | 4 | 2 | 4 | 4 | **35/50** | Queued (`06-odran`, >= 10,001 words) |
 | **Lucien Veyne** | 3 | 4 | 3 | 4 | 4 | 3 | 4 | 2 | 4 | 3 | **34/50** | Queued (Principal Counsel Arc) |
-| **Aldwin Crowe** | 3 | 3 | 3 | 3 | 3 | 4 | 3 | 2 | 4 | 3 | **31/50** | Queued (`07-aldwin`, Black Banner Arc) |
+| **Aldwin Crowe** | 3 | 3 | 3 | 3 | 3 | 4 | 3 | 2 | 4 | 3 | **31/50** (pre-expansion baseline) | Completed manuscripts: `15` + `15B`; full score rescore pending |
 | **Kael Draven** | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 4 | 3 | **30/50** | Queued (Black Banner Officer Arc) |
 | **King Rovan III** | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 2 | 4 | 4 | **37/50** | Queued (`08-rovan`, Imperial Arc) |
 | **Queen Isolde Valemont** | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 2 | 4 | 4 | **36/50** | Queued (Valedorn Claimant Arc) |
@@ -180,7 +180,7 @@ Veyra Sorn now has a 10,578-word third-person-limited viewpoint chapter, [Veyra 
 - The 82 previously unprofiled registry characters now receive individual canon-bounded profiles assembled from their existing role, public stance, political goal, recorded fear, rivalry, red lines and voice profile.
 - Every extended profile now carries relationship lenses and a four-stage journey sequence: ordinary work, pressure, choice and aftermath.
 - The complete [100-character journey register](../manuscript/character-development/complete-ensemble-journeys.md), [relationship consequence architecture](../manuscript/character-development/relationship-consequence-architecture.md) and [13-polity campaign expansion](../manuscript/character-development/faction-and-campaign-storyline-expansion.md) have been expanded to interlock the wider cast.
-- The viewpoint register now contains **24 chapter files, 21 distinct viewpoint characters and 312,729 whitespace-delimited words**. This is not 100 viewpoint manuscripts and must not be presented as such.
+- The viewpoint register now contains **26 chapter files, 21 distinct viewpoint characters and 336,506 whitespace-delimited words**. Aldwin Crowe and Serella Garamov each have two complementary chapters; this is not 100 viewpoint manuscripts and must not be presented as such.
 
 ### Runtime integration
 

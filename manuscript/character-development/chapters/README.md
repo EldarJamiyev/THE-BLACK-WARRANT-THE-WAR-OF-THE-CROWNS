@@ -24,6 +24,7 @@ A chapter is registered as complete only when its current file exists on main, e
 | [13 — Cedric Ravenshield](./13-cedric-ravenshield-the-oath-that-must-think.md) | Cedric Ravenshield | 12,814 | complete |
 | [14 — Kael Draven](./14-kael-draven-the-distance-between-charge-and-duty.md) | Kael Draven | 10,703 | complete |
 | [15 — Aldwin Crowe](./15-aldwin-crowe-the-memory-that-must-serve.md) | Aldwin Crowe | 14,279 | complete |
+| [15B — Aldwin Crowe — The Hours That Do Not Belong to the Banner](./15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md) | Aldwin Crowe | 10,312 | complete |
 | [16 — Hadrik Stonehand](./16-hadrik-stonehand-the-honest-weight-of-iron.md) | Hadrik Stonehand | 16,379 | complete |
 | [17 — King Rovan III](./17-king-rovan-iii-the-crown-and-the-watch.md) | King Rovan III | 17,313 | complete |
 | [18 — Duke Roderic Vael — The Measure of Central Order](./18-roderic-vael-the-measure-of-central-order.md) | Duke Roderic Vael | 17,579 | complete |
@@ -34,7 +35,9 @@ A chapter is registered as complete only when its current file exists on main, e
 | [23 — Ysabet Marlowe — The Silver Before Winter](./23-ysabet-marlowe-the-silver-before-winter.md) | Ysabet Marlowe | 11,654 | complete |
 | [24 — Serella Garamov — The Hours the Register Cannot Hold](./24-serella-the-hours-the-register-cannot-hold.md) | Serella Garamov | 13,465 | complete |
 
-**Current register total:** 25/25 files meet the 10,001-word minimum; **326,194** whitespace-delimited words across the 25 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 26/26 files meet the 10,001-word minimum; **336,506** whitespace-delimited words across the 26 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+
+**Aldwin companion note:** Chapter 15B is a separate personal-life viewpoint expansion. It complements, and does not replace or rewrite, Chapter 15's established founding, recruitment and institutional-memory account.
 
 ## Canon and editorial controls
 
