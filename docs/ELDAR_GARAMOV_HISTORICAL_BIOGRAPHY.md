@@ -286,6 +286,22 @@ The current binding canon resolves the Widow's Notch injury as a right-shoulder 
 
 # Part XII — The other recorded campaigns and feats
 
+## The Red Thaw of Frostgate — age twenty-five
+
+The Red Thaw of Frostgate, also called the War of the Broken Compact, is the established age-twenty-five campaign between Widow's Notch at twenty-four and the winter-crossing error at twenty-six. Its complete literary account is [The Red Thaw of Frostgate](../manuscript/eldar-garamov/red-thaw-of-frostgate.md), with the chronological interlude embedded in the lifetime chronicle.
+
+The aggressor was King Orsovan of an unnamed Lesser Crown, commanding a 14,000-person coalition drawn from allied lesser-crown contingents and contracted formations. The force was not Garam's Imperial Army, and Orsovan's realm is not assigned a new surveyed border or mapped polity. His vanguard committed the Whitebarrow and Gatewatch atrocities and deliberately destroyed Whitebarrow's communal winter granary. Exact civilian fatalities remain unrecorded.
+
+Eldar invoked the Black Warrant against the designated invading force. The Warrant's no-quarter maxim applied to armed formations continuing to fight; civilians and unrelated noncombatants were not targets. The surviving coalition had a clear opportunity to disarm and surrender. The final campaign ledger records 5,200 enemy dead and 8,800 surrendered, which reconciles to the 14,000 invading total. The Black Banner lost 34 killed and 71 wounded; Domain defenders lost 48 killed. The 400 Domain defenders were 270 Wardens/boundary personnel and 130 existing fort-garrison personnel. No additional Domain wounded number is asserted.
+
+Eldar was twenty-five and Toğrul twenty-one. The Banner deployed 650 sworn members within its existing 72-hour readiness ceiling. Cedric remained second-in-command; Kael retained the assault command; Toğrul served separately as Eldar's household champion and was excluded from all Banner and Domain-security totals. Torren Reed supplied reconnaissance, Harlan Wycliffe managed stores and civilian provisions, and Korvin Varga's external Deep Reach operation relied only on verified passages outside the Domain; the network had no registered entrance inside the surveyed Domain and did not supply troops or command the Banner.
+
+King Orsovan died in single combat while armed and actively resisting after refusing the chance to surrender. King Rovan III was already reigning as King of Garam and did not order the invasion. Rovan's forces operated on the Garam side of the frontier, without entering the Domain absent Eldar's express permission. Rovan reaffirmed the existing Compact; restitution was an obligation of the defeated Lesser Crown and was recorded separately from Domain taxation and mineral revenue, not paid by Garam. The War of the Broken Compact did not create a new Compact, new royal succession or new Garam polity.
+
+The event is separate from Frostgate Relief, Widow's Notch, the Siege of Frostwall, Shaft Nine, the age-twenty-six winter-crossing error, Duchess Elira's age-twenty-seven death and Greybridge at age twenty-eight. None of their fixed outcomes, casualty figures or causes are altered.
+
+
+
 The runtime registry preserves ten major feats. They belong to Eldar's lifetime, but their exact dates and relative order are not fixed. They are presented here as separate episodes, not forced into an artificial timeline. They should eventually receive full dramatic scenes with verified participants, operational context, decisions and aftermath; where those details are not presently documented, they remain to be researched rather than invented.
 
 ## The Forty-League Winter March
