@@ -10,6 +10,9 @@ import {
   ALL_COGNITIVE_NPCS,
   CHARACTER_BY_ID_MAP,
   CHARACTER_CAPABILITY_REGISTRY,
+  SUPPLEMENTAL_CHARACTER_BY_ID_MAP,
+  getAuthoritativeCharacter,
+  getCharacterCapabilities,
   getFullCharacterProfile
 } from '../game/npc-dossiers.js';
 import {
@@ -24,6 +27,7 @@ import {
 } from '../game/character-journey-weave.js';
 import {
   BLACKTHORNE_COURT_CHARACTERS,
+  EVELYNE_MARCELL_STORYCARD_ONLY,
   BLACKTHORNE_KEEP_SOCIAL_GROUPS
 } from '../game/blackthorne-court-cast.js';
 import {
@@ -37,6 +41,8 @@ import { L5_SETTLEMENT_LAYOUTS } from '../game/l5-settlement-renderer.js';
 import { GameSimulation } from '../game/engine-core.js';
 import { selectSettlementPresence, selectLocationDossier } from '../game/selectors/world-intelligence.js';
 import { renderSettlementHubHTML } from '../game/ui-modals.js';
+import { StoryCardBridge } from '../game/story-card-bridge.js';
+import { POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
 
 const EXPECTED_IDS = Object.freeze([
   'eveline_rosenthal',
@@ -54,11 +60,12 @@ const EXPECTED_IDS = Object.freeze([
   'halric_voss',
   'brynn_calder',
   'torren_reed',
-  'evelyne_marcell',
   'beatrice_fenwick',
   'nella_reed',
   'ysoria_vale'
 ]);
+
+const STORYCARD_ONLY_ID = 'evelyne_marcell';
 
 const RESERVED_IDS = Object.freeze([
   'mathias_wrenford',
@@ -66,9 +73,9 @@ const RESERVED_IDS = Object.freeze([
   'tristan_valehart'
 ]);
 
-test('the 19 approved Blackthorne people are canonical, cognitive, autonomous and individually profiled', () => {
+test('the 18 approved Blackthorne main characters are canonical, cognitive, autonomous and individually profiled', () => {
   const moduleIds = BLACKTHORNE_COURT_CHARACTERS.map(character => character.id);
-  assert.equal(moduleIds.length, 19);
+  assert.equal(moduleIds.length, 18);
   assert.equal(new Set(moduleIds).size, 19);
   assert.deepEqual([...moduleIds].sort(), [...EXPECTED_IDS].sort());
   for (const id of RESERVED_IDS) {
@@ -105,12 +112,36 @@ test('the 19 approved Blackthorne people are canonical, cognitive, autonomous an
     if (id === 'roderic_vale') assert.match(character.officeBoundaries, /Seraphine Ashford retains direct command/i);
   }
 
-  assert.equal(CANON_CHARACTERS.length, 126);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 138);
-  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 65);
+  assert.equal(CANON_CHARACTERS.length, 125);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 137);
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 64);
   assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 139);
   assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 139);
   assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 139);
+});
+
+test('Lady Evelyne Marcell remains separately searchable and story-card-only', () => {
+  const figure = EVELYNE_MARCELL_STORYCARD_ONLY;
+  assert.equal(figure.id, STORYCARD_ONLY_ID);
+  assert.equal(figure.storyCardOnly, true);
+  assert.equal(figure.age, 18);
+  assert.equal(figure.locationId, 'blackthorne_keep');
+  assert.ok(!CANON_CHARACTERS.some(character => character.id === STORYCARD_ONLY_ID));
+  assert.ok(!ALL_COGNITIVE_NPCS.some(character => character.id === STORYCARD_ONLY_ID));
+  assert.ok(!AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === STORYCARD_ONLY_ID));
+  assert.equal(SUPPLEMENTAL_CHARACTER_BY_ID_MAP.get(STORYCARD_ONLY_ID), figure);
+  assert.equal(getAuthoritativeCharacter(STORYCARD_ONLY_ID), figure);
+  const capability = getCharacterCapabilities(STORYCARD_ONLY_ID);
+  assert.equal(capability.registryTier, 'supplemental_storycard');
+  assert.equal(capability.isCanonical, false);
+  assert.equal(capability.hasCognitiveProfile, false);
+  assert.equal(capability.canFullParley, false);
+  assert.equal(capability.searchable, true);
+  assert.ok(getFullCharacterProfile(figure)?.voice?.length > 30);
+  assert.ok(getFullCharacterProfile(figure)?.literaryProfile?.expandedJourney);
+  assert.ok(POLITICAL_ARCHIVE_CARDS.some(card => card.id === 'pol_evelyne_marcell'));
+  const archiveMatches = new StoryCardBridge().getCardsForEntity('Lady Evelyne Marcell', 6);
+  assert.ok(archiveMatches.some(card => card.id === 'pol_evelyne_marcell'));
 });
 
 test('the three user-reserved household professionals remain the existing distinct main-canon records', () => {
@@ -129,13 +160,16 @@ test('the three user-reserved household professionals remain the existing distin
 });
 
 test('Officers, Counsel & Wardens displays all new figures and the Ladies remain a distinct social group', () => {
+  const keep = CANON_SETTLEMENTS.find(location => location.id === 'blackthorne_keep');
+  assert.ok(keep);
   const sim = new GameSimulation({ seed: 20261220 });
   const presence = selectSettlementPresence(sim, 'blackthorne_keep');
   const officerIds = new Set(presence.officersAndCourt.map(character => character.id));
 
-  for (const id of EXPECTED_IDS) {
+  for (const id of [...EXPECTED_IDS, STORYCARD_ONLY_ID]) {
     assert.ok(officerIds.has(id), `${id} is missing from Officers, Counsel & Wardens`);
   }
+  assert.equal(presence.officersAndCourt.find(character => character.id === STORYCARD_ONLY_ID)?.storyCardOnly, true);
   assert.equal(presence.socialGroups.length, 1);
   assert.equal(presence.socialGroups[0].id, 'blackthorne_keep_ladies');
   assert.deepEqual(presence.socialGroups[0].memberIds, ['beatrice_fenwick', 'nella_reed', 'ysoria_vale']);
@@ -154,6 +188,14 @@ test('Officers, Counsel & Wardens displays all new figures and the Ladies remain
     assert.match(socialGroup, new RegExp('data-action="open-dossier" data-id="' + id + '"'), id + ' must retain an individual dossier action');
   }
   assert.doesNotMatch(socialGroup, /data-character-id="eveline_rosenthal"/, 'unrelated officers must not be absorbed into the Ladies circle');
+  assert.doesNotMatch(socialGroup, new RegExp('data-character-id="' + STORYCARD_ONLY_ID + '"'), 'Evelyne remains separate from the Ladies social group');
+  const storyCardIndex = html.indexOf('data-character-id="' + STORYCARD_ONLY_ID + '"');
+  const storyCardEnd = html.indexOf('</article>', storyCardIndex);
+  assert.ok(storyCardIndex >= 0 && storyCardEnd > storyCardIndex, 'Evelyne must have a visible court story-card entry');
+  const storyCardMarkup = html.slice(storyCardIndex, storyCardEnd);
+  assert.match(storyCardMarkup, /Story Card/);
+  assert.match(storyCardMarkup, /data-storycard-only="true"/);
+  assert.doesNotMatch(storyCardMarkup, /data-action="open-parley"/, 'story-card-only figure must not offer autonomous parley');
 });
 
 test('new directed relationships preserve sovereign and existing institutional authority', () => {
