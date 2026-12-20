@@ -1,11 +1,11 @@
 import { PEAK_SIX_VOICE_PROFILES, PEAK_SIX_COGNITIVE_ARCHETYPES, PEAK_SIX_CONFLICTING_OBLIGATIONS, PEAK_SIX_NAMED_CHARACTER_SCHEDULES } from './peak-six-character-canon.js';
 import { GARAMOV_FOUR_VOICE_PROFILES, GARAMOV_FOUR_CONFLICTING_OBLIGATIONS, GARAMOV_FOUR_NAMED_CHARACTER_SCHEDULES } from './garamov-four-character-canon.js';
 import { BLACKTHORNE_HOUSEHOLD_VOICE_PROFILES, BLACKTHORNE_HOUSEHOLD_NAMED_SCHEDULES } from './blackthorne-household-canon.js';
-import { BLACKTHORNE_COURT_VOICE_PROFILES, BLACKTHORNE_COURT_CONFLICTING_OBLIGATIONS, BLACKTHORNE_COURT_NAMED_CHARACTER_SCHEDULES } from './blackthorne-court-cast.js';
+import { BLACKTHORNE_COURT_VOICE_PROFILES, BLACKTHORNE_COURT_CONFLICTING_OBLIGATIONS, BLACKTHORNE_COURT_NAMED_CHARACTER_SCHEDULES, EVELYNE_MARCELL_STORYCARD_ONLY } from './blackthorne-court-cast.js';
 
 /**
- * Module 5.1B: Authoritative 138-Character Cognitive Identity & Capability Registry
- * Unifies all 126 Canonical Characters + 12 Regional Leaders (138 total, zero overlap),
+ * Module 5.1B: Authoritative 137-Character Cognitive Identity & Capability Registry
+ * Unifies all 125 Canonical Characters + 12 Regional Leaders (137 total, zero overlap),
  * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
  * rivalries, secrets, and hourly district schedules.
  */
@@ -2791,7 +2791,7 @@ export function buildIndividualCharacterSchedule(character, custom = {}, cogniti
 }
 
 /**
- * Synthesize a complete 24-trait identity profile for any of the 138 cognitive NPCs.
+ * Synthesize a complete 24-trait identity profile for any of the 137 cognitive NPCs.
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;
@@ -2864,7 +2864,10 @@ export function getFullCharacterProfile(character, simState = null) {
 export const ALL_COGNITIVE_NPCS = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
 
 export const SUPPLEMENTAL_COGNITIVE_NPCS = Object.freeze([KORVIN_VARGA_CHARACTER]);
-export const SUPPLEMENTAL_CHARACTER_BY_ID_MAP = new Map(SUPPLEMENTAL_COGNITIVE_NPCS.map(c => [c.id, c]));
+export const SUPPLEMENTAL_CHARACTER_BY_ID_MAP = new Map([
+  ...SUPPLEMENTAL_COGNITIVE_NPCS.map(c => [c.id, c]),
+  [EVELYNE_MARCELL_STORYCARD_ONLY.id, EVELYNE_MARCELL_STORYCARD_ONLY]
+]);
 
 const CANON_ID_SET = new Set(CANON_CHARACTERS.map(c => c.id));
 const REGIONAL_LEADER_ID_SET = new Set(REGIONAL_LEADERS_12.map(c => c.id));
@@ -2909,6 +2912,12 @@ export const SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY = Object.freeze({
     registryTier: 'supplemental_underworld', isCanonical: false, isRegionalLeader: false,
     isGenerated: false, hasCognitiveProfile: true, hasPersistentMemory: true,
     canFullParley: true, searchable: true
+  }),
+  evelyne_marcell: Object.freeze({
+    id: 'evelyne_marcell', name: 'Lady Evelyne Marcell', polityId: 'garamov_domain', locationId: 'blackthorne_keep',
+    registryTier: 'supplemental_storycard', isCanonical: false, isRegionalLeader: false,
+    isGenerated: false, hasCognitiveProfile: false, hasPersistentMemory: false,
+    canFullParley: false, searchable: true
   })
 });
 
