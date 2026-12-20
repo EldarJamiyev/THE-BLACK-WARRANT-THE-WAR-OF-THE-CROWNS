@@ -1395,9 +1395,9 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     return `
       <div class="drawer-section" style="border-color:var(--gold);background:rgba(212,179,110,0.08)">
         <h3 style="color:var(--gold-bright)">Book I: The Valedorn Chronicle (Pre-War Epic Novel)</h3>
-        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">6 Parts · 18 Chapters (Elyrath &amp; the Seven Seals to Dawn Watch) · Appendix I Dramatis Personae · Appendix II Gazetteer &amp; 7-Sector Survey.</p>
+        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-muted)">6 Parts · 18 Numbered Chapters + 1 Historical Interlude (Elyrath &amp; the Seven Seals to Dawn Watch) · Appendix I Dramatis Personae · Appendix II Gazetteer &amp; 7-Sector Survey.</p>
         <div class="action-row" style="margin-top:0">
-          <button type="button" class="cmd-btn gold" data-action="open-chronicle-book" data-book-tab="novel">Read Book I (18 Chapters)</button>
+          <button type="button" class="cmd-btn gold" data-action="open-chronicle-book" data-book-tab="novel">Read Book I (18 Chapters + Interlude)</button>
           <button type="button" class="cmd-btn" data-action="open-chronicle-book" data-book-tab="dramatis">Dramatis Personae</button>
           <button type="button" class="cmd-btn" data-action="open-chronicle-book" data-book-tab="gazetteer">Gazetteer &amp; Survey</button>
         </div>
