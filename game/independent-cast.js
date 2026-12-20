@@ -218,12 +218,12 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
   },
   {
     id: 'kerran_vale', art: 'assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg',
-    name: 'Kerran Vale', title: 'The Iron Writ · Crown Custody Examiner',
+    name: 'Kerran Vale', title: 'The Iron Writ · Chief Registrar and Custody Examiner',
     age: 45, gender: 'male', polityId: 'valedorn', locationId: 'valedorn_city',
-    role: 'crown_custody_examiner', occupation: 'Examiner of document custody and sealed evidence transfers',
+    role: 'crown_custody_examiner', occupation: 'Crown Custody Examiner; Chief Registrar and Custody Examiner of the Independent Commission of Martial Records',
     socialOrigin: 'Common-born copyist and bookbinder household',
     personality: { honour: 86, ambition: 40, cynicism: 54, paranoia: 62, mercy: 58, greed: 8, compactLoyalty: 46 },
-    publicStance: 'Records who received, copied, sealed, moved and returned a document. He records custody gaps but does not decide guilt or command guards.',
+    publicStance: 'As Chief Registrar, authenticates the custody and publication of the Commission’s martial register. He records who received, copied, sealed, moved and returned a document; he does not decide duel outcomes, guilt or command guards.',
     hiddenThought: 'The second copy may be the only one that survives. That does not make it the original, and it does not make me its owner.',
     biography: {
       birthplace: 'A copyists’ lane outside Valedorn’s lower chancery',
@@ -234,8 +234,8 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
         'An early custody review relied on an unobserved handover. The missing entry left the court unable to establish who held the packet during the disputed interval.',
         'Kerran privately retained a working copy of the transfer note but did not enter it in the chain. The copy is not proof of wrongdoing and remains unknown without a credible disclosure path.'
       ],
-      professionalHistory: 'Crown Custody Examiner. Examines seals, inventories, handovers and copies; recommends review but is not judge, prosecutor, warrant issuer, prison commander, guard captain or intelligence chief.',
-      currentSituation: 'Works in Valedorn’s chancery custody rooms under a written scope. His private copy remains unreconciled.',
+      professionalHistory: 'Crown Custody Examiner and Chief Registrar and Custody Examiner of the Independent Commission of Martial Records. At Valedorn he examines seals, inventories, handovers and copies and authenticates the Commission’s public register; he is not a martial adjudicator, judge, prosecutor, warrant issuer, prison commander, guard captain or intelligence chief.',
+      currentSituation: 'Works in Valedorn’s chancery custody rooms and serves as Chief Registrar and Custody Examiner of the Independent Commission of Martial Records. He signed the first-edition publication record for The Greatest 11 Duelists in the World; his private working copy remains unreconciled and separate from this public commission record.',
       ambitions: ['Make every sealed transfer traceable.', 'Keep procedural gaps from being inflated into accusations.', 'Find a lawful way to account for his private copy.'],
       privateConflict: 'He enforces a standard he once failed and can become controlling about access when questioned.',
       commandBoundaries: ['No warrants, adjudication, sentencing, guard command or protected-source access.', 'A custody gap does not prove alteration, forgery or guilt.'],
@@ -245,7 +245,8 @@ export const INDEPENDENT_CAST_4 = Object.freeze([
       { age: 'Childhood', event: 'Learned binding repair and petition copying.' },
       { age: 'Early adulthood', event: 'Entered chancery service and learned seals and witnessed transfers.' },
       { age: 'Formative failure', event: 'An unobserved transfer left a custody gap; he kept a private copy without treating it as proof.' },
-      { age: 'Before Campaign Day 1', event: 'Serves as a Crown Custody Examiner under written scope.' }
+      { age: 'Before Campaign Day 1', event: 'Serves as a Crown Custody Examiner under written scope.' },
+      { age: 'Campaign Day 1', event: 'At Valedorn, accepts the additional Commission office of Chief Registrar and Custody Examiner and enters the first-edition martial register into public custody.' }
     ],
     initialRelation: { trust: 56, standing: 58, deterrence: 18 },
     values: ['Traceable custody', 'Authenticated originals', 'Fair process', 'Source protection'],

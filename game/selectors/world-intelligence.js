@@ -20,6 +20,7 @@ import {
   resolveLocationId
 } from '../canon-data.js';
 import { GAZETTEER_LOCATION_FEATURES, GAZETTEER_ROUTE_NETWORKS } from '../world-gazetteer.js';
+import { MARTIAL_REGISTER_DOCUMENT } from '../martial-register.js';
 import {
   ALL_COGNITIVE_NPCS,
   VOICE_PROFILES,
@@ -137,8 +138,9 @@ function sigChronicle(sim) {
   const log = s?.chronicleLog || s?.chronicle || [];
   const cev = lr?.causalEvents || [];
   const disp = lr?.pendingDispatches || [];
+  const registerRevision = Number(s?.martialRegister?.deliveryRevision || 0);
   const respSig = Object.entries(s?.dispatchResponses || {}).map(([k, v]) => `${k}:${v?.action}`).join(',');
-  return `${log.length}:${log[0]?.eventId || log[0]?.text?.length || 0}:${cev.length}:${cev[0]?.id || ''}:${disp.length}:${disp[0]?.id || ''}:${respSig}:${sim?.domainRevisions?.chronicle ?? 0}`;
+  return `${log.length}:${log[0]?.eventId || log[0]?.text?.length || 0}:${cev.length}:${cev[0]?.id || ''}:${disp.length}:${disp[0]?.id || ''}:${respSig}:${registerRevision}:${sim?.domainRevisions?.chronicle ?? 0}`;
 }
 
 function sigEconomy(sim) {
@@ -2580,11 +2582,44 @@ export function selectLocationDossier(sim, locationId) {
         hasEvents: linkedEvents.length > 0,
         emptyMessage: 'No live campaign chronicle events have been logged at this location yet.'
       },
+      officialDocuments: {
+        entries: officialNotices,
+        hasDocuments: officialNotices.some(item => item.delivered),
+        deliveryStatus: officialNotices[0]?.status || 'not_issued'
+      },
       connections: {
         roads: connections,
         tradeCorridors
       }
     };
+
+    const registerDelivery = s?.martialRegister?.documentId === MARTIAL_REGISTER_DOCUMENT.id
+      ? (s.martialRegister.deliveries?.[settlement.id] || null)
+      : null;
+    const officialNotices = registerDelivery ? [{
+      documentId: MARTIAL_REGISTER_DOCUMENT.id,
+      title: MARTIAL_REGISTER_DOCUMENT.title,
+      subtitle: MARTIAL_REGISTER_DOCUMENT.subtitle,
+      institution: MARTIAL_REGISTER_DOCUMENT.institution,
+      publicationLocationName: MARTIAL_REGISTER_DOCUMENT.publicationLocationName,
+      registrarId: MARTIAL_REGISTER_DOCUMENT.registrarId,
+      registrarName: MARTIAL_REGISTER_DOCUMENT.registrarName,
+      registrarTitle: MARTIAL_REGISTER_DOCUMENT.registrarTitle,
+      registrarDeclaration: MARTIAL_REGISTER_DOCUMENT.registrarDeclaration,
+      technicalDeclaration: MARTIAL_REGISTER_DOCUMENT.technicalDeclaration,
+      highLawConfirmation: MARTIAL_REGISTER_DOCUMENT.highLawConfirmation,
+      assessment: MARTIAL_REGISTER_DOCUMENT.assessment,
+      legalConfirmerId: MARTIAL_REGISTER_DOCUMENT.legalConfirmerId,
+      legalConfirmerName: MARTIAL_REGISTER_DOCUMENT.legalConfirmerName,
+      status: registerDelivery.status,
+      routeStage: registerDelivery.routeStage,
+      originLocationId: registerDelivery.originLocationId,
+      courierId: registerDelivery.courierId,
+      dispatchedDay: registerDelivery.dispatchedDay,
+      arrivalDay: registerDelivery.arrivalDay,
+      delivered: registerDelivery.status === 'delivered',
+      ranking: MARTIAL_REGISTER_DOCUMENT.ranking
+    }] : [];
 
     const resources = Array.isArray(settlement.resources) ? [...settlement.resources] : [];
     const playerHere = s?.logistics?.playerParty?.locationId === settlement.id;
@@ -2696,6 +2731,7 @@ export function selectLocationDossier(sim, locationId) {
       forces,
       linkedEvents,
       matchedCards,
+      officialNotices,
       storySections
     };
   });

@@ -27,6 +27,7 @@ import {
 } from './world-expansion.js';
 import {
   resolveFriendlyDepots,
+  MARCH_RATES_KM_DAY,
   createInitialLogisticsState,
   orderBlackBannerMuster,
   computeMarchSpeedKmDay,
@@ -58,6 +59,13 @@ import {
   tickUtilityAIWeekly,
   interceptCourierParty
 } from './ai-director.js';
+import {
+  createInitialMartialRegisterState,
+  ensureMartialRegisterState,
+  createInitialMartialRegisterCourierParties,
+  MARTIAL_REGISTER_DOCUMENT,
+  MARTIAL_REGISTER_DOCUMENT_ID
+} from './martial-register.js';
 import {
   createInitialDynastyState,
   ROSE_GARDEN_SCENES,
@@ -427,7 +435,8 @@ export class GameSimulation {
 
     const economy = createInitialEconomyState();
     recalculateBudgetProjection(economy, logistics);
-    const parties = createInitialAutonomousParties(this.graph);
+    const martialRegister = createInitialMartialRegisterState();
+    const parties = createInitialAutonomousParties(this.graph, martialRegister);
     const livingRealm = createInitialLivingRealmState(this.graph, economy, logistics, null);
     const worldExpansion = createInitialWorldExpansionState(this.seed, this.graph);
 
@@ -468,6 +477,7 @@ export class GameSimulation {
       logistics,
       economy,
       parties,
+      martialRegister,
       politics: {
         electors: SEVEN_ELECTORS.map(e => ({ ...e })),
         domainPermits: [], // polity IDs granted temporary lawful entry
@@ -572,6 +582,15 @@ export class GameSimulation {
       pendingBattleAftermath: null,
       lastResolvedBattleAftermath: null,
       chronicleLog: [
+        {
+          day: 1,
+          watch: 'Dawn Watch',
+          category: 'Official Publication',
+          title: MARTIAL_REGISTER_DOCUMENT.title,
+          text: `First edition issued and entered at Valedorn by Kerran Vale, The Iron Writ · Chief Registrar and Custody Examiner. High Justiciar Edwyn Marr confirmed its lawful registration under Valedorn High Law. Sealed copies are travelling by courier to the surveyed continental locations; Domain copies pass through Frostgate Outer Hall and local messengers.`,
+          locationId: 'valedorn_city',
+          affectedEntities: ['kerran_vale', 'edwyn_marr', 'valedorn_city', 'martial_records_commission']
+        },
         {
           day: 1,
           watch: 'Dawn Watch',
@@ -2939,7 +2958,7 @@ export class GameSimulation {
       }
       s.alerts.unshift({ ...note, id: `${note.id || 'alert'}_${s.meta.totalHoursElapsed}`, read: false });
       if (s.alerts.length > 24) s.alerts.length = 24;
-      this.logChronicle(note.kind === 'courier' ? 'Courier Dispatch' : 'Frontier Alert', note.title);
+      this.logChronicle(note.kind === 'courier' ? 'Courier Dispatch' : 'Frontier Alert', [note.title, note.summary].filter(Boolean).join(' — '));
       if (note.id === 'great_gathering_summons') {
         const q = s.quests.find(x => x.id === 'q_opening_couriers');
         if (q) q.status = 'completed';
@@ -4455,11 +4474,46 @@ export class GameSimulation {
       this.state.worldExpansion = baseExpansion;
     }
     if (Array.isArray(parsed.parties)) this.state.parties = parsed.parties;
+    if (parsed.martialRegister) {
+      this.state.martialRegister = ensureMartialRegisterState(parsed.martialRegister, {
+        issuedDay: (this.state.meta?.totalDaysElapsed || 0) + 1
+      });
+    } else {
+      const issuedDay = (this.state.meta?.totalDaysElapsed || 0) + 1;
+      const issuedHour = Number(this.state.clock?.hour ?? 6);
+      const issuedWatch = WATCH_NAMES[Math.floor(issuedHour / 6) % 4];
+      this.state.martialRegister = createInitialMartialRegisterState({ issuedDay, issuedWatch });
+      const baseParties = Array.isArray(this.state.parties) ? this.state.parties : [];
+      const retainedParties = baseParties.filter(party =>
+        party?.missionDocumentId !== MARTIAL_REGISTER_DOCUMENT_ID
+        && party?.payload?.documentId !== MARTIAL_REGISTER_DOCUMENT_ID
+      );
+      this.state.parties = [
+        ...retainedParties,
+        ...createInitialMartialRegisterCourierParties(this.graph, this.state.martialRegister, {
+          speedKmDay: MARCH_RATES_KM_DAY.courier
+        })
+      ];
+      // The publication notice is added after the legacy Chronicle array is hydrated below.
+    }
     if (Array.isArray(parsed.quests)) this.state.quests = parsed.quests;
     this.state.alerts = Array.isArray(parsed.alerts)
       ? parsed.alerts.slice(0, 24).map(a => (a && typeof a === 'object' ? { ...a } : a))
       : [];
     if (Array.isArray(parsed.chronicleLog)) this.state.chronicleLog = parsed.chronicleLog;
+    if (!parsed.martialRegister && !this.state.chronicleLog.some(entry => entry?.title === MARTIAL_REGISTER_DOCUMENT.title)) {
+      const issuedDay = (this.state.meta?.totalDaysElapsed || 0) + 1;
+      const issuedWatch = WATCH_NAMES[Math.floor(Number(this.state.clock?.hour ?? 6) / 6) % 4];
+      this.state.chronicleLog.unshift({
+        day: issuedDay,
+        watch: issuedWatch,
+        category: 'Official Publication',
+        title: MARTIAL_REGISTER_DOCUMENT.title,
+        text: `First edition issued and entered at Valedorn by Kerran Vale, The Iron Writ · Chief Registrar and Custody Examiner. High Justiciar Edwyn Marr confirmed its lawful registration under Valedorn High Law. Sealed copies are travelling by courier to the surveyed continental locations; Domain copies pass through Frostgate Outer Hall and local messengers.`,
+        locationId: 'valedorn_city',
+        affectedEntities: ['kerran_vale', 'edwyn_marr', 'valedorn_city', 'martial_records_commission']
+      });
+    }
     this.state.worldEvents = Array.isArray(parsed.worldEvents)
       ? parsed.worldEvents.slice(0, CAMPAIGN_WORLD_EVENT_LIMIT)
       : [];

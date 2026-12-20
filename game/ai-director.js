@@ -26,8 +26,14 @@ import {
   arePolitiesAtWar,
   validateSiegePreconditions
 } from './territorial-engine.js';
+import {
+  createInitialMartialRegisterCourierParties,
+  createMartialRegisterDomainRelayCouriers,
+  markMartialRegisterDelivered,
+  MARTIAL_REGISTER_DOCUMENT
+} from './martial-register.js';
 
-export function createInitialAutonomousParties(graph) {
+export function createInitialAutonomousParties(graph, martialRegisterState = null) {
   const byId = id => graph.getNode(id);
 
   const mkParty = (cfg) => {
@@ -51,7 +57,7 @@ export function createInitialAutonomousParties(graph) {
     };
   };
 
-  return [
+  const parties = [
     // Physical Courier #1: Valedorn Royal Herald carrying news of King Aldric III's death & Great Gathering invitation (travels at 55 km/day!)
     mkParty({
       id: 'courier_valedorn_gathering',
@@ -169,6 +175,10 @@ export function createInitialAutonomousParties(graph) {
       targetNodeId: 'tiravel',
       loopTargets: ['elyrath_ruins', 'tiravel', 'hollow_crown_citadel']
     })
+  ];
+  return [
+    ...parties,
+    ...(martialRegisterState ? createInitialMartialRegisterCourierParties(graph, martialRegisterState, { speedKmDay: MARCH_RATES_KM_DAY.courier }) : [])
   ];
 }
 
@@ -362,13 +372,44 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
             });
           }
         }
-        notifications.push({
-          kind: 'courier',
-          id: p.payload.type,
-          title: p.payload.title,
-          summary: p.payload.summary,
-          senderPolity: p.polityId
-        });
+        if (p.payload.kind === 'martial_register_domain_handoff' && state?.martialRegister) {
+          markMartialRegisterDelivered(state.martialRegister, p.payload.locationId, (state.meta?.totalDaysElapsed || 0) + 1);
+          const relayCouriers = createMartialRegisterDomainRelayCouriers(graph, state.martialRegister, {
+            speedKmDay: MARCH_RATES_KM_DAY.courier,
+            dispatchedDay: (state.meta?.totalDaysElapsed || 0) + 1
+          });
+          if (relayCouriers.length) parties.push(...relayCouriers);
+          notifications.push({
+            kind: 'courier',
+            id: 'martial_register_outer_hall_handoff',
+            title: `Valedorn Register Reaches ${p.payload.locationName}`,
+            summary: `${MARTIAL_REGISTER_DOCUMENT.title} has been handed to local Domain messengers. ${relayCouriers.length} internal courier dispatches now carry the register to surveyed Domain locations; no foreign rider crossed the frontier.`,
+            senderPolity: p.polityId,
+            locationId: p.payload.locationId,
+            documentId: p.payload.documentId
+          });
+        } else if (p.payload.kind === 'martial_register_location_delivery' && state?.martialRegister) {
+          const recorded = markMartialRegisterDelivered(state.martialRegister, p.payload.locationId, (state.meta?.totalDaysElapsed || 0) + 1);
+          if (recorded) {
+            notifications.push({
+              kind: 'courier',
+              id: `martial_register_delivered_${p.payload.locationId}`,
+              title: `Official Register Delivered — ${p.payload.locationName}`,
+              summary: `${MARTIAL_REGISTER_DOCUMENT.title} has been entered into the public document record at ${p.payload.locationName}.`,
+              senderPolity: p.polityId,
+              locationId: p.payload.locationId,
+              documentId: p.payload.documentId
+            });
+          }
+        } else {
+          notifications.push({
+            kind: 'courier',
+            id: p.payload.type,
+            title: p.payload.title,
+            summary: p.payload.summary,
+            senderPolity: p.polityId
+          });
+        }
       }
       if (p.loopTargets && p.loopTargets.length > 1) {
         const currIdx = p.loopTargets.indexOf(p.currentNodeId);

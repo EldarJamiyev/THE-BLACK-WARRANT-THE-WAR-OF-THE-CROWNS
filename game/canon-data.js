@@ -1098,7 +1098,7 @@ export const CANON_SETTLEMENTS = [
     art: LOCATION_50_ART_ASSETS.valedorn_city,
     hasIllustratedPlate: true,
     resources: ['silver', 'paper_ink', 'wool', 'grain'],
-    presentCharacters: ['isolde_valemont', 'edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'tomas_veyr', 'elenora_valemont', 'cedric_ashbourne', 'garrick_vane', 'lysa_quill', 'edwyn_marr', 'corvin_hale', 'mirena_vaust', 'maeron_dusk', 'othric_pell', 'edrin_vale', 'severic_nhal', 'evelia_rosethorne'],
+    presentCharacters: ['isolde_valemont', 'edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'tomas_veyr', 'elenora_valemont', 'cedric_ashbourne', 'garrick_vane', 'lysa_quill', 'edwyn_marr', 'corvin_hale', 'mirena_vaust', 'maeron_dusk', 'othric_pell', 'edrin_vale', 'severic_nhal', 'evelia_rosethorne', 'kerran_vale'],
     description: 'High Capital of the known world—framing Lion Square, Redmill Market, the Cathedral of the First Light, and High Justiciar Edwyn Marr\'s Court of Heralds. Upon King Aldric III\'s death at Dawn Watch, five claimants contest the Lion Crown while the Seven Electors weigh Recognition.'
   },
   {

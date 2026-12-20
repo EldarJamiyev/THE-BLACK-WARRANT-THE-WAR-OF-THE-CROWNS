@@ -1,0 +1,149 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { GameSimulation } from '../game/engine-core.js';
+import { GAZETTEER_LOCATIONS } from '../game/world-gazetteer.js';
+import { CANON_CHARACTERS } from '../game/canon-data.js';
+import { POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
+import {
+  MARTIAL_REGISTER_DOCUMENT,
+  MARTIAL_REGISTER_DOCUMENT_ID,
+  getMartialRegisterDeliverySummary
+} from '../game/martial-register.js';
+import { tickPartiesHourly } from '../game/ai-director.js';
+import { selectLocationDossier } from '../game/selectors/world-intelligence.js';
+import { renderLocationDossierPanelHTML } from '../game/ui/atlas-overlays.js';
+import { renderWorldChronicleDrawerHTML } from '../game/ui/world-chronicle.js';
+
+test('the Valedorn first edition is legally registered, Kerran-authenticated and canon-bounded', () => {
+  assert.equal(MARTIAL_REGISTER_DOCUMENT.title, 'The Greatest 11 Duelists in the World');
+  assert.equal(MARTIAL_REGISTER_DOCUMENT.publicationLocationId, 'valedorn_city');
+  assert.equal(MARTIAL_REGISTER_DOCUMENT.publicationLocationName, 'Valedorn');
+  assert.equal(MARTIAL_REGISTER_DOCUMENT.registrarId, 'kerran_vale');
+  assert.equal(MARTIAL_REGISTER_DOCUMENT.registrarTitle, 'The Iron Writ · Chief Registrar and Custody Examiner');
+  assert.equal(MARTIAL_REGISTER_DOCUMENT.legalConfirmerId, 'edwyn_marr');
+  assert.equal(MARTIAL_REGISTER_DOCUMENT.highLawConfirmation.locationId, 'valedorn_city');
+  assert.match(MARTIAL_REGISTER_DOCUMENT.highLawConfirmation.scope, /lawful registration, public issuance and the recorded custody/i);
+  assert.equal(MARTIAL_REGISTER_DOCUMENT.ranking.length, 11);
+  assert.deepEqual(MARTIAL_REGISTER_DOCUMENT.ranking.map(item => item.rank), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepEqual(MARTIAL_REGISTER_DOCUMENT.ranking.slice(0, 4).map(item => item.id), [
+    'eldar_garamov', 'togrul_garamov', 'kael_draven', 'mahir_qadren'
+  ]);
+  assert.match(MARTIAL_REGISTER_DOCUMENT.ranking[2].basis, /91\/100.*twelve/i);
+  assert.match(MARTIAL_REGISTER_DOCUMENT.ranking[2].basis, /not proof by itself/i);
+  assert.match(MARTIAL_REGISTER_DOCUMENT.ranking[1].basis, /not a formal duel/i);
+  assert.match(MARTIAL_REGISTER_DOCUMENT.registrarDeclaration, /does not make me the judge/i);
+  assert.match(MARTIAL_REGISTER_DOCUMENT.distribution, /Frostgate Outer Hall/i);
+  const kerran = CANON_CHARACTERS.find(character => character.id === 'kerran_vale');
+  assert.equal(kerran.title, 'The Iron Writ · Chief Registrar and Custody Examiner');
+  assert.match(kerran.publicStance, /authenticates custody and publication/i);
+  assert.ok(POLITICAL_ARCHIVE_CARDS.some(card => card.id === 'pol_independent_commission_martial_records'));
+});
+
+test('new campaigns register the document at Valedorn and dispatch physical couriers without violating the Closed Frontier', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+  const register = sim.state.martialRegister;
+  assert.equal(register.documentId, MARTIAL_REGISTER_DOCUMENT_ID);
+  assert.equal(register.status, 'published');
+  assert.equal(register.issueLocationId, 'valedorn_city');
+  assert.equal(register.legalConfirmation.status, 'confirmed');
+  assert.equal(register.legalConfirmation.authorityId, 'edwyn_marr');
+  assert.equal(Object.keys(register.deliveries).length, GAZETTEER_LOCATIONS.length);
+  assert.equal(register.targetCount, GAZETTEER_LOCATIONS.length);
+  assert.equal(register.deliveries.valedorn_city.status, 'delivered');
+  assert.equal(register.deliveries.blackthorne_keep.status, 'awaiting_outer_hall_handoff');
+
+  const registerCouriers = sim.state.parties.filter(party => party.missionDocumentId === MARTIAL_REGISTER_DOCUMENT_ID);
+  assert.ok(registerCouriers.length > 0);
+  assert.ok(registerCouriers.every(party => {
+    const target = GAZETTEER_LOCATIONS.find(location => location.id === party.targetNodeId);
+    return target && !target.isDomainInterior;
+  }), 'foreign Valedorn couriers must not be routed into the Garamov Domain');
+
+  const valedornDossier = selectLocationDossier(sim, 'valedorn_city');
+  assert.equal(valedornDossier.officialNotices[0].delivered, true);
+  const blackthorneDossier = selectLocationDossier(sim, 'blackthorne_keep');
+  assert.equal(blackthorneDossier.officialNotices[0].status, 'awaiting_outer_hall_handoff');
+
+  const valedornHTML = renderLocationDossierPanelHTML(sim, 'valedorn_city');
+  assert.match(valedornHTML, /The Greatest 11 Duelists in the World/);
+  assert.match(valedornHTML, /Kerran Vale/);
+  assert.match(valedornHTML, /High Justiciar Edwyn Marr/);
+  const chronicleHTML = renderWorldChronicleDrawerHTML(sim);
+  assert.match(chronicleHTML, /data-testid="official-martial-register"/);
+  assert.match(chronicleHTML, /Valedorn, the High Capital/);
+
+  const outerHallCourier = registerCouriers.find(party => party.payload?.kind === 'martial_register_domain_handoff');
+  assert.ok(outerHallCourier, 'a courier must carry the packet to Frostgate Outer Hall');
+  outerHallCourier.currentNodeId = 'frostgate_outer_hall';
+  outerHallCourier.locationId = 'frostgate_outer_hall';
+  outerHallCourier.route = ['frostgate_outer_hall'];
+  outerHallCourier.routeIndex = 0;
+  outerHallCourier.payloadDelivered = false;
+
+  const handoffNotes = tickPartiesHourly(sim.state.parties, sim.graph, false, sim.state);
+  assert.equal(register.deliveries.frostgate_outer_hall.status, 'delivered');
+  assert.equal(register.domainHandoff.status, 'local_relays_dispatched');
+  assert.ok(handoffNotes.some(note => note.id === 'martial_register_outer_hall_handoff'));
+  const domainRelays = sim.state.parties.filter(party =>
+    party.missionDocumentId === MARTIAL_REGISTER_DOCUMENT_ID
+    && party.payload?.kind === 'martial_register_location_delivery'
+    && party.polityId === 'garamov_domain'
+  );
+  assert.ok(domainRelays.length > 0, 'the Outer Hall handover must launch local Domain messengers');
+  assert.ok(domainRelays.every(party => party.startNodeId === 'frostgate_outer_hall' && party.hasDomainPermit));
+  assert.ok(domainRelays.every(party => GAZETTEER_LOCATIONS.find(location => location.id === party.targetNodeId)?.isDomainInterior));
+
+  const directCourier = registerCouriers.find(party => party.payload?.kind === 'martial_register_location_delivery' && party.targetNodeId === 'blackfen');
+  if (directCourier) {
+    directCourier.currentNodeId = 'blackfen';
+    directCourier.locationId = 'blackfen';
+    directCourier.route = ['blackfen'];
+    directCourier.routeIndex = 0;
+    directCourier.payloadDelivered = false;
+    const deliveryNotes = tickPartiesHourly(sim.state.parties, sim.graph, false, sim.state);
+    assert.equal(register.deliveries.blackfen.status, 'delivered');
+    assert.ok(deliveryNotes.some(note => note.id === 'martial_register_delivered_blackfen'));
+    assert.match(renderLocationDossierPanelHTML(sim, 'blackfen'), /Read the official ranking/);
+  }
+
+  const summary = getMartialRegisterDeliverySummary(register);
+  assert.equal(summary.total, GAZETTEER_LOCATIONS.length);
+  assert.ok(summary.delivered >= 2);
+  assert.ok(summary.inTransit > 0);
+});
+
+test('the martial register and its courier ledger survive save/load and old-save migration', () => {
+  const sim = new GameSimulation({ seed: 20261221 });
+  const directCourier = sim.state.parties.find(party =>
+    party.missionDocumentId === MARTIAL_REGISTER_DOCUMENT_ID
+    && party.payload?.kind === 'martial_register_location_delivery'
+    && party.targetNodeId === 'blackfen'
+  );
+  if (directCourier) {
+    directCourier.currentNodeId = 'blackfen';
+    directCourier.locationId = 'blackfen';
+    directCourier.route = ['blackfen'];
+    directCourier.routeIndex = 0;
+    directCourier.payloadDelivered = false;
+    tickPartiesHourly(sim.state.parties, sim.graph, false, sim.state);
+  }
+
+  const snapshot = sim.exportSnapshot();
+  const restored = new GameSimulation({ seed: 20261221 });
+  restored.importSnapshot(snapshot);
+  assert.equal(restored.state.martialRegister.documentId, MARTIAL_REGISTER_DOCUMENT_ID);
+  assert.equal(restored.state.martialRegister.legalConfirmation.status, 'confirmed');
+  if (directCourier) assert.equal(restored.state.martialRegister.deliveries.blackfen.status, 'delivered');
+
+  const legacy = sim.toJSON();
+  delete legacy.martialRegister;
+  legacy.parties = (legacy.parties || []).filter(party => party?.missionDocumentId !== MARTIAL_REGISTER_DOCUMENT_ID);
+  legacy.chronicleLog = (legacy.chronicleLog || []).filter(entry => entry?.title !== MARTIAL_REGISTER_DOCUMENT.title);
+  const migrated = new GameSimulation({ seed: 20261221 });
+  migrated.importSnapshot(legacy);
+  assert.equal(migrated.state.martialRegister.documentId, MARTIAL_REGISTER_DOCUMENT_ID);
+  assert.equal(migrated.state.martialRegister.legalConfirmation.status, 'confirmed');
+  assert.ok(migrated.state.parties.some(party => party.missionDocumentId === MARTIAL_REGISTER_DOCUMENT_ID));
+  assert.equal(migrated.state.chronicleLog.filter(entry => entry?.title === MARTIAL_REGISTER_DOCUMENT.title).length, 1);
+});

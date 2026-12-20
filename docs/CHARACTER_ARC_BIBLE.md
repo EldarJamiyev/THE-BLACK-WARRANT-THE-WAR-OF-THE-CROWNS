@@ -442,7 +442,9 @@ The histories are pre-campaign and do not establish an Elector vote, authenticat
 
 **Arc:** binding and copy work → custody failure and professional shame → private copy retained without accusation → exacting custody practice → friction with Edwyn Marr, Maeron Dusk and Mirena Vaust → a credible disclosure, review or continued silence chosen by the player → consequence for professional trust, never a predetermined verdict.
 
-**Never:** give him warrant, judicial, intelligence-source or guard-command authority. A custody gap is not proof of guilt. The private copy remains unknown until a credible disclosure path exists.
+**Campaign Day 1 appointment:** Kerran serves as **The Iron Writ · Chief Registrar and Custody Examiner** of the Independent Commission of Martial Records, based in Valedorn. He enters and authenticates the first public edition of **The Greatest 11 Duelists in the World** and keeps its custody and courier-distribution ledger. His signature confirms the document, its copies and their chain of custody; it does not make him the technical judge of a duel or the author of the comparative ranking. High Justiciar Edwyn Marr confirms the lawful registration and publication under Valedorn High Law, not the merits of each placement.
+
+**Never:** give him warrant, judicial, martial-adjudication, intelligence-source or guard-command authority. A custody gap is not proof of guilt. The private copy remains unknown until a credible disclosure path exists.
 
 ### Queen Dowager Elenora Valemont — The Mother's Seat
 

@@ -251,6 +251,46 @@ function renderLocationSocialGroups(loc) {
     + '</section>';
 }
 
+function renderOfficialNoticesArchive(notices = []) {
+  if (!Array.isArray(notices) || !notices.length) return '';
+  return '<section data-testid="loc-official-documents">'
+    + '<div class="intel-subhead" data-loc-section="official-documents">Official Documents &amp; Courier Notices</div>'
+    + notices.map(notice => {
+      const delivered = notice.delivered;
+      const statusLabel = delivered
+        ? `Delivered · Campaign Day ${notice.arrivalDay || 1}`
+        : (notice.status === 'in_transit'
+          ? 'Sealed courier in transit'
+          : (notice.status === 'awaiting_outer_hall_handoff'
+            ? 'Awaiting lawful handover at Frostgate Outer Hall'
+            : (notice.status === 'route_unavailable' ? 'Route unavailable · Dispatch held' : 'Awaiting courier dispatch')));
+      const rankingRows = delivered
+        ? '<table class="official-register-table"><thead><tr><th>Rank</th><th>Duelist</th><th>Affiliation</th></tr></thead><tbody>'
+          + notice.ranking.map(item => '<tr><td>' + item.rank + '</td><td><strong>' + esc(item.name) + '</strong>' + (item.epithet ? '<small> · ' + esc(item.epithet) + '</small>' : '') + '</td><td>' + esc(item.affiliation) + '</td></tr>').join('')
+          + '</tbody></table>'
+        : '<p class="intel-note">The full register remains sealed until a courier or authorized local relay delivers the document to this location.</p>';
+      return '<article class="loc-dossier-feature" data-document-id="' + esc(notice.documentId) + '">'
+        + '<div class="intel-row-title"><strong>' + esc(notice.title) + '</strong>'
+        + '<span class="intel-rel-tag ' + (delivered ? 'intel-rel-confirmed' : '') + '">' + esc(statusLabel) + '</span></div>'
+        + '<small class="loc-dossier-detail-label">' + esc(notice.institution) + ' · Issued at ' + esc(notice.publicationLocationName) + '</small>'
+        + '<p>' + (delivered
+          ? 'The sealed first edition has been entered in the public documents at this location.'
+          : 'A physical courier carries the Valedorn publication. News is not treated as received before the recorded handover.') + '</p>'
+        + '<div class="intel-entity-strip">'
+        + '<button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="' + esc(notice.registrarId) + '">' + esc(notice.registrarName) + ' · Registrar</button>'
+        + '<button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="' + esc(notice.legalConfirmerId) + '">' + esc(notice.legalConfirmerName) + ' · High Law</button>'
+        + '</div>'
+        + (delivered ? '<details class="chronicle-full-record"><summary>Read the official document, ranking and signatures (' + notice.ranking.length + ' names)</summary><div class="chronicle-full-record-body">' + rankingRows
+          + '<p><strong>Registrar declaration:</strong> ' + esc(notice.registrarDeclaration || '') + '</p>'
+          + '<p><strong>High Law confirmation:</strong> ' + esc(notice.highLawConfirmation?.authorityTitle || 'High Justiciar of Valedorn') + ' — ' + esc(notice.highLawConfirmation?.scope || '') + '</p>'
+          + '<p><strong>Technical review:</strong> ' + esc(notice.technicalDeclaration || '') + '</p>'
+          + '<p><strong>Assessment limits:</strong> ' + esc(notice.assessment?.limitation || '') + '</p>'
+          + '</div></details>' : '')
+        + '</article>';
+    }).join('')
+    + '</section>';
+}
+
 export function renderLocationDossierPanelHTML(sim, locationId) {
   const loc = selectLocationDossier(sim, locationId);
   if (!loc.available) {
@@ -377,6 +417,7 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
         ${cond.underSiege ? `<div class="kv-row"><span>Siege Status</span><strong style="color:var(--crimson)">UNDER SIEGE</strong></div>` : ''}
       ` : `<div class="intel-empty">${esc(loc.conditions.reason)}</div>`}
 
+      ${renderOfficialNoticesArchive(loc.officialNotices)}
       ${renderLocationFeatureArchive(loc)}
       ${renderLocationRouteArchive(loc)}
 
