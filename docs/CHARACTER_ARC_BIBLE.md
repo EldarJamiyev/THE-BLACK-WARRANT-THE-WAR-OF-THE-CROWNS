@@ -107,11 +107,13 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 **Question:** What must an institution remember to avoid repeating its worst decisions?
 
 ### Kael Draven
-**Anchor:** Frostgate Watch/Black Banner assault command; first met Toğrul at Widow’s Notch when Eldar was twenty-four, Toğrul twenty and Kael twenty-seven; later shared actions at Greybridge, Widow’s Wall, the High Beacon, Blackfang Ridge, the Frostgate switchback and Rill Ford.
+**Anchor:** Minor frontier landholding family outside the Garamov Domain; conventional northern Garam service; the Three-Day Authorization and refusal of a quiet promotion; service near Torvan Keld; presence in the pre-Banner Siege of Frostwall; recruitment and Founding Oath during the Black Banner's early formation; established Widow’s Notch first meeting with Toğrul (Eldar 24, Toğrul 20, Kael 27); assault command; Greybridge at Eldar 28; later shared-history events recorded in the Toğrul–Kael register.
 
-**Arc:** tactical initiative → friction with Eldar’s bridge-first decision → chosen brotherhood built through practical protection, restraint and accountability → learning to evaluate purpose and risk without losing energy. Kael remains emotionally flat; his distinct expression is controlled dry provocation, never visible amusement.
+**Arc:** practical upbringing and earned knighthood → conventional service and institutional disappointment → an incomplete belief that decisive action is always the moral answer → Torvan's shared endurance and Eldar's Frostwall decision complicate that belief → freely chosen Founding Oath and assault command → practical care for the fallen, truthful records and professional disagreement → Greybridge and later work refine initiative into mission-centred judgement. Kael remains emotionally flat; dry, controlled provocation is his distinct social expression, never visible amusement.
 
-**Question:** Can he value restraint without feeling he has surrendered courage?
+**Independent aim:** Keep the vanguard effective and bring the people entrusted to it home; preserve honest reporting and the Banner's ability to learn. He seeks no sovereignty, political office or command over the whole Banner.
+
+**Question:** Can he preserve the courage to act quickly while accepting that responsibility sometimes requires him to hold, stop or leave an apparent opportunity unused?
 
 ### Hadrik Stonehand
 **Anchor:** Source novel’s smith; maker of practice swords, Nightfall and armour; Thorgar reference remains separate and unresolved.
