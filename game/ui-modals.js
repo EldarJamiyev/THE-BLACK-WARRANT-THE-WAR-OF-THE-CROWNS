@@ -269,6 +269,8 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
               <div class="artisan-spec-cell"><small>Fortification / Devastation</small><strong>Tier ${settlement.fortLevel} / 5${devPct > 0 ? ` · ${devPct}% Devastated` : ''}</strong></div>
               ${interimSteward ? `<div class="artisan-spec-cell" style="grid-column:1/-1"><small>Appointed Steward</small><strong>${esc(interimSteward.name)} (Day ${interimSteward.appointedDay})</strong></div>` : ''}
               ${(locDossier?.keyWorks || settlement.keyWorks || settlement.keyFeature || settlement.subtitle) ? `<div class="artisan-spec-cell" style="grid-column:1/-1"><small>Surveyed Works</small><strong>${esc(locDossier?.keyWorks || settlement.keyWorks || settlement.keyFeature || settlement.subtitle)}</strong></div>` : ''}
+              ${(locDossier?.locationFeatures || []).length ? `<div class="artisan-spec-cell" style="grid-column:1/-1"><small>Interior &amp; Site Features</small><strong>${locDossier.locationFeatures.map(feature => esc(feature.name)).join(' · ')}</strong><small>${locDossier.locationFeatures.map(feature => esc(feature.accessRule || feature.description)).join(' ')}</small></div>` : ''}
+              ${(locDossier?.routeNetworks || []).length ? `<div class="artisan-spec-cell" style="grid-column:1/-1"><small>Connected Route Networks</small><strong>${locDossier.routeNetworks.map(network => esc(network.name)).join(' · ')}</strong><small>${locDossier.routeNetworks.map(network => esc(network.operationalLimits || network.topologyNote || network.accessAndUse || '')).join(' ')}</small></div>` : ''}
               <div class="artisan-spec-cell" style="grid-column:1/-1"><small>Jurisdiction &amp; Diplomatic Status</small><strong>${isPlayerOwned ? 'Sovereign Garamov Domain' : (isPlayerOccupied ? 'Under Black Banner Military Occupation' : (activeWar ? `Active War (Warscore ${warScoreVal >= 0 ? '+' : ''}${warScoreVal}%)` : (settlement.closedFrontier ? 'Closed Frontier (Eldar Writ Required)' : 'Foreign Sovereign Territory')))}</strong></div>
             </div>
             ${!isPlayerOwned ? `
@@ -529,7 +531,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           </div>
           ${(() => {
             const renderCourtCard = (p, isMemorial = false) => `
-              <article class="artisan-court-card" data-character-id="${esc(p.id)}" data-presence-status="${esc(p.presenceStatus || 'present')}">
+              <article class="artisan-court-card" data-character-id="${esc(p.id)}" data-presence-status="${esc(p.presenceStatus || 'present')}" data-storycard-only="${p.storyCardOnly ? 'true' : 'false'}">
                 <div class="artisan-court-portrait">
                   ${getCharacterPortraitMarkup(p, 'portrait-img')}
                   <span class="artisan-presence-badge status-${esc(p.presenceStatus || 'present')}">${esc(p.presenceLabel || 'Present')}</span>
@@ -540,14 +542,14 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
                   ${p.transitDetail ? `<div class="artisan-court-activity">${esc(p.transitDetail)}</div>` : (p.currentActivity ? `<div class="artisan-court-activity" title="${esc(p.currentActivity)}">${esc(String(p.currentActivity).slice(0, 52))}${String(p.currentActivity).length > 52 ? '…' : ''}</div>` : '')}
                 </div>
                 <div class="artisan-court-actions">
-                  <button type="button" class="cmd-btn" data-action="open-dossier" data-id="${esc(p.id)}" data-presence-source="settlement-hub">Dossier</button>
+                  <button type="button" class="cmd-btn" data-action="open-dossier" data-id="${esc(p.id)}" data-presence-source="settlement-hub">${p.storyCardOnly ? 'Story Card' : 'Dossier'}</button>
                   ${isMemorial
                     ? `<button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="history">Annals</button>`
-                    : (p.presenceStatus === 'in_transit' && p.locationId
+                    : (p.storyCardOnly ? '' : (p.presenceStatus === 'in_transit' && p.locationId
                       ? `<button type="button" class="cmd-btn" data-action="focus-location" data-id="${esc(p.locationId)}">Locate</button>`
                       : (p.id !== 'eldar_garamov'
                         ? `<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(p.id)}" data-presence-source="settlement-hub">Parley</button>`
-                        : `<button type="button" class="cmd-btn gold" data-action="open-war-council">Council</button>`))}
+                        : `<button type="button" class="cmd-btn gold" data-action="open-war-council">Council</button>`)))}
                 </div>
               </article>
             `;
@@ -556,7 +558,26 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
               sections.push(`<div class="artisan-court-band-head"><span>${settlement.id === 'blackthorne_keep' ? 'Inner Circle &amp; House Garamov' : 'Sovereign Court &amp; Principals'}</span><em>${presence.innerCircle.length}</em></div><div class="artisan-court-grid">${presence.innerCircle.map(p => renderCourtCard(p)).join('')}</div>`);
             }
             if (presence.officersAndCourt.length) {
-              sections.push(`<div class="artisan-court-band-head"><span>Officers, Counsel &amp; Wardens</span><em>${presence.officersAndCourt.length}</em></div><div class="artisan-court-grid">${presence.officersAndCourt.map(p => renderCourtCard(p)).join('')}</div>`);
+              const groupedMemberIds = new Set((presence.socialGroups || []).flatMap(group => {
+                const memberIds = new Set(group.memberIds || []);
+                return presence.officersAndCourt.filter(person => memberIds.has(person.id)).map(person => person.id);
+              }));
+              const groupSections = (presence.socialGroups || []).map(group => {
+                const memberIds = new Set(group.memberIds || []);
+                const members = presence.officersAndCourt.filter(person => memberIds.has(person.id));
+                if (!members.length) return '';
+                return `<section class="artisan-court-social-group" data-social-group-id="${esc(group.id)}">
+                  <div class="artisan-court-band-head"><span>${esc(group.name)}</span><em>${members.length} Present · ${memberIds.size} Members</em></div>
+                  <p class="intel-note" style="margin:4px 8px 8px">${esc(group.description)}</p>
+                  <div class="artisan-court-grid">${members.map(person => renderCourtCard(person)).join('')}</div>
+                </section>`;
+              }).join('');
+              const storyCardFigures = presence.officersAndCourt.filter(person => person.storyCardOnly);
+              const storyCardSection = storyCardFigures.length
+                ? `<section class="artisan-court-storycard-only" data-storycard-only-section="true"><div class="artisan-court-band-head"><span>Supplemental Story Cards</span><em>${storyCardFigures.length}</em></div><div class="artisan-court-grid">${storyCardFigures.map(person => renderCourtCard(person)).join('')}</div></section>`
+                : '';
+              const ungroupedOfficers = presence.officersAndCourt.filter(person => !groupedMemberIds.has(person.id) && !person.storyCardOnly);
+              sections.push(`<div class="artisan-court-band-head"><span>Officers, Counsel &amp; Wardens</span><em>${presence.officersAndCourt.length}</em></div>${groupSections}${storyCardSection}${ungroupedOfficers.length ? `<div class="artisan-court-grid">${ungroupedOfficers.map(person => renderCourtCard(person)).join('')}</div>` : ''}`);
             }
             if (presence.visiting.length) {
               sections.push(`<div class="artisan-court-band-head"><span>Visiting Envoys &amp; Guests</span><em>${presence.visiting.length}</em></div><div class="artisan-court-grid">${presence.visiting.map(p => renderCourtCard(p)).join('')}</div>`);

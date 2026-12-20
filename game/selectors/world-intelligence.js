@@ -14,10 +14,12 @@
 import {
   CANON_CHARACTERS,
   CANON_SETTLEMENTS,
+  CANON_SOCIAL_GROUPS,
   POLITIES,
   STORY_CARDS,
   resolveLocationId
 } from '../canon-data.js';
+import { GAZETTEER_LOCATION_FEATURES, GAZETTEER_ROUTE_NETWORKS } from '../world-gazetteer.js';
 import {
   ALL_COGNITIVE_NPCS,
   VOICE_PROFILES,
@@ -28,6 +30,7 @@ import {
 } from '../npc-dossiers.js';
 import { VANE_GARAMOV_CHARACTER } from '../persistent-npc-memory.js';
 import { DEEP_REACH_MAP_LOCATION, KORVIN_VARGA_CHARACTER } from '../deep-reach.js';
+import { EVELYNE_MARCELL_STORYCARD_ONLY } from '../blackthorne-court-cast.js';
 import { buildLocalAuthorityCharacter } from '../npc-brain.js';
 import { getCharacterLiteraryProfile } from '../character-literary-canon.js';
 import { ROUTE_EDGES } from '../province-graph.js';
@@ -88,6 +91,7 @@ for (const n of ALL_COGNITIVE_NPCS) {
 }
 // Supplemental subsurface steward remains addressable without joining the surface NPC roster.
 CHAR_BY_ID.set(KORVIN_VARGA_CHARACTER.id, KORVIN_VARGA_CHARACTER);
+CHAR_BY_ID.set(EVELYNE_MARCELL_STORYCARD_ONLY.id, EVELYNE_MARCELL_STORYCARD_ONLY);
 
 const SETTLEMENT_BY_ID = new Map(CANON_SETTLEMENTS.map(s => [s.id, s]));
 const POLITY_BY_ID = new Map(POLITIES.map(p => [p.id, p]));
@@ -1731,7 +1735,7 @@ function formatAvailabilityBadge(life, isPlayerMoving = false) {
 /**
  * Live Settlement Presence Selector — Single Source of Truth for Court & Figures Present.
  * Unifies:
- *  - Live `characterLives` across all 119 registered cognitive NPCs (excluding deceased historical monarchs from living halls)
+ *  - Live `characterLives` across all 137 registered cognitive NPCs (excluding deceased historical monarchs from living halls)
  *  - Dynamic player position (`logistics.playerParty.locationId` / active march state)
  *  - Grandfather Vane Garamov (`vane_garamov`) at Blackthorne Keep
  *  - Resident Local Civic & Garrison Authorities (`steward_<settlementId>`) so all 120 canonical seats are inhabited
@@ -1759,6 +1763,8 @@ export function selectSettlementPresence(sim, locationId) {
         localAuthorities: [],
         inTransit: [],
         memorials: [],
+        socialGroups: [],
+        locationFeatures: [],
         totalPresentCount: 1
       };
     }
@@ -1774,6 +1780,8 @@ export function selectSettlementPresence(sim, locationId) {
         localAuthorities: [],
         inTransit: [],
         memorials: [],
+        socialGroups: [],
+        locationFeatures: [],
         totalPresentCount: 0
       };
     }
@@ -1818,7 +1826,7 @@ export function selectSettlementPresence(sim, locationId) {
       }
     };
 
-    // 1. Evaluate all 106 registered cognitive NPCs against live characterLives + player position
+    // 1. Evaluate all 138 registered cognitive NPCs against live characterLives + player position
     for (const c of ALL_COGNITIVE_NPCS) {
       const life = lives[c.id] || null;
       const deceased = isDeceasedHistoricalCharacter(c) || life?.tier === 'historical_record';
@@ -1905,6 +1913,18 @@ export function selectSettlementPresence(sim, locationId) {
         homeLocationId: 'blackthorne_keep',
         travelStatus: 'stationary'
       }, false, false);
+
+      // Evelyne remains a separate story-card figure, not a canonical or autonomous NPC.
+      pushLiving({
+        ...EVELYNE_MARCELL_STORYCARD_ONLY,
+        storyCardOnly: true,
+        locationId: 'blackthorne_keep'
+      }, {
+        availability: 'available',
+        currentActivity: 'Courtly Correspondence & Independent Social Duties',
+        homeLocationId: 'blackthorne_keep',
+        travelStatus: 'stationary'
+      }, false, false);
     }
 
     // 3. Ensure every canonical settlement has an interactive Local Civic/Garrison Authority
@@ -1939,6 +1959,8 @@ export function selectSettlementPresence(sim, locationId) {
       localAuthorities,
       inTransit,
       memorials,
+      socialGroups: CANON_SOCIAL_GROUPS.filter(group => group.locationId === sid),
+      locationFeatures: GAZETTEER_LOCATION_FEATURES.filter(feature => feature.parentLocationId === sid),
       totalPresentCount
     };
   });
@@ -2280,6 +2302,8 @@ export function selectLocationDossier(sim, locationId) {
           nodeId: other.id,
           name: other.name,
           tier: edge.tier || 'road',
+
+          routeNetworkIds: edge.routeNetworkIds || [],
           distanceKm: edge.distanceKm || Math.round(Math.hypot(other.x - settlement.x, other.y - settlement.y) * 0.12),
           sealed: Boolean(edge.sealed),
           isCanonical: other.isCanonical !== false
@@ -2299,6 +2323,8 @@ export function selectLocationDossier(sim, locationId) {
             nodeId: other.id,
             name: other.name,
             tier: edge.tier || 'road',
+
+            routeNetworkIds: edge.routeNetworkIds || [],
             distanceKm: edge.distanceKm || Math.round(Math.hypot(other.x - settlement.x, other.y - settlement.y) * 0.12),
             sealed: Boolean(edge.sealed),
             isCanonical: true
@@ -2660,6 +2686,9 @@ export function selectLocationDossier(sim, locationId) {
       activeSiege,
       connections,
       tradeCorridors,
+      locationFeatures: GAZETTEER_LOCATION_FEATURES.filter(feature => feature.parentLocationId === settlement.id),
+      routeNetworks: GAZETTEER_ROUTE_NETWORKS.filter(network => (network.anchorLocationIds || []).includes(settlement.id) || connections.some(connection => (connection.routeNetworkIds || []).includes(network.id))),
+      socialGroups: CANON_SOCIAL_GROUPS.filter(group => group.locationId === settlement.id),
       presentCharacters,
       seatedHouses,
       localInstitutions,

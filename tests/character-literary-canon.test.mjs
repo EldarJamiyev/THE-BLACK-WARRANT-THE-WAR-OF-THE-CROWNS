@@ -118,11 +118,11 @@ test('Vane literary profile respects the two established lessons and non-office 
 });
 
 
-test('all 119 canonical and regional cognitive characters have individual literary journeys', () => {
+test('all 137 canonical and regional cognitive characters have individual literary journeys', () => {
   const registry = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
   const ids = registry.map((character) => character.id);
-  assert.equal(ids.length, 119);
-  assert.equal(new Set(ids).size, 119);
+  assert.equal(ids.length, 137);
+  assert.equal(new Set(ids).size, 137);
   for (const character of registry) {
     const profile = getCharacterLiteraryProfile(character.id);
     const journey = getExpandedCharacterJourney(character.id);
@@ -144,10 +144,10 @@ test('all 119 canonical and regional cognitive characters have individual litera
     assert.ok(profile.arcStages.length >= 4);
     assert.ok(profile.sceneSeeds.length >= 3);
   }
-  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 120);
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 139);
   assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes('vane_garamov'), 'Vane retains his separate persistent-NPC profile');
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 120);
-  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 120);
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 139);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 139);
   const vaneJourney = getExpandedCharacterJourney('vane_garamov');
   assert.ok(vaneJourney);
   assert.match(vaneJourney.runtimeGuidance, /age-nine and age-fourteen/);
@@ -259,7 +259,21 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
   assert.ok(cycleContents.get(vane.storyCycleDocument).includes('**Character ID:** ' + tick + 'vane_garamov' + tick));
   allIds.push('vane_garamov');
 
-  assert.equal(new Set(allIds).size, 120);
+  // Evelyne is not a canonical or autonomous NPC, but her separately indexed
+  // story-card record retains one authored, canon-bounded viewpoint scene.
+  const evelyne = getExpandedCharacterJourney('evelyne_marcell');
+  assert.ok(evelyne, 'missing supplemental story-card journey for Evelyne');
+  assert.ok(cycleContents.has(evelyne.storyCycleDocument), 'missing Evelyne story-cycle route');
+  const evelyneMarker = '**Character ID:** ' + tick + 'evelyne_marcell' + tick;
+  assert.ok(cycleContents.get(evelyne.storyCycleDocument).includes(evelyneMarker), 'missing Evelyne authored scene');
+  for (const document of evelyne.supplementalStoryCycleDocuments || []) {
+    assert.ok(cycleContents.has(document), 'missing Evelyne supplemental story-cycle route');
+    assert.ok(cycleContents.get(document).includes(evelyneMarker), 'missing Evelyne supplemental authored scene');
+  }
+  assert.equal([...cycleContents.values()].filter(content => content.includes(evelyneMarker)).length, 1, 'Evelyne must have exactly one authored story-card scene');
+  allIds.push('evelyne_marcell');
+
+  assert.equal(new Set(allIds).size, 139);
   assert.deepEqual([...allIds].sort(), [...CHARACTER_LITERARY_PROFILE_IDS].sort());
   const mainCycle = readFileSync(new URL('../manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md', import.meta.url), 'utf8');
   assert.match(mainCycle, /The Winter Ledger and the War of the Crowns/);
@@ -732,7 +746,7 @@ test('Volume XXXIII adds Korvin Varga authorial history and routes it without le
   const profile = getCharacterLiteraryProfile('korvin_varga');
 
   assert.ok(journey, 'Korvin must have an individual journey route');
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 120, 'supplemental Korvin must not alter the established 120-character journey registry');
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 139, 'supplemental Korvin must not alter the established 139-character journey registry');
   assert.ok(!EXPANDED_CHARACTER_JOURNEY_IDS.includes('korvin_varga'), 'Korvin remains supplemental rather than a canonical cognitive-registry entry');
   assert.ok(profile, 'Korvin must retain his supplemental literary profile');
   assert.equal(journey.document, historyPath);

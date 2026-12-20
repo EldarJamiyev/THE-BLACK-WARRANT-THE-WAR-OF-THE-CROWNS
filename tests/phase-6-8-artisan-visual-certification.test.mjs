@@ -70,6 +70,26 @@ test('Phase 6.8: Settlement Hub renders 3-column Blackthorne Keep hall with 6+ f
   assert.match(html, /Lord Mathias Wrenford/, 'Displays the Seneschal in the Officers, Counsel & Wardens band');
   assert.match(html, /Mistress Isolde Fenwick/, 'Displays the resident physician in the Officers, Counsel & Wardens band');
   assert.match(html, /Ser Tristan Valehart/, 'Displays the Keeper of the Stables in the Officers, Counsel & Wardens band');
+  assert.match(html, /Lady Eveline Rosenthal/, 'Eveline Rosenthal appears in the court');
+  assert.match(html, /Ser Malcolm Greymark/, 'Malcolm Greymark appears in the court');
+  assert.match(html, /Lord Hugh Fenmere/, 'Hugh Fenmere appears in the court');
+  assert.match(html, /Lord Alistair Penrose/, 'Alistair Penrose appears in the court');
+  assert.match(html, /Ser Roland Ashcombe/, 'Roland Ashcombe appears in the court');
+  assert.match(html, /Master Benedict Crownhall/, 'Benedict Crownhall appears in the court');
+  assert.match(html, /Master Corvin Steelwright/, 'Corvin Steelwright appears in the court');
+  assert.match(html, /Lord Garrick Morn/, 'Garrick Morn appears in the court');
+  assert.match(html, /Ser Oswin Fletcher/, 'Oswin Fletcher appears in the court');
+  assert.match(html, /Master Edric Stoneward/, 'Edric Stoneward appears in the court');
+  assert.match(html, /Lord Roderic Vale/, 'Roderic Vale appears in the court');
+  assert.match(html, /Ser Gareth Blackthorn/, 'Gareth Blackthorn appears in the court');
+  assert.match(html, /Commander Halric Voss/, 'Halric Voss appears in the court');
+  assert.match(html, /Ser Brynn Calder/, 'Brynn Calder appears in the court');
+  assert.match(html, /Captain Torren Reed/, 'Torren Reed appears in the court');
+  assert.match(html, /Lady Evelyne Marcell/, 'Evelyne Marcell appears in the court');
+  assert.match(html, /Lady Beatrice Fenwick/, 'Beatrice Fenwick appears in the court');
+  assert.match(html, /Mistress Nella Reed/, 'Nella Reed appears in the court');
+  assert.match(html, /Lady Ysoria Vale/, 'Ysoria Vale appears in the court');
+  assert.match(html, /The Ladies of Blackthorne Keep/, 'Renders the Ladies of Blackthorne Keep social circle');
 });
 
 test('Phase 6.8: Character Dossier renders open two-page archival book with dropcap & epistemic separation', () => {
@@ -195,7 +215,7 @@ test('Phase 6.12: All six Peak Six authored portraits retain raster gameplay fal
 });
 
 test('Phase 6.13: Every registered cognitive character resolves to an existing illustrated portrait asset', () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 119, 'The authoritative cognitive roster remains 119 characters');
+  assert.equal(ALL_COGNITIVE_NPCS.length, 137, 'The authoritative cognitive roster remains 137 characters');
   const unresolved = ALL_COGNITIVE_NPCS
     .filter(character => {
       const art = resolveCharacterIllustratedArt(character);
@@ -205,7 +225,7 @@ test('Phase 6.13: Every registered cognitive character resolves to an existing i
   assert.deepEqual(unresolved, [], 'Every registered cognitive character must resolve to an existing character artwork file');
 });
 
-test('Phase 6.14: All 119 registered characters remain visible at their canonical home or as an away/memorial record', () => {
+test('Phase 6.14: All 137 registered characters remain visible at their canonical home or as an away/memorial record', () => {
   const sim = new GameSimulation({ seed: 6814 });
   const canonicalIds = new Set(CANON_SETTLEMENTS.map(settlement => settlement.id));
 

@@ -25,11 +25,7 @@ test('the Deep Reach is a lawful subsurface service, not a criminal underworld',
 });
 
 test('Deep Reach runtime and political archive contain only lawful service organizations', () => {
-  const definitions = JSON.stringify({
-    groups: DEEP_REACH_WORK_ORGANIZATIONS,
-    arcs: DEEP_REACH_CAMPAIGN_ARCS,
-    korvin: KORVIN_VARGA_CHARACTER
-  });
+  const definitions = JSON.stringify({ groups: DEEP_REACH_WORK_ORGANIZATIONS, arcs: DEEP_REACH_CAMPAIGN_ARCS, korvin: KORVIN_VARGA_CHARACTER });
   assert.doesNotMatch(definitions.toLowerCase(), /criminal|smuggl|assassin|contract-violence|quiet knives|debt crews|underworld/);
   assert.ok(DEEP_REACH_WORK_ORGANIZATIONS.some(item => item.id === 'survey_wardens'));
   assert.ok(DEEP_REACH_WORK_ORGANIZATIONS.some(item => item.id === 'wage_crews'));
@@ -154,7 +150,7 @@ test('Korvin resolves through supplemental character, cognitive memory and liter
   assert.equal(KORVIN_VARGA_CHARACTER.name, 'Korvin Varga');
   assert.equal(KORVIN_VARGA_CHARACTER.title, 'The Frost-Ledger · Steward of the Deep Reach');
   assert.ok(!ALL_COGNITIVE_NPCS.some(character => character.id === 'korvin_varga'));
-  assert.equal(ALL_COGNITIVE_NPCS.length, 119);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 137);
   assert.equal(getAuthoritativeCharacter('korvin_varga').name, 'Korvin Varga');
   assert.equal(getCharacterLiteraryProfile('korvin_varga').characterId, 'korvin_varga');
   const sim = new GameSimulation();

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+<title id="title">Ser Oswin Fletcher — The Raven’s Reach</title>
+<desc id="desc">Cinematic waist-up portrait of Ser Oswin Fletcher, the Black Banner’s ranged commander, in historically grounded dark wool and leather with a bow stave, string gauge and practice-range markers. Restrained semi-realistic medieval concept-art vector, no supernatural effects.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#34413c"/><stop offset=".55" stop-color="#18211f"/><stop offset="1" stop-color="#090f11"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#c2a36c" stop-opacity=".38"/><stop offset="1" stop-color="#c2a36c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="cloak" x2="1" y2="1"><stop stop-color="#536057"/><stop offset=".52" stop-color="#2d3a36"/><stop offset="1" stop-color="#141e20"/></linearGradient>
+ <linearGradient id="skin" x2="1" y2="1"><stop stop-color="#ecc09f"/><stop offset=".52" stop-color="#c28c6c"/><stop offset="1" stop-color="#76503f"/></linearGradient>
+</defs>
+<rect width="900" height="1200" fill="url(#bg)"/>
+<ellipse cx="450" cy="420" rx="390" ry="500" fill="url(#light)"/>
+<path d="M90 1200 V180 Q160 80 250 100 V1200 M810 1200 V180 Q740 80 650 100 V1200" fill="none" stroke="#b59a68" stroke-opacity=".22" stroke-width="18"/>
+<path d="M120 1200 V240 Q450 20 780 240 V1200" fill="none" stroke="#d8c39c" stroke-opacity=".16" stroke-width="7"/>
+<path d="M170 1200 Q198 875 310 770 Q365 720 450 720 Q535 720 590 770 Q702 875 730 1200 Z" fill="url(#cloak)" stroke="#0b1112" stroke-width="12"/>
+<path d="M340 745 Q450 840 560 745 L620 1200 H280 Z" fill="#262f31" stroke="#b79b68" stroke-opacity=".55" stroke-width="7"/>
+<path d="M370 720 L450 850 L530 720 L500 1200 H400 Z" fill="#d1c3a4"/>
+<path d="M395 750 L450 850 L505 750" fill="none" stroke="#aa8c5b" stroke-width="10"/>
+<path d="M410 640 L410 748 Q450 790 490 748 L490 640 Z" fill="url(#skin)"/>
+<ellipse cx="450" cy="410" rx="128" ry="170" fill="url(#skin)" stroke="#76503f" stroke-width="6"/>
+<ellipse cx="322" cy="430" rx="20" ry="40" fill="url(#skin)" stroke="#76503f" stroke-width="5"/>
+<ellipse cx="578" cy="430" rx="20" ry="40" fill="url(#skin)" stroke="#76503f" stroke-width="5"/>
+<path d="M330 360 Q330 218 445 206 Q565 211 575 355 L553 430 Q533 389 515 365 Q445 396 365 370 L350 430 Z" fill="#29231f" stroke="#151413" stroke-width="9"/>
+<path d="M378 405 Q410 384 433 405 M468 405 Q493 384 522 405" fill="none" stroke="#3b2922" stroke-width="10" stroke-linecap="round"/>
+<path d="M377 432 Q405 447 429 432 Q405 418 377 432 Z M471 432 Q497 447 523 432 Q497 418 471 432 Z" fill="#f0dfc8"/>
+<ellipse cx="405" cy="432" rx="8" ry="10" fill="#25211e"/><ellipse cx="497" cy="432" rx="8" ry="10" fill="#25211e"/>
+<path d="M450 428 Q431 477 450 492 Q466 495 475 485" fill="none" stroke="#8b604d" stroke-width="7" stroke-linecap="round"/>
+<path d="M410 530 Q450 548 492 528" fill="none" stroke="#673d37" stroke-width="8" stroke-linecap="round"/>
+<path d="M270 842 Q330 785 392 798 L450 900 L508 798 Q570 785 630 842" fill="none" stroke="#c6a96d" stroke-width="10"/>
+<path d="M390 798 L450 884 L510 798" fill="none" stroke="#c6a96d" stroke-width="8"/>
+<circle cx="450" cy="900" r="25" fill="#b89a61" stroke="#211b15" stroke-width="7"/>
+<path d="M450 880 L462 900 L450 920 L438 900 Z" fill="#39423b"/>
+<!-- Bow stave and carefully tied string -->
+<path d="M755 580 Q815 720 758 900 Q720 1015 757 1090" fill="none" stroke="#8a6039" stroke-width="17" stroke-linecap="round"/>
+<path d="M755 580 Q680 825 757 1090" fill="none" stroke="#d9cba8" stroke-width="3"/>
+<path d="M735 725 Q755 741 774 725 M741 855 Q758 870 773 854" fill="none" stroke="#c3a46d" stroke-width="5"/>
+<!-- Range tally and string gauge -->
+<path d="M605 735 L713 735 L713 910 L605 910 Z" fill="#d3c5a4" stroke="#806c4b" stroke-width="8"/>
+<path d="M625 778 L690 778 M625 815 L690 815 M625 852 L675 852" stroke="#7b6848" stroke-width="5"/>
+<circle cx="668" cy="880" r="16" fill="none" stroke="#987c4e" stroke-width="6"/>
+<path d="M658 880 H678 M668 870 V890" stroke="#987c4e" stroke-width="4"/>
+<path d="M100 1120 H800" stroke="#b89a61" stroke-opacity=".38" stroke-width="4"/>
+<rect x="26" y="26" width="848" height="1148" rx="14" fill="none" stroke="#b89a61" stroke-width="7" stroke-opacity=".6"/>
+<rect x="43" y="43" width="814" height="1114" rx="10" fill="none" stroke="#e1d0ae" stroke-width="2" stroke-opacity=".22"/>
+</svg>
