@@ -61,6 +61,10 @@ export const MARTIAL_REGISTER_DOCUMENT = Object.freeze({
 
 const LOCATION_BY_ID = new Map(GAZETTEER_LOCATIONS.map(location => [location.id, location]));
 
+function isDomainInteriorLocation(graph, location) {
+  return Boolean(location?.isDomainInterior || graph?.getNode?.(location?.id)?.isDomainInterior);
+}
+
 function buildCourierParty(graph, {
   locationId,
   originLocationId = 'valedorn_city',
@@ -186,7 +190,14 @@ export function createInitialMartialRegisterCourierParties(graph, registerState,
   const register = registerState?.documentId === MARTIAL_REGISTER_DOCUMENT_ID ? registerState : createInitialMartialRegisterState();
   const parties = [];
   for (const location of GAZETTEER_LOCATIONS) {
-    if (location.id === MARTIAL_REGISTER_DOCUMENT.publicationLocationId || location.isDomainInterior) continue;
+    if (location.id === MARTIAL_REGISTER_DOCUMENT.publicationLocationId) continue;
+    if (isDomainInteriorLocation(graph, location)) {
+      const delivery = register.deliveries[location.id];
+      delivery.status = 'awaiting_outer_hall_handoff';
+      delivery.originLocationId = 'frostgate_outer_hall';
+      delivery.routeStage = 'local_domain_relay';
+      continue;
+    }
     const party = buildCourierParty(graph, {
       locationId: location.id,
       originLocationId: 'valedorn_city',
@@ -212,7 +223,7 @@ export function createMartialRegisterDomainRelayCouriers(graph, registerState, {
   const register = registerState?.documentId === MARTIAL_REGISTER_DOCUMENT_ID ? registerState : createInitialMartialRegisterState();
   const parties = [];
   for (const location of GAZETTEER_LOCATIONS) {
-    if (!location.isDomainInterior) continue;
+    if (!isDomainInteriorLocation(graph, location)) continue;
     const delivery = register.deliveries[location.id];
     if (delivery?.status === 'delivered' || delivery?.status === 'in_transit') continue;
     const party = buildCourierParty(graph, {

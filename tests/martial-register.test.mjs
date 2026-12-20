@@ -61,7 +61,8 @@ test('new campaigns register the document at Valedorn and dispatch physical cour
   assert.ok(registerCouriers.length > 0);
   assert.ok(registerCouriers.every(party => {
     const target = GAZETTEER_LOCATIONS.find(location => location.id === party.targetNodeId);
-    return target && !target.isDomainInterior;
+    const targetNode = sim.graph.getNode(party.targetNodeId);
+    return target && !target.isDomainInterior && !targetNode?.isDomainInterior;
   }), 'foreign Valedorn couriers must not be routed into the Garamov Domain');
 
   const valedornDossier = selectLocationDossier(sim, 'valedorn_city');
@@ -96,7 +97,10 @@ test('new campaigns register the document at Valedorn and dispatch physical cour
   );
   assert.ok(domainRelays.length > 0, 'the Outer Hall handover must launch local Domain messengers');
   assert.ok(domainRelays.every(party => party.startNodeId === 'frostgate_outer_hall' && party.hasDomainPermit));
-  assert.ok(domainRelays.every(party => GAZETTEER_LOCATIONS.find(location => location.id === party.targetNodeId)?.isDomainInterior));
+  assert.ok(domainRelays.every(party => {
+    const target = GAZETTEER_LOCATIONS.find(location => location.id === party.targetNodeId);
+    return target?.isDomainInterior || sim.graph.getNode(party.targetNodeId)?.isDomainInterior;
+  }));
 
   const directCourier = registerCouriers.find(party => party.payload?.kind === 'martial_register_location_delivery' && party.targetNodeId === 'blackfen');
   if (directCourier) {
