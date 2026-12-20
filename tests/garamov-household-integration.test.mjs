@@ -202,8 +202,13 @@ test('Darian family canon, supervised training and marriage guardrails remain co
   };
   assert.equal(draftMarriageContract(state, 'mirelle_ashcombe').ok, false, 'Mirelle cannot be contracted before the Articles are ratified');
   assert.equal(recordTwoHearthsStateNecessity(state, 'A documented public-security and grain-corridor necessity for a negotiated Blackfen settlement.').ok, true);
-  assert.equal(recordTwoHearthsConsent(state, 'aliya_jamiyeva', true, 'I have reviewed the proposed settlement and its safeguards.').ok, true);
-  assert.equal(recordTwoHearthsConsent(state, 'mirelle_ashcombe', true, 'I agree to continue negotiations on these stated terms.').ok, true);
+  assert.equal(recordTwoHearthsConsent(state, 'aliya_jamiyeva', true, 'I have reviewed the proposed settlement and its safeguards.').ok, false, 'a player cannot manufacture another person’s consent');
+  assert.equal(recordTwoHearthsConsent(state, 'aliya_jamiyeva', true, 'I freely consent to the proposed Articles.', {
+    type: 'private_parley', authority: 'roleplay_engine', participantId: 'aliya_jamiyeva', decision: 'GRANTED'
+  }).ok, true);
+  assert.equal(recordTwoHearthsConsent(state, 'mirelle_ashcombe', true, 'I freely consent to continue negotiations.', {
+    type: 'private_parley', authority: 'roleplay_engine', participantId: 'mirelle_ashcombe', decision: 'GRANTED'
+  }).ok, true);
   assert.equal(state.dynasty.articlesOfTwoHearths.status, 'awaiting_high_court');
   assert.equal(registerTwoHearthsArticles(state, { docketId: 'HC-GAR-0001' }).ok, true);
   assert.equal(state.dynasty.articlesOfTwoHearths.status, 'awaiting_high_court', 'filing a petition must not equal a judicial ratification');
@@ -272,6 +277,8 @@ test('Dynasty drawer renders live Two Hearths and Darian gameplay controls throu
   assert.equal(recordTwoHearthsConsent(sim, 'aliya_jamiyeva', true, 'I have reviewed the proposed settlement and safeguards.').ok, true);
   assert.equal(recordTwoHearthsConsent(sim, 'mirelle_ashcombe', true, 'I agree to continue under the stated legal safeguards.').ok, true);
   html = renderDrawerContent('dynasty', sim);
+  assert.match(html, /data-action="ask-two-hearths-consent"/);
+  assert.doesNotMatch(html, /data-action="record-two-hearths-consent"/, 'the player cannot record consent on another person’s behalf');
   assert.match(html, /data-action="register-two-hearths-articles"/);
 
   assert.equal(registerTwoHearthsArticles(sim, { docketId: 'HC-GAR-0002' }).ok, true);
