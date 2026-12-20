@@ -202,6 +202,8 @@ test('Darian family canon, supervised training and marriage guardrails remain co
   };
   assert.equal(draftMarriageContract(state, 'mirelle_ashcombe').ok, false, 'Mirelle cannot be contracted before the Articles are ratified');
   assert.equal(recordTwoHearthsStateNecessity(state, 'A documented public-security and grain-corridor necessity for a negotiated Blackfen settlement.').ok, true);
+  assert.equal(state.dynasty.articlesOfTwoHearths.stateNecessity.submitted, true);
+  assert.equal(state.dynasty.articlesOfTwoHearths.stateNecessity.established, false, 'a petition exhibit is not a judicial finding');
   assert.equal(recordTwoHearthsConsent(state, 'aliya_jamiyeva', true, 'I have reviewed the proposed settlement and its safeguards.').ok, false, 'a player cannot manufacture another person’s consent');
   assert.equal(recordTwoHearthsConsent(state, 'aliya_jamiyeva', true, 'I freely consent to the proposed Articles.', {
     type: 'private_parley', authority: 'roleplay_engine', participantId: 'aliya_jamiyeva', decision: 'GRANTED'
@@ -228,6 +230,7 @@ test('Darian family canon, supervised training and marriage guardrails remain co
   courtSim.enqueueCommand({ type: 'RESOLVE_COURT_CASE', caseId: docketCase.id, choiceId: 'ratify_two_hearths_articles' });
   courtSim.flushCommandQueue();
   assert.equal(courtSim.state.dynasty.articlesOfTwoHearths.status, 'ratified', 'only the High Court ruling can ratify the Articles');
+  assert.equal(courtSim.state.dynasty.articlesOfTwoHearths.stateNecessity.established, true, 'the Court finding is recorded only after ratification');
   const marriageState = courtSim.state;
   const drafted = draftMarriageContract(marriageState, 'mirelle_ashcombe');
   assert.equal(drafted.ok, true);
