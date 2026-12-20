@@ -261,7 +261,7 @@ const FRONTIER_WATCH_WITH_OPERATIONS = withDomainOperationDeltas(
   FRONTIER_WATCH_VERIFICATION_SEEDS, 'field', 'odran_voss', {
     1: [
       { counters:{watchSignalVerifications:1}, summary:'A rotating watch report is held until the original station log and relief witness arrive.' },
-      { counters:{watchSignalVerifications:1}, summary:'Odran's second-source check is requested without moving the watch.' },
+      { counters:{watchSignalVerifications:1}, summary:"Odran's second-source check is requested without moving the watch." },
       { counters:{alarmEscalations:1,watchSignalVerifications:1}, summary:'A general readiness notice is raised while the signal remains unverified.' }
     ],
     2: [
@@ -298,18 +298,18 @@ const COURIER_ACCESS_WITH_OPERATIONS = withDomainOperationDeltas(
 const FAMILY_REGISTER_WITH_OPERATIONS = withDomainOperationDeltas(
   DYNASTIC_REGISTER_FAMILY_SEEDS, 'civic', 'serella_garamov', {
     1: [
-      { counters:{dynasticSourceChecks:1}, summary:'Darian's acknowledged parentage is recorded without creating an automatic succession claim.' },
+      { counters:{dynasticSourceChecks:1}, summary:"Darian's acknowledged parentage is recorded without creating an automatic succession claim." },
       { counters:{dynasticSourceChecks:1}, summary:'Family context is added separately from the legal heir record.' },
       { counters:{dynasticSourceChecks:1}, summary:'Any proposed legal change is referred to the High Court without altering the current entry.' }
     ],
     2: [
-      { counters:{familyCorrespondenceChecks:1}, summary:'Eveline's correspondence is compared with the authenticated House entry.' },
+      { counters:{familyCorrespondenceChecks:1}, summary:"Eveline's correspondence is compared with the authenticated House entry." },
       { counters:{familyCorrespondenceChecks:1}, summary:'The copy is filed as family correspondence, not a new succession instrument.' },
       { counters:{familyCorrespondenceChecks:1}, summary:'The correspondence is returned for a clearer provenance statement.' }
     ],
     3: [
       { counters:{householdBoundaryReviews:1}, summary:'The household arrangement is recorded separately from succession law.' },
-      { counters:{householdBoundaryReviews:1}, summary:'Eveline's written view is invited without treating her as a political asset.' },
+      { counters:{householdBoundaryReviews:1}, summary:"Eveline's written view is invited without treating her as a political asset." },
       { counters:{householdBoundaryReviews:1}, summary:'Only a genuine legal dispute is referred to the High Court.' }
     ]
   }
@@ -343,7 +343,7 @@ const READINESS_WITH_OPERATIONS = withDomainOperationDeltas(
     2: [
       { counters:{readiness72hMusters:1,returningLineRollAudits:1}, summary:'The 650-person seventy-two-hour report is checked against the NCO recovery roll.' },
       { counters:{readiness72hMusters:1,returningLineRollAudits:1}, summary:'Confirmed names are reported while unresolved statuses remain attached.' },
-      { counters:{readiness72hMusters:1,returningLineRollAudits:1}, summary:'An alarm is raised without changing any absent person's status.' }
+      { counters:{readiness72hMusters:1,returningLineRollAudits:1}, summary:"An alarm is raised without changing any absent person's status." }
     ],
     3: [
       { counters:{readiness7dMusters:1,mountPoolInspections:1}, summary:'The 800 field billets are checked against the existing 360–420 campaign-horse planning pool.' },
@@ -360,8 +360,8 @@ const ACADEMY_WITH_OPERATIONS = withDomainOperationDeltas(
       { counters:{academyStandardsReviews:1}, summary:'The candidate remains outside the oath process until every threshold is met.' }
     ],
     2: [
-      { counters:{mountedAssessmentReviews:1}, summary:'The rider's mark remains separate from the stable condition report.' },
-      { counters:{mountedAssessmentReviews:1}, summary:'Tristan's condition report is attached without changing the exam score.' },
+      { counters:{mountedAssessmentReviews:1}, summary:"The rider's mark remains separate from the stable condition report." },
+      { counters:{mountedAssessmentReviews:1}, summary:"Tristan's condition report is attached without changing the exam score." },
       { counters:{mountedAssessmentReviews:1}, summary:'The mounted assessment is postponed until the horse and equipment are fit.' }
     ],
     3: [
