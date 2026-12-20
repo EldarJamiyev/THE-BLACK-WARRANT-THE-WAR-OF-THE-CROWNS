@@ -8,7 +8,7 @@
  */
 
 import { prepareDialogueSpace, projectDialogueSpace, parseSceneAction, applySceneAction, applyAcceptedInvitation, saveDialogueSpace } from './dialogue-space.js';
-import { requestedDialogueRoom, isBlockedIntimacyRequest, validateDialogueContinuity, isIntimacyRequest, resolveDialogueBoundary } from './dialogue-runtime.js';
+import { isConversationRecallRequest, hasPriorConversationTopic, requestedDialogueRoom, isBlockedIntimacyRequest, validateDialogueContinuity, isIntimacyRequest, resolveDialogueBoundary } from './dialogue-runtime.js';
 import { STORY_CARDS, CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
 import { CognitiveNPCBrain, evaluateDiplomaticThresholds } from './npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue, generateCognitiveResponse } from './gemini-bridge.js';
@@ -377,7 +377,7 @@ export class RoleplayEngine {
       const outcome = applySceneAction(space, 'eldar_garamov', sceneAction);
       if (!outcome.ok) return { error: true, errorMessage: outcome.reason };
       if (preview) return { reply: outcome.text, mode: 'SCENE_PREVIEW' };
-      saveDialogueSpace(this.sim.state, space);
+      if (!saveDialogueSpace(this.sim.state, space)) return { error: true, errorMessage: 'The scene changed. Please retry.' };
       record.dialogueScene = projectDialogueSpace(space, charId);
       record.lastDialogueTurn = { ...turnSnapshot, reply: outcome.text, wordingLocked: true };
       this.brain.recordExchange(charId, { playerText: cleanText, npcReply: outcome.text, day: (this.sim.state.meta.totalDaysElapsed || 0) + 1 });
@@ -430,7 +430,8 @@ export class RoleplayEngine {
     const intimacyRequested = isIntimacyRequest(cleanText) || isBlockedIntimacyRequest(cleanText, character);
     const priorBoundary = record.dialogueBoundary;
     const blockedBoundary = intimacyRequested && priorBoundary?.decision === 'declined';
-    const aiOut = (isBlockedIntimacyRequest(cleanText, character) || blockedBoundary) ? {
+    const noPriorTopic = isConversationRecallRequest(cleanText) && !hasPriorConversationTopic(contextRecord.shortTerm);
+    const aiOut = noPriorTopic ? { reply_text: 'We have not settled on a subject yet.', mode: 'GROUNDED_RECALL', relationship_deltas: {}, memory_writes: [], proposed_actions: [] } : (isBlockedIntimacyRequest(cleanText, character) || blockedBoundary) ? {
       reply_text: 'I have not agreed to that.', mode: 'BOUNDARY', relationship_deltas: { trust: -6, resentment: 6 }, memory_writes: [], proposed_actions: []
     } : await generateCognitiveResponse({
       character,
@@ -466,12 +467,12 @@ export class RoleplayEngine {
       const outcome = applySceneAction(space, charId, aiOut.physical_action);
       if (!outcome.ok) return { error: true, errorCode: 422, errorMessage: 'The proposed scene action was unavailable. Please retry.' };
     }
-    record.lastDialogueTurn = { ...turnSnapshot, reply: aiOut.reply_text || aiOut.text, wordingLocked: Boolean(intimacyRequested || rpMode !== 'say' || aiOut.scene_update || aiOut.physical_action?.kind || aiOut.proposed_actions?.length) };
     const explicitRefusal = /\b(?:no,? not (?:tonight|now)|i (?:do not|don't|will not|won't) (?:consent|want|agree)|i have not agreed)\b/i.test(aiOut.reply_text || aiOut.text || '');
-    record.dialogueBoundary = resolveDialogueBoundary(priorBoundary, blockedBoundary || explicitRefusal || aiOut.mode === 'BOUNDARY' ? 'declined' : aiOut.boundary_decision, intimacyRequested);
     const requestedRoom = requestedDialogueRoom(cleanText);
-    if (space && aiOut.scene_update?.decision === 'accepted' && aiOut.scene_update.room === requestedRoom) applyAcceptedInvitation(space, charId, requestedRoom);
-    if (space) saveDialogueSpace(this.sim.state, space);
+    if (space && !explicitRefusal && aiOut.scene_update?.decision === 'accepted' && aiOut.scene_update.room === requestedRoom) applyAcceptedInvitation(space, charId, requestedRoom);
+    if (space && !saveDialogueSpace(this.sim.state, space)) return { error: true, errorMessage: 'The scene changed. Please retry.' };
+    record.lastDialogueTurn = { ...turnSnapshot, reply: aiOut.reply_text || aiOut.text, wordingLocked: Boolean(intimacyRequested || rpMode !== 'say' || aiOut.scene_update || aiOut.physical_action?.kind || aiOut.proposed_actions?.length) };
+    record.dialogueBoundary = resolveDialogueBoundary(priorBoundary, blockedBoundary || explicitRefusal || aiOut.mode === 'BOUNDARY' ? 'declined' : aiOut.boundary_decision, intimacyRequested);
     record.dialogueScene = space ? projectDialogueSpace(space, charId) : null;
     const currentDay = (this.sim.state.meta.totalDaysElapsed || 0) + 1;
     const reaction = this.brain.evaluateReactionToUtterance(charId, cleanText, {

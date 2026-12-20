@@ -1,19 +1,29 @@
 # Dialogue runtime validation
 
-The dialogue runtime shares history and identity between the proxy and direct provider paths. The saved NPC record holds the current room and a conservative personal boundary. Room updates require a requested destination, a co-located participant and an explicit acceptance. The room record is dialogue context; it does not move the strategic-map entity.
+## Spatial state
 
-## Checks
+Dialogue spaces are saved under livingRealm.dialogueSpaces by settlement. Actors have rooms and postures. Routes connect the audience chamber, hall, study, courtyard and private chambers. A player can use Do to move, sit, stand, kneel, pick up or set down a listed portable object. An accepted invitation moves both participants. A separated NPC cannot continue an in-person conversation until the player returns. NPC posture and object proposals are checked against the same space. The Silver Envoy’s seal starts in her possession. Scene events are bounded and revisioned, and conflicting writes are rejected.
 
-Run npm test for the deterministic regression suite. The dialogue tests exercise the actual server prompt, Eveline and Darian canon, room transitions, refusal persistence, preview isolation and wording selection.
+This is a discrete dialogue-space simulation. The room graph is an abstract staging convention, not a surveyed floor plan. It does not simulate continuous collision, animation, time-of-day travel or settlement-wide physics. Strategic travel remains in logistics.
 
-Regeneration previews are read-only. Selecting wording updates the existing transcript entry without applying another turn. Replies with recorded actions or boundaries are locked against rewording. The game does not yet support arbitrary rollback of committed world actions.
+## Memory
 
-## Comparing captured models
+Memory retrieval combines lexical scoring with local distributional embeddings. A small authored domain corpus trains deterministic PPMI word vectors with random projection and subword features. Cosine similarity contributes to ranking. Per-character vector caches are versioned and bounded. Existing knowledge checks run before memories are embedded. Recent archive entries are searched in addition to indexed matches. This is a compact domain model and does not provide the generality of a pretrained neural embedding model.
 
-Run npm run dialogue:evaluate -- --input captured-runs.json. Supply a JSON array of records with model, caseId and turns. Each turn has a reply. Optional humanScore is 1 to 5, latencyMs is the total elapsed time and cost is the total in your chosen currency. Cases are listed by running the command without arguments.
+## Mature dialogue
 
-Use identical prompts and campaign seeds for each model. Include a family discussion with Eveline, a room change followed by a mundane question, a refusal followed by a repeated request, and a diplomatic dispatch. Have reviewers score voice and naturalness without model names. The evaluator detects only a small set of explicit contradictions and repeated openings. It cannot establish overall quality or consent compliance. No provider calls are made by the evaluator.
+AI Settings includes an Allow mature adult consensual dialogue option, enabled by default. It controls prompt guidance. Age, known kinship, explicit coercion and recorded refusals retain conservative checks. Provider policies and availability still apply. Physical intimacy is never executed as a spatial action.
 
-## Remaining limits
+## Live comparison
 
-Concept-based retrieval supplements keyword matching without an embedding service. Natural-language intent and continuity checks remain conservative heuristics. Independent NPC initiative uses existing goals and activity context. General physical-action simulation, semantic embeddings and a blinded live-provider comparison remain future work. Review real play sessions before selecting a default model.
+Run node scripts/compare-dialogue-live.mjs --live --output <directory> to compare the two configured Groq models. The script sends synthetic prompts only, uses up to eight requests, and can incur provider charges. It writes review.json with randomized aliases and key.json with model identities and timing. Give reviewers only review.json until they have scored the replies. No fallback model is accepted as a successful run.
+
+The December 2026 comparison completed both cases and all eight turns for both models. Both produced the correct Darian age. Both invented a prior discussion in the room-transition case. The runtime now handles a recall request with no prior topic deterministically. The sample is too small to establish an overall winner or elite conversational quality. Human blind review and longer sessions remain necessary.
+
+An earlier OpenRouter attempt hit a daily free-model rate limit. Separate Gemini and Mistral attempts did not complete. The Groq comparison was run independently. Captured review files remain in the requested workspace output directory.
+
+Use npm run dialogue:evaluate -- --input captured-runs.json for deterministic checks on captured runs. Supply model, caseId and turns with reply fields. Optional humanScore, latencyMs and cost are reported separately. The evaluator detects explicit age and room contradictions and repeated openings. It cannot replace human assessment.
+
+## Regression checks
+
+Run npm test, npm run lint, npm run verify:3d, npm run release:check and npm run build. Tests cover scene routes, possession, separation, save/load, embedding similarity, history, refusal persistence and preview isolation.

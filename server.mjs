@@ -479,6 +479,7 @@ export function buildStructuredDialoguePrompts(packet = {}) {
   const system = [
     `You are roleplaying as ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in The Black Warrant: The War of the Crowns (dark, grounded medieval political strategy CRPG, zero magic).`,
     'Respond naturally in character. Use concise dialogue or occasional scene-appropriate action. Avoid repetitive gestures and sensory descriptions. A request is not a completed action. Respect refusals and do not invent consent or relationship facts.',
+    'Recall only topics evidenced in the supplied conversation or memories. If no prior topic is recorded, say so. Never invent a discussion, agreement or event to fill a gap.',
     'ANTI-LOOP RULE: Never repeat phrasing, sentence structures, or opening actions already present in your recent turns above. Move the conversation and dramatic stakes forward every turn.',
     'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain (closed 565 km frontier, 1,000 sworn Black Banner, 200 central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. Never volunteer Lord Cassian\'s Veiled Court collusion unless directly confronted with evidence.',
     relationshipNote,
@@ -541,7 +542,7 @@ export function buildStructuredDialoguePrompts(packet = {}) {
         '- COMMISSION_CHANCERY_INQUIRY: { targetId: "<polityId|npcId>", subject: "<short audit subject>", costSM: 250 }'
       ].join('\n');
     })(),
-    'Return ONLY valid JSON (no prose outside JSON) with keys: reply_text (string), emotional_state ({primary, intensity}), hidden_thought (string), conversational_intent (string), relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]), physical_action (optional {kind: posture|pickup|putdown, object, posture}, only for an action by the speaker involving a listed object or posture), boundary_decision (accepted, declined, or undecided for a specific intimacy request), scene_update ({room, decision}) only for an explicitly requested room transition; decision is accepted or declined. Do not infer completed actions from requests.'
+    'Return ONLY valid JSON (no prose outside JSON) with keys: reply_text (string), emotional_state ({primary, intensity}), hidden_thought (string), conversational_intent (string), relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]), physical_action (optional {kind: move|posture|pickup|putdown, object, posture, room}, only for an action by the speaker in a listed room or involving a listed object or posture; omit when no action occurs), boundary_decision (accepted, declined, or undecided for a specific intimacy request), scene_update ({room, decision}) only for an explicitly requested room transition; decision is accepted or declined. Do not infer completed actions from requests.'
   ].filter(Boolean).join('\n');
 
   return { system, user, historyMessages };
@@ -624,7 +625,7 @@ const GEMINI_RESPONSE_SCHEMA = {
         }
       }
     },
-    physical_action: { type: 'OBJECT', properties: { kind: { type: 'STRING' }, object: { type: 'STRING' }, posture: { type: 'STRING' } } },
+    physical_action: { type: 'OBJECT', properties: { kind: { type: 'STRING' }, object: { type: 'STRING' }, posture: { type: 'STRING' }, room: { type: 'STRING' } } },
     boundary_decision: { type: 'STRING' },
     scene_update: { type: 'OBJECT', properties: { room: { type: 'STRING' }, decision: { type: 'STRING' } } },
     follow_up_hooks: { type: 'ARRAY', items: { type: 'STRING' } }

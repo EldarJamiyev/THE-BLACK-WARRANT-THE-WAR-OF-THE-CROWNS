@@ -22,10 +22,14 @@ export function prepareDialogueSpace(saved, locationId, npcId, legacyRoom) {
   const space = saved ? structuredClone(saved) : {
     locationId, revision: 0, actors: {}, objects: {}, events: []
   };
+  space._baseRevision = Number(saved?.revision) || 0;
   space.actors ||= {}; space.objects ||= {}; space.events ||= [];
   const room = LINKS[legacyRoom] ? legacyRoom : 'audience_chamber';
   space.actors.eldar_garamov ||= { room, posture: 'standing' };
-  space.actors[npcId] ||= { room, posture: 'standing' };
+  if (!space.actors[npcId]) {
+    space.actors[npcId] = { room, posture: 'standing' };
+    finish(space, { kind: 'register', actorId: npcId, room });
+  }
   if (npcId === 'eveline_rosenthal' && !space.objects.eveline_envoy_seal) {
     space.objects.eveline_envoy_seal = { id: 'eveline_envoy_seal', label: 'envoy seal', portable: true, holder: npcId, room: null };
   }
@@ -56,6 +60,7 @@ export function parseSceneAction(text) {
   if (/^(?:i\s+)?(?:sit|sit down)[.! ]*$/.test(t)) return { kind: 'posture', posture: 'seated' };
   if (/^(?:i\s+)?(?:stand|stand up|rise)[.! ]*$/.test(t)) return { kind: 'posture', posture: 'standing' };
   if (/^(?:i\s+)?(?:kneel|kneel down)[.! ]*$/.test(t)) return { kind: 'posture', posture: 'kneeling' };
+  if (/^(?:i\s+)?(?:lie down|lay down|get into bed)[.! ]*$/.test(t)) return { kind: 'posture', posture: 'reclining' };
   const object = t.match(/^(?:i\s+)?(pick up|set down|put down)\s+(?:the\s+)?([a-z ]+)[.! ]*$/);
   if (object) return { kind: object[1] === 'pick up' ? 'pickup' : 'putdown', object: object[2].trim() };
   return null;
@@ -73,7 +78,8 @@ export function applySceneAction(space, actorId, action) {
     finish(space, { kind: 'move', actorId, from, to: action.room, route });
     return { ok: true, text: 'You reach the ' + action.room.replaceAll('_', ' ') + '.' };
   }
-  if (action.kind === 'posture' && ['standing', 'seated', 'kneeling'].includes(action.posture)) {
+  if (action.kind === 'posture' && ['standing', 'seated', 'kneeling', 'reclining'].includes(action.posture)) {
+    if (action.posture === 'reclining' && actor.room !== 'private_chambers') return { ok: false, reason: 'No suitable place to recline in this room.' };
     if (actor.posture === action.posture) return { ok: false, reason: 'Already in that posture.' };
     actor.posture = action.posture;
     finish(space, { kind: 'posture', actorId, posture: action.posture, room: actor.room });
@@ -104,7 +110,11 @@ export function applyAcceptedInvitation(space, npcId, room) {
   return true;
 }
 export function saveDialogueSpace(state, space) {
-  if (!state.livingRealm || !space?.locationId) return;
+  if (!state.livingRealm || !space?.locationId) return false;
+  const current = state.livingRealm.dialogueSpaces?.[space.locationId];
+  if ((Number(current?.revision) || 0) !== space._baseRevision) return false;
   state.livingRealm.dialogueSpaces ||= {};
-  state.livingRealm.dialogueSpaces[space.locationId] = space;
+  const { _baseRevision, ...persisted } = space;
+  state.livingRealm.dialogueSpaces[space.locationId] = persisted;
+  return true;
 }

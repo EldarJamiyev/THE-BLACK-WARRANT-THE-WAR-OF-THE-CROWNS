@@ -80,3 +80,13 @@ export function resolveDialogueBoundary(previous, decision, requested) {
   if (!['accepted', 'declined', 'undecided'].includes(decision)) return previous || null;
   return { topic: 'intimacy', decision };
 }
+
+export function isConversationRecallRequest(text) {
+  return /\bwhat (?:were|had) we (?:been )?(?:talking|discussing|speaking) (?:about|of)\b/i.test(String(text || ''));
+}
+export function hasPriorConversationTopic(entries) {
+  return (Array.isArray(entries) ? entries : []).some(entry => {
+    const text = typeof entry?.player === 'string' ? entry.player : entry?.speaker === 'Eldar' ? entry.text : '';
+    return typeof text === 'string' && text.trim().length > 3 && !requestedDialogueRoom(text) && !/^(?:hello|hi|good morning|continue)[.! ]*$/i.test(text.trim());
+  });
+}
