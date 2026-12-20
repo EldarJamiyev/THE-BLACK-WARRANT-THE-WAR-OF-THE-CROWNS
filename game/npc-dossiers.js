@@ -1943,6 +1943,48 @@ const NAMED_CHARACTER_SCHEDULES = Object.freeze({
   ...GARAMOV_FOUR_NAMED_CHARACTER_SCHEDULES,
   ...BLACKTHORNE_HOUSEHOLD_NAMED_SCHEDULES,
   ...BLACKTHORNE_COURT_NAMED_CHARACTER_SCHEDULES,
+  darian_garamov: [
+    {
+      timeBlock: 'dawn', hours: '06:30–09:30',
+      activity: 'Supervised Academy lesson with Master Edran Thalen',
+      locationId: 'blackthorne_ward',
+      purpose: 'Personal instruction in blade foundations, balance, discipline and age-appropriate martial study.',
+      participants: ['edran_thalen'],
+      availability: 'supervised_instruction',
+      obligation: 'Learn safely and never confuse potential with completed mastery',
+      interruptionTriggers: ['academy_closure','medical_care','family_summons']
+    },
+    {
+      timeBlock: 'midday', hours: '10:00–15:30',
+      activity: 'Household education: maps, rhetoric, law and defensive roguery theory',
+      locationId: 'blackthorne_keep',
+      purpose: 'Develop broad education, careful speech, map-reading and recognition of criminal methods without operational practice.',
+      participants: ['eveline_rosenthal','aliya_jamiyeva'],
+      availability: 'supervised_study',
+      obligation: 'Keep theoretical knowledge distinct from field execution',
+      interruptionTriggers: ['family_summons','academy_closure']
+    },
+    {
+      timeBlock: 'dusk', hours: '16:00–20:30',
+      activity: 'Family time, reading and supervised practice review',
+      locationId: 'blackthorne_keep',
+      purpose: 'Remain connected to Eldar, Eveline, Aliya and the wider household without being made a political instrument.',
+      participants: ['eldar_garamov','eveline_rosenthal','aliya_jamiyeva'],
+      availability: 'family_time',
+      obligation: 'Put family welfare before proving himself',
+      interruptionTriggers: ['household_emergency','medical_care']
+    },
+    {
+      timeBlock: 'night', hours: '20:30–06:00',
+      activity: 'Rest, private reading and recovery',
+      locationId: 'blackthorne_keep',
+      purpose: 'Recover from age-appropriate study and training; preserve privacy and ordinary childhood routines.',
+      participants: [],
+      availability: 'private',
+      obligation: 'Rest and return to lessons safely',
+      interruptionTriggers: ['household_emergency','medical_care']
+    }
+  ],
   eldar_garamov: [
     {
       timeBlock: 'dawn', hours: '06:00–11:59',
@@ -2873,12 +2915,14 @@ export function getFullCharacterProfile(character, simState = null) {
     affectProfile: character.affectProfile || null,
     relationshipBond: getTogrulKaelBondGuidance(character.id, simState),
     cadence: p.ambition > 70 ? 'Assertive, strategic' : (p.paranoia > 65 ? 'Guarded, elliptical' : 'Measured, deliberate'),
-    openingDisposition: character.polityId === 'garamov_domain' ? 'Sworn Ally' : 'Formal Protocol',
+    openingDisposition: character.id === 'darian_garamov' ? 'Protected Dynastic Family Youth' : (character.polityId === 'garamov_domain' ? 'Sworn Ally' : 'Formal Protocol'),
     homeLocationId: character.locationId || 'blackthorne_keep',
     isDeceasedHistorical: isDeceasedHistoricalCharacter(profileCharacter),
     dailySchedule,
     districtSchedule,
-    knowledgeScope: character.polityId === 'garamov_domain' ? 'Domain & Northern Frontier' : `${character.polityId} & Regional Rumours`,
+    knowledgeScope: character.id === 'darian_garamov'
+      ? 'Blackthorne household and supervised Academy lessons only; no covert-source, criminal-operation or field-intelligence access'
+      : (character.polityId === 'garamov_domain' ? 'Domain & Northern Frontier' : `${character.polityId} & Regional Rumours`),
     politicalProfile: getCharacterPoliticalProfile(character.id),
     cognitiveIdentity,
     traitCount: 24
