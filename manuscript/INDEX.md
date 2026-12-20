@@ -76,3 +76,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Combat and martial-history reference
 
 - [**Eldar Garamov — Combat and Duel Evidence Dossier**](../docs/ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md): canon-bounded treatment of the existing Duel of the Seven Captains and the distinct Widow's Notch and Greybridge operations, with unresolved identity and dialogue boundaries.
+
+
+## Supplementary Garamov Domain institutional cycle
+
+- [**Volume XXXVII — The Records That Remain**](./character-development/expanded-journeys/37-the-records-that-remain.md): a multi-viewpoint pre-campaign story cycle for Vane Garamov, Serella Garamov, Halric Sorne, Aveline Dorr, Torren Reed, Harlan Wycliffe, Korvin Varga, Hadrik Stonehand, Dorrik Vask, Edran Thalen, Tristan Valehart, Darian Garamov, Eveline Rosenthal, Aliya Jamiyeva, Odran Voss, Garran Holt, Cedric Ravenshield, Eldar Garamov, Aldwin Crowe, Tavian Rusk, Ysabet Marlowe and Mistress Elowen. It connects the Great Survey Archive, Hall of Petitions and High Court, Whitebarrow Proceedings, Frost-Ledger Closure, frontier watch chain, Blackthorne Academy, household boundaries, readiness gates, Ironvein and Greybridge winter grain. It is authorial pre-campaign context, not a new completed single-viewpoint chapter or campaign memory.
