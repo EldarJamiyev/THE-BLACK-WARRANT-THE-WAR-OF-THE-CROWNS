@@ -71,3 +71,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Pre-Aldric historical cycle
 
 - [**Volume XXXV — The Years of the Fractured Crown**](./character-development/expanded-journeys/35-the-years-of-the-fractured-crown.md): a canon-bounded pre-death register of court and frontier rivalries, the Widow's Notch / Greybridge / River Marches conflicts, the road-mandate crisis, protected evidence boundaries and the Day 1 carry-forward rules. It is a supplementary authoring document, not a new completed viewpoint chapter and not a post-death continuation.
+
+
+## Combat and martial-history reference
+
+- [**Eldar Garamov — Combat and Duel Evidence Dossier**](../docs/ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md): canon-bounded treatment of the existing Duel of the Seven Captains and the distinct Widow's Notch and Greybridge operations, with unresolved identity and dialogue boundaries.
