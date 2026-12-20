@@ -1779,8 +1779,9 @@ test('32. Complete Book I Integration (19 Entries: 18 Numbered Chapters + 1 Inte
 
 test('33. Sprint 1 Audit: Modular HUD Barrel, [P]/[O] Hotkey Separation, Elector Wiring & Unique Portrait IDs', () => {
   // 1) Barrel re-exports & modular submodules intact
-  assert.equal(LEFT_DRAWERS.length, 13);
+  assert.equal(LEFT_DRAWERS.length, 14);
   assert.ok(LEFT_DRAWERS.some(drawer => drawer.id === 'underworld'), 'The Deep Reach must have a dedicated statecraft drawer');
+  assert.ok(LEFT_DRAWERS.some(drawer => drawer.id === 'frontier'), 'The Blackfrost Watch must have a dedicated statecraft drawer');
   assert.equal(typeof renderDrawerContent, 'function');
   assert.equal(typeof renderSettlementHubHTML, 'function');
   assert.equal(typeof renderChronicleBookModalHTML, 'function');

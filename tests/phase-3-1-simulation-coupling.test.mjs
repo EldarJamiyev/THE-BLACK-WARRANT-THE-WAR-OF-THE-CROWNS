@@ -1,5 +1,5 @@
 /**
- * Phase 3.1 Deep Simulation Coupling, 23/23 Recurring Templates & 7-Elector Transparency Tests
+ * Phase 3.1 Deep Simulation Coupling, 24/24 Recurring Templates & 7-Elector Transparency Tests
  */
 
 import test from 'node:test';
@@ -77,8 +77,8 @@ test('Phase 3.1: 7-Elector institutional breakdowns, blockers & strict 4-of-7 qu
   assert.equal(after.votesNeeded, 0);
 });
 
-test('Phase 3.1: All 23 recurring CAMPAIGN_EVENT_TEMPLATES trigger cleanly on targeted state predicates', () => {
-  assert.equal(CAMPAIGN_EVENT_TEMPLATES.length, 23);
+test('Phase 3.1: All 24 recurring CAMPAIGN_EVENT_TEMPLATES trigger cleanly on targeted state predicates', () => {
+  assert.equal(CAMPAIGN_EVENT_TEMPLATES.length, 24);
   const triggered = new Set();
 
   const probe = (key, mutator) => {
@@ -147,6 +147,7 @@ test('Phase 3.1: All 23 recurring CAMPAIGN_EVENT_TEMPLATES trigger cleanly on ta
     };
     s.economy.grainStoresT = 900;
   });
+  probe('blackfrost_assessment', s => { s.blackfrost.overallSeverity = 85; s.blackfrost.lastCouncilDay = 0; });
   probe('office_grant_rivalry', s => {
     const agent = s.livingRealm.npcAgents.cassian_garamov || Object.values(s.livingRealm.npcAgents)[0];
     agent.traitVector = { ...(agent.traitVector || {}), ambition: 84 };
@@ -156,7 +157,7 @@ test('Phase 3.1: All 23 recurring CAMPAIGN_EVENT_TEMPLATES trigger cleanly on ta
     };
   });
 
-  assert.equal(triggered.size, 23, `Expected all 23 templates triggered, got ${triggered.size}`);
+  assert.equal(triggered.size, 24, `Expected all 24 templates triggered, got ${triggered.size}`);
   const simLive = new GameSimulation({ seed: 3115 });
   simLive.state.economy.grainStoresT = 300;
   const selected = pickNextCampaignDilemma(simLive.state);
