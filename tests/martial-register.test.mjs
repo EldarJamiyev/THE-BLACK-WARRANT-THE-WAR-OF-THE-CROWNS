@@ -36,7 +36,7 @@ test('the Valedorn first edition is legally registered, Kerran-authenticated and
   assert.match(MARTIAL_REGISTER_DOCUMENT.distribution, /Frostgate Outer Hall/i);
   const kerran = CANON_CHARACTERS.find(character => character.id === 'kerran_vale');
   assert.equal(kerran.title, 'The Iron Writ · Chief Registrar and Custody Examiner');
-  assert.match(kerran.publicStance, /authenticates custody and publication/i);
+  assert.match(kerran.publicStance, /authenticates the custody and publication/i);
   assert.ok(POLITICAL_ARCHIVE_CARDS.some(card => card.id === 'pol_independent_commission_martial_records'));
 });
 
@@ -52,6 +52,7 @@ test('new campaigns register the document at Valedorn and dispatch physical cour
   assert.equal(register.targetCount, GAZETTEER_LOCATIONS.length);
   assert.equal(register.deliveries.valedorn_city.status, 'delivered');
   assert.equal(register.deliveries.blackthorne_keep.status, 'awaiting_outer_hall_handoff');
+  assert.ok(!sim.state.chronicleLog.some(entry => String(entry.text || '').includes(MARTIAL_REGISTER_DOCUMENT.title)), 'publication contents must not be globally announced before Eldar receives a courier copy');
 
   const registerCouriers = sim.state.parties.filter(party => party.missionDocumentId === MARTIAL_REGISTER_DOCUMENT_ID);
   assert.ok(registerCouriers.length > 0);
@@ -62,16 +63,16 @@ test('new campaigns register the document at Valedorn and dispatch physical cour
 
   const valedornDossier = selectLocationDossier(sim, 'valedorn_city');
   assert.equal(valedornDossier.officialNotices[0].delivered, true);
+  assert.equal(valedornDossier.officialNotices[0].playerCanRead, false);
+  assert.equal(valedornDossier.officialNotices[0].title, null);
   const blackthorneDossier = selectLocationDossier(sim, 'blackthorne_keep');
-  assert.equal(blackthorneDossier.officialNotices[0].status, 'awaiting_outer_hall_handoff');
+  assert.equal(blackthorneDossier.officialNotices[0].playerCanRead, false);
 
   const valedornHTML = renderLocationDossierPanelHTML(sim, 'valedorn_city');
-  assert.match(valedornHTML, /The Greatest 11 Duelists in the World/);
-  assert.match(valedornHTML, /Kerran Vale/);
-  assert.match(valedornHTML, /High Justiciar Edwyn Marr/);
+  assert.doesNotMatch(valedornHTML, /The Greatest 11 Duelists in the World/);
+  assert.match(valedornHTML, /Sealed official correspondence/);
   const chronicleHTML = renderWorldChronicleDrawerHTML(sim);
-  assert.match(chronicleHTML, /data-testid="official-martial-register"/);
-  assert.match(chronicleHTML, /Valedorn, the High Capital/);
+  assert.doesNotMatch(chronicleHTML, /data-testid="official-martial-register"/);
 
   const outerHallCourier = registerCouriers.find(party => party.payload?.kind === 'martial_register_domain_handoff');
   assert.ok(outerHallCourier, 'a courier must carry the packet to Frostgate Outer Hall');
@@ -101,10 +102,33 @@ test('new campaigns register the document at Valedorn and dispatch physical cour
     directCourier.route = ['blackfen'];
     directCourier.routeIndex = 0;
     directCourier.payloadDelivered = false;
-    const deliveryNotes = tickPartiesHourly(sim.state.parties, sim.graph, false, sim.state);
+    sim.stepHour();
     assert.equal(register.deliveries.blackfen.status, 'delivered');
-    assert.ok(deliveryNotes.some(note => note.id === 'martial_register_delivered_blackfen'));
-    assert.match(renderLocationDossierPanelHTML(sim, 'blackfen'), /Read the official ranking/);
+    assert.ok(!sim.state.alerts.some(note => String(note.id || '').startsWith('martial_register_delivered_blackfen')));
+    assert.ok(!sim.state.chronicleLog.some(entry => String(entry.text || '').includes(MARTIAL_REGISTER_DOCUMENT.title)), 'remote courier delivery must not reveal the document to Eldar at Blackthorne');
+    assert.equal(selectLocationDossier(sim, 'blackfen').officialNotices[0].playerCanRead, false);
+    assert.doesNotMatch(renderLocationDossierPanelHTML(sim, 'blackfen'), /The Greatest 11 Duelists in the World/);
+  }
+
+  const blackthorneRelay = domainRelays.find(party => party.targetNodeId === 'blackthorne_keep');
+  assert.ok(blackthorneRelay, 'a local courier must carry the notice from Frostgate Outer Hall to Blackthorne Keep');
+  blackthorneRelay.currentNodeId = 'blackthorne_keep';
+  blackthorneRelay.locationId = 'blackthorne_keep';
+  blackthorneRelay.route = ['blackthorne_keep'];
+  blackthorneRelay.routeIndex = 0;
+  blackthorneRelay.payloadDelivered = false;
+  sim.stepHour();
+  assert.equal(register.deliveries.blackthorne_keep.status, 'delivered');
+  assert.ok(sim.state.alerts.some(note => String(note.id || '').startsWith('martial_register_delivered_blackthorne')));
+  assert.ok(sim.state.chronicleLog.some(entry => String(entry.text || '').includes(MARTIAL_REGISTER_DOCUMENT.title)));
+  assert.equal(selectLocationDossier(sim, 'blackthorne_keep').officialNotices[0].playerCanRead, true);
+  assert.match(renderLocationDossierPanelHTML(sim, 'blackthorne_keep'), /Read the official document, ranking and signatures/);
+  assert.match(renderWorldChronicleDrawerHTML(sim), /data-testid="official-martial-register"/);
+
+  if (directCourier) {
+    sim.state.logistics.playerParty.locationId = 'blackfen';
+    assert.equal(selectLocationDossier(sim, 'blackfen').officialNotices[0].playerCanRead, true);
+    assert.match(renderLocationDossierPanelHTML(sim, 'blackfen'), /Read the official document, ranking and signatures/);
   }
 
   const summary = getMartialRegisterDeliverySummary(register);
@@ -145,5 +169,5 @@ test('the martial register and its courier ledger survive save/load and old-save
   assert.equal(migrated.state.martialRegister.documentId, MARTIAL_REGISTER_DOCUMENT_ID);
   assert.equal(migrated.state.martialRegister.legalConfirmation.status, 'confirmed');
   assert.ok(migrated.state.parties.some(party => party.missionDocumentId === MARTIAL_REGISTER_DOCUMENT_ID));
-  assert.equal(migrated.state.chronicleLog.filter(entry => entry?.title === MARTIAL_REGISTER_DOCUMENT.title).length, 1);
+  assert.equal(migrated.state.chronicleLog.filter(entry => entry?.title === MARTIAL_REGISTER_DOCUMENT.title || String(entry?.text || '').includes(MARTIAL_REGISTER_DOCUMENT.title)).length, 0);
 });

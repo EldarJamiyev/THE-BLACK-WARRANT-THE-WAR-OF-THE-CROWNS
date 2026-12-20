@@ -86,7 +86,7 @@ function buildCourierParty(graph, {
   const isDomainHandoff = locationId === 'frostgate_outer_hall' && !relay;
   return {
     id,
-    name: `${relay ? 'Domain Relay' : 'Valedorn Register'} Courier — ${target.name}`,
+    name: `${relay ? 'Domain Sealed' : 'Valedorn Sealed'} Courier — ${target.name}`,
     archetype: 'courier',
     polityId,
     color: '#d8c18d',

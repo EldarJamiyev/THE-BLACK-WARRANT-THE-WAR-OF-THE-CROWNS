@@ -14,7 +14,7 @@
 import { esc } from '../ui-chrome.js';
 import { HISTORICAL_CAMPAIGN_REGISTER } from '../war-campaigns.js';
 import { renderHeraldicBannerHTML } from '../heraldry.js';
-import { MARTIAL_REGISTER_DOCUMENT, getMartialRegisterDeliverySummary } from '../martial-register.js';
+import { MARTIAL_REGISTER_DOCUMENT } from '../martial-register.js';
 import {
   selectFilteredChronicle,
   getCharacterById,
@@ -35,7 +35,6 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
   };
 
   const warCampaigns = Array.isArray(s.politics?.warCampaigns) ? s.politics.warCampaigns : [];
-  const martialRegisterProgress = getMartialRegisterDeliverySummary(s.martialRegister);
   const historicalCampaignRecordsHTML = HISTORICAL_CAMPAIGN_REGISTER.length ? `
     <details class="intel-collapsible" data-testid="historical-campaign-register" style="margin-bottom:10px">
       <summary>
@@ -173,14 +172,15 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
   }
 
   return `
+    ${playerHasMartialRegister ? `
     <section class="drawer-section" data-testid="official-martial-register" style="border:1px solid var(--border-hairline);padding:10px">
       <div class="intel-row-title" style="align-items:flex-start">
         <strong>${esc(MARTIAL_REGISTER_DOCUMENT.title)}</strong>
         <span class="intel-rel-tag intel-rel-confirmed">OFFICIAL · FIRST EDITION</span>
       </div>
       <p class="intel-note" style="margin:5px 0">Issued at Valedorn, the High Capital · ${esc(MARTIAL_REGISTER_DOCUMENT.institution)}</p>
-      <div class="kv-row"><span>Courier distribution</span><strong class="tabular">${martialRegisterProgress.delivered} / ${martialRegisterProgress.total} delivered · ${martialRegisterProgress.inTransit} in transit</strong></div>
-      <div class="kv-row"><span>Domain relay</span><strong>${esc(s.martialRegister?.domainHandoff?.status || 'Not recorded')}</strong></div>
+      <div class="kv-row"><span>Local copy received</span><strong>Campaign Day ${playerRegisterDelivery?.arrivalDay || 1}</strong></div>
+      
       <div class="intel-entity-strip">
         <button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="kerran_vale">Kerran Vale · Chief Registrar</button>
         <button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="edwyn_marr">Edwyn Marr · High Justiciar</button>
@@ -207,6 +207,7 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
       </details>
     </section>
 
+    ` : ''}
     ${destiny.currentEnding ? `
       <div class="drawer-section" style="border-color:var(--gold-bright);background:rgba(212,179,110,0.12)">
         <h3 style="color:var(--gold-bright)">${esc(destiny.currentEnding.tier)} — ${esc(destiny.currentEnding.title)}</h3>
