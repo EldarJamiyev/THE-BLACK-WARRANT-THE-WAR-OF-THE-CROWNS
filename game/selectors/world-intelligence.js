@@ -86,7 +86,7 @@ for (const c of CANON_CHARACTERS) CHAR_BY_ID.set(c.id, c);
 for (const n of ALL_COGNITIVE_NPCS) {
   if (!CHAR_BY_ID.has(n.id)) CHAR_BY_ID.set(n.id, n);
 }
-// Supplemental underworld ruler remains addressable without joining the surface NPC roster.
+// Supplemental subsurface steward remains addressable without joining the surface NPC roster.
 CHAR_BY_ID.set(KORVIN_VARGA_CHARACTER.id, KORVIN_VARGA_CHARACTER);
 
 const SETTLEMENT_BY_ID = new Map(CANON_SETTLEMENTS.map(s => [s.id, s]));
