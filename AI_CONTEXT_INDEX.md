@@ -236,3 +236,6 @@ Do not claim commits, pushes, merges, deployments, live API calls or successful 
 - **Autonomous House & Command Actions:** the ledger surfaces only the action and history fields actually emitted by existing autonomous agents for Aliya, Serella and Cedric.
 - **Dramatic cost / Tell-vs-Show audit:** see [DRAMATIC_COST_LEDGER.md](./docs/DRAMATIC_COST_LEDGER.md). Confirmed losses and unresolved details remain separate.
 - **Principal voice reference:** see [CHARACTER_VOICE_BIBLE.md](./docs/CHARACTER_VOICE_BIBLE.md); fuller literary profiles and arc work remain in the character development documents.
+
+
+**Red Thaw of Frostgate — binding age-25 routing:** Use the unnamed former King of Garam, Rovan III’s predecessor, as the antagonist. Do not invent his personal name or the succession mechanism; Rovan III was already reigning before Eldar’s age-20 meeting and remains King at Campaign Day 1. Preserve Korvin Varga’s external Deep Reach Frost-Ledger Closure. Keep casualty values provisional and reconcile separately against 650 mobilized Bannermen and 400 existing Domain defenders; keep unknown wounded and civilian totals unknown.
