@@ -65,7 +65,7 @@ test('Toğrul remains a canonical Garamov sibling in the expanded 137-character 
   assert.ok(profile.arcStages.some(stage => /witness account/i.test(stage)), 'Literary guidance must include the new intimidation-consequence arc');
   assert.ok(profile.arcStages.some(stage => /Darian/i.test(stage)), 'Literary guidance must retain the player-contingent uncle-nephew scene');
   const expandedJourney = getExpandedCharacterJourney(TOGRUL_GARAMOV_ID);
-  const secondVolume = 'manuscript/character-development/expanded-journeys/35-the-man-beyond-the-black-thorn.md';
+  const secondVolume = 'manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md';
   assert.ok(expandedJourney.supplementalStoryCycleDocuments.includes(secondVolume));
   assert.ok(expandedJourney.supplementalHistoryDocuments.includes(secondVolume));
   assert.equal(expandedJourney.supplementalHistoryDocument, secondVolume);
