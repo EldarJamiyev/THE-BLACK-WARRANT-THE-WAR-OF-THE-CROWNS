@@ -1687,7 +1687,7 @@ test('32. Complete Book I Integration (18 Chapters, 6 Parts, Appendices I & II S
   assert.equal(CHRONICLE_BOOK_CHAPTERS.length, 18);
   assert.equal(stats.chapters, 18);
   assert.equal(stats.parts, 6);
-  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 15); // five additional Toğrul–Kael pair-history milestones
+  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 19); // Current main canon: 15 established entries plus four additional pre-Aldric historical records.
   assert.equal(DOMAIN_AND_CONTINENTAL_LANDMARKS.length, 8);
   assert.equal(CHRONICLE_CONTINENTAL_GAZETTEER.length, 10);
   assert.equal(CHRONICLE_SURVEY_SECTORS.length, 7);
