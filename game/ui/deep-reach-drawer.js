@@ -113,7 +113,7 @@ export function renderDeepReachDrawerHTML(sim) {
       <div class="dr-kicker">Secret Sovereign Instrument · Restricted Operational Register</div>
       <h2 class="dr-title">THE DEEP REACH</h2>
       <div class="dr-kicker">The Frost-Ledger Dominion</div>
-      <p class="dr-sub">The hidden criminal, industrial and intelligence network beneath the northern mountain system. Korvin Varga administers operations; Eldar Garamov retains ultimate sovereign authority.</p>
+      <p class="dr-sub">A compartmentalized subsurface engineering, survey, industrial and logistics service beneath and beyond the northern mountain system. Korvin Varga administers operations; Eldar Garamov retains ultimate sovereign authority.</p>
       <div class="dr-note">91,200 km² is the cumulative network-equivalent across five strata, not a continuous open cavern or new surface territory. No surface entrance is registered inside the Domain. Widow’s Notch remains sealed.</div>
     </section>
     <section class="dr-panel" data-testid="deep-reach-court-presence" aria-label="Court and figures present">
@@ -142,7 +142,7 @@ export function renderDeepReachDrawerHTML(sim) {
         </div>
       </div>
       <div class="dr-two">
-        <div class="dr-item"><b>Authority</b><p>Eldar Garamov → Korvin Varga → Five Measures → Sector Wardens → criminal houses and work organizations. Korvin cannot command the Black Banner, Domain forces or sovereign institutions.</p></div>
+        <div class="dr-item"><b>Authority</b><p>Eldar Garamov → Korvin Varga → Five Measures → Sector Wardens → engineering, survey, waterworks and contract crews. Korvin cannot command the Black Banner, Domain forces or sovereign institutions.</p></div>
         <div class="dr-item"><b>Doctrine</b><p>Records before claims; verified routes before movement; finite reserves before promises. Korvin has the most complete modern survey, not a complete map.</p></div>
       </div>
       <div class="dr-grid">
@@ -177,9 +177,9 @@ export function renderDeepReachDrawerHTML(sim) {
       <section class="dr-panel"><h3>The Five Measures</h3>${measures}</section>
     </div>
     <section class="dr-panel">
-      <h3>Criminal and Work Organizations</h3>
+      <h3>Work Organizations and Safety</h3>
       <div class="dr-two">${castes}</div>
-      <p class="dr-note">Eldar’s sovereign conditions prohibit trafficking, child exploitation, attacks on innocent Domain civilians, unlawful seizure of lawful property and destruction of essential civilian water, grain or medical infrastructure. Coercive labor and disputed debt records are subject to audit; Korvin is accountable for abuses committed under his administration.</p>
+      <p class="dr-note">All work is governed by recorded service terms, transparent compensation, age-appropriate labour protections, safe-work inspections and a documented grievance route. The Five Measures preserve original records and report accidents, disputed pay and unsafe orders for review. Korvin is accountable for the conduct of the service under his administration.</p>
     </section>
     <section class="dr-panel">
       <h3>Internal Mineral Ledger</h3>
