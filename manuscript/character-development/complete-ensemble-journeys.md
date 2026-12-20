@@ -620,23 +620,26 @@ The following entries use the existing canonical character data, regional leader
 
 ### Ser Kael Draven — The Edge of the Black Banner · Assault Commander
 
-**Position:** officer; garamov_domain / blackthorne_keep. **Established basis:** Leads decisive vanguard breaches and shock assaults under Eldar and Cedric.
+**Position:** founding officer; garamov_domain / blackthorne_keep. **Established basis:** Black Banner assault commander under Eldar and Cedric; pre-Banner conventional frontier officer; freely swore the Founding Oath.
 
-**Independent aim:** Lead the decisive vanguard strike when the Banner rides.
+**Independent aim:** Keep the vanguard effective, preserve honest reporting and bring the people entrusted to his command home. He seeks no political office, sovereignty or command over the whole Banner.
 
-**Psychological pressure:** Growing old scrubbing stones instead of winning glory for House Garamov.
+**Psychological pressure:** His instinct for decisive movement can make an apparent opening feel like an obligation. He fears that pride or an incomplete assessment will make the men behind him pay for a risk he should have recognized.
 
-**Moral boundary:** Detests endless static garrison sitting while rivals provoke the border.
+**Moral boundary:** Opposes avoidable delay when a clear threat and feasible response have been established; equally refuses to mistake speed, aggression or hardship for proof that an action serves the mission.
 
-**Relationship field:** Cedric Ravenshield (friendly tactical friction). Treat this as recorded rivalry or institutional pressure, not proof of private hatred, kinship or secret coordination.
+**Relationship field:** Eldar (trusted sovereign and final commander); Toğrul (chosen brother, neither blood nor adoptive kin); Cedric (professional tactical friction); Torvan Keld (respectful contrast between shared endurance and operational action); Garrick Vane (law-and-restraint counterpoint); Harlan, Elowen and Odran (distinct logistics, medical and intelligence authorities). Do not convert these relationships into automatic numeric deltas.
 
 **Journey sequence:**
-1. **Ordinary life:** dramatise the daily work behind the public position before the campaign demands action.
-2. **Pressure:** make the stated fear collide with the independent aim through evidence this character could actually receive.
-3. **Choice:** test the established boundary with competing costs; do not predetermine whether the character compromises, refuses or changes strategy.
-4. **Aftermath:** preserve the result in a relationship, resource, obligation, public record or later behaviour.
+1. **Origin:** show the minor frontier holding, earned knighthood and practical understanding of equipment, stores and service without inventing named kin, a named birthplace or a powerful Draven dynasty.
+2. **Formative service:** establish the Three-Day Authorization (three-day delay, nineteen garrison dead, supply depot burned; six-hour relief estimate was not a guaranteed outcome), Kael's refusal of a quiet promotion and resignation. Show Torvan Keld's example and the undated pre-Banner Siege of Frostwall without adding casualties or changing Eldar's established decision.
+3. **Commitment:** show the early formation of the Banner, Kael's questions about honest counsel and lawful command, and his voluntary Founding Oath.
+4. **Established development:** retain Widow's Notch as the first Kael–Toğrul meeting, Greybridge as the central test of initiative and duty, and all later shared sacrifices exactly as the register records them.
+5. **Ordinary life:** dramatize the private casualty notebook, verified help to dependants from personal means, visits to wounded soldiers, equipment maintenance, quiet walks and practical work with existing officers.
+6. **Conditional agency:** use the Roderic Vael supply-column proposal, Mahir Qadren pattern problem, Frostgate merchant issue, attempted influence, Academy endowment and civilian-sledge conflict only as campaign scenarios whose outcomes depend on triggers, evidence and player decisions.
+7. **Aftermath:** preserve consequences in the actual report, memory or resource state. Do not seed conditional scenarios as completed pre-campaign memory.
 
-**Voice:** Hungry, confident, razor-sharp; speaks like a shock-company officer aching to crack enemy pike fronts. Vocabulary anchor: vanguard breach, flanking charge, shieldwall break, skirmish, lance **Existing opener:** “Say the word at Frostgate, Eldar—my Second Company can scatter any uninvited southern column before their horns finish blowing.”
+**Voice:** Cold, emotionally flat, exact and dryly provocative; never cheerful banter or visible amusement. Vocabulary anchor: objective, rear file, stopping condition, vanguard breach, supply column, readiness, withdrawal, casualty return. **Suggested opener:** “Give me the ground, the strength we can actually move, and the point at which the task must be abandoned. Then I will tell you whether a charge is worth making.”
 
 ### Ser Aldwin Crowe — Master of Field Deployments, Readiness & Drill
 
