@@ -256,23 +256,6 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
     initialRelation: { trust: 80, standing: 84, deterrence: 52, respect: 90, loyalty: 94, affection: 8, fear: 6, resentment: 2 }
   },
   {
-    id: 'evelyne_marcell',
-    art: 'assets/art/extended/evelyne-marcell-velvet-rose.svg',
-    name: 'Lady Evelyne Marcell',
-    title: 'The Velvet Rose · Courtly Confidante',
-    gender: 'female',
-    polityId: 'garamov_domain',
-    locationId: keep,
-    role: 'court_confidante',
-    occupation: 'Court etiquette, correspondence and social intelligence',
-    age: 18,
-    personality: { honour: 82, ambition: 48, cynicism: 38, paranoia: 32, mercy: 72, greed: 12, compactLoyalty: 72, pragmatism: 72 },
-    publicStance: 'Contributes to courtly etiquette, correspondence and social observation within the wider circle of Blackthorne Keep, with her own ambitions and boundaries.',
-    hiddenThought: 'A kind word can be sincere without becoming a promise, and a private confidence remains another person’s to give.',
-    officeBoundaries: 'Evelyne is an eighteen-year-old noblewoman, not an automatic romantic partner, mistress or source of intimate access. No affair, consent, jealousy or reaction is presumed. Any personal relationship with Eldar requires explicit player-directed development and must respect Aliya as his established wife. Evelyne has no authority to bind House Garamov or speak for Aliya.',
-    initialRelation: { trust: 62, standing: 64, deterrence: 8, respect: 68, loyalty: 54, affection: 12, fear: 1, resentment: 2 }
-  },
-  {
     id: 'beatrice_fenwick',
     art: 'assets/art/extended/beatrice-fenwick-household-courtesy.svg',
     name: 'Lady Beatrice Fenwick',
@@ -324,6 +307,27 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
     initialRelation: { trust: 70, standing: 72, deterrence: 4, respect: 78, loyalty: 82, affection: 22, fear: 1, resentment: 2 }
   }
 ];
+
+/** Separate story-card-only court figure; deliberately excluded from the main NPC and agent rosters. */
+export const EVELYNE_MARCELL_STORYCARD_ONLY = Object.freeze({
+    id: 'evelyne_marcell',
+    art: 'assets/art/extended/evelyne-marcell-velvet-rose.svg',
+    name: 'Lady Evelyne Marcell',
+    title: 'The Velvet Rose · Courtly Confidante',
+    gender: 'female',
+    polityId: 'garamov_domain',
+    locationId: keep,
+    role: 'court_confidante',
+    occupation: 'Court etiquette, correspondence and social intelligence',
+    age: 18,
+    personality: { honour: 82, ambition: 48, cynicism: 38, paranoia: 32, mercy: 72, greed: 12, compactLoyalty: 72, pragmatism: 72 },
+    publicStance: 'Contributes to courtly etiquette, correspondence and social observation within the wider circle of Blackthorne Keep, with her own ambitions and boundaries.',
+    hiddenThought: 'A kind word can be sincere without becoming a promise, and a private confidence remains another person’s to give.',
+    officeBoundaries: 'Evelyne is an eighteen-year-old noblewoman, not an automatic romantic partner, mistress or source of intimate access. No affair, consent, jealousy or reaction is presumed. Any personal relationship with Eldar requires explicit player-directed development and must respect Aliya as his established wife. Evelyne has no authority to bind House Garamov or speak for Aliya.',
+    initialRelation: { trust: 62, standing: 64, deterrence: 8, respect: 68, loyalty: 54, affection: 12, fear: 1, resentment: 2 }
+    storyCardOnly: true,
+    registryTier: 'supplemental_storycard'
+  });
 
 export const BLACKTHORNE_KEEP_SOCIAL_GROUPS = Object.freeze([
   Object.freeze({
@@ -560,10 +564,6 @@ export const BLACKTHORNE_COURT_AUTONOMOUS_AGENT_PROFILES = Object.freeze([
     { ambition: 34, honor: 90, cruelty: 2, pragmatism: 96, paranoia: 56, piety: 22, martial: 82, diplomacy: 54 },
     'Black Banner Scoutmaster', 'Observant, economical and careful with source uncertainty', 'field_reconnaissance', 'omniscience, covert-source command or battlefield command',
     [{ id: 'survival', weight: 94, label: 'Return field observations and scouts safely' }, { id: 'loyalty_duty', weight: 88, label: 'Provide timely route and patrol reports to Aldwin' }, { id: 'public_order', weight: 70, label: 'Preserve source, date and uncertainty in reconnaissance reports' }]),
-  agent('evelyne_marcell',
-    { ambition: 48, honor: 84, cruelty: 2, pragmatism: 76, paranoia: 32, piety: 42, martial: 6, diplomacy: 76 },
-    'Blackthorne Court Confidante', 'Warm, perceptive and independent, with clear personal boundaries', 'court_social', 'assuming romance, consent or another person’s private confidence',
-    [{ id: 'social_stability', weight: 82, label: 'Build an independent and respectful place in the Blackthorne social circle' }, { id: 'public_order', weight: 72, label: 'Contribute to etiquette and correspondence when invited' }, { id: 'survival', weight: 50, label: 'Protect personal privacy and chosen confidences' }]),
   agent('beatrice_fenwick',
     { ambition: 30, honor: 86, cruelty: 2, pragmatism: 82, paranoia: 30, piety: 40, martial: 4, diplomacy: 78 },
     'Lady of Blackthorne Keep', 'Polished, composed and socially perceptive', 'household_etiquette', 'granting access or making diplomatic commitments',
