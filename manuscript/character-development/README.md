@@ -156,7 +156,7 @@ The narrative architecture is now organised into three linked supplements:
 - [Factional Conflict and Main-Storyline Expansion](./faction-and-campaign-storyline-expansion.md) — faction constituencies, institutional limits, succession process, campaign movements and branch aftermath.
 - [Relationship Consequence Architecture](./relationship-consequence-architecture.md) — directed relationship changes, six ensemble triangles, ordinary-life scenes, repair and runtime memory requirements.
 
-The current viewpoint register is 25/25 above the existing word-count gate and includes 323,057 recorded words across 21 distinct viewpoint characters. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
+The current viewpoint register is 25/25 above the existing word-count gate and includes 323,041 recorded words across 21 distinct viewpoint characters. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
 
 
 ## Scene-level ensemble expansion — 15 December 2026
@@ -303,4 +303,4 @@ The latest supplementary authored cycle is [Volume XXXI — The Marks We Could N
 
 ## Aldwin Crowe — personal-life companion manuscript — 20 December 2026
 
-The completed [15B companion chapter, *The Hours That Do Not Belong to the Banner*](./chapters/15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md), adds 10,328 words of single-viewpoint personal narrative alongside the existing 14,279-word institutional chapter. It is a second chapter for the same viewpoint character, so the register now contains 25 chapter files and 21 distinct viewpoint characters. The companion does not assign Aldwin an exact age, birthplace, spouse, children or family history; it does not invent a named former commander, campaign or casualty. It preserves the established Black Banner command structure, strength and founding history.
+The completed [15B companion chapter, *The Hours That Do Not Belong to the Banner*](./chapters/15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md), adds 10,312 words of single-viewpoint personal narrative alongside the existing 14,279-word institutional chapter. It is a second chapter for the same viewpoint character, so the register now contains 25 chapter files and 21 distinct viewpoint characters. The companion does not assign Aldwin an exact age, birthplace, spouse, children or family history; it does not invent a named former commander, campaign or casualty. It preserves the established Black Banner command structure, strength and founding history.
