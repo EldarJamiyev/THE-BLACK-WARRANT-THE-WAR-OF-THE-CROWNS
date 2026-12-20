@@ -12,6 +12,10 @@ Eldar is the setting's singular, near-mythic human standard. In every scene duri
 
 The chronicle covers childhood and family foundations, including Toğrul as Eldar’s four-years-younger full brother, adolescence and the ten formative experiences, Frostgate Relief, succession, the Lost Brotherhood and Black Banner, war and frontier trauma, Widow's Notch, the age-26 winter-crossing mistake, Elira's final illness and death, Greybridge, marriage to Aliya, and Eldar's public/private emotional interiority. Toğrul’s companion biography separately develops the youngest Garamov sibling and household champion without turning him into a commander or Black Banner enrollee.
 
+## Age-25 historical campaign
+
+- [red-thaw-of-frostgate.md](./red-thaw-of-frostgate.md) — complete historical companion narrative of the Red Thaw of Frostgate / War of the Broken Compact. It follows Widow's Notch at age twenty-four and precedes the established age-twenty-six winter-crossing decision. King Rovan III is already reigning; the antagonist is King Orsovan of an unnamed Lesser Crown. The narrative preserves the Banner, Warden, garrison, household-champion and Deep Reach command boundaries, and records the final campaign accounting separately from individual battle events.
+
 ## Character Excellence Programme
 
 The cast-wide development framework is indexed at [manuscript/character-development/README.md](../character-development/README.md). The [Garamov family and Black Banner atlas](../character-development/garamov-circle.md) defines individual character mandates while preserving this directory's fixed biography and unresolved facts. The [ensemble arc map](../character-development/ensemble-arcs.md) supplies connected scene architecture. These are authoring frameworks, not retroactive canon changes; all new scenes must be checked against the canon hierarchy below.
