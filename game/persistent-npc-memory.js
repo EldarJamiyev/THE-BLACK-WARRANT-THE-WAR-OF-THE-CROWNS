@@ -75,8 +75,17 @@ export const PRINCIPAL_MEMORY_PROFILES = Object.freeze({
     characterId: 'serella_garamov',
     familiarity: 'close_kin',
     officeStatus: 'keeper_of_dynastic_register',
-    establishedSphere: ['dynastic_register', 'first_compact_law', 'electoral_precedent', 'sealed_archives'],
-    hardKnowledgeBoundaries: ['veiled_court_private_operations', 'undelivered_distant_military_dispatches'],
+    establishedSphere: [
+      'dynastic_register', 'first_compact_law', 'electoral_precedent', 'sealed_archives',
+      'family_memory', 'eldest_sibling_identity', 'rose_garden', 'historical_architecture',
+      'private_music', 'personal_interests', 'private_friendships', 'darian_aunt_relationship'
+    ],
+    hardKnowledgeBoundaries: [
+      'veiled_court_private_operations',
+      'cassian_sealed_surety_debt',
+      'cassian_confidential_merchant_correspondence',
+      'undelivered_distant_military_dispatches'
+    ],
     autobiographical: [
       {
         id: 'serella_bio_register_seal',
@@ -87,9 +96,70 @@ export const PRINCIPAL_MEMORY_PROFILES = Object.freeze({
         campaignDay: 0,
         confidence: 'established',
         disputed: false
+      },
+      {
+        id: 'serella_bio_family_beyond_office',
+        topic: 'family_memory',
+        summary: 'She is the eldest daughter of Roderan and Elira and the elder sister of Eldar and Toğrul. She remembers them as brothers from ordinary childhood life and does not regard herself as their second mother or commander.',
+        provenance: 'witnessed',
+        sourceActor: 'serella_garamov',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      },
+      {
+        id: 'serella_bio_private_interests',
+        topic: 'personal_interests',
+        summary: 'Beyond her office, Serella enjoys the existing Rose Garden, historical architecture and old building plans, historical reading, ordinary riding and private northern lap-harp practice. These are personal interests, not additional offices or skills claims.',
+        provenance: 'witnessed',
+        sourceActor: 'serella_garamov',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      },
+      {
+        id: 'serella_bio_friendships',
+        topic: 'private_friendships',
+        summary: 'Serella has developed genuine personal friendship with Aliya and trusted private friendship with Elowen and Ysabet. Their personal bonds do not merge the civil-regency, clinical, treasury or dynastic offices.',
+        provenance: 'witnessed',
+        sourceActor: 'serella_garamov',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      },
+      {
+        id: 'serella_bio_darian_aunt',
+        topic: 'darian_aunt_relationship',
+        summary: 'She loves Darian as her nephew and enjoys his questions and interests. His acknowledged natural-son status does not confer automatic succession rights, and affection does not alter the Register.',
+        provenance: 'witnessed',
+        sourceActor: 'serella_garamov',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      },
+      {
+        id: 'serella_bio_private_courtship',
+        topic: 'personal_interests',
+        summary: 'She once shared a respectful courtship with an unnamed man connected to a Veyrmark scholarly household. She ended it when relatives began treating her House position as political leverage; she does not describe the man as a villain or the memory as a public engagement.',
+        provenance: 'witnessed',
+        sourceActor: 'serella_garamov',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
+      },
+      {
+        id: 'serella_bio_silvercross_choice',
+        topic: 'personal_interests',
+        summary: 'During Elira’s final illness, Serella declined a Silvercross marriage-and-scholarly-patronage proposal and chose to remain at Blackthorne. The decision was hers; it did not change the illness outcome or create a debt owed by Eldar.',
+        provenance: 'witnessed',
+        sourceActor: 'serella_garamov',
+        campaignDay: 0,
+        confidence: 'established',
+        disputed: false
       }
     ]
   },
+
   cassian_garamov: {
     characterId: 'cassian_garamov',
     familiarity: 'close_kin',
