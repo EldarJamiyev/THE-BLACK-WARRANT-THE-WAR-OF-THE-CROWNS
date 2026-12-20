@@ -256,7 +256,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
   const [volume, dossierSummary, runtimeGuidance] = row;
   const supplementalHistoryDocuments = [
     ...HISTORY_ROUTES.filter(([ids]) => ids.has(characterId)).map(([, document]) => document),
-    ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/35-the-man-beyond-the-black-thorn.md'] : [])
+    ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : [])
   ];
   const supplementalHistoryDocument = supplementalHistoryDocuments.at(-1) || null;
   return [characterId, Object.freeze({
@@ -271,7 +271,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XXXI_IDS.has(characterId) ? [HISTORY_XXXI_DOCUMENT] : []),
       ...(HISTORY_XXXII_IDS.has(characterId) ? [HISTORY_XXXII_DOCUMENT] : []),
       ...(HISTORY_XXXIII_IDS.has(characterId) ? [HISTORY_XXXIII_DOCUMENT] : []),
-      ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/35-the-man-beyond-the-black-thorn.md'] : [])
+      ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : [])
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: characterId === 'maerwynn_solmere'
