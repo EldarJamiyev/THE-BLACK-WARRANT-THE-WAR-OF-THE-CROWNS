@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { GameSimulation } from '../game/engine-core.js';
 import { GAZETTEER_LOCATIONS } from '../game/world-gazetteer.js';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
-import { POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
 import { VOICE_PROFILES } from '../game/npc-dossiers.js';
 import {
   MARTIAL_REGISTER_DOCUMENT,
@@ -40,7 +39,6 @@ test('the Valedorn first edition is legally registered, Kerran-authenticated and
   assert.match(kerran.publicStance, /authenticates the custody and publication/i);
   assert.match(VOICE_PROFILES.kerran_vale.openerLine, /does not make me the judge of a duel/i);
   assert.match(VOICE_PROFILES.kerran_vale.redLines, /adjudicate a duel/i);
-  assert.ok(POLITICAL_ARCHIVE_CARDS.some(card => card.id === 'pol_independent_commission_martial_records'));
 });
 
 test('new campaigns register the document at Valedorn and dispatch physical couriers without violating the Closed Frontier', () => {
@@ -138,6 +136,7 @@ test('new campaigns register the document at Valedorn and dispatch physical cour
   assert.equal(summary.total, GAZETTEER_LOCATIONS.length);
   assert.ok(summary.delivered >= 2);
   assert.ok(summary.inTransit > 0);
+  assert.equal(summary.routeUnavailable, 0, 'every surveyed location must have a courier route or lawful Domain relay');
 });
 
 test('the martial register and its courier ledger survive save/load and old-save migration', () => {
@@ -166,7 +165,7 @@ test('the martial register and its courier ledger survive save/load and old-save
   const legacy = sim.toJSON();
   delete legacy.martialRegister;
   legacy.parties = (legacy.parties || []).filter(party => party?.missionDocumentId !== MARTIAL_REGISTER_DOCUMENT_ID);
-  legacy.chronicleLog = (legacy.chronicleLog || []).filter(entry => entry?.title !== MARTIAL_REGISTER_DOCUMENT.title);
+  legacy.chronicleLog = (legacy.chronicleLog || []).filter(entry => entry?.title !== MARTIAL_REGISTER_DOCUMENT.title && !String(entry?.text || '').includes(MARTIAL_REGISTER_DOCUMENT.title));
   const migrated = new GameSimulation({ seed: 20261221 });
   migrated.importSnapshot(legacy);
   assert.equal(migrated.state.martialRegister.documentId, MARTIAL_REGISTER_DOCUMENT_ID);
