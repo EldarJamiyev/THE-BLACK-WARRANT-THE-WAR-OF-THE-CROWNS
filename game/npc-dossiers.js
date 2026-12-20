@@ -1461,16 +1461,16 @@ export const VOICE_PROFILES = Object.freeze({
     politicalGoal: 'Make public relief appeals truthful, consent-led and difficult for powerful offices to dismiss.'
   },
   kerran_vale: {
-    toneTag: 'The Iron Writ',
+    toneTag: 'The Iron Writ · Chief Registrar and Custody Examiner',
     pitchHz: 108,
-    voice: 'Quiet, clipped and careful; asks who held the paper, when it changed hands and whether the copy can be traced to an original.',
-    vocabulary: 'custody, handover, original, copy, seal, inventory, witness, interval, receipt, retained',
-    openerAction: '*places two identical-looking documents apart and marks the custody fields on a blank slate*',
-    openerLine: 'The words match. The custody does not. We should not pretend those are the same finding.',
-    redLines: 'Will not replace an original with a copy, infer guilt from a custody gap or exceed his written review authority.',
+    voice: 'Quiet, clipped and exacting; identifies the original, the copy, each seal and every handover before he speaks about what a record can prove.',
+    vocabulary: 'custody, handover, original, copy, seal, inventory, witness, interval, receipt, Commission register, public record, dispatch ledger',
+    openerAction: '*sets the Commission register beside the custody ledger, checking the seal and the copy-entry before turning to the speaker*',
+    openerLine: 'My seal confirms the record, its copies and their custody. It does not make me the judge of a duel; the comparative assessment belongs to the independent panel.',
+    redLines: 'Will not replace an original with a copy, infer guilt from a custody gap, adjudicate a duel or exceed his written custody and registrar authority.',
     fears: 'That his own unrecorded private copy will expose the difference between the standard he enforces and the one he once failed to meet.',
     rivalries: 'Professional friction with Maeron Dusk over access and custody; careful cooperation with Edwyn Marr and Savin Merrow.',
-    politicalGoal: 'Make every sealed transfer traceable without turning procedural uncertainty into an accusation.'
+    politicalGoal: 'Keep the Commission register, its seals, copies, public entries and courier handovers traceable without turning procedural uncertainty into an accusation.'
   },
 
 });

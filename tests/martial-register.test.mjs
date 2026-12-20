@@ -5,6 +5,7 @@ import { GameSimulation } from '../game/engine-core.js';
 import { GAZETTEER_LOCATIONS } from '../game/world-gazetteer.js';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
 import { POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
+import { VOICE_PROFILES } from '../game/npc-dossiers.js';
 import {
   MARTIAL_REGISTER_DOCUMENT,
   MARTIAL_REGISTER_DOCUMENT_ID,
@@ -37,6 +38,8 @@ test('the Valedorn first edition is legally registered, Kerran-authenticated and
   const kerran = CANON_CHARACTERS.find(character => character.id === 'kerran_vale');
   assert.equal(kerran.title, 'The Iron Writ · Chief Registrar and Custody Examiner');
   assert.match(kerran.publicStance, /authenticates the custody and publication/i);
+  assert.match(VOICE_PROFILES.kerran_vale.openerLine, /does not make me the judge of a duel/i);
+  assert.match(VOICE_PROFILES.kerran_vale.redLines, /adjudicate a duel/i);
   assert.ok(POLITICAL_ARCHIVE_CARDS.some(card => card.id === 'pol_independent_commission_martial_records'));
 });
 
