@@ -1729,9 +1729,61 @@ class BlackWarrantApp {
       } else if (action === 'send-campaign-letter') {
         audio.playSealStamp();
         this.sim.enqueueCommand({ type: 'VISIT_ROSE_GARDEN', kind: 'campaign_letter' });
+      } else if (action === 'record-two-hearths-necessity') {
+        audio.playSealStamp();
+        const evidence = document.getElementById('twoHearthsNecessityEvidence')?.value?.trim() || '';
+        const res = this.sim.enqueueCommand({ type: 'RECORD_TWO_HEARTHS_STATE_NECESSITY', evidence });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'record-two-hearths-consent') {
+        audio.playSealStamp();
+        const participantId = actEl.dataset.person;
+        const granted = actEl.dataset.granted === 'true';
+        const res = this.sim.enqueueCommand({ type: 'RECORD_TWO_HEARTHS_CONSENT', participantId, granted });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'register-two-hearths-articles') {
+        audio.playSealStamp();
+        const docketId = document.getElementById('twoHearthsDocketId')?.value?.trim() || '';
+        const res = this.sim.enqueueCommand({ type: 'REGISTER_TWO_HEARTHS_ARTICLES', docketId, courtDecision: 'ratified' });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'ratify-two-hearths-contract') {
+        audio.playSealStamp();
+        const signatures = {
+          eldar_garamov: Boolean(document.getElementById('twoHearthsSignEldar')?.checked),
+          aliya_jamiyeva: Boolean(document.getElementById('twoHearthsSignAliya')?.checked),
+          mirelle_ashcombe: Boolean(document.getElementById('twoHearthsSignMirelle')?.checked)
+        };
+        const res = this.sim.enqueueCommand({
+          type: 'RATIFY_TWO_HEARTHS_MARRIAGE_CONTRACT',
+          contractId: actEl.dataset.contractId,
+          signatures
+        });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'solemnize-two-hearths-marriage') {
+        audio.playSealStamp();
+        const res = this.sim.enqueueCommand({ type: 'SOLEMNIZE_TWO_HEARTHS_MARRIAGE', candidateId: 'mirelle_ashcombe' });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'train-darian') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({ type: 'RECORD_DARIAN_TRAINING_SESSION', drillId: actEl.dataset.drill });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
       } else if (action === 'draft-marriage-contract') {
         audio.playSealStamp();
-        this.sim.enqueueCommand({ type: 'DRAFT_MARRIAGE_CONTRACT', candidateId: actEl.dataset.id });
+        const res = this.sim.enqueueCommand({ type: 'DRAFT_MARRIAGE_CONTRACT', candidateId: actEl.dataset.id });
+        if (res?.message) this.showFeedback(res.message);
+        this.renderDrawer();
+        this.refreshHUD();
       } else if (action === 'host-wedding') {
         audio.playWarHorn();
         this.sim.enqueueCommand({ type: 'HOST_ROYAL_WEDDING', tier: actEl.dataset.tier });
