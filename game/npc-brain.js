@@ -12,6 +12,7 @@
  */
 
 import { dialogueConceptTerms } from './dialogue-runtime.js';
+import { embedDialogueText, embeddingSimilarity, cachedMemoryEmbedding } from './dialogue-embeddings.js';
 import { ALL_COGNITIVE_NPCS, SUPPLEMENTAL_COGNITIVE_NPCS, getFullCharacterProfile } from './npc-dossiers.js';
 const COGNITIVE_NPCS = [...ALL_COGNITIVE_NPCS, ...SUPPLEMENTAL_COGNITIVE_NPCS];
 import { CANON_SETTLEMENTS, POLITIES, POLITY_STEWARD_PORTRAITS } from './canon-data.js';
@@ -482,6 +483,8 @@ export class CognitiveNPCBrain {
     const currentDay = (this.state.meta?.totalDaysElapsed || 0) + 1;
     const terms = [...new Set(String(queryText || '').toLowerCase().split(/\W+/).filter(w => w.length >= 3))];
     const conceptTerms = dialogueConceptTerms(queryText).filter(t => !terms.includes(t));
+    const queryVector = embedDialogueText(queryText);
+    const embeddingCache = rec.dialogueEmbeddingCache ||= {};
     const ep = getNpcEpistemicView(this.state, charId);
     const knownSecretIds = new Set((ep?.knownSecrets || []).map(s => s.eventId).filter(Boolean));
     const candidates = [];
@@ -494,7 +497,8 @@ export class CognitiveNPCBrain {
         if (hay.includes(t)) hits++;
       }
       const related = conceptTerms.filter(t => hay.includes(t)).length;
-      return hits * 3.2 + Math.min(2, related * 0.7);
+      const similarity = embeddingSimilarity(queryVector, cachedMemoryEmbedding(embeddingCache, String(text || '')));
+      return hits * 3.2 + Math.min(2, related * 0.7) + Math.max(0, similarity - 0.12) * 4;
     };
 
     const recencyBoost = (day, salience = 0.6) => {
@@ -607,6 +611,8 @@ export class CognitiveNPCBrain {
             for (const idx of stemHits) matchedSet.add(idx);
           }
         }
+        // Include a bounded recent window so paraphrases can enter semantic ranking.
+        for (let i = Math.max(0, archive.length - 128); i < archive.length; i++) matchedSet.add(i);
         candidateIndices = [...matchedSet];
       } else {
         // When no query terms are supplied, consider only the most recent 6 archive turns

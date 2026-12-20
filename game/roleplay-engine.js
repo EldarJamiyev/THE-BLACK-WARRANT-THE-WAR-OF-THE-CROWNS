@@ -7,7 +7,8 @@
  *   - Strict Anti-Loop Topic Registry: once a topic or evidence confrontation is resolved, it never repeats verbatim
  */
 
-import { requestedDialogueRoom, resolveDialogueScene, isBlockedIntimacyRequest, validateDialogueContinuity, isIntimacyRequest, resolveDialogueBoundary } from './dialogue-runtime.js';
+import { prepareDialogueSpace, projectDialogueSpace, parseSceneAction, applySceneAction, applyAcceptedInvitation, saveDialogueSpace } from './dialogue-space.js';
+import { requestedDialogueRoom, isBlockedIntimacyRequest, validateDialogueContinuity, isIntimacyRequest, resolveDialogueBoundary } from './dialogue-runtime.js';
 import { STORY_CARDS, CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
 import { CognitiveNPCBrain, evaluateDiplomaticThresholds } from './npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue, generateCognitiveResponse } from './gemini-bridge.js';
@@ -365,9 +366,25 @@ export class RoleplayEngine {
     const npcLocation = resolveLocationId(this.sim.state.livingRealm?.characterLives?.[charId]?.locationId || character.locationId || '');
     const coLocated = Boolean(npcLocation && playerLocation === npcLocation);
     const previousScene = contextRecord.dialogueScene;
-    const scene = previousScene?.locationId === playerLocation ? previousScene : { locationId: playerLocation, room: 'audience_chamber', revision: 0 };
-    contextRecord.dialogueScene = coLocated ? scene : null;
+    const legacyRoom = previousScene?.locationId === playerLocation ? previousScene.room : null;
+    const space = coLocated ? prepareDialogueSpace(this.sim.state.livingRealm?.dialogueSpaces?.[playerLocation], playerLocation, charId, legacyRoom) : null;
+    const scene = space ? projectDialogueSpace(space, charId) : null;
+    contextRecord.dialogueScene = scene;
     const turnSnapshot = { shortTerm: structuredClone(contextRecord.shortTerm || []), scene: contextRecord.dialogueScene ? { ...contextRecord.dialogueScene } : null };
+    const sceneAction = rpMode === 'do' ? parseSceneAction(cleanText) : null;
+    if (sceneAction) {
+      if (!space) return { error: true, errorMessage: 'This character is not present at your location.' };
+      const outcome = applySceneAction(space, 'eldar_garamov', sceneAction);
+      if (!outcome.ok) return { error: true, errorMessage: outcome.reason };
+      if (preview) return { reply: outcome.text, mode: 'SCENE_PREVIEW' };
+      saveDialogueSpace(this.sim.state, space);
+      record.dialogueScene = projectDialogueSpace(space, charId);
+      record.lastDialogueTurn = { ...turnSnapshot, reply: outcome.text, wordingLocked: true };
+      this.brain.recordExchange(charId, { playerText: cleanText, npcReply: outcome.text, day: (this.sim.state.meta.totalDaysElapsed || 0) + 1 });
+      this.sim.emit('stateChanged', this.sim.state);
+      return { character, reply: outcome.text, mode: 'SCENE_ACTION', narration: true, evaluatedProposals: [], followUpHooks: [] };
+    }
+    if (space && !scene.together) return { error: true, errorMessage: 'You and this character are in different rooms. Move back to continue the conversation.' };
     if (charId === 'vane_garamov') {
       const vaneState = preview ? structuredClone(this.sim.state) : this.sim.state;
       ensurePersistentNpcMemories(vaneState);
@@ -376,6 +393,8 @@ export class RoleplayEngine {
         attachedEvidenceIds
       });
       if (preview) return { reply: vaneOut.reply_text, mode: 'GROUNDED_PREVIEW' };
+      if (space) saveDialogueSpace(this.sim.state, space);
+      record.dialogueScene = scene;
       record.lastDialogueTurn = { ...turnSnapshot, reply: vaneOut.reply_text };
       record.turnCount = (record.turnCount || 0) + 1;
       record.shortTerm.push({ player: cleanText, npc: vaneOut.reply_text, day: (this.sim.state.meta.totalDaysElapsed || 0) + 1 });
@@ -442,10 +461,17 @@ export class RoleplayEngine {
     const continuityError = validateDialogueContinuity(aiOut.reply_text || aiOut.text, facts, contextRecord.dialogueScene);
     if (continuityError) return { error: true, errorCode: 422, errorMessage: continuityError + '. Please retry the reply.' };
     if (preview) return { reply: aiOut.reply_text || aiOut.text, mode: aiOut.mode, previewOnly: true };
-    record.lastDialogueTurn = { ...turnSnapshot, reply: aiOut.reply_text || aiOut.text, wordingLocked: Boolean(intimacyRequested || rpMode !== 'say' || aiOut.scene_update || aiOut.proposed_actions?.length) };
+    if (space && aiOut.physical_action?.kind) {
+      const outcome = applySceneAction(space, charId, aiOut.physical_action);
+      if (!outcome.ok) return { error: true, errorCode: 422, errorMessage: 'The proposed scene action was unavailable. Please retry.' };
+    }
+    record.lastDialogueTurn = { ...turnSnapshot, reply: aiOut.reply_text || aiOut.text, wordingLocked: Boolean(intimacyRequested || rpMode !== 'say' || aiOut.scene_update || aiOut.physical_action?.kind || aiOut.proposed_actions?.length) };
     const explicitRefusal = /\b(?:no,? not (?:tonight|now)|i (?:do not|don't|will not|won't) (?:consent|want|agree)|i have not agreed)\b/i.test(aiOut.reply_text || aiOut.text || '');
     record.dialogueBoundary = resolveDialogueBoundary(priorBoundary, blockedBoundary || explicitRefusal || aiOut.mode === 'BOUNDARY' ? 'declined' : aiOut.boundary_decision, intimacyRequested);
-    record.dialogueScene = coLocated ? resolveDialogueScene(scene, aiOut.scene_update, { coLocated, requestedRoom: requestedDialogueRoom(cleanText) }) : null;
+    const requestedRoom = requestedDialogueRoom(cleanText);
+    if (space && aiOut.scene_update?.decision === 'accepted' && aiOut.scene_update.room === requestedRoom) applyAcceptedInvitation(space, charId, requestedRoom);
+    if (space) saveDialogueSpace(this.sim.state, space);
+    record.dialogueScene = space ? projectDialogueSpace(space, charId) : null;
     const currentDay = (this.sim.state.meta.totalDaysElapsed || 0) + 1;
     const reaction = this.brain.evaluateReactionToUtterance(charId, cleanText, {
       stanceId,

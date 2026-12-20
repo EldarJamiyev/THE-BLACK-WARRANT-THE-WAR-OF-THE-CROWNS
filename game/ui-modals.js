@@ -1622,6 +1622,9 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
             <input id="aiApiKeyInput" name="apiKey" type="password" value="" autocomplete="off" spellcheck="false" placeholder="${userCfg.hasSessionApiKey ? 'Session key active in memory (leave blank to keep, or enter new key)' : 'Leave blank to use server .env keys automatically'}" class="artisan-ai-input">
           </label>
           <label style="font-size:12px;grid-column:span 2;display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input type="checkbox" name="matureDialogue" ${userCfg.matureDialogue !== false ? 'checked' : ''}> Allow mature adult consensual dialogue
+          </label>
+          <label style="font-size:12px;grid-column:span 2;display:flex;align-items:center;gap:8px;cursor:pointer">
             <input type="checkbox" name="strictEndpoint" ${userCfg.strictEndpoint ? 'checked' : ''}>
             <span>Lock strictly to this model/server (turn off automatic overflow backup)</span>
           </label>

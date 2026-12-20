@@ -2269,7 +2269,8 @@ class BlackWarrantApp {
             baseUrl: String(fd.get('baseUrl') || '').trim(),
             model: String(fd.get('model') || '').trim(),
             openrouterCustomModel: String(fd.get('openrouterCustomModel') || '').trim(),
-            strictEndpoint: Boolean(fd.get('strictEndpoint'))
+            matureDialogue: Boolean(fd.get('matureDialogue')),
+          strictEndpoint: Boolean(fd.get('strictEndpoint'))
           };
           if (typedKey) payload.apiKey = typedKey;
           saveAIEngineSettings(payload);
@@ -3109,6 +3110,7 @@ class BlackWarrantApp {
           baseUrl: String(fd.get('baseUrl') || '').trim(),
           model: String(fd.get('model') || '').trim(),
           openrouterCustomModel: String(fd.get('openrouterCustomModel') || '').trim(),
+          matureDialogue: Boolean(fd.get('matureDialogue')),
           strictEndpoint: Boolean(fd.get('strictEndpoint'))
         };
         if (typedKey) payload.apiKey = typedKey;
@@ -3983,7 +3985,7 @@ class BlackWarrantApp {
       const hasAnyDelta = Object.values(deltaObj).some(v => v !== 0);
       this.parleyBridgeState.lastDelta = hasAnyDelta ? { ...deltaObj, stance: this.activeStance } : null;
       this.parleyTranscript.push({
-        speaker: this.activeParley?.character?.name || 'Envoy',
+        speaker: res.narration ? 'Narrator' : (this.activeParley?.character?.name || 'Envoy'),
         text: res.reply,
         emotion: res.emotionalState || { primary: res.toneTag || 'measured', intensity: 0.6 },
         variants: [res.reply],

@@ -482,6 +482,7 @@ export function buildStructuredDialoguePrompts(packet = {}) {
     'ANTI-LOOP RULE: Never repeat phrasing, sentence structures, or opening actions already present in your recent turns above. Move the conversation and dramatic stakes forward every turn.',
     'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain (closed 565 km frontier, 1,000 sworn Black Banner, 200 central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. Never volunteer Lord Cassian\'s Veiled Court collusion unless directly confronted with evidence.',
     relationshipNote,
+    packet.matureDialogue === false ? 'Keep intimacy non-explicit.' : 'Adult consensual intimacy may be described in character. Respect age, kinship, consent and provider rules.' ,
     'CHARACTER CANON: ' + JSON.stringify(buildDialogueIdentity(speaker)),
     packet.scene ? 'CURRENT DIALOGUE SCENE: ' + JSON.stringify(packet.scene) : '',
     packet.requestedRoom ? 'Requested room: ' + packet.requestedRoom + '. Return scene_update with this room and your decision if applicable.' : '',
@@ -540,7 +541,7 @@ export function buildStructuredDialoguePrompts(packet = {}) {
         '- COMMISSION_CHANCERY_INQUIRY: { targetId: "<polityId|npcId>", subject: "<short audit subject>", costSM: 250 }'
       ].join('\n');
     })(),
-    'Return ONLY valid JSON (no prose outside JSON) with keys: reply_text (string), emotional_state ({primary, intensity}), hidden_thought (string), conversational_intent (string), relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]), boundary_decision (accepted, declined, or undecided for a specific intimacy request), scene_update ({room, decision}) only for an explicitly requested room transition; decision is accepted or declined. Do not infer completed actions from requests.'
+    'Return ONLY valid JSON (no prose outside JSON) with keys: reply_text (string), emotional_state ({primary, intensity}), hidden_thought (string), conversational_intent (string), relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]), physical_action (optional {kind: posture|pickup|putdown, object, posture}, only for an action by the speaker involving a listed object or posture), boundary_decision (accepted, declined, or undecided for a specific intimacy request), scene_update ({room, decision}) only for an explicitly requested room transition; decision is accepted or declined. Do not infer completed actions from requests.'
   ].filter(Boolean).join('\n');
 
   return { system, user, historyMessages };
@@ -623,6 +624,7 @@ const GEMINI_RESPONSE_SCHEMA = {
         }
       }
     },
+    physical_action: { type: 'OBJECT', properties: { kind: { type: 'STRING' }, object: { type: 'STRING' }, posture: { type: 'STRING' } } },
     boundary_decision: { type: 'STRING' },
     scene_update: { type: 'OBJECT', properties: { room: { type: 'STRING' }, decision: { type: 'STRING' } } },
     follow_up_hooks: { type: 'ARRAY', items: { type: 'STRING' } }
@@ -663,6 +665,7 @@ function normalizeStructuredReply(rawObj, fallbackSpeakerId, providerMode, provi
     conversational_intent: String(obj.conversational_intent || 'dialogue'),
     scene_update: obj.scene_update || null,
     boundary_decision: obj.boundary_decision || null,
+    physical_action: obj.physical_action || null,
     relationship_deltas: deltas,
     memory_writes: memWrites,
     proposed_actions: Array.isArray(obj.proposed_actions) ? obj.proposed_actions.slice(0, 3) : [],
@@ -1008,7 +1011,7 @@ export async function queryProvidersWithFailover(packet = {}, requestedModel = n
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: system }] },
-            contents: [{ role: 'user', parts: [{ text: user }] }],
+            contents: [...historyMessages.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), { role: 'user', parts: [{ text: user }] }],
             generationConfig: {
               maxOutputTokens: 1200,
               temperature: 0.78,
