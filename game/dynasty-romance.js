@@ -404,31 +404,45 @@ export function draftMarriageContract(simOrState, candidateId, terms = {}) {
     return { ok: false, message: `A signed dynastic contract with ${check.candidate.name} is already on the register.` };
   }
 
-  const dowrySM = Math.max(1500, Math.min(8000, Number(terms.dowrySM) || check.candidate.dowrySM || 3500));
-  const grainCharterT = Math.max(0, Math.min(250, Number(terms.grainCharterT) || 120));
+  const isTwoHearths = candidateId === 'mirelle_ashcombe';
+  const dowrySM = isTwoHearths
+    ? Math.max(0, Math.min(8000, Number(terms.dowrySM) || 0))
+    : Math.max(1500, Math.min(8000, Number(terms.dowrySM) || check.candidate.dowrySM || 3500));
+  const grainCharterT = isTwoHearths
+    ? Math.max(0, Math.min(250, Number(terms.grainCharterT) || 0))
+    : Math.max(0, Math.min(250, Number(terms.grainCharterT) || 120));
+  const proposedDay = (simState.meta?.totalDaysElapsed || 0) + 1;
   const contract = {
-    id: `contract_${candidateId}_${(simState.meta?.totalDaysElapsed || 0) + 1}`,
+    id: `contract_${candidateId}_${proposedDay}`,
     candidateId,
     candidateName: check.candidate.name,
     polityId: check.candidate.polityId,
     dowrySM,
     grainCharterT,
-    termsSummary: `+${dowrySM.toLocaleString()} SM Dowry · +${grainCharterT} t Grain`,
-    status: 'ratified',
-    signedDay: (simState.meta?.totalDaysElapsed || 0) + 1
+    termsSummary: isTwoHearths
+      ? `Proposed terms · ${dowrySM.toLocaleString()} SM · ${grainCharterT} t grain · separate signatures required`
+      : `+${dowrySM.toLocaleString()} SM Dowry · +${grainCharterT} t Grain`,
+    status: isTwoHearths ? 'drafted' : 'ratified',
+    draftedDay: proposedDay,
+    signedDay: isTwoHearths ? null : proposedDay,
+    ...(isTwoHearths ? { signatures: { eldar_garamov: false, aliya_jamiyeva: false, mirelle_ashcombe: false } } : {})
   };
   dyn.marriageContracts.push(contract);
-  simState.economy.treasurySM += dowrySM;
-  simState.economy.grainStoresT = Math.min(
-    simState.economy.grainCapacityT,
-    simState.economy.grainStoresT + grainCharterT
-  );
-  simState.morality.legality = Math.min(100, simState.morality.legality + 5);
+  if (!isTwoHearths) {
+    simState.economy.treasurySM += dowrySM;
+    simState.economy.grainStoresT = Math.min(
+      simState.economy.grainCapacityT,
+      simState.economy.grainStoresT + grainCharterT
+    );
+    simState.morality.legality = Math.min(100, simState.morality.legality + 5);
+  }
 
   return {
     ok: true,
     contract,
-    message: `Ratified consenting-adult dynastic charter with ${check.candidate.name} (+${dowrySM.toLocaleString()} SM dowry, +${grainCharterT} t grain charter).`
+    message: isTwoHearths
+      ? `Drafted a proposed marriage contract with ${check.candidate.name}. No dowry, grain or authority is transferred; Eldar, Aliya and Mirelle must separately accept the final terms.`
+      : `Ratified consenting-adult dynastic charter with ${check.candidate.name} (+${dowrySM.toLocaleString()} SM dowry, +${grainCharterT} t grain charter).`
   };
 }
 
