@@ -15,6 +15,14 @@ import { getAuthoritativeCharacter, ALL_COGNITIVE_NPCS } from '../game/npc-dossi
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
 import { mapDeepReachTacticalSpec } from '../game/tactical-battle.js';
 
+test('the Deep Reach is a lawful subsurface service, not a criminal underworld', () => {
+  assert.equal(KORVIN_VARGA_CHARACTER.role, 'subsurface_steward');
+  assert.equal(KORVIN_VARGA_CHARACTER.title, 'The Frost-Ledger · Steward of the Deep Reach');
+  const source = JSON.stringify({ character: KORVIN_VARGA_CHARACTER });
+  assert.doesNotMatch(source.toLowerCase(), /criminal|smuggl|assassin/);
+  assert.ok(DEEP_REACH_LAYERS.some(layer => /water|engineering|service|works/i.test(layer.purpose)));
+});
+
 test('five strata total 91,200 km² network-equivalent without surface expansion', () => {
   assert.equal(DEEP_REACH_LAYERS.length, 5);
   assert.equal(DEEP_REACH_LAYERS.reduce((sum, layer) => sum + layer.areaEquivalentKm2, 0), 91_200);
@@ -110,7 +118,7 @@ test('Korvin Varga uses the supplied Frost-Ledger JPG in his live Deep Reach pro
 
 test('Korvin resolves through supplemental character, cognitive memory and literary profile systems', () => {
   assert.equal(KORVIN_VARGA_CHARACTER.name, 'Korvin Varga');
-  assert.equal(KORVIN_VARGA_CHARACTER.title, 'The Frost-Ledger · Underworld Sovereign of the Deep Reach');
+  assert.equal(KORVIN_VARGA_CHARACTER.title, 'The Frost-Ledger · Steward of the Deep Reach');
   assert.ok(!ALL_COGNITIVE_NPCS.some(character => character.id === 'korvin_varga'));
   assert.equal(ALL_COGNITIVE_NPCS.length, 119);
   assert.equal(getAuthoritativeCharacter('korvin_varga').name, 'Korvin Varga');
