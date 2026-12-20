@@ -33,7 +33,7 @@ The following boundaries govern every scene:
 
 
 ### Controlling viewpoint: Mara Venn
-### Location: Blackthorne Ward
+### Location: Redmill Market
 
 The brass weight had a shallow dent beside its maker's mark. Mara had noticed it before the first cart reached the stall, and she had set it aside rather than let a busy morning decide its history for her.
 
@@ -80,7 +80,7 @@ He folded the receipt carefully. Mara placed the dented weight back in its tray,
 
 
 ### Controlling viewpoint: Rellan Quist
-### Location: Frostgate Exchange Yard
+### Location: Blackfen
 
 Rellan kept the lamp low over the contract because the man opposite him had brought a copy with three different hands in the margin.
 
