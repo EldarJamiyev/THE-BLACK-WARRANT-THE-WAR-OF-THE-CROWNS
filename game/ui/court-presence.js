@@ -57,8 +57,8 @@ function deepReachCard(person,section) {
 }
 function renderSubgroup(section,group,variant) {
   const deep = variant === 'deep-reach';
-  const heading = deep ? 'dr-court-band-head' : 'artisan-court-band-head';
-  const grid = deep ? 'dr-court-grid' : 'artisan-court-grid';
+  const heading = 'artisan-court-band-head';
+  const grid = 'artisan-court-grid';
   const card = deep ? deepReachCard : settlementCard;
   const content = '<div class="' + heading + '"><span>' + esc(group.title) + '</span><em>' + group.people.length + '</em></div>'
     + '<div class="' + grid + '">' + group.people.map(person => card(person,section)).join('') + '</div>';
@@ -68,7 +68,7 @@ function renderSubgroup(section,group,variant) {
   if (!deep && group.id === 'supplemental-figures') {
     return '<section class="artisan-court-storycard-only" data-storycard-only-section="true" data-court-subgroup>' + content + '</section>';
   }
-  return '<div class="' + (deep ? 'dr-court-subgroup' : 'artisan-court-subgroup') + '" data-court-subgroup>' + content + '</div>';
+  return '<div class="artisan-court-subgroup" data-court-subgroup>' + content + '</div>';
 }
 export function renderCourtPresenceHTML(presence = {},options = {}) {
   const variant = options.variant || 'settlement-hub';
@@ -78,16 +78,16 @@ export function renderCourtPresenceHTML(presence = {},options = {}) {
     ? '<p class="dr-muted">No named figures are currently stationed here.</p>'
     : '<div class="intel-empty" style="margin:10px">No named figures are currently stationed inside ' + esc(options.locationName || 'this location') + '.</div>';
   const rows = sections.map(section => {
-    const wrapper = deep ? 'dr-court-section' : 'artisan-court-section';
-    const summary = deep ? 'dr-court-section-head' : 'artisan-court-section-head';
+    const wrapper = 'artisan-court-section';
+    const summary = 'artisan-court-section-head';
     return '<details class="' + wrapper + (section.variant === 'hero' ? ' is-hero-section' : '')
       + (section.variant === 'compact' ? ' is-compact-section' : '') + '" data-court-section data-court-category="' + esc(section.category)
       + '" data-court-section-id="' + esc(section.id) + '"' + (section.defaultOpen ? ' open' : '') + '>'
       + '<summary class="' + summary + '"><span>' + esc(section.title) + '</span><em>' + section.count + '</em></summary>'
-      + '<div class="' + (deep ? 'dr-court-section-body' : 'artisan-court-section-body') + '">'
+      + '<div class="artisan-court-section-body">'
       + section.subgroups.map(group => renderSubgroup(section,group,variant)).join('') + '</div></details>';
   }).join('');
-  return '<div class="' + (deep ? 'dr-court-presence' : 'artisan-court-presence') + '" data-court-root data-active-court-filter="all">'
+  return '<div class="artisan-court-presence' + (deep ? ' dr-court-presence' : '') + '" data-court-root data-active-court-filter="all">'
     + renderToolbar() + '<div class="' + (deep ? 'dr-court-sections' : 'artisan-court-sections') + '">' + rows + '</div>'
     + '<p class="' + (deep ? 'dr-muted' : 'intel-note') + ' court-filter-empty" data-court-empty hidden>No figures match this search or filter.</p></div>';
 }

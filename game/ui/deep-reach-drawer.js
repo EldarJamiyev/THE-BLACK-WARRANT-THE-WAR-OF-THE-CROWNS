@@ -17,7 +17,7 @@ export function renderDeepReachDrawerHTML(sim) {
   const korvinPortrait = getCharacterPortraitMarkup(KORVIN_VARGA_CHARACTER, 'portrait-dossier');
   const courtPresence = selectSettlementPresence(sim, 'deep_reach');
   const courtFiguresHtml = renderCourtPresenceHTML(courtPresence, { variant: 'deep-reach', locationName: 'Deep Reach' });
-.map((layer, index) => `
+  const layerRows = state.layers.map((layer, index) => `
     <div class="dr-layer">
       <div class="dr-layer-head"><b>${esc(layer.name)}</b><span>${pct(layer.surveyPct)}% surveyed</span></div>
       <div class="dr-track"><i style="width:${pct(layer.surveyPct)}%"></i></div>
