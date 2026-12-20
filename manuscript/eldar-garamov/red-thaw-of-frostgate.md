@@ -68,7 +68,7 @@ The Domain’s defenders evacuated surviving households from the exposed parts o
 
 When the three-day northern storm arrived, the vanguard was committed beyond the easiest point of withdrawal. Snow, ice and constricted roads prevented the foreign host from concentrating all its strength in one place. Frostgate Citadel’s established gateworks, the prepared defensive positions and controlled obstacles slowed the vanguard. The defenders did not claim that the mountain was impassable. They made each further movement costly and kept the rear formations from supporting the leading troops as quickly as their commanders expected.
 
-### V. The Frost-Ledger
+### V. The Frost-Ledger Closure
 
 Korvin Varga did not offer Eldar a secret tunnel beneath the Citadel. The Deep Reach had no registered entrance inside the surveyed Domain, and Korvin did not pretend to possess a complete map of the northern underworks.
 
@@ -94,11 +94,11 @@ Eldar directed the wider battle and moved where the command situation required h
 
 ### VII. The Former King
 
-The foreign King remained with the surviving command. As the vanguard’s position collapsed, the former King tried to withdraw with his household knights. Eldar’s force reached him before he could leave the field.
+The former King remained with the surviving command. As the vanguard’s position collapsed, the former King tried to withdraw with his household knights. Eldar’s force reached him before he could leave the field.
 
-Eldar offered him the opportunity to surrender and answer for Whitebarrow and Gatewatch. the former King refused. He claimed that royal authority made the invasion lawful and that the Compact was a local instrument that could be brushed aside by a stronger Crown. He offered ransom and concessions. Eldar rejected the premise that the dead could be compensated by another transfer of mining rights.
+Eldar offered him the opportunity to surrender and answer for Whitebarrow and Gatewatch. The former King refused. He claimed that royal authority made the invasion lawful and that the Compact was a local instrument that could be brushed aside by a stronger Crown. He offered ransom and concessions. Eldar rejected the premise that the dead could be compensated by another transfer of mining rights.
 
-the former King attacked while still armed and resisting capture. Eldar met him in single combat and killed him. The death occurred during active resistance; Eldar did not execute a surrendered prisoner. The surviving witnesses recorded the exchange:
+The former King attacked while still armed and resisting capture. Eldar met him in single combat and killed him. The death occurred during active resistance; Eldar did not execute a surrendered prisoner. The surviving witnesses recorded the exchange:
 
 “You burned the Compact at Whitebarrow. Now answer the Warrant.”
 
@@ -106,7 +106,7 @@ The royal standard fell with the former King. The title that followed Eldar acro
 
 ### VIII. The surrender and the count
 
-the former King’s death did not end the fighting at once. Some formations continued to resist; others no longer had reliable orders or a workable route of retreat. The storm, damaged transport and the collapse of the forward command made an organized withdrawal increasingly difficult. The remaining officers were given clear surrender terms through authenticated channels. The Domain’s defenders did not treat every soldier as a murderer because he had served in the coalition.
+The former King’s death did not end the fighting at once. Some formations continued to resist; others no longer had reliable orders or a workable route of retreat. The storm, damaged transport and the collapse of the forward command made an organized withdrawal increasingly difficult. The remaining officers were given clear surrender terms through authenticated channels. The Domain’s defenders did not treat every soldier as a murderer because he had served in the coalition.
 
 The provisional theatre return estimates 5,200 enemy dead across the full operation, including the fighting and failed withdrawal, and 8,800 who surrendered. The estimate reconciles to the original 14,000-person invading coalition; it is an operational return, not a completed named-roll or custody-roll audit. It is not the result of one assault in one gorge. Some surrendered personnel may themselves have been wounded, but no separate enemy-wounded total is established. Surrendered personnel were disarmed, registered and separated according to status. The wounded received care. Officers credibly implicated in the atrocities were held for investigation; ordinary soldiers were not condemned without evidence.
 
@@ -122,7 +122,7 @@ When the result was known, Rovan issued a proclamation condemning the invasion a
 
 The two authorities exchanged formal notices through the Frostgate Outer Hall. Rovan’s delegation was received outside the closed frontier. The Crown accepted that military occupation could not create lawful ownership, that the Domain’s mining and internal administrative rights remained under its established jurisdiction, and that the Black Banner answered only to Eldar.
 
-The Whitebarrow and Gatewatch restitution was recorded separately from ordinary Domain taxation and mineral revenue. The defeated Lesser Crown’s surviving royal administration accepted the obligation through the post-war settlement; the contribution did not come from Rovan’s Garam treasury and was not a purchase of authority over the Domain. The funds were assigned to household rebuilding, the granary, seed, tools, medical care and the restoration of local livelihoods. No successor, new ruler or dynastic outcome is established here, and no payment converted the damaged villages into imperial property.
+Restitution for Whitebarrow and Gatewatch was to be assessed against the surviving administrations of the participating allied Lesser Crown contingents under the Whitebarrow Proceedings. The obligation was recorded separately from ordinary Domain taxation and mineral revenue; it did not come from Rovan’s Garam treasury and was not a purchase of authority over the Domain. The funds were assigned to household rebuilding, the granary, seed, tools, medical care and the restoration of local livelihoods. No successor, new ruler or dynastic outcome is established here, and no payment converted the damaged villages into imperial property.
 
 The Whitebarrow Proceedings distinguished the responsibility of the sovereign who ordered the invasion from that of commanders who planned or carried out the atrocities. Individual soldiers were not treated as collectively guilty without evidence. The dead could not be restored by a judgment, but the record would not be falsified to make the Crown’s shame easier to bear.
 
