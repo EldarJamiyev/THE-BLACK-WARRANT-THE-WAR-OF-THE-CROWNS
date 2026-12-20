@@ -8,7 +8,7 @@ import { renderWorldChronicleDrawerHTML } from '../game/ui/world-chronicle.js';
 import { renderChronicleBookModalHTML } from '../game/ui-book-reader.js';
 import { CHRONICLE_BOOK_CHAPTERS, HISTORICAL_MILESTONES_CODEX } from '../game/chronicle-book.js';
 import { StoryCardBridge } from '../game/story-card-bridge.js';
-import { ELDAR_VALUED_PEOPLE, ELDAR_ENEMIES_AND_RIVALS } from '../game/eldar-sovereign-canon.js';
+import { ELDAR_BIOGRAPHICAL_CHRONOLOGY, ELDAR_VALUED_PEOPLE, ELDAR_ENEMIES_AND_RIVALS } from '../game/eldar-sovereign-canon.js';
 import {
   DILEMMA_EVENTS,
   pickNextTriggeredDilemma
@@ -51,9 +51,17 @@ test('Red Thaw is a completed historical campaign, fully searchable and visible 
   assert.equal(record.outcome.blackBannerKilled, 34);
   assert.equal(record.outcome.blackBannerWounded, 71);
   assert.equal(record.outcome.domainDefendersKilled, 48);
+  assert.deepEqual(record.domainDefenderComposition, { total: 400, wardensAndBoundaryPatrols: 270, fortGarrison: 130 });
+  assert.equal(record.domainDefenderComposition.wardensAndBoundaryPatrols + record.domainDefenderComposition.fortGarrison, record.domainDefenderComposition.total);
   assert.equal(record.outcome.domainWounded, null);
   assert.equal(record.outcome.civilianCasualties, null);
   assert.equal(HISTORICAL_CAMPAIGN_REGISTER.length, 1);
+  const lifetime = ELDAR_BIOGRAPHICAL_CHRONOLOGY;
+  const age24 = lifetime.findIndex(event => event.id === 'widows_notch');
+  const age25 = lifetime.findIndex(event => event.id === 'red_thaw_frostgate');
+  const age26 = lifetime.findIndex(event => event.id === 'unforgiven_mistake');
+  assert.ok(age24 >= 0 && age24 < age25 && age25 < age26, 'Red Thaw must sit between the age-24 and age-26 events');
+  assert.equal(lifetime[age25].age, 25);
   assert.equal(WAR_CAMPAIGN_CATALOG[record.id], undefined,
     'a completed age-25 war must not become a redeclarable Day 1 campaign');
 
@@ -90,6 +98,7 @@ test('Red Thaw is a completed historical campaign, fully searchable and visible 
   assert.ok(chronicleHTML.includes('Pre-Campaign Historical Conflicts'));
   assert.ok(chronicleHTML.includes('5,200 invaders killed'));
   assert.ok(chronicleHTML.includes('8,800 surrendered'));
+  assert.ok(chronicleHTML.includes('270 Wardens/boundary patrols + 130 fort-garrison personnel (400 total)'));
   assert.ok(chronicleHTML.includes('not active wars') || chronicleHTML.includes('Not active wars'));
 });
 
