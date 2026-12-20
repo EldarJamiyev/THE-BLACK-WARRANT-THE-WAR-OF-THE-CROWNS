@@ -96,7 +96,7 @@ test('all thirty-four authored arcs have three ordered stages with branch-specif
 
 test('Toğrul restraint arc is a live three-stage chain with persistent loyalty and explicit command limits', () => {
   const chain = AUTHORED_STORY_ARCS.find(item => item.id === 'togrul_restraint_order');
-  assert.ok(chain, 'Toğrul's original restraint journey must remain registered');
+  assert.ok(chain, "Toğrul's original restraint journey must remain registered");
   assert.equal(chain.stages.length, 3);
 
   const stages = chain.stages.map(id => DILEMMA_EVENTS.find(event => event.id === id));
