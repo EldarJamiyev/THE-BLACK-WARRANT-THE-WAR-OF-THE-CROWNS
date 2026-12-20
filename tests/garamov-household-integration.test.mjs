@@ -197,30 +197,46 @@ test('Darian family canon, supervised training and marriage guardrails remain co
     dynasty: createInitialDynastyState(),
     meta: { totalDaysElapsed: 0 },
     economy: { treasurySM: 20000, grainStoresT: 500, grainCapacityT: 1000 },
-    morality: { legality: 50 }
+    morality: { legality: 50 },
+    politics: { highCourtCases: [] }
   };
   assert.equal(draftMarriageContract(state, 'mirelle_ashcombe').ok, false, 'Mirelle cannot be contracted before the Articles are ratified');
   assert.equal(recordTwoHearthsStateNecessity(state, 'A documented public-security and grain-corridor necessity for a negotiated Blackfen settlement.').ok, true);
   assert.equal(recordTwoHearthsConsent(state, 'aliya_jamiyeva', true, 'I have reviewed the proposed settlement and its safeguards.').ok, true);
   assert.equal(recordTwoHearthsConsent(state, 'mirelle_ashcombe', true, 'I agree to continue negotiations on these stated terms.').ok, true);
   assert.equal(state.dynasty.articlesOfTwoHearths.status, 'awaiting_high_court');
-  assert.equal(registerTwoHearthsArticles(state, { docketId: 'HC-GAR-0001', courtDecision: 'ratified' }).ok, true);
-  const drafted = draftMarriageContract(state, 'mirelle_ashcombe');
+  assert.equal(registerTwoHearthsArticles(state, { docketId: 'HC-GAR-0001' }).ok, true);
+  assert.equal(state.dynasty.articlesOfTwoHearths.status, 'awaiting_high_court', 'filing a petition must not equal a judicial ratification');
+  assert.equal(state.dynasty.articlesOfTwoHearths.highCourt.status, 'submitted');
+  const docketCase = state.politics.highCourtCases.find(kase => kase.id === 'case_two_hearths_articles');
+  assert.ok(docketCase);
+  assert.equal(docketCase.resolved, false);
+  assert.equal(draftMarriageContract(state, 'mirelle_ashcombe').ok, false, 'a pending petition cannot authorize a contract');
+
+  const courtSim = new GameSimulation();
+  courtSim.state.dynasty = state.dynasty;
+  courtSim.state.politics.highCourtCases = state.politics.highCourtCases;
+  courtSim.state.economy = { ...courtSim.state.economy, treasurySM: state.economy.treasurySM, grainStoresT: state.economy.grainStoresT, grainCapacityT: state.economy.grainCapacityT };
+  courtSim.enqueueCommand({ type: 'RESOLVE_COURT_CASE', caseId: docketCase.id, choiceId: 'ratify_two_hearths_articles' });
+  courtSim.flushCommandQueue();
+  assert.equal(courtSim.state.dynasty.articlesOfTwoHearths.status, 'ratified', 'only the High Court ruling can ratify the Articles');
+  const marriageState = courtSim.state;
+  const drafted = draftMarriageContract(marriageState, 'mirelle_ashcombe');
   assert.equal(drafted.ok, true);
   assert.equal(drafted.contract.status, 'drafted');
   assert.equal(drafted.contract.dowrySM, 0);
   assert.equal(drafted.contract.grainCharterT, 0);
-  assert.equal(state.economy.treasurySM, 20000, 'a draft cannot create or transfer a dowry');
-  assert.equal(state.economy.grainStoresT, 500, 'a draft cannot transfer grain');
-  assert.equal(solemnizeTwoHearthsMarriage(state).ok, false, 'a draft cannot be treated as a completed contract');
-  assert.equal(ratifyTwoHearthsMarriageContract(state, {
+  assert.equal(marriageState.economy.treasurySM, 20000, 'a draft cannot create or transfer a dowry');
+  assert.equal(marriageState.economy.grainStoresT, 500, 'a draft cannot transfer grain');
+  assert.equal(solemnizeTwoHearthsMarriage(marriageState).ok, false, 'a draft cannot be treated as a completed contract');
+  assert.equal(ratifyTwoHearthsMarriageContract(marriageState, {
     contractId: drafted.contract.id,
     signatures: { eldar_garamov: true, aliya_jamiyeva: true, mirelle_ashcombe: true }
   }).ok, true);
-  assert.equal(solemnizeTwoHearthsMarriage(state).ok, true);
-  assert.deepEqual(state.dynasty.spouseIds, ['aliya_jamiyeva', 'mirelle_ashcombe']);
-  assert.equal(state.dynasty.spouseId, 'aliya_jamiyeva', 'Aliya remains the established primary wife');
-  assert.equal(state.dynasty.articlesOfTwoHearths.status, 'solemnized');
+  assert.equal(solemnizeTwoHearthsMarriage(marriageState).ok, true);
+  assert.deepEqual(marriageState.dynasty.spouseIds, ['aliya_jamiyeva', 'mirelle_ashcombe']);
+  assert.equal(marriageState.dynasty.spouseId, 'aliya_jamiyeva', 'Aliya remains the established primary wife');
+  assert.equal(marriageState.dynasty.articlesOfTwoHearths.status, 'solemnized');
 
   const trainingState = { dynasty: createInitialDynastyState() };
   const lesson = recordDarianTrainingSession(trainingState, 'roguery_knowledge', 3);
@@ -256,9 +272,17 @@ test('Dynasty drawer renders live Two Hearths and Darian gameplay controls throu
   html = renderDrawerContent('dynasty', sim);
   assert.match(html, /data-action="register-two-hearths-articles"/);
 
-  assert.equal(registerTwoHearthsArticles(sim, { docketId: 'HC-GAR-0002', courtDecision: 'ratified' }).ok, true);
+  assert.equal(registerTwoHearthsArticles(sim, { docketId: 'HC-GAR-0002' }).ok, true);
+  assert.equal(sim.state.dynasty.articlesOfTwoHearths.status, 'awaiting_high_court');
+  assert.equal(draftMarriageContract(sim, 'mirelle_ashcombe').ok, false, 'a filed petition is not a court ruling');
   html = renderDrawerContent('dynasty', sim);
   assert.match(html, /HC-GAR-0002/);
+  assert.match(html, /Await the Court’s recorded ruling/);
+
+  sim.enqueueCommand({ type: 'RESOLVE_COURT_CASE', caseId: 'case_two_hearths_articles', choiceId: 'ratify_two_hearths_articles' });
+  sim.flushCommandQueue();
+  assert.equal(sim.state.dynasty.articlesOfTwoHearths.status, 'ratified');
+  html = renderDrawerContent('dynasty', sim);
   assert.match(html, /Draft Mirelle Contract · No Transfer/);
 
   const draft = draftMarriageContract(sim, 'mirelle_ashcombe');
