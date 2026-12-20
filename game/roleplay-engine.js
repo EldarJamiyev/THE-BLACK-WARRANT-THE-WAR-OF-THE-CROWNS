@@ -39,7 +39,7 @@ export const ROLEPLAY_STANCES = [
   { id: 'private_candor', label: 'Private Candor', desc: 'Set aside court protocol to test personal motive and trust.' }
 ];
 
-const OPENING_PROSE = {
+export const OPENING_PROSE = {
   aliya_jamiyeva: {
     scene: 'The High Ledger Room above Blackthorne Ward smells of cedar ink and hearth peat. Grand Duchess Aliya sets aside the Goldmere grain weighbills as you step from the snow-dusted parapet.',
     speech: '"Our granaries hold nineteen hundred tonnes, Eldar—enough for sixteen weeks at full ration, not a full northern winter. Before you answer any seal from Valedorn, tell me how we keep Frostgate Exchange Yard moving."'
