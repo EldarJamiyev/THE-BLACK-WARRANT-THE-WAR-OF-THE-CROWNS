@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
 import { REGIONAL_LEADERS_12 } from '../game/npc-dossiers.js';
 import assert from 'node:assert/strict';
@@ -144,6 +144,11 @@ test('all 137 canonical and regional characters render their full biography and 
     assert.match(html, /data-testid="dossier-expanded-literary-record"/, 'missing structured literary details: ' + character.id);
     assert.match(html, /data-testid="dossier-manuscript-index"/, 'missing manuscript archive: ' + character.id);
     assert.ok(html.includes(profile.expandedJourney.document), 'missing individual journey document: ' + character.id);
+    const linkedPaths = [...html.matchAll(/data-path="([^"]+)"/g)].map(match => match[1]);
+    assert.ok(linkedPaths.length > 0, 'no readable source chapters linked: ' + character.id);
+    for (const sourcePath of linkedPaths) {
+      assert.ok(existsSync(sourcePath), 'dossier links to a missing manuscript: ' + character.id + ' → ' + sourcePath);
+    }
   }
 });
 
@@ -165,6 +170,7 @@ test('Eldar and Korvin dossiers link their authoritative life and Deep Reach rec
   assert.match(korvin, /data-character-id="korvin_varga"/);
   assert.ok(korvin.includes('docs/DEEP_REACH_EXPANSION.md'));
   assert.ok(korvin.includes('manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md'));
+  assert.ok(existsSync('docs/DEEP_REACH_EXPANSION.md'));
   assert.match(korvin, /data-testid="dossier-biographical-narrative"/);
 });
 
