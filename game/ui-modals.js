@@ -689,7 +689,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
               ${esc(character.toneTag || 'Compact Envoy')} · ${Math.round(character.pitchHz || 130)} Hz
               ${isSpeakingNow ? '<span class="voice-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}
             </span>
-            <span class="artisan-ai-mode-badge" data-testid="ai-mode-badge" title="Current Parley AI mode" aria-label="Parley AI mode: ${esc(modeBadge.replace(/_/g, ' '))}">${esc(modeBadge.replace(/_/g, ' '))}</span>
+            <span class="artisan-ai-mode-badge" data-testid="ai-mode-badge" title="Current Parley AI mode" aria-label="Parley AI mode: ${esc(modeBadge.replace('_', ' '))}">${esc(modeBadge.replace('_', ' '))}</span>
           </div>
         </div>
         <div>
