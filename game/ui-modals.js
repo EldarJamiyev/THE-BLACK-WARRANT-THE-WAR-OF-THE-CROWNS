@@ -531,7 +531,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           </div>
           ${(() => {
             const renderCourtCard = (p, isMemorial = false) => `
-              <article class="artisan-court-card" data-character-id="${esc(p.id)}" data-presence-status="${esc(p.presenceStatus || 'present')}">
+              <article class="artisan-court-card" data-character-id="${esc(p.id)}" data-presence-status="${esc(p.presenceStatus || 'present')}" data-storycard-only="${p.storyCardOnly ? 'true' : 'false'}">
                 <div class="artisan-court-portrait">
                   ${getCharacterPortraitMarkup(p, 'portrait-img')}
                   <span class="artisan-presence-badge status-${esc(p.presenceStatus || 'present')}">${esc(p.presenceLabel || 'Present')}</span>
@@ -542,14 +542,14 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
                   ${p.transitDetail ? `<div class="artisan-court-activity">${esc(p.transitDetail)}</div>` : (p.currentActivity ? `<div class="artisan-court-activity" title="${esc(p.currentActivity)}">${esc(String(p.currentActivity).slice(0, 52))}${String(p.currentActivity).length > 52 ? '…' : ''}</div>` : '')}
                 </div>
                 <div class="artisan-court-actions">
-                  <button type="button" class="cmd-btn" data-action="open-dossier" data-id="${esc(p.id)}" data-presence-source="settlement-hub">Dossier</button>
+                  <button type="button" class="cmd-btn" data-action="open-dossier" data-id="${esc(p.id)}" data-presence-source="settlement-hub">${p.storyCardOnly ? 'Story Card' : 'Dossier'}</button>
                   ${isMemorial
                     ? `<button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="history">Annals</button>`
-                    : (p.presenceStatus === 'in_transit' && p.locationId
+                    : (p.storyCardOnly ? '' : (p.presenceStatus === 'in_transit' && p.locationId
                       ? `<button type="button" class="cmd-btn" data-action="focus-location" data-id="${esc(p.locationId)}">Locate</button>`
                       : (p.id !== 'eldar_garamov'
                         ? `<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(p.id)}" data-presence-source="settlement-hub">Parley</button>`
-                        : `<button type="button" class="cmd-btn gold" data-action="open-war-council">Council</button>`))}
+                        : `<button type="button" class="cmd-btn gold" data-action="open-war-council">Council</button>`)))}
                 </div>
               </article>
             `;
@@ -572,8 +572,12 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
                   <div class="artisan-court-grid">${members.map(person => renderCourtCard(person)).join('')}</div>
                 </section>`;
               }).join('');
-              const ungroupedOfficers = presence.officersAndCourt.filter(person => !groupedMemberIds.has(person.id));
-              sections.push(`<div class="artisan-court-band-head"><span>Officers, Counsel &amp; Wardens</span><em>${presence.officersAndCourt.length}</em></div>${groupSections}${ungroupedOfficers.length ? `<div class="artisan-court-grid">${ungroupedOfficers.map(person => renderCourtCard(person)).join('')}</div>` : ''}`);
+              const storyCardFigures = presence.officersAndCourt.filter(person => person.storyCardOnly);
+              const storyCardSection = storyCardFigures.length
+                ? `<section class="artisan-court-storycard-only" data-storycard-only-section="true"><div class="artisan-court-band-head"><span>Supplemental Story Cards</span><em>${storyCardFigures.length}</em></div><div class="artisan-court-grid">${storyCardFigures.map(person => renderCourtCard(person)).join('')}</div></section>`
+                : '';
+              const ungroupedOfficers = presence.officersAndCourt.filter(person => !groupedMemberIds.has(person.id) && !person.storyCardOnly);
+              sections.push(`<div class="artisan-court-band-head"><span>Officers, Counsel &amp; Wardens</span><em>${presence.officersAndCourt.length}</em></div>${groupSections}${storyCardSection}${ungroupedOfficers.length ? `<div class="artisan-court-grid">${ungroupedOfficers.map(person => renderCourtCard(person)).join('')}</div>` : ''}`);
             }
             if (presence.visiting.length) {
               sections.push(`<div class="artisan-court-band-head"><span>Visiting Envoys &amp; Guests</span><em>${presence.visiting.length}</em></div><div class="artisan-court-grid">${presence.visiting.map(p => renderCourtCard(p)).join('')}</div>`);
