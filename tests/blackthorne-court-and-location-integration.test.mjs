@@ -50,6 +50,7 @@ import { classifyCourtFigure } from '../game/court-presentation.js';
 
 const EXPECTED_IDS = Object.freeze([
   'eveline_rosenthal',
+  'darian_garamov',
   'malcolm_greymark',
   'hugh_fenmere',
   'alistair_penrose',
@@ -71,6 +72,7 @@ const EXPECTED_IDS = Object.freeze([
 
 const PORTRAIT_ART_BY_ID = Object.freeze({
   "eveline_rosenthal": "assets/art/characters/LADY EVELINE ROSENTHAL — “THE SILVER ENVOY · PRINCIPAL ENVOY OF HOUSE GARAMOV”.jpg",
+  "darian_garamov": "assets/character-portraits/darian_garamov.svg",
   "malcolm_greymark": "assets/art/characters/SER MALCOLM GREYMARK — “THE HOUSE MARSHAL · MARSHAL OF HOUSE GARAMOV”.jpg",
   "hugh_fenmere": "assets/art/characters/LORD HUGH FENMERE — “WARDEN OF THE LANDS · ESTATE AND RURAL WARDEN”.jpg",
   "alistair_penrose": "assets/art/characters/LORD ALISTAIR PENROSE — “KEEPER OF THE SEAL · CHANCELLOR OF HOUSE GARAMOV”.jpg",
@@ -145,8 +147,8 @@ test('the 18 approved Blackthorne main characters are canonical, cognitive, auto
     if (id === 'roderic_vale') assert.match(character.officeBoundaries, /Seraphine Ashford retains direct command/i);
   }
 
-  assert.equal(CANON_CHARACTERS.length, 125);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 137);
+  assert.equal(CANON_CHARACTERS.length, 126);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 138);
   assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 64);
   assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 139);
   assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 139);
