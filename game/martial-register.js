@@ -156,7 +156,6 @@ export function createInitialMartialRegisterState({ issuedDay = 1, issuedWatch =
       relayDispatchedDay: null
     },
     targetCount: GAZETTEER_LOCATIONS.length,
-    deliveryRevision: Number(existing.deliveryRevision || 0),
     deliveries
   };
 }
