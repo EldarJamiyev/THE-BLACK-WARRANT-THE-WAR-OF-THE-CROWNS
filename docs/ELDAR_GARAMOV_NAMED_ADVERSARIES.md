@@ -26,6 +26,7 @@ All characters named here are newly created supporting characters. None is a sub
 
 | Name | Event | Established conduct | Continuity notes |
 |---|---|---|---|
+| **King Orsovan** | Red Thaw of Frostgate, age 25 | Ruler of an unnamed Lesser Crown who led the 14,000-person foreign coalition that invaded the Garamov Domain; his vanguard committed the Whitebarrow and Gatewatch atrocities. Orsovan was killed by Eldar in single combat while armed and actively resisting after refusing the chance to surrender. | His realm remains unnamed and unsurveyed; the coalition was not Garam's Imperial Army. Do not attribute the invasion or atrocities to King Rovan III. No additional foreign commanders or civilian casualty total are established. |
 | **Kharven Sorn** | Siege of Frostwall, pre-Banner, undated | Field commander of raiders who attacked the isolated watch and Blackfang Ridge mining settlement. | No added event date, casualty total, faction or external sponsor. |
 | **Ser Jorik Vale** | Culling of the First Cadre, undated | One of two principal ringleaders named among elite vanguard members who looted a neutral mountain hamlet against direct orders. | Court-martialled and executed; full perpetrator count remains unknown. |
 | **Ser Bastian Rell** | Culling of the First Cadre, undated | Second principal ringleader named among the looters. | Court-martialled and executed; no hamlet name, date or extra casualty total is supplied. |

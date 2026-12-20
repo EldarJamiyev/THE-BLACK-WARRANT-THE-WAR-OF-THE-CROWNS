@@ -128,6 +128,7 @@ export const ELDAR_BIOGRAPHICAL_CHRONOLOGY = Object.freeze([
   Object.freeze({ id: 'siege_of_frostwall', age: null, period: 'pre-Banner', chronologyStatus: 'relative_period_only', title: 'Siege of Frostwall', summary: 'During an early-winter blizzard Eldar chose to reach the larger civilian settlement; he arrived at Frostwall at dawn and found the garrison dead at its posts.' }),
   Object.freeze({ id: 'culling_first_cadre', age: null, chronologyStatus: 'chronology_unplaced', title: 'Culling of the First Cadre', summary: 'Eldar court-martialled and executed ringleaders from an elite vanguard unit that looted a neutral mountain hamlet against direct orders.' }),
   Object.freeze({ id: 'widows_notch', age: 24, chronologyStatus: 'age_fixed', title: 'Defence of Widow’s Notch', summary: 'A nine-hour defence rescued 14 Domain Wardens; eleven Bannermen were killed and twenty-two wounded; Eldar suffered a right-shoulder wound.' }),
+  Object.freeze({ id: 'red_thaw_frostgate', age: 25, chronologyStatus: 'age_fixed', title: 'The Red Thaw of Frostgate', summary: 'King Orsovan’s 14,000-person foreign coalition invaded the Domain; Eldar invoked the Black Warrant and defeated the invading force while King Rovan III remained King of Garam.' }),
   Object.freeze({ id: 'unforgiven_mistake', age: 26, chronologyStatus: 'age_fixed', title: 'The Unforgiven Mistake', summary: 'Eldar approved a route transfer that misjudged thaw conditions, led recovery, published the review and paid restitution.' }),
   Object.freeze({ id: 'unanswered_call', age: 27, chronologyStatus: 'age_fixed', title: 'The Unanswered Call', summary: 'During Elira’s final fever Eldar privately asked an unnamed trusted person for support and received no answer.' }),
   Object.freeze({ id: 'elira_death', age: 27, chronologyStatus: 'age_fixed', title: 'Elira’s Death', summary: 'Duchess Elira died after prolonged fever; Eldar returned to administrative work with granary and infirmary audits.' }),
@@ -179,7 +180,7 @@ export const ELDAR_VALUED_PEOPLE = Object.freeze([
   Object.freeze({ id: 'kael_draven', name: 'Kael Draven', title: 'Captain of Frostgate Watch', note: 'Reliable gate warden enforcing compact law.' }),
   Object.freeze({ id: 'harlan_wycliffe', name: 'Harlan Wycliffe', title: 'Chief Master of Coin & Granaries', note: 'Prudent auditor of domain stores and grain reserves.' }),
   Object.freeze({ id: 'garrick_vane', name: 'Garrick Vane', title: 'Master Armourer & Smith', note: 'Master craftsman forging steel for the Black Banner.' }),
-  Object.freeze({ id: 'rovan_iii', name: 'Crown Heir Rovan III', title: 'Royal Ally & Envoy', note: 'Honourable imperial prince maintaining alliance ties.' }),
+  Object.freeze({ id: 'rovan_iii', name: 'King Rovan III', title: 'King of Garam', note: 'Stoic, intensely honourable and principled sovereign; already King during Eldar’s age-twenty meeting and not responsible for the Red Thaw invasion.' }),
   Object.freeze({ id: 'togrul_garamov', name: 'Toğrul Garamov', title: 'Younger Brother & Household Champion', note: 'Eldar’s younger full brother and a formidable front-line household champion; his exclusive personal loyalty to Eldar is absolute (100/100), without command or sovereignty ambition.' })
 ]);
 
@@ -187,6 +188,7 @@ export const ELDAR_ENEMIES_AND_RIVALS = Object.freeze([
   Object.freeze({ id: 'vhalzareth', name: 'Vhalzareth & the Severed Legions', title: 'Ashen Warlord', note: 'Existential threat to human civilization.' }),
   Object.freeze({ id: 'severic_nhal', name: 'Master Severic Nhal', title: 'Ashen High Inquisitor', note: 'Fanatical interrogator employing psychological warfare.' }),
   Object.freeze({ id: 'severan_korr', name: 'Marshal Severan Korr', title: 'Imperial Vanguard Commander', note: 'Formidable tactical adversary in imperial service.' }),
+  Object.freeze({ id: 'king_orsovan', name: 'King Orsovan', title: 'Foreign King · Red Thaw of Frostgate', note: 'Historical antagonist who led the unnamed Lesser Crown coalition; killed by Eldar while actively resisting. Not King of Garam and not a Day 1 living ruler.' }),
   Object.freeze({ id: 'roderic_vael', name: 'Duke Roderic Vael', title: 'Southern Coalition Leader', note: 'Ambitious lord seeking to subvert domain autonomy.' }),
   Object.freeze({ id: 'darius_varkhan', name: 'Emperor Darius Varkhan', title: 'The Ashen Crown', note: 'Despotic ruler commanding vast hostile armies.' }),
   Object.freeze({ id: 'isolde_valemont', name: 'Queen Isolde Valemont', title: 'Northern Crown Claimant', note: 'Calculating rival claimant in the Valedorn succession.' }),
