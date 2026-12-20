@@ -1690,7 +1690,7 @@ test('32. Complete Book I Integration (19 Entries: 18 Numbered Chapters + 1 Inte
   assert.equal(CHRONICLE_BOOK_CHAPTERS[11].number, 11.5);
   assert.equal(CHRONICLE_BOOK_CHAPTERS[12].number, 12);
   assert.equal(stats.parts, 6);
-  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 19); // five Toğrul–Kael pair-history milestones plus four pre-Aldric history milestones
+  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 20); // five Toğrul–Kael pair-history milestones, four pre-Aldric milestones and the Red Thaw
   assert.equal(DOMAIN_AND_CONTINENTAL_LANDMARKS.length, 8);
   assert.equal(CHRONICLE_CONTINENTAL_GAZETTEER.length, 10);
   assert.equal(CHRONICLE_SURVEY_SECTORS.length, 7);
