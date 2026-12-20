@@ -220,7 +220,7 @@ export function createInitialDynastyState() {
     },
     articlesOfTwoHearths: {
       status: 'proposed', candidateId: 'mirelle_ashcombe',
-      stateNecessity: { established: false, evidence: null, recordedDay: null },
+      stateNecessity: { submitted: false, established: false, evidence: null, recordedDay: null, reviewedBy: null, reviewedDay: null },
       consent: { aliya_jamiyeva: { status: 'pending', recordedDay: null, note: null }, mirelle_ashcombe: { status: 'pending', recordedDay: null, note: null } },
       highCourt: { status: 'pending', docketId: null, decision: null, registeredDay: null },
       churchRecognition: { status: 'unresolved', authority: 'Church of the First Light' },
@@ -524,7 +524,7 @@ export function ensureTwoHearthsState(dynasty) {
   const defaults = {
     status: 'proposed',
     candidateId: 'mirelle_ashcombe',
-    stateNecessity: { established: false, evidence: null, recordedDay: null },
+    stateNecessity: { submitted: false, established: false, evidence: null, recordedDay: null, reviewedBy: null, reviewedDay: null },
     consent: {
       aliya_jamiyeva: { status: 'pending', recordedDay: null, note: null },
       mirelle_ashcombe: { status: 'pending', recordedDay: null, note: null }
@@ -536,7 +536,12 @@ export function ensureTwoHearthsState(dynasty) {
   dynasty.articlesOfTwoHearths = {
     ...defaults,
     ...existing,
-    stateNecessity: { ...defaults.stateNecessity, ...(existing.stateNecessity || {}) },
+    stateNecessity: {
+      ...defaults.stateNecessity,
+      ...(existing.stateNecessity || {}),
+      submitted: existing.stateNecessity?.submitted ?? Boolean(existing.stateNecessity?.evidence),
+      established: existing.stateNecessity?.reviewedBy === 'Domain High Court' && existing.stateNecessity?.established === true
+    },
     consent: {
       aliya_jamiyeva: { ...defaults.consent.aliya_jamiyeva, ...(existing.consent?.aliya_jamiyeva || {}) },
       mirelle_ashcombe: { ...defaults.consent.mirelle_ashcombe, ...(existing.consent?.mirelle_ashcombe || {}) }
@@ -558,9 +563,9 @@ export function recordTwoHearthsStateNecessity(simOrState, evidence) {
   if (['aliya_jamiyeva', 'mirelle_ashcombe'].some(id => articles.consent[id]?.status !== 'pending')) {
     return { ok: false, message: 'The evidence record is locked once either woman has responded; a new proposal requires a separate reviewed process.' };
   }
-  articles.stateNecessity = { established: true, evidence: text, recordedDay: (state.meta?.totalDaysElapsed || 0) + 1 };
+  articles.stateNecessity = { submitted: true, established: false, evidence: text, recordedDay: (state.meta?.totalDaysElapsed || 0) + 1, reviewedBy: null, reviewedDay: null };
   articles.status = 'awaiting_consent';
-  return { ok: true, articles, message: 'The public necessity is recorded for review; it does not compel either woman to consent.' };
+  return { ok: true, articles, message: 'The public-necessity statement is submitted as an exhibit for High Court review; it is not yet a judicial finding and does not compel either woman to consent.' };
 }
 export function recordTwoHearthsConsent(simOrState, participantId, granted, note = '', source = null) {
   const state = unwrapDynastySimulation(simOrState);
@@ -579,7 +584,7 @@ export function recordTwoHearthsConsent(simOrState, participantId, granted, note
   }
   if (['ratified', 'solemnized'].includes(articles.status)) return { ok: false, message: 'Registered Articles require a lawful amendment or dissolution process.' };
   if (articles.status === 'declined') return { ok: false, message: 'A recorded refusal ends this proposal; no later consent entry can overwrite it.' };
-  if (!articles.stateNecessity?.established) return { ok: false, message: 'A state necessity must be recorded before asking for consent.' };
+  if (!articles.stateNecessity?.submitted) return { ok: false, message: 'A public-necessity exhibit must be submitted before asking for consent.' };
   const recordedDay = (state.meta?.totalDaysElapsed || 0) + 1;
   articles.consent[participantId] = {
     status: granted === true ? 'granted' : 'declined',
@@ -604,7 +609,7 @@ export function registerTwoHearthsArticles(simOrState, { docketId = '' } = {}) {
   const articles = ensureTwoHearthsState(dyn);
   if (['ratified', 'solemnized', 'declined'].includes(articles.status)) return { ok: false, message: 'These Articles have already been resolved and cannot be re-registered.' };
   if (articles.status !== 'awaiting_high_court') return { ok: false, message: 'Both separately recorded consents are required before High Court registration.' };
-  if (!articles.stateNecessity?.established) return { ok: false, message: 'Registration requires a documented state necessity.' };
+  if (!articles.stateNecessity?.submitted) return { ok: false, message: 'Registration requires a submitted public-necessity exhibit for the Court to review.' };
   if (articles.consent?.aliya_jamiyeva?.status !== 'granted' || articles.consent?.mirelle_ashcombe?.status !== 'granted') return { ok: false, message: 'Registration requires Aliya’s and Mirelle’s separately recorded consent.' };
   const docket = String(docketId || '').trim();
   if (!/^[A-Za-z0-9][A-Za-z0-9._/-]{5,79}$/.test(docket)) return { ok: false, message: 'Enter a valid High Court docket reference of 6–80 letters, numbers or docket separators.' };
@@ -620,7 +625,7 @@ export function registerTwoHearthsArticles(simOrState, { docketId = '' } = {}) {
     id: caseId,
     docketId: docket,
     title: 'Articles of the Two Hearths — High Court Petition',
-    summary: `Docket ${docket}. The Court must examine the recorded public necessity and the separate consent of Grand Duchess Aliya and Lady Mirelle. A ruling cannot alter Serella’s established heir status, Aliya’s Regency Writ or Blackfen jurisdiction.`,
+    summary: `Docket ${docket}. Submitted public-necessity exhibit: ${articles.stateNecessity.evidence}. The Court must examine this claim and the separate consent of Grand Duchess Aliya and Lady Mirelle. A ruling cannot alter Serella’s established heir status, Aliya’s Regency Writ or Blackfen jurisdiction.`,
     resolved: false,
     choices: [
       { id: 'ratify_two_hearths_articles', label: 'Ratify the Articles after review of necessity and both consents', legality: 2, honour: 2, dread: 0, mercy: 1, treasury: 0 },
