@@ -181,6 +181,22 @@ test('Vault and Private Chambers are restricted L5 interior features, not invent
   const districts = new Set(L5_SETTLEMENT_LAYOUTS.blackthorne_keep.districts.map(district => district.id));
   assert.ok(districts.has('family_vault'));
   assert.ok(districts.has('private_chambers'));
+  const districtRecords = L5_SETTLEMENT_LAYOUTS.blackthorne_keep.districts;
+  const bounds = district => ({
+    left: district.x - district.w / 2,
+    right: district.x + district.w / 2,
+    top: district.y - district.h / 2,
+    bottom: district.y + district.h / 2
+  });
+  for (const id of ['family_vault', 'private_chambers']) {
+    const current = districtRecords.find(district => district.id === id);
+    const a = bounds(current);
+    for (const other of districtRecords.filter(district => district.id !== id)) {
+      const b = bounds(other);
+      const separated = a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+      assert.ok(separated, `${id} footprint must not overlap ${other.id}`);
+    }
+  }
 
   for (const [id, districtId] of [
     ['garamov_family_vault', 'family_vault'],
