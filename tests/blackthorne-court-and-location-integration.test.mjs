@@ -443,6 +443,31 @@ test('opening Blackthorne presence is grouped by institution with no duplicate c
   assert.equal(byGroup('keep-service-inner-household','inner-household-circle'),3);
 });
 
+
+test('every canonical settlement and Deep Reach share the same unique court-presence projection', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+  for (const settlement of CANON_SETTLEMENTS) {
+    const presence = selectSettlementPresence(sim,settlement.id);
+    assert.ok(Array.isArray(presence.courtSections),settlement.id + ' must expose courtSections');
+    const displayed = presence.courtSections.flatMap(section => section.subgroups.flatMap(group => group.people));
+    const displayedIds = displayed.map(person => person.id).sort();
+    const expectedIds = [...new Set([
+      ...(presence.present || []),
+      ...(presence.localAuthorities || []),
+      ...(presence.inTransit || []),
+      ...(presence.memorials || [])
+    ].map(person => person.id))].sort();
+    assert.deepEqual(displayedIds,expectedIds,settlement.id + ' must display every live presence record exactly once');
+    assert.equal(new Set(displayedIds).size,displayedIds.length,settlement.id + ' must not duplicate a person across institutions');
+  }
+  const deepReach = selectSettlementPresence(sim,'deep_reach');
+  const deepPeople = deepReach.courtSections.flatMap(section => section.subgroups.flatMap(group => group.people));
+  assert.equal(deepReach.totalPresentCount,1);
+  assert.deepEqual(deepPeople.map(person => person.id),['korvin_varga']);
+  assert.equal(deepPeople[0]?.courtSectionId,'state-offices-counsel');
+  assert.equal(deepPeople[0]?.courtSubsectionId,'deep-reach-administration');
+});
+
 test('court sections respond to live location and presence without changing canonical office data', () => {
   const visitingCastellan = classifyCourtFigure({
     id:'garran_holt',name:'Master Garran Holt',title:'Castellan of Blackthorne Keep',
