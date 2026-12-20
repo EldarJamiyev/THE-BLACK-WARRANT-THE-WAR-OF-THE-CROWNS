@@ -883,6 +883,36 @@ test('Volume XXXIII adds Korvin Varga authorial history and routes it without le
     'Korvin history must not alter unrelated character routes');
 });
 
+
+test('Volume XXXVII is routed as supplementary authorial history to the existing Garamov cast and the Academy First Preceptor', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/37-the-records-that-remain.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  const ids = [
+    'vane_garamov','serella_garamov','halric_sorne','aveline_dorr','harlan_wycliffe',
+    'hadrik_stonehand','dorrik_vask','darian_garamov','eveline_rosenthal','aliya_jamiyeva',
+    'odran_voss','garran_holt','cedric_ravenshield','eldar_garamov','aldwin_crowe',
+    'tavian_rusk','ysabet_marlowe','mistress_elowen','torren_reed','tristan_valehart',
+    'edran_thalen','korvin_varga'
+  ];
+  for (const id of ids) {
+    const journey = getExpandedCharacterJourney(id);
+    assert.ok(journey, 'missing Volume XXXVII dossier route for ' + id);
+    assert.ok(journey.supplementalHistoryDocuments.includes(historyPath), 'missing supplementary history path for ' + id);
+    assert.ok(journey.supplementalStoryCycleDocuments.includes(historyPath), 'missing supplementary story-cycle path for ' + id);
+  }
+  assert.equal(getExpandedCharacterJourney('korvin_varga').document,
+    'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md',
+    'Korvin’s primary literary record remains Volume XXXIII');
+  assert.equal(getExpandedCharacterJourney('korvin_varga').supplementalHistoryDocument,
+    'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md');
+  assert.equal(getExpandedCharacterJourney('edran_thalen').document, 'docs/BLACKTHORNE_ACADEMY_CANON.md');
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 140, 'supplemental Edran and Korvin routes do not inflate the 140-character registry');
+  assert.equal(isAllowedDossierManuscriptPath(historyPath), true);
+  assert.match(history, /Frost-Ledger Closure & Five Measures Audit/);
+  assert.match(history, /Standing Regency Writ & Command Continuity Drills/);
+  assert.match(history, /Muster Readiness Staged Gates/);
+});
+
 test('entity story dossiers include every exact-match archive record without bypassing clearance', () => {
   const bridge = new StoryCardBridge();
   bridge.ingestArray(Array.from({ length: 9 }, (_, index) => ({
