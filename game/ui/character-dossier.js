@@ -104,8 +104,10 @@ function renderDossierLiteraryExpansion(profile) {
     ? '<details class="dossier-journey-guidance"><summary>Additional narrative and continuity guidance</summary><p>' + esc(journey.runtimeGuidance) + '</p></details>'
     : '';
   return '<div class="dossier-expanded-literary-record" data-testid="dossier-expanded-literary-record">'
+    + '<div data-testid="dossier-literary-profile">'
     + (profile.narrativeFunction ? '<p class="dossier-prose">' + esc(profile.narrativeFunction) + '</p>' : '')
     + sections + journeySummary + journeyGuidance
+    + '</div>'
     + renderDossierManuscriptSources(profile)
     + '</div>';
 }
