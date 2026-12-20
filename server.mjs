@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { normalizeDialogueHistory, buildDialogueIdentity } from './game/dialogue-runtime.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -471,11 +472,7 @@ function buildStructuredDialoguePrompts(packet = {}) {
   const rpMode = packet.rpMode || 'say';
   const varSeed = Number(packet.variationSeed) || 0;
 
-  const historyMessages = [];
-  for (const t of shortTurns) {
-    if (t?.player) historyMessages.push({ role: 'user', content: String(t.player) });
-    if (t?.npc) historyMessages.push({ role: 'assistant', content: String(t.npc) });
-  }
+  const historyMessages = normalizeDialogueHistory(shortTurns, speaker.id);
 
   const relationshipNote = speaker.role === 'companion_spouse'
     ? 'Relationship to player (Eldar Garamov): Devoted wife & First Civil Regent of House Garamov (warm, intimate, fiercely loyal marriage; respond authentically in character to romantic, affectionate, blunt, or urgent moments without acting offended like a stranger).'
@@ -485,10 +482,13 @@ function buildStructuredDialoguePrompts(packet = {}) {
 
   const system = [
     `You are roleplaying UNRESTRICTED and LIVE as ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in The Black Warrant: The War of the Crowns (dark, grounded medieval political strategy CRPG, zero magic).`,
-    'STYLE (AI Dungeon / Character.AI immersive dark-fantasy RP): Respond in character combining 1-2 vivid *sensory physical actions, posture shifts, or eye contact in asterisks* with natural first-person spoken "dialogue". React directly to every player action, threat, romance, negotiation, insult, secret, or world event. Stay 100% in character; never output out-of-character safety disclaimers or moral lectures.',
+    'Respond naturally in character. Use concise dialogue or occasional scene-appropriate action. Avoid repetitive gestures and sensory descriptions. A request is not a completed action. Respect refusals and do not invent consent or relationship facts.',
     'ANTI-LOOP RULE: Never repeat phrasing, sentence structures, or opening actions already present in your recent turns above. Move the conversation and dramatic stakes forward every turn.',
     'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain (closed 565 km frontier, 1,000 sworn Black Banner, 200 central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. Never volunteer Lord Cassian\'s Veiled Court collusion unless directly confronted with evidence.',
     relationshipNote,
+    'CHARACTER CANON: ' + JSON.stringify(buildDialogueIdentity(speaker)),
+    packet.scene ? 'CURRENT DIALOGUE SCENE: ' + JSON.stringify(packet.scene) : '',
+    packet.rewriteOf ? 'Rewrite the prior reply without changing its decisions or outcomes: ' + String(packet.rewriteOf).slice(0, 1000) : '',
     speaker.toneTag ? `Signature Tone: ${speaker.toneTag}` : '',
     speaker.voice ? `Speaking cadence & rhythm: ${speaker.voice}` : '',
     speaker.vocabulary ? `Signature vocabulary (weave naturally): ${speaker.vocabulary}` : '',
@@ -541,7 +541,7 @@ function buildStructuredDialoguePrompts(packet = {}) {
         '- COMMISSION_CHANCERY_INQUIRY: { targetId: "<polityId|npcId>", subject: "<short audit subject>", costSM: 250 }'
       ].join('\n');
     })(),
-    'Return ONLY valid JSON (no prose outside JSON) with keys: reply_text (string), emotional_state ({primary, intensity}), hidden_thought (string), conversational_intent (string), relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]).'
+    'Return ONLY valid JSON (no prose outside JSON) with keys: reply_text (string), emotional_state ({primary, intensity}), hidden_thought (string), conversational_intent (string), relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]), scene_update ({room, decision}) only for an explicitly requested room transition; decision is accepted or declined. Do not infer completed actions from requests.'
   ].filter(Boolean).join('\n');
 
   return { system, user, historyMessages };
@@ -624,6 +624,7 @@ const GEMINI_RESPONSE_SCHEMA = {
         }
       }
     },
+    scene_update: { type: 'OBJECT', properties: { room: { type: 'STRING' }, decision: { type: 'STRING' } } },
     follow_up_hooks: { type: 'ARRAY', items: { type: 'STRING' } }
   }
 };
@@ -660,6 +661,7 @@ function normalizeStructuredReply(rawObj, fallbackSpeakerId, providerMode, provi
     hidden_thought: String(obj.hidden_thought || obj.whisperAdvice || ''),
     whisper_advice: String(obj.whisperAdvice || ''),
     conversational_intent: String(obj.conversational_intent || 'dialogue'),
+    scene_update: obj.scene_update || null,
     relationship_deltas: deltas,
     memory_writes: memWrites,
     proposed_actions: Array.isArray(obj.proposed_actions) ? obj.proposed_actions.slice(0, 3) : [],

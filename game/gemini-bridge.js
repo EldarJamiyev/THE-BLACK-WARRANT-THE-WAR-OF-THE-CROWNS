@@ -9,6 +9,7 @@
  */
 
 import { storyCardBridge } from './story-card-bridge.js';
+import { normalizeDialogueHistory, buildDialogueIdentity } from './dialogue-runtime.js';
 import { MARCH_RATES_KM_DAY } from './logistics.js';
 import { CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
 import { getChronicleContextForEntity } from './chronicle-book.js';
@@ -406,6 +407,7 @@ function computeGaramovSpyExposureForSpeaker(resolvedChar, simState, knownEvents
  * 3-tier per-NPC memories, Knowledge Fog-of-War, 4-axis morality, and live world state.
  */
 export function buildCognitivePromptPacket({
+  rewriteOf = null,
   character,
   npc,
   record,
@@ -837,8 +839,12 @@ export function buildCognitivePromptPacket({
     : null;
 
   return {
+    scene: record?.dialogueScene || null,
+    rewriteOf: rewriteOf || null,
     speaker: {
       id: resolvedChar?.id,
+      age: resolvedChar?.age ?? resolvedChar?.ageAtCampaignStart,
+      officeBoundaries: resolvedChar?.officeBoundaries || '',
       name: resolvedChar?.name,
       title: resolvedChar?.title,
       role: resolvedChar?.role || '',
@@ -1169,6 +1175,7 @@ export function validateCognitiveResponsePayload(data) {
     valid: true,
     normalized: {
       reply_text: replyText,
+      scene_update: data.scene_update || null,
       emotional_state: emotion,
       hidden_thought: typeof data.hidden_thought === 'string' ? data.hidden_thought.slice(0, 320) : '',
       whisper_advice: typeof data.whisper_advice === 'string' ? data.whisper_advice.slice(0, 260) : '',
@@ -1802,8 +1809,9 @@ export async function generateCognitiveResponse(params) {
             body: JSON.stringify({
               model: status.model,
               messages: [
-                { role: 'system', content: [`You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}.`, packet.speaker.affectProfile ? `Affect canon: ${JSON.stringify(packet.speaker.affectProfile)}.` : '', packet.speaker.relationshipBond ? `Relationship canon: ${JSON.stringify(packet.speaker.relationshipBond)}. Preserve the non-blood, non-adoptive chosen brotherhood and both men’s distinct roles; do not invent their first meeting, change statistics, or alter appearance.` : '', packet.speaker.literaryProfile ? `Character-specific literary guidance: ${formatCharacterLiteraryGuidance(packet.speaker.literaryProfile)} Do not invent events, reveal protected knowledge, or override established canon.` : '', 'Reply in character with *action* and "dialogue". Return ONLY JSON with reply_text, emotional_state, hidden_thought, proposed_actions. If proposing an action, command MUST be one of [ISSUE_DIPLOMATIC_PERMIT, REVOKE_DIPLOMATIC_PERMIT, MUSTER_BANNER, ORDER_GRAIN_IMPORT, COURT_ELECTOR, SET_ORDINANCE, RESPOND_TO_PACT, DISPATCH_TRADE_CONVOY, COMMISSION_CHANCERY_INQUIRY] with valid params (or [] if none).'].filter(Boolean).join(' ') },
-                { role: 'user', content: packet.playerPrompt || 'Continue.' }
+                { role: 'system', content: [`You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}.`, packet.speaker.affectProfile ? `Affect canon: ${JSON.stringify(packet.speaker.affectProfile)}.` : '', packet.speaker.relationshipBond ? `Relationship canon: ${JSON.stringify(packet.speaker.relationshipBond)}. Preserve the explicit relationship facts; do not infer marriage or consent.` : '', packet.speaker.literaryProfile ? `Character-specific literary guidance: ${formatCharacterLiteraryGuidance(packet.speaker.literaryProfile)} Do not invent events, reveal protected knowledge, or override established canon.` : '', 'Reply in character with *action* and "dialogue". Return ONLY JSON with reply_text, emotional_state, hidden_thought, proposed_actions. If proposing an action, command MUST be one of [ISSUE_DIPLOMATIC_PERMIT, REVOKE_DIPLOMATIC_PERMIT, MUSTER_BANNER, ORDER_GRAIN_IMPORT, COURT_ELECTOR, SET_ORDINANCE, RESPOND_TO_PACT, DISPATCH_TRADE_CONVOY, COMMISSION_CHANCERY_INQUIRY] with valid params (or [] if none).'].filter(Boolean).join(' ') },
+                ...normalizeDialogueHistory(packet.relation?.shortTermTurns, packet.speaker.id),
+                { role: 'user', content: [ 'Character canon: ' + JSON.stringify(buildDialogueIdentity(packet.speaker)), packet.scene ? 'Current scene: ' + JSON.stringify(packet.scene) : '', packet.rewriteOf ? 'Rewrite without changing prior outcomes: ' + packet.rewriteOf : '', packet.playerPrompt || 'Continue.' ].filter(Boolean).join('\n') }
               ],
               max_tokens: isLocalTarget ? 420 : 680,
               temperature: 0.8
@@ -1858,6 +1866,7 @@ export async function generateCognitiveResponse(params) {
             reply: norm.reply_text,
             reply_text: norm.reply_text,
             emotional_state: norm.emotional_state,
+            scene_update: norm.scene_update,
             hidden_thought: norm.hidden_thought || norm.whisper_advice || '',
             whisper_advice: norm.whisper_advice || '',
             conversational_intent: norm.conversational_intent || 'parley',
