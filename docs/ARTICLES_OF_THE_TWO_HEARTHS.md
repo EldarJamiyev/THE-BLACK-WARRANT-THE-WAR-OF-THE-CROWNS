@@ -62,6 +62,6 @@ The Church of the First Light's doctrine on a second recognized marriage is not 
 - **declined:** either woman refused; proposal cannot proceed.
 - **unresolved:** the Articles' separate `churchRecognition.status` remains unresolved; the competent Church authority has not determined its recognition.
 
-The opening `churchRecognition.status` is `unresolved`, with Pontiff-King Aurelian IX as the existing Church authority. A completed ecclesiastical decision must be recorded as `recognized`, `not_recognized` or `no_jurisdiction`, with its dated source and ruling. A High Court docket or player-entered reference is not Church approval. Until a documented Church outcome exists, the wedding action remains locked.
+The opening `churchRecognition.status` is `unresolved`, with Pontiff-King Aurelian IX as the existing Church authority. After High Court ratification and separate final signatures, the Dynasty panel can request his ruling through private Parley. Only an explicit first-line outcome from his response (`RECOGNIZED`, `NOT_RECOGNIZED` or `NO_JURISDICTION`) is recorded with his identity, response text and campaign day; an undecided or ambiguous reply leaves the state unresolved. A High Court docket or player-entered reference is not Church approval. Until a sourced ecclesiastical outcome exists, the wedding action remains locked.
 
 **Current opening-state value:** `proposed`. Aliya and Mirelle's recorded consent values are both `pending`; no second marriage exists.
