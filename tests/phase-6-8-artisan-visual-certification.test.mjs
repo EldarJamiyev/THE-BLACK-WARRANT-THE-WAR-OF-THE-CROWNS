@@ -377,8 +377,8 @@ test('Phase 6.16: Vellum status and metadata colours meet WCAG AA contrast on bo
 test('Phase 6.17: Shared settlement and Deep Reach court cards avoid compressed columns', () => {
   const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
   const ruleBody = (selector) => {
-    const marker = selector + ' {';
-    const position = css.lastIndexOf(marker);
+    const marker = String.fromCharCode(10) + selector + ' {';
+    const position = css.indexOf(marker);
     assert.ok(position >= 0, 'Missing court sizing rule: ' + selector);
     const open = css.indexOf('{', position);
     const close = css.indexOf('}', open);
