@@ -1681,11 +1681,14 @@ test('32a. Dossier History & Chronicle renders full source records and navigable
   assert.ok(html.includes('data-chapter="'));
 });
 
-test('32. Complete Book I Integration (18 Chapters, 6 Parts, Appendices I & II Survey Totals, AI Recall & Chronicle Export)', () => {
+test('32. Complete Book I Integration (19 Entries: 18 Numbered Chapters + 1 Interlude, 6 Parts, Appendices I & II Survey Totals, AI Recall & Chronicle Export)', () => {
   const stats = getChronicleBookStats();
   assert.equal(CHRONICLE_BOOK_PARTS.length, 6);
-  assert.equal(CHRONICLE_BOOK_CHAPTERS.length, 18);
-  assert.equal(stats.chapters, 18);
+  assert.equal(CHRONICLE_BOOK_CHAPTERS.length, 19);
+  assert.equal(stats.chapters, 19);
+  assert.equal(CHRONICLE_BOOK_CHAPTERS[11].id, 'ch_11a');
+  assert.equal(CHRONICLE_BOOK_CHAPTERS[11].number, 11.5);
+  assert.equal(CHRONICLE_BOOK_CHAPTERS[12].number, 12);
   assert.equal(stats.parts, 6);
   assert.equal(HISTORICAL_MILESTONES_CODEX.length, 19); // five Toğrul–Kael pair-history milestones plus four pre-Aldric history milestones
   assert.equal(DOMAIN_AND_CONTINENTAL_LANDMARKS.length, 8);

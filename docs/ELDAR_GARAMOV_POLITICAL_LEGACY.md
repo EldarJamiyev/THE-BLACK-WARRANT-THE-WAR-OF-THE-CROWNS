@@ -163,6 +163,18 @@ Below is a rigorous causal examination of Eldar's seven foundational governance 
 
 ---
 
+### 2.8 Historical case — The Red Thaw of Frostgate and the War of the Broken Compact (Age 25)
+
+The Red Thaw is a pre-campaign constitutional and military case study, not a change to the founding Compact. At Eldar's age twenty-five, King Orsovan of an unnamed Lesser Crown led a 14,000-person coalition across the Garamov frontier. The foreign force was separate from the Garam Imperial Army. Its vanguard committed atrocities at Whitebarrow and Gatewatch and deliberately destroyed Whitebarrow's communal winter granary. The Crown's responsibility for the foreign incursion must not be attributed to King Rovan III, who was already reigning and whose established character remains honourable, dutiful and principled.
+
+Eldar issued the Black Warrant against the designated invading force. Its no-quarter rule applied to armed formations that continued to fight inside the Domain; civilians and unrelated noncombatants were not targets. The surviving coalition could lay down its weapons and surrender. The recorded outcome is 5,200 enemy dead and 8,800 surrendered, a complete accounting of the 14,000-person coalition. The Black Banner lost 34 killed and 71 wounded; Domain defenders lost 48 killed. The Domain's 400 defenders comprised 270 Wardens/boundary personnel and 130 existing fort-garrison personnel. The Banner's 650 deployable sworn members were drawn from the already established readiness ceiling and did not increase the 1,000 sworn establishment.
+
+The campaign tested institutional separation rather than dissolving it. Eldar retained supreme sovereign command; Cedric Ravenshield remained second-in-command; Kael Draven led the assault; Toğrul remained a household champion outside every military total. Torren Reed's reconnaissance, Harlan Wycliffe's supply control and Korvin Varga's bounded external Deep Reach route-denial operation contributed distinct capabilities. Korvin did not command soldiers, create a new force or use an unregistered entrance inside the Domain.
+
+Rovan's Garam Imperial Army operated on the Garam side of the closed frontier to contain the foreign threat and protect ordinary imperial territory. No Garam unit entered the Domain without Eldar's express permission. Rovan reaffirmed the existing Compact; he did not create or amend it. The defeated Lesser Crown's restitution to Whitebarrow and Gatewatch was separately accounted for; it was not paid by Rovan's Garam treasury and did not purchase jurisdiction, mining rights or a garrison concession.
+
+The event is a case study in three legacies: military deterrence backed by a finite, disciplined force; administrative resilience through stores, intelligence and lawful command separation; and the political distinction between defeating a foreign king and claiming his territory. It must remain separate from Widow's Notch at age twenty-four, the age-twenty-six winter-crossing error, Elira's death at twenty-seven and Greybridge at twenty-eight. The full companion narrative is [The Red Thaw of Frostgate](../manuscript/eldar-garamov/red-thaw-of-frostgate.md).
+
 ## PART III — POLITICAL & INSTITUTIONAL LEGACY OF THE BLACK BANNER
 
 ### 3.1 Strict Institutional Tripartition: Black Banner, Domain Wardens, and Garam Imperial Army
