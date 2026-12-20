@@ -279,6 +279,7 @@ export const HISTORICAL_CAMPAIGN_REGISTER = Object.freeze([
     cause: 'King Orsovan’s foreign coalition attempted to occupy the sovereign Garamov Domain under a disputed mineral-survey claim, violated the closed frontier and committed atrocities at Whitebarrow and Gatewatch. The Compact was never lawfully revoked.',
     opposingForce: '14,000-person foreign coalition: 4,500 vanguard; 5,500 supporting host; 4,000 rear and logistics formation. This force is not Garam’s Imperial Army.',
     domainForce: '650 sworn Black Banner members within the existing 72-hour readiness ceiling, plus 400 existing Domain defenders: 270 Wardens/boundary personnel and 130 fort-garrison personnel. Toğrul is outside both totals.',
+    domainDefenderComposition: Object.freeze({ total: 400, wardensAndBoundaryPatrols: 270, fortGarrison: 130 }),
     commandAndSupport: 'Eldar retained supreme command; Cedric remained second-in-command; Kael led the assault; Torren supplied reconnaissance; Harlan managed stores and movement; Korvin directed verified external Deep Reach intelligence and route denial. The Deep Reach had no registered entrance inside the Domain and supplied no troops.',
     outcome: Object.freeze({
       enemyInitialStrength: 14000,
