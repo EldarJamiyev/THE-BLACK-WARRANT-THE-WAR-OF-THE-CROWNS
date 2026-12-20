@@ -5,6 +5,7 @@
 import { getExpandedCharacterJourney } from './character-journey-weave.js';
 import { GARAMOV_FOUR_LITERARY_PROFILES } from './garamov-four-character-canon.js';
 import { BLACKTHORNE_HOUSEHOLD_LITERARY_PROFILES } from './blackthorne-household-canon.js';
+import { BLACKTHORNE_COURT_LITERARY_PROFILES } from './blackthorne-court-cast.js';
 
 const freezeProfile = (p) => Object.freeze({
   ...p,
@@ -5042,7 +5043,8 @@ export const CHARACTER_LITERARY_PROFILES = Object.freeze({
   ...BASE_CHARACTER_LITERARY_PROFILES,
   ...EXTENDED_CHARACTER_LITERARY_PROFILES,
   ...GARAMOV_FOUR_LITERARY_PROFILES,
-  ...Object.fromEntries(Object.entries(BLACKTHORNE_HOUSEHOLD_LITERARY_PROFILES).map(([id, profile]) => [id, freezeProfile(profile)]))
+  ...Object.fromEntries(Object.entries(BLACKTHORNE_HOUSEHOLD_LITERARY_PROFILES).map(([id, profile]) => [id, freezeProfile(profile)])),
+  ...Object.fromEntries(Object.entries(BLACKTHORNE_COURT_LITERARY_PROFILES).map(([id, profile]) => [id, freezeProfile(profile)]))
 });
 
 export const CHARACTER_LITERARY_PROFILE_IDS = Object.freeze(Object.keys(CHARACTER_LITERARY_PROFILES));

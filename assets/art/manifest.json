@@ -1,6 +1,6 @@
 {
   "version": "4.0.0",
-  "description": "Complete catalog of 240 protected original JPG/JPEG character, location and faction artworks plus 77 derived WebP variants. Thirteen supplemental JPG character profile portraits and four supplemental SVG character portraits are indexed separately and are not counted in protected raster totals.",
+  "description": "Complete catalog of 240 protected original JPG/JPEG character, location and faction artworks plus 77 derived WebP variants. Thirteen supplemental JPG character profile portraits and twenty-six supplemental SVG character portraits are indexed separately and are not counted in protected raster totals.",
   "totals": {
     "originalArtworks": 240,
     "jpg": 254,
@@ -1093,6 +1093,82 @@
     "tristan-valehart-keeper-of-the-stables": {
       "title": "Ser Tristan Valehart — Keeper of the Stables",
       "path": "assets/art/extended/tristan-valehart-keeper-of-the-stables.svg"
+    },
+    "eveline-rosenthal-the-silver-envoy": {
+      "title": "Lady Eveline Rosenthal — The Silver Envoy",
+      "path": "assets/art/extended/eveline-rosenthal-silver-envoy.svg"
+    },
+    "malcolm-greymark-house-marshal": {
+      "title": "Ser Malcolm Greymark — The House Marshal",
+      "path": "assets/art/extended/malcolm-greymark-house-marshal.svg"
+    },
+    "hugh-fenmere-warden-of-lands": {
+      "title": "Lord Hugh Fenmere — Warden of the Lands",
+      "path": "assets/art/extended/hugh-fenmere-warden-of-lands.svg"
+    },
+    "alistair-penrose-keeper-of-the-seal": {
+      "title": "Lord Alistair Penrose — Keeper of the Seal",
+      "path": "assets/art/extended/alistair-penrose-keeper-of-seal.svg"
+    },
+    "roland-ashcombe-shield-at-the-door": {
+      "title": "Ser Roland Ashcombe — The Shield at the Door",
+      "path": "assets/art/extended/roland-ashcombe-shield-at-door.svg"
+    },
+    "benedict-crownhall-keeper-of-the-purse": {
+      "title": "Master Benedict Crownhall — Keeper of the Purse",
+      "path": "assets/art/extended/benedict-crownhall-keeper-of-purse.svg"
+    },
+    "corvin-steelwright-steel-keeper": {
+      "title": "Master Corvin Steelwright — The Steel Keeper",
+      "path": "assets/art/extended/corvin-steelwright-steel-keeper.svg"
+    },
+    "garrick-morn-black-gavel": {
+      "title": "Lord Garrick Morn — The Black Gavel",
+      "path": "assets/art/extended/garrick-morn-black-gavel.svg"
+    },
+    "oswin-fletcher-ravens-reach": {
+      "title": "Ser Oswin Fletcher — The Raven’s Reach",
+      "path": "assets/art/extended/oswin-fletcher-ravens-reach.svg"
+    },
+    "edric-stoneward-stonebreaker": {
+      "title": "Master Edric Stoneward — The Stonebreaker",
+      "path": "assets/art/extended/edric-stoneward-stonebreaker.svg"
+    },
+    "roderic-vale-black-spur": {
+      "title": "Lord Roderic Vale — The Black Spur",
+      "path": "assets/art/extended/roderic-vale-black-spur.svg"
+    },
+    "gareth-blackthorn-iron-hand": {
+      "title": "Ser Gareth Blackthorn — The Iron Hand",
+      "path": "assets/art/extended/gareth-blackthorn-iron-hand.svg"
+    },
+    "halric-voss-reluctant-veteran": {
+      "title": "Commander Halric Voss — The Reluctant Veteran",
+      "path": "assets/art/extended/halric-voss-reluctant-veteran.svg"
+    },
+    "brynn-calder-standard-bearer": {
+      "title": "Ser Brynn Calder — The Standard-Bearer",
+      "path": "assets/art/extended/brynn-calder-standard-bearer.svg"
+    },
+    "torren-reed-master-of-scouts": {
+      "title": "Captain Torren Reed — Master of Scouts",
+      "path": "assets/art/extended/torren-reed-master-of-scouts.svg"
+    },
+    "evelyne-marcell-velvet-rose": {
+      "title": "Lady Evelyne Marcell — The Velvet Rose",
+      "path": "assets/art/extended/evelyne-marcell-velvet-rose.svg"
+    },
+    "beatrice-fenwick-household-courtesy": {
+      "title": "Lady Beatrice Fenwick — The Household’s Courtesy",
+      "path": "assets/art/extended/beatrice-fenwick-household-courtesy.svg"
+    },
+    "nella-reed-senior-attendant": {
+      "title": "Mistress Nella Reed — The Quiet Routine",
+      "path": "assets/art/extended/nella-reed-senior-attendant.svg"
+    },
+    "ysoria-vale-literate-companion": {
+      "title": "Lady Ysoria Vale — The Literate Companion",
+      "path": "assets/art/extended/ysoria-vale-literate-companion.svg"
     }
   },
   "supplementalCharacterPortraits": {

@@ -56,7 +56,7 @@ test('Phase 3.4: Dedicated saints_rest plate achieves 120/120 settlement coverag
 test('Phase 3.4: Supplemental vector character portraits are indexed separately from protected JPG/JPEG totals', () => {
   const manifest = JSON.parse(fs.readFileSync(path.resolve('assets/art/manifest.json'), 'utf8'));
   const vectors = manifest.vectorPortraits || {};
-  assert.equal(Object.keys(vectors).length, 7);
+  assert.equal(Object.keys(vectors).length, 26);
   assert.equal(manifest.totals.originalArtworks, 240);
   assert.equal(manifest.totals.derivedWebpTotal, 77);
   for (const [id, entry] of Object.entries(vectors)) {
@@ -65,7 +65,7 @@ test('Phase 3.4: Supplemental vector character portraits are indexed separately 
     assert.ok(fs.existsSync(path.resolve(entry.path)), `Missing supplemental vector portrait: ${entry.path}`);
   }
   const serviceWorker = fs.readFileSync(path.resolve('sw.js'), 'utf8');
-  for (const id of ['mathias-wrenford-steady-hand', 'isolde-fenwick-quiet-healer', 'tristan-valehart-keeper-of-the-stables']) {
+  for (const id of ['mathias-wrenford-steady-hand', 'isolde-fenwick-quiet-healer', 'tristan-valehart-keeper-of-the-stables', 'eveline-rosenthal-the-silver-envoy', 'malcolm-greymark-house-marshal', 'hugh-fenmere-warden-of-lands', 'alistair-penrose-keeper-of-the-seal', 'roland-ashcombe-shield-at-the-door', 'benedict-crownhall-keeper-of-the-purse', 'corvin-steelwright-steel-keeper', 'garrick-morn-black-gavel', 'oswin-fletcher-ravens-reach', 'edric-stoneward-stonebreaker', 'roderic-vale-black-spur', 'gareth-blackthorn-iron-hand', 'halric-voss-reluctant-veteran', 'brynn-calder-standard-bearer', 'torren-reed-master-of-scouts', 'evelyne-marcell-velvet-rose', 'beatrice-fenwick-household-courtesy', 'nella-reed-senior-attendant', 'ysoria-vale-literate-companion']) {
     assert.ok(serviceWorker.includes(vectors[id].path), `New household portrait is not precached: ${id}`);
   }
 });

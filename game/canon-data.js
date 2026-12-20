@@ -13,6 +13,7 @@ import { PEAK_SIX_CHARACTERS } from './peak-six-character-canon.js';
 import { INDEPENDENT_CAST_4 } from './independent-cast.js';
 import { GARAMOV_FOUR_CHARACTERS } from './garamov-four-character-canon.js';
 import { BLACKTHORNE_HOUSEHOLD_CHARACTERS } from './blackthorne-household-canon.js';
+import { BLACKTHORNE_COURT_CHARACTERS, BLACKTHORNE_KEEP_SOCIAL_GROUPS as BLACKTHORNE_KEEP_SOCIAL_GROUPS_DATA } from './blackthorne-court-cast.js';
 export { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 
 export const ART_ASSETS = {
@@ -907,7 +908,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.blackthorneKeep,
     hasIllustratedPlate: true,
     resources: ['iron_ore', 'silver', 'slate', 'timber'],
-    presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne', 'odran_voss', 'kael_draven', 'aldwin_crowe', 'ysabet_marlowe', 'mistress_elowen', 'seraphine_ashford', 'mathias_wrenford', 'isolde_fenwick', 'tristan_valehart'],
+    presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne', 'odran_voss', 'kael_draven', 'aldwin_crowe', 'ysabet_marlowe', 'mistress_elowen', 'seraphine_ashford', 'mathias_wrenford', 'isolde_fenwick', 'tristan_valehart', 'eveline_rosenthal', 'malcolm_greymark', 'hugh_fenmere', 'alistair_penrose', 'roland_ashcombe', 'benedict_crownhall', 'corvin_steelwright', 'garrick_morn', 'oswin_fletcher', 'edric_stoneward', 'roderic_vale', 'gareth_blackthorn', 'halric_voss', 'brynn_calder', 'torren_reed', 'evelyne_marcell', 'beatrice_fenwick', 'nella_reed', 'ysoria_vale'],
     description: 'Eldar Garamov\'s ancestral fortress built of Graveglass Quarry stone and Slate Widow roofing above Blackthorne Ward (4,400 residents), housing the Great Survey Archive, Garamov Mint, Garamov Family Vault, Winter Reserve Granaries, Blackthorne Infirmary, Black Banner Bastion, and Aliya\'s Rose Garden.'
   },
   {
@@ -2798,7 +2799,9 @@ export const EXPANDED_POLITICAL_CAST_15 = [
 ];
 
 export const TOGRUL_GARAMOV_CHARACTER = { ...TOGRUL_GARAMOV_CANON };
-export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4, ...GARAMOV_FOUR_CHARACTERS, ...BLACKTHORNE_HOUSEHOLD_CHARACTERS];
+export const CANON_SOCIAL_GROUPS = [...BLACKTHORNE_KEEP_SOCIAL_GROUPS_DATA];
+
+export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4, ...GARAMOV_FOUR_CHARACTERS, ...BLACKTHORNE_HOUSEHOLD_CHARACTERS, ...BLACKTHORNE_COURT_CHARACTERS];
 
 // Attach canonical house/family/institution metadata onto every character record
 for (const c of CANON_CHARACTERS) {
@@ -2973,7 +2976,26 @@ export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
   rhela_taryn: 'assets/art/extended/steward-ordel.jpg',
   berric_kest: 'assets/art/extended/steward-marcher.jpg',
   tavren_sarven: 'assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg',
-  edran_sarven: 'assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg'
+  edran_sarven: 'assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg',
+  eveline_rosenthal: 'assets/art/extended/eveline-rosenthal-silver-envoy.svg',
+  malcolm_greymark: 'assets/art/extended/malcolm-greymark-house-marshal.svg',
+  hugh_fenmere: 'assets/art/extended/hugh-fenmere-warden-of-lands.svg',
+  alistair_penrose: 'assets/art/extended/alistair-penrose-keeper-of-seal.svg',
+  roland_ashcombe: 'assets/art/extended/roland-ashcombe-shield-at-door.svg',
+  benedict_crownhall: 'assets/art/extended/benedict-crownhall-keeper-of-purse.svg',
+  corvin_steelwright: 'assets/art/extended/corvin-steelwright-steel-keeper.svg',
+  garrick_morn: 'assets/art/extended/garrick-morn-black-gavel.svg',
+  oswin_fletcher: 'assets/art/extended/oswin-fletcher-ravens-reach.svg',
+  edric_stoneward: 'assets/art/extended/edric-stoneward-stonebreaker.svg',
+  roderic_vale: 'assets/art/extended/roderic-vale-black-spur.svg',
+  gareth_blackthorn: 'assets/art/extended/gareth-blackthorn-iron-hand.svg',
+  halric_voss: 'assets/art/extended/halric-voss-reluctant-veteran.svg',
+  brynn_calder: 'assets/art/extended/brynn-calder-standard-bearer.svg',
+  torren_reed: 'assets/art/extended/torren-reed-master-of-scouts.svg',
+  evelyne_marcell: 'assets/art/extended/evelyne-marcell-velvet-rose.svg',
+  beatrice_fenwick: 'assets/art/extended/beatrice-fenwick-household-courtesy.svg',
+  nella_reed: 'assets/art/extended/nella-reed-senior-attendant.svg',
+  ysoria_vale: 'assets/art/extended/ysoria-vale-literate-companion.svg'
 });
 
 for (const c of CANON_CHARACTERS) {

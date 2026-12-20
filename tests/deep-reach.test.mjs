@@ -112,7 +112,7 @@ test('Korvin resolves through supplemental character, cognitive memory and liter
   assert.equal(KORVIN_VARGA_CHARACTER.name, 'Korvin Varga');
   assert.equal(KORVIN_VARGA_CHARACTER.title, 'The Frost-Ledger · Underworld Sovereign of the Deep Reach');
   assert.ok(!ALL_COGNITIVE_NPCS.some(character => character.id === 'korvin_varga'));
-  assert.equal(ALL_COGNITIVE_NPCS.length, 119);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 137);
   assert.equal(getAuthoritativeCharacter('korvin_varga').name, 'Korvin Varga');
   assert.equal(getCharacterLiteraryProfile('korvin_varga').characterId, 'korvin_varga');
   const sim = new GameSimulation();

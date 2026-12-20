@@ -1,0 +1,309 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  CANON_CHARACTERS,
+  CANON_SETTLEMENTS,
+  CANON_SOCIAL_GROUPS,
+} from '../game/canon-data.js';
+import {
+  ALL_COGNITIVE_NPCS,
+  CHARACTER_BY_ID_MAP,
+  CHARACTER_CAPABILITY_REGISTRY,
+  SUPPLEMENTAL_CHARACTER_BY_ID_MAP,
+  getAuthoritativeCharacter,
+  getCharacterCapabilities,
+  getFullCharacterProfile
+} from '../game/npc-dossiers.js';
+import {
+  AUTONOMOUS_AGENT_PROFILES,
+  INITIAL_DIRECTED_EDGES
+} from '../game/living-realm.js';
+import {
+  CHARACTER_LITERARY_PROFILE_IDS
+} from '../game/character-literary-canon.js';
+import {
+  EXPANDED_CHARACTER_JOURNEY_IDS
+} from '../game/character-journey-weave.js';
+import {
+  BLACKTHORNE_COURT_CHARACTERS,
+  EVELYNE_MARCELL_STORYCARD_ONLY,
+  BLACKTHORNE_KEEP_SOCIAL_GROUPS
+} from '../game/blackthorne-court-cast.js';
+import {
+  GAZETTEER_LOCATION_FEATURES,
+  GAZETTEER_ROUTE_NETWORKS,
+  GAZETTEER_LOCATIONS,
+  GAZETTEER_ROUTES
+} from '../game/world-gazetteer.js';
+import { buildExpandedWorldRegistry } from '../game/world-expansion.js';
+import { L5_SETTLEMENT_LAYOUTS } from '../game/l5-settlement-renderer.js';
+import { GameSimulation } from '../game/engine-core.js';
+import { selectSettlementPresence, selectLocationDossier } from '../game/selectors/world-intelligence.js';
+import { renderSettlementHubHTML } from '../game/ui-modals.js';
+import { StoryCardBridge } from '../game/story-card-bridge.js';
+import { POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
+
+const EXPECTED_IDS = Object.freeze([
+  'eveline_rosenthal',
+  'malcolm_greymark',
+  'hugh_fenmere',
+  'alistair_penrose',
+  'roland_ashcombe',
+  'benedict_crownhall',
+  'corvin_steelwright',
+  'garrick_morn',
+  'oswin_fletcher',
+  'edric_stoneward',
+  'roderic_vale',
+  'gareth_blackthorn',
+  'halric_voss',
+  'brynn_calder',
+  'torren_reed',
+  'beatrice_fenwick',
+  'nella_reed',
+  'ysoria_vale'
+]);
+
+const STORYCARD_ONLY_ID = 'evelyne_marcell';
+
+const RESERVED_IDS = Object.freeze([
+  'mathias_wrenford',
+  'isolde_fenwick',
+  'tristan_valehart'
+]);
+
+test('the 18 approved Blackthorne main characters are canonical, cognitive, autonomous and individually profiled', () => {
+  const moduleIds = BLACKTHORNE_COURT_CHARACTERS.map(character => character.id);
+  assert.equal(moduleIds.length, 18);
+  assert.equal(new Set(moduleIds).size, 18);
+  assert.deepEqual([...moduleIds].sort(), [...EXPECTED_IDS].sort());
+  for (const id of RESERVED_IDS) {
+    assert.ok(!moduleIds.includes(id), `reserved manual character was added to the court module: ${id}`);
+  }
+
+  const canonicalIds = new Set(CANON_CHARACTERS.map(character => character.id));
+  const cognitiveIds = new Set(ALL_COGNITIVE_NPCS.map(character => character.id));
+  const keep = CANON_SETTLEMENTS.find(location => location.id === 'blackthorne_keep');
+  assert.ok(keep);
+
+  for (const id of EXPECTED_IDS) {
+    const character = CHARACTER_BY_ID_MAP.get(id);
+    assert.ok(character, `missing authoritative character record: ${id}`);
+    assert.ok(canonicalIds.has(id), `not in canonical cast: ${id}`);
+    assert.ok(cognitiveIds.has(id), `not in cognitive cast: ${id}`);
+    assert.equal(CHARACTER_CAPABILITY_REGISTRY[id]?.searchable, true, `not searchable: ${id}`);
+    assert.equal(character.locationId, 'blackthorne_keep', `wrong home location: ${id}`);
+    assert.ok(character.art?.startsWith('assets/art/extended/'), `missing dedicated portrait path: ${id}`);
+    assert.ok(keep.presentCharacters.includes(id), `not in Blackthorne presence registry: ${id}`);
+    assert.ok(AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === id), `missing Living Realm agent: ${id}`);
+
+    const profile = getFullCharacterProfile(character);
+    assert.ok(profile?.cognitiveIdentity, `missing cognitive identity: ${id}`);
+    assert.ok(profile.voice?.length > 30, `missing voice: ${id}`);
+    assert.equal(profile.dailySchedule.length, 4, `expected four daily blocks: ${id}`);
+    assert.deepEqual(profile.dailySchedule.map(block => block.timeBlock), ['dawn', 'midday', 'dusk', 'night']);
+    assert.ok(profile.literaryProfile?.expandedJourney, `missing literary journey: ${id}`);
+    assert.ok(profile.literaryProfile.sceneSeeds?.length >= 3, `missing scene seeds: ${id}`);
+    assert.ok(profile.literaryProfile.arcStages?.length >= 4, `missing four-stage narrative arc: ${id}`);
+    assert.ok(character.officeBoundaries?.length > 30, `missing office boundaries: ${id}`);
+    if (id === 'roland_ashcombe') assert.match(character.officeBoundaries, /Toğrul Garamov retains the separate Household Champion remit/i);
+    if (id === 'corvin_steelwright') assert.match(character.officeBoundaries, /Hadrik remains House Garamov’s Master Armorer and Master Smith/i);
+    if (id === 'roderic_vale') assert.match(character.officeBoundaries, /Seraphine Ashford retains direct command/i);
+  }
+
+  assert.equal(CANON_CHARACTERS.length, 125);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 137);
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 64);
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 139);
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 139);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 139);
+});
+
+test('Lady Evelyne Marcell remains separately searchable and story-card-only', () => {
+  const figure = EVELYNE_MARCELL_STORYCARD_ONLY;
+  assert.equal(figure.id, STORYCARD_ONLY_ID);
+  assert.equal(figure.storyCardOnly, true);
+  assert.equal(figure.age, 18);
+  assert.equal(figure.locationId, 'blackthorne_keep');
+  assert.ok(!CANON_CHARACTERS.some(character => character.id === STORYCARD_ONLY_ID));
+  assert.ok(!ALL_COGNITIVE_NPCS.some(character => character.id === STORYCARD_ONLY_ID));
+  assert.ok(!AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === STORYCARD_ONLY_ID));
+  assert.equal(SUPPLEMENTAL_CHARACTER_BY_ID_MAP.get(STORYCARD_ONLY_ID), figure);
+  assert.equal(getAuthoritativeCharacter(STORYCARD_ONLY_ID), figure);
+  const capability = getCharacterCapabilities(STORYCARD_ONLY_ID);
+  assert.equal(capability.registryTier, 'supplemental_storycard');
+  assert.equal(capability.isCanonical, false);
+  assert.equal(capability.hasCognitiveProfile, false);
+  assert.equal(capability.canFullParley, false);
+  assert.equal(capability.searchable, true);
+  assert.ok(!INITIAL_DIRECTED_EDGES.some(edge => edge.fromId === STORYCARD_ONLY_ID || edge.toId === STORYCARD_ONLY_ID), 'story-card-only figure must not create live NPC relationship edges');
+  assert.ok(getFullCharacterProfile(figure)?.voice?.length > 30);
+  assert.ok(getFullCharacterProfile(figure)?.literaryProfile?.expandedJourney);
+  assert.ok(POLITICAL_ARCHIVE_CARDS.some(card => card.id === 'pol_evelyne_marcell'));
+  const archiveMatches = new StoryCardBridge().getCardsForEntity('Lady Evelyne Marcell', 6);
+  assert.ok(archiveMatches.some(card => card.id === 'pol_evelyne_marcell'));
+});
+
+test('the three user-reserved household professionals remain the existing distinct main-canon records', () => {
+  const expected = {
+    mathias_wrenford: 'household_seneschal',
+    isolde_fenwick: 'household_physician',
+    tristan_valehart: 'household_stablemaster'
+  };
+  for (const [id, role] of Object.entries(expected)) {
+    const record = CANON_CHARACTERS.find(character => character.id === id);
+    assert.ok(record, `existing reserved record disappeared: ${id}`);
+    assert.equal(record.role, role);
+    assert.equal(record.locationId, 'blackthorne_keep');
+  }
+  assert.ok(!BLACKTHORNE_COURT_CHARACTERS.some(character => RESERVED_IDS.includes(character.id)));
+});
+
+test('Officers, Counsel & Wardens displays all new figures and the Ladies remain a distinct social group', () => {
+  const keep = CANON_SETTLEMENTS.find(location => location.id === 'blackthorne_keep');
+  assert.ok(keep);
+  const sim = new GameSimulation({ seed: 20261220 });
+  const presence = selectSettlementPresence(sim, 'blackthorne_keep');
+  const officerIds = new Set(presence.officersAndCourt.map(character => character.id));
+
+  for (const id of [...EXPECTED_IDS, STORYCARD_ONLY_ID]) {
+    assert.ok(officerIds.has(id), `${id} is missing from Officers, Counsel & Wardens`);
+  }
+  assert.equal(presence.officersAndCourt.find(character => character.id === STORYCARD_ONLY_ID)?.storyCardOnly, true);
+  assert.equal(presence.socialGroups.length, 1);
+  assert.equal(presence.socialGroups[0].id, 'blackthorne_keep_ladies');
+  assert.deepEqual(presence.socialGroups[0].memberIds, ['beatrice_fenwick', 'nella_reed', 'ysoria_vale']);
+  assert.equal(CANON_SOCIAL_GROUPS.length, 1);
+  assert.equal(BLACKTHORNE_KEEP_SOCIAL_GROUPS.length, 1);
+  assert.equal(presence.totalPresentCount, 39);
+
+  const html = renderSettlementHubHTML(keep, 'lords_hall', sim);
+  const socialGroupStart = html.indexOf('<section class="artisan-court-social-group" data-social-group-id="blackthorne_keep_ladies">');
+  assert.notEqual(socialGroupStart, -1, 'the Ladies must render inside their own social-circle section');
+  const socialGroupEnd = html.indexOf('</section>', socialGroupStart);
+  assert.ok(socialGroupEnd > socialGroupStart, 'the social-circle section must close cleanly');
+  const socialGroup = html.slice(socialGroupStart, socialGroupEnd);
+  for (const id of ['beatrice_fenwick', 'nella_reed', 'ysoria_vale']) {
+    assert.match(socialGroup, new RegExp('data-character-id="' + id + '"'), id + ' must have an individual card in the group');
+    assert.match(socialGroup, new RegExp('data-action="open-dossier" data-id="' + id + '"'), id + ' must retain an individual dossier action');
+  }
+  assert.doesNotMatch(socialGroup, /data-character-id="eveline_rosenthal"/, 'unrelated officers must not be absorbed into the Ladies circle');
+  assert.doesNotMatch(socialGroup, new RegExp('data-character-id="' + STORYCARD_ONLY_ID + '"'), 'Evelyne remains separate from the Ladies social group');
+  const storyCardIndex = html.indexOf('data-character-id="' + STORYCARD_ONLY_ID + '"');
+  const storyCardEnd = html.indexOf('</article>', storyCardIndex);
+  assert.ok(storyCardIndex >= 0 && storyCardEnd > storyCardIndex, 'Evelyne must have a visible court story-card entry');
+  const storyCardMarkup = html.slice(storyCardIndex, storyCardEnd);
+  assert.match(storyCardMarkup, /Story Card/);
+  assert.match(storyCardMarkup, /data-storycard-only="true"/);
+  assert.doesNotMatch(storyCardMarkup, /data-action="open-parley"/, 'story-card-only figure must not offer autonomous parley');
+});
+
+test('new directed relationships preserve sovereign and existing institutional authority', () => {
+  const edges = new Set(INITIAL_DIRECTED_EDGES.map(edge => edge.fromId + '->' + edge.toId));
+  for (const id of EXPECTED_IDS) {
+    assert.ok(edges.has(id + '->eldar_garamov'), `missing directed relationship ${id} -> Eldar`);
+    assert.ok(edges.has('eldar_garamov->' + id), `missing directed relationship Eldar -> ${id}`);
+  }
+  for (const pair of [
+    ['malcolm_greymark', 'garran_holt'],
+    ['benedict_crownhall', 'ysabet_marlowe'],
+    ['oswin_fletcher', 'aldwin_crowe'],
+    ['torren_reed', 'odran_voss'],
+    ['roland_ashcombe', 'togrul_garamov'],
+    ['corvin_steelwright', 'hadrik_stonehand'],
+    ['roderic_vale', 'seraphine_ashford']
+  ]) {
+    assert.ok(edges.has(pair[0] + '->' + pair[1]));
+  }
+});
+
+test('Vault and Private Chambers are restricted L5 interior features, not invented settlement pins', () => {
+  const keep = CANON_SETTLEMENTS.find(location => location.id === 'blackthorne_keep');
+  const districts = new Set(L5_SETTLEMENT_LAYOUTS.blackthorne_keep.districts.map(district => district.id));
+  assert.ok(districts.has('family_vault'));
+  assert.ok(districts.has('private_chambers'));
+  const districtRecords = L5_SETTLEMENT_LAYOUTS.blackthorne_keep.districts;
+  const bounds = district => ({
+    left: district.x - district.w / 2,
+    right: district.x + district.w / 2,
+    top: district.y - district.h / 2,
+    bottom: district.y + district.h / 2
+  });
+  for (const id of ['family_vault', 'private_chambers']) {
+    const current = districtRecords.find(district => district.id === id);
+    const a = bounds(current);
+    for (const other of districtRecords.filter(district => district.id !== id)) {
+      const b = bounds(other);
+      const separated = a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+      assert.ok(separated, `${id} footprint must not overlap ${other.id}`);
+    }
+  }
+
+  for (const [id, districtId] of [
+    ['garamov_family_vault', 'family_vault'],
+    ['eldar_aliya_private_chambers', 'private_chambers']
+  ]) {
+    const feature = GAZETTEER_LOCATION_FEATURES.find(entry => entry.id === id);
+    assert.ok(feature, `missing feature record: ${id}`);
+    assert.equal(feature.parentLocationId, keep.id);
+    assert.equal(feature.districtId, districtId);
+    assert.equal(feature.x, undefined);
+    assert.equal(feature.y, undefined);
+    assert.match(feature.accessRule, /permission|authorized|invitation/i);
+  }
+
+  const sim = new GameSimulation({ seed: 20261220 });
+  const dossier = selectLocationDossier(sim, 'blackthorne_keep');
+  assert.deepEqual(new Set(dossier.locationFeatures.map(feature => feature.id)), new Set([
+    'garamov_family_vault',
+    'eldar_aliya_private_chambers'
+  ]));
+});
+
+test('Salt Road, Skeld maritime and Ordel river networks bind to existing surveyed geography', () => {
+  const routeIds = new Set(GAZETTEER_ROUTES.map(route => route.id));
+  const locationIds = new Set(GAZETTEER_LOCATIONS.map(location => location.id));
+  const salt = GAZETTEER_ROUTE_NETWORKS.find(network => network.id === 'salt_road');
+  const maritime = GAZETTEER_ROUTE_NETWORKS.find(network => network.id === 'skeld_maritime_lanes');
+  const ordel = GAZETTEER_ROUTE_NETWORKS.find(network => network.id === 'ordel_river_ferry_gauge');
+  const minor = GAZETTEER_ROUTE_NETWORKS.find(network => network.id === 'borderland_minor_paths');
+
+  assert.ok(salt && maritime && ordel && minor);
+  assert.equal(GAZETTEER_LOCATIONS.length, 120);
+  assert.ok(salt.routeIds.length >= 7);
+  for (const network of [salt, maritime, ordel]) {
+    assert.ok(network.routeIds.length > 0);
+    assert.ok(network.routeIds.every(id => routeIds.has(id)), `network has an unregistered route: ${network.id}`);
+    assert.ok(network.anchorLocationIds.every(id => locationIds.has(id)), `network has an unregistered location: ${network.id}`);
+  }
+  assert.equal(minor.routeHierarchy, 'local');
+  assert.equal(minor.corridorType, 'local_parish');
+
+  const ferry = GAZETTEER_LOCATION_FEATURES.find(feature => feature.id === 'ordel_ferry_ledger_gauge');
+  assert.ok(ferry);
+  assert.equal(ferry.parentLocationId, 'tiravel');
+  assert.ok(ferry.linkedRouteIds.every(id => routeIds.has(id)));
+  assert.match(ferry.description, /gauge is an observation, not a flood prediction/i);
+
+  const saltRoute = GAZETTEER_ROUTES.find(route => route.id === salt.routeIds[0]);
+  assert.ok(saltRoute.routeNetworkIds.includes('salt_road'));
+
+  const sim = new GameSimulation({ seed: 20261220 });
+  const tiravelDossier = selectLocationDossier(sim, 'tiravel');
+  assert.ok(tiravelDossier.locationFeatures.some(feature => feature.id === 'ordel_ferry_ledger_gauge'));
+  assert.ok(tiravelDossier.routeNetworks.some(network => network.id === 'ordel_river_ferry_gauge'));
+  const saltStationDossier = selectLocationDossier(sim, 'saltpan_station');
+  assert.ok(saltStationDossier.routeNetworks.some(network => network.id === 'salt_road'));
+});
+
+test('deterministically generated local parish tracks enter the Borderland Minor Paths network', () => {
+  const expanded = buildExpandedWorldRegistry(20261220);
+  const localPaths = expanded.allRoutes.filter(route =>
+    route.roadHierarchy === 'local'
+    && route.routeNetworkIds?.includes('borderland_minor_paths')
+  );
+  assert.ok(localPaths.length > 0);
+  assert.ok(localPaths.every(route => route.corridorType === 'local_parish'));
+  assert.ok(localPaths.every(route => route.distanceKm > 0));
+});
