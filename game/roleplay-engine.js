@@ -193,7 +193,7 @@ export class RoleplayEngine {
     if (custom[charId]) {
       base = custom[charId];
     } else if (ch?.polityId === 'garamov_domain') {
-      base = { advisorId: 'serella_garamov', speaker: 'Serella Garamov', note: `${ch.name} answers to your Blackthorne household roll; bind any order cleanly to ${(ch.vocabulary || 'domain duty').split(',')[0].trim()}.` };
+      base = { advisorId: 'serella_garamov', speaker: 'Serella Garamov', note: ch.officeBoundaries || (ch.name + ' serves within the Garamov Domain. Verify the limits of their office.') };
     } else if (ch?.role === 'elector') {
       const cleanFear = String(ch.fears || 'stability').replace(/\.+$/, '').trim();
       base = { advisorId: 'aliya_jamiyeva', speaker: 'Grand Duchess Aliya', note: `${ch.name} holds one of the Seven Elector hands (${ch.toneTag || 'Elector'})—weigh their fear cleanly: ${cleanFear}.` };

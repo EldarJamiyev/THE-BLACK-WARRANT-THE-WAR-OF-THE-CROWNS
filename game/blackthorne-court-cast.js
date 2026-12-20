@@ -23,6 +23,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
     polityId: 'garamov_domain',
     locationId: keep,
     role: 'household_envoy',
+    relationshipBond: { type: 'former_companion_and_co_parent', with: 'eldar_garamov', status: 'Romantic relationship ended respectfully. They share parenthood of Darian. Eveline is not Eldar’s wife and retains an independent household.' },
     occupation: 'Principal diplomatic envoy',
     personality: { honour: 86, ambition: 54, cynicism: 48, paranoia: 38, mercy: 62, greed: 12, compactLoyalty: 92, pragmatism: 82 },
     publicStance: 'Represents House Garamov in authorized noble audiences, embassies, correspondence and negotiations. Of Veyrmark noble origin, she is Darian Garamov’s mother and Eldar’s acknowledged adult former companion.',

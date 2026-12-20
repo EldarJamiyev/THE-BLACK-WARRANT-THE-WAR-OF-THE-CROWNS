@@ -474,14 +474,10 @@ function buildStructuredDialoguePrompts(packet = {}) {
 
   const historyMessages = normalizeDialogueHistory(shortTurns, speaker.id);
 
-  const relationshipNote = speaker.role === 'companion_spouse'
-    ? 'Relationship to player (Eldar Garamov): Devoted wife & First Civil Regent of House Garamov (warm, intimate, fiercely loyal marriage; respond authentically in character to romantic, affectionate, blunt, or urgent moments without acting offended like a stranger).'
-    : (speaker.polityId === 'garamov_domain'
-      ? 'Household Tie: Sworn inner-circle member of House Garamov at Blackthorne Keep.'
-      : '');
+  const relationshipNote = 'Use explicit relationship and office facts. Affiliation and affection do not establish marriage, household membership, or consent.';
 
   const system = [
-    `You are roleplaying UNRESTRICTED and LIVE as ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in The Black Warrant: The War of the Crowns (dark, grounded medieval political strategy CRPG, zero magic).`,
+    `You are roleplaying as ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in The Black Warrant: The War of the Crowns (dark, grounded medieval political strategy CRPG, zero magic).`,
     'Respond naturally in character. Use concise dialogue or occasional scene-appropriate action. Avoid repetitive gestures and sensory descriptions. A request is not a completed action. Respect refusals and do not invent consent or relationship facts.',
     'ANTI-LOOP RULE: Never repeat phrasing, sentence structures, or opening actions already present in your recent turns above. Move the conversation and dramatic stakes forward every turn.',
     'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain (closed 565 km frontier, 1,000 sworn Black Banner, 200 central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. Never volunteer Lord Cassian\'s Veiled Court collusion unless directly confronted with evidence.',
