@@ -266,6 +266,7 @@ test('Vault and Private Chambers are restricted L5 interior features, not invent
 test('every canonical location opens a complete site narrative and every attached archive record', () => {
   const sim = new GameSimulation({ seed: 20261220 });
   assert.equal(CANON_SETTLEMENTS.length, 120);
+  const escaped = value => String(value ?? '').replace(/[&<>\"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' })[character]);
 
   for (const settlement of CANON_SETTLEMENTS) {
     const dossier = selectLocationDossier(sim, settlement.id);
@@ -275,23 +276,23 @@ test('every canonical location opens a complete site narrative and every attache
 
     for (const feature of dossier.locationFeatures || []) {
       assert.ok(html.includes(feature.name), 'missing named feature ' + feature.id + ' at ' + settlement.id);
-      if (feature.description) assert.ok(html.includes(feature.description), 'missing full feature description ' + feature.id);
-      if (feature.accessRule) assert.ok(html.includes(feature.accessRule), 'missing feature access rule ' + feature.id);
+      if (feature.description) assert.ok(html.includes(escaped(feature.description)), 'missing full feature description ' + feature.id);
+      if (feature.accessRule) assert.ok(html.includes(escaped(feature.accessRule)), 'missing feature access rule ' + feature.id);
     }
     for (const network of dossier.routeNetworks || []) {
       assert.ok(html.includes(network.name), 'missing route network ' + network.id + ' at ' + settlement.id);
-      if (network.accessAndUse) assert.ok(html.includes(network.accessAndUse), 'missing route-use record ' + network.id);
-      if (network.operationalLimits) assert.ok(html.includes(network.operationalLimits), 'missing route limits ' + network.id);
+      if (network.accessAndUse) assert.ok(html.includes(escaped(network.accessAndUse)), 'missing route-use record ' + network.id);
+      if (network.operationalLimits) assert.ok(html.includes(escaped(network.operationalLimits)), 'missing route limits ' + network.id);
     }
     for (const connection of dossier.connections || []) {
-      assert.ok(html.includes(connection.name), 'missing surveyed connection ' + connection.nodeId + ' at ' + settlement.id);
+      assert.ok(html.includes(escaped(connection.name)), 'missing surveyed connection ' + connection.nodeId + ' at ' + settlement.id);
     }
     for (const event of dossier.linkedEvents || []) {
-      if (event.title) assert.ok(html.includes(event.title), 'missing linked chronicle event ' + event.id);
+      if (event.title) assert.ok(html.includes(escaped(event.title)), 'missing linked chronicle event ' + event.id);
     }
     for (const group of dossier.socialGroups || []) {
       assert.ok(html.includes(group.name), 'missing local social group ' + group.id);
-      assert.ok(html.includes(group.description), 'missing full social-group description ' + group.id);
+      assert.ok(html.includes(escaped(group.description)), 'missing full social-group description ' + group.id);
     }
   }
 });
