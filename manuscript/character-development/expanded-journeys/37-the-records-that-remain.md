@@ -806,7 +806,7 @@ The following named places are existing canonical assets and institutions. This 
 
 ### Blackthorne Keep and the family household
 
-**Blackthorne Keep** is the ancestral sovereign seat, recorded with a population of 650 and garrison of 420. Its established spaces and institutions include the Great Survey Archive, Garamov Mint, Garamov Family Vault, Winter Reserve Granaries, Blackthorn Infirmary and Herb House, Black Banner Bastion, upper library and map-vault, training yard and armoury, high battlements and Aliya's Rose Garden. The same-name institutions in Blackthorne Ward must not be mistaken for extra buildings in a different town.
+**Blackthorne Keep** is the ancestral sovereign fortress and House seat, recorded with a population of 650 and garrison of 420. Its fortress-specific spaces include the Great Survey Archive, Garamov Family Vault, Black Banner Bastion, upper library and map-vault, training yard and armoury, high battlements and Aliya's Rose Garden. The **Garamov Mint and Weighhouse, Hall of Petitions and High Court, Blackthorn Infirmary and Herb House, and Winter Reserve Granaries belong to Blackthorne Ward below the Keep**; they serve the sovereign seat but are not duplicated inside the fortress. The Ward remains the separate 4,400-person town with its 180-person garrison.
 
 The household responsibilities remain distinct: Eldar is sovereign; Aliya holds civil authority under the Writ; Serella holds dynastic record and heir status; Garran Holt controls Keep access and household administration; Ysabet audits expenditure; Harlan controls military transport and field supply; Odran verifies intelligence and protected sources; Toğrul is the sovereign's household champion; Vane is an elder and private adviser with no formal office.
 
