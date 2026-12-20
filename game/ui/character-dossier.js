@@ -82,6 +82,45 @@ function renderDossierManuscriptSources(profile) {
     + '</div></section>';
 }
 
+
+function renderDossierNarrativeBiography(profile) {
+  if (!profile) return '';
+  const paragraphs = [];
+  const add = (lead, values, tail = '') => {
+    if (!Array.isArray(values) || !values.length) return;
+    paragraphs.push(lead + values.join(' ') + tail);
+  };
+  if (profile.narrativeFunction) {
+    paragraphs.push('The narrative centre of this life is established as follows: ' + profile.narrativeFunction
+      + ' This describes the character’s place in the wider human and political story; it does not prescribe a final choice or outcome.');
+  }
+  add('The biography rests on these established life, identity and continuity anchors: ', profile.establishedAnchors,
+    ' Together they form the record that later scenes must respect.');
+  add('The defining pressures in this character’s public and private life are: ', profile.centralTensions,
+    ' These pressures can change through play, but they are not interchangeable or resolved by assumption.');
+  add('The character’s independent aims are: ', profile.independentAims,
+    ' These goals belong to the character and should not be reduced to automatic obedience or a single political function.');
+  add('The relationships that shape this life are understood through: ', profile.relationshipLenses,
+    ' Each bond retains its own history, limits and direction; one relationship does not determine another.');
+  add('The personal voice and convictions beneath the public role are recorded in these terms: ', profile.privateVoiceLines,
+    ' They provide interior texture without granting the character knowledge they have not earned.');
+  add('In conversation, the character’s established manner is governed by: ', profile.dialogueRules,
+    ' Speech should remain consistent with that temperament, vocabulary and authority.');
+  add('The long-form arc is arranged around these stages of pressure and change: ', profile.arcStages,
+    ' The stages describe a possible structure for development, not a forced campaign result.');
+  add('The story leaves these dramatic questions open: ', profile.dramaticQuestions,
+    ' Their answers must emerge from the manuscript, canon and player-driven events rather than being assumed in advance.');
+  add('The record supports further scenes built around: ', profile.sceneSeeds,
+    ' These are prompts for meaningful development, not events that have already happened.');
+  add('Finally, continuity is protected by these explicit boundaries: ', profile.canonBoundaries,
+    ' They preserve the difference between recorded fact, character belief, authorial design and unresolved possibility.');
+  return '<section class="dossier-biography-narrative" data-testid="dossier-biographical-narrative">'
+    + '<div class="intel-subhead">Expanded Biographical Narrative</div>'
+    + '<p class="intel-note">A continuous reading synthesized from this character’s established canon, literary profile and personal arc. It expands the presentation without inventing a new fixed past.</p>'
+    + paragraphs.map(paragraph => '<p>' + esc(paragraph) + '</p>').join('')
+    + '</section>';
+}
+
 function renderDossierLiteraryExpansion(profile) {
   if (!profile) return '';
   const sections = [
@@ -104,8 +143,8 @@ function renderDossierLiteraryExpansion(profile) {
     ? '<details class="dossier-journey-guidance"><summary>Additional narrative and continuity guidance</summary><p>' + esc(journey.runtimeGuidance) + '</p></details>'
     : '';
   return '<div class="dossier-expanded-literary-record" data-testid="dossier-expanded-literary-record">'
+    + renderDossierNarrativeBiography(profile)
     + '<div data-testid="dossier-literary-profile">'
-    + (profile.narrativeFunction ? '<p class="dossier-prose">' + esc(profile.narrativeFunction) + '</p>' : '')
     + sections + journeySummary + journeyGuidance
     + '</div>'
     + renderDossierManuscriptSources(profile)
