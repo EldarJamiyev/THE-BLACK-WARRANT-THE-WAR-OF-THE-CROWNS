@@ -2,7 +2,7 @@ import { esc } from '../ui-chrome.js';
 import { selectSettlementPresence } from '../selectors/world-intelligence.js';
 import { getCharacterPortraitMarkup } from '../canon-data.js';
 import {
-  KORVIN_VARGA_CHARACTER, DEEP_REACH_NODES, DEEP_REACH_CASTES,
+  KORVIN_VARGA_CHARACTER, DEEP_REACH_NODES, DEEP_REACH_WORK_ORGANIZATIONS,
   DEEP_REACH_FIVE_MEASURES, DEEP_REACH_TACTICAL_RULES,
   ensureDeepReachState
 } from '../deep-reach.js';
@@ -47,7 +47,7 @@ export function renderDeepReachDrawerHTML(sim) {
     return `<div class="dr-node"><b>${esc(discovered ? node.name : (rec.status === 'rumoured' ? 'Rumoured sector' : 'Unsurveyed sector'))}</b><span>${esc(String(rec.status || node.initialStatus).toUpperCase())}</span><p>${esc(discovered ? node.description : 'Location and condition are not established by the current survey.')}</p></div>`;
   }).join('');
   const measures = DEEP_REACH_FIVE_MEASURES.map(item => `<div class="dr-item"><b>${esc(item.title)}</b><p>${esc(item.remit)}</p></div>`).join('');
-  const castes = DEEP_REACH_CASTES.map(item => `<div class="dr-item"><b>${esc(item.name)}</b><p>${esc(item.function)}</p></div>`).join('');
+  const workOrganizations = DEEP_REACH_WORK_ORGANIZATIONS.map(item => `<div class="dr-item"><b>${esc(item.name)}</b><p>${esc(item.function)}</p></div>`).join('');
   const stock = Object.entries(state.economy.stockKg).map(([id, amount]) => `<tr><td>${esc(id.replace(/_/g, ' '))}</td><td>${Number(amount || 0).toFixed(2)} kg</td><td>${fmt(state.economy.geologicalReserveKg[id] || 0)} kg</td></tr>`).join('');
   const reports = state.intelligence.reports.slice(0, 4).map(item => `<div class="dr-item"><b>${esc(item.subject)}</b><p>${esc(item.status.toUpperCase())} · ${pct(item.confidencePct)}% · Day ${fmt(item.day)}. ${esc(item.note)}</p></div>`).join('') || '<p class="dr-muted">No commissioned reports. The archive does not reveal foreign plans without evidence.</p>';
   const events = state.lastEvents.slice(-4).map(item => `<li>${esc(item)}</li>`).join('') || '<li>No recent incidents recorded.</li>';
@@ -178,7 +178,7 @@ export function renderDeepReachDrawerHTML(sim) {
     </div>
     <section class="dr-panel">
       <h3>Work Organizations and Safety</h3>
-      <div class="dr-two">${castes}</div>
+      <div class="dr-two">${workOrganizations}</div>
       <p class="dr-note">All work is governed by recorded service terms, transparent compensation, age-appropriate labour protections, safe-work inspections and a documented grievance route. The Five Measures preserve original records and report accidents, disputed pay and unsafe orders for review. Korvin is accountable for the conduct of the service under his administration.</p>
     </section>
     <section class="dr-panel">
