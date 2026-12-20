@@ -424,9 +424,9 @@ test('Phase 6.17: Every settlement court figure uses the same portrait-first sov
     return person;
   };
 
-  assert.equal(personFor('eldar_garamov').courtIsHero, true);
-  assert.equal(personFor('halric_sorne').courtIsCompact, true);
-  assert.equal(personFor('aliya_jamiyeva').courtIsHero, false);
+  assert.ok(personFor('eldar_garamov').courtIsHero);
+  assert.ok(personFor('halric_sorne').courtIsCompact);
+  assert.ok(!personFor('aliya_jamiyeva').courtIsHero);
 
   const html = renderCourtPresenceHTML(presence, {
     variant: 'settlement-hub',
@@ -436,6 +436,24 @@ test('Phase 6.17: Every settlement court figure uses the same portrait-first sov
   assert.match(html, /class="artisan-court-card"[^>]*data-character-id="aliya_jamiyeva"/);
   assert.match(html, /class="artisan-court-card is-compact-seat"[^>]*data-character-id="halric_sorne"/);
 
+  // The exact same renderer serves every canonical settlement. Confirm that
+  // every selected location figure still receives a court card.
+  for (const settlement of CANON_SETTLEMENTS) {
+    const locationPresence = selectSettlementPresence(sim, settlement.id);
+    const expectedCards = (locationPresence.courtSections || []).reduce((total, section) =>
+      total + section.subgroups.reduce((subgroupTotal, group) => subgroupTotal + group.people.length, 0), 0
+    );
+    const locationHtml = renderCourtPresenceHTML(locationPresence, {
+      variant: 'settlement-hub',
+      locationName: settlement.name
+    });
+    assert.equal(
+      (locationHtml.match(/class="artisan-court-card/g) || []).length,
+      expectedCards,
+      settlement.id + ' must render every selected court figure through the shared portrait-first card'
+    );
+  }
+
 
   const deepReach = fs.readFileSync(path.join(ROOT, 'game', 'ui', 'deep-reach-drawer.js'), 'utf8');
   assert.ok(
@@ -443,7 +461,7 @@ test('Phase 6.17: Every settlement court figure uses the same portrait-first sov
     'Deep Reach character cards must use the same portrait rail width'
   );
   assert.ok(
-    deepReach.includes('.dr-presence-portrait{width:86px;height:122px'),
+    deepReach.includes('.dr-presence-portrait{width:86px;height:122px;box-sizing:border-box'),
     'Deep Reach character portraits must use the same portrait dimensions'
   );
 });
