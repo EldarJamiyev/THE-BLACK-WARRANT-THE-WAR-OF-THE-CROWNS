@@ -6,7 +6,7 @@ test("completed character chapters are registered, single-viewpoint and at least
   const result = validateCharacterChapters();
   const chapters = new Map(result.chapters.map((chapter) => [chapter.file, chapter]));
 
-  assert.equal(result.chapter_count, 24);
+  assert.equal(result.chapter_count, 25);
   assert.equal(result.minimum_words, 10001);
   assert.equal(result.all_chapters_meet_minimum, true);
   assert.deepEqual([...chapters.keys()].sort(), [
@@ -26,6 +26,7 @@ test("completed character chapters are registered, single-viewpoint and at least
     "13-cedric-ravenshield-the-oath-that-must-think.md",
     "14-kael-draven-the-distance-between-charge-and-duty.md",
     "15-aldwin-crowe-the-memory-that-must-serve.md",
+    "15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md",
     "16-hadrik-stonehand-the-honest-weight-of-iron.md",
     "17-king-rovan-iii-the-crown-and-the-watch.md",
     "18-roderic-vael-the-measure-of-central-order.md",
@@ -53,6 +54,7 @@ test("completed character chapters are registered, single-viewpoint and at least
     ["13-cedric-ravenshield-the-oath-that-must-think.md", "Cedric Ravenshield", 12814],
     ["14-kael-draven-the-distance-between-charge-and-duty.md", "Kael Draven", 10703],
     ["15-aldwin-crowe-the-memory-that-must-serve.md", "Aldwin Crowe", 14279],
+    ["15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md", "Aldwin Crowe", 10328],
     ["16-hadrik-stonehand-the-honest-weight-of-iron.md", "Hadrik Stonehand", 16379],
     ["17-king-rovan-iii-the-crown-and-the-watch.md", "King Rovan III", 17313],
     ["18-roderic-vael-the-measure-of-central-order.md", "Duke Roderic Vael", 17579],
