@@ -4570,6 +4570,13 @@ export class GameSimulation {
     };
     if (parsed.clock) this.state.clock = { ...this.state.clock, ...parsed.clock };
     if (parsed.weather) this.state.weather = { ...this.state.weather, ...parsed.weather };
+    // Blackfrost is authoritative campaign state: restore the saved weather, road, crossing,
+    // watch-network and incident ledgers rather than retaining the receiving instance defaults.
+    this.state.blackfrost = ensureBlackfrostState(
+      parsed.blackfrost && typeof parsed.blackfrost === 'object'
+        ? JSON.parse(JSON.stringify(parsed.blackfrost))
+        : this.state.blackfrost || createInitialBlackfrostState()
+    );
     if (parsed.morality) this.state.morality = { ...this.state.morality, ...parsed.morality };
     if (parsed.roguery) this.state.roguery = { ...this.state.roguery, ...parsed.roguery };
     if (parsed.skills) this.state.skills = { ...this.state.skills, ...parsed.skills };

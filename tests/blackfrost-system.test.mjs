@@ -122,3 +122,24 @@ test('Blackfrost state survives compacted campaign save snapshots without loss',
   const restored = expandSnapshotObject(compactSnapshotObject(snapshot));
   assert.deepEqual(restored,snapshot);
 });
+
+test('Blackfrost weather, road and watch state survives the authoritative GameSimulation save/load path', () => {
+  const original = new GameSimulation({ seed:0 });
+  original.stepDay(8);
+  original.state.blackfrost.roads.rimegate_road.serviceabilityPct = 73;
+  original.state.blackfrost.roads.rimegate_road.status = 'ice_restricted';
+  original.state.blackfrost.watchNetwork.reliefSupplyDays = 4;
+  original.state.blackfrost.history.unshift({
+    day:8, type:'road_inspection', id:'blackfrost-save-reload-test',
+    title:'Recorded Rimegate inspection', text:'A saved road inspection remains in the campaign.'
+  });
+  const snapshot = original.exportSnapshot();
+  const restored = new GameSimulation({ seed:999999 });
+  assert.ok(restored.loadFromSnapshot(snapshot));
+  assert.deepEqual(restored.state.blackfrost,original.state.blackfrost);
+  assert.equal(restored.state.blackfrost.roads.rimegate_road.serviceabilityPct,73);
+  original.stepDay(4);
+  restored.stepDay(4);
+  assert.equal(restored.state.meta.lastDailyChecksum,original.state.meta.lastDailyChecksum,
+    'Blackfrost state and future campaign outcomes must remain deterministic after load.');
+});
