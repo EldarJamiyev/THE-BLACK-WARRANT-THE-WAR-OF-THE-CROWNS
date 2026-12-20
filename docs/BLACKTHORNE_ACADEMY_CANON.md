@@ -63,6 +63,14 @@ The established command structure remains intact:
 
 Edran is not an alternate captain-general, field marshal or assault commander. Academic certification and operational command are deliberately separate.
 
+## Darian Garamov — supervised family instruction, not recruitment
+
+Darian Garamov, age thirteen at Campaign Day 1, receives individualized instruction from Master Edran Thalen as a member of the ruling household. This is a supervised family-education track, not an Academy recruit application, candidate assessment, graduate record, Banner oath or sworn appointment. Darian is not an Academy recruit, not a Black Banner candidate and not a Black Banner member. His lessons do not create a recruit slot or add to the 1,000 sworn or the Domain's 700 permanent security personnel.
+
+His lessons may cover blade foundations, horsemanship, map-reading, rhetoric and theoretical recognition of criminal and espionage methods. His roguery knowledge is academic and defensive; practical infiltration, criminal conduct, intelligence operations and source handling are not authorized. The 3–2 points win over Ser Garrick Vane is a supervised pre-campaign exhibition with blunted practice weapons and padded protection. It demonstrates a promising technical point, not battlefield superiority. Garrick remains the more experienced senior champion. No injury, rank change or command appointment resulted.
+
+Darian's exceptional potential must not be confused with completed mastery. His instruction remains age-appropriate, supervised and subject to ordinary fatigue, equipment, time and safety limits. Any future Black Banner application would be a separate voluntary choice after the applicable age, training, examination, conduct review, oath and authenticated vacancy requirements are met.
+
 ## The campus
 
 The Academy's principal facilities are:
