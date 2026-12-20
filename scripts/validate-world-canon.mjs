@@ -221,8 +221,8 @@ if (webpCount !== 77) {
   fail(`Expected 77 derived WebP artwork variants in assets/art/manifest.json; found ${webpCount}`);
 }
 const supplementalCharacterPortraits = Object.values(artManifest.supplementalCharacterPortraits || {});
-if (supplementalCharacterPortraits.length !== 13) {
-  fail(`Expected 13 separately catalogued supplemental character JPG portraits; found ${supplementalCharacterPortraits.length}`);
+if (supplementalCharacterPortraits.length !== 35) {
+  fail(`Expected 35 separately catalogued supplemental character JPG portraits; found ${supplementalCharacterPortraits.length}`);
 }
 for (const portrait of supplementalCharacterPortraits) {
   if (!portrait.title || !/\.jpe?g$/i.test(portrait.path || "")) {
