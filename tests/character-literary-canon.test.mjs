@@ -972,7 +972,7 @@ test('Kael Draven Chapter 25, dossier route and literary guidance preserve canon
   assert.match(chapter, /The Three-Day Authorization/);
   assert.match(chapter, /Torvan Keld/);
   assert.match(chapter, /Siege of Frostwall/);
-  assert.match(chapter, /no winner or ranking result/i);
+  assert.match(chapter, /It established no victor, injury, ranking change or new combat achievement/i);
 
   const profile = getCharacterLiteraryProfile('kael_draven');
   assert.match(profile.narrativeFunction, /founding Black Banner assault commander/i);
