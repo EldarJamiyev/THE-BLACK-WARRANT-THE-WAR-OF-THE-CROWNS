@@ -547,6 +547,14 @@ export function recordDarianTrainingSession(simOrState, drillId = 'blade_foundat
   state.dynasty ||= {};
   const training = state.dynasty.darianTraining ||= { instructorId: 'edran_thalen', supervised: true, blackBannerCandidate: false, blackBannerMember: false, trainingSessions: [] };
   if (training.instructorId !== 'edran_thalen' || training.blackBannerCandidate || training.blackBannerMember) return { ok: false, message: 'Darian’s lessons must remain under Master Edran and outside Banner recruitment.' };
+  const sessionDay = Math.max(0, Math.floor(Number(day) || 0));
+  training.trainingSessions ||= [];
+  const previousSessionDay = Number.isFinite(Number(training.lastSessionDay))
+    ? Number(training.lastSessionDay)
+    : training.trainingSessions[0]?.day;
+  if (previousSessionDay === sessionDay) {
+    return { ok: false, message: 'Darian has already completed his supervised lesson for this campaign day; further training requires a later day and proper recovery.' };
+  }
   const lessons = {
     blade_foundations: { key: 'bladeTechnique', cap: 97, note: 'Measure, footwork, guard recovery and restraint.' },
     horsemanship: { key: 'horsemanship', cap: 94, note: 'Seat, rein control, animal welfare and safe dismounts.' },
@@ -558,8 +566,8 @@ export function recordDarianTrainingSession(simOrState, drillId = 'blade_foundat
   if (!lesson) return { ok: false, message: 'Unknown lesson. Criminal, infiltration or intelligence operations are unavailable to Darian.' };
   const baseline = Number(training[lesson.key] ?? DARIAN_GARAMOV_TRAINING_PROFILE.currentAbility[lesson.key] ?? 0);
   training[lesson.key] = Math.min(lesson.cap, baseline + 0.5);
-  const record = { day: Math.max(0, Math.floor(Number(day) || 0)), instructorId: 'edran_thalen', drillId, text: lesson.note, before: baseline, after: training[lesson.key] };
-  training.trainingSessions ||= [];
+  const record = { day: sessionDay, instructorId: 'edran_thalen', drillId, text: lesson.note, before: baseline, after: training[lesson.key] };
+  training.lastSessionDay = sessionDay;
   training.trainingSessions.unshift(record);
   return { ok: true, record, training, message: `Master Edran Thalen recorded a supervised ${drillId.replace(/_/g, ' ')} lesson for Darian. No Banner or Domain force total changed.` };
 }
