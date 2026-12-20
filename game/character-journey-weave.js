@@ -272,15 +272,17 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XXXIII_IDS.has(characterId) ? [HISTORY_XXXIII_DOCUMENT] : [])
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
-    biographicalManuscriptDocument: characterId === 'maerwynn_solmere'
-      ? 'manuscript/character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md'
-      : characterId === 'harlan_wycliffe'
-        ? 'manuscript/character-development/chapters/22-harlan-wycliffe-the-weight-behind-the-load.md'
-        : characterId === 'ysabet_marlowe'
-          ? 'manuscript/character-development/chapters/23-ysabet-marlowe-the-silver-before-winter.md'
-          : characterId === 'darian_garamov'
-            ? 'manuscript/eldar-garamov/the-silver-envoy-and-the-quick-measure.md'
-            : null,
+    biographicalManuscriptDocument: characterId === 'serella_garamov'
+      ? 'manuscript/character-development/chapters/24-serella-the-hours-the-register-cannot-hold.md'
+      : characterId === 'maerwynn_solmere'
+        ? 'manuscript/character-development/chapters/21-maerwynn-solmere-the-silence-in-the-seal.md'
+        : characterId === 'harlan_wycliffe'
+          ? 'manuscript/character-development/chapters/22-harlan-wycliffe-the-weight-behind-the-load.md'
+          : characterId === 'ysabet_marlowe'
+            ? 'manuscript/character-development/chapters/23-ysabet-marlowe-the-silver-before-winter.md'
+            : characterId === 'darian_garamov'
+              ? 'manuscript/eldar-garamov/the-silver-envoy-and-the-quick-measure.md'
+              : null,
     supplementalHistoryDocuments,
     supplementalHistoryDocument,
     dossierSummary,
