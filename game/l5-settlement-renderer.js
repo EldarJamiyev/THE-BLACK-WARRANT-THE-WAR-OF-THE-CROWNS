@@ -36,8 +36,8 @@ export const L5_SETTLEMENT_LAYOUTS = Object.freeze({
       { id: 'granary_vaults', label: 'Winter Granary & Vaults', tab: 'market', x: 245, y: 585, w: 250, h: 155, color: '#463b2a' },
       { id: 'smithy_works', label: 'Armoury & Fief Forge', tab: 'smithy', x: 1020, y: 605, w: 235, h: 145, color: '#412f28' },
       { id: 'gatehouse', label: 'Blackthorne Gatehouse & Watch', tab: 'war_table', x: 640, y: 710, w: 310, h: 105, color: '#3d3730' },
-      { id: 'family_vault', label: 'Garamov Family Vault · Restricted', tab: 'history', x: 470, y: 480, w: 245, h: 125, color: '#3a332d' },
-      { id: 'private_chambers', label: 'Eldar & Aliya’s Private Chambers', tab: 'lords_hall', x: 930, y: 170, w: 270, h: 125, color: '#3d302d' }
+      { id: 'family_vault', label: 'Garamov Family Vault · Restricted', tab: 'history', x: 640, y: 570, w: 245, h: 125, color: '#3a332d' },
+      { id: 'private_chambers', label: 'Eldar & Aliya’s Private Chambers', tab: 'lords_hall', x: 760, y: 320, w: 250, h: 125, color: '#3d302d' }
     ]),
     spawnPoint: { x: 640, y: 390 }
   }),
