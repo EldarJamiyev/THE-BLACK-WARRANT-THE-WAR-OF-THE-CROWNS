@@ -302,5 +302,6 @@ test('Dynasty drawer renders live Two Hearths and Darian gameplay controls throu
   }).ok, true);
   html = renderDrawerContent('dynasty', sim);
   assert.match(html, /Church recognition remains unresolved/);
+  assert.match(html, /data-action="open-parley" data-id="aurelian_ix"/, 'Pontiff-King Aurelian IX is the existing authority for Church recognition');
   assert.doesNotMatch(html, /data-action="solemnize-two-hearths-marriage"/, 'the wedding action remains locked pending an authoritative Church decision');
 });
