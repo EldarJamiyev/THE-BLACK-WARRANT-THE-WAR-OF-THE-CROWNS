@@ -66,7 +66,7 @@ const ROWS = {
   aldwin_crowe: ['household','Recruitment standards, institutional memory and honest annals.','Preserve gaps where founding records are incomplete. Keep the Lost Brotherhood separate from the Black Banner; do not invent rosters.'],
   seraphine_ashford: ['household','Chivalric restraint tested by operational necessity.','Make her code govern a real choice and its cost. Do not turn courtesy into weakness or assign unsupported betrayal to sworn Banner members.'],
   hadrik_stonehand: ['household','Material craft, repair, mentorship and responsibility after a famous commission.','Let the workshop reveal limits and corrections. Keep the Thorgar reference unresolved; invent no technical specifications or hidden makers.'],
-  togrul_garamov: ['household','Family loyalty, self-control and the household-champion boundary.','Preserve 100/100 directed loyalty to Eldar, youngest-sibling chronology and no Banner command. Show strength serving restraint and ordinary family life.'],
+  togrul_garamov: ['household','The man beyond the Black Thorn: ordinary family life, the cost of intimidation, independent fieldcraft and chosen brotherhood.','Preserve the 100/100 Toğrul → Eldar loyalty invariant, exact sibling chronology, no Banner command and all six registered Kael sacrifices. Let fear damage the reliability of testimony; distinguish Toğrul’s private inference from verified evidence. Develop Serella and Aliya as independent family members, Darian only through player-contingent uncle-nephew scenes, Hadrik as the craft authority, and Kael as a chosen brother rather than a second commander. Use the supplemental story source for scenes; do not treat its campaign branches as pre-existing NPC memories.'],
   vane_garamov: ['household','Two established lessons about evidence and what would change a judgement.','Use only Vane’s age-nine and age-fourteen lessons. Add no third teaching episode, office, former sovereignty or command role.'],
 
   isolde_valemont: ['valedorn','The identity beneath incumbency and the work required to earn four recognitions.','Separate possession of the palace from lawful recognition. Let ceremony help her govern and sometimes trap her identity; do not decide the succession.'],
@@ -254,9 +254,10 @@ const HISTORY_ROUTES = [
 ];
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
-  const supplementalHistoryDocuments = HISTORY_ROUTES
-    .filter(([ids]) => ids.has(characterId))
-    .map(([, document]) => document);
+  const supplementalHistoryDocuments = [
+    ...HISTORY_ROUTES.filter(([ids]) => ids.has(characterId)).map(([, document]) => document),
+    ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/35-the-man-beyond-the-black-thorn.md'] : [])
+  ];
   const supplementalHistoryDocument = supplementalHistoryDocuments.at(-1) || null;
   return [characterId, Object.freeze({
     characterId,
@@ -269,7 +270,8 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_DOMAIN_XXIX_IDS.has(characterId) && HISTORY_XXIX_IDS.has(characterId) ? [STORY_CYCLE_FILES.domain] : []),
       ...(HISTORY_XXXI_IDS.has(characterId) ? [HISTORY_XXXI_DOCUMENT] : []),
       ...(HISTORY_XXXII_IDS.has(characterId) ? [HISTORY_XXXII_DOCUMENT] : []),
-      ...(HISTORY_XXXIII_IDS.has(characterId) ? [HISTORY_XXXIII_DOCUMENT] : [])
+      ...(HISTORY_XXXIII_IDS.has(characterId) ? [HISTORY_XXXIII_DOCUMENT] : []),
+      ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/35-the-man-beyond-the-black-thorn.md'] : [])
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: characterId === 'maerwynn_solmere'
