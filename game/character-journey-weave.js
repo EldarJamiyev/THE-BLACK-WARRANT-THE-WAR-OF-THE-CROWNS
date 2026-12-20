@@ -237,6 +237,13 @@ const HISTORY_XXVIII_IDS = new Set(['edric_aldricson','elenora_valemont','elsbet
 const HISTORY_XXVIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/28-the-weight-of-a-name.md';
 const HISTORY_DOMAIN_XXIX_IDS = new Set(['aveline_dorr','halric_sorne','dorrik_vask','tavian_rusk']);
 const HISTORY_DOMAIN_XXIX_DOCUMENT = 'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md';
+const HISTORY_XXXVII_IDS = new Set([
+  'vane_garamov','serella_garamov','halric_sorne','aveline_dorr','harlan_wycliffe',
+  'hadrik_stonehand','dorrik_vask','darian_garamov','eveline_rosenthal','aliya_jamiyeva',
+  'odran_voss','garran_holt','cedric_ravenshield','eldar_garamov','aldwin_crowe',
+  'tavian_rusk','ysabet_marlowe','mistress_elowen','torren_reed','tristan_valehart'
+]);
+const HISTORY_XXXVII_DOCUMENT = 'manuscript/character-development/expanded-journeys/37-the-records-that-remain.md';
 const HISTORY_ROUTES = [
   [HISTORY_XXIII_IDS, HISTORY_XXIII_DOCUMENT],
   [HISTORY_XXIV_IDS, HISTORY_XXIV_DOCUMENT],
@@ -250,13 +257,15 @@ const HISTORY_ROUTES = [
   [HISTORY_XXXI_IDS, HISTORY_XXXI_DOCUMENT],
   [HISTORY_XXXII_IDS, HISTORY_XXXII_DOCUMENT],
   [HISTORY_XXXIII_IDS, HISTORY_XXXIII_DOCUMENT],
-  [HISTORY_XXXIV_IDS, HISTORY_XXXIV_DOCUMENT]
+  [HISTORY_XXXIV_IDS, HISTORY_XXXIV_DOCUMENT],
+  [HISTORY_XXXVII_IDS, HISTORY_XXXVII_DOCUMENT]
 ];
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
   const supplementalHistoryDocuments = [
     ...HISTORY_ROUTES.filter(([ids]) => ids.has(characterId)).map(([, document]) => document),
-    ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : [])
+    ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
+    ...(HISTORY_XXXVII_IDS.has(characterId) ? [HISTORY_XXXVII_DOCUMENT] : [])
   ];
   const supplementalHistoryDocument = supplementalHistoryDocuments.at(-1) || null;
   return [characterId, Object.freeze({
@@ -271,7 +280,8 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XXXI_IDS.has(characterId) ? [HISTORY_XXXI_DOCUMENT] : []),
       ...(HISTORY_XXXII_IDS.has(characterId) ? [HISTORY_XXXII_DOCUMENT] : []),
       ...(HISTORY_XXXIII_IDS.has(characterId) ? [HISTORY_XXXIII_DOCUMENT] : []),
-      ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : [])
+      ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
+      ...(HISTORY_XXXVII_IDS.has(characterId) ? [HISTORY_XXXVII_DOCUMENT] : [])
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: characterId === 'serella_garamov'
@@ -305,11 +315,11 @@ const SUPPLEMENTAL_JOURNEYS = Object.freeze({
     campaignDocument: CAMPAIGN_STORY_FILE,
     relationshipDocument: RELATIONSHIP_STORY_FILE,
     storyCycleDocument: 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md',
-    supplementalStoryCycleDocuments: ['manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md'],
+    supplementalStoryCycleDocuments: ['manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md', HISTORY_XXXVII_DOCUMENT],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: null,
-    supplementalHistoryDocuments: ['manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md'],
-    supplementalHistoryDocument: 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md',
+    supplementalHistoryDocuments: ['manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md', HISTORY_XXXVII_DOCUMENT],
+    supplementalHistoryDocument: HISTORY_XXXVII_DOCUMENT,
     dossierSummary: 'Deep Reach administration, institutional secrecy, family distance and the limits of operational power.',
     runtimeGuidance: 'Treat Korvin as a cautious, exact administrator whose loyalty to Eldar rests on respect for accountable authority, not affection or flattery. Distinguish the Five Measures by their existing remits and conflicting institutional incentives. Keep survey knowledge finite, operational authority subordinate, and authorial family history outside shared NPC knowledge.'
   })
