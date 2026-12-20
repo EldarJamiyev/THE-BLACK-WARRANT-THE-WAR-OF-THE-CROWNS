@@ -3919,8 +3919,8 @@ class BlackWarrantApp {
       if (extraOpts.twoHearthsConsentRequest) this.showFeedback('No consent was recorded because the private Parley response did not complete.');
     } else if (res) {
       if (extraOpts.twoHearthsConsentRequest) {
-        const firstLine = String(res.reply || '').split(/\\r?\\n/, 1)[0].trim();
-        const decisionMatch = firstLine.match(/^\\*{0,2}CONSENT\\s+DECISION:\\s*(GRANTED|DECLINED|UNDECIDED)\\*{0,2}$/i);
+        const firstLine = String(res.reply || '').split(/\r?\n/, 1)[0].trim();
+        const decisionMatch = firstLine.match(/^\*{0,2}CONSENT\s+DECISION:\s*(GRANTED|DECLINED|UNDECIDED)\*{0,2}$/i);
         if (decisionMatch && decisionMatch[1].toUpperCase() !== 'UNDECIDED' && ['aliya_jamiyeva', 'mirelle_ashcombe'].includes(charId)) {
           const decision = decisionMatch[1].toUpperCase();
           const consentResult = this.sim.enqueueCommand({
