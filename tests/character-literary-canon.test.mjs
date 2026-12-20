@@ -898,6 +898,8 @@ test('Volume XXXVII is routed as supplementary authorial history to the existing
     const journey = getExpandedCharacterJourney(id);
     assert.ok(journey, 'missing Volume XXXVII dossier route for ' + id);
     assert.ok(journey.supplementalHistoryDocuments.includes(historyPath), 'missing supplementary history path for ' + id);
+    assert.equal(journey.supplementalHistoryDocuments.filter(document => document === historyPath).length, 1,
+      'Volume XXXVII must be routed exactly once for ' + id);
   }
   assert.equal(getExpandedCharacterJourney('korvin_varga').document,
     'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md',
