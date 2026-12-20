@@ -40,24 +40,24 @@ test('Phase 0 — Canonical scale copy accurately reports 1,080 navigable locati
   assert.doesNotMatch(html, /&middot;\s*24,000 LOCATIONS\s*&middot;/);
 });
 
-test('Phase 1 — Universal Character Presence: 39 Day-1 Blackthorne figures, 120/120 inhabited seats, dynamic travel & local stewards', () => {
+test('Phase 1 — Universal Character Presence: 40 Day-1 Blackthorne figures, 120/120 inhabited seats, dynamic travel & local stewards', () => {
   const sim = new GameSimulation({ seed: 20261215 });
 
-  // Blackthorne Keep surfaces all 39 Day-1 living figures
+  // Blackthorne Keep surfaces all 40 Day-1 living figures
   const btPresence = selectSettlementPresence(sim, 'blackthorne_keep');
-  assert.equal(btPresence.totalPresentCount, 39);
+  assert.equal(btPresence.totalPresentCount, 40);
   for (const id of [
     'eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield',
     'serella_garamov', 'togrul_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne',
     'odran_voss', 'kael_draven', 'aldwin_crowe', 'ysabet_marlowe',
     'mistress_elowen', 'seraphine_ashford', 'halric_sorne', 'tavian_rusk',
     'mathias_wrenford', 'isolde_fenwick', 'tristan_valehart',
-    'eveline_rosenthal', 'malcolm_greymark', 'hugh_fenmere', 'alistair_penrose', 'roland_ashcombe', 'benedict_crownhall', 'corvin_steelwright', 'garrick_morn', 'oswin_fletcher', 'edric_stoneward', 'roderic_vale', 'gareth_blackthorn', 'halric_voss', 'brynn_calder', 'torren_reed', 'evelyne_marcell', 'beatrice_fenwick', 'nella_reed', 'ysoria_vale'
+    'eveline_rosenthal', 'darian_garamov', 'malcolm_greymark', 'hugh_fenmere', 'alistair_penrose', 'roland_ashcombe', 'benedict_crownhall', 'corvin_steelwright', 'garrick_morn', 'oswin_fletcher', 'edric_stoneward', 'roderic_vale', 'gareth_blackthorn', 'halric_voss', 'brynn_calder', 'torren_reed', 'evelyne_marcell', 'beatrice_fenwick', 'nella_reed', 'ysoria_vale'
   ]) {
     assert.ok(btPresence.present.some(p => p.id === id), `Blackthorne Keep must present ${id}`);
   }
   const btHtml = renderSettlementHubHTML(CANON_SETTLEMENTS.find(s => s.id === 'blackthorne_keep'), 'lords_hall', sim);
-  assert.match(btHtml, /39 Figures at Blackthorne Keep/);
+  assert.match(btHtml, /40 Figures at Blackthorne Keep/);
   assert.match(btHtml, /Lord Lucien Veyne/);
   assert.match(btHtml, /Master Odran Voss/);
   assert.match(btHtml, /Vane Garamov/);
