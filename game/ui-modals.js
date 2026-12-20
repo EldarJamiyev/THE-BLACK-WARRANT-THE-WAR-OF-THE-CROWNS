@@ -620,7 +620,14 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
   const isSpeakingNow = Boolean(voiceNarrator.getPlaybackState().isSpeaking);
   const locArt = CANON_SETTLEMENTS.find(s => s.id === character.locationId)?.art || ART_ASSETS.locations.blackthorneKeep;
   const userCfg = getAIEngineSettings();
-  const activeModel = userCfg.model || getGeminiBridgeStatus().model || OPENROUTER_FREE_MODEL_CHOICES[0];
+  const activeModel = userCfg.model || getGeminiBridgeStatus().model || OPENROUTER_FREE_MODEL_CHOICES[0];  const quickModelChoices = [
+    { preset: 'auto', model: AI_ENGINE_PRESETS.auto.model, label: 'Smart Auto · provider failover' },
+    ...OPENROUTER_FREE_MODEL_CHOICES.map(model => ({ preset: 'openrouter', model, label: 'Free · ' + model })),
+    ...OPENROUTER_ROLEPLAY_MODEL_SUGGESTIONS.filter(model => !OPENROUTER_FREE_MODEL_CHOICES.includes(model)).map(model => ({ preset: 'openrouter_roleplay', model, label: 'Roleplay · ' + model }))
+  ];
+  const activePreset = userCfg.preset || 'auto';
+  const activeQuickModelKey = activePreset + '::' + activeModel;
+  const hasActiveQuickChoice = quickModelChoices.some(choice => choice.preset + '::' + choice.model === activeQuickModelKey);
 
   const lastNpcIdx = (() => {
     for (let i = transcript.length - 1; i >= 0; i--) {
@@ -690,6 +697,13 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
               ${isSpeakingNow ? '<span class="voice-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}
             </span>
             <span class="artisan-ai-mode-badge" data-testid="ai-mode-badge" title="Current Parley AI mode" aria-label="Parley AI mode: ${esc(modeBadge.replace('_', ' '))}">${esc(modeBadge.replace('_', ' '))}</span>
+            <label class="parley-quick-model-switcher" data-testid="parley-quick-model-switcher" style="display:flex;align-items:center;gap:5px;margin-top:6px;font-size:10px;color:var(--ink-muted)">
+              <span>Quick model</span>
+              <select id="parleyQuickModelSelect" aria-label="Quick Parley AI model" title="Switch the Parley model without opening AI settings" style="max-width:min(100%,260px);min-width:150px;padding:4px 7px;border:1px solid rgba(212,179,110,0.35);border-radius:4px;background:#17130f;color:var(--ink);font:inherit">
+                ${!hasActiveQuickChoice ? `<option value="${esc(activeQuickModelKey)}" selected>Current · ${esc(activeModel)}</option>` : ''}
+                ${quickModelChoices.map(choice => `<option value="${esc(choice.preset + '::' + choice.model)}" ${choice.preset === activePreset && choice.model === activeModel ? 'selected' : ''}>${esc(choice.label)}</option>`).join('')}
+              </select>
+            </label>
           </div>
         </div>
         <div>
