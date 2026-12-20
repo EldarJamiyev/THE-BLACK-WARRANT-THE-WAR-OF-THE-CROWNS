@@ -243,7 +243,7 @@ function renderLocationSocialGroups(loc) {
       + '<small class="loc-dossier-detail-label">' + esc(String(group.kind || 'community group').replace(/_/g, ' ')) + '</small>'
       + '<p>' + esc(group.description || 'No separate group description is recorded.') + '</p>'
       + (group.memberIds?.length ? '<div class="loc-dossier-member-links">'
-        + group.memberIds.map(id => '<button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="' + esc(id) + '">' + esc(id.replace(/_/g, ' ')) + '</button>').join('')
+        + group.memberIds.map(id => { const person = (loc.presentCharacters || []).find(entry => entry.id === id); const name = person?.name || id.replace(/_/g, ' '); return '<button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="' + esc(id) + '">' + esc(name) + '</button>'; }).join('')
         + '</div>' : '')
       + '</article>').join('')
     + '</section>';
