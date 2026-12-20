@@ -148,9 +148,9 @@ test('the 18 approved Blackthorne main characters are canonical, cognitive, auto
   assert.equal(CANON_CHARACTERS.length, 126);
   assert.equal(ALL_COGNITIVE_NPCS.length, 138);
   assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 64);
-  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 139);
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 139);
-  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 139);
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 140);
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 140);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 140);
 });
 
 test('Lady Evelyne Marcell remains separately searchable and story-card-only', () => {
@@ -410,7 +410,7 @@ test('deterministically generated local parish tracks enter the Borderland Minor
 test('opening Blackthorne presence is grouped by institution with no duplicate character cards', () => {
   const sim = new GameSimulation({ seed: 20261220 });
   const presence = selectSettlementPresence(sim,'blackthorne_keep');
-  assert.equal(presence.totalPresentCount,39);
+  assert.equal(presence.totalPresentCount,40);
   assert.ok(Array.isArray(presence.courtSections));
   const people = presence.courtSections.flatMap(section => section.subgroups.flatMap(group => group.people));
   const ids = people.map(person => person.id);
