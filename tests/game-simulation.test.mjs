@@ -1691,6 +1691,9 @@ test('32. Complete Book I Integration (19 Entries: 18 Numbered Chapters + 1 Inte
   assert.equal(CHRONICLE_BOOK_CHAPTERS[12].number, 12);
   assert.equal(stats.parts, 6);
   assert.equal(HISTORICAL_MILESTONES_CODEX.length, 20); // five Toğrul–Kael pair-history milestones, four pre-Aldric milestones and the Red Thaw
+  for (const id of ['ms_two_queens_under_one_roof', 'ms_unbent_lion_account', 'ms_frostgate_armed_peace', 'ms_road_without_consent']) {
+    assert.ok(HISTORICAL_MILESTONES_CODEX.some(milestone => milestone.id === id), `Missing historical milestone ${id}`);
+  }
   assert.equal(DOMAIN_AND_CONTINENTAL_LANDMARKS.length, 8);
   assert.equal(CHRONICLE_CONTINENTAL_GAZETTEER.length, 10);
   assert.equal(CHRONICLE_SURVEY_SECTORS.length, 7);
