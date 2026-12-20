@@ -372,7 +372,7 @@ Korvin remains the Frost-Ledger, the operational steward of the system. He canno
 When implementing these scenes in the repository:
 
 1. Keep this supplement outside the completed 10,001-word viewpoint-chapter register. It is a connected authoring and canon-control dossier.
-2. Add the rivalry Story Cards as supplementary records, while keeping Cassian's private source identity out of ordinary player-facing and NPC-facing retrieval until the established evidence gate.
+2. Enrich relevant existing Story Cards and add scoped political-archive entries without increasing the fixed 1,015-card export; keep Cassian's private source identity out of ordinary player-facing and NPC-facing retrieval until the established evidence gate.
 3. Update the historical milestone codex without moving the Aldric-death milestone or changing the Campaign Day 1 start state.
 4. Preserve the exact Widow's Notch and Greybridge ages, participants, injuries, deaths and wounded figures.
 5. Preserve the four-of-seven Elector threshold and distinguish all pre-death disputes from the later playable wars.
