@@ -32,8 +32,9 @@ A chapter is registered as complete only when its current file exists on main, e
 | [21 — Lady Maerwynn Solmere — The Silence in the Seal](./21-maerwynn-solmere-the-silence-in-the-seal.md) | Maerwynn Solmere | 12,223 | complete |
 | [22 — Harlan Wycliffe — The Weight Behind the Load](./22-harlan-wycliffe-the-weight-behind-the-load.md) | Harlan Wycliffe | 11,141 | complete |
 | [23 — Ysabet Marlowe — The Silver Before Winter](./23-ysabet-marlowe-the-silver-before-winter.md) | Ysabet Marlowe | 11,654 | complete |
+| [24 — Serella Garamov — The Hours the Register Cannot Hold](./24-serella-the-hours-the-register-cannot-hold.md) | Serella Garamov | 13,465 | complete |
 
-**Current register total:** 24/24 files meet the 10,001-word minimum; **312,729** whitespace-delimited words across the 24 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 25/25 files meet the 10,001-word minimum; **326,194** whitespace-delimited words across the 24 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 ## Canon and editorial controls
 
@@ -52,6 +53,10 @@ A chapter is registered as complete only when its current file exists on main, e
 - Do not assign unsupported betrayal to Aliya, Serella, Cedric, Lucien or sworn Black Banner members. Do not turn hypotheses, inferences or incomplete sources into confirmed facts.
 
 **Toğrul Garamov has both a completed viewpoint chapter** ([11,243 words](./19-togrul-garamov-the-black-thorn.md)) and a separate canon-bound reference biography at `manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md`. The biography remains a supporting reference; the viewpoint chapter is included in this register.
+
+## Serella Garamov — second full-length chapter
+
+[24 — The Hours the Register Cannot Hold](./24-serella-the-hours-the-register-cannot-hold.md) is a 13,465-word, third-person-limited second chapter for Serella. It develops the eldest daughter's own life beyond the Dynastic Register: her distinct relationships with Roderan and Elira, her adult identity after Eldar's lawful succession, private interests in architecture, history, gardening and music, a past courtship that she ends rather than allow it to become a political instrument, her decision to remain at Blackthorne during Elira's final illness, and her fear for Eldar and Toğrul through Widow's Notch and Greybridge. It deepens her friendships with Aliya, Elowen and Ysabet, her relationship with Eveline and Darian, and her early warmth and later uncertainty with Cassian. It preserves the Day 1 knowledge boundary, does not disclose Cassian's protected dealings, does not change succession or institutional authority, and adds no named NPC, office, force or campaign outcome.
 
 ## Editorial interpretation
 
