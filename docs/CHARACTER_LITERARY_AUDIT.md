@@ -180,7 +180,7 @@ Veyra Sorn now has a 10,578-word third-person-limited viewpoint chapter, [Veyra 
 - The 82 previously unprofiled registry characters now receive individual canon-bounded profiles assembled from their existing role, public stance, political goal, recorded fear, rivalry, red lines and voice profile.
 - Every extended profile now carries relationship lenses and a four-stage journey sequence: ordinary work, pressure, choice and aftermath.
 - The complete [100-character journey register](../manuscript/character-development/complete-ensemble-journeys.md), [relationship consequence architecture](../manuscript/character-development/relationship-consequence-architecture.md) and [13-polity campaign expansion](../manuscript/character-development/faction-and-campaign-storyline-expansion.md) have been expanded to interlock the wider cast.
-- The viewpoint register now contains **25 chapter files, 21 distinct viewpoint characters and 323,057 whitespace-delimited words**. Aldwin Crowe has two complementary chapters; this is not 100 viewpoint manuscripts and must not be presented as such.
+- The viewpoint register now contains **25 chapter files, 21 distinct viewpoint characters and 323,041 whitespace-delimited words**. Aldwin Crowe has two complementary chapters; this is not 100 viewpoint manuscripts and must not be presented as such.
 
 ### Runtime integration
 
