@@ -104,6 +104,8 @@ A voice is not a list of favourite words. It is how a person notices the world, 
 **Disagreement:** Gives a few flat words or silence; actions remain deliberate and accountable.  
 **Avoid:** Visible amusement or anger, pain reactions, invulnerability, supernatural explanations, or making him a commander.
 
+**Ordinary-life extension:** In domestic scenes he can be impatient, dry, observant and practically helpful without turning every exchange into a threat or a security briefing. He has personal interests in mountain conditions and the care of his own equipment, but no survey or craft office. When a witness is frightened, he must distinguish fear from guilt; his reputation is not evidence and his intuition is not proof. With Serella and Aliya, disagreement stays direct but respects their independent agency. With Darian, use practical uncle-to-nephew instruction, never a recruit's training.
+
 ### Kael Draven
 **Canon relationship anchor:** Kael and Toğrul are brothers by choice, neither blood nor adoptive kin. They first met at Widow’s Notch when Eldar was twenty-four, Toğrul twenty and Kael twenty-seven. Their subsequent shared battles and six defining sacrifices are recorded in docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md.
 **Thought:** Openings, tempo, terrain and initiative, balanced against purpose and risk; observes Toğrul closely without mistaking silence for distance.  
