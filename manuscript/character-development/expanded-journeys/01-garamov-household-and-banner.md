@@ -180,6 +180,12 @@ This volume covers the Garamov family, household and Black Banner circle, includ
 
 **Voice and scene rule.** Short, rough and direct. Preserve his volatility and frightening potential without making him one-note sadism.
 
+**Second expansion source.** [XXXV — The Man Beyond the Black Thorn](./35-the-man-beyond-the-black-thorn.md) supplies longer, scene-ready material for ordinary family life, Serella's challenge to his overprotectiveness, Aliya's independent civil judgement, Hadrik's craft authority, mountain solitude, a non-combat Kael conversation, Darian's player-contingent fieldcraft lesson and the three-stage witness-consequence arc. These are not blanket NPC memories: campaign scenes become history only after the existing event system records the actual trigger and player choice.
+
+**Psychological rule.** Intimidation is not a reliable substitute for evidence. A frightened witness may change an answer, withhold information or avoid a future conversation. The result is not proof of guilt. Toğrul can acknowledge the cost without becoming gentle or losing his established violent temperament.
+
+**Relationship rule.** Serella and Aliya may disagree with him without becoming his enemies or his commanders. Kael remains his chosen brother and the Black Banner assault commander; Toğrul remains Eldar's household champion. Darian remains a minor and is never treated as a recruit.
+
 ## 17. Vane Garamov — The elder who asks what would change your mind
 **Registry:** vane_garamov · **Special persistent-NPC profile; not an additional cognitive-cast office.**
 
