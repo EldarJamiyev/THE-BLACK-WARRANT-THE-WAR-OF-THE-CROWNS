@@ -26,6 +26,7 @@ All characters named here are newly created supporting characters. None is a sub
 
 | Name | Event | Established conduct | Continuity notes |
 |---|---|---|---|
+| **The Unnamed Former King (predecessor of Rovan III)** | Red Thaw of Frostgate, age 25 | Former King of Garam and Rovan III’s unnamed predecessor; led the 14,000-person coalition of allied Lesser Crown contingents that invaded the Domain and whose vanguard committed the Whitebarrow and Gatewatch atrocities. He was killed by Eldar in single combat while armed and actively resisting after refusing the opportunity to surrender. | No personal name, reign-end date, succession mechanism or intervening whereabouts are established. Rovan III was already reigning; do not transfer the invasion or atrocities to him. No additional foreign commander or civilian death total is established. |
 | **Kharven Sorn** | Siege of Frostwall, pre-Banner, undated | Field commander of raiders who attacked the isolated watch and Blackfang Ridge mining settlement. | No added event date, casualty total, faction or external sponsor. |
 | **Ser Jorik Vale** | Culling of the First Cadre, undated | One of two principal ringleaders named among elite vanguard members who looted a neutral mountain hamlet against direct orders. | Court-martialled and executed; full perpetrator count remains unknown. |
 | **Ser Bastian Rell** | Culling of the First Cadre, undated | Second principal ringleader named among the looters. | Court-martialled and executed; no hamlet name, date or extra casualty total is supplied. |

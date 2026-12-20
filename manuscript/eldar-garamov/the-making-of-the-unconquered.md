@@ -314,6 +314,22 @@ After Widow's Notch, cold and damp would bring a chronic ache in the right shoul
 
 ---
 
+## Historical interlude — Age twenty-five: The Red Thaw of Frostgate
+
+The year after Widow's Notch brought no quiet restoration. At twenty-five, Eldar faced the Red Thaw of Frostgate, the War of the Broken Compact. The full companion narrative is recorded in [The Red Thaw of Frostgate](./red-thaw-of-frostgate.md); it is a completed pre-campaign event, not a live Day 1 war branch.
+
+A foreign coalition of fourteen thousand, led by the unnamed former King of Garam—the predecessor of King Rovan III—violated the Garamov frontier. The former King was no longer the reigning sovereign; Rovan III had already ruled since before Eldar’s twentieth year. The record does not establish the former King’s personal name, the circumstances or date of the succession, or his intervening whereabouts. The coalition was assembled from allied Lesser Crown contingents and contracted formations. Its vanguard committed the Whitebarrow and Gatewatch atrocities and destroyed Whitebarrow’s communal winter granary. Eldar invoked the Black Warrant as the sovereign execution order against the designated invading force. Its no-quarter maxim applied to armed formations that continued to fight inside the Domain, while civilians and unrelated noncombatants remained outside its target. The surviving coalition was given a clear opportunity to disarm; those who surrendered entered custody and were not attacked after laying down their weapons. It did not make every soldier personally guilty of Whitebarrow.
+
+The campaign used the existing force ledgers. Six hundred and fifty sworn Bannermen deployed within the established seventy-two-hour readiness ceiling, under Eldar's supreme command and Cedric Ravenshield's second-in-command authority. Four hundred Domain defenders comprised 270 Wardens and boundary personnel and 130 existing fort-garrison personnel. Kael Draven retained his assault command; Torren Reed's scouts supplied verified route and weather reports; Harlan Wycliffe protected civilian stores while managing military supply; Korvin Varga's external Deep Reach operation denied only confirmed supply passages and made no claim to an unregistered entrance inside the Domain. Toğrul, then twenty-one, served separately as Eldar's household champion and was not counted in either force.
+
+A three-day northern storm deepened the separation between the foreign formations. Cedric maintained the defensive line, Kael broke the exposed forward command position, and Toğrul protected the evacuation of wounded Bannermen at a stair breach before obeying Eldar’s withdrawal order. Eldar defeated and killed the unnamed former King in single combat after offering him the opportunity to surrender; the former King was still armed and actively resisting. The provisional theatre return estimates 5,200 invading-coalition dead and 8,800 surrenders, reconciling to the 14,000-person enemy force. Of 650 mobilized Bannermen, 34 are provisionally recorded killed and 71 wounded, leaving 545 without a killed-or-wounded entry in this estimate. Of 400 Domain defenders, 48 are provisionally recorded killed and 352 are not recorded killed; their wounded total remains unverified. These are provisional operational returns, not final named-roll results.
+
+King Rovan III was already King of Garam. He neither ordered the invasion nor entered the Domain without Eldar’s express permission. His Imperial forces contained the foreign threat on the Garam side of the frontier, while Rovan condemned the former King’s unlawful armed claim and reaffirmed the existing Compact. The restitution obligations for Whitebarrow and Gatewatch were to be assessed against the surviving administrations of the participating allied Lesser Crown contingents, not Rovan’s Garam treasury. The Whitebarrow Proceedings preserved the distinction between command responsibility, individual criminal conduct and ordinary service in the invading army.
+
+The event remains separate from Widow's Notch at twenty-four, the age-twenty-six winter-crossing error, Elira's death at twenty-seven, Greybridge at twenty-eight and Frostgate Relief at eighteen. It does not alter the later chronology or the opening relationship between Eldar and Rovan.
+
+---
+
 # MOVEMENT V — THE WINTER HE COULD NOT UNDO
 ## Age twenty-six and twenty-seven: responsibility, grief and the unanswered call
 

@@ -1,6 +1,6 @@
 /**
- * UI Book Reader: Full Book I Pre-War Historical Epic Novel (Chapters I-XVIII),
- * 10 Pre-War Milestones, Appendix I Dramatis Personae, and Appendix II Gazetteer & Survey.
+ * UI Book Reader: Full Book I Pre-War Historical Epic Novel (Chapters I-XVIII plus historical interludes),
+ * Canonical Pre-War Milestones, Appendix I Dramatis Personae, and Appendix II Gazetteer & Survey.
  */
 
 import {
@@ -20,7 +20,8 @@ import { esc } from './ui-chrome.js';
 
 export function renderChronicleBookModalHTML(bookState = {}) {
   const tab = bookState.tab || 'novel';
-  const chapterNum = Math.max(1, Math.min(18, Number(bookState.chapterNum) || 1));
+  const lastChapterNumber = Math.max(...CHRONICLE_BOOK_CHAPTERS.map(chapter => chapter.number));
+  const chapterNum = Math.max(1, Math.min(lastChapterNumber, Number(bookState.chapterNum) || 1));
   const partId = bookState.partId || 'all';
   const query = bookState.query || '';
   const dramatisQuery = bookState.dramatisQuery || '';
@@ -28,6 +29,7 @@ export function renderChronicleBookModalHTML(bookState = {}) {
   const stats = getChronicleBookStats();
   const filteredChapters = searchChronicleChapters(query, partId);
   const activeChapter = getChronicleChapter(chapterNum) || CHRONICLE_BOOK_CHAPTERS[0];
+  const activeChapterIndex = Math.max(0, CHRONICLE_BOOK_CHAPTERS.findIndex(chapter => chapter.id === activeChapter.id));
   const activePart = CHRONICLE_BOOK_PARTS.find(p => p.id === activeChapter.partId) || CHRONICLE_BOOK_PARTS[0];
   const chapterAudioText = `${activeChapter.numeral}. ${activeChapter.title}. ${activeChapter.epigraph}. ${activeChapter.paragraphs.slice(0, 6).join(' ')}`;
 
@@ -37,9 +39,9 @@ export function renderChronicleBookModalHTML(bookState = {}) {
     bodyHTML = `
       <div class="chronicle-book-layout">
         <aside class="chronicle-book-sidebar" aria-label="Book I Table of Contents">
-          <input id="bookSearchInput" type="search" value="${esc(query)}" placeholder="Search 18 chapters, names, deeds…" aria-label="Search Book I chapters" style="width:100%;padding:7px 9px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
+          <input id="bookSearchInput" type="search" value="${esc(query)}" placeholder="Search ${CHRONICLE_BOOK_CHAPTERS.length} narrative entries, names, deeds…" aria-label="Search Book I chapters" style="width:100%;padding:7px 9px;background:#0d1017;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
           <div style="display:flex;flex-wrap:wrap;gap:4px">
-            <button type="button" class="cmd-btn ${partId === 'all' ? 'gold' : ''}" data-action="book-part-filter" data-part="all" style="font-size:11px;padding:3px 7px">All (18)</button>
+            <button type="button" class="cmd-btn ${partId === 'all' ? 'gold' : ''}" data-action="book-part-filter" data-part="all" style="font-size:11px;padding:3px 7px">All (${CHRONICLE_BOOK_CHAPTERS.length})</button>
             ${CHRONICLE_BOOK_PARTS.map((p, idx) => `
               <button type="button" class="cmd-btn ${partId === p.id ? 'gold' : ''}" data-action="book-part-filter" data-part="${p.id}" style="font-size:11px;padding:3px 7px">Pt ${idx + 1}</button>
             `).join('')}
@@ -75,9 +77,9 @@ export function renderChronicleBookModalHTML(bookState = {}) {
               ${activeChapter.entities.map(ent => `<span class="book-entity-tag">${esc(ent)}</span>`).join('')}
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px">
-              <button type="button" class="cmd-btn" data-action="book-prev-next" data-dir="-1" ${activeChapter.number <= 1 ? 'disabled' : ''}>◂ Previous Chapter</button>
-              <span class="tabular" style="font-size:12px;color:var(--ink-muted)">Chapter ${activeChapter.number} of ${CHRONICLE_BOOK_CHAPTERS.length}</span>
-              <button type="button" class="cmd-btn gold" data-action="book-prev-next" data-dir="1" ${activeChapter.number >= CHRONICLE_BOOK_CHAPTERS.length ? 'disabled' : ''}>Next Chapter ▸</button>
+              <button type="button" class="cmd-btn" data-action="book-prev-next" data-dir="-1" ${activeChapterIndex <= 0 ? 'disabled' : ''}>◂ Previous Chapter</button>
+              <span class="tabular" style="font-size:12px;color:var(--ink-muted)">Entry ${activeChapterIndex + 1} of ${CHRONICLE_BOOK_CHAPTERS.length}</span>
+              <button type="button" class="cmd-btn gold" data-action="book-prev-next" data-dir="1" ${activeChapterIndex >= CHRONICLE_BOOK_CHAPTERS.length - 1 ? 'disabled' : ''}>Next Chapter ▸</button>
             </div>
           </article>
         </section>
@@ -88,7 +90,7 @@ export function renderChronicleBookModalHTML(bookState = {}) {
       <div class="chronicle-book-prose" style="flex:1;min-height:0">
         <div class="chronicle-book-article" style="max-width:920px">
           <div class="book-epigraph-box"><strong>Chronicle Edition Note:</strong> ${esc(CHRONICLE_BOOK_META.editionNote)}</div>
-          <h3 style="font-family:var(--font-display);color:var(--gold-bright);margin:6px 0 0">Ten Canonical Pre-War Milestones</h3>
+          <h3 style="font-family:var(--font-display);color:var(--gold-bright);margin:6px 0 0">${HISTORICAL_MILESTONES_CODEX.length} Canonical Pre-War Milestones</h3>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px">
             ${HISTORICAL_MILESTONES_CODEX.map(ms => `
               <div style="padding:12px;background:#151a25;border:1px solid var(--border-hairline);border-radius:6px">
