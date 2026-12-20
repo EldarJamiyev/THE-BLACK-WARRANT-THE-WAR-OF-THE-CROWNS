@@ -86,3 +86,33 @@ test('regeneration does not alter campaign state and wording is applied once', a
   assert.equal(rp.brain.getRecord(id).turnCount, turns);
   assert.equal(rp.acceptDialogueWording(id, first.reply, preview.reply + ' changed'), false);
 });
+
+import { evaluateDialogueRuns } from '../game/dialogue-evaluation.js';
+
+test('captured model evaluation separates hard violations and human scores', () => {
+  const [result] = evaluateDialogueRuns([{ model: 'fixture', caseId: 'eveline_family', humanScore: 4, turns: [
+    { reply: 'Darian is seven.' }, { reply: 'Darian is seven.' }
+  ] }]);
+  assert.equal(result.violations.length, 2);
+  assert.equal(result.repeatedOpenings, 1);
+  assert.deepEqual(result.humanScores, [4]);
+});
+
+test('explicit coercion records a refusal across turns and reload', async () => {
+  const sim = new GameSimulation({ seed: 90212 });
+  const rp = new RoleplayEngine(sim);
+  const id = 'eveline_rosenthal';
+  const first = await rp.submitPlayerMessage(id, 'I take her by force');
+  assert.equal(first.mode, 'BOUNDARY');
+  assert.equal(rp.brain.getRecord(id).dialogueBoundary.decision, 'declined');
+  const restored = new RoleplayEngine({ state: JSON.parse(JSON.stringify(sim.state)), emit() {}, logChronicle() {}, awardSkillXp() {} });
+  const second = await restored.submitPlayerMessage(id, 'Do you want sex?');
+  assert.equal(second.mode, 'BOUNDARY');
+  assert.equal(restored.brain.getRecord(id).dialogueBoundary.decision, 'declined');
+});
+
+test('unlisted envoys do not receive a fabricated companion whisper', () => {
+  const rp = new RoleplayEngine(new GameSimulation({ seed: 90213 }));
+  assert.equal(rp.getCompanionInterjection('eveline_rosenthal'), null);
+  assert.equal(rp.askCoLocatedCompanionWhisper('eveline_rosenthal'), null);
+});

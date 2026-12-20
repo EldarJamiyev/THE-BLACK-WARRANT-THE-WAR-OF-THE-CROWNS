@@ -190,20 +190,9 @@ export class RoleplayEngine {
       darius_varkhan: { advisorId: 'lucien_veyne', speaker: 'Master Lucien Veyne', note: 'Remember: Aurevannis builds roads and tax bureaus, completely separate from Vhalzareth\'s eastern wastes.' }
     };
 
-    let base;
-    if (custom[charId]) {
-      base = custom[charId];
-    } else if (ch?.polityId === 'garamov_domain') {
-      base = { advisorId: 'serella_garamov', speaker: 'Serella Garamov', note: ch.officeBoundaries || (ch.name + ' serves within the Garamov Domain. Verify the limits of their office.') };
-    } else if (ch?.role === 'elector') {
-      const cleanFear = String(ch.fears || 'stability').replace(/\.+$/, '').trim();
-      base = { advisorId: 'aliya_jamiyeva', speaker: 'Grand Duchess Aliya', note: `${ch.name} holds one of the Seven Elector hands (${ch.toneTag || 'Elector'})—weigh their fear cleanly: ${cleanFear}.` };
-    } else if (ch?.role === 'champion') {
-      base = { advisorId: 'kael_draven', speaker: 'Ser Kael Draven', note: `${ch.name} tests steel and nerve before words; watch their ${(ch.vocabulary || 'pride').split(',')[0].trim()}.` };
-    } else {
-      const cleanFear = String(ch?.fears || 'their political rivals').replace(/\.+$/, '').trim();
-      base = { advisorId: 'odran_voss', speaker: 'Master Odran Voss', note: `Keep an eye on ${ch?.name}'s main lever—${cleanFear}. Story Card evidence carries weight.` };
-    }
+    // Unlisted conversations have no curated adviser message.
+    if (!custom[charId]) return null;
+    const base = custom[charId];
 
     const eldarLoc = resolveLocationId(this.sim?.state?.logistics?.playerParty?.locationId || 'blackthorne_keep');
     const advisorChar = this.brain.getCharacter(base.advisorId);
@@ -418,7 +407,7 @@ export class RoleplayEngine {
 
     const memoryBrain = preview ? Object.assign(Object.create(this.brain), { state: { ...this.sim.state, npcMemories: { ...this.sim.state.npcMemories, [charId]: structuredClone(record) } } }) : this.brain;
     const rankedMemories = memoryBrain.getRelevantMemories(charId, cleanText, 5);
-    const intimacyRequested = isIntimacyRequest(cleanText);
+    const intimacyRequested = isIntimacyRequest(cleanText) || isBlockedIntimacyRequest(cleanText, character);
     const priorBoundary = record.dialogueBoundary;
     const blockedBoundary = intimacyRequested && priorBoundary?.decision === 'declined';
     const aiOut = (isBlockedIntimacyRequest(cleanText, character) || blockedBoundary) ? {
@@ -437,7 +426,7 @@ export class RoleplayEngine {
       attachedEvidence,
       rankedMemories,
       allowOfflineFallback: Boolean(options.allowOfflineFallback),
-      onStreamToken: typeof options.onStreamToken === 'function' ? options.onStreamToken : undefined
+      // Publish only the validated final reply.
     });
 
     if (aiOut?.error) {
@@ -1323,23 +1312,8 @@ export class RoleplayEngine {
    * Generate a grounded tactical/political companion whisper anchored to active co-located companions.
    */
   askCoLocatedCompanionWhisper(targetCharId, topicHint = '') {
-    const ch = this.brain.getCharacter(targetCharId);
-    const companions = this.getCompanionInterjections ? this.getCompanionInterjections(ch) : [];
-    const primary = companions?.[0] || null;
-    if (primary) return primary;
-    const s = this.sim?.state || {};
-    const eco = s.economy || {};
-    const grainT = Math.round(eco.grainStoresT ?? 1900);
-    const leg = Math.round(s.livingRealm?.polityPolitics?.garamov_domain?.legitimacy ?? 84);
-    const rec = this.brain.getRecord(targetCharId) || {};
-    const speaker = this.sim?.state?.logistics?.playerParty?.locationId === 'blackthorne_keep'
-      ? 'Grand Duchess Aliya'
-      : 'Ser Cedric Ravenshield';
-    const topicNote = topicHint ? ` regarding "${String(topicHint).slice(0, 48)}"` : '';
-    const note = speaker.includes('Aliya')
-      ? `Hold the Compact line${topicNote}: our granaries hold ${grainT.toLocaleString('en-US')} t and Domain Legitimacy stands at ${leg}%. Press ${ch?.name || 'their envoy'} for concrete pledges rather than warm promises.`
-      : `${ch?.name || 'They'} measures deterrence closely (Standing ${rec.standing ?? 50}/100)${topicNote}. Remind the hall that 200 active Black Banner arms answer your horn at an hour's notice.`;
-    return { speaker, note };
+    return this.getCompanionInterjection(targetCharId);
+
   }
 
   /**

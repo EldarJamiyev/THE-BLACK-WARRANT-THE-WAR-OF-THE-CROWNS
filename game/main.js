@@ -2481,6 +2481,7 @@ class BlackWarrantApp {
         if (cid && this.activeParley) {
           const hint = this.parleyBridgeState?.lastPlayerPrompt?.text || '';
           const whisper = this.roleplay.askCoLocatedCompanionWhisper(cid, hint);
+          if (!whisper) { this.showFeedback("No relevant adviser dispatch is available."); return; }
           this.activeParley.interjection = whisper;
           this.renderActiveParley();
           const pane = document.getElementById('parleyScrollPane');

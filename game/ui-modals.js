@@ -972,7 +972,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           ` : ''}
           ${interjection ? `
             <div class="companion-interjection">
-              <strong>${esc(interjection.speaker)} whispers:</strong> ${esc(interjection.note)}
+              <strong>${interjection.deliveryMode === 'courier_dispatch' ? 'Courier dispatch from ' : ''}${esc(interjection.speaker)}${interjection.deliveryMode === 'courier_dispatch' ? ':' : ' whispers:'}</strong> ${esc(interjection.note)}
             </div>
           ` : ''}
         </div>
