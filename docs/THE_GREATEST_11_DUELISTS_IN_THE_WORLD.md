@@ -80,6 +80,8 @@ The first edition is entered in Valedorn. Sealed notices are then dispatched by 
 
 The Garamov Domain's Closed Frontier remains in force. A foreign courier may deliver the packet to **Frostgate Outer Hall**, outside the surveyed boundary. From there, local Domain messengers carry the notice inward under local authority. This publication is not an entry writ, and no foreign courier is thereby permitted to cross the frontier.
 
+**Sealed-route exception — Widow's Notch Sealfort:** the only mapped approach is the **Pinefall–Widow's Notch Sealfort Corridor**, which is permanently sealed under the existing frontier record. A local courier carries the complete register to **Pinefall** and records an external custody notice for the Sealfort there. No courier enters Widow's Notch, the route is not reopened, and the Sealfort is not recorded as having received a copy. Its location dossier reports the delivery prohibition and the lawful external custody point.
+
 Courier travel takes time. Until a location's delivery is recorded, that location has an incoming notice, not a received copy.
 
 ---

@@ -6,7 +6,7 @@
  * independent martial panel owns the comparative ordering. Courier delivery
  * is saved campaign state and respects the Garamov Closed Frontier.
  */
-import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
+import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from './world-gazetteer.js';
 
 export const MARTIAL_REGISTER_DOCUMENT_ID = 'the-greatest-11-duelists-in-the-world';
 
@@ -56,10 +56,31 @@ export const MARTIAL_REGISTER_DOCUMENT = Object.freeze({
   }),
   registrarDeclaration: 'I, Kerran Vale, The Iron Writ, Chief Registrar and Custody Examiner, confirm that this edition has been entered into the public record at Valedorn, that its publication and copies are registered for custody, and that the distinctions between verified feats, professional profiles and comparative assessment are preserved. My seal authenticates the record and its chain of custody; it does not make me the judge of a duel.',
   technicalDeclaration: 'Master Edran Thalen provides technical martial review within his existing instructional and assessment expertise. His Academy office grants no command over the Black Banner. The Independent Commission’s assessment panel retains responsibility for the comparative ordering.',
-  distribution: 'Valedorn couriers carry the sealed notice to the surveyed continental locations. For the Garamov Domain, foreign couriers stop at Frostgate Outer Hall; Domain messengers receive the packet there and carry it inward under local authority. No foreign courier is granted entry by this publication.'
+  distribution: 'Valedorn couriers carry the sealed notice to the surveyed continental locations. For the Garamov Domain, foreign couriers stop at Frostgate Outer Hall; Domain messengers receive the packet there and carry it inward under local authority. No foreign courier is granted entry by this publication. One sealed-route exception applies: the Pinefall–Widow\'s Notch Sealfort Corridor is permanently sealed. A local copy reaches Pinefall, the lawful external approach; no courier enters the Sealfort or reopens the condemned track, and Widow\'s Notch is recorded as delivery-prohibited.'
 });
 
 const LOCATION_BY_ID = new Map(GAZETTEER_LOCATIONS.map(location => [location.id, location]));
+
+function getSealedApproach(locationId) {
+  const route = GAZETTEER_ROUTES.find(item =>
+    item.sealed && (item.from === locationId || item.to === locationId)
+  );
+  if (!route) return null;
+  const approachLocationId = route.from === locationId ? route.to : route.from;
+  const approachLocation = LOCATION_BY_ID.get(approachLocationId);
+  return {
+    routeId: route.id,
+    routeName: route.roadName || route.id,
+    approachLocationId,
+    approachLocationName: approachLocation?.name || approachLocationId
+  };
+}
+
+function sealedDeliveryReason(approach) {
+  return approach
+    ? `Delivery into this location is prohibited because the ${approach.routeName} is canonically sealed. The register is retained at the lawful approach in ${approach.approachLocationName}; no courier enters or reopens the route.`
+    : 'Delivery into this location is prohibited by its existing sealed-route status. No courier is permitted to enter.';
+}
 
 function isDomainInteriorLocation(graph, location) {
   return Boolean(location?.isDomainInterior || graph?.getNode?.(location?.id)?.isDomainInterior);
@@ -128,15 +149,22 @@ export function createInitialMartialRegisterState({ issuedDay = 1, issuedWatch =
   const deliveries = {};
   for (const location of GAZETTEER_LOCATIONS) {
     const isIssueSeat = location.id === MARTIAL_REGISTER_DOCUMENT.publicationLocationId;
+    const sealedApproach = location.sealed ? getSealedApproach(location.id) : null;
+    const deliveryProhibited = Boolean(location.sealed);
     deliveries[location.id] = {
       locationId: location.id,
       locationName: location.name,
-      status: isIssueSeat ? 'delivered' : (location.isDomainInterior ? 'awaiting_outer_hall_handoff' : 'awaiting_courier'),
-      originLocationId: location.isDomainInterior ? 'frostgate_outer_hall' : 'valedorn_city',
+      status: isIssueSeat ? 'delivered' : (deliveryProhibited ? 'prohibited_by_sealed_route' : (location.isDomainInterior ? 'awaiting_outer_hall_handoff' : 'awaiting_courier')),
+      originLocationId: deliveryProhibited ? (sealedApproach?.approachLocationId || null) : (location.isDomainInterior ? 'frostgate_outer_hall' : 'valedorn_city'),
+      approachLocationId: sealedApproach?.approachLocationId || null,
+      approachLocationName: sealedApproach?.approachLocationName || null,
+      sealedRouteId: sealedApproach?.routeId || null,
+      sealedRouteName: sealedApproach?.routeName || null,
+      deliveryReason: deliveryProhibited ? sealedDeliveryReason(sealedApproach) : null,
       courierId: null,
       dispatchedDay: isIssueSeat ? issuedDay : null,
       arrivalDay: isIssueSeat ? issuedDay : null,
-      routeStage: isIssueSeat ? 'published_at_source' : (location.isDomainInterior ? 'local_domain_relay' : 'continental_courier')
+      routeStage: isIssueSeat ? 'published_at_source' : (deliveryProhibited ? 'sealed_frontier_hold' : (location.isDomainInterior ? 'local_domain_relay' : 'continental_courier'))
     };
   }
 
@@ -176,6 +204,23 @@ export function ensureMartialRegisterState(existing, options = {}) {
   for (const [id, prior] of Object.entries(existing.deliveries || {})) {
     if (deliveries[id]) deliveries[id] = { ...deliveries[id], ...prior };
   }
+  // A sealed approach is a canon restriction, not a broken route; it overrides legacy pending states.
+  for (const location of GAZETTEER_LOCATIONS.filter(item => item.sealed)) {
+    const approach = getSealedApproach(location.id);
+    deliveries[location.id] = {
+      ...deliveries[location.id],
+      status: 'prohibited_by_sealed_route',
+      originLocationId: approach?.approachLocationId || null,
+      approachLocationId: approach?.approachLocationId || null,
+      approachLocationName: approach?.approachLocationName || null,
+      sealedRouteId: approach?.routeId || null,
+      sealedRouteName: approach?.routeName || null,
+      deliveryReason: sealedDeliveryReason(approach),
+      courierId: null,
+      arrivalDay: null,
+      routeStage: 'sealed_frontier_hold'
+    };
+  }
   return {
     ...fresh,
     ...existing,
@@ -191,6 +236,8 @@ export function createInitialMartialRegisterCourierParties(graph, registerState,
   const parties = [];
   for (const location of GAZETTEER_LOCATIONS) {
     if (location.id === MARTIAL_REGISTER_DOCUMENT.publicationLocationId) continue;
+    const delivery = register.deliveries[location.id];
+    if (delivery?.status === 'prohibited_by_sealed_route' || location.sealed || graph?.getNode?.(location.id)?.sealed) continue;
     if (isDomainInteriorLocation(graph, location)) {
       const delivery = register.deliveries[location.id];
       delivery.status = 'awaiting_outer_hall_handoff';
@@ -206,7 +253,6 @@ export function createInitialMartialRegisterCourierParties(graph, registerState,
       speedKmDay,
       dispatchedDay: register.issuedDay
     });
-    const delivery = register.deliveries[location.id];
     if (party) {
       delivery.status = 'in_transit';
       delivery.courierId = party.id;
@@ -227,6 +273,7 @@ export function createMartialRegisterDomainRelayCouriers(graph, registerState, {
   const parties = [];
   for (const location of GAZETTEER_LOCATIONS) {
     const delivery = register.deliveries[location.id];
+    if (delivery?.status === 'prohibited_by_sealed_route' || location.sealed || graph?.getNode?.(location.id)?.sealed) continue;
     const requiresDomainRelay = isDomainInteriorLocation(graph, location)
       || delivery?.status === 'awaiting_outer_hall_handoff';
     if (!requiresDomainRelay) continue;
@@ -260,7 +307,7 @@ export function createMartialRegisterDomainRelayCouriers(graph, registerState, {
 export function markMartialRegisterDelivered(registerState, locationId, arrivalDay = 1) {
   if (!registerState || registerState.documentId !== MARTIAL_REGISTER_DOCUMENT_ID) return false;
   const delivery = registerState.deliveries?.[locationId];
-  if (!delivery || delivery.status === 'delivered') return false;
+  if (!delivery || delivery.status === 'delivered' || delivery.status === 'prohibited_by_sealed_route') return false;
   delivery.status = 'delivered';
   delivery.arrivalDay = arrivalDay;
   registerState.deliveryRevision = Number(registerState.deliveryRevision || 0) + 1;
@@ -278,6 +325,7 @@ export function getMartialRegisterDeliverySummary(registerState) {
     delivered: deliveries.filter(item => item.status === 'delivered').length,
     inTransit: deliveries.filter(item => item.status === 'in_transit').length,
     awaitingHandoff: deliveries.filter(item => item.status === 'awaiting_outer_hall_handoff').length,
-    routeUnavailable: deliveries.filter(item => item.status === 'route_unavailable').length
+    routeUnavailable: deliveries.filter(item => item.status === 'route_unavailable').length,
+    deliveryProhibited: deliveries.filter(item => item.status === 'prohibited_by_sealed_route').length
   };
 }

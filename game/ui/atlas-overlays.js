@@ -256,6 +256,15 @@ function renderOfficialNoticesArchive(notices = []) {
   return '<section data-testid="loc-official-documents">'
     + '<div class="intel-subhead" data-loc-section="official-documents">Official Documents &amp; Courier Notices</div>'
     + notices.map(notice => {
+      if (notice.deliveryProhibited) {
+        return '<article class="loc-dossier-feature" data-testid="sealed-route-delivery-prohibition">'
+          + '<div class="intel-row-title"><strong>Official document delivery prohibited by sealed route</strong><span class="intel-rel-tag">NO ENTRY</span></div>'
+          + '<p>' + esc(notice.deliveryReason || 'The mapped approach is permanently sealed; no courier is permitted to enter this location.') + '</p>'
+          + (notice.approachLocationName
+            ? '<small class="loc-dossier-detail-label">Lawful external custody point: ' + esc(notice.approachLocationName) + '</small>'
+            : '')
+          + '</article>';
+      }
       if (!notice.playerCanRead) {
         return '<article class="loc-dossier-feature" data-testid="sealed-local-courier-notice">'
           + '<strong>Sealed official correspondence</strong>'

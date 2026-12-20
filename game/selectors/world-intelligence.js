@@ -2561,7 +2561,13 @@ export function selectLocationDossier(sim, locationId) {
       assessment: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.assessment : null,
       legalConfirmerId: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.legalConfirmerId : null,
       legalConfirmerName: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.legalConfirmerName : null,
-      status: playerCanReadRegister ? registerDelivery.status : 'unconfirmed_here',
+      status: registerDelivery.status === 'prohibited_by_sealed_route'
+        ? 'prohibited_by_sealed_route'
+        : (playerCanReadRegister ? 'delivered' : 'unconfirmed_here'),
+      deliveryProhibited: registerDelivery.status === 'prohibited_by_sealed_route',
+      deliveryReason: registerDelivery.status === 'prohibited_by_sealed_route' ? registerDelivery.deliveryReason : null,
+      approachLocationId: registerDelivery.approachLocationId || null,
+      approachLocationName: registerDelivery.approachLocationName || null,
       arrivalDay: playerCanReadRegister ? registerDelivery.arrivalDay : null,
       delivered: registerDelivery.status === 'delivered',
       playerHere: s?.logistics?.playerParty?.locationId === settlement.id,

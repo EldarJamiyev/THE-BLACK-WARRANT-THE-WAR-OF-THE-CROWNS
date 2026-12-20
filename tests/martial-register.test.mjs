@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { GameSimulation } from '../game/engine-core.js';
-import { GAZETTEER_LOCATIONS } from '../game/world-gazetteer.js';
+import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from '../game/world-gazetteer.js';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
 import { VOICE_PROFILES } from '../game/npc-dossiers.js';
 import {
@@ -34,6 +34,7 @@ test('the Valedorn first edition is legally registered, Kerran-authenticated and
   assert.match(MARTIAL_REGISTER_DOCUMENT.ranking[1].basis, /not a formal duel/i);
   assert.match(MARTIAL_REGISTER_DOCUMENT.registrarDeclaration, /does not make me the judge/i);
   assert.match(MARTIAL_REGISTER_DOCUMENT.distribution, /Frostgate Outer Hall/i);
+  assert.match(MARTIAL_REGISTER_DOCUMENT.distribution, /Pinefall.*Widow's Notch.*permanently sealed/i);
   const kerran = CANON_CHARACTERS.find(character => character.id === 'kerran_vale');
   assert.equal(kerran.title, 'The Iron Writ · Chief Registrar and Custody Examiner');
   assert.match(kerran.publicStance, /authenticates the custody and publication/i);
@@ -55,6 +56,13 @@ test('new campaigns register the document at Valedorn and dispatch physical cour
   assert.equal(register.targetCount, GAZETTEER_LOCATIONS.length);
   assert.equal(register.deliveries.valedorn_city.status, 'delivered');
   assert.equal(register.deliveries.blackthorne_keep.status, 'awaiting_outer_hall_handoff');
+  assert.equal(register.deliveries.widows_notch.status, 'prohibited_by_sealed_route');
+  assert.equal(register.deliveries.widows_notch.approachLocationId, 'pinefall');
+  assert.equal(GAZETTEER_ROUTES.find(route => route.id === register.deliveries.widows_notch.sealedRouteId)?.sealed, true);
+  assert.ok(!sim.state.parties.some(party => party.missionDocumentId === MARTIAL_REGISTER_DOCUMENT_ID && party.targetNodeId === 'widows_notch'));
+  const sealedDossier = selectLocationDossier(sim, 'widows_notch');
+  assert.equal(sealedDossier.officialNotices[0].deliveryProhibited, true);
+  assert.match(renderLocationDossierPanelHTML(sim, 'widows_notch'), /Official document delivery prohibited by sealed route/);
   assert.ok(!sim.state.chronicleLog.some(entry => String(entry.text || '').includes(MARTIAL_REGISTER_DOCUMENT.title)), 'publication contents must not be globally announced before Eldar receives a courier copy');
 
   const registerCouriers = sim.state.parties.filter(party => party.missionDocumentId === MARTIAL_REGISTER_DOCUMENT_ID);
@@ -96,6 +104,7 @@ test('new campaigns register the document at Valedorn and dispatch physical cour
     && party.polityId === 'garamov_domain'
   );
   assert.ok(domainRelays.length > 0, 'the Outer Hall handover must launch local Domain messengers');
+  assert.ok(domainRelays.some(party => party.targetNodeId === 'pinefall'), 'the lawful external approach at Pinefall receives a local copy for the sealed Sealfort record');
   assert.ok(Object.values(register.deliveries).every(item => item.status !== 'awaiting_outer_hall_handoff' || domainRelays.some(party => party.targetNodeId === item.locationId)), 'every location awaiting local handover must receive a Domain courier dispatch');
   assert.ok(domainRelays.every(party => party.startNodeId === 'frostgate_outer_hall' && party.hasDomainPermit));
   assert.ok(domainRelays.every(party => {
@@ -148,6 +157,9 @@ test('new campaigns register the document at Valedorn and dispatch physical cour
     0,
     `Every surveyed location must have a courier route or lawful Domain relay. Unreachable: ${Object.values(register.deliveries).filter(item => item.status === 'route_unavailable').map(item => item.locationId).join(', ')}`
   );
+  assert.equal(summary.deliveryProhibited, 1, 'Widow\'s Notch remains barred while its only mapped approach is sealed');
+  assert.equal(register.deliveries.widows_notch.status, 'prohibited_by_sealed_route');
+
 });
 
 test('the martial register and its courier ledger survive save/load and old-save migration', () => {
@@ -181,6 +193,7 @@ test('the martial register and its courier ledger survive save/load and old-save
   migrated.importSnapshot(legacy);
   assert.equal(migrated.state.martialRegister.documentId, MARTIAL_REGISTER_DOCUMENT_ID);
   assert.equal(migrated.state.martialRegister.legalConfirmation.status, 'confirmed');
+  assert.equal(migrated.state.martialRegister.deliveries.widows_notch.status, 'prohibited_by_sealed_route');
   assert.ok(migrated.state.parties.some(party => party.missionDocumentId === MARTIAL_REGISTER_DOCUMENT_ID));
   assert.equal(migrated.state.chronicleLog.filter(entry => entry?.title === MARTIAL_REGISTER_DOCUMENT.title || String(entry?.text || '').includes(MARTIAL_REGISTER_DOCUMENT.title)).length, 0);
 });
