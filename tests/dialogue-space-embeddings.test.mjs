@@ -66,3 +66,12 @@ test('recall does not invent a topic from movement alone', async () => {
   assert.equal(isConversationRecallRequest('What were we discussing about the court?'), true);
   assert.equal(hasPriorConversationTopic([{ speaker: 'Eldar', text: 'Come to the private chambers.' }]), false);
 });
+
+import { validateSceneNarration } from '../game/dialogue-scene-validation.js';
+
+test('narration cannot repeatedly move an unrecorded prop or actor', () => {
+  const scene = projectDialogueSpace(prepareDialogueSpace(null, 'blackthorne_keep', 'eveline_rosenthal'), 'eveline_rosenthal');
+  assert.ok(validateSceneNarration('I set down my envoy seal.', scene, null, null));
+  assert.equal(validateSceneNarration('I set down my envoy seal.', scene, { kind: 'putdown', object: 'eveline_envoy_seal' }, null), null);
+  assert.ok(validateSceneNarration('I walk to the hall.', scene, null, null));
+});

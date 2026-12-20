@@ -7,6 +7,7 @@
  *   - Strict Anti-Loop Topic Registry: once a topic or evidence confrontation is resolved, it never repeats verbatim
  */
 
+import { validateSceneNarration } from './dialogue-scene-validation.js';
 import { prepareDialogueSpace, projectDialogueSpace, parseSceneAction, applySceneAction, applyAcceptedInvitation, saveDialogueSpace } from './dialogue-space.js';
 import { isConversationRecallRequest, hasPriorConversationTopic, requestedDialogueRoom, isBlockedIntimacyRequest, validateDialogueContinuity, isIntimacyRequest, resolveDialogueBoundary } from './dialogue-runtime.js';
 import { STORY_CARDS, CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
@@ -460,7 +461,7 @@ export class RoleplayEngine {
     }
 
     const facts = charId === 'eveline_rosenthal' || charId === 'darian_garamov' ? [{ name: 'Darian', age: this.brain.getCharacter('darian_garamov').age }] : [];
-    const continuityError = validateDialogueContinuity(aiOut.reply_text || aiOut.text, facts, contextRecord.dialogueScene);
+    const continuityError = validateDialogueContinuity(aiOut.reply_text || aiOut.text, facts, contextRecord.dialogueScene) || validateSceneNarration(aiOut.reply_text || aiOut.text, contextRecord.dialogueScene, aiOut.physical_action, aiOut.scene_update);
     if (continuityError) return { error: true, errorCode: 422, errorMessage: continuityError + '. Please retry the reply.' };
     if (preview) return { reply: aiOut.reply_text || aiOut.text, mode: aiOut.mode, previewOnly: true };
     if (space && aiOut.physical_action?.kind) {
