@@ -50,7 +50,8 @@ import {
 export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}) {
   const isSovereignSeatView = options?.viewMode === 'sovereign_seat' && settlement.id === 'blackthorne_keep';
   const supportsL5Grounds = settlement.id === 'blackthorne_keep' || settlement.id === 'frostgate';
-  const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
+  const territorialStatus = selectTerritorialStatus(sim, settlement.id);
+  const pol = POLITIES.find(p => p.id === (territorialStatus?.legalOwnerId || settlement.polityId)) || POLITIES[0];
   const presence = selectSettlementPresence(sim, settlement.id);
   const people = [...presence.innerCircle, ...presence.officersAndCourt, ...presence.visiting, ...presence.localAuthorities];
 
@@ -236,8 +237,9 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           const tcSeat = sim.state.territorialControl?.settlements?.[settlement.id] || null;
           const lrSeat = sim.state.livingRealm?.settlementStates?.[settlement.id] || null;
           const liveOwnerId = tStatus?.legalOwnerId || tcSeat?.sovereignPolityId || settlement.polityId;
-          const liveOccupierId = (tStatus?.isOccupied ? tStatus.occupierId : null)
-            || ((tcSeat?.occupierPolityId && tcSeat.occupierPolityId !== liveOwnerId) ? tcSeat.occupierPolityId : null);
+          const liveOccupierId = tStatus
+            ? (tStatus.isOccupied ? tStatus.occupierId : null)
+            : ((tcSeat?.occupierPolityId && tcSeat.occupierPolityId !== liveOwnerId) ? tcSeat.occupierPolityId : null);
           const livePol = POLITIES.find(p => p.id === liveOwnerId) || pol;
           const occPol = liveOccupierId ? POLITIES.find(p => p.id === liveOccupierId) : null;
           const playerPolId = sim.state.player?.polityId || 'garamov_domain';
@@ -496,7 +498,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           ${renderHeraldicBannerHTML(pol.id, { size: 'sm' })}
           <div>
             <h2>${esc(settlement.name.toUpperCase())}${isSovereignSeatView ? ' · SOVEREIGN SEAT' : ''}</h2>
-            <small>${esc(pol.name)}${isSovereignSeatView ? ' · Permanent Home Seat' : ''}</small>
+            <small>${esc(pol.name)}${territorialStatus?.isOccupied ? ` · Occupied by ${esc(territorialStatus.occupierName)}` : ''}${isSovereignSeatView ? ' · Permanent Home Seat' : ''}</small>
           </div>
         </div>
         <div class="artisan-hub-stats right">

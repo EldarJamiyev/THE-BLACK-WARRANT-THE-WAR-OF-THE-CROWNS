@@ -13,6 +13,25 @@ import {
   selectTerritorialStatus
 } from '../game/territorial-engine.js';
 import { buildCognitivePromptPacket } from '../game/gemini-bridge.js';
+import { CANON_SETTLEMENTS, POLITIES } from '../game/canon-data.js';
+import { renderSettlementHubHTML } from '../game/ui-modals.js';
+
+test('Settlement header follows legal ownership and labels temporary control', () => {
+  const sim = new GameSimulation({ seed: 710 });
+  const holding = sim.state.livingRealm.settlementStates.blackfen;
+  const site = CANON_SETTLEMENTS.find(s => s.id === 'blackfen');
+  const owner = POLITIES.find(p => p.id === 'valedorn').name;
+  const occupier = POLITIES.find(p => p.id === 'garamov_domain').name;
+  holding.controllerPolityId = 'garamov_domain';
+  holding.occupation = { occupierPolityId: 'garamov_domain' };
+  const header = () => renderSettlementHubHTML(site, 'lords_hall', sim).split('artisan-hub-3col')[0];
+  assert.ok(header().includes(`${owner} · Occupied by ${occupier}`));
+  holding.ownerPolityId = 'garamov_domain';
+  holding.occupation = null;
+  assert.ok(header().includes(`<small>${occupier}</small>`));
+  assert.ok(!header().includes('Occupied by'));
+});
+
 test('Lost or besieged home depots cannot provide phantom supply', () => {
   const sim = new GameSimulation({ seed: 709 });
   const state = sim.state;
