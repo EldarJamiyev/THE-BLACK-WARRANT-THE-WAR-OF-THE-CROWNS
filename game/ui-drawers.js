@@ -402,7 +402,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const dyn = s.dynasty || {};
     const articles = dyn.articlesOfTwoHearths || {
       status: 'proposed',
-      stateNecessity: { established: false, evidence: null },
+      stateNecessity: { submitted: false, established: false, evidence: null },
       consent: {
         aliya_jamiyeva: { status: 'pending' },
         mirelle_ashcombe: { status: 'pending' }
@@ -419,8 +419,8 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
     const darianTrainedToday = lastDarianSessionDay !== undefined && Number(lastDarianSessionDay) === currentCampaignDay;
     const darianIsBannerEnrolled = Boolean(darianTraining.blackBannerCandidate || darianTraining.blackBannerMember);
     const articlesLocked = ['ratified', 'solemnized', 'declined'].includes(articles.status);
-    const necessityMarkup = articles.stateNecessity?.established
-      ? `<div style="padding:7px 8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px;margin-bottom:7px"><strong style="font-size:10px;color:var(--gold);text-transform:uppercase">Recorded State Necessity</strong><div style="font-size:11px;color:var(--ink-muted);margin-top:3px">${esc(articles.stateNecessity.evidence || '')}</div></div>`
+    const necessityMarkup = articles.stateNecessity?.submitted
+      ? `<div style="padding:7px 8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px;margin-bottom:7px"><strong style="font-size:10px;color:var(--gold);text-transform:uppercase">${articles.stateNecessity.established ? 'Accepted by Domain High Court' : 'Submitted for High Court Review'}</strong><div style="font-size:11px;color:var(--ink-muted);margin-top:3px">${esc(articles.stateNecessity.evidence || '')}</div></div>`
       : `<label for="twoHearthsNecessityEvidence" style="display:block;font-size:11px;color:var(--ink-muted);margin-bottom:4px">Document the specific public necessity (not personal desire)</label><textarea id="twoHearthsNecessityEvidence" rows="3" maxlength="700" placeholder="Describe a verifiable security, grain-corridor or constitutional necessity..." style="width:100%;box-sizing:border-box;background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;padding:7px;font:inherit;font-size:11px" ${articlesLocked ? 'disabled' : ''}></textarea><button type="button" class="cmd-btn" data-action="record-two-hearths-necessity" style="margin-top:5px" ${articlesLocked ? 'disabled' : ''}>Record Public Necessity</button>`;
     return `
       <div class="drawer-hero-banner">
@@ -498,7 +498,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           ].map(person => {
             const consent = articles.consent?.[person.id] || { status: 'pending' };
             const locked = ['declined','ratified','solemnized'].includes(articles.status);
-            const canRespond = articles.stateNecessity?.established && consent.status === 'pending' && !locked;
+            const canRespond = articles.stateNecessity?.submitted && consent.status === 'pending' && !locked;
             const responseButtons = canRespond
               ? '<button type="button" class="cmd-btn gold" data-action="ask-two-hearths-consent" data-person="' + person.id + '">Ask in Private Parley</button>'
               : '';
