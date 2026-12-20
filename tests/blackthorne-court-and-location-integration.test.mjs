@@ -36,6 +36,7 @@ import { buildExpandedWorldRegistry } from '../game/world-expansion.js';
 import { L5_SETTLEMENT_LAYOUTS } from '../game/l5-settlement-renderer.js';
 import { GameSimulation } from '../game/engine-core.js';
 import { selectSettlementPresence, selectLocationDossier } from '../game/selectors/world-intelligence.js';
+import { renderSettlementHubHTML } from '../game/ui-modals.js';
 
 const EXPECTED_IDS = Object.freeze([
   'eveline_rosenthal',
@@ -141,6 +142,15 @@ test('Officers, Counsel & Wardens displays all new figures and the Ladies remain
   assert.equal(CANON_SOCIAL_GROUPS.length, 1);
   assert.equal(BLACKTHORNE_KEEP_SOCIAL_GROUPS.length, 1);
   assert.equal(presence.totalPresentCount, 39);
+
+  const html = renderSettlementHubHTML(keep, 'lords_hall', sim);
+  const socialGroup = html.match(/<section class="artisan-court-social-group" data-social-group-id="blackthorne_keep_ladies">([\\s\\S]*?)<\\/section>/);
+  assert.ok(socialGroup, 'the Ladies must render inside their own social-circle section');
+  for (const id of ['beatrice_fenwick', 'nella_reed', 'ysoria_vale']) {
+    assert.match(socialGroup[1], new RegExp(`data-character-id="${id}"`), `${id} must have an individual card in the group`);
+    assert.match(socialGroup[1], new RegExp(`data-action="open-dossier" data-id="${id}"`), `${id} must retain an individual dossier action`);
+  }
+  assert.doesNotMatch(socialGroup[1], /data-character-id="eveline_rosenthal"/, 'unrelated officers must not be absorbed into the Ladies circle');
 });
 
 test('new directed relationships preserve sovereign and existing institutional authority', () => {
