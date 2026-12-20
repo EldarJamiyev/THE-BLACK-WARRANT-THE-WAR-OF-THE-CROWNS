@@ -562,19 +562,40 @@ export function recordTwoHearthsStateNecessity(simOrState, evidence) {
   articles.status = 'awaiting_consent';
   return { ok: true, articles, message: 'The public necessity is recorded for review; it does not compel either woman to consent.' };
 }
-export function recordTwoHearthsConsent(simOrState, participantId, granted, note = '') {
+export function recordTwoHearthsConsent(simOrState, participantId, granted, note = '', source = null) {
   const state = unwrapDynastySimulation(simOrState);
   if (!state || typeof state !== 'object') return { ok: false, message: 'Missing campaign state.' };
   const dyn = state.dynasty || (state.dynasty = createInitialDynastyState());
   const articles = ensureTwoHearthsState(dyn);
   if (!['aliya_jamiyeva', 'mirelle_ashcombe'].includes(participantId)) return { ok: false, message: 'Only Aliya or Mirelle may record their own consent.' };
+  const expectedDecision = granted === true ? 'GRANTED' : 'DECLINED';
+  if (
+    source?.type !== 'private_parley' ||
+    source?.participantId !== participantId ||
+    source?.authority !== 'roleplay_engine' ||
+    source?.decision !== expectedDecision
+  ) {
+    return { ok: false, message: 'Consent can only be recorded from that participant’s own explicit private Parley decision.' };
+  }
   if (['ratified', 'solemnized'].includes(articles.status)) return { ok: false, message: 'Registered Articles require a lawful amendment or dissolution process.' };
   if (articles.status === 'declined') return { ok: false, message: 'A recorded refusal ends this proposal; no later consent entry can overwrite it.' };
   if (!articles.stateNecessity?.established) return { ok: false, message: 'A state necessity must be recorded before asking for consent.' };
-  articles.consent[participantId] = { status: granted === true ? 'granted' : 'declined', recordedDay: (state.meta?.totalDaysElapsed || 0) + 1, note: String(note || '').trim() };
+  const recordedDay = (state.meta?.totalDaysElapsed || 0) + 1;
+  articles.consent[participantId] = {
+    status: granted === true ? 'granted' : 'declined',
+    recordedDay,
+    note: String(note || '').trim().slice(0, 1200),
+    source: {
+      type: source.type,
+      authority: source.authority,
+      participantId,
+      decision: source.decision,
+      recordedDay
+    }
+  };
   if (granted !== true) articles.status = 'declined';
   else articles.status = articles.consent.aliya_jamiyeva.status === 'granted' && articles.consent.mirelle_ashcombe.status === 'granted' ? 'awaiting_high_court' : 'awaiting_other_consent';
-  return { ok: true, articles, message: granted === true ? 'Consent recorded for this participant only; the other woman’s decision and High Court review remain outstanding.' : 'Consent was declined. The proposed second marriage cannot proceed.' };
+  return { ok: true, articles, message: granted === true ? 'Her explicit private Parley consent is recorded; the other woman’s decision and High Court review remain outstanding.' : 'She declined. The proposed second marriage cannot proceed.' };
 }
 export function registerTwoHearthsArticles(simOrState, { docketId = '' } = {}) {
   const state = unwrapDynastySimulation(simOrState);
