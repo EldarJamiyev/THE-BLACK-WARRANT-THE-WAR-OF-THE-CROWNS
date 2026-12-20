@@ -72,6 +72,7 @@ import {
   recordTwoHearthsConsent,
   registerTwoHearthsArticles,
   ratifyTwoHearthsMarriageContract,
+  recordTwoHearthsChurchRecognition,
   solemnizeTwoHearthsMarriage
 } from './dynasty-romance.js';
 import { MASTERY_MATRIX_1000, computeActiveSkillModifiers } from './skill-matrix.js';
@@ -1485,6 +1486,16 @@ export class GameSimulation {
         const res = ratifyTwoHearthsMarriageContract(s, { contractId: cmd.contractId || '', signatures: cmd.signatures || {} });
         commandApplied = Boolean(res.ok); feedback = res.message;
         if (res.ok) this.logChronicle('Two Hearths Contract Signatures', feedback);
+        break;
+      }
+      case 'RECORD_TWO_HEARTHS_CHURCH_RECOGNITION': {
+        const res = recordTwoHearthsChurchRecognition(s, {
+          decision: cmd.decision || '',
+          note: cmd.note || '',
+          source: cmd.source || null
+        });
+        commandApplied = Boolean(res.ok); feedback = res.message;
+        if (res.ok) this.logChronicle('Church of the First Light Recognition', feedback);
         break;
       }
       case 'SOLEMNIZE_TWO_HEARTHS_MARRIAGE': {
