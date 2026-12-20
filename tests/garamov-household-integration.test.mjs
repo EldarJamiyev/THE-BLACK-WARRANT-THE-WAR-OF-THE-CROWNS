@@ -2,7 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GameSimulation } from '../game/engine-core.js';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
-import { createInitialDynastyState } from '../game/dynasty-romance.js';
+import {
+  createInitialDynastyState,
+  COURTSHIP_CANDIDATES,
+  DYNASTIC_GUARDRAILS,
+  validateCourtshipEligibility,
+  draftMarriageContract,
+  recordTwoHearthsStateNecessity,
+  recordTwoHearthsConsent,
+  registerTwoHearthsArticles,
+  solemnizeTwoHearthsMarriage
+} from '../game/dynasty-romance.js';
+import { DARIAN_GARAMOV_TRAINING_PROFILE, recordDarianTrainingSession } from '../game/blackthorne-academy.js';
+import { INITIAL_DIRECTED_EDGES } from '../game/living-realm.js';
 import { compactSnapshotObject, expandSnapshotObject } from '../game/save-compactor.js';
 import { renderRoyalCourtDashboardHTML } from '../game/ui/court-dashboard.js';
 import {
@@ -137,4 +149,71 @@ test('Royal Court Council view displays existing officers and consolidated unnam
   assert.match(html, /kitchen workers, cellarers, pantry staff/);
   assert.match(html, /no one-character-per-occupation rule/i);
   assert.doesNotMatch(html, /Mathias Wrenford|Malcolm Greymark|Alistair Penrose|Hugh Fenmere|Isolde Fenwick|Roland Ashcombe/);
+});
+
+
+test('Darian family canon, supervised training and marriage guardrails remain coherent', () => {
+  const darian = CANON_CHARACTERS.find(character => character.id === 'darian_garamov');
+  const eveline = CANON_CHARACTERS.find(character => character.id === 'eveline_rosenthal');
+  assert.ok(darian);
+  assert.equal(darian.age, 13);
+  assert.equal(eveline.age, 31);
+  assert.equal(DARIAN_GARAMOV_TRAINING_PROFILE.personalInstructorId, 'edran_thalen');
+  assert.equal(DARIAN_GARAMOV_TRAINING_PROFILE.blackBannerCandidate, false);
+  assert.equal(DARIAN_GARAMOV_TRAINING_PROFILE.blackBannerMember, false);
+  assert.equal(DARIAN_GARAMOV_TRAINING_PROFILE.commandAuthority, false);
+  assert.equal(DARIAN_GARAMOV_TRAINING_PROFILE.familyDisposition.loyaltyToEldar, 100);
+  assert.equal(DARIAN_GARAMOV_TRAINING_PROFILE.familyDisposition.obedienceToDirectParentalInstruction, 100);
+  assert.equal(DARIAN_GARAMOV_TRAINING_PROFILE.currentAbility.rogueryKnowledge, 86);
+  assert.equal(DARIAN_GARAMOV_TRAINING_PROFILE.currentAbility.practicalRoguery, 24);
+  assert.equal(DARIAN_GARAMOV_TRAINING_PROFILE.sparringRecord.opponentId, 'garrick_vane');
+  assert.equal(DARIAN_GARAMOV_TRAINING_PROFILE.sparringRecord.score, '3–2');
+
+  assert.ok(DYNASTIC_GUARDRAILS.kinLockedIds.includes('darian_garamov'));
+  assert.ok(DYNASTIC_GUARDRAILS.nonRomanticMinorIds.includes('darian_garamov'));
+  assert.equal(validateCourtshipEligibility('darian_garamov').allowed, false);
+  assert.equal(validateCourtshipEligibility('evelia_rosethorne').allowed, false);
+  assert.equal(validateCourtshipEligibility('eveline_rosenthal').allowed, false, 'Eveline remains an adult former companion, not a new marriage candidate');
+
+  const mirelle = COURTSHIP_CANDIDATES.find(candidate => candidate.id === 'mirelle_ashcombe');
+  const affectionEdges = INITIAL_DIRECTED_EDGES.filter(edge =>
+    (edge.fromId === 'eldar_garamov' && edge.toId === 'mirelle_ashcombe') ||
+    (edge.fromId === 'mirelle_ashcombe' && edge.toId === 'eldar_garamov')
+  );
+  assert.equal(mirelle.age, 29);
+  assert.equal(mirelle.eligibleForNewMarriageContract, true);
+  assert.equal(affectionEdges.length, 2);
+  assert.ok(affectionEdges.every(edge => edge.affection === 100 && edge.respect === 100));
+  const evelineEdges = INITIAL_DIRECTED_EDGES.filter(edge =>
+    (edge.fromId === 'eldar_garamov' && edge.toId === 'eveline_rosenthal') ||
+    (edge.fromId === 'eveline_rosenthal' && edge.toId === 'eldar_garamov')
+  );
+  assert.equal(evelineEdges.length, 2);
+  assert.ok(evelineEdges.every(edge => edge.affection === 100 && edge.respect === 100));
+
+  const state = {
+    dynasty: createInitialDynastyState(),
+    meta: { totalDaysElapsed: 0 },
+    economy: { treasurySM: 20000, grainStoresT: 500, grainCapacityT: 1000 },
+    morality: { legality: 50 }
+  };
+  assert.equal(draftMarriageContract(state, 'mirelle_ashcombe').ok, false, 'Mirelle cannot be contracted before the Articles are ratified');
+  assert.equal(recordTwoHearthsStateNecessity(state, 'A documented public-security and grain-corridor necessity for a negotiated Blackfen settlement.').ok, true);
+  assert.equal(recordTwoHearthsConsent(state, 'aliya_jamiyeva', true, 'I have reviewed the proposed settlement and its safeguards.').ok, true);
+  assert.equal(recordTwoHearthsConsent(state, 'mirelle_ashcombe', true, 'I agree to continue negotiations on these stated terms.').ok, true);
+  assert.equal(state.dynasty.articlesOfTwoHearths.status, 'awaiting_high_court');
+  assert.equal(registerTwoHearthsArticles(state, { docketId: 'HC-GAR-0001', courtDecision: 'ratified' }).ok, true);
+  assert.equal(draftMarriageContract(state, 'mirelle_ashcombe').ok, true);
+  assert.equal(solemnizeTwoHearthsMarriage(state).ok, true);
+  assert.deepEqual(state.dynasty.spouseIds, ['aliya_jamiyeva', 'mirelle_ashcombe']);
+  assert.equal(state.dynasty.spouseId, 'aliya_jamiyeva', 'Aliya remains the established primary wife');
+  assert.equal(state.dynasty.articlesOfTwoHearths.status, 'solemnized');
+
+  const trainingState = { dynasty: createInitialDynastyState() };
+  const lesson = recordDarianTrainingSession(trainingState, 'roguery_knowledge', 3);
+  assert.equal(lesson.ok, true);
+  assert.equal(lesson.training.rogueryKnowledge, 86.5);
+  assert.equal(lesson.training.blackBannerCandidate, false);
+  assert.equal(lesson.training.blackBannerMember, false);
+  assert.equal(recordDarianTrainingSession(trainingState, 'operative_infiltration', 4).ok, false);
 });
