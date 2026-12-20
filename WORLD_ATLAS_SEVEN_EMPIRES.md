@@ -307,7 +307,7 @@ The **Red Thaw of Frostgate**, formally the **War of the Broken Compact**, is a 
 
 **Recorded outcome.** The campaign-wide ledger is 5,200 invading-coalition dead and 8,800 surrendered. Black Banner losses are 34 killed and 71 wounded; Domain defender deaths are 48. These figures cover the campaign, not one gorge or one clash. No Domain wounded total is inferred. Orsovan died in single combat while armed and actively resisting after refusing the chance to surrender; Eldar did not execute a prisoner.
 
-**Constitutional result.** Rovan reaffirmed the existing Garamov Compact; he did not create, replace or amend it. Restitution for Whitebarrow and Gatewatch was separately recorded from Domain taxation and mineral revenue. The Whitebarrow Proceedings distinguish command responsibility from individual guilt. The campaign remains separate from Frostgate Relief, Widow's Notch, the age-twenty-six winter-crossing event, Elira's death at twenty-seven, Greybridge at twenty-eight, the Siege of Frostwall and Shaft Nine.
+**Constitutional result.** Rovan reaffirmed the existing Garamov Compact; he did not create, replace or amend it. Restitution for Whitebarrow and Gatewatch was an obligation of Orsovan’s defeated Lesser Crown, separately recorded from Domain taxation and mineral revenue and not charged to Rovan’s Garam treasury. The Whitebarrow Proceedings distinguish command responsibility from individual guilt. The campaign remains separate from Frostgate Relief, Widow's Notch, the age-twenty-six winter-crossing event, Elira's death at twenty-seven, Greybridge at twenty-eight, the Siege of Frostwall and Shaft Nine.
 
 ### 2. Ashen Empire — The Phoenix and Quill
 
