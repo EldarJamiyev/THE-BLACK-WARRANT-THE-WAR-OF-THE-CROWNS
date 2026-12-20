@@ -173,7 +173,7 @@ The register review also normalised the second Aliya viewpoint chapter's metadat
 
 ## Toğrul Garamov — narrative and gameplay integration
 
-The [Toğrul Garamov viewpoint chapter](./chapters/19-togrul-garamov-the-black-thorn.md) is complete at 10,273 words. His story also has a three-stage playable chain, **The Black Thorn and the Order to Stop**, in the existing authored campaign event engine. Its branch-dependent choices establish training safety, the separation of household-champion duty from Banner command, and Toğrul's own bounded training arrangement. The arc writes to the existing NPC consequence and memory pipeline. It does not alter his 100/100 directed loyalty to Eldar or change any military roster.
+The [Toğrul Garamov viewpoint chapter](./chapters/19-togrul-garamov-the-black-thorn.md) is the completed 11,243-word third-person-limited chapter. His story now has two separate three-stage playable arcs in the existing authored campaign event engine: **The Black Thorn and the Order to Stop** (training safety and household/Banner command boundaries) and **The Witness Who Changed His Answer** (the cost of intimidation for testimony reliability). Both use actual branch prerequisites and the existing NPC consequence and memory pipeline. The new [Volume XXXV — The Man Beyond the Black Thorn](./expanded-journeys/35-the-man-beyond-the-black-thorn.md) adds scene-driven family, Hadrik, mountain, Darian and non-combat Kael material. The expansion preserves his 100/100 directed loyalty to Eldar, household-champion role, the six registered Kael sacrifices and all military roster boundaries.
 
 
 ### Veyra Sorn — completed viewpoint chapter
