@@ -468,7 +468,7 @@ To prevent future narrative or simulation drift from accidentally closing open c
 5. **Upper Leadership of the Veiled Court:** Only **Master Severic Nhal's** direct coercive role over Cassian's **4,200 SM** surety notes is anchored; upper Veiled Court hierarchy and additional handlers are deliberately uninvented.
 6. **Cassian Garamov's Ultimate Fate:** Whether Cassian confesses, faces private or public High Court accountability, earns difficult partial redemption, or spirals deeper under Severic Nhal's pressure remains completely open to Campaign Day 1+ causality—with **no guaranteed forgiveness** and **no premature resolution**.
 7. **Unidentified Sponsors Beyond Factors Pell & Vey (Greybridge):** While **Teren Vask** and **Miraq Dorr** confirmed commercial financing by **Factors Osvan Pell** and **Renna Vey**, no larger hidden political patron was established in the surviving record.
-8. **Dynastic Heir Status:** Eldar and Aliya have no child at Campaign Day 1; future lineage remains unwritten.
+8. **Dynastic Heir Status:** Darian Garamov, Eldar’s acknowledged natural son by Eveline Rosenthal, is thirteen at Campaign Day 1. Acknowledgement creates no automatic succession right; Serella remains the established House heir unless a lawful High Court amendment is made. Aliya remains Eldar’s first wife and Standing Civil Regent. Mirelle Ashcombe is only a prospective second wife under Articles not yet ratified.
 
 
 ---
