@@ -146,6 +146,8 @@ test('Royal Court Council view displays existing officers and consolidated unnam
   assert.match(html, /Master Garran Holt/);
   assert.match(html, /Mistress Ysabet Marlowe/);
   assert.match(html, /Toğrul Garamov/);
+  assert.match(html, /Darian Garamov, age thirteen at Campaign Day 1, is his acknowledged natural son by Lady Eveline Rosenthal/);
+  assert.match(html, /Serella as the established House heir/);
   assert.match(html, /Mistress Elowen/);
   assert.match(html, /Private and Domestic Retinue/);
   assert.match(html, /Inner Household Watch/);
