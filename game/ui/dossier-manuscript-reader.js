@@ -5,7 +5,7 @@
 
 export function isAllowedDossierManuscriptPath(value) {
   const path = String(value || '').replace(/^\.\//, '');
-  return path.startsWith('manuscript/')
+  return (path.startsWith('manuscript/') || path.startsWith('docs/'))
     && path.endsWith('.md')
     && !path.split('/').some(part => !part || part === '.' || part === '..' || part.startsWith('.'))
     && /^[A-Za-z0-9_./-]+$/.test(path);
