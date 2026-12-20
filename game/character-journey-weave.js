@@ -319,7 +319,7 @@ const SUPPLEMENTAL_JOURNEYS = Object.freeze({
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: null,
     supplementalHistoryDocuments: ['manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md', HISTORY_XXXVII_DOCUMENT],
-    supplementalHistoryDocument: HISTORY_XXXVII_DOCUMENT,
+    supplementalHistoryDocument: 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md',
     dossierSummary: 'Deep Reach administration, institutional secrecy, family distance and the limits of operational power.',
     runtimeGuidance: 'Treat Korvin as a cautious, exact administrator whose loyalty to Eldar rests on respect for accountable authority, not affection or flattery. Distinguish the Five Measures by their existing remits and conflicting institutional incentives. Keep survey knowledge finite, operational authority subordinate, and authorial family history outside shared NPC knowledge.'
   })
