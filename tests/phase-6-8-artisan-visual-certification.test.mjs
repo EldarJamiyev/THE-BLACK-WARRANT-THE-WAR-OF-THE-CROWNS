@@ -372,3 +372,38 @@ test('Phase 6.16: Vellum status and metadata colours meet WCAG AA contrast on bo
   const heroTitle = colorFrom('.artisan-book-page-left .artisan-book-hero .dossier-name');
   assert.ok(contrast(heroTitle, '#271d14') >= 4.5, 'Identity title remains readable on its dark oak header');
 });
+
+
+test('Phase 6.17: Shared settlement and Deep Reach court cards avoid compressed columns', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
+  const ruleBody = (selector) => {
+    const escaped = selector.replace(/[.*+?^\u0024{}()|[\\]\\]/g, '\\$&');
+    const match = css.match(new RegExp('(?:^|\\n)' + escaped + '\\s*\\{([^}]*)\\}'));
+    assert.ok(match, 'Missing court sizing rule: ' + selector);
+    return match[1];
+  };
+
+  const courtRail = ruleBody('.artisan-hub-court');
+  assert.match(courtRail, /min-width:\\s*0/i, 'The fixed-width settlement court rail must be allowed to size within its grid track');
+
+  const grid = ruleBody('.artisan-court-grid');
+  assert.match(
+    grid,
+    /grid-template-columns:\\s*repeat\\(auto-fit,\\s*minmax\\(min\\(100%,\\s*230px\\),\\s*1fr\\)\\)/i,
+    'Court cards must stack until each card has enough width for its portrait and copy'
+  );
+  assert.match(grid, /min-width:\\s*0/i);
+  assert.match(grid, /width:\\s*100%/i);
+
+  const gridItem = ruleBody('.artisan-court-grid > *');
+  assert.match(gridItem, /min-width:\\s*0/i, 'Settlement and Deep Reach card roots must not impose min-content width');
+  assert.match(gridItem, /box-sizing:\\s*border-box/i);
+
+  const meta = ruleBody('.artisan-court-meta');
+  assert.match(meta, /min-width:\\s*0/i);
+  assert.match(meta, /overflow-wrap:\\s*anywhere/i, 'Long names and offices must wrap rather than force a card wider');
+
+  const actions = ruleBody('.artisan-court-actions');
+  assert.match(actions, /repeat\\(2,\\s*minmax\\(0,\\s*1fr\\)\\)/i, 'Action buttons must share available width without intrinsic expansion');
+  assert.match(ruleBody('.artisan-court-actions .cmd-btn'), /min-width:\\s*0/i);
+});
