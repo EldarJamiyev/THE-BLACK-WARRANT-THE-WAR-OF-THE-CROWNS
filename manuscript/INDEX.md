@@ -66,3 +66,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Supplementary Deep Reach character history
 
 - **[Volume XXXIII — The Account Beneath the Mountain](./character-development/expanded-journeys/33-the-account-beneath-the-mountain.md):** four pre-campaign, third-person-limited scenes for Korvin Varga, deepening his Ironvale family formation, surveyor's formative error, the Five Measures' competing institutional incentives and his relationship to Eldar's sovereign authority. Korvin remains a supplemental character; the Five Measures and family members do not become new active NPCs.
+
+
+## Pre-Aldric historical cycle
+
+- [**Volume XXXV — The Years of the Fractured Crown**](./character-development/expanded-journeys/35-the-years-of-the-fractured-crown.md): a canon-bounded pre-death register of court and frontier rivalries, the Widow's Notch / Greybridge / River Marches conflicts, the road-mandate crisis, protected evidence boundaries and the Day 1 carry-forward rules. It is a supplementary authoring document, not a new completed viewpoint chapter and not a post-death continuation.
