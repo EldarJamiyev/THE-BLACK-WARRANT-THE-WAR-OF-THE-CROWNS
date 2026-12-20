@@ -68,7 +68,7 @@ export function renderDeepReachDrawerHTML(sim) {
     .dr-presence-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
     .dr-presence-head span{color:#a99b84;font-size:9px;text-transform:uppercase;letter-spacing:.6px}
     .dr-presence-card{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:start;background:#1d1b18;border:1px solid #605039;border-radius:5px;padding:9px}
-    .dr-presence-portrait{width:86px;height:122px;overflow:hidden;background:#171715;border:1px solid #8b7047;border-radius:4px}
+    .dr-presence-portrait{width:86px;height:122px;box-sizing:border-box;overflow:hidden;background:#171715;border:1px solid #8b7047;border-radius:4px}
     .dr-presence-portrait img{display:block;width:100%;height:100%;object-fit:cover}
     .dr-presence-copy{min-width:0;display:grid;gap:3px}
     .dr-presence-copy>b{color:#e4d5b7;font:15px Georgia,serif}
