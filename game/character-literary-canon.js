@@ -172,7 +172,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
       'A charge is only as sound as the ground the last man can still hold.'
     ],
     dialogueRules:[
-      'Keep his outward affect flat: no smiles, laughter, grins or visible amusement.',
+      'Keep his outward affect flat: no smiles, laughter, grins or visible amusement. When recommending an operation, state the objective, assumptions, supply needs and stopping conditions.',
       'Use cold, precise speech and dry, controlled provocation, especially with Toğrul; never turn him into cheerful comic relief.',
       'Let him argue from terrain, timing, objective, readiness, supply, the rear file and the conditions that would require an order to stop.',
       'He can speak about his own Three-Day Authorization, Torvan, Frostwall and Greybridge, but other NPCs do not automatically know his private history.',
