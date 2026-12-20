@@ -29,7 +29,7 @@ Aliya's consent and Mirelle's consent must be separately informed, explicit, unc
 
 ### Article V — State necessity
 
-The proposal must identify a concrete public interest that can be examined: for example, a verifiable cross-border security guarantee, a lawful grain-corridor compact or a documented constitutional continuity problem. Private desire, personal prestige or an invented emergency is insufficient. The High Court must distinguish actual state necessity from a negotiator's preferred political advantage.
+The proposal must identify a concrete public interest that can be examined: for example, a verifiable cross-border security guarantee, a lawful grain-corridor compact or a documented constitutional continuity problem. Private desire, personal prestige or an invented emergency is insufficient. The High Court must distinguish actual state necessity from a negotiator's preferred political advantage. The submitted statement is an exhibit for review, not an established finding; only an affirmative ruling by the Domain High Court may mark the necessity as established.
 
 ### Article VI — High Court registration
 
