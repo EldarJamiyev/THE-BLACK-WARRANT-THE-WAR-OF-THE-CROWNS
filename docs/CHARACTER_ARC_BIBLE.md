@@ -262,7 +262,7 @@ All new journey work follows the shared progression: public function → private
 
 ## Toğrul Garamov — viewpoint manuscript completion
 
-Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is complete at **11,243 words**. His separate [canon-bound reference biography](../manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md) remains the companion source. The chapter and biography preserve the 100/100 Toğrul → Eldar loyalty invariant, his household-champion role, and all limits on command, Black Banner enrolment, troop totals, succession and knowledge.
+Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is complete at **11,301 words**. His separate [canon-bound reference biography](../manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md) remains the companion source. The chapter and biography preserve the 100/100 Toğrul → Eldar loyalty invariant, his household-champion role, and all limits on command, Black Banner enrolment, troop totals, succession and knowledge.
 
 
 ## Toğrul Garamov — authored campaign arc
