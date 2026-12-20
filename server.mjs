@@ -484,6 +484,7 @@ export function buildStructuredDialoguePrompts(packet = {}) {
     relationshipNote,
     'CHARACTER CANON: ' + JSON.stringify(buildDialogueIdentity(speaker)),
     packet.scene ? 'CURRENT DIALOGUE SCENE: ' + JSON.stringify(packet.scene) : '',
+    packet.requestedRoom ? 'Requested room: ' + packet.requestedRoom + '. Return scene_update with this room and your decision if applicable.' : '',
     packet.boundary ? 'CURRENT PERSONAL BOUNDARY: ' + JSON.stringify(packet.boundary) + '. Respect declined decisions.' : '',
     packet.canonFacts?.length ? 'VERIFIED FACTS: ' + JSON.stringify(packet.canonFacts) : '',
     packet.rewriteOf ? 'Rewrite the prior reply without changing its decisions or outcomes: ' + String(packet.rewriteOf).slice(0, 1000) : '',

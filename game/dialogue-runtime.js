@@ -19,7 +19,7 @@ export function normalizeDialogueHistory(entries, characterId, limit = 8) {
 }
 
 export function buildDialogueIdentity(speaker = {}) {
-  const fields = ['id', 'name', 'title', 'age', 'role', 'publicStance', 'officeBoundaries',
+  const fields = ['id', 'name', 'title', 'age', 'minorLocked', 'role', 'publicStance', 'officeBoundaries',
     'relationshipBond', 'literaryProfile', 'characterLife', 'activeGoals', 'personality'];
   return Object.fromEntries(fields.filter(key => speaker[key] != null && speaker[key] !== '').map(key => [key, speaker[key]]));
 }
@@ -27,6 +27,7 @@ export function buildDialogueIdentity(speaker = {}) {
 const ROOMS = new Set(['audience_chamber', 'private_chambers', 'hall', 'courtyard', 'study', 'bedroom']);
 export function requestedDialogueRoom(text) {
   const value = String(text || '').toLowerCase();
+  if (/\b(?:don't|do not|never|won't|refuse to)\b/.test(value)) return null;
   if (/\b(?:go|come|walk|move|enter|return|head|into|to)\b[^.!?]{0,35}\b(?:bed|bedroom|bedchamber)\b/.test(value)) return 'private_chambers';
   if (/\b(?:go|come|walk|move|enter|return|head|to)\b[^.!?]{0,35}\b(?:study|courtyard|hall|audience chamber)\b/.test(value)) {
     if (value.includes('audience chamber')) return 'audience_chamber';
@@ -40,6 +41,7 @@ export function resolveDialogueScene(scene, proposal, { coLocated = false, reque
       !ROOMS.has(proposal.room) || proposal.room !== requestedRoom || proposal.room === scene.room) return scene;
   return { ...scene, room: proposal.room, revision: (Number(scene.revision) || 0) + 1 };
 }
+
 // Conservative checks for explicitly stated facts and coercive requests.
 export function isBlockedIntimacyRequest(text, speaker = {}) {
   const t = String(text || '').toLowerCase();
@@ -47,6 +49,7 @@ export function isBlockedIntimacyRequest(text, speaker = {}) {
   const coercive = /\b(by force|force (?:him|her|them|you)|without (?:his|her|their|your) consent|against (?:his|her|their|your) will)\b/.test(t);
   const minor = speaker.minorLocked === true || (Number.isFinite(speaker.age) && speaker.age < 18);
   return (coercive && (intimate || /\b(take|grab|hold)\b/.test(t))) || (minor && intimate);
+}
 export function validateDialogueContinuity(text, facts = [], scene = null) {
   const words = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
   const value = String(text || '');
@@ -60,14 +63,19 @@ export function validateDialogueContinuity(text, facts = [], scene = null) {
   }
   if (scene?.room === 'private_chambers' && /\b(?:set|sets|setting|place|places|placing)\b[^.!?]{0,55}\b(?:on|against) the (?:map|council) table\b/i.test(value)) return 'Action refers to a different room';
   return null;
+}
 export function dialogueConceptTerms(text) {
   const groups = [ ['child','children','son','daughter','parent','father','mother','family','darian'], ['promise','promised','oath','pledge','vow','commitment'], ['marriage','married','wife','husband','spouse'], ['trade','merchant','commerce','market','goods'], ['grain','food','harvest','hunger','bread'], ['war','battle','campaign','fighting','siege'] ];
   const tokens = new Set(String(text || '').toLowerCase().split(/\W+/));
   return [...new Set(groups.filter(group => group.some(word => tokens.has(word))).flat())];
+}
+
 export function isIntimacyRequest(text) {
   return /\b(sex|sexual|intimacy|kiss|undress|pleasure|fuck|suck)\b/i.test(String(text || ''));
+}
 export function resolveDialogueBoundary(previous, decision, requested) {
   if (!requested) return previous || null;
   if (previous?.decision === 'declined') return previous;
   if (!['accepted', 'declined', 'undecided'].includes(decision)) return previous || null;
   return { topic: 'intimacy', decision };
+}

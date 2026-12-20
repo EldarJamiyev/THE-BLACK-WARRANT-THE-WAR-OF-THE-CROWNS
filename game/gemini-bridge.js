@@ -9,7 +9,7 @@
  */
 
 import { storyCardBridge } from './story-card-bridge.js';
-import { normalizeDialogueHistory, buildDialogueIdentity } from './dialogue-runtime.js';
+import { normalizeDialogueHistory, buildDialogueIdentity, requestedDialogueRoom } from './dialogue-runtime.js';
 import { GARAMOV_FAMILY_CHARACTERS } from './garamov-family-canon.js';
 import { MARCH_RATES_KM_DAY } from './logistics.js';
 import { CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
@@ -841,6 +841,7 @@ export function buildCognitivePromptPacket({
 
   return {
     scene: record?.dialogueScene || null,
+    requestedRoom: requestedDialogueRoom(resolvedPrompt),
     boundary: record?.dialogueBoundary || null,
     canonFacts: resolvedChar?.id === 'eveline_rosenthal' || resolvedChar?.id === 'darian_garamov' ? GARAMOV_FAMILY_CHARACTERS.filter(c => c.id === 'darian_garamov').map(c => ({ name: 'Darian', age: c.age })) : [],
     rewriteOf: rewriteOf || null,

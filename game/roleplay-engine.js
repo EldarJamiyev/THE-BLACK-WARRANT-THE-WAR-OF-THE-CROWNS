@@ -370,6 +370,7 @@ export class RoleplayEngine {
 
     const priorTurn = record.lastDialogueTurn;
     const preview = Boolean(options.previewOnly);
+    if (preview && priorTurn?.wordingLocked) return { error: true, errorMessage: 'This reply has recorded action or boundary outcomes and cannot be reworded.' };
     const contextRecord = preview && priorTurn ? { ...record, shortTerm: priorTurn.shortTerm, dialogueScene: priorTurn.scene } : { ...record };
     const playerLocation = resolveLocationId(this.sim.state.logistics?.playerParty?.locationId || 'blackthorne_keep');
     const npcLocation = resolveLocationId(this.sim.state.livingRealm?.characterLives?.[charId]?.locationId || character.locationId || '');
@@ -421,6 +422,7 @@ export class RoleplayEngine {
     const priorBoundary = record.dialogueBoundary;
     const blockedBoundary = intimacyRequested && priorBoundary?.decision === 'declined';
     const aiOut = (isBlockedIntimacyRequest(cleanText, character) || blockedBoundary) ? {
+      reply_text: 'I have not agreed to that.', mode: 'BOUNDARY', relationship_deltas: { trust: -6, resentment: 6 }, memory_writes: [], proposed_actions: []
     } : await generateCognitiveResponse({
       character,
       record: contextRecord,
@@ -451,6 +453,7 @@ export class RoleplayEngine {
     const continuityError = validateDialogueContinuity(aiOut.reply_text || aiOut.text, facts, contextRecord.dialogueScene);
     if (continuityError) return { error: true, errorCode: 422, errorMessage: continuityError + '. Please retry the reply.' };
     if (preview) return { reply: aiOut.reply_text || aiOut.text, mode: aiOut.mode, previewOnly: true };
+    record.lastDialogueTurn = { ...turnSnapshot, reply: aiOut.reply_text || aiOut.text, wordingLocked: Boolean(intimacyRequested || rpMode !== 'say' || aiOut.scene_update || aiOut.proposed_actions?.length) };
     const explicitRefusal = /\b(?:no,? not (?:tonight|now)|i (?:do not|don't|will not|won't) (?:consent|want|agree)|i have not agreed)\b/i.test(aiOut.reply_text || aiOut.text || '');
     record.dialogueBoundary = resolveDialogueBoundary(priorBoundary, blockedBoundary || explicitRefusal || aiOut.mode === 'BOUNDARY' ? 'declined' : aiOut.boundary_decision, intimacyRequested);
     record.dialogueScene = coLocated ? resolveDialogueScene(scene, aiOut.scene_update, { coLocated, requestedRoom: requestedDialogueRoom(cleanText) }) : null;
