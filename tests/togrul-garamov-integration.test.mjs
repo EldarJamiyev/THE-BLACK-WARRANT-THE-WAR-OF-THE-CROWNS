@@ -52,7 +52,7 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
 });
 
 test('Toğrul remains a canonical Garamov sibling in the expanded 137-character registry with principal literary guidance and a non-command voice profile', () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 137);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 138);
   const npc = ALL_COGNITIVE_NPCS.find(character => character.id === TOGRUL_GARAMOV_ID);
   assert.ok(npc);
   assert.equal(npc.role, 'personal_champion');
