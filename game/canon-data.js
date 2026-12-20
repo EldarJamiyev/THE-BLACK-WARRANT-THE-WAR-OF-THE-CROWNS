@@ -175,7 +175,7 @@ export const STORY_CARDS = Object.freeze([
     evidenceTag: 'Founding Oath & Command Continuity Charter',
     art: ART_ASSETS.factions.blackBanner,
     summary: '1,000 sworn members (five 160-person field companies + 200 central cadre). Readiness: 420 in 24h, 650 in 72h, 800 in 7d. Sworn exclusively to Eldar.',
-    text: 'The Black Banner is sworn exclusively to Eldar and answers to no crown, elector or foreign commander. It holds 1,000 sworn members: 800 field billets in five mixed companies of 160, plus a 200-person central cadre. Ordinary readiness: 420 within 24 hours, 650 within 72 hours, up to 800 within seven days. Eldar commands; Cedric Ravenshield is second. Its Founding Oath demands honour without vanity, strength without arrogance and loyalty without blindness. Unmatched in collective mastery, yet mortal and bound by time, supply and intelligence. Peak presence: Peak Elite • Peak Peerless • Peak Disciplined • Peak Loyal • Peak Legendary; peerless means unmatched human martial mastery, not supernatural victory.'
+    text: 'The Black Banner is sworn exclusively to Eldar and answers to no crown, elector or foreign commander. It holds 1,000 sworn members: 800 field billets in five mixed companies of 160, plus a 200-person central cadre. Ordinary readiness: 420 within 24 hours, 650 within 72 hours, up to 800 within seven days. Eldar commands; Cedric Ravenshield is second. Its Founding Oath demands honour without vanity, strength without arrogance and loyalty without blindness. Ser Kael Draven is the founding assault commander; his vanguard authority remains under Eldar's supreme command and Cedric's Captain-General continuity. Unmatched in collective mastery, yet mortal and bound by time, supply and intelligence. Peak presence: Peak Elite • Peak Peerless • Peak Disciplined • Peak Loyal • Peak Legendary; peerless means unmatched human martial mastery, not supernatural victory.'
   },
   {
     id: 4,
@@ -1886,7 +1886,7 @@ export const CORE_CHARACTERS_72 = [
       boundary: 'Do not change Kael’s existing personality values, combat profile, portrait, title, office, or command responsibilities.'
     }),
     publicStance: 'Leads decisive vanguard breaches and shock assaults under Eldar and Cedric.',
-    hiddenThought: 'When the Black Warrant draws Nightfall, the front rank never hesitates.',
+    hiddenThought: 'A charge is only as sound as the ground the last man can still hold.',
     initialRelation: { trust: 88, standing: 84, deterrence: 82 }
   },
   {
