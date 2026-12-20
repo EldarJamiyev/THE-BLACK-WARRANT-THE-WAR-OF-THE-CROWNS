@@ -18,22 +18,22 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 100,
-  military: 97,
-  economic: 91,
+  political: 106,
+  military: 106,
+  economic: 97,
   diplomatic: 63,
   social: 66,
-  dynastic: 47,
-  personal: 62
+  dynastic: 53,
+  personal: 65
 });
 
-test('authored expansion contains exactly 526 new entries and the complete 554-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 526);
-  assert.equal(DILEMMA_EVENTS.length, 554);
+test('authored expansion contains exactly 556 new entries and the complete 584-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 556);
+  assert.equal(DILEMMA_EVENTS.length, 584);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 526);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 34);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 102);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 556);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 44);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 132);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -70,10 +70,10 @@ test('every authored event has three meaningful options and real NPC consequence
   }
 });
 
-test('all thirty-four authored arcs have three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 34);
-  assert.equal(STORY_ARC_CHAINS.length, 38);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 38);
+test('all forty-four authored arcs have three ordered stages with branch-specific prerequisites', () => {
+  assert.equal(AUTHORED_STORY_ARCS.length, 44);
+  assert.equal(STORY_ARC_CHAINS.length, 48);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 48);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -92,6 +92,71 @@ test('all thirty-four authored arcs have three ordered stages with branch-specif
       assert.equal(stages[stageIndex].followUpContexts.length, 3);
     }
   }
+});
+
+
+test('the ten Garamov Domain integration arcs preserve their named institutions, numerical thresholds and knowledge boundaries', () => {
+  const ids = [
+    'whitebarrow_restitution_audit',
+    'frost_ledger_survey_reconciliation',
+    'frontier_watch_signal_chain',
+    'keep_courier_compartmentalization',
+    'dynastic_register_and_household_boundaries',
+    'standing_regency_and_command_continuity_drill',
+    'black_banner_readiness_and_returning_line',
+    'blackthorne_academy_twelve_skill_qualification',
+    'ironvein_armour_and_contract_chain',
+    'greybridge_winter_grain_corridor'
+  ];
+  for (const id of ids) {
+    const chain = AUTHORED_STORY_ARCS.find(item => item.id === id);
+    assert.ok(chain, 'missing Garamov Domain story arc: ' + id);
+    assert.equal(chain.stages.length, 3);
+    const stages = chain.stages.map(eventId => DILEMMA_EVENTS.find(event => event.id === eventId));
+    assert.deepEqual(stages.map(event => event.stage), [1,2,3]);
+    assert.ok(stages.every(event => event.choices.length === 3));
+    assert.ok(stages.every(event => event.minDay >= 41));
+    assert.ok(stages.every(event => event.choices.every(choice =>
+      getAuthoritativeCharacter(choice.effects.npcDelta.id)
+    )), id + ' must attribute player choices to registered NPCs');
+  }
+
+  const byChain = id => AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === id);
+  const whitebarrow = byChain('whitebarrow_restitution_audit');
+  assert.ok(whitebarrow.some(event => /surviving administrations|indemnity/i.test(event.summary + ' ' + event.title)));
+  assert.ok(whitebarrow.every(event => !/final restitution total|fixed indemnity sum/i.test(event.summary)));
+
+  const survey = byChain('frost_ledger_survey_reconciliation').map(event => event.summary).join(' ');
+  assert.match(survey, /G-01/);
+  assert.match(survey, /P-001/);
+  assert.match(survey, /external/i);
+  assert.match(survey, /entrance/i);
+
+  const courier = byChain('keep_courier_compartmentalization');
+  assert.ok(courier.every(event => !/Cassian|Severic|Veiled Court/i.test(event.title + ' ' + event.summary)),
+    'ordinary courier reviews must not disclose Cassian’s protected compromise');
+
+  const family = byChain('dynastic_register_and_household_boundaries').map(event => event.summary).join(' ');
+  assert.match(family, /Darian Garamov/);
+  assert.match(family, /Eveline Rosenthal/);
+  assert.match(family, /Serella remains the established House heir/i);
+
+  const continuity = byChain('standing_regency_and_command_continuity_drill').map(event => event.summary).join(' ');
+  assert.match(continuity, /fourteen/i);
+  assert.match(continuity, /sixty/i);
+  assert.match(continuity, /does not activate regency|non-operative/i);
+
+  const readiness = byChain('black_banner_readiness_and_returning_line').map(event => event.summary).join(' ');
+  for (const figure of ['420','650','800','200','360–420']) assert.ok(readiness.includes(figure), 'readiness must preserve ' + figure);
+
+  const academy = byChain('blackthorne_academy_twelve_skill_qualification').map(event => event.summary + ' ' + event.title).join(' ');
+  assert.match(academy, /91\/100/);
+  assert.match(academy, /twelve/i);
+  assert.match(academy, /conduct review/i);
+
+  const grain = byChain('greybridge_winter_grain_corridor').map(event => event.summary).join(' ');
+  assert.match(grain, /1,900/);
+  assert.match(grain, /5,800–6,800/);
 });
 
 test('Toğrul restraint arc is a live three-stage chain with persistent loyalty and explicit command limits', () => {
