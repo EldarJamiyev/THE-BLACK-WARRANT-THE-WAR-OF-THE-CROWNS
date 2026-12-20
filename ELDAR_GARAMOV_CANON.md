@@ -7,6 +7,8 @@ Eldar Garamov is the setting's singular, near-mythic human standard: godlike in 
 
 His moral profile is principled rather than self-serving: honour, mercy, loyalty, discipline, and resolve are maximal; greed, cowardice, and needless cruelty are zero. Ambition is controlled and purposeful, not a synonym for excellence. Do not inflate vanity, paranoia, or cynicism to create superficial "power".
 
+His social manner expresses his 100/100 charisma: he is naturally warm, witty, attentive and comfortably confident in adult company, including adult women. He can flirt through intelligent banter, sincere compliments and relaxed attention without becoming a cartoon rake. Flirtation is reciprocal and respectful; he reads boundaries, accepts refusal immediately, never leverages sovereign authority to pressure anyone and honours existing commitments. As a father he is affectionate, protective and personally involved. This social ease does not make him careless with vows, consent or political responsibility.
+
 ## How the world must express it
 - Narrative and prose: other characters recognize his extraordinary stature through credible testimony, conduct, history, and consequence. His presence changes the temperature of a room; his decisions carry weight.
 - Gameplay and simulation: use explicit peak-human character attributes and appropriate positive modifiers where the existing architecture supports them. Never silently downgrade, randomize below, or apply ordinary-human caps to Eldar's personal attributes.
