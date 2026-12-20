@@ -25,7 +25,7 @@ import {
   isDeceasedHistoricalCharacter,
   buildCharacterCognitiveIdentity
 } from './npc-dossiers.js';
-import { FRIENDLY_DEPOTS, reconcileBlackBannerCompanies } from './logistics.js';
+import { reconcileBlackBannerCompanies } from './logistics.js';
 import { expandSnapshotObject } from './save-compactor.js';
 import { recordTogrulKaelSharedExperience } from './togrul-kael-brotherhood.js';
 import { computeReservistLaborPenalty, getTotalDomainPopulation } from './economy.js';
@@ -3091,7 +3091,7 @@ export function runMilitaryLogisticsPass(state, graph) {
 
   // Dynamic multi-source depot supply field (owned + occupied + allied-access depots)
   const dynamicDepots = getDynamicSupplyDepotsForPolity(state, playerPolityId);
-  const allFriendlyDepots = new Set([...FRIENDLY_DEPOTS, ...dynamicDepots]);
+  const allFriendlyDepots = dynamicDepots;
   const unbesiegedDomainDepots = [];
   for (const depotId of allFriendlyDepots) {
     if (!(activeSieges[depotId] && activeSieges[depotId].active !== false)) {
@@ -3198,7 +3198,7 @@ export function runMilitaryLogisticsPass(state, graph) {
   }
 
   // Apply winter & cut-supply attrition scaled by force size, duration isolated, and season
-  const isAtDepot = Boolean(playerNodeId && FRIENDLY_DEPOTS.has(playerNodeId));
+  const isAtDepot = Boolean(playerNodeId && allFriendlyDepots.has(playerNodeId));
   const mobilized = Number(bb.mobilizedStrength || 200);
   const forceScale = mobilized >= 700 ? 1.5 : mobilized >= 400 ? 1.2 : 1.0;
   const winterMult = state.weather?.isWinter ? 1.45 : 1.0;

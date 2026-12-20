@@ -8,6 +8,7 @@
 
 import { CANON_ANCHORS } from './canon-data.js';
 import { getPeakWorldPresence } from './eldar-sovereign-canon.js';
+import { getDynamicSupplyDepotsForPolity } from './territorial-engine.js';
 
 export const MARCH_RATES_KM_DAY = Object.freeze({
   courier: 55,
@@ -69,14 +70,11 @@ export const FRIENDLY_DEPOTS = Object.freeze(new Set([
 export function resolveFriendlyDepots(state, playerPolityId = 'garamov_domain') {
   const lrSeats = state?.livingRealm?.settlementStates;
   const tcSeats = state?.territorialControl?.settlements;
-  const depots = new Set();
   if (lrSeats && typeof lrSeats === 'object' && Object.keys(lrSeats).length > 0) {
-    for (const [seatId, rec] of Object.entries(lrSeats)) {
-      if (!rec) continue;
-      const effective = rec.occupation?.occupierPolityId || rec.controllerPolityId || rec.ownerPolityId;
-      if (effective === playerPolityId) depots.add(seatId);
-    }
-  } else if (tcSeats && typeof tcSeats === 'object' && Object.keys(tcSeats).length > 0) {
+    return getDynamicSupplyDepotsForPolity(state, playerPolityId);
+  }
+  const depots = new Set();
+  if (tcSeats && typeof tcSeats === 'object' && Object.keys(tcSeats).length > 0) {
     for (const [seatId, rec] of Object.entries(tcSeats)) {
       if (!rec) continue;
       const effective = rec.occupierPolityId || rec.sovereignPolityId;
@@ -84,9 +82,6 @@ export function resolveFriendlyDepots(state, playerPolityId = 'garamov_domain') 
     }
   } else {
     return new Set(FRIENDLY_DEPOTS);
-  }
-  if (depots.size === 0) {
-    for (const id of FRIENDLY_DEPOTS) depots.add(id);
   }
   return depots;
 }

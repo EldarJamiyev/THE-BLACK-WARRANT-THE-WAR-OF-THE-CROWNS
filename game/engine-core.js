@@ -26,7 +26,7 @@ import {
   tickRegionalGeographyDaily
 } from './world-expansion.js';
 import {
-  FRIENDLY_DEPOTS,
+  resolveFriendlyDepots,
   createInitialLogisticsState,
   orderBlackBannerMuster,
   computeMarchSpeedKmDay,
@@ -3216,7 +3216,7 @@ export class GameSimulation {
       if (pp.routeIndex >= pp.route.length - 1) {
         pp.route = [];
         pp.targetNodeId = null;
-        if (FRIENDLY_DEPOTS.has(toId)) {
+        if (resolveFriendlyDepots(this.state, this.state.meta?.playerPolityId).has(toId)) {
           pp.continuousFieldDays = 0;
           pp.daysWithoutSupply = 0;
           pp.fieldAttritionWarning = null;

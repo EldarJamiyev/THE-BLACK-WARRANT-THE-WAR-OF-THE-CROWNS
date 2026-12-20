@@ -1199,7 +1199,7 @@ export function getDynamicSupplyDepotsForPolity(state, polityId = 'garamov_domai
   for (const s of CANON_SETTLEMENTS) {
     if (activeSieges[s.id] && activeSieges[s.id].active !== false) continue;
     const st = lr?.settlementStates?.[s.id];
-    const ctrl = st?.controllerPolityId || s.polityId;
+    const ctrl = st?.occupation?.occupierPolityId || st?.controllerPolityId || st?.ownerPolityId || s.polityId;
     if (ctrl === polityId) {
       // Every controlled settlement with fortLevel >= 2 or depot capacity serves as a forward supply depot
       if ((s.fortLevel || 0) >= 2 || (s.depotCapacityT || 0) >= 200 || s.id === 'blackthorne_keep' || s.id === 'frostgate') {
@@ -1210,9 +1210,6 @@ export function getDynamicSupplyDepotsForPolity(state, polityId = 'garamov_domai
     }
   }
 
-  if (polityId === 'garamov_domain' && depots.size === 0) {
-    depots.add('blackthorne_keep');
-  }
   return depots;
 }
 

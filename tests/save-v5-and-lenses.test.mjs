@@ -2,16 +2,39 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GameSimulation } from '../game/engine-core.js';
 import { validateCampaignState } from '../game/storage.js';
-import { SAVE_SCHEMA_VERSION, migrateSaveStateToV4 } from '../game/living-realm.js';
+import { SAVE_SCHEMA_VERSION, migrateSaveStateToV4, runMilitaryLogisticsPass } from '../game/living-realm.js';
 import { MAP_LENSES, MAP_LENS_LEGENDS } from '../game/map-renderer.js';
 import { GUIDED_FIRST_WEEK_BRIEFINGS } from '../game/onboarding.js';
 import { resolveFriendlyDepots, tickLogisticsDaily } from '../game/logistics.js';
 import {
   computeTerritorialFiscalImpact,
+  getDynamicSupplyDepotsForPolity,
   establishMilitaryOccupation,
   selectTerritorialStatus
 } from '../game/territorial-engine.js';
 import { buildCognitivePromptPacket } from '../game/gemini-bridge.js';
+test('Lost or besieged home depots cannot provide phantom supply', () => {
+  const sim = new GameSimulation({ seed: 709 });
+  const state = sim.state;
+  state.politics.domainPermits = [];
+  state.livingRealm.diplomaticPacts = [];
+  for (const holding of Object.values(state.livingRealm.settlementStates)) {
+    if (holding.ownerPolityId !== 'garamov_domain') continue;
+    holding.controllerPolityId = 'ashen';
+    holding.occupation = { occupierPolityId: 'ashen', legalOwnerId: 'garamov_domain' };
+  }
+  assert.equal(getDynamicSupplyDepotsForPolity(state, 'garamov_domain').size, 0);
+  assert.equal(resolveFriendlyDepots(state, 'garamov_domain').size, 0);
+  state.logistics.playerParty.locationId = 'blackthorne_keep';
+  state.logistics.playerParty.route = [];
+  state.logistics.blackBanner.carriedGrainT = 2;
+  const grainBefore = state.economy.grainStoresT;
+  tickLogisticsDaily(state.logistics, state.economy, false, false, {}, state);
+  assert.ok(state.logistics.blackBanner.carriedGrainT <= 2);
+  assert.equal(state.economy.grainStoresT, grainBefore);
+  runMilitaryLogisticsPass(state, sim.graph);
+  assert.equal(state.logistics.playerParty.supplyLineIntact, false);
+});
 
 test('Canonical 16 Map Lenses expose unique IDs, hotkeys, legends, and valid onboarding hints', () => {
   const ids = MAP_LENSES.map(l => l.id);
