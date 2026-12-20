@@ -137,6 +137,7 @@ test('Lady Evelyne Marcell remains separately searchable and story-card-only', (
   assert.equal(capability.hasCognitiveProfile, false);
   assert.equal(capability.canFullParley, false);
   assert.equal(capability.searchable, true);
+  assert.ok(!INITIAL_DIRECTED_EDGES.some(edge => edge.fromId === STORYCARD_ONLY_ID || edge.toId === STORYCARD_ONLY_ID), 'story-card-only figure must not create live NPC relationship edges');
   assert.ok(getFullCharacterProfile(figure)?.voice?.length > 30);
   assert.ok(getFullCharacterProfile(figure)?.literaryProfile?.expandedJourney);
   assert.ok(POLITICAL_ARCHIVE_CARDS.some(card => card.id === 'pol_evelyne_marcell'));
@@ -209,7 +210,6 @@ test('new directed relationships preserve sovereign and existing institutional a
     ['benedict_crownhall', 'ysabet_marlowe'],
     ['oswin_fletcher', 'aldwin_crowe'],
     ['torren_reed', 'odran_voss'],
-    ['evelyne_marcell', 'aliya_jamiyeva'],
     ['roland_ashcombe', 'togrul_garamov'],
     ['corvin_steelwright', 'hadrik_stonehand'],
     ['roderic_vale', 'seraphine_ashford']
