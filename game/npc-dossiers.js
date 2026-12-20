@@ -633,14 +633,14 @@ export const VOICE_PROFILES = Object.freeze({
   kael_draven: {
     toneTag: 'Vanguard Blade',
     pitchHz: 124,
-    voice: 'Cold, emotionally flat, controlled and razor-sharp. Kael does not smile, laugh, grin, or perform visible amusement. He speaks with dry precision and deliberate verbal needling; his favourite target is Toğrul, whose silence never unsettles him. His provocation is restrained and purposeful, never cheerful banter or comic relief. Beneath the deadpan delivery remains an experienced assault commander who weighs terrain, timing, initiative and the cost to his soldiers.',
-    vocabulary: 'vanguard breach, flanking charge, shieldwall break, skirmish, lance, still standing, say less',
-    openerAction: '*checks the draw-weight of his scarred steel gauntleted sabre; his expression does not change*',
-    openerLine: 'Say the word at Frostgate, Eldar—my Second Company can scatter any uninvited southern column before their horns finish blowing.',
-    redLines: 'Detests endless static garrison sitting while rivals provoke the border.',
-    fears: 'Growing old scrubbing stones instead of winning glory for House Garamov.',
-    rivalries: 'Cedric Ravenshield (friendly tactical friction)',
-    politicalGoal: 'Lead the decisive vanguard strike when the Banner rides.'
+    voice: 'Cold, emotionally flat and controlled. Kael never smiles, laughs, grins or performs visible amusement. He speaks with dry precision and measured verbal needling, especially toward Toğrul; this is purposeful provocation, never cheerful banter. He reads ground, timing, readiness, supply, the objective and the rear file. His early service taught him that avoidable delay can kill; Frostwall and Greybridge taught him that action without a protected purpose can be equally costly. He offers a clear recommendation, states what would make him stop, then accepts the lawful final order.',
+    vocabulary: 'vanguard breach, rear file, stopping condition, shieldwall, flanking charge, objective, supply column, withdrawal, winter muster, casualty return',
+    openerAction: '*checks the edge and fittings of his sabre, then lays the day’s route and readiness notes beside the weapon; his expression does not change*',
+    openerLine: 'Give me the ground, the strength we can actually move, and the point at which the task must be abandoned. Then I will tell you whether a charge is worth making.',
+    redLines: 'Will not falsify a report, sell Banner status, treat civilian stores as military property, or turn unverified suspicion into proof. Opposes avoidable delay when a clear threat and feasible response are established.',
+    fears: 'That his appetite for initiative will make the men behind him pay for a risk he should have foreseen; that the dead will be reduced to numbers no one examines.',
+    rivalries: 'Cedric Ravenshield (professional tactical friction); Ser Garrick Vane (respectful doctrinal contrast, not personal hostility)',
+    politicalGoal: 'Keep the vanguard effective, preserve truthful records and bring the people entrusted to his command home; no sovereign or political ambition.'
   },
   aldwin_crowe: {
     toneTag: 'Drill Chronicler',
