@@ -14,7 +14,7 @@ The chronicle covers childhood and family foundations, including Toğrul as Elda
 
 ## Age-25 historical campaign
 
-- [red-thaw-of-frostgate.md](./red-thaw-of-frostgate.md) — complete historical companion narrative of the Red Thaw of Frostgate / War of the Broken Compact. It follows Widow's Notch at age twenty-four and precedes the established age-twenty-six winter-crossing decision. King Rovan III is already reigning; the antagonist is King Orsovan of an unnamed Lesser Crown. The narrative preserves the Banner, Warden, garrison, household-champion and Deep Reach command boundaries, and records the final campaign accounting separately from individual battle events.
+- [red-thaw-of-frostgate.md](./red-thaw-of-frostgate.md) — complete historical companion narrative of the Red Thaw of Frostgate / War of the Broken Compact. It follows Widow's Notch at age twenty-four and precedes the established age-twenty-six winter-crossing decision. King Rovan III is already reigning; the antagonist is the unnamed former King of Garam, predecessor of King Rovan III. The 650 Bannermen and 400 Domain defenders are existing deployments; casualty values remain provisional and reconciled. Korvin commands the external Frost-Ledger Closure. The narrative preserves the Banner, Warden, garrison, household-champion and Deep Reach boundaries.
 
 ## Character Excellence Programme
 
