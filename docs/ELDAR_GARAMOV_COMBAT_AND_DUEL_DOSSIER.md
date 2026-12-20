@@ -145,3 +145,10 @@ A future lawful kingslaying story would require a separate authorial decision th
 6. Never adjust Eldar's 100/100 peak-human canon to manufacture danger. Terrain, law, logistics, simultaneous duties, incomplete intelligence and the cost borne by other people are already sufficient.
 
 **Editorial verdict:** The repository supports one established sequence of seven duels and several distinct demonstrations of battlefield command. It does not currently support three newly named field-duel opponents. This dossier makes the established martial record usable without falsifying the missing parts.
+
+
+## Published comparative register — Campaign Day 1
+
+The official first edition of [**The Greatest 11 Duelists in the World**](./THE_GREATEST_11_DUELISTS_IN_THE_WORLD.md) is published in Valedorn by the Independent Commission of Martial Records and entered by Kerran Vale, The Iron Writ · Chief Registrar and Custody Examiner. High Justiciar Edwyn Marr confirms lawful registration and custody under Valedorn High Law.
+
+This publication is a comparative assessment, not an addition to the combat evidence described above. It does not identify the seven Northern Raider champions, invent their individual duels, convert Toğrul's Rill Ford disarm into a formal contest, or claim a direct Kael–Mahir result. The Commission's Kael #3 / Mahir #4 ordering is an institutional comparative judgment; the 91/100 Black Banner qualification floor is not itself a head-to-head result.

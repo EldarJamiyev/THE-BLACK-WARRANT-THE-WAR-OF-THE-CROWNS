@@ -20,6 +20,7 @@ import {
   resolveLocationId
 } from '../canon-data.js';
 import { GAZETTEER_LOCATION_FEATURES, GAZETTEER_ROUTE_NETWORKS } from '../world-gazetteer.js';
+import { MARTIAL_REGISTER_DOCUMENT } from '../martial-register.js';
 import {
   ALL_COGNITIVE_NPCS,
   VOICE_PROFILES,
@@ -137,8 +138,9 @@ function sigChronicle(sim) {
   const log = s?.chronicleLog || s?.chronicle || [];
   const cev = lr?.causalEvents || [];
   const disp = lr?.pendingDispatches || [];
+  const registerRevision = Number(s?.martialRegister?.deliveryRevision || 0);
   const respSig = Object.entries(s?.dispatchResponses || {}).map(([k, v]) => `${k}:${v?.action}`).join(',');
-  return `${log.length}:${log[0]?.eventId || log[0]?.text?.length || 0}:${cev.length}:${cev[0]?.id || ''}:${disp.length}:${disp[0]?.id || ''}:${respSig}:${sim?.domainRevisions?.chronicle ?? 0}`;
+  return `${log.length}:${log[0]?.eventId || log[0]?.text?.length || 0}:${cev.length}:${cev[0]?.id || ''}:${disp.length}:${disp[0]?.id || ''}:${respSig}:${registerRevision}:${sim?.domainRevisions?.chronicle ?? 0}`;
 }
 
 function sigEconomy(sim) {
@@ -242,7 +244,7 @@ function getCacheKey(sim, name, extra = '') {
     case 'characterDossier':
       return `${name}::${extra}::${sigClock(sim)}::${sigCharacter(sim, extra)}::${sigPolitics(sim, true)}`;
     case 'locationDossier':
-      return `${name}::${extra}::${sigClock(sim)}::${sigSettlement(sim, extra)}::${sigRoutes(sim)}::${sigPolitics(sim, true)}`;
+      return `${name}::${extra}::${sigClock(sim)}::${sigSettlement(sim, extra)}::${sigRoutes(sim)}::${sigPolitics(sim, true)}::${Number(sim?.state?.martialRegister?.deliveryRevision || 0)}::${sim?.state?.logistics?.playerParty?.locationId || ''}`;
     case 'economicSituation':
       return `${name}::${sigClock(sim)}::${sigEconomy(sim)}::${sigRoutes(sim)}`;
     case 'militarySituation':
@@ -2539,6 +2541,40 @@ export function selectLocationDossier(sim, locationId) {
       unrecordedFields
     };
 
+    const registerDelivery = s?.martialRegister?.documentId === MARTIAL_REGISTER_DOCUMENT.id
+      ? (s.martialRegister.deliveries?.[settlement.id] || null)
+      : null;
+    const playerCanReadRegister = s?.logistics?.playerParty?.locationId === settlement.id
+      && registerDelivery?.status === 'delivered';
+    const officialNotices = registerDelivery ? [{
+      documentId: MARTIAL_REGISTER_DOCUMENT.id,
+      title: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.title : null,
+      subtitle: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.subtitle : null,
+      institution: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.institution : null,
+      publicationLocationName: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.publicationLocationName : null,
+      registrarId: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.registrarId : null,
+      registrarName: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.registrarName : null,
+      registrarTitle: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.registrarTitle : null,
+      registrarDeclaration: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.registrarDeclaration : null,
+      technicalDeclaration: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.technicalDeclaration : null,
+      highLawConfirmation: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.highLawConfirmation : null,
+      assessment: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.assessment : null,
+      legalConfirmerId: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.legalConfirmerId : null,
+      legalConfirmerName: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.legalConfirmerName : null,
+      status: registerDelivery.status === 'prohibited_by_sealed_route'
+        ? 'prohibited_by_sealed_route'
+        : (playerCanReadRegister ? 'delivered' : 'unconfirmed_here'),
+      deliveryProhibited: registerDelivery.status === 'prohibited_by_sealed_route',
+      deliveryReason: registerDelivery.status === 'prohibited_by_sealed_route' ? registerDelivery.deliveryReason : null,
+      approachLocationId: registerDelivery.approachLocationId || null,
+      approachLocationName: registerDelivery.approachLocationName || null,
+      arrivalDay: playerCanReadRegister ? registerDelivery.arrivalDay : null,
+      delivered: registerDelivery.status === 'delivered',
+      playerHere: s?.logistics?.playerParty?.locationId === settlement.id,
+      playerCanRead: playerCanReadRegister,
+      ranking: playerCanReadRegister ? MARTIAL_REGISTER_DOCUMENT.ranking : []
+    }] : [];
+
     const storySections = {
       overview: {
         description: overviewText,
@@ -2579,6 +2615,11 @@ export function selectLocationDossier(sim, locationId) {
         entries: linkedEvents,
         hasEvents: linkedEvents.length > 0,
         emptyMessage: 'No live campaign chronicle events have been logged at this location yet.'
+      },
+      officialDocuments: {
+        entries: officialNotices,
+        hasDocuments: officialNotices.some(item => item.playerCanRead),
+        deliveryStatus: officialNotices[0]?.playerCanRead ? 'delivered' : 'unknown'
       },
       connections: {
         roads: connections,
@@ -2696,6 +2737,7 @@ export function selectLocationDossier(sim, locationId) {
       forces,
       linkedEvents,
       matchedCards,
+      officialNotices,
       storySections
     };
   });

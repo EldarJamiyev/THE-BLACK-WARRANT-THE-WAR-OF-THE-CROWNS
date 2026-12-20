@@ -14,6 +14,7 @@
 import { esc } from '../ui-chrome.js';
 import { HISTORICAL_CAMPAIGN_REGISTER } from '../war-campaigns.js';
 import { renderHeraldicBannerHTML } from '../heraldry.js';
+import { MARTIAL_REGISTER_DOCUMENT } from '../martial-register.js';
 import {
   selectFilteredChronicle,
   getCharacterById,
@@ -34,6 +35,9 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
   };
 
   const warCampaigns = Array.isArray(s.politics?.warCampaigns) ? s.politics.warCampaigns : [];
+  const playerRegisterLocationId = s.logistics?.playerParty?.locationId || null;
+  const playerRegisterDelivery = s.martialRegister?.deliveries?.[playerRegisterLocationId] || null;
+  const playerHasMartialRegister = playerRegisterDelivery?.status === 'delivered';
   const historicalCampaignRecordsHTML = HISTORICAL_CAMPAIGN_REGISTER.length ? `
     <details class="intel-collapsible" data-testid="historical-campaign-register" style="margin-bottom:10px">
       <summary>
@@ -171,6 +175,42 @@ export function renderWorldChronicleDrawerHTML(sim, uiFilters = {}) {
   }
 
   return `
+    ${playerHasMartialRegister ? `
+    <section class="drawer-section" data-testid="official-martial-register" style="border:1px solid var(--border-hairline);padding:10px">
+      <div class="intel-row-title" style="align-items:flex-start">
+        <strong>${esc(MARTIAL_REGISTER_DOCUMENT.title)}</strong>
+        <span class="intel-rel-tag intel-rel-confirmed">OFFICIAL · FIRST EDITION</span>
+      </div>
+      <p class="intel-note" style="margin:5px 0">Issued at Valedorn, the High Capital · ${esc(MARTIAL_REGISTER_DOCUMENT.institution)}</p>
+      <div class="kv-row"><span>Local copy received</span><strong>Campaign Day ${playerRegisterDelivery?.arrivalDay || 1}</strong></div>
+      
+      <div class="intel-entity-strip">
+        <button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="kerran_vale">Kerran Vale · Chief Registrar</button>
+        <button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="edwyn_marr">Edwyn Marr · High Justiciar</button>
+      </div>
+      <p class="intel-note">Kerran Vale authenticates custody and publication. High Justiciar Edwyn Marr confirms lawful registration under Valedorn High Law; that confirmation does not decide the technical ranking or convert comparative assessments into undocumented head-to-head results.</p>
+      <details class="intel-collapsible" data-testid="official-martial-ranking">
+        <summary><span>Read the official ranking · 11 names</span></summary>
+        <div class="intel-collapsible-body">
+          <table class="official-register-table">
+            <thead><tr><th>Rank</th><th>Duelist</th><th>Affiliation</th></tr></thead>
+            <tbody>
+              ${MARTIAL_REGISTER_DOCUMENT.ranking.map(item => `
+                <tr>
+                  <td class="tabular">${item.rank}</td>
+                  <td><strong>${esc(item.name)}</strong>${item.epithet ? `<small> · ${esc(item.epithet)}</small>` : ''}</td>
+                  <td>${esc(item.affiliation)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          <p class="intel-note">${esc(MARTIAL_REGISTER_DOCUMENT.assessment.limitation)}</p>
+          <p class="intel-note">${esc(MARTIAL_REGISTER_DOCUMENT.distribution)}</p>
+        </div>
+      </details>
+    </section>
+
+    ` : ''}
     ${destiny.currentEnding ? `
       <div class="drawer-section" style="border-color:var(--gold-bright);background:rgba(212,179,110,0.12)">
         <h3 style="color:var(--gold-bright)">${esc(destiny.currentEnding.tier)} — ${esc(destiny.currentEnding.title)}</h3>

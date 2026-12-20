@@ -251,6 +251,49 @@ function renderLocationSocialGroups(loc) {
     + '</section>';
 }
 
+function renderOfficialNoticesArchive(notices = []) {
+  if (!Array.isArray(notices) || !notices.length) return '';
+  return '<section data-testid="loc-official-documents">'
+    + '<div class="intel-subhead" data-loc-section="official-documents">Official Documents &amp; Courier Notices</div>'
+    + notices.map(notice => {
+      if (notice.deliveryProhibited) {
+        return '<article class="loc-dossier-feature" data-testid="sealed-route-delivery-prohibition">'
+          + '<div class="intel-row-title"><strong>Official document delivery prohibited by sealed route</strong><span class="intel-rel-tag">NO ENTRY</span></div>'
+          + '<p>' + esc(notice.deliveryReason || 'The mapped approach is permanently sealed; no courier is permitted to enter this location.') + '</p>'
+          + (notice.approachLocationName
+            ? '<small class="loc-dossier-detail-label">Lawful external custody point: ' + esc(notice.approachLocationName) + '</small>'
+            : '')
+          + '</article>';
+      }
+      if (!notice.playerCanRead) {
+        return '<article class="loc-dossier-feature" data-testid="sealed-local-courier-notice">'
+          + '<strong>Sealed official correspondence</strong>'
+          + '<p>A public notice from Valedorn is in circulation. Its contents and local receipt are not confirmed at your present location. The register will be available here only after an authorized courier completes delivery.</p>'
+          + '</article>';
+      }
+      const rankingRows = '<table class="official-register-table"><thead><tr><th>Rank</th><th>Duelist</th><th>Affiliation</th></tr></thead><tbody>'
+        + notice.ranking.map(item => '<tr><td>' + item.rank + '</td><td><strong>' + esc(item.name) + '</strong>' + (item.epithet ? '<small> · ' + esc(item.epithet) + '</small>' : '') + '</td><td>' + esc(item.affiliation) + '</td></tr>').join('')
+        + '</tbody></table>';
+      return '<article class="loc-dossier-feature" data-document-id="' + esc(notice.documentId) + '">'
+        + '<div class="intel-row-title"><strong>' + esc(notice.title) + '</strong>'
+        + '<span class="intel-rel-tag intel-rel-confirmed">Delivered · Campaign Day ' + (notice.arrivalDay || 1) + '</span></div>'
+        + '<small class="loc-dossier-detail-label">' + esc(notice.institution) + ' · Issued at ' + esc(notice.publicationLocationName) + '</small>'
+        + '<p>The sealed first edition has been entered in the public documents at this location.</p>'
+        + '<div class="intel-entity-strip">'
+        + '<button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="' + esc(notice.registrarId) + '">' + esc(notice.registrarName) + ' · Registrar</button>'
+        + '<button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="' + esc(notice.legalConfirmerId) + '">' + esc(notice.legalConfirmerName) + ' · High Law</button>'
+        + '</div>'
+        + '<details class="chronicle-full-record"><summary>Read the official document, ranking and signatures (' + notice.ranking.length + ' names)</summary><div class="chronicle-full-record-body">' + rankingRows
+        + '<p><strong>Registrar declaration:</strong> ' + esc(notice.registrarDeclaration || '') + '</p>'
+        + '<p><strong>High Law confirmation:</strong> ' + esc(notice.highLawConfirmation?.authorityName || 'High Justiciar Edwyn Marr') + ' — ' + esc(notice.highLawConfirmation?.scope || '') + '</p>'
+        + '<p><strong>Technical review:</strong> ' + esc(notice.technicalDeclaration || '') + '</p>'
+        + '<p><strong>Assessment limits:</strong> ' + esc(notice.assessment?.limitation || '') + '</p>'
+        + '</div></details>'
+        + '</article>';
+    }).join('')
+    + '</section>';
+}
+
 export function renderLocationDossierPanelHTML(sim, locationId) {
   const loc = selectLocationDossier(sim, locationId);
   if (!loc.available) {
@@ -377,6 +420,7 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
         ${cond.underSiege ? `<div class="kv-row"><span>Siege Status</span><strong style="color:var(--crimson)">UNDER SIEGE</strong></div>` : ''}
       ` : `<div class="intel-empty">${esc(loc.conditions.reason)}</div>`}
 
+      ${renderOfficialNoticesArchive(loc.officialNotices)}
       ${renderLocationFeatureArchive(loc)}
       ${renderLocationRouteArchive(loc)}
 
