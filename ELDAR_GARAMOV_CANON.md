@@ -248,3 +248,16 @@ The established chosen brotherhood between Toğrul Garamov and Ser Kael Draven n
 Their later shared history includes Greybridge, Widow’s Wall, the Forty-League Winter March, the Frostgate Outer Hall Standoff, the High Beacon, the Three-Wagon Ambush, the Frostgate Switchback Retreat, Rill Ford, the Surgeon’s Table and a supervised training bout. Six defining sacrifices are recorded: The Twelve Through the Gate; The Polehammer Left in the Snow; The Captain’s Honest Report; The Last Man Across the Span; The Enemy He Did Not Kill; and The Watch That Was Not His. Detailed locations, named adversaries, factions, ages, objectives, actions, outcomes and evidence boundaries are in [docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md](./docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md).
 
 This addition does not change Toğrul’s 100/100 directed personal loyalty to Eldar, his household-champion role, his exclusion from the Black Banner and Domain-security totals, or his lack of command authority. Kael remains the Black Banner assault commander. The men are equals as chosen brothers, not in military office. Their flat affect, Toğrul’s physical painlessness with real injury consequences, and the non-supernatural human limits of both men remain binding.
+
+
+---
+
+## The Deep Reach — lawful subsurface service
+
+The Deep Reach is a lawful subsurface engineering, survey, industrial, waterworks and logistics service under Eldar Garamov's ultimate sovereign authority. Korvin Varga — the Frost-Ledger — administers its operations through the existing Five Measures. Korvin is a steward, not an independent sovereign, criminal overlord or commander of the Black Banner or Domain forces.
+
+The service's legitimate work includes surveying and route verification, mine safety, finite mineral extraction, repair and metalworking, drainage and water control, controlled freight, protected records, limited storage, emergency provisions and bounded specialist movement through confirmed passages. Work is conducted under recorded terms, transparent compensation, safety inspections and reviewable procedures.
+
+The Deep Reach is not an organised crime syndicate inside the Domain. Do not portray it as an assassination network, smuggling ring, illicit mint, debt-bondage system or criminal faction. Its five strata, approximately 3,400 mapped arterial kilometres, 91,200 km² cumulative network-equivalent, incomplete survey, two unlocated external approaches, absence of registered surface entrances inside the surveyed Domain and sealed Widow's Notch remain unchanged. It adds no surface settlement, province, population, army or route edge.
+
+Eldar retains all sovereign authority. Korvin may administer and advise but cannot override Eldar, command the Black Banner, command ordinary Domain forces, bypass the Closed-Frontier Law, or claim a complete underground map. The Deep Reach can provide only bounded logistics, engineering and information support subject to verified access, physical conditions, finite stocks and operational readiness.

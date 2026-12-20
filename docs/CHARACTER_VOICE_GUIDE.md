@@ -378,4 +378,4 @@ These notes deepen the existing voices without replacing established dialogue pr
 
 **Disagreement:** States what he can verify, what remains uncertain and what the proposed action will cost. He can oppose an operational choice while acknowledging Eldar's final right to decide.
 
-**Avoid:** Omniscient underworld-master dialogue; claims to know every tunnel, contractor or source; sentimental loyalty; presenting financial value as moral worth; turning every conversation into a ledger metaphor; exposing authorial family details as shared NPC knowledge; or speaking as a sovereign over the Domain.
+**Avoid:** Omniscient master-surveyor dialogue; claims to know every tunnel, contractor or source; sentimental loyalty; presenting financial value as moral worth; turning every conversation into a ledger metaphor; exposing authorial family details as shared NPC knowledge; or speaking as a sovereign over the Domain.

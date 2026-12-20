@@ -96,7 +96,7 @@ The family's later whereabouts and present circumstances remain unknown to him i
 
 ### Continuity note
 
-This scene adds a modest Ironvale family background: an instrument-repairing mother, a surface supply-accounting father and an elder sister responsible for household records. They remain authorial supporting relatives only. No names, exact ages, present location, death, inheritance, romance, current relationship value or active NPC record is created. The family influence explains Korvin's divided attitude toward evidence, wages and obligation without making his relatives responsible for his later criminal administration.
+This scene adds a modest Ironvale family background: an instrument-repairing mother, a surface supply-accounting father and an elder sister responsible for household records. They remain authorial supporting relatives only. No names, exact ages, present location, death, inheritance, romance, current relationship value or active NPC record is created. The family influence explains Korvin's divided attitude toward evidence, wages and obligation without making his relatives responsible for his later subsurface service administration.
 
 ---
 
@@ -120,11 +120,11 @@ Each remit was necessary. Each could also become dangerous when treated as the o
 
 Korvin had gathered these responsibilities under the Five Measures because a single office had once tried to keep every record. That arrangement had made it easy for a well-connected contractor to have a debt entered in one book, a delivery entered in another and a dispute disappear between them. Dividing the work reduced the chance that one clerk could alter every version. It also created spaces in which one Measure could claim that a problem belonged to another.
 
-The First Measure wanted to freeze an incomplete personnel roll until every contractor had answered. The Second wanted to keep extraction moving before an order for imported fuel expired. The Third refused to approve the route until a drainage inspection was repeated. The Fourth would not name the source behind a report, even to the people who needed to assess its reliability. The Fifth wanted a stronger escort for the next transfer.
+The First Measure wanted to freeze an incomplete personnel roll until every work team had answered. The Second wanted to keep extraction moving before an order for imported fuel expired. The Third refused to approve the route until a drainage inspection was repeated. The Fourth would not name the source behind a technical report, even to people who needed to assess its reliability. The Fifth wanted a stronger safety detail for the next transfer.
 
 Korvin listened to each argument. They were not all excuses. They were not all correct.
 
-He had once expected loyalty to mean that an officer would understand the whole institution. Now he knew that the institution itself made this impossible. A transport officer who knew every intelligence source would become a vulnerability. An intelligence officer who controlled every worker's contract could turn information into coercion. A production officer who could overrule a waterworks inspection would be able to make a reserve appear more useful than it was.
+He had once expected loyalty to mean that an officer would understand the whole institution. Now he knew that the institution itself made this impossible. A transport officer who knew every intelligence source would become a vulnerability. An intelligence officer who controlled every worker's contract could compromise the service's impartiality. A production officer who could overrule a waterworks inspection would be able to make a reserve appear more useful than it was.
 
 He separated records, then required cross-checks at the points where one remit depended on another. The system became slower. It also became harder for a single office to hide a failure by changing its own copy.
 
@@ -136,7 +136,7 @@ He had built a system that resisted one person controlling every record, then pl
 
 He did not name the Five Measures after five virtues. They were not virtues. They were five ways in which an organisation could fail: a roll without a person, production without a safe foundation, movement without a verified route, intelligence without corroboration and security without a limit.
 
-The work of the Five Measures was not to make the Deep Reach innocent. It was to make its obligations legible enough that an abuse could be found, challenged and stopped. Korvin knew that a ledger could reveal a coercive debt. He also knew a ledger could make that debt look ordinary.
+The work of the Five Measures was not to make the Deep Reach powerful without limit. It was to make every obligation legible enough that an unsafe order, missing payment or damaged route could be found, challenged and corrected. Korvin knew that a ledger could reveal a disputed claim. He also knew a ledger could make an incomplete record look final.
 
 ### Continuity note
 
@@ -201,7 +201,7 @@ Keep these distinctions active:
 - **The Second Measure:** needs finite reserves, safe production and dependable inputs; output must not become the only measure of institutional success.
 - **The Third Measure:** protects route integrity, drainage, freight and maintenance; it can obstruct profitable movement for sound physical reasons.
 - **The Fourth Measure:** protects sources and validates information; compartmentalization can become a refuge from scrutiny.
-- **The Fifth Measure:** protects people and facilities; security can overreach unless detention and enforcement remain reviewable.
+- **The Fifth Measure:** protects people, facilities and worksite safety; access controls must remain proportionate, documented, reviewable and limited to delegated facilities.
 - **The family above ground:** remains a source of formative obligation and unresolved distance, not a secret network or an automatic campaign contact.
 - **Romance:** no romantic history is established here. Do not add one merely to fill an archetype; any later relationship needs its own evidence, chronology, consent and consequences.
 

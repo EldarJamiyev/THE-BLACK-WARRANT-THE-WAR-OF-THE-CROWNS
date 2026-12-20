@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEEP_REACH_AREA_EQUIVALENT_KM2, DEEP_REACH_LAYERS, DEEP_REACH_TACTICAL_RULES,
+  DEEP_REACH_AREA_EQUIVALENT_KM2, DEEP_REACH_LAYERS, DEEP_REACH_WORK_ORGANIZATIONS, DEEP_REACH_CAMPAIGN_ARCS, DEEP_REACH_TACTICAL_RULES,
   DEEP_REACH_MAP_LOCATION, isDeepReachMapLocationHit,
-  KORVIN_VARGA_CHARACTER, createInitialDeepReachState, validateDeepReachState,
+  KORVIN_VARGA_CHARACTER, createInitialDeepReachState, ensureDeepReachState, validateDeepReachState,
   findDeepReachRoute, tickDeepReachDaily, applyDeepReachOrder, getDeepReachWarSupport
 } from '../game/deep-reach.js';
+import { POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
 import { GameSimulation } from '../game/engine-core.js';
 import { CANON_SETTLEMENTS, formatArtUrl, getCharacterPortraitMarkup, resolveCharacterIllustratedArt } from '../game/canon-data.js';
 import { selectSettlementPresence } from '../game/selectors/world-intelligence.js';
@@ -14,6 +15,24 @@ import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import { getAuthoritativeCharacter, ALL_COGNITIVE_NPCS } from '../game/npc-dossiers.js';
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
 import { mapDeepReachTacticalSpec } from '../game/tactical-battle.js';
+
+test('the Deep Reach is a lawful subsurface service, not a criminal underworld', () => {
+  assert.equal(KORVIN_VARGA_CHARACTER.role, 'subsurface_steward');
+  assert.equal(KORVIN_VARGA_CHARACTER.title, 'The Frost-Ledger · Steward of the Deep Reach');
+  const source = JSON.stringify({ character: KORVIN_VARGA_CHARACTER });
+  assert.doesNotMatch(source.toLowerCase(), /criminal|smuggl|assassin/);
+  assert.ok(DEEP_REACH_LAYERS.some(layer => /water|engineering|service|works/i.test(layer.purpose)));
+});
+
+test('Deep Reach runtime and political archive contain only lawful service organizations', () => {
+  const definitions = JSON.stringify({ groups: DEEP_REACH_WORK_ORGANIZATIONS, arcs: DEEP_REACH_CAMPAIGN_ARCS, korvin: KORVIN_VARGA_CHARACTER });
+  assert.doesNotMatch(definitions.toLowerCase(), /criminal|smuggl|assassin|contract-violence|quiet knives|debt crews|underworld/);
+  assert.ok(DEEP_REACH_WORK_ORGANIZATIONS.some(item => item.id === 'survey_wardens'));
+  assert.ok(DEEP_REACH_WORK_ORGANIZATIONS.some(item => item.id === 'wage_crews'));
+  const archive = POLITICAL_ARCHIVE_CARDS.filter(card => card.id.startsWith('pol_deep_reach_') || card.id === 'pol_korvin_varga');
+  assert.ok(archive.length >= 15);
+  assert.doesNotMatch(JSON.stringify(archive).toLowerCase(), /criminal|smuggl|assassin|contract-violence|quiet knives|debt crews|underworld/);
+});
 
 test('five strata total 91,200 km² network-equivalent without surface expansion', () => {
   assert.equal(DEEP_REACH_LAYERS.length, 5);
@@ -26,6 +45,24 @@ test('five strata total 91,200 km² network-equivalent without surface expansion
   assert.equal(state.surfaceAccess.surfaceProvinceCountAdded, 0);
   assert.equal(state.workforce.civilianPopulationAddedToDomainCensus, 0);
   assert.deepEqual(validateDeepReachState(state).errors, []);
+});
+
+test('legacy Deep Reach saves migrate old station and imported-stock keys without quantity loss', () => {
+  const state = createInitialDeepReachState();
+  state.nodes.quiet_knives_chambers = { status: 'discovered', discoveredDay: 12, confidencePct: 70 };
+  delete state.nodes.survey_wardens_station;
+  state.knownNodeIds.push('quiet_knives_chambers');
+  state.economy.stockKg.laundered_skeld_pearls = 7;
+  delete state.economy.stockKg.imported_skeld_pearls;
+  state.economy.geologicalReserveKg.laundered_skeld_pearls = 0;
+  delete state.economy.geologicalReserveKg.imported_skeld_pearls;
+  ensureDeepReachState(state);
+  assert.deepEqual(state.nodes.survey_wardens_station, { status: 'discovered', discoveredDay: 12, confidencePct: 70 });
+  assert.ok(!Object.hasOwn(state.nodes, 'quiet_knives_chambers'));
+  assert.ok(state.knownNodeIds.includes('survey_wardens_station'));
+  assert.ok(!state.knownNodeIds.includes('quiet_knives_chambers'));
+  assert.equal(state.economy.stockKg.imported_skeld_pearls, 7);
+  assert.ok(!Object.hasOwn(state.economy.stockKg, 'laundered_skeld_pearls'));
 });
 
 test('known-route search excludes restricted, unverified and sealed galleries by default', () => {
@@ -103,6 +140,7 @@ test('Korvin Varga uses the supplied Frost-Ledger JPG in his live Deep Reach pro
 
   const sim = new GameSimulation();
   const drawer = renderDeepReachDrawerHTML(sim);
+  assert.doesNotMatch(drawer.toLowerCase(), /criminal|smuggl|assassin|underworld/);
   assert.match(drawer, /data-testid="korvin-varga-portrait"/);
   assert.ok(drawer.includes(`data-full-art="${imageUrl}"`));
   assert.ok(drawer.includes(`src="${imageUrl}"`));
@@ -110,7 +148,7 @@ test('Korvin Varga uses the supplied Frost-Ledger JPG in his live Deep Reach pro
 
 test('Korvin resolves through supplemental character, cognitive memory and literary profile systems', () => {
   assert.equal(KORVIN_VARGA_CHARACTER.name, 'Korvin Varga');
-  assert.equal(KORVIN_VARGA_CHARACTER.title, 'The Frost-Ledger · Underworld Sovereign of the Deep Reach');
+  assert.equal(KORVIN_VARGA_CHARACTER.title, 'The Frost-Ledger · Steward of the Deep Reach');
   assert.ok(!ALL_COGNITIVE_NPCS.some(character => character.id === 'korvin_varga'));
   assert.equal(ALL_COGNITIVE_NPCS.length, 137);
   assert.equal(getAuthoritativeCharacter('korvin_varga').name, 'Korvin Varga');

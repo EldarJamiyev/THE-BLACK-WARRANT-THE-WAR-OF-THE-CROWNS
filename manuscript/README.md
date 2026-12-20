@@ -284,3 +284,8 @@ The [supplementary character-history volume XXI — The Rooms Behind the Crowns]
 ## Supplementary champion histories — Volume XXXIV
 
 [**The Lives Behind the Oaths**](./character-development/expanded-journeys/34-the-lives-behind-the-oaths.md) adds canon-bounded pre-campaign family and formative histories for five existing realm champions: Mahir Qadren, Khasar Tegin, Dain Orrow, Haakon Greywake and Garran Veld. These biographies deepen private motivation and peer relationships without changing the campaign opening, existing champion roles, force totals, runtime NPC population or player-controlled outcomes. Authorial family figures and a completed past romance remain outside live NPC knowledge and memory until a valid in-world disclosure path exists.
+
+
+## Pre-Aldric historical cycle — Volume XXXV
+
+[**The Years of the Fractured Crown**](./character-development/expanded-journeys/35-the-years-of-the-fractured-crown.md) connects the palace, frontier, constitutional and River Marches pressures that predate Aldric III's final breath. It supplements the historical context without extending the main novel beyond Campaign Day 1 · Late Autumn · 06:00. The document preserves fixed Eldar ages, injuries and casualty records, the 1,000-member Banner, the four-of-seven Electoral rule and the later playable campaign triggers. It is not counted among the 10,001-word viewpoint chapters.

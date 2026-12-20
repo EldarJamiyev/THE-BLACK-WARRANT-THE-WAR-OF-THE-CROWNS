@@ -6,7 +6,7 @@ import { DYNASTIES_AND_HOUSES, POLITICAL_ARCHIVE_CARDS } from "../game/political
 import { EVELYNE_MARCELL_STORYCARD_ONLY } from "../game/blackthorne-court-cast.js";
 import { ALL_COGNITIVE_NPCS } from "../game/npc-dossiers.js";
 import { getAuthoritativeCharacter, SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY } from "../game/npc-dossiers.js";
-import { DEEP_REACH_LAYERS, KORVIN_VARGA_CHARACTER, createInitialDeepReachState, validateDeepReachState } from "../game/deep-reach.js";
+import { DEEP_REACH_LAYERS, DEEP_REACH_WORK_ORGANIZATIONS, DEEP_REACH_CAMPAIGN_ARCS, KORVIN_VARGA_CHARACTER, createInitialDeepReachState, validateDeepReachState } from "../game/deep-reach.js";
 import { AUTONOMOUS_AGENT_PROFILES } from "../game/living-realm.js";
 import { INDEPENDENT_CAST_4 } from "../game/independent-cast.js";
 import { GREY_PENNON_COMPANY } from "../game/independent-companies.js";
@@ -259,9 +259,21 @@ const deepReachInitial = createInitialDeepReachState();
 const deepReachCheck = validateDeepReachState(deepReachInitial);
 if (DEEP_REACH_LAYERS.length !== 5 || DEEP_REACH_LAYERS.reduce((sum, layer) => sum + layer.areaEquivalentKm2, 0) !== 91200) fail("Deep Reach must retain five strata totaling exactly 91,200 km² network-equivalent.");
 if (!deepReachCheck.valid) fail("Deep Reach opening-state invariants failed: " + deepReachCheck.errors.join("; "));
-if (KORVIN_VARGA_CHARACTER.id !== "korvin_varga" || KORVIN_VARGA_CHARACTER.name !== "Korvin Varga" || KORVIN_VARGA_CHARACTER.title !== "The Frost-Ledger · Underworld Sovereign of the Deep Reach") fail("Korvin Varga's canonical identity or title is inconsistent.");
+if (KORVIN_VARGA_CHARACTER.id !== "korvin_varga" || KORVIN_VARGA_CHARACTER.name !== "Korvin Varga" || KORVIN_VARGA_CHARACTER.title !== "The Frost-Ledger · Steward of the Deep Reach") fail("Korvin Varga's canonical identity or title is inconsistent.");
 if (getAuthoritativeCharacter("korvin_varga")?.name !== "Korvin Varga") fail("Korvin Varga must resolve through the authoritative character lookup.");
 if (!SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY.korvin_varga?.hasCognitiveProfile) fail("Korvin Varga's supplemental cognitive capability is missing.");
+if (KORVIN_VARGA_CHARACTER.role !== "subsurface_steward") fail("Korvin must retain his bounded subsurface-steward role.");
+const deepReachForbiddenTerms = /criminal|smuggl|assassin|contract-violence|quiet knives|debt crews|underworld/i;
+const deepReachDefinitions = JSON.stringify({
+  layers: DEEP_REACH_LAYERS,
+  workOrganizations: DEEP_REACH_WORK_ORGANIZATIONS,
+  campaignArcs: DEEP_REACH_CAMPAIGN_ARCS,
+  steward: KORVIN_VARGA_CHARACTER
+});
+if (deepReachForbiddenTerms.test(deepReachDefinitions)) fail("Deep Reach runtime definitions must describe a lawful subsurface service, not criminal/underworld activity.");
+const deepReachArchive = POLITICAL_ARCHIVE_CARDS.filter(card => card.id.startsWith("pol_deep_reach_") || card.id === "pol_korvin_varga");
+if (deepReachArchive.length < 15 || deepReachForbiddenTerms.test(JSON.stringify(deepReachArchive))) fail("Deep Reach political archive is incomplete or retains criminal-underworld descriptions.");
+if (!DEEP_REACH_WORK_ORGANIZATIONS.some(item => item.id === "survey_wardens") || !DEEP_REACH_WORK_ORGANIZATIONS.some(item => item.id === "wage_crews")) fail("Deep Reach must retain lawful survey and contract work organizations.");
 if (ALL_COGNITIVE_NPCS.some(character => character.id === "korvin_varga")) fail("Korvin must remain supplemental and must not inflate the canonical cognitive roster.");
 if (EVELYNE_MARCELL_STORYCARD_ONLY.id !== "evelyne_marcell" || EVELYNE_MARCELL_STORYCARD_ONLY.storyCardOnly !== true) fail("Lady Evelyne Marcell must remain the separate story-card-only court figure.");
 if (CANON_CHARACTERS.some(character => character.id === "evelyne_marcell") || ALL_COGNITIVE_NPCS.some(character => character.id === "evelyne_marcell") || AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === "evelyne_marcell")) fail("Lady Evelyne Marcell must not inflate the main, cognitive or autonomous character rosters.");

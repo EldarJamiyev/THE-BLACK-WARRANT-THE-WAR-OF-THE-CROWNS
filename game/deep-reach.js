@@ -61,7 +61,7 @@ export const DEEP_REACH_NODES = Object.freeze([
   { id: 'sunken_veins_mine_7', name: 'Sunken Veins — Mine Seven', layerId: 'sunken_veins', kind: 'mine', initialStatus: 'discovered', description: 'A working gemstone extraction sector with finite surveyed reserves and unresolved older workings.' },
   { id: 'iron_veins_foundry', name: 'Iron Veins Foundry', layerId: 'iron_veins', kind: 'workshop', initialStatus: 'discovered', description: 'A managed repair and metalworking complex; production depends on fuel and imported inputs.' },
   { id: 'canary_ward', name: 'Canary Ward', layerId: 'broken_crown', kind: 'environment_station', initialStatus: 'rumoured', description: 'A specialist monitoring station whose records are incomplete.' },
-  { id: 'quiet_knives_chambers', name: 'Quiet Knives Chambers', layerId: 'iron_veins', kind: 'restricted_security', initialStatus: 'restricted', description: 'A restricted contractor registry and interview suite; not a public guildhall.' },
+  { id: 'survey_wardens_station', name: 'Survey Wardens Station', layerId: 'iron_veins', kind: 'restricted_technical_station', initialStatus: 'restricted', description: 'A controlled station for route-safety inspection records, equipment custody and worksite training.' },
   { id: 'last_ledger', name: 'The Last Ledger', layerId: 'crownless_deep', kind: 'restricted_archive', initialStatus: 'restricted', description: 'Korvin’s most sensitive operational archive. It is not a complete map of the network.' },
   { id: 'crownless_lower_works', name: 'Crownless Lower Works', layerId: 'crownless_deep', kind: 'sealed_ruins', initialStatus: 'sealed', description: 'An unverified complex beyond damaged and flooded First Empire bulkheads.' },
   { id: 'north_river_gate_approach', name: 'Northern River-Gate Approach', layerId: 'black_flumes', kind: 'external_approach', initialStatus: 'restricted', description: 'A recorded external approach outside the surveyed Domain perimeter; no surface map coordinate or continental route is assigned.' },
@@ -84,19 +84,22 @@ export const DEEP_REACH_FIVE_MEASURES = Object.freeze([
   { id: 'second_measure', title: 'The Second Measure', remit: 'Mining, mineral reserves, workshops, production quality and material accounting.' },
   { id: 'third_measure', title: 'The Third Measure', remit: 'Navigation, freight schedules, waterways, drainage and infrastructure maintenance.' },
   { id: 'fourth_measure', title: 'The Fourth Measure', remit: 'Intelligence validation, counterintelligence, source protection and information custody.' },
-  { id: 'fifth_measure', title: 'The Fifth Measure', remit: 'Internal security, contractor discipline, detention standards and emergency response.' }
+  { id: 'fifth_measure', title: 'The Fifth Measure', remit: 'Site safety, lawful facility access, emergency response and reviewable protection procedures.' }
 ]);
 
-export const DEEP_REACH_CASTES = Object.freeze([
+export const DEEP_REACH_WORK_ORGANIZATIONS = Object.freeze([
   { id: 'ledgerhouse', name: 'The Ledgerhouse', function: 'Financial records, verified obligations, cargo accounts and institutional archives.' },
   { id: 'hooded_pilots', name: 'The Hooded Pilots', function: 'Compartmentalized navigators; each holds only the routes required for their assigned sector.' },
   { id: 'canary_companies', name: 'The Canary Companies', function: 'Environmental monitors trained to identify dangerous changes in air, water and structural conditions.' },
   { id: 'black_flume_crews', name: 'The Black Flume Crews', function: 'Waterway maintenance, freight handling and controlled underground transport.' },
   { id: 'deepwrights', name: 'The Deepwrights', function: 'Engineers, miners, surveyors, repair crews and industrial specialists.' },
-  { id: 'quiet_knives', name: 'The Quiet Knives', function: 'Restricted contract-violence and assassination intermediaries; contracts remain reviewable and are not sovereign warrants.' },
-  { id: 'iron_hands', name: 'The Iron Hands', function: 'Internal security, facility protection, lawful detention and enforcement of Korvin’s operating orders.' },
-  { id: 'debt_crews', name: 'The Debt Crews', function: 'Bonded and contract labor whose obligations are subject to audit, challenge and Eldar’s prohibition on trafficking and coercion.' }
+  { id: 'survey_wardens', name: 'The Survey Wardens', function: 'Trained route inspectors who verify passage condition, maintain restricted worksite access and record safety closures under Korvin’s delegated authority.' },
+  { id: 'iron_hands', name: 'The Iron Hands', function: 'Lawful facility protection, safety enforcement and emergency access control under Korvin’s delegated operating orders.' },
+  { id: 'wage_crews', name: 'The Contract Crews', function: 'Skilled and general work teams engaged under recorded terms, transparent compensation, safe-work requirements and reviewable grievance procedures.' }
 ]);
+
+// Backward-compatible export alias; these records are work organizations, not castes.
+export const DEEP_REACH_CASTES = DEEP_REACH_WORK_ORGANIZATIONS;
 
 export const DEEP_REACH_COMMODITIES = Object.freeze([
   { id: 'uncut_rubies', name: 'Uncut Rubies', source: 'corundum', unit: 'kg', reserveKg: 2_400, dailyOutputKg: 0.32, priceSMPerKg: 190 },
@@ -104,7 +107,7 @@ export const DEEP_REACH_COMMODITIES = Object.freeze([
   { id: 'deep_emeralds', name: 'Deep Emeralds', source: 'beryl', unit: 'kg', reserveKg: 880, dailyOutputKg: 0.12, priceSMPerKg: 310 },
   { id: 'deep_amethyst', name: 'Deep Amethyst', source: 'quartz', unit: 'kg', reserveKg: 5_200, dailyOutputKg: 0.72, priceSMPerKg: 48 },
   { id: 'unrefined_beryl', name: 'Unrefined Beryl', source: 'beryl', unit: 'kg', reserveKg: 2_650, dailyOutputKg: 0.30, priceSMPerKg: 76 },
-  { id: 'laundered_skeld_pearls', name: 'Laundered Skeld Pearls', source: 'imported_pearl', unit: 'kg', reserveKg: 0, dailyOutputKg: 0, priceSMPerKg: 225 }
+  { id: 'imported_skeld_pearls', name: 'Imported Skeld Pearls', source: 'imported_pearl', unit: 'kg', reserveKg: 0, dailyOutputKg: 0, priceSMPerKg: 225 }
 ]);
 
 export const DEEP_REACH_TACTICAL_RULES = Object.freeze({
@@ -121,16 +124,16 @@ export const DEEP_REACH_TACTICAL_RULES = Object.freeze({
   supplyModel: 'carried_consumables_and_controlled_resupply',
   trackedSupplies: ['lamp oil', 'water', 'medical dressings', 'rope', 'food'],
   hazardModel: ['air-quality', 'water-level', 'structural-stability', 'fire-smoke', 'route-integrity'],
-  rule: 'The underworld is not a normal surface battlefield. Resolve small-unit movement, visibility, fatigue, supply and physical hazards; do not grant automatic victories or remove Black Banner capability.'
+  rule: 'Subsurface work and emergency operations are not a normal surface battlefield. Resolve small-party movement, visibility, fatigue, supply and physical hazards; do not grant automatic victories or remove Black Banner capability.'
 });
 
 export const DEEP_REACH_CAMPAIGN_ARCS = Object.freeze([
-  { id: 'ledger_without_owner', title: 'A Ledger Without an Owner', stage: 'available', summary: 'Discrepancies in mineral accounts expose a hidden connection between separate criminal operators.' },
+  { id: 'ledger_without_owner', title: 'A Ledger Without an Owner', stage: 'available', summary: 'Unreconciled mineral accounts expose gaps between separate work teams, contracts and recorded deliveries.' },
   { id: 'dead_gallery', title: 'The Dead Gallery', stage: 'locked', summary: 'A newly examined First Empire passage raises questions about access, ownership and structural safety.' },
   { id: 'mine_seven', title: 'Mine Seven', stage: 'available', summary: 'A worksite incident tests the quality of maintenance records, labor protections and Korvin’s command.' },
   { id: 'frost_ledger', title: 'The Frost-Ledger', stage: 'available', summary: 'Korvin’s authority and relationship with Eldar are established through evidence, negotiation and accountability.' },
-  { id: 'black_flume_manifest', title: 'The Black Flume Manifest', stage: 'locked', summary: 'Cargo discrepancies reveal the scale and limits of the concealed freight economy.' },
-  { id: 'the_uncounted', title: 'The Uncounted', stage: 'locked', summary: 'An audit investigates coerced debt, falsified obligations and the people hidden inside the workforce.' },
+  { id: 'black_flume_manifest', title: 'The Black Flume Manifest', stage: 'locked', summary: 'Cargo discrepancies test manifest custody, transfer capacity and the limits of the inspected freight network.' },
+  { id: 'the_uncounted', title: 'The Uncounted', stage: 'locked', summary: 'A workforce audit reconciles incomplete rosters, disputed pay entries, contractor terms and worksite safety claims.' },
   { id: 'seven_locks_below', title: 'The Seven Locks Below', stage: 'locked', summary: 'Historical records are tested against the physical remains of post-Elyrath containment works.' },
   { id: 'underground_war', title: 'The Underground War', stage: 'locked', summary: 'An external power begins investigating evidence of a concealed subterranean infrastructure.' },
   { id: 'siege_beneath_siege', title: 'The Siege Beneath the Siege', stage: 'locked', summary: 'A surface war tests underground stores, limited evacuation capacity and water-system resilience.' },
@@ -140,8 +143,8 @@ export const DEEP_REACH_CAMPAIGN_ARCS = Object.freeze([
 export const KORVIN_VARGA_CHARACTER = Object.freeze({
   id: 'korvin_varga',
   name: 'Korvin Varga',
-  title: 'The Frost-Ledger · Underworld Sovereign of the Deep Reach',
-  role: 'underworld_ruler',
+  title: 'The Frost-Ledger · Steward of the Deep Reach',
+  role: 'subsurface_steward',
   polityId: 'garamov_domain',
   locationId: 'deep_reach',
   ageAtCampaignStart: 49,
@@ -153,12 +156,12 @@ export const KORVIN_VARGA_CHARACTER = Object.freeze({
   }),
   publicStance: 'Administers the Deep Reach under Eldar Garamov’s express sovereign authority. He controls operations, not the Domain’s constitutional or military command.',
   hiddenThought: 'A kingdom can afford a liar. It cannot afford an unbalanced ledger. The sovereign is the only man whose authority I cannot price, and the only one I will not attempt to.',
-  biography: 'Korvin Varga, known as the Frost-Ledger, was formerly a Chief Sub-Surface Cartographer in Ironvale. His work on abandoned mine surveys, water systems and First Empire infrastructure led him to the fragmented northern underworks. Over seventeen years he organized independent miners, smugglers and criminal contractors into a compartmentalized operating network. He did not excavate the whole system or recover a complete map. His authority is operational and subordinate to Eldar Garamov, who retains ultimate sovereign command.',
+  biography: 'Korvin Varga, known as the Frost-Ledger, was formerly a Chief Sub-Surface Cartographer in Ironvale. His work on abandoned mine surveys, water systems and First Empire infrastructure led him to the fragmented northern underworks. Over seventeen years he brought independent surveyors, miners, repair crews, waterway operators and specialist contractors into a compartmentalized service with recorded duties and accountable work terms. He did not excavate the whole system or recover a complete map. His authority is operational and subordinate to Eldar Garamov, who retains ultimate sovereign command.',
   formativeHistory: [
     'Former Ironvale Chief Sub-Surface Cartographer; exact appointment dates remain unspecified.',
     'Discovered contradictions between surviving mine surveys and the physical condition of selected abandoned workings.',
     'Spent seventeen years reclaiming, surveying and administering viable fragments of the old underworks.',
-    'Built a financial and operational system by bringing rival underground groups into enforceable agreements rather than claiming to have created every tunnel.'
+    'Built a documented subsurface service by bringing separate engineering, extraction, survey and waterway teams under accountable operating agreements rather than claiming to have created every tunnel.'
   ],
   initialRelation: Object.freeze({ trust: 82, standing: 96, deterrence: 96, respect: 99, loyalty: 95, affection: 22, resentment: 7, fear: 18 }),
   publicKnowledge: 'The Deep Reach exists beneath and beyond the northern mountain system; its complete topology and every access point are not public knowledge.',
@@ -176,7 +179,7 @@ export function createInitialDeepReachState() {
     confidencePct: node.initialStatus === 'discovered' ? 92 : node.initialStatus === 'rumoured' ? 28 : 0
   }]));
   const reserves = Object.fromEntries(DEEP_REACH_COMMODITIES.map(item => [item.id, item.reserveKg]));
-  const inventory = Object.fromEntries(DEEP_REACH_COMMODITIES.map(item => [item.id, item.id === 'laundered_skeld_pearls' ? 3 : 0]));
+  const inventory = Object.fromEntries(DEEP_REACH_COMMODITIES.map(item => [item.id, item.id === 'imported_skeld_pearls' ? 3 : 0]));
   return {
     version: 1,
     status: 'operational',
@@ -241,6 +244,22 @@ export function ensureDeepReachState(state) {
   if (!state.economy || typeof state.economy !== 'object') state.economy = initial.economy;
   if (!state.nodes || typeof state.nodes !== 'object') state.nodes = initial.nodes;
   if (!Array.isArray(state.knownNodeIds)) state.knownNodeIds = initial.knownNodeIds;
+  // Migrate legacy labels without changing the saved map, stock quantities or route permissions.
+  if (state.nodes?.quiet_knives_chambers && !state.nodes.survey_wardens_station) {
+    state.nodes.survey_wardens_station = state.nodes.quiet_knives_chambers;
+    delete state.nodes.quiet_knives_chambers;
+  }
+  if (Array.isArray(state.knownNodeIds)) {
+    state.knownNodeIds = state.knownNodeIds.map(id => id === 'quiet_knives_chambers' ? 'survey_wardens_station' : id);
+  }
+  if (state.economy?.stockKg && state.economy.stockKg.laundered_skeld_pearls !== undefined) {
+    if (state.economy.stockKg.imported_skeld_pearls === undefined) state.economy.stockKg.imported_skeld_pearls = state.economy.stockKg.laundered_skeld_pearls;
+    delete state.economy.stockKg.laundered_skeld_pearls;
+  }
+  if (state.economy?.geologicalReserveKg && state.economy.geologicalReserveKg.laundered_skeld_pearls !== undefined) {
+    if (state.economy.geologicalReserveKg.imported_skeld_pearls === undefined) state.economy.geologicalReserveKg.imported_skeld_pearls = state.economy.geologicalReserveKg.laundered_skeld_pearls;
+    delete state.economy.geologicalReserveKg.laundered_skeld_pearls;
+  }
   return state;
 }
 
@@ -255,7 +274,7 @@ export function validateDeepReachState(state) {
   if (state.surfaceAccess?.widowNotchReopened !== false) errors.push('Widow’s Notch must remain sealed.');
   if (Number(state.surfaceAccess?.surfaceSettlementCountAdded) !== 0) errors.push('The Deep Reach must not add surface settlements.');
   if (Number(state.surfaceAccess?.surfaceProvinceCountAdded) !== 0) errors.push('The Deep Reach must not add surface provinces.');
-  if (Number(state.workforce?.civilianPopulationAddedToDomainCensus) !== 0) errors.push('Underworld workforce must not inflate the Domain census.');
+  if (Number(state.workforce?.civilianPopulationAddedToDomainCensus) !== 0) errors.push('Subsurface workforce must not inflate the Domain census.');
   if (state.sovereignId !== 'eldar_garamov' || state.operationalRulerId !== 'korvin_varga') errors.push('Sovereign and operational command chain is invalid.');
   return { valid: errors.length === 0, errors, areaSum };
 }

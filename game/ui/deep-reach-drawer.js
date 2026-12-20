@@ -2,7 +2,7 @@ import { esc } from '../ui-chrome.js';
 import { selectSettlementPresence } from '../selectors/world-intelligence.js';
 import { getCharacterPortraitMarkup } from '../canon-data.js';
 import {
-  KORVIN_VARGA_CHARACTER, DEEP_REACH_NODES, DEEP_REACH_CASTES,
+  KORVIN_VARGA_CHARACTER, DEEP_REACH_NODES, DEEP_REACH_WORK_ORGANIZATIONS,
   DEEP_REACH_FIVE_MEASURES, DEEP_REACH_TACTICAL_RULES,
   ensureDeepReachState
 } from '../deep-reach.js';
@@ -47,7 +47,7 @@ export function renderDeepReachDrawerHTML(sim) {
     return `<div class="dr-node"><b>${esc(discovered ? node.name : (rec.status === 'rumoured' ? 'Rumoured sector' : 'Unsurveyed sector'))}</b><span>${esc(String(rec.status || node.initialStatus).toUpperCase())}</span><p>${esc(discovered ? node.description : 'Location and condition are not established by the current survey.')}</p></div>`;
   }).join('');
   const measures = DEEP_REACH_FIVE_MEASURES.map(item => `<div class="dr-item"><b>${esc(item.title)}</b><p>${esc(item.remit)}</p></div>`).join('');
-  const castes = DEEP_REACH_CASTES.map(item => `<div class="dr-item"><b>${esc(item.name)}</b><p>${esc(item.function)}</p></div>`).join('');
+  const workOrganizations = DEEP_REACH_WORK_ORGANIZATIONS.map(item => `<div class="dr-item"><b>${esc(item.name)}</b><p>${esc(item.function)}</p></div>`).join('');
   const stock = Object.entries(state.economy.stockKg).map(([id, amount]) => `<tr><td>${esc(id.replace(/_/g, ' '))}</td><td>${Number(amount || 0).toFixed(2)} kg</td><td>${fmt(state.economy.geologicalReserveKg[id] || 0)} kg</td></tr>`).join('');
   const reports = state.intelligence.reports.slice(0, 4).map(item => `<div class="dr-item"><b>${esc(item.subject)}</b><p>${esc(item.status.toUpperCase())} · ${pct(item.confidencePct)}% · Day ${fmt(item.day)}. ${esc(item.note)}</p></div>`).join('') || '<p class="dr-muted">No commissioned reports. The archive does not reveal foreign plans without evidence.</p>';
   const events = state.lastEvents.slice(-4).map(item => `<li>${esc(item)}</li>`).join('') || '<li>No recent incidents recorded.</li>';
@@ -110,10 +110,10 @@ export function renderDeepReachDrawerHTML(sim) {
   </style>
   <div class="dr-shell" data-testid="deep-reach-drawer">
     <section class="dr-hero">
-      <div class="dr-kicker">Secret Sovereign Instrument · Restricted Operational Register</div>
+      <div class="dr-kicker">Sovereign-Delegated Service · Restricted Operations Register</div>
       <h2 class="dr-title">THE DEEP REACH</h2>
-      <div class="dr-kicker">The Frost-Ledger Dominion</div>
-      <p class="dr-sub">The hidden criminal, industrial and intelligence network beneath the northern mountain system. Korvin Varga administers operations; Eldar Garamov retains ultimate sovereign authority.</p>
+      <div class="dr-kicker">Subsurface Works & Logistics</div>
+      <p class="dr-sub">A compartmentalized subsurface engineering, survey, industrial and logistics service beneath and beyond the northern mountain system. Korvin Varga administers operations; Eldar Garamov retains ultimate sovereign authority.</p>
       <div class="dr-note">91,200 km² is the cumulative network-equivalent across five strata, not a continuous open cavern or new surface territory. No surface entrance is registered inside the Domain. Widow’s Notch remains sealed.</div>
     </section>
     <section class="dr-panel" data-testid="deep-reach-court-presence" aria-label="Court and figures present">
@@ -135,14 +135,14 @@ export function renderDeepReachDrawerHTML(sim) {
       <div class="dr-identity" data-testid="korvin-varga-portrait">
         <div class="dr-portrait">${korvinPortrait}</div>
         <div class="dr-identity-copy">
-          <div class="dr-kicker">Operational ruler · Accountable to the Sovereign</div>
+          <div class="dr-kicker">Subsurface steward · Accountable to the Sovereign</div>
           <h3>Korvin Varga — “The Frost-Ledger”</h3>
-          <p class="dr-sub">Age 49 at campaign opening · Former Ironvale Chief Sub-Surface Cartographer · Operational ruler of the Deep Reach.</p>
+          <p class="dr-sub">Age 49 at campaign opening · Former Ironvale Chief Sub-Surface Cartographer · Subsurface steward of the Deep Reach.</p>
           <p class="dr-sub">He administers the network; Eldar Garamov retains ultimate sovereign authority.</p>
         </div>
       </div>
       <div class="dr-two">
-        <div class="dr-item"><b>Authority</b><p>Eldar Garamov → Korvin Varga → Five Measures → Sector Wardens → criminal houses and work organizations. Korvin cannot command the Black Banner, Domain forces or sovereign institutions.</p></div>
+        <div class="dr-item"><b>Authority</b><p>Eldar Garamov → Korvin Varga → Five Measures → Sector Wardens → engineering, survey, waterworks and contract crews. Korvin cannot command the Black Banner, Domain forces or sovereign institutions.</p></div>
         <div class="dr-item"><b>Doctrine</b><p>Records before claims; verified routes before movement; finite reserves before promises. Korvin has the most complete modern survey, not a complete map.</p></div>
       </div>
       <div class="dr-grid">
@@ -177,9 +177,9 @@ export function renderDeepReachDrawerHTML(sim) {
       <section class="dr-panel"><h3>The Five Measures</h3>${measures}</section>
     </div>
     <section class="dr-panel">
-      <h3>Criminal and Work Organizations</h3>
-      <div class="dr-two">${castes}</div>
-      <p class="dr-note">Eldar’s sovereign conditions prohibit trafficking, child exploitation, attacks on innocent Domain civilians, unlawful seizure of lawful property and destruction of essential civilian water, grain or medical infrastructure. Coercive labor and disputed debt records are subject to audit; Korvin is accountable for abuses committed under his administration.</p>
+      <h3>Work Organizations and Safety</h3>
+      <div class="dr-two">${workOrganizations}</div>
+      <p class="dr-note">All work is governed by recorded service terms, transparent compensation, age-appropriate labour protections, safe-work inspections and a documented grievance route. The Five Measures preserve original records and report accidents, disputed pay and unsafe orders for review. Korvin is accountable for the conduct of the service under his administration.</p>
     </section>
     <section class="dr-panel">
       <h3>Internal Mineral Ledger</h3>
