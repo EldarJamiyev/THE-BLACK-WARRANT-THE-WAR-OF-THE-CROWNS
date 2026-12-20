@@ -174,7 +174,9 @@ function renderDossierBiographicalRecord(biography, lifeChronology) {
   }
   const chronology = Array.isArray(lifeChronology) ? lifeChronology : (Array.isArray(record?.chronology) ? record.chronology : []);
   if (chronology.length) {
-    sections.push('<div class="intel-subhead">Age-Anchored Life Chronology</div><div class="dossier-life-chronology">'
+    sections.push('<div class="intel-subhead">Age-Anchored Life Chronology</div>'
+      + '<p class="intel-note">Chronology preserves the age markers and ordering present in the source record. It does not infer calendar birth dates, exact years or undated events, and it does not create new canon.</p>'
+      + '<div class="dossier-life-chronology">'
       + chronology.map(item => '<article class="intel-row-item" data-timeline-age="' + esc(item.age ?? '') + '">'
         + '<div class="intel-row-title"><strong>' + esc(item.age != null ? 'Age ' + item.age : 'Undated') + ' · ' + esc(item.title || item.label || 'Life event') + '</strong></div>'
         + '<div class="intel-row-sub">' + esc(item.record || item.summary || item.description || '') + '</div></article>').join('')
