@@ -258,31 +258,6 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
               </div>
             ` : ''}
 
-            ${dossier.literaryProfile ? `
-              <div class="dossier-literary-guidance" data-testid="dossier-literary-profile" style="margin:10px 0;padding:10px;border-left:2px solid var(--gold);background:rgba(0,0,0,.035)">
-                <div class="intel-subhead">Narrative Identity &amp; Independent Aims</div>
-                <p class="intel-note">${esc(dossier.literaryProfile.narrativeFunction)}</p>
-                <div class="intel-meta-line"><strong>Central tensions</strong></div>
-                <ul class="dossier-literary-list">
-                  ${(dossier.literaryProfile.centralTensions || []).map(item => `<li>${esc(item)}</li>`).join('')}
-                </ul>
-                <div class="intel-meta-line"><strong>Independent aims</strong></div>
-                <ul class="dossier-literary-list">
-                  ${(dossier.literaryProfile.independentAims || []).map(item => `<li>${esc(item)}</li>`).join('')}
-                </ul>
-                ${dossier.literaryProfile.dramaticQuestions?.length ? `
-                  <div class="intel-meta-line"><strong>Questions that define this character</strong></div>
-                  <ul class="dossier-literary-list">
-                    ${dossier.literaryProfile.dramaticQuestions.map(item => `<li>${esc(item)}</li>`).join('')}
-                  </ul>
-                ` : ''}
-                ${dossier.literaryProfile.expandedJourney?.dossierSummary ? `
-                  <div class="intel-meta-line"><strong>Journey focus</strong></div>
-                  <p class="intel-note">${esc(dossier.literaryProfile.expandedJourney.dossierSummary)}</p>
-                ` : ''}
-              </div>
-            ` : ''}
-
             ${renderDossierLiteraryExpansion(dossier.literaryProfile)}
             ${renderDossierBiographicalRecord(dossier.biography, dossier.lifeChronology)}
 
@@ -480,7 +455,8 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
             ` : `<div class="intel-empty">${esc(dossier.politicalStanding?.reason || 'No registered noble house or institutional charter on file.')}</div>`}
           </div>
 
-          ${dossier.id === 'eldar_garamov' ? `
+          ${(dossier.id === 'eldar_garamov' || dossier.traumasAndScars || dossier.featsAndMilestones || dossier.characterMatrix || dossier.favouriteLocations || dossier.valuedPeople || dossier.enemiesAndRivals || dossier.mealsAndDrinks || dossier.animals || dossier.weaponsAndCombat) ? `
+            ${dossier.id === 'eldar_garamov' ? `
             <div class="dossier-section" data-testid="dossier-companions">
               <h3>Sworn War-Mount &amp; Hound Companion</h3>
               <div class="dossier-companions-grid">
@@ -498,6 +474,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                 `).join('')}
               </div>
             </div>
+            ` : ''}
 
             ${dossier.traumasAndScars ? `
               <div class="dossier-section" data-testid="dossier-traumas-scars">
