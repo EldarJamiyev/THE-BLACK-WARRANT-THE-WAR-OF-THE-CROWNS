@@ -654,6 +654,9 @@ export function solemnizeTwoHearthsMarriage(simOrState, { candidateId = 'mirelle
   const articles = ensureTwoHearthsState(dyn);
   if (candidateId !== 'mirelle_ashcombe' || articles.status !== 'ratified') return { ok: false, message: 'The Articles must be ratified before a wedding can be solemnized.' };
   if (articles.consent.aliya_jamiyeva.status !== 'granted' || articles.consent.mirelle_ashcombe.status !== 'granted') return { ok: false, message: 'Both women’s recorded consent is required.' };
+  if (!['recognized', 'not_recognized', 'no_jurisdiction'].includes(articles.churchRecognition?.status)) {
+    return { ok: false, message: 'The Church of the First Light recognition question remains unresolved. The wedding cannot be recorded until its competent authority issues an outcome.' };
+  }
   const finalContract = dyn.marriageContracts?.find(contract => contract.candidateId === candidateId && contract.status === 'ratified');
   if (!finalContract || !['eldar_garamov', 'aliya_jamiyeva', 'mirelle_ashcombe'].every(id => finalContract.signatures?.[id] === true)) {
     return { ok: false, message: 'A final adult contract with separate Eldar, Aliya and Mirelle signatures is required first.' };
