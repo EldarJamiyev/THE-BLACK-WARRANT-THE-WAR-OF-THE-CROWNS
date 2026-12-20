@@ -489,7 +489,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
       <div class="drawer-section" data-testid="two-hearths-articles-panel">
         <h3>Articles of the Two Hearths — Proposed Second Marriage</h3>
         <div class="kv-row"><span>Legal Status</span><strong style="color:${articles.status === 'solemnized' ? 'var(--emerald)' : articles.status === 'declined' ? '#d98a6c' : 'var(--gold-bright)'}">${esc(articleStatus)}</strong></div>
-        <p style="margin:4px 0 8px;font-size:11px;color:var(--ink-muted)">Mirelle remains Warden of Blackfen. This route cannot reduce Aliya’s Standing Regency Writ, change Serella’s heir status, or transfer Blackfen jurisdiction. No consent, dowry or wedding is presumed.</p>
+        <p style="margin:4px 0 8px;font-size:11px;color:var(--ink-muted)">Mirelle remains Warden of Blackfen. This route cannot reduce Aliya’s Standing Regency Writ, change Serella’s heir status, or transfer Blackfen jurisdiction. Each woman must answer privately in her own Parley; the player cannot record consent on her behalf.</p>
         ${necessityMarkup}
         <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
           ${[
@@ -500,7 +500,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             const locked = ['declined','ratified','solemnized'].includes(articles.status);
             const canRespond = articles.stateNecessity?.established && consent.status === 'pending' && !locked;
             const responseButtons = canRespond
-              ? '<button type="button" class="cmd-btn gold" data-action="record-two-hearths-consent" data-person="' + person.id + '" data-granted="true">Record Consent</button><button type="button" class="cmd-btn" data-action="record-two-hearths-consent" data-person="' + person.id + '" data-granted="false">Decline</button>'
+              ? '<button type="button" class="cmd-btn gold" data-action="ask-two-hearths-consent" data-person="' + person.id + '">Ask in Private Parley</button>'
               : '';
             return '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px"><span style="flex:1;min-width:180px;font-size:11px">' + esc(person.label) + '</span><strong style="font-size:10px;color:' + (consent.status === 'granted' ? 'var(--emerald)' : consent.status === 'declined' ? '#d98a6c' : 'var(--gold-bright)') + '">' + esc(String(consent.status || 'pending').toUpperCase()) + '</strong>' + responseButtons + '</div>';
           }).join('')}
