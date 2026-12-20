@@ -696,8 +696,10 @@ a:focus-visible {
 }
 
 .artisan-court-card {
-  display: flex;
-  flex-direction: column;
+  /* Every court figure uses the sovereign's portrait-first composition. */
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   background: linear-gradient(180deg, #2a2017 0%, #19130d 100%);
   border: 1.5px solid rgba(196, 155, 78, 0.42);
   border-radius: 5px;
@@ -707,10 +709,12 @@ a:focus-visible {
 
 .artisan-court-portrait {
   position: relative;
-  height: 112px;
+  grid-row: 1 / span 2;
+  height: 122px;
+  min-height: 122px;
   background: #120e0a;
   overflow: hidden;
-  border-bottom: 1px solid rgba(196, 155, 78, 0.34);
+  border-right: 1px solid rgba(196, 155, 78, 0.34);
 }
 
 .artisan-court-band-head {
@@ -790,9 +794,9 @@ a:focus-visible {
 }
 
 .artisan-court-meta {
-  padding: 6px 7px 5px;
-  text-align: center;
-  flex: 1;
+  padding: 6px 8px 5px;
+  text-align: left;
+  align-self: center;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -800,7 +804,7 @@ a:focus-visible {
 .artisan-court-meta strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--gold-bright);
   line-height: 1.2;
 }
@@ -814,6 +818,7 @@ a:focus-visible {
 }
 
 .artisan-court-actions {
+  grid-column: 2;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
@@ -2937,15 +2942,6 @@ a:focus-visible {
 .artisan-court-section-body { padding:2px 5px 6px; min-width:0; }
 .artisan-court-subgroup { margin:2px 0 5px; }
 .artisan-court-office-label { color:#c9af79 !important; }
-.artisan-court-card.is-sovereign { display:grid; grid-template-columns:86px minmax(0,1fr); grid-template-rows:1fr auto; }
-.artisan-court-card.is-sovereign .artisan-court-portrait { grid-row:1 / span 2; height:122px; border-right:1px solid rgba(196,155,78,.34); }
-.artisan-court-card.is-sovereign .artisan-court-meta { text-align:left; align-self:center; }
-.artisan-court-card.is-sovereign .artisan-court-meta strong { font-size:13px; }
-.artisan-court-card.is-sovereign .artisan-court-actions { grid-column:2; }
-.artisan-court-card.is-compact-seat { max-width:330px; display:grid; grid-template-columns:66px minmax(0,1fr); }
-.artisan-court-card.is-compact-seat .artisan-court-portrait { height:88px; grid-row:span 2; }
-.artisan-court-card.is-compact-seat .artisan-court-meta { text-align:left; }
-.artisan-court-card.is-compact-seat .artisan-court-actions { grid-column:2; }
 .artisan-court-presence [hidden], .artisan-court-section[hidden],
 .artisan-court-subgroup[hidden], .artisan-court-social-group[hidden],
 .artisan-court-storycard-only[hidden], .artisan-court-card[hidden] { display:none !important; }
