@@ -19,6 +19,7 @@ import {
 } from '../game/ui-modals.js';
 import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
 import { renderLeftRailHTML } from '../game/ui-chrome.js';
+import { renderCourtPresenceHTML } from '../game/ui/court-presence.js';
 import { CANON_SETTLEMENTS, EXTENDED_CHARACTER_PORTRAITS, formatArtUrl, getCharacterPortraitMarkup, resolveCharacterIllustratedArt } from '../game/canon-data.js';
 import { ALL_COGNITIVE_NPCS, isDeceasedHistoricalCharacter } from '../game/npc-dossiers.js';
 import { GameSimulation } from '../game/engine-core.js';
@@ -374,7 +375,7 @@ test('Phase 6.16: Vellum status and metadata colours meet WCAG AA contrast on bo
 });
 
 
-test('Phase 6.17: Shared settlement and Deep Reach court cards avoid compressed columns', () => {
+test('Phase 6.17: Every settlement court figure uses the same portrait-first sovereign card layout', () => {
   const css = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
   const ruleBody = (selector) => {
     const marker = String.fromCharCode(10) + selector + ' {';
@@ -386,37 +387,65 @@ test('Phase 6.17: Shared settlement and Deep Reach court cards avoid compressed 
     return css.slice(open + 1, close);
   };
 
-  assert.ok(ruleBody('.artisan-hub-court').includes('min-width: 0;'));
+  const card = ruleBody('.artisan-court-card');
+  assert.ok(card.includes('display: grid;'));
+  assert.ok(card.includes('grid-template-columns: 86px minmax(0, 1fr);'));
+  assert.ok(card.includes('grid-template-rows: 1fr auto;'));
 
-  const grid = ruleBody('.artisan-court-grid');
-  assert.ok(
-    grid.includes('grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));'),
-    'Court cards must stack until each card has enough width for its portrait and copy'
-  );
-  assert.ok(grid.includes('width: 100%;'));
-  assert.ok(grid.includes('min-width: 0;'));
-
-  const gridItem = ruleBody('.artisan-court-grid > *');
-  assert.ok(gridItem.includes('min-width: 0;'), 'Settlement and Deep Reach card roots must not impose min-content width');
-  assert.ok(gridItem.includes('box-sizing: border-box;'));
+  const portrait = ruleBody('.artisan-court-portrait');
+  assert.ok(portrait.includes('grid-row: 1 / span 2;'));
+  assert.ok(portrait.includes('height: 122px;'));
+  assert.ok(portrait.includes('min-height: 122px;'));
+  assert.ok(portrait.includes('border-right: 1px solid'));
 
   const meta = ruleBody('.artisan-court-meta');
+  assert.ok(meta.includes('text-align: left;'));
+  assert.ok(meta.includes('align-self: center;'));
   assert.ok(meta.includes('min-width: 0;'));
-  assert.ok(meta.includes('overflow-wrap: anywhere;'), 'Long names and offices must wrap rather than force a card wider');
 
   const actions = ruleBody('.artisan-court-actions');
+  assert.ok(actions.includes('grid-column: 2;'));
   assert.ok(actions.includes('grid-template-columns: repeat(2, minmax(0, 1fr));'));
-  assert.ok(actions.includes('min-width: 0;'));
-  const actionButton = ruleBody('.artisan-court-actions .cmd-btn');
-  assert.ok(actionButton.includes('min-width: 0;'));
-  assert.ok(actionButton.includes('white-space: normal;'));
 
+  assert.doesNotMatch(
+    css,
+    /\.artisan-court-card\.is-compact-seat\s*\{/,
+    'Compact-seat figures must not receive a smaller 66px portrait override'
+  );
+
+  const characterFor = (id, flags = {}) => {
+    const character = ALL_COGNITIVE_NPCS.find(entry => entry.id === id);
+    assert.ok(character, 'Expected character exists in the canonical roster: ' + id);
+    return { ...character, presenceStatus: 'present', presenceLabel: 'Present', ...flags };
+  };
+  const people = [
+    characterFor('eldar_garamov', { courtIsHero: true }),
+    characterFor('aliya_jamiyeva'),
+    characterFor('halric_sorne', { courtIsCompact: true })
+  ];
+  const html = renderCourtPresenceHTML({
+    courtSections: [{
+      id: 'portrait-layout-regression',
+      category: 'state-law',
+      title: 'Portrait Layout Regression',
+      count: people.length,
+      defaultOpen: true,
+      subgroups: [{ id: 'all-variants', title: 'All Card Variants', people }]
+    }]
+  }, { variant: 'settlement-hub', locationName: 'Layout Test' });
+
+  assert.equal((html.match(/class="artisan-court-card/g) || []).length, 3);
+  assert.match(html, /class="artisan-court-card is-sovereign"[^>]*data-character-id="eldar_garamov"/);
+  assert.match(html, /class="artisan-court-card"[^>]*data-character-id="aliya_jamiyeva"/);
+  assert.match(html, /class="artisan-court-card is-compact-seat"[^>]*data-character-id="halric_sorne"/);
+
+  const deepReach = fs.readFileSync(path.join(ROOT, 'game', 'ui', 'deep-reach-drawer.js'), 'utf8');
   assert.ok(
-    css.includes('.artisan-court-card.is-sovereign { display:grid; grid-template-columns:86px minmax(0,1fr);'),
-    'The sovereign portrait rail must retain its established 86px size'
+    deepReach.includes('.dr-presence-card{display:grid;grid-template-columns:86px minmax(0,1fr)'),
+    'Deep Reach character cards must use the same portrait rail width'
   );
   assert.ok(
-    css.includes('.artisan-court-card.is-compact-seat { max-width:330px; display:grid; grid-template-columns:66px minmax(0,1fr);'),
-    'Compact institutional portrait rails must retain their established 66px size'
+    deepReach.includes('.dr-presence-portrait{width:86px;height:122px'),
+    'Deep Reach character portraits must use the same portrait dimensions'
   );
 });
