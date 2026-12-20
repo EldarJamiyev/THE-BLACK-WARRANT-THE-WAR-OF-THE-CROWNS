@@ -87,7 +87,7 @@ export const DEEP_REACH_FIVE_MEASURES = Object.freeze([
   { id: 'fifth_measure', title: 'The Fifth Measure', remit: 'Site safety, lawful facility access, emergency response and reviewable protection procedures.' }
 ]);
 
-export const DEEP_REACH_CASTES = Object.freeze([
+export const DEEP_REACH_WORK_ORGANIZATIONS = Object.freeze([
   { id: 'ledgerhouse', name: 'The Ledgerhouse', function: 'Financial records, verified obligations, cargo accounts and institutional archives.' },
   { id: 'hooded_pilots', name: 'The Hooded Pilots', function: 'Compartmentalized navigators; each holds only the routes required for their assigned sector.' },
   { id: 'canary_companies', name: 'The Canary Companies', function: 'Environmental monitors trained to identify dangerous changes in air, water and structural conditions.' },
@@ -97,6 +97,9 @@ export const DEEP_REACH_CASTES = Object.freeze([
   { id: 'iron_hands', name: 'The Iron Hands', function: 'Lawful facility protection, safety enforcement and emergency access control under Korvin’s delegated operating orders.' },
   { id: 'wage_crews', name: 'The Contract Crews', function: 'Skilled and general work teams engaged under recorded terms, transparent compensation, safe-work requirements and reviewable grievance procedures.' }
 ]);
+
+// Backward-compatible export alias; these records are work organizations, not castes.
+export const DEEP_REACH_CASTES = DEEP_REACH_WORK_ORGANIZATIONS;
 
 export const DEEP_REACH_COMMODITIES = Object.freeze([
   { id: 'uncut_rubies', name: 'Uncut Rubies', source: 'corundum', unit: 'kg', reserveKg: 2_400, dailyOutputKg: 0.32, priceSMPerKg: 190 },
