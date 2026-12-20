@@ -1681,13 +1681,16 @@ test('32a. Dossier History & Chronicle renders full source records and navigable
   assert.ok(html.includes('data-chapter="'));
 });
 
-test('32. Complete Book I Integration (18 Chapters, 6 Parts, Appendices I & II Survey Totals, AI Recall & Chronicle Export)', () => {
+test('32. Complete Book I Integration (19 Entries: 18 Numbered Chapters + 1 Interlude, 6 Parts, Appendices I & II Survey Totals, AI Recall & Chronicle Export)', () => {
   const stats = getChronicleBookStats();
   assert.equal(CHRONICLE_BOOK_PARTS.length, 6);
-  assert.equal(CHRONICLE_BOOK_CHAPTERS.length, 18);
-  assert.equal(stats.chapters, 18);
+  assert.equal(CHRONICLE_BOOK_CHAPTERS.length, 19);
+  assert.equal(stats.chapters, 19);
+  assert.equal(CHRONICLE_BOOK_CHAPTERS[11].id, 'ch_11a');
+  assert.equal(CHRONICLE_BOOK_CHAPTERS[11].number, 11.5);
+  assert.equal(CHRONICLE_BOOK_CHAPTERS[12].number, 12);
   assert.equal(stats.parts, 6);
-  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 19); // five pair-history and four pre-Aldric milestones
+  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 20); // five Toğrul–Kael pair-history milestones, four pre-Aldric milestones and the Red Thaw
   for (const id of ['ms_two_queens_under_one_roof', 'ms_unbent_lion_account', 'ms_frostgate_armed_peace', 'ms_road_without_consent']) {
     assert.ok(HISTORICAL_MILESTONES_CODEX.some(milestone => milestone.id === id), `Missing historical milestone ${id}`);
   }

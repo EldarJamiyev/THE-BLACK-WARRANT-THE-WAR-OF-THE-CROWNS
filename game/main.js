@@ -57,6 +57,7 @@ import { WORLD_WIDTH, WORLD_HEIGHT } from './world-scale-manifest.js';
 import { TacticalBattleEngine, BATTLE_W, BATTLE_H } from './tactical-battle.js';
 import { RoleplayEngine } from './roleplay-engine.js';
 import { storyCardBridge } from './story-card-bridge.js';
+import { CHRONICLE_BOOK_CHAPTERS } from './chronicle-book.js';
 import {
   LEFT_DRAWERS,
   BOTTOM_DOCK,
@@ -2736,7 +2737,10 @@ class BlackWarrantApp {
         this.renderActiveBookReader();
       } else if (action === 'book-chapter') {
         audio.playClick();
-        this.bookReaderState.chapterNum = Math.max(1, Math.min(18, Number(actEl.dataset.chapter) || 1));
+        const requestedChapter = Number(actEl.dataset.chapter);
+        if (CHRONICLE_BOOK_CHAPTERS.some(chapter => chapter.number === requestedChapter)) {
+          this.bookReaderState.chapterNum = requestedChapter;
+        }
         this.renderActiveBookReader();
       } else if (action === 'book-part-filter') {
         audio.playClick();
@@ -2745,7 +2749,9 @@ class BlackWarrantApp {
       } else if (action === 'book-prev-next') {
         audio.playClick();
         const dir = Number(actEl.dataset.dir) || 0;
-        this.bookReaderState.chapterNum = Math.max(1, Math.min(18, (this.bookReaderState.chapterNum || 1) + dir));
+        const currentIndex = Math.max(0, CHRONICLE_BOOK_CHAPTERS.findIndex(chapter => chapter.number === this.bookReaderState.chapterNum));
+        const nextIndex = Math.max(0, Math.min(CHRONICLE_BOOK_CHAPTERS.length - 1, currentIndex + dir));
+        this.bookReaderState.chapterNum = CHRONICLE_BOOK_CHAPTERS[nextIndex]?.number ?? 1;
         this.renderActiveBookReader();
       } else if (action === 'ending-continue-sandbox') {
         audio.playClick();
