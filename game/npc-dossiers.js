@@ -4,7 +4,7 @@ import { BLACKTHORNE_HOUSEHOLD_VOICE_PROFILES, BLACKTHORNE_HOUSEHOLD_NAMED_SCHED
 import { BLACKTHORNE_COURT_VOICE_PROFILES, BLACKTHORNE_COURT_CONFLICTING_OBLIGATIONS, BLACKTHORNE_COURT_NAMED_CHARACTER_SCHEDULES, EVELYNE_MARCELL_STORYCARD_ONLY } from './blackthorne-court-cast.js';
 
 /**
- * Module 5.1B: Authoritative 137-Character Cognitive Identity & Capability Registry
+ * Module 5.1B: Authoritative 138-Character Cognitive Identity & Capability Registry
  * Unifies all 125 Canonical Characters + 12 Regional Leaders (137 total, zero overlap),
  * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
  * rivalries, secrets, and hourly district schedules.
