@@ -225,3 +225,8 @@ The six views are distinct interpretations of ordinary court life, not omniscien
 ## Pre-Aldric historical and political cycle — XXXV
 
 [**XXXV — The Years of the Fractured Crown**](./35-the-years-of-the-fractured-crown.md) is a supplementary historical register for the years before King Aldric III's final breath. It integrates the palace rivalries, Three Lanterns record dispute, Frostgate armed peace, road-mandate tension, protected intelligence trail, River Marches food crisis and the already-established Widow's Notch and Greybridge events. It is explicitly separate from post-death playable campaign outcomes and from the completed 10,001-word viewpoint register. Exact dates remain unassigned where the authoritative sources do not place them.
+
+
+## Eldar combat history and duel evidence
+
+The [Eldar Garamov Combat and Duel Evidence Dossier](../../../docs/ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md) distinguishes the established Duel of the Seven Captains from the separate Widow's Notch battle and Greybridge supply operation. It keeps opponent identities, duel details and costs open where the canon does not provide them; draft NPC reactions are explicitly non-historical dialogue options.
