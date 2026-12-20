@@ -144,13 +144,16 @@ test('Officers, Counsel & Wardens displays all new figures and the Ladies remain
   assert.equal(presence.totalPresentCount, 39);
 
   const html = renderSettlementHubHTML(keep, 'lords_hall', sim);
-  const socialGroup = html.match(/<section class="artisan-court-social-group" data-social-group-id="blackthorne_keep_ladies">([\\s\\S]*?)<\\/section>/);
-  assert.ok(socialGroup, 'the Ladies must render inside their own social-circle section');
+  const socialGroupStart = html.indexOf('<section class="artisan-court-social-group" data-social-group-id="blackthorne_keep_ladies">');
+  assert.notEqual(socialGroupStart, -1, 'the Ladies must render inside their own social-circle section');
+  const socialGroupEnd = html.indexOf('</section>', socialGroupStart);
+  assert.ok(socialGroupEnd > socialGroupStart, 'the social-circle section must close cleanly');
+  const socialGroup = html.slice(socialGroupStart, socialGroupEnd);
   for (const id of ['beatrice_fenwick', 'nella_reed', 'ysoria_vale']) {
-    assert.match(socialGroup[1], new RegExp(`data-character-id="${id}"`), `${id} must have an individual card in the group`);
-    assert.match(socialGroup[1], new RegExp(`data-action="open-dossier" data-id="${id}"`), `${id} must retain an individual dossier action`);
+    assert.match(socialGroup, new RegExp('data-character-id="' + id + '"'), id + ' must have an individual card in the group');
+    assert.match(socialGroup, new RegExp('data-action="open-dossier" data-id="' + id + '"'), id + ' must retain an individual dossier action');
   }
-  assert.doesNotMatch(socialGroup[1], /data-character-id="eveline_rosenthal"/, 'unrelated officers must not be absorbed into the Ladies circle');
+  assert.doesNotMatch(socialGroup, /data-character-id="eveline_rosenthal"/, 'unrelated officers must not be absorbed into the Ladies circle');
 });
 
 test('new directed relationships preserve sovereign and existing institutional authority', () => {
