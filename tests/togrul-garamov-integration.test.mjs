@@ -44,7 +44,7 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.equal(artManifest.characters['togrul-garamov-the-black-thorn'].path, TOGRUL_GARAMOV_PORTRAIT);
   assert.equal(artManifest.totals.originalArtworks, 240);
   assert.equal(artManifest.totals.supplementalCharacterProfilePortraits, 13);
-  assert.equal(artManifest.totals.jpg, 254);
+  assert.equal(artManifest.totals.jpg, 254 + Object.keys(artManifest.additionalCharacterPortraits || {}).length);
   assert.equal(artManifest.totals.characters, 108);
   assert.equal(artManifest.characters['eldar-garamov'].path, ART_ASSETS.characters.eldar);
   assert.deepEqual(artManifest.characters['eldar-garamov'].alternatePaths, ['assets/art/characters/eldar-garamov.jpg']);

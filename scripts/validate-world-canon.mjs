@@ -224,11 +224,16 @@ const supplementalCharacterPortraits = Object.values(artManifest.supplementalCha
 if (supplementalCharacterPortraits.length !== 13) {
   fail(`Expected 13 separately catalogued supplemental character JPG portraits; found ${supplementalCharacterPortraits.length}`);
 }
-for (const portrait of supplementalCharacterPortraits) {
+const additionalCharacterPortraits = Object.values(artManifest.additionalCharacterPortraits || {});
+if (additionalCharacterPortraits.length !== (artManifest.totals?.additionalCharacterPortraits || 0)) {
+  fail('Additional character portrait count does not match the artwork manifest totals.');
+}
+for (const portrait of [...supplementalCharacterPortraits, ...additionalCharacterPortraits]) {
   if (!portrait.title || !/\.jpe?g$/i.test(portrait.path || "")) {
     fail("Invalid supplemental character profile portrait entry: " + JSON.stringify(portrait));
   }
   if (!fs.existsSync(portrait.path)) fail("Missing supplemental character profile portrait: " + portrait.path);
+  if (manifestPaths.has(portrait.path)) fail("Duplicate supplemental character profile portrait: " + portrait.path);
   manifestPaths.add(portrait.path);
 }
 for (const dir of ["assets/art/characters", "assets/art/locations", "assets/art/factions"]) {

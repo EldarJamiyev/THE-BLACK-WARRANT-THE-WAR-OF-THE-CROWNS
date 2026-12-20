@@ -965,9 +965,11 @@ test('23. Unified 13-Polity Registry, 1,025-Card Reconciliation & Bidirectional 
     ...Object.values(LOCATION_112_ART_ASSETS),
     ...Object.values(artworkManifest.characters || {}).flatMap(entry => [entry.path, ...(entry.alternatePaths || [])]),
     ...Object.values(artworkManifest.locations || {}).flatMap(entry => [entry.path, ...(entry.alternatePaths || [])]),
-    ...Object.values(artworkManifest.factions || {}).flatMap(entry => [entry.path, ...(entry.alternatePaths || [])])
+    ...Object.values(artworkManifest.factions || {}).flatMap(entry => [entry.path, ...(entry.alternatePaths || [])]),
+    ...Object.values(artworkManifest.supplementalCharacterPortraits || {}).map(entry => entry.path),
+    ...Object.values(artworkManifest.additionalCharacterPortraits || {}).map(entry => entry.path)
   ]);
-  assert.equal(diskImgs.length, 254, 'All 240 protected originals, 13 supplemental character portraits, and one declared alternate portrait are consolidated inside assets/art/{characters,locations,factions}');
+  assert.equal(diskImgs.length, 254 + Object.keys(artworkManifest.additionalCharacterPortraits || {}).length, 'Protected originals and separately catalogued portraits must be accounted for');
   for (const dp of diskImgs) {
     assert.ok(allMappedPaths.has(dp), `Unused or unreferenced artwork on disk: ${dp}`);
   }
