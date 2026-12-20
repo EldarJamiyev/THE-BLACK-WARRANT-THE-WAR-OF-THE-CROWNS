@@ -153,6 +153,45 @@ function renderLocationNarrative(loc) {
   if (movement.length) paragraphs.push('The site’s wider role is shaped by ' + movement.join('; ') + '. These links indicate recorded connections, not guaranteed safe passage or unlimited carrying capacity.');
   else paragraphs.push('No connected road, named route network or active trade corridor is presently attached to this site in the selected survey.');
   if (loc.isOccupied) paragraphs.push('The location is currently occupied by ' + (loc.occupierPolityName || 'a recorded occupying authority') + ', while its legal owner remains ' + loc.polityName + '. Occupation is distinct from ratified annexation.');
+  const houses = (loc.seatedHouses || []).map(house => house.name + (house.headName ? ' under ' + house.headName : ''));
+  const institutions = (loc.localInstitutions || []).map(item => item.name + ' (' + item.role + ')');
+  const people = (loc.presentCharacters || []).map(person => person.name + (person.title ? ', ' + person.title : ''));
+  const groups = (loc.socialGroups || []).map(group => group.name);
+  if (houses.length || institutions.length || people.length || groups.length) {
+    const localSociety = [];
+    if (houses.length) localSociety.push('seated houses ' + houses.join(', '));
+    if (institutions.length) localSociety.push('institutions ' + institutions.join(', '));
+    if (people.length) localSociety.push('figures currently recorded here ' + people.join(', '));
+    if (groups.length) localSociety.push('community circles ' + groups.join(', '));
+    paragraphs.push('The local human order is represented in the register by ' + localSociety.join('; ')
+      + '. Presence, office and residence are distinct: a person being recorded at a site does not by itself grant jurisdiction or authority.');
+  }
+  const conditions = loc.conditions?.available === false ? null : loc.conditions;
+  if (conditions && conditions.unrest != null) {
+    paragraphs.push('The living conditions ledger records unrest at ' + conditions.unrest + '%, scarcity at ' + conditions.scarcityLevel
+      + '%, garrison readiness at ' + conditions.garrisonReadiness + '% and trade integrity at ' + conditions.tradeIntegrity
+      + '%. The food balance is ' + conditions.foodBalanceT + ' tonnes' + (conditions.underSiege ? ', and the site is under siege' : '')
+      + '. These are live campaign conditions and can change as the simulation advances.');
+  }
+  if (loc.governance) {
+    const gov = loc.governance;
+    const authority = gov.authority?.title || gov.authority?.governorName || '';
+    const civic = [];
+    if (authority) civic.push('local authority ' + authority);
+    if (gov.authority?.governorName) civic.push('steward ' + gov.authority.governorName);
+    if (gov.authority?.compliancePct != null) civic.push('compliance ' + gov.authority.compliancePct + '%');
+    if (gov.localEconomy?.outputEfficiencyPct != null) civic.push('output efficiency ' + gov.localEconomy.outputEfficiencyPct + '%');
+    if (civic.length) paragraphs.push('The civic administration record identifies ' + civic.join(', ') + '. Its institutions and active pressures are shown in the governance register below.');
+    if (gov.activeCrises?.length) paragraphs.push('The current civic ledger lists ' + gov.activeCrises.length + ' active crisis record(s): ' + gov.activeCrises.map(crisis => crisis.title).join('; ') + '.');
+  }
+  if (loc.locationFeatures?.length) {
+    paragraphs.push('The gazetteer attaches ' + loc.locationFeatures.length + ' separately named interior or special feature(s) to this site. Their specific uses, restrictions and access rules are recorded below; they inherit the parent settlement and are not separate map settlements.');
+  }
+  if (loc.linkedEvents?.length) {
+    paragraphs.push('The campaign chronicle currently links ' + loc.linkedEvents.length + ' event record(s) to this place, including: '
+      + loc.linkedEvents.map(event => event.title).filter(Boolean).join('; ') + '. Their dated accounts appear in the chronicle section.');
+  }
+
   if (loc.matchedCards?.length) paragraphs.push('The archive holds ' + loc.matchedCards.length + ' verified Story Card record(s) directly linked to this place; the full entries are reproduced in the historical record below.');
   else if (!loc.isCanonical) paragraphs.push('This is a generated regional holding rather than a separate canonical seat. Its descriptive account is compiled from the current survey and simulation records; no independent founding chronicle is asserted.');
   else paragraphs.push('No separately linked Story Card currently supplies a longer founding or dynastic chronicle for this seat. The dossier preserves that gap rather than inventing founders, dates or events.');
