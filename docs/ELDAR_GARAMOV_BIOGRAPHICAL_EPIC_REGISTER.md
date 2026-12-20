@@ -451,7 +451,7 @@ Paranoia is not a character trait: Eldar's canonical paranoia and cynicism remai
 - The Siege of Frostwall, Culling, Sealed Granary, Boy-Scout case, Shaft Nine, Fever at the Timberline and Confessor of Graveglass remain undated.
 - The Widow's Notch field commanders are recorded under aliases “Veyr” and “Salk”; their legal identities, affiliation and sponsor remain unknown.
 - Aliya's first meeting with Eldar remains open.
-- No direct child or descendant is added; the campaign opening remains at age 32, before Eldar receives physical confirmation of Aldric III's death and before the Great Gathering.
+- Darian Garamov is Eldar’s acknowledged natural son by Eveline Rosenthal; born while Eldar was nineteen and Eveline eighteen, he is thirteen at Campaign Day 1. No automatic succession claim is created; Serella remains the established House heir. The campaign opening remains at age 32, before Eldar receives physical confirmation of Aldric III's death and before the Great Gathering.
 
 ### Production acceptance checks
 
