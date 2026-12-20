@@ -12,6 +12,7 @@ import {
   recordTwoHearthsConsent,
   registerTwoHearthsArticles,
   ratifyTwoHearthsMarriageContract,
+  recordTwoHearthsChurchRecognition,
   solemnizeTwoHearthsMarriage
 } from '../game/dynasty-romance.js';
 import { DARIAN_GARAMOV_TRAINING_PROFILE, recordDarianTrainingSession } from '../game/blackthorne-academy.js';
@@ -320,6 +321,16 @@ test('Dynasty drawer renders live Two Hearths and Darian gameplay controls throu
   }).ok, true);
   html = renderDrawerContent('dynasty', sim);
   assert.match(html, /Church recognition remains unresolved/);
-  assert.match(html, /data-action="open-parley" data-id="aurelian_ix"/, 'Pontiff-King Aurelian IX is the existing authority for Church recognition');
+  assert.match(html, /data-action="ask-two-hearths-church-recognition"/, 'Aurelian IX must issue an explicit Church ruling through Parley');
   assert.doesNotMatch(html, /data-action="solemnize-two-hearths-marriage"/, 'the wedding action remains locked pending an authoritative Church decision');
+  assert.equal(recordTwoHearthsChurchRecognition(sim, 'recognized', 'The Church recognizes the Articles.').ok, false, 'Church recognition cannot be player-entered without the Pontiff-King source');
+  assert.equal(recordTwoHearthsChurchRecognition(sim, 'recognized', 'The Church of the First Light recognizes the Articles of the Two Hearths.', {
+    type: 'private_parley', authority: 'Pontiff-King Aurelian IX', participantId: 'aurelian_ix', decision: 'recognized'
+  }).ok, true);
+  html = renderDrawerContent('dynasty', sim);
+  assert.match(html, /Church ruling recorded: recognized/);
+  assert.match(html, /data-action="solemnize-two-hearths-marriage"/);
+  assert.equal(solemnizeTwoHearthsMarriage(sim).ok, true, 'the separate wedding becomes available only after a sourced ecclesiastical outcome');
+  assert.deepEqual(sim.state.dynasty.spouseIds, ['aliya_jamiyeva', 'mirelle_ashcombe']);
+  assert.equal(sim.state.dynasty.spouseId, 'aliya_jamiyeva', 'Aliya remains the established primary wife');
 });
