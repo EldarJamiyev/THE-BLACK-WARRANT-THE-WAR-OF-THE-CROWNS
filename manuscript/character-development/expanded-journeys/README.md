@@ -220,3 +220,8 @@ The six views are distinct interpretations of ordinary court life, not omniscien
 ## Supplementary champion family histories — Volume XXXIV
 
 [**XXXIV — The Lives Behind the Oaths**](./34-the-lives-behind-the-oaths.md) deepens five existing realm champions whose combat roles and conditional arcs were defined more fully than their private histories: **Mahir Qadren, Khasar Tegin, Dain Orrow, Haakon Greywake and Garran Veld**. The five histories add family formation, formative experiences, private contradictions and more specific professional relationships. Haakon's completed past relationship is explicitly authorial history, not a current affair or runtime relationship. Newly named relatives and former intimates remain literary supporting figures outside the active NPC registry. The volume changes no champion role, force, campaign memory, relationship score, battle or player-controlled outcome. Its author-only histories are routed through the existing supplemental-history pointers, never copied into shared NPC knowledge or dialogue prompts.
+
+
+## Pre-Aldric historical and political cycle — XXXV
+
+[**XXXV — The Years of the Fractured Crown**](./35-the-years-of-the-fractured-crown.md) is a supplementary historical register for the years before King Aldric III's final breath. It integrates the palace rivalries, Three Lanterns record dispute, Frostgate armed peace, road-mandate tension, protected intelligence trail, River Marches food crisis and the already-established Widow's Notch and Greybridge events. It is explicitly separate from post-death playable campaign outcomes and from the completed 10,001-word viewpoint register. Exact dates remain unassigned where the authoritative sources do not place them.
