@@ -52,7 +52,7 @@ function collectDossierManuscriptSources(journey) {
   const seen = new Set();
   const add = (label, path, note = '') => {
     const value = String(path || '').replace(/^\.\//, '');
-    if (!value.startsWith('manuscript/') || !value.endsWith('.md') || value.split('/').some(part => !part || part === '.' || part === '..') || seen.has(value)) return;
+    if (!(value.startsWith('manuscript/') || value.startsWith('docs/')) || !value.endsWith('.md') || value.split('/').some(part => !part || part === '.' || part === '..') || seen.has(value)) return;
     seen.add(value);
     sources.push({ label, path: value, note });
   };
