@@ -82,7 +82,7 @@ export function renderHouseholdAdministrationPanel(sim) {
       '<div class="intel-row-item" data-testid="household-staffing-policy">' +
         '<strong>No one-character-per-occupation rule</strong>' +
         '<div class="intel-row-sub">' + esc(HOUSEHOLD_STAFFING_POLICY.namedCharacterCreation.replaceAll('_', ' ')) + '.</div>' +
-        '<div class="intel-row-sub">Eldar remains married to Aliya; there is no child or direct descendant at Campaign Day 1. Serella remains the established House heir.</div>' +
+        '<div class="intel-row-sub">Eldar remains married to Aliya. Darian Garamov, age thirteen at Campaign Day 1, is his acknowledged natural son by Lady Eveline Rosenthal; acknowledgement does not create an automatic succession claim or displace Serella as the established House heir.</div>' +
       '</div>' +
     '</div>' +
   '</details>';

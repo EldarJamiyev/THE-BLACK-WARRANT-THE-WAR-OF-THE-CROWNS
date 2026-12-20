@@ -3,10 +3,10 @@
  * Entries record accepted player choices; they do not create units, offices or resources.
  */
 const STREAMS = Object.freeze({
-  civic: ['auditedContributionSchedules','provisionalContributionPlans','coerciveRequisitions','seedSafeguards','compensationPlans','appealRoutes','unreviewedContributionOrders'],
-  court: ['customaryClaimsReviewed','temporaryAccessOrders','routeClosureOrders','independentSurveys','witnessHearings','proceduralFindings','reasonedPrecedents','compensationJudgements','emergencyRestrictions'],
-  industry: ['galleryInspections','protectiveClosures','continuedExtractionOrders','repairPrograms','alternativeWorkPlans','productionPressureOrders','safetyCertifications','guildArbitrations','emergencyOutputOrders'],
-  field: ['fieldRollVerifications','limitedRecoveryPlans','alarmEscalations','ncoRotationReviews','returningLineProtocolsPublished','fieldRollAudits','prematureVictoryDispatches']
+  civic: ['auditedContributionSchedules','provisionalContributionPlans','coerciveRequisitions','seedSafeguards','compensationPlans','appealRoutes','unreviewedContributionOrders','accessScheduleReviews','courierHandoverAudits','counterWatchProceduralFindings','dynasticSourceChecks','familyCorrespondenceChecks','householdBoundaryReviews','regencyTriggerExercises','continuityDrillRecordAudits','grainCorridorReconciliations','winterGrainNeedReviews','householdDeliveryNotices'],
+  court: ['customaryClaimsReviewed','temporaryAccessOrders','routeClosureOrders','independentSurveys','witnessHearings','proceduralFindings','reasonedPrecedents','compensationJudgements','emergencyRestrictions','whitebarrowRestitutionReviews','unreviewedRestitutionSchedules','indemnityTaxSeparations','treasuryReceiptReconciliations','commandResponsibilityFindings'],
+  industry: ['galleryInspections','protectiveClosures','continuedExtractionOrders','repairPrograms','alternativeWorkPlans','productionPressureOrders','safetyCertifications','guildArbitrations','emergencyOutputOrders','forgeBatchReconciliations','mineSafetyStopWorkOrders','fuelReceiptVerifications','armourServiceabilityInspections'],
+  field: ['fieldRollVerifications','limitedRecoveryPlans','alarmEscalations','ncoRotationReviews','returningLineProtocolsPublished','fieldRollAudits','prematureVictoryDispatches','surveySheetReconciliations','externalPassageVerifications','pillarLedgerAudits','watchSignalVerifications','watchRelayCrossChecks','frontierRegisterChecks','readiness24hReviews','readiness72hMusters','readiness7dMusters','mountPoolInspections','returningLineRollAudits','academyStandardsReviews','mountedAssessmentReviews','armouryServiceabilityReviews']
 });
 
 export function createInitialGaramovDomainOperations() {

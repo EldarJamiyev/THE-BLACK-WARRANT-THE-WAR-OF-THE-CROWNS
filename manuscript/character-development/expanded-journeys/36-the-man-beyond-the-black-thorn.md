@@ -1,6 +1,7 @@
 # Expanded Character Journey XXXVI — The Man Beyond the Black Thorn
 
 **Character:** Toğrul Garamov — The Black Thorn  
+**Character ID:** `togrul_garamov`  
 **Registry:** `togrul_garamov`  
 **Status:** Approved canon-bounded expansion companion and player-contingent story source.  
 **Purpose:** Deepen Toğrul's ordinary life, psychological consequences, family relationships, independent identity and chosen brotherhood with Ser Kael Draven.  
