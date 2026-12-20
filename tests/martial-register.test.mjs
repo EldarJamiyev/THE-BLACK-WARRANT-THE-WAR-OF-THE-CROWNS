@@ -37,6 +37,8 @@ test('the Valedorn first edition is legally registered, Kerran-authenticated and
   const kerran = CANON_CHARACTERS.find(character => character.id === 'kerran_vale');
   assert.equal(kerran.title, 'The Iron Writ · Chief Registrar and Custody Examiner');
   assert.match(kerran.publicStance, /authenticates the custody and publication/i);
+  assert.doesNotMatch(kerran.biography.currentSituation, /The Greatest 11 Duelists in the World/);
+  assert.ok(kerran.lifeChronology.every(entry => !String(entry.event || '').includes('The Greatest 11 Duelists in the World')));
   assert.match(VOICE_PROFILES.kerran_vale.openerLine, /does not make me the judge of a duel/i);
   assert.match(VOICE_PROFILES.kerran_vale.redLines, /adjudicate a duel/i);
 });
