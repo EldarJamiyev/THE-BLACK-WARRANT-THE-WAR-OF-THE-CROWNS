@@ -8,6 +8,18 @@ import { SOCIAL_EVENT_SEEDS } from './authored-events/social.js';
 import { DYNASTIC_EVENT_SEEDS } from './authored-events/dynastic.js';
 import { PERSONAL_EVENT_SEEDS } from './authored-events/personal.js';
 import { GARAMOV_FOUR_SOCIAL_EVENT_SEEDS, GARAMOV_FOUR_POLITICAL_EVENT_SEEDS, GARAMOV_FOUR_ECONOMIC_EVENT_SEEDS, GARAMOV_FOUR_MILITARY_EVENT_SEEDS } from './authored-events/garamov-four.js';
+import {
+  WHITEBARROW_PROCEEDINGS_SEEDS,
+  FROST_LEDGER_SURVEY_SEEDS,
+  FRONTIER_WATCH_VERIFICATION_SEEDS,
+  COURIER_ACCESS_REVIEW_SEEDS,
+  DYNASTIC_REGISTER_FAMILY_SEEDS,
+  REGENCY_CONTINUITY_DRILL_SEEDS,
+  BLACK_BANNER_READINESS_GATES_SEEDS,
+  BLACKTHORNE_ACADEMY_QUALIFICATION_SEEDS,
+  IRONVEIN_ARMOUR_CHAIN_SEEDS,
+  GREYBRIDGE_WINTER_GRAIN_SEEDS
+} from './authored-events/garamov-domain-integration.js';
 import { getWarCampaignStageSpec } from './war-campaigns.js';
 
 const CHOICE_SUFFIXES = Object.freeze(['charter', 'balance', 'force']);
@@ -207,14 +219,213 @@ const GARAMOV_FIELD_WITH_OPERATIONS = withDomainOperationDeltas(
   }
 );
 
+const WHITEBARROW_WITH_OPERATIONS = withDomainOperationDeltas(
+  WHITEBARROW_PROCEEDINGS_SEEDS, 'court', 'halric_sorne', {
+    1: [
+      { counters:{whitebarrowRestitutionReviews:1}, summary:'The Whitebarrow restitution file enters an independent Court review.' },
+      { counters:{whitebarrowRestitutionReviews:1}, summary:'The submitted schedule is provisionally registered for later review.' },
+      { counters:{whitebarrowRestitutionReviews:1,unreviewedRestitutionSchedules:1}, summary:'The submitted total is carried forward without a completed evidentiary review.' }
+    ],
+    2: [
+      { counters:{indemnityTaxSeparations:1,treasuryReceiptReconciliations:1}, summary:'Indemnity and ordinary Domain tax entries are kept in separate ledgers.' },
+      { counters:{indemnityTaxSeparations:1}, summary:'The tax and restitution accounts remain legally distinct during provisional cross-reference.' },
+      { counters:{unreviewedRestitutionSchedules:1}, summary:'A provisional credit is carried without final proof of the underlying receipt.' }
+    ],
+    3: [
+      { counters:{commandResponsibilityFindings:1,reasonedPrecedents:1}, summary:'The published account separates established command responsibility from unresolved individual conduct.' },
+      { counters:{commandResponsibilityFindings:1,witnessHearings:1}, summary:'Household testimony is appended to a narrow finding with unresolved figures marked.' },
+      { counters:{proceduralFindings:1}, summary:'The public statement is restricted pending further authentication.' }
+    ]
+  }
+);
+const FROST_LEDGER_WITH_OPERATIONS = withDomainOperationDeltas(
+  FROST_LEDGER_SURVEY_SEEDS, 'field', 'harlan_wycliffe', {
+    1: [
+      { counters:{surveySheetReconciliations:1}, summary:'The fourteen district sheets are reconciled against their principal pillar ledgers.' },
+      { counters:{surveySheetReconciliations:1}, summary:'A provisional survey comparison is recorded with unresolved sheets marked.' },
+      { counters:{surveySheetReconciliations:1}, summary:'The survey reconciliation is deferred pending a second review.' }
+    ],
+    2: [
+      { counters:{externalPassageVerifications:1}, summary:'Only verified external Deep Reach passages enter the operational annex.' },
+      { counters:{externalPassageVerifications:1}, summary:'The external index is published without coordinates or a surface-map inference.' },
+      { counters:{externalPassageVerifications:1}, summary:'The least-corroborated external references are suspended from operational use.' }
+    ],
+    3: [
+      { counters:{pillarLedgerAudits:1}, summary:'The closed-frontier survey is published without an internal Deep Reach entrance.' },
+      { counters:{pillarLedgerAudits:1}, summary:'The provisional report keeps unverified approaches visibly excluded.' },
+      { counters:{pillarLedgerAudits:1}, summary:'The surface survey remains open without changing the sealed frontier.' }
+    ]
+  }
+);
+const FRONTIER_WATCH_WITH_OPERATIONS = withDomainOperationDeltas(
+  FRONTIER_WATCH_VERIFICATION_SEEDS, 'field', 'torren_reed', {
+    1: [
+      { counters:{watchSignalVerifications:1}, summary:'A rotating watch report is held until the original station log and relief witness arrive.' },
+      { counters:{watchSignalVerifications:1}, summary:'Odran's second-source check is requested without moving the watch.' },
+      { counters:{alarmEscalations:1,watchSignalVerifications:1}, summary:'A general readiness notice is raised while the signal remains unverified.' }
+    ],
+    2: [
+      { counters:{watchRelayCrossChecks:1}, summary:'The beacon and outer signal books are compared against an independent road observation.' },
+      { counters:{watchRelayCrossChecks:1}, summary:'The standing sequence is retained while Rimegate Bend receives an independent check.' },
+      { counters:{watchRelayCrossChecks:1}, summary:'The central copy is checked against the local witness before the discrepancy is closed.' }
+    ],
+    3: [
+      { counters:{frontierRegisterChecks:1}, summary:'The current post and historic Sealfort battle remain separate register entries.' },
+      { counters:{frontierRegisterChecks:1}, summary:'A lawful-observation maintenance inspection is recorded; the condemned track remains sealed.' },
+      { counters:{frontierRegisterChecks:1}, summary:'The old register is retained with a dated independent watch check.' }
+    ]
+  }
+);
+const COURIER_ACCESS_WITH_OPERATIONS = withDomainOperationDeltas(
+  COURIER_ACCESS_REVIEW_SEEDS, 'civic', 'odran_voss', {
+    1: [
+      { counters:{accessScheduleReviews:1}, summary:'The Keep schedule is reconciled against the original and the key register.' },
+      { counters:{accessScheduleReviews:1}, summary:'Schedule circulation is narrowed to the offices that require it.' },
+      { counters:{accessScheduleReviews:1,unreviewedAccessChanges:1}, summary:'Unexplained annotations are carried into a procedural review.' }
+    ],
+    2: [
+      { counters:{courierHandoverAudits:1}, summary:'The sealed dispatch remains unopened until the handover is confirmed.' },
+      { counters:{courierHandoverAudits:1}, summary:'Restricted custody is retained until a second receipt is signed.' },
+      { counters:{courierHandoverAudits:1}, summary:'The packet is returned through the verified courier chain unopened.' }
+    ],
+    3: [
+      { counters:{counterWatchProceduralFindings:1}, summary:'A limited procedural finding preserves source identities and avoids an unsupported accusation.' },
+      { counters:{counterWatchProceduralFindings:1}, summary:'A compartmentalised follow-up review is assigned an explicit evidentiary threshold.' },
+      { counters:{counterWatchProceduralFindings:1}, summary:'The review closes as inconclusive while the original records remain available.' }
+    ]
+  }
+);
+const FAMILY_REGISTER_WITH_OPERATIONS = withDomainOperationDeltas(
+  DYNASTIC_REGISTER_FAMILY_SEEDS, 'civic', 'serella_garamov', {
+    1: [
+      { counters:{dynasticSourceChecks:1}, summary:'Darian's acknowledged parentage is recorded without creating an automatic succession claim.' },
+      { counters:{dynasticSourceChecks:1}, summary:'Family context is added separately from the legal heir record.' },
+      { counters:{dynasticSourceChecks:1}, summary:'Any proposed legal change is referred to the High Court without altering the current entry.' }
+    ],
+    2: [
+      { counters:{familyCorrespondenceChecks:1}, summary:'Eveline's correspondence is compared with the authenticated House entry.' },
+      { counters:{familyCorrespondenceChecks:1}, summary:'The copy is filed as family correspondence, not a new succession instrument.' },
+      { counters:{familyCorrespondenceChecks:1}, summary:'The correspondence is returned for a clearer provenance statement.' }
+    ],
+    3: [
+      { counters:{householdBoundaryReviews:1}, summary:'The household arrangement is recorded separately from succession law.' },
+      { counters:{householdBoundaryReviews:1}, summary:'Eveline's written view is invited without treating her as a political asset.' },
+      { counters:{householdBoundaryReviews:1}, summary:'Only a genuine legal dispute is referred to the High Court.' }
+    ]
+  }
+);
+const REGENCY_DRILL_WITH_OPERATIONS = withDomainOperationDeltas(
+  REGENCY_CONTINUITY_DRILL_SEEDS, 'civic', 'aliya_jamiyeva', {
+    1: [
+      { counters:{regencyTriggerExercises:1}, summary:'The fourteen-day civil trigger is rehearsed as a non-operative tabletop case.' },
+      { counters:{regencyTriggerExercises:1}, summary:'Civil accounts and court handovers are tested without activating the Writ.' },
+      { counters:{regencyTriggerExercises:1}, summary:'The rehearsal is deferred until deputy copies are checked.' }
+    ],
+    2: [
+      { counters:{commandContinuityExercises:1}, summary:'The ordinary absence response and post-death sixty-day defensive boundary are recorded separately.' },
+      { counters:{commandContinuityExercises:1}, summary:'The defensive Bastion handover is rehearsed without issuing a live order.' },
+      { counters:{commandContinuityExercises:1}, summary:'The Charter wording is referred for legal review.' }
+    ],
+    3: [
+      { counters:{continuityDrillRecordAudits:1}, summary:'The hypothetical date is removed from live chronology and retained only in the drill file.' },
+      { counters:{continuityDrillRecordAudits:1}, summary:'A clearly labelled training copy is preserved with civil and military acknowledgements.' },
+      { counters:{continuityDrillRecordAudits:1}, summary:'The exercise record is held until original and corrected copies are reconciled.' }
+    ]
+  }
+);
+const READINESS_WITH_OPERATIONS = withDomainOperationDeltas(
+  BLACK_BANNER_READINESS_GATES_SEEDS, 'field', 'aldwin_crowe', {
+    1: [
+      { counters:{readiness24hReviews:1}, summary:'The 420-person twenty-four-hour readiness gate is checked against named rolls and inspected equipment.' },
+      { counters:{readiness24hReviews:1}, summary:'A provisional count excludes disputed or uninspected entries.' },
+      { counters:{readiness24hReviews:1}, summary:'The gate report is held until company and central-cadre records agree.' }
+    ],
+    2: [
+      { counters:{readiness72hMusters:1,returningLineRollAudits:1}, summary:'The 650-person seventy-two-hour report is checked against the NCO recovery roll.' },
+      { counters:{readiness72hMusters:1,returningLineRollAudits:1}, summary:'Confirmed names are reported while unresolved statuses remain attached.' },
+      { counters:{readiness72hMusters:1,returningLineRollAudits:1}, summary:'An alarm is raised without changing any absent person's status.' }
+    ],
+    3: [
+      { counters:{readiness7dMusters:1,mountPoolInspections:1}, summary:'The 800 field billets are checked against the existing 360–420 campaign-horse planning pool.' },
+      { counters:{readiness7dMusters:1,mountPoolInspections:1}, summary:'A lower immediately supportable mounted contingent is recorded.' },
+      { counters:{readiness7dMusters:1,mountPoolInspections:1}, summary:'The seven-day report is deferred until feed, tack, handlers and wagons are reconciled.' }
+    ]
+  }
+);
+const ACADEMY_WITH_OPERATIONS = withDomainOperationDeltas(
+  BLACKTHORNE_ACADEMY_QUALIFICATION_SEEDS, 'field', 'edran_thalen', {
+    1: [
+      { counters:{academyQualificationAssessments:1}, summary:'All twelve skill marks are recorded separately against the 91/100 floor.' },
+      { counters:{academyQualificationAssessments:1}, summary:'A supervised re-examination is scheduled for the skill below threshold.' },
+      { counters:{academyQualificationAssessments:1}, summary:'The candidate remains outside the oath process until every threshold is met.' }
+    ],
+    2: [
+      { counters:{mountedAssessmentReviews:1}, summary:'The rider's mark remains separate from the stable condition report.' },
+      { counters:{mountedAssessmentReviews:1}, summary:'Tristan's condition report is attached without changing the exam score.' },
+      { counters:{mountedAssessmentReviews:1}, summary:'The mounted assessment is postponed until the horse and equipment are fit.' }
+    ],
+    3: [
+      { counters:{armouryServiceabilityReviews:1}, summary:'Equipment is inspected while combat qualification and conduct remain with the Academy.' },
+      { counters:{armouryServiceabilityReviews:1}, summary:'A repair list is scheduled without creating an additional equipment allotment.' },
+      { counters:{armouryServiceabilityReviews:1}, summary:'The serviceability sign-off is withheld until defects are corrected.' }
+    ]
+  }
+);
+const IRONVEIN_WITH_OPERATIONS = withDomainOperationDeltas(
+  IRONVEIN_ARMOUR_CHAIN_SEEDS, 'industry', 'dorrik_vask', {
+    1: [
+      { counters:{forgeBatchReconciliations:1}, summary:'Inspected ore, stock and accepted contracts are reconciled before the forge schedule.' },
+      { counters:{forgeBatchReconciliations:1}, summary:'Military priority is recorded alongside delayed civilian deliveries.' },
+      { counters:{forgeBatchReconciliations:1}, summary:'Uninspected output remains outside the military order.' }
+    ],
+    2: [
+      { counters:{mineSafetyStopWorkOrders:1,fuelReceiptVerifications:1}, summary:'The hazardous Coldflame section remains closed pending inspection; only received fuel is counted.' },
+      { counters:{fuelReceiptVerifications:1}, summary:'A smaller batch is scheduled around verified fuel and safe workings.' },
+      { counters:{mineSafetyStopWorkOrders:1,fuelReceiptVerifications:1}, summary:'The batch is deferred until mine and fuel records are reconciled.' }
+    ],
+    3: [
+      { counters:{armourServiceabilityInspections:1}, summary:'Inspected armour and weapons are reconciled with paid and delivered records.' },
+      { counters:{armourServiceabilityInspections:1}, summary:'A partial batch is accepted with unavailable pieces marked for repair.' },
+      { counters:{armourServiceabilityInspections:1}, summary:'The batch remains unaccepted until smith, quartermaster and treasurer agree.' }
+    ]
+  }
+);
+const GREYBRIDGE_WITH_OPERATIONS = withDomainOperationDeltas(
+  GREYBRIDGE_WINTER_GRAIN_SEEDS, 'civic', 'harlan_wycliffe', {
+    1: [
+      { counters:{grainCorridorReconciliations:1}, summary:'Dispatch weights are checked against the crossing ledger and receiving receipt.' },
+      { counters:{grainCorridorReconciliations:1}, summary:'The confirmed portion is separated from disputed deliveries.' },
+      { counters:{grainCorridorReconciliations:1}, summary:'The full manifest is held until seals and receiving marks are checked.' }
+    ],
+    2: [
+      { counters:{winterGrainNeedReviews:1}, summary:'The 1,900-tonne opening store is distinguished from annual need and expected imports.' },
+      { counters:{winterGrainNeedReviews:1}, summary:'Reserve margin is published with expected cargo excluded from received stock.' },
+      { counters:{winterGrainNeedReviews:1}, summary:'Projected harvest and imports remain forecasts until their receipts are confirmed.' }
+    ],
+    3: [
+      { counters:{householdDeliveryNotices:1}, summary:'A household-facing delivery schedule uses only grain physically received and allocated.' },
+      { counters:{householdDeliveryNotices:1}, summary:'The confirmed portion is issued with an appeal route for the remaining households.' },
+      { counters:{householdDeliveryNotices:1}, summary:'The shortage notice and local appeal route are recorded for review.' }
+    ]
+  }
+);
+
+const INTEGRATED_GARAMOV_DOMAIN_SEEDS = Object.freeze({
+  political: [...WHITEBARROW_WITH_OPERATIONS, ...COURIER_ACCESS_WITH_OPERATIONS],
+  military: [...FROST_LEDGER_WITH_OPERATIONS, ...FRONTIER_WATCH_WITH_OPERATIONS, ...READINESS_WITH_OPERATIONS],
+  economic: [...IRONVEIN_WITH_OPERATIONS, ...GREYBRIDGE_WITH_OPERATIONS],
+  dynastic: [...FAMILY_REGISTER_WITH_OPERATIONS, ...REGENCY_DRILL_WITH_OPERATIONS],
+  personal: ACADEMY_WITH_OPERATIONS
+});
+
 const DOMAIN_SEEDS = Object.freeze([
-  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS]],
-  ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FIELD_WITH_OPERATIONS]],
-  ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_INDUSTRY_WITH_OPERATIONS]],
+  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.political]],
+  ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FIELD_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.military]],
+  ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_INDUSTRY_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.economic]],
   ['diplomatic', DIPLOMATIC_EVENT_SEEDS],
   ['social', [...SOCIAL_EVENT_SEEDS, ...GARAMOV_CIVIC_WITH_OPERATIONS]],
-  ['dynastic', DYNASTIC_EVENT_SEEDS],
-  ['personal', PERSONAL_EVENT_SEEDS]
+  ['dynastic', [...DYNASTIC_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.dynastic]],
+  ['personal', [...PERSONAL_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.personal]]
 ]);
 
 const flatSeeds = DOMAIN_SEEDS.flatMap(([domain, seeds]) =>
