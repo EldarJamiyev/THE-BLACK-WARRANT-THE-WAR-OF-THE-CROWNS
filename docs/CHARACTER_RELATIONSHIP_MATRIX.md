@@ -138,6 +138,10 @@ The [Toğrul Garamov viewpoint chapter](../manuscript/character-development/chap
 
 The authored **The Black Thorn and the Order to Stop** chain converts the Toğrul relationship boundaries into three player-owned decisions. It records the actual selected branch and the relevant NPC participant through the existing memory pipeline. The 100/100 loyalty invariant remains strictly directed Toğrul → Eldar; it is not copied to Eldar → Toğrul or any other family or command relationship. Cedric's role remains coordination of Banner duties, not inherent personal command over Toğrul.
 
+The second authored chain, **The Witness Who Changed His Answer**, records a different relationship consequence: Toğrul's reputation can discourage candour and make an account less reliable. It adds three branch-dependent stages without changing the existing training arc. The player-selected response must be remembered by Toğrul as a direct participant; fear is not evidence of guilt, and an apology or procedural correction does not erase a witness's lasting concern.
+
+**Second expansion relationship coverage:** [The Man Beyond the Black Thorn](../manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md) adds scene guidance for Toğrul ↔ Serella (sibling disagreement without command), Toğrul ↔ Aliya (respect for independent civil authority), Toğrul ↔ Kael (non-combat candour and unfinished disagreement), and a player-contingent Toğrul ↔ Darian uncle-nephew path. Darian is a minor and no lesson memory exists unless the player initiates the scene. Toğrul's 100/100 directed loyalty remains exclusive to Eldar; all other relationship axes remain directed and evidence-driven.
+
 
 ## Veyra Sorn viewpoint synchronization
 

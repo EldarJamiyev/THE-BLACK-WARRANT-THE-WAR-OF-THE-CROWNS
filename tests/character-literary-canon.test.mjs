@@ -343,7 +343,8 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
     'manuscript/character-development/expanded-journeys/29-the-wall-the-hearth-and-the-writ.md',
     'manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain-story-cycle.md',
     'manuscript/character-development/expanded-journeys/31-the-marks-we-could-not-make.md',
-    'manuscript/character-development/expanded-journeys/32-the-space-between-two-queens.md'
+    'manuscript/character-development/expanded-journeys/32-the-space-between-two-queens.md',
+    'manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'
   ];
   const cycleContents = new Map(cycleFiles.map(file => [
     file,
@@ -365,7 +366,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
       assert.ok(cycleContents.has(document), 'missing supplemental story-cycle route: ' + character.id);
       assert.ok(cycleContents.get(document).includes(marker), 'missing supplemental authored scene: ' + character.id);
     }
-    const expectedSceneCount = (character.id === 'tavian_rusk' ? 3 : volumeXXXIIds.has(character.id) ? 2 : 1) + (volumeXXXIIIds.has(character.id) ? 1 : 0);
+    const expectedSceneCount = (character.id === 'tavian_rusk' ? 3 : volumeXXXIIds.has(character.id) ? 2 : 1) + (volumeXXXIIIds.has(character.id) ? 1 : 0) + (character.id === 'togrul_garamov' ? 1 : 0);
     assert.equal([...cycleContents.values()].filter(content => content.includes(marker)).length, expectedSceneCount, 'unexpected duplicate authored scene: ' + character.id);
     allIds.push(character.id);
   }
