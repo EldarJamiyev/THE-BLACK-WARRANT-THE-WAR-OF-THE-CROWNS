@@ -87,7 +87,7 @@ test('Red Thaw is a completed historical campaign, fully searchable and visible 
   const sim = new GameSimulation({ seed: 20261220 });
   const chronicleHTML = renderWorldChronicleDrawerHTML(sim);
   assert.ok(chronicleHTML.includes('historical-campaign-register'));
-  assert.ok(chronicleHTML.includes('PRE-CAMPAIGN HISTORICAL CONFLICTS'));
+  assert.ok(chronicleHTML.includes('Pre-Campaign Historical Conflicts'));
   assert.ok(chronicleHTML.includes('5,200 invaders killed'));
   assert.ok(chronicleHTML.includes('8,800 surrendered'));
   assert.ok(chronicleHTML.includes('not active wars') || chronicleHTML.includes('Not active wars'));
