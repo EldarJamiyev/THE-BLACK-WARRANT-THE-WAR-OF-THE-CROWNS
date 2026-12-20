@@ -64,12 +64,16 @@ test('domestic occupations are grouped under existing officers instead of becomi
 test('existing family, marriage, succession and military accounting remain unchanged', () => {
   const dynasty = createInitialDynastyState();
   assert.equal(dynasty.spouseId, 'aliya_jamiyeva');
+  assert.deepEqual(dynasty.spouseIds, ['aliya_jamiyeva']);
   assert.equal(dynasty.successionOrder[1], 'Serella Garamov (Chairs 60-Day Regency Council)');
+  assert.deepEqual(dynasty.children, ['darian_garamov']);
   assert.deepEqual(dynasty.completedWeddings, []);
   assert.deepEqual(dynasty.scheduledWeddings, []);
-  assert.equal(Object.hasOwn(dynasty, 'children'), false);
-  assert.equal(Object.hasOwn(dynasty, 'descendants'), false);
-  assert.equal(HOUSEHOLD_STAFFING_POLICY.familyCanon.directChildrenAtCampaignOpening, 0);
+  assert.equal(dynasty.articlesOfTwoHearths.status, 'proposed');
+  assert.equal(dynasty.articlesOfTwoHearths.consent.aliya_jamiyeva.status, 'pending');
+  assert.equal(dynasty.articlesOfTwoHearths.consent.mirelle_ashcombe.status, 'pending');
+  assert.equal(HOUSEHOLD_STAFFING_POLICY.familyCanon.directChildrenAtCampaignOpening, 1);
+  assert.equal(HOUSEHOLD_STAFFING_POLICY.familyCanon.acknowledgedNaturalChildId, 'darian_garamov');
   assert.equal(getHouseholdOfficeById('civil_regent').holderId, 'aliya_jamiyeva');
   assert.equal(getHouseholdOfficeById('dynastic_register').holderId, 'serella_garamov');
 
