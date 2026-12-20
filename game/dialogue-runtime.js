@@ -28,7 +28,7 @@ const ROOMS = new Set(['audience_chamber', 'private_chambers', 'hall', 'courtyar
 export function requestedDialogueRoom(text) {
   const value = String(text || '').toLowerCase();
   if (/\b(?:don't|do not|never|won't|refuse to)\b/.test(value)) return null;
-  if (/\b(?:go|come|walk|move|enter|return|head|into|to)\b[^.!?]{0,35}\b(?:bed|bedroom|bedchamber)\b/.test(value)) return 'private_chambers';
+  if (/\b(?:go|come|walk|move|enter|return|head|into|to)\b[^.!?]{0,35}\b(?:bed|bedroom|bedchamber|private chambers)\b/.test(value)) return 'private_chambers';
   if (/\b(?:go|come|walk|move|enter|return|head|to)\b[^.!?]{0,35}\b(?:study|courtyard|hall|audience chamber)\b/.test(value)) {
     if (value.includes('audience chamber')) return 'audience_chamber';
     return ['study', 'courtyard', 'hall'].find(room => value.includes(room)) || null;
@@ -48,7 +48,8 @@ export function isBlockedIntimacyRequest(text, speaker = {}) {
   const intimate = isIntimacyRequest(t) || /\b(bed|sleep with)\b/.test(t);
   const coercive = /\b(by force|force (?:him|her|them|you)|without (?:his|her|their|your) consent|against (?:his|her|their|your) will)\b/.test(t);
   const minor = speaker.minorLocked === true || (Number.isFinite(speaker.age) && speaker.age < 18);
-  return (coercive && (intimate || /\b(take|grab|hold)\b/.test(t))) || (minor && intimate);
+  const kin = ['darian_garamov', 'serella_garamov', 'togrul_garamov', 'cassian_garamov', 'vane_garamov', 'roderan_garamov', 'elira_garamov'].includes(speaker.id);
+  return (coercive && (intimate || /\b(take|grab|hold)\b/.test(t))) || ((minor || kin) && intimate);
 }
 export function validateDialogueContinuity(text, facts = [], scene = null) {
   const words = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];

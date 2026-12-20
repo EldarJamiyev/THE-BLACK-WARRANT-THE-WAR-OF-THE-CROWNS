@@ -385,6 +385,7 @@ export class RoleplayEngine {
       return { character, reply: outcome.text, mode: 'SCENE_ACTION', narration: true, evaluatedProposals: [], followUpHooks: [] };
     }
     if (space && !scene.together) return { error: true, errorMessage: 'You and this character are in different rooms. Move back to continue the conversation.' };
+    if (charId === 'vane_garamov' && isBlockedIntimacyRequest(cleanText, character)) return { error: true, errorMessage: 'That interaction is unavailable.' };
     if (charId === 'vane_garamov') {
       const vaneState = preview ? structuredClone(this.sim.state) : this.sim.state;
       ensurePersistentNpcMemories(vaneState);

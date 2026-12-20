@@ -681,6 +681,7 @@ export class CognitiveNPCBrain {
       rec.shortTerm = [];
       delete rec.lastDialogueTurn;
       delete rec.dialogueScene;
+      delete rec.dialogueEmbeddingCache;
       rec.archiveLog = [];
       rec.archiveIndex = {};
       rec.archiveStemIndex = {};
