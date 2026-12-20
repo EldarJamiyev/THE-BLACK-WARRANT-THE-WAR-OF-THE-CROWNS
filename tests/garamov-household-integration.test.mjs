@@ -209,6 +209,9 @@ test('Darian family canon, supervised training and marriage guardrails remain co
   assert.equal(recordTwoHearthsConsent(state, 'mirelle_ashcombe', true, 'I freely consent to continue negotiations.', {
     type: 'private_parley', authority: 'roleplay_engine', participantId: 'mirelle_ashcombe', decision: 'GRANTED'
   }).ok, true);
+  assert.equal(state.dynasty.articlesOfTwoHearths.consent.aliya_jamiyeva.source.type, 'private_parley');
+  assert.equal(state.dynasty.articlesOfTwoHearths.consent.aliya_jamiyeva.source.participantId, 'aliya_jamiyeva');
+  assert.equal(state.dynasty.articlesOfTwoHearths.consent.mirelle_ashcombe.source.participantId, 'mirelle_ashcombe');
   assert.equal(state.dynasty.articlesOfTwoHearths.status, 'awaiting_high_court');
   assert.equal(registerTwoHearthsArticles(state, { docketId: 'HC-GAR-0001' }).ok, true);
   assert.equal(state.dynasty.articlesOfTwoHearths.status, 'awaiting_high_court', 'filing a petition must not equal a judicial ratification');
