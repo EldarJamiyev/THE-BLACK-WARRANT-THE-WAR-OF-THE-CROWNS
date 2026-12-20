@@ -147,6 +147,27 @@ test('all 137 canonical and regional characters render their full biography and 
   }
 });
 
+
+test('Eldar and Korvin dossiers link their authoritative life and Deep Reach records', () => {
+  const sim = new GameSimulation({ seed: 20261220 });
+  const eldar = renderCharacterDossierModalHTML(sim, 'eldar_garamov');
+  for (const path of [
+    'docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md',
+    'docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md',
+    'docs/ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md',
+    'docs/ELDAR_GARAMOV_HISTORICAL_TESTIMONY_CHRONOLOGY_PROVENANCE_MATRIX.md'
+  ]) {
+    assert.ok(eldar.includes(path), 'missing authoritative Eldar life record: ' + path);
+  }
+  assert.match(eldar, /Chronology preserves the age markers/);
+
+  const korvin = renderCharacterDossierModalHTML(sim, 'korvin_varga');
+  assert.match(korvin, /data-character-id="korvin_varga"/);
+  assert.ok(korvin.includes('docs/DEEP_REACH_EXPANSION.md'));
+  assert.ok(korvin.includes('manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md'));
+  assert.match(korvin, /data-testid="dossier-biographical-narrative"/);
+});
+
 test('the in-game archive reader validates public source paths and escapes manuscript markup', () => {
   assert.equal(isAllowedDossierManuscriptPath('manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md'), true);
   assert.equal(isAllowedDossierManuscriptPath('docs/DEEP_REACH_EXPANSION.md'), true);
