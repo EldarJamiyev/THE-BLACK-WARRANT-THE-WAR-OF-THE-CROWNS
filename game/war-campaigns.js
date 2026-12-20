@@ -291,7 +291,7 @@ export const HISTORICAL_CAMPAIGN_REGISTER = Object.freeze([
       civilianCasualties: null,
       invaderAccountingReconciles: true
     }),
-    politicalSettlement: 'Orsovan died while armed and actively resisting after refusing the opportunity to surrender. Rovan III was already King of Garam, did not order the invasion, contained the foreign threat on the Garam side of the frontier and reaffirmed the existing Compact. No Garam Imperial Army formation entered the Domain without Eldar’s express permission. Whitebarrow/Gatewatch restitution was an obligation of the defeated Lesser Crown, recorded separately from Domain taxation and mineral revenue and not paid by Rovan’s Garam treasury.',
+    politicalSettlement: 'The three-day northern storm, restricted approaches and limited road capacity prevented the coalition from concentrating its full force. Orsovan died while armed and actively resisting after refusing the opportunity to surrender. Rovan III was already King of Garam, did not order the invasion, contained the foreign threat on the Garam side of the frontier and reaffirmed the existing Compact. No Garam Imperial Army formation entered the Domain without Eldar’s express permission. Whitebarrow/Gatewatch restitution was an obligation of the defeated Lesser Crown, recorded separately from Domain taxation and mineral revenue and not paid by Rovan’s Garam treasury.',
     continuity: Object.freeze([
       'Separate from Frostgate Relief at Eldar age 18.',
       'Separate from Widow’s Notch at age 24 and its fixed 11 dead, 22 wounded, 14 Wardens rescued and right-shoulder-lames wound.',
