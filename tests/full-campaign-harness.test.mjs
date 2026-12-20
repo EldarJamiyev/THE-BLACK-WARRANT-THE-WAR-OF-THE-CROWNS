@@ -860,7 +860,7 @@ function runCampaign(seed, policy) {
       'The live choice transcript must show before/after changes in ' + domain + ' target state.');
   }
   assert.equal(DILEMMA_EVENTS.length, 611, 'The authored event ecosystem must contain exactly 611 events.');
-  assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 1752,
+  assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 1833,
     'The authored event ecosystem must contain exactly 1,833 options.');
   assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 583);
   assert.equal(AUTHORED_STORY_ARCS.length, 53);
