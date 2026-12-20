@@ -1,9 +1,9 @@
 {
   "version": "4.0.0",
-  "description": "Complete catalog of 240 protected original JPG/JPEG character, location and faction artworks plus 77 derived WebP variants. Thirteen supplemental JPG character profile portraits and twenty-six supplemental SVG character portraits are indexed separately and are not counted in protected raster totals.",
+  "description": "Complete catalog of 240 protected original JPG/JPEG character, location and faction artworks plus 77 derived WebP variants. Thirty-five supplemental JPG character profile portraits and twenty-six supplemental SVG character portraits are indexed separately and are not counted in protected raster totals.",
   "totals": {
     "originalArtworks": 240,
-    "jpg": 254,
+    "jpg": 276,
     "characters": 108,
     "locations": 123,
     "factions": 9,
@@ -17,7 +17,7 @@
     "missingDedicatedSettlementPlates": [
       "saints_rest"
     ],
-    "supplementalCharacterProfilePortraits": 13
+    "supplementalCharacterProfilePortraits": 35
   },
   "characters": {
     "abbess-celeste-morn": {
@@ -1223,6 +1223,94 @@
     "deren-kaust-muster-steward": {
       "title": "Deren Kaust — The Muster Steward",
       "path": "assets/art/characters/DEREN KAUST — “THE MUSTER STEWARD”.jpg"
+    },
+    "mistress-nella-reed-quiet-routine": {
+      "title": "Mistress Nella Reed — The Quiet Routine · Senior Household Attendant",
+      "path": "assets/art/characters/MISTRESS NELLA REED — “THE QUIET ROUTINE · SENIOR HOUSEHOLD ATTENDANT”.jpg"
+    },
+    "lady-evelyne-marcell-velvet-rose": {
+      "title": "Lady Evelyne Marcell — The Velvet Rose · Courtly Confidante",
+      "path": "assets/art/characters/LADY EVELYNE MARCELL — “THE VELVET ROSE · COURTLY CONFIDANTE”.jpg"
+    },
+    "commander-halric-voss-reluctant-veteran": {
+      "title": "Commander Halric Voss — The Reluctant Veteran · Senior Banner Officer",
+      "path": "assets/art/characters/COMMANDER HALRIC VOSS — “THE RELUCTANT VETERAN · SENIOR BANNER OFFICER”.jpg"
+    },
+    "captain-torren-reed-master-of-scouts": {
+      "title": "Captain Torren Reed — Master of Scouts · Black Banner Reconnaissance Captain",
+      "path": "assets/art/characters/CAPTAIN TORREN REED — “MASTER OF SCOUTS · BLACK BANNER RECONNAISSANCE CAPTAIN”.jpg"
+    },
+    "lord-alistair-penrose-keeper-of-the-seal": {
+      "title": "Lord Alistair Penrose — Keeper of the Seal · Chancellor of House Garamov",
+      "path": "assets/art/characters/LORD ALISTAIR PENROSE — “KEEPER OF THE SEAL · CHANCELLOR OF HOUSE GARAMOV”.jpg"
+    },
+    "lady-eveline-rosenthal-silver-envoy": {
+      "title": "Lady Eveline Rosenthal — The Silver Envoy · Principal Envoy of House Garamov",
+      "path": "assets/art/characters/LADY EVELINE ROSENTHAL — “THE SILVER ENVOY · PRINCIPAL ENVOY OF HOUSE GARAMOV”.jpg"
+    },
+    "lord-hugh-fenmere-warden-of-the-lands": {
+      "title": "Lord Hugh Fenmere — Warden of the Lands · Estate and Rural Warden",
+      "path": "assets/art/characters/LORD HUGH FENMERE — “WARDEN OF THE LANDS · ESTATE AND RURAL WARDEN”.jpg"
+    },
+    "lord-garrick-morn-black-gavel": {
+      "title": "Lord Garrick Morn — The Black Gavel · Provost Marshal of the Black Banner",
+      "path": "assets/art/characters/LORD GARRICK MORN — “THE BLACK GAVEL · PROVOST MARSHAL OF THE BLACK BANNER”.jpg"
+    },
+    "master-benedict-crownhall-keeper-of-the-purse": {
+      "title": "Master Benedict Crownhall — Keeper of the Purse · Black Banner Paymaster",
+      "path": "assets/art/characters/MASTER BENEDICT CROWNHALL — “KEEPER OF THE PURSE · BLACK BANNER PAYMASTER”.jpg"
+    },
+    "master-edric-stoneward-stonebreaker": {
+      "title": "Master Edric Stoneward — The Stonebreaker · Banner Master of Engineers",
+      "path": "assets/art/characters/MASTER EDRIC STONEWARD — “THE STONEBREAKER · BANNER MASTER OF ENGINEERS”.jpg"
+    },
+    "lord-roderic-vale-black-spur": {
+      "title": "Lord Roderic Vale — The Black Spur · Commander of the Banner Cavalry",
+      "path": "assets/art/characters/LORD RODERIC VALE — “THE BLACK SPUR · COMMANDER OF THE BANNER CAVALRY”.jpg"
+    },
+    "ser-oswin-fletcher-ravens-reach": {
+      "title": "Ser Oswin Fletcher — The Raven's Reach · Commander of the Banner Archers",
+      "path": "assets/art/characters/SER OSWIN FLETCHER — “THE RAVEN'S REACH · COMMANDER OF THE BANNER ARCHERS”.jpg"
+    },
+    "master-corvin-steelwright-steel-keeper": {
+      "title": "Master Corvin Steelwright — The Steel Keeper · Banner Armoury Custodian",
+      "path": "assets/art/characters/MASTER CORVIN STEELWRIGHT — “THE STEEL KEEPER · BANNER ARMOURY CUSTODIAN”.jpg"
+    },
+    "ser-malcolm-greymark-house-marshal": {
+      "title": "Ser Malcolm Greymark — The House Marshal · Marshal of House Garamov",
+      "path": "assets/art/characters/SER MALCOLM GREYMARK — “THE HOUSE MARSHAL · MARSHAL OF HOUSE GARAMOV”.jpg"
+    },
+    "ser-roland-ashcombe-shield-at-the-door": {
+      "title": "Ser Roland Ashcombe — The Shield at the Door · Captain of the Household Guard",
+      "path": "assets/art/characters/SER ROLAND ASHCOMBE — “THE SHIELD AT THE DOOR · CAPTAIN OF THE HOUSEHOLD GUARD”.jpg"
+    },
+    "ser-gareth-blackthorn-iron-hand": {
+      "title": "Ser Gareth Blackthorn — The Iron Hand · Master of Arms",
+      "path": "assets/art/characters/SER GARETH BLACKTHORN — “THE IRON HAND · MASTER OF ARMS”.jpg"
+    },
+    "ser-brynn-calder-standard-bearer": {
+      "title": "Ser Brynn Calder — The Standard-Bearer · Keeper of the Crowned Raven",
+      "path": "assets/art/characters/SER BRYNN CALDER — “THE STANDARD-BEARER · KEEPER OF THE CROWNED RAVEN”.jpg"
+    },
+    "ser-tristan-valehart-keeper-of-the-stables": {
+      "title": "Ser Tristan Valehart — Keeper of the Stables",
+      "path": "assets/art/characters/SER TRISTAN VALEHART — “KEEPER OF THE STABLES”.jpg"
+    },
+    "mistress-isolde-fenwick-quiet-healer": {
+      "title": "Mistress Isolde Fenwick — The Quiet Healer",
+      "path": "assets/art/characters/MISTRESS ISOLDE FENWICK — “THE QUIET HEALER”.jpg"
+    },
+    "lord-mathias-wrenford-steady-hand": {
+      "title": "Lord Mathias Wrenford — The Steady Hand",
+      "path": "assets/art/characters/LORD MATHIAS WRENFORD — “THE STEADY HAND”.jpg"
+    },
+    "lady-ysoria-vale-literate-companion": {
+      "title": "Lady Ysoria Vale — The Literate Companion · Lady of the Inner Household",
+      "path": "assets/art/characters/LADY YSORIA VALE — “THE LITERATE COMPANION · LADY OF THE INNER HOUSEHOLD”.jpg"
+    },
+    "lady-beatrice-fenwick-households-courtesy": {
+      "title": "Lady Beatrice Fenwick — The Household's Courtesy · Senior Lady of the Inner Household",
+      "path": "assets/art/characters/LADY BEATRICE FENWICK — “THE HOUSEHOLD'S COURTESY · SENIOR LADY OF THE INNER HOUSEHOLD”.jpg"
     }
   }
 }
