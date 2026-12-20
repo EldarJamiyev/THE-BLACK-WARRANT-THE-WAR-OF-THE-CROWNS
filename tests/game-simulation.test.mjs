@@ -1687,7 +1687,10 @@ test('32. Complete Book I Integration (18 Chapters, 6 Parts, Appendices I & II S
   assert.equal(CHRONICLE_BOOK_CHAPTERS.length, 18);
   assert.equal(stats.chapters, 18);
   assert.equal(stats.parts, 6);
-  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 19); // five Toğrul–Kael pair-history milestones plus four pre-Aldric history milestones
+  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 19); // five pair-history and four pre-Aldric milestones
+  for (const id of ['ms_two_queens_under_one_roof', 'ms_unbent_lion_account', 'ms_frostgate_armed_peace', 'ms_road_without_consent']) {
+    assert.ok(HISTORICAL_MILESTONES_CODEX.some(milestone => milestone.id === id), `Missing historical milestone ${id}`);
+  }
   assert.equal(DOMAIN_AND_CONTINENTAL_LANDMARKS.length, 8);
   assert.equal(CHRONICLE_CONTINENTAL_GAZETTEER.length, 10);
   assert.equal(CHRONICLE_SURVEY_SECTORS.length, 7);

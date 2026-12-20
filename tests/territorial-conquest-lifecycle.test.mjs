@@ -21,7 +21,7 @@ import { TerrainChunkBaker } from '../game/terrain-baker.js';
 import { generateWorldScaleManifest, CHUNK_SIZE } from '../game/world-scale-manifest.js';
 import { CANON_SETTLEMENTS, CANON_CHARACTERS } from '../game/canon-data.js';
 import { validateCampaignState, saveGameSlot, loadGameSlot } from '../game/storage.js';
-import { computeAuthoritativeStateFingerprint, validateSimulationInvariants } from '../game/living-realm.js';
+import { computeAuthoritativeStateFingerprint, validateSimulationInvariants, lookupCausalEventById } from '../game/living-realm.js';
 import { ALL_COGNITIVE_NPCS } from '../game/npc-dossiers.js';
 import { ensureDesirePathGrid } from '../game/l5-settlement-renderer.js';
 
@@ -75,9 +75,22 @@ test('F-01/F-03/F-05/F-12/F-13/F-14: Full Conquest Lifecycle (Declare War -> Mar
   assert.equal(warRes.ok, true, 'Formal war declaration must succeed');
   const war = sim.state.livingRealm.activeWars[0];
   assert.ok(war && war.id && war.defenders.includes('valedorn'));
+  const declarationEvent = sim.state.livingRealm.causalEvents.find(e => e.type === 'WAR_DECLARED');
+  assert.ok(declarationEvent, 'Declaration must emit its causal event');
 
-  // Stage 2: Position Black Banner at Blackfen & initiate lawful siege
-  sim.state.logistics.playerParty.locationId = targetId;
+  // Stage 2: Travel through the road graph before initiating the siege.
+  const march = sim.enqueueCommand({ type: 'MARCH_TO', targetNodeId: targetId });
+  assert.equal(march.ok, true, march.message);
+  const party = sim.state.logistics.playerParty;
+  assert.notEqual(party.locationId, targetId);
+  let hoursMarched = 0;
+  while (party.route.length && hoursMarched < 24 * 60) {
+    sim.stepHour();
+    hoursMarched++;
+  }
+  assert.ok(hoursMarched > 0, 'Travel must consume campaign time');
+  assert.equal(party.locationId, targetId, 'The army must physically reach Blackfen');
+  assert.equal(party.route.length, 0);
   const siegeRes = sim.enqueueCommand({ type: 'START_SIEGE', settlementId: targetId });
   assert.equal(siegeRes.ok, true, 'Lawful siege at arrived hostile stronghold must succeed');
   assert.equal(sim.state.livingRealm.settlementStates[targetId].underSiege, true);
@@ -210,7 +223,7 @@ test('F-01/F-03/F-05/F-12/F-13/F-14: Full Conquest Lifecycle (Declare War -> Mar
   }
 
   // Causal event emitted into livingRealm.causalEvents
-  assert.ok(sim.state.livingRealm.causalEvents.some(e => e.type === 'WAR_DECLARED'));
+  assert.equal(lookupCausalEventById(sim.state, declarationEvent.id)?.type, 'WAR_DECLARED', 'Declaration must remain available after travel');
   assert.ok(sim.state.livingRealm.causalEvents.some(e => e.type === 'HOLDING_OCCUPIED'));
   assert.ok(sim.state.livingRealm.causalEvents.some(e => e.type === 'HOLDING_CEDED'));
 

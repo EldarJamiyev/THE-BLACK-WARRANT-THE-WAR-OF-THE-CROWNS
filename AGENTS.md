@@ -49,9 +49,11 @@ This requirement is non-negotiable and outranks generic narrative balancing advi
 - Also run `npm run verify:3d` when touching `.glb` models, `assets/models_3d/`, or Blender pipeline scripts, and `npm run build` when touching canon, HTML, atlas, or Story Card files.
 
 ## Auto-Sync Git Workflow (Automatic Commit & Push)
+
+For each completed and verified Codex task, automatically run `node scripts/sync-completed-work.mjs "type: summary" <intended-file>...` from the repository root. Supply only files belonging to the task. The command commits and pushes to `origin/main` without force. If it fails, report the blocker and preserve unrelated work. No separate confirmation is needed for this requested workflow.
 After every completed and verified change:
 1. Run `git status -s` and check `git diff --cached` / working changes for any `.env` or secret patterns (`hf_`, `sk_`, `sk-or-`, `gsk_`, `fal_sk_`, `r8_`, `pixl_`, `AIza`, `AQ.`).
-2. Stage intended changes (`git add -A`, verifying `.env` is ignored).
+2. Stage only the intended task files through the sync command.
 3. Commit locally with a concise Conventional Commit message (`feat:`, `fix:`, `chore:`, `docs:`, `art:`).
 4. Push automatically to `origin main` (`git push origin main`).
 
