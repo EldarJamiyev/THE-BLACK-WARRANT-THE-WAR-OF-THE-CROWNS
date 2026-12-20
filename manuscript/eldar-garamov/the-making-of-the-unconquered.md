@@ -314,6 +314,22 @@ After Widow's Notch, cold and damp would bring a chronic ache in the right shoul
 
 ---
 
+## Historical interlude — Age twenty-five: The Red Thaw of Frostgate
+
+The year after Widow's Notch brought no quiet restoration. At twenty-five, Eldar faced the Red Thaw of Frostgate, the War of the Broken Compact. The full companion narrative is recorded in [The Red Thaw of Frostgate](./red-thaw-of-frostgate.md); it is a completed pre-campaign event, not a live Day 1 war branch.
+
+A foreign coalition of fourteen thousand, led by King Orsovan of an unnamed Lesser Crown and raised from allied lesser-crown contingents, violated the Garamov frontier. Its vanguard committed the Whitebarrow and Gatewatch atrocities and destroyed Whitebarrow's communal winter granary. Eldar invoked the Black Warrant as a bounded sovereign wartime directive: repel the invasion, protect civilians, preserve evidence, capture responsible commanders where possible, and protect those who surrendered. It did not authorize indiscriminate killing.
+
+The campaign used the existing force ledgers. Six hundred and fifty sworn Bannermen deployed within the established seventy-two-hour readiness ceiling, under Eldar's supreme command and Cedric Ravenshield's second-in-command authority. Four hundred Domain defenders comprised 270 Wardens and boundary personnel and 130 existing fort-garrison personnel. Kael Draven retained his assault command; Torren Reed's scouts supplied verified route and weather reports; Harlan Wycliffe protected civilian stores while managing military supply; Korvin Varga's external Deep Reach operation denied only confirmed supply passages and made no claim to an unregistered entrance inside the Domain. Toğrul, then twenty-one, served separately as Eldar's household champion and was not counted in either force.
+
+Cedric maintained the defensive line, Kael broke the exposed forward command position, and Toğrul protected the evacuation of wounded Bannermen at a stair breach before obeying Eldar's withdrawal order. Eldar defeated and killed Orsovan in single combat after offering him the opportunity to surrender; Orsovan was still armed and actively resisting. The campaign-wide ledger records 5,200 invading-coalition dead and 8,800 surrenders. The Black Banner lost 34 killed and had 71 wounded; 48 Domain defenders were killed. No additional wounded total is asserted.
+
+King Rovan III was already King of Garam. He neither ordered the invasion nor entered the Domain without Eldar's express permission. His imperial forces contained the foreign threat on the Garam side of the frontier, while the Crown condemned Orsovan's violation and reaffirmed the existing Compact. The Crown's restitution for Whitebarrow and Gatewatch was recorded separately from Domain taxation and mineral revenue. The Whitebarrow Proceedings preserved the distinction between command responsibility, individual criminal conduct and ordinary service in the invading army.
+
+The event remains separate from Widow's Notch at twenty-four, the age-twenty-six winter-crossing error, Elira's death at twenty-seven, Greybridge at twenty-eight and Frostgate Relief at eighteen. It does not alter the later chronology or the opening relationship between Eldar and Rovan.
+
+---
+
 # MOVEMENT V — THE WINTER HE COULD NOT UNDO
 ## Age twenty-six and twenty-seven: responsibility, grief and the unanswered call
 
