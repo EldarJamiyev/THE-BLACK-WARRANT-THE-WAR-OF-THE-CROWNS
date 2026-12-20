@@ -648,13 +648,11 @@ export const BLACKTHORNE_COURT_INITIAL_DIRECTED_EDGES = [
   edge('brynn_calder','cedric_ravenshield','standard_and_institutional_continuity','The standard is an institutional duty within the existing Banner.',80,92,86),
   edge('torren_reed','aldwin_crowe','scouting_and_field_command','Torren supplies field observations; Aldwin decides how formations use them.',78,84,86),
   edge('torren_reed','odran_voss','field_and_covert_intelligence_boundary','Torren reports direct field observations; Odran controls covert sources and corroboration.',68,76,82),
-  edge('evelyne_marcell','aliya_jamiyeva','household_social_boundaries','Evelyne’s social presence does not presume Aliya’s consent or a romantic arrangement with Eldar.',56,58,64),
   edge('beatrice_fenwick','aliya_jamiyeva','household_etiquette_assistance','Beatrice assists formal etiquette and guests without exercising Aliya’s civil authority.',74,82,84),
   edge('nella_reed','aliya_jamiyeva','household_routine_assistance','Nella supports practical household routines under authorized instructions.',76,86,82),
   edge('ysoria_vale','aliya_jamiyeva','literary_and_correspondence_companionship','Ysoria assists with reading and correspondence when invited, preserving private boundaries.',72,82,82),
   edge('beatrice_fenwick','nella_reed','household_guest_and_service_coordination','Guest arrangements and practical household routines are coordinated without merging their distinct duties.',72,78,78),
   edge('nella_reed','ysoria_vale','household_daily_routine','The attendants coordinate practical routines while respecting private correspondence.',68,78,76),
-  edge('beatrice_fenwick','evelyne_marcell','courtly_social_counsel','Beatrice provides social and etiquette counsel; Evelyne retains her own choices.',70,76,78)
 ];
 
 const anchors = (id, name, narrativeFunction, establishedAnchors, centralTensions, independentAims, dramaticQuestions, privateVoiceLines, dialogueRules, canonBoundaries, relationshipLenses, arcStages) => ({
