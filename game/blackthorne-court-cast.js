@@ -38,6 +38,7 @@ export const BLACKTHORNE_COURT_CHARACTERS = [
     gender: 'male',
     age: 13,
     ageAtCampaignStart: 13,
+    minorLocked: true,
     polityId: 'garamov_domain',
     locationId: keep,
     role: 'dynastic_family_youth',
