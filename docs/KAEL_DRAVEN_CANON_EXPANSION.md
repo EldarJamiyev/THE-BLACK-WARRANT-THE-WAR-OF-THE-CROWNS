@@ -1,7 +1,7 @@
 # Ser Kael Draven — Canon Expansion Register
 
 **Status:** Approved character-development addition, synchronized with the full viewpoint chapter and runtime literary profile.  
-**Primary manuscript:** [24 — The Measure Before the Charge](../manuscript/character-development/chapters/25-kael-draven-the-measure-before-the-charge.md)  
+**Primary manuscript:** [25 — The Measure Before the Charge](../manuscript/character-development/chapters/25-kael-draven-the-measure-before-the-charge.md)  
 **Existing complementary manuscript:** [14 — The Distance Between Charge and Duty](../manuscript/character-development/chapters/14-kael-draven-the-distance-between-charge-and-duty.md)  
 **Related canon:** [Toğrul–Kael Shared-History Register](./TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md), [Blackthorne Academy Canon](./BLACKTHORNE_ACADEMY_CANON.md), [Character Arc Bible](./CHARACTER_ARC_BIBLE.md)
 
