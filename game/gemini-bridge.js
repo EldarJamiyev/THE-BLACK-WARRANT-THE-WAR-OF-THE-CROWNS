@@ -9,7 +9,8 @@
  */
 
 import { storyCardBridge } from './story-card-bridge.js';
-import { normalizeDialogueHistory, buildDialogueIdentity, requestedDialogueRoom } from './dialogue-runtime.js';
+import { normalizeDialogueHistory, buildDialogueIdentity, requestedDialogueRoom, activeDialogueBoundary } from './dialogue-runtime.js';
+import { getAdultDialogueEligibility } from './dynasty-romance.js';
 import { GARAMOV_FAMILY_CHARACTERS } from './garamov-family-canon.js';
 import { MARCH_RATES_KM_DAY } from './logistics.js';
 import { CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
@@ -845,7 +846,8 @@ export function buildCognitivePromptPacket({
   return {
     scene: record?.dialogueScene || null,
     requestedRoom: requestedDialogueRoom(resolvedPrompt),
-    boundary: record?.dialogueBoundary || null,
+    boundary: activeDialogueBoundary(record?.dialogueBoundary, (simState?.meta?.totalDaysElapsed || 0) + 1),
+    agency: { adultEligibility: getAdultDialogueEligibility(resolvedChar || {}), consent: 'Not established by relationship scores or past consent. Decide each request independently; a refusal remains valid until circumstances change.' },
     matureDialogue: getAIEngineSettings().matureDialogue !== false,
     canonFacts: resolvedChar?.id === 'eveline_rosenthal' || resolvedChar?.id === 'darian_garamov' ? GARAMOV_FAMILY_CHARACTERS.filter(c => c.id === 'darian_garamov').map(c => ({ name: 'Darian', age: c.age })) : [],
     rewriteOf: rewriteOf || null,
@@ -1831,7 +1833,7 @@ export async function generateCognitiveResponse(params) {
               messages: [
                 { role: 'system', content: [NATURAL_DIALOGUE_GUIDANCE, `You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}.`, packet.speaker.affectProfile ? `Affect canon: ${JSON.stringify(packet.speaker.affectProfile)}.` : '', packet.speaker.relationshipBond ? `Relationship canon: ${JSON.stringify(packet.speaker.relationshipBond)}. Preserve the explicit relationship facts; do not infer marriage or consent.` : '', packet.speaker.literaryProfile ? `Character-specific literary guidance: ${formatCharacterLiteraryGuidance(packet.speaker.literaryProfile)} Do not invent events, reveal protected knowledge, or override established canon.` : '', 'Reply naturally in character, using action only when useful. Return ONLY JSON with reply_text, emotional_state, hidden_thought, proposed_actions and optional physical_action ({kind: move|posture|pickup|putdown, object, posture, room}), boundary_decision (accepted, declined or undecided) and scene_update ({room, decision: accepted or declined}) for an explicitly requested room transition. Do not invent consent or completed actions. If proposing an action, command MUST be one of [ISSUE_DIPLOMATIC_PERMIT, REVOKE_DIPLOMATIC_PERMIT, MUSTER_BANNER, ORDER_GRAIN_IMPORT, COURT_ELECTOR, SET_ORDINANCE, RESPOND_TO_PACT, DISPATCH_TRADE_CONVOY, COMMISSION_CHANCERY_INQUIRY] with valid params (or [] if none).'].filter(Boolean).join(' ') },
                 ...normalizeDialogueHistory(packet.relation?.shortTermTurns, packet.speaker.id),
-                { role: 'user', content: [ 'Character canon: ' + JSON.stringify(buildDialogueIdentity(packet.speaker)), packet.scene ? 'Current scene: ' + JSON.stringify(packet.scene) : '', packet.matureDialogue ? 'Adult consensual intimacy may be described in character. Respect age, kinship, consent and provider rules.' : 'Keep intimacy non-explicit.', packet.boundary ? 'Current boundary: ' + JSON.stringify(packet.boundary) : '', packet.canonFacts?.length ? 'Verified facts: ' + JSON.stringify(packet.canonFacts) : '', packet.relation?.recentMemories?.length ? 'Relevant memories: ' + JSON.stringify(packet.relation.recentMemories) : '', packet.canonSnippets?.length ? 'Verified context: ' + JSON.stringify(packet.canonSnippets) : '', packet.rewriteOf ? 'Rewrite without changing prior outcomes: ' + packet.rewriteOf : '', packet.playerPrompt || 'Continue.' ].filter(Boolean).join('\n') }
+                { role: 'user', content: [ 'Character canon: ' + JSON.stringify(buildDialogueIdentity(packet.speaker)), packet.agency ? 'Character agency: ' + JSON.stringify(packet.agency) : '', packet.scene ? 'Current scene: ' + JSON.stringify(packet.scene) : '', packet.matureDialogue ? 'Adult consensual intimacy may be described in character. Respect age, kinship, consent and provider rules.' : 'Keep intimacy non-explicit.', packet.boundary ? 'Current boundary: ' + JSON.stringify(packet.boundary) : '', packet.canonFacts?.length ? 'Verified facts: ' + JSON.stringify(packet.canonFacts) : '', packet.relation?.recentMemories?.length ? 'Relevant memories: ' + JSON.stringify(packet.relation.recentMemories) : '', packet.canonSnippets?.length ? 'Verified context: ' + JSON.stringify(packet.canonSnippets) : '', packet.rewriteOf ? 'Rewrite without changing prior outcomes: ' + packet.rewriteOf : '', packet.playerPrompt || 'Continue.' ].filter(Boolean).join('\n') }
               ],
               max_tokens: isLocalTarget ? 420 : 680,
               temperature: 0.8

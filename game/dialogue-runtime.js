@@ -79,11 +79,17 @@ export function isIntimacyRequest(text) {
   }
   return /\b(?:kiss|undress|pleasure|fuck|suck)\b/i.test(value);
 }
-export function resolveDialogueBoundary(previous, decision, requested, day = null) {
+export function dialogueIntimacyScope(text) {
+  const value = String(text || '').toLowerCase();
+  if (/(?:kiss|kissing)/.test(value)) return 'kiss';
+  if (/(?:undress|unbuckle)/.test(value)) return 'undress';
+  return 'sexual_intimacy';
+}
+export function resolveDialogueBoundary(previous, decision, requested, day = null, scope = null) {
   if (!requested) return previous || null;
   if (previous?.decision === 'declined') return previous;
   if (!['accepted', 'declined', 'undecided'].includes(decision)) return previous || null;
-  return { topic: 'intimacy', decision, ...(Number.isFinite(day) ? { day } : {}) };
+  return { topic: 'intimacy', decision, ...(Number.isFinite(day) ? { day } : {}), ...(scope ? { scope } : {}) };
 }
 
 export function isConversationRecallRequest(text) {
@@ -100,4 +106,10 @@ export function hasPriorConversationTopic(entries) {
 export function activeDialogueBoundary(boundary, day) {
   if (!boundary || (Number.isFinite(boundary.day) && Number.isFinite(day) && day > boundary.day)) return null;
   return boundary;
+}
+
+export function scopedDialogueBoundary(record, scope, day) {
+  const current = record?.dialogueBoundaries?.[scope] || record?.dialogueBoundary;
+  if (current?.scope && current.scope !== scope) return null;
+  return activeDialogueBoundary(current, day);
 }

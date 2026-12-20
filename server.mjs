@@ -478,13 +478,14 @@ export function buildStructuredDialoguePrompts(packet = {}) {
   const system = [
     `You are roleplaying as ${speaker.name || 'an envoy'} (${speaker.title || 'Noble'}) in The Black Warrant: The War of the Crowns (dark, grounded medieval political strategy CRPG, zero magic).`,
     NATURAL_DIALOGUE_GUIDANCE,
-    'A request is not a completed action. Do not invent consent or relationship facts.' ,
+    'A request is not a completed action. Do not invent consent or relationship facts. Relationship scores inform tone and motivations only. Each character may freely decline. Past consent never establishes present consent.' ,
     'Recall only topics evidenced in the supplied conversation or memories. If no prior topic is recorded, say so. Never invent a discussion, agreement or event to fill a gap.',
     'ANTI-LOOP RULE: Never repeat phrasing, sentence structures, or opening actions already present in your recent turns above. Move the conversation and dramatic stakes forward every turn.',
     'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain (closed 565 km frontier, 1,000 sworn Black Banner, 200 central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. Never volunteer Lord Cassian\'s Veiled Court collusion unless directly confronted with evidence.',
     relationshipNote,
     packet.matureDialogue === false ? 'Keep intimacy non-explicit.' : 'Adult consensual intimacy may be described in character. Respect age, kinship, consent and provider rules.' ,
     'CHARACTER CANON: ' + JSON.stringify(buildDialogueIdentity(speaker)),
+    packet.agency ? 'CHARACTER AGENCY: ' + JSON.stringify(packet.agency) : '',
     packet.scene ? 'CURRENT DIALOGUE SCENE: ' + JSON.stringify(packet.scene) : '',
     packet.requestedRoom ? 'Requested room: ' + packet.requestedRoom + '. Return scene_update with this room and your decision if applicable.' : '',
     packet.boundary ? 'CURRENT PERSONAL BOUNDARY: ' + JSON.stringify(packet.boundary) + '. Respect declined decisions.' : '',
@@ -826,6 +827,12 @@ async function callOpenAICompatibleEndpoint({
 }
 
 export async function queryProvidersWithFailover(packet = {}, requestedModel = null, envOverride = null, engineConfig = null) {
+  const result = await queryDialogueProviders(packet, requestedModel, envOverride, engineConfig);
+  if (result?.reply_text && isAiPolicyRefusal(result.reply_text)) return { error: true, errorCode: 422, errorMessage: 'The selected provider declined this request. Review it or change the model in AI Settings.' };
+  return result;
+}
+
+async function queryDialogueProviders(packet = {}, requestedModel = null, envOverride = null, engineConfig = null) {
   const env = envOverride || LOCAL_ENV;
   const { system, user, historyMessages } = buildStructuredDialoguePrompts(packet);
   const npcId = packet?.speaker?.id || 'npc_unknown';

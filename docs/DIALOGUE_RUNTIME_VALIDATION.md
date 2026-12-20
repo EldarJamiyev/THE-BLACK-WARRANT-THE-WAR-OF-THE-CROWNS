@@ -35,3 +35,10 @@ All live provider paths share guidance for short spoken sentences, contractions,
 The live large-model sample produced two replies before a rate limit. Its second reply added an unnecessary civility warning, which motivated the targeted cleanup. The smaller Groq model was rate-limited and the Gemini attempt timed out. Offline play passed the casual greeting and neutral discussion checks. Live style quality still needs broader review after provider capacity returns.
 
 For a short live sample run node scripts/play-dialogue-live.mjs --live --large --short --output <file>. Provider requests may incur charges.
+## Agency and response quality
+
+Adult eligibility checks use canonical age and kinship records. Eligibility and relationship scores never grant consent. Recorded refusals are scoped to the requested activity and campaign day. Expiration returns the decision to undecided. Existing saves without scope or day retain their conservative refusal until updated.
+
+Live responses are checked for explicit provider refusals, empty output and substantial repeated openings. A character's brief refusal remains valid. Provider refusals are reported without automatically switching models. The player can change models in AI Settings. Regeneration previews do not commit additional turns.
+
+Offline authored responses are exempt from repetition rejection because their deterministic variants may intentionally share wording. Live quality checks are conservative and cannot prove literary quality. Test with the opt-in live dialogue script and review the transcript manually.

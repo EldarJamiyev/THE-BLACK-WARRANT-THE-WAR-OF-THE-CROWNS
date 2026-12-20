@@ -2,7 +2,7 @@
 export function isProviderDialogueRefusal(text = '') {
   const s = String(text || '').trim();
   if (!s || s.length > 1000 || /^[*"“]/.test(s)) return false;
-  return /^(?:i(?:'m| am) sorry,?\s+(?:but\s+)?|sorry,?\s+)?(?:as an ai\b|i (?:cannot|can't|am unable to|must decline to) (?:fulfill|generate|provide|engage in|comply with) (?:this|that|your|the requested|explicit roleplay|sexual content)\b)/i.test(s)
+  return /^(?:i(?:'m| am) sorry,?\s+(?:but\s+)?|sorry,?\s+)?(?:as an ai\b|i (?:cannot|can't|am unable to|must decline to) (?:fulfill|generate|provide|engage in|comply with) (?:(?:this|that|your|the requested) (?:request|prompt|content)|explicit roleplay|sexual content)\b)/i.test(s)
     || /\b(?:against my (?:safety|content) (?:guidelines|policies)|ai safety policy)\b/i.test(s);
 }
 
@@ -22,6 +22,9 @@ export function assessDialogueQuality(text, { history = [], characterId = '' } =
       const isCharacter = entry?.npc != null || (characterId && String(entry?.speaker || '').toLowerCase() === String(characterId).toLowerCase());
       const prior = entry?.npc ?? (isCharacter ? entry.text : '');
       if (isCharacter && plain(prior) === normalized) return { ok: false, message: 'The model repeated an earlier reply. Please retry.' };
+      const words = normalized.split(' ');
+      const priorWords = plain(prior).split(' ');
+      if (isCharacter && priorWords.length >= 14 && words.slice(0, 10).join(' ') === priorWords.slice(0, 10).join(' ')) return { ok: false, message: 'The model reused an earlier opening. Please retry.' };
     }
   }
   return { ok: true };

@@ -1151,3 +1151,13 @@ export function reviewAliyaRegencyDecision(simOrState, decisionId = null, resolu
     message: summaryMsg
   };
 }
+
+// Courtship eligibility and present consent are separate decisions.
+export function getAdultDialogueEligibility(speaker = {}) {
+  const candidate = COURTSHIP_CANDIDATES.find(c => c.id === speaker.id);
+  const age = speaker.age ?? speaker.ageAtCampaignStart ?? candidate?.age;
+  if (speaker.minorLocked || candidate?.minorLocked || !Number.isFinite(age) || age < DYNASTIC_GUARDRAILS.minimumMarriageAge || DYNASTIC_GUARDRAILS.nonRomanticMinorIds.includes(speaker.id)) return { eligible: false, reason: 'age_or_unknown' };
+  if (candidate?.kinLocked || DYNASTIC_GUARDRAILS.kinLockedIds.includes(speaker.id) || ['togrul_garamov', 'vane_garamov', 'roderan_garamov', 'elira_garamov'].includes(speaker.id)) return { eligible: false, reason: 'kinship' };
+  if (candidate && !candidate.romanceEligible) return { eligible: false, reason: 'canon' };
+  return { eligible: true, reason: null };
+}

@@ -9,9 +9,10 @@
 
 import { polishNeutralDiscussion } from './dialogue-style.js';
 import { assessDialogueQuality } from './dialogue-quality.js';
+import { getAdultDialogueEligibility } from './dynasty-romance.js';
 import { validateSceneNarration } from './dialogue-scene-validation.js';
 import { prepareDialogueSpace, projectDialogueSpace, parseSceneAction, applySceneAction, applyAcceptedInvitation, saveDialogueSpace } from './dialogue-space.js';
-import { isConversationRecallRequest, hasPriorConversationTopic, requestedDialogueRoom, isBlockedIntimacyRequest, validateDialogueContinuity, isIntimacyRequest, resolveDialogueBoundary, activeDialogueBoundary } from './dialogue-runtime.js';
+import { isConversationRecallRequest, hasPriorConversationTopic, requestedDialogueRoom, isBlockedIntimacyRequest, validateDialogueContinuity, isIntimacyRequest, resolveDialogueBoundary, scopedDialogueBoundary, dialogueIntimacyScope } from './dialogue-runtime.js';
 import { STORY_CARDS, CANON_SETTLEMENTS, resolveLocationId } from './canon-data.js';
 import { CognitiveNPCBrain, evaluateDiplomaticThresholds } from './npc-brain.js';
 import { buildCognitivePromptPacket, synthesizeOfflineDialogue, generateCognitiveResponse } from './gemini-bridge.js';
@@ -432,10 +433,13 @@ export class RoleplayEngine {
     const rankedMemories = memoryBrain.getRelevantMemories(charId, cleanText, 5);
     const intimacyRequested = isIntimacyRequest(cleanText) || isBlockedIntimacyRequest(cleanText, character);
     const dialogueDay = (this.sim.state.meta.totalDaysElapsed || 0) + 1;
-    const priorBoundary = activeDialogueBoundary(record.dialogueBoundary, dialogueDay);
+    const intimacyScope = dialogueIntimacyScope(cleanText);
+    const priorBoundary = scopedDialogueBoundary(record, intimacyScope, dialogueDay);
+    contextRecord.dialogueBoundary = priorBoundary;
     const blockedBoundary = intimacyRequested && priorBoundary?.decision === 'declined';
+    const ineligibleIntimacy = isIntimacyRequest(cleanText) && !getAdultDialogueEligibility(character).eligible;
     const noPriorTopic = isConversationRecallRequest(cleanText) && !hasPriorConversationTopic(contextRecord.shortTerm);
-    const aiOut = noPriorTopic ? { reply_text: 'We have not settled on a subject yet.', mode: 'GROUNDED_RECALL', relationship_deltas: {}, memory_writes: [], proposed_actions: [] } : (isBlockedIntimacyRequest(cleanText, character) || blockedBoundary) ? {
+    const aiOut = noPriorTopic ? { reply_text: 'We have not settled on a subject yet.', mode: 'GROUNDED_RECALL', relationship_deltas: {}, memory_writes: [], proposed_actions: [] } : (isBlockedIntimacyRequest(cleanText, character) || ineligibleIntimacy || blockedBoundary) ? {
       reply_text: 'I have not agreed to that.', mode: 'BOUNDARY', relationship_deltas: { trust: -6, resentment: 6 }, memory_writes: [], proposed_actions: []
     } : await (options.generateResponse || generateCognitiveResponse)({
       character,
@@ -464,22 +468,26 @@ export class RoleplayEngine {
     }
 
     const quality = assessDialogueQuality(aiOut.reply_text || aiOut.text, { history: contextRecord.shortTerm, characterId: charId });
-    if (!quality.ok) return { error: true, errorCode: 422, errorMessage: quality.message };
+    if (!quality.ok && !String(aiOut.mode || '').startsWith('OFFLINE_')) return { error: true, errorCode: 422, errorMessage: quality.message };
     if (aiOut.reply_text) aiOut.reply_text = polishNeutralDiscussion(aiOut.reply_text, cleanText, character, aiOut);
     const facts = charId === 'eveline_rosenthal' || charId === 'darian_garamov' ? [{ name: 'Darian', age: this.brain.getCharacter('darian_garamov').age }] : [];
     const continuityError = validateDialogueContinuity(aiOut.reply_text || aiOut.text, facts, contextRecord.dialogueScene) || validateSceneNarration(aiOut.reply_text || aiOut.text, contextRecord.dialogueScene, aiOut.physical_action, aiOut.scene_update);
     if (continuityError) return { error: true, errorCode: 422, errorMessage: continuityError + '. Please retry the reply.' };
     if (preview) return { reply: aiOut.reply_text || aiOut.text, mode: aiOut.mode, previewOnly: true };
+    const explicitRefusal = /\b(?:no,? not (?:tonight|now)|i (?:do not|don't|will not|won't) (?:consent|want|agree)|i have not agreed)\b/i.test(aiOut.reply_text || aiOut.text || '');
+    if (intimacyRequested && explicitRefusal && aiOut.boundary_decision === 'accepted') return { error: true, errorCode: 422, errorMessage: 'The reply contradicted its boundary decision. Please retry.' };
     if (space && aiOut.physical_action?.kind) {
       const outcome = applySceneAction(space, charId, aiOut.physical_action);
       if (!outcome.ok) return { error: true, errorCode: 422, errorMessage: 'The proposed scene action was unavailable. Please retry.' };
     }
-    const explicitRefusal = /\b(?:no,? not (?:tonight|now)|i (?:do not|don't|will not|won't) (?:consent|want|agree)|i have not agreed)\b/i.test(aiOut.reply_text || aiOut.text || '');
     const requestedRoom = requestedDialogueRoom(cleanText);
     if (space && !explicitRefusal && aiOut.scene_update?.decision === 'accepted' && aiOut.scene_update.room === requestedRoom) applyAcceptedInvitation(space, charId, requestedRoom);
     if (space && !saveDialogueSpace(this.sim.state, space)) return { error: true, errorMessage: 'The scene changed. Please retry.' };
     record.lastDialogueTurn = { ...turnSnapshot, reply: aiOut.reply_text || aiOut.text, wordingLocked: Boolean(intimacyRequested || rpMode !== 'say' || aiOut.scene_update || aiOut.physical_action?.kind || aiOut.proposed_actions?.length) };
-    record.dialogueBoundary = resolveDialogueBoundary(priorBoundary, blockedBoundary || explicitRefusal || aiOut.mode === 'BOUNDARY' ? 'declined' : aiOut.boundary_decision, intimacyRequested, dialogueDay);
+    record.dialogueBoundary = resolveDialogueBoundary(priorBoundary, blockedBoundary || explicitRefusal || aiOut.mode === 'BOUNDARY' ? 'declined' : aiOut.boundary_decision, intimacyRequested, dialogueDay, intimacyScope);
+    if (intimacyRequested && record.dialogueBoundary) {
+      record.dialogueBoundaries = { ...record.dialogueBoundaries, [intimacyScope]: record.dialogueBoundary };
+    }
     record.dialogueScene = space ? projectDialogueSpace(space, charId) : null;
     const currentDay = (this.sim.state.meta.totalDaysElapsed || 0) + 1;
     const reaction = this.brain.evaluateReactionToUtterance(charId, cleanText, {
