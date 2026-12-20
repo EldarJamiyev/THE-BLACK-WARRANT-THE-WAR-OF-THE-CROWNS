@@ -3682,6 +3682,131 @@ body[data-view="seat"] .selected-force-strip {
   color: var(--ink);
 }
 
+
+
+.dossier-biography-narrative {
+  margin: 10px 0 12px;
+  padding: 11px 12px;
+  border: 1px solid rgba(212,179,110,0.2);
+  border-left: 2px solid var(--gold);
+  border-radius: 5px;
+  background: rgba(7,10,16,0.30);
+}
+.dossier-biography-narrative > .intel-subhead {
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+.dossier-biography-narrative > p:not(.intel-note) {
+  margin: 0 0 9px;
+  color: var(--ink);
+  font-size: 11.8px;
+  line-height: 1.68;
+}
+.dossier-biography-narrative > p:last-child { margin-bottom: 0; }
+.dossier-biography-narrative > .intel-note { margin: 0 0 9px; }
+
+/* Expanded literary dossiers and the in-game manuscript archive reader */
+.dossier-expanded-literary-record,
+.dossier-biographical-record {
+  margin: 10px 0 12px;
+  padding: 9px 10px;
+  border: 1px solid rgba(212,179,110,0.18);
+  border-radius: 5px;
+  background: rgba(7,10,16,0.34);
+}
+.dossier-expanded-reading { margin: 7px 0 10px; }
+.dossier-expanded-reading .intel-subhead { margin: 7px 0 3px; }
+.dossier-life-chronology { display: flex; flex-direction: column; gap: 5px; }
+.dossier-journey-guidance { margin: 8px 0; color: var(--ink-muted); font-size: 11px; }
+.dossier-journey-guidance summary { cursor: pointer; color: var(--gold); }
+.dossier-journey-guidance p { line-height: 1.55; }
+.dossier-manuscript-index { margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(212,179,110,0.18); }
+.dossier-manuscript-link-list { display: flex; flex-direction: column; gap: 5px; }
+.dossier-manuscript-link-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 7px 8px; border: 1px solid var(--border-hairline); border-radius: 4px;
+  background: rgba(0,0,0,0.18);
+}
+.dossier-manuscript-link-row > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dossier-manuscript-link-row strong { color: var(--gold-bright); font-size: 11.5px; }
+.dossier-manuscript-link-row small { color: var(--ink-muted); font-size: 10px; line-height: 1.35; overflow-wrap: anywhere; }
+.dossier-manuscript-link-row .dossier-manuscript-path { opacity: .72; }
+.dossier-manuscript-overlay {
+  position: fixed; inset: 0; z-index: 130; display: flex; align-items: center; justify-content: center;
+  padding: 18px; background: rgba(3,5,9,0.96);
+}
+.dossier-manuscript-reader {
+  display: flex; flex-direction: column; width: min(1080px, 96vw); max-height: 94vh;
+  overflow: hidden; border: 1px solid var(--border-strong); border-radius: 8px;
+  background: #10141d; box-shadow: 0 24px 70px rgba(0,0,0,.78);
+}
+.dossier-manuscript-reader-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; background: #090d14; border-bottom: 1px solid var(--border-hairline);
+}
+.dossier-manuscript-reader-head > div { display: flex; flex-direction: column; gap: 3px; }
+.dossier-manuscript-reader-head strong { color: var(--gold-bright); font-family: var(--font-display); font-size: 15px; }
+.dossier-manuscript-reader-head small { color: var(--ink-muted); font-size: 10px; overflow-wrap: anywhere; }
+.dossier-manuscript-reader-body {
+  overflow: auto; padding: 22px clamp(16px, 4vw, 48px); color: var(--ink);
+  font-family: var(--font-body); font-size: 13px; line-height: 1.75;
+}
+.dossier-manuscript-reader-body h2,
+.dossier-manuscript-reader-body h3,
+.dossier-manuscript-reader-body h4,
+.dossier-manuscript-reader-body h5,
+.dossier-manuscript-reader-body h6 {
+  margin: 1.5em 0 .45em; color: var(--gold-bright); font-family: var(--font-display); line-height: 1.3;
+}
+.dossier-manuscript-reader-body h2 { font-size: 21px; }
+.dossier-manuscript-reader-body h3 { font-size: 17px; }
+.dossier-manuscript-reader-body h4 { font-size: 14px; }
+.dossier-manuscript-reader-body p { margin: .45em 0 1em; white-space: normal; }
+.dossier-manuscript-reader-body ul,
+.dossier-manuscript-reader-body ol { padding-left: 22px; margin: .5em 0 1em; }
+.dossier-manuscript-reader-body li { margin: .25em 0; }
+.dossier-manuscript-reader-body blockquote {
+  margin: .9em 0; padding: 7px 14px; border-left: 3px solid var(--gold);
+  color: var(--ink-muted); background: rgba(212,179,110,.06);
+}
+.dossier-manuscript-reader-body pre {
+  max-width: 100%; overflow: auto; padding: 10px; background: #080b11;
+  border: 1px solid var(--border-hairline); border-radius: 4px; white-space: pre-wrap;
+}
+.dossier-manuscript-reader-body code { color: var(--gold-bright); }
+.dossier-manuscript-reader-body hr { border: 0; border-top: 1px solid var(--border-hairline); margin: 1.5em 0; }
+.dossier-manuscript-error { color: #e69b8a; }
+.loc-dossier-narrative {
+  margin: 8px 0; padding: 10px; border-left: 2px solid var(--gold);
+  background: rgba(212,179,110,.045); border-radius: 3px;
+}
+.loc-dossier-narrative p { margin: 0 0 8px; font-size: 11.8px; line-height: 1.58; color: var(--ink); }
+.loc-dossier-narrative p:last-child { margin-bottom: 0; }
+.loc-dossier-record-boundary { margin: 6px 0; color: var(--ink-muted); font-size: 10.5px; line-height: 1.45; }
+.loc-dossier-feature,
+.loc-dossier-network,
+.loc-dossier-social-group {
+  margin: 6px 0; padding: 8px; background: #0c1017;
+  border: 1px solid var(--border-hairline); border-radius: 4px;
+}
+.loc-dossier-feature strong,
+.loc-dossier-network strong,
+.loc-dossier-social-group strong { color: var(--gold-bright); }
+.loc-dossier-feature p,
+.loc-dossier-network p,
+.loc-dossier-social-group p { margin: 4px 0; font-size: 11px; line-height: 1.5; }
+.loc-dossier-detail-label { display: block; margin-top: 5px; color: var(--gold); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+.loc-dossier-member-links { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+@media (max-width: 600px) {
+  .dossier-manuscript-overlay { align-items: flex-start; padding: 6px; }
+  .dossier-manuscript-reader { width: 100%; max-height: 96vh; }
+  .dossier-manuscript-reader-head { align-items: flex-start; }
+  .dossier-manuscript-reader-body { padding: 16px 13px; font-size: 12px; }
+  .dossier-manuscript-link-row { align-items: flex-start; }
+}
+
 /* Priority 5: Searchable & Filterable World Chronicle */
 .chronicle-search-bar {
   display: flex;

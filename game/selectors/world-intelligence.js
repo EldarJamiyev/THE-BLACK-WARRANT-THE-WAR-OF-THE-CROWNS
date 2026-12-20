@@ -2399,7 +2399,7 @@ export function selectLocationDossier(sim, locationId) {
 
     // Linked Chronicle events mentioning this location
     const chronicleFeed = selectFilteredChronicle(sim, { locationId: settlement.id });
-    const linkedEvents = chronicleFeed.available ? chronicleFeed.entries.slice(0, 5) : [];
+    const linkedEvents = chronicleFeed.available ? chronicleFeed.entries : [];
 
     // Verified Story Cards (canonical sites only — never fabricate history for generated locations)
     const matchedCards = isCanonical && storyCardBridge.getVerifiedCardsForEntity
@@ -2423,7 +2423,6 @@ export function selectLocationDossier(sim, locationId) {
     const seatedHouses = isCanonical
       ? getPolityHouses(pol.id)
           .filter(h => h.seatId === settlement.id || (settlement.id === pol.capitalId && h.category === 'sovereign'))
-          .slice(0, 4)
           .map(h => ({
             id: h.id,
             name: h.name,
@@ -2437,7 +2436,7 @@ export function selectLocationDossier(sim, locationId) {
       : null;
     const localInstitutions = rawInst
       ? (Array.isArray(rawInst)
-          ? rawInst.slice(0, 3).map(inst => ({
+          ? rawInst.map(inst => ({
               id: inst.id || pol.id,
               name: inst.name || inst.governingBody || 'Realm Institution',
               role: inst.role || inst.type || inst.legalCode || 'Realm Institution'
