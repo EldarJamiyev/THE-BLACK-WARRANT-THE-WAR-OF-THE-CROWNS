@@ -110,9 +110,9 @@ export function renderDeepReachDrawerHTML(sim) {
   </style>
   <div class="dr-shell" data-testid="deep-reach-drawer">
     <section class="dr-hero">
-      <div class="dr-kicker">Secret Sovereign Instrument · Restricted Operational Register</div>
+      <div class="dr-kicker">Sovereign-Delegated Service · Restricted Operations Register</div>
       <h2 class="dr-title">THE DEEP REACH</h2>
-      <div class="dr-kicker">The Frost-Ledger Dominion</div>
+      <div class="dr-kicker">Subsurface Works & Logistics</div>
       <p class="dr-sub">A compartmentalized subsurface engineering, survey, industrial and logistics service beneath and beyond the northern mountain system. Korvin Varga administers operations; Eldar Garamov retains ultimate sovereign authority.</p>
       <div class="dr-note">91,200 km² is the cumulative network-equivalent across five strata, not a continuous open cavern or new surface territory. No surface entrance is registered inside the Domain. Widow’s Notch remains sealed.</div>
     </section>
@@ -135,9 +135,9 @@ export function renderDeepReachDrawerHTML(sim) {
       <div class="dr-identity" data-testid="korvin-varga-portrait">
         <div class="dr-portrait">${korvinPortrait}</div>
         <div class="dr-identity-copy">
-          <div class="dr-kicker">Operational ruler · Accountable to the Sovereign</div>
+          <div class="dr-kicker">Subsurface steward · Accountable to the Sovereign</div>
           <h3>Korvin Varga — “The Frost-Ledger”</h3>
-          <p class="dr-sub">Age 49 at campaign opening · Former Ironvale Chief Sub-Surface Cartographer · Operational ruler of the Deep Reach.</p>
+          <p class="dr-sub">Age 49 at campaign opening · Former Ironvale Chief Sub-Surface Cartographer · Subsurface steward of the Deep Reach.</p>
           <p class="dr-sub">He administers the network; Eldar Garamov retains ultimate sovereign authority.</p>
         </div>
       </div>
