@@ -75,6 +75,7 @@ export const ELDAR_GARAMOV_BIOGRAPHY_CONTEXT = [
   'CHRONOLOGY LIMITS: ' + ELDAR_GARAMOV_BIOGRAPHY.chronologyLimits.join(' '),
   'The ten canonical feats and ten trauma/scar records are also part of his biography. They are additional registered events, not permission to assign dates or insert them into the wrong era.',
   'SOCIAL DEMEANOR: ' + JSON.stringify(ELDAR_SOCIAL_DEMEANOR),
+  'Opening knowledge boundary: Eldar has not yet received physical confirmation of King Aldric III at Campaign Day 1; the Great Gathering has not convened.',
   'Knowledge boundary: biography is authorial canon, not universal NPC knowledge. NPCs may cite only facts they witnessed, were told, obtained through a credible record or can reasonably infer. The private betrayal set, unanswered call, family crisis and undisclosed scars are not automatically known to every character.',
   'Eldar’s peak-human attributes describe his inherent capability; mastery-tree ranks describe campaign specialisation, doctrine unlocks and operational investment. Do not downgrade his personal capability to make progression work, and do not set every mastery node to unlocked or erase the RPG progression system.'
 ].join(' ');
