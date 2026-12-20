@@ -475,7 +475,7 @@ Edran glanced at the report. "The candidate?"
 
 Tristan had not brought a score. His office was Keeper of the Stables, and his instruction concerned horsemanship, military animal handling and the welfare and condition of the mounts. He could identify a tired animal, worn tack, a bad shoe or a load that would injure a horse over the route. He could teach a rider to read fatigue. He did not award the Academy's twelve combat marks or decide a candidate's conduct review.
 
-Hadrik Stonehand brought a weapon inspection sheet from the armoury. There was a defect in one practice blade's hilt binding.
+Hadrik Stonehand, Master Armorer and Warden Commander of Frostgate, brought a weapon inspection sheet from the armoury. His command of the frontier Warden post did not alter the Banner's qualification chain or turn a craft inspection into an operational order. There was a defect in one practice blade's hilt binding.
 
 "This should not be used on a candidate," Hadrik said.
 
@@ -848,7 +848,7 @@ The existing industrial assets are **Ironvein Redoubt** and **Ironvein Forge Row
 - **Slate Widow Quarry:** slate.
 - **Graveglass Quarry:** stone.
 
-The macro-regional register also records anthracite within Ironvein's resources. That does not make every coal load anthracite or permit Coldflame Drift to be described as a safe, unrestricted source. **Dorrik Vask** represents the Ironvein Guilds, inspected production capacity, worker safety and guild consent. **Hadrik Stonehand** is the specialist armourer and metalworker. **Ysabet Marlowe** controls financial audit. **Harlan Wycliffe** records the delivery and campaign supply. Their approvals are not substitutes for one another.
+The macro-regional register also records anthracite within Ironvein's resources. That does not make every coal load anthracite or permit Coldflame Drift to be described as a safe, unrestricted source. **Dorrik Vask** represents the Ironvein Guilds, inspected production capacity, worker safety and guild consent. **Hadrik Stonehand** is Master Armorer, specialist metalworker and Warden Commander of Frostgate; his Warden command and armoury inspections remain separate from Black Banner command. **Ysabet Marlowe** controls financial audit. **Harlan Wycliffe** records the delivery and campaign supply. Their approvals are not substitutes for one another.
 
 ### Seven estates, roads and five named crossings
 
