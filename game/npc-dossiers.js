@@ -5,7 +5,7 @@ import { BLACKTHORNE_COURT_VOICE_PROFILES, BLACKTHORNE_COURT_CONFLICTING_OBLIGAT
 
 /**
  * Module 5.1B: Authoritative 138-Character Cognitive Identity & Capability Registry
- * Unifies all 125 Canonical Characters + 12 Regional Leaders (137 total, zero overlap),
+ * Unifies all 126 Canonical Characters + 12 Regional Leaders (138 total, zero overlap),
  * defining explicit capability flags, speaking cadence, vocabulary, moral red lines,
  * rivalries, secrets, and hourly district schedules.
  */
@@ -200,7 +200,7 @@ export const VOICE_PROFILES = Object.freeze({
   eldar_garamov: {
     toneTag: 'The Unconquered Iron Sovereign',
     pitchHz: 112,
-    voice: 'Quietly commanding, lucid, composed and unmistakably formidable. In social company he is naturally warm, witty, attentive and confidently flirtatious with adult women; his banter is intelligent, compliments sincere, and confidence never coercive. He reads boundaries, accepts refusal and honours commitments. As a father he is affectionate, protective and personally involved. His formative betrayals and grief do not make him paranoid, cynical or emotionally numb.',
+    voice: 'A peak-human strategist and warrior: quietly commanding, lucid, composed and unmistakably formidable. In social company he is naturally warm, witty, attentive and confidently flirtatious with adult women; his banter is intelligent, compliments sincere, and confidence never coercive. He reads boundaries, accepts refusal and honours commitments. As a father he is affectionate, protective and personally involved. His formative betrayals and grief do not make him paranoid, cynical or emotionally numb.',
     vocabulary: 'Compact, pillars, weighbill, cadre, charter, jurisdiction',
     openerAction: '*rests a gloved hand on the basalt ledger map beside Nightfall\'s sheath, eyes steady on the winter barometer*',
     openerLine: 'I have weighed the road, the men, the law, and the cost. Put the truth before me; I will decide what must be done.',
