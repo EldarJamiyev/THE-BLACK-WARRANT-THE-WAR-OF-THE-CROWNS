@@ -474,7 +474,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
                 ${(!isKinOrMinorLocked && !isCurrentSpouse)
                   ? existingContract
                     ? `<small style="color:var(--gold-bright)">${existingContract.status === 'drafted' ? 'Draft Contract · Signatures Pending' : '✓ Sealed Contract'} (${esc(existingContract.termsSummary)})</small>`
-                    : `<button type="button" class="cmd-btn gold" data-action="draft-marriage-contract" data-id="${cand.id}" ${cand.id === "mirelle_ashcombe" && articles.status !== "ratified" ? "disabled title=\"Requires ratified Articles of the Two Hearths\"" : ""}>Draft Alliance Contract</button>`
+                    : `<button type="button" class="cmd-btn gold" data-action="draft-marriage-contract" data-id="${cand.id}" ${cand.id === "mirelle_ashcombe" && articles.status !== "ratified" ? "disabled title=\"Requires ratified Articles of the Two Hearths\"" : ""}>${cand.id === "mirelle_ashcombe" ? "Draft Mirelle Contract · No Transfer" : "Draft Alliance Contract"}</button>`
                   : ''
                 }
               </div>
@@ -519,7 +519,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
                 : ''
             ) + '</div>'
           : articles.status === 'ratified'
-            ? '<button type="button" class="cmd-btn gold" data-action="draft-marriage-contract" data-id="mirelle_ashcombe">Draft Mirelle Marriage Contract</button>'
+            ? '<small style="display:block;color:var(--ink-muted);margin-top:6px">Draft the non-binding contract from Mirelle’s candidate card above.</small>'
             : ''
         }
         ${articles.status === 'solemnized'
