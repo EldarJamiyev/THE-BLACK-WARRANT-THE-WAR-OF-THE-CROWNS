@@ -175,7 +175,22 @@ function emitCampaignAlert(root, entry) {
   if (root.worldEvents.length > 240) root.worldEvents.length = 240;
 }
 
-export function tickBlackfrostDaily(root, rng = Math.random) {
+function stableClimateNoise(seed, day, sectorId, channel) {
+  let hash = (2166136261 ^ (Number(seed) || 0) ^ Math.imul(day, 0x9e3779b1)) >>> 0;
+  const input = sectorId + ':' + channel;
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  hash ^= hash >>> 16;
+  hash = Math.imul(hash, 0x7feb352d) >>> 0;
+  hash ^= hash >>> 15;
+  hash = Math.imul(hash, 0x846ca68b) >>> 0;
+  hash ^= hash >>> 16;
+  return (hash >>> 0) / 4294967296;
+}
+
+export function tickBlackfrostDaily(root, rng = null) {
   if (!root || typeof root !== 'object') return [];
   const state = root.blackfrost = ensureBlackfrostState(root.blackfrost);
   const day = dayOf(root);
@@ -184,20 +199,23 @@ export function tickBlackfrostDaily(root, rng = Math.random) {
   const month = clamp(root.clock?.month || 9,1,12);
   const winter = Boolean(root.weather?.isWinter);
   const baseline = seasonalPressure(month, winter);
-  const noise = () => clamp(Number(rng?.()) || 0,0,0.999999);
+  // Climate uses an isolated per-day/per-sector stream. It never consumes the campaign RNG.
+  const noise = (sectorId, channel) => typeof rng === 'function'
+    ? clamp(Number(rng()) || 0,0,0.999999)
+    : stableClimateNoise(root.meta?.seed, day, sectorId, channel);
   let severityTotal = 0;
   let worst = null;
   const reports = [];
 
   for (const meta of BLACKFROST_SECTORS) {
     const sector = state.sectors[meta.id];
-    const localNoise = (noise() - 0.5) * 0.18;
+    const localNoise = (noise(meta.id,'pressure') - 0.5) * 0.18;
     const target = clamp(baseline * meta.exposure + localNoise,0.02,0.99);
     sector.pressure = round1(clamp(Number(sector.pressure || 0.18) * 0.76 + target * 0.24,0.01,0.99));
     const severity = Math.round(clamp(sector.pressure * 100,0,100));
     const snowfall = sector.pressure > 0.30 && (winter || month >= 9 || month <= 4);
-    const temperature = 17 - meta.altitude * 25 - sector.pressure * 15 + (noise() - 0.5) * 2.4;
-    const wind = 12 + sector.pressure * 62 * meta.exposure + noise() * 8;
+    const temperature = 17 - meta.altitude * 25 - sector.pressure * 15 + (noise(meta.id,'temperature') - 0.5) * 2.4;
+    const wind = 12 + sector.pressure * 62 * meta.exposure + noise(meta.id,'wind') * 8;
     const visibility = clamp(16 - sector.pressure * 15 - wind * 0.035,0.3,16);
     sector.severityIndex = severity;
     sector.condition = statusFor(severity);

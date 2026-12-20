@@ -28,13 +28,14 @@ test('Blackfrost register exactly preserves the surveyed sectors, road distances
 
 test('daily weather is deterministic, sector-specific, bounded and produces persistent reports', () => {
   const makeRoot = () => ({
-    meta:{totalDaysElapsed:1}, clock:{month:12}, weather:{season:'Deep Winter',isWinter:true,northSnowFront:0.7,activeAlert:''},
+    meta:{totalDaysElapsed:1,seed:9124,rngCalls:37}, clock:{month:12}, weather:{season:'Deep Winter',isWinter:true,northSnowFront:0.7,activeAlert:''},
     economy:{treasurySM:1000}, blackfrost:createInitialBlackfrostState(), alerts:[], worldEvents:[]
   });
   const a=makeRoot(), b=makeRoot();
   const seeded=()=>0.93;
-  tickBlackfrostDaily(a,seeded); tickBlackfrostDaily(b,seeded);
+  tickBlackfrostDaily(a); tickBlackfrostDaily(b);
   assert.deepEqual(a.blackfrost.sectors,b.blackfrost.sectors);
+  assert.equal(a.meta.rngCalls,37,'Blackfrost must not consume the main campaign random stream.');
   assert.ok(a.blackfrost.overallSeverity>=0 && a.blackfrost.overallSeverity<=100);
   assert.equal(a.blackfrost.history.length,a.alerts.length);
   assert.ok(a.blackfrost.sectors.crown_of_night.windKph > a.blackfrost.sectors.wolfs_teeth.windKph);

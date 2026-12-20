@@ -3103,7 +3103,7 @@ export class GameSimulation {
     if (newDay) {
       this.updateSeasonAndWeather();
       s.blackfrost = ensureBlackfrostState(s.blackfrost);
-      const blackfrostReports = tickBlackfrostDaily(s, this.rng);
+      const blackfrostReports = tickBlackfrostDaily(s);
       for (const report of blackfrostReports) this.logChronicle('Blackfrost Watch', report.title + ': ' + report.text);
       // Synchronize same-day season modifiers, trade route flow, and commodity spot prices
       // BEFORE tickLogisticsDaily / tickEconomyDaily so imports and prices reflect live corridor conditions
