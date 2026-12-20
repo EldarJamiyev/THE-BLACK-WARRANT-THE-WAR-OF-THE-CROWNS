@@ -1736,14 +1736,23 @@ class BlackWarrantApp {
         if (res?.message) this.showFeedback(res.message);
         this.renderDrawer();
         this.refreshHUD();
-      } else if (action === 'record-two-hearths-consent') {
+      } else if (action === 'ask-two-hearths-consent') {
         audio.playSealStamp();
         const participantId = actEl.dataset.person;
-        const granted = actEl.dataset.granted === 'true';
-        const res = this.sim.enqueueCommand({ type: 'RECORD_TWO_HEARTHS_CONSENT', participantId, granted });
-        if (res?.message) this.showFeedback(res.message);
-        this.renderDrawer();
-        this.refreshHUD();
+        const participantName = participantId === 'aliya_jamiyeva' ? 'Grand Duchess Aliya Jamiyeva' : participantId === 'mirelle_ashcombe' ? 'Lady Mirelle Ashcombe' : null;
+        if (!participantName) {
+          this.showFeedback('Unknown Two Hearths participant.');
+          return;
+        }
+        this.openParleyStage(participantId);
+        const question = [
+          'Eldar asks you privately, without pressure, whether you personally consent to the proposed Articles of the Two Hearths.',
+          'The proposal would preserve Aliya’s existing first-wife and Standing Civil Regent position, preserve Mirelle’s Blackfen title and jurisdiction, create no automatic dowry or property transfer, and remain subject to High Court review and a separate contract.',
+          'Your answer is your own. A refusal or request for time changes none of your existing rights, titles, household position or protection.',
+          'Begin your reply with exactly one first line: CONSENT DECISION: GRANTED, CONSENT DECISION: DECLINED, or CONSENT DECISION: UNDECIDED.',
+          'Use GRANTED only if you freely and independently consent; use DECLINED if you refuse; use UNDECIDED if you need time, information or changed terms. Follow the first line with your reasons in your own voice. Do not claim consent on another person’s behalf.'
+        ].join(' ');
+        await this.handleFreeTextParley(participantId, question, { twoHearthsConsentRequest: true });
       } else if (action === 'register-two-hearths-articles') {
         audio.playSealStamp();
         const docketId = document.getElementById('twoHearthsDocketId')?.value?.trim() || '';
@@ -3907,7 +3916,25 @@ class BlackWarrantApp {
     }
     if (res?.error) {
       this.parleyBridgeState.lastError = { code: res.errorCode, message: res.errorMessage };
+      if (extraOpts.twoHearthsConsentRequest) this.showFeedback('No consent was recorded because the private Parley response did not complete.');
     } else if (res) {
+      if (extraOpts.twoHearthsConsentRequest) {
+        const firstLine = String(res.reply || '').split(/\\r?\\n/, 1)[0].trim();
+        const decisionMatch = firstLine.match(/^\\*{0,2}CONSENT\\s+DECISION:\\s*(GRANTED|DECLINED|UNDECIDED)\\*{0,2}$/i);
+        if (decisionMatch && decisionMatch[1].toUpperCase() !== 'UNDECIDED' && ['aliya_jamiyeva', 'mirelle_ashcombe'].includes(charId)) {
+          const decision = decisionMatch[1].toUpperCase();
+          const consentResult = this.sim.enqueueCommand({
+            type: 'RECORD_TWO_HEARTHS_CONSENT',
+            participantId: charId,
+            granted: decision === 'GRANTED',
+            note: res.reply,
+            source: { type: 'private_parley', authority: 'roleplay_engine', participantId: charId, decision }
+          });
+          this.showFeedback(consentResult?.message || 'Her private Parley decision has been submitted to the dynastic record.');
+        } else {
+          this.showFeedback('No explicit consent or refusal was given. Her decision remains pending.');
+        }
+      }
       const nextRec = this.sim.state.npcMemories?.[charId] || prevSnap;
       const nextDir = getDirectedRelationship(this.sim.state, charId, 'eldar_garamov') || {};
       const deltaObj = {
