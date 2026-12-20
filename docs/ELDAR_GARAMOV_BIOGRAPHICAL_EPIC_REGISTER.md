@@ -220,6 +220,13 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 131. **Founding Bannermen — PARTIAL.** The initial cadre and senior officers are recorded; do not invent an exhaustive roster.
 132. **Fallen comrades — ESTABLISHED / PARTIAL.** Eleven at Widow's Notch, memorialized; additional losses remain specific to their own events.
 
+## New family and relationship canon additions
+
+- **Darian Garamov — ACKNOWLEDGED NATURAL SON.** Son of Eldar Garamov and Eveline Rosenthal; born when Eldar was nineteen and Eveline eighteen; age thirteen on Campaign Day 1. His paternity is openly acknowledged and entered in the Dynastic Register. He has no automatic succession claim; Serella remains the established House heir. Master Edran Thalen instructs him personally; he remains outside the Black Banner and all permanent force totals.
+- **Lady Eveline Rosenthal — ADULT FORMER COMPANION / CO-PARENT.** Veyrmark noble origin; age thirty-one on Campaign Day 1. Her lasting affection for Eldar and their co-parenting relationship do not make them spouses. She retains her own identity and envoy authority.
+- **Lady Mirelle Ashcombe — MUTUAL ADULT AFFECTION / PROSPECTIVE SECOND WIFE.** Eldar and Mirelle hold mutual affection and admiration 100/100. She remains Warden of Blackfen. The Articles of the Two Hearths are proposed, not ratified; neither woman’s consent is assumed, and no second wedding is established.
+- **Darian’s training record — PRE-CAMPAIGN.** Master Edran Thalen is his personal instructor. Darian’s supervised 3–2 points win over Ser Garrick Vane was a narrow technical exhibition using blunted practice weapons and padded protection; Garrick remains the more experienced senior champion. Darian’s roguery knowledge is theoretical and defensive, not operative skill.
+
 **Private routines and preferences:** 05:00 sword sharpening, evening ledger audit, midnight sentinel inspection, pine-needle tea, Nightfall, ancestral signet, Map-Vault, High Battlements, Training Yard, Greybridge and Frostgate Outer Hall are in the character matrix. Meals, drinks, favourite locations, weapons and animal companions are displayed through the dossier; they require equivalent scene time only where a literary sequence benefits, not filler scenes.
 
 ## 12. Political history, reputation and opposition
