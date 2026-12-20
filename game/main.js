@@ -149,6 +149,10 @@ import {
   castGreatGatheringRollCall
 } from './war-council-engine.js';
 import { renderTimelapseCanvasFrame, ensureTimelapseState } from './timelapse.js';
+import { getAvailableBattleReplays } from './battle-replay.js';
+import { renderBattleReplayDockHTML, updateBattleReplayDockTelemetry } from './ui/battle-replay-viewer.js';
+import { buildFamilyTreeModel } from './family-tree.js';
+import { renderFamilyTreeModalHTML } from './ui/family-tree-modal.js';
 import {
   buildSovereignAnnalsHTML,
   buildSovereignAnnalsMarkdown,
@@ -2649,6 +2653,117 @@ class BlackWarrantApp {
       } else if (action === 'timelapse-speed') {
         this._timelapseSpeed = Math.max(1, Number(actEl.dataset.speed) || 1);
         this.showFeedback(`Timelapse speed set to ${this._timelapseSpeed}×.`);
+      } else if (action === 'open-battle-replay') {
+        audio.playClick();
+        this.closeModal();
+        this.closeDrawer();
+        this.openBattleReplayViewer(actEl.dataset.replayId || null);
+      } else if (action === 'close-battle-replay') {
+        audio.playClick();
+        this.closeBattleReplayViewer();
+      } else if (action === 'replay-toggle-play') {
+        audio.playClick();
+        if (this._battleReplayState?.active) {
+          this._battleReplayState.playing = !this._battleReplayState.playing;
+          if (this._battleReplayState.playing && this._battleReplayState.timeSec >= (this._battleReplayState.replay?.durationSec || 1) - 0.1) {
+            this._battleReplayState.timeSec = 0;
+          }
+          const btn = document.getElementById('btrPlayBtn');
+          if (btn) {
+            btn.textContent = this._battleReplayState.playing ? 'Pause' : 'Play';
+            btn.setAttribute('aria-label', this._battleReplayState.playing ? 'Pause tactical replay' : 'Play tactical replay');
+          }
+          if (this._battleReplayState.playing) this._startBattleReplayLoop();
+          else this._stopBattleReplayLoop();
+        }
+      } else if (action === 'replay-speed') {
+        audio.playClick();
+        if (this._battleReplayState?.active) {
+          this._battleReplayState.speed = Math.max(0.5, Number(actEl.dataset.speed) || 1);
+          this._renderBattleReplayDock();
+        }
+      } else if (action === 'replay-step') {
+        audio.playClick();
+        if (this._battleReplayState?.active && this._battleReplayState.replay) {
+          const delta = Number(actEl.dataset.delta) || 0;
+          const dur = Math.max(1, Number(this._battleReplayState.replay.durationSec || 1));
+          this._battleReplayState.playing = false;
+          this._stopBattleReplayLoop();
+          this._battleReplayState.timeSec = Math.max(0, Math.min(dur, (this._battleReplayState.timeSec || 0) + delta));
+          this._syncBattleReplayFrame();
+        }
+      } else if (action === 'replay-jump-time') {
+        audio.playClick();
+        if (this._battleReplayState?.active && this._battleReplayState.replay) {
+          const t = Number(actEl.dataset.time) || 0;
+          const dur = Math.max(1, Number(this._battleReplayState.replay.durationSec || 1));
+          this._battleReplayState.playing = false;
+          this._stopBattleReplayLoop();
+          this._battleReplayState.timeSec = Math.max(0, Math.min(dur, t));
+          this._syncBattleReplayFrame();
+        }
+      } else if (action === 'replay-toggle-layer') {
+        audio.playClick();
+        const layer = actEl.dataset.layer;
+        if (this._battleReplayState?.active && ['showTrails', 'showVectors', 'showCasualtyMarkers'].includes(layer)) {
+          this._battleReplayState[layer] = !this._battleReplayState[layer];
+          this._renderBattleReplayDock();
+          this.markMapDirty();
+        }
+      } else if (action === 'replay-center-map') {
+        audio.playClick();
+        const r = this._battleReplayState?.replay;
+        if (r && this.mapRenderer) {
+          this.mapRenderer.centerOn(r.worldX, r.worldY, Math.max(0.95, this.mapRenderer.scale), true);
+          this.markMapDirty();
+        }
+      } else if (action === 'open-family-tree') {
+        audio.playClick();
+        this.openFamilyTreeModal();
+      } else if (action === 'family-select-node') {
+        audio.playClick();
+        this.openFamilyTreeModal({
+          ...(this._familyTreeState || {}),
+          selectedNodeId: actEl.dataset.nodeId
+        });
+      } else if (action === 'family-switch-tab') {
+        audio.playClick();
+        this.openFamilyTreeModal({
+          ...(this._familyTreeState || {}),
+          tab: actEl.dataset.tab || 'tree'
+        });
+      } else if (action === 'family-switch-lineage') {
+        audio.playClick();
+        const lineageId = actEl.dataset.lineage === 'valedorn' ? 'valedorn' : 'garamov';
+        this.openFamilyTreeModal({
+          ...(this._familyTreeState || {}),
+          lineageId,
+          selectedNodeId: lineageId === 'valedorn' ? 'eldar_throne_claim' : 'eldar_garamov'
+        });
+      } else if (action === 'family-open-dossier') {
+        audio.playClick();
+        const cid = actEl.dataset.id;
+        if (cid) this.openCharacterDossierModal(cid);
+      } else if (action === 'family-open-parley') {
+        audio.playClick();
+        const cid = actEl.dataset.id;
+        if (cid) this.openParleyStage(cid);
+      } else if (action === 'family-draft-pact') {
+        audio.playSealStamp();
+        const res = this.sim.enqueueCommand({ type: 'DRAFT_MARRIAGE_CONTRACT', candidateId: actEl.dataset.id });
+        if (res?.message) this.showFeedback(res.message);
+        this.refreshHUD();
+        this.openFamilyTreeModal({ ...(this._familyTreeState || {}), tab: 'pacts' });
+      } else if (action === 'family-rose-garden') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({ type: 'VISIT_ROSE_GARDEN', kind: 'rose_garden' });
+        if (res?.message) this.showFeedback(res.message);
+        this.refreshHUD();
+        this.openFamilyTreeModal({ ...(this._familyTreeState || {}), tab: 'pacts' });
+      } else if (action === 'family-open-dynasty-drawer') {
+        audio.playClick();
+        this.closeModal();
+        this.openDrawer('dynasty');
       } else if (action === 'export-annals-html' || action === 'export-annals-md') {
         audio.playSealStamp();
         const isMd = action === 'export-annals-md';
@@ -3319,6 +3434,8 @@ class BlackWarrantApp {
           this.commandPalette.close();
         } else if (document.getElementById('modalBackdrop').classList.contains('open')) {
           this.closeModal();
+        } else if (this._battleReplayState?.active) {
+          this.closeBattleReplayViewer();
         } else if (this.activeDrawerId) {
           this.closeDrawer();
         } else if (this.activeViewMode === 'seat') {
@@ -4124,6 +4241,151 @@ class BlackWarrantApp {
     if (typeof this._drawTimelapseFrame === 'function') this._drawTimelapseFrame();
     const delayMs = Math.max(80, Math.round(700 / (this._timelapseSpeed || 2)));
     setTimeout(() => this._stepTimelapsePlayback(), delayMs);
+  }
+
+  openBattleReplayViewer(replayId = null) {
+    if (this.activeViewMode === 'seat') {
+      this.returnToRealmAtlas();
+    }
+    const replays = getAvailableBattleReplays(this.sim.state, this.sim.graph);
+    const chosen = (replayId && replays.find(r => r.id === replayId)) || replays[0];
+    if (!chosen) {
+      this.showFeedback('No tactical battle records available for replay.');
+      return;
+    }
+    this._stopBattleReplayLoop();
+    this._battleReplayList = replays;
+    this._battleReplayState = {
+      active: true,
+      replay: chosen,
+      timeSec: 0,
+      playing: true,
+      speed: 1,
+      showTrails: true,
+      showVectors: true,
+      showCasualtyMarkers: true
+    };
+    document.body.classList.add('battle-replay-active');
+    if (this.mapRenderer) {
+      this.mapRenderer.battleReplayOverlay = this._battleReplayState;
+      this.mapRenderer.centerOn(chosen.worldX, chosen.worldY, Math.max(0.84, Math.min(1.15, this.mapRenderer.scale || 0.92)), true);
+      this.markMapDirty();
+    }
+    this._renderBattleReplayDock();
+    this._startBattleReplayLoop();
+  }
+
+  closeBattleReplayViewer() {
+    this._stopBattleReplayLoop();
+    this._battleReplayState = null;
+    document.body.classList.remove('battle-replay-active');
+    if (this.mapRenderer) {
+      this.mapRenderer.battleReplayOverlay = null;
+      this.markMapDirty();
+    }
+    const host = document.getElementById('battleReplayHost');
+    if (host) {
+      host.innerHTML = '';
+      host.classList.remove('open');
+    }
+  }
+
+  _renderBattleReplayDock() {
+    const host = document.getElementById('battleReplayHost');
+    if (!host || !this._battleReplayState?.active) return;
+    host.innerHTML = renderBattleReplayDockHTML(
+      this._battleReplayList || [],
+      this._battleReplayState.replay,
+      this._battleReplayState
+    );
+    host.classList.add('open');
+
+    const sel = host.querySelector('#battleReplaySelect');
+    sel?.addEventListener('change', () => {
+      const next = (this._battleReplayList || []).find(r => r.id === sel.value);
+      if (!next || !this._battleReplayState) return;
+      this._battleReplayState.replay = next;
+      this._battleReplayState.timeSec = 0;
+      this._battleReplayState.playing = true;
+      if (this.mapRenderer) {
+        this.mapRenderer.centerOn(next.worldX, next.worldY, Math.max(0.92, Math.min(1.35, this.mapRenderer.scale || 1.0)), true);
+        this.markMapDirty();
+      }
+      this._renderBattleReplayDock();
+      this._startBattleReplayLoop();
+    });
+
+    const scrubber = host.querySelector('#battleReplayScrubber');
+    scrubber?.addEventListener('input', () => {
+      if (!this._battleReplayState?.active) return;
+      this._battleReplayState.playing = false;
+      this._stopBattleReplayLoop();
+      this._battleReplayState.timeSec = Number(scrubber.value) || 0;
+      const playBtn = host.querySelector('#btrPlayBtn');
+      if (playBtn) {
+        playBtn.textContent = 'Play';
+        playBtn.setAttribute('aria-label', 'Play tactical replay');
+      }
+      this._syncBattleReplayFrame();
+    });
+  }
+
+  _syncBattleReplayFrame() {
+    const host = document.getElementById('battleReplayHost');
+    if (!host || !this._battleReplayState?.active || !this._battleReplayState.replay) return;
+    updateBattleReplayDockTelemetry(host, this._battleReplayState.replay, this._battleReplayState.timeSec);
+    const playBtn = host.querySelector('#btrPlayBtn');
+    if (playBtn) {
+      playBtn.textContent = this._battleReplayState.playing ? 'Pause' : 'Play';
+    }
+    this.markMapDirty();
+  }
+
+  _startBattleReplayLoop() {
+    this._stopBattleReplayLoop();
+    if (!this._battleReplayState?.active || !this._battleReplayState.playing) return;
+    let lastTs = performance.now();
+    this._battleReplayTimer = setInterval(() => {
+      const st = this._battleReplayState;
+      if (!st?.active || !st.playing || !st.replay) {
+        this._stopBattleReplayLoop();
+        return;
+      }
+      const now = performance.now();
+      const dt = Math.min(0.25, Math.max(0.016, (now - lastTs) / 1000));
+      lastTs = now;
+      const dur = Math.max(1, Number(st.replay.durationSec || 1));
+      st.timeSec = Math.min(dur, (st.timeSec || 0) + dt * (st.speed || 1) * 3.5);
+      if (st.timeSec >= dur) {
+        st.playing = false;
+        this._stopBattleReplayLoop();
+      }
+      this._syncBattleReplayFrame();
+    }, 60);
+  }
+
+  _stopBattleReplayLoop() {
+    if (this._battleReplayTimer) {
+      clearInterval(this._battleReplayTimer);
+      this._battleReplayTimer = null;
+    }
+  }
+
+  openFamilyTreeModal(opts = {}) {
+    this.activeSettlement = null;
+    this.activeParley = null;
+    this.closeDrawer();
+    const prev = this._familyTreeState || { lineageId: 'garamov', tab: 'tree', selectedNodeId: 'eldar_garamov' };
+    this._familyTreeState = {
+      lineageId: opts.lineageId || prev.lineageId || 'garamov',
+      tab: opts.tab || prev.tab || 'tree',
+      selectedNodeId: opts.selectedNodeId || prev.selectedNodeId || 'eldar_garamov'
+    };
+    const model = buildFamilyTreeModel(this.sim);
+    const backdrop = document.getElementById('modalBackdrop');
+    if (!backdrop) return;
+    backdrop.innerHTML = renderFamilyTreeModalHTML(model, this._familyTreeState);
+    backdrop.classList.add('open');
   }
 
   openDilemmaModal(dilemma) {

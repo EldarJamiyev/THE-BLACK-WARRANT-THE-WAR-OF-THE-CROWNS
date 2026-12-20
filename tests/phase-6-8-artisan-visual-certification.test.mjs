@@ -479,3 +479,21 @@ test('Phase 6.17: Every settlement court figure uses the same portrait-first sov
     'Deep Reach character portraits must use the same portrait dimensions'
   );
 });
+
+test('Phase 6.18: Main menu uses attached key art and keeps Sovereign Overview docked below the unobstructed artwork frame', () => {
+  const keyArtRel = 'public/assets/aistudio/main-menu_key_art_5909f077.jpeg';
+  assert.ok(fs.existsSync(path.join(ROOT, keyArtRel)), 'Attached main menu key art must exist in public/assets/aistudio/');
+
+  const gameHtml = fs.readFileSync(path.join(ROOT, 'game.html'), 'utf8');
+  assert.match(gameHtml, /src="\.\/public\/assets\/aistudio\/main-menu_key_art_5909f077\.jpeg"[^>]*class="title-stage-art"/);
+
+  const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(sw.includes("'./public/assets/aistudio/main-menu_key_art_5909f077.jpeg'"), 'sw.js must precache the current main menu key art');
+
+  const gameCss = fs.readFileSync(path.join(ROOT, 'game', 'game.css'), 'utf8');
+  const artisanCss = fs.readFileSync(path.join(ROOT, 'game', 'artisan-theme.css'), 'utf8');
+  assert.match(gameCss, /\.title-stage-right\s*\{[\s\S]*?grid-template-rows:\s*minmax\(0,\s*1fr\)\s+auto;/);
+  assert.match(gameCss, /\.title-backdrop\s*\{[\s\S]*?position:\s*relative;/);
+  assert.match(artisanCss, /#titleScreen #selectedSovereignCard\.artisan-vellum-sheet\s*\{[\s\S]*?position:\s*relative;/);
+});
+

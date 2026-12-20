@@ -27,6 +27,8 @@ const SOVEREIGN_COMMANDS = [
   { id: 'cmd_diplomacy', label: 'Seven Electors Breakdown & Quorum', meta: 'Drawer · High Throne & Electors', action: 'open-drawer', target: 'diplomacy' },
   { id: 'cmd_intrigue', label: 'Odran Voss Counter-Watch & Cipher Leads', meta: 'Drawer · Intelligence & Roguery', action: 'open-drawer', target: 'intrigue' },
   { id: 'cmd_dynasty', label: 'Dynasty & Standing Regency Status', meta: 'Drawer · Dynasty & Regency', action: 'open-drawer', target: 'dynasty' },
+  { id: 'cmd_family_tree', label: 'Interactive Family Tree & Succession Line', meta: 'Dynasty · Marriage Pacts & Claim Legitimacy', action: 'open-family-tree' },
+  { id: 'cmd_battle_replay', label: 'Post-Battle Tactical Replay Viewer on Map', meta: 'Military · Unit Movements & Casualty Breakdowns', action: 'open-battle-replay' },
   { id: 'cmd_mastery', label: 'Open 1,000-Node Mastery Matrix [Ctrl+K]', meta: 'Dock · Character & Skills', action: 'open-dock', target: 'character' },
   { id: 'cmd_chronicle_book', label: 'Read Book I Chronicle', meta: 'Chronicle · 18 Chapters + Survey', action: 'open-book' },
   { id: 'cmd_parchment', label: 'Switch Lens: Illuminated Parchment Atlas [O]', meta: 'Cartographic Lens', action: 'set-lens', target: 'parchment_atlas' },
@@ -293,6 +295,10 @@ export function createCommandPaletteController(getApp) {
       app.setLens(item.target);
     } else if (item.action === 'open-council') {
       app.openWarCouncilModal?.();
+    } else if (item.action === 'open-family-tree') {
+      app.openFamilyTreeModal?.();
+    } else if (item.action === 'open-battle-replay') {
+      app.openBattleReplayViewer?.();
     } else if (item.action === 'open-mixer') {
       app.openAudioMixerModal?.();
     } else if (item.action === 'assign-siege-engineer') {

@@ -444,6 +444,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           </div>
         ` : ''}
         <div class="action-row">
+          <button type="button" class="cmd-btn gold" data-action="open-family-tree" data-testid="btn-open-family-tree">Family Tree &amp; Succession Line</button>
           <button type="button" class="cmd-btn gold" data-action="visit-rose-garden">Walk in Aliya's Rose Garden (-18 Stress)</button>
           <button type="button" class="cmd-btn" data-action="send-campaign-letter">Send 55 km/day Sealed Letter (-8 Stress)</button>
           <button type="button" class="cmd-btn" data-action="open-parley" data-id="aliya_jamiyeva">Parley with Aliya</button>
@@ -1355,6 +1356,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           `).join('')}
         </div>
         <div class="action-row" style="margin-top:6px">
+          <button type="button" class="cmd-btn gold" data-action="open-battle-replay" data-testid="btn-open-battle-replay">Post-Battle Tactical Replay on Map</button>
           <button type="button" class="cmd-btn" data-action="export-battle-log-txt" data-testid="btn-export-battle-log-txt">Export Battle Log (.txt)</button>
         </div>
       </div>
@@ -1615,6 +1617,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         </div>
         <div class="action-row" style="flex-wrap:wrap">
           <button type="button" class="cmd-btn" data-action="export-save">Export JSON File</button>
+          <button type="button" class="cmd-btn gold" data-action="open-battle-replay">Post-Battle Tactical Replay</button>
           <button type="button" class="cmd-btn" data-action="export-battle-log-txt" data-testid="btn-export-battle-log-txt">Export Battle Log (.txt)</button>
           <button type="button" class="cmd-btn" data-action="export-war-record-md">Export War Record (.md)</button>
           <button type="button" class="cmd-btn gold" data-action="export-war-record-pdf">Export War Record (.pdf)</button>

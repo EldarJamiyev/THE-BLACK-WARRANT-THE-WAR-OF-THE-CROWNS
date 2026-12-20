@@ -8,7 +8,7 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.17.2';
+const CACHE_VERSION = 'bw-artisan-v6.18.0';
 const PRECACHE_URLS = [
   './game.html',
   './showcase.html',
@@ -24,7 +24,7 @@ const PRECACHE_URLS = [
   './assets/sprites/props/frontier/frontier-cairn-cluster.webp',
   './assets/sprites/props/frontier/watch-brazier-heather.webp',
   './manifest.webmanifest',
-  './assets/art/main-menu-stage.webp',
+  './public/assets/aistudio/main-menu_key_art_5909f077.jpeg',
   './assets/art/characters/VANE GARAMOV — Senior Patriarch of House Garamov, Grandfather of Eldar Garamov..jpg',
   './assets/art/characters/KORVIN VARGA — “THE FROST-LEDGER”.jpg',
   './assets/art/characters/DEREN KAUST — “THE MUSTER STEWARD”.jpg',

@@ -36,6 +36,7 @@ import { TerrainChunkBaker } from './terrain-baker.js';
 import { selectTerritorialStatus } from './territorial-engine.js';
 import { resolveEffectiveBannerUrl } from './heraldry.js';
 import { DEEP_REACH_MAP_LOCATION, isDeepReachMapLocationHit } from './deep-reach.js';
+import { renderBattleReplayOnCampaignMap } from './battle-replay.js';
 
 export const GRAPHICS_PROFILES = Object.freeze({
   low: Object.freeze({
@@ -423,6 +424,7 @@ export class WorldMapRenderer {
     this.penActive = false;
     this.penStrokes = [];
     this.activeStroke = null;
+    this.battleReplayOverlay = null;
 
     this.terrainBaker = new TerrainChunkBaker(this.world, {
       maxCachedChunks: 64,
@@ -3276,6 +3278,11 @@ export class WorldMapRenderer {
         ctx.drawImage(fogMask, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
         ctx.restore();
       }
+    }
+
+    // 14B2. Active Post-Battle Tactical Replay Overlay on Campaign Map
+    if (this.battleReplayOverlay?.active && this.battleReplayOverlay?.replay) {
+      renderBattleReplayOnCampaignMap(ctx, this, this.battleReplayOverlay);
     }
 
     ctx.restore(); // Exit World Coordinate Space

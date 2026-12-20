@@ -1658,8 +1658,8 @@ a:focus-visible {
   background: var(--oak-surface-grad);
   border-right: 1.5px solid var(--brass-dark);
   box-shadow: inset -1px 0 0 rgba(230, 198, 124, 0.14);
-  padding: 18px 20px 14px;
-  gap: 11px;
+  padding: 14px 16px 12px;
+  gap: 9px;
 }
 
 #titleScreen .title-main-heading {
@@ -1779,29 +1779,36 @@ a:focus-visible {
   color: var(--ink-muted);
 }
 
-/* Right Stage Vellum Sovereign Overview Card */
+/* Right Stage Vellum Sovereign Overview Dock (Below Unobstructed Key-Art Frame) */
 #titleScreen #selectedSovereignCard.artisan-vellum-sheet {
-  position: absolute;
-  right: 20px;
-  bottom: 18px;
+  position: relative;
+  right: auto;
+  bottom: auto;
   z-index: 3;
-  width: min(448px, calc(100% - 40px));
+  width: 100%;
+  max-width: 100%;
   padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.92fr);
+  grid-template-rows: auto auto auto;
+  align-items: stretch;
   background: var(--vellum-grad);
   border: 1.5px solid var(--brass-mid);
   border-radius: 6px;
   overflow: hidden;
   box-shadow:
-    0 18px 42px rgba(0, 0, 0, 0.78),
+    0 14px 32px rgba(0, 0, 0, 0.72),
     0 0 0 1px rgba(21, 16, 11, 0.85),
     inset 0 1px 0 rgba(255, 249, 232, 0.8);
 }
 
 #titleScreen .sovereign-card-header {
+  grid-column: 1 / -1;
+  grid-row: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 7px 14px;
+  padding: 6px 14px;
   background: var(--oak-horizontal-grad);
   border-bottom: 1.5px solid var(--brass-dark);
 }
@@ -1815,22 +1822,24 @@ a:focus-visible {
 }
 
 #titleScreen .sovereign-card-seal {
-  width: 24px;
-  height: 24px;
-  font-size: 12px;
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
 }
 
 #titleScreen .sovereign-card-hero {
+  grid-column: 1;
+  grid-row: 2;
   display: flex;
   align-items: flex-start;
-  gap: 11px;
-  padding: 11px 14px 8px;
+  gap: 10px;
+  padding: 8px 14px 6px;
   border-bottom: 1px solid rgba(116, 85, 38, 0.22);
 }
 
 #titleScreen .sovereign-card-portrait {
-  width: 54px;
-  height: 66px;
+  width: 48px;
+  height: 58px;
   border-radius: 4px;
   object-fit: cover;
   object-position: 50% 18%;
@@ -1845,36 +1854,39 @@ a:focus-visible {
 
 #titleScreen .artisan-vellum-sheet .sovereign-card-name {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
   color: #1f140b;
   letter-spacing: 0.05em;
 }
 
 #titleScreen .sovereign-card-subtitle {
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   color: #6b4c24;
   margin-top: 1px;
 }
 
 #titleScreen .sovereign-card-quote {
-  margin: 4px 0 0;
+  margin: 3px 0 0;
   font-family: Georgia, serif;
   font-style: italic;
   font-size: 10.5px;
-  line-height: 1.3;
+  line-height: 1.25;
   color: #4f3a24;
 }
 
 #titleScreen .artisan-vellum-sheet .sovereign-card-specs {
-  padding: 8px 14px;
-  gap: 3px;
-  font-size: 11px;
+  grid-column: 1;
+  grid-row: 3;
+  padding: 6px 14px 9px;
+  gap: 2px;
+  font-size: 10.5px;
+  line-height: 1.28;
 }
 
 #titleScreen .artisan-vellum-sheet .sovereign-card-specs > div {
-  grid-template-columns: 94px 1fr;
+  grid-template-columns: 88px 1fr;
 }
 
 #titleScreen .artisan-vellum-sheet .sovereign-card-specs dt {
@@ -1887,12 +1899,16 @@ a:focus-visible {
 }
 
 #titleScreen .sovereign-card-params {
-  padding: 8px 14px 12px;
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  padding: 8px 14px 10px;
   background: rgba(189, 163, 113, 0.22);
-  border-top: 1px solid rgba(116, 85, 38, 0.24);
+  border-top: 0;
+  border-left: 1px solid rgba(116, 85, 38, 0.24);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  justify-content: space-between;
+  gap: 6px;
 }
 
 #titleScreen .sovereign-params-label {
@@ -1927,19 +1943,19 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
-  font-size: 11px;
+  gap: 6px 10px;
+  font-size: 10.5px;
   color: #2e1f12;
 }
 
 #titleScreen .sovereign-card-params .title-chk-label {
   color: #2e1f12;
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 #titleScreen .sovereign-card-params .title-seed-label {
   color: #4a341e;
-  font-size: 11px;
+  font-size: 10.5px;
   margin-left: auto;
 }
 
@@ -1949,7 +1965,7 @@ a:focus-visible {
   color: #21150c;
   width: 78px;
   padding: 2px 6px;
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 #titleScreen .sovereign-card-actions {
@@ -1961,6 +1977,7 @@ a:focus-visible {
 
 #titleScreen .sovereign-launch-btn {
   padding: 8px 10px;
+  justify-content: center;
   font-family: var(--font-display);
   font-size: 11px;
   letter-spacing: 0.08em;
@@ -1971,6 +1988,7 @@ a:focus-visible {
 
 #titleScreen .sovereign-rules-btn {
   padding: 8px 10px;
+  justify-content: center;
   font-family: var(--font-display);
   font-size: 11px;
   letter-spacing: 0.08em;
@@ -1988,15 +2006,34 @@ a:focus-visible {
   #titleScreen .start-ruler-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  #titleScreen #selectedSovereignCard.artisan-vellum-sheet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  #titleScreen .sovereign-card-header,
+  #titleScreen .sovereign-card-hero,
+  #titleScreen .artisan-vellum-sheet .sovereign-card-specs,
+  #titleScreen .sovereign-card-params {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  #titleScreen .sovereign-card-params {
+    border-left: 0;
+    border-top: 1px solid rgba(116, 85, 38, 0.24);
+  }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
+  #titleScreen .title-stage-left {
+    border-right: 0;
+    border-bottom: 1.5px solid var(--brass-dark);
+  }
   #titleScreen #selectedSovereignCard.artisan-vellum-sheet {
     position: relative;
     right: auto;
     bottom: auto;
-    width: auto;
-    margin: 12px;
+    width: 100%;
+    margin: 0;
   }
 }
 

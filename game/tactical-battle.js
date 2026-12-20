@@ -23,6 +23,12 @@ import { TOGRUL_GARAMOV_CANON, TOGRUL_GARAMOV_PORTRAIT } from './togrul-garamov-
 import { resolveEffectiveBannerUrl } from './heraldry.js';
 import { getPeakWorldPresence } from './eldar-sovereign-canon.js';
 import { DEEP_REACH_NODES, DEEP_REACH_TACTICAL_RULES } from './deep-reach.js';
+import {
+  captureTacticalReplayFrame,
+  buildUnitReplayRoster,
+  MAX_REPLAY_FRAMES,
+  REPLAY_SAMPLE_INTERVAL_SEC
+} from './battle-replay.js';
 
 export const BATTLE_W = 1600;
 export const BATTLE_H = 1000;
@@ -665,6 +671,11 @@ export class TacticalBattleEngine {
         : 'Enemy supply lines remain open. Hold terrain bottlenecks and preserve flank cohesion.'
     ];
     this.aftermath = null;
+    this._replayFrames = [captureTacticalReplayFrame(this.units, 0, BATTLE_W, BATTLE_H)];
+    this._replayEvents = [
+      { t: 0, kind: 'deploy', label: `Deployment at ${this.scenario.title}`, nx: 0.22, ny: 0.50 }
+    ];
+    this._lastReplaySampleSec = 0;
   }
 
   /**
@@ -1062,6 +1073,8 @@ export class TacticalBattleEngine {
     if (this.phase !== 'deployment') return;
     this.phase = 'active';
     this.paused = false;
+    this._replayFrames = [captureTacticalReplayFrame(this.units, 0, BATTLE_W, BATTLE_H)];
+    this._lastReplaySampleSec = 0;
     this.battleLog.unshift('War-horns sound! Battle engaged — use 0–4 to pick divisions and F1–F9 for orders.');
   }
 
@@ -1671,6 +1684,11 @@ export class TacticalBattleEngine {
       }
     }
 
+    if ((this.elapsedSec - (this._lastReplaySampleSec || 0)) >= REPLAY_SAMPLE_INTERVAL_SEC && this._replayFrames.length < MAX_REPLAY_FRAMES - 1) {
+      this._replayFrames.push(captureTacticalReplayFrame(this.units, this.elapsedSec, BATTLE_W, BATTLE_H));
+      this._lastReplaySampleSec = this.elapsedSec;
+    }
+
     const activePlayers = this.units.filter(u => u.side === 'player' && u.men > 0 && !u.routed);
     const activeEnemies = this.units.filter(u => u.side === 'enemy' && u.men > 0 && !u.routed);
     if (activeEnemies.length === 0) {
@@ -1723,6 +1741,15 @@ export class TacticalBattleEngine {
       target.routed = true;
       this.battleLog.unshift(`${target.name} broke formation and routed!`);
       this.spawnParticle(target.x, target.y - 34, 0, -20, '#f5d284', 1.2, 'callout', { text: 'ROUTING!' });
+      if (Array.isArray(this._replayEvents) && this._replayEvents.length < 24) {
+        this._replayEvents.push({
+          t: Number((this.elapsedSec || 0).toFixed(1)),
+          kind: 'rout',
+          label: `${target.name} broke formation and routed!`,
+          nx: Number(Math.max(0, Math.min(1, target.x / BATTLE_W)).toFixed(3)),
+          ny: Number(Math.max(0, Math.min(1, target.y / BATTLE_H)).toFixed(3))
+        });
+      }
     }
   }
 
@@ -1804,7 +1831,26 @@ export class TacticalBattleEngine {
       operationalFatigueDelta,
       endingMoraleAvg,
       eldarWoundedSevere,
-      unitCasualtiesByRole: { ...this.casualtiesByRole }
+      unitCasualtiesByRole: { ...this.casualtiesByRole },
+      tacticalReplay: {
+        terrainType: this.scenario.terrainType || 'open_field',
+        durationSec: Math.max(1, Number((this.elapsedSec || 1).toFixed(1))),
+        roster: buildUnitReplayRoster(this.units, this.casualtiesByUnitId),
+        events: [
+          ...(Array.isArray(this._replayEvents) ? this._replayEvents : []),
+          {
+            t: Number(Math.max(1, this.elapsedSec || 1).toFixed(1)),
+            kind: resolvedOutcome,
+            label: `${resolvedOutcome === 'victory' ? 'Tactical Victory' : 'Withdrawal'} — ${playerLosses} Black Banner casualties (${fatalities} slain, ${woundedRecoverable} wounded) · ${enemyLosses} enemy casualties.`,
+            nx: 0.50,
+            ny: 0.50
+          }
+        ],
+        frames: [
+          ...(Array.isArray(this._replayFrames) ? this._replayFrames : []),
+          captureTacticalReplayFrame(this.units, Math.max(0.5, this.elapsedSec || 0.5), BATTLE_W, BATTLE_H)
+        ].slice(0, MAX_REPLAY_FRAMES)
+      }
     };
   }
 

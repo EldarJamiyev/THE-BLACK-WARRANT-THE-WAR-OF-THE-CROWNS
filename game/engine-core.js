@@ -18,6 +18,7 @@ import { createInitialTimelapseState, ensureTimelapseState, recordTimelapseKeyfr
 import { createInitialDeepReachState, ensureDeepReachState, tickDeepReachDaily, applyDeepReachOrder, validateDeepReachState } from './deep-reach.js';
 import { createInitialGaramovDomainOperations, ensureGaramovDomainOperations, applyGaramovDomainOperationDelta } from './garamov-domain-operations.js';
 import { ensureWarCouncilState, summonVassalCommander, issueMilitaryDirective, tickWarCouncilDaily } from './war-council-engine.js';
+import { recordBattleReplay, ensureBattleReplays } from './battle-replay.js';
 import { CHRONICLE_BOOK_META, CHRONICLE_SURVEY_SECTORS, HISTORICAL_MILESTONES_CODEX } from './chronicle-book.js';
 import { createSeededRng } from './world-scale-manifest.js';
 import { ProvinceGraph, PARTY_MARCH_PROFILES } from './province-graph.js';
@@ -599,6 +600,7 @@ export class GameSimulation {
       npcMemories: {},
       persistentNpcMemories: createInitialPersistentNpcMemories(`bw_camp_${Number(this.seed || 0).toString(36)}`),
       timelapse: createInitialTimelapseState(),
+      battleReplays: [],
       resolvedTopics: {},
       dispatchResponses: {},
       intelligence: {
@@ -3726,13 +3728,27 @@ export class GameSimulation {
     };
 
     const message = `${label}: ${String(aftermath.outcome).toUpperCase()} (${lossSync.fatalities} slain, ${lossSync.woundedAdded} wounded in infirmary, ${enemyLosses} enemy casualties, ${prisonersCaptured} prisoners captured, +${aftermath.outcome === 'victory' ? aftermath.ransomValueSM : 0} SM ransoms).`;
+    ensureBattleReplays(s);
+    const savedReplay = recordBattleReplay(s, {
+      ...aftermath,
+      tacticalReplay: rawAftermath?.tacticalReplay || aftermath.tacticalReplay || null,
+      battleId,
+      fatalities: lossSync.fatalities,
+      woundedRecoverable: lossSync.woundedAdded,
+      enemyLosses,
+      prisonersCaptured,
+      nobleCaptives
+    }, this.graph);
+    if (savedReplay && s.politics.pendingBattleAftermath) {
+      s.politics.pendingBattleAftermath.replayId = savedReplay.id;
+    }
     recordBattleCausalImpact(s, this.graph, aftermath);
     this.logChronicle('Tactical Battle', message);
     if (regencyIncapacityMsg) this.logChronicle('Standing Regency', regencyIncapacityMsg);
     this.evaluateCampaignEndings();
     this.emit('battleAftermath', s.politics.pendingBattleAftermath);
     this.emit('stateChanged', s);
-    return { ok: true, battleId, message, lossSync, pendingAftermath: s.politics.pendingBattleAftermath };
+    return { ok: true, battleId, replayId: savedReplay?.id || null, message, lossSync, pendingAftermath: s.politics.pendingBattleAftermath };
   }
 
   resolveBattleAftermath(choiceId) {
@@ -4519,6 +4535,10 @@ export class GameSimulation {
       this.state.timelapse = createInitialTimelapseState();
     }
     ensureTimelapseState(this.state);
+    this.state.battleReplays = Array.isArray(parsed.battleReplays)
+      ? JSON.parse(JSON.stringify(parsed.battleReplays))
+      : [];
+    ensureBattleReplays(this.state);
     if (parsed.resolvedTopics) this.state.resolvedTopics = { ...parsed.resolvedTopics };
     this.state.dispatchResponses = parsed.dispatchResponses && typeof parsed.dispatchResponses === 'object'
       ? { ...parsed.dispatchResponses }
