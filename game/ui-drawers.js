@@ -504,11 +504,13 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             return '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px"><span style="flex:1;min-width:180px;font-size:11px">' + esc(person.label) + '</span><strong style="font-size:10px;color:' + (consent.status === 'granted' ? 'var(--emerald)' : consent.status === 'declined' ? '#d98a6c' : 'var(--gold-bright)') + '">' + esc(String(consent.status || 'pending').toUpperCase()) + '</strong>' + responseButtons + '</div>';
           }).join('')}
         </div>
-        ${articles.status === 'awaiting_high_court'
-          ? '<div style="margin-top:8px;padding:8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px"><label for="twoHearthsDocketId" style="display:block;font-size:11px;color:var(--ink-muted);margin-bottom:4px">High Court docket reference</label><input id="twoHearthsDocketId" type="text" maxlength="80" placeholder="e.g. HC-GAR-0001" style="width:100%;box-sizing:border-box;background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;padding:6px;font:inherit;font-size:11px"><button type="button" class="cmd-btn gold" data-action="register-two-hearths-articles" style="margin-top:5px">Submit for High Court Ratification</button></div>'
-          : articles.highCourt?.docketId
-            ? '<small style="display:block;color:var(--emerald);margin-top:6px">High Court docket: ' + esc(articles.highCourt.docketId) + ' · ' + esc(articles.highCourt.decision || '') + '</small>'
-            : ''
+        ${articles.status === 'awaiting_high_court' && articles.highCourt?.status !== 'submitted'
+          ? '<div style="margin-top:8px;padding:8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px"><label for="twoHearthsDocketId" style="display:block;font-size:11px;color:var(--ink-muted);margin-bottom:4px">High Court docket reference</label><input id="twoHearthsDocketId" type="text" maxlength="80" placeholder="e.g. HC-GAR-0001" style="width:100%;box-sizing:border-box;background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;padding:6px;font:inherit;font-size:11px"><button type="button" class="cmd-btn gold" data-action="register-two-hearths-articles" style="margin-top:5px">File Petition for High Court Review</button></div>'
+          : articles.highCourt?.status === 'submitted'
+            ? '<small style="display:block;color:var(--gold-bright);margin-top:6px">Petition filed under docket ' + esc(articles.highCourt.docketId) + '. Await the Court’s recorded ruling in the Realm → Domain High Court Docket.</small>'
+            : articles.highCourt?.docketId
+              ? '<small style="display:block;color:var(--emerald);margin-top:6px">High Court docket: ' + esc(articles.highCourt.docketId) + ' · ' + esc(articles.highCourt.decision || '') + '</small>'
+              : ''
         }
         ${mirelleContract
           ? '<div style="margin-top:8px;padding:8px;background:#16100b;border:1px solid var(--border-hairline);border-radius:4px" data-testid="two-hearths-contract"><strong style="display:block;color:var(--gold-bright);font-size:11px">Mirelle Marriage Contract · ' + esc(String(mirelleContract.status || 'unknown').toUpperCase()) + '</strong><small style="display:block;color:var(--ink-muted);margin-top:3px">' + esc(mirelleContract.termsSummary || 'No terms recorded') + '</small>' +
