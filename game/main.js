@@ -3930,6 +3930,7 @@ class BlackWarrantApp {
     if (res?.error) {
       this.parleyBridgeState.lastError = { code: res.errorCode, message: res.errorMessage };
       if (extraOpts.twoHearthsConsentRequest) this.showFeedback('No consent was recorded because the private Parley response did not complete.');
+      if (extraOpts.twoHearthsChurchRecognitionRequest) this.showFeedback('No Church ruling was recorded because the private Parley response did not complete.');
       if (extraOpts.twoHearthsChurchRecognitionRequest) this.showFeedback('No Church ruling was recorded because Aurelian’s private Parley response did not complete.');
     } else if (res) {
       if (extraOpts.twoHearthsConsentRequest) {
@@ -3973,6 +3974,22 @@ class BlackWarrantApp {
           this.showFeedback(recognitionResult?.message || 'Aurelian’s ecclesiastical ruling has been submitted to the dynastic record.');
         } else {
           this.showFeedback('No explicit Church ruling was issued. Recognition remains unresolved and the wedding remains locked.');
+        }
+      }
+      if (extraOpts.twoHearthsChurchRecognitionRequest) {
+        const firstLine = String(res.reply || '').split(/\r?\n/, 1)[0].trim();
+        const decisionMatch = firstLine.match(/^\*{0,2}CHURCH\s+RECOGNITION:\s*(RECOGNIZED|NOT_RECOGNIZED|NO_JURISDICTION|UNDECIDED)\*{0,2}$/i);
+        if (decisionMatch && decisionMatch[1].toUpperCase() !== 'UNDECIDED' && charId === 'aurelian_ix') {
+          const decision = decisionMatch[1].toUpperCase();
+          const churchResult = this.sim.enqueueCommand({
+            type: 'RECORD_TWO_HEARTHS_CHURCH_RECOGNITION',
+            decision: decision.toLowerCase(),
+            note: res.reply,
+            source: { type: 'private_parley', authority: 'roleplay_engine', participantId: 'aurelian_ix', decision }
+          });
+          this.showFeedback(churchResult?.message || 'Pontiff-King Aurelian IX’s private ruling has been submitted to the dynastic record.');
+        } else {
+          this.showFeedback('No explicit Church ruling was given. Recognition remains unresolved.');
         }
       }
       const nextRec = this.sim.state.npcMemories?.[charId] || prevSnap;
