@@ -323,6 +323,21 @@ const SUPPLEMENTAL_JOURNEYS = Object.freeze({
     dossierSummary: 'First Preceptor of the Blackthorne Academy; individual combat standards, fair examination, conduct review and the distinction between a training candidate and a sworn Banner member.',
     runtimeGuidance: 'Preserve Edran’s authority as First Preceptor and Academy examiner. Every candidate must meet 91/100 or higher in each of twelve recognised combat skills, then pass a separate conduct review, voluntarily swear the Founding Oath and fill an authenticated vacancy. Keep teaching, mounted animal care, equipment serviceability and military command as separate remits. Authorial Volume XXXVII scenes are not shared NPC memories.'
   }),
+  edran_thalen: Object.freeze({
+    characterId: 'edran_thalen',
+    document: 'docs/BLACKTHORNE_ACADEMY_CANON.md',
+    foundationDocument: 'docs/BLACKTHORNE_ACADEMY_CANON.md',
+    campaignDocument: CAMPAIGN_STORY_FILE,
+    relationshipDocument: RELATIONSHIP_STORY_FILE,
+    storyCycleDocument: HISTORY_XXXVII_DOCUMENT,
+    supplementalStoryCycleDocuments: [HISTORY_XXXVII_DOCUMENT],
+    mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
+    biographicalManuscriptDocument: null,
+    supplementalHistoryDocuments: [HISTORY_XXXVII_DOCUMENT],
+    supplementalHistoryDocument: HISTORY_XXXVII_DOCUMENT,
+    dossierSummary: 'First Preceptor of the Blackthorne Academy; individual combat standards, fair examination, conduct review and the distinction between a training candidate and a sworn Banner member.',
+    runtimeGuidance: 'Preserve Edran’s authority as First Preceptor and Academy examiner. Every candidate must meet 91/100 or higher in each of twelve recognised combat skills, then pass a separate conduct review, voluntarily swear the Founding Oath and fill an authenticated vacancy. Keep teaching, mounted animal care, equipment serviceability and military command as separate remits. Authorial Volume XXXVII scenes are not shared NPC memories.'
+  }),
   korvin_varga: Object.freeze({
     characterId: 'korvin_varga',
     document: 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md',
