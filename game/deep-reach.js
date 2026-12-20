@@ -271,7 +271,7 @@ export function validateDeepReachState(state) {
   if (state.surfaceAccess?.widowNotchReopened !== false) errors.push('Widow’s Notch must remain sealed.');
   if (Number(state.surfaceAccess?.surfaceSettlementCountAdded) !== 0) errors.push('The Deep Reach must not add surface settlements.');
   if (Number(state.surfaceAccess?.surfaceProvinceCountAdded) !== 0) errors.push('The Deep Reach must not add surface provinces.');
-  if (Number(state.workforce?.civilianPopulationAddedToDomainCensus) !== 0) errors.push('Underworld workforce must not inflate the Domain census.');
+  if (Number(state.workforce?.civilianPopulationAddedToDomainCensus) !== 0) errors.push('Subsurface workforce must not inflate the Domain census.');
   if (state.sovereignId !== 'eldar_garamov' || state.operationalRulerId !== 'korvin_varga') errors.push('Sovereign and operational command chain is invalid.');
   return { valid: errors.length === 0, errors, areaSum };
 }
