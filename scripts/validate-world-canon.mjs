@@ -258,10 +258,12 @@ const deepReachInitial = createInitialDeepReachState();
 const deepReachCheck = validateDeepReachState(deepReachInitial);
 if (DEEP_REACH_LAYERS.length !== 5 || DEEP_REACH_LAYERS.reduce((sum, layer) => sum + layer.areaEquivalentKm2, 0) !== 91200) fail("Deep Reach must retain five strata totaling exactly 91,200 km² network-equivalent.");
 if (!deepReachCheck.valid) fail("Deep Reach opening-state invariants failed: " + deepReachCheck.errors.join("; "));
-if (KORVIN_VARGA_CHARACTER.id !== "korvin_varga" || KORVIN_VARGA_CHARACTER.name !== "Korvin Varga" || KORVIN_VARGA_CHARACTER.title !== "The Frost-Ledger · Underworld Sovereign of the Deep Reach") fail("Korvin Varga's canonical identity or title is inconsistent.");
+if (KORVIN_VARGA_CHARACTER.id !== "korvin_varga" || KORVIN_VARGA_CHARACTER.name !== "Korvin Varga" || KORVIN_VARGA_CHARACTER.title !== "The Frost-Ledger · Steward of the Deep Reach") fail("Korvin Varga's canonical identity or title is inconsistent.");
 if (getAuthoritativeCharacter("korvin_varga")?.name !== "Korvin Varga") fail("Korvin Varga must resolve through the authoritative character lookup.");
 if (!SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY.korvin_varga?.hasCognitiveProfile) fail("Korvin Varga's supplemental cognitive capability is missing.");
 if (ALL_COGNITIVE_NPCS.some(character => character.id === "korvin_varga")) fail("Korvin must remain supplemental and must not inflate the canonical cognitive roster.");
+if (KORVIN_VARGA_CHARACTER.role !== "subsurface_steward") fail("Korvin must retain his bounded subsurface-steward role.");
+if (JSON.stringify(DEEP_REACH_LAYERS).toLowerCase().includes("criminal") || JSON.stringify(KORVIN_VARGA_CHARACTER).toLowerCase().includes("smuggl")) fail("Deep Reach must not be described as a criminal underworld or smuggling operation.");
 
 if (CANON_CHARACTERS.length !== 107 || ALL_COGNITIVE_NPCS.length !== 119) fail("Expected 107 canonical characters and 119 unified cognitive profiles.");
 if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 119) fail("Unified cognitive character IDs must be unique.");
