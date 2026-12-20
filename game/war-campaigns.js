@@ -264,7 +264,7 @@ export const HISTORICAL_CAMPAIGN_REGISTER = Object.freeze([
     status: 'completed_pre_campaign',
     era: 'Eldar age 25 · Late winter · Seven years before Campaign Day 1',
     theatre: 'Frostgate Watershed · Frostgate Citadel · Whitebarrow · Gatewatch',
-    belligerents: Object.freeze(['Garamov Domain', 'the unnamed former King of Garam’s coalition of allied Lesser Crown contingents']),
+    belligerents: Object.freeze(['Garamov Domain', '14,000-person coalition led by the unnamed former King of Garam (Rovan III’s predecessor)']),
     leaders: Object.freeze([
       'Eldar Garamov',
       'the unnamed former King of Garam (Rovan III’s predecessor)',
@@ -276,7 +276,7 @@ export const HISTORICAL_CAMPAIGN_REGISTER = Object.freeze([
       'Harlan Wycliffe',
       'Korvin Varga'
     ]),
-    cause: 'the unnamed former King of Garam’s foreign coalition attempted to occupy the sovereign Garamov Domain under a disputed mineral-survey claim, violated the closed frontier and committed atrocities at Whitebarrow and Gatewatch. The Compact was never lawfully revoked.',
+    cause: 'The unnamed former King of Garam, predecessor of King Rovan III, led a 14,000-person coalition of allied Lesser Crown contingents and contracted formations against the sovereign Garamov Domain under a disputed mineral-survey claim. He was no longer the reigning sovereign; Rovan III already ruled before Eldar’s age-20 meeting. The coalition violated the closed frontier and committed atrocities at Whitebarrow and Gatewatch. The Compact was never lawfully revoked.',
     opposingForce: '14,000-person foreign coalition: 4,500 vanguard; 5,500 supporting host; 4,000 rear and logistics formation. This force is not Garam’s Imperial Army.',
     domainForce: '650 mobilized sworn Black Banner members drawn from the existing 1,000-sworn establishment, plus 400 mobilized existing Domain defenders: 270 Wardens/boundary personnel and 130 fort-garrison personnel drawn from the existing 700-person security establishment. Toğrul is outside both totals.',
     domainDefenderComposition: Object.freeze({ total: 400, wardensAndBoundaryPatrols: 270, fortGarrison: 130 }),
@@ -300,7 +300,7 @@ export const HISTORICAL_CAMPAIGN_REGISTER = Object.freeze([
       blackBannerDeploymentReconciles: true,
       domainDefenderDeploymentReconciles: true
     }),
-    politicalSettlement: 'The three-day northern storm, restricted approaches and limited road capacity prevented the coalition from concentrating its full force. the former King died while armed and actively resisting after refusing the opportunity to surrender. Rovan III was already King of Garam, did not order the invasion, contained the foreign threat on the Garam side of the frontier and reaffirmed the existing Compact. No Garam Imperial Army formation entered the Domain without Eldar’s express permission. Whitebarrow/Gatewatch restitution was an obligation of the defeated Lesser Crown, recorded separately from Domain taxation and mineral revenue and not paid by Rovan’s Garam treasury.',
+    politicalSettlement: 'The three-day northern storm, restricted approaches and limited road capacity prevented the coalition from concentrating its full force. The unnamed former King, Rovan III’s predecessor, died while armed and actively resisting after refusing the opportunity to surrender. Rovan III was already King of Garam, did not order the invasion, contained the foreign threat on the Garam side of the frontier and reaffirmed the existing Compact. No Garam Imperial Army formation entered the Domain without Eldar’s express permission. Whitebarrow/Gatewatch restitution was to be assessed against the surviving administrations of the participating allied Lesser Crown contingents, separately from Domain taxation and mineral revenue and not paid by Rovan’s Garam treasury.',
     continuity: Object.freeze([
       'Separate from Frostgate Relief at Eldar age 18.',
       'Separate from Widow’s Notch at age 24 and its fixed 11 dead, 22 wounded, 14 Wardens rescued and right-shoulder-lames wound.',
