@@ -1,4 +1,4 @@
-# Expanded Character Journey XXXV — The Man Beyond the Black Thorn
+# Expanded Character Journey XXXVI — The Man Beyond the Black Thorn
 
 **Character:** Toğrul Garamov — The Black Thorn  
 **Registry:** `togrul_garamov`  
