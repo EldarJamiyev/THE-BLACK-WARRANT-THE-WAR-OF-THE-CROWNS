@@ -179,7 +179,7 @@ export const ELDAR_VALUED_PEOPLE = Object.freeze([
   Object.freeze({ id: 'kael_draven', name: 'Kael Draven', title: 'Captain of Frostgate Watch', note: 'Reliable gate warden enforcing compact law.' }),
   Object.freeze({ id: 'harlan_wycliffe', name: 'Harlan Wycliffe', title: 'Chief Master of Coin & Granaries', note: 'Prudent auditor of domain stores and grain reserves.' }),
   Object.freeze({ id: 'garrick_vane', name: 'Garrick Vane', title: 'Master Armourer & Smith', note: 'Master craftsman forging steel for the Black Banner.' }),
-  Object.freeze({ id: 'rovan_iii', name: 'Crown Heir Rovan III', title: 'Royal Ally & Envoy', note: 'Honourable imperial prince maintaining alliance ties.' }),
+  Object.freeze({ id: 'rovan_iii', name: 'King Rovan III', title: 'King of Garam', note: 'Stoic, intensely honourable and principled sovereign; already King during Eldar’s age-twenty meeting and not responsible for the Red Thaw invasion.' }),
   Object.freeze({ id: 'togrul_garamov', name: 'Toğrul Garamov', title: 'Younger Brother & Household Champion', note: 'Eldar’s younger full brother and a formidable front-line household champion; his exclusive personal loyalty to Eldar is absolute (100/100), without command or sovereignty ambition.' })
 ]);
 
@@ -187,6 +187,7 @@ export const ELDAR_ENEMIES_AND_RIVALS = Object.freeze([
   Object.freeze({ id: 'vhalzareth', name: 'Vhalzareth & the Severed Legions', title: 'Ashen Warlord', note: 'Existential threat to human civilization.' }),
   Object.freeze({ id: 'severic_nhal', name: 'Master Severic Nhal', title: 'Ashen High Inquisitor', note: 'Fanatical interrogator employing psychological warfare.' }),
   Object.freeze({ id: 'severan_korr', name: 'Marshal Severan Korr', title: 'Imperial Vanguard Commander', note: 'Formidable tactical adversary in imperial service.' }),
+  Object.freeze({ id: 'king_orsovan', name: 'King Orsovan', title: 'Foreign King · Red Thaw of Frostgate', note: 'Historical antagonist who led the unnamed Lesser Crown coalition; killed by Eldar while actively resisting. Not King of Garam and not a Day 1 living ruler.' }),
   Object.freeze({ id: 'roderic_vael', name: 'Duke Roderic Vael', title: 'Southern Coalition Leader', note: 'Ambitious lord seeking to subvert domain autonomy.' }),
   Object.freeze({ id: 'darius_varkhan', name: 'Emperor Darius Varkhan', title: 'The Ashen Crown', note: 'Despotic ruler commanding vast hostile armies.' }),
   Object.freeze({ id: 'isolde_valemont', name: 'Queen Isolde Valemont', title: 'Northern Crown Claimant', note: 'Calculating rival claimant in the Valedorn succession.' }),
