@@ -96,7 +96,7 @@ The family's later whereabouts and present circumstances remain unknown to him i
 
 ### Continuity note
 
-This scene adds a modest Ironvale family background: an instrument-repairing mother, a surface supply-accounting father and an elder sister responsible for household records. They remain authorial supporting relatives only. No names, exact ages, present location, death, inheritance, romance, current relationship value or active NPC record is created. The family influence explains Korvin's divided attitude toward evidence, wages and obligation without making his relatives responsible for his later criminal administration.
+This scene adds a modest Ironvale family background: an instrument-repairing mother, a surface supply-accounting father and an elder sister responsible for household records. They remain authorial supporting relatives only. No names, exact ages, present location, death, inheritance, romance, current relationship value or active NPC record is created. The family influence explains Korvin's divided attitude toward evidence, wages and obligation without making his relatives responsible for his later subsurface service administration.
 
 ---
 
