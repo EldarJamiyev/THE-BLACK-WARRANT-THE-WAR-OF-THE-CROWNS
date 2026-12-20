@@ -232,15 +232,48 @@ test('Darian family canon, supervised training and marriage guardrails remain co
   assert.equal(recordDarianTrainingSession(trainingState, 'operative_infiltration', 4).ok, false);
 });
 
-test('Dynasty drawer renders live Two Hearths and Darian gameplay controls', () => {
+test('Dynasty drawer renders live Two Hearths and Darian gameplay controls through each legal stage', () => {
   const sim = new GameSimulation();
-  const html = renderDrawerContent('dynasty', sim);
+  let html = renderDrawerContent('dynasty', sim);
 
   assert.match(html, /data-testid="two-hearths-articles-panel"/);
   assert.match(html, /Articles of the Two Hearths/);
   assert.match(html, /data-action="record-two-hearths-necessity"/);
+  assert.match(html, /Draft Mirelle Contract · No Transfer/);
   assert.match(html, /data-testid="darian-training-panel"/);
   assert.match(html, /data-action="train-darian"/);
   assert.match(html, /Master Edran Thalen/);
+  assert.match(html, /Roguery Knowledge \/ Practical Roguery/);
   assert.doesNotMatch(html, /\\?\$\{(?:articles|darian)/, 'Template expressions must be evaluated before markup is returned');
+
+  assert.equal(recordTwoHearthsStateNecessity(sim, 'A documented public-security and grain-corridor necessity for a negotiated Blackfen settlement.').ok, true);
+  html = renderDrawerContent('dynasty', sim);
+  assert.match(html, /data-action="record-two-hearths-consent"/);
+  assert.match(html, /Recorded State Necessity/);
+
+  assert.equal(recordTwoHearthsConsent(sim, 'aliya_jamiyeva', true, 'I have reviewed the proposed settlement and safeguards.').ok, true);
+  assert.equal(recordTwoHearthsConsent(sim, 'mirelle_ashcombe', true, 'I agree to continue under the stated legal safeguards.').ok, true);
+  html = renderDrawerContent('dynasty', sim);
+  assert.match(html, /data-action="register-two-hearths-articles"/);
+
+  assert.equal(registerTwoHearthsArticles(sim, { docketId: 'HC-GAR-0002', courtDecision: 'ratified' }).ok, true);
+  html = renderDrawerContent('dynasty', sim);
+  assert.match(html, /HC-GAR-0002/);
+  assert.match(html, /Draft Mirelle Contract · No Transfer/);
+
+  const draft = draftMarriageContract(sim, 'mirelle_ashcombe');
+  assert.equal(draft.ok, true);
+  html = renderDrawerContent('dynasty', sim);
+  assert.match(html, /Mirelle Marriage Contract · DRAFTED/);
+  assert.match(html, /twoHearthsSignEldar/);
+  assert.match(html, /twoHearthsSignAliya/);
+  assert.match(html, /twoHearthsSignMirelle/);
+  assert.match(html, /data-action="ratify-two-hearths-contract"/);
+
+  assert.equal(ratifyTwoHearthsMarriageContract(sim, {
+    contractId: draft.contract.id,
+    signatures: { eldar_garamov: true, aliya_jamiyeva: true, mirelle_ashcombe: true }
+  }).ok, true);
+  html = renderDrawerContent('dynasty', sim);
+  assert.match(html, /data-action="solemnize-two-hearths-marriage"/);
 });
