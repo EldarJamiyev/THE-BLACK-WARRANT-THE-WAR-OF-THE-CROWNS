@@ -302,7 +302,7 @@ That did not mean he could always meet them.
 
 ## VII. The first duty that was not a throne
 
-After Roderan's death, Toğrul found it difficult to accept that he had no public office to inherit.
+After Roderan’s execution, Toğrul found it difficult to accept that he had no public office to inherit.
 
 He did not want the throne. He did not want to govern the Domain. Still, he had grown up inside a household where duty was visible, and he wanted a place in the new arrangement that would make his usefulness undeniable.
 
@@ -965,4 +965,4 @@ The dedicated companion [The Man Beyond the Black Thorn](../expanded-journeys/36
 
 ## Continuity note
 
-This chapter expands Toğrul’s childhood, training, family losses, equipment discipline, household role, chosen brotherhood with Kael and pre-campaign mindset within the established biography and binding canon. Its Widow’s Notch, Greybridge, High Beacon, Blackfang Ridge, Frostgate switchback, Rill Ford, Widow’s Wall, march and parley references follow the canonical pair-history register; established casualty totals, offices, troop accounting, exact-date boundaries and unresolved opponent identities remain unchanged. Roderan’s death remains the established winter illness/lung-fever after the northern outpost inspection; Elira’s death remains the established prolonged fever and lung sickness. Toğrul is sixteen when Eldar is twenty and twenty-three when Eldar is twenty-seven. His directed loyalty to Eldar remains 100/100; this does not imply identical loyalty or relationship scores toward other people. His role remains outside the Black Banner and the 700 permanent Domain-security personnel. All Campaign Day 1 knowledge remains limited to what has physically reached Blackthorne Keep.
+This chapter expands Toğrul’s childhood, training, family losses, equipment discipline, household role, chosen brotherhood with Kael and pre-campaign mindset within the established biography and binding canon. Its Widow’s Notch, Greybridge, High Beacon, Blackfang Ridge, Frostgate switchback, Rill Ford, Widow’s Wall, march and parley references follow the canonical pair-history register; established casualty totals, offices, troop accounting, exact-date boundaries and unresolved opponent identities remain unchanged. Roderan’s execution remains the established winter illness/lung-fever after the northern outpost inspection; Elira’s death remains the established prolonged fever and lung sickness. Toğrul is sixteen when Eldar is twenty and twenty-three when Eldar is twenty-seven. His directed loyalty to Eldar remains 100/100; this does not imply identical loyalty or relationship scores toward other people. His role remains outside the Black Banner and the 700 permanent Domain-security personnel. All Campaign Day 1 knowledge remains limited to what has physically reached Blackthorne Keep.
