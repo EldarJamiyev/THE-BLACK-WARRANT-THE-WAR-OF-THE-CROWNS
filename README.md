@@ -64,7 +64,7 @@
 | **Black Banner** | 1,000 sworn · five 160-person field companies · 200-person central cadre; readiness stages of 420 / 650 / 800 |
 | **Deep Reach** | 5 subsurface strata · approximately 3,400 mapped arterial km · 91,200 km² cumulative network-equivalent; no registered Domain surface entrance |
 | **World field** | 16,384 × 8,192 · 512 spatial chunks · 24,000 typed location records · 1,080 navigable sites · 2,110 corridors |
-| **Structured canon** | 10 core Story Cards + 1,015 extended Story Cards = 1,025 indexed cards |
+| **Structured canon** | 10 Story Cards (core) + 1,015 extended Story Cards = 1,025 indexed cards |
 | **Pre-game novel** | 6 parts · 18 chapters · ends at the exact opening instant of Campaign Day 1 |
 | **Completed viewpoint register** | 27 registered chapter files · 22 distinct viewpoints · 353,563 whitespace-delimited words |
 | **Playable narrative records** | 626 events · 598 authored expansions · 1,878 choices · 58 authored arcs · 62 three-stage chains |
