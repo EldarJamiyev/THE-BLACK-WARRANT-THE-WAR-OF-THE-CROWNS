@@ -4,7 +4,7 @@
 **Chronology:** Eldar Garamov, age twenty-five; Toğrul Garamov, age twenty-one; Ser Kael Draven, age twenty-eight. Late winter, seven years before Campaign Day 1. No calendar year is asserted.  
 **Status:** Historical companion narrative and campaign record.  
 **Viewpoint:** Close third-person limited, centred on Eldar Garamov.  
-**Canon boundary:** The invasion was led by the unnamed former King of Garam, the predecessor of King Rovan III, who was no longer the reigning sovereign. Rovan III had already ruled Garam since before Eldar’s twentieth year and remains King throughout the Red Thaw and on Campaign Day 1. The record does not establish the former King’s personal name, the date or manner in which his reign ended, or his intervening whereabouts; none is invented here. He led a 14,000-person coalition of allied Lesser Crown contingents and contracted formations. Rovan did not order the invasion or the Whitebarrow and Gatewatch atrocities. No new mapped polity, surveyed border, succession crisis or alternate Garam ruler is created.
+**Canon boundary:** The invasion was led by King Arveth II, the deposed former King of Garam and predecessor of King Rovan III. Arveth ordered Roderan Garamov’s public execution when Eldar was fifteen, was deposed before Eldar’s age-twenty meeting with Rovan, and returned as the Red Thaw claimant at Eldar’s age twenty-five. King Rovan III was already reigning by the age-twenty meeting and remains King throughout the Red Thaw and on Campaign Day 1. The exact date and mechanism of Arveth’s deposition remain unresolved; no succession crisis or intervening whereabouts are invented. He led a 14,000-person coalition of allied Lesser Crown contingents and contracted formations. Rovan did not order the invasion or the Whitebarrow and Gatewatch atrocities. No new mapped polity, surveyed border, succession crisis or alternate Garam ruler is created.
 
 ---
 
@@ -22,9 +22,9 @@ The clerk insisted that the Crown’s claim was an administrative correction, no
 
 Eldar returned the paper without breaking its seal. The claim would be registered, the copies compared, and the delegation received under the law of the Outer Hall. No assessor would cross the boundary without an express writ.
 
-That evening, a second report arrived. The unnamed former King of Garam, predecessor of King Rovan III, had assembled a 14,000-person coalition from allied Lesser Crown contingents and contracted formations. He was no longer the reigning sovereign: Rovan III had ruled Garam since before Eldar’s twentieth year. The former King’s personal name, the circumstances and date of his departure from the throne, and his intervening whereabouts were not established by the reports and were not supplied by Eldar. The coalition was not a Garam Imperial levy. Its officers had been observed carrying copied versions of the same mineral claim.
+That evening, a second report arrived. King Arveth II, the deposed former King of Garam and predecessor of King Rovan III, had assembled a 14,000-person coalition from allied Lesser Crown contingents and contracted formations. He was no longer the reigning sovereign: King Rovan III was already reigning by Eldar’s age-twenty meeting. Arveth II’s personal name, the circumstances and date of his departure from the throne, and his intervening whereabouts were not established by the reports and were not supplied by Eldar. The coalition was not a Garam Imperial levy. Its officers had been observed carrying copied versions of the same mineral claim.
 
-Eldar sent the evidence to Odran Voss for authentication and ordered the frontier watches to report movement without provoking it. He also sent a formal notice to Rimegard. King Rovan III had ruled Garam since before Eldar’s twentieth year; the former King’s armed claim did not reopen the succession, create a vacancy or suspend the Compact. The question was whether the coalition would be stopped before its survey claim became an invasion.
+Eldar sent the evidence to Odran Voss for authentication and ordered the frontier watches to report movement without provoking it. He also sent a formal notice to Rimegard. King King Rovan III was already reigning by Eldar’s age-twenty meeting; Arveth II’s armed claim did not reopen the succession, create a vacancy or suspend the Compact. The question was whether the coalition would be stopped before its survey claim became an invasion.
 
 ### II. Whitebarrow
 
@@ -46,7 +46,7 @@ When he returned to the council, he placed the survey claim beside the Whitebarr
 
 The Black Warrant was issued as a sovereign wartime execution order against the designated invading force. Its feared maxim was no quarter to armed formations that continued to fight inside the Domain. It was not permission to attack civilians or unrelated noncombatants, nor did it turn an unarmed man already disarmed and placed in custody into an active combatant. The surviving coalition would be given a clear opportunity to lay down its weapons; men who accepted would be registered and held rather than attacked after surrender.
 
-Its purposes were written plainly: repel the foreign invasion; protect the Domain’s inhabitants and remaining stores; preserve evidence of the breach and the atrocity; capture responsible commanders where possible; and bring those accused of crimes before lawful judgment. The Warrant did not declare every man in the former King’s host personally guilty of Whitebarrow. It distinguished armed resistance from surrender and individual criminal responsibility from ordinary service.
+Its purposes were written plainly: repel the foreign invasion; protect the Domain’s inhabitants and remaining stores; preserve evidence of the breach and the atrocity; capture responsible commanders where possible; and bring those accused of crimes before lawful judgment. The Warrant did not declare every man in Arveth II’s host personally guilty of Whitebarrow. It distinguished armed resistance from surrender and individual criminal responsibility from ordinary service.
 
 Eldar signed the Warrant and read its terms to the assembled officers. The order was absolute in its objective, not careless in its means. Any armed formation continuing the invasion would be opposed. Men who laid down their weapons would be disarmed, counted and protected under custody rules.
 
@@ -58,7 +58,7 @@ Ser Kael Draven retained his assault remit. Captain Torren Reed was tasked with 
 
 ### IV. The mountain did not become a wall
 
-the former King’s vanguard advanced through the Frostgate approach. The main host and rear logistics formations followed at a pace set by the road, the wagons and the weather. The 14,000-person coalition was divided for operational purposes: a 4,500-person vanguard, a 5,500-person supporting host, and a 4,000-person rear and logistical formation. The figures describe the foreign coalition, not Garam’s Imperial Army.
+Arveth II’s vanguard advanced through the Frostgate approach. The main host and rear logistics formations followed at a pace set by the road, the wagons and the weather. The 14,000-person coalition was divided for operational purposes: a 4,500-person vanguard, a 5,500-person supporting host, and a 4,000-person rear and logistical formation. The figures describe the foreign coalition, not Garam’s Imperial Army.
 
 Wolf’s Saddle remained what the survey said it was: an approved pack-traffic route with sharply limited capacity. It could carry small guided parties and reconnaissance, not a mass of heavy wagons or an army column. The enemy could use smaller detachments there only at a cost in time, exposure and coordination. The principal pressure therefore fell on the Frostgate approach.
 
@@ -78,7 +78,7 @@ The foreign supply officers had relied on a partial understanding of abandoned g
 
 Korvin compared the available survey fragments, corroborated reports from the external transfer points, and identified the routes that the Deep Reach could lawfully and physically deny under Eldar’s authority. He ordered only confirmed passages closed or withheld from the foreign supply operation. The safe routes used by Deep Reach personnel were kept separate. His report labelled uncertain galleries as uncertain.
 
-The effect was not a subterranean assault. It was the interruption of a supply assumption on which the former King’s host had relied. The foreign vanguard could not be replenished as planned, and the rear formation could not repair the separation quickly enough to restore a single coordinated advance.
+The effect was not a subterranean assault. It was the interruption of a supply assumption on which Arveth II’s host had relied. The foreign vanguard could not be replenished as planned, and the rear formation could not repair the separation quickly enough to restore a single coordinated advance.
 
 Korvin’s record became known as the Frost-Ledger Closure. It recorded what had been inspected, what had been denied, what had failed, and what remained unverified. The network did not create soldiers, change surface ownership or bypass the closed frontier. Korvin did not command Cedric, Kael or the Wardens.
 
@@ -94,19 +94,19 @@ Eldar directed the wider battle and moved where the command situation required h
 
 ### VII. The Former King
 
-The former King remained with the surviving command. As the vanguard’s position collapsed, the former King tried to withdraw with his household knights. Eldar’s force reached him before he could leave the field.
+Arveth II remained with the surviving command. As the vanguard’s position collapsed, Arveth II tried to withdraw with his household knights. Eldar’s force reached him before he could leave the field.
 
-Eldar offered him the opportunity to surrender and answer for Whitebarrow and Gatewatch. The former King refused. He claimed that royal authority made the invasion lawful and that the Compact was a local instrument that could be brushed aside by a stronger Crown. He offered ransom and concessions. Eldar rejected the premise that the dead could be compensated by another transfer of mining rights.
+Eldar offered him the opportunity to surrender and answer for Whitebarrow and Gatewatch. Arveth II refused. He claimed that royal authority made the invasion lawful and that the Compact was a local instrument that could be brushed aside by a stronger Crown. He offered ransom and concessions. Eldar rejected the premise that the dead could be compensated by another transfer of mining rights.
 
-The former King attacked while still armed and resisting capture. Eldar met him in single combat and killed him. The death occurred during active resistance; Eldar did not execute a surrendered prisoner. The surviving witnesses recorded the exchange:
+Arveth II attacked while still armed and resisting capture. Eldar met him in single combat and killed him. The death occurred during active resistance; Eldar did not execute a surrendered prisoner. The surviving witnesses recorded the exchange:
 
 “You burned the Compact at Whitebarrow. Now answer the Warrant.”
 
-The royal standard fell with the former King. The title that followed Eldar across the courts was not one he had sought: Kingslayer.
+The royal standard fell with Arveth II. The title that followed Eldar across the courts was not one he had sought: Kingslayer.
 
 ### VIII. The surrender and the count
 
-The former King’s death did not end the fighting at once. Some formations continued to resist; others no longer had reliable orders or a workable route of retreat. The storm, damaged transport and the collapse of the forward command made an organized withdrawal increasingly difficult. The remaining officers were given clear surrender terms through authenticated channels. The Domain’s defenders did not treat every soldier as a murderer because he had served in the coalition.
+Arveth II’s death did not end the fighting at once. Some formations continued to resist; others no longer had reliable orders or a workable route of retreat. The storm, damaged transport and the collapse of the forward command made an organized withdrawal increasingly difficult. The remaining officers were given clear surrender terms through authenticated channels. The Domain’s defenders did not treat every soldier as a murderer because he had served in the coalition.
 
 The provisional theatre return estimates 5,200 enemy dead across the full operation, including the fighting and failed withdrawal, and 8,800 who surrendered. The estimate reconciles to the original 14,000-person invading coalition; it is an operational return, not a completed named-roll or custody-roll audit. It is not the result of one assault in one gorge. Some surrendered personnel may themselves have been wounded, but no separate enemy-wounded total is established. Surrendered personnel were disarmed, registered and separated according to status. The wounded received care. Officers credibly implicated in the atrocities were held for investigation; ordinary soldiers were not condemned without evidence.
 
@@ -116,7 +116,7 @@ The losses were entered by name. The dead were not turned into a number that cou
 
 ### IX. Rimegard and the Compact
 
-King Rovan III had not ordered the former King’s invasion. He remained King of Garam and acted as the lawful sovereign responsible for the ordinary imperial territory around the Domain. His forces operated on the Garam side of the frontier to contain the foreign coalition’s wider movements and prevent the conflict from spreading into ordinary Garam provinces. They did not enter the Garamov Domain without Eldar’s express permission and did not command the Black Banner.
+King Rovan III had not ordered Arveth II’s invasion. He remained King of Garam and acted as the lawful sovereign responsible for the ordinary imperial territory around the Domain. His forces operated on the Garam side of the frontier to contain the foreign coalition’s wider movements and prevent the conflict from spreading into ordinary Garam provinces. They did not enter the Garamov Domain without Eldar’s express permission and did not command the Black Banner.
 
 When the result was known, Rovan issued a proclamation condemning the invasion and requiring the foreign coalition to cease its operations and withdraw from Garam’s approaches. He recognized that the Garamov Compact remained in force. The Crown’s reaffirmation did not create the Compact, amend it or grant Eldar a new title. It acknowledged a constitutional settlement that had never been lawfully extinguished.
 
