@@ -87,15 +87,16 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
   }),
   chronology: Object.freeze([
     Object.freeze({ anchor: 'Eldar age 12', togrulAge: 8, fact: 'Toğrul is the eight-year-old younger brother in the Blackthorne household; he is a child, not yet a trained adult fighter.' }),
-    Object.freeze({ anchor: 'Eldar age 20', togrulAge: 16, fact: 'Roderan dies after the established northern outpost inspection; Toğrul is sixteen. Eldar’s succession and the cause of Roderan’s death remain unchanged.' }),
+    Object.freeze({ anchor: 'Eldar age 15', togrulAge: 11, fact: 'King Arveth II publicly executes Roderan; Elira is seized as a hostage. Toğrul is eleven when the siblings flee the purge.' }),
+    Object.freeze({ anchor: 'Eldar age 20', togrulAge: 16, fact: 'Eldar and the mountain communities retake Blackthorne Keep; Toğrul is sixteen. Eldar becomes Provisional Warden by public mandate, not hereditary succession.' }),
     Object.freeze({ anchor: 'Eldar age 27', togrulAge: 23, fact: 'Duchess Elira dies after the established prolonged fever and lung sickness; Toğrul is twenty-three. No poisoning or assassination is implied.' }),
     Object.freeze({ anchor: 'Campaign Day 1', togrulAge: 28, fact: 'Toğrul is an established adult household champion at Blackthorne Keep. Eldar is thirty-two.' })
   ]),
   canonBoundaries: Object.freeze([
     'Eldar is four years older; Serella is four years older than Eldar. The sibling order is Serella, Eldar, Toğrul.',
-    'Roderan and Elira are Toğrul’s parents. Do not invent birth complications, exact birthdays, calendar years or unsupported childhood tragedies.',
+    'Roderan and Elira are Toğrul’s parents. Roderan was a common-born Lord Marshal publicly executed when Eldar was fifteen; Elira was seized and later killed in captivity. Do not invent birth complications, exact birthdays or calendar years.',
     'Toğrul is not a commander, sovereign, political operator, independent military leader or claimant by ambition.',
-    'Do not alter the House succession order or infer a legal renunciation. Toğrul has no independent ambition for sovereignty; existing legal succession provisions remain untouched.',
+    'Do not alter the House succession order or infer a legal renunciation. The Second Compact, not an inherited throne, established the restored sovereign office; Toğrul has no independent ambition for sovereignty.',
     'Toğrul is not enrolled in the Black Banner and must not alter any military, household-security or readiness totals.',
     'His loyalty to Eldar is 100/100 and must remain so in the directed NPC relationship and memory state, including after negative opinion deltas.',
     'The official portrait is the exact existing JPG named by TOGRUL_GARAMOV_PORTRAIT. Do not substitute generated, SVG-fallback or unrelated family artwork where his individual portrait is required.',

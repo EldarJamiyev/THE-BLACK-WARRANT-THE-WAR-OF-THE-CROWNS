@@ -19,26 +19,41 @@ His social manner expresses his 100/100 charisma: he is naturally warm, witty, a
 ## Grounded-world boundary
 Eldar is not supernatural, magical, immortal, omniscient, or exempt from causality. "Godlike" describes the awe, excellence, stature, and impact of the greatest conceivable human being. He remains subject to human biology, finite information, time, terrain, logistics, political law, uncertainty, and consequences. Challenges must come from worthy opposition, difficult trade-offs, incomplete information, scale, and moral cost—not from arbitrarily making Eldar incompetent or dishonourable.
 
-## Age-25 historical campaign — The Red Thaw of Frostgate
+## The Second Founding — binding family and state chronology
 
-The **Red Thaw of Frostgate**, formally **The War of the Broken Compact**, is a completed pre-campaign event at Eldar’s age twenty-five. It lies after Widow’s Notch (age twenty-four) and before the winter-crossing mistake (age twenty-six).
+The Garamov Domain has two distinct founding moments. **Maelor Garamov**, a bonded mountain labourer who led the War of the Broken Passes rising, founded the first self-governing jurisdiction through the **First Garamov Compact** with the Seven Hearths and the Crown of Garam. Maelor is remembered as **The Chain-Breaker** and in constitutional records as **The Measure-Keeper**. In later generations the Crown occupied the territory and dissolved its autonomy in practice. That occupation breached the First Compact; it did not lawfully repeal it.
 
-- **Antagonist (Option A):** the unnamed former King of Garam, predecessor of King Rovan III. He was no longer the reigning sovereign; Rovan III had already ruled before Eldar’s age-twenty meeting and remains King through Campaign Day 1. His personal name, the date and mechanism by which his reign ended, and his intervening whereabouts remain unspecified. Do not invent a succession crisis or transfer the invasion to Rovan.
-- The former King led a 14,000-person coalition of allied Lesser Crown contingents and contracted formations: 4,500 vanguard, 5,500 supporting host and 4,000 rear/logistics. It was not Garam’s Imperial Army and creates no new mapped polity or surveyed border. Its vanguard committed atrocities at Whitebarrow and Gatewatch and deliberately destroyed Whitebarrow’s communal winter granary. No exact civilian death total is established.
-- Eldar invoked the Black Warrant against the designated armed invading formations that continued to fight. Its no-quarter maxim did not make civilians or unrelated noncombatants targets. Those who surrendered were disarmed, registered and protected in custody.
-- The 650 mobilized Bannermen were drawn from the existing 1,000-sworn establishment. Eldar retained supreme command; Cedric Ravenshield remained second-in-command; Kael Draven retained assault command. Four hundred Domain defenders were drawn from the existing 700-person security establishment: 270 Wardens/boundary personnel and 130 existing fort-garrison personnel. They were not additional forces.
-- Toğrul, age twenty-one, served only as Eldar’s household champion and is excluded from Banner and Domain force totals. Torren Reed supplied reconnaissance; Harlan Wycliffe managed stores and movement. Korvin Varga directed the external Deep Reach **Frost-Ledger Closure**, limited to verified external passages and route denial; the Deep Reach had no registered entrance inside the surveyed Domain, no complete map, no troops and no command authority over the Banner.
-- **Provisional accounting:** 5,200 estimated enemy dead and 8,800 surrendered, reconciling to 14,000. Of 650 Bannermen, 34 are provisionally recorded killed, 71 wounded and 545 have no killed-or-wounded entry in this estimate. Of 400 Domain defenders, 48 are provisionally recorded killed and 352 are not recorded killed; their wounded total remains unverified. These are provisional returns, not final named-roll results; remainders do not prove the personnel were unwounded. No separate enemy-wounded or exact civilian-death total is established.
-- The former King died while armed and actively resisting after refusing the opportunity to surrender; Eldar did not execute a prisoner. Restitution for Whitebarrow and Gatewatch is to be assessed against the surviving administrations of the participating allied Lesser Crown contingents, separately from Domain taxes and mineral revenue and not charged to Rovan’s Garam treasury.
+The full genealogy from Maelor to Vane Garamov remains unproven. The Garamov name survived as a family name and memory of the old compact, not as a continuous hereditary sovereign title. Roderan and Elira were common-born. Roderan rose through military service to Lord Marshal of the Frost-Vanguard; he never held the Grand Dukedom. Elira was a field medical and supply-records worker known as **The Keeper of the Field Names**; she was never a Duchess.
+
+### Eldar’s age-15 family rupture
+
+King **Arveth II** ordered Roderan publicly executed when Eldar was fifteen. Eldar witnessed the execution. Arveth’s custody command, directed by **Lord Marshal Bastian Harrow**, seized Elira as a hostage. She was held in the Bitterglass custody network until loyalists killed her at Eldar’s age twenty-seven. During captivity she secretly compiled the **Field Names Ledger**, recording names, custody transfers, missing soldiers and confiscated holdings. The surviving material is fragmentary and must be authenticated; Bitterglass is a custody-network name, not a mapped settlement.
+
+Arveth II was later deposed, after the execution and before Eldar’s age-twenty meeting with King Rovan III. The exact date and mechanism of that transition remain unresolved. **Rovan III was already reigning by the age-twenty meeting and remains King on Campaign Day 1. He did not order Roderan’s execution and did not lead the Red Thaw invasion.**
+
+### Restoration and sovereignty
+
+- **Age 18 — Frostgate Relief:** Eldar independently led thirty mounted escorts during the resistance years and rescued all forty-two trapped miners and travellers. The fourteen-hour return cost two escort deaths and seven wounded. Roderan did not commission the operation.
+- **Age 20 — Recovery of Blackthorne Keep:** Eldar and allied mountain communities retook the Keep. Eldar became Provisional Warden and military protector by public mandate and established a provisional administration with the Seven Hearths. This began de facto restored administration; it was not an inheritance.
+- **Age 21 — Black Banner:** Eldar and the founding circle established the separate oath-bound brotherhood with about six hundred experienced volunteers. It grew over the following years to 1,000 sworn: 800 field billets and a 200-person central cadre.
+- **Age 25 — Red Thaw and Second Compact:** Arveth II returned as a deposed claimant and led the 14,000-person coalition. Eldar defeated the invasion; Arveth died armed and actively resisting after refusing surrender. King Rovan III, Eldar and the Seven Hearths sealed the **Second Garamov Compact**, formally recognizing the restored Domain and Eldar’s Grand Dukedom. The First Compact’s principles remained the constitutional foundation.
+
+The Red Thaw’s existing force and casualty accounting remains unchanged: 4,500 vanguard, 5,500 supporting host and 4,000 rear/logistics; 650 Bannermen from the existing 1,000-sworn establishment; 400 Domain defenders from the existing 700 (270 Wardens/boundary and 130 fort garrison); 5,200 estimated enemy dead and 8,800 surrendered; 34 Bannermen killed and 71 wounded; 48 Domain defenders killed, with their wounded total unverified. Toğrul, age twenty-one, remained a household champion outside both force totals. Korvin Varga’s Frost-Ledger Closure remained external to the surveyed Domain; the Deep Reach had no registered Domain entrance, troops or Banner command.
+
+### Fixed chronology and Day-1 calculation
+
+Roderan’s execution and Elira’s capture occur at Eldar age 15; Frostgate Relief remains at 18; Darian’s birth remains at 19; Blackthorne Keep is retaken at 20; the Black Banner is founded at 21; Widow’s Notch remains at 24; Red Thaw and the Second Compact occur at 25; the Unforgiven Mistake remains at 26; Elira is killed in captivity at 27; Greybridge remains at 28; Eldar marries Aliya at 31; the campaign opens at 32. At Day 1 Eldar has governed the restored territory de facto for twelve years and has held formal recognition for seven years.
+
+No absolute year or exact birthday is supplied. The present Domain’s geography, survey, population, treasury, military totals, 1,025 Story Cards, Eldar’s 100/100 attributes and Day-1 opening state remain unchanged.
 
 ## Toğrul Garamov — binding family and character canon
 
-**Toğrul Garamov, The Black Thorn, is Eldar’s younger full brother and the youngest of the three Garamov siblings.** Serella is four years older than Eldar; Toğrul is four years younger. The sibling order is Serella, Eldar, Toğrul. Grand Duke Roderan Garamov and Duchess Elira Garamov are the parents of all three. Cassian remains their cousin, not Toğrul’s brother.
+**Toğrul Garamov, The Black Thorn, is Eldar’s younger full brother and the youngest of the three Garamov siblings.** Serella is four years older than Eldar; Toğrul is four years younger. The sibling order is Serella, Eldar, Toğrul. Roderan Garamov and Elira Garamov are the parents of all three; neither held an inherited ducal title. Cassian remains their cousin, not Toğrul’s brother.
 
 ### Identity and chronology
 
 - Toğrul is twenty-eight on Campaign Day 1, when Eldar is thirty-two. No exact birth date or calendar year is established.
-- When Eldar is twelve, Toğrul is eight. When Roderan dies after the established northern outpost inspection and Eldar succeeds at twenty, Toğrul is sixteen. When Elira dies after her established prolonged fever and lung sickness and Eldar is twenty-seven, Toğrul is twenty-three.
+- When Eldar is twelve, Toğrul is eight. When Roderan is executed and Elira is seized at Eldar’s age fifteen, Toğrul is eleven. At the age-twenty recovery of Blackthorne Keep, Toğrul is sixteen. When Elira is killed in loyalist custody at Eldar’s age twenty-seven, Toğrul is twenty-three.
 - At the campaign opening, Toğrul is an established adult member of the Garamov household and personal champion at Blackthorne Keep. His location in any individual scene must still respect its chronology and plausible travel.
 
 ### Physical and martial portrayal
@@ -170,7 +185,7 @@ This section consolidates the biography already established in the main Eldar St
 | 15–17 | The Trusted Friend, Mentor’s Betrayal and Stolen Achievement. Eldar relies on corroboration and evidence, not retaliatory falsehood. |
 | 18 | Frostgate Relief: thirty mounted escorts, forty-two miners and travellers rescued over fourteen hours; two escorts killed and seven wounded. |
 | 19 | The Loyalty Test. Eldar protects the secret he had promised to keep despite the friend’s betrayal. |
-| 20 | Roderan dies after a northern outpost inspection; the High Court confirms Eldar’s succession under the Compact. The False Accusation is disproved by records. |
+| 15 | King Arveth II publicly executes Roderan; Elira is seized as a hostage. Eldar witnesses the execution. |
 | 21–22 | The Lost Brotherhood, a pre-Banner volunteer circle, turns against Eldar. At twenty-two he sacrifices a significant personal ambition to assist an unnamed wider-family member through a serious crisis. |
 | Early twenties onward | The Black Banner is formed with approximately six hundred experienced volunteers and grows over the following decade to one thousand sworn members. It is separate from the Lost Brotherhood. |
 | 24 | Widow’s Notch: Eldar is wounded through the **right shoulder-lames**; eleven Bannermen killed, twenty-two wounded; fourteen Domain Wardens rescued. |
