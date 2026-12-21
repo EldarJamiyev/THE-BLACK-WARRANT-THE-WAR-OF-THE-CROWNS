@@ -1061,7 +1061,7 @@ A ruler's decision should reflect their own goals, information, resources, oblig
 
 ## Events and consequences
 
-The authored **Royal Court & Frontier Dilemma Engine** contains **503 distinct canon-grounded dilemmas**: the original 28 campaign cards plus 475 additional authored events across political, military, economic, diplomatic, social, dynastic, and personal domains. The expansion adds **1,425 choice paths** and **17 new three-stage story arcs**, while retaining the four existing authored arcs.
+The authored **Royal Court & Frontier Dilemma Engine** contains **626 canon-grounded dilemmas**: 28 legacy campaign cards plus **598 authored events** across political, military, economic, diplomatic, social, dynastic, and personal domains. The current deck offers **1,878 choice paths**, including **58 authored three-stage story arcs** and four legacy three-stage chains; all stages are branch-dependent and resolve through the existing campaign command and persistence systems.
 
 The authored deck is selected through the existing deterministic campaign-day and story-flag path. Follow-up stages require a branch chosen in the preceding stage, and their summaries reflect that recorded decision. Every new choice carries supported simulation effects, a chronicle entry, a directed NPC relationship change, and a persistent personal-consequence record routed through the existing NPC memory system.
 
