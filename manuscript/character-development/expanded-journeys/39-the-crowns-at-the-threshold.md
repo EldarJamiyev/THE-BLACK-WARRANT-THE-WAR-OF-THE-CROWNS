@@ -575,3 +575,28 @@ The five chains are registered through the existing authored-event expansion and
 - [x] Keep Widow's Notch sealed and condemned.
 - [x] Keep Cassian's protected compromise undisclosed until the canon evidence gate.
 - [x] Keep all five arcs conditional, branch-dependent and compatible with unresolved campaign outcomes.
+
+
+---
+
+## IX. Authorial character-routing index
+
+The following identifiers are metadata for dossier discovery and coverage validation. They do not create new characters or grant the listed people knowledge of this volume's scenes.
+
+- **Character ID:** `serella_garamov`
+- **Character ID:** `aliya_jamiyeva`
+- **Character ID:** `cedric_ravenshield`
+- **Character ID:** `eldar_garamov`
+- **Character ID:** `togrul_garamov`
+- **Character ID:** `kael_draven`
+- **Character ID:** `aldwin_crowe`
+- **Character ID:** `rovan_iii`
+- **Character ID:** `torvan_keld`
+- **Character ID:** `lucien_veyne`
+- **Character ID:** `roderic_vael`
+- **Character ID:** `harlan_wycliffe`
+- **Character ID:** `kerran_vale`
+- **Character ID:** `maerwynn_solmere`
+- **Character ID:** `isolde_valemont`
+- **Character ID:** `veyra_sorn`
+- **Character ID:** `odran_voss`
