@@ -69,21 +69,10 @@ export const FRIENDLY_DEPOTS = Object.freeze(new Set([
  */
 export function resolveFriendlyDepots(state, playerPolityId = 'garamov_domain') {
   const lrSeats = state?.livingRealm?.settlementStates;
-  const tcSeats = state?.territorialControl?.settlements;
   if (lrSeats && typeof lrSeats === 'object' && Object.keys(lrSeats).length > 0) {
     return getDynamicSupplyDepotsForPolity(state, playerPolityId);
   }
-  const depots = new Set();
-  if (tcSeats && typeof tcSeats === 'object' && Object.keys(tcSeats).length > 0) {
-    for (const [seatId, rec] of Object.entries(tcSeats)) {
-      if (!rec) continue;
-      const effective = rec.occupierPolityId || rec.sovereignPolityId;
-      if (effective === playerPolityId) depots.add(seatId);
-    }
-  } else {
-    return new Set(FRIENDLY_DEPOTS);
-  }
-  return depots;
+  return new Set(FRIENDLY_DEPOTS);
 }
 
 /**
@@ -370,10 +359,8 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
   const dailyFodderNeedT = (activeAnimals * 4.5) / 1000;
 
   const partyNodeId = pp.locationId || pp.currentNodeId;
-  const depotSource = territorialStateOrControl
-    ? ((territorialStateOrControl.livingRealm || territorialStateOrControl.territorialControl)
-        ? territorialStateOrControl
-        : { territorialControl: territorialStateOrControl })
+  const depotSource = territorialStateOrControl?.livingRealm
+    ? territorialStateOrControl
     : null;
   const liveDepots = depotSource
     ? resolveFriendlyDepots(depotSource, 'garamov_domain')

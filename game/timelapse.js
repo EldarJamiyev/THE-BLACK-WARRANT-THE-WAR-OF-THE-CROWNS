@@ -8,6 +8,7 @@
 
 import { CANON_SETTLEMENTS, POLITIES } from './canon-data.js';
 import { WORLD_WIDTH, WORLD_HEIGHT } from './world-scale-manifest.js';
+import { getConcludedWarCededHoldings } from './territorial-engine.js';
 
 export const MAX_TIMELAPSE_KEYFRAMES = 730;
 
@@ -71,7 +72,7 @@ export function recordTimelapseKeyframe(state, turningPoint = null, captionOverr
     r => r && r.occupation?.occupierPolityId && r.occupation.occupierPolityId !== r.ownerPolityId
   ).length;
   const concludedCessionsCount = (state.livingRealm?.concludedWars || []).reduce(
-    (sum, cw) => sum + ((cw.peaceTerms?.cededSettlementIds || cw.cededSettlementIds || []).length),
+    (sum, cw) => sum + getConcludedWarCededHoldings(cw).length,
     0
   );
   const territorialTransfers = Math.max(

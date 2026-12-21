@@ -706,6 +706,9 @@ class BlackWarrantApp {
     clearTimeout(this.feedbackTimer);
     this.activeDrawerId = null;
     this._returnToSettlement = null;
+    this._seenSealEventIds = null;
+    const sealEl = document.getElementById('sealReceiptToast');
+    if (sealEl) sealEl.hidden = true;
     this.closeDrawer();
     this.closeModal();
     this.mapWarmupUntil = performance.now() + 900;
@@ -720,6 +723,7 @@ class BlackWarrantApp {
       }));
     }
     this.refreshHUD();
+    this.syncZoomTierButtons(true);
     this.renderTutorial();
   }
 
@@ -777,6 +781,7 @@ class BlackWarrantApp {
       }
       if (type === 'stateChanged' || type === 'tick') {
         this.refreshHUD(dirtyMask || DIRTY_ALL);
+        this.checkTerritorialSealReceipts();
       }
     });
   }
@@ -1687,6 +1692,16 @@ class BlackWarrantApp {
       } else if (action === 'set-lens') {
         audio.playClick();
         this.setLens(actEl.dataset.lens);
+      } else if (action === 'toggle-more-lenses') {
+        audio.playClick();
+        const extraBar = document.getElementById('moreLensBar');
+        if (extraBar) {
+          const nextOpen = extraBar.hidden;
+          extraBar.hidden = !nextOpen;
+          document.body.classList.toggle('more-lenses-open', nextOpen);
+          actEl.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+          actEl.classList.toggle('active', nextOpen);
+        }
       } else if (action === 'settlement-tab') {
         audio.playClick();
         const nextTab = actEl.dataset.tab;
@@ -1697,10 +1712,16 @@ class BlackWarrantApp {
           this.activeSettlementTab = nextTab;
           this.renderActiveSettlementHub();
         }
-      } else if (action === 'march-here') {
+      } else if (action === 'march-here' || action === 'march-to-node') {
         audio.playSealStamp();
-        this.sim.enqueueCommand({ type: 'MARCH_TO', targetNodeId: actEl.dataset.id });
-        this.closeModal();
+        const destId = actEl.dataset.node || actEl.dataset.id;
+        if (destId) {
+          this.sim.enqueueCommand({ type: 'MARCH_TO', targetNodeId: destId });
+          if (this.activeViewMode === 'seat') {
+            this.returnToRealmAtlas();
+          }
+          this.closeModal();
+        }
       } else if (action === 'muster-banner') {
         audio.playWarHorn();
         this.sim.enqueueCommand({ type: 'MUSTER_BANNER', tier: actEl.dataset.tier });
@@ -2054,6 +2075,7 @@ class BlackWarrantApp {
         if (res?.ok) {
           this.peaceDraft = null;
           this.closeModal();
+          this.checkTerritorialSealReceipts();
         }
         this.markMapDirty();
         this.renderDrawer();
@@ -3622,9 +3644,15 @@ class BlackWarrantApp {
     if (hudBox) hudBox.innerHTML = renderMapLegendHTML(id, true, opts);
     const outBox = document.getElementById('outlinerLegendHost');
     if (outBox) outBox.innerHTML = renderMapLegendHTML(id, false, opts);
-    document.querySelectorAll('#quickLensBar .quick-lens-btn').forEach(btn => {
+    document.querySelectorAll('#quickLensBar .quick-lens-btn[data-lens], #moreLensBar .quick-lens-btn[data-lens]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lens === id);
     });
+    const moreBtn = document.getElementById('btnMoreLenses');
+    const extraBar = document.getElementById('moreLensBar');
+    if (moreBtn && extraBar) {
+      const isExtraActive = Boolean(extraBar.querySelector(`.quick-lens-btn[data-lens="${id}"]`));
+      moreBtn.classList.toggle('active', !extraBar.hidden || isExtraActive);
+    }
   }
 
   openPeaceConferenceModal(warId) {
@@ -5127,6 +5155,78 @@ class BlackWarrantApp {
     el.classList.add('show');
     clearTimeout(this.feedbackTimer);
     this.feedbackTimer = setTimeout(() => el.classList.remove('show'), 4200);
+  }
+
+  checkTerritorialSealReceipts() {
+    const events = this.sim?.state?.livingRealm?.causalEvents;
+    if (!Array.isArray(events) || !events.length) {
+      this._seenSealEventIds = this._seenSealEventIds || new Set();
+      return;
+    }
+    if (!this._seenSealEventIds) {
+      this._seenSealEventIds = new Set(events.map(e => e.id).filter(Boolean));
+      return;
+    }
+    const receiptTypes = new Set([
+      'SIEGE_LIFTED',
+      'HOLDING_OCCUPIED',
+      'OCCUPATION_ESTABLISHED',
+      'HOLDING_LIBERATED',
+      'PEACE_RATIFIED',
+      'PEACE_TREATY_RATIFIED',
+      'CONTINENTAL_PEACE_RATIFIED',
+      'COUNTER_SIEGE_STARTED'
+    ]);
+    for (const ev of events) {
+      if (!ev?.id || this._seenSealEventIds.has(ev.id)) continue;
+      this._seenSealEventIds.add(ev.id);
+      if (!receiptTypes.has(ev.type)) continue;
+      const ripples = [];
+      const siteId = ev.settlementId || ev.originNodeId || ev.primaryEntityId || null;
+      if (siteId && this.sim.graph?.getNode(siteId)) {
+        const nodeName = this.sim.graph.getNode(siteId).name || siteId;
+        ripples.push(`Site updated: ${nodeName} borders, garrison & supply network recalculated.`);
+      }
+      if (Array.isArray(ev.cededHoldings) && ev.cededHoldings.length) {
+        const names = ev.cededHoldings.map(id => this.sim.graph?.getNode(id)?.name || id).join(', ');
+        ripples.push(`Legal sovereignty transferred: ${names}.`);
+      }
+      if (ev.type === 'SIEGE_LIFTED') {
+        ripples.push('Hostile circumvallation cleared; defender walls & supply restored.');
+      } else if (ev.type === 'HOLDING_OCCUPIED' || ev.type === 'OCCUPATION_ESTABLISHED') {
+        ripples.push('Military occupation active (striped overlay); permanent transfer requires Peace Treaty.');
+      } else if (ev.type === 'COUNTER_SIEGE_STARTED') {
+        ripples.push('Fortified occupation garrison held — enemy relief column forced into siege.');
+      }
+      ripples.push('Recorded permanently in Sovereign Annals & NPC court memory.');
+      this.showSealReceipt({
+        title: ev.title || 'Sovereign Seal Consequence Recorded',
+        subtitle: ev.summary || '',
+        ripples
+      });
+      break;
+    }
+  }
+
+  showSealReceipt({ title, subtitle = '', ripples = [] } = {}) {
+    const box = document.getElementById('sealReceiptToast');
+    if (!box) return;
+    const escHtml = (v) => String(v || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    box.innerHTML = `
+      <div class="seal-receipt-head">
+        <strong>✦ ${escHtml(title || 'Sovereign Seal Recorded')}</strong>
+        <button type="button" class="seal-receipt-close" aria-label="Dismiss receipt">×</button>
+      </div>
+      ${subtitle ? `<p class="seal-receipt-sub">${escHtml(subtitle)}</p>` : ''}
+      ${ripples.length ? `<ul class="seal-receipt-list">${ripples.map(r => `<li>${escHtml(r)}</li>`).join('')}</ul>` : ''}
+    `;
+    box.querySelector('.seal-receipt-close')?.addEventListener('click', () => {
+      box.hidden = true;
+      clearTimeout(this._sealReceiptTimer);
+    });
+    box.hidden = false;
+    clearTimeout(this._sealReceiptTimer);
+    this._sealReceiptTimer = setTimeout(() => { box.hidden = true; }, 7500);
   }
 
   notifyOnboardingAction(actionName) {

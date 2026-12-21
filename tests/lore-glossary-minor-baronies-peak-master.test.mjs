@@ -235,7 +235,7 @@ test('Peak Master unification: war declaration, occupation, dynamic depots, APPO
 
   // 6. Map legend for wars_occupation shows proper Wars & Occ. title and live counts
   const legendHtml = renderMapLegendHTML('wars_occupation', sim);
-  assert.match(legendHtml, /Wars &amp; Occ\. Lens/);
+  assert.match(legendHtml, /Wars, Fronts &amp; Occupations/);
   assert.match(legendHtml, /1 War · 1 Occupied/);
 
   // 7. Annals Markdown export includes authoritative active war and Blackfen occupation + steward

@@ -822,18 +822,24 @@ export function computeHoveredRoutePreview(sim, targetNodeId) {
     isWinter,
     season: sim.state.weather?.season || 'Late Autumn',
     isBlizzard: /blizzard/i.test(sim.state.weather?.activeAlert || ''),
-    roadConditions: sim.state.livingRealm?.roadConditions || null,
-    partyArchetype: (sim.state.logistics?.blackBanner?.mobilizedStrength || 200) >= 420 ? 'vanguard_420' : 'cadre_200'
+    roadConditions: sim.state.worldExpansion?.roadConditions || sim.state.livingRealm?.roadConditions || null,
+    partyArchetype: (sim.state.logistics?.blackBanner?.mobilizedStrength || 200) >= 420 ? 'army' : 'banner'
   });
   if (!res || !Array.isArray(res.path) || res.path.length < 2) return null;
 
   const estDays = Math.max(0.2, +(res.estimatedHours / 24).toFixed(1));
   const dailyBurn = 8 + ((sim.state.logistics?.blackBanner?.mobilizedStrength || 200) * 0.015);
   const grainCostT = Math.max(1, Math.round(estDays * dailyBurn));
-  const bridgeWarning = res.path.some(id => id === 'blackfen_bridge' || id === 'greybridge')
+  const bridgeWarning = res.path.some(id => id === 'blackfen' || id === 'greybridge')
     ? 'River chokepoint on route'
     : '';
-  const legalWarning = targetNode.polityId && targetNode.polityId !== 'garamov_domain' && !sim.state.politics?.domainPermits?.includes(targetNode.polityId)
+  const liveSeat = sim.state.livingRealm?.settlementStates?.[targetNodeId]
+    || sim.state.livingRealm?.generatedTerritorialOverrides?.[targetNodeId]
+    || null;
+  const liveControllerId = liveSeat
+    ? (liveSeat.occupation?.occupierPolityId || liveSeat.controllerPolityId || liveSeat.ownerPolityId)
+    : targetNode.polityId;
+  const legalWarning = liveControllerId && liveControllerId !== 'garamov_domain' && !sim.state.politics?.domainPermits?.includes(liveControllerId)
     ? 'Foreign soil transit'
     : '';
 

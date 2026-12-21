@@ -154,7 +154,7 @@
     <!-- Bottom Canonical Status Strip -->
     <footer class="title-bottombar">
       <span class="title-bottom-left">A GROUNDED MEDIEVAL POLITICAL STRATEGY RPG &middot; 1,080 NAVIGABLE LOCATIONS (24,000 SPATIAL RECORDS) &middot; 7 EMPIRES &middot; 1,025 STORY CARDS</span>
-      <span class="title-controls-hint">Drag Pan &middot; Scroll Zoom &middot; Click Settlement &middot; Space Pause &middot; 1&ndash;3 Speed &middot; Q&ndash;Y Map Lenses &middot; F5 Save</span>
+      <span class="title-controls-hint">Drag Pan &middot; Scroll Zoom &middot; Click Settlement &middot; Space Pause &middot; 1&ndash;3 Speed &middot; 16 Map Lenses &middot; [Home] Seat &middot; F5 Save</span>
       <span class="title-bottom-motto">HONOUR WITHOUT VANITY &middot; STRENGTH WITHOUT ARROGANCE &middot; LOYALTY WITHOUT BLINDNESS</span>
     </footer>
   </section>
@@ -291,6 +291,15 @@
 
       <!-- Contextual Map Legend & 1-Click Quick Mapmode Strip -->
       <div id="mapLegendBox" class="map-legend-hud" aria-label="Active map lens legend" data-testid="map-legend-hud"></div>
+      <div id="moreLensBar" class="quick-lens-bar quick-lens-bar--extra" role="group" aria-label="Additional strategic map lenses" data-testid="more-lens-bar" hidden>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="locations_24k" title="24,000 Survey Terrain Cells [W]">24k</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="frontier_writs" title="Closed-Frontier Writs (565 km) [E]">Wrt</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="terrain" title="Topographic Terrain & Passes [H]">Ter</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="weather" title="Seasonal Weather & Blackfrost [K]">Wth</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="fog_of_war" title="Watch Sightlines & Fog of War [F]">Fog</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="economy_wealth" title="Economy, Tax Cores & Wealth [V]">Eco</button>
+        <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="military_garrison" title="Fortifications & Garrisons [D]">Mil</button>
+      </div>
       <div id="quickLensBar" class="quick-lens-bar" role="group" aria-label="Quick strategic map lenses" data-testid="quick-lens-bar">
         <button type="button" class="quick-lens-btn active" data-action="set-lens" data-lens="political" title="Political Realms & Occupation [Q]">Pol</button>
         <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="wars_occupation" title="Wars, Sieges & Occupations [Z]">War</button>
@@ -301,6 +310,7 @@
         <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="pops_unrest" title="POPs & Unrest [Y]">Unr</button>
         <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="electors" title="Seven Electors [U]">Elc</button>
         <button type="button" class="quick-lens-btn" data-action="set-lens" data-lens="parchment_atlas" title="Parchment Atlas [O]">Map</button>
+        <button type="button" id="btnMoreLenses" class="quick-lens-btn quick-lens-btn--more" data-action="toggle-more-lenses" aria-expanded="false" aria-controls="moreLensBar" title="Show all 16 map lenses (+7)">+7</button>
       </div>
 
       <!-- Responsive Zoom / 4-Tier LOD Bar + Permanent Minimap HUD -->
@@ -348,6 +358,8 @@
 
   <!-- Shared Feedback Toast (visible on both Title Screen & Active Game HUD) -->
   <div id="feedbackBanner" class="feedback-banner" role="status" aria-live="polite"></div>
+  <!-- Non-blocking Sovereign Seal Consequence Receipt -->
+  <aside id="sealReceiptToast" class="seal-receipt-toast" role="status" aria-live="polite" data-testid="seal-receipt-toast" hidden></aside>
 
   <!-- Settlement Hub & 3-Column CRPG Dialogue Modal Backdrop -->
   <div id="modalBackdrop" class="modal-backdrop"></div>

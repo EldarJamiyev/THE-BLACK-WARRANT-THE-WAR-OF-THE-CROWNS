@@ -132,9 +132,10 @@ export const MAP_LENS_LEGENDS = Object.freeze({
   },
   claims_dejure: {
     title: 'Claims & De-Jure Hierarchy',
-    subtitle: 'Registered territorial claims across 68 regions & 420 counties',
+    subtitle: 'Registered territorial claims & Electoral seats across 68 regions & 420 counties',
     items: [
       { color: '#d6b04c', pattern: 'solid', label: 'Garamov Domain Registered Claim' },
+      { color: '#865cac', pattern: 'solid', label: 'Elector Seat Jurisdiction' },
       { color: '#b25c44', pattern: 'solid', label: 'Foreign / Contested Claim' },
       { color: '#363c48', pattern: 'solid', label: 'Uncontested Holding' }
     ]
@@ -340,7 +341,7 @@ export function computeResponsiveZoomLimits(canvasWidth, canvasHeight) {
     initialZoom: fitZoom * 1.05,
     maxZoom: 4.50,
     tiers: {
-      continentalMax: Math.max(0.28, fitZoom * 2.2),
+      continentalMax: Math.max(0.18, fitZoom * 1.8),
       regionalMax: 0.95,
       localMax: 2.40
     }
@@ -961,7 +962,7 @@ export class WorldMapRenderer {
   }
 
   getZoomTier() {
-    const cMax = this.tierLimits?.continentalMax ?? 0.28;
+    const cMax = this.tierLimits?.continentalMax ?? 0.18;
     const rMax = this.tierLimits?.regionalMax ?? 0.95;
     const lMax = this.tierLimits?.localMax ?? 2.40;
     if (this.scale <= cMax) return { tier: 1, name: 'L1 · Continental Atlas' };
@@ -2660,6 +2661,18 @@ export class WorldMapRenderer {
             : 75;
 
           ctx.save();
+          const isGenOccupied = Boolean(gTerr?.isOccupied && gTerr?.occupierId);
+          const occGenPol = isGenOccupied ? (polMap.get(gTerr.occupierId) || null) : null;
+          if (isGenOccupied) {
+            ctx.strokeStyle = occGenPol?.border || occGenPol?.color || '#d64842';
+            ctx.lineWidth = 2.0 / this.scale;
+            ctx.setLineDash([4.5 / this.scale, 2.5 / this.scale]);
+            ctx.beginPath();
+            ctx.ellipse(g.x, g.y + gSz * 0.08, gSz * 0.48, gSz * 0.25, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
           if (showFlashpointOverlay && (activeSiege || regStab < 42)) {
             ctx.strokeStyle = activeSiege ? 'rgba(226, 96, 100, 0.88)' : 'rgba(232, 164, 78, 0.65)';
             ctx.lineWidth = 1.8 / this.scale;
@@ -2713,21 +2726,24 @@ export class WorldMapRenderer {
             ctx.stroke();
           }
 
-          // Collision-culled subtle label at Tier 3–4 (or when selected/hovered at Tier 2; always yields to canonical seats)
-          if (tier >= 3 || isSelected || isHovered) {
+          // Collision-culled subtle label at Tier 3–4 (or when selected/hovered/occupied at Tier 2; always yields to canonical seats)
+          if (tier >= 3 || isSelected || isHovered || isGenOccupied) {
+            const genLabelText = isGenOccupied ? `${g.name} [OCC]` : g.name;
             const fs = Math.round(((isMajorGen ? 8.8 : 8.0) * uiScale) / this.scale);
             ctx.font = `500 ${fs}px 'Cinzel', Georgia, serif`;
-            const tw = ctx.measureText(g.name).width;
+            const tw = ctx.measureText(genLabelText).width;
             const padX = 4.5 / this.scale;
             const padY = 2.0 / this.scale;
             const bw = tw + padX * 2;
             const bh = fs + padY * 2;
             const lx = g.x - bw * 0.5;
             const ly = g.y + gSz * 0.28 + 2.5 / this.scale;
-            if (isSelected || isHovered || !boxesOverlap(lx, ly, lx + bw, ly + bh, 3.5 / this.scale)) {
-              registerLabelBox({ kind: 'generated', id: g.id, text: g.name, x1: lx, y1: ly, x2: lx + bw, y2: ly + bh });
-              ctx.fillStyle = isParchment ? 'rgba(240, 229, 198, 0.80)' : 'rgba(12, 16, 23, 0.74)';
-              ctx.strokeStyle = isSelected ? '#f7e1a0' : 'rgba(182, 168, 138, 0.42)';
+            if (isSelected || isHovered || isGenOccupied || !boxesOverlap(lx, ly, lx + bw, ly + bh, 3.5 / this.scale)) {
+              registerLabelBox({ kind: 'generated', id: g.id, text: genLabelText, x1: lx, y1: ly, x2: lx + bw, y2: ly + bh });
+              ctx.fillStyle = isGenOccupied
+                ? 'rgba(72, 22, 24, 0.86)'
+                : (isParchment ? 'rgba(240, 229, 198, 0.80)' : 'rgba(12, 16, 23, 0.74)');
+              ctx.strokeStyle = isSelected ? '#f7e1a0' : (isGenOccupied ? (occGenPol?.border || '#e0645c') : 'rgba(182, 168, 138, 0.42)');
               ctx.lineWidth = 0.85 / this.scale;
               ctx.beginPath();
               ctx.roundRect(lx, ly, bw, bh, 2.5 / this.scale);
@@ -3028,11 +3044,27 @@ export class WorldMapRenderer {
     const currentDay = (this.sim.state.meta?.totalDaysElapsed || 0) + 1;
     const isWinter = Boolean(this.sim.state.weather?.isWinter);
     const scoutRadius = isWinter ? 1150 : 1480;
-    const activeWatchPts = [
-      { x: 5680, y: 3120, r: 920 },
-      { x: 5250, y: 3420, r: 780 },
-      { x: 5980, y: 3040, r: 680 }
-    ];
+    const activeWatchPts = [];
+    const lrWatchSeats = this.sim.state.livingRealm?.settlementStates || {};
+    const watchPacts = this.sim.state.livingRealm?.diplomaticPacts || [];
+    const alliedWatchPols = new Set();
+    for (const p of watchPacts) {
+      if (p?.status === 'active' && ['alliance', 'defensive_pact', 'mutual_mountain_defence'].includes(p.type) && p.parties?.includes('garamov_domain')) {
+        for (const pid of p.parties) {
+          if (pid !== 'garamov_domain') alliedWatchPols.add(pid);
+        }
+      }
+    }
+    for (const s of CANON_SETTLEMENTS) {
+      const st = lrWatchSeats[s.id];
+      const ctrl = st?.occupation?.occupierPolityId || st?.controllerPolityId || st?.ownerPolityId || s.polityId;
+      const isFort = s.tier === 'fort' || s.tier === 'fortress' || (s.fortLevel || 0) >= 4;
+      if (ctrl === 'garamov_domain') {
+        activeWatchPts.push({ x: s.x, y: s.y, r: (s.tier === 'capital' || isFort) ? 880 : 620 });
+      } else if (alliedWatchPols.has(ctrl) && (s.tier === 'capital' || isFort)) {
+        activeWatchPts.push({ x: s.x, y: s.y, r: 580 });
+      }
+    }
     for (const r of (this.sim.state.roguery?.spyNetworks || [])) {
       if ((r.strength || 0) >= 40) {
         const sn = this.sim.graph.getNode(r.targetId);
