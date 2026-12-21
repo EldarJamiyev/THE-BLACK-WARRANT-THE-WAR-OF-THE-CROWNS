@@ -510,8 +510,8 @@ test('the five wider-crown crossroads arcs preserve the Compact, claimant, custo
     .filter(event => event.chainId === id)
     .map(event => event.summary)).join(' ');
   assert.match(allSummaries, /outside the surveyed Domain boundary/i);
-  assert.match(allSummaries, /not an alliance|no alliance/i);
+  assert.match(allSummaries, /signed a new alliance/i);
   assert.match(allSummaries, /four of seven|four-of-seven|recognition/i);
   assert.match(allSummaries, /source identity|source/i);
-  assert.match(allSummaries, /Cassian's separate secret/i);
+  assert.match(allSummaries, /Cassian Garamov's separate secret/i);
 });
