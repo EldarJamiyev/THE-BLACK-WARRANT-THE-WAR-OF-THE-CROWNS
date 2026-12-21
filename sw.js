@@ -8,7 +8,7 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.18.0';
+const CACHE_VERSION = 'bw-artisan-v6.19.0';
 const PRECACHE_URLS = [
   './game.html',
   './showcase.html',
@@ -17,6 +17,8 @@ const PRECACHE_URLS = [
   './game/artisan-theme.css',
   './game/showcase.css',
   './game/blackthorne-showcase.js',
+  './game/blackfrost-system.js',
+  './game/ui/blackfrost-drawer.js',
   './assets/showcase/great-hall-cockpit-frame.png',
   './assets/showcase/widows-notch-ruin.webp',
   './assets/sprites/props/frontier/black-pine-bough.webp',

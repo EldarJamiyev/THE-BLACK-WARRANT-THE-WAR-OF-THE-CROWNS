@@ -8,6 +8,7 @@
  */
 import { formatChoiceEffectsPreview } from './events-deck.js';
 import { formatCanonicalNumber } from './i18n.js';
+import { getBlackfrostPhenomena } from './blackfrost-system.js';
 
 export const CAMPAIGN_EVENT_HISTORY_LIMIT = 240;
 export const CAMPAIGN_WORLD_EVENT_LIMIT = 240;
@@ -174,6 +175,48 @@ function settlementEffect(settlement, deltas) {
  * copy, target, choices and effects from the current authoritative state.
  */
 export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
+  {
+    key: 'blackfrost_assessment', domain: 'military', priority: 132, cooldownDays: 24,
+    inspect(state) {
+      const blackfrost = state?.blackfrost;
+      const severity = Number(blackfrost?.overallSeverity || 0);
+      const day = Number(state?.meta?.totalDaysElapsed || 0);
+      if (severity < 70 || day - Number(blackfrost?.lastCouncilDay || 0) < 12) return null;
+      const sector = blackfrost?.sectors?.[blackfrost?.worstSectorId] || {};
+      const closedRoads = Object.values(blackfrost?.roads || {}).filter(road => ['closed','seasonal_closed'].includes(road.status)).length;
+      const phenomena = getBlackfrostPhenomena(blackfrost || {}).map(item => item.name);
+      return { severity, sectorName:sector.name || blackfrost?.worstSectorId || 'the high frontier', closedRoads, reportingStations:Number(blackfrost?.watchNetwork?.reportingStations ?? 31), phenomena, agent:{ id:'harlan_wycliffe' } };
+    },
+    build(state, facts) {
+      const treasury = Number(state?.economy?.treasurySM || 0);
+      const closedRoad = Object.entries(state?.blackfrost?.roads || {}).find(([id,road]) => id !== 'widows_notch_track' && ['closed','seasonal_closed','ice_restricted'].includes(road.status));
+      const roadId = closedRoad?.[0] || 'rimegate_road';
+      const roadName = closedRoad?.[1]?.name || 'Rimegate Road';
+      const roadChoice = treasury >= 180
+        ? choice('blackfrost_roadwrights', 'Dispatch roadwright crews to ' + roadName + ' (180 SM); work improves serviceability but cannot overrule unsafe weather.', {
+            treasurySM:-180, honour:2, blackfrostAction:{ order:'dispatch_road_crews', roadId }
+          })
+        : choice('blackfrost_publish_road_register', 'Publish the measured road register and defer unfunded repairs; no silver is spent.', {
+            legality:3, honour:1, blackfrostAction:{ order:'inspect_and_publish' }
+          });
+      const watchChoice = treasury >= 220
+        ? choice('blackfrost_watch_relief', 'Send measured relief to the isolated watch network (220 SM).', {
+            treasurySM:-220, mercy:3, honour:2, blackfrostAction:{ order:'relieve_watch_network' }
+          })
+        : choice('blackfrost_watch_review', 'Order a written station-by-station report and preserve the remaining stores.', {
+            legality:3, blackfrostAction:{ order:'inspect_and_publish' }
+          });
+      const inspectionChoice = choice('blackfrost_safety_notice', 'Publish conservative passage restrictions and order a fresh inspection of all eight active roads.', {
+        honour:2, legality:4, blackfrostAction:{ order:'inspect_and_publish' }
+      });
+      return {
+        title:'The Blackfrost Assessment',
+        category:'frontier_emergency',
+        summary:'Harlan Wycliffe’s supply and road tables are set beside Aliya Jamiyeva’s civil-continuity brief and Serella Garamov’s evidentiary classification of the latest Rimewatch and frontier returns. The worst confirmed conditions are in ' + facts.sectorName + ' (' + facts.severity + '/100). ' + facts.closedRoads + ' active road(s) are closed or seasonally closed; ' + facts.reportingStations + ' of 31 watch stations have returned reports. ' + (facts.phenomena.length ? 'The observed conditions include ' + facts.phenomena.join(', ') + '. ' : '') + 'Missing reports are marked unknown, not false and not proof of an incursion; delayed reports remain dated evidence, not current observation.',
+        choices:[roadChoice,watchChoice,inspectionChoice]
+      };
+    }
+  },
   {
     key: 'granary_pressure', domain: 'economic', priority: 120, cooldownDays: 90,
     inspect(state) {

@@ -7743,3 +7743,28 @@ body.battle-replay-active .minimap-hud {
 
 
 
+
+
+/* Blackfrost frontier command panel */
+.blackfrost-hero { padding: 13px; border: 1px solid rgba(132,166,174,.28); border-radius: 7px; background: linear-gradient(145deg, rgba(26,43,51,.82), rgba(13,18,25,.92)); }
+.blackfrost-kicker { color: #9eb7bd; font-size: 9px; letter-spacing: .16em; font-weight: 800; }
+.blackfrost-title { margin: 5px 0 7px; color: #d6e2e0; font-family: var(--font-display); font-size: 19px; letter-spacing: .08em; }
+.blackfrost-intro,.blackfrost-note,.blackfrost-footnote { color: var(--ink-muted); font-size: 11px; line-height: 1.55; }
+.blackfrost-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin: 12px 0 9px; }
+.blackfrost-metrics > div { padding: 8px 6px; border: 1px solid rgba(255,255,255,.08); border-radius: 5px; background: rgba(0,0,0,.18); }
+.blackfrost-metrics strong { display: block; color: #e2d5b3; font: 700 17px var(--font-mono); }
+.blackfrost-metrics span { display: block; margin-top: 3px; color: var(--ink-muted); font-size: 9px; line-height: 1.35; }
+.blackfrost-condition { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink); font-size: 11px; }
+.blackfrost-condition b { color: var(--condition-ink); text-transform: uppercase; letter-spacing: .1em; }
+.blackfrost-condition strong { color: #e28b78; letter-spacing: .08em; }
+.blackfrost-alert { margin: 8px 0 0; padding: 8px; border-left: 2px solid #8baab2; background: rgba(120,157,169,.08); color: #c6d3d4; font-size: 11px; line-height: 1.5; }
+.blackfrost-row { margin: 7px 0; padding: 9px; border: 1px solid rgba(255,255,255,.07); border-radius: 5px; background: rgba(255,255,255,.018); }
+.blackfrost-row-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; color: var(--ink); font-size: 11px; }
+.blackfrost-row-head span,.blackfrost-row-head strong { color: #d2bb83; font-size: 10px; text-align: right; text-transform: uppercase; }
+.blackfrost-row p { margin: 5px 0; color: var(--ink-muted); font-size: 10px; line-height: 1.45; }
+.blackfrost-row small { display: block; margin-top: 5px; color: var(--ink-muted); font-size: 10px; line-height: 1.5; }
+.blackfrost-bar { height: 4px; margin: 7px 0; overflow: hidden; border-radius: 5px; background: rgba(255,255,255,.08); }
+.blackfrost-bar i { display: block; height: 100%; background: linear-gradient(90deg,#7d9da5,#d3aa70,#b56b5e); }
+.blackfrost-road-reason { color: #d2aa79 !important; }
+.blackfrost-sealed { border-color: rgba(181,107,94,.35); }
+.blackfrost-footnote { padding: 8px 0; }

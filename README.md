@@ -706,7 +706,9 @@ The Garamov Domain is a surveyed mountain jurisdiction with a defined legal peri
 | Permanent border watch stations | **31** |
 | Signal towers / seasonal posts | **11 / 20** |
 
-The seven surveyed boundary sectors are Crown of Night, Graveglass Wall, Frostwall, Frostgate Watershed, Blackfang Ridge, Wolf's Teeth, and Widow's Wall. The legal frontier is marked by the principal pillars and subsidiary cairns, with separate records held by House Garamov, the Domain Legal Archive, and the Royal Archives at Rimegard.
+The seven surveyed boundary sectors are Crown of Night, Graveglass Wall, Frostwall, Frostgate Watershed, Blackfang Ridge, Wolf's Teeth, and Widow's Wall.
+
+The live [Blackfrost Defence and Environmental Simulation](./docs/GARAMOV_BLACKFROST_DEFENCE_AND_ENVIRONMENT.md) connects regional weather, road restrictions, controlled crossings, frontier watch readiness, movement, supply pressure and campaign decisions without changing the surveyed geography. The legal frontier is marked by the principal pillars and subsidiary cairns, with separate records held by House Garamov, the Domain Legal Archive, and the Royal Archives at Rimegard.
 
 **Closed-frontier rule:** no outsider may lawfully enter the Domain without Eldar's express permission. This applies to foreign rulers, Garam officials, tax collectors, messengers, soldiers, and scouts. Envoys may be received outside the frontier at Frostgate Outer Hall; commercial transfers are handled at Frostgate Exchange Yard. A map route does not confer a right of passage.
 

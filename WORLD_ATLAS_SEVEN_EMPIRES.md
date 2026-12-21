@@ -147,6 +147,20 @@ The Great Garamov Survey comprises a 1:200,000 master atlas, fourteen 1:50,000 d
 
 Four landscape zones shape the Domain: the glacial upper Crown of Night; the eastern cliff-and-ice Graveglass Wall; the fogbound western Crowglass Forest; and the inhabited Black Valleys. Above roughly 3,500 m, there are no permanent settlements. Upper valleys commonly endure seven or eight months of winter, while some high passes remain closed for long periods. Blizzards, avalanches, falling ice, crevasses, unstable scree, frozen rivers, fuel shortages and damaged roads shape daily life. The region is hostile, not supernatural. Stores, guides, food preservation, road crews and local knowledge make survival possible.
 
+### Blackfrost Defence and Environmental Simulation
+
+The Domain's natural hostility is now represented by a persistent campaign system rather than a descriptive winter modifier alone. Seven sector readings track regional weather pressure, temperature, wind, visibility, snow accumulation and communication quality. The readings remain distinct: the high glaciers of Crown of Night do not share identical conditions with the lower Frostgate Watershed or the forested gorges of Wolf's Teeth.
+
+The campaign uses six bounded operational severity labels—Calm, Watch, Severe, Hostile, Extreme and Blackfrost. Blackfrost is a rare compound mountain emergency requiring simultaneous extreme conditions in more than one sector. It is meteorological, not supernatural. Named phenomena are condition-derived observations: **The White Silence** (high-altitude whiteout), **The Black Thaw** (freeze-thaw instability on exposed black rock), **The Hanging Snow** (wind-loaded ridge snow), **The Divided Seasons** (different thermal conditions between the high crown and lower watershed), **The Black Wind** (exposed Blackfang Ridge), **The Forest Without Tracks** (snow and low visibility in Wolf's Teeth), and **The Blind Fog** (low visibility over Widow's Wall).
+
+The road register tracks serviceability, snow, ice risk, inspections, repair work and weather closure across the eight existing active roads. Its ninth row is the pre-existing 19 km Widow's Notch Track, which remains condemned and permanently sealed; it is never counted in the 488 km active-road total. Weather restrictions affect movement, campaign road attrition, supply cost, crossing access, watch reporting and the timing of messages. The five crossings keep their established legal status. A closed crossing blocks a new external player march through that entry; a weather clearance does not create a new legal right of entry.
+
+The Blackfrost Watch command panel is available from the in-game statecraft rail. It shows all seven sector readings, active phenomena, each named road's condition, all five crossings, the seven major fortified complexes, reporting capacity across the 11 permanent signal towers and 20 seasonal posts, and recent Chronicle reports. Player orders spend finite treasury funds on existing roadwright work, measured watch relief and seven-fort readiness review; the inspection order is free. These orders improve existing records and infrastructure and do not create soldiers, forts or stations.
+
+Severe conditions can create a **Blackfrost Assessment** campaign dilemma. Harlan Wycliffe's supply and road tables are compared with the latest Rimewatch and watch-station reports. Missing reports remain unknown, not proof of an incursion. The player chooses between road repair, frontier watch relief and conservative inspection/publication. Weather incidents and choices persist in campaign state, alerts and the Chronicle.
+
+The Great Survey remains authoritative. No new roads, crossings, forts, settlements, coordinates, troops, survey markers, casualty totals or supernatural mechanisms are introduced. A campaign save without the Blackfrost field is hydrated with the initial register; the condemned Widow's Notch status is reasserted on hydration. The system adds difficulty and consequence, not physical invulnerability.
+
 ### Urban centres
 
 | Centre | Population estimate | Principal function |

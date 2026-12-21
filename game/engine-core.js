@@ -27,6 +27,7 @@ import {
   normalizeEdgeKey,
   tickRegionalGeographyDaily
 } from './world-expansion.js';
+import { createInitialBlackfrostState, ensureBlackfrostState, tickBlackfrostDaily, applyBlackfrostOrder, applyBlackfrostStoryAction, getBlackfrostMarchMultiplier, validateBlackfrostState } from './blackfrost-system.js';
 import {
   resolveFriendlyDepots,
   MARCH_RATES_KM_DAY,
@@ -170,6 +171,7 @@ export const DIRTY_ALL       = 0x3ff;
 
 const COMMAND_DIRTY_MASK = Object.freeze({
   SET_TAX_RATE: DIRTY_ECONOMY,
+  BLACKFROST_ORDER: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_ALERTS | DIRTY_CHRONICLE | DIRTY_MAP,
   IMPORT_GRAIN: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
   DISPATCH_TRADE_CONVOY: DIRTY_ECONOMY | DIRTY_MAP | DIRTY_POLITICS | DIRTY_CHRONICLE,
   QUEUE_BUILDING: DIRTY_ECONOMY | DIRTY_CHRONICLE,
@@ -481,6 +483,7 @@ export class GameSimulation {
         northSnowFront: 0.42, // 0..1 intensity
         activeAlert: 'Early frosts forming on Night\'s Crown (5,460 m). Frostgate Pass remains open.'
       },
+      blackfrost: createInitialBlackfrostState(),
       logistics,
       economy,
       parties,
@@ -794,6 +797,34 @@ export class GameSimulation {
           partyArchetype
         });
         if (plan && plan.path.length > 1) {
+          const currentNode = this.graph.getNode(current);
+          const destinationNode = this.graph.getNode(cmd.targetNodeId);
+          const currentWithinDomain = currentNode?.isDomainInterior === true
+            || (currentNode?.polityId === 'garamov_domain' && currentNode?.isOutsideBoundary !== true);
+          const destinationWithinDomain = destinationNode?.isDomainInterior === true
+            || (destinationNode?.polityId === 'garamov_domain' && destinationNode?.isOutsideBoundary !== true);
+          const isDomainBoundaryTransit = currentWithinDomain !== destinationWithinDomain;
+          const crossingNodeIds = {
+            frostgate:'frostgate_pass',
+            greybridge:'greybridge_crossing',
+            ashen_stair:'ashen_stair',
+            wolfs_saddle:'wolfs_saddle',
+            widows_notch:'widows_notch'
+          };
+          const closedCrossingNode = isDomainBoundaryTransit
+            ? plan.path.find(nodeId => {
+                const crossingId = crossingNodeIds[nodeId];
+                return crossingId && s.blackfrost?.crossings?.[crossingId]?.status === 'closed';
+              })
+            : null;
+          if (closedCrossingNode) {
+            commandApplied = false;
+            const crossingId = crossingNodeIds[closedCrossingNode];
+            const crossingName = s.blackfrost.crossings[crossingId]?.legalStatus || crossingId;
+            feedback = 'No lawful safe entry can be ordered through ' + crossingName + ': the Blackfrost Watch has recorded a weather closure. Seek a later inspection or another lawful crossing.';
+            this.logChronicle('Blackfrost Watch', feedback);
+            break;
+          }
           s.logistics.playerParty.route = plan.path;
           s.logistics.playerParty.routeIndex = 0;
           s.logistics.playerParty.edgeProgressKm = 0;
@@ -2166,6 +2197,10 @@ export class GameSimulation {
             location: active.location || s.logistics?.playerParty?.locationId || 'blackthorne_keep'
           });
         }
+        if (eff.blackfrostAction) {
+          const blackfrostResult = applyBlackfrostStoryAction(s, eff.blackfrostAction);
+          if (blackfrostResult.ok) this.logChronicle('Blackfrost Watch', blackfrostResult.message);
+        }
 
         if (eff.independentCompanyDelta && s.livingRealm?.independentCompanies) {
           const delta = eff.independentCompanyDelta;
@@ -2813,6 +2848,17 @@ export class GameSimulation {
         break;
       }
 
+      case 'BLACKFROST_ORDER': {
+        const result = applyBlackfrostOrder(s, cmd.order, { roadId:cmd.roadId });
+        commandApplied = Boolean(result.ok);
+        feedback = result.message;
+        if (result.ok) {
+          this.logChronicle('Blackfrost Watch', result.message);
+          this.awardSkillXp('stewardship', 6);
+        }
+        break;
+      }
+
       case 'DEEP_REACH_ORDER': {
         s.deepReach = ensureDeepReachState(s.deepReach);
         const result = applyDeepReachOrder(s.deepReach, cmd.order, {
@@ -3056,6 +3102,9 @@ export class GameSimulation {
     // 5. Daily Midnight Pulse (00:00)
     if (newDay) {
       this.updateSeasonAndWeather();
+      s.blackfrost = ensureBlackfrostState(s.blackfrost);
+      const blackfrostReports = tickBlackfrostDaily(s);
+      for (const report of blackfrostReports) this.logChronicle('Blackfrost Watch', report.title + ': ' + report.text);
       // Synchronize same-day season modifiers, trade route flow, and commodity spot prices
       // BEFORE tickLogisticsDaily / tickEconomyDaily so imports and prices reflect live corridor conditions
       if (s.livingRealm) {
@@ -3195,7 +3244,9 @@ export class GameSimulation {
     this.state.deepReach = ensureDeepReachState(this.state.deepReach);
     const base = validateSimulationInvariants(this.state, this.graph);
     const underworld = validateDeepReachState(this.state.deepReach);
-    return { ...base, ok: Boolean(base.ok && underworld.valid), errors: [...(base.errors || []), ...underworld.errors] };
+    this.state.blackfrost = ensureBlackfrostState(this.state.blackfrost);
+    const blackfrost = validateBlackfrostState(this.state.blackfrost);
+    return { ...base, ok: Boolean(base.ok && underworld.valid && blackfrost.valid), errors: [...(base.errors || []), ...underworld.errors, ...blackfrost.errors] };
   }
 
   stepPlayerMovementHourly() {
@@ -3222,8 +3273,9 @@ export class GameSimulation {
     const archKey = pp.partyArchetype || 'vanguard_420';
     const archProfile = PARTY_MARCH_PROFILES[archKey];
     const archRatio = archProfile ? Math.max(0.75, Math.min(1.35, archProfile.baseKmPerDay / 28)) : 1.0;
+    const blackfrostTravel = getBlackfrostMarchMultiplier(this.state, fromNode, toNode);
     const kmPerDay = computeMarchSpeedKmDay(this.state.logistics, this.state.weather.isWinter, isMountain)
-      * speedBoost * Math.max(0.55, roadCond) * tierSpeedMult * archRatio;
+      * speedBoost * Math.max(0.55, roadCond) * tierSpeedMult * archRatio * blackfrostTravel;
     pp.edgeProgressKm += kmPerDay / 24;
 
     if (pp.edgeProgressKm >= edge.distanceKm) {
@@ -4518,6 +4570,13 @@ export class GameSimulation {
     };
     if (parsed.clock) this.state.clock = { ...this.state.clock, ...parsed.clock };
     if (parsed.weather) this.state.weather = { ...this.state.weather, ...parsed.weather };
+    // Blackfrost is authoritative campaign state: restore the saved weather, road, crossing,
+    // watch-network and incident ledgers rather than retaining the receiving instance defaults.
+    this.state.blackfrost = ensureBlackfrostState(
+      parsed.blackfrost && typeof parsed.blackfrost === 'object'
+        ? JSON.parse(JSON.stringify(parsed.blackfrost))
+        : this.state.blackfrost || createInitialBlackfrostState()
+    );
     if (parsed.morality) this.state.morality = { ...this.state.morality, ...parsed.morality };
     if (parsed.roguery) this.state.roguery = { ...this.state.roguery, ...parsed.roguery };
     if (parsed.skills) this.state.skills = { ...this.state.skills, ...parsed.skills };

@@ -207,7 +207,7 @@ export const MAP_LENS_LEGENDS = Object.freeze({
   },
   weather: {
     title: 'Seasonal Weather & Frost',
-    subtitle: 'Live seasonal snowline & winter march-rate impact',
+    subtitle: 'Seasonal snowline & winter march-rate impact; regional Blackfrost reports are in the Frontier panel',
     items: [
       { color: '#a6cee8', pattern: 'solid', label: 'Deep Winter / Heavy Snowfall' },
       { color: '#547e9e', pattern: 'solid', label: 'Highland Frost / Cold Passes' },

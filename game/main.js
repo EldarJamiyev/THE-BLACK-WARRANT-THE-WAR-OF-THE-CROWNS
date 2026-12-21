@@ -1588,6 +1588,15 @@ class BlackWarrantApp {
       if (!actEl) return;
       const action = actEl.dataset.action;
 
+      if (action === 'blackfrost-order') {
+        audio.playSealStamp();
+        const result = this.sim.enqueueCommand({ type:'BLACKFROST_ORDER', order:actEl.dataset.order, roadId:actEl.dataset.roadId });
+        if (result?.message) this.showFeedback(result.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
+        return;
+      }
+
       if (action === 'deep-reach-order') {
         audio.playSealStamp();
         const result = this.sim.enqueueCommand({ type: 'DEEP_REACH_ORDER', order: actEl.dataset.order });
