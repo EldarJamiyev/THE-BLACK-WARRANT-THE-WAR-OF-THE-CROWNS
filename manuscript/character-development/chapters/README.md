@@ -28,7 +28,7 @@ A chapter is registered as complete only when its current file exists on main, e
 | [16 — Hadrik Stonehand](./16-hadrik-stonehand-the-honest-weight-of-iron.md) | Hadrik Stonehand | 16,379 | complete |
 | [17 — King Rovan III](./17-king-rovan-iii-the-crown-and-the-watch.md) | King Rovan III | 17,313 | complete |
 | [18 — Duke Roderic Vael — The Measure of Central Order](./18-roderic-vael-the-measure-of-central-order.md) | Duke Roderic Vael | 17,579 | complete |
-| [19 — Toğrul Garamov — The Black Thorn](./19-togrul-garamov-the-black-thorn.md) | Toğrul Garamov | 11,301 | complete |
+| [19 — Toğrul Garamov — The Black Thorn](./19-togrul-garamov-the-black-thorn.md) | Toğrul Garamov | 11,342 | complete |
 | [20 — Veyra Sorn — The Ashen Voice](./20-veyra-sorn-the-ashen-voice.md) | Veyra Sorn | 10,578 | complete |
 | [21 — Lady Maerwynn Solmere — The Silence in the Seal](./21-maerwynn-solmere-the-silence-in-the-seal.md) | Maerwynn Solmere | 12,223 | complete |
 | [22 — Harlan Wycliffe — The Weight Behind the Load](./22-harlan-wycliffe-the-weight-behind-the-load.md) | Harlan Wycliffe | 11,141 | complete |
@@ -56,7 +56,7 @@ A chapter is registered as complete only when its current file exists on main, e
 - Preserve Cassian's confidential-inquiry gate: initial secret holders are only Cassian and Severic; Eldar, Aliya, Serella, Odran and others do not gain the protected debt dossier without the verified evidence, confession or formal exposure paths specified in the runtime contract.
 - Do not assign unsupported betrayal to Aliya, Serella, Cedric, Lucien or sworn Black Banner members. Do not turn hypotheses, inferences or incomplete sources into confirmed facts.
 
-**Toğrul Garamov has both a completed viewpoint chapter** ([11,243 words](./19-togrul-garamov-the-black-thorn.md)) and a separate canon-bound reference biography at `manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md`. The biography remains a supporting reference; the viewpoint chapter is included in this register.
+**Toğrul Garamov has both a completed viewpoint chapter** ([11,342 words](./19-togrul-garamov-the-black-thorn.md)) and a separate canon-bound reference biography at `manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md`. The biography remains a supporting reference; the viewpoint chapter is included in this register.
 
 ## Serella Garamov — second full-length chapter
 
