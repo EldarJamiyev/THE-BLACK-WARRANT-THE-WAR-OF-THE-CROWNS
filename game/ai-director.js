@@ -24,7 +24,9 @@ import {
   liberateOrRecaptureHolding,
   establishMilitaryOccupation,
   arePolitiesAtWar,
-  validateSiegePreconditions
+  validateSiegePreconditions,
+  initiateOverlandSiege,
+  ratifyPeaceSettlement
 } from './territorial-engine.js';
 import {
   createInitialMartialRegisterCourierParties,
@@ -301,30 +303,11 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
               locationId: targetId
             });
           } else {
-            const pre = validateSiegePreconditions(state, graph, targetId, { attackerPolityId: p.polityId, attackerStrength: p.strength || 320 });
-            if (pre.ok) {
-              if (!state.logistics.activeSieges) state.logistics.activeSieges = {};
-              const node = graph.getNode(targetId);
-              const siegeRec = {
-                targetId,
-                targetName: terr.name || targetId,
-                attackerPolityId: p.polityId,
-                defenderPolityId: targetCtrl,
-                warId: pre.activeWar?.id || null,
-                startedDay: (state.meta?.totalDaysElapsed || 0) + 1,
-                daysElapsed: 0,
-                wallIntegrityPct: 100,
-                defenderGranaryDays: Math.max(14, Math.min(45, (node?.fortLevel || 2) * 8)),
-                defenderGarrison: terr.garrisonStrength || 180,
-                attackerStrength: p.strength || 320,
-                active: true,
-                status: 'besieging'
-              };
-              state.logistics.activeSieges[targetId] = siegeRec;
-              if (!state.logistics.activeSiege) state.logistics.activeSiege = siegeRec;
-              if (state.livingRealm?.settlementStates?.[targetId]) {
-                state.livingRealm.settlementStates[targetId].underSiege = true;
-              }
+            const siegeInit = initiateOverlandSiege(state, graph, targetId, p.polityId, {
+              attackerStrength: p.strength || 320,
+              defenderGranaryDays: Math.max(14, Math.min(45, (graph.getNode(targetId)?.fortLevel || 2) * 8))
+            });
+            if (siegeInit.ok) {
               notifications.push({
                 kind: 'military',
                 id: `ai_siege_${targetId}`,
@@ -346,6 +329,46 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
                 });
               }
             }
+          }
+        }
+        continue;
+      }
+      if (p.archetype === 'rebel_band' && state) {
+        const curId = p.currentNodeId || p.locationId;
+        const lrSeats = state.livingRealm?.settlementStates || {};
+        const curSeat = lrSeats[curId];
+        const day = (state.meta?.totalDaysElapsed || 0) + 1;
+        if (curSeat && curSeat.ownerPolityId === p.originPolityId && (p.lastRaidDay || 0) < day) {
+          p.lastRaidDay = day;
+          curSeat.unrest = Math.min(100, Math.round((curSeat.unrest || 25) + 12));
+          curSeat.tradeIntegrity = Math.max(25, Math.round((curSeat.tradeIntegrity ?? 85) - 10));
+          curSeat.garrisonStrength = Math.max(20, Math.round((curSeat.garrisonStrength ?? 120) - Math.min(35, Math.round((p.strength || 180) * 0.14))));
+          if (curSeat.garrisonStrength <= 60 && curSeat.unrest >= 85 && !curSeat.occupation && curId !== 'blackthorne_keep') {
+            const occ = establishMilitaryOccupation(state, graph, curId, 'hollow_crown', { method: 'rebel_seizure' });
+            if (occ.ok) {
+              notifications.push({
+                kind: 'military',
+                id: `rebel_occ_${curId}_d${day}`,
+                title: `Insurgents Seize ${curSeat.name || curId}`,
+                summary: `${p.name} overwhelmed the weakened garrison at ${curSeat.name || curId}.`,
+                senderPolity: 'hollow_crown',
+                locationId: curId
+              });
+            }
+          }
+        }
+        // Pick next vulnerable holding in originPolityId so rebels actively roam and disrupt
+        const candidates = Object.values(lrSeats)
+          .filter(st => st && st.ownerPolityId === p.originPolityId && st.id !== curId && st.id !== 'blackthorne_keep')
+          .sort((a, b) => (b.unrest || 0) - (a.unrest || 0));
+        const nextSeat = candidates[0];
+        if (nextSeat && graph?.findPath) {
+          const plan = graph.findPath(curId, nextSeat.id, { polityId: 'hollow_crown', forceViolation: true });
+          if (plan?.path?.length > 1) {
+            p.targetNodeId = nextSeat.id;
+            p.route = plan.path;
+            p.routeIndex = 0;
+            p.edgeProgressKm = 0;
           }
         }
         continue;
@@ -1577,6 +1600,82 @@ export function tickDailyFactionAI(state, graph, rng) {
             }
           }
         }
+      } else {
+        // Bounded AI-vs-AI continental war campaigning & exhaustion peace resolution
+        const attId = war.primaryAttacker || war.attackers?.[0];
+        const defId = war.primaryDefender || war.defenders?.[0];
+        const warAge = Math.max(0, currentDay - (war.startedDay || 1));
+        if (attId && defId && attId !== defId) {
+          const attPol = POLITIES.find(p => p.id === attId);
+          const defPol = POLITIES.find(p => p.id === defId);
+          const attExh = Number(state.livingRealm?.polityPolitics?.[attId]?.warExhaustion || 10);
+          const defExh = Number(state.livingRealm?.polityPolitics?.[defId]?.warExhaustion || 10);
+
+          // Dispatch 1 bounded offensive column per AI-vs-AI war every 10 days
+          const activeAiWarCol = state.parties.some(pt =>
+            pt && (pt.polityId === attId || pt.polityId === defId) && pt.mission === 'offensive_siege' && !pt.missionResolved
+          );
+          if (!activeAiWarCol && warAge >= 4 && currentDay % 10 === 0 && Math.min(attExh, defExh) < 65) {
+            const moverId = (currentDay % 20 === 0) ? defId : attId;
+            const targetPolId = moverId === attId ? defId : attId;
+            const moverPol = moverId === attId ? attPol : defPol;
+            const startId = moverPol?.capitalId;
+            const targetSeat = Object.values(lrStates).find(x =>
+              x && x.ownerPolityId === targetPolId && (!x.occupation || x.occupation.occupierPolityId !== moverId) && !x.underSiege
+            );
+            if (startId && targetSeat && startId !== targetSeat.id) {
+              const aiPlan = graph.findPath(startId, targetSeat.id, { polityId: moverId, hasDomainPermit: false, isWinter });
+              if (aiPlan?.path?.length > 1) {
+                const sNode = graph.getNode(startId);
+                state.parties.push({
+                  id: `ai_war_${moverId}_${targetSeat.id}_d${currentDay}`,
+                  name: `${moverPol?.shortName || moverId} Field Column`,
+                  archetype: 'army',
+                  polityId: moverId,
+                  color: moverPol?.color || '#8c3b3b',
+                  strength: 300,
+                  speedKmDay: MARCH_RATES_KM_DAY.army || 32,
+                  startNodeId: startId,
+                  homeNodeId: startId,
+                  currentNodeId: startId,
+                  locationId: startId,
+                  targetNodeId: targetSeat.id,
+                  route: aiPlan.path,
+                  routeIndex: 0,
+                  edgeProgressKm: 0,
+                  x: sNode?.x || 5600,
+                  y: sNode?.y || 3200,
+                  mission: 'offensive_siege',
+                  missionTargetId: targetSeat.id,
+                  missionResolved: false,
+                  stance: 'hostile'
+                });
+                events.push(`${moverPol?.name || moverId} marched a field column against ${targetSeat.name} in ${war.name}.`);
+              }
+            }
+          }
+
+          // Exhaustion / decisive warscore AI-vs-AI peace ratification
+          const absScore = Math.abs(Number(war.warScore || 0));
+          if (warAge >= 45 && (absScore >= 35 || Math.max(attExh, defExh) >= 65)) {
+            const winnerId = (war.warScore || 0) >= 0 ? attId : defId;
+            const loserId = winnerId === attId ? defId : attId;
+            const occupiedByWinner = Object.values(lrStates)
+              .filter(x => x && x.ownerPolityId === loserId && x.occupation?.occupierPolityId === winnerId)
+              .map(x => x.id)
+              .slice(0, 1);
+            const peaceRes = ratifyPeaceSettlement(state, graph, war.id, {
+              proposerPolityId: winnerId,
+              peaceType: occupiedByWinner.length ? 'negotiated' : 'white_peace',
+              cedeHoldings: occupiedByWinner,
+              truceDays: 360,
+              forceAccept: true
+            });
+            if (peaceRes?.ok) {
+              events.push(`Continental Peace: ${peaceRes.message}`);
+            }
+          }
+        }
       }
     }
   }
@@ -1795,6 +1894,14 @@ export function tickDailyFactionAI(state, graph, rng) {
         if (!hasPolRebel && activeRebels.length < 3) {
           const capNode = graph?.getNode?.(profile.capitalNodeId);
           if (capNode) {
+            const lrSeats = state.livingRealm?.settlementStates || {};
+            const targetSeat = Object.values(lrSeats)
+              .filter(st => st && st.ownerPolityId === pol.id && st.id !== capNode.id && st.id !== 'blackthorne_keep')
+              .sort((a, b) => (b.unrest || 0) - (a.unrest || 0))[0];
+            const rebelPlan = (targetSeat && graph?.findPath)
+              ? graph.findPath(capNode.id, targetSeat.id, { polityId: 'hollow_crown', forceViolation: true })
+              : null;
+            const rebelRoute = rebelPlan?.path?.length > 1 ? rebelPlan.path : [capNode.id];
             state.parties.push({
               id: `rebel_${pol.id}_d${currentDay}`,
               name: `${pol.shortName || pol.name} Tax Insurgents`,
@@ -1808,8 +1915,8 @@ export function tickDailyFactionAI(state, graph, rng) {
               y: capNode.y - 20,
               currentNodeId: capNode.id,
               locationId: capNode.id,
-              targetNodeId: capNode.id,
-              route: [capNode.id],
+              targetNodeId: rebelRoute[rebelRoute.length - 1],
+              route: rebelRoute,
               routeIndex: 0,
               edgeProgressKm: 0,
               inSupply: true,

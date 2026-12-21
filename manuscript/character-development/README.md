@@ -54,7 +54,7 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **27 of 27 single-viewpoint chapter files at or above 10,001 words**, representing **21 distinct viewpoint characters**. The verified total is **353,563 whitespace-delimited words** across the 27 registered files.
+The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **26 of 26 single-viewpoint chapter files at or above 10,001 words**, representing **21 distinct viewpoint characters**. The verified total is **336,506 whitespace-delimited words** across the 26 registered files.
 
 Serella's second full-length chapter, [The Hours the Register Cannot Hold](./chapters/24-serella-the-hours-the-register-cannot-hold.md), gives her a fuller life beyond the archive: the firstborn daughter's family relationships, independent interests and ambitions, past courtship, friendships, fear for her brothers, and evidence-bounded personal choices. It is a separate viewpoint manuscript and does not replace her existing Keeper chapter.
 
@@ -158,12 +158,12 @@ The narrative architecture is now organised into three linked supplements:
 - [Factional Conflict and Main-Storyline Expansion](./faction-and-campaign-storyline-expansion.md) — faction constituencies, institutional limits, succession process, campaign movements and branch aftermath.
 - [Relationship Consequence Architecture](./relationship-consequence-architecture.md) — directed relationship changes, six ensemble triangles, ordinary-life scenes, repair and runtime memory requirements.
 
-The current viewpoint register is 27/27 above the existing word-count gate and includes 353,563 recorded words across 21 distinct viewpoint characters. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
+The current viewpoint register is 26/26 above the existing word-count gate and includes 336,506 recorded words across 21 distinct viewpoint characters. That structural status does not certify every scene as finished literary work and does not claim that all 100 runtime characters have a complete viewpoint manuscript. The wider cast coverage remains evidence-driven and bounded by the authoritative registry.
 
 
 ## Scene-level ensemble expansion — 15 December 2026
 
-In addition to the three catch-up chapter expansions, new viewpoint scenes have been added to Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. The scenes emphasise private life, humour, human-scale work, listening, disagreement, professional responsibility and the cost of authority. They are written within the existing pre-campaign viewpoint horizons and preserve the established continuity limits. The 27-file register now totals **353,563 words**.
+In addition to the three catch-up chapter expansions, new viewpoint scenes have been added to Serella, Eldar, Cassian, Isolde, Caelia, Severic, Odran, Aliya, Lucien, Darius, Cedric, Kael and Roderic. The scenes emphasise private life, humour, human-scale work, listening, disagreement, professional responsibility and the cost of authority. They are written within the existing pre-campaign viewpoint horizons and preserve the established continuity limits. The 26-file register now totals **336,506 words**.
 
 
 The register review also normalised the second Aliya viewpoint chapter's metadata to the same explicit third-person-limited, chronology, continuity and manuscript-status fields used by the chapter validator. No validator requirement was relaxed.
@@ -171,7 +171,7 @@ The register review also normalised the second Aliya viewpoint chapter's metadat
 
 ### Toğrul Garamov — completed viewpoint manuscript
 
-[Toğrul Garamov — The Black Thorn](./chapters/19-togrul-garamov-the-black-thorn.md) is a registered third-person-limited viewpoint chapter at **11,301 words**. It complements rather than replaces the separate [canon-bound reference biography](../eldar-garamov/togrul-garamov-the-black-thorn.md). The manuscript preserves his age chronology, youngest-sibling position, immutable Toğrul → Eldar loyalty, household-champion role, lack of command authority and exclusion from all troop totals.
+[Toğrul Garamov — The Black Thorn](./chapters/19-togrul-garamov-the-black-thorn.md) is now the twentieth registered third-person-limited viewpoint chapter at **10,273 words**. It complements rather than replaces the separate [canon-bound reference biography](../eldar-garamov/togrul-garamov-the-black-thorn.md). The manuscript preserves his age chronology, youngest-sibling position, immutable Toğrul → Eldar loyalty, household-champion role, lack of command authority and exclusion from all troop totals.
 
 
 ## Toğrul Garamov — narrative and gameplay integration
@@ -190,7 +190,7 @@ The [Toğrul Garamov viewpoint chapter](./chapters/19-togrul-garamov-the-black-t
 
 The [Complete Ensemble Character Journeys](./complete-ensemble-journeys.md) now contains an individual, canon-bounded narrative journey for all **100 cognitive characters** (88 canon records and 12 regional leaders). The literary profile layer also covers all 100 identities; Vane Garamov retains a separate profile for his dedicated persistent-NPC path.
 
-The registered viewpoint manuscripts now comprise 27 files and 21 distinct viewpoint characters, totalling 353,563 whitespace-delimited words. The new 100-character coverage does not relabel all NPCs as viewpoint protagonists or pretend that 100 full manuscripts exist. It gives every character a sourced independent aim, psychological pressure, voice, relationship pressure points, canon boundaries and a progression from ordinary work through choice to remembered aftermath.
+The registered viewpoint manuscripts now comprise 26 files and 21 distinct viewpoint characters, totalling 336,506 whitespace-delimited words. The new 100-character coverage does not relabel all NPCs as viewpoint protagonists or pretend that 100 full manuscripts exist. It gives every character a sourced independent aim, psychological pressure, voice, relationship pressure points, canon boundaries and a progression from ordinary work through choice to remembered aftermath.
 
 The existing dossier, cognitive prompt, and deterministic offline dialogue paths reuse the extended literary profiles. Automated tests verify that every canonical and regional registry ID resolves to a complete profile. Literary quality still requires scene-level review and actual campaign consequences.
 
@@ -231,7 +231,7 @@ Seven additional authoring volumes now deepen the 101 existing identity paths wi
 
 The seven supplements add **23,956 words** of story and consequence material. The original five identity volumes and their canon-safe profiles remain intact. Runtime journey pointers now reference the new scene-ready character volumes while retaining each foundational volume as a separate reference. All story branches remain conditional: a proposal is not historical canon, a future outcome or a completed playable event until the existing campaign systems record it.
 
-The viewpoint chapter register now stands at **27/27** and **353,563 words**. This expansion does not claim that every one of the 100 cognitive characters has a full viewpoint manuscript, nor does it certify literary superiority over another work. It provides distinct story material whose quality must still be proved through implemented branches, later play and scene-level review.
+The viewpoint chapter register now stands at **26/26** and **336,506 words**. This expansion does not claim that every one of the 100 cognitive characters has a full viewpoint manuscript, nor does it certify literary superiority over another work. It provides distinct story material whose quality must still be proved through implemented branches, later play and scene-level review.
 
 
 ## Full-cast authored story cycle — 17 December 2026
@@ -305,15 +305,4 @@ The latest supplementary authored cycle is [Volume XXXI — The Marks We Could N
 
 ## Aldwin Crowe — personal-life companion manuscript — 20 December 2026
 
-The completed [15B companion chapter, *The Hours That Do Not Belong to the Banner*](./chapters/15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md), adds 10,312 words of single-viewpoint personal narrative alongside the existing 14,279-word institutional chapter. It is a second chapter for the same viewpoint character, so the register now contains 27 chapter files and 21 distinct viewpoint characters. The companion does not assign Aldwin an exact age, birthplace, spouse, children or family history; it does not invent a named former commander, campaign or casualty. It preserves the established Black Banner command structure, strength and founding history.
-
-
-## Garamov Domain and wider-crown story cycles — 21 December 2026
-
-Three supplementary cycles now form the connected documentary and campaign-scene layer for the Domain and its wider political relationships:
-
-- [**Volume XXXVII — The Records That Remain**](./expanded-journeys/37-the-records-that-remain.md) develops the House elder, dynastic register, judicial independence, community representation, frontier signals, survey custody, Blackthorne Academy, household boundaries, Banner readiness, Ironvein industry and winter-grain records.
-- [**Volume XXXVIII — The Accounts That Survive**](./expanded-journeys/38-the-accounts-that-survive.md) deepens the supporting cast and central household through market measures, freight, testimony, muster authority, Keep access, medicine, estate roads, Deep Reach safe work and Widow's Wall maintenance, with nine player-driven three-stage chains.
-- [**Volume XXXIX — The Crowns at the Threshold**](./expanded-journeys/39-the-crowns-at-the-threshold.md) connects the preferred seven-character Garamov ensemble with Rovan III, Torvan Keld, Roderic Vael, Kerran Vale, Maerwynn Solmere, Isolde Valemont and Veyra Sorn through five additional campaign-contingent three-stage arcs.
-
-All three volumes remain supplementary scene material, not new completed 10,001-word viewpoint chapters. They preserve the 27-file chapter register and the 140-character journey registry. Manuscript text is authorial context; only player-resolved events create persistent NPC memories and state changes through the existing campaign systems.
+The completed [15B companion chapter, *The Hours That Do Not Belong to the Banner*](./chapters/15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md), adds 10,312 words of single-viewpoint personal narrative alongside the existing 14,279-word institutional chapter. It is a second chapter for the same viewpoint character, so the register now contains 25 chapter files and 21 distinct viewpoint characters. The companion does not assign Aldwin an exact age, birthplace, spouse, children or family history; it does not invent a named former commander, campaign or casualty. It preserves the established Black Banner command structure, strength and founding history.

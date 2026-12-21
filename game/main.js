@@ -1675,6 +1675,15 @@ class BlackWarrantApp {
           actEl.textContent = `Desire Paths: ${enabled ? 'ON' : 'OFF'}`;
           this.showFeedback(`Organic foot-traffic desire paths ${enabled ? 'enabled' : 'hidden'}.`);
         }
+      } else if (action === 'l5-toggle-crowd-mode') {
+        audio.playClick();
+        const showAll = this.l5Controller?.toggleShowAllActors();
+        if (typeof showAll === 'boolean') {
+          actEl.textContent = showAll ? 'Ward View: All' : 'Ward View: Focused';
+          this.showFeedback(showAll
+            ? 'Showing all scheduled court figures across Blackthorne Keep wards.'
+            : 'Focused Ward View active — showing key figures per ward (+N pills expand any ward).');
+        }
       } else if (action === 'set-lens') {
         audio.playClick();
         this.setLens(actEl.dataset.lens);
@@ -2002,6 +2011,41 @@ class BlackWarrantApp {
           this.peaceDraft.releaseCaptives = !this.peaceDraft.releaseCaptives;
           this.renderPeaceConferenceModal();
         }
+      } else if (action === 'toggle-peace-vassalage') {
+        audio.playClick();
+        if (this.peaceDraft) {
+          this.peaceDraft.demandVassalage = !this.peaceDraft.demandVassalage;
+          this.renderPeaceConferenceModal();
+        }
+      } else if (action === 'confirm-regency-writ') {
+        audio.playSealStamp();
+        const res = this.sim.enqueueCommand({
+          type: 'APPLY_SUCCESSION',
+          polityId: 'garamov_domain',
+          heirId: 'aliya_jamiyeva',
+          reaffirmRegency: true
+        });
+        if (res?.message) this.showFeedback(res.message);
+        this.markMapDirty();
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'sponsor-succession-claimant') {
+        audio.playSealStamp();
+        const targetPolityId = actEl.dataset.polityId;
+        const pp = this.sim.state.livingRealm?.polityPolitics?.[targetPolityId];
+        const heirChar = pp?.heirId ? CANON_CHARACTERS.find(c => c.id === pp.heirId) : null;
+        const res = this.sim.enqueueCommand({
+          type: 'APPLY_SUCCESSION',
+          polityId: targetPolityId,
+          rulerId: heirChar?.id || `${targetPolityId}_regent_settlement`,
+          rulerName: heirChar?.name || `Regency Compact of ${POLITIES.find(p => p.id === targetPolityId)?.shortName || targetPolityId}`,
+          sponsorCostSM: 600,
+          reason: 'Garamov-Brokered Lawful Succession Settlement'
+        });
+        if (res?.message) this.showFeedback(res.message);
+        this.markMapDirty();
+        this.renderDrawer();
+        this.refreshHUD();
       } else if (action === 'ratify-peace-settlement') {
         audio.playSealStamp();
         const warId = actEl.dataset.warId || this.peaceDraft?.warId;
@@ -3010,7 +3054,7 @@ class BlackWarrantApp {
           URL.revokeObjectURL(url);
           this.showFeedback('Exported Blackthorne Illuminated Chronicle (.html).');
         } else {
-          triggerJsonExport(`black-warrant-chronicle-day-${this.sim.state.meta.totalDaysElapsed + 1}.json`, this.sim.exportSnapshot());
+          triggerJsonExport(this.sim.exportSnapshot(), `black-warrant-chronicle-day-${this.sim.state.meta.totalDaysElapsed + 1}.json`);
           this.showFeedback('Exported Illuminated Campaign Chronicle JSON.');
         }
       } else if (action === 'ending-new-campaign') {
@@ -3464,8 +3508,9 @@ class BlackWarrantApp {
       if (modalOpen) return;
 
       const kLower = e.key.toLowerCase();
-      // Persistent Realm Atlas <-> Sovereign Seat (Blackthorne Keep) toggle [V]
-      if (!e.altKey && !e.ctrlKey && !e.metaKey && kLower === 'v') {
+      // Persistent Realm Atlas <-> Sovereign Seat (Blackthorne Keep) toggle [Home] or [Shift+H]
+      // Leaves plain [V] free for Economy & Wealth lens and [H] free for Terrain lens
+      if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'Home' || (e.shiftKey && kLower === 'h'))) {
         e.preventDefault();
         if (this.activeViewMode === 'seat') this.returnToRealmAtlas();
         else this.enterSovereignSeat();
@@ -3787,8 +3832,8 @@ class BlackWarrantApp {
     btn.setAttribute('aria-pressed', isSeat ? 'true' : 'false');
     btn.setAttribute('aria-label', isSeat ? 'Return to Realm Atlas' : 'Enter Sovereign Seat Blackthorne Keep');
     btn.title = isSeat
-      ? 'Return to Realm Atlas preserving exact camera, zoom & selection [V]'
-      : 'Enter permanent Sovereign Seat — Blackthorne Keep [V]';
+      ? 'Return to Realm Atlas preserving exact camera, zoom & selection [Home / Shift+H]'
+      : 'Enter permanent Sovereign Seat — Blackthorne Keep [Home / Shift+H]';
   }
 
   enterSovereignSeat(tabId = null) {

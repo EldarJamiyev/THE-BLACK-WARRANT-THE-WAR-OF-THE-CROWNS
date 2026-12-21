@@ -358,7 +358,11 @@ export function computeClampedCamera({
   viewportWidth,
   viewportHeight,
   worldWidth = WORLD_WIDTH,
-  worldHeight = WORLD_HEIGHT
+  worldHeight = WORLD_HEIGHT,
+  insetLeft = 0,
+  insetRight = 0,
+  insetTop = 0,
+  insetBottom = 0
 } = {}) {
   const safeScale = Math.max(0.01, Number(scale) || 0.25);
   const safeViewW = Math.max(240, Number(viewportWidth) || 1280);
@@ -366,15 +370,32 @@ export function computeClampedCamera({
   const safeWorldW = Math.max(1, Number(worldWidth) || WORLD_WIDTH);
   const safeWorldH = Math.max(1, Number(worldHeight) || WORLD_HEIGHT);
 
+  const safeLeft = Math.max(0, Number(insetLeft) || 0);
+  const safeRight = Math.max(0, Number(insetRight) || 0);
+  const safeTop = Math.max(0, Number(insetTop) || 0);
+  const safeBottom = Math.max(0, Number(insetBottom) || 0);
+
   const halfW = (safeViewW * 0.5) / safeScale;
   const halfH = (safeViewH * 0.5) / safeScale;
+  const effViewW = Math.max(180, safeViewW - safeLeft - safeRight);
+  const effViewH = Math.max(160, safeViewH - safeTop - safeBottom);
+  const effHalfW = (effViewW * 0.5) / safeScale;
+  const effHalfH = (effViewH * 0.5) / safeScale;
+  const offsetWorldX = (safeRight - safeLeft) / (2 * safeScale);
+  const offsetWorldY = (safeBottom - safeTop) / (2 * safeScale);
 
-  const clampedX = halfW * 2 >= safeWorldW
-    ? safeWorldW * 0.5
-    : Math.max(halfW, Math.min(safeWorldW - halfW, Number.isFinite(camX) ? camX : safeWorldW * 0.5));
-  const clampedY = halfH * 2 >= safeWorldH
-    ? safeWorldH * 0.5
-    : Math.max(halfH, Math.min(safeWorldH - halfH, Number.isFinite(camY) ? camY : safeWorldH * 0.5));
+  const clampedX = effHalfW * 2 >= safeWorldW
+    ? (safeWorldW * 0.5 + offsetWorldX)
+    : Math.max(
+        effHalfW - safeLeft / safeScale,
+        Math.min(safeWorldW - effHalfW + safeRight / safeScale, Number.isFinite(camX) ? camX : safeWorldW * 0.5 + offsetWorldX)
+      );
+  const clampedY = effHalfH * 2 >= safeWorldH
+    ? (safeWorldH * 0.5 + offsetWorldY)
+    : Math.max(
+        effHalfH - safeTop / safeScale,
+        Math.min(safeWorldH - effHalfH + safeBottom / safeScale, Number.isFinite(camY) ? camY : safeWorldH * 0.5 + offsetWorldY)
+      );
 
   return { camX: clampedX, camY: clampedY, halfW, halfH };
 }
@@ -966,15 +987,96 @@ export class WorldMapRenderer {
     this.cameraAnimating = true;
   }
 
+  _getHudInsets(viewW = null, viewH = null) {
+    if (typeof document === 'undefined' || !this.canvas) {
+      return { insetLeft: 0, insetRight: 0, insetTop: 0, insetBottom: 0 };
+    }
+    const vp = this._getViewportDimensions(viewW, viewH);
+    const canvasRect = this.canvas.getBoundingClientRect?.() || { left: 0, top: 0, width: vp.width, height: vp.height };
+    let insetLeft = 0;
+    let insetRight = 0;
+    let insetTop = 0;
+    let insetBottom = 0;
+
+    const rail = document.getElementById('leftStatecraftRail');
+    if (rail && rail.offsetParent !== null) {
+      const r = rail.getBoundingClientRect();
+      if (r.width > 0 && r.right > canvasRect.left) {
+        insetLeft = Math.max(insetLeft, Math.min(vp.width * 0.35, r.right - canvasRect.left + 8));
+      }
+    }
+    const drawer = document.getElementById('statecraftDrawer');
+    if (drawer && drawer.classList.contains('open')) {
+      const r = drawer.getBoundingClientRect();
+      if (r.width > 0 && r.right > canvasRect.left) {
+        insetLeft = Math.max(insetLeft, Math.min(vp.width * 0.55, r.right - canvasRect.left + 8));
+      }
+    }
+    const outliner = document.getElementById('rightOutliner');
+    if (outliner && !outliner.classList.contains('collapsed') && outliner.offsetParent !== null) {
+      const r = outliner.getBoundingClientRect();
+      if (r.width > 0 && r.left < canvasRect.left + vp.width) {
+        insetRight = Math.max(insetRight, Math.min(vp.width * 0.32, (canvasRect.left + vp.width) - r.left + 8));
+      }
+    }
+    const topbar = document.querySelector('.hud-topbar');
+    if (topbar && topbar.offsetParent !== null) {
+      const r = topbar.getBoundingClientRect();
+      if (r.height > 0) insetTop = Math.max(insetTop, Math.min(140, r.bottom - canvasRect.top + 6));
+    }
+    const bottomDock = document.querySelector('.bottom-command-dock, .bottom-status-strip, #bottomCommandDock');
+    if (bottomDock && bottomDock.offsetParent !== null) {
+      const r = bottomDock.getBoundingClientRect();
+      if (r.height > 0 && r.top < canvasRect.top + vp.height) {
+        insetBottom = Math.max(insetBottom, Math.min(160, (canvasRect.top + vp.height) - r.top + 8));
+      }
+    }
+    return { insetLeft, insetRight, insetTop, insetBottom };
+  }
+
   fitEntireWorld(animate = true) {
     const rect = this.canvas?.getBoundingClientRect?.();
+    const vp = this._getViewportDimensions(rect?.width, rect?.height);
     if (rect && rect.width > 0 && rect.height > 0) {
       this.updateResponsiveLimits(rect.width, rect.height);
     }
+    const insets = this._getHudInsets(vp.width, vp.height);
+    const effW = Math.max(320, vp.width - insets.insetLeft - insets.insetRight);
+    const effH = Math.max(220, vp.height - insets.insetTop - insets.insetBottom);
+    const unobstructedFit = Math.min(effW / WORLD_WIDTH, effH / WORLD_HEIGHT) * 0.94;
+    this.fitScale = unobstructedFit;
+    this.minScale = Math.min(this.minScale, unobstructedFit * 0.92);
+    const targetX = WORLD_WIDTH * 0.5 + (insets.insetRight - insets.insetLeft) / (2 * unobstructedFit);
+    const targetY = WORLD_HEIGHT * 0.5 + (insets.insetBottom - insets.insetTop) / (2 * unobstructedFit);
     if (animate) {
-      this.animateTo(WORLD_WIDTH * 0.5, WORLD_HEIGHT * 0.5, this.fitScale);
+      this.targetScale = Math.max(this.minScale, Math.min(this.maxScale, unobstructedFit));
+      const clamped = computeClampedCamera({
+        camX: targetX,
+        camY: targetY,
+        scale: this.targetScale,
+        viewportWidth: vp.width,
+        viewportHeight: vp.height,
+        ...insets
+      });
+      this.targetCamX = clamped.camX;
+      this.targetCamY = clamped.camY;
+      this.cameraAnimating = true;
     } else {
-      this.centerOn(WORLD_WIDTH * 0.5, WORLD_HEIGHT * 0.5, this.fitScale);
+      this.scale = Math.max(this.minScale, Math.min(this.maxScale, unobstructedFit));
+      const clamped = computeClampedCamera({
+        camX: targetX,
+        camY: targetY,
+        scale: this.scale,
+        viewportWidth: vp.width,
+        viewportHeight: vp.height,
+        ...insets
+      });
+      this.camX = clamped.camX;
+      this.camY = clamped.camY;
+      this.targetCamX = this.camX;
+      this.targetCamY = this.camY;
+      this.targetScale = this.scale;
+      this.cameraAnimating = false;
     }
   }
 
@@ -1068,12 +1170,14 @@ export class WorldMapRenderer {
 
   clampCamera() {
     const vp = this._getViewportDimensions();
+    const insets = this._getHudInsets(vp.width, vp.height);
     const clamped = computeClampedCamera({
       camX: this.camX,
       camY: this.camY,
       scale: this.scale,
       viewportWidth: vp.width,
-      viewportHeight: vp.height
+      viewportHeight: vp.height,
+      ...insets
     });
     this.camX = clamped.camX;
     this.camY = clamped.camY;
@@ -2431,7 +2535,8 @@ export class WorldMapRenderer {
           const isKey = PRIORITY_SETTLEMENT_IDS.has(s.id) || isSelected;
           const fontSize = Math.round(((s.tier === 'capital' || s.id === 'blackthorne_keep' ? 11.0 : 9.8) * uiScale) / this.scale);
           ctx.font = `600 ${fontSize}px 'Cinzel', Georgia, serif`;
-          const textW = ctx.measureText(s.name).width;
+          const displayLabel = terr?.isOccupied ? `${s.name} [OCC]` : s.name;
+          const textW = ctx.measureText(displayLabel).width;
           const pipR = 2.8 / this.scale;
           const padX = 6.5 / this.scale;
           const padY = 2.8 / this.scale;
@@ -2465,7 +2570,6 @@ export class WorldMapRenderer {
           }
           if (!chosen) chosen = candidates[0];
 
-          const displayLabel = terr?.isOccupied ? `${s.name} [OCC]` : s.name;
           const rx = chosen.cx - boxW * 0.5;
           const ry = chosen.cy - boxH * 0.5;
           const ly = chosen.cy;
@@ -2696,6 +2800,22 @@ export class WorldMapRenderer {
         ctx.stroke();
         ctx.fillStyle = isParchment ? '#2a2119' : '#e7d1a6';
         ctx.fillText(label, tx + padX, ty);
+        if (highlighted || tier >= 3) {
+          const sub = 'SUBSURFACE · NO SURFACE ENTRY';
+          const sfs = Math.max(7.5, 8.2 * px);
+          ctx.font = '600 ' + sfs + 'px Cinzel, Georgia, serif';
+          const sw = ctx.measureText(sub).width + padX * 1.6;
+          const sh = sfs + 4 * px;
+          ctx.fillStyle = isParchment ? 'rgba(232, 218, 190, 0.92)' : 'rgba(15, 16, 22, 0.92)';
+          ctx.strokeStyle = 'rgba(185, 154, 105, 0.55)';
+          ctx.lineWidth = 0.9 * px;
+          ctx.beginPath();
+          ctx.roundRect(tx, ty + height * 0.5 + 2 * px, sw, sh, 2.5 * px);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = isParchment ? '#544230' : '#c9b691';
+          ctx.fillText(sub, tx + padX * 0.8, ty + height * 0.5 + 2 * px + sh * 0.52);
+        }
       }
       ctx.restore();
     }
@@ -3023,9 +3143,12 @@ export class WorldMapRenderer {
           ctx.fillRect(tagX, tagY, tagW, tagH);
           ctx.strokeRect(tagX, tagY, tagW, tagH);
           ctx.fillStyle = !seenLive ? '#cbd5e1' : (party.archetype === 'courier' ? '#f8dc94' : '#e6dfd0');
+          const roleGlyph = party.archetype === 'patrol'
+            ? '🛡 '
+            : (party.archetype === 'rebel_band' || party.archetype === 'raider' ? '⚑ ' : '⚔ ');
           const tag = !seenLive
             ? `? ${ageDays}d · ~${sighting.strengthEstimate || party.strength}`
-            : (party.archetype === 'courier' ? 'COURIER' : `${party.strength.toLocaleString()}`);
+            : (party.archetype === 'courier' ? '✉ COURIER' : `${roleGlyph}${party.strength.toLocaleString()}`);
           ctx.fillText(tag, drawX, tagY + tagH * 0.52);
           ctx.restore();
           registerLabelBox({

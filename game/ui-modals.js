@@ -198,10 +198,11 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
         <div class="l5-grounds-toolbar">
           <div>
             <strong style="color:var(--gold-bright);font-family:var(--font-display);font-size:14px">${esc(settlement.name)} — L5 Living Grounds (Pure-2D)</strong>
-            <small style="display:block;color:var(--ink-muted);font-size:11px">Real scheduled figures (${presence.totalPresentCount} present) · Live grain (${Math.round(eco.grainStoresT || 0).toLocaleString()} t) &amp; Banner (${bb.mobilizedStrength || 200} sworn) · Click NPC to Parley · WASD / Click ground to walk · Desire paths wear organically</small>
+            <small style="display:block;color:var(--ink-muted);font-size:11px">Real scheduled figures (${presence.totalPresentCount} present) · Live grain (${Math.round(eco.grainStoresT || 0).toLocaleString()} t) &amp; Banner (${bb.mobilizedStrength || 200} active / ${(bb.totalSworn || 1000).toLocaleString()} sworn) · Click NPC to Parley · Click +N ward badge to inspect full ward</small>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
             <span class="l5-fps-pill tabular" id="l5PerfBadge">Pure-2D Living Grounds</span>
+            <button type="button" class="cmd-btn" id="btnL5CrowdMode" data-action="l5-toggle-crowd-mode" title="Toggle between decluttered key figures per ward and all court figures">Ward View: Focused</button>
             <button type="button" class="cmd-btn" data-action="l5-center-eldar" title="Center camera on Eldar">Center</button>
             <button type="button" class="cmd-btn" data-action="l5-toggle-paths" title="Toggle organic foot-traffic desire path overlay">Desire Paths: ON</button>
             <button type="button" class="cmd-btn gold" data-action="settlement-tab" data-tab="lords_hall">Hall View</button>
@@ -506,7 +507,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           <span><small>GARRISON</small><strong class="tabular">${settlement.garrison.toLocaleString()}</strong></span>
           <span><small>ELECTORS</small><strong class="tabular">${electorsCount} / 7</strong></span>
           ${isSovereignSeatView
-            ? '<button type="button" class="cmd-btn gold" data-action="exit-sovereign-seat" aria-label="Return to World Atlas">◫ World Atlas [V]</button>'
+            ? `<span><small>PRESENCE</small><strong>${isPlayerHere ? 'Eldar in Residence' : 'Regency Active'}</strong></span>`
             : '<button type="button" class="cmd-btn" data-action="close-modal" aria-label="Close settlement">Return [Esc]</button>'}
         </div>
       </div>
@@ -545,7 +546,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           <button type="button" class="cmd-btn" data-action="launch-battle" data-scenario="${esc(specBattle.baseScenarioId || 'blackfen_bridge')}" data-location="${esc(settlement.id)}">Enter Tactical War Table</button>
         </div>
         ${isSovereignSeatView
-          ? '<button type="button" class="cmd-btn gold" data-action="exit-sovereign-seat">◫ Return to World Atlas [V]</button>'
+          ? '<button type="button" class="cmd-btn gold" data-action="exit-sovereign-seat">◫ Return to World Atlas [Home / Shift+H]</button>'
           : '<button type="button" class="cmd-btn" data-action="close-modal">Return to World Map (Esc)</button>'}
       </footer>
     </div>
@@ -1946,6 +1947,7 @@ export function renderPeaceConferenceModalHTML(sim, warId, draft = {}) {
   const cedeHoldings = Array.isArray(draft.cedeHoldings) ? draft.cedeHoldings : [];
   const warReparationsSM = Number(draft.warReparationsSM || 0);
   const releaseCaptives = Boolean(draft.releaseCaptives);
+  const demandVassalage = Boolean(draft.demandVassalage) && peaceType !== 'white_peace';
   const truceDays = Number(draft.truceDays || 360);
 
   const enemySide = new Set(war.attackers.includes('garamov_domain') ? war.defenders : war.attackers);
@@ -1958,6 +1960,7 @@ export function renderPeaceConferenceModalHTML(sim, warId, draft = {}) {
     cedeHoldings,
     warReparationsSM,
     releaseCaptives,
+    demandVassalage,
     truceDays
   });
 
@@ -1999,6 +2002,9 @@ export function renderPeaceConferenceModalHTML(sim, warId, draft = {}) {
               <div style="display:flex;gap:4px">
                 ${[0, 500, 1500, 3000].map(amt => `<button type="button" class="cmd-btn ${warReparationsSM === amt ? 'gold' : ''}" style="padding:2px 7px;font-size:11px" data-action="set-peace-reparations" data-amount="${amt}">${amt === 0 ? 'None' : `${amt} SM`}</button>`).join('')}
               </div>
+            </div>
+            <div class="action-row" style="margin-top:8px">
+              <button type="button" class="cmd-btn ${demandVassalage ? 'gold' : ''}" data-action="toggle-peace-vassalage" data-testid="btn-toggle-peace-vassalage">${demandVassalage ? '☑' : '☐'} Demand Feudal Vassalage (${esc(evalRes.counterpartyName)} · ≥ +65% War Score)</button>
             </div>
           ` : '<p style="font-size:12px;color:var(--ink-muted)">White Peace ends hostilities immediately, restores all temporarily occupied holdings to their legal owners, and establishes a binding truce.</p>'}
           <div class="action-row" style="margin-top:8px">

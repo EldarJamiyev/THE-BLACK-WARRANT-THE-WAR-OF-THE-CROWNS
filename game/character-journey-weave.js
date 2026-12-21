@@ -251,12 +251,6 @@ const HISTORY_XXXVIII_IDS = new Set([
   'tavian_rusk','eldar_garamov','aliya_jamiyeva','serella_garamov','togrul_garamov'
 ]);
 const HISTORY_XXXVIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/38-the-accounts-that-survive.md';
-const HISTORY_XXXIX_IDS = new Set([
-  'serella_garamov','aliya_jamiyeva','cedric_ravenshield','eldar_garamov','togrul_garamov',
-  'kael_draven','aldwin_crowe','rovan_iii','torvan_keld','lucien_veyne','roderic_vael',
-  'harlan_wycliffe','kerran_vale','maerwynn_solmere','isolde_valemont','veyra_sorn','odran_voss'
-]);
-const HISTORY_XXXIX_DOCUMENT = 'manuscript/character-development/expanded-journeys/39-the-crowns-at-the-threshold.md';
 const HISTORY_ROUTES = [
   [HISTORY_XXIII_IDS, HISTORY_XXIII_DOCUMENT],
   [HISTORY_XXIV_IDS, HISTORY_XXIV_DOCUMENT],
@@ -272,8 +266,7 @@ const HISTORY_ROUTES = [
   [HISTORY_XXXIII_IDS, HISTORY_XXXIII_DOCUMENT],
   [HISTORY_XXXIV_IDS, HISTORY_XXXIV_DOCUMENT],
   [HISTORY_XXXVII_IDS, HISTORY_XXXVII_DOCUMENT],
-  [HISTORY_XXXVIII_IDS, HISTORY_XXXVIII_DOCUMENT],
-  [HISTORY_XXXIX_IDS, HISTORY_XXXIX_DOCUMENT]
+  [HISTORY_XXXVIII_IDS, HISTORY_XXXVIII_DOCUMENT]
 ];
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
@@ -281,7 +274,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     ...HISTORY_ROUTES.filter(([ids]) => ids.has(characterId)).map(([, document]) => document),
     ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
   ];
-  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XXXIX_DOCUMENT).at(-1) || null;
+  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT).at(-1) || null;
   return [characterId, Object.freeze({
     characterId,
     document: FILES[volume],
@@ -295,7 +288,6 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XXXII_IDS.has(characterId) ? [HISTORY_XXXII_DOCUMENT] : []),
       ...(HISTORY_XXXIII_IDS.has(characterId) ? [HISTORY_XXXIII_DOCUMENT] : []),
       ...(HISTORY_XXXVIII_IDS.has(characterId) ? [HISTORY_XXXVIII_DOCUMENT] : []),
-      ...(HISTORY_XXXIX_IDS.has(characterId) ? [HISTORY_XXXIX_DOCUMENT] : []),
       ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,

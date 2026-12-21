@@ -1027,7 +1027,7 @@ export function buildCognitivePromptPacket({
       cassianInquirySummary,
       aliyaRegencyContext,
       veyraGrainContext,
-      activeWarsSummary: [...(lr?.activeWars || []), ...(simState?.wars || [])]
+      activeWarsSummary: (Array.isArray(lr?.activeWars) ? lr.activeWars : (simState?.wars || []))
         .filter((w, idx, arr) => w && (!w.status || w.status === 'active') && arr.findIndex(x => x?.id === w.id) === idx)
         .filter(w => {
           const attList = Array.isArray(w.attackers) ? w.attackers : (w.attackerPolityId ? [w.attackerPolityId] : []);
@@ -1060,7 +1060,7 @@ export function buildCognitivePromptPacket({
             toPolityId: st.occupation.occupierPolityId,
             day: st.occupation.occupiedDay ?? st.occupation.startedDay ?? 1
           })),
-        ...Object.entries(lr?.generatedTerritorialOverrides || {})
+        ...Object.entries(lr?.siteTerritorialOverrides || lr?.generatedTerritorialOverrides || {})
           .filter(([, ov]) => ov?.occupation?.occupierPolityId && ov.occupation.occupierPolityId !== ov.ownerPolityId)
           .map(([sid, ov]) => ({
             settlementId: sid,
@@ -1069,7 +1069,7 @@ export function buildCognitivePromptPacket({
             toPolityId: ov.occupation.occupierPolityId,
             day: ov.occupation.occupiedDay ?? ov.occupation.startedDay ?? 1
           })),
-        ...(lr?.concludedWars || []).flatMap(cw => (cw.peaceTerms?.cededSettlementIds || cw.cededSettlementIds || []).map(sid => ({
+        ...(lr?.concludedWars || []).flatMap(cw => (cw.peaceTerms?.cedeHoldings || cw.peaceTerms?.cededSettlementIds || cw.cededSettlementIds || []).map(sid => ({
           settlementId: sid,
           type: 'peace_cession',
           fromPolityId: cw.defenders?.[0] || null,
@@ -1077,8 +1077,10 @@ export function buildCognitivePromptPacket({
           warId: cw.id,
           day: cw.endedDay || 1
         }))),
-        ...(simState?.territorialControl?.territorialTransfers || [])
-      ].filter(tr => {
+        ...(!lr ? (simState?.territorialControl?.territorialTransfers || []) : [])
+      ].filter((tr, idx, arr) => arr.findIndex(x =>
+        x.settlementId === tr.settlementId && x.type === tr.type && x.toPolityId === tr.toPolityId && x.warId === tr.warId
+      ) === idx).filter(tr => {
         const speakerPol = resolvedChar?.polityId || null;
         if (isAnonymousSystemQuery) return true;
         if (isGaramovInner && (tr.fromPolityId === 'garamov_domain' || tr.toPolityId === 'garamov_domain')) return true;

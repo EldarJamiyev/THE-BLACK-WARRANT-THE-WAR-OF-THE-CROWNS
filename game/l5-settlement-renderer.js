@@ -167,6 +167,9 @@ export class L5LivingSettlementController {
     this.callbacks = callbacks;
 
     this.showDesirePaths = true;
+    this.showAllActors = false;
+    this.expandedDistrictId = null;
+    this._wardExpanderRects = [];
     this.running = false;
     this.rafId = null;
     this.lastFrameTs = 0;
@@ -264,25 +267,51 @@ export class L5LivingSettlementController {
       byDistrict.set(district.id, list);
     }
 
+    const priorityOrder = [
+      'aliya_jamiyeva', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov',
+      'garran_holt', 'odran_voss', 'lucien_veyne', 'kael_draven', 'aldwin_crowe',
+      'vane_garamov', 'seraphine_ashford', 'hadrik_stonehand', 'captain_torren',
+      'harlan_wycliffe', 'ysabet_marlowe', 'mistress_elowen'
+    ];
+    const rankOf = (id) => {
+      const idx = priorityOrder.indexOf(id);
+      return idx >= 0 ? idx : 999;
+    };
+
     for (const group of byDistrict.values()) {
-      group.sort((a, b) => a.p.id.localeCompare(b.p.id));
+      group.sort((a, b) => {
+        const ra = rankOf(a.p.id);
+        const rb = rankOf(b.p.id);
+        return ra !== rb ? ra - rb : a.p.id.localeCompare(b.p.id);
+      });
       const count = group.length;
-      const cols = Math.min(3, Math.max(1, Math.ceil(Math.sqrt(count))));
-      const colSpacing = 98;
-      const rowSpacing = 62;
+      const d = group[0].district;
+      const innerLeft = d.x - d.w * 0.5 + 34;
+      const innerRight = d.x + d.w * 0.5 - 34;
+      const innerTop = d.y - d.h * 0.5 + 52;
+      const innerBottom = d.y + d.h * 0.5 - 26;
+      const availW = Math.max(80, innerRight - innerLeft);
+      const availH = Math.max(46, innerBottom - innerTop);
+      const maxCols = Math.max(2, Math.min(4, Math.floor(availW / 66) + 1));
+      const cols = Math.min(maxCols, Math.max(1, count));
+      const rows = Math.max(1, Math.ceil(count / cols));
+      const colSpacing = cols > 1 ? Math.min(82, availW / (cols - 1)) : 0;
+      const rowSpacing = rows > 1 ? Math.max(40, Math.min(54, availH / (rows - 1))) : 0;
+
       group.forEach(({ p, district }, idx) => {
         const h = hashString(p.id);
         const row = Math.floor(idx / cols);
         const col = idx % cols;
         const rowCols = Math.min(cols, count - row * cols);
-        const offsetX = (col - (rowCols - 1) / 2) * colSpacing + ((row % 2) * 14 - 7);
-        const offsetY = 34 + row * rowSpacing;
-        const targetX = Math.max(92, Math.min(LOGICAL_W - 92, district.x + offsetX));
-        const targetY = Math.max(104, Math.min(LOGICAL_H - 72, district.y + offsetY));
+        const rowSpan = (rowCols - 1) * colSpacing;
+        const offsetX = rowCols > 1 ? (-rowSpan * 0.5 + col * colSpacing) : 0;
+        const targetX = Math.max(76, Math.min(LOGICAL_W - 76, district.x + offsetX));
+        const targetY = Math.max(84, Math.min(LOGICAL_H - 64, innerTop + row * rowSpacing));
         const prev = this.npcActors.get(p.id);
         if (prev) {
           prev.character = p;
           prev.district = district;
+          prev.wardRank = idx;
           prev.targetX = targetX;
           prev.targetY = targetY;
         } else {
@@ -290,18 +319,32 @@ export class L5LivingSettlementController {
             id: p.id,
             character: p,
             district,
+            wardRank: idx,
             x: targetX,
             y: targetY,
             targetX,
             targetY,
-            speed: 32 + (h % 14),
-            pauseSec: 1.4 + (h % 4) * 0.7
+            speed: 26 + (h % 12),
+            pauseSec: 2.0 + (h % 4) * 0.7
           });
         }
         this._getPortraitImage(p);
       });
     }
     return activePeople.length;
+  }
+
+  _isActorVisible(actor) {
+    if (this.showAllActors) return true;
+    if (this.expandedDistrictId && actor.district?.id === this.expandedDistrictId) return true;
+    const cap = actor.district?.id === 'great_hall' ? 3 : 2;
+    return (actor.wardRank ?? 0) < cap;
+  }
+
+  toggleShowAllActors() {
+    this.showAllActors = !this.showAllActors;
+    if (this.showAllActors) this.expandedDistrictId = null;
+    return this.showAllActors;
   }
 
   _canvasCoords(e) {
@@ -314,8 +357,14 @@ export class L5LivingSettlementController {
   }
 
   _hitTest(x, y) {
+    for (const badge of (this._wardExpanderRects || [])) {
+      if (x >= badge.x && x <= badge.x + badge.w && y >= badge.y && y <= badge.y + badge.h) {
+        return { kind: 'ward_expander', district: badge.district, hiddenCount: badge.hiddenCount };
+      }
+    }
     for (const actor of this.npcActors.values()) {
-      if (Math.hypot(actor.x - x, actor.y - y) <= 26) {
+      if (!this._isActorVisible(actor)) continue;
+      if (Math.hypot(actor.x - x, actor.y - y) <= 24) {
         return { kind: 'npc', actor };
       }
     }
@@ -341,6 +390,13 @@ export class L5LivingSettlementController {
         if (!this.hoveredEntity) {
           hud.textContent = '';
           hud.classList.remove('show');
+        } else if (this.hoveredEntity.kind === 'ward_expander') {
+          const d = this.hoveredEntity.district;
+          const isExp = this.expandedDistrictId === d.id;
+          hud.textContent = isExp
+            ? `Collapse ${d.label} to key figures`
+            : `Expand ${d.label} (+${this.hoveredEntity.hiddenCount} additional court figures)`;
+          hud.classList.add('show');
         } else if (this.hoveredEntity.kind === 'npc') {
           const c = this.hoveredEntity.actor.character;
           hud.textContent = `${c.name} (${c.title || 'Household'}) · ${this.hoveredEntity.actor.district.label} — Click to Parley`;
@@ -360,6 +416,10 @@ export class L5LivingSettlementController {
       const pt = this._canvasCoords(e);
       const hit = this._hitTest(pt.x, pt.y);
       const isPlayerHere = isPartyAtLivingGrounds(this.sim?.state?.logistics?.playerParty, this.settlementId);
+      if (hit?.kind === 'ward_expander') {
+        this.expandedDistrictId = this.expandedDistrictId === hit.district.id ? null : hit.district.id;
+        return;
+      }
       if (hit?.kind === 'npc') {
         this.callbacks.onOpenParley?.(hit.actor.id, hit.actor.district.label, { remoteCourier: !isPlayerHere });
         return;
@@ -496,8 +556,11 @@ export class L5LivingSettlementController {
         // Deterministic local stroll inside their scheduled district (no wall-clock performance.now drift)
         const angle = (((hashString(actor.id) + simHours * 31 + actor.stepSeq * 53) % 360) * Math.PI) / 180;
         const d = actor.district;
-        actor.targetX = Math.max(70, Math.min(LOGICAL_W - 70, d.x + Math.cos(angle) * (d.w * 0.28)));
-        actor.targetY = Math.max(80, Math.min(LOGICAL_H - 70, d.y + Math.sin(angle) * (d.h * 0.26)));
+        const minY = d.y - d.h * 0.5 + 48;
+        const maxY = d.y + d.h * 0.5 - 24;
+        const midY = (minY + maxY) * 0.5;
+        actor.targetX = Math.max(d.x - d.w * 0.34, Math.min(d.x + d.w * 0.34, d.x + Math.cos(angle) * (d.w * 0.24)));
+        actor.targetY = Math.max(minY, Math.min(maxY, midY + Math.sin(angle) * Math.max(12, (maxY - minY) * 0.38)));
       } else {
         actor.x += (dx / dist) * actor.speed * dt;
         actor.y += (dy / dist) * actor.speed * dt;
@@ -574,26 +637,92 @@ export class L5LivingSettlementController {
       ctx.restore();
     }
 
-    // 3. Architectural Districts & Interactive Building Footprints
+    // 2B. Paved Courtyard Bailey Lanes connecting Sovereign Square to every architectural ward
+    ctx.save();
+    const hub = this.layout.spawnPoint;
+    for (const d of this.layout.districts) {
+      ctx.strokeStyle = isWinter ? 'rgba(205, 218, 232, 0.22)' : 'rgba(218, 190, 132, 0.22)';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(hub.x, hub.y);
+      ctx.lineTo(d.x, d.y);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(212, 179, 110, 0.34)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([6, 6]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.restore();
+
+    // 3. Architectural Districts, Crisp Framed Headers & Interactive +N Ward Expanders
+    this._wardExpanderRects = [];
+    const districtTotals = new Map();
+    const districtVisible = new Map();
+    for (const actor of this.npcActors.values()) {
+      const did = actor.district?.id;
+      if (!did) continue;
+      districtTotals.set(did, (districtTotals.get(did) || 0) + 1);
+      if (this._isActorVisible(actor)) {
+        districtVisible.set(did, (districtVisible.get(did) || 0) + 1);
+      }
+    }
+
     for (const d of this.layout.districts) {
       const isHover = this.hoveredEntity?.kind === 'district' && this.hoveredEntity.district.id === d.id;
+      const isExpanded = this.expandedDistrictId === d.id;
+      const left = d.x - d.w / 2;
+      const top = d.y - d.h / 2;
       ctx.save();
       ctx.fillStyle = d.color;
-      ctx.globalAlpha = this.plateLoaded ? (isHover ? 0.44 : 0.24) : (isHover ? 0.92 : 0.78);
-      ctx.fillRect(d.x - d.w / 2, d.y - d.h / 2, d.w, d.h);
+      ctx.globalAlpha = this.plateLoaded ? (isHover || isExpanded ? 0.50 : 0.30) : (isHover || isExpanded ? 0.92 : 0.80);
+      ctx.fillRect(left, top, d.w, d.h);
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = isHover ? '#f4d382' : 'rgba(212, 179, 110, 0.55)';
-      ctx.lineWidth = isHover ? 2.5 : 1.5;
-      ctx.strokeRect(d.x - d.w / 2, d.y - d.h / 2, d.w, d.h);
+      // Double-bevel architectural stone wall framing
+      ctx.strokeStyle = 'rgba(10, 8, 6, 0.72)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(left, top, d.w, d.h);
+      ctx.strokeStyle = isHover || isExpanded ? '#f8dc8c' : 'rgba(212, 179, 110, 0.68)';
+      ctx.lineWidth = isHover || isExpanded ? 2.4 : 1.5;
+      ctx.strokeRect(left + 1.5, top + 1.5, d.w - 3, d.h - 3);
 
-      // District nameplate banner
-      ctx.fillStyle = 'rgba(15, 12, 9, 0.84)';
-      ctx.fillRect(d.x - d.w / 2 + 8, d.y - d.h / 2 + 8, Math.min(d.w - 16, 220), 22);
-      ctx.fillStyle = isHover ? '#fff0c2' : '#e6c989';
-      ctx.font = '600 11px Georgia, serif';
+      // High-contrast Ward Header Bar
+      const totalInWard = districtTotals.get(d.id) || 0;
+      const visibleInWard = districtVisible.get(d.id) || 0;
+      const hiddenCount = Math.max(0, totalInWard - visibleInWard);
+      const hasExpander = !this.showAllActors && (hiddenCount > 0 || isExpanded);
+      const expW = hasExpander ? 62 : 0;
+      const hdrW = Math.max(110, d.w - 14 - (hasExpander ? expW + 6 : 0));
+
+      ctx.fillStyle = 'rgba(13, 10, 8, 0.92)';
+      ctx.fillRect(left + 7, top + 7, hdrW, 24);
+      ctx.strokeStyle = 'rgba(212, 179, 110, 0.45)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(left + 7, top + 7, hdrW, 24);
+
+      ctx.fillStyle = isHover || isExpanded ? '#fff3cc' : '#ecd295';
+      ctx.font = '700 11.5px Georgia, serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(d.label, d.x - d.w / 2 + 14, d.y - d.h / 2 + 19);
+      ctx.fillText(d.label, left + 13, top + 19, hdrW - 12);
+
+      if (hasExpander) {
+        const bx = left + d.w - 7 - expW;
+        const by = top + 7;
+        const isBadgeHover = this.hoveredEntity?.kind === 'ward_expander' && this.hoveredEntity.district.id === d.id;
+        ctx.fillStyle = isExpanded ? 'rgba(92, 66, 28, 0.96)' : (isBadgeHover ? 'rgba(116, 84, 34, 0.96)' : 'rgba(26, 20, 14, 0.94)');
+        ctx.fillRect(bx, by, expW, 24);
+        ctx.strokeStyle = isBadgeHover || isExpanded ? '#fce29a' : '#c6a25c';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(bx, by, expW, 24);
+        ctx.fillStyle = '#fce7af';
+        ctx.font = '700 10.5px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(isExpanded ? '− Fold' : `+${hiddenCount} more`, bx + expW * 0.5, by + 12.5);
+        this._wardExpanderRects.push({ x: bx, y: by, w: expW, h: 24, district: d, hiddenCount });
+      }
       ctx.restore();
     }
 
@@ -661,8 +790,9 @@ export class L5LivingSettlementController {
       ctx.restore();
     }
 
-    // 5. Real Scheduled Named NPCs (Zero Fake Crowds)
+    // 5. Real Scheduled Named NPCs (Spaced per-ward key figures + expandable +N clusters)
     for (const actor of this.npcActors.values()) {
+      if (!this._isActorVisible(actor)) continue;
       const isHover = this.hoveredEntity?.kind === 'npc' && this.hoveredEntity.actor.id === actor.id;
       this._drawCharacterToken(ctx, actor.x, actor.y, actor.character, isHover, false);
     }

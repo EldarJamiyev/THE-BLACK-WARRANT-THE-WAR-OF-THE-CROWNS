@@ -168,19 +168,19 @@ export const UNIT_SPRITE_PATHS = Object.freeze({
 
 // Keyed by stable polity string ID (zero fragile positional assumptions)
 const POLITY_RGB_BY_ID = Object.freeze({
-  garamov_domain: [208, 168, 88],  // burnished gold
-  garam:          [84, 126, 156],  // northern steel-blue
-  valedorn:       [172, 68, 72],   // royal crimson
-  ashen:          [168, 92, 58],   // volcanic ochre-red
-  steppe:         [184, 140, 68],  // sun-bronze
-  avarran:        [86, 118, 158],  // highland cobalt
-  ordel:          [66, 134, 128],  // river emerald-teal
-  skeld:          [62, 112, 132],  // maritime slate
-  thornwald:      [76, 122, 72],   // deep sylvan green
-  veyrmark:       [124, 88, 168],  // alder plum-violet
-  lumenhold:      [204, 148, 44],  // sacred lantern amber
-  marcher:        [96, 136, 66],   // olive march-green
-  hollow_crown:   [136, 64, 98]    // obsidian magenta-ash
+  garamov_domain: [216, 176, 82],  // sovereign burnished gold
+  garam:          [92, 134, 174],  // northern frost-steel blue
+  valedorn:       [178, 62, 70],   // royal burgundy crimson
+  ashen:          [188, 96, 52],   // volcanic ember ochre
+  steppe:         [198, 152, 62],  // saffron steppe amber
+  avarran:        [62, 148, 154],  // alpine glacier teal
+  ordel:          [62, 148, 98],   // verdant river emerald
+  skeld:          [46, 86, 148],   // deep maritime cobalt
+  thornwald:      [52, 108, 56],   // deep sylvan moss
+  veyrmark:       [132, 90, 176],  // alder plum-violet
+  lumenhold:      [218, 162, 48],  // sacred lantern gold-amber
+  marcher:        [106, 146, 68],  // olive march-green
+  hollow_crown:   [150, 58, 102]   // obsidian crimson-plum
 });
 
 const ELECTOR_POLITY_IDS = new Set(['garamov_domain', 'valedorn', 'veyrmark', 'lumenhold', 'marcher']);
@@ -858,7 +858,7 @@ export class TerrainChunkBaker {
     }
 
     const genOverrides = [];
-    const rawGen = sim?.state?.livingRealm?.generatedTerritorialOverrides || {};
+    const rawGen = sim?.state?.livingRealm?.siteTerritorialOverrides || sim?.state?.livingRealm?.generatedTerritorialOverrides || {};
     for (const [gid, ov] of Object.entries(rawGen)) {
       if (!ov) continue;
       const node = sim?.graph?.getNode?.(gid);
@@ -1461,20 +1461,20 @@ export class TerrainChunkBaker {
         if (distBorder === 1) {
           const dashGap = pol0 === veyrmarkIdx && ((px + py) % 10 >= 6);
           if (dashGap) {
-            data[pOff] = Math.min(255, Math.round(rgb[0] * 1.15));
-            data[pOff + 1] = Math.min(255, Math.round(rgb[1] * 1.15));
-            data[pOff + 2] = Math.min(255, Math.round(rgb[2] * 1.15));
-            data[pOff + 3] = 128;
+            data[pOff] = Math.min(255, Math.round(rgb[0] * 1.18));
+            data[pOff + 1] = Math.min(255, Math.round(rgb[1] * 1.18));
+            data[pOff + 2] = Math.min(255, Math.round(rgb[2] * 1.18));
+            data[pOff + 3] = 142;
           } else {
-            data[pOff] = 11; data[pOff + 1] = 13; data[pOff + 2] = 17; data[pOff + 3] = 226;
+            data[pOff] = 10; data[pOff + 1] = 12; data[pOff + 2] = 16; data[pOff + 3] = 242;
           }
         } else if (distBorder === 2 || distBorder === 3) {
-          data[pOff] = Math.min(255, Math.round(rgb[0] * 1.24));
-          data[pOff + 1] = Math.min(255, Math.round(rgb[1] * 1.24));
-          data[pOff + 2] = Math.min(255, Math.round(rgb[2] * 1.24));
-          data[pOff + 3] = distBorder === 2 ? 185 : 108;
+          data[pOff] = Math.min(255, Math.round(rgb[0] * 1.30));
+          data[pOff + 1] = Math.min(255, Math.round(rgb[1] * 1.30));
+          data[pOff + 2] = Math.min(255, Math.round(rgb[2] * 1.30));
+          data[pOff + 3] = distBorder === 2 ? 206 : 124;
         } else {
-          const interiorAlpha = isStripe ? 168 : (isPolitical ? 46 : effectiveLens === 'locations_24k' ? 40 : 112);
+          const interiorAlpha = isStripe ? 174 : (isPolitical ? 84 : effectiveLens === 'locations_24k' ? 48 : 118);
           data[pOff] = rgb[0]; data[pOff + 1] = rgb[1]; data[pOff + 2] = rgb[2]; data[pOff + 3] = interiorAlpha;
         }
       }

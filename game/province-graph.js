@@ -790,7 +790,11 @@ export class ProvinceGraph {
         if (reachable.has(next)) continue;
         const nextNode = this.nodes.get(next);
         if (!nextNode) continue;
-        if (!canEnterDomain && nextNode.polityId === 'garamov_domain' && nextNode.closedFrontier) continue;
+        const liveSeat = options?.settlementStates?.[next] || options?.state?.livingRealm?.settlementStates?.[next];
+        const liveCtrl = liveSeat
+          ? (liveSeat.occupation?.occupierPolityId || liveSeat.controllerPolityId || liveSeat.ownerPolityId)
+          : nextNode.polityId;
+        if (!canEnterDomain && liveCtrl === 'garamov_domain' && nextNode.closedFrontier) continue;
         if (blockedNodes && blockedNodes.has(next)) continue;
         reachable.add(next);
         queue.push(next);

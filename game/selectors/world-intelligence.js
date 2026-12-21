@@ -39,7 +39,11 @@ import { getDefaultExpandedWorld } from '../world-expansion.js';
 import {
   selectTerritorialStatus,
   validateSiegePreconditions,
-  validateWarDeclaration
+  validateWarDeclaration,
+  computeTerritorialFiscalImpact,
+  getLiveOwnerPolityId,
+  getLiveControllerPolityId,
+  getLiveGarrisonStrength
 } from '../territorial-engine.js';
 import {
   getCharacterLifeSnapshot,
@@ -749,8 +753,13 @@ export function selectPoliticalSituation(sim) {
 
     const polities = POLITIES.map(p => {
       const st = polMap[p.id] || null;
-      const ruler = rulersByPolity[p.id] || null;
-      const settlements = CANON_SETTLEMENTS.filter(set => set.polityId === p.id);
+      const staticRuler = rulersByPolity[p.id] || null;
+      const liveRulerChar = st?.rulerId ? (CHAR_BY_ID.get(st.rulerId) || null) : null;
+      const rulerId = st?.rulerId || staticRuler?.id || null;
+      const rulerName = st?.rulerName || liveRulerChar?.name || staticRuler?.name || null;
+      const rulerTitle = liveRulerChar?.title || staticRuler?.title || null;
+      const settlements = CANON_SETTLEMENTS.filter(set => getLiveOwnerPolityId(s, set.id, set.polityId) === p.id);
+      const controlledSettlements = CANON_SETTLEMENTS.filter(set => getLiveControllerPolityId(s, set.id, set.polityId) === p.id);
       const unrestVals = settlements
         .map(set => lr?.settlementStates?.[set.id]?.unrest)
         .filter(v => typeof v === 'number');
@@ -762,9 +771,12 @@ export function selectPoliticalSituation(sim) {
         id: p.id,
         name: p.name,
         color: p.color,
-        rulerId: ruler?.id || null,
-        rulerName: ruler?.name || null,
-        rulerTitle: ruler?.title || null,
+        rulerId,
+        rulerName,
+        rulerTitle,
+        settlementCount: settlements.length,
+        controlledCount: controlledSettlements.length,
+        liegePolityId: st?.liegePolityId || null,
         legitimacy: st ? Math.round(st.legitimacy) : null,
         conspiracyPressure: st ? Math.round(st.conspiracyPressure) : null,
         warExhaustion: st ? Math.round(st.warExhaustion) : null,
@@ -880,8 +892,10 @@ export function selectEconomicSituation(sim) {
         unrest: Math.round(st.unrest || 0)
       }));
 
-    const forecast = compute30DayForecast(eco, s.logistics, Boolean(s.weather?.isWinter));
-    const annualNet = Math.round((eco.annualReceiptsSM || 0) - (eco.annualSpendingSM || 0));
+    const territorialFiscal = computeTerritorialFiscalImpact(s, 'garamov_domain');
+    const forecast = compute30DayForecast(eco, s.logistics, Boolean(s.weather?.isWinter), territorialFiscal);
+    const terrAnnualNet = Math.round((territorialFiscal.dailyNetTerritorialSM || 0) * 365);
+    const annualNet = Math.round((eco.annualReceiptsSM || 0) - (eco.annualSpendingSM || 0) + terrAnnualNet);
     const grainT = Math.round(eco.grainStoresT || 0);
     const grainCap = eco.grainCapacityT || 2600;
     const grainWeeks = forecast.daysUntilGrainDeficit !== null
@@ -893,6 +907,8 @@ export function selectEconomicSituation(sim) {
       treasurySM: Math.round(eco.treasurySM || 0),
       annualReceiptsSM: Math.round(eco.annualReceiptsSM || 0),
       annualSpendingSM: Math.round(eco.annualSpendingSM || 0),
+      territorialAnnualNetSM: terrAnnualNet,
+      territorialFiscal,
       annualNetSM: annualNet,
       tradeFlowMultiplier: Number((eco.tradeFlowMultiplier ?? 1).toFixed(2)),
       reservistLaborPenaltyPct: Math.round(eco.activeLaborPenaltyPct ?? (eco.reservistLaborPenaltyPct || 0) * 100),
@@ -940,27 +956,43 @@ export function selectMilitarySituation(sim) {
     const lr = s.livingRealm;
     const domainLoc = SETTLEMENT_BY_ID.get(log.playerParty?.locationId || 'blackthorne_keep');
 
-    const activeSieges = Object.values(log.activeSieges || {}).map(sg => ({
-      settlementId: sg.settlementId,
-      settlementName: SETTLEMENT_BY_ID.get(sg.settlementId)?.name || sg.settlementId,
-      daysElapsed: sg.daysElapsed || 0,
-      wallIntegrityPct: sg.wallIntegrityPct ?? 100,
-      defenderMoralePct: sg.defenderMoralePct ?? 100,
-      defenderGranaryDays: sg.defenderGranaryDays ?? 0,
-      assaultReady: Boolean(sg.assaultReady)
-    }));
+    const activeSieges = Object.values(log.activeSieges || {})
+      .filter(sg => sg && sg.active !== false)
+      .map(sg => {
+        const sid = sg.settlementId || sg.targetId;
+        return {
+          settlementId: sid,
+          settlementName: sg.settlementName || sg.targetName || SETTLEMENT_BY_ID.get(sid)?.name || sid,
+          attackerPolityId: sg.attackerPolityId || 'garamov_domain',
+          defenderPolityId: sg.polityId || sg.defenderPolityId || null,
+          daysElapsed: sg.daysElapsed || 0,
+          wallIntegrityPct: sg.wallIntegrityPct ?? 100,
+          defenderMoralePct: sg.defenderMoralePct ?? 100,
+          defenderGranaryDays: sg.defenderGranaryDays ?? 0,
+          assaultReady: Boolean(sg.assaultReady)
+        };
+      });
 
     const domainForts = CANON_SETTLEMENTS
-      .filter(set => set.polityId === 'garamov_domain')
+      .filter(set => {
+        const ownerId = getLiveOwnerPolityId(s, set.id, set.polityId);
+        const ctrlId = getLiveControllerPolityId(s, set.id, set.polityId);
+        return ownerId === 'garamov_domain' || ctrlId === 'garamov_domain';
+      })
       .map(set => {
         const st = lr?.settlementStates?.[set.id];
+        const ownerId = getLiveOwnerPolityId(s, set.id, set.polityId);
+        const ctrlId = getLiveControllerPolityId(s, set.id, set.polityId);
         return {
           id: set.id,
           name: set.name,
           fortLevel: set.fortLevel,
-          garrison: set.garrison,
+          garrison: getLiveGarrisonStrength(s, set.id, set.garrison),
+          ownerPolityId: ownerId,
+          controllerPolityId: ctrlId,
+          isOccupied: ctrlId !== ownerId,
           readiness: st ? Math.round(st.garrisonReadiness) : null,
-          underSiege: Boolean(st?.underSiege || log.activeSieges?.[set.id])
+          underSiege: Boolean(st?.underSiege || (log.activeSieges?.[set.id] && log.activeSieges[set.id].active !== false))
         };
       });
 
@@ -970,12 +1002,12 @@ export function selectMilitarySituation(sim) {
     const domainPol = lr?.polityPolitics?.garamov_domain || null;
 
     const garamForts = CANON_SETTLEMENTS
-      .filter(set => set.polityId === 'garam')
+      .filter(set => getLiveOwnerPolityId(s, set.id, set.polityId) === 'garam')
       .map(set => ({
         id: set.id,
         name: set.name,
         fortLevel: set.fortLevel,
-        garrison: set.garrison
+        garrison: getLiveGarrisonStrength(s, set.id, set.garrison)
       }));
 
     const continuousFieldDays = log.playerParty?.continuousFieldDays || 0;

@@ -116,7 +116,15 @@ export function formatFactionDossierText(polity, context = {}) {
 
   const standingTroops = resolveStandingTroopCount(polity, lore);
   const { tierLabel } = classifyMilitaryStrength(standingTroops);
-  const politySettlements = settlements.filter((s) => s.polityId === polity.id);
+  const liveStates = context.settlementStates || context.state?.livingRealm?.settlementStates || null;
+  const politySettlements = settlements
+    .filter((s) => (liveStates?.[s.id]?.ownerPolityId || s.polityId) === polity.id)
+    .map((s) => {
+      const liveSt = liveStates?.[s.id];
+      return liveSt && Number.isFinite(Number(liveSt.garrisonStrength))
+        ? { ...s, garrison: Math.round(Number(liveSt.garrisonStrength)) }
+        : s;
+    });
   const totalGarrison = politySettlements.reduce((sum, s) => sum + (Number(s.garrison) || 0), 0);
   const totalSurveyedPop = politySettlements.reduce((sum, s) => sum + (Number(s.population) || 0), 0);
   const topHoldings = [...politySettlements]

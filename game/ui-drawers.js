@@ -1026,16 +1026,23 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         })()}
       </div>
       <div class="drawer-section" data-testid="diplomacy-feudal-succession">
-        <h3>Feudal Hierarchy &amp; Sovereign Succession Ledger</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <h3 style="margin:0">Feudal Hierarchy &amp; Sovereign Succession Ledger</h3>
+          <button type="button" class="cmd-btn gold" style="font-size:10.5px;padding:3px 8px" data-action="confirm-regency-writ" data-testid="btn-confirm-regency-writ">Seal Regency Writ (Aliya)</button>
+        </div>
         <div style="display:flex;flex-direction:column;gap:4px">
           ${POLITIES.map(pol => {
             const pp = s.livingRealm?.polityPolitics?.[pol.id];
             const heirChar = pp?.heirId ? CANON_CHARACTERS.find(c => c.id === pp.heirId) : null;
             const liegePol = pp?.liegePolityId ? POLITIES.find(x => x.id === pp.liegePolityId) : null;
+            const canSponsor = pol.id !== 'garamov_domain' && (pp?.successionRisk === 'elevated' || pp?.successionRisk === 'critical');
             return `
-              <div class="kv-row" style="font-size:11px;padding:3px 6px;background:#16100a;border-radius:4px">
+              <div class="kv-row" style="font-size:11px;padding:4px 6px;background:#16100a;border-radius:4px;gap:6px;align-items:center">
                 <span><strong>${esc(pol.shortName)}</strong> · ${esc(pp?.rulerName || pol.name)}</span>
-                <span style="color:var(--ink-muted)">Heir: ${esc(heirChar?.name || 'Succession Council')} · ${liegePol ? `Vassal of ${esc(liegePol.shortName)}` : 'Independent'}</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;color:var(--ink-muted)">
+                  <span>Heir: ${esc(heirChar?.name || 'Succession Council')} · ${liegePol ? `<strong style="color:var(--gold-bright)">Vassal of ${esc(liegePol.shortName)}</strong>` : 'Independent'}</span>
+                  ${canSponsor ? `<button type="button" class="cmd-btn" style="font-size:10px;padding:2px 6px" data-action="sponsor-succession-claimant" data-polity-id="${esc(pol.id)}" title="Spend 600 SM to back a lawful succession settlement in ${esc(pol.shortName)}">Sponsor Claimant (600 SM)</button>` : ''}
+                </span>
               </div>
             `;
           }).join('')}

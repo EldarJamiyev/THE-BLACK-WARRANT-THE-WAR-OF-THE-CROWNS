@@ -141,6 +141,7 @@ import {
   selectTerritorialStatus,
   declarePolityWar,
   validateSiegePreconditions,
+  initiateOverlandSiege,
   establishMilitaryOccupation,
   liberateOrRecaptureHolding,
   evaluatePeaceSettlement,
@@ -152,7 +153,9 @@ import {
   bumpTerritorialRevision,
   adjustOccupationGarrison,
   callAllyToWar,
-  arePolitiesAtWar
+  arePolitiesAtWar,
+  getLiveGarrisonStrength,
+  getDomainPerimeterNodeIds
 } from './territorial-engine.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
@@ -1697,7 +1700,7 @@ export class GameSimulation {
       }
 
       case 'DISPATCH_SCOUT_RECON': {
-        const targetId = cmd.targetNodeId || cmd.locationId || 'valedorn_city';
+        const targetId = cmd.targetNodeId || cmd.targetId || cmd.locationId || 'valedorn_city';
         const costSM = 180;
         if ((s.economy.treasurySM || 0) < costSM) {
           commandApplied = false;
@@ -1711,19 +1714,20 @@ export class GameSimulation {
         const day = (s.meta?.totalDaysElapsed || 0) + 1;
         const speedKmDay = s.weather?.isWinter ? 52 : 70;
         const nearbyParties = (s.parties || []).filter(p => p.locationId === targetId || p.targetNodeId === targetId);
+        const liveGarrisonEst = getLiveGarrisonStrength(s, targetId, node?.garrison || 400);
         s.intelligence.verifiedRecon[targetId] = {
           locationId: targetId,
           locationName: node?.name || targetId,
           verifiedDay: day,
           speedKmDay,
-          garrisonEstimate: node?.garrison || 400,
+          garrisonEstimate: liveGarrisonEst,
           spottedForces: nearbyParties.length,
           status: 'CONFIRMED',
           doctrineNote: nearbyParties.length
             ? `${nearbyParties.length} active column(s) verified along approaches.`
             : 'No hostile vanguard columns hidden along surveyed road approaches.'
         };
-        feedback = `Odran Voss dispatched mounted scouts (${speedKmDay} km/day) to ${node?.name || targetId}: Fog-of-War lifted (Confirmed garrison ~${(node?.garrison || 400).toLocaleString()}).`;
+        feedback = `Odran Voss dispatched mounted scouts (${speedKmDay} km/day) to ${node?.name || targetId}: Fog-of-War lifted (Confirmed garrison ~${liveGarrisonEst.toLocaleString()}).`;
         this.logChronicle('Reconnaissance', feedback);
         this.awardSkillXp('espionage', 12);
         break;
@@ -3114,7 +3118,7 @@ export class GameSimulation {
       const mods = this.getActiveSkillModifiers();
       const loc = this.graph.getNode(s.logistics.playerParty.locationId);
       const isMountain = loc ? ['mountain_keep', 'mountain_pass', 'glacier_peak', 'cliff_pass'].includes(loc.terrain) : true;
-      const logDaily = tickLogisticsDaily(s.logistics, s.economy, s.weather.isWinter, isMountain, mods);
+      const logDaily = tickLogisticsDaily(s.logistics, s.economy, s.weather.isWinter, isMountain, mods, s);
       for (const ev of logDaily.events) this.logChronicle('Supply', ev);
 
       const ecoEvents = tickEconomyDaily(s.economy, s.logistics, s.weather.isWinter, this.rng, s);
@@ -3126,6 +3130,7 @@ export class GameSimulation {
         applyTreasuryDelta(s.economy, mintBonus);
       }
       const terrFiscal = computeTerritorialFiscalImpact(s, 'garamov_domain');
+      recalculateBudgetProjection(s.economy, s.logistics, terrFiscal);
       if (terrFiscal.dailyNetTerritorialSM !== 0) {
         applyTreasuryDelta(s.economy, terrFiscal.dailyNetTerritorialSM);
       }
@@ -3929,7 +3934,7 @@ export class GameSimulation {
       ]
     });
     this.awardSkillXp('diplomacy', 28);
-    recalculateBudgetProjection(s.economy, s.logistics);
+    recalculateBudgetProjection(s.economy, s.logistics, computeTerritorialFiscalImpact(s, 'garamov_domain'));
     this.markDirty(DIRTY_ALL);
     this.emit('stateChanged', s);
     return res;
@@ -3948,7 +3953,7 @@ export class GameSimulation {
       affectedEntities: [res.legalOwnerId, res.controllerId, settlementId],
       stateMutations: [`settlementStates.${settlementId}.controllerPolityId=${res.controllerId}`]
     });
-    recalculateBudgetProjection(s.economy, s.logistics);
+    recalculateBudgetProjection(s.economy, s.logistics, computeTerritorialFiscalImpact(s, 'garamov_domain'));
     this.markDirty(DIRTY_ALL);
     this.emit('stateChanged', s);
     return res;
@@ -3956,8 +3961,55 @@ export class GameSimulation {
 
   applySuccessionOrVassalage(polityId, options = {}) {
     const s = this.state;
+    const lr = s.livingRealm;
+    const pp = lr?.polityPolitics?.[polityId];
+    const currentDay = Math.max(1, (s.meta?.totalDaysElapsed || 0) + 1);
+
+    if (options.reaffirmRegency && polityId === 'garamov_domain') {
+      if (!pp) return { ok: false, message: 'Garamov Domain political ledger is unavailable.' };
+      if (Number.isFinite(pp.lastRegencyWritDay) && (currentDay - pp.lastRegencyWritDay) < 30) {
+        const waitDays = 30 - (currentDay - pp.lastRegencyWritDay);
+        return { ok: false, message: `House Garamov Regency Writ was recently sealed (next reaffirmation available in ${waitDays}d).` };
+      }
+      pp.lastRegencyWritDay = currentDay;
+      pp.heirId = options.heirId || pp.heirId || 'aliya_jamiyeva';
+      pp.legitimacy = Math.min(100, Number(pp.legitimacy ?? 84) + 3);
+      pp.vassalLoyaltyAvg = Math.min(100, Number(pp.vassalLoyaltyAvg ?? 82) + 2);
+      pp.conspiracyPressure = Math.max(0, Number(pp.conspiracyPressure ?? 18) - 3);
+      if (s.politics) s.politics.legitimacy = Math.min(100, Number(s.politics.legitimacy ?? 84) + 3);
+      const res = applyPolitySuccessionOrVassalage(s, this.graph, polityId, {
+        heirId: pp.heirId,
+        reason: 'House Garamov Standing Regency Writ Reaffirmed'
+      });
+      const msg = 'Sealed House Garamov Standing Regency Writ (Aliya Jamiyeva confirmed Acting Regent · +3 Legitimacy · +2 Vassal Loyalty · -3 Conspiracy Pressure).';
+      this.logChronicle('Sovereign Succession', msg);
+      recordTerritorialCausalEvent(s, this.graph, {
+        type: 'RULER_SUCCESSION',
+        title: 'House Garamov Regency Writ Reaffirmed',
+        summary: msg,
+        originNodeId: 'blackthorne_keep',
+        affectedEntities: ['garamov_domain', 'aliya_jamiyeva'],
+        stateMutations: [`polityPolitics.garamov_domain.heirId=${pp.heirId}`, `polityPolitics.garamov_domain.legitimacy=${pp.legitimacy}`]
+      });
+      this.markDirty(DIRTY_POLITICS | DIRTY_MAP | DIRTY_CHRONICLE);
+      this.emit('stateChanged', s);
+      return { ...res, ok: true, message: msg };
+    }
+
+    const costSM = Math.max(0, Math.round(Number(options.sponsorCostSM || 0)));
+    if (costSM > 0 && (s.economy?.treasurySM || 0) < costSM) {
+      return { ok: false, message: `Insufficient treasury (${costSM.toLocaleString()} SM required to sponsor lawful succession claimant).` };
+    }
     const res = applyPolitySuccessionOrVassalage(s, this.graph, polityId, options);
     if (!res.ok) return res;
+    if (costSM > 0 && s.economy) {
+      applyTreasuryDelta(s.economy, -costSM);
+      if (pp) {
+        pp.legitimacy = Math.min(100, Number(pp.legitimacy ?? 60) + 8);
+        pp.conspiracyPressure = Math.max(0, Number(pp.conspiracyPressure ?? 35) - 12);
+        pp.successionRisk = pp.conspiracyPressure >= 45 ? 'critical' : (pp.conspiracyPressure >= 28 ? 'elevated' : 'low');
+      }
+    }
     this.logChronicle('Sovereign Succession', res.message);
     recordTerritorialCausalEvent(s, this.graph, {
       type: 'RULER_SUCCESSION',
@@ -3976,47 +4028,19 @@ export class GameSimulation {
     const s = this.state;
     const targetId = settlementId || s.logistics.playerParty.locationId || 'frostgate';
     const attackerPolityId = options.attackerPolityId || 'garamov_domain';
-    const pre = validateSiegePreconditions(s, this.graph, targetId, attackerPolityId, options);
-    if (!pre.ok) {
-      if (pre.code === 'already_besieged' && pre.siege) {
-        s.logistics.activeSiege = pre.siege;
-      }
-      return { ok: false, code: pre.code, message: pre.reason, siege: pre.siege || null };
-    }
-    const node = pre.node;
-    const status = pre.status;
-    if (!s.logistics.activeSieges || typeof s.logistics.activeSieges !== 'object') {
-      s.logistics.activeSieges = {};
-    }
-    const siege = {
-      settlementId: targetId,
-      settlementName: node.name || targetId,
-      polityId: status.controllerId,
-      legalOwnerId: status.legalOwnerId,
-      attackerPolityId,
-      warId: pre.activeWar?.id || null,
-      active: true,
-      daysElapsed: 0,
-      defenderGranaryDays: s.weather.isWinter ? 21 : 28,
-      timberSiegeWorksPct: 15,
-      wallIntegrityPct: 92,
-      defenderMoralePct: 84,
-      timberSpentT: 12,
-      assaultReady: false,
-      status: 'encircled'
-    };
-    s.logistics.activeSieges[targetId] = siege;
-    s.logistics.activeSiege = siege;
-    if (s.livingRealm?.settlementStates?.[targetId]) {
-      s.livingRealm.settlementStates[targetId].underSiege = true;
-    }
-    bumpTerritorialRevision(s);
+    const init = initiateOverlandSiege(s, this.graph, targetId, attackerPolityId, {
+      ...options,
+      defenderGranaryDays: options.defenderGranaryDays ?? (s.weather.isWinter ? 21 : 28)
+    });
+    if (!init.ok) return init;
+    const siege = init.siege;
     recordSiegeCausalImpact(s, this.graph, siege);
-    const msg = `Overland Fortress Siege initiated at ${siege.settlementName}: circumvallation lines dug (${siege.defenderGranaryDays}d defender granary stores remaining).`;
-    this.logChronicle('Overland Siege', msg);
-    this.awardSkillXp('tactical_cmd', 12);
+    this.logChronicle('Overland Siege', init.message);
+    if (attackerPolityId === 'garamov_domain') {
+      this.awardSkillXp('tactical_cmd', 12);
+    }
     this.emit('stateChanged', s);
-    return { ok: true, message: msg, siege };
+    return { ok: true, message: init.message, siege };
   }
 
   advanceOverlandSiegeWorks(settlementId, workType = 'timber_engines') {
@@ -4151,7 +4175,7 @@ export class GameSimulation {
         ]
       });
       this.awardSkillXp('diplomacy', 22);
-      recalculateBudgetProjection(s.economy, s.logistics);
+      recalculateBudgetProjection(s.economy, s.logistics, computeTerritorialFiscalImpact(s, 'garamov_domain'));
       this.markDirty(DIRTY_ALL);
       this.emit('stateChanged', s);
       return { ok: true, message: msg, surrendered: true, occupation: occRes.occupation || null, warId: occRes.warId || null };
@@ -4164,9 +4188,14 @@ export class GameSimulation {
     const s = this.state;
     const events = [];
     const sieges = s.logistics.activeSieges || {};
+    let playerActiveSiege = null;
     for (const key of Object.keys(sieges)) {
       const sg = sieges[key];
       if (!sg || !sg.active) continue;
+      const settlementId = sg.settlementId || sg.targetId || key;
+      const settlementName = sg.settlementName || sg.targetName || this.graph.getNode(settlementId)?.name || settlementId;
+      sg.settlementId = settlementId;
+      sg.settlementName = settlementName;
       sg.daysElapsed = (sg.daysElapsed || 0) + 1;
       sg.defenderGranaryDays = Math.max(0, (sg.defenderGranaryDays ?? 24) - 1);
       sg.timberSiegeWorksPct = Math.min(100, (sg.timberSiegeWorksPct || 0) + 8);
@@ -4181,11 +4210,49 @@ export class GameSimulation {
         || sg.defenderGranaryDays <= 10
       );
       sg.status = sg.defenderGranaryDays === 0 ? 'starved_out' : sg.assaultReady ? 'breach_ready' : 'encircled';
-      s.logistics.activeSiege = sg;
+
+      const isPlayerSiege = (sg.attackerPolityId || 'garamov_domain') === 'garamov_domain';
+      const shouldCapitulate = sg.defenderGranaryDays <= 0
+        || sg.defenderMoralePct <= 12
+        || (!isPlayerSiege && sg.wallIntegrityPct <= 25 && sg.daysElapsed >= 6);
+
+      if (shouldCapitulate) {
+        const attackerId = sg.attackerPolityId || 'garamov_domain';
+        const method = sg.defenderGranaryDays <= 0 ? 'siege_starvation' : 'siege_capitulation';
+        const occRes = establishMilitaryOccupation(s, this.graph, settlementId, attackerId, { method });
+        sg.active = false;
+        delete sieges[key];
+        if (s.livingRealm?.settlementStates?.[settlementId]) {
+          s.livingRealm.settlementStates[settlementId].underSiege = false;
+        }
+        if (s.logistics.activeSiege && (s.logistics.activeSiege.settlementId === settlementId || s.logistics.activeSiege.targetId === settlementId)) {
+          s.logistics.activeSiege = null;
+        }
+        if (occRes.ok) {
+          const capMsg = `${settlementName} capitulated after ${sg.daysElapsed} days of overland siege (${method.replace(/_/g, ' ')}): ${occRes.message}`;
+          events.push(capMsg);
+          recordTerritorialCausalEvent(s, this.graph, {
+            type: 'HOLDING_OCCUPIED',
+            title: `${settlementName} Falls After Siege`,
+            summary: capMsg,
+            originNodeId: settlementId,
+            affectedEntities: [attackerId, occRes.legalOwnerId, settlementId].filter(Boolean),
+            stateMutations: [`settlementStates.${settlementId}.controllerPolityId=${attackerId}`]
+          });
+          recalculateBudgetProjection(s.economy, s.logistics, computeTerritorialFiscalImpact(s, 'garamov_domain'));
+          this.markDirty(DIRTY_ALL);
+        }
+        continue;
+      }
+
+      if (isPlayerSiege) {
+        playerActiveSiege = sg;
+      }
       if (sg.assaultReady && sg.daysElapsed === 3) {
-        events.push(`Siege of ${sg.settlementName}: outer curtain walls weakened (${sg.wallIntegrityPct}% integrity, ${sg.defenderGranaryDays}d defender grain left) — 2D Walled Siege assault ready.`);
+        events.push(`Siege of ${settlementName}: outer curtain walls weakened (${sg.wallIntegrityPct}% integrity, ${sg.defenderGranaryDays}d defender grain left) — 2D Walled Siege assault ready.`);
       }
     }
+    s.logistics.activeSiege = playerActiveSiege;
     return events;
   }
 
@@ -4200,7 +4267,7 @@ export class GameSimulation {
     const day = (s.meta.totalDaysElapsed || 0) + 1;
     const permits = new Set(s.politics.domainPermits || []);
     const cooldowns = s.politics.frontierInterceptionCooldowns || {};
-    const perimeterNodes = new Set(['frostgate', 'greybridge', 'ashen_stair', 'blackthorne_keep', 'watch_station_east']);
+    const perimeterNodes = getDomainPerimeterNodeIds(s, this.graph);
 
     for (const p of (s.parties || [])) {
       if (!p || !p.polityId || p.polityId === 'garamov_domain' || p.polityId === 'black_banner') continue;

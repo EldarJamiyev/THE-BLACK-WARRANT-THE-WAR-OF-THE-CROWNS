@@ -784,7 +784,9 @@ export function tickGovernedContinentDaily(state, graph = null, _rng = null) {
       180
     );
 
-    if (s.polityId === 'garamov_domain') {
+    const liveOwnerId = st?.ownerPolityId || s.polityId;
+    const liveCtrlId = st?.occupation?.occupierPolityId || st?.controllerPolityId || liveOwnerId;
+    if (liveOwnerId === 'garamov_domain' && liveCtrlId === 'garamov_domain') {
       domainEffSum += rec.localEconomy.outputEfficiencyPct;
       domainCount++;
     }

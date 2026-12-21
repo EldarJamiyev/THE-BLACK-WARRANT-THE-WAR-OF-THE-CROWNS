@@ -491,6 +491,14 @@ export function declarePolityWar(state, graph, attackerPolityId, defenderPolityI
  * UI selectors, dossiers, and AI action validator.
  */
 export function validateSiegePreconditions(state, graph, settlementId, attackerPolityId = 'garamov_domain', options = {}) {
+  let resolvedAttackerId = attackerPolityId;
+  let resolvedOptions = options;
+  if (attackerPolityId && typeof attackerPolityId === 'object') {
+    resolvedOptions = attackerPolityId;
+    resolvedAttackerId = attackerPolityId.attackerPolityId || 'garamov_domain';
+  }
+  attackerPolityId = resolvedAttackerId || 'garamov_domain';
+  options = resolvedOptions || {};
   const lr = ensureTerritorialState(state, graph);
   const node = resolveNodeRecord(settlementId, graph);
   if (!node) {
@@ -855,6 +863,8 @@ export function evaluatePeaceSettlement(state, warId, terms = {}) {
   const cedeHoldings = Array.isArray(terms.cedeHoldings) ? [...new Set(terms.cedeHoldings)] : [];
   const warReparationsSM = Math.max(0, Math.round(Number(terms.warReparationsSM || 0)));
   const releaseCaptives = Boolean(terms.releaseCaptives);
+  const demandVassalage = Boolean(terms.demandVassalage || terms.vassalizePolityId) && peaceType !== 'white_peace';
+  const vassalizePolityId = demandVassalage ? (terms.vassalizePolityId || counterpartyId) : null;
   const truceDays = clamp(Math.round(Number(terms.truceDays || 360)), 180, 1080);
 
   // Validate requested cessions: every holding must belong to enemy belligerents and be occupied or claimed
@@ -931,6 +941,14 @@ export function evaluatePeaceSettlement(state, warId, terms = {}) {
     factors.push({ label: `War Reparations (${warReparationsSM.toLocaleString()} SM)`, delta: -repCost });
   }
 
+  if (demandVassalage) {
+    if (proposerWarScore < 65 && !terms.forceAccept) {
+      factors.push({ label: `Feudal Vassalage Oath (${counterpartyPol.name}) — requires ≥ +65% War Score`, delta: -85 });
+    } else {
+      factors.push({ label: `Feudal Vassalage Oath (${counterpartyPol.name})`, delta: -38 });
+    }
+  }
+
   if (releaseCaptives) {
     factors.push({ label: 'Honourable Parole & Captive Exchange', delta: 10 });
   }
@@ -943,7 +961,8 @@ export function evaluatePeaceSettlement(state, warId, terms = {}) {
   }
 
   const totalScore = factors.reduce((sum, f) => sum + f.delta, 0);
-  const willAccept = Boolean(terms.forceAccept) || totalScore >= 0;
+  const vassalGateOk = !demandVassalage || proposerWarScore >= 65 || Boolean(terms.forceAccept);
+  const willAccept = Boolean(terms.forceAccept) || (vassalGateOk && totalScore >= 0);
   return {
     ok: true,
     warId: war.id,
@@ -955,6 +974,8 @@ export function evaluatePeaceSettlement(state, warId, terms = {}) {
     cedeHoldings,
     warReparationsSM: peaceType === 'white_peace' ? 0 : warReparationsSM,
     releaseCaptives,
+    demandVassalage,
+    vassalizePolityId,
     truceDays,
     proposerWarScore,
     totalScore,
@@ -962,7 +983,9 @@ export function evaluatePeaceSettlement(state, warId, terms = {}) {
     factors,
     summary: willAccept
       ? `${counterpartyPol.name} will ratify these peace terms (${totalScore >= 0 ? `+${totalScore}` : totalScore}).`
-      : `${counterpartyPol.name} rejects these peace terms (${totalScore}); increase warscore or moderate territorial demands.`
+      : (!vassalGateOk
+        ? `Demanding Feudal Vassalage from ${counterpartyPol.name} requires at least +65% War Score (currently ${proposerWarScore >= 0 ? `+${proposerWarScore}` : proposerWarScore}%).`
+        : `${counterpartyPol.name} rejects these peace terms (${totalScore}); increase warscore or moderate territorial demands.`)
   };
 }
 
@@ -1106,8 +1129,14 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
   }
 
   // 5. Vassalage oath if explicitly accepted
-  if (terms.vassalizePolityId && lr.polityPolitics?.[terms.vassalizePolityId]) {
-    lr.polityPolitics[terms.vassalizePolityId].liegePolityId = evalRes.proposerId;
+  const vassalTargetId = evalRes.vassalizePolityId || terms.vassalizePolityId || null;
+  let vassalizedPolityId = null;
+  if (vassalTargetId && lr.polityPolitics?.[vassalTargetId] && vassalTargetId !== evalRes.proposerId) {
+    const vassalRes = applyPolitySuccessionOrVassalage(state, graph, vassalTargetId, {
+      liegePolityId: evalRes.proposerId,
+      reason: `Peace Treaty Feudal Vassalage (${war.name})`
+    });
+    if (vassalRes?.ok) vassalizedPolityId = vassalTargetId;
   }
 
   // 6. Close war pacts using canonical 'expired' status & establish formal timed truce
@@ -1341,13 +1370,15 @@ export function applyPolitySuccessionOrVassalage(state, graph, polityId, options
   if (!pp) return { ok: false, reason: `Unknown polity "${polityId}".` };
 
   const changes = [];
-  if (options.rulerId !== undefined) {
-    pp.rulerId = options.rulerId;
-    if (options.rulerName) pp.rulerName = options.rulerName;
+  const nextRulerId = options.rulerId !== undefined ? options.rulerId : options.newRulerId;
+  const nextRulerName = options.rulerName !== undefined ? options.rulerName : options.newRulerName;
+  if (nextRulerId !== undefined) {
+    pp.rulerId = nextRulerId;
+    if (nextRulerName) pp.rulerName = nextRulerName;
     changes.push(`ruler=${pp.rulerName || pp.rulerId}`);
   }
-  if (options.heirId !== undefined) {
-    pp.heirId = options.heirId;
+  if (options.heirId !== undefined || options.newHeirId !== undefined) {
+    pp.heirId = options.heirId !== undefined ? options.heirId : options.newHeirId;
     changes.push(`heir=${pp.heirId || 'none'}`);
   }
   if (options.liegePolityId !== undefined) {
@@ -1545,3 +1576,118 @@ export function callAllyToWar(state, graph, warId, allyPolityId, callerPolityId 
     message: `${allyName} honored its alliance and entered ${war.name} (acceptance ${score}/50).`
   };
 }
+
+/**
+ * Single authoritative overland siege initializer shared by player commands and AI armies.
+ * Ensures uniform schema keys, territorial revision invalidation, and isolates player activeSiege.
+ */
+export function initiateOverlandSiege(state, graph, settlementId, attackerPolityId = 'garamov_domain', options = {}) {
+  const pre = validateSiegePreconditions(state, graph, settlementId, attackerPolityId, options);
+  if (!pre.ok) {
+    if (pre.code === 'already_besieged' && pre.siege && attackerPolityId === 'garamov_domain' && state.logistics) {
+      state.logistics.activeSiege = pre.siege;
+    }
+    return { ok: false, code: pre.code, message: pre.reason, siege: pre.siege || null };
+  }
+  const node = pre.node;
+  const status = pre.status;
+  if (!state.logistics) state.logistics = {};
+  if (!state.logistics.activeSieges || typeof state.logistics.activeSieges !== 'object') {
+    state.logistics.activeSieges = {};
+  }
+  const fortLevel = Number(node.fortLevel ?? 2);
+  const defaultGranary = state.weather?.isWinter
+    ? Math.max(12, Math.min(28, fortLevel * 7))
+    : Math.max(16, Math.min(42, fortLevel * 9));
+  const siege = {
+    settlementId: node.id,
+    settlementName: node.name || node.id,
+    polityId: status.controllerId,
+    legalOwnerId: status.legalOwnerId,
+    attackerPolityId,
+    warId: pre.activeWar?.id || null,
+    startedDay: getCurrentDay(state),
+    active: true,
+    daysElapsed: 0,
+    defenderGranaryDays: Number(options.defenderGranaryDays ?? defaultGranary),
+    defenderGarrison: Number(status.garrisonStrength || node.garrison || 180),
+    attackerStrength: Number(options.attackerStrength || (attackerPolityId === 'garamov_domain' ? (state.logistics?.blackBanner?.mobilizedStrength || 200) : 320)),
+    timberSiegeWorksPct: attackerPolityId === 'garamov_domain' ? 15 : 10,
+    wallIntegrityPct: Number(options.wallIntegrityPct ?? 92),
+    defenderMoralePct: Number(options.defenderMoralePct ?? 84),
+    timberSpentT: attackerPolityId === 'garamov_domain' ? 12 : 8,
+    assaultReady: false,
+    status: 'encircled'
+  };
+  state.logistics.activeSieges[node.id] = siege;
+  if (attackerPolityId === 'garamov_domain') {
+    state.logistics.activeSiege = siege;
+  }
+  if (state.livingRealm?.settlementStates?.[node.id]) {
+    state.livingRealm.settlementStates[node.id].underSiege = true;
+  }
+  bumpTerritorialRevision(state);
+  return {
+    ok: true,
+    siege,
+    node,
+    status,
+    activeWar: pre.activeWar || null,
+    message: `Overland Fortress Siege initiated at ${siege.settlementName}: circumvallation lines dug (${siege.defenderGranaryDays}d defender granary stores remaining).`
+  };
+}
+
+/**
+ * Authoritative live-state read helpers eliminating static CANON_SETTLEMENTS.polityId/garrison leaks.
+ */
+export function getLiveOwnerPolityId(state, settlementId, fallbackPolityId = null) {
+  const st = state?.livingRealm?.settlementStates?.[settlementId];
+  if (st?.ownerPolityId) return st.ownerPolityId;
+  const ov = state?.livingRealm?.siteTerritorialOverrides?.[settlementId];
+  if (ov?.ownerPolityId) return ov.ownerPolityId;
+  return fallbackPolityId ?? CANON_BY_ID.get(settlementId)?.polityId ?? null;
+}
+
+export function getLiveControllerPolityId(state, settlementId, fallbackPolityId = null) {
+  const st = state?.livingRealm?.settlementStates?.[settlementId];
+  if (st) return st.occupation?.occupierPolityId || st.controllerPolityId || st.ownerPolityId || fallbackPolityId;
+  const ov = state?.livingRealm?.siteTerritorialOverrides?.[settlementId];
+  if (ov) return ov.occupation?.occupierPolityId || ov.controllerPolityId || ov.ownerPolityId || fallbackPolityId;
+  return fallbackPolityId ?? CANON_BY_ID.get(settlementId)?.polityId ?? null;
+}
+
+export function getLiveGarrisonStrength(state, settlementId, fallbackGarrison = 0) {
+  const st = state?.livingRealm?.settlementStates?.[settlementId];
+  if (st && Number.isFinite(Number(st.garrisonStrength))) return Math.max(0, Math.round(Number(st.garrisonStrength)));
+  const ov = state?.livingRealm?.siteTerritorialOverrides?.[settlementId];
+  if (ov && Number.isFinite(Number(ov.garrisonStrength))) return Math.max(0, Math.round(Number(ov.garrisonStrength)));
+  return Math.max(0, Math.round(Number(fallbackGarrison ?? CANON_BY_ID.get(settlementId)?.garrison ?? 0)));
+}
+
+export function getDomainPerimeterNodeIds(state, graph = null) {
+  const perimeter = new Set();
+  const lrSeats = state?.livingRealm?.settlementStates;
+  if (lrSeats && Object.keys(lrSeats).length > 0) {
+    for (const [id, st] of Object.entries(lrSeats)) {
+      if (!st) continue;
+      const ctrl = st.occupation?.occupierPolityId || st.controllerPolityId || st.ownerPolityId;
+      if (ctrl !== 'garamov_domain') continue;
+      const node = graph?.getNode?.(id) || CANON_BY_ID.get(id);
+      if (node?.closedFrontier || ['frostgate', 'greybridge', 'ashen_stair', 'blackthorne_keep', 'watch_station_east'].includes(id)) {
+        perimeter.add(id);
+      } else if (graph?.getNeighbors) {
+        const neighbors = graph.getNeighbors(id) || [];
+        if (neighbors.some(e => getLiveControllerPolityId(state, e.to || e.target) !== 'garamov_domain')) {
+          perimeter.add(id);
+        }
+      }
+    }
+  }
+  if (perimeter.size === 0) {
+    for (const id of ['frostgate', 'greybridge', 'ashen_stair', 'blackthorne_keep', 'watch_station_east']) {
+      if (getLiveControllerPolityId(state, id, 'garamov_domain') === 'garamov_domain') perimeter.add(id);
+    }
+  }
+  return perimeter;
+}
+

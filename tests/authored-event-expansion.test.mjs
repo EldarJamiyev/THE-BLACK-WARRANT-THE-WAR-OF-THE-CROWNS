@@ -18,22 +18,22 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 112,
+  political: 109,
   military: 112,
   economic: 106,
-  diplomatic: 69,
-  social: 78,
-  dynastic: 56,
+  diplomatic: 63,
+  social: 75,
+  dynastic: 53,
   personal: 65
 });
 
-test('authored expansion contains exactly 598 new entries and the complete 626-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 598);
-  assert.equal(DILEMMA_EVENTS.length, 626);
+test('authored expansion contains exactly 583 new entries and the complete 611-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 583);
+  assert.equal(DILEMMA_EVENTS.length, 611);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 598);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 58);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 174);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 583);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 53);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 159);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -70,10 +70,10 @@ test('every authored event has three meaningful options and real NPC consequence
   }
 });
 
-test('all fifty-eight authored arcs have three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 58);
-  assert.equal(STORY_ARC_CHAINS.length, 62);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 62);
+test('all fifty-three authored arcs have three ordered stages with branch-specific prerequisites', () => {
+  assert.equal(AUTHORED_STORY_ARCS.length, 53);
+  assert.equal(STORY_ARC_CHAINS.length, 57);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 57);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -292,7 +292,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 598 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 583 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
@@ -320,7 +320,7 @@ test('all 598 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 626, 'consequence profiles must not change the 626-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 611, 'consequence profiles must not change the 611-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
@@ -485,33 +485,3 @@ test('Toğrul witness-consequence arc is branch-dependent and preserves his fixe
   assert.ok(followUp.summary.includes(selected.label));
 });
 
-
-test('the five wider-crown crossroads arcs preserve the Compact, claimant, custody and knowledge boundaries', () => {
-  const expected = [
-    ['garamov_seven_at_the_threshold', ['serella_garamov','aliya_jamiyeva','cedric_ravenshield'], ['Great Survey Archive, Blackthorne Keep','Blackthorne Ward','Black Banner Bastion, Blackthorne Keep']],
-    ['northern_compact_courtesy', ['rovan_iii','torvan_keld','lucien_veyne'], ['Rimegard','Rimegard','Blackthorne Keep']],
-    ['central_order_without_annexation', ['roderic_vael','harlan_wycliffe','lucien_veyne'], ['Valedorn','Great Survey Archive, Blackthorne Keep','Blackthorne Keep']],
-    ['valedorn_custody_before_recognition', ['kerran_vale','maerwynn_solmere','isolde_valemont'], ['Valedorn','Valedorn','Valedorn']],
-    ['ash_voice_public_record', ['veyra_sorn','lucien_veyne','odran_voss'], ['Blackfen','Blackthorne Keep','Blackthorne Keep, Counter-Watch Room']]
-  ];
-  for (const [id, actors, locations] of expected) {
-    const chain = AUTHORED_STORY_ARCS.find(item => item.id === id);
-    assert.ok(chain, 'missing wider-crown story arc: ' + id);
-    assert.equal(chain.stages.length, 3);
-    const stages = chain.stages.map(eventId => DILEMMA_EVENTS.find(event => event.id === eventId));
-    assert.deepEqual(stages.map(event => event.stage), [1,2,3]);
-    assert.deepEqual(stages.map(event => event.choices[0].effects.npcDelta.id), actors);
-    assert.deepEqual(stages.map(event => event.location), locations);
-    assert.ok(stages.every(event => event.minDay >= 180));
-    assert.ok(stages.every(event => event.choices.length === 3));
-    assert.ok(stages.every(event => event.choices.every(choice => getAuthoritativeCharacter(choice.effects.npcDelta.id))));
-  }
-  const allSummaries = expected.flatMap(([id]) => AUTHORED_EVENT_EXPANSION
-    .filter(event => event.chainId === id)
-    .map(event => event.summary)).join(' ');
-  assert.match(allSummaries, /outside the surveyed Domain boundary/i);
-  assert.match(allSummaries, /signed a new alliance/i);
-  assert.match(allSummaries, /four of seven|four-of-seven|recognition/i);
-  assert.match(allSummaries, /source identity|source/i);
-  assert.doesNotMatch(allSummaries, /Cassian|Severic|Veiled Court/i, 'public event summaries must not disclose protected character histories');
-});

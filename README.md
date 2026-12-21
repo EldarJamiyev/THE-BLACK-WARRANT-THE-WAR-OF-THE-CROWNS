@@ -6,7 +6,7 @@
 <h2 align="center">THE WAR OF THE CROWNS</h2>
 <p align="center">
   <strong>THE VALEDORN CHRONICLE · BOOK I</strong><br>
-  A grounded medieval political epic · A persistent 2D strategy RPG · A living world archive
+  A grounded medieval political epic · A living 2D strategy RPG · A searchable world archive
 </p>
 <p align="center"><em>Honour without vanity. Strength without arrogance. Loyalty without blindness. Victory without forgetting its cost.</em></p>
 
@@ -15,88 +15,123 @@
   &nbsp;·&nbsp;
   <a href="./black_warrant_fandom_ultimate.html"><strong>✦ OPEN THE WORLD ARCHIVE</strong></a>
   &nbsp;·&nbsp;
-  <a href="./black_warrant_fandom_ultimate.html#worldmap"><strong>⌖ EXPLORE THE WORLD ATLAS</strong></a>
-  &nbsp;·&nbsp;
-  <a href="./showcase.html"><strong>◈ VIEW THE VISUAL SHOWCASE</strong></a>
+  <a href="./black_warrant_fandom_ultimate.html#worldmap"><strong>⌖ EXPLORE THE ATLAS</strong></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/actions/workflows/validate-world-canon.yml"><img src="https://img.shields.io/github/actions/workflow/status/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/validate-world-canon.yml?branch=main&style=for-the-badge&label=Canon%20%2F%20Simulation%20%2F%20E2E" alt="Canon, simulation and end-to-end workflow status"></a>
-  <a href="https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/actions/workflows/deploy-pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/deploy-pages.yml?branch=main&style=for-the-badge&label=Pages%20deployment" alt="Pages deployment workflow status"></a>
+  <a href="https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/actions/workflows/deploy-pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/deploy-pages.yml?branch=main&style=for-the-badge&label=Pages%20deployment" alt="GitHub Pages deployment workflow status"></a>
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/ENGINE-Node.js%2020%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 20 or later">
-  <img src="https://img.shields.io/badge/CORE-Canvas2D%20%2B%20SVG-536b88?style=flat-square" alt="Canvas 2D and SVG campaign core">
-  <img src="https://img.shields.io/badge/NPM%20RUNTIME%20DEPENDENCIES-0-238636?style=flat-square" alt="Zero npm runtime dependencies">
-  <img src="https://img.shields.io/badge/WORLD-7%20EMPIRES%20%2F%2013%20POLITIES-8f7552?style=flat-square" alt="Seven empires and thirteen political entities">
+  <img src="https://img.shields.io/badge/RENDERER-Canvas2D%20%2B%20SVG-536b88?style=flat-square" alt="Canvas 2D and SVG renderer">
+  <img src="https://img.shields.io/badge/RUNTIME%20DEPENDENCIES-0-238636?style=flat-square" alt="Zero runtime dependencies">
+  <img src="https://img.shields.io/badge/WORLD-7%20EMPIRES%20%2F%2013%20POLITIES-8f7552?style=flat-square" alt="Seven empires and thirteen polities">
   <img src="https://img.shields.io/badge/CANON-1%2C025%20STORY%20CARDS-c4a76d?style=flat-square" alt="One thousand and twenty-five Story Cards">
   <a href="https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS"><img src="https://img.shields.io/github/stars/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS?style=flat-square&logo=github" alt="GitHub stars"></a>
   <img src="https://img.shields.io/github/last-commit/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS?style=flat-square" alt="Latest commit">
 </p>
 
 <p align="center">
+  <a href="./The_Black_Warrant_The_War_of_the_Crowns.docx">Pre-Game Novel · DOCX</a>
+  &nbsp;·&nbsp;
   <a href="./docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md">Pre-Game Novel · Markdown</a>
   &nbsp;·&nbsp;
-  <a href="./manuscript/README.md">Complete Manuscript Guide</a>
-  &nbsp;·&nbsp;
-  <a href="./manuscript/INDEX.md">Manuscript Index</a>
+  <a href="./manuscript/README.md">Expanded Manuscript</a>
   &nbsp;·&nbsp;
   <a href="./ELDAR_GARAMOV_CANON.md">Binding Eldar Canon</a>
   &nbsp;·&nbsp;
-  <a href="./WORLD_ATLAS_SEVEN_EMPIRES.md">Seven Empires Atlas</a>
+  <a href="./adventure-USN2mtkSgpdm-story-cards-548.json">1,015 Extended Story Cards</a>
   &nbsp;·&nbsp;
-  <a href="./adventure-USN2mtkSgpdm-story-cards-548.json">Extended Story Cards</a>
+  <a href="./WORLD_ATLAS_SEVEN_EMPIRES.md">World Atlas Reference</a>
 </p>
 
-> **Full-spoiler reference.** This README brings together the established pre-game story, the world's political order, the Garamov Domain, the principal cast, playable conflicts, technical architecture and the fastest routes into the repository. It is a navigational overview, not a substitute for binding source documents. Fictional facts are not invented merely to make this page appear complete; unresolved matters remain explicitly unresolved.
+> **Export note:** The Markdown novel is the current source for the Severed Legions name. The prebuilt DOCX export has not yet been regenerated and may still contain the former faction name.
 
 ---
 
-## At a glance
+## Project at a glance
 
-| Area | Current repository-backed baseline |
+| Pillar | Verified project baseline |
 |---|---|
-| **World order** | 7 living empires · 13 registered political entities · 7 Electors · 4 votes required to recognize a High Sovereign |
-| **Campaign opening** | Day 1 · Late Autumn · 06:00 · Dawn Watch · Blackthorne Keep; Eldar is 32 and has not yet received news of Aldric III's death |
-| **Garamov Domain** | 18,240 km² · 565.0 km surveyed frontier · 31,600 residents · 7 boundary sectors |
-| **Domain defence** | 8 active roads / 488 km · 1 condemned 19 km Widow's Notch track · 5 controlled crossings · 7 fortified complexes · 31 watch stations |
-| **Great Survey** | 121 principal pillars · 387 subsidiary cairns · 14 district sheets · 3 authenticated register copies |
-| **Black Banner** | 1,000 sworn · five 160-person field companies · 200-person central cadre; readiness stages of 420 / 650 / 800 |
-| **Deep Reach** | 5 subsurface strata · approximately 3,400 mapped arterial km · 91,200 km² cumulative network-equivalent; no registered Domain surface entrance |
-| **World field** | 16,384 × 8,192 · 512 spatial chunks · 24,000 typed location records · 1,080 navigable sites · 2,110 corridors |
-| **Structured canon** | 10 Story Cards (core) + 1,015 extended Story Cards = 1,025 indexed cards |
-| **Cognitive cast** | 138 registered profiles across the canonical and regional NPC registers |
-| **Pre-game novel** | 6 parts · 18 chapters · ends at the exact opening instant of Campaign Day 1 |
-| **Completed viewpoint register** | 27 registered chapter files · 21 distinct viewpoints · 353,563 whitespace-delimited words |
-| **Playable narrative records** | 626 events · 598 authored expansions · 1,878 choices · 58 authored arcs · 62 three-stage chains |
+| **The world** | 7 empires · 13 polities · 7 Electors · 4 votes required to recognize a High Sovereign |
+| **The opening crisis** | Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch) · Blackthorne Keep |
+| **Garamov Domain** | 18,240 km² · 565.0 km surveyed frontier · 31,600 residents |
+| **The Black Banner** | 1,000 sworn members · 200 active central cadre at campaign opening |
+| **World manifest** | 24,000 location records · 16,384 × 8,192 world field · 512 chunks (32 × 16) |
+| **Structured canon** | 10 constitutional core cards + 1,015 extended cards = **1,025 Story Cards** |
+| **Character simulation** | 138 registered cognitive profiles · 64 autonomous Living Realm agents |
+| **Visual library** | 240 original artwork records · 77 derived WebP variants · 119 of 120 canonical settlements with dedicated plates |
+| **The chronicle** | 18 pre-game chapters across six parts; the novel ends at the campaign's opening crisis |
 
-These counts describe the current repository registers and implementation. They do not claim that every character, card or scene has identical literary depth. The novel ends at the campaign threshold. Succession, wars, relationships, territorial transfers and final political outcomes remain player-led.
+These are repository-backed baselines, not promises of future scope. The campaign is not a fixed coronation narrative: political recognition, military outcomes, alliances, legitimacy and the fate of the High Throne remain consequences of play.
 
-## Start here
+## Explore the world
 
 <table>
   <tr>
     <td align="center" width="33%">
       <a href="./game.html"><img src="./assets/art/locations/blackthorne-keep.webp" alt="Blackthorne Keep" width="100%"></a>
       <strong>THE CAMPAIGN</strong><br>
-      Command, govern, travel, investigate, negotiate and fight in a persistent world.
+      Command, govern, travel, negotiate and fight across a living 2D world.
     </td>
     <td align="center" width="33%">
       <a href="./black_warrant_fandom_ultimate.html"><img src="./assets/art/factions/the-great-gathering-of-crowns.webp" alt="The Great Gathering of Crowns" width="100%"></a>
       <strong>THE WORLD ARCHIVE</strong><br>
-      Search characters, houses, institutions, events, places and canon records.
+      Search people, places, houses, institutions, events and structured lore.
     </td>
     <td align="center" width="33%">
       <a href="./black_warrant_fandom_ultimate.html#worldmap"><img src="./assets/art/locations/valedorn.webp" alt="Valedorn, the High Capital" width="100%"></a>
-      <strong>THE WORLD ATLAS</strong><br>
-      Explore continental geography, political regions, terrain and strategic corridors.
+      <strong>THE ATLAS</strong><br>
+      Explore continental geography, political boundaries and strategic locations.
     </td>
   </tr>
 </table>
 
-### Run locally
+## Technology and architecture
 
-**Requirements:** Node.js 20 or later and a modern browser. The project has no npm runtime or development dependencies to install.
+The project deliberately uses a lean, inspectable stack: browser-native ES modules, HTML5 Canvas 2D, SVG, native browser APIs and Node.js built-ins. There is no Three.js, WebGL scene graph, runtime framework or package dependency required to launch the campaign.
+
+~~~mermaid
+flowchart TD
+    UI["game.html · Browser interface"]
+    CORE["EngineCore · Discrete simulation ticks + immutable command queue"]
+    REALM["Living Realm · Seven-pass daily world simulation"]
+    MAP["Map renderer · Canvas2D cartography"]
+    GEO["World manifest + ProvinceGraph"]
+    CANON["canon-data.js · Canonical world and character data"]
+    CARDS["Story Card bridge · 1,025 indexed cards"]
+    SYSTEMS["Economy · Logistics · Politics · Treaties · Autonomous parties"]
+    NPC["NPC dossiers · Directed relationships · Episodic memory · Utility AI"]
+    SERVER["server.mjs · Native Node.js HTTP server"]
+    ADVISER["Optional external language-model adviser"]
+    GUARD["AI Action Validator · Actor authority · Command whitelist · Preconditions"]
+
+    UI --> CORE
+    SERVER --> CORE
+    CORE --> REALM
+    CORE --> CANON
+    REALM --> SYSTEMS
+    REALM --> NPC
+    MAP --> GEO
+    GEO --> CANON
+    CARDS --> CANON
+    ADVISER -. "proposed structured actions only" .-> GUARD
+    GUARD --> CORE
+~~~
+
+### Engineering principles
+
+- **Rendering and simulation are decoupled.** The visual loop can render independently while the simulation advances through defined hourly, daily, weekly, monthly and yearly pulses.
+- **The world has a structured spatial model.** A 16,384 × 8,192 world field is divided into 512 spatial chunks; terrain, location classes, political regions and weighted travel corridors are represented in dedicated modules.
+- **World interaction is data-driven.** The map renderer consumes canonical geography, terrain sampling and route geometry rather than treating the map as a decorative background.
+- **NPCs act within knowledge boundaries.** Directed relationships, individual memory, goals and physical courier propagation prevent every character from automatically knowing every event.
+- **AI is not an authority bypass.** External model output can propose structured actions; the action validator checks actor identity, authority, allowed commands and live preconditions before the engine may execute a command.
+- **Offline play remains available.** Live AI and cloud voice are optional integrations; the core campaign does not require a hosted language model to operate.
+
+## Quick start
+
+**Requirements:** Node.js 20 or later and a modern browser. The game has no runtime package installation step.
 
 ~~~bash
 git clone https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS.git
@@ -104,850 +139,1403 @@ cd THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS
 npm start
 ~~~
 
-Open **http://127.0.0.1:3000/game.html**.
+Open **[http://127.0.0.1:3000/game.html](http://127.0.0.1:3000/game.html)** after the server starts. On Windows, the repository also includes [PLAY_THE_GAME.bat](./PLAY_THE_GAME.bat); on Linux and macOS, use [play-the-game.sh](./play-the-game.sh).
 
-- **Windows:** run [PLAY_THE_GAME.bat](./PLAY_THE_GAME.bat).
-- **Linux / macOS:** run **chmod +x ./play-the-game.sh** and then [play-the-game.sh](./play-the-game.sh).
-- **Static archive:** open [index.html](./index.html) or [black_warrant_fandom_ultimate.html](./black_warrant_fandom_ultimate.html) with the repository-relative assets intact.
+### Verification commands
+
+~~~bash
+npm run lint
+npm test
+npm run build
+npm run verify:e2e
+~~~
+
+**npm run build** is the repository's canon-and-test validation command; it is not a bundler build. The dedicated GitHub Actions workflow also runs release preflight, multi-year campaign tests and browser end-to-end verification. The status badges above link to the actual workflows.
+
+## Technical constraints
+
+| Area | Implementation |
+|---|---|
+| **Browser runtime** | Vanilla JavaScript ES modules and native browser APIs |
+| **Rendering** | HTML5 Canvas 2D, SVG and locally hosted 2D artwork |
+| **Local server** | Node.js built-ins; server.mjs |
+| **Package dependencies** | Zero runtime dependencies |
+| **World field** | 16,384 × 8,192 · 512 chunks · 24,000 manifest records |
+| **Spatial interaction** | 24-bit RGB location-ID picking |
+| **Simulation** | Discrete time pulses, deterministic world systems and persistent campaign state |
+| **AI integration** | Optional provider bridge with validated action proposals and offline fallbacks |
+| **Verification** | Native Node test suite, lint, canon validators, release preflight and browser E2E |
+
+## Primary project documents
+
+- [AI Context Index](./AI_CONTEXT_INDEX.md) — token-efficient source map, canon precedence, skills and verification workflow.
+- [AGENTS.md](./AGENTS.md) — binding engineering invariants, canon requirements and delivery gates.
+- [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) — authoritative Eldar, House Garamov and Black Banner canon.
+- [Garamov Household Administration](./docs/GARAMOV_HOUSEHOLD_ADMINISTRATION.md) — consolidated domestic offices, unnamed service groups and protected jurisdiction boundaries.
+- [Garamov Domain Character, Location and Story Priority Audit](./docs/GARAMOV_DOMAIN_PRIORITY_AUDIT.md) — role-based importance, underappreciated characters, next story priorities and continuity safeguards.
+- [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) — continental geography, political order and strategic reference.
+- [Manuscript index and standards](./manuscript/README.md) — manuscript structure, chronology and narrative requirements.
+- [Kael Draven Canon Expansion](./docs/KAEL_DRAVEN_CANON_EXPANSION.md) — pre-Banner history, command ethics, relationship boundaries and conditional campaign hooks.
+- [Story Card bridge](./game/story-card-bridge.js) — static card indexing, retrieval and chunking.
+- [World scale manifest](./game/world-scale-manifest.js) — generated world field and spatial dimensions.
+- [Engine core](./game/engine-core.js) · [Living Realm](./game/living-realm.js) · [Map renderer](./game/map-renderer.js).
+
+---
+
+> [!CAUTION]
+> **Full story spoilers below.** This README documents the complete pre-game history, the political situation at the opening of the campaign, major characters and factions, the world's geography, and the implemented game systems. It deliberately does not invent an ending: the succession, Aldric III's death, the Seven Seals, and Eldar's eventual decisions remain open questions for the campaign.
+
+<div align="center">
+  <img src="./assets/art/factions/oath-of-the-crowns.webp" alt="The Oath of the Crowns" width="31%">
+  <img src="./assets/art/factions/the-great-gathering-of-crowns.webp" alt="The Great Gathering of Crowns" width="31%">
+  <img src="./assets/art/factions/black-banner-war-council.webp" alt="The Black Banner War Council" width="31%">
+</div>
+
+---
+
+## Eldar Garamov — The Absolute Peak-Human Standard
+
+Eldar Garamov is the setting's singular, near-mythic human standard: godlike in presence and stature, with every relevant attribute at the absolute peak of human potential. His honour, integrity, intelligence, strategic judgement, courage, composure, strength, speed, endurance, martial mastery, discipline, willpower, leadership, charisma, authority, perception, memory and resolve are maximal (100/100 on normalized character scales). His honour, loyalty, mercy and discipline are absolute; greed, cowardice and needless cruelty are zero. The book must demonstrate this stature through consequential decisions, credible testimony, conduct under pressure and earned reputation—not empty praise. He remains human, not supernatural, immortal or omniscient, and remains subject to finite information, injury, terrain, logistics, law and uncertainty. This standard governs every scene in which he appears and every recollection of his life; it does not authorize inserting him into events before his lifetime. His age-anchored biography, upbringing, formative events and Day 1 opening position are consolidated in the [binding Eldar canon and chronology](./ELDAR_GARAMOV_CANON.md#canonical-biography-and-pre-campaign-chronology), with the same structured registry powering the in-game dossier and public NPC context. The [book's manuscript canon and portrayal standard](./manuscript/README.md#eldar-garamov--the-human-apex), [binding global canon](./ELDAR_GARAMOV_CANON.md) and [runtime attribute registry](./game/eldar-sovereign-canon.js) are authoritative. The [Biographical Epic Register](./docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md) tracks established facts, partial records, undated events and open questions for future literary expansion. The [Toğrul & Kael Shared-History Register](./docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md) documents their first meeting, shared operations, named opponents and six defining sacrifices.
+
+The entire setting is strictly non-supernatural: magic, curses, divine intervention, miracles, undead, immortality and supernatural mechanics are not objective facts. Faith, folklore, rumours and propaganda remain attributed human beliefs, never confirmed supernatural truth. House Garamov, the Black Banner and every named Domain location follow the [binding 25-entry peak-presence register](./ELDAR_GARAMOV_CANON.md#the-absolute-peak-presence-register); frightening scenes must arise from human conduct, military discipline, architecture, weather, terrain, isolation, law and material consequences.
+
+## AI Quick Access — Token-Efficient Project Guide
+
+> **For ChatGPT, Claude, Gemini, Copilot, Cursor and other agents:** do not scan the whole repository. Start with [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md), then load only the files mapped to your task. This index contains the authoritative file map, canon hierarchy, targeted search workflow, skill routing and verification commands.
+
+| Shortcut | Open these sources first |
+|---|---|
+| **Every task** | [AGENTS.md](./AGENTS.md) · [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md) |
+| **Eldar / Black Banner / House Garamov** | [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) · [game/eldar-sovereign-canon.js](./game/eldar-sovereign-canon.js) |
+| **World / empires / capitals / political geography** | [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [game/world-gazetteer.js](./game/world-gazetteer.js) |
+| **Characters / dynasties / factions** | [game/canon-data.js](./game/canon-data.js) · [game/political-registry.js](./game/political-registry.js) · [game/togrul-garamov-canon.js](./game/togrul-garamov-canon.js) · [game/togrul-kael-brotherhood.js](./game/togrul-kael-brotherhood.js) · [Toğrul–Kael Shared History](./docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md) |
+| **NPC AI / dialogue** | [AGENTS.md](./AGENTS.md) · [game/eldar-sovereign-canon.js](./game/eldar-sovereign-canon.js) · then search prompt builders and callers |
+| **Map / routes / terrain / scale** | [game/world-scale-manifest.js](./game/world-scale-manifest.js) · [game/world-gazetteer.js](./game/world-gazetteer.js) · [world-map.js](./world-map.js) |
+| **Story Cards / archive** | [game/story-card-bridge.js](./game/story-card-bridge.js) · [adventure-USN2mtkSgpdm-story-cards-548.json](./adventure-USN2mtkSgpdm-story-cards-548.json) |
+| **Manuscript / chapters** | [manuscript/README.md](./manuscript/README.md) · [manuscript/](./manuscript/) |
+| **Reader archive / History & Chronicle** | [black_warrant_fandom_ultimate.html](./black_warrant_fandom_ultimate.html) · [archive-experience.js](./archive-experience.js) · [chronicle-tools.js](./chronicle-tools.js) |
+| **Tests / CI / validation** | [package.json](./package.json) · [scripts/validate-world-canon.mjs](./scripts/validate-world-canon.mjs) · [tests/](./tests/) |
+
+**Fast rule:** search for the exact symbol or UI label first; inspect its definition, direct callers, data source and relevant test. Read larger files only when the dependency chain requires it. Never load all Story Cards, all manuscript installments or all assets by default.
+
+**Ready-to-use AI task prompts:** [Locate & explain](./AI_CONTEXT_INDEX.md#locate-and-explain) · [Implement a feature](./AI_CONTEXT_INDEX.md#implement-a-defect-or-feature) · [Canon / continuity change](./AI_CONTEXT_INDEX.md#canon-and-continuity-change) · [Continue the manuscript](./AI_CONTEXT_INDEX.md#manuscript-continuation) · [Audit a system](./AI_CONTEXT_INDEX.md#audit-and-diagnosis).
+
+## Contents
+
+- [Project at a glance](#project-at-a-glance)
+- [Explore the world](#explore-the-world)
+- [Technology and architecture](#technology-and-architecture)
+- [Quick start](#quick-start)
+- [Technical constraints](#technical-constraints)
+- [Primary project documents](#primary-project-documents)
+- [The project](#the-project)
+- [The story in one account](#the-story-in-one-account)
+- [The complete pre-game chronicle](#the-complete-pre-game-chronicle)
+- [The world and its political order](#the-world-and-its-political-order)
+- [House Garamov and the Black Banner](#house-garamov-and-the-black-banner)
+- [The cast, houses and factions](#the-cast-houses-and-factions)
+- [What is unresolved when the game begins](#what-is-unresolved-when-the-game-begins)
+- [The world map and geographic scale](#the-world-map-and-geographic-scale)
+- [The playable 2D strategy RPG](#the-playable-2d-strategy-rpg)
+- [Simulation systems](#simulation-systems)
+- [NPCs, dialogue and AI](#npcs-dialogue-and-ai)
+- [Mastery, dynasty and relationships](#mastery-dynasty-and-relationships)
+- [The archive, chronicle and reader tools](#the-archive-chronicle-and-reader-tools)
+- [Visual and audio assets](#visual-and-audio-assets)
+- [Install and play](#install-and-play)
+- [AI and voice configuration](#ai-and-voice-configuration)
+- [Testing and validation](#testing-and-validation)
+- [Repository guide](#repository-guide)
+- [Canon rules and contribution standards](#canon-rules-and-contribution-standards)
 
 ---
 
 # The project
 
+**The Black Warrant: The War of the Crowns** is a connected historical chronicle, political world simulation, overland strategy RPG, character-driven roleplaying experience, and interactive reference archive.
+
+It is built around one central premise:
+
+**A continental order is losing the monarch who held it together. Seven empires, five principal claimants, seven electors, independent crowns, noble houses, merchant interests, religious authorities, and rival military institutions must decide what replaces him.**
+
+The player enters this crisis as **Eldar Garamov**, sovereign Grand Duke of a self-governing mountain domain inside the Garam Empire and commander of the Black Banner, an independent military brotherhood. Eldar has formidable authority in his own territory and extraordinary military influence. Neither gives him automatic legitimacy over the High Throne.
+
+This is not a predetermined coronation story. It is a campaign about the struggle between law, military power, political recognition, family duty, trade, public order, and the cost of keeping promises.
+
 ## One world, three connected experiences
 
-**The chronicle** is the pre-game literary history. **The campaign** is the player-directed simulation beginning on the morning of the succession crisis. **The archive** is the searchable reference layer for the people, places, factions, institutions, events, artwork and world records that connect them.
+<table>
+<tr>
+<td width="33%" valign="top">
 
-These are not unrelated products. They share canon, names, chronology, geography, character records and narrative boundaries.
+### ♜ The chronicle
 
-### The chronicle — The Valedorn Chronicle · Book I
+**The Valedorn Chronicle · Book I**
 
-The complete pre-game novel is **The Black Warrant: The War of the Crowns**. It contains six parts and eighteen chapters, followed by dramatis personae and a geographic appendix. Its chronology is anchored to established historical eras and Eldar's recorded ages rather than an invented universal calendar year.
+An 18-chapter historical epic in six parts. It traces the fall of Elyrath, the rise of the seven empires, the formation of the Black Banner, the crises preceding the succession, and the final morning of King Aldric III.
 
-- [Read the source-preserved novel](./docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md).
-- [Read the complete manuscript requirements](./manuscript/README.md).
-- [Navigate the manuscript tracks and completed chapters](./manuscript/INDEX.md).
-- [Explore the in-game chronicle implementation](./game/chronicle-book.js).
+[Read the original Word edition](./The_Black_Warrant_The_War_of_the_Crowns.docx) · [Read the Markdown edition](./docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md)
 
-### The campaign — a living political and military world
+</td>
+<td width="33%" valign="top">
 
-The game begins with the High Throne vacant, but Eldar does not begin with that knowledge. The player controls Eldar's decisions, words, movements and political position. Rulers, officers, family members, Electors, civic officials, merchants, soldiers and rival factions retain their own knowledge, objectives, fears, obligations and capacity to refuse.
+### ⚔ The campaign
 
-Military victories are not isolated results. A battle can affect manpower, injuries, morale, prisoners, supply, occupation, legitimacy, diplomacy, treaty terms, provincial ownership and later events. A conquest is not complete merely because a battlefield was won: territorial and political transitions must resolve through the campaign systems.
+**A pure-2D strategy RPG**
 
-### The archive — the reference layer
+A living continental map, autonomous parties, political and economic simulation, tactical battles, interactive parley, character memory, logistics, dynasty systems, progression, and persistent consequences.
 
-The searchable [World Archive](./black_warrant_fandom_ultimate.html) connects dossiers, canonical Story Cards, manuscripts, location records, political institutions, chronology, the reader-facing map and twelve interactive reader tools. The archive is not a source of automatic player knowledge: restricted records remain subject to evidence, access and discovery rules.
+[Open the game](./game.html)
 
-## The story in one account
+</td>
+<td width="33%" valign="top">
 
-Long before the seven living empires, the **Forgotten First Empire of Elyrath** built roads, depots, cisterns, military corridors and records with extraordinary administrative precision. Those systems also enabled forced labour, dispossession, mass coercion and imperial control. Its feared commander **Vhalzareth** and the **Severed Legions** withdrew into a remote mountain stronghold when a coalition of seven peoples broke Elyrath after eleven winters of attrition.
+### ⌖ The archive
 
-The victors did not simply destroy the old infrastructure. They divided custody of its records, seals, route knowledge and access. What began as a practical system of law, engineering, archives and physical closures became the legend of the **Seven Seals of Vhalzareth**. The mystery is real; supernatural explanations are not established facts.
+**A searchable world reference**
 
-The successor peoples developed into seven distinct empires. To prevent another single power from dominating the continent, they formed the **Continental Compact of Crowns** and established the **High Throne of All Crowns** at Valedorn. The seven empires kept their own rulers, laws, armies and courts. Permanent recognition of a High Sovereign requires four votes from seven independent Electors.
+Character and location dossiers, 1,025 Story Cards, institutional records, laws, dynasties, history, interactive atlas, relationship navigation, timelines, and reader tools.
 
-Within Garam, **Maelor Garamov**, the Measure-Keeper, defended the mountain communities during the **War of the Broken Passes**. He did not claim the imperial crown. Instead, he negotiated the **First Garamov Compact** with the assent of the Seven Hearths and the Crown of Garam. The result was a protected, hereditary, self-governing jurisdiction with defined territory, courts, taxes, coinage, public obligations, lawful passage and limits on both local and imperial authority. The Domain is inside Garam; it is not an eighth empire.
+[Enter the archive](./black_warrant_fandom_ultimate.html)
 
-Centuries later, **Eldar Garamov** inherits that settlement. His task is not merely to command warriors. He must keep roads open, maintain the survey, protect stores, hear petitions, pay and supply the garrisons, preserve the law, manage trade and ensure the mountain population can survive winter. He creates the **Black Banner**, an independent brotherhood sworn exclusively to him. Its standard is exceptional, but its members remain human: they can be wounded, killed, delayed, exhausted, misled or deprived of supplies.
+</td>
+</tr>
+</table>
 
-Eldar's history includes the frontier assault at **Widow's Notch**, the disputed **Battle of Three Lanterns**, the age-twenty-five **Red Thaw of Frostgate**, his mother Elira's death, the sabotage and repair of **Greybridge**, his marriage to **Aliya Jamiyeva**, his family responsibilities, and the political consequences of the River Marches flood and the Winter of Broken Granaries. Each event leaves consequences in people, institutions, records and relationships.
+The three experiences share one setting and a common continuity standard. The novel establishes the history before play; the Story Cards preserve structured lore; the game simulates the campaign; and the archive makes the setting navigable.
 
-Beyond the Domain, the aging **King Aldric III** faces a succession crisis. Five principal claimants possess different kinds of legitimacy: **Queen Isolde Valemont**, **Prince Edric Aldricson**, **Duke Roderic Vael**, **Lady Maerwynn Solmere** and **Eldar Garamov**. None can bypass the four-of-seven Elector rule simply by holding the palace, possessing a blood claim or commanding soldiers.
+## What the project is not
 
-Aldric's illness, a crimson-sealed personal letter, missing and conflicting records, the royal household and the Seven Seals converge. At **Late Autumn Dawn Watch, Campaign Day 1, 06:00**, Aldric dies in Valedorn. The interregnum begins. Eldar remains at Blackthorne Keep and has not yet received the news. The courier carrying Aldric's crimson-sealed letter has not yet reached the Domain.
-
-**The novel ends there. The playable story begins there.**
+- It is not a conventional high-fantasy power fantasy in which titles or armies erase political and material constraints.
+- It is not a fixed story in which Eldar must become Emperor.
+- It is not a real-time 3D game. The campaign map and tactical battlefield are 2D.
+- It does not treat every rumour as fact, every ancient legend as supernatural truth, or every proposed map line as a surveyed frontier.
+- It does not turn the seven imperial armies into one interchangeable faction or the Black Banner into a limitless conventional army.
 
 ---
 
+# The story in one account
+
+Long before the seven empires existed, the **Forgotten First Empire** ruled from Elyrath. It built roads, depots, cisterns, records, and military corridors with extraordinary administrative precision. It also used that infrastructure to impose control: settlements were destroyed or absorbed, labour was exploited, and resistance was answered with systematic force. Its most feared commander was Vhalzareth, associated with the Severed Legions.
+
+Seven peoples eventually formed a coalition and broke Elyrath after years of attrition. They did not destroy everything the First Empire had built. Hidden roads, military records, water systems, and stores remained. The victors feared that one successor ruler might gather this knowledge and recreate the same continental tyranny. They therefore divided custody of the evidence, sealed dangerous routes, and established separate legal and physical safeguards. Over generations, these pragmatic controls became the legend of the **Seven Seals of Vhalzareth**. The legend speaks of curses and enchanted locks; the underlying historical record points to divided archives, engineering, law, and supply infrastructure, not confirmed sorcery.
+
+The surviving peoples gradually became seven distinct empires. Their geography shaped their armies, economies, customs, and limitations. Constant rivalry threatened to turn every dispute over a bridge, pass, or grain shipment into another continental war. The rulers therefore created the **Continental Compact of Crowns** and established a supreme office: the High Throne of All Crowns, seated in Valedorn. The seven empires kept their own rulers, laws, and armed forces, but the High Throne provided a continental authority. To prevent another Elyrath, the First Coronation Charter required formal recognition by at least four of seven independent Electors.
+
+Within the northern Garam Empire, House Garamov held a distinct compact of its own. Its domain was recognized as a self-governing sovereign jurisdiction inside Garam's outer borders. Its boundary was surveyed, marked, and legally authenticated. Its rulers controlled its internal courts, revenue, security, administration, and entry permissions. It was not an eighth empire, and its Grand Duke did not command the regular Garam Imperial Army.
+
+Eldar Garamov inherited that domain and its responsibilities. He learned that sovereignty meant more than a sword or a title: it meant keeping the passes, maintaining roads, protecting the granaries, administering justice, paying the garrisons, and ensuring that the people could survive winter. He later forged the **Black Banner**, an independent brotherhood sworn exclusively to him. Its collective mastery became unmatched, but it remained a finite force of people who could be injured, killed, delayed, deceived, exhausted, or deprived of supplies.
+
+The years before the campaign were not peaceful in any simple sense. An earlier incursion linked to the Severed Legions left missing patrols and destroyed signal posts. The modern Ashen Empire was not proven responsible. The Battle of Three Lanterns damaged trust in Valedorn's command and official histories. Eldar's own brotherhood was tested in a brutal assault at Widow's Notch, and he carried a lasting shoulder wound from it. Later, sabotage at Greybridge threatened the Domain's food supply. Eldar chose to hold and rebuild the bridge rather than pursue glory elsewhere, sustaining the winter supply at real human cost.
+
+Eldar's marriage to **Aliya Jamiyeva** changed the life of Blackthorne Keep. Aliya retained her own name, agency, and judgement. Their marriage was not merely a treaty arrangement. Eldar formalized a civil regency for her in the event of his incapacity or prolonged absence, while keeping the Black Banner's military chain of command separate.
+
+Beyond the Domain, the River Marches suffered a devastating flood. Transport failed, families were displaced, grain reserves were damaged, and the following winter brought food shortages. Countess Elsbeth of Goldmere controlled vital grain leverage. **Veyra Sorn** gathered elements of the People's Rising among people angered by debt, taxation, failed harvests, and unequal treatment. The movement was not a single disciplined army, and the causes of every shortage or act of sabotage remained contested.
+
+Meanwhile, King Aldric III grew old and ill. His daughter **Queen Isolde Valemont**, his son **Prince Edric Aldricson**, **Duke Roderic Vael**, **Lady Maerwynn Solmere**, and Eldar Garamov stood as five principal claimants to the High Throne. Each possessed a different kind of legitimacy or leverage. None could bypass the four-vote requirement of the Seven Electors merely by holding the capital, claiming blood, or commanding soldiers.
+
+As Aldric approached death, the court's records, the royal household, and the identity of those who could be trusted became central to the crisis. The King's Last Physician, Corvin Hale, received a sealed personal letter intended for Eldar. The King's general testamentary papers were to be handled separately by the High Justiciar. The circumstances surrounding the final hours were confused; the evidence does not settle whether Aldric died solely from illness or whether someone interfered.
+
+At **Late Autumn Dawn Watch, Campaign Day 1, 06:00**, Aldric III dies. The High Throne is vacant. Valedorn begins its interregnum procedures. The courier carrying the King's crimson-sealed letter has not yet reached Eldar. At Blackthorne Keep, Eldar begins the morning without knowing that the King is dead.
+
+**That is where the playable campaign begins.**
+
+---
+
+## Pre-Aldric historical supplements
+
+The supplementary [Volume XXXV — The Years of the Fractured Crown](./manuscript/character-development/expanded-journeys/35-the-years-of-the-fractured-crown.md) develops the court rivalries, frontier crises, supply conflicts and constitutional disputes that precede King Aldric III's final breath. It is an authoring and continuity supplement, not an extension of the eighteen-chapter novel. The novel still ends at Campaign Day 1 · Late Autumn · 06:00; the succession and playable campaign remain open.
+
+The supplement preserves the existing ages, injuries, casualties, the 1,000 sworn Black Banner, the four-of-seven Elector rule, the Closed-Frontier Law and the later Campaign Day 35 / 58 / 82 / 107 war triggers. The companion [Eldar Garamov Combat and Duel Evidence Dossier](./docs/ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md) preserves the undated Seven Captains feat while keeping proposed duelists and unsupported battle details uncanonized.
+
 # The complete pre-game chronicle
 
-The following summaries describe the eighteen established chapters. They do not resolve the player's campaign or convert rumours into facts.
+The manuscript is titled **The Valedorn Chronicle · Book I: The Black Warrant — The War of the Crowns**. It is a complete pre-game historical novel, not a scripted ending for the game. Its six parts contain eighteen chapters, followed by dramatis personae and a geographic appendix.
 
-## Part I — Ancient History: The Ash of Elyrath and the Seven Seals
+The chronology is anchored to historical eras and Eldar's recorded age. No artificial calendar year is imposed. The expanded narrative is maintained in the versioned Markdown source under `manuscript/`. The novel's final narrative beat is the instant King Aldric III dies; no post-death scene, interregnum action, courier arrival, or playable-campaign event is included.
 
-| Chapter | Title | Story |
-|---|---|---|
-| I | **The Straight Road Through Bone** | Elyrath's roads and logistics turn engineering into domination. The coalition's eleven-winter struggle breaks the First Empire, but Vhalzareth and disciplined remnants of the Severed Legions escape through a hidden route. |
-| II | **Seven Shards in Tallow Light** | The victors discover dangerous archives, route charts, cisterns, ciphers and military records. They choose divided custody, legal controls and physical closures rather than allowing a single successor to inherit the whole system. |
-| III | **The Lion and the Mountain Lock** | Seven successor empires emerge. The Continental Compact and High Throne are established at Valedorn, with four Elector votes required for recognition. The chapter also establishes the distinct constitutional settlement of the Garamov Domain. |
+<details>
+<summary><strong>PART I — ANCIENT HISTORY: The Ash of Elyrath and the Seven Seals</strong></summary>
 
-## Part II — Age of Kingdoms: The Seven Crowns and the Weight of Borders
+### Chapter I — The Straight Road Through Bone
 
-| Chapter | Title | Story |
-|---|---|---|
-| IV | **Silence on the Fogged Road** | Remote northern patrols and signal posts disappear. The evidence suggests disciplined remnants using old routes, but does not prove that the modern Ashen Empire is responsible. |
-| V | **Winter Ledgers and Copper Roads** | The continent settles into a tense equilibrium. Garam's winter logistics, Ashen administration and industrial capacity, and Aldric III's declining health reveal the material fragility beneath imperial power. |
-| VI | **Sky, Cliff, Current, Sea, and Oak** | The Eastern Steppe, Avarra, Ordel, Skeld and Thornwald are explored through their terrain, rulers, economies, armies and constraints. No empire is powerful everywhere. |
-| VII | **Seven Scars Beneath Seven Banners** | The seven celebrated challengers—Torvan Keld, Mahir Qadren, Khasar Tegin, Dame Caelia Varden, Dain Orrow, Haakon Greywake and Garran Veld—are introduced as distinct people whose reputations carry personal costs. |
+The story begins with the road network of the Forgotten First Empire. Its roads do not follow the land; they cut through it. Villages become depots, ridges are split for military passage, and local lives are subordinated to the movement of imperial supplies. The First Empire creates order, but that order is enforced through exploitation and fear.
 
-## Part III — The Rise of the Crowns: The Iron Education of Blackthorne
+The coalition that rises against Elyrath is not a natural alliance of friends. Highlanders, river people, forest fighters, clerics, defecting imperial officers, and other communities cooperate because none can survive alone. Their victory comes after eleven winters of attrition. The final assault breaks Elyrath, but Vhalzareth and disciplined remnants of the Severed Legions withdraw through a hidden route into a remote mountain stronghold. The exhausted victors cannot pursue them.
 
-| Chapter | Title | Story |
-|---|---|---|
-| VIII | **Ink Never Feels Cold** | Eldar's upbringing and education at Blackthorne teach that sovereignty is a daily duty of survey, courts, roads, stores, law and public obligations. His guarded relationship with King Rovan III is established. |
-| IX | **Honour Without Vanity** | Eldar forms the Black Banner as a separate professional brotherhood. Its oath, selection, training, company structure and central cadre are established without making the force supernatural or inexhaustible. |
-| X | **Blood in the Stone Throat** | At age twenty-four, Eldar leads the relief of Widow's Notch Sealfort after a disciplined, unheralded attack. Fourteen Wardens are trapped; Eldar is wounded in the right shoulder; the assault leaves eleven Banner dead and twenty-two wounded. The attackers' identity remains disputed. |
-| XI | **White, Red, and the Unbent Lion** | The Battle of Three Lanterns exposes failures and contested accounts in Valedorn's military command. Ser Garrick Vane refuses to endorse an account he believes false. The Veiled Court begins cultivating compromised officials and intermediaries. |
+The chapter establishes the central historical warning: defeating a power is easier than deciding who can safely inherit its tools.
 
-## Part IV — The Road to War: Fever, Flood, and the Rose of Blackthorne
+### Chapter II — Seven Shards in Tallow Light
 
-| Chapter | Title | Story |
-|---|---|---|
-| XII | **The Bridge Over the Glory** | Elira dies after a natural illness when Eldar is twenty-seven. At twenty-eight, Eldar chooses to hold and rebuild Greybridge rather than pursue saboteurs. Engineers, workers and Bannermen repair the crossing over four days; four escort and repair personnel are killed and nine wounded. The grain convoy gets through. |
-| XIII | **The Rose Against the Black Stone** | At thirty-one, Eldar marries Aliya Jamiyeva. Their relationship is personal and reciprocal, not merely political. Aliya's Standing Regency Writ establishes civil continuity without taking military command. Cassian Garamov's secret sharing with Severic Nhal begins to threaten the House. |
-| XIV | **Broken Banks and Empty Bins** | The Great Flood of the River Marches destroys transport and damages stores. The Winter of Broken Granaries follows. Countess Elsbeth's grain leverage and Veyra Sorn's fragmented People's Rising expose the political consequences of hunger, debt, requisition and unequal treatment. |
+After Elyrath falls, the coalition discovers hidden route charts, cistern networks, military plans, census records, cipher keys, and the names of officials who helped the old regime. One leader wants the material destroyed. Others argue that destroying the records would leave the surviving enemy with a monopoly on knowledge.
 
-## Part V — The Final Reign: The Lion in Autumn
+The leaders choose divided custody. No single crown is to hold the whole archive, the whole key, or the whole route network. Physical closures, watch positions, separate legal charters, and fragmented records become safeguards against another central empire. Seven iron stamps and a divided covenant give later generations a way to remember the arrangement.
 
-| Chapter | Title | Story |
-|---|---|---|
-| XV | **Two Queens Under One Roof** | The royal household's distinct family relationships and competing interests come into focus. Isolde, Edric, Elenora, Roderic, Maerwynn and Eldar represent different kinds of claim and authority. |
-| XVI | **Seven Scales of Legitimacy** | The seven Electors weigh religion, noble obligations, frontier security, grain, neutrality, industry and the chartered cities. Four votes are required; each Elector retains independent interests. |
-| XVII | **The Last Physician and the Crimson Seal** | Corvin Hale records Aldric's serious illness and receives a sealed personal letter for Eldar. The King's general testamentary documents remain separate. Conflicting records and irregularities leave the cause of death unresolved. |
+Over time, the practical controls become the Seven Seals of Vhalzareth in popular memory. The chapter makes an important distinction: the mystery is real, but the historical evidence is built from stone, records, law, and engineering. It does not establish magic.
 
-## Part VI — The Beginning: Dawn Watch
+### Chapter III — The Lion and the Mountain Lock
 
-| Chapter | Title | Story |
-|---|---|---|
-| XVIII | **The Breath That Ended the Peace** | Aldric III dies in Valedorn. The interregnum begins, but Eldar at Blackthorne Keep does not yet know. The crimson letter has not arrived; no final Elector decision or Great Gathering has occurred. |
+The seven surviving regional powers develop into distinct empires. Their natural environments shape their political culture and military strengths: winter mountains, administrative roads, open steppe, high passes, rivers, coasts, and forests.
 
-## Historical supplements and expanded character stories
+The rulers establish the Continental Compact and the High Throne of All Crowns in Valedorn. The crowned golden Lion represents the continental office, not one family's private heraldry. Valedorn remains a kingdom and the High Capital; it is not an eighth empire. The Law of the Seven Electors requires four votes for formal recognition of a High Sovereign.
 
-The eighteen-chapter novel remains the fixed pre-game endpoint. Supplementary volumes enrich established history and viewpoints without extending the novel past Aldric's death or deciding the campaign.
+The chapter also establishes the Garamov Compact. House Garamov's domain is a self-governing sovereign jurisdiction within Garam, protected by its own internal authority and closed frontier. Its survey and authenticated records make the boundary a legal fact, not an informal noble claim.
 
-| Supplement | Focus |
-|---|---|
-| [Volume XXXV — The Years of the Fractured Crown](./manuscript/character-development/expanded-journeys/35-the-years-of-the-fractured-crown.md) | Pre-Aldric court rivalries, claimant relationships, frontier pressures, the fractured political order and the evidence limits surrounding the final reign. |
-| [Volume XXXVI — The Man Beyond the Black Thorn](./manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md) | Toğrul's life beyond his frightening public reputation: ordinary family life, chosen brotherhood, craft, restraint and the costs of intimidation. |
-| [Volume XXXVII — The Records That Remain](./manuscript/character-development/expanded-journeys/37-the-records-that-remain.md) | Twelve viewpoint scenes and institutional interludes about provenance, the House, the frontier, lawful authority and what people can actually prove. |
-| [Volume XXXVIII — The Accounts That Survive](./manuscript/character-development/expanded-journeys/38-the-accounts-that-survive.md) | Ten supplementary scenes for the central household, supporting cast, institutional officers and frontline leaders. |
-| [Volume XXXIII — The Account Beneath the Mountain](./manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md) | Korvin Varga's history, the Deep Reach's five-strata service and the responsibilities attached to delegated subsurface administration. |
-| [Volume XXX — The Accounts Behind the Road](./manuscript/character-development/expanded-journeys/30-the-accounts-behind-the-road.md) | Mara Venn, Rellan Quist, Savin Merrow and Deren Kaust: grain measurement, freight, testimony and contracted muster. |
-| [Volume XXIX — The Four Pillars of the Domain](./manuscript/character-development/expanded-journeys/29-the-four-pillars-of-the-domain.md) | Seven Hearths representation, judicial independence, Ironvein leadership and the Black Banner's senior NCO. |
+</details>
 
-The broader manuscript contains separate ancient-history and lifetime tracks. The [manuscript index](./manuscript/INDEX.md) maps the ancient Part I source installments, Eldar's complete life, character-development volumes and completed viewpoint chapters. The current completed-chapter register records **27 chapter files across 22 distinct viewpoints**, totalling **353,563 words**. Word count is a structural check, not a substitute for literary review.
+<details>
+<summary><strong>PART II — AGE OF KINGDOMS: The Seven Crowns and the Weight of Borders</strong></summary>
+
+### Chapter IV — Silence on the Fogged Road
+
+Before Eldar's lifetime, remote northern outposts begin to go silent. Patrols disappear, signal posts are destroyed, and isolated attacks occur along routes thought to be abandoned. Survivors and records point toward disciplined attackers who know the old roads and avoid ordinary plunder.
+
+The evidence is incomplete. Officials blame bandits, mercenaries, deserters, or neighbouring states. The chapter warns against confusing the Severed Legions with the modern Ashen Empire. The ancient threat withdraws after probing the frontier and taking records; no reliable total of its strength is established.
+
+The incidents matter because they show that the old system of hidden roads and divided archives may not be entirely dead.
+
+### Chapter V — Winter Ledgers and Copper Roads
+
+The continent enters a tense equilibrium during the long reign of King Aldric III. Garam's northern economy depends on winter stores, difficult roads, and careful movement of supplies. The modern Ashen Empire under Darius Varkhan invests in administration, engineering, scholarship, industry, and organized military infrastructure.
+
+The chapter introduces the difference between a state's apparent strength and its ability to sustain that strength. A paved road, a full treasury, or a large army does not guarantee consent, loyalty, or victory. Officials must still move grain, maintain bridges, pay workers, and keep local authorities cooperative.
+
+Aldric's age and declining health begin to cast a shadow over an order that has relied heavily on his authority.
+
+### Chapter VI — Sky, Cliff, Current, Sea, and Oak
+
+The remaining empires are introduced through their rulers, families, and strategic environments.
+
+The Eastern Steppe depends on pasture, horses, wells, seasonal assemblies, and clan agreements. Avarra's power rests on mountain fortresses, pass-lords, and narrow approaches. Ordel draws wealth from rivers, grain, mills, barges, and bridges. Skeld's strength is maritime: harbours, shipyards, sea routes, and coastal defence. Thornwald relies on forests, heavy infantry, local houses, and customary Guest-Right.
+
+Each realm has power that is difficult to match at home and limitations that become visible outside its own terrain. Rival houses, supply failures, seasonal constraints, and political obligations prevent any empire from acting without consequence.
+
+### Chapter VII — Seven Scars Beneath Seven Banners
+
+The seven empires each have a celebrated champion: Torvan Keld, Mahir Qadren, Khasar Tegin, Dame Caelia Varden, Dain Orrow, Haakon Greywake, and Garran Veld.
+
+The chapter gives these figures individual histories rather than reducing them to a tournament roster. Their reputations are shaped by sacrifice, difficult decisions, service, and the people they could not save. Their excellence is real, but the Black Banner's collective combat mastery remains the setting's highest standard.
+
+The chapter's point is not that every champion must fight Eldar. It is that every empire produces its own kind of courage, and public legend rarely records the full cost.
+
+</details>
+
+<details>
+<summary><strong>PART III — THE RISE OF THE CROWNS: The Iron Education of Blackthorne</strong></summary>
+
+### Chapter VIII — Ink Never Feels Cold
+
+The narrative turns to Eldar's upbringing at Blackthorne Keep. He learns the surveyed boundaries, courts, ledgers, roads, stores, mines, and obligations of House Garamov. His education is practical: sovereignty is the daily work of maintaining a domain that cannot survive on reputation alone.
+
+King Rovan III comes north to meet Eldar at the Frostgate Outer Hall. Their relationship is defined by guarded mutual respect. Rovan is the King of Garam, but the Garamov Domain is not an ordinary vassal fief. The King respects the legal boundary and Eldar's responsibility for it; Eldar respects Garam's Imperial Army without surrendering the Domain's autonomy.
+
+The chapter establishes the armed peace between the two rulers and the political importance of keeping one's word.
+
+### Chapter IX — Honour Without Vanity
+
+Eldar recognizes that the Domain's local guards cannot serve every purpose. He builds the Black Banner as a separate professional brotherhood, recruited and trained to a demanding standard. It is sworn to Eldar alone and is not part of the Garam Imperial Army.
+
+The Banner's identity rests on a Founding Oath: honour without vanity, strength without arrogance, loyalty without blindness, and victory without forgetting its cost. The final force is one thousand sworn members, including five mixed field companies and a central cadre of specialists.
+
+The chapter emphasizes the years required to form such a force. Readiness is staged, and the brotherhood's quality comes from training, discipline, cohesion, and experience—not from supernatural invulnerability.
+
+### Chapter X — Blood in the Stone Throat
+
+When Eldar is twenty-four, a disciplined armed force attacks the sealed Widow's Notch route and breaches the Sealfort. Fourteen Domain Wardens are trapped inside the frontier position. Eldar rides with two Banner field companies and personally leads the response.
+
+The fighting lasts for nine hours in freezing mist and difficult terrain. In the narrow stair and broken barbican, Eldar's mastery of Nightfall and close combat becomes decisive, but a concealed crossbowman wounds his right shoulder. The attackers leave no clear royal or imperial insignia.
+
+The cost is permanent: eleven sworn Banner members are killed and twenty-two wounded. The identity of the attackers remains disputed. The episode creates the shoulder scar that follows Eldar and proves that even the greatest fighter can be injured by a single hidden weapon, a bad position, or an error of judgement.
+
+### Chapter XI — White, Red, and the Unbent Lion
+
+While Eldar remains in the north, Valedorn suffers the Battle of Three Lanterns. The operation depends on three signals to coordinate royal forces across difficult ground. Conflicting accounts of the lantern colours and the resulting orders lead to serious losses and a bitter argument over who bears responsibility.
+
+Ser Garrick Vane refuses to swear to an official account he believes false. He remains loyal to the lawful Crown but will not deny what he and the dead soldiers witnessed. His refusal exposes the difference between lawful service and obedience to a convenient lie.
+
+The dispute damages confidence in Valedorn's command structure. In the shadows, the Veiled Court begins to cultivate disaffected clerks, noble relatives, and compromised officials in anticipation of a future succession crisis.
+
+</details>
+
+<details>
+<summary><strong>PART IV — THE ROAD TO WAR: Fever, Flood, and the Rose of Blackthorne</strong></summary>
+
+### Chapter XII — The Bridge Over the Glory
+
+When Eldar is twenty-seven, his mother, Duchess Elira, dies after a natural lung illness. Her final counsel warns him not to become so hardened by duty that he loses the human purpose of protecting the Domain.
+
+At twenty-eight, Eldar faces another test. Saboteurs attack the Greybridge supply route and burn part of the bridge apron, threatening the grain shipments on which the mountain population depends. Eldar chooses to hold both banks and rebuild the crossing instead of pursuing the attackers for personal glory.
+
+The operation lasts four gruelling days. Engineers, masons, local workers, and Banner soldiers repair the structure under pressure. Eldar is injured while pulling a pinned sapper clear of falling timber; four escort and repair personnel are killed and nine more are wounded. The grain wagons eventually cross, and the Domain survives the winter with its rations intact.
+
+A report reaches the Ashen commander Marshal Severan Korr. His assessment is simple: Eldar chose the bridge over the glory.
+
+### Chapter XIII — The Rose Against the Black Stone
+
+At thirty-one, Eldar marries Aliya Jamiyeva. She keeps her own name and enters Blackthorne as an independent person, not a decorative political asset. Their marriage is built through affection, honesty, counsel, disagreement, and the gradual opening of a man who has learned to hide his grief behind armour and command.
+
+Eldar establishes the Standing Regency Writ. If he is confirmed incapacitated or remains away and unreachable for fourteen consecutive days, Aliya may exercise civil regency so that courts, accounts, stores, and routine administration continue. Military continuity is kept separate: Cedric Ravenshield has a distinct, limited defensive custody of the Black Banner.
+
+The chapter also reveals that Eldar's cousin, Lord Cassian Garamov, has begun sharing selected information with Master Severic Nhal, an intermediary of the Veiled Court. Cassian tells himself that the information is harmless and that he is protecting his family. His compromise is real, but its full consequences have not yet been exposed to the household.
+
+### Chapter XIV — Broken Banks and Empty Bins
+
+Three weeks of severe rain cause the Great Flood of the River Marches. Bridges and roads fail, barges are lost, settlements are inundated, and frontier garrisons become difficult to supply. Voivode Dragomir Vuković directs emergency repairs and relief, but the response drains local stores and exposes defensive positions.
+
+Before the damage is repaired, a poor harvest, transport failures, and military requisitions produce the Winter of Broken Granaries. Prices rise, families move in search of food, and local officials face pressure to release stores. Countess Elsbeth of Goldmere becomes central because grain is both an economic resource and a political instrument.
+
+Veyra Sorn emerges as a powerful voice among the people who believe the nobility and royal authorities have abandoned them. Her People's Rising includes local groups with different grievances and methods; it is not one perfectly coordinated army. Its growth creates a new internal danger for rulers already looking outward toward the succession.
+
+</details>
+
+<details>
+<summary><strong>PART V — THE FINAL REIGN: The Lion in Autumn</strong></summary>
+
+### Chapter XV — Two Queens Under One Roof
+
+The focus moves to Valedorn's royal household. Queen Isolde Valemont is Aldric III's daughter and the incumbent ruler exercising emergency authority. Queen Dowager Elenora is Aldric's widow and the mother of Prince Edric. Marielle was Aldric's earlier wife and Isolde's mother. Their family positions are not interchangeable.
+
+The royal household becomes a political arena in which the future of the High Throne is argued through family loyalty, hereditary documents, legal custom, the support of noble houses, and the control of the palace. Isolde has the advantage of incumbent authority. Edric has a serious hereditary claim. Duke Roderic Vael represents a military programme. Lady Maerwynn Solmere brings an older lineage and charter arguments. Eldar's position is different: he has a sovereign domain and an independent brotherhood, but his possible claim is not a settled outcome.
+
+Lesser pretenders and political intermediaries attempt to exploit the uncertainty. The chapter shows why a family tree alone cannot settle a constitutional crisis.
+
+### Chapter XVI — Seven Scales of Legitimacy
+
+The real contest moves from the palace to the Seven Electors. Each Elector represents a distinct institutional interest: religious legitimacy, western noble houses, northern frontier security, grain, Veyrmark's neutrality, Ironvale's industry, and the chartered cities.
+
+Pontiff-King Aurelian IX considers the legitimacy and conduct of the claimants. Grand Duke Othmar protects Veyrmark's neutrality and trade. Lord Paramount Cedric Ashbourne weighs the obligations of the western houses. Marquess Valric Thornwall focuses on frontier security. Countess Elsbeth knows that grain contracts can decide how long armies and cities endure. Lord Oswin Ironholt controls the interests of Ironvale's mining and foundry economy. Magister Lysa Quill represents the chartered cities and their survival.
+
+Four of the seven votes are required for formal recognition. Each Elector has a separate interest and can delay, negotiate, reject, or demand guarantees. The chapter makes clear that an army, a palace, a genealogy, and a lawful vote are different forms of power.
+
+### Chapter XVII — The Last Physician and the Crimson Seal
+
+King Aldric III's health deteriorates. His Last Physician, Master Corvin Hale, records a serious illness but refuses to give the court false certainty. Aldric secretly entrusts him with a personal letter sealed in crimson wax and addressed to Eldar Garamov. The King's instruction is that the message travel through the Royal Messenger Relay to the Frostgate Outer Hall, not through the Rimegard chancellery or the Valedorn household's ordinary clerk channels.
+
+Aldric's general testamentary papers are to be handled separately by High Justiciar Edwyn Marr. The crimson letter is a personal warning and is connected to the old archives and the Seven Seals. Its contents are not publicly known at the campaign opening.
+
+The King's final hours contain inconsistencies: household attendants, herbal draughts, missing papers, and mismatched entry records. His fever and failing lungs provide a natural explanation, but the irregularities leave room for another possibility. The chapter does not prove murder, identify a culprit, or resolve the true cause of death.
+
+</details>
+
+<details>
+<summary><strong>PART VI — THE BEGINNING: Dawn Watch</strong></summary>
+
+### Chapter XVIII — The Breath That Ended the Peace
+
+At Late Autumn Dawn Watch, King Aldric III takes his final breath in the High Palace. The King's death triggers the Interregnum Protocol. Captain Maeron Dusk is instructed to summon the principal officials and lock the inner palace gates while the legal process begins.
+
+At the same time, three hundred leagues north, Blackthorne Keep wakes beneath Night's Crown. The Domain's watch stations are active, its workshops and mills begin their daily work, and the Black Banner stands ready to muster. Eldar is thirty-two, at home with Aliya, his horse Mortuus, and the wolf Vargan. He has not yet received news of the King's death.
+
+The courier carrying Aldric's crimson-sealed letter has not arrived at the Frostgate Outer Hall. The Electors have not yet been summoned to a final ballot. The Great Gathering has not yet convened. The High Throne is vacant, but the continent has not yet decided what will replace it.
+
+**Campaign Day 1 begins at 06:00. The chronicle ends; the player's story begins.**
+
+</details>
 
 ---
 
 # The world and its political order
 
-## The High Throne and the Continental Compact
+## The High Throne of All Crowns
 
-The High Throne of All Crowns is the supreme continental office seated in **Valedorn**, the High Capital. Its holder is styled the **High Sovereign**, or **Emperor / Empress of All Crowns**. The seven constituent empires retain their own monarchs, courts, armies, laws and customs under the Continental Compact; they are not provinces governed directly from Valedorn.
+The High Throne is the supreme continental office created by the Continental Compact. It is seated in **Valedorn**, the High Capital. Its lawful holder is styled the **Emperor or Empress of All Crowns**, or High Sovereign.
 
-The First Coronation Charter and Law of the Seven Electors require **four of seven Elector votes** for formal recognition. Bloodline, occupation of the palace, military victory or support from the imperial rulers cannot substitute for that threshold.
+The seven constituent empires keep their internal rulers, armies, courts, customs, and laws. They participate in a wider continental order, but they are not seven provinces administered directly from Valedorn.
+
+The First Coronation Charter and the Law of the Seven Electors require **four of seven Electors** to recognize a High Sovereign. Bloodline, control of the palace, military success, or the support of the imperial rulers cannot independently replace that legal threshold.
 
 ## The seven living empires
 
-| Empire | Capital / seat | Ruler at the opening | Strategic character |
-|---|---|---|---|
-| **Garam Empire** · Direwolf | Rimegard | King Rovan III | Mountain approaches, winter defence, iron, timber and disciplined frontier institutions. |
-| **Ashen Empire** · Phoenix and Quill | Aurevannis | Emperor Darius Varkhan | Central administration, scholarship, engineers, foundries, roads and organized campaigns. |
-| **Eastern Steppe Empire** · Sun and Spear | Ordu-Tengir | Great Khan Arslan Temur | Mounted mobility, clan networks, seasonal assemblies, pasture and water rights. |
-| **Avarran High Empire** · Falcon | Falcrest | Empress Yseld Avarenne | Cliff fortresses, mountain passes, engineers and elite knights. |
-| **Ordel River Empire** · Trout | Tiravel | Empress Talia Ordel | Grain, mills, barges, bridges, timber, iron, rivers and trade. |
-| **Skeld Maritime Empire** · Kraken | Kraken's Reach | Sea-Empress Ysra Hald | Shipyards, island harbours, salt works, navigation and maritime power. |
-| **Thornwald Empire** · Stag | Thornhall | Empress Maelin Thornhart | Forest defence, heavy infantry, timber, local houses and Guest-Right. |
+<div align="center">
+  <img src="./assets/art/locations/rimegard.webp" alt="Rimegard, capital of Garam" width="31%">
+  <img src="./assets/art/factions/Aurevannis%20%E2%80%94%20Modern%20Ashen%20Empire%20%C2%B7%20The%20Imperial%20Seat%20of%20Darius%20Varkhan.jpg" alt="Aurevannis, capital of the modern Ashen Empire" width="31%">
+  <img src="./assets/art/locations/Ordu-Tengir%20%E2%80%94%20Eastern%20Steppe%20Imperial%20Assembly%20Seat%20%C2%B7%20The%20City%20That%20Moves%20with%20the%20Seasons.jpeg" alt="Ordu-Tengir, the Steppe assembly seat" width="31%">
+</div>
 
-Each realm has advantages strongest in its own environment and limitations that matter beyond it. Roads do not abolish geography; armies cannot ignore pasture, water, weather, bridges, harbour access, fuel or political permission.
+<table>
+<thead>
+<tr>
+<th>Empire</th>
+<th>Seat</th>
+<th>Ruler</th>
+<th>Strategic character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Garam Empire</strong><br>Direwolf</td>
+<td>Rimegard</td>
+<td>King Rovan III</td>
+<td>Winter warfare, disciplined defence, mountain approaches, iron, timber, and resilient local institutions.</td>
+</tr>
+<tr>
+<td><strong>Ashen Empire</strong><br>Phoenix and Quill</td>
+<td>Aurevannis</td>
+<td>Emperor Darius Varkhan</td>
+<td>Central administration, scholarship, engineers, roads, foundries, and organized campaigns.</td>
+</tr>
+<tr>
+<td><strong>Eastern Steppe Empire</strong><br>Sun and Spear</td>
+<td>Ordu-Tengir</td>
+<td>Great Khan Arslan Temur</td>
+<td>Mounted mobility, clan networks, seasonal assemblies, water sources, horse markets, and open-country warfare.</td>
+</tr>
+<tr>
+<td><strong>Avarran High Empire</strong><br>Falcon</td>
+<td>Falcrest</td>
+<td>Empress Yseld Avarenne</td>
+<td>Cliff fortresses, guarded passes, hereditary pass-lords, engineers, and elite knights.</td>
+</tr>
+<tr>
+<td><strong>Ordel River Empire</strong><br>Trout</td>
+<td>Tiravel</td>
+<td>Empress Talia Ordel</td>
+<td>Grain, timber, iron, river transport, barges, mills, bridges, waterworks, and trade.</td>
+</tr>
+<tr>
+<td><strong>Skeld Maritime Empire</strong><br>Kraken</td>
+<td>Kraken's Reach</td>
+<td>Sea-Empress Ysra Hald</td>
+<td>Shipyards, salt works, island harbours, coastal defence, navigation, and maritime trade.</td>
+</tr>
+<tr>
+<td><strong>Thornwald Empire</strong><br>Stag</td>
+<td>Thornhall</td>
+<td>Empress Maelin Thornhart</td>
+<td>Heavy infantry, forest defence, timber, local guides, customary Guest-Right, and powerful houses.</td>
+</tr>
+</tbody>
+</table>
+
+Every empire has a strategic advantage and a structural weakness. Garam can defend mountain approaches but pays heavily for transport. The Steppe can move quickly where horses have pasture and water, but cannot ignore seasonal supply. Avarra controls difficult passes, but those passes constrain its own movement. Ordel's river network is productive until floods or damaged crossings interrupt it. Skeld projects power by sea, not by pretending to have a mainland land frontier. Thornwald's forests protect defenders while making large formations and supply wagons difficult to move. The Ashen Empire can organize large operations, but its roads, depots, bureaucracies, and supply lines remain vulnerable to disruption and local resistance.
 
 ## Other sovereign and political powers
 
-| Power | Seat / centre | Status |
-|---|---|---|
-| **Valedorn** | Valedorn | A kingdom and the direct Crownlands of the High Throne; not an eighth empire. |
-| **Garamov Domain** | Blackthorne Keep and Blackthorne Ward | Protected self-governing jurisdiction nested inside Garam under the Garamov Compact. |
-| **Veyrmark** | Silvercross | Independent sovereign crown-state under Grand Duke Othmar; neutrality, trade and banking matter. |
-| **Church of the First Light / Lumenhold** | Lumenhold | Theocratic crown-state under Pontiff-King Aurelian IX. |
-| **Marcher League** | River and frontier towns | Defensive league of free towns with internal tensions and mutual obligations. |
-| **Hollow Crown** | Vhalzareth's Keep / Hollow Crown Citadel | Ancient hostile stronghold associated with the remnants of Elyrath; not a modern empire. |
-| **Forgotten First Empire** | Elyrath | Historical empire; not a living political entity. |
+The seven empires do not exhaust the political world.
 
-The 13-entity political registry represents different kinds of polities and jurisdictions. It does not describe thirteen equal empires.
+| Power | Seat or centre | Status and role |
+|---|---|---|
+| **Valedorn** | Valedorn, the High Capital | A kingdom and the direct Crownlands of the High Throne. It is not an eighth empire. |
+| **Garamov Domain** | Blackthorne Keep and Blackthorne Ward | A protected, self-governing sovereign jurisdiction nested inside Garam under the ancient Garamov Compact. |
+| **Veyrmark** | Silvercross | An independent sovereign crown-state under Grand Duke Othmar, with a neutrality statute and important trade and banking interests. |
+| **Lumenhold** | Lumenhold | A theocratic crown-state under Pontiff-King Aurelian IX and the Church of the First Light. |
+| **Marcher League** | River and frontier towns | A league of free towns with mutual-defence obligations and internal political tensions. |
+| **Hollow Crown** | Vhalzareth's Keep / Hollow Crown Citadel | An ancient hostile stronghold associated with the remnants of the First Empire, not a modern empire. |
+
+The world registry contains **13 political entities** for map and simulation purposes. This does not mean thirteen equal empires: the categories include the seven empires, the High Capital, a nested sovereign domain, independent crown-states, a league, and an ancient hostile remnant.
 
 ## The Seven Electors
 
-The seven Electors are chartered offices, not the seven imperial rulers.
+The Electors are seven chartered offices. Their votes are separate from the seven imperial crowns.
 
-| Elector office | Holder at the opening | Principal concern |
+| Elector office | Current holder | Principal concern |
 |---|---|---|
-| Church of the First Light | Pontiff-King Aurelian IX | Religious and constitutional legitimacy. |
-| Lord Paramount of the Western Houses | Cedric Ashbourne | Noble obligations and the balance of western houses. |
-| Marquess of the Northern Marches | Valric Thornwall | Frontier security and garrison obligations. |
-| Countess of Goldmere | Elsbeth of Goldmere | Grain, harvests, storage and food contracts. |
-| Grand Duke of Veyrmark | Othmar | Sovereignty, neutrality, trade and foreign passage. |
-| Lord of Ironvale | Oswin Ironholt | Mines, foundries, labour, fuel and industrial supply. |
-| Voice of the Chartered Cities | Magister Lysa Quill | City charters, guilds, markets, taxes and urban survival. |
+| Church of the First Light | Pontiff-King Aurelian IX | Religious and constitutional legitimacy; lawful conduct during the interregnum. |
+| Lord Paramount of the Western Houses | Cedric Ashbourne | Feudal obligations, western noble support, and the balance between houses. |
+| Marquess of the Northern Marches | Valric Thornwall | Border defence, garrisons, and protection of northern settlements. |
+| Countess of Goldmere | Elsbeth of Goldmere | Grain, storage, harvests, contracts, and food security. |
+| Grand Duke of Veyrmark | Othmar | Sovereignty, neutrality, trade, banking, and restrictions on foreign passage. |
+| Lord of Ironvale | Oswin Ironholt | Mines, foundries, labour, fuel, production, and industrial supply. |
+| Voice of the Chartered Cities | Magister Lysa Quill | Guilds, city charters, taxes, markets, and urban survival. |
 
-An Elector may negotiate, delay, demand guarantees, reject a claimant or change position when evidence and circumstances change. No vote is pre-assigned to the player.
+An Elector can delay, negotiate, demand guarantees, or refuse to recognize any candidate. Their interests are distinct; they are not an automatic voting bloc.
 
 ## The five principal claims
 
-| Claimant | Basis | Central tension |
+| Claimant | Basis of the claim | Political problem |
 |---|---|---|
-| **Queen Isolde Valemont** | Aldric III's daughter and incumbent Queen exercising emergency authority. | Incumbency and palace control versus permanent constitutional recognition. |
-| **Prince Edric Aldricson** | Serious hereditary claim as Aldric III's son. | Genealogy must be interpreted through the Charter, law and Elector recognition. |
-| **Duke Roderic Vael** | Military standing and a programme of central order. | Armed strength cannot replace lawful recognition. |
-| **Lady Maerwynn Solmere** | Older lineage and historic charter arguments. | Documentary provenance and legal effect remain subject to examination. |
-| **Eldar Garamov** | Sovereign standing, reputation and an independent elite brotherhood. | Military power does not settle the Elector vote or cancel his Domain obligations. |
+| **Queen Isolde Valemont** | Incumbent Queen and holder of emergency authority in Valedorn. | Incumbency and control of the palace do not alone settle permanent High Sovereignty. |
+| **Prince Edric Aldricson** | Serious hereditary claim as Aldric III's son. | A genealogy must be interpreted through the charter, law, and Elector recognition. |
+| **Duke Roderic Vael** | Military standing, veteran troops, and a programme centred on strength and order. | Military control cannot replace constitutional recognition. |
+| **Lady Maerwynn Solmere** | Older lineage and historic charter arguments. | Her documents and legal interpretations must withstand scrutiny and political opposition. |
+| **Eldar Garamov** | The possible Crown of Steel: sovereign standing, reputation, and the Black Banner. | His military power does not settle the legal vote, and he retains his own domain's obligations. |
 
-The five claims are possibilities and political positions, not five prewritten endings. Eldar may pursue, refuse, delay, negotiate or redefine his involvement.
+The Crown is not automatically Eldar's destiny. The player's choices determine whether he pursues, refuses, delays, negotiates, or redefines his possible claim.
 
 ---
 
-# House Garamov and the Garamov Domain
+# House Garamov and the Black Banner
 
-<p align="center">
-  <img src="./assets/art/locations/garamov-domain.webp" alt="The surveyed mountain territory of the Garamov Domain" width="100%">
-</p>
+<div align="center">
+  <img src="./assets/art/locations/blackthorne-keep.webp" alt="Blackthorne Keep, ancestral seat of House Garamov" width="48%">
+  <img src="./assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg" alt="Eldar Garamov" width="24%">
+  <img src="./assets/art/characters/aliya-jamiyeva.jpg" alt="Aliya Jamiyeva" width="24%">
+</div>
 
-## The First Garamov Compact — why the Domain is sovereign
+## Eldar Garamov
 
-The Domain was not a royal estate or a reward for conquest. Its founding followed the **War of the Broken Passes**, when Maelor Garamov organized mountain communities to protect civilian roads, stores, crossings and lawful passage against competing armed claimants.
+**His Sovereign Highness, Eldar Garamov**, is the Grand Duke of House Garamov and sovereign ruler of the Garamov Domain. He is not King of Garam and not a vassal commander of Rovan III. His sovereignty is recognized under the ancient Garamov Compact within Garam's formal borders.
 
-The First Compact was forged by three principal hands:
+Eldar is renowned as the Black Warrant and the Crown of Steel. **He stands at the absolute peak of human capability in every defining attribute**: honour, integrity, intelligence, courage, will, discipline, physical strength, speed, endurance, martial skill, perception, command, strategic judgement and self-control. His stature should feel godlike to those who encounter him or hear credible accounts of his deeds; the awe must be earned through demonstrated excellence, decisive action, moral consistency and extraordinary competence, not repetitive adjectives. He is human, not supernatural: no magic, impossible physics or exemption from material reality. His peak does not grant automatic legal legitimacy, infinite manpower, immunity to injury, or freedom from political consequence. Never portray him as casually outclassed, foolish, cowardly, dishonourable or incompetent. Established historical events, including his shoulder wound, remain canon without diminishing his defining stature.
 
-- **Maelor Garamov, the Measure-Keeper — the architect:** negotiated hereditary stewardship with enforceable duties, courts, public works and limits on power.
-- **Ysara Venn, First Speaker of the Seven Hearths — the community voice:** secured the communities' consent, customary rights, appeal and protection against arbitrary requisition.
-- **Lord Chancellor Odran Vaust — the Crown's binding hand:** negotiated and authenticated the Crown of Garam's recognition and reciprocal obligations.
+The player controls Eldar. The game must not decide his words, actions, thoughts, feelings, or final political choice on the player's behalf.
 
-The Compact rests on the distinct seals of **House Garamov**, **the Seven Hearths** and **the Crown of Garam**. It is a reciprocal constitutional settlement, not a revocable royal grant. The High Sovereign and King of Garam cannot lawfully annex the Domain by unilateral decree. Military seizure remains physically possible, but it would be a breach of the Compact, not a lawful transfer of title.
+### Toğrul Garamov — The Black Thorn
 
-The complete genealogy between Maelor and the present House branch, the precise founding year and the exact duration of the War of the Broken Passes remain open. They must not be filled by invented generations or dates.
+Toğrul is Eldar’s younger full brother, four years younger and twenty-eight at Campaign Day 1; he is the youngest child of Roderan and Elira, after Serella and Eldar. He is House Garamov’s exceptionally large, athletic front-line household champion, approximately 204 cm and 124 kg, with specialist polehammer, poleaxe and armoured-combat skill. His personal loyalty to Eldar is immutable at 100/100. He is not a commander, sovereign, claimant by ambition or sworn Black Banner member, and he does not change the Banner’s 1,000 sworn or the Domain’s 700 permanent security personnel. His official portrait is [The Black Thorn](./assets/art/characters/To%C4%9Frul%20Garamov%20%E2%80%94%20The%20Black%20Thorn%20%3B%20HOUSE%20GARAMOV%20%C2%B7%20THE%20YOUNGER%20BROTHER%20OF%20ELDAR%20%C2%B7%20THE%20SOVEREIGN%27S%20PERSONAL%20CHAMPION.jpg); his detailed canon is in [the Toğrul character registry](./game/togrul-garamov-canon.js) and [supporting manuscript biography](./manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md).
 
-Read: [Founding of the Garamov Domain](./docs/GARAMOV_DOMAIN_FOUNDING_HISTORY.md) · [The Three Hands of the First Compact](./docs/THREE_HANDS_OF_THE_FIRST_COMPACT.md) · [The First Generations of House Garamov](./docs/FIRST_GENERATIONS_HOUSE_GARAMOV.md).
+## The Garamov Domain
 
-## Surveyed geography and population
+<blockquote>
+A sovereign domain is not simply the land around a fortress. It is the roads that remain open, the court that can hear a petition, the granary that survives winter, the mine that pays its workers, and the boundary that can be defended and proved.
+</blockquote>
 
-| Measure | Canonical value |
+The Garamov Domain is a surveyed mountain jurisdiction with a defined legal perimeter and a detailed civil and military register.
+
+| Measure | Canonical baseline |
 |---|---:|
-| Territory | **18,240 km²** |
+| Surveyed area | **18,240 km²** |
 | Surveyed frontier | **565.0 km** |
-| Population | **31,600** across 10 established population strata |
-| Highest summit | **Night's Crown — 5,460 m** |
+| Population | **31,600** |
+| Highest peak, Night's Crown | **5,460 m** |
 | Boundary sectors | **7** |
 | Principal survey pillars | **121** |
 | Subsidiary cairns | **387** |
-| District survey sheets | **14 at 1:50,000** |
+| Individual survey sheets | **14**, at 1:50,000 |
 | Authenticated survey copies | **3** |
 | Urban centres | **5** |
 | Chartered villages | **18** |
 | Hamlets | **12** |
-| Named estates | **7** |
-| Mines / quarries | **9 / 2** |
-| Major fortified complexes | **7** |
-| Permanent signal towers | **11** |
-| Seasonal watch posts / shelters | **20** |
+| Estates | **7** |
+| Major mines | **9** |
+| Quarries | **2** |
+| Active principal roads | **8**, totalling 488 km |
+| Condemned Widow's Notch track | **19 km** |
+| Controlled crossings | **5** |
+| Major fortifications | **7** |
+| Permanent border watch stations | **31** |
+| Signal towers / seasonal posts | **11 / 20** |
 
-The seven surveyed boundary sectors are:
+The seven surveyed boundary sectors are Crown of Night, Graveglass Wall, Frostwall, Frostgate Watershed, Blackfang Ridge, Wolf's Teeth, and Widow's Wall.
 
-| Sector | Length | Terrain |
-|---|---:|---|
-| Crown of Night | 126.4 km | Glaciers, knife-edge summits and sheer ice cliffs. |
-| Graveglass Wall | 81.6 km | Black rock, frozen ravines and unstable scree. |
-| Frostwall | 105.2 km | Escarpments and narrow mountain saddles. |
-| Frostgate Watershed | 62.8 km | Principal controlled pass and defensive ridges. |
-| Blackfang Ridge | 74.3 km | Wind-scoured peaks and exposed approaches. |
-| Wolf's Teeth | 53.6 km | Broken ridges, forested gorges and steep paths. |
-| Widow's Wall | 61.1 km | Near-vertical cliffs and Crowglass uplands. |
-| **Total** | **565.0 km** | |
+The live [Blackfrost Defence and Environmental Simulation](./docs/GARAMOV_BLACKFROST_DEFENCE_AND_ENVIRONMENT.md) connects regional weather, road restrictions, controlled crossings, frontier watch readiness, movement, supply pressure and campaign decisions without changing the surveyed geography. The legal frontier is marked by the principal pillars and subsidiary cairns, with separate records held by House Garamov, the Domain Legal Archive, and the Royal Archives at Rimegard.
 
-### Urban centres
+**Closed-frontier rule:** no outsider may lawfully enter the Domain without Eldar's express permission. This applies to foreign rulers, Garam officials, tax collectors, messengers, soldiers, and scouts. Envoys may be received outside the frontier at Frostgate Outer Hall; commercial transfers are handled at Frostgate Exchange Yard. A map route does not confer a right of passage.
 
-| Centre | Population estimate | Function |
-|---|---:|---|
-| Blackthorne Ward | 4,400 | Seat-town, court, archive, mint, workshops and stores beneath the Keep. |
-| Frostgate | 3,600 | Southern gate-town, inspection yard, controlled trade and road crews. |
-| Ironvein | 2,900 | Mine administration, ironworking, smiths and repair workshops. |
-| Grimwater | 2,200 | Mills, sawmills, tanneries, warehouses and river trade. |
-| Greybridge | 1,350 | Western crossing, bridge maintenance and supply. |
+The domain's baseline is also economic. Its annual staple requirement is approximately 5,800–6,800 tonnes of grain-equivalent. Local harvests cover only part of that requirement; normal imports are necessary, and a poor harvest makes the import burden larger. Main grain stores are approximately 1,700–2,100 tonnes. Fodder, cart capacity, weather, road condition, and the season constrain how quickly supplies can arrive.
 
-Blackthorne Keep is the ancestral fortress and sovereign seat. **Blackthorne Ward is the town below it.** They are distinct places.
+A representative planning ledger uses receipts of 137,000 Garamov silver marks, expenditure of 132,000, and a 5,000-mark surplus. The starting cash reserve is 38,500 marks. These are planning baselines, not a guarantee that every year will be balanced.
 
-The eighteen chartered villages are Thornwell, Vargan's Hollow, Coldmere, Bellwether, Orestead, Emberfall, Redstone, Hammer's End, Ravenbrook, Slateford, Wraithfield, Whitebarrow, Gatewatch, Snowmere, High Shepherds, Pinefall, Wolfcross and Ashenstead. The twelve hamlets, seven estates, nine mines and two quarries are indexed in the [World Atlas](./WORLD_ATLAS_SEVEN_EMPIRES.md).
+[Open the surveyed Domain map](./assets/maps/garamov-domain-survey.svg) · [Open the interactive atlas](./black_warrant_fandom_ultimate.html#worldmap) · [Read the complete Atlas reference](./WORLD_ATLAS_SEVEN_EMPIRES.md)
 
-## Roads, routes and crossings
+## Three separate military systems
 
-The Domain has eight active principal roads totalling **488 km**. The condemned **19 km Widow's Notch Track** is a separate record and is never counted as an active road.
+The setting distinguishes three forces that must never be merged into one number.
 
-| Active road | Length |
-|---|---:|
-| Rimegate Road | 112 km |
-| Iron Road | 74 km |
-| Grimwater Causeway | 49 km |
-| Greybridge Road | 61 km |
-| Crowglass Track | 83 km |
-| High Shepherd's Way | 37 km |
-| Black Stair Military Road | 28 km |
-| Chain of Lanterns Road | 44 km |
-| **Active-road total** | **488 km** |
+| Force | Establishment | Command | Function |
+|---|---:|---|---|
+| **Black Banner** | 1,000 sworn | Eldar Garamov directly | Elite independent brotherhood for decisive operations and existential threats. |
+| **Domain permanent security** | 700 personnel | Domain command and local offices | Wardens, fort garrisons, engineers, signals, road logistics, and household security. |
+| **Garam Imperial Army** | 26,000–32,000 standing | King Rovan III through Grand Constable Hadran Keld | Garam's conventional imperial force, separate from the Domain and the Banner. |
 
-The five controlled crossings are **Frostgate Pass**, **Greybridge Crossing**, **Ashen Stair**, **Wolf's Saddle** and **Widow's Notch**. Widow's Notch remains permanently sealed. Its closure is maintained in campaign state and after save hydration; weather clearance, a map line or a diplomatic request does not reopen it.
+The Domain can also call on approximately 1,200–1,800 trained or seasonal reservists in an emergency. These reservists are drawn from the existing population and workforce. Calling them away from farms, mines, workshops, and transport imposes real economic costs.
 
-The major continental route systems include:
+### The Black Banner's structure
 
-- **Northern Crown Corridor:** Rimegard and the sovereign north through the Blackthorne / Frostgate system towards Valedorn, Blackfen and Goldmere. Domain entry remains controlled by the Compact and express permission.
-- **Ashen Southern Supply Road:** Aurevannis through Ironvale and imperial depots towards Blackfen and Goldmere.
-- **Avarran Passchain:** Falcrest and the guarded high passes; engineering, weather and local pass authority govern access.
-- **Ordel River corridors:** the Great Ordel River, its tributaries, ferries, bridges and the Tiravel estuary system.
-- **Skeld Maritime Lanes:** Kraken's Reach, island harbours, coastal approaches and sea cargo routes.
-- **Blackfen Causeway:** a marsh bottleneck where crossing conditions, fortifications and local jurisdiction matter.
-- **The Salt Road** and **Borderland Minor Paths:** named networks over established corridors, not permission to invent new surface routes.
+The Banner has **five mixed field companies of 160** and a **200-person central cadre**, for a total of 1,000 sworn members.
 
-The world graph distinguishes 120 canonical core nodes from generated regional sites and distinguishes core corridors from the larger navigable network. A suggested adjacency, schematic route or visible road never automatically creates a surveyed international border or lawful military transit right.
+Ordinary readiness is staged rather than instantaneous:
 
-## Blackfrost — defence through terrain, weather and maintenance
+- **420** can be ready within 24 hours.
+- **650** can be ready within 72 hours.
+- Up to **800** can be ready within seven days under ordinary conditions.
 
-The Domain is formidable because elevation, terrain, severe weather, restricted entry, communications delay, maintenance and finite supply compound one another. It is not magically invulnerable. The same weather that delays an invader can isolate a Domain village, close its own roads or delay its own reports.
+The 200-person central cadre includes command, intelligence, quartermasters, surgeons, armourers, and other specialists. The Banner's quality is founded on selection, training, leadership, cohesion, and accumulated experience. It is not immune to losses, fatigue, bad intelligence, disease, terrain, or supply failure.
 
-The persistent daily Blackfrost system tracks regional pressure, temperature, wind, visibility, snow accumulation and communications quality across all seven sectors. Its condition-derived mountain phenomena are:
+### Command and senior officers
 
-- **The White Silence** — high-altitude whiteout.
-- **The Black Thaw** — freeze-thaw instability on exposed black rock.
-- **The Hanging Snow** — wind-loaded ridge snow.
-- **The Divided Seasons** — different conditions between the high crown and lower watershed.
-- **The Black Wind** — exposed Blackfang Ridge.
-- **The Forest Without Tracks** — snow and low visibility in Wolf's Teeth.
-- **The Blind Fog** — low visibility over Widow's Wall.
-
-Road serviceability, snow and ice risk, inspections, repairs and closure reasons affect marching and campaign supply. Weather also affects the five crossings, watch reporting, readiness and the timing of messages. Eleven permanent signal towers and twenty seasonal posts can lose reporting capacity in severe conditions; relief improves existing readiness and supplies but does not create stations or personnel.
-
-Campaign orders spend real treasury funds: roadwright dispatch (**180 SM**), watch-network relief (**220 SM**), seven-fort readiness review (**260 SM**), and a free road-register inspection. A review is not a promise that a road or crossing can reopen. Severe conditions may trigger the **Blackfrost Assessment** dilemma, with treasury, roadwork and watch-relief consequences.
-
-Full specification: [Garamov Blackfrost Defence and Environmental System](./docs/GARAMOV_BLACKFROST_DEFENCE_AND_ENVIRONMENT.md).
-
-## The Deep Reach — lawful subsurface works, not a criminal syndicate
-
-The **Deep Reach** is a compartmentalized subsurface engineering, survey, industrial, waterworks and logistics service under Eldar's sovereign authority and **Korvin Varga — The Frost-Ledger's** delegated operational administration.
-
-- Five strata: **The Broken Crown**, **The Black Flumes**, **The Sunken Veins**, **The Iron Veins** and **The Crownless Deep**.
-- 91,200 km² is the cumulative five-stratum network-equivalent, not a single cavern or added surface territory.
-- Approximately 3,400 km of arterial galleries are mapped; the complete network remains unknown.
-- No surface entrance is registered inside the surveyed Domain. Two external approaches remain unlocated and compartmentalized.
-- Widow's Notch remains sealed. The underground graph does not create surface routes, new settlements or a bypass around the Closed-Frontier Law.
-
-Command runs from Eldar to Korvin and then through the established Five Measures, Sector Wardens and specialist work teams. Korvin administers works and records; he does not command the Black Banner, ordinary Domain forces or sovereign institutions.
-
-Read the [Deep Reach register](./docs/DEEP_REACH_EXPANSION.md) and [Volume XXXIII](./manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md).
-
-## Blackthorne Academy — how the Black Banner is made
-
-The **Blackthorne Academy of Arms and Service**, commonly called the Black Banner Academy, is in Blackthorne Ward beneath the Keep. Its motto is *No one is born a Black Banner. Every Black Banner is made.*
-
-**Master Edran Thalen — The Last Measure, First Preceptor and Keeper of the Seven Courts** is its headmaster. The Academy trains and examines every sworn Banner member and also instructs Domain military and security personnel without merging their forces.
-
-The Black Banner qualification floor is **91/100 or higher in each of twelve individual combat skills**, followed by a separate conduct review, the voluntary Founding Oath and an authenticated vacancy. The twelve skills cover sword; polearm and spear; axe and hammer; shield and defence; dagger and close quarters; unarmed combat and grappling; ranged weapons; mounted combat; footwork and positioning; combat endurance; weapon retention and recovery; and battlefield / formation fighting. Scores are not averaged: a candidate below 91 in any one skill fails the combat threshold.
-
-The Academy can supervise up to 80 candidates concurrently. Training consumes time, treasury, staff capacity and recovery. It does not create free soldiers or allow the 1,000-sworn establishment to be exceeded. Darian Garamov's individual family lessons are not recruitment or Banner membership.
-
-Read the [Blackthorne Academy canon](./docs/BLACKTHORNE_ACADEMY_CANON.md).
-
----
-
-# House Garamov, the Black Banner and the principal cast
-
-## Eldar Garamov — the absolute peak-human standard
-
-**His Sovereign Highness, Eldar Garamov** is the Grand Duke of House Garamov, sovereign ruler of the Domain and sole authority over the Black Banner. He is not King of Garam and does not command the Garam Imperial Army.
-
-Eldar is the setting's singular peak-human figure. Every relevant positive capability—honour, integrity, intelligence, strategic judgement, courage, strength, speed, endurance, martial mastery, perception, memory, composure, willpower, discipline, charisma, leadership and resolve—sits at the absolute ceiling of human potential (100/100 wherever a normalized scale is used). His honour, loyalty, mercy and discipline are maximal; greed, cowardice and needless cruelty are zero.
-
-His stature must be demonstrated through action, sound judgement, earned reputation, credible testimony and the consequences of his decisions—not repetitive praise. He is not supernatural, magical, immortal, omniscient or exempt from human biology, finite information, injury, time, terrain, law, logistics or uncertainty. Challenges must come from worthy opposition, difficult trade-offs, limited information, scale and moral cost, never from arbitrarily making Eldar incompetent or dishonourable.
-
-The player controls Eldar's speech, actions, thoughts, movements, feelings and ultimate political choices. See [binding Eldar canon](./ELDAR_GARAMOV_CANON.md), [runtime sovereign canon](./game/eldar-sovereign-canon.js), [biographical epic register](./docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md) and [historical biography](./docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md).
-
-## The House and family
-
-| Character | Established identity and boundary |
+| Person | Responsibility |
 |---|---|
-| **Eldar Garamov** | Sovereign Grand Duke, player character and sole commander of the Black Banner. |
-| **Grand Duchess Aliya Jamiyeva** | Eldar's established wife, independent civil authority and Standing Civil Regent under the Regency Writ. Her civil authority does not become military command. |
-| **Serella Garamov** | Eldar's elder sister, Keeper of the Dynastic Register, House Adviser and established House heir at Campaign Day 1. |
-| **Toğrul Garamov — The Black Thorn** | Eldar's younger full brother and household champion. He has absolute 100/100 personal loyalty to Eldar, but is not a sworn Bannerman, Banner officer or Domain security billet. |
-| **Vane Garamov** | House Elder and Eldar's paternal grandfather. His role is family memory and limited established mentorship, not an invented public office or limitless source of knowledge. |
-| **Roderan and Elira Garamov** | Eldar, Serella and Toğrul's parents. Their family history and consequences remain central to the House's emotional life. |
-| **Lord Cassian Garamov** | Eldar's cousin. His protected compromise with Severic Nhal is subject to evidence, knowledge and disclosure gates; it is not universal Day 1 knowledge. |
-| **Lady Eveline Rosenthal** | Darian's mother and Eldar's independent co-parent; she is not Eldar's wife. |
-| **Darian Garamov** | Eldar and Eveline's acknowledged natural son, age thirteen at the opening. Acknowledgement does not automatically legitimize him or make him heir. |
-| **Lady Mirelle Ashcombe** | Warden of Blackfen and a possible future match only within the proposed Articles of the Two Hearths; she remains independent and is not a wife by default. |
-
-Serella remains the established heir. Darian's acknowledged status does not automatically change succession. Aliya remains Eldar's first wife and independent Regent. The [Articles of the Two Hearths](./docs/ARTICLES_OF_THE_TWO_HEARTHS.md) are a proposal, not a ratified second marriage: state necessity, Aliya's consent, Mirelle's consent, High Court review, contract and any required religious recognition remain separate stages. No woman's consent may be presumed or overridden.
-
-## Toğrul Garamov and Ser Kael Draven — chosen brotherhood
-
-Toğrul and **Ser Kael Draven** are brothers by choice, not by blood or adoption. Their first meeting is established at Widow's Notch Sealfort when Eldar is 24, Toğrul is 20 and Kael is 27. Their shared history contains named operations, an unfinished training bout and six defining sacrifices.
-
-Toğrul remains Eldar's household champion, outside the Black Banner's 1,000 sworn and the Domain's 700 permanent security personnel. Kael remains the Banner's founding assault commander; the two are equals as chosen brothers, not in military office. Their **Two Walking Deaths** reputation is metaphor, never immortality or guaranteed victory. Their established portrayal boundaries, injuries and chronology remain binding.
-
-Read the [Toğrul–Kael shared-history register](./docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md), [Kael canon expansion](./docs/KAEL_DRAVEN_CANON_EXPANSION.md), [Toğrul viewpoint chapter](./manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) and [Volume XXXVI](./manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md).
-
-## The Black Banner — separate, finite and accountable
-
-The Black Banner has **1,000 sworn members**: five mixed field companies of 160 (800 field billets) and a 200-person central cadre. Ordinary readiness is staged:
-
-- **420** ready within 24 hours.
-- **650** ready within 72 hours.
-- Up to **800** ready within seven days under ordinary conditions.
-
-The 200-person central cadre includes command, intelligence, quartermasters, surgeons, armourers and specialist functions. The 1,000 sworn ceiling is fixed. New Academy graduates can replace only an authenticated vacancy; they do not add a new unit or raise the ceiling.
-
-The Domain has a separate **700-person permanent security establishment** and may call upon 1,200–1,800 trained or seasonal reservists at real economic cost. Garam's conventional Imperial Army is a third, separate force. These three establishments must never be combined into one troop total.
-
-### Command and specialist offices
-
-| Person | Established responsibility |
-|---|---|
-| **Eldar Garamov** | Sovereign commander and sole authority over the Banner. |
-| **Cedric Ravenshield** | Captain-General and second-in-command; defined military continuity authority. |
+| **Eldar Garamov** | Sovereign commander; sole authority over the Black Banner. |
+| **Cedric Ravenshield** | Captain-General and second-in-command; separate temporary defensive continuity under the charter. |
 | **Aldwin Crowe** | Senior field marshal and readiness oversight. |
-| **Kael Draven** | Founding assault commander. |
 | **Lucien Veyne** | Chief strategist and diplomatic adviser. |
-| **Odran Voss** | Master of Intelligence; source protection, verification and information discipline. |
-| **Harlan Wycliffe** | Lord Quartermaster and Great Survey Keeper; supply, movement and survey custody. |
-| **Torren Reed** | Scout and reconnaissance lead; distinguishes direct observation from relayed or inferred reports. |
-| **Tavian Rusk — The Iron Thread** | Sergeant-Major and Keeper of the Field Roll; the Returning Line: Anchor, Count, Return. |
-| **Seraphine Ashford** | Banner cavalry command. |
-| **Hadrik Stonehand** | Master Armorer and Warden Commander of Frostgate; craft and equipment serviceability are distinct from mine management. |
-| **Ser Tristan Valehart** | Keeper of the Stables; horse health, tack, fatigue and mounted instruction. |
-| **Master Edran Thalen** | Academy headmaster and examiner; not a field commander or substitute for Banner command. |
+| **Odran Voss** | Intelligence and verification. |
+| **Kael Draven** | Personal champion and assault command. |
+| **Torren Reed** | Scouts and advance reconnaissance. |
+| **Harlan Wycliffe** | Quartermaster, stores, and movement. |
 
-The Black Warrant is authority over a designated existential enemy under its established limits. It does not give Eldar command of Garam's Imperial Army or the High Throne's forces.
-
-## Household, courts, civic and regional figures
-
-- **Master Garran Holt** — Castellan of Blackthorne Keep and Chief Steward; coordinates access, staff, guests, domestic operations and repairs.
-- **Mistress Ysabet Marlowe** — Lord Treasurer; audits expenditure, payroll, procurement and accounts without taking physical custody of stores.
-- **Mistress Elowen** — Chief Physician and Keeper of Life; medical care, triage, infirmary and recovery remain distinct from household medicine and military command.
-- **Halric Sorne** — First Justiciar; judicial independence and lawful review, not automatic validation of the sovereign's preferred answer.
-- **Aveline Dorr** — Speaker of the Seven Hearths; community mandate, customary rights and local representation.
-- **Dorrik Vask** — Ironvein Master; industrial work, labour, materials and mine safety.
-- **Mara Venn — The Grain Measure** — Redmill Market weights clerk; separates declared, received and independently weighed grain.
-- **Rellan Quist — The Lantern Broker** — Independent freight intermediary; carriers, warehouses, payment and lawful route access.
-- **Savin Merrow — The Roadside Annalist** — Independent witness collector; testimony remains attributed and provenance-bound, not automatic proof.
-- **Deren Kaust — The Muster Steward** — Grey Pennon's senior contract and muster officer under company commander Berric Kest; he verifies and recommends but cannot accept a contract in Berric's place.
-- **Korvin Varga — The Frost-Ledger** — Delegated operational steward of the lawful Deep Reach service under Eldar's authority.
-- **Kerran Vale — The Iron Writ** — Chief Registrar and Custody Examiner for the Independent Commission of Martial Records.
-
-## Valedorn's royal household, claimants and political operators
-
-The royal and claimant cast includes **King Aldric III**, **Queen Isolde Valemont**, **Prince Edric Aldricson**, **Queen Dowager Elenora**, **Duke Roderic Vael**, **Lady Maerwynn Solmere**, **High Justiciar Edwyn Marr**, **Master Corvin Hale**, **Captain Maeron Dusk**, **Lord Chamberlain Othric Pell** and **Lady Mirena Vaust**.
-
-Their family positions are distinct: Isolde is Aldric's daughter; Elenora is Aldric's widow and Edric's mother; Marielle was Aldric's earlier wife and Isolde's mother. **Master Corvin Hale** is the King's Last Physician, not a Domain medical officer. Aldric's personal crimson letter and general testamentary papers follow separate custody paths.
-
-The wider ruling and strategic cast includes **King Rovan III**, **Emperor Darius Varkhan**, **Great Khan Arslan Temur**, **Empress Yseld Avarenne**, **Empress Talia Ordel**, **Sea-Empress Ysra Hald**, **Empress Maelin Thornhart**, **Grand Duke Othmar**, **Pontiff-King Aurelian IX**, **Cedric Ashbourne**, **Valric Thornwall**, **Elsbeth of Goldmere**, **Oswin Ironholt**, **Magister Lysa Quill**, **Voivode Dragomir Vuković**, **Veyra Sorn**, **Severic Nhal** and **Marshal Severan Korr**.
-
-The [Garamov Domain Priority Audit](./docs/GARAMOV_DOMAIN_PRIORITY_AUDIT.md) explains the most consequential figures, underappreciated characters, the preferred central ensemble, the highest-value locations and continuity boundaries. Its latest linked companion, [Volume XXXIX — The Crowns at the Threshold](./manuscript/character-development/expanded-journeys/39-the-crowns-at-the-threshold.md), extends those relationships into five conditional wider-crown story chains. The [Household Administration](./docs/GARAMOV_HOUSEHOLD_ADMINISTRATION.md) and [Court Presence Hierarchy](./docs/COURT_PRESENCE_HIERARCHY.md) keep civil, judicial, military, household, medical and intelligence offices separate.
-
-## The Seven Challengers and the martial record
-
-The seven realm champions are **Torvan Keld** (Garam), **Mahir Qadren** (Ashen), **Khasar Tegin** (Eastern Steppe), **Dame Caelia Varden** (Avarra), **Dain Orrow** (Ordel), **Haakon Greywake** (Skeld) and **Garran Veld** (Thornwald). They are individual characters with different training, histories and constraints—not mandatory tournament opponents.
-
-The Independent Commission of Martial Records published **The Greatest 11 Duelists in the World**. Its recorded order is Eldar, Toğrul, Kael, Mahir, Garrick, Torvan, Caelia, Garran, Haakon, Khasar and Dain. The Commission's comparison is a formal published assessment, not proof that every pair fought a head-to-head duel or that the campaign must stage a tournament. Kerran Vale's custody role and High Justiciar Edwyn Marr's legal registration do not turn the ranking into a universal law of combat.
+The Black Warrant is extraordinary authority over the Banner against a designated existential enemy. It is not a legal instrument that gives Eldar command of Garam's conventional army or the High Throne's forces.
 
 ---
 
-# Factions, conflicts and the campaign's open future
+# The cast, houses and factions
 
-## Principal factions and institutions
+The story contains rulers, claimants, electors, generals, household officers, clerics, merchants, guild leaders, frontier officials, military champions, insurgents, and covert political actors. Their dossiers are catalogued in the 1,015-card extended library and the interactive archive.
 
-- **House Garamov and the Domain institutions:** hereditary stewardship under the Compact, the Seven Hearths, the High Court, local courts, civil offices and public registers.
-- **The Black Banner:** Eldar's independent oath-bound military brotherhood.
-- **The Garam Imperial Crown and Army:** King Rovan III's conventional realm and force, separate from the Domain and Banner.
-- **The Ashen Empire:** Darius Varkhan's modern imperial state; not the same organization as the ancient Severed Legions.
-- **The Veiled Court:** compartmentalized covert network using intermediaries, money, compromised records and information.
-- **The People's Rising:** fragmented movement shaped by hunger, debt, harvest failure, local abuses and political anger; not a single perfectly coordinated army.
-- **The Church of the First Light:** religious and constitutional institution with an Elector office.
-- **The Marcher League:** association of free towns with mutual-defence obligations and internal political disagreement.
-- **Grey Pennon:** independent contract company with no fixed standing strength; each deployment requires verified muster, lawful route, provisions, payment and Berric Kest's approval.
-- **The Deep Reach:** delegated subsurface works and logistics service; not a criminal syndicate or independent polity.
+## House Garamov and its household
 
-## Established pre-campaign military history
-
-The historical record includes the old northern incidents associated with the Severed Legions, the Battle of Three Lanterns, Widow's Notch, Greybridge, the Red Thaw of Frostgate, the River Marches flood and other documented conflicts. Historical shorthand, regional crises and individual operations are not automatically new formal interstate wars.
-
-### The Red Thaw of Frostgate — age twenty-five
-
-The **Red Thaw of Frostgate**, formally **The War of the Broken Compact**, is a completed historical event after Widow's Notch and before Eldar's age-twenty-six winter-crossing mistake.
-
-An unnamed former King of Garam led a 14,000-person coalition of allied Lesser Crown contingents and contracted formations. Its vanguard committed atrocities at Whitebarrow and Gatewatch and destroyed Whitebarrow's communal winter granary. The former King was no longer reigning; **King Rovan III was already King before Eldar's age-twenty meeting and remains King on Campaign Day 1**. Rovan III did not order the invasion or the atrocities.
-
-The provisional military ledger reconciles 14,000 coalition personnel as 5,200 estimated dead and 8,800 surrendered. The Black Banner deployed 650 from its existing 1,000 sworn: 34 killed and 71 wounded. The Domain contributed 400 existing defenders—270 Wardens / boundary personnel and 130 existing fort-garrison personnel. Toğrul served as Eldar's household champion, outside Banner and Domain-force totals. Civilian casualty totals remain unspecified. The event is historical and cannot be redeclared as a Day 1 war.
-
-Read [Eldar's age-anchored biography](./docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md), [combat and duel evidence dossier](./docs/ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md) and [wars and campaigns register](./docs/GARAMOV_WARS_AND_CAMPAIGNS_REGISTER.md).
-
-## Four registered playable war theatres
-
-| War | Cause and strategic shape |
+| Character | Place in the story |
 |---|---|
-| **The War of the Black Stair** | Formal Ashen imperial invasion and siege campaign. It tests the Domain's passes, forts, roads, granaries, manpower and the legal Compact. |
-| **The War of the Crown and the Compact** | Duke Roderic Vael's armed claimant campaign. It remains distinct from a declaration of war against all Valedorn. |
-| **The War of the Four Ledgers** | Convoy, blockade and commercial crisis involving Ordel, Skeld, Goldmere and the Domain's grain reserve. |
-| **The War of the Northern Pastures** | Steppe border war involving grazing corridors, pasture, seasonal movement and water rights. |
+| **Eldar Garamov** | Sovereign Grand Duke, player character, and commander of the Black Banner. |
+| **Grand Duchess Aliya Jamiyeva** | Eldar's established wife; independent civil authority under the Standing Regency Writ. |
+| **Lady Serella Garamov** | Eldar's elder sister, dynastic register keeper, and senior family adviser. |
+| **Toğrul Garamov — The Black Thorn** | Eldar's younger full brother; the household's front-line personal champion, with exclusive 100/100 loyalty to Eldar and no command or Black Banner membership. |
+| **Lord Cassian Garamov** | Eldar's cousin, publicly within the household, privately compromised by the Veiled Court. |
+| **Cedric Ravenshield** | Captain-General of the Black Banner and military continuity custodian under defined conditions. |
+| **Mortuus** | Eldar's great black destrier. |
+| **Vargan** | Eldar's massive scarred black wolf. |
 
-These theatres are structured for campaign play. Their battles, deaths, occupations, political recognition, territorial transfers and peace terms are not pre-decided by this README. Outcomes must emerge from the campaign systems and the player's actions.
+Aliya is not an unresolved engagement or a replaceable courtship target. Eldar and Aliya are already married. Their relationship has its own history, trust, disagreements, private scenes, responsibilities, and consequences.
 
-## Domain institutional stories integrated into gameplay
+## The five claimants and the Valedorn court
 
-The Garamov Domain audit has been translated into persistent, branch-dependent campaign play rather than remaining a list of ideas. Merged integrations include:
+The royal family and claimants include Queen Isolde Valemont, Prince Edric Aldricson, Queen Dowager Elenora, Duke Roderic Vael, Lady Maerwynn Solmere, High Justiciar Edwyn Marr, Master Corvin Hale, Captain Maeron Dusk, Lord Chamberlain Othric Pell, and intelligence chief Lady Mirena Vaust.
 
-- **Whitebarrow restitution and tax separation:** lawful compensation, community representation and the separation of historical responsibility from ordinary Domain taxation.
-- **Frost-Ledger Closure and Five Measures audit:** subsurface access, safe work, external route denial and auditable records.
-- **Frontier watch verification:** observation, relay, corroboration and the difference between a missing report and an incursion.
-- **Courier and access compartmentalization:** keys, sealed packets, custody, routing and source protection.
-- **Dynastic register and household boundaries:** family status, succession records and the difference between acknowledgement and legal inheritance.
-- **Regency and command continuity drills:** Aliya's civil Writ and Cedric's military continuity charter remain separate.
-- **Banner readiness and the Returning Line:** training, muster, readiness, recovery and accountability without changing the 1,000-sworn establishment.
-- **Academy qualification:** twelve separate combat thresholds, conduct review, oath and authenticated vacancy.
-- **Ironvein armour and Greybridge winter grain:** material serviceability, receipts, stores, road capacity and delivery.
-- **Mara's market measures, Rellan's freight bond, Savin's testimony provenance and Deren's Grey Pennon muster:** civilian and contracted actors gain meaningful consequences without being promoted into offices they do not hold.
-- **Garran's Keep access, Elowen's clinical recovery, estate / road / crossing maintenance, Deep Reach Five Measures safe work and Widow's Wall inspection:** ordinary institutional work becomes a source of consequential story.
+Important genealogical distinctions are preserved:
 
-The current event registry reconciles to **626 total events, 598 authored expansions, 1,878 choices, 58 authored arcs and 62 three-stage chains**. Nineteen arcs remain Domain-focused; five additional Volume XXXIX arcs connect the preferred seven-character Garamov ensemble and the wider cast. The nine Volume XXXVIII Domain arcs add 27 event stages and 81 branch choices; the five wider-crown arcs add 15 stages and 45 choices. Outcomes remain conditional on prerequisites, player choices, evidence and campaign state.
+- **Isolde is Aldric III's daughter**, not his widow.
+- **Elenora is Aldric III's widow** and Edric's mother.
+- **Marielle was Aldric's earlier wife** and Isolde's mother.
+
+These family relationships matter to the succession arguments and must not be collapsed into one convenient genealogy.
+
+## The wider political and military cast
+
+The principal rulers include King Rovan III, Emperor Darius Varkhan, Great Khan Arslan Temur, Empress Yseld Avarenne, Empress Talia Ordel, Sea-Empress Ysra Hald, and Empress Maelin Thornhart.
+
+Other central figures include Grand Duke Othmar of Veyrmark, Pontiff-King Aurelian IX, Lord Paramount Cedric Ashbourne, Marquess Valric Thornwall, Countess Elsbeth of Goldmere, Lord Oswin Ironholt, Magister Lysa Quill, Voivode Dragomir Vuković, Baroness Mirelle Ashcombe, Veyra Sorn, Master Severic Nhal, and Marshal Severan Korr.
+
+## Independent civic and operational cast
+
+The approved independent cast adds four non-noble professionals whose influence comes from evidence, trade, testimony and accountable military work:
+
+- **Mara Venn — The Grain Measure:** Common-born Redmill Market weights clerk who organizes specific civilian petitions and keeps declared, received and independently weighed grain quantities separate. She is not an elected official or leader of the People's Rising.
+- **Rellan Quist — The Lantern Broker:** Independent Blackfen freight intermediary whose network depends on carriers, warehouses, payments and lawful route access. He is not a Veiled Court agent or tollmaster.
+- **Savin Merrow — The Roadside Annalist:** Independent Ordel witness collector who preserves attributed testimony, source provenance and unresolved contradictions. His records are not automatic proof.
+- **Deren Kaust — The Muster Steward:** Grey Pennon's senior contract and muster officer and second-in-command under **Berric Kest**, who remains the company's commander and final contract authority. Deren verifies and recommends; he cannot accept or activate a contract in Berric's place.
+
+**Grey Pennon canon:** The company has no fixed standing strength. Each deployment requires a dated, verified muster. A recommendation or conditional offer is not an active contract; Berric's approval and verified route, provisions and payment terms are required before deployment. Grey Pennon remains separate from the Marcher standing forces, all imperial armies and the Black Banner.
+
+## The Seven Challengers
+
+| Champion | Empire | Distinctive identity |
+|---|---|---|
+| **Torvan Keld** | Garam | A northern champion remembered for duty and a costly rescue in winter. |
+| **Mahir Qadren** | Ashen | A champion shaped by the Ashen Empire's traditions and military discipline. |
+| **Khasar Tegin** | Eastern Steppe | A steppe champion whose skill belongs to open-country warfare and clan traditions. |
+| **Dame Caelia Varden** | Avarran | A highland knight associated with the mountain pass tradition. |
+| **Dain Orrow** | Ordel | A riverland champion shaped by the realities of crossings and regional service. |
+| **Haakon Greywake** | Skeld | A maritime champion whose world is the coast, sea, and shipboard combat. |
+| **Garran Veld** | Thornwald | A forest and heavy-infantry champion of Thornwald. |
+
+They are individual characters, not mandatory opponents in a tournament. Their abilities, histories, loyalties, and limitations should remain distinct.
+
+## Factions and organizations
+
+- **The Black Banner:** Eldar's independent military brotherhood.
+- **The Veiled Court:** A compartmentalized covert network using intermediaries, money, compromised records, and information.
+- **The People's Rising:** A fragmented insurgent movement shaped by hunger, debt, local abuses, and political anger.
+- **The Church of the First Light:** A religious institution whose authority matters to the continental order and the Electorate.
+- **The Marcher League:** A defensive association of free towns with shared obligations and internal disagreements.
+- **The Imperial Crowns and their courts:** Seven distinct ruling systems with competing agendas.
+- **The guilds, banks, merchant factors, and transport interests:** Economic actors whose decisions can affect troop movement, food, repairs, and political leverage.
+
+The archive contains additional noble houses, clans, religious orders, trade institutions, military offices, local leaders, and supporting characters. It distinguishes confirmed family relationships from inferred or unresolved surname connections.
 
 ---
 
-# The playable strategy RPG
+# What is unresolved when the game begins
 
-## World map, geographic scale and routes
+The opening is deliberately a moment of uncertainty, not a completed political settlement.
 
-Two synchronized mapping experiences share the canonical **16,384 × 8,192** coordinate plane:
+| Question | Position at Campaign Day 1 |
+|---|---|
+| **Who will hold the High Throne?** | Unresolved. Five principal claims exist; four Electors must formally recognize a High Sovereign. |
+| **Why did Aldric III die?** | The King's illness is real, but irregularities in the final hours have not been conclusively explained. |
+| **What is in the crimson-sealed letter?** | It has been dispatched for Eldar, but Eldar has not received it. |
+| **What did Aldric discover about the Seven Seals?** | Unresolved. Records, physical sites, and conflicting accounts require investigation. |
+| **What remains of Vhalzareth’s Severed Legions?** | Their historical existence and earlier incursions are supported by evidence; their current strength, command, and intentions are not established. |
+| **What will Cassian do?** | His compromise with the Veiled Court exists, but its full extent and consequences have not been exposed to the household. |
+| **What becomes of the People's Rising?** | Its factions and grievances are developing. It may grow, fracture, negotiate, or radicalize. |
+| **Will the Treaty of Blackthorne exist?** | It is a proposed political possibility, not an already signed agreement. |
+| **Will Eldar seek the High Throne?** | Entirely player-directed. No coronation or refusal is predetermined. |
 
-1. **The reader-facing World Atlas** uses interactive SVG political boundaries, terrain and route layers over locally hosted relief artwork.
-2. **The campaign map** uses Canvas 2D cartography and live simulation state for location selection, travel, parties, terrain, military movement and political control.
+Central event cards in the extended archive include the Great Gathering of Crowns, the Great Flood of the River Marches, the Winter of Broken Granaries, the Severed Legions’ First Invasion, the Treaty of Blackthorne, and the Fallen Crown. They provide grounded story frameworks, not automatic outcomes; the Treaty is classified as a Political Event. The campaign should only advance them when their triggers, evidence, and consequences make sense.
 
-| Map / world element | Implemented reference |
+---
+
+# The world map and geographic scale
+
+The project contains two synchronized mapping experiences sharing the same `16,384 × 8,192` canonical coordinate plane:
+
+1. **The unified reader-facing World Atlas** (`black_warrant_fandom_ultimate.html#worldmap`), layering the baked Blender relief plates beneath interactive SVG polity boundaries, all **18** Catmull-Rom continental watersheds, **120** canonical seats, **190** canonical routes, **1,025** Story Card references, and direct `?focus=<seat>` links into the live campaign.
+2. **The game world map** (`game.html`), a high-resolution Canvas2D simulation surface with 3-tier road cartography, glacial northern sea-lochs, parchment copperplate optics, and **17** architectural miniatures.
+
+<div align="center">
+  <img src="./assets/art/locations/valedorn.webp" alt="Valedorn, the High Capital" width="32%">
+  <img src="./assets/art/locations/garamov-domain.webp" alt="The Garamov Domain" width="32%">
+  <img src="./assets/art/locations/blackthorne-keep.webp" alt="Blackthorne Keep" width="32%">
+</div>
+
+## Game-world dimensions and registry
+
+| Element | Implemented reference |
 |---|---:|
-| World plane | 16,384 × 8,192 coordinate units |
-| Spatial chunks | 512 × 512; 32 × 16 = 512 chunks |
-| Typed world-location records | 24,000 |
-| Navigable graph sites | 1,080: 120 canonical core nodes plus 960 deterministic regional sites |
-| Continental corridor records | 2,110, built around 190 core canonical corridors |
-| Continental watersheds | 18 |
-| Political entities | 13 |
-| Regions / counties | 68 / 420 |
-| Terrain classes | 10 |
-| Skeld archipelago | 38 islands |
-| Story Cards indexed | 1,025 |
+| World plane | **16,384 × 8,192** coordinate units |
+| Spatial chunk size | **512 × 512** |
+| Spatial partition | **32 × 16 = 512 chunks** |
+| Typed world-location records | **24,000** |
+| Navigable strategic & regional locations | **1,080** (`120` canonical seats + `960` generated regional sites; `0` generated inside Garamov Domain) |
+| Typed corridor records | **2,110** continental links (`190` core canonical corridors across 3 visual road tiers) |
+| Continental watersheds | **18** smooth Catmull-Rom meandering rivers (`64–96` points each) |
+| Architectural 2D miniatures | **17** baked isometric sprites (`assets/sprites/architectural/`) |
+| Registered political entities | **13** (`68` regions · `420` counties) |
+| Story Cards indexed | **1,025** (`10` core + `1,015` extended) |
+| Terrain classes | **10** |
+| Skeld archipelago | **38 islands** |
 
-The 24,000 typed records are not 24,000 named cities. They describe compact spatial terrain, elevation, polity and chunk information. The navigable A* graph contains strategic seats and regional sites. The Garamov Domain's surveyed geography is protected: generated sites are not inserted into its fixed survey.
+The **24,000** typed world records are not 24,000 named cities—they pack spatial terrain, elevation, polity, and chunk occupancy across the 16,384 × 8,192 world surface into compact `TypedArray` buffers. Over that continental field sits the navigable A* graph of **1,080** settlements and holdings (`120` illustrated canonical core seats plus `960` deterministic outer-realm regional sites—explicitly keeping `0` generated sites inside Eldar Garamov's surveyed `18,240 km²` Garamov Domain) linked by **2,110** road, river, pass, and maritime corridors (built atop the **190** core canonical corridors) and traversed by **18** subdivided meandering watersheds.
 
-Terrain classes include tundra, alpine peaks, highland passes, fertile plains, marsh causeways, ancient forest, river valleys, open steppe, coastal sea and ruined wastes. Rivers, mountain ridges, marshes, island chains, roads and weighted corridors influence travel and strategy.
+The world generator uses a deterministic seed and a terrain heightfield. Its terrain vocabulary includes tundra, alpine peaks, highland passes, fertile plains, marsh causeways, ancient forest, river valleys, open steppe, coastal sea, and ruined wastes.
 
-Open the [interactive World Atlas](./black_warrant_fandom_ultimate.html#worldmap), the [Seven Empires Atlas](./WORLD_ATLAS_SEVEN_EMPIRES.md), the [Domain survey plate](./assets/maps/garamov-domain-survey.svg), the [world-scale manifest](./game/world-scale-manifest.js), the [world gazetteer](./game/world-gazetteer.js) and the [province graph](./game/province-graph.js).
+## Major routes
 
-## Campaign interfaces and strategy
+| Route | Working itinerary | Strategic importance |
+|---|---|---|
+| **Northern Crown Corridor** | Rimegard → the sovereign north → Blackthorne Keep → Valedorn → Blackfen → Goldmere | Connects the Garam authority, House Garamov, the High Capital, the marsh crossing, and the grain heartland. |
+| **Ashen Southern Supply Road** | Aurevannis → Ironvale → imperial depots → Blackfen → Goldmere | Connects the modern Ashen Empire's industrial output and supply infrastructure to the southern approaches. |
+| **Avarran Passchain** | Falcrest and the guarded high passes | Makes access dependent on engineering, garrisons, weather, and mountain conditions. |
+| **Skeld Maritime Approaches** | Kraken's Reach and the island/coastal routes | Makes harbour repair, navigation, cargo, customs, and sea control strategically relevant. |
+| **Blackfen Causeway** | The marsh crossing and its fortified approaches | A regional bottleneck where river conditions, bridge integrity, and local jurisdiction matter. |
 
-The campaign includes the world map, sovereign and settlement panels, court presence, character dossiers, political and diplomatic tools, economic and treasury records, military and logistics interfaces, campaign Chronicle, map overlays, statecraft drawers, tactical battlefield and save / load flows. Interface availability is driven by location, character presence, authority, campaign state and evidence access.
+The Atlas distinguishes a proposed continental adjacency from a measured boundary. Most long-distance political lines and routes are cartographic working references. The Garamov Domain's local survey is the notable exception: its perimeter is fixed and documented. Veyrmark's exact adjoining borders remain unresolved. Neither an illustrated route nor a visible road creates automatic passage rights.
 
-The player's strategic choices operate across interconnected systems:
+## Important strategic locations
 
-- **Governance and law:** petitions, courts, appointments, local authority, the Compact, access permits and lawful orders.
-- **Politics and diplomacy:** claimants, Electors, rulers, treaties, negotiations, alliances, rivalries and faction objectives.
-- **Territorial warfare:** mobilization, travel, sieges, battles, occupation, garrisons, peace terms and lawful ownership transitions.
-- **Economy and population:** treasury, taxes, wages, harvests, stock, trade, markets, mines, industry, construction and household operations.
-- **Logistics:** food, water, fodder, pack animals, pay, fatigue, injury, medical support, transport, road capacity, weather and recovery.
-- **Information:** scouts, reports, witnesses, letters, archives, couriers, custody, provenance, secrecy and delayed communication.
-- **Family and relationships:** household life, marriage, consent, succession, personal agency, memory and long-term consequences.
+- **Blackthorne Keep:** Ancestral seat of House Garamov, sovereign residence, and military headquarters.
+- **Blackthorne Ward:** The seat-town below the Keep; not the same location as the fortress.
+- **Frostgate Citadel:** The principal authorized mountain entrance to the Domain.
+- **Frostgate Outer Hall:** The external meeting place for authorized envoys.
+- **Frostgate Exchange Yard:** The external commercial transfer point.
+- **Widow's Notch Sealfort:** Fortification associated with the condemned 19 km track and the earlier Banner battle.
+- **Greybridge:** A vital crossing for supplies and movement.
+- **Blackfen:** A marsh causeway and fortified crossing with local baronial interests.
+- **Goldmere:** A grain-producing region whose harvest and storage affect the wider conflict.
+- **Ironvale:** A mining and foundry centre where fuel, labour, and transport constrain production.
+- **Valedorn:** The High Capital and seat of the High Throne.
+- **Aurevannis:** Capital of the modern Ashen Empire.
+- **Ordu-Tengir:** The Steppe's seasonal imperial assembly seat.
+- **Falcrest:** The Avarran High Seat.
+- **Tiravel:** Ordel's river capital.
+- **Kraken's Reach:** Skeld's maritime capital and safe harbour.
+- **Thornhall:** The capital of Thornwald.
+- **Silvercross:** The sovereign seat of Veyrmark.
+- **Lumenhold:** The theocratic capital of the Pontiff-King.
+- **Hollow Crown Citadel:** Vhalzareth's remote ancient stronghold.
+
+[Open the interactive World Atlas](./black_warrant_fandom_ultimate.html#worldmap) · [Read the Atlas reference](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [View the Domain survey](./assets/maps/garamov-domain-survey.svg)
+
+---
+
+# The playable 2D strategy RPG
+
+<div align="center">
+  <img src="./assets/battlefields/blackfen-bridge.webp" alt="Blackfen Bridge tactical battlefield" width="48%">
+  <img src="./assets/battlefields/frostgate-pass.webp" alt="Frostgate Pass tactical battlefield" width="48%">
+</div>
+
+The campaign is a pure-2D overland strategy RPG with a literary political roleplaying layer. It uses Canvas2D for the world map and tactical table; it does not require WebGL or 3D rendering.
+
+The campaign combines:
+
+- An overland world map with settlements, terrain, routes, parties, and political boundaries.
+- A decoupled rendering loop and discrete simulation ticks.
+- A settlement and household interface for the player's sovereign domain.
+- Interactive three-column parley and roleplaying scenes.
+- A pure-2D tactical war table with formations and terrain-specific battlefields.
+- Political, military, and economic decisions whose effects persist in the simulation.
+- A character mastery and trait progression system.
+- Dynasty, marriage-contract, and royal-wedding systems with strict canon and consent guardrails.
+- Campaign events, chronicle entries, autosaves, and portable save files.
+
+## Main campaign interfaces
+
+| Interface | Purpose |
+|---|---|
+| **World Map** | Travel, inspect settlements, follow routes, observe parties, and manage the strategic situation. |
+| **Settlement Hub** | Review the sovereign domain, household, stores, local institutions, and civic administration. |
+| **Parley Stage** | Speak with rulers, officers, companions, and other characters; use evidence and roleplay stances. |
+| **War Council** | Consult multiple advisers on a shared strategic question. |
+| **Tactical War Table** | Resolve engagements through formations, terrain, range, and battlefield objectives. |
+| **Mastery Matrix** | Search and unlock the 1,000-node progression system. |
+| **Story Card Browser** | Search and filter the 1,015 extended cards alongside the 10 core cards. |
+| **Dynasty and Court** | Manage established household relationships, lawful contracts, and court events. |
+| **Chronicle** | Preserve campaign developments and historical context. |
+| **Save / Load** | Continue from IndexedDB autosaves or portable JSON saves. |
 
 ## Tactical battlefield
 
-Tactical battles are a 2D battlefield layer connected to the wider campaign. Terrain, formations, orders, equipment, fatigue, casualties and battlefield outcomes must reconcile with the strategic state. Winning a tactical encounter does not automatically settle a war, transfer a province, grant legal title or resolve a claimant's legitimacy.
+The tactical war table is a dedicated Canvas2D battlefield, not a generic text-only combat result. It uses a 1,600 × 1,000 battlefield canvas with a 40 × 25 internal tactical grid. The grid supports movement and formation calculations while the visual presentation remains a painted 2D environment.
 
-The project maintains battlefield environments for locations such as Blackfen Bridge, Frostgate Pass, Valedorn Field and a walled siege. The tactical scene is one stage in the campaign's causal chain, not a detached minigame.
+Available scenario environments include:
 
-## The Living Realm and simulation clock
+- **Blackfen Bridge:** River, marsh, bridge approaches, and twin watchtowers.
+- **Frostgate Pass:** Alpine terrain, scree, snow, and narrow defensive approaches.
+- **Valedorn Field:** Open ground with meadows and woodland features.
+- **Walled Siege:** Fortified walls, towers, trenches, and breachable gate approaches.
 
-The world advances through defined hourly, daily, weekly, monthly and yearly pulses. The Living Realm processes autonomous characters, factions, settlements and institutions, while the visual rendering loop remains decoupled from simulation time.
-
-Physical movement and message delivery matter. Couriers travel across routes and conditions; reports are not instantly shared continent-wide. Characters only act on information they have received through a plausible channel. A report can be delayed, lost, contradicted, misattributed or unverified. Missing evidence remains missing evidence.
-
-## War, occupation and political consequence
-
-Territorial warfare is designed as a lifecycle:
-
-1. A force must be lawfully mobilized, supplied and moved along valid routes.
-2. A siege or field battle resolves through the tactical and campaign systems.
-3. Victory changes the immediate military situation; it does not alone settle legal ownership.
-4. Occupation, local administration, garrison requirements and resistance have to be handled.
-5. War resolution proceeds through the appropriate political, diplomatic or treaty process.
-6. Recognized territorial changes and their consequences must persist in province ownership, maps, faction relations, logistics and later events.
-
-This protects the central strategic promise: consequences should propagate rather than disappear when the player closes a battle screen or reloads a save.
-
-## Economy, logistics and material limits
-
-The economy tracks finite treasury, stock, harvest, labour, industry, trade and public obligations. A booked sum is not physical stock. A promised cargo is not a delivered cargo. A road repair is not a guarantee of safe passage. Mobilizing reservists removes labour from farms, mines and workshops. Roads and stores can become bottlenecks. Every army consumes supplies and time.
-
-Civilian landholding, customary pasture, leases, village rights and appeal procedures are protected. The Domain does not acquire serfdom through an unrelated feature or treat its population as an unlimited resource pool.
-
-## NPCs, dialogue, memory and AI
-
-Characters have distinct profiles, motivations, relationships, memories, schedules, knowledge boundaries and decision-making. Relationships are directed: one character's trust, fear or loyalty is not automatically mirrored by another. NPCs may disagree with Eldar, refuse requests, withhold information, pursue independent aims or change their position after consequences.
-
-The dialogue and roleplay systems support parley, evidence presentation, conversation stances, memory and character-specific responses. The optional language-model adviser may propose structured actions, but it cannot bypass actor authority, command permissions, allowed commands or live preconditions. Offline play remains available without a hosted model.
-
-## Mastery, Academy and dynasty
-
-The game maintains a 1,000-node mastery framework and action-earned development. The Academy's separate twelve-skill, 91/100-per-skill Banner qualification rule is an institutional eligibility threshold, not a substitute for the sovereign mastery system.
-
-Dynasty and court systems track established relationships, household presence, marriage stages, consent and succession. A proposal is not a marriage; affection is not consent; acknowledgement is not automatic legitimization; a court document cannot silently change the heir order. Save persistence carries relevant state forward.
-
-## Saves and the World Chronicle
-
-Campaign state is serialized and preserved through the established save / load path. New systems hydrate older saves through their defined compatibility handling; they do not silently reset established history. World events, reports, choices, campaign milestones and outcomes are recorded in the Chronicle. The Chronicle is a record of what the campaign has actually established, not an omniscient narrator that fills gaps with guesses.
+Formations include Close Order, Shieldwall, Loose Order, and Square. Each changes movement and combat characteristics. Terrain, fatigue, supply, range, formation, and battlefield position affect the result. Tactical aftermath is passed back into the campaign systems so that casualties, injuries, equipment, and logistics matter after the battle.
 
 ---
 
-# Story Cards, canon and source authority
+# Simulation systems
 
-The structured lore system contains **10 core Story Cards** and **1,015 extended Story Cards**, indexed together as **1,025 records**. The core cards supply concise canonical anchors; extended cards carry deeper setting, character, faction, institution, location and event material.
+The game is designed around connected deterministic systems. The world does not stop existing between dialogue scenes: time, economy, movement, political posture, and NPC decisions continue through the simulation.
 
-Primary structured sources:
+## The Living Realm
 
-- [Core canon and world data](./game/canon-data.js).
-- [Extended Story Card archive](./adventure-USN2mtkSgpdm-story-cards-548.json).
-- [Story Card bridge](./game/story-card-bridge.js) — indexing, retrieval and chunking.
-- [Political registry](./game/political-registry.js) — houses, dynasties, lineages, institutions and political records.
-- [Eldar sovereign canon](./game/eldar-sovereign-canon.js) — Eldar's attributes, chronology, identity and invariant.
-- [Chronicle book](./game/chronicle-book.js) — in-game chapters, characters, milestones and landmarks.
+The Living Realm is the simulation spine. Its daily pipeline coordinates:
+
+1. **Season and environment:** Seasonal conditions influence the wider simulation.
+2. **Production and trade:** Economic output and commercial movement are updated.
+3. **Military and supply:** Marches, stores, readiness, and logistics are advanced.
+4. **Politics and legitimacy:** Faction posture, stability, and political support change.
+5. **Knowledge and autonomous NPC decisions:** Characters act on what they know, their goals, and their relationships.
+6. **Causal consequences:** Events are linked to their causes, rather than appearing without context.
+7. **Chronicle snapshots:** Important state changes are recorded for later continuity.
+
+The simulation uses directed relationships. A character's view of another is not automatically identical to the other person's view of them. NPC knowledge also has boundaries: a person should not act on a letter, conversation, or event they have not learned about.
+
+## Physical movement and couriers
+
+Travel is based on a weighted route graph with terrain and seasonal costs. Parties move along route edges rather than teleporting between distant locations.
+
+The simulation includes several autonomous party categories:
+
+- Imperial army columns.
+- Trade caravans.
+- Diplomatic couriers.
+- Domain border patrols.
+- Frontier scouts and raiders.
+
+The courier system is important to the opening. News of Aldric's death and invitations to political gatherings travel through the world as physical messages, with a reference propagation rate of approximately **55 km per day** in the route simulation. A letter is not known to Eldar simply because the player or the reader has seen it in the novel.
+
+The route graph includes the Northern Crown Corridor, the Ashen Southern Supply Road, the Avarran Passchain, Skeld sea lanes, Blackfen Causeway, and the Domain's roads. A* pathfinding and movement weights account for the route structure. Closed-frontier checks enforce the Garamov entry rule unless a party belongs to the Domain, carries a valid permit, or deliberately violates the law.
+
+## Economy and population
+
+The Domain economy models:
+
+- **36 commodities** and dynamic prices.
+- **10 population strata** and workforce participation.
+- Annual and recurring revenue and expenditure.
+- Construction queues and building orders.
+- Grain imports and store consumption.
+- Agricultural, mining, industrial, transport, and civic activity.
+- The labour cost of mobilizing reservists.
+- Trade-corridor integrity and seasonal cart throughput.
+
+The economy distinguishes cash from food and fuel. A treasury balance cannot automatically turn into available grain, horses, carts, skilled smiths, medicine, or road capacity. A requisition can strengthen an army while weakening the population or production system that supports it.
+
+## Logistics and military readiness
+
+Logistics tracks more than a unit's position. It includes muster time, march speed, baggage capacity, food, fodder, fatigue, winter exposure, equipment wear, and recovery.
+
+The implementation includes:
+
+- Staged Black Banner muster readiness.
+- Separate Domain security and Garam Imperial Army force records.
+- March-speed modifiers for winter and mountain terrain.
+- Baggage overload penalties.
+- Grain and animal-fodder consumption.
+- Resupply from friendly depots and settlements.
+- Extended-march attrition.
+- Equipment repair and wounded recovery.
+- Tactical battle aftermath flowing back into the campaign.
+
+An army that reaches a destination without enough supplies has not solved its operational problem. A winter march, a damaged bridge, an overloaded baggage train, or an isolated garrison can change a campaign's options without automatically deciding the war.
+
+## Political and autonomous faction simulation
+
+The AI director advances autonomous parties and faction postures. Its strategic decision system covers the 13 registered political entities and updates matters such as:
+
+- Imperial and regional military posture.
+- Grain and supply conditions.
+- Passes, sluices, and major infrastructure.
+- Electoral campaigning and political support.
+- Courier, caravan, patrol, and scout movement.
+- Border permissions and unlawful incursions.
+
+A ruler's decision should reflect their own goals, information, resources, obligations, and relationships. Political actors are not a single hive mind and do not all respond identically to Eldar.
+
+## Events and consequences
+
+The authored **Royal Court & Frontier Dilemma Engine** contains **503 distinct canon-grounded dilemmas**: the original 28 campaign cards plus 475 additional authored events across political, military, economic, diplomatic, social, dynastic, and personal domains. The expansion adds **1,425 choice paths** and **17 new three-stage story arcs**, while retaining the four existing authored arcs.
+
+The authored deck is selected through the existing deterministic campaign-day and story-flag path. Follow-up stages require a branch chosen in the preceding stage, and their summaries reflect that recorded decision. Every new choice carries supported simulation effects, a chronicle entry, a directed NPC relationship change, and a persistent personal-consequence record routed through the existing NPC memory system.
+
+The separate condition-driven procedural event ecosystem remains intact and continues to generate recurring campaign developments after one-off authored cards are exhausted. The authored library expands that system rather than replacing it.
+
+---
+
+# NPCs, dialogue and AI
+
+The character system combines established dossiers, individual dialogue profiles, relationship state, episodic memory, current events, and an optional live language-model connection.
+
+## Conversational profiles and memory
+
+The cognitive NPC engine contains **138 registered profiles** (126 canonical characters and 12 regional leaders), of which 136 are full-parley NPCs; **64 autonomous Living Realm agents** take scheduled strategic decisions. Eldar remains the player character, not an NPC parley target. The wider Story Card library contains many more named characters and reference entries; a Story Card does not automatically imply an active autonomous agent.
+
+Each conversational profile can use three memory layers:
+
+| Memory layer | Purpose |
+|---|---|
+| **Short-term conversation buffer** | Retains the most recent eight verbatim exchanges. |
+| **Episodic promise and event ledger** | Tracks promises, deadlines, disputes, evidence, and meaningful events. |
+| **Long-term rolling summary** | Compresses older conversation history periodically while retaining an archive log for retrieval. |
+
+The system can retrieve relevant older memories and match them to a topic. An anti-loop registry helps prevent a resolved discussion from returning as the same conversation without new context.
+
+## Seven-axis relationships
+
+Character relationships are tracked across seven separate dimensions:
+
+- Trust
+- Standing
+- Deterrence
+- Respect
+- Loyalty
+- Affection
+- Resentment
+
+These values are directional and can change through conversations, events, promises, political decisions, and actions. A character can respect Eldar's competence while distrusting his intentions, or remain loyal while resenting a particular decision.
+
+## Character-specific decision-making
+
+The Living Realm maintains NPC traits, voice and register profiles, ranked goals, and utility-based decisions. Active characters can respond to circumstances according to their own priorities and what they know. The wider simulation supports autonomous agents and inter-NPC political relationships in addition to conversations with the player.
+
+The intention is not to make every character agreeable or omniscient. A ruler can refuse; an adviser can disagree; a friend can be disappointed; an official can misunderstand a report; and a rival can act on incomplete or false information.
+
+## Roleplaying and evidence
+
+The three-column parley interface includes five roleplay stances:
+
+1. **Sovereign Law**
+2. **Black Warrant**
+3. **Honour Without Vanity**
+4. **Archive and Evidence**
+5. **Private Candor**
+
+The scene can include companion interjections from Aliya, Cedric, Serella, and Cassian. An evidence table allows the player to present relevant Story Cards during a conversation. The system also supports a multi-NPC War Council in which two to five advisers can be consulted on a single question.
+
+Free-form player messages can be routed through the configured cognitive dialogue service. The response path validates returned payloads and uses the offline dialogue engine when live inference is unavailable or not configured.
+
+## Offline and live operation
+
+The game includes a deterministic offline dialogue fallback. This does not pretend to be a hosted large language model; it is a built-in fallback that allows the game to remain usable without a cloud API or local inference service.
+
+When configured, the local server can proxy supported live AI providers and local OpenAI-compatible endpoints. Provider availability, API credentials, quotas, model names, and service policies are external dependencies and can change. The game does not require a live model merely to open the campaign.
+
+[Read the cognitive dialogue bridge](./game/gemini-bridge.js) · [Read the NPC brain](./game/npc-brain.js) · [Read the Living Realm](./game/living-realm.js)
+
+---
+
+# Mastery, dynasty and relationships
+
+## The 1,000-node Mastery Matrix
+
+Progression is built around practical disciplines rather than supernatural powers.
+
+The matrix contains:
+
+**10 disciplines × 10 specializations × 10 ranks = 1,000 mastery nodes**
+
+It also defines **220 action-earned traits**, organized around grounded archetypes and progression ranks, plus veteran company honours for the Black Banner.
+
+Mastery can improve concrete capabilities such as command, tactical judgement, logistics, administration, diplomacy, legal reasoning, medical practice, reconnaissance, and other campaign disciplines. Its effects are designed to be measurable in the relevant systems; it does not unlock magic.
+
+## Dynasty and court
+
+The dynasty system connects marriage contracts, household life, royal weddings, municipal policy, and High Court law. These features operate under explicit guardrails:
+
+- Romantic and marriage systems are restricted to consenting adults.
+- Underage romance and coercive actions are blocked.
+- Canonical kinship restrictions are enforced.
+- Aliya remains Eldar's established wife and an independent character.
+- Serella and Cassian remain within the Garamov dynastic family.
+- A character's legal title or political status does not erase their consent or agency.
+
+The system includes private scenes with Aliya, campaign letters, contract drafting for eligible adult characters, and court events. Household relationships are part of the story's continuity, not an alternative to the political simulation.
+
+## Save persistence
+
+The campaign supports IndexedDB-based save persistence, rolling autosaves, manual save slots, and portable JSON export/import. A local-storage fallback is available where IndexedDB cannot be used. Save migration and state-invariant checks are part of the simulation architecture.
+
+---
+
+# The archive, chronicle and reader tools
+
+<div align="center">
+  <img src="./assets/art/locations/Valedorn%20%E2%80%94%20The%20High%20Capital%20%C2%B7%20Exterior%20Panorama%20of%20the%20High%20Throne.jpeg" alt="Valedorn, exterior panorama of the High Throne" width="48%">
+  <img src="./assets/art/factions/seven-electors.webp" alt="The Seven Electors" width="48%">
+</div>
+
+The interactive archive is a companion reference to the campaign. It is designed to let a reader move from a person to their house, office, faction, location, legal authority, and historical context without relying on a disconnected list of names.
+
+## What the archive contains
+
+- Searchable character and ruler dossiers.
+- Political institutions, houses, military organizations, and regional factions.
+- Location and strategic-site records.
+- Laws, charters, treaties, customs, and offices.
+- Historical events, campaign events, and unresolved mysteries.
+- Rankings and comparative reference views.
+- Relationship and family navigation.
+- Timeline and chronicle references.
+- Knowledge checks and lore quizzes.
+- Reader notes and export tools.
+- Interactive World Atlas with linked locations and routes.
+
+The archive uses local repository assets and does not need a third-party map API. Character art has local fallbacks so a missing optional image does not have to become a broken remote dependency.
+
+## The 12 interactive reader tools
+
+The archive's strategy desks provide twelve reader-facing tools:
+
+1. Faction war simulator.
+2. Valedorn succession tracker.
+3. Archive-based roster builder.
+4. Turn-by-turn campaign ledger.
+5. Intelligence evidence board.
+6. Logistics calculator.
+7. Siege planner.
+8. Treaty drafter.
+9. Dynastic register.
+10. Lore challenge.
+11. Scenario forge.
+12. Operational planner.
+
+Reader scenario state is saved locally in the browser. These tools complement the campaign; they do not replace its simulation state or turn proposed outcomes into established canon.
+
+## The chronicle inside the game
+
+The game also includes a structured Book I chronicle repository in <code>game/chronicle-book.js</code>. It exposes the six parts, eighteen chapters, dramatis personae, continental gazetteer, surveyed sectors, historical milestones, and strategic landmarks.
+
+Chronicle search can retrieve historical context about a character, location, or player topic for use in NPC dialogue and Story Card lookups. This keeps the novel's history connected to the playable experience.
+
+---
+
+# Story Card architecture and canon sources
+
+The project intentionally separates compact high-priority canon from the extended reference library.
+
+| Source | Contents | Role |
+|---|---|---|
+| [<code>game/canon-data.js</code>](./game/canon-data.js) | **10 Story Cards** | Compact constitutional and continuity canon used by the runtime and archive. |
+| [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | **1,015 extended Story Cards** | Detailed character, location, history, institution, law, survey, military, and event records. |
+| [<code>game/story-card-bridge.js</code>](./game/story-card-bridge.js) | Core and extended card bridge | Indexes the extended library alongside the core cards, with core canon precedence. |
+| [<code>game/chronicle-book.js</code>](./game/chronicle-book.js) | Book I and reference data | Historical narrative, people, places, milestones, and landmarks. |
+| [<code>WORLD_ATLAS_SEVEN_EMPIRES.md</code>](./WORLD_ATLAS_SEVEN_EMPIRES.md) | Political and geographic atlas | Long-form reference for the world and the Garamov survey. |
+| [<code>The_Black_Warrant_The_War_of_the_Crowns.docx</code>](./The_Black_Warrant_The_War_of_the_Crowns.docx) | Pre-game novel manuscript | The complete 18-chapter historical epic and appendices. |
+
+The combined Story Card reference inventory is **1,025 cards**: 10 core cards plus 1,015 extended cards. The extended cards are not all plot events. They include deep reference records across characters, locations, world lore, and substantial political, military, institutional, and historical material. The detailed Domain register includes individual survey pillars, cairn ledgers, map sheets, settlements, roads, crossings, forts, and infrastructure.
+
+The Story Card bridge chunks oversized entries at safe paragraph and sentence boundaries. This allows large dossiers to be retrieved in useful pieces rather than cutting off text arbitrarily.
 
 ## Canon precedence
 
-1. **Binding invariants:** [AGENTS.md](./AGENTS.md) and [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md).
-2. **Authoritative registers:** the World Atlas, biographies, founding and institutional documents, chronology and approved continuity amendments.
-3. **Source manuscripts:** the relevant completed literary chapter or historical narrative.
-4. **Structured runtime records:** canon data, Story Cards, political and character registries.
-5. **Presentation and derivative summaries:** archive pages, UI text, README summaries and generated descriptions.
+When sources appear inconsistent, the setting must be reconciled rather than silently rewritten. The project uses the following practical order:
 
-If two sources disagree, do not silently choose the convenient version. Identify the conflict, trace it to the governing source and update affected surfaces consistently. Implementation is authoritative for what currently works; canon sources are authoritative for fictional facts. A claim marked proposed, inferred, rumoured, disputed, undated or unresolved must remain so until the appropriate evidence or authorial decision changes its status.
+1. Core constitutional and continuity cards.
+2. Applicable detailed Story Cards and their linked records.
+3. The synchronized Atlas, chronicle, and runtime data.
+4. Reader-facing presentation and campaign reports.
 
----
-
-# Visual, audio and 3D asset pipeline
-
-The repository contains original character portraits, settlement and fortress art, faction plates, banners, sprites, battlefield backgrounds, sound, ambience and voice assets. Original artwork is protected by the asset manifest; **never overwrite or delete the 240 original JPG/JPEG artworks** or their manifest records. The library also contains 77 derived WebP variants and supplemental SVG portraits.
-
-The core strategic campaign is built around **HTML5 Canvas 2D and SVG**. The separate visual showcase and authorized 3D surfaces use locally self-hosted WebGL2 / Three.js ESM with a Pure-2D fallback. This does not turn the campaign map into a 3D engine or introduce npm runtime dependencies.
-
-The local asset workflow includes Blender 5.3, 8K Cycles AgX baking, asset manifests and numeric / visual QA. Complex organic, character, fauna, foliage, weapon and hero meshes must not be fabricated from raw Blender primitives alone. Prefer licensed geometry with verified permissions and attribution, then run the sequential local pipeline and inspect its QA report and contact sheet. Paid cloud generation is not the default workflow.
-
-Useful references: [art manifest](./assets/art/manifest.json) · [sprite manifest](./assets/sprites/units/manifest.json) · [visual quality rubric](./docs/VISUAL_QUALITY_RUBRIC.md) · [media pipeline specification](./docs/MEDIA_PIPELINE_SPEC.md) · [local 3D generation](./scripts/generate-local-3d.mjs).
+A proposed frontier, rumour, interpretation, or future event must not silently overwrite a fixed canon fact.
 
 ---
 
-# Install, configuration and verification
+# Visual and audio assets
 
-## Local operation
+The repository includes locally hosted character, location, faction, battlefield, portrait, map, and audio assets.
+
+## Artwork and portraits
+
+<div align="center">
+  <img src="./assets/art/characters/eldar-and-aliya.jpg" alt="Eldar and Aliya" width="32%">
+  <img src="./assets/art/characters/king-aldric-iii.jpg" alt="King Aldric III" width="32%">
+  <img src="./assets/art/characters/queen-isolde-valemont.jpg" alt="Queen Isolde Valemont" width="32%">
+</div>
+
+The organized art manifest (`assets/art/manifest.json`) records **240 original artwork entries** (**108** character and fauna records, **123** location and scene records, and **9** faction records), and tracks **77 derived WebP variants** (58 portrait thumbnails, 11 location WebPs, and 8 faction WebPs) alongside generated SVG portrait files. Across the 120 canonical settlements, **119** have dedicated location plates (`saints_rest` currently uses a fallback scene plate).
+
+Character portraits use a multi-tier local fallback strategy:
+
+1. Dedicated local artwork when an asset is mapped.
+2. A repository-hosted character portrait SVG.
+3. A deterministic heraldic SVG fallback.
+
+The archive is not dependent on a third-party image-generation service at runtime. The artwork represents illustrated interpretations of the setting, not canonical photographic references.
+
+## Location and faction artwork
+
+The location artwork covers strategic seats, forts, ports, industrial settlements, crossings, forests, market towns, and other places. Faction artwork includes the Black Banner, the Seven Electors, the Seven Challengers, the royal household, other claimants, and the Great Gathering.
+
+## Battlefield artwork
+
+The campaign includes dedicated pre-baked 2D battlefield environments for Blackfen Bridge, Frostgate Pass, Valedorn Field, and a walled siege. These backgrounds are used by the tactical war table.
+
+## Audio and voice
+
+The repository includes a baked audio manifest with 20 voice, ambience, and sound-effect assets. The voice narrator can read archive and campaign content, distinguish narration from spoken dialogue, and route speech to configured services.
+
+When a cloud voice service is unavailable or not configured, the browser's native Web Speech API can provide a fallback. Cloud voice providers may require credentials, quotas, and network access.
+
+---
+
+# Install and play
+
+## Requirements
+
+- **Node.js 20 or later** for the local campaign server and project validation commands.
+- A modern desktop browser.
+- Git, or a downloaded copy of the repository.
+- Internet access only for optional cloud AI/voice services and for obtaining the repository; the built-in offline game path does not require a hosted model.
+
+There is no bundler or compile step required to start the game.
+
+## Windows: one-click launch
+
+1. Clone or download the repository.
+2. Confirm Node.js 20+ is installed.
+3. Double-click <code>PLAY_THE_GAME.bat</code>.
+4. The launcher starts the local server and opens the campaign at <code>http://127.0.0.1:3000/game.html</code>.
+
+## Linux and macOS: one-click launch
+
+From the repository root:
+
+~~~bash
+chmod +x ./play-the-game.sh
+./play-the-game.sh
+~~~
+
+The launcher starts the local server and opens the campaign in the browser.
+
+## Manual start
 
 ~~~bash
 npm start
 ~~~
 
-The native Node.js server is **server.mjs**. The campaign can operate with its built-in offline dialogue path. Live AI and cloud voice are optional and may require provider credentials, current provider configuration, quotas and network access.
+Or:
 
-Local model and LAN access are opt-in. The repository defaults are **ALLOW_LOCAL_LLM=0** and **ALLOW_LAN=0**. Do not expose the server to a network unless deliberately configured for a trusted environment. Never commit .env files, private endpoints or API keys.
+~~~bash
+node server.mjs
+~~~
 
-## Verification commands
+Then open:
 
-Run from the repository root with Node.js 20 or later.
+~~~text
+http://127.0.0.1:3000/game.html
+~~~
 
-| Command | What it verifies |
-|---|---|
-| **npm run lint** | JavaScript source lint checks. |
-| **npm run release:check** | Release preflight and repository readiness gates. |
-| **npm test** | The configured standard Node test suite, including simulation, dialogue, campaign, canon integration, saves, maps and visual certification. |
-| **npm run build** | Character-chapter and manuscript-boundary validation, canon validation and the configured standard test suite. It is a validation command, not a bundler build. |
-| **npm run test:multiyear** | Full-campaign, multi-year and causal-ledger tests. |
-| **npm run verify:e2e** | Browser end-to-end verification. |
-| **npm run verify:3d** | 3D asset checks when models or the Blender pipeline are changed. |
-| **npm run validate:character-chapters** | Completed viewpoint-chapter structural checks. |
-| **npm run dialogue:evaluate** | Dialogue evaluation workflow. |
+The local server binds to loopback by default. The launcher creates a local <code>.env</code> file when needed. Review local configuration before changing network exposure or provider settings.
 
-A command is only reported as passed after it has actually been run and returned successfully. A README description, merged pull request or green historical check is not proof that a new local run has passed.
+## Static archive
 
-Key validation sources: [package.json](./package.json) · [world canon validator](./scripts/validate-world-canon.mjs) · [character chapter validator](./scripts/validate-character-chapters.mjs) · [manuscript boundary validator](./scripts/validate-manuscript-boundaries.mjs) · [release preflight](./scripts/release-preflight.mjs) · [Playwright verification](./scripts/verify-playwright.mjs) · [canon workflow](./.github/workflows/validate-world-canon.yml).
+To browse the reference archive without running the campaign server, open <code>index.html</code> or <code>black_warrant_fandom_ultimate.html</code> in a modern browser. Keep the repository's relative asset and script paths intact; moving only the HTML file to a separate directory will break relative links and local assets.
+
+The archive and its custom SVG Atlas do not rely on a third-party map API. GitHub Pages can host the static reader experience and the built-in offline-capable campaign assets.
 
 ---
 
-# Repository guide — fast links
+# AI and voice configuration
 
-## First entry points
+The campaign supports offline use and optional external inference.
 
-| Path | Purpose |
-|---|---|
-| [index.html](./index.html) | Landing page for the project experiences. |
-| [game.html](./game.html) | Playable campaign. |
-| [black_warrant_fandom_ultimate.html](./black_warrant_fandom_ultimate.html) | Searchable world archive and interactive atlas. |
-| [showcase.html](./showcase.html) | Separate visual and 3D showcase. |
-| [server.mjs](./server.mjs) | Local Node.js server and optional provider routes. |
-| [README.md](./README.md) | Project, story, systems and repository guide. |
+| Mode | What it does | Requirements |
+|---|---|---|
+| **Built-in offline dialogue** | Uses the deterministic dialogue fallback and local canon context. | No AI API key. |
+| **Live cloud AI** | Sends a validated conversation request through the local server to a configured supported provider. | Provider endpoint and any required API credentials. |
+| **Local inference** | Connects to a compatible local model endpoint, such as a local Ollama OpenAI-compatible API. | Local inference service installed and explicitly enabled. |
+| **Browser speech fallback** | Uses the browser's native speech synthesis when cloud voice is unavailable. | A browser with speech synthesis support. |
+| **Cloud voice** | Routes narration and dialogue to a configured voice provider. | Network access and any required provider credentials. |
 
-## Canon, manuscript and world sources
+The AI configuration panel is available in the game interface. Provider model identifiers, quotas, API terms, and availability can change; configure a provider that is currently supported and available to your environment rather than relying on a hard-coded model name.
 
-| Path | Purpose |
-|---|---|
-| [AGENTS.md](./AGENTS.md) | Binding engineering rules, canonical constraints, secrets safety and verification gates. |
-| [GEMINI.md](./GEMINI.md) | Agent entry instructions and repository workflow. |
-| [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md) | Task-to-file navigation, source precedence and token-efficient context. |
-| [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) | Eldar, House Garamov, the Black Banner and binding presence canon. |
-| [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) | Continental politics, capitals, geography, routes and Domain survey. |
-| [manuscript/README.md](./manuscript/README.md) | Complete-life manuscript requirements and narrative standards. |
-| [manuscript/INDEX.md](./manuscript/INDEX.md) | Manuscript tracks, supplementary volumes and completed chapters. |
-| [manuscript/character-development/chapters/README.md](./manuscript/character-development/chapters/README.md) | Full viewpoint chapter register and verified word counts. |
-| [docs/GARAMOV_DOMAIN_PRIORITY_AUDIT.md](./docs/GARAMOV_DOMAIN_PRIORITY_AUDIT.md) | Completed character, location, story and gameplay priority audit. |
-| [docs/GARAMOV_HOUSEHOLD_ADMINISTRATION.md](./docs/GARAMOV_HOUSEHOLD_ADMINISTRATION.md) | Household offices, service groups and protected jurisdiction boundaries. |
-| [docs/GARAMOV_DOMAIN_FOUNDING_HISTORY.md](./docs/GARAMOV_DOMAIN_FOUNDING_HISTORY.md) | Maelor, the War of the Broken Passes and the First Compact. |
-| [docs/THREE_HANDS_OF_THE_FIRST_COMPACT.md](./docs/THREE_HANDS_OF_THE_FIRST_COMPACT.md) | Maelor Garamov, Ysara Venn and Odran Vaust. |
-| [docs/GARAMOV_WARS_AND_CAMPAIGNS_REGISTER.md](./docs/GARAMOV_WARS_AND_CAMPAIGNS_REGISTER.md) | Established military history and four playable war theatres. |
-| [docs/GARAMOV_BLACKFROST_DEFENCE_AND_ENVIRONMENT.md](./docs/GARAMOV_BLACKFROST_DEFENCE_AND_ENVIRONMENT.md) | Persistent weather, roads, crossings, watch and fort readiness. |
-| [docs/BLACKTHORNE_ACADEMY_CANON.md](./docs/BLACKTHORNE_ACADEMY_CANON.md) | Academy, Edran Thalen, Seven Measures and Banner qualification. |
-| [docs/DEEP_REACH_EXPANSION.md](./docs/DEEP_REACH_EXPANSION.md) | Five strata, Korvin Varga, delegated works and legal access. |
-| [docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md](./docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md) | First meeting, shared operations and six sacrifices. |
-| [docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md](./docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md) | Eldar's lifetime chronology, established feats, relationships and open decisions. |
-| [docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md](./docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md) | Source-grounded historical biography. |
-| [docs/ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md](./docs/ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md) | Combat evidence, duel provenance and identity limits. |
-| [docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md](./docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md) | Named adversaries and unresolved identities. |
-| [docs/CHARACTER_ARC_BIBLE.md](./docs/CHARACTER_ARC_BIBLE.md) | Character identities, dramatic tensions and arc constraints. |
-| [docs/CHARACTER_RELATIONSHIP_MATRIX.md](./docs/CHARACTER_RELATIONSHIP_MATRIX.md) | Directed relationships, history and continuity boundaries. |
-| [docs/CHARACTER_VOICE_BIBLE.md](./docs/CHARACTER_VOICE_BIBLE.md) · [voice guide](./docs/CHARACTER_VOICE_GUIDE.md) | Character voice and dialogue standards. |
-| [docs/ARTICLES_OF_THE_TWO_HEARTHS.md](./docs/ARTICLES_OF_THE_TWO_HEARTHS.md) | Proposed dynastic marriage framework and consent / court gates. |
-| [docs/CIVIC_OCCUPATIONS_AND_LOCAL_SERVICES.md](./docs/CIVIC_OCCUPATIONS_AND_LOCAL_SERVICES.md) | Existing civilian professions, trade and local services. |
-| [docs/VANE_GARAMOV_EVIDENCE_LEDGER.md](./docs/VANE_GARAMOV_EVIDENCE_LEDGER.md) | Vane's authenticated evidence and limited established mentorship record. |
+## Local model access
 
-## Core runtime modules
+Local LLM endpoints are opt-in. Set <code>ALLOW_LOCAL_LLM=1</code> in the local server environment when you intentionally want the server to access a local inference endpoint. Without this setting, localhost LLM endpoints are not automatically trusted.
 
-| Path | Responsibility |
-|---|---|
-| [game/main.js](./game/main.js) | Campaign bootstrap, interface wiring and game loop. |
-| [game/engine-core.js](./game/engine-core.js) | Core campaign engine and state transitions. |
-| [game/living-realm.js](./game/living-realm.js) | Daily simulation, autonomous decisions, memory and causal consequences. |
-| [game/map-renderer.js](./game/map-renderer.js) | Canvas 2D campaign cartography and location interaction. |
-| [game/world-scale-manifest.js](./game/world-scale-manifest.js) | World dimensions, spatial chunks and generated terrain data. |
-| [game/world-gazetteer.js](./game/world-gazetteer.js) | Strategic settlements, locations and geographic records. |
-| [game/province-graph.js](./game/province-graph.js) | Weighted corridors, route geometry and pathfinding. |
-| [game/canon-data.js](./game/canon-data.js) | Canonical world and character data. |
-| [game/political-registry.js](./game/political-registry.js) | Houses, dynasties, institutions and political records. |
-| [game/story-card-bridge.js](./game/story-card-bridge.js) | Core / extended Story Card indexing and retrieval. |
-| [game/garamov-domain-operations.js](./game/garamov-domain-operations.js) | Persistent Domain institutional operations and story records. |
-| [game/blackthorne-academy.js](./game/blackthorne-academy.js) | Academy state, training and qualification system. |
-| [game/deep-reach.js](./game/deep-reach.js) | Subsurface service state and operations. |
-| [game/economy.js](./game/economy.js) | Treasury, commodities, population, construction and grain. |
-| [game/logistics.js](./game/logistics.js) | Muster, supplies, movement, fatigue, equipment and recovery. |
-| [game/tactical-battle.js](./game/tactical-battle.js) | 2D tactical battlefield and formations. |
-| [game/ai-director.js](./game/ai-director.js) | Autonomous parties, faction decisions and courier movement. |
-| [game/npc-brain.js](./game/npc-brain.js) | NPC identity, reasoning and memory. |
-| [game/roleplay-engine.js](./game/roleplay-engine.js) | Parley, roleplay stances and evidence presentation. |
-| [game/gemini-bridge.js](./game/gemini-bridge.js) | Cognitive prompt assembly, offline dialogue and optional live AI bridge. |
-| [game/skill-matrix.js](./game/skill-matrix.js) | Mastery nodes and action-earned development. |
-| [game/dynasty-romance.js](./game/dynasty-romance.js) | Household, relationship, marriage and consent systems. |
-| [game/storage.js](./game/storage.js) | Persistent save and load handling. |
-| [game/voice-narrator.js](./game/voice-narrator.js) | Narration and speech-provider routing. |
-| [game/chronicle-book.js](./game/chronicle-book.js) | In-game novel, dramatis personae and historical milestones. |
+## Network exposure
 
-## Archive and reader modules
+The server binds to <code>127.0.0.1</code> by default. Set <code>ALLOW_LAN=1</code> only when you deliberately intend to make the service reachable over a trusted local network, and understand the implications for the machine and services it exposes. Do not enable LAN access on an untrusted network.
 
-| Path | Responsibility |
-|---|---|
-| [archive-experience.js](./archive-experience.js) | Character dossiers, portraits and archive interactions. |
-| [world-map.js](./world-map.js) | Reader-facing SVG atlas and map layers. |
-| [world-map.css](./world-map.css) | Atlas layout and styling. |
-| [chronicle-tools.js](./chronicle-tools.js) | Interactive reader tools and strategy desks. |
-| [chronicle-tools.css](./chronicle-tools.css) | Reader tool presentation. |
-| [assets/maps/garamov-domain-survey.svg](./assets/maps/garamov-domain-survey.svg) | Illustrated Domain survey. |
-| [assets/art/manifest.json](./assets/art/manifest.json) | Protected original artwork and derived-asset index. |
+The server includes provider host allowlisting, request validation, and API authentication mechanisms. Do not commit API keys, private endpoints, or personal credentials into the repository.
 
 ---
 
-# AI context, router and skill shortcuts
+# Testing and validation
 
-**For ChatGPT, Gemini, Claude, Copilot, Cursor and other repository agents:** begin with [AGENTS.md](./AGENTS.md) and [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md). Do not dump the whole repository, all Story Cards, all manuscript installments or all assets into context. Search the exact symbol, label or data key, inspect its definition and direct callers, then read the relevant tests.
+The repository includes canon validation, game simulation tests, JavaScript linting, and browser end-to-end verification.
 
-## Task shortcuts
+From the repository root, with Node.js 20+:
 
-| Task | Read first |
+| Command | Purpose |
 |---|---|
-| Every repository task | [AGENTS.md](./AGENTS.md) · [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md) |
-| Eldar / Black Banner / House Garamov | [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) · [game/eldar-sovereign-canon.js](./game/eldar-sovereign-canon.js) |
-| Garamov Domain / household / locations | [Domain Priority Audit](./docs/GARAMOV_DOMAIN_PRIORITY_AUDIT.md) · [Household Administration](./docs/GARAMOV_HOUSEHOLD_ADMINISTRATION.md) · [Domain operations](./game/garamov-domain-operations.js) |
-| World / capitals / empires / politics | [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) · [world gazetteer](./game/world-gazetteer.js) · [political registry](./game/political-registry.js) |
-| Characters / dynasties / factions | [game/canon-data.js](./game/canon-data.js) · [Character Arc Bible](./docs/CHARACTER_ARC_BIBLE.md) · [Relationship Matrix](./docs/CHARACTER_RELATIONSHIP_MATRIX.md) |
-| Toğrul and Kael | [Shared-History Register](./docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md) · [Toğrul canon](./game/togrul-garamov-canon.js) · [Brotherhood data](./game/togrul-kael-brotherhood.js) |
-| Eldar biography / historical feat / opponent | [Biographical Epic Register](./docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md) · [Combat and Duel Dossier](./docs/ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md) |
-| Manuscript / chapter / prose | [manuscript/README.md](./manuscript/README.md) · [manuscript/INDEX.md](./manuscript/INDEX.md) · [character chapter register](./manuscript/character-development/chapters/README.md) |
-| Story Cards / archive | [Story Card bridge](./game/story-card-bridge.js) · [extended Story Cards](./adventure-USN2mtkSgpdm-story-cards-548.json) |
-| Map / route / terrain / scale | [world-scale-manifest.js](./game/world-scale-manifest.js) · [world-gazetteer.js](./game/world-gazetteer.js) · [province-graph.js](./game/province-graph.js) · [world-map.js](./world-map.js) |
-| NPC AI / dialogue / memory | [AGENTS.md](./AGENTS.md) · [npc-brain.js](./game/npc-brain.js) · [roleplay-engine.js](./game/roleplay-engine.js) · [gemini-bridge.js](./game/gemini-bridge.js) |
-| UI / presentation / accessibility | [game.html](./game.html) · [game/main.js](./game/main.js) · [archive-experience.js](./archive-experience.js) |
-| Saves / migrations / persistence | [game/storage.js](./game/storage.js) · [game/engine-core.js](./game/engine-core.js) |
-| Campaign events / wars / territory | [Wars and Campaigns Register](./docs/GARAMOV_WARS_AND_CAMPAIGNS_REGISTER.md) · [engine-core.js](./game/engine-core.js) · [Living Realm](./game/living-realm.js) |
-| Visual art / portraits / sprites / 3D | [art manifest](./assets/art/manifest.json) · [create-game-assets skill](./.agents/skills/create-game-assets/SKILL.md) · [Blender Studio skill](./.agents/skills/blender-studio/SKILL.md) |
-| Tests / lint / release / CI | [package.json](./package.json) · [scripts/validate-world-canon.mjs](./scripts/validate-world-canon.mjs) · [tests/](./tests/) |
+| <code>npm run lint</code> | Runs the game's source lint checks. |
+| <code>npm test</code> | Runs the Node test suite for game simulation behavior. |
+| <code>npm run build</code> | Validates canon and runs the game simulation tests. It is a validation command, not a bundler build. |
+| <code>npm run verify:e2e</code> | Runs the browser end-to-end verification suite. |
+| <code>npm run test:gemini-smoke</code> | Runs the configured live cognitive-service smoke test. |
 
-## Autonomous skill router
+The canon validator checks, among other things:
 
-The project includes an autonomous skill router. Apply it to each task; it enforces two passive protocols and selects only the smallest useful active skill set.
+- Exactly 10 core Story Cards and their alignment with the embedded archive.
+- The presence and structure of all 1,015 extended Story Cards.
+- Core canon distinctions and Story Card indexing.
+- The 13-entry political registry and nested Garamov Domain.
+- Map regions, settlement containment, political adjacency, and world-scale consistency.
+- Organized artwork mappings and WebP companions.
+- Character SVG portrait completeness and selected portrait synchronization.
+- The audio manifest and audio-file integrity.
+- JavaScript syntax and the campaign entry points.
+- README and archive references that can become stale when canon changes.
 
-**Tier 1 — always on:** **context-token-optimization** and **repo-map**.
+GitHub Actions runs repository validation and browser verification for relevant changes. A green local command or a written README description should never be presented as proof of a test run that has not actually been executed.
 
-**Tier 2 — select only 1–3 active skills for the task:**
+[Canon validator](./scripts/validate-world-canon.mjs) · [CI workflow](./.github/workflows/validate-world-canon.yml) · [Simulation tests](./tests/game-simulation.test.mjs)
 
-| Skill | Use it for |
+---
+
+# Repository guide
+
+## Main entry points
+
+| Path | Purpose |
 |---|---|
-| [architecture-code-quality](./.agents/skills/architecture-code-quality/SKILL.md) | Architecture, refactoring, security, dependency and code-quality work. |
-| [autonomous-execution-loop](./.agents/skills/autonomous-execution-loop/SKILL.md) | End-to-end delivery, repository sync, commits and release workflow. |
-| [blender-studio](./.agents/skills/blender-studio/SKILL.md) | Blender 5.3, 8K Cycles AgX, model processing and QA. |
-| [camera-systems](./.agents/skills/camera-systems/SKILL.md) | Map pan, zoom, viewport bounds and camera behavior. |
-| [context-token-optimization](./.agents/skills/context-token-optimization/SKILL.md) | Targeted reads, compact context and token discipline. |
-| [create-game-assets](./.agents/skills/create-game-assets/SKILL.md) | 2D sprites, portraits, artwork manifests, audio and asset validation. |
-| [dialogue-systems](./.agents/skills/dialogue-systems/SKILL.md) | NPC parley, cognitive dialogue, memory and voice. |
-| [game-ai](./.agents/skills/game-ai/SKILL.md) | Faction AI, utility decisions, simulation, couriers and pathfinding. |
-| [game-docs](./.agents/skills/game-docs/SKILL.md) | Documentation and system reference updates. |
-| [game-ui-ux](./.agents/skills/game-ui-ux/SKILL.md) | HUD, screens, drawers, HTML, CSS, accessibility and responsive UI. |
-| [narrative-lore-consistency](./.agents/skills/narrative-lore-consistency/SKILL.md) | Eldar canon, Story Cards, continuity and manuscript. |
-| [performance-optimization](./.agents/skills/performance-optimization/SKILL.md) | Canvas frame budget, chunk culling, caching and runtime performance. |
-| [repo-map](./.agents/skills/repo-map/SKILL.md) | Symbol maps and targeted repository navigation. |
-| [rpg](./.agents/skills/rpg/SKILL.md) | Tactical combat, mastery, war councils and treaties. |
-| [save-systems](./.agents/skills/save-systems/SKILL.md) | Save/load, migrations, snapshots and persistence. |
-| [systematic-debugging-tdd](./.agents/skills/systematic-debugging-tdd/SKILL.md) | Bugs, regressions, tests and root-cause analysis. |
+| [<code>index.html</code>](./index.html) | Root landing page linking the archive and campaign. |
+| [<code>game.html</code>](./game.html) | Playable 2D strategy RPG entry point. |
+| [<code>black_warrant_fandom_ultimate.html</code>](./black_warrant_fandom_ultimate.html) | Searchable archive and interactive reader interface. |
+| [<code>README.md</code>](./README.md) | Project overview, story, game guide, and repository documentation. |
+| [<code>metadata.json</code>](./metadata.json) | Project metadata. |
 
-Router and commands:
+## Canon and world data
 
-- [Router protocol](./.agents/skills/black-warrant-router/SKILL.md)
-- **npm run route:skills -- --task "describe the task" --files path/to/file.js**
-- **npm run repo:map -- --symbol SymbolName**
-- **npm run repo:map -- --filter path/to/file.js**
-- **node .agents/skills/black-warrant-router/skill-router.mjs --validate**
+| Path | Purpose |
+|---|---|
+| [<code>game/canon-data.js</code>](./game/canon-data.js) | 10 core Story Cards, canonical anchors, and structured world data. |
+| [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | Extended 1,000-card setting and reference archive. |
+| [<code>game/story-card-bridge.js</code>](./game/story-card-bridge.js) | Core/extended Story Card indexing, retrieval, and chunking. |
+| [<code>game/world-gazetteer.js</code>](./game/world-gazetteer.js) | Strategic settlements and geographic records. |
+| [<code>game/world-scale-manifest.js</code>](./game/world-scale-manifest.js) | Terrain field, polity partition, map dimensions, and world generator. |
+| [<code>game/province-graph.js</code>](./game/province-graph.js) | Weighted corridors, route geometry, and pathfinding. |
+| [<code>game/political-registry.js</code>](./game/political-registry.js) | Houses, dynasties, lineages, institutions, and political archive records. |
+| [<code>WORLD_ATLAS_SEVEN_EMPIRES.md</code>](./WORLD_ATLAS_SEVEN_EMPIRES.md) | Long-form world and Domain geographic reference. |
+| [<code>assets/maps/garamov-domain-survey.svg</code>](./assets/maps/garamov-domain-survey.svg) | Illustrated local survey map of the Garamov Domain. |
+| [<code>game/chronicle-book.js</code>](./game/chronicle-book.js) | Book I chapters, characters, milestones, and landmarks. |
 
-Skills are advisory and remain subordinate to AGENTS.md, binding canon, the established runtime architecture and mandatory verification gates.
+## Core game systems
 
-### Ready-to-use AI task prompts
+| Path | Purpose |
+|---|---|
+| [<code>game/main.js</code>](./game/main.js) | Campaign bootstrap, UI wiring, world map, and game loop. |
+| [<code>game/engine-core.js</code>](./game/engine-core.js) | Core campaign engine. |
+| [<code>game/living-realm.js</code>](./game/living-realm.js) | Daily world simulation, autonomous decisions, memory, and causal consequences. |
+| [<code>game/ai-director.js</code>](./game/ai-director.js) | Autonomous parties, faction decisions, and courier movement. |
+| [<code>game/economy.js</code>](./game/economy.js) | Economy, budget ledger, commodities, population, construction, and grain. |
+| [<code>game/logistics.js</code>](./game/logistics.js) | Muster, supplies, movement, fatigue, equipment, and recovery. |
+| [<code>game/tactical-battle.js</code>](./game/tactical-battle.js) | 2D tactical battlefield and formations. |
+| [<code>game/events-deck.js</code>](./game/events-deck.js) | Triggered dilemmas and event chains. |
+| [<code>game/npc-brain.js</code>](./game/npc-brain.js) | NPC profiles and three-tier conversational memory. |
+| [<code>game/roleplay-engine.js</code>](./game/roleplay-engine.js) | Interactive parley, roleplay stances, and evidence presentation. |
+| [<code>game/gemini-bridge.js</code>](./game/gemini-bridge.js) | Cognitive prompt assembly, offline dialogue, and configured live AI bridge. |
+| [<code>game/skill-matrix.js</code>](./game/skill-matrix.js) | 1,000 mastery nodes and 220 action-earned traits. |
+| [<code>game/dynasty-romance.js</code>](./game/dynasty-romance.js) | Household, marriage, consent, and court systems. |
+| [<code>game/storage.js</code>](./game/storage.js) | IndexedDB saves and JSON export. |
+| [<code>game/voice-narrator.js</code>](./game/voice-narrator.js) | Narration, speech segmentation, and voice-provider routing. |
+| [<code>server.mjs</code>](./server.mjs) | Local server and optional AI/voice provider routes. |
 
-- [Locate and explain a symbol](./AI_CONTEXT_INDEX.md#locate-and-explain)
-- [Implement a defect or feature](./AI_CONTEXT_INDEX.md#implement-a-defect-or-feature)
-- [Change canon or continuity](./AI_CONTEXT_INDEX.md#canon-and-continuity-change)
-- [Continue the manuscript](./AI_CONTEXT_INDEX.md#manuscript-continuation)
-- [Audit and diagnose a system](./AI_CONTEXT_INDEX.md#audit-and-diagnosis)
+## Archive, presentation and tools
+
+| Path | Purpose |
+|---|---|
+| [<code>archive-experience.js</code>](./archive-experience.js) | Character portrait rendering and archive interactions. |
+| [<code>world-map.js</code>](./world-map.js) | Reader-facing interactive SVG atlas and map layers. |
+| [<code>world-map.css</code>](./world-map.css) | World Atlas layout and visual styling. |
+| [<code>chronicle-tools.js</code>](./chronicle-tools.js) | The twelve interactive reader strategy desks. |
+| [<code>chronicle-tools.css</code>](./chronicle-tools.css) | Strategy desk presentation. |
+| [<code>scripts/validate-world-canon.mjs</code>](./scripts/validate-world-canon.mjs) | Canon, assets, geography, and cross-file validation. |
+| [<code>scripts/lint-game.mjs</code>](./scripts/lint-game.mjs) | Game source lint checks. |
+| [<code>scripts/verify-playwright.mjs</code>](./scripts/verify-playwright.mjs) | Browser end-to-end verification. |
+| [<code>.github/workflows/validate-world-canon.yml</code>](./.github/workflows/validate-world-canon.yml) | Automated repository validation workflow. |
 
 ---
 
 # Canon rules and contribution standards
 
-1. **Preserve Eldar's binding identity.** Never downgrade his peak-human capabilities, honour, intelligence, discipline or integrity to manufacture artificial difficulty.
-2. **Keep the world strictly human and non-supernatural.** Magic, literal ghosts, divine intervention, curses, undead, immortality and supernatural mechanics are not objective facts. Belief, folklore, rumour and propaganda remain attributed human beliefs.
-3. **Protect player agency.** The player controls Eldar; NPCs retain independent motives, knowledge, relationships, refusals and choices. No succession, marriage, treaty, battle or campaign ending is silently imposed.
-4. **Respect chronology and knowledge.** Do not place Eldar in events before his lifetime. A character knows only what could plausibly reach them. At Campaign Day 1, only people physically in Valedorn have direct confirmation of Aldric's death; other locations await couriers.
-5. **Separate allegation from proof.** A rumour is not evidence. A custody gap does not prove forgery. A missing report does not prove an incursion. A discrepancy does not prove theft. The Seven Seals remain a historical mystery until evidence is uncovered.
-6. **Keep political geography exact.** Valedorn is a kingdom and High Capital, not an eighth empire. The Garamov Domain is nested within Garam. The Seven Electors are offices, not the seven imperial rulers. The Severed Legions are not the modern Ashen Empire.
-7. **Protect the Compact and access law.** The Domain's internal jurisdiction and closed frontier do not vanish because a road is drawn on a map, a ruler requests passage or a military force approaches.
-8. **Keep forces distinct.** The Black Banner, Domain permanent security, reservists and Garam Imperial Army are separate establishments. Toğrul is not a Bannerman. The Academy does not create free soldiers.
-9. **Respect material limits.** Food, water, fodder, labour, pay, transport, weather, equipment, fatigue, recovery and time constrain every military and civic plan.
-10. **Preserve character and office boundaries.** Do not transfer authority among civil regency, treasury, castellany, intelligence, High Court, medical service, Academy, Banner command, Domain Wardens or the Deep Reach.
-11. **Make additions causal and source-grounded.** Give a new fact an identity, chronology, jurisdiction, evidence status, relationship boundaries and a real gameplay or narrative consequence. Preserve IDs and enrich existing records rather than duplicating them.
-12. **Protect original assets and secrets.** Do not overwrite the 240 original artworks, delete their manifest records, commit .env files or hardcode credentials.
+The world works only if its facts remain consistent and its characters retain agency. New material should extend the existing architecture rather than casually replace its foundations.
 
-For every change, read the relevant AGENTS.md and AI Context Index instructions, route to the minimum active skills, inspect affected definitions and callers, add or update tests, run the applicable verification gates and report only commands actually executed.
+## Non-negotiable Eldar Garamov canon
+
+This is a binding authorial order, not an optional interpretation or a tone suggestion. **Eldar Garamov must feel godlike in stature, presence, capability and reputation in every part of the project.** He is the singular human apex: every relevant attribute is at the absolute maximum of peak human potential. Honour, integrity, intelligence, strategic intelligence, courage, bravery, strength, speed, endurance, combat mastery, tactical judgement, memory, composure, willpower, discipline, leadership, charisma, authority, perception and resolve must remain at their maximum (100/100 wherever normalized scales are used). His honour, loyalty, mercy and discipline are absolute; greed, cowardice and needless cruelty are zero.
+
+This standard is **non-negotiable and universal**. It applies to every chapter, scene, line of dialogue, description, recollection, witness account, character sheet, statistic, skill, trait, AI prompt, NPC reaction, simulation rule, event, UI presentation, archive entry, test and future contribution. No later content may downgrade, contradict, dilute, overlook or quietly omit it. Where Eldar appears, his exceptional stature must be unmistakable and consistently demonstrated through action, judgement, self-command, moral conduct, capability and the credible reactions of others. Do not reduce him to an ordinary or merely competent protagonist, and do not manufacture weakness simply to make another character appear impressive.
+
+His godlike quality is the highest imaginable expression of a human being, **not supernatural divinity**. Preserve the world's grounded rules: no magic, immortality, omniscience, impossible physics or exemption from injury, finite information, time, terrain, logistics, law, uncertainty or consequences. These constraints do not lower his attributes; they define the human world in which his maximum capabilities operate. Other characters retain agency and may disagree with him, but their agency is never an excuse to rewrite his established character or diminish his canonical excellence. Do not place him in events before his lifetime.
+
+The authoritative detail remains in [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md), the [manuscript portrayal standard](./manuscript/README.md#eldar-garamov--the-human-apex) and the [runtime attribute registry](./game/eldar-sovereign-canon.js). Any conflict must be corrected in favour of this binding canon.
+
+## Player agency
+
+- The player controls Eldar's speech, decisions, movements, thoughts, and emotions.
+- NPCs retain their own objectives, loyalty, fears, doubts, relationships, and capacity to refuse.
+- No character is required to admire, obey, love, or support Eldar because of his title or reputation.
+- Aliya remains an independent person and Eldar's established wife.
+- A major political or personal outcome must emerge through play rather than being silently imposed by narration.
+
+## Evidence and knowledge
+
+- A rumour is not a confirmed event.
+- An allegation is not proof of sabotage, treason, poisoning, or murder.
+- A character can only act on information that has reached them through a plausible route.
+- Letters, reports, witnesses, archives, and physical traces can conflict.
+- The Seven Seals remain a historical mystery until the player uncovers evidence.
+- The Severed Legions and the modern Ashen Empire are distinct; responsibility must be established rather than assumed.
+
+## Logistics and material limits
+
+- Armies need food, water, fodder, pay, rest, medicine, equipment, transport, and time.
+- Roads, passes, bridges, ferries, weather, and permission affect movement.
+- A large treasury does not instantly create local stock, skilled labour, or available carts.
+- Mobilizing reservists reduces labour available for farms, mines, and workshops.
+- The Black Banner is elite, not infinite; losses and injuries must persist.
+- Tactical victories must feed into the wider campaign state.
+
+## Political and geographic precision
+
+- Valedorn is the High Capital and a kingdom, not an eighth empire.
+- The Garamov Domain is nested inside Garam and is not a separate empire.
+- The Black Banner is separate from the Garam Imperial Army and the Domain's permanent security force.
+- The Seven Electors are offices, not the seven imperial rulers.
+- A proposed adjacency or route is not automatically a measured border, a road right, or permission for military transit.
+- Blackthorne Keep and Blackthorne Ward are separate places.
+- The modern Ashen Empire is not the Severed Legions.
+- The Forgotten First Empire belongs to history, not the present-day roster of living empires.
+
+## Adding a new character, location, or institution
+
+1. Establish the fact in the appropriate Story Card or structured data source.
+2. Give the entry a clear identity, role, jurisdiction, relationships, and limits.
+3. Mark whether the information is confirmed, proposed, inferred, or unresolved.
+4. Link the archive and map to the correct existing dossier where appropriate.
+5. Preserve existing IDs and avoid duplicate cards.
+6. Run the canon validator, lint checks, and relevant tests before committing.
+
+A useful addition should create meaningful interactions or world consequences. It should not add a new empire, noble family, military unit, or historical event solely to increase a counter.
+
+## Character journeys and narrative architecture
+
+The character programme now has a dedicated, canon-bounded authoring home in [manuscript/character-development](./manuscript/character-development/README.md). Its supporting references cover:
+
+- [Character Journey Expansion](./manuscript/character-development/character-journey-expansion.md) — independent objectives, psychological progression and scene mandates for principal viewpoints, historical household figures, the wider political cast and the twelve regional leaders.
+- [Factional Conflict and Main-Storyline Expansion](./manuscript/character-development/faction-and-campaign-storyline-expansion.md) — institutional interests, internal tensions, regional agency and a player-led campaign spine that preserves unresolved outcomes.
+- [Relationship Consequence Architecture](./manuscript/character-development/relationship-consequence-architecture.md) — directed relationship change, ensemble triangles, memory, repair and long-term aftermath.
+
+The cognitive identity registry contains **100 characters** (88 canonical characters plus 12 regional leaders), including Toğrul Garamov as a named household champion. The viewpoint register in [the character chapter index](./manuscript/character-development/chapters/README.md) currently records **21 chapters and 276,741 whitespace-delimited words**, all meeting the repository's 10,001-word structural minimum. This is a manuscript register, not a claim that all 100 runtime characters have equal viewpoint coverage or that word count alone proves literary quality. The character documents preserve established canon, the Day 1 knowledge horizon, physical courier latency, faction and jurisdiction limits, and player-controlled campaign outcomes.
+
 
 ---
 
@@ -961,11 +1549,6 @@ For every change, read the relevant AGENTS.md and AI Context Index instructions,
 
 **THE BLACK WARRANT · THE WAR OF THE CROWNS**
 
-<sub>THE VALEDORN CHRONICLE · BOOK I · 18 PRE-GAME CHAPTERS · 7 LIVING EMPIRES · 13 POLITICAL ENTITIES · 1,025 STORY CARDS</sub>
+<sub>THE VALEDORN CHRONICLE · BOOK I · 18 CHAPTERS · 7 LIVING EMPIRES · 13 POLITIES · 1,025 STORY CARDS</sub>
 
 </div>
-
-
-## Official Eldar Garamov portrait source
-
-The canonical standalone Eldar portrait is `assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg`. Character dossiers, portrait surfaces and archive presentation must use this official source rather than an obsolete or substituted portrait.

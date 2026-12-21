@@ -517,7 +517,7 @@ export function computeBudgetProjection(economy, logistics) {
  * Recalculate annual & weekly SM receipts and spending accounting for active reservist workforce penalty
  * and live ProvinceGraph trade corridor integrity.
  */
-export function recalculateBudgetProjection(economy, logistics) {
+export function recalculateBudgetProjection(economy, logistics, territorialFiscal = null) {
   ensureCompletedBuildingIds(economy);
   const proj = computeBudgetProjection(economy, logistics);
   economy.activeLaborPenaltyPct = proj.penaltyPct;
@@ -525,6 +525,15 @@ export function recalculateBudgetProjection(economy, logistics) {
   economy.annualReceiptsSM = proj.annualReceipts;
   economy.annualSpendingSM = proj.annualSpending;
   economy.weeklyReceiptsSM = proj.weeklyReceiptsSM;
+  if (territorialFiscal && typeof territorialFiscal === 'object') {
+    const dailyNet = Number(territorialFiscal.dailyNetTerritorialSM || 0);
+    const dailyRev = Math.max(0, Number(territorialFiscal.dailyOwnedTaxSM || territorialFiscal.dailyAnnexedTaxSM || (dailyNet > 0 ? dailyNet : 0)));
+    const dailyCost = Math.max(0, Number(territorialFiscal.dailyOccupationUpkeepSM || (dailyNet < 0 ? Math.abs(dailyNet) : 0)));
+    economy.territorialDailyNetSM = Number(dailyNet.toFixed(2));
+    economy.territorialDailyGrainT = Number(Math.max(0, Number(territorialFiscal.dailyOccupationGrainT || 0)).toFixed(2));
+    economy.territorialAnnualReceiptsSM = Math.round(dailyRev * 365);
+    economy.territorialAnnualSpendingSM = Math.round(dailyCost * 365);
+  }
   return proj;
 }
 
@@ -594,8 +603,13 @@ export function computeDailyGranaryTransition(economy, logistics, isWinter = fal
   const militaryBannerDailyT = Number(((bannerMobilized * 1.0) / 1000).toFixed(2));
   const reservistDailyT = Number((reservistsCalled * 0.0005).toFixed(2));
   const partyLocId = logistics?.playerParty?.locationId || logistics?.playerParty?.currentNodeId || 'blackthorne_keep';
+  const liveSeat = overrides.state?.livingRealm?.settlementStates?.[partyLocId];
+  const liveCtrl = liveSeat ? (liveSeat.occupation?.occupierPolityId || liveSeat.controllerPolityId || liveSeat.ownerPolityId) : null;
+  const isFriendlyNode = overrides.friendlyDepots
+    ? (overrides.friendlyDepots instanceof Set ? overrides.friendlyDepots.has(partyLocId) : overrides.friendlyDepots.includes(partyLocId))
+    : (liveCtrl ? liveCtrl === 'garamov_domain' : ['blackthorne_keep', 'frostgate', 'north_watch', 'greybridge_cross'].includes(partyLocId));
   const atFriendlyDepot = Boolean(
-    ['blackthorne_keep', 'frostgate', 'north_watch', 'greybridge_cross'].includes(partyLocId)
+    isFriendlyNode
     && (!logistics?.playerParty?.route || logistics.playerParty.route.length === 0)
     && !(activeSieges[partyLocId] && activeSieges[partyLocId].active !== false)
     && logistics?.playerParty?.supplyLineIntact !== false
@@ -1094,7 +1108,7 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng, state = null
   }
 
   // Authoritative daily granary transition (shared with compute30DayForecast)
-  const step = computeDailyGranaryTransition(economy, logistics, isWinter);
+  const step = computeDailyGranaryTransition(economy, logistics, isWinter, state ? { state } : {});
   economy.grainStoresT = step.closingT;
   economy.pendingGrainImportsT = step.remainingPendingImportsT;
   economy.lastGranaryLedger = {

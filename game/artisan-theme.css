@@ -436,12 +436,22 @@ a:focus-visible {
 
   .tutorial-toast {
     left: 244px;
+    bottom: 118px;
   }
 
   body.drawer-open .tutorial-toast {
-    left: calc(238px + min(440px, calc(100vw - 320px)) + 14px);
-    bottom: 108px;
-    width: min(252px, max(200px, calc(100vw - 1190px)));
+    left: auto;
+    right: 256px;
+    bottom: 144px;
+    width: min(290px, calc(100vw - 980px));
+    max-height: calc(100vh - 260px);
+  }
+}
+
+@media (max-width: 1320px) {
+  body.drawer-open .tutorial-toast:not(.is-collapsed) {
+    max-width: 268px;
+    padding: 9px 11px;
   }
 }
 
