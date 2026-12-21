@@ -161,7 +161,9 @@ function grainUnitPrice(state) {
 }
 
 function campaignEventAlreadyResolved(state, key) {
-  return (state?.eventEcosystem?.history || []).some(item => item?.key === key && item.status === 'resolved');
+  const persistentFlag = 'second_founding:' + key;
+  return Boolean(state?.politics?.storyFlags?.[persistentFlag]) ||
+    (state?.eventEcosystem?.history || []).some(item => item?.key === key && item.status === 'resolved');
 }
 
 function choice(id, label, effects) {
@@ -1105,6 +1107,12 @@ export function recordCampaignDilemmaResolution(state, event, choiceId, resolved
   const day = Math.max(1, Math.floor(Number(resolvedDay) || currentDay(state)));
   const template = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === event.recurrenceKey);
   if (!template) return false;
+
+  if (state && typeof state === 'object') {
+    if (!state.politics || typeof state.politics !== 'object') state.politics = {};
+    if (!state.politics.storyFlags || typeof state.politics.storyFlags !== 'object') state.politics.storyFlags = {};
+    state.politics.storyFlags['second_founding:' + template.key] = true;
+  }
 
   const selectedChoice = (event.choices || []).find(item => item?.id === choiceId);
   const project = selectedChoice?.domainLocationProject;
