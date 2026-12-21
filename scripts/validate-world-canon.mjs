@@ -88,7 +88,7 @@ if (GARAMOV_DAY_ONE_PHASE_ONE_ROSTER.length !== 17 || GARAMOV_DAY_ONE_PHASE_TWO_
     requiredKeepRoster.length !== 40 || new Set(requiredKeepRoster).size !== 40 ||
     keepRoster.length !== 40 || new Set(keepRoster).size !== 40 ||
     requiredKeepRoster.some(id => !keepRoster.includes(id)) || keepRoster.some(id => !requiredKeepRoster.includes(id))) fail("Day-1 Blackthorne Keep roster must be exactly 17 Phase 1 + 23 Phase 2 = 40 unique canonical people");
-const canonicalCharacterIds = new Set([...CANON_CHARACTERS.map(person => person.id), VANE_GARAMOV_CHARACTER.id]);
+const canonicalCharacterIds = new Set([...CANON_CHARACTERS.map(person => person.id), VANE_GARAMOV_CHARACTER.id, EVELYNE_MARCELL_STORYCARD_ONLY.id]);
 if (requiredKeepRoster.some(id => !canonicalCharacterIds.has(id))) fail("Day-1 Keep roster contains a non-canonical character record");
 if (keepRoster.includes("harlan_wycliffe") || keepRoster.includes("korvin_varga")) fail("Harlan Wycliffe and Korvin Varga must remain off the 40-person Keep roster");
 const harlanWycliffe = CANON_CHARACTERS.find(person => person.id === "harlan_wycliffe");
