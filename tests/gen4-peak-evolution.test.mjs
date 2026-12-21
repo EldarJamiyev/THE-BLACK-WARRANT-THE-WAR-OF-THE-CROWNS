@@ -66,7 +66,7 @@ test('Gen IV Phase 2: Unified Two-View Navigation (Realm Atlas <-> Permanent Sov
   const blackthorne = CANON_SETTLEMENTS.find(s => s.id === 'blackthorne_keep');
   const seatHtmlHere = renderSettlementHubHTML(blackthorne, 'lords_hall', sim, { viewMode: 'sovereign_seat' });
   assert.match(seatHtmlHere, /data-testid="sovereign-seat-shell"/);
-  assert.match(seatHtmlHere, /World Atlas \[V\]/);
+  assert.match(seatHtmlHere, /Return to World Atlas \[Home \/ Shift\+H\]/);
   assert.match(seatHtmlHere, /Keep Grounds \[L5\]/);
   assert.ok(!seatHtmlHere.includes('seat-remote-regency-banner'), 'Remote regency banner must not show when Eldar is physically at Blackthorne Keep');
 
