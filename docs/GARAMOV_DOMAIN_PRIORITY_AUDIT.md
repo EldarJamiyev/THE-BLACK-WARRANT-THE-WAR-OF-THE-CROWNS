@@ -342,6 +342,8 @@ Use these documents as the first reference points before changing the correspond
 - [Character chapter completion register](../manuscript/character-development/chapters/README.md)
 - [Volume XXXVII — The Records That Remain](../manuscript/character-development/expanded-journeys/37-the-records-that-remain.md)
 - [Volume XXXVIII — The Accounts That Survive](../manuscript/character-development/expanded-journeys/38-the-accounts-that-survive.md)
+- [Volume XXXIX — The Crowns at the Threshold](../manuscript/character-development/expanded-journeys/39-the-crowns-at-the-threshold.md)
+- [Wider-crown crossroads event seeds](../game/authored-events/garamov-domain-crossroads.js)
 - [Garamov Domain authored-event integration and completion seeds](../game/authored-events/garamov-domain-integration.js) and [supplementary event seeds](../game/authored-events/garamov-domain-completion.js)
 - [Garamov family and Black Banner development atlas](../manuscript/character-development/garamov-circle.md)
 - [World atlas](../WORLD_ATLAS_SEVEN_EMPIRES.md)
@@ -352,12 +354,13 @@ Use these documents as the first reference points before changing the correspond
 
 ## 11. Integrated story and gameplay records
 
-The following two supplementary story cycles and nineteen Domain-focused player-choice arcs are integrated into the existing manuscript and authored-event systems.
+The three supplementary story cycles and twenty-four combined Domain/wider-crown player-choice arcs are integrated into the existing manuscript and authored-event systems. Nineteen arcs remain specifically Domain-focused; the five Volume XXXIX arcs extend their relationships into existing neighbouring courts and political institutions.
 
 | Story / gameplay thread | Principal people | Existing systems and records affected | What remains protected |
 |---|---|---|---|
 | The Records That Remain (Volume XXXVII) | Vane, Serella, Halric, Aveline, Torren, Harlan, Korvin, Hadrik, Dorrik, Edran, Tristan, Eveline, Darian, Aliya, Odran, Garran, Cedric, Aldwin, Tavian, Ysabet, Elowen | Character dossier manuscript paths, author-only story archive and expanded journey index | No new pre-campaign memories injected into NPC prompts; no new full-length viewpoint chapter claimed |
 | The Accounts That Survive (Volume XXXVIII) | Mara, Rellan, Savin, Deren, Garran, Elowen, Harlan, Korvin, Dorrik, Hadrik, Ysabet, Torren, Aveline, Halric, Cedric, Aldwin, Kael, Tavian, Eldar, Aliya, Serella, Toğrul | Supplementary dossier routing, author-only story archive, nine new three-stage event chains and the existing operation ledger | No new full-length viewpoint chapter, runtime character, campaign memory, office, route or predetermined outcome |
+| The Crowns at the Threshold (Volume XXXIX) | Serella, Aliya, Eldar, Toğrul, Kael, Cedric, Aldwin, Rovan III, Torvan Keld, Roderic Vael, Harlan, Kerran Vale, Maerwynn, Isolde, Veyra, Lucien and Odran | Supplementary dossier routing, author-only campaign-scene archive and five three-stage crossroads arcs in the existing authored-event deck | No new character, office, relationship score, campaign memory before player choice, settlement, route, force, treaty, claimant recognition or predetermined outcome |
 | Whitebarrow restitution and tax separation | Halric, Ysabet, Aveline | Court operation ledger and three-stage political story arc | No invented restitution aggregate, tax offset, completed payment or court verdict |
 | Frost-Ledger / Great Survey reconciliation | Harlan, with Korvin's existing external operation record | Field operation ledger and three-stage military story arc | No internal Deep Reach entrance, route edge or complete underworks map |
 | Frontier signal verification | Torren, Odran, Cedric | Field operation ledger and three-stage military story arc | No invented attack, watch garrison or hostile attribution |
@@ -414,7 +417,7 @@ The four institutional streams—civic, court, industry and field—persist thro
 
 ### Event deck and persistent records
 
-The nine new arcs add 27 authored event stages and 81 branch choices. The existing campaign event deck is now **611 total events**: 28 legacy events and **583 authored expansions**, with **1,833 choice options**, **53 authored three-stage arcs** and **57 total three-stage chains** including the four legacy chains. These counts are enforced by authored-event, causal, adjudication and full-campaign tests.
+The nine Volume XXXVIII arcs added 27 authored stages and 81 branch choices to the preceding Domain integration. Volume XXXIX adds five wider-crown arcs: 15 authored stages and 45 branch choices. The current campaign event deck therefore contains **626 total events**: 28 legacy events and **598 authored expansions**, with **1,878 choice options**, **58 authored three-stage arcs** and **62 total three-stage chains** including the four legacy chains. The five new arcs are appended after the existing category seeds so the prior event IDs and previously selected branch flags remain stable. The current counts are asserted by the authored-event, causal, adjudication and full-campaign test suites.
 
 The nine new arcs add bounded counters to the existing four persistent streams. The Royal Court displays the new civic, court, industry and field counters with recent decision summaries. Domain operation records survive the existing compacted save/load path. No save-schema bump, second quest engine, new troop formation, extra mine output or new campaign resource pool is required.
 
@@ -424,5 +427,80 @@ The nine new arcs add bounded counters to the existing four persistent streams. 
 
 The follow-up PR [#128](https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/pull/128), **Complete Garamov Domain priority audit and gameplay integration**, was merged on 21 December 2026 at 04:58:16 UTC as `5b40af433fd3ff56a2858a2343494d2d8e5da97c`. It rendered the previously missing Parley quick-model selector and added regression assertions. All four reported check runs on the merge commit completed successfully: `build`, `validate-canon`, `deploy`, and `playwright-e2e`.
 
-The subsequent `main` head inspected for this reconciliation is `87b2b2f1b7e8f0887cd2a208eafdeb63d51efa83` (21 December 2026). Its GitHub Actions **Validate world canon** and **Deploy Static Web Demo** runs also completed successfully. This audit's documented character, location, manuscript and gameplay integrations are therefore merged into `main`; no local test execution is claimed here.
+The subsequent `main` head inspected for this reconciliation is `87b2b2f1b7e8f0887cd2a208eafdeb63d51efa83` (21 December 2026). Its GitHub Actions **Validate world canon** and **Deploy Static Web Demo** runs also completed successfully. This audit's documented character, location, manuscript and gameplay integrations are therefore merged into `main`; no local test execution is claimed here. The follow-on Volume XXXIX / five-arc crossroads work is recorded separately in Section 13 and is pending its own pull-request checks and merge.
 
+
+
+## 13. Wider-crown crossroads and the preferred Garamov ensemble — 21 December 2026
+
+### Purpose and distinction from the Domain ranking
+
+The original top-five institutional ranking remains unchanged: Eldar Garamov, Aliya Jamiyeva, Serella Garamov, Cedric Ravenshield and Odran Voss. The preferred seven remain a distinct visual and emotional ensemble: Serella, Aliya, Eldar in the centre foreground, Toğrul and Kael in the front row, with Cedric on the left and Aldwin on the right. Volume XXXIX does not reorder either list. It gives these established people and the most underappreciated wider-world characters new campaign-contingent points of contact.
+
+The five chains are not five predetermined historical events. They enter the existing authored dilemma selector and become campaign history only through the player's actual choices. Their scene treatments are authorial context routed to character dossiers; they are not copied into NPC memories. The new stage summaries do not establish a treaty, military commitment, claimant recognition, judicial finding, travel permit, route change, new character, new office, resource quantity or force.
+
+### Five cross-world arcs
+
+| Arc | Three stages | Main characters | Primary locations | Story purpose |
+|---|---|---|---|---|
+| **The Seven at the Threshold** | The Invitation That Does Not Cross the Seal; Hospitality Without a Civil Exception; Seven Voices, One Sovereign Answer | Serella, Aliya, Cedric; the final consultation includes Eldar, Toğrul, Kael and Aldwin | Great Survey Archive; Blackthorne Ward; Black Banner Bastion | Brings the user's preferred seven into one meaningful diplomatic decision while keeping civil, dynastic, household and military authority separate. |
+| **The Crown Beyond the Gate** | The Third Copy at Rimegard; The Road Cannot Sign a Promise; A Reply Without a New Alliance | Rovan III, Torvan Keld, Lucien Veyne | Rimegard; Blackthorne Keep | Gives the reigning King of Garam and a frontier figure a substantive constitutional contact with the Domain without confusing Rovan with the former King of the Red Thaw or creating an alliance or military promise. |
+| **The Map That Cannot Govern by Itself** | The Duke's Single Map; Fourteen Sheets Against One Table; The Counsel That Will Not Pretend | Roderic Vael, Harlan Wycliffe, Lucien Veyne | Valedorn; Great Survey Archive; Blackthorne Keep | Tests Roderic's strongest argument for central coordination against actual local survey evidence and the Compact's lawful amendment process. |
+| **The Seal Before Recognition** | The Seal at the Registrar's Table; The Witness Who Keeps Her Own Copy; The Queen's Unfinished Decision | Kerran Vale, Maerwynn Solmere, Isolde Valemont | Valedorn | Makes custody, authentication, claimant agency and sovereign responsibility visible without resolving the four-of-seven recognition requirement or any claimant outcome. |
+| **The Voice and the Provenance of a Claim** | The Ledger That Does Not Name a Villain; The Counsel Between a Claim and a Cause; The Counter-Watch Keeps the Source Safe | Veyra Sorn, Lucien Veyne, Odran Voss | Blackfen; Blackthorne Keep; Counter-Watch Room | Connects commoners' public voice to counsel and source protection without converting allegations into findings or exposing Cassian's protected compromise. |
+
+### Character expansion consequences
+
+**Serella Garamov** is required to perform an act of documentary classification that matters beyond the family archive: an invitation must not become a dynastic instrument merely because it bears a formal seal. Her exact work is to preserve what arrived and what it does not prove.
+
+**Aliya Jamiyeva** receives a civil-governance choice with visible consequences for Blackthorne Ward: hospitality must be dignified, paid for through lawful authorisation and arranged without interrupting the ordinary lives of residents. Her Writ remains civil-only and is not activated by a reception.
+
+**Eldar Garamov** remains the sovereign centre of the ensemble. The story makes his consultation meaningful because each person has a different legitimate remit; it does not manufacture a weakness, downgrade his judgement or turn the audience into a battle. He remains peak-human and human, not supernatural.
+
+**Toğrul Garamov** remains Eldar's household champion. His protective presence is not a command appointment. His directed loyalty to Eldar remains 100/100, and he is not included in the 1,000 sworn Banner, its 800 field billets, its 200-person central cadre or the Domain's 700 permanent security personnel.
+
+**Ser Kael Draven** provides a field assessment of approach, timing and escort limits. He does not acquire Cedric's command continuity or become Captain-General.
+
+**Cedric Ravenshield** translates a sovereign answer into a bounded command instruction. He does not acquire Aliya's civil Writ or Eldar's sovereignty.
+
+**Ser Aldwin Crowe** ensures that the readiness register is not turned into ceremonial exaggeration. The existing 420/650/800 staged gates and 360–420 campaign-horse pool remain unchanged.
+
+**Rovan III** receives a constitutional story in which respect for the Compact is tested by practical requests. He is the reigning Garam king at Campaign Day 1; the unnamed former king who led the War of the Broken Compact remains a different person.
+
+**Torvan Keld** contributes the professional difference between a listed route, an inspected route and a route suitable for a specific load at a specific time. No new battle or mentorship is invented.
+
+**Roderic Vael** is allowed to make a serious case for central coordination. The story challenges the legal and practical reach of his proposed solution rather than making him a simple villain.
+
+**Harlan Wycliffe** uses the fourteen district sheets G-01–G-14 and 121 principal pillars to expose what a map can establish and what it cannot. Survey evidence is not current road condition, legal authority or physical delivery.
+
+**Kerran Vale** records custody without pretending that receipt proves authenticity. He remains the Iron Writ and Chief Registrar/Custody Examiner, not a claimant judge by convenience.
+
+**Maerwynn Solmere** chooses what she submits and under what terms. Her parentage and exact genealogy remain open wherever canon leaves them unresolved.
+
+**Isolde Valemont** is shown governing while the succession question remains unfinished. The four-of-seven recognition requirement is unchanged; no vote, claimant outcome or recognition is added.
+
+**Veyra Sorn** can make public hardship visible while preserving differences between households. No public statement is treated as universal consent or proof of its cause.
+
+**Lucien Veyne** separates political premise, operational evidence and inference. He remains strategic and political counsel, not the holder of intelligence sources or judicial authority.
+
+**Odran Voss** verifies a courier's custody chain and protects the witness. The new public-record story explicitly does not reveal Cassian Garamov's separate protected compromise with Master Severic Nhal.
+
+### Location and jurisdiction safeguards
+
+- Frostgate Outer Hall remains outside the surveyed Domain boundary. The four-stage chain remains Outer Hall → Exchange Yard → Gateworks → Citadel. No invitation or diplomatic audience grants entry.
+- Blackthorne Ward remains the seat-town below Blackthorne Keep. Aliya's reception plan does not duplicate civic buildings inside the fortress.
+- Rimegard remains the seat of Rovan III. No military aid, additional convoy or new crossing follows automatically from courteous correspondence.
+- Valedorn remains the High Capital and location of the claimant custody process. The Domain's jurisdiction is not transferred to Valedorn by an archive exchange.
+- Blackfen remains Veyra's established base. A household report or relief statement is not proof of sabotage, theft or deliberate withholding.
+- Widow's Notch remains sealed. The new arcs do not create any new Domain location, map node, passage or underground entrance.
+- The Deep Reach remains a lawful five-stratum subsurface service under Eldar's sovereignty and Korvin's delegated administration. No new entrance, workforce, mineral output or route is added.
+
+### Integration and verification contract
+
+The five seed groups are stored in `game/authored-events/garamov-domain-crossroads.js` and appended to the existing political, diplomatic, dynastic and social event domains in `game/authored-event-expansion.js`. Their three-stage prerequisite flags, player-choice outcomes, personal consequences, Chronicle summaries and save persistence use the existing engine. They do not create a separate quest engine or require a save-schema change.
+
+Volume XXXIX is discoverable through the expanded-journey index, manuscript index, AI context map and dossier routes in `game/character-journey-weave.js`. Its seventeen named character routes remain within the existing 140-character journey registry. Cassian and Severic are deliberately excluded from the new volume's dossier routes, and the manuscript text remains authorial reference rather than automatic shared memory.
+
+**Current expected event totals after this additive expansion:** 626 dilemma events; 598 authored expansions; 1,878 choice options; 58 authored three-stage arcs; 174 authored stages; and 62 total three-stage chains including the four legacy chains. The 19 Domain-focused arcs remain the same; the five new arcs are wider-crown crossovers. The required checks are asserted in the authored-event expansion, character literary routing, Phase 2.2B adjudication, Phase 2.2B causal and full-campaign harness tests.
+
+The new files and event registration are on the dedicated follow-on branch until its pull request's CI checks complete. No local test execution is claimed in this report.
