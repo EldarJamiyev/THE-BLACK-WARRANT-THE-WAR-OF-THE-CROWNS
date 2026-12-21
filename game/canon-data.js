@@ -909,7 +909,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.blackthorneKeep,
     hasIllustratedPlate: true,
     resources: ['iron_ore', 'silver', 'slate', 'timber'],
-    presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne', 'odran_voss', 'kael_draven', 'aldwin_crowe', 'ysabet_marlowe', 'mistress_elowen', 'seraphine_ashford', 'mathias_wrenford', 'isolde_fenwick', 'tristan_valehart', 'eveline_rosenthal', 'darian_garamov', 'malcolm_greymark', 'hugh_fenmere', 'alistair_penrose', 'roland_ashcombe', 'benedict_crownhall', 'corvin_steelwright', 'garrick_morn', 'oswin_fletcher', 'edric_stoneward', 'roderic_vale', 'gareth_blackthorn', 'halric_voss', 'brynn_calder', 'torren_reed', 'evelyne_marcell', 'beatrice_fenwick', 'nella_reed', 'ysoria_vale'],
+    presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne', 'odran_voss', 'kael_draven', 'aldwin_crowe', 'ysabet_marlowe', 'mistress_elowen', 'seraphine_ashford', 'mathias_wrenford', 'isolde_fenwick', 'tristan_valehart', 'eveline_rosenthal', 'darian_garamov', 'malcolm_greymark', 'hugh_fenmere', 'alistair_penrose', 'roland_ashcombe', 'benedict_crownhall', 'corvin_steelwright', 'garrick_morn', 'oswin_fletcher', 'edric_stoneward', 'roderic_vale', 'gareth_blackthorn', 'halric_voss', 'brynn_calder', 'torren_reed', 'evelyne_marcell', 'beatrice_fenwick', 'nella_reed', 'ysoria_vale', 'togrul_garamov', 'tavian_rusk', 'halric_sorne'],
     description: 'Eldar Garamov\'s ancestral fortress built of Graveglass Quarry stone and Slate Widow roofing above Blackthorne Ward (4,400 residents), housing the Great Survey Archive, Garamov Mint, Garamov Family Vault, Winter Reserve Granaries, Blackthorne Infirmary, Black Banner Bastion, and Aliya\'s Rose Garden.'
   },
   {
@@ -952,7 +952,7 @@ export const CANON_SETTLEMENTS = [
     art: LOCATION_50_ART_ASSETS.ironvein,
     hasIllustratedPlate: true,
     resources: ['iron_ore', 'coal', 'copper', 'silver'],
-    presentCharacters: ['harlan_wycliffe'],
+    presentCharacters: [],
     description: 'Industrial heart of the Domain (2,900 residents), tied to Deep Crown Mine, Redvein Mine, Moonless Vault, and Coldflame Drift.'
   },
   {
@@ -1810,11 +1810,11 @@ export const CORE_CHARACTERS_72 = [
     name: 'Harlan Wycliffe',
     title: 'The Lord Quartermaster & Great Survey Keeper',
     polityId: 'garamov_domain',
-    locationId: 'ironvein',
+    locationId: 'frostgate_outer_hall',
     role: 'officer',
     art: ART_ASSETS.characters.harlan,
     personality: { honour: 84, ambition: 20, cynicism: 48, paranoia: 52, mercy: 64, greed: 8, compactLoyalty: 92 },
-    publicStance: 'Safeguards the 14 survey sheets, 121 principal pillar ledgers, and campaign provisions.',
+    publicStance: 'Off-roster quartermaster stationed at the Frostgate Exchange Yard outside the surveyed boundary; audits military grain, fodder and iron consignments separately from civil trade and does not add to any force establishment.',
     hiddenThought: 'Forged chronicles win cheap applause; verified seals and stocked wagons win wars.',
     initialRelation: { trust: 76, standing: 80, deterrence: 54 }
   },

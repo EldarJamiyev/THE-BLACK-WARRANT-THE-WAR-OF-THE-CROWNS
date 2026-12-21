@@ -5760,7 +5760,7 @@ const AUTONOMOUS_TRAVEL_CIRCUITS = Object.freeze({
   seraphine_ashford: { dest: 'rimewatch_fort', purpose: 'Alpine signal-beacon readiness inspection', minDay: 5, interval: 14 },
   lucien_veyne: { dest: 'frostgate', purpose: 'Frontier envoy reception & Compact legal briefing', minDay: 7, interval: 15 },
   odran_voss: { dest: 'frostgate_outer_hall', purpose: 'Courier seal verification & cipher ledger audit', minDay: 5, interval: 13 },
-  harlan_wycliffe: { dest: 'blackthorne_keep', purpose: 'Ironvein quarterly steel & winter-coal tally report', minDay: 9, interval: 18 },
+  harlan_wycliffe: { dest: 'ironvein', purpose: 'Quarterly steel, winter-coal and mine-safety tally from the Frostgate Exchange Yard', minDay: 9, interval: 18 },
   hadrik_stonehand: { dest: 'grimwater', purpose: 'Grimwater mill grain-escort & crossing audit', minDay: 8, interval: 17 },
   elsbeth_goldmere: { dest: 'blackfen', purpose: 'Goldmere grain convoy escort & causeway toll parley', minDay: 6, interval: 16 },
   roderic_vael: { dest: 'ironholt', purpose: 'Iron-corridor military coalition muster', minDay: 7, interval: 18 },

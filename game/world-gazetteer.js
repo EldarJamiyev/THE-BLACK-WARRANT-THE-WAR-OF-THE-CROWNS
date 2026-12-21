@@ -119,9 +119,9 @@ export const GAZETTEER_LOCATIONS = [
     "resources": [
       "external_exchange_trade"
     ],
-    "infrastructure": "Diplomatic Outer Hall, External Exchange Yard (OUTSIDE Boundary)",
+    "infrastructure": "Frostgate Outer Hall, External Exchange Yard, Compact Ledger and Flagstone Stain (OUTSIDE surveyed boundary)",
     "canonStatus": "CANON-NEW",
-    "description": "Frostgate Outer Hall (The Uncrossed Threshold) — Crossing in Frostgate Exterior. Pop 280, Garrison 40. Diplomatic Outer Hall, External Exchange Yard (OUTSIDE Boundary)."
+    "description": "Frostgate Outer Hall — The Uncrossed Threshold. This existing crossing node remains outside the surveyed Domain: envoys, Rimegard clerks and merchants conduct business here without entering. The flagstone where King Arveth II violated the truce and executed Frost Marshal Roderan is retained, edged with white quartz as the Flagstone Stain. Harlan Wycliffe is stationed here off-roster, auditing military grain, fodder and iron consignments separately from civil trade. The Outer Hall is not a Domain entrance, garrison expansion or new settlement."
   },
   {
     "id": "ironvein",
@@ -148,9 +148,9 @@ export const GAZETTEER_LOCATIONS = [
       "anthracite",
       "silver"
     ],
-    "infrastructure": "Ironvein Redoubt, Forge Row, Deep Crown & Moonless Vault Mines",
+    "infrastructure": "Ironvein Redoubt, Forge Row, Deep Crown, Redvein, Moonless Vault and Coldflame Drift",
     "canonStatus": "CANON",
-    "description": "Ironvein & Redoubt (The Cold Anvil) — Town in Ironvein Valley. Pop 2,900, Garrison 90. Ironvein Redoubt, Forge Row, Deep Crown & Moonless Vault Mines.",
+    "description": "Ironvein & Redoubt — The Hearth That Never Cools. A seasonal clan smelting camp became a chartered industrial town under Maelor Garamov’s Ironvein Smelter Charter, which standardized weapon-iron and coin-blank purity. During Arveth II’s occupation the guild cooled its great bloomeries for forty days rather than surrender its charter. Master Hadrik Stonehand keeps the temper-ledgers; Bramwell and Maren Cinderwright tend Forge Row’s founding furnaces; Foreman Darek Halverson inspects mine safety after his own disabling pre-Banner cave-in injury. Miners mark the Ash-Mark Oath in cold soot and are counted on the shift slate. The Collapse of Shaft Nine trapped forty-two miners; it is distinct from the earlier Frostgate Relief rescue. A walled upper gallery at Bitterglass Mine was used to hold Elira; Bitterglass is a custody network and gallery record, not a separate settlement or map pin. The Coldflame Seam Dilemma weighs winter steel output against gas-pocket risk, guild trust and a sixty-day timber-shoring programme.",
     "art": "assets/art/locations/Ironvein Redoubt — Garamov Domain · Mining and Industrial Junction.jpeg",
     "hasIllustratedPlate": true,
     "plateTitle": "Ironvein Redoubt — Garamov Domain · Mining and Industrial Junction"
@@ -180,9 +180,9 @@ export const GAZETTEER_LOCATIONS = [
       "timber",
       "slate"
     ],
-    "infrastructure": "Grimwater Millworks, Causeway, Stonevein Grange",
+    "infrastructure": "Grimwater Millworks, upper weir, Bell of the Sluice, Causeway and Stonevein Grange",
     "canonStatus": "CANON",
-    "description": "Grimwater Basin (The Mill-Sluice) — Town in Grimwater Basin. Pop 2,200, Garrison 60. Grimwater Millworks, Causeway, Stonevein Grange."
+    "description": "Grimwater Basin — The Ledger of the Falling River. Mills and timber works stand beside the basalt gorge and its glacial drop. The former contested toll-weir became a communal grain-and-timber trust under the First Garamov Compact. Guildmistress Tamsin Brookwright audits flour yield before grinding; Master Sawyer Corin Vance oversees water-driven saws supplied by Alderbreak and Ravenbrook. The Bell of the Sluice marks dawn opening and dusk closure. The Winter of the Sealed Granary remains a warning against unlawful grain export. The Sluice-Gate Rationing Crisis asks whether scarce winter water-power goes to flour for Blackthorne Ward or to tannery and sawworks needed for leather and siege-timber repairs."
   },
   {
     "id": "greybridge",
@@ -359,9 +359,9 @@ export const GAZETTEER_LOCATIONS = [
       "pine_resin",
       "guides"
     ],
-    "infrastructure": "Woodlot Charter, Crowglass Track Hub, Alderbreak Edge",
+    "infrastructure": "Woodlot Charter, Crowglass Track Hub, Alderbreak Edge and Lantern-Law trail marks",
     "canonStatus": "CANON-PROMOTED",
-    "description": "Pinefall (The Resin Stand) — Village in Crowglass Forest. Pop 920, Garrison 20. Woodlot Charter, Crowglass Track Hub, Alderbreak Edge."
+    "description": "Pinefall — The Resin Stand. An existing Crowglass Forest village, not a new forest pin. During Eldar’s ages fifteen to twenty mountain resistance, tracks around Pinefall, Wolfcross and the Longdark locality sheltered scouts and couriers while occupied keeps remained in Crown hands. Matriarch Brenna Wolfwalker’s trackers read wind-scoured snow and wolf sign; charcoal-burner Hobb Kettlefold supplies frontier watch fuel. Lantern-Law requires a horn-lantern and sworn guide after dusk; porch tinder and broth are left for lost Wardens. Blind Fog is a grounded valley-weather condition, not a haunting. The Vanished Patrol’s stacked belt-buckles remain unexplained without supernatural inference. Smugglers’ Blaze concerns unlicensed trail marks and the choice between seizure and lawful auxiliary guide service."
   },
   {
     "id": "whitebarrow",
@@ -387,9 +387,9 @@ export const GAZETTEER_LOCATIONS = [
       "terrace_grain",
       "root_crops"
     ],
-    "infrastructure": "Communal Granary, Seed-Grain Register",
+    "infrastructure": "Communal Granary, Seed-Grain Register, First-Sack Tithe and Ash-Grain Cellar",
     "canonStatus": "CANON-PROMOTED",
-    "description": "Whitebarrow (Terrace of Seed) — Village in Frostgate Reach. Pop 1,080, Garrison 25. Communal Granary, Seed-Grain Register. During the Red Thaw of Frostgate (Eldar age 25), the former King’s coalition vanguard massacred civilians and destroyed the communal winter granary; reconstruction and restitution assessed against surviving administrations of participating allied Lesser Crown contingents were separately recorded, not charged to Rovan’s Garam treasury. Population, garrison and current infrastructure remain the Campaign Day 1 register, not an immediate post-war count."
+    "description": "Whitebarrow — The Scarred Granary. The existing Frostgate Reach village was scarred when Arveth II’s Red Thaw vanguard burned its communal winter granary and massacred villagers. Reeve Aldous Barrowman survived and helped rebuild the stone grain terraces; Elspeth of Gatewatch leads the seamstresses and maintains winter signal-flags. Each harvest’s First-Sack Tithe seals the first barley sack before the village. One scorched foundation stone, the Ash-Grain Cellar, remains at the rebuilt granary threshold. Gatewatch is an existing watch-post landmark, not a new settlement. In the Whitebarrow Restitution Envoy dilemma a defeated Lesser Crown offers discounted silver for quiet settlement; Eldar may take the money or require full public grain restitution for the families. Population and garrison baselines remain unchanged."
   },
   {
     "id": "wolfcross",
@@ -415,9 +415,9 @@ export const GAZETTEER_LOCATIONS = [
       "licensed_guides",
       "furs"
     ],
-    "infrastructure": "Wolf's Saddle Pack-Permit Station, Houndsgate Relay",
+    "infrastructure": "Wolf’s Saddle Pack-Permit Station, Houndsgate Relay, tracker tally boards and Lantern-Law",
     "canonStatus": "CANON-PROMOTED",
-    "description": "Wolfcross (Trackers' Oath) — Village in Crowglass Forest. Pop 740, Garrison 20. Wolf's Saddle Pack-Permit Station, Houndsgate Relay."
+    "description": "Wolfcross — Trackers’ Oath. The existing Crowglass Forest village houses guides whose authority depends on knowledge, consent and reliable route marks. Brenna Wolfwalker keeps a carved tally of scouts who did not return from the fog; the record does not establish how they died. The Longdark is a forest locality and trail, not an additional settlement, garrison or map marker. In Smugglers’ Blaze, Eldar may suppress unlicensed blazes and risk losing local reconnaissance trust, or enroll Brenna’s trackers as Domain Warden auxiliaries without creating a new military formation."
   },
   {
     "id": "rimegard",
