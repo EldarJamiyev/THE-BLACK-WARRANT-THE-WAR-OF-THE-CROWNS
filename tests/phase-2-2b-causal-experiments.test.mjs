@@ -475,7 +475,7 @@ test('Phase 2.2B Section 4: Four controlled player-decision experiments from ide
   };
 });
 
-test('Phase 2.2B Section 6: Exhaustive audit of all 29 ordered 3-stage story arcs and all recurring campaign templates', () => {
+test('Phase 2.2B Section 6: Exhaustive audit of all 58 ordered 3-stage story arcs and all recurring campaign templates', () => {
   // Part A: All 29 ordered 3-stage AUTHORED_STORY_ARCS
   const eventById = new Map(DILEMMA_EVENTS.map(e => [e.id, e]));
   const arcAuditRecords = [];
