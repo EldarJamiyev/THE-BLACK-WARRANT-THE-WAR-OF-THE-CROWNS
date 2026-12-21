@@ -55,6 +55,8 @@ export function createInitialCampaignEventState() {
     nextSerial: 1,
     lastIncidentDay: 0,
     lastDilemmaDay: 0,
+    lastProjectTickDay: 0,
+    locationProjects: [],
     cooldowns: {},
     history: [],
     totals: { incidents: 0, dilemmasTriggered: 0, dilemmasResolved: 0 }
@@ -71,6 +73,8 @@ export function ensureCampaignEventState(state) {
   ecosystem.nextSerial = Math.max(1, Math.floor(Number(ecosystem.nextSerial) || 1));
   ecosystem.lastIncidentDay = Math.max(0, Math.floor(Number(ecosystem.lastIncidentDay) || 0));
   ecosystem.lastDilemmaDay = Math.max(0, Math.floor(Number(ecosystem.lastDilemmaDay) || 0));
+  ecosystem.lastProjectTickDay = Math.max(0, Math.floor(Number(ecosystem.lastProjectTickDay) || 0));
+  ecosystem.locationProjects = Array.isArray(ecosystem.locationProjects) ? ecosystem.locationProjects.slice(0, 32) : [];
   ecosystem.cooldowns = ecosystem.cooldowns && typeof ecosystem.cooldowns === 'object' && !Array.isArray(ecosystem.cooldowns)
     ? ecosystem.cooldowns
     : {};
@@ -154,6 +158,10 @@ function npcName(agent) {
 }
 function grainUnitPrice(state) {
   return Math.max(1, Number(state?.economy?.marketHistory?.goldmereGrainPrice || 18));
+}
+
+function campaignEventAlreadyResolved(state, key) {
+  return (state?.eventEcosystem?.history || []).some(item => item?.key === key && item.status === 'resolved');
 }
 
 function choice(id, label, effects) {
@@ -826,6 +834,184 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
     }
   }
 
+  ,
+  {
+    key: 'garamov_ironvein_coldflame', domain: 'economy', priority: 118, cooldownDays: 90,
+    inspect(state) {
+      const site = state?.livingRealm?.settlementStates?.ironvein;
+      if (!site || campaignEventAlreadyResolved(state, 'garamov_ironvein_coldflame')) return null;
+      const severity = Number(state?.blackfrost?.overallSeverity || 0);
+      if (Number(site.scarcityLevel || 0) < 24 && Number(site.unrest || 0) < 25 && severity < 65) return null;
+      return { settlementId:'ironvein', name:site.name || 'Ironvein', scarcity:Math.round(site.scarcityLevel || 0), unrest:Math.round(site.unrest || 0), coldflameSeverity:severity };
+    },
+    build(state, facts) {
+      const treasury = Number(state?.economy?.treasurySM || 0);
+      const output = choice('force_coldflame_output', 'Drive the Coldflame seam harder for immediate winter steel and mint returns; accept higher gas, collapse and guild-alienation risk.', {
+        treasurySM: 300, honour: -2,
+        settlementDelta:{id:'ironvein',commercialActivity:12,tradeIntegrity:-8,unrest:8,garrisonReadiness:-3},
+        institutionDelta:{settlementId:'ironvein',settlementName:'Ironvein',institutionType:'armoury',healthPctDelta:-6,staffingPctDelta:-3},
+        polityDelta:{id:'garamov_domain',vassalLoyaltyAvgDelta:-4}
+      });
+      const cost = treasury >= 260 ? 260 : 0;
+      const shoring = choice('enforce_timber_shoring', 'Enforce Hadrik Stonehand and Darek Halverson’s timber-shoring rota; slow output for sixty days while protecting the guild and the seam.', {
+        treasurySM:-cost, honour:3, mercy:2,
+        settlementDelta:{id:'ironvein',commercialActivity:-12,tradeIntegrity:8,unrest:-7,garrisonReadiness:3},
+        institutionDelta:{settlementId:'ironvein',settlementName:'Ironvein',institutionType:'armoury',healthPctDelta:4,staffingPctDelta:5},
+        polityDelta:{id:'garamov_domain',vassalLoyaltyAvgDelta:3}
+      });
+      shoring.domainLocationProject = {
+        id:'ironvein_timber_shoring',
+        settlementId:'ironvein',
+        durationDays:60,
+        restoreDelta:{commercialActivity:12},
+        completionDelta:{tradeIntegrity:4,garrisonReadiness:3,unrest:-2}
+      };
+      return {
+        title:'The Coldflame Seam Dilemma',
+        category:'domain_industry',
+        summary:'At Ironvein Redoubt, Hadrik Stonehand’s temper-ledgers and Darek Halverson’s mine-safety slate disagree with the new output forecast. Bramwell and Maren Cinderwright warn that another forced increase will cool the guild’s trust faster than the furnaces cool. Shaft Nine’s forty-two trapped miners remain a separate historic collapse; Elira’s Bitterglass gallery is not the same mine incident.',
+        subjectId:'ironvein',
+        choices:[output,shoring]
+      };
+    }
+  },
+  {
+    key: 'garamov_grimwater_sluice', domain: 'economy', priority: 112, cooldownDays: 70,
+    inspect(state) {
+      const site = state?.livingRealm?.settlementStates?.grimwater;
+      if (!site || campaignEventAlreadyResolved(state, 'garamov_grimwater_sluice')) return null;
+      const season = String(state?.weather?.season || state?.meta?.season || '').toLowerCase();
+      const winterFreeze = (season.includes('winter') || season.includes('snow')) && Number(state?.blackfrost?.overallSeverity || 0) >= 45;
+      if (!winterFreeze && Number(site.scarcityLevel || 0) < 25 && Number(site.unrest || 0) < 30) return null;
+      return { settlementId:'grimwater', name:site.name || 'Grimwater', scarcity:Math.round(site.scarcityLevel || 0), unrest:Math.round(site.unrest || 0), winterFreeze };
+    },
+    build(state, facts) {
+      const mill = choice('divert_water_to_flour', 'Divert the available water-power to emergency flour milling for Blackthorne Ward; defer tannery and timber-saw output.', {
+        treasurySM:-80, mercy:4, honour:3,
+        settlementDelta:[
+          {id:'grimwater',commercialActivity:-8,tradeIntegrity:2},
+          {id:'blackthorne_keep',foodBalanceT:160,scarcityLevel:-6,unrest:-4}
+        ],
+        institutionDelta:{settlementId:'grimwater',settlementName:'Grimwater',institutionType:'millworks',healthPctDelta:2,staffingPctDelta:5}
+      });
+      const works = choice('preserve_tannery_and_saws', 'Keep the water on tannery and timber-saws; preserve military leather and siege-timber repairs while accepting tighter civilian flour supply.', {
+        honour:1,
+        settlementDelta:[
+          {id:'grimwater',commercialActivity:7,tradeIntegrity:4,garrisonReadiness:5},
+          {id:'blackthorne_keep',foodBalanceT:-80,scarcityLevel:4,unrest:3}
+        ],
+        institutionDelta:{settlementId:'grimwater',settlementName:'Grimwater',institutionType:'tannery_and_saws',healthPctDelta:4,staffingPctDelta:2}
+      });
+      return {
+        title:'The Sluice-Gate Rationing Crisis',
+        category:'domain_civil_supply',
+        summary:'The upper Grimwater weir is restricted. Guildmistress Tamsin Brookwright will not grind uninspected grain; Master Sawyer Corin Vance warns that every diverted race delays bridge-beam and siege-timber repairs. The Bell of the Sluice still governs dawn opening and dusk closure, but winter water cannot serve every workshop at once.',
+        subjectId:'grimwater',
+        choices:[mill,works]
+      };
+    }
+  },
+  {
+    key: 'garamov_crowglass_smugglers_blaze', domain: 'security', priority: 108, cooldownDays: 80,
+    inspect(state) {
+      const settlements = state?.livingRealm?.settlementStates || {};
+      const wolf = settlements.wolfcross;
+      const pine = settlements.pinefall;
+      if (campaignEventAlreadyResolved(state, 'garamov_crowglass_smugglers_blaze')) return null;
+      const route = (state?.livingRealm?.tradeRoutes || []).find(item =>
+        item && Array.isArray(item.nodes) && (item.nodes.includes('pinefall') || item.nodes.includes('wolfcross')) &&
+        (['disrupted','blockaded'].includes(item.status) || Number(item.currentFlowRatio ?? 1) < 0.9)
+      );
+      const pressured = Number(wolf?.unrest || 0) >= 22 || Number(pine?.unrest || 0) >= 22;
+      if (!route && !pressured) return null;
+      const target = Number(wolf?.unrest || 0) >= Number(pine?.unrest || 0) ? 'wolfcross' : 'pinefall';
+      return { settlementId:target, settlementName:settlements[target]?.name || target, routeId:route?.id || null, flowRatio:route ? Number(route.currentFlowRatio ?? 1) : null };
+    },
+    build(state, facts) {
+      const burn = choice('burn_unlicensed_blazes', 'Close and burn the unlicensed forest blazes, seize illicit guide tallies and restore customs control; local reconnaissance trust will suffer.', {
+        treasurySM:120, honour:-1, legality:3,
+        settlementDelta:{id:facts.settlementId,tradeIntegrity:6,unrest:7,commercialActivity:-5},
+        polityDelta:{id:'garamov_domain',vassalLoyaltyAvgDelta:-3},
+        ...(facts.routeId ? {routeDelta:{id:facts.routeId,flowRatioDelta:0.08}} : {})
+      });
+      const guides = choice('enroll_wolfcross_trackers', 'Bring Brenna Wolfwalker’s willing trackers into the Domain Wardens’ auxiliary guide register under Lantern-Law; preserve local route knowledge without creating a new military formation.', {
+        treasurySM:-160, honour:4, legality:3,
+        settlementDelta:{id:'wolfcross',garrisonReadiness:5,tradeIntegrity:6,unrest:-5},
+        polityDelta:{id:'garamov_domain',vassalLoyaltyAvgDelta:3},
+        ...(facts.routeId ? {routeDelta:{id:facts.routeId,flowRatioDelta:0.08}} : {})
+      });
+      return {
+        title:'The Smugglers’ Blaze',
+        category:'domain_frontier_security',
+        summary:'Master Odran Voss’s cipher and patrol returns show unlicensed blazes through Crowglass Forest, bypassing Frostgate Exchange Yard. Matriarch Brenna Wolfwalker offers the trackers’ tally; Hobb Kettlefold warns that indiscriminate trail burning would also blind the lawful watch. The Longdark remains a forest locality, not a new settlement. The Blind Fog is weather and terrain, not a haunting.',
+        subjectId:facts.settlementId,
+        choices:[burn,guides]
+      };
+    }
+  },
+  {
+    key: 'garamov_frostgate_embargo_gambit', domain: 'diplomacy', priority: 116, cooldownDays: 90,
+    inspect(state) {
+      const site = state?.livingRealm?.settlementStates?.frostgate;
+      if (!site || campaignEventAlreadyResolved(state, 'garamov_frostgate_embargo_gambit')) return null;
+      const price = grainUnitPrice(state);
+      const garamWarWeariness = Number(state?.livingRealm?.polityPolitics?.garam?.warExhaustion || 0);
+      if (price < 26 && garamWarWeariness < 20) return null;
+      return {settlementId:'frostgate',name:site.name || 'Frostgate',grainPrice:price,garamWarWeariness};
+    },
+    build(state, facts) {
+      const treasury = Number(state?.economy?.treasurySM || 0);
+      const tonnes = 120;
+      const cost = tonnes * facts.grainPrice;
+      const inspections = choice('tighten_exchange_inspections', 'Tighten Outer Hall inspections and seal manifest loopholes; recover more customs control but risk a tighter food market.', {
+        treasurySM:180, legality:4,
+        settlementDelta:{id:'frostgate',commercialActivity:-8,tradeIntegrity:7,scarcityLevel:4,unrest:3}
+      });
+      const grainBays = treasury >= cost
+        ? choice('open_marcher_grain_bays', 'Open temporary tariff-free Exchange Yard bays for Marcher League grain convoys, paying the current Goldmere benchmark for 120 tonnes.', {
+            treasurySM:-cost, pendingGrainImportsT:tonnes, mercy:4, honour:2,
+            settlementDelta:{id:'frostgate',scarcityLevel:-5,foodBalanceT:tonnes,tradeIntegrity:4}
+          })
+        : choice('publish_import_readiness', 'Publish the costed Marcher League grain schedule and defer any purchase until the treasury can pay; no grain is created or ordered.', {
+            legality:4, honour:1,
+            settlementDelta:{id:'frostgate',unrest:-2}
+          });
+      return {
+        title:'The Embargo Gambit',
+        category:'domain_external_trade',
+        summary:'Goldmere grain prices or Rimegard pressure have reached the Exchange Yard’s review threshold. Harlan Wycliffe separates the military manifests from civil cargo, while Weighmaster Sorenna Mintward checks clipped silver and the Outer Hall keeps envoys outside the Closed Frontier. No merchant is admitted into the Domain by an exchange-yard tariff.',
+        subjectId:'frostgate_outer_hall',
+        choices:[inspections,grainBays]
+      };
+    }
+  },
+  {
+    key: 'garamov_whitebarrow_restitution_envoy', domain: 'diplomacy', priority: 114, cooldownDays: 3650,
+    inspect(state) {
+      const site = state?.livingRealm?.settlementStates?.whitebarrow;
+      if (!site || Number(state?.meta?.totalDaysElapsed || 0) < 13 || campaignEventAlreadyResolved(state, 'garamov_whitebarrow_restitution_envoy')) return null;
+      return {settlementId:'whitebarrow',name:site.name || 'Whitebarrow',unrest:Math.round(site.unrest || 0),scarcity:Math.round(site.scarcityLevel || 0)};
+    },
+    build(state, facts) {
+      const quiet = choice('accept_quiet_silver_settlement', 'Accept the defeated Lesser Crown’s discounted silver marks for the treasury and close the claim quietly; Whitebarrow’s public restitution remains incomplete.', {
+        treasurySM:320, honour:-3, legality:-2,
+        settlementDelta:{id:'whitebarrow',unrest:5,tradeIntegrity:-4},
+        polityDelta:{id:'garamov_domain',legitimacyDelta:-2,vassalLoyaltyAvgDelta:-2}
+      });
+      const publicRestitution = choice('demand_public_grain_restitution', 'Refuse a quiet discounted settlement and require full public grain restitution for Whitebarrow’s families.', {
+        honour:5, mercy:4, legality:5,
+        settlementDelta:{id:'whitebarrow',foodBalanceT:220,scarcityLevel:-8,unrest:-6,tradeIntegrity:4},
+        polityDelta:{id:'garamov_domain',legitimacyDelta:4,vassalLoyaltyAvgDelta:2}
+      });
+      return {
+        title:'The Whitebarrow Restitution Envoy',
+        category:'domain_justice_and_restitution',
+        summary:'A named envoy of a defeated Lesser Crown arrives at Frostgate Outer Hall with an offer of discounted silver marks. Reeve Aldous Barrowman and Elspeth of Gatewatch ask whether the rebuilt granary is to be remembered as a public obligation or converted into a quiet treasury receipt. Gatewatch is a watch-post landmark, not a new settlement.',
+        subjectId:'whitebarrow',
+        choices:[quiet,publicRestitution]
+      };
+    }
+  }
 ]);
 
 function isOnCooldown(ecosystem, key, day) {
@@ -920,6 +1106,20 @@ export function recordCampaignDilemmaResolution(state, event, choiceId, resolved
   const template = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === event.recurrenceKey);
   if (!template) return false;
 
+  const selectedChoice = (event.choices || []).find(item => item?.id === choiceId);
+  const project = selectedChoice?.domainLocationProject;
+  if (project && state?.livingRealm?.settlementStates?.[project.settlementId] &&
+      !ecosystem.locationProjects.some(item => item?.id === project.id && item.status === 'active')) {
+    ecosystem.locationProjects.unshift({
+      id: project.id, settlementId: project.settlementId,
+      startedOnDay: day, endsOnDay: day + Math.max(1, Math.floor(Number(project.durationDays) || 1)),
+      restoreDelta: { ...(project.restoreDelta || {}) },
+      completionDelta: { ...(project.completionDelta || {}) },
+      status: 'active'
+    });
+    ecosystem.locationProjects = ecosystem.locationProjects.slice(0, 32);
+  }
+
   ecosystem.cooldowns['dilemma:' + template.key] = day + template.cooldownDays;
   ecosystem.totals.dilemmasResolved++;
   const record = ecosystem.history.find(entry => entry && entry.id === event.id);
@@ -943,6 +1143,40 @@ export function recordCampaignDilemmaResolution(state, event, choiceId, resolved
     });
   }
   return true;
+}
+
+function applyLocationProjectDelta(state, settlementId, delta = {}) {
+  const settlement = state?.livingRealm?.settlementStates?.[settlementId];
+  if (!settlement || !delta || typeof delta !== 'object') return false;
+  const bounds = {
+    unrest:[0,100], scarcityLevel:[0,100], garrisonReadiness:[0,100],
+    foodBalanceT:[0,1000000], manpowerPool:[0,1000000], tradeIntegrity:[0,100],
+    commercialActivity:[0,200], harvestYieldRatio:[0.4,1.3]
+  };
+  for (const [field, change] of Object.entries(delta)) {
+    const range = bounds[field];
+    if (!range || !Number.isFinite(Number(change))) continue;
+    settlement[field] = Math.max(range[0], Math.min(range[1], Number(settlement[field] || 0) + Number(change)));
+  }
+  return true;
+}
+
+function tickDomainLocationProjects(state, ecosystem, day) {
+  if (ecosystem.lastProjectTickDay === day) return;
+  ecosystem.lastProjectTickDay = day;
+  for (const project of ecosystem.locationProjects) {
+    if (!project || project.status !== 'active' || day < Number(project.endsOnDay || Infinity)) continue;
+    applyLocationProjectDelta(state, project.settlementId, project.restoreDelta);
+    applyLocationProjectDelta(state, project.settlementId, project.completionDelta);
+    project.status = 'completed';
+    project.completedOnDay = day;
+    pushBounded(ecosystem.history, {
+      id:'location_project_' + project.id + '_' + day,
+      key:project.id, day, type:'location_project', status:'completed',
+      settlementId:project.settlementId, startedOnDay:project.startedOnDay,
+      durationDays:day - Number(project.startedOnDay || day)
+    });
+  }
 }
 
 const INCIDENT_RULES = Object.freeze([
@@ -1028,6 +1262,7 @@ export function tickCampaignWorldEvents(state) {
   const ecosystem = ensureCampaignEventState(state);
   if (!state || typeof state !== 'object') return null;
   const day = currentDay(state);
+  tickDomainLocationProjects(state, ecosystem, day);
   if (day - ecosystem.lastIncidentDay < 2 && ecosystem.lastIncidentDay > 0) return null;
 
   const candidates = [];
@@ -1084,6 +1319,8 @@ export function getCampaignEventSystemStats(state) {
     historyLimit: CAMPAIGN_EVENT_HISTORY_LIMIT,
     worldEventLimit: CAMPAIGN_WORLD_EVENT_LIMIT,
     cooldownKeys: Object.keys(ecosystem.cooldowns).length,
+    activeLocationProjects: ecosystem.locationProjects.filter(item => item?.status === 'active').length,
+    completedLocationProjects: ecosystem.locationProjects.filter(item => item?.status === 'completed').length,
     ...ecosystem.totals,
     nextSerial: ecosystem.nextSerial
   };
