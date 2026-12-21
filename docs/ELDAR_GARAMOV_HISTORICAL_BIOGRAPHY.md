@@ -42,7 +42,7 @@ This is a companion biography, not a replacement for the official six-part, eigh
 13. Granaries, justice and the daily burdens of sovereignty.
 14. Shaft Nine, Graveglass and the frontier's human cost.
 15. The Unforgiven Mistake.
-16. Elira Garamov's final fever.
+16. Elira Garamov's captivity, custody death and the Field Names Ledger.
 17. Greybridge and the bridge over glory.
 18. Aliya, the Rose of Blackthorne and the Standing Regency.
 19. House Garamov, family, counsel and the Veiled Court.
@@ -168,7 +168,7 @@ This episode belongs to a later chapter of the life and is developed in Part XV.
 
 ## The Unanswered Call — age twenty-seven
 
-This episode belongs to the final illness of Elira Garamov and is developed in Part XVI. Eldar privately asked someone he trusted to stand with him. No answer came, and no explanation was later received. The person is unidentified. The silence did not make Eldar incapable of love, support or trust; it remained a private grief.
+This episode belongs to the final search for Elira in Bitterglass custody and is developed in Part XVI. Eldar privately asked someone he trusted to stand with him. No answer came, and no explanation was later received. The person is unidentified. The silence did not make Eldar incapable of love, support or trust; it remained a private grief.
 
 # Part IV — Frostgate Relief and the first independent command
 
@@ -490,8 +490,8 @@ That is the boundary between history and play. The biography ends with the world
 
 | Person | Established relationship and influence | Continuity boundary |
 |---|---|---|
-| Roderan Garamov | Father; taught frontier inspection, fortifications and practical sovereignty. | Died at Eldar's age twenty from winter illness after northern outpost inspection; not assassinated. |
-| Elira Garamov | Mother; taught petitions, household law, accounts and civil responsibility. | Died at age twenty-seven after prolonged fever; no proven poisoning or assassination. |
+| Roderan Garamov | Father; common-born officer who rose to Lord Marshal of the Frost-Vanguard; taught frontier inspection, fortifications and practical sovereignty. | Publicly executed by King Arveth II when Eldar was fifteen; Eldar witnessed the execution. |
+| Elira Garamov | Mother; common-born field-medical and records worker who taught petitions, household law, accounts and civil responsibility. | Seized into Crown custody when Eldar was fifteen; killed by remaining Arveth loyalists during a Bitterglass transfer at twenty-seven, ordered by Bastian Harrow. |
 | Serella Garamov | Elder sister, four years older; later Keeper of the Dynastic Register and Regency Council chair. | Not an unnamed betrayer; her childhood bond needs additional scene-level source material. |
 | Cassian Garamov | Cousin; attentive to foreign merchant discourse. | Later compromised by Master Severic Nhal and the Veiled Court; not automatically responsible for adolescent betrayals. |
 | Aliya Jamiyeva | Wife from age thirty-one; Grand Duchess by marriage; independent civil partner. | Retains her own name, voice and authority limits; not a sworn military commander. |
