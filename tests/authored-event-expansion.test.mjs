@@ -513,5 +513,5 @@ test('the five wider-crown crossroads arcs preserve the Compact, claimant, custo
   assert.match(allSummaries, /signed a new alliance/i);
   assert.match(allSummaries, /four of seven|four-of-seven|recognition/i);
   assert.match(allSummaries, /source identity|source/i);
-  assert.match(allSummaries, /Cassian Garamov's separate secret/i);
+  assert.doesNotMatch(allSummaries, /Cassian|Severic|Veiled Court/i, 'public event summaries must not disclose protected character histories');
 });
