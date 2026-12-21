@@ -42,7 +42,7 @@ This is a companion biography, not a replacement for the official six-part, eigh
 13. Granaries, justice and the daily burdens of sovereignty.
 14. Shaft Nine, Graveglass and the frontier's human cost.
 15. The Unforgiven Mistake.
-16. Duchess Elira's final fever.
+16. Elira Garamov's final fever.
 17. Greybridge and the bridge over glory.
 18. Aliya, the Rose of Blackthorne and the Standing Regency.
 19. House Garamov, family, counsel and the Veiled Court.
@@ -56,7 +56,7 @@ This is a companion biography, not a replacement for the official six-part, eigh
 
 House Garamov is an old ruling house whose authority rests on continuity, compact law, the custody of records and the difficult work of governing a mountain domain. Its ancestral seat is Blackthorne Keep, a stone stronghold above Blackthorne Ward, beneath the immense northern presence of Night's Crown. Its standing is not the same as the authority of the Garam Empire. The Garamov Domain lies within Garam's formal borders, but its ancient Compact protects extensive internal self-government. It is not an eighth empire, and the Grand Duke is not the King of Garam.
 
-Eldar was raised at Blackthorne Keep by Grand Duke Roderan Garamov and Duchess Elira Garamov. The records name his parents and establish the house in which he grew, but they do not provide a verified birth date, a full birth narrative, or a complete genealogical sequence of earlier Garamovs. They do not establish the circumstances of his birth, the witnesses present, or the state of the household on that day. No calendar year should be invented to make the opening of the biography appear more complete.
+Eldar was raised at Blackthorne Keep by Grand Duke Roderan Garamov and Elira Garamov Garamov. The records name his parents and establish the house in which he grew, but they do not provide a verified birth date, a full birth narrative, or a complete genealogical sequence of earlier Garamovs. They do not establish the circumstances of his birth, the witnesses present, or the state of the household on that day. No calendar year should be invented to make the opening of the biography appear more complete.
 
 The family record also establishes Vane Garamov as Roderan's father and Eldar's paternal grandfather. Vane is alive at the campaign opening and remains within the household of Blackthorne Keep as a House elder, not a former Grand Duke or constitutional office-holder. His influence is personal: he taught Eldar to distinguish inherited memory from authenticated history, custom from law, and confidence from proof. His age, birth date, spouse and eventual lifespan remain open. The binding details and two recorded lessons are set out in [Vane Garamov's canonical historical biography](./VANE_GARAMOV_EVIDENCE_LEDGER.md).
 
@@ -72,7 +72,7 @@ The house's traditions are only partly recorded. The ancestral signet ring, the 
 
 Vane's place in Eldar's education was neither a second military curriculum nor a substitute for his parents. As Roderan's father and Eldar's paternal grandfather, he offered the perspective of a House elder. His concern was how the family remembered its past and how a future ruler tested inherited claims. In Eldar's ninth year, he used a repeated family account to teach the difference between recollection and authenticated evidence. In Eldar's fourteenth year, he required the boy to state the strongest evidence against his own conclusion and identify what would cause him to revise it. These lessons did not disclose a new branch of the ancestry or establish a line from Maelor.
 
-Vane remained a private mentor, not a sovereign office-holder. He did not command the Domain, hold court or control the Dynastic Register. After Roderan's death, the High Court confirmed Eldar's succession under the Compact; Vane's family status did not replace that legal process.
+Vane remained a private mentor, not a sovereign office-holder. He did not command the Domain, hold court or control the Dynastic Register. King Arveth II publicly executed Roderan when Eldar was fifteen; no inherited succession followed. Eldar and allied mountain communities recovered Blackthorne Keep at twenty, when the Seven Hearths supported a provisional administration and Eldar became Provisional Warden by public mandate. Vane's family status neither created nor replaced that mandate.
 
 ## Roderan and Elira: two educations in one household
 
@@ -146,7 +146,7 @@ The event refined his understanding of private trust. Access to a confidence is 
 
 ## The False Accusation — age twenty
 
-During the first period of his inheritance, Eldar was blamed for an unauthorized requisition he had not ordered. The actual culprit was an administrator protected by a powerful patron. Dated orders and store records cleared Eldar of issuing the requisition, but the patron prevented a complete public reckoning with the administrator.
+During the first period of the provisional administration, Eldar was blamed for an unauthorized requisition he had not ordered. The actual culprit was an administrator protected by a powerful patron. Dated orders and store records cleared Eldar of issuing the requisition, but the patron prevented a complete public reckoning with the administrator.
 
 Eldar refused to falsify records or punish innocent staff to satisfy public anger. The case revealed the difference between being cleared of a charge and seeing justice fully carried through. His later insistence on evidence, audit and accountability did not arise from paranoia; it arose from knowing what a protected falsehood could do to a functioning administration.
 
@@ -168,13 +168,13 @@ This episode belongs to a later chapter of the life and is developed in Part XV.
 
 ## The Unanswered Call — age twenty-seven
 
-This episode belongs to the final illness of Duchess Elira and is developed in Part XVI. Eldar privately asked someone he trusted to stand with him. No answer came, and no explanation was later received. The person is unidentified. The silence did not make Eldar incapable of love, support or trust; it remained a private grief.
+This episode belongs to the final illness of Elira Garamov and is developed in Part XVI. Eldar privately asked someone he trusted to stand with him. No answer came, and no explanation was later received. The person is unidentified. The silence did not make Eldar incapable of love, support or trust; it remained a private grief.
 
 # Part IV — Frostgate Relief and the first independent command
 
 The first independent operational command came when Eldar was eighteen. A winter blizzard tore the timber snow-gallery from the upper shoulder of the Rimegate Road. Forty-two Ironvein miners and winter travellers were trapped in an exposed, ice-choked gorge above Gatewatch. The operation was not a ceremonial test. People were isolated in a place where the weather was closing the route.
 
-Roderan was ill with lung-fever in Blackthorne Keep. He nevertheless entrusted his son with thirty mounted escorts and pack-mules carrying dry charcoal, wool blankets and salt-meat. His instruction was direct: “Bring back living people, Eldar—not a song.”
+Roderan had been publicly executed by King Arveth II when Eldar was fifteen, and Elira remained in Crown custody. At eighteen Eldar led Frostgate Relief as an independent resistance commander with thirty mounted escorts and pack-mules carrying dry charcoal, wool blankets and salt-meat. His mission was to bring back living people, not to perform a feat for a dead father's approval.
 
 Eldar's first task was to reach the stranded group. He led the column through wind that cut ice across the mules' eyes and reached the trapped people near dusk on the second day. The miners and travellers were sheltering beneath overturned ore-sledges; some were already frostbitten. Eldar read the western sky and judged that a heavier snow-bank was moving off Blackfang Ridge. The gorge behind them would become impassable if they delayed until daylight.
 
@@ -188,17 +188,19 @@ The mission established his ability to act under pressure, but it also establish
 
 Frostgate Relief must never be confused with Shaft Nine. Both events involve forty-two people, but Frostgate concerns miners and travellers trapped after the collapse of a snow-gallery on Rimegate Road; Shaft Nine concerns a later mine collapse at Blackfang Ridge and a seventy-two-hour underground shoring effort. The number is the same; the incident is not.
 
-# Part V — Roderan's death and the inheritance
+# Part V — Roderan's execution, the resistance years and the recovery of Blackthorne Keep
 
-Two winters after Frostgate Relief, when Eldar was twenty, Roderan returned from an inspection of northern watch stations below Rimewatch Fort. He was coughing blood into a folded cloth. The established cause of death is winter illness after the northern outpost inspection. It was not a battlefield assassination. The existing sources do not provide a detailed medical chart or a long deathbed conversation, and no additional conspiracy should be added to his final illness.
+When Eldar was fifteen, King Arveth II publicly executed Roderan Garamov. Roderan was common-born and had risen through service to become Lord Marshal of the Frost-Vanguard. He defended unpaid veterans and opposed punitive orders against mountain households whose obligations had been met. Arveth treated that refusal as treason. Eldar witnessed the execution. The event was not a natural death, a winter illness or a battlefield accident.
 
-Roderan's death changed the meaning of every lesson. Eldar had been raised to inspect the frontier and understand the stores; now he had to answer for them. The Garamov Family Vault received Roderan, and the House High Court confirmed Eldar's succession under the Garamov Compact. Eldar inherited sovereign responsibility for the Domain. He did not inherit the Garam Imperial Crown, and he did not acquire command of King Rovan III's Imperial Army.
+At the same purge, Elira Garamov was seized as a hostage by the Crown custody command under Lord Marshal Bastian Harrow. Eldar, Serella and eleven-year-old Toğrul escaped and entered the mountain resistance. Elira's captivity continued through the resistance years and the restoration of the Domain. The surviving record does not provide a complete route of custody or a continuously verified location; later fragments of her Field Names Ledger became evidence leads, not a complete archive.
 
-King Rovan III rode north from Rimegard with two hundred Direwolf lancers and halted outside Frostgate Outer Hall, one pace short of the surveyed boundary. The gesture acknowledged the law that separated the two jurisdictions. Eldar met him in dark wool and plain blackened steel. Rovan spoke of Roderan as a difficult man to move. Eldar answered by referring to the 121 pillars and the matching authenticated survey copies. He offered safe conduct to the King's envoys at the Outer Hall and honest weights to grain merchants at the Exchange Yard, while keeping the Imperial Army on the King's side of the stones.
+Eldar did not inherit a ducal title or sovereign office from Roderan. For five years he served as an independent resistance commander alongside allied mountain communities. At eighteen he led the separate Frostgate Relief operation, rescuing forty-two trapped miners and travellers with thirty mounted escorts and pack-mules. The fourteen-hour return brought all forty-two out alive; two escorts were killed and seven wounded. Roderan did not commission or command that operation.
 
-The meeting was Eldar's first major exercise of sovereign authority. It was not a declaration of hostility toward Garam. It was an assertion that friendship between rulers was strongest when each understood the legal boundary of the other's power. Rovan respected that answer. Their relationship thereafter remained a relationship between two rulers whose interests could align without merging their commands.
+At twenty, after five years of resistance, Eldar and allied mountain communities retook the Crown-held Blackthorne Keep. The Seven Hearths supported a provisional administration, and Eldar became Provisional Warden and military protector by public mandate. The recovery was a restoration of local government and practical authority, not an inherited succession and not yet formal recognition of a Grand Dukedom. The provisional administration had to rebuild its courts, stores, roads, garrisons and records while continuing to defend the recovered Domain.
 
-Succession gave Eldar the office. It did not give him all the authority he would later earn. That distinction would become central to his politics: inherited lawful jurisdiction was one kind of legitimacy; demonstrated stewardship and service were another; neither alone entitled him to the High Throne of All Crowns.
+The False Accusation belongs to this first period of provisional administration. An unauthorised requisition Eldar had not ordered was attributed to him. Dated orders and store records identified Steward Pellor Dain as responsible, while Lord Arcten Varr's patronage prevented a complete public reckoning. Eldar disclosed the records and refused retaliatory falsehood or an unlawful counter-charge. This was an administrative test after the recovery, not the consequence of a hereditary succession.
+
+King Rovan III was already reigning by Eldar's age-twenty meeting. Rovan was not responsible for Roderan's execution, Elira's seizure or the later Red Thaw invasion. Arveth II, having been deposed before that meeting, would return as the age-twenty-five invader. The Second Garamov Compact, sealed after the Red Thaw with Rovan III and the Seven Hearths, later restored formal recognition of the bounded Domain and recognized Eldar as Grand Duke. It did not retroactively turn the age-twenty recovery into an inherited office.
 
 # Part VI — The trials of the young Grand Duke
 
@@ -306,7 +308,7 @@ Eldar was twenty-five and Toğrul twenty-one. The Banner deployed 650 sworn memb
 
 The unnamed former King of Garam died in single combat while armed and actively resisting after refusing the chance to surrender. King Rovan III was already reigning as King of Garam and did not order the invasion. Rovan's forces operated on the Garam side of the frontier, without entering the Domain absent Eldar's express permission. Rovan reaffirmed the existing Compact; restitution was to be assessed against the surviving administrations of the participating allied Lesser Crown contingents and was recorded separately from Domain taxation and mineral revenue, not paid by Garam. The War of the Broken Compact did not create a new Compact, new royal succession or new Garam polity.
 
-The event is separate from Frostgate Relief, Widow's Notch, the Siege of Frostwall, Shaft Nine, the age-twenty-six winter-crossing error, Duchess Elira's age-twenty-seven death and Greybridge at age twenty-eight. None of their fixed outcomes, casualty figures or causes are altered.
+The event is separate from Frostgate Relief, Widow's Notch, the Siege of Frostwall, Shaft Nine, the age-twenty-six winter-crossing error, Elira Garamov's age-twenty-seven death and Greybridge at age twenty-eight. None of their fixed outcomes, casualty figures or causes are altered.
 
 
 
@@ -388,7 +390,7 @@ This is the clearest recorded example of Eldar accepting personal fault where th
 
 The affected person's refusal of reconciliation remains valid. Restitution does not purchase forgiveness. A sovereign may repair the material loss and still be unable to restore a relationship. Eldar did not punish the person for refusing to forgive him.
 
-# Part XVI — Duchess Elira's final fever
+# Part XVI — Elira Garamov's final fever
 
 At twenty-seven, Eldar sat beside his mother's bed through the final period of her prolonged fever. The biographical brief records five weeks of evenings spent at her bedside after the councils of the day. Serella was present during this period. Elira's final counsel and her death belong to the same intimate history, though the precise wording of the final exchange has not been preserved in the material available to this edition.
 
