@@ -10,11 +10,11 @@ Eldar is the setting's singular, near-mythic human standard. In every scene duri
 
 1. [the-making-of-the-unconquered.md](./the-making-of-the-unconquered.md) — expanded lifetime chronicle (Movements I–VII plus Part II — The Private Ledger, Movements VIII–XI), 22,776 whitespace-separated words.
 
-The chronicle covers childhood and family foundations, including Toğrul as Eldar’s four-years-younger full brother, adolescence and the ten formative experiences, Frostgate Relief, succession, the Lost Brotherhood and Black Banner, war and frontier trauma, Widow's Notch, the age-26 winter-crossing mistake, Elira's final illness and death, Greybridge, marriage to Aliya, and Eldar's public/private emotional interiority. Toğrul’s companion biography separately develops the youngest Garamov sibling and household champion without turning him into a commander or Black Banner enrollee.
+The chronicle covers childhood and family foundations, including Toğrul as Eldar’s four-years-younger full brother, adolescence and the ten formative experiences, Frostgate Relief, Roderan's execution at age fifteen, Blackthorne's recovery and Eldar's provisional mandate at twenty, the Lost Brotherhood and Black Banner, war and frontier trauma, Widow's Notch, the age-26 winter-crossing mistake, Elira's captivity and killing in Bitterglass custody at twenty-seven, Greybridge, marriage to Aliya, and Eldar's public/private emotional interiority. Toğrul’s companion biography separately develops the youngest Garamov sibling and household champion without turning him into a commander or Black Banner enrollee.
 
 ## Age-25 historical campaign
 
-- [red-thaw-of-frostgate.md](./red-thaw-of-frostgate.md) — complete historical companion narrative of the Red Thaw of Frostgate / War of the Broken Compact. It follows Widow's Notch at age twenty-four and precedes the established age-twenty-six winter-crossing decision. King Rovan III is already reigning; the antagonist is the unnamed former King of Garam, predecessor of King Rovan III. The 650 Bannermen and 400 Domain defenders are existing deployments; casualty values remain provisional and reconciled. Korvin commands the external Frost-Ledger Closure. The narrative preserves the Banner, Warden, garrison, household-champion and Deep Reach boundaries.
+- [red-thaw-of-frostgate.md](./red-thaw-of-frostgate.md) — complete historical companion narrative of the Red Thaw of Frostgate / War of the Broken Compact. It follows Widow's Notch at age twenty-four and precedes the established age-twenty-six winter-crossing decision. King Rovan III is already reigning; the antagonist is King Arveth II, the deposed former King of Garam and predecessor of King Rovan III. The 650 Bannermen and 400 Domain defenders are existing deployments; casualty values remain provisional and reconciled. Korvin commands the external Frost-Ledger Closure. The narrative preserves the Banner, Warden, garrison, household-champion and Deep Reach boundaries.
 
 ## Character Excellence Programme
 
@@ -35,7 +35,9 @@ The cast-wide development framework is indexed at [manuscript/character-developm
 - Preserve all established ages and event outcomes. Do not create a new family death or assign an existing betrayal to Serella, Cassian, Aliya, Cedric, Lucien, the sworn Banner or another named person.
 - Keep unnamed actors unnamed. Do not invent dates, casualties, sponsors, evidence, legal procedure or final dialogue for undated or unresolved events.
 - Birth date and circumstances remain unresolved. Childhood scenes may deepen the lived family environment without fabricating a birth emergency or calendar date.
-- Keep Roderan's death at age twenty and Elira's death at age twenty-seven exactly as canon records.
+- Keep Roderan's public execution by King Arveth II at Eldar's age fifteen; Elira is seized at the same time and remains in Bitterglass custody until her killing at Eldar's age twenty-seven.
+- At Eldar's age twenty, he and allied mountain communities recover Blackthorne Keep; the Seven Hearths support a provisional administration and Eldar becomes Provisional Warden by public mandate, not inheritance.
+- At Eldar's age twenty-five, King Rovan III, already reigning by the age-twenty meeting, recognizes the restored Domain through the Second Garamov Compact. Arveth II led the Red Thaw invasion; Rovan did not.
 - Keep Widow's Notch at age twenty-four, with the right-shoulder-lames wound, eleven dead, twenty-two wounded and fourteen Wardens rescued.
 - Keep Greybridge at age twenty-eight, with the four-day operation, three cracked ribs, four dead and nine wounded.
 - Keep Aliya's marriage at age thirty-one and preserve her independent identity and Regency Writ limits.
