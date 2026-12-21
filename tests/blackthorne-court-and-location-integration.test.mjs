@@ -503,7 +503,7 @@ test('Day-1 Blackthorne Keep presence is exactly forty while Harlan and Korvin r
   assert.equal(keep.presentCharacters.length,40);
   assert.equal(new Set(keep.presentCharacters).size,40);
   assert.deepEqual([...keep.presentCharacters].sort(),[...expected].sort());
-  const canonicalIds = new Set(ALL_COGNITIVE_NPCS.map(character => character.id));
+  const canonicalIds = new Set(CANON_CHARACTERS.map(character => character.id));
   for (const id of expected) assert.ok(canonicalIds.has(id),id+' must be an existing canonical cognitive character');
   assert.ok(!expected.includes('harlan_wycliffe'));
   assert.ok(!expected.includes('korvin_varga'));

@@ -87,7 +87,7 @@ if (GARAMOV_DAY_ONE_PHASE_ONE_ROSTER.length !== 17 || GARAMOV_DAY_ONE_PHASE_TWO_
     requiredKeepRoster.length !== 40 || new Set(requiredKeepRoster).size !== 40 ||
     keepRoster.length !== 40 || new Set(keepRoster).size !== 40 ||
     requiredKeepRoster.some(id => !keepRoster.includes(id)) || keepRoster.some(id => !requiredKeepRoster.includes(id))) fail("Day-1 Blackthorne Keep roster must be exactly 17 Phase 1 + 23 Phase 2 = 40 unique canonical people");
-if (requiredKeepRoster.some(id => !ALL_COGNITIVE_NPCS.some(person => person.id === id))) fail("Day-1 Keep roster contains a non-canonical cognitive character");
+if (requiredKeepRoster.some(id => !CANON_CHARACTERS.some(person => person.id === id))) fail("Day-1 Keep roster contains a non-canonical character record");
 if (keepRoster.includes("harlan_wycliffe") || keepRoster.includes("korvin_varga")) fail("Harlan Wycliffe and Korvin Varga must remain off the 40-person Keep roster");
 const harlanWycliffe = CANON_CHARACTERS.find(person => person.id === "harlan_wycliffe");
 const exchangeYard = GAZETTEER_LOCATIONS.find(location => location.id === "frostgate_outer_hall");
