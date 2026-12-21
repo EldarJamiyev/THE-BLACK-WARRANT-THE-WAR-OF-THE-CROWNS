@@ -172,7 +172,7 @@ npm run verify:e2e
 - [AGENTS.md](./AGENTS.md) — binding engineering invariants, canon requirements and delivery gates.
 - [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) — authoritative Eldar, House Garamov and Black Banner canon.
 - [Garamov Household Administration](./docs/GARAMOV_HOUSEHOLD_ADMINISTRATION.md) — consolidated domestic offices, unnamed service groups and protected jurisdiction boundaries.
-- [Garamov Domain Character, Location and Story Priority Audit](./docs/GARAMOV_DOMAIN_PRIORITY_AUDIT.md) — role-based importance, underappreciated characters, next story priorities and continuity safeguards.
+- [Garamov Domain Character, Location and Story Priority Audit](./docs/GARAMOV_DOMAIN_PRIORITY_AUDIT.md) — role-based importance, underappreciated characters, story priorities, continuity safeguards and the institutional/wider-crown implementation, including Volume XXXIX's five conditional cross-realm arcs.
 - [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) — continental geography, political order and strategic reference.
 - [Manuscript index and standards](./manuscript/README.md) — manuscript structure, chronology and narrative requirements.
 - [Kael Draven Canon Expansion](./docs/KAEL_DRAVEN_CANON_EXPANSION.md) — pre-Banner history, command ethics, relationship boundaries and conditional campaign hooks.
