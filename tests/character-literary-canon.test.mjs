@@ -1073,3 +1073,37 @@ test('Kael Draven Chapter 25, dossier route and literary guidance preserve canon
   assert.match(canon, /Conditional campaign scenarios — not pre-campaign history/);
   assert.match(canon, /The Deep Reach remains a lawful subsurface engineering/i);
 });
+
+
+test('Volume XXXIX is routed as conditional authorial history to the Garamov ensemble and wider-universe counterparts', () => {
+  const historyPath = 'manuscript/character-development/expanded-journeys/39-the-crowns-at-the-threshold.md';
+  const history = readFileSync(new URL('../' + historyPath, import.meta.url), 'utf8');
+  const ids = [
+    'serella_garamov','aliya_jamiyeva','cedric_ravenshield','eldar_garamov','togrul_garamov',
+    'kael_draven','aldwin_crowe','rovan_iii','torvan_keld','lucien_veyne','roderic_vael',
+    'harlan_wycliffe','kerran_vale','maerwynn_solmere','isolde_valemont','veyra_sorn','odran_voss'
+  ];
+  for (const id of ids) {
+    const journey = getExpandedCharacterJourney(id);
+    assert.ok(journey, 'missing Volume XXXIX dossier route for ' + id);
+    assert.ok(journey.supplementalHistoryDocuments.includes(historyPath), 'missing authorial history route for ' + id);
+    assert.equal(journey.supplementalHistoryDocuments.filter(document => document === historyPath).length, 1,
+      'Volume XXXIX must be routed exactly once for ' + id);
+    assert.ok(journey.supplementalStoryCycleDocuments.includes(historyPath),
+      'missing conditional story-cycle route for ' + id);
+  }
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 140,
+    'Volume XXXIX routing must not create new cognitive NPCs or inflate the 140-character registry');
+  assert.equal(isAllowedDossierManuscriptPath(historyPath), true);
+  assert.equal(getExpandedCharacterJourney('cassian_garamov').supplementalHistoryDocuments.includes(historyPath), false,
+    "Cassian's protected history must not be routed through the public crossroads cycle");
+  assert.equal(getExpandedCharacterJourney('severic_nhal').supplementalHistoryDocuments.includes(historyPath), false,
+    'the crossroads cycle must not route into Severic Nhal private dossier material');
+  assert.match(history, /The Invitation That Does Not Cross the Seal/);
+  assert.match(history, /The Map That Cannot Govern by Itself/);
+  assert.match(history, /The Seal Before Recognition/);
+  assert.match(history, /The Voice and the Provenance of a Claim/);
+  assert.match(history, /Frostgate Outer Hall is outside the surveyed Domain boundary/i);
+  assert.match(history, /four of seven Electors/i);
+  assert.match(history, /Cassian Garamov's protected compromise/i);
+});
