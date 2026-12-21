@@ -14,7 +14,7 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
   ageAtCampaignStart: 28,
   ageDifferenceFromEldar: -4,
   birthOrder: 'Youngest of the three Garamov siblings: Serella, Eldar, Toğrul.',
-  parentage: Object.freeze(['Roderan Garamov', 'Duchess Elira Garamov']),
+  parentage: Object.freeze(['Roderan Garamov', 'Elira Garamov']),
   siblingIds: Object.freeze(['serella_garamov', 'eldar_garamov']),
   polityId: 'garamov_domain',
   locationId: 'blackthorne_keep',
@@ -89,7 +89,7 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
     Object.freeze({ anchor: 'Eldar age 12', togrulAge: 8, fact: 'Toğrul is the eight-year-old younger brother in the Blackthorne household; he is a child, not yet a trained adult fighter.' }),
     Object.freeze({ anchor: 'Eldar age 15', togrulAge: 11, fact: 'King Arveth II publicly executes Roderan; Elira is seized as a hostage. Toğrul is eleven when the siblings flee the purge.' }),
     Object.freeze({ anchor: 'Eldar age 20', togrulAge: 16, fact: 'Eldar and the mountain communities retake Blackthorne Keep; Toğrul is sixteen. Eldar becomes Provisional Warden by public mandate, not hereditary succession.' }),
-    Object.freeze({ anchor: 'Eldar age 27', togrulAge: 23, fact: 'Duchess Elira dies after the established prolonged fever and lung sickness; Toğrul is twenty-three. No poisoning or assassination is implied.' }),
+    Object.freeze({ anchor: 'Eldar age 27', togrulAge: 23, fact: 'Elira is killed by remaining Arveth loyalists during a Bitterglass custody transfer; Toğrul is twenty-three. Her death is a documented loyalist killing, not illness.' }),
     Object.freeze({ anchor: 'Campaign Day 1', togrulAge: 28, fact: 'Toğrul is an established adult household champion at Blackthorne Keep. Eldar is thirty-two.' })
   ]),
   canonBoundaries: Object.freeze([
