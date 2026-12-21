@@ -49,7 +49,7 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
   }),
   initialRelation: Object.freeze({
     trust: 50, standing: 50, deterrence: 50, respect: 50,
-    loyalty: 100, affection: 42, fear: 0, resentment: 10
+    loyalty: 42, affection: 42, fear: 0, resentment: 10
   }),
   reputation: Object.freeze({
     fearedByOthers: true,
