@@ -503,4 +503,4 @@ Volume XXXIX is discoverable through the expanded-journey index, manuscript inde
 
 **Current expected event totals after this additive expansion:** 626 dilemma events; 598 authored expansions; 1,878 choice options; 58 authored three-stage arcs; 174 authored stages; and 62 total three-stage chains including the four legacy chains. The 19 Domain-focused arcs remain the same; the five new arcs are wider-crown crossovers. The required checks are asserted in the authored-event expansion, character literary routing, Phase 2.2B adjudication, Phase 2.2B causal and full-campaign harness tests.
 
-The new files and event registration are on the dedicated follow-on branch until its pull request's CI checks complete. No local test execution is claimed in this report.
+The new files and event registration are delivered through [PR #130 — Add wider-crown crossroads and Garamov ensemble story integration](https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/pull/130). Its required GitHub Actions checks are the source of truth for validation and merge status; no local test execution is claimed in this report.
