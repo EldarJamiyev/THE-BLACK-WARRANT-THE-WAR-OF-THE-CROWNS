@@ -98,13 +98,13 @@ In the vaulted scriptoria of Aurevannis—built centuries later by men who share
 
 Its capital had been Elyrath, a terraced citadel-city set in the shattered basin beyond the modern caravan routes, and the name scraped half-clean from half its surviving lintels was Vhalzareth.
 
-No living chronicle agreed whether Vhalzareth had been the First Empire’s sole architect, the last ruthless commander of a rotting bureaucracy, or a warlord who seized an already-finished engine of conquest and stripped away its last restraints. Even his enemies wrote of him with a cold, reluctant precision. He did not ride out in gilded plumed helmets like the princelings of later courts. Surviving dispatches from the final coalition described blackened, unadorned plate, an austere command table stocked with road-surveys rather than wine-flagons, and an army—the Severed Legions—that marched in dead silence through sleet and night-fog, never stopping to loot a town when cutting a supply bridge two leagues further on would starve an entire province instead.
+No living chronicle agreed whether Vhalzareth had been the First Empire’s sole architect, the last ruthless commander of a rotting bureaucracy, or a warlord who seized an already-finished engine of conquest and stripped away its last restraints. Even his enemies wrote of him with a cold, reluctant precision. He did not ride out in gilded plumed helmets like the princelings of later courts. Surviving dispatches from the final coalition described blackened, unadorned plate, an austere command table stocked with road-surveys rather than wine-flagons, and an army—the ancient Ashen Host—that marched in dead silence through sleet and night-fog, never stopping to loot a town when cutting a supply bridge two leagues further on would starve an entire province instead.
 
 “He thinks in granaries and axles,” a rebel river-captain named Orren of the Low Fords had written in charcoal on a scrap of calfskin during the seventh year of the coalition war. “Do not meet his spears on the flat stones he paved for them. Burn his ferries. Choke his cisterns. Break the wheels behind his vanguard, and watch how quickly an empire learns the weight of its own iron.”
 
 It took eleven winters of bitter attrition for seven disparate peoples to learn that lesson together.
 
-They were not noble allies drawn by high philosophy. They were survivors pushed to the last ledge. Highland clan-chiefs from the sheer passes that would one day anchor the Avarran High Empire dropped boulders down narrow defiles to bury Vhalzareth’s siege-trains. Flat-bottomed skiff-captains from the broad floodplains sank timber barges across the river channels until the Severed Legions’ winter grain rotted in wet hulls. Forest fighters smeared mud over their mail and dug ditch-traps beneath oak roots where heavy formations could not wheel. Clerics of the young Church of the First Light smuggled ciphered troop-tallies inside hollow wax candles from town to town. Most fatally of all, disillusioned officers from inside Vhalzareth’s own garrisons—men sick of executing village elders for half a sack of missing barley—slipped brass keys and buried road-charts across midnight pickets to the rebels waiting in the birch-woods.
+They were not noble allies drawn by high philosophy. They were survivors pushed to the last ledge. Highland clan-chiefs from the sheer passes that would one day anchor the Avarran High Empire dropped boulders down narrow defiles to bury Vhalzareth’s siege-trains. Flat-bottomed skiff-captains from the broad floodplains sank timber barges across the river channels until the Host’s winter grain rotted in wet hulls. Forest fighters smeared mud over their mail and dug ditch-traps beneath oak roots where heavy formations could not wheel. Clerics of the young Church of the First Light smuggled ciphered troop-tallies inside hollow wax candles from town to town. Most fatally of all, disillusioned officers from inside Vhalzareth’s own garrisons—men sick of executing village elders for half a sack of missing barley—slipped brass keys and buried road-charts across midnight pickets to the rebels waiting in the birch-woods.
 
 By the autumn that Elyrath finally broke, the coalition had lost half its original captains and three-quarters of its horses. Rain fell for nineteen days without stopping, turning the grand terraced avenues of the First Capital into grey sluices choked with mud, broken shield-rims, and soaked banners bearing the Hollow Crown.
 
@@ -112,7 +112,7 @@ The final assault on the inner citadel lasted from dusk until the bells of the o
 
 “They did not break into the hills to die,” the scout rasped, coughing rain-water from his lungs as he knelt beside the charcoal brazier. “Two columns—maybe more—pulled back in order through a paved gorge none of our maps show. They carried grain-sacks, oil-casks, and iron chests on pack-mules. And their rear-guard left no stragglers behind.”
 
-Far beyond the charted passes, where the northern scree rose like broken teeth beneath a pewter sky, a remote fortress built into the black rock closed its iron gates behind the retreating remnants of the Severed Legions. Men would later call it Vhalzareth’s Keep—the Hollow Crown Citadel. The coalition armies, bleeding, starving, and already eyeing one another’s baggage wagons with sharp suspicion, had neither the grain nor the unity to march another hundred leagues into stone snowfields to dig him out.
+Far beyond the charted passes, where the northern scree rose like broken teeth beneath a pewter sky, a remote fortress built into the black rock closed its iron gates behind the retreating remnants of the Host. Men would later call it Vhalzareth’s Keep—the Hollow Crown Citadel. The coalition armies, bleeding, starving, and already eyeing one another’s baggage wagons with sharp suspicion, had neither the grain nor the unity to march another hundred leagues into stone snowfields to dig him out.
 
 So they turned back to the smoking shell of Elyrath—and discovered that winning a war was far simpler than deciding who could be trusted with its wreckage.
 
@@ -124,7 +124,7 @@ A secret held by one king becomes a weapon; a secret divided among seven rivals 
 
 Three nights after Elyrath fell, the wind still carried the sour stench of wet charred cedar through the half-collapsed vaulted hall where the coalition’s surviving leaders met. Rain dripped steadily from a crack in the stone dome into a copper basin set beside the hearth. Seven figures sat around an unplaned oak plank laid across salt-barrels—no velvet canopy, no heralds, only tired men and women whose boots were still caked with the mud of the siege.
 
-Between them rested four iron-bound chests hauled out of Elyrath’s lower scriptorium before the fire took the eastern wing. Inside lay rolled vellum charts of hidden mountain bypasses, salt-cisterns dug beneath barren ridges, census tallies, cipher-keys, fortress plans, and the names of provincial magistrates who had quietly fed the Severed Legions while swearing loyalty to the rebellion.
+Between them rested four iron-bound chests hauled out of Elyrath’s lower scriptorium before the fire took the eastern wing. Inside lay rolled vellum charts of hidden mountain bypasses, salt-cisterns dug beneath barren ridges, census tallies, cipher-keys, fortress plans, and the names of provincial magistrates who had quietly fed the Ashen Host while swearing loyalty to the rebellion.
 
 The forest chieftain—a broad-shouldered man whose oak-dyed cloak still bore dry crusts of mud and blood—slammed his scarred knuckles onto the plank. “Throw the lot into the furnace,” he growled. “Burn the road-charts, smash the iron seals, pull down every watchtower from here to the northern scree. If our grandsons never know how Vhalzareth moved forty thousand men in winter without starving, no grandson of ours will ever be tempted to try it.”
 
@@ -162,7 +162,7 @@ Empires are rarely born from grand speeches; they are carved by winter, water, r
 
 Out of the fractured centuries that followed Elyrath’s burning, seven great realms hardened into the shapes the earth allowed them. In the bitter north, where frost came early and a single spoiled granary could empty a valley by spring, the iron-willed houses of the snow-plains consolidated around Rimegard beneath the midnight-blue and ice-white Direwolf of the Garam Empire. Their kings forged an austere creed: honour was not a plume on a helmet, but an honest count in the Winter Ledger and a storehouse opened before the snow closed the pass.
 
-Far to the south, where warm plains met old quarry-roads, jurists, architects, and ambitious commanders built the modern Ashen Empire around Aurevannis. They raised the Phoenix and Quill in parchment ivory, charcoal, and burnt copper—a banner declaring renewal through written law, medicine, mathematics, engineering, and organised conquest. They were a living, modern civilisation with no lineage to Vhalzareth’s Severed Legions. Yet whenever their surveyors laid a paved supply road toward a neighbour’s border, frightened borderlords wondered whether Darius’s expanding state might repeat the methods of the old imperial regime.
+Far to the south, where warm plains met old quarry-roads, jurists, architects, and ambitious commanders built the modern Ashen Empire around Aurevannis. They raised the Phoenix and Quill in parchment ivory, charcoal, and burnt copper—a banner declaring renewal through written law, medicine, mathematics, engineering, and organised conquest. They were a living, modern civilisation with no lineage to Vhalzareth’s ancient Host, yet whenever their surveyors laid a paved supply road toward a neighbour’s border, frightened borderlords whispered the old word Ashen as though the two were one.
 
 East across grasslands wide enough to swallow a marching column without leaving a track, nomadic clans confederated under the Sun and Spear of the Eastern Steppe Empire. Their Great Khans ruled from the saddle, holding seasonal assemblies at the Sun-Dial Citadel of Ordu-Tengir where wells, horse-exchanges, and negotiated pasture rights bound proud tribes together—so long as the grass stayed green and the Khan kept his word.
 
@@ -223,13 +223,13 @@ Men began whispering a name that made old clerks check their locks before dusk: 
 
 In Valedorn, fear ran far faster than verified scouting reports. Before the month closed, hot-blooded western barons stood shouting in the Hall of the Seven Electors, slamming copies of the northern dispatches onto the marble floor.
 
-“Severed Legions!” bellowed a red-faced lord whose estates traded heavily with Ironvale. “Hear the name yourselves! Disciplined infantry! Blackened armour! Knowledge of old road-charts! Who else on this continent keeps engineering ledgers and dreams of swallowing his neighbours? Aurevannis is testing our northern fence!”
+“Ashen Host!” bellowed a red-faced lord whose estates traded heavily with Ironvale. “Hear the name yourselves! Disciplined infantry! Blackened armour! Knowledge of old road-charts! Who else on this continent keeps engineering ledgers and dreams of swallowing his neighbours? Aurevannis is testing our northern fence!”
 
 At the centre of the chamber stood a quiet, stoop-shouldered royal archivist who had served Valedorn’s Crown for forty years. He waited until the shouting ran out of breath, then laid two ink-stained route maps side by side upon the clerk’s lectern.
 
-“My lords,” the archivist said dryly, “look at the roads before you start a war with fifty thousand southern soldiers. The Ashen Empire’s nearest supply depot lies three hundred leagues south of where those patrols died. Their Emperor’s engineers are presently quarrelling with their own governors over bridge taxes and grain-wagons. These attacks struck along buried masonry culverts that match pre-Compact survey fragments from Elyrath. Mistake the Severed Legions’ old campaigns for the modern Ashen Empire’s current intentions, and you will bleed the south white while whatever sits behind Vhalzareth’s Keep watches us do its work for it.”
+“My lords,” the archivist said dryly, “look at the roads before you start a war with fifty thousand southern soldiers. The Ashen Empire’s nearest supply depot lies three hundred leagues south of where those patrols died. Their Emperor’s engineers are presently quarrelling with their own governors over bridge taxes and grain-wagons. These attacks struck along buried masonry culverts that match pre-Compact survey fragments from Elyrath. Confuse the ancient Ashen Host with the modern Ashen Empire, and you will bleed the south white while whatever sits behind Vhalzareth’s Keep watches us do its work for it.”
 
-The Severed Legions’ First Confirmed Incursion never grew into an open continental siege. After probing frontier response times, stripping two small regional archives of pre-Compact route rolls, and erasing three signal posts, the silent columns withdrew as cleanly as they had appeared. No prisoner was taken alive; no reliable tally of their strength was ever established. Across seven capitals, rulers quietly let the rumour settle back into banditry, mercenary raids, or convenient accusations against rival neighbours—because admitting that Vhalzareth’s ancient machinery still possessed discipline, provisions, and hidden roads meant admitting that the peace of the Continental Compact was thinner than winter ice.
+The Ashen Host’s First Confirmed Incursion never grew into an open continental siege. After probing frontier response times, stripping two small regional archives of pre-Compact route rolls, and erasing three signal posts, the silent columns withdrew as cleanly as they had appeared. No prisoner was taken alive; no reliable tally of their strength was ever established. Across seven capitals, rulers quietly let the rumour settle back into banditry, mercenary raids, or convenient accusations against rival neighbours—because admitting that Vhalzareth’s ancient machinery still possessed discipline, provisions, and hidden roads meant admitting that the peace of the Continental Compact was thinner than winter ice.
 
 Only a handful of men refused to look away. High in the Blackfrost Mountains, the surveyors of House Garamov walked their entire five-hundred-and-sixty-five-kilometre perimeter again, verifying every principal pillar and tightening the seal on the condemned Widow’s Notch Track. And in Valedorn’s Royal Archives, a grave young crown prince who would soon wear the Lion Crown as King Aldric III locked himself in the lower vault for an entire winter, reading every surviving fragment of the Seven Seals and the First Incursion until tallow smoke stained his sleeves grey.
 
@@ -380,7 +380,7 @@ His father, Grand Duke Roderan Garamov, despised ornamental lordship. When Eldar
 
 From his mother, Duchess Elira Garamov, Eldar absorbed the quieter, harder half of the Domain. Twice every week she sat in the Hall of Petitions and High Court down in Blackthorne Ward—a deliberate step down from the fortress ridge into the seat-town of four thousand four hundred residents—hearing boundary quarrels from Thornwell, timber-lot petitions from Pinefall, charcoal-quota complaints from Emberfall, and widow-lease appeals from Grimwater.
 
-Beside Elira sat Eldar’s elder sister, Lady Serella—four years older, dark-blond hair braided tightly back, steel-blue eyes already cool enough to make a dishonest bailiff forget his prepared speech—and their cousin, Lord Cassian Garamov, polite, attentive, always listening carefully to how foreign merchants spoke of House Garamov outside the Frostgate Exchange Yard. The youngest of the Garamov children, Toğrul, was eight, four years younger than Eldar. He was still a boy, not yet the towering household champion he would become. He had been left a small task near the family table, where he could watch the adults without being asked to understand matters beyond his years. When Eldar noticed him waiting for attention, he made room beside him and asked what he had copied from the clerk’s slate. The answer was imperfect, but the effort pleased Eldar more than a perfect copy would have.
+Beside Elira sat Eldar’s elder sister, Lady Serella—four years older, dark-blond hair braided tightly back, steel-blue eyes already cool enough to make a dishonest bailiff forget his prepared speech—and their cousin, Lord Cassian Garamov, polite, attentive, always listening carefully to how foreign merchants spoke of House Garamov outside the Frostgate Exchange Yard.
 
 “Remember the distinction between rule and possession,” Elira told Eldar one evening while Mistress Elowen, the sharp-eyed healer of Blackthorne Infirmary, checked dried willow-bark and linen rolls beside them. “Under the Compact, you hold the courts, coinage, roads, and defence of these eighteen thousand two hundred and forty square kilometres. You do not personally own a miner’s cottage in Orestead or a shepherd’s flock in High Shepherds. Forget that your people hold lawful rights of their own, and you become no better than the tyrants our ancestors broke at Elyrath.”
 
@@ -462,15 +462,15 @@ The Black Banner’s legend was not born in a parade ground. It was hammered int
 
 The condemned nineteen-kilometre Widow’s Notch Track had been legally sealed for generations, guarded at its narrow rock throat by Widow’s Notch Sealfort where Pillar P-116 overlooked the sheer drop of Widow’s Wall. Late in a wet autumn, an urgent horn-sequence stammered down from Widow’s Wall Tower before cutting off mid-note.
 
-Eldar did not wait for a second message. Within the hour, two field companies of the Black Banner were saddled and moving west along the Crowglass approaches—Eldar riding at the head astride Mortuus in dark-steel barding, Vargan loping silently ahead through the wet ferns with Captain Torren Reed’s advance scouts. Toğrul rode separately in Eldar’s immediate household detail as the sovereign’s personal champion. He was twenty, trained for close assault, and remained outside the Banner’s sworn establishment and chain of command.
+Eldar did not wait for a second message. Within the hour, two field companies of the Black Banner were saddled and moving west along the Crowglass approaches—Eldar riding at the head astride Mortuus in dark-steel barding, Vargan loping silently ahead through the wet ferns with Captain Torren Reed’s advance scouts.
 
 They reached the upper scree two hours after midnight to find the Sealfort’s outer timber gate splintered inward and an armed force of silent, disciplined fighters pushing up the narrow stone stair toward the frontier register room, where a trapped patrol of fourteen Domain Wardens held the inner archway with broken pikes.
 
 Whoever the attackers were, they were not mountain brigands. They moved by muted horn-clicks rather than shouts. Their plate was dark and stripped of heraldry. They ignored the strongbox in the gatehouse completely, driving straight for the iron-bound survey chests and the upper signal room.
 
-“Dismount!” Eldar ordered cleanly, swinging down from Mortuus as Ser Aldwin Crowe formed the infantry shield-wedge behind him and Ser Oswin Fletcher’s archers seized the high slate ledge to their right. “Kael—left flank along the parapet! Seraphine—clear the rear cistern so they cannot fire the timber roof! Pull those Wardens out alive!” He turned to Toğrul. “The inner arch is your ground. Keep the Wardens moving. Do not pursue beyond the stair.” The instruction was a bounded household assignment, not a transfer of command to Kael or an enrolment in the Banner.
+“Dismount!” Eldar ordered cleanly, swinging down from Mortuus as Ser Aldwin Crowe formed the infantry shield-wedge behind him and Ser Oswin Fletcher’s archers seized the high slate ledge to their right. “Kael—left flank along the parapet! Seraphine—clear the rear cistern so they cannot fire the timber roof! Pull those Wardens out alive!”
 
-The next nine hours were a grinding hell of wet stone, iron sparks, and freezing mist. At the stair junction below the register room, six attackers peeled away from the wider assault and tried to cut across the Wardens’ evacuation path. Kael left the parapet long enough to block their upper angle; Toğrul held the lower step with his polehammer. The stair was too narrow for the six to bring their numbers fully to bear. Kael stopped one from circling behind Toğrul, while Toğrul kept the others from reaching the inner arch. Neither chased them when they broke contact. They held their assigned ground until the last of the fourteen Wardens had passed.
+The next nine hours were a grinding hell of wet stone, iron sparks, and freezing mist.
 
 In the narrow throat of the stair, numbers meant less than balance and nerve. Eldar stepped directly into the breach before the broken barbican, Nightfall sweeping in tight, brutal arcs that shattered spear-shafts and drove hardened veteran attackers backward step by bloody step. Even fighting uphill in slick mud, his control was terrifying—not wild fury, but lethal economy, turning an enemy’s own momentum into the stone wall beside him before his blade finished the stroke.
 
@@ -480,7 +480,7 @@ A lesser man would have dropped his greatsword. Eldar shifted his stance half a 
 
 When the Banner’s flanking wedge finally closed around the upper yard, a single crisp double-note sounded from the ridge above. Without panic, without leaving a single wounded man behind to be questioned, the dark-armoured intruders broke contact and vanished backward down the fogbound scree of the condemned track.
 
-No banner was recovered. No dead attacker bore a royal stamp or an imperial tattoo. Odran Voss’s field notes indexed two field commanders only by the operational aliases “Veyr” and “Salk”; their legal identities, faction, sponsor and wider affiliation could not be verified. Whether the force had been paid by a hostile southern faction, represented deniable scouts probing the Closed Frontier, or echoed Vhalzareth’s Severed Legions testing old pre-Compact routes remained disputed in the reports for years afterward. The ancient Severed Legions were a possible historical explanation, not an established identification and not the modern Ashen Empire.
+No banner was recovered. No dead attacker bore a royal stamp or an imperial tattoo. Whether they had been paid mercenaries hired by a hostile southern faction, deniable scouts probing the Closed Frontier, or an echo of Vhalzareth’s ancient Host testing old pre-Compact routes remained bitterly disputed in Odran Voss’s reports for years afterward.
 
 The cost, however, was written in undeniable ink: eleven sworn members of the Black Banner dead, twenty-two wounded, and Eldar himself laid flat on a canvas cot in Blackthorne’s infirmary while Mistress Elowen drew splintered iron out of his right shoulder with steady, unforgiving hands.
 
@@ -489,16 +489,6 @@ The cost, however, was written in undeniable ink: eleven sworn members of the Bl
 Eldar looked up at the smoked ceiling beams, sweat cold on his brow, and thought of the eleven names Ser Brynn Calder was carving into the Chronicle of Fallen Names that afternoon.
 
 “I will remember,” he said quietly.
-
-Kael found Toğrul later in the infirmary passage. The younger man stood with his damaged gauntlet resting against the wall, his face unchanged. Kael’s expression remained flat.
-
-“You held the stair.”
-
-“It was my ground,” Toğrul answered.
-
-“I will remember that.”
-
-It was not yet brotherhood. It was the first fact each man kept about the other.
 
 CHAPTER XI
 
@@ -571,11 +561,11 @@ One year later, at twenty-eight, that hard-won discipline was tested in mud and 
 
 The western approach across Greybridge Stone Bridge was the Domain’s lifeline for autumn timber, livestock, and vital imported grain—the thirty-five to forty-five percent of the Domain’s annual five-thousand-eight-hundred-to-six-thousand-eight-hundred-tonne staple demand that short mountain summers could never grow alone. In late autumn, paid saboteurs—men Master Odran Voss later traced through three layers of merchant intermediaries to southern commercial speculators hoping to squeeze the north’s winter markets—torched the southern timber bridge-apron at dusk and ambushed a supply convoy retreating down the Greybridge Road.
 
-Eldar rode out immediately with Banner escorts and engineers under Master Edric Stoneward. Toğrul rode in the sovereign’s immediate household detail as Eldar’s personal champion; he was neither a Banner escort nor counted in its establishment. When they reached the mist-hung riverbank, flames still licked across the shattered western trestle while dark shapes faded back into the wooded gorges beyond the crossing.
+Eldar rode out immediately with Banner escorts and engineers under Master Edric Stoneward. When they reached the mist-hung riverbank, flames still licked across the shattered western trestle while dark shapes faded back into the wooded gorges beyond the crossing.
 
-Ser Kael Draven swung down beside Eldar, his battle-axe already out of its loop, his expression flat beneath the rain. “Give me sixty riders, Eldar! Teren Vask and Miraq Dorr are still ahead of the main body. We can catch them in the timber gorge before moonset and bring them back for judgment!”
+Ser Kael Draven swung down beside Eldar, his battle-axe already out of its loop and his crooked grin sharp in the firelight. “Give me sixty riders, Eldar! Their horses are winded—we catch them in the timber gorge before moonset and hang every last one of them by dawn!”
 
-Eldar did not look at the treeline. He looked down at the rushing meltwater chewing at the exposed stone piers, then glanced back at Harlan Wycliffe’s grain tally. Near the repair line, five of the existing thirty saboteurs, led by Teren Vask and Miraq Dorr, tried to reach Stoneward’s workers before the shields were in place. Eldar gave Toğrul one narrow instruction: keep the western approach clear and do not pursue beyond the bank. Kael took the opposite side of the approach. The two men used the bridgework and shield cover to drive the five away from the repair crew; when they withdrew into the gorge, neither man followed. Toğrul did not take orders from Kael, and Kael did not treat the household champion as one of his Banner files.
+Eldar did not look at the treeline. He looked down at the rushing meltwater chewing at the exposed stone piers, then glanced back at Harlan Wycliffe’s grain tally.
 
 “If we chase thirty paid raiders into wooded gorges tonight, we may kill half of them by midnight,” Eldar said evenly. “And while we hunt shadows in the dark, the meltwater takes the eastern pier—and by mid-December five thousand people in Grimwater and Ironvein go onto half-rations because the autumn wagons missed the pass before snow-lock.”
 
@@ -585,41 +575,9 @@ For four gruelling days, Black Banner infantry stood locked behind tall iron-rim
 
 Four escort and repair personnel lay dead beneath oilcloth shrouds when the first loaded grain wagons finally rumbled safely across Greybridge; nine more were carried back to Mistress Elowen’s litters. The raiders vanished empty-handed into the autumn rains. And thirty-one thousand six hundred residents of the Garamov Domain ate full rations through the seven-month winter.
 
-Master Odran Voss’s later audit preserved the three merchant intermediaries and southern commercial speculators as the operation’s immediate clients. A separate escrow counterfoil used the blank-wax protocol found in papers tied to the Veiled Court and Master Severic Nhal. That proved a brokerage link in the payment route; it did not prove Vask or Dorr were initiated members of the Court, that Nhal had stood among the thirty saboteurs, or that he personally ordered the torching.
-
 Three weeks later, in Aurevannis, a quiet intelligence summary of the Greybridge Supply Operation reached the desk of Marshal Severan Korr. The austere Ashen commander read the dry dispatch twice, dipped his steel nib into charcoal ink, and wrote a single spare sentence in the margin:
 
 He chose the bridge over the glory. Watch him carefully.
-
-In the following winter, at twenty-nine, the first warning of another breach came from the High Beacon at Frostgate Citadel. Seven hired blades working for the Veiled Court under Master Severic Nhal’s direction reached the lower beacon access. Their purpose was not to seize the citadel. They meant to disable the warning sequence, compromise the frontier signal record and leave the watch blind long enough for a sealed courier packet to disappear.
-
-Twelve beacon-workers, wardens and couriers were trapped behind the lower gate after a counterweight jammed. Eldar gave Toğrul a precise assignment: hold the gate clear with Kael until the twelve wounded people were through. Kael did not command him; the two held separate positions under Eldar’s instruction. Toğrul took a deep wound in the thigh. He did not feel it, but blood darkened the leather below his armour and his leg began to fail under load. Kael had a cut across his forearm. He reached the safe side first, looked back, and went down the stair again.
-
-“Move,” Kael said.
-
-Toğrul shifted the gate beam enough for the final litter to pass. Kael reached him on the exposed side and braced his injured leg while the last wounded worker crossed. They withdrew together. The beacon was restored before the next watch period. The twelve wounded were treated; no Banner death or casualty total was added to the official roll.
-
-At Blackthorne Infirmary, Kael was released from immediate treatment first. He remained outside Toğrul’s room and told Mistress Elowen that the second dressing was wet through and the leg was not bearing weight evenly. Toğrul answered that Kael’s forearm needed another inspection. Neither treated Toğrul’s lack of pain as a clean bill of health. The thigh wound bled, restricted his movement and required ordinary care.
-
-Later that year, on the Blackfang Ridge haul road, three supply wagons carrying winter repair tools and provisions were caught at a narrow timber service span by eight route specialists acting under a sealed field warrant bearing Duke Roderic Vael’s signet and identifying Ducal House Vael’s command office. It was a contracted operation, not a march by Vael’s full 5,500 veteran force. The attackers went for the lead wagon first, hoping to seize the tools and force the other two off the road.
-
-The lead axle failed under the strain. Toğrul kept the horses from bolting and stopped the load from turning across the approach. Kael held the far end of the span while the drivers moved the two serviceable wagons through. Toğrul remained on the near side to free the trapped traces. Kael had already reached safety, but returned across the exposed boards when he saw the younger man isolated. They covered the withdrawal together. The drivers and two serviceable wagons reached the next defended point; the damaged axle and one load required recovery work.
-
-At thirty, the pair encountered another Veiled Court operation on the upper Frostgate switchback. Nine hired blades, working on Master Severic Nhal’s instruction, were trying to seize a sealed courier packet recovered after the High Beacon attempt. Kael chose the upper turn to protect a medical litter and the withdrawing patrol, but failed to account for a narrow cutback path. The attackers reached the rear. A blade opened Kael’s lower leg. Toğrul held the turn until the litter passed, then dropped his polehammer in the snow and used both hands to support Kael behind the next stone turn. They did not chase the nine down the slope. They withdrew when the patrol and packet were clear.
-
-Kael’s report afterward named his own route choice, the cutback he had failed to account for and the danger his decision created. He did not blame Toğrul for remaining on the assigned ground or let the rear party carry responsibility for his assessment. The polehammer was recovered by the returning patrol. The report earned Kael professional scrutiny; its value lay in the fact that he did not ask the record to conceal his own decision.
-
-At Rill Ford, also when Eldar was thirty, Kharven Sorn reappeared with six armed followers. Sorn was already named in the earlier account of the Siege of Frostwall; his force had no confirmed faction or outside sponsor, and none was assigned now. The group held a medical attendant and two wounded Domain Wardens. Toğrul disarmed Sorn at close quarters. He could have killed him, but Sorn alone knew where the attendant had been moved. Toğrul kept him alive until he gave the location. Kael recovered the two Wardens and the attendant, and Sorn was transferred to Eldar’s lawful custody. His later fate remained undecided.
-
-Three earlier records were preserved without forcing them into an exact year or order. During the Forty-League Winter March, the established 1,200 infantry and baggage trains crossed Crest of Night in seven days of blizzard with no frozen casualties. Toğrul travelled with Eldar’s household detail while Kael served his vanguard assignment. When a baggage sledge began to slide on a wind-scoured descent, Toğrul braced the load and Kael directed the nearest team to secure the drag-line before the column advanced.
-
-At the Frostgate Outer Hall, Eldar’s established parley faced a hostile coalition of 10,000. This account identifies Duke Roderic Vael and Ducal House Vael as the public political lead and the known organised core; the exact composition of the rest and the terms remained unrecorded. Kael was one of the twelve Black Banner guards. Toğrul stood separately as Eldar’s household champion, not as a thirteenth Banner guard. Neither man moved ahead of Eldar or turned a diplomatic standoff into a fight.
-
-During the separate Ashen border infiltration at Widow’s Wall, a lower relay was attacked by a five-person reconnaissance detachment attributed by its recovered operational cipher to Marshal Severan Korr’s northern command. Korr himself was not present. Kael kept the signal mechanism serviceable while Toğrul held the narrow access stair. Afterward the relief watch was delayed. Kael remained with him until the incoming watch confirmed the signal chain. He did not take the watch officer’s place or alter the roster. He stayed because the handover was not complete. Eldar’s forty-eight-hour watch remained his own feat.
-
-At Blackthorne, Hadrik supervised their practice. During one bout Kael saw Toğrul shift away from the healing thigh and stopped his own attack. Toğrul said the leg could carry him. Hadrik ended the round and ordered another inspection. Kael had no authority over Toğrul, and he did not claim it. The exchange remained unfinished.
-
-The brotherhood had no ceremony. It was not formed by one duel, one rescue or a promise made before witnesses. By the time the campaign opened, each knew what the other would do when the task demanded it. Kael’s voice stayed dry and level. Toğrul’s face remained still. Neither mistook the absence of expression for distance. They called each other brothers by choice. That was enough.
 
 CHAPTER XIII
 
@@ -872,8 +830,6 @@ Eldar did not yet know that King Aldric III was dead.
 
 No exhausted courier from the Royal Messenger Relay had yet spurred up to Frostgate Outer Hall bearing a crimson-sealed letter stamped with the late King’s personal Lion signet. The Seven Electors had not yet been summoned to ballot. The Great Gathering of Crowns had not yet convened. The High Throne of All Crowns stood empty in the south, and every road across the seven empires lay poised on the edge of unwritten history.
 
-At Blackthorne Keep, his younger brother Toğrul was already awake. Twenty-eight years old, broad and powerfully built, he had the stillness of a man who did not need to announce his readiness. His custom-fitted armour and polehammer were kept for the occasions when Eldar assigned him to the front line; he was not a Banner officer and did not command the household watch. He waited for his brother’s instruction rather than assuming what the morning required. Toğrul had no knowledge of the final events in Valedorn beyond what had reached Blackthorne by a credible message. He stood with the family, not ahead of the sovereign’s decisions.
-
 Eldar fastened his dark crimson-lined cloak smoothly across his shoulders, rested one steady hand for a quiet second beside Nightfall on its iron rack, and turned to meet the morning.
 
 Campaign Day 1 had begun.
@@ -889,8 +845,6 @@ His Sovereign Highness, Eldar Garamov — Age 32; Sovereign Grand Duke of the Ga
 Grand Duchess Aliya Jamiyeva — Eldar’s established wife and Grand Duchess by marriage; retains her own name and independent judgment; first civil Regent under the Standing Regency Writ.
 
 Lady Serella Garamov — Age 36; Eldar’s elder sister, Keeper of the Dynastic Register, and chair of the posthumous Regency Council.
-
-Toğrul Garamov — Age 28 at Campaign Day 1; Eldar’s younger full brother, youngest child of Roderan and Elira, and House Garamov’s personal front-line household champion. His exclusive personal loyalty to Eldar is 100/100. He has no command office, independent sovereignty ambition or Black Banner membership; he is distinct from Ser Kael Draven’s Banner champion and assault-command role. Official portrait: [Toğrul Garamov — The Black Thorn](../../assets/art/characters/Toğrul%20Garamov%20%E2%80%94%20The%20Black%20Thorn%20%3B%20HOUSE%20GARAMOV%20%C2%B7%20THE%20YOUNGER%20BROTHER%20OF%20ELDAR%20%C2%B7%20THE%20SOVEREIGN%27S%20PERSONAL%20CHAMPION.jpg).
 
 Lord Cassian Garamov — Eldar’s cousin; publicly loyal within Blackthorne’s inner circle, secretly compromised by Master Severic Nhal of the Veiled Court.
 
@@ -958,7 +912,7 @@ Voivode Dragomir Vuković & Baroness Mirelle Ashcombe — Administrator of the f
 
 Veyra Sorn & Master Severic Nhal — The Ashen Voice leading elements of the People’s Rising (Sorn); discreet intermediary of the compartmentalized Veiled Court (Nhal).
 
-Vhalzareth & The Pale Marshal — Remote hostile command of the Severed Legions at Hollow Crown Citadel—historically tied to ruined Elyrath and wholly distinct from Darius Varkhan’s modern Ashen Empire.
+Vhalzareth & The Pale Marshal — Remote hostile command of the ancient Ashen Host at Hollow Crown Citadel—historically tied to ruined Elyrath and wholly distinct from Darius Varkhan’s modern Ashen Empire.
 
 APPENDIX II — CONTINENTAL GAZETTEER & SURVEY BASELINE
 

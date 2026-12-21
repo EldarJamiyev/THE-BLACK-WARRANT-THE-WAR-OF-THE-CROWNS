@@ -236,12 +236,13 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
         </div>
         ${(() => {
           const tStatus = selectTerritorialStatus(sim, settlement.id);
-          const tcSeat = sim.state.territorialControl?.settlements?.[settlement.id] || null;
-          const lrSeat = sim.state.livingRealm?.settlementStates?.[settlement.id] || null;
-          const liveOwnerId = tStatus?.legalOwnerId || tcSeat?.sovereignPolityId || settlement.polityId;
-          const liveOccupierId = tStatus
-            ? (tStatus.isOccupied ? tStatus.occupierId : null)
-            : ((tcSeat?.occupierPolityId && tcSeat.occupierPolityId !== liveOwnerId) ? tcSeat.occupierPolityId : null);
+          const lrSeat = sim.state.livingRealm?.settlementStates?.[settlement.id]
+            || sim.state.livingRealm?.generatedTerritorialOverrides?.[settlement.id]
+            || null;
+          const liveOwnerId = tStatus?.legalOwnerId || lrSeat?.ownerPolityId || settlement.polityId;
+          const liveOccupierId = tStatus?.isOccupied
+            ? tStatus.occupierId
+            : (lrSeat?.occupation?.occupierPolityId && lrSeat.occupation.occupierPolityId !== liveOwnerId ? lrSeat.occupation.occupierPolityId : null);
           const livePol = POLITIES.find(p => p.id === liveOwnerId) || pol;
           const occPol = liveOccupierId ? POLITIES.find(p => p.id === liveOccupierId) : null;
           const playerPolId = sim.state.player?.polityId || 'garamov_domain';
@@ -249,18 +250,14 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           const isPlayerOccupied = liveOccupierId === playerPolId;
           const activeWar = findActiveWarBetween(sim.state, playerPolId, liveOwnerId)
             || (liveOccupierId ? findActiveWarBetween(sim.state, playerPolId, liveOccupierId) : null)
-            || (sim.state.wars || []).find(w => w.status === 'active' && (
-              (w.attackerPolityId === playerPolId && w.defenderPolityId === liveOwnerId) ||
-              (w.defenderPolityId === playerPolId && w.attackerPolityId === liveOwnerId)
-            ))
             || null;
           const warScoreVal = activeWar
             ? (Number.isFinite(activeWar.warScore) ? Math.round(activeWar.warScore) : Math.round(activeWar.warscore || 0))
             : 0;
           const liveGarrison = tStatus?.garrisonStrength != null
             ? tStatus.garrisonStrength
-            : (tcSeat?.garrisonCount != null ? tcSeat.garrisonCount : settlement.garrison);
-          const devPct = Math.round(lrSeat?.devastation ?? tcSeat?.devastationPct ?? 0);
+            : (lrSeat?.garrisonStrength != null ? lrSeat.garrisonStrength : settlement.garrison);
+          const devPct = Math.round(lrSeat?.devastation ?? 0);
           const resistPct = Math.round(tStatus?.occupation?.resistancePct ?? lrSeat?.occupation?.resistancePct ?? 0);
           const interimSteward = lrSeat?.interimSteward || null;
           return `
@@ -486,7 +483,12 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
     <div class="settlement-hub artisan-settlement-hub artisan-oak-frame ${isSovereignSeatView ? 'is-sovereign-seat-fullscreen' : ''}" role="${isSovereignSeatView ? 'region' : 'dialog'}" aria-label="${esc(settlement.name)}" data-testid="${isSovereignSeatView ? 'sovereign-seat-shell' : 'artisan-settlement-hub'}">
       ${isSovereignSeatView && !isPlayerHere ? `
         <div class="seat-remote-regency-banner" data-testid="seat-remote-regency-banner">
-          <strong>Permanent Sovereign Seat · Civil Regency Active</strong> — Eldar's company is physically stationed at <em>${esc(playerLocNode?.name || playerLocId)}</em> (Courier ETA: ~${courierEtaDays}d at ${courierSpeed} km/day). First Civil Regent Aliya Jamiyeva &amp; Castellan Master Garran Holt govern Blackthorne Keep in your absence.
+          <div>
+            <strong>Permanent Sovereign Seat · Civil Regency Active</strong> — Eldar's company is physically stationed at <em>${esc(playerLocNode?.name || playerLocId)}</em> (Courier ETA: ~${courierEtaDays}d at ${courierSpeed} km/day). First Civil Regent Aliya Jamiyeva &amp; Castellan Master Garran Holt govern Blackthorne Keep in your absence.
+          </div>
+          <div class="seat-remote-regency-actions">
+            <button type="button" class="cmd-btn gold" style="padding:4px 10px;font-size:11.5px" data-action="march-to-node" data-node="blackthorne_keep" data-testid="btn-seat-march-home">⚑ Order March Home</button>
+          </div>
         </div>
       ` : ''}
       <div class="artisan-hub-topbar">
@@ -542,7 +544,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           <button type="button" class="cmd-btn gold" data-action="open-war-council">Convene War Council</button>
           <button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="history">Read Dispatches</button>
           <button type="button" class="cmd-btn" data-action="open-writ-drafter">Issue Sovereign Decree</button>
-          ${supportsL5Grounds ? `<button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="living_grounds">🧭 Walk ${settlement.id === 'blackthorne_keep' ? 'Keep Grounds' : 'Frostgate Yard'} [L5]</button>` : ''}
+          ${supportsL5Grounds && activeTab !== 'living_grounds' ? `<button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="living_grounds">🧭 Walk ${settlement.id === 'blackthorne_keep' ? 'Keep Grounds' : 'Frostgate Yard'} [L5]</button>` : ''}
           <button type="button" class="cmd-btn" data-action="launch-battle" data-scenario="${esc(specBattle.baseScenarioId || 'blackfen_bridge')}" data-location="${esc(settlement.id)}">Enter Tactical War Table</button>
         </div>
         ${isSovereignSeatView

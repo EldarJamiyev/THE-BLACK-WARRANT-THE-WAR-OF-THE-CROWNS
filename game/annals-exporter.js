@@ -13,6 +13,7 @@
 import { formatCanonicalNumber } from './i18n.js';
 import { computeAllElectorBreakdowns } from './political-registry.js';
 import { PERSISTENT_PRINCIPAL_IDS, getVisibleProvenanceLedger } from './persistent-npc-memory.js';
+import { getConcludedWarCededHoldings } from './territorial-engine.js';
 
 export const DEFAULT_CUSTOM_RULESET = Object.freeze({
   harshWinter: false,
@@ -147,8 +148,9 @@ export function buildSovereignAnnalsMarkdown(state) {
           return `- **[ACTIVE] ${w.name || w.id}** (Day ${w.startedDay || 1} · Warscore ${ws >= 0 ? '+' : ''}${ws}%)`;
         }),
         ...concludedWars.map(w => {
-          const ceded = w.peaceTerms?.cededNames || w.peaceTerms?.cededSettlementIds || w.cededSettlementIds || [];
-          return `- **[PEACE] ${w.name || w.id}** (Day ${w.startedDay || 1}–${w.endedDay || '?'} · ${ceded.length ? `Ceded: ${ceded.join(', ')}` : 'White Peace'})`;
+          const ceded = getConcludedWarCededHoldings(w);
+          const cededNames = ceded.map(c => c.holdingName || c.holdingId);
+          return `- **[PEACE] ${w.name || w.id}** (Day ${w.startedDay || 1}–${w.endedDay || '?'} · ${cededNames.length ? `Ceded: ${cededNames.join(', ')}` : 'White Peace'})`;
         })
       ];
       return [
@@ -175,9 +177,9 @@ export function buildSovereignAnnalsMarkdown(state) {
         }
       }
       for (const cw of (state.livingRealm?.concludedWars || [])) {
-        const ceded = cw.peaceTerms?.cededSettlementIds || cw.cededSettlementIds || [];
-        for (const sid of ceded) {
-          transfers.push(`- **Day ${cw.endedDay || '?'} · ${sid}** [CEDED]: Sealed via ${cw.name || cw.id}`);
+        const ceded = getConcludedWarCededHoldings(cw);
+        for (const item of ceded) {
+          transfers.push(`- **Day ${cw.endedDay || cw.outcome?.signedDay || '?'} · ${item.holdingName || item.holdingId}** [CEDED]: ${item.previousOwnerId || 'former sovereign'} → ${item.newOwnerId || 'victor'} (Sealed via ${cw.name || cw.id})`);
         }
       }
       for (const tr of (state.territorialControl?.territorialTransfers || []).slice(-16)) {

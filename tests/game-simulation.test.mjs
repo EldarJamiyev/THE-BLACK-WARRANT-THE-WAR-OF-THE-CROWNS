@@ -1994,9 +1994,11 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
 test('35. Sprint 3: Full Save/Load Round-Trip for Sprint 2 State, Cognitive Context Injection, 20 Character Artworks, 16 Soundtrack MP3s & Live AI/TTS Diagnostic', async () => {
   // 1) Full Save/Load Round-Trip (exportSnapshot/importSnapshot & toJSON/loadFromSnapshot)
   const sourceSim = new GameSimulation();
-  sourceSim.declareWar('garamov_domain', { attackerPolityId: 'valedorn', casusBelli: 'border_claim' });
-  sourceSim.executeCommand({ type: 'START_SIEGE', locationId: 'frostgate', attackerPolityId: 'valedorn' });
-  sourceSim.executeCommand({ type: 'ADVANCE_SIEGE_WORKS', locationId: 'frostgate' });
+  sourceSim.declareWar('valedorn', { attackerPolityId: 'garamov_domain', casusBelli: 'border_claim' });
+  sourceSim.state.logistics.playerParty.locationId = 'blackfen';
+  sourceSim.state.logistics.playerParty.currentNodeId = 'blackfen';
+  sourceSim.executeCommand({ type: 'START_SIEGE', locationId: 'blackfen' });
+  sourceSim.executeCommand({ type: 'ADVANCE_SIEGE_WORKS', locationId: 'blackfen' });
   sourceSim.tickActiveSiegesDaily();
 
   sourceSim.state.logistics.reservistsCalled = 1800;
@@ -2031,16 +2033,16 @@ test('35. Sprint 3: Full Save/Load Round-Trip for Sprint 2 State, Cognitive Cont
     ]
   });
 
-  const sourceSiegeWorksPct = sourceSim.state.logistics.activeSieges.frostgate.timberSiegeWorksPct;
+  const sourceSiegeWorksPct = sourceSim.state.logistics.activeSieges.blackfen.timberSiegeWorksPct;
   const snapshotJson = sourceSim.toJSON();
   const restoredSim = new GameSimulation();
   assert.ok(restoredSim.loadFromSnapshot(snapshotJson), 'loadFromSnapshot must succeed cleanly');
 
   // Assert zero schema loss across all Sprint 2 fields
-  assert.ok(restoredSim.state.logistics.activeSieges.frostgate, 'Active frostgate siege must survive save/load round-trip');
-  assert.equal(restoredSim.state.logistics.activeSieges.frostgate.timberSiegeWorksPct, sourceSiegeWorksPct);
-  assert.equal(restoredSim.state.logistics.activeSieges.frostgate.daysElapsed, 1);
-  assert.equal(restoredSim.state.logistics.activeSiege?.settlementId, 'frostgate');
+  assert.ok(restoredSim.state.logistics.activeSieges.blackfen, 'Active blackfen siege must survive save/load round-trip');
+  assert.equal(restoredSim.state.logistics.activeSieges.blackfen.timberSiegeWorksPct, sourceSiegeWorksPct);
+  assert.equal(restoredSim.state.logistics.activeSieges.blackfen.daysElapsed, 1);
+  assert.equal(restoredSim.state.logistics.activeSiege?.settlementId, 'blackfen');
   assert.equal(restoredSim.state.logistics.domainForces.reservistsCalled, 1800);
   assert.equal(restoredSim.state.economy.activeLaborPenaltyPct, 22);
   assert.ok(restoredSim.state.economy.weeklyLaborLossSM > 0, 'Weekly labor loss SM must be preserved/recomputed on load');
@@ -2067,7 +2069,7 @@ test('35. Sprint 3: Full Save/Load Round-Trip for Sprint 2 State, Cognitive Cont
     simState: restoredSim.state
   });
   assert.ok(Array.isArray(packet.worldContext.activeSieges) && packet.worldContext.activeSieges.length === 1);
-  assert.equal(packet.worldContext.activeSieges[0].settlementId, 'frostgate');
+  assert.equal(packet.worldContext.activeSieges[0].settlementId, 'blackfen');
   assert.equal(packet.worldContext.reservistsCalled, 1800);
   assert.equal(packet.worldContext.reservistLaborPenaltyPct, 22);
   assert.equal(packet.worldContext.continuousFieldDays, 34);

@@ -976,16 +976,19 @@ export function computeHostileBlockedNodesForPolity(state, graph, polityId = 'ga
     }
   }
 
-  // 2. Settlements owned by polities at active war (or closed-frontier interior for unauthorized foreign polities)
+  // 2. Settlements controlled (legally or by active military occupation) by hostile polities
+  //    (plus closed-frontier interior for unauthorized foreign polities)
   for (const [sid, st] of Object.entries(settlementStates)) {
     if (sid === currentPartyNodeId) continue;
-    if (st?.ownerPolityId && arePolitiesHostile(state, polityId, st.ownerPolityId, false)) {
+    const effectiveController = st?.occupation?.occupierPolityId || st?.controllerPolityId || st?.ownerPolityId || null;
+    if (effectiveController && effectiveController !== polityId && arePolitiesHostile(state, polityId, effectiveController, false)) {
       blocked.add(sid);
     }
     if (
       polityId !== 'garamov_domain' &&
       !permits.includes(polityId) &&
-      graph?.getNode?.(sid)?.isDomainInterior
+      graph?.getNode?.(sid)?.isDomainInterior &&
+      effectiveController === 'garamov_domain'
     ) {
       blocked.add(sid);
     }
@@ -994,13 +997,13 @@ export function computeHostileBlockedNodesForPolity(state, graph, polityId = 'ga
   // 3. Nodes occupied by an active hostile army or raider band
   for (const pt of parties) {
     if (!pt || (pt.archetype !== 'army' && pt.archetype !== 'raider' && pt.stance !== 'hostile')) continue;
-    const loc = resolvePartyLocation(pt);
-    const nodeId = loc.nodeId;
+    const nodeId = pt.currentNodeId || pt.locationId || pt.startNodeId || null;
     if (!nodeId || nodeId === currentPartyNodeId) continue;
-    const isDomainNode = Boolean(
-      settlementStates[nodeId]?.ownerPolityId === 'garamov_domain' ||
-      graph?.getNode?.(nodeId)?.polityId === 'garamov_domain'
-    );
+    const seatRec = settlementStates[nodeId];
+    const seatController = seatRec
+      ? (seatRec.occupation?.occupierPolityId || seatRec.controllerPolityId || seatRec.ownerPolityId)
+      : graph?.getNode?.(nodeId)?.polityId;
+    const isDomainNode = seatController === 'garamov_domain';
     if (isPartyHostileToPolity(state, pt, polityId, { isDomainNode })) {
       blocked.add(nodeId);
     }
@@ -1008,13 +1011,14 @@ export function computeHostileBlockedNodesForPolity(state, graph, polityId = 'ga
 
   // 4. For non-player polities hostile to Garamov Domain, Eldar's Black Banner position also blocks enemy supply/transit
   if (polityId !== 'garamov_domain') {
-    const ppLoc = resolvePartyLocation(state.logistics?.playerParty);
+    const pp = state.logistics?.playerParty;
+    const ppNodeId = pp?.locationId || pp?.currentNodeId || null;
     if (
-      ppLoc.nodeId &&
-      ppLoc.nodeId !== currentPartyNodeId &&
+      ppNodeId &&
+      ppNodeId !== currentPartyNodeId &&
       (arePolitiesHostile(state, polityId, 'garamov_domain', false) || polityId === 'hollow_crown')
     ) {
-      blocked.add(ppLoc.nodeId);
+      blocked.add(ppNodeId);
     }
   }
 

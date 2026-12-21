@@ -3,7 +3,7 @@
  * Bottom Bannerlord Command Dock, Outliner Timers, and 2-Column Icon-Badge Map Lenses.
  */
 
-import { MAP_LENSES } from './map-renderer.js';
+import { MAP_LENSES, MAP_LENS_LEGENDS } from './map-renderer.js';
 import { storyCardBridge } from './story-card-bridge.js';
 import { renderHeraldicBannerHTML } from './heraldry.js';
 import { compute30DayForecast, computeSupplyWarningTier } from './economy.js';
@@ -206,14 +206,35 @@ export function renderTopAlertRibbon(sim) {
     });
   }
 
-  const couriers = (s.parties || []).filter(p => p.archetype === 'courier' && !p.payloadDelivered);
-  if (couriers.length > 0) {
+  const allCouriers = (s.parties || []).filter(p => p.archetype === 'courier' && !p.payloadDelivered);
+  const playerLoc = s.logistics?.playerParty?.locationId || 'blackthorne_keep';
+  const lrSeatsForCourier = s.livingRealm?.settlementStates || {};
+  const inboundCouriers = allCouriers.filter(c => {
+    const dest = c.targetNodeId || '';
+    if (dest === 'blackthorne_keep' || dest === playerLoc) return true;
+    const destSt = lrSeatsForCourier[dest];
+    const destCtrl = destSt?.occupation?.occupierPolityId || destSt?.controllerPolityId || destSt?.ownerPolityId;
+    if (destCtrl === 'garamov_domain') return true;
+    return c.payload?.kind === 'ai_peace_offer' || c.payload?.kind === 'continental_peace_notice';
+  });
+  if (inboundCouriers.length > 0) {
+    const regionalCount = Math.max(0, allCouriers.length - inboundCouriers.length);
     pills.push({
       severity: 'info',
       icon: '✉',
-      label: `${couriers.length} Courier${couriers.length > 1 ? 's' : ''}`,
+      label: `${inboundCouriers.length} Inbound`,
+      title: `${inboundCouriers.length} courier dispatch${inboundCouriers.length === 1 ? '' : 'es'} bound for House Garamov${regionalCount ? ` (${regionalCount} regional riders on continental roads)` : ''}`,
       action: 'focus-node',
-      nodeTarget: couriers[0].currentNodeId || 'frostgate'
+      nodeTarget: inboundCouriers[0].currentNodeId || 'frostgate'
+    });
+  } else if (allCouriers.length > 0) {
+    pills.push({
+      severity: 'info',
+      icon: '✉',
+      label: `${allCouriers.length} Road Riders`,
+      title: `${allCouriers.length} continental couriers riding foreign roads (0 bound for Blackthorne Keep)`,
+      action: 'focus-node',
+      nodeTarget: allCouriers[0].currentNodeId || 'frostgate'
     });
   }
 
@@ -247,7 +268,7 @@ export function renderTopAlertRibbon(sim) {
       data-drawer-target="${esc(p.drawerTarget || '')}"
       data-node-target="${esc(p.nodeTarget || '')}"
       data-dilemma-id="${esc(p.dilemmaId || '')}"
-      title="${esc(p.label)}">
+      title="${esc(p.title || p.label)}">
       <span aria-hidden="true">${p.icon}</span>
       <span>${esc(p.label)}</span>
     </button>
@@ -325,127 +346,37 @@ export function renderOutlinerTimers(sim, mapRenderer) {
 }
 
 const LENS_META = {
-  political:       { icon: '♛', short: 'Political',  desc: 'Sovereign borders, annexations, and realm allegiance' },
-  parchment_atlas: { icon: '◫', short: 'Parchment',  desc: 'Illuminated vellum cartographic atlas' },
-  diplomacy:       { icon: '⚖', short: 'Diplomacy',  desc: 'Treaties, truces, frontier permits, and hostile courts' },
-  wars:            { icon: '⚔', short: 'Wars',       desc: 'Active belligerents, sieges, and diagonal occupation zones' },
-  wars_occupation: { icon: '⚔', short: 'Wars & Occ.', desc: 'Active wars, diagonal military occupation stripes, and truce windows' },
-  claims:          { icon: '☩', short: 'Claims',     desc: 'Fabricated claims, casus belli, and Elector seats' },
-  claims_dejure:   { icon: '☩', short: 'Claims',     desc: 'De-jure claims, casus belli targets, and Elector seats' },
-  economy:         { icon: '◈', short: 'Economy',    desc: 'Tax prosperity, trade hubs, and war devastation' },
-  locations_24k:   { icon: '❖', short: '24k Locs',   desc: '24,000 Continental baronies and holdings' },
-  frontier_writs:  { icon: '⛨', short: 'Writs',      desc: '565.0 km Closed Frontier pillars and watchtowers' },
-  trade:           { icon: '⇄', short: 'Trade',      desc: 'Continental grain, iron, and barge routes' },
-  supply:          { icon: '⚑', short: 'Supply',     desc: 'Winter logistics corridors and friendly depots' },
-  pops_unrest:     { icon: '▲', short: 'Unrest',     desc: 'Domain and regional population stability' },
-  electors:        { icon: '✦', short: 'Electors',   desc: 'High Throne Elector seats and live leanings' },
-  terrain:         { icon: '⛰', short: 'Terrain',    desc: 'Elevation contours, passes, and fens' },
-  weather:         { icon: '☁', short: 'Weather',    desc: 'Seasonal frost, rain, and winter snow fronts' },
-  fog_of_war:      { icon: '◐', short: 'Fog',        desc: 'Courier visibility and watchtower sightlines' },
-  economy_wealth:  { icon: '◈', short: 'Economy',    desc: 'Imperial wealth centres, tax cores, and war devastation' },
+  political:        { icon: '♛', short: 'Political',  desc: 'Sovereign borders, annexations, and realm allegiance' },
+  parchment_atlas:  { icon: '◫', short: 'Parchment',  desc: 'Illuminated vellum cartographic atlas' },
+  diplomacy:        { icon: '⚖', short: 'Diplomacy',  desc: 'Treaties, truces, frontier permits, and hostile courts' },
+  wars_occupation:  { icon: '⚔', short: 'Wars & Occ.', desc: 'Active wars, diagonal military occupation stripes, and truce windows' },
+  claims_dejure:    { icon: '☩', short: 'Claims',     desc: 'De-jure claims, casus belli targets, and Elector seats' },
+  locations_24k:    { icon: '❖', short: '24k Locs',   desc: '24,000 Continental baronies and holdings' },
+  frontier_writs:   { icon: '⛨', short: 'Writs',      desc: '565.0 km Closed Frontier pillars and watchtowers' },
+  trade:            { icon: '⇄', short: 'Trade',      desc: 'Continental grain, iron, and barge routes' },
+  supply:           { icon: '⚑', short: 'Supply',     desc: 'Winter logistics corridors and friendly depots' },
+  pops_unrest:      { icon: '▲', short: 'Unrest',     desc: 'Domain and regional population stability' },
+  electors:         { icon: '✦', short: 'Electors',   desc: 'High Throne Elector seats and live leanings' },
+  terrain:          { icon: '⛰', short: 'Terrain',    desc: 'Elevation contours, passes, and fens' },
+  weather:          { icon: '☁', short: 'Weather',    desc: 'Seasonal frost, rain, and winter snow fronts' },
+  fog_of_war:       { icon: '◐', short: 'Fog',        desc: 'Courier visibility and watchtower sightlines' },
+  economy_wealth:   { icon: '◈', short: 'Economy',    desc: 'Imperial wealth centres, tax cores, and war devastation' },
   military_garrison:{ icon: '🛡', short: 'Military',  desc: 'Fortified citadels, garrisons, and active siege fronts' }
 };
 
-export const LENS_LEGEND_SWATCHES = Object.freeze({
-  political: [
-    { color: '#d4b36e', label: 'Sovereign Realm Borders' },
-    { color: 'repeating-linear-gradient(135deg,#c94a4a 0 4px,#2b3446 4px 8px)', label: 'Military Occupation' }
-  ],
-  parchment_atlas: [
-    { color: '#d8c49a', label: 'Illuminated Vellum Polities' },
-    { color: 'repeating-linear-gradient(135deg,#a9403e 0 4px,#d8c49a 4px 8px)', label: 'Occupied Territory' }
-  ],
-  diplomacy: [
-    { color: '#d6ae58', label: 'Garamov Domain' },
-    { color: '#3ea66c', label: 'Treaty / Pact' },
-    { color: '#4a94ae', label: 'Active Truce' },
-    { color: '#c4363a', label: 'At War' },
-    { color: '#b86234', label: 'Hostile Court' }
-  ],
-  wars: [
-    { color: '#da4040', label: 'Occupied Holding' },
-    { color: '#c0363a', label: 'Player War Enemy' },
-    { color: '#ce8038', label: 'AI Continental War' },
-    { color: '#48769c', label: 'Truce Window' }
-  ],
-  wars_occupation: [
-    { color: 'repeating-linear-gradient(135deg,#da4040 0 4px,#2b3446 4px 8px)', label: 'Military Occupation' },
-    { color: '#c0363a', label: 'Player War Enemy' },
-    { color: '#ce8038', label: 'AI Continental War' },
-    { color: '#48769c', label: 'Truce Window' }
-  ],
-  claims: [
-    { color: '#dc9836', label: 'Claim / Casus Belli' },
-    { color: '#865cac', label: 'Elector Seat' },
-    { color: '#9e6c42', label: 'Disputed Frontier' },
-    { color: '#b69454', label: 'Domain Core' }
-  ],
-  claims_dejure: [
-    { color: '#dc9836', label: 'Claim / Casus Belli' },
-    { color: '#865cac', label: 'Elector Seat' },
-    { color: '#9e6c42', label: 'Disputed Frontier' },
-    { color: '#b69454', label: 'Domain Core' }
-  ],
-  economy: [
-    { color: '#4aa872', label: 'Domain Tax Core' },
-    { color: '#cca64a', label: 'Imperial Trade Hub' },
-    { color: '#b26a38', label: 'Raided / Damaged' },
-    { color: '#9e3a38', label: 'War-Devastated' }
-  ],
-  frontier_writs: [
-    { color: '#d4b36e', label: 'Closed Frontier (565 km)' },
-    { color: '#449866', label: 'Sealed Passage Permit' },
-    { color: '#303642', label: 'Unpermitted Realm' }
-  ],
-  supply: [
-    { color: '#3e9460', label: 'High Supply Depot' },
-    { color: '#a88640', label: 'Strained Corridor' },
-    { color: '#a23e3e', label: 'Attrition / Cut Off' }
-  ],
-  pops_unrest: [
-    { color: '#3a8060', label: 'Calm (<18%)' },
-    { color: '#ac7e38', label: 'Restive (18–35%)' },
-    { color: '#ae3a3a', label: 'Rebellious (>35%)' }
-  ],
-  electors: [
-    { color: '#e0b852', label: 'Backs Eldar (Quorum 4/7)' },
-    { color: '#b68644', label: 'Uncommitted Elector' },
-    { color: '#a8485c', label: 'Rival Claimant Seat' }
-  ],
-  trade: [
-    { color: '#bc9244', label: 'Major Grain & Ore Hub' },
-    { color: '#303a48', label: 'Secondary Market' }
-  ],
-  terrain: [
-    { color: '#8ea088', label: 'Plains & Valleys' },
-    { color: '#6b7268', label: 'Highland Crags' },
-    { color: '#d8e4ec', label: 'Alpine Snow Peaks' }
-  ],
-  weather: [
-    { color: '#52704c', label: 'Clear / Autumn' },
-    { color: '#4c7292', label: 'Rain & Mud' },
-    { color: '#9cc6e0', label: 'Winter Frost / Snow' }
-  ],
-  fog_of_war: [
-    { color: '#d4b36e', label: 'Watchtower / Scout Sight' },
-    { color: '#141923', label: 'Unverified Hearsay' }
-  ],
-  locations_24k: [
-    { color: '#d4b36e', label: '1,080 Navigable · 24k Baronies' }
-  ],
-  economy_wealth: [
-    { color: '#d4ae48', label: 'Imperial Wealth Centre' },
-    { color: '#449866', label: 'Domain Tax Core' },
-    { color: '#b0823a', label: 'Strained Frontier' },
-    { color: '#a83634', label: 'Occupied / Devastated' }
-  ],
-  military_garrison: [
-    { color: '#d0aa4c', label: 'Garamov Stronghold' },
-    { color: '#5486c6', label: 'Major Foreign Citadel' },
-    { color: '#4a9284', label: 'Regional Garrison' },
-    { color: '#d6443e', label: 'Active Siege' }
-  ]
-});
+export const LENS_LEGEND_SWATCHES = Object.freeze(
+  Object.fromEntries(
+    Object.entries(MAP_LENS_LEGENDS).map(([lensId, leg]) => [
+      lensId,
+      (leg.items || []).map(it => ({
+        color: it.pattern === 'striped'
+          ? `repeating-linear-gradient(135deg,${it.color} 0 4px,#242c3c 4px 8px)`
+          : it.color,
+        label: it.label
+      }))
+    ])
+  )
+);
 
 export function renderMapLensesHTML(activeLens) {
   return MAP_LENSES.map(l => {
@@ -462,24 +393,23 @@ export function renderMapLensesHTML(activeLens) {
 }
 
 export function renderMapLegendHTML(activeLens, sim) {
+  const leg = MAP_LENS_LEGENDS[activeLens] || MAP_LENS_LEGENDS.political;
   const meta = LENS_META[activeLens] || LENS_META.political;
   const swatches = LENS_LEGEND_SWATCHES[activeLens] || LENS_LEGEND_SWATCHES.political;
-  const lrWars = sim?.state?.livingRealm?.activeWars;
-  const warList = Array.isArray(lrWars) ? lrWars : (sim?.state?.wars || []);
+  const warList = Array.isArray(sim?.state?.livingRealm?.activeWars) ? sim.state.livingRealm.activeWars : [];
   const activeWars = warList.filter(w => w && (!w.status || w.status === 'active')).length;
-  const lrSeats = sim?.state?.livingRealm?.settlementStates;
-  const occupiedCount = lrSeats && Object.keys(lrSeats).length > 0
-    ? Object.values(lrSeats).filter(r => r && r.occupation && r.occupation.occupierPolityId && r.occupation.occupierPolityId !== r.ownerPolityId).length
-    : Object.values(sim?.state?.territorialControl?.settlements || {})
-      .filter(r => r && r.occupierPolityId && r.occupierPolityId !== r.sovereignPolityId).length;
-  const statusChip = (activeLens === 'wars' || activeLens === 'wars_occupation')
+  const lrSeats = sim?.state?.livingRealm?.settlementStates || {};
+  const occupiedCount = Object.values(lrSeats).filter(
+    r => r && r.occupation && r.occupation.occupierPolityId && r.occupation.occupierPolityId !== r.ownerPolityId
+  ).length;
+  const statusChip = activeLens === 'wars_occupation'
     ? `<span class="legend-live-chip">${activeWars} War${activeWars === 1 ? '' : 's'} · ${occupiedCount} Occupied</span>`
     : activeLens === 'electors'
       ? `<span class="legend-live-chip">${sim?.getElectorSupportCount?.() ?? 0}/7 Quorum</span>`
       : '';
   return `
     <div class="map-legend-head">
-      <span class="map-legend-title">${meta.icon} ${esc(meta.short)} Lens</span>
+      <span class="map-legend-title">${meta.icon} ${esc(leg.title || meta.short)}</span>
       ${statusChip}
     </div>
     <div class="map-legend-items">

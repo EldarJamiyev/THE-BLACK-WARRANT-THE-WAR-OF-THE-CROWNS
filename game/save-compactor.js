@@ -313,6 +313,10 @@ export function compactSnapshotObject(state) {
 
   if (root.livingRealm && typeof root.livingRealm === 'object') {
     const lr = { ...root.livingRealm };
+    if (lr.desirePaths && typeof lr.desirePaths === 'object') {
+      lr.desirePaths = compactDesirePaths(lr.desirePaths);
+      anyPacked = true;
+    }
     for (const k of COMPACT_LR_KEYS) {
       if (lr[k] !== undefined) {
         const packed = packFieldIfBeneficial(lr[k]);
@@ -353,6 +357,9 @@ export function expandSnapshotObject(raw) {
 
   if (root.livingRealm && typeof root.livingRealm === 'object') {
     const lr = { ...root.livingRealm };
+    if (lr.desirePaths && typeof lr.desirePaths === 'object') {
+      lr.desirePaths = expandDesirePaths(lr.desirePaths);
+    }
     for (const k of COMPACT_LR_KEYS) {
       if (lr[k] !== undefined) {
         lr[k] = unpackFieldIfPacked(lr[k]);

@@ -46,6 +46,7 @@ import {
   getLiveGarrisonStrength
 } from '../territorial-engine.js';
 import {
+  computeHostileBlockedNodesForPolity,
   getCharacterLifeSnapshot,
   getDirectedRelationship,
   getNpcEpistemicView,
@@ -1661,10 +1662,14 @@ export function selectAtlasLayerState(sim) {
 
     const settlements = CANON_SETTLEMENTS.map(set => {
       const st = lr?.settlementStates?.[set.id] || null;
+      const legalOwnerId = st?.ownerPolityId || set.polityId;
+      const controllerPolityId = st?.occupation?.occupierPolityId || st?.controllerPolityId || legalOwnerId;
       return {
         id: set.id,
         name: set.name,
-        polityId: set.polityId,
+        polityId: legalOwnerId,
+        controllerPolityId,
+        isOccupied: Boolean(st?.occupation?.occupierPolityId && st.occupation.occupierPolityId !== legalOwnerId),
         tier: set.tier,
         fortLevel: set.fortLevel,
         isFortification: set.tier === 'fort' || set.fortLevel >= 4 || set.id === 'blackthorne_keep' || set.id === 'frostgate',
@@ -1697,7 +1702,7 @@ export function selectAtlasLayerState(sim) {
         delayed: (s.weather?.season === 'Winter') || (lr?.seasonModifiers?.roadAttritionMult || 1) > 1.15
       }));
 
-    const flashpoints = settlements.filter(st => st.underSiege || st.unrest >= 42 || st.scarcity >= 40);
+    const flashpoints = settlements.filter(st => st.underSiege || st.isOccupied || st.unrest >= 42 || st.scarcity >= 40);
 
     const disputedFrontiers = [
       {
@@ -1710,15 +1715,39 @@ export function selectAtlasLayerState(sim) {
         id: 'garamov_closed_frontier',
         label: 'Garamov 565 km Closed Frontier (Compact Law)',
         anchorNodeId: 'frostgate',
-        status: 'sealed_by_writ'
-      },
-      {
+        status: s.logistics?.activeSieges?.frostgate ? 'under_siege' : 'sealed_by_writ'
+      }
+    ];
+    const seenFrontierNodes = new Set(['valedorn_city', 'frostgate']);
+    for (const [sid, sg] of Object.entries(s.logistics?.activeSieges || {})) {
+      if (!sg || sg.active === false || seenFrontierNodes.has(sid)) continue;
+      seenFrontierNodes.add(sid);
+      disputedFrontiers.push({
+        id: `siege_${sid}`,
+        label: `Active Siege: ${sg.settlementName || sid}`,
+        anchorNodeId: sid,
+        status: 'under_siege'
+      });
+    }
+    for (const st of settlements) {
+      if (!st.isOccupied || seenFrontierNodes.has(st.id)) continue;
+      seenFrontierNodes.add(st.id);
+      disputedFrontiers.push({
+        id: `occupied_${st.id}`,
+        label: `Occupied Front: ${st.name}`,
+        anchorNodeId: st.id,
+        status: 'military_occupation'
+      });
+    }
+    if (!seenFrontierNodes.has('blackfen')) {
+      const bfSt = lr?.settlementStates?.blackfen;
+      disputedFrontiers.push({
         id: 'blackfen_crossing',
         label: 'Blackfen Causeway (Disputed Grain Chokepoint)',
         anchorNodeId: 'blackfen',
-        status: lr?.settlementStates?.blackfen?.underSiege ? 'under_siege' : 'contested'
-      }
-    ];
+        status: bfSt?.underSiege ? 'under_siege' : (bfSt?.occupation ? 'military_occupation' : 'contested')
+      });
+    }
 
     return {
       available: true,
@@ -1985,6 +2014,9 @@ export function selectSettlementPresence(sim, locationId) {
     officersAndCourt.sort((a, b) => a.name.localeCompare(b.name));
 
     const totalPresentCount = present.length + localAuthorities.length;
+    const livePresencePolity = sim?.state
+      ? (getLiveControllerPolityId(sim.state, sid, settlement.polityId) || getLiveOwnerPolityId(sim.state, sid, settlement.polityId) || settlement.polityId || null)
+      : (settlement.polityId || null);
     return attachCourtPresentation({
       settlementId: sid,
       present,
@@ -1997,7 +2029,7 @@ export function selectSettlementPresence(sim, locationId) {
       socialGroups: CANON_SOCIAL_GROUPS.filter(group => group.locationId === sid),
       locationFeatures: GAZETTEER_LOCATION_FEATURES.filter(feature => feature.parentLocationId === sid),
       totalPresentCount
-    }, settlement.polityId || null);
+    }, livePresencePolity);
   });
 }
 
@@ -2417,11 +2449,16 @@ export function selectLocationDossier(sim, locationId) {
       }
     }
 
-    // Supply connectivity & regional market access
+    // Supply connectivity & regional market access (blocks both active sieges and hostile-controlled nodes)
     const capId = controllerPol.capitalId || pol.capitalId || 'blackthorne_keep';
-    const hostileSieged = new Set(Object.keys(s?.logistics?.activeSieges || {}).filter(id => id !== settlement.id));
+    const hostileBlocked = s
+      ? computeHostileBlockedNodesForPolity(s, sim?.graph, controllerPol.id, settlement.id)
+      : new Set();
+    for (const siegeNodeId of Object.keys(s?.logistics?.activeSieges || {})) {
+      if (siegeNodeId !== settlement.id) hostileBlocked.add(siegeNodeId);
+    }
     const supplyConnected = sim?.graph?.hasSupplyConnection
-      ? sim.graph.hasSupplyConnection(settlement.id, new Set([capId]), hostileSieged)
+      ? sim.graph.hasSupplyConnection(settlement.id, new Set([capId]), hostileBlocked)
       : connections.length > 0;
 
     const we = s?.worldExpansion;
@@ -2785,7 +2822,12 @@ export function selectWildernessCellInspection(world, locId, sim = null) {
   }
   const desc = world.describeLocation(locId);
   if (!desc) return unavailable('Selected coordinates lie outside the continental survey grid.');
-  const pol = POLITY_BY_ID.get(desc.polityId) || POLITIES[0];
+  const anchorId = desc.strategicId || desc.nearestNavigableId || null;
+  const anchorTerr = (sim?.state && anchorId) ? selectTerritorialStatus(sim.state, anchorId, sim?.graph) : null;
+  const liveOwnerId = anchorTerr?.legalOwnerId || desc.polityId;
+  const liveControllerId = anchorTerr?.controllerId || liveOwnerId;
+  const pol = POLITY_BY_ID.get(liveOwnerId) || POLITIES[0];
+  const controllerPol = POLITY_BY_ID.get(liveControllerId) || pol;
   const we = sim?.state?.worldExpansion;
   const marketAccessPct = desc.regionId && we?.regionalMarketAccess?.[desc.regionId] != null
     ? Math.round(we.regionalMarketAccess[desc.regionId])
@@ -2805,9 +2847,13 @@ export function selectWildernessCellInspection(world, locId, sim = null) {
     isCanonical: Boolean(desc.isCanonical),
     isNavigable: Boolean(desc.isNavigable),
     strategicId: desc.strategicId || null,
-    polityId: desc.polityId,
+    polityId: liveOwnerId,
     polityName: pol.name,
     polityColor: pol.color,
+    controllerPolityId: controllerPol.id,
+    controllerPolityName: controllerPol.name,
+    isOccupied: Boolean(anchorTerr?.isOccupied),
+    occupierPolityId: anchorTerr?.occupierId || null,
     regionId: desc.regionId,
     regionName: desc.regionName || desc.region,
     countyId: desc.countyId,

@@ -1108,13 +1108,14 @@ export function recordCampaignDilemmaResolution(state, event, choiceId, resolved
   const template = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === event.recurrenceKey);
   if (!template) return false;
 
+  const selectedChoice = (event.choices || []).find(item => item?.id === choiceId);
+  if (!selectedChoice) return false;
+
   if (state && typeof state === 'object') {
     if (!state.politics || typeof state.politics !== 'object') state.politics = {};
     if (!state.politics.storyFlags || typeof state.politics.storyFlags !== 'object') state.politics.storyFlags = {};
     state.politics.storyFlags['second_founding:' + template.key] = true;
   }
-
-  const selectedChoice = (event.choices || []).find(item => item?.id === choiceId);
   const project = selectedChoice?.domainLocationProject;
   if (project && state?.livingRealm?.settlementStates?.[project.settlementId] &&
       !ecosystem.locationProjects.some(item => item?.id === project.id && item.status === 'active')) {

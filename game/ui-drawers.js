@@ -1343,6 +1343,69 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           `;
         })()}
       </div>
+      ${(() => {
+        const playerPol = s.meta?.playerPolityId || 'garamov_domain';
+        const polName = (pid) => POLITIES.find(p => p.id === pid)?.name || String(pid || 'Independent').replace(/_/g, ' ');
+        const allSets = [
+          ...Object.values(s.livingRealm?.settlementStates || {}),
+          ...Object.values(s.livingRealm?.generatedTerritorialOverrides || {})
+        ];
+        const tempOccupied = allSets.filter(st => st?.occupation && (st.occupation.occupierPolityId === playerPol || st.ownerPolityId === playerPol));
+        const annexedHoldings = allSets.filter(st => {
+          if (!st || st.ownerPolityId !== playerPol) return false;
+          const canon = CANON_SETTLEMENTS.find(c => c.id === st.id);
+          return canon ? canon.polityId !== playerPol : Boolean(st.annexedDay || st.cededByTreatyId);
+        });
+        const watchedIds = new Set(allSets.filter(st => st && (st.ownerPolityId === playerPol || st.controllerPolityId === playerPol || st.occupation?.occupierPolityId === playerPol)).map(st => st.id));
+        const activeWarRivals = new Set(
+          (s.livingRealm?.activeWars || [])
+            .filter(w => w.status === 'active' && ((w.attackers || []).includes(playerPol) || (w.defenders || []).includes(playerPol)))
+            .flatMap(w => [...(w.attackers || []), ...(w.defenders || [])])
+            .filter(pid => pid !== playerPol)
+        );
+        const incomingHostiles = (s.parties || []).filter(p =>
+          p && p.alive !== false && (p.kind === 'army' || p.kind === 'raider' || p.kind === 'patrol') &&
+          p.polityId !== playerPol &&
+          (activeWarRivals.has(p.polityId) || p.mission === 'recapture_holding' || p.mission === 'siege_march' || p.mission === 'raid') &&
+          watchedIds.has(p.targetNodeId || p.destinationId)
+        );
+        return `
+          <div class="drawer-section" data-testid="frontline-occupation-ledger">
+            <h3>Frontline &amp; Occupation Ledger</h3>
+            <div class="kv-row"><span>Temporarily Occupied (Pending Peace)</span><strong style="color:${tempOccupied.length ? 'var(--gold-bright)' : 'var(--ink-muted)'}">${tempOccupied.length} holding${tempOccupied.length === 1 ? '' : 's'}</strong></div>
+            ${tempOccupied.length ? tempOccupied.map(st => {
+              const isHeldByPlayer = st.occupation.occupierPolityId === playerPol;
+              const garrison = Math.round(st.occupation.garrisonStrength ?? st.garrisonStrength ?? 0);
+              const dailyGrain = (garrison * 0.0045).toFixed(2);
+              const unrest = Math.round(st.unrest ?? st.occupation.resistance ?? 18);
+              const locName = sim.graph?.getNode(st.id)?.name || st.name || st.id;
+              return `
+                <div class="timer-item" style="margin:6px 0;padding:6px 8px;border-left:2px solid ${isHeldByPlayer ? 'var(--gold)' : '#d96b6b'}">
+                  <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap">
+                    <strong>${esc(locName)} · ${isHeldByPlayer ? 'Held by Garamov' : `Occupied by ${esc(polName(st.occupation.occupierPolityId))}`}</strong>
+                    <span class="tabular" style="font-size:11px;color:var(--ink-muted)">Garrison ${garrison} · Unrest ${unrest}% · ${dailyGrain} t/d grain</span>
+                  </div>
+                  <div class="action-row" style="margin:5px 0 0;gap:5px;flex-wrap:wrap">
+                    <button type="button" class="cmd-btn" style="font-size:10.5px;padding:3px 7px" data-action="focus-node" data-id="${esc(st.id)}">Focus on Atlas</button>
+                    ${st.occupation.warId ? `<button type="button" class="cmd-btn gold" style="font-size:10.5px;padding:3px 7px" data-action="open-peace-conference" data-war-id="${esc(st.occupation.warId)}">Peace Conference</button>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('') : '<small style="display:block;color:var(--ink-muted);margin:2px 0 8px">No holdings are currently under temporary wartime military occupation.</small>'}
+            <div class="kv-row" style="margin-top:6px"><span>Legally Annexed / Ceded Frontier Seats</span><strong style="color:var(--emerald)">${annexedHoldings.length}</strong></div>
+            ${annexedHoldings.length ? `
+              <div style="font-size:11.5px;color:#d6e7d4;margin:4px 0 6px">
+                ${annexedHoldings.map(st => esc(sim.graph?.getNode(st.id)?.name || st.name || st.id)).join(' · ')}
+              </div>
+            ` : '<small style="display:block;color:var(--ink-muted);margin:2px 0 6px">All current holdings remain within Day 1 De-Jure Garamov Domain boundaries.</small>'}
+            <div class="kv-row" style="margin-top:6px"><span>Spotted Hostile Relief / Raid Columns</span><strong style="color:${incomingHostiles.length ? '#e27b7e' : 'var(--emerald)'}">${incomingHostiles.length}</strong></div>
+            ${incomingHostiles.length ? incomingHostiles.slice(0, 5).map(p => {
+              const targetName = sim.graph?.getNode(p.targetNodeId || p.destinationId)?.name || p.targetNodeId || 'Frontier';
+              return `<div class="kv-row" style="font-size:11.5px"><span>${esc(p.name || polName(p.polityId))} → ${esc(targetName)}</span><strong class="tabular" style="color:#f4b098">${Math.round(p.troops || p.strength || 0)} troops</strong></div>`;
+            }).join('') : '<small style="display:block;color:var(--ink-muted);margin-top:2px">Frontier watch stations report no hostile columns marching on Domain or occupied holdings.</small>'}
+          </div>
+        `;
+      })()}
       <div class="drawer-section">
         <h3>Domain Permanent Security (Separate from Banner & Garam)</h3>
         <div class="kv-row"><span>Permanent Wardens & Fort Garrisons</span><strong>${log.domainForces.permanentSecurity}</strong></div>
