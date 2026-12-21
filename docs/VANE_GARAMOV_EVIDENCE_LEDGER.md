@@ -6,9 +6,9 @@
 
 ## 1. Identity and place in the House
 
-Vane Garamov is the father of Grand Duke Roderan Garamov and the paternal grandfather of Eldar. The relationship is now fixed: Vane belongs to the paternal line of House Garamov, not the family of Duchess Elira. He is an elder of the ruling House whose influence comes from family memory, personal counsel and long familiarity with the Compact, not from a separate constitutional office.
+Vane Garamov is the father of Roderan Garamov and the paternal grandfather of Eldar. The relationship is now fixed: Vane belongs to the paternal line of House Garamov, not the family of Duchess Elira. He is a family elder whose influence comes from memory, personal counsel and long familiarity with the First Compact, not from noble rank or a constitutional office.
 
-Vane is not a former Grand Duke, Warden-Lord, High Court judge, military commander or Keeper of the Dynastic Register. He never held sovereign authority in his own right. Roderan's office and Eldar's succession remain governed by the House's constitutional order and the Garamov Compact. Vane's age, birth date, spouse and any children beyond the established parentage of Roderan remain unrecorded.
+Vane is not a former Grand Duke, Warden-Lord, High Court judge, military commander or Keeper of the Dynastic Register. He never held sovereign authority in his own right. Roderan held no sovereign office. Eldar’s restored authority began through public mandate at age twenty and formal recognition under the Second Garamov Compact at twenty-five. Vane's age, birth date, spouse and any children beyond the established parentage of Roderan remain unrecorded.
 
 He is alive at the campaign opening. He resides within the household of Blackthorne Keep, but he does not direct its guards, administer the Domain, command the Black Banner, control the High Court or hold the formal custody of the dynastic register. His presence is familial and advisory. Eldar may seek his counsel; Vane cannot make the sovereign's decisions for him.
 
@@ -58,7 +58,7 @@ These are the only two Vane-led teaching episodes fixed in the current biography
 
 Roderan is Vane's son. Their private relationship is not defined as either a feud or an idealized bond; no detailed record supports either extreme. Vane's counsel did not make him a co-ruler or substitute sovereign.
 
-When Roderan died from winter illness after the northern outpost inspection, the House High Court confirmed Eldar's succession under the Garamov Compact. Vane did not inherit the office, displace Eldar, appoint the successor or replace the Court's constitutional function. His status as grandfather did not confer a veto over the lawful succession.
+When King Arveth II publicly executed Roderan, Vane did not inherit an office, appoint a successor or gain sovereign authority. Eldar later became Provisional Warden by public mandate at twenty and was formally recognized as Grand Duke under the Second Garamov Compact at twenty-five.
 
 The House's later succession framework remains the controlling legal order. Vane's personal wishes cannot supersede it.
 
@@ -92,7 +92,7 @@ The following remain open and must not be invented:
 4. His established mentorship concerns family memory, Compact understanding, evidence and judgment.
 5. Only the ninth-year and fourteenth-year lessons described here are established.
 6. Roderan's, Elira's and Serella's established roles remain unchanged.
-7. The High Court, not Vane, confirmed Eldar's succession after Roderan's death.
+7. Eldar inherited no throne from Roderan; his authority came from the provisional public mandate at age twenty and the Second Garamov Compact at age twenty-five.
 8. No genealogy from Vane to Maelor is implied.
 9. Private authorial facts are not automatically shared knowledge among NPCs.
 

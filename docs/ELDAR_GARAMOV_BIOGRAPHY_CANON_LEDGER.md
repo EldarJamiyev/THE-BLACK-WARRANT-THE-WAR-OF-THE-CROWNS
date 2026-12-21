@@ -106,3 +106,16 @@ When records conflict, do not blend the versions or choose whichever one sounds 
 | Claims and Electors | Part XXI | Five claims, Elector rule and political distinction established. |
 | Final morning / campaign opening | Part XXII | Age 32, Blackthorne location and exact endpoint preserved. |
 | Equipment, routines and heritage | Private-life appendix | Recorded objects, routines, animals and preferences included with contradictions marked. |
+
+
+## Second Founding reconstruction — superseding canon updates
+
+| Ref | Canon question | Binding resolution | Continuity / limits |
+|---:|---|---|---|
+| 193 | Maelor’s social origin and epithet | Maelor Garamov was a bonded mountain labourer who organized the defensive rising; remembered as **The Chain-Breaker** and in constitutional records as **The Measure-Keeper**. | No exact year, lifespan, parentage or genealogy to Vane is established. |
+| 194 | First Compact and the Crown occupation | The First Garamov Compact was reciprocal: House Garamov, Seven Hearths and Crown of Garam. Later Crown occupation dissolved self-government in practice and breached the Compact; it did not lawfully repeal it. | Occupation date, monarch, campaign and full administrative sequence remain unresolved. |
+| 195 | Roderan’s status and death | Roderan was common-born, rose to Lord Marshal of the Frost-Vanguard, and was publicly executed by King Arveth II when Eldar was fifteen. | Roderan held no inherited ducal or sovereign office. Eldar witnessed the execution. |
+| 196 | Elira’s status, captivity and death | Elira was common-born, a field medical and supply-records worker known as The Keeper of the Field Names. Seized at Eldar 15, she secretly compiled the fragmentary Field Names Ledger and was killed in loyalist custody during a transfer at Eldar 27. | Bitterglass is a custody network, not a mapped settlement. Bastian Harrow directed it. Ledger entries require corroboration; precise transfer site/date, final witnesses and Harrow’s fate remain open. |
+| 197 | Eldar’s age-20 authority | Eldar retook Blackthorne Keep with allied communities at twenty and became Provisional Warden/military protector by public mandate under the Seven Hearths. | No hereditary succession or automatic throne. False Accusation is retained in the provisional-government period. |
+| 198 | Formal restoration and Arveth/Rovan distinction | At twenty-five, after the Red Thaw, Eldar, the Seven Hearths and already-reigning King Rovan III sealed the Second Garamov Compact. It restored formal recognition and Eldar’s Grand Dukedom. | Arveth II led the 14,000 coalition and died resisting after refusing surrender. Rovan did not order Roderan’s execution or the Red Thaw. |
+| 199 | Campaign Day 1 arithmetic | Eldar age 32: twelve years de facto restored administration (20–32), seven years formal recognition (25–32). | No exact calendar year or birthday is added. Existing map, population, treasury, force and Day-1 data remain unchanged. |
