@@ -217,11 +217,11 @@ function runControlledPairExperiment({
   };
 }
 
-test('Phase 2.2B Gate A: Event library verified (611/1833/53), save schema v4, and Eldar Garamov peak-human canon', () => {
-  assert.equal(DILEMMA_EVENTS.length, 611, 'Deck must contain all 611 authored and legacy events');
+test('Phase 2.2B Gate A: Event library verified (626/1878/58), save schema v5, and Eldar Garamov peak-human canon', () => {
+  assert.equal(DILEMMA_EVENTS.length, 626, 'Deck must contain all 626 authored and legacy events');
   const totalChoices = DILEMMA_EVENTS.reduce((sum, e) => sum + (e.choices?.length || 0), 0);
-  assert.equal(totalChoices, 1833, 'Deck must contain all 1,833 choices');
-  assert.equal(AUTHORED_STORY_ARCS.length, 53, "Authored story arcs must include both of Toğrul's three-stage journeys");
+  assert.equal(totalChoices, 1878, 'Deck must contain all 1,878 choices');
+  assert.equal(AUTHORED_STORY_ARCS.length, 58, "Authored story arcs must include both of Toğrul's three-stage journeys and the five wider-crown arcs");
   for (const arc of AUTHORED_STORY_ARCS) {
     assert.equal(arc.stages.length, 3, `Arc ${arc.id} must have 3 ordered stages`);
   }
@@ -475,8 +475,8 @@ test('Phase 2.2B Section 4: Four controlled player-decision experiments from ide
   };
 });
 
-test('Phase 2.2B Section 6: Exhaustive audit of all 29 ordered 3-stage story arcs and all recurring campaign templates', () => {
-  // Part A: All 29 ordered 3-stage AUTHORED_STORY_ARCS
+test('Phase 2.2B Section 6: Exhaustive audit of all 58 ordered 3-stage story arcs and all recurring campaign templates', () => {
+  // Part A: All 58 ordered 3-stage AUTHORED_STORY_ARCS
   const eventById = new Map(DILEMMA_EVENTS.map(e => [e.id, e]));
   const arcAuditRecords = [];
 
@@ -553,12 +553,12 @@ test('Phase 2.2B Section 6: Exhaustive audit of all 29 ordered 3-stage story arc
     });
   }
 
-  // Part A2: Reconcile all 57 three-stage chains in STORY_ARC_CHAINS (4 legacy + 53 authored = 57)
+  // Part A2: Reconcile all 62 three-stage chains in STORY_ARC_CHAINS (4 legacy + 58 authored = 62)
   const authoredIds = new Set(AUTHORED_STORY_ARCS.map(a => a.id));
   const legacyChains = STORY_ARC_CHAINS.filter(c => !authoredIds.has(c.id));
-  assert.equal(STORY_ARC_CHAINS.length, 57, 'STORY_ARC_CHAINS must reconcile to exactly 57 three-stage chains (4 legacy + 53 authored)');
-  assert.equal(legacyChains.length, 4, 'Exactly 4 legacy 3-stage chains must accompany the 53 authored story arcs');
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 583, 'Live registry must confirm exactly 583 authored expansions');
+  assert.equal(STORY_ARC_CHAINS.length, 62, 'STORY_ARC_CHAINS must reconcile to exactly 62 three-stage chains (4 legacy + 58 authored)');
+  assert.equal(legacyChains.length, 4, 'Exactly 4 legacy 3-stage chains must accompany the 58 authored story arcs');
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 598, 'Live registry must confirm exactly 598 authored expansions');
 
   const legacyChainAuditRecords = [];
   for (const chain of legacyChains) {

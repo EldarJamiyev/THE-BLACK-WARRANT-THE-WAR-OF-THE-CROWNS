@@ -64,10 +64,11 @@
 | **Black Banner** | 1,000 sworn · five 160-person field companies · 200-person central cadre; readiness stages of 420 / 650 / 800 |
 | **Deep Reach** | 5 subsurface strata · approximately 3,400 mapped arterial km · 91,200 km² cumulative network-equivalent; no registered Domain surface entrance |
 | **World field** | 16,384 × 8,192 · 512 spatial chunks · 24,000 typed location records · 1,080 navigable sites · 2,110 corridors |
-| **Structured canon** | 10 core Story Cards + 1,015 extended Story Cards = 1,025 indexed cards |
+| **Structured canon** | 10 Story Cards (core) + 1,015 extended Story Cards = 1,025 indexed cards |
+| **Cognitive cast** | 138 registered profiles across the canonical and regional NPC registers |
 | **Pre-game novel** | 6 parts · 18 chapters · ends at the exact opening instant of Campaign Day 1 |
-| **Completed viewpoint register** | 27 registered chapter files · 22 distinct viewpoints · 353,563 whitespace-delimited words |
-| **Playable narrative records** | 611 events · 583 authored expansions · 1,833 choices · 53 authored arcs · 57 three-stage chains |
+| **Completed viewpoint register** | 27 registered chapter files · 21 distinct viewpoints · 353,563 whitespace-delimited words |
+| **Playable narrative records** | 626 events · 598 authored expansions · 1,878 choices · 58 authored arcs · 62 three-stage chains |
 
 These counts describe the current repository registers and implementation. They do not claim that every character, card or scene has identical literary depth. The novel ends at the campaign threshold. Succession, wars, relationships, territorial transfers and final political outcomes remain player-led.
 
@@ -537,7 +538,7 @@ Their family positions are distinct: Isolde is Aldric's daughter; Elenora is Ald
 
 The wider ruling and strategic cast includes **King Rovan III**, **Emperor Darius Varkhan**, **Great Khan Arslan Temur**, **Empress Yseld Avarenne**, **Empress Talia Ordel**, **Sea-Empress Ysra Hald**, **Empress Maelin Thornhart**, **Grand Duke Othmar**, **Pontiff-King Aurelian IX**, **Cedric Ashbourne**, **Valric Thornwall**, **Elsbeth of Goldmere**, **Oswin Ironholt**, **Magister Lysa Quill**, **Voivode Dragomir Vuković**, **Veyra Sorn**, **Severic Nhal** and **Marshal Severan Korr**.
 
-The [Garamov Domain Priority Audit](./docs/GARAMOV_DOMAIN_PRIORITY_AUDIT.md) explains the most consequential figures, underappreciated characters, the preferred central ensemble, the highest-value locations and continuity boundaries. The [Household Administration](./docs/GARAMOV_HOUSEHOLD_ADMINISTRATION.md) and [Court Presence Hierarchy](./docs/COURT_PRESENCE_HIERARCHY.md) keep civil, judicial, military, household, medical and intelligence offices separate.
+The [Garamov Domain Priority Audit](./docs/GARAMOV_DOMAIN_PRIORITY_AUDIT.md) explains the most consequential figures, underappreciated characters, the preferred central ensemble, the highest-value locations and continuity boundaries. Its latest linked companion, [Volume XXXIX — The Crowns at the Threshold](./manuscript/character-development/expanded-journeys/39-the-crowns-at-the-threshold.md), extends those relationships into five conditional wider-crown story chains. The [Household Administration](./docs/GARAMOV_HOUSEHOLD_ADMINISTRATION.md) and [Court Presence Hierarchy](./docs/COURT_PRESENCE_HIERARCHY.md) keep civil, judicial, military, household, medical and intelligence offices separate.
 
 ## The Seven Challengers and the martial record
 
@@ -603,7 +604,7 @@ The Garamov Domain audit has been translated into persistent, branch-dependent c
 - **Mara's market measures, Rellan's freight bond, Savin's testimony provenance and Deren's Grey Pennon muster:** civilian and contracted actors gain meaningful consequences without being promoted into offices they do not hold.
 - **Garran's Keep access, Elowen's clinical recovery, estate / road / crossing maintenance, Deep Reach Five Measures safe work and Widow's Wall inspection:** ordinary institutional work becomes a source of consequential story.
 
-The current merged audit integration reconciles the event registry to **611 total events, 583 authored expansions, 1,833 choices, 53 authored arcs and 57 three-stage chains**. Nine Domain arcs add 27 event stages and 81 branch choices. Outcomes remain conditional on prerequisites, player choices, evidence and campaign state.
+The current event registry reconciles to **626 total events, 598 authored expansions, 1,878 choices, 58 authored arcs and 62 three-stage chains**. Nineteen arcs remain Domain-focused; five additional Volume XXXIX arcs connect the preferred seven-character Garamov ensemble and the wider cast. The nine Volume XXXVIII Domain arcs add 27 event stages and 81 branch choices; the five wider-crown arcs add 15 stages and 45 choices. Outcomes remain conditional on prerequisites, player choices, evidence and campaign state.
 
 ---
 
@@ -963,3 +964,8 @@ For every change, read the relevant AGENTS.md and AI Context Index instructions,
 <sub>THE VALEDORN CHRONICLE · BOOK I · 18 PRE-GAME CHAPTERS · 7 LIVING EMPIRES · 13 POLITICAL ENTITIES · 1,025 STORY CARDS</sub>
 
 </div>
+
+
+## Official Eldar Garamov portrait source
+
+The canonical standalone Eldar portrait is `assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg`. Character dossiers, portrait surfaces and archive presentation must use this official source rather than an obsolete or substituted portrait.
