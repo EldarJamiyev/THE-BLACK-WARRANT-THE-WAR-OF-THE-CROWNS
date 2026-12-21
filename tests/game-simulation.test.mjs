@@ -1692,7 +1692,7 @@ test('32. Complete Book I Integration (19 Entries: 18 Numbered Chapters + 1 Inte
   assert.equal(CHRONICLE_BOOK_CHAPTERS[11].number, 11.5);
   assert.equal(CHRONICLE_BOOK_CHAPTERS[12].number, 12);
   assert.equal(stats.parts, 6);
-  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 20); // five Toğrul–Kael pair-history milestones, four pre-Aldric milestones and the Red Thaw
+  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 26); // includes the six newly registered Garamov founding, occupation and family-history milestones
   for (const id of ['ms_two_queens_under_one_roof', 'ms_unbent_lion_account', 'ms_frostgate_armed_peace', 'ms_road_without_consent']) {
     assert.ok(HISTORICAL_MILESTONES_CODEX.some(milestone => milestone.id === id), `Missing historical milestone ${id}`);
   }
@@ -2031,13 +2031,14 @@ test('35. Sprint 3: Full Save/Load Round-Trip for Sprint 2 State, Cognitive Cont
     ]
   });
 
+  const sourceSiegeWorksPct = sourceSim.state.logistics.activeSieges.frostgate.timberSiegeWorksPct;
   const snapshotJson = sourceSim.toJSON();
   const restoredSim = new GameSimulation();
   assert.ok(restoredSim.loadFromSnapshot(snapshotJson), 'loadFromSnapshot must succeed cleanly');
 
   // Assert zero schema loss across all Sprint 2 fields
   assert.ok(restoredSim.state.logistics.activeSieges.frostgate, 'Active frostgate siege must survive save/load round-trip');
-  assert.equal(restoredSim.state.logistics.activeSieges.frostgate.timberSiegeWorksPct, 48);
+  assert.equal(restoredSim.state.logistics.activeSieges.frostgate.timberSiegeWorksPct, sourceSiegeWorksPct);
   assert.equal(restoredSim.state.logistics.activeSieges.frostgate.daysElapsed, 1);
   assert.equal(restoredSim.state.logistics.activeSiege?.settlementId, 'frostgate');
   assert.equal(restoredSim.state.logistics.domainForces.reservistsCalled, 1800);
@@ -9118,7 +9119,8 @@ test('Eldar Garamov expanded chronology preserves age anchors and unresolved per
   assert.equal(byId.get('frostgate_watershed_lesson')?.age, 12);
   assert.deepEqual(byId.get('trusted_friend')?.ageRange, [15, 16]);
   assert.equal(byId.get('frostgate_relief')?.age, 18);
-  assert.equal(byId.get('roderan_death_inheritance')?.age, 20);
+  assert.equal(byId.get('roderan_execution')?.age, 15);
+  assert.equal(byId.get('blackthorne_recovery')?.age, 20);
   assert.equal(byId.get('widows_notch')?.age, 24);
   assert.equal(byId.get('unforgiven_mistake')?.age, 26);
   assert.equal(byId.get('elira_death')?.age, 27);
