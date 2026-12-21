@@ -245,7 +245,7 @@ export const ASH_VOICE_PUBLIC_RECORD_SEEDS = [
   ],
   [
     "The Counter-Watch Keeps the Source Safe",
-    "Odran Voss checks the courier's seal, handover entry and declared destination without demanding that an unconsenting witness be named in a public copy. He can verify the custody path that the record actually supports; he cannot certify the truth of every statement in the packet, expose a protected source or infer Cassian Garamov's separate secret from an ordinary dispatch. The review remains a limited intelligence-handling action, not a police finding or a new investigation into the Veiled Court.",
+    "Odran Voss checks the courier's seal, handover entry and declared destination without demanding that an unconsenting witness be named in a public copy. He can verify the custody path that the record actually supports; he cannot certify the truth of every statement in the packet or expose a protected source. The review remains a limited intelligence-handling action, not a police finding, a new investigation or an accusation against any person or court.",
     "odran_voss",
     "Blackthorne Keep, Counter-Watch Room",
     2,
