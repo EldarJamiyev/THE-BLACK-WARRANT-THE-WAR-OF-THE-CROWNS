@@ -349,7 +349,7 @@ Use these documents as the first reference points before changing the correspond
 - [World atlas](../WORLD_ATLAS_SEVEN_EMPIRES.md)
 - [AI context index](../AI_CONTEXT_INDEX.md)
 
-**Editorial status:** This audit remains a priority and continuity reference, not a new constitutional instrument. The executed material is listed in Sections 11–12 and is implemented through existing characters, locations, save state, authored events and institutional ledgers. It creates no new runtime character, office, relationship, map location, population, military unit, resource total, battle, casualty, relationship value or predetermined campaign outcome. Authorial manuscript scenes remain separate from campaign memories.
+**Editorial status:** This audit remains a priority and continuity reference, not a new constitutional instrument. The executed material is listed in Sections 11–12 and is implemented through existing characters, locations, save state, authored events and institutional ledgers. It creates no new runtime character, office, baseline relationship score, fixed relationship value, map location, population, military unit, resource total, battle, casualty or predetermined campaign outcome. Player-selected event choices may change existing relationship state only through the established consequence and persistence pipeline. Authorial manuscript scenes remain separate from campaign memories.
 
 
 ## 11. Integrated story and gameplay records
