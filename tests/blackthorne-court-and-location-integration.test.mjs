@@ -42,6 +42,7 @@ import { buildExpandedWorldRegistry } from '../game/world-expansion.js';
 import { L5_SETTLEMENT_LAYOUTS } from '../game/l5-settlement-renderer.js';
 import { GameSimulation } from '../game/engine-core.js';
 import { selectSettlementPresence, selectLocationDossier, selectLocationsBrowser } from '../game/selectors/world-intelligence.js';
+import { GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, GARAMOV_DAY_ONE_PHASE_TWO_ROSTER } from '../game/garamov-second-founding-canon.js';
 import { renderSettlementHubHTML } from '../game/ui-modals.js';
 import { renderLocationDossierPanelHTML } from '../game/ui/atlas-overlays.js';
 import { StoryCardBridge } from '../game/story-card-bridge.js';
@@ -486,4 +487,40 @@ test('court sections respond to live location and presence without changing cano
     polityId:'garam',homeLocationId:'rimegard',locationId:'rimegard',presenceStatus:'present'
   },{settlementId:'rimegard',polityId:'garam'});
   assert.equal(localRuler.courtSectionId,'sovereign-seat');
+});
+
+
+test('Day-1 Blackthorne Keep presence is exactly forty while Harlan and Korvin remain off-roster', () => {
+  const phaseOne = GARAMOV_DAY_ONE_PHASE_ONE_ROSTER;
+  const phaseTwo = GARAMOV_DAY_ONE_PHASE_TWO_ROSTER;
+  const expected = [...phaseOne, ...phaseTwo];
+  const keep = CANON_SETTLEMENTS.find(location => location.id === 'blackthorne_keep');
+  assert.ok(keep);
+  assert.equal(phaseOne.length,17);
+  assert.equal(phaseTwo.length,23);
+  assert.equal(expected.length,40);
+  assert.equal(new Set(expected).size,40);
+  assert.equal(keep.presentCharacters.length,40);
+  assert.equal(new Set(keep.presentCharacters).size,40);
+  assert.deepEqual([...keep.presentCharacters].sort(),[...expected].sort());
+  const canonicalIds = new Set(ALL_COGNITIVE_NPCS.map(character => character.id));
+  for (const id of expected) assert.ok(canonicalIds.has(id),id+' must be an existing canonical cognitive character');
+  assert.ok(!expected.includes('harlan_wycliffe'));
+  assert.ok(!expected.includes('korvin_varga'));
+  const harlan = CANON_CHARACTERS.find(character => character.id === 'harlan_wycliffe');
+  assert.equal(harlan?.locationId,'frostgate_outer_hall');
+  const outerHall = GAZETTEER_LOCATIONS.find(location => location.id === 'frostgate_outer_hall');
+  assert.equal(outerHall?.isOutsideBoundary,true);
+  assert.equal(outerHall?.isDomainInterior,false);
+  const sim = new GameSimulation({seed:20261222});
+  const idsAt = id => {
+    const presence = selectSettlementPresence(sim,id);
+    return [...(presence.present||[]),...(presence.localAuthorities||[]),...(presence.inTransit||[]),...(presence.memorials||[])].map(person=>person.id);
+  };
+  assert.ok(idsAt('frostgate_outer_hall').includes('harlan_wycliffe'));
+  assert.ok(!idsAt('ironvein').includes('harlan_wycliffe'));
+  assert.ok(!idsAt('blackthorne_keep').includes('harlan_wycliffe'));
+  const deepReach = selectSettlementPresence(sim,'deep_reach');
+  const deepPeople = deepReach.courtSections.flatMap(section => section.subgroups.flatMap(group => group.people));
+  assert.deepEqual(deepPeople.map(person=>person.id),['korvin_varga']);
 });

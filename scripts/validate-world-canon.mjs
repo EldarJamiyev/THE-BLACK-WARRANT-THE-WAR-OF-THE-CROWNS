@@ -13,7 +13,8 @@ import { GREY_PENNON_COMPANY } from "../game/independent-companies.js";
 import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from "../game/world-gazetteer.js";
 import { getDefaultExpandedWorld, validateStrategicLocationGeography } from "../game/world-expansion.js";
 import { HISTORICAL_CAMPAIGN_REGISTER } from "../game/war-campaigns.js";
-import { GARAMOV_SECOND_FOUNDING_CANON, GARAMOV_SECOND_FOUNDING_TIMELINE, GARAMOV_SECOND_FOUNDING_AI_CONTEXT } from "../game/garamov-second-founding-canon.js";
+import { GARAMOV_SECOND_FOUNDING_CANON, GARAMOV_SECOND_FOUNDING_TIMELINE, GARAMOV_SECOND_FOUNDING_AI_CONTEXT, GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, GARAMOV_DAY_ONE_PHASE_TWO_ROSTER, GARAMOV_RECKONING_LEDGER, GARAMOV_NAME_DISAMBIGUATION } from "../game/garamov-second-founding-canon.js";
+import { CAMPAIGN_EVENT_TEMPLATES } from "../game/campaign-event-engine.js";
 import { sampleEdgeCurve } from "../game/province-graph.js";
 import {
   WORLD_WIDTH,
@@ -63,6 +64,50 @@ if (GARAMOV_SECOND_FOUNDING_TIMELINE.length !== 10) fail("Second Founding timeli
 if (GARAMOV_SECOND_FOUNDING_CANON.timeline.execution !== 15 || GARAMOV_SECOND_FOUNDING_CANON.timeline.frostgateRelief !== 18 || GARAMOV_SECOND_FOUNDING_CANON.timeline.blackthorneRecovery !== 20 || GARAMOV_SECOND_FOUNDING_CANON.timeline.blackBannerFounding !== 21 || GARAMOV_SECOND_FOUNDING_CANON.timeline.redThawAndSecondCompact !== 25 || GARAMOV_SECOND_FOUNDING_CANON.timeline.eliraDeath !== 27 || GARAMOV_SECOND_FOUNDING_CANON.timeline.campaignStart !== 32) fail("Second Founding chronology anchors are inconsistent");
 if (GARAMOV_SECOND_FOUNDING_CANON.eldar.age20 !== "Retook Blackthorne Keep and began de facto provisional administration as Provisional Warden.") fail("Eldar age-20 authority must be provisional and non-hereditary");
 if (!GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Roderan") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Field Names Ledger") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Second Garamov Compact")) fail("Second Founding AI context is incomplete");
+
+if (GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.roderanExecution !== 11 ||
+    GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.blackthorneRecovery !== 16 ||
+    GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.widowNotch !== 20 ||
+    GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.redThaw !== 21 ||
+    GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.eliraDeath !== 23 ||
+    GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.campaignStart !== 28) fail("Toğrul's six Second Founding age anchors are inconsistent");
+if (GARAMOV_RECKONING_LEDGER.totals.dead !== 3 || GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.length !== 3 ||
+    GARAMOV_RECKONING_LEDGER.totals.alive !== 2 || GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.length !== 2) fail("Cold, Absolute Dominance reckoning must remain exactly three dead and two alive in Rimegard");
+if (!GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.some(item => item.name === "King Arveth II") ||
+    !GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.some(item => item.name === "Lord Marshal Bastian Harrow") ||
+    !GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.some(item => item.name === "Kellen Draust")) fail("Reckoning ledger identities or Day-1 Rimegard survivors are missing");
+if (!GARAMOV_RECKONING_LEDGER.rules.some(rule => rule.includes("Kingslayer")) ||
+    !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Kingslayer is hostile propaganda")) fail("Kingslayer must remain hostile propaganda, not an official identity");
+if (GARAMOV_NAME_DISAMBIGUATION.length !== 3 || !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Master Odran Voss" && item.second === "Lord Chancellor Odran Vaust") ||
+    !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Halric Sorne" && item.second === "Commander Halric Voss") ||
+    !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Korvin Varga" && item.second === "Master Corvin Steelwright")) fail("Required name-disambiguation ledger is incomplete");
+const requiredKeepRoster = [...GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, ...GARAMOV_DAY_ONE_PHASE_TWO_ROSTER];
+const keepRoster = CANON_SETTLEMENTS.find(item => item.id === "blackthorne_keep")?.presentCharacters || [];
+if (GARAMOV_DAY_ONE_PHASE_ONE_ROSTER.length !== 17 || GARAMOV_DAY_ONE_PHASE_TWO_ROSTER.length !== 23 ||
+    requiredKeepRoster.length !== 40 || new Set(requiredKeepRoster).size !== 40 ||
+    keepRoster.length !== 40 || new Set(keepRoster).size !== 40 ||
+    requiredKeepRoster.some(id => !keepRoster.includes(id)) || keepRoster.some(id => !requiredKeepRoster.includes(id))) fail("Day-1 Blackthorne Keep roster must be exactly 17 Phase 1 + 23 Phase 2 = 40 unique canonical people");
+if (requiredKeepRoster.some(id => !ALL_COGNITIVE_NPCS.some(person => person.id === id))) fail("Day-1 Keep roster contains a non-canonical cognitive character");
+if (keepRoster.includes("harlan_wycliffe") || keepRoster.includes("korvin_varga")) fail("Harlan Wycliffe and Korvin Varga must remain off the 40-person Keep roster");
+const harlanWycliffe = CANON_CHARACTERS.find(person => person.id === "harlan_wycliffe");
+const exchangeYard = GAZETTEER_LOCATIONS.find(location => location.id === "frostgate_outer_hall");
+if (harlanWycliffe?.locationId !== "frostgate_outer_hall" || !exchangeYard?.isOutsideBoundary || exchangeYard?.isDomainInterior) fail("Harlan Wycliffe must be stationed at the existing external Frostgate Exchange Yard");
+const locationBaselines = {
+  frostgate_outer_hall:[280,40], ironvein:[2900,90], grimwater:[2200,60],
+  pinefall:[920,20], wolfcross:[740,20], whitebarrow:[1080,25]
+};
+for (const [id,baseline] of Object.entries(locationBaselines)) {
+  const location = GAZETTEER_LOCATIONS.find(item => item.id === id);
+  if (!location || location.population !== baseline[0] || location.garrison !== baseline[1]) fail("Second Founding site population/garrison baseline changed: " + id);
+}
+if (GAZETTEER_LOCATIONS.some(item => item.id === "longdark" || item.id === "gatewatch")) fail("Longdark and Gatewatch are localities/watch landmarks, not additional settlements or map pins");
+const requiredLocationEventKeys = [
+  "garamov_ironvein_coldflame","garamov_grimwater_sluice","garamov_crowglass_smugglers_blaze",
+  "garamov_frostgate_embargo_gambit","garamov_whitebarrow_restitution_envoy"
+];
+if (requiredLocationEventKeys.some(key => !CAMPAIGN_EVENT_TEMPLATES.some(template => template.key === key))) fail("One or more of the five elevated Domain location dilemmas is missing from the live event engine");
+pass("Second Founding chronology, Toğrul ages, the 3/2 reckoning, name ledger, 40-person roster, external Harlan posting, unchanged location baselines and all five location dilemmas are enforced");
+
 
 const cards = STORY_CARDS;
 if (STORY_CARDS.length !== 10 || CANON_EXTENDED_STORY_CARD_COUNT !== 1015 || CANON_TOTAL_STORY_CARD_COUNT !== 1025) fail("Story Card architecture/counts must remain 10 Core + 1,015 Extended = 1,025 total");
