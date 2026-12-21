@@ -2,11 +2,11 @@
 
 **Canon status:** Binding family and character canon.  
 **Campaign status:** Alive at Campaign Day 1; resident within the household of Blackthorne Keep.  
-**Genealogical position:** Father of Grand Duke Roderan Garamov; paternal grandfather of Eldar Garamov.
+**Genealogical position:** Father of Roderan Garamov, common-born Lord Marshal of the Frost-Vanguard; paternal grandfather of Eldar Garamov.
 
 ## 1. Identity and place in the House
 
-Vane Garamov is the father of Roderan Garamov and the paternal grandfather of Eldar. The relationship is now fixed: Vane belongs to the paternal line of House Garamov, not the family of Duchess Elira. He is a family elder whose influence comes from memory, personal counsel and long familiarity with the First Compact, not from noble rank or a constitutional office.
+Vane Garamov is the father of Roderan Garamov and the paternal grandfather of Eldar. The relationship is now fixed: Vane belongs to the paternal line of House Garamov, while Elira Garamov is Roderan’s wife and the mother of Eldar, Serella and Toğrul. Vane is a family elder whose influence comes from memory, personal counsel and long familiarity with the First Compact, not from noble rank or a constitutional office.
 
 Vane is not a former Grand Duke, Warden-Lord, High Court judge, military commander or Keeper of the Dynastic Register. He never held sovereign authority in his own right. Roderan held no sovereign office. Eldar’s restored authority began through public mandate at age twenty and formal recognition under the Second Garamov Compact at twenty-five. Vane's age, birth date, spouse and any children beyond the established parentage of Roderan remain unrecorded.
 
