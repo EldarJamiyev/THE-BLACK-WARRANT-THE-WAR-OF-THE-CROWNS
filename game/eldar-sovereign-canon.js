@@ -96,7 +96,7 @@ export const ELDAR_FORMATIVE_BETRAYALS = Object.freeze([
   Object.freeze({ id:'lost_brotherhood', title:'The Lost Brotherhood', age:'21', record:'An early frontier volunteer circle, distinct from the Black Banner, gradually turned against Eldar after he refused to compromise a principle for convenience and patronage.' }),
   Object.freeze({ id:'family_disappointment', title:'The Family Disappointment', age:'22', record:'Eldar sacrificed a significant personal ambition and advancement opportunity to support a close member of the wider family through a serious crisis; the sacrifice was later dismissed.' }),
   Object.freeze({ id:'unforgiven_mistake', title:'The Unforgiven Mistake', age:'26', record:'During a winter movement emergency, Eldar misjudged a thaw-weakened lower crossing on the best survey then available. A household party suffered serious exposure and loss. He led the recovery, disclosed the full error, paid restitution and accepted responsibility; one affected person refused reconciliation.' }),
-  Object.freeze({ id:'unanswered_call', title:'The Unanswered Call', age:'27', record:'During Duchess Elira’s final fever, Eldar reached out privately to someone he trusted and received no answer. He never received a clear explanation.' })
+  Object.freeze({ id:'unanswered_call', title:'The Unanswered Call', age:'27', record:'During the final search for his captive mother, Eldar reached out privately to someone he trusted and received no answer. He never received a clear explanation; the timing, recipient and reason for silence remain unresolved.' })
 ]);
 
 export const ELDAR_TRAUMAS_AND_SCARS = Object.freeze([
