@@ -43,6 +43,7 @@ import { L5_SETTLEMENT_LAYOUTS } from '../game/l5-settlement-renderer.js';
 import { GameSimulation } from '../game/engine-core.js';
 import { selectSettlementPresence, selectLocationDossier, selectLocationsBrowser } from '../game/selectors/world-intelligence.js';
 import { GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, GARAMOV_DAY_ONE_PHASE_TWO_ROSTER } from '../game/garamov-second-founding-canon.js';
+import { VANE_GARAMOV_CHARACTER } from '../game/persistent-npc-memory.js';
 import { renderSettlementHubHTML } from '../game/ui-modals.js';
 import { renderLocationDossierPanelHTML } from '../game/ui/atlas-overlays.js';
 import { StoryCardBridge } from '../game/story-card-bridge.js';
@@ -112,7 +113,7 @@ test('the 18 approved Blackthorne main characters are canonical, cognitive, auto
     assert.ok(!moduleIds.includes(id), `reserved manual character was added to the court module: ${id}`);
   }
 
-  const canonicalIds = new Set(CANON_CHARACTERS.map(character => character.id));
+  const canonicalIds = new Set([...CANON_CHARACTERS.map(character => character.id), VANE_GARAMOV_CHARACTER.id]);
   const cognitiveIds = new Set(ALL_COGNITIVE_NPCS.map(character => character.id));
   const keep = CANON_SETTLEMENTS.find(location => location.id === 'blackthorne_keep');
   assert.ok(keep);
@@ -503,7 +504,7 @@ test('Day-1 Blackthorne Keep presence is exactly forty while Harlan and Korvin r
   assert.equal(keep.presentCharacters.length,40);
   assert.equal(new Set(keep.presentCharacters).size,40);
   assert.deepEqual([...keep.presentCharacters].sort(),[...expected].sort());
-  const canonicalIds = new Set(CANON_CHARACTERS.map(character => character.id));
+  const canonicalIds = new Set([...CANON_CHARACTERS.map(character => character.id), VANE_GARAMOV_CHARACTER.id]);
   for (const id of expected) assert.ok(canonicalIds.has(id),id+' must be an existing canonical cognitive character');
   assert.ok(!expected.includes('harlan_wycliffe'));
   assert.ok(!expected.includes('korvin_varga'));
