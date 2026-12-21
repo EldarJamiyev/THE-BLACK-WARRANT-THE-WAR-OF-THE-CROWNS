@@ -40,9 +40,9 @@ No invented injury, named victim or casualty is required to make these lessons s
 
 ## 3. The loss of Roderan
 
-Roderan dies when Eldar is twenty. Toğrul is sixteen.
+Roderan is publicly executed by King Arveth II when Eldar is fifteen. Toğrul is eleven.
 
-The circumstances remain those already established: Roderan dies after a northern outpost inspection from winter illness and lung-fever. The death is not reinterpreted as assassination, poisoning or a hidden conspiracy. The High Court confirms Eldar’s succession under the Garamov Compact. This is Eldar’s inheritance and responsibility; Toğrul does not become a competing claimant.
+Roderan is a common-born career soldier who rose to Lord Marshal of the Frost-Vanguard. King Arveth II orders his public execution when Eldar is fifteen, and Eldar witnesses it. Arveth’s custody command seizes Elira as a hostage. At Eldar’s age twenty, Toğrul is sixteen when the mountain communities retake Blackthorne Keep and choose Eldar as Provisional Warden by public mandate. This is a restoration, not hereditary succession. Eldar receives formal recognition as Grand Duke only at twenty-five through the Second Garamov Compact; Toğrul is not a competing claimant.
 
 Toğrul is old enough to understand that his father is gone and that the household will never return to its former arrangement. He is not yet the adult champion he will become, and he does not inherit Eldar’s duties. The distinction can be difficult for him. He has lost his father while watching his older brother become responsible for the House. He wants to be useful, but his first impulse is to imagine usefulness in terms of protection and force.
 
@@ -52,7 +52,7 @@ Their grief is not identical. Eldar must face the High Court, the Compact, the D
 
 ## 4. The loss of Elira
 
-Elira dies when Eldar is twenty-seven. Toğrul is twenty-three. Her prolonged fever and lung sickness remain the established cause. There is no canonical evidence that she was poisoned or assassinated.
+Elira is killed by remaining Arveth loyalists during a Bitterglass custody transfer when Eldar is twenty-seven. Toğrul is twenty-three. Her death is a loyalist killing in captivity, not an illness; the exact transfer site, day and final witnesses remain unestablished.
 
 Toğrul is an adult by this time, but adult size and skill do not make grief easier. He has learned to respond to physical problems with action. His mother’s illness does not yield to action. Household care, medicine, attendance and the work of the infirmary matter, but none of them can guarantee recovery. He must live with the limits of what he can do.
 
@@ -142,7 +142,7 @@ The player should be able to experience the contradiction rather than merely rea
 
 1. Toğrul is four years younger than Eldar, twenty-eight at Campaign Day 1.
 2. Serella is four years older than Eldar; the sibling order is Serella, Eldar, Toğrul.
-3. Roderan dies when Eldar is twenty; Toğrul is sixteen. Elira dies when Eldar is twenty-seven; Toğrul is twenty-three.
+3. Roderan is executed when Eldar is fifteen; Toğrul is eleven. Blackthorne Keep is recovered when Eldar is twenty; Toğrul is sixteen. Elira is killed in captivity when Eldar is twenty-seven; Toğrul is twenty-three.
 4. No exact birth date, calendar year or unsupported birth emergency is established.
 5. The official supplied JPG is the individual portrait wherever an individual Toğrul portrait is displayed.
 6. Toğrul is a household champion, not a commander, sovereign, independent political leader or claimant by ambition.
