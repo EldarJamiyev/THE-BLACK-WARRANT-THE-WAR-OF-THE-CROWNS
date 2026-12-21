@@ -65,8 +65,9 @@
 | **Deep Reach** | 5 subsurface strata · approximately 3,400 mapped arterial km · 91,200 km² cumulative network-equivalent; no registered Domain surface entrance |
 | **World field** | 16,384 × 8,192 · 512 spatial chunks · 24,000 typed location records · 1,080 navigable sites · 2,110 corridors |
 | **Structured canon** | 10 Story Cards (core) + 1,015 extended Story Cards = 1,025 indexed cards |
+| **Cognitive cast** | 138 registered profiles across the canonical and regional NPC registers |
 | **Pre-game novel** | 6 parts · 18 chapters · ends at the exact opening instant of Campaign Day 1 |
-| **Completed viewpoint register** | 27 registered chapter files · 22 distinct viewpoints · 353,563 whitespace-delimited words |
+| **Completed viewpoint register** | 27 registered chapter files · 21 distinct viewpoints · 353,563 whitespace-delimited words |
 | **Playable narrative records** | 626 events · 598 authored expansions · 1,878 choices · 58 authored arcs · 62 three-stage chains |
 
 These counts describe the current repository registers and implementation. They do not claim that every character, card or scene has identical literary depth. The novel ends at the campaign threshold. Succession, wars, relationships, territorial transfers and final political outcomes remain player-led.
@@ -963,3 +964,8 @@ For every change, read the relevant AGENTS.md and AI Context Index instructions,
 <sub>THE VALEDORN CHRONICLE · BOOK I · 18 PRE-GAME CHAPTERS · 7 LIVING EMPIRES · 13 POLITICAL ENTITIES · 1,025 STORY CARDS</sub>
 
 </div>
+
+
+## Official Eldar Garamov portrait source
+
+The canonical standalone Eldar portrait is `assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg`. Character dossiers, portrait surfaces and archive presentation must use this official source rather than an obsolete or substituted portrait.
