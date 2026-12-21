@@ -118,7 +118,7 @@ The most revealing scene is not one in which Toğrul declares that he would die 
 
 **Cedric:** The Captain-General and second-in-command of the Black Banner. Cedric values clear authority and accurate rosters. Toğrul respects the practical value of command even though he does not hold command himself. Their working relationship is strongest when each role remains clear.
 
-**Roderan and Elira:** Their parents. Their deaths shape Toğrul as a son and brother, but do not provide a licence to invent the cause of either death or assign blame to an established family member.
+**Roderan and Elira:** Their parents. Roderan’s public execution by King Arveth II and Elira’s killing by remaining Arveth loyalists during a Bitterglass transfer are fixed events. Do not invent additional direct perpetrators, motives, transfer details or unrecorded final words.
 
 ## 10. Campaign Day 1 — The champion beside the sovereign
 
