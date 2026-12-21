@@ -420,5 +420,9 @@ The nine new arcs add bounded counters to the existing four persistent streams. 
 
 ### Verification status
 
-The code changes and regression assertions are on the audit-completion branch. They are not treated as verified on the main branch until the pull request's full GitHub Actions run completes. A green canon/build/simulation job alone is not a green CI result; the Playwright browser verifier must also pass. The previously missing Parley quick-model selector has been added to the rendered dialogue UI and its visual regression test, but its end-to-end repair remains subject to the new workflow run.
+**Merged and verified on `main`.** PR [#127](https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/pull/127) was merged on 20 December 2026 as `1483bcabdf26cc4002bd46b38d63f92c48d7f984`. Its build, canon-validation and deployment checks passed, but its Playwright E2E check failed; that failure is retained as historical evidence, not treated as a passing result.
+
+The follow-up PR [#128](https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS/pull/128), **Complete Garamov Domain priority audit and gameplay integration**, was merged on 21 December 2026 at 04:58:16 UTC as `5b40af433fd3ff56a2858a2343494d2d8e5da97c`. It rendered the previously missing Parley quick-model selector and added regression assertions. All four reported check runs on the merge commit completed successfully: `build`, `validate-canon`, `deploy`, and `playwright-e2e`.
+
+The subsequent `main` head inspected for this reconciliation is `87b2b2f1b7e8f0887cd2a208eafdeb63d51efa83` (21 December 2026). Its GitHub Actions **Validate world canon** and **Deploy Static Web Demo** runs also completed successfully. This audit's documented character, location, manuscript and gameplay integrations are therefore merged into `main`; no local test execution is claimed here.
 
