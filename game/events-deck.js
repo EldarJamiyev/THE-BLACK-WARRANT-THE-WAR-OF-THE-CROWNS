@@ -59,7 +59,15 @@ const NPC_SHORT_LABELS = {
   aveline_dorr: 'Aveline Dorr',
   halric_sorne: 'Halric Sorne',
   dorrik_vask: 'Dorrik Vask',
-  tavian_rusk: 'Tavian Rusk'
+  tavian_rusk: 'Tavian Rusk',
+  mara_venn: 'Mara Venn',
+  rellan_quist: 'Rellan Quist',
+  savin_merrow: 'Savin Merrow',
+  deren_kaust: 'Deren Kaust',
+  garran_holt: 'Garran Holt',
+  mistress_elowen: 'Mistress Elowen',
+  korvin_varga: 'Korvin Varga',
+  torren_reed: 'Torren Reed'
 };
 
 const STORY_FLAG_LABELS = {

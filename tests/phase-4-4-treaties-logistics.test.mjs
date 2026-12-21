@@ -74,3 +74,15 @@ test('Phase 4.4.2 — Domain Engineering (Greybridge, 31 Watch Stations) & Odran
   assert.equal(sim2.state.politics.watchStationsFortified, 1);
   assert.equal(sim2.state.politics.lastCipherSweepDay, 1);
 });
+
+
+test('Phase 4.4.3 — Sparse world-expansion road wear uses the same percentage scale as pathfinding', () => {
+  const graph = new GameSimulation({ seed: 4_404 }).graph;
+  const edge = { from:'alpha', to:'bravo', distanceKm:100, tier:'road' };
+  const fractionalWear = graph.computeEdgeStepCost(edge, { roadConditions:{ 'alpha::bravo':0.65 } });
+  const percentageWear = graph.computeEdgeStepCost(edge, { roadConditions:{ 'alpha::bravo':65 } });
+  const pristine = graph.computeEdgeStepCost(edge, { roadConditions:{ 'alpha::bravo':1 } });
+  assert.equal(fractionalWear, 122.75, '65% road condition must apply the documented 1.2275 damage multiplier');
+  assert.equal(fractionalWear, percentageWear, 'fractional world-expansion data and percentage road data must be equivalent');
+  assert.equal(pristine, 100, 'a stored 1.0 condition is a pristine 100% road, not 1%');
+});

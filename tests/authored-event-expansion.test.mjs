@@ -18,22 +18,22 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 106,
-  military: 106,
-  economic: 97,
+  political: 109,
+  military: 112,
+  economic: 106,
   diplomatic: 63,
-  social: 66,
+  social: 75,
   dynastic: 53,
   personal: 65
 });
 
-test('authored expansion contains exactly 556 new entries and the complete 584-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 556);
-  assert.equal(DILEMMA_EVENTS.length, 584);
+test('authored expansion contains exactly 583 new entries and the complete 611-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 583);
+  assert.equal(DILEMMA_EVENTS.length, 611);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 556);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 44);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 132);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 583);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 53);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 159);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -70,10 +70,10 @@ test('every authored event has three meaningful options and real NPC consequence
   }
 });
 
-test('all forty-four authored arcs have three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 44);
-  assert.equal(STORY_ARC_CHAINS.length, 48);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 48);
+test('all fifty-three authored arcs have three ordered stages with branch-specific prerequisites', () => {
+  assert.equal(AUTHORED_STORY_ARCS.length, 53);
+  assert.equal(STORY_ARC_CHAINS.length, 57);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 57);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -95,7 +95,7 @@ test('all forty-four authored arcs have three ordered stages with branch-specifi
 });
 
 
-test('the ten Garamov Domain integration arcs preserve their named institutions, numerical thresholds and knowledge boundaries', () => {
+test('the nineteen Garamov Domain integration arcs preserve their named institutions, numerical thresholds and knowledge boundaries', () => {
   const ids = [
     'whitebarrow_restitution_audit',
     'frost_ledger_survey_reconciliation',
@@ -106,7 +106,16 @@ test('the ten Garamov Domain integration arcs preserve their named institutions,
     'black_banner_readiness_and_returning_line',
     'blackthorne_academy_twelve_skill_qualification',
     'ironvein_armour_and_contract_chain',
-    'greybridge_winter_grain_corridor'
+    'greybridge_winter_grain_corridor',
+    'mara_market_measure_and_relief',
+    'rellan_freight_bond_and_delivery',
+    'savin_testimony_provenance_and_public_record',
+    'deren_grey_pennon_muster_and_contract',
+    'garran_keep_access_and_household_routine',
+    'elowen_clinical_recovery_and_supply',
+    'garamov_estate_road_and_crossing_maintenance',
+    'deep_reach_five_measure_safe_work',
+    'widows_wall_memorial_and_sealed_route_inspection'
   ];
   for (const id of ids) {
     const chain = AUTHORED_STORY_ARCS.find(item => item.id === id);
@@ -122,6 +131,13 @@ test('the ten Garamov Domain integration arcs preserve their named institutions,
   }
 
   const byChain = id => AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === id);
+  const firstStageLocation = id => byChain(id).find(event => event.stage === 1)?.location;
+  assert.equal(firstStageLocation('mara_market_measure_and_relief'), 'Redmill Market',
+    'Mara retains her established Redmill Market workplace');
+  assert.equal(firstStageLocation('rellan_freight_bond_and_delivery'), 'Blackfen',
+    'Rellan retains his established Blackfen base');
+  assert.equal(firstStageLocation('deren_grey_pennon_muster_and_contract'), 'Thornwall Keep',
+    'Deren retains his established Grey Pennon muster site');
   const whitebarrow = byChain('whitebarrow_restitution_audit');
   assert.ok(whitebarrow.some(event => /surviving administrations|indemnity/i.test(event.summary + ' ' + event.title)));
   assert.ok(whitebarrow.every(event => !/final restitution total|fixed indemnity sum/i.test(event.summary)));
@@ -276,7 +292,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 556 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 583 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
@@ -304,7 +320,7 @@ test('all 556 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 584, 'consequence profiles must not change the 584-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 611, 'consequence profiles must not change the 611-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 

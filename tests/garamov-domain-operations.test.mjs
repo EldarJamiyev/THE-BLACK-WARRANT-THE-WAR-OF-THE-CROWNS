@@ -20,7 +20,16 @@ const CASES = [
   { arc:'black_banner_readiness_and_returning_line', stream:'field', counter:'readiness24hReviews', characterId:'aldwin_crowe' },
   { arc:'blackthorne_academy_twelve_skill_qualification', stream:'field', counter:'academyStandardsReviews', characterId:'eldar_garamov' },
   { arc:'ironvein_armour_and_contract_chain', stream:'industry', counter:'forgeBatchReconciliations', characterId:'dorrik_vask' },
-  { arc:'greybridge_winter_grain_corridor', stream:'civic', counter:'grainCorridorReconciliations', characterId:'harlan_wycliffe' }
+  { arc:'greybridge_winter_grain_corridor', stream:'civic', counter:'grainCorridorReconciliations', characterId:'harlan_wycliffe' },
+  { arc:'mara_market_measure_and_relief', stream:'civic', counter:'marketMeasureReviews', characterId:'mara_venn' },
+  { arc:'rellan_freight_bond_and_delivery', stream:'civic', counter:'carrierBondReviews', characterId:'rellan_quist' },
+  { arc:'savin_testimony_provenance_and_public_record', stream:'court', counter:'testimonyProvenanceReviews', characterId:'savin_merrow' },
+  { arc:'deren_grey_pennon_muster_and_contract', stream:'field', counter:'greyPennonMusterVerifications', characterId:'deren_kaust' },
+  { arc:'garran_keep_access_and_household_routine', stream:'civic', counter:'householdAccessReviews', characterId:'garran_holt' },
+  { arc:'elowen_clinical_recovery_and_supply', stream:'civic', counter:'medicalRecoveryReviews', characterId:'mistress_elowen' },
+  { arc:'garamov_estate_road_and_crossing_maintenance', stream:'civic', counter:'estateMaintenancePlans', characterId:'harlan_wycliffe' },
+  { arc:'deep_reach_five_measure_safe_work', stream:'industry', counter:'deepReachHazardInspections', characterId:'harlan_wycliffe' },
+  { arc:'widows_wall_memorial_and_sealed_route_inspection', stream:'field', counter:'reliefWitnessVerifications', characterId:'torren_reed' }
 ];
 
 test('institutional arc choices write bounded, attributed decision records to their correct Domain streams', () => {
@@ -74,4 +83,13 @@ test('institutional decision ledger survives compacted save/load and is visible 
   assert.match(html, /Watch-signal verifications: 1/);
   assert.match(html, /Academy standards reviews: 1/);
   assert.match(html, /Grain corridor reconciliations: 1/);
+  assert.match(html, /Market measure reviews: 1/);
+  assert.match(html, /Carrier bond reviews: 1/);
+  assert.match(html, /Testimony provenance reviews: 1/);
+  assert.match(html, /Grey Pennon muster verifications: 1/);
+  assert.match(html, /Household access reviews: 1/);
+  assert.match(html, /Medical recovery reviews: 1/);
+  assert.match(html, /Estate maintenance plans: 1/);
+  assert.match(html, /Deep Reach hazard inspections: 1/);
+  assert.match(html, /Relief-witness verifications: 1/);
 });
