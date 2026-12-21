@@ -27,7 +27,7 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.equal(TOGRUL_GARAMOV_CANON.name, 'Toğrul Garamov');
   assert.equal(TOGRUL_GARAMOV_CANON.ageAtCampaignStart, 28);
   assert.equal(TOGRUL_GARAMOV_CANON.ageDifferenceFromEldar, -4);
-  assert.deepEqual(TOGRUL_GARAMOV_CANON.parentage, ['Roderan Garamov', 'Duchess Elira Garamov']);
+  assert.deepEqual(TOGRUL_GARAMOV_CANON.parentage, ['Roderan Garamov', 'Elira Garamov']);
   assert.equal(TOGRUL_GARAMOV_CANON.physicalProfile.heightCm, 204);
   assert.equal(TOGRUL_GARAMOV_CANON.physicalProfile.massKg, 124);
   assert.equal(TOGRUL_GARAMOV_PORTRAIT, ART_ASSETS.characters.togrul);
