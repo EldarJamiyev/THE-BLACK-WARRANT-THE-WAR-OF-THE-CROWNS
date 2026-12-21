@@ -13,6 +13,7 @@ import { GREY_PENNON_COMPANY } from "../game/independent-companies.js";
 import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from "../game/world-gazetteer.js";
 import { getDefaultExpandedWorld, validateStrategicLocationGeography } from "../game/world-expansion.js";
 import { HISTORICAL_CAMPAIGN_REGISTER } from "../game/war-campaigns.js";
+import { GARAMOV_SECOND_FOUNDING_CANON, GARAMOV_SECOND_FOUNDING_TIMELINE, GARAMOV_SECOND_FOUNDING_AI_CONTEXT } from "../game/garamov-second-founding-canon.js";
 import { sampleEdgeCurve } from "../game/province-graph.js";
 import {
   WORLD_WIDTH,
@@ -53,13 +54,18 @@ const redThawCorpus = [
   read("game/ui/world-chronicle.js")
 ].join("\n");
 if (redThawCorpus.includes("King Orsovan") || redThawCorpus.includes("Orsovan") || redThawCorpus.includes("king_orsovan")) fail("Superseded Orsovan antagonist remains in the Red Thaw canon");
-if (!redThawCorpus.includes("unnamed former King of Garam") || !redThawCorpus.includes("predecessor of King Rovan III")) fail("Red Thaw must identify Rovan III's unnamed predecessor as the former King antagonist");
+if (!redThawCorpus.includes("Arveth II") || !redThawCorpus.includes("King Rovan III")) fail("Red Thaw must distinguish deposed King Arveth II from reigning King Rovan III");
 if (!redThawCorpus.includes("Frost-Ledger Closure") || !redThawCorpus.includes("Korvin Varga")) fail("Red Thaw's Korvin Varga / Frost-Ledger Closure narrative is missing");
 if (!redThawCorpus.includes("no registered entrance inside the surveyed Domain")) fail("Deep Reach must retain its no-registered-Domain-entrance constraint");
 if (!redThawCorpus.includes("King Rovan III") || !redThawCorpus.includes("Campaign Day 1")) fail("Rovan III's established royal title or campaign-opening chronology has been altered");
-pass("Age-25 Red Thaw predecessor identity, external Deep Reach operation and provisional force/casualty reconciliations are enforced");
+pass("Age-25 Arveth II Red Thaw, Second Compact, external Deep Reach operation and provisional force/casualty reconciliations are enforced");
+if (GARAMOV_SECOND_FOUNDING_TIMELINE.length !== 10) fail("Second Founding timeline must contain ten binding historical events");
+if (GARAMOV_SECOND_FOUNDING_CANON.timeline.execution !== 15 || GARAMOV_SECOND_FOUNDING_CANON.timeline.frostgateRelief !== 18 || GARAMOV_SECOND_FOUNDING_CANON.timeline.blackthorneRecovery !== 20 || GARAMOV_SECOND_FOUNDING_CANON.timeline.blackBannerFounding !== 21 || GARAMOV_SECOND_FOUNDING_CANON.timeline.redThawAndSecondCompact !== 25 || GARAMOV_SECOND_FOUNDING_CANON.timeline.eliraDeath !== 27 || GARAMOV_SECOND_FOUNDING_CANON.timeline.campaignStart !== 32) fail("Second Founding chronology anchors are inconsistent");
+if (GARAMOV_SECOND_FOUNDING_CANON.eldar.age20 !== "Retook Blackthorne Keep and began de facto provisional administration as Provisional Warden.") fail("Eldar age-20 authority must be provisional and non-hereditary");
+if (!GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Roderan") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Field Names Ledger") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Second Garamov Compact")) fail("Second Founding AI context is incomplete");
 
 const cards = STORY_CARDS;
+if (STORY_CARDS.length !== 10 || CANON_EXTENDED_STORY_CARD_COUNT !== 1015 || CANON_TOTAL_STORY_CARD_COUNT !== 1025) fail("Story Card architecture/counts must remain 10 Core + 1,015 Extended = 1,025 total");
 const eldar = (await import('../game/canon-data.js')).CANON_CHARACTERS.find(c => c.id === 'eldar_garamov');
 if (!eldar) fail('Missing canonical Eldar Garamov character');
 for (const [key, value] of Object.entries(ELDAR_PEAK_HUMAN_ATTRIBUTES)) if (eldar.attributes?.[key] !== value) fail(`Eldar peak-human attribute regression: ${key}`);

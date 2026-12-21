@@ -103,28 +103,28 @@ export function buildFamilyTreeModel(simOrState) {
   const garamovNodes = [
     {
       id: 'roderan_garamov',
-      name: 'Grand Duke Roderan Garamov',
+      name: 'Roderan Garamov',
       shortName: 'Roderan Garamov',
-      title: 'Late Grand Duke of House Garamov',
+      title: 'The Frost Marshal · Late Lord Marshal of the Frost-Vanguard',
       generation: 0,
       x: 460,
       y: 66,
       alive: false,
       ageLabel: 'Deceased',
-      roleTag: 'Late Sovereign',
+      roleTag: 'Executed Military Hero',
       art: null,
       monogram: 'RG',
       polityId: 'garamov_domain',
-      claim: classifyClaimLegitimacy(100, 'eligible'),
-      successionRank: 'Predecessor',
-      guardrail: 'Historical Sovereign Ancestor',
+      claim: classifyClaimLegitimacy(0, 'no_automatic_claim'),
+      successionRank: 'No Sovereign Office',
+      guardrail: 'Common-Born Military Commander · No Hereditary Dukedom',
       dossierAvailable: false,
       parleyAvailable: false,
       claimFactors: [
-        { label: 'Compact Succession Precedent', value: 'Confirmed Eldar at age 20' },
-        { label: 'High Court Register', value: 'Closed & Verified' }
+        { label: 'Military Service', value: 'Lord Marshal of the Frost-Vanguard' },
+        { label: 'Death', value: 'Publicly executed on King Arveth II’s order when Eldar was 15' }
       ],
-      notes: 'Late Grand Duke of House Garamov whose passing was followed by lawful High Court confirmation of Eldar Garamov’s succession without civil strife.'
+      notes: 'Common-born career soldier and decorated Lord Marshal of the Frost-Vanguard. Publicly executed by King Arveth II when Eldar was fifteen; he held no hereditary ducal or sovereign office.'
     },
     {
       id: 'vane_garamov',
@@ -150,6 +150,31 @@ export function buildFamilyTreeModel(simOrState) {
         { label: 'Governance Role', value: 'Advisory elder, never a second rule' }
       ],
       notes: 'Living House Garamov elder and paternal kinsman who mentored Eldar in lawful restraint and written Compact discipline.'
+    },
+    {
+      id: 'elira_garamov',
+      name: 'Elira Garamov',
+      shortName: 'Elira Garamov',
+      title: 'The Keeper of the Field Names · Late Mother',
+      generation: 0,
+      x: 716,
+      y: 66,
+      alive: false,
+      ageLabel: 'Deceased',
+      roleTag: 'Mother · Field Medical and Records Worker',
+      art: null,
+      monogram: 'EG',
+      polityId: 'garamov_domain',
+      claim: classifyClaimLegitimacy(0, 'no_automatic_claim'),
+      successionRank: 'No Sovereign Office',
+      guardrail: 'Common-Born Civilian · No Hereditary Title',
+      dossierAvailable: false,
+      parleyAvailable: false,
+      claimFactors: [
+        { label: 'Work', value: 'Field medical support, supply accounting and casualty records' },
+        { label: 'Captivity', value: 'Seized when Eldar was 15; killed in custody at Eldar 27' }
+      ],
+      notes: 'Roderan’s wife and mother of Serella, Eldar and Toğrul. Secretly compiled the Field Names Ledger during Bitterglass captivity; never a Duchess.'
     },
     {
       id: 'aliya_jamiyeva',
@@ -197,7 +222,7 @@ export function buildFamilyTreeModel(simOrState) {
       dossierAvailable: true,
       parleyAvailable: false,
       claimFactors: [
-        { label: 'High Court Confirmation', value: 'Unanimous · Compact Sovereign' },
+        { label: 'Second Garamov Compact', value: 'Formal recognition at age 25 after the Red Thaw' },
         { label: 'Honour & Compact Legality', value: `100/100 Peak-Human Honour · ${morality.legality}/100 Legality` },
         { label: 'High Throne Elector Quorum', value: `${eldarElectors} / 7 Electors (4 needed)` }
       ],
@@ -363,15 +388,18 @@ export function buildFamilyTreeModel(simOrState) {
 
   // Connecting edges in the House Garamov SVG tree (explicit non-overlapping label anchors)
   const garamovEdges = [
-    { from: 'roderan_garamov', to: 'eldar_garamov', kind: 'descent', label: 'Succession', lx: 460, ly: 146 },
-    { from: 'roderan_garamov', to: 'serella_garamov', kind: 'descent', label: 'Bloodline', lx: 642, ly: 162 },
-    { from: 'vane_garamov', to: 'roderan_garamov', kind: 'kinship', label: 'Paternal Kin', lx: 309, ly: 54 },
+    { from: 'roderan_garamov', to: 'eldar_garamov', kind: 'descent', label: 'Father', lx: 460, ly: 146 },
+    { from: 'roderan_garamov', to: 'serella_garamov', kind: 'descent', label: 'Father', lx: 642, ly: 162 },
+    { from: 'roderan_garamov', to: 'togrul_garamov', kind: 'descent', label: 'Father', lx: 300, ly: 320 },
+    { from: 'elira_garamov', to: 'eldar_garamov', kind: 'descent', label: 'Mother', lx: 640, ly: 146 },
+    { from: 'elira_garamov', to: 'serella_garamov', kind: 'descent', label: 'Mother', lx: 820, ly: 146 },
+    { from: 'vane_garamov', to: 'roderan_garamov', kind: 'kinship', label: 'Father', lx: 309, ly: 54 },
     { from: 'aliya_jamiyeva', to: 'eldar_garamov', kind: 'marriage', label: 'Marriage', lx: 325, ly: 204 },
     { from: 'eldar_garamov', to: 'mirelle_ashcombe', kind: mirelleSolemnized ? 'marriage' : 'pact', label: mirelleSolemnized ? 'Two Hearths' : 'Two Hearths Pact', lx: 626, ly: 122 },
     { from: 'eldar_garamov', to: 'darian_garamov', kind: 'natural_child', label: 'Natural Son', lx: 496, ly: 302 },
     { from: 'eveline_rosenthal', to: 'darian_garamov', kind: 'natural_child', label: 'Co-Parent', lx: 425, ly: 424 },
     { from: 'serella_garamov', to: 'cassian_garamov', kind: 'succession_link', label: 'Collateral', lx: 786, ly: 302 },
-    { from: 'vane_garamov', to: 'togrul_garamov', kind: 'kinship', label: 'Kin', lx: 112, ly: 302 }
+    { from: 'elira_garamov', to: 'togrul_garamov', kind: 'descent', label: 'Mother', lx: 400, ly: 320 }
   ];
 
   // Ordered House Garamov Succession Line
@@ -381,7 +409,7 @@ export function buildFamilyTreeModel(simOrState) {
       id: 'eldar_garamov',
       name: 'Grand Duke Eldar Garamov',
       status: 'Reigning Sovereign',
-      basis: 'High Court-confirmed successor of Grand Duke Roderan; sole Black Banner authority.',
+      basis: 'Chosen as Provisional Warden at age 20 by the restored mountain communities; recognized as Grand Duke by the Second Garamov Compact at age 25. Sole Black Banner authority.',
       claim: classifyClaimLegitimacy(eldarDomainScore, 'eligible')
     },
     {
