@@ -176,6 +176,53 @@ The other 17,150 residents live in villages, hamlets, estates, farms, isolated h
 
 ### Eighteen chartered villages
 
+### Five elevated Domain locations — history, civic life and playable consequences
+
+These deeper accounts describe **existing** settlements, crossings, villages and localities. They create no additional urban centre, settlement, map pin, route, boundary, population or garrison. Pinefall and Wolfcross remain existing villages; Longdark and Gatewatch are localities/watch landmarks, not separate settlements. All customs are human practices and seasonal conditions, never supernatural events.
+
+#### Ironvein & Ironvein Redoubt — The Hearth That Never Cools
+
+Ironvein began as a seasonal clan smelting camp during the War of the Broken Passes. Under Maelor Garamov, the Ironvein Smelter Charter made the works a permanent industrial town and standardized weapon-iron and coin-blank purity. During Arveth II’s occupation, provosts tried to strip the master-smiths’ charter. The guild banked the great bloomeries cold for forty days; the occupation garrison soon lacked reliable horseshoes and wagon axles. The shut furnaces showed that coercion could not replace skilled labour.
+
+Master Hadrik Stonehand, master armourer and metallurgist, taught young Eldar and keeps the temper-ledgers. Bramwell and Maren Cinderwright, husband-and-wife master founders, tend Forge Row’s six-generation furnace craft. Foreman Darek Halverson, disabled in a pre-Banner cave-in at Redvein Mine, now inspects Deep Crown’s supports and shift safety. The Ash-Mark Oath is a thumb of cold forge-soot worn before a miner descends; each shift is counted on a slate at return. Slag warmth melts snow near Forge Row, but no miraculous climate effect is implied.
+
+The Collapse of Shaft Nine trapped forty-two miners and remains distinct from Eldar’s age-eighteen Frostgate Relief, which rescued forty-two miners and travellers in a different place and incident. The flooded Bitterglass Mine’s walled upper gallery belongs to Elira’s custody history; Bitterglass is the name of the custody apparatus and gallery record, not a new settlement. The **Coldflame Seam Dilemma** makes the player choose between forced winter-steel output with treasury and armoury gains but greater gas/collapse and guild-trust risk, or Hadrik and Darek’s timber-shoring rota. The latter slows output for sixty days; the campaign’s settlement record then restores commercial activity and retains improved safety, readiness and armoury condition. No extra miners, mine, production baseline or military reserve is created.
+
+#### Grimwater Basin & Millworks — The Ledger of the Falling River
+
+Grimwater grew around a basalt gorge where glacial meltwater drops through the basin. It was once a contested toll-weir; the First Garamov Compact converted the water rights into a communal grain-and-timber trust. Guildmistress Tamsin Brookwright, a sharp-tongued widow, measures flour yield to the quarter-ounce and refuses to grind uninspected grain. Master Sawyer Corin Vance manages the water-driven timber saws fed by Alderbreak and Ravenbrook; his beams supply bridge repairs, including Greybridge.
+
+The **Bell of the Sluice** sets the town’s workday: the mill-races open at dawn and close at dusk. During the spring melt known as the Divided Seasons, gorge spray freezes into ice-arches over the causeway; autumn carries the smells of crushed oats, wet oak and tannery vats. During the Winter of the Sealed Granary, a reeve tried to hoard flour for Rimegard speculators; millers chained themselves to the main water-wheel axle rather than grind for an unlawful export order.
+
+The **Sluice-Gate Rationing Crisis** occurs when the upper weir is restricted by winter conditions or live scarcity. Eldar directs available water-power to emergency flour milling for civilian rations in Blackthorne Ward, or preserves tannery and timber-saw capacity needed for military leather and siege-timber repairs. The choice changes existing Grimwater and Blackthorne settlement/institution ledgers; it does not create grain from nothing or alter the town’s population, garrison or water network.
+
+#### Crowglass Forest — Pinefall, Wolfcross and the Longdark locality
+
+Crowglass Forest was not cleared into open farmland. Its dense conifers and recurring valley fog, known locally as the Blind Fog, form a difficult western screen. During Eldar’s mountain resistance between ages fifteen and twenty, tracks around Wolfcross, Pinefall and Longdark sheltered scouts, couriers and early volunteers while Arveth II’s troops held the stone keeps. The Longdark remains a forest locality and trail, not a new settlement or map pin.
+
+Matriarch Brenna Wolfwalker is Wolfcross’s senior tracker. She taught young Eldar to read wind-scoured snow, broken twig and wolf sign; she keeps a carved tally of scouts who did not return from the fog. Charcoal-burner Hobb Kettlefold runs turf-kilns and supplies fuel to frontier watch posts. Foresters observe **Lantern-Law**: no traveller leaves a blazed pine trail after dusk without a horn-lantern and sworn guide. Homes keep dry tinder and salted broth accessible to lost Wardens. Quiet hoofbeats under pine-needles and poor visibility can feel uncanny to a stranger, but the forest is not haunted.
+
+The Vanished Patrol of Crowglass Track remains unresolved. Years later its rusted belt-buckles were found stacked beside a boundary cairn; no bodies or explanation were recorded. The **Smugglers’ Blaze** begins when Master Odran Voss’s returns reveal unlicensed blazes bypassing Frostgate Exchange Yard. Burning the tracks and arresting guides can restore tariff control but risks losing forest reconnaissance and village trust. Enrolling Brenna’s willing trackers in the Domain Wardens’ auxiliary guide register preserves local knowledge under Lantern-Law. The auxiliary register is not a new military formation or an increase to troop totals.
+
+#### Frostgate Outer Hall & Exchange Yard — The Threshold of Law
+
+The Outer Hall and Exchange Yard were deliberately placed beyond the surveyed boundary so foreign envoys, Rimegard tax-clerks and caravans can meet without entering the Garamov Domain. The Closed Frontier still applies: a transaction, diplomatic audience or supply inspection outside the boundary is not a right of entry. Under King Arveth II, the truce flag was violated and Frost Marshal Roderan Garamov was publicly executed on the Outer Hall flagstones. The **Flagstone Stain** is the surviving cracked slate slab, edged by a thin strip of white mountain quartz so visiting envoys face the memory of the broken oath.
+
+Warden-Captain Haldor Greystone inspects seals and cargo manifests with deliberate courtesy. Weighmaster Sorenna Mintward weighs foreign silver against Garamov marks and catches clipped Rimegard currency. Harlan Wycliffe, Lord Quartermaster and Great Survey Keeper, is stationed here **off the Keep roster and outside the boundary**; he checks military grain, fodder and iron consignments separately from civil trade and does not add soldiers to any establishment. The yard’s reputation as **the Cold Scale** comes from audited measures and receipts, not a supernatural guarantee against bribery.
+
+The **Embargo Gambit** is triggered by a live Goldmere grain-price spike or Rimegard pressure. Eldar may tighten inspections, limiting black-market leaks while risking a tighter food market, or open tariff-free Exchange Yard bays for Marcher League grain convoys. Imported tonnes must be paid for at the live market benchmark; neither choice admits merchants across the frontier or overrides Eldar’s permission.
+
+#### Whitebarrow & Gatewatch — The Scarred Granary
+
+Whitebarrow’s terraces once fed the southern garrisons and frontier households. During the Red Thaw of Frostgate at Eldar’s age twenty-five, Arveth II’s vanguard burned the communal winter granary and massacred villagers. Reeve Aldous Barrowman survived, helped rebuild the stone grain terraces and later gave evidence for restitution against the surviving administrations of participating Lesser Crown contingents. Elspeth of Gatewatch leads the frontier seamstresses, mends Banner cloaks and maintains winter signal-flags. Gatewatch is an existing watch-post landmark, not a village or separate settlement.
+
+The annual harvest closes with the **First-Sack Tithe**: the first sack of hardy mountain barley is carried to the rebuilt granary and sealed before the village. One scorched foundation stone from the burned granary was set into the new doorway as the **Ash-Grain Cellar**, a material reminder of the atrocity and the obligation to store food before the weather turns.
+
+In the **Whitebarrow Restitution Envoy** dilemma a representative of a defeated Lesser Crown arrives at the Frostgate Outer Hall with discounted silver marks in exchange for quiet closure. Eldar may accept the coin for the treasury while leaving public restitution unfinished, or refuse the bargain and demand full grain restitution for Whitebarrow’s families. The payment is not charged to Rovan III’s Garam treasury and does not absolve an unrecorded party. Existing population, garrison, granary and territorial boundaries remain unchanged.
+
+
+### Eighteen chartered villages
+
 | District | Village | Main function |
 |---|---|---|
 | Blackthorn Vale | Thornwell | Hardy grain and milling |

@@ -54,7 +54,7 @@ After the victory, Eldar, the Seven Hearths and King Rovan III sealed the Second
 ## 8. Elira’s death in custody
 Two years after the Red Thaw, when Eldar was twenty-seven, remaining loyalists killed Elira during a Bitterglass transfer ordered by Bastian Harrow after resistance agents came close to identifying her location. Eldar’s attempt to reach her failed. The Unanswered Call belongs to this final search; the recipient remains unidentified. Silence alone does not establish motive or guilt.
 
-Fragmentary Field Names Ledger leaves later reached the restored administration and became evidence leads, not a complete or self-authenticating archive. Elira’s death was a loyalist killing in captivity, not fever, lung sickness or a natural illness. No exact day, transfer site, witness list, body-recovery detail or final disposition of Bastian Harrow is established.
+Fragmentary Field Names Ledger leaves later reached the restored administration and became evidence leads, not a complete or self-authenticating archive. Elira’s death was a loyalist killing in captivity, not fever, lung sickness or a natural illness. No exact day, transfer site, witness list or body-recovery detail is established. Bastian Harrow’s post-Red Thaw status is not unresolved: he was stripped of command and remained alive in Rimegard under old noble protection at Campaign Day 1.
 
 ## 9. Day-1 calculation and fixed guardrails
 At Campaign Day 1 Eldar is thirty-two. He has administered the restored territory de facto for twelve years and held formal recognition for seven. Later anchors remain: Widow’s Notch at twenty-four; Red Thaw and Second Compact at twenty-five; the Unforgiven Mistake at twenty-six; Elira’s death at twenty-seven; Greybridge at twenty-eight; marriage to Aliya at thirty-one.
@@ -62,3 +62,39 @@ At Campaign Day 1 Eldar is thirty-two. He has administered the restored territor
 The Domain remains 18,240 km² with 31,600 residents, a 565 km surveyed frontier, 121 principal pillars, 387 cairns and 31 watch stations. Existing treasury, grain, troop, settlement, road, weather and map-state baselines remain unchanged. The campaign still opens at Late Autumn · 06:00 at Blackthorne Keep before Eldar receives physical confirmation of King Aldric III’s death.
 
 Do not invent exact years, birthdays, the genealogy from Maelor to Vane, the occupation’s full sequence, Arveth’s deposition date, the custody transfer site, unverified ledger entries or campaign outcomes after Day 1.
+
+## 10. The Cold, Absolute Dominance reckoning ledger
+
+The occupation-era reckoning is closed to a five-person named register: **three dead before Campaign Day 1 and two alive in Rimegard on Campaign Day 1**. This is an identity/status ledger, not permission to invent a death date, death mechanism, trial, confession or later scene.
+
+| Person | Established status at Day 1 | Binding limit |
+|---|---|---|
+| **King Arveth II** | Dead. Existing former King of Garam; ordered Roderan’s execution and later led the Red Thaw claimant coalition. Eldar killed him at age twenty-five after he refused surrender. | The exact date and mechanism of Arveth’s deposition remain unestablished. Do not make Rovan III responsible for Arveth’s crimes. |
+| **Commander Othric Marrowe** | Dead before Campaign Day 1; former occupation garrison commander. | No death date, cause, location or detailed biography is established. |
+| **Provost Serad Veyl** | Dead before Campaign Day 1; former occupation provost and interrogator. | No death date, cause, location or detailed biography is established. |
+| **Lord Marshal Bastian Harrow** | Alive in Rimegard on Campaign Day 1; former commander of the Bitterglass custody network, stripped of command after the Red Thaw and sheltered by old noble patrons. | Do not write him as dead, free to command, present in the Domain or already tried. His later fate is open. |
+| **Kellen Draust** | Alive in Rimegard on Campaign Day 1; former Bitterglass Custody Warden. | No further act, office, trial or fate is established. Do not transfer Harrow’s command role to Draust. |
+
+Roderan’s public execution at Eldar’s age fifteen and Elira’s captivity-to-death arc are distinct from the later Red Thaw. Arveth II is the named former king. Elira was seized as a hostage at the execution, preserved the Field Names Ledger within the Bitterglass custody apparatus and was killed during a transfer ordered by Harrow at Eldar’s age twenty-seven. The ledger fragments remain evidence leads, not a complete self-authenticating archive.
+
+### Day-1 roster and operational exclusions
+
+The court-facing Blackthorne Keep register is exactly **40 unique named people: 17 Phase 1 and 23 Phase 2**. Its authoritative IDs are stored in `game/garamov-second-founding-canon.js` and checked against `CANON_SETTLEMENTS.blackthorne_keep.presentCharacters`. These people are already represented in existing character records; the roster adds no characters, offices, troops, guards or garrison strength.
+
+**Harlan Wycliffe** is off-roster and stationed at the already-existing **Frostgate Outer Hall / Exchange Yard**, outside the surveyed boundary. He audits military grain, fodder and iron consignments separately from civil trade. **Korvin Varga** remains at the external **Deep Reach**, whose registered Domain surface entrances remain exactly zero. Neither is a fortieth-first or forty-second Keep figure; neither changes the 1,000 sworn Banner, 700 permanent Domain security or any other force establishment.
+
+### Name disambiguation
+
+- **Master Odran Voss** is the Blackthorne Ward intelligence/archive officer; **Lord Chancellor Odran Vaust** authenticated the Crown undertaking in the First Garamov Compact.
+- **Halric Sorne** is First Justiciar of the Garamov High Court; **Commander Halric Voss** is the senior Black Banner officer known as The Reluctant Veteran.
+- **Korvin Varga** administers the external Deep Reach; **Master Corvin Steelwright** is the Black Banner armoury custodian.
+
+These identities are distinct. Preserve every existing JS identifier, Story Card ID, portrait link and relationship; do not rename records to make similar names appear unique.
+
+### “Kingslayer” is hostile propaganda
+
+After Eldar killed Arveth II, hostile voices called him **“Kingslayer.”** The word is propaganda: it is not an office, formal title, legal status, supernatural identity, proof of universal hostility or a replacement for Eldar’s established name and constitutional office. It may appear in attributed hostile speech, propaganda, intercepted letters or reports with a credible source. Neutral narrators and institutions must not present it as objective fact.
+
+### Toğrul’s age anchors
+
+Toğrul is **11** at Roderan’s execution (Eldar 15), **16** at the Keep’s recovery (Eldar 20), **20** at Widow’s Notch (Eldar 24), **21** at the Red Thaw (Eldar 25), **23** at Elira’s death (Eldar 27), and **28** on Campaign Day 1 (Eldar 32). These do not change his existing relationship, 100/100 exclusive loyalty to Eldar, non-command status or exclusion from all Banner and Domain force totals.

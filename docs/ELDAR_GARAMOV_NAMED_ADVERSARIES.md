@@ -4,7 +4,7 @@
 **Authority:** Explicit authorial amendment committed after the original biography deliberately left several perpetrators unnamed.  
 **Scope:** Identifies perpetrators and operational actors only where the established event already records culpable human conduct. It does not manufacture guilt where the evidence is absent.
 
-All characters named here are newly created supporting characters. None is a substitute identity for an established principal character. This register names roles and responsibility, not unrecorded family histories, full biographies or later fates.
+Most additional names in this register are supporting identities introduced to identify established conduct; they do not replace principal characters. King Arveth II is an existing historical ruler, now identified explicitly as the former king in the Red Thaw record, not a newly created or substitute identity. Names assign only the roles and responsibility stated here, not unrecorded family histories, full biographies or later fates.
 
 ## Interpersonal betrayals and family conflict
 
@@ -26,7 +26,7 @@ All characters named here are newly created supporting characters. None is a sub
 
 | Name | Event | Established conduct | Continuity notes |
 |---|---|---|---|
-| **The Unnamed Former King (predecessor of Rovan III)** | Red Thaw of Frostgate, age 25 | Former King of Garam and Rovan III’s unnamed predecessor; led the 14,000-person coalition of allied Lesser Crown contingents that invaded the Domain and whose vanguard committed the Whitebarrow and Gatewatch atrocities. He was killed by Eldar in single combat while armed and actively resisting after refusing the opportunity to surrender. | No personal name, reign-end date, succession mechanism or intervening whereabouts are established. Rovan III was already reigning; do not transfer the invasion or atrocities to him. No additional foreign commander or civilian death total is established. |
+| **King Arveth II** | Roderan’s execution, Eldar age 15; Red Thaw of Frostgate, Eldar age 25 | Reigning King when Roderan Garamov was publicly executed under a violated truce at Frostgate Outer Hall; later deposed, he returned as claimant and led the 14,000-person coalition whose vanguard committed the Whitebarrow and Gatewatch atrocities. Eldar killed him in single combat while Arveth was armed and actively resisting after refusing surrender. | Arveth is the existing former king named by the binding Second Founding canon. His exact deposition date and mechanism remain unresolved. King Rovan III was already reigning by Eldar’s age-twenty meeting and must not inherit Arveth’s crimes. No extra commander or casualty total is established. |
 | **Kharven Sorn** | Siege of Frostwall, pre-Banner, undated | Field commander of raiders who attacked the isolated watch and Blackfang Ridge mining settlement. | No added event date, casualty total, faction or external sponsor. |
 | **Ser Jorik Vale** | Culling of the First Cadre, undated | One of two principal ringleaders named among elite vanguard members who looted a neutral mountain hamlet against direct orders. | Court-martialled and executed; full perpetrator count remains unknown. |
 | **Ser Bastian Rell** | Culling of the First Cadre, undated | Second principal ringleader named among the looters. | Court-martialled and executed; no hamlet name, date or extra casualty total is supplied. |
@@ -66,3 +66,25 @@ All characters named here are newly created supporting characters. None is a sub
 9. The setting remains non-supernatural; no magic, resurrection, immortality or supernatural identity revelation is introduced.
 
 This register is authoritative for the names and roles above. Further biographies, motives beyond the conduct stated, family connections and later fates remain open for future canon decisions.
+
+
+## Bitterglass and occupation-era reckoning identities
+
+| Name | Established role and Day-1 status | Continuity boundary |
+|---|---|---|
+| **Commander Othric Marrowe** | Former occupation garrison commander; dead before Campaign Day 1. | No death date, cause, location or detailed biography is established. |
+| **Provost Serad Veyl** | Former occupation provost and interrogator; dead before Campaign Day 1. | No death date, cause, location or detailed biography is established. |
+| **Lord Marshal Bastian Harrow** | Commander of the Bitterglass custody network who ordered the transfer during which Elira was killed; alive in Rimegard at Campaign Day 1, stripped of command after the Red Thaw and sheltered by old noble patrons. | Do not place him in the Domain, restore his command or invent a trial or later fate. |
+| **Kellen Draust** | Former Bitterglass Custody Warden; alive in Rimegard at Campaign Day 1. | Do not transfer Harrow’s network command to Draust or invent additional acts or a later fate. |
+
+The five-person Cold, Absolute Dominance reckoning is fixed at **three dead before Day 1 and two alive in Rimegard at Day 1**: King Arveth II, Othric Marrowe and Serad Veyl are dead; Bastian Harrow and Kellen Draust are alive. No additional name, death total or unrecorded circumstance is implied.
+
+“**Kingslayer**” is hostile propaganda used after Eldar killed Arveth II. It is not an official title, office, legal status or supernatural identity.
+
+## Identity disambiguation
+
+- Master Odran Voss (Blackthorne Ward intelligence/archive officer) is not Lord Chancellor Odran Vaust (First Compact).
+- Halric Sorne (First Justiciar) is not Commander Halric Voss (senior Black Banner officer).
+- Korvin Varga (external Deep Reach administrator) is not Master Corvin Steelwright (Black Banner armoury custodian).
+
+Preserve all existing JS and Story Card identifiers. Do not rename a person or record to make similar names appear unique.
