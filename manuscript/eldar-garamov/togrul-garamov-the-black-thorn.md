@@ -54,7 +54,7 @@ Their grief is not identical. Eldar must face the High Court, the Compact, the D
 
 Elira is killed by remaining Arveth loyalists during a Bitterglass custody transfer when Eldar is twenty-seven. Toğrul is twenty-three. Her death is a loyalist killing in captivity, not an illness; the exact transfer site, day and final witnesses remain unestablished.
 
-Toğrul is an adult by this time, but adult size and skill do not make grief easier. He has learned to respond to physical problems with action. His mother’s illness does not yield to action. Household care, medicine, attendance and the work of the infirmary matter, but none of them can guarantee recovery. He must live with the limits of what he can do.
+Toğrul is an adult by this time, but adult size and skill do not make grief easier. He has learned to respond to physical danger with action. Elira’s killing during a custody transfer was not a battlefield he could reach in time or a captive he could extract by force; the attempt to reach her failed. Strength could not reverse the transfer or undo her death. He must live with the limits of what he could do.
 
 Eldar’s grief is more publicly visible because he is the sovereign and the eldest surviving son. Toğrul’s grief is no less real. It may appear as restlessness, silence, anger at small inconveniences, or a renewed need to remain near Eldar. The narrative should not make every reaction a violent episode. Some of the strongest moments can be ordinary: sitting near the closed family rooms, carrying an object that belonged to the household, or beginning to speak and stopping because the person he meant to address is no longer there.
 
