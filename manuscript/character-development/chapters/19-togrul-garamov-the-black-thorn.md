@@ -266,9 +266,9 @@ His size made him conspicuous. It did not make him more important than the peopl
 
 ## VI. The winter in which Roderan did not return
 
-Roderan died when Eldar was twenty. Toğrul was sixteen.
+Roderan was publicly executed by King Arveth II when Eldar was fifteen. Toğrul was eleven.
 
-The northern outpost inspection had been part of the responsibilities Roderan carried as Duke. He had gone to examine the condition of the outpost and the obligations attached to it. The winter illness and lung-fever that followed took him. There was no hidden hand in the account Toğrul knew. There was no evidence that allowed him to replace the established cause with a more satisfying enemy.
+Roderan had risen from common birth to Lord Marshal of the Frost-Vanguard; he was not a duke. Arveth II ordered his public execution after Roderan refused punitive orders against mountain households and continued to defend unpaid veterans. Toğrul was eleven when his father was executed. At the same time, Arveth’s custody command seized Elira as a hostage. The family’s grief began with a public act of Crown violence, not an illness at a northern outpost.
 
 When the news became certain, the household seemed to change its pace.
 
@@ -346,7 +346,7 @@ Elira spoke to him when she had strength. She did not ask him to become less fie
 
 He sat with her and tried not to fill the room with questions. Sometimes she was tired. Sometimes she wanted to speak. He learned to recognise the difference without demanding that she explain it every time.
 
-When she died, the silence was different from the one after Roderan. Toğrul had been older. He had more control over his movement and his speech. That did not make the loss easier to carry.
+When remaining Arveth loyalists killed Elira during a Bitterglass transfer at Eldar’s age twenty-seven, Toğrul was twenty-three. The silence after her death was different from the shock of Roderan’s execution: Toğrul was an adult, but adulthood did not make the loss easier to carry.
 
 Eldar's grief was visible in the responsibilities that remained. Serella's grief moved through memory and the work of keeping the family's history. Toğrul's grief sometimes appeared as an urge to remain close to the rooms where his mother had been. At other times it came out as impatience with matters that were not important.
 
@@ -965,4 +965,4 @@ The dedicated companion [The Man Beyond the Black Thorn](../expanded-journeys/36
 
 ## Continuity note
 
-This chapter expands Toğrul’s childhood, training, family losses, equipment discipline, household role, chosen brotherhood with Kael and pre-campaign mindset within the established biography and binding canon. Its Widow’s Notch, Greybridge, High Beacon, Blackfang Ridge, Frostgate switchback, Rill Ford, Widow’s Wall, march and parley references follow the canonical pair-history register; established casualty totals, offices, troop accounting, exact-date boundaries and unresolved opponent identities remain unchanged. Roderan’s execution remains the established winter illness/lung-fever after the northern outpost inspection; Elira’s death remains the established prolonged fever and lung sickness. Toğrul is sixteen when Eldar is twenty and twenty-three when Eldar is twenty-seven. His directed loyalty to Eldar remains 100/100; this does not imply identical loyalty or relationship scores toward other people. His role remains outside the Black Banner and the 700 permanent Domain-security personnel. All Campaign Day 1 knowledge remains limited to what has physically reached Blackthorne Keep.
+This chapter expands Toğrul’s childhood, training, family losses, equipment discipline, household role, chosen brotherhood with Kael and pre-campaign mindset within the established biography and binding canon. Its Widow’s Notch, Greybridge, High Beacon, Blackfang Ridge, Frostgate switchback, Rill Ford, Widow’s Wall, march and parley references follow the canonical pair-history register; established casualty totals, offices, troop accounting, exact-date boundaries and unresolved opponent identities remain unchanged. Roderan was publicly executed by Arveth II when Eldar was fifteen; Elira was seized as a hostage and later killed by remaining Arveth loyalists during a Bitterglass transfer when Eldar was twenty-seven. Toğrul was eleven at Roderan’s execution, sixteen when Eldar recovered Blackthorne Keep at twenty, and twenty-three when Elira was killed. His directed loyalty to Eldar remains 100/100; this does not imply identical loyalty or relationship scores toward other people. His role remains outside the Black Banner and the 700 permanent Domain-security personnel. All Campaign Day 1 knowledge remains limited to what has physically reached Blackthorne Keep.
