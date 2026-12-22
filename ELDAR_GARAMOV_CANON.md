@@ -185,6 +185,7 @@ This section consolidates the biography already established in the main Eldar St
 | 15 | King Arveth II publicly executes Roderan; Elira is seized as a hostage. Eldar witnesses the execution. |
 | 15–17 | The Trusted Friend, Mentor’s Betrayal and Stolen Achievement occur amid the resistance years. Eldar relies on corroboration and evidence, not retaliatory falsehood. |
 | 18 | Frostgate Relief: thirty mounted escorts, forty-two miners and travellers rescued over fourteen hours; two escorts killed and seven wounded. |
+| 20 | Eldar and allied communities retake Blackthorne Keep through route control, provision-withholding, physical courier intelligence and a coordinated postern assault. Occupation commander Othric Marrowe refuses surrender and is killed by Eldar in single combat in the inner bailey; unpaid conscripts receive quarter. Provost Serad Veyl, responsible for fracturing Serella’s left wrist, is captured alive, publicly tried in the reopened High Court and lawfully executed under the First Compact. Eldar becomes Provisional Warden by public mandate, not inheritance. |
 | 19 | The Loyalty Test. Eldar protects the secret he had promised to keep despite the friend’s betrayal. |
 | 21–22 | The Lost Brotherhood, a pre-Banner volunteer circle, turns against Eldar. At twenty-two he sacrifices a significant personal ambition to assist an unnamed wider-family member through a serious crisis. |
 | Early twenties onward | The Black Banner is formed with approximately six hundred experienced volunteers and grows over the following decade to one thousand sworn members. It is separate from the Lost Brotherhood. |
@@ -193,6 +194,7 @@ This section consolidates the biography already established in the main Eldar St
 | 26 | The winter-crossing mistake: Eldar misjudges a thaw-weakened crossing, leads recovery, discloses the error, publishes the review, pays restitution and accepts responsibility. One affected person refuses reconciliation. |
 | 27 | Remaining Arveth loyalists kill Elira during a Bitterglass custody transfer. Eldar’s attempt to reach her fails; the Unanswered Call recipient remains unknown. The recovered Field Names Ledger is fragmentary and evidence-bound. |
 | 28 | Greybridge: Eldar protects and rebuilds the crossing instead of pursuing glory; he suffers three cracked ribs freeing a pinned sapper. Four personnel killed and nine wounded. |
+| 27–29 | Eldar leads two existing Black Banner companies on a thirty-six-hour forced march through a blizzard to free Aliya’s father’s trapped northern diplomatic/supply column. Pack horses are lost and the force suffers severe exposure; no ransom or tribute is demanded. The father’s name, exact date, casualty count and Aliya’s first meeting with Eldar remain unresolved. |
 | 31 | Eldar marries Aliya Jamiyeva. Her identity, independent judgement and right to disagree remain intact; the Standing Regency Writ and Command Continuity Charter are established. |
 | 32 · Campaign Day 1 | Eldar is at Blackthorne Keep at Late Autumn, 06:00. He has not received physical confirmation of Aldric III’s death; the Electors have not been summoned and the Great Gathering has not convened. |
 
