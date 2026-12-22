@@ -347,14 +347,14 @@ export function buildFamilyTreeModel(simOrState) {
       polityId: 'garamov_domain',
       claim: classifyClaimLegitimacy(52, 'eligible'),
       successionRank: 'Collateral Reserve',
-      guardrail: 'Sworn Garamov Kinsman · Martial Champion',
+      guardrail: 'Household Champion · Outside Banner and Domain Force Totals',
       dossierAvailable: true,
       parleyAvailable: true,
       claimFactors: [
         { label: 'Dynastic Standing', value: 'High Court-confirmable collateral adult dynast' },
-        { label: 'Field Role', value: 'Black Banner Breach Champion & Sword-Brother to Kael' }
+        { label: 'Field Role', value: 'Household Breach Champion & Sword-Brother to Kael · Not a sworn Bannerman' }
       ],
-      notes: 'House Garamov kinsman and renowned frontline champion serving alongside Ser Kael Draven in the Black Banner.'
+      notes: 'Household front-line champion and chosen sword-brother to Ser Kael Draven; he may fight alongside Banner operations by Eldar’s authority but is not a sworn Bannerman and adds no Banner or Domain headcount.'
     }
   ];
 
