@@ -17,6 +17,7 @@ import { getCharacterLiteraryProfile } from './character-literary-canon.js';
 import { getTogrulKaelBondGuidance } from './togrul-kael-brotherhood.js';
 import { KORVIN_VARGA_CHARACTER } from './deep-reach.js';
 import { HALVAR_GARAMOV_CHARACTER } from './halvar-garamov-canon.js';
+import { CORVIN_GARAMOV_CHARACTER } from './lord-corvin-garamov-canon.js';
 
 const PRIVATE_ELDAR_AUTHORED_PROFILE_FIELDS = new Set([
   'biography',
@@ -2933,7 +2934,7 @@ export function getFullCharacterProfile(character, simState = null) {
 
 export const ALL_COGNITIVE_NPCS = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
 
-export const SUPPLEMENTAL_COGNITIVE_NPCS = Object.freeze([KORVIN_VARGA_CHARACTER, HALVAR_GARAMOV_CHARACTER]);
+export const SUPPLEMENTAL_COGNITIVE_NPCS = Object.freeze([KORVIN_VARGA_CHARACTER, HALVAR_GARAMOV_CHARACTER, CORVIN_GARAMOV_CHARACTER]);
 export const SUPPLEMENTAL_CHARACTER_BY_ID_MAP = new Map([
   ...SUPPLEMENTAL_COGNITIVE_NPCS.map(c => [c.id, c]),
   [EVELYNE_MARCELL_STORYCARD_ONLY.id, EVELYNE_MARCELL_STORYCARD_ONLY]
@@ -2977,6 +2978,12 @@ export const CHARACTER_CAPABILITY_REGISTRY = Object.freeze(
 );
 
 export const SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY = Object.freeze({
+  corvin_garamov: Object.freeze({
+    id: 'corvin_garamov', name: 'Lord Corvin Garamov', polityId: 'garam', locationId: 'rimegard',
+    registryTier: 'supplemental_external', isCanonical: false, isRegionalLeader: false,
+    isGenerated: false, hasCognitiveProfile: true, hasPersistentMemory: true,
+    canFullParley: true, searchable: true
+  }),
   halvar_garamov: Object.freeze({
     id: 'halvar_garamov', name: 'Halvar Garamov', polityId: 'garam', locationId: 'wolfhaven',
     registryTier: 'supplemental_external', isCanonical: false, isRegionalLeader: false,

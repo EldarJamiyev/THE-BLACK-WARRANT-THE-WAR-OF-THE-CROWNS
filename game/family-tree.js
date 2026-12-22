@@ -413,6 +413,25 @@ export function buildFamilyTreeModel(simOrState) {
   };
   garamovNodes.push(mirelleNode);
 
+  // Detached collateral node: confirmed cousin relationship, exact branch and parentage unresolved.
+  const corvinNode = {
+    id: 'corvin_garamov', name: 'Lord Corvin Garamov', shortName: 'Lord Corvin',
+    title: 'Collateral Noble · External Rimegard Petitioner', generation: 1,
+    x: 844, y: 438, alive: true, ageLabel: 'Age Undetermined', roleTag: 'Collateral Noble',
+    art: resolveArt('corvin_garamov', ART_ASSETS.characters.corvinGaramov), monogram: 'CG', polityId: 'garam',
+    claim: classifyClaimLegitimacy(0, 'no_automatic_claim'),
+    successionRank: 'Not Ranked · Parentage Unresolved',
+    guardrail: 'Collateral Kin · No Office, Command or Automatic Entry Right',
+    dossierAvailable: true, parleyAvailable: true,
+    claimFactors: [
+      { label: 'Family Standing', value: 'Confirmed · Collateral cousin in the wider House Garamov family' },
+      { label: 'Parentage', value: 'Exact branch and parents remain unresolved; no fabricated descent edge' },
+      { label: 'Political Standing', value: 'External private petitioner at Rimegard · No Domain office or command' }
+    ],
+    notes: 'Lord Corvin is a collateral cousin whose age-twenty-two private crisis remains undisclosed. This detached node records confirmed collateral standing without inventing parents, siblings or a succession rank.'
+  };
+  garamovNodes.push(corvinNode);
+
   // Connecting edges in the House Garamov SVG tree (explicit non-overlapping label anchors)
   const garamovEdges = [
     { from: 'roderan_garamov', to: 'eldar_garamov', kind: 'descent', label: 'Father', lx: 460, ly: 146 },

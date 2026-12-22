@@ -17,7 +17,7 @@
     "missingDedicatedSettlementPlates": [
       "saints_rest"
     ],
-    "supplementalCharacterProfilePortraits": 13,
+    "supplementalCharacterProfilePortraits": 14,
     "additionalCharacterPortraits": 23
   },
   "characters": {
@@ -513,6 +513,10 @@
     "vane-garamov-senior-patriarch": {
       "title": "Vane Garamov — Senior Patriarch of House Garamov · Eldar’s Grandfather",
       "path": "assets/art/characters/VANE GARAMOV — Senior Patriarch of House Garamov, Grandfather of Eldar Garamov..jpg"
+    },
+    "lord-corvin-garamov-collateral-noble": {
+      "title": "Lord Corvin Garamov — Collateral Noble of House Garamov",
+      "path": "assets/art/extended/lord-corvin-garamov.svg"
     }
   },
   "locations": {
@@ -1320,4 +1324,4 @@
       "path": "assets/art/characters/Darian Garamov — The Acknowledged Son of House Garamov.jpg"
     }
   }
-}
+}\n

@@ -10,6 +10,7 @@ import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
 import { CHARACTER_LINEAGE_MAP } from './political-registry.js';
 import { TOGRUL_GARAMOV_PORTRAIT, TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 import { HALVAR_GARAMOV_PORTRAIT } from './halvar-garamov-canon.js';
+import { CORVIN_GARAMOV_PORTRAIT } from './lord-corvin-garamov-canon.js';
 import { PEAK_SIX_CHARACTERS } from './peak-six-character-canon.js';
 import { INDEPENDENT_CAST_4 } from './independent-cast.js';
 import { GARAMOV_FOUR_CHARACTERS } from './garamov-four-character-canon.js';
@@ -58,7 +59,8 @@ export const ART_ASSETS = {
     tavianRusk: 'assets/art/characters/TAVIAN RUSK — “THE IRON THREAD”.jpg',
     arvenTalm: 'assets/art/characters/ARVEN TALM — “THE HEARTH VOICE”.jpg',
     kerranVale: 'assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg',
-    halvarGaramov: HALVAR_GARAMOV_PORTRAIT
+    halvarGaramov: HALVAR_GARAMOV_PORTRAIT,
+    corvinGaramov: CORVIN_GARAMOV_PORTRAIT
   },
   locations: {
     blackthorneKeep: 'assets/art/locations/blackthorne-keep.jpg',
