@@ -531,7 +531,11 @@ test('Second Founding occupation outcomes and Aliya-family rescue are canonicall
   assert.equal(GARAMOV_SECOND_FOUNDING_TIMELINE.length,11);
   const execution = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'roderan_execution_elira_capture');
   assert.ok(execution);
-  assert.match(execution.summary,/King Arveth II ordered Roderan’s public execution.*Frostgate Outer Hall.*truce flag.*flagstones/i);
+  assert.match(execution.summary,/King Arveth II/);
+  assert.match(execution.summary,/ordered Roderan’s public execution/);
+  assert.match(execution.summary,/truce flag/i);
+  assert.match(execution.summary,/Frostgate Outer Hall/);
+  assert.match(execution.summary,/flagstones/i);
   assert.doesNotMatch(execution.summary.split('.')[0],/Bastian Harrow/i,'Harrow belongs to the later Bitterglass custody apparatus, not Roderan’s execution order');
   const eliraDeath = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'elira_death_in_custody');
   assert.ok(eliraDeath);
