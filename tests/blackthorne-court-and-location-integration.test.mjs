@@ -42,7 +42,7 @@ import { buildExpandedWorldRegistry } from '../game/world-expansion.js';
 import { L5_SETTLEMENT_LAYOUTS } from '../game/l5-settlement-renderer.js';
 import { GameSimulation } from '../game/engine-core.js';
 import { selectSettlementPresence, selectLocationDossier, selectLocationsBrowser } from '../game/selectors/world-intelligence.js';
-import { GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, GARAMOV_DAY_ONE_PHASE_TWO_ROSTER, GARAMOV_SECOND_FOUNDING_TIMELINE, GARAMOV_RECKONING_LEDGER } from '../game/garamov-second-founding-canon.js';
+import { GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, GARAMOV_DAY_ONE_PHASE_TWO_ROSTER, GARAMOV_SECOND_FOUNDING_TIMELINE, GARAMOV_RECKONING_LEDGER, getGaramovEventsForEldarAge } from '../game/garamov-second-founding-canon.js';
 import { VANE_GARAMOV_CHARACTER } from '../game/persistent-npc-memory.js';
 import { renderSettlementHubHTML } from '../game/ui-modals.js';
 import { renderLocationDossierPanelHTML } from '../game/ui/atlas-overlays.js';
@@ -555,4 +555,7 @@ test('Second Founding occupation outcomes and Aliya-family rescue are canonicall
   assert.match(rescue.summary,/thirty-six-hour forced march/);
   assert.match(rescue.summary,/neither ransom nor political tribute/);
   assert.match(rescue.facts.join(' '),/Aliya’s father’s name.*first meeting.*remain unresolved/i);
+  for (const age of [27,28,29]) assert.ok(getGaramovEventsForEldarAge(age).some(item => item.id === 'aliya_father_rescue'));
+  assert.ok(!getGaramovEventsForEldarAge(26).some(item => item.id === 'aliya_father_rescue'));
+  assert.ok(!getGaramovEventsForEldarAge(30).some(item => item.id === 'aliya_father_rescue'));
 });
