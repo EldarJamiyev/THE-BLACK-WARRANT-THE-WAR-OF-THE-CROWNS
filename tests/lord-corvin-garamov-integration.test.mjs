@@ -17,6 +17,7 @@ test('Lord Corvin Garamov is integrated as a supplemental external NPC without c
   assert.equal(CORVIN_GARAMOV_CHARACTER.locationId, 'rimegard');
   assert.equal(CORVIN_GARAMOV_CHARACTER.role, 'collateral_noble');
   assert.equal(CORVIN_GARAMOV_CHARACTER.age, undefined);
+  assert.equal(CORVIN_GARAMOV_PORTRAIT, 'assets/art/characters/Lord Corvin Garamov, a collateral noble of House Garamov and private political petitioner who holds no formal office, epithet, or military command..jpg');
   assert.equal(CORVIN_GARAMOV_CHARACTER.art, CORVIN_GARAMOV_PORTRAIT);
   assert.equal(ART_ASSETS.characters.corvinGaramov, CORVIN_GARAMOV_PORTRAIT);
   assert.equal(CANON_CHARACTERS.some(c => c.id === CORVIN_GARAMOV_ID), false);
