@@ -1378,6 +1378,8 @@ export function tickCampaignWorldEvents(state) {
 
   const candidates = [];
   for (const rule of INCIDENT_RULES) {
+    // Campaign narrative templates use build(); only ambient incident rules expose text().
+    if (typeof rule.text !== 'function') continue;
     const cooldownKey = 'incident:' + rule.key;
     if (isOnCooldown(ecosystem, cooldownKey, day)) continue;
     const facts = rule.inspect(state);
