@@ -366,6 +366,13 @@ if (!Array.isArray(ext548) || ext548.length !== 1015) fail("Expected 1,015 exten
 if (CANON_EXTENDED_STORY_CARD_COUNT !== 1015 || CANON_TOTAL_STORY_CARD_COUNT !== 1025) fail("Canonical Story Card count constants must be 1,015 extended and 1,025 total.");
 const secondFoundingEldarCard = ext548.find(card => card.keys === "Eldar Garamov — The Black Warrant, Grand Duke of Garamov");
 if (!secondFoundingEldarCard || !secondFoundingEldarCard.value?.includes("unnamed Bitterglass Custody Warden") || /Kellen Draust/.test(secondFoundingEldarCard.value)) fail("Eldar’s extended Story Card must preserve the unnamed Day-1 Bitterglass Custody Warden identity.");
+const eldarEpicRegister = read("docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md");
+const eldarChapterThree = read("manuscript/character-development/chapters/03-eldar-the-weight-of-the-black-stone.md");
+const eldarVoiceAgencyCard = ext548.find(card => card.keys === "Eldar Garamov — The Black Warrant, Grand Duke of Garamov — Voice, Agency and Scene Behaviour");
+if (!eldarVoiceAgencyCard) fail("Eldar's Voice, Agency and Scene Behaviour Story Card is missing.");
+const supersededFamilyHistory = [eldarEpicRegister, eldarChapterThree, eldarVoiceAgencyCard.value || ""].join("\\n");
+if (/Grand Duke Roderan Garamov|Roderan's final illness|winter illness\\/lung-fever|Roderan dies at 20|Elira's five-week final illness|Elira's final fever|Elira's final counsel|Duchess Elira's Final Fever|Elira's cause remains prolonged fever\\/lung sickness/.test(supersededFamilyHistory)) fail("The epic register, Eldar Chapter III and roleplay Story Card must not restore superseded Roderan illness/ducal or Elira fever/bedside canon.");
+if (!/Roderan's execution/.test(eldarEpicRegister) || !/Elira's death in custody/.test(eldarEpicRegister) || !/The Keeper of the Field Names/.test(eldarEpicRegister) || !eldarChapterThree.includes("public execution at Frostgate Outer Hall") || !eldarChapterThree.includes("Bitterglass custody transfer ordered by Bastian Harrow") || !eldarVoiceAgencyCard.value.includes("final search for Elira at twenty-seven")) fail("Eldar's epic register, manuscript chronology and Voice/Agency Story Card must align with the Second Founding family history.");
 const deepReachInitial = createInitialDeepReachState();
 const deepReachCheck = validateDeepReachState(deepReachInitial);
 if (DEEP_REACH_LAYERS.length !== 5 || DEEP_REACH_LAYERS.reduce((sum, layer) => sum + layer.areaEquivalentKm2, 0) !== 91200) fail("Deep Reach must retain five strata totaling exactly 91,200 km² network-equivalent.");
