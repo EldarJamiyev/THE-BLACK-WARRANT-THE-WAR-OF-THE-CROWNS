@@ -16,6 +16,7 @@ import {
 } from '../game/npc-dossiers.js';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
 import { CHARACTER_LINEAGE_MAP, POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
+import { getDirectedRelationship } from '../game/living-realm.js';
 import {
   CAMPAIGN_EVENT_TEMPLATES,
   createInitialCampaignEventState,
@@ -55,6 +56,14 @@ test('Halvar is linked to the correct Garamov family members without a successio
   assert.ok(CHARACTER_LINEAGE_MAP.serella_garamov.auntsUncles.includes('halvar_garamov'));
   assert.ok(CHARACTER_LINEAGE_MAP.togrul_garamov.auntsUncles.includes('halvar_garamov'));
   assert.ok(POLITICAL_ARCHIVE_CARDS.some(card => card.id === 'pol_halvar_garamov'));
+  const sim = new GameSimulation({ seed: 20261225 });
+  const edge = getDirectedRelationship(sim.state, 'halvar_garamov', 'eldar_garamov');
+  assert.equal(edge.trust, 64);
+  assert.equal(edge.loyalty, 78);
+  assert.equal(edge.affection, 74);
+  assert.equal(edge.respect, 92);
+  assert.equal(edge.fear, 18);
+  assert.equal(edge.rivalry, 58);
   assert.deepEqual(HALVAR_DAY_ONE_RELATIONSHIP, {
     targetId: 'eldar_garamov',
     direction: 'halvar_garamov_to_eldar_garamov',
