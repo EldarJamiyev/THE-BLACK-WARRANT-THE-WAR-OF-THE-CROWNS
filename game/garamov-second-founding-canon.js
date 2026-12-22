@@ -65,4 +65,24 @@ export const GARAMOV_SECOND_FOUNDING_AI_CONTEXT = [
   'The five location dilemmas are Coldflame Seam at Ironvein; Sluice-Gate Rationing at Grimwater; Smugglers’ Blaze in Crowglass Forest; Embargo Gambit at Frostgate Outer Hall; and Whitebarrow Restitution. They change existing settlement, treasury, route and institutional state only; they add no pins, population, garrison or force totals.'
 ].join(' ');
 export function getGaramovSecondFoundingEvent(eventId){return GARAMOV_SECOND_FOUNDING_TIMELINE.find(event=>event.id===eventId)||null;}
-export function getGaramovEventsForEldarAge(age){const numericAge=Number(age);return GARAMOV_SECOND_FOUNDING_TIMELINE.filter(event=>event.age===age||(typeof event.age==='string'&&event.age.split(/[–-]/).includes(String(age)))||(Number.isFinite(numericAge)&&event.ageRange&&numericAge>=event.ageRange.from&&numericAge<=event.ageRange.to));}
+export function getGaramovEventsForEldarAge(age) {
+  const numericAge = Number(age);
+  const hasNumericAge = Number.isFinite(numericAge);
+  return GARAMOV_SECOND_FOUNDING_TIMELINE.filter(event => {
+    if (event.age === age || (typeof event.age === 'string' && event.age === String(age))) return true;
+    if (hasNumericAge && typeof event.age === 'string') {
+      const range = event.age.trim().match(/^(\d+)\s*[–—-]\s*(\d+)$/);
+      if (range) {
+        const start = Number(range[1]);
+        const end = Number(range[2]);
+        return numericAge >= Math.min(start, end) && numericAge <= Math.max(start, end);
+      }
+    }
+    return Boolean(
+      hasNumericAge &&
+      event.ageRange &&
+      numericAge >= event.ageRange.from &&
+      numericAge <= event.ageRange.to
+    );
+  });
+}
