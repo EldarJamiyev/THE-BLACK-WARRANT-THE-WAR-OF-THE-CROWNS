@@ -17,6 +17,18 @@ const href = path => './' + String(path || '').replace(/^\.\//, '');
 const sourceLink = path => href(path);
 const main = document.querySelector('.main');
 const nav = document.querySelector('.side-nav');
+const openLoreView = id => {
+  if (typeof window.setView === 'function') {
+    window.setView(id);
+    return;
+  }
+  document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === id));
+  document.querySelectorAll('[data-view]').forEach(button => button.classList.toggle('active', button.dataset.view === id));
+  const label = nav?.querySelector('[data-view="' + id + '"]')?.innerText?.trim() || id;
+  const crumb = document.getElementById('crumbCurrent');
+  if (crumb) crumb.textContent = label;
+  window.scrollTo?.({ top: 0, behavior: 'auto' });
+};
 
 if (main && nav && !document.getElementById('garamovcodex')) {
   const section = document.createElement('section');
@@ -246,19 +258,19 @@ if (main && nav && !document.getElementById('garamovcodex')) {
     button.addEventListener('click', () => selectTab(button.dataset.gcTab))
   );
   section.querySelectorAll('[data-gc-tab-jump]').forEach(button =>
-    button.addEventListener('click', () => { selectTab(button.dataset.gcTabJump); window.setView?.('garamovcodex'); })
+    button.addEventListener('click', () => { selectTab(button.dataset.gcTabJump); openLoreView('garamovcodex'); })
   );
   section.querySelectorAll('[data-gc-jump]').forEach(button =>
-    button.addEventListener('click', () => window.setView?.(button.dataset.gcJump))
+    button.addEventListener('click', () => openLoreView(button.dataset.gcJump))
   );
   section.querySelectorAll('[data-gc-map]').forEach(button => button.addEventListener('click', () => {
     const query = button.dataset.gcMap;
-    window.setView?.('worldmap');
+    openLoreView('worldmap');
     const input = document.getElementById('worldMapSearch');
     const find = document.getElementById('worldMapFind');
     if (input && find) { input.value = query; find.click(); }
   }));
-  codexNav.addEventListener('click', () => { window.setView?.('garamovcodex'); selectTab('history'); });
+  codexNav.addEventListener('click', () => { openLoreView('garamovcodex'); selectTab('history'); });
   window.addEventListener('hashchange', () => {
     if (location.hash === '#garamovcodex') { window.setView?.('garamovcodex'); selectTab('history'); }
   });
