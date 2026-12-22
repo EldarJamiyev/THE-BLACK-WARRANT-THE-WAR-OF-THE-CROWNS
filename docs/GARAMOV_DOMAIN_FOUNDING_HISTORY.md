@@ -2,7 +2,7 @@
 ## The First Compact, Crown Occupation, and the Second Garamov Compact
 
 **Canon status:** Binding historical and constitutional canon under the Second Founding reconstruction.
-**Chronology rule:** Exact calendar years, full intervening genealogy and the date/sequence of the Crown occupation remain unresolved. The present-day survey must not be projected into Maelor’s era.
+**Chronology rule:** Exact calendar years, full intervening genealogy and the date/sequence of the Crown occupation remain unresolved. Maelor commissioned the original Great Garamov Survey; the later 565 km frontier condition, current population and 31-station watch network are restoration-era or present-day facts, not evidence of uninterrupted sovereignty.
 
 ## 1. Before the First Compact
 
@@ -18,7 +18,9 @@ Popular tradition remembers Maelor as **The Chain-Breaker**. Constitutional reco
 
 The First Garamov Compact was a reciprocal settlement among three parties. **Maelor Garamov**, negotiating for House Garamov, supplied the constitutional design. **Ysara Venn**, First Speaker of the Seven Hearths, carried the community assembly’s assent. **Lord Chancellor Odran Vaust**, Crown plenipotentiary, authenticated the Crown of Garam’s undertaking.
 
-The Compact bore three institutional seals: House Garamov, the Seven Hearths and the Crown of Garam. It established bounded self-government, protected customary rights, lawful passage, courts, common defence and limits on requisition. It was not a personal royal grant, nor did it grant Maelor unlimited authority. The House accepted custodianship and duties, not ownership of the people.
+The Compact bore three institutional seals: House Garamov, the Seven Hearths and the Crown of Garam. It established bounded self-government, protected customary rights, lawful passage, courts, common defence and limits on requisition. It was not a personal royal grant, nor did it grant Maelor unlimited authority.
+
+Maelor also commissioned the original **Great Garamov Survey**, establishing the **18,240 km²** territorial outline through **121 principal survey pillars** and **387 subsidiary cairns**. These are the original survey’s scope and marker counts. They do not establish that the Compact’s self-government or House administration continued uninterrupted through the later Crown occupation. The House accepted custodianship and duties, not ownership of the people.
 
 The exact date and location of sealing, identity of the copyist, the monarch then reigning, and the sequence of later amendments remain open.
 
@@ -32,7 +34,7 @@ The physical mountain country endured. Settlements, mines, roads, passes, worksh
 
 At Eldar Garamov’s age twenty, Eldar and allied mountain communities retook Blackthorne Keep, then a Crown-held garrison. With the Seven Hearths, they established a provisional administration. Eldar became **Provisional Warden and military protector by public mandate**. This marks the beginning of de facto restored administration. He did not inherit Roderan’s office or an unbroken throne from Maelor’s blood.
 
-The provisional government compared surviving copies of the First Compact Scroll, community testimony, route records, physical markers and later administrative evidence. The modern Great Garamov Survey was remeasured, reconciled and authenticated during restoration; its present figures are not projected backwards into Maelor’s era.
+The provisional government compared surviving copies of the First Compact Scroll, community testimony, route records, physical markers and later administrative evidence. The original Great Garamov Survey had been commissioned under Maelor; surviving copies and physical markers were remeasured, reconciled and reauthenticated during Eldar’s restoration after the occupation had broken practical self-government. This was restoration of the surveyed boundary, not proof of continuous sovereign administration. The **565 km** present frontier condition, current population and **31 watch stations** belong to the restored Domain and are not projected into Maelor’s lifetime.
 
 At age twenty-five, after the Red Thaw and the defeat of King Arveth II’s coalition, **Eldar Garamov, the Seven Hearths and King Rovan III sealed the Second Garamov Compact**. It renewed the First Compact’s reciprocal principles and restored formal recognition of the Domain’s bounded self-government. Eldar was recognized as Grand Duke through this constitutional settlement, not inheritance. Rovan III was already reigning by Eldar’s age-twenty meeting. He did not order Roderan’s execution or the Red Thaw invasion.
 
@@ -44,7 +46,7 @@ The Second Compact restores formal recognition; it does not erase the occupation
 
 ## 7. Present geography is later, not ancient
 
-The present-day Domain covers **18,240 km²**, has **31,600 residents**, a **565 km** surveyed frontier, **121 principal pillars**, **387 cairns** and **31 watch stations**. These measurements belong to the modern restoration and authenticated survey. They must not be presented as the exact borders, survey works or infrastructure of Maelor’s lifetime.
+The original Great Garamov Survey established the **18,240 km²** outline and its network of **121 principal pillars** and **387 subsidiary cairns**. Eldar’s restoration reauthenticated the surviving survey record and physical markers after Crown occupation had broken self-government in practice. The restored Domain’s present-day baseline is **31,600 residents**, a **565 km** surveyed frontier and **31 watch stations**. Those current demographic, frontier-condition and security-network figures are not Maelor-era facts, and the original survey does not imply uninterrupted sovereignty through the occupation.
 
 The Domain is not self-sufficient. Imported grain and fuel, trade, labour, transport, road maintenance, weather, treasury limits and winter access remain consequential constraints.
 
