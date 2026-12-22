@@ -575,7 +575,7 @@ The answer sits squarely in the intersection of **Grandfather Vane's** second le
 
 ## PART IX — INSTITUTIONAL CROSS-EXAMINATION: RUNTIME SIMULATION & ATLAS ALIGNMENT
 
-**[Source-Supported Interpretation]** In *The Black Warrant: The War of the Crowns*, political history is not ornamental flavour text sealed off from gameplay. Every major constitutional, fiscal, logistic, and epistemic feature of Eldar Garamov's twelve-year political legacy corresponds directly to live simulation contracts in the Pure-2D repository (`game/*.js`, `WORLD_ATLAS_SEVEN_EMPIRES.md`, and the 1,010 canonical Story Cards). Auditing those correspondences ensures that neither future prose nor future code introduces silent institutional contradictions.
+**[Source-Supported Interpretation]** In *The Black Warrant: The War of the Crowns*, political history is not ornamental flavour text sealed off from gameplay. Every major constitutional, fiscal, logistic, and epistemic feature of Eldar Garamov's twelve-year political legacy corresponds directly to live simulation contracts in the Pure-2D repository (`game/*.js`, `WORLD_ATLAS_SEVEN_EMPIRES.md`, and the 1,025 canonical Story Cards). Auditing those correspondences ensures that neither future prose nor future code introduces silent institutional contradictions.
 
 ### 9.1 Geographic & Cartographic Alignment (`game/world-gazetteer.js`, `WORLD_ATLAS_SEVEN_EMPIRES.md`)
 

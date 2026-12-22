@@ -120,7 +120,7 @@
  <nav class="side-nav" aria-label="Main navigation">
   <button class="active" data-view="home"><span class="ico">⌂</span>Main page</button>
   <button data-view="archive"><span class="ico">⌕</span>Curated card guides <span class="nav-count" id="navCardCount">10</span></button>
-  <button data-view="completearchive"><span class="ico">▤</span>Complete canon library <span class="nav-count">1,010</span></button>
+  <button data-view="completearchive"><span class="ico">▤</span>Complete canon library <span class="nav-count">1,025</span></button>
   <button data-view="peakpresence"><span class="ico">✦</span>Peak presence register <span class="nav-count">25</span></button>
   <button data-view="characters"><span class="ico">♙</span>Characters</button>
   <button data-view="rankings"><span class="ico">♛</span>Rankings & power index</button>
@@ -137,7 +137,7 @@
   <button data-view="vibeshot"><span class="ico">◈</span>Vibeshot</button>
   <button data-view="bookone"><span class="ico">❧</span>Book I: Novel (I–XVIII)</button>
  </nav>
- <div class="side-note"><b>Archive note</b><p>10 curated editorial guides plus the complete 1,010-card canon archive, registered cast, geographic gazetteer, political records, chronicle, 24 manuscript files present on main (01–20 and 23–26); installments 21–22 remain absent from the current tree, and artwork manifests. Editorial scores remain separate from canon.</p></div>
+ <div class="side-note"><b>Archive note</b><p>10 curated editorial guides plus the complete 1,025-card canon archive, registered cast, geographic gazetteer, political records, chronicle, 24 manuscript files present on main (01–20 and 23–26); installments 21–22 remain absent from the current tree, and artwork manifests. Editorial scores remain separate from canon.</p></div>
  <div class="side-bottom"><button id="backupBtn">Export backup</button><button id="importBtn">Import backup</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
 </aside>
 <main class="main">
@@ -1052,7 +1052,7 @@ document.getElementById('caReload').addEventListener('click',()=>{
  Object.keys(cache).forEach(k=>cache[k]=null);state.query={};state.page=0;state.source='all';state.selected=null;activate();
 });
 document.getElementById('caExportCards').addEventListener('click',async()=>{
- if(await loadRepository())download('black-warrant-all-1010-story-cards.json',{core:cache.modules.C.STORY_CARDS,extended:cache.extended});
+ if(await loadRepository())download('black-warrant-all-1025-story-cards.json',{core:cache.modules.C.STORY_CARDS,extended:cache.extended});
 });
 document.getElementById('caExportMaster').addEventListener('click',exportMaster);
 if(document.getElementById('completearchive').classList.contains('active'))activate();
