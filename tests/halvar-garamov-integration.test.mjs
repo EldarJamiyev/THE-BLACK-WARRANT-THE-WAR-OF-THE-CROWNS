@@ -5,6 +5,7 @@ import { GameSimulation } from '../game/engine-core.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import {
   HALVAR_GARAMOV_CHARACTER,
+  HALVAR_GARAMOV_PRIME_PROFILE,
   HALVAR_GARAMOV_ID,
   HALVAR_GARAMOV_OPERATIONAL_LEDGER,
   HALVAR_CANON_INVARIANTS,
@@ -53,6 +54,22 @@ test('Halvar is a searchable supplemental NPC without changing fixed canonical c
   assert.equal(HALVAR_GARAMOV_CHARACTER.personality.cruelty, 88);
   assert.equal(HALVAR_GARAMOV_CHARACTER.attributes.fieldcraft, 94);
   assert.equal(HALVAR_GARAMOV_CHARACTER.attributes.tacticalAmbush, 90);
+  assert.equal(HALVAR_GARAMOV_PRIME_PROFILE.ageRange.minimum, 33);
+  assert.equal(HALVAR_GARAMOV_PRIME_PROFILE.ageRange.maximum, 37);
+  assert.equal(HALVAR_GARAMOV_PRIME_PROFILE.service, 'Decorated Frost-Vanguard Scout-Captain serving under Lord Marshal Roderan Garamov');
+  assert.deepEqual(HALVAR_GARAMOV_PRIME_PROFILE.combatAttributes, {
+    combatMastery: 89, strength: 88, speed: 86, endurance: 92, fieldcraft: 90, tacticalAmbush: 84
+  });
+  assert.deepEqual(HALVAR_GARAMOV_PRIME_PROFILE.moralAttributes, {
+    honour: 84, mercy: 72, cynicism: 28, cruelty: 15
+  });
+  assert.equal(HALVAR_GARAMOV_CHARACTER.attributes.strength, 80);
+  assert.equal(HALVAR_GARAMOV_CHARACTER.attributes.speed, 76);
+  assert.equal(HALVAR_GARAMOV_CHARACTER.attributes.endurance, 78);
+  assert.match(HALVAR_GARAMOV_CHARACTER.physicalDescription, /right brow/i);
+  assert.match(HALVAR_GARAMOV_CHARACTER.physicalDescription, /lance graze across the ribs/i);
+  assert.match(HALVAR_GARAMOV_CHARACTER.combatDoctrine, /takes no prisoners/i);
+  assert.equal(HALVAR_GARAMOV_CHARACTER.prisonerPolicy.startsWith('No prisoners'), true);
   assert.equal(HALVAR_GARAMOV_CHARACTER.portraitStatus, 'pending_source_asset');
   assert.equal(HALVAR_GARAMOV_CHARACTER.art, null);
   assert.equal(HALVAR_GARAMOV_OPERATIONAL_LEDGER.length, 12);
