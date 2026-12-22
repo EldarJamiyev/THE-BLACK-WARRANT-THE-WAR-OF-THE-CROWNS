@@ -1331,7 +1331,7 @@ const INCIDENT_RULES = Object.freeze([
             npcDelta: { id: HALVAR_GARAMOV_ID, trust: 3, respect: 2 }, honour: 2, legality: 3
           }),
           choice('halvar_keep_names_private', 'Keep the names private and do not turn the dead into public political instruments.', {
-            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 4, affection: 2 }, mercy: 2, honour: 2
+            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 4, standing: 2 }, mercy: 2, honour: 2
           })
         ]
       };
@@ -1353,7 +1353,7 @@ const INCIDENT_RULES = Object.freeze([
         summary: 'Halvar offers to meet Eldar at Frostgate Outer Hall, which lies outside the surveyed Domain. He refuses to cross the closed frontier under his own oath. A meeting there requires no secret entrance, no change to the boundary and no automatic pardon for his past crimes.',
         choices: [
           choice('halvar_authorize_outer_hall_meeting', 'Authorize a supervised family parley at Frostgate Outer Hall; keep all Domain entry rules in force.', {
-            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 4, respect: 2, affection: 2 }, honour: 2, legality: 3
+            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 4, standing: 2 }, honour: 2, legality: 3
           }),
           choice('halvar_keep_courier_contact', 'Decline a meeting for now and maintain contact through authenticated sealed couriers.', {
             npcDelta: { id: HALVAR_GARAMOV_ID, trust: 1, respect: 2 }, legality: 4
