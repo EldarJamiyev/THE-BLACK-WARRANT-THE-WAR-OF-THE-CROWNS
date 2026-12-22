@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { GameSimulation } from '../game/engine-core.js';
+import { CognitiveNPCBrain } from '../game/npc-brain.js';
+import { CORVIN_GARAMOV_ID, CORVIN_GARAMOV_CHARACTER, CORVIN_GARAMOV_PORTRAIT } from '../game/lord-corvin-garamov-canon.js';
+import { getAuthoritativeCharacter, getCharacterCapabilities, SUPPLEMENTAL_COGNITIVE_NPCS } from '../game/npc-dossiers.js';
+import { ART_ASSETS, CANON_CHARACTERS } from '../game/canon-data.js';
+import { CHARACTER_LINEAGE_MAP } from '../game/political-registry.js';
+import { PERSISTENT_PRINCIPAL_IDS, PRINCIPAL_MEMORY_PROFILES } from '../game/persistent-npc-memory.js';
+import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
+import { selectSettlementPresence, selectCharacterDossier } from '../game/selectors/world-intelligence.js';
+import { buildFamilyTreeModel } from '../game/family-tree.js';
+import { GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, GARAMOV_DAY_ONE_PHASE_TWO_ROSTER } from '../game/garamov-second-founding-canon.js';
+
+test('Lord Corvin Garamov is integrated as a supplemental external NPC without changing the Keep roster', () => {
+  assert.equal(CORVIN_GARAMOV_ID, 'corvin_garamov');
+  assert.equal(CORVIN_GARAMOV_CHARACTER.locationId, 'rimegard');
+  assert.equal(CORVIN_GARAMOV_CHARACTER.role, 'collateral_noble');
+  assert.equal(CORVIN_GARAMOV_CHARACTER.age, undefined);
+  assert.equal(CORVIN_GARAMOV_CHARACTER.art, CORVIN_GARAMOV_PORTRAIT);
+  assert.equal(ART_ASSETS.characters.corvinGaramov, CORVIN_GARAMOV_PORTRAIT);
+  assert.equal(CANON_CHARACTERS.some(c => c.id === CORVIN_GARAMOV_ID), false);
+  assert.ok(SUPPLEMENTAL_COGNITIVE_NPCS.some(c => c.id === CORVIN_GARAMOV_ID));
+  assert.equal(getAuthoritativeCharacter(CORVIN_GARAMOV_ID).name, 'Lord Corvin Garamov');
+  const capabilities = getCharacterCapabilities(CORVIN_GARAMOV_ID);
+  assert.equal(capabilities.registryTier, 'supplemental_external');
+  assert.equal(capabilities.hasCognitiveProfile, true);
+  assert.equal(capabilities.hasPersistentMemory, true);
+  assert.equal(capabilities.canFullParley, true);
+  assert.equal(capabilities.canAutonomousDecide, false);
+  assert.ok(CHARACTER_LINEAGE_MAP[CORVIN_GARAMOV_ID]);
+  assert.deepEqual(CHARACTER_LINEAGE_MAP[CORVIN_GARAMOV_ID].parents, []);
+  assert.ok(PERSISTENT_PRINCIPAL_IDS.includes(CORVIN_GARAMOV_ID));
+  assert.ok(PRINCIPAL_MEMORY_PROFILES[CORVIN_GARAMOV_ID].autobiographical.some(m => /private crisis remains unspecified/i.test(m.summary)));
+  assert.ok(getCharacterLiteraryProfile(CORVIN_GARAMOV_ID));
+
+  const sim = new GameSimulation({ seed: 20261223 });
+  assert.equal(GARAMOV_DAY_ONE_PHASE_ONE_ROSTER.length + GARAMOV_DAY_ONE_PHASE_TWO_ROSTER.length, 40);
+  assert.ok(!GARAMOV_DAY_ONE_PHASE_ONE_ROSTER.includes(CORVIN_GARAMOV_ID));
+  assert.ok(!GARAMOV_DAY_ONE_PHASE_TWO_ROSTER.includes(CORVIN_GARAMOV_ID));
+  const brain = new CognitiveNPCBrain(sim.state);
+  assert.equal(brain.getCharacter(CORVIN_GARAMOV_ID).name, 'Lord Corvin Garamov');
+  assert.match(brain.getCharacter(CORVIN_GARAMOV_ID).voice, /cultured, controlled/i);
+  const memory = brain.getRecord(CORVIN_GARAMOV_ID);
+  assert.equal(memory.trust, 58);
+  assert.equal(memory.standing, 42);
+  assert.equal(memory.deterrence, 86);
+  assert.equal(memory.respect, 65);
+  assert.equal(memory.loyalty, 52);
+  assert.equal(memory.affection, 38);
+  assert.equal(memory.resentment, 64);
+
+  const presence = selectSettlementPresence(sim, 'rimegard');
+  const card = presence.present.find(c => c.id === CORVIN_GARAMOV_ID);
+  assert.ok(card, 'Corvin must appear in Rimegard Court & Figures Present');
+  assert.equal(card.role, 'collateral_noble');
+  assert.match(card.currentActivity, /Private Courtly Petition/i);
+  assert.equal(selectSettlementPresence(sim, 'blackthorne_keep').present.some(c => c.id === CORVIN_GARAMOV_ID), false);
+
+  const dossier = selectCharacterDossier(sim, CORVIN_GARAMOV_ID);
+  assert.equal(dossier.character.id, CORVIN_GARAMOV_ID);
+  const tree = buildFamilyTreeModel(sim.state).lineages.garamov;
+  const node = tree.nodes.find(n => n.id === CORVIN_GARAMOV_ID);
+  assert.ok(node);
+  assert.equal(node.successionRank, 'Not Ranked · Parentage Unresolved');
+  assert.equal(tree.edges.some(edge => edge.from === CORVIN_GARAMOV_ID || edge.to === CORVIN_GARAMOV_ID), false);
+});

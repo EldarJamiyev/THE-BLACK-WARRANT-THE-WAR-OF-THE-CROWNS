@@ -57,7 +57,7 @@ const HOUSEHOLD_GROUPS = Object.freeze([
 ]);
 const VISITING_GROUPS = Object.freeze([
   {id:'visiting-dignitaries',title:'Visiting Nobles, Rulers & Envoys'},
-  {id:'independent-external-figures',title:'Independent External Figures'},
+  {id:'independent-external-figures',title:'Independent External Figures'},\n  {id:'collateral-nobility',title:'Collateral Nobility & Private Petitioners'},
   {id:'supplemental-figures',title:'Supplemental Court Figures'}
 ]);
 const AWAY_GROUPS = Object.freeze([
@@ -99,7 +99,7 @@ function groupIdFor(person,sectionId) {
   if (sectionId === 'keep-service-inner-household') return HOUSEHOLD_CIRCLE.has(id) ? 'inner-household-circle' : 'keep-service';
   if (sectionId === 'visiting-supplemental') {
     if (person.storyCardOnly) return 'supplemental-figures';
-    if (role === 'independent_frontier_reaver') return 'independent-external-figures';
+    if (role === 'independent_frontier_reaver') return 'independent-external-figures';\n    if (role === 'collateral_noble') return 'collateral-nobility';
     return 'visiting-dignitaries';
   }
   if (sectionId === 'away-in-transit-memorials') return person.presenceStatus === 'memorial' ? 'historical-memorials' : 'away-in-transit';
@@ -127,7 +127,7 @@ export function classifyCourtFigure(person = {},context = {}) {
   if (away || person.presenceStatus === 'memorial') sectionId = 'away-in-transit-memorials';
   else if (person.storyCardOnly) sectionId = 'visiting-supplemental';
   else if (id === 'eldar_garamov') sectionId = 'sovereign-seat';
-  else if (visiting || role === 'independent_frontier_reaver') sectionId = 'visiting-supplemental';
+  else if (visiting || role === 'independent_frontier_reaver' || role === 'collateral_noble') sectionId = 'visiting-supplemental';
   else if (HOUSE_IDS.has(id) || role === 'house_elder' || role === 'personal_champion'
     || ['companion_spouse','companion_advisor','companion_intrigue'].includes(role)) sectionId = 'grand-ducal-house';
   else if (samePolity && (['ruler','monarch','sovereign','emperor','king'].includes(role) || titleSuggestsRuler)) sectionId = 'sovereign-seat';

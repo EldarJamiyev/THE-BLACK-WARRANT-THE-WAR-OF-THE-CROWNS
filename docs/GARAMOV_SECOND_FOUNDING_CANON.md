@@ -89,7 +89,7 @@ The court-facing Blackthorne Keep register is exactly **40 unique named people: 
 - **Halric Sorne** is First Justiciar of the Garamov High Court; **Commander Halric Voss** is the senior Black Banner officer known as The Reluctant Veteran.
 - **Korvin Varga** administers the external Deep Reach; **Master Corvin Steelwright** is the Black Banner armoury custodian.
 
-These identities are distinct. Preserve every existing JS identifier, Story Card ID, portrait link and relationship; do not rename records to make similar names appear unique.
+These identities are distinct. Preserve every existing JS identifier, Story Card ID, portrait link and relationship; do not rename records to make similar names appear unique. Lord Corvin Garamov (`corvin_garamov`) is a separate collateral cousin and must not be conflated with Corvin Hale, Corvin Steelwright or Korvin Varga. His exact parentage remains unresolved and his age-twenty-two private crisis remains undisclosed. See [Lord Corvin Garamov Runtime Canon](./LORD_CORVIN_GARAMOV_CANON.md).
 
 ### “Kingslayer” is hostile propaganda
 

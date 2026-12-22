@@ -48,7 +48,10 @@ export const GARAMOV_RECKONING_LEDGER = Object.freeze({
 export const GARAMOV_NAME_DISAMBIGUATION = Object.freeze([
   Object.freeze({first:'Master Odran Voss',second:'Lord Chancellor Odran Vaust',distinction:'Odran Voss is the Blackthorne Ward intelligence/archive officer; Odran Vaust authenticated the Crown undertaking in the First Garamov Compact.'}),
   Object.freeze({first:'Halric Sorne',second:'Commander Halric Voss',distinction:'Sorne is First Justiciar of the Garamov High Court; Voss is the senior Black Banner officer known as The Reluctant Veteran.'}),
-  Object.freeze({first:'Korvin Varga',second:'Master Corvin Steelwright',distinction:'Varga administers the external Deep Reach; Steelwright is the Black Banner armoury custodian.'})
+  Object.freeze({first:'Korvin Varga',second:'Master Corvin Steelwright',distinction:'Varga administers the external Deep Reach; Steelwright is the Black Banner armoury custodian.'}),
+  Object.freeze({first:'Lord Corvin Garamov',second:'Master Corvin Steelwright',distinction:'Corvin Garamov is a collateral House Garamov noble; Steelwright is the Black Banner armoury custodian.'}),
+  Object.freeze({first:'Lord Corvin Garamov',second:'Master Corvin Hale',distinction:'Corvin Garamov is a collateral House Garamov noble; Hale is a Valedorn royal-house physician.'}),
+  Object.freeze({first:'Lord Corvin Garamov',second:'Korvin Varga',distinction:'Corvin Garamov is a collateral noble of House Garamov; Varga administers the external Deep Reach.'})
 ]);
 export const GARAMOV_SECOND_FOUNDING_AI_CONTEXT = [
  'BINDING GARAMOV SECOND-FOUNDING CANON — THE SECOND FOUNDING:',

@@ -1966,6 +1966,13 @@ export function selectSettlementPresence(sim, locationId) {
     // He appears at exactly one existing Outer Garam location and is never added to
     // the Keep, Black Banner, Domain-security, or canonical character rosters.
     for (const c of SUPPLEMENTAL_COGNITIVE_NPCS) {
+      if (c.id !== 'halvar_garamov') continue;    for (const c of SUPPLEMENTAL_COGNITIVE_NPCS) {
+      if (c.id === 'corvin_garamov') {
+        const liveLoc = resolveLocationId(lives[c.id]?.locationId || c.locationId);
+        if (liveLoc !== sid) continue;
+        pushLiving(c, { availability: 'available', currentActivity: 'Private Courtly Petition & Northern Political Business', homeLocationId: liveLoc, travelStatus: 'stationary' }, false, false);
+        continue;
+      }
       if (c.id !== 'halvar_garamov') continue;
       const party = (s?.parties || []).find(item => item?.id === 'halvar_unpardoned' || item?.leaderId === c.id);
       if (!party) continue;
