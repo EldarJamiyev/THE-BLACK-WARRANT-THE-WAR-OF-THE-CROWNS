@@ -23,6 +23,7 @@ import { GAZETTEER_LOCATION_FEATURES, GAZETTEER_ROUTE_NETWORKS } from '../world-
 import { MARTIAL_REGISTER_DOCUMENT } from '../martial-register.js';
 import {
   ALL_COGNITIVE_NPCS,
+  SUPPLEMENTAL_COGNITIVE_NPCS,
   VOICE_PROFILES,
   buildCharacterCognitiveIdentity,
   getAuthoritativeCharacter,
@@ -1800,6 +1801,7 @@ function formatAvailabilityBadge(life, isPlayerMoving = false) {
  * Live Settlement Presence Selector — Single Source of Truth for Court & Figures Present.
  * Unifies:
  *  - Live `characterLives` across all 138 registered cognitive NPCs (excluding deceased historical monarchs from living halls)
+ *  - Supplemental external figures at their live autonomous-party waypoints
  *  - Dynamic player position (`logistics.playerParty.locationId` / active march state)
  *  - Grandfather Vane Garamov (`vane_garamov`) at Blackthorne Keep
  *  - Resident Local Civic & Garrison Authorities (`steward_<settlementId>`) so all 120 canonical seats are inhabited
@@ -1958,6 +1960,32 @@ export function selectSettlementPresence(sim, locationId) {
           locationId: liveLoc
         });
       }
+    }
+
+    // 1b. Track Halvar's supplemental external presence from his live party waypoint.
+    // He appears at exactly one existing Outer Garam location and is never added to
+    // the Keep, Black Banner, Domain-security, or canonical character rosters.
+    for (const c of SUPPLEMENTAL_COGNITIVE_NPCS) {
+      if (c.id !== 'halvar_garamov') continue;
+      const party = (s?.parties || []).find(item => item?.id === 'halvar_unpardoned' || item?.leaderId === c.id);
+      if (!party) continue;
+      const liveLoc = resolveLocationId(party.currentNodeId || party.locationId || party.startNodeId || c.locationId);
+      if (liveLoc !== sid) continue;
+      const currentNode = sim?.graph?.getNode?.(liveLoc);
+      const nextNodeId = Array.isArray(party.route) && Number.isInteger(party.routeIndex)
+        ? party.route[party.routeIndex + 1]
+        : null;
+      const nextNode = nextNodeId ? sim?.graph?.getNode?.(nextNodeId) : null;
+      const underway = Number(party.edgeProgressKm || 0) > 0 && nextNode;
+      const activity = underway
+        ? `On the outer road from ${currentNode?.name || liveLoc} toward ${nextNode.name} with ${party.name || 'the Unpardoned'}`
+        : `On patrol at ${settlement.name} with ${party.name || 'the Unpardoned'}`;
+      pushLiving(c, {
+        availability: 'on_patrol',
+        currentActivity: activity,
+        homeLocationId: liveLoc,
+        travelStatus: 'stationary'
+      }, false, false);
     }
 
     // 2. Include Grandfather Vane Garamov cleanly at Blackthorne Keep
