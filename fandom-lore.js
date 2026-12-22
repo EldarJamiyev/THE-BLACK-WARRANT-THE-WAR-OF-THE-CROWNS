@@ -145,6 +145,10 @@ if (main && nav && !document.getElementById('garamovcodex')) {
   `;
 
   const academy = FANDOM_ARCHIVE_REGISTRIES.academy;
+  const darianAbilityNames = { bladeTechnique:'Blade technique', footwork:'Footwork', horsemanship:'Horsemanship', tacticalReading:'Tactical reading', rhetoric:'Rhetoric', rogueryKnowledge:'Roguery knowledge', practicalRoguery:'Practical roguery' };
+  const darianPotentialNames = { overall:'Overall potential', martial:'Martial potential', intelligence:'Intelligence', horsemanship:'Horsemanship', rogueryKnowledge:'Roguery knowledge' };
+  const darianAbilityRows = Object.entries(academy.darian.currentAbility).map(([key,value]) => '<li>' + esc(darianAbilityNames[key] || key) + ': ' + esc(value) + '/100</li>').join('');
+  const darianPotentialRows = Object.entries(academy.darian.potential).map(([key,value]) => '<li>' + esc(darianPotentialNames[key] || key) + ': ' + esc(value) + '/100 potential</li>').join('');
   const bannerStory = FANDOM_DOMAIN_INSTITUTIONAL_STORIES.find(item => item.id === 'black-banner-ledger');
   document.getElementById('gcPane-institutions').innerHTML = `
     <p class="gc-intro">The Domain’s institutions work because their jurisdictions are distinct. Sovereign authority, community representation, judicial independence, treasury custody, household administration, military command and professional instruction must not be collapsed into one office.</p>
@@ -162,6 +166,12 @@ if (main && nav && !document.getElementById('garamovcodex')) {
       <p><strong>Authority boundary:</strong> ${esc(academy.headmaster.commandAuthority)}</p>
       <div class="gc-facts"><b>Black Banner admission floor</b><ul><li>Every one of the twelve recognized combat skills must individually reach ${esc(academy.qualificationFloor)}/100 or higher.</li><li>There is no averaging, substitution, honorary admission or offset between disciplines.</li><li>The Academy’s opening register recognizes the existing 1,000 sworn Bannermen as qualified graduates; it does not fabricate 1,000 individual historical examinations.</li></ul></div>
     </article>
+    <div class="gc-subhead"><h3>The Academy’s three responsibilities</h3><p>It trains the Brotherhood without absorbing the Domain’s separate military and security establishments.</p></div>
+    <div class="gc-grid">
+      <article class="gc-mini"><div class="gc-meta">I · Qualification</div><h3>Train and certify</h3><p>Develop, teach and certify every candidate who seeks the Black Banner title.</p></article>
+      <article class="gc-mini"><div class="gc-meta">II · Domain instruction</div><h3>Professional service</h3><p>Teach Wardens, engineers, signals staff, military surgeons, scouts and logistics specialists without merging their establishments with the Banner.</p></article>
+      <article class="gc-mini"><div class="gc-meta">III · Institutional memory</div><h3>Preserve martial knowledge</h3><p>Maintain and improve weapon practice, physical preparation, formation discipline, mountain movement, field judgment, equipment care and recovery.</p></article>
+    </div>
     <div class="gc-subhead"><h3>The Seven Measures</h3><p>Instruction advances by demonstrated mastery, not social rank or an invented graduation date.</p></div>
     <div class="gc-grid">${academy.measures.map(item => `
       <article class="gc-mini"><div class="gc-meta">${esc(item.name)}</div><p>${esc(item.purpose)}</p></article>
@@ -174,6 +184,22 @@ if (main && nav && !document.getElementById('garamovcodex')) {
     <div class="gc-detail-list">${academy.skills.map((skill,index) => `
       <div class="gc-detail"><h4>${String(index+1).padStart(2,'0')} · ${esc(skill.name)}</h4><p>Required individual result: ${esc(academy.qualificationFloor)}/100 or higher.</p></div>
     `).join('')}</div>
+    <div class="gc-subhead"><h3>Darian Garamov — supervised family instruction</h3><p>Age ${esc(academy.darian.ageAtCampaignStart)} at Campaign Day 1 · personal instructor: Master Edran Thalen</p></div>
+    <article class="gc-story">
+      <div class="gc-era">Family instruction · not Academy recruitment</div>
+      <h3>A young student, not a sworn candidate</h3>
+      <p>Darian receives supervised instruction from Edran. The register explicitly marks him as not an Academy recruit, not a Black Banner candidate, not a member and without command authority. The Academy setting is used for careful family instruction; it does not create a new troop, a precocious officer or an exemption from age and competence limits.</p>
+      <div class="gc-facts"><b>Current recorded development profile · not adult mastery</b><ul>${darianAbilityRows}</ul></div>
+      <div class="gc-facts"><b>Potential assessments · not present ability</b><ul>${darianPotentialRows}</ul></div>
+      <p><strong>Roguery boundary:</strong> ${esc(academy.darian.rogueryBoundary)}</p>
+      <p><strong>Comparative boundary:</strong> ${esc(academy.darian.comparativeBoundary)}</p>
+      <div class="gc-facts"><b>Recorded sparring exhibition</b><ul>
+        <li>Against Garrick Vane: ${esc(academy.darian.sparringRecord.result)} by ${esc(academy.darian.sparringRecord.score)}.</li>
+        <li>${esc(academy.darian.sparringRecord.format)}; supervised by Edran Thalen.</li>
+        <li>${esc(academy.darian.sparringRecord.interpretation)}</li>
+        <li>Pre-campaign; exact calendar date unassigned. No injury, rank change or authority transfer.</li>
+      </ul></div>
+    </article>
     <div class="gc-links"><a href="${esc(sourceLink('docs/BLACKTHORNE_ACADEMY_CANON.md'))}" target="_blank" rel="noopener">Complete Academy canon ↗</a><a href="${esc(sourceLink('game/blackthorne-academy.js'))}" target="_blank" rel="noopener">Academy runtime registry ↗</a></div>
   `;
 
@@ -187,6 +213,16 @@ if (main && nav && !document.getElementById('garamovcodex')) {
       <div class="gc-metric"><strong>${deep.layers.length}</strong><span>separate strata</span></div>
     </div>
     <div class="gc-warning"><strong>Surface-map protection:</strong> 91,200 km² is the cumulative area-equivalent of five overlapping 18,240 km² strata, not a flat cavern or new surface territory. The complete topology remains unknown. Two external approaches remain compartmentalized without surface coordinates. No registered entrance lies inside the surveyed Domain. Widow’s Notch remains sealed. The underground graph is separate from the surface gazetteer and ProvinceGraph.</div>
+    <div class="gc-subhead"><h3>Origin, loss and modern recovery</h3><p>The infrastructure is ancient; the modern service is a documented restoration of fragments.</p></div>
+    <article class="gc-story">
+      <div class="gc-era">${esc(deep.origin.attribution)}</div>
+      <h3>Works older than the current Domain</h3>
+      <p>The oldest infrastructure is attributed to the Forgotten First Empire’s Elyrathi Office of Deep Works. Its recorded functions included:</p>
+      <div class="gc-facts"><ul>${deep.origin.originalFunctions.map(item => '<li>'+esc(item)+'</li>').join('')}</ul></div>
+      <p>${esc(deep.origin.postCollapse)}</p>
+      <p>${esc(deep.origin.modernRecovery)}</p>
+      <p><strong>Survey limit:</strong> ${esc(deep.origin.surveyLimit)}</p>
+    </article>
     <div class="gc-subhead"><h3>Korvin Varga — The Frost-Ledger</h3><p>${esc(deep.steward.title)} · age ${esc(deep.steward.ageAtCampaignStart)} at Campaign Day 1</p></div>
     <article class="gc-story"><h3>Stewardship, not sovereignty</h3><p>${esc(deep.steward.biography)}</p><p><strong>Public role:</strong> ${esc(deep.steward.publicStance)}</p><p><strong>Publicly established scope:</strong> ${esc(deep.steward.publicKnowledge)}</p></article>
     <div id="gcDeepReachCrossSection" class="gc-cross-section" role="img" aria-label="Diagrammatic vertical index of the five Deep Reach strata, not a surveyed route map or to-scale cross-section"></div>
