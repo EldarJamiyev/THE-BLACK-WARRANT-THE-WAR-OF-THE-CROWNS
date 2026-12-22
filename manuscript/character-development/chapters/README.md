@@ -56,7 +56,7 @@ A chapter is registered as complete only when its current file exists on main, e
 - Preserve Cassian's confidential-inquiry gate: initial secret holders are only Cassian and Severic; Eldar, Aliya, Serella, Odran and others do not gain the protected debt dossier without the verified evidence, confession or formal exposure paths specified in the runtime contract.
 - Do not assign unsupported betrayal to Aliya, Serella, Cedric, Lucien or sworn Black Banner members. Do not turn hypotheses, inferences or incomplete sources into confirmed facts.
 
-**Toğrul Garamov has both a completed viewpoint chapter** ([11,342 words](./19-togrul-garamov-the-black-thorn.md)) and a separate canon-bound reference biography at `manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md`. The biography remains a supporting reference; the viewpoint chapter is included in this register.
+**Toğrul Garamov has both a completed viewpoint chapter** ([11,213 words](./19-togrul-garamov-the-black-thorn.md)) and a separate canon-bound reference biography at `manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md`. The biography remains a supporting reference; the viewpoint chapter is included in this register.
 
 ## Serella Garamov — second full-length chapter
 

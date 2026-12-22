@@ -360,12 +360,12 @@ test('Dynasty drawer renders live Two Hearths and Darian gameplay controls throu
 });
 
 
-test('Bitterglass Custody Warden remains subordinate and concealed in Harrow’s retinue, with Elira-transfer involvement unresolved', () => {
+test('Bitterglass Custody Warden remains subordinate, directly linked to Elira’s final transfer and concealed in Harrow’s retinue', () => {
   const warden = GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.find(item => item.name === 'Kellen Draust');
   assert.ok(warden, 'the Day-1 Bitterglass Custody Warden must remain in the two-person Rimegard ledger');
   assert.match(warden.status, /concealed within Bastian Harrow’s Rimegard retinue/);
   assert.match(warden.status, /subordinate former warden/);
-  assert.match(warden.status, /additional acts, knowledge, involvement in Elira’s transfer, and testimony remain unestablished/);
-  assert.doesNotMatch(warden.status, /directly tied|witness|target/i,'Kellen’s involvement and testimony remain unestablished');
+  assert.match(warden.status, /Elira’s final custody transfer/);
+  assert.match(warden.status, /concrete witness\/target linking Harrow to her death/);
   assert.doesNotMatch(warden.status, /commander|command authority/i, 'Harrow remains the command figure');
 });

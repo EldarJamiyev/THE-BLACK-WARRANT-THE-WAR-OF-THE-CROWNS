@@ -41,7 +41,7 @@ test("completed character chapters are registered, single-viewpoint and at least
 
   const expected = [
     ["01-aliya-the-rose-against-the-black-stone.md", "Aliya Jamiyeva", 10029],
-    ["02-serella-the-keeper-of-the-register.md", "Serella Garamov", 14231],
+    ["02-serella-the-keeper-of-the-register.md", "Serella Garamov", 14594],
     ["03-eldar-the-weight-of-the-black-stone.md", "Eldar Garamov", 16569],
     ["04-cassian-the-price-of-a-secret.md", "Cassian Garamov", 15724],
     ["04-eldar-the-measure-of-what-remains.md", "Eldar Garamov", 11433],
@@ -60,7 +60,7 @@ test("completed character chapters are registered, single-viewpoint and at least
     ["16-hadrik-stonehand-the-honest-weight-of-iron.md", "Hadrik Stonehand", 16379],
     ["17-king-rovan-iii-the-crown-and-the-watch.md", "King Rovan III", 17313],
     ["18-roderic-vael-the-measure-of-central-order.md", "Duke Roderic Vael", 17579],
-    ["19-togrul-garamov-the-black-thorn.md", "Toğrul Garamov", 11342],
+    ["19-togrul-garamov-the-black-thorn.md", "Toğrul Garamov", 11213],
     ["20-veyra-sorn-the-ashen-voice.md", "Veyra Sorn", 10578],
     ["21-maerwynn-solmere-the-silence-in-the-seal.md", "Maerwynn Solmere", 12223],
     ["22-harlan-wycliffe-the-weight-behind-the-load.md", "Harlan Wycliffe", 11141],
@@ -74,5 +74,5 @@ test("completed character chapters are registered, single-viewpoint and at least
     assert.equal(chapters.get(file).words, words);
   }
 
-  assert.equal(result.chapters.reduce((sum, chapter) => sum + chapter.words, 0), 353765);
+  assert.equal(result.chapters.reduce((sum, chapter) => sum + chapter.words, 0), 353999);
 });

@@ -1692,7 +1692,7 @@ test('32. Complete Book I Integration (19 Entries: 18 Numbered Chapters + 1 Inte
   assert.equal(CHRONICLE_BOOK_CHAPTERS[11].number, 11.5);
   assert.equal(CHRONICLE_BOOK_CHAPTERS[12].number, 12);
   assert.equal(stats.parts, 6);
-  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 26); // includes the six newly registered Garamov founding, occupation and family-history milestones
+  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 27); // includes the seven newly registered Garamov founding, occupation and family-history milestones
   for (const id of ['ms_two_queens_under_one_roof', 'ms_unbent_lion_account', 'ms_frostgate_armed_peace', 'ms_road_without_consent']) {
     assert.ok(HISTORICAL_MILESTONES_CODEX.some(milestone => milestone.id === id), `Missing historical milestone ${id}`);
   }
