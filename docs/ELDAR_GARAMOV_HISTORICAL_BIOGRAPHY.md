@@ -178,7 +178,7 @@ This episode belongs to the final search for Elira in Bitterglass custody and is
 
 The first independent operational command came when Eldar was eighteen. A winter blizzard tore the timber snow-gallery from the upper shoulder of the Rimegate Road. Forty-two Ironvein miners and winter travellers were trapped in an exposed, ice-choked gorge above Gatewatch. The operation was not a ceremonial test. People were isolated in a place where the weather was closing the route.
 
-Roderan had been publicly executed by King Arveth II when Eldar was fifteen, and Elira remained in Crown custody. At eighteen Eldar led Frostgate Relief as an independent resistance commander with thirty mounted escorts and pack-mules carrying dry charcoal, wool blankets and salt-meat. His mission was to bring back living people, not to perform a feat for a dead father's approval.
+Roderan had been publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was fifteen, and Elira remained in Crown custody. At eighteen Eldar led Frostgate Relief as an independent resistance commander with thirty mounted escorts and pack-mules carrying dry charcoal, wool blankets and salt-meat. His mission was to bring back living people, not to perform a feat for a dead father's approval.
 
 Eldar's first task was to reach the stranded group. He led the column through wind that cut ice across the mules' eyes and reached the trapped people near dusk on the second day. The miners and travellers were sheltering beneath overturned ore-sledges; some were already frostbitten. Eldar read the western sky and judged that a heavier snow-bank was moving off Blackfang Ridge. The gorge behind them would become impassable if they delayed until daylight.
 
@@ -494,7 +494,7 @@ That is the boundary between history and play. The biography ends with the world
 
 | Person | Established relationship and influence | Continuity boundary |
 |---|---|---|
-| Roderan Garamov | Father; common-born officer who rose to Lord Marshal of the Frost-Vanguard; taught frontier inspection, fortifications and practical sovereignty. | Publicly executed by King Arveth II when Eldar was fifteen; Eldar witnessed the execution. |
+| Roderan Garamov | Father; common-born officer who rose to Lord Marshal of the Frost-Vanguard; taught frontier inspection, fortifications and practical sovereignty. | Publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was fifteen; Eldar witnessed the execution. |
 | Elira Garamov | Mother; common-born field-medical and records worker who taught petitions, household law, accounts and civil responsibility. | Seized into Crown custody when Eldar was fifteen; killed by remaining Arveth loyalists during a Bitterglass transfer at twenty-seven, ordered by Bastian Harrow. |
 | Serella Garamov | Elder sister, four years older; later Keeper of the Dynastic Register and Regency Council chair. | Not an unnamed betrayer; her childhood bond needs additional scene-level source material. |
 | Cassian Garamov | Cousin; attentive to foreign merchant discourse. | Later compromised by Master Severic Nhal and the Veiled Court; not automatically responsible for adolescent betrayals. |
