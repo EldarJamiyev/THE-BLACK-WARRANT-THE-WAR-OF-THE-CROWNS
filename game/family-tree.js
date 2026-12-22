@@ -238,7 +238,7 @@ export function buildFamilyTreeModel(simOrState) {
       x: 716,
       y: 222,
       alive: true,
-      ageLabel: 'Age 31',
+      ageLabel: 'Age 36',
       roleTag: 'Presumptive Heir',
       art: resolveArt('serella_garamov', ART_ASSETS.characters.serella),
       monogram: 'SG',
