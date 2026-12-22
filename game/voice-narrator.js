@@ -188,6 +188,31 @@ class CloudVoiceNarrator {
       }
     });
     this.playSeq = 0;
+    this._cachedVoices = [];
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      const refreshVoices = () => {
+        try {
+          const list = window.speechSynthesis.getVoices() || [];
+          if (list.length > 0) this._cachedVoices = list;
+        } catch {}
+      };
+      refreshVoices();
+      try {
+        window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
+      } catch {}
+    }
+  }
+
+  _canUseServerTts() {
+    if (typeof window === 'undefined' || typeof fetch !== 'function') return false;
+    const proto = window.location?.protocol || '';
+    if (proto !== 'http:' && proto !== 'https:') return false;
+    const host = (window.location?.hostname || '').toLowerCase();
+    if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]') {
+      return true;
+    }
+    const bwToken = (typeof document !== 'undefined' && document.querySelector('meta[name="bw-token"]')?.getAttribute('content')) || '';
+    return Boolean(bwToken);
   }
 
   subscribe(fn) {
@@ -219,9 +244,7 @@ class CloudVoiceNarrator {
   }
 
   async probeTtsStatus() {
-    if (typeof window === 'undefined' || typeof fetch !== 'function') return null;
-    const host = window.location?.hostname || '';
-    if (host !== 'localhost' && host !== '127.0.0.1') {
+    if (!this._canUseServerTts()) {
       this.serverTtsInfo = { ready: false, activeProvider: 'browser' };
       return this.serverTtsInfo;
     }
@@ -253,9 +276,7 @@ class CloudVoiceNarrator {
   async fetchSegmentBlobUrl(seg, signal) {
     const cfg = getVoiceSettings();
     if (cfg.provider === 'browser') return null;
-    if (typeof window === 'undefined' || typeof fetch !== 'function') return null;
-    const host = window.location?.hostname || '';
-    if (host !== 'localhost' && host !== '127.0.0.1') return null;
+    if (!this._canUseServerTts()) return null;
     if (this._serverTtsBackoffUntil && Date.now() < this._serverTtsBackoffUntil) return null;
     if (this.serverTtsInfo === null) await this.probeTtsStatus();
     if (this.serverTtsInfo?.activeProvider === 'browser' && !cfg.baseUrl && !cfg.apiKey) return null;
@@ -406,13 +427,23 @@ class CloudVoiceNarrator {
           resolve(ok);
         };
         audio.registerExternalVoice?.(el, () => {
+          this.playSeq++;
+          this.queue = [];
+          this.isSpeaking = false;
+          this.isPaused = false;
           try {
             el.pause();
             el.currentTime = 0;
           } catch {}
           if (this.currentAudio === el) this.currentAudio = null;
           settled = true;
+          this.notify();
           resolve(true);
+        }, (vol, muted) => {
+          try {
+            el.muted = Boolean(muted);
+            el.volume = Math.max(0, Math.min(1, Number(vol) || 0));
+          } catch {}
         });
         el.__resolveNext = () => done(true);
         el.addEventListener('ended', () => done(true), { once: true });
@@ -432,7 +463,8 @@ class CloudVoiceNarrator {
         try {
           window.speechSynthesis.cancel();
           const utt = new SpeechSynthesisUtterance(seg.text);
-          const voices = window.speechSynthesis.getVoices() || [];
+          const rawVoices = window.speechSynthesis.getVoices() || [];
+          const voices = rawVoices.length > 0 ? rawVoices : (this._cachedVoices || []);
           attachTimbreToUtterance(utt, { id: seg.characterId, gender: seg.gender, pitchHz: seg.pitchHz }, voices);
           this.activeVoice = utt.voice?.name ? utt.voice.name.split(' ')[0] : '';
           this.notify();
@@ -448,9 +480,14 @@ class CloudVoiceNarrator {
             resolve();
           };
           audio.registerExternalVoice?.(utt, () => {
+            this.playSeq++;
+            this.queue = [];
+            this.isSpeaking = false;
+            this.isPaused = false;
             if (timer) clearTimeout(timer);
             try { window.speechSynthesis.cancel(); } catch {}
             settled = true;
+            this.notify();
             resolve();
           });
           timer = setTimeout(finish, Math.min(20000, Math.max(2500, seg.text.length * 85)));

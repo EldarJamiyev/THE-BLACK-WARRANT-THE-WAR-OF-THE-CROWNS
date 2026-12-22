@@ -128,7 +128,7 @@ export function buildFirewallSystemGuardrails(packet = {}) {
   const cassianKnown = canSpeakerKnowCassianSecret(packet);
   const lines = [
     `PROTAGONIST CANON (NON-NEGOTIABLE): ${ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT}`,
-    'CANON GUARDRAILS: Aurevannis is the Ashen Empire capital (never Ashenspire). Eldar Garamov is the sovereign Grand Duke of the 18,240 km2 Garamov Domain inside Garam (closed 565 km frontier, 1,000 sworn Black Banner, 200 active central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. The Deep Reach is a lawful subsurface engineering and logistics service under Eldar and Korvin Varga, never a criminal syndicate.',
+    'CANON GUARDRAILS: Aurevannis is the sole canonical capital of the Ashen Empire. Eldar Garamov is the sovereign Grand Duke of the 18,240 km2 Garamov Domain inside Garam (closed 565 km frontier, 1,000 sworn Black Banner, 200 active central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. The Deep Reach is a lawful subsurface engineering and logistics service under Eldar and Korvin Varga, never a criminal syndicate.',
     cassianKnown
       ? 'SECRECY BOUNDARY: You have direct awareness or presented evidence regarding Lord Cassian / Veiled Court activity; answer strictly within your character motive and proven evidence.'
       : 'SECRECY BOUNDARY: Do NOT mention or speculate about any secret Veiled Court collusion by Lord Cassian; you have zero verified knowledge of any such conspiracy.',

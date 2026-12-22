@@ -1,6 +1,6 @@
 ---
 name: create-game-assets
-description: Pure-2D game art, WebP/PNG sprite manifests, and protection of 238 original artworks.
+description: Hybrid 2D/3D game art, WebP/PNG sprite manifests, and protection of 240 original artworks.
 ---
 
 # Create Game Assets

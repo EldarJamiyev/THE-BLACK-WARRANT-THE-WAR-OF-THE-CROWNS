@@ -740,6 +740,7 @@ export class MultiChannelAudioEngine {
     this.buses = null;
     this.muted = false;
     this.isDucked = false;
+    this._duckCount = 0;
     this.duckTimer = null;
     this.volumes = { ...DEFAULT_AUDIO_VOLUMES };
     this.soundscapePreset = 'wind-and-lute';
@@ -764,6 +765,7 @@ export class MultiChannelAudioEngine {
     this.activeVoiceEl = null;
     this.activeFormantVoices = new Set();
     this.externalVoiceOwners = new Map();
+    this.externalVoiceVolumeSyncs = new Map();
     this.activeSfxElements = new Set();
     this.sfxLastPlayedAt = new Map();
     this.lastClickAt = 0;
@@ -835,6 +837,25 @@ export class MultiChannelAudioEngine {
       this.activeVoiceEl.muted = this.muted;
       this.activeVoiceEl.volume = Math.max(0, Math.min(1, (this.muted ? 0 : this.volumes.master) * this.volumes.voice));
     }
+    if (this.activeAmbienceEl) {
+      this.activeAmbienceEl.muted = this.muted;
+      this.activeAmbienceEl.volume = Math.max(0, Math.min(1, (this.muted ? 0 : this.volumes.master) * this.volumes.ambience * duckMult));
+    }
+    if (this.activeSfxElements?.size > 0) {
+      const sfxVol = Math.max(0, Math.min(1, (this.muted ? 0 : this.volumes.master) * this.volumes.sfx));
+      for (const sfxEl of this.activeSfxElements) {
+        try {
+          sfxEl.muted = this.muted;
+          sfxEl.volume = sfxVol;
+        } catch {}
+      }
+    }
+    if (this.externalVoiceVolumeSyncs?.size > 0) {
+      const voiceVol = Math.max(0, Math.min(1, (this.muted ? 0 : this.volumes.master) * this.volumes.voice));
+      for (const syncFn of this.externalVoiceVolumeSyncs.values()) {
+        try { syncFn(voiceVol, this.muted); } catch {}
+      }
+    }
     if (!this.ctx || !this.buses) return;
     const now = this.ctx.currentTime;
     const rampTime = this.isDucked ? 0.14 : 0.35;
@@ -862,30 +883,43 @@ export class MultiChannelAudioEngine {
     return this.interiorAcousticMode;
   }
 
-  duckUnderVoice(active, autoReleaseMs = 4500) {
+  duckUnderVoice(active, autoReleaseMs = 4500, { forceReset = false } = {}) {
     if (this.duckTimer) {
       clearTimeout(this.duckTimer);
       this.duckTimer = null;
     }
-    this.isDucked = Boolean(active);
+    if (forceReset) {
+      this._duckCount = active ? 1 : 0;
+    } else if (active) {
+      this._duckCount = Math.max(0, this._duckCount) + 1;
+    } else {
+      this._duckCount = Math.max(0, this._duckCount - 1);
+    }
+    this.isDucked = this._duckCount > 0;
     this.syncBusGains();
     if (this.isDucked && autoReleaseMs > 0) {
       this.duckTimer = setTimeout(() => {
+        this._duckCount = 0;
         this.isDucked = false;
+        this.duckTimer = null;
         this.syncBusGains();
       }, autoReleaseMs);
     }
   }
 
-  registerExternalVoice(token, stopFn) {
+  registerExternalVoice(token, stopFn, syncVolumeFn = null) {
     if (token && typeof stopFn === 'function') {
       this.externalVoiceOwners.set(token, stopFn);
+      if (typeof syncVolumeFn === 'function') {
+        this.externalVoiceVolumeSyncs.set(token, syncVolumeFn);
+      }
     }
   }
 
   unregisterExternalVoice(token) {
     if (token) {
       this.externalVoiceOwners.delete(token);
+      this.externalVoiceVolumeSyncs.delete(token);
     }
   }
 
@@ -893,6 +927,7 @@ export class MultiChannelAudioEngine {
     if (this.externalVoiceOwners.size > 0) {
       const owners = [...this.externalVoiceOwners.values()];
       this.externalVoiceOwners.clear();
+      this.externalVoiceVolumeSyncs.clear();
       for (const stopFn of owners) {
         try { stopFn(); } catch {}
       }
@@ -919,7 +954,7 @@ export class MultiChannelAudioEngine {
       try { window.speechSynthesis.cancel(); } catch {}
     }
     if (resetDuck) {
-      this.duckUnderVoice(false, 0);
+      this.duckUnderVoice(false, 0, { forceReset: true });
     }
   }
 

@@ -1022,7 +1022,7 @@ test('24. 120-Node Geography Tactical Sync, Mastery Stat Modifiers, Infirmary Re
     enemyLosses: 140,
     ransomValueSM: 700
   });
-  assert.equal(sim.state.logistics.blackBanner.mobilizedStrength, preMen - 10, 'Fatalities deduct cleanly from active Banner');
+  assert.equal(sim.state.logistics.blackBanner.mobilizedStrength, preMen - 40, 'Fatalities and infirmary wounded deduct cleanly from active Banner line');
   assert.equal(sim.state.logistics.blackBanner.wounded, 30, 'Recoverable wounded placed in infirmary');
   assert.equal(sim.state.economy.treasurySM, preGold + 700, 'Ransom silver credited to treasury');
   assert.equal(sim.state.meta.battlesWon, 1);
@@ -2366,7 +2366,7 @@ test('38. Sprint 4 Legacy Sprint 3 Save Migration -> Tick -> Serialize -> Deseri
   migratedSim.importSnapshot(JSON.stringify(legacyObj));
 
   assert.equal(migratedSim.state.meta.schemaVersion, SAVE_SCHEMA_VERSION);
-  assert.equal(migratedSim.state.meta.version, '4.0.0');
+  assert.equal(migratedSim.state.meta.version, '5.0.0');
   assert.equal(migratedSim.state.meta.migratedFromVersion, 3);
   assert.ok(migratedSim.state.livingRealm && migratedSim.state.livingRealm.tradeRoutes.length === 6);
   assert.equal(migratedSim.validateInvariants().ok, true);
@@ -8997,10 +8997,12 @@ test('168. Autonomous 13-Polity Strategic Utility AI: Real State-Driven Decision
     '13-polity Utility AI must be 100% deterministic under identical seed'
   );
 
-  // 3. Every single one of the 13 polities executed at least one real structured action with state changes
+  // 3. Every single one of the 12 autonomous non-player polities executed at least one real structured action (player garamov_domain is never AI-mutated)
+  const aiPolities = POLITIES.filter(p => p.id !== 'garamov_domain');
   const actedPolities = new Set(simA.state.politics.polityActionLog.map(e => e.polityId));
-  assert.equal(actedPolities.size, POLITIES.length, `Expected all 13 polities to execute strategic actions, got ${actedPolities.size}`);
-  for (const pol of POLITIES) {
+  assert.equal(actedPolities.size, aiPolities.length, `Expected all ${aiPolities.length} autonomous AI polities to execute strategic actions, got ${actedPolities.size}`);
+  assert.equal(actedPolities.has('garamov_domain'), false, 'Player polity garamov_domain must never be autonomously mutated by AI director');
+  for (const pol of aiPolities) {
     const p = simA.state.politics.factionPostures[pol.id];
     assert.ok(p && p.actionCount >= 1 && p.activeActionId, `Polity ${pol.id} must have activeActionId and actionCount >= 1`);
   }

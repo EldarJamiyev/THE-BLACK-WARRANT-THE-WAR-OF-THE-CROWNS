@@ -13,5 +13,5 @@ Execute automatically on every non-trivial task without waiting for user prompti
 4. **Verify & Self-Heal:** Run `npm run lint` and `npm test` (plus `npm run build` for canon/HTML/Atlas/Story Cards, or `npm run release:check` for releases). If anything fails, trace root cause via `systematic-debugging-tdd` and fix cleanly.
 5. **Pre-Commit Safety & GitHub Auto-Sync:**
    - Run `git status -s` and `git diff --stat`; verify `.env` is ignored and zero secret prefixes (`hf_`, `sk_`, `sk-or-`, `gsk_`, `fal_sk_`, `r8_`, `pixl_`, `AIza`, `AQ.`) appear in staged diffs.
-   - Confirm none of the 238 original JPG/JPEG artworks in `assets/art/` were deleted or overwritten.
+   - Confirm none of the 240 original JPG/JPEG artworks in `assets/art/` were deleted or overwritten.
    - Commit with a Conventional Commit prefix (`feat:`, `fix:`, `chore:`, `docs:`, `art:`, `test:`) and push to `origin main`.

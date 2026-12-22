@@ -19,7 +19,8 @@ All skills are **strictly advisory and subordinate** to `AGENTS.md` invariants, 
 - Simulation tests: `npm test`
 - Full canon + test build: `npm run build`
 - Bake 2D textures/sprites: `node scripts/bake-2d-assets.mjs`
-- Generate cloud AI 3D base mesh: `npm run gen:3d -- --image <path> --out <raw.glb>`
+- Generate free-first local/CC0/Sketchfab 3D base mesh: `npm run gen:3d` (never invoke legacy paid cloud script by default)
+- Fetch Poly Haven CC0 8K models & PBR textures: `npm run fetch:cc0-assets` / `npm run fetch:pbr`
 - Run sequential 8K Blender 5.3 bake + QA: `npm run bake:8k -- --input <raw.glb> --output <out.glb> --type hero`
 - Verify 3D asset QA manifests: `npm run verify:3d`
 - Bake voices/SFX/ambience: `node scripts/bake-audio.mjs`

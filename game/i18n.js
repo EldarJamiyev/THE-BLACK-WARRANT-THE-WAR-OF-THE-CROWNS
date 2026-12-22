@@ -134,7 +134,7 @@ export function formatCanonicalNumber(value, fractionDigits = 0) {
 export function formatNumber(value, opts = {}) {
   const num = Number(value);
   if (!Number.isFinite(num)) return '0';
-  const fmtLocale = (activeLocale === 'pseudo' || activeLocale === 'pseudo-rtl') ? 'en-US' : 'en-US';
+  const fmtLocale = activeLocale === 'tr' ? 'tr-TR' : 'en-US';
   return new Intl.NumberFormat(fmtLocale, opts).format(num);
 }
 

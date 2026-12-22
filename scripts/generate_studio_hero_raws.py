@@ -486,11 +486,16 @@ def build_watch_brazier_heather_raw():
 
 
 if __name__ == "__main__":
-    build_blackthorne_keep_raw()
-    build_widows_notch_raw()
-    build_black_pine_raw()
-    build_basalt_pillar_raw()
-    build_frontier_cairn_raw()
-    build_watch_brazier_heather_raw()
-    clear_scene()
-    print("ALL_6_RAW_GLBS_READY")
+    from universal_8k_pipeline import acquire_sequential_lock, release_sequential_lock
+    acquire_sequential_lock()
+    try:
+        build_blackthorne_keep_raw()
+        build_widows_notch_raw()
+        build_black_pine_raw()
+        build_basalt_pillar_raw()
+        build_frontier_cairn_raw()
+        build_watch_brazier_heather_raw()
+        clear_scene()
+        print("ALL_6_RAW_GLBS_READY")
+    finally:
+        release_sequential_lock()

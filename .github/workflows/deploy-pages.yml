@@ -27,12 +27,13 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Run zero-dependency lint & release preflight
+      - name: Run zero-dependency lint, 3D QA & release preflight
         run: |
           npm run lint
+          npm run verify:3d
           npm run release:check
 
-      - name: Build zero-terminal static web distribution
+      - name: Build zero-terminal static web distribution & verify PWA precache
         run: npm run package:static
 
       - name: Upload Pages artifact

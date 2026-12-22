@@ -1,6 +1,6 @@
 ---
 name: save-systems
-description: Atomic IndexedDB/localStorage saves, schema v4 migrations, payload digests, and export.
+description: Atomic IndexedDB/localStorage saves, schema v5 migrations, payload digests, and export.
 ---
 
 # Save systems

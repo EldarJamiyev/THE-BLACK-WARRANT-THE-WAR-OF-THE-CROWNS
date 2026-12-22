@@ -48,6 +48,8 @@ export const EN_MESSAGES = Object.freeze({
   'ui.drawer.intrigue': 'Intelligence & Roguery',
   'ui.drawer.military': 'Black Banner & Logistics',
   'ui.drawer.chronicle': 'Chronicle & Decrees',
+  'ui.drawer.underworld': 'The Deep Reach (5 Strata)',
+  'ui.drawer.frontier': 'Blackfrost & Frontier',
   'ui.drawer.close': 'Close',
 
   // Bottom Command Dock
@@ -129,6 +131,13 @@ export const EN_MESSAGES = Object.freeze({
   'ui.treaty.draft': 'Draft Multi-Clause Treaty',
   'ui.timelapse.open': 'Historical Map Timelapse',
   'ui.annals.export': 'Export Sovereign Annals Book',
+
+  // Sovereign Seat, Diorama & Showcase
+  'ui.seat.command_chamber': 'Sovereign Seat',
+  'ui.seat.atlas_return': 'Realm Atlas',
+  'ui.seat.living_grounds': 'Living Grounds (L5)',
+  'ui.seat.diorama_3d': '3D Keep Diorama',
+  'ui.showcase.enter': 'Enter Blackthorne',
 
   // Tooltips & Ledger Math
   'ui.tooltip.daily_net': 'Net Daily Flow: {value}',

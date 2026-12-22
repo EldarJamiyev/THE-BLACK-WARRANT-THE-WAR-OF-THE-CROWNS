@@ -47,6 +47,8 @@ export const TR_MESSAGES = Object.freeze({
   'ui.drawer.intrigue': 'İstihbarat ve Şifreler',
   'ui.drawer.military': 'Kara Sancak ve İkmal',
   'ui.drawer.chronicle': 'Vekayiname ve Fermanlar',
+  'ui.drawer.underworld': 'Derin Ulaşım (5 Katman)',
+  'ui.drawer.frontier': 'Kara Ayaz ve Sınır',
   'ui.drawer.close': 'Kapat',
 
   // Bottom Command Dock
@@ -54,7 +56,7 @@ export const TR_MESSAGES = Object.freeze({
   'ui.dock.inventory': '3 Kıyafet',
   'ui.dock.military': 'Kara Sancak',
   'ui.dock.chronicle': 'Vekayiname',
-  'ui.dock.encyclopedia': '1,000 Kart ve Sanat',
+  'ui.dock.encyclopedia': '1,025 Kart ve Sanat',
   'ui.dock.diplomacy': 'Seçmenler',
   'ui.dock.camp': 'Ordugâh',
   'ui.dock.saves': 'Kayıt / Dışa Aktar',
@@ -128,6 +130,13 @@ export const TR_MESSAGES = Object.freeze({
   'ui.treaty.draft': 'Çok Maddeli Antlaşma Tasarla',
   'ui.timelapse.open': 'Tarihsel Harita Zaman Akışı',
   'ui.annals.export': 'Hükümdar Vekayinamesini Dışa Aktar',
+
+  // Sovereign Seat, Diorama & Showcase
+  'ui.seat.command_chamber': 'Hükümdar Makamı',
+  'ui.seat.atlas_return': 'Diyar Atlası',
+  'ui.seat.living_grounds': 'Kale Avlusu (L5)',
+  'ui.seat.diorama_3d': '3B Kale Maketi',
+  'ui.showcase.enter': 'Karaçalı’ya Gir',
 
   // Tooltips & Ledger Math
   'ui.tooltip.daily_net': 'Günlük Net Akış: {value}',

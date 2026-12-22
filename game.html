@@ -271,13 +271,13 @@
           </div>
 
           <div class="action-row" style="margin-top:0" data-outliner-pane="lenses">
-            <button type="button" id="btnWarRoomPen" class="cmd-btn">War-Room Pen</button>
-            <button type="button" id="btnClearPen" class="cmd-btn">Clear Ink</button>
-            <button type="button" id="btnPngExport" class="cmd-btn">PNG Snapshot</button>
+            <button type="button" id="btnWarRoomPen" class="cmd-btn" data-i18n="ui.lens.war_room_pen">War-Room Pen</button>
+            <button type="button" id="btnClearPen" class="cmd-btn" data-i18n="ui.lens.clear_ink">Clear Ink</button>
+            <button type="button" id="btnPngExport" class="cmd-btn" data-i18n="ui.lens.png_snapshot">PNG Snapshot</button>
           </div>
 
           <div data-outliner-pane="inspect">
-            <span class="title-field-label" style="margin-bottom:4px">Live Timers & Couriers</span>
+            <span class="title-field-label" style="margin-bottom:4px" data-i18n="ui.outliner.timers">Live Timers & Couriers</span>
             <div id="outlinerTimers" class="timer-list"></div>
           </div>
         </div>
@@ -366,18 +366,18 @@
 
   <!-- Pure-2D Top-Down Tactical War-Table Backdrop -->
   <div id="battleModalBackdrop" class="modal-backdrop">
-    <div class="battle-shell artisan-battle-table artisan-oak-frame" role="dialog" aria-label="Pure-2D Tactical War-Table">
+    <div class="battle-shell artisan-battle-table artisan-oak-frame" role="dialog" aria-modal="true" aria-label="Pure-2D Tactical War-Table">
       <div class="battle-topbar artisan-battle-topbar">
         <div>
           <strong id="battleScenarioTitle" style="font-family:var(--font-display);font-size:16px;color:var(--gold-bright)">Blackfen Causeway</strong>
           <small id="battleScenarioSub" style="display:block;color:var(--ink-muted);font-size:12px">Pure-2D Top-Down War-Table (1600 × 1000)</small>
         </div>
         <div class="action-row" style="margin:0">
-          <button type="button" id="btnBattleStart" class="cmd-btn gold">Start Engagement</button>
+          <button type="button" id="btnBattleStart" class="cmd-btn gold" data-i18n="ui.battle.start">Start Engagement</button>
           <button type="button" id="btnBattleSpeed" class="cmd-btn" title="Cycle Tactical Simulation Speed">Speed: 1×</button>
-          <button type="button" id="btnBattleNato" class="cmd-btn">Counters: Heraldic</button>
-          <button type="button" id="btnBattleRadar" class="cmd-btn">Radar [Backspace]</button>
-          <button type="button" id="btnBattleExit" class="cmd-btn danger">Return to Map [Esc]</button>
+          <button type="button" id="btnBattleNato" class="cmd-btn" data-i18n="ui.battle.counters_heraldic">Counters: Heraldic</button>
+          <button type="button" id="btnBattleRadar" class="cmd-btn" data-i18n="ui.battle.radar">Radar [Backspace]</button>
+          <button type="button" id="btnBattleExit" class="cmd-btn danger" data-i18n="ui.battle.exit">Return to Map [Esc]</button>
         </div>
       </div>
 
@@ -399,15 +399,15 @@
         <div class="artisan-cmd-group">
           <span class="artisan-cmd-group-label">Tactical Orders</span>
           <div class="action-row" style="margin:0">
-            <button type="button" class="cmd-btn" data-battle-order="F1">F1 Hold</button>
-            <button type="button" class="cmd-btn" data-battle-order="F2">F2 Follow</button>
-            <button type="button" class="cmd-btn gold" data-battle-order="F3">F3 Charge</button>
-            <button type="button" class="cmd-btn" data-battle-order="F4">F4 Fall Back</button>
-            <button type="button" class="cmd-btn" data-battle-order="F5">F5 Shieldwall</button>
-            <button type="button" class="cmd-btn" data-battle-order="F6">F6 Loose</button>
-            <button type="button" class="cmd-btn" data-battle-order="F7">F7 Square</button>
-            <button type="button" class="cmd-btn" data-battle-order="F8">F8 Fire</button>
-            <button type="button" class="cmd-btn" data-battle-order="F9">F9 Hold Fire</button>
+            <button type="button" class="cmd-btn" data-battle-order="F1" data-i18n="ui.battle.order_hold">F1 Hold</button>
+            <button type="button" class="cmd-btn" data-battle-order="F2" data-i18n="ui.battle.order_follow">F2 Follow</button>
+            <button type="button" class="cmd-btn gold" data-battle-order="F3" data-i18n="ui.battle.order_charge">F3 Charge</button>
+            <button type="button" class="cmd-btn" data-battle-order="F4" data-i18n="ui.battle.order_fallback">F4 Fall Back</button>
+            <button type="button" class="cmd-btn" data-battle-order="F5" data-i18n="ui.battle.order_shieldwall">F5 Shieldwall</button>
+            <button type="button" class="cmd-btn" data-battle-order="F6" data-i18n="ui.battle.order_loose">F6 Loose</button>
+            <button type="button" class="cmd-btn" data-battle-order="F7" data-i18n="ui.battle.order_square">F7 Square</button>
+            <button type="button" class="cmd-btn" data-battle-order="F8" data-i18n="ui.battle.order_fire">F8 Fire</button>
+            <button type="button" class="cmd-btn" data-battle-order="F9" data-i18n="ui.battle.order_holdfire">F9 Hold Fire</button>
           </div>
         </div>
         <div class="artisan-cmd-group">
@@ -436,7 +436,7 @@
 
   <!-- Focused Pause Modal -->
   <div id="pauseModal" class="modal-backdrop">
-    <div class="pause-card" role="dialog" aria-label="Campaign Paused" data-bw-id="pause-modal">
+    <div class="pause-card" role="dialog" aria-modal="true" aria-label="Campaign Paused" data-bw-id="pause-modal">
       <h2 data-i18n="ui.menu.pause_title">Campaign Paused</h2>
       <div class="pause-stats">
         <div class="pause-stat-tile"><small>Day</small><strong id="pauseDays">1</strong></div>

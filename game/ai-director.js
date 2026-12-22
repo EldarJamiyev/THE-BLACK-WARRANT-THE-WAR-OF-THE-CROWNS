@@ -72,6 +72,7 @@ export function createInitialAutonomousParties(graph, martialRegisterState = nul
       startNodeId: 'valedorn_city',
       targetNodeId: 'frostgate',
       hasDomainPermit: true, // Authorized to reach Frostgate Outer Hall ONLY
+      keepAfterArrival: true,
       payload: {
         type: 'great_gathering_summons',
         title: 'Sealed Dispatch at Frostgate Outer Hall: Death of King Aldric III',

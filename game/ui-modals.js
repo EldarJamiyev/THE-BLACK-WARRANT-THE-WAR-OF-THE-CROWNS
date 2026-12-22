@@ -695,7 +695,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
   });
 
   return `
-    <div class="dialogue-stage artisan-parley-stage artisan-oak-frame" data-mobile-tab="${esc(mobileParleyTab)}" role="dialog" aria-label="Parley with ${esc(character.name)}">
+    <div class="dialogue-stage artisan-parley-stage artisan-oak-frame" data-mobile-tab="${esc(mobileParleyTab)}" role="dialog" aria-modal="true" aria-label="Parley with ${esc(character.name)}">
       <div class="parley-mobile-tabs" role="tablist" aria-label="Parley panes">
         <button type="button" class="cmd-btn ${mobileParleyTab === 'chat' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="chat">Dialogue</button>
         <button type="button" class="cmd-btn ${mobileParleyTab === 'dossier' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="dossier">7-Axis Dossier</button>
@@ -1108,7 +1108,7 @@ export function renderWarCouncilHTML(councilData = null, isLoading = false, sim 
   const arbitration = councilData?.arbitration || null;
   const cmdView = sim?.state ? buildWarCouncilCommandView(sim.state) : null;
   return `
-    <div class="settlement-hub" role="dialog" aria-label="Blackthorne War Council Roundtable" style="max-width:1040px" data-testid="war-council-modal">
+    <div class="settlement-hub" role="dialog" aria-modal="true" aria-label="Blackthorne War Council Roundtable" style="max-width:1040px" data-testid="war-council-modal">
       <div class="settlement-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.factions.warCouncil))}" alt="War Council">
         <div class="settlement-banner-overlay">
@@ -1283,7 +1283,7 @@ export function renderGreatGatheringSummitHTML(summitState, rollCallResult = nul
   const el = summitState.eligibility;
   const pct = Math.min(100, Math.round((summitState.authenticatedVotes / summitState.quorumRequired) * 100));
   return `
-    <div class="settlement-hub" role="dialog" aria-label="The Great Gathering of Crowns — 7-Elector Summit" style="max-width:980px" data-testid="great-gathering-summit">
+    <div class="settlement-hub" role="dialog" aria-modal="true" aria-label="The Great Gathering of Crowns — 7-Elector Summit" style="max-width:980px" data-testid="great-gathering-summit">
       <div class="settlement-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.factions.sevenElectors))}" alt="The Great Gathering of Crowns">
         <div class="settlement-banner-overlay">
@@ -1351,7 +1351,7 @@ export function renderTreatyDrafterHTML(sim, draft = {}) {
   const activeTreaties = (sim?.state?.politics?.activeTreaties || []).filter(t => t.status === 'active');
 
   return `
-    <div class="settlement-hub" role="dialog" aria-label="Multi-Clause Bilateral Treaty Drafter" style="max-width:920px" data-testid="treaty-drafter-modal">
+    <div class="settlement-hub" role="dialog" aria-modal="true" aria-label="Multi-Clause Bilateral Treaty Drafter" style="max-width:920px" data-testid="treaty-drafter-modal">
       <div class="settlement-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.factions.sevenElectors))}" alt="Treaty & Compact Drafter">
         <div class="settlement-banner-overlay">
@@ -1425,7 +1425,7 @@ export function renderTimelapseModalHTML(timelapseState) {
   const frames = timelapseState?.keyframes || [];
   const maxIdx = Math.max(0, frames.length - 1);
   return `
-    <div class="settlement-hub" role="dialog" aria-label="Historical Campaign Map Timelapse" style="max-width:920px" data-testid="timelapse-modal">
+    <div class="settlement-hub" role="dialog" aria-modal="true" aria-label="Historical Campaign Map Timelapse" style="max-width:920px" data-testid="timelapse-modal">
       <div class="settlement-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.locations.garamovDomain))}" alt="Historical Map Timelapse">
         <div class="settlement-banner-overlay">
@@ -1454,7 +1454,7 @@ export function renderTimelapseModalHTML(timelapseState) {
 export function renderWritDrafterHTML(sim) {
   const writs = sim?.state?.politics?.writs || [];
   return `
-    <div class="settlement-hub" role="dialog" aria-label="Garamov Compact Wax-Seal Writ Drafter" style="max-width:720px">
+    <div class="settlement-hub" role="dialog" aria-modal="true" aria-label="Garamov Compact Wax-Seal Writ Drafter" style="max-width:720px">
       <div class="settlement-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.locations.garamovDomain))}" alt="Garamov Frontier">
         <div class="settlement-banner-overlay">
@@ -1544,7 +1544,7 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
   };
 
   return `
-    <div class="settlement-hub artisan-ai-modal artisan-oak-frame" role="dialog" aria-label="AI Engine & Uncensored Model Settings" style="max-width:860px">
+    <div class="settlement-hub artisan-ai-modal artisan-oak-frame" role="dialog" aria-modal="true" aria-label="AI Engine & Uncensored Model Settings" style="max-width:860px">
       <div class="settlement-banner artisan-ai-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.locations.blackthorneKeep))}" alt="Blackthorne Chancery">
         <div class="settlement-banner-overlay artisan-ai-banner-overlay">
@@ -1771,7 +1771,7 @@ export function renderDilemmaModalHTML(dilemma, sim) {
       : 'garamov_domain');
   const sealedBy = dilemma.category ? `${dilemma.category.toUpperCase()} · DAY ${day}` : `DECREE · DAY ${day}`;
   return `
-    <div class="dilemma-card" role="dialog" aria-label="${esc(dilemma.title)}">
+    <div class="dilemma-card" role="dialog" aria-modal="true" aria-label="${esc(dilemma.title)}">
       <div class="dilemma-banner">
         <img src="${esc(formatArtUrl(dilemma.art || ART_ASSETS.factions.warCouncil))}" alt="${esc(dilemma.title)}" referrerPolicy="no-referrer">
         <div class="dilemma-banner-caption" style="display:flex;align-items:center;gap:12px">
@@ -1822,7 +1822,7 @@ export function renderBattleAftermathModalHTML(aftermathOrSim, maybeSim) {
   const rawTitle = String(aftermath.title || aftermath.scenarioId || 'Engagement');
   const displayTitle = rawTitle.includes(' ') ? rawTitle : rawTitle.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   return `
-    <div class="dilemma-card" role="dialog" aria-label="Post-Battle Aftermath — ${esc(displayTitle)}" style="max-width:760px">
+    <div class="dilemma-card" role="dialog" aria-modal="true" aria-label="Post-Battle Aftermath — ${esc(displayTitle)}" style="max-width:760px">
       <div class="dilemma-banner">
         <img src="${esc(formatArtUrl(ART_ASSETS.factions.blackBanner))}" alt="Post-Battle Aftermath" referrerPolicy="no-referrer">
         <div class="dilemma-banner-caption" style="display:flex;align-items:center;gap:12px">
@@ -1902,7 +1902,7 @@ export function renderOverlandSiegeModalHTML(siegeOrSim, simOrLocationId) {
   const activeSiege = explicitSiege || sim?.state?.logistics?.activeSieges?.[targetId] || (sim?.state?.logistics?.activeSiege?.settlementId === targetId ? sim.state.logistics.activeSiege : null) || null;
   const settlement = CANON_SETTLEMENTS.find(s => s.id === (activeSiege?.settlementId || targetId)) || CANON_SETTLEMENTS[0];
   return `
-    <div class="settlement-hub" role="dialog" aria-label="Overland Fortress Siege — ${esc(settlement.name)}" style="max-width:760px">
+    <div class="settlement-hub" role="dialog" aria-modal="true" aria-label="Overland Fortress Siege — ${esc(settlement.name)}" style="max-width:760px">
       <div class="settlement-banner">
         <img src="${esc(formatArtUrl(settlement.art || ART_ASSETS.locations.rimegard))}" alt="${esc(settlement.name)}" referrerPolicy="no-referrer">
         <div class="settlement-banner-overlay">
@@ -1955,7 +1955,7 @@ export function renderPeaceConferenceModalHTML(sim, warId, draft = {}) {
   const war = wars.find(w => w.id === warId) || wars[0] || null;
   if (!war) {
     return `
-      <div class="settlement-hub" role="dialog" aria-label="Peace Conference" style="max-width:680px" data-testid="peace-conference-modal">
+      <div class="settlement-hub" role="dialog" aria-modal="true" aria-label="Peace Conference" style="max-width:680px" data-testid="peace-conference-modal">
         <div style="padding:18px">
           <h2 style="margin-top:0;color:var(--gold-bright)">War &amp; Peace Conference</h2>
           <p style="color:var(--ink-muted)">No active declared wars currently require peace negotiation.</p>
@@ -2019,7 +2019,7 @@ export function renderPeaceConferenceModalHTML(sim, warId, draft = {}) {
   const netHoldingsDelta = peaceType === 'white_peace' ? 0 : (cedeHoldings.length - concedeHoldings.length);
 
   return `
-    <div class="settlement-hub" role="dialog" aria-label="War & Peace Conference" style="max-width:900px" data-testid="peace-conference-modal" data-war-id="${esc(war.id)}">
+    <div class="settlement-hub" role="dialog" aria-modal="true" aria-label="War & Peace Conference" style="max-width:900px" data-testid="peace-conference-modal" data-war-id="${esc(war.id)}">
       <div class="settlement-banner" style="height:150px">
         <img src="./assets/plates/peace-conference-table.jpg" alt="War & Peace Conference" referrerPolicy="no-referrer">
         <div class="settlement-banner-overlay">
@@ -2134,7 +2134,7 @@ export function renderCampaignEndingModalHTML(sim, ending = null) {
   const isCollapse = end.id === 'winter_famine_collapse';
   const sealLabel = isCollapse ? 'CHRONICLE OF FALL' : 'IMPERIAL SEAL OF COMPLETION';
   return `
-    <div class="settlement-hub" role="dialog" aria-label="Campaign Ending — ${esc(end.title)}" data-testid="campaign-ending-modal" data-ending-id="${esc(end.id)}" style="max-width:780px">
+    <div class="settlement-hub" role="dialog" aria-modal="true" aria-label="Campaign Ending — ${esc(end.title)}" data-testid="campaign-ending-modal" data-ending-id="${esc(end.id)}" style="max-width:780px">
       <div class="settlement-banner" style="height:220px">
         <img src="${esc(artUrl)}" alt="${esc(end.title)}" referrerPolicy="no-referrer">
         <div class="settlement-banner-overlay">
@@ -2192,7 +2192,7 @@ export function renderFrontierInterceptionModalHTML(interception, sim = null) {
         { id: 'enforce_black_warrant', label: 'Enforce the Black Warrant by Steel (Launch Interception Battle)', preview: 'Opens 2D Tactical Frontier Ambush · +6 Dread · +3 Legality' }
       ];
   return `
-    <div class="settlement-hub" role="dialog" aria-label="Frontier Interception Warrant" data-testid="frontier-interception-modal" style="max-width:740px">
+    <div class="settlement-hub" role="dialog" aria-modal="true" aria-label="Frontier Interception Warrant" data-testid="frontier-interception-modal" style="max-width:740px">
       <div class="settlement-banner" style="height:175px">
         <img src="${esc(frostgateArt)}" alt="Frostgate Frontier" referrerPolicy="no-referrer">
         <div class="settlement-banner-overlay">
@@ -2280,7 +2280,7 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
   ];
 
   return `
-    <div class="settlement-hub mixer-modal artisan-mixer-modal artisan-oak-frame" role="dialog" aria-label="Sovereign Sound & Audio Mixer" data-testid="audio-mixer-modal">
+    <div class="settlement-hub mixer-modal artisan-mixer-modal artisan-oak-frame" role="dialog" aria-modal="true" aria-label="Sovereign Sound & Audio Mixer" data-testid="audio-mixer-modal">
       <div class="drawer-header artisan-mixer-header">
         <div>
           <h2 class="artisan-mixer-title">Sovereign Audio Mixer &amp; 40-Track Chronicle</h2>

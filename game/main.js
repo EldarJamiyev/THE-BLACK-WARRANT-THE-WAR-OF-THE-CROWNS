@@ -3598,6 +3598,33 @@ class BlackWarrantApp {
         return;
       }
 
+      // Shared WCAG AA keyboard focus trap for active aria-modal dialogs
+      if (e.key === 'Tab') {
+        const activeBackdrop = ['pauseModal', 'battleModalBackdrop', 'modalBackdrop']
+          .map(id => document.getElementById(id))
+          .find(el => el && el.classList.contains('open'));
+        const dialog = activeBackdrop?.querySelector('[role="dialog"][aria-modal="true"]') || activeBackdrop;
+        if (dialog) {
+          const focusables = [...dialog.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )].filter(el => el.offsetParent !== null);
+          if (focusables.length > 0) {
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+              e.preventDefault();
+              last.focus();
+              return;
+            }
+            if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+              e.preventDefault();
+              first.focus();
+              return;
+            }
+          }
+        }
+      }
+
       // Escape closes commandPalette -> modal -> drawer -> Sovereign Seat -> Pause Menu
       if (e.key === 'Escape') {
         const manuscriptReader = document.querySelector('[data-testid="dossier-manuscript-reader"]');
@@ -3822,15 +3849,21 @@ class BlackWarrantApp {
     const modal = document.getElementById('pauseModal');
     const shouldOpen = forceState !== null ? forceState : !modal.classList.contains('open');
     if (shouldOpen) {
+      this._lastFocusedBeforePause = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       this.sim.state.meta.paused = true;
       document.body.dataset.state = 'paused';
       document.getElementById('pauseDays').textContent = String(this.sim.state.meta.totalDaysElapsed + 1);
       document.getElementById('pauseTreasury').textContent = `${Math.round(this.sim.state.economy.treasurySM).toLocaleString()} SM`;
       document.getElementById('pauseElectors').textContent = `${this.sim.getElectorSupportCount()} / 7`;
       modal.classList.add('open');
+      modal.querySelector('button, [tabindex]:not([tabindex="-1"])')?.focus?.();
     } else {
       modal.classList.remove('open');
       document.body.dataset.state = 'playing';
+      if (this._lastFocusedBeforePause?.isConnected) {
+        try { this._lastFocusedBeforePause.focus(); } catch {}
+      }
+      this._lastFocusedBeforePause = null;
       this.markMapDirty();
     }
     this.refreshClockUI();

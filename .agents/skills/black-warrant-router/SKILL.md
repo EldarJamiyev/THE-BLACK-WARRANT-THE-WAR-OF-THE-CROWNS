@@ -6,7 +6,7 @@ description: Autonomous Black Warrant skill router: selects 1-3 minimal skills p
 # Black Warrant Autonomous Skill Router
 
 All skills under `.agents/skills/` are **strictly advisory and subordinate** to:
-1. [AGENTS.md](../../../AGENTS.md) invariants (Strictly Pure-2D Canvas2D/SVG, Zero runtime npm dependencies, Canon truth, Canonical artwork protection, Secrets safety).
+1. [AGENTS.md](../../../AGENTS.md) invariants (Hybrid 2D/3D Atlas + authorized WebGL2 surfaces, Free-First Sequential 8K Blender 5.3 Pipeline, Zero runtime npm dependencies, Canon truth, 240 Canonical artwork protection, Secrets safety).
 2. Existing native ES6 vanilla JS architecture (`game/*.js`, `game/ui/*.js`, `server.mjs`).
 3. Mandatory verification gates (`npm run lint`, `npm test`, `npm run build`).
 

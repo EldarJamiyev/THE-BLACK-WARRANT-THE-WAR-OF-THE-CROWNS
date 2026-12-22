@@ -22,6 +22,7 @@ Fixes all 7 production failure modes on Blender 5.3.0 + 31.4 GB Intel Arc:
 """
 
 import argparse
+import gc
 import json
 import math
 import os
@@ -52,8 +53,46 @@ DEFAULT_HEIGHTS = {
 }
 
 
+def _is_pid_alive(pid):
+    if not isinstance(pid, int) or pid <= 0:
+        return False
+    if os.name == "nt":
+        try:
+            import ctypes
+            PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+            handle = ctypes.windll.kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+            if not handle:
+                return False
+            try:
+                exit_code = ctypes.c_ulong()
+                if ctypes.windll.kernel32.GetExitCodeProcess(handle, ctypes.byref(exit_code)):
+                    return exit_code.value == 259  # STILL_ACTIVE
+                return True
+            finally:
+                ctypes.windll.kernel32.CloseHandle(handle)
+        except Exception:
+            return True
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def _read_lock_pid():
+    try:
+        with open(LOCK_FILE, "r", encoding="utf-8") as f:
+            txt = f.read()
+        for tok in txt.split():
+            if tok.startswith("pid="):
+                return int(tok.split("=", 1)[1])
+    except Exception:
+        pass
+    return None
+
+
 def acquire_sequential_lock(timeout_sec=1800):
-    """Enforce strictly ONE Blender 5.3 8K pipeline process at a time on 32 GB RAM."""
+    """Enforce strictly ONE Blender 5.3 8K pipeline process at a time on 32 GB RAM (PID-liveness verified)."""
     start = time.time()
     while True:
         try:
@@ -62,10 +101,10 @@ def acquire_sequential_lock(timeout_sec=1800):
             os.close(fd)
             return
         except FileExistsError:
-            # Break stale lock older than 45 minutes
             try:
+                owner_pid = _read_lock_pid()
                 age = time.time() - os.path.getmtime(LOCK_FILE)
-                if age > 2700:
+                if (owner_pid is not None and not _is_pid_alive(owner_pid)) or age > 2700:
                     os.remove(LOCK_FILE)
                     continue
             except OSError:
@@ -78,7 +117,9 @@ def acquire_sequential_lock(timeout_sec=1800):
 def release_sequential_lock():
     try:
         if os.path.exists(LOCK_FILE):
-            os.remove(LOCK_FILE)
+            owner_pid = _read_lock_pid()
+            if owner_pid is None or owner_pid == os.getpid():
+                os.remove(LOCK_FILE)
     except OSError:
         pass
 
@@ -205,6 +246,13 @@ def sanitize_and_budget(obj, asset_type):
         dec.use_collapse_triangulate = False
         bpy.ops.object.modifier_apply(modifier=dec.name)
 
+    # Preserve crisp masonry corners on dense (>=15k tri) architecture meshes
+    if asset_type == "architecture" and len(obj.data.polygons) >= 15000:
+        es = obj.modifiers.new(name="PreserveSharpEdges", type="EDGE_SPLIT")
+        es.use_edge_angle = True
+        es.split_angle = math.radians(42.0)
+        bpy.ops.object.modifier_apply(modifier=es.name)
+
     # Smooth shading safely
     for p in obj.data.polygons:
         p.use_smooth = True
@@ -244,6 +292,13 @@ def setup_cycles_bake(res, samples):
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
     scene.cycles.denoiser = "OPENIMAGEDENOISE"
+    scene.render.use_persistent_data = False
+    if hasattr(scene.cycles, "texture_limit_render"):
+        try:
+            scene.render.use_simplify = True
+            scene.cycles.texture_limit_render = "4096"
+        except Exception:
+            pass
     scene.view_settings.view_transform = "AgX"
     scene.render.bake.use_pass_direct = False
     scene.render.bake.use_pass_indirect = False
@@ -385,22 +440,36 @@ def _bake_albedo_via_emit(obj, mats, img_name, res, out_dir):
     return img, filepath
 
 
-def bake_8k_master_maps(obj, master_tex_dir, asset_name, res, ao_samples=4):
+def _release_baked_image(img):
+    if img and img.name in bpy.data.images:
+        bpy.data.images.remove(img, do_unlink=True)
+    gc.collect()
+
+
+def bake_8k_master_maps(obj, master_tex_dir, asset_name, res, ao_samples=4, keep_in_memory=False):
     os.makedirs(master_tex_dir, exist_ok=True)
     mats = _get_or_init_materials(obj)
     maps = {}
     paths = {}
+
+    def _record(key, img, path):
+        paths[key] = path
+        if keep_in_memory:
+            maps[key] = img
+        else:
+            _release_baked_image(img)
+
     # Deterministic surface passes: 1 spp + no denoiser = razor-sharp & 25x faster at 8192x8192!
-    maps["albedo"], paths["albedo"] = _bake_albedo_via_emit(obj, mats, f"{asset_name}_albedo_{res}", res, master_tex_dir)
-    maps["roughness"], paths["roughness"] = _bake_single_pass(obj, mats, f"{asset_name}_roughness_{res}", "ROUGHNESS", res, master_tex_dir, "Non-Color", False, samples=1, denoise=False)
-    maps["metallic"], paths["metallic"] = _bake_metallic_via_emit(obj, mats, f"{asset_name}_metallic_{res}", res, master_tex_dir)
+    # Release each 8K pixel buffer immediately after saving to disk to stay safely within 32 GB RAM.
+    _record("albedo", *_bake_albedo_via_emit(obj, mats, f"{asset_name}_albedo_{res}", res, master_tex_dir))
+    _record("roughness", *_bake_single_pass(obj, mats, f"{asset_name}_roughness_{res}", "ROUGHNESS", res, master_tex_dir, "Non-Color", False, samples=1, denoise=False))
+    _record("metallic", *_bake_metallic_via_emit(obj, mats, f"{asset_name}_metallic_{res}", res, master_tex_dir))
     if _has_emissive_material(mats):
-        maps["emissive"], paths["emissive"] = _bake_single_pass(obj, mats, f"{asset_name}_emissive_{res}", "EMIT", res, master_tex_dir, "sRGB", False, samples=1, denoise=False)
-    maps["normal"], paths["normal"] = _bake_single_pass(obj, mats, f"{asset_name}_normal_{res}", "NORMAL", res, master_tex_dir, "Non-Color", False, samples=1, denoise=False)
-    # Monte Carlo Ambient Occlusion: bake crisp denoised AO at half-res (4096px for 8K) then save clean 8K master
+        _record("emissive", *_bake_single_pass(obj, mats, f"{asset_name}_emissive_{res}", "EMIT", res, master_tex_dir, "sRGB", False, samples=1, denoise=False))
+    _record("normal", *_bake_single_pass(obj, mats, f"{asset_name}_normal_{res}", "NORMAL", res, master_tex_dir, "Non-Color", False, samples=1, denoise=False))
+    # Monte Carlo Ambient Occlusion: bake crisp denoised AO then release immediately
     ao_res = min(res, 2048)
-    ao_img, ao_path = _bake_single_pass(obj, mats, f"{asset_name}_ao_{res}", "AO", ao_res, master_tex_dir, "Non-Color", False, samples=max(4, ao_samples), denoise=True)
-    maps["ao"], paths["ao"] = ao_img, ao_path
+    _record("ao", *_bake_single_pass(obj, mats, f"{asset_name}_ao_{res}", "AO", ao_res, master_tex_dir, "Non-Color", False, samples=max(4, ao_samples), denoise=True))
     return maps, paths
 
 
@@ -442,6 +511,19 @@ def finalize_uv_and_rebuild_material(obj, bake_uv_name, maps, mat_name):
     nt.links.new(tex_alb.outputs["Color"], mix_ao.inputs[6])
     nt.links.new(tex_ao.outputs["Color"], mix_ao.inputs[7])
     nt.links.new(mix_ao.outputs[2], bsdf.inputs["Base Color"])
+
+    # Wire standard glTF Material Output node group so glTF exporter embeds genuine occlusionTexture
+    gltf_group_name = "glTF Material Output"
+    gltf_group = bpy.data.node_groups.get(gltf_group_name)
+    if gltf_group is None:
+        gltf_group = bpy.data.node_groups.new(gltf_group_name, "ShaderNodeTree")
+        if hasattr(gltf_group, "interface"):
+            gltf_group.interface.new_socket(name="Occlusion", in_out="INPUT", socket_type="NodeSocketFloat")
+    gltf_node = nt.nodes.new("ShaderNodeGroup")
+    gltf_node.node_tree = gltf_group
+    gltf_node.location = (200, 320)
+    if "Occlusion" in gltf_node.inputs:
+        nt.links.new(tex_ao.outputs["Color"], gltf_node.inputs["Occlusion"])
 
     # Roughness
     tex_rgh = nt.nodes.new("ShaderNodeTexImage")
@@ -600,7 +682,38 @@ def render_4angle_qa_sheet(obj, qa_sheet_path):
         cam_o.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
         tpath = os.path.join(tmp_dir, f"_qa_tile_{tag}.png")
         scene.render.filepath = tpath
+        wire_mod = None
+        wire_mat = None
+        if tag == "top" and len(obj.data.polygons) <= 35000:
+            try:
+                wire_mat = bpy.data.materials.new("_QA_WireOverlay")
+                wire_mat.use_nodes = True
+                wbsdf = next((n for n in wire_mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+                if wbsdf:
+                    wbsdf.inputs["Base Color"].default_value = (0.88, 0.72, 0.36, 1.0)
+                    if "Emission Color" in wbsdf.inputs:
+                        wbsdf.inputs["Emission Color"].default_value = (0.88, 0.72, 0.36, 1.0)
+                        wbsdf.inputs["Emission Strength"].default_value = 0.85
+                obj.data.materials.append(wire_mat)
+                wire_mod = obj.modifiers.new("_QA_Wire", "WIREFRAME")
+                wire_mod.thickness = max(0.002, radius * 0.0035)
+                wire_mod.use_replace = False
+                wire_mod.material_offset = max(1, len(obj.data.materials) - 1)
+            except Exception:
+                wire_mod = None
         bpy.ops.render.render(write_still=True)
+        if wire_mod is not None:
+            try:
+                obj.modifiers.remove(wire_mod)
+            except Exception:
+                pass
+        if wire_mat is not None:
+            try:
+                if len(obj.data.materials) > 1:
+                    obj.data.materials.pop(index=len(obj.data.materials) - 1)
+                bpy.data.materials.remove(wire_mat, do_unlink=True)
+            except Exception:
+                pass
         tile_imgs.append(tpath)
 
     # Assemble 2x2 contact sheet using fast numpy foreach_get/foreach_set (0.02s!)
@@ -683,61 +796,89 @@ def main():
         bpy.context.view_layer.objects.active = meshes[0]
         if len(meshes) > 1 and not args.preserve_parts:
             bpy.ops.object.join()
-        hero = bpy.context.view_layer.objects.active
-        hero.name = args.register_id or os.path.splitext(os.path.basename(args.output))[0]
+            export_meshes = [bpy.context.view_layer.objects.active]
+        else:
+            export_meshes = list(meshes)
+        hero = export_meshes[0]
+        asset_base_name = args.register_id or os.path.splitext(os.path.basename(args.output))[0]
+        if len(export_meshes) == 1:
+            hero.name = asset_base_name
 
-        sanitize_and_budget(hero, args.type)
-        bake_uv_name, _ = prepare_dual_uv(hero, args.type)
         setup_cycles_bake(args.res, args.samples)
-
-        master_dir = os.path.abspath(args.master_dir) if args.master_dir else os.path.join(REPO_ROOT, "assets", "studio_8k_master", hero.name)
+        master_dir = os.path.abspath(args.master_dir) if args.master_dir else os.path.join(REPO_ROOT, "assets", "studio_8k_master", asset_base_name)
         master_tex_dir = os.path.join(master_dir, "textures_8k")
-        materials = _get_or_init_materials(hero)
-        expected_keys = ["albedo", "roughness", "metallic", "normal", "ao"]
-        if _has_emissive_material(materials):
-            expected_keys.insert(3, "emissive")
-        reused = False
-        if args.reuse_master_maps and all(os.path.exists(os.path.join(master_tex_dir, f"{hero.name}_{k}_{args.res}.png")) for k in expected_keys):
-            master_maps, master_paths = {}, {}
-            for k in expected_keys:
-                p = os.path.join(master_tex_dir, f"{hero.name}_{k}_{args.res}.png")
-                im = bpy.data.images.load(p, check_existing=False)
-                im.colorspace_settings.name = "sRGB" if k in ("albedo", "emissive") else "Non-Color"
-                master_maps[k], master_paths[k] = im, p
-            reused = True
-            print(f"[8k-bake] Reused existing 8K master maps from {master_tex_dir}", flush=True)
-        if not reused:
-            master_maps, master_paths = bake_8k_master_maps(hero, master_tex_dir, hero.name, args.res, ao_samples=min(8, max(4, args.samples)))
-        albedo_std = compute_albedo_stddev(master_paths["albedo"])
-
-        # Keep the 8K master maps as the local master archive. A monolithic 8K-textured
-        # GLB makes Blender's glTF exporter allocate another 1 GiB image buffer per map.
-        if args.export_master_glb:
-            finalize_uv_and_rebuild_material(hero, bake_uv_name, master_maps, f"{hero.name}_8K_Master")
-            master_glb = os.path.join(master_dir, f"{hero.name}_master_{args.res}.glb")
-            bpy.ops.object.select_all(action="DESELECT")
-            hero.select_set(True)
-            bpy.ops.export_scene.gltf(
-                filepath=master_glb,
-                export_format="GLB",
-                use_selection=True,
-                export_image_format="AUTO",
-                export_draco_mesh_compression_enable=True,
-                export_draco_mesh_compression_level=6,
-            )
-
-        # Release the full-resolution pixel buffers before creating the smaller runtime textures.
-        for master_img in list(master_maps.values()):
-            if master_img and master_img.name in bpy.data.images:
-                bpy.data.images.remove(master_img, do_unlink=True)
-        master_maps.clear()
-
-        normalize_master_map_dimensions(master_paths, args.res)
-
-        # Build web-ready runtime GLB from exact 8K master PNGs (4096px hero / 2048px foliage + Draco L6)
         web_res = args.web_res if args.web_res > 0 else (2048 if args.type == "foliage" else 4096)
-        web_maps = create_web_resized_maps(master_paths, web_res)
-        finalize_uv_and_rebuild_material(hero, bake_uv_name, web_maps, f"{hero.name}_Web_{web_res}")
+
+        albedo_stds = []
+        for idx, part in enumerate(export_meshes):
+            part_tag = asset_base_name if len(export_meshes) == 1 else f"{asset_base_name}_{idx}_{part.name}"
+            sanitize_and_budget(part, args.type)
+            bake_uv_name, _ = prepare_dual_uv(part, args.type)
+            materials = _get_or_init_materials(part)
+            expected_keys = ["albedo", "roughness", "metallic", "normal", "ao"]
+            if _has_emissive_material(materials):
+                expected_keys.insert(3, "emissive")
+            reused = False
+            if args.reuse_master_maps and all(os.path.exists(os.path.join(master_tex_dir, f"{part_tag}_{k}_{args.res}.png")) for k in expected_keys):
+                master_maps, master_paths = {}, {}
+                for k in expected_keys:
+                    p = os.path.join(master_tex_dir, f"{part_tag}_{k}_{args.res}.png")
+                    im = bpy.data.images.load(p, check_existing=False)
+                    im.colorspace_settings.name = "sRGB" if k in ("albedo", "emissive") else "Non-Color"
+                    master_maps[k], master_paths[k] = im, p
+                reused = True
+                print(f"[8k-bake] Reused existing 8K master maps from {master_tex_dir} ({part_tag})", flush=True)
+            if not reused:
+                master_maps, master_paths = bake_8k_master_maps(
+                    part,
+                    master_tex_dir,
+                    part_tag,
+                    args.res,
+                    ao_samples=min(8, max(4, args.samples)),
+                    keep_in_memory=bool(args.export_master_glb and len(export_meshes) == 1),
+                )
+            albedo_stds.append(compute_albedo_stddev(master_paths["albedo"]))
+
+            # Release source high-res textures before web map resize/export to keep peak RAM low
+            for mat in list(part.data.materials):
+                if mat and mat.node_tree:
+                    for n in list(mat.node_tree.nodes):
+                        if n.type == "TEX_IMAGE" and n.image and n.image not in master_maps.values():
+                            src_img = n.image
+                            n.image = None
+                            if src_img.users == 0 and src_img.name in bpy.data.images:
+                                bpy.data.images.remove(src_img, do_unlink=True)
+            gc.collect()
+
+            # Keep the 8K master maps as the local master archive. A monolithic 8K-textured
+            # GLB makes Blender's glTF exporter allocate another 1 GiB image buffer per map.
+            if args.export_master_glb and len(export_meshes) == 1:
+                finalize_uv_and_rebuild_material(part, bake_uv_name, master_maps, f"{part_tag}_8K_Master")
+                master_glb = os.path.join(master_dir, f"{part_tag}_master_{args.res}.glb")
+                bpy.ops.object.select_all(action="DESELECT")
+                part.select_set(True)
+                bpy.ops.export_scene.gltf(
+                    filepath=master_glb,
+                    export_format="GLB",
+                    use_selection=True,
+                    export_image_format="AUTO",
+                    export_draco_mesh_compression_enable=True,
+                    export_draco_mesh_compression_level=6,
+                )
+
+            # Release the full-resolution pixel buffers before creating the smaller runtime textures.
+            for master_img in list(master_maps.values()):
+                if master_img and master_img.name in bpy.data.images:
+                    bpy.data.images.remove(master_img, do_unlink=True)
+            master_maps.clear()
+
+            normalize_master_map_dimensions(master_paths, args.res)
+
+            # Build web-ready runtime material from exact 8K master PNGs (4096px hero / 2048px foliage)
+            web_maps = create_web_resized_maps(master_paths, web_res)
+            finalize_uv_and_rebuild_material(part, bake_uv_name, web_maps, f"{part_tag}_Web_{web_res}")
+
+        albedo_std = float(sum(albedo_stds) / max(1, len(albedo_stds)))
 
         abs_out = os.path.abspath(args.output)
         os.makedirs(os.path.dirname(abs_out), exist_ok=True)
@@ -746,7 +887,9 @@ def main():
         if os.path.exists(candidate_out):
             os.remove(candidate_out)
         bpy.ops.object.select_all(action="DESELECT")
-        hero.select_set(True)
+        for part in export_meshes:
+            part.select_set(True)
+        bpy.context.view_layer.objects.active = export_meshes[0]
         bpy.ops.export_scene.gltf(
             filepath=candidate_out,
             export_format="GLB",
@@ -757,16 +900,18 @@ def main():
             export_draco_mesh_compression_level=6,
         )
 
-        # Automated Numeric QA Checks
+        # Automated Numeric QA Checks across ALL exported meshes
         nan_verts = sum(
-            1 for v in hero.data.vertices
+            1
+            for part in export_meshes
+            for v in part.data.vertices
             if (v.co.x != v.co.x or v.co.y != v.co.y or v.co.z != v.co.z)
         )
-        bbox = [hero.matrix_world @ Vector(c) for c in hero.bound_box]
-        min_z = min(v.z for v in bbox)
-        verts = len(hero.data.vertices)
-        tris = sum(max(1, len(p.vertices) - 2) for p in hero.data.polygons)
-        uv_layers = len(hero.data.uv_layers)
+        bbox = [part.matrix_world @ Vector(c) for part in export_meshes for c in part.bound_box]
+        min_z = min(v.z for v in bbox) if bbox else 0.0
+        verts = sum(len(part.data.vertices) for part in export_meshes)
+        tris = sum(max(1, len(p.vertices) - 2) for part in export_meshes for p in part.data.polygons)
+        uv_layers = min(len(part.data.uv_layers) for part in export_meshes) if export_meshes else 0
         file_mb = os.path.getsize(candidate_out) / (1024 * 1024)
 
         failures = []

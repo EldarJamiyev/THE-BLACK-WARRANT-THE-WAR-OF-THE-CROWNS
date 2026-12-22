@@ -93,7 +93,7 @@ export const SKILL_CATALOG = Object.freeze([
     pathPatterns: [/^assets\//i, /^scripts\/bake-/i, /^scripts\/extract-artisan-sprites\.py$/i],
     contextFiles: ['assets/art/manifest.json', 'assets/sprites/units/manifest.json'],
     gates: ['npm run lint', 'npm run build'],
-    reason: 'Pure-2D asset manifests and protection of all 238 original artworks'
+    reason: 'Hybrid 2D/3D asset manifests and protection of all 240 original artworks'
   },
   {
     id: 'blender-studio',
@@ -101,7 +101,7 @@ export const SKILL_CATALOG = Object.freeze([
     pathPatterns: [/^scripts\/bake-/i, /^scripts\/universal_8k_pipeline\.py$/i, /^scripts\/generate_cloud_3d\.mjs$/i, /^scripts\/blender-/i, /^assets\/models_3d\//i, /^game\/scene3d\//i, /^showcase\.html$/i],
     contextFiles: ['scripts/universal_8k_pipeline.py', 'scripts/generate_cloud_3d.mjs', 'assets/models_3d/manifest.json'],
     gates: ['npm run lint', 'npm run verify:3d', 'npm run release:check'],
-    reason: 'Mandatory Cloud-3D -> sequential 8K Blender 5.3 Cycles AgX sanitize/bake/QA & WebGL2 GLB pipeline'
+    reason: 'Free-first Sketchfab/Poly Haven -> sequential 8K Blender 5.3 Cycles AgX sanitize/bake/QA & WebGL2 GLB pipeline'
   },
   {
     id: 'architecture-code-quality',

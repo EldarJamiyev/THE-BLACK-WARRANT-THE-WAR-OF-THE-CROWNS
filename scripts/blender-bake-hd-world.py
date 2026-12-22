@@ -36,12 +36,14 @@ from blender_studio_lib import (
 )
 
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, '..'))
+REPO_PBR_CACHE = os.environ.get('BW_PBR_CACHE', os.path.join(ROOT_DIR, 'scratch', 'pbr-cache'))
 SCRATCH_DIR = os.environ.get('BW_SCRATCH_DIR', os.path.join(tempfile.gettempdir(), 'bw-blender-scratch'))
 DEM_PATH = os.environ.get('BW_DEM_4K', os.path.join(SCRATCH_DIR, 'world-dem-4096x2048.f32'))
 MASK_PATH = os.environ.get('BW_MASK_4K', os.path.join(SCRATCH_DIR, 'world-masks-4096x2048.rgba'))
 COAST_PATH = os.environ.get('BW_COAST_4K', os.path.join(SCRATCH_DIR, 'world-coast-4096x2048.u8'))
-PBR_TEX_DIR = os.path.join(SCRATCH_DIR, 'pbr-cache', 'textures')
-PBR_ALT_DIR = os.path.join(SCRATCH_DIR, 'pbr_cache')
+PBR_TEX_DIR = os.path.join(REPO_PBR_CACHE, 'textures')
+PBR_ALT_DIR = os.path.join(SCRATCH_DIR, 'pbr-cache', 'textures')
+PBR_LEGACY_DIR = os.path.join(SCRATCH_DIR, 'pbr_cache')
 PLATES_DIR = os.path.join(ROOT_DIR, 'assets', 'map-plates')
 HD_PLATES_DIR = os.path.join(PLATES_DIR, 'hd')
 
@@ -59,7 +61,7 @@ def load_pbr_tex(asset_id, kind='diffuse', colorspace='sRGB'):
         alt_names.append('diff')
     elif kind == 'normal':
         alt_names.append('nor_gl')
-    for base_dir in (PBR_TEX_DIR, PBR_ALT_DIR):
+    for base_dir in (REPO_PBR_CACHE, PBR_TEX_DIR, PBR_ALT_DIR, PBR_LEGACY_DIR):
         for nm in alt_names:
             for ext in ('.jpg', '.png'):
                 p = os.path.join(base_dir, asset_id, f'{nm}{ext}')
@@ -483,23 +485,28 @@ def build_shade_mat():
 
 
 if __name__ == '__main__':
-    t0 = time.time()
-    clear_scene()
-    setup_agx_studio(samples=5, use_transparent=False, fmt='WEBP', quality=88, contrast_look=True)
-    add_nw_terrain_lights()
-    dem, masks, img_dem, img_biome = build_dem_images()
-    terrain_obj = build_hd_terrain_mesh(dem, masks)
-    mat_color = build_hd_relief_material(img_dem, img_biome)
-    mat_shade = build_shade_mat()
+    from universal_8k_pipeline import acquire_sequential_lock, release_sequential_lock
+    acquire_sequential_lock()
+    try:
+        t0 = time.time()
+        clear_scene()
+        setup_agx_studio(samples=5, use_transparent=False, fmt='WEBP', quality=88, contrast_look=True)
+        add_nw_terrain_lights()
+        dem, masks, img_dem, img_biome = build_dem_images()
+        terrain_obj = build_hd_terrain_mesh(dem, masks)
+        mat_color = build_hd_relief_material(img_dem, img_biome)
+        mat_shade = build_shade_mat()
 
-    print('Rendering 8K (8x4 = 32 tiles) HD zoom relief plates...')
-    render_tile_grid(terrain_obj, mat_color, HD_PLATES_DIR, 'relief-color', cols=8, rows=4)
-    print('Deriving 4K (4x2) overview color plates from 8K tiles...')
-    derive_4x2_overview_from_8x4(HD_PLATES_DIR, PLATES_DIR, 'relief-color', TILE_PX)
+        print('Rendering 8K (8x4 = 32 tiles) HD zoom relief plates...')
+        render_tile_grid(terrain_obj, mat_color, HD_PLATES_DIR, 'relief-color', cols=8, rows=4)
+        print('Deriving 4K (4x2) overview color plates from 8K tiles...')
+        derive_4x2_overview_from_8x4(HD_PLATES_DIR, PLATES_DIR, 'relief-color', TILE_PX)
 
-    print('Rendering 4K (4x2) Parchment shade relief plates...')
-    bpy.context.scene.cycles.samples = 4
-    render_tile_grid(terrain_obj, mat_shade, PLATES_DIR, 'relief-shade', cols=4, rows=2)
+        print('Rendering 4K (4x2) Parchment shade relief plates...')
+        bpy.context.scene.cycles.samples = 4
+        render_tile_grid(terrain_obj, mat_shade, PLATES_DIR, 'relief-shade', cols=4, rows=2)
 
-    stitch_4x2_plates_preview(PLATES_DIR, 'relief-color', os.path.join(SCRATCH_DIR, 'preview_world_hd.png'))
-    print(f'Completed 8K + 4K terrain plate pyramid in {time.time() - t0:.1f}s!')
+        stitch_4x2_plates_preview(PLATES_DIR, 'relief-color', os.path.join(SCRATCH_DIR, 'preview_world_hd.png'))
+        print(f'Completed 8K + 4K terrain plate pyramid in {time.time() - t0:.1f}s!')
+    finally:
+        release_sequential_lock()
