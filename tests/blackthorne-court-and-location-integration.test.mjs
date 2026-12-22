@@ -558,4 +558,9 @@ test('Second Founding occupation outcomes and Aliya-family rescue are canonicall
   for (const age of [27,28,29]) assert.ok(getGaramovEventsForEldarAge(age).some(item => item.id === 'aliya_father_rescue'));
   assert.ok(!getGaramovEventsForEldarAge(26).some(item => item.id === 'aliya_father_rescue'));
   assert.ok(!getGaramovEventsForEldarAge(30).some(item => item.id === 'aliya_father_rescue'));
+
+  const captivity = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'elira_field_names_captivity');
+  assert.equal(captivity?.age,'15–27');
+  for (const age of [15,16,20,26,27]) assert.ok(getGaramovEventsForEldarAge(age).some(item => item.id === 'elira_field_names_captivity'));
+  for (const age of [14,28]) assert.ok(!getGaramovEventsForEldarAge(age).some(item => item.id === 'elira_field_names_captivity'));
 });
