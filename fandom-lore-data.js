@@ -13,6 +13,7 @@ import {
 import {
   BLACKTHORNE_ACADEMY,
   ACADEMY_HEADMASTER,
+  DARIAN_GARAMOV_TRAINING_PROFILE,
   ACADEMY_FACILITIES,
   ACADEMY_COMBAT_SKILLS,
   BLACK_BANNER_QUALIFICATION_FLOOR,
@@ -439,12 +440,34 @@ export const FANDOM_ARCHIVE_REGISTRIES = Object.freeze({
       philosophy: ACADEMY_HEADMASTER.philosophy,
       commandAuthority: ACADEMY_HEADMASTER.commandAuthority
     }),
+    darian: Object.freeze({
+      id: DARIAN_GARAMOV_TRAINING_PROFILE.id,
+      ageAtCampaignStart: DARIAN_GARAMOV_TRAINING_PROFILE.ageAtCampaignStart,
+      personalInstructorId: DARIAN_GARAMOV_TRAINING_PROFILE.personalInstructorId,
+      supervision: DARIAN_GARAMOV_TRAINING_PROFILE.supervision,
+      academyRecruit: DARIAN_GARAMOV_TRAINING_PROFILE.academyRecruit,
+      blackBannerCandidate: DARIAN_GARAMOV_TRAINING_PROFILE.blackBannerCandidate,
+      blackBannerMember: DARIAN_GARAMOV_TRAINING_PROFILE.blackBannerMember,
+      commandAuthority: DARIAN_GARAMOV_TRAINING_PROFILE.commandAuthority,
+      currentAbility: DARIAN_GARAMOV_TRAINING_PROFILE.currentAbility,
+      potential: DARIAN_GARAMOV_TRAINING_PROFILE.potential,
+      rogueryBoundary: DARIAN_GARAMOV_TRAINING_PROFILE.rogueryBoundary,
+      comparativeBoundary: DARIAN_GARAMOV_TRAINING_PROFILE.comparativeBoundary,
+      sparringRecord: DARIAN_GARAMOV_TRAINING_PROFILE.sparringRecord
+    }),
     facilities: ACADEMY_FACILITIES,
     skills: ACADEMY_COMBAT_SKILLS,
     qualificationFloor: BLACK_BANNER_QUALIFICATION_FLOOR,
     measures: ACADEMY_MEASURES
   }),
   deepReach: Object.freeze({
+    origin: Object.freeze({
+      attribution: 'Forgotten First Empire · Elyrathi Office of Deep Works',
+      originalFunctions: Object.freeze(['Drainage and water management','Protected mineral transfer','Selected emergency storage','Limited military logistics']),
+      postCollapse: 'After Elyrath fell, successor authorities sealed, flooded or divided access to the surviving works. The Seven Seals are historical and legal safeguards, not supernatural mechanisms.',
+      modernRecovery: 'Korvin Varga, formerly an Ironvale Chief Sub-Surface Cartographer, spent seventeen years reclaiming viable fragments and organizing independent surveyors, miners, repair crews, waterway operators and specialist contractors under recorded work agreements.',
+      surveyLimit: 'The modern operational survey is the most complete current account, not a complete map. Confirmed, restricted, unverified, collapsed and sealed works remain distinct.'
+    }),
     areaEquivalentKm2: DEEP_REACH_AREA_EQUIVALENT_KM2,
     mappedArterialKm: DEEP_REACH_MAPPED_ARTERIAL_KM,
     surfaceEntrancesInsideDomain: DEEP_REACH_SURFACE_ENTRANCES_INSIDE_DOMAIN,
