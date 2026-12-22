@@ -33,6 +33,7 @@ test('Halvar is a searchable supplemental NPC without changing fixed canonical c
   const capabilities = getCharacterCapabilities(HALVAR_GARAMOV_ID);
   assert.equal(capabilities.registryTier, 'supplemental_external');
   assert.equal(capabilities.hasCognitiveProfile, true);
+  assert.equal(capabilities.hasPersistentMemory, true);
   assert.equal(capabilities.canFullParley, true);
   assert.equal(capabilities.canAutonomousDecide, false);
   assert.equal(CANON_CHARACTERS.some(character => character.id === HALVAR_GARAMOV_ID), false);
