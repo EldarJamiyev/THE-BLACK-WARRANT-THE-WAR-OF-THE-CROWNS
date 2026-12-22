@@ -10,6 +10,8 @@ import {
 const REPOSITORY = "EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS";
 const TREE_URL = `https://api.github.com/repos/${REPOSITORY}/git/trees/main?recursive=1`;
 const root = document.getElementById("fandomLoreRoot");
+const loreNavCount = document.getElementById("navLoreCount");
+if (loreNavCount) loreNavCount.textContent = String(FANDOM_LORE_DOSSIERS.length);
 let rendered = false;
 let treePromise = null;
 let dossierQuery = "";
@@ -203,6 +205,10 @@ async function loadManuscriptIndex() {
       const result = await response.json();
       if (!Array.isArray(result.tree)) throw new Error("The Git tree response did not contain a file list.");
 
+      if (result.truncated) {
+        throw new Error("GitHub marked the recursive tree as truncated; the index cannot claim full coverage.");
+      }
+
       const paths = result.tree
         .filter((item) => item.type === "blob" && /^manuscript\/.+\.md$/i.test(item.path))
         .map((item) => item.path)
@@ -213,10 +219,6 @@ async function loadManuscriptIndex() {
         title: slugToTitle(path),
         category: manuscriptCategory(path)
       }));
-
-      if (result.truncated) {
-        throw new Error("GitHub marked the recursive tree as truncated; the index cannot claim full coverage.");
-      }
 
       if (status) status.textContent = `Complete repository index loaded: ${manuscriptItems.length} Markdown files across the two narrative tracks and their supplements.`;
       renderManuscripts();
