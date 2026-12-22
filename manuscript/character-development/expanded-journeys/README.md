@@ -4,6 +4,10 @@
 **Scope:** 107 registered cognitive-character journey paths plus Vane Garamov's separate persistent-NPC literary path. The wider runtime now contains 116 cognitive profiles; not every profile is required to have the same manuscript path.  
 **Status:** Authoring expansion. Individual proposed scenes and campaign branches remain development targets until drafted, continuity-checked and reconciled with the appropriate source.
 
+## Supplemental external-family journey — Halvar Garamov
+
+[38 — Halvar Garamov: The Ash-Reaver](./38-halvar-the-ash-reaver.md) adds a campaign-contingent external-family journey for Halvar, Vane’s younger son and Roderan’s younger brother. It is not a new pre-war novel chapter, does not alter the 18-chapter manuscript endpoint, and does not add Halvar to the Black Banner or the Blackthorne Keep roster. The character’s evidence-bounded operational ledger and staged Outer Hall contact are integrated in `game/halvar-garamov-canon.js` and `game/campaign-event-engine.js`.
+
 ## Purpose
 
 The project now has a 113-character profile register, a complete cognitive-cast literary profile layer and role-specific dramatic scene engines. Those systems established aims, fears, voice patterns, red lines and scene prompts. The gap was that too many journey descriptions still shared a generic four-stage template. This expanded suite replaces that generic direction as the primary authoring guide with individually differentiated conflicts, private motivations, independent actions, relationship collisions, decision forks and remembered consequences.
