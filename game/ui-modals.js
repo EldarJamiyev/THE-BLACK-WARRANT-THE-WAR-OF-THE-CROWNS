@@ -1056,7 +1056,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
         <small style="color:var(--ink-muted);font-size:11px;margin-bottom:4px">Present records directly or attach to your next free-form question.</small>
         ${extendedCards.length ? `
           <div style="margin-bottom:6px">
-            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-bright);margin-bottom:4px">Matched 1,000-Archive Dossiers (${extendedCards.length})</span>
+            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-bright);margin-bottom:4px">Matched Extended-Archive Dossiers (${extendedCards.length})</span>
             ${extendedCards.slice(0, 4).map(ext => `
               <div class="vellum-inlay" style="margin-bottom:5px;padding:6px 8px">
                 <strong style="display:block;font-size:11px;color:#231b13">${esc(ext.title)}</strong>

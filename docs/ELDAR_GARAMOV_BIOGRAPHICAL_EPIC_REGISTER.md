@@ -19,7 +19,7 @@ The labels describe repository evidence, not story quality. A fact may be establ
 
 1. `ELDAR_GARAMOV_CANON.md` — binding character invariant and continuity rules.
 2. `game/eldar-sovereign-canon.js` — structured biography, chronology, attributes, formative betrayals, additional traumas, feats, character matrix, people, preferences, animals and weapons.
-3. `adventure-USN2mtkSgpdm-story-cards-548.json` — 1,000 extended Story Cards; Eldar's principal card is entry 548 in human numbering (array index 547).
+3. `adventure-USN2mtkSgpdm-story-cards-548.json` — 1,015 extended Story Cards; Eldar's principal card is entry 548 in human numbering (array index 547).
 4. `docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md` — source-preserved pre-war novel, including the principal Eldar chapters.
 5. `game/chronicle-book.js` — in-game pre-war novel, dramatis personae, historical milestone codex and searchable chronicle.
 6. `game/canon-data.js`, `game/npc-dossiers.js`, `game/selectors/world-intelligence.js`, `game/gemini-bridge.js` and `game/ui/character-dossier.js` — live character, AI context and dossier presentation.

@@ -188,7 +188,7 @@ export const TUTORIAL_STEPS = [
     text: 'Hover any settlement to preview an A* march corridor with grain cost, press / or Ctrl+Shift+K for Universal Search (1,080 sites, 109 NPCs, 1,025 Story Cards), Ctrl+K for 1,000 Skills, or Q–Y / O for Map Lenses.',
     whatIsThis: 'High Throne recognition requires 4 of 7 Electors; outside envoys must halt at Frostgate Outer Hall unless you grant a writ.',
     whyItMatters: 'Occupying a throne or winning a battle does not confer lawful recognition without 4 Elector seals and winter grain security.',
-    whatCanIDo: 'Open Diplomacy & Electors to parley with envoys or press / to search all 1,019 Story Cards.',
+    whatCanIDo: 'Open Diplomacy & Electors to parley with envoys or press / to search all 1,025 Story Cards.',
     whatMightHappen: 'Every treaty, writ, or embargo propagates through the causal chronicle and NPC memory.',
     showMeDrawer: 'diplomacy'
   }
@@ -610,7 +610,7 @@ class BlackWarrantApp {
 
     document.getElementById('titleVersionBtn')?.addEventListener('click', () => {
       audio.playClick();
-      this.showFeedback('The Black Warrant v1.0.4 "VALEDORN" · Pure-2D Canvas2D · 1,019 Story Cards · 1,080 Navigable Locations (24,000 Spatial Records).');
+      this.showFeedback('The Black Warrant v1.0.4 "VALEDORN" · Pure-2D Canvas2D · 1,025 Story Cards · 1,080 Navigable Locations (24,000 Spatial Records).');
     });
 
     document.getElementById('startCampaignBtn').addEventListener('click', (e) => {
@@ -3123,7 +3123,7 @@ class BlackWarrantApp {
       }
     });
 
-    // Live search inputs inside Encyclopedia (1,019 Story Cards), Character (1,000 Skills) & Book I Reader
+    // Live search inputs inside Encyclopedia (1,025 Story Cards), Character (1,000 Skills) & Book I Reader
     document.addEventListener('input', (e) => {
       if (e.target && e.target.matches && e.target.matches('[data-court-search]')) {
         updateCourtPresenceFilter(e.target.closest('[data-court-root]'));
