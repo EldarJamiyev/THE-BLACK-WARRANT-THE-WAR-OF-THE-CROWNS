@@ -338,7 +338,11 @@ test('the five Second Founding location dilemmas are live, state-backed and one-
     assert.equal(recordCampaignDilemmaResolution(state, {...event,campaignEngine:true,recurrenceKey:key,id:'test_'+key}, event.choices[0].id, state.meta.totalDaysElapsed+1), true);
     assert.equal(state.politics.storyFlags['second_founding:' + key], true, key + ' must persist a stable story-flag lock');
     state.eventEcosystem.history = [];
-    assert.equal(template.inspect(state), null, key + ' must not offer the completed one-shot dilemma again even after bounded history is pruned');
+    assert.equal(
+      evaluateCampaignEventCandidates(state).some(candidate => candidate.template.key === key),
+      false,
+      key + ' must not be selected again after its permanent lock survives bounded-history pruning'
+    );
   }
 });
 
