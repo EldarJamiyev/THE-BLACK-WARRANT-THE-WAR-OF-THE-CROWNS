@@ -72,8 +72,8 @@ This register is authoritative for the names and roles above. Further biographie
 
 | Name | Established role and Day-1 status | Continuity boundary |
 |---|---|---|
-| **Commander Othric Marrowe** | Former occupation garrison commander; dead before Campaign Day 1. | No death date, cause, location or detailed biography is established. |
-| **Provost Serad Veyl** | Former occupation provost and interrogator; dead before Campaign Day 1. | No death date, cause, location or detailed biography is established. |
+| **Commander Othric Marrowe** | Former occupation garrison commander; at Eldar age twenty he refused Eldar’s single offer of surrender with drawn steel and was killed in single combat by Eldar in Blackthorne Keep’s inner bailey. | No exact calendar date or further biography is established. |
+| **Provost Serad Veyl** | Former occupation provost and interrogator; at Eldar age twenty he was captured alive after fracturing Serella’s left wrist, tried publicly in the reopened High Court and lawfully executed under the First Compact. | No exact calendar date, execution method or further biography is established. |
 | **Lord Marshal Bastian Harrow** | Commander of the Bitterglass custody network who ordered the transfer during which Elira was killed; alive in Rimegard at Campaign Day 1, stripped of command after the Red Thaw and sheltered by old noble patrons. | Do not place him in the Domain, restore his command or invent a trial or later fate. |
 | **Kellen Draust** | Former Bitterglass Custody Warden; alive in Rimegard at Campaign Day 1. | Do not transfer Harrow’s network command to Draust or invent additional acts or a later fate. |
 
