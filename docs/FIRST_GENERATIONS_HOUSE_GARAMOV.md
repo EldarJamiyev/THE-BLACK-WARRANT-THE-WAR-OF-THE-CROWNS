@@ -30,7 +30,7 @@ The physical geography and communities endured through the occupation. The moder
 
 ## 5. Roderan, Elira and the common-born family
 
-Roderan Garamov was Vane’s son and Eldar’s father. He was common-born and rose through military service to Lord Marshal of the Frost-Vanguard. He did not inherit a ducal office. King Arveth II publicly executed him when Eldar was fifteen.
+Roderan Garamov was Vane’s son and Eldar’s father. He was common-born and rose through military service to Lord Marshal of the Frost-Vanguard. He did not inherit a ducal office. King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered his public execution at Frostgate Outer Hall when Eldar was fifteen.
 
 Elira Garamov was common-born, worked in field medical support and supply/casualty records, and was known as **The Keeper of the Field Names**. She was seized as a hostage when Roderan was executed and later killed in loyalist custody when Eldar was twenty-seven. She was never a Duchess.
 
