@@ -141,6 +141,7 @@ def parse_args():
     p.add_argument("--samples", type=int, default=16, help="Cycles CPU bake samples")
     p.add_argument("--target-height", type=float, default=0.0, help="Real-world target Z height in meters")
     p.add_argument("--preserve-parts", action="store_true", help="Keep separate sub-parts instead of joining")
+    p.add_argument("--pick-mesh", default="", help="Keep only the single imported mesh object matching this name")
     p.add_argument("--qa-sheet", default="", help="Output path for 4-angle + wireframe QA contact sheet PNG")
     p.add_argument("--qa-json", default="", help="Output path for numeric qa_report.json")
     p.add_argument("--register-id", default="", help="Register verified model ID in assets/models_3d/manifest.json")
@@ -245,6 +246,12 @@ def sanitize_and_budget(obj, asset_type):
         dec.ratio = ratio
         dec.use_collapse_triangulate = False
         bpy.ops.object.modifier_apply(modifier=dec.name)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.delete_loose()
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+    obj.data.validate(verbose=False)
 
     # Preserve crisp masonry corners on dense (>=15k tri) architecture meshes
     if asset_type == "architecture" and len(obj.data.polygons) >= 15000:
@@ -687,7 +694,8 @@ def render_4angle_qa_sheet(obj, qa_sheet_path):
         if tag == "top" and len(obj.data.polygons) <= 35000:
             try:
                 wire_mat = bpy.data.materials.new("_QA_WireOverlay")
-                wire_mat.use_nodes = True
+                if hasattr(wire_mat, "use_nodes") and not wire_mat.node_tree:
+                    wire_mat.use_nodes = True
                 wbsdf = next((n for n in wire_mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
                 if wbsdf:
                     wbsdf.inputs["Base Color"].default_value = (0.88, 0.72, 0.36, 1.0)
@@ -696,7 +704,8 @@ def render_4angle_qa_sheet(obj, qa_sheet_path):
                         wbsdf.inputs["Emission Strength"].default_value = 0.85
                 obj.data.materials.append(wire_mat)
                 wire_mod = obj.modifiers.new("_QA_Wire", "WIREFRAME")
-                wire_mod.thickness = max(0.002, radius * 0.0035)
+                wire_mod.thickness = max(0.001, min(0.008, radius * 0.002))
+                wire_mod.use_even_offset = False
                 wire_mod.use_replace = False
                 wire_mod.material_offset = max(1, len(obj.data.materials) - 1)
             except Exception:
@@ -786,6 +795,16 @@ def main():
         t0 = time.time()
         clear_scene()
         meshes = import_model(args.input)
+        if args.pick_mesh:
+            picked = [m for m in meshes if m.name == args.pick_mesh]
+            if not picked:
+                picked = [m for m in meshes if args.pick_mesh.lower() in m.name.lower()]
+            if not picked:
+                raise RuntimeError(f"--pick-mesh '{args.pick_mesh}' did not match any mesh: {[m.name for m in meshes]}")
+            for m in list(meshes):
+                if m not in picked:
+                    bpy.data.objects.remove(m, do_unlink=True)
+            meshes = picked
         target_h = args.target_height if args.target_height > 0 else DEFAULT_HEIGHTS[args.type]
         normalize_scale_and_ground(meshes, target_h)
 
