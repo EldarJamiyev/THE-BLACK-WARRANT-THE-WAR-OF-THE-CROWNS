@@ -32,6 +32,7 @@ import {
   GAZETTEER_LOCATIONS,
   GAZETTEER_ROUTES
 } from './game/world-gazetteer.js';
+import { CANON_CORE_STORY_CARD_COUNT, CANON_EXTENDED_STORY_CARD_COUNT, CANON_TOTAL_STORY_CARD_COUNT } from './game/canon-data.js';
 import {
   CHRONICLE_BOOK_META,
   CHRONICLE_BOOK_PARTS,
