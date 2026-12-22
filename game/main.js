@@ -4006,6 +4006,7 @@ class BlackWarrantApp {
   }
 
   destroySeatDiorama3D() {
+    this._dioramaMountToken = (this._dioramaMountToken || 0) + 1;
     if (this.seatDiorama3D) {
       try { this.seatDiorama3D.destroy(); } catch {}
       this.seatDiorama3D = null;
@@ -4014,17 +4015,20 @@ class BlackWarrantApp {
 
   async mountSeatDiorama3D() {
     this.destroySeatDiorama3D();
+    const mountToken = this._dioramaMountToken;
     const canvas = document.getElementById('seatDiorama3dCanvas');
     const statusEl = document.getElementById('seatDiorama3dStatus');
     if (!canvas) return;
     try {
       const mod = await import('./scene3d/sovereign-seat-diorama-3d.js');
-      if (this.activeViewMode !== 'seat' || this.sovereignSeatTab !== 'diorama_3d') return;
+      if (mountToken !== this._dioramaMountToken || this.activeViewMode !== 'seat' || this.sovereignSeatTab !== 'diorama_3d') return;
       this.seatDiorama3D = new mod.SovereignSeatDiorama3D(canvas, this.sim, (msg) => {
         if (statusEl) statusEl.textContent = msg;
       });
     } catch {
-      if (statusEl) statusEl.textContent = 'WebGL2 unavailable on this browser — use Command Chamber [E].';
+      if (mountToken === this._dioramaMountToken && statusEl) {
+        statusEl.textContent = 'WebGL2 unavailable on this browser — use Command Chamber [E].';
+      }
     }
   }
 

@@ -119,3 +119,24 @@ test('Sovereign Seat 3D Keep Diorama tab renders WebGL2 canvas & live Watch Beac
   assert.match(html, /data-testid="seat-diorama-3d-canvas"/);
   assert.match(html, /data-action="toggle-watch-beacons"/);
 });
+
+test('Wave 5: WebGL2 3D Stage & Seat Diorama enforce context-loss recovery, Draco/texture disposal, terrain grounding & monotonic mount token', () => {
+  const stageSrc = fs.readFileSync(path.join(ROOT, 'game/scene3d/blackthorne-stage-3d.js'), 'utf8');
+  assert.match(stageSrc, /export function sampleShowcaseTerrainHeight\(/);
+  assert.match(stageSrc, /webglcontextlost/);
+  assert.match(stageSrc, /webglcontextrestored/);
+  assert.match(stageSrc, /this\.dracoLoader\?\.dispose\?\.\(\)/);
+  assert.match(stageSrc, /disposeMaterialAndTextures/);
+  assert.match(stageSrc, /this\.modelsSucceeded > 0/);
+  assert.match(stageSrc, /PMREMGenerator/);
+
+  const dioramaSrc = fs.readFileSync(path.join(ROOT, 'game/scene3d/sovereign-seat-diorama-3d.js'), 'utf8');
+  assert.match(dioramaSrc, /webglcontextlost/);
+  assert.match(dioramaSrc, /this\.renderer\.shadowMap\.enabled = true/);
+  assert.match(dioramaSrc, /depthWrite: false/);
+  assert.match(dioramaSrc, /this\.dracoLoader\?\.dispose\?\.\(\)/);
+  assert.match(dioramaSrc, /disposeMaterialAndTextures/);
+
+  const mainSrc = fs.readFileSync(path.join(ROOT, 'game/main.js'), 'utf8');
+  assert.match(mainSrc, /_dioramaMountToken/);
+});

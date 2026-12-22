@@ -669,6 +669,10 @@ class BlackthorneShowcaseApp {
 
   _bindEvents() {
     window.addEventListener('resize', () => this._resize());
+    window.addEventListener('pagehide', () => {
+      try { this.stage3d?.dispose?.(); } catch {}
+      this.stage3d = null;
+    });
 
     // Opening beacon click
     this.dom.btnLightBeacon.addEventListener('click', () => this.lightTheBeacon());
