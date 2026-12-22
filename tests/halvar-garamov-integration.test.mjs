@@ -1,0 +1,112 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { GameSimulation } from '../game/engine-core.js';
+import {
+  HALVAR_GARAMOV_CHARACTER,
+  HALVAR_GARAMOV_ID,
+  HALVAR_GARAMOV_OPERATIONAL_LEDGER,
+  HALVAR_CANON_INVARIANTS,
+  HALVAR_DAY_ONE_RELATIONSHIP
+} from '../game/halvar-garamov-canon.js';
+import {
+  getAuthoritativeCharacter,
+  SUPPLEMENTAL_COGNITIVE_NPCS
+} from '../game/npc-dossiers.js';
+import { CANON_CHARACTERS } from '../game/canon-data.js';
+import { CHARACTER_LINEAGE_MAP, POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
+import {
+  CAMPAIGN_EVENT_TEMPLATES,
+  createInitialCampaignEventState,
+  evaluateCampaignEventCandidates,
+  recordCampaignDilemmaResolution
+} from '../game/campaign-event-engine.js';
+
+test('Halvar is a searchable supplemental NPC without changing fixed canonical character counts', () => {
+  assert.equal(HALVAR_GARAMOV_ID, 'halvar_garamov');
+  assert.equal(getAuthoritativeCharacter(HALVAR_GARAMOV_ID).name, 'Halvar Garamov');
+  assert.ok(SUPPLEMENTAL_COGNITIVE_NPCS.some(character => character.id === HALVAR_GARAMOV_ID));
+  assert.equal(CANON_CHARACTERS.some(character => character.id === HALVAR_GARAMOV_ID), false);
+  assert.equal(HALVAR_GARAMOV_CHARACTER.ageAtCampaignStart, 54);
+  assert.equal(HALVAR_GARAMOV_CHARACTER.personality.cruelty, 88);
+  assert.equal(HALVAR_GARAMOV_CHARACTER.attributes.fieldcraft, 94);
+  assert.equal(HALVAR_GARAMOV_CHARACTER.attributes.tacticalAmbush, 90);
+  assert.equal(HALVAR_GARAMOV_CHARACTER.portraitStatus, 'pending_source_asset');
+  assert.equal(HALVAR_GARAMOV_CHARACTER.art, null);
+  assert.equal(HALVAR_GARAMOV_OPERATIONAL_LEDGER.length, 12);
+  assert.equal(HALVAR_CANON_INVARIANTS.distinctHistoricalMembers, 24);
+  assert.equal(HALVAR_CANON_INVARIANTS.dayOnePartyStrength, 15);
+});
+
+test('Halvar is linked to the correct Garamov family members without a succession claim', () => {
+  const halvar = CHARACTER_LINEAGE_MAP.halvar_garamov;
+  assert.deepEqual(halvar.parents, ['vane_garamov']);
+  assert.deepEqual(halvar.siblings, ['roderan_garamov']);
+  assert.deepEqual(halvar.niecesNephews, ['serella_garamov', 'eldar_garamov', 'togrul_garamov']);
+  assert.equal(halvar.lineageStatus, 'confirmed_canon');
+  assert.equal(halvar.politicalStatus, 'independent_external_outlaw_no_succession_claim');
+  assert.ok(CHARACTER_LINEAGE_MAP.eldar_garamov.auntsUncles.includes('halvar_garamov'));
+  assert.ok(CHARACTER_LINEAGE_MAP.serella_garamov.auntsUncles.includes('halvar_garamov'));
+  assert.ok(CHARACTER_LINEAGE_MAP.togrul_garamov.auntsUncles.includes('halvar_garamov'));
+  assert.ok(POLITICAL_ARCHIVE_CARDS.some(card => card.id === 'pol_halvar_garamov'));
+  assert.deepEqual(HALVAR_DAY_ONE_RELATIONSHIP, {
+    targetId: 'eldar_garamov',
+    direction: 'halvar_garamov_to_eldar_garamov',
+    trust: 64, standing: 15, deterrence: 95, respect: 92,
+    loyalty: 78, affection: 74, resentment: 58
+  });
+});
+
+test('The Unpardoned exists as a fifteen-person external scout party and never receives Domain entry', () => {
+  const sim = new GameSimulation({ seed: 20261223 });
+  const party = sim.state.parties.find(item => item.id === 'halvar_unpardoned');
+  assert.ok(party);
+  assert.equal(party.name, 'The Unpardoned (Frost-Hounds)');
+  assert.equal(party.polityId, 'garam');
+  assert.equal(party.archetype, 'scout');
+  assert.equal(party.strength, 15);
+  assert.equal(party.hasDomainPermit, false);
+  assert.equal(party.independent, true);
+  assert.equal(party.excludedFromOfficialForceTotals, true);
+  assert.equal(party.startNodeId, 'wolfhaven');
+  assert.equal(party.targetNodeId, 'rimegard');
+  assert.deepEqual(party.loopTargets, ['wolfhaven', 'rimegard']);
+  assert.ok(party.route.every(nodeId => sim.graph.getNode(nodeId)?.polityId !== 'garamov_domain'));
+  assert.equal(HALVAR_CANON_INVARIANTS.blackBannerDelta, 0);
+  assert.equal(HALVAR_CANON_INVARIANTS.domainSecurityDelta, 0);
+  assert.equal(HALVAR_CANON_INVARIANTS.keepRosterDelta, 0);
+  assert.equal(HALVAR_CANON_INVARIANTS.newSettlementDelta, 0);
+});
+
+test('Halvar campaign events unlock in sequence, require the external party and persist one-shot choices', () => {
+  const state = {
+    meta: { totalDaysElapsed: 2, seed: 20261223 },
+    parties: [{ id: 'halvar_unpardoned', currentNodeId: 'wolfhaven', locationId: 'wolfhaven' }],
+    politics: { storyFlags: {} },
+    eventEcosystem: createInitialCampaignEventState()
+  };
+  const resolve = (key, day, choiceIndex = 0) => {
+    state.meta.totalDaysElapsed = day - 1;
+    const candidate = evaluateCampaignEventCandidates(state).find(item => item.template.key === key);
+    assert.ok(candidate, key + ' should be eligible on campaign day ' + day);
+    const built = candidate.template.build(state, candidate.facts);
+    const event = {
+      id: 'test_' + key,
+      campaignEngine: true,
+      recurrenceKey: key,
+      conditionFingerprint: candidate.fingerprint,
+      choices: built.choices
+    };
+    assert.ok(recordCampaignDilemmaResolution(state, event, built.choices[choiceIndex].id, day));
+    assert.equal(state.politics.storyFlags['second_founding:' + key], true);
+  };
+
+  assert.equal(CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === 'halvar_outer_signal').oneShot, true);
+  assert.ok(evaluateCampaignEventCandidates(state).some(item => item.template.key === 'halvar_outer_signal'));
+  assert.equal(evaluateCampaignEventCandidates({ ...state, parties: [] }).some(item => item.template.key === 'halvar_outer_signal'), false);
+
+  resolve('halvar_outer_signal', 3);
+  resolve('halvar_ashened_hearth', 4, 1);
+  resolve('halvar_outer_hall_parley', 6, 1);
+  assert.equal(evaluateCampaignEventCandidates(state).some(item => item.template.key.startsWith('halvar_')), false);
+});
