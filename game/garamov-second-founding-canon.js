@@ -40,7 +40,7 @@ export const GARAMOV_RECKONING_LEDGER = Object.freeze({
   ]),
   aliveAtRimegardOnCampaignDay1: Object.freeze([
     Object.freeze({name:'Lord Marshal Bastian Harrow',identity:'Former commander of the Bitterglass custody network',status:'Alive in Rimegard; stripped of command after the Red Thaw and sheltered by old noble patrons.'}),
-    Object.freeze({name:'Kellen Draust',identity:'Bitterglass Custody Warden',status:'Alive in Rimegard; former custody administrator. No further fate or unrecorded act is assigned.'})
+    Object.freeze({name:'Kellen Draust',identity:'Bitterglass Custody Warden',status:'Alive and concealed within Bastian Harrow’s Rimegard retinue on Campaign Day 1; subordinate former warden, directly tied to Elira’s final custody transfer. No further act, trial or later fate is assigned; disclose identity or position only through a credible information path.'})
   ]),
   totals:Object.freeze({dead:3,alive:2}),
   rules:Object.freeze(['Othric’s age-20 death by single combat in the inner bailey and Serad’s age-20 public High Court trial and lawful execution under the First Compact are fixed; do not invent exact calendar dates, Serad’s execution method, additional witnesses or further biographies.','The two living figures remain in Rimegard at Campaign Day 1; do not place them in the Domain or Deep Reach.','Kingslayer is hostile propaganda directed at Eldar after Arveth II’s death, never an official title or literal identity.'])
