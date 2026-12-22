@@ -17,6 +17,8 @@ import {
 import { CANON_CHARACTERS } from '../game/canon-data.js';
 import { CHARACTER_LINEAGE_MAP, POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
 import { getDirectedRelationship } from '../game/living-realm.js';
+import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
+import { getExpandedCharacterJourney } from '../game/character-journey-weave.js';
 import {
   CAMPAIGN_EVENT_TEMPLATES,
   evaluateCampaignEventCandidates,
@@ -42,6 +44,15 @@ test('Halvar is a searchable supplemental NPC without changing fixed canonical c
   assert.equal(HALVAR_GARAMOV_OPERATIONAL_LEDGER.length, 12);
   assert.equal(HALVAR_CANON_INVARIANTS.distinctHistoricalMembers, 24);
   assert.equal(HALVAR_CANON_INVARIANTS.dayOnePartyStrength, 15);
+  const literary = getCharacterLiteraryProfile(HALVAR_GARAMOV_ID);
+  assert.ok(literary);
+  assert.ok(literary.dialogueRules.some(rule => /sober|northern|wind/i.test(rule)));
+  assert.ok(literary.canonBoundaries.some(rule => /Rovan III/i.test(rule)));
+  assert.ok(literary.canonBoundaries.some(rule => /Bitterglass Custody Warden/i.test(rule)));
+  const journey = getExpandedCharacterJourney(HALVAR_GARAMOV_ID);
+  assert.equal(journey.document, 'manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md');
+  assert.equal(journey.foundationDocument, 'docs/HALVAR_GARAMOV_ASH_REAVER_CANON.md');
+  assert.ok(journey.runtimeGuidance.includes('evidence-bounded'));
 });
 
 test('Halvar is linked to the correct Garamov family members without a succession claim', () => {
