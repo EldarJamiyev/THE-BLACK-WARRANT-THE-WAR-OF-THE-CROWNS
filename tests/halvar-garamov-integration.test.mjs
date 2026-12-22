@@ -5,6 +5,7 @@ import { GameSimulation } from '../game/engine-core.js';
 import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import {
   HALVAR_GARAMOV_CHARACTER,
+  HALVAR_GARAMOV_PORTRAIT,
   HALVAR_GARAMOV_PRIME_PROFILE,
   HALVAR_GARAMOV_ID,
   HALVAR_GARAMOV_OPERATIONAL_LEDGER,
@@ -16,7 +17,7 @@ import {
   getCharacterCapabilities,
   SUPPLEMENTAL_COGNITIVE_NPCS
 } from '../game/npc-dossiers.js';
-import { CANON_CHARACTERS } from '../game/canon-data.js';
+import { ART_ASSETS, CANON_CHARACTERS, formatArtUrl, getCharacterPortraitMarkup, getPortraitTier } from '../game/canon-data.js';
 import { CHARACTER_LINEAGE_MAP, POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
 import { getDirectedRelationship } from '../game/living-realm.js';
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
@@ -24,6 +25,7 @@ import { getExpandedCharacterJourney } from '../game/character-journey-weave.js'
 import {
   CAMPAIGN_EVENT_TEMPLATES,
   evaluateCampaignEventCandidates,
+  tickCampaignWorldEvents,
   recordCampaignDilemmaResolution
 } from '../game/campaign-event-engine.js';
 
@@ -70,8 +72,15 @@ test('Halvar is a searchable supplemental NPC without changing fixed canonical c
   assert.match(HALVAR_GARAMOV_CHARACTER.physicalDescription, /lance graze across the ribs/i);
   assert.match(HALVAR_GARAMOV_CHARACTER.combatDoctrine, /takes no prisoners/i);
   assert.equal(HALVAR_GARAMOV_CHARACTER.prisonerPolicy.startsWith('No prisoners'), true);
-  assert.equal(HALVAR_GARAMOV_CHARACTER.portraitStatus, 'pending_source_asset');
-  assert.equal(HALVAR_GARAMOV_CHARACTER.art, null);
+  assert.equal(HALVAR_GARAMOV_CHARACTER.portraitStatus, 'assigned_source_asset');
+  assert.equal(HALVAR_GARAMOV_PORTRAIT, 'assets/art/characters/Halvar Garamov, The Ash-Reaver, Paternal Uncle of Eldar Garamov, Former Frost-Vanguard Scout-Captain, and Outlaw Commander of The Unpardoned..png');
+  assert.equal(HALVAR_GARAMOV_CHARACTER.art, HALVAR_GARAMOV_PORTRAIT);
+  assert.equal(ART_ASSETS.characters.halvarGaramov, HALVAR_GARAMOV_PORTRAIT);
+  assert.equal(getPortraitTier(HALVAR_GARAMOV_CHARACTER), 1);
+  const halvarPortraitMarkup = getCharacterPortraitMarkup(HALVAR_GARAMOV_CHARACTER, 'portrait-thumb');
+  assert.ok(halvarPortraitMarkup.includes(`src="${formatArtUrl(HALVAR_GARAMOV_PORTRAIT)}"`));
+  assert.ok(halvarPortraitMarkup.includes(`data-full-art="${formatArtUrl(HALVAR_GARAMOV_PORTRAIT)}"`));
+  assert.equal(halvarPortraitMarkup.includes('thumbs-extended'), false, 'all portrait sizes use the same original Halvar PNG');
   assert.equal(HALVAR_GARAMOV_OPERATIONAL_LEDGER.length, 12);
   assert.equal(HALVAR_CANON_INVARIANTS.distinctHistoricalMembers, 24);
   assert.equal(HALVAR_CANON_INVARIANTS.dayOnePartyStrength, 15);
@@ -160,6 +169,9 @@ test('Halvar campaign events unlock in sequence, require the external party and 
   assert.equal(CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === 'halvar_outer_signal').oneShot, true);
   assert.ok(evaluateCampaignEventCandidates(state).some(item => item.template.key === 'halvar_outer_signal'));
   assert.equal(evaluateCampaignEventCandidates(noPartySim.state).some(item => item.template.key === 'halvar_outer_signal'), false);
+  const ambientIncidentSim = new GameSimulation({ seed: 20261227 });
+  ambientIncidentSim.state.meta.totalDaysElapsed = 2;
+  assert.doesNotThrow(() => tickCampaignWorldEvents(ambientIncidentSim.state), 'build()-based Halvar story templates must not enter the ambient text() incident pipeline');
 
   resolve('halvar_outer_signal', 3);
   resolve('halvar_ashened_hearth', 4, 1);
