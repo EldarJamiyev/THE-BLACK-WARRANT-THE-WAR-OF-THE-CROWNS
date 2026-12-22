@@ -24,7 +24,7 @@ Eldar returned the paper without breaking its seal. The claim would be registere
 
 That evening, a second report arrived. King Arveth II, the deposed former King of Garam and predecessor of King Rovan III, had assembled a 14,000-person coalition from allied Lesser Crown contingents and contracted formations. He was no longer the reigning sovereign: King Rovan III was already reigning by Eldar’s age-twenty meeting. Arveth II’s personal name, the circumstances and date of his departure from the throne, and his intervening whereabouts were not established by the reports and were not supplied by Eldar. The coalition was not a Garam Imperial levy. Its officers had been observed carrying copied versions of the same mineral claim.
 
-Eldar sent the evidence to Odran Voss for authentication and ordered the frontier watches to report movement without provoking it. He also sent a formal notice to Rimegard. King King Rovan III was already reigning by Eldar’s age-twenty meeting; Arveth II’s armed claim did not reopen the succession, create a vacancy or suspend the Compact. The question was whether the coalition would be stopped before its survey claim became an invasion.
+Eldar sent the evidence to Odran Voss for authentication and ordered the frontier watches to report movement without provoking it. He also sent a formal notice to Rimegard. King Rovan III was already reigning by Eldar’s age-twenty meeting; Arveth II’s armed claim did not reopen the succession, create a vacancy or suspend the Compact. The question was whether the coalition would be stopped before its survey claim became an invasion.
 
 ### II. Whitebarrow
 
