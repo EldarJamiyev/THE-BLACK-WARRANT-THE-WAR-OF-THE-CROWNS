@@ -122,9 +122,9 @@ export function buildFamilyTreeModel(simOrState) {
       parleyAvailable: false,
       claimFactors: [
         { label: 'Military Service', value: 'Lord Marshal of the Frost-Vanguard' },
-        { label: 'Death', value: 'Publicly executed on King Arveth II’s order when Eldar was 15' }
+        { label: 'Death', value: 'Publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was 15' }
       ],
-      notes: 'Common-born career soldier and decorated Lord Marshal of the Frost-Vanguard. Publicly executed by King Arveth II when Eldar was fifteen; he held no hereditary ducal or sovereign office.'
+      notes: 'Common-born career soldier and decorated Lord Marshal of the Frost-Vanguard. Publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was fifteen; he held no hereditary ducal or sovereign office.'
     },
     {
       id: 'vane_garamov',
