@@ -78,7 +78,7 @@ test('Red Thaw is a completed historical campaign, fully searchable and visible 
   assert.ok(ids.indexOf('ch_11a') < ids.indexOf('ch_12'));
   const interlude = CHRONICLE_BOOK_CHAPTERS.find(chapter => chapter.id === 'ch_11a');
   assert.equal(interlude.number, 11.5);
-  assert.ok(interlude.entities.some(entity => entity.includes('King Arveth II')));
+  assert.ok(interlude.entities.includes('the unnamed former King of Garam'));
   assert.ok(interlude.entities.includes('King Rovan III'));
   assert.ok(HISTORICAL_MILESTONES_CODEX.some(milestone =>
     milestone.id === 'ms_red_thaw_frostgate' && milestone.era === 'Eldar Age 25'

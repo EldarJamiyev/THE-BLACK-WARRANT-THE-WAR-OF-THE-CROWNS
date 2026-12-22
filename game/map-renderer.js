@@ -3045,6 +3045,30 @@ export class WorldMapRenderer {
         ctx.textBaseline = 'middle';
         ctx.fillText(`T${fortLvl}·${liveGarr}`, s.x, py + pillH * 0.5);
       }
+      if (tier >= 3 && this.sim.state.livingRealm?.generatedTerritorialOverrides && this.sim.graph?.getNode) {
+        const scaleFactor = Math.sqrt(Math.max(0.24, this.scale));
+        let regPills = 0;
+        for (const [gid, ov] of Object.entries(this.sim.state.livingRealm.generatedTerritorialOverrides)) {
+          if (regPills >= 32 || (!ov?.occupation && (ov?.garrisonStrength ?? 0) < 80)) continue;
+          const gn = this.sim.graph.getNode(gid);
+          if (!gn || gn.x < minWX - 80 || gn.x > maxWX + 80 || gn.y < minWY - 80 || gn.y > maxWY + 80) continue;
+          const pillW = 36 / scaleFactor;
+          const pillH = 12 / scaleFactor;
+          const px = gn.x - pillW * 0.5;
+          const py = gn.y - 18 / scaleFactor;
+          ctx.fillStyle = ov?.occupation ? 'rgba(138, 66, 26, 0.90)' : 'rgba(16, 22, 32, 0.86)';
+          ctx.fillRect(px, py, pillW, pillH);
+          ctx.strokeStyle = ov?.occupation ? '#f6b26b' : '#8cb0d8';
+          ctx.lineWidth = 1.0 / this.scale;
+          ctx.strokeRect(px, py, pillW, pillH);
+          ctx.fillStyle = '#f6eedc';
+          ctx.font = `700 ${Math.max(6.5, Math.round(7.6 / scaleFactor))}px system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`${Math.round(ov?.garrisonStrength ?? gn.garrison ?? 0)}`, gn.x, py + pillH * 0.5);
+          regPills++;
+        }
+      }
       ctx.restore();
     }
 
@@ -3056,7 +3080,7 @@ export class WorldMapRenderer {
         if (s.x < minWX - 100 || s.x > maxWX + 100 || s.y < minWY - 100 || s.y > maxWY + 100) continue;
         const st = states[s.id];
         const prosp = Math.round(st?.prosperityPct ?? (s.tier === 'capital' ? 82 : s.tier === 'city' ? 72 : 58));
-        const dev = Math.round(st?.devastation ?? st?.devastationPct ?? 0);
+        const dev = Math.round(st?.devastationPct ?? st?.devastation ?? 0);
         const scaleFactor = Math.sqrt(Math.max(0.24, this.scale));
         const pillW = 36 / scaleFactor;
         const pillH = 13 / scaleFactor;
@@ -3072,6 +3096,32 @@ export class WorldMapRenderer {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(dev >= 20 ? `-${dev}%` : `${prosp}%`, s.x, py + pillH * 0.5);
+      }
+      if (tier >= 3 && this.sim.state.livingRealm?.generatedTerritorialOverrides && this.sim.graph?.getNode) {
+        const scaleFactor = Math.sqrt(Math.max(0.24, this.scale));
+        let regEco = 0;
+        for (const [gid, ov] of Object.entries(this.sim.state.livingRealm.generatedTerritorialOverrides)) {
+          if (regEco >= 32) break;
+          const dev = Math.round(ov?.devastationPct ?? ov?.devastation ?? 0);
+          if (!ov?.occupation && dev < 20) continue;
+          const gn = this.sim.graph.getNode(gid);
+          if (!gn || gn.x < minWX - 80 || gn.x > maxWX + 80 || gn.y < minWY - 80 || gn.y > maxWY + 80) continue;
+          const pillW = 34 / scaleFactor;
+          const pillH = 12 / scaleFactor;
+          const px = gn.x - pillW * 0.5;
+          const py = gn.y - 18 / scaleFactor;
+          ctx.fillStyle = dev >= 20 ? 'rgba(128, 34, 30, 0.90)' : 'rgba(138, 66, 26, 0.88)';
+          ctx.fillRect(px, py, pillW, pillH);
+          ctx.strokeStyle = dev >= 20 ? '#f28b82' : '#f6b26b';
+          ctx.lineWidth = 1.0 / this.scale;
+          ctx.strokeRect(px, py, pillW, pillH);
+          ctx.fillStyle = '#fff5dc';
+          ctx.font = `700 ${Math.max(6.5, Math.round(7.6 / scaleFactor))}px system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(dev >= 20 ? `-${dev}%` : 'OCC', gn.x, py + pillH * 0.5);
+          regEco++;
+        }
       }
       ctx.restore();
     }
@@ -3116,15 +3166,37 @@ export class WorldMapRenderer {
 
     if (this.lens === 'diplomacy' && this.sim?.state) {
       const focalId = this.selectedDiplomacyPolityId || 'garamov_domain';
-      const focalPol = POLITIES.find(p => p.id === focalId);
-      const focalCap = focalPol?.capitalId ? (this.sim.graph?.getNode?.(focalPol.capitalId) || CANON_SETTLEMENTS.find(s => s.id === focalPol.capitalId)) : null;
+      const resolveLivePolitySeat = (polId) => {
+        const pol = POLITIES.find(x => x.id === polId);
+        const origId = pol?.capitalId || (polId === 'garamov_domain' ? 'blackthorne_keep' : null);
+        const tierRank = { capital: 4, fortress: 3, fort: 3, city: 2, town: 1 };
+        if (origId) {
+          const st = selectTerritorialStatus(this.sim.state, origId, this.sim.graph);
+          if (st?.legalOwnerId === polId) {
+            return this.sim.graph?.getNode?.(origId) || CANON_SETTLEMENTS.find(s => s.id === origId);
+          }
+        }
+        let best = null;
+        let bestScore = -1;
+        for (const s of CANON_SETTLEMENTS) {
+          const st = selectTerritorialStatus(this.sim.state, s.id, this.sim.graph);
+          if (st?.legalOwnerId !== polId) continue;
+          const score = (tierRank[s.tier] || 0) * 10 + (s.fortLevel || 0);
+          if (score > bestScore) {
+            bestScore = score;
+            best = s;
+          }
+        }
+        return best || (origId ? (this.sim.graph?.getNode?.(origId) || CANON_SETTLEMENTS.find(s => s.id === origId)) : null);
+      };
+      const focalCap = resolveLivePolitySeat(focalId);
       if (focalCap) {
         const pacts = this.sim.state.livingRealm?.diplomaticPacts || [];
         const activeWars = (this.sim.state.livingRealm?.activeWars || []).filter(w => w && w.status !== 'concluded');
         ctx.save();
         for (const p of POLITIES) {
-          if (p.id === focalId || !p.capitalId) continue;
-          const cap = this.sim.graph?.getNode?.(p.capitalId) || CANON_SETTLEMENTS.find(s => s.id === p.capitalId);
+          if (p.id === focalId) continue;
+          const cap = resolveLivePolitySeat(p.id);
           if (!cap) continue;
           const atWar = activeWars.some(w =>
             (w.attackerPolityId === focalId && w.defenderPolityId === p.id) ||

@@ -1692,7 +1692,7 @@ test('32. Complete Book I Integration (19 Entries: 18 Numbered Chapters + 1 Inte
   assert.equal(CHRONICLE_BOOK_CHAPTERS[11].number, 11.5);
   assert.equal(CHRONICLE_BOOK_CHAPTERS[12].number, 12);
   assert.equal(stats.parts, 6);
-  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 27); // includes the seven newly registered Garamov founding, occupation and family-history milestones
+  assert.equal(HISTORICAL_MILESTONES_CODEX.length, 20); // five Toğrul–Kael pair-history milestones, four pre-Aldric milestones and the Red Thaw
   for (const id of ['ms_two_queens_under_one_roof', 'ms_unbent_lion_account', 'ms_frostgate_armed_peace', 'ms_road_without_consent']) {
     assert.ok(HISTORICAL_MILESTONES_CODEX.some(milestone => milestone.id === id), `Missing historical milestone ${id}`);
   }
@@ -2033,14 +2033,13 @@ test('35. Sprint 3: Full Save/Load Round-Trip for Sprint 2 State, Cognitive Cont
     ]
   });
 
-  const sourceSiegeWorksPct = sourceSim.state.logistics.activeSieges.blackfen.timberSiegeWorksPct;
   const snapshotJson = sourceSim.toJSON();
   const restoredSim = new GameSimulation();
   assert.ok(restoredSim.loadFromSnapshot(snapshotJson), 'loadFromSnapshot must succeed cleanly');
 
   // Assert zero schema loss across all Sprint 2 fields
   assert.ok(restoredSim.state.logistics.activeSieges.blackfen, 'Active blackfen siege must survive save/load round-trip');
-  assert.equal(restoredSim.state.logistics.activeSieges.blackfen.timberSiegeWorksPct, sourceSiegeWorksPct);
+  assert.equal(restoredSim.state.logistics.activeSieges.blackfen.timberSiegeWorksPct, 48);
   assert.equal(restoredSim.state.logistics.activeSieges.blackfen.daysElapsed, 1);
   assert.equal(restoredSim.state.logistics.activeSiege?.settlementId, 'blackfen');
   assert.equal(restoredSim.state.logistics.domainForces.reservistsCalled, 1800);
@@ -4979,9 +4978,9 @@ test('76. Phase 2 Domain Dirty-Flag Bitmask & Analytical Non-Blocking Terrain Ba
   sim.enqueueCommand({ type: 'SET_TAX_RATE', rate: 11 });
   sim.flushCommandQueue();
 
-  // Build the deterministic world manifest outside the timer so this measures the baker constructor only.
-  const world = generateWorldScaleManifest(8420914);
+  // Analytical TerrainChunkBaker construction should be near-instant (< 40ms even on slow CI)
   const t0 = performance.now();
+  const world = generateWorldScaleManifest(8420914);
   const baker = new TerrainChunkBaker(world, { chunkRenderSize: 128 });
   const initMs = performance.now() - t0;
   const pickId = baker.lookupLocationIdAtWorld(5680, 3120);
@@ -9121,8 +9120,7 @@ test('Eldar Garamov expanded chronology preserves age anchors and unresolved per
   assert.equal(byId.get('frostgate_watershed_lesson')?.age, 12);
   assert.deepEqual(byId.get('trusted_friend')?.ageRange, [15, 16]);
   assert.equal(byId.get('frostgate_relief')?.age, 18);
-  assert.equal(byId.get('roderan_execution')?.age, 15);
-  assert.equal(byId.get('blackthorne_recovery')?.age, 20);
+  assert.equal(byId.get('roderan_death_inheritance')?.age, 20);
   assert.equal(byId.get('widows_notch')?.age, 24);
   assert.equal(byId.get('unforgiven_mistake')?.age, 26);
   assert.equal(byId.get('elira_death')?.age, 27);

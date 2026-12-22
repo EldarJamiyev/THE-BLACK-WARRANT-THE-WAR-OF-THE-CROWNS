@@ -846,8 +846,6 @@ Grand Duchess Aliya Jamiyeva — Eldar’s established wife and Grand Duchess by
 
 Lady Serella Garamov — Age 36; Eldar’s elder sister, Keeper of the Dynastic Register, and chair of the posthumous Regency Council.
 
-Toğrul Garamov — Age 28; youngest full sibling of Serella and Eldar, son of Roderan and Elira, known as The Black Thorn. He is Eldar’s household champion and personal protector, and Kael Draven’s chosen sword-brother. He is not a sworn Black Banner member, officer or commander and adds no personnel to the Banner or the separate Domain-security establishment. His immutable personal loyalty is directed to Eldar alone. [Official portrait](../../assets/art/characters/Toğrul%20Garamov%20%E2%80%94%20The%20Black%20Thorn%20%3B%20HOUSE%20GARAMOV%20%C2%B7%20THE%20YOUNGER%20BROTHER%20OF%20ELDAR%20%C2%B7%20THE%20SOVEREIGN%27S%20PERSONAL%20CHAMPION.jpg).
-
 Lord Cassian Garamov — Eldar’s cousin; publicly loyal within Blackthorne’s inner circle, secretly compromised by Master Severic Nhal of the Veiled Court.
 
 Lord Cedric Ravenshield — Captain-General and second-in-command of the Black Banner; temporary military custodian under the Command Continuity Charter.

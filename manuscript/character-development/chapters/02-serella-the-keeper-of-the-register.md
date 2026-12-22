@@ -1,7 +1,7 @@
 # THE KEEPER OF THE REGISTER
 ## A character chapter for Serella Garamov
 ### Third-person limited viewpoint: Serella
-### Chronology: family memories from childhood, Roderan's execution and Elira's Bitterglass custody; principal narrative from the first spring after Eldar's marriage at age thirty-one through the late-autumn Standing Regency Writ
+### Chronology: family memories from childhood and Elira's final illness; principal narrative from the first spring after Eldar's marriage at age thirty-one through the late-autumn Standing Regency Writ
 ### Continuity: pre-campaign; no calendar date supplied
 
 **Manuscript status:** New literary expansion grounded in the established lifetime chronicle, the character registry and the first Aliya viewpoint chapter. The chapter develops Serella's independent interior life, her work as Keeper of the Dynastic Register, her relationship with Eldar and Cassian, her two-moon observation of Aliya, and her constitutional responsibilities. It adds no new betrayal, death, birth event, secret faction, succession outcome or fixed calendar date.
@@ -124,21 +124,31 @@ That lesson sat uneasily beside Serella's natural vigilance. She was capable of 
 
 She had been trained by a mother who would ask what the evidence showed, and by a father who would ask what the work on the ground could sustain. She had no excuse to answer either question with a feeling alone.
 
-## IV. The House Without Her
+## IV. The Five Weeks
 
-Elira's absence did not begin when she died. It began at Frostgate Outer Hall, when King Arveth II and Lord Marshal Bastian Harrow jointly violated safe conduct under a truce flag and ordered Roderan's public execution while Eldar was fifteen. Elira was seized at the same time as a hostage and taken into the Crown's Bitterglass custody network. For Serella, the event broke the ordinary shape of the household in two: her father was publicly killed, while her mother was removed from the family's reach and made difficult to locate through the machinery of occupation.
+Elira's final illness had not made the Keep stop.
 
-Elira had never been a Duchess. She had been a common-born field medical and winter-supply records organiser, known for the work later remembered as **the Keeper of the Field Names**. Serella knew her through practical duties as much as through affection: petitions, household accounts, relief obligations, names attached to requisitions, and the insistence that a record must preserve the person whose claim it described. Those lessons remained in the Register even when Elira herself could no longer return to the table.
+Serella had known, even before those five weeks, that the House did not have the luxury of suspending every ordinary obligation when a member of the family suffered. The gate watch still changed. Petitioners still came to the Hall. Granary figures still required review. The infirmary still needed supplies. The people who worked in the Domain could not be asked to pause their lives because the Duchess was ill.
 
-The later record placed Elira within the Bitterglass House of Custody and its walled-off upper gallery at Bitterglass Mine. The Field Names Ledger was preserved there in fragments: erased Compact records, payroll traces and names that had not been allowed to disappear quietly. Serella understood that these fragments mattered, but she did not treat them as a complete archive or as proof that authenticated itself. Provenance, copies, gaps and corroboration still mattered. A mother's record could be precious without becoming infallible.
+Understanding that fact did not make it easier to live.
 
-What Serella could establish was bounded. Elira was killed by Arveth loyalists during a transfer ordered by Lord Marshal Bastian Harrow when Eldar was twenty-seven. Serella did not possess a verified exact day, transfer site, witness list or account of the body's disposition. She had not witnessed the killing and did not invent a scene to fill the absence. The loss was real without her supplying details the evidence did not contain.
+The illness followed the damp conditions at Grimwater. The canon did not describe a murder, a poisoning or a hidden hand. It described prolonged lung sickness. Elira's condition worsened through five weeks of fever and failing strength. The family lived from one report to the next, listening for changes that might signal recovery and learning how long a day could become when its most important uncertainty had no answer.
 
-Serella's grief therefore had no single bedside memory around which to arrange itself. There was no final conversation she could safely claim, no five-week vigil, and no physician's report that made the ending comprehensible. There was the earlier seizure, the years of constrained information, the surviving fragments, and the later confirmation that her mother had been killed in custody. The uncertainty did not make the death less certain; it defined the limits of what Serella could honestly say about it.
+Serella was present. She had her own history with her mother, and her grief did not need to be borrowed from Eldar's. She had not been only a daughter who stood at the edge of her brother's sorrow. She had been the child who knew Elira's expectations, the young woman whose work had been corrected by her, and the person who had watched her mother carry public responsibility without making it a performance.
 
-She remembered Elira as a demanding mother whose questions could make an easy explanation impossible, whose judgment sometimes wounded before it taught, and whose work had been shaped by concern for people beyond the household. Serella could miss her without making every memory gentle. Affection did not erase the difficulty of being corrected by a woman who expected her to do better.
+In those weeks the difference between the public office and the private person became impossible to ignore. Elira was still the Duchess in the records, but a title could not make her lungs stronger. A court could continue to sit, but it could not decide the illness away. The household could maintain its duties, but no arrangement of papers could guarantee that Elira would be well enough to return to them.
 
-After Elira's death, the Keep continued. The continuation was necessary and, for a time, almost offensive. Work did not wait for grief to be complete. A record needed to be maintained. People needed answers. The same institutions Elira had served now had to carry on without her.
+Serella learned that competence did not protect a person from grief. It only gave grief work to do.
+
+There were practical matters to attend to. A question would be brought to the household and require a response. A report would need to be checked. Someone would have to carry the relevant paper to the person who could make the decision. She could perform those tasks and still find that the next moment brought her back to the same unanswerable fact: her mother was ill, and the family did not know whether she would recover.
+
+The five weeks did not become a single continuous vigil. Human beings must sleep, eat, wash and return to rooms where other people need them. There were periods when Serella could not remain beside Elira. There were periods when the House required her elsewhere. The distance between those duties felt like an accusation, though she knew it was not one. She could not give every hour to the bedside without abandoning obligations her mother had taught her to honor.
+
+She remembered the strain of leaving a room while the person inside remained ill. She remembered the effort of listening to a report without allowing herself to hear a promise that had not been made. She remembered how the ordinary language of administration began to sound inadequate when applied to something no instrument could settle.
+
+Elira did not become an idealized symbol in Serella's memory. She remained her mother: a woman whose judgment had been demanding, whose questions could make an easy explanation impossible, whose authority had been shaped by a concern for people beyond the household. Serella could miss her without making every memory gentle. Affection did not erase the difficulty of being corrected by a woman who expected her to do better.
+
+After Elira died, the Keep continued. The continuation was necessary and, for a time, almost offensive. Work did not wait for grief to be complete. A record needed to be maintained. People needed answers. The same institution that had been sustained by Elira's work now had to carry on without her.
 
 Serella did not mistake continuation for recovery. She also did not allow grief to become an excuse for neglecting the living. The dead could not be served by letting their obligations fall upon people who had no part in the loss.
 
@@ -148,45 +158,33 @@ It could not tell Serella how much she missed her mother.
 
 That part belonged to memory, and memory was not an entry to be authenticated.
 
-### The winter flight, the Ward cellar and the left wrist
+## V. A Succession Is Not a Cure
 
-When Eldar was fifteen, Serella was nineteen. After the Crown's purge, imperial troops burned the family's modest frontier dwelling while seeking Roderan's medals, maps and survey registers. Serella took eleven-year-old Toğrul through the freezing mountain ravines during the blizzard. She suffered severe frostbite to her hands and feet and went near-starved so that the younger boys could have the last rations. Vane's winter movement required the sledges, pack-mules and shelter arranged by Cedric Ravenshield and the surviving veterans; Serella could not make the mountain easier by pretending that the old man's lungs and joints would bear a march.
+Roderan's death had taught the House that succession was not a ceremonial word.
 
-Later, during Eldar's seventeenth and eighteenth years, when Serella was twenty-one to twenty-two, she entered Blackthorne Ward under a false name to carry medicine and receive clandestine messages from Elira and Master Odran Voss. A garrison sweep caught her before she could complete that work. The provost officers questioned her to force the location of Eldar's camp and the hidden Survey copies from her. The interrogation lasted days in an unheated stone cellar. She was beaten across her back and shoulders. When she refused to sign a false confession declaring Roderan a traitor, an iron-shod boot fractured her left wrist and hand.
+Eldar was twenty when he succeeded their father. The High Court confirmed the succession under the Compact. The legal process mattered. It meant that the House did not depend on a private family declaration or the force of a household preference. The authority passed through the order that governed it.
 
-She was not transferred to a penal dungeon. Eldar and Cedric Ravenshield ambushed the escort wagon on the Rimegate Road and brought her out before that transfer. The surviving account fixes the rescue and injury, not a calendar date, the exact words spoken in the cellar, the names of every guard or an unrecorded casualty. Serad Veyl is the named provost interrogator in the occupation-era reckoning; his role does not make every other participant identifiable.
+Serella knew the necessity of that process. She also knew that the confirmation could not return Roderan.
 
-The fracture left the wrist permanently stiffened. It changed what her hands could do in cold weather and made forged records more than an abstract offence. Her private lap-harp remained hers, but she could play only simpler right-hand phrasing and stopped when the left wrist locked in the cold. She did not surrender the instrument or pretend that practice had restored the old movement. The limitation became part of her life, not the whole of her identity.
+The Register preserved the succession in the form required by law. It did not describe the private burden placed on a son who had lost his father and become responsible for the Domain. It did not contain the sound of a family learning to address Eldar differently in public, or the awkwardness of those who had known him as a boy and now had to bring him decisions that affected the whole jurisdiction. It could not record every silence in the household or every moment when Serella had to remember that her brother was grieving even while he exercised authority.
 
-## V. A Mandate Is Not an Inheritance
+She did not believe that the succession made Eldar older in every respect. It changed the office he held and the responsibilities others could lawfully ask him to bear. His character remained his own. He was not made infallible by the High Court's confirmation. He was not made less her brother by the title.
 
-Roderan's execution had taught the House that the death of a father and the transfer of public authority were not the same event.
-
-Eldar was fifteen when King Arveth II and Lord Marshal Bastian Harrow jointly ordered Roderan's public execution under a violated truce flag at Frostgate Outer Hall. He did not inherit the Domain. For the next five years, Eldar and allied mountain communities resisted the occupation while the Crown held the stone keeps. Serella understood the difference between family loss and constitutional authority: grief could make a claim urgent, but it could not create a lawful office by itself.
-
-At twenty, Eldar and the allied communities retook Blackthorne Keep. The Seven Hearths supported a provisional administration, and Eldar became **Provisional Warden by public mandate**. It was a mandate grounded in the recovery of the Domain and the consent of the people and institutions that had sustained resistance, not a hereditary succession confirmed merely because Roderan had died. Serella's Register had to preserve that distinction. The House could remember its dead without pretending that their offices had passed automatically to their children.
-
-The formal settlement came later. At Eldar's age twenty-five, the Second Garamov Compact recognised the restored constitutional arrangement and formalised his Grand Ducal office. King Rovan III was already reigning by Eldar's age-twenty meeting with him; Rovan did not order Roderan's execution and was not the leader of the Red Thaw invasion. The earlier crimes belonged to the existing former King Arveth II and his loyalists. Serella would not allow the Register to transfer responsibility from one ruler to another simply because a later treaty had been signed by the Crown.
-
-The Register preserved the public authority in the form required by law. It did not describe the private burden placed on a son who had returned from five years of resistance and accepted responsibility for a damaged Domain. It did not contain the sound of a family learning to address Eldar differently in public, or the awkwardness of those who had known him as a boy and now had to bring him decisions that affected the whole jurisdiction. It could not record every silence in the household or every moment when Serella had to remember that her brother was grieving while he exercised authority.
-
-She did not believe that public mandate made Eldar older in every respect. It changed the responsibility others could lawfully ask him to bear. His character remained his own. He was not made infallible by the Seven Hearths' support or by the Second Compact. He was not made less her brother by the title later recognised at twenty-five.
-
-In the first period after the Keep's recovery, she had to learn how to advise without pretending that her familiarity gave her a superior right to decide. Eldar could ask her to examine a record. She could tell him that a proposed interpretation did not follow from the text. She could argue that a clause had a different purpose than the one being assigned to it. He could disagree, and the disagreement could be serious without becoming a rupture in the family.
+In the first period after Roderan's death, she had to learn how to advise without pretending that her familiarity gave her a superior right to decide. Eldar could ask her to examine a record. She could tell him that a proposed interpretation did not follow from the text. She could argue that a clause had a different purpose than the one being assigned to it. He could disagree, and the disagreement could be serious without becoming a rupture in the family.
 
 She had seen how people sometimes treated an office-holder's relatives as though proximity were itself a form of authority. That was a danger to the person in office and to the person being asked to speak. Serella could not let her access to Eldar become a substitute for lawful process. She could not let someone claim that her view was the House's view merely because she was his sister. She had to be careful about when she spoke as a family member, when she spoke as Keeper, and when she spoke as House Adviser.
 
 The distinctions were not always easy. A question might arrive in a conversation that began privately and ended with a legal consequence. A family member might ask for reassurance about an issue that required documentary proof. A court might seek an interpretation of the Compact while expecting the answer to reveal the sovereign's political intention. Serella had to know which capacity she was using before she allowed a word to leave her mouth.
 
-The change in Eldar's public responsibility had also changed the way she thought about her own ambitions. She did not want to be the ruler. She wanted her work to matter. She wanted the House to be secure in law and respected in its dealings beyond the Domain. She wanted the Register to remain reliable, and she wanted the judgment required to keep it reliable to be recognized as more than a habit of correcting other people's paperwork.
+The succession had also changed the way she thought about her own ambitions. She did not want to be the ruler. She wanted her work to matter. She wanted the House to be secure in law and respected in its dealings beyond the Domain. She wanted the Register to remain reliable, and she wanted the judgment required to keep it reliable to be recognized as more than a habit of correcting other people's paperwork.
 
 Ambition did not always mean a wish to possess a higher office. It could mean wanting a responsibility to be performed well and wanting the person performing it to be trusted. Serella did not deny that she wanted influence. She wanted influence that could be defended by competence and law, not one borrowed from her brother's affection.
 
 There were people who might find it easier to praise her as a devoted sister than to consider her judgment as an adviser. The praise could be sincere and still become a limit. If she was only the sister who guarded Eldar, then her own reasons could be dismissed as family feeling. If she was only the Keeper, then any question about the future of the House could be reduced to a technical matter. She was both, and she was more than either description.
 
-The Register had to survive the person who kept it. That was one of the first principles she had begun to understand after Roderan's execution. The House could not depend on Eldar's memory alone, nor on Serella's proximity to him. A lawful institution had to remain legible when the people who cared most about it were no longer present.
+The Register had to survive the person who kept it. That was one of the first principles she had begun to understand when Roderan died. The House could not depend on Eldar's memory alone, nor on Serella's proximity to him. A lawful institution had to remain legible when the people who cared most about it were no longer present.
 
-A public mandate was a change in authority. It was not a cure for grief. It was not a guarantee that the House would never again be tested. It was a duty that began after the family had lost Roderan, and it continued through the years when Elira was held beyond their reach.
+The succession was a change in authority. It was not a cure for grief. It was not a guarantee that the House would never again be tested. It was a duty that began in the same room where the family still missed the man whose name had been entered as predecessor.
 
 ## VI. The Register and Its Keeper
 

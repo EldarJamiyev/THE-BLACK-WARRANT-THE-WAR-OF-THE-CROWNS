@@ -53,7 +53,7 @@ export const SKILL_CATALOG = Object.freeze([
     pathPatterns: [/^ELDAR_GARAMOV_CANON\.md$/i, /^WORLD_ATLAS_SEVEN_EMPIRES\.md$/i, /^manuscript\//i, /^docs\/CHARACTER_/i, /^game\/canon-data\.js$/i, /^game\/eldar-sovereign-canon\.js$/i, /^game\/character-literary-canon\.js$/i],
     contextFiles: ['ELDAR_GARAMOV_CANON.md', 'game/canon-data.js', 'WORLD_ATLAS_SEVEN_EMPIRES.md', 'manuscript/README.md'],
     gates: ['npm run lint', 'npm run build'],
-    reason: 'Enforces Eldar peak-human 100/100 canon, 1,025 Story Cards, and manuscript boundaries'
+    reason: 'Enforces Eldar peak-human 100/100 canon, 1,010 Story Cards, and manuscript boundaries'
   },
   {
     id: 'dialogue-systems',

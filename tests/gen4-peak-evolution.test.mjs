@@ -41,10 +41,10 @@ test('Gen IV Phase 1 (DEF-01..DEF-15): Zero duplicate Context Bar, WCAG contrast
   assert.equal(lensKeys.size, 16, 'All 16 Map Lenses must have unique non-empty keyboard shortcuts');
   assert.ok(!lensKeys.has(''), 'No Map Lens may have an empty hotkey');
 
-  // DEF-13: Outliner zoom readout displays accurate 1,080 navigable locations (24,000 records) & 1,025 cards
+  // DEF-13: Outliner zoom readout displays accurate 1,080 navigable locations (24,000 records) & 1,010 cards
   const outlinerHtml = renderOutlinerTimers(sim, { scale: 1.0, getZoomTier: () => ({ name: 'L2 · Regional Theatre' }) });
   assert.match(outlinerHtml, /1,080 navigable locations \(24,000 records\)/);
-  assert.match(outlinerHtml, /1,025 cards/);
+  assert.match(outlinerHtml, /1,010 cards/);
 
   // DEF-02 / DEF-03 / DEF-04 / DEF-06 / DEF-10 source-level verification in game/main.js
   const mainSrc = fs.readFileSync(path.resolve('game/main.js'), 'utf8');

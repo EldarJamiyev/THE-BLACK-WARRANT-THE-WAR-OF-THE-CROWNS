@@ -1,5 +1,5 @@
 /**
- * Pure utilities for the #loreGlossaryDrawer (1,025 Story Cards + Legal Appendices,
+ * Pure utilities for the #loreGlossaryDrawer (1,010 Story Cards + Legal Appendices,
  * full-text search highlighting, excerpts, and direct bookmarking) and .realm-strip
  * animated heraldic banner crests + interactive tooltip inspection for all minor
  * baronies and knightly orders.
@@ -305,7 +305,7 @@ function inferPolityIdFromCardText(text = '') {
 }
 
 /**
- * Normalize all 10 Core Story Cards + 1,015 Extended Story Cards (= 1,025 Story Cards)
+ * Normalize all 10 Core Story Cards + 1,000 Extended Story Cards (= 1,010 Story Cards)
  * into fast-searchable glossary records for #loreGlossaryDrawer.
  */
 export function normalizeAllStoryCardsForGlossary(coreCards = [], extendedCards = []) {
@@ -332,7 +332,7 @@ export function normalizeAllStoryCardsForGlossary(coreCards = [], extendedCards 
         ['Card Index', `${code} (Core Constitutional Card)`],
         ['Category', sc.type || 'canon'],
         ['Evidence Tag', sc.evidenceTag || 'Primary Canon'],
-        ['Archive Pool', '10 Core + 1,015 Extended (1,025 Total)']
+        ['Archive Pool', '10 Core + 1,000 Extended (1,010 Total)']
       ],
       searchBlob: `${code} ${sc.title || ''} ${sc.slug || ''} ${sc.type || ''} ${sc.evidenceTag || ''} ${summary} ${body}`.toLowerCase()
     });
@@ -365,7 +365,7 @@ export function normalizeAllStoryCardsForGlossary(coreCards = [], extendedCards 
         ['Card Index', `${code} (Extended Story Card)`],
         ['Type', type],
         ['Keywords', keys || 'Canonical Archive Record'],
-        ['Archive Pool', '1,025 Verified Story Cards']
+        ['Archive Pool', '1,010 Verified Story Cards']
       ],
       searchBlob: `${code} ${title} ${type} ${keys} ${body}`.toLowerCase()
     });

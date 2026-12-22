@@ -2,11 +2,11 @@
  * Main Bootstrap & Pure-2D Loop Controller for The Black Warrant: The War of the Crowns (v2.0)
  * Wires:
  *   - Title Screen -> ?autostart=1 / Enter / Space / Start CTA handshake
- *   - Static boot-time ingestion of all 1,015 Extended Story Cards from ./adventure-USN2mtkSgpdm-story-cards-548.json
+ *   - Static boot-time ingestion of all 1,009 Extended Story Cards from ./adventure-USN2mtkSgpdm-story-cards-548.json
  *   - 60 FPS decoupled Canvas2D WorldMapRenderer + discrete tick accumulator
  *   - Unified Input Hub (drag pan, wheel zoom, click settlement, war-room pen, all hotkeys including Tab & Ctrl+K)
  *   - Zero-3D Settlement Hub, 3-Column CRPG Parley Stage, Pure-2D Tactical War-Table, Pause Modal
- *   - 1,000-Node Mastery Matrix search/unlock, 1,025-Card search/filter, Dynasty Marriage Contracts & Royal Weddings
+ *   - 1,000-Node Mastery Matrix search/unlock, 1,019-Card search/filter, Dynasty Marriage Contracts & Royal Weddings
  *   - IndexedDB rolling autosaves & JSON save export/import
  */
 
@@ -185,10 +185,10 @@ export const TUTORIAL_STEPS = [
   },
   {
     title: 'Morning Ledger (3/3) — Frostgate Outer Hall, Electors & Search [ / ]',
-    text: 'Hover any settlement to preview an A* march corridor with grain cost, press / or Ctrl+Shift+K for Universal Search (1,080 sites, 109 NPCs, 1,025 Story Cards), Ctrl+K for 1,000 Skills, or Q–Y / O for Map Lenses.',
+    text: 'Hover any settlement to preview an A* march corridor with grain cost, press / or Ctrl+Shift+K for Universal Search (1,080 sites, 109 NPCs, 1,019 Story Cards), Ctrl+K for 1,000 Skills, or Q–Y / O for Map Lenses.',
     whatIsThis: 'High Throne recognition requires 4 of 7 Electors; outside envoys must halt at Frostgate Outer Hall unless you grant a writ.',
     whyItMatters: 'Occupying a throne or winning a battle does not confer lawful recognition without 4 Elector seals and winter grain security.',
-    whatCanIDo: 'Open Diplomacy & Electors to parley with envoys or press / to search all 1,025 Story Cards.',
+    whatCanIDo: 'Open Diplomacy & Electors to parley with envoys or press / to search all 1,019 Story Cards.',
     whatMightHappen: 'Every treaty, writ, or embargo propagates through the causal chronicle and NPC memory.',
     showMeDrawer: 'diplomacy'
   }
@@ -310,7 +310,7 @@ class BlackWarrantApp {
     this.bindGlobalDelegatedClicks();
     this.bindKeyboardShortcuts();
 
-    // Load all 1,015 extended Story Cards cleanly and index asynchronously during idle time
+    // Load all 1,009 extended Story Cards cleanly and index asynchronously during idle time
     storyCardBridge.loadFromStaticJSON('./adventure-USN2mtkSgpdm-story-cards-548.json', { deferIndex: true }).then(() => {
       this.refreshHUD(DIRTY_ALL);
     });
@@ -610,7 +610,7 @@ class BlackWarrantApp {
 
     document.getElementById('titleVersionBtn')?.addEventListener('click', () => {
       audio.playClick();
-      this.showFeedback('The Black Warrant v1.0.4 "VALEDORN" · Pure-2D Canvas2D · 1,025 Story Cards · 1,080 Navigable Locations (24,000 Spatial Records).');
+      this.showFeedback('The Black Warrant v1.0.4 "VALEDORN" · Pure-2D Canvas2D · 1,019 Story Cards · 1,080 Navigable Locations (24,000 Spatial Records).');
     });
 
     document.getElementById('startCampaignBtn').addEventListener('click', (e) => {
@@ -975,13 +975,14 @@ class BlackWarrantApp {
       const found = CANON_SETTLEMENTS.find(s => s.id === q || s.id === aliasId)
         || CANON_SETTLEMENTS.find(s => s.name.toLowerCase() === q)
         || allNodes.find(s => s.id === q || s.name.toLowerCase() === q)
-        || CANON_SETTLEMENTS.find(s =>
-          s.name.toLowerCase().includes(q) ||
-          (s.plateTitle || '').toLowerCase().includes(q) ||
-          (s.subtitle || '').toLowerCase().includes(q) ||
-          (s.region || '').toLowerCase().includes(q) ||
-          s.polityId.toLowerCase().includes(q)
-        )
+        || CANON_SETTLEMENTS.find(s => {
+          const liveOwner = selectTerritorialStatus(this.sim?.state, s.id, this.sim?.graph)?.legalOwnerId || s.polityId;
+          return s.name.toLowerCase().includes(q) ||
+            (s.plateTitle || '').toLowerCase().includes(q) ||
+            (s.subtitle || '').toLowerCase().includes(q) ||
+            (s.region || '').toLowerCase().includes(q) ||
+            liveOwner.toLowerCase().includes(q);
+        })
         || allNodes.find(s =>
           s.name.toLowerCase().includes(q) ||
           (s.regionName || s.region || '').toLowerCase().includes(q) ||
@@ -1346,7 +1347,7 @@ class BlackWarrantApp {
   syncZoomTierButtons(force = false) {
     const zt = this.mapRenderer.getZoomTier();
     const scaleStr = this.mapRenderer.scale.toFixed(2);
-    const cardCount = ((storyCardBridge.coreCount || 10) + (storyCardBridge.extendedCount || 1015)).toLocaleString('en-US');
+    const cardCount = ((storyCardBridge.coreCount || 10) + (storyCardBridge.extendedCount || 1000)).toLocaleString('en-US');
     const syncKey = `${zt.tier}:${scaleStr}:${cardCount}`;
     if (!force && this._lastZoomSyncKey === syncKey) return;
     this._lastZoomSyncKey = syncKey;
@@ -2028,6 +2029,7 @@ class BlackWarrantApp {
           this.peaceDraft.peaceType = actEl.dataset.peaceType || 'negotiated';
           if (this.peaceDraft.peaceType === 'white_peace') {
             this.peaceDraft.cedeHoldings = [];
+            this.peaceDraft.concedeHoldings = [];
             this.peaceDraft.warReparationsSM = 0;
           }
           this.renderPeaceConferenceModal();
@@ -2040,6 +2042,16 @@ class BlackWarrantApp {
           if (list.has(hid)) list.delete(hid);
           else list.add(hid);
           this.peaceDraft.cedeHoldings = [...list];
+          this.renderPeaceConferenceModal();
+        }
+      } else if (action === 'toggle-peace-concession') {
+        audio.playClick();
+        const hid = actEl.dataset.holdingId;
+        if (this.peaceDraft && hid) {
+          const list = new Set(this.peaceDraft.concedeHoldings || []);
+          if (list.has(hid)) list.delete(hid);
+          else list.add(hid);
+          this.peaceDraft.concedeHoldings = [...list];
           this.renderPeaceConferenceModal();
         }
       } else if (action === 'set-peace-reparations') {
@@ -2091,7 +2103,7 @@ class BlackWarrantApp {
         this.refreshHUD();
       } else if (action === 'register-claim') {
         audio.playSealStamp();
-        const targetSettlementId = actEl.dataset.locationId || actEl.dataset.settlementId;
+        const targetSettlementId = actEl.dataset.location || actEl.dataset.locationId || actEl.dataset.settlementId;
         const res = this.sim.enqueueCommand({
           type: 'REGISTER_CLAIM',
           claimantPolityId: 'garamov_domain',
@@ -2105,7 +2117,7 @@ class BlackWarrantApp {
         this.refreshHUD();
       } else if (action === 'register-claim-form') {
         audio.playSealStamp();
-        const sel = document.getElementById('claimTargetSelect');
+        const sel = document.getElementById('registerClaimSettlementSelect') || document.getElementById('claimTargetSelect');
         const targetSettlementId = sel?.value;
         if (!targetSettlementId) {
           this.showFeedback('Select an eligible holding first.');
@@ -2124,7 +2136,7 @@ class BlackWarrantApp {
         }
       } else if (action === 'suppress-rebellion') {
         audio.playSealStamp();
-        const targetSettlementId = actEl.dataset.locationId || actEl.dataset.settlementId;
+        const targetSettlementId = actEl.dataset.location || actEl.dataset.locationId || actEl.dataset.settlementId;
         const res = this.sim.enqueueCommand({
           type: 'SUPPRESS_REBELLION',
           actorPolityId: 'garamov_domain',
@@ -3206,7 +3218,7 @@ class BlackWarrantApp {
       }
     });
 
-    // Live search inputs inside Encyclopedia (1,025 Story Cards), Character (1,000 Skills) & Book I Reader
+    // Live search inputs inside Encyclopedia (1,019 Story Cards), Character (1,000 Skills) & Book I Reader
     document.addEventListener('input', (e) => {
       if (e.target && e.target.matches && e.target.matches('[data-court-search]')) {
         updateCourtPresenceFilter(e.target.closest('[data-court-root]'));
@@ -3752,6 +3764,7 @@ class BlackWarrantApp {
       warId: war.id,
       peaceType: 'negotiated',
       cedeHoldings: occupied,
+      concedeHoldings: [],
       warReparationsSM: 0,
       releaseCaptives: false,
       truceDays: 360
@@ -4706,8 +4719,29 @@ class BlackWarrantApp {
   }
 
   focusPolityOnAtlas(polityId) {
-    const cap = CANON_SETTLEMENTS.find(s => s.polityId === polityId && (s.tier === 'capital' || s.id === 'blackthorne_keep'))
-      || CANON_SETTLEMENTS.find(s => s.polityId === polityId);
+    const pol = POLITIES.find(p => p.id === polityId);
+    const origCapId = pol?.capitalId || (polityId === 'garamov_domain' ? 'blackthorne_keep' : null);
+    let cap = null;
+    if (origCapId) {
+      const origStatus = selectTerritorialStatus(this.sim?.state, origCapId, this.sim?.graph);
+      if (!origStatus || origStatus.legalOwnerId === polityId) {
+        cap = CANON_SETTLEMENTS.find(s => s.id === origCapId) || null;
+      }
+    }
+    if (!cap) {
+      const tierRank = { capital: 4, fortress: 3, fort: 3, city: 2, town: 1 };
+      let bestScore = -1;
+      for (const s of CANON_SETTLEMENTS) {
+        const st = selectTerritorialStatus(this.sim?.state, s.id, this.sim?.graph);
+        const owner = st?.legalOwnerId || s.polityId;
+        if (owner !== polityId) continue;
+        const score = (tierRank[s.tier] || 0) * 10 + (s.fortLevel || 0);
+        if (score > bestScore) {
+          bestScore = score;
+          cap = s;
+        }
+      }
+    }
     if (cap) {
       this.focusLocationOnAtlas(cap.id, { openLocationDossier: true });
     } else {

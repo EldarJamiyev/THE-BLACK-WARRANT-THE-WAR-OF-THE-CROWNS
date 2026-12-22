@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GameSimulation } from '../game/engine-core.js';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
-import { GARAMOV_RECKONING_LEDGER, GARAMOV_SECOND_FOUNDING_TIMELINE, GARAMOV_SECOND_FOUNDING_AI_CONTEXT } from '../game/garamov-second-founding-canon.js';
 import {
   createInitialDynastyState,
   COURTSHIP_CANDIDATES,
@@ -18,7 +17,6 @@ import {
 } from '../game/dynasty-romance.js';
 import { DARIAN_GARAMOV_TRAINING_PROFILE, recordDarianTrainingSession } from '../game/blackthorne-academy.js';
 import { INITIAL_DIRECTED_EDGES } from '../game/living-realm.js';
-import { buildFamilyTreeModel } from '../game/family-tree.js';
 import { compactSnapshotObject, expandSnapshotObject } from '../game/save-compactor.js';
 import { renderRoyalCourtDashboardHTML } from '../game/ui/court-dashboard.js';
 import { renderDrawerContent } from '../game/ui-drawers.js';
@@ -76,24 +74,6 @@ test('domestic occupations are grouped under existing officers instead of becomi
   assert.ok(HOUSEHOLD_STAFFING_POLICY.unnamedServiceGroups.includes('grooms_farriers_saddlers_and_stable_hands'));
   assert.ok(HOUSEHOLD_STAFFING_POLICY.unnamedServiceGroups.includes('masons_carpenters_roofers_glaziers_and_repair_crews'));
   assert.equal(HOUSEHOLD_SERVICE_GROUPS.length, 8);
-});
-
-test('Vane is identified in the live family tree as Roderan’s father and Eldar’s paternal grandfather', () => {
-  const sim = new GameSimulation({ seed: 20261222 });
-  const model = buildFamilyTreeModel(sim);
-  const nodes = model.lineages.garamov.nodes;
-  const serella = nodes.find(node => node.id === 'serella_garamov');
-  assert.equal(serella?.ageLabel, 'Age 36', 'Serella is four years older than Eldar on Day 1 (36 vs 32)');
-  const vane = nodes.find(node => node.id === 'vane_garamov');
-  assert.ok(vane);
-  assert.match(vane.title, /Eldar’s Paternal Grandfather/);
-  assert.match(vane.claimFactors.find(item => item.label === 'Paternal Kinship')?.value || '', /Father of Roderan; grandfather of Eldar/);
-  assert.match(vane.claimFactors.find(item => item.label === 'Earlier Genealogy')?.value || '', /Maelor remains unproven/);
-  assert.ok(model.lineages.garamov.edges.some(edge => edge.from === 'vane_garamov' && edge.to === 'roderan_garamov' && edge.label === 'Father'));
-  const togrul = nodes.find(node => node.id === 'togrul_garamov');
-  assert.match(togrul.guardrail, /Outside Banner and Domain Force Totals/);
-  assert.match(togrul.claimFactors.find(item => item.label === 'Field Role')?.value || '', /Not a sworn Bannerman/);
-  assert.match(togrul.notes, /adds no Banner or Domain headcount/);
 });
 
 test('existing family, marriage, succession and military accounting remain unchanged', () => {
@@ -357,26 +337,4 @@ test('Dynasty drawer renders live Two Hearths and Darian gameplay controls throu
   assert.equal(solemnizeTwoHearthsMarriage(sim).ok, true, 'the separate wedding becomes available only after a sourced ecclesiastical outcome');
   assert.deepEqual(sim.state.dynasty.spouseIds, ['aliya_jamiyeva', 'mirelle_ashcombe']);
   assert.equal(sim.state.dynasty.spouseId, 'aliya_jamiyeva', 'Aliya remains the established primary wife');
-});
-
-
-test('the unnamed Bitterglass Custody Warden remains subordinate, concealed and directly tied to Elira’s prison death', () => {
-  const warden = GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.find(item => item.name === 'The Bitterglass Custody Warden');
-  assert.ok(warden, 'the unnamed Bitterglass Custody Warden must remain in the two-person Rimegard ledger');
-  assert.match(warden.status, /concealed within Bastian Harrow’s Rimegard retinue/);
-  assert.match(warden.status, /subordinate former warden/);
-  assert.match(warden.status, /directly tied to Elira’s prison death at age 27/);
-  assert.match(warden.status, /potential witness\/target linking Harrow to the murder/);
-  
-  assert.doesNotMatch(warden.status, /commander|command authority/i, 'Harrow remains the command figure');
-});
-
-test('Elira’s Bitterglass custody geography remains historical and does not create a new settlement or entrance', () => {
-  const elira = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'elira_field_names_captivity');
-  const corpus = [...(elira?.facts || []), GARAMOV_SECOND_FOUNDING_AI_CONTEXT].join(' ');
-  assert.match(corpus, /Bitterglass House of Custody/);
-  assert.match(corpus, /walled-off upper stone gallery/);
-  assert.match(corpus, /Bitterglass Mine/);
-  assert.match(corpus, /copies of erased Compact clauses/);
-  assert.match(corpus, /not a separate settlement, map pin/);
 });

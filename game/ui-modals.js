@@ -259,7 +259,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           const liveGarrison = tStatus?.garrisonStrength != null
             ? tStatus.garrisonStrength
             : (lrSeat?.garrisonStrength != null ? lrSeat.garrisonStrength : settlement.garrison);
-          const devPct = Math.round(lrSeat?.devastation ?? 0);
+          const devPct = Math.round(lrSeat?.devastationPct ?? lrSeat?.devastation ?? 0);
           const resistPct = Math.round(tStatus?.occupation?.resistancePct ?? lrSeat?.occupation?.resistancePct ?? 0);
           const interimSteward = lrSeat?.interimSteward || null;
           return `
@@ -699,7 +699,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
       <div class="parley-mobile-tabs" role="tablist" aria-label="Parley panes">
         <button type="button" class="cmd-btn ${mobileParleyTab === 'chat' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="chat">Dialogue</button>
         <button type="button" class="cmd-btn ${mobileParleyTab === 'dossier' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="dossier">7-Axis Dossier</button>
-        <button type="button" class="cmd-btn ${mobileParleyTab === 'evidence' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="evidence">1,025 Evidence (${attachedIds.length})</button>
+        <button type="button" class="cmd-btn ${mobileParleyTab === 'evidence' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="evidence">1,010 Evidence (${attachedIds.length})</button>
       </div>
       <aside class="dialogue-col-left">
         <div class="dialogue-portrait-frame">
@@ -1075,7 +1075,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
         <small style="color:var(--ink-muted);font-size:11px;margin-bottom:4px">Present records directly or attach to your next free-form question.</small>
         ${extendedCards.length ? `
           <div style="margin-bottom:6px">
-            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-bright);margin-bottom:4px">Matched Extended-Archive Dossiers (${extendedCards.length})</span>
+            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-bright);margin-bottom:4px">Matched 1,000-Archive Dossiers (${extendedCards.length})</span>
             ${extendedCards.slice(0, 4).map(ext => `
               <div class="vellum-inlay" style="margin-bottom:5px;padding:6px 8px">
                 <strong style="display:block;font-size:11px;color:#231b13">${esc(ext.title)}</strong>
@@ -1966,24 +1966,57 @@ export function renderPeaceConferenceModalHTML(sim, warId, draft = {}) {
   }
   const peaceType = draft.peaceType || 'negotiated';
   const cedeHoldings = Array.isArray(draft.cedeHoldings) ? draft.cedeHoldings : [];
+  const concedeHoldings = Array.isArray(draft.concedeHoldings) ? draft.concedeHoldings : [];
   const warReparationsSM = Number(draft.warReparationsSM || 0);
   const releaseCaptives = Boolean(draft.releaseCaptives);
   const demandVassalage = Boolean(draft.demandVassalage) && peaceType !== 'white_peace';
   const truceDays = Number(draft.truceDays || 360);
 
+  const proposerSide = new Set(war.attackers.includes('garamov_domain') ? war.attackers : war.defenders);
   const enemySide = new Set(war.attackers.includes('garamov_domain') ? war.defenders : war.attackers);
-  const eligibleHoldings = Object.values(s.livingRealm?.settlementStates || [])
-    .filter(st => enemySide.has(st.ownerPolityId) && (st.occupation?.occupierPolityId === 'garamov_domain' || (st.claims || []).includes('garamov_domain')));
+  const canonicalEntries = Object.values(s.livingRealm?.settlementStates || {}).map(st => ({
+    id: st.id,
+    name: st.name || st.id,
+    ownerPolityId: st.ownerPolityId,
+    occupierPolityId: st.occupation?.occupierPolityId || null,
+    claims: st.claims || [],
+    isRegional: false
+  }));
+  const seenPeaceIds = new Set(canonicalEntries.map(x => x.id));
+  const generatedEntries = Object.entries(s.livingRealm?.generatedTerritorialOverrides || {})
+    .filter(([gid]) => !seenPeaceIds.has(gid))
+    .map(([gid, ov]) => {
+      const node = sim?.graph?.getNode?.(gid);
+      return {
+        id: gid,
+        name: node?.name || gid,
+        ownerPolityId: ov?.ownerPolityId || node?.polityId || '',
+        occupierPolityId: ov?.occupation?.occupierPolityId || null,
+        claims: ov?.claims || [],
+        isRegional: true
+      };
+    });
+  const allHoldingEntries = [...canonicalEntries, ...generatedEntries];
+  const eligibleHoldings = allHoldingEntries.filter(st =>
+    enemySide.has(st.ownerPolityId)
+    && (proposerSide.has(st.occupierPolityId) || st.claims.some(cid => proposerSide.has(cid)))
+  );
+  const eligibleConcessions = allHoldingEntries.filter(st =>
+    proposerSide.has(st.ownerPolityId)
+    && (enemySide.has(st.occupierPolityId) || st.claims.some(cid => enemySide.has(cid)))
+  );
 
   const evalRes = evaluatePeaceSettlement(s, war.id, {
     proposerPolityId: 'garamov_domain',
     peaceType,
     cedeHoldings,
+    concedeHoldings,
     warReparationsSM,
     releaseCaptives,
     demandVassalage,
     truceDays
   });
+  const netHoldingsDelta = peaceType === 'white_peace' ? 0 : (cedeHoldings.length - concedeHoldings.length);
 
   return `
     <div class="settlement-hub" role="dialog" aria-label="War & Peace Conference" style="max-width:900px" data-testid="peace-conference-modal" data-war-id="${esc(war.id)}">
@@ -1999,25 +2032,45 @@ export function renderPeaceConferenceModalHTML(sim, warId, draft = {}) {
       </div>
       <div class="settlement-content" style="padding:16px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px">
         <div>
-          <h3 style="margin:0 0 8px;color:var(--gold-bright);font-size:13px">1. Settlement Type &amp; Territorial Cessions</h3>
+          <h3 style="margin:0 0 8px;color:var(--gold-bright);font-size:13px">1. Settlement Type &amp; Territorial Terms</h3>
           <div class="action-row" style="margin-top:0;margin-bottom:10px">
             <button type="button" class="cmd-btn ${peaceType === 'negotiated' ? 'gold' : ''}" data-action="set-peace-type" data-peace-type="negotiated">Negotiated Peace</button>
             <button type="button" class="cmd-btn ${peaceType === 'white_peace' ? 'gold' : ''}" data-action="set-peace-type" data-peace-type="white_peace">White Peace (Status Quo)</button>
           </div>
           ${peaceType === 'negotiated' ? `
             <div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:6px">Only holdings explicitly checked below transfer legal ownership; all other occupied holdings return to their legal sovereign upon ratification.</div>
-            <div style="display:flex;flex-direction:column;gap:5px;max-height:210px;overflow-y:auto;margin-bottom:10px">
+            <div style="display:flex;flex-direction:column;gap:5px;max-height:175px;overflow-y:auto;margin-bottom:8px">
               ${eligibleHoldings.length ? eligibleHoldings.map(st => {
                 const checked = cedeHoldings.includes(st.id);
-                const occTag = st.occupation?.occupierPolityId === 'garamov_domain' ? 'OCCUPIED' : 'CLAIMED';
+                const occTag = st.occupierPolityId === 'garamov_domain'
+                  ? 'OCCUPIED'
+                  : (proposerSide.has(st.occupierPolityId) ? 'ALLY OCC.' : 'CLAIMED');
+                const scopeTag = st.isRegional ? ' · REGIONAL' : '';
                 return `
                   <button type="button" class="cmd-btn ${checked ? 'gold' : ''}" style="text-align:left;justify-content:space-between;display:flex" data-action="toggle-peace-holding" data-holding-id="${esc(st.id)}">
                     <span>${checked ? '☑' : '☐'} Cede ${esc(st.name)}</span>
-                    <small style="opacity:0.85">${occTag}</small>
+                    <small style="opacity:0.85">${occTag}${scopeTag}</small>
                   </button>
                 `;
-              }).join('') : '<div class="intel-empty">Occupy an enemy fortress or press a registered claim to demand territorial cession.</div>'}
+              }).join('') : '<div class="intel-empty">Occupy an enemy fortress (with your forces or allies) or press a registered claim to demand territorial cession.</div>'}
             </div>
+            ${eligibleConcessions.length ? `
+              <div style="margin-bottom:8px" data-testid="peace-concessions-section">
+                <div style="font-size:11px;color:#f4b098;margin-bottom:4px;font-weight:600">Offer Territorial Concessions ${evalRes.proposerWarScore < 0 ? '(Recommended to end losing war)' : '(Compromise terms)'}</div>
+                <div style="display:flex;flex-direction:column;gap:4px;max-height:120px;overflow-y:auto">
+                  ${eligibleConcessions.map(st => {
+                    const checked = concedeHoldings.includes(st.id);
+                    const tag = enemySide.has(st.occupierPolityId) ? 'ENEMY OCC.' : 'ENEMY CLAIM';
+                    return `
+                      <button type="button" class="cmd-btn ${checked ? 'danger' : ''}" style="text-align:left;justify-content:space-between;display:flex" data-action="toggle-peace-concession" data-holding-id="${esc(st.id)}">
+                        <span>${checked ? '☑' : '☐'} Concede ${esc(st.name)}</span>
+                        <small style="opacity:0.85">${tag}${st.isRegional ? ' · REGIONAL' : ''}</small>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
             <div class="kv-row">
               <span>War Reparations</span>
               <div style="display:flex;gap:4px">
@@ -2036,6 +2089,10 @@ export function renderPeaceConferenceModalHTML(sim, warId, draft = {}) {
           <div style="display:flex;justify-content:space-between;align-items:center">
             <strong style="color:var(--gold-bright)">Counterparty Response</strong>
             <strong class="tabular" style="color:${evalRes.willAccept ? 'var(--emerald)' : '#e27b7e'}">${evalRes.totalScore >= 0 ? `+${evalRes.totalScore}` : evalRes.totalScore} (${evalRes.willAccept ? 'WILL RATIFY' : 'REJECTS'})</strong>
+          </div>
+          <div class="kv-row" data-testid="peace-preview-delta" style="margin:0;padding:4px 6px;background:rgba(202,169,98,0.08);border:1px solid rgba(202,169,98,0.22);border-radius:4px;font-size:11px">
+            <span>Projected Settlement Delta</span>
+            <strong class="tabular" style="color:${netHoldingsDelta > 0 ? 'var(--emerald)' : (netHoldingsDelta < 0 ? '#e27b7e' : 'var(--ink)')}">${netHoldingsDelta >= 0 ? `+${netHoldingsDelta}` : netHoldingsDelta} holdings${warReparationsSM > 0 && peaceType !== 'white_peace' ? ` · +${warReparationsSM.toLocaleString()} SM` : ''}</strong>
           </div>
           <div style="display:flex;flex-direction:column;gap:4px;font-size:11.5px">
             ${(evalRes.factors || []).map(f => `

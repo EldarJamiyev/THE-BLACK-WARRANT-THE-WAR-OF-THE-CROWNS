@@ -945,6 +945,10 @@ body[data-state="paused"] #gameShell {
   transform: translateY(-50%) translateX(0);
 }
 
+body.drawer-open .rail-btn[data-tooltip]::after {
+  display: none !important;
+}
+
 .rail-badge {
   position: absolute;
   top: -4px;
@@ -2907,7 +2911,6 @@ body.more-lenses-open .map-legend-hud {
     overflow-x: auto;
   }
   .tutorial-toast {
-    top: auto;
     bottom: 108px;
     left: 54px;
     width: calc(100vw - 64px);
@@ -5835,7 +5838,7 @@ a:focus-visible {
   right: 292px;
   bottom: 58px;
   z-index: 26;
-  max-width: 248px;
+  max-width: 268px;
   padding: 7px 10px;
   border-radius: 6px;
   border: 1px solid rgba(202, 169, 98, 0.34);
@@ -5852,9 +5855,9 @@ body[data-view="seat"] .map-legend-widget {
 
 .map-legend-head {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
   margin-bottom: 5px;
   padding-bottom: 4px;
   border-bottom: 1px solid rgba(202, 169, 98, 0.20);

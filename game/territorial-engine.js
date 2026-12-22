@@ -78,6 +78,26 @@ export const CASUS_BELLI_CATALOG = Object.freeze({
   }
 });
 
+/**
+ * Determine whether an occupation record or territorial status represents an armed insurrection / rebel seizure.
+ */
+export function isRebelOccupation(occOrStatus) {
+  if (!occOrStatus || typeof occOrStatus !== 'object') return false;
+  const occ = occOrStatus.occupation && typeof occOrStatus.occupation === 'object' ? occOrStatus.occupation : occOrStatus;
+  if (occ.isRebel === true || occ.method === 'rebel_seizure') return true;
+  const occId = String(occ.occupierPolityId || occ.occupierId || '');
+  if (!occId) return false;
+  return occId === 'hollow_crown' || /^rebel_|_insurgent/i.test(occId);
+}
+
+/**
+ * Canonical devastation percentage reader reconciling devastationPct and legacy devastation field.
+ */
+export function getHoldingDevastationPct(st) {
+  if (!st || typeof st !== 'object') return 0;
+  return Math.max(0, Math.min(100, Math.round(Number(st.devastationPct ?? st.devastation ?? 0))));
+}
+
 export const INITIAL_POLITY_RULERS = Object.freeze({
   garamov_domain: { rulerId: 'eldar_garamov', rulerName: 'Grand Duke Eldar Garamov', heirId: 'aliya_jamiyeva', liegePolityId: null },
   garam: { rulerId: 'rovan_iii', rulerName: 'King Rovan III', heirId: 'amara_garam', liegePolityId: null },
@@ -733,7 +753,12 @@ export function establishMilitaryOccupation(state, graph, settlementId, occupier
     garrisonAssigned,
     garrisonSource: alloc.source,
     resistancePct: options.method === 'negotiated_surrender' ? 18 : 34,
-    battleId: options.battleId || null
+    battleId: options.battleId || null,
+    ...(options.isRebel || options.method === 'rebel_seizure' ? {
+      isRebel: true,
+      rebelName: options.rebelName || 'Armed Insurgents',
+      rebelOriginPolityId: options.rebelOriginPolityId || legalOwnerId
+    } : {})
   };
 
   if (st) {
@@ -861,6 +886,7 @@ export function evaluatePeaceSettlement(state, warId, terms = {}) {
   const counterpartyPolit = lr.polityPolitics?.[counterpartyId] || {};
   const peaceType = terms.peaceType || 'negotiated';
   const cedeHoldings = Array.isArray(terms.cedeHoldings) ? [...new Set(terms.cedeHoldings)] : [];
+  const concedeHoldings = Array.isArray(terms.concedeHoldings) ? [...new Set(terms.concedeHoldings)] : [];
   const warReparationsSM = Math.max(0, Math.round(Number(terms.warReparationsSM || 0)));
   const releaseCaptives = Boolean(terms.releaseCaptives);
   const demandVassalage = Boolean(terms.demandVassalage || terms.vassalizePolityId) && peaceType !== 'white_peace';
@@ -868,6 +894,7 @@ export function evaluatePeaceSettlement(state, warId, terms = {}) {
   const truceDays = clamp(Math.round(Number(terms.truceDays || 360)), 180, 1080);
 
   // Validate requested cessions: every holding must belong to enemy belligerents and be occupied or claimed
+  const proposerSide = new Set(proposerIsAttacker ? war.attackers : war.defenders);
   const enemySet = new Set(proposerIsAttacker ? war.defenders : war.attackers);
   for (const hid of cedeHoldings) {
     const st = selectTerritorialStatus(state, hid);
@@ -889,8 +916,8 @@ export function evaluatePeaceSettlement(state, warId, terms = {}) {
         summary: `${st.name} cannot be ceded because it is not owned by the opposing belligerent.`
       };
     }
-    const isOccupiedByProposerSide = st.isOccupied && (proposerIsAttacker ? war.attackers.includes(st.occupierId) : war.defenders.includes(st.occupierId));
-    const hasClaim = st.claims.includes(proposerId);
+    const isOccupiedByProposerSide = st.isOccupied && proposerSide.has(st.occupierId);
+    const hasClaim = st.claims.includes(proposerId) || (st.claims || []).some(cid => proposerSide.has(cid));
     if (!isOccupiedByProposerSide && !hasClaim) {
       return {
         ok: false,
@@ -898,6 +925,40 @@ export function evaluatePeaceSettlement(state, warId, terms = {}) {
         totalScore: -100,
         factors: [{ label: `${st.name} is neither occupied nor legally claimed`, delta: -100 }],
         summary: `You must occupy or hold a formal claim on ${st.name} to demand its cession in peace.`
+      };
+    }
+  }
+
+  // Validate voluntary/defeat concessions: must be owned by proposer and occupied or claimed by enemy side
+  for (const hid of concedeHoldings) {
+    const st = selectTerritorialStatus(state, hid);
+    if (!st) {
+      return {
+        ok: false,
+        willAccept: false,
+        totalScore: -100,
+        factors: [{ label: `Invalid concession "${hid}"`, delta: -100 }],
+        summary: `Holding "${hid}" does not exist.`
+      };
+    }
+    if (!proposerSide.has(st.legalOwnerId)) {
+      return {
+        ok: false,
+        willAccept: false,
+        totalScore: -100,
+        factors: [{ label: `${st.name} is not legally owned by your side`, delta: -100 }],
+        summary: `${st.name} cannot be conceded because it is not owned by your side.`
+      };
+    }
+    const isOccupiedByEnemy = st.isOccupied && enemySet.has(st.occupierId);
+    const enemyHasClaim = (st.claims || []).some(cid => enemySet.has(cid));
+    if (!isOccupiedByEnemy && !enemyHasClaim) {
+      return {
+        ok: false,
+        willAccept: false,
+        totalScore: -100,
+        factors: [{ label: `${st.name} is neither enemy-occupied nor claimed`, delta: -100 }],
+        summary: `${st.name} can only be conceded if occupied or claimed by an opposing belligerent.`
       };
     }
   }
@@ -928,12 +989,22 @@ export function evaluatePeaceSettlement(state, warId, terms = {}) {
     let demandCost = 0;
     for (const hid of cedeHoldings) {
       const st = selectTerritorialStatus(state, hid);
-      const isOccupiedByProposerSide = st?.isOccupied && (proposerIsAttacker ? war.attackers.includes(st.occupierId) : war.defenders.includes(st.occupierId));
+      const isOccupiedByProposerSide = st?.isOccupied && proposerSide.has(st.occupierId);
       const isCapital = hid === counterpartyPol.capitalId;
       const baseCost = isCapital ? 26 : 16;
       demandCost += isOccupiedByProposerSide ? Math.round(baseCost * 0.6) : baseCost + 12;
     }
     factors.push({ label: `Territorial Cession (${cedeHoldings.length} holding${cedeHoldings.length === 1 ? '' : 's'})`, delta: -demandCost });
+  }
+
+  // Bonus for offering concessions when losing / negotiating compromise
+  if (peaceType !== 'white_peace' && concedeHoldings.length > 0) {
+    let concessionGain = 0;
+    for (const hid of concedeHoldings) {
+      const isPlayerCap = hid === (POLITY_BY_ID.get(proposerId)?.capitalId || 'blackthorne_keep');
+      concessionGain += isPlayerCap ? 20 : 12;
+    }
+    factors.push({ label: `Territorial Concessions Offered (${concedeHoldings.length})`, delta: concessionGain });
   }
 
   if (warReparationsSM > 0 && peaceType !== 'white_peace') {
@@ -972,6 +1043,7 @@ export function evaluatePeaceSettlement(state, warId, terms = {}) {
     counterpartyName: counterpartyPol.name,
     peaceType,
     cedeHoldings,
+    concedeHoldings,
     warReparationsSM: peaceType === 'white_peace' ? 0 : warReparationsSM,
     releaseCaptives,
     demandVassalage,
@@ -985,7 +1057,7 @@ export function evaluatePeaceSettlement(state, warId, terms = {}) {
       ? `${counterpartyPol.name} will ratify these peace terms (${totalScore >= 0 ? `+${totalScore}` : totalScore}).`
       : (!vassalGateOk
         ? `Demanding Feudal Vassalage from ${counterpartyPol.name} requires at least +65% War Score (currently ${proposerWarScore >= 0 ? `+${proposerWarScore}` : proposerWarScore}%).`
-        : `${counterpartyPol.name} rejects these peace terms (${totalScore}); increase warscore or moderate territorial demands.`)
+        : `${counterpartyPol.name} rejects these peace terms (${totalScore}); increase warscore, offer concessions, or moderate territorial demands.`)
   };
 }
 
@@ -1023,17 +1095,33 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
   const peaceTreatyId = terms.peaceTreatyId || `peace_${war.id}_d${currentDay}`;
 
   const cededDetails = [];
+  const concededDetails = [];
   const returnedDetails = [];
   const cededSet = new Set(evalRes.peaceType === 'white_peace' ? [] : evalRes.cedeHoldings);
-
-  // 1. Transfer legal ownership ONLY for explicitly listed ceded holdings
+  const concededSet = new Set(evalRes.peaceType === 'white_peace' ? [] : (evalRes.concedeHoldings || []));
+  const transferredSet = new Set([...cededSet, ...concededSet]);
+  const transferRecipients = new Map();
   for (const hid of cededSet) {
+    const occId = lr.settlementStates[hid]?.occupation?.occupierPolityId
+      || lr.generatedTerritorialOverrides[hid]?.occupation?.occupierPolityId;
+    const isAlliedOcc = occId && occId !== evalRes.proposerId && (war.attackers.includes(evalRes.proposerId) ? war.attackers.includes(occId) : war.defenders.includes(occId));
+    transferRecipients.set(hid, (isAlliedOcc && terms.preserveAllyOccupations) ? occId : evalRes.proposerId);
+  }
+  for (const hid of concededSet) {
+    const occId = lr.settlementStates[hid]?.occupation?.occupierPolityId
+      || lr.generatedTerritorialOverrides[hid]?.occupation?.occupierPolityId;
+    const isEnemyOcc = occId && occId !== evalRes.counterpartyId && (war.attackers.includes(evalRes.counterpartyId) ? war.attackers.includes(occId) : war.defenders.includes(occId));
+    transferRecipients.set(hid, isEnemyOcc ? occId : evalRes.counterpartyId);
+  }
+
+  // 1. Transfer legal ownership ONLY for explicitly listed ceded/conceded holdings
+  for (const hid of transferredSet) {
     const node = resolveNodeRecord(hid, graph);
     if (!node) continue;
     const isCanonical = CANON_BY_ID.has(hid);
     const st = isCanonical ? lr.settlementStates[hid] : null;
     const prevOwner = st ? st.ownerPolityId : (lr.generatedTerritorialOverrides[hid]?.ownerPolityId || node.polityId);
-    const newOwner = evalRes.proposerId;
+    const newOwner = transferRecipients.get(hid) || (concededSet.has(hid) ? evalRes.counterpartyId : evalRes.proposerId);
 
     if (st) {
       if (st.occupation) _returnOccupyingGarrison(state, st.occupation, 1.0);
@@ -1067,17 +1155,19 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
       }
     }
 
-    cededDetails.push({
+    const detail = {
       holdingId: hid,
       holdingName: node.name || hid,
       previousOwnerId: prevOwner,
       newOwnerId: newOwner
-    });
+    };
+    if (concededSet.has(hid)) concededDetails.push(detail);
+    else cededDetails.push(detail);
   }
 
   // 2. Restore ALL other holdings occupied during this war back to their legal owners
   for (const st of Object.values(lr.settlementStates)) {
-    if (st.occupation && st.occupation.warId === war.id && !cededSet.has(st.id)) {
+    if (st.occupation && st.occupation.warId === war.id && !transferredSet.has(st.id)) {
       const prevOccId = st.occupation.occupierPolityId;
       _returnOccupyingGarrison(state, st.occupation, 1.0);
       st.controllerPolityId = st.ownerPolityId;
@@ -1093,7 +1183,7 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
     }
   }
   for (const [gid, ov] of Object.entries(lr.generatedTerritorialOverrides)) {
-    if (ov.occupation && ov.occupation.warId === war.id && !cededSet.has(gid)) {
+    if (ov.occupation && ov.occupation.warId === war.id && !transferredSet.has(gid)) {
       _returnOccupyingGarrison(state, ov.occupation, 1.0);
       ov.controllerPolityId = ov.ownerPolityId;
       ov.occupation = null;
@@ -1168,6 +1258,7 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
     proposerId: evalRes.proposerId,
     counterpartyId: evalRes.counterpartyId,
     cededHoldings: cededDetails,
+    concededHoldings: concededDetails,
     returnedHoldings: returnedDetails,
     warReparationsSM: evalRes.warReparationsSM,
     releaseCaptives: evalRes.releaseCaptives,
@@ -1189,16 +1280,21 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
 
   const cededText = cededDetails.length
     ? ` Ceded: ${cededDetails.map(c => c.holdingName).join(', ')}.`
-    : ' Status quo / white peace (no territory transferred).';
+    : '';
+  const concededText = concededDetails.length
+    ? ` Conceded: ${concededDetails.map(c => c.holdingName).join(', ')}.`
+    : '';
+  const statusText = (!cededDetails.length && !concededDetails.length) ? ' Status quo / white peace (no territory transferred).' : '';
   return {
     ok: true,
     peaceTreatyId,
     war,
     truce,
     cededDetails,
+    concededDetails,
     returnedDetails,
     evaluation: evalRes,
-    message: `Peace Ratified with ${evalRes.counterpartyName} (${evalRes.peaceType.replace(/_/g, ' ')}).${cededText} Truce holds until Day ${truce.expiresDay}.`
+    message: `Peace Ratified with ${evalRes.counterpartyName} (${evalRes.peaceType.replace(/_/g, ' ')}).${cededText}${concededText}${statusText} Truce holds until Day ${truce.expiresDay}.`
   };
 }
 
@@ -1457,7 +1553,7 @@ export function suppressRebellionAtHolding(state, graph, settlementId, actorPoli
   if (!status) return { ok: false, reason: `Unknown holding "${settlementId}".` };
   const st = lr.settlementStates?.[settlementId] || lr.generatedTerritorialOverrides?.[settlementId] || null;
   if (!st) return { ok: false, reason: `No settlement ledger found for ${status.name}.` };
-  const isRebelOccupied = status.isOccupied && status.occupierId === 'hollow_crown';
+  const isRebelOccupied = status.isOccupied && isRebelOccupation(status.occupation || status);
   const matchingRebels = (state.parties || []).filter(
     p => p && p.archetype === 'rebel_band' && (p.currentNodeId === settlementId || p.locationId === settlementId || p.targetNodeId === settlementId)
   );

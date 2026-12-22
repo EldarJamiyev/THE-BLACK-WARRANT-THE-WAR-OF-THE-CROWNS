@@ -4,7 +4,7 @@
 **Authority:** Explicit authorial amendment committed after the original biography deliberately left several perpetrators unnamed.  
 **Scope:** Identifies perpetrators and operational actors only where the established event already records culpable human conduct. It does not manufacture guilt where the evidence is absent.
 
-Most additional names in this register are supporting identities introduced to identify established conduct; they do not replace principal characters. King Arveth II is an existing historical ruler, now identified explicitly as the former king in the Red Thaw record, not a newly created or substitute identity. Names assign only the roles and responsibility stated here, not unrecorded family histories, full biographies or later fates.
+All characters named here are newly created supporting characters. None is a substitute identity for an established principal character. This register names roles and responsibility, not unrecorded family histories, full biographies or later fates.
 
 ## Interpersonal betrayals and family conflict
 
@@ -26,7 +26,7 @@ Most additional names in this register are supporting identities introduced to i
 
 | Name | Event | Established conduct | Continuity notes |
 |---|---|---|---|
-| **King Arveth II** | Roderan’s execution, Eldar age 15; Red Thaw of Frostgate, Eldar age 25 | With Lord Marshal Bastian Harrow, betrayed safe conduct under a violated truce flag and ordered Roderan Garamov’s public execution on the Frostgate Outer Hall flagstones; later deposed, he returned as claimant and led the 14,000-person coalition whose vanguard committed the Whitebarrow and Gatewatch atrocities. Eldar killed him in single combat while Arveth was armed and actively resisting after refusing surrender. | Arveth is the existing former king named by the binding Second Founding canon. His exact deposition date and mechanism remain unresolved. King Rovan III was already reigning by Eldar’s age-twenty meeting and must not inherit Arveth’s crimes. No extra commander or casualty total is established. |
+| **The Unnamed Former King (predecessor of Rovan III)** | Red Thaw of Frostgate, age 25 | Former King of Garam and Rovan III’s unnamed predecessor; led the 14,000-person coalition of allied Lesser Crown contingents that invaded the Domain and whose vanguard committed the Whitebarrow and Gatewatch atrocities. He was killed by Eldar in single combat while armed and actively resisting after refusing the opportunity to surrender. | No personal name, reign-end date, succession mechanism or intervening whereabouts are established. Rovan III was already reigning; do not transfer the invasion or atrocities to him. No additional foreign commander or civilian death total is established. |
 | **Kharven Sorn** | Siege of Frostwall, pre-Banner, undated | Field commander of raiders who attacked the isolated watch and Blackfang Ridge mining settlement. | No added event date, casualty total, faction or external sponsor. |
 | **Ser Jorik Vale** | Culling of the First Cadre, undated | One of two principal ringleaders named among elite vanguard members who looted a neutral mountain hamlet against direct orders. | Court-martialled and executed; full perpetrator count remains unknown. |
 | **Ser Bastian Rell** | Culling of the First Cadre, undated | Second principal ringleader named among the looters. | Court-martialled and executed; no hamlet name, date or extra casualty total is supplied. |
@@ -66,25 +66,3 @@ Most additional names in this register are supporting identities introduced to i
 9. The setting remains non-supernatural; no magic, resurrection, immortality or supernatural identity revelation is introduced.
 
 This register is authoritative for the names and roles above. Further biographies, motives beyond the conduct stated, family connections and later fates remain open for future canon decisions.
-
-
-## Bitterglass and occupation-era reckoning identities
-
-| Name | Established role and Day-1 status | Continuity boundary |
-|---|---|---|
-| **Commander Othric Marrowe** | Former occupation garrison commander; at Eldar age twenty he refused Eldar’s single offer of surrender with drawn steel and was killed in single combat by Eldar in Blackthorne Keep’s inner bailey. | No exact calendar date or further biography is established. |
-| **Provost Serad Veyl** | Former occupation provost and interrogator; at Eldar age twenty he was captured alive after fracturing Serella’s left wrist, tried publicly in the reopened High Court and lawfully executed under the First Compact. | No exact calendar date, execution method or further biography is established. |
-| **Lord Marshal Bastian Harrow** | Commander of the Bitterglass custody network who ordered the transfer during which Elira was killed; alive in Rimegard at Campaign Day 1, stripped of command after the Red Thaw and sheltered by old noble patrons. | Do not place him in the Domain, restore his command or invent a trial or later fate. |
-| **The Bitterglass Custody Warden (unnamed)** | Former subordinate Bitterglass Custody Warden directly tied to Elira’s prison death; alive in Rimegard and concealed within Bastian Harrow’s retinue on Campaign Day 1 as a potential witness/target linking Harrow to her murder. | Specific acts, knowledge and testimony remain unresolved. Do not presume guilt, invent a personal name or later fate, or disclose identity or position without a credible information path. |
-
-The five-person Cold, Absolute Dominance reckoning is fixed at **three dead before Day 1 and two alive in Rimegard at Day 1**: King Arveth II, Othric Marrowe and Serad Veyl are dead; Bastian Harrow and the unnamed Bitterglass Custody Warden are alive. The unnamed Warden’s direct link to Elira’s prison death is established; specific acts, knowledge and testimony remain unresolved. No additional death or unrecorded circumstance is implied.
-
-“**Kingslayer**” is hostile propaganda used after Eldar killed Arveth II. It is not an official title, office, legal status or supernatural identity.
-
-## Identity disambiguation
-
-- Master Odran Voss (Blackthorne Ward intelligence/archive officer) is not Lord Chancellor Odran Vaust (First Compact).
-- Halric Sorne (First Justiciar) is not Commander Halric Voss (senior Black Banner officer).
-- Korvin Varga (external Deep Reach administrator) is not Master Corvin Steelwright (Black Banner armoury custodian).
-
-Preserve all existing JS and Story Card identifiers. Do not rename a person or record to make similar names appear unique.

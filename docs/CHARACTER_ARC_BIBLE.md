@@ -22,7 +22,7 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 **Never:** lower canonical capability or honour; add supernatural mechanics; make grief erase ability; invent personal captivity; convert incomplete Graveglass testimony into proof; assign betrayal to protected characters; pre-resolve player choices.
 
 ### Aliya Jamiyeva — The Independent Grand Duchess
-**Established anchors:** Marriage at Eldar’s age thirty-one; retained name, identity and judgement; Grand Duchess by marriage; Standing Regency Writ; Rose Garden; household and civil responsibilities. During Eldar’s ages twenty-seven to twenty-nine, he rescued her father’s trapped northern diplomatic / supply column with two existing Banner companies after a thirty-six-hour blizzard march, demanding no ransom or political tribute. Her father’s name and the exact first meeting remain unresolved; the rescue does not establish that first meeting.
+**Established anchors:** Marriage at Eldar’s age thirty-one; retained name, identity and judgement; Grand Duchess by marriage; Standing Regency Writ; Rose Garden; household and civil responsibilities.
 
 **Central question:** How does she remain fully herself inside a marriage and household whose public responsibilities are larger than any one person?
 
@@ -205,23 +205,23 @@ Profiles in `game/character-literary-canon.js` are authoring guidance, not histo
 
 ## Historical family arcs — Roderan, Elira and Vane
 
-### Roderan Garamov — The Frost Marshal and Common-Born Father
-**Established anchors:** Eldar’s father; common-born career soldier who rose through service to Lord Marshal of the Frost-Vanguard; husband of Elira and father of Serella, Eldar and Toğrul; publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was fifteen. Roderan held no inherited ducal office. Eldar later became Provisional Warden by public mandate at twenty and received formal Grand Ducal recognition through the Second Garamov Compact at twenty-five.
+### Grand Duke Roderan Garamov — The Practical Burden of Sovereignty
+**Established anchors:** Eldar’s father and Grand Duke; taught frontier inspections, fortification readiness, winter logistics, stores, route discipline and the practical burdens of sovereignty; died from winter illness/lung-fever after a northern outpost inspection when Eldar was twenty; the High Court confirmed Eldar’s succession under the Compact.
 
-**Central dramatic question:** How does a father teach a future leader to serve people whose names and needs must matter more than the symbols of office?
+**Central dramatic question:** How does a father teach a future ruler that authority is measured by the people who live with its decisions?
 
-**Arc direction:** portray Roderan as a common-born field commander and attentive father whose authority was earned through military service rather than inheritance. His teaching covers frontier inspections, gateworks, fortification readiness, winter logistics, stores, routes and the obligations owed to soldiers and civilians. Preserve ordinary family warmth and the limits of his knowledge. The Frostgate Outer Hall execution is the fixed end of his life; it is the act that fractures the household and begins Eldar’s resistance, not an illness or succession-bedside scene.
+**Arc direction:** show Roderan as a working sovereign and father through inspections, stores, routes, fortifications, hearings and family life; distinguish public duty from private affection; show the limits of the knowledge available to him; develop the final illness through established evidence and its effects on the household; show the transfer of responsibility through lawful succession rather than a simple inheritance speech.
 
-**Never:** describe Roderan as Grand Duke or sovereign; restore a winter-illness/lung-fever death; invent an exact execution date, unsupported last words, a different execution site, or a hereditary succession. King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Roderan’s public execution; Harrow also commanded the later Crown custody apparatus. Do not transfer Arveth’s acts to King Rovan III.
+**Never:** replace winter illness with assassination or poisoning; invent an exact death date, unsupported final words or an unrecorded succession crisis; make Roderan a flawless symbol rather than a person with limited time and information.
 
-### Elira Garamov — The Keeper of the Field Names
-**Established anchors:** Eldar’s mother; common-born field medical and winter-supply organizer who worked with Frost-Vanguard depots and border field-hospitals; known as **The Keeper of the Field Names**. Arveth II and Bastian Harrow’s custody command seized her as a hostage at the time of Roderan’s execution when Eldar was fifteen. She was held in the Bitterglass House of Custody and its walled-off upper stone gallery at Bitterglass Mine, secretly preserved fragments of erased Compact records and stolen payrolls in the **Field Names Ledger**, and was killed by Arveth loyalists during a transfer ordered by Lord Marshal Bastian Harrow when Eldar was twenty-seven.
+### Duchess Elira Garamov — The Human Measure of Law
+**Established anchors:** Eldar’s mother; taught petitions, household law, accounts, relief obligations and the duty to hear ordinary residents; died at Eldar’s age twenty-seven after five weeks of prolonged fever/lung sickness; no poisoning or assassination is established.
 
-**Central dramatic question:** How does a woman protect the truth of ordinary lives when the institution holding her can erase both names and obligations?
+**Central dramatic question:** How does a woman teach lawful responsibility while living in a household whose authority can make other people’s lives difficult?
 
-**Arc direction:** retain her established education of Eldar in petitions, household law, accounts, relief obligations and listening to ordinary residents, while developing her independent work as a field medical and supply-records organizer. Show her practical competence, relationships, and agency under captivity without making her omniscient or turning every fragment into complete proof. The Field Names Ledger is incomplete and provenance-sensitive; its copies and testimony need corroboration. The exact transfer day, site, witness list and body disposition remain unestablished.
+**Arc direction:** develop her civil education through petitions, boundary claims, household accounts and relief obligations; give her relationships and private life beyond teaching Eldar; show how she and Roderan can disagree while both remain responsible; make her final illness and death emotionally consequential without inventing a culprit or secret plot.
 
-**Never:** call Elira a Duchess or imply she held sovereign office; restore the superseded five-week fever/lung-sickness death; assign her killing to an unsupported culprit or method; present the Field Names Ledger as complete or self-authenticating; merge her custody death with the separate Fever at the Timberline outpost illness. Elira’s captivity does not mean Eldar was personally imprisoned.
+**Never:** convert her illness into poisoning or assassination; invent unsupported dialogue as a historical quotation; reduce her to a source of wisdom whose only purpose is Eldar’s development.
 
 ### Vane Garamov — The Elder Who Does Not Rule
 **Established anchors:** Roderan’s father and Eldar’s paternal grandfather; alive at Campaign Day 1 and resident within Blackthorne Keep; private mentor in family memory, Compact history, evidence and judgement; only the ninth-year and fourteenth-year lessons are established; no present constitutional office or former sovereign role.

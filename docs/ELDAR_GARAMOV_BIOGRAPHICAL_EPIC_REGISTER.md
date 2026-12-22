@@ -19,7 +19,7 @@ The labels describe repository evidence, not story quality. A fact may be establ
 
 1. `ELDAR_GARAMOV_CANON.md` — binding character invariant and continuity rules.
 2. `game/eldar-sovereign-canon.js` — structured biography, chronology, attributes, formative betrayals, additional traumas, feats, character matrix, people, preferences, animals and weapons.
-3. `adventure-USN2mtkSgpdm-story-cards-548.json` — 1,015 extended Story Cards; Eldar's principal card is entry 548 in human numbering (array index 547).
+3. `adventure-USN2mtkSgpdm-story-cards-548.json` — 1,000 extended Story Cards; Eldar's principal card is entry 548 in human numbering (array index 547).
 4. `docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md` — source-preserved pre-war novel, including the principal Eldar chapters.
 5. `game/chronicle-book.js` — in-game pre-war novel, dramatis personae, historical milestone codex and searchable chronicle.
 6. `game/canon-data.js`, `game/npc-dossiers.js`, `game/selectors/world-intelligence.js`, `game/gemini-bridge.js` and `game/ui/character-dossier.js` — live character, AI context and dossier presentation.
@@ -69,7 +69,7 @@ The ten experiences below are already registered in the shared canon. Their narr
 32. **The Lost Brotherhood, age 21 — ESTABLISHED / SCENE EXPANSION.** A pre-Banner frontier volunteer circle turns against Eldar when he refuses compromise for convenience or patronage. Identifiable opponents include **Merek Thorn, Dain Corven and Orric Fen**. It is distinct from the Black Banner.
 33. **The Family Disappointment, age 22 — ESTABLISHED / SCENE EXPANSION.** Eldar sacrifices a significant personal ambition to assist a close member of the wider family through a serious crisis; the sacrifice is dismissed. The relative is identified as **Lord Corvin Garamov**, a collateral cousin; the crisis remains private.
 34. **The Unforgiven Mistake, age 26 — ESTABLISHED / SCENE EXPANSION.** Eldar misjudges a thaw-weakened lower crossing using the best survey available. A household party suffers serious exposure and loss. He stops movement, leads recovery, publishes the review, pays restitution and accepts responsibility; one affected person refuses reconciliation.
-35. **The Unanswered Call, age 27 — ESTABLISHED / SCENE EXPANSION.** During the final search for Elira and her captivity, Eldar privately reached out to a trusted person for help and received no answer. The recipient, precise timing and reason remain unknown; do not tie the call to an invented bedside or fever scene.
+35. **The Unanswered Call, age 27 — ESTABLISHED / SCENE EXPANSION.** During Elira's final fever, Eldar privately reaches out to a trusted person and receives no answer. The recipient and reason remain unknown.
 
 ## 4. Early military career and Frostgate Relief
 
@@ -84,8 +84,8 @@ The ten experiences below are already registered in the shared canon. Their narr
 
 ## 5. Inheritance and establishment of House authority
 
-44. **Roderan's execution — ESTABLISHED.** At Eldar's age fifteen, King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Roderan's public execution at Frostgate Outer Hall. Eldar witnessed it. Roderan was common-born and held the earned rank of Lord Marshal, never a ducal title; do not restore the obsolete northern-outpost winter-illness death.
-45. **Final father–son relationship — PARTIAL.** Roderan’s execution and the succession aftermath are recorded; develop only source-backed pre-execution conversations and counsel. Do not imply an unrecorded final bedside illness scene.
+44. **Roderan's final illness — ESTABLISHED.** Roderan dies from winter illness/lung-fever after a northern outpost inspection. Do not substitute assassination or poisoning.
+45. **Final father–son relationship — PARTIAL.** The illness and succession are recorded; develop only the supported final conversations and counsel.
 46. **Family and household response — PARTIAL.** The death and succession are established; individual reactions require scene evidence.
 47. **Serella during succession — PARTIAL.** Serella's dynastic role is recorded. Her exact actions in each proceeding need expansion.
 48. **House High Court proceedings — ESTABLISHED / SCENE EXPANSION.** The High Court confirms Eldar's succession under the Garamov Compact.
@@ -161,7 +161,7 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 81. **Collapse of Shaft Nine — UNDATED.** Forty-two miners trapped in Blackfang Ridge; Eldar directs seventy-two hours of shoring and emerges half-crushed, with lung damage from sulphur gas and stone dust. This is not Frostgate Relief.
 82. **The Boy Who Wore His Cloak — UNDATED.** An orphaned enemy boy attempts to kill Eldar; Eldar disarms him without striking, feeds him and arranges safe monastery care with a stipend.
 83. **Confessor of Graveglass — UNDATED.** A captured Ashen inquisitor reveals an alleged imminent poison plot against Blackthorne Well and dies before finishing the confession. The captured inquisitor used the name **Vaust Renn**; independent identity verification and the complete evidence chain for the alleged plot remain unresolved.
-84. **Fever at the Timberline — UNDATED.** Eldar remains among sick troopers and assists their care; forearm scars are recorded. Keep this distinct from Elira's age-27 custody killing.
+84. **Fever at the Timberline — UNDATED.** Eldar remains among sick troopers and assists their care; forearm scars are recorded. Keep this distinct from Elira's illness.
 85. **Whisper in the Fog — UNDATED.** On the night before the Black Warrant, Eldar experiences remembered/perceived voices of the fallen under exhaustion and grief. This is not a literal ghost or supernatural event.
 
 ## 9. Age 24 — Widow's Notch and aftermath
@@ -185,12 +185,12 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 99. **Investigation and published review — ESTABLISHED.** He discloses the error and publishes the review.
 100. **Restitution — ESTABLISHED / PARTIAL.** Eldar pays restitution and accepts responsibility. Exact assessed amounts and recipients need records.
 101. **Refusal of reconciliation — ESTABLISHED.** One affected person does not forgive him. Identity remains unresolved.
-102. **Elira's death in custody — ESTABLISHED.** At Eldar's age twenty-seven, remaining Arveth loyalists killed Elira during a Bitterglass custody transfer ordered by Bastian Harrow after resistance agents came close to locating her. The exact day, transfer site, final words, witness list and body disposition remain unknown; do not restore a fever/lung-sickness or bedside-vigil scene.
-103. **Serella's response — PARTIAL.** Serella's family role is established. Any actions after confirmation of Elira's killing must remain source-backed; do not place Serella at the custody transfer or invent a bedside vigil.
-104. **The Field Names Ledger and surviving fragments — ESTABLISHED / SCENE EXPANSION.** Elira's work preserving names, custody transfers, missing soldiers and confiscated holdings may be developed from the surviving fragmentary evidence. No final counsel, final words or bedside scene is established; do not invent them.
+102. **Elira's five-week final illness — ESTABLISHED.** The source novel records the five-week fever/lung-sickness period and Eldar sitting with her after evening council duties. Do not convert this into an assassination plot.
+103. **Serella's presence — PARTIAL.** Serella's family role and Elira's final illness are established; exact scenes and actions must follow the manuscript source.
+104. **Elira's final counsel — ESTABLISHED / SCENE EXPANSION.** Use the recorded final counsel; do not invent additional last words.
 105. **Unanswered Call — ESTABLISHED / PRIVATE.** The request and silence are recorded; non-responder identity stays unknown.
 106. **Sealing the Family Vault — SOURCE AUDIT.** Preserve the recorded family-vault/lineage materials; confirm exact action and timing before expanding it.
-107. **Response after confirmation — ESTABLISHED / SCENE EXPANSION.** Eldar's continued granary and infirmary audits follow confirmation of Elira's custody killing. Do not invent an exact next morning or imply she died at Blackthorne.
+107. **Next-morning response — ESTABLISHED / SCENE EXPANSION.** Eldar's immediate granary and infirmary audits follow Elira's death.
 108. **Greybridge sabotage — ESTABLISHED.** Paid saboteurs **Teren Vask** and **Miraq Dorr** burn the southern timber apron; principal commercial paymasters are **Factor Osvan Pell** and **Factor Renna Vey**. Preserve the recorded commercial/strategic motive.
 109. **Bridge recovery and both banks — PARTIAL.** The bridge and supply artery are secured and repaired; exact engineering stages need source-grounded expansion.
 110. **Kael's pursuit proposal — ESTABLISHED.** Kael urges the glory-chase; Eldar chooses to protect the crossing.
@@ -203,7 +203,7 @@ These are already registered in `ELDAR_TRAUMAS_AND_SCARS`. They are not another 
 ## 11. Relationships and private life
 
 116. **Roderan Garamov — ESTABLISHED / EXPAND.** Father, predecessor and teacher in frontier stewardship.
-117. **Elira Garamov — The Keeper of the Field Names — ESTABLISHED / EXPAND.** Common-born field-medical and winter-supply records worker; mother of Serella, Eldar and Toğrul. During captivity she preserved names, custody transfers, missing soldiers and confiscated holdings in a fragmentary ledger. She held no ducal or sovereign office.
+117. **Duchess Elira — ESTABLISHED / EXPAND.** Mother, teacher in law, petitions, household administration and public duty.
 118. **Serella — ESTABLISHED / PARTIAL.** Elder sister, dynastic register responsibility and posthumous/regency-council role are recorded; personal relationship needs scene development.
 119. **Cassian — ESTABLISHED / PARTIAL.** Cousin and later Veiled Court compromise; preserve the distinction between earlier family ties and later knowledge/evidence.
 120. **Aliya — ESTABLISHED / EXPAND.** Wife from age 31, independent identity and judgement, rose garden, shared duties and the Standing Regency Writ. First meeting details remain unresolved until sourced.
@@ -288,7 +288,7 @@ These are not gaps that an author should quietly fill. Track an explicit decisio
 179. **Boy-Scout case — PARTIAL / OPEN DETAILS.** Age fifteen, encrypted Ashen dispatches and Eldar's regret are recorded; exact evidence, procedure and sentence details remain open.
 180. **Shaft Nine timing — OPEN.** Forty-two miners and 72-hour rescue are recorded; age and sequence relative to Frostgate Relief are not.
 181. **Confessor of Graveglass — OPEN.** The captured inquisitor used the name **Vaust Renn**; independent identity verification and the complete evidence chain for the alleged Blackthorne Well poison plot remain unresolved.
-182. **Fever at the Timberline — OPEN.** Exact chronology is unknown; maintain its distinction from Elira's age-27 custody killing.
+182. **Fever at the Timberline — OPEN.** Exact chronology is unknown; maintain its distinction from Elira's illness.
 183. **Unanswered Call recipient — OPEN.** Keep the non-responder unnamed.
 184. **Lost Brotherhood membership — OPEN.** Merek Thorn, Dain Corven and Orric Fen are named among identifiable opponents; the full membership, ranks and exact structure remain open.
 185. **Family Disappointment relative — OPEN.** Lord Corvin Garamov is identified as the collateral cousin; the private crisis and its underlying details remain undisclosed.
@@ -332,7 +332,7 @@ This is the future literary structure, not a claim that all 22 parts already exi
 | II | The Education of Blackthorne | 13–25 |
 | III | Adolescence, Friendships and Formative Betrayals | 26–35 |
 | IV | Frostgate Relief and the First Command | 36–43 |
-| V | Roderan's Execution and the Outlaw Years | 44–54 |
+| V | Roderan's Death and the Inheritance | 44–54 |
 | VI | The Trials of the Young Grand Duke | Age-20 succession consequences, early sovereignty, documented early burdens |
 | VII | The Lost Brotherhood and the Making of the Black Banner | 32, 55–58 |
 | VIII | The Founding Oath and the Standard of the Six Hundred | 59–67 |
@@ -343,7 +343,7 @@ This is the future literary structure, not a claim that all 22 parts already exi
 | XIII | Granaries, Justice and the Burdens of Sovereignty | 79–80, 83–84 and 137–150 where source-backed |
 | XIV | Shaft Nine, Graveglass and the Frontier | 81–85, 170–182; no supernatural explanations |
 | XV | The Unforgiven Mistake | 34, 95–101 |
-| XVI | Elira's Death in Custody and the Field Names Ledger | 35, 102–107 |
+| XVI | Duchess Elira's Final Fever | 35, 102–107 |
 | XVII | Greybridge and the Bridge Over Glory | 108–115 |
 | XVIII | Aliya, the Rose of Blackthorne and the Standing Regency | 120 and 186, with marriage at age 31 fixed |
 | XIX | Family, House Garamov and the Veiled Court | 8–12, 46–47, 119, 145, 166–169 and 183–185 |
@@ -399,11 +399,11 @@ This seven-movement, 11,505-word literary chronicle expands the existing twenty-
 
 | Movement | Integrated material | Status and limits |
 |---|---|---|
-| I. The Keep That Taught Him to Listen | Blackthorne Keep and Ward, Roderan, Elira, Serella, Cassian, the Compact, petitioning, Frostgate Watershed, Frostgate Citadel, training and the age-12 inspection lesson | Childhood and family scenes expanded. Birth date and circumstances remain open; Roderan's execution at fifteen and Elira's later custody killing at twenty-seven are fixed. Do not add unsupported deaths. The twelve-year lesson and Roderan's “ink never feels cold” maxim remain fixed. |
-| II. The Years in Which Trust Was Tested | Trusted Friend, Mentor's Betrayal, Stolen Achievement, Frostgate Relief, Abandoned Promise, Loyalty Test, Roderan's execution, False Accusation, Lost Brotherhood and Family Disappointment | Existing ages and outcomes retained. All unnamed actors and the age-22 relative remain unnamed. Frostgate Relief remains 42 rescued, two escorts killed and seven wounded. Roderan is executed at Eldar's age fifteen; Blackthorne Keep is recovered at twenty with Toğrul sixteen. |
+| I. The Keep That Taught Him to Listen | Blackthorne Keep and Ward, Roderan, Elira, Serella, Cassian, the Compact, petitioning, Frostgate Watershed, Frostgate Citadel, training and the age-12 inspection lesson | Childhood and family scenes expanded. Birth date and birth circumstances remain open; no family death is added. The twelve-year lesson and Roderan's “ink never feels cold” maxim remain fixed. |
+| II. The Years in Which Trust Was Tested | Trusted Friend, Mentor's Betrayal, Stolen Achievement, Frostgate Relief, Abandoned Promise, Loyalty Test, Roderan's death, False Accusation, Lost Brotherhood and Family Disappointment | Existing ages and outcomes retained. All unnamed actors and the age-22 relative remain unnamed. Frostgate Relief remains 42 rescued, two escorts killed and seven wounded; Roderan dies at 20. |
 | III. The Winters That Would Not Be Won | Siege of Frostwall, Black Banner founding, Culling of the First Cadre, Winter of the Sealed Granary and Execution of the Boy-Scout | The impossible choice, lawful discipline, famine and moral cost are dramatized. Exact event dates, unnamed perpetrators, the hamlet identity, ration formula and the Boy-Scout's detailed evidence/procedure remain open. |
 | IV. The Stone, the Dark and the Eleven | Shaft Nine, Fever at the Timberline, Confessor of Graveglass and age-24 Widow's Notch | The 72-hour shoring effort, lasting lung sensitivity, unplaced fever, incomplete confession and exact Widow's Notch totals are retained. Right shoulder only; eleven dead, twenty-two wounded, fourteen Wardens rescued. |
-| V. The Winter He Could Not Undo | Age-26 crossing error; Elira's age-27 custody killing and the Unanswered Call | Eldar accepts responsibility, recovery and restitution; one affected person refuses reconciliation. Elira was killed by remaining Arveth loyalists during a Bitterglass transfer ordered by Bastian Harrow; the exact day, transfer site, witnesses and body disposition remain unestablished. |
+| V. The Winter He Could Not Undo | Age-26 crossing error; Elira's five-week final illness, Unanswered Call and death at 27 | Eldar accepts responsibility, recovery and restitution; one affected person refuses reconciliation. Elira's cause remains prolonged fever/lung sickness; no poisoning or assassination is inferred. |
 | VI. The Bridge Over Glory | Age-28 Greybridge sabotage and four-day recovery; Kael's pursuit proposal; relationships with Cedric, Aldwin, Lucien, Kael, Odran and Harlan; age-31 marriage to Aliya | Three cracked ribs, four dead, nine wounded and the commercial/strategic sabotage motive remain fixed. Aliya's first meeting remains open; marriage, identity and Regency Writ boundaries remain unchanged. |
 | VII. The Black Warrant | Private grief, public composure, doctrine, command, sovereignty, law, conscience and legacy | Connects character and institutional identity without granting omniscience, literal divinity, invulnerability or campaign outcomes. |
 

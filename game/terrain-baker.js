@@ -15,7 +15,8 @@ import {
   selectTerritorialStatus,
   getDynamicSupplyDepotsForPolity,
   arePolitiesAtWar,
-  hasActiveTruce
+  hasActiveTruce,
+  isRebelOccupation
 } from './territorial-engine.js';
 import {
   WORLD_WIDTH,
@@ -929,7 +930,7 @@ export class TerrainChunkBaker {
           const nextSt = lr?.settlementStates?.[nextId];
           if (nextSt?.underSiege) continue;
           const nextCtrl = nextSt?.occupation?.occupierPolityId || nextSt?.controllerPolityId || nextSt?.ownerPolityId || nextNode.polityId;
-          if (nextCtrl && nextCtrl !== polityId && sim?.state && (arePolitiesAtWar(sim.state, polityId, nextCtrl) || nextCtrl === 'hollow_crown')) {
+          if (nextCtrl && nextCtrl !== polityId && sim?.state && (arePolitiesAtWar(sim.state, polityId, nextCtrl) || nextCtrl === 'hollow_crown' || isRebelOccupation(nextSt?.occupation))) {
             continue;
           }
           const stepKm = Math.max(15, Number(edge.distanceKm || edge.km || edge.weight || 90)) * (isWinter && edge.winterPenalty ? 1.25 : 1.0);
@@ -1110,14 +1111,14 @@ export class TerrainChunkBaker {
       if (distKm !== undefined) {
         return distKm <= reach.maxReachKm * 0.58 ? [76, 152, 102] : [176, 138, 62];
       }
-      const ctrl = liveSt?.controllerPolityId || pid;
+      const ctrl = liveSt?.occupation?.occupierPolityId || liveSt?.controllerPolityId || pid;
       if (ctrl === 'garamov_domain') return [74, 148, 98];
-      if (sim?.state && (arePolitiesAtWar(sim.state, 'garamov_domain', ctrl) || ctrl === 'hollow_crown')) return [168, 62, 62];
+      if (sim?.state && (arePolitiesAtWar(sim.state, 'garamov_domain', ctrl) || ctrl === 'hollow_crown' || isRebelOccupation(liveSt?.occupation))) return [168, 62, 62];
       const food = liveSt?.foodBalanceT ?? 160;
       return food > 260 ? [84, 146, 104] : food > 110 ? [168, 134, 64] : [162, 68, 62];
     }
     if (lens === 'economy_wealth') {
-      if (liveSt?.underSiege || occIdx >= 0 || (liveSt?.devastationPct ?? 0) >= 35) return [168, 54, 52];
+      if (liveSt?.underSiege || occIdx >= 0 || (liveSt?.devastationPct ?? liveSt?.devastation ?? 0) >= 35) return [168, 54, 52];
       const prosperity = liveSt?.prosperityPct ?? (canonSet?.tier === 'capital' ? 82 : canonSet?.tier === 'city' ? 72 : 58);
       if (prosperity >= 76 || (TRADE_HUB_POLITY_IDS.has(pid) && (canonSet?.tier === 'capital' || canonSet?.tier === 'city'))) {
         return [212, 174, 72];

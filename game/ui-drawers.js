@@ -27,7 +27,7 @@ import { REGIONAL_LEADERS_12 } from './npc-dossiers.js';
 import { OUTFITS } from './logistics.js';
 import { BUILDING_CATALOG, CONVOY_CHARTER_TARGETS, previewTradeConvoy, getTotalDomainPopulation, compute30DayForecast, computeReservistLaborPenalty, computeSupplyWarningTier } from './economy.js';
 import { computeAllElectorBreakdowns } from './political-registry.js';
-import { validateWarDeclaration, CASUS_BELLI_CATALOG, computeTerritorialFiscalImpact } from './territorial-engine.js';
+import { validateWarDeclaration, CASUS_BELLI_CATALOG, computeTerritorialFiscalImpact, isRebelOccupation } from './territorial-engine.js';
 
 function renderBasketSparklineSVG(history = [], strokeCol = '#d4b36e') {
   const pts = Array.isArray(history) && history.length ? history : [1];
@@ -1059,7 +1059,7 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         ${(() => {
           const lrSeats = s.livingRealm?.settlementStates || {};
           const rebelTargets = Object.entries(lrSeats)
-            .filter(([, st]) => st && (st.occupation?.occupierPolityId === 'hollow_crown' || (st.ownerPolityId === 'garamov_domain' && (st.unrest ?? 0) >= 45)))
+            .filter(([, st]) => st && (isRebelOccupation(st.occupation) || (st.ownerPolityId === 'garamov_domain' && (st.unrest ?? 0) >= 45)))
             .slice(0, 4);
           const foreignClaimTargets = CANON_SETTLEMENTS.filter(c => {
             const st = lrSeats[c.id];
@@ -1072,10 +1072,11 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
                 <strong style="display:block;font-size:11px;color:#f4b098;margin-bottom:4px">! Active Insurrection &amp; Frontier Unrest Suppression</strong>
                 ${rebelTargets.map(([sid, st]) => {
                   const sObj = CANON_SETTLEMENTS.find(x => x.id === sid);
-                  const isSeized = st.occupation?.occupierPolityId === 'hollow_crown';
+                  const isSeized = isRebelOccupation(st.occupation);
+                  const rebelLabel = st.occupation?.rebelName || (st.occupation?.occupierPolityId === 'hollow_crown' ? 'Hollow Crown Rebels' : 'Insurgents');
                   return `
                     <div class="kv-row" style="font-size:11px;margin:3px 0;align-items:center">
-                      <span><strong>${esc(sObj?.name || sid)}</strong> · ${isSeized ? 'Seized by Hollow Crown Rebels' : `Unrest ${Math.round(st.unrest ?? 0)}%`}</span>
+                      <span><strong>${esc(sObj?.name || sid)}</strong> · ${isSeized ? `Seized by ${esc(rebelLabel)}` : `Unrest ${Math.round(st.unrest ?? 0)}%`}</span>
                       <button type="button" class="cmd-btn danger" style="font-size:10px;padding:2px 7px" data-action="suppress-rebellion" data-location="${esc(sid)}">Suppress (260 SM)</button>
                     </div>
                   `;
@@ -1659,11 +1660,11 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         </div>
       </div>
       <div class="drawer-section">
-        <h3>1,015 Extended Story Cards + 10 Constitutional Core Cards</h3>
+        <h3>1,000 Extended Story Cards + 10 Constitutional Core Cards</h3>
         <div class="kv-row"><span>Constitutional Core</span><strong>10 Cards (Precedence Tier 1)</strong></div>
-        <div class="kv-row"><span>Extended Survey Archive</span><strong style="color:var(--gold-bright)">${storyCardBridge.extendedCount || 1015} Cards Indexed</strong></div>
+        <div class="kv-row"><span>Extended Survey Archive</span><strong style="color:var(--gold-bright)">${storyCardBridge.extendedCount || 1000} Cards Indexed</strong></div>
         <div style="margin:8px 0">
-          <input id="cardSearchInput" type="search" value="${esc(cardQuery)}" placeholder="Search 1,025 Story Cards (e.g., P-001, G-01, Rovan, Blackfen, Pillar)…" aria-label="Search 1,025 story cards" style="width:100%;padding:7px 9px;background:#150f0b;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
+          <input id="cardSearchInput" type="search" value="${esc(cardQuery)}" placeholder="Search 1,000 Story Cards (e.g., P-001, G-01, Rovan, Blackfen, Pillar)…" aria-label="Search 1,000 story cards" style="width:100%;padding:7px 9px;background:#150f0b;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
         </div>
         <div class="action-row" style="margin-top:0;margin-bottom:8px">
           ${Object.entries(STORY_CARD_CATEGORY_LABELS).map(([catId, label]) => `

@@ -19,7 +19,7 @@ The kitchens woke first, because bread and broth could not be ordered into exist
 
 Eldar grew among those obligations.
 
-He was Roderan Garamov's son and Elira Garamov's child, but the title did not explain the house around him. Blackthorne Keep was an ancestral fortress, a working court and a place in which the decisions of the living were kept beside the records of the dead. Beneath it, Blackthorne Ward carried the ordinary noise of a town: smiths at their anvils, carts over the cobbles, the mint's guarded doors, the infirmary receiving its first patients, and merchants arguing about weights that would be checked again before the day ended. Farther out, the Garamov Domain narrowed into farms, forests, mines, rivers and mountain roads, each with its own season and danger.
+He was Roderan Garamov's son and Duchess Elira's child, but the title did not explain the house around him. Blackthorne Keep was an ancestral fortress, a working court and a place in which the decisions of the living were kept beside the records of the dead. Beneath it, Blackthorne Ward carried the ordinary noise of a town: smiths at their anvils, carts over the cobbles, the mint's guarded doors, the infirmary receiving its first patients, and merchants arguing about weights that would be checked again before the day ended. Farther out, the Garamov Domain narrowed into farms, forests, mines, rivers and mountain roads, each with its own season and danger.
 
 The mountains did not care whose son he was.
 
@@ -136,7 +136,7 @@ The episode became one of the roots of his later command system. Orders were to 
 
 The next winter brought Frostgate Relief.
 
-A blizzard tore the timber snow-gallery from the upper shoulder of the Rimegate Road. Forty-two Ironvein miners and winter travellers were trapped in an exposed, ice-choked gorge above Gatewatch. Roderan had been publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow three years earlier, and Elira remained in Crown custody. Eldar, then eighteen and already an independent resistance commander, took thirty mounted escorts and pack-mules carrying dry charcoal, wool blankets and salt-meat toward the trapped people.
+A blizzard tore the timber snow-gallery from the upper shoulder of the Rimegate Road. Forty-two Ironvein miners and winter travellers were trapped in an exposed, ice-choked gorge above Gatewatch. Roderan was ill with lung-fever in Blackthorne Keep, but he entrusted Eldar, then eighteen, with thirty mounted escorts and pack-mules carrying dry charcoal, wool blankets and salt-meat.
 
 "Bring back living people, Eldar—not a song."
 
@@ -172,15 +172,15 @@ He learned that loyalty was not blindness. It was also not a temporary bargain t
 
 At twenty, the accusation concerned an unauthorised requisition. Eldar had not ordered it. **Steward Pellor Dain** was responsible and was protected by his patron, **Lord Arcten Varr**. Dated orders and store ledgers cleared Eldar, but the patron prevented a complete public reckoning.
 
-By then Roderan had been dead for five years. After Roderan refused punitive orders against mountain communities and continued to defend unpaid veterans, King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered his public execution at Frostgate Outer Hall when Eldar was fifteen. Eldar had witnessed the execution. Elira had been seized as a hostage by the Crown custody command under Bastian Harrow, and Eldar, Serella and eleven-year-old Toğrul had escaped the purge. There was no illness, natural death or inherited succession. The work of resistance continued without either parent.
+By then Roderan had died after a northern outpost inspection. His death came from winter illness and lung-fever. It was not an assassination. The House High Court confirmed Eldar's succession under the Garamov Compact. A father who had taught him to inspect the stores and roads was no longer there to examine the young Duke's decisions.
 
-The false accusation arrived during the provisional administration, when the Seven Hearths had entrusted Eldar with public authority but the restored Domain still had to secure its institutions and records. Eldar did not punish the nearest clerk to satisfy the hall. He did not order the ledgers altered. He accepted that the record had cleared him even though it had not delivered full justice.
+The false accusation arrived in the first period of inheritance, when the seal had changed hands but the full weight of public expectation had not yet become familiar. Eldar did not punish the nearest clerk to satisfy the hall. He did not order the ledgers altered. He accepted that the record had cleared him even though it had not delivered full justice.
 
-The Provisional Warden learned how different it was to be innocent of a charge and unable to compel a complete public accounting of the person who had committed the offence. He did not become paranoid. He became more exact. A requisition required a traceable authority. A store issue needed a receipt. A correction needed a name and date. Vigilance was a discipline, not a suspicion that every servant was a traitor.
+The new sovereign learned how different it was to be innocent of a charge and unable to compel a complete public accounting of the person who had committed the offence. He did not become paranoid. He became more exact. A requisition required a traceable authority. A store issue needed a receipt. A correction needed a name and date. Vigilance was a discipline, not a suspicion that every servant was a traitor.
 
 King Rovan III came north with two hundred Direwolf lancers and halted outside Frostgate Outer Hall, one pace short of the surveyed boundary. Eldar received him without confusing courtesy with surrender. He spoke of the 121 pillars and the matching authenticated survey copies, offered safe conduct for the King's envoys at the Outer Hall and honest weights for merchants at the Exchange Yard, and kept the Imperial Army on the King's side of the stones. The King respected the precision of the answer.
 
-Eldar had received a provisional public mandate, not an inherited ducal office. He had not inherited the High Throne, nor command of the Garam Imperial Army. The Compact made that distinction clear. Eldar's sovereignty would have to be exercised through its limits, not by pretending that the limits did not exist.
+The young Grand Duke had inherited a lawful office. He had not inherited the High Throne, nor command of the Garam Imperial Army. The Compact made that distinction clear. Eldar's sovereignty would have to be exercised through its limits, not by pretending that the limits did not exist.
 
 At twenty-one, the Lost Brotherhood fractured. It had been an early circle of frontier volunteers and young officers, formed before the mature Black Banner. Some left when Eldar refused to compromise a principle for convenience and patronage. **Merek Thorn, Dain Corven and Orric Fen** became identifiable organisers of separate strands of withdrawal and active opposition. Its membership and exact internal structure remain unrecorded; it was never the sworn six hundred and never the later thousand.
 
@@ -317,11 +317,11 @@ After Widow's Notch, cold and damp would bring a chronic ache in the right shoul
 
 The year after Widow's Notch brought no quiet restoration. At twenty-five, Eldar faced the Red Thaw of Frostgate, the War of the Broken Compact. The full companion narrative is recorded in [The Red Thaw of Frostgate](./red-thaw-of-frostgate.md); it is a completed pre-campaign event, not a live Day 1 war branch.
 
-A foreign coalition of fourteen thousand, led by King Arveth II, the deposed former King of Garam and predecessor of King Rovan III, violated the Garamov frontier. Arveth and Lord Marshal Bastian Harrow had jointly betrayed safe conduct under a truce flag and ordered Roderan's public execution when Eldar was fifteen; Arveth had been deposed before Eldar's age-twenty meeting with Rovan. King Rovan III was already reigning by that meeting and remained the lawful King throughout the Red Thaw. The exact date and mechanism of Arveth's deposition remain unresolved. The coalition was assembled from allied Lesser Crown contingents and contracted formations. Its vanguard committed the Whitebarrow and Gatewatch atrocities and destroyed Whitebarrow’s communal winter granary. Eldar invoked the Black Warrant as the sovereign execution order against the designated invading force. Its no-quarter maxim applied to armed formations that continued to fight inside the Domain, while civilians and unrelated noncombatants remained outside its target. The surviving coalition was given a clear opportunity to disarm; those who surrendered entered custody and were not attacked after laying down their weapons. It did not make every soldier personally guilty of Whitebarrow.
+A foreign coalition of fourteen thousand, led by the unnamed former King of Garam—the predecessor of King Rovan III—violated the Garamov frontier. The former King was no longer the reigning sovereign; Rovan III had already ruled since before Eldar’s twentieth year. The record does not establish the former King’s personal name, the circumstances or date of the succession, or his intervening whereabouts. The coalition was assembled from allied Lesser Crown contingents and contracted formations. Its vanguard committed the Whitebarrow and Gatewatch atrocities and destroyed Whitebarrow’s communal winter granary. Eldar invoked the Black Warrant as the sovereign execution order against the designated invading force. Its no-quarter maxim applied to armed formations that continued to fight inside the Domain, while civilians and unrelated noncombatants remained outside its target. The surviving coalition was given a clear opportunity to disarm; those who surrendered entered custody and were not attacked after laying down their weapons. It did not make every soldier personally guilty of Whitebarrow.
 
 The campaign used the existing force ledgers. Six hundred and fifty sworn Bannermen deployed within the established seventy-two-hour readiness ceiling, under Eldar's supreme command and Cedric Ravenshield's second-in-command authority. Four hundred Domain defenders comprised 270 Wardens and boundary personnel and 130 existing fort-garrison personnel. Kael Draven retained his assault command; Torren Reed's scouts supplied verified route and weather reports; Harlan Wycliffe protected civilian stores while managing military supply; Korvin Varga's external Deep Reach operation denied only confirmed supply passages and made no claim to an unregistered entrance inside the Domain. Toğrul, then twenty-one, served separately as Eldar's household champion and was not counted in either force.
 
-A three-day northern storm deepened the separation between the foreign formations. Cedric maintained the defensive line, Kael broke the exposed forward command position, and Toğrul protected the evacuation of wounded Bannermen at a stair breach before obeying Eldar’s withdrawal order. Eldar defeated and killed Arveth II in single combat after offering him the opportunity to surrender; Arveth was still armed and actively resisting. The provisional theatre return estimates 5,200 invading-coalition dead and 8,800 surrenders, reconciling to the 14,000-person enemy force. Of 650 mobilized Bannermen, 34 are provisionally recorded killed and 71 wounded, leaving 545 without a killed-or-wounded entry in this estimate. Of 400 Domain defenders, 48 are provisionally recorded killed and 352 are not recorded killed; their wounded total remains unverified. These are provisional operational returns, not final named-roll results.
+A three-day northern storm deepened the separation between the foreign formations. Cedric maintained the defensive line, Kael broke the exposed forward command position, and Toğrul protected the evacuation of wounded Bannermen at a stair breach before obeying Eldar’s withdrawal order. Eldar defeated and killed the unnamed former King in single combat after offering him the opportunity to surrender; the former King was still armed and actively resisting. The provisional theatre return estimates 5,200 invading-coalition dead and 8,800 surrenders, reconciling to the 14,000-person enemy force. Of 650 mobilized Bannermen, 34 are provisionally recorded killed and 71 wounded, leaving 545 without a killed-or-wounded entry in this estimate. Of 400 Domain defenders, 48 are provisionally recorded killed and 352 are not recorded killed; their wounded total remains unverified. These are provisional operational returns, not final named-roll results.
 
 King Rovan III was already King of Garam. He neither ordered the invasion nor entered the Domain without Eldar’s express permission. His Imperial forces contained the foreign threat on the Garam side of the frontier, while Rovan condemned the former King’s unlawful armed claim and reaffirmed the existing Compact. The restitution obligations for Whitebarrow and Gatewatch were to be assessed against the surviving administrations of the participating allied Lesser Crown contingents, not Rovan’s Garam treasury. The Whitebarrow Proceedings preserved the distinction between command responsibility, individual criminal conduct and ordinary service in the invading army.
 
@@ -349,19 +349,19 @@ In the Upper Library and Map-Vault, he read the report after the court had close
 
 A ruler who admitted a mistake did not become weak. A ruler who demanded that the injured person forgive him because he had admitted it would become unjust. Eldar understood the first truth and had to live with the second.
 
-Two years after the Red Thaw, when Eldar was twenty-seven, remaining Arveth loyalists operating through the Bitterglass custody network killed Elira during a transfer ordered by Bastian Harrow. Elira had been seized when Eldar was fifteen; resistance agents had come close to identifying her location, and Eldar's attempted rescue failed. The record establishes the custody killing, not a fever, lung sickness or natural death. Fragmentary Field Names Ledger leaves later reached the restored administration as evidence leads, not a complete archive. The transfer site, exact day, witness list, body-recovery details and Bastian Harrow's final disposition remain unestablished.
+The following year, Duchess Elira fell into her final illness. The five weeks of fever and lung sickness became the most intimate period of Eldar's life to that point. He sat with her after evening council duties. Serella was present. The Family Vault would eventually be sealed, but for those weeks the family lived in the space between the morning report and the next change in Elira's breathing.
 
-The Keep continued to function. The gate watch changed. Petitioners came to the Hall. Granary figures required review. The infirmary needed supplies. Eldar could not suspend the Domain while his mother remained beyond his reach in Crown custody. The gate watch, petitions, granaries and infirmary still required decisions; the failed search did not reveal her location or allow him to abandon the people who depended on the restored administration.
+The Keep continued to function. The gate watch changed. Petitioners came to the Hall. Granary figures required review. The infirmary needed supplies. Eldar could not suspend the Domain because his mother was ill, but every council that ended without a change in her condition left him with the knowledge that duty had taken another hour from the time he might have spent beside her.
 
-Elira remained a person rather than a symbol in the records of her captivity. The surviving evidence preserves her work as a field medic and records keeper, the names and custody transfers she tried to protect, and the fragments of the Field Names Ledger that later reached the restored administration. It does not preserve a reliable final conversation, a last bedside scene or a fever narrative; those details are not supplied by this manuscript.
+Elira did not become a symbol in her illness. She remained herself. When she was able, she asked about the stores and the petitions. She corrected a figure when Eldar tried to answer too quickly. She wanted to know whether a family waiting on a property decision had received the hearing promised to them. Her care for the Domain did not make her indifferent to her own body. There were periods when she could not remain awake long enough to finish a question.
 
 Serella carried a share of the family work. She was not a silent witness or a substitute for Eldar's grief. She had her own history with Elira and her own understanding of what the loss would mean. Their conversations could be practical because practical matters remained, but neither mistook that competence for an absence of sorrow.
 
 Eldar reached out privately to someone he had trusted and asked them to stand with him. No answer came. No explanation later arrived. The recipient remains unidentified. The silence was not turned into an accusation against a named relative or officer. It remained The Unanswered Call: a request made at the moment when even a man accustomed to command needed another person to answer.
 
-There was no bedside at which Eldar could give an order. Elira remained in Crown custody, and the search had not brought him to her. Military strength could not make the custody chain yield a location; administrative competence could preserve records and pursue evidence, but it could not turn an incomplete lead into a rescue.
+At the bedside, there was no order he could give that would make the fever break. His military training could not make a body obey. His strategic intelligence could not create certainty. The stores could be counted, the infirmary audited and the guards rotated, but none of those actions could bargain with the illness.
 
-Elira was killed in custody at twenty-seven. Toğrul was twenty-three. He was no longer a boy waiting for Eldar to explain the household, but the loss still reached him as a son and younger brother. The killing was carried out by remaining Arveth loyalists during a Bitterglass transfer; it was not a natural illness and is not connected to the incomplete Confessor of Graveglass report or the separate allegation about Blackthorne Well. The unanswered call remains unexplained.
+Elira died at twenty-seven following prolonged fever and lung sickness. Toğrul was twenty-three. He was no longer a boy waiting for Eldar to explain the household, but the loss still reached him as a son and younger brother; he could not replace their mother’s voice or take away Eldar’s grief. There is no canonical evidence of poisoning or assassination. Her death is not connected to the incomplete Confessor of Graveglass report or the separate allegation about Blackthorne Well. The unanswered call remains unexplained.
 
 The Family Vault was sealed. In the morning, Eldar returned to the granaries and infirmary accounts. The act was not proof that he had mastered grief. It was proof that the living still needed what the dead had taught him to protect.
 
@@ -526,7 +526,7 @@ Roderan was not an unkind father, nor was he a soft one. His affection appeared 
 
 Roderan set his own mug down on the slate hearth-ledge and looked at his son with that steady, measuring attention that never felt like impatience. "If you correct a working craftsman in front of his crew to prove you have sharp eyes, you will make an enemy and gain nothing. If you walk past a failing kerbstone because you dislike awkwardness, the winter thaw will carry away half a wagon track and break an axle in February. You draw the roadmaster three paces aside, point to the water, and ask him what timber he needs. Pride is loud. Stewardship is quiet."
 
-Across the room, Elira Garamov looked up from a stack of district petitions without setting down her quill. "And when you draw him aside," she added, her voice dry and clear, "make certain you know whether the kerbstone sits on Domain road-margin or on Widow Harra's lower pasture. Roderan remembers every culvert in the valley, Eldar, and occasionally forgets that the ditch beside it belongs to a household that pays rent for every square yard."
+Across the room, Duchess Elira looked up from a stack of district petitions without setting down her quill. "And when you draw him aside," she added, her voice dry and clear, "make certain you know whether the kerbstone sits on Domain road-margin or on Widow Harra's lower pasture. Roderan remembers every culvert in the valley, Eldar, and occasionally forgets that the ditch beside it belongs to a household that pays rent for every square yard."
 
 Roderan let out a short, genuine laugh—the low, unguarded sound Eldar heard only inside the family rooms, never in the hall below. "She has been winning that argument since before you could walk, boy. Listen to her. I build the wall; your mother ensures the people behind it still have a legal reason to want it standing."
 
@@ -631,7 +631,7 @@ After the council dispersed, Eldar stood alone in the cold passage outside the a
 ---
 
 # MOVEMENT IX — THE EMPTY CHAIR AND THE SEAL
-## Frostgate Relief, the Loyalty Test, the lost household and the founding of the Black Banner
+## Frostgate Relief, the Loyalty Test, Roderan's death, and the forging of the Black Banner
 
 At eighteen, winter stopped being an exercise.
 
@@ -683,18 +683,45 @@ He never revealed Ilyan Sorell's secret—not then, not a decade later when Elda
 
 ---
 
-### The Year Blackthorne Returned: The Provisional Mandate (Age 20)
+### The Year the Weight Fell: Roderan's Death and Succession (Age 20)
 
-Toğrul was sixteen when Eldar was twenty. He had been eleven when King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct and ordered Roderan’s public execution, and the Crown custody command seized Elira. Five years had passed since the siblings escaped the purge. Toğrul had grown through resistance years rather than through the ordinary safety of a household, but he was still the youngest brother, not a substitute parent, officer or heir to Eldar's responsibilities.
+Toğrul was sixteen when Roderan died. He was old enough to understand that the family had lost its head, but not old enough to inherit Eldar’s duties or to assume the decisions that now belonged to the new sovereign. His grief was less publicly legible than Eldar’s because no one expected him to answer the High Court or the Domain. He looked to Eldar for steadiness, and Eldar had to learn that being an older brother now meant more than returning home from a lesson or making room at the table: it meant remaining present while carrying responsibilities neither boy had chosen.
 
-Roderan's death was not a quiet winter illness. Eldar had witnessed his father's public execution at fifteen. The memory did not become a deathbed scene or an inherited title. Roderan's teaching remained in the way Eldar inspected a gate, questioned a store tally and weighed the cost imposed on a household; it did not confer sovereign office on his son.
+Roderan Garamov died at Eldar's age twenty, after returning from a northern outpost inspection in bitter weather.
 
-At twenty, after five years of resistance, Eldar and allied mountain communities retook the Crown-held Blackthorne Keep. The Seven Hearths supported a provisional administration, and the public mandate made Eldar Provisional Warden and military protector of the recovered Domain. This was restoration by service and consent, not hereditary succession. Eldar did not inherit a Grand Dukedom from Roderan, and no High Court confirmation of inherited sovereignty is recorded at this point.
+There was no battlefield speech, no dramatic last charge, no enemy assassin behind a curtain. There was a strong, weathered man who had spent forty winters checking culverts, watchtowers, and frontier stones until his chest rattled in the cold and his heart stopped answering the morning bell.
 
-The False Accusation came during this provisional administration. An unauthorised grain-and-timber requisition was attributed to Eldar although he had not ordered it. The surviving dated orders, weighhouse receipts and counter-signatures identified Steward Pellor Dain as responsible; Lord Arcten Varr used patronage to prevent a complete public reckoning. Eldar published the evidence and refused to manufacture a counter-charge. He accepted that the record had cleared him even though it had not delivered full justice.
+Eldar sat beside his father's bed during the final night while Elira held Roderan's left hand and Serella kept a small bowl of warm vinegar water near the hearth. Even in his last hours, Roderan's mind stayed practical and grounded. His eyes, cloudy with exhaustion yet unmistakably sharp, found Eldar's face in the lamplight.
 
-King Rovan III was already reigning by Eldar's age-twenty meeting. Rovan was not responsible for Roderan's execution, did not seize Elira and did not lead the later Red Thaw invasion. The distinction between Arveth's violence and Rovan's existing kingship mattered: Eldar's public mandate at twenty did not make him King of Garam or commander of its Imperial Army. Formal recognition of the restored Domain and Eldar's Grand Dukedom would come through the Second Garamov Compact after the Red Thaw at age twenty-five.
+"The Frostgate south sluice," Roderan murmured, his voice thin as dry snow over slate. "The masonry settled an inch last spring. Do not let them patch it with cheap mortar."
 
+"I will inspect it myself before the thaw, Father," Eldar said steadily, wrapping his warm, strong hand around his father's cold wrist.
+
+"Good," Roderan whispered. He looked across to Elira, his gaze softening with thirty years of quiet devotion, and then back to his son. "Do not let the crown—or any lord in Valedorn—teach you to forget what the people in the lower Ward pay for every proud speech."
+
+"I won't."
+
+When Roderan stopped breathing before dawn, Eldar did not collapse, and he did not turn to stone. He closed his father's eyes with steady fingers, helped Elira rise from the bedside chair when her knees trembled, and held his mother quietly against his shoulder while she wept into the wool of his coat. Only after the physicians and vault-keepers had taken charge, and after Serella had entered the date cleanly into the Dynastic Register with tears drying on her cheekbones, did Eldar walk down to the empty stables before sunrise, press his forehead briefly against Mortuus's warm black neck, and allow himself five minutes of unguarded grief where no steward could measure his composure.
+
+He was twenty years old.
+
+The Domain High Court convened under the Garamov Compact and formally confirmed Eldar's lawful succession—not by Grandfather Vane's private appointment, for Vane held no constitutional office, and not by royal patent from Garam, for the Domain was no revocable royal estate, but by the constitutional procedure Maelor Garamov and the Seven Hearths had sealed generations before.
+
+Before the wax on the succession rolls had even hardened, the world tested whether the twenty-year-old Grand Duke could be pushed.
+
+First came the False Accusation: an unauthorized grain-and-timber requisition in the southern marches for which **Steward Pellor Dain** was actually responsible, quietly shielded from full public disgrace by his patron **Lord Arcten Varr**. Rumours were steered straight at Eldar's new seal, hoping an inexperienced young Duke would panic, lash out unlawfully, or accept an informal "settlement" that put him in Varr's debt.
+
+Eldar did not panic. He ordered the original dated orders, weighhouse receipts, and counter-signatures brought straight into open session. The ink cleared him beyond argument. Even when Lord Arcten Varr used his patronage to shield Dain from the full public reckoning Dain deserved, Eldar refused to manufacture a counter-charge or violate court procedure to force vengeance. He stood up from that table with a clearer understanding of governance than ten tutors could have taught him: innocence alone was never enough unless every seal, receipt, and store issue left a clean, unforgeable paper trail.
+
+Then came King Rovan III with two hundred Direwolf lancers halting outside Frostgate Outer Hall, one pace short of the surveyed boundary. Eldar met the northern monarch without theatrical defiance and without yielding half an inch of Compact law. He offered every courtesy owed to a crowned neighbour—warm braziers at the Outer Hall, safe conduct for envoys, honest weights at the Exchange Yard—while citing the 121 principal pillars and keeping Rovan's lancers cleanly on the Garam side of the stones. When Rovan turned his horse south again, there was genuine, severe respect in the King's eyes.
+
+Between those great public tests sat the quiet evenings at Blackthorne Keep when Roderan's chair at the head of the family table stood vacant. For the first month, Eldar refused to sit in it at private supper, taking his old place beside Serella until Elira gently reached across the bread-board one evening and touched his wrist.
+
+"Sit at the head, Eldar," she told him softly. "Leaving it empty does not bring him back. It only reminds the servants every night that the roof has no weight on it. Sit there—not to replace him, but so we can keep eating together as a house."
+
+He moved to his father's chair the next evening. The oak arms felt too wide for a week, and then slowly they began to fit.
+
+---
 
 ### The Lost Brotherhood, Lord Corvin, and the Birth of the Black Banner (Ages 21–22)
 
@@ -729,7 +756,7 @@ Not one of the six hundred left the yard. That night, sitting alone in the Upper
 ---
 
 # MOVEMENT X — THE SHOULDER, THE CROSSING, AND THE FIVE WEEKS
-## Widow's Notch, the winter-crossing restitution, and the death of Elira Garamov
+## Widow's Notch, the winter-crossing restitution, and the death of Duchess Elira
 
 At twenty-four, the closed frontier bled.
 
@@ -747,7 +774,7 @@ The official investigation left hard, unanswered questions: "Veyr" and "Salk" we
 
 Those weeks of physical recovery taught Eldar a quieter kind of courage than combat.
 
-He was used to a body that obeyed every demand instantly—peak human speed, endurance, strength, and balance honed through relentless training. For six weeks after Widow's Notch, lifting a stoneware pitcher with his right arm sent a white, tearing jolt from shoulder to ribs. Hadrik Stonehand came up to inspect the pierced shoulder-lames in silence, tracing the bent steel lip with a scarred thumb before taking the plate back to his forge without offering false comfort. Elira Garamov sat beside Eldar's chair in the evening, reading aloud the Ward court rolls while he worked his right fingers methodically around a linen-wrapped dowel to keep the tendons from seizing.
+He was used to a body that obeyed every demand instantly—peak human speed, endurance, strength, and balance honed through relentless training. For six weeks after Widow's Notch, lifting a stoneware pitcher with his right arm sent a white, tearing jolt from shoulder to ribs. Hadrik Stonehand came up to inspect the pierced shoulder-lames in silence, tracing the bent steel lip with a scarred thumb before taking the plate back to his forge without offering false comfort. Duchess Elira sat beside Eldar's chair in the evening, reading aloud the Ward court rolls while he worked his right fingers methodically around a linen-wrapped dowel to keep the tendons from seizing.
 
 "You are pushing it too fast," Elira said quietly one night when she saw a bead of sweat slip past his temple as he raised his arm level with his collarbone. "The surgeon said forty days before full weight."
 
@@ -803,21 +830,37 @@ Eldar never resented her for it. He respected her refusal for the rest of his li
 
 ---
 
-### The Transfer and the Silence That Never Answered (Age 27)
+### Five Weeks of Fever and the Silence That Never Answered (Age 27)
 
-Elira Garamov had been in Crown custody since Eldar's fifteenth year. Her children had spent twelve years without a reliable account of where she was held, while resistance agents and the restored administration pursued fragments of custody records, names and transfer references. The search was not a straight road. A copied entry could be incomplete; a name could be repeated by someone who had never seen the prisoner; and a lead could be useful without proving the location it appeared to describe.
+Nothing in the north prepared Eldar for the five weeks in which Duchess Elira Garamov died.
 
-At twenty-seven, Eldar received evidence that the search had come close to identifying her location. Before a rescue could reach her, remaining Arveth loyalists operating through the Bitterglass custody network killed Elira during a transfer ordered by Bastian Harrow. Eldar's attempted rescue failed. The established account records the custody killing and its connection to the transfer; it does not establish the transfer site, exact day, witness list, final words, body-recovery details or the later disposition of Harrow. This manuscript does not invent those missing particulars.
+He was twenty-seven. He could break a shield-wall, out-read veteran diplomats, ride fifty miles through black frost without faltering, and hold a room of rival lords silent with three measured sentences. None of it could cool his mother's brow by half a degree.
 
-The news did not arrive as a scene that could be made complete by a perfect speech. It left gaps where answers should have been: where the transfer had taken place, what records had survived, which names had been copied correctly, and whether another fragment might still explain the custody chain. Eldar had the facts that could be established and no right to turn the rest into certainty. Later fragments of Elira's Field Names Ledger reached the restored administration. They became evidence leads to be compared and authenticated, not a complete or self-authenticating account.
+It began as a stubborn late-autumn cough after a week spent reviewing damp tenement petitions in the lower Ward and visiting the infirmary during a cold rain. Within ten days, prolonged fever and lung sickness had confined her to the high west chamber overlooking Blackthorn Vale. Physicians came from Blackthorne Ward and Rimegard; poultices of pine resin, willow bark, and warm salt vapour were tried with meticulous care. There was no poison, no secret blade, no sinister foreign agent slipping vials into her broth—only the austere, mortal cruelty of inflamed lungs and a fever that refused to break.
 
-Toğrul was twenty-three. He was an adult and a proven household champion, yet adulthood did not make the loss smaller. Serella carried her own grief and continued to guard the family and its records. Their different responses did not make either sibling a substitute for the other. Eldar remained responsible for the search's consequences and for preserving what Elira had tried to record; he could not reverse the custody killing by making the archive say more than it knew.
+For five weeks, Eldar divided his hours between the minimum lawful business of the Domain and the narrow wooden chair beside her bed.
 
-During the final search, Eldar wrote privately to someone he trusted deeply and asked them to stand with him. He did not ask for troops, silver or political favour. He asked for presence when the attempt to reach his mother had failed. No answer came. No explanation later arrived. The recipient remains unidentified, and silence alone proves no motive. The Unanswered Call is a separate wound within the same period, not evidence against a named relative, friend or officer.
+Serella managed the household petitions and kept the Dynastic Register clean so no administrative collapse added to their mother's worry, coming up every evening with swollen eyes hidden behind fierce composure to sit the second watch beside Eldar. Cassian came often during the first three weeks—bringing quiet broths from the kitchens, reading aloud short passages from old coastal travel books to distract Elira when the coughing subsided, and sitting silently with his cousins when words ran dry. His grief in those weeks was genuine and unforced.
 
-Elira's death was not a fever, an accidental illness or a completed poisoning plot. Nor does it prove any connection to the incomplete Confessor of Graveglass report or the separate allegation concerning Blackthorne Well. The surviving fragments of the Field Names Ledger remain partial. A final disposition for Bastian Harrow is not established. These limits are part of the history, not invitations to fill the gaps with a convenient ending.
+It was during the fourth week—the darkest, loneliest stretch of Eldar's life, when the fever climbed past every remedy and Elira sometimes drifted between waking and memory—that Eldar wrote a private letter to someone he had trusted deeply and asked them plainly to stand with him.
 
-After the report, the household's work did not cease. The infirmary, granaries, legal archive and frontier watches still required decisions. Returning to those responsibilities did not mean Eldar had mastered grief or that the family had accepted the loss. It meant the people still living depended on institutions Elira had helped teach him to protect. Her questions remained part of his judgement; they did not become answers that removed the need to decide.
+He did not ask for troops, silver, or political favours. He asked simply for presence in the worst hour of his life.
+
+He sent the message by a reliable hand and waited. Days passed. The snow thickened on the window-sill. The fifth week closed. No answer came—not a rider, not a note of regret, not even a belated explanation after the funeral vault was sealed. To Campaign Day 1, the identity of that recipient and the reason behind the silence remained unresolved. Eldar never turned an unanswered letter into a fabricated trial of treason; silence alone did not prove malice. Yet in the quiet hours of winter, that silence sat heavier in his memory than any open enemy's blade.
+
+On the last afternoon, Elira woke clear-eyed for half an hour while pale winter light fell across the patchwork coverlet. She looked first at Serella, touching her daughter's ink-stained fingers with a faint smile, and then turned her gaze to Eldar.
+
+"Do not turn hard," she whispered, her breathing shallow and careful. "You are already strong enough to frighten half a continent without raising your voice. Keep room in this Keep for someone who will laugh at you when you grow too solemn."
+
+"I am never too solemn," Eldar murmured, his voice catching—just once—as he pressed her thin hand against his cheek.
+
+"You have been solemn since you were nine years old," Elira breathed, the barest ghost of humour lighting her grey eyes. "Look after Serella. Do not let her bury herself alive in old parchment. And look after your own heart, Eldar. A house of stone cannot warm itself."
+
+She died before midnight.
+
+At the funeral in the Garamov Family Vault, Eldar stood straight as pine timber beneath the freezing drizzle, his cloak unmoving in the wind, receiving the condolences of guild-masters, village elders, and Banner captains with faultless dignity. Many who watched him whispered afterward that the Grand Duke seemed carved from Night's Crown itself—unshaken, almost beyond human sorrow.
+
+They did not see him an hour after the vault doors closed, sitting alone at the long table in the empty Hall of Petitions where Elira had taught him to listen to widow leases and boundary claims, resting his elbows on the cold oak and covering his face with both hands in the dark until Serella quietly set a single lit candle beside him and sat down across the table without speaking a word.
 
 ---
 

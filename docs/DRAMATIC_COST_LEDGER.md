@@ -51,7 +51,7 @@ A registry entry, trait list or chapter outline is not evidence that a scene has
 
 ## Repository inventory note
 
-The current manuscript index identifies **98 Part I source installments** and **four candidate narrative movements (A–D)**. The chapter register explicitly says these source IDs are not final chapter numbers. The current main-branch canon registry contains **1,025 Story Cards**. This audit did not locate an authoritative repository file documenting a separate 147-card outline or a seven-movement manuscript; those figures should not be used as production baselines until the relevant source is located and reconciled.
+The current manuscript index identifies **98 Part I source installments** and **four candidate narrative movements (A–D)**. The chapter register explicitly says these source IDs are not final chapter numbers. The current main-branch canon registry contains **1,010 Story Cards**. This audit did not locate an authoritative repository file documenting a separate 147-card outline or a seven-movement manuscript; those figures should not be used as production baselines until the relevant source is located and reconciled.
 
 ## Authoritative references
 

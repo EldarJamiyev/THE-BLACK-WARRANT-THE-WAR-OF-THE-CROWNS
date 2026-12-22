@@ -14,7 +14,7 @@ Continue through infancy, earliest memories, childhood and adolescence. Show his
 
 Do not compress childhood into a paragraph, montage or convenient exposition. Show distinct stages of development and the events that make those stages matter. Include ordinary days as well as defining crises: play, study, meals, work, celebrations, illness, discipline, family tensions, dangerous incidents, obligations, grief and recovery. Make the passage of time, his changing understanding and the consequences of experience clear.
 
-The Garamov family chronology includes Toğrul Garamov, Eldar’s younger full brother and the youngest of Roderan and Elira’s three children. Serella is four years older than Eldar; Toğrul is four years younger. When Roderan is executed at Eldar’s age fifteen, Toğrul is eleven; when Eldar retakes Blackthorne Keep at twenty, Toğrul is sixteen; at Widow’s Notch when Eldar is twenty-four, Toğrul is twenty; at the Red Thaw when Eldar is twenty-five, Toğrul is twenty-one; when Elira is killed in custody at Eldar’s age twenty-seven, Toğrul is twenty-three; and at Campaign Day 1 he is twenty-eight. His supporting biography is linked from [the Eldar lifetime manuscript index](./eldar-garamov/README.md). Do not add him to scenes before his birth or use his existence to alter established events.
+The Garamov family chronology includes Toğrul Garamov, Eldar’s younger full brother and the youngest of Roderan and Elira’s three children. Serella is four years older than Eldar; Toğrul is four years younger. At Eldar’s age twelve Toğrul is eight; at Roderan’s death when Eldar is twenty Toğrul is sixteen; at Elira’s death when Eldar is twenty-seven Toğrul is twenty-three; and at Campaign Day 1 he is twenty-eight. His supporting biography is linked from [the Eldar lifetime manuscript index](./eldar-garamov/README.md). Do not add him to scenes before his birth or use his existence to alter established events.
 
 ## 2. Cover his entire development, not only famous milestones
 
@@ -238,12 +238,12 @@ Write Eldar as a lived person, not a résumé or a legend assembled from other c
 
 Every listed inspiration must be translated into original thematic material. Do not insert the named characters, their settings, copied plot events, copied dialogue or their supernatural mechanics into The Black Warrant. The translation crosswalk in the biographical epic register defines the intended thematic use.
 
-Keep the full theme inventory in the biographical register active across the complete life narrative. Themes must arise from credible events and choices, not from decorative keyword insertion. In particular, paranoia and cynicism remain zero; vigilance is evidence-based. Captivity must not be invented as Eldar's personal experience; Elira’s separately established captivity in the Bitterglass network does not make Eldar a captive. The Graveglass confession remains incomplete, and an allegation of poison is not proof of a completed plot.
+Keep the full theme inventory in the biographical register active across the complete life narrative. Themes must arise from credible events and choices, not from decorative keyword insertion. In particular, paranoia and cynicism remain zero; vigilance is evidence-based. Captivity must not be invented as Eldar's personal experience. The Graveglass confession remains incomplete, and an allegation of poison is not proof of a completed plot.
 
 ## Mandatory continuity guardrails
 
-- Roderan Garamov, the common-born Lord Marshal of the Frost-Vanguard, is publicly executed on King Arveth II’s order when Eldar is fifteen, under a violated truce at Frostgate Outer Hall. Do not restore the superseded winter-illness death.
-- Elira is seized as a hostage at the same time and held in the Bitterglass custody network; Arveth loyalists kill her during a transfer ordered by Lord Marshal Bastian Harrow when Eldar is twenty-seven. The exact day, transfer site, witnesses and body disposition remain unestablished; do not restore the superseded fever death.
+- Roderan dies at Eldar's age twenty after a northern outpost inspection from winter illness/lung-fever; do not invent assassination or poisoning.
+- Elira dies at age twenty-seven after five weeks of prolonged fever/lung sickness; no poisoning or assassination is established.
 - Aliya Jamiyeva becomes Eldar's wife at age thirty-one. Keep her independent identity, judgment and limits. Her first meeting remains unresolved.
 - Eldar is wounded through the right shoulder-lames at Widow's Notch at age twenty-four: eleven Bannermen killed, twenty-two wounded, fourteen Wardens rescued.
 - Greybridge is a separate age-twenty-eight four-day operation: three cracked ribs, four dead and nine wounded. Eldar protects the crossing rather than pursuing Kael's proposed glory-chase.

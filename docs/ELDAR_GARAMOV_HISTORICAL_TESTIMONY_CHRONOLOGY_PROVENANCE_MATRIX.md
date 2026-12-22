@@ -56,10 +56,9 @@ The following are the usable chronology constraints for any future testimony int
 | Birth | Eldar is born into House Garamov; exact date and circumstances are absent. | No speaker can be placed at the birth or assigned a relationship from this record. |
 | 0–11 | Childhood at Blackthorne Keep; the age-twelve Frostgate Watershed lesson is the next fixed childhood anchor. | No unrecorded childhood witness or family link may be added. |
 | 12 | Roderan's winter inspection lesson at Frostgate Citadel. | Age-fixed event; no proposed historical speaker is recorded as present. |
-| 15 | King Arveth II and Lord Marshal Bastian Harrow jointly betray safe conduct under a truce flag and order Frost Marshal Roderan’s public execution at Frostgate Outer Hall; Elira is seized as a hostage into Bitterglass custody. | Fixed chronology. Roderan is common-born Lord Marshal, not a Grand Duke; Eldar does not inherit a throne. No precise execution date or additional witness list is established. |
 | 15–17 | The Trusted Friend, Mentor's Betrayal and Stolen Achievement. | Several actors intentionally remain unnamed. Do not assign any proposed speaker to these roles. |
 | 18 | Frostgate Relief; The Abandoned Promise follows the inquiry. | Age-fixed rescue and inquiry; no proposed speaker is recorded as witness or participant. |
-| 20 | Eldar and allied mountain communities retake Blackthorne Keep; he becomes Provisional Warden by public mandate after five years of resistance. | Authority is provisional and publicly grounded, not hereditary succession from Roderan. No proposed speaker may be inserted as a witness without primary evidence. |
+| 20 | Roderan dies after a northern outpost inspection; Eldar inherits. | Death cause is winter illness, not battlefield assassination. No proposed speaker may be made responsible or inserted as a witness without primary evidence. |
 | 21 | The Lost Brotherhood fractures. | Its membership and structure are unresolved; it is distinct from the mature Black Banner. |
 | 22 | The Family Disappointment. | The family member remains unidentified. No proposed speaker may be used to fill that identity. |
 | Early twenties | Black Banner founding and early institutional development. | Period-only placement; no exact year-by-year intake curve. |
@@ -67,7 +66,7 @@ The following are the usable chronology constraints for any future testimony int
 | Unplaced | Culling of the First Cadre and several feats/traumas. | Outcomes may be referenced only as recorded; no exact order or date is supplied. |
 | 24 | Widow's Notch defence. | Age-fixed. Eleven Bannermen were killed and twenty-two wounded; the Chronicle of Fallen Names preserved the dead. No proposed speaker is identified among the participants or record keepers. |
 | 26 | The Unforgiven Mistake. | Age-fixed; do not invent an associated witness or confession. |
-| 27 | Elira is killed by Arveth loyalists during a transfer ordered by Lord Marshal Bastian Harrow; The Unanswered Call remains associated with this loss. | Age-fixed. Exact day, transfer site, witnesses and body disposition remain unestablished. The cause is custody violence, not fever. The person who did not answer Eldar remains unidentified. |
+| 27 | Elira's final fever, The Unanswered Call and her death. | Age-fixed. The person who did not answer Eldar remains unidentified. |
 | 28 | Greybridge Supply Operation. | Age-fixed, four-day operation. The evidence identifies the commercial motive and Odran Voss's investigative role; it does not establish a hidden sponsor. |
 | 31 | Eldar marries Aliya Jamiyeva. | Age-fixed. No proposed speaker is recorded as an officiant, witness or relative. |
 | 32 | Campaign Day 1 · Late Autumn · 06:00 at Blackthorne Keep, before Eldar receives confirmation of Aldric III's death. | Hard narrative endpoint for the pre-war novel and biography. Do not move testimony scenes into the post-opening campaign and call them pre-war history. |

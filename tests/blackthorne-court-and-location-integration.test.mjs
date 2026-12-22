@@ -42,8 +42,6 @@ import { buildExpandedWorldRegistry } from '../game/world-expansion.js';
 import { L5_SETTLEMENT_LAYOUTS } from '../game/l5-settlement-renderer.js';
 import { GameSimulation } from '../game/engine-core.js';
 import { selectSettlementPresence, selectLocationDossier, selectLocationsBrowser } from '../game/selectors/world-intelligence.js';
-import { GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, GARAMOV_DAY_ONE_PHASE_TWO_ROSTER, GARAMOV_SECOND_FOUNDING_TIMELINE, GARAMOV_RECKONING_LEDGER, getGaramovEventsForEldarAge } from '../game/garamov-second-founding-canon.js';
-import { VANE_GARAMOV_CHARACTER } from '../game/persistent-npc-memory.js';
 import { renderSettlementHubHTML } from '../game/ui-modals.js';
 import { renderLocationDossierPanelHTML } from '../game/ui/atlas-overlays.js';
 import { StoryCardBridge } from '../game/story-card-bridge.js';
@@ -113,7 +111,7 @@ test('the 18 approved Blackthorne main characters are canonical, cognitive, auto
     assert.ok(!moduleIds.includes(id), `reserved manual character was added to the court module: ${id}`);
   }
 
-  const canonicalIds = new Set([...CANON_CHARACTERS.map(character => character.id), VANE_GARAMOV_CHARACTER.id, EVELYNE_MARCELL_STORYCARD_ONLY.id]);
+  const canonicalIds = new Set(CANON_CHARACTERS.map(character => character.id));
   const cognitiveIds = new Set(ALL_COGNITIVE_NPCS.map(character => character.id));
   const keep = CANON_SETTLEMENTS.find(location => location.id === 'blackthorne_keep');
   assert.ok(keep);
@@ -488,90 +486,4 @@ test('court sections respond to live location and presence without changing cano
     polityId:'garam',homeLocationId:'rimegard',locationId:'rimegard',presenceStatus:'present'
   },{settlementId:'rimegard',polityId:'garam'});
   assert.equal(localRuler.courtSectionId,'sovereign-seat');
-});
-
-
-test('Day-1 Blackthorne Keep presence is exactly forty while Harlan and Korvin remain off-roster', () => {
-  const phaseOne = GARAMOV_DAY_ONE_PHASE_ONE_ROSTER;
-  const phaseTwo = GARAMOV_DAY_ONE_PHASE_TWO_ROSTER;
-  const expected = [...phaseOne, ...phaseTwo];
-  const keep = CANON_SETTLEMENTS.find(location => location.id === 'blackthorne_keep');
-  assert.ok(keep);
-  assert.equal(phaseOne.length,17);
-  assert.equal(phaseTwo.length,23);
-  assert.equal(expected.length,40);
-  assert.equal(new Set(expected).size,40);
-  assert.equal(keep.presentCharacters.length,40);
-  assert.equal(new Set(keep.presentCharacters).size,40);
-  assert.deepEqual([...keep.presentCharacters].sort(),[...expected].sort());
-  const canonicalIds = new Set([...CANON_CHARACTERS.map(character => character.id), VANE_GARAMOV_CHARACTER.id, EVELYNE_MARCELL_STORYCARD_ONLY.id]);
-  for (const id of expected) assert.ok(canonicalIds.has(id),id+' must be an existing canonical cognitive character');
-  assert.ok(!expected.includes('harlan_wycliffe'));
-  assert.ok(!expected.includes('korvin_varga'));
-  const harlan = CANON_CHARACTERS.find(character => character.id === 'harlan_wycliffe');
-  assert.equal(harlan?.locationId,'frostgate_outer_hall');
-  const outerHall = GAZETTEER_LOCATIONS.find(location => location.id === 'frostgate_outer_hall');
-  assert.equal(outerHall?.isOutsideBoundary,true);
-  assert.equal(outerHall?.isDomainInterior,false);
-  const sim = new GameSimulation({seed:20261222});
-  const idsAt = id => {
-    const presence = selectSettlementPresence(sim,id);
-    return [...(presence.present||[]),...(presence.localAuthorities||[]),...(presence.inTransit||[]),...(presence.memorials||[])].map(person=>person.id);
-  };
-  assert.ok(idsAt('frostgate_outer_hall').includes('harlan_wycliffe'));
-  assert.ok(!idsAt('ironvein').includes('harlan_wycliffe'));
-  assert.ok(!idsAt('blackthorne_keep').includes('harlan_wycliffe'));
-  const deepReach = selectSettlementPresence(sim,'deep_reach');
-  const deepPeople = deepReach.courtSections.flatMap(section => section.subgroups.flatMap(group => group.people));
-  assert.deepEqual(deepPeople.map(person=>person.id),['korvin_varga']);
-});
-
-
-test('Second Founding occupation outcomes and Aliya-family rescue are canonically bounded', () => {
-  assert.equal(GARAMOV_SECOND_FOUNDING_TIMELINE.length,11);
-  const execution = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'roderan_execution_elira_capture');
-  assert.ok(execution);
-  assert.match(execution.summary,/King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct/i);
-  assert.match(execution.summary,/ordered Roderan’s public execution/);
-  assert.match(execution.summary,/truce flag/i);
-  assert.match(execution.summary,/Frostgate Outer Hall/);
-  assert.match(execution.summary,/flagstones/i);
-  assert.match(execution.summary,/Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Roderan’s public execution/i);
-  const eliraDeath = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'elira_death_in_custody');
-  assert.ok(eliraDeath);
-  assert.match(eliraDeath.summary,/remaining Arveth loyalists.*transfer ordered by Bastian Harrow.*resistance agents came close to locating her/i);
-  const recovery = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'blackthorne_recovery');
-  assert.ok(recovery);
-  const recoveryFacts = recovery.facts.join(' ');
-  assert.match(recoveryFacts,/Othric Marrowe/);
-  assert.match(recoveryFacts,/single combat in the inner bailey/);
-  assert.match(recoveryFacts,/unpaid conscripts.*lawful quarter/i);
-  assert.match(recoveryFacts,/Serad Veyl/);
-  assert.match(recoveryFacts,/captured alive/);
-  assert.match(recoveryFacts,/tried him publicly and lawfully executed him under the First Compact/);
-  assert.match(recoveryFacts,/no secret tunnel/i);
-
-  const othric = GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.find(item => item.name === 'Commander Othric Marrowe');
-  const serad = GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.find(item => item.name === 'Provost Serad Veyl');
-  assert.match(othric.status,/age 20.*single combat.*inner bailey/i);
-  assert.match(serad.status,/age 20.*captured alive.*tried publicly.*lawfully executed under the First Compact/i);
-  assert.equal(GARAMOV_RECKONING_LEDGER.totals.dead,3);
-  assert.equal(GARAMOV_RECKONING_LEDGER.totals.alive,2);
-
-  const rescue = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'aliya_father_rescue');
-  assert.ok(rescue);
-  assert.equal(rescue.age,null);
-  assert.deepEqual(rescue.ageRange,{from:27,to:29});
-  assert.match(rescue.summary,/two existing Black Banner companies/);
-  assert.match(rescue.summary,/thirty-six-hour forced march/);
-  assert.match(rescue.summary,/neither ransom nor political tribute/);
-  assert.match(rescue.facts.join(' '),/Aliya’s father’s name.*first meeting.*remain unresolved/i);
-  for (const age of [27,28,29]) assert.ok(getGaramovEventsForEldarAge(age).some(item => item.id === 'aliya_father_rescue'));
-  assert.ok(!getGaramovEventsForEldarAge(26).some(item => item.id === 'aliya_father_rescue'));
-  assert.ok(!getGaramovEventsForEldarAge(30).some(item => item.id === 'aliya_father_rescue'));
-
-  const captivity = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'elira_field_names_captivity');
-  assert.equal(captivity?.age,'15–27');
-  for (const age of [15,16,20,26,27]) assert.ok(getGaramovEventsForEldarAge(age).some(item => item.id === 'elira_field_names_captivity'));
-  for (const age of [14,28]) assert.ok(!getGaramovEventsForEldarAge(age).some(item => item.id === 'elira_field_names_captivity'));
 });

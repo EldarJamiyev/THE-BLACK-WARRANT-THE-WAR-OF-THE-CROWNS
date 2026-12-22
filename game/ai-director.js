@@ -372,14 +372,20 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
           curSeat.tradeIntegrity = Math.max(25, Math.round((curSeat.tradeIntegrity ?? 85) - 10));
           curSeat.garrisonStrength = Math.max(20, Math.round((curSeat.garrisonStrength ?? 120) - Math.min(35, Math.round((p.strength || 180) * 0.14))));
           if (curSeat.garrisonStrength <= 60 && curSeat.unrest >= 85 && !curSeat.occupation && curId !== 'blackthorne_keep') {
-            const occ = establishMilitaryOccupation(state, graph, curId, 'hollow_crown', { method: 'rebel_seizure' });
+            const rebelPol = p.polityId || 'hollow_crown';
+            const occ = establishMilitaryOccupation(state, graph, curId, rebelPol, {
+              method: 'rebel_seizure',
+              isRebel: true,
+              rebelName: p.name,
+              rebelOriginPolityId: p.originPolityId || curSeat.ownerPolityId
+            });
             if (occ.ok) {
               notifications.push({
                 kind: 'military',
                 id: `rebel_occ_${curId}_d${day}`,
                 title: `Insurgents Seize ${curSeat.name || curId}`,
                 summary: `${p.name} overwhelmed the weakened garrison at ${curSeat.name || curId}.`,
-                senderPolity: 'hollow_crown',
+                senderPolity: rebelPol,
                 locationId: curId
               });
             }
@@ -391,7 +397,7 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
           .sort((a, b) => (b.unrest || 0) - (a.unrest || 0));
         const nextSeat = candidates[0];
         if (nextSeat && graph?.findPath) {
-          const plan = graph.findPath(curId, nextSeat.id, { polityId: 'hollow_crown', forceViolation: true });
+          const plan = graph.findPath(curId, nextSeat.id, { polityId: p.polityId || 'hollow_crown', forceViolation: true });
           if (plan?.path?.length > 1) {
             p.targetNodeId = nextSeat.id;
             p.route = plan.path;

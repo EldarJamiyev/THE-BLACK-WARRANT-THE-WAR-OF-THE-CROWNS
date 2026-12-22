@@ -430,33 +430,31 @@ a:focus-visible {
     margin-left: auto;
   }
 
+  .left-statecraft-rail .rail-btn[data-tooltip]::after {
+    display: none !important;
+  }
+
   .statecraft-drawer {
     left: 238px !important;
   }
 
   .tutorial-toast {
-    top: 86px;
+    top: 94px;
     left: 244px;
     bottom: auto;
     height: auto;
-    width: min(312px, calc(100vw - 560px));
+    width: min(304px, calc(100vw - 560px));
     max-height: calc(100vh - 220px);
   }
 
   body.drawer-open .tutorial-toast {
-    top: 86px;
-    left: auto;
-    right: 314px;
-    bottom: auto;
-    height: auto;
-    width: min(276px, calc(100vw - 1010px));
-    max-height: calc(100vh - 280px);
+    display: none !important;
   }
 }
 
-@media (max-width: 1260px) {
+@media (max-width: 1359px) {
   body.drawer-open .tutorial-toast:not(.is-collapsed) {
-    display: none;
+    display: none !important;
   }
 }
 

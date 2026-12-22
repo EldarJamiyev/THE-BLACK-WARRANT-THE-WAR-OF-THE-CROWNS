@@ -2666,7 +2666,7 @@ export function selectLocationDossier(sim, locationId) {
       },
       architectureDefences: {
         fortLevel: settlement.fortLevel || 1,
-        garrison: settlement.garrison || 0,
+        garrison: liveGarrison,
         infrastructure: settlement.infrastructure || '',
         depotCapacityT,
         closedFrontier: Boolean(settlement.closedFrontier),
@@ -3093,7 +3093,7 @@ export function selectFilteredChronicle(sim, filters = {}) {
       },
       storyCardIntegrity: {
         coreCount: STORY_CARDS.length,
-        extendedCount: storyCardBridge.extendedCount || 1015
+        extendedCount: storyCardBridge.extendedCount || 1000
       }
     };
   });
