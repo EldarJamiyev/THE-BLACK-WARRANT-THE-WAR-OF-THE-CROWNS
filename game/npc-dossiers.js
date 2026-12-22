@@ -2977,6 +2977,12 @@ export const CHARACTER_CAPABILITY_REGISTRY = Object.freeze(
 );
 
 export const SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY = Object.freeze({
+  halvar_garamov: Object.freeze({
+    id: 'halvar_garamov', name: 'Halvar Garamov', polityId: 'garam', locationId: 'wolfhaven',
+    registryTier: 'supplemental_external', isCanonical: false, isRegionalLeader: false,
+    isGenerated: false, hasCognitiveProfile: true, hasPersistentMemory: false,
+    canFullParley: true, searchable: true
+  }),
   korvin_varga: Object.freeze({
     id: 'korvin_varga', name: 'Korvin Varga', polityId: 'garamov_domain', locationId: 'deep_reach',
     registryTier: 'supplemental_subsurface', isCanonical: false, isRegionalLeader: false,
