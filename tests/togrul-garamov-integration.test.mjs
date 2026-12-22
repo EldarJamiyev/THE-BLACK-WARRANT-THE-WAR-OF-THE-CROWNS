@@ -28,6 +28,14 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.equal(TOGRUL_GARAMOV_CANON.ageAtCampaignStart, 28);
   assert.equal(TOGRUL_GARAMOV_CANON.ageDifferenceFromEldar, -4);
   assert.deepEqual(TOGRUL_GARAMOV_CANON.parentage, ['Roderan Garamov', 'Elira Garamov']);
+  const ageAnchors = new Map(TOGRUL_GARAMOV_CANON.chronology.map(item => [item.anchor, item]));
+  assert.equal(ageAnchors.get('Eldar age 15')?.togrulAge, 11);
+  assert.equal(ageAnchors.get('Eldar age 20')?.togrulAge, 16);
+  assert.equal(ageAnchors.get('Eldar age 24')?.togrulAge, 20);
+  assert.match(ageAnchors.get('Eldar age 24')?.fact || '', /Kael Draven, aged twenty-seven/);
+  assert.equal(ageAnchors.get('Eldar age 25')?.togrulAge, 21);
+  assert.equal(ageAnchors.get('Eldar age 27')?.togrulAge, 23);
+  assert.equal(ageAnchors.get('Campaign Day 1')?.togrulAge, 28);
   assert.equal(TOGRUL_GARAMOV_CANON.physicalProfile.heightCm, 204);
   assert.equal(TOGRUL_GARAMOV_CANON.physicalProfile.massKg, 124);
   assert.equal(TOGRUL_GARAMOV_PORTRAIT, ART_ASSETS.characters.togrul);
