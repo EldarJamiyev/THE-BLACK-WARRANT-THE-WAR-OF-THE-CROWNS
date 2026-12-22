@@ -85,7 +85,7 @@ if (GARAMOV_RECKONING_LEDGER.totals.dead !== 3 || GARAMOV_RECKONING_LEDGER.deadB
     GARAMOV_RECKONING_LEDGER.totals.alive !== 2 || GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.length !== 2) fail("Cold, Absolute Dominance reckoning must remain exactly three dead and two alive in Rimegard");
 if (!GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.some(item => item.name === "King Arveth II") ||
     !GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.some(item => item.name === "Lord Marshal Bastian Harrow") ||
-!GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.some(item => item.name === "Kellen Draust" && /concealed within Bastian Harrow’s Rimegard retinue/.test(item.status) && /Elira’s final custody transfer/.test(item.status)))
+    !GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.some(item => item.name === "Kellen Draust" && /concealed within Bastian Harrow’s Rimegard retinue/.test(item.status) && /Elira’s final custody transfer/.test(item.status))) fail("Reckoning ledger identities, Harrow's Rimegard retinue link or Day-1 survivors are missing");
 if (!GARAMOV_RECKONING_LEDGER.rules.some(rule => rule.includes("Kingslayer")) ||
     !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Kingslayer is hostile propaganda")) fail("Kingslayer must remain hostile propaganda, not an official identity");
 if (GARAMOV_NAME_DISAMBIGUATION.length !== 3 || !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Master Odran Voss" && item.second === "Lord Chancellor Odran Vaust") ||
