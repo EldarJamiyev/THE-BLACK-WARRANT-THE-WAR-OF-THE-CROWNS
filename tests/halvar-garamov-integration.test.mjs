@@ -11,6 +11,7 @@ import {
 } from '../game/halvar-garamov-canon.js';
 import {
   getAuthoritativeCharacter,
+  getCharacterCapabilities,
   SUPPLEMENTAL_COGNITIVE_NPCS
 } from '../game/npc-dossiers.js';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
@@ -26,6 +27,11 @@ test('Halvar is a searchable supplemental NPC without changing fixed canonical c
   assert.equal(HALVAR_GARAMOV_ID, 'halvar_garamov');
   assert.equal(getAuthoritativeCharacter(HALVAR_GARAMOV_ID).name, 'Halvar Garamov');
   assert.ok(SUPPLEMENTAL_COGNITIVE_NPCS.some(character => character.id === HALVAR_GARAMOV_ID));
+  const capabilities = getCharacterCapabilities(HALVAR_GARAMOV_ID);
+  assert.equal(capabilities.registryTier, 'supplemental_external');
+  assert.equal(capabilities.hasCognitiveProfile, true);
+  assert.equal(capabilities.canFullParley, true);
+  assert.equal(capabilities.canAutonomousDecide, false);
   assert.equal(CANON_CHARACTERS.some(character => character.id === HALVAR_GARAMOV_ID), false);
   assert.equal(HALVAR_GARAMOV_CHARACTER.ageAtCampaignStart, 54);
   assert.equal(HALVAR_GARAMOV_CHARACTER.personality.cruelty, 88);
@@ -79,12 +85,12 @@ test('The Unpardoned exists as a fifteen-person external scout party and never r
 });
 
 test('Halvar campaign events unlock in sequence, require the external party and persist one-shot choices', () => {
-  const state = {
-    meta: { totalDaysElapsed: 2, seed: 20261223 },
-    parties: [{ id: 'halvar_unpardoned', currentNodeId: 'wolfhaven', locationId: 'wolfhaven' }],
-    politics: { storyFlags: {} },
-    eventEcosystem: createInitialCampaignEventState()
-  };
+  const sim = new GameSimulation({ seed: 20261223 });
+  const state = sim.state;
+  state.meta.totalDaysElapsed = 2;
+  const noPartySim = new GameSimulation({ seed: 20261224 });
+  noPartySim.state.meta.totalDaysElapsed = 2;
+  noPartySim.state.parties = noPartySim.state.parties.filter(item => item.id !== 'halvar_unpardoned');
   const resolve = (key, day, choiceIndex = 0) => {
     state.meta.totalDaysElapsed = day - 1;
     const candidate = evaluateCampaignEventCandidates(state).find(item => item.template.key === key);
@@ -103,7 +109,7 @@ test('Halvar campaign events unlock in sequence, require the external party and 
 
   assert.equal(CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === 'halvar_outer_signal').oneShot, true);
   assert.ok(evaluateCampaignEventCandidates(state).some(item => item.template.key === 'halvar_outer_signal'));
-  assert.equal(evaluateCampaignEventCandidates({ ...state, parties: [] }).some(item => item.template.key === 'halvar_outer_signal'), false);
+  assert.equal(evaluateCampaignEventCandidates(noPartySim.state).some(item => item.template.key === 'halvar_outer_signal'), false);
 
   resolve('halvar_outer_signal', 3);
   resolve('halvar_ashened_hearth', 4, 1);
