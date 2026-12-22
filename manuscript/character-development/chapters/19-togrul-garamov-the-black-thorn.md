@@ -266,9 +266,9 @@ His size made him conspicuous. It did not make him more important than the peopl
 
 ## VI. The winter in which Roderan did not return
 
-Roderan was publicly executed by King Arveth II when Eldar was fifteen. Toğrul was eleven.
+Roderan was publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was fifteen. Toğrul was eleven.
 
-Roderan had risen from common birth to Lord Marshal of the Frost-Vanguard; he was not a duke. Arveth II ordered his public execution after Roderan refused punitive orders against mountain households and continued to defend unpaid veterans. Toğrul was eleven when his father was executed. At the same time, Arveth’s custody command seized Elira as a hostage. The family’s grief began with a public act of Crown violence, not an illness at a northern outpost.
+Roderan had risen from common birth to Lord Marshal of the Frost-Vanguard; he was not a duke. King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Roderan’s public execution at Frostgate Outer Hall after he refused punitive orders against mountain households and continued to defend unpaid veterans. Toğrul was eleven when his father was executed. At the same time, Arveth’s custody command seized Elira as a hostage. The family’s grief began with a public act of Crown violence, not an illness at a northern outpost.
 
 When the news became certain, the household seemed to change its pace.
 
