@@ -118,6 +118,9 @@ test('Academy lore comes from its runtime registry and preserves qualification r
   assert.equal(academy.measures.length, 7);
   assert.equal(academy.facilities.length, 7);
   assert.equal(academy.institution.openingCertifiedSworn, 1000);
+  assert.equal('hiddenThought' in FANDOM_ARCHIVE_REGISTRIES.deepReach.steward, false);
+  assert.equal('hiddenKnowledge' in FANDOM_ARCHIVE_REGISTRIES.deepReach.steward, false);
+  assert.equal('personality' in FANDOM_ARCHIVE_REGISTRIES.academy.headmaster, false);
 });
 
 test('Deep Reach remains a distinct five-stratum underground service', () => {
@@ -132,6 +135,8 @@ test('Deep Reach remains a distinct five-stratum underground service', () => {
   assert.equal(deep.steward.name, 'Korvin Varga');
   assert.match(deep.steward.publicStance, /Eldar Garamov/);
   assert.ok(deep.layers.some(x => x.name === 'The Crownless Deep'));
+  assert.equal(deep.steward.publicKnowledge.includes('complete topology'), true);
+  assert.equal(Object.hasOwn(deep.steward, 'hiddenThought'), false);
 });
 
 test('Book I reader and Fandom catalog point to the same Chronicle source', () => {
