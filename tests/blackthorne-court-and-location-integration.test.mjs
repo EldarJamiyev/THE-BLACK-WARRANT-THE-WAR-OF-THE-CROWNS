@@ -529,6 +529,9 @@ test('Day-1 Blackthorne Keep presence is exactly forty while Harlan and Korvin r
 
 test('Second Founding occupation outcomes and Aliya-family rescue are canonically bounded', () => {
   assert.equal(GARAMOV_SECOND_FOUNDING_TIMELINE.length,11);
+  const execution = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'roderan_execution_elira_capture');
+  assert.ok(execution);
+  assert.match(execution.summary,/Arveth II and Lord Marshal Bastian Harrow.*truce flag at Frostgate Outer Hall.*flagstones/i);
   const recovery = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'blackthorne_recovery');
   assert.ok(recovery);
   const recoveryFacts = recovery.facts.join(' ');

@@ -20,7 +20,7 @@ The Garamov name survived as a family name and memory of the old compact, not as
 ### Roderan Garamov — The Frost Marshal
 Roderan was Vane’s son and Eldar’s father. He entered Garam’s military through service and rose to Lord Marshal of the Frost-Vanguard, an elite imperial field formation. His rank was earned, not inherited. He was not Grand Duke, Warden-Lord or sovereign of the Domain.
 
-Roderan defended unpaid veterans, opposed uncompensated requisition from mountain households and refused punitive orders against communities whose obligations had been met. King Arveth II treated that refusal as treason. When Eldar was fifteen, Arveth ordered Roderan tried and publicly executed. Eldar witnessed the execution. Roderan did not die of illness or in battle.
+Roderan defended unpaid veterans, opposed uncompensated requisition from mountain households and refused punitive orders against communities whose obligations had been met. King Arveth II treated that refusal as treason. When Eldar was fifteen, Arveth II and Lord Marshal Bastian Harrow betrayed safe conduct under a truce flag at Frostgate Outer Hall and had Roderan publicly executed on the Hall’s flagstones. Eldar witnessed the betrayal and execution. Roderan did not die of illness or in battle.
 
 ### Elira Garamov — The Keeper of the Field Names
 Elira was common-born and worked in field medical support, supply accounting and casualty records. She was not a Duchess. At the same time as Roderan’s execution, Arveth’s custody command seized her as a hostage. The children escaped the purge and entered the mountain resistance.

@@ -62,6 +62,11 @@ if (!redThawCorpus.includes("no registered entrance inside the surveyed Domain")
 if (!redThawCorpus.includes("King Rovan III") || !redThawCorpus.includes("Campaign Day 1")) fail("Rovan III's established royal title or campaign-opening chronology has been altered");
 pass("Age-25 Arveth II Red Thaw, Second Compact, external Deep Reach operation and provisional force/casualty reconciliations are enforced");
 if (GARAMOV_SECOND_FOUNDING_TIMELINE.length !== 11) fail("Second Founding timeline must contain eleven binding historical events");
+const roderanExecutionRecord = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === "roderan_execution_elira_capture");
+const roderanExecutionText = [roderanExecutionRecord?.summary || "", ...(roderanExecutionRecord?.facts || []), GARAMOV_SECOND_FOUNDING_AI_CONTEXT].join(" ");
+if (!/King Arveth II/.test(roderanExecutionText) || !/Lord Marshal Bastian Harrow/.test(roderanExecutionText) || !/truce flag/i.test(roderanExecutionText) || !/Frostgate Outer Hall/.test(roderanExecutionText) || !/flagstones/i.test(roderanExecutionText)) fail("Roderan's age-15 execution must preserve the Arveth II / Bastian Harrow truce betrayal at Frostgate Outer Hall");
+const roderanExecutionDocuments = [read("ELDAR_GARAMOV_CANON.md"), read("docs/GARAMOV_SECOND_FOUNDING_CANON.md"), read("WORLD_ATLAS_SEVEN_EMPIRES.md"), read("game/chronicle-book.js")].join(" ");
+if (!/truce flag/i.test(roderanExecutionDocuments) || !/Frostgate Outer Hall/.test(roderanExecutionDocuments) || !/flagstones/i.test(roderanExecutionDocuments) || !/Bastian Harrow/.test(roderanExecutionDocuments)) fail("Core canon, atlas and chronicle must retain Roderan's Frostgate Outer Hall truce-flag execution");
 const keepRecoveryRecord = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === "blackthorne_recovery");
 const aliyaFatherRescueRecord = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === "aliya_father_rescue");
 if (!keepRecoveryRecord || !/Othric Marrowe/.test(keepRecoveryRecord.facts.join(" ")) || !/Serad Veyl/.test(keepRecoveryRecord.facts.join(" ")) || !/inner bailey/.test(keepRecoveryRecord.facts.join(" ")) || !/lawfully executed(?: him)? under the First Compact/.test(keepRecoveryRecord.facts.join(" "))) fail("Age-20 Blackthorne occupation outcomes and lawful restoration sequence are incomplete");
