@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GameSimulation } from '../game/engine-core.js';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
+import { GARAMOV_RECKONING_LEDGER } from '../game/garamov-second-founding-canon.js';
 import {
   createInitialDynastyState,
   COURTSHIP_CANDIDATES,
@@ -356,4 +357,14 @@ test('Dynasty drawer renders live Two Hearths and Darian gameplay controls throu
   assert.equal(solemnizeTwoHearthsMarriage(sim).ok, true, 'the separate wedding becomes available only after a sourced ecclesiastical outcome');
   assert.deepEqual(sim.state.dynasty.spouseIds, ['aliya_jamiyeva', 'mirelle_ashcombe']);
   assert.equal(sim.state.dynasty.spouseId, 'aliya_jamiyeva', 'Aliya remains the established primary wife');
+});
+
+
+test('Bitterglass Custody Warden remains subordinate, linked to Elira’s final transfer and concealed in Harrow’s retinue', () => {
+  const warden = GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.find(item => item.name === 'Kellen Draust');
+  assert.ok(warden, 'the Day-1 Bitterglass Custody Warden must remain in the two-person Rimegard ledger');
+  assert.match(warden.status, /concealed within Bastian Harrow’s Rimegard retinue/);
+  assert.match(warden.status, /subordinate former warden/);
+  assert.match(warden.status, /Elira’s final custody transfer/);
+  assert.doesNotMatch(warden.status, /commander|command authority/i, 'Harrow remains the command figure');
 });
