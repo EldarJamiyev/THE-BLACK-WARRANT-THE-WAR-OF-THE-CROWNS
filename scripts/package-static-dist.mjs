@@ -26,13 +26,46 @@ const INCLUDE_FILES = [
   'chronicle-tools.css',
   'world-map.js',
   'world-map.css',
-  'adventure-USN2mtkSgpdm-story-cards-548.json'
+  'adventure-USN2mtkSgpdm-story-cards-548.json',
+  'ELDAR_GARAMOV_CANON.md',
+  'WORLD_ATLAS_SEVEN_EMPIRES.md',
+  'favicon.ico'
 ];
 
 const INCLUDE_DIRS = [
   'game',
-  'assets'
+  'assets',
+  'public',
+  'manuscript',
+  'docs'
 ];
+
+export function extractSwPrecacheUrls(swPath = path.join(ROOT, 'sw.js')) {
+  if (!fs.existsSync(swPath)) return [];
+  const src = fs.readFileSync(swPath, 'utf8');
+  const match = /const\s+PRECACHE_URLS\s*=\s*\[([\s\S]*?)\];/.exec(src);
+  if (!match) return [];
+  const urls = [];
+  const itemRe = /['"]([^'"]+)['"]/g;
+  let m;
+  while ((m = itemRe.exec(match[1])) !== null) {
+    urls.push(m[1]);
+  }
+  return urls;
+}
+
+export function verifyDistPrecacheIntegrity(distDir = DIST, swPath = path.join(ROOT, 'sw.js')) {
+  const urls = extractSwPrecacheUrls(swPath);
+  const missing = [];
+  for (const rawUrl of urls) {
+    const cleanRel = rawUrl.replace(/^\.\//, '').split(/[?#]/)[0];
+    const targetPath = path.join(distDir, cleanRel);
+    if (!fs.existsSync(targetPath)) {
+      missing.push(rawUrl);
+    }
+  }
+  return { ok: missing.length === 0, total: urls.length, missing };
+}
 
 function copyRecursive(src, dest) {
   const stat = fs.statSync(src);
@@ -67,10 +100,14 @@ export function buildStaticDist() {
       filesCopied++;
     }
   }
-  return { distDir: DIST, topEntriesCopied: filesCopied };
+  const integrity = verifyDistPrecacheIntegrity(DIST, path.join(ROOT, 'sw.js'));
+  if (!integrity.ok) {
+    throw new Error(`Static dist precache integrity failed (${integrity.missing.length} missing): ${integrity.missing.slice(0, 5).join(', ')}`);
+  }
+  return { distDir: DIST, topEntriesCopied: filesCopied, precacheVerified: integrity.total };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const res = buildStaticDist();
-  console.log(`Static web distribution bundle built at ${res.distDir} (${res.topEntriesCopied} root entries).`);
+  console.log(`Static web distribution bundle built at ${res.distDir} (${res.topEntriesCopied} root entries, ${res.precacheVerified}/${res.precacheVerified} sw.js precache assets verified).`);
 }

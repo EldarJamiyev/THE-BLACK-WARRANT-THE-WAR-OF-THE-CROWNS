@@ -121,6 +121,8 @@ export function chunkSpeechText(rawText = '', maxLen = 360) {
   return chunks;
 }
 
+let sessionVoiceApiKey = '';
+
 export function getVoiceSettings() {
   const def = {
     autoVoice: true,
@@ -130,25 +132,41 @@ export function getVoiceSettings() {
     apiKey: '',
     model: ''
   };
-  if (typeof window === 'undefined' || !window.localStorage) return def;
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return { ...def, apiKey: sessionVoiceApiKey };
+  }
   try {
     const raw = window.localStorage.getItem(VOICE_STORAGE_KEY);
-    if (!raw) return def;
+    if (!raw) return { ...def, apiKey: sessionVoiceApiKey };
     const parsed = JSON.parse(raw);
-    return { ...def, ...(parsed && typeof parsed === 'object' ? parsed : {}) };
+    if (parsed && typeof parsed === 'object') {
+      if (typeof parsed.apiKey === 'string' && parsed.apiKey) {
+        if (!sessionVoiceApiKey) sessionVoiceApiKey = parsed.apiKey;
+        const { apiKey: _stripped, ...safeStored } = parsed;
+        try {
+          window.localStorage.setItem(VOICE_STORAGE_KEY, JSON.stringify(safeStored));
+        } catch {}
+      }
+      return { ...def, ...parsed, apiKey: sessionVoiceApiKey };
+    }
+    return { ...def, apiKey: sessionVoiceApiKey };
   } catch {
-    return def;
+    return { ...def, apiKey: sessionVoiceApiKey };
   }
 }
 
 export function saveVoiceSettings(next = {}) {
   const merged = { ...getVoiceSettings(), ...(next || {}) };
+  if (typeof merged.apiKey === 'string') {
+    sessionVoiceApiKey = merged.apiKey;
+  }
+  const { apiKey: _omitted, ...persistable } = merged;
   if (typeof window !== 'undefined' && window.localStorage) {
     try {
-      window.localStorage.setItem(VOICE_STORAGE_KEY, JSON.stringify(merged));
+      window.localStorage.setItem(VOICE_STORAGE_KEY, JSON.stringify(persistable));
     } catch {}
   }
-  return merged;
+  return { ...persistable, apiKey: sessionVoiceApiKey };
 }
 
 class CloudVoiceNarrator {

@@ -11,6 +11,27 @@ import { fileURLToPath } from 'node:url';
 import { resolveCharacterVoiceCast } from './game/npc-dossiers.js';
 import { GameSimulation } from './game/engine-core.js';
 
+// Separate rate bucket map for /api/sim/* endpoints
+const simRateBuckets = new Map();
+
+export function isOpenRouterHost(urlStr = '') {
+  try {
+    return new URL(String(urlStr || '').trim()).hostname.toLowerCase() === 'openrouter.ai';
+  } catch {
+    return false;
+  }
+}
+
+function escapeHtmlAttr(val = '') {
+  return String(val)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+const TOKEN_INJECT_HTML_FILES = new Set(['game.html', 'index.html']);
+
 const SIM_BRIDGE_SESSIONS = new Map();
 const MAX_SIM_BRIDGE_SESSIONS = 8;
 const SIM_BRIDGE_TTL_MS = 30 * 60 * 1000;
@@ -324,7 +345,7 @@ export function isCoolingDown(bucketKey) {
 export function markCooldown(bucketKey, statusCode = 429, reason = '') {
   const msg = String(reason || '').toLowerCase();
   let durationMs = 90 * 1000;
-  if (statusCode === 402 || /billing|budget|credit|insufficient|daily|exhausted|quota/i.test(msg)) {
+  if (statusCode === 402 || statusCode === 403 || /billing|budget|credit|insufficient|daily|exhausted|quota|forbidden/i.test(msg)) {
     durationMs = 60 * 60 * 1000;
   } else if (statusCode === 401 || (statusCode === 400 && /terms|invalid_api_key/i.test(msg))) {
     durationMs = 60 * 60 * 1000;
@@ -340,15 +361,16 @@ export function markCooldown(bucketKey, statusCode = 429, reason = '') {
   });
 }
 
-function prioritizeHealthy(items = [], keyFn, useCooldown = true) {
-  if (!useCooldown || items.length <= 1) return [...items];
+export function prioritizeHealthy(items = [], keyFn, useCooldown = true, { skipWhenAllCooled = false } = {}) {
+  if (!useCooldown || items.length === 0) return [...items];
   const fresh = [];
   const cooled = [];
   for (const item of items) {
     if (isCoolingDown(keyFn(item))) cooled.push(item);
     else fresh.push(item);
   }
-  return fresh.length ? fresh : cooled;
+  if (fresh.length) return fresh;
+  return skipWhenAllCooled ? [] : cooled;
 }
 
 export function getCooldownSnapshot() {
@@ -715,7 +737,7 @@ async function fetchWithRetry(url, init, timeoutMs = 30000, maxAttempts = 2) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(new Error(`Request timed out after ${Math.round(timeoutMs / 1000)}s`)), timeoutMs);
     try {
-      const res = await fetch(url, { ...init, signal: controller.signal });
+      const res = await fetch(url, { redirect: 'error', ...init, signal: controller.signal });
       clearTimeout(timer);
       if (res.ok || (res.status !== 429 && res.status < 500)) return res;
       if (attempt + 1 < maxAttempts) await new Promise(r => setTimeout(r, 450));
@@ -770,7 +792,7 @@ async function callOpenAICompatibleEndpoint({
   const maxAttempts = isLocal ? 1 : 2;
   const headers = { 'Content-Type': 'application/json' };
   if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
-  if (cleanBase.includes('openrouter.ai')) {
+  if (isOpenRouterHost(cleanBase)) {
     headers['HTTP-Referer'] = `http://localhost:${PORT}`;
     headers['X-Title'] = 'The Black Warrant';
   }
@@ -801,7 +823,7 @@ async function callOpenAICompatibleEndpoint({
         payload.think = false;
       }
     }
-    if (variant.useNoReasoning && cleanBase.includes('openrouter.ai')) {
+    if (variant.useNoReasoning && isOpenRouterHost(cleanBase)) {
       payload.reasoning = { effort: 'none' };
     }
     try {
@@ -842,6 +864,7 @@ async function queryDialogueProviders(packet = {}, requestedModel = null, envOve
   const errors = [];
 
   // 1. Explicit runtime or .env OpenAI-compatible / Local endpoint (Locally Uncensored, Ollama, KoboldCpp, Custom)
+  const callerSuppliedUrl = Boolean(cfg.baseUrl);
   const customUrl = cfg.baseUrl || (['openai-compatible', 'local', 'locally_uncensored', 'ollama', 'koboldcpp', 'custom'].includes(preset) ? env.LLM_BASE_URL : '');
   if (customUrl && !['openrouter', 'openrouter_roleplay', 'groq', 'gemini', 'mistral'].includes(preset)) {
     const allowLocal = (env.ALLOW_LOCAL_LLM === '1' || process.env.ALLOW_LOCAL_LLM === '1');
@@ -853,11 +876,17 @@ async function queryDialogueProviders(packet = {}, requestedModel = null, envOve
         errors: [`Disallowed LLM baseUrl: ${customUrl}`]
       };
     }
-    const customKey = cfg.apiKey || env.LOCAL_LLM_API_KEY || env.LLM_API_KEY || (customUrl.includes('openrouter.ai') ? env.OPENROUTER_API_KEY : '');
-    const customModel = cfg.model || requestedModel || env.LLM_MODEL || env.OPENROUTER_MODEL || (customUrl.includes('openrouter.ai') ? OPENROUTER_FREE_MODELS[0] : 'local-model');
+    const isOrHost = isOpenRouterHost(customUrl);
     const isLocal = isLocalBaseUrl(customUrl);
-    const badge = customUrl.includes('openrouter.ai') ? 'LIVE_OPENROUTER' : (isLocal ? 'LIVE_LOCAL' : 'LIVE_OPENAI_COMPAT');
-    const pName = customUrl.includes('openrouter.ai') ? 'openrouter' : (isLocal ? 'local' : 'openai_compatible');
+    // Security: NEVER attach server cloud .env secrets to an arbitrary remote caller-supplied baseUrl.
+    // Loopback local LLM endpoints (gated by ALLOW_LOCAL_LLM=1) may use LOCAL_LLM_API_KEY;
+    // OpenRouter host may use OPENROUTER_API_KEY only when hostname is strictly openrouter.ai.
+    const customKey = callerSuppliedUrl
+      ? (cfg.apiKey || (isLocal && allowLocal ? (env.LOCAL_LLM_API_KEY || '') : (isOrHost ? (env.OPENROUTER_API_KEY || '') : '')))
+      : (cfg.apiKey || env.LOCAL_LLM_API_KEY || env.LLM_API_KEY || (isOrHost ? env.OPENROUTER_API_KEY : ''));
+    const customModel = cfg.model || requestedModel || env.LLM_MODEL || env.OPENROUTER_MODEL || (isOrHost ? OPENROUTER_FREE_MODELS[0] : 'local-model');
+    const badge = isOrHost ? 'LIVE_OPENROUTER' : (isLocal ? 'LIVE_LOCAL' : 'LIVE_OPENAI_COMPAT');
+    const pName = isOrHost ? 'openrouter' : (isLocal ? 'local' : 'openai_compatible');
     const out = await callOpenAICompatibleEndpoint({
       baseUrl: customUrl,
       apiKey: customKey,
@@ -869,7 +898,7 @@ async function queryDialogueProviders(packet = {}, requestedModel = null, envOve
       modeBadge: badge,
       providerLabel: pName,
       timeoutMs: isLocal ? 180000 : 20000,
-      fastNoReasoning: customUrl.includes('openrouter.ai'),
+      fastNoReasoning: isOrHost,
       allowLocal,
       env
     });
@@ -896,7 +925,7 @@ async function queryDialogueProviders(packet = {}, requestedModel = null, envOve
     const rawOrModels = isOrRoleplay && cfg.strictEndpoint
       ? [primaryOrModel]
       : [...new Set([primaryOrModel, ...envFreeList, ...OPENROUTER_FREE_MODELS].filter(Boolean))];
-    const orModels = prioritizeHealthy(rawOrModels, m => `llm:openrouter:${m}`, useCooldown && preset === 'auto');
+    const orModels = prioritizeHealthy(rawOrModels, m => `llm:openrouter:${m}`, useCooldown && preset === 'auto', { skipWhenAllCooled: useCooldown && preset === 'auto' });
     for (const model of orModels) {
       const out = await callOpenAICompatibleEndpoint({
         baseUrl: 'https://openrouter.ai/api/v1',
@@ -915,6 +944,12 @@ async function queryDialogueProviders(packet = {}, requestedModel = null, envOve
       }
       if (useCooldown) markCooldown(`llm:openrouter:${model}`, out.status, out.error);
       errors.push(`openrouter(${model}): ${out.error}`);
+      if (out.status === 401 || out.status === 402 || out.status === 403) {
+        if (useCooldown) {
+          for (const rem of orModels) markCooldown(`llm:openrouter:${rem}`, out.status, out.error);
+        }
+        break;
+      }
       if ((preset === 'openrouter' || isOrRoleplay) && cfg.strictEndpoint) break;
     }
     if (cfg.strictEndpoint) {
@@ -926,7 +961,7 @@ async function queryDialogueProviders(packet = {}, requestedModel = null, envOve
   const groqKey = (preset === 'groq' && cfg.apiKey) ? cfg.apiKey : env.GROQ_API_KEY;
   if (groqKey && preset !== 'gemini' && preset !== 'mistral') {
     const rawGroqList = preset === 'groq' && cfg.strictEndpoint && cfg.model ? [cfg.model] : [...new Set([preset === 'groq' ? cfg.model : null, ...GROQ_OPEN_MODELS].filter(Boolean))];
-    const groqList = prioritizeHealthy(rawGroqList, m => `llm:groq:${m}`, useCooldown && preset === 'auto');
+    const groqList = prioritizeHealthy(rawGroqList, m => `llm:groq:${m}`, useCooldown && preset === 'auto', { skipWhenAllCooled: useCooldown && preset === 'auto' });
     for (const model of groqList) {
       const out = await callOpenAICompatibleEndpoint({
         baseUrl: 'https://api.groq.com/openai/v1',
@@ -944,6 +979,12 @@ async function queryDialogueProviders(packet = {}, requestedModel = null, envOve
       }
       if (useCooldown) markCooldown(`llm:groq:${model}`, out.status, out.error);
       errors.push(`groq(${model}): ${out.error}`);
+      if (out.status === 401 || out.status === 402 || out.status === 403) {
+        if (useCooldown) {
+          for (const rem of groqList) markCooldown(`llm:groq:${rem}`, out.status, out.error);
+        }
+        break;
+      }
     }
     if (cfg.strictEndpoint) {
       return { error: true, errorCode: 429, errorMessage: errors[errors.length - 1] || 'Groq unavailable', errors };
@@ -1000,13 +1041,13 @@ async function queryDialogueProviders(packet = {}, requestedModel = null, envOve
   if (geminiKey && preset !== 'mistral') {
     const geminiModelsRaw = ['gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-3.5-flash-lite'];
     if (requestedModel && /^gemini-/i.test(requestedModel)) geminiModelsRaw.unshift(requestedModel);
-    const geminiModels = prioritizeHealthy(preset === 'gemini' && cfg.strictEndpoint && requestedModel ? [requestedModel] : [...new Set(geminiModelsRaw)], m => `llm:gemini:${m}`, useCooldown && preset === 'auto');
+    const geminiModels = prioritizeHealthy(preset === 'gemini' && cfg.strictEndpoint && requestedModel ? [requestedModel] : [...new Set(geminiModelsRaw)], m => `llm:gemini:${m}`, useCooldown && preset === 'auto', { skipWhenAllCooled: useCooldown && preset === 'auto' });
     for (const model of geminiModels) {
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
         const res = await fetchWithRetry(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: system }] },
             contents: [...historyMessages.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), { role: 'user', parts: [{ text: user }] }],
@@ -1027,6 +1068,12 @@ async function queryDialogueProviders(packet = {}, requestedModel = null, envOve
         } else {
           if (useCooldown) markCooldown(`llm:gemini:${model}`, res.status, `HTTP ${res.status}`);
           errors.push(`gemini(${model}): HTTP ${res.status}`);
+          if (res.status === 401 || res.status === 402 || res.status === 403) {
+            if (useCooldown) {
+              for (const rem of geminiModels) markCooldown(`llm:gemini:${rem}`, res.status, `HTTP ${res.status}`);
+            }
+            break;
+          }
         }
       } catch (err) {
         if (useCooldown) markCooldown(`llm:gemini:${model}`, 503, err.message);
@@ -1054,7 +1101,7 @@ async function queryDialogueProviders(packet = {}, requestedModel = null, envOve
       if (out.result) return out.result;
       if (useCooldown) markCooldown('llm:mistral', out.status, out.error);
       errors.push(`mistral(${model}): ${out.error}`);
-      if (out.status === 402 || (preset === 'mistral' && cfg.strictEndpoint)) break;
+      if (out.status === 401 || out.status === 402 || out.status === 403 || (preset === 'mistral' && cfg.strictEndpoint)) break;
     }
   }
 
@@ -1198,17 +1245,16 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
   const geminiKey = cfg.apiKey && providerPref === 'gemini' ? cfg.apiKey : env.GEMINI_API_KEY;
   if (geminiKey && (providerPref === 'auto' || providerPref === 'gemini')) {
     const rawModels = [...new Set([cfg.model && providerPref === 'gemini' ? cfg.model : null, ...GEMINI_TTS_MODELS].filter(Boolean))];
-    const models = prioritizeHealthy(rawModels, m => `tts:gemini:${m}`, useCooldown && providerPref === 'auto');
+    const models = prioritizeHealthy(rawModels, m => `tts:gemini:${m}`, useCooldown && providerPref === 'auto', { skipWhenAllCooled: useCooldown && providerPref === 'auto' });
     for (const model of models) {
-      if (useCooldown && providerPref === 'auto' && isCoolingDown(`tts:gemini:${model}`) && models.length === 1) break;
       const styledPrompt = model.includes('2.5')
         ? `Say naturally in character (${safeStyle}): ${cleanText}`
         : cleanText;
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
         const res = await fetchWithRetry(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
           body: JSON.stringify({
             contents: [{ parts: [{ text: styledPrompt }] }],
             generationConfig: {
@@ -1234,6 +1280,12 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
         } else {
           if (useCooldown) markCooldown(`tts:gemini:${model}`, res.status, `HTTP ${res.status}`);
           errors.push(`gemini_tts(${model}): HTTP ${res.status}`);
+          if (res.status === 401 || res.status === 402 || res.status === 403) {
+            if (useCooldown) {
+              for (const rem of models) markCooldown(`tts:gemini:${rem}`, res.status, `HTTP ${res.status}`);
+            }
+            break;
+          }
         }
       } catch (err) {
         if (useCooldown) markCooldown(`tts:gemini:${model}`, 503, err.message);
@@ -1279,6 +1331,7 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
     elKeys.push({ label: 'backup', key: env.ELEVENLABS_BACKUP_KEY });
   }
   if (elKeys.length > 0 && (providerPref === 'elevenlabs' || (providerPref === 'auto' && (!useCooldown || !isCoolingDown('tts:elevenlabs'))))) {
+    let lastElStatus = 503;
     for (const elCred of elKeys) {
       try {
         const res = await fetchWithRetry(`https://api.elevenlabs.io/v1/text-to-speech/${voiceCast.elevenlabs}`, {
@@ -1296,12 +1349,14 @@ export async function synthesizeSpeechWithFailover(params = {}, envOverride = nu
           setTtsCache(cacheKey, out);
           return out;
         }
+        lastElStatus = res.status;
         errors.push(`elevenlabs(${elCred.label}): HTTP ${res.status}`);
       } catch (err) {
+        lastElStatus = 503;
         errors.push(`elevenlabs(${elCred.label}): ${err.message}`);
       }
     }
-    if (useCooldown) markCooldown('tts:elevenlabs', 503, errors[errors.length - 1] || 'elevenlabs failed');
+    if (useCooldown) markCooldown('tts:elevenlabs', lastElStatus, errors[errors.length - 1] || 'elevenlabs failed');
   }
 
   return {
@@ -1396,10 +1451,22 @@ function sendStaticCompressedOrRaw(req, res, filePath, stats, ext, baseHeaders) 
     return;
   }
 
+  const isHead = req.method === 'HEAD';
   const enc = COMPRESSIBLE_EXTS.has(ext) && stats.size >= 1024 ? negotiateEncoding(req) : null;
   if (!enc) {
-    res.writeHead(200, headers);
-    fs.createReadStream(filePath).pipe(res);
+    res.writeHead(200, { ...headers, 'Content-Length': String(stats.size) });
+    if (isHead) {
+      res.end();
+      return;
+    }
+    const stream = fs.createReadStream(filePath);
+    stream.on('error', () => {
+      if (!res.headersSent) {
+        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      }
+      if (!res.writableEnded) res.end();
+    });
+    stream.pipe(res);
     return;
   }
 
@@ -1407,7 +1474,7 @@ function sendStaticCompressedOrRaw(req, res, filePath, stats, ext, baseHeaders) 
   const cached = STATIC_COMPRESS_CACHE.get(cacheKey);
   if (cached) {
     res.writeHead(200, { ...headers, 'Content-Encoding': enc, 'Content-Length': cached.length });
-    res.end(cached);
+    res.end(isHead ? undefined : cached);
     return;
   }
 
@@ -1419,8 +1486,8 @@ function sendStaticCompressedOrRaw(req, res, filePath, stats, ext, baseHeaders) 
     }
     const done = (zErr, outBuf) => {
       if (zErr || !outBuf || outBuf.length >= rawBuf.length) {
-        res.writeHead(200, headers);
-        res.end(rawBuf);
+        res.writeHead(200, { ...headers, 'Content-Length': String(rawBuf.length) });
+        res.end(isHead ? undefined : rawBuf);
         return;
       }
       if (STATIC_COMPRESS_CACHE.size >= 48) {
@@ -1429,7 +1496,7 @@ function sendStaticCompressedOrRaw(req, res, filePath, stats, ext, baseHeaders) 
       }
       STATIC_COMPRESS_CACHE.set(cacheKey, outBuf);
       res.writeHead(200, { ...headers, 'Content-Encoding': enc, 'Content-Length': outBuf.length });
-      res.end(outBuf);
+      res.end(isHead ? undefined : outBuf);
     };
     if (enc === 'br') {
       zlib.brotliCompress(rawBuf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } }, done);
@@ -1461,7 +1528,9 @@ async function handleHttpRequest(req, res) {
     res.end(JSON.stringify({
       ok: true,
       service: 'the-black-warrant-2d',
-      pure2d: true,
+      architecture: 'hybrid-2d-3d',
+      atlasCorePure2d: true,
+      pure2d: false,
       zeroRuntimeDeps: true,
       bindHost: BIND_HOST,
       allowLan: ALLOW_LAN,
@@ -1486,6 +1555,11 @@ async function handleHttpRequest(req, res) {
     if (!auth.ok) {
       res.writeHead(auth.status, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ ok: false, error: auth.reason }));
+      return;
+    }
+    const simIp = req.socket?.remoteAddress || 'local';
+    if (!allowRateLimitInBucket(simRateBuckets, simIp, 120, 60000)) {
+      sendJsonError(res, 429, { ok: false, error: 'Simulation bridge rate limit exceeded.' });
       return;
     }
     try {
@@ -1520,6 +1594,11 @@ async function handleHttpRequest(req, res) {
     if (!auth.ok) {
       res.writeHead(auth.status, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ ok: false, error: auth.reason }));
+      return;
+    }
+    const simIp = req.socket?.remoteAddress || 'local';
+    if (!allowRateLimitInBucket(simRateBuckets, simIp, 120, 60000)) {
+      sendJsonError(res, 429, { ok: false, error: 'Simulation bridge rate limit exceeded.' });
       return;
     }
     const [, sid, action] = simMatch;
@@ -1654,7 +1733,13 @@ async function handleHttpRequest(req, res) {
                 ? 'LIVE_MISTRAL'
                 : 'OFFLINE_FALLBACK';
     const activeModel = LOCAL_ENV.LLM_MODEL || LOCAL_ENV.OPENROUTER_MODEL || OPENROUTER_FREE_MODELS[0];
-    const localEngines = await detectLocalEngines();
+    const allowLocalEngines = (process.env.ALLOW_LOCAL_LLM || LOCAL_ENV.ALLOW_LOCAL_LLM) === '1';
+    const localEngines = allowLocalEngines
+      ? await detectLocalEngines()
+      : {
+          ollama: { running: false, models: [], disabled: true },
+          locallyUncensored: { running: false, models: [], disabled: true }
+        };
 
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
     res.end(JSON.stringify({
@@ -1771,13 +1856,31 @@ async function handleHttpRequest(req, res) {
     return;
   }
 
-  if (req.method === 'GET' && reqPath === '/favicon.ico') {
+  if ((req.method === 'GET' || req.method === 'HEAD') && reqPath === '/favicon.ico') {
     const iconPath = path.join(__dirname, 'assets', 'sprites', 'black-banner-wax-seal.png');
     if (fs.existsSync(iconPath)) {
       res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' });
-      fs.createReadStream(iconPath).pipe(res);
+      if (req.method === 'HEAD') {
+        res.end();
+        return;
+      }
+      const stream = fs.createReadStream(iconPath);
+      stream.on('error', () => {
+        if (!res.writableEnded) res.end();
+      });
+      stream.pipe(res);
       return;
     }
+  }
+
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, {
+      'Content-Type': 'text/plain; charset=utf-8',
+      Allow: 'GET, HEAD',
+      'X-Content-Type-Options': 'nosniff'
+    });
+    res.end('Method Not Allowed');
+    return;
   }
 
   const resolved = safeResolve(req.url);
@@ -1805,42 +1908,51 @@ async function handleHttpRequest(req, res) {
           res.end('Internal Error');
           return;
         }
-        const bannerDir = path.join(__dirname, 'public', 'images', 'banners');
-        let availableBanners = [];
-        try {
-          if (fs.existsSync(bannerDir)) {
-            availableBanners = fs.readdirSync(bannerDir).filter((name) => {
-              if (!name.toLowerCase().endsWith('.png')) return false;
-              try {
-                return fs.statSync(path.join(bannerDir, name)).size > 0;
-              } catch {
-                return false;
-              }
-            });
-          }
-        } catch {}
-        const metaTag = `<meta name="bw-token" content="${API_AUTH_TOKEN}">`;
-        const bannerScript = `<script>window.__BW_AVAILABLE_BANNERS__=${JSON.stringify(availableBanners).replace(/</g, '\\u003c')};</script>`;
-        const injected = /<head[^>]*>/i.test(html)
-          ? html.replace(/<head[^>]*>/i, (m) => `${m}\n  ${metaTag}\n  ${bannerScript}`)
-          : `${metaTag}\n${bannerScript}\n${html}`;
+        const baseName = path.basename(filePath).toLowerCase();
+        const shouldInjectToken = TOKEN_INJECT_HTML_FILES.has(baseName);
+        let injected = html;
+        if (shouldInjectToken) {
+          const bannerDir = path.join(__dirname, 'public', 'images', 'banners');
+          let availableBanners = [];
+          try {
+            if (fs.existsSync(bannerDir)) {
+              availableBanners = fs.readdirSync(bannerDir).filter((name) => {
+                if (!name.toLowerCase().endsWith('.png')) return false;
+                try {
+                  return fs.statSync(path.join(bannerDir, name)).size > 0;
+                } catch {
+                  return false;
+                }
+              });
+            }
+          } catch {}
+          const metaTag = `<meta name="bw-token" content="${escapeHtmlAttr(API_AUTH_TOKEN)}">`;
+          const bannerScript = `<script>window.__BW_AVAILABLE_BANNERS__=${JSON.stringify(availableBanners).replace(/</g, '\\u003c')};</script>`;
+          injected = /<head[^>]*>/i.test(html)
+            ? html.replace(/<head[^>]*>/i, (m) => `${m}\n  ${metaTag}\n  ${bannerScript}`)
+            : `${metaTag}\n${bannerScript}\n${html}`;
+        }
         const baseHeaders = {
           'Content-Type': MIME[ext],
           'Cache-Control': 'no-store',
           'X-Content-Type-Options': 'nosniff',
+          'X-Frame-Options': 'SAMEORIGIN',
+          'Referrer-Policy': 'same-origin',
+          'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
           Vary: 'Accept-Encoding'
         };
+        const isHead = req.method === 'HEAD';
         const enc = negotiateEncoding(req);
         if (enc) {
           const rawBuf = Buffer.from(injected, 'utf8');
           const done = (zErr, outBuf) => {
             if (zErr || !outBuf) {
-              res.writeHead(200, baseHeaders);
-              res.end(rawBuf);
+              res.writeHead(200, { ...baseHeaders, 'Content-Length': String(rawBuf.length) });
+              res.end(isHead ? undefined : rawBuf);
               return;
             }
             res.writeHead(200, { ...baseHeaders, 'Content-Encoding': enc, 'Content-Length': outBuf.length });
-            res.end(outBuf);
+            res.end(isHead ? undefined : outBuf);
           };
           if (enc === 'br') {
             zlib.brotliCompress(rawBuf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } }, done);
@@ -1848,8 +1960,9 @@ async function handleHttpRequest(req, res) {
             zlib.gzip(rawBuf, { level: 6 }, done);
           }
         } else {
-          res.writeHead(200, baseHeaders);
-          res.end(injected);
+          const rawBuf = Buffer.from(injected, 'utf8');
+          res.writeHead(200, { ...baseHeaders, 'Content-Length': String(rawBuf.length) });
+          res.end(isHead ? undefined : rawBuf);
         }
       });
       return;
