@@ -1203,6 +1203,17 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
 }
 
 /**
+ * Read the holdings explicitly ceded by a concluded peace settlement.
+ * Older saves may store the same array directly on the war record.
+ */
+export function getConcludedWarCededHoldings(war) {
+  const holdings = war?.outcome?.cededHoldings ?? war?.cededHoldings;
+  return Array.isArray(holdings)
+    ? holdings.filter(item => item && typeof item === 'object' && typeof item.holdingId === 'string')
+    : [];
+}
+
+/**
  * Dynamic authoritative supply depot list for a polity (owned + occupied + allied-access depots).
  */
 export function getDynamicSupplyDepotsForPolity(state, polityId = 'garamov_domain') {
