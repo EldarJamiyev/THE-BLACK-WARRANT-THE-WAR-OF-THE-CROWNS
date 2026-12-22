@@ -72,7 +72,7 @@ These episodes expand Vane's documented conduct without adding a third Vane-led 
 
 Roderan is Vane's son. Their private relationship is not defined as either a feud or an idealized bond; no detailed record supports either extreme. Vane's counsel did not make him a co-ruler or substitute sovereign.
 
-When King Arveth II publicly executed Roderan, Vane did not inherit an office, appoint a successor or gain sovereign authority. Eldar later became Provisional Warden by public mandate at twenty and was formally recognized as Grand Duke under the Second Garamov Compact at twenty-five.
+When King Arveth II and Lord Marshal Bastian Harrow jointly ordered Roderan’s public execution under a violated truce flag, Vane did not inherit an office, appoint a successor or gain sovereign authority. Eldar later became Provisional Warden by public mandate at twenty and was formally recognized as Grand Duke under the Second Garamov Compact at twenty-five.
 
 The House's later succession framework remains the controlling legal order. Vane's personal wishes cannot supersede it.
 
