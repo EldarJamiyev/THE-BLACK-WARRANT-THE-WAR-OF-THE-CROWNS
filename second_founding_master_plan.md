@@ -2,7 +2,7 @@
 ## Master Canon Overhaul Plan — The Second Founding, 40-Figure Court Roster & Domain Location Elevation
 
 **Repository:** `https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS`  
-**Status:** Implemented in PR #131 — final validation and merge pending  
+**Status:** Implemented and merged in PR #131  
 **Scope:** Three-Generation Second Founder Arc, Outlaw-Era Insurgency (Ages 15–20), Blackthorne Keep Recapture (Age 20), State-Building & Black Banner Founding (Ages 21–25), Cold-Dominance Reckoning Ledger, 40-Figure Court Roster Split + Off-Roster Placements, and Five Elevated Domain Locations.
 
 ---
