@@ -160,12 +160,6 @@ function grainUnitPrice(state) {
   return Math.max(1, Number(state?.economy?.marketHistory?.goldmereGrainPrice || 18));
 }
 
-function campaignEventAlreadyResolved(state, key) {
-  const persistentFlag = 'second_founding:' + key;
-  return Boolean(state?.politics?.storyFlags?.[persistentFlag]) ||
-    (state?.eventEcosystem?.history || []).some(item => item?.key === key && item.status === 'resolved');
-}
-
 function choice(id, label, effects) {
   return {
     id,
@@ -841,7 +835,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
     key: 'garamov_ironvein_coldflame', domain: 'economy', priority: 118, cooldownDays: 90,
     inspect(state) {
       const site = state?.livingRealm?.settlementStates?.ironvein;
-      if (!site || campaignEventAlreadyResolved(state, 'garamov_ironvein_coldflame')) return null;
+      if (!site) return null;
       const severity = Number(state?.blackfrost?.overallSeverity || 0);
       if (Number(site.scarcityLevel || 0) < 24 && Number(site.unrest || 0) < 25 && severity < 65) return null;
       return { settlementId:'ironvein', name:site.name || 'Ironvein', scarcity:Math.round(site.scarcityLevel || 0), unrest:Math.round(site.unrest || 0), coldflameSeverity:severity };
@@ -881,7 +875,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
     key: 'garamov_grimwater_sluice', domain: 'economy', priority: 112, cooldownDays: 70,
     inspect(state) {
       const site = state?.livingRealm?.settlementStates?.grimwater;
-      if (!site || campaignEventAlreadyResolved(state, 'garamov_grimwater_sluice')) return null;
+      if (!site) return null;
       const season = String(state?.weather?.season || state?.meta?.season || '').toLowerCase();
       const winterFreeze = (season.includes('winter') || season.includes('snow')) && Number(state?.blackfrost?.overallSeverity || 0) >= 45;
       if (!winterFreeze && Number(site.scarcityLevel || 0) < 25 && Number(site.unrest || 0) < 30) return null;
@@ -919,7 +913,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
       const settlements = state?.livingRealm?.settlementStates || {};
       const wolf = settlements.wolfcross;
       const pine = settlements.pinefall;
-      if (campaignEventAlreadyResolved(state, 'garamov_crowglass_smugglers_blaze')) return null;
+      
       const route = (state?.livingRealm?.tradeRoutes || []).find(item =>
         item && Array.isArray(item.nodes) && (item.nodes.includes('pinefall') || item.nodes.includes('wolfcross')) &&
         (['disrupted','blockaded'].includes(item.status) || Number(item.currentFlowRatio ?? 1) < 0.9)
@@ -955,7 +949,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
     key: 'garamov_frostgate_embargo_gambit', domain: 'diplomacy', priority: 116, cooldownDays: 90,
     inspect(state) {
       const site = state?.livingRealm?.settlementStates?.frostgate;
-      if (!site || campaignEventAlreadyResolved(state, 'garamov_frostgate_embargo_gambit')) return null;
+      if (!site) return null;
       const price = grainUnitPrice(state);
       const garamWarWeariness = Number(state?.livingRealm?.polityPolitics?.garam?.warExhaustion || 0);
       if (price < 26 && garamWarWeariness < 20) return null;
@@ -991,7 +985,9 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
     key: 'garamov_whitebarrow_restitution_envoy', domain: 'diplomacy', priority: 114, cooldownDays: 3650,
     inspect(state) {
       const site = state?.livingRealm?.settlementStates?.whitebarrow;
-      if (!site || Number(state?.meta?.totalDaysElapsed || 0) < 13 || campaignEventAlreadyResolved(state, 'garamov_whitebarrow_restitution_envoy')) return null;
+      const day = Number(state?.meta?.totalDaysElapsed || 0);
+      const localPressure = Number(site?.unrest || 0) >= 20 || Number(site?.scarcityLevel || 0) >= 20;
+      if (!site || day < 13 || !localPressure) return null;
       return {settlementId:'whitebarrow',name:site.name || 'Whitebarrow',unrest:Math.round(site.unrest || 0),scarcity:Math.round(site.scarcityLevel || 0)};
     },
     build(state, facts) {
