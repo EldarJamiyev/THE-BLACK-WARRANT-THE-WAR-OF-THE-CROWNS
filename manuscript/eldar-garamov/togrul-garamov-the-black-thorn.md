@@ -40,7 +40,7 @@ No invented injury, named victim or casualty is required to make these lessons s
 
 ## 3. The loss of Roderan
 
-Roderan is publicly executed by King Arveth II when Eldar is fifteen. Toğrul is eleven.
+King Arveth II and Lord Marshal Bastian Harrow jointly betray safe conduct under a truce flag and order Roderan’s public execution at Frostgate Outer Hall when Eldar is fifteen. Toğrul is eleven.
 
 Roderan is a common-born career soldier who rose to Lord Marshal of the Frost-Vanguard. King Arveth II orders his public execution when Eldar is fifteen, and Eldar witnesses it. Arveth’s custody command seizes Elira as a hostage. At Eldar’s age twenty, Toğrul is sixteen when the mountain communities retake Blackthorne Keep and choose Eldar as Provisional Warden by public mandate. This is a restoration, not hereditary succession. Eldar receives formal recognition as Grand Duke only at twenty-five through the Second Garamov Compact; Toğrul is not a competing claimant.
 
