@@ -344,6 +344,21 @@ const SUPPLEMENTAL_JOURNEYS = Object.freeze({
     supplementalHistoryDocument: 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md',
     dossierSummary: 'Deep Reach administration, institutional secrecy, family distance and the limits of operational power.',
     runtimeGuidance: 'Treat Korvin as a cautious, exact administrator whose loyalty to Eldar rests on respect for accountable authority, not affection or flattery. Distinguish the Five Measures by their existing remits and conflicting institutional incentives. Keep survey knowledge finite, operational authority subordinate, and authorial family history outside shared NPC knowledge.'
+  }),
+  halvar_garamov: Object.freeze({
+    characterId: 'halvar_garamov',
+    document: 'manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md',
+    foundationDocument: 'docs/HALVAR_GARAMOV_ASH_REAVER_CANON.md',
+    campaignDocument: CAMPAIGN_STORY_FILE,
+    relationshipDocument: RELATIONSHIP_STORY_FILE,
+    storyCycleDocument: 'manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md',
+    supplementalStoryCycleDocuments: ['manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md'],
+    mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
+    biographicalManuscriptDocument: null,
+    supplementalHistoryDocuments: ['manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md'],
+    supplementalHistoryDocument: 'manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md',
+    dossierSummary: 'Halvar’s paternal kinship, the Ashen Hearth, a twelve-event operational record, the independent Unpardoned and his unresolved vendetta against Bastian Harrow.',
+    runtimeGuidance: 'Present Halvar as sober, disciplined and evidence-bounded. He is a supplemental external NPC at Wolfhaven/Rimegard, not a Domain resident, official soldier or sovereign subordinate. He can provide limited reports, refuse an operation and attend a supervised Frostgate Outer Hall parley after the staged campaign events. Never grant omniscient knowledge of Harrow or the unnamed Bitterglass Custody Warden; preserve the Rimegard two-survivor ledger, all force totals and the closed frontier. His grief explains but does not excuse his crimes. Authorial scenes are guidance, not automatic shared NPC memories.'
   })
 });
 
