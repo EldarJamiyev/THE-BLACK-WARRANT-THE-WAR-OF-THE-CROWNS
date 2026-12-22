@@ -13,14 +13,6 @@ import { getBlackfrostPhenomena } from './blackfrost-system.js';
 export const CAMPAIGN_EVENT_HISTORY_LIMIT = 240;
 export const CAMPAIGN_WORLD_EVENT_LIMIT = 240;
 
-const SECOND_FOUNDING_LOCATION_EVENT_KEYS = new Set([
-  'garamov_ironvein_coldflame',
-  'garamov_grimwater_sluice',
-  'garamov_crowglass_smugglers_blaze',
-  'garamov_frostgate_embargo_gambit',
-  'garamov_whitebarrow_restitution_envoy'
-]);
-
 const clamp = (value, min, max) => Math.max(min, Math.min(max, Number(value) || 0));
 const EVALUATION_CACHE = new WeakMap();
 function memoized(state, key, compute) {
@@ -840,7 +832,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
 
   ,
   {
-    key: 'garamov_ironvein_coldflame', domain: 'economy', priority: 118, cooldownDays: 90,
+    key: 'garamov_ironvein_coldflame', domain: 'economy', priority: 118, cooldownDays: 90, oneShot: true,
     inspect(state) {
       const site = state?.livingRealm?.settlementStates?.ironvein;
       if (!site) return null;
@@ -880,7 +872,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
     }
   },
   {
-    key: 'garamov_grimwater_sluice', domain: 'economy', priority: 112, cooldownDays: 70,
+    key: 'garamov_grimwater_sluice', domain: 'economy', priority: 112, cooldownDays: 70, oneShot: true,
     inspect(state) {
       const site = state?.livingRealm?.settlementStates?.grimwater;
       if (!site) return null;
@@ -916,7 +908,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
     }
   },
   {
-    key: 'garamov_crowglass_smugglers_blaze', domain: 'security', priority: 108, cooldownDays: 80,
+    key: 'garamov_crowglass_smugglers_blaze', domain: 'security', priority: 108, cooldownDays: 80, oneShot: true,
     inspect(state) {
       const settlements = state?.livingRealm?.settlementStates || {};
       const wolf = settlements.wolfcross;
@@ -954,7 +946,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
     }
   },
   {
-    key: 'garamov_frostgate_embargo_gambit', domain: 'diplomacy', priority: 116, cooldownDays: 90,
+    key: 'garamov_frostgate_embargo_gambit', domain: 'diplomacy', priority: 116, cooldownDays: 90, oneShot: true,
     inspect(state) {
       const site = state?.livingRealm?.settlementStates?.frostgate;
       if (!site) return null;
@@ -990,7 +982,7 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
     }
   },
   {
-    key: 'garamov_whitebarrow_restitution_envoy', domain: 'diplomacy', priority: 114, cooldownDays: 3650,
+    key: 'garamov_whitebarrow_restitution_envoy', domain: 'diplomacy', priority: 114, cooldownDays: 3650, oneShot: true,
     inspect(state) {
       const site = state?.livingRealm?.settlementStates?.whitebarrow;
       const day = Number(state?.meta?.totalDaysElapsed || 0);
@@ -1046,9 +1038,8 @@ export function evaluateCampaignEventCandidates(state) {
   }
 
   for (const template of CAMPAIGN_EVENT_TEMPLATES) {
-    // Only the five authored Second Founding location decisions are one-shot.
-    // Their stable flags outlive the bounded event history and cooldown window.
-    if (SECOND_FOUNDING_LOCATION_EVENT_KEYS.has(template.key) && storyFlags['second_founding:' + template.key] === true) continue;
+    // One-shot templates use a durable story flag that outlives bounded event history and cooldowns.
+    if (template.oneShot === true && storyFlags['second_founding:' + template.key] === true) continue;
     const cooldownKey = 'dilemma:' + template.key;
     if (isOnCooldown(ecosystem, cooldownKey, day)) continue;
     const facts = template.inspect(state);
@@ -1117,11 +1108,13 @@ export function recordCampaignDilemmaResolution(state, event, choiceId, resolved
 
   const selectedChoice = (event.choices || []).find(item => item?.id === choiceId);
   if (!selectedChoice) return false;
+  const oneShotFlag = 'second_founding:' + template.key;
+  if (template.oneShot === true && state?.politics?.storyFlags?.[oneShotFlag] === true) return false;
 
-  if (SECOND_FOUNDING_LOCATION_EVENT_KEYS.has(template.key) && state && typeof state === 'object') {
+  if (template.oneShot === true && state && typeof state === 'object') {
     if (!state.politics || typeof state.politics !== 'object') state.politics = {};
     if (!state.politics.storyFlags || typeof state.politics.storyFlags !== 'object') state.politics.storyFlags = {};
-    state.politics.storyFlags['second_founding:' + template.key] = true;
+    state.politics.storyFlags[oneShotFlag] = true;
   }
   const project = selectedChoice?.domainLocationProject;
   if (project && state?.livingRealm?.settlementStates?.[project.settlementId] &&
