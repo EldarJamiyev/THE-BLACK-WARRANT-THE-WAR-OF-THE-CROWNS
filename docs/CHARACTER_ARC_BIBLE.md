@@ -22,7 +22,7 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 **Never:** lower canonical capability or honour; add supernatural mechanics; make grief erase ability; invent personal captivity; convert incomplete Graveglass testimony into proof; assign betrayal to protected characters; pre-resolve player choices.
 
 ### Aliya Jamiyeva — The Independent Grand Duchess
-**Established anchors:** Marriage at Eldar’s age thirty-one; retained name, identity and judgement; Grand Duchess by marriage; Standing Regency Writ; Rose Garden; household and civil responsibilities.
+**Established anchors:** Marriage at Eldar’s age thirty-one; retained name, identity and judgement; Grand Duchess by marriage; Standing Regency Writ; Rose Garden; household and civil responsibilities. During Eldar’s ages twenty-seven to twenty-nine, he rescued her father’s trapped northern diplomatic / supply column with two existing Banner companies after a thirty-six-hour blizzard march, demanding no ransom or political tribute. Her father’s name and the exact first meeting remain unresolved; the rescue does not establish that first meeting.
 
 **Central question:** How does she remain fully herself inside a marriage and household whose public responsibilities are larger than any one person?
 
