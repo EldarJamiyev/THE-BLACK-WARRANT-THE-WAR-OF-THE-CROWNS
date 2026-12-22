@@ -943,6 +943,9 @@ class BlackthorneShowcaseApp {
 
   openSovereignArchive() {
     if (this.iris.state === 'closing' || this.iris.state === 'open_archive') return;
+    document.body.classList.add('is-archive-open');
+    this.dom.exploreHud?.classList.remove('is-visible');
+    this.dom.stageRail?.classList.remove('is-visible');
     this.iris.state = 'closing';
     this.iris.progress = 0;
     this.audio.setArchiveMix(true);
@@ -952,6 +955,7 @@ class BlackthorneShowcaseApp {
   returnToFrontier(afterCallback = null) {
     if (this.iris.state !== 'open_archive') return;
     this._afterIrisOpen = afterCallback;
+    document.body.classList.remove('is-archive-open');
     this.dom.archiveOverlay.classList.remove('is-open');
     this.iris.state = 'opening';
     this.iris.progress = 1;

@@ -502,6 +502,16 @@ export class WorldMapRenderer {
     this._dynamicPolesRev = -1;
     this._dynamicPoles = null;
     this.onAssetLoad = null;
+    this._cachedCanvasRect = null;
+    this._hudInsetMinScale = null;
+    if (typeof ResizeObserver !== 'undefined' && this.canvas) {
+      try {
+        this._resizeObserver = new ResizeObserver(() => {
+          this._cachedCanvasRect = this.canvas?.getBoundingClientRect?.() || null;
+        });
+        this._resizeObserver.observe(this.canvas);
+      } catch {}
+    }
     this.terrainBaker.onHdTileLoad = () => {
       if (typeof this.onAssetLoad === 'function') this.onAssetLoad();
     };
@@ -923,8 +933,19 @@ export class WorldMapRenderer {
     };
   }
 
+  _getCachedCanvasRect() {
+    if (this._cachedCanvasRect && this._cachedCanvasRect.width > 0 && this._cachedCanvasRect.height > 0) {
+      return this._cachedCanvasRect;
+    }
+    const r = this.canvas?.getBoundingClientRect?.() || null;
+    if (r && r.width > 0 && r.height > 0) {
+      this._cachedCanvasRect = r;
+    }
+    return r;
+  }
+
   _getViewportDimensions(viewW = null, viewH = null) {
-    const rect = this.canvas?.getBoundingClientRect?.();
+    const rect = this._getCachedCanvasRect();
     const fallbackW = typeof window !== 'undefined' ? window.innerWidth : 1280;
     const fallbackH = typeof window !== 'undefined' ? window.innerHeight : 720;
     const w = Math.max(240, Number(viewW) || Number(rect?.width) || Number(this.canvas?.clientWidth) || fallbackW);
@@ -934,8 +955,8 @@ export class WorldMapRenderer {
 
   updateResponsiveLimits(viewW, viewH) {
     const limits = computeResponsiveZoomLimits(viewW, viewH);
-    this.fitScale = limits.fitZoom;
-    this.minScale = limits.minZoom;
+    this.fitScale = this._hudInsetMinScale ? Math.min(limits.fitZoom, this._hudInsetMinScale / 0.92) : limits.fitZoom;
+    this.minScale = this._hudInsetMinScale ? Math.min(limits.minZoom, this._hudInsetMinScale) : limits.minZoom;
     this.maxScale = limits.maxZoom;
     this.tierLimits = limits.tiers;
     if (this.scale < this.minScale) this.scale = this.minScale;
@@ -1046,7 +1067,8 @@ export class WorldMapRenderer {
     const effH = Math.max(220, vp.height - insets.insetTop - insets.insetBottom);
     const unobstructedFit = Math.min(effW / WORLD_WIDTH, effH / WORLD_HEIGHT) * 0.94;
     this.fitScale = unobstructedFit;
-    this.minScale = Math.min(this.minScale, unobstructedFit * 0.92);
+    this._hudInsetMinScale = unobstructedFit * 0.92;
+    this.minScale = Math.min(this.minScale, this._hudInsetMinScale);
     const targetX = WORLD_WIDTH * 0.5 + (insets.insetRight - insets.insetLeft) / (2 * unobstructedFit);
     const targetY = WORLD_HEIGHT * 0.5 + (insets.insetBottom - insets.insetTop) / (2 * unobstructedFit);
     if (animate) {
@@ -1192,6 +1214,7 @@ export class WorldMapRenderer {
   }
 
   findSettlementNear(worldX, worldY) {
+    if (this.overlayToggles?.settlements === false) return null;
     const { tier } = this.getZoomTier();
     const canonHitRadius = tier >= 3 ? Math.max(44, 26 / this.scale) : Math.max(110, 26 / this.scale);
     const genHitRadius = Math.max(30, 20 / this.scale);
@@ -1388,7 +1411,7 @@ export class WorldMapRenderer {
     this.animTime += dt;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = this.canvas.getBoundingClientRect();
+    const rect = this._getCachedCanvasRect() || { width: this.canvas?.clientWidth || 1280, height: this.canvas?.clientHeight || 720 };
     const viewW = Math.max(1, Math.floor(rect.width));
     const viewH = Math.max(1, Math.floor(rect.height));
     this.updateResponsiveLimits(viewW, viewH);

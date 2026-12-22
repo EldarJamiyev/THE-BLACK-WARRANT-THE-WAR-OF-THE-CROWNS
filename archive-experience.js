@@ -261,10 +261,7 @@ function portraitHTML(c,cls){
  const validArt=rawArt.startsWith('assets/art/characters/')&&!rawArt.includes('..')&&/\.(?:jpe?g|png|webp)$/i.test(rawArt);
  const jpgSrc=validArt?'./'+rawArt:matchArchivePortrait(c);
  const isFullDossier=String(cls||'').includes('portrait-dossier');
- const hasKnownLegacyThumb=jpgSrc && /\/[a-z0-9-]+\.jpg$/i.test(jpgSrc);
- const preferredSrc=(!isFullDossier && hasKnownLegacyThumb)
-  ? jpgSrc.replace(/\.jpg$/i, '.webp')
-  : jpgSrc;
+ const preferredSrc=jpgSrc;
  const alt=escapeHTML('Archive illustration: '+String(c.title||'Unnamed character'));
  const onErrAttr=(preferredSrc && preferredSrc!==jpgSrc)
   ? 'if(!this.dataset.fb){this.dataset.fb=\'1\';this.src=\''+jpgSrc+'\';}else{this.remove();}'

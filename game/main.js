@@ -1097,7 +1097,8 @@ class BlackWarrantApp {
       if (!this.confirmDestructiveAction(e.currentTarget, 'return-title', 'Click Return to Title again within 5s to leave the active campaign (use Save first if needed).')) {
         return;
       }
-      if (this.sim?.state) this.sim.state.paused = true;
+      if (this.sim?.state?.meta) this.sim.state.meta.paused = true;
+      this.destroySeatDiorama3D?.();
       this.destroyL5Grounds();
       this.activeViewMode = 'atlas';
       document.body.dataset.view = 'atlas';
@@ -1161,7 +1162,7 @@ class BlackWarrantApp {
         const midY = (pts[0].y + pts[1].y) * 0.5;
         if (dist > 10 && this._pinchPrevDist > 10 && typeof this.mapRenderer.zoomAt === 'function') {
           const factor = Math.max(0.85, Math.min(1.18, dist / this._pinchPrevDist));
-          this.mapRenderer.zoomAt(midX, midY, factor);
+          this.mapRenderer.zoomAt(factor, midX, midY);
           this.markMapDirty();
         }
         this._pinchPrevDist = dist;
@@ -1220,6 +1221,8 @@ class BlackWarrantApp {
 
     this.canvas.addEventListener('pointerleave', () => {
       this.mapRenderer.hoveredDeepReach = false;
+      this.mapRenderer.hoveredSettlementId = null;
+      this.mapRenderer.hoveredLocId = -1;
       this.markMapDirty();
       this.hideMapTooltip();
     });
@@ -1236,10 +1239,6 @@ class BlackWarrantApp {
       if (!this.dragState) return;
       const wasClick = !this.dragState.moved;
       this.dragState = null;
-    this._activePointers = new Map();
-    this._pinchPrevDist = null;
-    this._longPressTimer = null;
-    this.onboarding = new OnboardingFunnelController({ telemetry });
       this.markMapDirty();
 
       if (wasClick && e.target === this.canvas) {
@@ -3522,7 +3521,7 @@ class BlackWarrantApp {
       }
       if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        if (document.body.dataset.state === 'playing') {
+        if (document.body.dataset.state === 'playing' && !this.isModalCoveringMap()) {
           this.openDrawer('character');
           const inp = document.getElementById('skillSearchInput');
           if (inp) inp.focus();
@@ -3532,15 +3531,15 @@ class BlackWarrantApp {
 
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
 
-      if (e.key === '/' && document.body.dataset.state === 'playing' && !this.activeBattle) {
+      if (e.key === '/' && document.body.dataset.state === 'playing' && !this.activeBattle && !this.isModalCoveringMap()) {
         e.preventDefault();
         this.commandPalette.open('');
         return;
       }
 
-      // Title screen handshake: Enter / Space starts immediately
+      // Title screen handshake: Enter / Space starts immediately (only when no modal covers title)
       if (document.body.dataset.state === 'title') {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if ((e.key === 'Enter' || e.key === ' ') && !document.getElementById('modalBackdrop')?.classList.contains('open')) {
           e.preventDefault();
           this.startCampaign();
         }
@@ -5576,6 +5575,8 @@ class BlackWarrantApp {
             Boolean(this.mapRenderer.activeStroke) ||
             Boolean(this.mapRenderer.hoveredRoutePreview) ||
             Boolean(this.mapRenderer.cameraAnimating) ||
+            Math.abs(this.mapRenderer.panVelX || 0) > 4 ||
+            Math.abs(this.mapRenderer.panVelY || 0) > 4 ||
             Boolean(this.mapDirty) ||
             now < this.mapWarmupUntil;
           if (needsRender) {

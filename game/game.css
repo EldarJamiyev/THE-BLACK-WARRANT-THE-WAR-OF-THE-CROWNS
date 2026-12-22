@@ -6054,6 +6054,18 @@ body[data-view="seat"] .map-legend-widget {
 }
 
 @media (max-width: 960px) {
+  .hud-topbar {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hud-topbar::-webkit-scrollbar {
+    display: none;
+  }
+  .tutorial-toast {
+    bottom: 84px;
+    max-width: calc(100vw - 24px);
+  }
   .map-legend-widget {
     display: none;
   }

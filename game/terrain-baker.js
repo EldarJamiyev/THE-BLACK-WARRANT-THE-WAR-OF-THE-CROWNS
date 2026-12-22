@@ -636,10 +636,12 @@ export class TerrainChunkBaker {
   invalidateChunks() {
     this.chunkCache.clear();
     this.borderChunkCache.clear();
+    if (this.realmBorderChunkCache) this.realmBorderChunkCache.clear();
     if (this.microChunkCache) this.microChunkCache.clear();
     if (this._compositeReliefCache) this._compositeReliefCache.clear();
     this.overviewKey = '';
     this.polityOverlayKey = '';
+    this.fogMaskKey = '';
   }
 
   _bakeColorIdRows(startRow, endRow) {
@@ -1491,8 +1493,12 @@ export class TerrainChunkBaker {
       .filter(r => (r.strength || 0) >= 40)
       .map(r => r.targetId)
       .join(',');
+    const friendlyParties = (sim.state.parties || []).filter(p =>
+      p && p.polityId === 'garamov_domain' && Number.isFinite(p.x) && Number.isFinite(p.y) && (p.strength == null || p.strength > 0)
+    );
+    const patrolKey = friendlyParties.slice(0, 12).map(p => `${Math.round(p.x / 128)}:${Math.round(p.y / 128)}`).join(';');
     const terrRev = sim.state.livingRealm?.territorialRevision ?? 1;
-    const key = `${Math.round(pp.x / 96)}:${Math.round(pp.y / 96)}|${isWinter ? 1 : 0}|${spyKey}|tr${terrRev}`;
+    const key = `${Math.round(pp.x / 96)}:${Math.round(pp.y / 96)}|${isWinter ? 1 : 0}|${spyKey}|${patrolKey}|tr${terrRev}`;
     if (this.fogMaskKey === key) return this.fogMaskCanvas;
     this.fogMaskKey = key;
 
@@ -1521,6 +1527,10 @@ export class TerrainChunkBaker {
       ctx.arc(cx, cy, cr, 0, Math.PI * 2);
       ctx.fill();
     };
+
+    for (const fp of friendlyParties) {
+      punchCircle(fp.x, fp.y, isWinter ? 620 : 820);
+    }
 
     // Garamov Domain controlled territory (owned + occupied) & 31 watch stations
     for (const s of CANON_SETTLEMENTS) {

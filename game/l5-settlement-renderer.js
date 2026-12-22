@@ -308,6 +308,7 @@ export class L5LivingSettlementController {
           })()
         : null);
     this.wearCtx = this.wearCanvas?.getContext?.('2d') || null;
+    this._wearImageData = this.wearCtx ? this.wearCtx.createImageData(WEAR_W, WEAR_H) : null;
 
     this._loadArchitecturalPlate();
     this.syncActorsFromSimulation();
@@ -512,7 +513,8 @@ export class L5LivingSettlementController {
         return { kind: 'ward_expander', district: badge.district, hiddenCount: badge.hiddenCount };
       }
     }
-    for (const actor of this.npcActors.values()) {
+    const actorsReversed = Array.from(this.npcActors.values()).reverse();
+    for (const actor of actorsReversed) {
       if (!this._isActorVisible(actor)) continue;
       if (Math.hypot(actor.x - x, actor.y - y) <= 24) {
         return { kind: 'npc', actor };
@@ -618,12 +620,16 @@ export class L5LivingSettlementController {
     this._onKeyUp = (e) => {
       this.keysHeld.delete(e.key.toLowerCase());
     };
+    this._onBlur = () => {
+      this.keysHeld.clear();
+    };
 
     this.canvas.addEventListener('pointermove', this._onPointerMove);
     this.canvas.addEventListener('click', this._onClick);
     this.canvas.addEventListener('dblclick', this._onDblClick);
     window.addEventListener('keydown', this._onKeyDown);
     window.addEventListener('keyup', this._onKeyUp);
+    window.addEventListener('blur', this._onBlur);
   }
 
   centerOnEldar() {
@@ -673,6 +679,7 @@ export class L5LivingSettlementController {
     this.canvas?.removeEventListener('dblclick', this._onDblClick);
     window.removeEventListener('keydown', this._onKeyDown);
     window.removeEventListener('keyup', this._onKeyUp);
+    window.removeEventListener('blur', this._onBlur);
   }
 
   step(dt) {
@@ -756,7 +763,7 @@ export class L5LivingSettlementController {
     this._lastWearBuildMs = nowMs;
     this.wearDirty = false;
     const isWinter = Boolean(this.sim?.state?.weather?.isWinter);
-    const img = this.wearCtx.createImageData(WEAR_W, WEAR_H);
+    const img = this._wearImageData || (this._wearImageData = this.wearCtx.createImageData(WEAR_W, WEAR_H));
     const data = img.data;
     for (let i = 0; i < this.wearGrid.length; i++) {
       const v = this.wearGrid[i] || 0;
@@ -826,7 +833,7 @@ export class L5LivingSettlementController {
     }
 
     // 2. Emergent Organic Foot-Traffic Desire Paths (OffscreenCanvas)
-    if (this.showDesirePaths) {
+    if (this.showDesirePaths && this.wearCanvas) {
       this._rebuildWearCanvas();
       ctx.save();
       ctx.imageSmoothingEnabled = true;

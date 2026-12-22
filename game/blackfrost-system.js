@@ -56,7 +56,7 @@ function initialRoad(road) {
   return {
     id:road.id, name:road.name, lengthKm:road.lengthKm, status:permanentSeal ? 'sealed' : baselineStatus,
     serviceabilityPct:100, hazardIndex:0, snowDepthCm:0, iceRisk:0,
-    closureReason:permanentSeal ? 'Canonically condemned; no lawful traffic.' : baselineStatus === 'seasonal_closed' ? 'High-pasture route; often seasonally closed.' : null,
+    closureReason:permanentSeal ? 'Condemned and permanently sealed under existing Domain canon.' : baselineStatus === 'seasonal_closed' ? 'High-pasture route; often seasonally closed.' : null,
     manualClosure:false, lastInspectedDay:1, repairWork:0
   };
 }
