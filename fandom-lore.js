@@ -315,6 +315,7 @@ function renderPage() {
         <button type="button" class="fandom-lore-load" id="fandomManuscriptLoad">Load complete manuscript index ↗</button>
       </div>
       <div class="fandom-lore-index-status" id="fandomManuscriptStatus" role="status">The manuscript tree is read on demand; no manuscript files are copied into this page.</div>
+      <p class="fandom-lore-results-line" id="fandomManuscriptCount" aria-live="polite">Manuscript index not loaded yet</p>
       <div class="fandom-lore-toolbar">
         <input class="fandom-lore-search" id="fandomManuscriptSearch" type="search" placeholder="Filter manuscript files by title or path…" aria-label="Search manuscript files">
       </div>
