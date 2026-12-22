@@ -85,7 +85,7 @@ The ten experiences below are already registered in the shared canon. Their narr
 ## 5. Inheritance and establishment of House authority
 
 44. **Roderan's execution — ESTABLISHED.** At Eldar's age fifteen, King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Roderan's public execution at Frostgate Outer Hall. Eldar witnessed it. Roderan was common-born and held the earned rank of Lord Marshal, never a ducal title; do not restore the obsolete northern-outpost winter-illness death.
-45. **Final father–son relationship — PARTIAL.** The illness and succession are recorded; develop only the supported final conversations and counsel.
+45. **Final father–son relationship — PARTIAL.** Roderan’s execution and the succession aftermath are recorded; develop only source-backed pre-execution conversations and counsel. Do not imply an unrecorded final bedside illness scene.
 46. **Family and household response — PARTIAL.** The death and succession are established; individual reactions require scene evidence.
 47. **Serella during succession — PARTIAL.** Serella's dynastic role is recorded. Her exact actions in each proceeding need expansion.
 48. **House High Court proceedings — ESTABLISHED / SCENE EXPANSION.** The High Court confirms Eldar's succession under the Garamov Compact.
