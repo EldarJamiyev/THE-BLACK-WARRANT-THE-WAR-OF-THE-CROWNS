@@ -354,6 +354,51 @@ test('the five Second Founding location dilemmas are live, state-backed and one-
   }
 });
 
+test('Frostgate Outer Hall responds to Rimegard diplomatic pressure, not Garam war exhaustion', () => {
+  const state = makeCampaignState();
+  state.livingRealm.settlementStates.frostgate = {id:'frostgate',name:'Frostgate'};
+  state.economy.marketHistory.goldmereGrainPrice = 18;
+  state.livingRealm.polityPolitics.garam = {warExhaustion:90};
+  state.livingRealm.directedRelationships = {
+    rovan_to_eldar: {fromId:'rovan_iii',toId:'eldar_garamov',trust:46,rivalry:64}
+  };
+  const template = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === 'garamov_frostgate_embargo_gambit');
+  assert.ok(template);
+  assert.equal(template.inspect(state), null,
+    'high Garam war exhaustion alone is not Rimegard pressure; the baseline compact relationship is below the trigger threshold');
+
+  state.livingRealm.directedRelationships.rovan_to_eldar.rivalry = 70;
+  assert.equal(template.inspect(state).rimegardPressure, true,
+    'Rovan’s directed rivalry crossing the threshold must trigger the Outer Hall dilemma');
+
+  state.livingRealm.directedRelationships.rovan_to_eldar.rivalry = 64;
+  state.livingRealm.diplomaticPacts = [{
+    id:'pact_test_rimegard_embargo',
+    status:'active',
+    type:'trade_embargo',
+    parties:['gar','garamov_domain']
+  }];
+  assert.equal(template.inspect(state).rimegardPressure, true,
+    'an active Rimegard trade embargo must trigger the Outer Hall dilemma');
+});
+
+test('Ironvein timber shoring is not offered as a free project when the treasury is short', () => {
+  const state = makeCampaignState();
+  state.economy.treasurySM = 120;
+  state.livingRealm.settlementStates.ironvein = {
+    id:'ironvein',name:'Ironvein',scarcityLevel:30,unrest:28,
+    commercialActivity:100,tradeIntegrity:70,garrisonReadiness:80
+  };
+  const template = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === 'garamov_ironvein_coldflame');
+  const event = template.build(state, template.inspect(state));
+  const deferral = event.choices.find(option => option.id === 'defer_timber_shoring');
+  assert.ok(deferral, 'an underfunded treasury must be offered a responsible deferral');
+  assert.equal(deferral.domainLocationProject, undefined, 'an unfunded choice cannot create the sixty-day work order');
+  assert.equal(deferral.effects.treasurySM, undefined, 'the deferral must not create or spend silver');
+  assert.equal(event.choices.some(option => option.id === 'enforce_timber_shoring'), false,
+    'the funded shoring option must not be offered below its 260-SM cost');
+});
+
 test('Ironvein timber shoring creates a persistent sixty-day project and completes exactly once', () => {
   const state = makeCampaignState();
   state.meta.totalDaysElapsed = 200;

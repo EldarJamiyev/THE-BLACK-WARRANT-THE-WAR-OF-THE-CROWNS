@@ -848,20 +848,26 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
         institutionDelta:{settlementId:'ironvein',settlementName:'Ironvein',institutionType:'armoury',healthPctDelta:-6,staffingPctDelta:-3},
         polityDelta:{id:'garamov_domain',vassalLoyaltyAvgDelta:-4}
       });
-      const cost = treasury >= 260 ? 260 : 0;
-      const shoring = choice('enforce_timber_shoring', 'Enforce Hadrik Stonehand and Darek Halverson’s timber-shoring rota; slow output for sixty days while protecting the guild and the seam.', {
-        treasurySM:-cost, honour:3, mercy:2,
-        settlementDelta:{id:'ironvein',commercialActivity:-12,tradeIntegrity:8,unrest:-7,garrisonReadiness:3},
-        institutionDelta:{settlementId:'ironvein',settlementName:'Ironvein',institutionType:'armoury',healthPctDelta:4,staffingPctDelta:5},
-        polityDelta:{id:'garamov_domain',vassalLoyaltyAvgDelta:3}
-      });
-      shoring.domainLocationProject = {
-        id:'ironvein_timber_shoring',
-        settlementId:'ironvein',
-        durationDays:60,
-        restoreDelta:{commercialActivity:12},
-        completionDelta:{tradeIntegrity:4,garrisonReadiness:3,unrest:-2}
-      };
+      const canFundShoring = treasury >= 260;
+      const shoring = canFundShoring
+        ? choice('enforce_timber_shoring', 'Commit 260 SM to Hadrik Stonehand and Darek Halverson’s timber-shoring rota; slow output for sixty days while protecting the guild and the seam.', {
+            treasurySM:-260, honour:3, mercy:2,
+            settlementDelta:{id:'ironvein',commercialActivity:-12,tradeIntegrity:8,unrest:-7,garrisonReadiness:3},
+            institutionDelta:{settlementId:'ironvein',settlementName:'Ironvein',institutionType:'armoury',healthPctDelta:4,staffingPctDelta:5},
+            polityDelta:{id:'garamov_domain',vassalLoyaltyAvgDelta:3}
+          })
+        : choice('defer_timber_shoring', 'Defer the 260-SM timber-shoring work order until the treasury can fund it; do not start an unfunded project.', {
+            legality:2, honour:1
+          });
+      if (canFundShoring) {
+        shoring.domainLocationProject = {
+          id:'ironvein_timber_shoring',
+          settlementId:'ironvein',
+          durationDays:60,
+          restoreDelta:{commercialActivity:12},
+          completionDelta:{tradeIntegrity:4,garrisonReadiness:3,unrest:-2}
+        };
+      }
       return {
         title:'The Coldflame Seam Dilemma',
         category:'domain_industry',
@@ -951,9 +957,21 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
       const site = state?.livingRealm?.settlementStates?.frostgate;
       if (!site) return null;
       const price = grainUnitPrice(state);
-      const garamWarWeariness = Number(state?.livingRealm?.polityPolitics?.garam?.warExhaustion || 0);
-      if (price < 26 && garamWarWeariness < 20) return null;
-      return {settlementId:'frostgate',name:site.name || 'Frostgate',grainPrice:price,garamWarWeariness};
+      const rovanToEldar = Object.values(state?.livingRealm?.directedRelationships || {}).find(edge =>
+        edge?.fromId === 'rovan_iii' && edge?.toId === 'eldar_garamov'
+      );
+      const relationshipPressure = Boolean(rovanToEldar &&
+        (Number(rovanToEldar.rivalry ?? 0) >= 70 || Number(rovanToEldar.trust ?? 100) <= 35));
+      const activeRimegardPactPressure = (state?.livingRealm?.diplomaticPacts || []).some(pact =>
+        pact?.status === 'active' &&
+        ['war', 'trade_embargo'].includes(pact.type) &&
+        Array.isArray(pact.parties) &&
+        pact.parties.includes('gar') &&
+        pact.parties.includes('garamov_domain')
+      );
+      const rimegardPressure = relationshipPressure || activeRimegardPactPressure;
+      if (price < 26 && !rimegardPressure) return null;
+      return {settlementId:'frostgate',name:site.name || 'Frostgate',grainPrice:price,rimegardPressure};
     },
     build(state, facts) {
       const treasury = Number(state?.economy?.treasurySM || 0);
@@ -975,7 +993,12 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
       return {
         title:'The Embargo Gambit',
         category:'domain_external_trade',
-        summary:'Goldmere grain prices or Rimegard pressure have reached the Exchange Yard’s review threshold. Harlan Wycliffe separates the military manifests from civil cargo, while Weighmaster Sorenna Mintward checks clipped silver and the Outer Hall keeps envoys outside the Closed Frontier. No merchant is admitted into the Domain by an exchange-yard tariff.',
+        summary:(facts.grainPrice >= 26 && facts.rimegardPressure
+          ? 'Goldmere grain prices are elevated and Rimegard diplomatic pressure has crossed the review threshold. '
+          : facts.rimegardPressure
+            ? 'Rimegard diplomatic pressure has crossed the review threshold. '
+            : 'Goldmere grain prices have crossed the review threshold. ') +
+          'Harlan Wycliffe separates the military manifests from civil cargo, while Weighmaster Sorenna Mintward checks clipped silver and the Outer Hall keeps envoys outside the Closed Frontier. No merchant is admitted into the Domain by an exchange-yard tariff.',
         subjectId:'frostgate_outer_hall',
         choices:[inspections,grainBays]
       };
