@@ -148,6 +148,16 @@ It could not tell Serella how much she missed her mother.
 
 That part belonged to memory, and memory was not an entry to be authenticated.
 
+### The winter flight, the Ward cellar and the left wrist
+
+When Eldar was fifteen, Serella was nineteen. After the Crown's purge, imperial troops burned the family's modest frontier dwelling while seeking Roderan's medals, maps and survey registers. Serella took eleven-year-old Toğrul through the freezing mountain ravines during the blizzard. She suffered severe frostbite to her hands and feet and went near-starved so that the younger boys could have the last rations. Vane's winter movement required the sledges, pack-mules and shelter arranged by Cedric Ravenshield and the surviving veterans; Serella could not make the mountain easier by pretending that the old man's lungs and joints would bear a march.
+
+Later, when Eldar was seventeen and Serella twenty-one to twenty-two, she entered Blackthorne Ward under a false name to carry medicine and receive clandestine messages from Elira and Master Odran Voss. A garrison sweep caught her before she could complete that work. The provost officers questioned her to force the location of Eldar's camp and the hidden Survey copies from her. The interrogation lasted days in an unheated stone cellar. She was beaten across her back and shoulders. When she refused to sign a false confession declaring Roderan a traitor, an iron-shod boot fractured her left wrist and hand.
+
+She was not transferred to a penal dungeon. Eldar and Cedric Ravenshield ambushed the escort wagon on the Rimegate Road and brought her out before that transfer. The surviving account fixes the rescue and injury, not a calendar date, the exact words spoken in the cellar, the names of every guard or an unrecorded casualty. Serad Veyl is the named provost interrogator in the occupation-era reckoning; his role does not make every other participant identifiable.
+
+The fracture left the wrist permanently stiffened. It changed what her hands could do in cold weather and made forged records more than an abstract offence. Her private lap-harp remained hers, but she could play only simpler right-hand phrasing and stopped when the left wrist locked in the cold. She did not surrender the instrument or pretend that practice had restored the old movement. The limitation became part of her life, not the whole of her identity.
+
 ## V. A Mandate Is Not an Inheritance
 
 Roderan's execution had taught the House that the death of a father and the transfer of public authority were not the same event.
