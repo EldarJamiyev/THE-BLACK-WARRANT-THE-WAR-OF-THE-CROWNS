@@ -12,7 +12,7 @@ The First Garamov Compact was a reciprocal settlement among House Garamov, the S
 
 In later generations the Crown imposed military occupation and dissolved the Domain’s self-government in practice. This was a breach of the First Compact, not a lawful repeal. The exact date, monarch, campaign and administrative sequence remain unresolved. The First Compact Scroll survived as a contested legal relic, but its full custody chain through the occupation is incomplete.
 
-The physical mountain country endured. Settlements, mines, roads, passes and watersheds continued under changing officials. Modern survey figures belong to the restoration and must not be projected backwards into Maelor’s era.
+The physical mountain country endured. Settlements, mines, roads, passes and watersheds continued under changing officials. Maelor commissioned the original Great Garamov Survey, establishing the 18,240 km² outline through 121 principal pillars and 387 subsidiary cairns. Crown occupation later broke practical self-government; Eldar’s restoration remeasured, reconciled and reauthenticated surviving survey records and physical markers. The present 565 km frontier condition, 31,600 residents and 31 watch stations are restored-domain baselines. Neither the original survey nor its later reauthentication implies uninterrupted sovereignty through the occupation.
 
 ## 3. The common-born Garamov family
 The Garamov name survived as a family name and memory of the old compact, not as an uninterrupted ruling title. The full genealogy from Maelor to Vane remains unproven. By Eldar’s generation the family was common-born in social standing. It possessed no inherited ducal title, sovereign office or lawful claim to Blackthorne Keep.
