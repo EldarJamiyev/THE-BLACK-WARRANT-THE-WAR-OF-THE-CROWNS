@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101116">
-<title>The Black Warrant Wiki — The War of the Crowns</title>
-<meta name="description" content="The Black Warrant Fandom: the High Throne of All Crowns at Valedorn, the Emperor or Empress of All Crowns, seven strategically balanced empires, Eldar Garamov's sovereign compact, the Black Banner's unmatched combat doctrine, and the named atlas landmarks.">
+<title>The Black Warrant — Valedorn Chronicle Lore Archive</title>
+<meta name="description" content="The illustrated lore archive for The Black Warrant: the Seven Empires, High Throne, House Garamov, the First and Second Garamov Compacts, Black Banner, Blackthorne Academy, Deep Reach, world atlas and complete pre-game Chronicle.">
 <link rel="stylesheet" href="./assets/fonts/typography.css">
 <style>
 :root{--bg:#0b0d11;--side:#101218;--panel:#151820;--panel2:#1a1d26;--line:#333641;--gold:#d4b36e;--gold2:#f1dfb2;--red:#a8424d;--ink:#f1eee7;--muted:#aaa9a7;--green:#86ad91;--blue:#90a8c8;--serif:var(--font-display,'Cinzel',Georgia,serif);--prose:var(--font-prose,'Source Serif 4',Georgia,serif);--sans:var(--font-ui,'Source Sans 3',system-ui,-apple-system,sans-serif);--mono:var(--font-mono,'JetBrains Mono',monospace);--shadow:0 22px 65px #0007}
@@ -45,6 +45,7 @@
 </style>
 <link rel="stylesheet" href="./world-map.css">
 <link rel="stylesheet" href="./chronicle-tools.css">
+<link rel="stylesheet" href="./fandom-lore.css">
 <style id="complete-canon-styles">
 .ca-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);gap:12px;margin:15px 0}
 .ca-law{border:1px solid #d4b36e65;background:linear-gradient(120deg,#342027,#18171d);border-radius:10px;padding:17px 19px}
@@ -120,7 +121,7 @@
  <nav class="side-nav" aria-label="Main navigation">
   <button class="active" data-view="home"><span class="ico">⌂</span>Main page</button>
   <button data-view="archive"><span class="ico">⌕</span>Curated card guides <span class="nav-count" id="navCardCount">10</span></button>
-  <button data-view="completearchive"><span class="ico">▤</span>Complete canon library <span class="nav-count">1,010</span></button>
+  <button data-view="completearchive"><span class="ico">▤</span>Complete canon library <span class="nav-count">1,025</span></button>
   <button data-view="peakpresence"><span class="ico">✦</span>Peak presence register <span class="nav-count">25</span></button>
   <button data-view="characters"><span class="ico">♙</span>Characters</button>
   <button data-view="rankings"><span class="ico">♛</span>Rankings & power index</button>
@@ -137,12 +138,12 @@
   <button data-view="vibeshot"><span class="ico">◈</span>Vibeshot</button>
   <button data-view="bookone"><span class="ico">❧</span>Book I: Novel (I–XVIII)</button>
  </nav>
- <div class="side-note"><b>Archive note</b><p>10 curated editorial guides plus the complete 1,010-card canon archive, registered cast, geographic gazetteer, political records, chronicle, 24 manuscript files present on main (01–20 and 23–26); installments 21–22 remain absent from the current tree, and artwork manifests. Editorial scores remain separate from canon.</p></div>
+ <div class="side-note"><b>Archive note</b><p>10 curated editorial guides plus all 1,025 canonical Story Cards, registered cast, geographic gazetteer, political records, Chronicle and separate manuscript indexes. The First and Second Garamov Compacts, restored Domain chronology, Blackthorne Academy and Deep Reach have dedicated connected lore entries. Editorial scores remain separate from canon.</p></div>
  <div class="side-bottom"><button id="backupBtn">Export backup</button><button id="importBtn">Import backup</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
 </aside>
 <main class="main">
 <header class="topbar"><div class="crumb"><b>THE BLACK WARRANT</b> / <span id="crumbCurrent">Main page</span></div><div class="top-actions"><button class="topbtn" id="randomTop">Surprise me ↗</button><button class="topbtn" id="printBtn">Print / PDF</button><button class="topbtn" id="exportCsvBtn">Export CSV</button><button class="topbtn" id="exportBtn">Export JSON</button></div></header>
-<section class="hero"><div class="hero-copy"><div class="eyebrow">Illustrated lore archive · The War of the Crowns</div><h1>THE BLACK<br><em>WARRANT</em></h1><p>Eldar Garamov stands at the centre of the chronicle: sovereign Grand Duke within the Garam Empire, commander of the elite Black Banner, and husband to Aliya Jamiyeva. Around him, Valedorn’s succession crisis and seven rival empires test the price of honour, sovereignty, loyalty, and war.</p><div class="hero-buttons"><button class="btn" data-jump="bookone">Read Book I (18 Chapters + Interlude)</button><button class="btn secondary" data-jump="characters">Meet the characters ↗</button><button class="btn secondary" data-jump="archive">Open the 10 curated guides</button><button class="btn secondary" data-jump="empires">Survey the Seven Empires</button><button class="btn secondary" data-jump="worldmap">Open the World Map ↗</button><button class="btn secondary" data-jump="rankings">Open the power index</button><button class="btn secondary" data-jump="completearchive">Open the complete canon library ↗</button></div></div><div class="crest"><div class="crest-inner"><div class="raven">♜</div><div class="crest-title">The Black Banner</div><div class="crest-sub">Honor without vanity · Loyalty without blindness</div></div></div></section>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">Illustrated lore archive · The War of the Crowns</div><h1>THE BLACK<br><em>WARRANT</em></h1><p>Eldar Garamov stands at the centre of the chronicle: sovereign Grand Duke within the Garam Empire, commander of the elite Black Banner, and husband to Aliya Jamiyeva. Around him, Valedorn’s succession crisis and seven rival empires test the price of honour, sovereignty, loyalty, and war.</p><div class="hero-buttons"><button class="btn" data-jump="bookone">Read Book I (18 Chapters + Interlude)</button><button class="btn secondary" data-jump="characters">Meet the characters ↗</button><button class="btn secondary" data-jump="archive">Open the 10 curated guides</button><button class="btn secondary" data-jump="empires">Survey the Seven Empires</button><button class="btn secondary" data-jump="worldmap">Open the World Map ↗</button><button class="btn secondary" data-jump="rankings">Open the power index</button><button class="btn secondary" data-jump="completearchive">Open the complete canon library ↗</button><button class="btn secondary" data-jump="garamovcodex">Explore the Garamov Codex ↗</button></div></div><div class="crest"><div class="crest-inner"><div class="raven">♜</div><div class="crest-title">The Black Banner</div><div class="crest-sub">Honor without vanity · Loyalty without blindness</div></div></div></section>
 <div class="stats"><div class="stat"><strong id="statCards">10</strong><span>Curated guides</span></div><div class="stat"><strong id="statPeople">—</strong><span>People & companions</span></div><div class="stat"><strong id="statFactions">—</strong><span>Power structures</span></div><div class="stat"><strong id="statPlaces">—</strong><span>Places & assets</span></div><div class="stat"><strong id="statFav">0</strong><span>Saved to watchlist</span></div><div class="stat"><strong id="statCompare">0/3</strong><span>Compare slots</span></div></div>
 <section class="view active" id="home">
  <div class="section-head"><div><div class="eyebrow">01 · Main page</div><h2>Eldar Garamov at the centre of a divided world.</h2></div><p>Eldar is a sovereign ruler and husband as well as a warrior. His domain, marriage, command, and choices shape the wider war; bloodline, law, money, intelligence, and geography shape what happens around him.</p></div>
@@ -259,7 +260,7 @@
  <div class="ca-workspace" id="caWorkspace"><div class="panel">Loading the repository-backed Complete Canon library…</div></div>
 </section>
 <section class="view" id="bookone"><div class="section-head"><div><div class="eyebrow">13 · The Valedorn Chronicle · Book I</div><h2>The Black Warrant: Complete Pre-Game Novel</h2></div><p>Six parts and eighteen chapters from the Fall of Elyrath and the Seven Seals to Dawn Watch on Late Autumn Day 1 (06:00), plus Appendix I &amp; II.</p></div><div class="chips" id="bookOneTabs"><button class="chip active" data-b1tab="novel">Novel (Chapters I–XVIII)</button><button class="chip" data-b1tab="milestones">Milestones &amp; Landmarks</button><button class="chip" data-b1tab="dramatis">Appendix I: Dramatis Personae</button><button class="chip" data-b1tab="gazetteer">Appendix II: Gazetteer &amp; Survey</button></div><div id="bookOneRoot"><div class="panel">Loading The Valedorn Chronicle · Book I…</div></div></section>
-<footer class="footer"><span><strong>The Black Warrant Wiki</strong><br>The War of the Crowns · Standalone lore archive</span><span>1,025 canonical Story Cards · full cast and gazetteer · 22 available manuscript files (01–20 and 23–24) · repository asset manifests<br>Curated editorial guides and rankings remain separate from immutable canon</span></footer>
+<footer class="footer"><span><strong>The Black Warrant Wiki</strong><br>The War of the Crowns · Standalone lore archive</span><span>1,025 canonical Story Cards · full cast and gazetteer · two distinct manuscript tracks with registered companion materials · repository asset manifests<br>Curated editorial guides and rankings remain separate from immutable canon</span></footer>
 <section class="view" id="peakpresence">
  <div class="section-head"><div><div class="eyebrow">Binding world canon · 25 profiles</div><h2>Peak Presence — the human, physical world.</h2></div><p>House Garamov, Eldar, the Black Banner and the named Domain places are described at the requested peak levels. Every adjective is grounded in human conduct, institutions, engineering, architecture, terrain, weather and reputation.</p></div>
  <div class="callout"><strong>Strictly non-supernatural:</strong> no objectively real magic, curses, divine intervention, miracles, undead, immortal beings or supernatural mechanics exist. “Godlike” is a metaphor for the highest human standard; “unbreakable”, “impregnable”, “impenetrable” and “impassable” are reputational or physical descriptions, never literal invulnerability or impossible access.</div>
@@ -1052,10 +1053,11 @@ document.getElementById('caReload').addEventListener('click',()=>{
  Object.keys(cache).forEach(k=>cache[k]=null);state.query={};state.page=0;state.source='all';state.selected=null;activate();
 });
 document.getElementById('caExportCards').addEventListener('click',async()=>{
- if(await loadRepository())download('black-warrant-all-1010-story-cards.json',{core:cache.modules.C.STORY_CARDS,extended:cache.extended});
+ if(await loadRepository())download('black-warrant-all-1025-story-cards.json',{core:cache.modules.C.STORY_CARDS,extended:cache.extended});
 });
 document.getElementById('caExportMaster').addEventListener('click',exportMaster);
 if(document.getElementById('completearchive').classList.contains('active'))activate();
 })();
 </script>
+<script type="module" src="./fandom-lore.js"></script>
 </body></html>
