@@ -554,5 +554,5 @@ test('Second Founding occupation outcomes and Aliya-family rescue are canonicall
   assert.match(rescue.summary,/two existing Black Banner companies/);
   assert.match(rescue.summary,/thirty-six-hour forced march/);
   assert.match(rescue.summary,/neither ransom nor political tribute/);
-  assert.match(rescue.facts.join(' '),/father's name.*first meeting.*remain unresolved/i);
+  assert.match(rescue.facts.join(' '),/Aliya’s father’s name.*first meeting.*remain unresolved/i);
 });
