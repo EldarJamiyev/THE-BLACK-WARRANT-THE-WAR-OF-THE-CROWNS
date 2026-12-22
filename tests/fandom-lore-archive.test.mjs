@@ -118,6 +118,18 @@ test('Academy lore comes from its runtime registry and preserves qualification r
   assert.equal(academy.measures.length, 7);
   assert.equal(academy.facilities.length, 7);
   assert.equal(academy.institution.openingCertifiedSworn, 1000);
+  assert.equal(academy.darian.ageAtCampaignStart, 13);
+  assert.equal(academy.darian.personalInstructorId, 'edran_thalen');
+  assert.equal(academy.darian.academyRecruit, false);
+  assert.equal(academy.darian.blackBannerCandidate, false);
+  assert.equal(academy.darian.blackBannerMember, false);
+  assert.equal(academy.darian.commandAuthority, false);
+  assert.equal(academy.darian.sparringRecord.opponentId, 'garrick_vane');
+  assert.equal(academy.darian.sparringRecord.score, '3–2');
+  assert.match(academy.darian.rogueryBoundary, /Knowledge is not field competence/);
+  assert.equal('hiddenThought' in FANDOM_ARCHIVE_REGISTRIES.deepReach.steward, false);
+  assert.equal('hiddenKnowledge' in FANDOM_ARCHIVE_REGISTRIES.deepReach.steward, false);
+  assert.equal('personality' in academy.headmaster, false);
   assert.equal('hiddenThought' in FANDOM_ARCHIVE_REGISTRIES.deepReach.steward, false);
   assert.equal('hiddenKnowledge' in FANDOM_ARCHIVE_REGISTRIES.deepReach.steward, false);
   assert.equal('personality' in FANDOM_ARCHIVE_REGISTRIES.academy.headmaster, false);
@@ -135,6 +147,11 @@ test('Deep Reach remains a distinct five-stratum underground service', () => {
   assert.equal(deep.steward.name, 'Korvin Varga');
   assert.match(deep.steward.publicStance, /Eldar Garamov/);
   assert.ok(deep.layers.some(x => x.name === 'The Crownless Deep'));
+  assert.match(deep.origin.attribution, /Elyrathi Office of Deep Works/);
+  assert.equal(deep.origin.originalFunctions.length, 4);
+  assert.match(deep.origin.postCollapse, /not supernatural/);
+  assert.match(deep.origin.modernRecovery, /seventeen years/);
+
   assert.equal(deep.steward.publicKnowledge.includes('complete topology'), true);
   assert.equal(Object.hasOwn(deep.steward, 'hiddenThought'), false);
 });
@@ -182,5 +199,8 @@ test('codex CSS is page-scoped and client module does not create campaign state'
   assert.match(js, /gcDeepReachCrossSection/);
   assert.match(js, /publicKnowledge/);
   assert.doesNotMatch(js, /hiddenKnowledge/);
+  assert.match(js, /Darian Garamov — supervised family instruction/);
+  assert.match(js, /Origin, loss and modern recovery/);
+
   assert.doesNotMatch(js, /localStorage|sessionStorage|EngineCore|applyDeepReachOrder|tickDeepReach/);
 });
