@@ -536,7 +536,7 @@ test('Second Founding occupation outcomes and Aliya-family rescue are canonicall
   assert.match(execution.summary,/truce flag/i);
   assert.match(execution.summary,/Frostgate Outer Hall/);
   assert.match(execution.summary,/flagstones/i);
-  assert.match(execution.summary,/Bastian Harrow jointly betrayed safe conduct and ordered Roderan’s public execution/i);
+  assert.match(execution.summary,/Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Roderan’s public execution/i);
   const eliraDeath = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'elira_death_in_custody');
   assert.ok(eliraDeath);
   assert.match(eliraDeath.summary,/remaining Arveth loyalists.*transfer ordered by Bastian Harrow.*resistance agents came close to locating her/i);
