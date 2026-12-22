@@ -22,6 +22,7 @@ import { CHARACTER_LINEAGE_MAP, POLITICAL_ARCHIVE_CARDS } from '../game/politica
 import { getDirectedRelationship } from '../game/living-realm.js';
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
 import { getExpandedCharacterJourney } from '../game/character-journey-weave.js';
+import { buildFamilyTreeModel } from '../game/family-tree.js';
 import {
   CAMPAIGN_EVENT_TEMPLATES,
   evaluateCampaignEventCandidates,
@@ -41,6 +42,8 @@ test('Halvar is a searchable supplemental NPC without changing fixed canonical c
   assert.equal(capabilities.canAutonomousDecide, false);
   assert.equal(CANON_CHARACTERS.some(character => character.id === HALVAR_GARAMOV_ID), false);
   const sim = new GameSimulation({ seed: 20261226 });
+  const halvarFamilyTreeNode = buildFamilyTreeModel(sim.state).lineages.garamov.nodes.find(node => node.id === HALVAR_GARAMOV_ID);
+  assert.equal(halvarFamilyTreeNode?.art, HALVAR_GARAMOV_PORTRAIT, 'family-tree portrait must use Halvar’s one canonical PNG');
   const brain = new CognitiveNPCBrain(sim.state);
   assert.equal(brain.getCharacter(HALVAR_GARAMOV_ID).name, 'Halvar Garamov');
   assert.match(brain.getCharacter(HALVAR_GARAMOV_ID).voice, /clipped northern phrasing/i);
