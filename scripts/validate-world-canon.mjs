@@ -364,6 +364,8 @@ for (const gf of fs.readdirSync("game").filter(f => f.endsWith(".js"))) {
 const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
 if (!Array.isArray(ext548) || ext548.length !== 1015) fail("Expected 1,015 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
 if (CANON_EXTENDED_STORY_CARD_COUNT !== 1015 || CANON_TOTAL_STORY_CARD_COUNT !== 1025) fail("Canonical Story Card count constants must be 1,015 extended and 1,025 total.");
+const secondFoundingEldarCard = ext548.find(card => card.keys === "Eldar Garamov — The Black Warrant, Grand Duke of Garamov");
+if (!secondFoundingEldarCard || !secondFoundingEldarCard.value?.includes("unnamed Bitterglass Custody Warden") || /Kellen Draust/.test(secondFoundingEldarCard.value)) fail("Eldar’s extended Story Card must preserve the unnamed Day-1 Bitterglass Custody Warden identity.");
 const deepReachInitial = createInitialDeepReachState();
 const deepReachCheck = validateDeepReachState(deepReachInitial);
 if (DEEP_REACH_LAYERS.length !== 5 || DEEP_REACH_LAYERS.reduce((sum, layer) => sum + layer.areaEquivalentKm2, 0) !== 91200) fail("Deep Reach must retain five strata totaling exactly 91,200 km² network-equivalent.");
