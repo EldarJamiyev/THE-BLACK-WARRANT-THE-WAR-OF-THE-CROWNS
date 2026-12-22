@@ -100,9 +100,9 @@
       "triangles": 8232,
       "hasUvs": true,
       "nanVertices": 0,
-      "albedoStdDev": 0.4751,
-      "groundedDeltaZ": 0.0016,
-      "fileSizeMB": 1.065,
+      "albedoStdDev": 0.2592,
+      "groundedDeltaZ": 0.0017,
+      "fileSizeMB": 1.484,
       "qaPass": true,
       "qaSheet": "scratch/qa/watch_brazier_heather_8k.png",
       "sourceMaterials": [
