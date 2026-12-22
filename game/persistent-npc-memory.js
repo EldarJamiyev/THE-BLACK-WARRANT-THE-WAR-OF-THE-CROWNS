@@ -19,6 +19,7 @@ export const MAX_PERSISTENT_CAMPAIGN_MEMORIES = 64;
 
 export const PERSISTENT_PRINCIPAL_IDS = Object.freeze([
   'vane_garamov',
+  'corvin_garamov',
   'aliya_jamiyeva',
   'cedric_ravenshield',
   'serella_garamov',
@@ -33,6 +34,17 @@ export const PERSISTENT_PRINCIPAL_IDS = Object.freeze([
 ]);
 
 export const PRINCIPAL_MEMORY_PROFILES = Object.freeze({
+  corvin_garamov: {
+    characterId: 'corvin_garamov', familiarity: 'collateral_house_kin',
+    officeStatus: 'external_collateral_noble_no_office',
+    establishedSphere: ['house_garamov_family_standing','external_diplomacy','frontier_transit_policy','private_audiences'],
+    hardKnowledgeBoundaries: ['age_22_crisis_details_unrecorded','third_party_private_family_history','veiled_court_private_operations','sealed_dynastic_register_entries'],
+    autobiographical: [
+      { id: 'corvin_bio_age22_support', topic: 'family_obligation', summary: 'When Eldar was twenty-two, Eldar set aside a significant personal ambition and advancement opportunity to support Corvin through a serious private crisis. The nature of the crisis remains unspecified and private.', provenance: 'witnessed', sourceActor: 'corvin_garamov', campaignDay: 0, confidence: 'established', disputed: false },
+      { id: 'corvin_bio_sacrifice_dismissed', topic: 'family_obligation', summary: 'Corvin later dismissed Eldar’s sacrifice as an ordinary family obligation requiring no acknowledgement; he rationalizes the help rather than treating it as a personal debt.', provenance: 'witnessed', sourceActor: 'corvin_garamov', campaignDay: 0, confidence: 'established', disputed: false },
+      { id: 'corvin_bio_frontier_proposal', topic: 'frontier_transit_policy', summary: 'Corvin was associated with a private proposal to exchange frontier transit rights for a ten-year verbal truce. Eldar rejected it and removed Corvin from frontier negotiations while preserving his pension and public dignity.', provenance: 'recorded', sourceActor: 'corvin_garamov', campaignDay: 0, confidence: 'established', disputed: false }
+    ]
+  },
   aliya_jamiyeva: {
     characterId: 'aliya_jamiyeva',
     familiarity: 'sovereign_spouse',
