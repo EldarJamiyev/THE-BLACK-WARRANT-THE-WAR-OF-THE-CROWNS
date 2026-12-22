@@ -24,13 +24,27 @@ The perpetrators acted under King Arveth II’s regime and Harrow’s command. K
 
 The Ashen Hearth explains Halvar’s transformation but does not excuse his later treatment of surrendered soldiers, civilian households or parley parties.
 
-## 3. Appearance, health and equipment
+## 3. Prime service, physical condition and combat transformation
 
-Halvar is 186 cm and approximately 88 kg: lean, thick-shouldered and weathered. He has swept-back iron-grey hair, pale grey eyes, a long forked grey-and-rust beard and a jagged scar from the left brow toward the cheekbone, received while escaping the Frostgate execution ground.
+Halvar has one continuous life and one canonical identity. The Prime profile below describes his healthy Frost-Vanguard service from ages thirty-three to thirty-seven, immediately before the Frostgate execution and Ashen Hearth. His age-thirty-seven year ends in those two catastrophes; the Ash-Reaver's condition is the result of the ensuing seventeen winters, not a separate character or an unexplained alternate version.
 
-He lost the ring and little fingers of his left hand to frostbite during the failed Bitterglass rescue at Eldar’s age eighteen. He has a lasting left-leg injury from the same operation, chronic smoke-damaged lungs, a cold-weather cough and joint stiffness that worsens in severe cold. These limitations are real: he cannot sustain a prolonged heavy-armour melee or recover from injury without cost.
+| Attribute | Prime Halvar — ages 33–37, before the break | Campaign Day 1 — age 54 |
+|---|---|---|
+| Height and mass | 186 cm; approximately 96 kg. Broad-shouldered, dense winter-conditioned muscle. | 186 cm; approximately 88 kg. Gaunt, sinewy and hollowed by irregular rations and prolonged cold exposure. |
+| Hands and grip | All ten fingers intact; full two-handed axe and shield use, and full draw-weight with heavy horn-and-yew war bows. | Missing the left ring and little fingers after frostbite during the Bitterglass Outer Sluice retreat. Third-degree palm scars from digging barehanded through the burning Ashen Hearth cellar. Uses a custom-strapped leather grip for bow or shield work. |
+| Lungs and stamina | Unblemished lung capacity; could sprint through deep snow, climb ridges quickly and sustain prolonged field engagements. | Permanent pine-smoke lung damage from the Ashen Hearth recovery. Wheezes in sub-zero air and cannot sustain prolonged heavy-armour brawls. |
+| Face and body scars | Weather-tanned, clear-eyed features with minor training marks; no major combat scar. | Jagged vertical scar from the right brow down the cheek, caused by a hooked halberd during the Arveth II execution detail's Frostgate assault; a lance graze across the ribs from Rime-Hollow Gulch; soot-shadowed, sleepless eyes and severe palm scarring. |
+| Combat mastery | 89/100; peak Frost-Vanguard duelist, mounted skirmisher and heavy-bow marksman. | 84/100; slower in straight footwork and limited by his left hand, but dangerous with a dirk, seax and axe at close range. |
+| Physical attributes | Strength 88; speed 86; endurance 92. | Strength 80; speed 76; endurance 78. Age, lost fingers, lung scarring and old wounds impose real limits. |
+| Fieldcraft | 90; tactical ambush 84. Skilled at guiding columns through blizzards and intercepting border raiders. | Fieldcraft 94; tactical ambush 90. Seventeen hunted winters sharpened his ability to vanish in whiteouts, read wagon ruts and strike from a chosen position. |
+| Honour and mercy | Honour 84; mercy 72. Respected truce flags, sworn oaths, prisoners and the protection of northern civilians. | Honour 18; mercy 5. Treats truce flags as potential traps and accepts cruelty against people he considers complicit. |
+| Cynicism and cruelty | Cynicism 28; cruelty 15. Trusted the Crown's compact and served within Frost-Vanguard discipline. | Cynicism 95; cruelty 88. Uses cold, fire, fear and deprivation deliberately; his vengeance has harmed people beyond his intended targets. |
+| Allegiance | Decorated Frost-Vanguard Scout-Captain serving under Lord Marshal Roderan; loyal to Roderan, House Garamov and lawful northern service. | Wanted outlaw commander of the Unpardoned, fifteen riders, operating outside the Domain. King Rovan III's authorities seek him; Eldar's express writ is required for Domain entry. Bound by a personal blood-oath against Bastian Harrow. |
+| Core motive | Duty and family: protect his wife, two children, his brother Roderan and the northern frontier. | Unfinished reckoning and protective distance: pursue Harrow and the unnamed Bitterglass Custody Warden in Rimegard while keeping his crimes away from Eldar, Serella and Toğrul. |
 
-His black wolf-pelt mantle, blackened iron clasps, salt-stained boiled leather, mail and dark wool are functional winter clothing. His field weapons are a short curved hunting bow, a bearded axe and a broad-bladed seax. No weapon grants supernatural abilities or exceptional strength.
+The age-thirty-seven transition is specific: Halvar fails to reach Roderan at Frostgate; weeks later, while away on reconnaissance, he loses Ragna, Tovin and Eydis in the Ashen Hearth. His barehanded recovery attempt scars his palms and permanently damages his lungs. The later Bitterglass retreat costs him two fingers and leaves a lasting left-leg injury. Rime-Hollow Gulch adds the lance graze across his ribs. These injuries reduce his physical ceiling; they do not erase his fieldcraft or make him incapable of sound judgement.
+
+His practical winter clothing remains the black wolf-pelt mantle, blackened iron clasps, salt-stained boiled leather, mail and dark wool. His field weapons are a short curved hunting bow, a bearded axe and a broad-bladed seax/dirk. The leather grip is an adaptation for his injured left hand, not a device that restores his lost fingers.
 
 ## 4. Mind, temperament and combat doctrine
 
