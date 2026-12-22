@@ -270,6 +270,11 @@ function renderPage() {
         <p>Binding canon is distinguished from supplementary, undated pre-campaign story cycles. A manuscript scene does not create a new campaign memory, office, settlement, force total or resolved outcome unless its controlling source explicitly establishes it.</p>
       </aside>
     </div>
+    <div class="fandom-lore-jumps" aria-label="Related archive sections">
+      <button type="button" data-lore-go="worldmap">Open the World Atlas ↗</button>
+      <button type="button" data-lore-go="bookone">Read Book I ↗</button>
+      <button type="button" data-lore-go="completearchive">Browse Complete Canon ↗</button>
+    </div>
     <div class="fandom-lore-stats" aria-label="Archive scope">
       <div class="fandom-lore-stat"><strong>${FANDOM_LORE_DOSSIERS.length}</strong><span>Source-linked lore dossiers</span></div>
       <div class="fandom-lore-stat"><strong>2</strong><span>Separate narrative tracks</span></div>
@@ -337,6 +342,12 @@ function renderPage() {
   root.querySelector("#fandomManuscriptSearch")?.addEventListener("input", (event) => {
     manuscriptQuery = event.currentTarget.value;
     renderManuscripts();
+  });
+  root.querySelectorAll("[data-lore-go]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const destination = button.dataset.loreGo;
+      document.querySelector(`[data-view="${destination}"]`)?.click();
+    });
   });
 
   // Populate the complete tree on first visit. The button remains available
