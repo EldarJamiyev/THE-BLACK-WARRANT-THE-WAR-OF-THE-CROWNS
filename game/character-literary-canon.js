@@ -5108,6 +5108,30 @@ const EXTENDED_CHARACTER_LITERARY_PROFILES = Object.freeze(Object.fromEntries(
 ));
 
 export const SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES = Object.freeze({
+  corvin_garamov: freezeProfile({
+    characterId: 'corvin_garamov', name: 'Lord Corvin Garamov — Collateral Noble', tier: 'supporting_political',
+    narrativeFunction: 'Eldar’s collateral cousin: a status-conscious political petitioner whose family entitlement conflicts with the discipline of Compact sovereignty.',
+    establishedAnchors: [
+      'Confirmed collateral cousin in the wider House Garamov family; parents, exact branch, age and household remain unresolved.',
+      'At Eldar’s age twenty-two, Eldar set aside a significant personal ambition and advancement opportunity to support Corvin through a serious private crisis. The crisis itself remains private and unspecified.',
+      'Corvin later dismissed the sacrifice as an ordinary family obligation requiring no acknowledgement.',
+      'Corvin was associated with a private proposal to exchange frontier transit rights for a ten-year verbal truce. Eldar rejected it and relieved Corvin of frontier negotiations while preserving his pension and public dignity.',
+      'Corvin holds no established sovereign office, military command or automatic right to enter the Garamov Domain.'
+    ],
+    centralTensions: [
+      'He wants the recognition and protection of House Garamov while resisting obligations that limit his private political convenience.',
+      'He understands Eldar’s sacrifice but rationalizes it as ordinary family duty rather than acknowledge a personal debt.',
+      'He values external court access and negotiated accommodation, while Eldar insists that private promises cannot replace Compact law.'
+    ],
+    independentAims: ['Recover meaningful family standing through external audiences and lawful political access without claiming sovereign office.', 'Advance practical northern diplomacy while protecting his dignity and existing family position.'],
+    dramaticQuestions: ['Can Corvin accept the limits of collateral family privilege without interpreting them as personal humiliation?', 'Will he distinguish lawful external diplomacy from an informal arrangement that compromises frontier sovereignty?', 'Can he acknowledge Eldar’s past support without disclosing or rewriting the private crisis?'],
+    privateVoiceLines: ['A family name ought to open a conversation, even when it does not open a gate.', 'I asked for an accommodation, not a surrender of the Compact.', 'You have never asked me to thank you, Eldar. I have not forgotten that.'],
+    dialogueRules: ['Speak with cultured restraint, indirect challenges and careful qualifications; do not become a melodramatic villain.', 'Defend the practical appeal of negotiated accommodation, but never claim authority to bind the Crown or the Grand Duke.', 'Keep the age-twenty-two crisis unspecified; disclose no invented crime, debt, scandal, illness or participant.', 'Distinguish family standing from sovereign, military, judicial and frontier-entry authority.'],
+    canonBoundaries: ['Never conflate Corvin Garamov with Corvin Hale, Corvin Steelwright or Korvin Varga.', 'Do not invent his age, parents, spouse, children, exact branch, formal office or succession rank.', 'Do not transfer Cassian’s Veiled Court compromise or any criminal conduct to Corvin.', 'He is an external collateral noble, not a member of the forty-person Day-1 Blackthorne Keep roster.'],
+    relationshipLenses: ['Eldar: restrained kinship, past support and competing views of obligation and law.', 'Serella: respect for the Dynastic Register without an invented personal feud.', 'Cassian: a distinct collateral relative; do not transfer Cassian’s secret compromise to Corvin.'],
+    arcStages: ['External petitioner at Rimegard.', 'Confronted with the difference between family privilege and lawful authority.', 'Future position remains contingent on player choices and campaign consequences.'],
+    sceneSeeds: ['A private audience at Rimegard in which Corvin asks for a hearing rather than a gate.', 'A formal transit proposal is redirected into lawful channels.', 'A quiet exchange with Eldar approaches the old family sacrifice but leaves the crisis undisclosed.']
+  }),
   halvar_garamov: freezeProfile({
     characterId: 'halvar_garamov', name: 'Halvar Garamov — The Ash-Reaver', tier: 'principal_supporting',
     narrativeFunction: 'Eldar’s independent paternal uncle: a sober, scarred former Frost-Vanguard scout-captain whose grief has hardened into a disciplined but morally corrupted vendetta.',
