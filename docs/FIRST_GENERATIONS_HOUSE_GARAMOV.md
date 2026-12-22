@@ -6,7 +6,7 @@
 
 Maelor Garamov was a bonded mountain labourer who organized a defensive rising during the War of the Broken Passes. The people remember him as **The Chain-Breaker**; the constitutional archive also remembers **The Measure-Keeper**, for his insistence that stores, requisitions and public duties be measured and recorded.
 
-Maelor negotiated the First Garamov Compact with First Speaker Ysara Venn of the Seven Hearths and Crown plenipotentiary Lord Chancellor Odran Vaust. The three institutional seals—House Garamov, the Seven Hearths and the Crown of Garam—created a reciprocal, bounded self-governing jurisdiction. The Compact was not a royal gift or an unlimited personal grant.
+Maelor negotiated the First Garamov Compact with First Speaker Ysara Venn of the Seven Hearths and Crown plenipotentiary Lord Chancellor Odran Vaust. The three institutional seals—House Garamov, the Seven Hearths and the Crown of Garam—created a reciprocal, bounded self-governing jurisdiction. The Compact was not a royal gift or an unlimited personal grant. Maelor also commissioned the original Great Garamov Survey, establishing an 18,240 km² outline through 121 principal pillars and 387 subsidiary cairns.
 
 ## 2. First Vacancy and the surviving House
 
@@ -26,7 +26,7 @@ The First Compact Scroll survived as a contested legal relic. Its full custody c
 
 Blackthorne Keep was a Crown-held military garrison when Roderan Garamov served as Lord Marshal of the Frost-Vanguard. It was not then the sovereign seat of an uninterrupted Garamov state. The Keep became the seat of the restored Domain after Eldar and allied mountain communities retook it when Eldar was twenty.
 
-The physical geography and communities endured through the occupation. The modern survey and legal boundary were authenticated during the restoration; the current 18,240 km² Domain, 565 km frontier, 121 pillars, 387 cairns and 31 watch stations must not be projected into Maelor’s era.
+The physical geography and communities endured through the occupation, but the Crown’s control broke self-government in practice. During Eldar’s restoration, surviving copies and physical markers from Maelor’s original Great Garamov Survey were remeasured, reconciled and reauthenticated. The original survey established the 18,240 km² outline, 121 principal pillars and 387 subsidiary cairns; the restored Domain’s 565 km frontier condition, current population and 31 watch stations describe the later administration. Reauthentication does not imply continuous sovereign control through the occupation.
 
 ## 5. Roderan, Elira and the common-born family
 
