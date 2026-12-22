@@ -47,6 +47,7 @@ import {
   validateSiegePreconditions,
   evaluatePeaceSettlement
 } from './territorial-engine.js';
+import { computeL5LogisticsMetrics } from './l5-settlement-renderer.js';
 
 export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}) {
   const isSovereignSeatView = options?.viewMode === 'sovereign_seat' && settlement.id === 'blackthorne_keep';
@@ -193,12 +194,13 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
       </div>
     `;
   } else if (activeTab === 'living_grounds' && supportsL5Grounds) {
+    const l5Metrics = computeL5LogisticsMetrics(sim, settlement.id);
     tabBody = `
       <div class="l5-grounds-shell" data-testid="l5-living-settlement-shell" data-l5-settlement="${esc(settlement.id)}">
         <div class="l5-grounds-toolbar">
           <div>
             <strong style="color:var(--gold-bright);font-family:var(--font-display);font-size:14px">${esc(settlement.name)} — L5 Living Grounds (Pure-2D)</strong>
-            <small style="display:block;color:var(--ink-muted);font-size:11px">Real scheduled figures (${presence.totalPresentCount} present) · Live grain (${Math.round(eco.grainStoresT || 0).toLocaleString()} t) &amp; Banner (${bb.mobilizedStrength || 200} active / ${(bb.totalSworn || 1000).toLocaleString()} sworn) · Click NPC to Parley · Click +N ward badge to inspect full ward</small>
+            <small style="display:block;color:var(--ink-muted);font-size:11px">Real scheduled figures (${presence.totalPresentCount} present) · ${esc(l5Metrics.toolbarSummary)} · Click NPC to Parley · Click +N ward badge to inspect full ward</small>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
             <span class="l5-fps-pill tabular" id="l5PerfBadge">Pure-2D Living Grounds</span>
@@ -213,8 +215,8 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           <div id="l5HoverHud" class="l5-hover-hud" aria-live="polite"></div>
         </div>
         <div class="l5-legend-strip">
-          <span><strong>Live Logistics:</strong> Grain Wagons ${Math.max(1, Math.min(8, Math.round((eco.grainStoresT || 1900) / 320)))} · Active Patrols ${Math.max(2, Math.min(12, Math.round((bb.mobilizedStrength || 200) / 60)))} · Condition: ${esc(condition?.label || 'Steady')}</span>
-          <span><strong>Controls:</strong> Click NPC → Parley · Click District → Jump Tab · WASD / Click Ground → Walk Eldar</span>
+          <span><strong>Live Logistics:</strong> ${esc(l5Metrics.logisticsLabel)} · Condition: ${esc(condition?.label || l5Metrics.conditionLabel)}</span>
+          <span><strong>Controls:</strong> Click NPC → ${l5Metrics.isPlayerHere ? 'Parley' : 'Send Dispatch'} · ${l5Metrics.isPlayerHere ? 'Double-Click District → Open Tab · WASD / Click Ground → Walk Eldar' : 'Click District → Open Tab (Regency Observation)'}</span>
         </div>
       </div>
     `;
@@ -231,7 +233,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
         <div class="artisan-vellum-sheet artisan-seat-scroll">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
             <p style="margin:0;font-size:13px;line-height:1.5">${esc(settlement.description)}</p>
-            <button type="button" class="cmd-btn" style="padding:4px 8px;font-size:11px;flex-shrink:0" data-action="read-text" data-label="${esc(settlement.name)}" data-read-text="${esc(`${settlement.name}, ${settlement.kind} of ${pol.name}. Population ${settlement.population.toLocaleString()}, Garrison ${settlement.garrison.toLocaleString()}. ${settlement.description}`)}">🔊 Read</button>
+            <button type="button" class="cmd-btn" style="padding:4px 8px;font-size:11px;flex-shrink:0" data-action="read-text" data-label="${esc(settlement.name)}" data-read-text="${esc(`${settlement.name}, ${settlement.kind} of ${pol.name}. Population ${settlement.population.toLocaleString()}, Garrison ${(territorialStatus?.garrisonStrength ?? settlement.garrison).toLocaleString()}. ${settlement.description}`)}">🔊 Read</button>
           </div>
         </div>
         ${(() => {
@@ -336,7 +338,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           : `<button type="button" class="cmd-btn gold" data-action="march-here" data-id="${settlement.id}">Order Eldar to March Here</button>`}
         <button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="history">History &amp; Story Cards (${locDossier?.matchedCards?.length || 0})</button>
         ${settlement.id === 'blackthorne_keep'
-          ? '<button type="button" class="cmd-btn" data-action="visit-rose-garden">Visit Aliya\'s Rose Garden</button><button type="button" class="cmd-btn" data-action="open-parley" data-id="vane_garamov" data-bw-id="btn-visit-vane">Counsel with Grandfather Vane Garamov</button>'
+          ? `<button type="button" class="cmd-btn" data-action="visit-rose-garden" ${isPlayerHere ? '' : 'disabled'} title="${isPlayerHere ? 'Walk the winter conservatory with Lady Aliya' : "Requires Eldar's physical presence at Blackthorne Keep"}">${isPlayerHere ? "Visit Aliya's Rose Garden" : "Rose Garden (Physical Presence Required)"}</button><button type="button" class="cmd-btn" data-action="open-parley" data-id="vane_garamov" data-bw-id="btn-visit-vane">${isPlayerHere ? 'Counsel with Grandfather Vane Garamov' : 'Send Sealed Letter to Vane Garamov'}</button>`
           : ''}
       </div>
     `;
@@ -390,10 +392,11 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
       <div class="kv-row"><span>Live Settlement Garrison</span><strong>${(terr?.garrisonStrength ?? settlement.garrison ?? 0).toLocaleString()} / ${(terr?.garrisonMax ?? settlement.garrison ?? 0).toLocaleString()} troops</strong></div>
       ${isDomainControlled ? `
         <div class="kv-row"><span>Black Banner Active Strength</span><strong>${bb.mobilizedStrength} / ${bb.totalSworn} (200 central cadre)</strong></div>
+        ${!isPlayerHere && settlement.id === 'blackthorne_keep' ? `<p style="font-size:11.5px;color:var(--gold);margin:4px 0 8px">Eldar is on campaign (${esc(playerLocNode?.name || playerLocId)}) — muster horns dispatch via ${courierSpeed} km/day Regency Courier (~${courierEtaDays}d ETA).</p>` : ''}
         <div class="action-row">
-          <button type="button" class="cmd-btn gold" data-action="muster-banner" data-tier="24h">Sound 24h Horn (420)</button>
-          <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="72h">72h Muster (650)</button>
-          <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="7d">7-Day Full Muster (800)</button>
+          <button type="button" class="cmd-btn gold" data-action="muster-banner" data-tier="24h">Sound 24h Horn (420)${!isPlayerHere && settlement.id === 'blackthorne_keep' ? ' · Courier' : ''}</button>
+          <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="72h">72h Muster (650)${!isPlayerHere && settlement.id === 'blackthorne_keep' ? ' · Courier' : ''}</button>
+          <button type="button" class="cmd-btn" data-action="muster-banner" data-tier="7d">7-Day Full Muster (800)${!isPlayerHere && settlement.id === 'blackthorne_keep' ? ' · Courier' : ''}</button>
         </div>
       ` : `
         <p style="font-size:12px;color:var(--ink-muted)">Black Banner mustering is restricted to settlements under Garamov Domain control. This fortress answers to <strong>${esc(terr?.controllerName || 'foreign command')}</strong>.</p>
@@ -481,16 +484,32 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
 
   return `
     <div class="settlement-hub artisan-settlement-hub artisan-oak-frame ${isSovereignSeatView ? 'is-sovereign-seat-fullscreen' : ''}" role="${isSovereignSeatView ? 'region' : 'dialog'}" aria-label="${esc(settlement.name)}" data-testid="${isSovereignSeatView ? 'sovereign-seat-shell' : 'artisan-settlement-hub'}">
-      ${isSovereignSeatView && !isPlayerHere ? `
+      ${isSovereignSeatView && !isPlayerHere ? (() => {
+        const pendingCouriers = Array.isArray(sim.state?.logistics?.regencyCourierQueue)
+          ? sim.state.logistics.regencyCourierQueue
+          : [];
+        return `
         <div class="seat-remote-regency-banner" data-testid="seat-remote-regency-banner">
           <div>
-            <strong>Permanent Sovereign Seat · Civil Regency Active</strong> — Eldar's company is physically stationed at <em>${esc(playerLocNode?.name || playerLocId)}</em> (Courier ETA: ~${courierEtaDays}d at ${courierSpeed} km/day). First Civil Regent Aliya Jamiyeva &amp; Castellan Master Garran Holt govern Blackthorne Keep in your absence.
+            <strong>Permanent Sovereign Seat · Civil Regency Active</strong> — Eldar's company is physically stationed at <em>${esc(playerLocNode?.name || playerLocId)}</em> (Courier ETA: ~${courierEtaDays}d at ${courierSpeed} km/day). Personal Keep actions require Eldar's return; muster, reserve, iron, and construction orders dispatch by sealed rider.
+            ${pendingCouriers.length ? `
+              <div class="seat-courier-queue-list" data-testid="seat-courier-queue-list" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+                <span style="font-size:11px;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.06em">Riders En Route (${pendingCouriers.length}):</span>
+                ${pendingCouriers.map(item => `
+                  <span style="display:inline-flex;align-items:center;gap:5px;padding:2px 7px;background:rgba(18,14,10,0.85);border:1px solid rgba(212,179,110,0.38);border-radius:4px;font-size:11px">
+                    <span>✉ ${esc(item.label)} · ${Math.max(1, Math.ceil((item.remainingHours || 1) / 24))}d (${item.remainingHours}h)</span>
+                    <button type="button" class="cmd-btn" style="padding:1px 5px;font-size:10px" data-action="cancel-regency-courier" data-id="${esc(item.id)}" title="Recall courier before arrival">✕</button>
+                  </span>
+                `).join('')}
+              </div>
+            ` : ''}
           </div>
           <div class="seat-remote-regency-actions">
             <button type="button" class="cmd-btn gold" style="padding:4px 10px;font-size:11.5px" data-action="march-to-node" data-node="blackthorne_keep" data-testid="btn-seat-march-home">⚑ Order March Home</button>
           </div>
         </div>
-      ` : ''}
+        `;
+      })() : ''}
       <div class="artisan-hub-topbar">
         <div class="artisan-hub-stats">
           <span><small>DAY ${dayNum}</small><strong>${esc(seasonName)}</strong></span>
@@ -506,7 +525,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           </div>
         </div>
         <div class="artisan-hub-stats right">
-          <span><small>GARRISON</small><strong class="tabular">${settlement.garrison.toLocaleString()}</strong></span>
+          <span><small>GARRISON</small><strong class="tabular" data-testid="hub-topbar-garrison">${Math.round(territorialStatus?.garrisonStrength ?? settlement.garrison ?? 0).toLocaleString()}</strong></span>
           <span><small>ELECTORS</small><strong class="tabular">${electorsCount} / 7</strong></span>
           ${isSovereignSeatView
             ? `<span><small>PRESENCE</small><strong>${isPlayerHere ? 'Eldar in Residence' : 'Regency Active'}</strong></span>`

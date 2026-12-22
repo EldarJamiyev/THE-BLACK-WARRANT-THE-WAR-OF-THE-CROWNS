@@ -80,6 +80,22 @@ export function recordTimelapseKeyframe(state, turningPoint = null, captionOverr
     liveOccupationsCount + concludedCessionsCount
   );
 
+  const ownerOverrides = {};
+  const occupierOverrides = {};
+  if (lrSeats && typeof lrSeats === 'object') {
+    for (const s of CANON_SETTLEMENTS) {
+      const st = lrSeats[s.id];
+      if (!st) continue;
+      if (st.ownerPolityId && st.ownerPolityId !== s.polityId) {
+        ownerOverrides[s.id] = st.ownerPolityId;
+      }
+      const occPol = st.occupation?.occupierPolityId || null;
+      if (occPol && occPol !== (st.ownerPolityId || s.polityId)) {
+        occupierOverrides[s.id] = occPol;
+      }
+    }
+  }
+
   const kf = {
     day,
     season,
@@ -89,6 +105,8 @@ export function recordTimelapseKeyframe(state, turningPoint = null, captionOverr
     electorVotes,
     playerLocId
   };
+  if (Object.keys(ownerOverrides).length > 0) kf.ownerOverrides = ownerOverrides;
+  if (Object.keys(occupierOverrides).length > 0) kf.occupierOverrides = occupierOverrides;
   if (controlledHoldings !== 14 || turningPoint) kf.controlledHoldings = controlledHoldings;
   if (activeWars > 0) kf.activeWars = activeWars;
   if (territorialTransfers > 0) kf.territorialTransfers = territorialTransfers;
@@ -148,16 +166,27 @@ export function renderTimelapseCanvasFrame(ctx, width, height, keyframes = [], f
     ctx.fillRect(padX - 5, padTop - 5, drawW + 10, drawH * 0.55);
   }
 
-  // Settlement anchor dots colored by polity
+  // Settlement anchor dots colored by live historical polity ownership (+ occupation ring)
   const polColors = new Map(POLITIES.map(p => [p.id, p.color || '#9a8f7a']));
+  const ownerMap = active.ownerOverrides || {};
+  const occMap = active.occupierOverrides || {};
   for (const s of CANON_SETTLEMENTS) {
     const sx = toX(s.x);
     const sy = toY(s.y);
-    ctx.fillStyle = polColors.get(s.polityId) || '#9a8f7a';
+    const liveOwnerId = ownerMap[s.id] || s.polityId;
+    const occPolId = occMap[s.id] || null;
+    ctx.fillStyle = polColors.get(liveOwnerId) || '#9a8f7a';
     const r = s.tier === 'capital' || s.id === 'blackthorne_keep' ? 3.2 : 1.7;
     ctx.beginPath();
     ctx.arc(sx, sy, r, 0, Math.PI * 2);
     ctx.fill();
+    if (occPolId) {
+      ctx.strokeStyle = polColors.get(occPolId) || '#e26064';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(sx, sy, r + 1.8, 0, Math.PI * 2);
+      ctx.stroke();
+    }
   }
 
   // Draw historical campaign trail up to active frameIndex

@@ -1144,20 +1144,23 @@ export class TerrainChunkBaker {
     if (lens === 'electors') {
       const electors = sim?.state?.politics?.electors || [];
       if (pid === 'garamov_domain') return [208, 168, 72];
-      const seatMatches = canonSet ? electors.filter(e => e.seat === canonSet.id) : [];
-      const elMap = { veyrmark: 'veyrmark_elector', lumenhold: 'church_first_light', valedorn: 'western_houses', ordel: 'goldmere_elector', marcher: 'northern_marches', garam: 'ironvale_elector' };
-      const matchEl = seatMatches[0] || electors.find(e => e.id === elMap[pid]);
-      if (seatMatches.length > 0) {
-        const anyEldar = seatMatches.some(e => e.leaning === 'eldar_garamov' || e.backing === 'eldar' || Number(e.eldarSupport || 0) >= 65);
-        const anyRival = seatMatches.some(e => e.leaning && e.leaning !== 'undecided' && e.leaning !== 'eldar_garamov');
+      const seatMatches = canonSet
+        ? electors.filter(e => (e.seatId || e.seat) === canonSet.id)
+        : [];
+      const polityMatches = electors.filter(e => {
+        if (e.polityId === pid) return true;
+        const seatId = e.seatId || e.seat;
+        if (!seatId) return false;
+        const seatOwner = lr?.settlementStates?.[seatId]?.ownerPolityId
+          || CANON_SETTLEMENTS.find(s => s.id === seatId)?.polityId;
+        return seatOwner === pid;
+      });
+      const activeMatches = seatMatches.length > 0 ? seatMatches : polityMatches;
+      if (activeMatches.length > 0) {
+        const anyEldar = activeMatches.some(e => e.leaning === 'eldar_garamov' || e.backing === 'eldar' || Number(e.eldarSupport || 0) >= 65);
+        const anyRival = activeMatches.some(e => e.leaning && e.leaning !== 'undecided' && e.leaning !== 'eldar_garamov');
         if (anyEldar) return [208, 168, 72];
         return anyRival ? [176, 72, 68] : [156, 136, 86];
-      }
-      if (matchEl) {
-        if (matchEl.leaning === 'eldar_garamov' || matchEl.backing === 'eldar' || Number(matchEl.eldarSupport || 0) >= 65) {
-          return [208, 168, 72];
-        }
-        return matchEl.leaning && matchEl.leaning !== 'undecided' ? [172, 74, 72] : [144, 126, 86];
       }
       if (ELECTOR_POLITY_IDS.has(pid)) {
         return [144, 126, 86];
@@ -1183,21 +1186,7 @@ export class TerrainChunkBaker {
       }
       return TRADE_HUB_POLITY_IDS.has(pid) ? [172, 138, 68] : [48, 58, 72];
     }
-    if (lens === 'fog_of_war') {
-      const ctrlIdx = occIdx >= 0 ? occIdx : pIdx;
-      const ctrlId = (POLITIES[ctrlIdx] || pol).id;
-      if (ctrlId === 'garamov_domain') return getPolityRGBByIndex(pIdx);
-      const sources = this.getCachedVisionSources(sim);
-      const lx = locX[locId];
-      const ly = locY[locId];
-      for (let i = 0; i < sources.length; i++) {
-        const src = sources[i];
-        const dx = lx - src.x;
-        const dy = ly - src.y;
-        if (dx * dx + dy * dy <= src.rSq) return getPolityRGBByIndex(pIdx);
-      }
-      return [16, 20, 28];
-    }
+    // Note: fog_of_war intentionally uses the political base layer + map-renderer.js's lightweight epistemic veil compositor.
     return getPolityRGBByIndex(pIdx);
   }
 

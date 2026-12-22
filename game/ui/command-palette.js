@@ -10,6 +10,7 @@ import { MASTERY_MATRIX_1000 } from '../skill-matrix.js';
 import { storyCardBridge } from '../story-card-bridge.js';
 import { SOUNDTRACK_ALL, audio } from '../audio.js';
 import { esc } from '../ui-chrome.js';
+import { selectTerritorialStatus } from '../territorial-engine.js';
 
 const SOVEREIGN_COMMANDS = [
   { id: 'cmd_center_eldar', label: 'Center Map on Eldar & Keep', meta: 'Camera · Blackthorne Keep / Party', action: 'center-capital' },
@@ -69,15 +70,20 @@ export function queryCommandPalette(sim, rawQuery = '', { limit = 14 } = {}) {
       if (!n?.name) continue;
       const isGen = n.isCanonical === false || Boolean(n.isGenerated);
       if (!q && isGen) continue;
-      const pid = n.polityId || n.polity || '';
-      if (!q || n.name.toLowerCase().includes(q) || String(n.id).toLowerCase().includes(q) || String(pid).toLowerCase().includes(q)) {
-        const polityName = getPolityName(pid);
+      const terr = sim?.state ? selectTerritorialStatus(sim.state, n.id, sim.graph) : null;
+      const pid = terr?.legalOwnerId || n.polityId || n.polity || '';
+      const occId = terr?.isOccupied ? terr.occupierId : null;
+      const polityName = terr?.legalOwnerName || getPolityName(pid);
+      const occName = occId ? (terr?.occupierName || getPolityName(occId)) : '';
+      const hay = `${n.name} ${n.id} ${pid} ${polityName} ${occId || ''} ${occName}`.toLowerCase();
+      if (!q || hay.includes(q)) {
+        const occTag = occName ? ` · Occupied by ${occName}` : '';
         results.push({
           kind: 'location',
           kindLabel: isGen ? 'Region Site' : 'Settlement',
           id: `loc_${n.id}`,
           label: n.name,
-          meta: `${polityName} · ${n.tier || n.kind || 'Holding'}`,
+          meta: `${polityName}${occTag} · ${n.tier || n.kind || 'Holding'}`,
           action: 'focus-location',
           target: n.id
         });

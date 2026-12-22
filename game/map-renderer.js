@@ -2945,6 +2945,212 @@ export class WorldMapRenderer {
       ctx.restore();
     }
 
+    if (this.lens === 'electors' && this.sim?.state?.politics?.electors) {
+      const electors = this.sim.state.politics.electors;
+      ctx.save();
+      for (const el of electors) {
+        const seatId = el.seatId || el.seat;
+        const seat = (seatId && this.sim.graph?.getNode?.(seatId))
+          || CANON_SETTLEMENTS.find(s => s.id === seatId);
+        if (!seat) continue;
+        if (seat.x < minWX - 120 || seat.x > maxWX + 120 || seat.y < minWY - 120 || seat.y > maxWY + 120) continue;
+        const sup = Math.max(0, Math.min(100, Math.round(Number(el.eldarSupport ?? 50))));
+        const isEldar = el.leaning === 'eldar_garamov' || el.backing === 'eldar' || sup >= 65;
+        const isRival = !isEldar && el.leaning && el.leaning !== 'undecided';
+        const r = 15 / Math.sqrt(Math.max(0.22, this.scale));
+        const cy = seat.y - r * 1.15;
+        ctx.fillStyle = isEldar ? 'rgba(184, 144, 52, 0.94)' : (isRival ? 'rgba(156, 48, 48, 0.92)' : 'rgba(64, 58, 48, 0.92)');
+        ctx.strokeStyle = isEldar ? '#fce7a8' : (isRival ? '#f4b0a8' : '#d4b36e');
+        ctx.lineWidth = 1.8 / this.scale;
+        ctx.beginPath();
+        ctx.arc(seat.x, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Radial Eldar support arc
+        ctx.strokeStyle = '#fae196';
+        ctx.lineWidth = 2.6 / this.scale;
+        ctx.beginPath();
+        ctx.arc(seat.x, cy, r + 3 / this.scale, -Math.PI * 0.5, -Math.PI * 0.5 + (Math.PI * 2) * (sup / 100));
+        ctx.stroke();
+        ctx.fillStyle = '#fff9eb';
+        ctx.font = `700 ${Math.max(8, Math.round(9.5 / Math.sqrt(Math.max(0.22, this.scale))))}px Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${sup}%`, seat.x, cy);
+      }
+      ctx.restore();
+    }
+
+    if (this.lens === 'claims_dejure' && this.sim?.state?.livingRealm?.settlementStates) {
+      const states = this.sim.state.livingRealm.settlementStates;
+      const electors = this.sim.state.politics?.electors || [];
+      const electorSeats = new Set(electors.map(e => e.seatId || e.seat).filter(Boolean));
+      ctx.save();
+      for (const s of CANON_SETTLEMENTS) {
+        if (s.x < minWX - 100 || s.x > maxWX + 100 || s.y < minWY - 100 || s.y > maxWY + 100) continue;
+        const st = states[s.id];
+        const claims = Array.isArray(st?.claims) ? st.claims : [];
+        const isElectorSeat = electorSeats.has(s.id);
+        if (!claims.length && !isElectorSeat) continue;
+        const hasPlayerClaim = claims.includes('garamov_domain');
+        const r = 14 / Math.sqrt(Math.max(0.22, this.scale));
+        ctx.strokeStyle = hasPlayerClaim ? '#f5d478' : (isElectorSeat ? '#c69bf0' : '#e07d5a');
+        ctx.lineWidth = 2.0 / this.scale;
+        ctx.setLineDash([5 / this.scale, 4 / this.scale]);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (claims.length > 0 && tier >= 2) {
+          const bw = 22 / Math.sqrt(Math.max(0.22, this.scale));
+          const bh = 13 / Math.sqrt(Math.max(0.22, this.scale));
+          ctx.fillStyle = hasPlayerClaim ? 'rgba(92, 68, 22, 0.94)' : 'rgba(84, 34, 28, 0.92)';
+          ctx.fillRect(s.x - bw * 0.5, s.y - r - bh - 2 / this.scale, bw, bh);
+          ctx.strokeStyle = hasPlayerClaim ? '#f5d478' : '#e59d7e';
+          ctx.lineWidth = 1.1 / this.scale;
+          ctx.strokeRect(s.x - bw * 0.5, s.y - r - bh - 2 / this.scale, bw, bh);
+          ctx.fillStyle = '#fff5dc';
+          ctx.font = `700 ${Math.max(7, Math.round(8.5 / Math.sqrt(Math.max(0.22, this.scale))))}px Georgia, serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`C${claims.length}`, s.x, s.y - r - bh * 0.5 - 2 / this.scale);
+        }
+      }
+      ctx.restore();
+    }
+
+    if (this.lens === 'military_garrison' && this.sim?.state) {
+      const states = this.sim.state.livingRealm?.settlementStates || {};
+      const minFortTier = tier <= 1 ? 4 : (tier === 2 ? 3 : 1);
+      ctx.save();
+      for (const s of CANON_SETTLEMENTS) {
+        if (s.x < minWX - 100 || s.x > maxWX + 100 || s.y < minWY - 100 || s.y > maxWY + 100) continue;
+        const st = states[s.id];
+        const fortLvl = Number(s.fortLevel || 1);
+        const liveGarr = Math.round(st?.garrisonStrength ?? s.garrison ?? 0);
+        if (fortLvl < minFortTier && liveGarr < 350 && !st?.underSiege) continue;
+        const scaleFactor = Math.sqrt(Math.max(0.24, this.scale));
+        const pillW = 42 / scaleFactor;
+        const pillH = 14 / scaleFactor;
+        const px = s.x - pillW * 0.5;
+        const py = s.y - 22 / scaleFactor;
+        ctx.fillStyle = st?.underSiege ? 'rgba(156, 30, 30, 0.94)' : (st?.occupation ? 'rgba(138, 66, 26, 0.92)' : 'rgba(16, 22, 32, 0.90)');
+        ctx.fillRect(px, py, pillW, pillH);
+        ctx.strokeStyle = st?.underSiege ? '#ff9b96' : (fortLvl >= 4 ? '#f0cf7b' : '#8cb0d8');
+        ctx.lineWidth = 1.2 / this.scale;
+        ctx.strokeRect(px, py, pillW, pillH);
+        ctx.fillStyle = '#f6eedc';
+        ctx.font = `700 ${Math.max(7, Math.round(8.5 / scaleFactor))}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`T${fortLvl}·${liveGarr}`, s.x, py + pillH * 0.5);
+      }
+      ctx.restore();
+    }
+
+    if (this.lens === 'economy_wealth' && this.sim?.state) {
+      const states = this.sim.state.livingRealm?.settlementStates || {};
+      ctx.save();
+      for (const s of CANON_SETTLEMENTS) {
+        if (tier === 1 && s.tier !== 'capital' && s.tier !== 'city') continue;
+        if (s.x < minWX - 100 || s.x > maxWX + 100 || s.y < minWY - 100 || s.y > maxWY + 100) continue;
+        const st = states[s.id];
+        const prosp = Math.round(st?.prosperityPct ?? (s.tier === 'capital' ? 82 : s.tier === 'city' ? 72 : 58));
+        const dev = Math.round(st?.devastation ?? st?.devastationPct ?? 0);
+        const scaleFactor = Math.sqrt(Math.max(0.24, this.scale));
+        const pillW = 36 / scaleFactor;
+        const pillH = 13 / scaleFactor;
+        const px = s.x - pillW * 0.5;
+        const py = s.y - 20 / scaleFactor;
+        ctx.fillStyle = dev >= 20 ? 'rgba(128, 34, 30, 0.92)' : (prosp >= 75 ? 'rgba(92, 70, 22, 0.92)' : 'rgba(24, 48, 34, 0.88)');
+        ctx.fillRect(px, py, pillW, pillH);
+        ctx.strokeStyle = dev >= 20 ? '#f28b82' : (prosp >= 75 ? '#f5d478' : '#7ec49b');
+        ctx.lineWidth = 1.1 / this.scale;
+        ctx.strokeRect(px, py, pillW, pillH);
+        ctx.fillStyle = '#fff5dc';
+        ctx.font = `700 ${Math.max(7, Math.round(8.2 / scaleFactor))}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(dev >= 20 ? `-${dev}%` : `${prosp}%`, s.x, py + pillH * 0.5);
+      }
+      ctx.restore();
+    }
+
+    if (this.lens === 'weather' && this.sim?.state) {
+      const isWin = Boolean(this.sim.state.weather?.isWinter);
+      const snowY = (isWin ? 0.58 : 0.34) * WORLD_HEIGHT;
+      ctx.save();
+      // Dynamic seasonal snowline iso-contour
+      ctx.strokeStyle = isWin ? 'rgba(210, 236, 255, 0.85)' : 'rgba(164, 206, 235, 0.72)';
+      ctx.lineWidth = 2.6 / this.scale;
+      ctx.setLineDash([14 / this.scale, 8 / this.scale]);
+      ctx.beginPath();
+      for (let x = 0; x <= WORLD_WIDTH; x += 240) {
+        const wave = Math.sin(x * 0.0018) * 65 + Math.cos(x * 0.0041) * 28;
+        const y = snowY + wave;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Prevailing katabatic northern wind chevrons above snowline
+      ctx.strokeStyle = isWin ? 'rgba(218, 240, 255, 0.52)' : 'rgba(176, 212, 236, 0.42)';
+      ctx.lineWidth = 1.6 / this.scale;
+      const stepX = 520;
+      const stepY = 320;
+      for (let wx = 260; wx < WORLD_WIDTH; wx += stepX) {
+        for (let wy = 180; wy < snowY - 40; wy += stepY) {
+          if (wx < minWX - 200 || wx > maxWX + 200 || wy < minWY - 200 || wy > maxWY + 200) continue;
+          const len = 68 / Math.sqrt(Math.max(0.22, this.scale));
+          ctx.beginPath();
+          ctx.moveTo(wx - len * 0.5, wy - len * 0.25);
+          ctx.lineTo(wx + len * 0.5, wy + len * 0.25);
+          ctx.lineTo(wx + len * 0.28, wy + len * 0.06);
+          ctx.moveTo(wx + len * 0.5, wy + len * 0.25);
+          ctx.lineTo(wx + len * 0.22, wy + len * 0.34);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    if (this.lens === 'diplomacy' && this.sim?.state) {
+      const focalId = this.selectedDiplomacyPolityId || 'garamov_domain';
+      const focalPol = POLITIES.find(p => p.id === focalId);
+      const focalCap = focalPol?.capitalId ? (this.sim.graph?.getNode?.(focalPol.capitalId) || CANON_SETTLEMENTS.find(s => s.id === focalPol.capitalId)) : null;
+      if (focalCap) {
+        const pacts = this.sim.state.livingRealm?.diplomaticPacts || [];
+        const activeWars = (this.sim.state.livingRealm?.activeWars || []).filter(w => w && w.status !== 'concluded');
+        ctx.save();
+        for (const p of POLITIES) {
+          if (p.id === focalId || !p.capitalId) continue;
+          const cap = this.sim.graph?.getNode?.(p.capitalId) || CANON_SETTLEMENTS.find(s => s.id === p.capitalId);
+          if (!cap) continue;
+          const atWar = activeWars.some(w =>
+            (w.attackerPolityId === focalId && w.defenderPolityId === p.id) ||
+            (w.defenderPolityId === focalId && w.attackerPolityId === p.id) ||
+            (w.attackers?.includes(focalId) && w.defenders?.includes(p.id)) ||
+            (w.defenders?.includes(focalId) && w.attackers?.includes(p.id))
+          );
+          const isAlly = !atWar && pacts.some(pk => pk.status === 'active' && ['alliance', 'defensive_pact', 'mutual_mountain_defence'].includes(pk.type) && pk.parties?.includes(focalId) && pk.parties?.includes(p.id));
+          const isVassalLink = this.sim.state.livingRealm?.polityPolitics?.[p.id]?.liegePolityId === focalId
+            || this.sim.state.livingRealm?.polityPolitics?.[focalId]?.liegePolityId === p.id;
+          if (!atWar && !isAlly && !isVassalLink) continue;
+          const midX = (focalCap.x + cap.x) * 0.5;
+          const midY = (focalCap.y + cap.y) * 0.5 - Math.hypot(cap.x - focalCap.x, cap.y - focalCap.y) * 0.14;
+          ctx.strokeStyle = atWar ? 'rgba(226, 78, 78, 0.82)' : (isVassalLink ? 'rgba(116, 168, 240, 0.80)' : 'rgba(84, 198, 134, 0.78)');
+          ctx.lineWidth = (atWar ? 2.6 : 2.0) / this.scale;
+          ctx.setLineDash(atWar ? [8 / this.scale, 5 / this.scale] : []);
+          ctx.beginPath();
+          ctx.moveTo(focalCap.x, focalCap.y);
+          ctx.quadraticCurveTo(midX, midY, cap.x, cap.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.restore();
+      }
+    }
+
     // 10. Anchored Curved Serif Empire Typography (Calibrated Visual Poles + Dynamic Border Recentering)
     if (tier <= 2 && !(isNarrow && tier === 1)) {
       const visualPoles = this.getDynamicPolityLabelPoles();

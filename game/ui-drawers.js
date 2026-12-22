@@ -1036,17 +1036,62 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
             const heirChar = pp?.heirId ? CANON_CHARACTERS.find(c => c.id === pp.heirId) : null;
             const liegePol = pp?.liegePolityId ? POLITIES.find(x => x.id === pp.liegePolityId) : null;
             const canSponsor = pol.id !== 'garamov_domain' && (pp?.successionRisk === 'elevated' || pp?.successionRisk === 'critical');
+            const isPlayerVassal = pp?.liegePolityId === 'garamov_domain';
+            const tributeTier = pp?.vassalCharter?.tributeTier || 'standard';
             return `
-              <div class="kv-row" style="font-size:11px;padding:4px 6px;background:#16100a;border-radius:4px;gap:6px;align-items:center">
+              <div class="kv-row" style="font-size:11px;padding:4px 6px;background:#16100a;border-radius:4px;gap:6px;align-items:center;flex-wrap:wrap">
                 <span><strong>${esc(pol.shortName)}</strong> · ${esc(pp?.rulerName || pol.name)}</span>
-                <span style="display:inline-flex;align-items:center;gap:6px;color:var(--ink-muted)">
+                <span style="display:inline-flex;align-items:center;gap:6px;color:var(--ink-muted);flex-wrap:wrap">
                   <span>Heir: ${esc(heirChar?.name || 'Succession Council')} · ${liegePol ? `<strong style="color:var(--gold-bright)">Vassal of ${esc(liegePol.shortName)}</strong>` : 'Independent'}</span>
+                  ${isPlayerVassal ? `
+                    <span data-testid="vassal-charter-controls" style="display:inline-flex;gap:3px">
+                      <button type="button" class="cmd-btn ${tributeTier === 'low' ? 'gold' : ''}" style="font-size:9.5px;padding:1px 5px" data-action="update-vassal-charter" data-polity-id="${esc(pol.id)}" data-tier="low" title="Low Tribute (35 SM/day · +Loyalty)">Low</button>
+                      <button type="button" class="cmd-btn ${tributeTier === 'standard' ? 'gold' : ''}" style="font-size:9.5px;padding:1px 5px" data-action="update-vassal-charter" data-polity-id="${esc(pol.id)}" data-tier="standard" title="Standard Tribute (65 SM/day)">Std</button>
+                      <button type="button" class="cmd-btn ${tributeTier === 'high' ? 'gold' : ''}" style="font-size:9.5px;padding:1px 5px" data-action="update-vassal-charter" data-polity-id="${esc(pol.id)}" data-tier="high" title="Heavy Tribute (95 SM/day · -Loyalty)">High</button>
+                    </span>
+                  ` : ''}
                   ${canSponsor ? `<button type="button" class="cmd-btn" style="font-size:10px;padding:2px 6px" data-action="sponsor-succession-claimant" data-polity-id="${esc(pol.id)}" title="Spend 600 SM to back a lawful succession settlement in ${esc(pol.shortName)}">Sponsor Claimant (600 SM)</button>` : ''}
                 </span>
               </div>
             `;
           }).join('')}
         </div>
+        ${(() => {
+          const lrSeats = s.livingRealm?.settlementStates || {};
+          const rebelTargets = Object.entries(lrSeats)
+            .filter(([, st]) => st && (st.occupation?.occupierPolityId === 'hollow_crown' || (st.ownerPolityId === 'garamov_domain' && (st.unrest ?? 0) >= 45)))
+            .slice(0, 4);
+          const foreignClaimTargets = CANON_SETTLEMENTS.filter(c => {
+            const st = lrSeats[c.id];
+            const owner = st?.ownerPolityId || c.polityId;
+            return owner !== 'garamov_domain' && !(st?.claims || []).includes('garamov_domain');
+          }).slice(0, 18);
+          return `
+            ${rebelTargets.length ? `
+              <div style="margin-top:8px;padding:7px 8px;background:#201112;border:1px solid rgba(214,95,95,0.45);border-radius:5px" data-testid="diplomacy-rebellion-suppression">
+                <strong style="display:block;font-size:11px;color:#f4b098;margin-bottom:4px">! Active Insurrection &amp; Frontier Unrest Suppression</strong>
+                ${rebelTargets.map(([sid, st]) => {
+                  const sObj = CANON_SETTLEMENTS.find(x => x.id === sid);
+                  const isSeized = st.occupation?.occupierPolityId === 'hollow_crown';
+                  return `
+                    <div class="kv-row" style="font-size:11px;margin:3px 0;align-items:center">
+                      <span><strong>${esc(sObj?.name || sid)}</strong> · ${isSeized ? 'Seized by Hollow Crown Rebels' : `Unrest ${Math.round(st.unrest ?? 0)}%`}</span>
+                      <button type="button" class="cmd-btn danger" style="font-size:10px;padding:2px 7px" data-action="suppress-rebellion" data-location="${esc(sid)}">Suppress (260 SM)</button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+            ${foreignClaimTargets.length ? `
+              <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#150f0a;border:1px solid var(--border-hairline);border-radius:5px" data-testid="diplomacy-claim-form">
+                <select id="registerClaimSettlementSelect" aria-label="Holding for Chancery claim" style="background:#140f0a;color:var(--ink);border:1px solid var(--border-hairline);border-radius:4px;padding:4px 6px;font-size:11px;flex:1;min-width:160px">
+                  ${foreignClaimTargets.map(c => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(POLITIES.find(p => p.id === (lrSeats[c.id]?.ownerPolityId || c.polityId))?.shortName || c.polityId)})</option>`).join('')}
+                </select>
+                <button type="button" class="cmd-btn gold" style="font-size:10.5px;padding:4px 8px" data-action="register-claim-form">Register Claim (350 SM)</button>
+              </div>
+            ` : ''}
+          `;
+        })()}
       </div>
       ${domainPol ? `
         <div class="drawer-section">

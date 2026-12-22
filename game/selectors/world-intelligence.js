@@ -2537,7 +2537,7 @@ export function selectLocationDossier(sim, locationId) {
 
     const unrecordedFields = [];
     if (!(settlement.population > 0)) unrecordedFields.push('population');
-    if (!(settlement.garrison > 0)) unrecordedFields.push('garrison');
+    if (!(liveGarrison > 0)) unrecordedFields.push('garrison');
     if (!hasRecordedHistory) unrecordedFields.push('historical_chronicle');
     if (seatedHouses.length === 0) unrecordedFields.push('seated_houses');
 
@@ -2576,7 +2576,7 @@ export function selectLocationDossier(sim, locationId) {
       roleSummary = 'Wall strength, garrison readiness, frontier writs, and depot supply lines are decisive here.';
       priorityHighlights = [
         { label: 'Fortification', value: `Tier ${settlement.fortLevel || 1} / 5` },
-        { label: 'Garrison', value: settlement.garrison > 0 ? settlement.garrison.toLocaleString() : 'Unrecorded' },
+        { label: 'Garrison', value: liveGarrison > 0 ? liveGarrison.toLocaleString() : 'Unrecorded' },
         { label: 'Supply / Frontier', value: `${supplyConnected ? 'Linked' : 'Cut Off'} · ${settlement.closedFrontier ? 'Closed Writ' : 'Open'}` },
         { label: 'Depot Capacity', value: `${depotCapacityT} t` }
       ];
@@ -2854,6 +2854,7 @@ export function selectWildernessCellInspection(world, locId, sim = null) {
     controllerPolityName: controllerPol.name,
     isOccupied: Boolean(anchorTerr?.isOccupied),
     occupierPolityId: anchorTerr?.occupierId || null,
+    occupierPolityName: anchorTerr?.occupierName || null,
     regionId: desc.regionId,
     regionName: desc.regionName || desc.region,
     countyId: desc.countyId,

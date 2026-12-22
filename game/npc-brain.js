@@ -16,6 +16,7 @@ import { embedDialogueText, embeddingSimilarity, cachedMemoryEmbedding } from '.
 import { ALL_COGNITIVE_NPCS, SUPPLEMENTAL_COGNITIVE_NPCS, getFullCharacterProfile } from './npc-dossiers.js';
 const COGNITIVE_NPCS = [...ALL_COGNITIVE_NPCS, ...SUPPLEMENTAL_COGNITIVE_NPCS];
 import { CANON_SETTLEMENTS, POLITIES, POLITY_STEWARD_PORTRAITS } from './canon-data.js';
+import { selectTerritorialStatus } from './territorial-engine.js';
 import {
   recordDirectedRelationshipDelta,
   writeNpcEpisodicMemory,
@@ -32,46 +33,58 @@ export function buildLocalAuthorityCharacter(charId, simState = null) {
   const settlementId = String(charId).slice('steward_'.length);
   const settlement = CANON_SETTLEMENTS.find(s => s.id === settlementId);
   if (!settlement) return null;
-  const pol = POLITIES.find(p => p.id === settlement.polityId) || POLITIES[0];
+  const terr = simState ? selectTerritorialStatus(simState, settlementId) : null;
+  const liveOwnerId = terr?.legalOwnerId || settlement.polityId;
+  const liveControllerId = terr?.controllerId || liveOwnerId;
+  const liveGarrison = Math.round(terr?.garrisonStrength ?? settlement.garrison ?? 0);
+  const isDomainControlled = liveControllerId === 'garamov_domain' || liveOwnerId === 'garamov_domain';
+  const pol = POLITIES.find(p => p.id === liveOwnerId) || POLITIES[0];
+  const controllerPol = POLITIES.find(p => p.id === liveControllerId) || pol;
   const gov = simState?.livingRealm?.governedContinent?.settlementGovernance?.[settlementId] || null;
-  const titleRole = gov?.authority?.title || (settlement.isDomainInterior ? 'Domain Warden-Reeve' : 'Resident Steward');
+  const titleRole = terr?.isOccupied
+    ? `Military Castellan (${controllerPol.shortName || controllerPol.name})`
+    : (gov?.authority?.title || (isDomainControlled || settlement.isDomainInterior ? 'Domain Warden-Reeve' : 'Resident Steward'));
   const displayName = `${titleRole} of ${settlement.name}`;
   const activeCrisis = (gov?.activeCrises || []).find(c => c.status === 'active') || null;
   const granaryPct = Math.round(gov?.infrastructure?.granaryConditionPct ?? 78);
   const roadPct = Math.round(gov?.infrastructure?.roadRepairPct ?? 76);
-  const opener = activeCrisis
-    ? `Your Grace, ${settlement.name} stands at its post, though ${activeCrisis.title.toLowerCase()} presses our ledger (${activeCrisis.source}). Our granaries hold at ${granaryPct}% and roads at ${roadPct}%.`
-    : `Your Grace, ${settlement.name} holds orderly watch under ${pol.name}. Granary reserves stand at ${granaryPct}% and approach roads at ${roadPct}%; the station ledger is open to inspection.`;
+  const opener = terr?.isOccupied
+    ? `Your Grace, ${settlement.name} stands under temporary military occupation by ${controllerPol.name} (legal sovereignty still recorded to ${pol.name}). Garrison strength holds at ${liveGarrison.toLocaleString()} and granaries at ${granaryPct}%.`
+    : (activeCrisis
+        ? `Your Grace, ${settlement.name} stands at its post under ${pol.name}, though ${activeCrisis.title.toLowerCase()} presses our ledger (${activeCrisis.source}). Our granaries hold at ${granaryPct}% and roads at ${roadPct}%.`
+        : `Your Grace, ${settlement.name} holds orderly watch under ${pol.name}. Granary reserves stand at ${granaryPct}% and approach roads at ${roadPct}%; the station ledger is open to inspection.`);
   return {
     id: charId,
     name: displayName,
-    title: `${titleRole} · ${pol.shortName || pol.name}`,
+    title: `${titleRole} · ${controllerPol.shortName || controllerPol.name}`,
     role: 'local_steward',
-    polityId: settlement.polityId,
+    polityId: liveControllerId,
+    legalOwnerPolityId: liveOwnerId,
+    isOccupied: Boolean(terr?.isOccupied),
     locationId: settlement.id,
     isLocalAuthority: true,
     settlementId: settlement.id,
-    art: POLITY_STEWARD_PORTRAITS[settlement.polityId] || POLITY_STEWARD_PORTRAITS.valedorn,
+    art: POLITY_STEWARD_PORTRAITS[liveControllerId] || POLITY_STEWARD_PORTRAITS[liveOwnerId] || POLITY_STEWARD_PORTRAITS.valedorn,
     gender: 'neutral',
     personality: {
-      honour: settlement.isDomainInterior ? 82 : 66,
+      honour: isDomainControlled ? 82 : 66,
       ambition: 34,
-      paranoia: settlement.closedFrontier ? 58 : 38,
+      paranoia: settlement.closedFrontier || terr?.isOccupied ? 58 : 38,
       mercy: 64,
       pragmatism: 84
     },
     initialRelation: {
-      trust: settlement.isDomainInterior ? 78 : 54,
-      standing: settlement.isDomainInterior ? 82 : 55,
+      trust: isDomainControlled ? 78 : 54,
+      standing: isDomainControlled ? 82 : 55,
       deterrence: 68,
       respect: 86,
-      loyalty: settlement.isDomainInterior ? 84 : 46,
+      loyalty: isDomainControlled ? 84 : 46,
       affection: 45,
       resentment: 8
     },
-    voice: `Measured, practical ${pol.shortName || pol.name} civic official focused on local granary weights, bridge maintenance, watch rotations, and lawful writ compliance.`,
+    voice: `Measured, practical ${controllerPol.shortName || controllerPol.name} civic official focused on local granary weights, bridge maintenance, watch rotations, and lawful writ compliance.`,
     openingSpeech: opener,
-    bio: `Lawful resident ${titleRole.toLowerCase()} stationed at ${settlement.name} (${settlement.kind}, pop. ${settlement.population.toLocaleString()}, garrison ${settlement.garrison.toLocaleString()}) under ${pol.name}.`,
+    bio: `Lawful resident ${titleRole.toLowerCase()} stationed at ${settlement.name} (${settlement.kind}, pop. ${settlement.population.toLocaleString()}, live garrison ${liveGarrison.toLocaleString()}) under ${pol.name}${terr?.isOccupied ? ` (temporarily occupied by ${controllerPol.name})` : ''}.`,
     knownTopics: ['local_conditions', 'granary_audit', 'corridor_security', 'regional_rumors']
   };
 }

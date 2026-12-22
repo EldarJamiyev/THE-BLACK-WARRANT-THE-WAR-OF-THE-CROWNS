@@ -206,6 +206,65 @@ export function renderTopAlertRibbon(sim) {
     });
   }
 
+  const pendingOffers = (s.livingRealm?.pendingPeaceOffers || []).filter(o => o && o.status === 'pending');
+  if (pendingOffers.length > 0) {
+    pills.push({
+      severity: 'gold',
+      icon: '✉',
+      label: `Peace Offer (${pendingOffers.length})`,
+      title: `${pendingOffers[0].offeringPolityName || 'Foreign Envoy'} delivered sealed peace terms — click to Accept, Counter-Offer, or Decline`,
+      action: 'open-drawer-metric',
+      drawerTarget: 'diplomacy',
+      extraClass: 'alert-pill--pulse'
+    });
+  }
+
+  const rebelParties = (s.parties || []).filter(p => p && p.archetype === 'rebel_band');
+  const rebelOccupied = Object.values(s.livingRealm?.settlementStates || {}).filter(
+    st => st && st.occupation?.occupierPolityId === 'hollow_crown'
+  );
+  if (rebelParties.length > 0 || rebelOccupied.length > 0) {
+    const targetNode = rebelOccupied[0]?.id || rebelParties[0]?.currentNodeId || rebelParties[0]?.targetNodeId || 'blackthorne_keep';
+    const totalThreat = rebelParties.length + rebelOccupied.length;
+    pills.push({
+      severity: 'critical',
+      icon: '!',
+      label: `Rebels (${totalThreat})`,
+      title: `${rebelParties.length} active insurgent band(s) and ${rebelOccupied.length} rebel-seized holding(s) — click to inspect and suppress`,
+      action: 'focus-node',
+      nodeTarget: targetNode,
+      extraClass: 'alert-pill--pulse'
+    });
+  }
+
+  const sieges = Object.values(s.logistics?.activeSieges || {}).filter(sg => sg && sg.active !== false);
+  if (sieges.length > 0) {
+    const sg = sieges[0];
+    const locId = sg.settlementId || sg.locationId || '';
+    const locName = sg.settlementName || sg.locationName || sim.graph?.getNode?.(locId)?.name || locId;
+    pills.push({
+      severity: 'critical',
+      icon: '⚔',
+      label: `Siege: ${locName}`,
+      action: 'open-siege',
+      nodeTarget: locId
+    });
+  }
+
+  const criticalSuccession = Object.values(s.livingRealm?.polityPolitics || {}).find(
+    pp => pp && (pp.successionRisk === 'critical' || (pp.polityId === 'garamov_domain' && (pp.conspiracyPressure || 0) >= 60))
+  );
+  if (criticalSuccession) {
+    pills.push({
+      severity: 'warn',
+      icon: '♛',
+      label: `Succession Crisis: ${criticalSuccession.name || criticalSuccession.polityId}`,
+      title: `${criticalSuccession.name || criticalSuccession.polityId} faces acute succession instability — open Diplomacy ledger`,
+      action: 'open-drawer-metric',
+      drawerTarget: 'diplomacy'
+    });
+  }
+
   const allCouriers = (s.parties || []).filter(p => p.archetype === 'courier' && !p.payloadDelivered);
   const playerLoc = s.logistics?.playerParty?.locationId || 'blackthorne_keep';
   const lrSeatsForCourier = s.livingRealm?.settlementStates || {};
@@ -235,20 +294,6 @@ export function renderTopAlertRibbon(sim) {
       title: `${allCouriers.length} continental couriers riding foreign roads (0 bound for Blackthorne Keep)`,
       action: 'focus-node',
       nodeTarget: allCouriers[0].currentNodeId || 'frostgate'
-    });
-  }
-
-  const sieges = Object.values(s.logistics?.activeSieges || {}).filter(sg => sg && sg.active !== false);
-  if (sieges.length > 0) {
-    const sg = sieges[0];
-    const locId = sg.settlementId || sg.locationId || '';
-    const locName = sg.settlementName || sg.locationName || sim.graph?.getNode?.(locId)?.name || locId;
-    pills.push({
-      severity: 'critical',
-      icon: '⚔',
-      label: `Siege: ${locName}`,
-      action: 'open-siege',
-      nodeTarget: locId
     });
   }
 

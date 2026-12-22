@@ -36,16 +36,16 @@ export const L5_SETTLEMENT_LAYOUTS = Object.freeze({
     groundBase: '#27231e',
     stoneTint: '#3b352d',
     districts: Object.freeze([
-      { id: 'great_hall', label: "Great Hall & Sovereign Steps", tab: 'lords_hall', x: 640, y: 175, w: 340, h: 135, color: '#4d4133' },
-      { id: 'rose_garden', label: "Aliya's Rose Conservatory", tab: 'lords_hall', x: 215, y: 290, w: 230, h: 170, color: '#2b3e2d' },
-      { id: 'barracks_yard', label: 'Black Banner Drill Square', tab: 'garrison', x: 1030, y: 315, w: 260, h: 200, color: '#3b322b' },
-      { id: 'granary_vaults', label: 'Winter Granary & Vaults', tab: 'market', x: 245, y: 585, w: 250, h: 155, color: '#463b2a' },
-      { id: 'smithy_works', label: 'Armoury & Fief Forge', tab: 'smithy', x: 1020, y: 605, w: 235, h: 145, color: '#412f28' },
-      { id: 'gatehouse', label: 'Blackthorne Gatehouse & Watch', tab: 'war_table', x: 640, y: 710, w: 310, h: 105, color: '#3d3730' },
-      { id: 'family_vault', label: 'Garamov Family Vault · Restricted', tab: 'history', x: 640, y: 570, w: 245, h: 125, color: '#3a332d' },
-      { id: 'private_chambers', label: 'Eldar & Aliya’s Private Chambers', tab: 'lords_hall', x: 760, y: 320, w: 250, h: 125, color: '#3d302d' }
+      { id: 'great_hall', label: "Great Hall & Sovereign Steps", tab: 'lords_hall', x: 640, y: 145, w: 330, h: 125, color: '#4d4133' },
+      { id: 'rose_garden', label: "Aliya's Rose Conservatory", tab: 'lords_hall', x: 215, y: 205, w: 240, h: 145, color: '#2b3e2d' },
+      { id: 'private_chambers', label: 'Eldar & Aliya’s Private Chambers', tab: 'lords_hall', x: 215, y: 405, w: 240, h: 120, color: '#3d302d' },
+      { id: 'granary_vaults', label: 'Winter Granary & Vaults', tab: 'market', x: 215, y: 615, w: 245, h: 145, color: '#463b2a' },
+      { id: 'barracks_yard', label: 'Black Banner Drill Square', tab: 'garrison', x: 1055, y: 255, w: 255, h: 190, color: '#3b322b' },
+      { id: 'smithy_works', label: 'Armoury & Fief Forge', tab: 'smithy', x: 1055, y: 565, w: 250, h: 150, color: '#412f28' },
+      { id: 'family_vault', label: 'Garamov Family Vault · Restricted', tab: 'history', x: 640, y: 545, w: 245, h: 115, color: '#3a332d' },
+      { id: 'gatehouse', label: 'Blackthorne Gatehouse & Watch', tab: 'war_table', x: 640, y: 710, w: 310, h: 105, color: '#3d3730' }
     ]),
-    spawnPoint: { x: 640, y: 390 }
+    spawnPoint: { x: 640, y: 365 }
   }),
   frostgate: Object.freeze({
     id: 'frostgate',
@@ -65,44 +65,103 @@ export const L5_SETTLEMENT_LAYOUTS = Object.freeze({
 });
 
 const CHARACTER_DISTRICT_PREFS = Object.freeze({
-  eldar_garamov: ['great_hall', 'barracks_yard', 'gatehouse', 'rose_garden', 'family_vault', 'private_chambers'],
-  aliya_jamiyeva: ['rose_garden', 'great_hall', 'granary_vaults', 'private_chambers'],
-  cedric_ravenshield: ['barracks_yard', 'gatehouse', 'great_hall'],
-  serella_garamov: ['great_hall', 'rose_garden', 'granary_vaults', 'family_vault'],
-  cassian_garamov: ['gatehouse', 'great_hall', 'exchange_yard'],
-  vane_garamov: ['great_hall', 'rose_garden', 'barracks_yard'],
-  garran_holt: ['granary_vaults', 'great_hall', 'smithy_works'],
-  odran_voss: ['gatehouse', 'courier_stables', 'great_hall'],
-  lucien_veyne: ['great_hall', 'granary_vaults', 'gatehouse'],
-  kael_draven: ['barracks_yard', 'ramparts', 'gatehouse'],
-  aldwin_crowe: ['barracks_yard', 'gatehouse', 'south_gate'],
-  captain_torren: ['barracks_yard', 'smithy_works', 'ramparts'],
-  seraphine_ashford: ['barracks_yard', 'great_hall', 'rose_garden'],
-  hadrik_stonehand: ['smithy_works', 'granary_vaults', 'gatehouse'],
-  harlan_wycliffe: ['granary_vaults', 'exchange_yard', 'great_hall'],
-  ysabet_marlowe: ['great_hall', 'rose_garden', 'granary_vaults'],
-  mistress_elowen: ['rose_garden', 'granary_vaults', 'great_hall'],
-  eveline_rosenthal: ['great_hall', 'rose_garden'],
-  darian_garamov: ['great_hall', 'barracks_yard'],
-  malcolm_greymark: ['gatehouse', 'barracks_yard', 'great_hall'],
-  hugh_fenmere: ['granary_vaults', 'great_hall'],
-  alistair_penrose: ['great_hall', 'gatehouse'],
-  roland_ashcombe: ['gatehouse', 'great_hall', 'rose_garden'],
-  benedict_crownhall: ['granary_vaults', 'great_hall'],
-  corvin_steelwright: ['smithy_works', 'barracks_yard'],
-  garrick_morn: ['gatehouse', 'barracks_yard', 'great_hall'],
-  oswin_fletcher: ['barracks_yard', 'gatehouse'],
-  edric_stoneward: ['smithy_works', 'barracks_yard'],
-  roderic_vale: ['barracks_yard', 'gatehouse'],
-  gareth_blackthorn: ['barracks_yard', 'smithy_works'],
-  halric_voss: ['great_hall', 'barracks_yard'],
-  brynn_calder: ['great_hall', 'barracks_yard'],
-  torren_reed: ['gatehouse', 'barracks_yard'],
-  evelyne_marcell: ['great_hall', 'rose_garden'],
-  beatrice_fenwick: ['great_hall', 'rose_garden'],
-  nella_reed: ['great_hall', 'rose_garden'],
-  ysoria_vale: ['great_hall', 'rose_garden']
+  eldar_garamov: ['great_hall', 'barracks_yard', 'gatehouse', 'rose_garden', 'family_vault', 'private_chambers', 'command_hall', 'ramparts', 'south_gate'],
+  aliya_jamiyeva: ['rose_garden', 'great_hall', 'granary_vaults', 'private_chambers', 'command_hall', 'exchange_yard'],
+  cedric_ravenshield: ['barracks_yard', 'gatehouse', 'great_hall', 'command_hall', 'ramparts', 'south_gate'],
+  serella_garamov: ['great_hall', 'rose_garden', 'granary_vaults', 'family_vault', 'command_hall'],
+  cassian_garamov: ['gatehouse', 'great_hall', 'exchange_yard', 'south_gate', 'command_hall'],
+  vane_garamov: ['great_hall', 'rose_garden', 'barracks_yard', 'ramparts', 'command_hall'],
+  garran_holt: ['granary_vaults', 'great_hall', 'smithy_works', 'exchange_yard', 'command_hall'],
+  odran_voss: ['gatehouse', 'courier_stables', 'great_hall', 'south_gate', 'command_hall'],
+  lucien_veyne: ['great_hall', 'granary_vaults', 'gatehouse', 'command_hall', 'exchange_yard'],
+  kael_draven: ['barracks_yard', 'ramparts', 'gatehouse', 'south_gate'],
+  aldwin_crowe: ['barracks_yard', 'gatehouse', 'south_gate', 'ramparts', 'command_hall'],
+  captain_torren: ['barracks_yard', 'smithy_works', 'ramparts', 'command_hall'],
+  seraphine_ashford: ['barracks_yard', 'great_hall', 'rose_garden', 'ramparts', 'command_hall'],
+  hadrik_stonehand: ['smithy_works', 'granary_vaults', 'gatehouse', 'ramparts', 'exchange_yard'],
+  harlan_wycliffe: ['granary_vaults', 'exchange_yard', 'great_hall', 'south_gate'],
+  ysabet_marlowe: ['great_hall', 'rose_garden', 'granary_vaults', 'command_hall'],
+  mistress_elowen: ['rose_garden', 'granary_vaults', 'great_hall', 'exchange_yard'],
+  eveline_rosenthal: ['great_hall', 'rose_garden', 'command_hall'],
+  darian_garamov: ['great_hall', 'barracks_yard', 'command_hall', 'ramparts'],
+  malcolm_greymark: ['gatehouse', 'barracks_yard', 'great_hall', 'south_gate', 'ramparts'],
+  hugh_fenmere: ['granary_vaults', 'great_hall', 'exchange_yard'],
+  alistair_penrose: ['great_hall', 'gatehouse', 'command_hall', 'courier_stables'],
+  roland_ashcombe: ['gatehouse', 'great_hall', 'rose_garden', 'south_gate'],
+  benedict_crownhall: ['granary_vaults', 'great_hall', 'exchange_yard'],
+  corvin_steelwright: ['smithy_works', 'barracks_yard', 'ramparts'],
+  garrick_morn: ['gatehouse', 'barracks_yard', 'great_hall', 'south_gate', 'ramparts'],
+  oswin_fletcher: ['barracks_yard', 'gatehouse', 'ramparts'],
+  edric_stoneward: ['smithy_works', 'barracks_yard', 'ramparts'],
+  roderic_vale: ['barracks_yard', 'gatehouse', 'ramparts'],
+  gareth_blackthorn: ['barracks_yard', 'smithy_works', 'ramparts'],
+  halric_voss: ['great_hall', 'barracks_yard', 'courier_stables', 'command_hall'],
+  brynn_calder: ['great_hall', 'barracks_yard', 'command_hall', 'ramparts'],
+  torren_reed: ['gatehouse', 'barracks_yard', 'south_gate', 'courier_stables'],
+  evelyne_marcell: ['great_hall', 'rose_garden', 'command_hall'],
+  beatrice_fenwick: ['great_hall', 'rose_garden', 'command_hall'],
+  nella_reed: ['great_hall', 'rose_garden', 'exchange_yard'],
+  ysoria_vale: ['great_hall', 'rose_garden', 'command_hall']
 });
+
+export function computeL5LogisticsMetrics(sim, settlementId) {
+  const sid = L5_SETTLEMENT_LAYOUTS[settlementId] ? settlementId : 'blackthorne_keep';
+  const state = sim?.state || {};
+  const eco = state.economy || {};
+  const bb = state.logistics?.blackBanner || {};
+  const isPlayerHere = isPartyAtLivingGrounds(state.logistics?.playerParty, sid);
+  const terr = state ? selectTerritorialStatus(state, sid, sim?.graph) : null;
+  const lrSeat = state.livingRealm?.settlementStates?.[sid] || null;
+  const cond = sim ? selectSettlementCondition(sim, sid) : null;
+  const visitingParties = (state.parties || []).filter(p =>
+    p && !p.isPlayer && p.id !== 'player_party' && isPartyAtLivingGrounds(p, sid)
+  );
+  const tradeRoutesTouching = (eco.tradeRoutes || []).filter(r =>
+    r && r.active !== false && (r.from === sid || r.to === sid || (Array.isArray(r.path) && r.path.includes(sid)))
+  );
+  const liveGarrison = Math.max(0, Math.round(terr?.garrisonStrength ?? lrSeat?.garrisonStrength ?? 120));
+
+  if (sid === 'frostgate') {
+    const tradeIntegrity = Math.max(0, Math.min(100, Math.round(lrSeat?.tradeIntegrity ?? 78)));
+    const foodBalance = Number(lrSeat?.foodBalance ?? 0);
+    const activeConvoys = visitingParties.filter(p => /merchant|caravan|convoy|supply|trade/i.test(`${p.kind || ''} ${p.role || ''} ${p.name || ''}`)).length;
+    const wagonCount = Math.max(1, Math.min(8, Math.round(tradeIntegrity / 22) + Math.min(2, tradeRoutesTouching.length) + Math.min(2, activeConvoys)));
+    const patrolCount = isPlayerHere
+      ? Math.max(3, Math.min(12, Math.round((liveGarrison + (bb.mobilizedStrength || 200)) / 90)))
+      : Math.max(2, Math.min(8, Math.round(liveGarrison / 75)));
+    return {
+      settlementId: sid,
+      isPlayerHere,
+      wagonCount,
+      patrolCount,
+      garrisonStrength: liveGarrison,
+      tradeIntegrity,
+      foodBalance,
+      visitingPartiesCount: visitingParties.length,
+      toolbarSummary: `Pass Garrison ${liveGarrison.toLocaleString()} · Goldmere Exchange ${tradeIntegrity}% · ${visitingParties.length} visiting band${visitingParties.length === 1 ? '' : 's'}`,
+      logisticsLabel: `Pass Convoys ${wagonCount} · Rampart Patrols ${patrolCount} · Garrison ${liveGarrison.toLocaleString()} · Exchange ${tradeIntegrity}%`,
+      conditionLabel: cond?.label || 'Frontier Watch'
+    };
+  }
+
+  const grainT = Math.max(0, Math.round(eco.grainStoresT ?? 1900));
+  const wagonCount = Math.max(1, Math.min(8, Math.round(grainT / 320) + Math.min(2, visitingParties.length)));
+  const patrolCount = isPlayerHere
+    ? Math.max(2, Math.min(12, Math.round((bb.mobilizedStrength || 200) / 60)))
+    : Math.max(2, Math.min(6, Math.round(liveGarrison / 80)));
+  return {
+    settlementId: sid,
+    isPlayerHere,
+    wagonCount,
+    patrolCount,
+    garrisonStrength: liveGarrison,
+    grainStoresT: grainT,
+    visitingPartiesCount: visitingParties.length,
+    toolbarSummary: `Grain ${grainT.toLocaleString()} t · Banner ${bb.mobilizedStrength || 200} active / ${(bb.totalSworn || 1000).toLocaleString()} sworn · Keep Garrison ${liveGarrison.toLocaleString()}`,
+    logisticsLabel: `Grain Wagons ${wagonCount} · ${isPlayerHere ? 'Black Banner Patrols' : 'Keep Watch Patrols'} ${patrolCount} · Garrison ${liveGarrison.toLocaleString()}`,
+    conditionLabel: cond?.label || 'Steady'
+  };
+}
 
 function hashString(str) {
   let h = 2166136261;
@@ -157,6 +216,52 @@ function stampWearPoint(grid, worldX, worldY, amount = 0.04) {
   }
 }
 
+export function tickDesirePathDaily(state, settlementIds = L5_SUPPORTED_SETTLEMENTS, { initializeIfMissing = false } = {}) {
+  if (!state) return;
+  if (!initializeIfMissing && (!state.livingRealm?.desirePaths || Object.keys(state.livingRealm.desirePaths).length === 0)) {
+    return;
+  }
+  if (!state.livingRealm) state.livingRealm = {};
+  if (!state.livingRealm.desirePaths) state.livingRealm.desirePaths = {};
+  const isWinter = Boolean(state.weather?.isWinter);
+  const decay = isWinter ? 0.965 : 0.985;
+  const grainT = Number(state.economy?.grainStoresT ?? 1900);
+  const activeBanner = Number(state.logistics?.blackBanner?.mobilizedStrength ?? 200);
+
+  for (const sid of settlementIds) {
+    const layout = L5_SETTLEMENT_LAYOUTS[sid];
+    if (!layout) continue;
+    let grid = state.livingRealm.desirePaths[sid];
+    if (!Array.isArray(grid) || grid.length !== WEAR_W * WEAR_H) {
+      if (!initializeIfMissing) continue;
+      grid = new Array(WEAR_W * WEAR_H).fill(0);
+      const hub = layout.spawnPoint;
+      for (const d of layout.districts) {
+        if (sid === 'blackthorne_keep' && d.id === 'gatehouse') {
+          stampLineWear(grid, hub.x, hub.y, 445, 560, 0.2);
+          stampLineWear(grid, 445, 560, d.x, d.y, 0.2);
+        } else {
+          stampLineWear(grid, hub.x, hub.y, d.x, d.y, 0.22);
+        }
+      }
+      state.livingRealm.desirePaths[sid] = grid;
+    }
+    for (let i = 0; i < grid.length; i++) {
+      if (grid[i] > 0.005) grid[i] = Math.max(0, grid[i] * decay);
+    }
+    const gate = layout.districts.find(d => d.tab === 'war_table') || layout.districts[0];
+    const market = layout.districts.find(d => d.tab === 'market') || layout.districts[0];
+    const garrison = layout.districts.find(d => d.tab === 'garrison') || layout.districts[0];
+    const seatState = state.livingRealm?.settlementStates?.[sid];
+    const tradeIntensity = sid === 'frostgate'
+      ? Math.max(0.015, Math.min(0.08, ((seatState?.tradeIntegrity ?? 75) / 100) * 0.06))
+      : Math.max(0.015, Math.min(0.08, (grainT / 2600) * 0.055));
+    const patrolIntensity = Math.max(0.015, Math.min(0.08, ((seatState?.garrisonStrength ?? activeBanner) / 600) * 0.05));
+    stampLineWear(grid, gate.x, gate.y, market.x, market.y, tradeIntensity);
+    stampLineWear(grid, gate.x, gate.y, garrison.x, garrison.y, patrolIntensity);
+  }
+}
+
 export class L5LivingSettlementController {
   constructor(canvas, sim, settlementId, callbacks = {}) {
     this.canvas = canvas;
@@ -174,6 +279,11 @@ export class L5LivingSettlementController {
     this.rafId = null;
     this.lastFrameTs = 0;
     this.lastFrameMs = 0;
+    this.animTimeSec = 0;
+    this._lastWearBuildMs = 0;
+    this._cachedSnapMs = -1;
+    this._cachedSnap = null;
+    this.lastSyncedDay = Number(sim?.state?.meta?.totalDaysElapsed ?? 0);
 
     this.playerPos = { ...this.layout.spawnPoint };
     this.playerTarget = null;
@@ -189,13 +299,15 @@ export class L5LivingSettlementController {
     this.wearDirty = true;
     this.wearCanvas = (typeof OffscreenCanvas !== 'undefined')
       ? new OffscreenCanvas(WEAR_W, WEAR_H)
-      : (() => {
-          const c = document.createElement('canvas');
-          c.width = WEAR_W;
-          c.height = WEAR_H;
-          return c;
-        })();
-    this.wearCtx = this.wearCanvas.getContext('2d');
+      : (typeof document !== 'undefined'
+        ? (() => {
+            const c = document.createElement('canvas');
+            c.width = WEAR_W;
+            c.height = WEAR_H;
+            return c;
+          })()
+        : null);
+    this.wearCtx = this.wearCanvas?.getContext?.('2d') || null;
 
     this._loadArchitecturalPlate();
     this.syncActorsFromSimulation();
@@ -231,7 +343,23 @@ export class L5LivingSettlementController {
   _pickDistrictForCharacter(charObj, hourOfDay) {
     const prefs = CHARACTER_DISTRICT_PREFS[charObj.id];
     const validIds = new Set(this.layout.districts.map(d => d.id));
-    const filtered = (prefs || []).filter(id => validIds.has(id));
+    let filtered = (prefs || []).filter(id => validIds.has(id));
+    if (!filtered.length) {
+      const descriptor = `${charObj.role || ''} ${charObj.title || ''} ${charObj.kind || ''} ${charObj.faction || ''}`.toLowerCase();
+      let rolePrefs = [];
+      if (/merchant|caravan|convoy|trader|factor|guild|steward|quartermaster|grain|market/.test(descriptor)) {
+        rolePrefs = ['exchange_yard', 'granary_vaults', 'south_gate', 'gatehouse'];
+      } else if (/courier|scout|envoy|herald|diplomat|messenger|rider/.test(descriptor)) {
+        rolePrefs = ['courier_stables', 'south_gate', 'command_hall', 'gatehouse'];
+      } else if (/warden|captain|commander|marshal|guard|soldier|army|patrol|knight|garrison|banner/.test(descriptor)) {
+        rolePrefs = ['command_hall', 'ramparts', 'barracks_yard', 'south_gate', 'gatehouse'];
+      } else if (/smith|forge|armour|engineer|mason|carpenter/.test(descriptor)) {
+        rolePrefs = ['smithy_works', 'ramparts', 'exchange_yard'];
+      } else if (/lady|lord|duke|duchess|noble|regent|counsel|chancellor/.test(descriptor)) {
+        rolePrefs = ['command_hall', 'great_hall', 'rose_garden'];
+      }
+      filtered = rolePrefs.filter(id => validIds.has(id));
+    }
     const pool = filtered.length ? filtered : this.layout.districts.map(d => d.id);
     const seed = hashString(charObj.id);
     const slot = Math.floor((hourOfDay + (seed % 6)) / 6) % pool.length;
@@ -247,6 +375,28 @@ export class L5LivingSettlementController {
       ...presence.visiting,
       ...presence.localAuthorities
     ];
+    const existingIds = new Set(activePeople.map(p => p.id));
+    // Project live arriving/stationed campaign parties (caravans, couriers, envoys, allied columns) into the L5 courtyard
+    const stationedParties = (this.sim?.state?.parties || []).filter(party =>
+      party && !party.isPlayer && party.id !== 'player_party' && isPartyAtLivingGrounds(party, this.settlementId)
+    );
+    for (const party of stationedParties) {
+      const vid = `party_visitor:${party.id}`;
+      if (existingIds.has(vid)) continue;
+      if (party.leaderId && existingIds.has(party.leaderId)) continue;
+      existingIds.add(vid);
+      activePeople.push({
+        id: vid,
+        name: party.name || party.label || 'Visiting Column',
+        title: `${party.kind || party.role || 'Band'} · ${Math.round(party.strength || party.troops || 0)} men`,
+        role: party.kind || party.role || 'visitor',
+        faction: party.polityId || party.faction || '',
+        isPartyVisitor: true,
+        partyId: party.id,
+        art: party.portrait || null
+      });
+    }
+
     const presentIds = new Set(activePeople.map(p => p.id));
     for (const existingId of this.npcActors.keys()) {
       if (!presentIds.has(existingId)) {
@@ -399,14 +549,20 @@ export class L5LivingSettlementController {
           hud.classList.add('show');
         } else if (this.hoveredEntity.kind === 'npc') {
           const c = this.hoveredEntity.actor.character;
-          hud.textContent = `${c.name} (${c.title || 'Household'}) · ${this.hoveredEntity.actor.district.label} — Click to Parley`;
+          const isPlayerHere = isPartyAtLivingGrounds(this.sim?.state?.logistics?.playerParty, this.settlementId);
+          hud.textContent = c.isPartyVisitor
+            ? `${c.name} (${c.title || 'Visiting Party'}) · ${this.hoveredEntity.actor.district.label}`
+            : `${c.name} (${c.title || 'Household'}) · ${this.hoveredEntity.actor.district.label} — ${isPlayerHere ? 'Click to Parley' : 'Click to Send Dispatch'}`;
           hud.classList.add('show');
         } else if (this.hoveredEntity.kind === 'eldar') {
           hud.textContent = `Eldar Garamov · Grand Duke of House Garamov — Click to Convene War Council`;
           hud.classList.add('show');
         } else if (this.hoveredEntity.kind === 'district') {
           const d = this.hoveredEntity.district;
-          hud.textContent = `${d.label} — Click to walk here (Double-click to open district panel)`;
+          const isPlayerHere = isPartyAtLivingGrounds(this.sim?.state?.logistics?.playerParty, this.settlementId);
+          hud.textContent = isPlayerHere
+            ? `${d.label} — Click to walk here (Double-click to open district panel)`
+            : `${d.label} — Click to open district panel (Regency Observation)`;
           hud.classList.add('show');
         }
       }
@@ -421,6 +577,10 @@ export class L5LivingSettlementController {
         return;
       }
       if (hit?.kind === 'npc') {
+        if (hit.actor.character?.isPartyVisitor) {
+          this.callbacks.onSelectDistrictTab?.(hit.actor.district.tab || 'war_table', hit.actor.district.label);
+          return;
+        }
         this.callbacks.onOpenParley?.(hit.actor.id, hit.actor.district.label, { remoteCourier: !isPlayerHere });
         return;
       }
@@ -428,7 +588,12 @@ export class L5LivingSettlementController {
         this.callbacks.onOpenCouncil?.();
         return;
       }
-      if (!isPlayerHere) return; // Eldar is physically away on campaign — prevent ghost walking
+      if (!isPlayerHere) {
+        if (hit?.kind === 'district' && hit.district.tab) {
+          this.callbacks.onSelectDistrictTab?.(hit.district.tab, hit.district.label);
+        }
+        return; // Eldar is physically away on campaign — single-click inspects district instead of ghost walking
+      }
       this.playerTarget = { x: Math.max(60, Math.min(LOGICAL_W - 60, pt.x)), y: Math.max(70, Math.min(LOGICAL_H - 60, pt.y)) };
     };
 
@@ -475,8 +640,14 @@ export class L5LivingSettlementController {
     if (this.running) return;
     this.running = true;
     this.lastFrameTs = performance.now();
+    this._lastDrawTs = 0;
     const tick = (ts) => {
       if (!this.running) return;
+      if (this._lastDrawTs && (ts - this._lastDrawTs) < 32) {
+        this.rafId = requestAnimationFrame(tick);
+        return;
+      }
+      this._lastDrawTs = ts;
       const dt = Math.min(0.05, Math.max(0.001, (ts - this.lastFrameTs) / 1000));
       this.lastFrameTs = ts;
       const t0 = performance.now();
@@ -505,6 +676,14 @@ export class L5LivingSettlementController {
   }
 
   step(dt) {
+    this.animTimeSec += dt;
+    const currentDay = Number(this.sim?.state?.meta?.totalDaysElapsed ?? 0);
+    if (currentDay !== this.lastSyncedDay) {
+      this.lastSyncedDay = currentDay;
+      this.wearGrid = ensureDesirePathGrid(this.sim, this.settlementId);
+      this.wearDirty = true;
+      this.syncActorsFromSimulation();
+    }
     // 1. Update Eldar movement (WASD or click-to-walk) strictly when physically stationed at this settlement
     const isPlayerHere = isPartyAtLivingGrounds(this.sim?.state?.logistics?.playerParty, this.settlementId);
     const speed = 135;
@@ -570,8 +749,11 @@ export class L5LivingSettlementController {
     }
   }
 
-  _rebuildWearCanvas() {
+  _rebuildWearCanvas(force = false) {
     if (!this.wearDirty || !this.wearCtx) return;
+    const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (!force && this._lastWearBuildMs && (nowMs - this._lastWearBuildMs) < 350) return;
+    this._lastWearBuildMs = nowMs;
     this.wearDirty = false;
     const isWinter = Boolean(this.sim?.state?.weather?.isWinter);
     const img = this.wearCtx.createImageData(WEAR_W, WEAR_H);
@@ -592,13 +774,29 @@ export class L5LivingSettlementController {
     this.wearCtx.putImageData(img, 0, 0);
   }
 
+  _getRenderSnapshot() {
+    const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    const hoursKey = Number(this.sim?.state?.meta?.totalHoursElapsed ?? 0);
+    if (this._cachedSnap && this._cachedSnap.hoursKey === hoursKey && (nowMs - this._cachedSnapMs) < 400) {
+      return this._cachedSnap;
+    }
+    this._cachedSnapMs = nowMs;
+    this._cachedSnap = {
+      hoursKey,
+      cond: selectSettlementCondition(this.sim, this.settlementId),
+      terr: this.sim?.state ? selectTerritorialStatus(this.sim.state, this.settlementId, this.sim.graph) : null,
+      metrics: computeL5LogisticsMetrics(this.sim, this.settlementId),
+      isPlayerHere: isPartyAtLivingGrounds(this.sim?.state?.logistics?.playerParty, this.settlementId)
+    };
+    return this._cachedSnap;
+  }
+
   render() {
     const ctx = this.ctx;
     if (!ctx) return;
     const isWinter = Boolean(this.sim?.state?.weather?.isWinter);
-    const eco = this.sim?.state?.economy || {};
-    const bb = this.sim?.state?.logistics?.blackBanner || {};
-    const cond = selectSettlementCondition(this.sim, this.settlementId);
+    const snap = this._getRenderSnapshot();
+    const cond = snap.cond;
 
     // 1. Base Architectural Ground Plate (Blender 5.3 Cycles AgX 2D plate or crisp Pure-2D stonework)
     if (this.plateLoaded && this.plateImg) {
@@ -637,22 +835,50 @@ export class L5LivingSettlementController {
       ctx.restore();
     }
 
-    // 2B. Paved Courtyard Bailey Lanes connecting Sovereign Square to every architectural ward
+    // 2B. Perimeter-routed Courtyard Bailey Lanes (avoids cutting across restricted Family Vault)
     ctx.save();
     const hub = this.layout.spawnPoint;
-    for (const d of this.layout.districts) {
+    const strokeBaileyPath = (pts) => {
+      if (pts.length < 2) return;
       ctx.strokeStyle = isWinter ? 'rgba(205, 218, 232, 0.22)' : 'rgba(218, 190, 132, 0.22)';
-      ctx.lineWidth = 10;
+      ctx.lineWidth = 9;
       ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.moveTo(hub.x, hub.y);
-      ctx.lineTo(d.x, d.y);
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
       ctx.stroke();
       ctx.strokeStyle = 'rgba(212, 179, 110, 0.34)';
       ctx.lineWidth = 1.2;
       ctx.setLineDash([6, 6]);
       ctx.stroke();
       ctx.setLineDash([]);
+    };
+    // Central courtyard ring
+    ctx.strokeStyle = isWinter ? 'rgba(205, 218, 232, 0.20)' : 'rgba(218, 190, 132, 0.20)';
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.arc(hub.x, hub.y, 62, 0, Math.PI * 2);
+    ctx.stroke();
+    for (const d of this.layout.districts) {
+      if (this.settlementId === 'blackthorne_keep' && d.id === 'gatehouse') {
+        // Route gatehouse approach cleanly around the west and east flanks of the Family Vault
+        strokeBaileyPath([[hub.x - 44, hub.y + 42], [445, 560], [d.x - 56, d.y - d.h * 0.5]]);
+        strokeBaileyPath([[hub.x + 44, hub.y + 42], [835, 560], [d.x + 56, d.y - d.h * 0.5]]);
+        continue;
+      }
+      if (this.settlementId === 'blackthorne_keep' && d.id === 'family_vault') {
+        strokeBaileyPath([[hub.x, hub.y + 62], [d.x, d.y - d.h * 0.5]]);
+        continue;
+      }
+      const dx = d.x - hub.x;
+      const dy = d.y - hub.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      const sx = hub.x + (dx / dist) * 62;
+      const sy = hub.y + (dy / dist) * 62;
+      const ex = d.x - (dx / dist) * Math.min(d.w, d.h) * 0.38;
+      const ey = d.y - (dy / dist) * Math.min(d.w, d.h) * 0.38;
+      strokeBaileyPath([[sx, sy], [ex, ey]]);
     }
     ctx.restore();
 
@@ -726,42 +952,65 @@ export class L5LivingSettlementController {
       ctx.restore();
     }
 
-    // 4. Live Economy, Military Logistics & Territorial Siege/Occupation State
-    const isPlayerHere = isPartyAtLivingGrounds(this.sim?.state?.logistics?.playerParty, this.settlementId);
-    const terr = this.sim?.state ? selectTerritorialStatus(this.sim.state, this.settlementId, this.sim.graph) : null;
-    const grainWagons = Math.max(1, Math.min(8, Math.round((eco.grainStoresT || 1900) / 320)));
+    // 4. Live Economy, Military Logistics & Territorial Siege/Occupation State (Per-Settlement + Animated)
+    const isPlayerHere = snap.isPlayerHere;
+    const terr = snap.terr;
+    const metrics = snap.metrics;
     const grainDist = this.layout.districts.find(d => d.tab === 'market') || this.layout.districts[0];
-    for (let i = 0; i < grainWagons; i++) {
-      const wx = grainDist.x - 85 + (i % 4) * 52;
-      const wy = grainDist.y + 18 + Math.floor(i / 4) * 34;
+    const gateDist = this.layout.districts.find(d => d.tab === 'war_table') || this.layout.districts[0];
+    const milDist = this.layout.districts.find(d => d.tab === 'garrison') || this.layout.districts[0];
+    const simPhase = (this.animTimeSec * 0.045) + ((Number(this.sim?.state?.meta?.totalHoursElapsed || 0) % 24) / 24);
+
+    // Animated supply convoys looping smoothly between Gatehouse/South Pass and Granary/Exchange Yard
+    const wagonWaypoints = this.settlementId === 'frostgate'
+      ? [[gateDist.x - 45, gateDist.y - 34], [435, 595], [grainDist.x + 25, grainDist.y + 42], [grainDist.x - 40, grainDist.y + 18], [410, 560]]
+      : [[gateDist.x - 56, gateDist.y - 42], [435, 585], [grainDist.x + 95, grainDist.y + 10], [grainDist.x + 95, grainDist.y - 38], [450, 505]];
+    const sampleClosedLoop = (pts, u) => {
+      const n = pts.length;
+      const f = ((u % 1) + 1) % 1 * n;
+      const i0 = Math.floor(f) % n;
+      const i1 = (i0 + 1) % n;
+      const t = f - Math.floor(f);
+      const x = pts[i0][0] + (pts[i1][0] - pts[i0][0]) * t;
+      const y = pts[i0][1] + (pts[i1][1] - pts[i0][1]) * t;
+      const ang = Math.atan2(pts[i1][1] - pts[i0][1], pts[i1][0] - pts[i0][0]);
+      return { x, y, ang };
+    };
+    for (let i = 0; i < metrics.wagonCount; i++) {
+      const pos = sampleClosedLoop(wagonWaypoints, simPhase + (i / Math.max(1, metrics.wagonCount)));
+      ctx.save();
+      ctx.translate(pos.x, pos.y);
+      ctx.rotate(pos.ang);
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fillRect(-13, -5, 28, 13);
       ctx.fillStyle = '#7e5a32';
-      ctx.fillRect(wx - 14, wy - 7, 28, 14);
-      ctx.fillStyle = '#d9bc7a';
-      ctx.fillRect(wx - 10, wy - 4, 20, 8);
+      ctx.fillRect(-14, -7, 28, 14);
+      ctx.fillStyle = this.settlementId === 'frostgate' ? '#dfd3b2' : '#d9bc7a';
+      ctx.fillRect(-10, -4.5, 20, 9);
       ctx.strokeStyle = '#251a10';
       ctx.lineWidth = 1;
-      ctx.strokeRect(wx - 14, wy - 7, 28, 14);
+      ctx.strokeRect(-14, -7, 28, 14);
+      ctx.restore();
     }
 
-    // Honest courtyard troop presence: full Black Banner drill ranks ONLY when Eldar & field cadre are present;
-    // otherwise permanent local Keep Watch garrison only!
-    const activePatrolCount = isPlayerHere
-      ? Math.max(2, Math.min(12, Math.round((bb.mobilizedStrength || 200) / 60)))
-      : Math.max(2, Math.min(4, Math.round((terr?.garrisonStrength || 120) / 80)));
-    const milDist = this.layout.districts.find(d => d.tab === 'garrison') || this.layout.districts[0];
-    for (let i = 0; i < activePatrolCount; i++) {
-      const gx = milDist.x - 75 + (i % 4) * 46;
-      const gy = milDist.y + 12 + Math.floor(i / 4) * 32;
+    // Animated garrison sentry patrols walking ramparts / drill square & gatehouse watch circuit
+    const patrolWaypoints = this.settlementId === 'frostgate'
+      ? [[milDist.x - 65, milDist.y - 40], [milDist.x + 65, milDist.y - 40], [milDist.x + 65, milDist.y + 65], [845, 565], [gateDist.x + 65, gateDist.y - 34], [815, 495]]
+      : [[milDist.x - 75, milDist.y - 32], [milDist.x + 70, milDist.y - 32], [milDist.x + 70, milDist.y + 62], [855, 535], [gateDist.x + 65, gateDist.y - 36], [820, 465]];
+    for (let i = 0; i < metrics.patrolCount; i++) {
+      const pPos = sampleClosedLoop(patrolWaypoints, simPhase * 0.8 + (i / Math.max(1, metrics.patrolCount)));
+      ctx.save();
       ctx.beginPath();
-      ctx.arc(gx, gy, 6.5, 0, Math.PI * 2);
+      ctx.arc(pPos.x, pPos.y, 6.2, 0, Math.PI * 2);
       ctx.fillStyle = terr?.isOccupied ? '#782226' : (isPlayerHere ? '#18181c' : '#2f353c');
       ctx.fill();
       ctx.strokeStyle = terr?.isOccupied ? '#f4b098' : '#d4b36e';
       ctx.lineWidth = 1.5;
       ctx.stroke();
+      ctx.restore();
     }
 
-    // Live siege smoke / occupation heraldry banner inside L5 grounds
+    // Live siege smoke / occupation heraldry banner inside L5 grounds (dynamically measured to prevent overflow)
     if (terr?.underSiege || terr?.isOccupied) {
       ctx.save();
       if (terr.underSiege) {
@@ -774,19 +1023,20 @@ export class L5LivingSettlementController {
           ctx.fill();
         }
       }
-      ctx.fillStyle = 'rgba(128, 26, 28, 0.90)';
-      ctx.fillRect(14, 46, 390, 24);
-      ctx.strokeStyle = '#f4b098';
-      ctx.lineWidth = 1.2;
-      ctx.strokeRect(14, 46, 390, 24);
-      ctx.fillStyle = '#fff1e8';
       ctx.font = '700 11px Georgia, serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
       const warBannerText = terr.underSiege
         ? `⚔ UNDER ACTIVE SIEGE · DAY ${terr.activeSiege?.daysElapsed ?? 0} · WALLS ${terr.activeSiege?.wallIntegrityPct ?? 90}%`
         : `⚑ OCCUPIED BY ${String(terr.occupierName || 'HOSTILE FORCE').toUpperCase()} (LEGAL OWNER: ${String(terr.legalOwnerName || '').toUpperCase()})`;
-      ctx.fillText(warBannerText, 24, 58);
+      const bannerW = Math.min(LOGICAL_W - 28, Math.max(280, Math.ceil(ctx.measureText(warBannerText).width) + 28));
+      ctx.fillStyle = 'rgba(128, 26, 28, 0.92)';
+      ctx.fillRect(14, 46, bannerW, 24);
+      ctx.strokeStyle = '#f4b098';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(14, 46, bannerW, 24);
+      ctx.fillStyle = '#fff1e8';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(warBannerText, 24, 58, bannerW - 20);
       ctx.restore();
     }
 
@@ -817,21 +1067,21 @@ export class L5LivingSettlementController {
       }, isHover, true);
     }
 
-    // 7. Settlement Atmospheric Condition & Physical Presence Badge
+    // 7. Settlement Atmospheric Condition & Physical Presence Badge (dynamically measured)
     ctx.save();
-    const badgeW = isPlayerHere ? 360 : 500;
-    ctx.fillStyle = 'rgba(13, 10, 8, 0.86)';
+    ctx.font = '600 11px Georgia, serif';
+    const presenceText = isPlayerHere
+      ? `${this.layout.name} · ${cond?.label || metrics.conditionLabel} · ${isWinter ? 'Winter Frost' : 'Late Autumn'}`
+      : `${this.layout.name} · Regency Observation (Eldar away at ${String(this.sim?.state?.logistics?.playerParty?.locationId || 'field').replace(/_/g, ' ')})`;
+    const badgeW = Math.min(LOGICAL_W - 28, Math.max(310, Math.ceil(ctx.measureText(presenceText).width) + 28));
+    ctx.fillStyle = 'rgba(13, 10, 8, 0.88)';
     ctx.fillRect(14, 14, badgeW, 26);
     ctx.strokeStyle = isPlayerHere ? 'rgba(212, 179, 110, 0.45)' : 'rgba(214, 148, 72, 0.72)';
     ctx.strokeRect(14, 14, badgeW, 26);
     ctx.fillStyle = isPlayerHere ? '#f2e4c7' : '#f8d58a';
-    ctx.font = '600 11px Georgia, serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    const presenceText = isPlayerHere
-      ? `${this.layout.name} · ${cond?.label || 'Prosperous Hub'} · ${isWinter ? 'Winter Frost' : 'Late Autumn'}`
-      : `${this.layout.name} · Regency Observation (Eldar away at ${String(this.sim?.state?.logistics?.playerParty?.locationId || 'field').replace(/_/g, ' ')})`;
-    ctx.fillText(presenceText, 22, 27);
+    ctx.fillText(presenceText, 22, 27, badgeW - 18);
     ctx.restore();
   }
 

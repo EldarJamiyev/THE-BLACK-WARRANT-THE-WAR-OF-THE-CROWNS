@@ -356,6 +356,12 @@ export function renderLocationDossierPanelHTML(sim, locationId) {
           : (loc.controllerPolityId && loc.controllerPolityId !== 'garamov_domain' && loc.controllerPolityId !== 'hollow_crown'
               ? `<button type="button" class="cmd-btn danger" data-action="declare-war" data-polity="${esc(loc.controllerPolityId)}" ${loc.warDeclarationEligibility?.ok ? '' : 'disabled'} title="${esc(loc.warDeclarationEligibility?.ok ? 'Declare formal war with written Casus Belli' : (loc.warDeclarationEligibility?.reason || 'Cannot declare war'))}">Declare War</button>`
               : '')}
+        ${loc.polityId !== 'garamov_domain' && !(loc.claims || []).includes('garamov_domain')
+          ? `<button type="button" class="cmd-btn" data-action="register-claim" data-location="${esc(loc.id)}" title="Spend 350 SM to register a formal Chancery claim on ${esc(loc.name)}">Register Claim (350 SM)</button>`
+          : ''}
+        ${(loc.isOccupied && loc.occupierPolityId === 'hollow_crown') || (cond && cond.unrest >= 45 && loc.polityId === 'garamov_domain')
+          ? `<button type="button" class="cmd-btn danger" data-action="suppress-rebellion" data-location="${esc(loc.id)}" title="Dispatch suppression force (260 SM) to clear insurgents and restore order">Suppress Rebels (260 SM)</button>`
+          : ''}
         ${loc.parentCanonId && !loc.isCanonical
           ? `<button type="button" class="cmd-btn" data-action="focus-location" data-id="${esc(loc.parentCanonId)}">Parent Seat →</button>`
           : ''}
@@ -559,6 +565,16 @@ export function renderWildernessCellPanelHTML(world, locId, sim = null) {
           </div>
         </div>
       </div>
+
+      ${cell.isOccupied ? `
+        <div class="intel-row-item" data-testid="wilderness-occupation-banner" style="margin-bottom:8px;border-left:3px solid var(--crimson);background:rgba(130,36,36,0.22);padding:7px 9px;border-radius:4px">
+          <div class="intel-row-title">
+            <strong style="color:#f4b098">⚔ Sector Occupied by ${esc(cell.occupierPolityName || cell.controllerPolityName || 'Hostile Force')}</strong>
+            <span class="intel-meta-inline">Not Annexed</span>
+          </div>
+          <div class="intel-row-sub">Legal sovereignty remains with <strong>${esc(cell.polityName)}</strong> pending ratified Peace Settlement.</div>
+        </div>
+      ` : ''}
 
       <p class="loc-dossier-desc">
         Unfortified ${esc(String(cell.terrain || 'terrain').toLowerCase())} survey sector within ${esc(cell.countyName || cell.regionName)}.

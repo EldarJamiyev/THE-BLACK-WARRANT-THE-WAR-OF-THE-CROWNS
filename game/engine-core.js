@@ -155,8 +155,12 @@ import {
   callAllyToWar,
   arePolitiesAtWar,
   getLiveGarrisonStrength,
-  getDomainPerimeterNodeIds
+  getDomainPerimeterNodeIds,
+  registerChanceryClaim,
+  suppressRebellionAtHolding,
+  updateVassalCharter
 } from './territorial-engine.js';
+import { tickDesirePathDaily } from './l5-settlement-renderer.js';
 
 export const WATCH_NAMES = ['Nightwatch', 'Dawn Watch', 'Midday Watch', 'Dusk Watch'];
 
@@ -268,6 +272,76 @@ export const CAMPAIGN_ENDINGS = Object.freeze([
   }
 ]);
 
+
+export const PHYSICAL_BLACKTHORNE_COMMANDS = Object.freeze(new Set([
+  'VISIT_ROSE_GARDEN',
+  'SWITCH_OUTFIT',
+  'REPAIR_EQUIPMENT'
+]));
+
+export const COURIER_REGENCY_COMMANDS = Object.freeze(new Set([
+  'MUSTER_BANNER',
+  'MUSTER_BLACK_BANNER',
+  'CALL_RESERVISTS',
+  'BUY_IRON_STOCK',
+  'QUEUE_BUILDING'
+]));
+
+export function isEldarAtBlackthorneKeep(state) {
+  const party = state?.logistics?.playerParty;
+  if (!party) return true;
+  const loc = party.locationId || party.currentNodeId || 'blackthorne_keep';
+  if (loc !== 'blackthorne_keep') return false;
+  return !(Array.isArray(party.route) && party.route.length > 1 && Number(party.edgeProgressKm) > 0);
+}
+
+export function computeCourierHoursToBlackthorne(state, graph = null) {
+  const party = state?.logistics?.playerParty || {};
+  const originId = party.locationId || party.currentNodeId || 'blackthorne_keep';
+  const isWinter = Boolean(state?.weather?.isWinter);
+  const speedKmPerDay = isWinter ? 40 : 55;
+  if (originId === 'blackthorne_keep' && !(Array.isArray(party.route) && party.route.length > 1 && Number(party.edgeProgressKm) > 0)) {
+    return { originId, originName: 'Blackthorne Keep', distanceKm: 0, totalHours: 0, speedKmPerDay };
+  }
+  const originNode = graph?.getNode?.(originId) || CANON_SETTLEMENTS.find(x => x.id === originId) || null;
+  const keepNode = graph?.getNode?.('blackthorne_keep') || CANON_SETTLEMENTS.find(x => x.id === 'blackthorne_keep') || null;
+  let distanceKm = 0;
+  if (graph?.findPath && originNode && keepNode && originId !== 'blackthorne_keep') {
+    const plan = graph.findPath(originId, 'blackthorne_keep', { polityId: 'garamov_domain', hasDomainPermit: true, isWinter });
+    if (plan && Number(plan.totalKm) > 0) {
+      distanceKm = Math.round(plan.totalKm);
+    }
+  }
+  if (!distanceKm && originNode && keepNode) {
+    distanceKm = Math.max(25, Math.round(Math.hypot((originNode.x || 0) - (keepNode.x || 0), (originNode.y || 0) - (keepNode.y || 0)) * 0.12));
+  }
+  if (!distanceKm) distanceKm = Math.max(18, Math.round(Number(party.edgeProgressKm || 25)));
+  const totalHours = Math.max(6, Math.min(360, Math.round((distanceKm / speedKmPerDay) * 24)));
+  return {
+    originId,
+    originName: originNode?.name || String(originId).replace(/_/g, ' '),
+    distanceKm,
+    totalHours,
+    speedKmPerDay
+  };
+}
+
+function describeRegencyCourierCommand(cmd) {
+  if (!cmd) return 'Regency Dispatch';
+  if (cmd.type === 'MUSTER_BANNER' || cmd.type === 'MUSTER_BLACK_BANNER') {
+    return `Black Banner Muster (${cmd.tier || cmd.targetTier || '24h'})`;
+  }
+  if (cmd.type === 'CALL_RESERVISTS') {
+    return `Domain Reservists (${Number(cmd.count || 0).toLocaleString()})`;
+  }
+  if (cmd.type === 'BUY_IRON_STOCK') {
+    return `Procure Iron Stock (${Number(cmd.tonnes ?? cmd.tons ?? 5)} t)`;
+  }
+  if (cmd.type === 'QUEUE_BUILDING') {
+    return `Commission Construction (${String(cmd.buildingId || 'works').replace(/_/g, ' ')})`;
+  }
+  return String(cmd.type).replace(/_/g, ' ');
+}
 
 function ensureGeneratedAuthoredSettlementDynamics(state, graph, settlementId) {
   if (!state?.livingRealm || !settlementId) return null;
@@ -770,6 +844,83 @@ export class GameSimulation {
     let feedback = null;
     let commandApplied = true;
     let isDuplicate = false;
+    let customStatus = null;
+    let customReasonCode = null;
+
+    const atKeep = isEldarAtBlackthorneKeep(s);
+    if (!atKeep && !cmd._courierDelivered && !cmd.forceImmediate) {
+      const originInfo = computeCourierHoursToBlackthorne(s, this.graph);
+      if (PHYSICAL_BLACKTHORNE_COMMANDS.has(cmd.type)) {
+        const actionNames = {
+          VISIT_ROSE_GARDEN: "visit Aliya's Rose Conservatory",
+          SWITCH_OUTFIT: 'change sovereign attire at the Keep armoury',
+          REPAIR_EQUIPMENT: 'oversee personal armoury repair at Blackthorne Keep'
+        };
+        const actLabel = actionNames[cmd.type] || 'perform this personal action at Blackthorne Keep';
+        const msg = `Physical presence required: Eldar is currently at ${originInfo.originName} (${originInfo.distanceKm} km away). Return to Blackthorne Keep to ${actLabel}.`;
+        const rejRecord = {
+          commandId,
+          type: cmd.type,
+          ok: false,
+          status: 'rejected',
+          duplicate: false,
+          queued: false,
+          reasonCode: 'PHYSICAL_PRESENCE_REQUIRED',
+          message: msg,
+          reason: msg
+        };
+        this.commandResults.set(commandId, rejRecord);
+        this.lastCommandResult = rejRecord;
+        this.emit('feedback', { message: msg, cmd, result: rejRecord });
+        return false;
+      }
+      if (COURIER_REGENCY_COMMANDS.has(cmd.type) && !cmd.delegated) {
+        const label = describeRegencyCourierCommand(cmd);
+        const etaDays = Math.max(1, Math.ceil(originInfo.totalHours / 24));
+        const dispatchId = `rcq_${s.meta.totalHoursElapsed || 0}_${++this._commandSeq}`;
+        const cleanPayload = { ...cmd };
+        delete cleanPayload.commandId;
+        const entry = {
+          id: dispatchId,
+          commandType: cmd.type,
+          cmdPayload: cleanPayload,
+          label,
+          originLocationId: originInfo.originId,
+          originName: originInfo.originName,
+          targetLocationId: 'blackthorne_keep',
+          distanceKm: originInfo.distanceKm,
+          speedKmPerDay: originInfo.speedKmPerDay,
+          totalHours: originInfo.totalHours,
+          remainingHours: originInfo.totalHours,
+          dispatchedDay: (s.meta.totalDaysElapsed || 0) + 1,
+          etaDay: (s.meta.totalDaysElapsed || 0) + 1 + etaDays
+        };
+        if (!Array.isArray(s.logistics.regencyCourierQueue)) {
+          s.logistics.regencyCourierQueue = [];
+        }
+        s.logistics.regencyCourierQueue.push(entry);
+        const msg = `Regency courier dispatched from ${originInfo.originName} to Blackthorne Keep (${originInfo.distanceKm} km · ~${etaDays}d at ${originInfo.speedKmPerDay} km/day): ${label}.`;
+        this.logChronicle('Regency Courier', msg);
+        const qRecord = {
+          commandId,
+          type: cmd.type,
+          ok: true,
+          status: 'queued_courier',
+          duplicate: false,
+          queued: true,
+          courierDispatchId: dispatchId,
+          etaHours: originInfo.totalHours,
+          message: msg,
+          reason: null
+        };
+        this.commandResults.set(commandId, qRecord);
+        this.lastCommandResult = qRecord;
+        this.markDirty(DIRTY_LOGISTICS | DIRTY_CHRONICLE);
+        this.emit('feedback', { message: msg, cmd, result: qRecord });
+        this.emit('stateChanged', this.state, this.consumeDirtyMask());
+        return true;
+      }
+    }
 
     switch (cmd.type) {
       case 'MARCH_TO': {
@@ -2890,6 +3041,62 @@ export class GameSimulation {
         break;
       }
 
+      case 'REGISTER_CLAIM': {
+        const res = registerChanceryClaim(s, this.graph, cmd.settlementId || cmd.locationId, cmd.claimantPolityId || 'garamov_domain', {
+          costSM: cmd.costSM ?? 350
+        });
+        commandApplied = Boolean(res.ok);
+        feedback = res.message || res.reason;
+        if (res.ok) {
+          this.logChronicle('Chancery Claims', feedback);
+          this.awardSkillXp('diplomacy', 14);
+        }
+        break;
+      }
+
+      case 'SUPPRESS_REBELLION': {
+        const res = suppressRebellionAtHolding(s, this.graph, cmd.settlementId || cmd.locationId, cmd.actorPolityId || 'garamov_domain', {
+          costSM: cmd.costSM ?? 260
+        });
+        commandApplied = Boolean(res.ok);
+        feedback = res.message || res.reason;
+        if (res.ok) {
+          this.logChronicle('Frontier Order', feedback);
+          this.awardSkillXp('martial', 14);
+        }
+        break;
+      }
+
+      case 'UPDATE_VASSAL_CHARTER': {
+        const res = updateVassalCharter(s, this.graph, cmd.vassalPolityId || cmd.polityId, {
+          tributeTier: cmd.tributeTier,
+          autonomyGuaranteed: cmd.autonomyGuaranteed
+        });
+        commandApplied = Boolean(res.ok);
+        feedback = res.message || res.reason;
+        if (res.ok) {
+          recalculateBudgetProjection(s.economy, s.logistics);
+          this.logChronicle('Feudal Charter', feedback);
+          this.awardSkillXp('stewardship', 10);
+        }
+        break;
+      }
+
+      case 'CANCEL_REGENCY_COURIER': {
+        const q = Array.isArray(s.logistics.regencyCourierQueue) ? s.logistics.regencyCourierQueue : [];
+        const targetId = cmd.orderId || cmd.dispatchId || cmd.id;
+        const idx = q.findIndex(item => item.id === targetId);
+        if (idx < 0) {
+          commandApplied = false;
+          feedback = 'No matching pending Regency courier dispatch found.';
+          break;
+        }
+        const [removed] = q.splice(idx, 1);
+        feedback = `Recalled Regency courier dispatch: ${removed.label}.`;
+        this.logChronicle('Regency Courier', feedback);
+        break;
+      }
+
       default: {
         commandApplied = false;
         feedback = `Unsupported command type: ${cmd.type || 'UNKNOWN'}.`;
@@ -2901,9 +3108,10 @@ export class GameSimulation {
       commandId,
       type: cmd.type || 'UNKNOWN',
       ok: Boolean(commandApplied),
-      status: commandApplied ? 'applied' : (isDuplicate ? 'duplicate' : 'rejected'),
+      status: customStatus || (commandApplied ? 'applied' : (isDuplicate ? 'duplicate' : 'rejected')),
       duplicate: Boolean(isDuplicate),
       queued: false,
+      ...(customReasonCode ? { reasonCode: customReasonCode } : {}),
       message: feedback || (commandApplied ? 'Command applied.' : 'Command rejected.'),
       reason: commandApplied ? null : (feedback || 'Command rejected.')
     };
@@ -3117,6 +3325,38 @@ export class GameSimulation {
       this.emit('alert', note);
     }
 
+    // 4B. Regency Courier Dispatch Queue (remote Blackthorne Keep decrees traveling at 55/40 km/day)
+    if (Array.isArray(s.logistics.regencyCourierQueue) && s.logistics.regencyCourierQueue.length > 0) {
+      const arrived = [];
+      for (const item of s.logistics.regencyCourierQueue) {
+        item.remainingHours = Math.max(0, Number(item.remainingHours || 0) - 1);
+        if (item.remainingHours <= 0) arrived.push(item);
+      }
+      if (arrived.length > 0) {
+        s.logistics.regencyCourierQueue = s.logistics.regencyCourierQueue.filter(item => item.remainingHours > 0);
+        for (const item of arrived) {
+          const ok = this.executeCommand({
+            ...(item.cmdPayload || {}),
+            type: item.commandType,
+            _courierDelivered: true
+          });
+          const deliveryMsg = ok
+            ? `Regency courier from ${item.originName} reached Blackthorne Keep — executed: ${item.label}.`
+            : `Regency courier from ${item.originName} reached Blackthorne Keep, but order could not execute (${this.lastCommandResult?.message || item.label}).`;
+          s.alerts.unshift({
+            id: `rcq_arrived_${item.id}`,
+            kind: 'courier',
+            title: `Regency Order Delivered: ${item.label}`,
+            summary: deliveryMsg,
+            locationId: 'blackthorne_keep',
+            read: false
+          });
+          if (s.alerts.length > 24) s.alerts.length = 24;
+          this.logChronicle('Regency Courier', deliveryMsg);
+        }
+      }
+    }
+
     // 5. Daily Midnight Pulse (00:00)
     if (newDay) {
       this.updateSeasonAndWeather();
@@ -3187,6 +3427,7 @@ export class GameSimulation {
         this.emit('alert', { kind: 'dynasty', title: regencyTransition.message });
       }
       tickRegionalGeographyDaily(s, this.graph);
+      tickDesirePathDaily(s);
       const ambientIncident = tickCampaignWorldEvents(s);
       if (ambientIncident) this.logChronicle('World Development', ambientIncident.text);
       recalculateBudgetProjection(s.economy, s.logistics);
@@ -4619,6 +4860,9 @@ export class GameSimulation {
     this.state.logistics = {
       ...baseLog,
       ...cleanParsedLogistics,
+      ...(Array.isArray(parsed.logistics.regencyCourierQueue)
+        ? { regencyCourierQueue: parsed.logistics.regencyCourierQueue.map(item => ({ ...item })) }
+        : {}),
       blackBanner: {
         ...baseLog.blackBanner,
         ...(parsed.logistics.blackBanner || {}),

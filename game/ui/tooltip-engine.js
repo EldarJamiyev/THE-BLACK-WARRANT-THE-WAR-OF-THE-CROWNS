@@ -229,6 +229,7 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
   if (metric === 'map_holding' && spec.locationId) {
     const terr = selectTerritorialStatus(s, spec.locationId, sim.graph);
     if (terr) {
+      const activeLens = String(spec.lens || 'political');
       const node = sim.graph?.getNode?.(spec.locationId) || CANON_SETTLEMENTS.find(x => x.id === spec.locationId);
       const st = s.livingRealm?.settlementStates?.[spec.locationId];
       const sightings = s.intelligence?.lastKnownSightings || {};
@@ -240,7 +241,66 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
       const garrisonLabel = isDirectSight
         ? `${terr.garrisonStrength.toLocaleString()} troops`
         : `~${terr.garrisonStrength.toLocaleString()} est. (${intelTag})`;
+
+      // Lens-adaptive primary telemetry row across all 16 MAP_LENSES
+      let lensRow = null;
+      if (activeLens === 'electors') {
+        const electors = s.politics?.electors || [];
+        const matchEl = electors.find(e => (e.seatId || e.seat) === spec.locationId || e.polityId === terr.legalOwnerId);
+        lensRow = matchEl
+          ? { label: 'Elector Seat Alignment', value: `${matchEl.name || matchEl.id} · ${Math.round(matchEl.eldarSupport ?? 50)}% Eldar Support (${matchEl.leaning || 'undecided'})`, cls: Number(matchEl.eldarSupport ?? 50) >= 65 ? 'good' : 'warn', isLensHighlight: true }
+          : { label: 'Elector Jurisdiction', value: terr.legalOwnerId === 'garamov_domain' ? 'Garamov Sovereign Electorate Base' : 'Non-Electoral Holding', isLensHighlight: true };
+      } else if (activeLens === 'claims_dejure') {
+        const claimNames = terr.claims.map(cid => POLITIES.find(p => p.id === cid)?.name || cid);
+        lensRow = { label: 'De-Jure & Claims', value: claimNames.length ? `Active Claims: ${claimNames.join(', ')}` : `Uncontested De-Jure Seat of ${terr.legalOwnerName}`, cls: claimNames.includes('Garamov Domain') ? 'good' : (claimNames.length ? 'warn' : ''), isLensHighlight: true };
+      } else if (activeLens === 'trade') {
+        const routes = (s.livingRealm?.tradeRoutes || []).filter(r => Array.isArray(r.nodes) && r.nodes.includes(spec.locationId));
+        lensRow = routes.length
+          ? { label: 'Trade Corridor Flow', value: routes.map(r => `${r.name || r.id} (${String(r.status || 'open').toUpperCase()} · ${Math.round(r.flowPct ?? 100)}%)`).join(' · '), cls: routes.some(r => r.status === 'blockaded' || r.status === 'disrupted') ? 'warn' : 'good', isLensHighlight: true }
+          : { label: 'Trade Access', value: `Local Market Integrity ${Math.round(st?.tradeIntegrity ?? 82)}%`, isLensHighlight: true };
+      } else if (activeLens === 'supply') {
+        const foodT = Math.round(st?.foodBalanceT ?? 160);
+        const depotCap = Math.round(node?.depotCapacityT ?? 220);
+        lensRow = { label: 'Supply & Depot Stock', value: `${foodT} t balance · ${depotCap} t depot cap${terr.underSiege ? ' (SEVERED BY SIEGE)' : ''}`, cls: (terr.underSiege || foodT < 110) ? 'warn' : 'good', isLensHighlight: true };
+      } else if (activeLens === 'economy_wealth') {
+        const prosp = Math.round(st?.prosperityPct ?? (node?.tier === 'capital' ? 82 : 62));
+        const dev = Math.round(st?.devastation ?? st?.devastationPct ?? 0);
+        lensRow = { label: 'Wealth & Prosperity', value: `${prosp}% Prosperity${dev > 0 ? ` · ${dev}% War Devastation` : ' · Intact Tax Base'}`, cls: dev >= 20 ? 'warn' : (prosp >= 75 ? 'good' : ''), isLensHighlight: true };
+      } else if (activeLens === 'military_garrison') {
+        const readiness = Math.round(st?.garrisonReadiness ?? 84);
+        lensRow = { label: 'Fortress & Garrison', value: `Tier ${node?.fortLevel ?? 1}/5 Walls · ${garrisonLabel} · ${readiness}% Readiness`, cls: terr.underSiege ? 'warn' : 'good', isLensHighlight: true };
+      } else if (activeLens === 'pops_unrest') {
+        const unrest = Math.round(st?.unrest ?? 12);
+        const scarcity = Math.round(st?.scarcityLevel ?? 10);
+        lensRow = { label: 'POPs & Unrest Risk', value: `${(node?.population || 0).toLocaleString()} souls · ${unrest}% Unrest · ${scarcity}% Scarcity${unrest >= 70 ? ' (REVOLT RISK)' : ''}`, cls: unrest >= 45 ? 'warn' : 'good', isLensHighlight: true };
+      } else if (activeLens === 'weather') {
+        const isWin = Boolean(s.weather?.isWinter);
+        const elev = Math.round(node?.elevationM ?? 280);
+        const snowZone = isWin || elev >= 1400;
+        lensRow = { label: 'Weather & March Impact', value: `${s.weather?.season || 'Late Autumn'} · ${snowZone ? 'Snowfront (-25% march speed)' : 'Clear Roads (100% march speed)'} · ${elev} m`, cls: snowZone ? 'warn' : 'good', isLensHighlight: true };
+      } else if (activeLens === 'diplomacy') {
+        const focal = spec.focalPolityId || 'garamov_domain';
+        const polRel = terr.legalOwnerId === focal ? 'Focal Sovereign Realm' : (terr.activeWarId ? 'Active Belligerent (At War)' : 'Diplomatic Relation Active');
+        lensRow = { label: 'Diplomatic Posture', value: `${polRel} · Ruler: ${terr.rulerName}`, cls: terr.activeWarId ? 'warn' : '', isLensHighlight: true };
+      } else if (activeLens === 'wars_occupation') {
+        lensRow = { label: 'Theater Status', value: terr.underSiege ? `Under Active Siege (Day ${terr.activeSiege?.daysElapsed ?? 0})` : (terr.isOccupied ? `Military Occupation by ${terr.occupierName}` : (terr.activeWarId ? 'Active Belligerent Territory' : 'At Peace')), cls: (terr.underSiege || terr.isOccupied || terr.activeWarId) ? 'warn' : 'good', isLensHighlight: true };
+      } else if (activeLens === 'frontier_writs') {
+        const permitted = (s.politics?.domainPermits || []).includes(terr.legalOwnerId);
+        lensRow = { label: 'Frontier Writ Status', value: node?.closedFrontier ? '565 km Closed Domain Frontier (Eldar Writ Required)' : (permitted ? 'Active Domain Transit Permit Granted' : 'Open External Corridor'), cls: node?.closedFrontier ? 'good' : '', isLensHighlight: true };
+      } else if (activeLens === 'terrain') {
+        lensRow = { label: 'Terrain & Elevation', value: `${String(node?.terrain || 'highlands').replace(/_/g, ' ')} · ${Math.round(node?.elevationM ?? 260)} m · Def Bonus +${Math.min(45, (node?.fortLevel || 1) * 8)}%`, isLensHighlight: true };
+      } else if (activeLens === 'fog_of_war') {
+        lensRow = { label: 'Epistemic Intelligence', value: intelTag, cls: isDirectSight ? 'good' : 'warn', isLensHighlight: true };
+      } else if (activeLens === 'locations_24k') {
+        lensRow = { label: 'Survey Registry', value: `${node?.isCanonical !== false ? 'Canonical Seat' : 'Expanded Survey Site'} · ${terr.legalOwnerName}`, isLensHighlight: true };
+      } else if (activeLens === 'parchment_atlas') {
+        lensRow = { label: 'Imperial Cartography', value: `${terr.legalOwnerName} · ${node?.region || 'Continental Atlas'}`, isLensHighlight: true };
+      } else {
+        lensRow = { label: 'Realm Sovereignty', value: `${terr.legalOwnerName} · ${terr.rulerName} · ${String(node?.kind || 'Holding')}`, cls: terr.isOccupied ? 'warn' : '', isLensHighlight: true };
+      }
+
       const rows = [
+        ...(lensRow ? [lensRow] : []),
         { label: 'Legal Owner', value: `${terr.legalOwnerName} (${terr.rulerName})` },
         ...(terr.isOccupied ? [{ label: 'Military Occupier', value: `${terr.occupierName} (Temporary Occupation — War ${terr.activeWarId || 'Active'})`, cls: 'warn' }] : []),
         ...(terr.underSiege ? [{ label: 'Active Siege', value: `Day ${terr.activeSiege?.daysElapsed ?? 0} · Walls ${terr.activeSiege?.wallIntegrityPct ?? 90}% · Granary ${terr.activeSiege?.defenderGranaryDays ?? 21}d`, cls: 'warn' }] : []),
@@ -252,6 +312,7 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
       ];
       return {
         title: terr.name,
+        lens: activeLens,
         badge: terr.isOccupied ? `OCCUPIED · ${terr.occupierName}` : terr.underSiege ? 'UNDER SIEGE' : terr.legalOwnerName,
         rows
       };

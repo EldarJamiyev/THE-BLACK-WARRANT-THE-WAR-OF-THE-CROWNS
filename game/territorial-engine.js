@@ -1285,15 +1285,29 @@ export function computeTerritorialFiscalImpact(state, polityId = 'garamov_domain
     }
   }
 
+  // Feudal Vassal Tribute (strictly 0 unless polities have liegePolityId === polityId)
+  let vassalCount = 0;
+  let dailyVassalTributeSM = 0;
+  for (const pp of Object.values(lr.polityPolitics || {})) {
+    if (!pp || pp.liegePolityId !== polityId || pp.polityId === polityId) continue;
+    vassalCount++;
+    const rate = pp.vassalCharter?.tributeTier === 'high'
+      ? 95
+      : (pp.vassalCharter?.tributeTier === 'low' ? 35 : 65);
+    dailyVassalTributeSM += rate;
+  }
+
   return {
     baseOwnedCount,
     currentLegalOwned,
     extraCededOwned,
     lostCoreHoldings,
     occupiedHoldings,
+    vassalCount,
     dailyExtraTaxSM,
+    dailyVassalTributeSM,
     dailyOccupationUpkeepSM,
-    dailyNetTerritorialSM: dailyExtraTaxSM - dailyOccupationUpkeepSM,
+    dailyNetTerritorialSM: dailyExtraTaxSM + dailyVassalTributeSM - dailyOccupationUpkeepSM,
     dailyOccupationGrainT
   };
 }
@@ -1397,6 +1411,123 @@ export function applyPolitySuccessionOrVassalage(state, graph, polityId, options
     rulerName: pp.rulerName,
     liegePolityId: pp.liegePolityId,
     message: `${pp.name} authority updated (${changes.join(', ')}).`
+  };
+}
+
+/**
+ * Register a formal Compact/Chancery territorial claim on a foreign holding (costs 350 SM).
+ */
+export function registerChanceryClaim(state, graph, settlementId, claimantPolityId = 'garamov_domain', options = {}) {
+  const lr = ensureTerritorialState(state, graph);
+  const status = selectTerritorialStatus(state, settlementId, graph);
+  if (!status) return { ok: false, reason: `Unknown holding "${settlementId}".` };
+  if (status.legalOwnerId === claimantPolityId) {
+    return { ok: false, reason: `${status.name} is already lawfully owned by ${status.legalOwnerName}.` };
+  }
+  const st = lr.settlementStates?.[settlementId] || lr.generatedTerritorialOverrides?.[settlementId] || null;
+  if (!st) return { ok: false, reason: `No territorial record available for ${status.name}.` };
+  if (!Array.isArray(st.claims)) st.claims = [];
+  if (st.claims.includes(claimantPolityId)) {
+    return { ok: false, reason: `A formal Chancery claim on ${status.name} is already registered.` };
+  }
+  const costSM = Math.max(0, Number(options.costSM ?? 350));
+  if (claimantPolityId === 'garamov_domain' && costSM > 0) {
+    if ((state.economy?.treasurySM || 0) < costSM) {
+      return { ok: false, reason: `Insufficient treasury (${costSM.toLocaleString()} SM required to register a formal Chancery claim).` };
+    }
+    applyTreasuryDelta(state.economy, -costSM);
+  }
+  st.claims.push(claimantPolityId);
+  bumpTerritorialRevision(state);
+  return {
+    ok: true,
+    settlementId,
+    claimantPolityId,
+    costSM,
+    message: `Chancery claim formally registered on ${status.name} (${costSM} SM) — unlocks Border Claim Casus Belli and reduces peace annexation cost.`
+  };
+}
+
+/**
+ * Suppress partisan unrest or a Hollow Crown rebel seizure at a holding (costs 260 SM).
+ */
+export function suppressRebellionAtHolding(state, graph, settlementId, actorPolityId = 'garamov_domain', options = {}) {
+  const lr = ensureTerritorialState(state, graph);
+  const status = selectTerritorialStatus(state, settlementId, graph);
+  if (!status) return { ok: false, reason: `Unknown holding "${settlementId}".` };
+  const st = lr.settlementStates?.[settlementId] || lr.generatedTerritorialOverrides?.[settlementId] || null;
+  if (!st) return { ok: false, reason: `No settlement ledger found for ${status.name}.` };
+  const isRebelOccupied = status.isOccupied && status.occupierId === 'hollow_crown';
+  const matchingRebels = (state.parties || []).filter(
+    p => p && p.archetype === 'rebel_band' && (p.currentNodeId === settlementId || p.locationId === settlementId || p.targetNodeId === settlementId)
+  );
+  const highUnrest = (st.unrest ?? 0) >= 40;
+  if (!isRebelOccupied && !matchingRebels.length && !highUnrest) {
+    return { ok: false, reason: `${status.name} has no active insurrection or severe unrest to suppress.` };
+  }
+  const costSM = Math.max(0, Number(options.costSM ?? 260));
+  if (actorPolityId === 'garamov_domain' && costSM > 0) {
+    if ((state.economy?.treasurySM || 0) < costSM) {
+      return { ok: false, reason: `Insufficient treasury (${costSM.toLocaleString()} SM required to dispatch suppression patrol).` };
+    }
+    applyTreasuryDelta(state.economy, -costSM);
+  }
+  let liberated = false;
+  if (isRebelOccupied) {
+    const lib = liberateOrRecaptureHolding(state, graph, settlementId, actorPolityId, { method: 'rebellion_suppression' });
+    liberated = Boolean(lib.ok);
+  }
+  if (matchingRebels.length > 0 && Array.isArray(state.parties)) {
+    const removeIds = new Set(matchingRebels.map(p => p.id));
+    state.parties = state.parties.filter(p => !removeIds.has(p.id));
+  }
+  st.unrest = Math.max(8, Math.round((st.unrest ?? 40) - 38));
+  st.garrisonReadiness = Math.min(100, Math.round((st.garrisonReadiness ?? 75) + 12));
+  bumpTerritorialRevision(state);
+  return {
+    ok: true,
+    settlementId,
+    liberated,
+    rebelsDispersed: matchingRebels.length,
+    unrestAfter: st.unrest,
+    message: `Suppression force restored order at ${status.name} (${costSM} SM${liberated ? ' · liberated from insurgents' : ''}${matchingRebels.length ? ` · ${matchingRebels.length} rebel band(s) dispersed` : ''} · unrest now ${st.unrest}%).`
+  };
+}
+
+/**
+ * Update feudal vassal charter obligations (tributeTier: 'low' | 'standard' | 'high', autonomy: boolean).
+ */
+export function updateVassalCharter(state, graph, vassalPolityId, charter = {}) {
+  const lr = ensureTerritorialState(state, graph);
+  const pp = lr.polityPolitics?.[vassalPolityId];
+  if (!pp) return { ok: false, reason: `Unknown vassal polity "${vassalPolityId}".` };
+  if (pp.liegePolityId !== 'garamov_domain') {
+    return { ok: false, reason: `${pp.name} is not currently a sworn vassal of Garamov Domain.` };
+  }
+  const tier = ['low', 'standard', 'high'].includes(charter.tributeTier)
+    ? charter.tributeTier
+    : (pp.vassalCharter?.tributeTier || 'standard');
+  const autonomyGuaranteed = charter.autonomyGuaranteed !== undefined
+    ? Boolean(charter.autonomyGuaranteed)
+    : Boolean(pp.vassalCharter?.autonomyGuaranteed);
+  const prevTier = pp.vassalCharter?.tributeTier || 'standard';
+  pp.vassalCharter = {
+    tributeTier: tier,
+    autonomyGuaranteed,
+    updatedDay: getCurrentDay(state)
+  };
+  const loyaltyShift = tier === 'low' ? 6 : (tier === 'high' ? -7 : (prevTier === 'high' ? 4 : 0));
+  const autoBonus = autonomyGuaranteed ? 4 : 0;
+  pp.vassalLoyaltyAvg = Math.max(15, Math.min(100, Math.round((pp.vassalLoyaltyAvg ?? 74) + loyaltyShift + autoBonus)));
+  const dailyTribute = tier === 'high' ? 95 : (tier === 'low' ? 35 : 65);
+  bumpTerritorialRevision(state);
+  return {
+    ok: true,
+    vassalPolityId,
+    tributeTier: tier,
+    dailyTributeSM: dailyTribute,
+    vassalLoyaltyAvg: pp.vassalLoyaltyAvg,
+    message: `Updated feudal charter for ${pp.name}: ${tier.toUpperCase()} tribute (${dailyTribute} SM/day)${autonomyGuaranteed ? ' · local autonomy guaranteed' : ''} · loyalty ${pp.vassalLoyaltyAvg}%.`
   };
 }
 

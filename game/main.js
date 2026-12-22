@@ -1414,7 +1414,19 @@ class BlackWarrantApp {
       const route = !this.dragState ? this.getMemoizedRoutePreview(settlement.id) : null;
       this.setHoveredRoutePreview(route);
       const terr = this.sim?.state ? selectTerritorialStatus(this.sim.state, settlement.id, this.sim.graph) : null;
-      const tipModel = this.sim?.state ? buildTooltipDataForTarget(this.sim, { metric: 'map_holding', locationId: settlement.id }) : null;
+      const activeLens = this.mapRenderer?.lens || 'political';
+      const tipModel = this.sim?.state
+        ? buildTooltipDataForTarget(this.sim, {
+            metric: 'map_holding',
+            locationId: settlement.id,
+            lens: activeLens,
+            focalPolityId: this.mapRenderer?.selectedDiplomacyPolityId || 'garamov_domain'
+          })
+        : null;
+      const lensHighlightRow = tipModel?.rows?.find(r => r.isLensHighlight) || null;
+      const lensHighlightHtml = lensHighlightRow
+        ? `<span class="mht-route ${lensHighlightRow.cls === 'warn' ? 'warn' : ''}" data-lens-row="${escAttr(activeLens)}"><strong>${escAttr(lensHighlightRow.label)}:</strong> ${escAttr(lensHighlightRow.value)}</span>`
+        : '';
       const liveOwnerId = terr?.legalOwnerId || settlement.polityId || 'garamov_domain';
       const pol = POLITIES.find(p => p.id === liveOwnerId);
       const ownerName = terr?.legalOwnerName || pol?.name || liveOwnerId;
@@ -1464,6 +1476,7 @@ class BlackWarrantApp {
               </div>
               <span style="color:var(--ink-muted)">${escAttr(pol?.shortName || ownerName)} · ${escAttr(hydroTag)}${tagLabel} · Pop ${(settlement.population || 0).toLocaleString()}${elevStr}</span>
               ${statusPills ? `<div style="margin-top:2px;display:flex;flex-wrap:wrap;gap:4px">${statusPills}</div>` : ''}
+              ${lensHighlightHtml}
               ${routeNote}
               ${extraWarning}
             </div>
@@ -1482,6 +1495,7 @@ class BlackWarrantApp {
               <small>Legal Owner: ${escAttr(ownerName)} · ${escAttr(hydroTag)}</small>
               ${statusPills ? `<div style="margin:2px 0;display:flex;flex-wrap:wrap;gap:4px">${statusPills}</div>` : ''}
               <span class="mht-stats tabular">Pop ${(settlement.population || 0).toLocaleString()}${settlement.fortLevel ? ` · Fort Lvl ${settlement.fortLevel}` : ''}${escAttr(garrisonTxt)}${elevStr}</span>
+              ${lensHighlightHtml}
               ${routeNote}
               ${extraWarning}
             </div>
@@ -1722,9 +1736,17 @@ class BlackWarrantApp {
           }
           this.closeModal();
         }
+      } else if (action === 'cancel-regency-courier') {
+        audio.playClick();
+        const dispatchId = actEl.dataset.id;
+        if (dispatchId) {
+          this.sim.enqueueCommand({ type: 'CANCEL_REGENCY_COURIER', dispatchId });
+          if (this.activeViewMode === 'seat') this.renderSovereignSeatView();
+        }
       } else if (action === 'muster-banner') {
         audio.playWarHorn();
         this.sim.enqueueCommand({ type: 'MUSTER_BANNER', tier: actEl.dataset.tier });
+        if (this.activeViewMode === 'seat') this.renderSovereignSeatView();
       } else if (action === 'call-reservists') {
         audio.playWarHorn();
         this.sim.enqueueCommand({ type: 'CALL_RESERVISTS', count: Number(actEl.dataset.count) });
@@ -2062,6 +2084,67 @@ class BlackWarrantApp {
           rulerName: heirChar?.name || `Regency Compact of ${POLITIES.find(p => p.id === targetPolityId)?.shortName || targetPolityId}`,
           sponsorCostSM: 600,
           reason: 'Garamov-Brokered Lawful Succession Settlement'
+        });
+        if (res?.message) this.showFeedback(res.message);
+        this.markMapDirty();
+        this.renderDrawer();
+        this.refreshHUD();
+      } else if (action === 'register-claim') {
+        audio.playSealStamp();
+        const targetSettlementId = actEl.dataset.locationId || actEl.dataset.settlementId;
+        const res = this.sim.enqueueCommand({
+          type: 'REGISTER_CLAIM',
+          claimantPolityId: 'garamov_domain',
+          settlementId: targetSettlementId,
+          costSM: 350
+        });
+        if (res?.message) this.showFeedback(res.message);
+        this.markMapDirty();
+        this.renderDrawer();
+        if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
+        this.refreshHUD();
+      } else if (action === 'register-claim-form') {
+        audio.playSealStamp();
+        const sel = document.getElementById('claimTargetSelect');
+        const targetSettlementId = sel?.value;
+        if (!targetSettlementId) {
+          this.showFeedback('Select an eligible holding first.');
+        } else {
+          const res = this.sim.enqueueCommand({
+            type: 'REGISTER_CLAIM',
+            claimantPolityId: 'garamov_domain',
+            settlementId: targetSettlementId,
+            costSM: 350
+          });
+          if (res?.message) this.showFeedback(res.message);
+          this.markMapDirty();
+          this.renderDrawer();
+          if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
+          this.refreshHUD();
+        }
+      } else if (action === 'suppress-rebellion') {
+        audio.playSealStamp();
+        const targetSettlementId = actEl.dataset.locationId || actEl.dataset.settlementId;
+        const res = this.sim.enqueueCommand({
+          type: 'SUPPRESS_REBELLION',
+          actorPolityId: 'garamov_domain',
+          settlementId: targetSettlementId,
+          costSM: 260
+        });
+        if (res?.message) this.showFeedback(res.message);
+        this.markMapDirty();
+        this.renderDrawer();
+        if (this.selectedLocationDossierId) this.refreshLocationDossierOnly();
+        this.refreshHUD();
+      } else if (action === 'update-vassal-charter') {
+        audio.playSealStamp();
+        const vassalPolityId = actEl.dataset.polityId;
+        const tributeTier = actEl.dataset.tier || actEl.dataset.obligation || 'standard';
+        const res = this.sim.enqueueCommand({
+          type: 'UPDATE_VASSAL_CHARTER',
+          liegePolityId: 'garamov_domain',
+          vassalPolityId,
+          tributeTier
         });
         if (res?.message) this.showFeedback(res.message);
         this.markMapDirty();
