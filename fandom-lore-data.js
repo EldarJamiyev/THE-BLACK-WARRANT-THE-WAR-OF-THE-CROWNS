@@ -429,7 +429,16 @@ export const FANDOM_ARCHIVE_REGISTRIES = Object.freeze({
   foundingTimeline: GARAMOV_SECOND_FOUNDING_TIMELINE,
   academy: Object.freeze({
     institution: BLACKTHORNE_ACADEMY,
-    headmaster: ACADEMY_HEADMASTER,
+    headmaster: Object.freeze({
+      id: ACADEMY_HEADMASTER.id,
+      name: ACADEMY_HEADMASTER.name,
+      ageAtCampaignStart: ACADEMY_HEADMASTER.ageAtCampaignStart,
+      title: ACADEMY_HEADMASTER.title,
+      role: ACADEMY_HEADMASTER.role,
+      biography: ACADEMY_HEADMASTER.biography,
+      philosophy: ACADEMY_HEADMASTER.philosophy,
+      commandAuthority: ACADEMY_HEADMASTER.commandAuthority
+    }),
     facilities: ACADEMY_FACILITIES,
     skills: ACADEMY_COMBAT_SKILLS,
     qualificationFloor: BLACK_BANNER_QUALIFICATION_FLOOR,
@@ -443,7 +452,16 @@ export const FANDOM_ARCHIVE_REGISTRIES = Object.freeze({
     measures: DEEP_REACH_FIVE_MEASURES,
     organizations: DEEP_REACH_WORK_ORGANIZATIONS,
     campaignArcs: DEEP_REACH_CAMPAIGN_ARCS,
-    steward: KORVIN_VARGA_CHARACTER
+    steward: Object.freeze({
+      id: KORVIN_VARGA_CHARACTER.id,
+      name: KORVIN_VARGA_CHARACTER.name,
+      title: KORVIN_VARGA_CHARACTER.title,
+      ageAtCampaignStart: KORVIN_VARGA_CHARACTER.ageAtCampaignStart,
+      biography: KORVIN_VARGA_CHARACTER.biography,
+      publicStance: KORVIN_VARGA_CHARACTER.publicStance,
+      publicKnowledge: KORVIN_VARGA_CHARACTER.publicKnowledge,
+      formativeHistory: Object.freeze([...KORVIN_VARGA_CHARACTER.formativeHistory])
+    })
   }),
   surface: Object.freeze({
     locations: GAZETTEER_LOCATIONS,
