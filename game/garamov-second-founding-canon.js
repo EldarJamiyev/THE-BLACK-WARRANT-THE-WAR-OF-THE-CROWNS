@@ -65,4 +65,4 @@ export const GARAMOV_SECOND_FOUNDING_AI_CONTEXT = [
   'The five location dilemmas are Coldflame Seam at Ironvein; Sluice-Gate Rationing at Grimwater; Smugglers’ Blaze in Crowglass Forest; Embargo Gambit at Frostgate Outer Hall; and Whitebarrow Restitution. They change existing settlement, treasury, route and institutional state only; they add no pins, population, garrison or force totals.'
 ].join(' ');
 export function getGaramovSecondFoundingEvent(eventId){return GARAMOV_SECOND_FOUNDING_TIMELINE.find(event=>event.id===eventId)||null;}
-export function getGaramovEventsForEldarAge(age){return GARAMOV_SECOND_FOUNDING_TIMELINE.filter(event=>event.age===age||(typeof event.age==='string'&&event.age.split(/[–-]/).includes(String(age))));}
+export function getGaramovEventsForEldarAge(age){const numericAge=Number(age);return GARAMOV_SECOND_FOUNDING_TIMELINE.filter(event=>event.age===age||(typeof event.age==='string'&&event.age.split(/[–-]/).includes(String(age)))||(Number.isFinite(numericAge)&&event.ageRange&&numericAge>=event.ageRange.from&&numericAge<=event.ageRange.to));}
