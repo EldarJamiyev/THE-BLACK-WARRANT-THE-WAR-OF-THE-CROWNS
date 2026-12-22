@@ -93,6 +93,19 @@ test('Second Founding and age-anchored timeline preserve the chronology', () => 
   assert.match(founding.eldar.age25, /Second Garamov Compact/);
   assert.equal(founding.eldar.campaignDay1, 'Age 32; twelve years of de facto restored administration and seven years of formal recognition.');
   assert.equal(founding.togrulAges.campaignStart, 28);
+  const byTitle = new Map(FANDOM_CANONICAL_TIMELINE.map(item => [item.title, item.age]));
+  assert.equal(byTitle.get('Roderan’s execution and Elira’s seizure'), founding.timeline.execution);
+  assert.equal(byTitle.get('Frostgate Relief'), founding.timeline.frostgateRelief);
+  assert.equal(byTitle.get('Blackthorne Keep recovered'), founding.timeline.blackthorneRecovery);
+  assert.equal(byTitle.get('The Black Banner founded'), founding.timeline.blackBannerFounding);
+  assert.equal(byTitle.get('Widow’s Notch'), founding.timeline.widowNotch);
+  assert.equal(byTitle.get('Red Thaw and Second Compact'), founding.timeline.redThawAndSecondCompact);
+  assert.equal(byTitle.get('The Unforgiven Mistake'), founding.timeline.unforgivenMistake);
+  assert.equal(byTitle.get('Elira dies in custody'), founding.timeline.eliraDeath);
+  assert.equal(byTitle.get('Greybridge'), founding.timeline.greybridge);
+  assert.equal(byTitle.get('Eldar and Aliya marry'), founding.timeline.aliyaMarriage);
+  assert.equal(byTitle.get('Late Autumn · 06:00 · Dawn Watch'), founding.timeline.campaignStart);
+  assert.equal(FANDOM_HISTORY_STORIES.some(story => story.paragraphs.join(' ').includes('Serella is 19')), false);
 });
 
 test('Academy lore comes from its runtime registry and preserves qualification rules', () => {
@@ -148,6 +161,9 @@ test('lore page wires the new codex and removes known contradictory labels', () 
     'hereditary House Garamov stewardship'
   ]) assert.equal(html.includes(obsolete), false, `obsolete lore text remains: ${obsolete}`);
   assert.match(html, /atl_second_compact/);
+  assert.match(html, /The Recovery of Blackthorne Keep & Public Mandate/);
+  assert.match(html, /The Red Thaw & The Second Garamov Compact/);
+  assert.match(html, /First &amp; Second Compacts/);
 });
 
 test('codex CSS is page-scoped and client module does not create campaign state', () => {
@@ -155,7 +171,11 @@ test('codex CSS is page-scoped and client module does not create campaign state'
   const js = read('fandom-lore.js');
   assert.match(css, /#garamovcodex/);
   assert.match(css, /prefers-reduced-motion/);
+  assert.match(css, /gc-cross-section/);
   assert.match(js, /FANDOM_ARCHIVE_REGISTRIES/);
   assert.match(js, /window\.setView/);
+  assert.match(js, /gcDeepReachCrossSection/);
+  assert.match(js, /publicKnowledge/);
+  assert.doesNotMatch(js, /hiddenKnowledge/);
   assert.doesNotMatch(js, /localStorage|sessionStorage|EngineCore|applyDeepReachOrder|tickDeepReach/);
 });
