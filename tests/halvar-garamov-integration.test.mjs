@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { GameSimulation } from '../game/engine-core.js';
+import { CognitiveNPCBrain } from '../game/npc-brain.js';
 import {
   HALVAR_GARAMOV_CHARACTER,
   HALVAR_GARAMOV_ID,
@@ -35,6 +36,18 @@ test('Halvar is a searchable supplemental NPC without changing fixed canonical c
   assert.equal(capabilities.canFullParley, true);
   assert.equal(capabilities.canAutonomousDecide, false);
   assert.equal(CANON_CHARACTERS.some(character => character.id === HALVAR_GARAMOV_ID), false);
+  const sim = new GameSimulation({ seed: 20261226 });
+  const brain = new CognitiveNPCBrain(sim.state);
+  assert.equal(brain.getCharacter(HALVAR_GARAMOV_ID).name, 'Halvar Garamov');
+  assert.match(brain.getCharacter(HALVAR_GARAMOV_ID).voice, /clipped northern phrasing/i);
+  const memory = brain.getRecord(HALVAR_GARAMOV_ID);
+  assert.equal(memory.trust, 64);
+  assert.equal(memory.standing, 15);
+  assert.equal(memory.deterrence, 95);
+  assert.equal(memory.respect, 92);
+  assert.equal(memory.loyalty, 78);
+  assert.equal(memory.affection, 74);
+  assert.equal(memory.resentment, 58);
   assert.equal(HALVAR_GARAMOV_CHARACTER.ageAtCampaignStart, 54);
   assert.equal(HALVAR_GARAMOV_CHARACTER.personality.cruelty, 88);
   assert.equal(HALVAR_GARAMOV_CHARACTER.attributes.fieldcraft, 94);
