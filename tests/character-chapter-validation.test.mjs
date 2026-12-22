@@ -42,7 +42,7 @@ test("completed character chapters are registered, single-viewpoint and at least
   const expected = [
     ["01-aliya-the-rose-against-the-black-stone.md", "Aliya Jamiyeva", 10029],
     ["02-serella-the-keeper-of-the-register.md", "Serella Garamov", 14231],
-    ["03-eldar-the-weight-of-the-black-stone.md", "Eldar Garamov", 16468],
+    ["03-eldar-the-weight-of-the-black-stone.md", "Eldar Garamov", 16569],
     ["04-cassian-the-price-of-a-secret.md", "Cassian Garamov", 15724],
     ["04-eldar-the-measure-of-what-remains.md", "Eldar Garamov", 11433],
     ["05-cassian-the-silver-between-us.md", "Cassian Garamov", 10874],
@@ -74,5 +74,5 @@ test("completed character chapters are registered, single-viewpoint and at least
     assert.equal(chapters.get(file).words, words);
   }
 
-  assert.equal(result.chapters.reduce((sum, chapter) => sum + chapter.words, 0), 353664);
+  assert.equal(result.chapters.reduce((sum, chapter) => sum + chapter.words, 0), 353765);
 });
