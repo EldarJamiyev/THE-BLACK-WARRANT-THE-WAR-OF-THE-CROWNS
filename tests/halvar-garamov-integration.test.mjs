@@ -19,7 +19,6 @@ import { CHARACTER_LINEAGE_MAP, POLITICAL_ARCHIVE_CARDS } from '../game/politica
 import { getDirectedRelationship } from '../game/living-realm.js';
 import {
   CAMPAIGN_EVENT_TEMPLATES,
-  createInitialCampaignEventState,
   evaluateCampaignEventCandidates,
   recordCampaignDilemmaResolution
 } from '../game/campaign-event-engine.js';
