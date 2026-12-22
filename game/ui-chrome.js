@@ -379,7 +379,7 @@ export function renderOutlinerTimers(sim, mapRenderer) {
   items.push({
     id: 'zoom',
     title: mapRenderer.getZoomTier().name,
-    detail: `Scale ${mapRenderer.scale.toFixed(2)}× · 1,080 navigable locations (24,000 records) · ${formatCanonicalNumber((storyCardBridge.coreCount || 10) + (storyCardBridge.extendedCount || 1000))} cards`
+    detail: `Scale ${mapRenderer.scale.toFixed(2)}× · 1,080 navigable locations (24,000 records) · ${formatCanonicalNumber((storyCardBridge.coreCount || 10) + (storyCardBridge.extendedCount || 1015))} cards`
   });
 
   return items.map(it => `

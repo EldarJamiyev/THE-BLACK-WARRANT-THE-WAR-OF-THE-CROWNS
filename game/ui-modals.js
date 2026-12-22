@@ -699,7 +699,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
       <div class="parley-mobile-tabs" role="tablist" aria-label="Parley panes">
         <button type="button" class="cmd-btn ${mobileParleyTab === 'chat' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="chat">Dialogue</button>
         <button type="button" class="cmd-btn ${mobileParleyTab === 'dossier' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="dossier">7-Axis Dossier</button>
-        <button type="button" class="cmd-btn ${mobileParleyTab === 'evidence' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="evidence">1,010 Evidence (${attachedIds.length})</button>
+        <button type="button" class="cmd-btn ${mobileParleyTab === 'evidence' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="evidence">1,025 Evidence (${attachedIds.length})</button>
       </div>
       <aside class="dialogue-col-left">
         <div class="dialogue-portrait-frame">
@@ -1790,7 +1790,7 @@ export function renderDilemmaModalHTML(dilemma, sim) {
           </div>
           <p class="decree-letter-body">${esc(dilemma.summary)}</p>
           <div class="decree-letter-foot">
-            <span>Witnessed under High Law · 1,010 Canon Annals</span>
+            <span>Witnessed under High Law · 1,025 Canon Annals</span>
             ${renderCrimsonWaxSealSVG(sealedBy)}
           </div>
         </div>

@@ -1660,11 +1660,11 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
         </div>
       </div>
       <div class="drawer-section">
-        <h3>1,000 Extended Story Cards + 10 Constitutional Core Cards</h3>
+        <h3>1,015 Extended Story Cards + 10 Constitutional Core Cards</h3>
         <div class="kv-row"><span>Constitutional Core</span><strong>10 Cards (Precedence Tier 1)</strong></div>
-        <div class="kv-row"><span>Extended Survey Archive</span><strong style="color:var(--gold-bright)">${storyCardBridge.extendedCount || 1000} Cards Indexed</strong></div>
+        <div class="kv-row"><span>Extended Survey Archive</span><strong style="color:var(--gold-bright)">${storyCardBridge.extendedCount || 1015} Cards Indexed</strong></div>
         <div style="margin:8px 0">
-          <input id="cardSearchInput" type="search" value="${esc(cardQuery)}" placeholder="Search 1,000 Story Cards (e.g., P-001, G-01, Rovan, Blackfen, Pillar)…" aria-label="Search 1,000 story cards" style="width:100%;padding:7px 9px;background:#150f0b;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
+          <input id="cardSearchInput" type="search" value="${esc(cardQuery)}" placeholder="Search 1,025 Story Cards (e.g., P-001, G-01, Rovan, Blackfen, Pillar)…" aria-label="Search 1,025 story cards" style="width:100%;padding:7px 9px;background:#150f0b;border:1px solid var(--border-strong);border-radius:4px;font-size:12px">
         </div>
         <div class="action-row" style="margin-top:0;margin-bottom:8px">
           ${Object.entries(STORY_CARD_CATEGORY_LABELS).map(([catId, label]) => `

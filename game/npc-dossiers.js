@@ -576,7 +576,7 @@ export const VOICE_PROFILES = Object.freeze({
     pitchHz: 126,
     voice: 'Rapid, practical, impatient with pride; thinks only in mule loads, wheel grease, and salt-pork barrels.',
     vocabulary: 'baggage train, pack-mule, fodder sack, axle, wagon ration, depot',
-    openerAction: '*chalks fresh axle totals across a slate crate while two supply drivers haul salt-fish sacks past the courtyard*',
+    openerAction: '*chalks fresh axle totals beside the Frostgate Exchange Yard weighbeam while two supply drivers unload fodder and salt-fish beyond the Outer Hall*',
     openerLine: 'Swords look handsome on tapestries, Eldar, yet horses eat four and a half kilos of hay daily whether you win or lose.',
     redLines: 'Refuses to send baggage carts into mountain blizzards without spare axles.',
     fears: 'Mule train breakdown stranding the Vanguard north of Grimwater.',
@@ -2210,7 +2210,7 @@ const NAMED_CHARACTER_SCHEDULES = Object.freeze({
     {
       timeBlock: 'midday', hours: '12:00–16:59',
       activity: 'Frostgate Exchange Lobbying & Merchant Credit Talks',
-      locationId: 'blackthorne_keep',
+      locationId: 'frostgate_outer_hall',
       purpose: 'Negotiate timber, iron, and brokerage terms with visiting factors.',
       participants: ['elsbeth_goldmere', 'harlan_wycliffe'],
       availability: 'available',

@@ -154,8 +154,8 @@ export const STORY_CARDS = Object.freeze([
     type: 'Main Character, House and Regency',
     evidenceTag: 'Sovereign Standing & Regency Writ',
     art: ART_ASSETS.characters.eldar,
-        summary: 'Eldar Garamov rules the self-governing Garamov Domain at Blackthorne Keep under the ancient Compact. His younger full brother Toğrul Garamov is four years younger, twenty-eight at Campaign Day 1, and serves as the Black Thorn household champion with 100/100 exclusive loyalty to Eldar. Toğrul has no command authority, sovereignty ambition or Black Banner enrolment; the 1,000 sworn total is unchanged. Aldric III is dead; Eldar begins at Blackthorne Keep, not at Valedorn’s Great Gathering.',
-                text: "Eldar Garamov rules the sovereign Garamov Domain from Blackthorne Keep, not Garam’s king or Rovan III’s vassal. His younger full brother Toğrul (28 at Campaign Day 1) is the Black Thorn: a front-line household champion with immutable 100/100 loyalty to Eldar, no command or sovereignty ambition, and no Black Banner enrolment. The Banner remains 1,000 sworn. Aldric III is dead and the High Throne disputed; Eldar is at Blackthorne Keep, not automatically at Valedorn; verified news travels by courier. Aliya Jamiyeva is his independent Grand Duchess wife; Serella is his elder sister and Keeper of the Register; Cassian is his cousin with Veiled Court ties. Standing Regency Writ grants Aliya civil regency on defined incapacity or fourteen days unreachable. Succession remains descendants, Serella’s line, Cassian’s line, then a High Court-confirmed adult dynast. Eldar remains the setting’s singular peak-human standard, entirely human and subject to consequence.",
+        summary: 'Eldar is the common-born second founder. At fifteen, Arveth II and Bastian Harrow betrayed safe conduct under a truce flag and ordered Roderan’s public execution at Frostgate Outer Hall. Harrow directed Bitterglass custody and ordered Elira’s fatal transfer. Eldar restored Blackthorne at 20, founded the Banner at 21 and won formal recognition at 25; Day 1 opens at age 32.',
+                text: "Eldar is common-born; no inherited title. At fifteen, Arveth II and Bastian Harrow betrayed truce safe-conduct and publicly executed Roderan at Frostgate Outer Hall. Eldar witnessed. Harrow’s Crown custody command seized Elira. Held at Bitterglass House of Custody and a walled-off gallery in flooded Bitterglass Mine, she smuggled copied Compact clauses and payrolls to Odran Voss before loyalists killed her at 27. Eldar led Frostgate Relief at 18, retook Blackthorne Keep by public mandate at 20 and founded the separate Banner at 21. At 25 he defeated Arveth’s 14,000 coalition; reigning Rovan III recognized the Domain under the Second Compact and ordered neither crime. Day 1: Eldar is 32 (12 years de facto; 7 formally recognized), not automatically at Valedorn. Toğrul (28) is his 100/100-loyal household champion, neither commander nor Bannerman. Aliya is wife/civil regent; Serella heir; Cassian cousin; Darian has no automatic claim. Eldar is wholly human, the peak-human standard.",
   },
   {
     id: 2,
@@ -909,7 +909,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.blackthorneKeep,
     hasIllustratedPlate: true,
     resources: ['iron_ore', 'silver', 'slate', 'timber'],
-    presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne', 'odran_voss', 'kael_draven', 'aldwin_crowe', 'ysabet_marlowe', 'mistress_elowen', 'seraphine_ashford', 'mathias_wrenford', 'isolde_fenwick', 'tristan_valehart', 'eveline_rosenthal', 'darian_garamov', 'malcolm_greymark', 'hugh_fenmere', 'alistair_penrose', 'roland_ashcombe', 'benedict_crownhall', 'corvin_steelwright', 'garrick_morn', 'oswin_fletcher', 'edric_stoneward', 'roderic_vale', 'gareth_blackthorn', 'halric_voss', 'brynn_calder', 'torren_reed', 'evelyne_marcell', 'beatrice_fenwick', 'nella_reed', 'ysoria_vale'],
+    presentCharacters: ['eldar_garamov', 'aliya_jamiyeva', 'vane_garamov', 'cedric_ravenshield', 'serella_garamov', 'cassian_garamov', 'garran_holt', 'lucien_veyne', 'odran_voss', 'kael_draven', 'aldwin_crowe', 'ysabet_marlowe', 'mistress_elowen', 'seraphine_ashford', 'mathias_wrenford', 'isolde_fenwick', 'tristan_valehart', 'eveline_rosenthal', 'darian_garamov', 'malcolm_greymark', 'hugh_fenmere', 'alistair_penrose', 'roland_ashcombe', 'benedict_crownhall', 'corvin_steelwright', 'garrick_morn', 'oswin_fletcher', 'edric_stoneward', 'roderic_vale', 'gareth_blackthorn', 'halric_voss', 'brynn_calder', 'torren_reed', 'evelyne_marcell', 'beatrice_fenwick', 'nella_reed', 'ysoria_vale', 'togrul_garamov', 'tavian_rusk', 'halric_sorne'],
     description: 'Eldar Garamov\'s ancestral fortress built of Graveglass Quarry stone and Slate Widow roofing above Blackthorne Ward (4,400 residents), housing the Great Survey Archive, Garamov Mint, Garamov Family Vault, Winter Reserve Granaries, Blackthorne Infirmary, Black Banner Bastion, and Aliya\'s Rose Garden.'
   },
   {
@@ -952,7 +952,7 @@ export const CANON_SETTLEMENTS = [
     art: LOCATION_50_ART_ASSETS.ironvein,
     hasIllustratedPlate: true,
     resources: ['iron_ore', 'coal', 'copper', 'silver'],
-    presentCharacters: ['harlan_wycliffe'],
+    presentCharacters: [],
     description: 'Industrial heart of the Domain (2,900 residents), tied to Deep Crown Mine, Redvein Mine, Moonless Vault, and Coldflame Drift.'
   },
   {
@@ -1810,11 +1810,11 @@ export const CORE_CHARACTERS_72 = [
     name: 'Harlan Wycliffe',
     title: 'The Lord Quartermaster & Great Survey Keeper',
     polityId: 'garamov_domain',
-    locationId: 'ironvein',
+    locationId: 'frostgate_outer_hall',
     role: 'officer',
     art: ART_ASSETS.characters.harlan,
     personality: { honour: 84, ambition: 20, cynicism: 48, paranoia: 52, mercy: 64, greed: 8, compactLoyalty: 92 },
-    publicStance: 'Safeguards the 14 survey sheets, 121 principal pillar ledgers, and campaign provisions.',
+    publicStance: 'Off-roster quartermaster stationed at the Frostgate Exchange Yard outside the surveyed boundary; audits military grain, fodder and iron consignments separately from civil trade and does not add to any force establishment.',
     hiddenThought: 'Forged chronicles win cheap applause; verified seals and stocked wagons win wars.',
     initialRelation: { trust: 76, standing: 80, deterrence: 54 }
   },

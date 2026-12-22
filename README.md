@@ -425,7 +425,7 @@ The chapter's point is not that every champion must fight Eldar. It is that ever
 
 ### Chapter VIII — Ink Never Feels Cold
 
-The narrative turns to Eldar's upbringing at Blackthorne Keep. He learns the surveyed boundaries, courts, ledgers, roads, stores, mines, and obligations of House Garamov. His education is practical: sovereignty is the daily work of maintaining a domain that cannot survive on reputation alone.
+Eldar is raised at the Crown-held Blackthorne garrison by common-born parents: Roderan, a decorated Lord Marshal of the Frost-Vanguard, and Elira, a field medical and supply-records worker. His education teaches him the duties of protecting people, routes, stores and lawful community rights. His education is practical: sovereignty is the daily work of maintaining a domain that cannot survive on reputation alone.
 
 King Rovan III comes north to meet Eldar at the Frostgate Outer Hall. Their relationship is defined by guarded mutual respect. Rovan is the King of Garam, but the Garamov Domain is not an ordinary vassal fief. The King respects the legal boundary and Eldar's responsibility for it; Eldar respects Garam's Imperial Army without surrendering the Domain's autonomy.
 
@@ -462,7 +462,7 @@ The dispute damages confidence in Valedorn's command structure. In the shadows, 
 
 ### Chapter XII — The Bridge Over the Glory
 
-When Eldar is twenty-seven, his mother, Duchess Elira, dies after a natural lung illness. Her final counsel warns him not to become so hardened by duty that he loses the human purpose of protecting the Domain.
+When Eldar is fifteen, King Arveth II publicly executes Roderan and seizes Elira as a hostage. Elira spends twelve years in the Bitterglass custody network, secretly compiling the Field Names Ledger, before remaining loyalists kill her during a transfer when Eldar is twenty-seven.
 
 At twenty-eight, Eldar faces another test. Saboteurs attack the Greybridge supply route and burn part of the bridge apron, threatening the grain shipments on which the mountain population depends. Eldar chooses to hold both banks and rebuild the crossing instead of pursuing the attackers for personal glory.
 
@@ -1417,7 +1417,7 @@ GitHub Actions runs repository validation and browser verification for relevant 
 | Path | Purpose |
 |---|---|
 | [<code>game/canon-data.js</code>](./game/canon-data.js) | 10 core Story Cards, canonical anchors, and structured world data. |
-| [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | Extended 1,000-card setting and reference archive. |
+| [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | Extended 1,015-card setting and reference archive. |
 | [<code>game/story-card-bridge.js</code>](./game/story-card-bridge.js) | Core/extended Story Card indexing, retrieval, and chunking. |
 | [<code>game/world-gazetteer.js</code>](./game/world-gazetteer.js) | Strategic settlements and geographic records. |
 | [<code>game/world-scale-manifest.js</code>](./game/world-scale-manifest.js) | Terrain field, polity partition, map dimensions, and world generator. |
