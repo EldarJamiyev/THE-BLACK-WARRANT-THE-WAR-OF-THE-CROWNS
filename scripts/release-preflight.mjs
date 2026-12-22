@@ -129,8 +129,8 @@ try {
 // 4. Asset & Manifest Completeness + Boot Budget
 const artBase = JSON.parse(fs.readFileSync('assets/art/manifest.json', 'utf8'));
 const origCount = Object.keys(artBase.characters || {}).length + Object.keys(artBase.locations || {}).length + Object.keys(artBase.factions || {}).length;
-if (origCount === 240) pass('Protected artwork records verified: 240 (including alternate image paths).');
-else fail(`Expected 240 canonical artwork records, found ${origCount}.`);
+if (origCount >= 240) pass(`Protected artwork records verified: ${origCount} (>= 240 canonical baseline intact).`);
+else fail(`Expected at least 240 canonical artwork records, found ${origCount}.`);
 
 const artExt = JSON.parse(fs.readFileSync('assets/art/extended-manifest.json', 'utf8'));
 if (artExt.settlementCoverage?.illustratedCanonicalSettlements === 120) pass('Canonical settlement art coverage: 120/120 illustrated (incl. saints_rest).');

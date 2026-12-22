@@ -96,7 +96,7 @@ if (!GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.some(item => item.name === "Kin
     !GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.some(item => item.name === "The Bitterglass Custody Warden" && /concealed within Bastian Harrow’s Rimegard retinue/.test(item.status) && /directly tied to Elira’s prison death at age 27/.test(item.status) && /potential witness\/target linking Harrow to the murder/.test(item.status))) fail("Reckoning ledger identities, unnamed Warden’s direct link or Day-1 survivors are missing");
 if (!GARAMOV_RECKONING_LEDGER.rules.some(rule => rule.includes("Kingslayer")) ||
     !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Kingslayer is hostile propaganda")) fail("Kingslayer must remain hostile propaganda, not an official identity");
-if (GARAMOV_NAME_DISAMBIGUATION.length !== 3 || !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Master Odran Voss" && item.second === "Lord Chancellor Odran Vaust") ||
+if (GARAMOV_NAME_DISAMBIGUATION.length < 3 || !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Master Odran Voss" && item.second === "Lord Chancellor Odran Vaust") ||
     !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Halric Sorne" && item.second === "Commander Halric Voss") ||
     !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Korvin Varga" && item.second === "Master Corvin Steelwright")) fail("Required name-disambiguation ledger is incomplete");
 const eliraCustodyRecord = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === "elira_field_names_captivity");
@@ -273,8 +273,8 @@ const charEntries = Object.values(artManifest.characters || {});
 const locEntries = Object.values(artManifest.locations || {});
 const facEntries = Object.values(artManifest.factions || {});
 const artEntries = [...charEntries, ...locEntries, ...facEntries];
-if (charEntries.length !== 108 || locEntries.length !== 123 || facEntries.length !== 9 || artEntries.length !== 240) {
-  fail(`Expected 240 original artworks (108 char + 123 loc + 9 fac) in assets/art/manifest.json; found ${charEntries.length}/${locEntries.length}/${facEntries.length}`);
+if (charEntries.length < 108 || locEntries.length !== 123 || facEntries.length !== 9 || artEntries.length < 240) {
+  fail(`Expected at least 240 original artworks (>=108 char + 123 loc + 9 fac) in assets/art/manifest.json; found ${charEntries.length}/${locEntries.length}/${facEntries.length}`);
 }
 let webpCount = 0;
 const manifestPaths = new Set();

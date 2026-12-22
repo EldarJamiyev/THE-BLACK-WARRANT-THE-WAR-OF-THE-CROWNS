@@ -1966,7 +1966,6 @@ export function selectSettlementPresence(sim, locationId) {
     // He appears at exactly one existing Outer Garam location and is never added to
     // the Keep, Black Banner, Domain-security, or canonical character rosters.
     for (const c of SUPPLEMENTAL_COGNITIVE_NPCS) {
-      if (c.id !== 'halvar_garamov') continue;    for (const c of SUPPLEMENTAL_COGNITIVE_NPCS) {
       if (c.id === 'corvin_garamov') {
         const liveLoc = resolveLocationId(lives[c.id]?.locationId || c.locationId);
         if (liveLoc !== sid) continue;

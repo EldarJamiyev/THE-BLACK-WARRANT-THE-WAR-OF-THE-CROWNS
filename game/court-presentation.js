@@ -57,7 +57,8 @@ const HOUSEHOLD_GROUPS = Object.freeze([
 ]);
 const VISITING_GROUPS = Object.freeze([
   {id:'visiting-dignitaries',title:'Visiting Nobles, Rulers & Envoys'},
-  {id:'independent-external-figures',title:'Independent External Figures'},\n  {id:'collateral-nobility',title:'Collateral Nobility & Private Petitioners'},
+  {id:'independent-external-figures',title:'Independent External Figures'},
+  {id:'collateral-nobility',title:'Collateral Nobility & Private Petitioners'},
   {id:'supplemental-figures',title:'Supplemental Court Figures'}
 ]);
 const AWAY_GROUPS = Object.freeze([
@@ -99,7 +100,8 @@ function groupIdFor(person,sectionId) {
   if (sectionId === 'keep-service-inner-household') return HOUSEHOLD_CIRCLE.has(id) ? 'inner-household-circle' : 'keep-service';
   if (sectionId === 'visiting-supplemental') {
     if (person.storyCardOnly) return 'supplemental-figures';
-    if (role === 'independent_frontier_reaver') return 'independent-external-figures';\n    if (role === 'collateral_noble') return 'collateral-nobility';
+    if (role === 'independent_frontier_reaver') return 'independent-external-figures';
+    if (role === 'collateral_noble') return 'collateral-nobility';
     return 'visiting-dignitaries';
   }
   if (sectionId === 'away-in-transit-memorials') return person.presenceStatus === 'memorial' ? 'historical-memorials' : 'away-in-transit';
