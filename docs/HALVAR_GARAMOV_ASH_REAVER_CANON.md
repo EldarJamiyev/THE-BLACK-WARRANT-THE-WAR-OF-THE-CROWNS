@@ -4,7 +4,7 @@
 **Campaign Day 1:** Age 54; sober, active, unaligned and operating outside the Garamov Domain.  
 **Canonical ID:** `halvar_garamov`  
 **Independent party:** The Unpardoned, also called the Frost-Hounds; fifteen active members including Halvar.  
-**Portrait:** Source asset not present in the repository at integration time. The runtime character uses a null-art fallback until the referenced portrait is supplied; no broken path is registered.
+**Official portrait:** `assets/art/characters/Halvar Garamov, The Ash-Reaver, Paternal Uncle of Eldar Garamov, Former Frost-Vanguard Scout-Captain, and Outlaw Commander of The Unpardoned..png`. This supplied PNG is the one canonical source for every Halvar portrait surface, including dossiers, family tree and small portrait slots; no alternate artwork or generated thumbnail is used.
 
 ## 1. Identity and kinship
 
@@ -108,7 +108,7 @@ His personal oath is not to cross the surveyed Domain boundary until Harrow is d
 - Does not alter Eldar’s attributes, Roderan’s execution, Elira’s custody and death chronology, Red Thaw accounting or the five-person reckoning.
 - Rovan III is not responsible for Roderan’s execution, the Ashen Hearth or the Red Thaw.
 - Halvar’s message, intelligence and character knowledge must be evidence-bound and must survive save/load as ordinary campaign event and relationship state.
-- The portrait remains unassigned until the real image file is supplied; do not fabricate a path to `image_anwdKp.png`.
+- Use only the official PNG listed above for every Halvar portrait surface; do not substitute alternate artwork or generate separate thumbnails.
 
 ## 10. Narrative rule
 
