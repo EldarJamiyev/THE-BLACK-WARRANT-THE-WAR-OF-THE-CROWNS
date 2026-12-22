@@ -1203,17 +1203,6 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
 }
 
 /**
- * Read the holdings explicitly ceded by a concluded peace settlement.
- * Older saves may store the same array directly on the war record.
- */
-export function getConcludedWarCededHoldings(war) {
-  const holdings = war?.outcome?.cededHoldings ?? war?.cededHoldings;
-  return Array.isArray(holdings)
-    ? holdings.filter(item => item && typeof item === 'object' && typeof item.holdingId === 'string')
-    : [];
-}
-
-/**
  * Dynamic authoritative supply depot list for a polity (owned + occupied + allied-access depots).
  */
 export function getDynamicSupplyDepotsForPolity(state, polityId = 'garamov_domain') {
@@ -1649,12 +1638,61 @@ export function initiateOverlandSiege(state, graph, settlementId, attackerPolity
 }
 
 /**
+ * Extract normalized ceded holding records from a concluded war entry (supports both
+ * modern `cededHoldings` and legacy `terms.cededHoldings` / string-ID arrays).
+ */
+export function getConcludedWarCededHoldings(concludedWar) {
+  if (!concludedWar || typeof concludedWar !== 'object') return [];
+  const raw = Array.isArray(concludedWar.outcome?.cededHoldings) && concludedWar.outcome.cededHoldings.length
+    ? concludedWar.outcome.cededHoldings
+    : Array.isArray(concludedWar.cededHoldings) && concludedWar.cededHoldings.length
+      ? concludedWar.cededHoldings
+      : Array.isArray(concludedWar.terms?.cededHoldings) && concludedWar.terms.cededHoldings.length
+        ? concludedWar.terms.cededHoldings
+        : Array.isArray(concludedWar.peaceTerms?.cedeHoldings) && concludedWar.peaceTerms.cedeHoldings.length
+          ? concludedWar.peaceTerms.cedeHoldings
+          : (Array.isArray(concludedWar.peaceTerms?.cededSettlementIds) ? concludedWar.peaceTerms.cededSettlementIds : []);
+  const out = [];
+  for (const item of raw) {
+    if (!item) continue;
+    if (typeof item === 'string') {
+      out.push({
+        holdingId: item,
+        holdingName: CANON_BY_ID.get(item)?.name || item,
+        name: CANON_BY_ID.get(item)?.name || item,
+        previousOwnerId: concludedWar.defenders?.[0] || null,
+        newOwnerId: concludedWar.outcome?.proposerId || concludedWar.attackers?.[0] || null,
+        fromPolityId: concludedWar.defenders?.[0] || null,
+        toPolityId: concludedWar.outcome?.proposerId || concludedWar.attackers?.[0] || null
+      });
+    } else if (typeof item === 'object') {
+      const hid = item.holdingId || item.id || item.settlementId;
+      if (!hid) continue;
+      const hName = item.holdingName || item.name || CANON_BY_ID.get(hid)?.name || hid;
+      const prevOwner = item.previousOwnerId || item.fromPolityId || concludedWar.defenders?.[0] || null;
+      const nextOwner = item.newOwnerId || item.toPolityId || concludedWar.outcome?.proposerId || concludedWar.attackers?.[0] || null;
+      out.push({
+        holdingId: hid,
+        holdingName: hName,
+        name: hName,
+        previousOwnerId: prevOwner,
+        newOwnerId: nextOwner,
+        fromPolityId: prevOwner,
+        toPolityId: nextOwner
+      });
+    }
+  }
+  return out;
+}
+
+/**
  * Authoritative live-state read helpers eliminating static CANON_SETTLEMENTS.polityId/garrison leaks.
  */
 export function getLiveOwnerPolityId(state, settlementId, fallbackPolityId = null) {
   const st = state?.livingRealm?.settlementStates?.[settlementId];
   if (st?.ownerPolityId) return st.ownerPolityId;
-  const ov = state?.livingRealm?.siteTerritorialOverrides?.[settlementId];
+  const ov = state?.livingRealm?.generatedTerritorialOverrides?.[settlementId]
+    || state?.livingRealm?.siteTerritorialOverrides?.[settlementId];
   if (ov?.ownerPolityId) return ov.ownerPolityId;
   return fallbackPolityId ?? CANON_BY_ID.get(settlementId)?.polityId ?? null;
 }
@@ -1662,7 +1700,8 @@ export function getLiveOwnerPolityId(state, settlementId, fallbackPolityId = nul
 export function getLiveControllerPolityId(state, settlementId, fallbackPolityId = null) {
   const st = state?.livingRealm?.settlementStates?.[settlementId];
   if (st) return st.occupation?.occupierPolityId || st.controllerPolityId || st.ownerPolityId || fallbackPolityId;
-  const ov = state?.livingRealm?.siteTerritorialOverrides?.[settlementId];
+  const ov = state?.livingRealm?.generatedTerritorialOverrides?.[settlementId]
+    || state?.livingRealm?.siteTerritorialOverrides?.[settlementId];
   if (ov) return ov.occupation?.occupierPolityId || ov.controllerPolityId || ov.ownerPolityId || fallbackPolityId;
   return fallbackPolityId ?? CANON_BY_ID.get(settlementId)?.polityId ?? null;
 }
@@ -1670,7 +1709,8 @@ export function getLiveControllerPolityId(state, settlementId, fallbackPolityId 
 export function getLiveGarrisonStrength(state, settlementId, fallbackGarrison = 0) {
   const st = state?.livingRealm?.settlementStates?.[settlementId];
   if (st && Number.isFinite(Number(st.garrisonStrength))) return Math.max(0, Math.round(Number(st.garrisonStrength)));
-  const ov = state?.livingRealm?.siteTerritorialOverrides?.[settlementId];
+  const ov = state?.livingRealm?.generatedTerritorialOverrides?.[settlementId]
+    || state?.livingRealm?.siteTerritorialOverrides?.[settlementId];
   if (ov && Number.isFinite(Number(ov.garrisonStrength))) return Math.max(0, Math.round(Number(ov.garrisonStrength)));
   return Math.max(0, Math.round(Number(fallbackGarrison ?? CANON_BY_ID.get(settlementId)?.garrison ?? 0)));
 }
