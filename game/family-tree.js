@@ -130,7 +130,7 @@ export function buildFamilyTreeModel(simOrState) {
       id: 'vane_garamov',
       name: 'Vane Garamov',
       shortName: 'Vane Garamov',
-      title: 'House Elder & Paternal Kinsman',
+      title: 'House Elder & Eldar’s Paternal Grandfather',
       generation: 0,
       x: 158,
       y: 66,
@@ -146,10 +146,11 @@ export function buildFamilyTreeModel(simOrState) {
       dossierAvailable: true,
       parleyAvailable: true,
       claimFactors: [
-        { label: 'Paternal Kinship', value: 'Confirmed · Exact ancestry open in canon' },
-        { label: 'Governance Role', value: 'Advisory elder, never a second rule' }
+        { label: 'Paternal Kinship', value: 'Confirmed · Father of Roderan; grandfather of Eldar' },
+        { label: 'Governance Role', value: 'Advisory elder, never a second ruler' },
+        { label: 'Earlier Genealogy', value: 'Descent from Maelor remains unproven' }
       ],
-      notes: 'Living House Garamov elder and paternal kinsman who mentored Eldar in lawful restraint and written Compact discipline.'
+      notes: 'Living House Garamov elder, father of Roderan and paternal grandfather of Eldar. He mentored Eldar in lawful restraint and written Compact discipline without holding sovereign office.'
     },
     {
       id: 'elira_garamov',
