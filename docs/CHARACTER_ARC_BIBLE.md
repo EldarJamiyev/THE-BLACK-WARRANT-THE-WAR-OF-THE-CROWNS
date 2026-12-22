@@ -206,7 +206,7 @@ Profiles in `game/character-literary-canon.js` are authoring guidance, not histo
 ## Historical family arcs — Roderan, Elira and Vane
 
 ### Roderan Garamov — The Frost Marshal and Common-Born Father
-**Established anchors:** Eldar’s father; common-born career soldier who rose through service to Lord Marshal of the Frost-Vanguard; husband of Elira and father of Serella, Eldar and Toğrul; publicly executed by King Arveth II at Frostgate Outer Hall under a violated truce when Eldar was fifteen. Roderan held no inherited ducal office. Eldar later became Provisional Warden by public mandate at twenty and received formal Grand Ducal recognition through the Second Garamov Compact at twenty-five.
+**Established anchors:** Eldar’s father; common-born career soldier who rose through service to Lord Marshal of the Frost-Vanguard; husband of Elira and father of Serella, Eldar and Toğrul; publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was fifteen. Roderan held no inherited ducal office. Eldar later became Provisional Warden by public mandate at twenty and received formal Grand Ducal recognition through the Second Garamov Compact at twenty-five.
 
 **Central dramatic question:** How does a father teach a future leader to serve people whose names and needs must matter more than the symbols of office?
 
