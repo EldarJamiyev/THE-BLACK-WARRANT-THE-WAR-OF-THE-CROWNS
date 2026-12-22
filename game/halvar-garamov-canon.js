@@ -5,6 +5,7 @@
  * the Blackthorne Keep roster, the Black Banner and Domain security counts.
  * His party reuses existing Garam locations and never receives Domain entry.
  */
+export const HALVAR_GARAMOV_PORTRAIT = 'assets/art/characters/Halvar Garamov, The Ash-Reaver, Paternal Uncle of Eldar Garamov, Former Frost-Vanguard Scout-Captain, and Outlaw Commander of The Unpardoned..png';
 export const HALVAR_GARAMOV_ID = 'halvar_garamov';
 
 export const HALVAR_GARAMOV_PRIME_PROFILE = Object.freeze({
@@ -74,8 +75,8 @@ export const HALVAR_GARAMOV_CHARACTER = Object.freeze({
   locationId: 'wolfhaven',
   role: 'independent_frontier_reaver',
   occupation: 'Former Frost-Vanguard scout-captain; independent leader of the Unpardoned',
-  art: null,
-  portraitStatus: 'pending_source_asset',
+  art: HALVAR_GARAMOV_PORTRAIT,
+  portraitStatus: 'assigned_source_asset',
   personality: {
     honour: 18, mercy: 5, cruelty: 88, cynicism: 95, greed: 10, ambition: 0,
     courage: 88, pragmatism: 95, paranoia: 73, composure: 87, restraint: 28,
