@@ -1,4 +1,11 @@
 import { FANDOM_LORE_DOSSIERS, FANDOM_MANUSCRIPT_CATEGORIES } from "./fandom-lore-data.js";
+import {
+  DEEP_REACH_AREA_EQUIVALENT_KM2,
+  DEEP_REACH_LAYERS,
+  DEEP_REACH_MAPPED_ARTERIAL_KM,
+  DEEP_REACH_NODES,
+  DEEP_REACH_SURFACE_ENTRANCES_INSIDE_DOMAIN
+} from "./game/deep-reach.js";
 
 const REPOSITORY = "EldarJamiyev/THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS";
 const TREE_URL = `https://api.github.com/repos/${REPOSITORY}/git/trees/main?recursive=1`;
@@ -88,6 +95,52 @@ function renderDossiers() {
     : '<div class="fandom-lore-empty">No dossier matches this search. Clear the search or choose another category.</div>';
 
   if (query && query.value !== dossierQuery) query.value = dossierQuery;
+}
+
+
+function renderDeepReachRegister() {
+  const target = document.getElementById("fandomDeepReachRegister");
+  if (!target) return;
+
+  const layers = [...DEEP_REACH_LAYERS].sort((a, b) => a.order - b.order);
+  const nodes = [...DEEP_REACH_NODES];
+  const knownStatus = (status) => ({
+    discovered: "Discovered",
+    rumoured: "Reported",
+    restricted: "Restricted",
+    sealed: "Sealed"
+  }[status] || String(status || "Unclassified"));
+
+  target.innerHTML = \`
+    <div class="fandom-deep-metrics">
+      <div><strong>${DEEP_REACH_MAPPED_ARTERIAL_KM.toLocaleString()}</strong><span>km of mapped arterial galleries</span></div>
+      <div><strong>${DEEP_REACH_AREA_EQUIVALENT_KM2.toLocaleString()}</strong><span>km² cumulative five-stratum network-equivalent</span></div>
+      <div><strong>${DEEP_REACH_SURFACE_ENTRANCES_INSIDE_DOMAIN}</strong><span>registered Domain surface entrances</span></div>
+    </div>
+    <div class="fandom-deep-caveat">Strata directory, not a spatial floor plan. The vertical order below identifies the five canonical layers; it does not assert their exact geometry, adjacency, continuous access or a complete underground map. A node's existence does not certify nearby galleries as surveyed or safe.</div>
+    <div class="fandom-deep-layers">
+      ${layers.map((layer) => {
+        const layerNodes = nodes.filter((node) => node.layerId === layer.id);
+        return \`<article class="fandom-deep-layer">
+          <div class="fandom-deep-layer-head">
+            <span class="fandom-deep-order">STRATUM ${layer.order}</span>
+            <h4>${escapeHTML(layer.name)}</h4>
+            <span class="fandom-deep-area">${Number(layer.areaEquivalentKm2).toLocaleString()} km² equivalent</span>
+          </div>
+          <div class="fandom-deep-layer-meta"><b>${escapeHTML(layer.depthBand)}</b><span>${escapeHTML(layer.condition)}</span></div>
+          <p>${escapeHTML(layer.purpose)}</p>
+          <div class="fandom-deep-nodes" aria-label="Registered nodes in ${escapeHTML(layer.name)}">
+            ${layerNodes.length ? layerNodes.map((node) => \`<span class="fandom-deep-node" data-status="${escapeHTML(node.initialStatus)}"><b>${escapeHTML(node.name)}</b><small>${escapeHTML(knownStatus(node.initialStatus))} · ${escapeHTML(node.kind.replace(/_/g, " "))}</small></span>\`).join("") : '<span class="fandom-lore-empty">No separately registered node in this layer.</span>'}
+          </div>
+        </article>\`;
+      }).join("")}
+    </div>
+    <div class="fandom-lore-sources">
+      <a class="fandom-lore-source" href="${escapeHTML(repoFileURL("docs/DEEP_REACH_EXPANSION.md"))}" target="_blank" rel="noopener noreferrer">Deep Reach canon ↗</a>
+      <a class="fandom-lore-source" href="${escapeHTML(repoFileURL("game/deep-reach.js"))}" target="_blank" rel="noopener noreferrer">Live strata and node registry ↗</a>
+      <a class="fandom-lore-source" href="${escapeHTML(repoFileURL("game/ui/deep-reach-drawer.js"))}" target="_blank" rel="noopener noreferrer">In-game Deep Reach interface ↗</a>
+    </div>
+  \`;
 }
 
 function manuscriptCategory(path) {
@@ -218,7 +271,7 @@ function renderPage() {
       </aside>
     </div>
     <div class="fandom-lore-stats" aria-label="Archive scope">
-      <div class="fandom-lore-stat"><strong>10</strong><span>Source-linked lore dossiers</span></div>
+      <div class="fandom-lore-stat"><strong>${FANDOM_LORE_DOSSIERS.length}</strong><span>Source-linked lore dossiers</span></div>
       <div class="fandom-lore-stat"><strong>2</strong><span>Separate narrative tracks</span></div>
       <div class="fandom-lore-stat"><strong>5</strong><span>Deep Reach strata</span></div>
       <div class="fandom-lore-stat"><strong>7</strong><span>Academy Measures</span></div>
@@ -233,6 +286,17 @@ function renderPage() {
     </div>
     <p class="fandom-lore-results-line" id="fandomLoreResults" aria-live="polite"></p>
     <div class="fandom-lore-grid" id="fandomLoreGrid"></div>
+
+    <section class="fandom-lore-manuscripts" aria-labelledby="fandomDeepReachTitle">
+      <div class="fandom-lore-manuscripts-head">
+        <div>
+          <div class="eyebrow">Separate subsurface registry · live runtime records</div>
+          <h3 id="fandomDeepReachTitle">Deep Reach · Five-Stratum Register</h3>
+          <p>Read the five canonical strata and their registered nodes from the existing Deep Reach data module. This is a non-spatial index, not an invented route map or surface-access diagram.</p>
+        </div>
+      </div>
+      <div id="fandomDeepReachRegister"><div class="fandom-lore-empty">Loading the canonical five-stratum register…</div></div>
+    </section>
 
     <section class="fandom-lore-manuscripts" aria-labelledby="fandomManuscriptsTitle">
       <div class="fandom-lore-manuscripts-head">
@@ -255,6 +319,7 @@ function renderPage() {
 
   rendered = true;
   renderDossiers();
+  renderDeepReachRegister();
   root.querySelector("#fandomLoreSearch")?.addEventListener("input", (event) => {
     dossierQuery = event.currentTarget.value;
     renderDossiers();
