@@ -19,7 +19,7 @@ No calendar year or exact age is assigned to Vane. The binding relative chronolo
 - Vane was already an adult and father when Roderan's generation came of age.
 - He remained part of the Blackthorne household during Eldar's childhood and adolescence.
 - He mentored Eldar in selected matters of House memory, constitutional understanding and the discipline of judgment.
-- He remained alive through Roderan's death and Eldar's confirmation as Grand Duke.
+- He remained alive through Roderan’s public execution at Eldar’s age fifteen and Eldar’s later formal recognition as Grand Duke through the Second Garamov Compact at twenty-five.
 - He remains alive at Campaign Day 1.
 
 This establishes Vane's historical period and present status without fabricating a birth year, exact lifespan, age at parenthood or a calendar chronology. His eventual death and the transfer of his personal effects are not yet part of canon.
