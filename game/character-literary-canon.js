@@ -5112,7 +5112,9 @@ export const SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES = Object.freeze({
     characterId: 'halvar_garamov', name: 'Halvar Garamov — The Ash-Reaver', tier: 'principal_supporting',
     narrativeFunction: 'Eldar’s independent paternal uncle: a sober, scarred former Frost-Vanguard scout-captain whose grief has hardened into a disciplined but morally corrupted vendetta.',
     establishedAnchors: [
-      'Fifty-four at Campaign Day 1; Vane Garamov’s younger son and Roderan’s younger brother.',
+      'Fifty-four at Campaign Day 1; Vane Garamov’s younger son and Roderan’s younger brother. His Prime service profile covers ages thirty-three to thirty-seven, immediately before the Frostgate/Ashen Hearth break.',
+      'Prime Halvar was a healthy 186 cm/96 kg Frost-Vanguard Scout-Captain: combat mastery 89, strength 88, speed 86, endurance 92, fieldcraft 90, tactical ambush 84; honour 84, mercy 72, cynicism 28 and cruelty 15.',
+      'Campaign Day 1 Halvar is 186 cm/88 kg: strength 80, speed 76, endurance 78, combat mastery 84, fieldcraft 94 and tactical ambush 90. He has lost two left fingers, bears severe palm burns, has smoke-damaged lungs, a left-leg injury, a right brow-to-cheek halberd scar and a lance graze across the ribs.',
       'Roderan was executed at Eldar’s age fifteen; Halvar failed to reach the flagstones and later lost his wife Ragna and children Tovin and Eydis in the Ashen Hearth purge by Arveth-era forces acting under Bastian Harrow’s authority.',
       'Former Frost-Vanguard scout-captain; leads fifteen independent Unpardoned, also called the Frost-Hounds, outside the surveyed Garamov Domain.',
       'Sober and operationally disciplined; fieldcraft 94, tactical ambush 90, combat mastery 84 and endurance 78. He is not a rival to Eldar’s 100/100 peak-human standard or Toğrul’s household-champion role.',
@@ -5121,6 +5123,7 @@ export const SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES = Object.freeze({
     ],
     centralTensions: [
       'He loves Eldar and Roderan’s surviving children, yet believes lawful patience leaves the family exposed to another betrayal.',
+      'He was once a principled officer who respected prisoners, sworn oaths and truce flags; seventeen winters of vengeance turned that discipline toward asymmetric terror and attrition.',
       'He is exceptionally disciplined in the field but morally undisciplined when vengeance offers a target.',
       'His tactical successes repeatedly create strategic costs: frightened communities, hardened garrisons, lost intelligence and fewer possible allies.',
       'He wants to protect the last of his brother’s family while refusing the sovereign authority that could require him to stand down.'
@@ -5147,6 +5150,7 @@ export const SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES = Object.freeze({
       'Stone-sober, quiet, clipped and dry-voiced. Never slur, rant, roar constantly or perform mindless berserker rage.',
       'Speak in practical northern terms: wind, tracks, sledge-ruts, watch changes, shelter, remounts and sightlines.',
       'Separate direct observation, dated report, second-hand account, inference and unknown fact. Never know the Warden’s identity or exact position without a credible source.',
+      'Show the contrast between his former lawful reconnaissance and his present no-prisoner vendetta strikes; his current cruelty must produce visible costs and never be treated as automatically justified.',
       'Show competence by choosing when not to fight, admitting a route is closed and withdrawing when the numbers turn against him.',
       'Allow affection, grief, dry humour and ordinary care for his companions; do not make him emotionally empty.',
       'Do not write him as a grand strategist, sovereign adviser or better fighter than Eldar.'
