@@ -366,17 +366,17 @@ export const FANDOM_DOMAIN_INSTITUTIONAL_STORIES = Object.freeze([
 export const FANDOM_CANONICAL_TIMELINE = Object.freeze([
   { age: null, label: 'First founding', title: 'Maelor and the First Garamov Compact', summary: 'The Chain-Breaker, the Three Hands and the reciprocal founding settlement. Exact date and later genealogy remain unassigned.' },
   { age: null, label: 'Later generations', title: 'Crown occupation and the First Vacancy', summary: 'The Domain’s self-government is suppressed in practice; the First Compact is breached, not lawfully repealed. The succession chain remains incomplete.' },
-  { age: 15, label: 'Eldar 15', title: 'Roderan’s execution and Elira’s seizure', summary: 'Arveth II orders Roderan publicly executed; Elira is seized by the Bitterglass custody command. Serella is 19 and Toğrul is 11.' },
-  { age: 18, label: 'Eldar 18', title: 'Frostgate Relief', summary: 'Thirty mounted escorts and pack-mules bring all 42 trapped miners and travellers out; two escorts die and seven are wounded.' },
-  { age: 20, label: 'Eldar 20', title: 'Blackthorne Keep recovered', summary: 'Eldar and allied mountain communities retake the Keep; Eldar is chosen as Provisional Warden by public mandate.' },
-  { age: 21, label: 'Eldar 21', title: 'The Black Banner founded', summary: 'A separate oath-bound brotherhood begins with about 600 experienced volunteers; it is not the resistance or Lost Brotherhood.' },
-  { age: 24, label: 'Eldar 24', title: 'Widow’s Notch', summary: 'The nine-hour defence and the separate household detail are recorded; Toğrul first meets Ser Kael Draven.' },
-  { age: 25, label: 'Eldar 25', title: 'Red Thaw and Second Compact', summary: 'Arveth II’s claimant coalition is defeated; Eldar, the Seven Hearths and Rovan III seal the Second Compact.' },
-  { age: 26, label: 'Eldar 26', title: 'The Unforgiven Mistake', summary: 'A fixed later biography anchor; do not invent an exact day or rewrite its established consequences.' },
-  { age: 27, label: 'Eldar 27', title: 'Elira dies in custody', summary: 'Loyalists kill Elira during a Bitterglass transfer; the Field Names Ledger remains fragmentary.' },
-  { age: 28, label: 'Eldar 28', title: 'Greybridge', summary: 'The established Greybridge history follows; preserve its recorded sequence and consequences.' },
-  { age: 31, label: 'Eldar 31', title: 'Eldar and Aliya marry', summary: 'Their established marriage precedes Campaign Day 1; do not imply that later proposals altered its status.' },
-  { age: 32, label: 'Campaign Day 1', title: 'Late Autumn · 06:00 · Dawn Watch', summary: 'The chronicle opens at Blackthorne Keep before Eldar receives physical confirmation of Aldric III’s death.' }
+  { age: GARAMOV_SECOND_FOUNDING_CANON.timeline.execution, label: 'Eldar 15', title: 'Roderan’s execution and Elira’s seizure', summary: 'Arveth II orders Roderan publicly executed; Elira is seized by the Bitterglass custody command. Serella is 19 and Toğrul is 11.' },
+  { age: GARAMOV_SECOND_FOUNDING_CANON.timeline.frostgateRelief, label: 'Eldar 18', title: 'Frostgate Relief', summary: 'Thirty mounted escorts and pack-mules bring all 42 trapped miners and travellers out; two escorts die and seven are wounded.' },
+  { age: GARAMOV_SECOND_FOUNDING_CANON.timeline.blackthorneRecovery, label: 'Eldar 20', title: 'Blackthorne Keep recovered', summary: 'Eldar and allied mountain communities retake the Keep; Eldar is chosen as Provisional Warden by public mandate.' },
+  { age: GARAMOV_SECOND_FOUNDING_CANON.timeline.blackBannerFounding, label: 'Eldar 21', title: 'The Black Banner founded', summary: 'A separate oath-bound brotherhood begins with about 600 experienced volunteers; it is not the resistance or Lost Brotherhood.' },
+  { age: GARAMOV_SECOND_FOUNDING_CANON.timeline.widowNotch, label: 'Eldar 24', title: 'Widow’s Notch', summary: 'The nine-hour defence and the separate household detail are recorded; Toğrul first meets Ser Kael Draven.' },
+  { age: GARAMOV_SECOND_FOUNDING_CANON.timeline.redThawAndSecondCompact, label: 'Eldar 25', title: 'Red Thaw and Second Compact', summary: 'Arveth II’s claimant coalition is defeated; Eldar, the Seven Hearths and Rovan III seal the Second Compact.' },
+  { age: GARAMOV_SECOND_FOUNDING_CANON.timeline.unforgivenMistake, label: 'Eldar 26', title: 'The Unforgiven Mistake', summary: 'A fixed later biography anchor; do not invent an exact day or rewrite its established consequences.' },
+  { age: GARAMOV_SECOND_FOUNDING_CANON.timeline.eliraDeath, label: 'Eldar 27', title: 'Elira dies in custody', summary: 'Loyalists kill Elira during a Bitterglass transfer; the Field Names Ledger remains fragmentary.' },
+  { age: GARAMOV_SECOND_FOUNDING_CANON.timeline.greybridge, label: 'Eldar 28', title: 'Greybridge', summary: 'The established Greybridge history follows; preserve its recorded sequence and consequences.' },
+  { age: GARAMOV_SECOND_FOUNDING_CANON.timeline.aliyaMarriage, label: 'Eldar 31', title: 'Eldar and Aliya marry', summary: 'Their established marriage precedes Campaign Day 1; do not imply that later proposals altered its status.' },
+  { age: GARAMOV_SECOND_FOUNDING_CANON.timeline.campaignStart, label: 'Campaign Day 1', title: 'Late Autumn · 06:00 · Dawn Watch', summary: 'The chronicle opens at Blackthorne Keep before Eldar receives physical confirmation of Aldric III’s death.' }
 ]);
 
 export const FANDOM_MANUSCRIPT_TRACKS = Object.freeze([
