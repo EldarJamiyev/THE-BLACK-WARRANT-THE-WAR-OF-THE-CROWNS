@@ -52,13 +52,13 @@ test('Wave 1.3: voice-narrator never persists apiKey into localStorage', () => {
     }
   };
   try {
-    const saved = saveVoiceSettings({ provider: 'elevenlabs', apiKey: 'sk_test_secret_12345', autoVoice: true });
-    assert.equal(saved.apiKey, 'sk_test_secret_12345');
+    const saved = saveVoiceSettings({ provider: 'elevenlabs', apiKey: 'mock-voice-key-12345', autoVoice: true });
+    assert.equal(saved.apiKey, 'mock-voice-key-12345');
     const rawStored = store.get('bw_voice_settings_v1') || '';
-    assert.ok(!rawStored.includes('sk_test_secret_12345'), 'apiKey must never be persisted to localStorage');
+    assert.ok(!rawStored.includes('mock-voice-key-12345'), 'apiKey must never be persisted to localStorage');
     assert.equal(JSON.parse(rawStored).apiKey, undefined);
     const reloaded = getVoiceSettings();
-    assert.equal(reloaded.apiKey, 'sk_test_secret_12345');
+    assert.equal(reloaded.apiKey, 'mock-voice-key-12345');
     saveVoiceSettings({ apiKey: '' });
   } finally {
     if (prevWin === undefined) delete globalThis.window;

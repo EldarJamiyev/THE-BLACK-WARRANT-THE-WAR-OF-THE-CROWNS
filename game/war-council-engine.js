@@ -115,7 +115,7 @@ export function evaluateGreatGatheringBargains(state) {
       summary: 'Demands written adherence to lawful succession and Compact obligations.',
       breachRisk: 'Breaking sworn pacts withdraws Electoral authentication.'
     };
-    const mem = state?.npcMemories?.[eid] || null;
+    const mem = state?.npcMemories?.[spec.characterId || eid] || state?.npcMemories?.[eid] || null;
     const hasBrokenPromise = Boolean(
       breachedPacts.some(p => (p.parties || []).includes(b.polityId)) ||
       (mem?.episodic || []).some(m => String(m.kind || '').toUpperCase() === 'BROKEN_PROMISE' && !m.resolved)
@@ -612,14 +612,14 @@ export const ALLIED_VASSAL_COMMANDERS = Object.freeze([
     rank: 'Master of Siege Works',
     polityId: 'valedorn',
     polityName: 'High Crown of Valedorn',
-    seatId: 'greybridge',
-    seatName: 'Greybridge',
-    specialty: 'Stone Bastions & River Batteries',
+    seatId: 'wolfhaven',
+    seatName: 'Wolfhaven',
+    specialty: 'Stone Bastions & Frontier Fortifications',
     troops: 390,
     etaDays: 2,
     summonCostSM: 210,
     doctrineBonus: '+22% Siege Defence & Crossing Fortification Speed',
-    summary: 'Specialist engineer-captain versed in masonry repair and fortified stone causeways.'
+    summary: 'Specialist engineer-captain versed in masonry repair and fortified stone ramparts.'
   },
   {
     id: 'astrid_kelp_eye',
@@ -919,7 +919,7 @@ export function issueMilitaryDirective(state, directiveId, options = {}) {
   }
 
   if (spec.id === 'grain_convoy_escort' && state?.economy) {
-    const cap = Number(state.economy.grainCapT || 3400);
+    const cap = Number(state.economy.grainCapacityT || state.economy.grainCapT || 2600);
     state.economy.grainStoresT = Math.min(cap, Number(state.economy.grainStoresT || 0) + 45);
   } else if (spec.id === 'black_banner_drill' && state?.logistics?.blackBanner) {
     state.logistics.blackBanner.morale = Math.min(100, Number(state.logistics.blackBanner.morale || 78) + 5);

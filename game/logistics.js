@@ -158,8 +158,10 @@ export function reconcileBlackBannerCompanies(bb) {
     co.strength = Math.max(10, co.sworn - co.wounded);
   }
   const fitFieldTotal = companies.reduce((s, c) => s + c.strength, 0);
-  const fitCadre = Math.max(40, cadreMax - bb.centralCadreWounded);
-  const rawMobilized = Math.max(40, Math.min(bb.totalSworn, Math.round(bb.mobilizedStrength || cadreMax)));
+  const fitCadre = Math.max(Math.min(40, cadreMax), cadreMax - bb.centralCadreWounded);
+  const fitTotal = Math.max(0, bb.totalSworn - (bb.wounded || 0));
+  const minFloor = Math.min(40, fitTotal);
+  const rawMobilized = Math.max(minFloor, Math.min(fitTotal, Math.round(bb.mobilizedStrength || cadreMax)));
   bb.mobilizedStrength = rawMobilized;
 
   let fieldMobilizedRemaining = Math.max(0, Math.min(fitFieldTotal, rawMobilized - fitCadre));
@@ -277,7 +279,7 @@ export function orderBlackBannerMuster(logistics, tier) {
     ? Math.max(4, Math.round(cfg.hours * (1 - speedBonusPct / 100)))
     : cfg.hours;
   bb.musterStage = tier;
-  bb.targetMuster = Math.min(cfg.target, bb.fieldBillets);
+  bb.targetMuster = Math.min(cfg.target, Math.max(CANON_ANCHORS.blackBannerCentralCadre, bb.totalSworn - (bb.wounded || 0)));
   bb.musterHoursRemaining = effectiveHours;
   bb.musterTotalHours = effectiveHours;
   reconcileBlackBannerCompanies(bb);
@@ -407,8 +409,7 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
     if (depotUnderSiege && liveDepots.has(partyNodeId)) {
       events.push(`Depot resupply blocked: ${partyNodeId} is under active siege.`);
     }
-    pp.continuousFieldDays = Math.max(pp.continuousFieldDays || 0, pp.daysWithoutSupply || 0) + 1;
-    pp.daysWithoutSupply = pp.continuousFieldDays;
+    pp.continuousFieldDays = (pp.continuousFieldDays || 0) + 1;
   }
 
   bb.carriedGrainT = Math.max(0, bb.carriedGrainT - dailyGrainNeedT);
@@ -416,7 +417,7 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
 
   if (bb.carriedGrainT <= 0.01) {
     pp.inSupply = false;
-    pp.daysWithoutSupply = Math.max(pp.daysWithoutSupply || 0, 1);
+    pp.daysWithoutSupply = (pp.daysWithoutSupply || 0) + 1;
     const shortageDrop = atFriendlyDepot ? 2 : 6;
     const moraleFloor = atFriendlyDepot ? 20 : 15;
     bb.morale = Math.max(moraleFloor, bb.morale - shortageDrop);
@@ -425,6 +426,7 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
       : 'Supply shortage: Black Banner field rations depleted; morale dropping.');
   } else {
     pp.inSupply = true;
+    pp.daysWithoutSupply = 0;
     if (pp.continuousFieldDays <= maxSafeFieldDays) {
       bb.morale = Math.min(100, bb.morale + 1);
     }
@@ -450,8 +452,12 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
     const wear = 1.6 * outfit.coldAttritionMult;
     logistics.equipment.durability[outfit.id] = Math.max(10, logistics.equipment.durability[outfit.id] - wear);
     if (outfit.id !== 'winter_cloak' && activeMen > 50) {
-      bb.wounded = Math.min(activeMen - 10, bb.wounded + 2);
-      events.push('Alpine frostbite: marching in winter without Frontier Winter Cloak caused 2 cold casualties.');
+      const coldLoss = Math.min(2, Math.max(0, bb.mobilizedStrength - 40));
+      if (coldLoss > 0) {
+        bb.mobilizedStrength -= coldLoss;
+        bb.wounded = Math.min(bb.totalSworn - 10, (bb.wounded || 0) + coldLoss);
+        events.push(`Alpine frostbite: marching in winter without Frontier Winter Cloak caused ${coldLoss} cold casualties.`);
+      }
     }
   }
 
@@ -477,7 +483,7 @@ export function tickLogisticsDaily(logistics, economy, isWinter = false, isMount
     }
     if (dailyHeal > 0) {
       bb.wounded = Math.max(0, bb.wounded - dailyHeal);
-      bb.mobilizedStrength = Math.min(bb.totalSworn, bb.mobilizedStrength + dailyHeal);
+      bb.mobilizedStrength = Math.min(Math.max(40, bb.totalSworn - bb.wounded), bb.mobilizedStrength + dailyHeal);
       if (dailyHeal >= 3) {
         events.push(`Blackthorne Infirmary returned ${dailyHeal} recovered veterans to active Banner rolls.`);
       }
@@ -579,11 +585,12 @@ export function applyTacticalAftermath(logistics, aftermath) {
     fatalities = Math.max(0, totalLosses - recoverable);
   }
 
-  // Deduct permanent fatalities across companies proportionally (preserving >= 40 cadre minimum)
+  // Deduct permanent fatalities AND recoverable wounded from active mobilizedStrength (preserving >= 40 cadre minimum)
   const minFloor = 40;
   const maxDeduct = Math.max(0, bb.mobilizedStrength - minFloor);
   const actualDeduct = Math.min(fatalities, maxDeduct);
-  bb.mobilizedStrength = Math.max(minFloor, bb.mobilizedStrength - actualDeduct);
+  const actualWoundedDeduct = Math.min(recoverable, Math.max(0, maxDeduct - actualDeduct));
+  bb.mobilizedStrength = Math.max(minFloor, bb.mobilizedStrength - actualDeduct - actualWoundedDeduct);
 
   // Record permanent veteran deaths separately from wounded; they cannot be refilled instantly with gold
   bb.permanentDeaths = (bb.permanentDeaths || 0) + actualDeduct;
@@ -602,7 +609,7 @@ export function applyTacticalAftermath(logistics, aftermath) {
     remainingToDeduct -= take;
   }
 
-  bb.wounded = (bb.wounded || 0) + recoverable;
+  bb.wounded = Math.min(Math.max(0, bb.totalSworn - minFloor), (bb.wounded || 0) + actualWoundedDeduct);
   reconcileBlackBannerCompanies(bb);
 
   bb.morale = aftermath?.outcome === 'victory'

@@ -99,12 +99,41 @@ export function evaluateTreatyAcceptance(state, targetPolityId, clauses = [], op
       summary: 'Add at least one treaty clause before evaluating acceptance.'
     };
   }
+  // Deduplicate clause IDs so repeating a clause cannot artificially inflate acceptance score
+  const seenClauseIds = new Set();
+  const uniqueClauses = [];
+  for (const cl of clauseList) {
+    const cid = typeof cl === 'string' ? cl : cl.id;
+    if (!cid || seenClauseIds.has(cid)) continue;
+    seenClauseIds.add(cid);
+    uniqueClauses.push(cl);
+  }
+
+  // Block regular bilateral treaties while actively at war with the counterparty (use Peace Conference instead)
+  const atWar = (state?.livingRealm?.activeWars || []).some(w =>
+    w && w.status === 'active'
+    && ((w.attackers || []).includes('garamov_domain') && (w.defenders || []).includes(targetPolityId)
+      || (w.defenders || []).includes('garamov_domain') && (w.attackers || []).includes(targetPolityId))
+  ) || (state?.livingRealm?.diplomaticPacts || []).some(p =>
+    p && p.status === 'active' && p.type === 'war' && Array.isArray(p.parties)
+    && p.parties.includes('garamov_domain') && p.parties.includes(targetPolityId)
+  );
+  if (atWar) {
+    return {
+      ok: false,
+      atWar: true,
+      willAccept: false,
+      totalScore: -100,
+      factors: [{ label: `Active state of war with ${polity.shortName}`, delta: -100 }],
+      summary: `Cannot conclude a bilateral treaty with ${polity.shortName} while at war — negotiate terms in the Peace Conference.`
+    };
+  }
 
   const factors = [];
   let hardBlock = null;
 
   // 1. Constitutional & canon guardrails
-  for (const cl of clauseList) {
+  for (const cl of uniqueClauses) {
     const id = typeof cl === 'string' ? cl : cl.id;
     const params = (typeof cl === 'object' && cl.params) ? cl.params : (TREATY_CLAUSE_CATALOG[id]?.defaultParams || {});
     if (id === 'frontier_transit_writ' && String(params.corridor || '').toLowerCase().includes('widow')) {
@@ -154,7 +183,7 @@ export function evaluateTreatyAcceptance(state, targetPolityId, clauses = [], op
   }
 
   // 3. Clause-specific strategic weights
-  for (const cl of clauseList) {
+  for (const cl of uniqueClauses) {
     const id = typeof cl === 'string' ? cl : cl.id;
     const def = TREATY_CLAUSE_CATALOG[id];
     if (!def) continue;
@@ -216,7 +245,7 @@ export function sealBilateralTreaty(state, targetPolityId, clauses = [], options
   }
 
   const sweetenerSM = Math.max(0, Math.round(Number(options.sweetenerSM || 0)));
-  const clauseIds = clauses.map(c => (typeof c === 'string' ? c : c.id)).filter(id => Boolean(TREATY_CLAUSE_CATALOG[id]));
+  const clauseIds = [...new Set(clauses.map(c => (typeof c === 'string' ? c : c.id)).filter(id => Boolean(TREATY_CLAUSE_CATALOG[id])))];
   const dowryCost = clauseIds.includes('dynastic_marriage_contract') ? 2200 : 0;
   const totalUpfrontSM = sweetenerSM + dowryCost;
 
@@ -311,6 +340,9 @@ export function tickActiveTreatiesDaily(state) {
     if (tr.status !== 'active') continue;
     if (currentDay >= tr.expiresDay) {
       tr.status = 'expired';
+      if (state.economy && tr.clauses?.some(c => c.id === 'customs_toll_schedule')) {
+        state.economy.tradeFlowMultiplier = Math.max(0.85, Number(((state.economy.tradeFlowMultiplier || 1) - 0.05).toFixed(3)));
+      }
       events.push(`Bilateral treaty with ${tr.targetPolityName} reached its lawful term on Day ${currentDay}.`);
       continue;
     }
@@ -340,6 +372,9 @@ export function breachTreaty(state, treatyId, reason = 'Unilateral revocation') 
   if (!tr) return { ok: false, message: 'Active treaty not found.' };
   tr.status = 'breached';
   tr.breachReason = String(reason || 'Unilateral revocation').slice(0, 120);
+  if (state.economy && tr.clauses?.some(c => c.id === 'customs_toll_schedule')) {
+    state.economy.tradeFlowMultiplier = Math.max(0.85, Number(((state.economy.tradeFlowMultiplier || 1) - 0.05).toFixed(3)));
+  }
   if (state.morality) {
     state.morality.legality = Math.max(0, (state.morality.legality ?? 75) - 8);
   }

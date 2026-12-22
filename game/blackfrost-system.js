@@ -141,7 +141,8 @@ export function ensureBlackfrostState(value) {
 }
 
 function seasonalPressure(month, isWinter) {
-  if (month === 10 || month === 11 || month === 12 || month <= 2) return isWinter ? 0.62 : 0.56;
+  if (month === 12 || month === 1 || month === 2) return isWinter ? 0.68 : 0.58;
+  if (month === 10 || month === 11) return isWinter ? 0.62 : 0.56;
   if (month === 3 || month === 4) return 0.48;
   if (month === 5) return 0.30;
   if (month === 6 || month === 7) return 0.10;
@@ -211,7 +212,8 @@ export function tickBlackfrostDaily(root, rng = null) {
     const sector = state.sectors[meta.id];
     const localNoise = (noise(meta.id,'pressure') - 0.5) * 0.18;
     const target = clamp(baseline * meta.exposure + localNoise,0.02,0.99);
-    sector.pressure = round1(clamp(Number(sector.pressure || 0.18) * 0.76 + target * 0.24,0.01,0.99));
+    const nextPressure = clamp(Number(sector.pressure || 0.18) * 0.76 + target * 0.24,0.01,0.99);
+    sector.pressure = Math.round(nextPressure * 1000) / 1000;
     const severity = Math.round(clamp(sector.pressure * 100,0,100));
     const snowfall = sector.pressure > 0.30 && (winter || month >= 9 || month <= 4);
     const temperature = 17 - meta.altitude * 25 - sector.pressure * 15 + (noise(meta.id,'temperature') - 0.5) * 2.4;
@@ -249,8 +251,15 @@ export function tickBlackfrostDaily(root, rng = null) {
     } else {
       road.closureReason = null;
     }
-    if (hazard >= 76) road.serviceabilityPct = Math.max(55, Math.round(road.serviceabilityPct - 0.25));
-    else if (hazard <= 38 && road.repairWork > 0) {
+    if (hazard >= 76) {
+      road.wearAccum = Number(((road.wearAccum || 0) + 0.25).toFixed(2));
+      if (road.wearAccum >= 1) {
+        const drop = Math.floor(road.wearAccum);
+        road.wearAccum = Number((road.wearAccum - drop).toFixed(2));
+        road.serviceabilityPct = Math.max(55, Math.round(road.serviceabilityPct - drop));
+      }
+    } else if (hazard <= 38 && road.repairWork > 0) {
+      road.wearAccum = 0;
       road.serviceabilityPct = Math.min(100, road.serviceabilityPct + 1);
       road.repairWork = Math.max(0, road.repairWork - 1);
     }

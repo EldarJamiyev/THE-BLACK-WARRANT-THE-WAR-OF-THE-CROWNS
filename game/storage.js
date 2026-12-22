@@ -505,6 +505,8 @@ export async function listSaveSlots(storageOverride = null) {
 
 export async function deleteGameSlot(slotId, optionsOrStorage = null) {
   const storageOverride = resolveStorageOverride(optionsOrStorage);
+  let deletedFromIdb = false;
+  let deletedFromLs = false;
   if (!storageOverride) {
     try {
       const db = await openDB();
@@ -515,7 +517,7 @@ export async function deleteGameSlot(slotId, optionsOrStorage = null) {
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
         });
-        return { ok: true, slotId, backend: 'indexeddb' };
+        deletedFromIdb = true;
       }
     } catch {}
   }
@@ -523,10 +525,15 @@ export async function deleteGameSlot(slotId, optionsOrStorage = null) {
   if (store && typeof store.removeItem === 'function') {
     try {
       store.removeItem(`bw_save_${slotId}`);
-      return { ok: true, slotId, backend: 'localStorage' };
+      deletedFromLs = true;
     } catch (err) {
-      return { ok: false, slotId, error: err?.message || 'Delete failed' };
+      if (!deletedFromIdb) {
+        return { ok: false, slotId, error: err?.message || 'Delete failed' };
+      }
     }
+  }
+  if (deletedFromIdb || deletedFromLs) {
+    return { ok: true, slotId, backend: deletedFromIdb ? 'indexeddb' : 'localStorage' };
   }
   return { ok: false, slotId, error: 'Storage backend unavailable.' };
 }

@@ -1467,11 +1467,16 @@ export class TacticalBattleEngine {
         continue;
       }
 
-      if (u.side === 'player' && u.maxAmmo > 0 && u.ammo < u.maxAmmo && this.supplyWagon.stockLeft > 0) {
+      if (u.side === 'player' && u.maxAmmo > 0 && u.ammo <= Math.floor(u.maxAmmo * 0.5) && this.supplyWagon.stockLeft > 0) {
         if (Math.hypot(u.x - this.supplyWagon.x, u.y - this.supplyWagon.y) < 130) {
-          u.ammo = u.maxAmmo;
-          this.supplyWagon.stockLeft = Math.max(0, this.supplyWagon.stockLeft - 400);
-          this.battleLog.unshift(`${u.name} restocked arrows at the Rear Supply Wagon.`);
+          const missingVolleys = Math.max(1, u.maxAmmo - u.ammo);
+          const arrowsPerVolley = Math.max(10, Math.min(80, Math.round(u.men || 25)));
+          const neededArrows = missingVolleys * arrowsPerVolley;
+          const drawnArrows = Math.min(this.supplyWagon.stockLeft, neededArrows);
+          const volleysRestored = Math.max(1, Math.min(missingVolleys, Math.ceil(drawnArrows / arrowsPerVolley)));
+          u.ammo = Math.min(u.maxAmmo, u.ammo + volleysRestored);
+          this.supplyWagon.stockLeft = Math.max(0, this.supplyWagon.stockLeft - drawnArrows);
+          this.battleLog.unshift(`${u.name} restocked ${drawnArrows} arrows (+${volleysRestored} volleys) at the Rear Supply Wagon.`);
         }
       }
 
@@ -1530,11 +1535,9 @@ export class TacticalBattleEngine {
             goalX = 780;
             goalY = 500;
           } else {
-            goalX = nearest.x;
-            goalY = nearest.y;
+            goalX = Math.max(660, nearest.x + 20);
+            goalY = this.findNearestPassableY(goalX, nearest.y);
           }
-          goalX = tType === 'blackfen_bridge' ? 860 : Math.max(660, nearest.x + 20);
-          goalY = tType === 'blackfen_bridge' ? 480 : this.findNearestPassableY(goalX, nearest.y);
         } else {
           goalX = nearest.x;
           goalY = nearest.y;
@@ -2932,6 +2935,13 @@ export function normalizeBattleAftermathResult(raw, options = {}) {
       operationalFatigueDelta: raw.operationalFatigueDelta !== undefined && raw.operationalFatigueDelta !== null ? Math.max(0, Math.round(Number(raw.operationalFatigueDelta))) : (outcome === 'victory' ? 12 : 20),
       endingMoraleAvg: raw.endingMoraleAvg !== undefined && raw.endingMoraleAvg !== null ? Math.max(0, Math.min(100, Math.round(Number(raw.endingMoraleAvg)))) : null,
       eldarWoundedSevere: Boolean(raw.eldarWoundedSevere),
+      enemyPolityId: raw.enemyPolityId ? String(raw.enemyPolityId) : null,
+      enemyName: raw.enemyName ? String(raw.enemyName) : null,
+      enemyCommanderName: raw.enemyCommanderName ? String(raw.enemyCommanderName) : null,
+      campaignId: raw.campaignId ? String(raw.campaignId) : null,
+      campaignStage: raw.campaignStage !== undefined && raw.campaignStage !== null ? Number(raw.campaignStage) : null,
+      campaignCaptureOnDefeat: Boolean(raw.campaignCaptureOnDefeat),
+      campaignCaptureOnVictory: Boolean(raw.campaignCaptureOnVictory),
       unitCasualtiesByRole: (raw.unitCasualtiesByRole && typeof raw.unitCasualtiesByRole === 'object' && !Array.isArray(raw.unitCasualtiesByRole))
         ? { ...raw.unitCasualtiesByRole }
         : null

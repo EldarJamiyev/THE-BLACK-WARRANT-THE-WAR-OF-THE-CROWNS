@@ -410,11 +410,14 @@ export function executeEmergencyGrainOrder(economy, mode = 'frostgate_exchange',
     if ((economy.fodderStoresT || 0) < 120) {
       return { ok: false, message: 'Herd fodder stocks too low for winter culling triage.' };
     }
-    const gainedT = Math.min(160, Math.max(40, Math.round((economy.grainCapacityT || 2600) - (economy.grainStoresT || 0))));
+    if (spaceLeft < 20) {
+      return { ok: false, message: 'Domain granaries are already at capacity; emergency winter herd culling is unnecessary.' };
+    }
+    const gainedT = Math.min(160, Math.max(20, Math.round(spaceLeft)));
     economy.fodderStoresT = Math.max(0, (economy.fodderStoresT || 0) - 180);
     economy.grainStoresT = Math.min(economy.grainCapacityT || 2600, (economy.grainStoresT || 0) + gainedT);
     for (const pop of (economy.pops || [])) {
-      if (pop.id === 'highland_pastoralists' || pop.id === 'tenant_farmers' || pop.id === 'domain_smallholders') {
+      if (pop.id === 'farmers' || pop.id === 'freeholders') {
         pop.satisfaction = Math.max(15, (pop.satisfaction ?? 75) - 6);
       }
     }
@@ -557,7 +560,9 @@ export function computeDailyGranaryTransition(economy, logistics, isWinter = fal
 
   const spoilageRate = hasGranaryVault ? (isWinter ? 0.0002 : 0.0001) : (isWinter ? 0.0008 : 0.0004);
   const spoilageT = Number((openingT * spoilageRate).toFixed(2));
-  const rawAfterLocal = Number((openingT + localProductionT - civilianConsumptionT - spoilageT).toFixed(2));
+  const reservistsCalledEarly = Number(logistics?.domainForces?.reservistsCalled ?? 0);
+  const reservistDailyTEarly = Number((reservistsCalledEarly * 0.0005).toFixed(2));
+  const rawAfterLocal = Number((openingT + localProductionT - civilianConsumptionT - reservistDailyTEarly - spoilageT).toFixed(2));
   const unmetDemandT = rawAfterLocal < 0 ? Number(Math.abs(rawAfterLocal).toFixed(2)) : 0;
   const postLocalT = Math.max(0, rawAfterLocal);
 
@@ -607,7 +612,7 @@ export function computeDailyGranaryTransition(economy, logistics, isWinter = fal
   const liveCtrl = liveSeat ? (liveSeat.occupation?.occupierPolityId || liveSeat.controllerPolityId || liveSeat.ownerPolityId) : null;
   const isFriendlyNode = overrides.friendlyDepots
     ? (overrides.friendlyDepots instanceof Set ? overrides.friendlyDepots.has(partyLocId) : overrides.friendlyDepots.includes(partyLocId))
-    : (liveCtrl ? liveCtrl === 'garamov_domain' : ['blackthorne_keep', 'frostgate', 'north_watch', 'greybridge_cross'].includes(partyLocId));
+    : (liveCtrl ? liveCtrl === 'garamov_domain' : ['blackthorne_keep', 'frostgate', 'north_watch', 'greybridge'].includes(partyLocId));
   const atFriendlyDepot = Boolean(
     isFriendlyNode
     && (!logistics?.playerParty?.route || logistics.playerParty.route.length === 0)

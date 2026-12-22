@@ -496,14 +496,16 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
     // Closed-Frontier Enforcement check!
     if (!fromNode.isDomainInterior && toNode.isDomainInterior && p.polityId !== 'garamov_domain') {
       const permitted = state.politics.domainPermits.includes(p.polityId) || !!p.hasDomainPermit;
-      if (!permitted && !p.alertRaised) {
-        p.alertRaised = true;
-        notifications.push({
-          kind: 'frontier_alert',
-          title: `Closed-Frontier Alert: ${p.name} at ${toNode.name}`,
-          summary: `Watchtowers report ${p.name} (${p.strength} strong) approaching ${toNode.name} without Eldar's written entry warrant.`
-        });
-        // Hold outside the crossing unless hostile incursion
+      if (!permitted) {
+        if (!p.alertRaised) {
+          p.alertRaised = true;
+          notifications.push({
+            kind: 'frontier_alert',
+            title: `Closed-Frontier Alert: ${p.name} at ${toNode.name}`,
+            summary: `Watchtowers report ${p.name} (${p.strength} strong) approaching ${toNode.name} without Eldar's written entry warrant.`
+          });
+        }
+        // Hold outside the crossing every hour while unpermitted unless hostile raider incursion
         if (p.archetype !== 'raider') continue;
       }
     }
@@ -523,6 +525,24 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
       const t = Math.min(1, p.edgeProgressKm / Math.max(1, edge.distanceKm));
       p.x = fromNode.x + (toNode.x - fromNode.x) * t;
       p.y = fromNode.y + (toNode.y - fromNode.y) * t;
+    }
+  }
+
+  // Prune completed one-shot couriers/dispatches to prevent O(T) unbounded party accumulation in multi-year runs
+  if (parties.length > 24) {
+    for (let i = parties.length - 1; i >= 0; i--) {
+      const p = parties[i];
+      if (!p) {
+        parties.splice(i, 1);
+        continue;
+      }
+      const routeDone = !p.route || p.routeIndex >= p.route.length - 1;
+      const nonLooping = !p.loopTargets || p.loopTargets.length <= 1;
+      const isCompletedCourier = p.payloadDelivered === true && routeDone && nonLooping && !p.keepAfterArrival;
+      const isDeadParty = (Number.isFinite(p.strength) && p.strength <= 0 && !p.isPlayer);
+      if (isCompletedCourier || isDeadParty) {
+        parties.splice(i, 1);
+      }
     }
   }
 
@@ -1808,10 +1828,13 @@ export function tickDailyFactionAI(state, graph, rng) {
 
     // Daily baseline burn / replenishment & modifier decay
     if (pol.id === 'garamov_domain') {
-      // Mirror live Domain stores without mutating player treasury/grain directly
+      // Mirror live Domain stores ONLY; never execute autonomous AI polity mutations on the player's own realm
       const eco = state.economy || {};
       posture.treasuryReserve = Math.round(eco.treasurySM || profile.baseTreasury);
       posture.grainWeeks = Math.max(2, Math.round(((eco.grainStoresT || 1800) / 115) * 10) / 10);
+      posture.stability = Math.round(avgStability);
+      state.politics.factionPostures[pol.id] = posture;
+      continue;
     } else {
       const dailyGrainBurn = (isDeepWinter ? 0.34 : isWinter ? 0.22 : 0.09) + (hasSiege ? 0.18 : 0);
       const dailyTaxIncome = Math.round(Math.max(120, (profile.baseTreasury * 0.011) * (1 - tradeDisruption * 0.015) * (isWinter ? 0.85 : 1.0)));

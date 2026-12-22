@@ -377,15 +377,16 @@ export function applyDeepReachOrder(state, order, { playerCharacterId = null, da
     case 'audit_ledgers': {
       if (!spend(1_500)) return { ok: false, message: 'The internal liquid reserve cannot fund a full Ledgerhouse audit.' };
       s.survey.auditsCompleted++;
-      s.auditTrail.unshift({ day: numericDay, order: 'audit_ledgers', actorId: 'eldar_garamov', result: 'audit_commissioned' });
       message = 'Sovereign audit commissioned. Korvin must preserve the source records, disputed entries and outstanding objections; no guilt finding is automatic.';
       break;
     }
     case 'survey_next_sector': {
-      const nextLayer = s.layers.find(layer => !s.survey.completedSectors.includes(layer.id));
-      if (!nextLayer) return { ok: false, message: 'All five principal strata have an initial survey. The Crownless Deep remains incomplete and inaccessible where sealed.' };
+      const nextLayer = s.layers.find(layer =>
+        !s.survey.completedSectors.includes(layer.id)
+        || DEEP_REACH_NODES.some(node => node.layerId === layer.id && node.initialStatus !== 'sealed' && !s.knownNodeIds.includes(node.id))
+      );
+      if (!nextLayer) return { ok: false, message: 'All five principal strata and accessible nodes have been surveyed. The Crownless Deep remains incomplete and inaccessible where sealed.' };
       if (!spend(2_800)) return { ok: false, message: 'Insufficient internal reserve for a new sector survey.' };
-      s.survey.completedSectors.push(nextLayer.id);
       nextLayer.surveyPct = Math.min(100, nextLayer.surveyPct + 18);
       s.survey.lastSurveyDay = numericDay;
       s.mapCompletenessPct = Math.min(92, s.mapCompletenessPct + 7);
@@ -394,7 +395,11 @@ export function applyDeepReachOrder(state, order, { playerCharacterId = null, da
         s.knownNodeIds.push(newlyKnown.id);
         s.nodes[newlyKnown.id] = { status: 'discovered', discoveredDay: numericDay, confidencePct: 65 };
       }
-      message = 'Sector survey completed for ' + nextLayer.name + '. The map remains partial; unverified branches and sealed lower works are not revealed.';
+      const remainingInLayer = DEEP_REACH_NODES.some(node => node.layerId === nextLayer.id && node.initialStatus !== 'sealed' && !s.knownNodeIds.includes(node.id));
+      if (!remainingInLayer && !s.survey.completedSectors.includes(nextLayer.id)) {
+        s.survey.completedSectors.push(nextLayer.id);
+      }
+      message = 'Sector survey completed for ' + nextLayer.name + (newlyKnown ? ` (mapped ${newlyKnown.name})` : '') + '. The map remains partial; unverified branches and sealed lower works are not revealed.';
       break;
     }
     case 'repair_waterworks': {
@@ -424,6 +429,9 @@ export function applyDeepReachOrder(state, order, { playerCharacterId = null, da
     case 'authorize_relief': {
       const party = logistics?.playerParty;
       const banner = logistics?.blackBanner;
+      if (Number(s.infrastructure?.structuralIntegrityPct || 0) < 40 || Number(s.infrastructure?.waterControlPct || 0) < 35) {
+        return { ok: false, message: 'Deep Reach support conduits are below safe structural or drainage thresholds; repair waterworks before dispatching relief.' };
+      }
       const unsupplied = Boolean(party && (party.inSupply === false || Number(party.daysWithoutSupply || 0) > 0));
       if (!unsupplied) return { ok: false, message: 'Emergency Deep Reach provisions are reserved for a field party confirmed out of supply.' };
       if (numericDay - Number(s.operations.lastReliefDay || 0) < 30) return { ok: false, message: 'The emergency relief channel is on a thirty-day dispatch interval.' };
@@ -450,6 +458,17 @@ export function applyDeepReachOrder(state, order, { playerCharacterId = null, da
       s.intelligence.reports.unshift(report);
       if (s.intelligence.reports.length > 20) s.intelligence.reports.length = 20;
       message = 'Korvin has commissioned an intelligence review. The initial report is unverified and requires independent corroboration.';
+      break;
+    }
+    case 'verify_intelligence': {
+      const targetReport = s.intelligence.reports.find(r => r && r.status === 'unverified');
+      if (!targetReport) return { ok: false, message: 'No unverified Deep Reach intelligence leads await corroboration.' };
+      if (!spend(1_200)) return { ok: false, message: 'Insufficient internal reserve (1,200 SM) to corroborate the pending lead.' };
+      targetReport.status = 'corroborated';
+      targetReport.confidencePct = Math.min(92, Math.max(72, Number(targetReport.confidencePct || 35) + 40));
+      targetReport.verifiedDay = numericDay;
+      targetReport.note = 'Cross-checked against Frostgate weighbills and carrier manifests; remains bounded to observable freight records.';
+      message = `Korvin corroborated Deep Reach report "${targetReport.subject}" (confidence ${targetReport.confidencePct}%).`;
       break;
     }
     default:

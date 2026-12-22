@@ -645,7 +645,10 @@ class BlackWarrantApp {
       }
       this.startCampaign();
       this.sim.importSnapshot(rec.data);
+      this.mapRenderer?.invalidateChunks?.();
+      this.mapRenderer?.terrainBaker?.invalidateChunks?.();
       this.refreshHUD(DIRTY_ALL);
+      if (this.activeDrawerId) this.renderDrawer();
       this.markMapDirty();
       this.showFeedback(`Loaded chronicle: ${rec.label || rec.slotId}`);
     });
@@ -3492,8 +3495,12 @@ class BlackWarrantApp {
         reader.onload = () => {
           try {
             this.sim.importSnapshot(reader.result);
+            this.mapRenderer?.invalidateChunks?.();
+            this.mapRenderer?.terrainBaker?.invalidateChunks?.();
             this.showFeedback('Imported JSON chronicle successfully.');
-            this.refreshHUD();
+            this.refreshHUD(DIRTY_ALL);
+            if (this.activeDrawerId) this.renderDrawer();
+            this.markMapDirty();
           } catch (err) {
             this.showFeedback(`Import failed: ${err.message}`);
           }
@@ -5185,13 +5192,15 @@ class BlackWarrantApp {
         this.startCampaign();
       }
       this.sim.importSnapshot(rec.data);
+      this.mapRenderer?.invalidateChunks?.();
+      this.mapRenderer?.terrainBaker?.invalidateChunks?.();
       const day = (this.sim.state.meta?.totalDaysElapsed || 0) + 1;
       const locId = this.sim.state.logistics?.playerParty?.locationId || 'blackthorne_keep';
       const locNode = this.sim.graph?.getNode?.(locId);
       const locName = locNode?.name || this.sim.state.logistics?.playerParty?.locationName || 'Blackthorne Keep';
       this.refreshHUD(DIRTY_ALL);
-      if (this.activeDrawer) {
-        this.renderActiveDrawer();
+      if (this.activeDrawerId) {
+        this.renderDrawer();
       }
       document.getElementById('modalBackdrop')?.classList.remove('open');
       if (locNode && this.mapRenderer?.centerOn) {

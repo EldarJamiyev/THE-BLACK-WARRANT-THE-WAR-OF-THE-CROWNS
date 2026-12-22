@@ -448,14 +448,30 @@ export function declarePolityWar(state, graph, attackerPolityId, defenderPolityI
     }
   }
 
-  // Suspend non-aggression/trade pacts between active belligerents using canonical 'cancelled' status
+  // Suspend non-aggression/trade/defensive/treaty pacts between active belligerents using canonical 'cancelled' status
   for (const p of (lr.diplomaticPacts || [])) {
     if (p.status !== 'active' || !Array.isArray(p.parties)) continue;
     const connects = (p.parties.includes(attackerPolityId) && p.parties.includes(defenderPolityId));
-    if (connects && ['non_aggression', 'trade_treaty', 'convoy_charter', 'alliance'].includes(p.type)) {
+    if (connects && ['non_aggression', 'trade_treaty', 'convoy_charter', 'alliance', 'defensive_pact', 'treaty'].includes(p.type)) {
       p.status = 'cancelled';
       p.suspensionReason = 'war';
       p.suspendedWarId = warId;
+    }
+  }
+  if (Array.isArray(state?.politics?.activeTreaties)) {
+    const enemyOfPlayer = attackerPolityId === 'garamov_domain'
+      ? defenderPolityId
+      : (defenderPolityId === 'garamov_domain' ? attackerPolityId : null);
+    if (enemyOfPlayer) {
+      for (const tr of state.politics.activeTreaties) {
+        if (tr && tr.status === 'active' && tr.targetPolityId === enemyOfPlayer) {
+          tr.status = 'cancelled';
+          tr.cancelReason = `War declared (${warId})`;
+          if (state.economy && tr.clauses?.some(c => c.id === 'customs_toll_schedule')) {
+            state.economy.tradeFlowMultiplier = Math.max(0.85, Number(((state.economy.tradeFlowMultiplier || 1) - 0.05).toFixed(3)));
+          }
+        }
+      }
     }
   }
 
@@ -669,7 +685,8 @@ function _allocateOccupyingGarrison(state, occupierPolityId, requested) {
       rem -= fromBlackBanner;
     }
   }
-  const actual = Math.max(20, fromDomainGarrison + fromBlackBanner);
+  // Never conjure phantom occupying soldiers out of thin air when manpower pools are already at floor
+  const actual = fromDomainGarrison + fromBlackBanner;
   return {
     assigned: actual,
     source: { fromDomainGarrison, fromBlackBanner }
@@ -1190,13 +1207,19 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
     }
   }
 
-  // 3. Close any remaining active sieges belonging to belligerents of this war
-  const allBelligerents = new Set([...war.attackers, ...war.defenders]);
+  // 3. Close any remaining active sieges belonging specifically to this concluded war
+  const warSideA = new Set(war.attackers || []);
+  const warSideB = new Set(war.defenders || []);
+  const allBelligerents = new Set([...warSideA, ...warSideB]);
   const activeSieges = state.logistics?.activeSieges || {};
   for (const [sid, sg] of Object.entries(activeSieges)) {
     if (!sg) continue;
     const status = selectTerritorialStatus(state, sid, graph);
-    if (sg.warId === war.id || (status && allBelligerents.has(status.legalOwnerId))) {
+    const attackerId = sg.attackerPolityId || 'garamov_domain';
+    const defenderId = status?.legalOwnerId || sg.polityId || null;
+    const opposingPair = (warSideA.has(attackerId) && warSideB.has(defenderId))
+      || (warSideB.has(attackerId) && warSideA.has(defenderId));
+    if (sg.warId === war.id || (!sg.warId && opposingPair)) {
       delete activeSieges[sid];
       if (lr.settlementStates[sid]) lr.settlementStates[sid].underSiege = false;
     }
@@ -1211,15 +1234,19 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
     if (evalRes.proposerId === 'garamov_domain') {
       applyTreasuryDelta(state.economy, evalRes.warReparationsSM);
     } else if (evalRes.counterpartyId === 'garamov_domain') {
-      applyTreasuryDelta(state.economy, -Math.min(state.economy.treasurySM || 0, evalRes.warReparationsSM));
+      // Never compute -Math.min(negativeTreasury, rep) which would erase debt!
+      const payable = Math.min(Math.max(0, Number(state.economy.treasurySM || 0)), evalRes.warReparationsSM);
+      const unpaidDebt = Math.max(0, evalRes.warReparationsSM - payable);
+      if (payable > 0) applyTreasuryDelta(state.economy, -payable);
+      if (unpaidDebt > 0) state.economy.debtSM = Math.max(0, Number(state.economy.debtSM || 0)) + unpaidDebt;
     }
   }
   if (evalRes.releaseCaptives && state.logistics && (state.logistics.captivesHeld || 0) > 0) {
     state.logistics.captivesHeld = 0;
   }
 
-  // 5. Vassalage oath if explicitly accepted
-  const vassalTargetId = evalRes.vassalizePolityId || terms.vassalizePolityId || null;
+  // 5. Vassalage oath ONLY if evaluated & accepted (never bypass White Peace via raw terms.vassalizePolityId)
+  const vassalTargetId = evalRes.peaceType === 'white_peace' ? null : (evalRes.vassalizePolityId || null);
   let vassalizedPolityId = null;
   if (vassalTargetId && lr.polityPolitics?.[vassalTargetId] && vassalTargetId !== evalRes.proposerId) {
     const vassalRes = applyPolitySuccessionOrVassalage(state, graph, vassalTargetId, {
@@ -1231,7 +1258,11 @@ export function ratifyPeaceSettlement(state, graph, warId, terms = {}) {
 
   // 6. Close war pacts using canonical 'expired' status & establish formal timed truce
   for (const p of (lr.diplomaticPacts || [])) {
-    if (p.status === 'active' && p.type === 'war' && (p.warId === war.id || (Array.isArray(p.parties) && p.parties.includes(war.primaryAttacker) && p.parties.includes(war.primaryDefender)))) {
+    if (p.status === 'active' && p.type === 'war' && (
+      p.warId === war.id
+      || (Array.isArray(p.parties) && p.parties.includes(war.primaryAttacker) && p.parties.includes(war.primaryDefender))
+      || (Array.isArray(p.parties) && p.parties.some(x => warSideA.has(x)) && p.parties.some(x => warSideB.has(x)))
+    )) {
       p.status = 'expired';
       p.concludedDay = currentDay;
       p.peaceTreatyId = peaceTreatyId;
@@ -1492,8 +1523,23 @@ export function applyPolitySuccessionOrVassalage(state, graph, polityId, options
     changes.push(`heir=${pp.heirId || 'none'}`);
   }
   if (options.liegePolityId !== undefined) {
-    if (options.liegePolityId !== null && !POLITY_BY_ID.has(options.liegePolityId)) {
-      return { ok: false, reason: `Invalid liege polity "${options.liegePolityId}".` };
+    if (options.liegePolityId !== null) {
+      if (!POLITY_BY_ID.has(options.liegePolityId)) {
+        return { ok: false, reason: `Invalid liege polity "${options.liegePolityId}".` };
+      }
+      if (options.liegePolityId === polityId) {
+        return { ok: false, reason: `${pp.name} cannot become its own feudal liege.` };
+      }
+      // Prevent feudal vassalage cycles (A -> B -> ... -> A)
+      let cursor = options.liegePolityId;
+      const visited = new Set([polityId]);
+      while (cursor) {
+        if (visited.has(cursor)) {
+          return { ok: false, reason: `Circular feudal liege chain detected involving ${polityId} and ${options.liegePolityId}.` };
+        }
+        visited.add(cursor);
+        cursor = lr.polityPolitics?.[cursor]?.liegePolityId || null;
+      }
     }
     pp.liegePolityId = options.liegePolityId;
     changes.push(`liege=${pp.liegePolityId || 'independent'}`);
@@ -1553,6 +1599,14 @@ export function suppressRebellionAtHolding(state, graph, settlementId, actorPoli
   if (!status) return { ok: false, reason: `Unknown holding "${settlementId}".` };
   const st = lr.settlementStates?.[settlementId] || lr.generatedTerritorialOverrides?.[settlementId] || null;
   if (!st) return { ok: false, reason: `No settlement ledger found for ${status.name}.` };
+  // Authority gate: actor must own, control, or be liege of the holding's owner (or liberate an ally/vassal holding)
+  const ownerLiege = lr.polityPolitics?.[status.legalOwnerId]?.liegePolityId || null;
+  const hasJurisdiction = status.legalOwnerId === actorPolityId
+    || status.controllerId === actorPolityId
+    || ownerLiege === actorPolityId;
+  if (!hasJurisdiction) {
+    return { ok: false, reason: `${actorPolityId} lacks sovereign jurisdiction to suppress internal unrest in foreign holding ${status.name}.` };
+  }
   const isRebelOccupied = status.isOccupied && isRebelOccupation(status.occupation || status);
   const matchingRebels = (state.parties || []).filter(
     p => p && p.archetype === 'rebel_band' && (p.currentNodeId === settlementId || p.locationId === settlementId || p.targetNodeId === settlementId)
@@ -1607,14 +1661,24 @@ export function updateVassalCharter(state, graph, vassalPolityId, charter = {}) 
     ? Boolean(charter.autonomyGuaranteed)
     : Boolean(pp.vassalCharter?.autonomyGuaranteed);
   const prevTier = pp.vassalCharter?.tributeTier || 'standard';
+  const prevAuto = Boolean(pp.vassalCharter?.autonomyGuaranteed);
+  const currentDay = getCurrentDay(state);
+  if (pp.vassalCharter?.updatedDay && (currentDay - pp.vassalCharter.updatedDay) < 7 && prevTier === tier && prevAuto === autonomyGuaranteed) {
+    return { ok: false, reason: `${pp.name} feudal charter already reflects ${tier.toUpperCase()} tribute${autonomyGuaranteed ? ' with guaranteed autonomy' : ''}.` };
+  }
+  const changed = prevTier !== tier || prevAuto !== autonomyGuaranteed;
   pp.vassalCharter = {
     tributeTier: tier,
     autonomyGuaranteed,
-    updatedDay: getCurrentDay(state)
+    updatedDay: currentDay
   };
-  const loyaltyShift = tier === 'low' ? 6 : (tier === 'high' ? -7 : (prevTier === 'high' ? 4 : 0));
-  const autoBonus = autonomyGuaranteed ? 4 : 0;
-  pp.vassalLoyaltyAvg = Math.max(15, Math.min(100, Math.round((pp.vassalLoyaltyAvg ?? 74) + loyaltyShift + autoBonus)));
+  if (changed) {
+    const loyaltyShift = tier === 'low' && prevTier !== 'low'
+      ? 6
+      : (tier === 'high' && prevTier !== 'high' ? -7 : (tier === 'standard' && prevTier === 'high' ? 4 : 0));
+    const autoBonus = (autonomyGuaranteed && !prevAuto) ? 4 : ((!autonomyGuaranteed && prevAuto) ? -4 : 0);
+    pp.vassalLoyaltyAvg = Math.max(15, Math.min(100, Math.round((pp.vassalLoyaltyAvg ?? 74) + loyaltyShift + autoBonus)));
+  }
   const dailyTribute = tier === 'high' ? 95 : (tier === 'low' ? 35 : 65);
   bumpTerritorialRevision(state);
   return {
@@ -1784,6 +1848,7 @@ export function callAllyToWar(state, graph, warId, allyPolityId, callerPolityId 
       pacts.push({
         id: `pact_war_ally_${war.id}_${allyPolityId}`,
         type: 'war',
+        warId: war.id,
         label: `Allied Entry into ${war.name}`,
         parties: [allyPolityId, enemyPolId],
         status: 'active',

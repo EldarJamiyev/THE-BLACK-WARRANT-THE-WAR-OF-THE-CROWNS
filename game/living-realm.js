@@ -7555,8 +7555,8 @@ export function migrateSaveStateToV4(rawParsed, graph) {
       ...(parsed.livingRealm?.lastTickReport || {})
     };
 
-    // Derive Sprint 4 state coherently from Sprint 3 battlesWon/battlesLost & npcMemories
-    if (migrated.polityPolitics.garamov_domain) {
+    // Derive Sprint 4 state coherently from legacy Sprint 3 (<v4) battlesWon/battlesLost ONLY (never double-apply on v4->v5 migration!)
+    if (srcVersion < 4 && migrated.polityPolitics.garamov_domain) {
       const wins = Number(parsed.meta?.battlesWon || 0);
       const losses = Number(parsed.meta?.battlesLost || 0);
       migrated.polityPolitics.garamov_domain.legitimacy = clamp(
@@ -7858,25 +7858,36 @@ export function extractAuthoritativeDomains(rawState) {
       },
       clock: state.clock || null,
       weather: state.weather || null,
+      blackfrost: state.blackfrost || null,
+      deepReach: state.deepReach || null,
       morality: state.morality || null,
       dynasty: state.dynasty || null,
       skills: state.skills || null,
       roguery: state.roguery || null,
       quests: state.quests || [],
-      chronicleLog: state.chronicleLog || []
+      chronicleLog: state.chronicleLog || [],
+      timelapse: state.timelapse || null,
+      battleReplays: state.battleReplays || []
     }),
     economy: canonicalizeAuthoritativeValue(state.economy || null),
     military: canonicalizeAuthoritativeValue({
       logistics: state.logistics || null,
-      parties: state.parties || []
+      parties: state.parties || [],
+      martialRegister: state.martialRegister || null
     }),
     politics: canonicalizeAuthoritativeValue({
       politics: state.politics || null,
       dispatchResponses: state.dispatchResponses || {},
-      worldEvents: state.worldEvents || []
+      worldEvents: state.worldEvents || [],
+      eventEcosystem: state.eventEcosystem || null
     }),
     livingRealm: canonicalizeAuthoritativeValue({
-      livingRealm: lr,
+      livingRealm: lr && lr.desirePaths
+        ? (() => {
+            const { desirePaths: _cosmeticDesirePaths, ...authoritativeLr } = lr;
+            return authoritativeLr;
+          })()
+        : lr,
       worldExpansion: state.worldExpansion || null,
       intelligence: state.intelligence
         ? {
@@ -7887,6 +7898,7 @@ export function extractAuthoritativeDomains(rawState) {
     }),
     npcMemories: canonicalizeAuthoritativeValue({
       npcMemories: state.npcMemories || {},
+      persistentNpcMemories: state.persistentNpcMemories || {},
       resolvedTopics: state.resolvedTopics || {}
     })
   };
@@ -8028,17 +8040,21 @@ export function computeAuthoritativeStateFingerprint(rawState) {
     },
     clock: state.clock || null,
     weather: state.weather || null,
+    blackfrost: state.blackfrost || null,
+    deepReach: state.deepReach || null,
     morality: state.morality || null,
     dynasty: state.dynasty || null,
     skills: state.skills || null,
     roguery: state.roguery || null,
     quests: state.quests || [],
-    chronicleLog: state.chronicleLog || []
+    chronicleLog: state.chronicleLog || [],
+    timelapse: state.timelapse || null,
+    battleReplays: state.battleReplays || []
   };
   const domainHashes = {
     campaign: hashDomain64(campaignRaw),
     economy: hashDomain64(state.economy || null),
-    military: hashDomain64({ logistics: state.logistics || null, parties: state.parties || [] }),
+    military: hashDomain64({ logistics: state.logistics || null, parties: state.parties || [], martialRegister: state.martialRegister || null }),
     politics: hashDomain64({ politics: state.politics || null, dispatchResponses: state.dispatchResponses || {}, worldEvents: state.worldEvents || [], eventEcosystem: state.eventEcosystem || null }),
     livingRealm: hashDomain64({
       livingRealm: lr && lr.desirePaths
@@ -8052,7 +8068,7 @@ export function computeAuthoritativeStateFingerprint(rawState) {
         ? { lastKnownSightings: state.intelligence.lastKnownSightings || {}, anomalies: state.intelligence.anomalies || [] }
         : null
     }),
-    npcMemories: hashDomain64({ npcMemories: state.npcMemories || {}, resolvedTopics: state.resolvedTopics || {} })
+    npcMemories: hashDomain64({ npcMemories: state.npcMemories || {}, persistentNpcMemories: state.persistentNpcMemories || {}, resolvedTopics: state.resolvedTopics || {} })
   };
   const composite = [
     domainHashes.campaign,

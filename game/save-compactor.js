@@ -71,11 +71,14 @@ function base64ToBytes(str) {
   const out = new Uint8Array(Math.max(0, outLen));
   let op = 0;
   for (let i = 0; i < len; i += 4) {
-    const c0 = SAFE64_REV[str.charCodeAt(i)] ?? 0;
-    const c1 = SAFE64_REV[str.charCodeAt(i + 1)] ?? 0;
-    const c2 = str[i + 2] === '=' ? 0 : (SAFE64_REV[str.charCodeAt(i + 2)] ?? 0);
-    const c3 = str[i + 3] === '=' ? 0 : (SAFE64_REV[str.charCodeAt(i + 3)] ?? 0);
-    const v = (c0 << 18) | (c1 << 12) | (c2 << 6) | c3;
+    const r0 = SAFE64_REV[str.charCodeAt(i)];
+    const r1 = SAFE64_REV[str.charCodeAt(i + 1)];
+    const r2 = str[i + 2] === '=' ? 0 : SAFE64_REV[str.charCodeAt(i + 2)];
+    const r3 = str[i + 3] === '=' ? 0 : SAFE64_REV[str.charCodeAt(i + 3)];
+    if (r0 === undefined || r0 < 0 || r1 === undefined || r1 < 0 || r2 === undefined || r2 < 0 || r3 === undefined || r3 < 0) {
+      throw new Error('Corrupt base64 save stream.');
+    }
+    const v = (r0 << 18) | (r1 << 12) | (r2 << 6) | r3;
     if (op < outLen) out[op++] = (v >>> 16) & 0xff;
     if (op < outLen) out[op++] = (v >>> 8) & 0xff;
     if (op < outLen) out[op++] = v & 0xff;
@@ -176,9 +179,14 @@ export function compressBytesLZ(src) {
   return out.subarray(0, op);
 }
 
+const MAX_LZ_DECOMPRESS_BYTES = 16 * 1024 * 1024;
+
 export function decompressBytesLZ(src) {
   if (!src || src.length < 4) return new Uint8Array(0);
   const expectedLen = (src[0] | (src[1] << 8) | (src[2] << 16) | (src[3] << 24)) >>> 0;
+  if (expectedLen > MAX_LZ_DECOMPRESS_BYTES) {
+    throw new Error(`Corrupt save archive: declared uncompressed size (${expectedLen} bytes) exceeds 16 MB safety limit.`);
+  }
   const out = new Uint8Array(expectedLen);
   let ip = 4;
   let op = 0;
@@ -187,19 +195,27 @@ export function decompressBytesLZ(src) {
     const tag = src[ip++];
     if ((tag & 0x80) === 0) {
       const count = tag + 1;
+      if (ip + count > src.length || op + count > expectedLen) {
+        throw new Error('Corrupt LZ77 save stream: literal bounds exceeded.');
+      }
       out.set(src.subarray(ip, ip + count), op);
       ip += count;
       op += count;
     } else {
       let len;
       if (tag === 0xff) {
+        if (ip >= src.length) throw new Error('Corrupt LZ77 save stream: truncated match length.');
         len = 131 + src[ip++];
       } else {
         len = (tag & 0x7f) + MIN_MATCH;
       }
+      if (ip + 2 > src.length) throw new Error('Corrupt LZ77 save stream: truncated match distance.');
       const dist = (src[ip] | (src[ip + 1] << 8)) + 1;
       ip += 2;
       let ref = op - dist;
+      if (ref < 0 || op + len > expectedLen) {
+        throw new Error('Corrupt LZ77 save stream: back-reference out of bounds.');
+      }
       for (let k = 0; k < len; k++) {
         out[op++] = out[ref++];
       }

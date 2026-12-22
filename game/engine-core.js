@@ -528,7 +528,7 @@ export class GameSimulation {
 
     return {
       meta: {
-        version: '4.0.0',
+        version: '5.0.0',
         schemaVersion: SAVE_SCHEMA_VERSION,
         migratedFromVersion: null,
         campaignInstanceId: `bw_camp_${Number(this.seed || 0).toString(36)}`,
@@ -568,10 +568,6 @@ export class GameSimulation {
       politics: {
         electors: SEVEN_ELECTORS.map(e => ({ ...e })),
         domainPermits: [], // polity IDs granted temporary lawful entry
-        activeTreaties: [
-          { id: 'garamov_compact', name: 'Ancient Garamov Compact', partner: 'Garam Empire', status: 'Active & Binding' },
-          { id: 'continental_compact', name: 'Continental Compact of Crowns', partner: 'High Throne of Valedorn', status: 'Active (Disputed Succession)' }
-        ],
         highCourtCases: [
           {
             id: 'case_salt_toll',
@@ -3377,7 +3373,7 @@ export class GameSimulation {
 
       const ecoEvents = tickEconomyDaily(s.economy, s.logistics, s.weather.isWinter, this.rng, s);
       s.deepReach = ensureDeepReachState(s.deepReach);
-      const deepReachEvents = tickDeepReachDaily(s.deepReach, { day: s.meta.totalDaysElapsed, season: s.weather.season, isWinter: s.weather.isWinter });
+      const deepReachEvents = tickDeepReachDaily(s.deepReach, { day: (s.meta.totalDaysElapsed || 0) + 1, season: s.weather.season, isWinter: s.weather.isWinter });
       for (const event of deepReachEvents) this.logChronicle('Deep Reach', event);
       if ((mods.taxEfficiencyPct || 0) > 0) {
         const mintBonus = Math.round((mods.taxEfficiencyPct || 0) * 12);
@@ -3389,7 +3385,12 @@ export class GameSimulation {
         applyTreasuryDelta(s.economy, terrFiscal.dailyNetTerritorialSM);
       }
       if (terrFiscal.dailyOccupationGrainT > 0 && s.economy.grainStoresT > 0) {
-        s.economy.grainStoresT = Math.max(0, Number((s.economy.grainStoresT - terrFiscal.dailyOccupationGrainT).toFixed(2)));
+        const occGrain = Math.min(s.economy.grainStoresT, terrFiscal.dailyOccupationGrainT);
+        s.economy.grainStoresT = Math.max(0, Number((s.economy.grainStoresT - occGrain).toFixed(2)));
+        if (s.economy.lastGranaryLedger) {
+          s.economy.lastGranaryLedger.occupationGrainT = Number(occGrain.toFixed(2));
+          s.economy.lastGranaryLedger.closingT = s.economy.grainStoresT;
+        }
       }
       for (const ev of ecoEvents) this.logChronicle('Economy', ev);
       const treatyEvents = tickActiveTreatiesDaily(s);
@@ -3634,7 +3635,11 @@ export class GameSimulation {
       if (pp.routeIndex >= pp.route.length - 1) {
         pp.route = [];
         pp.targetNodeId = null;
-        if (resolveFriendlyDepots(this.state, this.state.meta?.playerPolityId).has(toId)) {
+        const arrivalUnderSiege = Boolean(
+          (this.state.logistics?.activeSieges?.[toId] && this.state.logistics.activeSieges[toId].active !== false)
+          || this.state.livingRealm?.settlementStates?.[toId]?.underSiege
+        );
+        if (resolveFriendlyDepots(this.state, this.state.meta?.playerPolityId).has(toId) && !arrivalUnderSiege && Number(this.state.economy?.grainStoresT || 0) > 10) {
           pp.continuousFieldDays = 0;
           pp.daysWithoutSupply = 0;
           pp.fieldAttritionWarning = null;
@@ -3815,13 +3820,14 @@ export class GameSimulation {
     const siegeLocId = aftermath.locationId || s.logistics?.playerParty?.locationId || null;
     const activeSiege = siegeLocId && s.logistics?.activeSieges?.[siegeLocId];
     const locSt = siegeLocId && s.livingRealm?.settlementStates?.[siegeLocId];
-    if (locSt && aftermath.outcome === 'victory') {
+    const targetTerrStatus = siegeLocId ? selectTerritorialStatus(s, siegeLocId, this.graph) : null;
+    const isEnemyControlledSeat = Boolean(targetTerrStatus && targetTerrStatus.controllerId && targetTerrStatus.controllerId !== 'garamov_domain');
+    if (locSt && aftermath.outcome === 'victory' && isEnemyControlledSeat) {
       const defLoss = Math.max(0, (aftermath.enemyLosses || 0) + (aftermath.prisonersCaptured || 0));
       if (defLoss > 0 && Number.isFinite(locSt.garrisonStrength)) {
         locSt.garrisonStrength = Math.max(0, locSt.garrisonStrength - defLoss);
       }
     }
-    const targetTerrStatus = siegeLocId ? selectTerritorialStatus(s, siegeLocId, this.graph) : null;
     const battleEnemyPolityId = aftermath.enemyPolityId
       || (activeSiege?.attackerPolityId && activeSiege.attackerPolityId !== 'garamov_domain' ? activeSiege.attackerPolityId : null)
       || (activeSiege?.polityId && activeSiege.polityId !== 'garamov_domain' ? activeSiege.polityId : null)
@@ -4175,6 +4181,8 @@ export class GameSimulation {
     pending.chosenChoiceId = choice.id;
     s.politics.lastResolvedBattleAftermath = { ...pending };
     s.politics.pendingBattleAftermath = null;
+    s.lastResolvedBattleAftermath = { ...pending };
+    s.pendingBattleAftermath = null;
 
     const msg = `Post-Battle Aftermath (${pending.title}): ${choice.label} (${choice.preview}).`;
     this.logChronicle('Battle Aftermath', msg);
@@ -4344,11 +4352,20 @@ export class GameSimulation {
     if (!siege || (siege.attackerPolityId && siege.attackerPolityId !== playerPol)) {
       return { ok: false, message: `Cannot advance siege works at ${siege?.settlementName || targetId}: siege is led by a hostile force.` };
     }
+    const currentDay = (s.meta?.totalDaysElapsed || 0) + 1;
+    if (siege.lastWorkDay !== currentDay) {
+      siege.lastWorkDay = currentDay;
+      siege.worksTodayCount = 0;
+    }
+    if ((siege.worksTodayCount || 0) >= 2) {
+      return { ok: false, message: `5th Sappers have reached their daily engineering shift limit (2/day) at ${siege.settlementName} — advance 1 day before ordering more siege works.` };
+    }
     const costSM = workType === 'heavy_trebuchets' ? 600 : 300;
     if (s.economy.treasurySM < costSM) {
       return { ok: false, message: `Constructing siege works requires ${costSM} SM.` };
     }
-    s.economy.treasurySM -= costSM;
+    applyTreasuryDelta(s.economy, -costSM);
+    siege.worksTodayCount = (siege.worksTodayCount || 0) + 1;
     siege.timberSpentT = (siege.timberSpentT || 0) + (workType === 'heavy_trebuchets' ? 20 : 12);
     siege.timberSiegeWorksPct = Math.min(100, (siege.timberSiegeWorksPct || 0) + (workType === 'heavy_trebuchets' ? 35 : 25));
     siege.wallIntegrityPct = Math.max(15, (siege.wallIntegrityPct || 100) - (workType === 'heavy_trebuchets' ? 22 : 14));
@@ -4409,11 +4426,16 @@ export class GameSimulation {
     }
 
     if (operationType === 'tighten_investment') {
+      const currentDay = (s.meta?.totalDaysElapsed || 0) + 1;
+      if (siege.lastTightenDay === currentDay) {
+        return { ok: false, message: `Investment lines around ${siege.settlementName} were already tightened today.` };
+      }
       const costSM = 250;
       if ((s.economy.treasurySM || 0) < costSM) {
         return { ok: false, message: `Tightening siege investment requires ${costSM} SM.` };
       }
       applyTreasuryDelta(s.economy, -costSM);
+      siege.lastTightenDay = currentDay;
       siege.investmentTightened = true;
       siege.defenderGranaryDays = Math.max(0, (siege.defenderGranaryDays ?? 21) - 5);
       siege.defenderMoralePct = Math.max(10, (siege.defenderMoralePct ?? 80) - 12);
@@ -4424,11 +4446,16 @@ export class GameSimulation {
     }
 
     if (operationType === 'intercept_relief') {
+      const currentDay = (s.meta?.totalDaysElapsed || 0) + 1;
+      if (siege.lastInterceptDay === currentDay) {
+        return { ok: false, message: `Black Banner outriders have already swept relief approaches around ${siege.settlementName} today.` };
+      }
       const costSM = 320;
       if ((s.economy.treasurySM || 0) < costSM) {
         return { ok: false, message: `Intercepting approaching relief columns requires ${costSM} SM.` };
       }
       applyTreasuryDelta(s.economy, -costSM);
+      siege.lastInterceptDay = currentDay;
       siege.reliefIntercepted = true;
       siege.defenderMoralePct = Math.max(8, (siege.defenderMoralePct ?? 80) - 14);
       const msg = `Black Banner outriders intercepted relief couriers approaching ${siege.settlementName} (320 SM): garrison morale fell to ${siege.defenderMoralePct}%.`;
@@ -4903,8 +4930,14 @@ export class GameSimulation {
       ? { ...(parsed.politics?.lastResolvedBattleAftermath || parsed.lastResolvedBattleAftermath) }
       : null;
 
+    const freshState = this.createInitialState({
+      seed: parsed.meta?.seed ?? 0,
+      startCharacterId: parsed.meta?.playerCharacterId || 'eldar_garamov',
+      toneMode: parsed.meta?.toneMode || 'canon_grounded'
+    });
+
     this.state.politics = {
-      ...this.state.politics,
+      ...freshState.politics,
       ...(parsed.politics || {}),
       factionPostures: parsed.politics?.factionPostures && typeof parsed.politics.factionPostures === 'object'
         ? Object.fromEntries(Object.entries(parsed.politics.factionPostures).map(([k, v]) => [k, v && typeof v === 'object' ? { ...v, actionCooldowns: { ...(v.actionCooldowns || {}) } } : v]))
@@ -4935,26 +4968,26 @@ export class GameSimulation {
     this.state.lastResolvedBattleAftermath = hydratedLastAftermath;
 
     this.state.meta = {
-      ...this.state.meta,
+      ...freshState.meta,
       ...parsed.meta,
       appliedBattleIds: Array.isArray(parsed.meta?.appliedBattleIds) ? [...parsed.meta.appliedBattleIds] : [],
       schemaVersion: SAVE_SCHEMA_VERSION,
-      version: '4.0.0'
+      version: '5.0.0'
     };
-    if (parsed.clock) this.state.clock = { ...this.state.clock, ...parsed.clock };
-    if (parsed.weather) this.state.weather = { ...this.state.weather, ...parsed.weather };
+    this.state.clock = parsed.clock ? { ...freshState.clock, ...parsed.clock } : freshState.clock;
+    this.state.weather = parsed.weather ? { ...freshState.weather, ...parsed.weather } : freshState.weather;
     // Blackfrost is authoritative campaign state: restore the saved weather, road, crossing,
     // watch-network and incident ledgers rather than retaining the receiving instance defaults.
     this.state.blackfrost = ensureBlackfrostState(
       parsed.blackfrost && typeof parsed.blackfrost === 'object'
         ? JSON.parse(JSON.stringify(parsed.blackfrost))
-        : this.state.blackfrost || createInitialBlackfrostState()
+        : createInitialBlackfrostState()
     );
-    if (parsed.morality) this.state.morality = { ...this.state.morality, ...parsed.morality };
-    if (parsed.roguery) this.state.roguery = { ...this.state.roguery, ...parsed.roguery };
-    if (parsed.skills) this.state.skills = { ...this.state.skills, ...parsed.skills };
-    if (parsed.dynasty) this.state.dynasty = { ...this.state.dynasty, ...parsed.dynasty };
-    if (parsed.npcMemories) this.state.npcMemories = { ...parsed.npcMemories };
+    this.state.morality = parsed.morality ? { ...freshState.morality, ...parsed.morality } : freshState.morality;
+    this.state.roguery = parsed.roguery ? { ...freshState.roguery, ...parsed.roguery } : freshState.roguery;
+    this.state.skills = parsed.skills ? { ...freshState.skills, ...parsed.skills } : freshState.skills;
+    this.state.dynasty = parsed.dynasty ? { ...freshState.dynasty, ...parsed.dynasty } : freshState.dynasty;
+    this.state.npcMemories = parsed.npcMemories && typeof parsed.npcMemories === 'object' ? JSON.parse(JSON.stringify(parsed.npcMemories)) : {};
     if (parsed.persistentNpcMemories && typeof parsed.persistentNpcMemories === 'object') {
       this.state.persistentNpcMemories = JSON.parse(JSON.stringify(parsed.persistentNpcMemories));
     } else {
