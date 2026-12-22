@@ -1038,6 +1038,9 @@ export function evaluateCampaignEventCandidates(state) {
   }
 
   for (const template of CAMPAIGN_EVENT_TEMPLATES) {
+    // Second Founding location dilemmas are permanent, one-shot decisions.
+    // Their stable story flags outlive the bounded event history and cooldown window.
+    if (storyFlags['second_founding:' + template.key] === true) continue;
     const cooldownKey = 'dilemma:' + template.key;
     if (isOnCooldown(ecosystem, cooldownKey, day)) continue;
     const facts = template.inspect(state);
