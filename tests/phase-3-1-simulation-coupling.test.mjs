@@ -89,6 +89,9 @@ test('Phase 3.1: All 29 recurring CAMPAIGN_EVENT_TEMPLATES trigger cleanly on ta
     assert.ok(tpl, `Missing template ${key}`);
     const facts = tpl.inspect(sim.state);
     assert.ok(facts, `Template ${key} did not trigger on targeted state predicate`);
+    if (key === 'garamov_frostgate_embargo_gambit') {
+      assert.equal(facts.rimegardPressure, true, 'Frostgate dilemma must be caused by real Rimegard diplomatic pressure');
+    }
     const built = tpl.build(sim.state, facts);
     assert.ok(built.title && built.summary && Array.isArray(built.choices) && built.choices.length >= 2 && built.choices.length <= 3, `Template ${key} produced invalid dilemma payload`);
     triggered.add(key);
@@ -161,10 +164,18 @@ test('Phase 3.1: All 29 recurring CAMPAIGN_EVENT_TEMPLATES trigger cleanly on ta
   probe('garamov_grimwater_sluice', s => { s.livingRealm.settlementStates.grimwater.scarcityLevel = 35; });
   probe('garamov_crowglass_smugglers_blaze', s => { s.livingRealm.settlementStates.wolfcross.unrest = 28; });
   probe('garamov_frostgate_embargo_gambit', s => {
-    s.livingRealm.directedRelationships = {
-      ...(s.livingRealm.directedRelationships || {}),
-      rovan_to_eldar: {fromId:'rovan_iii',toId:'eldar_garamov',trust:46,rivalry:70}
-    };
+    assert.ok(s.livingRealm.settlementStates?.frostgate, 'Frostgate settlement state must exist');
+    const currentEdges = s.livingRealm.directedRelationships;
+    const edges = Array.isArray(currentEdges) ? currentEdges : Object.values(currentEdges || {});
+    s.livingRealm.directedRelationships = [
+      ...edges.filter(edge => !(edge?.fromId === 'rovan_iii' && edge?.toId === 'eldar_garamov')),
+      { fromId: 'rovan_iii', toId: 'eldar_garamov', trust: 22, rivalry: 78 }
+    ];
+    const currentPacts = Array.isArray(s.livingRealm.diplomaticPacts) ? s.livingRealm.diplomaticPacts : [];
+    s.livingRealm.diplomaticPacts = [
+      ...currentPacts.filter(pact => pact?.id !== 'test_rimegard_trade_embargo'),
+      { id: 'test_rimegard_trade_embargo', type: 'trade_embargo', status: 'active', parties: ['gar', 'garamov_domain'] }
+    ];
   });
   probe('garamov_whitebarrow_restitution_envoy', s => { s.livingRealm.settlementStates.whitebarrow.unrest = 25; });
   assert.equal(triggered.size, 29, `Expected all 29 templates triggered, got ${triggered.size}`);
