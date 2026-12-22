@@ -153,6 +153,32 @@ export function buildFamilyTreeModel(simOrState) {
       notes: 'Living House Garamov elder, father of Roderan and paternal grandfather of Eldar. He mentored Eldar in lawful restraint and written Compact discipline without holding sovereign office.'
     },
     {
+      id: 'halvar_garamov',
+      name: 'Halvar Garamov',
+      shortName: 'Halvar Garamov',
+      title: 'The Ash-Reaver · Roderan’s Younger Brother',
+      generation: 0,
+      x: 52,
+      y: 168,
+      alive: true,
+      ageLabel: 'Age 54 · Campaign Day 1',
+      roleTag: 'Independent External Relative',
+      art: ART_ASSETS.characters.halvarGaramov,
+      monogram: 'HG',
+      polityId: 'garam',
+      claim: classifyClaimLegitimacy(0, 'no_automatic_claim'),
+      successionRank: 'No Succession Claim',
+      guardrail: 'Blood Relative Only · No Domain Office or Command',
+      dossierAvailable: true,
+      parleyAvailable: true,
+      claimFactors: [
+        { label: 'Paternal Kinship', value: 'Confirmed · Vane’s younger son; Roderan’s younger brother' },
+        { label: 'Location', value: 'Outer Garam · Wolfhaven / Rimegard roads; outside the surveyed Domain' },
+        { label: 'Political Standing', value: 'Independent outlaw leader · No office, land or succession claim' }
+      ],
+      notes: 'Halvar is Eldar’s paternal uncle and leader of the fifteen-person Unpardoned. He remains outside the Domain and has no authority over Eldar or the Black Banner.'
+    },
+    {
       id: 'elira_garamov',
       name: 'Elira Garamov',
       shortName: 'Elira Garamov',
@@ -394,7 +420,8 @@ export function buildFamilyTreeModel(simOrState) {
     { from: 'roderan_garamov', to: 'togrul_garamov', kind: 'descent', label: 'Father', lx: 300, ly: 320 },
     { from: 'elira_garamov', to: 'eldar_garamov', kind: 'descent', label: 'Mother', lx: 640, ly: 146 },
     { from: 'elira_garamov', to: 'serella_garamov', kind: 'descent', label: 'Mother', lx: 820, ly: 146 },
-    { from: 'vane_garamov', to: 'roderan_garamov', kind: 'kinship', label: 'Father', lx: 309, ly: 54 },
+    { from: 'vane_garamov', to: 'roderan_garamov', kind: 'kinship', label: 'Elder Son', lx: 309, ly: 54 },
+    { from: 'vane_garamov', to: 'halvar_garamov', kind: 'kinship', label: 'Younger Son', lx: 120, ly: 124 },
     { from: 'aliya_jamiyeva', to: 'eldar_garamov', kind: 'marriage', label: 'Marriage', lx: 325, ly: 204 },
     { from: 'eldar_garamov', to: 'mirelle_ashcombe', kind: mirelleSolemnized ? 'marriage' : 'pact', label: mirelleSolemnized ? 'Two Hearths' : 'Two Hearths Pact', lx: 626, ly: 122 },
     { from: 'eldar_garamov', to: 'darian_garamov', kind: 'natural_child', label: 'Natural Son', lx: 496, ly: 302 },

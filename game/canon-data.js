@@ -9,6 +9,7 @@
 import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
 import { CHARACTER_LINEAGE_MAP } from './political-registry.js';
 import { TOGRUL_GARAMOV_PORTRAIT, TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
+import { HALVAR_GARAMOV_PORTRAIT } from './halvar-garamov-canon.js';
 import { PEAK_SIX_CHARACTERS } from './peak-six-character-canon.js';
 import { INDEPENDENT_CAST_4 } from './independent-cast.js';
 import { GARAMOV_FOUR_CHARACTERS } from './garamov-four-character-canon.js';
@@ -56,7 +57,8 @@ export const ART_ASSETS = {
     garrick: 'assets/art/characters/garrick-vane.jpg',
     tavianRusk: 'assets/art/characters/TAVIAN RUSK — “THE IRON THREAD”.jpg',
     arvenTalm: 'assets/art/characters/ARVEN TALM — “THE HEARTH VOICE”.jpg',
-    kerranVale: 'assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg'
+    kerranVale: 'assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg',
+    halvarGaramov: HALVAR_GARAMOV_PORTRAIT
   },
   locations: {
     blackthorneKeep: 'assets/art/locations/blackthorne-keep.jpg',
@@ -3087,7 +3089,8 @@ const CHARACTER_PORTRAITS_WITHOUT_DERIVED_THUMBS = new Set([
   EXTENDED_CHARACTER_PORTRAITS.tavren_sarven,
   EXTENDED_CHARACTER_PORTRAITS.edran_sarven,
   EXTENDED_CHARACTER_PORTRAITS.korvin_varga,
-  EXTENDED_CHARACTER_PORTRAITS.deren_kaust
+  EXTENDED_CHARACTER_PORTRAITS.deren_kaust,
+  HALVAR_GARAMOV_PORTRAIT
 ]);
 
 export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img') {

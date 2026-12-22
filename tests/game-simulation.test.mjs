@@ -164,7 +164,7 @@ import {
   getChronicleContextForEntity,
   getChronicleBookStats
 } from '../game/chronicle-book.js';
-import { ALL_COGNITIVE_NPCS, REGIONAL_LEADERS_12, VOICE_PROFILES, VOICE_CAST_POOLS, FEMALE_CHARACTER_IDS, getFullCharacterProfile } from '../game/npc-dossiers.js';
+import { ALL_COGNITIVE_NPCS, SUPPLEMENTAL_COGNITIVE_NPCS, REGIONAL_LEADERS_12, VOICE_PROFILES, VOICE_CAST_POOLS, FEMALE_CHARACTER_IDS, getFullCharacterProfile } from '../game/npc-dossiers.js';
 import {
   server,
   getApiAuthToken,
@@ -2955,16 +2955,16 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 138-
   // Roderan and Elira are deceased, established parents in Garamov family canon,
   // not autonomous Day-1 NPCs; lineage may reference these historical family identities.
   const historicalLineageIds = new Set(['roderan_garamov', 'elira_garamov']);
-  const validLineageIds = new Set([...allIds, ...historicalLineageIds]);
+  const validLineageIds = new Set([...allIds, ...historicalLineageIds, ...SUPPLEMENTAL_COGNITIVE_NPCS.map(npc => npc.id)]);
   const allowedStatuses = new Set(['confirmed_canon', 'expanded_canon', 'inferred_surname', 'unresolved', 'new_character']);
   for (const [charId, lin] of Object.entries(CHARACTER_LINEAGE_MAP)) {
-    assert.ok(allIds.has(charId), `Lineage map key ${charId} must match a registered character`);
+    assert.ok(validLineageIds.has(charId), `Lineage map key ${charId} must match a registered or supplemental character`);
     assert.ok(allowedStatuses.has(lin.lineageStatus), `Invalid lineageStatus ${lin.lineageStatus} on ${charId}`);
     if (lin.houseId) assert.ok(validHouseIds.has(lin.houseId), `Invalid houseId ${lin.houseId} on ${charId}`);
     for (const relId of [...(lin.parents || []), ...(lin.spouses || []), ...(lin.siblings || []), ...(lin.children || []), ...(lin.cousins || [])]) {
       assert.ok(validLineageIds.has(relId), `Lineage relation ${relId} on ${charId} must be a registered or explicitly historical family identity`);
     }
-    if (lin.patronageId) assert.ok(allIds.has(lin.patronageId), `Patronage ID ${lin.patronageId} on ${charId} must be valid`);
+    if (lin.patronageId) assert.ok(validLineageIds.has(lin.patronageId), `Patronage ID ${lin.patronageId} on ${charId} must be valid`);
   }
   // Confirm canon vs unresolved/inferred distinction
   assert.equal(getCharacterPoliticalProfile('eldar_garamov').lineageStatus, 'confirmed_canon');

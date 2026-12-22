@@ -1423,14 +1423,14 @@ export function getDirectedRelationship(state, fromId, toId) {
     toId,
     trust: baseTrust,
     loyalty: fromId === 'togrul_garamov'
-      ? (toId === 'eldar_garamov' ? 100 : (mem?.loyalty ?? 42))
-      : (mem?.loyalty ?? (ch?.polityId === 'garamov_domain' ? 76 : 42)),
-    affection: mem?.affection ?? (fromId === 'aliya_jamiyeva' ? 90 : 42),
-    respect: mem?.respect ?? Math.round((baseTrust + baseStanding) * 0.5),
+      ? (toId === 'eldar_garamov' ? 100 : (mem?.loyalty ?? ch?.initialRelation?.loyalty ?? 42))
+      : (mem?.loyalty ?? ch?.initialRelation?.loyalty ?? (ch?.polityId === 'garamov_domain' ? 76 : 42)),
+    affection: mem?.affection ?? ch?.initialRelation?.affection ?? (fromId === 'aliya_jamiyeva' ? 90 : 42),
+    respect: mem?.respect ?? ch?.initialRelation?.respect ?? Math.round((baseTrust + baseStanding) * 0.5),
     fear: toId === 'togrul_garamov'
       ? (fromId === 'eldar_garamov' ? 0 : TOGRUL_GARAMOV_CANON.reputation.firstContactFear)
-      : (mem?.fear ?? Math.round(baseDet * 0.55)),
-    rivalry: Math.max(0, Math.min(100, 60 - Math.round(baseTrust * 0.6))),
+      : (mem?.fear ?? ch?.initialRelation?.fear ?? Math.round(baseDet * 0.55)),
+    rivalry: Math.max(0, Math.min(100, mem?.rivalry ?? ch?.initialRelation?.resentment ?? ch?.initialRelation?.rivalry ?? (60 - Math.round(baseTrust * 0.6)))),
     bondType: ch?.polityId === 'garamov_domain' ? 'sworn_household' : 'diplomatic_peer',
     activeModifiers: [
       {
@@ -1468,11 +1468,11 @@ export function recordDirectedRelationshipDelta(state, fromId, toId, deltas = {}
         trust: initRel.trust ?? 50,
         standing: initRel.standing ?? 50,
         deterrence: initRel.deterrence ?? 50,
-        respect: Math.round(((initRel.trust ?? 50) + (initRel.standing ?? 50)) * 0.5),
-        loyalty: ch?.polityId === 'garamov_domain' ? 76 : 42,
-        affection: fromId === 'aliya_jamiyeva' ? 90 : 42,
-        fear: Math.round((initRel.deterrence ?? 50) * 0.55),
-        resentment: Math.max(0, 60 - Math.round((initRel.trust ?? 50) * 0.6)),
+        respect: initRel.respect ?? Math.round(((initRel.trust ?? 50) + (initRel.standing ?? 50)) * 0.5),
+        loyalty: initRel.loyalty ?? (ch?.polityId === 'garamov_domain' ? 76 : 42),
+        affection: initRel.affection ?? (fromId === 'aliya_jamiyeva' ? 90 : 42),
+        fear: initRel.fear ?? Math.round((initRel.deterrence ?? 50) * 0.55),
+        resentment: initRel.resentment ?? Math.max(0, 60 - Math.round((initRel.trust ?? 50) * 0.6)),
         interactions: 0,
         memories: [],
         shortTerm: [],

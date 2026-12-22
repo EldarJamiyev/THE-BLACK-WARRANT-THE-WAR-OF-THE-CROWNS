@@ -9,6 +9,7 @@
 import { formatChoiceEffectsPreview } from './events-deck.js';
 import { formatCanonicalNumber } from './i18n.js';
 import { getBlackfrostPhenomena } from './blackfrost-system.js';
+import { HALVAR_GARAMOV_ID } from './halvar-garamov-canon.js';
 
 export const CAMPAIGN_EVENT_HISTORY_LIMIT = 240;
 export const CAMPAIGN_WORLD_EVENT_LIMIT = 240;
@@ -1281,6 +1282,84 @@ const INCIDENT_RULES = Object.freeze([
     text(facts) {
       return 'The mint ledger closes the day with ' + formatCanonicalNumber(facts.treasurySM) + ' SM in available treasury.';
     }
+  },
+  {
+    key: 'halvar_outer_signal', domain: 'political', priority: 96, cooldownDays: 3650, oneShot: true,
+    inspect(state) {
+      const day = currentDay(state);
+      const party = (state?.parties || []).find(item => item?.id === 'halvar_unpardoned');
+      if (!party || day < 2) return null;
+      return {
+        bucket: 'outer-garam-signal',
+        locationId: party.currentNodeId || party.locationId || 'wolfhaven',
+        agent: { id: HALVAR_GARAMOV_ID }
+      };
+    },
+    build(state, facts) {
+      return {
+        title: 'A Cold Signal from Outer Garam',
+        category: 'Family & Frontier Intelligence',
+        summary: 'A dated, sealed report reaches the Frostgate Outer Hall from a watcher on the Wolfhaven–Rimegard road. The sender identifies himself as Halvar Garamov, Roderan’s younger brother. He offers a narrow observation concerning movements associated with Bastian Harrow’s retinue. The report does not identify the unnamed Bitterglass Custody Warden, prove the retinue’s current destination or authorize anyone to cross the closed frontier.',
+        choices: [
+          choice('halvar_receive_report', 'Receive the limited report and seek independent corroboration through the Outer Hall register.', {
+            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 4, standing: 4 }, honour: 1, legality: 2
+          }),
+          choice('halvar_require_two_sources', 'Hold the report until a second, independent source confirms the observation.', {
+            npcDelta: { id: HALVAR_GARAMOV_ID, trust: -1, standing: 4 }, honour: 2, legality: 4
+          })
+        ]
+      };
+    }
+  },
+  {
+    key: 'halvar_ashened_hearth', domain: 'family', priority: 94, cooldownDays: 3650, oneShot: true,
+    inspect(state) {
+      const day = currentDay(state);
+      const flags = state?.politics?.storyFlags || {};
+      const received = state?.eventEcosystem?.history?.some(item => item?.key === 'halvar_outer_signal' && item?.status === 'resolved');
+      if (day < 4 || !received || flags['second_founding:halvar_outer_signal'] !== true) return null;
+      return { bucket: 'ashen-hearth-family-account', agent: { id: HALVAR_GARAMOV_ID } };
+    },
+    build(state, facts) {
+      return {
+        title: 'The Names Beneath the Ash',
+        category: 'Family & Memory',
+        summary: 'Halvar sends a private account of the Ashen Hearth: his wife Ragna and children Tovin and Eydis were killed when an Arveth-era punitive detachment destroyed his Outer Garam homestead after Roderan’s execution. The account is personal testimony. It does not add a new settlement, prove further perpetrators or alter the established responsibility of Arveth II’s regime and Bastian Harrow’s command.',
+        choices: [
+          choice('halvar_seal_family_account', 'Preserve the names in a sealed family record, with access limited to the House and the High Court.', {
+            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 3, standing: 4 }, honour: 2, legality: 3
+          }),
+          choice('halvar_keep_names_private', 'Keep the names private and do not turn the dead into public political instruments.', {
+            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 4, standing: 2 }, mercy: 2, honour: 2
+          })
+        ]
+      };
+    }
+  },
+  {
+    key: 'halvar_outer_hall_parley', domain: 'diplomatic', priority: 92, cooldownDays: 3650, oneShot: true,
+    inspect(state) {
+      const day = currentDay(state);
+      const flags = state?.politics?.storyFlags || {};
+      const accountResolved = state?.eventEcosystem?.history?.some(item => item?.key === 'halvar_ashened_hearth' && item?.status === 'resolved');
+      if (day < 6 || !accountResolved || flags['second_founding:halvar_ashened_hearth'] !== true) return null;
+      return { bucket: 'outer-hall-parley-offer', agent: { id: HALVAR_GARAMOV_ID } };
+    },
+    build(state, facts) {
+      return {
+        title: 'A Meeting Beyond the Boundary',
+        category: 'Diplomacy & Family',
+        summary: 'Halvar offers to meet Eldar at Frostgate Outer Hall, which lies outside the surveyed Domain. He refuses to cross the closed frontier under his own oath. A meeting there requires no secret entrance, no change to the boundary and no automatic pardon for his past crimes.',
+        choices: [
+          choice('halvar_authorize_outer_hall_meeting', 'Authorize a supervised family parley at Frostgate Outer Hall; keep all Domain entry rules in force.', {
+            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 4, standing: 2 }, honour: 2, legality: 3
+          }),
+          choice('halvar_keep_courier_contact', 'Decline a meeting for now and maintain contact through authenticated sealed couriers.', {
+            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 1, standing: 4 }, legality: 4
+          })
+        ]
+      };
+    }
   }
 ]);
 
@@ -1299,6 +1378,8 @@ export function tickCampaignWorldEvents(state) {
 
   const candidates = [];
   for (const rule of INCIDENT_RULES) {
+    // Campaign narrative templates use build(); only ambient incident rules expose text().
+    if (typeof rule.text !== 'function') continue;
     const cooldownKey = 'incident:' + rule.key;
     if (isOnCooldown(ecosystem, cooldownKey, day)) continue;
     const facts = rule.inspect(state);
