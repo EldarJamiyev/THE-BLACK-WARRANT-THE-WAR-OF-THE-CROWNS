@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GameSimulation } from '../game/engine-core.js';
 import { CANON_CHARACTERS } from '../game/canon-data.js';
-import { GARAMOV_RECKONING_LEDGER } from '../game/garamov-second-founding-canon.js';
+import { GARAMOV_RECKONING_LEDGER, GARAMOV_SECOND_FOUNDING_TIMELINE, GARAMOV_SECOND_FOUNDING_AI_CONTEXT } from '../game/garamov-second-founding-canon.js';
 import {
   createInitialDynastyState,
   COURTSHIP_CANDIDATES,
@@ -368,4 +368,14 @@ test('Bitterglass Custody Warden remains subordinate, directly linked to Elira�
   assert.match(warden.status, /Elira’s final custody transfer/);
   assert.match(warden.status, /concrete witness\/target linking Harrow to her death/);
   assert.doesNotMatch(warden.status, /commander|command authority/i, 'Harrow remains the command figure');
+});
+
+test('Elira’s Bitterglass custody geography remains historical and does not create a new settlement or entrance', () => {
+  const elira = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'elira_field_names_captivity');
+  const corpus = [...(elira?.facts || []), GARAMOV_SECOND_FOUNDING_AI_CONTEXT].join(' ');
+  assert.match(corpus, /Bitterglass House of Custody/);
+  assert.match(corpus, /walled-off upper stone gallery/);
+  assert.match(corpus, /Bitterglass Mine/);
+  assert.match(corpus, /copies of erased Compact clauses/);
+  assert.match(corpus, /not a separate settlement, map pin/);
 });

@@ -96,6 +96,9 @@ if (!GARAMOV_RECKONING_LEDGER.rules.some(rule => rule.includes("Kingslayer")) ||
 if (GARAMOV_NAME_DISAMBIGUATION.length !== 3 || !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Master Odran Voss" && item.second === "Lord Chancellor Odran Vaust") ||
     !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Halric Sorne" && item.second === "Commander Halric Voss") ||
     !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Korvin Varga" && item.second === "Master Corvin Steelwright")) fail("Required name-disambiguation ledger is incomplete");
+const eliraCustodyRecord = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === "elira_field_names_captivity");
+const eliraCustodyCorpus = [eliraCustodyRecord?.summary, ...(eliraCustodyRecord?.facts || []), GARAMOV_SECOND_FOUNDING_AI_CONTEXT].join(" ");
+if (!eliraCustodyCorpus.includes("Bitterglass House of Custody") || !eliraCustodyCorpus.includes("walled-off upper stone gallery") || !eliraCustodyCorpus.includes("Bitterglass Mine") || !eliraCustodyCorpus.includes("copies of erased Compact clauses") || !eliraCustodyCorpus.includes("not a separate settlement, map pin")) fail("Elira's Bitterglass custody geography and physical document-transfer chain must remain canonical without creating a mapped settlement or entrance");
 const requiredKeepRoster = [...GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, ...GARAMOV_DAY_ONE_PHASE_TWO_ROSTER];
 const keepRoster = CANON_SETTLEMENTS.find(item => item.id === "blackthorne_keep")?.presentCharacters || [];
 if (GARAMOV_DAY_ONE_PHASE_ONE_ROSTER.length !== 17 || GARAMOV_DAY_ONE_PHASE_TWO_ROSTER.length !== 23 ||
