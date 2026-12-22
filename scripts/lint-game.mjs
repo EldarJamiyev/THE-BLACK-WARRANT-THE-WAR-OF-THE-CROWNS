@@ -9,7 +9,9 @@ const rootScripts = [
   'sw.js',
   'world-map.js',
   'archive-experience.js',
-  'chronicle-tools.js'
+  'chronicle-tools.js',
+  'fandom-lore.js',
+  'fandom-lore-data.js'
 ];
 const htmlEntryFiles = [
   'index.html',
@@ -94,7 +96,7 @@ try {
 
 // Verify static relative ES module imports resolve to real files
 const importRe = /^\s*(?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"](\.\.?\/[^'"]+)['"]/gm;
-const moduleScanFiles = [...collectJsFiles('game'), 'server.mjs'].filter(f => fs.existsSync(f));
+const moduleScanFiles = [...collectJsFiles('game'), ...rootScripts].filter(f => fs.existsSync(f));
 for (const modFile of moduleScanFiles) {
   const src = fs.readFileSync(modFile, 'utf8');
   const dir = path.dirname(modFile);
