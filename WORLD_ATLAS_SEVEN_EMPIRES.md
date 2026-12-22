@@ -117,7 +117,7 @@ These are adopted operational estimates, not changes to the surveyed boundary or
 | Major fortified complexes | **7** |
 | Border watch stations | **31** |
 
-The Great Garamov Survey comprises a 1:200,000 master atlas, fourteen 1:50,000 district sheets, 121 principal survey pillars and 387 subsidiary cairns. Three authenticated copies of the register are held by House Garamov, the Domain's legal archive, and the royal archives at Rimegard. Pillars and cairns mark survey points; they do not form a continuous wall. The overview map is an atlas plate; the sector descriptions and district sheets define the legal course.
+The original Great Garamov Survey was commissioned under Maelor and established the 18,240 km² outline through 121 principal survey pillars and 387 subsidiary cairns. Crown occupation later broke practical self-government. During Eldar’s restoration, surviving records and physical markers were remeasured, reconciled and reauthenticated; the legal boundary was restored without implying continuous sovereign administration through the occupation. The Great Garamov Survey is now represented by a 1:200,000 master atlas, fourteen 1:50,000 district sheets and three authenticated register copies held by House Garamov, the Domain's legal archive and the royal archives at Rimegard. Pillars and cairns mark survey points; they do not form a continuous wall. The overview map is an atlas plate; the sector descriptions and district sheets define the legal course. The present 565 km frontier condition, 31,600 residents and 31 watch stations belong to the restored Domain’s current baseline.
 
 ### The seven boundary sectors
 
