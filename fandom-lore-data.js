@@ -295,7 +295,7 @@ export const FANDOM_DOMAIN_LOCATION_STORIES = Object.freeze([
     tension: 'The story is about watch records, witness protection, the boundary and the cost of holding a sealed line. The hostile field leaders are recorded only as “Veyr” and “Salk”; their legal identities, affiliation and sponsor remain unconfirmed.',
     people: ['Eldar Garamov', 'Toğrul Garamov', 'Ser Kael Draven', 'Torren Reed', 'Odran Voss'],
     sources: ['docs/GARAMOV_DOMAIN_PRIORITY_AUDIT.md', 'docs/TOGRUL_KAEL_SHARED_HISTORY_REGISTER.md', 'ELDAR_GARAMOV_CANON.md'],
-    mapQuery: 'Widow’s Notch'
+    mapQuery: "Widow's Notch"
   },
   {
     id: 'ironvein',
