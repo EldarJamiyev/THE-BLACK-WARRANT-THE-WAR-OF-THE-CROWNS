@@ -370,8 +370,19 @@ const eldarEpicRegister = read("docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md
 const eldarChapterThree = read("manuscript/character-development/chapters/03-eldar-the-weight-of-the-black-stone.md");
 const eldarVoiceAgencyCard = ext548.find(card => card.keys === "Eldar Garamov — The Black Warrant, Grand Duke of Garamov — Voice, Agency and Scene Behaviour");
 if (!eldarVoiceAgencyCard) fail("Eldar's Voice, Agency and Scene Behaviour Story Card is missing.");
-const supersededFamilyHistory = [eldarEpicRegister, eldarChapterThree, eldarVoiceAgencyCard.value || ""].join("\\n");
-if (/Grand Duke Roderan Garamov|Roderan's final illness|winter illness\\/lung-fever|Roderan dies at 20|Elira's five-week final illness|Elira's final fever|Elira's final counsel|Duchess Elira's Final Fever|Elira's cause remains prolonged fever\\/lung sickness/.test(supersededFamilyHistory)) fail("The epic register, Eldar Chapter III and roleplay Story Card must not restore superseded Roderan illness/ducal or Elira fever/bedside canon.");
+const supersededFamilyHistory = [eldarEpicRegister, eldarChapterThree, eldarVoiceAgencyCard.value || ""].join("\n");
+const supersededFamilyHistoryPhrases = [
+  "Grand Duke Roderan Garamov",
+  "Roderan's final illness",
+  "winter illness/lung-fever",
+  "Roderan dies at 20",
+  "Elira's five-week final illness",
+  "Elira's final fever",
+  "Elira's final counsel",
+  "Duchess Elira's Final Fever",
+  "Elira's cause remains prolonged fever/lung sickness"
+];
+if (supersededFamilyHistoryPhrases.some(phrase => supersededFamilyHistory.includes(phrase))) fail("The epic register, Eldar Chapter III and roleplay Story Card must not restore superseded Roderan illness/ducal or Elira fever/bedside canon.");
 if (!/Roderan's execution/.test(eldarEpicRegister) || !/Elira's death in custody/.test(eldarEpicRegister) || !/The Keeper of the Field Names/.test(eldarEpicRegister) || !eldarChapterThree.includes("public execution at Frostgate Outer Hall") || !eldarChapterThree.includes("Bitterglass custody transfer ordered by Bastian Harrow") || !eldarVoiceAgencyCard.value.includes("final search for Elira at twenty-seven")) fail("Eldar's epic register, manuscript chronology and Voice/Agency Story Card must align with the Second Founding family history.");
 const deepReachInitial = createInitialDeepReachState();
 const deepReachCheck = validateDeepReachState(deepReachInitial);
