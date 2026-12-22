@@ -126,7 +126,7 @@ She had been trained by a mother who would ask what the evidence showed, and by 
 
 ## IV. The House Without Her
 
-Elira's absence did not begin when she died. It began at Frostgate Outer Hall, when King Arveth II violated the truce and ordered Roderan's public execution while Eldar was fifteen. Elira was seized at the same time as a hostage and taken into the Crown's Bitterglass custody network. For Serella, the event broke the ordinary shape of the household in two: her father was publicly killed, while her mother was removed from the family's reach and made difficult to locate through the machinery of occupation.
+Elira's absence did not begin when she died. It began at Frostgate Outer Hall, when King Arveth II and Lord Marshal Bastian Harrow jointly violated safe conduct under a truce flag and ordered Roderan's public execution while Eldar was fifteen. Elira was seized at the same time as a hostage and taken into the Crown's Bitterglass custody network. For Serella, the event broke the ordinary shape of the household in two: her father was publicly killed, while her mother was removed from the family's reach and made difficult to locate through the machinery of occupation.
 
 Elira had never been a Duchess. She had been a common-born field medical and winter-supply records organiser, known for the work later remembered as **the Keeper of the Field Names**. Serella knew her through practical duties as much as through affection: petitions, household accounts, relief obligations, names attached to requisitions, and the insistence that a record must preserve the person whose claim it described. Those lessons remained in the Register even when Elira herself could no longer return to the table.
 
@@ -162,7 +162,7 @@ The fracture left the wrist permanently stiffened. It changed what her hands cou
 
 Roderan's execution had taught the House that the death of a father and the transfer of public authority were not the same event.
 
-Eldar was fifteen when King Arveth II ordered Roderan's public execution at Frostgate Outer Hall. He did not inherit the Domain. For the next five years, Eldar and allied mountain communities resisted the occupation while the Crown held the stone keeps. Serella understood the difference between family loss and constitutional authority: grief could make a claim urgent, but it could not create a lawful office by itself.
+Eldar was fifteen when King Arveth II and Lord Marshal Bastian Harrow jointly ordered Roderan's public execution under a violated truce flag at Frostgate Outer Hall. He did not inherit the Domain. For the next five years, Eldar and allied mountain communities resisted the occupation while the Crown held the stone keeps. Serella understood the difference between family loss and constitutional authority: grief could make a claim urgent, but it could not create a lawful office by itself.
 
 At twenty, Eldar and the allied communities retook Blackthorne Keep. The Seven Hearths supported a provisional administration, and Eldar became **Provisional Warden by public mandate**. It was a mandate grounded in the recovery of the Domain and the consent of the people and institutions that had sustained resistance, not a hereditary succession confirmed merely because Roderan had died. Serella's Register had to preserve that distinction. The House could remember its dead without pretending that their offices had passed automatically to their children.
 
