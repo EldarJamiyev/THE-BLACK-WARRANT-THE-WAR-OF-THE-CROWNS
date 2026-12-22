@@ -858,7 +858,7 @@ export class TerrainChunkBaker {
     }
 
     const genOverrides = [];
-    const rawGen = sim?.state?.livingRealm?.siteTerritorialOverrides || sim?.state?.livingRealm?.generatedTerritorialOverrides || {};
+    const rawGen = sim?.state?.livingRealm?.generatedTerritorialOverrides || sim?.state?.livingRealm?.siteTerritorialOverrides || {};
     for (const [gid, ov] of Object.entries(rawGen)) {
       if (!ov) continue;
       const node = sim?.graph?.getNode?.(gid);
@@ -988,9 +988,9 @@ export class TerrainChunkBaker {
       const st = lr?.settlementStates?.[s.id];
       const ctrl = st?.occupation?.occupierPolityId || st?.controllerPolityId || st?.ownerPolityId || s.polityId;
       if (ctrl === 'garamov_domain') {
-        const rad = (s.tier === 'fortress' || s.tier === 'capital' || s.type === 'watch_station') ? 680 : 540;
+        const rad = (s.tier === 'fortress' || s.tier === 'fort' || s.tier === 'capital' || s.type === 'watch_station' || Number(s.fortLevel || 0) >= 3) ? 680 : 540;
         sources.push({ x: s.x, y: s.y, rSq: rad * rad });
-      } else if (alliedPolities.has(ctrl) && (s.tier === 'capital' || s.tier === 'fortress')) {
+      } else if (alliedPolities.has(ctrl) && (s.tier === 'capital' || s.tier === 'fortress' || s.tier === 'fort' || Number(s.fortLevel || 0) >= 3)) {
         sources.push({ x: s.x, y: s.y, rSq: 520 * 520 });
       }
     }
@@ -1097,6 +1097,8 @@ export class TerrainChunkBaker {
     if (lens === 'claims_dejure') {
       const claims = liveSt?.claims || [];
       if (claims.includes('garamov_domain')) return [214, 176, 76];
+      const electors = sim?.state?.politics?.electors || [];
+      if (canonSet && electors.some(e => (e.seatId || e.seat) === canonSet.id)) return [134, 92, 172];
       if (claims.length > 0) return [178, 92, 68];
       return [54, 60, 72];
     }
@@ -1127,10 +1129,11 @@ export class TerrainChunkBaker {
       if (liveSt?.underSiege) return [214, 68, 62];
       if (occIdx >= 0) return [196, 104, 52];
       const garrison = liveSt?.garrisonStrength ?? (canonSet?.garrison || 0);
-      if (pid === 'garamov_domain' && (garrison >= 150 || canonSet?.tier === 'fortress' || canonSet?.tier === 'capital')) {
+      const isFortTier = canonSet?.tier === 'fortress' || canonSet?.tier === 'fort';
+      if (pid === 'garamov_domain' && (garrison >= 150 || (isFortTier && garrison >= 100) || canonSet?.tier === 'capital')) {
         return [208, 170, 76];
       }
-      if (garrison >= 400 || canonSet?.tier === 'capital' || canonSet?.tier === 'fortress') return [84, 134, 198];
+      if (garrison >= 400 || canonSet?.tier === 'capital' || (isFortTier && garrison >= 200)) return [84, 134, 198];
       if (garrison >= 150 || pid === 'garamov_domain') return [74, 146, 132];
       return [58, 68, 82];
     }

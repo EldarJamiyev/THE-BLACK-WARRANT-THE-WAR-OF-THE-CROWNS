@@ -29,6 +29,7 @@ import {
   evaluateVeyraGrainDistress
 } from './living-realm.js';
 import { resolveLocationGovernanceProfile } from './governed-continent.js';
+import { getConcludedWarCededHoldings } from './territorial-engine.js';
 
 const ENGINE_STORAGE_KEY = 'bw_ai_engine_settings_v1';
 
@@ -1060,7 +1061,7 @@ export function buildCognitivePromptPacket({
             toPolityId: st.occupation.occupierPolityId,
             day: st.occupation.occupiedDay ?? st.occupation.startedDay ?? 1
           })),
-        ...Object.entries(lr?.siteTerritorialOverrides || lr?.generatedTerritorialOverrides || {})
+        ...Object.entries(lr?.generatedTerritorialOverrides || lr?.siteTerritorialOverrides || {})
           .filter(([, ov]) => ov?.occupation?.occupierPolityId && ov.occupation.occupierPolityId !== ov.ownerPolityId)
           .map(([sid, ov]) => ({
             settlementId: sid,
@@ -1069,11 +1070,11 @@ export function buildCognitivePromptPacket({
             toPolityId: ov.occupation.occupierPolityId,
             day: ov.occupation.occupiedDay ?? ov.occupation.startedDay ?? 1
           })),
-        ...(lr?.concludedWars || []).flatMap(cw => (cw.peaceTerms?.cedeHoldings || cw.peaceTerms?.cededSettlementIds || cw.cededSettlementIds || []).map(sid => ({
-          settlementId: sid,
+        ...(lr?.concludedWars || []).flatMap(cw => getConcludedWarCededHoldings(cw).map(c => ({
+          settlementId: c.holdingId,
           type: 'peace_cession',
-          fromPolityId: cw.defenders?.[0] || null,
-          toPolityId: cw.attackers?.[0] || null,
+          fromPolityId: c.previousOwnerId || cw.defenders?.[0] || null,
+          toPolityId: c.newOwnerId || cw.attackers?.[0] || null,
           warId: cw.id,
           day: cw.endedDay || 1
         }))),

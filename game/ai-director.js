@@ -249,23 +249,51 @@ export function tickPartiesHourly(parties, graph, isWinter, state) {
             locationId: targetId
           });
         } else if (!playerHere && terr && (terr.isOccupied || terr.underSiege) && terr.legalOwnerId === p.polityId) {
-          const libRes = liberateOrRecaptureHolding(state, graph, targetId, p.polityId, { method: 'ai_recapture' });
-          if (libRes.ok) {
-            recordTerritorialCausalEvent(state, graph, {
-              type: 'HOLDING_LIBERATED',
-              title: `${terr.name} Recaptured by ${p.name}`,
-              summary: libRes.message,
-              originNodeId: targetId,
-              affectedEntities: ['garamov_domain', p.polityId, targetId],
-              stateMutations: [`settlementStates.${targetId}.controllerPolityId=${p.polityId}`]
+          const targetNode = graph?.getNode?.(targetId) || null;
+          const occGarrison = Number(terr.garrisonStrength ?? terr.occupation?.garrisonStrength ?? 0);
+          const fortLvl = Number(targetNode?.fortLevel ?? 1);
+          const isFortifiedHold = Boolean(terr.isOccupied && !terr.underSiege && (occGarrison >= 80 || fortLvl >= 2));
+          if (isFortifiedHold) {
+            const csRes = initiateOverlandSiege(state, graph, targetId, p.polityId, {
+              attackerStrength: Math.max(120, Math.round(p.strength || 280))
             });
-            notifications.push({
-              kind: 'military',
-              id: `ai_recapture_${targetId}`,
-              title: `${p.name} Recaptured ${terr.name}`,
-              summary: libRes.message,
-              senderPolity: p.polityId
-            });
+            if (csRes?.ok) {
+              recordTerritorialCausalEvent(state, graph, {
+                type: 'COUNTER_SIEGE_STARTED',
+                title: `${p.name} Besieged ${terr.name}`,
+                summary: `${p.name} could not storm the fortified garrison (${occGarrison}) at ${terr.name} outright and dug counter-siege lines.`,
+                originNodeId: targetId,
+                affectedEntities: [terr.controllerId || 'garamov_domain', p.polityId, targetId],
+                stateMutations: [`activeSieges.${targetId}.attackerPolityId=${p.polityId}`]
+              });
+              notifications.push({
+                kind: 'military',
+                id: `ai_counter_siege_${targetId}`,
+                title: `Counter-Siege at ${terr.name}: ${p.name}`,
+                summary: `${p.name} laid formal counter-siege to your garrison at ${terr.name}. March to relieve the fortress before stores run dry.`,
+                senderPolity: p.polityId,
+                locationId: targetId
+              });
+            }
+          } else {
+            const libRes = liberateOrRecaptureHolding(state, graph, targetId, p.polityId, { method: 'ai_recapture' });
+            if (libRes.ok) {
+              recordTerritorialCausalEvent(state, graph, {
+                type: 'HOLDING_LIBERATED',
+                title: `${terr.name} Recaptured by ${p.name}`,
+                summary: libRes.message,
+                originNodeId: targetId,
+                affectedEntities: ['garamov_domain', p.polityId, targetId],
+                stateMutations: [`settlementStates.${targetId}.controllerPolityId=${p.polityId}`]
+              });
+              notifications.push({
+                kind: 'military',
+                id: `ai_recapture_${targetId}`,
+                title: `${p.name} Recaptured ${terr.name}`,
+                summary: libRes.message,
+                senderPolity: p.polityId
+              });
+            }
           }
         }
         continue;
@@ -1673,6 +1701,50 @@ export function tickDailyFactionAI(state, graph, rng) {
             });
             if (peaceRes?.ok) {
               events.push(`Continental Peace: ${peaceRes.message}`);
+              recordTerritorialCausalEvent(state, graph, {
+                type: 'CONTINENTAL_PEACE_RATIFIED',
+                title: `Continental Peace: ${war.name}`,
+                summary: peaceRes.message,
+                originNodeId: attPol?.capitalId || defPol?.capitalId || 'valedorn_city',
+                affectedEntities: [winnerId, loserId, ...(occupiedByWinner || [])],
+                stateMutations: [`concludedWars.${war.id}=ratified`]
+              });
+              const heraldOrigin = attPol?.capitalId || defPol?.capitalId;
+              const playerTarget = state.logistics?.playerParty?.locationId || 'blackthorne_keep';
+              if (heraldOrigin && heraldOrigin !== playerTarget && state.parties.length < 32) {
+                const hPlan = graph.findPath(heraldOrigin, playerTarget, { polityId: winnerId, hasDomainPermit: true, isWinter });
+                if (hPlan?.path?.length > 1) {
+                  const hStart = graph.getNode(heraldOrigin);
+                  state.parties.push({
+                    id: `herald_peace_${war.id}_d${currentDay}`,
+                    name: `${(winnerId === attId ? attPol : defPol)?.shortName || winnerId} Treaty Herald`,
+                    archetype: 'courier',
+                    polityId: winnerId,
+                    color: '#d4b36e',
+                    strength: 6,
+                    speedKmDay: MARCH_RATES_KM_DAY.courier || 55,
+                    startNodeId: heraldOrigin,
+                    homeNodeId: heraldOrigin,
+                    currentNodeId: heraldOrigin,
+                    locationId: heraldOrigin,
+                    targetNodeId: playerTarget,
+                    route: hPlan.path,
+                    routeIndex: 0,
+                    edgeProgressKm: 0,
+                    x: hStart?.x || 5600,
+                    y: hStart?.y || 3200,
+                    isCourier: true,
+                    payloadDelivered: false,
+                    payload: {
+                      kind: 'diplomatic',
+                      id: `peace_herald_${war.id}`,
+                      title: `Treaty Herald: ${war.name} Concluded`,
+                      summary: peaceRes.message,
+                      senderPolity: winnerId
+                    }
+                  });
+                }
+              }
             }
           }
         }

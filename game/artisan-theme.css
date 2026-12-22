@@ -435,23 +435,28 @@ a:focus-visible {
   }
 
   .tutorial-toast {
+    top: 86px;
     left: 244px;
-    bottom: 118px;
+    bottom: auto;
+    height: auto;
+    width: min(312px, calc(100vw - 560px));
+    max-height: calc(100vh - 220px);
   }
 
   body.drawer-open .tutorial-toast {
+    top: 86px;
     left: auto;
-    right: 256px;
-    bottom: 144px;
-    width: min(290px, calc(100vw - 980px));
-    max-height: calc(100vh - 260px);
+    right: 314px;
+    bottom: auto;
+    height: auto;
+    width: min(276px, calc(100vw - 1010px));
+    max-height: calc(100vh - 280px);
   }
 }
 
-@media (max-width: 1320px) {
+@media (max-width: 1260px) {
   body.drawer-open .tutorial-toast:not(.is-collapsed) {
-    max-width: 268px;
-    padding: 9px 11px;
+    display: none;
   }
 }
 

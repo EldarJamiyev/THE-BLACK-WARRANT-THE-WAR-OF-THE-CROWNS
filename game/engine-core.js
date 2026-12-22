@@ -2671,8 +2671,7 @@ export class GameSimulation {
         const sid = cmd.settlementId || cmd.locationId || s.logistics?.playerParty?.locationId;
         const tStatus = selectTerritorialStatus(s, sid, this.graph);
         const lr = s.livingRealm;
-        const st = lr?.settlementStates?.[sid];
-        if (!tStatus || !st) {
+        if (!tStatus || !lr) {
           commandApplied = false;
           feedback = 'Cannot appoint a steward: settlement record not found.';
           break;
@@ -2694,20 +2693,35 @@ export class GameSimulation {
         const dayNum = Math.max(1, Math.floor(Number(s.meta?.totalDaysElapsed || 0)) + 1);
         const isOcc = Boolean(tStatus.isOccupied && tStatus.occupierId === playerPol);
         const stewardName = cmd.stewardName || (isOcc ? 'Provost-Steward Halen Thorne' : 'Bailiff-Steward Maren Ashwood');
-        s.economy.treasurySM = Math.round(curTreasury - stipendSM);
-        st.interimSteward = {
+        applyTreasuryDelta(s.economy, -stipendSM);
+        let targetRec = lr.settlementStates?.[sid] || null;
+        let stateKeyPrefix = 'settlementStates';
+        if (!targetRec) {
+          if (!lr.generatedTerritorialOverrides || typeof lr.generatedTerritorialOverrides !== 'object') {
+            lr.generatedTerritorialOverrides = {};
+          }
+          targetRec = lr.generatedTerritorialOverrides[sid] || (lr.generatedTerritorialOverrides[sid] = {
+            ownerPolityId: tStatus.legalOwnerId,
+            controllerPolityId: tStatus.controllerId,
+            occupation: null
+          });
+          stateKeyPrefix = 'generatedTerritorialOverrides';
+        }
+        targetRec.interimSteward = {
           name: stewardName,
           appointedDay: dayNum,
           kind: isOcc ? 'military_occupation_steward' : 'domain_bailiff',
           polityId: playerPol
         };
-        if (st.occupation && typeof st.occupation === 'object') {
-          st.occupation.resistancePct = Math.max(0, Math.round(Number(st.occupation.resistancePct || 0) - 14));
-          st.occupation.stewardName = stewardName;
+        if (targetRec.occupation && typeof targetRec.occupation === 'object') {
+          targetRec.occupation.resistancePct = Math.max(0, Math.round(Number(targetRec.occupation.resistancePct || 0) - 14));
+          targetRec.occupation.stewardName = stewardName;
         }
-        if (Number.isFinite(st.unrest)) {
-          st.unrest = Math.max(0, Math.round(st.unrest - 10));
+        if (Number.isFinite(targetRec.unrest)) {
+          targetRec.unrest = Math.max(0, Math.round(targetRec.unrest - 10));
         }
+        bumpTerritorialRevision(s);
+        recalculateBudgetProjection(s.economy, s.logistics, computeTerritorialFiscalImpact(s, playerPol));
         commandApplied = true;
         feedback = `${stewardName} appointed at ${tStatus.name} (-${stipendSM} SM). Local unrest and occupation friction reduced.`;
         recordTerritorialCausalEvent(s, this.graph, {
@@ -2717,7 +2731,7 @@ export class GameSimulation {
           originNodeId: sid,
           affectedEntities: [playerPol, tStatus.legalOwnerId, sid],
           stateMutations: [
-            `settlementStates.${sid}.interimSteward=${stewardName}`,
+            `${stateKeyPrefix}.${sid}.interimSteward=${stewardName}`,
             `economy.treasurySM-=${stipendSM}`
           ]
         });
@@ -3618,42 +3632,76 @@ export class GameSimulation {
     }
     recordWarCampaignBattle(s, aftermath, (s.meta.totalDaysElapsed || 0) + 1);
     if (activeSiege && activeSiege.active) {
-      if (aftermath.outcome === 'victory') {
-        activeSiege.wallIntegrityPct = Math.max(0, (activeSiege.wallIntegrityPct ?? 50) - 25);
-        activeSiege.defenderMoralePct = Math.max(0, (activeSiege.defenderMoralePct ?? 50) - 30);
-        activeSiege.status = 'breach_taken';
-        activeSiege.lastBattleId = battleId;
-        // Winning a walled_siege assault OR breaking walls/morale establishes immediate temporary military occupation
-        const isFortressFall = aftermath.scenarioId === 'walled_siege'
-          || activeSiege.wallIntegrityPct <= 30
-          || activeSiege.defenderMoralePct <= 30;
-        if (isFortressFall) {
-          const occRes = establishMilitaryOccupation(
-            s,
-            this.graph,
-            siegeLocId,
-            activeSiege.attackerPolityId || 'garamov_domain',
-            { method: 'assault_victory', battleId, warId: activeSiege.warId }
-          );
-          if (occRes.ok) {
-            this.logChronicle('Military Occupation', occRes.message);
-            recordTerritorialCausalEvent(s, this.graph, {
-              type: 'HOLDING_OCCUPIED',
-              title: `${activeSiege.settlementName || siegeLocId} Occupied by Assault`,
-              summary: occRes.message,
-              originNodeId: siegeLocId,
-              affectedEntities: [occRes.controllerId, occRes.legalOwnerId, siegeLocId],
-              stateMutations: [
-                `settlementStates.${siegeLocId}.controllerPolityId=${occRes.controllerId}`,
-                `settlementStates.${siegeLocId}.ownerPolityId=${occRes.legalOwnerId}`
-              ]
-            });
+      const playerPol = s.player?.polityId || 'garamov_domain';
+      const isPlayerAttackingSiege = (activeSiege.attackerPolityId || playerPol) === playerPol;
+      if (isPlayerAttackingSiege) {
+        if (aftermath.outcome === 'victory') {
+          activeSiege.wallIntegrityPct = Math.max(0, (activeSiege.wallIntegrityPct ?? 50) - 25);
+          activeSiege.defenderMoralePct = Math.max(0, (activeSiege.defenderMoralePct ?? 50) - 30);
+          activeSiege.status = 'breach_taken';
+          activeSiege.lastBattleId = battleId;
+          // Winning a walled_siege assault OR breaking walls/morale establishes immediate temporary military occupation
+          const isFortressFall = aftermath.scenarioId === 'walled_siege'
+            || activeSiege.wallIntegrityPct <= 30
+            || activeSiege.defenderMoralePct <= 30;
+          if (isFortressFall) {
+            const occRes = establishMilitaryOccupation(
+              s,
+              this.graph,
+              siegeLocId,
+              activeSiege.attackerPolityId || playerPol,
+              { method: 'assault_victory', battleId, warId: activeSiege.warId }
+            );
+            if (occRes.ok) {
+              this.logChronicle('Military Occupation', occRes.message);
+              recordTerritorialCausalEvent(s, this.graph, {
+                type: 'HOLDING_OCCUPIED',
+                title: `${activeSiege.settlementName || siegeLocId} Occupied by Assault`,
+                summary: occRes.message,
+                originNodeId: siegeLocId,
+                affectedEntities: [occRes.controllerId, occRes.legalOwnerId, siegeLocId],
+                stateMutations: [
+                  `settlementStates.${siegeLocId}.controllerPolityId=${occRes.controllerId}`,
+                  `settlementStates.${siegeLocId}.ownerPolityId=${occRes.legalOwnerId}`
+                ]
+              });
+            }
           }
+        } else {
+          activeSiege.timberSiegeWorksPct = Math.max(0, (activeSiege.timberSiegeWorksPct ?? 30) - 20);
+          activeSiege.defenderMoralePct = Math.min(100, (activeSiege.defenderMoralePct ?? 60) + 12);
+          activeSiege.status = 'assault_repulsed';
+          activeSiege.lastBattleId = battleId;
         }
+      } else if (aftermath.outcome === 'victory') {
+        // Player defeated a hostile besieging army: lift the enemy siege cleanly without damaging friendly walls
+        activeSiege.active = false;
+        if (s.logistics?.activeSieges?.[siegeLocId]) {
+          delete s.logistics.activeSieges[siegeLocId];
+        }
+        if (s.logistics?.activeSiege && s.logistics.activeSiege.settlementId === siegeLocId) {
+          const nextPlayerSiege = Object.values(s.logistics.activeSieges || {})
+            .find(sg => sg && sg.active !== false && (sg.attackerPolityId || playerPol) === playerPol) || null;
+          s.logistics.activeSiege = nextPlayerSiege;
+        }
+        if (s.livingRealm?.settlementStates?.[siegeLocId]) {
+          s.livingRealm.settlementStates[siegeLocId].underSiege = false;
+        }
+        bumpTerritorialRevision(s);
+        const reliefMsg = `Defensive relief victory broke the hostile siege of ${activeSiege.settlementName || siegeLocId}; besiegers driven off.`;
+        this.logChronicle('Siege Relieved', reliefMsg);
+        recordTerritorialCausalEvent(s, this.graph, {
+          type: 'SIEGE_LIFTED',
+          title: `Hostile Siege Broken at ${activeSiege.settlementName || siegeLocId}`,
+          summary: reliefMsg,
+          originNodeId: siegeLocId,
+          affectedEntities: [playerPol, activeSiege.attackerPolityId, siegeLocId].filter(Boolean),
+          stateMutations: [`activeSieges.${siegeLocId}=deleted`, `settlementStates.${siegeLocId}.underSiege=false`]
+        });
       } else {
-        activeSiege.timberSiegeWorksPct = Math.max(0, (activeSiege.timberSiegeWorksPct ?? 30) - 20);
-        activeSiege.defenderMoralePct = Math.min(100, (activeSiege.defenderMoralePct ?? 60) + 12);
-        activeSiege.status = 'assault_repulsed';
+        // Defending garrison / relief force defeated: enemy besieger advances breach
+        activeSiege.wallIntegrityPct = Math.max(0, (activeSiege.wallIntegrityPct ?? 75) - 18);
+        activeSiege.defenderMoralePct = Math.max(0, (activeSiege.defenderMoralePct ?? 70) - 20);
         activeSiege.lastBattleId = battleId;
       }
     }
@@ -4051,6 +4099,10 @@ export class GameSimulation {
       if (!started.ok) return started;
     }
     const siege = s.logistics.activeSieges[targetId];
+    const playerPol = s.player?.polityId || 'garamov_domain';
+    if (!siege || (siege.attackerPolityId && siege.attackerPolityId !== playerPol)) {
+      return { ok: false, message: `Cannot advance siege works at ${siege?.settlementName || targetId}: siege is led by a hostile force.` };
+    }
     const costSM = workType === 'heavy_trebuchets' ? 600 : 300;
     if (s.economy.treasurySM < costSM) {
       return { ok: false, message: `Constructing siege works requires ${costSM} SM.` };
@@ -4107,8 +4159,12 @@ export class GameSimulation {
     const s = this.state;
     const targetId = settlementId || s.logistics.activeSiege?.settlementId || s.logistics.playerParty.locationId;
     const siege = s.logistics.activeSieges?.[targetId];
+    const playerPol = s.player?.polityId || 'garamov_domain';
     if (!siege || !siege.active) {
       return { ok: false, message: 'No active overland siege at that settlement.' };
+    }
+    if (siege.attackerPolityId && siege.attackerPolityId !== playerPol) {
+      return { ok: false, message: `Cannot issue offensive siege orders at ${siege.settlementName || targetId}: siege is led by ${siege.attackerPolityId}.` };
     }
 
     if (operationType === 'tighten_investment') {
@@ -4219,7 +4275,7 @@ export class GameSimulation {
       if (shouldCapitulate) {
         const attackerId = sg.attackerPolityId || 'garamov_domain';
         const method = sg.defenderGranaryDays <= 0 ? 'siege_starvation' : 'siege_capitulation';
-        const occRes = establishMilitaryOccupation(s, this.graph, settlementId, attackerId, { method });
+        const occRes = establishMilitaryOccupation(s, this.graph, settlementId, attackerId, { method, warId: sg.warId || null });
         sg.active = false;
         delete sieges[key];
         if (s.livingRealm?.settlementStates?.[settlementId]) {
@@ -4504,8 +4560,14 @@ export class GameSimulation {
     if (parsed.logistics.activeSiege?.settlementId && !hydratedSieges[parsed.logistics.activeSiege.settlementId]) {
       hydratedSieges[parsed.logistics.activeSiege.settlementId] = { ...parsed.logistics.activeSiege };
     }
-    const primarySiegeKey = parsed.logistics.activeSiege?.settlementId || Object.keys(hydratedSieges)[0] || null;
-    const hydratedActiveSiege = primarySiegeKey ? (hydratedSieges[primarySiegeKey] || null) : null;
+    const importedPlayerPol = parsed.player?.polityId || this.state.player?.polityId || 'garamov_domain';
+    const isPlayerLedSiege = (sg) => Boolean(sg && sg.active !== false && (!sg.attackerPolityId || sg.attackerPolityId === importedPlayerPol));
+    const preferredSiege = parsed.logistics.activeSiege?.settlementId
+      ? hydratedSieges[parsed.logistics.activeSiege.settlementId]
+      : null;
+    const hydratedActiveSiege = isPlayerLedSiege(preferredSiege)
+      ? preferredSiege
+      : (Object.values(hydratedSieges).find(isPlayerLedSiege) || null);
 
     const syncedReservists = Math.max(
       Number(parsed.logistics.domainForces?.reservistsCalled || 0),
@@ -4676,7 +4738,20 @@ export class GameSimulation {
           omniscientMapDebug: Boolean(parsed.intelligence.omniscientMapDebug)
         }
       : { lastKnownSightings: {}, anomalies: [], omniscientMapDebug: false };
-    if (parsed.livingRealm) this.state.livingRealm = parsed.livingRealm;
+    if (parsed.livingRealm) {
+      this.state.livingRealm = parsed.livingRealm;
+      if (this.state.livingRealm.siteTerritorialOverrides && typeof this.state.livingRealm.siteTerritorialOverrides === 'object') {
+        if (!this.state.livingRealm.generatedTerritorialOverrides || typeof this.state.livingRealm.generatedTerritorialOverrides !== 'object') {
+          this.state.livingRealm.generatedTerritorialOverrides = {};
+        }
+        for (const [gid, ov] of Object.entries(this.state.livingRealm.siteTerritorialOverrides)) {
+          if (ov && !this.state.livingRealm.generatedTerritorialOverrides[gid]) {
+            this.state.livingRealm.generatedTerritorialOverrides[gid] = ov;
+          }
+        }
+        delete this.state.livingRealm.siteTerritorialOverrides;
+      }
+    }
     this.state.deepReach = parsed.deepReach && typeof parsed.deepReach === 'object'
       ? ensureDeepReachState(JSON.parse(JSON.stringify(parsed.deepReach)))
       : createInitialDeepReachState();
