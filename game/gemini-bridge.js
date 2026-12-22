@@ -30,6 +30,14 @@ import {
 } from './living-realm.js';
 import { resolveLocationGovernanceProfile } from './governed-continent.js';
 import { getConcludedWarCededHoldings } from './territorial-engine.js';
+import {
+  GARAMOV_HOUSEHOLD_IDS,
+  isMatureDialogueAllowedForSpeaker,
+  buildFirewallSystemGuardrails,
+  buildFirewallWorldSnapshot,
+  serializeEpistemicContextBlock,
+  canSpeakerProposeSovereignOrders
+} from './epistemic-firewall.js';
 
 const ENGINE_STORAGE_KEY = 'bw_ai_engine_settings_v1';
 
@@ -181,7 +189,7 @@ function sanitizePersistedEngineSettings(obj = {}) {
     openrouterCustomModel: typeof src.openrouterCustomModel === 'string' && src.openrouterCustomModel.trim()
       ? src.openrouterCustomModel.trim()
       : 'cognitivecomputations/dolphin-mistral-24b-venice-edition',
-    matureDialogue: src.matureDialogue !== false,
+    matureDialogue: src.matureDialogue === true,
     strictEndpoint: Boolean(src.strictEndpoint)
   };
 }
@@ -192,6 +200,7 @@ export function getAIEngineSettings() {
     baseUrl: '',
     model: bridgeConfig.model || OPENROUTER_FREE_MODEL_CHOICES[0],
     openrouterCustomModel: 'cognitivecomputations/dolphin-mistral-24b-venice-edition',
+    matureDialogue: false,
     strictEndpoint: false
   };
   let stored = def;
@@ -380,11 +389,6 @@ export function filterKnownEventsForNPC(npcLocationId, simState, graph = null) {
     return (currentHour - (ev.timestampHour || 0)) >= requiredHours;
   });
 }
-
-const GARAMOV_HOUSEHOLD_IDS = new Set([
-  'eldar_garamov', 'aliya_jamiyeva', 'cedric_ashbourne', 'odran_voss',
-  'lucien_veyne', 'ysabet_marlowe', 'elowen_herbalist', 'serella_garamov'
-]);
 
 const STORY_FLAG_VISIBILITY = Object.freeze({
   flag_seals_stage_3: 'public_proclamation',
@@ -849,7 +853,7 @@ export function buildCognitivePromptPacket({
     requestedRoom: requestedDialogueRoom(resolvedPrompt),
     boundary: activeDialogueBoundary(record?.dialogueBoundary, (simState?.meta?.totalDaysElapsed || 0) + 1),
     agency: { adultEligibility: getAdultDialogueEligibility(resolvedChar || {}), consent: 'Not established by relationship scores or past consent. Decide each request independently; a refusal remains valid until circumstances change.' },
-    matureDialogue: getAIEngineSettings().matureDialogue !== false,
+    matureDialogue: isMatureDialogueAllowedForSpeaker(resolvedChar || {}, getAIEngineSettings().matureDialogue === true),
     canonFacts: resolvedChar?.id === 'eveline_rosenthal' || resolvedChar?.id === 'darian_garamov' ? GARAMOV_FAMILY_CHARACTERS.filter(c => c.id === 'darian_garamov').map(c => ({ name: 'Darian', age: c.age })) : [],
     rewriteOf: rewriteOf || null,
     speaker: {
@@ -988,6 +992,8 @@ export function buildCognitivePromptPacket({
       longTermSummary: record?.longTermSummary || ''
     },
     epistemicContext: {
+      canSeeDomainInternals,
+      spyOnGaramov,
       knownFacts: verifiedFacts,
       knownRumors: unverifiedRumors,
       knownSecrets: personalSecrets,
@@ -1169,18 +1175,29 @@ export function validateCognitiveResponsePayload(data) {
   if (data.error) {
     return { valid: false, reason: String(data.errorMessage || data.error?.message || 'Upstream returned error object.') };
   }
+  let parsedContentObj = null;
+  const rawChoiceContent = data.choices?.[0]?.message?.content;
+  if (typeof rawChoiceContent === 'string' && rawChoiceContent.trim().startsWith('{')) {
+    try {
+      const candidate = JSON.parse(rawChoiceContent.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim());
+      if (candidate && typeof candidate === 'object' && !Array.isArray(candidate)) {
+        parsedContentObj = candidate;
+      }
+    } catch {}
+  }
+  const mergedData = parsedContentObj ? { ...data, ...parsedContentObj } : data;
   const replyText = String(
-    data.reply_text ?? data.dialogue ?? data.text ?? data.choices?.[0]?.message?.content ?? ''
+    mergedData.reply_text ?? mergedData.dialogue ?? mergedData.text ?? rawChoiceContent ?? ''
   ).trim();
   if (replyText.length < 2) {
     return { valid: false, reason: 'Missing or empty reply_text.' };
   }
-  const deltas = data.relationship_deltas && typeof data.relationship_deltas === 'object' ? data.relationship_deltas : {};
+  const deltas = mergedData.relationship_deltas && typeof mergedData.relationship_deltas === 'object' ? mergedData.relationship_deltas : {};
   const clampD = (v) => (Number.isFinite(Number(v)) ? Math.max(-12, Math.min(12, Math.round(Number(v)))) : 0);
-  const emotion = data.emotional_state && typeof data.emotional_state === 'object' && typeof data.emotional_state.primary === 'string'
+  const emotion = mergedData.emotional_state && typeof mergedData.emotional_state === 'object' && typeof mergedData.emotional_state.primary === 'string'
     ? {
-      primary: data.emotional_state.primary.slice(0, 40),
-      intensity: Number.isFinite(Number(data.emotional_state.intensity)) ? Math.max(0, Math.min(1, Number(data.emotional_state.intensity))) : 0.6
+      primary: mergedData.emotional_state.primary.slice(0, 40),
+      intensity: Number.isFinite(Number(mergedData.emotional_state.intensity)) ? Math.max(0, Math.min(1, Number(mergedData.emotional_state.intensity))) : 0.6
     }
     : { primary: 'composed', intensity: 0.6 };
 
@@ -1188,13 +1205,13 @@ export function validateCognitiveResponsePayload(data) {
     valid: true,
     normalized: {
       reply_text: replyText,
-      scene_update: data.scene_update || null,
-      boundary_decision: data.boundary_decision || null,
-      physical_action: data.physical_action || null,
+      scene_update: mergedData.scene_update || null,
+      boundary_decision: mergedData.boundary_decision || null,
+      physical_action: mergedData.physical_action || null,
       emotional_state: emotion,
-      hidden_thought: typeof data.hidden_thought === 'string' ? data.hidden_thought.slice(0, 320) : '',
-      whisper_advice: typeof data.whisper_advice === 'string' ? data.whisper_advice.slice(0, 260) : '',
-      conversational_intent: typeof data.conversational_intent === 'string' ? data.conversational_intent.slice(0, 60) : 'parley',
+      hidden_thought: typeof mergedData.hidden_thought === 'string' ? mergedData.hidden_thought.slice(0, 320) : '',
+      whisper_advice: typeof mergedData.whisper_advice === 'string' ? mergedData.whisper_advice.slice(0, 260) : '',
+      conversational_intent: typeof mergedData.conversational_intent === 'string' ? mergedData.conversational_intent.slice(0, 60) : 'parley',
       relationship_deltas: {
         trust: clampD(deltas.trust),
         standing: clampD(deltas.standing),
@@ -1425,7 +1442,8 @@ export function synthesizeOfflineDialogue(packet) {
     reactionIntent = 'prompt_decision';
     emotionPrimary = p.paranoia > 65 ? 'suspicious' : 'expectant';
     intensity = 0.52;
-    line = `${beat} "${speaker.hiddenThought ? speaker.hiddenThought : speaker.publicStance} Remember what looms before midwinter: ${speaker.fears || `${grain.toLocaleString()} tonnes of grain will not stretch forever`}. Well—are we signing concrete terms on ${v0}, or standing on ceremony?"`;
+    const stanceNote = speaker.publicStance || 'Measured silence still calls for clear terms.';
+    line = `${beat} "${stanceNote} Remember what looms before midwinter: ${speaker.fears || 'winter routes and political timing will not wait forever'}. Well—are we signing concrete terms on ${v0}, or standing on ceremony?"`;
   } else if (hasDisrespect) {
     reactionIntent = 'disrespect_rebuke';
     const trig = cogIdentity?.reactionTriggers?.disrespect || { trust: -4, standing: -3, resentment: 5 };
@@ -1834,9 +1852,9 @@ export async function generateCognitiveResponse(params) {
             body: JSON.stringify({
               model: status.model,
               messages: [
-                { role: 'system', content: [NATURAL_DIALOGUE_GUIDANCE, `You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}.`, packet.speaker.affectProfile ? `Affect canon: ${JSON.stringify(packet.speaker.affectProfile)}.` : '', packet.speaker.relationshipBond ? `Relationship canon: ${JSON.stringify(packet.speaker.relationshipBond)}. Preserve the explicit relationship facts; do not infer marriage or consent.` : '', packet.speaker.literaryProfile ? `Character-specific literary guidance: ${formatCharacterLiteraryGuidance(packet.speaker.literaryProfile)} Do not invent events, reveal protected knowledge, or override established canon.` : '', 'Reply naturally in character, using action only when useful. Return ONLY JSON with reply_text, emotional_state, hidden_thought, proposed_actions and optional physical_action ({kind: move|posture|pickup|putdown, object, posture, room}), boundary_decision (accepted, declined or undecided) and scene_update ({room, decision: accepted or declined}) for an explicitly requested room transition. Do not invent consent or completed actions. If proposing an action, command MUST be one of [ISSUE_DIPLOMATIC_PERMIT, REVOKE_DIPLOMATIC_PERMIT, MUSTER_BANNER, ORDER_GRAIN_IMPORT, COURT_ELECTOR, SET_ORDINANCE, RESPOND_TO_PACT, DISPATCH_TRADE_CONVOY, COMMISSION_CHANCERY_INQUIRY] with valid params (or [] if none).'].filter(Boolean).join(' ') },
+                { role: 'system', content: [NATURAL_DIALOGUE_GUIDANCE, buildFirewallSystemGuardrails(packet), `You are ${packet.speaker.name} (${packet.speaker.title}). ${packet.speaker.voice}.`, packet.speaker.affectProfile ? `Affect canon: ${JSON.stringify(packet.speaker.affectProfile)}.` : '', packet.speaker.relationshipBond ? `Relationship canon: ${JSON.stringify(packet.speaker.relationshipBond)}. Preserve the explicit relationship facts; do not infer marriage or consent.` : '', packet.speaker.literaryProfile ? `Character-specific literary guidance: ${formatCharacterLiteraryGuidance(packet.speaker.literaryProfile)} Do not invent events, reveal protected knowledge, or override established canon.` : '', `Reply naturally in character, using action only when useful. Return ONLY JSON with reply_text, emotional_state, hidden_thought, proposed_actions and optional physical_action ({kind: move|posture|pickup|putdown, object, posture, room}), boundary_decision (accepted, declined or undecided) and scene_update ({room, decision: accepted or declined}) for an explicitly requested room transition. Do not invent consent or completed actions. ${canSpeakerProposeSovereignOrders(packet.speaker) ? 'If proposing an action, command MUST be one of [ISSUE_DIPLOMATIC_PERMIT, REVOKE_DIPLOMATIC_PERMIT, MUSTER_BANNER, ORDER_GRAIN_IMPORT, COURT_ELECTOR, SET_ORDINANCE, RESPOND_TO_PACT, DISPATCH_TRADE_CONVOY, COMMISSION_CHANCERY_INQUIRY] with valid params (or [] if none).' : 'Return proposed_actions: [].'}`].filter(Boolean).join('\n') },
                 ...normalizeDialogueHistory(packet.relation?.shortTermTurns, packet.speaker.id),
-                { role: 'user', content: [ 'Character canon: ' + JSON.stringify(buildDialogueIdentity(packet.speaker)), packet.agency ? 'Character agency: ' + JSON.stringify(packet.agency) : '', packet.scene ? 'Current scene: ' + JSON.stringify(packet.scene) : '', packet.matureDialogue ? 'Adult consensual intimacy may be described in character. Respect age, kinship, consent and provider rules.' : 'Keep intimacy non-explicit.', packet.boundary ? 'Current boundary: ' + JSON.stringify(packet.boundary) : '', packet.canonFacts?.length ? 'Verified facts: ' + JSON.stringify(packet.canonFacts) : '', packet.relation?.recentMemories?.length ? 'Relevant memories: ' + JSON.stringify(packet.relation.recentMemories) : '', packet.canonSnippets?.length ? 'Verified context: ' + JSON.stringify(packet.canonSnippets) : '', packet.rewriteOf ? 'Rewrite without changing prior outcomes: ' + packet.rewriteOf : '', packet.playerPrompt || 'Continue.' ].filter(Boolean).join('\n') }
+                { role: 'user', content: [ buildFirewallWorldSnapshot(packet), serializeEpistemicContextBlock(packet.epistemicContext), 'Character canon: ' + JSON.stringify(buildDialogueIdentity(packet.speaker)), packet.agency ? 'Character agency: ' + JSON.stringify(packet.agency) : '', packet.scene ? 'Current scene: ' + JSON.stringify(packet.scene) : '', packet.boundary ? 'Current boundary: ' + JSON.stringify(packet.boundary) : '', packet.canonFacts?.length ? 'Verified facts: ' + JSON.stringify(packet.canonFacts) : '', packet.relation?.recentMemories?.length ? 'Relevant memories: ' + JSON.stringify(packet.relation.recentMemories) : '', packet.canonSnippets?.length ? 'Verified context: ' + JSON.stringify(packet.canonSnippets) : '', packet.rewriteOf ? 'Rewrite without changing prior outcomes: ' + packet.rewriteOf : '', packet.playerPrompt || 'Continue.' ].filter(Boolean).join('\n') }
               ],
               max_tokens: isLocalTarget ? 420 : 680,
               temperature: 0.8

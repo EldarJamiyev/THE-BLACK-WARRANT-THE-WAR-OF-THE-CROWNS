@@ -819,17 +819,26 @@ export function searchDramatisPersonae(query = '') {
  * Retrieves grounded historical sentences from Book I matching a character, location, or player topic
  * for injection into NPC Roleplay, Story Card lookups, and AI Director context.
  */
-export function getChronicleContextForEntity(entityName = '', topicOrPrompt = '', maxHits = 3) {
+export function getChronicleContextForEntity(entityName = '', topicOrPrompt = '', maxHits = 3, clearance = null) {
   const tokens = `${entityName} ${topicOrPrompt}`
     .toLowerCase()
     .split(/[^a-z0-9']+/)
     .filter(t => t.length >= 3 && !['the', 'and', 'for', 'with', 'that', 'this', 'from', 'about', 'what', 'your'].includes(t));
+
+  const npcId = String(clearance?.npcId || '').toLowerCase();
+  const knownSecretsText = String(clearance?.knownSecretsText || '').toLowerCase();
+  const allowSecretPassages = !clearance
+    || clearance.polityId === 'garamov_domain'
+    || Number(clearance.spyOnGaramov || 0) >= 60
+    || ['cassian_garamov', 'odran_voss', 'eldar_garamov'].includes(npcId)
+    || /cassian|veiled/i.test(knownSecretsText);
 
   const scored = [];
   for (const ch of CHRONICLE_BOOK_CHAPTERS) {
     const chLower = `${ch.title} ${ch.entities.join(' ')} ${ch.locations.join(' ')}`.toLowerCase();
     for (const para of ch.paragraphs) {
       if (para.length < 40) continue;
+      if (!allowSecretPassages && /\b(veiled court|cassian['’]?s? collusion|secret courier|sealed betrayal)\b/i.test(para)) continue;
       const pLower = para.toLowerCase();
       let score = 0;
       for (const tok of tokens) {

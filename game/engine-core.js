@@ -4779,6 +4779,14 @@ export class GameSimulation {
   }
 
   exportSnapshot() {
+    // Strip transient in-memory embedding caches before serializing saves
+    if (this.state?.npcMemories && typeof this.state.npcMemories === 'object') {
+      for (const rec of Object.values(this.state.npcMemories)) {
+        if (rec && typeof rec === 'object' && 'dialogueEmbeddingCache' in rec) {
+          delete rec.dialogueEmbeddingCache;
+        }
+      }
+    }
     return JSON.stringify(compactSnapshotObject(this.state));
   }
 

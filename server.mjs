@@ -2,6 +2,13 @@ import http from 'node:http';
 import { normalizeDialogueHistory, buildDialogueIdentity } from './game/dialogue-runtime.js';
 import { NATURAL_DIALOGUE_GUIDANCE } from './game/dialogue-style.js';
 import { isProviderDialogueRefusal } from './game/dialogue-quality.js';
+import {
+  buildFirewallSystemGuardrails,
+  buildFirewallWorldSnapshot,
+  serializeEpistemicContextBlock,
+  normalizeAttachedEvidenceList,
+  canSpeakerProposeSovereignOrders
+} from './game/epistemic-firewall.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -484,7 +491,9 @@ export function buildStructuredDialoguePrompts(packet = {}) {
   const world = packet.worldContext || {};
   const relation = packet.relation || {};
   const snippets = Array.isArray(packet.canonSnippets) ? packet.canonSnippets.slice(0, 5).join('\n- ') : '';
-  const memories = Array.isArray(relation.recentMemories) ? relation.recentMemories.slice(0, 6).join('\n- ') : '';
+  const memories = Array.isArray(relation.recentMemories)
+    ? relation.recentMemories.slice(0, 6).map(m => (typeof m === 'string' ? m : (m?.summary || m?.text || JSON.stringify(m)))).join('\n- ')
+    : '';
   const episodic = Array.isArray(relation.episodicPromises)
     ? relation.episodicPromises.map(e => `[${e.kind || 'FACT'} D${e.issuedDay || 1}] ${e.summary}`).join('\n- ')
     : '';
@@ -503,9 +512,8 @@ export function buildStructuredDialoguePrompts(packet = {}) {
     'A request is not a completed action. Do not invent consent or relationship facts. Relationship scores inform tone and motivations only. Each character may freely decline. Past consent never establishes present consent.' ,
     'Recall only topics evidenced in the supplied conversation or memories. If no prior topic is recorded, say so. Never invent a discussion, agreement or event to fill a gap.',
     'ANTI-LOOP RULE: Never repeat phrasing, sentence structures, or opening actions already present in your recent turns above. Move the conversation and dramatic stakes forward every turn.',
-    'CANON GUARDRAILS: Aurevannis is the Ashen capital (never Ashenspire). Eldar rules the sovereign 18,240 km2 Garamov Domain (closed 565 km frontier, 1,000 sworn Black Banner, 200 central cadre on Day 1). 4 of 7 Electors confer High Throne recognition. Never volunteer Lord Cassian\'s Veiled Court collusion unless directly confronted with evidence.',
+    buildFirewallSystemGuardrails(packet),
     relationshipNote,
-    packet.matureDialogue === false ? 'Keep intimacy non-explicit.' : 'Adult consensual intimacy may be described in character. Respect age, kinship, consent and provider rules.' ,
     'CHARACTER CANON: ' + JSON.stringify(buildDialogueIdentity(speaker)),
     packet.agency ? 'CHARACTER AGENCY: ' + JSON.stringify(packet.agency) : '',
     packet.scene ? 'CURRENT DIALOGUE SCENE: ' + JSON.stringify(packet.scene) : '',
@@ -523,15 +531,20 @@ export function buildStructuredDialoguePrompts(packet = {}) {
     speaker.redLines ? `Unbreakable red lines: ${speaker.redLines}` : ''
   ].filter(Boolean).join('\n');
 
+  const normalizedEvidence = normalizeAttachedEvidenceList(packet.attachedEvidence);
+  const epistemicBlock = serializeEpistemicContextBlock(packet.epistemicContext);
+  const canProposeOrders = canSpeakerProposeSovereignOrders(speaker);
+
   const user = [
-    `WORLD SNAPSHOT: Day ${world.day || 1} (${world.season || 'Late Autumn'}) | Treasury ${world.treasurySM ?? 38500} SM | Grain ${world.grainStoresT ?? 1900}t | Black Banner Ready: ${world.blackBannerReady ?? 200}/1000`,
+    buildFirewallWorldSnapshot(packet),
     `RELATIONSHIP WITH ELDAR: trust=${relation.trust ?? 50}, standing=${relation.standing ?? 50}, deterrence=${relation.deterrence ?? 50}, respect=${relation.respect ?? 50}, resentment=${relation.resentment ?? 10}`,
+    epistemicBlock,
     longSummary ? `LONG-TERM ARCHIVE SUMMARY:\n${longSummary}` : '',
     episodic ? `PINNED EPISODIC FACTS & PROMISES:\n- ${episodic}` : '',
     memories ? `RECENT MEMORIES:\n- ${memories}` : '',
     `STANCE: ${packet.stanceId || 'sovereign_law'} | TOPIC: ${packet.topicLabel || 'Parley'} | RP MODE: ${rpMode}${varSeed > 0 ? ` | VARIATION #${varSeed} (invent a completely fresh dramatic angle & phrasing)` : ''}`,
-    Array.isArray(packet.attachedEvidence) && packet.attachedEvidence.length
-      ? `ATTACHED EVIDENCE:\n- ${packet.attachedEvidence.join('\n- ')}`
+    normalizedEvidence.length
+      ? `ATTACHED EVIDENCE:\n- ${normalizedEvidence.join('\n- ')}`
       : '',
     packet.playerPrompt
       ? (rpMode === 'narrate'
@@ -541,7 +554,7 @@ export function buildStructuredDialoguePrompts(packet = {}) {
           : `PLAYER INPUT: "${packet.playerPrompt}"`)
       : 'PLAYER PAUSES AND WATCHES YOU WAIT FOR YOUR NEXT MOVE.',
     snippets ? `VERIFIED CANON & KNOWLEDGE FOG-OF-WAR ANCHORS:\n- ${snippets}` : '',
-    (() => {
+    canProposeOrders ? (() => {
       const cmdCtx = world.availableCommandsContext || {};
       const electors = Array.isArray(cmdCtx.electorIds) && cmdCtx.electorIds.length
         ? cmdCtx.electorIds.join(', ')
@@ -564,7 +577,7 @@ export function buildStructuredDialoguePrompts(packet = {}) {
         `- DISPATCH_TRADE_CONVOY: { targetId: "<${convoys}>" }`,
         '- COMMISSION_CHANCERY_INQUIRY: { targetId: "<polityId|npcId>", subject: "<short audit subject>", costSM: 250 }'
       ].join('\n');
-    })(),
+    })() : 'SOVEREIGN ORDER BRIDGE: This speaker lacks sovereign or diplomatic command authority; return proposed_actions: [].',
     'Return ONLY valid JSON (no prose outside JSON) with keys: reply_text (string), emotional_state ({primary, intensity}), hidden_thought (string), conversational_intent (string), relationship_deltas ({trust, standing, deterrence, respect, loyalty, resentment}), memory_writes ([{kind, summary, deadline_days, importance}]), proposed_actions ([{command, params, justification}]), follow_up_hooks (string[]), physical_action (optional {kind: move|posture|pickup|putdown, object, posture, room}, only for an action by the speaker in a listed room or involving a listed object or posture; omit when no action occurs), boundary_decision (accepted, declined, or undecided for a specific intimacy request), scene_update ({room, decision}) only for an explicitly requested room transition; decision is accepted or declined. Do not infer completed actions from requests.'
   ].filter(Boolean).join('\n');
 

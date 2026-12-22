@@ -55,8 +55,9 @@ export function validateDialogueContinuity(text, facts = [], scene = null) {
   const words = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
   const value = String(text || '');
   for (const fact of Array.isArray(facts) ? facts : []) {
-    if (!/^[a-z ]+$/i.test(fact.name || '') || !Number.isFinite(fact.age)) continue;
-    const pattern = new RegExp('\\b' + fact.name + '\\s+(?:is|was|turns|turned)\\s+(?:aged?\\s+)?(\\d{1,3}|' + words.join('|') + ')\\b', 'gi');
+    if (!/^[\p{L}\p{M} '-]+$/u.test(fact.name || '') || !Number.isFinite(fact.age)) continue;
+    const escapedName = String(fact.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pattern = new RegExp('(?:^|[^\\p{L}\\p{M}])' + escapedName + '\\s+(?:is|was|turns|turned)\\s+(?:aged?\\s+)?(\\d{1,3}|' + words.join('|') + ')\\b', 'giu');
     for (const match of value.matchAll(pattern)) {
       const age = /^\d+$/.test(match[1]) ? Number(match[1]) : words.indexOf(match[1].toLowerCase());
       if (age !== fact.age) return 'Contradictory age for ' + fact.name;
@@ -81,8 +82,8 @@ export function isIntimacyRequest(text) {
 }
 export function dialogueIntimacyScope(text) {
   const value = String(text || '').toLowerCase();
-  if (/(?:kiss|kissing)/.test(value)) return 'kiss';
-  if (/(?:undress|unbuckle)/.test(value)) return 'undress';
+  if (/\b(?:kiss|kissing)\b/.test(value)) return 'kiss';
+  if (/\b(?:undress|unbuckle)\b/.test(value)) return 'undress';
   return 'sexual_intimacy';
 }
 export function resolveDialogueBoundary(previous, decision, requested, day = null, scope = null) {

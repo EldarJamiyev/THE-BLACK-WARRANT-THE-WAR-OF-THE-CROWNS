@@ -303,7 +303,7 @@ export class StoryCardBridge {
     const cardSnippets = selected.length > 0
       ? selected.map(c => `${c.title}: ${getCardExcerpt(c, query, 220)}`)
       : this.coreCards.slice(0, 2).map(c => `${c.title}: ${getCardExcerpt(c.summary || '', query, 200)}`);
-    const bookSnippets = getChronicleContextForEntity(characterName, topicOrPrompt, 2);
+    const bookSnippets = getChronicleContextForEntity(characterName, topicOrPrompt, 2, clearance);
     return [...cardSnippets, ...bookSnippets];
   }
 

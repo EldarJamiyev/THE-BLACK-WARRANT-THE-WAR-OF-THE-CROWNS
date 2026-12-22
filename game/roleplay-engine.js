@@ -269,11 +269,16 @@ export class RoleplayEngine {
       moralityDelta = { legality: 4 };
       reply = `*${character.name} draws the ledger folio closer under the lamp, checking ink and date.* "Let verified rolls over ${firstVocab} settle this cleanly—${character.rivalries ? `${character.rivalries.split(',')[0].trim()} relies too much on gossip` : 'verified charters outlast loud rumours'}."`;
     } else {
-      // private_candor
+      // private_candor — gate private hiddenThought disclosure on established trust / confidential concession
+      const candorStatus = this.brain.getDiplomaticThresholdStatus(charId);
       dTrust = p.cynicism > 75 ? 4 : 10;
       moralityDelta = { mercy: 3 };
-      reply = `*Lowering their voice far below any scribe's earshot, ${character.name} drops courtly guard:* "${character.hiddenThought}"`;
-      this.brain.getRecord(charId).innerThoughtRevealed = true;
+      if (candorStatus?.confidentialConcessionUnlocked || character.polityId === 'garamov_domain') {
+        reply = `*Lowering their voice far below any scribe's earshot, ${character.name} drops courtly guard:* "${character.hiddenThought || character.publicStance}"`;
+        this.brain.getRecord(charId).innerThoughtRevealed = true;
+      } else {
+        reply = `*${character.name} studies the lamp-flame in measured silence before answering beyond formal protocol:* "${character.publicStance || 'Candour is earned in deeds, Grand Duke, not requested in a single audience.'}"`;
+      }
     }
 
     const resolvedKeys = this.sim.state.resolvedTopics?.[charId] || [];
