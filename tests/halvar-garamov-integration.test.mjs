@@ -20,6 +20,7 @@ import {
 import { ART_ASSETS, CANON_CHARACTERS, formatArtUrl, getCharacterPortraitMarkup, getPortraitTier } from '../game/canon-data.js';
 import { CHARACTER_LINEAGE_MAP, POLITICAL_ARCHIVE_CARDS } from '../game/political-registry.js';
 import { getDirectedRelationship } from '../game/living-realm.js';
+import { selectSettlementPresence } from '../game/selectors/world-intelligence.js';
 import { getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
 import { getExpandedCharacterJourney } from '../game/character-journey-weave.js';
 import { buildFamilyTreeModel } from '../game/family-tree.js';
@@ -144,6 +145,34 @@ test('The Unpardoned exists as a fifteen-person external scout party and never r
   assert.equal(HALVAR_CANON_INVARIANTS.domainSecurityDelta, 0);
   assert.equal(HALVAR_CANON_INVARIANTS.keepRosterDelta, 0);
   assert.equal(HALVAR_CANON_INVARIANTS.newSettlementDelta, 0);
+});
+
+test('Halvar appears in exactly one live COURT & FIGURES PRESENT location with the Unpardoned', () => {
+  const wolfhavenSim = new GameSimulation({ seed: 20261223 });
+  const wolfhavenParty = wolfhavenSim.state.parties.find(item => item.id === 'halvar_unpardoned');
+  assert.equal(wolfhavenParty.currentNodeId, 'wolfhaven');
+  const wolfhavenPresence = selectSettlementPresence(wolfhavenSim, 'wolfhaven');
+  const wolfhavenHalvar = wolfhavenPresence.present.find(person => person.id === HALVAR_GARAMOV_ID);
+  assert.ok(wolfhavenHalvar, 'Halvar should be visible at his live Campaign Day 1 waypoint');
+  assert.equal(wolfhavenHalvar.art, HALVAR_GARAMOV_PORTRAIT);
+  assert.match(wolfhavenHalvar.currentActivity, /Unpardoned/);
+  const wolfhavenCard = wolfhavenPresence.courtSections
+    .flatMap(section => section.subgroups.flatMap(group => group.people))
+    .find(person => person.id === HALVAR_GARAMOV_ID);
+  assert.equal(wolfhavenCard?.courtSectionId, 'visiting-supplemental');
+  assert.equal(wolfhavenCard?.courtSubsectionId, 'independent-external-figures');
+  assert.equal(selectSettlementPresence(wolfhavenSim, 'rimegard').present.some(person => person.id === HALVAR_GARAMOV_ID), false);
+  assert.equal(selectSettlementPresence(wolfhavenSim, 'blackthorne_keep').present.some(person => person.id === HALVAR_GARAMOV_ID), false);
+
+  const rimegardSim = new GameSimulation({ seed: 20261224 });
+  const rimegardParty = rimegardSim.state.parties.find(item => item.id === 'halvar_unpardoned');
+  rimegardParty.currentNodeId = 'rimegard';
+  rimegardParty.locationId = 'rimegard';
+  rimegardParty.edgeProgressKm = 0;
+  const rimegardPresence = selectSettlementPresence(rimegardSim, 'rimegard');
+  assert.ok(rimegardPresence.present.some(person => person.id === HALVAR_GARAMOV_ID),
+    'Halvar should move to the location gallery when his party reaches Rimegard');
+  assert.equal(selectSettlementPresence(rimegardSim, 'wolfhaven').present.some(person => person.id === HALVAR_GARAMOV_ID), false);
 });
 
 test('Halvar campaign events unlock in sequence, require the external party and persist one-shot choices', () => {
