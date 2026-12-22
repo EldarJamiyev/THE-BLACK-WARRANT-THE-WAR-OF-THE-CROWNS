@@ -35,7 +35,7 @@ The cast-wide development framework is indexed at [manuscript/character-developm
 - Preserve all established ages and event outcomes. Do not create a new family death or assign an existing betrayal to Serella, Cassian, Aliya, Cedric, Lucien, the sworn Banner or another named person.
 - Keep unnamed actors unnamed. Do not invent dates, casualties, sponsors, evidence, legal procedure or final dialogue for undated or unresolved events.
 - Birth date and circumstances remain unresolved. Childhood scenes may deepen the lived family environment without fabricating a birth emergency or calendar date.
-- Keep Roderan's public execution by King Arveth II at Eldar's age fifteen; Elira is seized at the same time and remains in Bitterglass custody until her killing at Eldar's age twenty-seven.
+- Keep Roderan's public execution at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow at Eldar's age fifteen; Elira is seized at the same time and remains in Bitterglass custody until her killing at Eldar's age twenty-seven.
 - At Eldar's age twenty, he and allied mountain communities recover Blackthorne Keep; the Seven Hearths support a provisional administration and Eldar becomes Provisional Warden by public mandate, not inheritance.
 - At Eldar's age twenty-five, King Rovan III, already reigning by the age-twenty meeting, recognizes the restored Domain through the Second Garamov Compact. Arveth II led the Red Thaw invasion; Rovan did not.
 - Keep Widow's Notch at age twenty-four, with the right-shoulder-lames wound, eleven dead, twenty-two wounded and fourteen Wardens rescued.
