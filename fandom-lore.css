@@ -1,0 +1,197 @@
+/* Dedicated, page-scoped styles for the lore and manuscript library. */
+#fandomLoreRoot {
+  --lore-ink: var(--text, #e8e2d4);
+  --lore-muted: var(--muted, #a9a08d);
+  --lore-gold: var(--gold2, #d7b66f);
+  --lore-line: rgba(205, 176, 118, .22);
+  color: var(--lore-ink);
+}
+.fandom-lore-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(220px, .55fr);
+  gap: 18px;
+  align-items: stretch;
+  margin: 18px 0 22px;
+}
+.fandom-lore-lede,
+.fandom-lore-note,
+.fandom-lore-stat,
+.fandom-lore-panel {
+  border: 1px solid var(--lore-line);
+  background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+  border-radius: 14px;
+}
+.fandom-lore-lede { padding: clamp(18px, 3vw, 28px); }
+.fandom-lore-lede h3 {
+  color: var(--lore-gold);
+  font: clamp(21px, 2.4vw, 30px)/1.16 var(--serif, Georgia, serif);
+  margin: 7px 0 12px;
+}
+.fandom-lore-lede p { color: var(--lore-muted); line-height: 1.72; margin: 0; max-width: 76ch; }
+.fandom-lore-note { padding: 18px; display: flex; flex-direction: column; justify-content: center; }
+.fandom-lore-note b { color: var(--lore-gold); margin-bottom: 7px; }
+.fandom-lore-note p { color: var(--lore-muted); line-height: 1.65; margin: 0; font-size: .91rem; }
+.fandom-lore-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 22px;
+}
+.fandom-lore-stat { padding: 13px 15px; min-width: 0; }
+.fandom-lore-stat strong { display: block; color: var(--lore-gold); font: 700 1.35rem/1.2 var(--serif, Georgia, serif); }
+.fandom-lore-stat span { display: block; margin-top: 4px; color: var(--lore-muted); font-size: .76rem; line-height: 1.35; }
+.fandom-lore-toolbar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin: 16px 0;
+}
+.fandom-lore-search {
+  flex: 1 1 250px; min-width: 0; width: 100%;
+  border: 1px solid var(--lore-line); border-radius: 9px;
+  background: rgba(0,0,0,.18); color: var(--lore-ink);
+  padding: 12px 14px; font: inherit;
+}
+.fandom-lore-search:focus-visible,
+.fandom-lore-filter:focus-visible,
+.fandom-lore-load:focus-visible,
+.fandom-lore-source:focus-visible,
+.fandom-lore-manuscript-link:focus-visible {
+  outline: 2px solid var(--lore-gold); outline-offset: 3px;
+}
+.fandom-lore-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.fandom-lore-filter,
+.fandom-lore-load {
+  border: 1px solid var(--lore-line); border-radius: 999px;
+  background: rgba(255,255,255,.025); color: var(--lore-muted);
+  padding: 8px 12px; cursor: pointer; font: inherit; font-size: .82rem;
+}
+.fandom-lore-filter[aria-pressed="true"] {
+  border-color: rgba(215,182,111,.65); background: rgba(215,182,111,.12); color: var(--lore-gold);
+}
+.fandom-lore-results-line { color: var(--lore-muted); font-size: .8rem; margin: 0 0 11px; }
+.fandom-lore-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+  align-items: start;
+}
+.fandom-lore-card {
+  min-width: 0; border: 1px solid var(--lore-line);
+  border-radius: 14px; background: rgba(10,12,15,.28); overflow: clip;
+}
+.fandom-lore-card[open] { border-color: rgba(215,182,111,.44); }
+.fandom-lore-card summary {
+  list-style: none; cursor: pointer; padding: 18px 18px 16px;
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 16px;
+}
+.fandom-lore-card summary::-webkit-details-marker { display: none; }
+.fandom-lore-card summary:focus-visible { outline: 2px solid var(--lore-gold); outline-offset: -3px; }
+.fandom-lore-kicker { color: var(--lore-gold); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; grid-column: 1 / -1; }
+.fandom-lore-card h3 { color: var(--lore-ink); font: 600 1.27rem/1.22 var(--serif, Georgia, serif); margin: 0; }
+.fandom-lore-subtitle { color: var(--lore-muted); font-size: .82rem; margin: 5px 0 0; }
+.fandom-lore-status { align-self: start; border: 1px solid var(--lore-line); border-radius: 999px; padding: 5px 8px; color: var(--lore-muted); font-size: .66rem; line-height: 1.2; text-align: center; max-width: 150px; }
+.fandom-lore-card-summary { color: var(--lore-muted); font-size: .9rem; line-height: 1.62; margin: 0; grid-column: 1 / -1; }
+.fandom-lore-card-body { border-top: 1px solid var(--lore-line); padding: 18px; }
+.fandom-lore-chronology { color: var(--lore-gold); font-size: .8rem; line-height: 1.5; border-left: 2px solid var(--lore-gold); padding: 4px 0 4px 11px; margin: 0 0 18px; }
+.fandom-lore-section { margin: 0 0 18px; }
+.fandom-lore-section:last-child { margin-bottom: 0; }
+.fandom-lore-section h4 { color: var(--lore-gold); font: 600 1.02rem/1.3 var(--serif, Georgia, serif); margin: 0 0 8px; }
+.fandom-lore-section p { color: var(--lore-ink); font-size: .9rem; line-height: 1.75; margin: 0 0 10px; }
+.fandom-lore-section p:last-child { margin-bottom: 0; }
+.fandom-lore-related { color: var(--lore-muted); font-size: .8rem; line-height: 1.6; padding-top: 13px; margin-top: 15px; border-top: 1px solid var(--lore-line); }
+.fandom-lore-sources { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.fandom-lore-source {
+  display: inline-flex; gap: 5px; align-items: center; text-decoration: none;
+  border: 1px solid var(--lore-line); border-radius: 8px; padding: 7px 9px;
+  color: var(--lore-gold); background: rgba(255,255,255,.025); font-size: .75rem;
+}
+.fandom-lore-source:hover { background: rgba(215,182,111,.1); border-color: rgba(215,182,111,.55); }
+.fandom-lore-manuscripts { margin-top: 30px; }
+.fandom-lore-manuscripts-head {
+  display: flex; justify-content: space-between; gap: 12px; align-items: end; flex-wrap: wrap; margin-bottom: 12px;
+}
+.fandom-lore-manuscripts-head h3 { color: var(--lore-gold); font: 600 1.55rem/1.2 var(--serif, Georgia, serif); margin: 0 0 5px; }
+.fandom-lore-manuscripts-head p { color: var(--lore-muted); line-height: 1.55; font-size: .84rem; margin: 0; max-width: 68ch; }
+.fandom-lore-index-status { color: var(--lore-muted); font-size: .78rem; }
+.fandom-lore-manuscript-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fandom-lore-manuscript-group { min-width: 0; border: 1px solid var(--lore-line); border-radius: 12px; padding: 15px; background: rgba(0,0,0,.16); }
+.fandom-lore-manuscript-group h4 { color: var(--lore-gold); font: 600 1rem/1.3 var(--serif, Georgia, serif); margin: 0 0 6px; }
+.fandom-lore-manuscript-group p { color: var(--lore-muted); font-size: .8rem; line-height: 1.5; margin: 0 0 10px; }
+.fandom-lore-manuscript-group ul { margin: 0; padding: 0; list-style: none; max-height: 320px; overflow: auto; }
+.fandom-lore-manuscript-group li + li { border-top: 1px solid rgba(205,176,118,.1); }
+.fandom-lore-manuscript-link {
+  display: block; text-decoration: none; color: var(--lore-ink);
+  padding: 8px 4px; font-size: .8rem; line-height: 1.4; overflow-wrap: anywhere;
+}
+.fandom-lore-manuscript-link:hover { color: var(--lore-gold); }
+.fandom-lore-manuscript-link small { display: block; color: var(--lore-muted); font-size: .68rem; margin-top: 3px; }
+.fandom-lore-empty,
+.fandom-lore-error { border: 1px dashed var(--lore-line); border-radius: 10px; padding: 18px; color: var(--lore-muted); font-size: .86rem; line-height: 1.6; }
+.fandom-lore-note a { color: var(--lore-gold); }
+@media (max-width: 860px) {
+  .fandom-lore-intro { grid-template-columns: 1fr; }
+  .fandom-lore-grid, .fandom-lore-manuscript-groups { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .fandom-lore-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fandom-lore-card summary { padding: 15px; }
+  .fandom-lore-card-body { padding: 15px; }
+  .fandom-lore-card h3 { font-size: 1.15rem; }
+  .fandom-lore-status { max-width: 110px; font-size: .61rem; }
+  .fandom-lore-manuscript-group ul { max-height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #fandomLoreRoot *, #fandomLoreRoot *::before, #fandomLoreRoot *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+
+.fandom-deep-metrics {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 16px 0 12px;
+}
+.fandom-deep-metrics > div {
+  border: 1px solid var(--lore-line); border-radius: 10px; padding: 12px 14px;
+  background: rgba(0,0,0,.17); min-width: 0;
+}
+.fandom-deep-metrics strong { display: block; color: var(--lore-gold); font: 700 1.2rem/1.2 var(--serif, Georgia, serif); }
+.fandom-deep-metrics span { display: block; color: var(--lore-muted); font-size: .72rem; line-height: 1.4; margin-top: 5px; }
+.fandom-deep-caveat {
+  border-left: 2px solid var(--lore-gold); padding: 8px 12px; margin: 12px 0 15px;
+  color: var(--lore-muted); background: rgba(215,182,111,.045); font-size: .79rem; line-height: 1.6;
+}
+.fandom-deep-layers { display: grid; gap: 9px; }
+.fandom-deep-layer {
+  position: relative; overflow: clip; border: 1px solid var(--lore-line); border-radius: 11px;
+  padding: 14px 15px; background: linear-gradient(110deg, rgba(215,182,111,.055), rgba(0,0,0,.12));
+}
+.fandom-deep-layer-head {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 10px; align-items: center;
+}
+.fandom-deep-order { color: var(--lore-gold); font-size: .65rem; letter-spacing: .1em; }
+.fandom-deep-layer h4 { margin: 0; color: var(--lore-ink); font: 600 1.08rem/1.25 var(--serif, Georgia, serif); }
+.fandom-deep-area { color: var(--lore-muted); font-size: .69rem; }
+.fandom-deep-layer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; color: var(--lore-muted); font-size: .72rem; margin-top: 7px; }
+.fandom-deep-layer-meta b { color: var(--lore-gold); font-weight: 500; }
+.fandom-deep-layer p { color: var(--lore-ink); font-size: .82rem; line-height: 1.55; margin: 9px 0 0; }
+.fandom-deep-nodes { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+.fandom-deep-node {
+  display: inline-flex; flex-direction: column; gap: 3px; max-width: 100%;
+  border: 1px solid var(--lore-line); border-radius: 8px; padding: 7px 9px;
+  background: rgba(0,0,0,.15);
+}
+.fandom-deep-node b { color: var(--lore-ink); font-size: .72rem; font-weight: 600; }
+.fandom-deep-node small { color: var(--lore-muted); font-size: .63rem; line-height: 1.35; text-transform: capitalize; }
+.fandom-deep-node[data-status="sealed"] { border-style: dashed; opacity: .76; }
+.fandom-deep-node[data-status="restricted"] { border-color: rgba(215,182,111,.45); }
+@media (max-width: 600px) {
+  .fandom-deep-metrics { grid-template-columns: 1fr; }
+  .fandom-deep-layer-head { grid-template-columns: auto 1fr; }
+  .fandom-deep-area { grid-column: 2; }
+  .fandom-deep-layer-meta { flex-direction: column; }
+}
+
+
+.fandom-lore-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.fandom-lore-jumps button {
+  border: 1px solid var(--lore-line); border-radius: 8px; padding: 9px 11px;
+  background: rgba(215,182,111,.075); color: var(--lore-gold);
+  font: inherit; font-size: .78rem; cursor: pointer;
+}
+.fandom-lore-jumps button:hover { border-color: rgba(215,182,111,.65); background: rgba(215,182,111,.14); }
+.fandom-lore-jumps button:focus-visible { outline: 2px solid var(--lore-gold); outline-offset: 3px; }
