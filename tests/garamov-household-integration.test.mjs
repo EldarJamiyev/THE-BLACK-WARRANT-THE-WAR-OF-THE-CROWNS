@@ -17,6 +17,7 @@ import {
 } from '../game/dynasty-romance.js';
 import { DARIAN_GARAMOV_TRAINING_PROFILE, recordDarianTrainingSession } from '../game/blackthorne-academy.js';
 import { INITIAL_DIRECTED_EDGES } from '../game/living-realm.js';
+import { buildFamilyTreeModel } from '../game/family-tree.js';
 import { compactSnapshotObject, expandSnapshotObject } from '../game/save-compactor.js';
 import { renderRoyalCourtDashboardHTML } from '../game/ui/court-dashboard.js';
 import { renderDrawerContent } from '../game/ui-drawers.js';
@@ -74,6 +75,18 @@ test('domestic occupations are grouped under existing officers instead of becomi
   assert.ok(HOUSEHOLD_STAFFING_POLICY.unnamedServiceGroups.includes('grooms_farriers_saddlers_and_stable_hands'));
   assert.ok(HOUSEHOLD_STAFFING_POLICY.unnamedServiceGroups.includes('masons_carpenters_roofers_glaziers_and_repair_crews'));
   assert.equal(HOUSEHOLD_SERVICE_GROUPS.length, 8);
+});
+
+test('Vane is identified in the live family tree as Roderan’s father and Eldar’s paternal grandfather', () => {
+  const sim = new GameSimulation({ seed: 20261222 });
+  const model = buildFamilyTreeModel(sim);
+  const nodes = model.lineages.garamov.nodes;
+  const vane = nodes.find(node => node.id === 'vane_garamov');
+  assert.ok(vane);
+  assert.match(vane.title, /Eldar’s Paternal Grandfather/);
+  assert.match(vane.claimFactors.find(item => item.label === 'Paternal Kinship')?.value || '', /Father of Roderan; grandfather of Eldar/);
+  assert.match(vane.claimFactors.find(item => item.label === 'Earlier Genealogy')?.value || '', /Maelor remains unproven/);
+  assert.ok(model.lineages.garamov.edges.some(edge => edge.from === 'vane_garamov' && edge.to === 'roderan_garamov' && edge.label === 'Father'));
 });
 
 test('existing family, marriage, succession and military accounting remain unchanged', () => {
