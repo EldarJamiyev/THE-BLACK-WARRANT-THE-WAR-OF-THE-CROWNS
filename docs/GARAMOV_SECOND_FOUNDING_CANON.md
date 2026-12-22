@@ -35,7 +35,7 @@ At eighteen, Eldar led Frostgate Relief as an independent resistance commander. 
 At nineteen, Eldar’s consensual adult relationship with Lady Eveline Rosenthal, then eighteen, resulted in the birth of their acknowledged son Darian. Eveline remains an independent co-parent; Darian has no automatic succession claim.
 
 ## 5. Blackthorne Keep and provisional government
-At twenty, after five years of resistance, Eldar and allied mountain communities retook Blackthorne Keep, then a Crown-held garrison. The victory depended on local organizers, route control, stores, authenticated reports and the Seven Hearths. Eldar was chosen as Provisional Warden and military protector by public mandate. He did not inherit Roderan’s office or an automatic throne from Maelor’s blood.
+At twenty, after five years of resistance, Eldar and allied mountain communities retook Blackthorne Keep, then a Crown-held garrison. Captain Torren Reed cut the Rimegate supply roads; Korvin Varga provided external drainage and subsurface intelligence only, with no entrance through the Keep perimeter or Domain gates. Elira’s copied records travelled from Bitterglass through a bribed or sympathetic salt-and-provision wagoner to Master Odran Voss, who concealed packets in hollow firewood logs. Cedric Ravenshield led an outer-gate feint while Eldar, sixteen-year-old Toğrul, Cassian and a picked vanguard entered by the mapped postern/supply stair; no secret tunnel was used. Commander Othric Marrowe refused Eldar’s single offer of surrender with drawn steel and was killed in single combat in the inner bailey; unpaid conscripts who laid down arms received quarter. Provost Serad Veyl, who had fractured Serella’s left wrist, was captured alive, tried publicly in the reopened High Court and lawfully executed under the First Compact. Vane entered at dawn in a fur-lined chair as Senior House Elder and ancestral witness only. The Seven Hearths supported a provisional administration, and Eldar was chosen as Provisional Warden and military protector by public mandate. He did not inherit Roderan’s office or an automatic throne from Maelor’s blood.
 
 The age-twenty False Accusation remains, repositioned within the provisional government. Dated records cleared Eldar of an unauthorized requisition attributed to him, while a patron protected the responsible administrator.
 
@@ -65,13 +65,13 @@ Do not invent exact years, birthdays, the genealogy from Maelor to Vane, the occ
 
 ## 10. The Cold, Absolute Dominance reckoning ledger
 
-The occupation-era reckoning is closed to a five-person named register: **three dead before Campaign Day 1 and two alive in Rimegard on Campaign Day 1**. This is an identity/status ledger, not permission to invent a death date, death mechanism, trial, confession or later scene.
+The occupation-era reckoning is closed to a five-person named register: **three dead before Campaign Day 1 and two alive in Rimegard on Campaign Day 1**. Othric Marrowe’s age-20 death by single combat in Blackthorne Keep and Serad Veyl’s age-20 public High Court trial and lawful execution under the First Compact are fixed outcomes. Do not invent exact calendar dates, Serad’s execution method, additional witnesses, confessions or later scenes.
 
 | Person | Established status at Day 1 | Binding limit |
 |---|---|---|
 | **King Arveth II** | Dead. Existing former King of Garam; ordered Roderan’s execution and later led the Red Thaw claimant coalition. Eldar killed him at age twenty-five after he refused surrender. | The exact date and mechanism of Arveth’s deposition remain unestablished. Do not make Rovan III responsible for Arveth’s crimes. |
-| **Commander Othric Marrowe** | Dead before Campaign Day 1; former occupation garrison commander. | No death date, cause, location or detailed biography is established. |
-| **Provost Serad Veyl** | Dead before Campaign Day 1; former occupation provost and interrogator. | No death date, cause, location or detailed biography is established. |
+| **Commander Othric Marrowe** | Dead. Former occupation garrison commander; at Eldar age twenty he refused the single offer of surrender with drawn steel and was killed by Eldar in single combat in Blackthorne Keep’s inner bailey. | No exact calendar date or further biography is established. |
+| **Provost Serad Veyl** | Dead. Former occupation provost and interrogator; at Eldar age twenty he was captured alive after fracturing Serella’s left wrist, tried publicly in the reopened High Court and lawfully executed under the First Compact. | No exact calendar date, execution method or further biography is established. |
 | **Lord Marshal Bastian Harrow** | Alive in Rimegard on Campaign Day 1; former commander of the Bitterglass custody network, stripped of command after the Red Thaw and sheltered by old noble patrons. | Do not write him as dead, free to command, present in the Domain or already tried. His later fate is open. |
 | **Kellen Draust** | Alive in Rimegard on Campaign Day 1; former Bitterglass Custody Warden. | No further act, office, trial or fate is established. Do not transfer Harrow’s command role to Draust. |
 
@@ -98,3 +98,10 @@ After Eldar killed Arveth II, hostile voices called him **“Kingslayer.”** Th
 ### Toğrul’s age anchors
 
 Toğrul is **11** at Roderan’s execution (Eldar 15), **16** at the Keep’s recovery (Eldar 20), **20** at Widow’s Notch (Eldar 24), **21** at the Red Thaw (Eldar 25), **23** at Elira’s death (Eldar 27), and **28** on Campaign Day 1 (Eldar 32). These do not change his existing relationship, 100/100 exclusive loyalty to Eldar, non-command status or exclusion from all Banner and Domain force totals.
+
+
+## 11. The Rescue of Aliya’s Father
+
+Within Eldar’s ages **twenty-seven to twenty-nine**, a winter border crisis trapped Aliya’s father’s diplomatic and supply column on a northern pass, threatened by raiders or collapsing ice. Eldar led **two existing Black Banner companies** on a **thirty-six-hour forced march** through blizzard conditions. Pack horses were lost and the men endured severe exposure before the encirclement was broken. Eldar demanded neither ransom nor political tribute.
+
+The exact age within that range, calendar date, route, column size, number of lost pack horses and casualty total are not established. Aliya’s father’s name remains unspecified. This rescue does not establish the exact first meeting between Aliya and Eldar, which remains unresolved. No new troops or Banner billets are created by the event.
