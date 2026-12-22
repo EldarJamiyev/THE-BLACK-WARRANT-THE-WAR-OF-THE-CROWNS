@@ -468,7 +468,7 @@ export const FANDOM_LORE_DOSSIERS = Object.freeze([
     id: "accounts-that-survive",
     category: "Characters & Story Cycles",
     title: "Volume XXXVIII — The Accounts That Survive",
-    subtitle: "Ten supporting-cast viewpoints · Nine player-driven institutional story chains",
+    subtitle: "Ten connected story sections · Nine conditional three-stage player arcs",
     status: "Supplementary authorial history · not a post-opening event",
     summary: "This cycle gives regional workers, witnesses, administrators, craftspeople, frontier keepers and household staff independent judgement, work and limits. Its small-scale conflicts must not be mistaken for new offices or campaign outcomes.",
     chronology: "Undated pre-campaign scenes ending before Campaign Day 1 at Late Autumn · 06:00.",
