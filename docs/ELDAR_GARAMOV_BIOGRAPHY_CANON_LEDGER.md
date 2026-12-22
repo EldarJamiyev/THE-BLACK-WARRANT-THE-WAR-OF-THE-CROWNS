@@ -35,8 +35,8 @@ When records conflict, do not blend the versions or choose whichever one sounds 
 | 179 | Boy-Scout case legal evidence and procedure | A fifteen-year-old courier was caught with encrypted Ashen spy dispatches; Eldar oversaw trial and sentence under martial compact and recorded regret. | **Open.** Keep the established age and broad event; do not add confession, trial transcript, evidence details or sentence mechanics. |
 | 180 | Shaft Nine age and timing vs. Frostgate Relief | Shaft Nine was a mine cave-in; 42 miners trapped; Eldar led a 72-hour shoring rescue. Frostgate Relief involved 42 miners and travellers trapped in a winter gorge and a 14-hour return movement. | **Open chronology; event distinction resolved.** Never conflate them because the trapped-person count matches. |
 | 181 | Confessor of Graveglass identity and evidence chain | A captured Ashen inquisitor made an incomplete disclosure about a possible poison threat to Blackthorne Well, then died. | **Open.** Do not claim the plot was completed or proven; do not identify conspirators. |
-| 182 | Fever at the Timberline chronology and distinction from Elira's illness | Virulent fever among soldiers at an outpost; Eldar stayed to assist care. Elira separately died at age 27 after prolonged fever. | **Event distinction resolved; chronology open.** Do not merge the two illnesses. |
-| 183 | Identity of the Unanswered Call non-responder | Eldar asked a trusted person to stand with him during Elira's final fever; no answer or explanation followed. | **Open by design.** Keep the person unidentified. |
+| 182 | Fever at the Timberline chronology and distinction from Elira’s custody death | Virulent fever among soldiers at an outpost; Eldar stayed to assist care. Elira’s separate age-27 death occurred during a Bitterglass custody transfer. | **Event distinction resolved; chronology open.** Do not merge the outpost fever with Elira’s loyalist killing. |
+| 183 | Identity of the Unanswered Call non-responder | During the final search for his captive mother, Eldar asked a trusted person to stand with him; no answer or explanation followed. | **Open by design.** Keep the person and timing unidentified; silence proves no motive. |
 | 184 | Lost Brotherhood membership and structure | Early frontier volunteer circle at age 21 fractured before the mature Black Banner. | **Open.** Do not invent membership, officers, oath, roster or claim it was the sworn Banner. |
 | 185 | Identity of the person involved in Family Disappointment | Eldar sacrificed an advancement opportunity for a close wider-family member at age 22; the sacrifice was dismissed. | **Open by design.** Do not assign to Serella, Aliya, Roderan or Elira. |
 | 186 | First meeting with Aliya | Marriage at age 31, her identity and agency, and their established relationship are recorded; the first encounter is not fully detailed in the authoritative material. | **Open.** Do not invent an exact meeting scene, date or prior relationship. |
@@ -61,7 +61,7 @@ When records conflict, do not blend the versions or choose whichever one sounds 
 - Widow's Notch is nine hours of fighting, with eleven Black Bannermen killed and twenty-two wounded. The original novel identifies Eldar's wound as right shoulder. Runtime left-shoulder pain remains an inconsistency to be resolved, not a reason to alter the scene.
 - Greybridge is a four-day operation at age twenty-eight, with four dead, nine wounded and Eldar's cracked ribs; he recovered.
 - Shaft Nine has a separate runtime reference to lung sensitivity after exposure in the mine.
-- Fever at the Timberline and Elira's final illness are separate events.
+- Fever at the Timberline is a separate outpost illness and must not be conflated with Elira’s death in Bitterglass custody.
 
 ### Institutional count controls
 
@@ -88,7 +88,7 @@ When records conflict, do not blend the versions or choose whichever one sounds 
 | Education and physical development | Part II | Age-12 inspection and named instructors established; full curriculum and exact milestones partly open. |
 | Ten formative betrayals | Part III | Ten episodes age-ordered; unidentified actors protected. |
 | Frostgate Relief and first command | Part IV | Core circumstances, force, duration and outcome fixed. |
-| Inheritance and early rule | Parts V–VI | Age twenty, cause of Roderan's death and succession fixed; full financial opening balance remains dependent on records. |
+| Restoration and early rule | Parts V–VI | Roderan’s execution at Eldar age fifteen, Blackthorne’s recovery and provisional mandate at twenty, and formal recognition at twenty-five are fixed; full financial opening balance remains dependent on records. |
 | Lost Brotherhood | Part VII | Fracture and age fixed; membership and structure open. |
 | Black Banner founding and growth | Parts VIII–IX | Founding six hundred, oath, officers, recruitment pipeline, mature establishment and support institutions covered. |
 | Culling of the First Cadre | Part IX | Outcome established; individuals and procedural detail open. |
@@ -98,7 +98,7 @@ When records conflict, do not blend the versions or choose whichever one sounds 
 | Granary reform and famine | Part XIII | Policy achievement and separate famine trauma recorded; timing and policy details partly open. |
 | Shaft Nine and other traumas | Part XIV | Ten trauma events represented across Parts X, XI, XIII, XIV and XVI; unknown ages retained. |
 | Unforgiven Mistake | Part XV | Age, error, response, restitution and refusal of reconciliation fixed. |
-| Elira's final illness and death | Part XVI | Age, fever cause, Unanswered Call and post-death audits recorded; non-responder unknown. |
+| Elira’s captivity and death | Part XVI | Seizure at Eldar age fifteen, death during a custody transfer at twenty-seven, fragmentary Field Names Ledger, Unanswered Call and post-death audits recorded; non-responder unknown. |
 | Greybridge | Part XVII | Age, duration, motive, choice, casualties and injury fixed. |
 | Aliya and private life | Part XVIII and relationship register | Marriage, agency and regency established; first meeting details open. |
 | House and Veiled Court relationships | Part XIX | Family and command relationships covered; unresolved actors remain unnamed. |
@@ -106,3 +106,16 @@ When records conflict, do not blend the versions or choose whichever one sounds 
 | Claims and Electors | Part XXI | Five claims, Elector rule and political distinction established. |
 | Final morning / campaign opening | Part XXII | Age 32, Blackthorne location and exact endpoint preserved. |
 | Equipment, routines and heritage | Private-life appendix | Recorded objects, routines, animals and preferences included with contradictions marked. |
+
+
+## Second Founding reconstruction — superseding canon updates
+
+| Ref | Canon question | Binding resolution | Continuity / limits |
+|---:|---|---|---|
+| 193 | Maelor’s social origin and epithet | Maelor Garamov was a bonded mountain labourer who organized the defensive rising; remembered as **The Chain-Breaker** and in constitutional records as **The Measure-Keeper**. | No exact year, lifespan, parentage or genealogy to Vane is established. |
+| 194 | First Compact and the Crown occupation | The First Garamov Compact was reciprocal: House Garamov, Seven Hearths and Crown of Garam. Later Crown occupation dissolved self-government in practice and breached the Compact; it did not lawfully repeal it. | Occupation date, monarch, campaign and full administrative sequence remain unresolved. |
+| 195 | Roderan’s status and death | Roderan was common-born, rose to Lord Marshal of the Frost-Vanguard, and was publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was fifteen. | Roderan held no inherited ducal or sovereign office. Eldar witnessed the execution. |
+| 196 | Elira’s status, captivity and death | Elira was common-born, a field medical and supply-records worker known as The Keeper of the Field Names. Seized at Eldar 15, she secretly compiled the fragmentary Field Names Ledger and was killed in loyalist custody during a transfer at Eldar 27. | Bitterglass is a custody network, not a mapped settlement. Bastian Harrow directed it. Ledger entries require corroboration; precise transfer site/date, final witnesses and Harrow’s fate remain open. |
+| 197 | Eldar’s age-20 authority | Eldar retook Blackthorne Keep with allied communities at twenty and became Provisional Warden/military protector by public mandate under the Seven Hearths. | No hereditary succession or automatic throne. False Accusation is retained in the provisional-government period. |
+| 198 | Formal restoration and Arveth/Rovan distinction | At twenty-five, after the Red Thaw, Eldar, the Seven Hearths and already-reigning King Rovan III sealed the Second Garamov Compact. It restored formal recognition and Eldar’s Grand Dukedom. | Arveth II led the 14,000 coalition and died resisting after refusing surrender. Rovan did not order Roderan’s execution or the Red Thaw. |
+| 199 | Campaign Day 1 arithmetic | Eldar age 32: twelve years de facto restored administration (20–32), seven years formal recognition (25–32). | No exact calendar year or birthday is added. Existing map, population, treasury, force and Day-1 data remain unchanged. |

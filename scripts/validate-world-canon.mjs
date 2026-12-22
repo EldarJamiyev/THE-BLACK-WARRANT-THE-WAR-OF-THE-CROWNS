@@ -13,6 +13,9 @@ import { GREY_PENNON_COMPANY } from "../game/independent-companies.js";
 import { GAZETTEER_LOCATIONS, GAZETTEER_ROUTES } from "../game/world-gazetteer.js";
 import { getDefaultExpandedWorld, validateStrategicLocationGeography } from "../game/world-expansion.js";
 import { HISTORICAL_CAMPAIGN_REGISTER } from "../game/war-campaigns.js";
+import { GARAMOV_SECOND_FOUNDING_CANON, GARAMOV_SECOND_FOUNDING_TIMELINE, GARAMOV_SECOND_FOUNDING_AI_CONTEXT, GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, GARAMOV_DAY_ONE_PHASE_TWO_ROSTER, GARAMOV_RECKONING_LEDGER, GARAMOV_NAME_DISAMBIGUATION } from "../game/garamov-second-founding-canon.js";
+import { CAMPAIGN_EVENT_TEMPLATES } from "../game/campaign-event-engine.js";
+import { VANE_GARAMOV_CHARACTER } from "../game/persistent-npc-memory.js";
 import { sampleEdgeCurve } from "../game/province-graph.js";
 import {
   WORLD_WIDTH,
@@ -53,13 +56,83 @@ const redThawCorpus = [
   read("game/ui/world-chronicle.js")
 ].join("\n");
 if (redThawCorpus.includes("King Orsovan") || redThawCorpus.includes("Orsovan") || redThawCorpus.includes("king_orsovan")) fail("Superseded Orsovan antagonist remains in the Red Thaw canon");
-if (!redThawCorpus.includes("unnamed former King of Garam") || !redThawCorpus.includes("predecessor of King Rovan III")) fail("Red Thaw must identify Rovan III's unnamed predecessor as the former King antagonist");
+if (!redThawCorpus.includes("Arveth II") || !redThawCorpus.includes("King Rovan III")) fail("Red Thaw must distinguish deposed King Arveth II from reigning King Rovan III");
 if (!redThawCorpus.includes("Frost-Ledger Closure") || !redThawCorpus.includes("Korvin Varga")) fail("Red Thaw's Korvin Varga / Frost-Ledger Closure narrative is missing");
 if (!redThawCorpus.includes("no registered entrance inside the surveyed Domain")) fail("Deep Reach must retain its no-registered-Domain-entrance constraint");
 if (!redThawCorpus.includes("King Rovan III") || !redThawCorpus.includes("Campaign Day 1")) fail("Rovan III's established royal title or campaign-opening chronology has been altered");
-pass("Age-25 Red Thaw predecessor identity, external Deep Reach operation and provisional force/casualty reconciliations are enforced");
+pass("Age-25 Arveth II Red Thaw, Second Compact, external Deep Reach operation and provisional force/casualty reconciliations are enforced");
+if (GARAMOV_SECOND_FOUNDING_TIMELINE.length !== 11) fail("Second Founding timeline must contain eleven binding historical events");
+const roderanExecutionRecord = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === "roderan_execution_elira_capture");
+const roderanExecutionText = [roderanExecutionRecord?.summary || "", ...(roderanExecutionRecord?.facts || [])].join(" ");
+if (!roderanExecutionText.includes("King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Roderan’s public execution") || !roderanExecutionText.includes("Frostgate Outer Hall") || !roderanExecutionText.includes("flagstones")) fail("Roderan’s age-15 execution must preserve the joint Arveth II / Bastian Harrow truce-flag betrayal at Frostgate Outer Hall");
+const eliraDeathRecord = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === "elira_death_in_custody");
+if (!eliraDeathRecord || !/remaining Arveth loyalists/.test(eliraDeathRecord.summary) || !/transfer ordered by Bastian Harrow/.test(eliraDeathRecord.summary) || !/resistance agents came close to locating her/.test(eliraDeathRecord.summary)) fail("Elira’s age-27 killing must preserve Harrow’s transfer order, the loyalist perpetrators and the approach of resistance agents");
+if (!GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Roderan’s public execution") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("unnamed Bitterglass Custody Warden") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("directly tied to Elira’s prison death at age 27") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("potential witness/target linking Harrow to the murder")) fail("Runtime AI context must preserve joint Roderan execution responsibility and the unnamed Warden’s plan-defined link to Elira’s prison death");
+const roderanExecutionDocuments = [read("ELDAR_GARAMOV_CANON.md"), read("docs/GARAMOV_SECOND_FOUNDING_CANON.md"), read("WORLD_ATLAS_SEVEN_EMPIRES.md"), read("game/chronicle-book.js")].join(" ");
+if (!/King Arveth II/.test(roderanExecutionDocuments) || !/Lord Marshal Bastian Harrow/.test(roderanExecutionDocuments) || !/jointly betrayed safe conduct under a truce flag/.test(roderanExecutionDocuments) || !/Frostgate Outer Hall/.test(roderanExecutionDocuments) || !/flagstones/i.test(roderanExecutionDocuments)) fail("Core canon, atlas and chronicle must preserve the joint Arveth II / Bastian Harrow truce-flag execution at Frostgate Outer Hall");
+const keepRecoveryRecord = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === "blackthorne_recovery");
+const aliyaFatherRescueRecord = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === "aliya_father_rescue");
+if (!keepRecoveryRecord || !/Othric Marrowe/.test(keepRecoveryRecord.facts.join(" ")) || !/Serad Veyl/.test(keepRecoveryRecord.facts.join(" ")) || !/inner bailey/.test(keepRecoveryRecord.facts.join(" ")) || !/lawfully executed(?: him)? under the First Compact/.test(keepRecoveryRecord.facts.join(" "))) fail("Age-20 Blackthorne occupation outcomes and lawful restoration sequence are incomplete");
+if (!aliyaFatherRescueRecord || aliyaFatherRescueRecord.age !== null || aliyaFatherRescueRecord.ageRange?.from !== 27 || aliyaFatherRescueRecord.ageRange?.to !== 29 || !/thirty-six-hour/.test(aliyaFatherRescueRecord.summary) || !/two existing Black Banner companies/.test(aliyaFatherRescueRecord.summary) || !/neither ransom nor political tribute/.test(aliyaFatherRescueRecord.summary)) fail("Aliya's father's rescue must preserve the 27–29 age range, two existing companies and no-ransom/no-tribute condition");
+if (GARAMOV_SECOND_FOUNDING_CANON.timeline.execution !== 15 || GARAMOV_SECOND_FOUNDING_CANON.timeline.frostgateRelief !== 18 || GARAMOV_SECOND_FOUNDING_CANON.timeline.blackthorneRecovery !== 20 || GARAMOV_SECOND_FOUNDING_CANON.timeline.blackBannerFounding !== 21 || GARAMOV_SECOND_FOUNDING_CANON.timeline.redThawAndSecondCompact !== 25 || GARAMOV_SECOND_FOUNDING_CANON.timeline.eliraDeath !== 27 || GARAMOV_SECOND_FOUNDING_CANON.timeline.campaignStart !== 32) fail("Second Founding chronology anchors are inconsistent");
+if (GARAMOV_SECOND_FOUNDING_CANON.eldar.age20 !== "Retook Blackthorne Keep and began de facto provisional administration as Provisional Warden.") fail("Eldar age-20 authority must be provisional and non-hereditary");
+const othricReckoning = GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.find(item => item.name === "Commander Othric Marrowe");
+const seradReckoning = GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.find(item => item.name === "Provost Serad Veyl");
+if (!/age 20/.test(othricReckoning?.status || "") || !/single combat/.test(othricReckoning?.status || "") || !/inner bailey/.test(othricReckoning?.status || "")) fail("Othric Marrowe's age-20 single-combat outcome is missing");
+if (!/age 20/.test(seradReckoning?.status || "") || !/captured alive/.test(seradReckoning?.status || "") || !/tried publicly/.test(seradReckoning?.status || "") || !/lawfully executed under the First Compact/.test(seradReckoning?.status || "")) fail("Serad Veyl's age-20 public trial and lawful execution are missing");
+if (!GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("two existing Banner companies") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("thirty-six-hour") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("neither ransom nor political tribute") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("unnamed Bitterglass Custody Warden") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("directly tied to Elira’s prison death at age 27") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("potential witness/target linking Harrow to the murder") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("specific acts, knowledge and testimony remain unresolved")) fail("Aliya rescue and the unnamed Warden’s plan-defined link to Elira’s prison death must reach runtime AI without inventing guilt or identity");
+if (!GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Roderan") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Field Names Ledger") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Second Garamov Compact")) fail("Second Founding AI context is incomplete");
+
+if (GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.roderanExecution !== 11 ||
+    GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.blackthorneRecovery !== 16 ||
+    GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.widowNotch !== 20 ||
+    GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.redThaw !== 21 ||
+    GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.eliraDeath !== 23 ||
+    GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.campaignStart !== 28) fail("Toğrul's six Second Founding age anchors are inconsistent");
+if (GARAMOV_RECKONING_LEDGER.totals.dead !== 3 || GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.length !== 3 ||
+    GARAMOV_RECKONING_LEDGER.totals.alive !== 2 || GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.length !== 2) fail("Cold, Absolute Dominance reckoning must remain exactly three dead and two alive in Rimegard");
+if (!GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.some(item => item.name === "King Arveth II") ||
+    !GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.some(item => item.name === "Lord Marshal Bastian Harrow") ||
+    !GARAMOV_RECKONING_LEDGER.aliveAtRimegardOnCampaignDay1.some(item => item.name === "The Bitterglass Custody Warden" && /concealed within Bastian Harrow’s Rimegard retinue/.test(item.status) && /directly tied to Elira’s prison death at age 27/.test(item.status) && /potential witness\/target linking Harrow to the murder/.test(item.status))) fail("Reckoning ledger identities, unnamed Warden’s direct link or Day-1 survivors are missing");
+if (!GARAMOV_RECKONING_LEDGER.rules.some(rule => rule.includes("Kingslayer")) ||
+    !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Kingslayer is hostile propaganda")) fail("Kingslayer must remain hostile propaganda, not an official identity");
+if (GARAMOV_NAME_DISAMBIGUATION.length !== 3 || !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Master Odran Voss" && item.second === "Lord Chancellor Odran Vaust") ||
+    !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Halric Sorne" && item.second === "Commander Halric Voss") ||
+    !GARAMOV_NAME_DISAMBIGUATION.some(item => item.first === "Korvin Varga" && item.second === "Master Corvin Steelwright")) fail("Required name-disambiguation ledger is incomplete");
+const eliraCustodyRecord = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === "elira_field_names_captivity");
+const eliraCustodyCorpus = [eliraCustodyRecord?.summary, ...(eliraCustodyRecord?.facts || []), GARAMOV_SECOND_FOUNDING_AI_CONTEXT].join(" ");
+if (!eliraCustodyCorpus.includes("Bitterglass House of Custody") || !eliraCustodyCorpus.includes("walled-off upper stone gallery") || !eliraCustodyCorpus.includes("Bitterglass Mine") || !eliraCustodyCorpus.includes("copies of erased Compact clauses") || !eliraCustodyCorpus.includes("not a separate settlement, map pin")) fail("Elira's Bitterglass custody geography and physical document-transfer chain must remain canonical without creating a mapped settlement or entrance");
+const requiredKeepRoster = [...GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, ...GARAMOV_DAY_ONE_PHASE_TWO_ROSTER];
+const keepRoster = CANON_SETTLEMENTS.find(item => item.id === "blackthorne_keep")?.presentCharacters || [];
+if (GARAMOV_DAY_ONE_PHASE_ONE_ROSTER.length !== 17 || GARAMOV_DAY_ONE_PHASE_TWO_ROSTER.length !== 23 ||
+    requiredKeepRoster.length !== 40 || new Set(requiredKeepRoster).size !== 40 ||
+    keepRoster.length !== 40 || new Set(keepRoster).size !== 40 ||
+    requiredKeepRoster.some(id => !keepRoster.includes(id)) || keepRoster.some(id => !requiredKeepRoster.includes(id))) fail("Day-1 Blackthorne Keep roster must be exactly 17 Phase 1 + 23 Phase 2 = 40 unique canonical people");
+const canonicalCharacterIds = new Set([...CANON_CHARACTERS.map(person => person.id), VANE_GARAMOV_CHARACTER.id, EVELYNE_MARCELL_STORYCARD_ONLY.id]);
+if (requiredKeepRoster.some(id => !canonicalCharacterIds.has(id))) fail("Day-1 Keep roster contains a non-canonical character record");
+if (keepRoster.includes("harlan_wycliffe") || keepRoster.includes("korvin_varga")) fail("Harlan Wycliffe and Korvin Varga must remain off the 40-person Keep roster");
+const harlanWycliffe = CANON_CHARACTERS.find(person => person.id === "harlan_wycliffe");
+const exchangeYard = GAZETTEER_LOCATIONS.find(location => location.id === "frostgate_outer_hall");
+if (harlanWycliffe?.locationId !== "frostgate_outer_hall" || !exchangeYard?.isOutsideBoundary || exchangeYard?.isDomainInterior) fail("Harlan Wycliffe must be stationed at the existing external Frostgate Exchange Yard");
+const locationBaselines = {
+  frostgate_outer_hall:[280,40], ironvein:[2900,90], grimwater:[2200,60],
+  pinefall:[920,20], wolfcross:[740,20], whitebarrow:[1080,25]
+};
+for (const [id,baseline] of Object.entries(locationBaselines)) {
+  const location = GAZETTEER_LOCATIONS.find(item => item.id === id);
+  if (!location || location.population !== baseline[0] || location.garrison !== baseline[1]) fail("Second Founding site population/garrison baseline changed: " + id);
+}
+if (GAZETTEER_LOCATIONS.some(item => item.id === "longdark" || item.id === "gatewatch")) fail("Longdark and Gatewatch are localities/watch landmarks, not additional settlements or map pins");
+const requiredLocationEventKeys = [
+  "garamov_ironvein_coldflame","garamov_grimwater_sluice","garamov_crowglass_smugglers_blaze",
+  "garamov_frostgate_embargo_gambit","garamov_whitebarrow_restitution_envoy"
+];
+if (requiredLocationEventKeys.some(key => !CAMPAIGN_EVENT_TEMPLATES.some(template => template.key === key))) fail("One or more of the five elevated Domain location dilemmas is missing from the live event engine");
+pass("Second Founding chronology, Toğrul ages, the 3/2 reckoning, name ledger, 40-person roster, external Harlan posting, unchanged location baselines and all five location dilemmas are enforced");
+
 
 const cards = STORY_CARDS;
+if (STORY_CARDS.length !== 10 || CANON_EXTENDED_STORY_CARD_COUNT !== 1015 || CANON_TOTAL_STORY_CARD_COUNT !== 1025) fail("Story Card architecture/counts must remain 10 Core + 1,015 Extended = 1,025 total");
 const eldar = (await import('../game/canon-data.js')).CANON_CHARACTERS.find(c => c.id === 'eldar_garamov');
 if (!eldar) fail('Missing canonical Eldar Garamov character');
 for (const [key, value] of Object.entries(ELDAR_PEAK_HUMAN_ATTRIBUTES)) if (eldar.attributes?.[key] !== value) fail(`Eldar peak-human attribute regression: ${key}`);
@@ -291,6 +364,26 @@ for (const gf of fs.readdirSync("game").filter(f => f.endsWith(".js"))) {
 const ext548 = JSON.parse(read("adventure-USN2mtkSgpdm-story-cards-548.json"));
 if (!Array.isArray(ext548) || ext548.length !== 1015) fail("Expected 1,015 extended Story Cards in adventure-USN2mtkSgpdm-story-cards-548.json; found " + ext548?.length);
 if (CANON_EXTENDED_STORY_CARD_COUNT !== 1015 || CANON_TOTAL_STORY_CARD_COUNT !== 1025) fail("Canonical Story Card count constants must be 1,015 extended and 1,025 total.");
+const secondFoundingEldarCard = ext548.find(card => card.keys === "Eldar Garamov — The Black Warrant, Grand Duke of Garamov");
+if (!secondFoundingEldarCard || !secondFoundingEldarCard.value?.includes("unnamed Bitterglass Custody Warden") || /Kellen Draust/.test(secondFoundingEldarCard.value)) fail("Eldar’s extended Story Card must preserve the unnamed Day-1 Bitterglass Custody Warden identity.");
+const eldarEpicRegister = read("docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md");
+const eldarChapterThree = read("manuscript/character-development/chapters/03-eldar-the-weight-of-the-black-stone.md");
+const eldarVoiceAgencyCard = ext548.find(card => card.keys === "Eldar Garamov — The Black Warrant, Grand Duke of Garamov — Voice, Agency and Scene Behaviour");
+if (!eldarVoiceAgencyCard) fail("Eldar's Voice, Agency and Scene Behaviour Story Card is missing.");
+const supersededFamilyHistory = [eldarEpicRegister, eldarChapterThree, eldarVoiceAgencyCard.value || ""].join("\n");
+const supersededFamilyHistoryPhrases = [
+  "Grand Duke Roderan Garamov",
+  "Roderan's final illness",
+  "winter illness/lung-fever",
+  "Roderan dies at 20",
+  "Elira's five-week final illness",
+  "Elira's final fever",
+  "Elira's final counsel",
+  "Duchess Elira's Final Fever",
+  "Elira's cause remains prolonged fever/lung sickness"
+];
+if (supersededFamilyHistoryPhrases.some(phrase => supersededFamilyHistory.includes(phrase))) fail("The epic register, Eldar Chapter III and roleplay Story Card must not restore superseded Roderan illness/ducal or Elira fever/bedside canon.");
+if (!/Roderan's execution/.test(eldarEpicRegister) || !/Elira's death in custody/.test(eldarEpicRegister) || !/The Keeper of the Field Names/.test(eldarEpicRegister) || !eldarChapterThree.includes("public execution at Frostgate Outer Hall") || !eldarChapterThree.includes("Bitterglass custody transfer ordered by Bastian Harrow") || !eldarVoiceAgencyCard.value.includes("final search for Elira at twenty-seven")) fail("Eldar's epic register, manuscript chronology and Voice/Agency Story Card must align with the Second Founding family history.");
 const deepReachInitial = createInitialDeepReachState();
 const deepReachCheck = validateDeepReachState(deepReachInitial);
 if (DEEP_REACH_LAYERS.length !== 5 || DEEP_REACH_LAYERS.reduce((sum, layer) => sum + layer.areaEquivalentKm2, 0) !== 91200) fail("Deep Reach must retain five strata totaling exactly 91,200 km² network-equivalent.");

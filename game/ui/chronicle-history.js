@@ -84,7 +84,7 @@ export function renderEntityChronicleHistoryHTML({
             const excerpt = String(card.excerpt || '').trim() || (paragraphs[0] ? paragraphs[0].slice(0, 220) : '');
             const sourceLabel = card.source === 'core_story_cards'
               ? 'Core Story Cards (10)'
-              : (card.source === 'extended_archive' ? 'Extended Archive (1,000)' : (card.source || 'Canonical Archive'));
+              : (card.source === 'extended_archive' ? 'Extended Archive (1,015)' : (card.source || 'Canonical Archive'));
             return `
               <article class="chronicle-archive-card">
                 <div class="chronicle-archive-card-head">

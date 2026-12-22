@@ -703,25 +703,43 @@ test('Phase 2.2B Section 6: Exhaustive audit of all 29 ordered 3-stage story arc
     const candsAfter = evaluateCampaignEventCandidates(rs);
     const reEligibleAfterCooldown = candsAfter.some(c => c.template?.key === rKey);
 
-    // Triggering a second occurrence must reuse the same stable cooldown key (no unbounded per-occurrence key growth)
+    // One-shot templates stay permanently locked; recurring templates can resolve another occurrence.
+    // Both policies must reuse the same bounded cooldown key without key proliferation.
     const cooldownKeyCountBefore = Object.keys(rs.eventEcosystem.cooldowns).length;
-    recordCampaignDilemmaResolution(rs, { ...eventObj, id: `campaign_${rKey}_second` }, built.choices[0].id, testDay + cooldownDays + 5);
+    const repeatedResolution = recordCampaignDilemmaResolution(
+      rs,
+      { ...eventObj, id: `campaign_${rKey}_second` },
+      built.choices[0].id,
+      testDay + cooldownDays + 5
+    );
     const cooldownKeyCountAfter = Object.keys(rs.eventEcosystem.cooldowns).length;
     assert.equal(cooldownKeyCountAfter, cooldownKeyCountBefore,
       `Repeated resolution of ${rKey} must reuse stable cooldown key without key proliferation`);
+    assert.equal(repeatedResolution, tpl.oneShot !== true,
+      tpl.oneShot === true
+        ? `One-shot template ${rKey} must reject a duplicate resolution`
+        : `Recurring template ${rKey} must accept its next occurrence after cooldown`);
 
     templateResults.push({
       templateKey: rKey,
       domain: tpl.domain,
       eligibleUnderStressFixture: true,
+      oneShot: tpl.oneShot === true,
       cooldownDays,
       stableCooldownKey,
       suppressedDuringCooldown,
       reEligibleAfterCooldown,
-      recorded: Boolean(res1)
+      recorded: Boolean(res1),
+      duplicateResolutionAccepted: repeatedResolution
     });
     assert.equal(suppressedDuringCooldown, true, `Template ${rKey} must be suppressed during cooldown`);
-    assert.equal(reEligibleAfterCooldown, true, `Template ${rKey} must become re-eligible after cooldown expiry`);
+    assert.equal(
+      reEligibleAfterCooldown,
+      tpl.oneShot !== true,
+      tpl.oneShot === true
+        ? `One-shot template ${rKey} must remain ineligible after cooldown expiry`
+        : `Recurring template ${rKey} must become re-eligible after cooldown expiry`
+    );
   }
 
   // Same-day idempotency + bounded history verification under sustained ticks
@@ -740,6 +758,8 @@ test('Phase 2.2B Section 6: Exhaustive audit of all 29 ordered 3-stage story arc
   experimentsEvidence.recurrenceAudit = {
     totalTemplatesRegistered: CAMPAIGN_EVENT_TEMPLATES.length,
     templatesExercised: templateResults.filter(t => t.eligibleUnderStressFixture).length,
+    oneShotTemplatesExercised: templateResults.filter(t => t.eligibleUnderStressFixture && t.oneShot).length,
+    recurringTemplatesExercised: templateResults.filter(t => t.eligibleUnderStressFixture && !t.oneShot).length,
     uniqueStableRecurrenceKeys: recurrenceKeysSeen.size,
     historyBoundCap: CAMPAIGN_EVENT_HISTORY_LIMIT,
     worldEventsBoundCap: CAMPAIGN_WORLD_EVENT_LIMIT,

@@ -62,6 +62,8 @@ test('low treasury dilemma is generated from live campaign values and resolves i
   assert.ok(event.choices.some(option => option.id === 'temporary_customs_levy'));
 
   assert.equal(recordCampaignDilemmaResolution(state, event, 'temporary_customs_levy', 201), true);
+  assert.equal(state.politics.storyFlags['second_founding:treasury_liquidity'], undefined,
+    'ordinary recurring dilemmas must not acquire permanent Second Founding locks');
   assert.equal(state.eventEcosystem.totals.dilemmasResolved, 1);
   assert.equal(state.eventEcosystem.history[0].status, 'resolved');
   assert.equal(state.eventEcosystem.cooldowns['dilemma:treasury_liquidity'], 321);
@@ -301,4 +303,127 @@ test('grain relief never creates imported stock without paying the live market p
   }
   assert.ok(scarcityEvent.choices.some(option => option.id === 'audit_local_distribution'));
   assert.ok(scarcityEvent.choices.some(option => option.id === 'audit_local_weighbills'));
+});
+
+
+test('the five Second Founding location dilemmas are live, state-backed and one-shot', () => {
+  const setups = [
+    ['garamov_ironvein_coldflame', state => {
+      state.livingRealm.settlementStates.ironvein = {id:'ironvein',name:'Ironvein',scarcityLevel:28,unrest:30,commercialActivity:100,tradeIntegrity:100};
+    }],
+    ['garamov_grimwater_sluice', state => {
+      state.livingRealm.settlementStates.grimwater = {id:'grimwater',name:'Grimwater',scarcityLevel:32,unrest:20};
+    }],
+    ['garamov_crowglass_smugglers_blaze', state => {
+      state.livingRealm.settlementStates.wolfcross = {id:'wolfcross',name:'Wolfcross',unrest:30,tradeIntegrity:80};
+    }],
+    ['garamov_frostgate_embargo_gambit', state => {
+      state.livingRealm.settlementStates.frostgate = {id:'frostgate',name:'Frostgate',scarcityLevel:20};
+      state.economy.marketHistory.goldmereGrainPrice = 30;
+      state.economy.treasurySM = 10000;
+    }],
+    ['garamov_whitebarrow_restitution_envoy', state => {
+      state.livingRealm.settlementStates.whitebarrow = {id:'whitebarrow',name:'Whitebarrow',unrest:40,scarcityLevel:28};
+      state.meta.totalDaysElapsed = 20;
+    }]
+  ];
+  for (const [key, configure] of setups) {
+    const state = makeCampaignState();
+    configure(state);
+    const template = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === key);
+    assert.ok(template, key + ' must exist in the live event engine');
+    assert.equal(template.oneShot, true, key + ' must declare its permanent one-shot lifecycle');
+    const facts = template.inspect(state);
+    assert.ok(facts, key + ' must trigger from its authored live condition');
+    const event = template.build(state, facts);
+    assert.equal(event.choices.length, 2, key + ' must expose a real player decision');
+    assert.ok(event.choices.every(option => option.effects && Object.keys(option.effects).length > 0), key + ' choices must mutate authoritative state');
+    assert.equal(recordCampaignDilemmaResolution(state, {...event,campaignEngine:true,recurrenceKey:key,id:'test_'+key}, event.choices[0].id, state.meta.totalDaysElapsed+1), true);
+    assert.equal(state.politics.storyFlags['second_founding:' + key], true, key + ' must persist a stable story-flag lock');
+    assert.equal(
+      recordCampaignDilemmaResolution(state, {...event,campaignEngine:true,recurrenceKey:key,id:'test_'+key}, event.choices[0].id, state.meta.totalDaysElapsed+2),
+      false,
+      key + ' must reject duplicate resolution after its permanent lock is set'
+    );
+    state.eventEcosystem.history = [];
+    assert.equal(
+      evaluateCampaignEventCandidates(state).some(candidate => candidate.template.key === key),
+      false,
+      key + ' must not be selected again after its permanent lock survives bounded-history pruning'
+    );
+  }
+});
+
+test('Frostgate Outer Hall responds to Rimegard diplomatic pressure, not Garam war exhaustion', () => {
+  const state = makeCampaignState();
+  state.livingRealm.settlementStates.frostgate = {id:'frostgate',name:'Frostgate'};
+  state.economy.marketHistory.goldmereGrainPrice = 18;
+  state.livingRealm.polityPolitics.garam = {warExhaustion:90};
+  state.livingRealm.directedRelationships = {
+    rovan_to_eldar: {fromId:'rovan_iii',toId:'eldar_garamov',trust:46,rivalry:64}
+  };
+  const template = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === 'garamov_frostgate_embargo_gambit');
+  assert.ok(template);
+  assert.equal(template.inspect(state), null,
+    'high Garam war exhaustion alone is not Rimegard pressure; the baseline compact relationship is below the trigger threshold');
+
+  state.livingRealm.directedRelationships.rovan_to_eldar.rivalry = 70;
+  assert.equal(template.inspect(state).rimegardPressure, true,
+    'Rovan’s directed rivalry crossing the threshold must trigger the Outer Hall dilemma');
+
+  state.livingRealm.directedRelationships.rovan_to_eldar.rivalry = 64;
+  state.livingRealm.diplomaticPacts = [{
+    id:'pact_test_rimegard_embargo',
+    status:'active',
+    type:'trade_embargo',
+    parties:['gar','garamov_domain']
+  }];
+  assert.equal(template.inspect(state).rimegardPressure, true,
+    'an active Rimegard trade embargo must trigger the Outer Hall dilemma');
+});
+
+test('Ironvein timber shoring is not offered as a free project when the treasury is short', () => {
+  const state = makeCampaignState();
+  state.economy.treasurySM = 120;
+  state.livingRealm.settlementStates.ironvein = {
+    id:'ironvein',name:'Ironvein',scarcityLevel:30,unrest:28,
+    commercialActivity:100,tradeIntegrity:70,garrisonReadiness:80
+  };
+  const template = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === 'garamov_ironvein_coldflame');
+  const event = template.build(state, template.inspect(state));
+  const deferral = event.choices.find(option => option.id === 'defer_timber_shoring');
+  assert.ok(deferral, 'an underfunded treasury must be offered a responsible deferral');
+  assert.equal(deferral.domainLocationProject, undefined, 'an unfunded choice cannot create the sixty-day work order');
+  assert.equal(deferral.effects.treasurySM, undefined, 'the deferral must not create or spend silver');
+  assert.equal(event.choices.some(option => option.id === 'enforce_timber_shoring'), false,
+    'the funded shoring option must not be offered below its 260-SM cost');
+});
+
+test('Ironvein timber shoring creates a persistent sixty-day project and completes exactly once', () => {
+  const state = makeCampaignState();
+  state.meta.totalDaysElapsed = 200;
+  state.livingRealm.settlementStates.ironvein = {
+    id:'ironvein',name:'Ironvein',scarcityLevel:30,unrest:28,
+    commercialActivity:100,tradeIntegrity:70,garrisonReadiness:80
+  };
+  const template = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === 'garamov_ironvein_coldflame');
+  const event = template.build(state, template.inspect(state));
+  const shoring = event.choices.find(option => option.id === 'enforce_timber_shoring');
+  assert.ok(shoring?.domainLocationProject);
+  assert.equal(shoring.domainLocationProject.durationDays,60);
+  state.livingRealm.settlementStates.ironvein.commercialActivity -= 12;
+  assert.equal(recordCampaignDilemmaResolution(state,{...event,campaignEngine:true,recurrenceKey:template.key,id:'test_ironvein'},shoring.id,201),true);
+  assert.equal(state.eventEcosystem.locationProjects[0].status,'active');
+  state.meta.totalDaysElapsed = 259;
+  tickCampaignWorldEvents(state);
+  assert.equal(state.livingRealm.settlementStates.ironvein.commercialActivity,88,'the reduced output must remain through day 260');
+  assert.equal(state.eventEcosystem.locationProjects[0].status,'active');
+  state.meta.totalDaysElapsed = 260;
+  tickCampaignWorldEvents(state);
+  assert.equal(state.livingRealm.settlementStates.ironvein.commercialActivity,100,'output returns on day 261');
+  assert.equal(state.livingRealm.settlementStates.ironvein.tradeIntegrity,74);
+  assert.equal(state.livingRealm.settlementStates.ironvein.garrisonReadiness,83);
+  assert.equal(state.eventEcosystem.locationProjects[0].status,'completed');
+  tickCampaignWorldEvents(state);
+  assert.equal(state.livingRealm.settlementStates.ironvein.commercialActivity,100,'completed project cannot apply twice');
 });

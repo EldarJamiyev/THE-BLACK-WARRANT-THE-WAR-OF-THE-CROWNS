@@ -266,9 +266,9 @@ His size made him conspicuous. It did not make him more important than the peopl
 
 ## VI. The winter in which Roderan did not return
 
-Roderan died when Eldar was twenty. Toğrul was sixteen.
+Roderan was publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was fifteen. Toğrul was eleven.
 
-The northern outpost inspection had been part of the responsibilities Roderan carried as Duke. He had gone to examine the condition of the outpost and the obligations attached to it. The winter illness and lung-fever that followed took him. There was no hidden hand in the account Toğrul knew. There was no evidence that allowed him to replace the established cause with a more satisfying enemy.
+Roderan had risen from common birth to Lord Marshal of the Frost-Vanguard; he was not a duke. King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Roderan’s public execution at Frostgate Outer Hall after he refused punitive orders against mountain households and continued to defend unpaid veterans. Toğrul was eleven when his father was executed. At the same time, Arveth’s custody command seized Elira as a hostage. The family’s grief began with a public act of Crown violence, not an illness at a northern outpost.
 
 When the news became certain, the household seemed to change its pace.
 
@@ -302,7 +302,7 @@ That did not mean he could always meet them.
 
 ## VII. The first duty that was not a throne
 
-After Roderan's death, Toğrul found it difficult to accept that he had no public office to inherit.
+After Roderan’s execution, Toğrul found it difficult to accept that he had no public office to inherit.
 
 He did not want the throne. He did not want to govern the Domain. Still, he had grown up inside a household where duty was visible, and he wanted a place in the new arrangement that would make his usefulness undeniable.
 
@@ -328,35 +328,19 @@ He did not become a healer. He did not become a strategist. He learned useful sk
 
 The work was less satisfying than imagining a heroic intervention. It was also more likely to help someone.
 
-## VIII. Elira's last season
+## VIII. Elira's death in custody
 
-Elira died when Eldar was twenty-seven. Toğrul was twenty-three.
+Elira was taken into the Bitterglass custody network when Eldar was fifteen. The surviving record does not give Toğrul a reliable route by which to follow her movements, and he did not witness the custody transfers. He knew that she was being held beyond the family's reach; he did not know every place to which she was moved or the details of the records she preserved.
 
-Her prolonged fever and lung sickness had been part of the household's life for long enough that everyone had to adjust around it. Care required attendance, medicine, observation and the work of people who understood what the infirmary could provide. None of that gave Toğrul a way to command the illness to leave.
+Elira was killed by remaining Arveth loyalists during a Bitterglass transfer ordered by Lord Marshal Bastian Harrow when Eldar was twenty-seven. Toğrul was twenty-three. This was a killing in custody, not a prolonged household illness, fever or lung sickness. No bedside vigil, final conversation, physician's account, exact transfer site, precise day, witness list or body-recovery detail is established. He learned the fact through the evidence that reached the family; he could not fill the gaps by imagining that he had been present.
 
-He found that limitation intolerable.
+The knowledge did not give him a person he could confront in the room. Harrow had ordered the transfer, but the surviving record did not give Toğrul every participant or every movement in the custody chain. He could be angry without turning uncertainty into a list of invented perpetrators. The distinction was difficult and necessary.
 
-He had spent years making his body useful. He could lift, carry, guard, move through difficult ground and fight. His mother needed care that did not yield to force. He could sit near her. He could follow the instructions of the people responsible for her care. He could help when asked. He could not make the fever end.
+Elira's Field Names Ledger survived only in fragments. Toğrul understood that his mother had kept names and records while held by the Crown's custody apparatus, but the archive remained incomplete and required corroboration. The fragments did not make him a keeper of the Register, nor did grief give him authority to decide what the evidence proved.
 
-On one occasion, he asked whether there was something else he could do.
+## IX. The work after the confirmation
 
-The answer was that the work already being done should continue. He did not like the simplicity of it. He wanted a task that would make his effort visible.
-
-Elira spoke to him when she had strength. She did not ask him to become less fierce merely to comfort her. She asked him to remember that people were not problems to be subdued. He thought he already knew that. He understood later that knowing a sentence and living by it were different things.
-
-He sat with her and tried not to fill the room with questions. Sometimes she was tired. Sometimes she wanted to speak. He learned to recognise the difference without demanding that she explain it every time.
-
-When she died, the silence was different from the one after Roderan. Toğrul had been older. He had more control over his movement and his speech. That did not make the loss easier to carry.
-
-Eldar's grief was visible in the responsibilities that remained. Serella's grief moved through memory and the work of keeping the family's history. Toğrul's grief sometimes appeared as an urge to remain close to the rooms where his mother had been. At other times it came out as impatience with matters that were not important.
-
-He did not blame an enemy. He did not invent a cause. He knew the illness that had taken her. There was no hidden fact available to him.
-
-He had to learn that grief could remain without becoming an instruction.
-
-## IX. The day after the last vigil
-
-The household did not stop functioning after Elira's death.
+The household did not stop functioning after the confirmation that Elira had been killed in custody.
 
 The servants still prepared food. The infirmary still had work. Letters and requests still arrived. People who depended on the House still required answers. Toğrul resented the ordinary sounds at first. He wanted the world to acknowledge that the family had lost someone irreplaceable.
 
@@ -965,4 +949,4 @@ The dedicated companion [The Man Beyond the Black Thorn](../expanded-journeys/36
 
 ## Continuity note
 
-This chapter expands Toğrul’s childhood, training, family losses, equipment discipline, household role, chosen brotherhood with Kael and pre-campaign mindset within the established biography and binding canon. Its Widow’s Notch, Greybridge, High Beacon, Blackfang Ridge, Frostgate switchback, Rill Ford, Widow’s Wall, march and parley references follow the canonical pair-history register; established casualty totals, offices, troop accounting, exact-date boundaries and unresolved opponent identities remain unchanged. Roderan’s death remains the established winter illness/lung-fever after the northern outpost inspection; Elira’s death remains the established prolonged fever and lung sickness. Toğrul is sixteen when Eldar is twenty and twenty-three when Eldar is twenty-seven. His directed loyalty to Eldar remains 100/100; this does not imply identical loyalty or relationship scores toward other people. His role remains outside the Black Banner and the 700 permanent Domain-security personnel. All Campaign Day 1 knowledge remains limited to what has physically reached Blackthorne Keep.
+This chapter expands Toğrul’s childhood, training, family losses, equipment discipline, household role, chosen brotherhood with Kael and pre-campaign mindset within the established biography and binding canon. Its Widow’s Notch, Greybridge, High Beacon, Blackfang Ridge, Frostgate switchback, Rill Ford, Widow’s Wall, march and parley references follow the canonical pair-history register; established casualty totals, offices, troop accounting, exact-date boundaries and unresolved opponent identities remain unchanged. Roderan was publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was fifteen; Elira was seized as a hostage and later killed by remaining Arveth loyalists during a Bitterglass transfer when Eldar was twenty-seven. Toğrul was eleven at Roderan’s execution, sixteen when Eldar recovered Blackthorne Keep at twenty, and twenty-three when Elira was killed. His directed loyalty to Eldar remains 100/100; this does not imply identical loyalty or relationship scores toward other people. His role remains outside the Black Banner and the 700 permanent Domain-security personnel. All Campaign Day 1 knowledge remains limited to what has physically reached Blackthorne Keep.

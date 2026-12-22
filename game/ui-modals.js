@@ -699,7 +699,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
       <div class="parley-mobile-tabs" role="tablist" aria-label="Parley panes">
         <button type="button" class="cmd-btn ${mobileParleyTab === 'chat' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="chat">Dialogue</button>
         <button type="button" class="cmd-btn ${mobileParleyTab === 'dossier' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="dossier">7-Axis Dossier</button>
-        <button type="button" class="cmd-btn ${mobileParleyTab === 'evidence' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="evidence">1,010 Evidence (${attachedIds.length})</button>
+        <button type="button" class="cmd-btn ${mobileParleyTab === 'evidence' ? 'gold' : ''}" data-action="parley-mobile-tab" data-tab="evidence">1,025 Evidence (${attachedIds.length})</button>
       </div>
       <aside class="dialogue-col-left">
         <div class="dialogue-portrait-frame">
@@ -1075,7 +1075,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
         <small style="color:var(--ink-muted);font-size:11px;margin-bottom:4px">Present records directly or attach to your next free-form question.</small>
         ${extendedCards.length ? `
           <div style="margin-bottom:6px">
-            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-bright);margin-bottom:4px">Matched 1,000-Archive Dossiers (${extendedCards.length})</span>
+            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-bright);margin-bottom:4px">Matched Extended-Archive Dossiers (${extendedCards.length})</span>
             ${extendedCards.slice(0, 4).map(ext => `
               <div class="vellum-inlay" style="margin-bottom:5px;padding:6px 8px">
                 <strong style="display:block;font-size:11px;color:#231b13">${esc(ext.title)}</strong>
