@@ -160,7 +160,12 @@ test('Phase 3.1: All 29 recurring CAMPAIGN_EVENT_TEMPLATES trigger cleanly on ta
   probe('garamov_ironvein_coldflame', s => { s.livingRealm.settlementStates.ironvein.scarcityLevel = 32; });
   probe('garamov_grimwater_sluice', s => { s.livingRealm.settlementStates.grimwater.scarcityLevel = 35; });
   probe('garamov_crowglass_smugglers_blaze', s => { s.livingRealm.settlementStates.wolfcross.unrest = 28; });
-  probe('garamov_frostgate_embargo_gambit', s => { s.livingRealm.polityPolitics.garam.warExhaustion = 25; });
+  probe('garamov_frostgate_embargo_gambit', s => {
+    s.livingRealm.directedRelationships = {
+      ...(s.livingRealm.directedRelationships || {}),
+      rovan_to_eldar: {fromId:'rovan_iii',toId:'eldar_garamov',trust:46,rivalry:70}
+    };
+  });
   probe('garamov_whitebarrow_restitution_envoy', s => { s.livingRealm.settlementStates.whitebarrow.unrest = 25; });
   assert.equal(triggered.size, 29, `Expected all 29 templates triggered, got ${triggered.size}`);
   const simLive = new GameSimulation({ seed: 3115 });
