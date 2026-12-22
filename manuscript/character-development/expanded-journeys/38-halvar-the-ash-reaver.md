@@ -1,0 +1,74 @@
+# Halvar Garamov — The Ash-Reaver
+## A companion journey beyond the closed frontier
+
+**Status:** Campaign-contingent character companion; does not alter the pre-war novel’s endpoint.  
+**Viewpoint:** Halvar and Eldar, used in separate scenes; never imply simultaneous knowledge.  
+**Placement:** Halvar’s history spans Eldar ages 11–32. Campaign scenes begin after Day 1 and require the player to receive a credible message from Outer Garam.  
+**Location boundary:** Wolfhaven, Rimegard and the existing Outer Garam roads. Halvar does not enter the surveyed Garamov Domain without Eldar’s express writ.
+
+### I. The boy who learned the wind
+
+When Eldar was eleven, Halvar was thirty-three and still wore the Frost-Vanguard’s weather-dark scout cloak. He did not teach the boy to shoot at a painted circle or to name every pass on a clean map. He took him to the lee of a ridge where the wind had scoured the snow down to stone, pointed at three nearly invisible lines and asked which belonged to a man, which to a laden pony and which had been made by yesterday’s drift.
+
+Eldar answered too quickly. Halvar made him wait until the light changed.
+
+Roderan found them after the lesson. He asked whether Halvar had shown the boy how to read a trail. Halvar said he had shown him how to admit when he could not.
+
+Roderan approved. He did not mistake fieldcraft for judgement, or a useful lesson for a claim over the child’s future. Vane’s two lessons in historical source and revision remained distinct. Halvar taught no law, no succession and no command authority.
+
+### II. Frostgate
+
+At thirty-seven, Halvar stood outside the execution ground when Arveth II and Bastian Harrow broke safe conduct and ordered Roderan’s public death. He fought toward the flagstones, cut through two pikemen and received the hooked-halberd wound that opened his left brow and cheek. He did not reach his brother.
+
+Elira was seized. The children escaped into the mountain resistance. Halvar’s first failure was not a lack of violence. It was that violence could not undo what had been done in front of him.
+
+Weeks later, while he was away scouting the northern supply trails, Harrow’s punitive detachment destroyed the homestead. Ragna, Tovin and Eydis died inside. Halvar returned after the roof had fallen and worked through the smoking ruin until cold and smoke made his hands useless. He never again trusted a house simply because it had a door, or a truce because it had a flag.
+
+The story does not linger over the deaths. It stays with what Halvar can identify: a small wooden cup, a hinge he had promised to mend, the place where the children’s height marks stopped, and the official seal left at the gate. These objects are not evidence of every perpetrator’s identity. They are what he could carry away.
+
+### III. Victories that closed roads
+
+Halvar’s first operations against Arveth’s administration were effective. The Dead-Pine payroll column was taken. The magistrate network lost records and armed retainers. The Black-Rill supply column was broken. Yet each success made the next negotiation harder. Men who had once considered abandoning Arveth’s service began to fear what would happen if they surrendered to Halvar.
+
+After the Bitterglass failure, five of his companions were buried beyond the road. The others wanted to withdraw. Halvar wanted another attempt. For the first time, they refused him until he could explain how a second failure would not leave them all in the sluice water.
+
+He had no answer. They withdrew.
+
+This was the beginning of the Unpardoned’s discipline: the band would not confuse Halvar’s grief with an order that everyone must die.
+
+### IV. The report that is not a confession
+
+On Campaign Day 1, Halvar is not drunk in a ditch or raging at the sky. He is awake before first light, checking the wind, the condition of the horses and the watch changes visible from the outer road. His cough breaks once. He waits until it passes before speaking.
+
+The first message he sends toward Frostgate Outer Hall is narrow. It contains a dated observation about movement connected to Harrow’s household, not a claim to know the unnamed Bitterglass Warden’s identity or location. It does not reveal the outcome of the succession crisis. It has no authority to enter the Domain.
+
+If Eldar receives it, he may accept the report, require corroboration or decline contact. Each choice changes the relationship. Halvar cannot force a meeting by appearing at the gates.
+
+### V. The Outer Hall
+
+If the player authorizes a meeting, the two men meet at Frostgate Outer Hall, outside the closed frontier. Halvar does not cross the boundary. Eldar does not pretend the location is a private room of Blackthorne Keep.
+
+Halvar expects anger. Eldar asks for the source of the report, the date it was observed and what would disprove it. Halvar gives the answers he has and marks the gap he cannot fill.
+
+Then Eldar asks about Ragna, Tovin and Eydis.
+
+Halvar looks toward the road rather than the keep. He says their names. He does not ask Eldar to avenge them. That request would be another attempt to make the living carry the dead.
+
+Eldar does not pardon the crimes Halvar committed in their name. He does not deny the grief. The conversation ends without reconciliation, but it does not end in violence.
+
+### VI. The unspoken ledger
+
+Halvar believes the Sewn-Manifest Courier made Harrow more cautious and may have helped close the path to Elira. He cannot prove that his action caused her deeper concealment or her later death. Eldar refuses to turn guilt into evidence. Neither man is permitted to use uncertainty as a weapon against the other.
+
+The story’s unresolved question is whether Halvar can accept a lawful process that may leave Harrow alive for longer than he can bear. The player’s choices determine whether he becomes a source, a reluctant ally, a continuing independent actor or a danger to the Domain’s peace.
+
+### Continuity checklist
+
+- Roderan’s execution remains at Eldar age fifteen, under Arveth II and Harrow’s joint order.
+- The Ashen Hearth is a separate Outer Garam family massacre under Arveth-era authority; Rovan III is not implicated.
+- Elira’s seizure and age-27 death in Bitterglass remain unchanged.
+- Halvar does not kill Harrow or the unnamed Warden before Campaign Day 1.
+- The five-person Rimegard reckoning remains exactly three dead and two alive.
+- Halvar’s party has fifteen active members on Day 1, outside every official military establishment.
+- Eldar’s twelve-year de facto restoration and seven-year formal recognition remain unchanged.
+- Every message, location, injury, relationship change and NPC belief is time-stamped and evidence-bounded.
