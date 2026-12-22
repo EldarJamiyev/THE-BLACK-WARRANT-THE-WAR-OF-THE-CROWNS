@@ -13,6 +13,14 @@ import { getBlackfrostPhenomena } from './blackfrost-system.js';
 export const CAMPAIGN_EVENT_HISTORY_LIMIT = 240;
 export const CAMPAIGN_WORLD_EVENT_LIMIT = 240;
 
+const SECOND_FOUNDING_LOCATION_EVENT_KEYS = new Set([
+  'garamov_ironvein_coldflame',
+  'garamov_grimwater_sluice',
+  'garamov_crowglass_smugglers_blaze',
+  'garamov_frostgate_embargo_gambit',
+  'garamov_whitebarrow_restitution_envoy'
+]);
+
 const clamp = (value, min, max) => Math.max(min, Math.min(max, Number(value) || 0));
 const EVALUATION_CACHE = new WeakMap();
 function memoized(state, key, compute) {
@@ -1038,9 +1046,9 @@ export function evaluateCampaignEventCandidates(state) {
   }
 
   for (const template of CAMPAIGN_EVENT_TEMPLATES) {
-    // Second Founding location dilemmas are permanent, one-shot decisions.
-    // Their stable story flags outlive the bounded event history and cooldown window.
-    if (storyFlags['second_founding:' + template.key] === true) continue;
+    // Only the five authored Second Founding location decisions are one-shot.
+    // Their stable flags outlive the bounded event history and cooldown window.
+    if (SECOND_FOUNDING_LOCATION_EVENT_KEYS.has(template.key) && storyFlags['second_founding:' + template.key] === true) continue;
     const cooldownKey = 'dilemma:' + template.key;
     if (isOnCooldown(ecosystem, cooldownKey, day)) continue;
     const facts = template.inspect(state);
@@ -1110,7 +1118,7 @@ export function recordCampaignDilemmaResolution(state, event, choiceId, resolved
   const selectedChoice = (event.choices || []).find(item => item?.id === choiceId);
   if (!selectedChoice) return false;
 
-  if (state && typeof state === 'object') {
+  if (SECOND_FOUNDING_LOCATION_EVENT_KEYS.has(template.key) && state && typeof state === 'object') {
     if (!state.politics || typeof state.politics !== 'object') state.politics = {};
     if (!state.politics.storyFlags || typeof state.politics.storyFlags !== 'object') state.politics.storyFlags = {};
     state.politics.storyFlags['second_founding:' + template.key] = true;
