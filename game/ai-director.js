@@ -28,6 +28,7 @@ import {
   initiateOverlandSiege,
   ratifyPeaceSettlement
 } from './territorial-engine.js';
+import { HALVAR_UNPARDONED_PARTY } from './halvar-garamov-canon.js';
 import {
   createInitialMartialRegisterCourierParties,
   createMartialRegisterDomainRelayCouriers,
@@ -177,7 +178,9 @@ export function createInitialAutonomousParties(graph, martialRegisterState = nul
       startNodeId: 'elyrath_ruins',
       targetNodeId: 'tiravel',
       loopTargets: ['elyrath_ruins', 'tiravel', 'hollow_crown_citadel']
-    })
+    }),
+    // Halvar's independent fifteen-person scout party: remains on existing Outer Garam nodes only.
+    mkParty(HALVAR_UNPARDONED_PARTY)
   ];
   return [
     ...parties,
