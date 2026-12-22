@@ -366,5 +366,6 @@ test('Bitterglass Custody Warden remains subordinate, linked to Elira’s final 
   assert.match(warden.status, /concealed within Bastian Harrow’s Rimegard retinue/);
   assert.match(warden.status, /subordinate former warden/);
   assert.match(warden.status, /Elira’s final custody transfer/);
+  assert.match(warden.status, /concrete witness\/target linking Harrow to Elira’s death/);
   assert.doesNotMatch(warden.status, /commander|command authority/i, 'Harrow remains the command figure');
 });

@@ -72,7 +72,7 @@ const othricReckoning = GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.find(item =>
 const seradReckoning = GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.find(item => item.name === "Provost Serad Veyl");
 if (!/age 20/.test(othricReckoning?.status || "") || !/single combat/.test(othricReckoning?.status || "") || !/inner bailey/.test(othricReckoning?.status || "")) fail("Othric Marrowe's age-20 single-combat outcome is missing");
 if (!/age 20/.test(seradReckoning?.status || "") || !/captured alive/.test(seradReckoning?.status || "") || !/tried publicly/.test(seradReckoning?.status || "") || !/lawfully executed under the First Compact/.test(seradReckoning?.status || "")) fail("Serad Veyl's age-20 public trial and lawful execution are missing");
-if (!GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("two existing Banner companies") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("thirty-six-hour") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("neither ransom nor political tribute")) fail("The later Aliya-family rescue must reach runtime AI context without fixing unresolved identity or meeting details");
+if (!GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("two existing Banner companies") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("concrete witness/target linking Harrow to her death")) fail("The Aliya-family rescue and Bitterglass witness context must reach runtime AI without disclosing hidden information improperly");
 if (!GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Roderan") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Field Names Ledger") || !GARAMOV_SECOND_FOUNDING_AI_CONTEXT.includes("Second Garamov Compact")) fail("Second Founding AI context is incomplete");
 
 if (GARAMOV_SECOND_FOUNDING_CANON.togrulAges?.roderanExecution !== 11 ||
