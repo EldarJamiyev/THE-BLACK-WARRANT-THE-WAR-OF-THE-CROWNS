@@ -163,7 +163,7 @@ export function buildFamilyTreeModel(simOrState) {
       alive: true,
       ageLabel: 'Age 54 · Campaign Day 1',
       roleTag: 'Independent External Relative',
-      art: null,
+      art: ART_ASSETS.characters.halvarGaramov,
       monogram: 'HG',
       polityId: 'garam',
       claim: classifyClaimLegitimacy(0, 'no_automatic_claim'),
