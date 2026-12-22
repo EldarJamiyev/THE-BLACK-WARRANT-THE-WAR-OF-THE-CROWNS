@@ -121,7 +121,7 @@ export const GAZETTEER_LOCATIONS = [
     ],
     "infrastructure": "Frostgate Outer Hall, External Exchange Yard, Compact Ledger and Flagstone Stain (OUTSIDE surveyed boundary)",
     "canonStatus": "CANON-NEW",
-    "description": "Frostgate Outer Hall — The Uncrossed Threshold. This existing crossing node remains outside the surveyed Domain: envoys, Rimegard clerks and merchants conduct business here without entering. The flagstone where King Arveth II violated the truce and executed Frost Marshal Roderan is retained, edged with white quartz as the Flagstone Stain. Harlan Wycliffe is stationed here off-roster, auditing military grain, fodder and iron consignments separately from civil trade. The Outer Hall is not a Domain entrance, garrison expansion or new settlement."
+    "description": "Frostgate Outer Hall — The Uncrossed Threshold. This existing crossing node remains outside the surveyed Domain: envoys, Rimegard clerks and merchants conduct business here without entering. The flagstone where King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Frost Marshal Roderan’s public execution is retained, edged with white quartz as the Flagstone Stain. Harlan Wycliffe is stationed here off-roster, auditing military grain, fodder and iron consignments separately from civil trade. The Outer Hall is not a Domain entrance, garrison expansion or new settlement."
   },
   {
     "id": "ironvein",
