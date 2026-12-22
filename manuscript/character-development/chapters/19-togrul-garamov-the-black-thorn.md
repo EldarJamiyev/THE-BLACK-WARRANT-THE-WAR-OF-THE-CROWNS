@@ -328,35 +328,19 @@ He did not become a healer. He did not become a strategist. He learned useful sk
 
 The work was less satisfying than imagining a heroic intervention. It was also more likely to help someone.
 
-## VIII. Elira's last season
+## VIII. Elira's death in custody
 
-Elira died when Eldar was twenty-seven. Toğrul was twenty-three.
+Elira was taken into the Bitterglass custody network when Eldar was fifteen. The surviving record does not give Toğrul a reliable route by which to follow her movements, and he did not witness the custody transfers. He knew that she was being held beyond the family's reach; he did not know every place to which she was moved or the details of the records she preserved.
 
-Her prolonged fever and lung sickness had been part of the household's life for long enough that everyone had to adjust around it. Care required attendance, medicine, observation and the work of people who understood what the infirmary could provide. None of that gave Toğrul a way to command the illness to leave.
+Elira was killed by remaining Arveth loyalists during a Bitterglass transfer ordered by Lord Marshal Bastian Harrow when Eldar was twenty-seven. Toğrul was twenty-three. This was a killing in custody, not a prolonged household illness, fever or lung sickness. No bedside vigil, final conversation, physician's account, exact transfer site, precise day, witness list or body-recovery detail is established. He learned the fact through the evidence that reached the family; he could not fill the gaps by imagining that he had been present.
 
-He found that limitation intolerable.
+The knowledge did not give him a person he could confront in the room. Harrow had ordered the transfer, but the surviving record did not give Toğrul every participant or every movement in the custody chain. He could be angry without turning uncertainty into a list of invented perpetrators. The distinction was difficult and necessary.
 
-He had spent years making his body useful. He could lift, carry, guard, move through difficult ground and fight. His mother needed care that did not yield to force. He could sit near her. He could follow the instructions of the people responsible for her care. He could help when asked. He could not make the fever end.
+Elira's Field Names Ledger survived only in fragments. Toğrul understood that his mother had kept names and records while held by the Crown's custody apparatus, but the archive remained incomplete and required corroboration. The fragments did not make him a keeper of the Register, nor did grief give him authority to decide what the evidence proved.
 
-On one occasion, he asked whether there was something else he could do.
+## IX. The work after the confirmation
 
-The answer was that the work already being done should continue. He did not like the simplicity of it. He wanted a task that would make his effort visible.
-
-Elira spoke to him when she had strength. She did not ask him to become less fierce merely to comfort her. She asked him to remember that people were not problems to be subdued. He thought he already knew that. He understood later that knowing a sentence and living by it were different things.
-
-He sat with her and tried not to fill the room with questions. Sometimes she was tired. Sometimes she wanted to speak. He learned to recognise the difference without demanding that she explain it every time.
-
-When remaining Arveth loyalists killed Elira during a Bitterglass transfer at Eldar’s age twenty-seven, Toğrul was twenty-three. The silence after her death was different from the shock of Roderan’s execution: Toğrul was an adult, but adulthood did not make the loss easier to carry.
-
-Eldar's grief was visible in the responsibilities that remained. Serella's grief moved through memory and the work of keeping the family's history. Toğrul's grief sometimes appeared as an urge to remain close to the rooms where his mother had been. At other times it came out as impatience with matters that were not important.
-
-He did not blame an enemy. He did not invent a cause. He knew the illness that had taken her. There was no hidden fact available to him.
-
-He had to learn that grief could remain without becoming an instruction.
-
-## IX. The day after the last vigil
-
-The household did not stop functioning after Elira's death.
+The household did not stop functioning after the confirmation that Elira had been killed in custody.
 
 The servants still prepared food. The infirmary still had work. Letters and requests still arrived. People who depended on the House still required answers. Toğrul resented the ordinary sounds at first. He wanted the world to acknowledge that the family had lost someone irreplaceable.
 
