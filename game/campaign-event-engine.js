@@ -1282,8 +1282,7 @@ const INCIDENT_RULES = Object.freeze([
     text(facts) {
       return 'The mint ledger closes the day with ' + formatCanonicalNumber(facts.treasurySM) + ' SM in available treasury.';
     }
-  }
-  ,
+  },
   {
     key: 'halvar_outer_signal', domain: 'political', priority: 96, cooldownDays: 3650, oneShot: true,
     inspect(state) {
@@ -1303,10 +1302,10 @@ const INCIDENT_RULES = Object.freeze([
         summary: 'A dated, sealed report reaches the Frostgate Outer Hall from a watcher on the Wolfhaven–Rimegard road. The sender identifies himself as Halvar Garamov, Roderan’s younger brother. He offers a narrow observation concerning movements associated with Bastian Harrow’s retinue. The report does not identify the unnamed Bitterglass Custody Warden, prove the retinue’s current destination or authorize anyone to cross the closed frontier.',
         choices: [
           choice('halvar_receive_report', 'Receive the limited report and seek independent corroboration through the Outer Hall register.', {
-            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 4, respect: 2 }, honour: 1, legality: 2
+            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 4, standing: 4 }, honour: 1, legality: 2
           }),
           choice('halvar_require_two_sources', 'Hold the report until a second, independent source confirms the observation.', {
-            npcDelta: { id: HALVAR_GARAMOV_ID, trust: -1, respect: 2 }, honour: 2, legality: 4
+            npcDelta: { id: HALVAR_GARAMOV_ID, trust: -1, standing: 4 }, honour: 2, legality: 4
           })
         ]
       };
@@ -1328,7 +1327,7 @@ const INCIDENT_RULES = Object.freeze([
         summary: 'Halvar sends a private account of the Ashen Hearth: his wife Ragna and children Tovin and Eydis were killed when an Arveth-era punitive detachment destroyed his Outer Garam homestead after Roderan’s execution. The account is personal testimony. It does not add a new settlement, prove further perpetrators or alter the established responsibility of Arveth II’s regime and Bastian Harrow’s command.',
         choices: [
           choice('halvar_seal_family_account', 'Preserve the names in a sealed family record, with access limited to the House and the High Court.', {
-            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 3, respect: 2 }, honour: 2, legality: 3
+            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 3, standing: 4 }, honour: 2, legality: 3
           }),
           choice('halvar_keep_names_private', 'Keep the names private and do not turn the dead into public political instruments.', {
             npcDelta: { id: HALVAR_GARAMOV_ID, trust: 4, standing: 2 }, mercy: 2, honour: 2
@@ -1356,7 +1355,7 @@ const INCIDENT_RULES = Object.freeze([
             npcDelta: { id: HALVAR_GARAMOV_ID, trust: 4, standing: 2 }, honour: 2, legality: 3
           }),
           choice('halvar_keep_courier_contact', 'Decline a meeting for now and maintain contact through authenticated sealed couriers.', {
-            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 1, respect: 2 }, legality: 4
+            npcDelta: { id: HALVAR_GARAMOV_ID, trust: 1, standing: 4 }, legality: 4
           })
         ]
       };
