@@ -62,6 +62,8 @@ test('low treasury dilemma is generated from live campaign values and resolves i
   assert.ok(event.choices.some(option => option.id === 'temporary_customs_levy'));
 
   assert.equal(recordCampaignDilemmaResolution(state, event, 'temporary_customs_levy', 201), true);
+  assert.equal(state.politics.storyFlags['second_founding:treasury_liquidity'], undefined,
+    'ordinary recurring dilemmas must not acquire permanent Second Founding locks');
   assert.equal(state.eventEcosystem.totals.dilemmasResolved, 1);
   assert.equal(state.eventEcosystem.history[0].status, 'resolved');
   assert.equal(state.eventEcosystem.cooldowns['dilemma:treasury_liquidity'], 321);
