@@ -2,11 +2,11 @@
  * Main Bootstrap & Pure-2D Loop Controller for The Black Warrant: The War of the Crowns (v2.0)
  * Wires:
  *   - Title Screen -> ?autostart=1 / Enter / Space / Start CTA handshake
- *   - Static boot-time ingestion of all 1,009 Extended Story Cards from ./adventure-USN2mtkSgpdm-story-cards-548.json
+ *   - Static boot-time ingestion of all 1,015 Extended Story Cards from ./adventure-USN2mtkSgpdm-story-cards-548.json
  *   - 60 FPS decoupled Canvas2D WorldMapRenderer + discrete tick accumulator
  *   - Unified Input Hub (drag pan, wheel zoom, click settlement, war-room pen, all hotkeys including Tab & Ctrl+K)
  *   - Zero-3D Settlement Hub, 3-Column CRPG Parley Stage, Pure-2D Tactical War-Table, Pause Modal
- *   - 1,000-Node Mastery Matrix search/unlock, 1,019-Card search/filter, Dynasty Marriage Contracts & Royal Weddings
+ *   - 1,000-Node Mastery Matrix search/unlock, 1,025-Card search/filter, Dynasty Marriage Contracts & Royal Weddings
  *   - IndexedDB rolling autosaves & JSON save export/import
  */
 
@@ -185,7 +185,7 @@ export const TUTORIAL_STEPS = [
   },
   {
     title: 'Morning Ledger (3/3) — Frostgate Outer Hall, Electors & Search [ / ]',
-    text: 'Hover any settlement to preview an A* march corridor with grain cost, press / or Ctrl+Shift+K for Universal Search (1,080 sites, 109 NPCs, 1,019 Story Cards), Ctrl+K for 1,000 Skills, or Q–Y / O for Map Lenses.',
+    text: 'Hover any settlement to preview an A* march corridor with grain cost, press / or Ctrl+Shift+K for Universal Search (1,080 sites, 109 NPCs, 1,025 Story Cards), Ctrl+K for 1,000 Skills, or Q–Y / O for Map Lenses.',
     whatIsThis: 'High Throne recognition requires 4 of 7 Electors; outside envoys must halt at Frostgate Outer Hall unless you grant a writ.',
     whyItMatters: 'Occupying a throne or winning a battle does not confer lawful recognition without 4 Elector seals and winter grain security.',
     whatCanIDo: 'Open Diplomacy & Electors to parley with envoys or press / to search all 1,019 Story Cards.',
@@ -310,7 +310,7 @@ class BlackWarrantApp {
     this.bindGlobalDelegatedClicks();
     this.bindKeyboardShortcuts();
 
-    // Load all 1,009 extended Story Cards cleanly and index asynchronously during idle time
+    // Load all 1,015 extended Story Cards cleanly and index asynchronously during idle time
     storyCardBridge.loadFromStaticJSON('./adventure-USN2mtkSgpdm-story-cards-548.json', { deferIndex: true }).then(() => {
       this.refreshHUD(DIRTY_ALL);
     });
@@ -1346,7 +1346,7 @@ class BlackWarrantApp {
   syncZoomTierButtons(force = false) {
     const zt = this.mapRenderer.getZoomTier();
     const scaleStr = this.mapRenderer.scale.toFixed(2);
-    const cardCount = ((storyCardBridge.coreCount || 10) + (storyCardBridge.extendedCount || 1000)).toLocaleString('en-US');
+    const cardCount = ((storyCardBridge.coreCount || 10) + (storyCardBridge.extendedCount || 1015)).toLocaleString('en-US');
     const syncKey = `${zt.tier}:${scaleStr}:${cardCount}`;
     if (!force && this._lastZoomSyncKey === syncKey) return;
     this._lastZoomSyncKey = syncKey;

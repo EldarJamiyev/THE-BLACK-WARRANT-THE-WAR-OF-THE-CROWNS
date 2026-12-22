@@ -1215,7 +1215,7 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
       <div class="drawer-section">
         <h3>Cognitive Dialogue Engine &amp; Delegations</h3>
         <div class="kv-row"><span>Engine Mode</span><strong style="color:var(--emerald)">${esc(bridgeStatus.label)}</strong></div>
-        <div class="kv-row"><span>Story Card Grounding</span><strong>10 Core + ${storyCardBridge.extendedCount || 1000} Extended Cards</strong></div>
+        <div class="kv-row"><span>Story Card Grounding</span><strong>10 Core + ${storyCardBridge.extendedCount || 1015} Extended Cards</strong></div>
         <div class="action-row" style="margin-top:8px">
           <button type="button" class="cmd-btn ${eco.delegations.aliyaAutoGrain ? 'gold' : ''}" data-action="toggle-delegation" data-key="aliyaAutoGrain">
             Aliya Auto-Grain: ${eco.delegations.aliyaAutoGrain ? 'ON' : 'OFF'}

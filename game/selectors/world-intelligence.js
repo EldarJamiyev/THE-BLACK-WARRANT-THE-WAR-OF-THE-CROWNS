@@ -3092,7 +3092,7 @@ export function selectFilteredChronicle(sim, filters = {}) {
       },
       storyCardIntegrity: {
         coreCount: STORY_CARDS.length,
-        extendedCount: storyCardBridge.extendedCount || 1000
+        extendedCount: storyCardBridge.extendedCount || 1015
       }
     };
   });

@@ -1417,7 +1417,7 @@ GitHub Actions runs repository validation and browser verification for relevant 
 | Path | Purpose |
 |---|---|
 | [<code>game/canon-data.js</code>](./game/canon-data.js) | 10 core Story Cards, canonical anchors, and structured world data. |
-| [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | Extended 1,000-card setting and reference archive. |
+| [<code>adventure-USN2mtkSgpdm-story-cards-548.json</code>](./adventure-USN2mtkSgpdm-story-cards-548.json) | Extended 1,015-card setting and reference archive. |
 | [<code>game/story-card-bridge.js</code>](./game/story-card-bridge.js) | Core/extended Story Card indexing, retrieval, and chunking. |
 | [<code>game/world-gazetteer.js</code>](./game/world-gazetteer.js) | Strategic settlements and geographic records. |
 | [<code>game/world-scale-manifest.js</code>](./game/world-scale-manifest.js) | Terrain field, polity partition, map dimensions, and world generator. |
