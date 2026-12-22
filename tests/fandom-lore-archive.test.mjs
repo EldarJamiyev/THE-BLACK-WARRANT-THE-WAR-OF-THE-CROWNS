@@ -138,7 +138,7 @@ test('lore page wires the new codex and removes known contradictory labels', () 
   assert.match(html, /fandom-lore\.css/);
   assert.match(html, /fandom-lore\.js/);
   const loreJs = read('fandom-lore.js');
-  assert.match(loreJs, /codexNav\\.dataset\\.view = 'garamovcodex'/);
+  assert.match(loreJs, /codexNav\.dataset\.view = 'garamovcodex'/);
   assert.match(html, /data-jump="garamovcodex"/);
   for (const obsolete of [
     '1,010-card canon archive',
