@@ -498,8 +498,8 @@ body.is-cockpit .bw-telemetry-bar {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(20px, 4vw, 60px);
-  padding: 14px 28px 32px;
+  gap: clamp(38px, 5vw, 72px);
+  padding: 14px 36px 32px;
   border-radius: 16px;
   border: 1px solid rgba(212, 179, 110, 0.30);
   background: rgba(12, 10, 9, 0.78);
@@ -531,7 +531,7 @@ body.is-cockpit .bw-telemetry-bar {
   bottom: -20px;
   font-family: var(--font-engraved);
   font-size: 9.5px;
-  letter-spacing: 0.20em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--bw-gold);
   white-space: nowrap;
