@@ -140,3 +140,23 @@ test('Wave 5: WebGL2 3D Stage & Seat Diorama enforce context-loss recovery, Drac
   const mainSrc = fs.readFileSync(path.join(ROOT, 'game/main.js'), 'utf8');
   assert.match(mainSrc, /_dioramaMountToken/);
 });
+
+test('Wave 6: All 6 3D assets are 8192px master-baked with Poly Haven CC0 foliage/cairn, PID lock, glTF Occlusion & GLB JSON verification', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/models_3d/manifest.json'), 'utf8'));
+  for (const [id, rec] of Object.entries(manifest.models)) {
+    assert.equal(rec.masterBakeRes, 8192, `${id} must be 8192px master-baked`);
+    assert.equal(rec.qaPass, true, `${id} must pass QA`);
+    assert.ok(rec.groundedDeltaZ <= 0.06, `${id} must be grounded at Z=0`);
+  }
+  assert.equal(manifest.models.black_pine.sourceProvider, 'polyhaven-cc0');
+  assert.equal(manifest.models.frontier_cairn.sourceProvider, 'polyhaven-cc0');
+
+  const pySrc = fs.readFileSync(path.join(ROOT, 'scripts/universal_8k_pipeline.py'), 'utf8');
+  assert.match(pySrc, /def _is_pid_alive\(/);
+  assert.match(pySrc, /glTF Material Output/);
+  assert.match(pySrc, /--pick-mesh/);
+  assert.match(pySrc, /_release_baked_image/);
+
+  const verifySrc = fs.readFileSync(path.join(ROOT, 'scripts/verify-3d-assets.mjs'), 'utf8');
+  assert.match(verifySrc, /KHR_draco_mesh_compression/);
+});
