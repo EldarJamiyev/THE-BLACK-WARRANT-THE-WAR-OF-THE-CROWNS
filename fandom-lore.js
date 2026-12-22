@@ -76,6 +76,10 @@ if (main && nav && !document.getElementById('garamovcodex')) {
     [FANDOM_ARCHIVE_META.surfaceRoutes, 'canonical surface routes'],
     [FANDOM_ARCHIVE_META.chronicle.chapters, 'Chronicle entries · chapters + interlude']
   ];
+  const canonNavCount = document.querySelector('[data-view="completearchive"] .nav-count');
+  if (canonNavCount) canonNavCount.textContent = String(FANDOM_ARCHIVE_META.storyCardTotal);
+  const footerCount = document.getElementById('gcFooterStoryCardCount');
+  if (footerCount) footerCount.textContent = FANDOM_ARCHIVE_META.storyCardTotal.toLocaleString('en-US');
   document.getElementById('gcMetrics').innerHTML = metrics.map(([n,label]) =>
     `<div class="gc-metric"><strong>${esc(n)}</strong><span>${esc(label)}</span></div>`
   ).join('');
@@ -169,7 +173,8 @@ if (main && nav && !document.getElementById('garamovcodex')) {
     </div>
     <div class="gc-warning"><strong>Surface-map protection:</strong> 91,200 km² is the cumulative area-equivalent of five overlapping 18,240 km² strata, not a flat cavern or new surface territory. The complete topology remains unknown. Two external approaches remain compartmentalized without surface coordinates. No registered entrance lies inside the surveyed Domain. Widow’s Notch remains sealed. The underground graph is separate from the surface gazetteer and ProvinceGraph.</div>
     <div class="gc-subhead"><h3>Korvin Varga — The Frost-Ledger</h3><p>${esc(deep.steward.title)} · age ${esc(deep.steward.ageAtCampaignStart)} at Campaign Day 1</p></div>
-    <article class="gc-story"><h3>Stewardship, not sovereignty</h3><p>${esc(deep.steward.biography)}</p><p><strong>Public role:</strong> ${esc(deep.steward.publicStance)}</p><p><strong>Knowledge boundary:</strong> ${esc(deep.steward.hiddenKnowledge)}</p></article>
+    <article class="gc-story"><h3>Stewardship, not sovereignty</h3><p>${esc(deep.steward.biography)}</p><p><strong>Public role:</strong> ${esc(deep.steward.publicStance)}</p><p><strong>Publicly established scope:</strong> ${esc(deep.steward.publicKnowledge)}</p></article>
+    <div id="gcDeepReachCrossSection" class="gc-cross-section" role="img" aria-label="Diagrammatic vertical index of the five Deep Reach strata, not a surveyed route map or to-scale cross-section"></div>
     <div class="gc-subhead"><h3>Five strata</h3><p>Vertical index only; this is not a surveyed plan view and does not imply passage between every adjacent layer.</p></div>
     <div class="gc-strata">${deep.layers.map((layer,index) => `
       <div class="gc-stratum"><span class="gc-depth">${String(index+1).padStart(2,'0')}</span><div><strong>${esc(layer.name)}</strong><small>${esc(layer.depthBand)} · ${esc(layer.purpose)} Condition: ${esc(layer.condition)}</small></div><em>Survey bounded</em></div>
@@ -188,6 +193,9 @@ if (main && nav && !document.getElementById('garamovcodex')) {
     `).join('')}</div>
     <div class="gc-links"><a href="${esc(sourceLink('docs/DEEP_REACH_EXPANSION.md'))}" target="_blank" rel="noopener">Complete Deep Reach register ↗</a><a href="${esc(sourceLink('game/deep-reach.js'))}" target="_blank" rel="noopener">Deep Reach runtime registry ↗</a></div>
   `;
+
+  const crossSection = document.getElementById('gcDeepReachCrossSection');
+  if (crossSection) crossSection.innerHTML = '<div class="gc-cross-heading"><strong>Subsurface index</strong><span>Diagrammatic · not to scale · no passage topology implied</span></div>' + '<div class="gc-cross-layer gc-cross-surface"><b>Surface survey</b><small>18,240 km² Domain boundary · 0 registered internal surface entrances</small></div>' + deep.layers.map((layer,index) => '<div class="gc-cross-layer" data-layer="' + (index + 1) + '"><span>' + String(index + 1).padStart(2,'0') + '</span><div><b>' + esc(layer.name) + '</b><small>' + esc(layer.depthBand) + ' · schematic layer band only</small></div></div>').join('') + '<div class="gc-cross-foot">The full network is incomplete; sealed, restricted, unverified and collapsed passages are not drawn as connected routes.</div>';
 
   const book = FANDOM_BOOK_REFERENCE;
   const bookChapters = book.chapters.map((item,index) => `
