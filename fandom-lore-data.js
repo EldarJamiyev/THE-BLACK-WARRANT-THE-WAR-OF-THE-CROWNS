@@ -63,6 +63,69 @@ export const FANDOM_LORE_DOSSIERS = Object.freeze([
       { title: "Second Founding historical manuscript", path: "manuscript/eldar-garamov/red-thaw-of-frostgate.md" }
     ]
   },
+
+  {
+    id: "eldar-garamov-restorer",
+    category: "Characters & Family",
+    title: "Eldar Garamov — The Restorer of the Compact",
+    subtitle: "The Warrant · Sovereign of the Garamov Domain · A human at the limit of human potential",
+    status: "Binding character canon · age-anchored biography",
+    summary: "Eldar is the common-born son of Roderan and Elira, the restorer of the Garamov Domain and a principal party to the Second Compact. His sovereignty rests on public mandate, restored institutions and formal recognition—not an invented unbroken hereditary title from Maelor.",
+    chronology: "Age-anchored history from the family rupture at fifteen to Campaign Day 1 at thirty-two. No exact birthday or artificial calendar year is supplied.",
+    sections: [
+      {
+        heading: "Identity, family and the boundary of his authority",
+        paragraphs: [
+          "Eldar Garamov is the eldest son of Roderan and Elira Garamov; Serella is four years older than Eldar, and Toğrul is four years younger. The siblings escaped together after Roderan's execution and Elira's seizure. Their family was common-born in social standing. Roderan held an earned military rank, not a ducal office; Elira was a field medical and supply-records worker, not a Duchess.",
+          "Eldar did not inherit sovereignty from Roderan and is not the founder of the Domain. Maelor Garamov established its first self-governing settlement through the First Compact. Eldar restored the jurisdiction after occupation, accepted a public mandate as Provisional Warden at twenty, and sealed the Second Compact at twenty-five with the Seven Hearths and King Rovan III. At Campaign Day 1 Eldar is the recognized Grand Duke and sovereign of the Garamov Domain and its supreme commander.",
+          "His authority is distinct from the independent and delegated offices around him: Aliya's Standing Regency Writ is civil; Serella's Register is dynastic; Halric Sorne's High Court is judicial; Odran Voss's remit is intelligence; Cedric Ravenshield holds military command-continuity responsibility. Eldar's supremacy does not erase the lawful limits and professional duties of those offices."
+        ]
+      },
+      {
+        heading: "The human standard",
+        paragraphs: [
+          "Eldar is the setting's singular peak-human standard. The relevant positive capabilities are fixed at 100/100 on normalized character scales: honour, intelligence and strategic intelligence, courage, strength, speed, endurance, combat mastery, tactical judgement, memory, composure, willpower, discipline, leadership, charisma, authority and resolve. Honour, mercy, loyalty and discipline are maximal; greed, cowardice, needless cruelty, paranoia and cynicism are zero.",
+          "The word godlike is metaphorical: Eldar is not divine, magical, supernatural, immortal, omniscient or exempt from ordinary causality. He remains human, finite in information and time, and subject to injury, terrain, fatigue, weather, logistics, law, uncertainty and consequence. Exceptional skill does not make every plan correct, every report true or every outcome guaranteed. Grief and injury do not silently lower his canonical attributes."
+        ]
+      },
+      {
+        heading: "Fifteen to twenty-one — the rupture and restoration",
+        paragraphs: [
+          "At fifteen Eldar witnessed King Arveth II order Roderan's trial and public execution. Arveth's custody command seized Elira as a hostage; Eldar, Serella and eleven-year-old Toğrul escaped into the mountain communities. Eldar entered resistance service as a common-born young man, not as an heir awaiting a crown.",
+          "At eighteen he led Frostgate Relief as an independent resistance commander. Thirty mounted escorts and pack-mules accompanied him to the storm-damaged Rimegate gorge. All forty-two trapped Ironvein miners and winter travellers were brought out alive after a fourteen-hour return; two escorts died and seven were wounded. Roderan did not commission the operation.",
+          "At nineteen Eldar's consensual adult relationship with Lady Eveline Rosenthal, then eighteen, resulted in the birth of their acknowledged son Darian. Eveline remains an independent co-parent; Darian's acknowledgement does not create an automatic succession claim.",
+          "At twenty Eldar and allied mountain communities recovered Blackthorne Keep from its Crown-held garrison. The recovery relied on local organizers, route control, stores, authenticated reports and the Seven Hearths. Eldar accepted the public mandate of Provisional Warden and military protector, and established a provisional administration. At twenty-one he and the founding circle established the separate oath-bound Black Banner with about six hundred experienced volunteers."
+        ]
+      },
+      {
+        heading: "Twenty-four to twenty-eight — office, error and cost",
+        paragraphs: [
+          "At twenty-four Eldar relieved Widow's Notch Sealfort. The operation and its exact wound, losses and chronology remain governed by the character canon and the historical register; its aliases and unresolved associations must not be reassigned to a faction or invented political sponsor.",
+          "At twenty-five Eldar defeated the Red Thaw invasion led by deposed King Arveth II and sealed the Second Garamov Compact with King Rovan III and the Seven Hearths. Arveth died armed and actively resisting after refusing surrender; Eldar killed him in single combat. The provisional theatre returns and existing force establishments remain unchanged.",
+          "At twenty-six Eldar misjudged a thaw-weakened lower crossing using the best survey available. A household party suffered serious exposure and loss. Eldar halted movement, led recovery, published the review, paid restitution and accepted responsibility. One affected person refused reconciliation; the refusal remains meaningful and is not overwritten by an apology.",
+          "At twenty-seven Elira was killed by loyalists during a Bitterglass transfer ordered by Bastian Harrow. Eldar's attempt to reach her failed. During the final search he also made a private call to someone he trusted and received no answer. The recipient, timing and reason remain unresolved; silence alone does not establish betrayal or motive.",
+          "At twenty-eight the Greybridge operation lasted four days. Its register records four dead, nine wounded and Eldar's three cracked ribs. The event must not be merged with the separately recorded Ice-Break of Greybridge unless a source establishes their relationship."
+        ]
+      },
+      {
+        heading: "Thirty-one to Campaign Day 1",
+        paragraphs: [
+          "At thirty-one Eldar married Aliya Jamiyeva. Their relationship and shared government are built on mutual judgment, consent and distinct responsibilities; marriage does not dissolve Aliya's independent civil authority or the Standing Regency Writ.",
+          "At thirty-two the campaign opens on Late Autumn, Day 1, at 06:00 (Dawn Watch), with Eldar at Blackthorne Keep before Valedorn's courier arrives with physical confirmation of King Aldric III's death. Eldar has administered the restored territory de facto for twelve years and held formal recognition for seven. The opening does not predetermine the High Throne succession, resolve the Seven Seals or settle any player-dependent campaign outcome."
+        ]
+      }
+    ],
+    related: ["Roderan Garamov", "Elira Garamov", "Serella Garamov", "Toğrul Garamov", "Aliya Jamiyeva", "Darian Garamov", "Maelor Garamov", "The Seven Hearths", "Blackthorne Keep", "The Black Banner"],
+    sources: [
+      { title: "Eldar Garamov — binding global canon", path: "ELDAR_GARAMOV_CANON.md" },
+      { title: "Garamov Second Founding canon", path: "docs/GARAMOV_SECOND_FOUNDING_CANON.md" },
+      { title: "Biographical epic and continuity register", path: "docs/ELDAR_GARAMOV_BIOGRAPHICAL_EPIC_REGISTER.md" },
+      { title: "Eldar Garamov — lifetime manuscript index", path: "manuscript/eldar-garamov/README.md" },
+      { title: "The Making of the Unconquered", path: "manuscript/eldar-garamov/the-making-of-the-unconquered.md" },
+      { title: "The Red Thaw of Frostgate", path: "manuscript/eldar-garamov/red-thaw-of-frostgate.md" },
+      { title: "The Valedorn Chronicle · Book I", path: "game/chronicle-book.js" }
+    ]
+  },
   {
     id: "maelor-first-compact",
     category: "History & Dynasties",
