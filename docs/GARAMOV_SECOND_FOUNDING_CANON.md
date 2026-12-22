@@ -105,3 +105,8 @@ Toğrul is **11** at Roderan’s execution (Eldar 15), **16** at the Keep’s re
 Within Eldar’s ages **twenty-seven to twenty-nine**, a winter border crisis trapped Aliya’s father’s diplomatic and supply column on a northern pass, threatened by raiders or collapsing ice. Eldar led **two existing Black Banner companies** on a **thirty-six-hour forced march** through blizzard conditions. Pack horses were lost and the men endured severe exposure before the encirclement was broken. Eldar demanded neither ransom nor political tribute.
 
 The exact age within that range, calendar date, route, column size, number of lost pack horses and casualty total are not established. Aliya’s father’s name remains unspecified. This rescue does not establish the exact first meeting between Aliya and Eldar, which remains unresolved. No new troops or Banner billets are created by the event.
+
+
+## Related supporting-cast chronology
+
+The age-20 recovery chain, phase-one outlaw circle, phase-two court and Banner rescue episodes, and five elevated-seat decision boundaries are expanded in [Second Founding — Supporting Episodes and Character Continuity Register](./GARAMOV_SECOND_FOUNDING_SUPPORTING_EPISODES.md). That register supplements this document and does not close any of its unresolved dates, identities or later outcomes.
