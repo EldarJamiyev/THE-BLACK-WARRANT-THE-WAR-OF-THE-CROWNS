@@ -111,7 +111,7 @@ function renderDeepReachRegister() {
     sealed: "Sealed"
   }[status] || String(status || "Unclassified"));
 
-  target.innerHTML = \`
+  target.innerHTML = `
     <div class="fandom-deep-metrics">
       <div><strong>${DEEP_REACH_MAPPED_ARTERIAL_KM.toLocaleString()}</strong><span>km of mapped arterial galleries</span></div>
       <div><strong>${DEEP_REACH_AREA_EQUIVALENT_KM2.toLocaleString()}</strong><span>km² cumulative five-stratum network-equivalent</span></div>
@@ -121,7 +121,7 @@ function renderDeepReachRegister() {
     <div class="fandom-deep-layers">
       ${layers.map((layer) => {
         const layerNodes = nodes.filter((node) => node.layerId === layer.id);
-        return \`<article class="fandom-deep-layer">
+        return `<article class="fandom-deep-layer">
           <div class="fandom-deep-layer-head">
             <span class="fandom-deep-order">STRATUM ${layer.order}</span>
             <h4>${escapeHTML(layer.name)}</h4>
@@ -130,9 +130,9 @@ function renderDeepReachRegister() {
           <div class="fandom-deep-layer-meta"><b>${escapeHTML(layer.depthBand)}</b><span>${escapeHTML(layer.condition)}</span></div>
           <p>${escapeHTML(layer.purpose)}</p>
           <div class="fandom-deep-nodes" aria-label="Registered nodes in ${escapeHTML(layer.name)}">
-            ${layerNodes.length ? layerNodes.map((node) => \`<span class="fandom-deep-node" data-status="${escapeHTML(node.initialStatus)}"><b>${escapeHTML(node.name)}</b><small>${escapeHTML(knownStatus(node.initialStatus))} · ${escapeHTML(node.kind.replace(/_/g, " "))}</small></span>\`).join("") : '<span class="fandom-lore-empty">No separately registered node in this layer.</span>'}
+            ${layerNodes.length ? layerNodes.map((node) => `<span class="fandom-deep-node" data-status="${escapeHTML(node.initialStatus)}"><b>${escapeHTML(node.name)}</b><small>${escapeHTML(knownStatus(node.initialStatus))} · ${escapeHTML(node.kind.replace(/_/g, " "))}</small></span>`).join("") : '<span class="fandom-lore-empty">No separately registered node in this layer.</span>'}
           </div>
-        </article>\`;
+        </article>`;
       }).join("")}
     </div>
     <div class="fandom-lore-sources">
@@ -140,7 +140,7 @@ function renderDeepReachRegister() {
       <a class="fandom-lore-source" href="${escapeHTML(repoFileURL("game/deep-reach.js"))}" target="_blank" rel="noopener noreferrer">Live strata and node registry ↗</a>
       <a class="fandom-lore-source" href="${escapeHTML(repoFileURL("game/ui/deep-reach-drawer.js"))}" target="_blank" rel="noopener noreferrer">In-game Deep Reach interface ↗</a>
     </div>
-  \`;
+  `;
 }
 
 function manuscriptCategory(path) {
