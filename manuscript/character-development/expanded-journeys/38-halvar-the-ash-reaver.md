@@ -8,25 +8,29 @@
 
 ### I. The boy who learned the wind
 
-When Eldar was eleven, Halvar was thirty-three and still wore the Frost-Vanguard’s weather-dark scout cloak. He did not teach the boy to shoot at a painted circle or to name every pass on a clean map. He took him to the lee of a ridge where the wind had scoured the snow down to stone, pointed at three nearly invisible lines and asked which belonged to a man, which to a laden pony and which had been made by yesterday’s drift.
+When Eldar was eleven, Halvar was thirty-three: 186 centimetres, roughly 96 kilograms, broad-shouldered, healthy and at the height of his Frost-Vanguard service as a decorated Scout-Captain under Lord Marshal Roderan. All ten fingers were intact; his lungs were clear; he could march, climb, draw a heavy war bow and sustain a prolonged field engagement. His combat mastery stood at 89, strength 88, speed 86, endurance 92, fieldcraft 90 and tactical ambush 84. Honour 84 and mercy 72 described a soldier who respected truce flags, sworn oaths and the protection of northern civilians. He did not teach the boy to shoot at a painted circle or to name every pass on a clean map. He took him to the lee of a ridge where the wind had scoured the snow down to stone, pointed at three nearly invisible lines and asked which belonged to a man, which to a laden pony and which had been made by yesterday’s drift.
 
 Eldar answered too quickly. Halvar made him wait until the light changed.
 
 Roderan found them after the lesson. He asked whether Halvar had shown the boy how to read a trail. Halvar said he had shown him how to admit when he could not.
 
-Roderan approved. He did not mistake fieldcraft for judgement, or a useful lesson for a claim over the child’s future. Vane’s two lessons in historical source and revision remained distinct. Halvar taught no law, no succession and no command authority.
+Roderan approved. He did not mistake fieldcraft for judgement, or a useful lesson for a claim over the child’s future. At thirty-five, Halvar led a successful Pine-Gorge interception and recovered the raiders’ stolen winter salt without abandoning the Frost-Vanguard’s duty to the frontier. In those years he took prisoners, kept supply routes open and treated a truce as an obligation rather than bait. Vane’s two lessons in historical source and revision remained distinct. Halvar taught no law, no succession and no command authority.
 
 ### II. Frostgate
 
-At thirty-seven, Halvar stood outside the execution ground when Arveth II and Bastian Harrow broke safe conduct and ordered Roderan’s public death. He fought toward the flagstones, cut through two pikemen and received the hooked-halberd wound that opened his left brow and cheek. He did not reach his brother.
+At thirty-seven, Halvar stood outside the execution ground when Arveth II and Bastian Harrow broke safe conduct and ordered Roderan’s public death. He fought toward the flagstones, cut through two pikemen and received the hooked-halberd wound that opened a jagged vertical scar from his right brow down his cheek. The hook came from the Arveth II execution detail; the text does not imply that the king personally struck him. He did not reach his brother.
 
 Elira was seized. The children escaped into the mountain resistance. Halvar’s first failure was not a lack of violence. It was that violence could not undo what had been done in front of him.
 
-Weeks later, while he was away scouting the northern supply trails, Harrow’s punitive detachment destroyed the homestead. Ragna, Tovin and Eydis died inside. Halvar returned after the roof had fallen and worked through the smoking ruin until cold and smoke made his hands useless. He never again trusted a house simply because it had a door, or a truce because it had a flag.
+Weeks later, while he was away scouting the northern supply trails, Harrow’s punitive detachment destroyed the homestead. Ragna, Tovin and Eydis died inside. Halvar returned after the roof had fallen and dug barehanded through the burning cellar and smoking debris. Third-degree scars remained across his palms; the smoke permanently damaged his lungs. He never again trusted a house simply because it had a door, or a truce because it had a flag.
 
 The story does not linger over the deaths. It stays with what Halvar can identify: a small wooden cup, a hinge he had promised to mend, the place where the children’s height marks stopped, and the official seal left at the gate. These objects are not evidence of every perpetrator’s identity. They are what he could carry away.
 
 ### III. Victories that closed roads
+
+The physical distance between the Prime Scout-Captain and the Day-1 Ash-Reaver is the cost of seventeen winters, not a cosmetic change. Halvar remains 186 cm, but falls from roughly 96 kg to 88 kg; his left ring and little fingers are gone after frostbite at Bitterglass Outer Sluice, his palm carries deep burn scars, his lungs are smoke-damaged, his left leg never fully recovered, and Rime-Hollow Gulch leaves a lance graze across his ribs. A custom-strapped leather grip lets him work a bow or shield; it does not restore normal hand function. At fifty-four he has strength 80, speed 76 and endurance 78, while fieldcraft rises to 94 and tactical ambush to 90. Combat mastery falls from 89 to 84.
+
+His moral measures change just as sharply: honour 84 to 18, mercy 72 to 5, cynicism 28 to 95 and cruelty 15 to 88. The Prime soldier used lawful reconnaissance and skirmishing, protected supply lines and accepted prisoners. The Day-1 outlaw uses asymmetric terror and attrition: burns supply sleds, uses winter exposure as a weapon, takes no prisoners in active vendetta strikes and may target estates he judges complicit or mutilate couriers. He will risk his own safety to reach a high-value target. These are choices with consequences, not proof that every grievance is justified or that every civilian is guilty.
 
 Halvar’s first operations against Arveth’s administration were effective. The Dead-Pine payroll column was taken. The magistrate network lost records and armed retainers. The Black-Rill supply column was broken. Yet each success made the next negotiation harder. Men who had once considered abandoning Arveth’s service began to fear what would happen if they surrendered to Halvar.
 
