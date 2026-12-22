@@ -54,6 +54,20 @@ This lesson complements, rather than replaces, Roderan's practical instruction a
 
 These are the only two Vane-led teaching episodes fixed in the current biography. Do not add a third lesson, quotation, ceremony, gift, weapon or campaign without a further canon decision.
 
+### Outlaw-era conduct and the age-20 witness role
+
+The Second Founding reconstruction establishes several specific actions by Vane during the family rupture and restoration. These additions do not assign him an exact age, birth date, diagnosis or new constitutional office.
+
+When King Arveth II ordered Roderan's execution at Eldar's age fifteen, Vane was sheltered by **Master Garran Holt** in a stone-cutter's cellar in Blackthorne Ward. This kept the elderly House member out of the custody sweep that seized Elira. During the winter flight, **Cedric Ravenshield** and surviving Frost-Vanguard veterans moved Vane by sledges and pack-mules to upper timberline shelter around Vargan's Hollow and Longdark. Vane's bad lungs in bitter frost and stiff joints made movement slow and logistically difficult; he could not march or fight. Do not invent a named disease, exact temperature, precise journey duration or an additional casualty.
+
+Across Eldar's ages sixteen to nineteen, Vane helped preserve the First Garamov Compact's surviving articles through recollection checked against hidden field fragments, stone-rubbings and surviving survey notes. He trained **Serella Garamov** in comparing and reconstructing erased dynastic and survey entries, and privately taught **Lord Lucien Veyne** Compact jurisprudence, evidence standards and High Court procedure. He insisted that resistance raids against Crown supply convoys be recorded with dates, witnesses and receipts, including stolen veteran pay and seized village grain. These records supported the movement's claim to lawful conduct; they did not make every raid lawful by assertion, and they did not replace independent verification.
+
+At the dawn recovery of Blackthorne Keep when Eldar was twenty, Vane entered the secured fortress in a fur-lined chair. He stood with the elders of the Seven Hearths as **Senior House Elder and ancestral witness** to Eldar's public oath. This was a familial and ceremonial witness role only: Vane did not become Grand Duke, Provisional Warden, judge, High Court presiding officer, commander or keeper of the Register. Eldar's authority came from the public mandate and provisional government, with legal authentication handled through the reopened institutions.
+
+During state-building from ages twenty-one to twenty-five, Vane continued to advise Serella on the Dynastic Register and assist Lucien's work on the Second Garamov Compact. His contribution was evidentiary and advisory; he could challenge unsupported claims but could not settle legal questions or decide Eldar's policy. On Campaign Day 1 he lives quietly in the heated inner apartments of Blackthorne Keep and remains capable of testing Eldar's assumptions through careful counter-arguments.
+
+These episodes expand Vane's documented conduct without adding a third Vane-led lesson to Eldar. His only two established personal teaching episodes with Eldar remain the ninth-year lesson on the source of an inherited account and the fourteenth-year lesson on evidence that could change a judgment.
+
 ## 5. Vane, Roderan and the succession
 
 Roderan is Vane's son. Their private relationship is not defined as either a feud or an idealized bond; no detailed record supports either extreme. Vane's counsel did not make him a co-ruler or substitute sovereign.
@@ -77,12 +91,12 @@ The following remain open and must not be invented:
 - Exact birth date, age, lifespan and eventual death.
 - Name and history of his spouse.
 - Whether he has children other than Roderan.
-- Physical appearance, voice details, health conditions and personal possessions.
+- Physical appearance, voice details, precise medical diagnoses or treatment history, and personal possessions. The established physical limitations are cold-aggravated respiratory difficulty and stiff joints; no named diagnosis is supplied.
 - Any formal title, office, military service or public career before his role as a House elder; current canon establishes that he holds no present constitutional office and was not a former sovereign.
 - Detailed private history between Vane and Roderan.
 - Any direct genealogical link between Vane's line and Maelor Garamov.
 - Any involvement in the First Vacancy, the First Compact negotiations or the founding generations.
-- Any specific action in the current campaign beyond his availability as a living member of the Blackthorne household.
+- Any further specific action in the current campaign beyond his documented status as a living household elder and the advisory roles described above; he has no independent command, judicial or sovereign authority.
 
 ## 8. Canon integration rules
 
