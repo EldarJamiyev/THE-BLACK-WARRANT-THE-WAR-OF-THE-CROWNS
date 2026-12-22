@@ -7,6 +7,7 @@
  */
 
 import { CANON_SETTLEMENTS, POLITIES } from './canon-data.js';
+import { getConcludedWarCededHoldings } from './territorial-engine.js';
 import { WORLD_WIDTH, WORLD_HEIGHT } from './world-scale-manifest.js';
 
 export const MAX_TIMELAPSE_KEYFRAMES = 730;
