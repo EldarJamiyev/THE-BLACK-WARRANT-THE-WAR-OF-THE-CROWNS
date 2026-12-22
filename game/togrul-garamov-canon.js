@@ -89,6 +89,8 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
     Object.freeze({ anchor: 'Eldar age 12', togrulAge: 8, fact: 'Toğrul is the eight-year-old younger brother in the Blackthorne household; he is a child, not yet a trained adult fighter.' }),
     Object.freeze({ anchor: 'Eldar age 15', togrulAge: 11, fact: 'King Arveth II publicly executes Roderan; Elira is seized as a hostage. Toğrul is eleven when the siblings flee the purge.' }),
     Object.freeze({ anchor: 'Eldar age 20', togrulAge: 16, fact: 'Eldar and the mountain communities retake Blackthorne Keep; Toğrul is sixteen. Eldar becomes Provisional Warden by public mandate, not hereditary succession.' }),
+    Object.freeze({ anchor: 'Eldar age 24', togrulAge: 20, fact: 'At Widow’s Notch Sealfort, Toğrul first meets Kael Draven, aged twenty-seven. Their established brotherhood is by choice, not blood or adoption.' }),
+    Object.freeze({ anchor: 'Eldar age 25', togrulAge: 21, fact: 'The Red Thaw and Second Garamov Compact take place. Toğrul remains Eldar’s household champion and is excluded from the Black Banner and Domain-security force totals.' }),
     Object.freeze({ anchor: 'Eldar age 27', togrulAge: 23, fact: 'Elira is killed by remaining Arveth loyalists during a Bitterglass custody transfer; Toğrul is twenty-three. Her death is a documented loyalist killing, not illness.' }),
     Object.freeze({ anchor: 'Campaign Day 1', togrulAge: 28, fact: 'Toğrul is an established adult household champion at Blackthorne Keep. Eldar is thirty-two.' })
   ]),
