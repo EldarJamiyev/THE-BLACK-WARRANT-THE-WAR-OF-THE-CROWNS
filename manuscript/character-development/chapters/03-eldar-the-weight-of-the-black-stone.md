@@ -90,11 +90,11 @@ They rode west along the high valley shelf that dropped gradually from the water
 
 The road carried the history of Eldar's life in stone and timber. Two miles past Frostgate's outer mile-pillar, the track curved above a narrow ravine where a weathered stone marker stood beside a stand of stunted larch. Eldar did not slow Mortuus, nor did he turn his head more than a fraction, yet the memory came back with the sharp clarity of cold water.
 
-He had been twelve years old the first time his father, Grand Duke Roderan Garamov, had brought him down this track in late autumn rain. Eldar had expected talk of battles, ancestral compacts, and the great fortifications that kept the southern kingdoms at bay. Instead, Roderan had made him dismount in ankle-deep mud, hand his horse to an orderly, and pace the length of a blocked stone drain while counting how many wagon-axles would snap if meltwater cut beneath the roadbed before winter.
+He had been twelve years old the first time his father, Lord Marshal Roderan Garamov, had brought him down this track in late autumn rain. Eldar had expected talk of battles, ancestral compacts, and the great fortifications that kept the southern kingdoms at bay. Instead, Roderan had made him dismount in ankle-deep mud, hand his horse to an orderly, and pace the length of a blocked stone drain while counting how many wagon-axles would snap if meltwater cut beneath the roadbed before winter.
 
 *Anyone can stand on a battlement and look fierce, Eldar,* Roderan had told him, rain dripping from the brim of his iron-grey hood. *Sovereignty is knowing which culvert fails first when the storm comes, and fixing it before a miller's cart goes into the gorge.*
 
-Eight years after that afternoon, Roderan had come home from a northern outpost inspection with a cold deep in his chest that neither fire nor draught could lift. The High Court had confirmed Eldar's succession under the Garamov Compact when he was twenty—too young in the eyes of men like Steward Pellor Dain and his patron Lord Arcten Varr, who had tested the new Grand Duke almost at once with an unauthorised requisition and an attempt to pin the fault on him. Dated store ledgers and signed tallies had settled that lie cleanly, without drama and without vengeance.
+Eight years after that afternoon, Eldar was twenty. He had witnessed Roderan’s public execution at Frostgate Outer Hall when he was fifteen, then spent five years resisting the Crown’s occupation with the mountain communities. At twenty, the communities and the Seven Hearths gave him a public mandate as Provisional Warden after Blackthorne Keep was recovered; he inherited no ducal office. Steward Pellor Dain and his patron Lord Arcten Varr tested the restored administration almost at once with an unauthorised requisition and an attempt to pin the fault on Eldar. Dated store ledgers and signed tallies settled that lie cleanly, without drama and without vengeance. The Second Garamov Compact formally recognised Eldar’s Grand Ducal office five years later, at twenty-five.
 
 It had taught Eldar early that a dead father's lessons did not end at the grave; they became the measure by which every living day was judged.
 
@@ -636,7 +636,7 @@ To the north and east rose the severe natural ramparts that defined the closed, 
 
 From up here, the land looked monumental—ancient, sovereign, majestic, and severe enough to humble any eye that looked upon it. Yet Eldar never confused grandeur with immunity. Every stone wall needed mortar. Every road needed culverts. Every winter household needed bread.
 
-Standing motionless at the parapet angle, his breath curling slowly into the pale dawn air, Eldar ran one final, exact audit in his mind—dividing the world cleanly along the line his grandfather Vane had taught him at nine and fourteen, the line his father Roderan had walked in the mud at twelve, the line his mother Elira had defended in every petition room until fever took her at twenty-seven.
+Standing motionless at the parapet angle, his breath curling slowly into the pale dawn air, Eldar ran one final, exact audit in his mind—dividing the world cleanly along the line his grandfather Vane had taught him at nine and fourteen, the line his father Roderan had walked in the mud at twelve, the line his mother Elira had defended in every petition room until remaining Arveth loyalists killed her during a Bitterglass custody transfer ordered by Bastian Harrow when Eldar was twenty-seven.
 
 *What is known.*
 
