@@ -30,6 +30,7 @@ test('Toğrul is one canonical Garamov sibling with the supplied official portra
   assert.deepEqual(TOGRUL_GARAMOV_CANON.parentage, ['Roderan Garamov', 'Elira Garamov']);
   const ageAnchors = new Map(TOGRUL_GARAMOV_CANON.chronology.map(item => [item.anchor, item]));
   assert.equal(ageAnchors.get('Eldar age 15')?.togrulAge, 11);
+  assert.match(ageAnchors.get('Eldar age 15')?.fact || '', /King Arveth II and Lord Marshal Bastian Harrow jointly betray safe conduct under a truce flag and order Roderan’s public execution at Frostgate Outer Hall/);
   assert.equal(ageAnchors.get('Eldar age 20')?.togrulAge, 16);
   assert.equal(ageAnchors.get('Eldar age 24')?.togrulAge, 20);
   assert.match(ageAnchors.get('Eldar age 24')?.fact || '', /Kael Draven, aged twenty-seven/);
