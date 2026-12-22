@@ -308,7 +308,7 @@ The Day-1 Blackthorne Keep court-facing roster is exactly forty people (17 Phase
 
 ## Halvar Garamov — The Ash-Reaver (binding external-family canon)
 
-Halvar Garamov is Vane Garamov’s younger son and Roderan Garamov’s younger brother. He is Eldar, Serella and Toğrul’s paternal uncle. He was a common-born Frost-Vanguard scout-captain, not a noble claimant, and is fifty-four at Campaign Day 1. His complete biography, twelve-entry operational ledger, family tragedy, relationship values and game-state boundaries are recorded in [Halvar Garamov — The Ash-Reaver](./docs/HALVAR_GARAMOV_ASH_REAVER_CANON.md) and `game/halvar-garamov-canon.js`.
+Halvar Garamov is Vane Garamov’s younger son and Roderan Garamov’s younger brother. He is Eldar, Serella and Toğrul’s paternal uncle. He was a common-born Frost-Vanguard scout-captain, not a noble claimant, and is fifty-four at Campaign Day 1. His Prime Frost-Vanguard service at ages 33–37 and the seventeen-winter physical, tactical and moral transformation into the age-54 Day-1 Ash-Reaver, alongside his twelve-entry operational ledger, family tragedy, relationship values and game-state boundaries, are recorded in [Halvar Garamov — The Ash-Reaver](./docs/HALVAR_GARAMOV_ASH_REAVER_CANON.md) and `game/halvar-garamov-canon.js`.
 
 Halvar’s wife Ragna and children Tovin and Eydis were killed in the Ashen Hearth, an Arveth-era punitive attack in Outer Garam weeks after Roderan’s execution. The detachment acted under Bastian Harrow’s authority. King Rovan III did not order, authorize or participate in the massacre. The destroyed homestead is not a map node or settlement.
 
