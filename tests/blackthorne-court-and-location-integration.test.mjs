@@ -42,7 +42,7 @@ import { buildExpandedWorldRegistry } from '../game/world-expansion.js';
 import { L5_SETTLEMENT_LAYOUTS } from '../game/l5-settlement-renderer.js';
 import { GameSimulation } from '../game/engine-core.js';
 import { selectSettlementPresence, selectLocationDossier, selectLocationsBrowser } from '../game/selectors/world-intelligence.js';
-import { GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, GARAMOV_DAY_ONE_PHASE_TWO_ROSTER } from '../game/garamov-second-founding-canon.js';
+import { GARAMOV_DAY_ONE_PHASE_ONE_ROSTER, GARAMOV_DAY_ONE_PHASE_TWO_ROSTER, GARAMOV_SECOND_FOUNDING_TIMELINE, GARAMOV_RECKONING_LEDGER } from '../game/garamov-second-founding-canon.js';
 import { VANE_GARAMOV_CHARACTER } from '../game/persistent-npc-memory.js';
 import { renderSettlementHubHTML } from '../game/ui-modals.js';
 import { renderLocationDossierPanelHTML } from '../game/ui/atlas-overlays.js';
@@ -524,4 +524,35 @@ test('Day-1 Blackthorne Keep presence is exactly forty while Harlan and Korvin r
   const deepReach = selectSettlementPresence(sim,'deep_reach');
   const deepPeople = deepReach.courtSections.flatMap(section => section.subgroups.flatMap(group => group.people));
   assert.deepEqual(deepPeople.map(person=>person.id),['korvin_varga']);
+});
+
+
+test('Second Founding occupation outcomes and Aliya-family rescue are canonically bounded', () => {
+  assert.equal(GARAMOV_SECOND_FOUNDING_TIMELINE.length,11);
+  const recovery = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'blackthorne_recovery');
+  assert.ok(recovery);
+  const recoveryFacts = recovery.facts.join(' ');
+  assert.match(recoveryFacts,/Othric Marrowe/);
+  assert.match(recoveryFacts,/single combat in the inner bailey/);
+  assert.match(recoveryFacts,/unpaid conscripts.*lawful quarter/i);
+  assert.match(recoveryFacts,/Serad Veyl/);
+  assert.match(recoveryFacts,/captured alive/);
+  assert.match(recoveryFacts,/tried him publicly and lawfully executed him under the First Compact/);
+  assert.match(recoveryFacts,/no secret tunnel/i);
+
+  const othric = GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.find(item => item.name === 'Commander Othric Marrowe');
+  const serad = GARAMOV_RECKONING_LEDGER.deadBeforeCampaign.find(item => item.name === 'Provost Serad Veyl');
+  assert.match(othric.status,/age 20.*single combat.*inner bailey/i);
+  assert.match(serad.status,/age 20.*captured alive.*tried publicly.*lawfully executed under the First Compact/i);
+  assert.equal(GARAMOV_RECKONING_LEDGER.totals.dead,3);
+  assert.equal(GARAMOV_RECKONING_LEDGER.totals.alive,2);
+
+  const rescue = GARAMOV_SECOND_FOUNDING_TIMELINE.find(item => item.id === 'aliya_father_rescue');
+  assert.ok(rescue);
+  assert.equal(rescue.age,null);
+  assert.deepEqual(rescue.ageRange,{from:27,to:29});
+  assert.match(rescue.summary,/two existing Black Banner companies/);
+  assert.match(rescue.summary,/thirty-six-hour forced march/);
+  assert.match(rescue.summary,/neither ransom nor political tribute/);
+  assert.match(rescue.facts.join(' '),/father's name.*first meeting.*remain unresolved/i);
 });
