@@ -50,9 +50,9 @@ export const FANDOM_ARCHIVE_META = Object.freeze({
   subtitle: 'Founding, restoration, family, institutions and the lived geography of the Domain',
   status: 'Repository-linked editorial archive',
   rule: 'Canonical data is imported from the repository. Editorial exposition never overrides a source register.',
-  storyCardTotal: 1025,
-  coreStoryCards: 10,
-  extendedStoryCards: 1015,
+  storyCardTotal: CANON_TOTAL_STORY_CARD_COUNT,
+  coreStoryCards: CANON_CORE_STORY_CARD_COUNT,
+  extendedStoryCards: CANON_EXTENDED_STORY_CARD_COUNT,
   surfaceLocations: GAZETTEER_LOCATIONS.length,
   surfaceRoutes: GAZETTEER_ROUTES.length,
   chronicle: getChronicleBookStats()
