@@ -136,7 +136,7 @@ The episode became one of the roots of his later command system. Orders were to 
 
 The next winter brought Frostgate Relief.
 
-A blizzard tore the timber snow-gallery from the upper shoulder of the Rimegate Road. Forty-two Ironvein miners and winter travellers were trapped in an exposed, ice-choked gorge above Gatewatch. Roderan had been publicly executed by King Arveth II three years earlier, and Elira remained in Crown custody. Eldar, then eighteen and already an independent resistance commander, took thirty mounted escorts and pack-mules carrying dry charcoal, wool blankets and salt-meat toward the trapped people.
+A blizzard tore the timber snow-gallery from the upper shoulder of the Rimegate Road. Forty-two Ironvein miners and winter travellers were trapped in an exposed, ice-choked gorge above Gatewatch. Roderan had been publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow three years earlier, and Elira remained in Crown custody. Eldar, then eighteen and already an independent resistance commander, took thirty mounted escorts and pack-mules carrying dry charcoal, wool blankets and salt-meat toward the trapped people.
 
 "Bring back living people, Eldar—not a song."
 
@@ -685,7 +685,7 @@ He never revealed Ilyan Sorell's secret—not then, not a decade later when Elda
 
 ### The Year Blackthorne Returned: The Provisional Mandate (Age 20)
 
-Toğrul was sixteen when Eldar was twenty. He had been eleven when King Arveth II executed Roderan and the Crown custody command seized Elira. Five years had passed since the siblings escaped the purge. Toğrul had grown through resistance years rather than through the ordinary safety of a household, but he was still the youngest brother, not a substitute parent, officer or heir to Eldar's responsibilities.
+Toğrul was sixteen when Eldar was twenty. He had been eleven when King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct and ordered Roderan’s public execution, and the Crown custody command seized Elira. Five years had passed since the siblings escaped the purge. Toğrul had grown through resistance years rather than through the ordinary safety of a household, but he was still the youngest brother, not a substitute parent, officer or heir to Eldar's responsibilities.
 
 Roderan's death was not a quiet winter illness. Eldar had witnessed his father's public execution at fifteen. The memory did not become a deathbed scene or an inherited title. Roderan's teaching remained in the way Eldar inspected a gate, questioned a store tally and weighed the cost imposed on a household; it did not confer sovereign office on his son.
 
