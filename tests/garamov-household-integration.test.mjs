@@ -81,6 +81,8 @@ test('Vane is identified in the live family tree as Roderan’s father and Eldar
   const sim = new GameSimulation({ seed: 20261222 });
   const model = buildFamilyTreeModel(sim);
   const nodes = model.lineages.garamov.nodes;
+  const serella = nodes.find(node => node.id === 'serella_garamov');
+  assert.equal(serella?.ageLabel, 'Age 36', 'Serella is four years older than Eldar on Day 1 (36 vs 32)');
   const vane = nodes.find(node => node.id === 'vane_garamov');
   assert.ok(vane);
   assert.match(vane.title, /Eldar’s Paternal Grandfather/);
