@@ -47,6 +47,9 @@ if (main && nav && !document.getElementById('garamovcodex')) {
         <div class="gc-quick">
           <button type="button" data-gc-jump="bookone">Read Book I</button>
           <button type="button" data-gc-jump="worldmap">Open the surface atlas</button>
+          <button type="button" data-gc-jump="empires">Survey the Seven Empires</button>
+          <button type="button" data-gc-jump="highthrone">High Throne &amp; succession</button>
+          <button type="button" data-gc-jump="relationships">Relationship finder</button>
           <button type="button" data-gc-tab-jump="deepreach">Explore the Deep Reach</button>
           <button type="button" data-gc-tab-jump="institutions">Black Banner &amp; Academy</button>
         </div>
