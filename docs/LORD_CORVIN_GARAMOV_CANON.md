@@ -18,7 +18,7 @@ Corvin must not be conflated with Master Corvin Hale, Master Corvin Steelwright 
 ## Runtime interpretation
 Corvin is a status-conscious but socially controlled collateral noble. He seeks family recognition, external court access and political accommodation. He believes the House name should create opportunities but is reluctant to acknowledge the obligations attached to the family. His political disagreement with Eldar concerns the boundary between informal convenience and Compact sovereignty.
 
-The seven-axis relationship values in `game/lord-corvin-garamov-canon.js` are proposed runtime starting values, not independent historical facts. His Rimegard appearance is an integration placement. The SVG in `assets/art/extended/lord-corvin-garamov.svg` is a supplemental visual fallback, not a fixed canon physical description.
+The seven-axis relationship values in `game/lord-corvin-garamov-canon.js` are proposed runtime starting values, not independent historical facts. His Rimegard appearance is an integration placement. The SVG in `assets/art/characters/Lord Corvin Garamov, a collateral noble of House Garamov and private political petitioner who holds no formal office, epithet, or military command..jpg` is his single canonical portrait source and must be reused for every portrait size, dossier, family-tree and other character-image surface. Do not generate or substitute alternate portraits.
 
 ## Knowledge boundaries
 - Corvin remembers the support Eldar gave him and his own subsequent dismissal of it.

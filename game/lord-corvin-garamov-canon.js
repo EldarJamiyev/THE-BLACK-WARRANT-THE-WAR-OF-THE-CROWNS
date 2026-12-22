@@ -1,6 +1,6 @@
 /** Supplemental runtime record for Lord Corvin Garamov. */
 export const CORVIN_GARAMOV_ID = 'corvin_garamov';
-export const CORVIN_GARAMOV_PORTRAIT = 'assets/art/extended/lord-corvin-garamov.svg';
+export const CORVIN_GARAMOV_PORTRAIT = 'assets/art/characters/Lord Corvin Garamov, a collateral noble of House Garamov and private political petitioner who holds no formal office, epithet, or military command..jpg';
 
 export const CORVIN_GARAMOV_CHARACTER = Object.freeze({
   id: CORVIN_GARAMOV_ID,

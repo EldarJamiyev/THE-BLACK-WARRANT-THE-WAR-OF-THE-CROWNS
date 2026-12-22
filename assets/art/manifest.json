@@ -516,7 +516,7 @@
     },
     "lord-corvin-garamov-collateral-noble": {
       "title": "Lord Corvin Garamov — Collateral Noble of House Garamov",
-      "path": "assets/art/extended/lord-corvin-garamov.svg"
+      "path": "assets/art/characters/Lord Corvin Garamov, a collateral noble of House Garamov and private political petitioner who holds no formal office, epithet, or military command..jpg"
     }
   },
   "locations": {
@@ -1324,4 +1324,4 @@
       "path": "assets/art/characters/Darian Garamov — The Acknowledged Son of House Garamov.jpg"
     }
   }
-}\n
+}
