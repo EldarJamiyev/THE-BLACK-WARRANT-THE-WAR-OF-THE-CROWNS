@@ -332,6 +332,7 @@ test('the five Second Founding location dilemmas are live, state-backed and one-
     configure(state);
     const template = CAMPAIGN_EVENT_TEMPLATES.find(item => item.key === key);
     assert.ok(template, key + ' must exist in the live event engine');
+    assert.equal(template.oneShot, true, key + ' must declare its permanent one-shot lifecycle');
     const facts = template.inspect(state);
     assert.ok(facts, key + ' must trigger from its authored live condition');
     const event = template.build(state, facts);
@@ -339,6 +340,11 @@ test('the five Second Founding location dilemmas are live, state-backed and one-
     assert.ok(event.choices.every(option => option.effects && Object.keys(option.effects).length > 0), key + ' choices must mutate authoritative state');
     assert.equal(recordCampaignDilemmaResolution(state, {...event,campaignEngine:true,recurrenceKey:key,id:'test_'+key}, event.choices[0].id, state.meta.totalDaysElapsed+1), true);
     assert.equal(state.politics.storyFlags['second_founding:' + key], true, key + ' must persist a stable story-flag lock');
+    assert.equal(
+      recordCampaignDilemmaResolution(state, {...event,campaignEngine:true,recurrenceKey:key,id:'test_'+key}, event.choices[0].id, state.meta.totalDaysElapsed+2),
+      false,
+      key + ' must reject duplicate resolution after its permanent lock is set'
+    );
     state.eventEcosystem.history = [];
     assert.equal(
       evaluateCampaignEventCandidates(state).some(candidate => candidate.template.key === key),
