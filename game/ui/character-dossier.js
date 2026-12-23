@@ -1,21 +1,24 @@
 /**
- * Priority 2 — Interactive NPC Character Dossier Modal (Sprint 5)
+ * Sovereign Archive — Redesigned Tabbed Character Dossier Modal (game/ui/character-dossier.js)
  *
- * Rich, calm, navigable dossier grounded strictly in canon and Sprint 4 state:
- *  - Portrait, full identity, titles, faction, seat, command/court role
- *  - Traits, active ambitions/objectives, recent consequential decisions
- *  - Interactive Bidirectional Directed Relationships (A -> B vs B -> A)
- *    with direct click-through navigation to any linked character's dossier
- *  - Epistemic Separation: Established Facts | Character Beliefs | Rumors / Unverified Intelligence
- *  - Salient & Episodic Memory Ledger + Parley / Atlas / Chronicle actions
+ * Production Obsidian, Antique Gold & Warm Parchment layout:
+ *  - Slim 60px top header bar with single crimson-bordered Close [Esc] button
+ *  - Fixed ~28% Obsidian Left Identity Sidebar (gold-framed portrait, role badge,
+ *    status pills, 2-col metadata grid, clickable kinship, companions, core virtues)
+ *  - Wide ~72% Right Workspace with 6 horizontal ARIA tabs + count badges + live filter
+ *    over a modular 2-column Warm Parchment card grid (no book-fold cramping!)
+ *  - Slim 44px bottom archival export footer
+ *  - 100% live canonical data binding across all 139 cognitive NPCs + supplemental figures
  */
 
-import { COMPANION_ANIMALS, formatArtUrl, getCharacterPortraitMarkup } from '../canon-data.js';
+import { CANON_CHARACTERS, COMPANION_ANIMALS, formatArtUrl, getCharacterPortraitMarkup } from '../canon-data.js';
 import { esc } from '../ui-chrome.js';
 import { selectCharacterDossier } from '../selectors/world-intelligence.js';
 import { getCharacterOrganizationBanner, renderHeraldicBannerHTML } from '../heraldry.js';
 import { renderEntityChronicleHistoryHTML } from './chronicle-history.js';
 import { getVisibleProvenanceLedger } from '../persistent-npc-memory.js';
+
+const CHAR_LOOKUP = new Map(CANON_CHARACTERS.map(c => [c.id, c]));
 
 const TITLE_PREFIXES = new Set([
   'king', 'queen', 'emperor', 'empress', 'sea-empress', 'prince', 'princess',
@@ -23,6 +26,13 @@ const TITLE_PREFIXES = new Set([
   'brother', 'sister', 'mistress', 'master', 'warden', 'high', 'arch-prelate',
   'archduke', 'chancellor', 'captain', 'commander', 'general', 'admiral', 'khan'
 ]);
+
+const WATCH_LABELS = Object.freeze({
+  dawn: '06:00 Dawn Watch',
+  midday: '12:00 Noon Watch',
+  dusk: '18:00 Dusk Watch',
+  night: '22:00 Night Watch'
+});
 
 function shortGivenName(fullName = '') {
   const parts = String(fullName || '').trim().split(/\s+/).filter(Boolean);
@@ -32,7 +42,6 @@ function shortGivenName(fullName = '') {
   }
   return parts[parts.length - 1];
 }
-
 
 function formatDossierFieldLabel(value = '') {
   return String(value || '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').replace(/^./, char => char.toUpperCase());
@@ -78,7 +87,7 @@ function renderDossierManuscriptSources(profile) {
   const sources = collectDossierManuscriptSources(profile?.expandedJourney);
   if (!sources.length) return '';
   return '<section class="dossier-manuscript-index" data-testid="dossier-manuscript-index">'
-    + '<div class="intel-subhead">Read the Complete Manuscript Archive</div>'
+    + '<div class="intel-subhead">Read the Complete Manuscript Archive (' + sources.length + ')</div>'
     + '<p class="intel-note">These authored source chapters open inside the game. They are archive material for the reader, not automatic knowledge held by the character.</p>'
     + '<div class="dossier-manuscript-link-list">'
     + sources.map(source => '<div class="dossier-manuscript-link-row"><div><strong>' + esc(source.label) + '</strong>'
@@ -87,7 +96,6 @@ function renderDossierManuscriptSources(profile) {
       + '<button type="button" class="cmd-btn gold" data-action="read-dossier-manuscript" data-path="' + esc(source.path) + '" data-title="' + esc(source.label) + '">Read →</button></div>').join('')
     + '</div></section>';
 }
-
 
 function renderDossierNarrativeBiography(profile) {
   if (!profile) return '';
@@ -149,11 +157,11 @@ function renderDossierLiteraryExpansion(profile) {
     ? '<details class="dossier-journey-guidance"><summary>Additional narrative and continuity guidance</summary><p>' + esc(journey.runtimeGuidance) + '</p></details>'
     : '';
   return '<div class="dossier-expanded-literary-record" data-testid="dossier-expanded-literary-record">'
+    + '<div class="intel-subhead">Complete Character Story &amp; Canonical Chronicles</div>'
     + renderDossierNarrativeBiography(profile)
     + '<div data-testid="dossier-literary-profile">'
     + sections + journeySummary + journeyGuidance
     + '</div>'
-    + renderDossierManuscriptSources(profile)
     + '</div>';
 }
 
@@ -205,32 +213,163 @@ function renderDirectionMiniRow(label, edge) {
     <div class="dossier-dir-row">
       <span class="dossier-dir-lbl">${esc(label)}</span>
       <span class="dossier-dir-metrics tabular">
-        <em style="color:var(--gold-bright);font-style:normal;margin-right:4px">${trustTone} · ${loyaltyTone} · ${rivalryTone}</em>
-        (Trust <strong>${edge.trust}</strong> · Loyalty <strong>${edge.loyalty}</strong> · Respect <strong>${edge.respect}</strong> · Rivalry <strong style="color:${edge.rivalry >= 50 ? 'var(--crimson)' : 'inherit'}">${edge.rivalry}</strong>)
+        <em class="sd-dir-tone">${trustTone} · ${loyaltyTone} · ${rivalryTone}</em>
+        (Trust <strong>${edge.trust}</strong> · Loyalty <strong>${edge.loyalty}</strong> · Respect <strong>${edge.respect}</strong> · Rivalry <strong class="${edge.rivalry >= 50 ? 'sd-rivalry-high' : ''}">${edge.rivalry}</strong>)
       </span>
     </div>
   `;
+}
+
+function resolveCoreVirtues(dossier) {
+  if (dossier.id === 'eldar_garamov') {
+    const attrs = dossier.character?.attributes || {};
+    return [
+      { label: 'Honour', value: attrs.honour ?? 100 },
+      { label: 'Courage', value: attrs.courage ?? 100 },
+      { label: 'Discipline', value: attrs.discipline ?? 100 },
+      { label: 'Loyalty', value: attrs.loyalty ?? 100 }
+    ];
+  }
+  const pers = dossier.character?.personality || {};
+  const traitMap = new Map((Array.isArray(dossier.traits) ? dossier.traits : []).map(t => [String(t.key).toLowerCase(), t.value]));
+  const pick = (k, fallback) => {
+    const v = pers[k] ?? traitMap.get(k);
+    return Number.isFinite(Number(v)) ? Math.round(Number(v)) : fallback;
+  };
+  return [
+    { label: 'Honour', value: pick('honour', 60) },
+    { label: 'Mercy', value: pick('mercy', 55) },
+    { label: 'Ambition', value: pick('ambition', 50) },
+    { label: 'Loyalty', value: pick('compactLoyalty', pick('loyalty', 60)) }
+  ];
+}
+
+function resolveStatusTags(dossier) {
+  if (dossier.id === 'eldar_garamov') {
+    return [
+      { icon: '★', label: 'Active Player' },
+      { icon: '⚔', label: 'Peak-Human 100/100' },
+      { icon: '🛡', label: 'Resolute' }
+    ];
+  }
+  const life = dossier.characterLife;
+  const tierLabel = life?.tier === 'historical_record'
+    ? 'Historical'
+    : life?.tier === 'strategic_actor'
+      ? 'Strategic Actor'
+      : 'Court Figure';
+  const roleLabel = formatDossierFieldLabel(dossier.character?.role || 'Noble').slice(0, 20);
+  const availLabel = ({
+    available: 'Available',
+    busy_council: 'In Council',
+    busy_duty: 'On Duty',
+    unavailable_travel: 'In Transit',
+    unavailable_war: 'On Campaign',
+    deceased_historical: 'Archived'
+  }[life?.availability]) || 'Active';
+  return [
+    { icon: '★', label: tierLabel },
+    { icon: '⚔', label: roleLabel },
+    { icon: '🛡', label: availLabel }
+  ];
+}
+
+function resolveKeyKinshipCards(dossier) {
+  const kin = Array.isArray(dossier.politicalStanding?.kinLinks) ? dossier.politicalStanding.kinLinks : [];
+  if (kin.length) {
+    return kin.slice(0, 4).map(link => {
+      const targetChar = CHAR_LOOKUP.get(link.targetId) || { id: link.targetId, name: link.targetName };
+      const ageTag = targetChar?.age != null && targetChar.age < 18 ? ` · Age ${targetChar.age}` : '';
+      return {
+        id: link.targetId,
+        name: link.targetName,
+        sub: `${link.relation}${ageTag}`,
+        character: targetChar
+      };
+    });
+  }
+  // Fallback for figures without explicit kinLinks: surface top 4 tracked relationship contacts
+  return (dossier.relationships || []).slice(0, 4).map(rel => {
+    const targetChar = CHAR_LOOKUP.get(rel.otherId) || { id: rel.otherId, name: rel.otherName };
+    return {
+      id: rel.otherId,
+      name: rel.otherName,
+      sub: rel.otherPolityName || 'Tracked Contact',
+      character: targetChar
+    };
+  });
 }
 
 export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) {
   const dossier = selectCharacterDossier(sim, characterId);
   if (!dossier.available) {
     return `
-      <div class="dossier-modal" role="dialog" aria-label="Character Dossier Unavailable">
-        <div class="dossier-header">
-          <h2>Character Dossier</h2>
-          <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+      <div class="dossier-modal sd-dossier-modal bw-obsidian-shell" role="dialog" aria-modal="true" aria-label="Character Dossier Unavailable">
+        <div class="sd-topbar">
+          <div class="sd-topbar-left">
+            <div class="sd-topbar-titles">
+              <strong>SOVEREIGN ARCHIVE · CHARACTER DOSSIER</strong>
+              <small>Record Unavailable</small>
+            </div>
+          </div>
+          <div class="sd-topbar-actions">
+            <button type="button" class="bw-btn-close-crimson" data-action="close-modal">✕ Close (Esc)</button>
+          </div>
         </div>
-        <div class="dossier-body">
+        <div class="sd-unavailable-body">
           <div class="intel-empty">${esc(dossier.reason)}</div>
         </div>
       </div>
     `;
   }
 
+  const isEldar = dossier.id === 'eldar_garamov';
   const canGoBack = Boolean(navMeta.canGoBack);
   const orgBanner = getCharacterOrganizationBanner(dossier.id);
   const campaignDay = (sim?.state?.meta?.totalDaysElapsed || 0) + 1;
+  const watchBlock = dossier.characterLife?.currentTimeBlock || 'dawn';
+  const watchLabel = WATCH_LABELS[watchBlock] || `${String(sim?.state?.clock?.hour ?? 6).padStart(2, '0')}:00 Watch`;
+
+  const bb = sim?.state?.logistics?.blackBanner || {};
+  const eco = sim?.state?.economy || {};
+  const monthlyNetSM = Math.round(((eco.annualReceiptsSM || 137000) - (eco.annualSpendingSM || 132000)) / 12);
+
+  const ageVal = dossier.character?.age
+    ?? dossier.character?.biography?.ageAtCampaignStart
+    ?? (isEldar ? 32 : null);
+
+  const roleBadgeText = isEldar
+    ? 'PLAYER SOVEREIGN'
+    : (dossier.characterLife?.tier === 'historical_record'
+      ? 'HISTORICAL RECORD'
+      : dossier.characterLife?.tier === 'strategic_actor'
+        ? 'STRATEGIC ACTOR'
+        : 'CANONICAL FIGURE');
+
+  const statusTags = resolveStatusTags(dossier);
+  const kinshipCards = resolveKeyKinshipCards(dossier);
+  const virtues = resolveCoreVirtues(dossier);
+  const manuscriptSources = collectDossierManuscriptSources(dossier.literaryProfile?.expandedJourney);
+
+  const factsArr = Array.isArray(dossier.epistemic?.establishedFacts) ? dossier.epistemic.establishedFacts : [];
+  const beliefsArr = Array.isArray(dossier.epistemic?.characterBeliefs) ? dossier.epistemic.characterBeliefs : [];
+  const rumorsArr = Array.isArray(dossier.epistemic?.rumors) ? dossier.epistemic.rumors : [];
+  const provLedger = getVisibleProvenanceLedger(sim?.state, dossier.id);
+
+  const scarsCount = Array.isArray(dossier.traumasAndScars) ? dossier.traumasAndScars.length : 0;
+  const featsCount = Array.isArray(dossier.featsAndMilestones) ? dossier.featsAndMilestones.length : 0;
+  const chronoArr = Array.isArray(dossier.lifeChronology)
+    ? dossier.lifeChronology
+    : (Array.isArray(dossier.biography?.chronology) ? dossier.biography.chronology : []);
+  const chronologyBadgeCount = scarsCount + featsCount + chronoArr.length;
+  const intelBadgeCount = factsArr.length + beliefsArr.length + rumorsArr.length;
+  const relCount = Array.isArray(dossier.relationships) ? dossier.relationships.length : 0;
+  const cardsCount = Array.isArray(dossier.matchedCards) ? dossier.matchedCards.length : 0;
+
+  const topRelSummary = (dossier.relationships || []).slice(0, 3)
+    .map(r => `${shortGivenName(r.otherName)} ${r.outgoing?.trust ?? r.incoming?.trust ?? 50}`)
+    .join(', ');
+
   const memoryPlates = [
     { img: 'assets/art/locations/blackthorne-keep.jpg', caption: 'Blackthorne Keep · Night’s Crown' },
     { img: 'assets/art/locations/rimegard.jpg', caption: 'Rimegard Citadel · Northern Pass' },
@@ -238,585 +377,579 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
     { img: 'assets/art/locations/garamov-domain.jpg', caption: '565 km Surveyed Frontier' }
   ];
 
+  const primaryBioSummary = dossier.storySections?.biography?.summary
+    || dossier.summary
+    || 'No extended biographical entry is archived for this figure yet.';
+
+  const prestigeText = isEldar
+    ? 'Peak-Human Standard (100/100)'
+    : (dossier.leverageScore != null ? `Political Leverage ${dossier.leverageScore}%` : (dossier.politicalStanding?.house?.category || 'Realm Figure'));
+  const alignmentText = dossier.politicalStanding?.house?.name
+    || (isEldar ? 'Second Garamov Compact' : dossier.polityName);
+
+  const cog = dossier.cognitiveIdentity || null;
+  const archetypeTitle = cog?.archetype
+    ? formatDossierFieldLabel(cog.archetype)
+    : (isEldar ? 'Sovereign Compact Protocol' : 'Court Protocol');
+  const coreConflictText = cog?.conflictingObligations
+    || (isEldar ? 'Balancing Garamov Domain survival against winter scarcity and High Throne succession pressure.' : 'Balancing personal honour, institutional duty, and realm stability.');
+  const redLineText = (Array.isArray(cog?.moralBoundaries) && cog.moralBoundaries[0])
+    || (isEldar ? 'Never betrays a sworn oath, targets civilians, or surrenders Black Banner independence.' : 'Bound by established house law and personal oath.');
+  const persuasionHooks = Array.isArray(cog?.persuasionHooks) && cog.persuasionHooks.length
+    ? cog.persuasionHooks
+    : ['compact_legality', 'dynastic_dignity', 'open_oath_accountability'];
+
+  const activeRoutineTitle = `Current Routine (${formatDossierFieldLabel(watchBlock)})`;
+  const activeRoutineSummary = dossier.characterLife?.currentActivity
+    || (isEldar ? 'Inspect 200-man Black Banner central cadre & 31 watch-station logs.' : 'Attending court and realm duties.');
+
   return `
-    <div class="dossier-modal artisan-book-dossier artisan-oak-frame" role="dialog" aria-label="Character Dossier: ${esc(dossier.name)}" data-testid="character-dossier-modal" data-character-id="${esc(dossier.id)}">
-      <div class="artisan-book-topbar">
-        <div class="artisan-book-topbar-brand">
-          <img class="artisan-book-topbar-crest" src="./assets/banners/thumb/${esc(dossier.polityId || 'garamov_domain')}.webp" alt="" onerror="this.style.display='none'">
-          <div class="artisan-book-topbar-title">
-            <strong>SOVEREIGN ARCHIVE · CHARACTER DOSSIER · ${esc(dossier.name.toUpperCase())}</strong>
-            <small>${esc(dossier.polityName)} · ${esc(dossier.locationName)} · Campaign Day ${campaignDay}</small>
+    <div class="dossier-modal sd-dossier-modal artisan-book-dossier bw-obsidian-shell" role="dialog" aria-modal="true" aria-label="Character Dossier: ${esc(dossier.name)}" data-testid="character-dossier-modal" data-character-id="${esc(dossier.id)}">
+      <!-- SLIM 60px TOP HEADER BAR (Single Close Button) -->
+      <header class="sd-topbar">
+        <div class="sd-topbar-left">
+          <img class="sd-topbar-crest" src="./assets/banners/thumb/${esc(dossier.polityId || 'garamov_domain')}.webp" alt="" onerror="this.style.display='none'">
+          <div class="sd-topbar-titles">
+            <strong>SOVEREIGN ARCHIVE · CHARACTER DOSSIER</strong>
+            <small>${esc(dossier.polityName)} · ${esc(dossier.locationName)} · Campaign Day ${campaignDay} · ${esc(watchLabel)}</small>
           </div>
         </div>
-        <div class="dossier-header-actions">
-          ${canGoBack ? '<button type="button" class="cmd-btn" data-action="nav-back">← Back</button>' : ''}
-          ${dossier.id !== 'eldar_garamov' ? `<button type="button" class="cmd-btn gold" data-action="open-parley" data-id="${esc(dossier.id)}">Open Parley</button>` : ''}
-          ${dossier.id !== 'eldar_garamov' ? `<button type="button" class="cmd-btn" data-action="open-writ-drafter">Draft Writ</button>` : ''}
-          ${dossier.id !== 'eldar_garamov' ? `<button type="button" class="cmd-btn" data-action="open-drawer" data-drawer="intrigue">Cipher Desk</button>` : ''}
-          ${dossier.locationId ? `<button type="button" class="cmd-btn" data-action="focus-location" data-id="${esc(dossier.locationId)}">Locate on Atlas</button>` : ''}
-          <button type="button" class="cmd-btn" data-action="open-chronicle-character" data-id="${esc(dossier.id)}">Chronicle Mentions</button>
-          <button type="button" class="cmd-btn danger" data-action="close-modal" aria-label="Close dossier">Close Dossier [Esc]</button>
+        <div class="sd-topbar-center" aria-hidden="true">THE BLACK WARRANT: THE WAR OF THE CROWNS</div>
+        <div class="sd-topbar-actions">
+          ${canGoBack ? '<button type="button" class="cmd-btn sd-top-btn" data-action="nav-back">← Back</button>' : ''}
+          ${!isEldar ? `<button type="button" class="cmd-btn gold sd-top-btn" data-action="open-parley" data-id="${esc(dossier.id)}">Open Parley</button>` : ''}
+          ${!isEldar ? `<button type="button" class="cmd-btn sd-top-btn" data-action="open-writ-drafter">Draft Writ</button>` : ''}
+          ${dossier.locationId ? `<button type="button" class="cmd-btn sd-top-btn" data-action="focus-location" data-id="${esc(dossier.locationId)}">🗺 Locate on Atlas</button>` : ''}
+          <button type="button" class="cmd-btn sd-top-btn" data-action="open-chronicle-character" data-id="${esc(dossier.id)}">📜 Chronicle Mentions</button>
+          <button type="button" class="bw-btn-close-crimson" data-action="close-modal" aria-label="Close dossier">✕ Close (Esc)</button>
         </div>
-      </div>
+      </header>
 
-      <div class="artisan-book-cover">
-        <span class="artisan-book-clasp tl" aria-hidden="true"></span>
-        <span class="artisan-book-clasp tr" aria-hidden="true"></span>
-        <span class="artisan-book-clasp bl" aria-hidden="true"></span>
-        <span class="artisan-book-clasp br" aria-hidden="true"></span>
+      <!-- MAIN 2-COLUMN WORKSPACE: FIXED LEFT OBSIDIAN SIDEBAR (28%) + RIGHT TABBED WORKSPACE (72%) -->
+      <div class="sd-main-grid artisan-book-spread">
+        <!-- FIXED LEFT IDENTITY SIDEBAR -->
+        <aside class="sd-sidebar" aria-label="Character Identity Summary">
+          <div class="sd-portrait-frame artisan-book-portrait">
+            <span class="sd-role-badge">${esc(roleBadgeText)}</span>
+            ${getCharacterPortraitMarkup(dossier.character, 'dossier-portrait-img')}
+          </div>
 
-        <div class="dossier-grid artisan-book-spread">
-          <section class="dossier-col artisan-book-page-left artisan-vellum-sheet">
-            <div class="dossier-header artisan-book-hero">
-              <div class="dossier-identity">
-                <div class="dossier-portrait-wrap artisan-book-portrait">
-                  ${getCharacterPortraitMarkup(dossier.character, 'dossier-portrait-img')}
-                </div>
-                <div style="min-width:0;flex:1">
-                  <div class="dossier-kicker">
-                    <button type="button" class="intel-link" data-action="focus-polity" data-id="${esc(dossier.polityId || 'garamov_domain')}">${esc(dossier.polityName)}</button>
-                    <span aria-hidden="true">·</span>
-                    ${dossier.locationId
-                      ? `<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(dossier.locationId)}">${esc(dossier.locationName)}</button>`
-                      : esc(dossier.locationName)}
-                  </div>
-                  <h2 class="dossier-name">${esc(dossier.name.toUpperCase())}</h2>
-                  <div class="dossier-title">${esc(dossier.title)}</div>
-                  <div class="dossier-heraldry-row">
-                    ${renderHeraldicBannerHTML(dossier.polityId || 'garamov_domain', { size: 'sm' })}
-                    ${orgBanner ? renderHeraldicBannerHTML(orgBanner.id, { size: 'sm' }) : ''}
-                    ${dossier.leverageScore != null ? `<span class="artisan-book-leverage-badge tabular">Leverage ${dossier.leverageScore}%</span>` : ''}
-                  </div>
-                </div>
+          <div class="sd-identity-header">
+            <h1 class="sd-name">${esc(dossier.name.toUpperCase())}</h1>
+            <p class="sd-subtitle">${esc(dossier.title)}</p>
+            <div class="sd-status-tags">
+              ${statusTags.map(tag => `<span class="bw-pill"><span aria-hidden="true">${tag.icon}</span> ${esc(tag.label)}</span>`).join('')}
+            </div>
+          </div>
+
+          <dl class="sd-meta-grid tabular">
+            <div><dt>Age</dt><dd>${esc(ageVal != null ? String(ageVal) : 'Unrecorded')}</dd></div>
+            <div><dt>Seat</dt><dd>${dossier.locationId ? `<button type="button" class="sd-meta-link" data-action="focus-location" data-id="${esc(dossier.locationId)}">${esc(dossier.locationName)}</button>` : esc(dossier.locationName)}</dd></div>
+            <div><dt>Polity</dt><dd><button type="button" class="sd-meta-link" data-action="focus-polity" data-id="${esc(dossier.polityId || 'garamov_domain')}">${esc(dossier.polityName)}</button></dd></div>
+            <div><dt>${isEldar ? 'Banner' : 'Standing'}</dt><dd>${isEldar ? `${bb.mobilizedStrength ?? 200} / ${(bb.totalSworn ?? 1000).toLocaleString()} Sworn` : esc(dossier.leverageScore != null ? `${dossier.leverageScore}% Leverage` : 'Sworn Roll')}</dd></div>
+            <div><dt>Status</dt><dd>${esc(dossier.characterLife?.availability === 'deceased_historical' ? 'Historical' : (dossier.characterLife?.travelStatus === 'traveling' ? 'In Transit' : 'Healthy'))}</dd></div>
+            <div><dt>${isEldar ? 'Treasury' : 'Home'}</dt><dd>${isEldar ? `${monthlyNetSM >= 0 ? '+' : ''}${monthlyNetSM.toLocaleString()} SM/Mo` : esc(dossier.characterLife?.homeLocationName || dossier.locationName)}</dd></div>
+          </dl>
+
+          <div class="sd-side-block">
+            <div class="sd-side-block-title">${Array.isArray(dossier.politicalStanding?.kinLinks) && dossier.politicalStanding.kinLinks.length ? 'Key Kinship &amp; Household' : 'Key Contacts &amp; Ties'}</div>
+            ${kinshipCards.length ? `
+              <div class="sd-kin-grid">
+                ${kinshipCards.map(k => `
+                  <button type="button" class="sd-kin-chip" data-action="open-dossier" data-id="${esc(k.id)}">
+                    <span class="sd-kin-avatar">${getCharacterPortraitMarkup(k.character, 'sd-kin-avatar-img')}</span>
+                    <span class="sd-kin-copy">
+                      <strong>${esc(k.name)}</strong>
+                      <small>${esc(k.sub)}</small>
+                    </span>
+                  </button>
+                `).join('')}
               </div>
-              <div class="artisan-book-hero-ribbon">
-                <span>Seat: <strong>${esc(dossier.locationName)}</strong></span>
-                <span>Polity: <strong>${esc(dossier.polityName)}</strong></span>
-                <span>Day <strong>${campaignDay}</strong></span>
+            ` : '<p class="sd-side-empty">No household kinship links recorded.</p>'}
+          </div>
+
+          ${isEldar ? `
+            <div class="sd-side-block">
+              <div class="sd-side-block-title">Sworn Companions</div>
+              <div class="sd-companions-row">
+                ${COMPANION_ANIMALS.map(comp => `
+                  <button type="button" class="sd-companion-pill" data-action="dossier-tab" data-tab="matrix" title="${esc(comp.summary)}">
+                    <span aria-hidden="true">${comp.id.includes('mortuus') ? '🐴' : '🐺'}</span>
+                    <span>${esc(comp.name)} · ${esc(comp.species)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : (orgBanner ? `
+            <div class="sd-side-block">
+              <div class="sd-side-block-title">Heraldic Standing</div>
+              <div class="sd-heraldry-strip">
+                ${renderHeraldicBannerHTML(dossier.polityId || 'garamov_domain', { size: 'sm' })}
+                ${renderHeraldicBannerHTML(orgBanner.id, { size: 'sm' })}
+              </div>
+            </div>
+          ` : '')}
+
+          <div class="sd-side-block">
+            <div class="sd-side-block-title">Core Virtues</div>
+            <div class="sd-virtues-row tabular">
+              ${virtues.map(v => `<span class="sd-virtue-pill"><span>${esc(v.label)}:</span> <strong>${esc(v.value)}</strong></span>`).join('')}
+            </div>
+          </div>
+        </aside>
+
+        <!-- WIDE RIGHT TABBED WORKSPACE -->
+        <section class="sd-workspace" aria-label="Dossier Sections">
+          <div class="sd-tabbar-row">
+            <div class="sd-tablist" role="tablist" aria-label="Character Dossier Tabs">
+              <button type="button" id="sd-tab-overview" class="sd-tab active" role="tab" aria-selected="true" data-action="dossier-tab" data-tab="overview">
+                <span aria-hidden="true">★</span> I. Overview &amp; Bio
+              </button>
+              <button type="button" id="sd-tab-chronology" class="sd-tab" role="tab" aria-selected="false" data-action="dossier-tab" data-tab="chronology">
+                <span aria-hidden="true">⚡</span> II. Chronology &amp; Scars
+                ${chronologyBadgeCount > 0 ? `<span class="sd-tab-badge tabular">${chronologyBadgeCount}</span>` : ''}
+              </button>
+              <button type="button" id="sd-tab-intel" class="sd-tab" role="tab" aria-selected="false" data-action="dossier-tab" data-tab="intel">
+                <span aria-hidden="true">👁</span> III. Secrets &amp; Intel
+                ${intelBadgeCount > 0 ? `<span class="sd-tab-badge tabular">${intelBadgeCount}</span>` : ''}
+              </button>
+              <button type="button" id="sd-tab-relationships" class="sd-tab" role="tab" aria-selected="false" data-action="dossier-tab" data-tab="relationships">
+                <span aria-hidden="true">🤝</span> IV. Relationships
+                ${relCount > 0 ? `<span class="sd-tab-badge tabular">${relCount}</span>` : ''}
+              </button>
+              <button type="button" id="sd-tab-chronicle" class="sd-tab" role="tab" aria-selected="false" data-action="dossier-tab" data-tab="chronicle">
+                <span aria-hidden="true">📜</span> V. Chronicle Cards
+                ${cardsCount > 0 ? `<span class="sd-tab-badge tabular">${cardsCount}</span>` : ''}
+              </button>
+              <button type="button" id="sd-tab-matrix" class="sd-tab" role="tab" aria-selected="false" data-action="dossier-tab" data-tab="matrix">
+                <span aria-hidden="true">⚔</span> VI. Arsenal &amp; Matrix
+              </button>
+            </div>
+            <div class="sd-filter-wrap">
+              <span class="sd-filter-icon" aria-hidden="true">🔍</span>
+              <input type="search" id="sdDossierFilterInput" class="sd-filter-input" data-dossier-filter="true" placeholder="Filter dossier…" aria-label="Filter character dossier content">
+            </div>
+          </div>
+
+          <div id="sdFilterBanner" class="sd-filter-banner" hidden aria-live="polite"></div>
+
+          <div class="sd-workspace-body bw-scroll">
+            <!-- TAB I: OVERVIEW & BIO (EXACT MODULAR 2-COLUMN WARM PARCHMENT CARD GRID) -->
+            <div class="sd-tabpanel" role="tabpanel" aria-labelledby="sd-tab-overview" data-dossier-panel="overview" tabindex="0">
+              <div class="sd-overview-grid">
+                <!-- FULL-WIDTH TOP CARD: BIOGRAPHY & PERSONALITY -->
+                <article class="bw-parchment-card sd-card-full" data-dossier-section="biography-personality" data-sd-filterable="true">
+                  <h2 class="sd-card-heading">I. Biography &amp; Personality</h2>
+                  <div class="sd-bio-split">
+                    <div class="sd-bio-prose">
+                      <p class="dossier-prose artisan-dropcap">${esc(primaryBioSummary)}</p>
+                      ${dossier.voiceProfile && dossier.voiceProfile.available !== false ? `
+                        <div class="sd-voice-strip">
+                          <span><strong>Register:</strong> ${esc(dossier.voiceProfile.register || 'Court')}</span>
+                          ${dossier.voiceProfile.cadence ? `<span aria-hidden="true">·</span><span>${esc(String(dossier.voiceProfile.cadence).slice(0, 140))}</span>` : ''}
+                        </div>
+                      ` : ''}
+                    </div>
+                    <div class="sd-bio-aside">
+                      <div class="sd-standing-kv"><span>Prestige:</span> <strong>${esc(prestigeText)}</strong></div>
+                      <div class="sd-standing-kv"><span>Alignment:</span> <strong>${esc(alignmentText)}</strong></div>
+                      <div class="sd-bio-actions">
+                        <button type="button" class="sd-parchment-btn" data-action="dossier-tab" data-tab="chronicle">Read the Complete Manuscript Archive (${manuscriptSources.length}) →</button>
+                        <button type="button" class="sd-parchment-btn" data-action="dossier-toggle-narrative" aria-expanded="false">Expand Full Narrative ▾</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="sdExpandedNarrativeHost" class="sd-expanded-narrative-host" hidden="until-found">
+                    ${renderDossierLiteraryExpansion(dossier.literaryProfile)}
+                    ${renderDossierBiographicalRecord(dossier.biography, dossier.lifeChronology)}
+                    <div class="sd-expanded-traits">
+                      <div class="intel-subhead">Established Trait Vector</div>
+                      ${Array.isArray(dossier.traits) ? `
+                        <div class="sd-trait-grid tabular">
+                          ${dossier.traits.map(t => `<div class="sd-trait-pill"><span>${esc(formatDossierFieldLabel(t.key))}</span><strong>${t.value != null ? t.value : 'Canon'}</strong></div>`).join('')}
+                        </div>
+                      ` : `<p class="sd-muted-empty">${esc(dossier.traits?.reason || 'No trait vector tracked.')}</p>`}
+                    </div>
+                  </div>
+                </article>
+
+                <!-- MIDDLE LEFT CARD: SECRETS & INTELLIGENCE (EPISTEMIC SEPARATION) -->
+                <article class="bw-parchment-card" data-dossier-section="secrets-intelligence" data-sd-filterable="true">
+                  <div class="sd-card-head-row">
+                    <h2 class="sd-card-heading">II. Secrets &amp; Intelligence — Epistemic Separation</h2>
+                    <button type="button" class="sd-card-more-link" data-action="dossier-tab" data-tab="intel">Full Ledger →</button>
+                  </div>
+                  <div class="sd-epistemic-stack">
+                    <div class="bw-callout-fact">
+                      <div class="bw-callout-title">✔ ESTABLISHED FACTS${factsArr[0]?.confidence ? ` (${factsArr[0].confidence}% Confidence)` : ''}</div>
+                      ${factsArr.length ? factsArr.slice(0, 2).map(f => `<p class="sd-callout-line">${esc(f.summary)} <small>(Day ${f.day} · ${esc(f.source)})</small></p>`).join('') : '<p class="sd-callout-line">No Verified Reports logged yet.</p>'}
+                    </div>
+                    <div class="bw-callout-belief">
+                      <div class="bw-callout-title">💡 CHARACTER BELIEFS</div>
+                      ${beliefsArr.length ? beliefsArr.slice(0, 2).map(b => `<p class="sd-callout-line">${esc(b.summary)} <small>(${esc(b.basis)})</small></p>`).join('') : '<p class="sd-callout-line">No verified subjective convictions logged.</p>'}
+                    </div>
+                    <div class="bw-callout-rumor">
+                      <div class="bw-callout-title">❗ UNVERIFIED RUMORS</div>
+                      ${rumorsArr.length ? rumorsArr.slice(0, 2).map(r => `<p class="sd-callout-line">${esc(r.summary)} <small>(Day ${r.day} · ${r.confidence}%)</small></p>`).join('') : '<p class="sd-callout-line">No active rumors or intelligence recorded.</p>'}
+                    </div>
+                  </div>
+                </article>
+
+                <!-- MIDDLE RIGHT CARD: NEGOTIATION & COGNITIVE PROFILE -->
+                <article class="bw-parchment-card" data-testid="dossier-cognitive-identity" data-sd-filterable="true">
+                  <h2 class="sd-card-heading">Negotiation &amp; Cognitive Profile</h2>
+                  <div class="sd-cog-archetype">
+                    <span class="sd-cog-crown" aria-hidden="true">♛</span>
+                    <div>
+                      <small>Archetype</small>
+                      <strong>${esc(archetypeTitle)}</strong>
+                    </div>
+                  </div>
+                  <div class="sd-cog-field">
+                    <strong>Core Conflict</strong>
+                    <p>${esc(coreConflictText)}</p>
+                  </div>
+                  <div class="sd-cog-field sd-cog-redline">
+                    <span class="sd-redline-shield" aria-hidden="true">🛡</span>
+                    <div>
+                      <strong>Moral Red-Line</strong>
+                      <p>${esc(redLineText)}</p>
+                    </div>
+                  </div>
+                  <div class="sd-cog-field">
+                    <strong>Persuasion Hooks</strong>
+                    <div class="sd-hook-pills">
+                      ${persuasionHooks.map(h => `<span class="bw-pill bw-pill--parchment">${esc(formatDossierFieldLabel(h))}</span>`).join('')}
+                    </div>
+                  </div>
+                </article>
+
+                <!-- BOTTOM ROW: 3 EQUAL QUICK-JUMP MODULAR PARCHMENT CARDS -->
+                <div class="sd-quick-row">
+                  <button type="button" class="bw-parchment-card sd-quick-card" data-action="dossier-tab" data-tab="chronology" data-sd-filterable="true">
+                    <div class="sd-quick-title"><span aria-hidden="true">⏰</span> ${esc(activeRoutineTitle)}</div>
+                    <p>${esc(activeRoutineSummary)}</p>
+                  </button>
+                  <button type="button" class="bw-parchment-card sd-quick-card" data-action="dossier-tab" data-tab="chronology" data-sd-filterable="true">
+                    <div class="sd-quick-title"><span aria-hidden="true">🩹</span> Traumas &amp; Milestones</div>
+                    <p>${scarsCount} Scars · ${featsCount} Milestones · ${chronoArr.length} Chronology entries →</p>
+                  </button>
+                  <button type="button" class="bw-parchment-card sd-quick-card" data-action="dossier-tab" data-tab="relationships" data-sd-filterable="true">
+                    <div class="sd-quick-title"><span aria-hidden="true">👥</span> Active Relationships</div>
+                    <p>${relCount} Tracked Figures${topRelSummary ? ` (${esc(topRelSummary)})` : ''} →</p>
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div class="dossier-section" data-dossier-section="biography-personality">
-              <h3 class="artisan-book-ribbon">I. Biography &amp; Personality</h3>
-              <p class="dossier-prose artisan-dropcap">${esc(dossier.storySections?.biography?.summary || dossier.summary || 'No extended biographical entry is archived for this figure yet.')}</p>
-            ${dossier.voiceProfile && dossier.voiceProfile.available !== false ? `
-              <div class="intel-meta-line" style="margin-bottom:10px">
-                <span>Register: ${esc(dossier.voiceProfile.register || 'Court')}</span>
-                <span aria-hidden="true">·</span>
-                <span>Cadence: ${esc(dossier.voiceProfile.cadence || '')}</span>
+            <!-- TAB II: CHRONOLOGY, ROUTINE, TRAUMAS & DECISIONS -->
+            <div class="sd-tabpanel" role="tabpanel" aria-labelledby="sd-tab-chronology" data-dossier-panel="chronology" hidden="until-found">
+              <div class="sd-tab-grid-2">
+                ${dossier.characterLife?.available ? `
+                  <article class="bw-parchment-card sd-card-full" data-testid="dossier-character-life" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">Current Life, Presence &amp; Daily Routine</h2>
+                    <div class="sd-inline-meta">
+                      <strong>${esc(dossier.characterLife.currentLocationName)}</strong>
+                      <span>· Home Seat: ${esc(dossier.characterLife.homeLocationName)}</span>
+                      <span>· Disposition: ${esc(dossier.characterLife.emotionalState || 'composed')}</span>
+                    </div>
+                    <p><strong>Now (${esc(watchBlock)}):</strong> ${esc(dossier.characterLife.currentActivity)} ${dossier.characterLife.currentPurpose ? `— ${esc(dossier.characterLife.currentPurpose)}` : ''}</p>
+                    ${dossier.characterLife.dailySchedule?.length ? `
+                      <div class="sd-watch-grid">
+                        ${dossier.characterLife.dailySchedule.map(b => `
+                          <div class="sd-watch-card">
+                            <strong>${esc(b.timeBlock.toUpperCase())} (${esc(b.hours || '')})</strong>
+                            <div>${esc(b.activity)}</div>
+                            <small>${esc(b.purpose || '')}</small>
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </article>
+                ` : ''}
+
+                ${(dossier.characterLife?.socialEncounters?.length || dossier.characterLife?.personalHistory?.length) ? `
+                  <article class="bw-parchment-card" data-testid="dossier-personal-history" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">Personal History &amp; Recent Social Encounters</h2>
+                    ${(dossier.characterLife.socialEncounters || []).slice(0, 4).map(enc => `
+                      <div class="sd-entry-row">
+                        <strong>${esc(enc.label)}</strong> <small class="tabular">Day ${enc.day} · ${esc(enc.locationName || enc.locationId)}</small>
+                        <p>${esc(enc.summary)}</p>
+                      </div>
+                    `).join('')}
+                    ${(dossier.characterLife.personalHistory || []).slice(0, 5).map(ph => `
+                      <div class="sd-entry-row">
+                        <strong>${esc(formatDossierFieldLabel(ph.epistemicKind || 'direct_experience'))}</strong> <small class="tabular">Day ${ph.day} · ${esc(ph.source || 'Record')}</small>
+                        <p>${esc(ph.summary)}</p>
+                      </div>
+                    `).join('')}
+                  </article>
+                ` : ''}
+
+                <article class="bw-parchment-card" data-testid="dossier-recent-decisions" data-sd-filterable="true">
+                  <h2 class="sd-card-heading">Recent Consequential Decisions</h2>
+                  ${Array.isArray(dossier.recentDecisions) ? dossier.recentDecisions.map(dec => `
+                    <div class="sd-entry-row">
+                      <strong>${dec.eventId ? `<button type="button" class="intel-link" data-action="open-chronicle-event" data-id="${esc(dec.eventId)}">${esc(dec.label)}</button>` : esc(dec.label)}</strong>
+                      <small class="tabular">Day ${dec.day} · ${esc(dec.source)}</small>
+                      ${dec.detail ? `<p>${esc(dec.detail)}</p>` : ''}
+                    </div>
+                  `).join('') : `<p class="sd-muted-empty">${esc(dossier.recentDecisions?.reason || 'No consequential actions logged yet.')}</p>`}
+                </article>
+
+                ${dossier.traumasAndScars ? `
+                  <article class="bw-parchment-card" data-testid="dossier-traumas-scars" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">Traumas &amp; Scars (1–${dossier.traumasAndScars.length})</h2>
+                    ${dossier.traumasAndScars.map(t => `
+                      <div class="sd-entry-row"><strong>${esc(t.title)}</strong><p>${esc(t.record)}</p></div>
+                    `).join('')}
+                  </article>
+                ` : ''}
+
+                ${dossier.featsAndMilestones ? `
+                  <article class="bw-parchment-card" data-testid="dossier-feats-milestones" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">Feats &amp; Milestones (1–${dossier.featsAndMilestones.length})</h2>
+                    ${dossier.featsAndMilestones.map(f => `
+                      <div class="sd-entry-row"><strong>${esc(f.title)}</strong><p>${esc(f.record)}</p></div>
+                    `).join('')}
+                  </article>
+                ` : ''}
               </div>
-            ` : ''}
+            </div>
 
-            ${renderDossierLiteraryExpansion(dossier.literaryProfile)}
-            ${renderDossierBiographicalRecord(dossier.biography, dossier.lifeChronology)}
-
-            <div class="intel-subhead">Complete Character Story &amp; Canonical Chronicles</div>
-            ${renderEntityChronicleHistoryHTML({
-              entityName: dossier.name,
-              aliases: dossier.character?.aliases || [],
-              cards: dossier.matchedCards,
-              emptyMessage: dossier.storySections?.personalChronicle?.emptyCardsMessage || 'No archived Story Cards are linked directly to this figure yet.',
-              expandRecords: true
-            })}
-
-            <div class="intel-subhead">Established Trait Vector</div>
-            ${Array.isArray(dossier.traits) ? `
-              <div class="dossier-trait-grid tabular">
-                ${dossier.traits.map(t => `
-                  <div class="dossier-trait-item">
-                    <span>${esc(t.key.charAt(0).toUpperCase() + t.key.slice(1))}</span>
-                    <strong>${t.value != null ? t.value : 'Canon'}</strong>
+            <!-- TAB III: SECRETS, INTELLIGENCE, PROVENANCE & MEMORY -->
+            <div class="sd-tabpanel" role="tabpanel" aria-labelledby="sd-tab-intel" data-dossier-panel="intel" hidden="until-found">
+              <div class="sd-tab-grid-2">
+                <article class="bw-parchment-card" data-sd-filterable="true">
+                  <h2 class="sd-card-heading">Complete Epistemic Ledger</h2>
+                  <div class="sd-epistemic-stack">
+                    <div class="bw-callout-fact">
+                      <div class="bw-callout-title">✔ ESTABLISHED FACTS (${factsArr.length})</div>
+                      ${factsArr.length ? factsArr.map(f => `<p class="sd-callout-line">${esc(f.summary)} <small class="tabular">(Day ${f.day} · ${esc(f.source)} · ${f.confidence}%)</small></p>`).join('') : '<p class="sd-callout-line">No Verified Reports</p>'}
+                    </div>
+                    <div class="bw-callout-belief">
+                      <div class="bw-callout-title">💡 CHARACTER BELIEFS (${beliefsArr.length})</div>
+                      ${beliefsArr.length ? beliefsArr.map(b => `<p class="sd-callout-line">${esc(b.summary)} <small>(${esc(b.basis)})</small></p>`).join('') : '<p class="sd-callout-line">No Verified Reports</p>'}
+                    </div>
+                    <div class="bw-callout-rumor">
+                      <div class="bw-callout-title">❗ UNVERIFIED RUMORS (${rumorsArr.length})</div>
+                      ${rumorsArr.length ? rumorsArr.map(r => `<p class="sd-callout-line">${esc(r.summary)} <small class="tabular">(Day ${r.day} · ${esc(r.source)} · ${r.confidence}%)</small></p>`).join('') : '<p class="sd-callout-line">No Verified Reports</p>'}
+                    </div>
                   </div>
-                `).join('')}
-              </div>
-            ` : `<div class="intel-empty">${esc(dossier.traits.reason)}</div>`}
+                </article>
 
-            <div class="intel-subhead">Active Ambitions &amp; Objectives</div>
-            ${Array.isArray(dossier.ambitions) ? dossier.ambitions.map(g => `
-              <div class="intel-row-item">
-                <div class="intel-row-title">
-                  <strong>${esc(g.label)}</strong>
-                  <span class="intel-meta-inline tabular">Weight ${g.weight}</span>
-                </div>
-              </div>
-            `).join('') : `<div class="intel-empty">${esc(dossier.ambitions.reason)}</div>`}
+                ${provLedger ? `
+                  <article class="bw-parchment-card" data-dossier-section="provenance-ledger" data-testid="dossier-provenance-ledger" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">What They Know &amp; Remember (3-Layer Provenance)</h2>
+                    <p class="sd-note">Campaign-isolated memory with source attribution (${provLedger.conversationsCount} recorded exchanges). Undiscovered private secrets remain concealed.</p>
+                    ${(() => {
+                      const labelMap = { witnessed: 'Witnessed', told: 'Told by Eldar', recorded: 'Authenticated Record', public: 'Public Record', rumour: 'Unverified Rumour' };
+                      const entries = [...provLedger.campaignMemories.slice(0, 8), ...provLedger.autobiographical.slice(0, 4)];
+                      return entries.length ? entries.map(m => `
+                        <div class="sd-entry-row">
+                          <span class="bw-pill bw-pill--parchment">${esc(labelMap[m.provenance] || m.provenance)}</span>
+                          <small class="tabular">${m.campaignDay > 0 ? `Day ${m.campaignDay}` : 'Pre-Campaign'} · ${esc(m.confidence)}</small>
+                          <p>${esc(m.summary)}</p>
+                        </div>
+                      `).join('') : '<p class="sd-muted-empty">No campaign memories recorded yet.</p>';
+                    })()}
+                  </article>
+                ` : ''}
 
-            ${dossier.characterLife?.available ? `
-              <div class="intel-subhead" style="margin-top:10px">Current Life, Presence &amp; Daily Routine</div>
-              <div class="intel-row-item" data-testid="dossier-character-life">
-                <div class="intel-row-title">
-                  <strong>${esc(dossier.characterLife.currentLocationName)}</strong>
-                  <span class="intel-meta-inline">${esc(
-                    dossier.characterLife.tier === 'player_sovereign'
-                      ? 'Player Controlled'
-                      : dossier.characterLife.tier === 'historical_record'
-                        ? 'Historical Record'
-                        : dossier.characterLife.tier === 'strategic_actor'
-                          ? 'Strategic Actor'
-                          : 'Independent Cast'
-                  )} · ${esc(({
-                    available: 'Available',
-                    busy_council: 'In Council',
-                    busy_duty: 'On Duty',
-                    unavailable_travel: 'In Transit',
-                    unavailable_war: 'On Campaign',
-                    deceased_historical: 'Historical'
-                  }[dossier.characterLife.availability]) || String(dossier.characterLife.availability || 'Available').replace(/_/g, ' '))}</span>
-                </div>
-                <div class="intel-row-sub" style="margin-top:3px"><strong style="color:var(--gold)">Now (${esc(dossier.characterLife.currentTimeBlock || 'dawn')}):</strong> ${esc(dossier.characterLife.currentActivity)}</div>
-                ${dossier.characterLife.currentPurpose ? `<div class="intel-row-sub" style="margin-top:2px">${esc(dossier.characterLife.currentPurpose)}</div>` : ''}
-                ${dossier.characterLife.travelStatus === 'traveling' && dossier.characterLife.intendedDestinationName ? `
-                  <div class="intel-row-sub" style="margin-top:4px;color:var(--gold-bright)"><strong>In Transit:</strong> Heading to ${esc(dossier.characterLife.intendedDestinationName)}${dossier.characterLife.travelPurpose ? ` (${esc(dossier.characterLife.travelPurpose)})` : ''}</div>
+                <article class="bw-parchment-card sd-card-full" data-dossier-section="personal-chronicle" data-testid="dossier-personal-chronicle" data-sd-filterable="true">
+                  <h2 class="sd-card-heading">5. Personal Chronicle &amp; Campaign Memory</h2>
+                  <div class="artisan-memory-plates-strip" aria-label="Illustrated archival plates">
+                    ${memoryPlates.map(mp => `
+                      <figure class="artisan-memory-plate">
+                        <img src="${esc(formatArtUrl(mp.img))}" alt="${esc(mp.caption)}" loading="lazy" referrerPolicy="no-referrer">
+                        <figcaption>${esc(mp.caption)}</figcaption>
+                      </figure>
+                    `).join('')}
+                  </div>
+                  <div class="sd-tab-grid-2" style="margin-top:12px">
+                    <div>
+                      <div class="intel-subhead">Long-Term Salient Memories</div>
+                      ${Array.isArray(dossier.memories?.semantic) ? dossier.memories.semantic.map(m => `
+                        <div class="sd-entry-row"><p>◆ ${esc(m.summary)}</p>${m.day ? `<small class="tabular">Day ${m.day} · Salience ${m.salience ?? '—'}</small>` : ''}</div>
+                      `).join('') : `<p class="sd-muted-empty">${esc(dossier.memories?.semantic?.reason || 'No consolidated memories.')}</p>`}
+                    </div>
+                    <div>
+                      <div class="intel-subhead">Recent Episodic Interactions</div>
+                      ${Array.isArray(dossier.memories?.episodic) ? dossier.memories.episodic.map(m => `
+                        <div class="sd-entry-row"><p>• ${esc(m)}</p></div>
+                      `).join('') : `<p class="sd-muted-empty">${esc(dossier.memories?.episodic?.reason || 'No recent episodic interactions.')}</p>`}
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- TAB IV: RELATIONSHIPS, HOUSE & LINEAGE -->
+            <div class="sd-tabpanel" role="tabpanel" aria-labelledby="sd-tab-relationships" data-dossier-panel="relationships" hidden="until-found">
+              <div class="sd-tab-grid-2">
+                <article class="bw-parchment-card sd-card-full" data-testid="dossier-house-lineage" data-dossier-section="political-position" data-sd-filterable="true">
+                  <h2 class="sd-card-heading">House, Lineage &amp; Institutional Standing</h2>
+                  ${dossier.politicalStanding?.available ? `
+                    ${dossier.politicalStanding.house ? `
+                      <div class="sd-entry-row">
+                        <strong>${esc(dossier.politicalStanding.house.name)}</strong> <small>${esc(dossier.politicalStanding.house.category)} · ${esc(dossier.politicalStanding.house.heraldry)}</small>
+                        <p>${esc(dossier.politicalStanding.house.charterNote)}</p>
+                      </div>
+                    ` : ''}
+                    ${dossier.politicalStanding.kinLinks?.length ? `
+                      <div class="sd-hook-pills" style="margin-top:8px">
+                        ${dossier.politicalStanding.kinLinks.map(k => `<button type="button" class="sd-parchment-btn" data-action="open-dossier" data-id="${esc(k.targetId)}">${esc(k.relation)}: ${esc(k.targetName)}</button>`).join('')}
+                      </div>
+                    ` : ''}
+                  ` : `<p class="sd-muted-empty">${esc(dossier.politicalStanding?.reason || 'No registered noble house charter on file.')}</p>`}
+                </article>
+
+                <article class="bw-parchment-card sd-card-full" data-dossier-section="relationships" data-sd-filterable="true">
+                  <h2 class="sd-card-heading">Directed Relationships (${relCount})</h2>
+                  <p class="sd-note">Asymmetric stance breakdown (A → B independent of B → A). Select any figure to open their dossier.</p>
+                  <div class="sd-rel-grid">
+                    ${dossier.relationships.length ? dossier.relationships.map(rel => `
+                      <div class="sd-rel-card" data-sd-filterable="true">
+                        <div class="sd-rel-head">
+                          <strong><button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(rel.otherId)}">${esc(rel.otherName)}</button></strong>
+                          <small>${esc(rel.otherPolityName)}</small>
+                        </div>
+                        ${renderDirectionMiniRow(`${shortGivenName(dossier.name)} → ${shortGivenName(rel.otherName)}`, rel.outgoing)}
+                        ${renderDirectionMiniRow(`${shortGivenName(rel.otherName)} → ${shortGivenName(dossier.name)}`, rel.incoming)}
+                      </div>
+                    `).join('') : '<p class="sd-muted-empty">No directed relationship edges logged yet.</p>'}
+                  </div>
+                </article>
+
+                ${dossier.valuedPeople ? `
+                  <article class="bw-parchment-card" data-testid="dossier-valued-people" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">Most Valued People</h2>
+                    ${dossier.valuedPeople.map(p => `<div class="sd-entry-row"><strong>${esc(p.name)}</strong> <small>${esc(p.title)}</small><p>${esc(p.note)}</p></div>`).join('')}
+                  </article>
                 ` : ''}
-                ${dossier.characterLife.interruptedBy?.reason ? `
-                  <div class="intel-row-sub" style="margin-top:4px;color:#e5a96e"><strong>Schedule Interrupted (Day ${dossier.characterLife.interruptedBy.sinceDay}):</strong> ${esc(dossier.characterLife.interruptedBy.reason)}</div>
+
+                ${dossier.enemiesAndRivals ? `
+                  <article class="bw-parchment-card" data-testid="dossier-enemies-rivals" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">Enemies &amp; Rivals</h2>
+                    ${dossier.enemiesAndRivals.map(e => `<div class="sd-entry-row"><strong>${esc(e.name)}</strong> <small class="sd-rivalry-high">${esc(e.title)}</small><p>${esc(e.note)}</p></div>`).join('')}
+                  </article>
                 ` : ''}
-                <div class="intel-meta-line" style="margin-top:5px">
-                  <span>Disposition: ${esc(dossier.characterLife.emotionalState || 'composed')}</span>
-                  <span>Home Seat: ${esc(dossier.characterLife.homeLocationName)}</span>
-                  ${dossier.characterLife.lastCompletedActivity ? `<span>Previous: ${esc(dossier.characterLife.lastCompletedActivity.slice(0, 68))}</span>` : ''}
-                </div>
-                ${dossier.characterLife.dailySchedule?.length ? `
-                  <details style="margin-top:6px">
-                    <summary style="cursor:pointer;font-size:11px;color:var(--gold)">View Individual Daily Schedule (${dossier.characterLife.dailySchedule.length} watches)</summary>
-                    <div style="display:flex;flex-direction:column;gap:4px;margin-top:5px">
-                      ${dossier.characterLife.dailySchedule.map(b => `
-                        <div style="padding:4px 6px;background:rgba(10,13,20,0.65);border:1px solid rgba(212,179,110,0.16);border-radius:4px;font-size:11px">
-                          <strong style="color:var(--gold-bright)">${esc(b.timeBlock.toUpperCase())} (${esc(b.hours || '')}):</strong> ${esc(b.activity)}
-                          <div style="color:var(--ink-muted);font-size:10.5px">${esc(b.purpose || '')}</div>
+              </div>
+            </div>
+
+            <!-- TAB V: CHRONICLE STORY CARDS & MANUSCRIPT ARCHIVE -->
+            <div class="sd-tabpanel" role="tabpanel" aria-labelledby="sd-tab-chronicle" data-dossier-panel="chronicle" hidden="until-found">
+              <div class="sd-tab-grid-2">
+                <article class="bw-parchment-card sd-card-full" data-sd-filterable="true">
+                  <h2 class="sd-card-heading">Linked Manuscript Chapters &amp; Canon Registers</h2>
+                  ${renderDossierManuscriptSources(dossier.literaryProfile) || '<p class="sd-muted-empty">No linked manuscript chapters registered.</p>'}
+                </article>
+                <article class="bw-parchment-card sd-card-full" data-sd-filterable="true">
+                  <h2 class="sd-card-heading">Canonical Story Cards (${cardsCount})</h2>
+                  ${renderEntityChronicleHistoryHTML({
+                    entityName: dossier.name,
+                    aliases: dossier.character?.aliases || [],
+                    cards: dossier.matchedCards,
+                    emptyMessage: dossier.storySections?.personalChronicle?.emptyCardsMessage || 'No archived Story Cards are linked directly to this figure yet.',
+                    expandRecords: false
+                  })}
+                </article>
+              </div>
+            </div>
+
+            <!-- TAB VI: ARSENAL, COMPANIONS, TRAITS & CHARACTER MATRIX -->
+            <div class="sd-tabpanel" role="tabpanel" aria-labelledby="sd-tab-matrix" data-dossier-panel="matrix" hidden="until-found">
+              <div class="sd-tab-grid-2">
+                ${isEldar ? `
+                  <article class="bw-parchment-card sd-card-full" data-testid="dossier-companions" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">Sworn War-Mount &amp; Hound Companion</h2>
+                    <div class="dossier-companions-grid">
+                      ${COMPANION_ANIMALS.map(comp => `
+                        <div class="dossier-companion-card sd-companion-card">
+                          <div class="dossier-companion-portrait">
+                            <img src="${esc(formatArtUrl(comp.art))}" alt="${esc(comp.name)}" referrerPolicy="no-referrer">
+                          </div>
+                          <div style="min-width:0">
+                            <strong>${esc(comp.name)}</strong>
+                            <small style="display:block;margin-bottom:4px">${esc(comp.species)} · ${esc(comp.title)}</small>
+                            <p style="margin:0;font-size:12.5px;line-height:1.45">${esc(comp.summary)}</p>
+                          </div>
                         </div>
                       `).join('')}
                     </div>
-                  </details>
+                  </article>
+                ` : ''}
+
+                <article class="bw-parchment-card" data-sd-filterable="true">
+                  <h2 class="sd-card-heading">Established Trait Vector</h2>
+                  ${Array.isArray(dossier.traits) ? `
+                    <div class="sd-trait-grid tabular">
+                      ${dossier.traits.map(t => `<div class="sd-trait-pill"><span>${esc(formatDossierFieldLabel(t.key))}</span><strong>${t.value != null ? t.value : 'Canon'}</strong></div>`).join('')}
+                    </div>
+                  ` : `<p class="sd-muted-empty">${esc(dossier.traits?.reason || 'No trait vector tracked.')}</p>`}
+                </article>
+
+                <article class="bw-parchment-card" data-sd-filterable="true">
+                  <h2 class="sd-card-heading">Active Ambitions &amp; Objectives</h2>
+                  ${Array.isArray(dossier.ambitions) ? dossier.ambitions.map(g => `
+                    <div class="sd-entry-row"><strong>${esc(g.label)}</strong> <small class="tabular">Weight ${g.weight}</small></div>
+                  `).join('') : `<p class="sd-muted-empty">${esc(dossier.ambitions?.reason || 'No autonomous ambition stack registered.')}</p>`}
+                </article>
+
+                ${dossier.weaponsAndCombat ? `
+                  <article class="bw-parchment-card" data-testid="dossier-weapons-combat" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">Sworn Arsenal &amp; Combat Methods</h2>
+                    <div class="intel-subhead">Sworn Arsenal</div>
+                    ${dossier.weaponsAndCombat.weapons.map(w => `<div class="sd-entry-row"><strong>${esc(w.name)}</strong><p>${esc(w.description)}</p></div>`).join('')}
+                    <div class="intel-subhead" style="margin-top:8px">Combat Methods</div>
+                    ${dossier.weaponsAndCombat.methods.map(cm => `<div class="sd-entry-row"><strong>${esc(cm.name)}</strong><p>${esc(cm.description)}</p></div>`).join('')}
+                  </article>
+                ` : ''}
+
+                ${dossier.characterMatrix ? `
+                  <article class="bw-parchment-card" data-testid="dossier-character-matrix" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">Character Matrix &amp; Moral Code</h2>
+                    ${Object.entries(dossier.characterMatrix).map(([k, v]) => `<div class="sd-entry-row"><strong>${esc(formatDossierFieldLabel(k))}</strong><p>${esc(v)}</p></div>`).join('')}
+                  </article>
+                ` : ''}
+
+                ${dossier.favouriteLocations ? `
+                  <article class="bw-parchment-card" data-testid="dossier-favourite-locations" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">Favourite Locations</h2>
+                    ${dossier.favouriteLocations.map(l => `<div class="sd-entry-row"><strong>${esc(l.name)}</strong> <small>${esc(l.seat)}</small><p>${esc(l.description)}</p></div>`).join('')}
+                  </article>
+                ` : ''}
+
+                ${dossier.mealsAndDrinks ? `
+                  <article class="bw-parchment-card" data-testid="dossier-meals-drinks" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">Preferred Meals &amp; Beverages</h2>
+                    ${dossier.mealsAndDrinks.meals.map(m => `<div class="sd-entry-row"><strong>${esc(m.name)}</strong><p>${esc(m.description)}</p></div>`).join('')}
+                    ${dossier.mealsAndDrinks.drinks.map(d => `<div class="sd-entry-row"><strong>${esc(d.name)}</strong><p>${esc(d.description)}</p></div>`).join('')}
+                  </article>
+                ` : ''}
+
+                ${dossier.animals ? `
+                  <article class="bw-parchment-card" data-testid="dossier-animals" data-sd-filterable="true">
+                    <h2 class="sd-card-heading">Noted Animals</h2>
+                    ${dossier.animals.map(a => `<div class="sd-entry-row"><strong>${esc(a.name)}</strong> <small>${esc(a.species)}</small><p>${esc(a.summary)}</p></div>`).join('')}
+                  </article>
                 ` : ''}
               </div>
-              ${(dossier.characterLife.socialEncounters?.length || dossier.characterLife.personalHistory?.length) ? `
-                <div class="intel-subhead" style="margin-top:10px">Personal History &amp; Recent Social Encounters</div>
-                <div data-testid="dossier-personal-history">
-                  ${(dossier.characterLife.socialEncounters || []).slice(0, 3).map(enc => `
-                    <div class="intel-row-item">
-                      <div class="intel-row-title">
-                        <strong>${esc(enc.label)}</strong>
-                        <span class="intel-meta-inline tabular">Day ${enc.day} · ${esc(enc.locationName || enc.locationId)}</span>
-                      </div>
-                      <div class="intel-row-sub">${esc(enc.summary)}</div>
-                    </div>
-                  `).join('')}
-                  ${(dossier.characterLife.personalHistory || []).slice(0, 4).map(ph => `
-                    <div class="intel-row-item">
-                      <div class="intel-row-title">
-                        <strong>${esc(String(ph.epistemicKind || 'direct_experience').replace(/_/g, ' '))}</strong>
-                        <span class="intel-meta-inline tabular">Day ${ph.day} · ${esc(ph.source || 'Record')}</span>
-                      </div>
-                      <div class="intel-row-sub">${esc(ph.summary)}</div>
-                    </div>
-                  `).join('')}
-                </div>
-              ` : ''}
-            ` : ''}
-
-            ${dossier.cognitiveIdentity ? `
-              <div class="intel-subhead" style="margin-top:10px">Negotiation &amp; Cognitive Profile</div>
-              <div class="intel-row-item" data-testid="dossier-cognitive-identity">
-                <div class="intel-row-title">
-                  <strong>${esc(dossier.cognitiveIdentity.archetype.charAt(0).toUpperCase() + dossier.cognitiveIdentity.archetype.slice(1))} Archetype</strong>
-                  <span class="intel-meta-inline">${esc(String(dossier.cognitiveIdentity.negotiationStyle || '').replace(/_/g, ' '))}</span>
-                </div>
-                <div class="intel-row-sub">${esc(dossier.cognitiveIdentity.ideology)}</div>
-                <div class="intel-row-sub" style="margin-top:4px"><strong style="color:var(--gold)">Conflicting Obligation:</strong> ${esc(dossier.cognitiveIdentity.conflictingObligations)}</div>
-                ${dossier.cognitiveIdentity.moralBoundaries?.length ? `<div class="intel-row-sub" style="margin-top:4px"><strong style="color:var(--crimson)">Moral Red-Line:</strong> ${esc(dossier.cognitiveIdentity.moralBoundaries[0])}</div>` : ''}
-                ${dossier.cognitiveIdentity.persuasionHooks?.length ? `<div class="intel-meta-line" style="margin-top:5px"><span>Persuasion Hooks: ${esc(dossier.cognitiveIdentity.persuasionHooks.map(h => h.replace(/_/g, ' ')).join(' · '))}</span></div>` : ''}
-              </div>
-            ` : ''}
-
-            ${(dossier.commitments?.activePromises?.length || dossier.commitments?.activeGrievances?.length) ? `
-              <div class="intel-subhead" style="margin-top:10px">Active Pledges &amp; Grievances</div>
-              ${(dossier.commitments.activePromises || []).map(pr => `
-                <div class="intel-row-item">
-                  <div class="intel-row-title">
-                    <strong style="color:${pr.overdue ? 'var(--crimson)' : 'var(--gold-bright)'}">${pr.overdue ? 'Overdue Pledge' : 'Active Pledge'}</strong>
-                    <span class="intel-meta-inline tabular">Day ${pr.day}${pr.dueDay ? ` · Due Day ${pr.dueDay}` : ''}</span>
-                  </div>
-                  <div class="intel-row-sub">${esc(pr.summary)}</div>
-                </div>
-              `).join('')}
-              ${(dossier.commitments.activeGrievances || []).map(gr => `
-                <div class="intel-row-item">
-                  <div class="intel-row-title">
-                    <strong style="color:var(--crimson)">${esc(gr.kind)}</strong>
-                    <span class="intel-meta-inline tabular">Day ${gr.day}</span>
-                  </div>
-                  <div class="intel-row-sub">${esc(gr.summary)}</div>
-                </div>
-              `).join('')}
-            ` : ''}
-          </div>
-
-
-
-          <div class="dossier-section" data-testid="dossier-house-lineage" data-dossier-section="political-position">
-            <h3>3. Political Position — House, Lineage &amp; Institutional Standing</h3>
-            <div class="intel-meta-line" style="margin-bottom:6px">
-              <span>Polity: <strong>${esc(dossier.polityName)}</strong></span>
-              <span aria-hidden="true">·</span>
-              <span>Seat: <strong>${esc(dossier.locationName)}</strong></span>
             </div>
-            ${dossier.politicalStanding && dossier.politicalStanding.available ? `
-              ${dossier.politicalStanding.house ? `
-                <div class="intel-row-item">
-                  <div class="intel-row-title">
-                    <strong>${esc(dossier.politicalStanding.house.name)}</strong>
-                    <span class="intel-meta-inline">${esc(dossier.politicalStanding.house.category)}</span>
-                  </div>
-                  <div class="intel-row-sub">Heraldry: ${esc(dossier.politicalStanding.house.heraldry)}</div>
-                  <div class="intel-meta-line">
-                    <span>Seat: ${dossier.politicalStanding.house.seatId ? `<button type="button" class="intel-link" data-action="focus-location" data-id="${esc(dossier.politicalStanding.house.seatId)}">${esc(dossier.politicalStanding.house.seatName)}</button>` : esc(dossier.politicalStanding.house.seatName)}</span>
-                    ${dossier.politicalStanding.house.headId ? `<span aria-hidden="true">·</span><span>Head: <button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(dossier.politicalStanding.house.headId)}">${esc(dossier.politicalStanding.house.headName)}</button></span>` : ''}
-                    ${dossier.politicalStanding.house.heirId ? `<span aria-hidden="true">·</span><span>Heir: <button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(dossier.politicalStanding.house.heirId)}">${esc(dossier.politicalStanding.house.heirName)}</button></span>` : ''}
-                  </div>
-                  <div class="intel-row-sub" style="margin-top:4px">${esc(dossier.politicalStanding.house.charterNote)}</div>
-                </div>
-              ` : ''}
-              <div class="intel-meta-line" style="margin:6px 0">
-                <span>Lineage Archive Status: <strong>${esc(
-                  dossier.politicalStanding.lineageStatus === 'confirmed_canon' ? 'Confirmed Canon'
-                    : dossier.politicalStanding.lineageStatus === 'expanded_canon' ? 'Expanded Realm Register'
-                    : dossier.politicalStanding.lineageStatus === 'inferred_surname' ? 'Shared Surname (Bloodline Unverified)'
-                    : 'Unresolved Archive'
-                )}</strong></span>
-              </div>
-              ${dossier.politicalStanding.kinLinks.length ? `
-                <div class="intel-subhead">Confirmed Kinship &amp; Patronage Links</div>
-                <div class="intel-entity-strip">
-                  ${dossier.politicalStanding.kinLinks.map(k => `
-                    <button type="button" class="intel-entity-btn" data-action="open-dossier" data-id="${esc(k.targetId)}">${esc(k.relation)}: ${esc(k.targetName)}</button>
-                  `).join('')}
-                </div>
-              ` : ''}
-              ${dossier.politicalStanding.institution ? `
-                <div class="intel-subhead">Realm Institution &amp; Governance</div>
-                <div class="intel-row-item">
-                  <div class="intel-row-sub" style="color:var(--ink)"><strong>${esc(dossier.politicalStanding.institution.governanceModel)}</strong></div>
-                  <div class="intel-row-sub">${esc(dossier.politicalStanding.institution.council)}</div>
-                  ${dossier.polityId === 'lumenhold' ? `<div class="intel-row-sub" style="margin-top:3px;color:var(--gold-bright)">${esc(dossier.politicalStanding.institution.religiousHierarchy)}</div>` : ''}
-                </div>
-              ` : ''}
-            ` : `<div class="intel-empty">${esc(dossier.politicalStanding?.reason || 'No registered noble house or institutional charter on file.')}</div>`}
-          </div>
-
-          ${(dossier.id === 'eldar_garamov' || dossier.traumasAndScars || dossier.featsAndMilestones || dossier.characterMatrix || dossier.favouriteLocations || dossier.valuedPeople || dossier.enemiesAndRivals || dossier.mealsAndDrinks || dossier.animals || dossier.weaponsAndCombat) ? `
-            ${dossier.id === 'eldar_garamov' ? `
-            <div class="dossier-section" data-testid="dossier-companions">
-              <h3>Sworn War-Mount &amp; Hound Companion</h3>
-              <div class="dossier-companions-grid">
-                ${COMPANION_ANIMALS.map(comp => `
-                  <div class="dossier-companion-card">
-                    <div class="dossier-companion-portrait">
-                      <img src="${esc(formatArtUrl(comp.art))}" alt="${esc(comp.name)}" referrerPolicy="no-referrer">
-                    </div>
-                    <div style="min-width:0">
-                      <strong style="display:block;color:var(--gold-bright);font-size:13px">${esc(comp.name)}</strong>
-                      <small style="display:block;color:var(--gold);font-size:10.5px;margin-bottom:3px">${esc(comp.species)} · ${esc(comp.title)}</small>
-                      <p style="margin:0;font-size:11.5px;color:var(--ink-muted);line-height:1.4">${esc(comp.summary)}</p>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-            ` : ''}
-
-            ${dossier.traumasAndScars ? `
-              <div class="dossier-section" data-testid="dossier-traumas-scars">
-                <h3>Traumas &amp; Scars (1–10)</h3>
-                <div class="intel-note">Binding historical memory and physical sacrifices shaping sovereign command.</div>
-                ${dossier.traumasAndScars.map(t => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-title"><strong>${esc(t.title)}</strong></div>
-                    <div class="intel-row-sub">${esc(t.record)}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-
-            ${dossier.featsAndMilestones ? `
-              <div class="dossier-section" data-testid="dossier-feats-milestones">
-                <h3>Feats &amp; Milestones (1–10)</h3>
-                ${dossier.featsAndMilestones.map(f => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-title"><strong>${esc(f.title)}</strong></div>
-                    <div class="intel-row-sub">${esc(f.record)}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-
-            ${dossier.characterMatrix ? `
-              <div class="dossier-section" data-testid="dossier-character-matrix">
-                <h3>Character Matrix &amp; Moral Code</h3>
-                <div class="dossier-trait-grid tabular">
-                  ${Object.entries(dossier.characterMatrix).map(([k, v]) => `
-                    <div class="dossier-trait-item" style="grid-column: span 2">
-                      <span style="color:var(--gold-bright)">${esc(k.charAt(0).toUpperCase() + k.slice(1))}</span>
-                      <span style="font-size:11.5px">${esc(v)}</span>
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-            ` : ''}
-
-            ${dossier.favouriteLocations ? `
-              <div class="dossier-section" data-testid="dossier-favourite-locations">
-                <h3>Top 5 Favourite Locations</h3>
-                ${dossier.favouriteLocations.map(l => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-title"><strong>${esc(l.name)}</strong> <span class="intel-meta-inline">${esc(l.seat)}</span></div>
-                    <div class="intel-row-sub">${esc(l.description)}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-
-            ${dossier.valuedPeople ? `
-              <div class="dossier-section" data-testid="dossier-valued-people">
-                <h3>Top 10 Most Valued People</h3>
-                ${dossier.valuedPeople.map(p => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-title"><strong>${esc(p.name)}</strong> <span class="intel-meta-inline">${esc(p.title)}</span></div>
-                    <div class="intel-row-sub">${esc(p.note)}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-
-            ${dossier.enemiesAndRivals ? `
-              <div class="dossier-section" data-testid="dossier-enemies-rivals">
-                <h3>Top 10 Enemies &amp; Rivals</h3>
-                ${dossier.enemiesAndRivals.map(e => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-title"><strong>${esc(e.name)}</strong> <span class="intel-meta-inline" style="color:var(--crimson)">${esc(e.title)}</span></div>
-                    <div class="intel-row-sub">${esc(e.note)}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-
-            ${dossier.mealsAndDrinks ? `
-              <div class="dossier-section" data-testid="dossier-meals-drinks">
-                <h3>Top 10 Meals &amp; Drinks</h3>
-                <div class="intel-subhead">Preferred Domain Meals (5)</div>
-                ${dossier.mealsAndDrinks.meals.map(m => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-title"><strong>${esc(m.name)}</strong></div>
-                    <div class="intel-row-sub">${esc(m.description)}</div>
-                  </div>
-                `).join('')}
-                <div class="intel-subhead" style="margin-top:10px">Preferred Beverages (5)</div>
-                ${dossier.mealsAndDrinks.drinks.map(d => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-title"><strong>${esc(d.name)}</strong></div>
-                    <div class="intel-row-sub">${esc(d.description)}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-
-            ${dossier.animals ? `
-              <div class="dossier-section" data-testid="dossier-animals">
-                <h3>Top 5 Animals</h3>
-                ${dossier.animals.map(a => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-title"><strong>${esc(a.name)}</strong> <span class="intel-meta-inline">${esc(a.species)}</span></div>
-                    <div class="intel-row-sub">${esc(a.summary)}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-
-            ${dossier.weaponsAndCombat ? `
-              <div class="dossier-section" data-testid="dossier-weapons-combat">
-                <h3>Top 5 Weapons &amp; Combat Methods</h3>
-                <div class="intel-subhead">Sworn Arsenal (5)</div>
-                ${dossier.weaponsAndCombat.weapons.map(w => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-title"><strong>${esc(w.name)}</strong></div>
-                    <div class="intel-row-sub">${esc(w.description)}</div>
-                  </div>
-                `).join('')}
-                <div class="intel-subhead" style="margin-top:10px">Combat Methods (5)</div>
-                ${dossier.weaponsAndCombat.methods.map(cm => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-title"><strong>${esc(cm.name)}</strong></div>
-                    <div class="intel-row-sub">${esc(cm.description)}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-          ` : ''}
-
-          <div class="dossier-section" data-testid="dossier-recent-decisions">
-            <h3>Recent Consequential Decisions</h3>
-            ${Array.isArray(dossier.recentDecisions) ? dossier.recentDecisions.map(dec => `
-              <div class="intel-row-item">
-                <div class="intel-row-title">
-                  <strong>${dec.eventId ? `<button type="button" class="intel-link" data-action="open-chronicle-event" data-id="${esc(dec.eventId)}">${esc(dec.label)}</button>` : esc(dec.label)}</strong>
-                  <span class="intel-meta-inline tabular">Day ${dec.day} · ${esc(dec.source)}</span>
-                </div>
-                ${dec.detail ? `<div class="intel-row-sub">${esc(dec.detail)}</div>` : ''}
-                ${dec.provenance ? `
-                  <div class="intel-meta-line" style="margin-top:4px">
-                    ${dec.provenance.motivatingConditions?.length ? `<span>Motive: ${esc(dec.provenance.motivatingConditions.slice(0, 2).map(m => String(m).replace(/_/g, ' ')).join(', '))}</span>` : ''}
-                    ${dec.provenance.stateAffected?.length ? `<span aria-hidden="true">·</span><span>Effect: ${esc(dec.provenance.stateAffected.slice(0, 2).join(', '))}</span>` : ''}
-                    ${dec.provenance.epistemicDelivery ? `<span aria-hidden="true">·</span><span>${dec.provenance.epistemicDelivery === 'courier_queued' ? 'Courier Dispatched' : 'Local Record'}</span>` : ''}
-                  </div>
-                ` : ''}
-              </div>
-            `).join('') : `<div class="intel-empty">${esc(dossier.recentDecisions.reason)}</div>`}
-          </div>
-
-          <div class="dossier-section" data-dossier-section="relationships">
-            <h3>4. Directed Relationships (${dossier.relationships.length})</h3>
-            <p class="intel-note">Asymmetric stance breakdown (A → B vs. B → A). Select any figure to open their dossier.</p>
-            ${dossier.relationships.length ? dossier.relationships.map(rel => `
-              <div class="dossier-rel-card">
-                <div class="intel-row-title" style="margin-bottom:5px">
-                  <strong><button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(rel.otherId)}">${esc(rel.otherName)}</button></strong>
-                  <span class="intel-meta-inline">${esc(rel.otherPolityName)}</span>
-                </div>
-                ${renderDirectionMiniRow(`${shortGivenName(dossier.name)} → ${shortGivenName(rel.otherName)}`, rel.outgoing)}
-                ${renderDirectionMiniRow(`${shortGivenName(rel.otherName)} → ${shortGivenName(dossier.name)}`, rel.incoming)}
-                ${rel.outgoing?.modifiers?.length ? `
-                  <div class="dossier-mod-list">
-                    ${rel.outgoing.modifiers.slice(0, 2).map(m => `<span class="tabular">${esc(m.label)} (${m.delta >= 0 ? '+' : ''}${m.delta})</span>`).join(' · ')}
-                  </div>
-                ` : ''}
-              </div>
-            `).join('') : '<div class="intel-empty">No Verified Reports — no directed relationship edges logged yet.</div>'}
-          </div>
-        </section>
-
-          <section class="dossier-col artisan-book-page-right artisan-vellum-sheet">
-            <div class="dossier-section artisan-epistemic-vellum-section" data-dossier-section="secrets-intelligence">
-              <h3 class="artisan-book-ribbon">II. Secrets &amp; Intelligence (Epistemic Separation)</h3>
-              <p class="intel-note">Strictly distinguishes verified knowledge from subjective convictions and unconfirmed rumors held by ${esc(dossier.name)}.</p>
-
-              <div class="epistemic-group artisan-epistemic-sealed-card">
-                <span class="artisan-wax-seal artisan-wax-seal--lg artisan-facts-wax-seal" title="Verified Chancery Record" aria-hidden="true">♛</span>
-                <div class="epistemic-heading confirmed">Established Facts</div>
-                ${Array.isArray(dossier.epistemic.establishedFacts) ? dossier.epistemic.establishedFacts.map(f => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-sub">${esc(f.summary)}</div>
-                    <div class="intel-meta-line tabular">Day ${f.day} · ${esc(f.source)} · Confidence ${f.confidence}%</div>
-                  </div>
-                `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.establishedFacts.reason)}</div>`}
-              </div>
-
-              <div class="epistemic-group artisan-epistemic-vellum-card">
-                <div class="epistemic-heading belief">Character Beliefs</div>
-                ${Array.isArray(dossier.epistemic.characterBeliefs) ? dossier.epistemic.characterBeliefs.map(b => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-sub">${esc(b.summary)}</div>
-                    <div class="intel-meta-line">${esc(b.basis)}</div>
-                  </div>
-                `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.characterBeliefs.reason)}</div>`}
-              </div>
-
-              <div class="epistemic-group artisan-epistemic-vellum-card">
-                <div class="epistemic-heading rumor">Rumors / Unverified Intelligence</div>
-                ${Array.isArray(dossier.epistemic.rumors) ? dossier.epistemic.rumors.map(r => `
-                  <div class="intel-row-item">
-                    <div class="intel-row-sub">${esc(r.summary)}</div>
-                    <div class="intel-meta-line tabular">Day ${r.day} · ${esc(r.source)} · Unverified (${r.confidence}%)</div>
-                  </div>
-                `).join('') : `<div class="intel-empty">${esc(dossier.epistemic.rumors.reason)}</div>`}
-              </div>
-            </div>
-
-          ${(() => {
-            const provLedger = getVisibleProvenanceLedger(sim?.state, dossier.id);
-            if (!provLedger) return '';
-            const badgeStyle = (prov) => {
-              if (prov === 'witnessed') return 'color:#8ed3a8;border-color:rgba(142,211,168,0.4)';
-              if (prov === 'recorded') return 'color:#e5c67e;border-color:rgba(229,198,126,0.4)';
-              if (prov === 'told') return 'color:#9cc6eb;border-color:rgba(156,198,235,0.4)';
-              if (prov === 'public') return 'color:#d4c7ad;border-color:rgba(212,199,173,0.35)';
-              return 'color:#e69b8a;border-color:rgba(230,155,138,0.4)';
-            };
-            const labelMap = {
-              witnessed: 'Witnessed',
-              told: 'Told by Eldar',
-              recorded: 'Authenticated Record',
-              public: 'Public Record',
-              rumour: 'Unverified Rumour'
-            };
-            const entries = [...provLedger.campaignMemories.slice(0, 8), ...provLedger.autobiographical.slice(0, 4)];
-            return `
-              <div class="dossier-section" data-dossier-section="provenance-ledger" data-testid="dossier-provenance-ledger">
-                <h3>What They Know &amp; Remember (3-Layer Provenance)</h3>
-                <p class="intel-note">Campaign-isolated memory with source attribution (${provLedger.conversationsCount} recorded exchanges). Undiscovered private secrets remain concealed.</p>
-                ${entries.length ? entries.map(m => `
-                  <div class="intel-row-item">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px">
-                      <span style="font-size:10px;padding:1px 6px;border-radius:3px;border:1px solid;${badgeStyle(m.provenance)}">${esc(labelMap[m.provenance] || m.provenance)}</span>
-                      <span class="intel-meta-inline tabular">${m.campaignDay > 0 ? `Day ${m.campaignDay}` : 'Pre-Campaign'} · ${esc(m.confidence)}</span>
-                    </div>
-                    <div class="intel-row-sub" style="color:var(--ink)">${esc(m.summary)}</div>
-                  </div>
-                `).join('') : '<div class="intel-empty">No campaign memories recorded yet.</div>'}
-                ${provLedger.commitments.length ? `
-                  <div class="intel-subhead" style="margin-top:8px">Active Pledges &amp; Commitments (${provLedger.commitments.length})</div>
-                  ${provLedger.commitments.slice(0, 5).map(c => `
-                    <div class="intel-row-item">
-                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                        <strong style="font-size:11.5px;color:var(--gold-bright)">${esc(c.summary)}</strong>
-                        <span class="intel-meta-inline tabular" style="color:${c.status === 'kept' ? 'var(--emerald)' : c.status === 'breached' ? '#e27b7e' : 'var(--gold)'}">${esc(c.status.toUpperCase())} · Due Day ${c.dueDay}</span>
-                      </div>
-                    </div>
-                  `).join('')}
-                ` : ''}
-              </div>
-            `;
-          })()}
-
-          <div class="dossier-section" data-dossier-section="personal-chronicle" data-testid="dossier-personal-chronicle">
-            <h3 class="artisan-book-ribbon">5. Personal Chronicle &amp; Campaign Memory</h3>
-            <div class="intel-subhead">Long-Term Salient Memories</div>
-            <div class="artisan-memory-plates-strip" aria-label="Illustrated archival plates">
-              ${memoryPlates.map(mp => `
-                <figure class="artisan-memory-plate">
-                  <img src="${esc(formatArtUrl(mp.img))}" alt="${esc(mp.caption)}" loading="lazy" referrerPolicy="no-referrer">
-                  <figcaption>${esc(mp.caption)}</figcaption>
-                </figure>
-              `).join('')}
-            </div>
-            ${Array.isArray(dossier.memories.semantic) ? dossier.memories.semantic.map(m => `
-              <div class="intel-row-item">
-                <div class="intel-row-sub">◆ ${esc(m.summary)}</div>
-                ${m.day ? `<div class="intel-meta-line tabular">Day ${m.day} · Salience ${m.salience ?? '—'}</div>` : ''}
-              </div>
-            `).join('') : `<div class="intel-empty">${esc(dossier.memories.semantic.reason)}</div>`}
-
-            <div class="intel-subhead">Recent Episodic Interactions</div>
-            ${Array.isArray(dossier.memories.episodic) ? dossier.memories.episodic.map(m => `
-              <div class="intel-row-item">
-                <div class="intel-row-sub">• ${esc(m)}</div>
-              </div>
-            `).join('') : `<div class="intel-empty">${esc(dossier.memories.episodic.reason)}</div>`}
-
-
           </div>
         </section>
       </div>
-      </div>
-      <footer class="artisan-book-footer">
-        <div class="artisan-book-footer-brand">
+
+      <!-- SLIM 44px BOTTOM ARCHIVAL FOOTER (No Duplicate Close Button) -->
+      <footer class="sd-footer">
+        <div class="sd-footer-brand">
           <span class="artisan-wax-seal" aria-hidden="true">♛</span>
           <span>HOUSE GARAMOV ARCHIVAL LEDGER · SEALED BY THE BLACK WARRANT</span>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div class="sd-footer-actions">
           <button type="button" class="cmd-btn" data-action="export-annals-html">Export Chronicle</button>
           <button type="button" class="cmd-btn" data-action="export-war-record-md">War Record (.md)</button>
           <button type="button" class="cmd-btn gold" data-action="export-war-record-pdf">War Record (.pdf)</button>
-          <button type="button" class="cmd-btn danger" data-action="close-modal">Close Ledger (Esc)</button>
         </div>
       </footer>
     </div>

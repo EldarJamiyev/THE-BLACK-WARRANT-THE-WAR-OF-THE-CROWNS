@@ -1074,7 +1074,27 @@ class BlackWarrantApp {
       window.addEventListener('pointerup', () => { miniDragging = false; });
     }
 
+    const syncHudOffsets = () => {
+      const crown = document.querySelector('.artisan-crown-banner');
+      const topbar = document.querySelector('.hud-topbar');
+      const crownH = crown && getComputedStyle(crown).display !== 'none' ? Math.round(crown.getBoundingClientRect().height) : 0;
+      const topbarH = topbar ? Math.round(topbar.getBoundingClientRect().height) : 52;
+      document.documentElement.style.setProperty('--hud-crown-h', `${crownH}px`);
+      document.documentElement.style.setProperty('--hud-topbar-h', `${Math.max(44, topbarH)}px`);
+      document.documentElement.style.setProperty('--hud-top-offset', `${crownH + Math.max(44, topbarH)}px`);
+    };
+    this._syncHudOffsets = syncHudOffsets;
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => syncHudOffsets());
+      const topbarEl = document.querySelector('.hud-topbar');
+      const crownEl = document.querySelector('.artisan-crown-banner');
+      if (topbarEl) ro.observe(topbarEl);
+      if (crownEl) ro.observe(crownEl);
+    }
+    requestAnimationFrame(syncHudOffsets);
+
     window.addEventListener('resize', () => {
+      syncHudOffsets();
       if (window.innerWidth > 960) {
         document.getElementById('rightOutliner')?.classList.remove('mobile-open');
       }
@@ -1964,6 +1984,33 @@ class BlackWarrantApp {
           telemetry.trackEvent(TELEMETRY_EVENTS.PRESENCE_CHARACTER_OPENED, { characterId: actEl.dataset.id, mode: 'parley' });
         }
         this.entityNav.openParley(actEl.dataset.id);
+      } else if (action === 'dossier-tab') {
+        audio.playClick();
+        const modal = actEl.closest('[data-testid="character-dossier-modal"]');
+        if (modal && typeof modal._activateDossierTab === 'function') {
+          const filterInput = modal.querySelector('#sdDossierFilterInput');
+          if (filterInput && filterInput.value) {
+            filterInput.value = '';
+            filterInput.dispatchEvent(new Event('input'));
+          }
+          modal._activateDossierTab(actEl.dataset.tab, false);
+        }
+      } else if (action === 'dossier-toggle-narrative') {
+        audio.playClick();
+        const modal = actEl.closest('[data-testid="character-dossier-modal"]');
+        const host = modal?.querySelector('#sdExpandedNarrativeHost');
+        if (host) {
+          const isHidden = host.hasAttribute('hidden');
+          if (isHidden) {
+            host.removeAttribute('hidden');
+            actEl.setAttribute('aria-expanded', 'true');
+            actEl.textContent = 'Collapse Full Narrative ▴';
+          } else {
+            host.setAttribute('hidden', 'until-found');
+            actEl.setAttribute('aria-expanded', 'false');
+            actEl.textContent = 'Expand Full Narrative ▾';
+          }
+        }
       } else if (action === 'open-dossier') {
         audio.playClick();
         if (actEl.dataset.presenceSource === 'settlement-hub') {
@@ -4851,6 +4898,94 @@ class BlackWarrantApp {
       canGoBack: Boolean(navMeta.canGoBack ?? this.entityNav.canGoBack())
     });
     backdrop.classList.add('open');
+    this._bindDossierInteractions(backdrop);
+  }
+
+  _bindDossierInteractions(backdrop) {
+    const modal = backdrop?.querySelector('[data-testid="character-dossier-modal"]');
+    if (!modal) return;
+    const tabs = [...modal.querySelectorAll('[role="tab"][data-action="dossier-tab"]')];
+    const panels = [...modal.querySelectorAll('[role="tabpanel"][data-dossier-panel]')];
+    const filterInput = modal.querySelector('#sdDossierFilterInput');
+    const filterBanner = modal.querySelector('#sdFilterBanner');
+
+    const activateTab = (tabId, focusTab = false) => {
+      if (!tabId) return;
+      modal.dataset.activeTab = tabId;
+      for (const tab of tabs) {
+        const sel = tab.dataset.tab === tabId;
+        tab.classList.toggle('active', sel);
+        tab.setAttribute('aria-selected', sel ? 'true' : 'false');
+        tab.tabIndex = sel ? 0 : -1;
+        if (sel && focusTab) tab.focus();
+      }
+      for (const panel of panels) {
+        const show = panel.dataset.dossierPanel === tabId;
+        if (show) {
+          panel.removeAttribute('hidden');
+          panel.tabIndex = 0;
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+          panel.removeAttribute('tabindex');
+        }
+      }
+      const scroller = modal.querySelector('.sd-workspace-body');
+      if (scroller) scroller.scrollTop = 0;
+    };
+
+    modal._activateDossierTab = activateTab;
+    activateTab('overview', false);
+
+    // WAI-ARIA arrow-key navigation across tabs + beforematch find-in-page sync
+    const tablist = modal.querySelector('[role="tablist"]');
+    tablist?.addEventListener('keydown', (ev) => {
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx < 0) return;
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); activateTab(tabs[(idx + 1) % tabs.length].dataset.tab, true); }
+      else if (ev.key === 'ArrowLeft') { ev.preventDefault(); activateTab(tabs[(idx - 1 + tabs.length) % tabs.length].dataset.tab, true); }
+      else if (ev.key === 'Home') { ev.preventDefault(); activateTab(tabs[0].dataset.tab, true); }
+      else if (ev.key === 'End') { ev.preventDefault(); activateTab(tabs[tabs.length - 1].dataset.tab, true); }
+    });
+    for (const panel of panels) {
+      panel.addEventListener('beforematch', () => activateTab(panel.dataset.dossierPanel, false));
+    }
+
+    // Live cross-tab filter bar
+    filterInput?.addEventListener('input', () => {
+      const q = String(filterInput.value || '').trim().toLowerCase();
+      const cards = [...modal.querySelectorAll('[data-sd-filterable]')];
+      if (!q) {
+        for (const c of cards) c.hidden = false;
+        if (filterBanner) { filterBanner.hidden = true; filterBanner.textContent = ''; }
+        activateTab(modal.dataset.activeTab || 'overview', false);
+        return;
+      }
+      let matches = 0;
+      let firstMatchPanel = null;
+      for (const panel of panels) {
+        let panelHas = false;
+        for (const card of panel.querySelectorAll('[data-sd-filterable]')) {
+          const hit = (card.textContent || '').toLowerCase().includes(q);
+          card.hidden = !hit;
+          if (hit) {
+            matches++;
+            panelHas = true;
+          }
+        }
+        if (panelHas) {
+          panel.removeAttribute('hidden');
+          if (!firstMatchPanel) firstMatchPanel = panel.dataset.dossierPanel;
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+        }
+      }
+      if (filterBanner) {
+        filterBanner.hidden = false;
+        filterBanner.textContent = matches > 0
+          ? `Showing ${matches} matching dossier section${matches === 1 ? '' : 's'} for “${filterInput.value.trim()}”`
+          : `No dossier records match “${filterInput.value.trim()}”.`;
+      }
+    });
   }
 
   focusLocationOnAtlas(locationId, opts = {}) {
