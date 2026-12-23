@@ -300,6 +300,72 @@ function resolveKeyKinshipCards(dossier) {
   });
 }
 
+function renderHistoricalParentDossierHTML(dossier, navMeta = {}) {
+  const record = dossier.legacyProfile || {};
+  const profile = dossier.literaryProfile || {};
+  const chronology = Array.isArray(record.chronology) ? record.chronology : [];
+  return `
+    <div class="dossier-modal artisan-book-dossier artisan-oak-frame" role="dialog" aria-label="Historical Character Dossier: ${esc(dossier.name)}" data-testid="character-dossier-modal" data-historical-only="true" data-character-id="${esc(dossier.id)}">
+      <div class="artisan-book-topbar">
+        <div class="artisan-book-topbar-brand">
+          <div class="artisan-book-topbar-title">
+            <strong>HOUSE GARAMOV · HISTORICAL FAMILY ARCHIVE · ${esc(dossier.name.toUpperCase())}</strong>
+            <small>${esc(record.statusLabel || 'Deceased · Historical Archive')} · Read-only record · No Campaign Day 1 presence</small>
+          </div>
+        </div>
+        <div class="dossier-header-actions">
+          ${navMeta.canGoBack ? '<button type="button" class="cmd-btn" data-action="nav-back">← Back</button>' : ''}
+          <button type="button" class="cmd-btn" data-action="open-chronicle-character" data-id="${esc(dossier.id)}">Chronicle Mentions</button>
+          <button type="button" class="cmd-btn danger" data-action="close-modal" aria-label="Close historical dossier">Close Dossier [Esc]</button>
+        </div>
+      </div>
+      <div class="artisan-book-cover">
+        <div class="dossier-grid artisan-book-spread">
+          <section class="dossier-col artisan-book-page-left artisan-vellum-sheet">
+            <div class="dossier-section" data-testid="historical-parent-identity">
+              <h3 class="artisan-book-ribbon">Historical Identity</h3>
+              <h2 class="dossier-name">${esc(dossier.name.toUpperCase())}</h2>
+              <div class="dossier-title">${esc(dossier.title)}</div>
+              <p class="dossier-prose artisan-dropcap">${esc(dossier.summary)}</p>
+              <p class="intel-note">${esc(record.archiveNotice || 'This is a historical archive entry, not an active campaign character.')}</p>
+              <p class="intel-note">${esc(record.profileNotice || 'Interpretive character-development guidance is separated from established biographical anchors.')}</p>
+            </div>
+            <div class="dossier-section" data-testid="historical-parent-chronology">
+              <h3 class="artisan-book-ribbon">Established Life Chronology</h3>
+              <div class="dossier-life-chronology">
+                ${chronology.map(item => `
+                  <article class="intel-row-item" data-timeline-age="${esc(item.ageLabel || item.age || '')}">
+                    <div class="intel-row-title"><strong>${esc(item.ageLabel || (item.age != null ? 'Age ' + item.age : 'Undated'))} · ${esc(item.title || 'Life event')}</strong></div>
+                    <div class="intel-row-sub">${esc(item.record || '')}</div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+            ${renderDossierProfileList('Professional Principles and Personal Doctrine', record.corePrinciples, 'historical-parent-core-principles')}
+            ${renderDossierProfileList('Lessons Passed to the Children', record.familyTeachings, 'historical-parent-family-teachings')}
+            ${renderDossierProfileList('Family Relationships and Inheritance', record.familyLegacy, 'historical-parent-family-legacy')}
+            ${renderDossierProfileList('Household Practices and Private Life', record.householdPractices, 'historical-parent-household-practices')}
+            <div class="dossier-section" data-testid="historical-parent-literary-profile">
+              <h3 class="artisan-book-ribbon">Character, Voice and Narrative Depth</h3>
+              ${renderDossierLiteraryExpansion(profile)}
+            </div>
+            <div class="dossier-section" data-testid="historical-parent-manuscript">
+              <h3 class="artisan-book-ribbon">Read the Companion Story</h3>
+              <p class="intel-note">The family scene is an undated pre-age-fifteen companion account. It expands ordinary life without changing the established execution, captivity or death chronology.</p>
+              <div class="dossier-manuscript-link-row">
+                <div><strong>${esc(record.manuscriptTitle || 'The Work That Outlasts Winter')}</strong><small>${esc(record.manuscriptPath || '')}</small></div>
+                <button type="button" class="cmd-btn gold" data-action="read-dossier-manuscript" data-path="${esc(record.manuscriptPath || '')}" data-title="${esc(record.manuscriptTitle || 'Companion Story')}">Read →</button>
+              </div>
+            </div>
+            <div class="intel-note" data-testid="historical-parent-gameplay-boundary">Archive access is read-only. Opening this record does not create a living NPC, change family or relationship values, add a unit, alter succession, or reveal unverified evidence.</div>
+          </section>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+
 export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) {
   const dossier = selectCharacterDossier(sim, characterId);
   if (!dossier.available) {
@@ -322,6 +388,8 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
       </div>
     `;
   }
+
+  if (dossier.historicalOnly) return renderHistoricalParentDossierHTML(dossier, navMeta);
 
   const isEldar = dossier.id === 'eldar_garamov';
   const canGoBack = Boolean(navMeta.canGoBack);
