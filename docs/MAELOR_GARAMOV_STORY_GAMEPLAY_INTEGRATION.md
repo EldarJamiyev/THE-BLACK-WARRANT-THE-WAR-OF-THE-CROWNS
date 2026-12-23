@@ -74,7 +74,7 @@ Seven movements:
 
 The prose is a historical dramatization. Unrecorded dialogue, sensory detail and immediate scene mechanics are illustrative and do not add documentary dates, characters, casualty totals or genealogy.
 
-## 4. Gameplay integration
+## 5. Gameplay integration
 
 The three one-shot templates in `game/maelor-garamov-legacy.js` are registered in `CAMPAIGN_EVENT_TEMPLATES` and use the existing campaign-event engine, durable one-shot story flags, existing choice effects and bounded project lifecycle.
 
@@ -86,7 +86,7 @@ The three one-shot templates in `game/maelor-garamov-legacy.js` are registered i
 
 All event conditions are derived from current authoritative state. No free grain, silver, labour, route, map marker, settlement, building, army or NPC is invented. Unaffordable options are not offered. Each template is one-shot and has a durable `second_founding:<key>` lock consistent with existing campaign-event lifecycle. Event history and project state remain within existing bounded containers.
 
-## 5. Systems coupling
+## 6. Systems coupling
 
 - **Households and labour:** labour diverted to roads, mines, defence or courts cannot simultaneously serve harvest and household work.
 - **Food and treasury:** an import order consumes silver and adds pending imports; arrival remains distinct from payment.
@@ -96,7 +96,7 @@ All event conditions are derived from current authoritative state. No free grain
 - **Survey and law:** 121 original pillars and 387 cairns belong to the founding survey; they are not an unbroken wall and are not new map pins.
 - **Historical memory:** the Chain-Breaker label and Measure-Keeper record remain distinct cultural/constitutional recollections.
 
-## 6. Strict invariants
+## 7. Strict invariants
 
 Never:
 - create a live Maelor NPC, present-day portrait identity, campaign party, office or location presence;
@@ -111,7 +111,7 @@ Never:
 - add supernatural explanations, destiny or plot armour;
 - determine any post-Day-1 campaign outcome.
 
-## 7. Verification
+## 8. Verification
 
 The integration tests verify:
 - binding Maelor identity and survey invariants;
