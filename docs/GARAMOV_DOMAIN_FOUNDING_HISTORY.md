@@ -63,6 +63,8 @@ The Domain is not self-sufficient. Imported grain and fuel, trade, labour, trans
 
 ## Related canon
 
+- [Maelor Garamov — The Chain and the Measure (historical companion)](../manuscript/maelor-garamov/the-chain-and-the-measure.md)
+- [Maelor story and gameplay integration contract](./MAELOR_GARAMOV_STORY_GAMEPLAY_INTEGRATION.md)
 - [The Three Hands of the First Garamov Compact](./THREE_HANDS_OF_THE_FIRST_COMPACT.md)
 - [The First Generations of House Garamov](./FIRST_GENERATIONS_HOUSE_GARAMOV.md)
 - [The Second Founding of the Garamov Domain](./GARAMOV_SECOND_FOUNDING_CANON.md)
