@@ -148,6 +148,10 @@ test('Toğrul battlefield presence follows location, availability and movement i
   assert.equal(resolveTogrulBattlePresence({ life: availableAtParty, partyLocationId: 'greybridge' }), false);
   assert.equal(resolveTogrulBattlePresence({ life: availableAtParty, partyLocationId: 'blackthorne_keep', partyInTransit: true }), false);
   assert.equal(resolveTogrulBattlePresence({ life: { ...availableAtParty, travelStatus: 'travelling' }, partyLocationId: 'blackthorne_keep' }), false);
+  assert.equal(resolveTogrulBattlePresence({ life: { ...availableAtParty, travelStatus: 'traveling' }, partyLocationId: 'blackthorne_keep' }), false,
+    'the Living Realm uses the exact travelStatus value traveling');
+  assert.equal(resolveTogrulBattlePresence({ life: { ...availableAtParty, availability: 'unavailable_travel' }, partyLocationId: 'blackthorne_keep' }), false,
+    'the Living Realm marks an active journey as unavailable_travel');
   assert.equal(resolveTogrulBattlePresence({ life: { ...availableAtParty, availability: 'medical_recovery' }, partyLocationId: 'blackthorne_keep' }), false);
   assert.equal(resolveTogrulBattlePresence({ life: null, partyLocationId: 'blackthorne_keep' }), false);
   assert.equal(resolveTogrulBattlePresence({ life: null, partyLocationId: 'greybridge', explicitlyPresent: true }), true);
