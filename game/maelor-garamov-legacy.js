@@ -159,7 +159,7 @@ export const MAELOR_LEGACY_EVENT_TEMPLATES = Object.freeze([
     oneShot: true,
     inspect(state) {
       const day = currentDay(state);
-      if (day < 2) return null;
+      if ((state?.meta?.playerPolityId || 'garamov_domain') !== 'garamov_domain' || day < 2) return null;
       const settlement = highestSettlement(state, 'scarcityLevel', 34);
       if (!settlement) return null;
       return {
@@ -179,7 +179,7 @@ export const MAELOR_LEGACY_EVENT_TEMPLATES = Object.freeze([
       if (treasury >= cost) {
         choices.push(makeChoice(
           'maelor_buy_measured_relief',
-          'Fund an authenticated import of ' + tonnes + ' tonnes for ' + formatCanonicalNumber(cost) + ' SM; record delivery separately from the order.',
+          'Fund an authenticated import order of ' + tonnes + ' tonnes at ' + formatCanonicalNumber(cost) + ' SM; record delivery separately from the order.',
           { treasurySM: -cost, pendingGrainImportsT: tonnes, honour: 2, legality: 3, mercy: 2 }
         ));
       }
@@ -210,7 +210,7 @@ export const MAELOR_LEGACY_EVENT_TEMPLATES = Object.freeze([
     oneShot: true,
     inspect(state) {
       const day = currentDay(state);
-      if (day < 3) return null;
+      if ((state?.meta?.playerPolityId || 'garamov_domain') !== 'garamov_domain' || day < 3) return null;
       const settlement = highestSettlement(state, 'unrest', 46);
       if (!settlement) return null;
       return {
@@ -253,6 +253,7 @@ export const MAELOR_LEGACY_EVENT_TEMPLATES = Object.freeze([
     cooldownDays: 3650,
     oneShot: true,
     inspect(state) {
+      if ((state?.meta?.playerPolityId || 'garamov_domain') !== 'garamov_domain') return null;
       const settlementStates = state?.livingRealm?.settlementStates || {};
       const routes = (state?.livingRealm?.tradeRoutes || [])
         .filter(route => route && (
@@ -297,7 +298,8 @@ export const MAELOR_LEGACY_EVENT_TEMPLATES = Object.freeze([
           settlementId: facts.settlementId,
           durationDays: 45,
           restoreDelta: { commercialActivity: 8 },
-          completionDelta: { tradeIntegrity: 5, unrest: -2 }
+          completionDelta: { tradeIntegrity: 5, unrest: -2 },
+          completionRouteDelta: { id: facts.routeId, flowRatioDelta: 0.28 }
         };
         choices.push(repair);
       }
