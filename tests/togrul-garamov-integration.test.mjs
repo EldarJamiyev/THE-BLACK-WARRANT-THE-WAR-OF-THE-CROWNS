@@ -136,6 +136,13 @@ test('Toğrul loyalty survives NPC memory reset and negative adjustment', () => 
 });
 
 test('Toğrul battlefield presence follows location, availability and movement instead of being assumed', () => {
+  const sim = new GameSimulation({ seed: 20261224 });
+  const liveToğrul = sim.state.livingRealm?.characterLives?.togrul_garamov;
+  const livePartyLocation = sim.state.logistics?.playerParty?.locationId;
+  assert.ok(liveToğrul, 'Toğrul must exist in the live campaign character-life state');
+  assert.equal(liveToğrul.locationId, 'blackthorne_keep');
+  assert.equal(resolveTogrulBattlePresence({ life: liveToğrul, partyLocationId: livePartyLocation }), true,
+    'Day 1 Toğrul is present with the Blackthorne party');
   const availableAtParty = { locationId: 'blackthorne_keep', availability: 'available', travelStatus: 'stationary' };
   assert.equal(resolveTogrulBattlePresence({ life: availableAtParty, partyLocationId: 'blackthorne_keep' }), true);
   assert.equal(resolveTogrulBattlePresence({ life: availableAtParty, partyLocationId: 'greybridge' }), false);
