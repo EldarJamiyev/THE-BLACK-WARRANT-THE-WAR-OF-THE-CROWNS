@@ -36,6 +36,7 @@ import { getGuidedFirstWeekBriefing } from '../onboarding.js';
 import { AUTHORED_EVENT_EXPANSION } from '../authored-event-expansion.js';
 import { evaluateGreatGatheringBargains } from '../war-council-engine.js';
 import { renderHouseholdAdministrationPanel } from './household-administration-panel.js';
+import { SOVEREIGN_ELECTOR_TRACKS } from '../sovereign-elector-ledger.js';
 
 function entityLinkButton(ref, label) {
   if (!ref || !ref.id) return esc(label);
@@ -678,6 +679,56 @@ function renderGaramovDomainOperationsPanel(sim) {
   `;
 }
 
+
+function renderSovereignElectorLedgerPanel(sim) {
+  const ledger = sim?.state?.politics?.sovereignElectorLedger || null;
+  const groups = [
+    { id:'sovereigns', title:'Empire & Crown Rulers' },
+    { id:'electors', title:'The Seven Electors' }
+  ];
+  const history = Array.isArray(ledger?.history) ? ledger.history.slice(0, 10) : [];
+  return `
+    <details class="intel-collapsible" data-testid="sovereign-elector-decisions">
+      <summary>
+        <span>Sovereign &amp; Elector Decisions · 15 Independent Offices</span>
+        <span class="intel-meta-inline tabular">${history.length ? history.length + ' recorded decisions' : 'No player decision recorded yet'}</span>
+      </summary>
+      <div class="intel-collapsible-body">
+        <p class="intel-note">Tracks record decisions made in the campaign. They do not cast an Elector vote, confirm a claimant, create a treaty, transfer troops, change borders or grant authority. A request, mandate, provisional review and completed legal act remain distinct.</p>
+        ${groups.map(group => `
+          <div class="intel-subhead">${esc(group.title)}</div>
+          ${SOVEREIGN_ELECTOR_TRACKS.filter(track => track.stream === group.id).map(track => {
+            const values = ledger?.streams?.[group.id] || {};
+            const populated = track.counters.filter(([key]) => Number(values[key] || 0) > 0);
+            return `
+              <div class="intel-row-item">
+                <div class="intel-row-title">
+                  <button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(track.id)}">${esc(track.name)}</button>
+                  <span class="intel-meta-inline">${group.id === 'electors' ? 'Electoral office' : 'Sovereign office'}</span>
+                </div>
+                <div class="intel-row-sub">${populated.length ? populated.map(([key,label]) => `${esc(label)}: ${Number(values[key] || 0)}`).join(' · ') : 'No recorded decision in this track yet.'}</div>
+              </div>
+            `;
+          }).join('')}
+        `).join('')}
+        ${history.length ? `
+          <div class="intel-subhead">Latest ruler and Elector consequences</div>
+          ${history.map(item => `
+            <div class="intel-row-item">
+              <div class="intel-row-title">
+                <strong>Day ${Number(item.day || 1)} · ${esc(item.characterName || item.characterId || 'Political office')}</strong>
+                <span class="intel-meta-inline">${esc(item.stream || '')}</span>
+              </div>
+              <div class="intel-row-sub">${esc(item.title || '')} · ${esc(item.choiceLabel || '')}</div>
+              <div class="intel-row-sub">${esc(item.summary || '')}</div>
+            </div>
+          `).join('')}
+        ` : ''}
+      </div>
+    </details>
+  `;
+}
+
 export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
   const s = sim.state;
   const eco = s.economy;
@@ -1117,6 +1168,8 @@ export function renderRoyalCourtDashboardHTML(sim, uiState = {}) {
       </details>
 
       ${renderGaramovDomainOperationsPanel(sim)}
+
+      ${renderSovereignElectorLedgerPanel(sim)}
 
       ${(() => {
         const cont = selectContinentalHousesAndInstitutions(sim);
