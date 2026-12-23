@@ -17,6 +17,7 @@ import { sealBilateralTreaty, tickActiveTreatiesDaily, breachTreaty } from './tr
 import { createInitialTimelapseState, ensureTimelapseState, recordTimelapseKeyframe } from './timelapse.js';
 import { createInitialDeepReachState, ensureDeepReachState, tickDeepReachDaily, applyDeepReachOrder, validateDeepReachState } from './deep-reach.js';
 import { createInitialGaramovDomainOperations, ensureGaramovDomainOperations, applyGaramovDomainOperationDelta } from './garamov-domain-operations.js';
+import { recordEldarDecision } from './eldar-decision-ledger.js';
 import { ensureWarCouncilState, summonVassalCommander, issueMilitaryDirective, tickWarCouncilDaily } from './war-council-engine.js';
 import { recordBattleReplay, ensureBattleReplays } from './battle-replay.js';
 import { CHRONICLE_BOOK_META, CHRONICLE_SURVEY_SECTORS, HISTORICAL_MILESTONES_CODEX } from './chronicle-book.js';
@@ -2610,6 +2611,14 @@ export class GameSimulation {
             graph: this.graph
           });
         }
+
+        // Record the already-applied choice once. This is an audit trail only:
+        // resource, relationship and evidence effects are not applied again.
+        recordEldarDecision(s, {
+          event: active,
+          choice,
+          day: (s.meta.totalDaysElapsed || 0) + 1
+        });
         if (active.authoredDomain && active.chainId && Number.isInteger(active.stage) && eff.authoredOutcome) {
           if (!s.politics.authoredEventOutcomes || typeof s.politics.authoredEventOutcomes !== 'object') {
             s.politics.authoredEventOutcomes = {};
