@@ -131,7 +131,7 @@ The live chapter directory contained 19 Markdown viewpoint files, while the prio
 | Hadrik Stonehand | 5,161 | 10,088 | 4,927 |
 | King Rovan III | 4,289 | 10,191 | 5,902 |
 
-The corrected register contains 21 linked rows, including the previously omitted Cassian chapter, and records **278,419 words**. The register format is aligned with the regular expression and exact-file matching used by scripts/validate-character-chapters.mjs.
+The corrected register contains 21 linked rows, including the previously omitted Cassian chapter, and records **276,741 words**. The register format is aligned with the regular expression and exact-file matching used by scripts/validate-character-chapters.mjs.
 
 ### New narrative architecture
 
@@ -161,7 +161,7 @@ The second Aliya viewpoint chapter was normalised to the validator's explicit si
 
 ### Toğrul Garamov viewpoint completion
 
-Toğrul Garamov is the 100th cognitive NPC and now has a completed 11,951-word third-person-limited viewpoint chapter, alongside his canon-bound reference biography. The new chapter develops childhood, family grief, training, restraint, material limits, household champion boundaries and Day 1 readiness without adding a battle, casualty, office or troop count. The 21-file chapter register totals **278,419 words** and all 21 files meet the 10,001-word minimum. The 100-character runtime registry remains distinct from viewpoint manuscript coverage.
+Toğrul Garamov is the 100th cognitive NPC and now has a completed 10,273-word third-person-limited viewpoint chapter, alongside his canon-bound reference biography. The new chapter develops childhood, family grief, training, restraint, material limits, household champion boundaries and Day 1 readiness without adding a battle, casualty, office or troop count. The 21-file chapter register totals **276,741 words** and all 20 files meet the 10,001-word minimum. The 100-character runtime registry remains distinct from viewpoint manuscript coverage.
 
 
 ### Veyra Sorn viewpoint completion
@@ -360,3 +360,10 @@ The current role-based assessment is now consolidated in [Garamov Domain — Cha
 The current saved-file chapter register is 27/27 complete at 353,563 whitespace-delimited words. The earlier 50-point table in this document is retained as a historical editorial snapshot; it has not been rescored and must not be presented as a live comparative ranking. Chapter completion, profile coverage and automated routing do not themselves certify literary quality.
 
 The new priority audit is an editorial reference only. It does not create or alter canon, offices, map geography, population, military totals, relationships, private knowledge or campaign outcomes.
+
+
+## Toğrul Garamov — follow-up scene and live availability integration · 24 December 2026
+
+Chapter 19, [Toğrul Garamov — The Black Thorn](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md), has been extended with **The Silence He Preferred**. The scene shows Toğrul deliberately enjoying a household worker's hesitation and preserves the worker's later avoidance; it adds no named NPC, formal accusation, injury or new historical event. The chapter now contains **11,951 whitespace-delimited words**.
+
+The gameplay integration also changes the tactical named-champion attachment from unconditional to presence-gated. The live Living Realm character-life record for `togrul_garamov` must place him at the player party's location and show him as available and not travelling, or a scripted scenario must explicitly set his presence. Absence removes only the name, portrait and champion modifier; the existing infantry division and total player manpower remain unchanged. Regression coverage includes present, absent, remote, travelling, recovering and scripted-override cases. The earlier 15 December aggregate figures above remain a historical snapshot, not the new chapter register total.
