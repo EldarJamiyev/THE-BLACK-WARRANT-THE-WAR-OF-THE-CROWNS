@@ -24,8 +24,6 @@ When the door closed, the room returned to its quieter sounds: the faint pull of
 
 Eldar did not mistake a quiet room for a quiet day.
 
-The winter reserve book lay open beside the survey register. The recorded grain reserve remained 1,900 tonnes. It was a substantial store, not an inexhaustible one. The number had meaning only because the sacks existed, the granaries remained sound, the routes could carry deliveries, the records could be checked, and the households for whom the grain was held could actually receive it. A sum on a page did not become bread merely because a sovereign had read it.
-
 The same was true of the frontier.
 
 A line on the survey map could establish where a boundary had been measured. It could not tell him whether a timber brace had split overnight, whether a mule had gone lame on a pass, whether a watchman had seen a stranger clearly, or whether a report had travelled by the road it claimed to describe. The 121 pillars, 387 cairns and 31 watch stations were instruments of law and administration. They were not a wall against weather, error or human choice.
