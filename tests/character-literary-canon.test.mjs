@@ -133,7 +133,7 @@ test('short individual biographies expose the full literary dossier and manuscri
 });
 
 
-test('all 138 canonical and regional characters render their full biography and manuscript archive', () => {
+test('all 139 canonical and regional characters render their full biography and manuscript archive', () => {
   const sim = new GameSimulation({ seed: 20261220 });
   const cast = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
   assert.equal(cast.length, 139);
@@ -1082,4 +1082,15 @@ test('Kael Draven Chapter 25, dossier route and literary guidance preserve canon
   const canon = readFileSync(new URL('../docs/KAEL_DRAVEN_CANON_EXPANSION.md', import.meta.url), 'utf8');
   assert.match(canon, /Conditional campaign scenarios — not pre-campaign history/);
   assert.match(canon, /The Deep Reach remains a lawful subsurface engineering/i);
+});
+
+test('generated settlement steward dossiers show their recorded biography and personality measures', () => {
+  const sim = new GameSimulation({ seed: 20261224 });
+  const html = renderCharacterDossierModalHTML(sim, 'steward_blackthorne_keep');
+  assert.match(html, /data-character-id="steward_blackthorne_keep"/);
+  assert.match(html, /Lawful resident Domain Warden-Reeve stationed at Blackthorne Keep/);
+  assert.match(html, /data-testid="dossier-personality-snapshot"/);
+  assert.match(html, /Recorded temperament measures:/);
+  assert.match(html, /Honour 82\\/100/);
+  assert.match(html, /Pragmatism 84\\/100/);
 });
