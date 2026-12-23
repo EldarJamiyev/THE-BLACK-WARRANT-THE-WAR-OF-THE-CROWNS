@@ -78,7 +78,7 @@ test('player choices persist attributed sovereign and Elector records without ch
   }
   assert.deepEqual((sim.state.politics.electors || []).map(item => ({ id:item.id, leaning:item.leaning, support:item.eldarSupport })), votesBefore);
   assert.equal(JSON.stringify(sim.state.logistics?.domainForces || {}), forcesBefore);
-  const restored = expandSnapshotObject(compactSnapshotObject(sim.state));
+  const restored = expandSnapshotObject(JSON.parse(JSON.stringify(compactSnapshotObject(sim.state))));
   assert.deepEqual(getSovereignElectorLedger(restored), getSovereignElectorLedger(sim.state));
   assert.equal(getSovereignElectorLedger(sim.state).history.length, 15);
 });
