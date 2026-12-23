@@ -79,6 +79,32 @@ export const TOGRUL_GARAMOV_CANON = Object.freeze({
     combatDisciplines: Object.freeze(['armoured combat', 'wrestling and grappling', 'close formation fighting', 'weapon retention and disarming', 'mounted fighting', 'breach and assault work']),
     supportingSkills: Object.freeze(['mountain warfare', 'tracking and terrain reading', 'ambush recognition', 'field survival', 'horsemanship', 'weapon care', 'wounded-person extraction', 'basic battlefield first aid'])
   }),
+  behavioralModel: Object.freeze({
+    attachment: 'Directed attachment to Eldar is absolute and immutable. It does not automatically extend to every family member, institution or person Eldar protects.',
+    dominance: 'Toğrul can take genuine satisfaction in dominance, fear and close violence. Flat affect does not make that appetite metaphorical or harmless; it creates social and evidentiary costs when people alter what they say around him.',
+    restraint: 'High task discipline and low spontaneous restraint coexist. He can maintain equipment, hold assigned ground and follow a clear order while still wanting to continue after an opponent yields. Repeated practice must show decisions made before Eldar intervenes, without transferring Eldar’s personal authority.',
+    threatAssessment: 'He must separate observed conduct, inference, rumour and corroborated evidence. Proximity to Eldar is not proof of hostile intent; fear and urgency do not authenticate a source.',
+    bodilyFeedback: 'Absent pain is a missing warning signal, not general numbness. Function, visible injury, blood loss, fatigue, movement, balance, grip and professional inspection remain usable evidence.',
+    selectiveAttachment: 'His care is narrow and particular. Protection, duty or respect for expertise can motivate useful conduct without converting him into a universally merciful or secretly gentle man.',
+    identity: 'He values usefulness, competence, equipment readiness, family proximity and chosen brotherhood. He has no ambition for office, independent command or sovereignty; an idle interval is not a character failure.'
+  }),
+  materialConstraints: Object.freeze([
+    'His 204 cm, 124 kg frame requires properly fitted armour, tack, furniture and equipment; mass increases food, recovery and maintenance demands.',
+    'Narrow stairs, low doors, cramped rooms, unstable slopes, mud, deep snow and exposed crossings can reduce reach, speed, balance or access.',
+    'A polehammer or poleaxe depends on balance, haft integrity, fittings, grip, leverage and space; strength does not prevent equipment failure.',
+    'A wound can impair movement or cause blood loss and shock before Toğrul recognises its severity. Medical restrictions and recovery time override his self-assessment.'
+  ]),
+  socialConsequences: Object.freeze([
+    'Fear can produce silence, guarded answers, false agreement, omitted details or avoidance. None of these reactions proves guilt or disloyalty.',
+    'A witness may accept a correction without restoring trust. Apology, successful protection or later restraint does not erase the first encounter.',
+    'Respect, trust, fear, affection and resentment remain separate directed relationship dimensions; do not compress them into one reputation score.',
+    'Toğrul cannot interview, investigate, adjudicate or control access merely because his presence deters a threat. Existing household, civil and intelligence authorities retain their roles.'
+  ]),
+  battleReadiness: Object.freeze({
+    requiredChecks: Object.freeze(['present', 'medicallyFit', 'equipped', 'assigned']),
+    failureRule: 'If any required check fails, omit the named champion attachment and its formation modifiers. Keep the formation and its soldier count; do not remove or add manpower to represent Toğrul.',
+    legacyRule: 'When no readiness snapshot is supplied, only the specifically established Frostgate Pass attachment is assumed present. Other battles require an explicit readiness snapshot.'
+  }),
   narrative: Object.freeze({
     core: 'A physically exceptional, nearly expressionless and frightening front-line warrior whose absolute personal allegiance is to his older brother Eldar. His established sadistic and violent traits remain intact, but never produce a smile, laugh, grin, or theatrical display. He is neither a ruler nor a commander and has no ambition for the throne.',
     dramaticContradiction: 'The man who is hardest for the household to restrain is the brother who stops when Eldar tells him to stop. Eldar’s authority over him rests on lifelong trust, candour and family bond, never supernatural control or physical domination.',
