@@ -12,16 +12,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Garam · Northern Watch & Compact",
     "counters": [
       [
-        "rovan_watch_reports_verified",
-        "Watch reports verified"
+        "rovan_watch_evidence_decisions",
+        "Watch evidence decisions"
       ],
       [
-        "rovan_levy_burdens_reviewed",
-        "Levy burdens reviewed"
+        "rovan_levy_burden_decisions",
+        "Levy burden decisions"
       ],
       [
-        "rovan_northern_cost_accounts",
-        "Northern cost accounts"
+        "rovan_northern_cost_decisions",
+        "Northern cost decisions"
       ]
     ]
   },
@@ -32,16 +32,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Ashen · Provincial Capacity & Imperial Order",
     "counters": [
       [
-        "darius_provincial_capacity_reviews",
-        "Provincial capacity reviews"
+        "darius_provincial_capacity_decisions",
+        "Provincial capacity decisions"
       ],
       [
-        "darius_local_schedule_authorizations",
-        "Local schedule authorizations"
+        "darius_local_schedule_decisions",
+        "Local schedule decisions"
       ],
       [
-        "darius_decree_implementation_audits",
-        "Decree implementation audits"
+        "darius_decree_audit_decisions",
+        "Decree audit decisions"
       ]
     ]
   },
@@ -52,16 +52,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Eastern Steppe · Clan Water & Seasonal Shares",
     "counters": [
       [
-        "arslan_cistern_access_hearings",
-        "Cistern access hearings"
+        "arslan_cistern_access_decisions",
+        "Cistern access decisions"
       ],
       [
-        "arslan_seasonal_water_shares",
-        "Seasonal water shares"
+        "arslan_seasonal_share_decisions",
+        "Seasonal share decisions"
       ],
       [
-        "arslan_clan_review_records",
-        "Clan review records"
+        "arslan_clan_record_decisions",
+        "Clan record decisions"
       ]
     ]
   },
@@ -72,16 +72,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Avarra · Pass Council & Maintenance",
     "counters": [
       [
-        "yseld_pass_condition_reviews",
-        "Pass condition reviews"
+        "yseld_pass_inspection_decisions",
+        "Pass inspection decisions"
       ],
       [
-        "yseld_maintenance_duty_schedules",
-        "Maintenance duty schedules"
+        "yseld_maintenance_duty_decisions",
+        "Maintenance duty decisions"
       ],
       [
-        "yseld_toll_charter_safeguards",
-        "Toll charter safeguards"
+        "yseld_toll_charter_decisions",
+        "Toll charter decisions"
       ]
     ]
   },
@@ -92,16 +92,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Ordel · River Allocation & Cargo Records",
     "counters": [
       [
-        "talia_gauge_manifest_reconciliations",
-        "Gauge/manifest reconciliations"
+        "talia_gauge_manifest_decisions",
+        "Gauge/manifest decisions"
       ],
       [
-        "talia_downstream_allocation_reviews",
-        "Downstream allocation reviews"
+        "talia_downstream_allocation_decisions",
+        "Downstream allocation decisions"
       ],
       [
-        "talia_cargo_receipt_audits",
-        "Cargo receipt audits"
+        "talia_cargo_receipt_decisions",
+        "Cargo receipt decisions"
       ]
     ]
   },
@@ -112,16 +112,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Skeld · Pilot Evidence & Maritime Articles",
     "counters": [
       [
-        "ysra_pilot_warning_reviews",
-        "Pilot warning reviews"
+        "ysra_pilot_warning_decisions",
+        "Pilot warning decisions"
       ],
       [
-        "ysra_crew_readiness_audits",
-        "Crew readiness audits"
+        "ysra_crew_readiness_decisions",
+        "Crew readiness decisions"
       ],
       [
-        "ysra_articles_hearings",
-        "Articles hearings"
+        "ysra_articles_hearing_decisions",
+        "Articles hearing decisions"
       ]
     ]
   },
@@ -132,16 +132,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Thornwald · Guest Right & Wayhouse Duty",
     "counters": [
       [
-        "maelin_guest_right_hearings",
-        "Guest Right hearings"
+        "maelin_guest_right_decisions",
+        "Guest Right decisions"
       ],
       [
-        "maelin_wayhouse_condition_reviews",
-        "Wayhouse condition reviews"
+        "maelin_wayhouse_capacity_decisions",
+        "Wayhouse capacity decisions"
       ],
       [
-        "maelin_guest_protection_audits",
-        "Guest protection audits"
+        "maelin_guest_protection_decisions",
+        "Guest protection decisions"
       ]
     ]
   },
@@ -152,16 +152,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Valedorn · Incumbent Government & Public Record",
     "counters": [
       [
-        "isolde_crownlands_duty_reviews",
-        "Crownlands duty reviews"
+        "isolde_crownlands_duty_decisions",
+        "Crownlands duty decisions"
       ],
       [
-        "isolde_palace_command_scope_reviews",
-        "Palace command-scope reviews"
+        "isolde_palace_command_decisions",
+        "Palace command decisions"
       ],
       [
-        "isolde_public_notice_audits",
-        "Public notice audits"
+        "isolde_public_notice_decisions",
+        "Public notice decisions"
       ]
     ]
   },
@@ -172,16 +172,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Church of First Light · Sanctuary & Charter",
     "counters": [
       [
-        "aurelian_sanctuary_reviews",
-        "Sanctuary reviews"
+        "aurelian_sanctuary_decisions",
+        "Sanctuary decisions"
       ],
       [
-        "aurelian_charter_compliance_reviews",
-        "Charter compliance reviews"
+        "aurelian_charter_compliance_decisions",
+        "Charter compliance decisions"
       ],
       [
-        "aurelian_recognition_independence_records",
-        "Recognition independence records"
+        "aurelian_recognition_process_decisions",
+        "Recognition process decisions"
       ]
     ]
   },
@@ -192,16 +192,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Western Houses · Mandate & Shield Obligations",
     "counters": [
       [
-        "cedric_western_mandate_hearings",
-        "Western mandate hearings"
+        "cedric_western_mandate_decisions",
+        "Western mandate decisions"
       ],
       [
-        "cedric_house_obligation_reviews",
-        "House obligation reviews"
+        "cedric_house_obligation_decisions",
+        "House obligation decisions"
       ],
       [
-        "cedric_shield_authorization_checks",
-        "Shield authorization checks"
+        "cedric_shield_authorization_decisions",
+        "Shield authorization decisions"
       ]
     ]
   },
@@ -212,16 +212,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Northern Marches · Village Protection & Patrol",
     "counters": [
       [
-        "valric_village_petition_hearings",
-        "Village petition hearings"
+        "valric_village_petition_decisions",
+        "Village petition decisions"
       ],
       [
-        "valric_patrol_capacity_reviews",
-        "Patrol capacity reviews"
+        "valric_patrol_capacity_decisions",
+        "Patrol capacity decisions"
       ],
       [
-        "valric_northern_mandate_records",
-        "Northern mandate records"
+        "valric_northern_mandate_decisions",
+        "Northern mandate decisions"
       ]
     ]
   },
@@ -232,16 +232,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Goldmere · Grain Access & Convoy Accounting",
     "counters": [
       [
-        "elsbeth_grain_access_reviews",
-        "Grain access reviews"
+        "elsbeth_grain_access_decisions",
+        "Grain access decisions"
       ],
       [
-        "elsbeth_contract_reserve_reconciliations",
-        "Contract/reserve reconciliations"
+        "elsbeth_contract_reserve_decisions",
+        "Contract/reserve decisions"
       ],
       [
-        "elsbeth_convoy_release_audits",
-        "Convoy release audits"
+        "elsbeth_convoy_release_decisions",
+        "Convoy release decisions"
       ]
     ]
   },
@@ -252,16 +252,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Veyrmark · Enforceable Neutrality",
     "counters": [
       [
-        "othmar_guarantee_reviews",
-        "Guarantee reviews"
+        "othmar_guarantee_decisions",
+        "Guarantee decisions"
       ],
       [
-        "othmar_neutrality_enforcement_audits",
-        "Neutrality enforcement audits"
+        "othmar_neutrality_enforcement_decisions",
+        "Neutrality enforcement decisions"
       ],
       [
-        "othmar_elector_mandate_records",
-        "Elector mandate records"
+        "othmar_elector_mandate_decisions",
+        "Elector mandate decisions"
       ]
     ]
   },
@@ -272,16 +272,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Ironvale · Fuel, Labour & Foundry Delivery",
     "counters": [
       [
-        "oswin_fuel_capacity_reviews",
-        "Fuel capacity reviews"
+        "oswin_fuel_capacity_decisions",
+        "Fuel capacity decisions"
       ],
       [
-        "oswin_foundry_workforce_audits",
-        "Foundry workforce audits"
+        "oswin_foundry_workforce_decisions",
+        "Foundry workforce decisions"
       ],
       [
-        "oswin_industrial_contract_reviews",
-        "Industrial contract reviews"
+        "oswin_industrial_contract_decisions",
+        "Industrial contract decisions"
       ]
     ]
   },
@@ -292,16 +292,16 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
     "title": "Chartered Cities · Municipal Mandate & Trade Law",
     "counters": [
       [
-        "lysa_city_mandate_hearings",
-        "City mandate hearings"
+        "lysa_city_mandate_decisions",
+        "City mandate decisions"
       ],
       [
-        "lysa_charter_enforcement_reviews",
-        "Charter enforcement reviews"
+        "lysa_charter_enforcement_decisions",
+        "Charter enforcement decisions"
       ],
       [
-        "lysa_public_vote_records",
-        "Public vote records"
+        "lysa_public_vote_record_decisions",
+        "Public vote record decisions"
       ]
     ]
   }
