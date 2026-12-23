@@ -3,7 +3,7 @@
   "description": "Catalog of 240 protected original JPG/JPEG artworks and 77 derived WebP variants, with separately indexed supplemental character portraits.",
   "totals": {
     "originalArtworks": 240,
-    "jpg": 278,
+    "jpg": 279,
     "characters": 108,
     "locations": 123,
     "factions": 9,
@@ -18,7 +18,7 @@
       "saints_rest"
     ],
     "supplementalCharacterProfilePortraits": 13,
-    "additionalCharacterPortraits": 24
+    "additionalCharacterPortraits": 25
   },
   "characters": {
     "abbess-celeste-morn": {
@@ -1322,6 +1322,10 @@
     "lord-corvin-garamov-collateral-noble": {
       "title": "Lord Corvin Garamov — Collateral Noble of House Garamov",
       "path": "assets/art/characters/Lord Corvin Garamov, a collateral noble of House Garamov and private political petitioner who holds no formal office, epithet, or military command..jpg"
+    },
+    "roderan-garamov-lord-marshal-frost-vanguard": {
+      "title": "Roderan Garamov — Lord Marshal of the Frost-Vanguard",
+      "path": "assets/art/characters/Roderan Garamov, the common-born decorated veteran and Lord Marshal of the Frost-Vanguard—who rose through frontier service rather than inherited ducal title—is the late father of Serella, El.jpg"
     }
   }
 }

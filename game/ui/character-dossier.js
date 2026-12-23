@@ -470,7 +470,6 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
   const activeRoutineTitle = `Current Routine (${formatDossierFieldLabel(watchBlock)})`;
   const activeRoutineSummary = dossier.characterLife?.currentActivity
     || (isEldar ? 'Inspect 200-man Black Banner central cadre & 31 watch-station logs.' : 'Attending court and realm duties.');
-  const orgBanner = getCharacterOrganizationBanner(dossier.character || { id: dossier.id });
   const orgBannerId = typeof orgBanner === 'string' ? orgBanner : orgBanner?.entityId || (isEldar ? 'black_banner' : null);
   const commitments = dossier.commitments || {};
   const activePromises = Array.isArray(commitments.activePromises) ? commitments.activePromises : [];
