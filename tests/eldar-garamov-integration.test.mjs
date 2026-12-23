@@ -80,7 +80,7 @@ test('decision ledger is idempotent, bounded and records only supplied witness s
 test('a resolved campaign dilemma writes an auditable decision that survives save/load', () => {
   const sim = new GameSimulation({ seed: 20261224 });
   const event = AUTHORED_EVENT_EXPANSION.find(item =>
-    item.authoredDomain && !item.chainId && !item.requiresFlag && item.choices?.some(choice => choice.effects?.personalConsequence)
+    item.authoredDomain === 'personal' && !item.chainId && item.choices?.some(choice => choice.effects?.personalConsequence)
   );
   assert.ok(event, 'a real authored dilemma must be available');
   const choice = event.choices[0];
