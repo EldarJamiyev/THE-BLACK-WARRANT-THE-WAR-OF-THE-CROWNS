@@ -35,6 +35,7 @@ import { DEEP_REACH_MAP_LOCATION, KORVIN_VARGA_CHARACTER } from '../deep-reach.j
 import { EVELYNE_MARCELL_STORYCARD_ONLY } from '../blackthorne-court-cast.js';
 import { buildLocalAuthorityCharacter } from '../npc-brain.js';
 import { getCharacterLiteraryProfile } from '../character-literary-canon.js';
+import { getGaramovParentalLegacy } from '../garamov-parental-legacy.js';
 import { ROUTE_EDGES } from '../province-graph.js';
 import { getDefaultExpandedWorld } from '../world-expansion.js';
 import {

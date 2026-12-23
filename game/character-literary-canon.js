@@ -3,6 +3,7 @@
  * Development guidance is not a source of new historical events.
  */
 import { getExpandedCharacterJourney } from './character-journey-weave.js';
+import { getGaramovParentalLegacy } from './garamov-parental-legacy.js';
 import { GARAMOV_FOUR_LITERARY_PROFILES } from './garamov-four-character-canon.js';
 import { BLACKTHORNE_HOUSEHOLD_LITERARY_PROFILES } from './blackthorne-household-canon.js';
 import { BLACKTHORNE_COURT_LITERARY_PROFILES } from './blackthorne-court-cast.js';
