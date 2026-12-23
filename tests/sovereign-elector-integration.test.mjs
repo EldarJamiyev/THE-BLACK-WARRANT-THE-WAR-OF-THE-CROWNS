@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { GameSimulation } from '../game/engine-core.js';
 import { AUTHORED_EVENT_EXPANSION, AUTHORED_STORY_ARCS } from '../game/authored-event-expansion.js';
-import { SOVEREIGN_ELECTOR_TRACKS, getSovereignElectorLedger } from '../game/sovereign-elector-ledger.js';
+import { SOVEREIGN_ELECTOR_TRACKS, applySovereignElectorDelta, getSovereignElectorLedger } from '../game/sovereign-elector-ledger.js';
 import { compactSnapshotObject, expandSnapshotObject } from '../game/save-compactor.js';
 import { renderRoyalCourtDashboardHTML } from '../game/ui/court-dashboard.js';
 import { getExpandedCharacterJourney } from '../game/character-journey-weave.js';
@@ -110,4 +110,31 @@ test('all fifteen political identities route Volume XL through their character d
     assert.ok(journey.supplementalHistoryDocuments.includes(document), 'missing supplemental-history route for ' + characterId);
     assert.ok(journey.supplementalStoryCycleDocuments.includes(document), 'missing story-cycle route for ' + characterId);
   }
+});
+
+
+test('the bounded decision ledger retains unique IDs after its 80-record history window', () => {
+  const state = { politics:{} };
+  const track = SOVEREIGN_ELECTOR_TRACKS.find(item => item.id === 'rovan_iii');
+  const counter = track.counters[0][0];
+  for (let index=0; index<85; index++) {
+    const result = applySovereignElectorDelta(state, {
+      stream:'sovereigns',
+      characterId:'rovan_iii',
+      counters:{[counter]:1},
+      summary:'A distinct player decision is attributed.'
+    }, {
+      day:index+1,
+      eventId:'ledger-retention-' + index,
+      title:'Ledger retention test',
+      choiceLabel:'Record a bounded decision',
+      location:'Rimegard'
+    });
+    assert.equal(result.applied, true);
+  }
+  const ledger = getSovereignElectorLedger(state);
+  assert.equal(ledger.history.length, 80);
+  assert.equal(ledger.sequence, 85);
+  assert.equal(new Set(ledger.history.map(item => item.id)).size, 80);
+  assert.equal(ledger.streams.sovereigns[counter], 85);
 });
