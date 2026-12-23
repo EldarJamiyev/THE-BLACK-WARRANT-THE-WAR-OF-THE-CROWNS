@@ -10,6 +10,7 @@ import { formatChoiceEffectsPreview } from './events-deck.js';
 import { formatCanonicalNumber } from './i18n.js';
 import { getBlackfrostPhenomena } from './blackfrost-system.js';
 import { HALVAR_GARAMOV_ID } from './halvar-garamov-canon.js';
+import { MAELOR_LEGACY_EVENT_TEMPLATES } from './maelor-garamov-legacy.js';
 
 export const CAMPAIGN_EVENT_HISTORY_LIMIT = 240;
 export const CAMPAIGN_WORLD_EVENT_LIMIT = 240;
@@ -1111,7 +1112,8 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
         ]
       };
     }
-  }
+  },
+  ...MAELOR_LEGACY_EVENT_TEMPLATES
 ]);
 
 function isOnCooldown(ecosystem, key, day) {
@@ -1226,6 +1228,7 @@ export function recordCampaignDilemmaResolution(state, event, choiceId, resolved
       startedOnDay: day, endsOnDay: day + Math.max(1, Math.floor(Number(project.durationDays) || 1)),
       restoreDelta: { ...(project.restoreDelta || {}) },
       completionDelta: { ...(project.completionDelta || {}) },
+      completionRouteDelta: project.completionRouteDelta ? { ...project.completionRouteDelta } : null,
       status: 'active'
     });
     ecosystem.locationProjects = ecosystem.locationProjects.slice(0, 32);
@@ -1279,6 +1282,13 @@ function tickDomainLocationProjects(state, ecosystem, day) {
     if (!project || project.status !== 'active' || day < Number(project.endsOnDay || Infinity)) continue;
     applyLocationProjectDelta(state, project.settlementId, project.restoreDelta);
     applyLocationProjectDelta(state, project.settlementId, project.completionDelta);
+    if (project.completionRouteDelta?.id) {
+      const route = (state?.livingRealm?.tradeRoutes || []).find(item => item?.id === project.completionRouteDelta.id);
+      if (route) {
+        route.currentFlowRatio = Math.max(0, Math.min(1, Number(((route.currentFlowRatio ?? 1) + Number(project.completionRouteDelta.flowRatioDelta || 0)).toFixed(3))));
+        if (route.currentFlowRatio >= 0.72 && ['disrupted', 'blockaded', 'strained'].includes(route.status)) route.status = 'open';
+      }
+    }
     project.status = 'completed';
     project.completedOnDay = day;
     pushBounded(ecosystem.history, {
