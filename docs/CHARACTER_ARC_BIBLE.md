@@ -264,7 +264,7 @@ All new journey work follows the shared progression: public function → private
 
 ## Toğrul Garamov — viewpoint manuscript completion
 
-Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is complete at **11,301 words**. His separate [canon-bound reference biography](../manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md) remains the companion source. The chapter and biography preserve the 100/100 Toğrul → Eldar loyalty invariant, his household-champion role, and all limits on command, Black Banner enrolment, troop totals, succession and knowledge.
+Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is a completed chapter, now extended with **The Silence He Preferred**, a canon-bounded scene showing deliberate intimidation and its ordinary household cost. His separate [canon-bound reference biography](../manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md) remains the companion source. The chapter and biography preserve the 100/100 Toğrul → Eldar loyalty invariant, his household-champion role, and all limits on command, Black Banner enrolment, troop totals, succession and knowledge.
 
 
 ## Toğrul Garamov — authored campaign arc
@@ -273,6 +273,9 @@ Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/chara
 
 **The Witness Who Changed His Answer** is a separate three-stage, branch-dependent authored arc. It explores how Toğrul's intimidating presence can make a household witness less candid and an account less reliable. The player chooses a response, a verification procedure and a lasting role boundary for Toğrul. Fear is never treated as proof of guilt; Garran, Odran and the proper record-holders retain their existing remits. All three stages write participant-specific consequences through the existing event and memory pipeline. The new arc does not replace or extend the existing training arc.
 
+
+
+**The Silence He Preferred — story/gameplay bridge:** Chapter 19 now shows Toğrul deliberately enjoying a household worker's hesitation and the worker's subsequent avoidance. The scene does not redeem him, establish a formal accusation or create a campaign memory. It explains why the live **Witness Who Changed His Answer** arc matters: intimidation can reduce candour and damage future cooperation without producing a bruise or proving guilt. Tactical attachment is now conditional on Toğrul's live Living Realm location and availability, or an explicit scenario presence flag; his specialist bonus never appears as a universal passive modifier.
 
 ---
 
