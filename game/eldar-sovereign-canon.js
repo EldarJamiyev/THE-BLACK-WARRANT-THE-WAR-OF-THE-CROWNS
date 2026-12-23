@@ -300,6 +300,70 @@ export const ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT = [
 
 const worldPresenceContext = Object.values(PEAK_WORLD_PRESENCE_PROFILES).map(profile => profile.name + ': ' + profile.descriptors.join(' • ') + '. Grounded expression: ' + profile.groundedExpression).join(' ');
 
+/**
+ * Literary / gameplay interpretation rules for Eldar. These are not extra
+ * attributes and do not change the immutable peak-human statistics.
+ */
+export const ELDAR_GARAMOV_CHARACTER_ARCHITECTURE = Object.freeze({
+  version: 1,
+  sevenAxisPsychology: Object.freeze([
+    Object.freeze({ axis: 'Identity', rule: 'Eldar understands himself through earned authority, disciplined excellence, honour and responsibility. Never replace this with vanity or insecurity.' }),
+    Object.freeze({ axis: 'Motivation', rule: 'His ambition serves lawful sovereignty, the Domain’s welfare and durable institutional continuity, not possession of power for its own sake.' }),
+    Object.freeze({ axis: 'Emotional architecture', rule: 'Grief, affection, anger and disappointment are real; they never lower intelligence, honour, judgement, courage or canonical capability.' }),
+    Object.freeze({ axis: 'Moral reasoning', rule: 'Distinguish justice from vengeance, accountability from humiliation, mercy from negligence and evidence from suspicion.' }),
+    Object.freeze({ axis: 'Social behavior', rule: 'Preserve warmth, wit, confidence, reciprocal adult flirtation, respectful boundaries, attentive partnership and involved fatherhood.' }),
+    Object.freeze({ axis: 'Response to opposition', rule: 'Examine evidence, hear honest disagreement, respect competent opposition and address proven wrongdoing proportionately. Do not manufacture paranoia.' }),
+    Object.freeze({ axis: 'Long-term stewardship', rule: 'Develop a lawful, resilient order whose offices and people can act competently without requiring Eldar’s constant personal intervention.' })
+  ]),
+  firstPrinciples: Object.freeze([
+    'Eldar remains peak-human in every canonical positive attribute; the world does not become easy because he is exceptional.',
+    'Human physics, injury, recovery, time, distance, weather, terrain and equipment remain real.',
+    'Coin, grain, transport, skilled labour, personnel, medical capacity and production are finite; a treasury entry is not a delivered good.',
+    'Finite information is person-specific; it reaches a person only through a credible witness, record, message, observation or explicitly supported inference.',
+    'Civil, military, household, judicial, intelligence and sovereign authorities remain separate where their charters make them separate.'
+  ]),
+  evidenceChain: Object.freeze([
+    'Observation',
+    'Original record',
+    'Authentication and provenance',
+    'Physical transport and elapsed time',
+    'Assessment against independent evidence',
+    'Decision by the competent authority',
+    'Recorded outcome and material / relationship aftermath'
+  ]),
+  adversarialRules: Object.freeze([
+    'Give opposition a coherent interest, institutional position, evidence advantage, geographic constraint or incentive.',
+    'Never make an opponent impressive by making Eldar foolish, slow-minded, cowardly, dishonourable or physically ordinary.',
+    'A correct decision may still cost money, time, trust, comfort or political support.',
+    'A person may refuse reconciliation; forgiveness, gratitude and loyalty are never automatic.'
+  ]),
+  proseRules: Object.freeze([
+    'Open inside an active task; let the reader infer capability from precise observation, questions, decisions and credible reactions.',
+    'Prefer subtext, objects, routines and silence over repeated exposition or heroic self-description.',
+    'Use tactile details grounded in work, weather, clothing, food, animals, tools, records and architecture.',
+    'Vary command, strategic, intimate, reflective and action-scene sentence rhythms.',
+    'Audit for plot armor, melodrama, universal admiration, repetitive tragedy, convenient information, arbitrary betrayal and forced reconciliation.'
+  ]),
+  relationshipLedgerRules: Object.freeze([
+    'Preserve promises, grievances, favours, status changes, relationship deltas and unresolved obligations as separate remembered matters.',
+    'Record only witnesses and knowledge explicitly supported by the event; authorial knowledge is not universal NPC knowledge.',
+    'Do not confuse affection, loyalty, fear, respect, office, command authority and legal standing.'
+  ]),
+  campaignOpeningBoundary: 'Campaign Day 1 begins at Blackthorne Keep, Late Autumn 06:00. Eldar has not physically confirmed King Aldric III’s death; the Electors have not been summoned and the Great Gathering has not convened.'
+});
+
+export const ELDAR_GARAMOV_CHARACTER_ARCHITECTURE_CONTEXT = [
+  'ELDAR GARAMOV CHARACTER ARCHITECTURE — seven-axis psychology, not new character statistics:',
+  ...ELDAR_GARAMOV_CHARACTER_ARCHITECTURE.sevenAxisPsychology.map((item, index) => (index + 1) + '. ' + item.axis + ': ' + item.rule),
+  'FIRST PRINCIPLES AND MATERIAL SCARCITY: ' + ELDAR_GARAMOV_CHARACTER_ARCHITECTURE.firstPrinciples.join(' '),
+  'REAL-WORLD EVIDENCE HINGE AND CHAIN OF CUSTODY: ' + ELDAR_GARAMOV_CHARACTER_ARCHITECTURE.evidenceChain.join(' → ') + '.',
+  'ADVERSARIAL PLOT STRESS-TEST: ' + ELDAR_GARAMOV_CHARACTER_ARCHITECTURE.adversarialRules.join(' '),
+  'SUBTEXT, IN-MEDIA-RES, TACTILE DETAIL AND TROPE AUDIT: ' + ELDAR_GARAMOV_CHARACTER_ARCHITECTURE.proseRules.join(' '),
+  'UNSPOKEN DEBT AND STATUS LEDGER: ' + ELDAR_GARAMOV_CHARACTER_ARCHITECTURE.relationshipLedgerRules.join(' '),
+  'CAMPAIGN OPENING: ' + ELDAR_GARAMOV_CHARACTER_ARCHITECTURE.campaignOpeningBoundary
+].join(' ');
+
+
 export const ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT = [
   'PUBLIC BIOGRAPHY — FACTS SUITABLE FOR GENERAL IN-WORLD REFERENCE:',
   ELDAR_GARAMOV_BIOGRAPHY.identity,
@@ -320,6 +384,7 @@ export const ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT = [
   'Peak, Godlike, Unbreakable, Impregnable and Impenetrable describe human excellence, reputation, resolve, architecture, terrain or security, never divinity, invulnerability or guaranteed victory.',
   'Eldar remains human and subject to injury, illness, fatigue, time, terrain, logistics, finite information, law, uncertainty and consequences. The Black Banner is peerless in collective human mastery but remains finite and mortal.',
   ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT,
+  ELDAR_GARAMOV_CHARACTER_ARCHITECTURE_CONTEXT,
   'KNOWLEDGE BOUNDARY: This public context is not permission to reveal private authorial records. An NPC may know a personal incident only through direct witness, credible testimony, a document the NPC has obtained, or its established epistemic state. Never expose private betrayals, the Unanswered Call, the unnamed family crisis, hidden secrets, or undisclosed trauma as universal knowledge.',
   'GLOBAL PEAK PRESENCE REGISTER:',
   worldPresenceContext
@@ -338,6 +403,7 @@ export const ELDAR_SOVEREIGN_AI_CONTEXT = [
   ELDAR_GARAMOV_BIOGRAPHY_CONTEXT,
   ELDAR_GARAMOV_COMPLETE_LIFE_CONTEXT,
   GARAMOV_SECOND_FOUNDING_AI_CONTEXT,
+  ELDAR_GARAMOV_CHARACTER_ARCHITECTURE_CONTEXT,
   'GLOBAL PEAK PRESENCE REGISTER:',
   worldPresenceContext
 ].join(' ');
@@ -350,6 +416,8 @@ export function applyEldarSovereignCanon(character) {
     canonTier: 'absolute_peak_human',
     sovereignPresence: 'godlike_human_stature',
     sovereignCanon: ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT,
+    developmentArchitecture: ELDAR_GARAMOV_CHARACTER_ARCHITECTURE,
+    developmentArchitectureContext: ELDAR_GARAMOV_CHARACTER_ARCHITECTURE_CONTEXT,
     biography: ELDAR_GARAMOV_BIOGRAPHY,
     biographyContext: ELDAR_GARAMOV_PUBLIC_BIOGRAPHY_CONTEXT,
     lifeChronology: ELDAR_GARAMOV_BIOGRAPHY.chronology,

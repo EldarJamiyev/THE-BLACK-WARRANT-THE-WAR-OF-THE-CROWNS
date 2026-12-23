@@ -510,3 +510,16 @@ All age markers are relative to Eldar’s established age; no exact calendar yea
 
 
 The [Eldar Garamov Combat and Duel Evidence Dossier](./ELDAR_GARAMOV_COMBAT_AND_DUEL_DOSSIER.md) supplies a canon-bounded treatment of the recorded Duel of the Seven Captains and separates it from the Widow's Notch and Greybridge field operations. It does not invent named opponents, injuries, weapons or duel sequences.
+
+
+## Integrated character / gameplay development — The Measure That Remains
+
+**Status:** Canon-bounded companion scene and runtime integration specification, added on the Eldar Unconquered integration branch. The scene is set at the already-established Campaign Day 1 opening and does not advance campaign knowledge or determine any player-controlled outcome.
+
+- [The Measure That Remains](../manuscript/eldar-garamov/the-measure-that-remains.md) integrates first principles, physical and material scarcity, the evidence chain, seven-axis behavioral psychology, institutional separation, relationship subtext, lived-in detail, varied prose rhythm and anti-trope safeguards in a single pre-campaign scene.
+- [game/eldar-sovereign-canon.js](../game/eldar-sovereign-canon.js) now exports the seven-axis character architecture and injects the same bounded guidance into public and full sovereign AI context. These axes are interpretive guidance, not extra stats and never override Eldar's 100/100 attributes.
+- [game/eldar-decision-ledger.js](../game/eldar-decision-ledger.js) and the existing dilemma-resolution path record resolved choices as an observational, persistent audit trail: actual event/choice, day, location, material and institutional deltas, relationship changes, and only the witnesses/evidence status explicitly supplied by the event.
+- The decision ledger is stored inside campaign politics and therefore travels with the existing snapshot/save mechanism. It neither applies an effect twice nor invents new costs, witnesses, motives, knowledge, offices, troops or outcomes. No save-schema bump is required.
+- Existing authored dilemmas remain the player-facing decision surface. Their established branch gates, resource effects, chronicle records, NPC memories and domain-operation history remain authoritative.
+
+**Acceptance boundary:** preserve peak-human canon, non-supernatural causality, fixed chronology, finite 1,000 / 800 / 200 Banner structure, separate 700-person Domain security, the lawful Deep Reach, Aliya's civil Writ, Serella's heir status, Toğrul's household-champion boundary, the unresolved historical matters and the Day-1 courier / Great Gathering boundary. Verify with the new Eldar integration test and the repository lint, release-check, test and build workflows.
