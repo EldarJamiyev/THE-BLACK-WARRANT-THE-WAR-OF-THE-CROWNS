@@ -61,3 +61,32 @@ test('active Quiet Winter Table manuscript no longer gives Roderan or Elira supe
   assert.doesNotMatch(scene, /\bDuke Roderan\b/);
   assert.doesNotMatch(scene, /\bDuchess Elira\b/);
 });
+
+test('active age-20 companion scene preserves captivity, public mandate and the pre-Compact boundary', () => {
+  const scene = readFileSync(new URL('../manuscript/eldar-garamov/companion-scenes/eldar-the-brothers-who-walked-away.md', import.meta.url), 'utf8');
+  assert.doesNotMatch(scene, /\\bDuke Roderan\\b/);
+  assert.doesNotMatch(scene, /\\bDuchess Elira\\b/);
+  assert.doesNotMatch(scene, /High Court has confirmed the succession/);
+  assert.doesNotMatch(scene, /High Court confirmation seal/);
+  assert.match(scene, /Provisional Warden and military protector/);
+  assert.match(scene, /Five years after Roderan's public execution/);
+});
+
+test('live timeline and lore atlas describe age-20 restoration rather than the superseded succession story', () => {
+  const timeline = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const atlas = readFileSync(new URL('../black_warrant_fandom_ultimate.html', import.meta.url), 'utf8');
+  for (const content of [timeline, atlas]) {
+    assert.match(content, /Blackthorne Keep Recovered & Eldar Garamov Chosen as Provisional Warden/);
+    assert.doesNotMatch(content, /Grand Duke Roderan Garamov.s death from winter illness/);
+  }
+});
+
+test('relationship and journey guidance do not invent Elira final words or a dying request', () => {
+  const matrix = readFileSync(new URL('../docs/CHARACTER_RELATIONSHIP_MATRIX.md', import.meta.url), 'utf8');
+  const journey = readFileSync(new URL('../manuscript/character-development/character-journey-expansion.md', import.meta.url), 'utf8');
+  assert.doesNotMatch(matrix, /Duchess Elira.s dying request/);
+  assert.match(matrix, /Elira.s evidence-conscious lessons/);
+  assert.doesNotMatch(journey, /### Duchess Elira Garamov/);
+  assert.doesNotMatch(journey, /Her illness and death remain within the fixed chronology/);
+  assert.match(journey, /fragmentary Field Names Ledger/);
+});
