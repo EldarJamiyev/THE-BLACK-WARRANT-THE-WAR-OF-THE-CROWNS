@@ -490,8 +490,8 @@ export function resolveTogrulBattlePresence({
   const availability = String(life.availability || 'available').toLowerCase();
   const travelStatus = String(life.travelStatus || 'stationary').toLowerCase();
   const unavailable = new Set([
-    'unavailable', 'deceased_historical', 'archived', 'away',
-    'medical_recovery', 'resting', 'in_transit', 'travelling'
+    'unavailable', 'unavailable_travel', 'deceased_historical', 'archived', 'away',
+    'medical_recovery', 'resting', 'in_transit', 'traveling', 'travelling'
   ]);
   return life.locationId === partyLocationId
     && !unavailable.has(availability)
