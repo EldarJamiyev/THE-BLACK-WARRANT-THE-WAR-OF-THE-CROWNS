@@ -389,7 +389,7 @@ const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
       'His reputation can make honest testimony harder to obtain; intimidation may produce silence, changed answers and long-lived fear rather than reliable information.',
       'His sadism is genuine rather than a metaphor for righteous anger. A blank face does not make the pleasure of dominance harmless; it can corrupt information and damage trust.',
       'His discipline does not erase low restraint. Development is visible in bounded choices he makes before Eldar intervenes, without transferring Eldar’s unique personal command authority.',
-      'His physical scale creates fitting, maintenance, terrain, transport and recovery costs; medical clearance and assignment govern battlefield availability.'
+      'His physical scale creates fitting, maintenance, terrain, transport and recovery costs; medical clearance and assignment govern battlefield availability.',
       'His independent identity grows through ordinary household routines, mountain fieldcraft and practical craft interests without creating a new office or command.',
       'His absolute loyalty to Eldar does not erase personal judgement, ordinary preferences or the responsibility to recognise when his presence is counterproductive.'
     ],
