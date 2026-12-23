@@ -34,3 +34,40 @@ The seven-axis relationship values in `game/lord-corvin-garamov-canon.js` are pr
 - Do not add him to the succession line or assign a numeric rank. His exact parentage/branch remains unresolved.
 - Do not add a fabricated parentage edge to the family tree; his collateral node is intentionally detached.
 - Do not predetermine his later political alignment or campaign outcome.
+
+
+## Independent character and playable development
+
+The integrated literary direction gives Corvin an independent political identity without assigning him an unsupported office or technical profession. He is a status-conscious, socially controlled collateral noble who understands that access is made from permissions and obligations, not lines on a map. He can reason about the distribution of costs and benefits; he cannot certify surveys, command works, issue writs, collect tolls, or negotiate for the Domain.
+
+### Seven behavioral dimensions
+
+- **Public mask:** courteous, controlled, exact, and inclined to indirect challenge.
+- **Primary desire:** recover meaningful family standing and external court access without depending entirely on Eldar's favour.
+- **Private fear:** public irrelevance and the humiliation of acknowledged dependence.
+- **Status logic:** the House name may justify a conversation, never automatic entry, command, office, or sovereign authority.
+- **Debt logic:** he remembers Eldar's sacrifice but rationalized it as ordinary family duty; the private crisis remains undisclosed.
+- **Pressure response:** narrows arguments to terms, permissions, costs, and responsibility; he can be wrong, evasive, or out-argued.
+- **Moral boundary:** cannot bind the Crown, Grand Duke, Compact, Black Banner, High Court, or Domain frontier.
+
+These are literary and dialogue guidance, not new historical biography or immutable numeric statistics.
+
+### Unspoken status and debt ledger
+
+Eldar's age-twenty-two sacrifice remains a fact without an explanation of the private crisis. Corvin's later dismissal remains a fact without an invented motive or cure. Neither a future apology nor a permanent feud is guaranteed. Other characters receive no automatic knowledge of the sacrifice.
+
+### Material and legal hinge
+
+Any future transit proposal must be examined through verified land rights, local consent, road or crossing condition, seasonal capacity, labor, maintenance, security, toll distribution, time, total cost, and competent written authority. A verbal assurance, petition, map line, or audience cannot grant passage or construct infrastructure. No new route, map feature, settlement, frontier permission, treasury cost, garrison, or territorial state is established by the Corvin event chain.
+
+### Playable integration
+
+The three-stage chain `corvin_measure_of_access` is registered in `game/events-deck.js` and appears only when the player is physically at the existing Rimegard location:
+
+1. `evt_corvin_measure_1_audience` — hear Corvin privately, require a written petition, or decline the audience.
+2. `evt_corvin_measure_2_verbal_truce` — reaffirm Compact law, receive a non-binding written case, or refer the legal principle for review.
+3. `evt_corvin_measure_3_cost_and_authority` — close the matter, allow only a future non-binding and fully costed review, or reject further consideration.
+
+Each branch records a story flag, a Chronicle entry, and a directed relationship delta for Corvin. No option restores his negotiating commission or changes map, route, treasury, frontier, or permit state. A later physical project would require its own evidence, cost, authorization, and implementation.
+
+The campaign-contingent viewpoint scene is `manuscript/character-development/expanded-journeys/39-the-measure-of-access.md`. It is guidance for the Rimegard encounter, not an automatic NPC memory or a predetermined outcome.

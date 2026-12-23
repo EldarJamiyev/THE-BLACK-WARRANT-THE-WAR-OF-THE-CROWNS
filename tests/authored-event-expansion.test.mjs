@@ -29,7 +29,7 @@ const EXPECTED_DOMAIN_COUNTS = Object.freeze({
 
 test('authored expansion contains exactly 583 new entries and the complete 611-event deck', () => {
   assert.equal(AUTHORED_EVENT_EXPANSION.length, 583);
-  assert.equal(DILEMMA_EVENTS.length, 611);
+  assert.equal(DILEMMA_EVENTS.length, 614);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
   assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 583);
   assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 53);
@@ -72,7 +72,7 @@ test('every authored event has three meaningful options and real NPC consequence
 
 test('all fifty-three authored arcs have three ordered stages with branch-specific prerequisites', () => {
   assert.equal(AUTHORED_STORY_ARCS.length, 53);
-  assert.equal(STORY_ARC_CHAINS.length, 57);
+  assert.equal(STORY_ARC_CHAINS.length, 58);
   assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 57);
 
   for (const chain of AUTHORED_STORY_ARCS) {
