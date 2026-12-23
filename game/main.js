@@ -84,7 +84,7 @@ const DRAWER_DIRTY_MASK = Object.freeze({
 import { WorldMapRenderer } from './map-renderer.js';
 import { L5LivingSettlementController, L5_SUPPORTED_SETTLEMENTS } from './l5-settlement-renderer.js';
 import { WORLD_WIDTH, WORLD_HEIGHT } from './world-scale-manifest.js';
-import { TacticalBattleEngine, BATTLE_W, BATTLE_H } from './tactical-battle.js';
+import { TacticalBattleEngine, BATTLE_W, BATTLE_H, resolveTogrulBattlePresence } from './tactical-battle.js';
 import { RoleplayEngine } from './roleplay-engine.js';
 import { storyCardBridge } from './story-card-bridge.js';
 import { CHRONICLE_BOOK_CHAPTERS } from './chronicle-book.js';
@@ -1999,14 +1999,17 @@ class BlackWarrantApp {
         audio.playClick();
         const modal = actEl.closest('[data-testid="character-dossier-modal"]');
         const host = modal?.querySelector('#sdExpandedNarrativeHost');
+        const bioProse = modal?.querySelector('.sd-bio-prose');
         if (host) {
           const isHidden = host.hasAttribute('hidden');
           if (isHidden) {
             host.removeAttribute('hidden');
+            if (bioProse) bioProse.classList.add('is-expanded');
             actEl.setAttribute('aria-expanded', 'true');
             actEl.textContent = 'Collapse Full Narrative ▴';
           } else {
             host.setAttribute('hidden', 'until-found');
+            if (bioProse) bioProse.classList.remove('is-expanded');
             actEl.setAttribute('aria-expanded', 'false');
             actEl.textContent = 'Expand Full Narrative ▾';
           }
@@ -3639,7 +3642,7 @@ class BlackWarrantApp {
         return;
       }
 
-      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key !== 'Escape' && e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
 
       if (e.key === '/' && document.body.dataset.state === 'playing' && !this.activeBattle && !this.isModalCoveringMap()) {
         e.preventDefault();
@@ -3740,6 +3743,11 @@ class BlackWarrantApp {
         const manuscriptReader = document.querySelector('[data-testid="dossier-manuscript-reader"]');
         if (manuscriptReader) {
           manuscriptReader.remove();
+          e.preventDefault();
+          return;
+        }
+        if (document.getElementById('pauseModal')?.classList.contains('open')) {
+          this.togglePauseModal(false);
           e.preventDefault();
           return;
         }
@@ -5124,6 +5132,19 @@ class BlackWarrantApp {
     const pp = this.sim.state.logistics.playerParty;
     const activeOutfit = eq?.activeOutfit || 'winter_cloak';
     const maxSafeDays = this.sim.state.weather?.isWinter ? 18 : 30;
+    const togrulLife = this.sim.state.livingRealm?.characterLives?.togrul_garamov || null;
+    const partyLocationId = pp?.locationId || pp?.currentNodeId || null;
+    const partyInTransit = Array.isArray(pp?.route)
+      && pp.route.length > 1
+      && Number(pp.edgeProgressKm || 0) > 0;
+    const togrulPresent = resolveTogrulBattlePresence({
+      life: togrulLife,
+      partyLocationId,
+      partyInTransit,
+      explicitlyPresent: typeof battleOptions.togrulPresent === 'boolean'
+        ? battleOptions.togrulPresent
+        : null
+    });
     this.activeBattle = new TacticalBattleEngine({
       scenarioId,
       locationId,
@@ -5140,6 +5161,7 @@ class BlackWarrantApp {
       campaignCaptureOnDefeat: Boolean(battleOptions.captureOnDefeat),
       campaignCaptureOnVictory: Boolean(battleOptions.captureOnVictory),
       enemyCountScale: battleOptions.enemyCountScale,
+      togrulPresent,
       togrulReadiness: battleOptions.togrulReadiness
         || this.sim.state.npcMemories?.togrul_garamov?.combatReadiness
         || this.sim.state.characterReadiness?.togrul_garamov

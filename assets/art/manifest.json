@@ -3,7 +3,7 @@
   "description": "Catalog of 240 protected original JPG/JPEG artworks and 77 derived WebP variants, with separately indexed supplemental character portraits.",
   "totals": {
     "originalArtworks": 240,
-    "jpg": 279,
+    "jpg": 281,
     "characters": 108,
     "locations": 123,
     "factions": 9,
@@ -18,7 +18,7 @@
       "saints_rest"
     ],
     "supplementalCharacterProfilePortraits": 13,
-    "additionalCharacterPortraits": 25
+    "additionalCharacterPortraits": 27
   },
   "characters": {
     "abbess-celeste-morn": {
@@ -1326,6 +1326,14 @@
     "roderan-garamov-lord-marshal-frost-vanguard": {
       "title": "Roderan Garamov — Lord Marshal of the Frost-Vanguard",
       "path": "assets/art/characters/Roderan Garamov, the common-born decorated veteran and Lord Marshal of the Frost-Vanguard—who rose through frontier service rather than inherited ducal title—is the late father of Serella, El.jpg"
+    },
+    "elira-garamov-keeper-of-field-names": {
+      "title": "Elira Garamov — The Keeper of the Field Names",
+      "path": "assets/art/characters/Elira Garamov, a composed, resilient common-born northern woman in her late thirties and field medical and supply-records keeper known as The Keeper of the Field Names.jpg"
+    },
+    "maelor-garamov-the-chain-breaker": {
+      "title": "Maelor Garamov — The Chain-Breaker and The Measure-Keeper",
+      "path": "assets/art/characters/Maelor Garamov, the legendary founder of the Garamov Domain known as The Chain-Breaker and The Measure-Keeper, a rugged, broad-shouldered former bonded mountain labourer turned founding leader.jpg"
     }
   }
 }

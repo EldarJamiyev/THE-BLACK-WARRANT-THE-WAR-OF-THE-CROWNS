@@ -208,7 +208,7 @@ export function buildFamilyTreeModel(simOrState) {
         { label: 'Captivity', value: 'Seized as a hostage when Eldar was 15; killed by remaining Arveth loyalists during a Bitterglass transfer at Eldar 27' },
         { label: 'Evidence Boundary', value: 'Field Names Ledger survives in fragments requiring provenance review; Bitterglass is a custody network, not a settlement' }
       ],
-      notes: 'A common-born field medical and supply-records worker whose professional care extended to preserving names and custody records. Her Field Names Ledger survives only in incomplete, provenance-sensitive fragments. She was killed during a Bitterglass transfer at Eldar’s age twenty-seven; no exact transfer date or site is established.'
+      notes: 'A common-born field medical and supply-records worker whose professional care extended to preserving names and custody records. Her Field Names Ledger survives only in incomplete, fragmentary, provenance-sensitive leaves. She was killed during a Bitterglass transfer at Eldar’s age twenty-seven; no exact transfer date or site is established.'
     },
     {
       id: 'aliya_jamiyeva',

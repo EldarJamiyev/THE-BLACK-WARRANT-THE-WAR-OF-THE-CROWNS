@@ -77,9 +77,9 @@ test('Phase 3.1: 7-Elector institutional breakdowns, blockers & strict 4-of-7 qu
   assert.equal(after.votesNeeded, 0);
 });
 
-test('Phase 3.1: All 29 recurring CAMPAIGN_EVENT_TEMPLATES trigger cleanly on targeted state predicates', () => {
-  assert.equal(CAMPAIGN_EVENT_TEMPLATES.filter(t => !t.key.startsWith('halvar_')).length, 29);
-  assert.equal(CAMPAIGN_EVENT_TEMPLATES.length, 32);
+test('Phase 3.1: All 32 non-Halvar CAMPAIGN_EVENT_TEMPLATES trigger cleanly on targeted state predicates', () => {
+  assert.equal(CAMPAIGN_EVENT_TEMPLATES.filter(t => !t.key.startsWith('halvar_')).length, 32);
+  assert.equal(CAMPAIGN_EVENT_TEMPLATES.length, 35);
   const triggered = new Set();
 
   const probe = (key, mutator) => {
@@ -179,7 +179,13 @@ test('Phase 3.1: All 29 recurring CAMPAIGN_EVENT_TEMPLATES trigger cleanly on ta
     ];
   });
   probe('garamov_whitebarrow_restitution_envoy', s => { s.livingRealm.settlementStates.whitebarrow.unrest = 25; });
-  assert.equal(triggered.size, 29, `Expected all 29 templates triggered, got ${triggered.size}`);
+  probe('maelor_measured_requisition', s => { s.livingRealm.settlementStates.ironvein.scarcityLevel = 44; });
+  probe('maelor_open_public_hearing', s => { s.livingRealm.settlementStates.blackthorne_ward.unrest = 56; });
+  probe('maelor_pass_repair_compact', s => {
+    s.livingRealm.tradeRoutes[0].status = 'disrupted';
+    s.livingRealm.tradeRoutes[0].currentFlowRatio = 0.45;
+  });
+  assert.equal(triggered.size, 32, `Expected all 32 non-Halvar templates triggered, got ${triggered.size}`);
   const simLive = new GameSimulation({ seed: 3115 });
   simLive.state.economy.grainStoresT = 300;
   const selected = pickNextCampaignDilemma(simLive.state);

@@ -6,6 +6,8 @@
  * authoritative; this file never changes game state or declares a proposed
  * campaign outcome to be history.
  */
+import { MAELOR_GARAMOV_ARCHIVE_DOSSIER } from './game/maelor-garamov-legacy.js';
+
 export const FANDOM_LORE_DOSSIERS = Object.freeze([
   {
     id: "garamov-second-founding",
@@ -564,12 +566,14 @@ export const FANDOM_LORE_DOSSIERS = Object.freeze([
       { title: "Expanded Journeys master index", path: "manuscript/character-development/expanded-journeys/README.md" },
       { title: "Manuscript Index", path: "manuscript/INDEX.md" }
     ]
-  }
+  },
+  MAELOR_GARAMOV_ARCHIVE_DOSSIER
 ]);
 
 export const FANDOM_MANUSCRIPT_CATEGORIES = Object.freeze([
   { id: "part-i", label: "Part I · The Straight Road Through Bone", description: "Ancient-era Valedorn chronology; source installments and the registers that govern their editorial reconstruction.", match: path => path.startsWith("manuscript/part-i/") },
   { id: "eldar-life", label: "Eldar Garamov · Complete Life", description: "The separate lifetime narrative, historical development, biography and companion scenes of Eldar Garamov.", match: path => path.startsWith("manuscript/eldar-garamov/") },
+  { id: "maelor-history", label: "Maelor Garamov · Founding Legacy", description: "Historical companion scenes for the Chain-Breaker and Measure-Keeper; relative chronology and incomplete genealogy preserved.", match: path => path.startsWith("manuscript/maelor-garamov/") },
   { id: "chapters", label: "Completed Character Chapters", description: "Registered single-viewpoint character chapters. A chapter's file presence and word-count status are governed by the chapter register.", match: path => path.startsWith("manuscript/character-development/chapters/") },
   { id: "journeys", label: "Expanded Journeys & Story Cycles", description: "Supplementary viewpoints, companion scenes, institutional histories and player-driven story-cycle architecture.", match: path => path.startsWith("manuscript/character-development/expanded-journeys/") },
   { id: "peak-six", label: "Peak Six · Character Journey", description: "Supporting character bibles, authored viewpoint scenes and interlocking story architecture.", match: path => path.startsWith("manuscript/character-development/peak-six/") },

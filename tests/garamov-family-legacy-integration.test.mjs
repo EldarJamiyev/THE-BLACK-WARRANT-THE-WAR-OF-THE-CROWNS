@@ -32,8 +32,10 @@ test('family-tree historical entries expose service, family and evidence limits 
   assert.ok(roderan && elira);
   assert.equal(roderan.successionRank, 'No Sovereign Office');
   assert.equal(elira.successionRank, 'No Sovereign Office');
-  assert.equal(roderan.dossierAvailable, false);
-  assert.equal(elira.dossierAvailable, false);
+  assert.equal(roderan.historicalOnly, true);
+  assert.equal(elira.historicalOnly, true);
+  assert.equal(roderan.parleyAvailable, false);
+  assert.equal(elira.parleyAvailable, false);
   assert.match(roderan.claimFactors.map(item => item.value).join(' '), /unpaid veterans/);
   assert.match(roderan.claimFactors.map(item => item.value).join(' '), /Halvar/);
   assert.match(elira.claimFactors.map(item => item.value).join(' '), /provenance review/);
