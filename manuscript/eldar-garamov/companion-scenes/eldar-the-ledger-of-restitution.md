@@ -13,7 +13,7 @@ It was seven paces across the flagged floor of his bedchamber. At twenty-four, w
 
 He did not complain. He had never seen what complaining repaired. Still, on the ninth morning, when the surgeon finished dressing the seam with boiled willow-bark wash and stepped back wiping his fingers on a towel, Eldar sat on the edge of the mattress for a full minute waiting for the grey swim at the corners of his vision to settle back into ordinary stone walls.
 
-"You are sweating through a clean shirt, Your Grace," the surgeon observed bluntly. He was an old military barber-leech who had treated frostbite under Duke Roderan and possessed zero patience for stoic theatre. "Stay flat until noon, or you will rip the upper stitch and give me a month of proud flesh to scrape."
+"You are sweating through a clean shirt, Your Grace," the surgeon observed bluntly. He was an old military barber-leech who had treated frostbite under Lord Marshal Roderan and possessed zero patience for stoic theatre. "Stay flat until noon, or you will rip the upper stitch and give me a month of proud flesh to scrape."
 
 "Two hours," Eldar said, his breath level though his jaw felt tight as dry leather. "Cedric brings the burial stipends at ten. They do not wait until afternoon."
 
