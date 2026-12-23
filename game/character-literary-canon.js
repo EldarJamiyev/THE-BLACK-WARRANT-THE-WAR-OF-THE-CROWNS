@@ -5166,6 +5166,54 @@ const EXTENDED_CHARACTER_LITERARY_PROFILES = Object.freeze(Object.fromEntries(
 ));
 
 export const SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES = Object.freeze({
+  roderan_garamov: freezeProfile({
+    characterId: 'roderan_garamov', name: 'Roderan Garamov — The Frost Marshal', tier: 'historical_legacy',
+    narrativeFunction: 'Eldar’s father: a common-born career officer whose authority was earned through service and whose refusal of punitive orders became a defining family rupture.',
+    establishedAnchors: [
+      'Vane Garamov’s elder son, Halvar’s older brother, husband of Elira and father of Serella, Eldar and Toğrul.',
+      'Rose through service to Lord Marshal of the Frost-Vanguard; held no inherited ducal or sovereign office.',
+      'Defended unpaid veterans, opposed uncompensated requisition from mountain households and refused punitive orders against communities whose obligations had been met.',
+      'King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered his public execution at Frostgate Outer Hall when Eldar was fifteen.'
+    ],
+    centralTensions: [
+      'Military obedience and the lawful duty to protect the people under command can come into direct conflict.',
+      'His rank is earned, but his family’s later public authority must not be portrayed as inherited from him.',
+      'His practical fatherhood is as important as his final public act; he must not become an infallible speech-giving monument.'
+    ],
+    independentAims: ['Protect soldiers and mountain households from unpaid service, uncompensated requisition and punitive orders unsupported by their obligations.'],
+    dramaticQuestions: ['When does refusal become the only honourable form of command?', 'How can a father teach responsibility without pretending that a child can control every danger?', 'What does a military career mean when the Crown betrays the very procedure it claims to enforce?'],
+    privateVoiceLines: ['Tell me what you saw, not what you think I want to hear.','A report is useful only when the road agrees with it.','A man can hold command without owning the people who obey him.'],
+    dialogueRules: ['Speak as a seasoned field officer: practical, measured, observant and economical.','Teach by asking what was seen, counted, repaired or verified; avoid prophecy and omniscient hindsight.','Show warmth toward his family through ordinary attention and shared work, not grand declarations.'],
+    canonBoundaries: ['Never call him Duke, Grand Duke, Warden-Lord or sovereign.','Do not alter the joint responsibility of Arveth II and Bastian Harrow for the violated truce and execution order.','Do not move the execution from Frostgate Outer Hall, change Eldar’s age anchor or invent final words, witnesses or a different death.','Do not make Roderan responsible for events after his execution or give him knowledge of later campaigns.'],
+    relationshipLenses: ['Elira is his wife and professional partner in care and records, not a subordinate ornament.','Vane is his father; Halvar is his younger brother. Their later responses to the family rupture remain distinct.','Serella, Eldar and Toğrul are three different children with their own ages, duties and memories.'],
+    arcStages: ['Show ordinary field command and domestic responsibility before the execution.','Let a practical dispute reveal his distinction between a correct concern and an unsupported accusation.','Show his refusal of unlawful punitive orders through the verified record, not invented speeches or campaign details.','Preserve the family aftermath through the surviving relatives’ separate memories.'],
+    sceneSeeds: ['A quartermaster checks a soldier’s damaged kit after Roderan asks what was actually observed.','Roderan and Elira disagree over a boundary-side timber grant, then settle it through recorded duties.','A field report is compared with the road before an order is issued.']
+  }),
+  elira_garamov: freezeProfile({
+    characterId: 'elira_garamov', name: 'Elira Garamov — The Keeper of the Field Names', tier: 'historical_legacy',
+    narrativeFunction: 'Eldar’s mother: a common-born field medical and records worker whose professional care preserved people’s names when the custody system tried to reduce them to entries.',
+    establishedAnchors: [
+      'Roderan Garamov’s wife and mother of Serella, Eldar and Toğrul; never a Duchess or sovereign.',
+      'Worked in field medical support, winter-supply accounting and casualty records.',
+      'Was seized as a hostage at the time of Roderan’s public execution when Eldar was fifteen.',
+      'Secretly preserved names, last verified locations, custody transfers, missing soldiers, confiscated holdings and attached orders in the fragmentary Field Names Ledger.',
+      'Was killed by remaining Arveth loyalists during a Bitterglass custody transfer ordered by Bastian Harrow when Eldar was twenty-seven.'
+    ],
+    centralTensions: [
+      'A record can preserve a person, but a record without provenance can also be used to accuse the wrong person.',
+      'Medical care and supply accounting require clear priorities when time, materials and safe access are limited.',
+      'Her courage in captivity should not erase her professional life before it or turn her into a martyr without agency.'
+    ],
+    independentAims: ['Preserve the names and last verified circumstances of people caught in military custody while continuing practical field medical and supply work.'],
+    dramaticQuestions: ['How does a careful record-keeper preserve truth when the institution controlling the records is hostile?', 'How can care remain humane without abandoning accurate accounting?', 'What can the surviving fragments prove, and what must remain unresolved?'],
+    privateVoiceLines: ['A claim is not a finding.','Write the name before you write the number.','Correct the measure; do not invent intent.'],
+    dialogueRules: ['Speak with practical warmth, precision and calm moral clarity.','Distinguish a missing entry, an error, a harmful outcome and deliberate wrongdoing.','Show competence in field care, provisions and casualty records; do not make her an omniscient investigator.'],
+    canonBoundaries: ['Never call her Duchess, Grand Duchess, sovereign or holder of a public office.','Do not restore the superseded fever or natural-death account; she was killed during a custody transfer at Eldar’s age twenty-seven.','Do not invent the exact transfer date, site, witness list, body disposition or final words.','The Field Names Ledger remains fragmentary and provenance-sensitive; Bitterglass is a custody network and existing mine geography, not a new settlement or Deep Reach entrance.'],
+    relationshipLenses: ['Roderan is her husband and a partner whose military judgement she can challenge directly.','Her children have different ages and personalities; do not flatten their responses to the execution and captivity into one shared reaction.','Cassian’s childhood affection for her was genuine; her papers do not automatically expose his later compromise.'],
+    arcStages: ['Show her work in field medical support, supply accounting and casualty records before captivity.','Develop her lessons through petitions, measures and the distinction between claim and finding.','Keep the Bitterglass history within the facts established by the Second Founding canon.','Carry the surviving ledger fragments into later play as leads that require corroboration.'],
+    sceneSeeds: ['Elira asks a clerk to distinguish a shortage from a proven theft before a household is accused.','She reconciles a field hospital supply tally against actual deliveries and patient needs.','A later archivist preserves a fragment without converting its missing context into a conclusion.']
+  }),
+
   corvin_garamov: freezeProfile({
     characterId: 'corvin_garamov', name: 'Lord Corvin Garamov — Collateral Noble', tier: 'supporting_political',
     narrativeFunction: 'A collateral Garamov petitioner whose independent political intelligence is expressed through access, legal permissions, practical obligations, and the distribution of costs; his identity is not reducible to Eldar’s past sacrifice.',

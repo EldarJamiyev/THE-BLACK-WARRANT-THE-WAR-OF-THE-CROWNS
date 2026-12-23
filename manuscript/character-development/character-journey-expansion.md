@@ -25,7 +25,7 @@ A scene may establish a new fact only when the fact is source-compatible and the
 
 **Journey question:** How does a person of exceptional ability carry obligations that cannot all be satisfied without taking away the agency of the people he protects?
 
-**Progression:** childhood shaped by Roderan's material discipline and Elira's human measure of law; the age-twelve Frostgate Watershed lesson; formative betrayals without paranoia; Frostgate Relief and the human cost of command; succession at twenty; formation and stewardship of the Banner; Widow's Notch; the age-twenty-six crossing error and restitution; Elira's illness and death; Greybridge restraint; partnership with Aliya; the unresolved opening crisis.
+**Progression:** childhood shaped by Roderan's material discipline and Elira's human measure of law; the age-twelve Frostgate Watershed lesson; formative betrayals without paranoia; Frostgate Relief and the human cost of command; succession at twenty; formation and stewardship of the Banner; Widow's Notch; the age-twenty-six crossing error and restitution; Elira's captivity and custody death; Greybridge restraint; partnership with Aliya; the unresolved opening crisis.
 
 **Required emotional scenes:** a family exchange in which he is not performing sovereignty; an ordinary task in which he remembers a parent's teaching; an honest disagreement with Aliya that leaves both people with agency; a conversation with Serella in which memory is not treated as proof; an encounter with a person who refuses reconciliation after the crossing error; a command decision in which the options are all costly but his judgement remains clear.
 
@@ -54,7 +54,7 @@ A scene may establish a new fact only when the fact is source-compatible and the
 
 **Progression:** youngest child seeking to follow Eldar; supervised development and the Frostgate Watershed exclusion at age eight; physical growth and the consequences of uncontrolled strength; Roderan's death when Toğrul is sixteen; the effort to become useful without inheriting Eldar's sovereign role; Elira's death when Toğrul is twenty-three; specialist combat, fieldcraft and equipment discipline; definition as a household champion outside the Black Banner; the adult reputation of the Black Thorn; Campaign Day 1 readiness under Eldar's authority.
 
-**Required emotional scenes:** ordinary childhood affection with Eldar; a sibling disagreement with Serella that ends in practical cooperation rather than obedience; Roderan's absence as a permanent family change, not a hidden conspiracy; Elira's illness and the limits of what Toğrul can do; a conversation with Hadrik about equipment that cannot promise invulnerability; professional friction with Cedric over command boundaries; a family meal in which Toğrul is simply the youngest brother; a moment when he wants to continue after an exercise has ended but obeys Eldar's order to stop; a Day 1 scene in which waiting for authenticated instruction is an active duty.
+**Required emotional scenes:** ordinary childhood affection with Eldar; a sibling disagreement with Serella that ends in practical cooperation rather than obedience; Roderan's absence as a permanent family change, not a hidden conspiracy; Elira's captivity and the limits of what Toğrul can do; a conversation with Hadrik about equipment that cannot promise invulnerability; professional friction with Cedric over command boundaries; a family meal in which Toğrul is simply the youngest brother; a moment when he wants to continue after an exercise has ended but obeys Eldar's order to stop; a Day 1 scene in which waiting for authenticated instruction is an active duty.
 
 **Psychological progression:** Toğrul does not become gentle or lose his sadistic and volatile traits. He learns to distinguish fear from evidence, physical superiority from moral permission, personal loyalty from institutional command, and protective intent from the right to control another person. His cruelty must have consequences; his ordinary affection must remain visible; correction must not be treated as a cure or a single completed redemption.
 
@@ -251,7 +251,7 @@ Treat Roderan as Eldar's practical education in public duty: maintenance, public
 
 ### Elira Garamov — The Keeper of the Field Names
 
-Elira's legacy is the human measure of law. Her lessons should connect records and petitions to the households that must live under decisions. Her illness and death remain within the fixed chronology; the Unanswered Call stays unresolved. Do not turn grief into unsupported poisoning or accusation.
+Elira's legacy is the human measure of law. Her lessons should connect records and petitions to the households that must live under decisions. Her captivity, fragmentary Field Names Ledger and death during a Bitterglass transfer at Eldar's age twenty-seven remain within the fixed chronology; the Unanswered Call stays unresolved. Do not invent final words, a transfer site, motives or unsupported accusations.
 
 ### Grandfather Vane
 
