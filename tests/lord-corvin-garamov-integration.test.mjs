@@ -109,10 +109,13 @@ test('Corvin literary journey and three-stage Rimegard political chain are playa
   const permitsBefore = JSON.stringify(sim.state.politics.domainPermits || []);
   const resolve = (event, choiceId) => {
     sim.state.politics.activeDilemma = resolveDynamicDilemmaEvent(event, sim.state);
-    return sim.enqueueCommand({ type: 'RESOLVE_DILEMMA', eventId: event.id, choiceId });
+    const accepted = sim.executeCommand({ type: 'RESOLVE_DILEMMA', eventId: event.id, choiceId });
+    return { accepted, result: sim.getLastCommandResult() };
   };
 
-  assert.equal(resolve(firstStage, 'hear_private_petition').ok, true);
+  const firstResolution = resolve(firstStage, 'hear_private_petition');
+  assert.equal(firstResolution.accepted, true);
+  assert.equal(firstResolution.result.status, 'applied');
   assert.equal(sim.state.politics.storyFlags.flag_corvin_audience_heard, true);
   assert.equal(sim.state.npcMemories[CORVIN_GARAMOV_ID].trust, 61);
   assert.equal(sim.state.npcMemories[CORVIN_GARAMOV_ID].standing, 44);
@@ -120,14 +123,18 @@ test('Corvin literary journey and three-stage Rimegard political chain are playa
   sim.state.meta.totalDaysElapsed = 4;
   const secondStage = resolveDynamicDilemmaEvent(stages[1], sim.state);
   assert.match(secondStage.summary, /heard privately/i);
-  assert.equal(resolve(stages[1], 'request_written_case').ok, true);
+  const secondResolution = resolve(stages[1], 'request_written_case');
+  assert.equal(secondResolution.accepted, true);
+  assert.equal(secondResolution.result.status, 'applied');
   assert.equal(sim.state.politics.storyFlags.flag_corvin_terms_written, true);
   assert.equal(sim.state.npcMemories[CORVIN_GARAMOV_ID].trust, 64);
 
   sim.state.meta.totalDaysElapsed = 8;
   const thirdStage = resolveDynamicDilemmaEvent(stages[2], sim.state);
   assert.match(thirdStage.summary, /written reasoning/i);
-  assert.equal(resolve(stages[2], 'authorize_nonbinding_costed_review').ok, true);
+  const thirdResolution = resolve(stages[2], 'authorize_nonbinding_costed_review');
+  assert.equal(thirdResolution.accepted, true);
+  assert.equal(thirdResolution.result.status, 'applied');
   assert.equal(sim.state.politics.storyFlags.flag_corvin_outcome_review_only, true);
   assert.equal(sim.state.npcMemories[CORVIN_GARAMOV_ID].trust, 68);
   assert.equal(sim.state.npcMemories[CORVIN_GARAMOV_ID].standing, 49);
