@@ -16,7 +16,7 @@ import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js
 import { CHRONICLE_DRAMATIS_PERSONAE } from '../game/chronicle-book.js';
 import { renderChronicleBookModalHTML } from '../game/ui-book-reader.js';
 import { esc } from '../game/ui-chrome.js';
-import { TacticalBattleEngine } from '../game/tactical-battle.js';
+import { TacticalBattleEngine, resolveTogrulBattleAvailability } from '../game/tactical-battle.js';
 import { evaluateProposedAIActions, resolveActorAuthority } from '../game/ai-action-validator.js';
 import { RoleplayEngine } from '../game/roleplay-engine.js';
 import { configureGeminiBridge, buildCognitivePromptPacket, synthesizeOfflineDialogue } from '../game/gemini-bridge.js';
@@ -86,6 +86,15 @@ test('Toğrul remains a canonical Garamov sibling in the expanded 137-character 
   const bookHtml = renderChronicleBookModalHTML({ tab: 'dramatis' });
   assert.ok(bookHtml.includes('src="./' + esc(TOGRUL_GARAMOV_PORTRAIT) + '"'));
   assert.ok(bookHtml.includes('Toğrul Garamov — The Black Thorn official portrait'));
+});
+
+test('Toğrul canon exposes the full psychological, material, social and combat-readiness invariants', () => {
+  assert.match(TOGRUL_GARAMOV_CANON.behavioralModel.dominance, /genuine satisfaction in dominance/i);
+  assert.match(TOGRUL_GARAMOV_CANON.behavioralModel.bodilyFeedback, /not general numbness/i);
+  assert.ok(TOGRUL_GARAMOV_CANON.materialConstraints.some(item => /narrow stairs.*low doors/i.test(item)));
+  assert.ok(TOGRUL_GARAMOV_CANON.socialConsequences.some(item => /false agreement.*omitted details/i.test(item)));
+  assert.deepEqual(TOGRUL_GARAMOV_CANON.battleReadiness.requiredChecks, ['present', 'medicallyFit', 'equipped', 'assigned']);
+  assert.match(TOGRUL_GARAMOV_CANON.battleReadiness.failureRule, /soldier count/i);
 });
 
 test('Toğrul dossier resolves the official individual portrait and his exclusive Eldar loyalty', () => {
@@ -167,6 +176,43 @@ test('Toğrul is a real assault-formation attachment without adding manpower, an
     if (previousImage === undefined) delete globalThis.Image;
     else globalThis.Image = previousImage;
   }
+});
+
+test('Toğrul combat attachment is gated by presence, medical clearance, equipment and assignment without changing manpower', () => {
+  assert.equal(resolveTogrulBattleAvailability(null, true).available, true, 'the established Frostgate attachment remains backward-compatible');
+  assert.equal(resolveTogrulBattleAvailability(null, false).available, false, 'unrecorded presence elsewhere must not be assumed');
+  const blockedStates = [
+    { present: false, medicallyFit: true, equipped: true, assigned: true },
+    { present: true, medicallyFit: false, equipped: true, assigned: true },
+    { present: true, medicallyFit: true, equipped: false, assigned: true },
+    { present: true, medicallyFit: true, equipped: true, assigned: false },
+    { present: true, medicallyFit: true, equipped: true, assigned: true, recoveryDaysRemaining: 2 },
+    { present: true, medicallyFit: true, equipped: true, assigned: true, medicalRestrictionActive: true },
+    { present: true, medicallyFit: true, equipped: true, assigned: true, weaponServiceable: false },
+    { present: true, medicallyFit: true, equipped: true, assigned: true, armourServiceable: false }
+  ];
+  for (const readiness of blockedStates) {
+    const engine = new TacticalBattleEngine({ scenarioId: 'frostgate_pass', playerStrength: 420, togrulReadiness: readiness });
+    const champion = engine.units.find(unit => unit.namedChampionId === TOGRUL_GARAMOV_ID);
+    const assault = engine.units.find(unit => unit.id === 'p_2');
+    assert.equal(champion, undefined, JSON.stringify(readiness));
+    assert.equal(assault.namedChampionContribution, null);
+    assert.equal(assault.namedChampionRosterExcluded, undefined);
+    assert.equal(assault.attack, 32);
+    assert.equal(assault.defense, 26);
+    assert.equal(engine.units.filter(unit => unit.side === 'player').reduce((sum, unit) => sum + unit.men, 0), 420);
+    assert.ok(engine.battleLog.some(line => /Toğrul Garamov is not attached/.test(line)));
+  }
+  const ordinaryBattle = new TacticalBattleEngine({ scenarioId: 'skeld_coastal_harbour', playerStrength: 420 });
+  assert.equal(ordinaryBattle.units.some(unit => unit.namedChampionId === TOGRUL_GARAMOV_ID), false,
+    'a battle outside the established Frostgate attachment requires an explicit readiness snapshot');
+  const explicitlyAssigned = new TacticalBattleEngine({
+    scenarioId: 'skeld_coastal_harbour',
+    playerStrength: 420,
+    togrulReadiness: { present: true, medicallyFit: true, equipped: true, assigned: true }
+  });
+  assert.ok(explicitlyAssigned.units.some(unit => unit.namedChampionId === TOGRUL_GARAMOV_ID));
+  assert.equal(explicitlyAssigned.units.filter(unit => unit.side === 'player').reduce((sum, unit) => sum + unit.men, 0), 420);
 });
 
 test('Book source and canon archive expose the same official portrait and consistent registry checks', () => {

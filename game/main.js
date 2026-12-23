@@ -5140,6 +5140,10 @@ class BlackWarrantApp {
       campaignCaptureOnDefeat: Boolean(battleOptions.captureOnDefeat),
       campaignCaptureOnVictory: Boolean(battleOptions.captureOnVictory),
       enemyCountScale: battleOptions.enemyCountScale,
+      togrulReadiness: battleOptions.togrulReadiness
+        || this.sim.state.npcMemories?.togrul_garamov?.combatReadiness
+        || this.sim.state.characterReadiness?.togrul_garamov
+        || null,
       playerStrength: Math.max(200, bb.mobilizedStrength),
       skillModifiers: this.sim.getActiveSkillModifiers(),
       commanderAttributes: this.sim.state.meta.playerCharacterId === 'eldar_garamov'
