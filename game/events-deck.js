@@ -136,7 +136,7 @@ export function formatChoiceEffectsPreview(effectsOrChoice = {}) {
   if (effects.sovereignElectorDelta) {
     const delta = effects.sovereignElectorDelta;
     const office = delta.stream === 'electors' ? 'Elector-office record' : 'Sovereign-office record';
-    parts.push(`${office}: ${delta.summary || 'Player decision recorded; no vote or authority is changed.'}`);
+    parts.push(`${office}: ${delta.summary || 'Player decision recorded'} (no vote or authority is changed)`);
   }
   if (effects.npcDelta) {
     const nd = effects.npcDelta;
