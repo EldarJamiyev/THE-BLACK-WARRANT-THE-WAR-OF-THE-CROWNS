@@ -53,6 +53,7 @@ test('all fifteen sovereign and Elector arcs have three staged choices attribute
 
 test('player choices persist attributed sovereign and Elector records without changing votes or force totals', () => {
   const sim = new GameSimulation({ seed: 20261224 });
+  sim.state.meta.paused = true;
   const votesBefore = (sim.state.politics.electors || []).map(item => ({ id:item.id, leaning:item.leaning, support:item.eldarSupport }));
   const forcesBefore = JSON.stringify(sim.state.logistics?.domainForces || {});
   for (const [arcId, characterId, stream] of EXPECTED_ARCS) {
@@ -80,6 +81,7 @@ test('player choices persist attributed sovereign and Elector records without ch
 
 test('the campaign dashboard exposes sovereign and Elector decision records and dossier links', () => {
   const sim = new GameSimulation({ seed: 20261224 });
+  sim.state.meta.paused = true;
   const event = AUTHORED_EVENT_EXPANSION.find(item => item.chainId === 'othmar_veyrmark_enforceable_neutrality' && item.stage === 1);
   sim.state.politics.activeDilemma = event;
   sim.state.politics.resolvedEventIds = (sim.state.politics.resolvedEventIds || []).filter(id => id !== event.id);
