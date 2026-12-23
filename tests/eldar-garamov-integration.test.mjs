@@ -39,6 +39,8 @@ test('Eldar development architecture preserves peak-human and grounded-world inv
     assert.match(ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT.toLowerCase(), new RegExp(phrase));
   }
   assert.match(character.sovereignCanon, /singular peak-human standard/i);
+  assert.equal(character.developmentArchitecture.version, 1);
+  assert.equal(character.developmentArchitecture.sevenAxisPsychology.length, 7);
 });
 
 test('decision ledger is idempotent, bounded and records only supplied witness status', () => {
