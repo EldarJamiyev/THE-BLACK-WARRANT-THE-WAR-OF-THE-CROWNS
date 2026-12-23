@@ -69,6 +69,8 @@ test('active age-20 companion scene preserves captivity, public mandate and the 
   assert.doesNotMatch(scene, /High Court has confirmed the succession/);
   assert.doesNotMatch(scene, /High Court confirmation seal/);
   assert.match(scene, /Provisional Warden and military protector/);
+  assert.match(scene, /Serella looked up from the written mandate/);
+  assert.doesNotMatch(scene, /Elira, standing near the hearth/);
   assert.match(scene, /Five years after Roderan's public execution/);
 });
 
