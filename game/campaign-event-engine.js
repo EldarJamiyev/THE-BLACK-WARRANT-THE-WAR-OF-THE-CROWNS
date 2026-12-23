@@ -10,6 +10,7 @@ import { formatChoiceEffectsPreview } from './events-deck.js';
 import { formatCanonicalNumber } from './i18n.js';
 import { getBlackfrostPhenomena } from './blackfrost-system.js';
 import { HALVAR_GARAMOV_ID } from './halvar-garamov-canon.js';
+import { MAELOR_LEGACY_EVENT_TEMPLATES } from './maelor-garamov-legacy.js';
 
 export const CAMPAIGN_EVENT_HISTORY_LIMIT = 240;
 export const CAMPAIGN_WORLD_EVENT_LIMIT = 240;
@@ -1111,7 +1112,8 @@ export const CAMPAIGN_EVENT_TEMPLATES = Object.freeze([
         ]
       };
     }
-  }
+  },
+  ...MAELOR_LEGACY_EVENT_TEMPLATES
 ]);
 
 function isOnCooldown(ecosystem, key, day) {
