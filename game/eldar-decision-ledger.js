@@ -45,7 +45,8 @@ function captureResourceEffects(effects = {}) {
   const objectFields = [
     'settlementDelta', 'routeDelta', 'polityDelta', 'institutionDelta',
     'militaryDelta', 'siegeDelta', 'domainOperationDelta', 'independentCompanyDelta',
-    'npcGoalDelta', 'warCampaignAction'
+    'npcGoalDelta', 'warCampaignAction', 'spyBoost', 'delayParty',
+    'cassianEvidence', 'regencyReview', 'blackfrostAction', 'authoredOutcome'
   ];
   const result = {};
   for (const field of scalarFields) {
@@ -55,6 +56,12 @@ function captureResourceEffects(effects = {}) {
   for (const field of objectFields) {
     if (effects[field] !== undefined && effects[field] !== null) {
       result[field] = jsonCopy(effects[field]);
+    }
+  }
+  const flagFields = ['exposeVeiledLead', 'boostElectorId', 'sealsEvidenceTag', 'cassianJudgment', 'cassianConfrontStance', 'veyraDecisionId'];
+  for (const field of flagFields) {
+    if (effects[field] !== undefined && effects[field] !== null && effects[field] !== false && effects[field] !== '') {
+      result[field] = jsonCopy(effects[field], 2000);
     }
   }
   return result;
