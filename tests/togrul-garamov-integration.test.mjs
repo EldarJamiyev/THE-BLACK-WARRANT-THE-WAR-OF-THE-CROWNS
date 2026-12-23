@@ -88,6 +88,15 @@ test('Toğrul remains a canonical Garamov sibling in the expanded 137-character 
   assert.ok(bookHtml.includes('Toğrul Garamov — The Black Thorn official portrait'));
 });
 
+test('Toğrul canon exposes the full psychological, material, social and combat-readiness invariants', () => {
+  assert.match(TOGRUL_GARAMOV_CANON.behavioralModel.dominance, /genuine satisfaction in dominance/i);
+  assert.match(TOGRUL_GARAMOV_CANON.behavioralModel.bodilyFeedback, /not general numbness/i);
+  assert.ok(TOGRUL_GARAMOV_CANON.materialConstraints.some(item => /narrow stairs.*low doors/i.test(item)));
+  assert.ok(TOGRUL_GARAMOV_CANON.socialConsequences.some(item => /false agreement.*omitted details/i.test(item)));
+  assert.deepEqual(TOGRUL_GARAMOV_CANON.battleReadiness.requiredChecks, ['present', 'medicallyFit', 'equipped', 'assigned']);
+  assert.match(TOGRUL_GARAMOV_CANON.battleReadiness.failureRule, /soldier count/i);
+});
+
 test('Toğrul dossier resolves the official individual portrait and his exclusive Eldar loyalty', () => {
   const sim = new GameSimulation({ seed: 20261215 });
   const brain = new CognitiveNPCBrain(sim.state);
