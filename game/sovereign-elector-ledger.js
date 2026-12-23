@@ -321,6 +321,7 @@ const STREAM_KEYS = Object.freeze(Object.fromEntries(
 export function createInitialSovereignElectorLedger() {
   return {
     version: 1,
+    sequence: 0,
     streams: Object.fromEntries(Object.entries(STREAM_KEYS).map(([stream, keys]) => [
       stream, Object.fromEntries([...keys].map(key => [key, 0]))
     ])),
@@ -343,6 +344,7 @@ export function ensureSovereignElectorLedger(state) {
     }
   }
   if (!Array.isArray(ledger.history)) ledger.history = [];
+  if (!Number.isFinite(Number(ledger.sequence)) || Number(ledger.sequence) < 0) ledger.sequence = 0;
   return ledger;
 }
 
@@ -361,8 +363,9 @@ export function applySovereignElectorDelta(state, delta, context = {}) {
     appliedCounters[key] = amount;
   }
   if (!Object.keys(appliedCounters).length) return { applied:false, reason:'no_valid_counters' };
+  ledger.sequence = Number(ledger.sequence || 0) + 1;
   const record = {
-    id: 'sovereign_elector_' + String(context.eventId || 'event') + '_' + (ledger.history.length + 1),
+    id: 'sovereign_elector_' + String(context.eventId || 'event') + '_' + ledger.sequence,
     day: Math.max(1, Math.floor(Number(context.day) || 1)),
     stream: delta.stream,
     characterId: track.id,
