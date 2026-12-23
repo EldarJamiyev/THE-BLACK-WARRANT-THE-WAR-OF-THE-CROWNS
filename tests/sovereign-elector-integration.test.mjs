@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { GameSimulation } from '../game/engine-core.js';
+import { AUTHORED_EVENT_EXPANSION, AUTHORED_STORY_ARCS } from '../game/authored-event-expansion.js';
+import { SOVEREIGN_ELECTOR_TRACKS, getSovereignElectorLedger } from '../game/sovereign-elector-ledger.js';
+import { compactSnapshotObject, expandSnapshotObject } from '../game/save-compactor.js';
+import { renderRoyalCourtDashboardHTML } from '../game/ui/court-dashboard.js';
+
+const EXPECTED_ARCS = [
+  ['rovan_northern_watch_and_levy','rovan_iii','sovereigns'],
+  ['darius_provincial_capacity_and_decree','darius_varkhan','sovereigns'],
+  ['arslan_cistern_access_and_clan_share','arslan_temur','sovereigns'],
+  ['yseld_pass_council_and_maintenance','yseld_avarenne','sovereigns'],
+  ['talia_river_allocation_and_cargo_receipt','talia_ordel','sovereigns'],
+  ['ysra_maritime_articles_and_pilot_evidence','ysra_hald','sovereigns'],
+  ['maelin_guest_right_and_wayhouse_duty','maelin_thornhart','sovereigns'],
+  ['isolde_incumbent_government_and_public_record','isolde_valemont','sovereigns'],
+  ['aurelian_sanctuary_and_recognition_separation','aurelian_ix','electors'],
+  ['cedric_ashbourne_western_mandate_and_shields','cedric_ashbourne','electors'],
+  ['valric_thornwall_northern_village_and_patrol_mandate','valric_thornwall','electors'],
+  ['elsbeth_goldmere_grain_access_and_convoy_account','elsbeth_goldmere','electors'],
+  ['othmar_veyrmark_enforceable_neutrality','othmar_veyrmark','electors'],
+  ['oswin_ironholt_fuel_labour_and_foundry_delivery','oswin_ironholt','electors'],
+  ['lysa_quill_city_mandate_and_charter_enforcement','lysa_quill','electors']
+];
+
+test('all fifteen sovereign and Elector arcs have three staged choices attributed to the correct office', () => {
+  assert.equal(EXPECTED_ARCS.length, 15);
+  for (const [arcId, characterId, stream] of EXPECTED_ARCS) {
+    const stages = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === arcId).sort((a,b) => a.stage - b.stage);
+    assert.equal(stages.length, 3, arcId);
+    assert.deepEqual(stages.map(event => event.stage), [1,2,3]);
+    const track = SOVEREIGN_ELECTOR_TRACKS.find(item => item.id === characterId);
+    assert.ok(track, 'missing ledger track for ' + characterId);
+    for (let stageIndex=0; stageIndex<stages.length; stageIndex++) {
+      const event = stages[stageIndex];
+      assert.equal(event.choices.length, 3);
+      for (const choice of event.choices) {
+        const delta = choice.effects.sovereignElectorDelta;
+        assert.equal(delta?.stream, stream, event.id);
+        assert.equal(delta?.characterId, characterId, event.id);
+        assert.deepEqual(Object.keys(delta?.counters || {}), [track.counters[stageIndex][0]], event.id);
+        assert.equal(delta.counters[track.counters[stageIndex][0]], 1);
+        assert.ok(choice.effects.personalConsequence, event.id + ' retains the witnessed personal-consequence path');
+        assert.equal(choice.effects.personalConsequence.participants[0].npcId, characterId);
+      }
+    }
+  }
+  assert.equal(AUTHORED_STORY_ARCS.filter(arc => EXPECTED_ARCS.some(([id]) => id === arc.id)).length, 15);
+});
+
+test('player choices persist attributed sovereign and Elector records without changing votes or force totals', () => {
+  const sim = new GameSimulation({ seed: 20261224 });
+  const votesBefore = (sim.state.politics.electors || []).map(item => ({ id:item.id, leaning:item.leaning, support:item.eldarSupport }));
+  const forcesBefore = JSON.stringify(sim.state.logistics?.domainForces || {});
+  for (const [arcId, characterId, stream] of EXPECTED_ARCS) {
+    const event = AUTHORED_EVENT_EXPANSION.find(item => item.chainId === arcId && item.stage === 1);
+    assert.ok(event, 'missing stage one: ' + arcId);
+    sim.state.politics.activeDilemma = event;
+    sim.state.politics.resolvedEventIds = (sim.state.politics.resolvedEventIds || []).filter(id => id !== event.id);
+    const result = sim.enqueueCommand({ type:'RESOLVE_DILEMMA', eventId:event.id, choiceId:event.choices[0].id });
+    assert.equal(result.ok, true, 'choice should resolve: ' + arcId);
+    const ledger = getSovereignElectorLedger(sim.state);
+    const track = SOVEREIGN_ELECTOR_TRACKS.find(item => item.id === characterId);
+    assert.equal(ledger.streams[stream][track.counters[0][0]], 1, arcId);
+    const record = ledger.history.find(item => item.eventId === event.id);
+    assert.ok(record, 'missing attributed record for ' + arcId);
+    assert.equal(record.characterId, characterId);
+    assert.equal(record.stream, stream);
+    assert.ok(record.title && record.choiceLabel && record.summary);
+  }
+  assert.deepEqual((sim.state.politics.electors || []).map(item => ({ id:item.id, leaning:item.leaning, support:item.eldarSupport })), votesBefore);
+  assert.equal(JSON.stringify(sim.state.logistics?.domainForces || {}), forcesBefore);
+  const restored = expandSnapshotObject(compactSnapshotObject(sim.state));
+  assert.deepEqual(getSovereignElectorLedger(restored), getSovereignElectorLedger(sim.state));
+  assert.equal(getSovereignElectorLedger(sim.state).history.length, 15);
+});
+
+test('the campaign dashboard exposes sovereign and Elector decision records and dossier links', () => {
+  const sim = new GameSimulation({ seed: 20261224 });
+  const event = AUTHORED_EVENT_EXPANSION.find(item => item.chainId === 'othmar_veyrmark_enforceable_neutrality' && item.stage === 1);
+  sim.state.politics.activeDilemma = event;
+  sim.state.politics.resolvedEventIds = (sim.state.politics.resolvedEventIds || []).filter(id => id !== event.id);
+  assert.equal(sim.enqueueCommand({ type:'RESOLVE_DILEMMA', eventId:event.id, choiceId:event.choices[0].id }).ok, true);
+  const html = renderRoyalCourtDashboardHTML(sim, { courtTab:'realm_intel' });
+  assert.match(html, /sovereign-elector-decisions/);
+  assert.match(html, /Empire &amp; Crown Rulers/);
+  assert.match(html, /The Seven Electors/);
+  assert.match(html, /Grand Duke Othmar/);
+  assert.match(html, /Othmar/);
+  assert.match(html, /enforceable neutrality/i);
+  assert.match(html, /Rovan III/);
+  assert.match(html, /Magister Lysa Quill/);
+});
