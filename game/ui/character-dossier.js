@@ -448,6 +448,14 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
   const primaryBioSummary = dossier.storySections?.biography?.summary
     || dossier.summary
     || 'No extended biographical entry is archived for this figure yet.';
+  const personalitySnapshot = [
+    ...(dossier.literaryProfile?.centralTensions || []).slice(0, 2),
+    ...(dossier.literaryProfile?.independentAims || []).slice(0, 1),
+    ...(dossier.literaryProfile?.dialogueRules || []).slice(0, 1)
+  ].filter(value => typeof value === 'string' && value.trim()).join(' ')
+    || dossier.literaryProfile?.narrativeFunction
+    || dossier.character?.publicStance
+    || '';
 
   const prestigeText = isEldar
     ? 'Peak-Human Standard (100/100)'
@@ -618,6 +626,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                   <div class="sd-bio-split">
                     <div class="sd-bio-prose">
                       <p class="dossier-prose artisan-dropcap">${esc(primaryBioSummary)}</p>
+                      ${personalitySnapshot ? `<p class="sd-personality-snapshot" data-testid="dossier-personality-snapshot"><strong>Personality, pressures and independent aims:</strong> ${esc(personalitySnapshot)}</p>` : ''}
                       ${dossier.voiceProfile && dossier.voiceProfile.available !== false ? `
                         <div class="sd-voice-strip">
                           <span><strong>Register:</strong> ${esc(dossier.voiceProfile.register || 'Court')}</span>
