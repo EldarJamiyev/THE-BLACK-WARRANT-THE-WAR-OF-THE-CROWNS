@@ -472,7 +472,11 @@ export function executeEmergencyGrainOrder(economy, mode = 'frostgate_exchange',
  * Pure, non-mutating budget projection calculation.
  * Used by both compute30DayForecast() (without mutating live state) and recalculateBudgetProjection().
  */
-export function computeBudgetProjection(economy, logistics) {
+function isAcademyStateArg(val) {
+  return Boolean(val && typeof val === 'object' && (Array.isArray(val.candidates) || val.openingRegister || val.recruitment));
+}
+
+export function computeBudgetProjection(economy, logistics, academy = null) {
   const penalty = computeReservistLaborPenalty(logistics);
   const taxMult = (economy?.taxRatePct ?? 10) / 10;
   const tollMult = (economy?.cargoTollPct ?? 3) / 3;
@@ -496,6 +500,14 @@ export function computeBudgetProjection(economy, logistics) {
   );
 
   const reservistExtraSpend = penalty.called * 12;
+  // Academy campus upkeep is already covered by the canonical Black Banner
+  // operating allocation. Only active candidate instruction is incremental.
+  const academyTrainingPlaces = Array.isArray(academy?.candidates)
+    ? academy.candidates.filter(candidate => candidate?.status === 'training').length
+    : 0;
+  const academyTrainingWeeklySM = academyTrainingPlaces
+    * Math.max(0, Number(academy?.recruitment?.weeklyCostPerCandidateSM ?? 2));
+  const annualAcademyTrainingSM = Math.round(academyTrainingWeeklySM * 52);
   const annualSpending = Math.round(
     (spend.blackBanner ?? 40000) +
     (spend.domainForces ?? 26000) +
@@ -503,7 +515,8 @@ export function computeBudgetProjection(economy, logistics) {
     (spend.importsReserves ?? 21000) +
     (spend.civilCourts ?? 16000) +
     (spend.archivesDiplomacy ?? 9000) +
-    reservistExtraSpend
+    reservistExtraSpend +
+    annualAcademyTrainingSM
   );
 
   return {
@@ -512,6 +525,9 @@ export function computeBudgetProjection(economy, logistics) {
     weeklyLaborLossSM,
     annualReceipts,
     annualSpending,
+    annualAcademyTrainingSM,
+    academyTrainingPlaces,
+    academyTrainingWeeklySM,
     weeklyReceiptsSM: Math.round(annualReceipts / 52)
   };
 }
@@ -519,15 +535,21 @@ export function computeBudgetProjection(economy, logistics) {
 /**
  * Recalculate annual & weekly SM receipts and spending accounting for active reservist workforce penalty
  * and live ProvinceGraph trade corridor integrity.
+ * Supports both (economy, logistics, academy) and (economy, logistics, territorialFiscal, academy).
  */
-export function recalculateBudgetProjection(economy, logistics, territorialFiscal = null) {
+export function recalculateBudgetProjection(economy, logistics, territorialFiscalOrAcademy = null, academyArg = null) {
   ensureCompletedBuildingIds(economy);
-  const proj = computeBudgetProjection(economy, logistics);
+  const academy = academyArg || (isAcademyStateArg(territorialFiscalOrAcademy) ? territorialFiscalOrAcademy : null);
+  const territorialFiscal = isAcademyStateArg(territorialFiscalOrAcademy) ? null : territorialFiscalOrAcademy;
+  const proj = computeBudgetProjection(economy, logistics, academy);
   economy.activeLaborPenaltyPct = proj.penaltyPct;
   economy.weeklyLaborLossSM = proj.weeklyLaborLossSM;
   economy.annualReceiptsSM = proj.annualReceipts;
   economy.annualSpendingSM = proj.annualSpending;
   economy.weeklyReceiptsSM = proj.weeklyReceiptsSM;
+  economy.academyTrainingPlaces = proj.academyTrainingPlaces;
+  economy.academyTrainingWeeklySM = proj.academyTrainingWeeklySM;
+  economy.annualAcademyTrainingSM = proj.annualAcademyTrainingSM;
   if (territorialFiscal && typeof territorialFiscal === 'object') {
     const dailyNet = Number(territorialFiscal.dailyNetTerritorialSM || 0);
     const dailyRev = Math.max(0, Number(territorialFiscal.dailyOwnedTaxSM || territorialFiscal.dailyAnnexedTaxSM || (dailyNet > 0 ? dailyNet : 0)));
@@ -653,8 +675,8 @@ export function computeDailyGranaryTransition(economy, logistics, isWinter = fal
  * Distinguishes observed baseline projection, explicit assumptions, military carried-ration boundary,
  * and an adverse-condition stress projection (winter + 50% corridor disruption).
  */
-export function compute30DayForecast(economy, logistics, isWinter = false, territorialFiscal = null) {
-  const proj = computeBudgetProjection(economy, logistics);
+export function compute30DayForecast(economy, logistics, isWinter = false, territorialFiscal = null, academy = null) {
+  const proj = computeBudgetProjection(economy, logistics, academy);
   const netAnnualSM = (proj.annualReceipts || 0) - (proj.annualSpending || 0);
   const dailyTerrSM = Number(territorialFiscal?.dailyNetTerritorialSM || 0);
   const dailyTerrGrainT = Math.max(0, Number(territorialFiscal?.dailyOccupationGrainT || 0));
@@ -1095,7 +1117,7 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng, state = null
   const events = [];
   ensureCivicOccupationState(economy);
   ensureCompletedBuildingIds(economy);
-  recalculateBudgetProjection(economy, logistics);
+  recalculateBudgetProjection(economy, logistics, null, state?.academy || null);
 
   // Sync passive completed building bonuses onto logistics if completed prior to this tick
   if (hasCompletedBuilding(economy, 'signal_beacon') && logistics?.domainForces) {
@@ -1224,8 +1246,8 @@ export function tickEconomyDaily(economy, logistics, isWinter, rng, state = null
  * so tickEconomyMonthly() never double-deducts the same workforce penalty.
  * Allows treasurySM to enter deficit and records unpaid shortfalls in debtSM rather than silently clamping to 0.
  */
-export function tickEconomyWeekly(economy, logistics) {
-  const proj = recalculateBudgetProjection(economy, logistics);
+export function tickEconomyWeekly(economy, logistics, academy = null) {
+  const proj = recalculateBudgetProjection(economy, logistics, null, academy);
   if (logistics?.equipment) {
     const baseWeeklyIronT = hasCompletedBuilding(economy, 'ironvein_sluice') ? 0.65 : 0.35;
     const laborMult = Math.max(0.5, 1 - (proj.penaltyPct || 0) / 100);
@@ -1248,12 +1270,16 @@ export function tickEconomyWeekly(economy, logistics) {
  *   - Accrues 3% monthly interest strictly on actual outstanding debt principal.
  *   - Retires debt out of positive cash surplus cleanly without double-counting.
  */
-export function tickEconomyMonthly(economy, logistics) {
-  const proj = recalculateBudgetProjection(economy, logistics);
+export function tickEconomyMonthly(economy, logistics, academy = null) {
+  const proj = recalculateBudgetProjection(economy, logistics, null, academy);
   const alreadyDeducted = Number(economy.monthlyLaborDeductedSM || 0);
   economy.monthlyLaborDeductedSM = 0;
   const rawMonthlyNet = Math.round((proj.annualReceipts - proj.annualSpending) / 12);
-  const monthlyNet = rawMonthlyNet + alreadyDeducted;
+  // Candidate instruction is already paid as a weekly treasury debit. Keep its
+  // annualized amount in the budget projection and reverse the full forecast share
+  // at month-end, so the same projected expense is not charged a second time.
+  const academyTrainingDirectDebitOffsetSM = Math.round(Number(proj.annualAcademyTrainingSM || 0) / 12);
+  const monthlyNet = rawMonthlyNet + alreadyDeducted + academyTrainingDirectDebitOffsetSM;
   economy.lastMonthlyNetSM = rawMonthlyNet;
 
   // Monthly Infirmary supply resupply if Blackthorn Infirmary Expansion is completed
@@ -1287,6 +1313,7 @@ export function tickEconomyMonthly(economy, logistics) {
     startingPrincipalDebt,
     rawMonthlyNet,
     appliedNet: monthlyNet,
+    academyTrainingDirectDebitOffsetSM,
     interestSM,
     closingTreasurySM: economy.treasurySM,
     closingDebtSM: economy.debtSM
@@ -1306,7 +1333,10 @@ export function tickEconomyMonthly(economy, logistics) {
   }
 
   const debtClause = economy.debtSM > 0 ? ` · Debt: ${economy.debtSM.toLocaleString()} SM (Interest -${interestSM.toLocaleString()} SM)` : '';
-  return `Monthly Domain Ledger reconciled: ${rawMonthlyNet >= 0 ? '+' : ''}${rawMonthlyNet.toLocaleString()} SM (Treasury: ${economy.treasurySM.toLocaleString()} SM${debtClause}${proj.penaltyPct > 0 ? ` · Reservist Labor Penalty -${proj.penaltyPct}%` : ''}).`;
+  const academyOffsetClause = academyTrainingDirectDebitOffsetSM > 0
+    ? ` · Academy instruction forecast share ${academyTrainingDirectDebitOffsetSM.toLocaleString()} SM excluded from monthly debit (instruction is paid weekly)`
+    : '';
+  return `Monthly Domain Ledger reconciled: ${rawMonthlyNet >= 0 ? '+' : ''}${rawMonthlyNet.toLocaleString()} SM (Treasury: ${economy.treasurySM.toLocaleString()} SM${debtClause}${proj.penaltyPct > 0 ? ` · Reservist Labor Penalty -${proj.penaltyPct}%` : ''}${academyOffsetClause}).`;
 }
 
 /**

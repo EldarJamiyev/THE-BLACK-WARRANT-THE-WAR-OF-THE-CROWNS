@@ -46,6 +46,7 @@ export const EN_MESSAGES = Object.freeze({
   'ui.drawer.trade': 'Trade & Caravans',
   'ui.drawer.construction': 'Fief Construction',
   'ui.drawer.intrigue': 'Intelligence & Roguery',
+  'ui.drawer.academy': 'Blackthorne Academy',
   'ui.drawer.military': 'Black Banner & Logistics',
   'ui.drawer.chronicle': 'Chronicle & Decrees',
   'ui.drawer.underworld': 'The Deep Reach (5 Strata)',

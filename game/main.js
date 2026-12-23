@@ -72,6 +72,7 @@ const DRAWER_DIRTY_MASK = Object.freeze({
   construction: DIRTY_ECONOMY,
   diplomacy:    DIRTY_POLITICS | DIRTY_NPC | DIRTY_ALERTS,
   intrigue:     DIRTY_POLITICS | DIRTY_ALERTS | DIRTY_NPC,
+  academy:      DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_CHRONICLE,
   military:     DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_MAP,
   chronicle:    DIRTY_CHRONICLE | DIRTY_POLITICS,
   underworld:   DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_NPC | DIRTY_CHRONICLE,
@@ -1757,6 +1758,57 @@ class BlackWarrantApp {
           this.sim.enqueueCommand({ type: 'CANCEL_REGENCY_COURIER', dispatchId });
           if (this.activeViewMode === 'seat') this.renderSovereignSeatView();
         }
+      } else if (action === 'open-academy') {
+        audio.playClick();
+        this.openDrawer('academy');
+      } else if (action === 'toggle-deep-reach-3d') {
+        audio.playClick();
+        this.toggleDeepReach3D();
+      } else if (action === 'academy-enroll') {
+        audio.playClick();
+        const recruitName = document.getElementById('academyRecruitName')?.value?.trim() || '';
+        if (!recruitName) {
+          this.showFeedback('Enter the recruit’s full name before enrolment.');
+          return;
+        }
+        const res = this.sim.enqueueCommand({ type: 'ENROLL_ACADEMY_CANDIDATE', name: recruitName });
+        if (res?.message) this.showFeedback(res.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
+      } else if (action === 'academy-training-toggle') {
+        audio.playClick();
+        const res = this.sim.enqueueCommand({
+          type: 'SET_ACADEMY_TRAINING',
+          candidateId: actEl.dataset.id,
+          active: actEl.dataset.active === 'true'
+        });
+        if (res?.message) this.showFeedback(res.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
+      } else if (action === 'academy-conduct-review') {
+        audio.playSealStamp();
+        const res = this.sim.enqueueCommand({ type: 'REVIEW_ACADEMY_CONDUCT', candidateId: actEl.dataset.id });
+        if (res?.message) this.showFeedback(res.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
+      } else if (action === 'academy-examine') {
+        audio.playSealStamp();
+        const res = this.sim.enqueueCommand({ type: 'EXAMINE_ACADEMY_CANDIDATE', candidateId: actEl.dataset.id });
+        if (res?.message) this.showFeedback(res.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
+      } else if (action === 'academy-swear') {
+        audio.playSealStamp();
+        const res = this.sim.enqueueCommand({ type: 'SWEAR_ACADEMY_OATH', candidateId: actEl.dataset.id });
+        if (res?.message) this.showFeedback(res.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
+      } else if (action === 'academy-induct') {
+        audio.playWarHorn();
+        const res = this.sim.enqueueCommand({ type: 'INDUCT_ACADEMY_GRADUATE', candidateId: actEl.dataset.id });
+        if (res?.message) this.showFeedback(res.message);
+        this._drawerActionTaken = true;
+        this.renderDrawer();
       } else if (action === 'muster-banner') {
         audio.playWarHorn();
         this.sim.enqueueCommand({ type: 'MUSTER_BANNER', tier: actEl.dataset.tier });
@@ -3705,6 +3757,7 @@ class BlackWarrantApp {
           Digit8: 'construction',
           Digit9: 'diplomacy',
           Digit0: 'intrigue',
+          KeyQ: 'academy',
           Minus: 'military',
           Equal: 'chronicle'
         };
@@ -3900,6 +3953,7 @@ class BlackWarrantApp {
   }
 
   closeDrawer() {
+    this.destroyDeepReach3D();
     if (this.activeDrawerId && this._drawerOpenedAt && !this._drawerActionTaken && (Date.now() - this._drawerOpenedAt) < 4000) {
       telemetry.trackEvent(TELEMETRY_EVENTS.DRAWER_ABANDONED, { drawer: this.activeDrawerId });
     }
@@ -3913,6 +3967,7 @@ class BlackWarrantApp {
 
   renderDrawer() {
     if (!this.activeDrawerId) return;
+    this.destroyDeepReach3D();
     const def = LEFT_DRAWERS.find(d => d.id === this.activeDrawerId)
       || BOTTOM_DOCK.find(b => b.id === this.activeDrawerId)
       || { label: 'Chronicle' };
@@ -4060,6 +4115,59 @@ class BlackWarrantApp {
     }
   }
 
+  destroyDeepReach3D() {
+    this._deepReach3dMountToken = (this._deepReach3dMountToken || 0) + 1;
+    if (this.deepReach3D) {
+      try { this.deepReach3D.destroy(); } catch {}
+      this.deepReach3D = null;
+    }
+  }
+
+  async toggleDeepReach3D() {
+    const wrap = document.getElementById('deepReach3dWrap');
+    const canvas = document.getElementById('deepReach3dCanvas');
+    const statusEl = document.getElementById('deepReach3dStatus');
+    if (!wrap || !canvas) return;
+    if (!wrap.hidden) {
+      this.destroyDeepReach3D();
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    this.destroyDeepReach3D();
+    const mountToken = this._deepReach3dMountToken;
+    try {
+      const mod = await import('./scene3d/frontier-landmark-diorama-3d.js');
+      if (mountToken !== this._deepReach3dMountToken || wrap.hidden || this.activeDrawerId !== 'underworld') return;
+      this.deepReach3D = new mod.DeepReachCrossSection3D(canvas, this.sim, (msg) => {
+        if (statusEl) statusEl.textContent = msg;
+      });
+    } catch {
+      if (mountToken === this._deepReach3dMountToken && statusEl) {
+        statusEl.textContent = 'WebGL2 unavailable — Pure-2D Deep Reach five-stratum ledger remains active.';
+      }
+    }
+  }
+
+  async mountLandmarkDiorama3D(landmarkId) {
+    this.destroySeatDiorama3D();
+    const mountToken = this._dioramaMountToken;
+    const canvas = document.getElementById('seatDiorama3dCanvas');
+    const statusEl = document.getElementById('seatDiorama3dStatus');
+    if (!canvas) return;
+    try {
+      const mod = await import('./scene3d/frontier-landmark-diorama-3d.js');
+      if (mountToken !== this._dioramaMountToken || this.activeSettlementTab !== 'diorama_3d') return;
+      this.seatDiorama3D = new mod.FrontierLandmarkDiorama3D(canvas, this.sim, landmarkId, (msg) => {
+        if (statusEl) statusEl.textContent = msg;
+      });
+    } catch {
+      if (mountToken === this._dioramaMountToken && statusEl) {
+        statusEl.textContent = 'WebGL2 unavailable on this browser — Pure-2D Settlement View remains active.';
+      }
+    }
+  }
+
   async mountSeatDiorama3D() {
     this.destroySeatDiorama3D();
     const mountToken = this._dioramaMountToken;
@@ -4166,11 +4274,14 @@ class BlackWarrantApp {
     }
     if (!this.activeSettlement) return;
     this.destroyL5Grounds();
+    this.destroySeatDiorama3D();
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderSettlementHubHTML(this.activeSettlement, this.activeSettlementTab, this.sim);
     backdrop.classList.add('open');
     if (this.activeSettlementTab === 'living_grounds' && L5_SUPPORTED_SETTLEMENTS.includes(this.activeSettlement.id)) {
       this.mountActiveL5Grounds(this.activeSettlement.id);
+    } else if (this.activeSettlementTab === 'diorama_3d') {
+      this.mountLandmarkDiorama3D(this.activeSettlement.id);
     }
   }
 
@@ -5201,6 +5312,7 @@ class BlackWarrantApp {
       return;
     }
     this.destroyL5Grounds();
+    this.destroySeatDiorama3D();
     if (returnSeat) {
       this.openSettlementHub(returnSeat);
       return;

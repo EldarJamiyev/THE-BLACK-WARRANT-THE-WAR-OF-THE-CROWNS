@@ -61,6 +61,7 @@ import { computeL5LogisticsMetrics } from './l5-settlement-renderer.js';
 export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}) {
   const isSovereignSeatView = options?.viewMode === 'sovereign_seat' && settlement.id === 'blackthorne_keep';
   const supportsL5Grounds = settlement.id === 'blackthorne_keep' || settlement.id === 'frostgate';
+  const supportsLandmark3D = !isSovereignSeatView && ['frostgate', 'greybridge', 'widows_notch'].includes(settlement.id);
   const territorialStatus = selectTerritorialStatus(sim, settlement.id);
   const pol = POLITIES.find(p => p.id === (territorialStatus?.legalOwnerId || settlement.polityId)) || POLITIES[0];
   const presence = selectSettlementPresence(sim, settlement.id);
@@ -74,6 +75,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
       { id: 'command_chamber', icon: '🔭', label: 'Command Chamber [E]' },
       { id: 'diorama_3d', icon: '🏰', label: '3D Keep Diorama [8K]' }
     ] : []),
+    ...(supportsLandmark3D ? [{ id: 'diorama_3d', icon: '⛰', label: '3D Landmark Diorama [8K]' }] : []),
     ...(supportsL5Grounds ? [{ id: 'living_grounds', icon: '🧭', label: settlement.id === 'blackthorne_keep' ? 'Keep Grounds [L5]' : 'Frostgate Yard [L5]' }] : []),
     { id: 'history', icon: '📖', label: 'History & Chronicle' },
     { id: 'garrison', icon: '🛡', label: 'Garrison & Muster' },
@@ -175,13 +177,17 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
         </div>
       </div>
     `;
-  } else if (activeTab === 'diorama_3d' && isSovereignSeatView) {
+  } else if (activeTab === 'diorama_3d' && (isSovereignSeatView || supportsLandmark3D)) {
     const watchBeaconsLit = sim.state?.livingRealm?.watchBeaconsLit !== false;
+    const isKeepSeat = isSovereignSeatView;
+    const dioramaTitle = isKeepSeat
+      ? 'Blackthorne Keep — Real-Time 3D Diorama (8K Blender 5.3 Master)'
+      : `${settlement.name} — Real-Time 3D Frontier Diorama (8K Blender 5.3 Master)`;
     tabBody = `
-      <div class="diorama-3d-shell" data-testid="seat-diorama-3d-shell" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="diorama-3d-shell" data-testid="${isKeepSeat ? 'seat-diorama-3d-shell' : 'landmark-diorama-3d-shell'}" data-landmark-id="${esc(settlement.id)}" style="display:flex;flex-direction:column;gap:12px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <div>
-            <strong style="color:var(--gold-bright);font-family:var(--font-display);font-size:15px;">Blackthorne Keep — Real-Time 3D Diorama (8K Blender 5.3 Master)</strong>
+            <strong style="color:var(--gold-bright);font-family:var(--font-display);font-size:15px;">${esc(dioramaTitle)}</strong>
             <small id="seatDiorama3dStatus" style="display:block;color:var(--ink-muted);font-size:11.5px;">Initializing WebGL2 Draco GLB viewport…</small>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -191,7 +197,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
           </div>
         </div>
         <div style="position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(212,179,110,0.45);background:#070a10;height:420px;box-shadow:0 18px 40px rgba(0,0,0,0.65);">
-          <canvas id="seatDiorama3dCanvas" data-testid="seat-diorama-3d-canvas" style="width:100%;height:100%;display:block;" aria-label="Interactive 3D Blackthorne Keep Diorama"></canvas>
+          <canvas id="seatDiorama3dCanvas" data-testid="seat-diorama-3d-canvas" data-landmark-id="${esc(settlement.id)}" style="width:100%;height:100%;display:block;" aria-label="Interactive 3D ${esc(settlement.name)} Diorama"></canvas>
         </div>
         <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-muted);">
           <span><strong>Controls:</strong> Drag to Orbit 360° · Scroll to Zoom · Live Weather: ${esc(seasonName)}</span>

@@ -1,4 +1,5 @@
 import { createInitialIndependentCompanyState } from './independent-companies.js';
+import { ACADEMY_COMBAT_SKILLS, BLACK_BANNER_QUALIFICATION_FLOOR } from './blackthorne-academy.js';
 /**
  * Sprint 4: THE LIVING REALM — Unified Deterministic World Simulation Spine
  *
@@ -20,6 +21,7 @@ import { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 import {
   REGIONAL_LEADERS_12,
   ALL_COGNITIVE_NPCS,
+  SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY,
   getAuthoritativeCharacter,
   buildIndividualCharacterSchedule,
   isDeceasedHistoricalCharacter,
@@ -8343,8 +8345,55 @@ export function validateSimulationInvariants(state, graph = null) {
     }
   }
 
+  // Blackthorne Academy: individual combat floors and oath/induction continuity.
+  // Legacy raw migration fixtures may omit Academy state; live GameSimulation loads
+  // hydrate it before this validator runs.
+  const academy = state.academy;
+  if (academy && typeof academy === 'object') {
+    if (Number(academy.openingRegister?.certifiedSwornAtCampaignStart) !== 1000) {
+      errors.push('Academy invariant violated: opening register must recognize exactly 1,000 already-certified sworn graduates.');
+    }
+    const seenCandidates = new Set();
+    for (const candidate of (Array.isArray(academy.candidates) ? academy.candidates : [])) {
+      if (!candidate?.id || seenCandidates.has(candidate.id)) {
+        errors.push(`Academy invariant violated: missing or duplicate candidate ID "${candidate?.id || 'unknown'}".`);
+        continue;
+      }
+      seenCandidates.add(candidate.id);
+      for (const skill of ACADEMY_COMBAT_SKILLS) {
+        checkNum(candidate.skills?.[skill.id], `academy.candidate(${candidate.id}).skills.${skill.id}`, 0, 100);
+      }
+      const hasAllCombatThresholds = ACADEMY_COMBAT_SKILLS.every(skill =>
+        Number(candidate.skills?.[skill.id] || 0) >= BLACK_BANNER_QUALIFICATION_FLOOR
+      );
+      if (['qualified', 'oath_sworn', 'sworn'].includes(candidate.status)) {
+        if (!hasAllCombatThresholds || candidate.examination?.passed !== true) {
+          errors.push(`Academy invariant violated: ${candidate.id} has advanced beyond training without all twelve ${BLACK_BANNER_QUALIFICATION_FLOOR}+ combat scores and a passed examination.`);
+        }
+      }
+      if (['qualified', 'oath_sworn', 'sworn'].includes(candidate.status)
+        && (candidate.conductRecord?.reviewed !== true || candidate.conductRecord?.reviewStatus !== 'passed')) {
+        errors.push(`Academy invariant violated: ${candidate.id} advanced without a passed, separately recorded conduct review.`);
+      }
+      if (['oath_sworn', 'sworn'].includes(candidate.status) && candidate.oathAccepted !== true) {
+        errors.push(`Academy invariant violated: ${candidate.id} advanced without freely accepting the Founding Oath.`);
+      }
+      if (candidate.status === 'sworn' && !candidate.blackBannerRegisterEntry) {
+        errors.push(`Academy invariant violated: sworn graduate ${candidate.id} has no induction register entry.`);
+      }
+    }
+    const registeredGraduateIds = new Set();
+    for (const graduate of (Array.isArray(academy.graduates) ? academy.graduates : [])) {
+      if (!graduate?.candidateId || registeredGraduateIds.has(graduate.candidateId)) {
+        errors.push(`Academy invariant violated: missing or duplicate graduate register entry "${graduate?.candidateId || 'unknown'}".`);
+      }
+      registeredGraduateIds.add(graduate?.candidateId);
+    }
+  }
+
   // Black Banner 5-company sworn & billet consistency check
   const bb = state.logistics?.blackBanner;
+  if (bb) checkNum(bb.totalSworn, 'logistics.blackBanner.totalSworn', 200, 1000);
   if (bb && Array.isArray(bb.companies) && bb.companies.length === 5 && bb.companies.every(c => typeof c.sworn === 'number')) {
     const swornSum = bb.companies.reduce((s, c) => s + (c.sworn || 0), 0);
     const expectedFieldBillets = Math.max(0, (bb.totalSworn || 1000) - (bb.centralCadre || 200));
@@ -8363,6 +8412,7 @@ export function validateSimulationInvariants(state, graph = null) {
   const validCharacterIds = new Set([
     ...CANON_CHARACTERS.map(c => c.id),
     ...REGIONAL_LEADERS_12.map(c => c.id),
+    ...Object.keys(SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY || {}),
     ...Object.keys(lr.npcAgents || {}),
     ...Object.keys(lr.epistemicKnowledge || {})
   ]);

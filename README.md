@@ -60,7 +60,7 @@
 | **The Black Banner** | 1,000 sworn members · 200 active central cadre at campaign opening |
 | **World manifest** | 24,000 location records · 16,384 × 8,192 world field · 512 chunks (32 × 16) |
 | **Structured canon** | 10 constitutional core cards + 1,015 extended cards = **1,025 Story Cards** |
-| **Character simulation** | 138 registered cognitive profiles · 64 autonomous Living Realm agents |
+| **Character simulation** | 139 registered cognitive profiles · 64 autonomous Living Realm agents |
 | **Visual library** | 240 original artwork records · 77 derived WebP variants · 119 of 120 canonical settlements with dedicated plates |
 | **The chronicle** | 18 pre-game chapters across six parts; the novel ends at the campaign's opening crisis |
 
@@ -1075,7 +1075,7 @@ The character system combines established dossiers, individual dialogue profiles
 
 ## Conversational profiles and memory
 
-The cognitive NPC engine contains **138 registered profiles** (126 canonical characters and 12 regional leaders), of which 136 are full-parley NPCs; **64 autonomous Living Realm agents** take scheduled strategic decisions. Eldar remains the player character, not an NPC parley target. The wider Story Card library contains many more named characters and reference entries; a Story Card does not automatically imply an active autonomous agent.
+The cognitive NPC engine contains **139 registered profiles** (127 canonical characters and 12 regional leaders), of which 137 are full-parley NPCs; **64 autonomous Living Realm agents** take scheduled strategic decisions. Eldar remains the player character, not an NPC parley target. The wider Story Card library contains many more named characters and reference entries; a Story Card does not automatically imply an active autonomous agent.
 
 Each conversational profile can use three memory layers:
 

@@ -45,6 +45,7 @@ export const TR_MESSAGES = Object.freeze({
   'ui.drawer.trade': 'Ticaret ve Kervanlar',
   'ui.drawer.construction': 'İmar ve Kale İnşası',
   'ui.drawer.intrigue': 'İstihbarat ve Şifreler',
+  'ui.drawer.academy': 'Karadiken Akademisi',
   'ui.drawer.military': 'Kara Sancak ve İkmal',
   'ui.drawer.chronicle': 'Vekayiname ve Fermanlar',
   'ui.drawer.underworld': 'Derin Ulaşım (5 Katman)',

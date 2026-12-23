@@ -162,3 +162,32 @@ test('Wave 6: All 6 3D assets are 8192px master-baked with Poly Haven CC0 foliag
   assert.match(verifySrc, /occlusionTexture/);
   assert.match(verifySrc, /masterBakeRes \|\| 0\) !== 8192/);
 });
+
+test('Track A Evolution: Frontier Landmark 3D Dioramas (Frostgate/Greybridge/Widow\'s Notch) & Deep Reach 5-Stratum 3D Cross-Section preserve Pure-2D fallback and GPU disposal', async () => {
+  const frontierSrc = fs.readFileSync(path.join(ROOT, 'game/scene3d/frontier-landmark-diorama-3d.js'), 'utf8');
+  assert.match(frontierSrc, /export class FrontierLandmarkDiorama3D/);
+  assert.match(frontierSrc, /export class DeepReachCrossSection3D/);
+  assert.match(frontierSrc, /webglcontextlost/);
+  assert.match(frontierSrc, /disposeMaterialAndTextures/);
+  assert.match(frontierSrc, /PMREMGenerator/);
+  assert.match(frontierSrc, /frostgate:/);
+  assert.match(frontierSrc, /greybridge:/);
+  assert.match(frontierSrc, /widows_notch:/);
+
+  const { GameSimulation } = await import('../game/engine-core.js');
+  const { CANON_SETTLEMENTS } = await import('../game/canon-data.js');
+  const { renderSettlementHubHTML } = await import('../game/ui-modals.js');
+  const { renderDeepReachDrawerHTML } = await import('../game/ui/deep-reach-drawer.js');
+
+  const sim = new GameSimulation({ seed: 20261226 });
+  for (const id of ['frostgate', 'greybridge', 'widows_notch']) {
+    const seat = CANON_SETTLEMENTS.find(s => s.id === id);
+    assert.ok(seat, `Missing canonical frontier seat ${id}`);
+    const html = renderSettlementHubHTML(seat, 'diorama_3d', sim);
+    assert.match(html, /landmark-diorama-3d-shell/);
+    assert.match(html, /seatDiorama3dCanvas/);
+  }
+  const drHtml = renderDeepReachDrawerHTML(sim);
+  assert.match(drHtml, /btn-deep-reach-3d-toggle/);
+  assert.match(drHtml, /deep-reach-3d-canvas/);
+});

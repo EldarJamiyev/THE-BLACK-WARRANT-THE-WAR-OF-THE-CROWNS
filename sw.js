@@ -8,7 +8,7 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.21.0';
+const CACHE_VERSION = 'bw-artisan-v6.22.0';
 const PRECACHE_URLS = [
   './game.html',
   './showcase.html',
@@ -27,6 +27,8 @@ const PRECACHE_URLS = [
   './game/blackthorne-showcase.js',
   './game/blackfrost-system.js',
   './game/ui/blackfrost-drawer.js',
+  './game/sim-protocol.js',
+  './game/scene3d/frontier-landmark-diorama-3d.js',
   './assets/showcase/great-hall-cockpit-frame.png',
   './assets/showcase/widows-notch-ruin.webp',
   './assets/sprites/props/frontier/black-pine-bough.webp',
@@ -60,6 +62,7 @@ const PRECACHE_URLS = [
   './assets/art/extended/beatrice-fenwick-household-courtesy.svg',
   './assets/art/extended/nella-reed-senior-attendant.svg',
   './assets/art/extended/ysoria-vale-literate-companion.svg',
+  './assets/art/extended/edran-thalen.svg',
   './assets/art/extended/captain-torren.jpg',
   './assets/art/extended/steward-ashen.jpg',
   './assets/art/extended/steward-steppe.jpg',

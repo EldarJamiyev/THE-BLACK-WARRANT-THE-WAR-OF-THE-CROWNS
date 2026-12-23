@@ -14,8 +14,10 @@ All skills under `.agents/skills/` are **strictly advisory and subordinate** to:
 Apply automatically on every task (CLI: `npm run route:skills -- --task "..." --files ...`):
 
 ### Tier 1 — Always-On Passive Protocols (Zero Active-Slot Cost)
-- **`context-token-optimization`**: line-range reads (`<= 150` lines), never dump `adventure-USN2mtkSgpdm-story-cards-548.json` or bulk `manuscript/`, observation masking, and Caveman Lite terse output.
+- **`context-token-optimization`**: respect `.antigravityignore`, use line-range reads (`<= 150` lines), never dump `adventure-USN2mtkSgpdm-story-cards-548.json`, binary `.blend`/`.glb`/`.png`/`.webp`/`.docx` files, or bulk `manuscript/`, mask verbose logs, and use Caveman Lite terse output.
 - **`repo-map`**: run `npm run repo:map -- --symbol <Name>` or `--filter <file>` before reading large modules.
+- **Astra → Opus Governance**: honor `PLAN_ONLY` read-only halts when requested; otherwise audit data flow + failure modes (`Astra`) before full-context surgical edits (`Opus/Fable`) and mandatory zero-trust verification.
+- **Blender 5.3 Astra + Opus Routing**: for any `.blend`, `bpy`, 8K bake, relief plate, architectural miniature, `game/scene3d/`, or `.glb` task, audit 5.3 APIs + 32 GB sequential RAM lock first, then run clean headless `bpy` + `stderr` audit + `npm run verify:3d` + visual QA.
 
 ### Tier 2 — Select Only the Minimal 1–3 Active Skills
 | Task Domain / Signal | Primary Skill (`SKILL.md`) | Complementary Skill (If Needed) |

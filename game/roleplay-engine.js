@@ -752,7 +752,7 @@ export class RoleplayEngine {
     const isWinter = Boolean(s.weather?.isWinter);
 
     const forecast = eco.grainStoresT !== undefined
-      ? compute30DayForecast(eco, log, isWinter)
+      ? compute30DayForecast(eco, log, isWinter, null, s.academy)
       : null;
     const grainStoresT = Math.round(Number(eco.grainStoresT ?? 1900));
     const grainCapacityT = Math.round(Number(eco.grainCapacityT ?? 2400));

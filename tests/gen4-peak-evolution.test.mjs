@@ -30,7 +30,7 @@ test('Gen IV Phase 1 (DEF-01..DEF-15): Zero duplicate Context Bar, WCAG contrast
   assert.match(forecastHtml, /color:#f3e8d2/i, 'Forecast card must explicitly set high-contrast light ink color');
 
   // DEF-05 & DEF-15: All 14 Left-Rail drawers have safe Alt hotkeys (no F11/F12) & all 16 Map Lenses have keys
-  assert.equal(LEFT_DRAWERS.length, 14);
+  assert.equal(LEFT_DRAWERS.length, 15);
   assert.ok(LEFT_DRAWERS.some(drawer => drawer.id === 'frontier'));
   assert.ok(LEFT_DRAWERS.some(drawer => drawer.id === 'underworld'));
   for (const d of LEFT_DRAWERS) {
@@ -164,7 +164,8 @@ test('Gen IV Phase 6: Zero generic SVG portrait fallbacks & Multi-Year Determini
     'assets/art/extended/evelyne-marcell-velvet-rose.svg',
     'assets/art/extended/beatrice-fenwick-household-courtesy.svg',
     'assets/art/extended/nella-reed-senior-attendant.svg',
-    'assets/art/extended/ysoria-vale-literate-companion.svg'
+    'assets/art/extended/ysoria-vale-literate-companion.svg',
+    'assets/art/extended/edran-thalen.svg'
   ]);
   for (const ch of CANON_CHARACTERS) {
     const art = resolveCharacterIllustratedArt(ch);

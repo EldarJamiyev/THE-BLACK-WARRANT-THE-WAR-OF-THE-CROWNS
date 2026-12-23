@@ -136,7 +136,7 @@ test('short individual biographies expose the full literary dossier and manuscri
 test('all 138 canonical and regional characters render their full biography and manuscript archive', () => {
   const sim = new GameSimulation({ seed: 20261220 });
   const cast = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
-  assert.equal(cast.length, 138);
+  assert.equal(cast.length, 139);
   for (const character of cast) {
     const profile = getCharacterLiteraryProfile(character.id);
     assert.ok(profile, 'missing literary profile: ' + character.id);
@@ -238,8 +238,8 @@ test('Vane literary profile respects the two established lessons and non-office 
 test('all 138 canonical and regional cognitive characters have individual literary journeys', () => {
   const registry = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
   const ids = registry.map((character) => character.id);
-  assert.equal(ids.length, 138);
-  assert.equal(new Set(ids).size, 138);
+  assert.equal(ids.length, 139);
+  assert.equal(new Set(ids).size, 139);
   for (const character of registry) {
     const profile = getCharacterLiteraryProfile(character.id);
     const journey = getExpandedCharacterJourney(character.id);
@@ -261,10 +261,10 @@ test('all 138 canonical and regional cognitive characters have individual litera
     assert.ok(profile.arcStages.length >= 4);
     assert.ok(profile.sceneSeeds.length >= 3);
   }
-  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 140);
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 141);
   assert.ok(CHARACTER_LITERARY_PROFILE_IDS.includes('vane_garamov'), 'Vane retains his separate persistent-NPC profile');
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 140);
-  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 140);
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 141);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 141);
   const vaneJourney = getExpandedCharacterJourney('vane_garamov');
   assert.ok(vaneJourney);
   assert.match(vaneJourney.runtimeGuidance, /age-nine and age-fourteen/);
@@ -393,7 +393,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
   assert.equal([...cycleContents.values()].filter(content => content.includes(evelyneMarker)).length, 1, 'Evelyne must have exactly one authored story-card scene');
   allIds.push('evelyne_marcell');
 
-  assert.equal(new Set(allIds).size, 140);
+  assert.equal(new Set(allIds).size, 141);
   assert.deepEqual([...allIds].sort(), [...CHARACTER_LITERARY_PROFILE_IDS].sort());
   const mainCycle = readFileSync(new URL('../manuscript/character-development/expanded-journeys/20-the-winter-ledger-and-war-of-crowns-story-cycle.md', import.meta.url), 'utf8');
   assert.match(mainCycle, /The Winter Ledger and the War of the Crowns/);
@@ -866,7 +866,7 @@ test('Volume XXXIII adds Korvin Varga authorial history and routes it without le
   const profile = getCharacterLiteraryProfile('korvin_varga');
 
   assert.ok(journey, 'Korvin must have an individual journey route');
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 140, 'supplemental Korvin must not alter the established 140-character journey registry');
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 141, 'supplemental Korvin must not alter the established 141-character journey registry');
   assert.ok(!EXPANDED_CHARACTER_JOURNEY_IDS.includes('korvin_varga'), 'Korvin remains supplemental rather than a canonical cognitive-registry entry');
   assert.ok(profile, 'Korvin must retain his supplemental literary profile');
   assert.equal(journey.document, historyPath);
@@ -910,8 +910,8 @@ test('Volume XXXVII is routed as supplementary authorial history to the existing
     'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md');
   assert.equal(getExpandedCharacterJourney('edran_thalen').document, 'docs/BLACKTHORNE_ACADEMY_CANON.md');
   assert.ok(getExpandedCharacterJourney('korvin_varga').supplementalStoryCycleDocuments.includes(historyPath));
-  assert.ok(getExpandedCharacterJourney('edran_thalen').supplementalStoryCycleDocuments.includes(historyPath));
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 140, 'supplemental Edran and Korvin routes do not inflate the 140-character registry');
+  assert.equal(getExpandedCharacterJourney('edran_thalen').storyCycleDocument, 'manuscript/character-development/expanded-journeys/15-household-and-banner-story-cycle.md');
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 141, 'supplemental Edran and Korvin routes do not inflate the 141-character registry');
   assert.equal(isAllowedDossierManuscriptPath(historyPath), true);
   assert.match(history, /Frost-Ledger Closure & Five Measures Audit/);
   assert.match(history, /Standing Regency Writ & Command Continuity Drills/);
@@ -940,7 +940,7 @@ test('Volume XXXVIII is routed as supplementary authorial history to the support
   assert.ok(korvin.supplementalHistoryDocuments.includes(historyPath), "Korvin's supplemental journey retains the shared Domain cycle");
   assert.ok(korvin.supplementalStoryCycleDocuments.includes(historyPath));
   assert.equal(korvin.document, 'manuscript/character-development/expanded-journeys/33-the-account-beneath-the-mountain.md');
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 140, 'supplemental Volume XXXVIII routing does not inflate the 140-character registry');
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 141, 'supplemental Volume XXXVIII routing does not inflate the 141-character registry');
   assert.equal(isAllowedDossierManuscriptPath(historyPath), true);
   assert.match(history, /The Five Measures and the Closed Page/);
   assert.match(history, /The Wall That Must Not Open/);

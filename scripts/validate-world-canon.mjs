@@ -411,13 +411,13 @@ const evelyneCapabilities = SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY.evelyne_m
 if (evelyneCapabilities?.isCanonical !== false || evelyneCapabilities?.hasCognitiveProfile !== false || evelyneCapabilities?.canFullParley !== false || evelyneCapabilities?.searchable !== true) fail("Lady Evelyne Marcell's story-card-only capability boundaries are inconsistent.");
 if (!POLITICAL_ARCHIVE_CARDS.some(card => card.id === "pol_evelyne_marcell")) fail("Lady Evelyne Marcell's supplemental archive card is missing.");
 
-if (CANON_CHARACTERS.length !== 126 || ALL_COGNITIVE_NPCS.length !== 138) fail("Expected 126 canonical characters and 138 unified cognitive profiles.");
+if (CANON_CHARACTERS.length !== 127 || ALL_COGNITIVE_NPCS.length !== 139) fail("Expected 127 canonical characters and 139 unified cognitive profiles.");
 const darianCanon = CANON_CHARACTERS.find(character => character.id === "darian_garamov");
 if (!darianCanon || darianCanon.age !== 13 || darianCanon.minorLocked !== true) fail("Darian must remain a thirteen-year-old protected family youth at Campaign Day 1.");
 if (!ALL_COGNITIVE_NPCS.some(character => character.id === "darian_garamov")) fail("Darian's cognitive dossier is missing.");
 if (!ALL_COGNITIVE_NPCS.some(character => character.id === "eveline_rosenthal" && character.age === 31)) fail("Eveline Rosenthal's Day 1 age and adult profile must be synchronized.");
 
-if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 138) fail("Unified cognitive character IDs must be unique.");
+if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 139) fail("Unified cognitive character IDs must be unique.");
 if (AUTONOMOUS_AGENT_PROFILES.length !== 64 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 64) fail("Expected 64 unique autonomous Living Realm profiles.");
 if (INDEPENDENT_CAST_4.length !== 6 || new Set(INDEPENDENT_CAST_4.map(character => character.id)).size !== 6) fail("Expected six unique approved independent cast entries (legacy export name retained).");
 if (GREY_PENNON_COMPANY.commanderId !== "berric_kest" || GREY_PENNON_COMPANY.contractMusterOfficerId !== "deren_kaust" || GREY_PENNON_COMPANY.hasFixedStandingStrength !== false) fail("Grey Pennon command and no-fixed-strength canon must remain under Berric Kest.");
@@ -776,14 +776,17 @@ const bookSourceMd = read("docs/source-documents/The_Black_Warrant_The_War_of_th
 if (!bookSourceMd.includes("Toğrul Garamov")) {
   fail("docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md must preserve Toğrul Garamov canon entry.");
 }
-// Removed-canon negative guard: Blackthorne Academy / Edran Thalen intentionally removed in fed55b3d
-for (const runtimeSurface of ["fandom-lore.js", "fandom-lore-data.js"]) {
-  if (fs.existsSync(runtimeSurface)) {
-    const txt = read(runtimeSurface);
-    if (/Blackthorne Academy|Edran Thalen|edran_thalen/i.test(txt)) {
-      fail(`${runtimeSurface} contains intentionally removed Blackthorne Academy / Edran Thalen canon.`);
-    }
-  }
+// Authoritative Blackthorne Academy positive canon guard (Master Edran Thalen, 7 Measures, 91+ floor across 12 skills)
+if (!fs.existsSync("docs/BLACKTHORNE_ACADEMY_CANON.md") || !fs.existsSync("game/blackthorne-academy.js")) {
+  fail("Authoritative Blackthorne Academy canon doc and runtime module must remain present.");
+}
+const academyModuleSrc = read("game/blackthorne-academy.js");
+if (!academyModuleSrc.includes("edran_thalen") || !/BLACK_BANNER_QUALIFICATION_FLOOR\s*=\s*91\b/.test(academyModuleSrc)) {
+  fail("game/blackthorne-academy.js must preserve Master Edran Thalen (edran_thalen) and 91+ qualification floor.");
+}
+const fandomLoreDataSrc = read("fandom-lore-data.js");
+if (!fandomLoreDataSrc.includes("black-banner-academy") || !fandomLoreDataSrc.includes("Edran Thalen")) {
+  fail("fandom-lore-data.js must preserve the authoritative Blackthorne Academy & Master Edran Thalen dossier.");
 }
 pass("Cross-source canon single-truth & anti-orphan module gate verified.");
 

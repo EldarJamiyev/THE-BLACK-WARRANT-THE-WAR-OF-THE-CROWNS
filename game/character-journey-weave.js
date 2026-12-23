@@ -67,6 +67,7 @@ const ROWS = {
   seraphine_ashford: ['household','Chivalric restraint tested by operational necessity.','Make her code govern a real choice and its cost. Do not turn courtesy into weakness or assign unsupported betrayal to sworn Banner members.'],
   hadrik_stonehand: ['household','Material craft, repair, mentorship and responsibility after a famous commission.','Let the workshop reveal limits and corrections. Keep the Thorgar reference unresolved; invent no technical specifications or hidden makers.'],
   togrul_garamov: ['household','The man beyond the Black Thorn: ordinary family life, the cost of intimidation, independent fieldcraft and chosen brotherhood.','Preserve the 100/100 Toğrul → Eldar loyalty invariant, exact sibling chronology, no Banner command and all six registered Kael sacrifices. Let fear damage the reliability of testimony; distinguish Toğrul’s private inference from verified evidence. Develop Serella and Aliya as independent family members, Darian only through player-contingent uncle-nephew scenes, Hadrik as the craft authority, and Kael as a chosen brother rather than a second commander. Use the supplemental story source for scenes; do not treat its campaign branches as pre-existing NPC memories.'],
+  edran_thalen: ['household','The making of mastery, individualized instruction and the responsibility of an uncompromising standard.','Begin with Edran’s own weak student years and show how patient diagnosis became an instructional method. Keep his authority academic, preserve every established command role, and never guarantee success or treat honest failure as misconduct. The 91/100 floor applies independently to all twelve disciplines; a candidate still needs conduct clearance, the Founding Oath and a real vacancy.'],
   vane_garamov: ['household','Two established lessons about evidence and what would change a judgement.','Use only Vane’s age-nine and age-fourteen lessons. Add no third teaching episode, office, former sovereignty or command role.'],
 
   isolde_valemont: ['valedorn','The identity beneath incumbency and the work required to earn four recognitions.','Separate possession of the palace from lawful recognition. Let ceremony help her govern and sometimes trap her identity; do not decide the succession.'],
@@ -241,7 +242,7 @@ const HISTORY_XXXVII_IDS = new Set([
   'vane_garamov','serella_garamov','halric_sorne','aveline_dorr','harlan_wycliffe',
   'hadrik_stonehand','dorrik_vask','darian_garamov','eveline_rosenthal','aliya_jamiyeva',
   'odran_voss','garran_holt','cedric_ravenshield','eldar_garamov','aldwin_crowe',
-  'tavian_rusk','ysabet_marlowe','mistress_elowen','torren_reed','tristan_valehart'
+  'tavian_rusk','ysabet_marlowe','mistress_elowen','torren_reed','tristan_valehart','edran_thalen'
 ]);
 const HISTORY_XXXVII_DOCUMENT = 'manuscript/character-development/expanded-journeys/37-the-records-that-remain.md';
 const HISTORY_XXXVIII_IDS = new Set([
@@ -277,8 +278,8 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
   const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT).at(-1) || null;
   return [characterId, Object.freeze({
     characterId,
-    document: FILES[volume],
-    foundationDocument: FOUNDATION_FILES[volume],
+    document: characterId === 'edran_thalen' ? 'docs/BLACKTHORNE_ACADEMY_CANON.md' : FILES[volume],
+    foundationDocument: characterId === 'edran_thalen' ? 'docs/BLACKTHORNE_ACADEMY_CANON.md' : FOUNDATION_FILES[volume],
     campaignDocument: CAMPAIGN_STORY_FILE,
     relationshipDocument: RELATIONSHIP_STORY_FILE,
     storyCycleDocument: STORY_CYCLE_FILES[volume],

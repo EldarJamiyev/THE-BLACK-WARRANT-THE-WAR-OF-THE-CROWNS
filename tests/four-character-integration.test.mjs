@@ -26,9 +26,9 @@ const APPROVED = Object.freeze([
 ]);
 
 test('the seven approved characters are canonical, unique and cognitively registered', () => {
-  assert.equal(CANON_CHARACTERS.length, 126);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 138);
-  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 138);
+  assert.equal(CANON_CHARACTERS.length, 127);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 139);
+  assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 139);
   assert.equal(INDEPENDENT_CAST_4.length, 6);
   for (const expected of APPROVED) {
     const character = CANON_CHARACTERS.find(item => item.id === expected.id);

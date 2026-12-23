@@ -135,8 +135,20 @@ export function renderDeepReachDrawerHTML(sim) {
         <div class="dr-stat"><b>22</b><span>Affection toward Eldar</span></div>
       </div>
     </section>
-    <section class="dr-panel">
-      <h3>Five Strata · Separate Underground Cartography</h3>
+    <section class="dr-panel" data-testid="deep-reach-five-strata-panel">
+      <div class="dr-presence-head" style="margin-bottom:8px">
+        <h3 style="margin:0">Five Strata · Separate Underground Cartography</h3>
+        <button type="button" class="cmd-btn gold" data-action="toggle-deep-reach-3d" data-testid="btn-deep-reach-3d-toggle">⛏ 3D Stratum Cutaway [WebGL2]</button>
+      </div>
+      <div id="deepReach3dWrap" data-testid="deep-reach-3d-wrap" hidden style="margin-bottom:10px;border:1px solid #65533b;border-radius:6px;overflow:hidden;background:#0c0b0a">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#181512;border-bottom:1px solid #3c3226;font-size:11px;color:#c9b48a">
+          <small id="deepReach3dStatus">Initializing 5-Stratum Engineering Cross-Section…</small>
+          <button type="button" class="cmd-btn" style="padding:2px 7px;font-size:10px" data-action="toggle-deep-reach-3d">Pure-2D Ledger</button>
+        </div>
+        <div style="height:280px;position:relative">
+          <canvas id="deepReach3dCanvas" data-testid="deep-reach-3d-canvas" style="width:100%;height:100%;display:block" aria-label="Interactive 3D Five-Stratum Deep Reach Engineering Cross-Section"></canvas>
+        </div>
+      </div>
       ${layerRows}
       <p class="dr-muted">This is a separate underground layer, not part of the surface province graph. Surveyed corridors, uncertain branches and sealed works remain distinct.</p>
     </section>

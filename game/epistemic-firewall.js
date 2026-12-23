@@ -104,6 +104,8 @@ export function canSpeakerKnowCassianSecret(packet = {}) {
 export function canSpeakerProposeSovereignOrders(speaker = {}) {
   if (isSpeakerMinorOrProtectedKin(speaker)) return false;
   const id = String(speaker?.id || '').toLowerCase();
+  const role = String(speaker?.role || '').toLowerCase();
+  if (id === 'edran_thalen' || role === 'academy_headmaster') return false;
   if (SOVEREIGN_ORDER_AUTHORIZED_IDS.has(id)) return true;
   const roleTitle = `${speaker?.role || ''} ${speaker?.title || ''}`.toLowerCase();
   return /\b(elector|king|queen|emperor|empress|duke|duchess|count|countess|margrave|archprelate|chancellor|marshal|commander|captain|envoy|ambassador|steward|warden|seneschal|spymaster|khan|khagan|jarl)\b/.test(roleTitle);

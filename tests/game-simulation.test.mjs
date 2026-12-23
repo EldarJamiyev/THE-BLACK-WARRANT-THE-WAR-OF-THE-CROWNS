@@ -800,7 +800,7 @@ test('19. 138 Cognitive NPCs (72 Core + Toğrul + 15 Expanded + 6 Peak Six + 18 
   assert.equal(CORE_CHARACTERS_72.length, 72, 'All 72 core characters preserved intact');
   assert.equal(EXPANDED_POLITICAL_CAST_15.length, 15, '15 new political characters across underrepresented realms');
   assert.equal(REGIONAL_LEADERS_12.length, 12, 'All 12 regional leaders preserved intact');
-  assert.equal(ALL_COGNITIVE_NPCS.length, 138, '126 canonical characters + 12 regional leaders = 138 cognitive brains, including the three existing household professionals and 18 new Blackthorne main-cast characters');
+  assert.equal(ALL_COGNITIVE_NPCS.length, 139, '127 canonical characters + 12 regional leaders = 139 cognitive brains, including Master Edran Thalen, the three existing household professionals and 18 Blackthorne main-cast characters');
   const sim = new GameSimulation();
   const brain = new CognitiveNPCBrain(sim.state);
 
@@ -1044,8 +1044,8 @@ test('24. 120-Node Geography Tactical Sync, Mastery Stat Modifiers, Infirmary Re
   assert.ok(html.includes('The Black Warrant Ascendant'), 'Chronicle embeds unlocked ending title');
 });
 
-test('25. Unique Per-Character Voices/Openers Across All 138 NPCs & Character.AI / AI-Dungeon Reactive RP Chat', async () => {
-  assert.equal(ALL_COGNITIVE_NPCS.length, 138);
+test('25. Unique Per-Character Voices/Openers Across All 139 NPCs & Character.AI / AI-Dungeon Reactive RP Chat', async () => {
+  assert.equal(ALL_COGNITIVE_NPCS.length, 139);
   const voices = new Set();
   const openers = new Set();
   for (const base of ALL_COGNITIVE_NPCS) {
@@ -1055,8 +1055,8 @@ test('25. Unique Per-Character Voices/Openers Across All 138 NPCs & Character.AI
     voices.add(profile.voice);
     openers.add(profile.openerLine);
   }
-  assert.equal(voices.size, 138, 'All 138 NPCs must have unique voice descriptions');
-  assert.equal(openers.size, 138, 'All 138 NPCs must have unique opening speeches');
+  assert.equal(voices.size, 139, 'All 139 NPCs must have unique voice descriptions');
+  assert.equal(openers.size, 139, 'All 139 NPCs must have unique opening speeches');
 
   const sim = new GameSimulation();
   const rp = new RoleplayEngine(sim);
@@ -1473,56 +1473,70 @@ test('29. P0 Server Security: 127.0.0.1 Bind, Per-Launch Token, Origin/Referer G
       await mRes.arrayBuffer();
     }
 
-    for (const endpoint of ['/api/npc/converse', '/api/cognitive-dialogue', '/api/tts']) {
+    for (const endpoint of ['/api/npc/converse', '/api/cognitive-dialogue', '/api/tts', '/api/sim/rpc']) {
       // Missing token with valid origin -> 401
       const noTok = await fetch(`${base}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Origin: base },
-        body: JSON.stringify({ packet: {}, text: 'hi' })
+        body: JSON.stringify({ packet: {}, text: 'hi', jsonrpc: '2.0', id: 1, method: 'ping' })
       });
       assert.equal(noTok.status, 401, `${endpoint} must return 401 without X-BW-Token`);
+      await noTok.arrayBuffer();
 
       // Wrong token -> 401
       const badTok = await fetch(`${base}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Origin: base, 'X-BW-Token': 'wrong-token' },
-        body: JSON.stringify({ packet: {}, text: 'hi' })
+        body: JSON.stringify({ packet: {}, text: 'hi', jsonrpc: '2.0', id: 1, method: 'ping' })
       });
       assert.equal(badTok.status, 401, `${endpoint} must return 401 with invalid X-BW-Token`);
+      await badTok.arrayBuffer();
 
       // Disallowed Origin even with valid token -> 403
       const badOrigin = await fetch(`${base}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example', 'X-BW-Token': token },
-        body: JSON.stringify({ packet: {}, text: 'hi' })
+        body: JSON.stringify({ packet: {}, text: 'hi', jsonrpc: '2.0', id: 1, method: 'ping' })
       });
       assert.equal(badOrigin.status, 403, `${endpoint} must return 403 for disallowed Origin`);
+      await badOrigin.arrayBuffer();
 
       // Cross-site Sec-Fetch-Site -> 403
       const crossSite = await fetch(`${base}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Origin: base, 'Sec-Fetch-Site': 'cross-site', 'X-BW-Token': token },
-        body: JSON.stringify({ packet: {}, text: 'hi' })
+        body: JSON.stringify({ packet: {}, text: 'hi', jsonrpc: '2.0', id: 1, method: 'ping' })
       });
       assert.equal(crossSite.status, 403, `${endpoint} must return 403 for Sec-Fetch-Site: cross-site`);
+      await crossSite.arrayBuffer();
 
       // Missing Origin & Referer even with valid token -> 403
       const noOrigin = await fetch(`${base}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-BW-Token': token },
-        body: JSON.stringify({ packet: {}, text: 'hi' })
+        body: JSON.stringify({ packet: {}, text: 'hi', jsonrpc: '2.0', id: 1, method: 'ping' })
       });
       assert.equal(noOrigin.status, 403, `${endpoint} must return 403 when Origin & Referer are absent`);
+      await noOrigin.arrayBuffer();
 
       // Valid Origin + valid X-BW-Token passes auth (returns non-401/403 status)
       const validReq = await fetch(`${base}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Origin: base, 'X-BW-Token': token },
-        body: JSON.stringify({ packet: {}, text: '' })
+        body: JSON.stringify({ packet: {}, text: '', jsonrpc: '2.0', id: 1, method: 'ping' })
       });
       assert.ok(validReq.status !== 401 && validReq.status !== 403, `${endpoint} must allow valid token + same-origin (got ${validReq.status})`);
+      if (endpoint === '/api/sim/rpc') {
+        assert.equal(validReq.status, 200);
+        const rpcJson = await validReq.json();
+        assert.equal(rpcJson.result?.ok, true);
+        assert.equal(rpcJson.result?.domFree, true);
+      } else {
+        await validReq.arrayBuffer();
+      }
     }
   } finally {
+    server.closeAllConnections?.();
     await new Promise((resolve) => server.close(resolve));
   }
 });
@@ -1779,7 +1793,8 @@ test('32. Complete Book I Integration (19 Entries: 18 Numbered Chapters + 1 Inte
 
 test('33. Sprint 1 Audit: Modular HUD Barrel, [P]/[O] Hotkey Separation, Elector Wiring & Unique Portrait IDs', () => {
   // 1) Barrel re-exports & modular submodules intact
-  assert.equal(LEFT_DRAWERS.length, 14);
+  assert.equal(LEFT_DRAWERS.length, 15);
+  assert.ok(LEFT_DRAWERS.some(drawer => drawer.id === 'academy'), 'Blackthorne Academy must have a dedicated statecraft drawer');
   assert.ok(LEFT_DRAWERS.some(drawer => drawer.id === 'underworld'), 'The Deep Reach must have a dedicated statecraft drawer');
   assert.ok(LEFT_DRAWERS.some(drawer => drawer.id === 'frontier'), 'The Blackfrost Watch must have a dedicated statecraft drawer');
   assert.equal(typeof renderDrawerContent, 'function');
@@ -1834,7 +1849,7 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
   const budgetHtml = renderDrawerContent('budget', sim);
   const militaryHtml = renderDrawerContent('military', sim);
   assert.ok(budgetHtml.includes('-22.0%') && budgetHtml.includes('Reservist Workforce Penalty'), 'Budget drawer must display exact active labor penalty');
-  assert.ok(militaryHtml.includes('-22.0%') && militaryHtml.includes('Fallen Veterans / Canon Replacement Pipeline'), 'Military drawer must display active labor penalty & replacement pipeline');
+  assert.ok(militaryHtml.includes('-22.0%') && militaryHtml.includes('Permanent Vacancies / Academy Inductions'), 'Military drawer must display active labor penalty & Academy induction boundary');
 
   const treasuryBeforeWeek = sim.state.economy.treasurySM;
   const expectedLoss = sim.state.economy.weeklyLaborLossSM;
@@ -1916,9 +1931,10 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
   for (let d = 0; d < 13; d++) {
     tickLogisticsDaily(pipeSim.state.logistics, pipeSim.state.economy, false);
   }
-  assert.equal(bb.permanentDeaths, 2, 'After 13 days, 1 sworn replacement must graduate from the canon pipeline');
-  assert.equal(bb.replacementsInductedTotal, 1);
-  assert.equal(bb.totalSworn, 998);
+  assert.equal(bb.permanentDeaths, 3, 'A vacancy remains until a Blackthorne Academy graduate passes every qualification and oath step');
+  assert.equal(bb.replacementsInductedTotal, 0, 'The retired automatic replacement timer must never create a sworn member');
+  assert.equal(bb.totalSworn, 997, 'The sworn roll must not refill without an Academy induction');
+  assert.equal(bb.replacementProgressDays, 13, 'The legacy counter now records open-vacancy duration only');
 
   // 4) 48 Multi-Part Branching Story Chains (4 legacy + 44 authored arcs)
   const originalArcIds = new Set(['crimson_letter_conclave', 'shadow_cipher', 'seven_seals_inquiry', 'blackfen_winter_granary']);
@@ -2907,10 +2923,10 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 138-
   // 2) Cast expansion integrity: zero duplicate IDs, valid locationId & polityId, fixed mismatches
   assert.equal(CORE_CHARACTERS_72.length, 72);
   assert.equal(EXPANDED_POLITICAL_CAST_15.length, 15);
-  assert.equal(CANON_CHARACTERS.length, 126);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 138);
+  assert.equal(CANON_CHARACTERS.length, 127);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 139);
   const allIds = new Set(ALL_COGNITIVE_NPCS.map(c => c.id));
-  assert.equal(allIds.size, 138, 'Zero duplicate IDs across all 138 cognitive NPCs');
+  assert.equal(allIds.size, 139, 'Zero duplicate IDs across all 139 cognitive NPCs');
   const validSettlementIds = new Set(CANON_SETTLEMENTS.map(s => s.id));
   const validPolityIds = new Set(POLITIES.map(p => p.id));
   for (const npc of ALL_COGNITIVE_NPCS) {
@@ -5489,11 +5505,11 @@ test('92. Authoritative 138-Character Capability Registry Consistency Across All
 
   const sim = new GameSimulation({ seed: 92001 });
   const summary = getCharacterRegistrySummary(sim.state);
-  assert.equal(summary.totalRegistered, 138);
-  assert.equal(summary.canonicalCount, 126);
+  assert.equal(summary.totalRegistered, 139);
+  assert.equal(summary.canonicalCount, 127);
   assert.equal(summary.regionalLeaderCount, 12);
   assert.equal(summary.overlapCount, 0);
-  assert.equal(summary.fullParleyCount, 137);
+  assert.equal(summary.fullParleyCount, 138);
   assert.ok(summary.autonomousAgentCount >= 18);
 
   const brain = new CognitiveNPCBrain(sim.state);
@@ -9392,7 +9408,7 @@ test('175. Living World II: Full-Cast 138-Character Life Tiers, Individualized S
   assert.equal(tierCounts.historical_record, 2, 'Deceased historical monarchs must remain archived');
   assert.equal(lives.aldric_iii.availability, 'deceased_historical');
   assert.equal(tierCounts.strategic_actor, 64);
-  assert.equal(tierCounts.independent_character, 71);
+  assert.equal(tierCounts.independent_character, 72);
 
   // Schedule differentiation: roles must NOT share universal generic boilerplate
   const elsbethProfile = getFullCharacterProfile(ALL_COGNITIVE_NPCS.find(c => c.id === 'elsbeth_goldmere'), sim.state);

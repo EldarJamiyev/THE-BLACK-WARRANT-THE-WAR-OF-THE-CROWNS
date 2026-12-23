@@ -285,7 +285,7 @@ function renderPage() {
       <div class="fandom-lore-lede">
         <div class="eyebrow">Reader's guide · repository-grounded lore</div>
         <h3>History is made by people. It survives in what they record.</h3>
-        <p>This encyclopedia connects the Second Founding, the Garamov family, the Black Banner, the Deep Reach, political institutions and the people who keep the world functioning. Every dossier links to the repository material behind it; unresolved evidence and player-dependent outcomes remain explicitly unresolved.</p>
+        <p>This encyclopedia connects the Second Founding, the Garamov family, the Black Banner, Blackthorne Academy, the Deep Reach, political institutions and the people who keep the world functioning. Every dossier links to the repository material behind it; unresolved evidence and player-dependent outcomes remain explicitly unresolved.</p>
       </div>
       <aside class="fandom-lore-note">
         <b>How to read this archive</b>
@@ -301,7 +301,7 @@ function renderPage() {
       <div class="fandom-lore-stat"><strong>${FANDOM_LORE_DOSSIERS.length}</strong><span>Source-linked lore dossiers</span></div>
       <div class="fandom-lore-stat"><strong>2</strong><span>Separate narrative tracks</span></div>
       <div class="fandom-lore-stat"><strong>5</strong><span>Deep Reach strata</span></div>
-      <div class="fandom-lore-stat"><strong>7</strong><span>High Throne Electors</span></div>
+      <div class="fandom-lore-stat"><strong>7</strong><span>Academy Measures</span></div>
     </div>
     <div class="fandom-lore-toolbar">
       <input class="fandom-lore-search" id="fandomLoreSearch" type="search" placeholder="Search histories, characters, events, institutions and sources…" aria-label="Search lore dossiers">

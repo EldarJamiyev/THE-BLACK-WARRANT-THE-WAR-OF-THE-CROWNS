@@ -1,0 +1,31 @@
+# .antigravityignore — Token & Context Protection for The Black Warrant
+# Keeps Astra full-context audits fast and focused on code, canon indices, and tests.
+
+# Binary art, audio, and 8K Blender master assets (never load into LLM text context)
+assets/art/
+assets/audio/
+assets/studio_8k_master/
+assets/models_3d/*.glb
+assets/models_3d/*/*.glb
+assets/models_3d/*/*.png
+assets/models_3d/*/*.webp
+assets/models_3d/*/*.blend
+assets/sprites/
+
+# Large binary documents, build outputs, caches, and scratch artifacts
+*.docx
+*.blend
+*.blend1
+*.glb
+*.gltf
+*.webp
+*.png
+*.jpg
+*.jpeg
+*.mp3
+*.wav
+*.ogg
+dist/
+scratch/
+node_modules/
+.git/

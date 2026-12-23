@@ -27,6 +27,7 @@ export const LEFT_DRAWERS = [
   { id: 'trade',        i18nKey: 'ui.drawer.trade',        group: 'domain',     icon: '⇄', label: 'Trade & Caravans',       hotkey: 'Alt+7' },
   { id: 'construction', i18nKey: 'ui.drawer.construction', group: 'domain',     icon: '⌂', label: 'Fief Construction',      hotkey: 'Alt+8' },
   { id: 'intrigue',     i18nKey: 'ui.drawer.intrigue',     group: 'operations', icon: '◈', label: 'Intelligence & Roguery', hotkey: 'Alt+0' },
+  { id: 'academy',      i18nKey: 'ui.drawer.academy',      group: 'operations', icon: '⚒', label: 'Blackthorne Academy',    hotkey: 'Alt+Q' },
   { id: 'military',     i18nKey: 'ui.drawer.military',     group: 'operations', icon: '⚔', label: 'Black Banner & Logistics', hotkey: 'Alt+-' },
   { id: 'chronicle',    i18nKey: 'ui.drawer.chronicle',    group: 'operations', icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'Alt+=' },
   { id: 'underworld',   i18nKey: 'ui.drawer.underworld',   group: 'operations', icon: '⛏', label: 'The Deep Reach',             hotkey: 'Alt+R' },
@@ -59,6 +60,7 @@ export function renderLeftRailHTML(sim, activeDrawerId = null) {
     trade: 'Grain & Convoys',
     construction: 'Works & Forts',
     intrigue: 'Ciphers & Watch',
+    academy: `${(s.academy?.candidates || []).filter(c => c.status === 'training').length}/80 Candidates`,
     military: `${s.logistics?.blackBanner?.mobilizedStrength ?? 200}/1,000 Sworn`,
     chronicle: 'Annals & Cards',
     underworld: 'Korvin Varga · Frost-Ledger',
@@ -107,7 +109,7 @@ export function renderTopMetrics(sim) {
   const bb = s.logistics.blackBanner;
   const electorsFor = sim.getElectorSupportCount();
   const grain = Math.round(s.economy.grainStoresT);
-  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'));
+  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'), s.academy);
   const grainWeeks = forecast.daysUntilGrainDeficit !== null
     ? Math.max(0, Math.round(forecast.daysUntilGrainDeficit / 7))
     : Math.max(0, Math.round((grain / Math.max(1, forecast.grossDailyGrainBurnT || 17)) / 7));
@@ -156,7 +158,7 @@ export function renderTopAlertRibbon(sim) {
   }
 
   const grain = Math.round(s.economy?.grainStoresT || 0);
-  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'));
+  const forecast = compute30DayForecast(s.economy, s.logistics, Boolean(s.weather?.isWinter), computeTerritorialFiscalImpact(s, 'garamov_domain'), s.academy);
   const supplyWarn = computeSupplyWarningTier(s.economy, s.logistics, Boolean(s.weather?.isWinter));
   const grainDays = forecast.daysUntilGrainDeficit !== null
     ? Math.max(0, Math.round(forecast.daysUntilGrainDeficit))

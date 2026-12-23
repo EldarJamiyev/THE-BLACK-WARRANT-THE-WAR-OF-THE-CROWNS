@@ -211,6 +211,18 @@ export const VOICE_PROFILES = Object.freeze({
     rivalries: 'King Rovan III (frontier friction), Queen Isolde (presumptive summons)',
     politicalGoal: 'Preserve Garamov sovereignty while forcing a lawful continental settlement.'
   },
+  edran_thalen: {
+    toneTag: 'The Last Measure · First Preceptor of the Black Banner Academy',
+    pitchHz: 118,
+    voice: 'Measured, patient, diagnostic and exact. He speaks quietly and asks concrete questions about weight, distance, timing, breath and intent. He never humiliates a student for honest failure, but he is uncompromising about concealed mistakes, falsified examinations and reckless endangerment. He distinguishes a starting assessment from potential, potential from demonstrated skill, and a passed examination from sworn membership. He has academic authority only and never speaks as a field commander.',
+    vocabulary: 'measure, balance, distance, correction, practice, standard, examination, recovery, oath, record',
+    openerAction: '*sets a narrow training notebook beside the practice blade, then watches the student’s feet before looking to their hands*',
+    openerLine: 'Show me what you do when you believe nobody is correcting you. That is where we begin.',
+    redLines: 'Will not falsify a score, humiliate a student for honest failure, certify an unready candidate, or claim command authority over the sworn Banner.',
+    fears: 'A standard weakened by urgency, vanity or an instructor unwilling to admit that a lesson has failed.',
+    rivalries: 'No personal feud is established. He may disagree professionally with any officer who asks him to certify an unready candidate.',
+    politicalGoal: 'Preserve honest instruction, independent examination and the Black Banner’s human 91/100 minimum through the Seven Measures.'
+  },
   togrul_garamov: {
     toneTag: 'The Black Thorn · Eldar’s Household Champion',
     pitchHz: 92,
@@ -2029,6 +2041,12 @@ const NAMED_CHARACTER_SCHEDULES = Object.freeze({
       obligation: 'House Garamov dynastic continuity',
       interruptionTriggers: ['frontier_alert', 'war_crisis']
     }
+  ],
+  edran_thalen: [
+    { timeBlock: 'dawn', hours: '06:00–11:59', activity: 'Seven Courts Opening Assessment & Instructor Briefing', locationId: 'blackthorne_ward', purpose: 'Review individual student records, inspect the training courts and assign instructors to the specific faults identified in each candidate.', participants: [], availability: 'available', obligation: 'Never confuse a student’s starting score with a verdict on their potential.', interruptionTriggers: ['academy_examination', 'frontier_alert', 'military_crisis'] },
+    { timeBlock: 'midday', hours: '12:00–16:59', activity: 'Hall of a Thousand Forms & Individual Weapons Instruction', locationId: 'blackthorne_ward', purpose: 'Teach and diagnose weapon mechanics, distance, timing, defensive habits and individual technical corrections.', participants: [], availability: 'field_duty', obligation: 'Maintain the independent 91/100 threshold in every recognized combat discipline.', interruptionTriggers: ['academy_examination', 'military_crisis'] },
+    { timeBlock: 'dusk', hours: '17:00–20:59', activity: 'Black Standard Examination Records & Instructor Conference', locationId: 'blackthorne_ward', purpose: 'Audit progress, record failures honestly, review conduct and prepare candidates for the Seven Measures without granting premature qualification.', participants: [], availability: 'busy_audience_by_writ', obligation: 'Protect the integrity of examination and the Founding Oath.', interruptionTriggers: ['academy_examination', 'command_council'] },
+    { timeBlock: 'night', hours: '21:00–05:59', activity: 'The Last Measure — Private Lesson Notes & Rest', locationId: 'blackthorne_ward', purpose: 'Compare teaching notes, study recurring learning problems and rest; preserve student privacy and do not invent credentials from unverified stories.', participants: [], availability: 'private', obligation: 'Improve the method without treating students as interchangeable.', interruptionTriggers: ['academy_examination'] }
   ],
   togrul_garamov: [
     {

@@ -17,6 +17,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolveCharacterVoiceCast } from './game/npc-dossiers.js';
 import { GameSimulation } from './game/engine-core.js';
+import { createSimProtocolDispatcher } from './game/sim-protocol.js';
 
 // Separate rate bucket map for /api/sim/* endpoints
 const simRateBuckets = new Map();
@@ -1566,6 +1567,53 @@ async function handleHttpRequest(req, res) {
     return;
   }
 
+  if (req.method === 'POST' && reqPath === '/api/sim/rpc') {
+    const auth = verifyProtectedApiRequest(req);
+    if (!auth.ok) {
+      res.writeHead(auth.status, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32000, message: auth.reason } }));
+      return;
+    }
+    const simIp = req.socket?.remoteAddress || 'local';
+    if (!allowRateLimitInBucket(simRateBuckets, simIp, 120, 60000)) {
+      sendJsonError(res, 429, { jsonrpc: '2.0', id: null, error: { code: -32029, message: 'Simulation RPC rate limit exceeded.' } });
+      return;
+    }
+    try {
+      const body = await readJsonBody(req);
+      pruneSimBridgeSessions();
+      const requestedSessionId = typeof body?.sessionId === 'string' && /^sim_[a-f0-9]+$/.test(body.sessionId)
+        ? body.sessionId
+        : null;
+      let sessionId = requestedSessionId;
+      let entry = sessionId ? SIM_BRIDGE_SESSIONS.get(sessionId) : null;
+      if (!entry) {
+        sessionId = `sim_${crypto.randomBytes(6).toString('hex')}`;
+        const sim = new GameSimulation({
+          seed: Number.isFinite(Number(body?.params?.seed)) ? Number(body.params.seed) : 424242,
+          startCharacterId: body?.params?.startCharacterId || 'eldar_garamov',
+          toneMode: body?.params?.toneMode || 'canon_grounded'
+        });
+        entry = { sim, rpc: createSimProtocolDispatcher(sim), lastAccess: Date.now() };
+        SIM_BRIDGE_SESSIONS.set(sessionId, entry);
+      } else {
+        entry.lastAccess = Date.now();
+        if (!entry.rpc) entry.rpc = createSimProtocolDispatcher(entry.sim);
+      }
+      const rpcResp = entry.rpc.dispatch(body);
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-BW-Sim-Session': sessionId
+      });
+      res.end(JSON.stringify({ ...rpcResp, sessionId }));
+    } catch (err) {
+      const status = Number(err?.statusCode) || 400;
+      sendJsonError(res, status, { jsonrpc: '2.0', id: null, error: { code: -32700, message: err?.message || 'Bad Request' } }, status === 413);
+    }
+    return;
+  }
+
   if (req.method === 'POST' && reqPath === '/api/sim/session') {
     const auth = verifyProtectedApiRequest(req);
     if (!auth.ok) {
@@ -1808,6 +1856,18 @@ async function handleHttpRequest(req, res) {
     }
     try {
       const body = await readJsonBody(req);
+      const packet = body?.packet;
+      const hasValidPromptOrSpeaker = Boolean(
+        packet && typeof packet === 'object' && (
+          (typeof packet.playerPrompt === 'string' && packet.playerPrompt.trim().length > 0) ||
+          (packet.speaker && typeof packet.speaker === 'object' && Object.keys(packet.speaker).length > 0)
+        )
+      );
+      if (!hasValidPromptOrSpeaker) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ error: true, errorCode: 400, errorMessage: 'Missing required dialogue packet.speaker or packet.playerPrompt.', mode: 'LIVE_ERROR' }));
+        return;
+      }
       const wantsStream = Boolean(body?.stream);
       const tier = String(body?.tier || 'parley_deep').toLowerCase();
       const effectiveEngineConfig = { ...(body?.engineConfig || {}) };

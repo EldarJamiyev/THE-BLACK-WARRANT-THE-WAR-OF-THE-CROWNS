@@ -147,12 +147,12 @@ test('the 18 approved Blackthorne main characters are canonical, cognitive, auto
     if (id === 'roderic_vale') assert.match(character.officeBoundaries, /Seraphine Ashford retains direct command/i);
   }
 
-  assert.equal(CANON_CHARACTERS.length, 126);
-  assert.equal(ALL_COGNITIVE_NPCS.length, 138);
+  assert.equal(CANON_CHARACTERS.length, 127);
+  assert.equal(ALL_COGNITIVE_NPCS.length, 139);
   assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 64);
-  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 140);
-  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 140);
-  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 140);
+  assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 141);
+  assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 141);
+  assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 141);
 });
 
 test('Lady Evelyne Marcell remains separately searchable and story-card-only', () => {
