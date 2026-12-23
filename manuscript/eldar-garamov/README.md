@@ -72,6 +72,8 @@ This is a supporting biography, not a numbered viewpoint chapter and not part of
 
 - [../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md](../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md) — authoritative identity register for newly named perpetrators, principal opponents, operational aliases, commercial paymasters and unresolved cases. The names are also inserted into the relevant scenes of the main chronicle.
 
+
+- [The Names at the Hearth — Garamov Family Companion Scene](./companion-scenes/eldar-the-names-at-the-hearth.md) — present-day scene separating public service records, private family memory and unresolved evidence before Campaign Day 1.
 ## Companion-scene development
 
 - [The Quiet Winter Table — Eldar Garamov (Ages 14–16)](./companion-scenes/eldar-the-quiet-winter-table.md) — Eldar emotional companion scene (3,686 words) dramatizing ordinary winter domestic life with Roderan, Elira, Serella, Cassian, and Grandfather Vane after his second and final lesson, alongside Soren Halvek and Master Othren Malrec.
