@@ -5,6 +5,8 @@ import { ALL_COGNITIVE_NPCS, getFullCharacterProfile } from '../game/npc-dossier
 import { DYNASTIES_AND_HOUSES, CHARACTER_LINEAGE_MAP } from '../game/political-registry.js';
 import { CHARACTER_LITERARY_PROFILE_IDS, getCharacterLiteraryProfile } from '../game/character-literary-canon.js';
 import { EXPANDED_CHARACTER_JOURNEY_IDS, getExpandedCharacterJourney } from '../game/character-journey-weave.js';
+import { AUTHORED_EVENT_EXPANSION, AUTHORED_STORY_ARCS } from '../game/authored-event-expansion.js';
+import { readFileSync } from 'node:fs';
 
 const PEAK_SIX = [
   'ilyan_serat',
@@ -120,4 +122,44 @@ test('Peak Six do not become House Garamov kin or alter Toğrul lineage', () => 
   assert.ok(!DYNASTIES_AND_HOUSES.find(house => house.id === 'house_garamov').members.includes('tavren_sarven'));
   assert.ok(!CHARACTER_LINEAGE_MAP.togrul_garamov.siblings.includes('edran_sarven'));
   assert.ok(!CHARACTER_LINEAGE_MAP.togrul_garamov.siblings.includes('tavren_sarven'));
+});
+
+test('Peak Six supplementary life scenes route to all six dossiers without becoming full biographies', () => {
+  const path = 'manuscript/character-development/expanded-journeys/40-the-lives-between-oaths.md';
+  const source = readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const headings = [
+    'Ilyan Serat — The Table With Two Copies',
+    'Jarl Haldor Skarn — The Morning He Kept for Himself',
+    'Rhela Taryn — The Petition She Returned',
+    'Berric Kest — The Meal Before the Muster',
+    'Tavren Sarven — A Key for the Store Room',
+    'Edran Sarven — The Name on the Ledger'
+  ];
+  for (let i=0;i<PEAK_SIX.length;i++) {
+    const journey = getExpandedCharacterJourney(PEAK_SIX[i]);
+    assert.ok(journey.supplementalHistoryDocuments.includes(path));
+    assert.ok(journey.supplementalStoryCycleDocuments.includes(path));
+    assert.ok(source.includes('**Character ID:** `' + PEAK_SIX[i] + '`'));
+    assert.ok(source.includes(headings[i]));
+  }
+  assert.match(source, /not six completed 10,001-word viewpoint manuscripts/i);
+});
+
+test('Peak Six has six distinct three-stage campaign journeys in the live authored deck', () => {
+  const expected = [
+    'peak_six_ilyan_two_ledger_record',
+    'peak_six_haldor_bounded_delegation',
+    'peak_six_rhela_household_mandate',
+    'peak_six_berric_contract_return',
+    'peak_six_tavren_household_credit',
+    'peak_six_edran_fosterage_and_mandate'
+  ];
+  for (const id of expected) {
+    const chain = AUTHORED_STORY_ARCS.find(arc => arc.id === id);
+    assert.ok(chain, 'missing Peak Six chain: ' + id);
+    assert.equal(chain.stages.length, 3);
+    const stages = chain.stages.map(eventId => AUTHORED_EVENT_EXPANSION.find(event => event.id === eventId));
+    assert.deepEqual(stages.map(event => event.stage), [1,2,3]);
+  }
+  assert.equal(expected.reduce((sum,id) => sum + AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === id).length, 0), 18);
 });

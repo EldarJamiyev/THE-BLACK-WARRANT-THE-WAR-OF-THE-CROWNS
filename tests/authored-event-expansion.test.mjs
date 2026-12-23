@@ -18,21 +18,21 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 109,
+  political: 115,
   military: 112,
   economic: 106,
-  diplomatic: 63,
-  social: 75,
+  diplomatic: 69,
+  social: 78,
   dynastic: 56,
-  personal: 65
+  personal: 83
 });
 
-test('authored expansion contains exactly 586 new entries and the complete 614-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 586);
-  assert.equal(DILEMMA_EVENTS.length, 617);
+test('authored expansion contains 619 new entries and the complete 650-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 619);
+  assert.equal(DILEMMA_EVENTS.length, 650);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 586);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 54);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 619);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 65);
   assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 162);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
@@ -70,10 +70,10 @@ test('every authored event has three meaningful options and real NPC consequence
   }
 });
 
-test('all fifty-three authored arcs have three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 54);
-  assert.equal(STORY_ARC_CHAINS.length, 59);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 59);
+test('every authored arc has three ordered stages with branch-specific prerequisites', () => {
+  assert.equal(AUTHORED_STORY_ARCS.length, 65);
+  assert.equal(STORY_ARC_CHAINS.length, 70);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 70);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -292,7 +292,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 586 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 619 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
@@ -320,7 +320,7 @@ test('all 586 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 617, 'consequence profiles must not change the 617-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 650, 'consequence profiles must not change the 650-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
@@ -485,3 +485,53 @@ test('Toğrul witness-consequence arc is branch-dependent and preserves his fixe
   assert.ok(followUp.summary.includes(selected.label));
 });
 
+
+test('the five Volume XXXIX wider-universe story chains are live and retain their institutional boundaries', () => {
+  const expected = {
+    garamov_seven_at_the_threshold: ['serella_garamov','aliya_jamiyeva','cedric_ravenshield'],
+    northern_compact_courtesy: ['rovan_iii','torvan_keld','lucien_veyne'],
+    central_order_without_annexation: ['roderic_vael','harlan_wycliffe','lucien_veyne'],
+    valedorn_custody_before_recognition: ['kerran_vale','maerwynn_solmere','isolde_valemont'],
+    ash_voice_public_record: ['veyra_sorn','lucien_veyne','odran_voss']
+  };
+  for (const [id, participants] of Object.entries(expected)) {
+    const chain = AUTHORED_STORY_ARCS.find(item => item.id === id);
+    assert.ok(chain, 'missing Volume XXXIX chain: ' + id);
+    const stages = chain.stages.map(eventId => AUTHORED_EVENT_EXPANSION.find(event => event.id === eventId));
+    assert.deepEqual(stages.map(event => event.stage), [1,2,3]);
+    assert.ok(stages.every(event => event.choices.length === 3));
+    assert.ok(stages.every(event => event.minDay >= 180));
+    assert.deepEqual(stages.map(event => event.choices[0].effects.npcDelta.id), participants);
+    assert.ok(stages[1].requiresFlag.length === 3 && stages[2].requiresFlag.length === 3);
+  }
+  const central = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'central_order_without_annexation').map(event => event.summary).join(' ');
+  assert.match(central, /jurisdiction|local knowledge|Compact/i);
+  const custody = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'valedorn_custody_before_recognition').map(event => event.summary).join(' ');
+  assert.match(custody, /four.of.seven/i);
+  const ash = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'ash_voice_public_record').map(event => event.summary).join(' ');
+  assert.match(ash, /source|provenance|inference/i);
+});
+
+test('the six Peak Six personal-life arcs are live, branch-dependent and authority-bounded', () => {
+  const expected = {
+    peak_six_ilyan_two_ledger_record: ['ilyan_serat','Silvercross'],
+    peak_six_haldor_bounded_delegation: ['haldor_skarn','Sea-Wolf Cove'],
+    peak_six_rhela_household_mandate: ['rhela_taryn','Troutmarket'],
+    peak_six_berric_contract_return: ['berric_kest','Thornwall Keep'],
+    peak_six_tavren_household_credit: ['tavren_sarven','Ordu-Tengir'],
+    peak_six_edran_fosterage_and_mandate: ['edran_sarven','Ordu-Tengir']
+  };
+  for (const [id, [participant, location]] of Object.entries(expected)) {
+    const chain = AUTHORED_STORY_ARCS.find(item => item.id === id);
+    assert.ok(chain, 'missing Peak Six life arc: ' + id);
+    const stages = chain.stages.map(eventId => AUTHORED_EVENT_EXPANSION.find(event => event.id === eventId));
+    assert.deepEqual(stages.map(event => event.stage), [1,2,3]);
+    assert.ok(stages.every(event => event.minDay >= 37));
+    assert.ok(stages.every(event => event.location === location));
+    assert.ok(stages.every(event => event.choices.length === 3));
+    assert.ok(stages.every(event => event.choices.every(choice => choice.effects.npcDelta.id === participant)));
+    assert.equal(stages[0].requiresFlag, null);
+    assert.equal(stages[1].requiresFlag.length, 3);
+    assert.equal(stages[2].requiresFlag.length, 3);
+  }
+});

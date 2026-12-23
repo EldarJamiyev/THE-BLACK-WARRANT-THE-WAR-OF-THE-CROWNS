@@ -252,6 +252,8 @@ const HISTORY_XXXVIII_IDS = new Set([
   'tavian_rusk','eldar_garamov','aliya_jamiyeva','serella_garamov','togrul_garamov'
 ]);
 const HISTORY_XXXVIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/38-the-accounts-that-survive.md';
+const HISTORY_XL_IDS = new Set(['ilyan_serat','haldor_skarn','rhela_taryn','berric_kest','tavren_sarven','edran_sarven']);
+const HISTORY_XL_DOCUMENT = 'manuscript/character-development/expanded-journeys/40-the-lives-between-oaths.md';
 const HISTORY_ROUTES = [
   [HISTORY_XXIII_IDS, HISTORY_XXIII_DOCUMENT],
   [HISTORY_XXIV_IDS, HISTORY_XXIV_DOCUMENT],
@@ -267,7 +269,8 @@ const HISTORY_ROUTES = [
   [HISTORY_XXXIII_IDS, HISTORY_XXXIII_DOCUMENT],
   [HISTORY_XXXIV_IDS, HISTORY_XXXIV_DOCUMENT],
   [HISTORY_XXXVII_IDS, HISTORY_XXXVII_DOCUMENT],
-  [HISTORY_XXXVIII_IDS, HISTORY_XXXVIII_DOCUMENT]
+  [HISTORY_XXXVIII_IDS, HISTORY_XXXVIII_DOCUMENT],
+  [HISTORY_XL_IDS, HISTORY_XL_DOCUMENT]
 ];
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
@@ -289,6 +292,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XXXII_IDS.has(characterId) ? [HISTORY_XXXII_DOCUMENT] : []),
       ...(HISTORY_XXXIII_IDS.has(characterId) ? [HISTORY_XXXIII_DOCUMENT] : []),
       ...(HISTORY_XXXVIII_IDS.has(characterId) ? [HISTORY_XXXVIII_DOCUMENT] : []),
+      ...(HISTORY_XL_IDS.has(characterId) ? [HISTORY_XL_DOCUMENT] : []),
       ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
