@@ -113,17 +113,22 @@ test('pass repair creates a finite paid project and applies completion effects o
   assert.ok(repair?.domainLocationProject);
   assert.equal(repair.domainLocationProject.durationDays, 45);
   assert.equal(repair.effects.treasurySM, -240);
+  assert.deepEqual(repair.effects.settlementDelta, { id: 'ironvein', commercialActivity: -8, tradeIntegrity: 2 });
+  // The engine applies the selected choice's immediate settlement delta before
+  // recordCampaignDilemmaResolution schedules the delayed project.
+  state.livingRealm.settlementStates.ironvein.commercialActivity -= 8;
+  state.livingRealm.settlementStates.ironvein.tradeIntegrity += 2;
   assert.equal(resolve(state, template, event, repair.id), true);
   assert.equal(state.eventEcosystem.locationProjects[0].status, 'active');
   assert.equal(state.livingRealm.settlementStates.ironvein.commercialActivity, 92);
-  state.meta.totalDaysElapsed = state.eventEcosystem.locationProjects[0].endsOnDay - 1;
+  state.meta.totalDaysElapsed = state.eventEcosystem.locationProjects[0].endsOnDay - 2;
   tickCampaignWorldEvents(state);
   assert.equal(state.eventEcosystem.locationProjects[0].status, 'active');
   state.meta.totalDaysElapsed += 1;
   tickCampaignWorldEvents(state);
   assert.equal(state.eventEcosystem.locationProjects[0].status, 'completed');
   assert.equal(state.livingRealm.settlementStates.ironvein.commercialActivity, 100);
-  assert.equal(state.livingRealm.settlementStates.ironvein.tradeIntegrity, 75);
+  assert.equal(state.livingRealm.settlementStates.ironvein.tradeIntegrity, 77);
   assert.equal(state.livingRealm.settlementStates.ironvein.unrest, 26);
   tickCampaignWorldEvents(state);
   assert.equal(state.livingRealm.settlementStates.ironvein.commercialActivity, 100, 'completion applies exactly once');
