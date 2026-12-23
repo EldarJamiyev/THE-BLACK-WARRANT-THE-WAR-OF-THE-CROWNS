@@ -84,7 +84,7 @@ const DRAWER_DIRTY_MASK = Object.freeze({
 import { WorldMapRenderer } from './map-renderer.js';
 import { L5LivingSettlementController, L5_SUPPORTED_SETTLEMENTS } from './l5-settlement-renderer.js';
 import { WORLD_WIDTH, WORLD_HEIGHT } from './world-scale-manifest.js';
-import { TacticalBattleEngine, BATTLE_W, BATTLE_H } from './tactical-battle.js';
+import { TacticalBattleEngine, BATTLE_W, BATTLE_H, resolveTogrulBattlePresence } from './tactical-battle.js';
 import { RoleplayEngine } from './roleplay-engine.js';
 import { storyCardBridge } from './story-card-bridge.js';
 import { CHRONICLE_BOOK_CHAPTERS } from './chronicle-book.js';
@@ -4972,6 +4972,19 @@ class BlackWarrantApp {
     const pp = this.sim.state.logistics.playerParty;
     const activeOutfit = eq?.activeOutfit || 'winter_cloak';
     const maxSafeDays = this.sim.state.weather?.isWinter ? 18 : 30;
+    const togrulLife = this.sim.state.livingRealm?.characterLives?.togrul_garamov || null;
+    const partyLocationId = pp?.locationId || pp?.currentNodeId || null;
+    const partyInTransit = Array.isArray(pp?.route)
+      && pp.route.length > 1
+      && Number(pp.edgeProgressKm || 0) > 0;
+    const togrulPresent = resolveTogrulBattlePresence({
+      life: togrulLife,
+      partyLocationId,
+      partyInTransit,
+      explicitlyPresent: typeof battleOptions.togrulPresent === 'boolean'
+        ? battleOptions.togrulPresent
+        : null
+    });
     this.activeBattle = new TacticalBattleEngine({
       scenarioId,
       locationId,
@@ -4988,6 +5001,7 @@ class BlackWarrantApp {
       campaignCaptureOnDefeat: Boolean(battleOptions.captureOnDefeat),
       campaignCaptureOnVictory: Boolean(battleOptions.captureOnVictory),
       enemyCountScale: battleOptions.enemyCountScale,
+      togrulPresent,
       playerStrength: Math.max(200, bb.mobilizedStrength),
       skillModifiers: this.sim.getActiveSkillModifiers(),
       commanderAttributes: this.sim.state.meta.playerCharacterId === 'eldar_garamov'
