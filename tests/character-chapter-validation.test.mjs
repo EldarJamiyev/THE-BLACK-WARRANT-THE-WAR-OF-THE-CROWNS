@@ -74,5 +74,5 @@ test("completed character chapters are registered, single-viewpoint and at least
     assert.equal(chapters.get(file).words, words);
   }
 
-  assert.equal(result.chapters.reduce((sum, chapter) => sum + chapter.words, 0), 354108);
+  assert.equal(result.chapters.reduce((sum, chapter) => sum + chapter.words, 0), 354111);
 });
