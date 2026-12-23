@@ -1828,7 +1828,7 @@ test('33. Sprint 1 Audit: Modular HUD Barrel, [P]/[O] Hotkey Separation, Elector
   assert.ok(wolfhavenHtml.includes('Castellan Boren Kael'), 'Settlement Hub must also display 12 regional leaders');
 });
 
-test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Black Banner Replacement Pipeline, 29 Multi-Stage Story Chains & Post-Battle Aftermath / Overland Siege', () => {
+test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Black Banner Replacement Pipeline, 74 Multi-Stage Story Chains & Post-Battle Aftermath / Overland Siege', () => {
   // 1) Reservist Workforce Trade-Off (0-1,800 reservists -> up to -22% mine/quarry/mill receipts + visible in Budget & Military drawers)
   const sim = new GameSimulation();
   assert.equal(sim.state.economy.activeLaborPenaltyPct, 0);
