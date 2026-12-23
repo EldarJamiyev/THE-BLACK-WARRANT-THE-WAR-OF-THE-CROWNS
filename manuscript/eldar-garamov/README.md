@@ -73,8 +73,10 @@ This is a supporting biography, not a numbered viewpoint chapter and not part of
 - [../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md](../../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md) — authoritative identity register for newly named perpetrators, principal opponents, operational aliases, commercial paymasters and unresolved cases. The names are also inserted into the relevant scenes of the main chronicle.
 
 
-- [The Names at the Hearth — Garamov Family Companion Scene](./companion-scenes/eldar-the-names-at-the-hearth.md) — present-day scene separating public service records, private family memory and unresolved evidence before Campaign Day 1.
 ## Companion-scene development
+
+- [House Garamov — Family Legacy Integration](../../docs/GARAMOV_FAMILY_LEGACY_INTEGRATION.md) — family member mandates, relationships, evidence limits and the new playable legacy arc.
+- [The Names at the Hearth — Garamov Family Companion Scene](./companion-scenes/eldar-the-names-at-the-hearth.md) — present-day scene separating public service records, private family memory and unresolved evidence before Campaign Day 1.
 
 - [The Quiet Winter Table — Eldar Garamov (Ages 14–16)](./companion-scenes/eldar-the-quiet-winter-table.md) — Eldar emotional companion scene (3,686 words) dramatizing ordinary winter domestic life with Roderan, Elira, Serella, Cassian, and Grandfather Vane after his second and final lesson, alongside Soren Halvek and Master Othren Malrec.
 - [The Brothers Who Walked Away — Eldar Garamov (Ages 18–22)](./companion-scenes/eldar-the-brothers-who-walked-away.md) — Eldar emotional companion scene (3,498 words) dramatizing Tavian Merrow's aftermath, Ilyan Sorell's kept confidence, Roderan's empty chair, the fracture of the Lost Brotherhood (distinct from the Black Banner), Lord Corvin's private dismissal, and the ~600-strong founding muster of the Black Banner.
