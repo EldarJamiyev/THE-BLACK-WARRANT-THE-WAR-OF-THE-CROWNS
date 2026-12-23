@@ -2,7 +2,7 @@
 ## Eldar Garamov — Companion Scene (Ages 18–22)
 
 **POV:** Third-person limited, Eldar Garamov.  
-**Placement:** Ages 18–22, Blackthorne Keep and the northern approaches; the private aftermath of the Frostgate Relief (age 18), Ilyan Sorell's confidence (age 19), Duke Roderan's death and the High Court confirmation (age 20), the fracture of the Lost Brotherhood (age 21), Lord Corvin Garamov's private crisis (age 22), and the founding muster of the Black Banner (~600 volunteers).  
+**Placement:** Ages 18–22, Blackthorne Keep and the northern approaches; the private aftermath of the Frostgate Relief (age 18), Ilyan Sorell's confidence (age 19), the family's continuing grief after Roderan's execution and Eldar's public mandate (age 20), the fracture of the Lost Brotherhood (age 21), Lord Corvin Garamov's private crisis (age 22), and the founding muster of the Black Banner (~600 volunteers).  
 **Status:** Companion emotional scene expanding *The Making of the Unconquered*. Preserves every fixed canon fact: Tavian Merrow (30 escorts, 42 rescued, 14 hours, 2 dead, 7 wounded), Ilyan Sorell, Pellor Dain and Lord Arcten Varr, the Lost Brotherhood (Merek Thorn, Dain Corven, Orric Fen) strictly distinct from the Black Banner, and Lord Corvin Garamov.
 
 ---
@@ -69,7 +69,7 @@ Keeping a friend's private trust, Eldar realized, cost nothing in coin and every
 
 At twenty, the silence changed shape completely.
 
-The night after Duke Roderan's burial, the family table in the solar looked painfully large.
+The night Eldar received his public mandate as Provisional Warden, the family table in the solar looked painfully large.
 
 Someone—an over-eager house steward trying to show proper deference—had moved Roderan's heavy carved oak chair out of the head position and set a freshly polished cushion on it for Eldar.
 
@@ -77,17 +77,17 @@ Eldar stopped two paces inside the doorway, saw the fresh cushion, and felt an u
 
 "Leave the chair where my father sat," he told the steward quietly, without anger. "Bring my ordinary bench-seat beside it until the winter sits easier on my mother's eyes."
 
-Duchess Elira, standing near the hearth in plain dark wool with her hands folded over her apron strings, did not weep at that—she had cried privately for two days and refused to perform grief before the household—but she looked at Eldar with an expression so full of fierce, quiet gratitude that it nearly undid his own composure.
+Elira, standing near the hearth in plain dark wool with her hands folded over her apron strings, did not weep at that—she had cried privately for two days and refused to perform grief before the household—but she looked at Eldar with an expression so full of fierce, quiet gratitude that it nearly undid his own composure.
 
-"You do not need to wait on my account, Eldar," she said softly once the steward withdrew. "The High Court has confirmed the succession. You are Grand Duke."
+"You do not need to wait on my account, Eldar," she said softly once the steward withdrew. "The Seven Hearths and the mountain communities have given you their public mandate. You are Provisional Warden now."
 
-"I am Grand Duke in the audience hall, Mother," Eldar said, stepping over to pour her warm barley-water before taking the side chair. "In this room tonight, I am still Roderan's son."
+"Beyond this room, I am Provisional Warden, Mother," Eldar said, stepping over to pour her warm barley-water before taking the side chair. "In this room tonight, I am still Roderan's son."
 
-Serella sat opposite him, pale from three straight nights copying the confirmation writs and sealing notices for all thirty-one watch stations so no frontier garrison would hear of Roderan's passing through foreign mouths. Cassian sat beside her, unusually subdued, rolling a cold walnut between his palms without cracking it. For once, neither cousin nor elder sister had a quick remark ready.
+Serella sat opposite him, pale from three straight nights copying the public-mandate notices for all thirty-one watch stations so no frontier garrison would hear of the new settlement through foreign mouths. Cassian sat beside her, unusually subdued, rolling a cold walnut between his palms without cracking it. For once, neither cousin nor elder sister had a quick remark ready.
 
 They ate mostly in quiet. Midway through the meal, Cassian looked across the board at Eldar.
 
-"Pellor Dain sent a courier before the bells stopped ringing," Cassian said quietly. "And Lord Arcten Varr's steward has already asked which clauses of the grazing transit warrant will be 'revisited' now that Uncle Roderan is gone."
+"Pellor Dain sent a courier before the bells stopped ringing," Cassian said quietly. "And Lord Arcten Varr's steward has already asked which clauses of the grazing transit warrant will be 'revisited' now that Eldar's public mandate has been declared."
 
 "I know," Eldar said. "The letters are on my desk."
 
