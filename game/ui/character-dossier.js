@@ -402,13 +402,20 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
   const activeRoutineTitle = `Current Routine (${formatDossierFieldLabel(watchBlock)})`;
   const activeRoutineSummary = dossier.characterLife?.currentActivity
     || (isEldar ? 'Inspect 200-man Black Banner central cadre & 31 watch-station logs.' : 'Attending court and realm duties.');
+  const orgBanner = getCharacterOrganizationBanner(dossier.character || { id: dossier.id });
+  const orgBannerId = typeof orgBanner === 'string' ? orgBanner : orgBanner?.entityId || (isEldar ? 'black_banner' : null);
+  const commitments = dossier.commitments || {};
+  const activePromises = Array.isArray(commitments.activePromises) ? commitments.activePromises : [];
+  const keptPromises = Array.isArray(commitments.keptPromises) ? commitments.keptPromises : [];
+  const breachedPromises = Array.isArray(commitments.breachedPromises) ? commitments.breachedPromises : [];
 
   return `
     <div class="dossier-modal sd-dossier-modal artisan-book-dossier bw-obsidian-shell" role="dialog" aria-modal="true" aria-label="Character Dossier: ${esc(dossier.name)}" data-testid="character-dossier-modal" data-character-id="${esc(dossier.id)}">
       <!-- SLIM 60px TOP HEADER BAR (Single Close Button) -->
       <header class="sd-topbar">
         <div class="sd-topbar-left">
-          <img class="sd-topbar-crest" src="./assets/banners/thumb/${esc(dossier.polityId || 'garamov_domain')}.webp" alt="" onerror="this.style.display='none'">
+          ${renderHeraldicBannerHTML(dossier.polityId || 'garamov_domain', { size: 'sm', className: 'sd-topbar-banner' })}
+          ${orgBannerId && orgBannerId !== (dossier.polityId || 'garamov_domain') ? renderHeraldicBannerHTML(orgBannerId, { size: 'sm', className: 'sd-topbar-banner' }) : ''}
           <div class="sd-topbar-titles">
             <strong>SOVEREIGN ARCHIVE · CHARACTER DOSSIER</strong>
             <small>${esc(dossier.polityName)} · ${esc(dossier.locationName)} · Campaign Day ${campaignDay} · ${esc(watchLabel)}</small>
@@ -419,6 +426,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
           ${canGoBack ? '<button type="button" class="cmd-btn sd-top-btn" data-action="nav-back">← Back</button>' : ''}
           ${!isEldar ? `<button type="button" class="cmd-btn gold sd-top-btn" data-action="open-parley" data-id="${esc(dossier.id)}">Open Parley</button>` : ''}
           ${!isEldar ? `<button type="button" class="cmd-btn sd-top-btn" data-action="open-writ-drafter">Draft Writ</button>` : ''}
+          ${!isEldar ? `<button type="button" class="cmd-btn sd-top-btn" data-action="open-drawer" data-drawer="intrigue">👁 Intrigue Watch</button>` : ''}
           ${dossier.locationId ? `<button type="button" class="cmd-btn sd-top-btn" data-action="focus-location" data-id="${esc(dossier.locationId)}">🗺 Locate on Atlas</button>` : ''}
           <button type="button" class="cmd-btn sd-top-btn" data-action="open-chronicle-character" data-id="${esc(dossier.id)}">📜 Chronicle Mentions</button>
           <button type="button" class="bw-btn-close-crimson" data-action="close-modal" aria-label="Close dossier">✕ Close (Esc)</button>
@@ -581,15 +589,15 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                   </div>
                   <div class="sd-epistemic-stack">
                     <div class="bw-callout-fact">
-                      <div class="bw-callout-title">✔ ESTABLISHED FACTS${factsArr[0]?.confidence ? ` (${factsArr[0].confidence}% Confidence)` : ''}</div>
+                      <div class="bw-callout-title">✔ Established Facts${factsArr[0]?.confidence ? ` (${factsArr[0].confidence}% Confidence)` : ''}</div>
                       ${factsArr.length ? factsArr.slice(0, 2).map(f => `<p class="sd-callout-line">${esc(f.summary)} <small>(Day ${f.day} · ${esc(f.source)})</small></p>`).join('') : '<p class="sd-callout-line">No Verified Reports logged yet.</p>'}
                     </div>
                     <div class="bw-callout-belief">
-                      <div class="bw-callout-title">💡 CHARACTER BELIEFS</div>
+                      <div class="bw-callout-title">💡 Character Beliefs</div>
                       ${beliefsArr.length ? beliefsArr.slice(0, 2).map(b => `<p class="sd-callout-line">${esc(b.summary)} <small>(${esc(b.basis)})</small></p>`).join('') : '<p class="sd-callout-line">No verified subjective convictions logged.</p>'}
                     </div>
                     <div class="bw-callout-rumor">
-                      <div class="bw-callout-title">❗ UNVERIFIED RUMORS</div>
+                      <div class="bw-callout-title">❗ Rumors / Unverified Intelligence</div>
                       ${rumorsArr.length ? rumorsArr.slice(0, 2).map(r => `<p class="sd-callout-line">${esc(r.summary)} <small>(Day ${r.day} · ${r.confidence}%)</small></p>`).join('') : '<p class="sd-callout-line">No active rumors or intelligence recorded.</p>'}
                     </div>
                   </div>
@@ -724,18 +732,35 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                   <h2 class="sd-card-heading">Complete Epistemic Ledger</h2>
                   <div class="sd-epistemic-stack">
                     <div class="bw-callout-fact">
-                      <div class="bw-callout-title">✔ ESTABLISHED FACTS (${factsArr.length})</div>
+                      <div class="bw-callout-title">✔ Established Facts (${factsArr.length})</div>
                       ${factsArr.length ? factsArr.map(f => `<p class="sd-callout-line">${esc(f.summary)} <small class="tabular">(Day ${f.day} · ${esc(f.source)} · ${f.confidence}%)</small></p>`).join('') : '<p class="sd-callout-line">No Verified Reports</p>'}
                     </div>
                     <div class="bw-callout-belief">
-                      <div class="bw-callout-title">💡 CHARACTER BELIEFS (${beliefsArr.length})</div>
+                      <div class="bw-callout-title">💡 Character Beliefs (${beliefsArr.length})</div>
                       ${beliefsArr.length ? beliefsArr.map(b => `<p class="sd-callout-line">${esc(b.summary)} <small>(${esc(b.basis)})</small></p>`).join('') : '<p class="sd-callout-line">No Verified Reports</p>'}
                     </div>
                     <div class="bw-callout-rumor">
-                      <div class="bw-callout-title">❗ UNVERIFIED RUMORS (${rumorsArr.length})</div>
+                      <div class="bw-callout-title">❗ Rumors / Unverified Intelligence (${rumorsArr.length})</div>
                       ${rumorsArr.length ? rumorsArr.map(r => `<p class="sd-callout-line">${esc(r.summary)} <small class="tabular">(Day ${r.day} · ${esc(r.source)} · ${r.confidence}%)</small></p>`).join('') : '<p class="sd-callout-line">No Verified Reports</p>'}
                     </div>
                   </div>
+                </article>
+
+                <article class="bw-parchment-card" data-dossier-section="commitments-ledger" data-testid="dossier-commitments-ledger" data-sd-filterable="true">
+                  <h2 class="sd-card-heading">Sworn Pledges &amp; Breach Ledger</h2>
+                  ${activePromises.length ? activePromises.map(p => `
+                    <div class="sd-entry-row">
+                      <span class="bw-pill bw-pill--parchment">Active Pledge</span>
+                      <small class="tabular">${p.dueDay ? `Due Day ${p.dueDay}` : `Day ${p.madeDay || 1}`}</small>
+                      <p>${esc(p.summary || p.text || p.pledge || 'Recorded sovereign commitment.')}</p>
+                    </div>
+                  `).join('') : '<p class="sd-muted-empty">No open pledges currently binding this figure.</p>'}
+                  ${keptPromises.length ? keptPromises.slice(0, 4).map(p => `
+                    <div class="sd-entry-row"><span class="bw-pill bw-pill--parchment">Kept Pledge</span> <p>${esc(p.summary || p.text || '')}</p></div>
+                  `).join('') : ''}
+                  ${breachedPromises.length ? breachedPromises.slice(0, 4).map(p => `
+                    <div class="sd-entry-row"><span class="bw-pill bw-pill--parchment sd-rivalry-high">Breached Pledge</span> <p>${esc(p.summary || p.text || '')}</p></div>
+                  `).join('') : ''}
                 </article>
 
                 ${provLedger ? `

@@ -91,13 +91,13 @@ export function buildDecisionForecastPreview(actionSpec = {}, sim = null) {
 export function renderDecisionForecastHTML(preview) {
   if (!preview) return '';
   return `
-    <div class="decision-forecast-card ${preview.affordable ? 'is-affordable' : 'is-unaffordable'}" data-testid="decision-forecast-preview" style="font-size:11.5px;line-height:1.45">
-      <strong style="display:block;margin-bottom:4px">${esc(preview.title)}</strong>
-      <div><strong>Requirements:</strong> ${esc(preview.requirements)}</div>
-      <div><strong>Immediate Cost:</strong> ${esc(preview.immediateCost)}</div>
-      <div><strong>Affected Parties:</strong> ${esc((preview.affectedActors || []).join(', '))}</div>
-      <div><strong>Courier / Execution ETA:</strong> ${esc(preview.courierEtaLabel)}</div>
-      <div style="margin-top:2px"><strong>Delayed Risk:</strong> ${esc(preview.delayedRisk)}</div>
+    <div class="decision-forecast-card ${preview.affordable ? 'is-affordable' : 'is-unaffordable'}" data-testid="decision-forecast-preview" style="padding:8px 10px;background:#16100b;color:#f3e8d2;border:1px solid ${preview.affordable ? 'rgba(198,159,88,0.6)' : 'rgba(214,95,95,0.82)'};border-radius:6px;font-size:11.5px;line-height:1.45">
+      <strong style="display:block;color:#f1dfb2;margin-bottom:4px">${esc(preview.title)}</strong>
+      <div style="color:#f3e8d2"><strong style="color:#e2c27d">Requirements:</strong> ${esc(preview.requirements)}</div>
+      <div style="color:#f3e8d2"><strong style="color:#e2c27d">Immediate Cost:</strong> ${esc(preview.immediateCost)}</div>
+      <div style="color:#f3e8d2"><strong style="color:#e2c27d">Affected Parties:</strong> ${esc((preview.affectedActors || []).join(', '))}</div>
+      <div style="color:#f3e8d2"><strong style="color:#e2c27d">Courier / Execution ETA:</strong> ${esc(preview.courierEtaLabel)}</div>
+      <div style="color:#f0c38e;margin-top:2px"><strong style="color:#f1dfb2">Delayed Risk:</strong> ${esc(preview.delayedRisk)}</div>
     </div>
   `;
 }
