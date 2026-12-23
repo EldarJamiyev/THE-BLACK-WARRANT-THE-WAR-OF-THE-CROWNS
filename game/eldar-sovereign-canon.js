@@ -319,7 +319,7 @@ export const ELDAR_GARAMOV_CHARACTER_ARCHITECTURE = Object.freeze({
     'Eldar remains peak-human in every canonical positive attribute; the world does not become easy because he is exceptional.',
     'Human physics, injury, recovery, time, distance, weather, terrain and equipment remain real.',
     'Coin, grain, transport, skilled labour, personnel, medical capacity and production are finite; a treasury entry is not a delivered good.',
-    'Information is finite and person-specific; it reaches a person only through a credible witness, record, message, observation or explicitly supported inference.',
+    'Finite information is person-specific; it reaches a person only through a credible witness, record, message, observation or explicitly supported inference.',
     'Civil, military, household, judicial, intelligence and sovereign authorities remain separate where their charters make them separate.'
   ]),
   evidenceChain: Object.freeze([
