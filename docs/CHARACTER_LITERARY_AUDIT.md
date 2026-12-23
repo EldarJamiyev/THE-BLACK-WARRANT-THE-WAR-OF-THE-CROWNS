@@ -131,7 +131,7 @@ The live chapter directory contained 19 Markdown viewpoint files, while the prio
 | Hadrik Stonehand | 5,161 | 10,088 | 4,927 |
 | King Rovan III | 4,289 | 10,191 | 5,902 |
 
-The corrected register contains 21 linked rows, including the previously omitted Cassian chapter, and records **276,741 words**. The register format is aligned with the regular expression and exact-file matching used by scripts/validate-character-chapters.mjs.
+The corrected register contains 21 linked rows, including the previously omitted Cassian chapter, and records **278,419 words**. The register format is aligned with the regular expression and exact-file matching used by scripts/validate-character-chapters.mjs.
 
 ### New narrative architecture
 
@@ -161,7 +161,7 @@ The second Aliya viewpoint chapter was normalised to the validator's explicit si
 
 ### Toğrul Garamov viewpoint completion
 
-Toğrul Garamov is the 100th cognitive NPC and now has a completed 10,273-word third-person-limited viewpoint chapter, alongside his canon-bound reference biography. The new chapter develops childhood, family grief, training, restraint, material limits, household champion boundaries and Day 1 readiness without adding a battle, casualty, office or troop count. The 21-file chapter register totals **276,741 words** and all 20 files meet the 10,001-word minimum. The 100-character runtime registry remains distinct from viewpoint manuscript coverage.
+Toğrul Garamov is the 100th cognitive NPC and now has a completed 11,951-word third-person-limited viewpoint chapter, alongside his canon-bound reference biography. The new chapter develops childhood, family grief, training, restraint, material limits, household champion boundaries and Day 1 readiness without adding a battle, casualty, office or troop count. The 21-file chapter register totals **278,419 words** and all 21 files meet the 10,001-word minimum. The 100-character runtime registry remains distinct from viewpoint manuscript coverage.
 
 
 ### Veyra Sorn viewpoint completion
