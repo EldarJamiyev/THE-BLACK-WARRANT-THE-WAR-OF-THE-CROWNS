@@ -35,9 +35,10 @@ export const RODERAN_GARAMOV_LEGACY = freezeRecord({
   polityId: 'garamov_domain',
   summary: 'A common-born soldier who rose through service to become Lord Marshal of the Frost-Vanguard. Roderan’s authority was earned through frontier duty and command. He defended unpaid veterans, opposed uncompensated requisition from mountain households, and refused punitive orders against communities whose obligations had been met. King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered his public execution at Frostgate Outer Hall when Eldar was fifteen.',
   archiveNotice: 'Historical record only. Roderan is deceased before the campaign opens. This dossier does not create a living character, active commander, military unit, parley target or present-day world-map actor.',
+  profileNotice: 'The principles, scene seeds, household practices and dialogue examples below are literary interpretations for future writing. They are not verbatim quotations or claims that each suggested ritual is already a separately recorded historical event.',
   chronology: [
     { age: null, title: 'Service and earned command', record: 'Entered Garam’s military through service and rose to Lord Marshal of the Frost-Vanguard. No exact appointment date, age or campaign chronology is established.' },
-    { age: 15, title: 'Execution at Frostgate Outer Hall', record: 'King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Roderan’s public execution. Eldar witnessed it. This is the fixed end of Roderan’s life.' }
+    { age: null, ageLabel: 'Eldar age 15', title: 'Execution at Frostgate Outer Hall', record: 'King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Roderan’s public execution. Eldar witnessed it. This is the fixed end of Roderan’s life.' }
   ],
   establishedAnchors: [
     'Common-born; his military rank was earned through service, not inherited.',
@@ -91,9 +92,9 @@ export const RODERAN_GARAMOV_LEGACY = freezeRecord({
     'How does a family preserve a parent’s principles without turning memory into a perfect, unchallengeable legend?'
   ],
   privateVoiceLines: [
-    'Show the road, the stores and the condition of the horses. Then tell me what you call the victory.',
-    'A village that has met its obligation is not a second granary for a careless officer.',
-    'Do not praise the watch for standing in the snow until you have asked whether the shelter was stocked.'
+    'Illustrative, non-canonical dialogue—not a recorded quotation: “Show the road, the stores and the condition of the horses. Then tell me what you call the victory.”',
+    'Illustrative, non-canonical dialogue—not a recorded quotation: “A village that has met its obligation is not a second granary for a careless officer.”',
+    'Illustrative, non-canonical dialogue—not a recorded quotation: “Do not praise the watch for standing in the snow until you have asked whether the shelter was stocked.”'
   ],
   dialogueRules: [
     'Use a measured, plainspoken register with dry understatement; humour should be occasional and practical, never a stream of clever speeches.',
@@ -141,10 +142,11 @@ export const ELIRA_GARAMOV_LEGACY = freezeRecord({
   polityId: 'garamov_domain',
   summary: 'A common-born field medical support worker whose responsibilities included supply accounting and casualty records. Elira treated names, kinship, obligations and missing payments as human matters, not disposable administrative figures. Seized as a hostage at the time of Roderan’s execution, she was held in the Bitterglass custody network and secretly preserved records. Remaining Arveth loyalists killed her during a transfer ordered by Bastian Harrow when Eldar was twenty-seven.',
   archiveNotice: 'Historical record only. Elira is deceased before the campaign opens. The surviving Field Names Ledger material is fragmentary and must be corroborated; this dossier does not turn every entry into proven evidence.',
+  profileNotice: 'The principles, scene seeds, household practices and dialogue examples below are literary interpretations for future writing. They are not verbatim quotations or claims that each suggested ritual is already a separately recorded historical event.',
   chronology: [
     { age: null, title: 'Field medical and records work', record: 'Worked in field medical support, supply accounting and casualty records. No exact appointment, training chronology or medical qualification is established.' },
-    { age: 15, title: 'Seized at Frostgate', record: 'Arveth’s custody command seized Elira as a hostage at the same time Roderan was publicly executed. She was held in the Bitterglass custody network.' },
-    { age: 27, title: 'Killed during a Bitterglass transfer', record: 'Remaining Arveth loyalists killed Elira during a custody transfer ordered by Bastian Harrow, two years after the Red Thaw. Eldar’s attempt to reach her failed. The exact day, transfer site, witness list and body-recovery details remain unknown.' }
+    { age: null, ageLabel: 'Eldar age 15', title: 'Seized at Frostgate', record: 'Arveth’s custody command seized Elira as a hostage at the same time Roderan was publicly executed. She was held in the Bitterglass custody network.' },
+    { age: null, ageLabel: 'Eldar age 27', title: 'Killed during a Bitterglass transfer', record: 'Remaining Arveth loyalists killed Elira during a custody transfer ordered by Bastian Harrow, two years after the Red Thaw. Eldar’s attempt to reach her failed. The exact day, transfer site, witness list and body-recovery details remain unknown.' }
   ],
   establishedAnchors: [
     'Common-born; she held no ducal title and was never a Duchess.',
@@ -200,9 +202,9 @@ export const ELIRA_GARAMOV_LEGACY = freezeRecord({
     'Can an archive restore accountability when its surviving pages are incomplete and the witnesses are scattered?'
   ],
   privateVoiceLines: [
-    'A number tells me how much is missing. A name tells me who is waiting for it.',
-    'Put the source beside the figure. We can be certain of the shortage without being certain who caused it.',
-    'A blank line is not a death certificate.'
+    'Illustrative, non-canonical dialogue—not a recorded quotation: “A number tells me how much is missing. A name tells me who is waiting for it.”',
+    'Illustrative, non-canonical dialogue—not a recorded quotation: “Put the source beside the figure. We can be certain of the shortage without being certain who caused it.”',
+    'Illustrative, non-canonical dialogue—not a recorded quotation: “A blank line is not a death certificate.”'
   ],
   dialogueRules: [
     'Quiet, direct and exact. She can stop a room by putting two records side by side and asking one plain question.',
