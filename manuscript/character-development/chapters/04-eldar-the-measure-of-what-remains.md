@@ -74,7 +74,7 @@ The page would remain there. Not as a monument to his guilt, nor as an invitatio
 
 Roderan's chair had been repaired twice since his death.
 
-The first repair had strengthened a lower joint. The second had replaced a worn strip along one arm where the old Duke had rested his hand while reading. Neither repair altered the chair's shape. It remained a workman's piece of furniture, heavier than a ceremonial seat and less comfortable than the couches set near the southern windows. Roderan had used it because it stood at the right height for a map and because he could turn from the table to the door without scraping the legs across the floor.
+The first repair had strengthened a lower joint. The second had replaced a worn strip along one arm where Roderan had rested his hand while reading. Neither repair altered the chair's shape. It remained a workman's piece of furniture, heavier than a ceremonial seat and less comfortable than the couches set near the southern windows. Roderan had used it because it stood at the right height for a map and because he could turn from the table to the door without scraping the legs across the floor.
 
 Eldar had not ordered it preserved untouched.
 
