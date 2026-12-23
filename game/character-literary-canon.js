@@ -5477,10 +5477,22 @@ export const CHARACTER_LITERARY_PROFILE_IDS = Object.freeze(Object.keys(CHARACTE
 
 export function getCharacterLiteraryProfile(characterId) {
   const id = String(characterId || '');
-  const p = CHARACTER_LITERARY_PROFILES[id] || SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES[id];
+  const parentalLegacy = getGaramovParentalLegacy(id);
+  const baseProfile = CHARACTER_LITERARY_PROFILES[id] || SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES[id];
+  const p = baseProfile || parentalLegacy;
   if (!p) return null;
+  const merged = parentalLegacy && baseProfile
+    ? {
+        ...parentalLegacy,
+        ...baseProfile,
+        corePrinciples: baseProfile.corePrinciples || parentalLegacy.corePrinciples,
+        privateVoiceLines: parentalLegacy.privateVoiceLines || baseProfile.privateVoiceLines,
+        canonBoundaries: [...new Set([...(baseProfile.canonBoundaries || []), ...(parentalLegacy.canonBoundaries || [])])]
+      }
+    : p;
   return {
-    ...Object.fromEntries(Object.entries(p).map(([key,value]) => [key, Array.isArray(value) ? [...value] : value])),
+    ...Object.fromEntries(Object.entries(merged).map(([key,value]) => [key, Array.isArray(value) ? [...value] : value])),
+    narrativeFunction: merged.narrativeFunction || parentalLegacy?.summary || merged.summary || '',
     expandedJourney: getExpandedCharacterJourney(id)
   };
 }

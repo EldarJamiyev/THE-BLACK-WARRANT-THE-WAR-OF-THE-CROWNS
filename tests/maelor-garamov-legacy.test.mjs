@@ -140,6 +140,6 @@ test('pass repair creates a finite paid project and applies completion effects o
 test('Maelor remains a historical archive figure; his integration never creates a live NPC or map presence', () => {
   const state = makeState();
   assert.equal(state.livingRealm.npcAgents?.maelor_garamov, undefined);
-  assert.equal(state.parties?.some(item => item?.characterId === 'maelor_garamov'), false);
+  assert.equal(Boolean(state.parties?.some(item => item?.characterId === 'maelor_garamov')), false);
   assert.equal(MAELOR_GARAMOV_LEGACY.invariants.supernatural, false);
 });
