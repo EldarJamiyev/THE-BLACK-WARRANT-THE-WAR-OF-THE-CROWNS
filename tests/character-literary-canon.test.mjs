@@ -1091,6 +1091,6 @@ test('generated settlement steward dossiers show their recorded biography and pe
   assert.match(html, /Lawful resident .* stationed at Blackthorne Keep/);
   assert.match(html, /data-testid="dossier-personality-snapshot"/);
   assert.match(html, /Recorded temperament measures:/);
-  assert.match(html, /Honour 82\\/100/);
-  assert.match(html, /Pragmatism 84\\/100/);
+  assert.match(html, /Honour 82\/100/);
+  assert.match(html, /Pragmatism 84\/100/);
 });
