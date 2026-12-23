@@ -111,7 +111,7 @@ export function buildFamilyTreeModel(simOrState) {
       y: 66,
       alive: false,
       ageLabel: 'Deceased',
-      roleTag: 'Executed Military Hero',
+      roleTag: 'Father · Earned Frost-Vanguard Lord Marshal',
       art: null,
       monogram: 'RG',
       polityId: 'garamov_domain',
@@ -121,10 +121,12 @@ export function buildFamilyTreeModel(simOrState) {
       dossierAvailable: false,
       parleyAvailable: false,
       claimFactors: [
-        { label: 'Military Service', value: 'Lord Marshal of the Frost-Vanguard' },
+        { label: 'Military Service', value: 'Common-born officer who rose through service to Lord Marshal of the Frost-Vanguard' },
+        { label: 'Public Duty', value: 'Defended unpaid veterans; opposed uncompensated requisition and punitive orders against compliant mountain households' },
+        { label: 'Family', value: 'Husband of Elira; father of Serella, Eldar and Toğrul; Vane’s elder son and Halvar’s older brother' },
         { label: 'Death', value: 'Publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was 15' }
       ],
-      notes: 'Common-born career soldier and decorated Lord Marshal of the Frost-Vanguard. Publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was fifteen; he held no hereditary ducal or sovereign office.'
+      notes: 'Common-born career soldier whose Frost-Vanguard rank was earned, not inherited. His example joins practical command, protection of unpaid veterans and refusal of unlawful burdens. He was publicly executed at Frostgate Outer Hall under a violated truce flag by joint order of King Arveth II and Lord Marshal Bastian Harrow when Eldar was fifteen; he held no ducal or sovereign office.'
     },
     {
       id: 'vane_garamov',
@@ -188,7 +190,7 @@ export function buildFamilyTreeModel(simOrState) {
       y: 66,
       alive: false,
       ageLabel: 'Deceased',
-      roleTag: 'Mother · Field Medical and Records Worker',
+      roleTag: 'Mother · Field Medical and Records Worker · Captive Record-Keeper',
       art: null,
       monogram: 'EG',
       polityId: 'garamov_domain',
@@ -198,10 +200,13 @@ export function buildFamilyTreeModel(simOrState) {
       dossierAvailable: false,
       parleyAvailable: false,
       claimFactors: [
-        { label: 'Work', value: 'Field medical support, supply accounting and casualty records' },
-        { label: 'Captivity', value: 'Seized when Eldar was 15; killed in custody at Eldar 27' }
+        { label: 'Work', value: 'Common-born field medical support, winter-supply accounting and casualty records' },
+        { label: 'Record', value: 'Preserved names, last verified locations, custody transfers, missing soldiers, confiscated holdings and attached orders' },
+        { label: 'Family', value: 'Roderan’s wife and mother of Serella, Eldar and Toğrul; never a Duchess or sovereign' },
+        { label: 'Captivity', value: 'Seized as a hostage when Eldar was 15; killed by remaining Arveth loyalists during a Bitterglass transfer at Eldar 27' },
+        { label: 'Evidence Boundary', value: 'Field Names Ledger survives in fragments requiring provenance review; Bitterglass is a custody network, not a settlement' }
       ],
-      notes: 'Roderan’s wife and mother of Serella, Eldar and Toğrul. Secretly compiled the Field Names Ledger during Bitterglass captivity; never a Duchess.'
+      notes: 'A common-born field medical and supply-records worker whose professional care extended to preserving names and custody records. Her Field Names Ledger survives only in incomplete, provenance-sensitive fragments. She was killed during a Bitterglass transfer at Eldar’s age twenty-seven; no exact transfer date or site is established.'
     },
     {
       id: 'aliya_jamiyeva',

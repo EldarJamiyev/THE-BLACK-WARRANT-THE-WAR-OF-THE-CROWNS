@@ -426,3 +426,6 @@ The follow-up PR [#128](https://github.com/EldarJamiyev/THE-BLACK-WARRANT-THE-WA
 
 The subsequent `main` head inspected for this reconciliation is `87b2b2f1b7e8f0887cd2a208eafdeb63d51efa83` (21 December 2026). Its GitHub Actions **Validate world canon** and **Deploy Static Web Demo** runs also completed successfully. This audit's documented character, location, manuscript and gameplay integrations are therefore merged into `main`; no local test execution is claimed here.
 
+### Later addition — Garamov family legacy arc
+
+The subsequent **The Names at the Hearth** addition contributes three branch-gated dynastic stages and nine choices through the existing authored-event pipeline. The current branch totals are **617 events** (28 legacy and 586 authored), **1,851 choices**, **54 authored three-stage arcs** and **59 total three-stage chains** including the four legacy chains. Its first stage is eligible from Campaign Day 180; later stages remain dependent on the player's prior branch and the minimum-day schedule. It adds no new character, office, settlement, resource pool, succession right or fixed campaign outcome.

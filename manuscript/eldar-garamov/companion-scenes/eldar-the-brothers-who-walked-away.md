@@ -2,7 +2,7 @@
 ## Eldar Garamov — Companion Scene (Ages 18–22)
 
 **POV:** Third-person limited, Eldar Garamov.  
-**Placement:** Ages 18–22, Blackthorne Keep and the northern approaches; the private aftermath of the Frostgate Relief (age 18), Ilyan Sorell's confidence (age 19), the family's continuing grief after Roderan's execution and Eldar's public mandate (age 20), the fracture of the Lost Brotherhood (age 21), Lord Corvin Garamov's private crisis (age 22), and the founding muster of the Black Banner (~600 volunteers).  
+**Placement:** Ages 18–22, Blackthorne Keep and the northern approaches; the private aftermath of the Frostgate Relief (age 18), Ilyan Sorell's confidence (age 19), Blackthorne Keep's recovery and Eldar's Provisional Warden mandate (age 20), the fracture of the Lost Brotherhood (age 21), Lord Corvin Garamov's private crisis (age 22), and the founding muster of the Black Banner (~600 volunteers).  
 **Status:** Companion emotional scene expanding *The Making of the Unconquered*. Preserves every fixed canon fact: Tavian Merrow (30 escorts, 42 rescued, 14 hours, 2 dead, 7 wounded), Ilyan Sorell, Pellor Dain and Lord Arcten Varr, the Lost Brotherhood (Merek Thorn, Dain Corven, Orric Fen) strictly distinct from the Black Banner, and Lord Corvin Garamov.
 
 ---
@@ -69,37 +69,37 @@ Keeping a friend's private trust, Eldar realized, cost nothing in coin and every
 
 At twenty, the silence changed shape completely.
 
-The night Eldar received his public mandate as Provisional Warden, the family table in the solar looked painfully large.
+Five years after Roderan's public execution, the family table in the solar still looked painfully large.
 
 Someone—an over-eager house steward trying to show proper deference—had moved Roderan's heavy carved oak chair out of the head position and set a freshly polished cushion on it for Eldar.
 
 Eldar stopped two paces inside the doorway, saw the fresh cushion, and felt an unexpected, clean ache rise behind his sternum.
 
-"Leave the chair where my father sat," he told the steward quietly, without anger. "Bring my ordinary bench-seat beside it until the winter sits easier on my mother's eyes."
+"Leave the chair where my father sat," he told the steward quietly, without anger. "Bring my ordinary bench-seat beside it. No one needs to claim the head of this table tonight."
 
-Elira, standing near the hearth in plain dark wool with her hands folded over her apron strings, did not weep at that—she had cried privately for two days and refused to perform grief before the household—but she looked at Eldar with an expression so full of fierce, quiet gratitude that it nearly undid his own composure.
+Vane sat at the far side of the hearth in the fur-lined chair in which he had entered the Keep at dawn. He did not take the head place or speak as a commander. He was there as the family's elder and witness.
 
-"You do not need to wait on my account, Eldar," she said softly once the steward withdrew. "The Seven Hearths and the mountain communities have given you their public mandate. You are Provisional Warden now."
+"The Seven Hearths have chosen you as Provisional Warden and military protector," Serella said. "The record must say exactly that. It is a public mandate, not an inheritance."
 
-"Beyond this room, I am Provisional Warden, Mother," Eldar said, stepping over to pour her warm barley-water before taking the side chair. "In this room tonight, I am still Roderan's son."
+"I am Provisional Warden in the hall," Eldar said, taking the side chair. "In this room tonight, I am still Roderan's son."
 
-Serella sat opposite him, pale from three straight nights copying the public-mandate notices for all thirty-one watch stations so no frontier garrison would hear of the new settlement through foreign mouths. Cassian sat beside her, unusually subdued, rolling a cold walnut between his palms without cracking it. For once, neither cousin nor elder sister had a quick remark ready.
+Serella sat opposite him with the written mandate before her, reading its limits as carefully as its authority. Cassian sat beside her, unusually subdued, rolling a cold walnut between his palms without cracking it. For once, neither cousin nor elder sister had a quick remark ready.
 
 They ate mostly in quiet. Midway through the meal, Cassian looked across the board at Eldar.
 
-"Pellor Dain sent a courier before the bells stopped ringing," Cassian said quietly. "And Lord Arcten Varr's steward has already asked which clauses of the grazing transit warrant will be 'revisited' now that Eldar's public mandate has been declared."
+"Pellor Dain sent a courier before the bells stopped ringing," Cassian said quietly. "And Lord Arcten Varr's steward has already asked which clauses of the grazing transit warrant will be 'revisited' now that the Keep has changed hands."
 
 "I know," Eldar said. "The letters are on my desk."
 
-"They didn't even wait a week," Cassian muttered, his fingers tightening on the walnut until the shell cracked with a sharp snap. "Varr barely spoke above a whisper when Uncle Roderan was alive. Now he thinks a twenty-year-old heir will trade away southern transit customs for a polite bow."
+"They didn't even wait a week," Cassian muttered, his fingers tightening on the walnut until the shell cracked with a sharp snap. "Varr barely spoke above a whisper while the Crown held the Keep. Now he thinks a twenty-year-old Warden will trade away southern transit customs for a polite bow."
 
-"He is testing whether the Domain belongs to a man or to a law," Eldar answered calmly. "If I shout at him, he learns my temper can be steered. If I yield an inch, he learns the Compact is negotiable. Tomorrow I will answer both letters with the exact pillar statutes, the High Court confirmation seal, and a date for audit. Not a threat. Just the line."
+"He is testing whether the Domain belongs to a man or to a law," Eldar answered calmly. "If I shout at him, he learns my temper can be steered. If I yield an inch, he learns the Compact is negotiable. Tomorrow I will answer both letters with the applicable First Compact clauses, the written public mandate, and a date for audit. Not a threat. Just the line."
 
-Elira watched her son across the candlelight—twenty years old, wearing his father's dark wool surcoat because his own had been soaked at the graveside, his eyes clear, steady, and already carrying the cold weight of eighteen thousand square kilometres.
+Vane watched his grandson across the candlelight. Eldar wore his father's dark wool surcoat; his own had been soaked during the recovery of the Keep. The mandate had given him work, not an inheritance, and its limits weighed as heavily as its authority.
 
-"Do not turn into stone before you are twenty-five, Eldar," she murmured.
+Serella looked up from the written mandate. "Do not turn into stone before you are twenty-five, Eldar," she said quietly.
 
-"I will not," he promised her. And he meant it with every fibre of his will—though even then he felt how steeply the path narrowed once a man stood at the top of the ridge.
+"I will not," he promised his sister. And he meant it with every fibre of his will—though even then he felt how steeply the path narrowed once a man stood at the top of the ridge.
 
 ---
 
@@ -107,7 +107,7 @@ The sharpest proof of that narrowing came a year later, at twenty-one, not from 
 
 Merek Thorn, Dain Corven, and Orric Fen were not traitors. That was what made the evening in the cold stone cellar beneath the east gatehouse so difficult to bear. They had ridden with Eldar through hard sleet, pulled wagons out of spring mire beside him, and laughed with him over salt pork and bad pine-tea before anyone ever spoke the name *Black Banner*.
 
-People later confused the Lost Brotherhood with the Black Banner, as though the two were chapters of the same ledger. They were not. The Black Banner did not yet exist on that November night. Merek, Dain, and Orric were the boyhood circle—the three comrades who had assumed that when Eldar became Grand Duke, the old intimacy would simply widen into a private inner court where loyalty to the friend outranked the cold symmetry of the office.
+People later confused the Lost Brotherhood with the Black Banner, as though the two were chapters of the same ledger. They were not. The Black Banner did not yet exist on that November night. Merek, Dain, and Orric were the boyhood circle—the three comrades who had assumed that when Eldar became Provisional Warden, the old intimacy would simply widen into a private inner court where loyalty to the friend outranked the cold symmetry of the office.
 
 The break came over an ordinary, unglamorous matter: a frontier customs dispute in which Dain Corven's cousin had cut timber across a surveyed marker, and Merek had asked Eldar—privately, over ale, as friend to friend—to let the fine dissolve before it reached the Domain clerk.
 
@@ -127,7 +127,7 @@ Dain shook his head slowly. "It isn't the silver, Eldar. You know it isn't the s
 
 Merek stood up first. He did not slam his tankard or curse. He looked down at Eldar with an aching, weary sorrow that cut deeper than anger ever could.
 
-"Then you will be a great Duke, Eldar," Merek said softly. "Maybe the greatest since Maelor. And I do not think any of us know how to be ordinary men beside that."
+"Then you will be a great Warden, Eldar," Merek said softly. "Maybe the greatest since Maelor. And I do not think any of us know how to be ordinary men beside that."
 
 They walked out into the frost together—Merek Thorn, Dain Corven, and Orric Fen—leaving three half-empty cups on the plank table. Eldar did not call them back with false promises he knew he could never honour. He sat alone in the gatehouse room until the hearth burned down to grey ash, listening to the wind move over the battlements, learning that honour does not always lose you enemies; sometimes it costs you the men who loved who you were before the weight arrived.
 
