@@ -160,7 +160,7 @@ function renderInspectorHTML(node) {
       <div class="ft-inspector-actions">
         ${node.dossierAvailable ? `<button type="button" class="cmd-btn gold" data-action="family-open-dossier" data-id="${esc(node.id === 'eldar_throne_claim' ? 'eldar_garamov' : node.id)}">Open Full Dossier</button>` : ''}
         ${node.parleyAvailable ? `<button type="button" class="cmd-btn" data-action="family-open-parley" data-id="${esc(node.id)}">Open Parley</button>` : ''}
-        <button type="button" class="cmd-btn" data-action="family-switch-tab" data-tab="pacts">Inspect Marriage Pacts</button>
+        ${node.historicalOnly ? '<span class="ft-claim-badge">READ-ONLY HISTORICAL ARCHIVE</span>' : `<button type="button" class="cmd-btn" data-action="family-switch-tab" data-tab="pacts">Inspect Marriage Pacts</button>`}
       </div>
     </aside>
   `;
