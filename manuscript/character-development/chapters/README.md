@@ -9,10 +9,10 @@ A chapter is registered as complete only when its current file exists on main, e
 | Character / viewpoint | Controlling viewpoint | Saved words | Status |
 |---|---|---:|---|
 | [01 — Aliya Jamiyeva](./01-aliya-the-rose-against-the-black-stone.md) | Aliya Jamiyeva | 10,029 | complete |
-| [02 — Serella Garamov](./02-serella-the-keeper-of-the-register.md) | Serella Garamov | 14,615 | complete |
+| [02 — Serella Garamov](./02-serella-the-keeper-of-the-register.md) | Serella Garamov | 14,620 | complete |
 | [03 — Eldar Garamov — The Weight of the Black Stone](./03-eldar-the-weight-of-the-black-stone.md) | Eldar Garamov | 16,603 | complete |
 | [04A — Cassian Garamov — The Price of a Secret](./04-cassian-the-price-of-a-secret.md) | Cassian Garamov | 15,724 | complete |
-| [04B — Eldar Garamov — The Measure of What Remains](./04-eldar-the-measure-of-what-remains.md) | Eldar Garamov | 11,433 | complete |
+| [04B — Eldar Garamov — The Measure of What Remains](./04-eldar-the-measure-of-what-remains.md) | Eldar Garamov | 11,431 | complete |
 | [05 — Cassian Garamov — The Silver Between Us](./05-cassian-the-silver-between-us.md) | Cassian Garamov | 10,874 | complete |
 | [06 — Queen Isolde Valemont](./06-isolde-the-lion-under-the-crown.md) | Queen Isolde Valemont | 10,558 | complete |
 | [07 — Caelia Varden](./07-caelia-the-falcon-at-the-final-switchback.md) | Caelia Varden | 10,526 | complete |
@@ -36,7 +36,7 @@ A chapter is registered as complete only when its current file exists on main, e
 | [24 — Serella Garamov — The Hours the Register Cannot Hold](./24-serella-the-hours-the-register-cannot-hold.md) | Serella Garamov | 13,465 | complete |
 | [25 — Ser Kael Draven — The Measure Before the Charge](./25-kael-draven-the-measure-before-the-charge.md) | Kael Draven | 16,999 | complete |
 
-**Current register total:** 27/27 files meet the 10,001-word minimum; **354,247** whitespace-delimited words across the 27 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 27/27 files meet the 10,001-word minimum; **354,250** whitespace-delimited words across the 27 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 **Aldwin companion note:** Chapter 15B is a separate personal-life viewpoint expansion. It complements, and does not replace or rewrite, Chapter 15's established founding, recruitment and institutional-memory account.
 
