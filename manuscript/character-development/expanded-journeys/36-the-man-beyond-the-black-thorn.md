@@ -479,3 +479,121 @@ Acceptance conditions:
 - The manuscript, literary profile, journey route, relationship documentation and tests all describe the same boundaries.
 
 The intended ending is deliberately open. Toğrul remains dangerous, volatile and absolutely loyal to Eldar. The expansion gives him more ordinary life, more difficult relationships and more responsibility for the effects of his conduct. It does not declare that his work is finished.
+
+
+## 13. The seven-axis behavioral model
+
+This model deepens the existing profile; it does not replace its numeric attributes or create a second personality system.
+
+| Axis | Binding foundation | Scene and gameplay expression |
+|---|---|---|
+| Attachment | Toğrul's directed personal loyalty to Eldar remains exactly 100/100. | He may fear separation or loss without fearing combat. His attachment can become intrusive when he treats physical proximity as the only form of protection. Eldar remains the sole source of inherent personal command authority. |
+| Dominance and cruelty | Sadism 96, cruelty 96, mercy 8; flat affect remains unchanged. | He can take genuine satisfaction in dominance and another person's fear. Do not turn this into a diagnosis, a harmless metaphor or righteous anger by default. The satisfaction may outlast the useful purpose and produce social or evidentiary damage. |
+| Discipline and restraint | Discipline 72 and restraint 24 coexist. | He can maintain equipment, learn a procedure and hold assigned ground while still wanting to continue after an opponent yields. His development is visible when he stops himself before Eldar intervenes, not when he acquires command. |
+| Threat assessment | Paranoia 48; fear reputation is a starting social condition, not mind control. | Separate observation, inference, rumour and corroboration. Proximity to Eldar is not proof of hostility. A forged order, frightened witness or incomplete dispatch creates uncertainty, not permission to invent facts. |
+| Physical feedback | No physical pain sensation; all physical consequences remain real. | He uses function, visible injury, blood loss, balance, grip, gait and other people's inspections as evidence. He cannot declare himself fit merely because he feels no pain. |
+| Status and identity | Ambition 0, leadership 18, command 0; household champion, not Banner member. | He values usefulness, equipment competence, family presence and chosen brotherhood. He does not need a throne, office, command promotion or a new military title. Unassigned time can be ordinary life rather than a failed quest. |
+| Selective attachment | Care is particular and does not imply universal mercy. | He may protect a person out of duty, loyalty, professional respect or a specific bond without becoming gentle toward everyone. Do not use a single rescue to erase his cruelty. |
+
+The critical distinctions are binding: fearlessness in combat is not freedom from attachment anxiety; lack of pain is not invulnerability; absolute loyalty to Eldar is not universal goodness; discipline is not the same as high restraint; and a frightening reputation is not proof that another person is guilty.
+
+## 14. The witness-shaped room — scene execution
+
+**Status:** Player-contingent scene guidance for the existing three-stage witness-consequence chain. This is not a completed pre-campaign memory and does not establish the courier's underlying allegation.
+
+The scene should begin after the courier has changed part of the account. Do not explain the entire psychology before the player sees the cost.
+
+> The courier had answered once already.
+>
+> Toğrul had not raised his voice. He had stepped closer to the table. The courier looked at his hands, then changed a detail that had been consistent in the first account.
+>
+> Toğrul noticed.
+>
+> He could demand the first answer. He could make the room quieter by making the courier more afraid. Neither action would tell him whether the first account was true.
+>
+> "Say it again," he said.
+>
+> The courier hesitated.
+>
+> Toğrul looked at the space between them and stepped back.
+>
+> He had not become gentle. He did not trust the courier. He understood that his presence was now interfering with the thing Eldar needed: an account that could be examined honestly.
+
+Use the vignette only where the player has chosen or witnessed the relevant pressure branch. It does not force Toğrul to select a particular option, restore the courier's trust, resolve the allegation or grant an automatic relationship improvement. Keep the courier unnamed unless an existing canon record identifies them.
+
+The important subtext is that Toğrul can dominate a room and still lose information. His satisfaction in fear can conflict with the House's need for reliable testimony. A step backward can be a correct operational choice without being a moral conversion.
+
+## 15. The unspoken debt and relationship boundaries
+
+| Person or group | What the relationship tests | Boundary that must survive |
+|---|---|---|
+| Eldar | Absolute attachment, candid correction and stewardship of a loyalty that cannot bargain. | Eldar must not treat Toğrul's obedience as unlimited permission to spend his life or judgement. |
+| Serella | Familiar sibling correction, archival precision and ordinary affection. | She is not his commander or substitute parent. |
+| Aliya | Protection without interference; the difference between physical access and civil authority. | Toğrul cannot decide who may petition Eldar or replace her independent stewardship. |
+| Kael | Chosen brotherhood, candid disagreement, shared work and the ability to leave a conversation unfinished. | Kael remains the assault commander; Toğrul is not his subordinate and does not acquire Banner command. |
+| Cedric | Respect for operational orders and force accounting. | Any delegation is narrow, explicit and made by Eldar; it does not transfer personal allegiance. |
+| Hadrik and Elowen | Craft and medical expertise that Toğrul cannot substitute with strength or self-assessment. | They can withhold unsafe equipment or require examination within their professional remit; they do not acquire general personal command. |
+| Garran and Odran | Household access, source protection and information custody. | Toğrul cannot become the household investigator or intelligence master. |
+| Darian | Age-appropriate unclehood, practical example and patience. | Darian remains thirteen at Campaign Day 1, a minor with no automatic military role or succession change. |
+| Household residents and witnesses | Fear, familiarity, candour, avoidance and persistent memory. | Their fear does not establish guilt or consent. An apology does not erase their first experience. |
+
+Respect, trust, fear, affection and resentment are distinct directed dimensions. A person can respect Toğrul's effectiveness and avoid being alone with him. A witness can accept a correction and still decline to speak in his presence. Do not let one relationship score stand in for all of these states.
+
+## 16. Material scarcity and physical counterplay
+
+Toğrul's body and weapons should change the cost of a scene, not exempt him from it.
+
+- **Armour:** custom fit, articulation, strap replacement, inspection and repair time. A damaged buckle or badly seated plate can restrict movement or expose a joint.
+- **Weapons:** balance, haft integrity, head fittings, grip, leverage and available space matter more than theatrical weight. A poleaxe or polehammer is a specialised implement, not a magic answer to every opponent.
+- **Transport:** saddle, stirrup, tack, mount condition and mounting access must suit his build. A horse is not an unlimited resource for carrying armour and a large rider.
+- **Architecture:** low lintels, narrow doors, cramped stairwells, tight turns and crowded interiors can restrict his reach or delay him.
+- **Terrain:** mud, scree, deep snow, wet timber, steep switchbacks and narrow bridges can make mass and footing liabilities.
+- **Recovery:** no pain warning means more reliance on inspection. Blood loss, tissue damage, shock, fatigue, infection and impaired movement continue to accumulate.
+- **Maintenance:** leather dries, metal corrodes, hafts split, straps stretch and food is consumed. His kit must be repaired by people with the right skill.
+
+Never invent a precise food ration, equipment price, travel speed or recovery duration merely to make a scene sound technical. Use values from the actual logistics and medical systems when available; otherwise describe the cost qualitatively.
+
+## 17. Adversarial scene and gameplay stress tests
+
+| Pressure | Required test | Valid consequence |
+|---|---|---|
+| Forged or ambiguous instruction | Can Toğrul authenticate Eldar's order without treating an impersonator as Eldar? | Verification costs time; an opportunity may be lost. |
+| Two simultaneous emergencies | Can he protect Eldar, hold a passage and extract wounded people at once? | He cannot occupy two places; another existing character must act or one objective suffers. |
+| Intimidated witness | Does the room preserve the first account, revised account, source and conditions separately? | Fear may reduce candour; no automatic finding of guilt. |
+| Constrained terrain | Does a narrow stair, unstable bridge or low chamber change the value of reach and mass? | Delay, withdrawal, equipment loss or a different route may be necessary. |
+| Injury without pain | Does combat availability check medical restrictions and functional condition? | The champion modifier is omitted; the underlying troop strength remains unchanged. |
+| Refusal to fight | Can Toğrul preserve a person or source when violence would destroy the objective? | The enemy may escape, information may remain incomplete or the mission may cost more time. |
+| Social defeat | Can people avoid him or withhold information even when he wins physically? | Trust and information access deteriorate without a duel or casualty. |
+| Eldar unavailable | Can Toğrul follow the existing task and evidence without inventing office or command? | He can hold, report, protect or wait within an assigned boundary; he cannot become a commander. |
+
+The correct outcome is not always a flawless victory. A fleeing opponent may escape while civilians reach safety. Toğrul may complete the task and still lose equipment or suffer an injury. A witness may remain guarded after the House follows the correct procedure. Costs must survive a successful objective.
+
+## 18. Runtime readiness contract
+
+The tactical attachment is an individual champion contribution, never extra manpower. The runtime accepts an optional `togrulReadiness` snapshot with these checks:
+
+- `present: true` — physically at the battle location.
+- `medicallyFit: true`, `medicalRestrictionActive: false`, and no positive `recoveryDaysRemaining`.
+- `equipped: true`, `weaponServiceable: true`, and `armourServiceable: true`.
+- `assigned: true` — assigned to this operation within the existing command boundary.
+
+If any check fails, Toğrul is omitted from the attachment, portrait callout and formation modifiers. The ordinary formation remains and the soldier count does not change. A missing snapshot assumes Toğrul is present only in the established Frostgate Pass attachment; other scenarios require explicit readiness.
+
+The main battle-opening path passes an explicit battle option or an existing campaign readiness record when available. Do not infer medical clearance from his lack of pain, readiness from loyalty, or assignment from proximity to Eldar.
+
+Additional regression coverage must verify absence, medical restriction, recovery time, unavailable weapon, unserviceable armour, reassignment, explicit availability elsewhere and unchanged manpower.
+
+## 19. Final authorial guardrails
+
+1. Do not soften Toğrul into a gentle giant or explain away sadism as trauma.
+2. Do not make every scene about violence, Eldar or Kael; ordinary work and private preferences count.
+3. Do not grant him leadership, diplomacy, independent command, Banner membership, political office or sovereignty.
+4. Do not make him invulnerable because pain is absent.
+5. Do not make fear mind control or interpret a frightened witness as guilty.
+6. Do not let one act of restraint erase earlier harm or restore trust automatically.
+7. Do not make Kael a duplicate of Toğrul or a new commander over him.
+8. Do not turn Darian into a field operative or adult combatant.
+9. Do not add an invented battle, sacrifice, casualty, exact date, settlement, office, troop pool or faction to support the character arc.
+10. Do not reveal information Toğrul has not witnessed or received through a credible route.
+
+The intended development is not redemption or completion. Toğrul remains dangerous, selectively attached, capable of cruelty and absolutely loyal to Eldar. The world becomes more credible because the costs of his presence, decisions, body and reputation persist.
