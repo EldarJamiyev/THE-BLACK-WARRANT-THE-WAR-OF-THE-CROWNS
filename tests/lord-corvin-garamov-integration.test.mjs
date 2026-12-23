@@ -135,6 +135,6 @@ test('Corvin literary journey and three-stage Rimegard political chain are playa
   assert.equal(sim.state.economy.treasurySM, treasuryBefore);
   assert.equal(JSON.stringify(sim.state.livingRealm.tradeRoutes), routesBefore);
   assert.equal(JSON.stringify(sim.state.politics.domainPermits || []), permitsBefore);
-  assert.ok(sim.state.chronicle.some(entry => /non-binding review/i.test(entry.text || entry.description || '')),
+  assert.ok(sim.state.chronicleLog.some(entry => /non-binding review/i.test(entry.text || entry.description || '')),
     'the final decision must survive in the Chronicle');
 });
