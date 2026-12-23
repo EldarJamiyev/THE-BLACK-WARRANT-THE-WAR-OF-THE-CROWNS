@@ -10,7 +10,7 @@ The four-stage sequence retained in the original profile register is a minimum s
 
 ## 1. Coverage and narrative standard
 
-The current runtime population is **139 characters: 127 canonical character records plus 12 regional leaders**. The literary profile and journey registries each contain **141 entries**, including Vane Garamov's and Evelyne Marcell's separate records. The current authoritative viewpoint register contains **27 completed files, 21 distinct viewpoint characters and 354,539 recorded words**. This is substantial coverage, not a claim that every NPC has a full viewpoint manuscript.
+The current runtime population is **139 characters: 127 canonical character records plus 12 regional leaders**. The literary profile and journey registries each contain **141 entries**, including Vane Garamov's and Evelyne Marcell's separate records. The current authoritative viewpoint register contains **27 completed files, 21 distinct viewpoint characters and 355,087 recorded words**. This is substantial coverage, not a claim that every NPC has a full viewpoint manuscript.
 
 The existing principal and major journeys remain in [Character Journey Expansion](./character-journey-expansion.md) and the linked [viewpoint chapters](./chapters/README.md). The 82 additional profile journeys below close the previous runtime-literary coverage gap. The current coverage tests check all 139 canonical and regional IDs against the literary profile registry; supplemental records remain separately identified.
 

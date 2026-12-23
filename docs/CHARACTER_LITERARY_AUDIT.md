@@ -371,7 +371,7 @@ The gameplay integration also changes the tactical named-champion attachment fro
 
 ## 24 December 2026 — Ensemble realism and Peak Six / wider-world gameplay integration
 
-The live population remains **139 cognitive characters** (127 canonical plus 12 regional leaders); the literary profile and journey registries contain **141 entries**, including the separate Vane Garamov and Evelyne Marcell records. The current authoritative chapter register is **27/27 completed files, 21 distinct viewpoint characters and 354,539 whitespace-delimited words**. Earlier population and chapter totals in this document are dated historical snapshots, not the current state.
+The live population remains **139 cognitive characters** (127 canonical plus 12 regional leaders); the literary profile and journey registries contain **141 entries**, including the separate Vane Garamov and Evelyne Marcell records. The current authoritative chapter register is **27/27 completed files, 21 distinct viewpoint characters and 355,087 whitespace-delimited words**. Earlier population and chapter totals in this document are dated historical snapshots, not the current state.
 
 The six Peak Six characters now have six additional third-person-limited, pre-campaign ordinary-life scenes in Volume XL, routed to their existing dossier journeys but kept out of live NPC memory, and six distinct three-stage campaign arcs (18 authored event stages and 54 choices) covering documentary integrity, bounded delegation, household mandate, contract/muster integrity, credit for work performed and lawful fosterage.
 

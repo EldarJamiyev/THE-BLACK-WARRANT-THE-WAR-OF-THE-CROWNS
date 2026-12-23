@@ -261,3 +261,8 @@ The cycle is authorial pre-campaign history, not an additional battle, office, s
 ## Supplemental Peak Six ordinary-life cycle — Volume XL
 
 [**XL — The Lives Between Oaths**](./40-the-lives-between-oaths.md) adds one new pre-campaign third-person-limited scene for each Peak Six character. Ilyan preserves two imperfect copies; Haldor keeps an ordinary morning and a self-directed accommodation; Rhela respects a household's withdrawal of mandate; Berric shares a meal before a muster and treats refusal as agency; Tavren's daily key and maintenance routine gives his work value beyond inheritance; Edran asks for the record without claiming the people who raised him. These are supplemental authorial scenes, not six full biographies, not campaign memories and not completed 10,001-word chapters. Each character's new three-stage live gameplay chain is integrated into the existing event engine.
+
+
+## Corvin Garamov — supplemental pre-campaign viewpoint (Volume XXXIX companion)
+
+[**The Measure of Access**](./39-the-measure-of-access.md) is a canon-bounded, third-person-limited supplemental scene for Lord Corvin Garamov. It deepens his political judgement and his unacknowledged personal debt to Eldar without disclosing the private crisis that caused the earlier sacrifice, assigning Corvin an age or lineage, or changing his established external status. The rejected ten-year verbal-truce proposal remains rejected; the scene creates no new campaign event, NPC memory, office, transit right or succession outcome. Corvin's journey and dossier route were already present in the runtime registry; this entry makes the literary index complete.

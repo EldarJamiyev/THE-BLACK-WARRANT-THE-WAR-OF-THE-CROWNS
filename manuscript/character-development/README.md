@@ -54,7 +54,7 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-**Current register as of 24 December 2026:** the authoritative [saved-file register](./chapters/README.md) contains **27/27 completed files**, **21 distinct viewpoint characters** and **354,539 whitespace-delimited words**. Older dated counts later in this document are historical snapshots; they do not override the current register. The 139-character cognitive population has 141 literature/journey entries, not 141 full biographies.
+**Current register as of 24 December 2026:** the authoritative [saved-file register](./chapters/README.md) contains **27/27 completed files**, **21 distinct viewpoint characters** and **355,087 whitespace-delimited words**. Older dated counts later in this document are historical snapshots; they do not override the current register. The 139-character cognitive population has 141 literature/journey entries, not 141 full biographies.
 
 The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **27 of 27 single-viewpoint chapter files at or above 10,001 words**, representing **21 distinct viewpoint characters**. The current register total is **354,539 whitespace-delimited words** across the 27 registered files.
 

@@ -859,12 +859,12 @@ function runCampaign(seed, policy) {
     assert.ok(campaignRecord.causalDomainChanges[domain] > 0,
       'The live choice transcript must show before/after changes in ' + domain + ' target state.');
   }
-  assert.equal(DILEMMA_EVENTS.length, 617, 'The authored event ecosystem must contain exactly 614 events.');
-  assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 1851,
-    'The authored event ecosystem must contain exactly 1,842 options.');
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 586);
-  assert.equal(AUTHORED_STORY_ARCS.length, 54);
-  assert.equal(STORY_ARC_CHAINS.length, 59);
+  assert.equal(DILEMMA_EVENTS.length, 650, 'The authored event ecosystem must contain the current 650-event deck.');
+  assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 1950,
+    'The authored event ecosystem must contain 1,950 choices.');
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 619);
+  assert.equal(AUTHORED_STORY_ARCS.length, 65);
+  assert.equal(STORY_ARC_CHAINS.length, 70);
   for (const chain of AUTHORED_STORY_ARCS) {
     for (let stage = 1; stage <= 3; stage++) {
       assert.ok(campaignRecord.arcStageOutcomes.has(chain.id + ':' + stage),
@@ -1055,7 +1055,7 @@ test('Phase 2.2B: multi-year causal balance, event stress, paired outcomes and v
   const controlledArcContrasts = runAuthoredArcChoiceContrasts(733173);
 
   assert.equal(controlledArcContrasts.length, AUTHORED_STORY_ARCS.length,
-    'All 54 authored arcs must receive controlled real-choice contrasts.');
+    'All 65 authored arcs must receive controlled real-choice contrasts.');
 
   for (const seed of SEEDS) {
     const paired = [];

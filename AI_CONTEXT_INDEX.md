@@ -32,6 +32,7 @@ For every task:
 - [docs/KAEL_DRAVEN_CANON_EXPANSION.md](./docs/KAEL_DRAVEN_CANON_EXPANSION.md) and [Chapter 25 — The Measure Before the Charge](./manuscript/character-development/chapters/25-kael-draven-the-measure-before-the-charge.md) — Kael's pre-Banner history, Three-Day Authorization, Founding Oath, private command ethics and conditional campaign hooks.
 - [manuscript/character-development/expanded-journeys/README.md](./manuscript/character-development/expanded-journeys/README.md) — current 139-character cognitive cast, 141 literary/journey entries, expanded story cycles through Volume XL and the remaining full-length viewpoint gaps.
 - [docs/CHARACTER_REALISM_AND_ENSEMBLE_CONSEQUENCE_CONTRACT.md](./docs/CHARACTER_REALISM_AND_ENSEMBLE_CONSEQUENCE_CONTRACT.md) — authoring/gameplay acceptance guidance for agency, material scarcity, causality, knowledge boundaries, seven-axis relationships and prose quality.
+- [Corvin Garamov — The Measure of Access](./manuscript/character-development/expanded-journeys/39-the-measure-of-access.md) — supplemental pre-campaign viewpoint; preserves the unresolved private crisis and Corvin's external status.
 - [adventure-USN2mtkSgpdm-story-cards-548.json](./adventure-USN2mtkSgpdm-story-cards-548.json) — extended Story Card source; inspect relevant records, not the entire JSON.
 - [WORLD_ATLAS_SEVEN_EMPIRES.md](./WORLD_ATLAS_SEVEN_EMPIRES.md) — political geography, realms, capitals, institutions and world reference.
 - [game/world-gazetteer.js](./game/world-gazetteer.js) — structured canonical location records.

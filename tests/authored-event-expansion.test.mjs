@@ -33,7 +33,7 @@ test('authored expansion contains 619 new entries and the complete 650-event dec
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
   assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 619);
   assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 65);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 162);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 195);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
