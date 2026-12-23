@@ -269,7 +269,7 @@ export function buildLegalAppendices(sevenElectors = [], surveySectors = []) {
       tag: 'Legal Appendix VI · Founding Jurisprudence',
       polityId: 'garamov_domain',
       summary: 'Reciprocal founding settlement sealed by Maelor Garamov, Ysara Venn of the Seven Hearths, and Lord Chancellor Odran Vaust.',
-      body: 'The First Garamov Compact established that hereditary stewardship of the Garamov Domain is inseparable from open courts, audited winter grain stores, and maintained mountain roads. Confirmed during the First Vacancy through the Dynastic Register without civil war, the precedent holds that bloodline supplies a claim, the Compact defines lawful boundaries, and High Court verification affirms continuity—a standard upheld when the Domain High Court confirmed Eldar Garamov’s succession at age twenty following Grand Duke Roderan’s death.',
+      body: 'The First Garamov Compact established that hereditary stewardship of the Garamov Domain is inseparable from open courts, audited winter grain stores, and maintained mountain roads. Confirmed during the First Vacancy through the Dynastic Register without civil war, the precedent holds that bloodline supplies a claim, the Compact defines lawful boundaries, and High Court verification affirms continuity—a standard applied during Eldar Garamov’s restoration: the communities and Seven Hearths gave him a public mandate as Provisional Warden at twenty, and the Second Garamov Compact formally recognised his Grand Dukedom at twenty-five.',
       metaPairs: [
         ['Founding Seals', 'House Garamov · Seven Hearths · Garam Crown'],
         ['Succession Ledger', 'Domain Dynastic Register & High Court Seal'],
