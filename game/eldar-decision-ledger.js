@@ -112,7 +112,7 @@ export function recordEldarDecision(state, { event, choice, day } = {}) {
     actorId: 'eldar_garamov',
     eventId: cleanText(event.id, 120),
     eventTitle: cleanText(event.title, 180),
-    domain: cleanText(event.authoredDomain || event.category || 'campaign', 48),
+    domain: cleanText(event.authoredDomain || event.domain || event.category || 'campaign', 48),
     arcId: cleanText(event.chainId || '', 100) || null,
     stage: Number.isInteger(event.stage) ? event.stage : null,
     location: cleanText(event.location || state.logistics?.playerParty?.locationId || 'blackthorne_keep', 100),
