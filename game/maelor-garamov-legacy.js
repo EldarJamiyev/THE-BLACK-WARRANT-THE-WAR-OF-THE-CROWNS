@@ -12,7 +12,6 @@ import { formatCanonicalNumber } from './i18n.js';
 
 const currentDay = state => Math.max(1, Math.floor(Number(state?.meta?.totalDaysElapsed || 0)) + 1);
 const values = object => Object.entries(object && typeof object === 'object' ? object : {});
-const clamp = (value, min, max) => Math.max(min, Math.min(max, Number(value) || 0));
 
 function makeChoice(id, label, effects) {
   return { id, label, effects, preview: formatChoiceEffectsPreview(effects) };
