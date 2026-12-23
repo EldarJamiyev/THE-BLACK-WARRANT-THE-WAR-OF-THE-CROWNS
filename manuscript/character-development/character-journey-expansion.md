@@ -249,9 +249,9 @@ A scene may establish a new fact only when the fact is source-compatible and the
 
 Treat Roderan as the practical education of sovereignty: maintenance, public obligation, measured authority and the difference between owning a title and performing a duty. His scenes should establish what Eldar actually observed, not turn Roderan into an infallible voice who predicts every later crisis.
 
-### Duchess Elira Garamov
+### Elira Garamov — The Keeper of the Field Names
 
-Elira's legacy is the human measure of law. Her lessons should connect records and petitions to the households that must live under decisions. Her illness and death remain within the fixed chronology; the Unanswered Call stays unresolved. Do not turn grief into unsupported poisoning or accusation.
+Elira's legacy is the human measure of law. Her lessons should connect records and petitions to the households that must live under decisions. Her captivity, fragmentary Field Names Ledger and death during a Bitterglass transfer at Eldar's age twenty-seven remain within the fixed chronology; the Unanswered Call stays unresolved. Do not invent final words, a transfer site, motives or unsupported accusations.
 
 ### Grandfather Vane
 
