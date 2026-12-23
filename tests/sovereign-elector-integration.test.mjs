@@ -7,6 +7,7 @@ import { SOVEREIGN_ELECTOR_TRACKS, getSovereignElectorLedger } from '../game/sov
 import { compactSnapshotObject, expandSnapshotObject } from '../game/save-compactor.js';
 import { renderRoyalCourtDashboardHTML } from '../game/ui/court-dashboard.js';
 import { getExpandedCharacterJourney } from '../game/character-journey-weave.js';
+import { formatChoiceEffectsPreview } from '../game/events-deck.js';
 
 const EXPECTED_ARCS = [
   ['rovan_northern_watch_and_levy','rovan_iii','sovereigns'],
@@ -44,6 +45,9 @@ test('all fifteen sovereign and Elector arcs have three staged choices attribute
         assert.deepEqual(Object.keys(delta?.counters || {}), [track.counters[stageIndex][0]], event.id);
         assert.equal(delta.counters[track.counters[stageIndex][0]], 1);
         assert.ok(choice.effects.personalConsequence, event.id + ' retains the witnessed personal-consequence path');
+        const preview = formatChoiceEffectsPreview(choice);
+        assert.match(preview, /Sovereign-office record|Elector-office record/, event.id + ' must disclose its attributed record in the choice preview');
+        assert.match(preview, /no vote or authority is changed/i, event.id + ' must distinguish the record from an automatic political outcome');
         assert.equal(choice.effects.personalConsequence.participants[0].npcId, characterId);
       }
     }
