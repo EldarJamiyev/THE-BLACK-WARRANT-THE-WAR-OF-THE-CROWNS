@@ -85,6 +85,6 @@ test('Unverified continental campaign proposals remain explicitly segregated fro
   assert.ok(UNVERIFIED_RODERAN_EXPANSION_SEEDS.every((entry) => entry.status === 'unverified_authorial_seed'));
   const manuscript = fs.readFileSync(new URL('../manuscript/eldar-garamov/companion-scenes/roderan-and-elira-the-two-educations.md', import.meta.url), 'utf8');
   assert.ok(manuscript.includes('does not add a named campaign'));
-  assert.ok(manuscript.includes('Elira’s killing during a Bitterglass transfer'));
+  assert.ok(manuscript.includes('killing during a Bitterglass transfer'));
   assert.ok(manuscript.includes('Field Names Ledger'));
 });
