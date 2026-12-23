@@ -62,7 +62,7 @@ A scene may establish a new fact only when the fact is source-compatible and the
 
 **Guardrails:** no independent command, sovereign office, political ambition, succession claim, Black Banner enrolment, Domain-security billet, extra troop strength, supernatural ability, invulnerability, unrecorded battle, invented casualty, exact birthday or unsupported cause of either parent's death. He is exceptional in his specialist physical and combat role, while Eldar remains the singular overall peak-human standard.
 
-**Completed manuscript:** [Toğrul Garamov — The Black Thorn](./chapters/19-togrul-garamov-the-black-thorn.md), 10,273 words. The separate reference biography remains a canon companion, not a substitute for the viewpoint chapter.
+**Completed manuscript:** [Toğrul Garamov — The Black Thorn](./chapters/19-togrul-garamov-the-black-thorn.md), 12,243 words. The separate reference biography remains a canon companion, not a substitute for the viewpoint chapter.
 
 ### Serella Garamov — The Keeper of the Register
 
