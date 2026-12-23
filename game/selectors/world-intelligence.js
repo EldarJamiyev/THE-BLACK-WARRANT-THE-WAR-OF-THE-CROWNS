@@ -35,6 +35,7 @@ import { DEEP_REACH_MAP_LOCATION, KORVIN_VARGA_CHARACTER } from '../deep-reach.j
 import { EVELYNE_MARCELL_STORYCARD_ONLY } from '../blackthorne-court-cast.js';
 import { buildLocalAuthorityCharacter } from '../npc-brain.js';
 import { getCharacterLiteraryProfile } from '../character-literary-canon.js';
+import { getGaramovParentalLegacy } from '../garamov-parental-legacy.js';
 import { ROUTE_EDGES } from '../province-graph.js';
 import { getDefaultExpandedWorld } from '../world-expansion.js';
 import {
@@ -1159,6 +1160,28 @@ export function selectMilitarySituation(sim) {
  */
 export function selectCharacterDossier(sim, characterId) {
   return memoize(sim, 'characterDossier', String(characterId || ''), () => {
+    const parentalLegacy = getGaramovParentalLegacy(characterId);
+    if (parentalLegacy) {
+      const polity = POLITY_BY_ID.get('garamov_domain') || null;
+      return {
+        available: true,
+        historicalOnly: true,
+        id: parentalLegacy.id,
+        name: parentalLegacy.name,
+        title: parentalLegacy.title,
+        role: parentalLegacy.roleLabel,
+        polityId: 'garamov_domain',
+        polityName: polity?.name || 'Garamov Domain',
+        polityColor: polity?.color || '#d4b36e',
+        locationId: null,
+        locationName: 'Historical Family Archive',
+        character: { id: parentalLegacy.id, name: parentalLegacy.name, aliases: [], historicalOnly: true },
+        summary: parentalLegacy.summary,
+        literaryProfile: getCharacterLiteraryProfile(parentalLegacy.id),
+        legacyProfile: parentalLegacy,
+        matchedCards: []
+      };
+    }
     const s = sim?.state;
     const character = characterId === 'vane_garamov'
       ? {
