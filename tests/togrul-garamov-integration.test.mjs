@@ -16,7 +16,7 @@ import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js
 import { CHRONICLE_DRAMATIS_PERSONAE } from '../game/chronicle-book.js';
 import { renderChronicleBookModalHTML } from '../game/ui-book-reader.js';
 import { esc } from '../game/ui-chrome.js';
-import { TacticalBattleEngine } from '../game/tactical-battle.js';
+import { TacticalBattleEngine, resolveTogrulBattlePresence } from '../game/tactical-battle.js';
 import { evaluateProposedAIActions, resolveActorAuthority } from '../game/ai-action-validator.js';
 import { RoleplayEngine } from '../game/roleplay-engine.js';
 import { configureGeminiBridge, buildCognitivePromptPacket, synthesizeOfflineDialogue } from '../game/gemini-bridge.js';
@@ -135,6 +135,18 @@ test('Toğrul loyalty survives NPC memory reset and negative adjustment', () => 
   assert.equal(getDirectedRelationship(sim.state, TOGRUL_GARAMOV_ID, 'eldar_garamov').loyalty, 100);
 });
 
+test('Toğrul battlefield presence follows location, availability and movement instead of being assumed', () => {
+  const availableAtParty = { locationId: 'blackthorne_keep', availability: 'available', travelStatus: 'stationary' };
+  assert.equal(resolveTogrulBattlePresence({ life: availableAtParty, partyLocationId: 'blackthorne_keep' }), true);
+  assert.equal(resolveTogrulBattlePresence({ life: availableAtParty, partyLocationId: 'greybridge' }), false);
+  assert.equal(resolveTogrulBattlePresence({ life: availableAtParty, partyLocationId: 'blackthorne_keep', partyInTransit: true }), false);
+  assert.equal(resolveTogrulBattlePresence({ life: { ...availableAtParty, travelStatus: 'travelling' }, partyLocationId: 'blackthorne_keep' }), false);
+  assert.equal(resolveTogrulBattlePresence({ life: { ...availableAtParty, availability: 'medical_recovery' }, partyLocationId: 'blackthorne_keep' }), false);
+  assert.equal(resolveTogrulBattlePresence({ life: null, partyLocationId: 'blackthorne_keep' }), false);
+  assert.equal(resolveTogrulBattlePresence({ life: null, partyLocationId: 'greybridge', explicitlyPresent: true }), true);
+  assert.equal(resolveTogrulBattlePresence({ life: availableAtParty, partyLocationId: 'blackthorne_keep', explicitlyPresent: false }), false);
+});
+
 test('Toğrul is a real assault-formation attachment without adding manpower, and his image is loaded for battle rendering', () => {
   const previousImage = globalThis.Image;
   class ImageStub {
@@ -149,7 +161,7 @@ test('Toğrul is a real assault-formation attachment without adding manpower, an
   }
   globalThis.Image = ImageStub;
   try {
-    const engine = new TacticalBattleEngine({ scenarioId: 'frostgate_pass', playerStrength: 420 });
+    const engine = new TacticalBattleEngine({ scenarioId: 'frostgate_pass', playerStrength: 420, togrulPresent: true });
     const championUnit = engine.units.find(unit => unit.namedChampionId === TOGRUL_GARAMOV_ID);
     assert.ok(championUnit);
     assert.equal(championUnit.id, 'p_2');
@@ -167,6 +179,19 @@ test('Toğrul is a real assault-formation attachment without adding manpower, an
     if (previousImage === undefined) delete globalThis.Image;
     else globalThis.Image = previousImage;
   }
+});
+
+test('an absent Toğrul grants no named-champion bonus and adds no manpower', () => {
+  const engine = new TacticalBattleEngine({ scenarioId: 'frostgate_pass', playerStrength: 420, togrulPresent: false });
+  const breach = engine.units.find(unit => unit.id === 'p_2');
+  assert.ok(breach);
+  assert.equal(engine.togrulPresent, false);
+  assert.equal(breach.namedChampionId, undefined);
+  assert.equal(breach.namedChampionRosterExcluded, undefined);
+  assert.equal(breach.namedChampionContribution, null);
+  assert.equal(breach.name, '2nd Nightfall Breach');
+  assert.equal(engine.units.filter(unit => unit.side === 'player').reduce((sum, unit) => sum + unit.men, 0), 420);
+  assert.equal(engine.togrulChampionPortrait, null);
 });
 
 test('Book source and canon archive expose the same official portrait and consistent registry checks', () => {
