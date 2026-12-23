@@ -448,14 +448,20 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
   const primaryBioSummary = dossier.storySections?.biography?.summary
     || dossier.summary
     || 'No extended biographical entry is archived for this figure yet.';
+  const personalityMeasures = Object.entries(dossier.character?.personality || {})
+    .filter(([, value]) => Number.isFinite(Number(value)))
+    .map(([key, value]) => `${formatDossierFieldLabel(key)} ${Math.round(Number(value))}/100`)
+    .join(' · ');
   const personalitySnapshot = [
     ...(dossier.literaryProfile?.centralTensions || []).slice(0, 2),
     ...(dossier.literaryProfile?.independentAims || []).slice(0, 1),
     ...(dossier.literaryProfile?.dialogueRules || []).slice(0, 1)
   ].filter(value => typeof value === 'string' && value.trim()).join(' ')
-    || dossier.literaryProfile?.narrativeFunction
-    || dossier.character?.publicStance
-    || '';
+    || [
+      dossier.literaryProfile?.narrativeFunction,
+      dossier.character?.publicStance,
+      personalityMeasures ? `Recorded temperament measures: ${personalityMeasures}.` : ''
+    ].filter(value => typeof value === 'string' && value.trim()).join(' ');
 
   const prestigeText = isEldar
     ? 'Peak-Human Standard (100/100)'
