@@ -27,7 +27,7 @@ const EXPECTED_DOMAIN_COUNTS = Object.freeze({
   personal: 65
 });
 
-test('authored expansion contains exactly 583 new entries and the complete 611-event deck', () => {
+test('authored expansion contains exactly 583 new entries and the complete 614-event deck', () => {
   assert.equal(AUTHORED_EVENT_EXPANSION.length, 583);
   assert.equal(DILEMMA_EVENTS.length, 614);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
@@ -320,7 +320,7 @@ test('all 583 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 614, 'consequence profiles must not change the 611-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 614, 'consequence profiles must not change the 614-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
