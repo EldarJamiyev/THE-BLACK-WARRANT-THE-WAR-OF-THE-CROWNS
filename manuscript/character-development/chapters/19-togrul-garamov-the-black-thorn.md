@@ -951,6 +951,85 @@ During a later practice bout, Kael saw Toğrul shift away from the healing thigh
 
 The brotherhood had no ceremony. It was not formed by one duel, one rescue or a promise made before witnesses. By the time the campaign opened, each knew what the other would do when the task demanded it. Kael could needle him without expecting a smile. Toğrul could answer with silence without being mistaken for distance. They called each other brothers by choice. That was enough.
 
+
+## XXVII. The silence he preferred
+
+**Chronology:** An ordinary household day before Campaign Day 1; exact date unassigned. No new named character, office, injury, accusation or institutional finding is established.
+
+The passage was wide enough for two people if neither insisted on the middle.
+
+Toğrul stood there with his polehammer resting against the wall. A household worker approached carrying a folded length of cloth and a narrow wooden case. The worker slowed when he saw Toğrul. There was room to pass on the left.
+
+The worker did not take it.
+
+"Do you need something?" Toğrul asked.
+
+"Only to get through."
+
+"Then go."
+
+The worker looked at the space beside him, then at Toğrul's hands. He waited.
+
+Toğrul understood. He could have moved at once. Instead he remained where he was. The pause was deliberate. The worker shifted the case against his chest and lowered his eyes.
+
+Toğrul liked the silence.
+
+It was not the silence of agreement, respect or trust. He knew the difference. This was the quiet of a person deciding how much difficulty a simple request might create. Toğrul enjoyed knowing that his presence had made the decision for him. No threat had been spoken. No weapon had been lifted. He had only withheld a step.
+
+"Move," the worker said at last. The words were careful, almost apologetic.
+
+Toğrul moved.
+
+The worker passed without looking at him. The cloth brushed the edge of the case. He held both more tightly than the passage required.
+
+Toğrul watched him go. He did not feel remorse. He had wanted the man to wait, and the man had waited. The satisfaction was small, immediate and real.
+
+Later, Eldar asked why a household delivery had been delayed. The answer had reached him as a practical matter, not a complaint. The worker had taken another passage rather than pass Toğrul again. No rule had been broken. No report accused the champion of an offence. There was only a longer route and a person who had decided that avoiding him was easier.
+
+"Did you block the passage?" Eldar asked.
+
+"I stood there."
+
+"Was there room?"
+
+"Yes."
+
+"Then why did he wait?"
+
+Toğrul looked at the table. "He did not want to pass me."
+
+"Did you give him a reason?"
+
+"I did not touch him."
+
+"That was not my question."
+
+Toğrul could have said that the worker had been nervous before he arrived. He could have said that people moved aside for him every day. He could have called it caution, courtesy or the ordinary order of a household. None of those answers changed what he had done.
+
+"I wanted him to wait," he said.
+
+Eldar did not answer immediately. He did not accuse Toğrul of an injury that had not occurred or turn the delay into a crime. He asked whether the worker had been carrying something that required both hands.
+
+"Yes."
+
+"Then you made an ordinary task harder because you wanted to feel him hesitate."
+
+Toğrul did not deny it.
+
+"Do not call that protection," Eldar said. "And do not tell me it was useful."
+
+The correction irritated him. It also left little room for argument. He had protected no one. The passage had been clear; the worker had needed to use it; Toğrul had made the man pay for being near him.
+
+He did not promise that he would never enjoy the same feeling again. That would have been a lie. The pleasure had not disappeared because Eldar named it.
+
+When Toğrul returned to the passage, he left the middle clear. The worker did not thank him. On the next crossing, he still waited until Toğrul had moved away before proceeding.
+
+Toğrul noticed.
+
+The space was clear. The trust was not restored.
+
+He had not become gentle, and the household had not mistaken one corrected action for a changed character. He would have to decide what to do the next time he wanted someone to lower their eyes. For now, he understood one cost that fear could impose without leaving a bruise: a person might finish the work and still choose not to come near him again.
+
 ## Supplemental second expansion
 
 The dedicated companion [The Man Beyond the Black Thorn](../expanded-journeys/36-the-man-beyond-the-black-thorn.md) extends Toğrul's ordinary family life, the consequences of intimidation, independent fieldcraft, Hadrik's workshop, player-contingent Darian scenes and the non-combat dimension of his chosen brotherhood with Kael. Its campaign opportunities are not pre-existing memories; the existing six sacrifices and chronology remain governed by the shared-history register.
