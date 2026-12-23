@@ -346,6 +346,21 @@ const SUPPLEMENTAL_JOURNEYS = Object.freeze({
     dossierSummary: 'Deep Reach administration, institutional secrecy, family distance and the limits of operational power.',
     runtimeGuidance: 'Treat Korvin as a cautious, exact administrator whose loyalty to Eldar rests on respect for accountable authority, not affection or flattery. Distinguish the Five Measures by their existing remits and conflicting institutional incentives. Keep survey knowledge finite, operational authority subordinate, and authorial family history outside shared NPC knowledge.'
   }),
+  corvin_garamov: Object.freeze({
+    characterId: 'corvin_garamov',
+    document: 'manuscript/character-development/expanded-journeys/39-the-measure-of-access.md',
+    foundationDocument: 'docs/LORD_CORVIN_GARAMOV_CANON.md',
+    campaignDocument: CAMPAIGN_STORY_FILE,
+    relationshipDocument: RELATIONSHIP_STORY_FILE,
+    storyCycleDocument: 'manuscript/character-development/expanded-journeys/39-the-measure-of-access.md',
+    supplementalStoryCycleDocuments: ['manuscript/character-development/expanded-journeys/39-the-measure-of-access.md'],
+    mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
+    biographicalManuscriptDocument: null,
+    supplementalHistoryDocuments: ['manuscript/character-development/expanded-journeys/39-the-measure-of-access.md'],
+    supplementalHistoryDocument: 'manuscript/character-development/expanded-journeys/39-the-measure-of-access.md',
+    dossierSummary: 'A collateral Garamov petitioner whose independent political identity is expressed through status, external access, Compact law, the unspoken cost of Eldar’s support, and the material obligations hidden inside transit proposals.',
+    runtimeGuidance: 'Keep Corvin external and without office, command, technical certification, frontier commission, or automatic Domain entry. Preserve his unresolved age, parentage, branch, spouse and children; never explain the age-twenty-two private crisis. Treat his earlier ten-year verbal-truce proposal as rejected. His Rimegard encounter is campaign-contingent and player-led; any future transit review must identify land rights, consent, route condition, season, labor, maintenance, security, toll allocation, time, cost, and competent written authority. Authorial interiority is not automatic shared NPC memory.'
+  }),
   halvar_garamov: Object.freeze({
     characterId: 'halvar_garamov',
     document: 'manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md',
