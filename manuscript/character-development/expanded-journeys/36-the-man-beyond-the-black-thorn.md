@@ -458,6 +458,48 @@ Relationship values are directed and evidence-driven. Respect, trust, fear, affe
 9. New campaign memories arise only from events the participant actually witnessed or was reliably told about.
 10. No scene adds a new named staff office, troop formation, resource pool, mapped settlement or independent faction.
 
+
+## 13. The silence he preferred — narrative and gameplay synchronization
+
+The new Chapter 19 scene **The Silence He Preferred** establishes a pre-campaign household example of Toğrul enjoying another person's hesitation. It adds no named NPC, office, accusation, injury, resource change or formal disciplinary finding. The worker's later avoidance is the consequence: a clear passage does not mean restored trust. This is not a redemption scene and must not be copied into a campaign NPC memory as though the player witnessed it.
+
+### Seven-axis authoring matrix
+
+| Axis | Stable truth | Required story/game expression |
+|---|---|---|
+| Attachment | Toğrul → Eldar loyalty remains 100/100. | Absolute attachment may create intrusive protection, but never mindlessness or universal obedience to other people. |
+| Dominance | Cruelty and sadism remain genuinely high. | Some intimidation is deliberate and satisfying to him; do not excuse it as justice or tactical necessity. |
+| Restraint | He can obey Eldar while still struggling with impulse. | Distinguish following an authenticated order from developing independent restraint. |
+| Threat perception | He is vigilant but not omniscient. | Separate observation, inference, rumour and verified evidence. |
+| Physical feedback | No physical pain sensation. | Blood loss, shock, reduced movement, infection, fatigue and medical restrictions remain authoritative. |
+| Status | No office, command or sovereignty ambition. | He can contribute as a named individual without receiving a rank, company or political remit. |
+| Moral scope | Selective loyalty and low mercy remain real. | A mission-driven act of restraint does not establish universal compassion or permanent reform. |
+
+### Battlefield presence and conditional champion contribution
+
+The named-champion attachment in the tactical engine is available only when the live Living Realm record places Toğrul at the player party's current location, he is not travelling or marked unavailable, and the party itself is not already in transit. A scripted battle may explicitly establish his presence or absence with a boolean togrulPresent override. An absent, travelling, recovering or remote Toğrul is not silently inserted into the formation.
+
+When present, retain the existing specialist contribution (+8% attack, +4% defence, +4 morale) and exact portrait. When absent, the existing infantry division remains with its normal baseline values, no named-champion identifier, no portrait and no contribution modifier. In both cases, player manpower is unchanged: Toğrul is an individual attachment, never an additional soldier or a new Black Banner billet.
+
+This availability check is not a new injury system. It consumes the existing livingRealm.characterLives.togrul_garamov location, travel and availability fields. Do not invent a wound flag or manufacture a medical recovery state merely to make the check pass.
+
+### Existing campaign arcs — retain, do not duplicate
+
+1. **The Black Thorn and the Order to Stop** remains the original three-stage training and authority-boundary chain. Its yield-and-stop rule, Cedric's bounded safety coordination and Toğrul's selected training arrangement remain intact.
+2. **The Witness Who Changed His Answer** remains the three-stage testimony-consequence chain. Fear is not proof; preserve the original account and changed account, verify through the appropriate offices, and let the witness's concern persist.
+3. **Darian's Pack** remains player-contingent. It is practical cold-weather preparation, not combat recruitment or a prewritten memory.
+4. **The Toğrul–Kael register** remains authoritative for the first meeting, shared operations, chronology and six sacrifices. Do not create substitute battles or extra sacrifices.
+
+### Acceptance tests
+
+- Toğrul receives his formation attachment only when live location and availability permit it, unless a scripted scenario explicitly overrides presence.
+- Travel, remote location, medical unavailability or explicit absence suppresses his named-champion contribution and portrait.
+- Presence or absence never changes the 420-person test force or any canonical Banner/security roster.
+- Toğrul's directed loyalty to Eldar remains exactly 100/100 after every authored branch and memory reset.
+- Existing three-stage chains, branch flags, story-card totals, six shared-history sacrifices, age anchors and casualty figures remain unchanged.
+- No future campaign opportunity becomes a pre-campaign memory without an actual trigger, participant and evidence path.
+- The story keeps Toğrul dangerous, selectively attached and accountable; a single good decision never erases cruelty or another person's memory.
+
 ## 12. Runtime integration and acceptance conditions
 
 The new companion is routed through `game/character-journey-weave.js` as a supplemental story and history document for `togrul_garamov`. The literary profile exposes its expanded scene guidance to dialogue generation without turning authorial future branches into NPC memories.
