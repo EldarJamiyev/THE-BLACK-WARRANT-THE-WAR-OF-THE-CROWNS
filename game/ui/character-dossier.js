@@ -630,11 +630,11 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                       <div class="sd-standing-kv"><span>Alignment:</span> <strong>${esc(alignmentText)}</strong></div>
                       <div class="sd-bio-actions">
                         <button type="button" class="sd-parchment-btn" data-action="dossier-tab" data-tab="chronicle">Read the Complete Manuscript Archive (${manuscriptSources.length}) →</button>
-                        <button type="button" class="sd-parchment-btn" data-action="dossier-toggle-narrative" aria-expanded="false">Expand Full Narrative ▾</button>
+                        <button type="button" class="sd-parchment-btn" data-action="dossier-toggle-narrative" aria-expanded="true">Collapse Full Narrative ▴</button>
                       </div>
                     </div>
                   </div>
-                  <div id="sdExpandedNarrativeHost" class="sd-expanded-narrative-host" hidden="until-found">
+                  <div id="sdExpandedNarrativeHost" class="sd-expanded-narrative-host">
                     ${renderDossierLiteraryExpansion(dossier.literaryProfile)}
                     ${renderDossierBiographicalRecord(dossier.biography, dossier.lifeChronology)}
                     <div class="sd-expanded-traits">
