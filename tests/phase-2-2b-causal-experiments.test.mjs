@@ -218,9 +218,9 @@ function runControlledPairExperiment({
 }
 
 test('Phase 2.2B Gate A: Event library verified (614/1842/54), save schema v4, and Eldar Garamov peak-human canon', () => {
-  assert.equal(DILEMMA_EVENTS.length, 614, 'Deck must contain all 611 authored and legacy events');
+  assert.equal(DILEMMA_EVENTS.length, 614, 'Deck must contain all 614 authored and legacy events');
   const totalChoices = DILEMMA_EVENTS.reduce((sum, e) => sum + (e.choices?.length || 0), 0);
-  assert.equal(totalChoices, 1842, 'Deck must contain all 1,833 choices');
+  assert.equal(totalChoices, 1842, 'Deck must contain all 1,842 choices');
   assert.equal(AUTHORED_STORY_ARCS.length, 54, "Authored story arcs must include both of Toğrul's three-stage journeys");
   for (const arc of AUTHORED_STORY_ARCS) {
     assert.equal(arc.stages.length, 3, `Arc ${arc.id} must have 3 ordered stages`);
@@ -558,7 +558,7 @@ test('Phase 2.2B Section 6: Exhaustive audit of all 29 ordered 3-stage story arc
   const legacyChains = STORY_ARC_CHAINS.filter(c => !authoredIds.has(c.id));
   assert.equal(STORY_ARC_CHAINS.length, 58, 'STORY_ARC_CHAINS must reconcile to exactly 58 three-stage chains (4 legacy + 54 authored)');
   assert.equal(legacyChains.length, 4, 'Exactly 4 legacy 3-stage chains must accompany the 54 authored story arcs');
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 586, 'Live registry must confirm exactly 583 authored expansions');
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 586, 'Live registry must confirm exactly 586 authored expansions');
 
   const legacyChainAuditRecords = [];
   for (const chain of legacyChains) {
