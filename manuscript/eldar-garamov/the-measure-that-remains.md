@@ -8,27 +8,17 @@
 
 The first thing Eldar noticed was the grain dust on the clerk's cuff.
 
-It had caught in the dark wool where the sleeve had brushed the storehouse ledger. A pale line crossed the fabric, narrow as a knife mark. The clerk stood waiting beside the map table, careful not to place the folded sheet over the wax seals already arranged there.
+It had caught in the dark wool where the sleeve had brushed the reserve book. A pale line crossed the fabric, narrow as a knife mark. The clerk stood beside the map table with the ordinary morning returns, careful not to lay them across the wax seals already arranged there.
 
-Eldar let him finish.
+Eldar read the reserve total first. The recorded winter grain stood at 1,900 tonnes. He checked the column against its headings, then against the previous entry. Nothing in the page suggested that the figure had changed. He did not treat the recorded total as proof that every sack had been inspected that morning, or that every household could be supplied without transport, labour and time.
 
-The report was ordinary: a copied storehouse figure, a receiving mark, and a note that the two entries had not been reconciled in the same hand. It did not establish theft. It did not establish shortage. It did not establish that the person who had written the first figure had ever seen the second quantity. The paper proved that two records differed.
+"How much of this is a recorded store, and how much is already promised elsewhere?" he asked.
 
-"Who weighed the load?" Eldar asked.
+The clerk separated the entries. "The reserve is recorded here, my lord. The obligations are listed in the adjoining schedule."
 
-"The receiving clerk, my lord."
+"Keep them distinct in the next return. A store is not the same thing as an uncommitted store."
 
-"Who saw the first measurement?"
-
-"The carrier, and the storehouse assistant."
-
-"Are both statements in this packet?"
-
-"No, my lord. Only the receiving mark."
-
-Eldar turned the page back toward him. "Then this is a discrepancy, not a finding. Ask for the original tally and the carrier's account. Keep the two figures separate until someone can show how they were made."
-
-The clerk took the paper. He had expected an order, perhaps a reprimand. Instead he had a narrower task, one that could be completed without inventing a culprit. His shoulders lowered a fraction.
+The clerk nodded and carried the pages to the side table. No shortage had been declared. No person had been accused. The day's work was the familiar work of making sure that a number did not claim more than the record could support.
 
 When the door closed, the room returned to its quieter sounds: the faint pull of draught beneath the window, the scrape of a chair leg in the adjoining chamber, the slow settling of the brazier.
 
@@ -72,27 +62,23 @@ There was no speech about trust. She returned the folio to its cover; he moved t
 
 ### The firstborn's exactness
 
-Serella arrived with the Dynastic Register wrapped in its protective cloth. She set it down away from the open grain book and waited until the clerk had been replaced by a household attendant.
+Serella arrived with the Dynastic Register wrapped in its protective cloth. She set it down away from the open grain book and opened it to the family genealogy.
 
-"I have one question about the copy," she said. "Not about the original."
+"The line from Maelor's generation to Vane is still unproven," she said. "The family name survived. The First Compact survived in the record. Neither fact supplies the missing generations."
 
-Eldar gave her his attention.
+"Then the Register must preserve the gap."
 
-"The copy preserves the words. It does not preserve the hand that made the correction. I can record that the copy differs. I cannot say when the difference entered the chain."
+"It will frustrate those who want a continuous line."
 
-"Then record exactly that."
+"That is not a reason to invent one."
 
-"It will disappoint the person who wants an answer today."
+Serella rested one finger beside the unfinished entry. She was the firstborn and the established House heir; the register was part of her responsibility, not a prop in her brother's story. She could preserve the family's memory without turning memory into authenticated descent. Eldar gave her no order about what she must conclude. The evidence boundary was already clear.
 
-"It may disappoint someone tomorrow as well."
+"I will record what is established, and mark what remains open," she said.
 
-Serella's voice held no satisfaction in the difficulty. The register was not a weapon to be used against relatives, nor a family relic to be softened whenever the truth was unwelcome. It was a record. Eldar understood the distinction because the same discipline had shaped his own decisions: affection could explain why a person wanted a particular answer; it could not make the evidence support it.
+"That is the whole duty."
 
-"Do not make the record more certain than the source," he said.
-
-"I will not."
-
-She gathered the cloth around the book. The exchange was finished. Neither sibling needed to name the years behind the habit.
+She closed the book. Neither sibling needed to name the years behind the habit.
 
 ### The finite brotherhood
 
@@ -114,7 +100,7 @@ No one proposed moving Toğrul into the Banner's command structure. His role rem
 
 The brazier had burned lower. Somewhere below, a stable door closed and a horse stamped against the stone. The familiar noise brought no omen with it. It was simply a stable beginning the day.
 
-A clerk entered to report that the southern approach had not yet delivered a physical dispatch for the sovereign. The statement was brief. It contained no authenticated account of King Aldric III's death, no verified testament, no summons from the Electors and no decision by the Great Gathering.
+A clerk entered to report that no physical dispatch had yet reached Blackthorne Keep for the sovereign. The statement was brief. It contained no authenticated account of King Aldric III's death, no verified testament, no summons from the Electors and no decision by the Great Gathering.
 
 Eldar acknowledged the report.
 
