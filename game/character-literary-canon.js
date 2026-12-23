@@ -3,6 +3,7 @@
  * Development guidance is not a source of new historical events.
  */
 import { getExpandedCharacterJourney } from './character-journey-weave.js';
+import { getGaramovParentalLegacy } from './garamov-parental-legacy.js';
 import { GARAMOV_FOUR_LITERARY_PROFILES } from './garamov-four-character-canon.js';
 import { BLACKTHORNE_HOUSEHOLD_LITERARY_PROFILES } from './blackthorne-household-canon.js';
 import { BLACKTHORNE_COURT_LITERARY_PROFILES } from './blackthorne-court-cast.js';
@@ -5331,10 +5332,12 @@ export const CHARACTER_LITERARY_PROFILE_IDS = Object.freeze(Object.keys(CHARACTE
 
 export function getCharacterLiteraryProfile(characterId) {
   const id = String(characterId || '');
-  const p = CHARACTER_LITERARY_PROFILES[id] || SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES[id];
+  const parentalLegacy = getGaramovParentalLegacy(id);
+  const p = CHARACTER_LITERARY_PROFILES[id] || SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES[id] || parentalLegacy;
   if (!p) return null;
   return {
     ...Object.fromEntries(Object.entries(p).map(([key,value]) => [key, Array.isArray(value) ? [...value] : value])),
+    narrativeFunction: p.narrativeFunction || parentalLegacy?.summary || p.summary || '',
     expandedJourney: getExpandedCharacterJourney(id)
   };
 }
