@@ -896,7 +896,7 @@ A practice weapon had been left beside the rack. He recognised it as one used du
 
 The workshop had its own order. A repair made by an unqualified hand could conceal a weakness rather than correct it. He carried the weapon to the inspection place, set it with the damaged section facing upward and wrote what he had observed. The note was short: grip loose, lower binding lifted, inspect before issue. He did not claim to know how the repair should be made.
 
-He did not attempt to repair it himself. He wrote a short note describing what he had seen and returned to the yard.
+He did not attempt to repair it himself. He left the note with the weapon and returned to the yard.
 
 The act felt too small to matter. It did not involve his body or a difficult opponent. No one would tell a story about it. A person would find the weapon where it belonged and know not to take it into the yard until it had been inspected. That was the whole result.
 
