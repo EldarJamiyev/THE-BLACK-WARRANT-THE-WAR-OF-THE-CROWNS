@@ -9,7 +9,7 @@ A chapter is registered as complete only when its current file exists on main, e
 | Character / viewpoint | Controlling viewpoint | Saved words | Status |
 |---|---|---:|---|
 | [01 — Aliya Jamiyeva](./01-aliya-the-rose-against-the-black-stone.md) | Aliya Jamiyeva | 10,029 | complete |
-| [02 — Serella Garamov](./02-serella-the-keeper-of-the-register.md) | Serella Garamov | 14,615 | complete |
+| [02 — Serella Garamov](./02-serella-the-keeper-of-the-register.md) | Serella Garamov | 14,620 | complete |
 | [03 — Eldar Garamov — The Weight of the Black Stone](./03-eldar-the-weight-of-the-black-stone.md) | Eldar Garamov | 16,603 | complete |
 | [04A — Cassian Garamov — The Price of a Secret](./04-cassian-the-price-of-a-secret.md) | Cassian Garamov | 15,724 | complete |
 | [04B — Eldar Garamov — The Measure of What Remains](./04-eldar-the-measure-of-what-remains.md) | Eldar Garamov | 11,433 | complete |
