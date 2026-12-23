@@ -28,17 +28,38 @@ Maelor’s central contradiction is that a man who opposed arbitrary power had t
 His proposed flaw is over-reliance on accurate measurement and written obligation as protection against manipulation. He learns that records do not enforce themselves; people control evidence, interpretation, access and remedy.
 
 Seven behavioral axes guide scene design:
-- justice over revenge;
-- control versus uncertainty;
-- trust versus suspicion;
-- pride versus humility;
-- courage versus fear;
-- compassion versus severity;
-- patience versus urgency.
+- **Justice over revenge:** resist collective punishment even when personal injury makes vengeance emotionally understandable.
+- **Control versus uncertainty:** rely on records while admitting that delayed reports, damaged documents and missing testimony are not certainty.
+- **Trust versus suspicion:** value demonstrated competence and permit disagreement; do not make every ally a concealed traitor.
+- **Pride versus humility:** accept responsibility without claiming to embody the whole movement.
+- **Courage versus fear:** distinguish necessary risk from a wasteful refusal to retreat.
+- **Compassion versus severity:** protect households while acknowledging that scarcity forces painful priorities.
+- **Patience versus urgency:** understand both the cost of premature resistance and the cost of waiting.
 
-His voice is practical, economical and observant. He asks who recorded an obligation, who bears its cost, which authority can enforce it, and what happens when a road closes. Do not give him modern political vocabulary or speeches that explain every theme.
+### Unspoken debt and status ledger
+- **Labourers:** Maelor owes them protection and a real voice in the settlement; they do not owe him permanent obedience.
+- **Valley households:** their carts, food, animals, shelter and labour are finite contributions, not an inexhaustible resource.
+- **Ysara Venn:** she conveys the assembly’s mandate; her disagreement is a constitutional safeguard, not disloyalty.
+- **Odran Vaust:** he must authenticate the Crown’s actual undertaking; private goodwill cannot substitute for a binding obligation.
+- **House Garamov:** stewardship carries duties and limits; it does not mean ownership of the inhabitants.
+- **Those harmed during the rising:** their losses are not decorative casualty statistics. Names, totals and specific outcomes require evidence.
 
-## 3. Story integration
+Maelor’s status rises from bonded worker to organizer, defensive leader and principal constitutional negotiator; each increase in responsibility adds obligations and scrutiny rather than making him infallible. The House’s later prestige must not retroactively transform him into a hereditary sovereign.
+
+His voice is practical, economical and observant. He asks who recorded an obligation, who bears its cost, which authority can enforce it, and what happens when a road closes. Use short syntax during danger, qualified exchanges during negotiation and restrained, sometimes unfinished dialogue in private moments. Do not give him modern political vocabulary or speeches that explain every theme.
+
+## 3. Adversarial story stress tests
+1. **Blocked pass:** choosing a civilian rescue may leave another route under-protected; choosing the route may leave households isolated.
+2. **Crew refusal:** the organizer must investigate the obligation already demanded before treating refusal as disloyalty; the consequence may be lost work time and political friction.
+3. **Household grain shortage:** identical quotas can be unfair where households have unequal stores, animals and prior contributions.
+4. **Falsified tally:** investigate evidence without converting a single discrepancy into proof of a whole-network conspiracy.
+5. **Divided defence:** finite labour and tools cannot secure every pass, road and settlement simultaneously.
+6. **Compact negotiation:** accepting a bounded imperfect settlement may preserve lives but leave unresolved implementation disputes; continuing resistance also carries material cost.
+7. **Survey challenge:** the House must accept that evidence can contradict its preferred boundary interpretation; markers and copies require inspection and adjudication.
+
+Every major decision must have a plausible cost. A correct principle does not guarantee a painless outcome, and an understandable mistake may become the reason a later safeguard is written.
+
+## 4. Story integration
 
 Primary companion: `manuscript/maelor-garamov/the-chain-and-the-measure.md`.
 
