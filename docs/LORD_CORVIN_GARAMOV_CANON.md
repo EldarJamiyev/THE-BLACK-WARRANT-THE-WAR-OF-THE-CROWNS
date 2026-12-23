@@ -70,4 +70,4 @@ The three-stage chain `corvin_measure_of_access` is registered in `game/events-d
 
 Each branch records a story flag, a Chronicle entry, and a directed relationship delta for Corvin. No option restores his negotiating commission or changes map, route, treasury, frontier, or permit state. A later physical project would require its own evidence, cost, authorization, and implementation.
 
-The campaign-contingent viewpoint scene is `manuscript/character-development/expanded-journeys/39-the-measure-of-access.md`. It is guidance for the Rimegard encounter, not an automatic NPC memory or a predetermined outcome.
+The pre-campaign Corvin-POV companion scene is `manuscript/character-development/expanded-journeys/39-the-measure-of-access.md`; it revisits only the established age-twenty-two proposal and does not add a post-Aldric manuscript event. The separate Rimegard game encounter is campaign-contingent, not an automatic NPC memory or a predetermined outcome.

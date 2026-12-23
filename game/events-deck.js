@@ -83,7 +83,16 @@ const STORY_FLAG_LABELS = {
   flag_seals_stage_3: 'Concludes Seven Seals Inquiry',
   flag_blackfen_stage_1: 'Unlocks Winter Convoy Escort (Stage II)',
   flag_blackfen_stage_2: 'Unlocks Mid-Winter Granary Leverage (Stage III)',
-  flag_blackfen_stage_3: 'Concludes Blackfen Granary Arc'
+  flag_blackfen_stage_3: 'Concludes Blackfen Granary Arc',
+  flag_corvin_audience_heard: 'Records a private, non-binding Corvin audience',
+  flag_corvin_audience_written: 'Records Corvin’s written petition',
+  flag_corvin_audience_declined: 'Records the declined Corvin audience',
+  flag_corvin_terms_compact: 'Reaffirms the Compact boundary',
+  flag_corvin_terms_written: 'Receives a non-binding written case',
+  flag_corvin_terms_review: 'Refers the legal principle for review',
+  flag_corvin_outcome_closed: 'Closes the Corvin transit matter',
+  flag_corvin_outcome_review_only: 'Allows only a future non-binding review',
+  flag_corvin_outcome_rejected: 'Rejects further transit consideration'
 };
 
 function fmtSigned(n, unit = '') {

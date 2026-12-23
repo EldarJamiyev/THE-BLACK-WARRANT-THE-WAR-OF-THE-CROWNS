@@ -5208,7 +5208,7 @@ export const SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES = Object.freeze({
     },
     unspokenLedger: [
       'Eldar surrendered a significant personal ambition and advancement opportunity to support Corvin through an unspecified private crisis when Eldar was twenty-two.',
-      'Corvin later dismissed that sacrifice as ordinary family obligation; the crisis, its participants, and its circumstances remain private.',
+      'Corvin later dismissed that sacrifice as ordinary family obligation. The private crisis remains private and unspecified; its participants and circumstances are not added.',
       'Eldar’s motive, expectations, and preferred form of acknowledgement are not expanded; the story does not demand repayment or guaranteed reconciliation.',
       'Other NPCs do not automatically know the sacrifice or Corvin’s dismissal; knowledge requires a credible disclosure or record.'
     ],

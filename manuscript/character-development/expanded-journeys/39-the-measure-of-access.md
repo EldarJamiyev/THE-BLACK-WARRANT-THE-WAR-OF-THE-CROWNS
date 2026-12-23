@@ -1,126 +1,130 @@
 # XXXIX — The Measure of Access
 
-**POV:** Third-person limited, Lord Corvin Garamov.
-**Placement:** Campaign-contingent audience at Rimegard. This scene is available only if the player travels to Rimegard and the Corvin story chain is reached.
-**Status:** Supplemental literary scene and playable character direction. It does not create a fixed pre-campaign event, a new office, a new family fact, or a predetermined campaign outcome.
-**Canon boundary:** Corvin remains a collateral cousin. His exact age, parentage, branch, spouse, children and household are unresolved. The serious private crisis through which Eldar supported him remains private and unspecified. The scene does not invent its cause, participants, location, duration or consequences.
+**POV:** Third-person limited, Lord Corvin Garamov.  
+**Placement:** Pre-campaign, during the established age-twenty-two episode in which Corvin was associated with a private back-channel proposal to exchange frontier transit rights for a ten-year verbal truce.  
+**Status:** Supplemental Corvin-viewpoint companion scene. It adds interior characterization around an established event; it does not create another event or extend the manuscript beyond King Aldric III’s death.  
+**Canon boundary:** Eldar is twenty-two in this episode. Corvin’s own age, parentage, exact family branch, spouse, children, and household remain unresolved. Eldar’s support through Corvin’s serious private crisis remains a fact, but the crisis itself is private and unspecified. No cause, participant, location, duration, crime, debt, illness, scandal, or additional misconduct is introduced.
 
 ---
 
-The first thing Corvin asked for was not a gate.
+The proposal was easiest to defend before anyone asked who would maintain what it promised.
 
-It was a hearing.
+Corvin had learned to distrust the clean line on a map. It could make a difficult arrangement look inevitable. A road seemed to begin at one mark and end at another; the paper did not show who owned the ground beneath it, who cleared it after hard weather, whose animals were fit to pull a loaded cart, or which households would be asked to provide labor when the ordinary road became unusable.
 
-The distinction mattered. He had learned, and had not always liked, how quickly a family name could be mistaken for a right. In Rimegard he was a private petitioner, not an accredited envoy, not a Domain officer, and not a negotiator empowered to speak for the Garamov frontier. The distinction was written plainly enough. It was the part of the arrangement that he found hardest to accept.
+A right of passage was not a line. It was a chain.
 
-A folded petition lay beneath his hand. The paper had been creased twice, opened, and folded again. A small edge of wax had caught against the lining of his cuff. He freed it without looking down.
+There were permissions at one end and obligations at the other. Between them lay land, consent, upkeep, security, season, time, and money. A proposal that named the benefit but left the burdens unassigned was not complete. A promise that named a term but not the authority behind it was weaker still.
 
-There were easier ways to ask for influence. A title could be repeated. An old favour could be invoked. A grievance could be made public and allowed to gather witnesses. Corvin chose none of them. He wanted the courtesy of a private audience, and the chance to speak without pretending that an audience itself granted him authority.
+Corvin knew enough to recognize the questions. He did not mistake that knowledge for the ability to answer them all. He was no surveyor, engineer, magistrate, road steward, or commander. He could not certify a crossing, settle a boundary, order labor, or issue a writ. His influence was political, and at times it was little more than the chance to put a paper before someone who could decide.
 
-The road question had always seemed to him more practical than the arguments made about it. A route was not a line on a map. It was a sequence of permissions and obligations. Someone owned the land beneath it. Someone cleared the way after rain and frost. Someone supplied animals, carts, labor, and repairs. Someone paid for patrols. Someone collected tolls, and someone else discovered that the new arrangement had moved the cost from one household to another.
+That was precisely why he wanted the paper to be persuasive.
 
-A promise could be spoken in a chamber in a single evening. The movement it promised would still have to cross real ground.
+The back-channel proposal before him offered a ten-year verbal truce in exchange for frontier transit rights. Its attraction was easy to express. A decade sounded substantial. A promise of quiet had an immediate appeal to anyone responsible for keeping a household and a frontier intact. The difficulty sat in the adjective that made the pledge easy to offer: *verbal*.
 
-Corvin was no surveyor, engineer, magistrate, or steward. He could not certify a bridge, set a boundary pillar, or order a patrol. He knew the limits of his own authority. What he could do was ask who would bear the cost when a proposal passed from a page into the world. He could notice when a benefit had been described precisely and the burden left vague.
+No seal followed it. No enforceable instrument gave the assurance weight. No proper schedule of costs established what the passage would require. No competent authority had made a lawful transfer simply by discussing one.
 
-That was the part of the old proposal he still wanted to discuss. He had been associated with a private back-channel proposal to exchange frontier transit rights for a ten-year verbal truce. Eldar rejected it. Corvin was relieved of frontier negotiations. His pension and public dignity were preserved.
+Corvin pressed the fold flat with the side of his thumb. A little wax had caught against the paper's edge. He scraped it away and left a pale mark where the fibers had roughened.
 
-The record did not say that the exchange had become lawful. It had not. Nor did a verbal assurance become a writ because its duration had been carefully stated.
+He could still argue that accommodation was worth considering. A private political bargain might appear more flexible than a formal dispute. It might be quicker to propose than a full legal process. But speed was not a substitute for authority, and a promise could not carry a burden that its speaker had no right to place.
 
-Corvin could still make a case for negotiation. He could not honestly claim that negotiation had already supplied the missing authority.
+He had not yet found a way to make those truths fit comfortably beside the proposal.
 
-He turned the petition over. On its reverse he had written no new terms, no route, no proposed fee, no fixed period of access. The blank space annoyed him. A finished proposal would have looked stronger. But a figure without a survey was decoration, and a right without the proper authority was only a sentence someone hoped would be believed.
+There was an older difficulty between him and Eldar, though Corvin did not put it on the table. When Eldar was twenty-two, he had set aside a significant personal ambition and advancement opportunity to support Corvin through a serious private crisis. The nature of that crisis remained private. Corvin later dismissed the sacrifice as ordinary family obligation requiring no acknowledgement.
 
-He had always preferred the appearance of a completed argument. It made a room easier to manage. Now the empty space on the paper was the most accurate part of it.
+He remembered the help. He remembered what he had said afterward. He had made the second memory easier to carry by telling himself that family duty should not become an account between relatives.
 
-When Eldar entered, Corvin rose.
+The reasoning was neat. It was also useful to him.
 
-“Your Grace.”
+He could acknowledge the fact of the sacrifice without describing the crisis. He could recognize that Eldar had surrendered something important without deciding what form of gratitude was owed. What he found harder was accepting that his own dismissal had been a choice, not a neutral description of kinship.
 
-“Corvin.”
+The paper offered a different kind of shelter. Terms could be revised. Authority could be named. A cost could be assigned. Feelings were less obliging.
 
-The greeting contained no promise. Corvin noticed that, and accepted it.
+When Eldar had read the proposal, Corvin watched the page rather than the man's face. He knew the distinction between a question and a decision. He also knew the danger of mistaking a private audience for permission to proceed.
 
-“I ask only that we distinguish a closed frontier from a closed conversation,” he said.
+“You meant to shield the house,” Eldar said.
 
-Eldar did not answer at once. His attention rested on the petition rather than on the seal-less hand holding it.
+“I believed there was a way to buy quiet without inviting a wider contest.”
 
-“You have a conversation,” Eldar said. “You do not have a commission.”
+“A verbal pledge cannot transfer a lawful right.”
 
-“I know.”
+“It can begin a negotiation.”
 
-“Nor authority to grant passage.”
+“It cannot finish one.”
 
-“I know that too.”
+Corvin considered answering that the first purpose of negotiation was to create room where none had existed. It would have been true, but not sufficient. The proposed exchange did not become lawful because he could describe a useful outcome. The authority to grant passage was not his to lend.
 
-The second answer came too quickly. Corvin heard it as he said it. He had spent years wanting the family name to open a door, and too many of those years resenting the reminder that a door and a gate were different things.
+“Then the terms would need a proper instrument,” Corvin said.
 
-He set the petition on the table.
+“And a proper authority. And a record of what is being given away.”
 
-“If a future request is ever considered,” he said, “it should be measured honestly. Land rights. Local consent. Maintenance. Seasonal capacity. Security. The distribution of any toll. The time required to do the work. The cost of keeping it usable after the first payment has been made.”
+The answer was exact. Corvin disliked its completeness.
 
-“And the authority to permit it.”
+He could see the next questions gathering behind it. Who would maintain the route? Who would pay for the work? Would any existing customary right be displaced? Would local households consent? What happened when the season closed the crossing? Who would guard the movement? Which tolls would cease, and which new costs would appear elsewhere? What would the ten years mean if one side could not enforce the promise?
 
-“And the authority to permit it,” Corvin agreed.
+He could not answer all of them from the proposal. A survey would have to establish the physical facts. A legal review would have to establish the rights. Local consent could not be invented in a private room. Labor and security would need actual provision. A cost would have to be calculated before it could be accepted.
 
-He did not add that the last point was the one he had once tried to soften with a verbal assurance. The room did not need a performance of regret. It needed a clear account of what was being asked now.
+Corvin's argument was weaker than he had wanted it to be. The weakness did not make every form of negotiation foolish. It did mean that this proposal could not bear the weight he had placed on it.
 
-Eldar looked at the paper. “A list of questions is not a survey.”
+“You are asking me to treat a verbal assurance as though it were a written right,” Eldar said.
 
-“No. It is a reason not to pretend we have one.”
+“I am asking you to consider the practical danger of refusing every accommodation.”
 
-For a moment Corvin felt the old satisfaction of having made a point cleanly. Then he remembered that a clean point could still be used to disguise an inconvenient truth. The proposal had been questionable not because roads were unimportant, but because a political promise could not lawfully transfer a right that its speaker did not own.
+“I will consider accommodation. I will not sell a right through a promise that cannot bind the people who must live with it.”
 
-He had argued for accommodation. He had not made the accommodation safe by wanting it to be useful.
+Corvin looked down at the paper. The distinction was not between negotiation and refusal. It was between a proposal that could be tested and an arrangement that asked others to rely on words without an enforceable foundation.
 
-There was another matter between them, older than the petition and less suited to a table.
+Eldar returned the document.
 
-When Eldar was twenty-two, he had set aside a significant personal ambition and advancement opportunity to support Corvin through a serious private crisis. The crisis remained private. Corvin had later dismissed the sacrifice as ordinary family obligation, something no acknowledgement was required to settle.
+“Stand down from the frontier negotiations, Corvin. Keep your pension. Keep your public dignity. The decision does not require a public humiliation.”
 
-He remembered the help. He remembered the dismissal. He had made the second memory easier to carry by telling himself that family duty should not be counted like a loan.
+The order removed the political role Corvin had been exercising. It did not strip his family name, pension, or dignity. That restraint was harder to answer than anger would have been. An open insult could have been challenged. A measured limit had to be understood.
 
-It was a convenient argument. It did not make the sacrifice smaller.
+Corvin folded the paper along its old crease. His hand was steady. He did not raise his voice or reach for a different title to make the room smaller.
 
-“You gave up something that mattered to you,” Corvin said at last.
+He could not decide whether he resented the boundary more than he respected its clarity.
 
-Eldar's expression did not change. “That is not the subject of this petition.”
+There was one more sentence he might have said about Eldar's earlier sacrifice. He kept it. Acknowledgement offered only after a political defeat would sound like another bid for favour. Silence was not repair, but neither was a forced confession.
 
-“No.” Corvin kept his voice even. “It is not.”
+He left without turning the private crisis into an explanation. The proposal remained rejected. The frontier remained governed by its lawful instruments. Corvin's pension and public dignity remained intact, while his role in frontier negotiations ended.
 
-He might have said more. He might have asked whether the old injury had become part of the price of every future conversation. He did neither. Acknowledgement offered under pressure would be another form of bargaining, and he had already made enough use of private obligations as if they could be entered on a public ledger.
-
-He looked again at the petition.
-
-“A family name ought to open a conversation,” he said. “Not a gate.”
-
-The words were not an apology. They were not an answer to the question of what he owed Eldar. They were, at least, more exact than the argument he had made before.
-
-The decision remained with Eldar. He could hear Corvin privately and keep the meeting narrow. He could require a written statement and preserve a clear record. He could decline the request while leaving the pension and the dignity already granted untouched. Later, he could close the matter, or permit only a non-binding review of a future request, or refuse to reopen it.
-
-None of those choices would construct a road. None would alter the frontier. A survey would need evidence. A legal exception would need a competent written instrument. Any physical work would need verified land rights, labor, material, time, security, and an actual cost. Any agreement would have to state who paid, who maintained, who benefited, and who could lawfully end it.
-
-Corvin waited.
-
-The paper lay between them, its blank reverse turned upward. There was room to write a decision. There was no authority in the paper to make that decision true by itself.
+The paper had promised ten years. It had not supplied the authority for a single day's passage.
 
 ---
 
 ## Character and gameplay direction
 
-This scene is deliberately focused on Corvin's independent political intelligence rather than an invented profession or family history. He is a private petitioner who reasons about the material consequences of access and the distribution of obligations; he is not a road engineer, surveyor, magistrate, accredited envoy, or Domain negotiator.
+This viewpoint expands Corvin's interiority around the established age-twenty-two episode. It does not add a new crisis, participant, family fact, or political outcome. His technical limits remain explicit: he can identify missing dependencies and argue about distribution; he cannot certify physical works or grant legal access.
 
-The seven behavioral dimensions are expressed through conduct:
+### Seven behavioral dimensions
 
-1. **Public mask:** courteous, controlled, and exact; his restraint can conceal how strongly he reads status.
-2. **Primary desire:** recognition and external access that do not depend entirely on Eldar's personal favour.
-3. **Private fear:** public irrelevance and the humiliation of remaining dependent on a family sacrifice he has minimized.
-4. **Status logic:** the Garamov name may justify a hearing, never automatic passage, office, or command.
-5. **Debt logic:** he remembers Eldar's sacrifice but has rationalized it as ordinary family duty; neither the reader nor the player receives details of the private crisis.
-6. **Pressure response:** he narrows arguments to terms, permissions, costs, and responsibility; he can be wrong, evasive, or out-argued.
-7. **Moral boundary:** he cannot lawfully bind the Crown, the Grand Duke, the Compact, the Black Banner, or the Domain frontier.
+1. **Public mask:** cultured restraint, measured courtesy, and indirect challenge. His composure is a social method, not proof of infallibility.
+2. **Primary desire:** meaningful family standing and external access that do not depend entirely on Eldar's personal favour.
+3. **Private fear:** irrelevance and acknowledged dependence on a sacrifice he has minimized.
+4. **Status logic:** the House name may justify a conversation; it does not grant a gate, office, commission, command, or sovereign right.
+5. **Debt logic:** he remembers Eldar's support and his own dismissal. He rationalizes the assistance as family duty, but that does not erase what happened.
+6. **Pressure response:** narrows arguments to terms, permissions, costs, and responsibility; he can evade, miscalculate, concede, or be out-argued.
+7. **Moral boundary:** he cannot bind the Crown, Grand Duke, Compact, Black Banner, High Court, or Domain frontier.
 
-The playable chain, `corvin_measure_of_access`, turns this scene into three persistent decisions: whether Corvin receives a hearing, how the old verbal-truce proposal is evaluated, and whether a future written request may receive a non-binding review. Each branch updates Corvin's directed relationship with Eldar and the Chronicle. No branch automatically changes a route, frontier permit, treasury balance, settlement, garrison, or territorial right.
+### The unspoken ledger
 
-The route is a material system, not a decorative line: any later implementation must verify land ownership, local consent, road or crossing condition, seasonal capacity, workforce, maintenance, security, toll distribution, duration, and total cost before a competent authority can authorize work. If those facts are not available, the correct simulation result is uncertainty and delay—not a fabricated price or instant construction.
+Eldar surrendered a significant personal ambition and advancement opportunity to support Corvin through an unspecified private crisis. Corvin later dismissed that sacrifice as ordinary family obligation. The crisis remains private. Eldar's expectations, Corvin's preferred form of acknowledgement, and the future of their relationship are not predetermined. No other NPC automatically knows this private history.
 
-The private crisis remains unresolved. Corvin's exact age, parents, family branch, spouse, children, household, and later political alignment remain open.
+### Material decision rules
+
+A route is a chain of permissions and obligations. Any future transit proposal must establish land rights, local consent, road or crossing condition, seasonal capacity, labor, maintenance, security, toll distribution, time, total cost, and competent written authority. A verbal assurance, private audience, petition, or map line cannot create a transit right or construct infrastructure.
+
+Corvin is not an engineer, surveyor, magistrate, road steward, or accredited Domain envoy. His distinctive contribution is to notice and argue over the political allocation of costs and obligations. Experts and records must establish the physical facts.
+
+### Playable continuation — separate from the manuscript timeline
+
+The post-opening Rimegard chain `corvin_measure_of_access` lives in `game/events-deck.js`, not in this pre-campaign manuscript. It is available only when the player is physically at the existing Rimegard location:
+
+1. `evt_corvin_measure_1_audience` — hear Corvin privately, require a written petition, or decline the audience.
+2. `evt_corvin_measure_2_verbal_truce` — reaffirm Compact law, receive a non-binding written case, or refer the legal principle for review.
+3. `evt_corvin_measure_3_cost_and_authority` — close the matter, allow only a future non-binding and fully costed review, or reject further consideration.
+
+Each branch records a story flag, a Chronicle entry, and a directed relationship delta for Corvin. No branch automatically restores his negotiating commission or changes a route, map, treasury balance, frontier permission, settlement, garrison, or territorial right. A later physical project would require separate evidence, cost, authorization, and implementation.
+
+Corvin's future standing remains contingent. His proposals can fail; another party can produce better evidence; a review can end in delay or rejection. His political importance must come from what he argues and what the world can verify, not from plot protection.
+
+The exact age, parents, family branch, spouse, children, household, and later political alignment remain open.
