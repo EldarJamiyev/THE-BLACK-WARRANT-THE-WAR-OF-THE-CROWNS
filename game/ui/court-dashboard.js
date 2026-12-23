@@ -706,6 +706,7 @@ function renderSovereignElectorLedgerPanel(sim) {
                   <button type="button" class="intel-link" data-action="open-dossier" data-id="${esc(track.id)}">${esc(track.name)}</button>
                   <span class="intel-meta-inline">${group.id === 'electors' ? 'Electoral office' : 'Sovereign office'}</span>
                 </div>
+                <div class="intel-row-sub">${esc(track.title)}</div>
                 <div class="intel-row-sub">${populated.length ? populated.map(([key,label]) => `${esc(label)}: ${Number(values[key] || 0)}`).join(' · ') : 'No recorded decision in this track yet.'}</div>
               </div>
             `;
