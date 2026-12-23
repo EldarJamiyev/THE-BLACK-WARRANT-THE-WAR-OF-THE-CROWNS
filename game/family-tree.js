@@ -118,7 +118,8 @@ export function buildFamilyTreeModel(simOrState) {
       claim: classifyClaimLegitimacy(0, 'no_automatic_claim'),
       successionRank: 'No Sovereign Office',
       guardrail: 'Common-Born Military Commander · No Hereditary Dukedom',
-      dossierAvailable: false,
+      dossierAvailable: true,
+      historicalOnly: true,
       parleyAvailable: false,
       claimFactors: [
         { label: 'Military Service', value: 'Lord Marshal of the Frost-Vanguard' },
@@ -195,7 +196,8 @@ export function buildFamilyTreeModel(simOrState) {
       claim: classifyClaimLegitimacy(0, 'no_automatic_claim'),
       successionRank: 'No Sovereign Office',
       guardrail: 'Common-Born Civilian · No Hereditary Title',
-      dossierAvailable: false,
+      dossierAvailable: true,
+      historicalOnly: true,
       parleyAvailable: false,
       claimFactors: [
         { label: 'Work', value: 'Field medical support, supply accounting and casualty records' },
