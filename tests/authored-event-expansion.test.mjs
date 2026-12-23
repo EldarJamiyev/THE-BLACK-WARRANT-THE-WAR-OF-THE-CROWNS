@@ -18,7 +18,7 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 109,
+  political: 154,
   military: 112,
   economic: 106,
   diplomatic: 63,
@@ -27,13 +27,13 @@ const EXPECTED_DOMAIN_COUNTS = Object.freeze({
   personal: 65
 });
 
-test('authored expansion contains exactly 586 new entries and the complete 614-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 586);
-  assert.equal(DILEMMA_EVENTS.length, 617);
+test('authored expansion contains exactly 631 authored entries and the expanded 662-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 631);
+  assert.equal(DILEMMA_EVENTS.length, 662);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 586);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 54);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 162);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 631);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 69);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 207);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -70,9 +70,9 @@ test('every authored event has three meaningful options and real NPC consequence
   }
 });
 
-test('all fifty-three authored arcs have three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 54);
-  assert.equal(STORY_ARC_CHAINS.length, 59);
+test('all sixty-nine authored arcs have three ordered stages with branch-specific prerequisites', () => {
+  assert.equal(AUTHORED_STORY_ARCS.length, 69);
+  assert.equal(STORY_ARC_CHAINS.length, 74);
   assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 59);
 
   for (const chain of AUTHORED_STORY_ARCS) {
@@ -292,7 +292,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 586 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 631 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
@@ -320,7 +320,7 @@ test('all 586 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 617, 'consequence profiles must not change the 617-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 662, 'consequence profiles must not change the 662-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
