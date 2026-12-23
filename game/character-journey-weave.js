@@ -316,6 +316,33 @@ export const EXPANDED_CHARACTER_JOURNEY_IDS = ALL_IDS;
 export const EXPANDED_CHARACTER_JOURNEYS = JOURNEYS;
 
 const SUPPLEMENTAL_JOURNEYS = Object.freeze({
+  roderan_garamov: Object.freeze({
+    characterId: 'roderan_garamov',
+    document: 'docs/GARAMOV_FAMILY_LEGACY_INTEGRATION.md',
+    foundationDocument: 'docs/GARAMOV_SECOND_FOUNDING_CANON.md',
+    campaignDocument: 'docs/GARAMOV_SECOND_FOUNDING_CANON.md',
+    relationshipDocument: 'docs/CHARACTER_RELATIONSHIP_MATRIX.md',
+    mainStoryCycleDocument: 'manuscript/eldar-garamov/companion-scenes/eldar-the-names-at-the-hearth.md',
+    biographicalManuscriptDocument: 'manuscript/eldar-garamov/companion-scenes/eldar-the-quiet-winter-table.md',
+    supplementalHistoryDocuments: ['manuscript/eldar-garamov/childhood-before-the-watershed.md','manuscript/eldar-garamov/companion-scenes/eldar-the-quiet-winter-table.md','manuscript/eldar-garamov/companion-scenes/eldar-the-names-at-the-hearth.md'],
+    supplementalHistoryDocument: 'manuscript/eldar-garamov/companion-scenes/eldar-the-names-at-the-hearth.md',
+    dossierSummary: 'Historical family profile: common-born Frost-Vanguard Lord Marshal, Vane’s elder son, Halvar’s older brother and father of Serella, Eldar and Toğrul. His rank was earned; his execution at Frostgate Outer Hall is fixed.',
+    runtimeGuidance: 'Historical authoring reference only, not a living Campaign Day 1 NPC. Preserve the earned Lord Marshal rank, common-born status, joint execution order by Arveth II and Bastian Harrow, and the age-fifteen anchor. Never give him a ducal title, sovereign claim, future knowledge or an autonomous campaign agent.'
+  }),
+  elira_garamov: Object.freeze({
+    characterId: 'elira_garamov',
+    document: 'docs/GARAMOV_FAMILY_LEGACY_INTEGRATION.md',
+    foundationDocument: 'docs/GARAMOV_SECOND_FOUNDING_CANON.md',
+    campaignDocument: 'docs/GARAMOV_SECOND_FOUNDING_CANON.md',
+    relationshipDocument: 'docs/CHARACTER_RELATIONSHIP_MATRIX.md',
+    mainStoryCycleDocument: 'manuscript/eldar-garamov/companion-scenes/eldar-the-names-at-the-hearth.md',
+    biographicalManuscriptDocument: 'manuscript/eldar-garamov/companion-scenes/eldar-the-quiet-winter-table.md',
+    supplementalHistoryDocuments: ['manuscript/eldar-garamov/childhood-before-the-watershed.md','manuscript/eldar-garamov/companion-scenes/eldar-the-quiet-winter-table.md','manuscript/eldar-garamov/companion-scenes/eldar-the-ledger-of-restitution.md','manuscript/eldar-garamov/companion-scenes/eldar-the-names-at-the-hearth.md'],
+    supplementalHistoryDocument: 'manuscript/eldar-garamov/companion-scenes/eldar-the-names-at-the-hearth.md',
+    dossierSummary: 'Historical family profile: common-born field medical and records worker, Roderan’s wife and mother of Serella, Eldar and Toğrul. The Field Names Ledger survives only in fragments; her death in Bitterglass custody at Eldar twenty-seven is fixed.',
+    runtimeGuidance: 'Historical authoring reference only, not a living Campaign Day 1 NPC. Preserve her field medical and records work, seizure at Eldar fifteen, the fragmentary Field Names Ledger and killing during a transfer at Eldar twenty-seven. Never call her a Duchess, restore the superseded illness death, invent the exact transfer site or treat an unverified ledger entry as proven.'
+  }),
+
   edran_thalen: Object.freeze({
     characterId: 'edran_thalen',
     document: 'docs/BLACKTHORNE_ACADEMY_CANON.md',
