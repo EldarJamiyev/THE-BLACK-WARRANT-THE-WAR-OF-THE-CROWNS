@@ -474,11 +474,37 @@ export const FIXED_STEP_DT = 0.01;
 const FIXED_STEP_MICROS = 10000; // 10ms = 0.01s exact integer microseconds
 let nextTacticalBattleSequence = 1;
 
+/**
+ * Resolve whether Toğrul is physically available to accompany this field force.
+ * Presence is based on the live Living Realm location and availability; scripted
+ * scenarios may explicitly establish either presence or absence.
+ */
+export function resolveTogrulBattlePresence({
+  life = null,
+  partyLocationId = null,
+  partyInTransit = false,
+  explicitlyPresent = null
+} = {}) {
+  if (typeof explicitlyPresent === 'boolean') return explicitlyPresent;
+  if (!life || !partyLocationId || partyInTransit) return false;
+  const availability = String(life.availability || 'available').toLowerCase();
+  const travelStatus = String(life.travelStatus || 'stationary').toLowerCase();
+  const unavailable = new Set([
+    'unavailable', 'deceased_historical', 'archived', 'away',
+    'medical_recovery', 'resting', 'in_transit', 'travelling'
+  ]);
+  return life.locationId === partyLocationId
+    && !unavailable.has(availability)
+    && !unavailable.has(travelStatus);
+}
+
 export class TacticalBattleEngine {
   constructor(options = {}) {
     this.battleSequence = Number.isFinite(options.battleSequence)
       ? Number(options.battleSequence)
       : nextTacticalBattleSequence++;
+    // A generic battle never silently grants Toğrul's specialist bonus.
+    this.togrulPresent = options.togrulPresent === true;
     this.customBattleId = options.battleId || null;
     this._accumulatedMicros = 0;
     this.fixedStepsExecuted = 0;
@@ -590,7 +616,7 @@ export class TacticalBattleEngine {
     this.shakeTrauma = 0;
     this.battlePlateImg = options.battlePlateImg || null;
     this.togrulChampionPortrait = null;
-    if (typeof Image !== 'undefined') {
+    if (this.togrulPresent && typeof Image !== 'undefined') {
       const portrait = new Image();
       portrait.src = formatArtUrl(TOGRUL_GARAMOV_PORTRAIT);
       this.togrulChampionPortrait = portrait;
@@ -985,9 +1011,13 @@ export class TacticalBattleEngine {
         formation: 'shieldwall', attack: Math.round(26 * atkMult), defense: Math.round(30 * defMult * gabionDefMult), speed: Math.round(58 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
-        id: 'p_2', side: 'player', division: 2, name: '2nd Nightfall Breach · Toğrul Garamov attached',
+        id: 'p_2', side: 'player', division: 2, name: this.togrulPresent ? '2nd Nightfall Breach · Toğrul Garamov attached' : '2nd Nightfall Breach',
         type: 'heavy_infantry', men: inf2, x: 420, y: 570, facing: 0,
-        namedChampionId: 'togrul_garamov', namedChampionPortrait: 'assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN\'S PERSONAL CHAMPION.jpg', namedChampionRosterExcluded: true,
+        ...(this.togrulPresent ? {
+          namedChampionId: TOGRUL_GARAMOV_CANON.id,
+          namedChampionPortrait: TOGRUL_GARAMOV_PORTRAIT,
+          namedChampionRosterExcluded: true
+        } : {}),
         formation: 'close', attack: Math.round(32 * atkMult), defense: Math.round(26 * defMult * gabionDefMult), speed: Math.round(56 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
