@@ -6,6 +6,7 @@ import { AUTHORED_EVENT_EXPANSION, AUTHORED_STORY_ARCS } from '../game/authored-
 import { SOVEREIGN_ELECTOR_TRACKS, getSovereignElectorLedger } from '../game/sovereign-elector-ledger.js';
 import { compactSnapshotObject, expandSnapshotObject } from '../game/save-compactor.js';
 import { renderRoyalCourtDashboardHTML } from '../game/ui/court-dashboard.js';
+import { getExpandedCharacterJourney } from '../game/character-journey-weave.js';
 
 const EXPECTED_ARCS = [
   ['rovan_northern_watch_and_levy','rovan_iii','sovereigns'],
@@ -92,4 +93,15 @@ test('the campaign dashboard exposes sovereign and Elector decision records and 
   assert.match(html, /enforceable neutrality/i);
   assert.match(html, /Rovan III/);
   assert.match(html, /Magister Lysa Quill/);
+});
+
+
+test('all fifteen political identities route Volume XL through their character dossier journey', () => {
+  const document = 'manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md';
+  for (const [arcId, characterId] of EXPECTED_ARCS) {
+    const journey = getExpandedCharacterJourney(characterId);
+    assert.ok(journey, 'missing journey for ' + characterId);
+    assert.ok(journey.supplementalHistoryDocuments.includes(document), 'missing supplemental-history route for ' + characterId);
+    assert.ok(journey.supplementalStoryCycleDocuments.includes(document), 'missing story-cycle route for ' + characterId);
+  }
 });
