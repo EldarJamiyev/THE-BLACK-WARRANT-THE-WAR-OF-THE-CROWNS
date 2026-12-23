@@ -584,7 +584,7 @@ export function buildHistoricalCodexEntries({ electors = [], surveySectors = [],
       polityId: 'garamov_domain',
       locationId: 'blackthorne_keep',
       summary: 'Founding constitutional settlement tying hereditary stewardship of House Garamov to open courts, audited winter grain vaults, and High Court confirmation.',
-      body: 'Sealed by Maelor Garamov, Ysara Venn of the Seven Hearths, and Lord Chancellor Odran Vaust, the First Garamov Compact affirms that bloodline creates a claim while audited stewardship and High Court verification confer lawful rule. When Grand Duke Roderan died, the Domain High Court confirmed Eldar Garamov’s succession at age twenty without civil strife.',
+      body: 'Sealed by Maelor Garamov, Ysara Venn of the Seven Hearths, and Lord Chancellor Odran Vaust, the First Garamov Compact affirms that bloodline creates a claim while audited stewardship and High Court verification confer lawful rule. After Roderan Garamov’s execution, the mountain communities and Seven Hearths gave Eldar a public mandate as Provisional Warden at twenty; the Second Garamov Compact formally recognised his Grand Dukedom at twenty-five.',
       metaPairs: [
         ['Founding Seals', 'Maelor Garamov · Seven Hearths · Garam Crown'],
         ['Public Obligations', 'Audited Granaries · Open Courts · Maintained Roads']
