@@ -14,6 +14,8 @@
 
 ### 1. King Rovan III — The watch that could not eat a levy
 
+**Character ID:** `rovan_iii`
+
 **Third-person limited viewpoint: King Rovan III**  
 **Chronology:** Pre-campaign; exact date and season intentionally unassigned.  
 **Continuity:** Complementary royal working scene. The Monolith watch, northern levies and Garamov Compact remain separate obligations.
@@ -34,6 +36,8 @@ The ink dried before the answer existed.
 
 ### 2. Emperor Darius Varkhan — The province returned the form
 
+**Character ID:** `darius_varkhan`
+
 **Third-person limited viewpoint: Emperor Darius Varkhan**  
 **Chronology:** Pre-campaign; exact year intentionally unassigned.  
 **Continuity:** A complementary administrative encounter. No provincial policy, budget or road project is approved by the scene.
@@ -51,6 +55,8 @@ He asked the clerk to return the form with the provincial objection attached, no
 The Emperor left the signature line blank. A decree could direct an office to report. It could not make timber arrive, shorten curing time, or create the wages for a crew that had already been assigned elsewhere.
 
 ### 3. Great Khan Arslan Temur — The distance between two turns
+
+**Character ID:** `arslan_temur`
 
 **Third-person limited viewpoint: Great Khan Arslan Temur**  
 **Chronology:** Pre-campaign; exact year and season intentionally unassigned.  
@@ -70,6 +76,8 @@ The ledger was amended with a place for access time. It was not a settlement of 
 
 ### 4. Empress Yseld Avarenne — The stone beneath the drawing
 
+**Character ID:** `yseld_avarenne`
+
 **Third-person limited viewpoint: Empress Yseld Avarenne**  
 **Chronology:** Pre-campaign; exact year and season intentionally unassigned.  
 **Continuity:** Complementary Pass Council working scene. No gallery is approved, built or opened.
@@ -87,6 +95,8 @@ She asked the council to write down what could be inspected now, which authority
 The plan returned to the table with more marks than it had arrived with. Yseld preferred the untidy copy. A route that had not been built should not be advertised as open, and a toll right that had not been transferred should not vanish from a ledger.
 
 ### 5. Empress Talia Ordel — The receipt left blank
+
+**Character ID:** `talia_ordel`
 
 **Third-person limited viewpoint: Empress Talia Ordel**  
 **Chronology:** Pre-campaign; exact water season intentionally unassigned.  
@@ -108,6 +118,8 @@ She did not sign the receipt. Cassander kept the contract copy; Hesper kept the 
 
 ### 6. Sea-Empress Ysra Hald — The hull that was not ready
 
+**Character ID:** `ysra_hald`
+
 **Third-person limited viewpoint: Sea-Empress Ysra Hald**  
 **Chronology:** Pre-campaign; exact sailing season intentionally unassigned.  
 **Continuity:** No new route, ship, piracy incident, amnesty or naval deployment is created.
@@ -125,6 +137,8 @@ She asked for the warning to remain a warning, not a route. The ships with curre
 The chain across the harbour remained where it was. It protected the entrance; it did not make every sea lane safe.
 
 ### 7. Empress Maelin Thornhart — The door and the account
+
+**Character ID:** `maelin_thornhart`
 
 **Third-person limited viewpoint: Empress Maelin Thornhart**  
 **Chronology:** Pre-campaign; exact year and forest-moot occasion intentionally unassigned.  
@@ -147,6 +161,8 @@ She left the door open under conditions. The record would show who had been rece
 ## II. The incumbent at the High Capital
 
 ### 8. Queen Isolde Valemont — The chair after the audience
+
+**Character ID:** `isolde_valemont`
 
 **Third-person limited viewpoint: Queen Isolde Valemont**  
 **Chronology:** Pre-campaign; exact audience and date intentionally unassigned.  
@@ -174,6 +190,8 @@ The last paper remained unsigned. She would govern the work that belonged to her
 
 ### 9. Pontiff-King Aurelian IX — Sanctuary before endorsement
 
+**Character ID:** `aurelian_ix`
+
 **Third-person limited viewpoint: Pontiff-King Aurelian IX**  
 **Chronology:** Pre-campaign; exact hearing and year intentionally unassigned.  
 **Continuity:** Church authority remains institutional and human. No supernatural sign, vote or recognition is created.
@@ -191,6 +209,8 @@ He asked Celeste to report the shelter's actual capacity and Solon to identify t
 Aurelian kept the petitions in separate folders. His Church would protect what its existing rules allowed and examine recognition under its own constitutional duty. He would not promise an endorsement in private, and he would not claim that shelter itself proved a claimant worthy.
 
 ### 10. Lord Paramount Cedric Ashbourne — The houses beneath the seal
+
+**Character ID:** `cedric_ashbourne`
 
 **Third-person limited viewpoint: Lord Paramount Cedric Ashbourne**  
 **Chronology:** Pre-campaign; exact year and assembly intentionally unassigned.  
@@ -212,6 +232,8 @@ He left the vote unpledged. The shields would remain where their lawful orders a
 
 ### 11. Marquess Valric Thornwall — The road used by the village
 
+**Character ID:** `valric_thornwall`
+
 **Third-person limited viewpoint: Marquess Valric Thornwall**  
 **Chronology:** Pre-campaign; exact season intentionally unassigned.  
 **Continuity:** The Northern Marches remain a separate electoral office. No permanent patrol change or Elector commitment is created.
@@ -229,6 +251,8 @@ He could hear the frustration in the petition's wording. The villagers had seen 
 Valric ordered no new patrol. He asked that the crossing be inspected and the village petition preserved beside the actual rota. A northern mandate meant little if the villages could not recognize their own obligations in the record.
 
 ### 12. Countess Elsbeth Goldmere — The warehouse door that stayed shut
+
+**Character ID:** `elsbeth_goldmere`
 
 **Third-person limited viewpoint: Countess Elsbeth Goldmere**  
 **Chronology:** Pre-campaign; exact year and harvest intentionally unassigned.  
@@ -248,6 +272,8 @@ She did not exchange grain for a political promise. She asked for the road condi
 
 ### 13. Grand Duke Othmar — The guarantee with no keeper
 
+**Character ID:** `othmar_veyrmark`
+
 **Third-person limited viewpoint: Grand Duke Othmar**  
 **Chronology:** Pre-campaign; exact negotiation and year intentionally unassigned.  
 **Continuity:** Veyrmark's Neutrality Statute and Elector office remain unchanged. No safe-conduct guarantee or vote is pledged.
@@ -266,6 +292,8 @@ He returned the document for correction. The envoy looked disappointed. Othmar d
 
 ### 14. Lord Oswin Ironholt — The shift beneath the furnace number
 
+**Character ID:** `oswin_ironholt`
+
 **Third-person limited viewpoint: Lord Oswin Ironholt**  
 **Chronology:** Pre-campaign; exact inspection and year intentionally unassigned.  
 **Continuity:** No industrial output, contract, fuel receipt or requisition is created.
@@ -283,6 +311,8 @@ He asked for the fuel, labour and inspection figures to be separated. A buyer mi
 He would rather sign a smaller order that Ironvale could deliver than a larger one that required a clerk to pretend fuel was already at the gate.
 
 ### 15. Magister Lysa Quill — The first figure must remain
+
+**Character ID:** `lysa_quill`
 
 **Third-person limited viewpoint: Magister Lysa Quill**  
 **Chronology:** Pre-campaign; exact date intentionally unassigned.  
