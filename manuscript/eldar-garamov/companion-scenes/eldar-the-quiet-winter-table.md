@@ -17,11 +17,11 @@ When the winter wind drove hard against the south casements of Blackthorne Keep,
 
 "A rattling latch loses my sleep," Cassian answered cheerfully, breaking a heel of dark rye and dipping it into the mutton broth. "And when I lose my sleep, my arithmetic suffers, and then Master Othren sighs loud enough to blow out two candles."
 
-Duchess Elira set her spoon down with a quiet click against the earthenware bowl. She did not raise her voice—Eldar could not recall a single winter evening in his childhood when she had needed to—yet the small clatter stopped Cassian mid-chew.
+Elira Garamov set her spoon down with a quiet click against the earthenware bowl. She did not raise her voice—Eldar could not recall a single winter evening in his childhood when she had needed to—yet the small clatter stopped Cassian mid-chew.
 
 "Master Othren sighs," she said mildly, "because you attempt to balance a customs column in your head while watching the hawk-mews out the window. Eat your broth, Cassian. The rye is cold enough already."
 
-Across the oak board, Duke Roderan chuckled once, low in his chest, the sound rough from four hours spent riding the upper timber tracks above Pillar Forty-One in sleet that had frozen into his beard. His wool coat still smelled faintly of wet spruce, horse sweat, and woodsmoke. "Leave the boy his hawks, Elira. A man who notices what moves outside the window sometimes catches what a clerk misses on the page."
+Across the oak board, Roderan Garamov chuckled once, low in his chest, the sound rough from four hours spent riding the upper timber tracks above Pillar Forty-One in sleet that had frozen into his beard. His wool coat still smelled faintly of wet spruce, horse sweat, and woodsmoke. "Leave the boy his hawks, Elira. A man who notices what moves outside the window sometimes catches what a clerk misses on the page."
 
 "A man who watches the window instead of the page signs the wrong timber tally and leaves three cottages short of firewood in February," Elira replied, meeting her husband's gaze directly. There was no sharpness in her tone, only the steady, unhurried candour of a marriage that had survived more than twenty northern winters without needing polite evasions. "Speaking of timber, Roderan—the bailiff from the lower valley sent up his sledges early. He claims the windfall east of the creek belongs to the parish yard, not the Keep furnace."
 
