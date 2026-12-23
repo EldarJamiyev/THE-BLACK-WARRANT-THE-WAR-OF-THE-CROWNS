@@ -285,57 +285,33 @@ export const FANDOM_LORE_DOSSIERS = Object.freeze([
     ]
   },
   {
-    id: "black-banner-academy",
+    id: "black-banner",
     category: "Institutions & Military",
-    title: "The Black Banner and Blackthorne Academy",
-    subtitle: "An oath-bound brotherhood · The school that makes no exceptions",
+    title: "The Black Banner",
+    subtitle: "An oath-bound brotherhood · 1,000 sworn across five mixed companies and the central cadre",
     status: "Binding institution · simulation-facing standards",
-    summary: "The Black Banner is a voluntary, oath-bound brotherhood founded separately from the resistance. Blackthorne Academy trains and qualifies every sworn member but does not create soldiers or command the Brotherhood.",
+    summary: "The Black Banner is a voluntary, oath-bound brotherhood founded separately from the resistance under Eldar Garamov's sole supreme authority and Captain-General Cedric Ravenshield's second-in-command.",
     chronology: "Black Banner founded when Eldar was 21; approximately 600 experienced volunteers at the beginning; 1,000 sworn by Campaign Day 1.",
     sections: [
       {
         heading: "The Banner's distinct identity",
         paragraphs: [
           "Eldar and the founding circle established the Black Banner at his age twenty-one, separately from the mountain resistance and the Lost Brotherhood. It began with about six hundred experienced volunteers and grew over the following decade to 1,000 sworn members.",
-          "The opening establishment is 800 field billets across five mixed companies of 160 and a 200-person central cadre. Domain permanent security is a separate 700-person establishment. Neither the resistance, household champions, Academy staff nor Domain security may be added to the Banner roll to make its strength appear larger."
+          "The opening establishment is 800 field billets across five mixed companies of 160 and a 200-person central cadre. Domain permanent security is a separate 700-person establishment. Neither the resistance, household champions nor Domain security may be added to the Banner roll to make its strength appear larger."
         ]
       },
       {
-        heading: "Academy, campus and headmaster",
+        heading: "Command, discipline and oath",
         paragraphs: [
-          "The Blackthorne Academy of Arms and Service—commonly called the Black Banner Academy—is the Domain's principal military academy and the exclusive official qualification route for every sworn Bannerman. It occupies a campus within Blackthorne Ward beneath Blackthorne Keep; it is not a new town, fort or strategic settlement.",
-          "Master Edran Thalen, age fifty-six at Campaign Day 1, is headmaster, First Preceptor and Keeper of the Seven Courts, titled the Last Measure. His exceptional gift is instruction: he diagnoses the fault that prevents a student from improving and builds a tailored method around that student. He does not promise impossible outcomes or erase human limits.",
-          "Edran's authority is academic: instruction, assessment, examination and certification. He cannot command a Banner company, change the Brotherhood's establishment or overrule Eldar. Eldar remains its sovereign founder and sole supreme authority; Cedric Ravenshield retains Captain-General and second-in-command responsibilities."
-        ]
-      },
-      {
-        heading: "The Seven Measures",
-        paragraphs: [
-          "Measure I — The Truth of the Beginning: record the recruit's real starting ability without ridicule or inflated scores. Measure II — The Reconstruction: rebuild body control, coordination, balance, strength, flexibility, breathing and sustainable endurance. Measure III — The Language of Weapons: teach mechanics, timing, distance, attack recognition and defence.",
-          "Measure IV — The Breaking of Habits: correct ingrained technical faults and uncontrolled reactions. Measure V — The Unfamiliar Battlefield: apply skills across difficult terrain, weather, visibility, fatigue and mounted movement. Measure VI — Retention, Recovery and Formation: test weapon retention, defensive recovery, resilience and disciplined formation participation. Measure VII — The Complete Warrior: integrate the separate disciplines under pressure."
-        ]
-      },
-      {
-        heading: "The qualification floor",
-        paragraphs: [
-          "Every sworn Bannerman must score at least 91/100 in each of twelve recognized combat skills: sword; polearm and spear; axe and hammer; shield and defence; dagger and close quarters; unarmed combat and grappling; ranged weapons; mounted combat; footwork, balance and positioning; combat endurance; weapon retention and defensive recovery; and battlefield and formation fighting.",
-          "There is no average, substitution, honorary pass or offset. A candidate with 100 in eleven skills and 90 in one fails. A score of 91 in all twelve is the minimum combat result. A separate conduct review and the freely sworn Founding Oath follow; numeric skill alone does not establish trustworthiness.",
-          "Darian Garamov, thirteen at Campaign Day 1, receives supervised family instruction. He is not an Academy recruit, candidate, graduate or sworn Bannerman. His instruction does not create a recruit slot or alter either force establishment."
-        ]
-      },
-      {
-        heading: "Training is finite",
-        paragraphs: [
-          "The Academy can supervise up to eighty candidates concurrently. The documented faculty structure comprises Edran, ten senior court-instructor posts, twenty assistant arms-instructor posts and four unnamed specialists. These are staffing posts, not new named characters or military units.",
-          "Fixed campus upkeep is 45 Silver Marks per week within the existing Banner operating allocation. Each active candidate adds 2 Silver Marks per week; the full cohort costs 205 Silver Marks weekly, including 160 in incremental candidate instruction. A recruit beginning at 5/100 in every discipline needs approximately 183 funded instruction weeks to qualify. Underfunded training pauses rather than progressing for free."
+          "Eldar Garamov remains the Brotherhood's sovereign founder and sole supreme authority; Cedric Ravenshield serves as Captain-General and second-in-command. Admission requires proven martial discipline, conduct review, and the freely sworn Founding Oath.",
+          "Darian Garamov, thirteen at Campaign Day 1, receives supervised family instruction at Blackthorne Keep; he is not a sworn Bannerman and does not alter either force establishment."
         ]
       }
     ],
-    related: ["Eldar Garamov", "Cedric Ravenshield", "Master Edran Thalen", "Darian Garamov", "Blackthorne Ward", "The Seven Measures"],
+    related: ["Eldar Garamov", "Cedric Ravenshield", "Darian Garamov", "Blackthorne Ward"],
     sources: [
-      { title: "Blackthorne Academy binding canon", path: "docs/BLACKTHORNE_ACADEMY_CANON.md" },
-      { title: "Academy runtime registry", path: "game/blackthorne-academy.js" },
-      { title: "Academy and Domain story cycle — Volume XXXVII", path: "manuscript/character-development/expanded-journeys/37-the-records-that-remain.md" }
+      { title: "Garamov Second Founding canon", path: "docs/GARAMOV_SECOND_FOUNDING_CANON.md" },
+      { title: "Domain story cycle — Volume XXXVII", path: "manuscript/character-development/expanded-journeys/37-the-records-that-remain.md" }
     ]
   },
   {
@@ -506,9 +482,9 @@ export const FANDOM_LORE_DOSSIERS = Object.freeze([
         ]
       },
       {
-        heading: "Industry, academy and household boundaries",
+        heading: "Industry and household boundaries",
         paragraphs: [
-          "Iron, Fuel and the Thing That Arrives places Hadrik Stonehand and Dorrik Vask at Ironvein, where an order for iron is not proof that safely inspected metal has arrived. Twelve Marks and a Living Horse follows Master Edran Thalen as he refuses to let a candidate average away a failed one of the twelve combat marks.",
+          "Iron, Fuel and the Thing That Arrives places Hadrik Stonehand and Dorrik Vask at Ironvein, where an order for iron is not proof that safely inspected metal has arrived.",
           "The Entry That Did Not Make an Heir follows Serella's handling of Darian's register entry: acknowledgement does not create an automatic succession claim, and Serella remains the established House heir. The Packet That Remained Sealed separates Garran Holt's physical access authority from Odran Voss's intelligence and source-verification remit."
         ]
       },
@@ -520,7 +496,7 @@ export const FANDOM_LORE_DOSSIERS = Object.freeze([
         ]
       }
     ],
-    related: ["Vane Garamov", "Halric Sorne", "Torren Reed", "Harlan Wycliffe", "Hadrik Stonehand", "Dorrik Vask", "Master Edran Thalen", "Serella Garamov", "Aliya Jamiyeva", "Aldwin Crowe"],
+    related: ["Vane Garamov", "Halric Sorne", "Torren Reed", "Harlan Wycliffe", "Hadrik Stonehand", "Dorrik Vask", "Serella Garamov", "Aliya Jamiyeva", "Aldwin Crowe"],
     sources: [
       { title: "Volume XXXVII — The Records That Remain", path: "manuscript/character-development/expanded-journeys/37-the-records-that-remain.md" },
       { title: "Manuscript Index", path: "manuscript/INDEX.md" },

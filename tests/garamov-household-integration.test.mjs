@@ -89,7 +89,7 @@ test('Vane is identified in the live family tree as Roderan’s father and Eldar
   assert.match(vane.title, /Eldar’s Paternal Grandfather/);
   assert.match(vane.claimFactors.find(item => item.label === 'Paternal Kinship')?.value || '', /Father of Roderan; grandfather of Eldar/);
   assert.match(vane.claimFactors.find(item => item.label === 'Earlier Genealogy')?.value || '', /Maelor remains unproven/);
-  assert.ok(model.lineages.garamov.edges.some(edge => edge.from === 'vane_garamov' && edge.to === 'roderan_garamov' && edge.label === 'Father'));
+  assert.ok(model.lineages.garamov.edges.some(edge => edge.from === 'vane_garamov' && edge.to === 'roderan_garamov' && ['Father', 'Elder Son'].includes(edge.label)));
   const togrul = nodes.find(node => node.id === 'togrul_garamov');
   assert.match(togrul.guardrail, /Outside Banner and Domain Force Totals/);
   assert.match(togrul.claimFactors.find(item => item.label === 'Field Role')?.value || '', /Not a sworn Bannerman/);

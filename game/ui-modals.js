@@ -25,6 +25,15 @@ import {
   voiceNarrator
 } from './voice-narrator.js';
 import { esc } from './ui-chrome.js';
+import { t } from './i18n.js';
+
+const PARLEY_STANCE_I18N_KEYS = Object.freeze({
+  sovereign_law: 'ui.parley.stance_sovereign',
+  black_warrant: 'ui.parley.stance_warrant',
+  honour_without_vanity: 'ui.parley.stance_honour',
+  archive_evidence: 'ui.parley.stance_archive',
+  private_candor: 'ui.parley.stance_candor'
+});
 import { renderEntityChronicleHistoryHTML } from './ui/chronicle-history.js';
 import { renderDrawerContent } from './ui-drawers.js';
 import { renderCourtPresenceHTML } from './ui/court-presence.js';
@@ -560,7 +569,7 @@ export function renderSettlementHubHTML(settlement, activeTab, sim, options = {}
 
       <footer class="artisan-hub-footer">
         <div class="artisan-hub-footer-actions">
-          <button type="button" class="cmd-btn gold" data-action="open-war-council">Convene War Council</button>
+          <button type="button" class="cmd-btn gold" data-action="open-war-council">${esc(t('ui.parley.war_council', null, 'War Council'))}</button>
           <button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="history">Read Dispatches</button>
           <button type="button" class="cmd-btn" data-action="open-writ-drafter">Issue Sovereign Decree</button>
           ${supportsL5Grounds && activeTab !== 'living_grounds' ? `<button type="button" class="cmd-btn" data-action="settlement-tab" data-tab="living_grounds">🧭 Walk ${settlement.id === 'blackthorne_keep' ? 'Keep Grounds' : 'Frostgate Yard'} [L5]</button>` : ''}
@@ -1024,11 +1033,11 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
           </div>
           <form id="parleyFreeTextForm" class="parley-chat-form" data-char="${character.id}">
             <input id="parleyFreeTextInput" type="text" placeholder="${rpMode === 'do' ? 'Describe physical action (e.g. slides sealed charter across table)…' : rpMode === 'narrate' ? 'Narrate a scene turn or courier interrupting the room…' : `Speak freely or use *actions* with ${esc(character.name)}…`}" aria-label="Free-form dialogue input" ${isLoading ? 'disabled' : ''}>
-            <button type="submit" class="cmd-btn gold" ${isLoading ? 'disabled' : ''}>Send</button>
+            <button type="submit" class="cmd-btn gold" ${isLoading ? 'disabled' : ''}>${esc(t('ui.parley.send', null, 'Speak'))}</button>
           </form>
           ${attachedIds.length ? `
             <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--gold-bright)">
-              <span>Attached Evidence:</span>
+              <span>${esc(t('ui.parley.evidence_table', null, 'Evidence Table'))}:</span>
               ${attachedIds.map(cid => `<span class="ai-evidence-chip">Card #${cid}</span>`).join('')}
             </div>
           ` : ''}
@@ -1044,14 +1053,14 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
               ${topicsExpanded ? 'Hide Diplomacy Topics ▴' : `Suggested Diplomacy Topics (${availableTopics.length}) ▾`}
             </button>
             <button type="button" class="cmd-btn" style="font-size:11px;padding:4px 9px" data-action="ask-companion-whisper" data-char="${character.id}">Companion Counsel</button>
-            <span style="font-size:11px;color:var(--ink-muted)">Stance: <strong>${esc(stances.find(s => s.id === activeStanceId)?.label || activeStanceId)}</strong></span>
+            <span style="font-size:11px;color:var(--ink-muted)">Stance: <strong>${esc(t(PARLEY_STANCE_I18N_KEYS[activeStanceId] || '', null, stances.find(s => s.id === activeStanceId)?.label || activeStanceId))}</strong></span>
           </div>
           ${topicsExpanded ? `
             <div class="parley-topics-drawer">
               <div class="stance-bar">
                 ${stances.map(st => `
                   <button type="button" class="stance-btn ${activeStanceId === st.id ? 'active' : ''}" data-action="pick-stance" data-stance="${st.id}" title="${esc(st.desc)}">
-                    ${esc(st.label)}
+                    ${esc(t(PARLEY_STANCE_I18N_KEYS[st.id] || '', null, st.label))}
                   </button>
                 `).join('')}
               </div>

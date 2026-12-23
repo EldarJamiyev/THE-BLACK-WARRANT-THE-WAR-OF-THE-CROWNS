@@ -1621,7 +1621,7 @@ export class WorldMapRenderer {
       ctx.restore();
 
       // Phase 6.2 Hand-Inked Maritime Cartographic Vignettes (Sailing Caravels & Northern Sea Serpent)
-      if (tier === 1 && (this.graphicsProfile?.id || 'balanced') !== 'low') {
+      if (tier === 1 && this.getEffectiveGraphicsProfile().id !== 'low') {
         const ships = [
           { x: 3580, y: 1280, dir: 1, s: 1.0 },
           { x: 2480, y: 6950, dir: 1, s: 1.05 },

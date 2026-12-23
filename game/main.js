@@ -370,6 +370,14 @@ class BlackWarrantApp {
     try { localStorage.setItem('bw_locale', next); } catch {}
     const sel = document.getElementById('selectUiLocale');
     if (sel) sel.value = next;
+    const dock = document.getElementById('bottomRpgDock');
+    if (dock) {
+      dock.innerHTML = BOTTOM_DOCK.map(b => {
+        const lbl = t(b.i18nKey || `ui.dock.${b.id}`, null, b.label);
+        return `<button type="button" class="dock-btn" data-dock="${b.id}" aria-label="${lbl}"><kbd>${b.key}</kbd><span>${lbl}</span></button>`;
+      }).join('');
+    }
+    this.syncSeatToggleButton();
     telemetry.trackEvent(TELEMETRY_EVENTS.LOCALE_CHANGED, { locale: next, dir: getTextDirection(next) });
     this.refreshHUD(DIRTY_ALL);
     return next;
@@ -814,11 +822,14 @@ class BlackWarrantApp {
 
     // Bottom Bannerlord RPG Command Dock
     const dock = document.getElementById('bottomRpgDock');
-    dock.innerHTML = BOTTOM_DOCK.map(b => `
-      <button type="button" class="dock-btn" data-dock="${b.id}" aria-label="${b.label}">
-        <kbd>${b.key}</kbd><span>${b.label}</span>
+    dock.innerHTML = BOTTOM_DOCK.map(b => {
+      const lbl = t(b.i18nKey || `ui.dock.${b.id}`, null, b.label);
+      return `
+      <button type="button" class="dock-btn" data-dock="${b.id}" aria-label="${lbl}">
+        <kbd>${b.key}</kbd><span>${lbl}</span>
       </button>
-    `).join('');
+    `;
+    }).join('');
 
     // Map lenses
     document.getElementById('mapLensGrid').innerHTML = renderMapLensesHTML(this.mapRenderer.lens);
@@ -3990,10 +4001,13 @@ class BlackWarrantApp {
     const btn = document.getElementById('btnToggleSeatView');
     if (!btn) return;
     const isSeat = this.activeViewMode === 'seat';
-    btn.textContent = isSeat ? '◫ World Atlas' : '♜ Enter Seat';
+    const atlasLabel = t('ui.seat.atlas_return', null, 'Realm Atlas');
+    const seatLabel = t('ui.seat.command_chamber', null, 'Sovereign Seat');
+    btn.textContent = isSeat ? `◫ ${atlasLabel}` : `♜ ${seatLabel}`;
     btn.classList.toggle('active', isSeat);
     btn.setAttribute('aria-pressed', isSeat ? 'true' : 'false');
-    btn.setAttribute('aria-label', isSeat ? 'Return to Realm Atlas' : 'Enter Sovereign Seat Blackthorne Keep');
+    btn.setAttribute('aria-label', isSeat ? atlasLabel : seatLabel);
+    btn.dataset.seatSubtabs = `${t('ui.seat.living_grounds', null, 'Living Grounds (L5)')} · ${t('ui.seat.diorama_3d', null, '3D Keep Diorama')}`;
     btn.title = isSeat
       ? 'Return to Realm Atlas preserving exact camera, zoom & selection [Home / Shift+H]'
       : 'Enter permanent Sovereign Seat — Blackthorne Keep [Home / Shift+H]';
@@ -4984,7 +4998,7 @@ class BlackWarrantApp {
       const order = [1, 2, 0.5];
       const next = order[(order.indexOf(this.activeBattle.speedMult || 1) + 1) % order.length];
       this.activeBattle.setBattleSpeed(next);
-      e.currentTarget.textContent = `Speed: ${next}×`;
+      e.currentTarget.textContent = t('ui.battle.speed', { speed: next }, `Speed: ${next}×`);
       e.currentTarget.classList.toggle('gold', next !== 1);
       this.battleDirty = true;
     });
@@ -5002,7 +5016,9 @@ class BlackWarrantApp {
       audio.playClick();
       this.activeBattle.useNatoSymbols = !this.activeBattle.useNatoSymbols;
       this.battleDirty = true;
-      e.currentTarget.textContent = this.activeBattle.useNatoSymbols ? 'Counters: 2D NATO' : 'Counters: Heraldic';
+      e.currentTarget.textContent = this.activeBattle.useNatoSymbols
+        ? t('ui.battle.counters_nato', null, 'Counters: NATO')
+        : t('ui.battle.counters_heraldic', null, 'Counters: Heraldic');
       e.currentTarget.classList.toggle('gold', this.activeBattle.useNatoSymbols);
     });
 

@@ -5945,6 +5945,27 @@ body[data-view="seat"] .map-legend-widget {
   z-index: 32;
 }
 
+@media (max-width: 1380px) and (min-width: 961px) {
+  .left-statecraft-rail,
+  .right-outliner {
+    top: 110px;
+  }
+  .tutorial-toast {
+    top: 114px;
+  }
+  .bottom-rpg-dock {
+    gap: 2px;
+    padding: 4px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .bottom-rpg-dock .dock-btn {
+    padding: 4px 6px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+
 .statecraft-drawer a,
 .drawer-body a {
   color: #e5c67e;
@@ -6077,8 +6098,14 @@ body[data-view="seat"] .map-legend-widget {
   .sovereign-seat-view .artisan-hub-3col {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: auto;
+    row-gap: 12px;
     overflow-y: auto;
     align-content: start;
+  }
+  .sovereign-seat-view .artisan-hub-3col > * {
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
   }
   .sovereign-seat-view .artisan-hub-3col > :first-child {
     display: flex;

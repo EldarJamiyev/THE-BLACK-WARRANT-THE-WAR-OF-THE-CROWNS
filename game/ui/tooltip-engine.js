@@ -8,7 +8,7 @@ import { STORY_CARDS, POLITIES, CANON_SETTLEMENTS } from '../canon-data.js';
 import { selectTerritorialStatus, computeTerritorialFiscalImpact } from '../territorial-engine.js';
 import { compute30DayForecast, computeReservistLaborPenalty, computeSupplyWarningTier } from '../economy.js';
 import { computeAllElectorBreakdowns } from '../political-registry.js';
-import { formatCanonicalNumber } from '../i18n.js';
+import { formatCanonicalNumber, t } from '../i18n.js';
 import { storyCardBridge } from '../story-card-bridge.js';
 import { esc } from '../ui-chrome.js';
 
@@ -72,6 +72,7 @@ export function buildDecisionForecastPreview(actionSpec = {}, sim = null) {
   return {
     title: actionSpec.title || 'Projected Consequence Preview',
     affordable,
+    courierEtaLabel: courierEtaDays > 0 ? t('ui.tooltip.courier_eta', { hours: courierEtaDays * 24, km: Math.round(distKm) }) : '',
     requirements: actionSpec.requirements || (affordable ? 'All treasury & supply prerequisites met' : 'Insufficient treasury or granary reserve'),
     immediateCost: [
       costSM > 0 ? `${costSM.toLocaleString()} SM` : null,
@@ -157,8 +158,8 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
         { label: 'Supply Warning Tier', value: supplyWarn.tier === 'nominal' ? 'Nominal' : supplyWarn.tier.replace(/_/g, ' ').toUpperCase(), cls: supplyWarn.tier === 'nominal' ? 'good' : 'warn' },
         { label: 'Daily Domain & Banner Burn', value: `${dailyBurn.toFixed(1)} t / day (~${daysLeft} days)` },
         ...(terrFiscal.dailyOccupationGrainT > 0 ? [{ label: 'Occupation Garrison Rations', value: `-${terrFiscal.dailyOccupationGrainT.toFixed(2)} t / day (${terrFiscal.occupiedHoldings} occupied)`, cls: 'warn' }] : []),
-        { label: '30-Day Projected Stores', value: `${formatCanonicalNumber(Math.round(forecast.projectedGrain30d || 0))} t`, cls: (forecast.projectedGrain30d || 0) < 800 ? 'warn' : 'good' },
-        { label: 'Pending Goldmere Convoy', value: `${formatCanonicalNumber(Math.round(eco.pendingGrainImportsT || 0))} t clearing Frostgate` },
+        { label: t('ui.tooltip.days_to_shortage', { days: forecast.daysUntilGrainDeficit ?? '∞' }, '30-Day Projected Stores'), value: `${formatCanonicalNumber(Math.round(forecast.projectedGrain30d || 0))} t`, cls: (forecast.projectedGrain30d || 0) < 800 ? 'warn' : 'good' },
+        { label: t('ui.tooltip.daily_net', { value: `${formatCanonicalNumber(Math.round(eco.pendingGrainImportsT || 0))} t` }, 'Pending Goldmere Convoy'), value: `${formatCanonicalNumber(Math.round(eco.pendingGrainImportsT || 0))} t clearing Frostgate` },
         { label: 'Goldmere Corridor & Fodder', value: `${ratio}% flow (${forecast.effectiveCartsDay} carts/d) · ${supplyWarn.fodderDaysRemaining}d fodder`, cls: ratio < 70 ? 'warn' : 'good' }
       ],
       links: [
@@ -194,7 +195,7 @@ export function buildTooltipDataForTarget(sim, spec = {}) {
       .filter(e => !e.isPledged)
       .sort((a, b) => a.supportGap - b.supportGap)[0];
     return {
-      title: 'Seven Electors Quorum',
+      title: t('ui.tooltip.elector_quorum', { count: breakdown.pledgedCount }, 'Seven Electors Quorum'),
       badge: `${breakdown.pledgedCount} / 7 Pledged`,
       rows: [
         { label: 'Coronation Quorum', value: breakdown.quorumMet ? 'Quorum Met (4+ of 7)' : `4 of 7 Required (${breakdown.votesNeeded} more needed)`, cls: breakdown.quorumMet ? 'good' : 'gold' },

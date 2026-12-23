@@ -776,6 +776,15 @@ const bookSourceMd = read("docs/source-documents/The_Black_Warrant_The_War_of_th
 if (!bookSourceMd.includes("Toğrul Garamov")) {
   fail("docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md must preserve Toğrul Garamov canon entry.");
 }
+// Removed-canon negative guard: Blackthorne Academy / Edran Thalen intentionally removed in fed55b3d
+for (const runtimeSurface of ["fandom-lore.js", "fandom-lore-data.js"]) {
+  if (fs.existsSync(runtimeSurface)) {
+    const txt = read(runtimeSurface);
+    if (/Blackthorne Academy|Edran Thalen|edran_thalen/i.test(txt)) {
+      fail(`${runtimeSurface} contains intentionally removed Blackthorne Academy / Edran Thalen canon.`);
+    }
+  }
+}
 pass("Cross-source canon single-truth & anti-orphan module gate verified.");
 
 pass("Exactly 10 Core Story Cards (game/canon-data.js) + 1,015 Extended Story Cards = 1,025 verified cards (normalized types, SC-001..SC-1015 indexed).");

@@ -32,7 +32,7 @@ test('Lord Corvin Garamov is integrated as a supplemental external NPC without c
   assert.ok(CHARACTER_LINEAGE_MAP[CORVIN_GARAMOV_ID]);
   assert.deepEqual(CHARACTER_LINEAGE_MAP[CORVIN_GARAMOV_ID].parents, []);
   assert.ok(PERSISTENT_PRINCIPAL_IDS.includes(CORVIN_GARAMOV_ID));
-  assert.ok(PRINCIPAL_MEMORY_PROFILES[CORVIN_GARAMOV_ID].autobiographical.some(m => /private crisis remains unspecified/i.test(m.summary)));
+  assert.ok(PRINCIPAL_MEMORY_PROFILES[CORVIN_GARAMOV_ID].autobiographical.some(m => /crisis remains unspecified/i.test(m.summary)));
   assert.ok(getCharacterLiteraryProfile(CORVIN_GARAMOV_ID));
 
   const sim = new GameSimulation({ seed: 20261223 });

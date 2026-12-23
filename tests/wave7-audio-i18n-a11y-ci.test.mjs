@@ -142,4 +142,11 @@ test('Wave 7 — CI workflows enforce verify:3d + package:static and governance 
   assert.doesNotMatch(standards, /Mandatory Cloud-3D/);
   assert.doesNotMatch(router, /238 original artworks/);
   assert.doesNotMatch(router, /Mandatory Cloud-3D/);
+  assert.doesNotMatch(router, /generate_cloud_3d\.mjs', 'assets\/models_3d/);
+
+  // P1-1 perf & profile guard: terrain-baker per-cell fast path & map-renderer effective profile check
+  const bakerSrc = fs.readFileSync(path.join(ROOT, 'game/terrain-baker.js'), 'utf8');
+  assert.doesNotMatch(bakerSrc, /let uniform = !hasAnyDelta;/);
+  const mapSrc = fs.readFileSync(path.join(ROOT, 'game/map-renderer.js'), 'utf8');
+  assert.doesNotMatch(mapSrc, /this\.graphicsProfile\?\.id/);
 });

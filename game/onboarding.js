@@ -7,11 +7,13 @@
  */
 
 import { telemetry, TELEMETRY_EVENTS } from './telemetry.js';
+import { t } from './i18n.js';
 
 export const DAWN_WATCH_BEATS = Object.freeze([
   {
     id: 'survey_frontier',
     step: 1,
+    titleKey: 'ui.onboarding.beat_1_title',
     title: 'Beat 1/5 — Survey the Closed Frontier',
     summary: 'Day 1 · 06:00 at Blackthorne Keep (18,240 km², 565 km closed frontier, 121 pillars). Inspect your northern watch and the approaching couriers.',
     triggerAction: 'inspect_settlement_or_pan',
@@ -22,6 +24,7 @@ export const DAWN_WATCH_BEATS = Object.freeze([
   {
     id: 'audit_stores_muster',
     step: 2,
+    titleKey: 'ui.onboarding.beat_2_title',
     title: 'Beat 2/5 — Audit Granaries & Black Banner Muster',
     summary: 'Main granaries hold 1,900 t against winter draw, and 200 of 1,000 sworn Black Banner cadre hold watch. Review stores or stage Cedric’s 24h muster (420 arms).',
     triggerAction: 'open_economy_or_military',
@@ -32,6 +35,7 @@ export const DAWN_WATCH_BEATS = Object.freeze([
   {
     id: 'household_counsel',
     step: 3,
+    titleKey: 'ui.onboarding.beat_3_title',
     title: 'Beat 3/5 — Household Counsel & Evidence Table',
     summary: 'Speak with Grandfather Vane Garamov or Grand Duchess Aliya at Blackthorne Keep. Test a Roleplay Stance or cite a Story Card on the Evidence Table.',
     triggerAction: 'open_parley',
@@ -42,6 +46,7 @@ export const DAWN_WATCH_BEATS = Object.freeze([
   {
     id: 'crossing_drill',
     step: 4,
+    titleKey: 'ui.onboarding.beat_4_title',
     title: 'Beat 4/5 — Hold the Crossing (Optional Skirmish Drill)',
     summary: 'Command the Pure-2D Tactical War-Table (F5 Shieldwall + Q Banner Rally) and review how battlefield casualties & gear write back to logistics.',
     triggerAction: 'open_battle_or_advance',
@@ -52,6 +57,7 @@ export const DAWN_WATCH_BEATS = Object.freeze([
   {
     id: 'seal_chronicle',
     step: 5,
+    titleKey: 'ui.onboarding.beat_5_title',
     title: 'Beat 5/5 — Seal the Dawn Watch Chronicle',
     summary: 'Save your opening position to protect early progress, then unpause the watch clock (Space) to guide House Garamov through the War of the Crowns.',
     triggerAction: 'quick_save',
@@ -60,6 +66,17 @@ export const DAWN_WATCH_BEATS = Object.freeze([
     drawerTarget: null
   }
 ]);
+
+export function getOnboardingI18nChrome(currentStep = 1, totalSteps = DAWN_WATCH_BEATS.length) {
+  const beat = DAWN_WATCH_BEATS[Math.max(0, Math.min(DAWN_WATCH_BEATS.length - 1, currentStep - 1))];
+  return {
+    title: t('ui.onboarding.title'),
+    skip: t('ui.onboarding.skip'),
+    next: t('ui.onboarding.next'),
+    stepCounter: t('ui.onboarding.step_counter', { current: currentStep, total: totalSteps }),
+    beatTitle: beat?.titleKey ? t(beat.titleKey, null, beat.title) : (beat?.title || '')
+  };
+}
 
 /**
  * Phase 6 — Diegetic First-Week Morning Briefings (Days 1–7 Guided Scenario).

@@ -78,7 +78,8 @@ test('Phase 3.1: 7-Elector institutional breakdowns, blockers & strict 4-of-7 qu
 });
 
 test('Phase 3.1: All 29 recurring CAMPAIGN_EVENT_TEMPLATES trigger cleanly on targeted state predicates', () => {
-  assert.equal(CAMPAIGN_EVENT_TEMPLATES.length, 29);
+  assert.equal(CAMPAIGN_EVENT_TEMPLATES.filter(t => !t.key.startsWith('halvar_')).length, 29);
+  assert.equal(CAMPAIGN_EVENT_TEMPLATES.length, 32);
   const triggered = new Set();
 
   const probe = (key, mutator) => {

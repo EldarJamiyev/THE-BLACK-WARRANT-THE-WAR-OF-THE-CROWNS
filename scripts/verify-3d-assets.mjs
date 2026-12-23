@@ -74,17 +74,20 @@ for (const [id, rec] of entries) {
   if (!Array.isArray(gltfJson.materials) || gltfJson.materials.length === 0) {
     fail(`[${id}] GLB contains 0 PBR materials`);
   }
+  const hasOcc = Array.isArray(gltfJson.materials) && gltfJson.materials.some(mat => Boolean(mat?.occlusionTexture));
+  if (!hasOcc) {
+    fail(`[${id}] GLB missing glTF occlusionTexture (aoMap)`);
+  }
   const sizeMB = rawBuf.length / (1024 * 1024);
   if (sizeMB > 20) fail(`[${id}] Exceeds 20 MB budget (${sizeMB.toFixed(2)} MB)`);
   if (rec.qaPass !== true) fail(`[${id}] qaPass is not true`);
   if (rec.nanVertices !== 0) fail(`[${id}] nanVertices=${rec.nanVertices} (must be 0)`);
   if (rec.hasUvs !== true) fail(`[${id}] Missing UV map`);
   if (Number(rec.groundedDeltaZ ?? 0) > 0.06) fail(`[${id}] groundedDeltaZ=${rec.groundedDeltaZ} (> 0.06 m)`);
-  if (Number(rec.masterBakeRes || 0) < 4096) fail(`[${id}] masterBakeRes=${rec.masterBakeRes} (< 4096)`);
-  if (['blackthorne_keep', 'widows_notch'].includes(id) && Number(rec.masterBakeRes || 0) !== 8192) fail(`[${id}] hero masterBakeRes=${rec.masterBakeRes} (must be 8192)`);
+  if (Number(rec.masterBakeRes || 0) !== 8192) fail(`[${id}] masterBakeRes=${rec.masterBakeRes} (must be 8192)`);
   if (Number(rec.albedoStdDev || 0) <= 0.008) fail(`[${id}] albedoStdDev=${rec.albedoStdDev} (blank bake risk)`);
   if (!rec.sourceProvider) fail(`[${id}] Missing sourceProvider provenance.`);
-  pass(`[${id}] ${rec.triangles} tris | Draco=${exts.includes('KHR_draco_mesh_compression') ? 'ON' : 'OFF'} | master ${rec.masterBakeRes}px -> web ${rec.webTextureRes}px | ${sizeMB.toFixed(2)} MB | QA PASS`);
+  pass(`[${id}] ${rec.triangles} tris | Draco=${exts.includes('KHR_draco_mesh_compression') ? 'ON' : 'OFF'} | AO=${hasOcc ? 'ON' : 'OFF'} | master ${rec.masterBakeRes}px -> web ${rec.webTextureRes}px | ${sizeMB.toFixed(2)} MB | QA PASS`);
 }
 
 if (errors.length > 0) {

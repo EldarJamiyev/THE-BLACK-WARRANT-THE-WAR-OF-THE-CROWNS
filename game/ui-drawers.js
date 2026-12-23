@@ -28,6 +28,7 @@ import { OUTFITS } from './logistics.js';
 import { BUILDING_CATALOG, CONVOY_CHARTER_TARGETS, previewTradeConvoy, getTotalDomainPopulation, compute30DayForecast, computeReservistLaborPenalty, computeSupplyWarningTier } from './economy.js';
 import { computeAllElectorBreakdowns } from './political-registry.js';
 import { validateWarDeclaration, CASUS_BELLI_CATALOG, computeTerritorialFiscalImpact, isRebelOccupation } from './territorial-engine.js';
+import { t } from './i18n.js';
 
 function renderBasketSparklineSVG(history = [], strokeCol = '#d4b36e') {
   const pts = Array.isArray(history) && history.length ? history : [1];
@@ -1126,8 +1127,8 @@ export function renderDrawerContent(drawerId, sim, saveList = [], uiFilters = {}
           </div>
           <small style="color:var(--ink-muted)">Requires Elector Support ≥ 70% AND Domain Legitimacy ≥ 70%. Convoys, Grain Charters &amp; Embassies swing hesitant seats.</small>
           <div class="action-row" style="margin-top:6px;gap:6px;flex-wrap:wrap">
-            <button type="button" class="cmd-btn gold" style="font-size:11px;padding:4px 9px" data-action="open-great-gathering">Convene Great Gathering Roll-Call (7 Electors)</button>
-            <button type="button" class="cmd-btn" style="font-size:11px;padding:4px 9px" data-action="open-treaty-drafter">Draft Multi-Clause Treaty</button>
+            <button type="button" class="cmd-btn gold" style="font-size:11px;padding:4px 9px" data-action="open-great-gathering">${esc(t('ui.summit.convene', null, 'Convene Great Gathering Roll-Call (7 Electors)'))}</button>
+            <button type="button" class="cmd-btn" style="font-size:11px;padding:4px 9px" data-action="open-treaty-drafter">${esc(t('ui.treaty.draft', null, 'Draft Multi-Clause Treaty'))}</button>
           </div>
         </div>
         ${(() => {

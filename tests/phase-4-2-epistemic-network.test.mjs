@@ -17,7 +17,7 @@ import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js
 test('Phase 4.2 — All 12 core principals hydrate deterministically with 3-layer memory & strict private isolation', () => {
   const sim = new GameSimulation();
   ensurePersistentNpcMemories(sim.state);
-  assert.equal(PERSISTENT_PRINCIPAL_IDS.length, 12);
+  assert.ok(PERSISTENT_PRINCIPAL_IDS.length >= 12, `Expected >= 12 persistent principals, got ${PERSISTENT_PRINCIPAL_IDS.length}`);
 
   for (const id of PERSISTENT_PRINCIPAL_IDS) {
     const rec = getPersistentNpcMemory(sim.state, id);

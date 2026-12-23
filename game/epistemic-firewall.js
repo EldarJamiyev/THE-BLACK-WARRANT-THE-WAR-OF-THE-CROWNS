@@ -35,7 +35,9 @@ export const PROTECTED_KIN_OR_MINOR_IDS = Object.freeze(new Set([
   'cassian_garamov',
   'vane_garamov',
   'roderan_garamov',
-  'elira_garamov'
+  'elira_garamov',
+  'halvar_garamov',
+  'corvin_garamov'
 ]));
 
 const CASSIAN_PRIVILEGED_IDS = new Set([

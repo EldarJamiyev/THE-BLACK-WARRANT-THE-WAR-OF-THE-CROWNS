@@ -9,7 +9,9 @@ const rootScripts = [
   'sw.js',
   'world-map.js',
   'archive-experience.js',
-  'chronicle-tools.js'
+  'chronicle-tools.js',
+  'fandom-lore.js',
+  'fandom-lore-data.js'
 ];
 const htmlEntryFiles = [
   'index.html',

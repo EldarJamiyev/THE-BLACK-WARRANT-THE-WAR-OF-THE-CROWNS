@@ -159,4 +159,6 @@ test('Wave 6: All 6 3D assets are 8192px master-baked with Poly Haven CC0 foliag
 
   const verifySrc = fs.readFileSync(path.join(ROOT, 'scripts/verify-3d-assets.mjs'), 'utf8');
   assert.match(verifySrc, /KHR_draco_mesh_compression/);
+  assert.match(verifySrc, /occlusionTexture/);
+  assert.match(verifySrc, /masterBakeRes \|\| 0\) !== 8192/);
 });

@@ -935,7 +935,7 @@ The Atlas distinguishes a proposed continental adjacency from a measured boundar
   <img src="./assets/battlefields/frostgate-pass.webp" alt="Frostgate Pass tactical battlefield" width="48%">
 </div>
 
-The campaign is a pure-2D overland strategy RPG with a literary political roleplaying layer. It uses Canvas2D for the world map and tactical table; it does not require WebGL or 3D rendering.
+The campaign uses a hybrid 2D/3D architecture: the Grand Strategy World Atlas and Tactical War-Table remain pure HTML5 Canvas2D (`< 4 ms` frame budget, zero WebGL required), while optional WebGL2 surfaces (`showcase.html` and the Sovereign Seat 3D Keep Diorama via self-hosted Three.js ESM in `game/vendor/three/`) enhance Blackthorne Keep with automatic Pure-2D fallback.
 
 The campaign combines:
 

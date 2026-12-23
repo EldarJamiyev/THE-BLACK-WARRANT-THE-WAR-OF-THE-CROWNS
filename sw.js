@@ -8,10 +8,13 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.20.0';
+const CACHE_VERSION = 'bw-artisan-v6.21.0';
 const PRECACHE_URLS = [
   './game.html',
   './showcase.html',
+  './fandom-lore.css',
+  './fandom-lore.js',
+  './fandom-lore-data.js',
   './assets/fonts/typography.css',
   './game/game.css',
   './game/artisan-theme.css',

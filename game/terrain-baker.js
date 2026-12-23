@@ -1294,18 +1294,41 @@ export class TerrainChunkBaker {
           ? dynCoarse.occIdx
           : ((cLand && canonIdx >= 0) ? liveOccIdx[canonIdx] : -1);
 
-        let uniform = !hasAnyDelta;
-        if (uniform) {
-          const xMin = Math.max(0, cx - 1);
-          const xMax = Math.min(cw - 1, cx + 1);
-          for (let ny = yMin; ny <= yMax && uniform; ny++) {
-            const nRow = ny * cw;
-            for (let nx = xMin; nx <= xMax; nx++) {
-              const ni = nRow + nx;
-              if (this.elevMask[ni] !== cLand || this.polityMask[ni] !== cPol) {
-                uniform = false;
-                break;
+        // P1-1 Per-cell uniform fast-path: keep 2x2 blit when cell AND 3x3 neighbors share identical live polity & occupation (no full-map rebake cliff!)
+        let uniform = true;
+        const xMin = Math.max(0, cx - 1);
+        const xMax = Math.min(cw - 1, cx + 1);
+        for (let ny = yMin; ny <= yMax && uniform; ny++) {
+          const nRow = ny * cw;
+          for (let nx = xMin; nx <= xMax; nx++) {
+            const ni = nRow + nx;
+            const nLand = this.elevMask[ni];
+            if (nLand !== cLand) {
+              uniform = false;
+              break;
+            }
+            let nPol = this.polityMask[ni];
+            let nOcc = -1;
+            if (hasAnyDelta && nLand) {
+              const nCode = this.idBuffer[ni];
+              const nLoc = nCode > 0 ? nCode - 1 : -1;
+              if (nLoc >= 0) {
+                const nDyn = this.resolveDynamicPolityForLoc(nLoc, sim);
+                if (nDyn.genOverride) {
+                  nPol = nDyn.ownerIdx;
+                  nOcc = nDyn.occIdx;
+                } else {
+                  const nCanon = locToCanon[nLoc];
+                  if (nCanon >= 0) {
+                    nPol = liveOwnerIdx[nCanon];
+                    nOcc = liveOccIdx[nCanon];
+                  }
+                }
               }
+            }
+            if (nPol !== cPol || nOcc !== cOcc) {
+              uniform = false;
+              break;
             }
           }
         }

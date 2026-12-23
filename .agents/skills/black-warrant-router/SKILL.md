@@ -27,7 +27,7 @@ Apply automatically on every task (CLI: `npm run route:skills -- --task "..." --
 | Lore, Eldar canon, Story Cards, manuscript | `narrative-lore-consistency` | `game-docs` |
 | NPC parley, cognitive AI, Vane, TTS, memory | `dialogue-systems` | `narrative-lore-consistency` |
 | 13-polity Utility AI, BT/Blackboard, A* routes | `game-ai` (`references/utility-bt.md`) | `rpg` |
-| Save/load, IndexedDB, schema v4, annals export | `save-systems` | `systematic-debugging-tdd` |
+| Save/load, IndexedDB, schema v5, annals export | `save-systems` | `systematic-debugging-tdd` |
 | Tactical war-table, combat math, treaties | `rpg` | `game-ai` |
 | 2D sprites, portraits, WebP, Blender 5.3 | `create-game-assets` | `blender-studio` |
 | Refactoring, server security, dependencies | `architecture-code-quality` | `systematic-debugging-tdd` |

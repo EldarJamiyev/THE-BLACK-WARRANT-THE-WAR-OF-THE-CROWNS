@@ -238,7 +238,7 @@ test('1. Organized Artwork Manifest & All 240 Original Artworks + 77 Derived Web
     ...Object.values(ART_ASSETS.locations),
     ...Object.values(ART_ASSETS.factions)
   ];
-  assert.equal(assetPaths.length, 56);
+  assert.equal(assetPaths.length, 58);
   for (const rel of assetPaths) {
     const clean = rel.replace(/^\.\//, '');
     assert.ok(fs.existsSync(clean), `ART_ASSETS entry missing on disk: ${clean}`);
@@ -2954,7 +2954,7 @@ test('47. Territorial Canon Calibration, Dynasties & Institutions Registry, 138-
   const validHouseIds = new Set(DYNASTIES_AND_HOUSES.map(h => h.id));
   // Roderan and Elira are deceased, established parents in Garamov family canon,
   // not autonomous Day-1 NPCs; lineage may reference these historical family identities.
-  const historicalLineageIds = new Set(['roderan_garamov', 'elira_garamov']);
+  const historicalLineageIds = new Set(['roderan_garamov', 'elira_garamov', 'vane_garamov', 'tovin_halvar', 'eydis_halvar']);
   const validLineageIds = new Set([...allIds, ...historicalLineageIds, ...SUPPLEMENTAL_COGNITIVE_NPCS.map(npc => npc.id)]);
   const allowedStatuses = new Set(['confirmed_canon', 'expanded_canon', 'inferred_surname', 'unresolved', 'new_character']);
   for (const [charId, lin] of Object.entries(CHARACTER_LINEAGE_MAP)) {

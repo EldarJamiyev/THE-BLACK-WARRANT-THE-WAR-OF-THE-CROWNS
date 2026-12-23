@@ -17,20 +17,20 @@ export function esc(v) {
 }
 
 export const LEFT_DRAWERS = [
-  { id: 'court',        group: 'governance', icon: '♛', label: 'Court & Council',        hotkey: 'Alt+1' },
-  { id: 'realm',        group: 'governance', icon: '⚖', label: 'Realm, Laws & Estates',  hotkey: 'Alt+2' },
-  { id: 'dynasty',      group: 'governance', icon: '♜', label: 'Dynasty & Regency',      hotkey: 'Alt+3' },
-  { id: 'diplomacy',    group: 'governance', icon: '✦', label: 'High Throne & Electors', hotkey: 'Alt+9' },
-  { id: 'pops',         group: 'domain',     icon: '❖', label: 'POPs & Census (31,600)', hotkey: 'Alt+4' },
-  { id: 'budget',       group: 'domain',     icon: '¤', label: 'Budget & Minting',       hotkey: 'Alt+5' },
-  { id: 'production',   group: 'domain',     icon: '⚒', label: 'Production & 36 Goods',  hotkey: 'Alt+6' },
-  { id: 'trade',        group: 'domain',     icon: '⇄', label: 'Trade & Caravans',       hotkey: 'Alt+7' },
-  { id: 'construction', group: 'domain',     icon: '⌂', label: 'Fief Construction',      hotkey: 'Alt+8' },
-  { id: 'intrigue',     group: 'operations', icon: '◈', label: 'Intelligence & Roguery', hotkey: 'Alt+0' },
-  { id: 'military',     group: 'operations', icon: '⚔', label: 'Black Banner & Logistics', hotkey: 'Alt+-' },
-  { id: 'chronicle',    group: 'operations', icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'Alt+=' },
-  { id: 'underworld',   group: 'operations', icon: '⛏', label: 'The Deep Reach',             hotkey: 'Alt+R' },
-  { id: 'frontier',     group: 'operations', icon: '❄', label: 'Blackfrost & Frontier',      hotkey: 'Alt+G' }
+  { id: 'court',        i18nKey: 'ui.drawer.court',        group: 'governance', icon: '♛', label: 'Court & Council',        hotkey: 'Alt+1' },
+  { id: 'realm',        i18nKey: 'ui.drawer.realm',        group: 'governance', icon: '⚖', label: 'Realm, Laws & Estates',  hotkey: 'Alt+2' },
+  { id: 'dynasty',      i18nKey: 'ui.drawer.dynasty',      group: 'governance', icon: '♜', label: 'Dynasty & Regency',      hotkey: 'Alt+3' },
+  { id: 'diplomacy',    i18nKey: 'ui.drawer.diplomacy',    group: 'governance', icon: '✦', label: 'High Throne & Electors', hotkey: 'Alt+9' },
+  { id: 'pops',         i18nKey: 'ui.drawer.pops',         group: 'domain',     icon: '❖', label: 'POPs & Census (31,600)', hotkey: 'Alt+4' },
+  { id: 'budget',       i18nKey: 'ui.drawer.budget',       group: 'domain',     icon: '¤', label: 'Budget & Minting',       hotkey: 'Alt+5' },
+  { id: 'production',   i18nKey: 'ui.drawer.production',   group: 'domain',     icon: '⚒', label: 'Production & 36 Goods',  hotkey: 'Alt+6' },
+  { id: 'trade',        i18nKey: 'ui.drawer.trade',        group: 'domain',     icon: '⇄', label: 'Trade & Caravans',       hotkey: 'Alt+7' },
+  { id: 'construction', i18nKey: 'ui.drawer.construction', group: 'domain',     icon: '⌂', label: 'Fief Construction',      hotkey: 'Alt+8' },
+  { id: 'intrigue',     i18nKey: 'ui.drawer.intrigue',     group: 'operations', icon: '◈', label: 'Intelligence & Roguery', hotkey: 'Alt+0' },
+  { id: 'military',     i18nKey: 'ui.drawer.military',     group: 'operations', icon: '⚔', label: 'Black Banner & Logistics', hotkey: 'Alt+-' },
+  { id: 'chronicle',    i18nKey: 'ui.drawer.chronicle',    group: 'operations', icon: '▤', label: 'Chronicle & Decrees',    hotkey: 'Alt+=' },
+  { id: 'underworld',   i18nKey: 'ui.drawer.underworld',   group: 'operations', icon: '⛏', label: 'The Deep Reach',             hotkey: 'Alt+R' },
+  { id: 'frontier',     i18nKey: 'ui.drawer.frontier',     group: 'operations', icon: '❄', label: 'Blackfrost & Frontier',      hotkey: 'Alt+G' }
 ];
 
 export function renderLeftRailHTML(sim, activeDrawerId = null) {
@@ -92,14 +92,14 @@ export function renderLeftRailHTML(sim, activeDrawerId = null) {
 }
 
 export const BOTTOM_DOCK = [
-  { id: 'character',    key: 'C',  label: '1,000 Skills' },
-  { id: 'inventory',    key: 'I',  label: '3-Outfits' },
-  { id: 'military',     key: 'P',  label: 'Black Banner' },
-  { id: 'chronicle',    key: 'J',  label: 'Chronicle' },
-  { id: 'encyclopedia', key: 'N',  label: '1,025 Cards & Art' },
-  { id: 'diplomacy',    key: 'L',  label: 'Electors' },
-  { id: 'camp',         key: 'M',  label: 'Camp' },
-  { id: 'saves',        key: 'F5', label: 'Save / Export' }
+  { id: 'character',    i18nKey: 'ui.dock.character',    key: 'C',  label: '1,000 Skills' },
+  { id: 'inventory',    i18nKey: 'ui.dock.inventory',    key: 'I',  label: '3-Outfits' },
+  { id: 'military',     i18nKey: 'ui.dock.military',     key: 'P',  label: 'Black Banner' },
+  { id: 'chronicle',    i18nKey: 'ui.dock.chronicle',    key: 'J',  label: 'Chronicle' },
+  { id: 'encyclopedia', i18nKey: 'ui.dock.encyclopedia', key: 'N',  label: '1,025 Cards & Art' },
+  { id: 'diplomacy',    i18nKey: 'ui.dock.diplomacy',    key: 'L',  label: 'Electors' },
+  { id: 'camp',         i18nKey: 'ui.dock.camp',         key: 'M',  label: 'Camp' },
+  { id: 'saves',        i18nKey: 'ui.dock.saves',        key: 'F5', label: 'Save / Export' }
 ];
 
 export function renderTopMetrics(sim) {

@@ -68,3 +68,16 @@ test('Phase 4.6 — Switching to Turkish (tr) and pseudo-rtl translates DOM clea
   // Restore canonical English for remaining tests
   setLocale('en');
 });
+
+test('P1-2 — Zero dead i18n keys across runtime HTML/JS surfaces', () => {
+  const runtimeFiles = [
+    'game.html',
+    'showcase.html',
+    'index.html',
+    ...fs.readdirSync(path.join(ROOT, 'game')).filter(f => f.endsWith('.js')).map(f => path.join('game', f)),
+    ...fs.readdirSync(path.join(ROOT, 'game/ui')).filter(f => f.endsWith('.js')).map(f => path.join('game/ui', f))
+  ];
+  const corpus = runtimeFiles.map(rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')).join('\n');
+  const deadKeys = Object.keys(EN_MESSAGES).filter(k => !corpus.includes(k));
+  assert.deepEqual(deadKeys, [], `Found dead/unwired i18n keys: ${deadKeys.join(', ')}`);
+});

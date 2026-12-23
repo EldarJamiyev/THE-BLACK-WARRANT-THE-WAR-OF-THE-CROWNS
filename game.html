@@ -55,8 +55,8 @@
       <div class="title-stage-left">
         <div class="title-emblem-lockup">
           <h1 class="title-main-heading">
-            THE BLACK WARRANT
-            <span>THE WAR OF THE CROWNS</span>
+            <span data-i18n="ui.title.heading" style="display:block;font-size:inherit;letter-spacing:inherit;color:inherit">THE BLACK WARRANT</span>
+            <span data-i18n="ui.title.subheading">THE WAR OF THE CROWNS</span>
           </h1>
           <div class="title-edition-kicker">THE VALEDORN CHRONICLE &middot; BOOK I</div>
           <div class="title-king-plaque">KING ALDRIC III IS DEAD. THE HIGH THRONE IS VACANT.</div>
@@ -192,7 +192,7 @@
 
         <div class="topbar-clock-controls">
           <span id="clockReadout" class="clock-readout">Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)</span>
-          <button type="button" id="btnPauseClock" class="speed-btn active" aria-label="Pause or resume clock">Paused</button>
+          <button type="button" id="btnPauseClock" class="speed-btn active" data-i18n="ui.topbar.paused" aria-label="Pause or resume clock">Paused</button>
           <button type="button" class="speed-btn" data-speed="1" aria-label="Normal speed">1×</button>
           <button type="button" class="speed-btn" data-speed="2" aria-label="Fast speed">2×</button>
           <button type="button" class="speed-btn" data-speed="3" aria-label="Maximum speed">3×</button>
@@ -315,12 +315,12 @@
 
       <!-- Responsive Zoom / 4-Tier LOD Bar + Permanent Minimap HUD -->
       <div class="map-zoom-controls" role="group" aria-label="Map zoom and tier presets">
-        <button type="button" id="btnFitWorld" class="zoom-pill" title="Fit entire 16,384 × 8,192 continent">Fit World</button>
+        <button type="button" id="btnFitWorld" class="zoom-pill" data-i18n="ui.lens.fit_world" title="Fit entire 16,384 × 8,192 continent">Fit World</button>
         <button type="button" class="zoom-pill" data-zoom-tier="1" title="Tier 1 · Continental Atlas">L1</button>
         <button type="button" class="zoom-pill" data-zoom-tier="2" title="Tier 2 · Regional Theatre">L2</button>
         <button type="button" class="zoom-pill" data-zoom-tier="3" title="Tier 3 · Local & Districts">L3</button>
         <button type="button" class="zoom-pill" data-zoom-tier="4" title="Tier 4 · Tactical Operational">L4</button>
-        <button type="button" id="btnSurveyOverlay" class="zoom-pill active" title="Toggle 565 km Garamov Survey Overlay">Survey</button>
+        <button type="button" id="btnSurveyOverlay" class="zoom-pill active" data-i18n="ui.lens.survey" title="Toggle 565 km Garamov Survey Overlay">Survey</button>
       </div>
 
       <div id="minimapHud" class="minimap-hud" title="Click or drag to pan continent">
@@ -447,10 +447,10 @@
         <label style="font-size:11px;color:var(--ink-muted);display:flex;flex-direction:column;gap:4px">
           <span data-i18n="ui.graphics.profile">Graphics Profile</span>
           <select id="selectGraphicsProfile" data-bw-id="select-graphics-profile" class="cmd-btn" style="text-align:left">
-            <option value="auto">Auto (Frame Governor)</option>
-            <option value="low">Low (Mobile / Battery)</option>
-            <option value="balanced" selected>Balanced (Desktop)</option>
-            <option value="ultra">Ultra (High-DPI Showcase)</option>
+            <option value="auto" data-i18n="ui.graphics.auto">Auto (Frame Governor)</option>
+            <option value="low" data-i18n="ui.graphics.low">Low (Mobile / Battery)</option>
+            <option value="balanced" data-i18n="ui.graphics.balanced" selected>Balanced (Desktop)</option>
+            <option value="ultra" data-i18n="ui.graphics.ultra">Ultra (High-DPI Showcase)</option>
           </select>
         </label>
         <label style="font-size:11px;color:var(--ink-muted);display:flex;flex-direction:column;gap:4px">

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { GameSimulation } from '../game/engine-core.js';
 import {
   GARAMOV_HOUSEHOLD_IDS,
+  isGaramovHouseholdSpeaker,
   isMatureDialogueAllowedForSpeaker,
   canSpeakerSeeDomainInternals,
   canSpeakerKnowCassianSecret,
@@ -100,4 +101,13 @@ test('Wave 3.5: exportSnapshot strips transient dialogueEmbeddingCache from npcM
   };
   const snap = JSON.parse(sim.exportSnapshot());
   assert.equal(snap.npcMemories?.aliya_jamiyeva?.dialogueEmbeddingCache, undefined);
+});
+
+test('P0-3: External Garamov kin (Halvar & Corvin) have zero Domain internal access and hard-locked matureDialogue=false', () => {
+  for (const id of ['halvar_garamov', 'corvin_garamov']) {
+    const speaker = { id, polityId: 'garam' };
+    assert.equal(isGaramovHouseholdSpeaker(speaker), false, `${id} must remain external to Domain household`);
+    assert.equal(canSpeakerSeeDomainInternals({ speaker }), false, `${id} must not see private Domain internals`);
+    assert.equal(isMatureDialogueAllowedForSpeaker(speaker, true), false, `${id} must be hard-locked in PROTECTED_KIN_OR_MINOR_IDS`);
+  }
 });
