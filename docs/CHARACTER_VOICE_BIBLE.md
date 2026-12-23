@@ -71,7 +71,7 @@ Do not make every character deliver polished maxims, request an audit or end wit
 
 ## Toğrul Garamov viewpoint manuscript
 
-The 11,951-word [Toğrul viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is the scene-level companion to his established low, rough, direct voice profile. Its dialogue preserves familiar brotherly shorthand with Eldar, terse but intelligible speech with others, ordinary humour, and obedience to clear authenticated orders. It does not give Toğrul political or command authority.
+The 12,243-word [Toğrul viewpoint chapter](../manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md) is the scene-level companion to his established low, rough, direct voice profile. Its dialogue preserves familiar brotherly shorthand with Eldar, terse but intelligible speech with others, ordinary humour, and obedience to clear authenticated orders. It does not give Toğrul political or command authority.
 
 
 ## Toğrul Garamov — authored arc voice guardrail
