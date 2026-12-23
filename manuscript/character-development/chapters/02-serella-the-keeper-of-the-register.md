@@ -30,7 +30,7 @@ The first dispatches of the morning had not arrived. The first questions had not
 
 She read the page again.
 
-The names were familiar. That was one danger of a family record: the people named in it could become so familiar that the Keeper forgot they had lived beyond its margins. Roderan had been a father, a ruler and a man who had spent much of his attention on roads, gates, stores and the readiness of those who guarded them. Elira had been a mother, a duchess and a woman who heard the claims of residents whose property could be altered by a decision made far above them. Eldar was her younger brother, but he was also the sovereign whose authority the Register helped preserve. Cassian was their cousin, with a history in the family that could not be reduced to a line of descent or an entry of office.
+The names were familiar. That was one danger of a family record: the people named in it could become so familiar that the Keeper forgot they had lived beyond its margins. Roderan had been a father, a military commander and a man who had spent much of his attention on roads, gates, stores and the readiness of those who guarded them. Elira had been a mother and a common-born field-medical and winter-supply records organiser who listened to the claims of residents whose property could be altered by a decision made far above them. Eldar was her younger brother, but he was also the sovereign whose authority the Register helped preserve. Cassian was their cousin, with a history in the family that could not be reduced to a line of descent or an entry of office.
 
 The volume held none of their complete lives. It was not supposed to.
 
