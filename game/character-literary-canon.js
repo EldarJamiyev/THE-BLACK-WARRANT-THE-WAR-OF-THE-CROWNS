@@ -5180,7 +5180,7 @@ export const SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES = Object.freeze({
     narrativeFunction: 'Eldar’s father: a common-born career officer whose authority was earned through service and whose refusal of punitive orders became a defining family rupture.',
     establishedAnchors: [
       'Vane Garamov’s elder son, Halvar’s older brother, husband of Elira and father of Serella, Eldar and Toğrul.',
-      'Rose through service to Lord Marshal of the Frost-Vanguard; held no inherited ducal or sovereign office.',
+      'Common-born career officer who rose through service to Lord Marshal of the Frost-Vanguard; held no inherited ducal or sovereign office.',
       'Defended unpaid veterans, opposed uncompensated requisition from mountain households and refused punitive orders against communities whose obligations had been met.',
       'King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered his public execution at Frostgate Outer Hall when Eldar was fifteen.'
     ],

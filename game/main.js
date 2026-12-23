@@ -1999,14 +1999,17 @@ class BlackWarrantApp {
         audio.playClick();
         const modal = actEl.closest('[data-testid="character-dossier-modal"]');
         const host = modal?.querySelector('#sdExpandedNarrativeHost');
+        const bioProse = modal?.querySelector('.sd-bio-prose');
         if (host) {
           const isHidden = host.hasAttribute('hidden');
           if (isHidden) {
             host.removeAttribute('hidden');
+            if (bioProse) bioProse.classList.add('is-expanded');
             actEl.setAttribute('aria-expanded', 'true');
             actEl.textContent = 'Collapse Full Narrative ▴';
           } else {
             host.setAttribute('hidden', 'until-found');
+            if (bioProse) bioProse.classList.remove('is-expanded');
             actEl.setAttribute('aria-expanded', 'false');
             actEl.textContent = 'Expand Full Narrative ▾';
           }
@@ -3639,7 +3642,7 @@ class BlackWarrantApp {
         return;
       }
 
-      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key !== 'Escape' && e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
 
       if (e.key === '/' && document.body.dataset.state === 'playing' && !this.activeBattle && !this.isModalCoveringMap()) {
         e.preventDefault();
@@ -3740,6 +3743,11 @@ class BlackWarrantApp {
         const manuscriptReader = document.querySelector('[data-testid="dossier-manuscript-reader"]');
         if (manuscriptReader) {
           manuscriptReader.remove();
+          e.preventDefault();
+          return;
+        }
+        if (document.getElementById('pauseModal')?.classList.contains('open')) {
+          this.togglePauseModal(false);
           e.preventDefault();
           return;
         }

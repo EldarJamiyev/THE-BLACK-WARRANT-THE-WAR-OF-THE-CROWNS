@@ -519,9 +519,9 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
 
           <dl class="sd-meta-grid tabular">
             <div><dt>Age</dt><dd>${esc(ageVal != null ? String(ageVal) : 'Unrecorded')}</dd></div>
-            <div><dt>Seat</dt><dd>${dossier.locationId ? `<button type="button" class="sd-meta-link" data-action="focus-location" data-id="${esc(dossier.locationId)}">${esc(dossier.locationName)}</button>` : esc(dossier.locationName)}</dd></div>
-            <div><dt>Polity</dt><dd><button type="button" class="sd-meta-link" data-action="focus-polity" data-id="${esc(dossier.polityId || 'garamov_domain')}">${esc(dossier.polityName)}</button></dd></div>
-            <div><dt>${isEldar ? 'Banner' : 'Standing'}</dt><dd>${isEldar ? `${bb.mobilizedStrength ?? 200} / ${(bb.totalSworn ?? 1000).toLocaleString()} Sworn` : esc(dossier.leverageScore != null ? `${dossier.leverageScore}% Leverage` : 'Sworn Roll')}</dd></div>
+            <div><dt>Seat</dt><dd title="${esc(dossier.locationName)}">${dossier.locationId ? `<button type="button" class="sd-meta-link" data-action="focus-location" data-id="${esc(dossier.locationId)}">${esc(dossier.locationName.replace(/\s+Keep$/i, ' Keep'))}</button>` : esc(dossier.locationName)}</dd></div>
+            <div><dt>Polity</dt><dd title="${esc(dossier.polityName)}"><button type="button" class="sd-meta-link" data-action="focus-polity" data-id="${esc(dossier.polityId || 'garamov_domain')}">${esc(dossier.polityName.replace(/\s+Domain$/i, ''))}</button></dd></div>
+            <div><dt>${isEldar ? 'Banner' : 'Standing'}</dt><dd>${isEldar ? `${bb.mobilizedStrength ?? 200} / ${(bb.totalSworn ?? 1000).toLocaleString()}` : esc(dossier.leverageScore != null ? `${dossier.leverageScore}%` : 'Sworn Roll')}</dd></div>
             <div><dt>Status</dt><dd>${esc(dossier.characterLife?.availability === 'deceased_historical' ? 'Historical' : (dossier.characterLife?.travelStatus === 'traveling' ? 'In Transit' : 'Healthy'))}</dd></div>
             <div><dt>${isEldar ? 'Treasury' : 'Home'}</dt><dd>${isEldar ? `${monthlyNetSM >= 0 ? '+' : ''}${monthlyNetSM.toLocaleString()} SM/Mo` : esc(dossier.characterLife?.homeLocationName || dossier.locationName)}</dd></div>
           </dl>
@@ -532,7 +532,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
               <div class="sd-kin-grid">
                 ${kinshipCards.map(k => `
                   <button type="button" class="sd-kin-chip" data-action="open-dossier" data-id="${esc(k.id)}">
-                    <span class="sd-kin-avatar">${getCharacterPortraitMarkup(k.character, 'sd-kin-avatar-img')}</span>
+                    <span class="sd-kin-avatar">${getCharacterPortraitMarkup(k.character, 'sd-kin-avatar-thumb')}</span>
                     <span class="sd-kin-copy">
                       <strong>${esc(k.name)}</strong>
                       <small>${esc(k.sub)}</small>
@@ -578,26 +578,26 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
           <div class="sd-tabbar-row">
             <div class="sd-tablist" role="tablist" aria-label="Character Dossier Tabs">
               <button type="button" id="sd-tab-overview" class="sd-tab active" role="tab" aria-selected="true" data-action="dossier-tab" data-tab="overview">
-                <span aria-hidden="true">★</span> I. Overview &amp; Bio
+                <span aria-hidden="true">★</span> I. Overview
               </button>
               <button type="button" id="sd-tab-chronology" class="sd-tab" role="tab" aria-selected="false" data-action="dossier-tab" data-tab="chronology">
-                <span aria-hidden="true">⚡</span> II. Chronology &amp; Scars
+                <span aria-hidden="true">⚡</span> II. Chronology
                 ${chronologyBadgeCount > 0 ? `<span class="sd-tab-badge tabular">${chronologyBadgeCount}</span>` : ''}
               </button>
               <button type="button" id="sd-tab-intel" class="sd-tab" role="tab" aria-selected="false" data-action="dossier-tab" data-tab="intel">
-                <span aria-hidden="true">👁</span> III. Secrets &amp; Intel
+                <span aria-hidden="true">👁</span> III. Intel
                 ${intelBadgeCount > 0 ? `<span class="sd-tab-badge tabular">${intelBadgeCount}</span>` : ''}
               </button>
               <button type="button" id="sd-tab-relationships" class="sd-tab" role="tab" aria-selected="false" data-action="dossier-tab" data-tab="relationships">
-                <span aria-hidden="true">🤝</span> IV. Relationships
+                <span aria-hidden="true">🤝</span> IV. Relations
                 ${relCount > 0 ? `<span class="sd-tab-badge tabular">${relCount}</span>` : ''}
               </button>
               <button type="button" id="sd-tab-chronicle" class="sd-tab" role="tab" aria-selected="false" data-action="dossier-tab" data-tab="chronicle">
-                <span aria-hidden="true">📜</span> V. Chronicle Cards
+                <span aria-hidden="true">📜</span> V. Chronicle
                 ${cardsCount > 0 ? `<span class="sd-tab-badge tabular">${cardsCount}</span>` : ''}
               </button>
               <button type="button" id="sd-tab-matrix" class="sd-tab" role="tab" aria-selected="false" data-action="dossier-tab" data-tab="matrix">
-                <span aria-hidden="true">⚔</span> VI. Arsenal &amp; Matrix
+                <span aria-hidden="true">⚔</span> VI. Matrix
               </button>
             </div>
             <div class="sd-filter-wrap">

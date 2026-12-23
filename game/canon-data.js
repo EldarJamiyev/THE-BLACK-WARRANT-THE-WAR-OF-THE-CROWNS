@@ -3111,6 +3111,8 @@ const CHARACTER_PORTRAITS_WITHOUT_DERIVED_THUMBS = new Set([
   EXTENDED_CHARACTER_PORTRAITS.edran_sarven,
   EXTENDED_CHARACTER_PORTRAITS.korvin_varga,
   EXTENDED_CHARACTER_PORTRAITS.deren_kaust,
+  EXTENDED_CHARACTER_PORTRAITS.darian_garamov,
+  TOGRUL_GARAMOV_PORTRAIT,
   HALVAR_GARAMOV_PORTRAIT
 ]);
 
@@ -3139,7 +3141,8 @@ export function getCharacterPortraitMarkup(character, cssClass = 'portrait-img')
       }
     }
     const decoding = isSmallThumb ? 'sync' : 'async';
-    const onErr = usesDerivedThumb ? ` onerror="this.onerror=null;this.src='${escAttr(fullArtUrl)}'"` : '';
+    const safeFullArtAttr = escAttr(fullArtUrl.replace(/'/g, '%27'));
+    const onErr = usesDerivedThumb ? ` onerror="this.onerror=null;this.src='${safeFullArtAttr}'"` : '';
     return `<img class="${escAttr(cssClass)}" data-portrait-tier="1" data-full-art="${escAttr(fullArtUrl)}" src="${escAttr(thumbSrc)}" alt="${safeName}" referrerPolicy="no-referrer" decoding="${decoding}"${onErr}>`;
   }
   return generateHeraldicPortraitSVG(character);
