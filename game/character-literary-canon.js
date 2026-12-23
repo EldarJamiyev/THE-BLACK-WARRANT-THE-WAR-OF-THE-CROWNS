@@ -18,7 +18,11 @@ const freezeProfile = (p) => Object.freeze({
   canonBoundaries: Object.freeze([...p.canonBoundaries]),
   relationshipLenses: Object.freeze([...(p.relationshipLenses || [])]),
   arcStages: Object.freeze([...(p.arcStages || [])]),
-  sceneSeeds: Object.freeze([...(p.sceneSeeds || p.arcStages || [])])
+  sceneSeeds: Object.freeze([...(p.sceneSeeds || p.arcStages || [])]),
+  behavioralAxes: p.behavioralAxes ? Object.freeze({ ...p.behavioralAxes }) : null,
+  unspokenLedger: Object.freeze([...(p.unspokenLedger || [])]),
+  materialDecisionRules: Object.freeze([...(p.materialDecisionRules || [])]),
+  adversarialFailureModes: Object.freeze([...(p.adversarialFailureModes || [])])
 });
 
 const BASE_CHARACTER_LITERARY_PROFILES = Object.freeze({
@@ -5164,27 +5168,107 @@ const EXTENDED_CHARACTER_LITERARY_PROFILES = Object.freeze(Object.fromEntries(
 export const SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES = Object.freeze({
   corvin_garamov: freezeProfile({
     characterId: 'corvin_garamov', name: 'Lord Corvin Garamov — Collateral Noble', tier: 'supporting_political',
-    narrativeFunction: 'Eldar’s collateral cousin: a status-conscious political petitioner whose family entitlement conflicts with the discipline of Compact sovereignty.',
+    narrativeFunction: 'A collateral Garamov petitioner whose independent political intelligence is expressed through access, legal permissions, practical obligations, and the distribution of costs; his identity is not reducible to Eldar’s past sacrifice.',
     establishedAnchors: [
       'Confirmed collateral cousin in the wider House Garamov family; parents, exact branch, age and household remain unresolved.',
       'At Eldar’s age twenty-two, Eldar set aside a significant personal ambition and advancement opportunity to support Corvin through a serious private crisis. The crisis itself remains private and unspecified.',
       'Corvin later dismissed the sacrifice as an ordinary family obligation requiring no acknowledgement.',
       'Corvin was associated with a private proposal to exchange frontier transit rights for a ten-year verbal truce. Eldar rejected it and relieved Corvin of frontier negotiations while preserving his pension and public dignity.',
-      'Corvin holds no established sovereign office, military command or automatic right to enter the Garamov Domain.'
+      'Corvin holds no established sovereign office, military command, High Court authority, Domain negotiating commission, or automatic right to enter the Garamov Domain.',
+      'His Campaign Day 1 presence at Rimegard is a private-petitioner runtime placement, not a new historical office or permanent diplomatic appointment.'
     ],
     centralTensions: [
       'He wants the recognition and protection of House Garamov while resisting obligations that limit his private political convenience.',
-      'He understands Eldar’s sacrifice but rationalizes it as ordinary family duty rather than acknowledge a personal debt.',
-      'He values external court access and negotiated accommodation, while Eldar insists that private promises cannot replace Compact law.'
+      'He remembers Eldar’s sacrifice but rationalizes it as ordinary family duty rather than acknowledge a personal debt.',
+      'He values external court access and negotiated accommodation, while Eldar insists that private promises cannot replace Compact law.',
+      'He can see how an access arrangement redistributes costs, but may mistake a persuasive proposal for a workable or lawful one.',
+      'He wants to be treated as politically useful without being treated as dependent on Eldar or empowered beyond his actual status.'
     ],
-    independentAims: ['Recover meaningful family standing through external audiences and lawful political access without claiming sovereign office.', 'Advance practical northern diplomacy while protecting his dignity and existing family position.'],
-    dramaticQuestions: ['Can Corvin accept the limits of collateral family privilege without interpreting them as personal humiliation?', 'Will he distinguish lawful external diplomacy from an informal arrangement that compromises frontier sovereignty?', 'Can he acknowledge Eldar’s past support without disclosing or rewriting the private crisis?'],
-    privateVoiceLines: ['A family name ought to open a conversation, even when it does not open a gate.', 'I asked for an accommodation, not a surrender of the Compact.', 'You have never asked me to thank you, Eldar. I have not forgotten that.'],
-    dialogueRules: ['Speak with cultured restraint, indirect challenges and careful qualifications; do not become a melodramatic villain.', 'Defend the practical appeal of negotiated accommodation, but never claim authority to bind the Crown or the Grand Duke.', 'Keep the age-twenty-two crisis unspecified; disclose no invented crime, debt, scandal, illness or participant.', 'Distinguish family standing from sovereign, military, judicial and frontier-entry authority.'],
-    canonBoundaries: ['Never conflate Corvin Garamov with Corvin Hale, Corvin Steelwright or Korvin Varga.', 'Do not invent his age, parents, spouse, children, exact branch, formal office or succession rank.', 'Do not transfer Cassian’s Veiled Court compromise or any criminal conduct to Corvin.', 'He is an external collateral noble, not a member of the forty-person Day-1 Blackthorne Keep roster.'],
-    relationshipLenses: ['Eldar: restrained kinship, past support and competing views of obligation and law.', 'Serella: respect for the Dynastic Register without an invented personal feud.', 'Cassian: a distinct collateral relative; do not transfer Cassian’s secret compromise to Corvin.'],
-    arcStages: ['External petitioner at Rimegard.', 'Confronted with the difference between family privilege and lawful authority.', 'Future position remains contingent on player choices and campaign consequences.'],
-    sceneSeeds: ['A private audience at Rimegard in which Corvin asks for a hearing rather than a gate.', 'A formal transit proposal is redirected into lawful channels.', 'A quiet exchange with Eldar approaches the old family sacrifice but leaves the crisis undisclosed.']
+    independentAims: [
+      'Recover meaningful family standing through external audiences and lawful political access without claiming sovereign office.',
+      'Develop practical arguments about access, transit, maintenance, security, and the distribution of obligations without pretending to certify technical facts.',
+      'Preserve his dignity and independent standing even when his proposals are rejected.',
+      'Become a political participant whose arguments can be assessed on their merits, not merely on his kinship or past disagreement with Eldar.'
+    ],
+    dramaticQuestions: [
+      'Can Corvin accept the limits of collateral family privilege without interpreting them as personal humiliation?',
+      'Will he distinguish lawful external diplomacy from an informal arrangement that compromises frontier sovereignty?',
+      'Can he acknowledge Eldar’s past support without disclosing or rewriting the private crisis?',
+      'Can he recognize that a route proposal is incomplete until land, labor, maintenance, security, season, consent, time, and cost are accounted for?',
+      'Can he retain agency after a refusal without turning rejection into a feud or receiving plot-protected success?'
+    ],
+    behavioralAxes: {
+      publicMask: 'Cultured restraint, courteous qualification, and carefully measured indirect challenges; composure is a social method, not proof of perfect self-command.',
+      primaryDesire: 'Meaningful family standing and external court access that do not depend entirely on Eldar’s personal favour.',
+      privateFear: 'Public irrelevance and the humiliation of acknowledged dependence on a sacrifice he has minimized.',
+      statusLogic: 'The House name may open a conversation; it does not open a gate, confer a commission, or create sovereign authority.',
+      debtLogic: 'He remembers the support and his own dismissal, but has rationalized assistance as ordinary family duty; no private-crisis detail is supplied.',
+      pressureResponse: 'Narrows arguments to terms, permissions, costs, and responsibility; can evade, miscalculate, concede, or be out-argued.',
+      moralBoundary: 'Cannot bind the Crown, Grand Duke, Compact, Black Banner, High Court, or Domain frontier; has no automatic entry right.'
+    },
+    unspokenLedger: [
+      'Eldar surrendered a significant personal ambition and advancement opportunity to support Corvin through an unspecified private crisis when Eldar was twenty-two.',
+      'Corvin later dismissed that sacrifice as ordinary family obligation. The private crisis remains private and unspecified; its participants and circumstances are not added.',
+      'Eldar’s motive, expectations, and preferred form of acknowledgement are not expanded; the story does not demand repayment or guaranteed reconciliation.',
+      'Other NPCs do not automatically know the sacrifice or Corvin’s dismissal; knowledge requires a credible disclosure or record.'
+    ],
+    materialDecisionRules: [
+      'Treat a route as a chain of permissions, land rights, local consent, road or crossing condition, seasonal capacity, labor, maintenance, security, toll distribution, time, and total cost.',
+      'Corvin may identify missing questions and argue political trade-offs; he is not a surveyor, engineer, magistrate, steward, or accredited Domain envoy.',
+      'Do not enter a cost, build a route, change movement, or alter a frontier right before the relevant evidence, authority, and resources exist.',
+      'A petition, audience, verbal truce, map line, or story flag is not a transit writ or a construction order.'
+    ],
+    adversarialFailureModes: [
+      'A proposal may be attractive in principle but fail when maintenance, local consent, seasonal capacity, or security costs are counted.',
+      'An opposing party may produce better evidence or a more equitable arrangement; Corvin must be allowed to lose the argument.',
+      'A refusal may reduce his trust or standing without making him a villain or forcing a feud.',
+      'A limited review may expose that the available information is inadequate; uncertainty and delay are valid outcomes.'
+    ],
+    privateVoiceLines: [
+      'A family name ought to open a conversation, even when it does not open a gate.',
+      'I asked for an accommodation, not a surrender of the Compact.',
+      'You have never asked me to thank you, Eldar. I have not forgotten that.',
+      'A route can be drawn in an afternoon. Keeping it usable is a different account.',
+      'If the cost has no name, it has not disappeared. Someone has been made to carry it.'
+    ],
+    dialogueRules: [
+      'Speak with cultured restraint, indirect challenges, practical qualifications, and precise distinctions; do not become a melodramatic villain.',
+      'Defend the practical appeal of negotiated accommodation, but never claim authority to bind the Crown or the Grand Duke.',
+      'Keep the age-twenty-two crisis unspecified; disclose no invented crime, debt, scandal, illness, participant, location, or cause.',
+      'Distinguish family standing from sovereign, military, judicial, negotiating, and frontier-entry authority.',
+      'Let route and ledger language appear only when useful; avoid repetitive catchphrases or making every line sound like a contract.',
+      'Show tactile work through folded papers, wax, ink, maps, weathered sleeves, and the friction of a document that cannot supply its own authority.',
+      'Allow him to be mistaken, embarrassed, persuaded by evidence, refused, or outmaneuvered; his composure is not plot armor.'
+    ],
+    canonBoundaries: [
+      'Never conflate Corvin Garamov with Corvin Hale, Corvin Steelwright, or Korvin Varga.',
+      'Do not invent his age, parents, spouse, children, exact branch, formal office, technical profession, or succession rank.',
+      'Do not transfer Cassian’s Veiled Court compromise or any criminal conduct to Corvin.',
+      'He is an external collateral noble, not a member of the forty-person Day-1 Blackthorne Keep roster.',
+      'Do not change the Black Banner, Domain security, garrison, army, treasury, population, survey area, frontier totals, or succession.',
+      'Do not create a family-tree parentage edge or grant automatic entry through the Closed Frontier.',
+      'The private crisis stays unspecified. A literary scene is not permission to add its cause or participants.'
+    ],
+    relationshipLenses: [
+      'Eldar: restrained kinship, the unspoken cost of past support, and competing views of obligation and law; do not predetermine gratitude, forgiveness, or enmity.',
+      'Serella: respect for the Dynastic Register and its evidentiary discipline; no invented personal feud or private knowledge.',
+      'Cassian: a distinct collateral relative; do not transfer Cassian’s secret compromise, motives, or consequences to Corvin.',
+      'Rimegard petitioners and court figures: possible external interlocutors only when introduced through actual campaign events; do not invent a standing faction around Corvin.'
+    ],
+    arcStages: [
+      'External petitioner at Rimegard, seeking a hearing rather than an automatic gate or office.',
+      'His practical political reasoning is tested against the legal and physical limits of transit.',
+      'The old ten-year verbal-truce proposal is assessed as a question of authority and proof, not silently revived as a valid agreement.',
+      'The player decides whether to close the matter or allow only a future non-binding review with actual evidence and cost requirements.',
+      'Later position and relationships remain contingent on player choices, credible information, and material consequences.'
+    ],
+    sceneSeeds: [
+      'A Rimegard private audience opens with Corvin asking for conversation, not transit permission.',
+      'A proposal is tested against the people who own, maintain, guard, and pay for the route rather than treated as a line on a map.',
+      'A written statement records what Corvin can argue and what he cannot authorize.',
+      'A quiet exchange with Eldar approaches the old family sacrifice but leaves the crisis undisclosed and the debt unresolved.',
+      'A later assessment may fail because the evidence, local consent, season, security, time, or funding is insufficient.'
+    ]
   }),
   halvar_garamov: freezeProfile({
     characterId: 'halvar_garamov', name: 'Halvar Garamov — The Ash-Reaver', tier: 'principal_supporting',

@@ -47,6 +47,7 @@ const NPC_SHORT_LABELS = {
   odran_voss: 'Odran Voss',
   severic_nhal: 'Severic Nhal',
   corvin_hale: 'Corvin Hale',
+  corvin_garamov: 'Corvin Garamov',
   maeron_dusk: 'Maeron Dusk',
   othric_pell: 'Othric Pell',
   mirelle_ashcombe: 'Mirelle Ashcombe',
@@ -82,7 +83,16 @@ const STORY_FLAG_LABELS = {
   flag_seals_stage_3: 'Concludes Seven Seals Inquiry',
   flag_blackfen_stage_1: 'Unlocks Winter Convoy Escort (Stage II)',
   flag_blackfen_stage_2: 'Unlocks Mid-Winter Granary Leverage (Stage III)',
-  flag_blackfen_stage_3: 'Concludes Blackfen Granary Arc'
+  flag_blackfen_stage_3: 'Concludes Blackfen Granary Arc',
+  flag_corvin_audience_heard: 'Records a private, non-binding Corvin audience',
+  flag_corvin_audience_written: 'Records Corvin’s written petition',
+  flag_corvin_audience_declined: 'Records the declined Corvin audience',
+  flag_corvin_terms_compact: 'Reaffirms the Compact boundary',
+  flag_corvin_terms_written: 'Receives a non-binding written case',
+  flag_corvin_terms_review: 'Refers the legal principle for review',
+  flag_corvin_outcome_closed: 'Closes the Corvin transit matter',
+  flag_corvin_outcome_review_only: 'Allows only a future non-binding review',
+  flag_corvin_outcome_rejected: 'Rejects further transit consideration'
 };
 
 function fmtSigned(n, unit = '') {
@@ -226,6 +236,169 @@ export function hasRequiredStoryFlag(storyFlags = {}, requiresFlag = null) {
 }
 
 const RAW_DILEMMA_EVENTS = [
+  {
+    id: 'evt_corvin_measure_1_audience',
+    chainId: 'corvin_measure_of_access',
+    stage: 1,
+    requiresFlag: null,
+    title: 'Corvin Garamov — A Conversation, Not a Gate',
+    category: 'Collateral Family & Frontier Policy',
+    art: ART_ASSETS.locations.rimegard,
+    location: 'Rimegard',
+    requiredLocationId: 'rimegard',
+    minDay: 1,
+    summary: 'At Rimegard, Lord Corvin Garamov asks for a private hearing. He is a collateral petitioner, not an accredited envoy or Domain negotiator. His family name can justify an audience; it cannot grant frontier entry, a commission, or authority to bind the Compact.',
+    choices: [
+      {
+        id: 'hear_private_petition',
+        label: 'Hear Corvin privately, limiting the audience to non-binding discussion',
+        setsFlag: 'flag_corvin_audience_heard',
+        effects: {
+          npcDelta: { id: 'corvin_garamov', trust: 3, standing: 2 },
+          setsFlag: 'flag_corvin_audience_heard',
+          chronicle: 'Eldar heard Lord Corvin Garamov privately at Rimegard, expressly limiting the audience to non-binding discussion and granting no office, commission, or frontier access.'
+        }
+      },
+      {
+        id: 'require_written_petition',
+        label: 'Require a written petition so the request and its limits are formally recorded',
+        setsFlag: 'flag_corvin_audience_written',
+        effects: {
+          legality: 2,
+          npcDelta: { id: 'corvin_garamov', trust: 1, standing: 1 },
+          setsFlag: 'flag_corvin_audience_written',
+          chronicle: 'Required Lord Corvin Garamov to place his request in writing; the record grants no negotiating authority or change to Closed-Frontier law.'
+        }
+      },
+      {
+        id: 'decline_corvin_audience',
+        label: 'Decline the audience while leaving his preserved pension and public dignity untouched',
+        setsFlag: 'flag_corvin_audience_declined',
+        effects: {
+          legality: 2,
+          npcDelta: { id: 'corvin_garamov', trust: -3, standing: -1 },
+          setsFlag: 'flag_corvin_audience_declined',
+          chronicle: 'Declined Corvin Garamov’s request for an audience at Rimegard. His existing pension and preserved public dignity remain untouched; no frontier right is reopened.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'evt_corvin_measure_2_verbal_truce',
+    chainId: 'corvin_measure_of_access',
+    stage: 2,
+    requiresFlag: [
+      'flag_corvin_audience_heard',
+      'flag_corvin_audience_written',
+      'flag_corvin_audience_declined'
+    ],
+    followUpContexts: [
+      { requiresFlag: 'flag_corvin_audience_heard', summary: 'Corvin was heard privately, but received no commission. The old proposal now has to be judged by its terms, not by the courtesy of the audience. ' },
+      { requiresFlag: 'flag_corvin_audience_written', summary: 'Corvin’s written petition is on record; it gives him no authority to negotiate or promise passage. ' },
+      { requiresFlag: 'flag_corvin_audience_declined', summary: 'The earlier audience was declined. The old proposal is considered only as a question of law and precedent, not as a renewed mandate for Corvin. ' }
+    ],
+    title: 'The Ten-Year Verbal Truce — What Could It Bind?',
+    category: 'Collateral Family & Frontier Policy',
+    art: ART_ASSETS.locations.rimegard,
+    location: 'Rimegard',
+    requiredLocationId: 'rimegard',
+    minDay: 5,
+    summary: 'The record returns to Corvin’s earlier private back-channel proposal: frontier transit rights in exchange for a ten-year verbal truce. The proposal was rejected and Corvin was relieved of frontier negotiations. A verbal assurance cannot itself transfer a lawful right, authorize entry, or replace a written instrument issued by competent authority.',
+    choices: [
+      {
+        id: 'record_compact_boundary',
+        label: 'Record that a verbal truce cannot replace the Compact or transfer frontier rights',
+        setsFlag: 'flag_corvin_terms_compact',
+        effects: {
+          honour: 3,
+          legality: 5,
+          npcDelta: { id: 'corvin_garamov', trust: -2, standing: -1 },
+          setsFlag: 'flag_corvin_terms_compact',
+          chronicle: 'Recorded that Corvin’s earlier ten-year verbal-truce proposal could not transfer frontier rights or displace the written Compact; the Closed Frontier remains in force.'
+        }
+      },
+      {
+        id: 'request_written_case',
+        label: 'Invite a non-binding written case without restoring Corvin’s negotiating authority',
+        setsFlag: 'flag_corvin_terms_written',
+        effects: {
+          legality: 2,
+          npcDelta: { id: 'corvin_garamov', trust: 3, standing: 2 },
+          setsFlag: 'flag_corvin_terms_written',
+          chronicle: 'Invited Corvin to submit a non-binding written statement of his reasoning. He received no commission, right of entry, or authority to negotiate for the Domain.'
+        }
+      },
+      {
+        id: 'refer_terms_to_lawful_review',
+        label: 'Refer the principle to competent legal review, excluding any informal promise as authority',
+        setsFlag: 'flag_corvin_terms_review',
+        effects: {
+          legality: 4,
+          npcDelta: { id: 'corvin_garamov', trust: 1, standing: 1 },
+          setsFlag: 'flag_corvin_terms_review',
+          chronicle: 'Referred the legal principle behind Corvin’s proposal for review by competent authority; no transit permission, negotiation commission, or territorial change followed.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'evt_corvin_measure_3_cost_and_authority',
+    chainId: 'corvin_measure_of_access',
+    stage: 3,
+    requiresFlag: [
+      'flag_corvin_terms_compact',
+      'flag_corvin_terms_written',
+      'flag_corvin_terms_review'
+    ],
+    followUpContexts: [
+      { requiresFlag: 'flag_corvin_terms_compact', summary: 'The Compact boundary was expressly recorded. The final decision concerns whether any future request should be considered at all. ' },
+      { requiresFlag: 'flag_corvin_terms_written', summary: 'Corvin’s written reasoning was received without restoring his commission. Any next step must remain separate from his private petition. ' },
+      { requiresFlag: 'flag_corvin_terms_review', summary: 'The legal principle was referred for review. No finding or transit authority is presumed before the review is completed. ' }
+    ],
+    title: 'The Measure of Access — Who Pays, Who Permits, Who Maintains?',
+    category: 'Collateral Family & Frontier Policy',
+    art: ART_ASSETS.locations.rimegard,
+    location: 'Rimegard',
+    requiredLocationId: 'rimegard',
+    minDay: 9,
+    summary: 'Any future transit request must be tested as a real material undertaking: verified land rights, local consent, route or crossing condition, seasonal capacity, maintenance labor, security, toll distribution, time, and total cost. No survey, construction, expenditure, route-state change, or permission is implied by this hearing.',
+    choices: [
+      {
+        id: 'close_corvin_transit_file',
+        label: 'Close the matter and preserve the existing frontier rights and closed-frontier rules',
+        setsFlag: 'flag_corvin_outcome_closed',
+        effects: {
+          honour: 3,
+          legality: 5,
+          npcDelta: { id: 'corvin_garamov', trust: -2, standing: -1 },
+          setsFlag: 'flag_corvin_outcome_closed',
+          chronicle: 'Closed the Corvin transit matter without transferring rights, changing the frontier, issuing a writ, or restoring Corvin’s negotiating role. Existing pension and dignity protections remain.'
+        }
+      },
+      {
+        id: 'authorize_nonbinding_costed_review',
+        label: 'Allow only a future written request to receive a non-binding, fully costed legal and physical review',
+        setsFlag: 'flag_corvin_outcome_review_only',
+        effects: {
+          legality: 5,
+          npcDelta: { id: 'corvin_garamov', trust: 4, standing: 3 },
+          setsFlag: 'flag_corvin_outcome_review_only',
+          chronicle: 'Allowed only the possibility of a future non-binding review. Any later submission must verify land rights, local consent, route condition, seasonal capacity, labor, maintenance, security, toll distribution, time, total cost, and competent written authority; no route, treasury, frontier, or permit state changed.'
+        }
+      },
+      {
+        id: 'reject_future_transit_consideration',
+        label: 'Reject further transit consideration while retaining Corvin’s existing pension and dignity',
+        setsFlag: 'flag_corvin_outcome_rejected',
+        effects: {
+          legality: 3,
+          npcDelta: { id: 'corvin_garamov', trust: -4, standing: -2 },
+          setsFlag: 'flag_corvin_outcome_rejected',
+          chronicle: 'Rejected further consideration of Corvin’s transit proposal. His existing pension and public dignity remain preserved; no map, route, or frontier permission changed.'
+        }
+      }
+    ]
+  },
   {
     id: 'evt_rovan_winter_ultimatum',
     title: 'King Rovan III’s Sealed Winter Dispatch',
@@ -1546,6 +1719,11 @@ export const STORY_ARC_CHAINS = Object.freeze([
     id: 'blackfen_winter_granary',
     title: 'Blackfen & The Winter Granary',
     stages: ['evt_chain_blackfen_1_toll', 'evt_chain_blackfen_2_convoy', 'evt_chain_blackfen_3_granary']
+  },
+  {
+    id: 'corvin_measure_of_access',
+    title: 'Corvin Garamov — The Measure of Access',
+    stages: ['evt_corvin_measure_1_audience', 'evt_corvin_measure_2_verbal_truce', 'evt_corvin_measure_3_cost_and_authority']
   },
   ...AUTHORED_STORY_ARCS
 ]);

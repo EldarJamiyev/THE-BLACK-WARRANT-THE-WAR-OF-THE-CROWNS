@@ -1358,7 +1358,7 @@ test('27. Cloud Neural TTS Proxy, 138-NPC Strict Gender Casting, Non-Robotic Bro
   }
 });
 
-test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 611 Dilemma Events, WebP Portrait Thumbs & Adaptive Music', () => {
+test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 614 Dilemma Events, WebP Portrait Thumbs & Adaptive Music', () => {
   // 1) All 4 Blender Cycles battlefields exist & are non-empty
   for (const [id, url] of Object.entries(BATTLEFIELD_PLATE_PATHS)) {
     const rel = url.replace(/^\.\//, '');
@@ -1394,8 +1394,8 @@ test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 611 Dile
   battle.step(0.04);
   assert.ok(enemy.morale < moraleBefore - 8, `Expected rear attack shock morale drop, got ${moraleBefore} -> ${enemy.morale}`);
 
-  // 4) 584 Illustrated Dilemma Events (28 legacy + 556 authored expansion) & Deterministic Trigger/Resolution
-  assert.equal(DILEMMA_EVENTS.length, 611, 'Expected the complete 611-event Royal Court, Frontier & Multi-Stage Arc deck');
+  // 4) 614 Illustrated Dilemma Events (31 base + 583 authored expansion) & Deterministic Trigger/Resolution
+  assert.equal(DILEMMA_EVENTS.length, 614, 'Expected the complete 614-event Royal Court, Frontier & Multi-Stage Arc deck');
   for (const ev of DILEMMA_EVENTS) {
     assert.ok(fs.existsSync(ev.art), `Missing canonical art for dilemma ${ev.id}: ${ev.art}`);
     assert.equal(ev.choices.length, 3, `Dilemma ${ev.id} must offer 3 choices`);
@@ -1541,9 +1541,9 @@ test('29. P0 Server Security: 127.0.0.1 Bind, Per-Launch Token, Origin/Referer G
   }
 });
 
-test('30. P1 Dilemma Idempotency, 1,833-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
-  // 1) 100% deterministic preview-to-effect parity across all 611 dilemmas / 1,833 choices
-  assert.equal(DILEMMA_EVENTS.length, 611);
+test('30. P1 Dilemma Idempotency, 1,842-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
+  // 1) 100% deterministic preview-to-effect parity across all 614 dilemmas / 1,842 choices
+  assert.equal(DILEMMA_EVENTS.length, 614);
   let choiceCount = 0;
   for (const ev of DILEMMA_EVENTS) {
     assert.equal(ev.choices.length, 3);
@@ -1561,7 +1561,7 @@ test('30. P1 Dilemma Idempotency, 1,833-Choice Effect-to-Preview Parity & Rovan 
       );
     }
   }
-  assert.equal(choiceCount, 1833);
+  assert.equal(choiceCount, 1842);
 
   // 2) Rovan's Winter Dispatch fixes (no Clause IV, aligned cost/cart grain import, Rimegard counter-ciphers + 48h envoy delay + 2 Skill Pts)
   const rovanEv = DILEMMA_EVENTS.find(e => e.id === 'evt_rovan_winter_ultimatum');
@@ -1936,9 +1936,9 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
   assert.equal(bb.totalSworn, 997, 'The sworn roll must not refill without an Academy induction');
   assert.equal(bb.replacementProgressDays, 13, 'The legacy counter now records open-vacancy duration only');
 
-  // 4) 48 Multi-Part Branching Story Chains (4 legacy + 44 authored arcs)
+  // 4) 58 Multi-Part Branching Story Chains (5 legacy + 53 authored arcs)
   const originalArcIds = new Set(['crimson_letter_conclave', 'shadow_cipher', 'seven_seals_inquiry', 'blackfen_winter_granary']);
-  assert.equal(STORY_ARC_CHAINS.length, 57);
+  assert.equal(STORY_ARC_CHAINS.length, 58);
   assert.equal(STORY_ARC_CHAINS.filter(chain => originalArcIds.has(chain.id)).length, 4);
   for (const chain of STORY_ARC_CHAINS) {
     assert.equal(chain.stages.length, 3, `Story chain ${chain.id} must have 3 linked stages`);
