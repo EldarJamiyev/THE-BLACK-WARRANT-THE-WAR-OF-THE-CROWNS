@@ -864,7 +864,7 @@ function runCampaign(seed, policy) {
     'The authored event deck must contain exactly 1,986 options.');
   assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 631);
   assert.equal(AUTHORED_STORY_ARCS.length, 69);
-  assert.equal(STORY_ARC_CHAINS.length, 59);
+  assert.equal(STORY_ARC_CHAINS.length, 74);
   for (const chain of AUTHORED_STORY_ARCS) {
     for (let stage = 1; stage <= 3; stage++) {
       assert.ok(campaignRecord.arcStageOutcomes.has(chain.id + ':' + stage),
