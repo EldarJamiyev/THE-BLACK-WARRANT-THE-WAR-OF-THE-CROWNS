@@ -7,6 +7,8 @@ import { DIPLOMATIC_EVENT_SEEDS } from './authored-events/diplomatic.js';
 import { SOCIAL_EVENT_SEEDS } from './authored-events/social.js';
 import { DYNASTIC_EVENT_SEEDS } from './authored-events/dynastic.js';
 import { PERSONAL_EVENT_SEEDS } from './authored-events/personal.js';
+import { SOVEREIGN_ELECTOR_EVENT_SEEDS } from './authored-events/sovereign-elector.js';
+import { SOVEREIGN_ELECTOR_TRACKS } from './sovereign-elector-ledger.js';
 import { GARAMOV_FOUR_SOCIAL_EVENT_SEEDS, GARAMOV_FOUR_POLITICAL_EVENT_SEEDS, GARAMOV_FOUR_ECONOMIC_EVENT_SEEDS, GARAMOV_FOUR_MILITARY_EVENT_SEEDS } from './authored-events/garamov-four.js';
 import {
   WHITEBARROW_PROCEEDINGS_SEEDS,
@@ -146,6 +148,46 @@ function withDomainOperationDeltas(rows, stream, characterId, byStage) {
     return extended;
   });
 }
+
+const SOVEREIGN_ELECTOR_ARC_OWNERS = Object.freeze({
+  rovan_northern_watch_and_levy: { characterId:'rovan_iii', stream:'sovereigns' },
+  darius_provincial_capacity_and_decree: { characterId:'darius_varkhan', stream:'sovereigns' },
+  arslan_cistern_access_and_clan_share: { characterId:'arslan_temur', stream:'sovereigns' },
+  yseld_pass_council_and_maintenance: { characterId:'yseld_avarenne', stream:'sovereigns' },
+  talia_river_allocation_and_cargo_receipt: { characterId:'talia_ordel', stream:'sovereigns' },
+  ysra_maritime_articles_and_pilot_evidence: { characterId:'ysra_hald', stream:'sovereigns' },
+  maelin_guest_right_and_wayhouse_duty: { characterId:'maelin_thornhart', stream:'sovereigns' },
+  isolde_incumbent_government_and_public_record: { characterId:'isolde_valemont', stream:'sovereigns' },
+  aurelian_sanctuary_and_recognition_separation: { characterId:'aurelian_ix', stream:'electors' },
+  cedric_ashbourne_western_mandate_and_shields: { characterId:'cedric_ashbourne', stream:'electors' },
+  valric_thornwall_northern_village_and_patrol_mandate: { characterId:'valric_thornwall', stream:'electors' },
+  elsbeth_goldmere_grain_access_and_convoy_account: { characterId:'elsbeth_goldmere', stream:'electors' },
+  othmar_veyrmark_enforceable_neutrality: { characterId:'othmar_veyrmark', stream:'electors' },
+  oswin_ironholt_fuel_labour_and_foundry_delivery: { characterId:'oswin_ironholt', stream:'electors' },
+  lysa_quill_city_mandate_and_charter_enforcement: { characterId:'lysa_quill', stream:'electors' }
+});
+
+function withSovereignElectorDeltas(rows) {
+  return rows.map(row => {
+    const owner = SOVEREIGN_ELECTOR_ARC_OWNERS[row[6]];
+    if (!owner) return row;
+    const track = SOVEREIGN_ELECTOR_TRACKS.find(item => item.id === owner.characterId && item.stream === owner.stream);
+    if (!track) throw new Error(`Missing sovereign/elector ledger track: ${owner.characterId}`);
+    const extended = [...row];
+    while (extended.length < 13) extended.push(null);
+    const stage = Number(row[8] || 1);
+    const [counter] = track.counters[stage - 1] || [];
+    if (!counter) throw new Error(`Missing sovereign/elector stage counter: ${row[6]} / ${stage}`);
+    extended[12] = [
+      { stream:owner.stream, characterId:owner.characterId, counters:{[counter]:1}, summary:'The evidence-first decision and its stated review conditions are entered in the attributed sovereign/elector record.' },
+      { stream:owner.stream, characterId:owner.characterId, counters:{[counter]:1}, summary:'The bounded interim decision and its unresolved obligations are entered in the attributed sovereign/elector record.' },
+      { stream:owner.stream, characterId:owner.characterId, counters:{[counter]:1}, summary:'The expedient decision and its institutional cost are entered in the attributed sovereign/elector record.' }
+    ];
+    return extended;
+  });
+}
+
+const SOVEREIGN_ELECTOR_WITH_DELTAS = withSovereignElectorDeltas(SOVEREIGN_ELECTOR_EVENT_SEEDS);
 
 const GARAMOV_CIVIC_WITH_OPERATIONS = withDomainOperationDeltas(
   GARAMOV_FOUR_SOCIAL_EVENT_SEEDS, 'civic', 'aveline_dorr', {
@@ -471,7 +513,7 @@ const INTEGRATED_GARAMOV_DOMAIN_SEEDS = Object.freeze({
 });
 
 const DOMAIN_SEEDS = Object.freeze([
-  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.political]],
+  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.political, ...SOVEREIGN_ELECTOR_WITH_DELTAS]],
   ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FIELD_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.military]],
   ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_INDUSTRY_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.economic]],
   ['diplomatic', DIPLOMATIC_EVENT_SEEDS],
@@ -534,7 +576,7 @@ for (const chain of chains.values()) {
   }
 }
 
-function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta = null, operationDelta = null }) {
+function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta = null, operationDelta = null, sovereignElectorDelta = null }) {
   const config = DOMAIN_CONFIG[domain];
   const choiceId = `${eventId}_${CHOICE_SUFFIXES[choiceIndex]}`;
   const effectProfile = config.effects[choiceIndex](scale);
@@ -575,6 +617,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
     },
     ...(companyDelta ? { independentCompanyDelta: companyDelta } : {}),
     ...(operationDelta ? { domainOperationDelta: operationDelta } : {}),
+    ...(sovereignElectorDelta ? { sovereignElectorDelta } : {}),
     ...(arcId && arcId.startsWith('war_') ? { warCampaignAction: { campaignId: arcId, stage, choiceIndex, choiceLabel } } : {}),
     chronicle: `${title}: ${choiceLabel}.`,
     ...(choiceFlagKey ? { setsFlag: choiceFlagKey } : {}),
@@ -615,7 +658,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
 }
 
 function buildAuthoredEvent(seed, expansionIndex) {
-  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null, companyDeltas = null, operationDeltas = null] = seed.row;
+  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null, companyDeltas = null, operationDeltas = null, sovereignElectorDeltas = null] = seed.row;
   const domain = seed.domain;
   const config = DOMAIN_CONFIG[domain];
   if (!config) throw new Error(`Unknown authored event domain: ${domain}`);
@@ -642,7 +685,7 @@ function buildAuthoredEvent(seed, expansionIndex) {
     : Object.freeze([]);
 
   const choices = Object.freeze(choiceLabels.map((choiceLabel, choiceIndex) =>
-    buildAuthoredChoice({ domain, eventId: id, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta: Array.isArray(companyDeltas) ? companyDeltas[choiceIndex] : null, operationDelta: Array.isArray(operationDeltas) ? operationDeltas[choiceIndex] : null })
+    buildAuthoredChoice({ domain, eventId: id, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta: Array.isArray(companyDeltas) ? companyDeltas[choiceIndex] : null, operationDelta: Array.isArray(operationDeltas) ? operationDeltas[choiceIndex] : null, sovereignElectorDelta: Array.isArray(sovereignElectorDeltas) ? sovereignElectorDeltas[choiceIndex] : null })
   ));
 
   return Object.freeze({
