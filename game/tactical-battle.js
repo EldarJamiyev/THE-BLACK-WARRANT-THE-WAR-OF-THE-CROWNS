@@ -471,6 +471,29 @@ export function mapLocationToTacticalSpec(locationId, fallbackScenarioId = 'blac
 const battleOptionsTitle = value => typeof value === 'string' && value.trim().length > 0;
 
 export const FIXED_STEP_DT = 0.01;
+/**
+ * Resolve named-champion participation from explicit campaign state.
+ * Without a snapshot, only the established Frostgate Pass attachment is assumed.
+ */
+export function resolveTogrulBattleAvailability(snapshot = null, defaultPresent = false) {
+  const state = snapshot && typeof snapshot === 'object' ? snapshot : {};
+  const present = state.present === undefined ? Boolean(defaultPresent) : state.present === true;
+  const medicallyFit = state.medicallyFit !== false
+    && state.medicalRestrictionActive !== true
+    && !(Number(state.recoveryDaysRemaining) > 0);
+  const equipped = state.equipped !== false
+    && state.weaponServiceable !== false
+    && state.armourServiceable !== false;
+  const assigned = state.assigned === undefined ? Boolean(defaultPresent) : state.assigned === true;
+  const checks = Object.freeze({ present, medicallyFit, equipped, assigned });
+  const reasons = [];
+  if (!present) reasons.push('not physically present at this battle');
+  if (!medicallyFit) reasons.push('not medically cleared for combat');
+  if (!equipped) reasons.push('required armour or weapon is unavailable or unserviceable');
+  if (!assigned) reasons.push('not assigned to this operation');
+  return Object.freeze({ available: Object.values(checks).every(Boolean), checks, reasons: Object.freeze(reasons) });
+}
+
 const FIXED_STEP_MICROS = 10000; // 10ms = 0.01s exact integer microseconds
 let nextTacticalBattleSequence = 1;
 
@@ -503,6 +526,8 @@ export class TacticalBattleEngine {
     } else {
       this.scenario = resolvedSpec;
     }
+    const defaultTogrulAttachment = (this.scenario.baseScenarioId || this.scenario.id) === 'frostgate_pass';
+    this.togrulBattleAvailability = resolveTogrulBattleAvailability(options.togrulReadiness, defaultTogrulAttachment);
     if (battleOptionsTitle(options.battleTitle)) this.scenario.title = options.battleTitle;
     if (battleOptionsTitle(options.battleSubtitle)) this.scenario.subtitle = options.battleSubtitle;
     if (options.enemyName) this.scenario.enemyName = options.enemyName;
@@ -664,6 +689,7 @@ export class TacticalBattleEngine {
     this.battleLog = [
       `Deployment Phase at ${this.scenario.title}. Click to position divisions on the west flank or press Start Engagement.`,
       ...this.units.filter(unit => unit.namedChampionId === TOGRUL_GARAMOV_CANON.id).map(() => `Toğrul Garamov · The Black Thorn is attached to 2nd Nightfall Breach: +8% assault, +4% defence and +4 starting morale. Unit manpower is unchanged.`),
+      ...(!this.togrulBattleAvailability.available ? [`Toğrul Garamov is not attached: ${this.togrulBattleAvailability.reasons.join('; ')}. The formation retains normal statistics and soldier strength.`] : []),
       ...siegeNotes,
       ...(this.enemyCommanderName ? [`Enemy field command: ${this.enemyCommanderName}.`] : []),
       this.enemyEncircled
@@ -985,9 +1011,9 @@ export class TacticalBattleEngine {
         formation: 'shieldwall', attack: Math.round(26 * atkMult), defense: Math.round(30 * defMult * gabionDefMult), speed: Math.round(58 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
-        id: 'p_2', side: 'player', division: 2, name: '2nd Nightfall Breach · Toğrul Garamov attached',
+        id: 'p_2', side: 'player', division: 2, name: this.togrulBattleAvailability.available ? '2nd Nightfall Breach · Toğrul Garamov attached' : '2nd Nightfall Breach',
         type: 'heavy_infantry', men: inf2, x: 420, y: 570, facing: 0,
-        namedChampionId: 'togrul_garamov', namedChampionPortrait: 'assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN\'S PERSONAL CHAMPION.jpg', namedChampionRosterExcluded: true,
+        ...(this.togrulBattleAvailability.available ? { namedChampionId: TOGRUL_GARAMOV_CANON.id, namedChampionPortrait: TOGRUL_GARAMOV_PORTRAIT, namedChampionRosterExcluded: true } : {}),
         formation: 'close', attack: Math.round(32 * atkMult), defense: Math.round(26 * defMult * gabionDefMult), speed: Math.round(56 * spdMult), morale: Math.max(36, Math.min(100, 96 + moraleBonus)), stamina: startStamina
       }),
       this.makeUnit({
