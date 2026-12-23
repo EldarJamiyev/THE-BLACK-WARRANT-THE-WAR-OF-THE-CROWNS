@@ -97,9 +97,9 @@ They ate mostly in quiet. Midway through the meal, Cassian looked across the boa
 
 Vane watched his grandson across the candlelight. Eldar wore his father's dark wool surcoat; his own had been soaked during the recovery of the Keep. The mandate had given him work, not an inheritance, and its limits weighed as heavily as its authority.
 
-"Do not turn into stone before you are twenty-five, Eldar," she murmured.
+Serella looked up from the written mandate. "Do not turn into stone before you are twenty-five, Eldar," she said quietly.
 
-"I will not," he promised her. And he meant it with every fibre of his will—though even then he felt how steeply the path narrowed once a man stood at the top of the ridge.
+"I will not," he promised his sister. And he meant it with every fibre of his will—though even then he felt how steeply the path narrowed once a man stood at the top of the ridge.
 
 ---
 
