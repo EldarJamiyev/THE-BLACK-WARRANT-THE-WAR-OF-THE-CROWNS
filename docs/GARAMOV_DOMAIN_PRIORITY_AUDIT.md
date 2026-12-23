@@ -320,7 +320,7 @@ The seven preferred characters have the following registered coverage:
 - Aliya Jamiyeva: two chapters, 10,029 and 12,851 words.
 - Serella Garamov: two chapters, 14,171 and 13,465 words.
 - Eldar Garamov: two chapters, 16,468 and 11,433 words.
-- Toğrul Garamov: one chapter, 11,301 words.
+- Toğrul Garamov: one chapter, 12,243 words.
 - Kael Draven: two chapters, 10,703 and 16,999 words.
 - Cedric Ravenshield: one chapter, 12,814 words.
 - Aldwin Crowe: two chapters, 14,279 and 10,312 words.

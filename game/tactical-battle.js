@@ -497,11 +497,37 @@ export function resolveTogrulBattleAvailability(snapshot = null, defaultPresent 
 const FIXED_STEP_MICROS = 10000; // 10ms = 0.01s exact integer microseconds
 let nextTacticalBattleSequence = 1;
 
+/**
+ * Resolve whether Toğrul is physically available to accompany this field force.
+ * Presence is based on the live Living Realm location and availability; scripted
+ * scenarios may explicitly establish either presence or absence.
+ */
+export function resolveTogrulBattlePresence({
+  life = null,
+  partyLocationId = null,
+  partyInTransit = false,
+  explicitlyPresent = null
+} = {}) {
+  if (typeof explicitlyPresent === 'boolean') return explicitlyPresent;
+  if (!life || !partyLocationId || partyInTransit) return false;
+  const availability = String(life.availability || 'available').toLowerCase();
+  const travelStatus = String(life.travelStatus || 'stationary').toLowerCase();
+  const unavailable = new Set([
+    'unavailable', 'unavailable_travel', 'deceased_historical', 'archived', 'away',
+    'medical_recovery', 'resting', 'in_transit', 'traveling', 'travelling'
+  ]);
+  return life.locationId === partyLocationId
+    && !unavailable.has(availability)
+    && !unavailable.has(travelStatus);
+}
+
 export class TacticalBattleEngine {
   constructor(options = {}) {
     this.battleSequence = Number.isFinite(options.battleSequence)
       ? Number(options.battleSequence)
       : nextTacticalBattleSequence++;
+    // A generic battle never silently grants Toğrul's specialist bonus.
+    this.togrulPresent = options.togrulPresent === true;
     this.customBattleId = options.battleId || null;
     this._accumulatedMicros = 0;
     this.fixedStepsExecuted = 0;
@@ -526,8 +552,13 @@ export class TacticalBattleEngine {
     } else {
       this.scenario = resolvedSpec;
     }
-    const defaultTogrulAttachment = (this.scenario.baseScenarioId || this.scenario.id) === 'frostgate_pass';
-    this.togrulBattleAvailability = resolveTogrulBattleAvailability(options.togrulReadiness, defaultTogrulAttachment);
+    const suppliedTogrulReadiness = options.togrulReadiness && typeof options.togrulReadiness === 'object'
+      ? {
+          ...options.togrulReadiness,
+          present: this.togrulPresent && options.togrulReadiness.present !== false
+        }
+      : options.togrulReadiness;
+    this.togrulBattleAvailability = resolveTogrulBattleAvailability(suppliedTogrulReadiness, this.togrulPresent);
     if (battleOptionsTitle(options.battleTitle)) this.scenario.title = options.battleTitle;
     if (battleOptionsTitle(options.battleSubtitle)) this.scenario.subtitle = options.battleSubtitle;
     if (options.enemyName) this.scenario.enemyName = options.enemyName;
@@ -615,7 +646,7 @@ export class TacticalBattleEngine {
     this.shakeTrauma = 0;
     this.battlePlateImg = options.battlePlateImg || null;
     this.togrulChampionPortrait = null;
-    if (typeof Image !== 'undefined') {
+    if (this.togrulBattleAvailability.available && typeof Image !== 'undefined') {
       const portrait = new Image();
       portrait.src = formatArtUrl(TOGRUL_GARAMOV_PORTRAIT);
       this.togrulChampionPortrait = portrait;

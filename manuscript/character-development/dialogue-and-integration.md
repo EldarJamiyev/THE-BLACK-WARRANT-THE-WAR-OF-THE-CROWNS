@@ -220,7 +220,7 @@ With Eldar, his voice becomes familiar and immediate. He answers plainly, accept
 
 Dialogue must preserve the immutable 100/100 Toğrul → Eldar loyalty invariant while allowing other relationship axes to respond to actual conduct. Fear, bribery, another person's rank or simulation drift must not transfer Toğrul's allegiance. A false message claiming to be from Eldar must be authenticated; loyalty does not mean obeying an impostor.
 
-The runtime dossier and voice profile are established. The 10,273-word [Toğrul viewpoint chapter](./chapters/19-togrul-garamov-the-black-thorn.md) and the separate [reference biography](../eldar-garamov/togrul-garamov-the-black-thorn.md) are the narrative sources for future scene development.
+The runtime dossier and voice profile are established. The 12,243-word [Toğrul viewpoint chapter](./chapters/19-togrul-garamov-the-black-thorn.md) and the separate [reference biography](../eldar-garamov/togrul-garamov-the-black-thorn.md) are the narrative sources for future scene development.
 
 
 ---
