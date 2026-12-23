@@ -596,6 +596,10 @@ When he entered the training yard, some people made room. Others did not. He lea
 
 The name remained. It was not a command.
 
+There were moments when the knowledge of another person's fear satisfied him. He did not confuse that satisfaction with necessity, and he did not pretend it was absent. The distinction mattered because the desire to make someone yield could outlast the reason for confronting them. His face did not change when he noticed it. Nothing in his expression made the appetite harmless.
+
+He had to learn that a frightened person could become less useful as a source of information. A man who agreed too quickly might be trying to end the encounter. A servant who avoided the passage might be avoiding him rather than concealing anything. Fear could explain a response; it could not establish guilt. He did not always like the difference, but he could not make the difference disappear.
+
 ## XIX. The morning before the message
 
 At Blackthorne Keep, the first hour of the day was still a time of ordinary work.
@@ -888,11 +892,15 @@ The waiting irritated him. He had to accept that his desire to act was not evide
 
 The training yard was empty when Toğrul returned later.
 
-A practice weapon had been left beside the rack. He recognised it as one used during the earlier exercise. Its grip had shifted, and the surface needed attention before the next person used it. He could have left it for the workshop. Instead, he carried it to the place where equipment awaiting inspection was put.
+A practice weapon had been left beside the rack. He recognised it as one used during the earlier exercise. Its grip had shifted; the leather had taken damp from the yard, and a narrow ridge had lifted under the wrapping. He ran his thumb along the haft, stopped before pulling the loose binding tighter, and checked the rack label.
+
+The workshop had its own order. A repair made by an unqualified hand could conceal a weakness rather than correct it. He carried the weapon to the inspection place, set it with the damaged section facing upward and wrote what he had observed. The note was short: grip loose, lower binding lifted, inspect before issue. He did not claim to know how the repair should be made.
 
 He did not attempt to repair it himself. He wrote a short note describing what he had seen and returned to the yard.
 
-The act felt too small to matter. It did not involve his body or a difficult opponent. No one would tell a story about it.
+The act felt too small to matter. It did not involve his body or a difficult opponent. No one would tell a story about it. A person would find the weapon where it belonged and know not to take it into the yard until it had been inspected. That was the whole result.
+
+The ordinary work had its own physical demands: water to wash the grit from his hands, a stiff strap that needed another person's eye, damp leather laid where it could dry without splitting, the smell of oil from the workshop and the cold iron edge of the rack against his knuckles. He did not need to turn any of it into a test of strength.
 
 He thought of Roderan's practical lessons, Elira's human measure of duty and the way Eldar had asked what he had done while the others were away at Frostgate. The small task had mattered because someone had to do it correctly. The same was true now.
 
