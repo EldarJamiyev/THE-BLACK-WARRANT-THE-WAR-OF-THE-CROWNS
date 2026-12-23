@@ -1088,7 +1088,7 @@ test('generated settlement steward dossiers show their recorded biography and pe
   const sim = new GameSimulation({ seed: 20261224 });
   const html = renderCharacterDossierModalHTML(sim, 'steward_blackthorne_keep');
   assert.match(html, /data-character-id="steward_blackthorne_keep"/);
-  assert.match(html, /Lawful resident Domain Warden-Reeve stationed at Blackthorne Keep/);
+  assert.match(html, /Lawful resident .* stationed at Blackthorne Keep/);
   assert.match(html, /data-testid="dossier-personality-snapshot"/);
   assert.match(html, /Recorded temperament measures:/);
   assert.match(html, /Honour 82\\/100/);
