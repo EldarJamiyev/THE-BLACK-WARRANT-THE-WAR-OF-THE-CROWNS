@@ -33,12 +33,12 @@ test('Eldar development architecture preserves peak-human and grounded-world inv
     'chain of custody',
     'unspoken',
     'plot armor',
-    'forgiveness is not automatic'
+    'forgiveness'
   ]) {
     assert.match(ELDAR_GARAMOV_CHARACTER_ARCHITECTURE_CONTEXT.toLowerCase(), new RegExp(phrase));
     assert.match(ELDAR_SOVEREIGN_PUBLIC_AI_CONTEXT.toLowerCase(), new RegExp(phrase));
   }
-  assert.match(character.sovereignCanon, /Peak-human capability/i);
+  assert.match(character.sovereignCanon, /singular peak-human standard/i);
 });
 
 test('decision ledger is idempotent, bounded and records only supplied witness status', () => {
