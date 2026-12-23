@@ -112,6 +112,7 @@ test('pass repair creates a finite paid project and applies completion effects o
   const repair = event.choices.find(item => item.id === 'maelor_fund_measured_pass_repair');
   assert.ok(repair?.domainLocationProject);
   assert.equal(repair.domainLocationProject.durationDays, 45);
+  assert.deepEqual(repair.domainLocationProject.completionRouteDelta, { id: 'rimegate_route', flowRatioDelta: 0.28 });
   assert.equal(repair.effects.treasurySM, -240);
   assert.deepEqual(repair.effects.settlementDelta, { id: 'ironvein', commercialActivity: -8, tradeIntegrity: 2 });
   // The engine applies the selected choice's immediate settlement delta before
@@ -130,6 +131,8 @@ test('pass repair creates a finite paid project and applies completion effects o
   assert.equal(state.livingRealm.settlementStates.ironvein.commercialActivity, 100);
   assert.equal(state.livingRealm.settlementStates.ironvein.tradeIntegrity, 77);
   assert.equal(state.livingRealm.settlementStates.ironvein.unrest, 26);
+  assert.equal(state.livingRealm.tradeRoutes[0].currentFlowRatio, 0.73);
+  assert.equal(state.livingRealm.tradeRoutes[0].status, 'open');
   tickCampaignWorldEvents(state);
   assert.equal(state.livingRealm.settlementStates.ironvein.commercialActivity, 100, 'completion applies exactly once');
 });
