@@ -145,6 +145,14 @@ test('all 138 canonical and regional characters render their full biography and 
     assert.match(html, /data-testid="dossier-biographical-narrative"/, 'missing continuous biography: ' + character.id);
     assert.match(html, /data-testid="dossier-expanded-literary-record"/, 'missing structured literary details: ' + character.id);
     assert.match(html, /data-testid="dossier-manuscript-index"/, 'missing manuscript archive: ' + character.id);
+    assert.match(html, /aria-expanded="true">Collapse Full Narrative/, 'full Biography & Personality must be open by default: ' + character.id);
+    const narrativeHost = html.match(/<div id="sdExpandedNarrativeHost" class="sd-expanded-narrative-host"([^>]*)>/);
+    assert.ok(narrativeHost, 'missing biography narrative host: ' + character.id);
+    assert.doesNotMatch(narrativeHost[1], /\\bhidden\\b/, 'biography and personality must be visible without an extra click: ' + character.id);
+    const biographyCardStart = html.indexOf('data-dossier-section="biography-personality"');
+    const intelligenceCardStart = html.indexOf('data-dossier-section="secrets-intelligence"', biographyCardStart);
+    const biographyCard = html.slice(biographyCardStart, intelligenceCardStart);
+    assert.doesNotMatch(biographyCard, /No extended biographical entry is archived for this figure yet\\./, 'biography fallback must be populated: ' + character.id);
     assert.ok(html.includes(profile.expandedJourney.document), 'missing individual journey document: ' + character.id);
     const linkedPaths = [...html.matchAll(/data-path="([^"]+)"/g)].map(match => match[1]);
     assert.ok(linkedPaths.length > 0, 'no readable source chapters linked: ' + character.id);
