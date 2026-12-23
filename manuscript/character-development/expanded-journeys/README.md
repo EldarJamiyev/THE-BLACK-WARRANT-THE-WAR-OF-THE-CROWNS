@@ -87,6 +87,7 @@ The current 108 identity paths now have a second, more scene-specific authoring 
 | [XIII — Main campaign weave](./13-winter-ledger-and-war-of-crowns-campaign-arcs.md) | Full campaign and factions | Interlocking crises, player choice and persistent aftermath |
 | [XIV — Relationship crucibles](./14-relational-crucibles-and-memory-arcs.md) | Major and supporting relationships | Specific scenes, directed change, memory and repair |
 | [XXXI — The Marks We Could Not Make](./31-the-marks-we-could-not-make.md) | Nine existing characters | Connected roadwork, payment, testimony and custody scenes |
+| [XL — The Sovereign Debts and Seven Electoral Vows](./40-the-sovereign-debts-and-seven-electoral-vows.md) | Seven imperial rulers, Isolde Valemont and all seven Electors | Fifteen individual political histories and three-stage campaign arcs with persistent, attributed decision records |
 
 The supplements contribute **23,956 words** of conditional story material. The original five volumes remain the foundation and have not been replaced. The new files do not create new historical facts, set player outcomes, resolve the succession or authorize unrestricted secret disclosure. Character-specific new paths are referenced by the existing journey registry; campaign and relationship documents are editorial sources, not extra NPC prompt payloads.
 
@@ -252,3 +253,12 @@ The cycle is authorial pre-campaign history, not an additional battle, office, s
 ## Supplementary Garamov Domain supporting-cast cycle — Volume XXXVIII
 
 [**XXXVIII — The Accounts That Survive**](./38-the-accounts-that-survive.md) is a ten-scene, multi-viewpoint pre-campaign cycle for Mara Venn, Rellan Quist, Savin Merrow, Deren Kaust, Garran Holt, Mistress Elowen, Harlan Wycliffe, Korvin Varga, Dorrik Vask, Hadrik Stonehand, Ysabet Marlowe, Torren Reed, Aveline Dorr, Halric Sorne, Cedric Ravenshield, Aldwin Crowe, Kael Draven, Tavian Rusk and the central Garamov household of Eldar, Aliya, Serella and Toğrul. Its nine three-stage playable chains connect market measurement, freight bonds, testimony provenance, Grey Pennon muster authority, Keep access, medical recovery, estate and crossing maintenance, Deep Reach safe work and Widow's Wall. The scenes remain author-only; player choices, not manuscript prose, create campaign memories and persistent institutional decisions. It is not a new full-length single-viewpoint chapter and does not alter the existing chapter-completion register.
+
+
+## Supplementary sovereign and Elector histories — Volume XL
+
+[**XL — The Sovereign Debts and Seven Electoral Vows**](./40-the-sovereign-debts-and-seven-electoral-vows.md) adds fifteen bounded viewpoint histories for **Rovan III, Darius Varkhan, Arslan Temur, Yseld Avarenne, Talia Ordel, Ysra Hald, Maelin Thornhart, Isolde Valemont, Aurelian IX, Cedric Ashbourne, Valric Thornwall, Elsbeth Goldmere, Othmar, Oswin Ironholt and Lysa Quill**.
+
+The cycle follows each office into ordinary work: watch returns, provincial capacity, cistern queues, pass maintenance, river gauges, ship readiness, Guest Right, palace notices, sanctuary, house mandates, village patrols, grain receipts, safe-conduct guarantees, foundry fuel and city tallies. Its scenes are authorial history and do not change initial NPC memory, relationship state, policy or campaign outcomes.
+
+The matching gameplay integration adds fifteen three-stage campaign arcs (45 stages and 135 choices) to the existing authored-event system. Player choices write attributed sovereign/elector records that survive save/load and appear in Royal Court → Realm Intel. Those records never cast votes, settle succession, authorize a treaty, change jurisdiction, add military strength or turn a forecast into a delivered resource. The existing four-of-seven recognition rule and all canon boundaries remain binding.
