@@ -240,13 +240,14 @@ function renderHistoricalParentDossierHTML(dossier, navMeta = {}) {
               <div class="dossier-title">${esc(dossier.title)}</div>
               <p class="dossier-prose artisan-dropcap">${esc(dossier.summary)}</p>
               <p class="intel-note">${esc(record.archiveNotice || 'This is a historical archive entry, not an active campaign character.')}</p>
+              <p class="intel-note">${esc(record.profileNotice || 'Interpretive character-development guidance is separated from established biographical anchors.')}</p>
             </div>
             <div class="dossier-section" data-testid="historical-parent-chronology">
               <h3 class="artisan-book-ribbon">Established Life Chronology</h3>
               <div class="dossier-life-chronology">
                 ${chronology.map(item => `
-                  <article class="intel-row-item" data-timeline-age="${esc(item.age ?? '')}">
-                    <div class="intel-row-title"><strong>${esc(item.age != null ? 'Age ' + item.age : 'Undated')} · ${esc(item.title || 'Life event')}</strong></div>
+                  <article class="intel-row-item" data-timeline-age="${esc(item.ageLabel || item.age || '')}">
+                    <div class="intel-row-title"><strong>${esc(item.ageLabel || (item.age != null ? 'Age ' + item.age : 'Undated'))} · ${esc(item.title || 'Life event')}</strong></div>
                     <div class="intel-row-sub">${esc(item.record || '')}</div>
                   </article>
                 `).join('')}
