@@ -624,7 +624,7 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                 <article class="bw-parchment-card sd-card-full" data-dossier-section="biography-personality" data-sd-filterable="true">
                   <h2 class="sd-card-heading">I. Biography &amp; Personality</h2>
                   <div class="sd-bio-split">
-                    <div class="sd-bio-prose">
+                    <div class="sd-bio-prose is-expanded">
                       <p class="dossier-prose artisan-dropcap">${esc(primaryBioSummary)}</p>
                       ${personalitySnapshot ? `<p class="sd-personality-snapshot" data-testid="dossier-personality-snapshot"><strong>Personality, pressures and independent aims:</strong> ${esc(personalitySnapshot)}</p>` : ''}
                       ${dossier.voiceProfile && dossier.voiceProfile.available !== false ? `
