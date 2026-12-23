@@ -4834,6 +4834,23 @@ class BlackWarrantApp {
     const backdrop = document.getElementById('modalBackdrop');
     backdrop.innerHTML = renderAudioMixerModalHTML(audio, this.mixerMoodFilter || 'all');
     backdrop.classList.add('open');
+    const searchInput = backdrop.querySelector('#mixerTrackSearchInput');
+    if (searchInput) {
+      if (this.mixerTrackSearchQuery) {
+        searchInput.value = this.mixerTrackSearchQuery;
+      }
+      const applyFilter = () => {
+        const q = String(searchInput.value || '').trim().toLowerCase();
+        this.mixerTrackSearchQuery = searchInput.value || '';
+        const rows = backdrop.querySelectorAll('.mixer-track-row');
+        for (const row of rows) {
+          const text = (row.textContent || '').toLowerCase();
+          row.style.display = (!q || text.includes(q)) ? '' : 'none';
+        }
+      };
+      searchInput.addEventListener('input', applyFilter);
+      if (this.mixerTrackSearchQuery) applyFilter();
+    }
   }
 
   openFrontierInterceptionModal(interception) {

@@ -1,12 +1,12 @@
 /* Custom interactive world atlas — Unified Dark Slate / Muted Gold / Aged Vellum Design Tokens */
 #worldmap {
-  --bg-obsidian: #0b0e14;
-  --surface-iron: #141821;
-  --gold: #d4b36e;
-  --gold-bright: #f1dfb2;
-  --ink: #ece5d5;
-  --ink-muted: #a6a39b;
-  --crimson: #b84a4e;
+  --bg-obsidian: var(--bw-obsidian-950, #0c0a09);
+  --surface-iron: var(--bw-espresso-800, #1a1512);
+  --gold: var(--bw-gold-400, #c69f58);
+  --gold-bright: var(--bw-gold-200, #f1dfb2);
+  --ink: var(--bw-ink-light, #f2ebdc);
+  --ink-muted: var(--bw-ink-light-muted, #c2b6a1);
+  --crimson: var(--bw-crimson-500, #9a272c);
   --serif: var(--font-display, 'Cinzel', Georgia, serif);
   --prose: var(--font-prose, 'Source Serif 4', Georgia, serif);
   --sans: var(--font-ui, 'Source Sans 3', system-ui, sans-serif);

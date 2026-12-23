@@ -5,15 +5,15 @@
    ========================================================================== */
 
 :root {
-  --bw-obsidian: #06070a;
-  --bw-charcoal: #101216;
-  --bw-slate: #181c23;
-  --bw-gold: #d4b36e;
-  --bw-champagne: #ebd8a8;
+  --bw-obsidian: var(--bw-obsidian-950, #0c0a09);
+  --bw-charcoal: var(--bw-obsidian-900, #120f0d);
+  --bw-slate: var(--bw-espresso-800, #1a1512);
+  --bw-gold: var(--bw-gold-400, #c69f58);
+  --bw-champagne: var(--bw-gold-200, #f1dfb2);
   --bw-amber: #e28d3b;
-  --bw-ink: #f0ebe0;
-  --bw-muted: #a49f94;
-  --bw-hairline: rgba(212, 179, 110, 0.24);
+  --bw-ink: var(--bw-ink-light, #f2ebdc);
+  --bw-muted: var(--bw-ink-light-muted, #c2b6a1);
+  --bw-hairline: rgba(198, 159, 88, 0.28);
   --font-engraved: var(--font-display, "Cinzel", "Copperplate", "Trajan Pro", Georgia, serif);
   --font-body: var(--font-ui, system-ui, -apple-system, "Segoe UI", sans-serif);
   --font-chronicle: var(--font-prose, Georgia, "Times New Roman", serif);

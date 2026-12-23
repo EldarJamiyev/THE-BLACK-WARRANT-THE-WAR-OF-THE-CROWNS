@@ -55,3 +55,12 @@ test('Sovereign UI Redesign: Character Dossier matches Obsidian/Gold/Parchment a
   assert.match(html, /Discipline:<\/span>\s*<strong>100<\/strong>/, 'Eldar Discipline must be 100/100 peak-human');
   assert.match(html, /Loyalty:<\/span>\s*<strong>100<\/strong>/, 'Eldar Loyalty must be 100/100 peak-human');
 });
+
+test('Sovereign UI Redesign: Audio Mixer includes live 40-track filter input and unified crimson close button', async () => {
+  const { renderAudioMixerModalHTML, renderAISettingsModalHTML } = await import('../game/ui-modals.js');
+  const mixerHtml = renderAudioMixerModalHTML(null, 'all');
+  assert.match(mixerHtml, /id="mixerTrackSearchInput"/, 'Audio Mixer must render live track search filter');
+  assert.match(mixerHtml, /bw-btn-close-crimson/, 'Audio Mixer must use unified crimson close button');
+  const aiHtml = renderAISettingsModalHTML();
+  assert.match(aiHtml, /bw-btn-close-crimson/, 'AI Hub must use unified crimson close button');
+});

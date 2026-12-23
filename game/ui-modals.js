@@ -886,7 +886,7 @@ export function renderDialogueStageHTML(parleyData, activeStanceId, transcript, 
             <div style="display:flex;gap:5px;flex-wrap:wrap">
               <button type="button" class="cmd-btn" data-action="open-ai-settings">AI Settings</button>
               <button type="button" class="cmd-btn" data-action="open-writ-drafter">Writ Seal</button>
-              <button type="button" id="btnConcludeParley" class="cmd-btn" data-action="close-modal">Conclude [Esc]</button>
+              <button type="button" id="btnConcludeParley" class="cmd-btn bw-btn-close-crimson" data-action="close-modal">✕ Conclude (Esc)</button>
             </div>
           </div>
           ${contextCue && contextCue.available ? `
@@ -1573,7 +1573,7 @@ export function renderAISettingsModalHTML(status = getGeminiBridgeStatus(), user
           </div>
           <div class="artisan-ai-header-actions">
             <button type="button" class="cmd-btn gold" data-action="test-ai-connection">Test All Connections</button>
-            <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+            <button type="button" class="cmd-btn bw-btn-close-crimson" data-action="close-modal">✕ Close (Esc)</button>
           </div>
         </div>
       </div>
@@ -2301,7 +2301,7 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
           <h2 class="artisan-mixer-title">Sovereign Audio Mixer &amp; 40-Track Chronicle</h2>
           <small class="artisan-mixer-sub">Single-Soundtrack Guarantee · -8 dB Voice Ducking · Non-Musical Environmental Air</small>
         </div>
-        <button type="button" class="cmd-btn" data-action="close-modal">Close [Esc]</button>
+        <button type="button" class="cmd-btn bw-btn-close-crimson" data-action="close-modal">✕ Close (Esc)</button>
       </div>
 
       <div class="settlement-content artisan-mixer-body">
@@ -2331,6 +2331,9 @@ export function renderAudioMixerModalHTML(audioEngine, activeMoodFilter = 'all')
             <div class="mixer-card artisan-mixer-library">
               <div class="artisan-mixer-card-head">
                 <h4>Soundtrack Library (${tracks.length} Tracks)</h4>
+              </div>
+              <div class="mixer-track-search-row">
+                <input type="search" id="mixerTrackSearchInput" class="mixer-track-search-input" data-mixer-track-filter="true" placeholder="Filter 40 tracks by title, composer, or mood…" aria-label="Filter soundtrack library">
               </div>
               <div class="artisan-mood-pills">
                 ${moodFilters.map(f => `

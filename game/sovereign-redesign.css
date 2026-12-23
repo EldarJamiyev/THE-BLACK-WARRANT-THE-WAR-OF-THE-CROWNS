@@ -1009,6 +1009,89 @@
   background: linear-gradient(180deg, #191410 0%, #110e0b 100%) !important;
   border-bottom: 1px solid rgba(198, 159, 88, 0.45) !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55) !important;
+  gap: 8px !important;
+}
+
+.hud-topbar .topbar-brand-stat {
+  gap: 6px !important;
+}
+
+.hud-topbar .topbar-crest {
+  background: linear-gradient(180deg, #271e17 0%, #17120e 100%) !important;
+  border: 1px solid rgba(198, 159, 88, 0.52) !important;
+  border-radius: 6px !important;
+  color: var(--bw-gold-200) !important;
+  transition: border-color 140ms ease, transform 120ms ease;
+}
+.hud-topbar .topbar-crest:hover {
+  border-color: var(--bw-gold-200) !important;
+  transform: translateY(-1px);
+}
+
+.hud-topbar .util-btn,
+.hud-topbar .speed-btn {
+  background: linear-gradient(180deg, #231c16 0%, #16110e 100%) !important;
+  border: 1px solid rgba(198, 159, 88, 0.36) !important;
+  color: var(--bw-ink-light) !important;
+  border-radius: 5px !important;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.hud-topbar .util-btn:hover,
+.hud-topbar .speed-btn:hover {
+  border-color: var(--bw-gold-300) !important;
+  background: linear-gradient(180deg, #2f251d 0%, #1e1712 100%) !important;
+  color: var(--bw-gold-200) !important;
+}
+
+.hud-topbar .speed-btn.active,
+.hud-topbar .util-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #7b1d22 0%, #521216 100%) !important;
+  border-color: var(--bw-gold-300) !important;
+  color: var(--bw-gold-200) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 182, 0.25) !important;
+}
+
+.hud-topbar #btnToggleSeatView,
+.hud-topbar #btnOpenWarCouncil {
+  border-color: rgba(198, 159, 88, 0.55) !important;
+  color: var(--bw-gold-200) !important;
+}
+
+.hud-topbar #btnMenuPause {
+  border-color: rgba(181, 56, 63, 0.65) !important;
+  background: linear-gradient(180deg, #4b171b 0%, #2c0d10 100%) !important;
+  color: #f8e4d4 !important;
+}
+
+.hud-topbar .clock-readout {
+  background: rgba(12, 10, 8, 0.85) !important;
+  border: 1px solid rgba(198, 159, 88, 0.34) !important;
+  border-radius: 5px !important;
+  color: var(--bw-gold-200) !important;
+  padding: 4px 9px !important;
+}
+
+.hud-topbar .stat-pill {
+  background: rgba(26, 21, 18, 0.92) !important;
+  border: 1px solid rgba(198, 159, 88, 0.28) !important;
+  border-radius: 5px !important;
+}
+
+@media (max-width: 1420px) {
+  .hud-topbar {
+    padding-inline: 8px !important;
+    font-size: 11.5px;
+  }
+  .hud-topbar .util-btn,
+  .hud-topbar .speed-btn {
+    padding: 4px 7px !important;
+    font-size: 11px !important;
+  }
+  .hud-topbar .clock-readout {
+    font-size: 11px !important;
+    padding: 3px 7px !important;
+  }
 }
 
 /* Dynamic zero-overlap positioning driven by ResizeObserver --hud-top-offset */
@@ -1017,7 +1100,15 @@
   bottom: 76px !important;
   padding-bottom: 14px !important;
   background: linear-gradient(180deg, rgba(20, 16, 13, 0.96) 0%, rgba(14, 11, 9, 0.97) 100%) !important;
-  border-color: rgba(198, 159, 88, 0.36) !important;
+  border-color: rgba(198, 159, 88, 0.38) !important;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+.left-statecraft-rail .rail-btn.active {
+  background: linear-gradient(90deg, rgba(123, 29, 34, 0.82) 0%, rgba(44, 32, 22, 0.94) 100%) !important;
+  border-color: var(--bw-gold-300) !important;
+  color: var(--bw-gold-200) !important;
 }
 
 .statecraft-drawer {
@@ -1026,20 +1117,55 @@
   background: linear-gradient(180deg, #171310 0%, #110e0c 100%) !important;
   border: 1.5px solid var(--bw-gold-400) !important;
   border-radius: 8px !important;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82) !important;
+  overscroll-behavior: contain;
 }
 
 .right-outliner {
   top: calc(var(--hud-top-offset, 80px) + 6px) !important;
+  bottom: 196px !important;
   background: linear-gradient(180deg, rgba(20, 16, 13, 0.97) 0%, rgba(14, 11, 9, 0.98) 100%) !important;
-  border-color: rgba(198, 159, 88, 0.38) !important;
+  border: 1px solid rgba(198, 159, 88, 0.42) !important;
+  border-radius: 8px !important;
+  overscroll-behavior: contain;
 }
 
-/* Warm-Parchment High-Contrast Map Hover Tooltip */
+.right-outliner .outliner-head {
+  background: linear-gradient(180deg, #211a14 0%, #15110e 100%) !important;
+  border-bottom: 1px solid rgba(198, 159, 88, 0.3) !important;
+}
+
+.right-outliner .outliner-tab-btn.active {
+  background: linear-gradient(180deg, #7b1d22 0%, #521317 100%) !important;
+  color: var(--bw-gold-200) !important;
+  border-color: var(--bw-gold-400) !important;
+}
+
+.right-outliner .hover-readout-card {
+  background: var(--bw-parchment-grad) !important;
+  color: var(--bw-ink-dark) !important;
+  border: 1px solid var(--bw-parchment-border) !important;
+  border-radius: 6px !important;
+}
+.right-outliner .hover-readout-card strong {
+  color: var(--bw-ink-dark-strong) !important;
+}
+.right-outliner .hover-readout-card span {
+  color: var(--bw-ink-dark-muted) !important;
+}
+
+.right-outliner #mapSearchInput {
+  background: #0d0a08 !important;
+  border: 1px solid rgba(198, 159, 88, 0.38) !important;
+  color: var(--bw-ink-light) !important;
+}
+
+/* Warm-Parchment High-Contrast Map Hover Tooltip & Nested CK3 Tooltips */
 .map-hover-tooltip {
   background: var(--bw-parchment-grad) !important;
   color: var(--bw-ink-dark) !important;
   border: 1.5px solid var(--bw-gold-400) !important;
+  border-radius: 7px !important;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72) !important;
 }
 .map-hover-tooltip strong {
@@ -1050,14 +1176,74 @@
   color: var(--bw-ink-dark-muted);
 }
 
-/* Sleek Obsidian Bottom Dock & Quick Lens Strip */
+.ck-tooltip {
+  background: var(--bw-obsidian-grad) !important;
+  border: 1.5px solid var(--bw-gold-400) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.85) !important;
+  color: var(--bw-ink-light) !important;
+}
+.ck-tooltip .ck-tt-head {
+  border-bottom: 1px solid rgba(198, 159, 88, 0.32) !important;
+}
+.ck-tooltip .ck-tt-head strong {
+  color: var(--bw-gold-200) !important;
+  font-family: var(--font-display);
+}
+.ck-tooltip .ck-tt-badge {
+  background: rgba(123, 29, 34, 0.75) !important;
+  border: 1px solid var(--bw-gold-400) !important;
+  color: var(--bw-gold-200) !important;
+}
+.ck-tooltip .ck-tt-rows {
+  background: var(--bw-parchment-grad) !important;
+  color: var(--bw-ink-dark) !important;
+  border: 1px solid var(--bw-parchment-border) !important;
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+.ck-tooltip .ck-tt-row span {
+  color: var(--bw-ink-dark-muted) !important;
+}
+.ck-tooltip .ck-tt-row strong {
+  color: var(--bw-ink-dark-strong) !important;
+}
+.ck-tooltip .ck-tt-row strong.good {
+  color: #1c5f35 !important;
+}
+.ck-tooltip .ck-tt-row strong.warn {
+  color: #8b2025 !important;
+}
+
+/* Sleek Obsidian Bottom Dock, Quick Lens Strip & Sovereign Medallion */
 .bottom-rpg-dock,
+.selected-force-strip,
 .quick-lens-bar,
 .map-zoom-controls,
 .map-legend-hud,
 .minimap-hud {
   background: rgba(18, 15, 13, 0.96) !important;
-  border-color: rgba(198, 159, 88, 0.42) !important;
+  border: 1px solid rgba(198, 159, 88, 0.44) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65) !important;
+}
+
+.quick-lens-btn.active,
+.zoom-pill.active,
+.lens-btn.active {
+  background: linear-gradient(180deg, #7b1d22 0%, #521216 100%) !important;
+  border-color: var(--bw-gold-300) !important;
+  color: var(--bw-gold-200) !important;
+}
+
+.sovereign-medallion {
+  background: linear-gradient(180deg, #1d1712 0%, #110d0a 100%) !important;
+  border: 1.5px solid var(--bw-gold-400) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72) !important;
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+.sovereign-medallion:hover {
+  transform: translateY(-2px);
+  border-color: var(--bw-gold-200) !important;
 }
 
 /* ==========================================================================
@@ -1075,7 +1261,40 @@
 
 .title-stage-left {
   background: linear-gradient(180deg, #181310 0%, #110e0c 100%) !important;
-  border-inline-end: 1px solid rgba(198, 159, 88, 0.35) !important;
+  border-inline-end: 1px solid rgba(198, 159, 88, 0.38) !important;
+}
+
+.title-stage-left .btn-primary-gold,
+.sovereign-launch-btn {
+  background: linear-gradient(180deg, #e2c27d 0%, #c69f58 55%, #a27c38 100%) !important;
+  color: #16100a !important;
+  border: 1px solid #f4dea8 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48) !important;
+}
+
+.title-stage-left .btn-secondary-iron {
+  background: linear-gradient(180deg, #241c16 0%, #17120e 100%) !important;
+  border: 1px solid rgba(198, 159, 88, 0.36) !important;
+  color: var(--bw-ink-light) !important;
+}
+.title-stage-left .btn-secondary-iron:hover {
+  border-color: var(--bw-gold-300) !important;
+  background: linear-gradient(180deg, #30251d 0%, #1f1812 100%) !important;
+  color: var(--bw-gold-200) !important;
+}
+
+#titleScreen #selectedSovereignCard.artisan-vellum-sheet {
+  background: var(--bw-parchment-grad) !important;
+  border: 1.5px solid var(--bw-gold-400) !important;
+  color: var(--bw-ink-dark) !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72) !important;
+}
+
+#titleScreen .tone-btn.active {
+  background: linear-gradient(180deg, #7b1d22 0%, #521317 100%) !important;
+  border-color: var(--bw-gold-400) !important;
+  color: var(--bw-gold-200) !important;
 }
 
 .title-bottombar {
@@ -1083,20 +1302,106 @@
   border-top: 1px solid rgba(198, 159, 88, 0.35) !important;
 }
 
+/* Historical Codex Drawer */
+.title-codex-drawer {
+  background: var(--bw-obsidian-grad) !important;
+  border-inline-start: 1.5px solid var(--bw-gold-400) !important;
+}
+.title-codex-tab[aria-selected="true"] {
+  background: linear-gradient(180deg, #7b1d22 0%, #521317 100%) !important;
+  border-color: var(--bw-gold-300) !important;
+  color: var(--bw-gold-200) !important;
+}
+.title-codex-reader {
+  background: var(--bw-parchment-grad) !important;
+  color: var(--bw-ink-dark) !important;
+  border: 1px solid var(--bw-parchment-border) !important;
+  border-radius: 7px !important;
+}
+.title-codex-reader h3,
+.title-codex-reader strong {
+  color: var(--bw-ink-dark-strong) !important;
+}
+.title-codex-reader p,
+.title-codex-reader li,
+.title-codex-reader small {
+  color: var(--bw-ink-dark) !important;
+}
+
+/* Pause & Settings Modal */
 .pause-card {
+  width: min(490px, 94dvw) !important;
   background: var(--bw-obsidian-grad) !important;
   border: 1.5px solid var(--bw-gold-400) !important;
   border-radius: 10px !important;
   box-shadow: var(--bw-shadow-modal) !important;
+  padding: 22px 24px !important;
+}
+
+.pause-card h2 {
+  color: var(--bw-gold-200) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(198, 159, 88, 0.3);
 }
 
 .pause-stat-tile {
   background: var(--bw-parchment-grad) !important;
   color: var(--bw-ink-dark) !important;
   border: 1px solid var(--bw-parchment-border) !important;
+  border-radius: 6px !important;
 }
-.pause-stat-tile small { color: var(--bw-ink-dark-muted) !important; }
+.pause-stat-tile small { color: var(--bw-ink-dark-muted) !important; font-weight: 700; }
 .pause-stat-tile strong { color: var(--bw-ink-dark-strong) !important; }
+
+/* Cognitive Engine & AI Settings Modal */
+.artisan-ai-modal {
+  width: min(92dvw, 980px) !important;
+  max-width: 980px !important;
+  max-height: 92dvh !important;
+  background: var(--bw-obsidian-900) !important;
+  border: 1.5px solid var(--bw-gold-400) !important;
+  border-radius: 10px !important;
+}
+
+.artisan-ai-section {
+  background: var(--bw-espresso-800) !important;
+  border: 1px solid rgba(198, 159, 88, 0.28) !important;
+  border-radius: 8px !important;
+  padding: 13px 15px !important;
+}
+
+.artisan-arch-card.active {
+  background: linear-gradient(180deg, rgba(123, 29, 34, 0.42) 0%, rgba(44, 24, 18, 0.94) 100%) !important;
+  border-color: var(--bw-gold-300) !important;
+}
+
+.artisan-ai-input {
+  background: #0d0a08 !important;
+  border: 1px solid rgba(198, 159, 88, 0.36) !important;
+  color: var(--bw-ink-light) !important;
+  border-radius: 5px !important;
+}
+
+/* Command Palette Spotlight */
+.cmd-palette-modal {
+  width: min(700px, 94dvw) !important;
+  background: var(--bw-obsidian-grad) !important;
+  border: 1.5px solid var(--bw-gold-400) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--bw-shadow-modal) !important;
+}
+.cmd-palette-input {
+  background: #0d0a08 !important;
+  border-bottom: 1px solid rgba(198, 159, 88, 0.38) !important;
+  color: var(--bw-ink-light) !important;
+}
+.cmd-palette-item.selected,
+.cmd-palette-item:hover {
+  background: linear-gradient(90deg, rgba(123, 29, 34, 0.45) 0%, rgba(198, 159, 88, 0.14) 100%) !important;
+  border-color: var(--bw-gold-400) !important;
+}
 
 /* ==========================================================================
    PHASE 4 — ALL 15 STATECRAFT DRAWERS & SETTLEMENT HUB / SOVEREIGN SEAT
@@ -1104,34 +1409,277 @@
 
 .statecraft-drawer .drawer-header {
   background: linear-gradient(180deg, #1e1813 0%, #14100d 100%);
-  border-bottom: 1px solid rgba(198, 159, 88, 0.38);
+  border-bottom: 1px solid rgba(198, 159, 88, 0.4);
   padding: 12px 16px;
+}
+
+.statecraft-drawer .drawer-header h2 {
+  color: var(--bw-gold-200);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 15px;
+}
+
+.statecraft-drawer #closeDrawerBtn {
+  border-color: rgba(181, 56, 63, 0.72) !important;
+  background: linear-gradient(180deg, #651c20 0%, #441215 100%) !important;
+  color: #f8e9dc !important;
+}
+
+.statecraft-drawer .drawer-body {
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  padding: 14px !important;
 }
 
 .statecraft-drawer .drawer-section {
   background: var(--bw-espresso-800);
-  border: 1px solid rgba(198, 159, 88, 0.26);
+  border: 1px solid rgba(198, 159, 88, 0.28);
   border-radius: 8px;
   padding: 13px 14px;
 }
 
 .statecraft-drawer .drawer-section h3 {
   color: var(--bw-gold-200);
-  border-bottom: 1px solid rgba(198, 159, 88, 0.22);
+  border-bottom: 1px solid rgba(198, 159, 88, 0.24);
   padding-bottom: 6px;
   margin-bottom: 10px;
 }
 
-.settlement-hub {
+.statecraft-drawer .kv-row {
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+.statecraft-drawer .kv-row:nth-child(even) {
+  background: rgba(255, 245, 224, 0.03);
+}
+
+.blackfrost-hero {
+  background: linear-gradient(135deg, #1b1511 0%, #14171d 60%, #110e0c 100%) !important;
+  border-color: rgba(198, 159, 88, 0.42) !important;
+}
+
+/* Settlement Hub & Sovereign Seat */
+.settlement-hub,
+.sovereign-seat-view .settlement-hub {
   background: var(--bw-obsidian-900) !important;
   border: 1.5px solid var(--bw-gold-400) !important;
   border-radius: 10px !important;
   box-shadow: var(--bw-shadow-modal) !important;
 }
 
+.settlement-tabs {
+  background: linear-gradient(180deg, #191410 0%, #120e0b 100%) !important;
+  border-bottom: 1px solid rgba(198, 159, 88, 0.36) !important;
+  padding: 8px 14px !important;
+  gap: 6px !important;
+}
+
+.settlement-tabs .tab-btn {
+  border-radius: 6px !important;
+  border: 1px solid rgba(198, 159, 88, 0.26) !important;
+  background: rgba(28, 22, 18, 0.85) !important;
+  color: var(--bw-ink-light-muted) !important;
+  font-weight: 600 !important;
+}
+
+.settlement-tabs .tab-btn.active {
+  background: linear-gradient(180deg, #7b1d22 0%, #521317 100%) !important;
+  border-color: var(--bw-gold-300) !important;
+  color: var(--bw-gold-200) !important;
+}
+
 /* ==========================================================================
-   PHASE 5 — PARLEY STAGE, TACTICAL WAR-TABLE & 40-TRACK AUDIO MIXER
+   PHASE 5 — PARLEY STAGE, TACTICAL WAR-TABLE, 40-TRACK AUDIO MIXER & MODALS
    ========================================================================== */
+
+/* CRPG Sovereign Parley Stage — Obsidian Sidebars + Warm Parchment Reading Column */
+.artisan-parley-stage {
+  width: min(94dvw, 1460px) !important;
+  height: min(92dvh, 920px) !important;
+  background: var(--bw-obsidian-900) !important;
+  border: 1.5px solid var(--bw-gold-400) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--bw-shadow-modal) !important;
+}
+
+.artisan-parley-stage .dialogue-prose-scroll {
+  background: linear-gradient(180deg, rgba(246, 236, 217, 0.97) 0%, rgba(235, 221, 194, 0.97) 100%) !important;
+  color: var(--bw-ink-dark) !important;
+  border: 1px solid var(--bw-parchment-border) !important;
+  border-radius: 8px !important;
+  padding: 16px 18px !important;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+.artisan-parley-stage .scene-narration {
+  color: #3a2b1c !important;
+  border-inline-start: 3px solid var(--bw-gold-400) !important;
+  background: rgba(198, 159, 88, 0.14) !important;
+  padding: 10px 12px !important;
+  border-radius: 0 5px 5px 0 !important;
+}
+
+.artisan-parley-stage .npc-speech-block {
+  background: rgba(255, 251, 242, 0.85) !important;
+  border: 1px solid #cab389 !important;
+  border-inline-start: 3px solid var(--bw-crimson-600) !important;
+  color: var(--bw-ink-dark-strong) !important;
+  border-radius: 6px !important;
+  padding: 11px 14px !important;
+}
+
+.artisan-parley-stage .player-speech-block {
+  background: rgba(24, 19, 15, 0.92) !important;
+  border: 1px solid var(--bw-gold-400) !important;
+  color: var(--bw-ink-light) !important;
+  border-radius: 6px !important;
+  padding: 10px 13px !important;
+}
+.artisan-parley-stage .player-speech-block strong {
+  color: var(--bw-gold-200) !important;
+}
+
+.artisan-parley-stage #parleyFreeTextInput {
+  background: #0d0a08 !important;
+  border: 1px solid rgba(198, 159, 88, 0.45) !important;
+  color: var(--bw-ink-light) !important;
+  border-radius: 6px !important;
+}
+
+/* 40-Track Sovereign Audio Mixer / Music Player */
+.artisan-mixer-modal {
+  width: min(92dvw, 1340px) !important;
+  max-height: 90dvh !important;
+  background: var(--bw-obsidian-900) !important;
+  border: 1.5px solid var(--bw-gold-400) !important;
+  border-radius: 10px !important;
+}
+
+.artisan-mixer-header {
+  background: linear-gradient(180deg, #1d1712 0%, #120e0b 100%) !important;
+  border-bottom: 1px solid rgba(198, 159, 88, 0.4) !important;
+}
+
+.artisan-mixer-now-playing.artisan-vellum-sheet {
+  background: var(--bw-parchment-grad) !important;
+  color: var(--bw-ink-dark) !important;
+  border: 1.5px solid var(--bw-gold-400) !important;
+  border-radius: 8px !important;
+}
+
+.mixer-track-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.mixer-track-search-input {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(198, 159, 88, 0.38);
+  background: #0d0a08;
+  color: var(--bw-ink-light);
+  font-size: 12px;
+}
+
+.mixer-track-list.artisan-vellum-sheet {
+  background: var(--bw-parchment-grad) !important;
+  border: 1px solid var(--bw-parchment-border) !important;
+  border-radius: 7px !important;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+.artisan-track-row.active {
+  background: linear-gradient(90deg, rgba(123, 29, 34, 0.18) 0%, rgba(198, 159, 88, 0.28) 100%) !important;
+  border-color: var(--bw-crimson-600) !important;
+}
+
+.artisan-mixer-panel,
+.artisan-mixer-library {
+  background: var(--bw-espresso-800) !important;
+  border: 1px solid rgba(198, 159, 88, 0.3) !important;
+  border-radius: 8px !important;
+}
+
+/* Book I Pre-War Novel Reader — Warm Parchment Reading Page */
+.chronicle-book-sidebar {
+  background: var(--bw-obsidian-900) !important;
+  border-inline-end: 1px solid rgba(198, 159, 88, 0.35) !important;
+  scrollbar-gutter: stable;
+}
+
+.chronicle-book-toc-btn.active {
+  background: linear-gradient(90deg, rgba(123, 29, 34, 0.65) 0%, rgba(44, 30, 20, 0.92) 100%) !important;
+  border-color: var(--bw-gold-300) !important;
+}
+
+.chronicle-book-prose {
+  background: #14100d !important;
+  scrollbar-gutter: stable;
+}
+
+.chronicle-book-article {
+  background: var(--bw-parchment-grad) !important;
+  color: var(--bw-ink-dark) !important;
+  border: 1.5px solid var(--bw-parchment-border) !important;
+  border-radius: 8px !important;
+  padding: 24px 28px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.chronicle-book-article h2,
+.chronicle-book-article h3,
+.chronicle-book-article strong {
+  color: var(--bw-ink-dark-strong) !important;
+}
+
+.chronicle-book-article p {
+  color: var(--bw-ink-dark) !important;
+}
+
+.chronicle-book-article small {
+  color: var(--bw-ink-dark-muted) !important;
+}
+
+.chronicle-book-article .book-epigraph-box {
+  background: rgba(198, 159, 88, 0.16) !important;
+  border-inline-start: 3px solid var(--bw-crimson-600) !important;
+  color: #3a2a19 !important;
+}
+
+.chronicle-book-article .book-entity-tag {
+  background: rgba(123, 29, 34, 0.1) !important;
+  border: 1px solid rgba(123, 29, 34, 0.32) !important;
+  color: #4f171b !important;
+}
+
+/* Dilemma, War Council, Peace Conference, Family Tree & Decision Forecast Cards */
+.dilemma-card,
+.ft-modal {
+  background: var(--bw-obsidian-grad) !important;
+  border: 1.5px solid var(--bw-gold-400) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--bw-shadow-modal) !important;
+}
+
+.decision-forecast-card {
+  background: var(--bw-parchment-grad) !important;
+  color: var(--bw-ink-dark) !important;
+  border: 1.5px solid var(--bw-gold-400) !important;
+  border-radius: 6px !important;
+  padding: 9px 11px !important;
+}
+.decision-forecast-card.is-unaffordable {
+  border-color: var(--bw-crimson-500) !important;
+}
+.decision-forecast-card strong {
+  color: var(--bw-ink-dark-strong) !important;
+}
 
 /* Compact 2-Row Tactical War-Table Command Deck (maximizes canvas space) */
 .battle-shell.artisan-battle-table {
@@ -1167,12 +1715,6 @@
   border: 1px solid var(--bw-gold-400) !important;
   border-radius: 999px !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72) !important;
-}
-
-/* Illuminated Parchment Dialogue & Mixer Cards */
-.artisan-mixer-modal {
-  width: min(92dvw, 1340px) !important;
-  max-height: 90dvh !important;
 }
 
 @media (max-width: 960px) {

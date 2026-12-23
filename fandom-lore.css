@@ -1,9 +1,9 @@
 /* Dedicated, page-scoped styles for the lore and manuscript library. */
 #fandomLoreRoot {
-  --lore-ink: var(--text, #e8e2d4);
-  --lore-muted: var(--muted, #a9a08d);
-  --lore-gold: var(--gold2, #d7b66f);
-  --lore-line: rgba(205, 176, 118, .22);
+  --lore-ink: var(--bw-ink-light, #f2ebdc);
+  --lore-muted: var(--bw-ink-light-muted, #c2b6a1);
+  --lore-gold: var(--bw-gold-300, #e2c27d);
+  --lore-line: rgba(198, 159, 88, .28);
   color: var(--lore-ink);
 }
 .fandom-lore-intro {
