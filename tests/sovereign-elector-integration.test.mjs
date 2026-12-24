@@ -244,6 +244,7 @@ test('the shared weight remains two evidence-limited sovereign records with no a
     const forcesBefore = JSON.stringify(sim.state.logistics?.domainForces || {});
     sim.state.politics.activeDilemma = event;
     sim.state.politics.resolvedEventIds = (sim.state.politics.resolvedEventIds || []).filter(id => id !== event.id);
+    for (const flag of event.requiresFlag || []) sim.state.politics.storyFlags[flag] = true;
     const choice = event.choices[0];
     const result = sim.enqueueCommand({ type:'RESOLVE_DILEMMA', eventId:event.id, choiceId:choice.id });
     assert.equal(result.ok, true, event.id);
