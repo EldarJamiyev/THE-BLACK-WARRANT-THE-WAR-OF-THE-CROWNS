@@ -1,0 +1,177 @@
+{
+  "profile": "balanced",
+  "outDir": "C:\\Users\\eldar\\OneDrive\\Documenti\\THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS-main\\scratch\\rubric-v7",
+  "captured": [
+    "C:\\Users\\eldar\\OneDrive\\Documenti\\THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS-main\\scratch\\rubric-v7\\S1_title.png",
+    "C:\\Users\\eldar\\OneDrive\\Documenti\\THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS-main\\scratch\\rubric-v7\\S2_day1_blackthorne_L3.png",
+    "C:\\Users\\eldar\\OneDrive\\Documenti\\THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS-main\\scratch\\rubric-v7\\S3_continental_L1_political.png",
+    "C:\\Users\\eldar\\OneDrive\\Documenti\\THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS-main\\scratch\\rubric-v7\\S4_parchment_lens_L2.png",
+    "C:\\Users\\eldar\\OneDrive\\Documenti\\THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS-main\\scratch\\rubric-v7\\S5_parley_evidence_stage.png",
+    "C:\\Users\\eldar\\OneDrive\\Documenti\\THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS-main\\scratch\\rubric-v7\\S6_diplomacy_electors.png",
+    "C:\\Users\\eldar\\OneDrive\\Documenti\\THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS-main\\scratch\\rubric-v7\\S7_tactical_blackfen_combat.png",
+    "C:\\Users\\eldar\\OneDrive\\Documenti\\THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS-main\\scratch\\rubric-v7\\S9_settlement_hub.png",
+    "C:\\Users\\eldar\\OneDrive\\Documenti\\THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS-main\\scratch\\rubric-v7\\S10_character_dossier.png",
+    "C:\\Users\\eldar\\OneDrive\\Documenti\\THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS-main\\scratch\\rubric-v7\\S11_audio_mixer.png",
+    "C:\\Users\\eldar\\OneDrive\\Documenti\\THE-BLACK-WARRANT-THE-WAR-OF-THE-CROWNS-main\\scratch\\rubric-v7\\S8_mobile_390x844_drawer.png"
+  ],
+  "metrics": {
+    "desktop": {
+      "ready": true,
+      "day": 1,
+      "hour": 0,
+      "season": "Late Autumn",
+      "locationId": "blackthorne_keep",
+      "treasurySM": 38500,
+      "grainStoresT": 1900,
+      "bannerMobilized": 200,
+      "bannerTotal": 1000,
+      "electorsSupported": 1,
+      "activeDilemmaId": null,
+      "schemaVersion": 5,
+      "activeDrawer": null,
+      "activeModal": null,
+      "battleOpen": false,
+      "onboardingStep": 0,
+      "mapLens": null,
+      "zoomTier": {
+        "tier": 2,
+        "name": "L2 · Regional Theatre"
+      },
+      "camera": null,
+      "graphicsProfile": "balanced",
+      "locale": "en",
+      "dir": "ltr",
+      "framePacing": {
+        "samples": 32,
+        "p50Ms": 129.9,
+        "p95Ms": 839.8,
+        "p99Ms": 1296.1,
+        "avgMs": 214.11
+      }
+    },
+    "desktopA11y": {
+      "ok": true,
+      "viewportWidth": 1920,
+      "scrollWidth": 1920,
+      "horizontalOverflowPx": 0,
+      "visibleInteractiveCount": 187,
+      "compactViewport": false,
+      "smallTouchTargets": [],
+      "locale": "en",
+      "dir": "ltr"
+    },
+    "mobileA11y": {
+      "ok": true,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "horizontalOverflowPx": 0,
+      "visibleInteractiveCount": 216,
+      "compactViewport": true,
+      "smallTouchTargets": [
+        {
+          "id": "settlement-tab",
+          "width": 178,
+          "height": 38
+        },
+        {
+          "id": "settlement-tab",
+          "width": 178,
+          "height": 38
+        },
+        {
+          "id": "settlement-tab",
+          "width": 178,
+          "height": 29
+        },
+        {
+          "id": "settlement-tab",
+          "width": 178,
+          "height": 29
+        },
+        {
+          "id": "settlement-tab",
+          "width": 178,
+          "height": 29
+        },
+        {
+          "id": "settlement-tab",
+          "width": 178,
+          "height": 29
+        },
+        {
+          "id": "settlement-tab",
+          "width": 178,
+          "height": 29
+        },
+        {
+          "id": "settlement-tab",
+          "width": 178,
+          "height": 29
+        },
+        {
+          "id": "settlement-tab",
+          "width": 178,
+          "height": 29
+        },
+        {
+          "id": "settlement-tab",
+          "width": 178,
+          "height": 29
+        },
+        {
+          "id": "INPUT",
+          "width": 356,
+          "height": 31
+        },
+        {
+          "id": "BUTTON",
+          "width": 23,
+          "height": 20
+        },
+        {
+          "id": "BUTTON",
+          "width": 42,
+          "height": 20
+        },
+        {
+          "id": "BUTTON",
+          "width": 56,
+          "height": 20
+        },
+        {
+          "id": "BUTTON",
+          "width": 59,
+          "height": 20
+        },
+        {
+          "id": "BUTTON",
+          "width": 52,
+          "height": 20
+        },
+        {
+          "id": "BUTTON",
+          "width": 40,
+          "height": 20
+        },
+        {
+          "id": "BUTTON",
+          "width": 45,
+          "height": 20
+        },
+        {
+          "id": "btnCenterCapital",
+          "width": 38,
+          "height": 36
+        },
+        {
+          "id": "btnToggleSeatView",
+          "width": 98,
+          "height": 36
+        }
+      ],
+      "locale": "en",
+      "dir": "ltr"
+    }
+  },
+  "errors": []
+}
