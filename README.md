@@ -1061,7 +1061,7 @@ A ruler's decision should reflect their own goals, information, resources, oblig
 
 ## Events and consequences
 
-The authored **Royal Court & Frontier Dilemma Engine** contains **740 canon-grounded events**: the 31-event foundation plus 709 authored expansions across political, military, economic, diplomatic, social, dynastic, personal and sovereign domains. Each event has three choices, for **2,220 choice paths**. The authored expansion contains **95 three-stage story arcs (285 stages)**; with five legacy chains, the campaign recognizes 100 three-stage chains.
+The authored **Royal Court & Frontier Dilemma Engine** contains **767 canon-grounded events**: the 31-event foundation plus 736 authored expansions across political, military, economic, diplomatic, social, dynastic, personal and sovereign domains. Each event has three choices, for **2,301 choice paths**. The authored expansion contains **104 three-stage story arcs (312 stages)**; with five legacy chains, the campaign recognizes 109 three-stage chains.
 
 The authored deck is selected through the existing deterministic campaign-day and story-flag path. Follow-up stages require the exact branch chosen in the preceding stage, and later summaries reflect that recorded decision. Each choice uses the existing consequence pathway for world-state, relationship, personal memory, Chronicle and save/load persistence. The ten Volume XLI regional polity arcs connect local mandates and material constraints across all seven living empires and the Marcher League, Veyrmark and Lumenhold without creating parallel quest or relationship systems.
 
