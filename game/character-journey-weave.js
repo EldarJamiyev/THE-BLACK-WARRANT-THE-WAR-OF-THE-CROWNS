@@ -280,6 +280,8 @@ const HISTORY_XLII_IDS = new Set([
   'hadran_keld','seraphine_varkhan','nadir_varkhan','zahra_khalid'
 ]);
 const HISTORY_XLII_DOCUMENT = 'manuscript/character-development/expanded-journeys/42-the-people-beneath-the-seal.md';
+const HISTORY_XLIII_IDS = new Set(['rovan_iii','darius_varkhan']);
+const HISTORY_XLIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/43-the-crown-and-the-measure.md';
 const POWER_FIGURE_STORY_GUIDANCE = Object.freeze({
   arslan_temur: 'Volume XLII is author-only. Preserve clan autonomy, seasonal water access, Tumar Bek rivalry and the prohibition on permanent stone borders; no unverified cistern volume or alliance.',
   yseld_avarenne: 'Volume XLII is author-only. Keep engineering inspection, toll jurisdiction, Pass Council authority, Grey Pass history and House Garamov mountain jurisdiction distinct; a drawing is not an open road.',
@@ -298,6 +300,10 @@ const POWER_FIGURE_STORY_GUIDANCE = Object.freeze({
   seraphine_varkhan: 'Volume XLII is author-only. Patronage is not appointment or command; do not invent secret alliances, marriage outcomes, universal court control or Black Banner authority.',
   nadir_varkhan: 'Volume XLII is author-only. Keep fiscal restraint distinct from virtue and quantify displaced labour and service; do not grant treasury or military command or decide succession.',
   zahra_khalid: 'Volume XLII is author-only. Separate assay, custody, receipt, collateral, enforcement and treaty remedy; a draft creates no alliance or passage right.'
+});
+const SOVEREIGN_MEASURE_STORY_GUIDANCE = Object.freeze({
+  rovan_iii: 'Volume XLIII is author-only. Keep ferry load capacity separate from route availability, one shared ox team separate from two household entries, and net usable salt separate from gross sack weight. The foreign-looking assay mark is unresolved; do not infer counterfeit, Ashen authority, a Compact amendment or a supply transfer.',
+  darius_varkhan: 'Volume XLIII is author-only. Keep a cracked bell separate from a sabotage finding, seasonal absence separate from census evasion, and bridge construction separate from mortar cure and accepted load. The frontier assay docket is incomplete and does not give Darius knowledge of Rimegard or authority over its markets.'
 });
 
 const HISTORY_ROUTES = [
@@ -319,7 +325,8 @@ const HISTORY_ROUTES = [
   [HISTORY_XL_PEAK_SIX_IDS, HISTORY_XL_PEAK_SIX_DOCUMENT],
   [HISTORY_XL_SOVEREIGN_IDS, HISTORY_XL_SOVEREIGN_DOCUMENT],
   [HISTORY_XLI_IDS, HISTORY_XLI_DOCUMENT],
-  [HISTORY_XLII_IDS, HISTORY_XLII_DOCUMENT]
+  [HISTORY_XLII_IDS, HISTORY_XLII_DOCUMENT],
+  [HISTORY_XLIII_IDS, HISTORY_XLIII_DOCUMENT]
 ];
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
@@ -327,7 +334,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     ...HISTORY_ROUTES.filter(([ids]) => ids.has(characterId)).map(([, document]) => document),
     ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
   ];
-  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XL_PEAK_SIX_DOCUMENT && document !== HISTORY_XL_SOVEREIGN_DOCUMENT && document !== HISTORY_XLI_DOCUMENT && document !== HISTORY_XLII_DOCUMENT).at(-1) || null;
+  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XL_PEAK_SIX_DOCUMENT && document !== HISTORY_XL_SOVEREIGN_DOCUMENT && document !== HISTORY_XLI_DOCUMENT && document !== HISTORY_XLII_DOCUMENT && document !== HISTORY_XLIII_DOCUMENT).at(-1) || null;
   return [characterId, Object.freeze({
     characterId,
     document: characterId === 'edran_thalen' ? 'docs/BLACKTHORNE_ACADEMY_CANON.md' : FILES[volume],
@@ -345,6 +352,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XL_SOVEREIGN_IDS.has(characterId) ? [HISTORY_XL_SOVEREIGN_DOCUMENT] : []),
       ...(HISTORY_XLI_IDS.has(characterId) ? [HISTORY_XLI_DOCUMENT] : []),
       ...(HISTORY_XLII_IDS.has(characterId) ? [HISTORY_XLII_DOCUMENT] : []),
+      ...(HISTORY_XLIII_IDS.has(characterId) ? [HISTORY_XLIII_DOCUMENT] : []),
       ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
@@ -364,7 +372,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     supplementalHistoryDocuments,
     supplementalHistoryDocument,
     dossierSummary,
-    runtimeGuidance: [runtimeGuidance, POWER_FIGURE_STORY_GUIDANCE[characterId]].filter(Boolean).join(' ')
+    runtimeGuidance: [runtimeGuidance, POWER_FIGURE_STORY_GUIDANCE[characterId], SOVEREIGN_MEASURE_STORY_GUIDANCE[characterId]].filter(Boolean).join(' ')
   })];
 })));
 
