@@ -283,3 +283,10 @@ The campaign arcs retain their existing three stages and choice branches:
 **State invariants:** no cable is automatically repaired; no ferry capacity is increased; no household is exempted by authorial narration; no salt quantity is added to the reserve; no bell is instantly recast; no census category becomes proof of evasion; no bridge is certified or opened; no foreign mark is declared authentic or counterfeit by default. Rovan and Darius do not share command, jurisdiction, reports or decisions. Their existing NPC identities, seven-axis behavioural profiles, directed relationships, and campaign choices remain authoritative.
 
 The measure is useful only when the people who use it can say what it measured, when it was measured, and what remains outside the result.
+
+
+## Character journey routing markers
+
+**Character ID:** `rovan_iii`
+
+**Character ID:** `darius_varkhan`
