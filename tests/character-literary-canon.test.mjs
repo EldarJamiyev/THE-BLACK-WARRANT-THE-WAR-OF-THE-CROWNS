@@ -359,6 +359,8 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
     'manuscript/character-development/expanded-journeys/40-the-lives-between-oaths.md',
     'manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md',
     'manuscript/character-development/expanded-journeys/41-the-roads-must-answer.md',
+    'manuscript/character-development/expanded-journeys/42-the-people-beneath-the-seal.md',
+    'manuscript/character-development/expanded-journeys/43-the-crown-and-the-measure.md',
     'manuscript/character-development/expanded-journeys/44-the-people-who-knew-him-before-crowns.md'
   ];
   const cycleContents = new Map(cycleFiles.map(file => [
