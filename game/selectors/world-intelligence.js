@@ -1414,7 +1414,29 @@ export function selectCharacterDossier(sim, characterId) {
             return !m || Number(m[1]) <= currentDay;
           })
           .slice(0, 10);
-    const summaryText = character.biography?.summary || character.bio || character.startSummary || character.voice || '';
+    const literaryProfile = getCharacterLiteraryProfile(character.id);
+    const biographyRecord = character.biography;
+    const biographySummary = typeof biographyRecord === 'string'
+      ? biographyRecord.trim()
+      : [
+          biographyRecord?.summary,
+          biographyRecord?.professionalHistory,
+          biographyRecord?.personalHistory,
+          biographyRecord?.formativeHistory
+        ].filter(value => typeof value === 'string' && value.trim()).join(' ');
+    const summaryCandidates = [
+      biographySummary,
+      character.bio,
+      character.startSummary,
+      character.publicStance,
+      character.voice
+    ];
+    const authoredProfileSummary = [
+      literaryProfile?.narrativeFunction,
+      ...(literaryProfile?.establishedAnchors || []).slice(0, 3)
+    ].filter(value => typeof value === 'string' && value.trim()).join(' ');
+    const summaryText = summaryCandidates.find(value => typeof value === 'string' && value.trim())
+      || authoredProfileSummary;
     const voiceProfile = agent?.voiceProfile || (character.voice ? { register: character.toneTag || 'Court Register', cadence: character.voice } : unavailable('No voice profile registered.'));
     const traits = agent?.traitVector ? Object.entries(agent.traitVector).map(([k, v]) => ({ key: k, value: Math.round(v) })) : (
       Array.isArray(character.traits) && character.traits.length
@@ -1540,7 +1562,7 @@ export function selectCharacterDossier(sim, characterId) {
       lifeChronology: character.lifeChronology || character.biography?.chronology || null,
       voiceProfile,
       cognitiveIdentity,
-      literaryProfile: getCharacterLiteraryProfile(character.id),
+      literaryProfile,
       characterLife,
       commitments: {
         activePromises,

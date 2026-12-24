@@ -448,6 +448,20 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
   const primaryBioSummary = dossier.storySections?.biography?.summary
     || dossier.summary
     || 'No extended biographical entry is archived for this figure yet.';
+  const personalityMeasures = Object.entries(dossier.character?.personality || {})
+    .filter(([, value]) => Number.isFinite(Number(value)))
+    .map(([key, value]) => `${formatDossierFieldLabel(key)} ${Math.round(Number(value))}/100`)
+    .join(' · ');
+  const personalitySnapshot = [
+    ...(dossier.literaryProfile?.centralTensions || []).slice(0, 2),
+    ...(dossier.literaryProfile?.independentAims || []).slice(0, 1),
+    ...(dossier.literaryProfile?.dialogueRules || []).slice(0, 1)
+  ].filter(value => typeof value === 'string' && value.trim()).join(' ')
+    || [
+      dossier.literaryProfile?.narrativeFunction,
+      dossier.character?.publicStance,
+      personalityMeasures ? `Recorded temperament measures: ${personalityMeasures}.` : ''
+    ].filter(value => typeof value === 'string' && value.trim()).join(' ');
 
   const prestigeText = isEldar
     ? 'Peak-Human Standard (100/100)'
@@ -616,8 +630,9 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                 <article class="bw-parchment-card sd-card-full" data-dossier-section="biography-personality" data-sd-filterable="true">
                   <h2 class="sd-card-heading">I. Biography &amp; Personality</h2>
                   <div class="sd-bio-split">
-                    <div class="sd-bio-prose">
+                    <div class="sd-bio-prose is-expanded">
                       <p class="dossier-prose artisan-dropcap">${esc(primaryBioSummary)}</p>
+                      ${personalitySnapshot ? `<p class="sd-personality-snapshot" data-testid="dossier-personality-snapshot"><strong>Personality, pressures and independent aims:</strong> ${esc(personalitySnapshot)}</p>` : ''}
                       ${dossier.voiceProfile && dossier.voiceProfile.available !== false ? `
                         <div class="sd-voice-strip">
                           <span><strong>Register:</strong> ${esc(dossier.voiceProfile.register || 'Court')}</span>
@@ -630,11 +645,11 @@ export function renderCharacterDossierModalHTML(sim, characterId, navMeta = {}) 
                       <div class="sd-standing-kv"><span>Alignment:</span> <strong>${esc(alignmentText)}</strong></div>
                       <div class="sd-bio-actions">
                         <button type="button" class="sd-parchment-btn" data-action="dossier-tab" data-tab="chronicle">Read the Complete Manuscript Archive (${manuscriptSources.length}) →</button>
-                        <button type="button" class="sd-parchment-btn" data-action="dossier-toggle-narrative" aria-expanded="false">Expand Full Narrative ▾</button>
+                        <button type="button" class="sd-parchment-btn" data-action="dossier-toggle-narrative" aria-expanded="true">Collapse Full Narrative ▴</button>
                       </div>
                     </div>
                   </div>
-                  <div id="sdExpandedNarrativeHost" class="sd-expanded-narrative-host" hidden="until-found">
+                  <div id="sdExpandedNarrativeHost" class="sd-expanded-narrative-host">
                     ${renderDossierLiteraryExpansion(dossier.literaryProfile)}
                     ${renderDossierBiographicalRecord(dossier.biography, dossier.lifeChronology)}
                     <div class="sd-expanded-traits">
