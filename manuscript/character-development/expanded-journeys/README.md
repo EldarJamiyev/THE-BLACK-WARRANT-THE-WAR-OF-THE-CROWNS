@@ -1,7 +1,7 @@
 # Expanded Character Journeys — Master Index and Editorial Contract
 
 **Date:** 17 December 2026  
-**Scope:** 107 registered cognitive-character journey paths plus Vane Garamov's separate persistent-NPC literary path. The wider runtime now contains 116 cognitive profiles; not every profile is required to have the same manuscript path.  
+**Scope:** 139 registered cognitive characters (127 canonical records plus 12 regional leaders), with 141 literary/journey paths including Vane Garamov and Evelyne Marcell's separate records. Profile and journey coverage is not equivalent to 141 full-length viewpoint manuscripts.  
 **Status:** Authoring expansion. Individual proposed scenes and campaign branches remain development targets until drafted, continuity-checked and reconciled with the appropriate source.
 
 ## Supplemental external-family journey — Halvar Garamov
@@ -10,7 +10,7 @@
 
 ## Purpose
 
-The project now has a 113-character profile register, a complete cognitive-cast literary profile layer and role-specific dramatic scene engines. Those systems established aims, fears, voice patterns, red lines and scene prompts. The gap was that too many journey descriptions still shared a generic four-stage template. This expanded suite replaces that generic direction as the primary authoring guide with individually differentiated conflicts, private motivations, independent actions, relationship collisions, decision forks and remembered consequences.
+The project now has a 139-character cognitive registry and 141 literary/journey entries, alongside role-specific dramatic scene engines. Those systems established aims, fears, voice patterns, red lines and scene prompts. The gap was that too many journey descriptions still shared a generic four-stage template. This expanded suite replaces that generic direction as the primary authoring guide with individually differentiated conflicts, private motivations, independent actions, relationship collisions, decision forks and remembered consequences.
 
 The aim is not to copy Game of Thrones characters or transplant their plotlines. The aim is to write an original ensemble whose characters can sustain attention when Eldar is absent: each has work, habits, interests, relationships, political judgement, blind spots, boundaries and agency. A title, attribute, tragedy or profile field is not a substitute for a dramatized scene.
 
@@ -28,7 +28,7 @@ The aim is not to copy Game of Thrones characters or transplant their plotlines.
 
 ## Coverage register
 
-The five character volumes contain **117 identity paths**: 116 registered cognitive-character journey IDs and the special Vane Garamov persistent-NPC path. Vane remains outside the cognitive registry. Vane is not added to the 113-profile cognitive population or to any military, household or political office.
+The foundational character volumes and the supplemental routing layer contain **141 profile/journey paths**: 139 registered cognitive characters plus Vane Garamov's and Evelyne Marcell's separate records. Those two records remain outside the cognitive population and do not add offices or military strength.
 
 - **Volume I:** Eldar Garamov; Aliya Jamiyeva; Cedric Ravenshield; Serella Garamov; Cassian Garamov; Garran Holt; Harlan Wycliffe; Ysabet Marlowe; Mistress Elowen; Lucien Veyne; Odran Voss; Kael Draven; Aldwin Crowe; Seraphine Ashford; Hadrik Stonehand; Toğrul Garamov; Vane Garamov.
 - **Volume II:** Isolde Valemont; Edric Aldricson; Roderic Vael; Maerwynn Solmere; Elsbeth Goldmere; Oswin Ironholt; Mirelle Ashcombe; Othmar of Veyrmark; Aurelian IX; Evelia Rosethorne; Cedric Ashbourne; Tomas Veyr; Elenora of Valedorn; Veyra Sorn; Aldric III; Marielle Valemont; Lysa Quill; Edwyn Marr; Corvin Hale; Mirena Vaust; Maeron Dusk; Othric Pell; Edrin Vale; Severic Nhal.
@@ -95,7 +95,7 @@ The supplements contribute **23,956 words** of conditional story material. The o
 
 ## Six-volume authored story cycle — 17 December 2026
 
-The story-cycle layer adds **108 individually identified character scenes** across six new volumes, covering the 107 registered cognitive-character journey IDs and Vane Garamov's separate persistent-NPC path. These are substantially authored, player-contingent scenes with distinctive conflicts, dialogue, choices and carry-forward consequences—not claims that the events have already happened.
+The story-cycle layer now spans connected, viewpoint-bounded volumes, including the Peak Six's six additional lives in Volume XL and the wider campaign crossroads in Volume XXXIX. These scenes provide differentiated conflicts and consequences; they are not a full-length viewpoint manuscript for every registered character and are not live campaign memories.
 
 | Volume | Coverage | Narrative focus |
 |---|---|---|
@@ -252,3 +252,17 @@ The cycle is authorial pre-campaign history, not an additional battle, office, s
 ## Supplementary Garamov Domain supporting-cast cycle — Volume XXXVIII
 
 [**XXXVIII — The Accounts That Survive**](./38-the-accounts-that-survive.md) is a ten-scene, multi-viewpoint pre-campaign cycle for Mara Venn, Rellan Quist, Savin Merrow, Deren Kaust, Garran Holt, Mistress Elowen, Harlan Wycliffe, Korvin Varga, Dorrik Vask, Hadrik Stonehand, Ysabet Marlowe, Torren Reed, Aveline Dorr, Halric Sorne, Cedric Ravenshield, Aldwin Crowe, Kael Draven, Tavian Rusk and the central Garamov household of Eldar, Aliya, Serella and Toğrul. Its nine three-stage playable chains connect market measurement, freight bonds, testimony provenance, Grey Pennon muster authority, Keep access, medical recovery, estate and crossing maintenance, Deep Reach safe work and Widow's Wall. The scenes remain author-only; player choices, not manuscript prose, create campaign memories and persistent institutional decisions. It is not a new full-length single-viewpoint chapter and does not alter the existing chapter-completion register.
+
+
+## Campaign-contingent cross-realm story cycle — Volume XXXIX
+
+[**XXXIX — The Crowns at the Threshold**](./39-the-crowns-at-the-threshold.md) supplies five connected three-stage campaign arcs for the Garamov household ensemble, King Rovan III and Torvan Keld, Duke Roderic Vael and Lucien Veyne, Kerran Vale, Maerwynn Solmere and Queen Isolde, and Veyra Sorn with Lucien and Odran. Its fifteen treatments distinguish diplomatic invitation from border passage, a Compact copy from a new alliance, strategic coordination from lawful jurisdiction, custody from authentication and public testimony from proof of cause. The five arcs are integrated into the live authored-event expansion; all 45 choices remain conditional and branch-dependent. No treaty, border permission, Elector vote, succession outcome, source disclosure or military transfer is prewritten.
+
+## Supplemental Peak Six ordinary-life cycle — Volume XL
+
+[**XL — The Lives Between Oaths**](./40-the-lives-between-oaths.md) adds one new pre-campaign third-person-limited scene for each Peak Six character. Ilyan preserves two imperfect copies; Haldor keeps an ordinary morning and a self-directed accommodation; Rhela respects a household's withdrawal of mandate; Berric shares a meal before a muster and treats refusal as agency; Tavren's daily key and maintenance routine gives his work value beyond inheritance; Edran asks for the record without claiming the people who raised him. These are supplemental authorial scenes, not six full biographies, not campaign memories and not completed 10,001-word chapters. Each character's new three-stage live gameplay chain is integrated into the existing event engine.
+
+
+## Corvin Garamov — supplemental pre-campaign viewpoint (Volume XXXIX companion)
+
+[**The Measure of Access**](./39-the-measure-of-access.md) is a canon-bounded, third-person-limited supplemental scene for Lord Corvin Garamov. It deepens his political judgement and his unacknowledged personal debt to Eldar without disclosing the private crisis that caused the earlier sacrifice, assigning Corvin an age or lineage, or changing his established external status. The rejected ten-year verbal-truce proposal remains rejected; the scene creates no new campaign event, NPC memory, office, transit right or succession outcome. Corvin's journey and dossier route were already present in the runtime registry; this entry makes the literary index complete.

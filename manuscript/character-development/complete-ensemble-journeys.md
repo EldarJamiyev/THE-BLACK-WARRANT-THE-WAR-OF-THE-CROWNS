@@ -1,22 +1,22 @@
 # Complete Ensemble Character Journeys — The Black Warrant
 
-**Status:** Canon-bounded expansion of the 107 journey-covered characters within the 113-character cognitive registry, plus Vane Garamov's separate persistent-NPC profile. This document turns existing identities, public positions, recorded fears, red lines, rivalries, political goals and voice profiles into individual dramatic journeys. It does not manufacture missing childhoods, family relationships, secret crimes, deaths or campaign outcomes. Journey sequences are development mandates until written, continuity-checked and entered into the appropriate source.
+**Status:** Canon-bounded journeys for the current 139-character cognitive registry (127 canonical characters plus 12 regional leaders), with 141 literary/journey entries including the separate Vane Garamov and Evelyne Marcell records. This document turns existing identities, public positions, recorded fears, red lines, rivalries, political goals and voice profiles into individual dramatic journeys. It does not manufacture missing childhoods, family relationships, secret crimes, deaths or campaign outcomes. Journey sequences are development mandates until written, continuity-checked and entered into the appropriate source.
 
 ## Expanded individual journey suite — 17 December 2026
 
-The five linked volumes in [Expanded Character Journeys](./expanded-journeys/README.md) now provide individually differentiated interior conflicts, independent decisions, relationship pressure, voice direction, branch costs and aftermath for all 104 journey-covered cognitive characters plus Vane Garamov's separate persistent-NPC path. The additional [main-storyline weave](./expanded-journeys/06-main-storyline-weave.md) and [relationship/memory arcs](./expanded-journeys/07-relationship-and-memory-arcs.md) connect those lives to the campaign without predetermining player outcomes.
+The linked foundational volumes and supplements in [Expanded Character Journeys](./expanded-journeys/README.md) provide individually differentiated interior conflicts, independent decisions, relationship pressure, voice direction, branch costs and aftermath across the current cognitive cast. Profile/journey availability is a development map, not proof of equal biography or viewpoint coverage. The additional [main-storyline weave](./expanded-journeys/06-main-storyline-weave.md) and [relationship/memory arcs](./expanded-journeys/07-relationship-and-memory-arcs.md) connect those lives to the campaign without predetermining player outcomes.
 
 The four-stage sequence retained in the original profile register is a minimum structural lens, not proof of completed characterization. The new volumes replace name-substitution as the primary authoring direction; actual scenes, campaign decisions and remembered aftermath still have to be written and reviewed. Proposed material remains explicitly separate from binding historical canon.
 
 ## 1. Coverage and narrative standard
 
-The current runtime population is **113 characters: 101 canonical character records plus 12 regional leaders**. The literary profile module now covers all 113 identities, while retaining Vane Garamov’s separate profile for his special persistent-NPC path. The 24 registered viewpoint chapters cover 21 distinct viewpoint characters and 312,729 recorded words; that is substantial coverage, not a claim that every NPC has a complete viewpoint manuscript.
+The current runtime population is **139 characters: 127 canonical character records plus 12 regional leaders**. The literary profile and journey registries each contain **141 entries**, including Vane Garamov's and Evelyne Marcell's separate records. The current authoritative viewpoint register contains **27 completed files, 21 distinct viewpoint characters and 355,087 recorded words**. This is substantial coverage, not a claim that every NPC has a full viewpoint manuscript.
 
-The existing principal and major journeys remain in [Character Journey Expansion](./character-journey-expansion.md) and the linked [viewpoint chapters](./chapters/README.md). The 82 additional profile journeys below close the previous runtime-literary coverage gap. The new test checks all 100 canonical and regional IDs against the literary profile registry.
+The existing principal and major journeys remain in [Character Journey Expansion](./character-journey-expansion.md) and the linked [viewpoint chapters](./chapters/README.md). The 82 additional profile journeys below close the previous runtime-literary coverage gap. The current coverage tests check all 139 canonical and regional IDs against the literary profile registry; supplemental records remain separately identified.
 
 A character is not complete because the registry provides a name, role, goal and voice. Each must be shown in ordinary life; under pressure; making a consequential choice; living with the result; and responding differently in a later scene. The arc may be growth, deterioration, compromise, repair, hardening, refusal to change or deeper commitment. No character is required to become morally better merely to appear complex.
 
-## 2. All 100 individual journey records
+## 2. Individual journey records across the 139-character cognitive registry
 
 The following entries use the existing canonical character data, regional leader registry and VOICE_PROFILES. Public positions, goals, fears, rivalries and boundaries are sourced from those records; the journey sequence is authoring direction, not evidence that the described future has already occurred.
 

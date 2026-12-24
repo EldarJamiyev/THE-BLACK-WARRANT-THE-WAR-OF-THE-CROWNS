@@ -2878,7 +2878,7 @@ export function buildIndividualCharacterSchedule(character, custom = {}, cogniti
 }
 
 /**
- * Synthesize a complete 24-trait identity profile for any of the 138 cognitive NPCs.
+ * Synthesize a complete 24-trait identity profile for any of the 139 cognitive NPCs.
  */
 export function getFullCharacterProfile(character, simState = null) {
   if (!character) return null;

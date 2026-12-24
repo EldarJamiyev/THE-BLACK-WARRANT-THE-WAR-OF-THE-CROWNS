@@ -54,7 +54,9 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **26 of 26 single-viewpoint chapter files at or above 10,001 words**, representing **21 distinct viewpoint characters**. The verified total is **336,506 whitespace-delimited words** across the 26 registered files.
+**Current register as of 24 December 2026:** the authoritative [saved-file register](./chapters/README.md) contains **27/27 completed files**, **21 distinct viewpoint characters** and **355,087 whitespace-delimited words**. Older dated counts later in this document are historical snapshots; they do not override the current register. The 139-character cognitive population has 141 literature/journey entries, not 141 full biographies.
+
+The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **27 of 27 single-viewpoint chapter files at or above 10,001 words**, representing **21 distinct viewpoint characters**. The current register total is **354,539 whitespace-delimited words** across the 27 registered files.
 
 Serella's second full-length chapter, [The Hours the Register Cannot Hold](./chapters/24-serella-the-hours-the-register-cannot-hold.md), gives her a fuller life beyond the archive: the firstborn daughter's family relationships, independent interests and ambitions, past courtship, friendships, fear for her brothers, and evidence-bounded personal choices. It is a separate viewpoint manuscript and does not replace her existing Keeper chapter.
 
@@ -306,3 +308,8 @@ The latest supplementary authored cycle is [Volume XXXI — The Marks We Could N
 ## Aldwin Crowe — personal-life companion manuscript — 20 December 2026
 
 The completed [15B companion chapter, *The Hours That Do Not Belong to the Banner*](./chapters/15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md), adds 10,312 words of single-viewpoint personal narrative alongside the existing 14,279-word institutional chapter. It is a second chapter for the same viewpoint character, so the register now contains 25 chapter files and 21 distinct viewpoint characters. The companion does not assign Aldwin an exact age, birthplace, spouse, children or family history; it does not invent a named former commander, campaign or casualty. It preserves the established Black Banner command structure, strength and founding history.
+
+
+## Character realism and gameplay consequence contract
+
+The current authoring and gameplay standard is consolidated in [Character Realism, Causality and Ensemble Consequence Contract](../../docs/CHARACTER_REALISM_AND_ENSEMBLE_CONSEQUENCE_CONTRACT.md). It applies first-principles, material-scarcity, adversarial-stress, real-world hinge, systems-coupling, strict-invariant, seven-axis psychology, unspoken-debt, subtext, lived-in detail, varied-rhythm, zero-plot-armor and trope-audit requirements to existing characters and the current event engine. It adds no separate relationship or quest system.
