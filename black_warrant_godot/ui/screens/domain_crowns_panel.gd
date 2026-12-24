@@ -1,10 +1,12 @@
 class_name DomainCrownsPanel
 extends VBoxContainer
-## DomainCrownsPanel — Crafted Royal Ledger matching domain.jpeg:
-## Top: 4 Dark-Slate Metric Cards | Bottom: Aged Vellum Sheet with Octagonal Roman Medallions (I-V),
-## Hammered-Brass Progress Bars, Sepia Architectural Deep Reach Cutaway & Grain Convoy Footer.
+## DomainCrownsPanel — Crafted Royal Ledger matching domain.jpeg + Full 13-Polity Diplomacy Hall:
+## Domain: 4 Dark-Slate Metric Cards, Aged Vellum 5-Stratum Deep Reach with Roman Medallions (I-V),
+## Sepia Cutaway, 31 Watch Stations & Blackthorne Academy (Master Edran Thalen), Grain Convoy Footer.
+## Crowns: 2-Tab Hall — Seven Electors (4/7 High Throne Mandate) + All 13 Polities & Treaties.
 
 var _content_box: VBoxContainer
+var _crowns_tab: String = "electors"
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -45,23 +47,23 @@ func show_domain() -> void:
 	_content_box.add_child(vellum)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
+	vb.add_theme_constant_override("separation", 10)
 	vellum.add_child(vb)
 
 	var hdr := SectionHeader.new()
 	vb.add_child(hdr)
 	hdr.configure("THE DEEP REACH · FIVE ENGINEERING STRATA", "LAWFUL WRIT OF ELDAR GARAMOV & KORVIN VARGA · ZERO DOMAIN SURFACE ENTRANCES", true)
 
-	# 2-Column Body: Left = 5 Stratum Cards | Right = Engraved Architectural Cutaway
+	# 2-Column Body: Left = 5 Stratum Cards | Right = Architectural Cutaway + Watch & Academy Strip
 	var split := HBoxContainer.new()
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	split.add_theme_constant_override("separation", 18)
+	split.add_theme_constant_override("separation", 16)
 	vb.add_child(split)
 
 	var left_vb := VBoxContainer.new()
 	left_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left_vb.size_flags_stretch_ratio = 1.12
-	left_vb.add_theme_constant_override("separation", 8)
+	left_vb.add_theme_constant_override("separation", 7)
 	split.add_child(left_vb)
 
 	var names: Array[String] = [
@@ -71,6 +73,7 @@ func show_domain() -> void:
 		"Stratum IV — Deep Geothermal Vaults",
 		"Stratum V — Sealed Northern Approaches (Widow's Notch Closed)"
 	]
+	var romans: Array[String] = ["I", "II", "III", "IV", "V"]
 	for i: int in range(names.size()):
 		var pct_val: int = int(CampaignState.deep_reach_survey_pct[i])
 		var row_card := PanelContainer.new()
@@ -83,22 +86,21 @@ func show_domain() -> void:
 
 		var med := TextureRect.new()
 		med.texture = UITokens.icon("roman_%d" % (i + 1))
-		med.custom_minimum_size = Vector2(40, 40)
+		med.custom_minimum_size = Vector2(38, 38)
 		med.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		med.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		var romans: Array[String] = ["I", "II", "III", "IV", "V"]
 		var rlbl := Label.new()
 		rlbl.text = romans[i]
 		rlbl.set_anchors_preset(Control.PRESET_FULL_RECT)
 		rlbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		rlbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		UITokens.style_display_label(rlbl, 15, UITokens.BRASS_BRIGHT)
+		UITokens.style_display_label(rlbl, 14, UITokens.BRASS_BRIGHT)
 		med.add_child(rlbl)
 		rhb.add_child(med)
 
 		var mid_vb := VBoxContainer.new()
 		mid_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		mid_vb.add_theme_constant_override("separation", 4)
+		mid_vb.add_theme_constant_override("separation", 3)
 		rhb.add_child(mid_vb)
 
 		var l := Label.new()
@@ -120,7 +122,7 @@ func show_domain() -> void:
 
 		var b := Button.new()
 		b.text = "Survey (600 SM)"
-		b.custom_minimum_size = Vector2(126, 34)
+		b.custom_minimum_size = Vector2(126, 32)
 		var idx_cap: int = i
 		b.pressed.connect(func() -> void:
 			CampaignState.fund_deep_reach_survey(idx_cap)
@@ -128,12 +130,17 @@ func show_domain() -> void:
 		)
 		rhb.add_child(b)
 
-	# Right Column: Brass-Framed Deep Reach Architectural Ink Cutaway
+	# Right Column: Brass-Framed Cutaway + Northern Watch & Blackthorne Academy Institutions
+	var right_vb := VBoxContainer.new()
+	right_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right_vb.size_flags_stretch_ratio = 0.92
+	right_vb.add_theme_constant_override("separation", 8)
+	split.add_child(right_vb)
+
 	var cut_frame := PanelContainer.new()
-	cut_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cut_frame.size_flags_stretch_ratio = 0.92
+	cut_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	cut_frame.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
-	split.add_child(cut_frame)
+	right_vb.add_child(cut_frame)
 
 	var cut_tex := TextureRect.new()
 	cut_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -148,6 +155,60 @@ func show_domain() -> void:
 			if im.load(abs_p) == OK:
 				cut_tex.texture = ImageTexture.create_from_image(im)
 	cut_frame.add_child(cut_tex)
+
+	# Compact Northern Institutions Strip: 31 Watch Stations & Blackthorne Academy (Master Edran Thalen)
+	var inst_hb := HBoxContainer.new()
+	inst_hb.add_theme_constant_override("separation", 8)
+	right_vb.add_child(inst_hb)
+
+	var watch_ready: int = int(CampaignState.get("watch_station_readiness")) if CampaignState.get("watch_station_readiness") != null else 92
+	var watch_card := PanelContainer.new()
+	watch_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	watch_card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+	inst_hb.add_child(watch_card)
+	var wv := VBoxContainer.new()
+	wv.add_theme_constant_override("separation", 4)
+	watch_card.add_child(wv)
+	var wl := Label.new()
+	wl.text = "31 WATCH STATIONS · %d%%" % watch_ready
+	UITokens.style_ui_label(wl, 11, UITokens.INK_DARK)
+	wv.add_child(wl)
+	wv.add_child(UITokens.make_brass_progress_bar(float(watch_ready)))
+	var wb := Button.new()
+	wb.text = "Reinforce Watch (650 SM)"
+	wb.add_theme_font_size_override("font_size", 11)
+	wb.pressed.connect(func() -> void:
+		if CampaignState.has_method("reinforce_watch_stations"):
+			CampaignState.call("reinforce_watch_stations")
+		show_domain()
+	)
+	wv.add_child(wb)
+
+	var acad_lvl: int = int(CampaignState.get("academy_training_level")) if CampaignState.get("academy_training_level") != null else 1
+	var acad_card := PanelContainer.new()
+	acad_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	acad_card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+	inst_hb.add_child(acad_card)
+	var av := VBoxContainer.new()
+	av.add_theme_constant_override("separation", 4)
+	acad_card.add_child(av)
+	var al := Label.new()
+	al.text = "BLACKTHORNE ACADEMY · TIER %d" % acad_lvl
+	UITokens.style_ui_label(al, 11, UITokens.INK_DARK)
+	av.add_child(al)
+	var asub := Label.new()
+	asub.text = "Master Edran Thalen"
+	UITokens.style_serif_label(asub, 11, UITokens.INK_MUTED, true)
+	av.add_child(asub)
+	var ab := Button.new()
+	ab.text = "Officer Drill (550 SM)"
+	ab.add_theme_font_size_override("font_size", 11)
+	ab.pressed.connect(func() -> void:
+		if CampaignState.has_method("commission_academy_drill"):
+			CampaignState.call("commission_academy_drill")
+		show_domain()
+	)
+	av.add_child(ab)
 
 	# Bottom Supply Status + Wax Crimson Grain Convoy CTA
 	var foot := HBoxContainer.new()
@@ -186,9 +247,36 @@ func show_crowns() -> void:
 	_content_box.add_child(vellum)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
+	vb.add_theme_constant_override("separation", 10)
 	vellum.add_child(vb)
 
+	# Top Sub-Tab Strip: Seven Electors vs All 13 Polities & Treaties
+	var tab_hb := HBoxContainer.new()
+	tab_hb.add_theme_constant_override("separation", 8)
+	vb.add_child(tab_hb)
+	for spec: Array in [["Seven Electors (%d / %d Pledged)" % [CampaignState.electors_pledged, CampaignState.electors_total], "electors"], ["All 13 Polities & Sovereign Treaties", "polities"]]:
+		var tb := Button.new()
+		tb.text = str(spec[0])
+		tb.custom_minimum_size = Vector2(260, 34)
+		var tid: String = str(spec[1])
+		if tid == _crowns_tab:
+			tb.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+			tb.add_theme_color_override("font_color", UITokens.IVORY)
+		else:
+			tb.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
+			tb.add_theme_color_override("font_color", UITokens.INK_DARK)
+		tb.pressed.connect(func() -> void:
+			_crowns_tab = tid
+			show_crowns()
+		)
+		tab_hb.add_child(tb)
+
+	if _crowns_tab == "electors":
+		_build_electors_view(vb)
+	else:
+		_build_polities_treaties_view(vb)
+
+func _build_electors_view(vb: VBoxContainer) -> void:
 	var hdr := SectionHeader.new()
 	vb.add_child(hdr)
 	hdr.configure("THE SEVEN ELECTORS OF VALEDORN", "PLEDGED: %d / %d  ·  4 REQUIRED FOR LAWFUL HIGH THRONE ASCENSION" % [CampaignState.electors_pledged, CampaignState.electors_total], true)
@@ -203,7 +291,7 @@ func show_crowns() -> void:
 		vb.add_child(card)
 
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 14)
+		row.add_theme_constant_override("separation", 12)
 		card.add_child(row)
 
 		var l := Label.new()
@@ -213,14 +301,14 @@ func show_crowns() -> void:
 		row.add_child(l)
 
 		var bar: ProgressBar = UITokens.make_brass_progress_bar(float(standing))
-		bar.custom_minimum_size = Vector2(180, 10)
+		bar.custom_minimum_size = Vector2(160, 10)
 		bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(bar)
 
 		var st_lbl := Label.new()
 		st_lbl.text = "%d/100 · %s" % [standing, "PLEDGED" if pledged else "UNDECIDED"]
-		st_lbl.custom_minimum_size = Vector2(170, 0)
+		st_lbl.custom_minimum_size = Vector2(162, 0)
 		UITokens.style_mono_label(st_lbl, 13, UITokens.STATUS_READY if pledged else UITokens.WAX_CRIMSON)
 		row.add_child(st_lbl)
 
@@ -233,6 +321,80 @@ func show_crowns() -> void:
 				show_crowns()
 			)
 			row.add_child(b)
+
+func _build_polities_treaties_view(vb: VBoxContainer) -> void:
+	var hdr := SectionHeader.new()
+	vb.add_child(hdr)
+	hdr.configure("THIRTEEN POLITIES OF THE REALM", "LIVE DIPLOMATIC RELATIONS, WINTER GRAIN COMPACTS & TRADE WRITS", true)
+
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vb.add_child(scroll)
+
+	var list_vb := VBoxContainer.new()
+	list_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list_vb.add_theme_constant_override("separation", 6)
+	scroll.add_child(list_vb)
+
+	var rel_map: Dictionary = {}
+	var rel_v: Variant = CampaignState.get("polity_relations")
+	if typeof(rel_v) == TYPE_DICTIONARY:
+		rel_map = rel_v as Dictionary
+
+	for pv: Variant in Vault.polities:
+		var pol: Dictionary = pv as Dictionary
+		var pid: String = str(pol.get("id", ""))
+		var pname: String = str(pol.get("name", pid))
+		var pcol: Color = Vault.get_polity_color(pid)
+		var rdata: Dictionary = rel_map.get(pid, { "standing": 100 if pid == "garamov_domain" else 12, "treaties": [], "stance": "Sovereign" if pid == "garamov_domain" else "Watchful" }) as Dictionary
+		var standing: int = int(rdata.get("standing", 10))
+		var treaties: Array = rdata.get("treaties", []) as Array
+		var stance: String = str(rdata.get("stance", "Watchful"))
+
+		var card := PanelContainer.new()
+		card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+		list_vb.add_child(card)
+
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		card.add_child(row)
+
+		var swatch := ColorRect.new()
+		swatch.color = pcol
+		swatch.custom_minimum_size = Vector2(10, 34)
+		row.add_child(swatch)
+
+		var info_vb := VBoxContainer.new()
+		info_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info_vb.add_theme_constant_override("separation", 1)
+		row.add_child(info_vb)
+
+		var l_nm := Label.new()
+		l_nm.text = pname
+		UITokens.style_serif_label(l_nm, 15, UITokens.INK_DARK)
+		info_vb.add_child(l_nm)
+
+		var tr_txt: String = "No active treaties" if treaties.is_empty() else ("Treaties: " + ", ".join(treaties))
+		var l_sub := Label.new()
+		l_sub.text = "%s · Standing %+d · %s" % [stance, standing, tr_txt]
+		UITokens.style_ui_label(l_sub, 11, UITokens.INK_MUTED)
+		info_vb.add_child(l_sub)
+
+		if pid != "garamov_domain":
+			for tspec: Array in [["Trade Writ (500)", "trade_writ"], ["Grain Compact (600)", "grain_compact"], ["Non-Aggression (700)", "non_aggression"]]:
+				var tkey: String = str(tspec[1])
+				var has_t: bool = treaties.has(tkey)
+				var tb := Button.new()
+				tb.text = "Signed" if has_t else str(tspec[0])
+				tb.disabled = has_t
+				tb.add_theme_font_size_override("font_size", 11)
+				if not has_t:
+					tb.pressed.connect(func() -> void:
+						if CampaignState.has_method("negotiate_treaty"):
+							CampaignState.call("negotiate_treaty", pid, tkey)
+						show_crowns()
+					)
+				row.add_child(tb)
 
 func _clear() -> void:
 	for c: Node in _content_box.get_children():

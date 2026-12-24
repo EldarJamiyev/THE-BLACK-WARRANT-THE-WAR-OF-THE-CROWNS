@@ -1,10 +1,11 @@
 class_name CharacterDossierBook
 extends HBoxContainer
-## CharacterDossierBook — Illuminated 2-Page Open Book Character Dossier matching Gemini_Generated_Image_937608ad48de27f3.jpeg:
-## Left Page: Dark-Oak Portrait Plaque, Crimson Ribbon "I. Biography & Personality", Sworn War-Mount & Hound Companions.
-## Right Page: Crimson Ribbon "II. Secrets & Intelligence (Epistemic Separation)" + Wax Seal + Historical Scars & Milestones.
+## CharacterDossierBook — Illuminated 2-Page Open Book Character Dossier:
+## Left Page: Dark-Oak Portrait Plaque, Crimson Ribbon "I. Biography & Personality", Sworn Companions / Canonical Standing, Footer CTAs.
+## Right Page: Live Trust & Loyalty Standing, Crimson Ribbon "II. Secrets & Intelligence (Epistemic Separation)", Chronicle & Story-Card Mentions, Historical Milestones.
 
 signal back_to_court_requested()
+signal locate_on_atlas_requested(settlement_id: String)
 
 func populate(ch: Dictionary) -> void:
 	for c: Node in get_children():
@@ -13,33 +14,61 @@ func populate(ch: Dictionary) -> void:
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_theme_constant_override("separation", 14)
 
-	var is_eldar: bool = str(ch.get("id", "")) == "eldar_garamov"
+	var cid: String = str(ch.get("id", ""))
+	var is_eldar: bool = cid == "eldar_garamov"
 	var cname: String = str(ch.get("name", "Sovereign Figure"))
-	var ctitle: String = str(ch.get("title", ch.get("role", "")))
-	var pol_name: String = Vault.get_polity_name(str(ch.get("polityId", "")))
+	var role_raw: String = str(ch.get("role", "house_officer"))
+	var role_label: String = role_raw.replace("_", " ").capitalize()
+	var ctitle: String = str(ch.get("title", role_label))
+	if ctitle.is_empty():
+		ctitle = role_label
+	var pol_id: String = str(ch.get("polityId", ""))
+	var pol_name: String = Vault.get_polity_name(pol_id)
+	var loc_id: String = str(ch.get("locationId", "blackthorne_keep")).strip_edges()
+	if loc_id.is_empty():
+		loc_id = "blackthorne_keep"
+	var seat_dict: Dictionary = Vault.settlements_by_id.get(loc_id, {}) as Dictionary
+	var seat_name: String = str(seat_dict.get("name", loc_id.replace("_", " ").capitalize()))
+	var matching_cards: Array = Vault.search_story_cards(cname, 3)
 
+	# =========================================================================
 	# LEFT ILLUMINATED VELLUM PAGE
+	# =========================================================================
 	var left_page := PanelContainer.new()
 	left_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left_page.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
 	add_child(left_page)
 
-	var lv := VBoxContainer.new()
-	lv.add_theme_constant_override("separation", 12)
-	left_page.add_child(lv)
+	var left_root := VBoxContainer.new()
+	left_root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_root.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left_root.add_theme_constant_override("separation", 10)
+	left_page.add_child(left_root)
 
-	# Dark-Oak Header Plaque (Portrait + Name + 5 Badges)
+	var left_scroll := ScrollContainer.new()
+	left_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	left_root.add_child(left_scroll)
+
+	var lv := VBoxContainer.new()
+	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lv.add_theme_constant_override("separation", 10)
+	left_scroll.add_child(lv)
+
+	# Dark-Oak Header Plaque (Portrait + Name + Seat + 5 Badges)
 	var plaque := PanelContainer.new()
 	plaque.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	lv.add_child(plaque)
 
 	var phb := HBoxContainer.new()
-	phb.add_theme_constant_override("separation", 14)
+	phb.add_theme_constant_override("separation", 12)
 	plaque.add_child(phb)
 
 	var p_frame := PanelContainer.new()
-	p_frame.custom_minimum_size = Vector2(126, 152)
+	p_frame.custom_minimum_size = Vector2(114, 140)
+	p_frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	p_frame.add_theme_stylebox_override("panel", UITokens.make_button_style(UITokens.BLACK_IRON, UITokens.BRASS, 2))
 	var p_tex := TextureRect.new()
 	p_tex.texture = Vault.load_art_texture(str(ch.get("artPath", "")))
@@ -51,21 +80,24 @@ func populate(ch: Dictionary) -> void:
 	var pinfo := VBoxContainer.new()
 	pinfo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	pinfo.alignment = BoxContainer.ALIGNMENT_CENTER
-	pinfo.add_theme_constant_override("separation", 5)
+	pinfo.add_theme_constant_override("separation", 4)
 	phb.add_child(pinfo)
 
 	var l_loc := Label.new()
-	l_loc.text = "%s · %s" % [pol_name, "Blackthorne Keep" if is_eldar else "Surveyed Seat"]
+	l_loc.text = "%s · %s" % [pol_name, seat_name]
+	l_loc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_ui_label(l_loc, 12, UITokens.BRASS)
 	pinfo.add_child(l_loc)
 
 	var l_nm := Label.new()
 	l_nm.text = cname.to_upper()
-	UITokens.style_display_label(l_nm, 26, UITokens.IVORY)
+	l_nm.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_display_label(l_nm, 24, UITokens.IVORY)
 	pinfo.add_child(l_nm)
 
 	var l_tt := Label.new()
 	l_tt.text = ctitle
+	l_tt.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_serif_label(l_tt, 13, UITokens.IVORY_MUTED, true)
 	pinfo.add_child(l_tt)
 
@@ -75,10 +107,10 @@ func populate(ch: Dictionary) -> void:
 	for ic_n: String in ["host", "realm", "war_table", "keep", "court"]:
 		var bp := PanelContainer.new()
 		bp.add_theme_stylebox_override("panel", UITokens.make_button_style(UITokens.BLACK_IRON, UITokens.BRASS, 1))
-		bp.custom_minimum_size = Vector2(34, 34)
+		bp.custom_minimum_size = Vector2(32, 32)
 		var bi := TextureRect.new()
 		bi.texture = UITokens.icon(ic_n)
-		bi.custom_minimum_size = Vector2(20, 20)
+		bi.custom_minimum_size = Vector2(18, 18)
 		bi.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		bi.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		bp.add_child(bi)
@@ -92,14 +124,42 @@ func populate(ch: Dictionary) -> void:
 	if is_eldar:
 		bio.text = "Eldar Garamov is the stern, unyielding sovereign of Blackthorne Keep and Grand Duke of the Garamov Domain (100/100 peak-human across Honour, Command, Martial, Diplomacy, and Resolve). Born to the cold northern marches, he restored Blackthorne at twenty, founded the Black Banner at twenty-one, and won formal compact recognition at twenty-five; Day 1 opens at age thirty-two."
 	else:
-		var s: String = str(ch.get("summary", ch.get("quote", "Sworn noble officer recorded in the Great Survey Archive of Blackthorne Keep.")))
-		bio.text = s if not s.is_empty() else "Sworn noble figure of the Seven Empires recorded in the Great Survey Archive of Blackthorne Keep."
+		bio.text = _compose_canonical_biography(ch, cname, ctitle, role_label, pol_name, seat_name, matching_cards)
 	UITokens.style_serif_label(bio, 14, UITokens.INK_DARK)
 	lv.add_child(bio)
 
-	# Sworn Companions / Retinue Strip
+	# Canonical Quote Plaque (when present on character record)
+	var quote_txt: String = str(ch.get("quote", "")).strip_edges()
+	if not quote_txt.is_empty():
+		var q_panel := PanelContainer.new()
+		q_panel.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+		var q_lbl := Label.new()
+		q_lbl.text = "\"%s\"" % quote_txt
+		q_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(q_lbl, 13, UITokens.INK_MUTED, true)
+		q_panel.add_child(q_lbl)
+		lv.add_child(q_panel)
+
+	# Traits & Office Chips (authentic traits if populated, plus canonical office/polity/seat tags)
+	var traits_raw: Variant = ch.get("traits", [])
+	var traits_arr: Array = traits_raw as Array if typeof(traits_raw) == TYPE_ARRAY else []
+	var tag_flow := HFlowContainer.new()
+	tag_flow.add_theme_constant_override("h_separation", 6)
+	tag_flow.add_theme_constant_override("v_separation", 6)
+	lv.add_child(tag_flow)
+	tag_flow.add_child(_make_vellum_tag("ROLE: %s" % role_label.to_upper()))
+	tag_flow.add_child(_make_vellum_tag("POLITY: %s" % pol_name.to_upper()))
+	tag_flow.add_child(_make_vellum_tag("SEAT: %s" % seat_name.to_upper()))
+	if bool(ch.get("atBlackthorneDay1", false)):
+		tag_flow.add_child(_make_vellum_tag("AT BLACKTHORNE · DAY 1"))
+	for tr_v: Variant in traits_arr:
+		var tr_str: String = str(tr_v).strip_edges()
+		if not tr_str.is_empty():
+			tag_flow.add_child(_make_vellum_tag(tr_str.to_upper()))
+
+	# Sworn Companions / Canonical House Standing Strip
 	var comp_hdr := Label.new()
-	comp_hdr.text = "Sworn War-Mount & Hound Companion" if is_eldar else "Sworn House Standing & Allegiance"
+	comp_hdr.text = "Sworn War-Mount & Hound Companion" if is_eldar else "Sworn Seat & Recorded Standing"
 	UITokens.style_display_label(comp_hdr, 14, UITokens.INK_DARK)
 	lv.add_child(comp_hdr)
 
@@ -111,25 +171,85 @@ func populate(ch: Dictionary) -> void:
 		comp_hb.add_child(_make_companion_card("Mortuus", "Destrier Warhorse · Imperial Charger", "Towering black northern destrier barded in cold slate steel; trained to endure lance impacts and winter mountain passes.", "res://assets/ui/companion_mortuus.jpg"))
 		comp_hb.add_child(_make_companion_card("Vargan", "Northern Wolf · Scarred Alpine Hound", "Battle-scarred black highland wolf bound solely to Eldar Garamov; shadows Blackthorne frontier patrols.", "res://assets/ui/companion_vargan.jpg"))
 	else:
-		comp_hb.add_child(_make_companion_card("Primary Seat", pol_name, "Recorded under the Great Survey Archive on Campaign Day 1 · Dawn Watch.", ""))
-		comp_hb.add_child(_make_companion_card("Oath & Protocol", "Second Garamov Compact", "Strictly bound by feudal writ, winter supply law, and attested frontier records.", ""))
+		var seat_sum: String = str(seat_dict.get("summary", "")).strip_edges()
+		if seat_sum.is_empty():
+			seat_sum = "Surveyed seat of %s under %s on Campaign Day 1 · Dawn Watch." % [seat_name, pol_name]
+		else:
+			seat_sum = _truncate_clean(seat_sum, 145)
+		var stats_line: String = _summarize_top_stats(ch)
+		comp_hb.add_child(_make_companion_card(seat_name, pol_name, seat_sum, ""))
+		comp_hb.add_child(_make_companion_card(role_label, "Canonical Profile", stats_line, ""))
+
+	# Left Page Footer Bar (Pinned cleanly below scroll area)
+	var footer_hb := HBoxContainer.new()
+	footer_hb.add_theme_constant_override("separation", 10)
+	left_root.add_child(footer_hb)
 
 	var b_back := Button.new()
 	b_back.text = "Return to Royal Court"
-	b_back.custom_minimum_size = Vector2(200, 36)
+	b_back.custom_minimum_size = Vector2(180, 36)
+	b_back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b_back.pressed.connect(func() -> void: back_to_court_requested.emit())
-	lv.add_child(b_back)
+	footer_hb.add_child(b_back)
 
+	var b_locate := Button.new()
+	b_locate.text = "Locate on Atlas"
+	b_locate.custom_minimum_size = Vector2(168, 36)
+	b_locate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b_locate.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+	var target_loc_id: String = loc_id
+	b_locate.pressed.connect(func() -> void: locate_on_atlas_requested.emit(target_loc_id))
+	footer_hb.add_child(b_locate)
+
+	# =========================================================================
 	# RIGHT ILLUMINATED VELLUM PAGE
+	# =========================================================================
 	var right_page := PanelContainer.new()
 	right_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	right_page.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
 	add_child(right_page)
 
+	var right_scroll := ScrollContainer.new()
+	right_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	right_page.add_child(right_scroll)
+
 	var rv := VBoxContainer.new()
-	rv.add_theme_constant_override("separation", 12)
-	right_page.add_child(rv)
+	rv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rv.add_theme_constant_override("separation", 10)
+	right_scroll.add_child(rv)
+
+	# Live Trust & Loyalty Standing Bar
+	var trust_val: int = _resolve_character_trust(ch, cid, is_eldar)
+	var trust_tier: String = _trust_tier_label(trust_val, is_eldar)
+	var trust_card := PanelContainer.new()
+	trust_card.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+	rv.add_child(trust_card)
+
+	var tvb := VBoxContainer.new()
+	tvb.add_theme_constant_override("separation", 6)
+	trust_card.add_child(tvb)
+
+	var thb := HBoxContainer.new()
+	thb.add_theme_constant_override("separation", 8)
+	tvb.add_child(thb)
+
+	var t_lbl := Label.new()
+	t_lbl.text = "TRUST & LOYALTY STANDING · %s" % trust_tier.to_upper()
+	t_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UITokens.style_display_label(t_lbl, 13, UITokens.BRASS_BRIGHT)
+	thb.add_child(t_lbl)
+
+	var t_num := Label.new()
+	t_num.text = "%d / 100" % trust_val
+	UITokens.style_mono_label(t_num, 14, UITokens.IVORY)
+	thb.add_child(t_num)
+
+	var trust_bar: ProgressBar = UITokens.make_brass_progress_bar(float(trust_val))
+	trust_bar.custom_minimum_size = Vector2(140, 12)
+	tvb.add_child(trust_bar)
 
 	# Dark-Slate Epistemic Panel with Crimson Ribbon II + Wax Seal
 	var epi_panel := PanelContainer.new()
@@ -148,36 +268,68 @@ func populate(ch: Dictionary) -> void:
 	UITokens.style_serif_label(epi_sub, 12, UITokens.IVORY_MUTED, true)
 	ev.add_child(epi_sub)
 
+	var epi_data: Dictionary = _resolve_epistemic_data(ch, cid, is_eldar, pol_name, seat_name)
+	var facts_txt: String = str(epi_data.get("facts", ""))
+	var beliefs_txt: String = str(epi_data.get("beliefs", ""))
+	var rumors_txt: String = str(epi_data.get("rumors", ""))
+
 	var fact_hb := HBoxContainer.new()
 	fact_hb.add_theme_constant_override("separation", 10)
 	ev.add_child(fact_hb)
 	var seal := TextureRect.new()
 	seal.texture = UITokens.icon("wax_seal")
-	seal.custom_minimum_size = Vector2(32, 32)
+	seal.custom_minimum_size = Vector2(30, 30)
+	seal.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	fact_hb.add_child(seal)
 	var fact_lbl := Label.new()
-	fact_lbl.text = "ESTABLISHED FACTS (90% CONFIDENCE)\nCampaign Day 1 Dawn Watch at Blackthorne Keep: the 565 km closed frontier holds; no courier from Valedorn has reached Frostgate."
+	fact_lbl.text = "ESTABLISHED FACTS (VERIFIED RECORD)\n%s" % facts_txt
 	fact_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
 	fact_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UITokens.style_ui_label(fact_lbl, 12, UITokens.IVORY)
 	fact_hb.add_child(fact_lbl)
 
-	ev.add_child(_make_epistemic_row("CHARACTER BELIEFS", "No unverified subjective convictions logged."))
-	ev.add_child(_make_epistemic_row("UNCONFIRMED RUMORS", "No active rumors recorded on Day 1 Dawn Watch."))
+	ev.add_child(_make_epistemic_row("CHARACTER BELIEFS", beliefs_txt))
+	ev.add_child(_make_epistemic_row("UNCONFIRMED RUMORS", rumors_txt))
+
+	# Chronicle & Story-Card Mentions (from 1,025 Story Cards + Live Campaign Chronicle)
+	var men_hdr := Label.new()
+	men_hdr.text = "Chronicle & Story-Card Mentions"
+	UITokens.style_display_label(men_hdr, 14, UITokens.INK_DARK)
+	rv.add_child(men_hdr)
+
+	var chronicle_hits: Array = _find_chronicle_mentions(cname)
+	if matching_cards.is_empty() and chronicle_hits.is_empty():
+		var empty_m := PanelContainer.new()
+		empty_m.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+		var em_lbl := Label.new()
+		em_lbl.text = "No separate Royal Archive Story Card or live Campaign Chronicle mention recorded yet for %s on %s." % [cname, CampaignState.get_date_label()]
+		em_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(em_lbl, 12, UITokens.INK_MUTED, true)
+		empty_m.add_child(em_lbl)
+		rv.add_child(empty_m)
+	else:
+		for ch_entry_v: Variant in chronicle_hits:
+			var ch_card := PanelContainer.new()
+			ch_card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+			var ch_lbl := Label.new()
+			ch_lbl.text = "CHRONICLE · %s" % str(ch_entry_v)
+			ch_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+			UITokens.style_ui_label(ch_lbl, 12, UITokens.INK_DARK)
+			ch_card.add_child(ch_lbl)
+			rv.add_child(ch_card)
+		for card_v: Variant in matching_cards:
+			var card: Dictionary = card_v as Dictionary
+			rv.add_child(_make_story_mention_card(card))
 
 	# Traumas, Scars & Historical Milestones
 	var sc_hdr := Label.new()
 	sc_hdr.text = "Historical Milestones & Scars"
-	UITokens.style_display_label(sc_hdr, 15, UITokens.INK_DARK)
+	UITokens.style_display_label(sc_hdr, 14, UITokens.INK_DARK)
 	rv.add_child(sc_hdr)
 
-	var milestones: Array = [
-		["I", "Frostgate Betrayal (Age 15)", "Truce-flag execution of Roderan at Frostgate Outer Hall; forged iron resolve."],
-		["II", "Restoration of Blackthorne (Age 20)", "Rebuilt ancestral citadel from Graveglass Quarry stone and Slate Widow roofing."],
-		["III", "Founding of the Black Banner (Age 21)", "Swore 1,000 disciplined northern soldiers (200 central cadre on active watch)."]
-	]
+	var milestones: Array = _build_milestones(ch, is_eldar, cname, ctitle, role_label, pol_name, seat_name)
 	for m: Variant in milestones:
 		var a: Array = m as Array
 		var mcard := PanelContainer.new()
@@ -198,6 +350,224 @@ func populate(ch: Dictionary) -> void:
 		UITokens.style_ui_label(desc, 12, UITokens.IVORY)
 		mhb.add_child(desc)
 		rv.add_child(mcard)
+
+func _resolve_character_trust(ch: Dictionary, cid: String, is_eldar: bool) -> int:
+	if is_eldar:
+		return 100
+	if CampaignState.has_method("get_character_trust"):
+		var raw: Variant = CampaignState.call("get_character_trust", cid)
+		if typeof(raw) == TYPE_INT or typeof(raw) == TYPE_FLOAT:
+			return clampi(int(raw), 0, 100)
+	var pol_id: String = str(ch.get("polityId", ""))
+	if pol_id == "garamov_domain":
+		return 82 if bool(ch.get("atBlackthorneDay1", false)) else 74
+	if pol_id == "valedorn":
+		return 56
+	if pol_id == "hollow_crown":
+		return 25
+	return 50
+
+func _trust_tier_label(val: int, is_eldar: bool) -> String:
+	if is_eldar:
+		return "Sovereign Authority"
+	if val >= 85:
+		return "Unshakable Oath"
+	if val >= 70:
+		return "Steadfast"
+	if val >= 55:
+		return "Cordial"
+	if val >= 40:
+		return "Guarded"
+	return "Wary"
+
+func _resolve_epistemic_data(ch: Dictionary, cid: String, is_eldar: bool, pol_name: String, seat_name: String) -> Dictionary:
+	var fallback_facts: String = ""
+	var fallback_beliefs: String = "No unverified subjective convictions logged."
+	var fallback_rumors: String = "No active unconfirmed rumors recorded on Day 1 Dawn Watch."
+	if is_eldar:
+		fallback_facts = "Campaign Day 1 Dawn Watch at Blackthorne Keep: the 565 km closed frontier holds (121 pillars, 387 cairns, 31 watch stations); 200 active Black Banner central cadre stand at arms; no courier from Valedorn has reached Frostgate."
+		fallback_beliefs = "Lawful High Throne recognition requires four of seven Electors and audited winter grain across Greybridge and Frostgate."
+	elif str(ch.get("polityId", "")) == "garamov_domain":
+		fallback_facts = "Sworn under the Garamov Compact at %s (%s). On Campaign Day 1 Dawn Watch, the 565 km frontier remains lawfully closed and Blackthorne granaries stand audited." % [seat_name, pol_name]
+		fallback_beliefs = "Recognizes Grand Duke Eldar Garamov's sole authority over the Domain and the Black Banner."
+	else:
+		fallback_facts = "Stationed at %s within %s on Campaign Day 1 · Late Autumn. King Aldric III is dead; the High Throne of Valedorn awaits lawful recognition by four of seven Electors." % [seat_name, pol_name]
+		fallback_beliefs = "Measures House Garamov's closed northern frontier and winter supply discipline from afar."
+
+	if CampaignState.has_method("get_character_epistemic"):
+		var raw_epi: Variant = CampaignState.call("get_character_epistemic", cid)
+		if typeof(raw_epi) == TYPE_DICTIONARY:
+			var epi_d: Dictionary = raw_epi as Dictionary
+			var f_str: String = _join_epistemic_field(epi_d.get("facts", null))
+			var b_str: String = _join_epistemic_field(epi_d.get("beliefs", null))
+			var r_str: String = _join_epistemic_field(epi_d.get("rumors", null))
+			return {
+				"facts": f_str if not f_str.is_empty() else fallback_facts,
+				"beliefs": b_str if not b_str.is_empty() else fallback_beliefs,
+				"rumors": r_str if not r_str.is_empty() else fallback_rumors
+			}
+	return {
+		"facts": fallback_facts,
+		"beliefs": fallback_beliefs,
+		"rumors": fallback_rumors
+	}
+
+func _join_epistemic_field(val: Variant) -> String:
+	if typeof(val) == TYPE_STRING:
+		return str(val).strip_edges()
+	if typeof(val) == TYPE_ARRAY:
+		var arr: Array = val as Array
+		var parts: PackedStringArray = PackedStringArray()
+		for item: Variant in arr:
+			var s: String = str(item).strip_edges()
+			if not s.is_empty():
+				parts.append(s)
+		return " · ".join(parts)
+	return ""
+
+func _compose_canonical_biography(ch: Dictionary, cname: String, ctitle: String, role_label: String, pol_name: String, seat_name: String, matching_cards: Array) -> String:
+	var direct_summary: String = str(ch.get("summary", "")).strip_edges()
+	if not direct_summary.is_empty():
+		return direct_summary
+	var direct_bio: String = str(ch.get("bio", "")).strip_edges()
+	if not direct_bio.is_empty():
+		return direct_bio
+
+	# Pull clean canonical excerpt from the best matching Story Card if available
+	var best_card: Dictionary = {}
+	var cname_low: String = cname.to_lower()
+	for cv: Variant in matching_cards:
+		var card: Dictionary = cv as Dictionary
+		var t_low: String = str(card.get("title", "")).to_lower()
+		var ctype: String = str(card.get("type", "")).to_lower()
+		if t_low.contains(cname_low) or ctype.contains("character"):
+			best_card = card
+			break
+	if best_card.is_empty() and not matching_cards.is_empty():
+		best_card = matching_cards[0] as Dictionary
+
+	if not best_card.is_empty():
+		var cleaned: String = _strip_canon_tags(str(best_card.get("entry", "")))
+		if not cleaned.is_empty():
+			return _truncate_clean(cleaned, 300)
+
+	var presence: String = "Present at Blackthorne Keep on Campaign Day 1 Dawn Watch." if bool(ch.get("atBlackthorneDay1", false)) else "Recorded at %s under %s on Campaign Day 1 Dawn Watch." % [seat_name, pol_name]
+	return "%s serves as %s (%s) within %s. %s" % [cname, ctitle, role_label, pol_name, presence]
+
+func _strip_canon_tags(raw: String) -> String:
+	var txt: String = raw.strip_edges()
+	var cut_idx: int = txt.find("[PEAK PRESENCE:")
+	if cut_idx > 0:
+		txt = txt.substr(0, cut_idx).strip_edges()
+	var rule_idx: int = txt.find("GLOBAL WORLD RULE:")
+	if rule_idx > 0:
+		txt = txt.substr(0, rule_idx).strip_edges()
+	return txt.replace("\n\n", " ").replace("\n", " ").strip_edges()
+
+func _truncate_clean(txt: String, max_len: int) -> String:
+	if txt.length() <= max_len:
+		return txt
+	var slice: String = txt.substr(0, max_len)
+	var last_dot: int = slice.rfind(".")
+	if last_dot >= int(max_len * 0.55):
+		return slice.substr(0, last_dot + 1)
+	var last_space: int = slice.rfind(" ")
+	if last_space > 20:
+		return slice.substr(0, last_space) + "..."
+	return slice + "..."
+
+func _summarize_top_stats(ch: Dictionary) -> String:
+	var st_raw: Variant = ch.get("stats", {})
+	var st: Dictionary = st_raw as Dictionary if typeof(st_raw) == TYPE_DICTIONARY else {}
+	return "Honour %d · Command %d · Martial %d · Diplomacy %d · Resolve %d" % [
+		int(st.get("honour", 65)),
+		int(st.get("command", 65)),
+		int(st.get("martial", 65)),
+		int(st.get("diplomacy", 65)),
+		int(st.get("resolve", 65))
+	]
+
+func _find_chronicle_mentions(cname: String) -> Array:
+	var hits: Array = []
+	var q: String = cname.to_lower()
+	if q.length() < 4:
+		return hits
+	for entry_v: Variant in CampaignState.chronicle:
+		var line: String = str(entry_v)
+		if line.to_lower().contains(q):
+			hits.append(line)
+			if hits.size() >= 2:
+				break
+	return hits
+
+func _build_milestones(ch: Dictionary, is_eldar: bool, cname: String, ctitle: String, role_label: String, pol_name: String, seat_name: String) -> Array:
+	if is_eldar:
+		return [
+			["I", "Frostgate Betrayal (Age 15)", "Truce-flag execution of Roderan at Frostgate Outer Hall; forged iron resolve."],
+			["II", "Restoration of Blackthorne (Age 20)", "Rebuilt ancestral citadel from Graveglass Quarry stone and Slate Widow roofing."],
+			["III", "Founding of the Black Banner (Age 21)", "Swore 1,000 disciplined northern soldiers (200 central cadre on active watch)."]
+		]
+	var day1_note: String = "Attending Grand Duke Eldar Garamov at Blackthorne Keep on Campaign Day 1 Dawn Watch." if bool(ch.get("atBlackthorneDay1", false)) else "Holding station at %s (%s) as the Valedorn interregnum opens." % [seat_name, pol_name]
+	return [
+		["I", "Recorded Office", "%s holds commission as %s (%s)." % [cname, ctitle, role_label]],
+		["II", "Polity & Seat", "Bound to %s with primary seat at %s under the Great Survey Archive." % [pol_name, seat_name]],
+		["III", "Day 1 Dawn Watch", day1_note]
+	]
+
+func _make_story_mention_card(card: Dictionary) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 4)
+	p.add_child(vb)
+
+	var title_txt: String = str(card.get("title", "Royal Archive Record"))
+	var type_txt: String = str(card.get("type", "Archive")).to_upper()
+	var full_txt: String = _strip_canon_tags(str(card.get("entry", "")))
+	var short_txt: String = _truncate_clean(full_txt, 175)
+
+	var top_hb := HBoxContainer.new()
+	top_hb.add_theme_constant_override("separation", 6)
+	vb.add_child(top_hb)
+
+	var title_lbl := Label.new()
+	title_lbl.text = "%s · %s" % [title_txt, type_txt]
+	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UITokens.style_ui_label(title_lbl, 12, UITokens.INK_DARK)
+	top_hb.add_child(title_lbl)
+
+	var body_lbl := Label.new()
+	body_lbl.text = short_txt
+	body_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(body_lbl, 12, UITokens.INK_MUTED)
+	vb.add_child(body_lbl)
+
+	if full_txt.length() > short_txt.length() + 10:
+		var toggle_btn := Button.new()
+		toggle_btn.text = "Read Excerpt"
+		toggle_btn.custom_minimum_size = Vector2(96, 24)
+		toggle_btn.add_theme_font_size_override("font_size", 11)
+		toggle_btn.set_meta("expanded", false)
+		toggle_btn.pressed.connect(func() -> void:
+			if not is_instance_valid(body_lbl) or not is_instance_valid(toggle_btn):
+				return
+			var exp_now: bool = not bool(toggle_btn.get_meta("expanded"))
+			toggle_btn.set_meta("expanded", exp_now)
+			body_lbl.text = full_txt if exp_now else short_txt
+			toggle_btn.text = "Collapse" if exp_now else "Read Excerpt"
+		)
+		top_hb.add_child(toggle_btn)
+	return p
+
+func _make_vellum_tag(txt: String) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+	var l := Label.new()
+	l.text = txt
+	UITokens.style_mono_label(l, 10, UITokens.INK_DARK)
+	p.add_child(l)
+	return p
 
 func _make_crimson_ribbon(txt: String) -> PanelContainer:
 	var p := PanelContainer.new()
@@ -224,12 +594,12 @@ func _make_companion_card(title_text: String, sub: String, body: String, img_pat
 		if tex == null:
 			var abs_p: String = ProjectSettings.globalize_path(img_path)
 			if FileAccess.file_exists(abs_p):
-				var im := Image.load_from_file(abs_p)
+				var im: Image = Image.load_from_file(abs_p)
 				if im != null and not im.is_empty():
 					tex = ImageTexture.create_from_image(im)
 		if tex != null:
 			var pf := PanelContainer.new()
-			pf.custom_minimum_size = Vector2(102, 124)
+			pf.custom_minimum_size = Vector2(92, 112)
 			pf.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 			pf.add_theme_stylebox_override("panel", UITokens.make_button_style(UITokens.BLACK_IRON, UITokens.BRASS, 2))
 			var tr := TextureRect.new()
@@ -245,10 +615,12 @@ func _make_companion_card(title_text: String, sub: String, body: String, img_pat
 	hb.add_child(vb)
 	var t := Label.new()
 	t.text = title_text
-	UITokens.style_display_label(t, 15, UITokens.BRASS_BRIGHT)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_display_label(t, 14, UITokens.BRASS_BRIGHT)
 	vb.add_child(t)
 	var s := Label.new()
 	s.text = sub
+	s.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_ui_label(s, 11, UITokens.BRASS)
 	vb.add_child(s)
 	var b := Label.new()
@@ -270,6 +642,7 @@ func _make_epistemic_row(hdr: String, body: String) -> PanelContainer:
 	vb.add_child(h)
 	var b := Label.new()
 	b.text = body
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_serif_label(b, 12, UITokens.IVORY_MUTED, true)
 	vb.add_child(b)
 	return p

@@ -1,11 +1,13 @@
 class_name SettlementInspector
 extends PanelContainer
 ## SettlementInspector — Collapsible 390px Aged Vellum Holding Dossier matching northern-sovereign-godot-hud-v1.jpg.
-## Features Cinzel heading, crimson close seal, framed oil artwork, Overview/Garrison/Economy tabs & 3 StatBlocks.
+## Features Cinzel heading, crimson close seal, framed oil artwork, Overview/Garrison/Economy/Infra tabs,
+## 3 StatBlocks, A* March Route Preview, and clickable Present Notables brass pills for direct Candlelit Parley.
 
 signal march_requested(settlement_id: String)
 signal battle_requested(enemy_name: String)
 signal court_requested()
+signal parley_character_requested(character_id: String)
 signal closed()
 
 var _current_id: String = ""
@@ -19,7 +21,10 @@ var _tab_buttons: Dictionary = {}
 var _stat_a: StatBlock
 var _stat_b: StatBlock
 var _stat_c: StatBlock
+var _lbl_route: Label
 var _lbl_summary: Label
+var _notables_box: VBoxContainer
+var _notables_pills_hb: HBoxContainer
 var _btn_march: Button
 
 func _ready() -> void:
@@ -31,18 +36,18 @@ func _ready() -> void:
 	offset_left = -408
 	offset_right = -18
 	offset_top = 82
-	offset_bottom = 618
+	offset_bottom = 636
 	add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
 
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
+	var vb: VBoxContainer = VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 7)
 	add_child(vb)
 
 	# Header Row: Cinzel Holding Name + Crimson Wax Close Seal
-	var top := HBoxContainer.new()
+	var top: HBoxContainer = HBoxContainer.new()
 	vb.add_child(top)
 
-	var title_vb := VBoxContainer.new()
+	var title_vb: VBoxContainer = VBoxContainer.new()
 	title_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title_vb.add_theme_constant_override("separation", 1)
 	top.add_child(title_vb)
@@ -55,10 +60,11 @@ func _ready() -> void:
 	UITokens.style_ui_label(_lbl_sub, 11, UITokens.INK_MUTED)
 	title_vb.add_child(_lbl_sub)
 
-	var btn_x := Button.new()
+	var btn_x: Button = Button.new()
 	btn_x.text = "X"
 	btn_x.custom_minimum_size = Vector2(30, 30)
 	btn_x.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+	btn_x.add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 1))
 	btn_x.pressed.connect(func() -> void:
 		visible = false
 		closed.emit()
@@ -66,9 +72,9 @@ func _ready() -> void:
 	top.add_child(btn_x)
 
 	# Brass-Framed Oil Artwork
-	var art_frame := PanelContainer.new()
+	var art_frame: PanelContainer = PanelContainer.new()
 	art_frame.add_theme_stylebox_override("panel", UITokens.make_button_style(UITokens.BLACK_IRON, UITokens.BRASS, 2))
-	art_frame.custom_minimum_size = Vector2(0, 174)
+	art_frame.custom_minimum_size = Vector2(0, 144)
 	vb.add_child(art_frame)
 
 	_art_rect = TextureRect.new()
@@ -77,11 +83,11 @@ func _ready() -> void:
 	art_frame.add_child(_art_rect)
 
 	# 4-Tab Strip matching ui.jpeg (Overview | Garrison | Economy | Infrastructure)
-	var tabs_hb := HBoxContainer.new()
+	var tabs_hb: HBoxContainer = HBoxContainer.new()
 	tabs_hb.add_theme_constant_override("separation", 5)
 	vb.add_child(tabs_hb)
 	for tab_spec: Array in [["Overview", "overview"], ["Garrison", "garrison"], ["Economy", "economy"], ["Infra", "infra"]]:
-		var tb := Button.new()
+		var tb: Button = Button.new()
 		tb.text = str(tab_spec[0])
 		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tb.add_theme_font_size_override("font_size", 12)
@@ -91,7 +97,7 @@ func _ready() -> void:
 		_tab_buttons[tid] = tb
 
 	# 3 Recessed Vellum StatBlocks
-	var stats_hb := HBoxContainer.new()
+	var stats_hb: HBoxContainer = HBoxContainer.new()
 	stats_hb.add_theme_constant_override("separation", 8)
 	vb.add_child(stats_hb)
 
@@ -102,15 +108,50 @@ func _ready() -> void:
 	stats_hb.add_child(_stat_b)
 	stats_hb.add_child(_stat_c)
 
+	# Compact A* March Route Preview Line (Overview tab)
+	_lbl_route = Label.new()
+	_lbl_route.visible = false
+	_lbl_route.clip_text = true
+	_lbl_route.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	UITokens.style_mono_label(_lbl_route, 11, UITokens.INK_MUTED)
+	vb.add_child(_lbl_route)
+
 	# Concise 2-3 Line Source Serif 4 Summary
 	_lbl_summary = Label.new()
 	_lbl_summary.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_lbl_summary.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	UITokens.style_serif_label(_lbl_summary, 14, UITokens.INK_DARK)
+	UITokens.style_serif_label(_lbl_summary, 13, UITokens.INK_DARK)
 	vb.add_child(_lbl_summary)
 
+	# Present Notables Brass Pills Strip (Overview tab, right above action bar)
+	_notables_box = VBoxContainer.new()
+	_notables_box.visible = false
+	_notables_box.add_theme_constant_override("separation", 4)
+	vb.add_child(_notables_box)
+
+	var not_hdr_hb: HBoxContainer = HBoxContainer.new()
+	not_hdr_hb.add_theme_constant_override("separation", 5)
+	_notables_box.add_child(not_hdr_hb)
+
+	var not_ic: TextureRect = TextureRect.new()
+	not_ic.texture = UITokens.icon("court")
+	not_ic.modulate = UITokens.INK_MUTED
+	not_ic.custom_minimum_size = Vector2(13, 13)
+	not_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	not_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	not_hdr_hb.add_child(not_ic)
+
+	var not_lbl: Label = Label.new()
+	not_lbl.text = "PRESENT NOTABLES · PARLEY"
+	UITokens.style_ui_label(not_lbl, 10, UITokens.INK_MUTED)
+	not_hdr_hb.add_child(not_lbl)
+
+	_notables_pills_hb = HBoxContainer.new()
+	_notables_pills_hb.add_theme_constant_override("separation", 6)
+	_notables_box.add_child(_notables_pills_hb)
+
 	# 1 Primary Action + 2 Quiet Secondary Actions
-	var act_hb := HBoxContainer.new()
+	var act_hb: HBoxContainer = HBoxContainer.new()
 	act_hb.add_theme_constant_override("separation", 8)
 	vb.add_child(act_hb)
 
@@ -118,17 +159,18 @@ func _ready() -> void:
 	_btn_march.text = "March Banner"
 	_btn_march.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_btn_march.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+	_btn_march.add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 1))
 	_btn_march.pressed.connect(_on_primary_action_pressed)
 	act_hb.add_child(_btn_march)
 
-	var b_bat := Button.new()
+	var b_bat: Button = Button.new()
 	b_bat.text = "3D Battle"
 	b_bat.pressed.connect(func() -> void:
 		battle_requested.emit("%s Garrison" % str(_current_rec.get("name", "Frontier")))
 	)
 	act_hb.add_child(b_bat)
 
-	var b_crt := Button.new()
+	var b_crt: Button = Button.new()
 	b_crt.text = "Court"
 	b_crt.pressed.connect(func() -> void: court_requested.emit())
 	act_hb.add_child(b_crt)
@@ -172,6 +214,7 @@ func _select_tab(tab_id: String) -> void:
 		var b: Button = _tab_buttons[k] as Button
 		if k == tab_id:
 			b.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+			b.add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 1))
 			b.add_theme_color_override("font_color", UITokens.IVORY)
 		else:
 			b.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
@@ -180,14 +223,21 @@ func _select_tab(tab_id: String) -> void:
 	var pop: int = int(_current_rec.get("population", 1200))
 	var gar: int = int(_current_rec.get("garrison", 80))
 	var is_dom: bool = bool(_current_rec.get("isDomainInterior", false)) or _current_id == "blackthorne_keep"
+	_lbl_route.visible = false
+	_notables_box.visible = false
+
 	match tab_id:
 		"overview":
 			_btn_march.text = "March Banner"
 			_stat_a.configure("host", "GARRISON", UITokens.format_int(gar), true)
 			_stat_b.configure("characters", "POPULATION", UITokens.format_int(pop), true)
 			_stat_c.configure("supply", "STORES", "Operational" if is_dom else "Regional", true)
+			var route_txt: String = _format_route_preview(_current_id)
+			_lbl_route.text = route_txt
+			_lbl_route.visible = not route_txt.is_empty()
 			var raw_sum: String = str(_current_rec.get("summary", "Strategic northern holding guarding winter roads and frontier passes."))
-			_lbl_summary.text = raw_sum.substr(0, 170) + ("..." if raw_sum.length() > 170 else "")
+			_lbl_summary.text = raw_sum.substr(0, 148) + ("..." if raw_sum.length() > 148 else "")
+			_populate_present_notables(_current_id)
 		"garrison":
 			_btn_march.text = "Levy +30 Cadre (700 SM)"
 			_stat_a.configure("war_table", "WALLS", "Tier III" if _current_id == "blackthorne_keep" else "Fortified", true)
@@ -206,3 +256,82 @@ func _select_tab(tab_id: String) -> void:
 			_stat_b.configure("chronicle", "GARRISON", "%d Men" % gar, true)
 			_stat_c.configure("war_table", "ROADS", "Paved Pass" if is_dom else "Dirt Track", true)
 			_lbl_summary.text = "Graveglass Quarry masonry, Slate Widow roofing, winter cisterns, and watch-beacon relays anchor regional logistics."
+
+func _format_route_preview(settlement_id: String) -> String:
+	if not CampaignState.has_method("get_route_preview"):
+		return ""
+	var res: Variant = CampaignState.call("get_route_preview", settlement_id)
+	if typeof(res) == TYPE_STRING:
+		return str(res).strip_edges()
+	if typeof(res) == TYPE_DICTIONARY:
+		var d: Dictionary = res as Dictionary
+		if d.has("reachable") and not bool(d.get("reachable", true)):
+			return "Route: Unsurveyed / Blocked Frontier Pass"
+		var hops: int = int(d.get("hops", 0))
+		if hops <= 0 and d.has("path") and typeof(d["path"]) == TYPE_ARRAY:
+			var path_arr: Array = d["path"] as Array
+			hops = maxi(0, path_arr.size() - 1)
+		var km_val: float = float(d.get("distance_km", d.get("km", d.get("distance", 0.0))))
+		if hops == 0 and int(round(km_val)) == 0 and settlement_id == CampaignState.player_location_id:
+			return "Route: 0 hops · 0 km (Banner Stationed Here)"
+		return "Route: %d %s · %s km" % [hops, "hop" if hops == 1 else "hops", UITokens.format_int(int(round(km_val)))]
+	return ""
+
+func _populate_present_notables(settlement_id: String) -> void:
+	for c: Node in _notables_pills_hb.get_children():
+		c.queue_free()
+	var chars: Array = Vault.get_characters_at(settlement_id)
+	if chars.is_empty():
+		_notables_box.visible = false
+		return
+
+	var picks: Array = []
+	for ch_v: Variant in chars:
+		var ch: Dictionary = ch_v as Dictionary
+		if str(ch.get("id", "")) == "eldar_garamov" and chars.size() > 1:
+			continue
+		picks.append(ch)
+		if picks.size() >= 3:
+			break
+	if picks.is_empty():
+		picks.append(chars[0])
+
+	var pill_norm: StyleBoxFlat = UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1)
+	pill_norm.set_corner_radius_all(12)
+	pill_norm.content_margin_left = 8
+	pill_norm.content_margin_right = 8
+	pill_norm.content_margin_top = 4
+	pill_norm.content_margin_bottom = 4
+
+	var pill_hov: StyleBoxFlat = UITokens.make_button_style(UITokens.WAX_CRIMSON, UITokens.BRASS_BRIGHT, 1)
+	pill_hov.set_corner_radius_all(12)
+	pill_hov.content_margin_left = 8
+	pill_hov.content_margin_right = 8
+	pill_hov.content_margin_top = 4
+	pill_hov.content_margin_bottom = 4
+
+	for ch_v: Variant in picks:
+		var ch: Dictionary = ch_v as Dictionary
+		var cid: String = str(ch.get("id", ""))
+		var cname: String = str(ch.get("name", cid))
+		var crole: String = str(ch.get("title", ch.get("role", "")))
+
+		var pill: Button = Button.new()
+		pill.text = cname
+		pill.tooltip_text = "%s — %s (Click to Parley)" % [cname, crole] if not crole.is_empty() else "%s (Click to Parley)" % cname
+		pill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pill.clip_text = true
+		pill.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		pill.custom_minimum_size = Vector2(0, 26)
+		pill.add_theme_font_size_override("font_size", 11)
+		pill.add_theme_stylebox_override("normal", pill_norm)
+		pill.add_theme_stylebox_override("hover", pill_hov)
+		pill.add_theme_color_override("font_color", UITokens.BRASS_BRIGHT)
+		pill.add_theme_color_override("font_hover_color", UITokens.IVORY)
+		var cid_cap: String = cid
+		pill.pressed.connect(func() -> void:
+			parley_character_requested.emit(cid_cap)
+		)
+		_notables_pills_hb.add_child(pill)
+
+	_notables_box.visible = true

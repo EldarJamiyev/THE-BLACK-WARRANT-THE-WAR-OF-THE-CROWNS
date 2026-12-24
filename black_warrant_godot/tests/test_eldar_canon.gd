@@ -2,11 +2,11 @@ extends GutTest
 ## Verifies Eldar Garamov 100/100 Peak-Human Canon & Standalone Vault Integrity.
 
 func test_eldar_garamov_100_peak_human_canon() -> void:
-	assert_gte(Vault.characters.size(), 127, "At least 127 canonical characters required")
-	assert_gte(Vault.settlements.size(), 120, "At least 120 canonical settlements required")
-	assert_gte(Vault.polities.size(), 13, "At least 13 canonical polities required")
-	assert_gte(Vault.story_cards.size(), 1025, "At least 1,025 Story Cards required")
-	assert_gte(Vault.songs.size(), 40, "All 40 canonical MP3 songs required")
+	assert_eq(Vault.characters.size(), 127, "Exactly 127 canonical characters required")
+	assert_eq(Vault.settlements.size(), 120, "Exactly 120 canonical settlements required")
+	assert_eq(Vault.polities.size(), 13, "Exactly 13 canonical polities required")
+	assert_eq(Vault.story_cards.size(), 1025, "Exactly 1,025 Story Cards required")
+	assert_eq(Vault.songs.size(), 40, "Exactly 40 canonical MP3 songs required")
 
 	var eldar: Dictionary = {}
 	for c: Variant in Vault.characters:
@@ -18,3 +18,29 @@ func test_eldar_garamov_100_peak_human_canon() -> void:
 	var stats: Dictionary = eldar.get("stats", {}) as Dictionary
 	for k: String in ["honour", "command", "martial", "diplomacy", "resolve"]:
 		assert_eq(int(stats.get(k, 0)), 100, "Eldar Garamov stats.%s must be 100/100" % k)
+	assert_true(bool(stats.get("peakHuman", false)), "Eldar Garamov stats.peakHuman must be true")
+
+func test_aurevannis_canon_and_zero_ashenspire_references() -> void:
+	assert_true(Vault.polities_by_id.has("ashen"), "Ashen Empire polity must exist in Vault.polities_by_id")
+	var ashen_polity: Dictionary = Vault.polities_by_id.get("ashen", {}) as Dictionary
+	assert_eq(str(ashen_polity.get("capitalId", "")), "aurevannis", "Ashen Empire capitalId must be aurevannis")
+
+	assert_true(Vault.settlements_by_id.has("aurevannis"), "Aurevannis settlement must exist in Vault.settlements_by_id")
+	var aurevannis: Dictionary = Vault.settlements_by_id.get("aurevannis", {}) as Dictionary
+	assert_eq(str(aurevannis.get("name", "")), "Aurevannis", "Aurevannis canonical name must match")
+	assert_eq(str(aurevannis.get("polityId", "")), "ashen", "Aurevannis must belong to Ashen Empire polity")
+	assert_true(bool(aurevannis.get("isCapital", false)), "Aurevannis must be marked as capital")
+
+	var ashenspire_settlement_hits: int = 0
+	for s: Variant in Vault.settlements:
+		var serialized_s: String = JSON.stringify(s).to_lower()
+		if serialized_s.contains("ashenspire"):
+			ashenspire_settlement_hits += 1
+	assert_eq(ashenspire_settlement_hits, 0, "Forbidden name 'Ashenspire' must appear 0 times in Vault.settlements")
+
+	var ashenspire_polity_hits: int = 0
+	for p: Variant in Vault.polities:
+		var serialized_p: String = JSON.stringify(p).to_lower()
+		if serialized_p.contains("ashenspire"):
+			ashenspire_polity_hits += 1
+	assert_eq(ashenspire_polity_hits, 0, "Forbidden name 'Ashenspire' must appear 0 times in Vault.polities")

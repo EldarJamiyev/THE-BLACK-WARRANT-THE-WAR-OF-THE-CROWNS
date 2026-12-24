@@ -46,6 +46,14 @@ var chronicle: Array = [
 	"Korvin Varga reports all 5 Deep Reach engineering strata stable; zero registered surface entrances inside the surveyed 18,240 km² Domain; Widow's Notch remains sealed."
 ]
 
+var strategy_engine: GrandStrategyEngine = GrandStrategyEngine.new()
+var active_march_path: Array[String] = []
+var polity_relations: Dictionary = {}
+var character_trust: Dictionary = {}
+var epistemic_ledger: Dictionary = {}
+var watch_station_readiness: int = 92
+var academy_training_level: int = 1
+
 var ai_http: HTTPRequest
 var _env_keys: Dictionary = {}
 
@@ -53,26 +61,38 @@ func _ready() -> void:
 	ai_http = HTTPRequest.new()
 	add_child(ai_http)
 	_load_optional_env_keys()
+	_init_strategy_state()
+
+func _init_strategy_state() -> void:
+	if strategy_engine == null:
+		strategy_engine = GrandStrategyEngine.new()
+	if polity_relations.is_empty():
+		polity_relations = strategy_engine.create_initial_polity_relations(Vault.polities)
+	if character_trust.is_empty():
+		character_trust = strategy_engine.create_initial_character_trust()
+	if epistemic_ledger.is_empty():
+		epistemic_ledger = strategy_engine.create_initial_epistemic_ledger()
+	strategy_engine.watch_station_readiness = watch_station_readiness
 
 func _load_optional_env_keys() -> void:
-	var env_path := Vault.resolve_repo_asset(".env")
+	var env_path: String = Vault.resolve_repo_asset(".env")
 	if not FileAccess.file_exists(env_path):
 		return
-	var txt := FileAccess.get_file_as_string(env_path)
-	for line in txt.split("\n"):
-		var s := line.strip_edges()
+	var txt: String = FileAccess.get_file_as_string(env_path)
+	for line: String in txt.split("\n"):
+		var s: String = line.strip_edges()
 		if s.is_empty() or s.begins_with("#") or not s.contains("="):
 			continue
-		var idx := s.find("=")
-		var k := s.substr(0, idx).strip_edges()
-		var v := s.substr(idx + 1).strip_edges().trim_prefix("\"").trim_suffix("\"")
+		var idx: int = s.find("=")
+		var k: String = s.substr(0, idx).strip_edges()
+		var v: String = s.substr(idx + 1).strip_edges().trim_prefix("\"").trim_suffix("\"")
 		if not v.is_empty():
 			_env_keys[k] = v
 
 func _process(delta: float) -> void:
 	if speed <= 0:
 		return
-	var step_sec := 1.4 / float(speed)
+	var step_sec: float = 1.4 / float(speed)
 	_accum += delta
 	if _accum >= step_sec:
 		_accum = 0.0
@@ -81,14 +101,30 @@ func _process(delta: float) -> void:
 func _advance_hour() -> void:
 	hour_of_day += 2
 	if not march_target_id.is_empty():
-		march_progress = min(1.0, march_progress + 0.14)
+		march_progress = minf(1.0, march_progress + 0.14)
 		if march_progress >= 1.0:
+			var prev_loc: String = player_location_id
 			player_location_id = march_target_id
-			var dest: Dictionary = Vault.settlements_by_id.get(player_location_id, {})
-			add_chronicle("Eldar Garamov and the Black Banner vanguard arrived at %s." % str(dest.get("name", player_location_id)))
-			march_target_id = ""
-			march_progress = 0.0
-			AudioManager.play_sfx("wax-seal")
+			var hop_path: Array[String] = [prev_loc, player_location_id]
+			var hop_km: int = strategy_engine.compute_route_distance_km(hop_path, Vault.settlements_by_id)
+			var hop_grain: int = _compute_march_grain_cost(hop_km)
+			winter_grain_t = maxi(0, winter_grain_t - hop_grain)
+			if not active_march_path.is_empty() and active_march_path[0] == march_target_id:
+				active_march_path.remove_at(0)
+			var dest: Dictionary = Vault.settlements_by_id.get(player_location_id, {}) as Dictionary
+			var dest_name: String = str(dest.get("name", player_location_id))
+			if not active_march_path.is_empty():
+				march_target_id = active_march_path[0]
+				march_progress = 0.02
+				var next_rec: Dictionary = Vault.settlements_by_id.get(march_target_id, {}) as Dictionary
+				add_chronicle("Vanguard passed %s (%d km · -%d t grain), pressing on toward %s." % [
+					dest_name, hop_km, hop_grain, str(next_rec.get("name", march_target_id))
+				])
+			else:
+				add_chronicle("Eldar Garamov and the Black Banner vanguard arrived at %s." % dest_name)
+				march_target_id = ""
+				march_progress = 0.0
+				AudioManager.play_sfx("wax-seal")
 	if hour_of_day >= 24:
 		hour_of_day = 0
 		campaign_day += 1
@@ -96,14 +132,13 @@ func _advance_hour() -> void:
 	state_changed.emit()
 
 func _on_new_day() -> void:
-	# Grounded daily revenue & winter grain consumption
-	treasury_sm += 185
-	var daily_grain := 18 if is_winter else 11
-	winter_grain_t = max(0, winter_grain_t - daily_grain)
+	if polity_relations.is_empty():
+		_init_strategy_state()
+	# Season & Blackfrost climate progression
 	if campaign_day >= 18:
 		season = "Deep Winter (Blackfrost)"
 		is_winter = true
-		winter_blend = min(1.0, 0.45 + float(campaign_day - 18) * 0.03)
+		winter_blend = minf(1.0, 0.45 + float(campaign_day - 18) * 0.03)
 	elif campaign_day >= 8:
 		season = "Early Winter"
 		is_winter = true
@@ -112,6 +147,47 @@ func _on_new_day() -> void:
 		season = "Late Autumn"
 		is_winter = false
 		winter_blend = 0.25
+
+	# Grounded daily revenue, treaty yields & winter attrition
+	var yields: Dictionary = strategy_engine.compute_daily_treaty_yields(polity_relations)
+	treasury_sm = maxi(0, treasury_sm + 185 + int(yields.get("daily_sm", 0)))
+	winter_grain_t = maxi(0, winter_grain_t + int(yields.get("daily_grain", 0)))
+
+	var attrition: Dictionary = strategy_engine.evaluate_winter_attrition({
+		"is_winter": is_winter,
+		"winter_blend": winter_blend,
+		"winter_grain_t": winter_grain_t,
+		"watch_station_readiness": watch_station_readiness,
+		"academy_training_level": academy_training_level,
+		"non_aggression_count": int(yields.get("non_aggression_count", 0))
+	})
+	var daily_grain: int = int(attrition.get("grain_consumption_t", 18 if is_winter else 11))
+	winter_grain_t = maxi(0, winter_grain_t - daily_grain)
+	watch_station_readiness = clampi(int(attrition.get("next_readiness", watch_station_readiness)), 0, 100)
+	strategy_engine.watch_station_readiness = watch_station_readiness
+	var cold_losses: int = int(attrition.get("troop_attrition", 0))
+	if cold_losses > 0:
+		black_banner_active = maxi(40, black_banner_active - cold_losses)
+	var attrition_note: String = str(attrition.get("summary", ""))
+	if not attrition_note.is_empty():
+		add_chronicle(attrition_note)
+
+	# 13-Polity Living Realm Utility AI daily step
+	var world_dispatches: Array[String] = strategy_engine.step_polities_daily(Vault.polities, {
+		"campaign_day": campaign_day,
+		"season": season,
+		"is_winter": is_winter,
+		"winter_blend": winter_blend,
+		"treasury_sm": treasury_sm,
+		"winter_grain_t": winter_grain_t,
+		"electors_pledged": electors_pledged,
+		"watch_station_readiness": watch_station_readiness,
+		"academy_training_level": academy_training_level,
+		"polity_relations": polity_relations
+	})
+	for d_line: String in world_dispatches:
+		add_chronicle(d_line)
+
 	_check_frontier_dispatches()
 
 func _check_frontier_dispatches() -> void:
@@ -179,18 +255,182 @@ func set_speed(new_speed: int) -> void:
 	speed = clampi(new_speed, 0, 3)
 	state_changed.emit()
 
+func _compute_march_grain_cost(distance_km: int) -> int:
+	if distance_km <= 0:
+		return 0
+	var winter_mult: float = 1.45 if is_winter else 1.0
+	var logistics_factor: float = maxf(0.75, 1.0 - float(academy_training_level - 1) * 0.06)
+	return maxi(1, roundi((float(distance_km) / 30.0) * winter_mult * logistics_factor))
+
+func get_route_preview(to_settlement_id: String) -> Dictionary:
+	if strategy_engine == null:
+		_init_strategy_state()
+	var path: Array[String] = strategy_engine.find_route(
+		player_location_id,
+		to_settlement_id,
+		Vault.settlements_by_id,
+		Vault.routes
+	)
+	var hops: int = maxi(0, path.size() - 1)
+	var distance_km: int = strategy_engine.compute_route_distance_km(path, Vault.settlements_by_id)
+	var grain_cost: int = _compute_march_grain_cost(distance_km)
+	return {
+		"path": path,
+		"hops": hops,
+		"distance_km": distance_km,
+		"grain_cost": grain_cost
+	}
+
 func command_march_to(settlement_id: String) -> void:
 	if settlement_id == player_location_id or not Vault.settlements_by_id.has(settlement_id):
 		return
-	march_target_id = settlement_id
+	var preview: Dictionary = get_route_preview(settlement_id)
+	var path: Array[String] = preview.get("path", []) as Array[String]
+	active_march_path.clear()
+	if path.size() >= 2:
+		for i: int in range(1, path.size()):
+			active_march_path.append(path[i])
+		march_target_id = active_march_path[0]
+	else:
+		active_march_path.append(settlement_id)
+		march_target_id = settlement_id
 	march_progress = 0.02
 	if speed == 0:
 		speed = 1
-	var dest: Dictionary = Vault.settlements_by_id[settlement_id]
-	add_chronicle("Black Banner orders issued: march toward %s along surveyed corridors." % str(dest.get("name", settlement_id)))
+	var dest: Dictionary = Vault.settlements_by_id[settlement_id] as Dictionary
+	var hops: int = int(preview.get("hops", 1))
+	var dist_km: int = int(preview.get("distance_km", 40))
+	add_chronicle("Black Banner orders issued: march toward %s (%d hops · %d km along surveyed corridors)." % [
+		str(dest.get("name", settlement_id)), hops, dist_km
+	])
 	AudioManager.play_sfx("marching-hooves")
 	march_started.emit(settlement_id)
 	state_changed.emit()
+
+func negotiate_treaty(polity_id: String, treaty_type: String) -> bool:
+	if polity_relations.is_empty():
+		_init_strategy_state()
+	var check: Dictionary = strategy_engine.can_negotiate_treaty(polity_id, treaty_type, polity_relations, treasury_sm)
+	if not bool(check.get("ok", false)):
+		add_chronicle("Treaty declined: %s" % str(check.get("reason", "Diplomatic conditions unmet.")))
+		return false
+	var cost_sm: int = int(check.get("cost_sm", 0))
+	treasury_sm -= cost_sm
+	var spec: Dictionary = strategy_engine.apply_treaty(polity_id, treaty_type, polity_relations)
+	var pname: String = Vault.get_polity_name(polity_id)
+	var tlabel: String = str(spec.get("label", treaty_type))
+
+	var readiness_gain: int = int(spec.get("readiness_bonus", 0))
+	if readiness_gain > 0:
+		watch_station_readiness = mini(100, watch_station_readiness + readiness_gain)
+		strategy_engine.watch_station_readiness = watch_station_readiness
+
+	var elector_gain: int = int(spec.get("elector_bonus", 0))
+	if elector_gain > 0 and elector_standings.has(polity_id):
+		var erec: Dictionary = elector_standings[polity_id] as Dictionary
+		erec["standing"] = mini(100, int(erec.get("standing", 50)) + elector_gain)
+		if int(erec["standing"]) >= 75 and not bool(erec.get("pledged", false)):
+			erec["pledged"] = true
+			electors_pledged += 1
+			add_chronicle("SEALED PLEDGE: %s pledged its Elector voice following our %s (%d / %d Electors)." % [
+				str(erec.get("name", pname)), tlabel, electors_pledged, electors_total
+			])
+
+	adjust_character_trust("alistair_penrose", 2, "Sealed %s with %s." % [tlabel, pname])
+	if polity_id == "valedorn":
+		adjust_character_trust("isolde_valemont", 5, "House Garamov sealed %s with Valedorn." % tlabel)
+	elif polity_id == "garam":
+		adjust_character_trust("rovan_garam", 5, "House Garamov sealed %s with Garam." % tlabel)
+	elif polity_id == "veyrmark":
+		adjust_character_trust("othmar_veyrmark", 5, "House Garamov sealed %s with Veyrmark." % tlabel)
+	elif polity_id == "lumenhold":
+		adjust_character_trust("arch_prelate_solon", 4, "House Garamov sealed %s with Lumenhold." % tlabel)
+	elif polity_id == "marcher":
+		adjust_character_trust("dragomir_vukovic", 5, "House Garamov sealed %s with the Marcher League." % tlabel)
+
+	var rel_rec: Dictionary = polity_relations.get(polity_id, {}) as Dictionary
+	add_chronicle("Treaty Sealed: %s concluded with %s (-%d SM · Standing %d · %s)." % [
+		tlabel, pname, cost_sm, int(rel_rec.get("standing", 0)), str(rel_rec.get("stance", "Neutral"))
+	])
+	AudioManager.play_sfx("wax-seal")
+	state_changed.emit()
+	return true
+
+func commission_academy_drill() -> bool:
+	if strategy_engine == null:
+		_init_strategy_state()
+	if treasury_sm < 550:
+		add_chronicle("Insufficient treasury (550 SM required) to commission Blackthorne Academy winter drill.")
+		return false
+	treasury_sm -= 550
+	var outcome: Dictionary = strategy_engine.compute_academy_drill_outcome(academy_training_level, watch_station_readiness)
+	academy_training_level = int(outcome.get("next_level", academy_training_level))
+	watch_station_readiness = int(outcome.get("next_readiness", watch_station_readiness))
+	black_banner_active = mini(black_banner_sworn, black_banner_active + int(outcome.get("cadre_bonus", 10)))
+	var total_cadets: int = int(outcome.get("cadets_trained_total", strategy_engine.academy_cadets_trained))
+	adjust_character_trust("edran_thalen", 4, "Commissioned Blackthorne Academy Tier %d officer drill (%d cadets trained)." % [academy_training_level, total_cadets])
+	adjust_character_trust("cedric_ravenshield", 2, "Blackthorne Academy reinforced Black Banner discipline.")
+	add_chronicle("Blackthorne Academy: Master Edran Thalen completed Tier %d officer drill (%d cadets trained · Watch Readiness %d%% · %d active cadre)." % [
+		academy_training_level, total_cadets, watch_station_readiness, black_banner_active
+	])
+	AudioManager.play_sfx("war-horn")
+	state_changed.emit()
+	return true
+
+func reinforce_watch_stations() -> bool:
+	if strategy_engine == null:
+		_init_strategy_state()
+	if treasury_sm < 650:
+		add_chronicle("Insufficient treasury (650 SM required) to reinforce the 31 frontier watch stations.")
+		return false
+	treasury_sm -= 650
+	var outcome: Dictionary = strategy_engine.compute_watch_reinforcement_outcome(watch_station_readiness)
+	watch_station_readiness = int(outcome.get("next_readiness", watch_station_readiness))
+	adjust_character_trust("cedric_ravenshield", 3, "Reinforced the 31 frontier watch stations along the 565 km border.")
+	adjust_character_trust("torren_reed", 3, "Frontier patrol stations resupplied to %d%% readiness." % watch_station_readiness)
+	add_chronicle("Closed Frontier Reinforced: All 31 watch stations along the 565 km border supplied to %d%% readiness (-650 SM)." % watch_station_readiness)
+	AudioManager.play_sfx("wax-seal")
+	state_changed.emit()
+	return true
+
+func adjust_character_trust(char_id: String, delta: int, reason: String) -> void:
+	if char_id.is_empty():
+		return
+	if character_trust.is_empty():
+		_init_strategy_state()
+	if char_id == "eldar_garamov":
+		character_trust["eldar_garamov"] = 100
+		if not reason.is_empty():
+			strategy_engine.record_epistemic_entry(epistemic_ledger, "eldar_garamov", "facts", reason)
+		state_changed.emit()
+		return
+	var current_val: int = int(character_trust.get(char_id, 50))
+	var updated_val: int = clampi(current_val + delta, 0, 100)
+	character_trust[char_id] = updated_val
+	if not reason.is_empty():
+		strategy_engine.record_epistemic_entry(epistemic_ledger, char_id, "facts", reason)
+	# Keep canonical King Rovan III IDs synchronized
+	if char_id == "rovan_garam":
+		character_trust["rovan_iii"] = updated_val
+		if not reason.is_empty():
+			strategy_engine.record_epistemic_entry(epistemic_ledger, "rovan_iii", "facts", reason)
+	elif char_id == "rovan_iii":
+		character_trust["rovan_garam"] = updated_val
+		if not reason.is_empty():
+			strategy_engine.record_epistemic_entry(epistemic_ledger, "rovan_garam", "facts", reason)
+	state_changed.emit()
+
+func get_character_epistemic(char_id: String) -> Dictionary:
+	if epistemic_ledger.is_empty():
+		_init_strategy_state()
+	return strategy_engine.get_character_epistemic(epistemic_ledger, char_id)
+
+func get_character_trust(char_id: String) -> int:
+	if char_id == "eldar_garamov":
+		return 100
+	if character_trust.is_empty():
+		_init_strategy_state()
+	return int(character_trust.get(char_id, 50))
 
 func dispatch_elector_envoy(elector_id: String) -> void:
 	if not elector_standings.has(elector_id):
@@ -282,32 +522,95 @@ func add_chronicle(entry: String) -> void:
 	chronicle_logged.emit(entry)
 
 func generate_offline_parley_reply(character: Dictionary, player_line: String) -> String:
-	var cname := str(character.get("name", "Councilor"))
-	var role := str(character.get("title", character.get("role", "House Officer")))
-	var q := player_line.to_lower()
-	if str(character.get("id", "")) == "eldar_garamov":
-		return "\"Honour without vanity. Strength without arrogance. Loyalty without blindness.\" The Grand Duke surveys the 565-kilometer frontier ledger with unhurried precision."
-	if q.contains("grain") or q.contains("winter") or q.contains("supply"):
-		return "%s (%s) sets a measured hand on the granary tally: \"We hold %d tonnes in the vaults against %s, Your Sovereign Highness. Every convoy across Greybridge and Frostgate must be accounted by weight and wax.\"" % [cname, role, winter_grain_t, season]
-	if q.contains("elector") or q.contains("throne") or q.contains("valedorn") or q.contains("crown"):
-		return "%s inclines their head with quiet deference to Eldar's stature: \"Four of the Seven Electors are required by law; we hold %d today. Valedorn watches whether House Garamov brings steel alone, or lawful order.\"" % [cname, electors_pledged]
-	if q.contains("deep reach") or q.contains("korvin") or q.contains("tunnel"):
-		return "%s lowers their voice: \"Korvin Varga keeps the five engineering strata disciplined and lawful under your writ—zero registered entrances inside our surveyed Domain, and Widow's Notch stays sealed stone.\"" % cname
-	if q.contains("banner") or q.contains("war") or q.contains("battle") or q.contains("army"):
-		return "%s meets Eldar's gaze steadily: \"%d sworn men of the central cadre stand ready at arms, with %d sworn across the Domain and %d Wardens holding the thirty-one watch stations. Name the pass, and the Black Banner moves.\"" % [cname, black_banner_active, black_banner_sworn, domain_wardens]
-	var quote := str(character.get("quote", ""))
-	if not quote.is_empty():
-		return "%s (%s) weighs your words with respect before Eldar Garamov's authority: \"%s\" — \"%s\"" % [cname, role, quote, "State your writ, Your Sovereign Highness, and we shall measure what can truly be carried out."]
-	return "%s (%s) listens with measured focus in the firelight: \"Your Sovereign Highness, the roads are cold and rumours outpace couriers. Give your order by seal and ledger, and it will be answered without embellishment.\"" % [cname, role]
+	if polity_relations.is_empty():
+		_init_strategy_state()
+	var cid: String = str(character.get("id", ""))
+	var cname: String = str(character.get("name", "Councilor"))
+	var role: String = str(character.get("title", character.get("role", "House Officer")))
+	var polity_id: String = str(character.get("polityId", "garamov_domain"))
+	var trust: int = get_character_trust(cid)
+	var q: String = player_line.to_lower()
 
-const SAVE_VERSION: int = 2
+	if cid == "eldar_garamov":
+		return "\"Honour without vanity. Strength without arrogance. Loyalty without blindness.\" Grand Duke Eldar Garamov reviews the 565-kilometer frontier ledger (Watch Readiness %d%% · Academy Tier %d) with unhurried peak precision." % [
+			watch_station_readiness, academy_training_level
+		]
+
+	var tone_phrase: String = "with steadfast loyalty" if trust >= 80 else ("with measured respect" if trust >= 50 else "with guarded caution")
+	var rel: Dictionary = polity_relations.get(polity_id, {}) as Dictionary
+	var treaties: Array = rel.get("treaties", []) as Array
+	var treaty_summary: String = ""
+	if not treaties.is_empty():
+		var labels: Array[String] = []
+		for t_var: Variant in treaties:
+			var tspec: Dictionary = strategy_engine.get_treaty_spec(str(t_var))
+			labels.append(str(tspec.get("label", str(t_var))))
+		treaty_summary = " Our sealed %s with %s remains in force." % [", ".join(labels), Vault.get_polity_name(polity_id)]
+	else:
+		var yields: Dictionary = strategy_engine.compute_daily_treaty_yields(polity_relations)
+		var total_treaties: int = int(yields.get("active_treaties", 0))
+		if total_treaties > 0:
+			treaty_summary = " (%d realm treaties currently sealed under House Garamov's wax.)" % total_treaties
+
+	var lore_snippet: String = ""
+	var matched_cards: Array = Vault.search_story_cards(cname, 2)
+	if not matched_cards.is_empty():
+		var card: Dictionary = matched_cards[0] as Dictionary
+		var entry_text: String = str(card.get("entry", "")).strip_edges().replace("\n", " ")
+		if not entry_text.is_empty():
+			var dot_idx: int = entry_text.find(".")
+			var excerpt: String = entry_text.substr(0, dot_idx + 1) if (dot_idx > 16 and dot_idx < 140) else entry_text.substr(0, mini(120, entry_text.length()))
+			lore_snippet = " [Archive — %s: %s]" % [str(card.get("title", cname)), excerpt]
+
+	var epistemic: Dictionary = get_character_epistemic(cid)
+	var facts: Array = epistemic.get("facts", []) as Array
+	var beliefs: Array = epistemic.get("beliefs", []) as Array
+
+	if q.contains("grain") or q.contains("winter") or q.contains("supply"):
+		return "%s (%s · Trust %d/100) sets a hand on the granary tally %s: \"We hold %d tonnes in the vaults against %s, Your Sovereign Highness, while watch stations stand at %d%% readiness.%s\"%s" % [
+			cname, role, trust, tone_phrase, winter_grain_t, season, watch_station_readiness, treaty_summary, lore_snippet
+		]
+	if q.contains("treaty") or q.contains("compact") or q.contains("diploma") or q.contains("trade") or q.contains("ashen") or q.contains("aurevannis"):
+		var stance_txt: String = str(rel.get("stance", "Neutral"))
+		return "%s (%s · Trust %d/100) speaks %s: \"%s stands %s toward Blackthorne while Aurevannis presses its own winter designs.%s\"%s" % [
+			cname, role, trust, tone_phrase, Vault.get_polity_name(polity_id), stance_txt, treaty_summary, lore_snippet
+		]
+	if q.contains("academy") or q.contains("thalen") or q.contains("drill") or q.contains("watch") or q.contains("frontier"):
+		return "%s (%s · Trust %d/100) answers %s: \"Blackthorne Academy stands at Tier %d under Master Edran Thalen (%d cadets drilled), keeping the 31 watch stations along our 565 km frontier at %d%% readiness.\"%s" % [
+			cname, role, trust, tone_phrase, academy_training_level, strategy_engine.academy_cadets_trained, watch_station_readiness, lore_snippet
+		]
+	if q.contains("elector") or q.contains("throne") or q.contains("valedorn") or q.contains("crown"):
+		return "%s (%s · Trust %d/100) inclines their head %s before Eldar's stature: \"Four of the Seven Electors are required by law; we hold %d today.%s Valedorn watches whether House Garamov brings lawful order.\"%s" % [
+			cname, role, trust, tone_phrase, electors_pledged, treaty_summary, lore_snippet
+		]
+	if q.contains("deep reach") or q.contains("korvin") or q.contains("tunnel"):
+		return "%s (%s · Trust %d/100) lowers their voice %s: \"Korvin Varga keeps the five engineering strata disciplined and lawful under your writ—zero registered entrances inside our surveyed Domain, and Widow's Notch stays sealed stone.\"%s" % [
+			cname, role, trust, tone_phrase, lore_snippet
+		]
+	if q.contains("banner") or q.contains("war") or q.contains("battle") or q.contains("army"):
+		return "%s (%s · Trust %d/100) meets Eldar's gaze %s: \"%d sworn men of the central cadre stand ready at arms, backed by %d sworn across the Domain, Academy Tier %d officers, and %d Wardens at %d%% watch readiness.\"%s" % [
+			cname, role, trust, tone_phrase, black_banner_active, black_banner_sworn, academy_training_level, domain_wardens, watch_station_readiness, lore_snippet
+		]
+	var quote: String = str(character.get("quote", ""))
+	if not quote.is_empty():
+		return "%s (%s · Trust %d/100) weighs your words %s: \"%s\" — \"Watch readiness holds at %d%% and Academy drill stands at Tier %d.%s\"%s" % [
+			cname, role, trust, tone_phrase, quote, watch_station_readiness, academy_training_level, treaty_summary, lore_snippet
+		]
+	var mind_line: String = str(beliefs[0]) if not beliefs.is_empty() else (str(facts[0]) if not facts.is_empty() else "Give your order by seal and ledger.")
+	return "%s (%s · Trust %d/100) answers %s in the firelight: \"%s Watch stations hold at %d%% readiness and Blackthorne Academy stands at Tier %d.%s\"%s" % [
+		cname, role, trust, tone_phrase, mind_line, watch_station_readiness, academy_training_level, treaty_summary, lore_snippet
+	]
+
+const SAVE_VERSION: int = 3
 var equipped_right_weapon: String = "wpn_garamov_longsword"
 var equipped_left_weapon: String = "wpn_kite_shield"
 
 func serialize_state() -> Dictionary:
+	if polity_relations.is_empty():
+		_init_strategy_state()
 	return {
 		"save_version": SAVE_VERSION,
-		"schema": "bw_godot_v2",
+		"schema": "bw_godot_v3",
 		"campaign_day": campaign_day,
 		"hour_of_day": hour_of_day,
 		"season": season,
@@ -318,17 +621,28 @@ func serialize_state() -> Dictionary:
 		"black_banner_active": black_banner_active,
 		"electors_pledged": electors_pledged,
 		"player_location_id": player_location_id,
+		"march_target_id": march_target_id,
+		"march_progress": march_progress,
+		"active_march_path": active_march_path.duplicate(),
 		"equipped_right_weapon": equipped_right_weapon,
 		"equipped_left_weapon": equipped_left_weapon,
-		"elector_standings": elector_standings,
-		"deep_reach_survey_pct": deep_reach_survey_pct,
-		"chronicle": chronicle
+		"elector_standings": elector_standings.duplicate(true),
+		"deep_reach_survey_pct": deep_reach_survey_pct.duplicate(),
+		"chronicle": chronicle.duplicate(),
+		"polity_relations": polity_relations.duplicate(true),
+		"character_trust": character_trust.duplicate(true),
+		"epistemic_ledger": epistemic_ledger.duplicate(true),
+		"watch_station_readiness": watch_station_readiness,
+		"academy_training_level": academy_training_level,
+		"academy_cadets_trained": strategy_engine.academy_cadets_trained
 	}
 
 func deserialize_state(parsed: Dictionary) -> bool:
 	if parsed.is_empty():
 		return false
-	# Backward-compatible migration from save_version 1 (bw_godot_v1) -> save_version 2
+	if strategy_engine == null:
+		strategy_engine = GrandStrategyEngine.new()
+	# Backward-compatible migration from save_version 1 & 2 -> save_version 3
 	var ver: int = int(parsed.get("save_version", 1))
 	campaign_day = int(parsed.get("campaign_day", 1))
 	hour_of_day = int(parsed.get("hour_of_day", 6))
@@ -347,11 +661,51 @@ func deserialize_state(parsed: Dictionary) -> bool:
 		equipped_right_weapon = "wpn_garamov_longsword"
 		equipped_left_weapon = "wpn_kite_shield"
 	if typeof(parsed.get("elector_standings")) == TYPE_DICTIONARY:
-		elector_standings = parsed["elector_standings"]
+		elector_standings = (parsed["elector_standings"] as Dictionary).duplicate(true)
 	if typeof(parsed.get("deep_reach_survey_pct")) == TYPE_ARRAY:
-		deep_reach_survey_pct = parsed["deep_reach_survey_pct"]
+		deep_reach_survey_pct = (parsed["deep_reach_survey_pct"] as Array).duplicate()
 	if typeof(parsed.get("chronicle")) == TYPE_ARRAY:
-		chronicle = parsed["chronicle"]
+		chronicle = (parsed["chronicle"] as Array).duplicate()
+
+	if ver >= 3:
+		march_target_id = str(parsed.get("march_target_id", ""))
+		march_progress = float(parsed.get("march_progress", 0.0))
+		active_march_path.clear()
+		if typeof(parsed.get("active_march_path")) == TYPE_ARRAY:
+			var raw_path: Array = parsed["active_march_path"] as Array
+			for hop_var: Variant in raw_path:
+				var hop_id: String = str(hop_var)
+				if not hop_id.is_empty():
+					active_march_path.append(hop_id)
+		if typeof(parsed.get("polity_relations")) == TYPE_DICTIONARY and not (parsed["polity_relations"] as Dictionary).is_empty():
+			polity_relations = (parsed["polity_relations"] as Dictionary).duplicate(true)
+		else:
+			polity_relations = strategy_engine.create_initial_polity_relations(Vault.polities)
+		if typeof(parsed.get("character_trust")) == TYPE_DICTIONARY and not (parsed["character_trust"] as Dictionary).is_empty():
+			character_trust = (parsed["character_trust"] as Dictionary).duplicate(true)
+		else:
+			character_trust = strategy_engine.create_initial_character_trust()
+		character_trust["eldar_garamov"] = 100
+		if typeof(parsed.get("epistemic_ledger")) == TYPE_DICTIONARY and not (parsed["epistemic_ledger"] as Dictionary).is_empty():
+			epistemic_ledger = (parsed["epistemic_ledger"] as Dictionary).duplicate(true)
+		else:
+			epistemic_ledger = strategy_engine.create_initial_epistemic_ledger()
+		watch_station_readiness = clampi(int(parsed.get("watch_station_readiness", 92)), 0, 100)
+		academy_training_level = clampi(int(parsed.get("academy_training_level", 1)), 1, 5)
+		strategy_engine.academy_cadets_trained = maxi(0, int(parsed.get("academy_cadets_trained", GrandStrategyEngine.DEFAULT_CADETS_TRAINED)))
+	else:
+		# Clean migration defaults for v1 & v2 saves
+		march_target_id = ""
+		march_progress = 0.0
+		active_march_path.clear()
+		polity_relations = strategy_engine.create_initial_polity_relations(Vault.polities)
+		character_trust = strategy_engine.create_initial_character_trust()
+		epistemic_ledger = strategy_engine.create_initial_epistemic_ledger()
+		watch_station_readiness = 92
+		academy_training_level = 1
+		strategy_engine.academy_cadets_trained = GrandStrategyEngine.DEFAULT_CADETS_TRAINED
+
+	strategy_engine.watch_station_readiness = watch_station_readiness
 	state_changed.emit()
 	return true
 
