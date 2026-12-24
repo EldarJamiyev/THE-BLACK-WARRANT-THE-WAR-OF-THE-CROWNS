@@ -48,6 +48,8 @@ const aldricVoiceSource = read("game/npc-dossiers.js");
 if (!aldricVoiceSource.includes("Memory of the Last Lion") || !aldricVoiceSource.includes("Deceased historical monarch; never a living campaign participant.")) fail("Aldric III's historical voice must remain explicitly memory-only.");
 const aldricArchiveSource = read("archive-experience.js");
 if (!aldricArchiveSource.includes("record.biography?.summary") || !aldricArchiveSource.includes("record.reignRecord")) fail("The archive dossier must expose Aldric III's biography and reign record.");
+const aldricServiceWorker = read("sw.js");
+if (!aldricServiceWorker.includes("bw-artisan-v6.24.1") || !aldricServiceWorker.includes("./game/aldric-iii-canon.js")) fail("The service worker must precache the Aldric canon module under a refreshed cache version.");
 pass("Aldric III thirty-year lifetime, memory-only game integration, courier boundary and sealed-letter invariants verified.");
 
 const redThawRecord = HISTORICAL_CAMPAIGN_REGISTER.find(item => item.id === "historical_red_thaw_frostgate");
