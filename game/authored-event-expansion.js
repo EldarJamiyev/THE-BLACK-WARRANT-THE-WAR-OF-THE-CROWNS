@@ -46,6 +46,20 @@ const DOMAIN_CONFIG = Object.freeze({
       scale => ({ trust: -3 * scale, standing: -scale, deterrence: 2 * scale })
     ]
   },
+  sovereign: {
+    label: 'Sovereign & Electoral Affairs',
+    art: ART_ASSETS.factions.sevenElectors || ART_ASSETS.factions.householdKeep,
+    effects: [
+      scale => ({ legality: 3 * scale, honour: 2 * scale }),
+      scale => ({ treasurySM: -75 * scale, legality: scale }),
+      scale => ({ dread: 3 * scale, legality: -scale, mercy: -scale })
+    ],
+    relationship: [
+      scale => ({ trust: 3 * scale, standing: 2 * scale }),
+      scale => ({ trust: scale, standing: scale }),
+      scale => ({ trust: -3 * scale, standing: -scale, deterrence: 2 * scale })
+    ]
+  },
   military: {
     label: 'Military & Frontier',
     art: ART_ASSETS.factions.blackBanner || ART_ASSETS.locations.rimegard,
@@ -513,13 +527,14 @@ const INTEGRATED_GARAMOV_DOMAIN_SEEDS = Object.freeze({
 });
 
 const DOMAIN_SEEDS = Object.freeze([
-  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.political, ...SOVEREIGN_ELECTOR_WITH_DELTAS]],
+  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.political]],
   ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FIELD_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.military]],
   ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_INDUSTRY_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.economic]],
   ['diplomatic', DIPLOMATIC_EVENT_SEEDS],
   ['social', [...SOCIAL_EVENT_SEEDS, ...GARAMOV_CIVIC_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.social]],
   ['dynastic', [...DYNASTIC_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.dynastic]],
-  ['personal', [...PERSONAL_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.personal]]
+  ['personal', [...PERSONAL_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.personal]],
+  ['sovereign', SOVEREIGN_ELECTOR_WITH_DELTAS]
 ]);
 
 const flatSeeds = DOMAIN_SEEDS.flatMap(([domain, seeds]) =>
