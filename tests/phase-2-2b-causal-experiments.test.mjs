@@ -553,7 +553,7 @@ test('Phase 2.2B Section 6: Exhaustive audit of all 95 ordered 3-stage authored 
     });
   }
 
-  // Part A2: Reconcile all 95 three-stage chains (5 legacy + 95 authored = 100)
+  // Part A2: Reconcile all 100 three-stage chains (5 legacy + 95 authored = 100)
   const authoredIds = new Set(AUTHORED_STORY_ARCS.map(a => a.id));
   const legacyChains = STORY_ARC_CHAINS.filter(c => !authoredIds.has(c.id));
   assert.equal(STORY_ARC_CHAINS.length, 100, 'STORY_ARC_CHAINS must contain 5 legacy + 90 authored chains.');
