@@ -513,6 +513,10 @@ test('Phase 2.2B Section 6: Exhaustive audit of all 104 ordered 3-stage authored
 
     branchA.state.politics.activeDilemma = structuredClone(stage1);
     branchB.state.politics.activeDilemma = structuredClone(stage1);
+    for (const flag of stage1.requiresFlag || []) {
+      branchA.state.politics.storyFlags[flag] = true;
+      branchB.state.politics.storyFlags[flag] = true;
+    }
     const c1A = stage1.choices[0];
     const c1B = stage1.choices[1];
     assert.notEqual(c1A.id, c1B.id);
