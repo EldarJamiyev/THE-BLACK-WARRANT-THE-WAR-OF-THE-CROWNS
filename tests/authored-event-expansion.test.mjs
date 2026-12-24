@@ -294,7 +294,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 709 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 736 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
@@ -661,7 +661,7 @@ test('Volume XLIV Eldar relationship arcs are branch-gated, directed and canon-b
         && effects.domainOperationDelta === undefined
         && effects.independentCompanyDelta === undefined;
     })), arcId + ' must use the existing attributed consequence pipeline');
-    assert.equal(stages[0].requiresFlag, null);
+    assert.deepEqual(stages[0].requiresFlag, arcId === 'eldar_valedorn_claimants_hearing' ? ['flag_crimson_stage_1'] : null);
     assert.equal(stages[1].requiresFlag.length, 3);
     assert.equal(stages[2].requiresFlag.length, 3);
     const firstFlags = new Set(stages[0].choices.map(choice => choice.setsFlag));
