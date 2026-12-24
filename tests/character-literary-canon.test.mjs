@@ -358,7 +358,8 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
     'manuscript/character-development/expanded-journeys/38-the-accounts-that-survive.md',
     'manuscript/character-development/expanded-journeys/40-the-lives-between-oaths.md',
     'manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md',
-    'manuscript/character-development/expanded-journeys/41-the-roads-must-answer.md'
+    'manuscript/character-development/expanded-journeys/41-the-roads-must-answer.md',
+    'manuscript/character-development/expanded-journeys/44-the-people-who-knew-him-before-crowns.md'
   ];
   const cycleContents = new Map(cycleFiles.map(file => [
     file,
@@ -371,6 +372,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
   const volumeXLIds = new Set(['ilyan_serat','haldor_skarn','rhela_taryn','berric_kest','tavren_sarven','edran_sarven']);
   const volumeXLSovereignIds = new Set(['rovan_iii','darius_varkhan','arslan_temur','yseld_avarenne','talia_ordel','ysra_hald','maelin_thornhart','isolde_valemont','aurelian_ix','cedric_ashbourne','valric_thornwall','elsbeth_goldmere','othmar_veyrmark','oswin_ironholt','lysa_quill']);
   const volumeXLIIds = new Set(['dragomir_vukovic','gideon_marches','sorin_blackwater','tumar_bek','saran_temur','arslan_temur','renna_vale','corin_avarenne','yseld_avarenne','jorin_vass','cassander_ordel','talia_ordel','hakon_strom','freya_skarsdottir','ysra_hald','rowena_briar','brennan_oakhart','maelin_thornhart','albrecht_silvermint','helena_veyrmark','othmar_veyrmark','sister_celeste_morn','arch_prelate_solon','aurelian_ix','torvan_keld','hadran_keld','rovan_iii','zahra_khalid','nadir_varkhan','darius_varkhan']);
+  const volumeXLIVIds = new Set(['eldar_garamov','halvar_garamov','aliya_jamiyeva','serella_garamov','cassian_garamov','togrul_garamov','darian_garamov','mirelle_ashcombe','rovan_iii','darius_varkhan','roderic_vael','isolde_valemont','edric_aldricson','maerwynn_solmere','odran_voss','lucien_veyne','cedric_ravenshield','aldwin_crowe','harlan_wycliffe','halric_sorne']);
   const tick = String.fromCharCode(96);
   for (const character of registry) {
     const journey = getExpandedCharacterJourney(character.id);
@@ -384,7 +386,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
       assert.ok(cycleContents.has(document), 'missing supplemental story-cycle route: ' + character.id);
       assert.ok(cycleContents.get(document).includes(marker), 'missing supplemental authored scene: ' + character.id);
     }
-    const expectedSceneCount = (character.id === 'tavian_rusk' ? 3 : volumeXXXIIds.has(character.id) ? 2 : 1) + (volumeXXXIIIds.has(character.id) ? 1 : 0) + (volumeXXXVIIIIds.has(character.id) ? 1 : 0) + (volumeXLIds.has(character.id) ? 1 : 0) + (volumeXLSovereignIds.has(character.id) ? 1 : 0) + (volumeXLIIds.has(character.id) ? 1 : 0) + (character.id === 'togrul_garamov' ? 1 : 0);
+    const expectedSceneCount = (character.id === 'tavian_rusk' ? 3 : volumeXXXIIds.has(character.id) ? 2 : 1) + (volumeXXXIIIds.has(character.id) ? 1 : 0) + (volumeXXXVIIIIds.has(character.id) ? 1 : 0) + (volumeXLIds.has(character.id) ? 1 : 0) + (volumeXLSovereignIds.has(character.id) ? 1 : 0) + (volumeXLIIds.has(character.id) ? 1 : 0) + (volumeXLIVIds.has(character.id) ? 1 : 0) + (character.id === 'togrul_garamov' ? 1 : 0);
     assert.equal([...cycleContents.values()].filter(content => content.includes(marker)).length, expectedSceneCount, 'unexpected duplicate authored scene: ' + character.id);
     allIds.push(character.id);
   }
