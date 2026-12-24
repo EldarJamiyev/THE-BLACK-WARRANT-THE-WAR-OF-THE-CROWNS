@@ -859,7 +859,7 @@ function runCampaign(seed, policy) {
     assert.ok(campaignRecord.causalDomainChanges[domain] > 0,
       'The live choice transcript must show before/after changes in ' + domain + ' target state.');
   }
-  assert.equal(DILEMMA_EVENTS.length, 740, 'The authored event ecosystem must contain the current 725-event deck.');
+  assert.equal(DILEMMA_EVENTS.length, 740, 'The authored event ecosystem must contain the current 740-event deck.');
   assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 2220,
     'The authored event ecosystem must contain 2,220 choices.');
   assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 709);
