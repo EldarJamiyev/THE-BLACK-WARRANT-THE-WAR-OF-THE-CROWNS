@@ -12,6 +12,7 @@
  */
 
 import {
+  ART_ASSETS,
   CANON_CHARACTERS,
   CANON_SETTLEMENTS,
   CANON_SOCIAL_GROUPS,
@@ -1175,6 +1176,7 @@ export function selectCharacterDossier(sim, characterId) {
         polityColor: polity?.color || '#d4b36e',
         locationId: null,
         locationName: 'Historical Family Archive',
+        portrait: parentalLegacy.id === 'roderan_garamov' ? ART_ASSETS.characters.roderan : ART_ASSETS.characters.elira,
         character: { id: parentalLegacy.id, name: parentalLegacy.name, aliases: [], historicalOnly: true },
         summary: parentalLegacy.summary,
         literaryProfile: getCharacterLiteraryProfile(parentalLegacy.id),
