@@ -369,7 +369,6 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
   const volumeXXXVIIIIds = new Set(['mara_venn','rellan_quist','savin_merrow','deren_kaust','garran_holt','mistress_elowen','harlan_wycliffe','dorrik_vask','hadrik_stonehand','ysabet_marlowe','torren_reed','aveline_dorr','halric_sorne','cedric_ravenshield','aldwin_crowe','kael_draven','tavian_rusk','eldar_garamov','aliya_jamiyeva','serella_garamov','togrul_garamov']);
   const volumeXLIds = new Set(['ilyan_serat','haldor_skarn','rhela_taryn','berric_kest','tavren_sarven','edran_sarven']);
   const volumeXLSovereignIds = new Set(['rovan_iii','darius_varkhan','arslan_temur','yseld_avarenne','talia_ordel','ysra_hald','maelin_thornhart','isolde_valemont','aurelian_ix','cedric_ashbourne','valric_thornwall','elsbeth_goldmere','othmar_veyrmark','oswin_ironholt','lysa_quill']);
-  const volumeXLIds = new Set(['rovan_iii','darius_varkhan','arslan_temur','yseld_avarenne','talia_ordel','ysra_hald','maelin_thornhart','isolde_valemont','aurelian_ix','cedric_ashbourne','valric_thornwall','elsbeth_goldmere','othmar_veyrmark','oswin_ironholt','lysa_quill']);
   const tick = String.fromCharCode(96);
   for (const character of registry) {
     const journey = getExpandedCharacterJourney(character.id);
