@@ -18,6 +18,7 @@ import {
 } from './authored-events/garamov-domain-crossroads.js';
 import { SOVEREIGN_ELECTOR_EVENT_SEEDS } from './authored-events/sovereign-elector.js';
 import { POWER_FIGURE_EVENT_SEEDS } from './authored-events/power-figures.js';
+import { VOLUME_XLIV_SOVEREIGN_ELECTOR_ARC_OWNERS, VOLUME_XLIV_SOVEREIGN_ELECTOR_EVENT_SEEDS, VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS } from './authored-events/volume-xliv.js';
 import { SOVEREIGN_ELECTOR_TRACKS } from './sovereign-elector-ledger.js';
 import { GARAMOV_FOUR_SOCIAL_EVENT_SEEDS, GARAMOV_FOUR_POLITICAL_EVENT_SEEDS, GARAMOV_FOUR_ECONOMIC_EVENT_SEEDS, GARAMOV_FOUR_MILITARY_EVENT_SEEDS } from './authored-events/garamov-four.js';
 import {
@@ -188,7 +189,8 @@ const SOVEREIGN_ELECTOR_ARC_OWNERS = Object.freeze({
   elsbeth_goldmere_grain_access_and_convoy_account: { characterId:'elsbeth_goldmere', stream:'electors' },
   othmar_veyrmark_enforceable_neutrality: { characterId:'othmar_veyrmark', stream:'electors' },
   oswin_ironholt_fuel_labour_and_foundry_delivery: { characterId:'oswin_ironholt', stream:'electors' },
-  lysa_quill_city_mandate_and_charter_enforcement: { characterId:'lysa_quill', stream:'electors' }
+  lysa_quill_city_mandate_and_charter_enforcement: { characterId:'lysa_quill', stream:'electors' },
+  ...VOLUME_XLIV_SOVEREIGN_ELECTOR_ARC_OWNERS
 });
 
 function withSovereignElectorDeltas(rows) {
@@ -200,7 +202,8 @@ function withSovereignElectorDeltas(rows) {
     const extended = [...row];
     while (extended.length < 13) extended.push(null);
     const stage = Number(row[8] || 1);
-    const [counter] = track.counters[stage - 1] || [];
+    const counterIndex = Number(owner.counterOffset || 0) + stage - 1;
+    const [counter] = track.counters[counterIndex] || [];
     if (!counter) throw new Error(`Missing sovereign/elector stage counter: ${row[6]} / ${stage}`);
     extended[12] = [
       { stream:owner.stream, characterId:owner.characterId, counters:{[counter]:1}, summary:'The evidence-first decision and its stated review conditions are entered in the attributed sovereign/elector record.' },
@@ -211,7 +214,7 @@ function withSovereignElectorDeltas(rows) {
   });
 }
 
-const SOVEREIGN_ELECTOR_WITH_DELTAS = withSovereignElectorDeltas(SOVEREIGN_ELECTOR_EVENT_SEEDS);
+const SOVEREIGN_ELECTOR_WITH_DELTAS = withSovereignElectorDeltas([...SOVEREIGN_ELECTOR_EVENT_SEEDS, ...VOLUME_XLIV_SOVEREIGN_ELECTOR_EVENT_SEEDS]);
 
 const GARAMOV_CIVIC_WITH_OPERATIONS = withDomainOperationDeltas(
   GARAMOV_FOUR_SOCIAL_EVENT_SEEDS, 'civic', 'aveline_dorr', {
@@ -537,12 +540,12 @@ const INTEGRATED_GARAMOV_DOMAIN_SEEDS = Object.freeze({
 });
 
 const DOMAIN_SEEDS = Object.freeze([
-  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.political, ...CENTRAL_ORDER_WITHOUT_ANNEXATION_SEEDS, ...VALEDORN_CUSTODY_BEFORE_RECOGNITION_SEEDS, ...POWER_FIGURE_EVENT_SEEDS.political]],
-  ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FIELD_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.military, ...POWER_FIGURE_EVENT_SEEDS.military]],
-  ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_INDUSTRY_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.economic, ...REGIONAL_POLITY_EVENT_SEEDS.avarran, ...REGIONAL_POLITY_EVENT_SEEDS.ordel, ...REGIONAL_POLITY_EVENT_SEEDS.ashen, ...POWER_FIGURE_EVENT_SEEDS.economic]],
-  ['diplomatic', [...DIPLOMATIC_EVENT_SEEDS, ...GARAMOV_THRESHOLD_DIPLOMATIC_SEEDS, ...NORTHERN_COMPACT_COURTESY_SEEDS, ...REGIONAL_POLITY_EVENT_SEEDS.marcher, ...REGIONAL_POLITY_EVENT_SEEDS.skeld, ...REGIONAL_POLITY_EVENT_SEEDS.veyrmark, ...POWER_FIGURE_EVENT_SEEDS.diplomatic]],
+  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.political, ...CENTRAL_ORDER_WITHOUT_ANNEXATION_SEEDS, ...VALEDORN_CUSTODY_BEFORE_RECOGNITION_SEEDS, ...POWER_FIGURE_EVENT_SEEDS.political, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.political]],
+  ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FIELD_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.military, ...POWER_FIGURE_EVENT_SEEDS.military, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.military]],
+  ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_INDUSTRY_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.economic, ...REGIONAL_POLITY_EVENT_SEEDS.avarran, ...REGIONAL_POLITY_EVENT_SEEDS.ordel, ...REGIONAL_POLITY_EVENT_SEEDS.ashen, ...POWER_FIGURE_EVENT_SEEDS.economic, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.economic]],
+  ['diplomatic', [...DIPLOMATIC_EVENT_SEEDS, ...GARAMOV_THRESHOLD_DIPLOMATIC_SEEDS, ...NORTHERN_COMPACT_COURTESY_SEEDS, ...REGIONAL_POLITY_EVENT_SEEDS.marcher, ...REGIONAL_POLITY_EVENT_SEEDS.skeld, ...REGIONAL_POLITY_EVENT_SEEDS.veyrmark, ...POWER_FIGURE_EVENT_SEEDS.diplomatic, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.diplomatic]],
   ['social', [...SOCIAL_EVENT_SEEDS, ...GARAMOV_CIVIC_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.social, ...ASH_VOICE_PUBLIC_RECORD_SEEDS, ...REGIONAL_POLITY_EVENT_SEEDS.steppe, ...REGIONAL_POLITY_EVENT_SEEDS.thornwald, ...REGIONAL_POLITY_EVENT_SEEDS.lumenhold, ...REGIONAL_POLITY_EVENT_SEEDS.garam]],
-  ['dynastic', [...DYNASTIC_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.dynastic, ...POWER_FIGURE_EVENT_SEEDS.dynastic]],
+  ['dynastic', [...DYNASTIC_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.dynastic, ...POWER_FIGURE_EVENT_SEEDS.dynastic, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.dynastic]],
   ['personal', [...PERSONAL_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.personal, ...PEAK_SIX_LIFE_EVENT_SEEDS]],
   ['sovereign', SOVEREIGN_ELECTOR_WITH_DELTAS]
 ]);
