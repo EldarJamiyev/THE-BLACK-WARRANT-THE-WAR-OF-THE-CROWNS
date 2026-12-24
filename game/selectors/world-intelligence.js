@@ -239,7 +239,9 @@ function sigSettlement(sim, locId) {
     ? `${st.ownerPolityId || ''}:${st.controllerPolityId || ''}:${st.occupation?.occupierPolityId || ''}:${Math.round(st.garrisonStrength ?? 0)}:${Math.round(st.unrest ?? 0)}:${Math.round(st.scarcityLevel ?? 0)}:${Math.round(st.garrisonReadiness ?? 0)}:${Math.round(st.tradeIntegrity ?? 0)}:${Math.round((st.harvestYieldRatio ?? 1) * 100)}:${st.foodBalanceT ?? 0}:${st.underSiege ? 1 : 0}`
     : 'none';
   const ppHere = s?.logistics?.playerParty?.locationId === locId ? 1 : 0;
-  return `${stSig}|${sigSiegeObj(sg)}|p${ppHere}|tr${s?.livingRealm?.territorialRevision ?? 1}`;
+  const monolith = locId === 'the_monolith' ? s?.monolithCommand : null;
+  const monolithSig = monolith ? `${monolith.garrison?.onLine ?? ''}:${monolith.garrison?.rotationIntegrityPct ?? ''}:${monolith.payroll?.arrearsDays ?? ''}:${monolith.resources?.receivedGrainT ?? ''}` : '';
+  return `${stSig}|${sigSiegeObj(sg)}|p${ppHere}|tr${s?.livingRealm?.territorialRevision ?? 1}|m${monolithSig}`;
 }
 
 function sigAllSettlements(sim) {
@@ -2013,6 +2015,17 @@ export function selectSettlementPresence(sim, locationId) {
     // He appears at exactly one existing Outer Garam location and is never added to
     // the Keep, Black Banner, Domain-security, or canonical character rosters.
     for (const c of SUPPLEMENTAL_COGNITIVE_NPCS) {
+      if (c.id === 'leif_halvorsson') {
+        if (sid !== 'the_monolith') continue;
+        const watch = sim?.state?.monolithCommand?.garrison || {};
+        pushLiving(c, {
+          availability: 'command_duty',
+          currentActivity: `Monolith command · ${Number(watch.onLine ?? 3200).toLocaleString()} on line · ${Number(watch.rotationIntegrityPct ?? 100)}% rotation integrity`,
+          homeLocationId: 'the_monolith',
+          travelStatus: 'stationary'
+        }, false, false);
+        continue;
+      }
       if (c.id === 'corvin_garamov') {
         const liveLoc = resolveLocationId(lives[c.id]?.locationId || c.locationId);
         if (liveLoc !== sid) continue;
@@ -2510,14 +2523,17 @@ export function selectLocationDossier(sim, locationId) {
         command: 'Garamov Domain'
       });
     }
-    const liveGarrison = terr?.garrisonStrength ?? (settlement.garrison || 0);
+    const monolithCommandRecord = settlement.id === 'the_monolith' ? (s?.monolithCommand || null) : null;
+    const liveGarrison = monolithCommandRecord
+      ? Math.max(0, Math.floor(Number(monolithCommandRecord.garrison?.onLine ?? settlement.garrison ?? 0)))
+      : (terr?.garrisonStrength ?? (settlement.garrison || 0));
     if (liveGarrison > 0) {
       forces.push({
         label: terr?.isOccupied
           ? `${settlement.name} Occupying Garrison (${controllerPol.name})`
           : `${settlement.name} Local Garrison`,
         strength: `${liveGarrison.toLocaleString()} troops`,
-        command: controllerPol.name
+        command: settlement.id === 'the_monolith' ? 'Leif Halvorsson · Lord Commander of the Monolith' : controllerPol.name
       });
     }
     for (const p of (s?.parties || [])) {
@@ -2852,6 +2868,19 @@ export function selectLocationDossier(sim, locationId) {
       population: settlement.population || 0,
       garrison: liveGarrison,
       garrisonMax: terr?.garrisonMax ?? (settlement.garrison || 0),
+      operationalCommand: monolithCommandRecord ? {
+        commanderId: monolithCommandRecord.commanderId,
+        commanderName: 'Leif Halvorsson',
+        title: monolithCommandRecord.commandTitle,
+        networkMiles: monolithCommandRecord.network?.networkMiles ?? 300,
+        directCommandSectorMiles: monolithCommandRecord.network?.directCommandSectorMiles ?? 40,
+        authorizedGarrison: monolithCommandRecord.garrison?.authorized ?? 3200,
+        onLineGarrison: liveGarrison,
+        rotationIntegrityPct: monolithCommandRecord.garrison?.rotationIntegrityPct ?? 100,
+        watchCoveragePct: monolithCommandRecord.garrison?.watchCoveragePct ?? 100,
+        payrollArrearsDays: monolithCommandRecord.payroll?.arrearsDays ?? 60,
+        frostbiteCasualtyRiskMultiplier: monolithCommandRecord.garrison?.frostbiteCasualtyRiskMultiplier ?? 1
+      } : null,
       fortLevel: settlement.fortLevel || 1,
       closedFrontier: Boolean(settlement.closedFrontier),
       supplyConnected,

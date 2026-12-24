@@ -1091,7 +1091,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.theMonolith,
     hasIllustratedPlate: true,
     resources: ['stone', 'timber'],
-    presentCharacters: ['valric_thornwall'],
+    presentCharacters: ['valric_thornwall', 'leif_halvorsson'],
     description: 'Layered northern rampart sections, earthworks, and watch-forts guarding Garam\'s northern reach.'
   },
 

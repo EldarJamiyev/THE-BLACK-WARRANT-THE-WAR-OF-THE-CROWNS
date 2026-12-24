@@ -5,7 +5,7 @@
  */
 
 import { CANON_SETTLEMENTS, POLITIES } from '../canon-data.js';
-import { ALL_COGNITIVE_NPCS } from '../npc-dossiers.js';
+import { ALL_COGNITIVE_NPCS, SUPPLEMENTAL_COGNITIVE_NPCS } from '../npc-dossiers.js';
 import { MASTERY_MATRIX_1000 } from '../skill-matrix.js';
 import { storyCardBridge } from '../story-card-bridge.js';
 import { SOUNDTRACK_ALL, audio } from '../audio.js';
@@ -95,7 +95,7 @@ export function queryCommandPalette(sim, rawQuery = '', { limit = 14 } = {}) {
 
   if (mode === 'all' || mode === 'npc') {
     let npcHits = 0;
-    for (const p of ALL_COGNITIVE_NPCS || []) {
+    for (const p of [...(ALL_COGNITIVE_NPCS || []), ...(SUPPLEMENTAL_COGNITIVE_NPCS || [])]) {
       const id = p.id;
       const name = p.name || id;
       const hay = `${name} ${p.title || ''} ${p.role || ''} ${p.polityId || ''} ${id}`.toLowerCase();
