@@ -420,7 +420,11 @@ if (!ALL_COGNITIVE_NPCS.some(character => character.id === "darian_garamov")) fa
 if (!ALL_COGNITIVE_NPCS.some(character => character.id === "eveline_rosenthal" && character.age === 31)) fail("Eveline Rosenthal's Day 1 age and adult profile must be synchronized.");
 
 if (new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size !== 139) fail("Unified cognitive character IDs must be unique.");
-if (AUTONOMOUS_AGENT_PROFILES.length !== 64 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 64) fail("Expected 64 unique autonomous Living Realm profiles.");
+if (AUTONOMOUS_AGENT_PROFILES.length !== 65 || new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size !== 65) fail("Expected 65 unique autonomous Living Realm profiles.");
+if (getAuthoritativeCharacter("leif_halvorsson")?.name !== "Leif Halvorsson") fail("Leif Halvorsson's authoritative supplemental character record is missing.");
+if (!SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY.leif_halvorsson?.isCanonical || !SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY.leif_halvorsson?.hasPersistentMemory) fail("Leif's canon-authoritative supplemental officer capabilities are missing.");
+if (!AUTONOMOUS_AGENT_PROFILES.some(profile => profile.id === "leif_halvorsson")) fail("Leif's autonomous Monolith agent is missing.");
+if (!CANON_SETTLEMENTS.find(location => location.id === "the_monolith")?.presentCharacters.includes("leif_halvorsson")) fail("Leif must be placed at the Monolith without changing its garrison.");
 if (INDEPENDENT_CAST_4.length !== 6 || new Set(INDEPENDENT_CAST_4.map(character => character.id)).size !== 6) fail("Expected six unique approved independent cast entries (legacy export name retained).");
 if (GREY_PENNON_COMPANY.commanderId !== "berric_kest" || GREY_PENNON_COMPANY.contractMusterOfficerId !== "deren_kaust" || GREY_PENNON_COMPANY.hasFixedStandingStrength !== false) fail("Grey Pennon command and no-fixed-strength canon must remain under Berric Kest.");
 if (Object.hasOwn(GREY_PENNON_COMPANY, "enrolledPersonnel")) fail("Grey Pennon must not receive an invented permanent headcount.");
