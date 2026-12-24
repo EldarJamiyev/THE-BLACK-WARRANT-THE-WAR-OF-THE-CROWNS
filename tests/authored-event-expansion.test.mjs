@@ -28,7 +28,7 @@ const EXPECTED_DOMAIN_COUNTS = Object.freeze({
   sovereign: 45
 });
 
-test('authored expansion contains 664 new entries and the complete 695-event deck', () => {
+test('authored expansion contains 664 new entries and the complete 719-event deck', () => {
   assert.equal(AUTHORED_EVENT_EXPANSION.length, 688);
   assert.equal(DILEMMA_EVENTS.length, 719);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
@@ -72,8 +72,8 @@ test('every authored event has three meaningful options and real NPC consequence
 });
 
 test('every authored arc has three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 80);
-  assert.equal(STORY_ARC_CHAINS.length, 85);
+  assert.equal(AUTHORED_STORY_ARCS.length, 88);
+  assert.equal(STORY_ARC_CHAINS.length, 93);
   assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 85);
 
   for (const chain of AUTHORED_STORY_ARCS) {
@@ -293,7 +293,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 664 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 688 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
@@ -321,7 +321,7 @@ test('all 664 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 695, 'consequence profiles must not change the 695-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 719, 'consequence profiles must not change the 719-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
