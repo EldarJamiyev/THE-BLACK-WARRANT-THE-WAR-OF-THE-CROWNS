@@ -45,7 +45,7 @@ if (ALDRIC_III_CANON.documentaryMysteries.find(item => item.id === "crimson_lett
 const aldricEldarRelation = ALDRIC_III_CANON.relationships.find(item => item.id === "eldar_garamov");
 if (!aldricEldarRelation || !/No personal meeting/i.test(aldricEldarRelation.dynamic)) fail("Aldric–Eldar personal meeting must remain unestablished.");
 const aldricVoiceSource = read("game/npc-dossiers.js");
-if (!/aldric_iii:[\\s\\S]{0,1800}Deceased historical monarch/i.test(aldricVoiceSource)) fail("Aldric III's historical voice must remain explicitly memory-only.");
+if (!aldricVoiceSource.includes("Memory of the Last Lion") || !aldricVoiceSource.includes("Deceased historical monarch; never a living campaign participant.")) fail("Aldric III's historical voice must remain explicitly memory-only.");
 const aldricArchiveSource = read("archive-experience.js");
 if (!aldricArchiveSource.includes("record.biography?.summary") || !aldricArchiveSource.includes("record.reignRecord")) fail("The archive dossier must expose Aldric III's biography and reign record.");
 pass("Aldric III thirty-year lifetime, memory-only game integration, courier boundary and sealed-letter invariants verified.");

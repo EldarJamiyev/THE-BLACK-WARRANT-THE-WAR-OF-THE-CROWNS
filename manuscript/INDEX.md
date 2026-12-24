@@ -2,7 +2,7 @@
 
 **Book I — THE BLACK WARRANT: THE WAR OF THE CROWNS**
 
-This repository contains two deliberately separate narrative tracks. They must not be blended merely to simplify folder structure.
+This repository contains three deliberately separate narrative tracks. They must not be blended merely to simplify folder structure.
 
 ## Narrative tracks
 
