@@ -3010,7 +3010,7 @@ export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
   alistair_penrose: 'assets/art/extended/alistair-penrose-keeper-of-seal.svg',
   roland_ashcombe: 'assets/art/extended/roland-ashcombe-shield-at-door.svg',
   benedict_crownhall: 'assets/art/extended/benedict-crownhall-keeper-of-purse.svg',
-  corvin_steelwright: 'assets/art/extended/corvin-steelwright-steel-keeper.svg',
+  corvin_steelwright: 'assets/art/extended/corvin-steelwright-steel-keeper.webp',
   garrick_morn: 'assets/art/extended/garrick-morn-black-gavel.svg',
   oswin_fletcher: 'assets/art/extended/oswin-fletcher-ravens-reach.svg',
   edric_stoneward: 'assets/art/extended/edric-stoneward-stonebreaker.svg',
@@ -3023,7 +3023,7 @@ export const EXTENDED_CHARACTER_PORTRAITS = Object.freeze({
   beatrice_fenwick: 'assets/art/extended/beatrice-fenwick-household-courtesy.svg',
   nella_reed: 'assets/art/extended/nella-reed-senior-attendant.svg',
   ysoria_vale: 'assets/art/extended/ysoria-vale-literate-companion.svg',
-  edran_thalen: 'assets/art/extended/edran-thalen.svg'
+  edran_thalen: 'assets/art/extended/edran-thalen.webp'
 });
 
 for (const c of CANON_CHARACTERS) {

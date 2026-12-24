@@ -15,6 +15,7 @@
  */
 
 import { BlackthorneStage3D } from './scene3d/blackthorne-stage-3d.js';
+import { initLocaleFromEnvironment, hydrateDocumentI18n } from './i18n.js';
 
 const ASSET_MANIFEST = {
   heroLit: './assets/showcase/blackthorne-hero-lit.webp',
@@ -1572,5 +1573,7 @@ class BlackthorneShowcaseApp {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  initLocaleFromEnvironment();
+  hydrateDocumentI18n(document);
   new BlackthorneShowcaseApp();
 });

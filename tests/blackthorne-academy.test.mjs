@@ -43,7 +43,7 @@ test('Blackthorne Academy, Edran Thalen and the 91+ standard are canonical and d
   assert.equal(character.name, 'Master Edran Thalen');
   assert.equal(character.role, 'academy_headmaster');
   assert.equal(character.locationId, 'blackthorne_ward');
-  assert.equal(resolveCharacterIllustratedArt(character), 'assets/art/extended/edran-thalen.svg');
+  assert.equal(resolveCharacterIllustratedArt(character), 'assets/art/extended/edran-thalen.webp');
 
   assert.match(VOICE_PROFILES.edran_thalen.voice, /patient/i);
   assert.match(VOICE_PROFILES.edran_thalen.redLines, /falsify a score/i);

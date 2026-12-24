@@ -32,16 +32,16 @@ export const FRONTIER_DIORAMA_LANDMARKS = Object.freeze({
   frostgate: Object.freeze({
     id: 'frostgate',
     title: 'Frostgate — Northern Exchange Gate & Pass Redoubt',
-    subtitle: '8K Blender 5.3 Master · Granary Exchange Yard, Basalt Pillars & Signal Brazier',
+    subtitle: '8K Blender 5.3 Master · Twin-Tower Pass Gatehouse, Basalt Pillars & Signal Brazier',
     cameraPos: [15.5, 10.2, 18.5],
-    targetPos: [0, 3.8, 0],
+    targetPos: [0, 4.2, 0],
     models: [
-      { path: './assets/models_3d/blackthorne-keep.glb', pos: [0, 0, -1.2], scale: 0.78, rotY: Math.PI * 0.25 },
-      { path: './assets/models_3d/basalt-pillar.glb', pos: [-5.8, 0, 4.6], scale: 1.15, rotY: 0.2 },
-      { path: './assets/models_3d/basalt-pillar.glb', pos: [5.8, 0, 4.6], scale: 1.15, rotY: -0.2 },
+      { path: './assets/models_3d/frostgate-redoubt.glb', pos: [0, 0, -1.0], scale: 1.0, rotY: 0 },
+      { path: './assets/models_3d/basalt-pillar.glb', pos: [-6.4, 0, 4.8], scale: 1.15, rotY: 0.2 },
+      { path: './assets/models_3d/basalt-pillar.glb', pos: [6.4, 0, 4.8], scale: 1.15, rotY: -0.2 },
       { path: './assets/models_3d/watch-brazier-heather.glb', pos: [0, 0, 6.2], scale: 1.05, rotY: 0 },
-      { path: './assets/models_3d/black-pine.glb', pos: [-8.2, 0, -2.5], scale: 1.0, rotY: 1.3 },
-      { path: './assets/models_3d/black-pine.glb', pos: [8.4, 0, -1.8], scale: 0.92, rotY: 2.7 }
+      { path: './assets/models_3d/black-pine.glb', pos: [-8.6, 0, -2.5], scale: 1.0, rotY: 1.3 },
+      { path: './assets/models_3d/black-pine.glb', pos: [8.6, 0, -1.8], scale: 0.92, rotY: 2.7 }
     ],
     pedestalColor: 0x1a202c,
     beaconPos: [0, 3.4, 6.2]
@@ -49,18 +49,18 @@ export const FRONTIER_DIORAMA_LANDMARKS = Object.freeze({
   greybridge: Object.freeze({
     id: 'greybridge',
     title: 'Greybridge — Western Crossing & Frontier Span',
-    subtitle: '8K Blender 5.3 Master · Stone Crossing Arch, Survey Cairns & Warden Watchfire',
+    subtitle: '8K Blender 5.3 Master · Dressed Stone Crossing Arch, Survey Cairns & Warden Watchfire',
     cameraPos: [14.8, 9.4, 17.5],
     targetPos: [0, 2.8, 0],
     models: [
-      { path: './assets/models_3d/widows-notch.glb', pos: [0, 0, 0], scale: 0.92, rotY: 0.15 },
-      { path: './assets/models_3d/frontier-cairn.glb', pos: [-6.4, 0, 3.8], scale: 1.1, rotY: 0.5 },
-      { path: './assets/models_3d/frontier-cairn.glb', pos: [6.4, 0, -3.5], scale: 1.0, rotY: 2.2 },
-      { path: './assets/models_3d/watch-brazier-heather.glb', pos: [4.2, 0, 5.2], scale: 0.95, rotY: 0.8 },
+      { path: './assets/models_3d/greybridge-crossing.glb', pos: [0, 0, 0], scale: 1.0, rotY: 0.15 },
+      { path: './assets/models_3d/frontier-cairn.glb', pos: [-6.8, 0, 3.8], scale: 1.1, rotY: 0.5 },
+      { path: './assets/models_3d/frontier-cairn.glb', pos: [6.8, 0, -3.5], scale: 1.0, rotY: 2.2 },
+      { path: './assets/models_3d/watch-brazier-heather.glb', pos: [4.6, 0, 5.2], scale: 0.95, rotY: 0.8 },
       { path: './assets/models_3d/black-pine.glb', pos: [-7.8, 0, -4.4], scale: 0.95, rotY: 1.7 }
     ],
     pedestalColor: 0x1b1e22,
-    beaconPos: [4.2, 3.0, 5.2]
+    beaconPos: [4.6, 3.0, 5.2]
   }),
   widows_notch: Object.freeze({
     id: 'widows_notch',
@@ -459,56 +459,123 @@ export class DeepReachCrossSection3D {
   _buildEngineeringCutaway() {
     const dr = ensureDeepReachState(this.sim?.state?.deepReach);
     const layers = Array.isArray(dr.layers) ? dr.layers : [];
-    const stratumColors = [0x3d352b, 0x342f2a, 0x2c2b2e, 0x25282c, 0x1f2226];
-    const galleryMat = new THREE.MeshStandardMaterial({ color: 0xc59f5c, roughness: 0.55, metalness: 0.32 });
-    const sealedMat = new THREE.MeshStandardMaterial({ color: 0x9b3e3e, roughness: 0.72, metalness: 0.2 });
+    // Palette & engineering features matched strictly to assets/design-refs/3d/deep-reach-5-strata-cutaway.jpg
+    const stratumColors = [0x4c4337, 0x262930, 0x62686f, 0x3a373a, 0x5c4a46];
+    const galleryMat = new THREE.MeshStandardMaterial({ color: 0xc69f58, roughness: 0.46, metalness: 0.42 });
+    const timberMat = new THREE.MeshStandardMaterial({ color: 0x5d4329, roughness: 0.84, metalness: 0.08 });
+    const ironMat = new THREE.MeshStandardMaterial({ color: 0x2d3138, roughness: 0.52, metalness: 0.68 });
+    const aquiferMat = new THREE.MeshStandardMaterial({ color: 0x4b748f, roughness: 0.25, metalness: 0.14, transparent: true, opacity: 0.88 });
+    const sealedMat = new THREE.MeshStandardMaterial({ color: 0x8f3a34, roughness: 0.78, metalness: 0.12 });
+    const masonryMat = new THREE.MeshStandardMaterial({ color: 0x6f6c66, roughness: 0.88, metalness: 0.08 });
 
-    // Surface mountain cap (zero registered Domain surface entrances)
-    const cap = new THREE.Mesh(
-      new THREE.BoxGeometry(13.2, 0.6, 8.2),
-      new THREE.MeshStandardMaterial({ color: 0x2d3238, roughness: 0.92, metalness: 0.08 })
+    // Sculpted frost-dusted alpine ridge cap (strictly zero registered Domain surface entrances)
+    const ridgeGeo = new THREE.PlaneGeometry(13.2, 8.2, 24, 16);
+    ridgeGeo.rotateX(-Math.PI / 2);
+    const rPos = ridgeGeo.attributes.position;
+    for (let i = 0; i < rPos.count; i++) {
+      const vx = rPos.getX(i);
+      const vz = rPos.getZ(i);
+      const peak = Math.max(0, 1.9 - Math.hypot(vx + 0.6, vz + 1.5) * 0.34);
+      const crag = Math.sin(vx * 0.9) * 0.24 + Math.cos(vz * 1.1) * 0.18;
+      rPos.setY(i, Math.max(0.05, peak + crag));
+    }
+    ridgeGeo.computeVertexNormals();
+    const ridgeCap = new THREE.Mesh(
+      ridgeGeo,
+      new THREE.MeshStandardMaterial({ color: 0x3b4047, roughness: 0.92, metalness: 0.06, flatShading: true })
     );
-    cap.position.set(0, 3.2, 0);
-    this.scene.add(cap);
+    ridgeCap.position.set(0, 3.15, 0);
+    this.scene.add(ridgeCap);
 
-    // Sealed Widow's Notch cap stone marker on exterior ridge
-    const sealBlock = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.9, 1.4), sealedMat);
-    sealBlock.position.set(5.1, 3.8, 0.4);
-    this.scene.add(sealBlock);
+    // Snow-dusted alpine crown crest
+    const snowCrown = new THREE.Mesh(
+      new THREE.ConeGeometry(2.1, 1.35, 7),
+      new THREE.MeshStandardMaterial({ color: 0xd8e2ec, roughness: 0.86, metalness: 0.04, flatShading: true })
+    );
+    snowCrown.position.set(-0.6, 4.45, -1.5);
+    this.scene.add(snowCrown);
 
-    // 5 stacked geological strata with survey-scaled arterial gallery conduits
+    // Sealed Widow's Notch red-stone masonry cap on exterior approach ridge
+    const sealBase = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.85, 1.45), sealedMat);
+    sealBase.position.set(5.1, 3.55, 0.55);
+    this.scene.add(sealBase);
+    const sealVault = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 1.5, 12, 1, false, 0, Math.PI), sealedMat);
+    sealVault.rotation.z = Math.PI / 2;
+    sealVault.position.set(5.1, 3.98, 0.55);
+    this.scene.add(sealVault);
+
+    // 5 stacked geological strata matching Nano Banana 3 cutaway plate
     const count = Math.max(5, layers.length);
     for (let i = 0; i < count; i++) {
       const layer = layers[i] || { name: `Stratum ${i + 1}`, surveyPct: Math.max(10, 80 - i * 16) };
-      const y = 1.6 - i * 1.85;
+      const y = 1.8 - i * 1.65;
       const slab = new THREE.Mesh(
-        new THREE.BoxGeometry(12.6, 1.35, 7.6),
+        new THREE.BoxGeometry(12.8, 1.48, 7.8),
         new THREE.MeshStandardMaterial({
           color: stratumColors[i % stratumColors.length],
-          roughness: 0.9,
-          metalness: 0.1,
+          roughness: 0.92,
+          metalness: i === 3 ? 0.24 : 0.08,
           transparent: true,
-          opacity: 0.86
+          opacity: 0.88
         })
       );
       slab.position.set(0, y, 0);
       this.scene.add(slab);
 
-      const surveyRatio = Math.max(0.08, Math.min(1, Number(layer.surveyPct || 0) / 100));
-      const galleryLen = 10.8 * surveyRatio;
-      const arterial = new THREE.Mesh(new THREE.BoxGeometry(galleryLen, 0.24, 0.36), galleryMat);
-      arterial.position.set(-5.4 + galleryLen * 0.5, y, 3.88);
+      // Stratum 2: Dark Columnar Basalt hex pillars along cutaway face
+      if (i === 1) {
+        for (let c = -5.4; c <= 5.4; c += 0.9) {
+          const col = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 1.44, 6), new THREE.MeshStandardMaterial({ color: 0x22262e, roughness: 0.9, flatShading: true }));
+          col.position.set(c, y, 3.92);
+          this.scene.add(col);
+        }
+      }
+
+      // Stratum 3: Grey Limestone Aquifer Seam & Stone Vaulted Aqueduct
+      if (i === 2) {
+        const seam = new THREE.Mesh(new THREE.BoxGeometry(12.9, 0.24, 0.26), aquiferMat);
+        seam.position.set(0, y + 0.12, 3.92);
+        this.scene.add(seam);
+      }
+
+      // Survey-scaled masonry-lined arterial gallery conduit + brass survey benchmark markers
+      const surveyRatio = Math.max(0.12, Math.min(1, Number(layer.surveyPct || 0) / 100));
+      const galleryLen = 10.6 * surveyRatio;
+      const arterial = new THREE.Mesh(new THREE.BoxGeometry(galleryLen, 0.34, 0.44), masonryMat);
+      arterial.position.set(-5.3 + galleryLen * 0.5, y - 0.18, 3.96);
       this.scene.add(arterial);
 
-      // Vertical hoist/ventilation linkage between mapped strata
-      if (i > 0) {
-        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.85, 10), galleryMat);
-        shaft.position.set(-3.2 + i * 1.25, y + 0.92, 3.88);
-        this.scene.add(shaft);
-      }
+      const brassMarker = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.08, 12), galleryMat);
+      brassMarker.rotation.x = Math.PI / 2;
+      brassMarker.position.set(-5.3 + galleryLen, y - 0.18, 4.22);
+      this.scene.add(brassMarker);
 
       this._stratumMeshes.push({ slab, arterial, index: i });
     }
+
+    // Underground timber-and-iron hoist shaft & winch frame linking Strata 1-5
+    const hoistHeight = 7.4;
+    for (const dx of [-0.52, 0.52]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.14, hoistHeight, 0.14), timberMat);
+      post.position.set(-2.6 + dx, -1.15, 4.18);
+      this.scene.add(post);
+    }
+    const hoistCage = new THREE.Mesh(new THREE.BoxGeometry(0.84, 1.05, 0.72), ironMat);
+    hoistCage.position.set(-2.6, 0.4, 4.18);
+    this.scene.add(hoistCage);
+    const winchDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.9, 14), timberMat);
+    winchDrum.rotation.z = Math.PI / 2;
+    winchDrum.position.set(-2.6, -4.5, 4.22);
+    this.scene.add(winchDrum);
+
+    // Lower drainage cistern pool & masonry gallery arch at Stratum 5
+    const cistern = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.32, 1.15), aquiferMat);
+    cistern.position.set(1.6, -4.95, 4.15);
+    this.scene.add(cistern);
+    const archVault = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.68, 12, 1, false, 0, Math.PI), masonryMat);
+    archVault.rotation.x = Math.PI / 2;
+    archVault.position.set(3.8, -4.75, 4.05);
+    this.scene.add(archVault);
   }
 
   _loadSurfaceBoundaryMarkers() {

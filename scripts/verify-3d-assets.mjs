@@ -20,6 +20,8 @@ const ROOT = path.resolve(path.dirname(__filename), '..');
 
 export const REQUIRED_3D_MODEL_IDS = Object.freeze([
   'blackthorne_keep',
+  'frostgate_redoubt',
+  'greybridge_crossing',
   'widows_notch',
   'black_pine',
   'basalt_pillar',

@@ -4,19 +4,21 @@
    Copperplate/Cinzel Engraved Aesthetic · Dark Obsidian, Warm Brass, Champagne Gold
    ========================================================================== */
 
-:root {
-  --bw-obsidian: var(--bw-obsidian-950, #0c0a09);
-  --bw-charcoal: var(--bw-obsidian-900, #120f0d);
-  --bw-slate: var(--bw-espresso-800, #1a1512);
-  --bw-gold: var(--bw-gold-400, #c69f58);
-  --bw-champagne: var(--bw-gold-200, #f1dfb2);
-  --bw-amber: #e28d3b;
-  --bw-ink: var(--bw-ink-light, #f2ebdc);
-  --bw-muted: var(--bw-ink-light-muted, #c2b6a1);
-  --bw-hairline: rgba(198, 159, 88, 0.28);
-  --font-engraved: var(--font-display, "Cinzel", "Copperplate", "Trajan Pro", Georgia, serif);
-  --font-body: var(--font-ui, system-ui, -apple-system, "Segoe UI", sans-serif);
-  --font-chronicle: var(--font-prose, Georgia, "Times New Roman", serif);
+@layer base {
+  :root {
+    --bw-obsidian: var(--bw-obsidian-950, #0c0a09);
+    --bw-charcoal: var(--bw-obsidian-900, #120f0d);
+    --bw-slate: var(--bw-espresso-800, #1a1512);
+    --bw-gold: var(--bw-gold-400, #c69f58);
+    --bw-champagne: var(--bw-gold-200, #f5e2b5);
+    --bw-amber: #e28d3b;
+    --bw-ink: var(--bw-ink-light, #f1e9d8);
+    --bw-muted: var(--bw-ink-light-muted, #b8a991);
+    --bw-hairline: var(--bw-gold-hairline, rgba(198, 159, 88, 0.34));
+    --font-engraved: var(--font-display, "Cinzel", "Copperplate", "Trajan Pro", Georgia, serif);
+    --font-body: var(--font-ui, system-ui, -apple-system, "Segoe UI", sans-serif);
+    --font-chronicle: var(--font-prose, Georgia, "Times New Roman", serif);
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }

@@ -6,52 +6,54 @@
  * Zero external image/network dependencies — 100% pure CSS gradients & inline SVG.
  * ========================================================================== */
 
-:root {
-  /* Core Artisan Palette */
-  --oak-deep: #15110d;
-  --oak-panel: #211a14;
-  --oak-raised: #2d231a;
-  --oak-border: #4a3723;
-  --brass-bright: #e6c67c;
-  --brass-mid: #c49b4e;
-  --brass-dark: #745526;
-  --vellum-light: #efe3c4;
-  --vellum-mid: #e1cfa5;
-  --vellum-edge: #bda371;
-  --ink-vellum: #241910;
-  --ink-vellum-muted: #5a4630;
-  --wax-crimson: #992225;
-  --wax-crimson-dark: #5f1114;
-  --sea-slate: #1d303b;
+@layer artisan {
+  :root {
+    /* Core Artisan Palette harmonized with game/sovereign-tokens.css */
+    --oak-deep: var(--bw-obsidian-900, #120f0d);
+    --oak-panel: var(--bw-espresso-800, #1a1512);
+    --oak-raised: var(--bw-espresso-700, #2c231b);
+    --oak-border: #4c3925;
+    --brass-bright: var(--bw-gold-300, #e2c27d);
+    --brass-mid: var(--bw-gold-400, #c69f58);
+    --brass-dark: var(--bw-gold-600, #775927);
+    --vellum-light: var(--bw-parchment-100, #f3e8d2);
+    --vellum-mid: var(--bw-parchment-200, #eadbc0);
+    --vellum-edge: var(--bw-parchment-border, #c5ad80);
+    --ink-vellum: var(--bw-ink-dark, #1e1712);
+    --ink-vellum-muted: var(--bw-ink-dark-muted, #52402f);
+    --wax-crimson: var(--bw-crimson-500, #9a272c);
+    --wax-crimson-dark: var(--bw-crimson-800, #4c1014);
+    --sea-slate: #1d303b;
 
-  /* Harmonize base game.css variables to warm Oak & Brass */
-  --bg-obsidian: #13100d;
-  --surface-iron: #1f1913;
-  --surface-raised: #2b2219;
-  --surface-panel: rgba(31, 24, 18, 0.97);
-  --border-hairline: rgba(196, 155, 78, 0.32);
-  --border-strong: rgba(230, 198, 124, 0.64);
-  --gold: #c9a255;
-  --gold-bright: #f2d896;
-  --ink: #efe6d2;
-  --ink-muted: #b9a98e;
-  --crimson: #b84245;
-  --emerald: #57a974;
-  --steel-blue: #6d95b0;
+    /* Harmonize base game.css variables to warm Oak & Brass */
+    --bg-obsidian: var(--bw-obsidian-900, #120f0d);
+    --surface-iron: var(--bw-espresso-800, #1a1512);
+    --surface-raised: var(--bw-espresso-700, #2c231b);
+    --surface-panel: rgba(26, 21, 18, 0.97);
+    --border-hairline: var(--bw-gold-hairline, rgba(198, 159, 88, 0.34));
+    --border-strong: var(--bw-gold-strong, rgba(226, 194, 125, 0.68));
+    --gold: var(--bw-gold-400, #c69f58);
+    --gold-bright: var(--bw-gold-200, #f5e2b5);
+    --ink: var(--bw-ink-light, #f1e9d8);
+    --ink-muted: var(--bw-ink-light-muted, #b8a991);
+    --crimson: var(--bw-crimson-400, #c84b4f);
+    --emerald: #57a974;
+    --steel-blue: #6d95b0;
 
-  /* Reusable Wood Grain & Brass Bevel Gradients */
-  --oak-surface-grad: linear-gradient(180deg, #2a2118 0%, #1d1610 52%, #17120d 100%);
-  --oak-horizontal-grad: linear-gradient(90deg, #1d1610 0%, #261d15 50%, #1b1510 100%);
-  --brass-bar-grad: linear-gradient(180deg, #e7c87e 0%, #b88e42 55%, #8a6629 100%);
-  --vellum-grad: linear-gradient(180deg, #f3e8cb 0%, #e7d6ae 58%, #dac394 100%);
-  --oak-bevel-shadow: inset 0 1px 0 rgba(236, 206, 138, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.72), 0 8px 26px rgba(0, 0, 0, 0.62);
+    /* Reusable Wood Grain & Brass Bevel Gradients (Nano Banana 3 HUD v7 target) */
+    --oak-surface-grad: var(--bw-leather-grad, linear-gradient(180deg, #241d17 0%, #1a1512 58%, #130f0c 100%));
+    --oak-horizontal-grad: linear-gradient(90deg, #16120f 0%, #241d17 50%, #16120f 100%);
+    --brass-bar-grad: var(--bw-gold-btn-grad, linear-gradient(180deg, #d7b26a 0%, #ae853d 55%, #8a6427 100%));
+    --vellum-grad: var(--bw-parchment-grad, linear-gradient(180deg, #f6eedb 0%, #ede0c4 58%, #e2d0ac 100%));
+    --oak-bevel-shadow: var(--bw-brass-bezel-shadow, inset 0 1px 0 rgba(245, 226, 181, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.78), 0 10px 28px rgba(0, 0, 0, 0.65));
+  }
 }
 
-/* Reusable Artisan Material Primitives */
+/* Reusable Artisan Material Primitives (Nano Banana 3 ui-grand-strategy-hud-v7 Plate) */
 .artisan-oak-frame {
   background: var(--oak-surface-grad);
   border: 1.5px solid var(--brass-dark);
-  box-shadow: var(--oak-bevel-shadow), 0 0 0 1px rgba(10, 7, 4, 0.85);
+  box-shadow: var(--oak-bevel-shadow), 0 0 0 1px rgba(10, 7, 4, 0.88);
   position: relative;
 }
 
@@ -59,19 +61,37 @@
   content: '';
   position: absolute;
   inset: 3px;
-  border: 1px solid rgba(212, 179, 110, 0.16);
+  border: 1px solid rgba(226, 194, 125, 0.22);
   pointer-events: none;
   border-radius: inherit;
 }
 
 .artisan-vellum-sheet {
+  position: relative;
   background: var(--vellum-grad);
   color: var(--ink-vellum);
-  border: 1px solid var(--vellum-edge);
+  border: 1.5px solid var(--vellum-edge);
   box-shadow:
-    inset 0 0 24px rgba(116, 85, 38, 0.22),
-    inset 0 1px 0 rgba(255, 249, 232, 0.72),
-    0 4px 14px rgba(0, 0, 0, 0.44);
+    inset 0 0 28px rgba(116, 85, 38, 0.24),
+    inset 0 0 0 4px rgba(248, 242, 228, 0.36),
+    inset 0 0 0 5px rgba(164, 126, 60, 0.32),
+    0 8px 24px rgba(0, 0, 0, 0.52);
+}
+
+.artisan-vellum-sheet::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bw-brass-pin-grad, radial-gradient(circle at 35% 30%, #f7e4b2 0%, #c69f58 55%, #6e5020 100%));
+  border: 1px solid rgba(68, 46, 14, 0.72);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .artisan-vellum-sheet h1,

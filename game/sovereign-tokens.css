@@ -9,7 +9,7 @@
  * Zero backdrop-filter on active Canvas2D HUD surfaces (< 4ms frame budget).
  * ========================================================================== */
 
-@layer reset, tokens, base, layout, components, overlays, utilities;
+@layer reset, tokens, base, artisan, layout, components, overlays, utilities;
 
 @layer tokens {
   :root {
@@ -94,6 +94,9 @@
     --bw-parchment-grad: linear-gradient(180deg, #f6eedb 0%, #ede0c4 58%, #e2d0ac 100%);
     --bw-crimson-grad: linear-gradient(180deg, #8e242a 0%, #6c181d 100%);
     --bw-gold-btn-grad: linear-gradient(180deg, #d7b26a 0%, #ae853d 55%, #8a6427 100%);
+    --bw-brass-pin-grad: radial-gradient(circle at 35% 30%, #f7e4b2 0%, #c69f58 55%, #6e5020 100%);
+    --bw-wax-ribbon-grad: linear-gradient(180deg, #9a272c 0%, #6c181d 100%);
+    --bw-brass-bezel-shadow: inset 0 1px 0 rgba(245, 226, 181, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.78), 0 10px 28px rgba(0, 0, 0, 0.65);
     --bw-shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.86), 0 0 0 1px rgba(198, 159, 88, 0.42);
     --bw-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 250, 238, 0.65);
 

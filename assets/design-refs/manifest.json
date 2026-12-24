@@ -3,5 +3,80 @@
   "policy": "nano-banana-3-design-first",
   "rule": "Generate and visually inspect a Nano Banana 3 design reference plate before touching Blender 5.3, 2D/3D assets, or UI/HUD/CSS design. Never overwrite any of the 240 canonical original JPG artworks in assets/art/.",
   "protectedCanonArtworkBaseline": 240,
-  "references": {}
+  "references": {
+    "ui_grand_strategy_hud_v7": {
+      "id": "ui_grand_strategy_hud_v7",
+      "domain": "ui",
+      "path": "assets/design-refs/ui/ui-grand-strategy-hud-v7.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "game/sovereign-tokens.css",
+        "game/artisan-theme.css",
+        "game/game.css",
+        "game/showcase.css",
+        "game.html"
+      ],
+      "notes": "Dark oak + double hammered-brass bezel rails, embossed crimson wax-seal ribbon active badge, brass-pinned illuminated vellum sheet with inner hairline frame, and gold-bezel bottom map lens dock."
+    },
+    "frostgate_redoubt": {
+      "id": "frostgate_redoubt",
+      "domain": "3d",
+      "path": "assets/design-refs/3d/frostgate-redoubt.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "assets/models_3d/frostgate-redoubt.glb",
+        "game/scene3d/frontier-landmark-diorama-3d.js"
+      ],
+      "notes": "Twin hexagonal basalt flank towers with cantilevered timber hoardings, 60-deg frost-dusted slate roofs, arched portcullis bridge, walled outer granary exchange yard, basalt survey pillars, and warm iron watch braziers."
+    },
+    "greybridge_crossing": {
+      "id": "greybridge_crossing",
+      "domain": "3d",
+      "path": "assets/design-refs/3d/greybridge-crossing.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "assets/models_3d/greybridge-crossing.glb",
+        "game/scene3d/frontier-landmark-diorama-3d.js"
+      ],
+      "notes": "Heavy double-arch dressed grey basalt stone bridge spanning a steep highland gorge, fortified central gabled toll barbican, crenellated parapets, stacked approach survey cairns, and iron warden brazier."
+    },
+    "deep_reach_5_strata_cutaway": {
+      "id": "deep_reach_5_strata_cutaway",
+      "domain": "3d",
+      "path": "assets/design-refs/3d/deep-reach-5-strata-cutaway.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "game/scene3d/frontier-landmark-diorama-3d.js"
+      ],
+      "notes": "Lawful 5-stratum geological engineering cutaway (Topsoil/Shale, Columnar Basalt, Limestone + Aquifer Seam, Dense Slate/Ironstone, Deep Granite Bedrock), zero Domain surface entrances, sealed red-stone masonry cap at Widow's Notch Defile, timber hoist shaft, vaulted aqueduct, cistern, and brass survey benchmarks."
+    },
+    "portrait_edran_thalen": {
+      "id": "portrait_edran_thalen",
+      "domain": "portraits",
+      "path": "assets/design-refs/portraits/edran-thalen.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "assets/art/extended/edran-thalen.webp",
+        "game/canon-data.js"
+      ],
+      "notes": "Flemish chiaroscuro painted oil portrait replacing SVG placeholder for Master Edran Thalen (Blackthorne Academy Headmaster). Preserves all 240 canonical JPGs untouched."
+    },
+    "portrait_corvin_steelwright": {
+      "id": "portrait_corvin_steelwright",
+      "domain": "portraits",
+      "path": "assets/design-refs/portraits/corvin-steelwright.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "assets/art/extended/corvin-steelwright-steel-keeper.webp",
+        "game/canon-data.js"
+      ],
+      "notes": "Flemish chiaroscuro painted oil portrait replacing SVG placeholder for Master Corvin Steelwright (Black Banner Master Armourer). Preserves all 240 canonical JPGs untouched."
+    }
+  }
 }
