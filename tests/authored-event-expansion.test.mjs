@@ -18,23 +18,23 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 127,
-  military: 118,
-  economic: 121,
-  diplomatic: 87,
-  social: 93,
-  dynastic: 68,
-  personal: 86,
-  sovereign: 81
+  political: 115,
+  military: 112,
+  economic: 115,
+  diplomatic: 78,
+  social: 90,
+  dynastic: 56,
+  personal: 83,
+  sovereign: 45
 });
 
-test('authored expansion contains 781 new entries and the complete 812-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 781);
-  assert.equal(DILEMMA_EVENTS.length, 812);
+test('authored expansion contains 694 new entries and the complete 725-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 694);
+  assert.equal(DILEMMA_EVENTS.length, 725);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 781);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 119);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 357);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 694);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 90);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 270);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -72,16 +72,16 @@ test('every authored event has three meaningful options and real NPC consequence
 });
 
 test('every authored arc has three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 119);
-  assert.equal(STORY_ARC_CHAINS.length, 124);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 124);
+  assert.equal(AUTHORED_STORY_ARCS.length, 90);
+  assert.equal(STORY_ARC_CHAINS.length, 95);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 95);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
     const stages = chain.stages.map(id => DILEMMA_EVENTS.find(event => event.id === id));
     assert.ok(stages.every(Boolean), chain.id + ' must reference existing events');
     assert.deepEqual(stages.map(event => event.stage), [1, 2, 3]);
-    assert.deepEqual(stages[0].requiresFlag, chain.id === 'eldar_valedorn_claimants_hearing' ? ['flag_crimson_stage_1'] : null);
+    assert.equal(stages[0].requiresFlag, null);
     assert.equal(stages[1].requiresFlag.length, 3);
     assert.equal(stages[2].requiresFlag.length, 3);
 
@@ -293,47 +293,35 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 781 authored events provide deterministic consequence profiles or explicitly record-only story outcomes', () => {
+test('all 694 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
     const goalDeltas = [];
-    const recordOnly = event.choices.every(choice => choice.effects.authoredConsequenceMode === 'record_only');
     for (const choice of event.choices) {
       const effects = choice.effects;
       const profile = effects.authoredOutcome;
-      assert.ok(profile?.topic, event.id + ' must classify its subject');
+      assert.ok(profile?.topic, event.id + ' must classify its mechanical subject');
       assert.ok(profile?.tone, event.id + ' must classify the selected response');
-      assert.ok(profile?.settlementId, event.id + ' must resolve its narrative context to a canonical settlement');
+      assert.ok(profile?.settlementId, event.id + ' must resolve to a canonical settlement');
+      assert.equal(effects.settlementDelta?.id, profile.settlementId);
+      assert.equal(effects.polityDelta?.id, profile.polityId);
+      assert.equal(effects.institutionDelta?.settlementId, profile.settlementId);
+      assert.ok(effects.institutionDelta?.institutionType, event.id + ' needs a local institution target');
+      assert.equal(effects.npcGoalDelta?.id, profile.npcId);
+      assert.equal(effects.npcGoalDelta?.goalId, profile.goalId);
+      assert.ok(Number.isFinite(effects.npcGoalDelta?.weightDelta));
+      assert.ok(Object.keys(effects.settlementDelta).some(key => key !== 'id' && Number(effects.settlementDelta[key]) !== 0));
       assert.ok(effects.personalConsequence?.participants?.length);
       assert.ok(effects.chronicle);
-      assert.equal(effects.npcDelta?.id, profile.npcId);
-      if (recordOnly) {
-        for (const field of [
-          'settlementDelta','polityDelta','institutionDelta','npcGoalDelta','militaryDelta',
-          'routeDelta','treasurySM','grainStoresT','pendingGrainImportsT','independentCompanyDelta',
-          'domainOperationDelta','warCampaignAction'
-        ]) assert.equal(Object.hasOwn(effects, field), false, event.id + ' record-only choice cannot apply ' + field);
-        assert.ok(effects.authoredConsequenceMode === 'record_only', event.id);
-      } else {
-        assert.equal(effects.settlementDelta?.id, profile.settlementId);
-        assert.equal(effects.polityDelta?.id, profile.polityId);
-        assert.equal(effects.institutionDelta?.settlementId, profile.settlementId);
-        assert.ok(effects.institutionDelta?.institutionType, event.id + ' needs a local institution target');
-        assert.equal(effects.npcGoalDelta?.id, profile.npcId);
-        assert.equal(effects.npcGoalDelta?.goalId, profile.goalId);
-        assert.ok(Number.isFinite(effects.npcGoalDelta?.weightDelta));
-        assert.ok(Object.keys(effects.settlementDelta).some(key => key !== 'id' && Number(effects.settlementDelta[key]) !== 0));
-        goalDeltas.push(effects.npcGoalDelta.weightDelta);
-      }
+      goalDeltas.push(effects.npcGoalDelta.weightDelta);
     }
-    if (recordOnly) continue;
     assert.equal(new Set(goalDeltas).size, 3, event.id + ' must make all three options mechanically distinct for NPC ambition');
     if (event.choices[0].effects.authoredOutcome.topic === 'military') {
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 812, 'consequence profiles must not change the 812-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 725, 'consequence profiles must not change the 725-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
@@ -600,89 +588,3 @@ test('Volume XLI regional polity arcs are live, branch-specific and preserve loc
   assert.ok(contextual.summary.includes(selected.label));
   assert.ok(restored.state.politics.authoredEventOutcomes?.marcher_mandate_and_riverwatch?.['1']);
 });
-
-
-test('five additional power figures receive distinct three-stage, branch-gated campaigns without political authority', () => {
-  const expected = [
-    ['edric_aldricson_the_name_beneath_the_claim','edric_aldricson','dynastic'],
-    ['hadran_keld_the_winter_population','hadran_keld','military'],
-    ['seraphine_varkhan_the_second_court','seraphine_varkhan','political'],
-    ['nadir_varkhan_the_human_column','nadir_varkhan','economic'],
-    ['zahra_khalid_the_treaty_that_holds','zahra_khalid','diplomatic']
-  ];
-  for (const [arcId, characterId, domain] of expected) {
-    const arc = AUTHORED_STORY_ARCS.find(item => item.id === arcId);
-    assert.ok(arc, 'missing power-figure arc: ' + arcId);
-    assert.equal(arc.stages.length, 3);
-    const stages = arc.stages.map(id => DILEMMA_EVENTS.find(event => event.id === id));
-    assert.ok(stages.every(Boolean));
-    assert.deepEqual(stages.map(event => event.stage), [1,2,3]);
-    assert.ok(stages.every(event => event.authoredDomain === domain));
-    assert.deepEqual(stages.map(event => event.minDay), [73,89,105]);
-    for (const event of stages) {
-      assert.equal(event.choices.length, 3);
-      for (const choice of event.choices) {
-        assert.equal(choice.effects.npcDelta?.id, characterId);
-        assert.equal(choice.effects.personalConsequence?.participants?.[0]?.npcId, characterId);
-        assert.equal(choice.effects.sovereignElectorDelta, undefined);
-        assert.equal(choice.effects.warCampaignAction, undefined);
-        assert.equal(choice.effects.domainOperationDelta, undefined);
-        assert.equal(choice.effects.independentCompanyDelta, undefined);
-      }
-    }
-    assert.equal(stages[0].requiresFlag, null);
-    assert.equal(stages[1].requiresFlag.length, 3);
-    assert.equal(stages[2].requiresFlag.length, 3);
-    const firstFlags = new Set(stages[0].choices.map(choice => choice.setsFlag));
-    const secondFlags = new Set(stages[1].choices.map(choice => choice.setsFlag));
-    assert.ok(stages[1].requiresFlag.every(flag => firstFlags.has(flag)));
-    assert.ok(stages[2].requiresFlag.every(flag => secondFlags.has(flag)));
-  }
-});
-
-
-test('Volume XLV relationship arcs are branch-gated, directed and preserve canon boundaries', () => {
-  const expected = {
-    eldar_halvar_gate_parley: ['halvar_garamov','halvar_garamov','halvar_garamov'],
-    eldar_bitterglass_custody_record: ['odran_voss','halvar_garamov','odran_voss'],
-    eldar_vane_family_account: ['serella_garamov','serella_garamov','serella_garamov'],
-    eldar_roderic_two_laws: ['roderic_vael','harlan_wycliffe','roderic_vael'],
-    eldar_valedorn_claimants_hearing: ['isolde_valemont','edric_aldricson','maerwynn_solmere'],
-    eldar_two_hearths_causeway: ['mirelle_ashcombe','aliya_jamiyeva','mirelle_ashcombe'],
-    eldar_darian_dispatch_lesson: ['darian_garamov','darian_garamov','darian_garamov']
-  };
-  for (const [arcId, participants] of Object.entries(expected)) {
-    const arc = AUTHORED_STORY_ARCS.find(item => item.id === arcId);
-    assert.ok(arc, 'missing Volume XLV arc: ' + arcId);
-    const stages = arc.stages.map(id => AUTHORED_EVENT_EXPANSION.find(event => event.id === id));
-    assert.deepEqual(stages.map(event => event.stage), [1,2,3]);
-    assert.deepEqual(stages.map(event => event.choices[0].effects.npcDelta.id), participants);
-    assert.ok(stages.every(event => event.choices.length === 3));
-    assert.ok(stages.every(event => event.choices.every(choice => choice.effects.personalConsequence?.participants?.length === 1 && choice.effects.chronicle)));
-    assert.deepEqual(stages[0].requiresFlag, arcId === 'eldar_valedorn_claimants_hearing' ? ['flag_crimson_stage_1'] : null);
-    assert.equal(stages[1].requiresFlag.length, 3);
-    assert.equal(stages[2].requiresFlag.length, 3);
-    const firstFlags = new Set(stages[0].choices.map(choice => choice.setsFlag));
-    const secondFlags = new Set(stages[1].choices.map(choice => choice.setsFlag));
-    assert.ok(stages[1].requiresFlag.every(flag => firstFlags.has(flag)));
-    assert.ok(stages[2].requiresFlag.every(flag => secondFlags.has(flag)));
-  }
-  const claimant = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_valedorn_claimants_hearing');
-  assert.ok(claimant.every(event => event.minDay >= 296));
-  assert.ok(claimant[0].requiresFlag.includes('flag_crimson_stage_1'));
-  const custody = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_bitterglass_custody_record').map(event => event.summary).join(' ');
-  assert.match(custody, /unnamed|unknown|unresolved/i);
-  assert.doesNotMatch(custody, /Custody Warden (?!also\b)[A-Z][a-z]+|Warden reveals|Warden confesses/i);
-  const family = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_vane_family_account').map(event => event.summary).join(' ');
-  assert.match(family, /two established lessons|two Vane-led|exactly two/i);
-});
-
-test('Volume XLV claimant hearing requires the existing Crimson-Sealed Letter courier decision', () => {
-  const arc = AUTHORED_STORY_ARCS.find(item => item.id === 'eldar_valedorn_claimants_hearing');
-  const first = AUTHORED_EVENT_EXPANSION.find(event => event.id === arc.stages[0]);
-  const courier = DILEMMA_EVENTS.find(event => event.id === 'evt_chain_crimson_1_courier');
-  assert.deepEqual(first.requiresFlag, ['flag_crimson_stage_1']);
-  assert.ok(courier);
-  assert.ok(courier.choices.every(choice => choice.effects?.setsFlag === 'flag_crimson_stage_1' || choice.setsFlag === 'flag_crimson_stage_1'));
-});
-

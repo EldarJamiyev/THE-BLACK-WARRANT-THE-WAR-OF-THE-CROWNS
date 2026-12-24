@@ -283,29 +283,3 @@ The matching gameplay integration adds fifteen three-stage campaign arcs (45 sta
 [**XLI — The Roads Must Answer**](./41-the-roads-must-answer.md) develops all seven living empires plus Veyrmark, Lumenhold and the Marcher League through practical, branch-contingent stories: Garam winter provisioning and watch relief; Ashen provincial receipts and road repair; Marcher League mandate and river-watch; Steppe cistern and remount shares; Avarran pass maintenance; Ordel gauges and cargo receipts; Skeld harbour readiness; Thornwald Guest Right and charcoal; Veyrmark neutral credit and safe-conduct; and Lumenhold sanctuary and winter almonry.
 
 The scenes use existing characters and distinguish authority from proximity, a forecast from received stock, a roster from a mustered force, a chart from a sounding and sanctuary from political recognition. Each story has three stages and three player choices per stage. The live authored-event system records the chosen branch through existing local settlement, polity, institution, NPC-goal, relationship, personal-memory, Chronicle and save/load paths. This volume does not create new active NPCs, offices, military units, routes, fixed resource totals, treaties, votes or campaign outcomes; it is not a set of completed 10,001-word viewpoint chapters.
-
-## Supplementary power-ensemble story cycle — Volume XLII
-
-[**XLII — The People Beneath the Seal**](./42-the-people-beneath-the-seal.md) adds author-only, third-person-limited viewpoint scenes for seventeen existing underdeveloped power figures: Arslan Temur, Yseld Avarenne, Talia Ordel, Ysra Hald, Maelin Thornhart, Aurelian IX, Cedric Ashbourne, Valric Thornwall, Elsbeth Goldmere, Othmar of Veyrmark, Oswin Ironholt, Lysa Quill, Edric Aldricson, Hadran Keld, Seraphine Varkhan, Nadir Varkhan and Zahra al-Khalid. It does not add active NPCs or claim seventeen full-length biographies.
-
-The scenes use distinct material hinges—water access, pass inspection, river gauges, seaworthiness, Guest Right capacity, sanctuary, mandates, road repair, grain receiving, guarantee enforcement, furnace scheduling, petition provenance, testament custody, winter logistics, patronage, fiscal assumptions and treaty remedies. Each applies the thirteen-dimension realism gate, the seven behavioural axes and the separate seven directed-relationship axes. Unspoken debts are asymmetric narrative ledgers, not an eighth numeric relationship axis.
-
-Five additional three-stage campaign chains for Edric, Hadran, Seraphine, Nadir and Zahra add fifteen event stages and forty-five choices through the existing authored-event builder. Their branches use ordinary NPC deltas, participant-specific personal consequences, Chronicle and save/load handling. They do not write to the sovereign/Elector ledger, change the four-of-seven recognition threshold, decide succession, appoint offices, add forces, create routes, transfer jurisdiction, conclude treaties or guarantee delivery. The original fifteen Volume XL arcs and ten Volume XLI regional arcs remain intact.
-
-All seventeen authorial histories are routed through the existing journey/dossier registry and remain outside automatic NPC memory and dialogue knowledge. The cycle is supplementary editorial work, not a replacement for full-length viewpoint chapters.
-
-
-## Supplementary Rovan III and Darius Varkhan story cycle — Volume XLIII
-
-[**XLIII — The Crown and the Measure**](./43-the-crown-and-the-measure.md) adds seven linked material-pressure stories across Rovan III and Darius Varkhan: a worn ferry cable, one ox team counted as two levy capacities, damp salt and disputed net weight, a cracked warning bell, seasonal absence hidden by a household census, uncured bridge lime, and a bronze measure bearing an unverified assay device. The shared weight is shown through two separate records: Rovan receives a merchant's copy in Garam; Darius receives the frontier office's incomplete entry in Aurevannis. Neither knows the other's decision, and neither gains authority over the other's jurisdiction.
-
-The six ruler scenes deepen the existing **Three Stores for One Northern Winter** and **The Province That Returned the Form** campaign arcs at their existing Days 29, 45 and 61. They add no event stage, new arc, tracker, vote, treaty, force, route, delivery, fixed resource total or campaign outcome. Choices continue through the existing authored-event, personal-consequence, relationship, Chronicle and save/load pathways. The literary scenes remain supplementary authorial history, not automatic NPC memory or completed 10,001-word biographies.
-
-
-## Supplementary political pressure cycle — Volume XLIV
-
-[**XLIV — The Prices Without a Master**](./44-the-prices-without-a-master.md) adds author-only scenes for seventeen living political and senior power figures plus a bounded historical Aldric III relay scene. It introduces seventeen player-contingent three-stage chains through the existing campaign event system, with branch flags, participant attribution, Chronicle and save/load. Five cross-cast braids connect measurement, land custom, command signals, legal procedure and skilled work without creating a universal conspiracy or transmitting private information between courts. The volume is not a set of full-length biographies, does not change the relationship model, and does not give Aldric posthumous agency.
-
-## Volume XLV — The People Who Knew Him Before Crowns
-
-[**Volume XLV — The People Who Knew Him Before Crowns**](./45-the-people-who-knew-him-before-crowns.md) adds seven conditional, three-stage campaign arcs connecting Eldar to Halvar, the Bitterglass evidence record, Vane/Serella, Roderic Vael, the Valedorn claimants, Mirelle/Aliya and Darian. It uses the current authored-event builder and existing memory, Chronicle and save/load pathways. Rovan and Darius remain in Volume XLIII; the political-figure cycles remain in Volume XLIV.

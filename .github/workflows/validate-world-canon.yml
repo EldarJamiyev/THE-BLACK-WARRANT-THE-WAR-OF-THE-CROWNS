@@ -21,6 +21,7 @@ on:
       - "tests/**"
       - "manuscript/**"
       - "docs/CHARACTER_*.md"
+      - "docs/WORLD_GEOGRAPHY_SOURCE_OF_TRUTH.md"
       - "scripts/**"
       - "assets/**"
       - ".github/workflows/validate-world-canon.yml"

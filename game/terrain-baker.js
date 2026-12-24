@@ -30,7 +30,8 @@ import {
   encodeLocationIdToRGB,
   decodeRGBToLocationId,
   resolvePolityIndexAt,
-  getPolityIndexById
+  getPolityIndexById,
+  WORLD_GEOGRAPHY_MODEL_VERSION
 } from './world-scale-manifest.js';
 
 export const RELIEF_PLATE_GRID = Object.freeze({ cols: 4, rows: 2 });
@@ -1219,7 +1220,7 @@ export class TerrainChunkBaker {
         (sim?.state?.livingRealm?.activeTruces || []).map(t => [t.status, t.expiresDay, t.parties]),
         Object.entries(sim?.state?.livingRealm?.polityPolitics || {}).map(([id, p]) => [id, p.liegePolityId])
       ]) : '';
-    return `${effectiveLens}|tr${terrRev}|${needsDailyRefresh ? `d${dayKey}|${weatherKey}` : ''}|${permitsKey}|${elecKey}|${warsKey}|${dipKey}|${diplomaticKey}`;
+    return `${effectiveLens}|geo${WORLD_GEOGRAPHY_MODEL_VERSION}|tr${terrRev}|${needsDailyRefresh ? `d${dayKey}|${weatherKey}` : ''}|${permitsKey}|${elecKey}|${warsKey}|${dipKey}|${diplomaticKey}`;
   }
 
   getPoliticalOverlaySurface(lens, sim, focalPolityId = 'garamov_domain') {
@@ -1677,7 +1678,7 @@ export class TerrainChunkBaker {
    * per 512x512 chunk (cached once forever), paired with revision-keyed dynamic realm borders.
    */
   _getStaticChunkVectorContours(cx, cy) {
-    const key = `${cx}:${cy}`;
+    const key = `${WORLD_GEOGRAPHY_MODEL_VERSION}:${cx}:${cy}`;
     if (this.borderChunkCache.has(key)) {
       return this.borderChunkCache.get(key);
     }

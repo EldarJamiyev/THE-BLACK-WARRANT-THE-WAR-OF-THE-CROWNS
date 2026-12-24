@@ -132,29 +132,3 @@ The new voices should remain distinct from the established cast: Tavian notices 
 | Kerran Vale | Restrained, precise and self-questioning around originals, copies and observed handovers. | His professional standard becomes painful when his own private conduct falls short. | Revealing the retained copy, claiming judicial authority or treating a custody gap as guilt. |
 
 The nine voices should not converge on a single register of measured institutional wisdom. Let Aveline interrupt herself, Dorrik speak from the work floor, Rellan dodge before he admits a cost, Mara become impatient, Deren sound stubborn, Savin revise a sentence aloud, Halric over-formalise a private answer and Kerran avoid the fact he has not yet disclosed.
-
-## Volume XLII — Additional viewpoint voices
-
-The new voices are differentiated by attention and rhythm, not catchphrases. These notes are authorial guidance and do not overwrite each canonical profile.
-
-| Character | Attention and cadence | Pressure behaviour / avoid |
-|---|---|---|
-| Arslan Temur | Speaks in distances, shares, routes and seasonal time; direct, spare and practical. | Counts the households beyond the visible queue; avoid making the Steppe a monolith or turning every dispute into rebellion. |
-| Yseld Avarenne | Separates proposed engineering, inspected stone, toll right and jurisdiction; cool and exact. | May delay a politically urgent answer until the evidence is usable; avoid treating a drawing as a road. |
-| Talia Ordel | Moves quickly between gauge, draft, cargo and downstream cost; concise and numerical without becoming mechanical. | Can sound impatient when a copied figure is called a receipt; avoid accusing before provenance is checked. |
-| Ysra Hald | Notices soundings, tide, hull condition, crew and harbour authority; unsentimental, sea-practical. | Can withhold a sailing confirmation without calling the captain disloyal; avoid omniscient Admiralty knowledge. |
-| Maelin Thornhart | Notices doors, beds, fuel, hosts and the person who has not yet spoken; measured and hospitable without softness. | Makes hospitality answerable to capacity; avoid supernatural forest language or universal clan agreement. |
-| Aurelian IX | Separates conscience, sanctuary, Church process and political recognition; restrained and plain. | Refuses to turn faith into proof; avoid prophetic or magical cadence. |
-| Cedric Ashbourne | Asks who authorized what, whose seal is present and whom a mandate represents; formal but not grandiose. | Admits the limits of representation; avoid confusing him with Cedric Ravenshield or claiming uncommitted shields. |
-| Valric Thornwall | Speaks through road condition, repair duty, inspection and village mandate; grounded and patient. | Can admit a lawful road is still unsafe; avoid treating every complaint as sabotage. |
-| Elsbeth Goldmere | Uses the language of stock, receipt, obligation, dispatch and access; dry, exact and humane. | Will expose the household cost hidden by a balanced tally; avoid treating grain as an electoral token. |
-| Othmar of Veyrmark | Frames promises as named duties, remedies and enforceable terms; courteous and conditional. | Rejects guarantees that lack an enforcer; avoid making neutrality passive or magical. |
-| Oswin Ironholt | Notices fuel, heat, safe hours, skilled hands and accepted work; blunt and material. | Can own a bad forecast without blaming the workers; avoid generic forge poetry or perfect industrial foresight. |
-| Lysa Quill | Attends to originals, marginal notes, the first figure and who authorized a petition; precise and civic. | Keeps disagreement visible even when unanimity would be convenient; avoid turning procedure into moral superiority. |
-| Edric Aldricson | Hears the personal meaning beneath a ceremonial or legal phrase; formal until he chooses directness. | Separates filial longing from proof; avoid making him either a passive child or a predetermined king. |
-| Hadran Keld | Names routes, dates, stores, medical returns, animals and availability; clipped and command-practical. | Refuses a false readiness total; avoid equating caution with cowardice or total strength with march strength. |
-| Seraphine Varkhan | Notices who enters, who waits, who was seated and who can mistake a favour for a promise; warm but controlled. | Understands the cost of patronage while accepting its limits; avoid universal conspiracies or command over every officer. |
-| Nadir Varkhan | Starts with the column and the assumption beneath it; economical, analytical and still learning to price displaced burdens. | Questions a saving without treating austerity as virtue; avoid a flawless calculator or unearned authority. |
-| Zahra al-Khalid | Separates collateral, assay, custody, receipt, duty-holder and remedy; exact and diplomatic. | Requests an enforceable clause rather than a flattering signature; avoid making every envoy dishonest or every treaty self-executing. |
-
-Sentence length, dialogue shape and attention may vary by mood and interlocutor. Do not make all seventeen resolve a scene with a polished maxim.

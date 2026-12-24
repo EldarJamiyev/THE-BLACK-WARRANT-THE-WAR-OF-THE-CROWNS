@@ -100,15 +100,13 @@ Veyra leads the decentralized Insurgent Commoners Coalition. She wants to end pr
 
 Begin with a relief roll, a disputed household mark and a local hearing. Then show three residents whose desired outcomes differ: immediate food, repayment of seized property, and protection from reprisals. Veyra must decide which claim the movement can actually pursue and what she will not promise. She can organize, negotiate, refuse a false accusation, accept a narrow remedy or risk losing support. Mirelle, Tomas and Cedric Ashbourne should have defensible interests. The movement's 2,500–4,000 registry band is not a single army automatically present at every event.
 
-## 15. King Aldric III — The Last Lion and the record that survives the King
-**Registry:** aldric_iii · deceased historical character.  
-**Lifetime supplement:** [King Aldric III — The Last Lion](../../king-aldric-iii/README.md).
+## 15. King Aldric III — The absent king and the documents that remain
+**Registry:** aldric_iii · deceased historical character.
 
-Aldric's lifetime now has a separate relative-age structure: a thirty-year reign from accession at twenty-five to death at fifty-five. It develops his childhood formation, Crown Prince education, accession, early fiscal strain, administrative reform, political and family relationships, Battle of Three Lanterns, Seven Seals inquiry and final dispatch. It does not add a calendar year, royal parentage, secret heir, direct Aldric–Eldar meeting, or new empire.
+Aldric has no new active campaign arc. His legacy is a contested body of testimony, records, relationships and remembered decisions. Do not write new present-tense actions, private thoughts after death, secret heirs or a magically decisive testament.
 
-His legacy remains a contested body of testimony, records, relationships and remembered decisions. Do not write new present-tense actions or private thoughts after death. Do not reveal the Crimson-Sealed Letter's contents or convert the final-night irregularities into a proven murder finding. Corvin Hale's medical record can establish observations; it cannot decide succession law. Elenora's memory may be sincere and incomplete. Edric may have a legitimate claim and still need authentication. Isolde may possess the capital and still require recognition.
+His story work belongs in source-aware scenes before his death and in the ways living characters interpret authenticated documents. A witness may remember his tone but not reproduce an exact quotation without a source. Corvin Hale's medical record can establish observations; it cannot decide succession law. Elenora's memory may be sincere and incomplete. Edric may have a legitimate claim and still need authentication. Isolde may possess the capital and still require recognition. The story should preserve disagreement between sources rather than appoint the narrator as an omniscient judge.
 
-The new history must remain source-aware. A witness may remember Aldric's tone but not reproduce an exact quotation without a source. The thirty-year reign provides context for the present crisis; it does not make his preferences binding on the player or predetermine the succession.
 ## 16. Queen Marielle Valemont — Memory as a political inheritance
 **Registry:** marielle_valemont · deceased historical character.
 

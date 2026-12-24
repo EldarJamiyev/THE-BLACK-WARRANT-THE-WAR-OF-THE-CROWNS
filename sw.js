@@ -8,7 +8,7 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.24.1';
+const CACHE_VERSION = 'bw-artisan-v6.25.0';
 const PRECACHE_CONCURRENCY = 6;
 const PRECACHE_URLS = [
   './game.html',
@@ -24,8 +24,10 @@ const PRECACHE_URLS = [
   './game/showcase.css',
   './game/main.js',
   './game/canon-data.js',
-  './game/aldric-iii-canon.js',
   './game/world-scale-manifest.js',
+  './game/world-geography-contract.js',
+  './game/domain-boundary-geometry.js',
+  './game/special-territory-geometry.js',
   './game/province-graph.js',
   './game/story-card-bridge.js',
   './game/living-realm.js',

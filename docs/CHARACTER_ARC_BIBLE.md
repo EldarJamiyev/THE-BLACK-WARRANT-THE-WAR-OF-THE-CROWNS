@@ -580,28 +580,3 @@ The seven sovereign tracks remain distinct: Garam's northern watch and levies; A
 The Elector tracks remain distinct: Aurelian's sanctuary and independent Church process; Cedric Ashbourne's house mandates and shield obligations; Valric Thornwall's village and patrol mandate; Elsbeth Goldmere's grain stock, contracts and convoy access; Othmar's enforceable neutrality; Oswin Ironholt's fuel, labour and foundry deliveries; Lysa Quill's municipal mandates and charter enforcement.
 
 **Authorial and runtime boundaries:** the new viewpoint prose is routed as author-only supplemental history. It does not enter NPC memory, dialogue prompts or starting relationships. The campaign arc choices create attributed decision-ledger entries only; they do not automatically cast a vote, ratify a treaty, transfer authority, change a border, create a unit, promise a delivery or settle the High Throne. Existing seven-axis directed relationships and evidence/knowledge rules remain authoritative. Existing profiles, roles, canon anchors, chronology and all player-dependent outcomes remain unchanged.
-
-## Volume XLII — The People Beneath the Seal · 24 December 2026
-
-[**XLII — The People Beneath the Seal**](../manuscript/character-development/expanded-journeys/42-the-people-beneath-the-seal.md) deepens seventeen existing major figures whose offices and political dilemmas were better developed than their independent interior lives: Arslan Temur, Yseld Avarenne, Talia Ordel, Ysra Hald, Maelin Thornhart; the seven Electors Aurelian IX, Cedric Ashbourne, Valric Thornwall, Elsbeth Goldmere, Othmar, Oswin Ironholt and Lysa Quill; and Edric Aldricson, Hadran Keld, Seraphine Varkhan, Nadir Varkhan and Zahra al-Khalid.
-
-The scene cycle gives each figure an individual material pressure, competent opposition, asymmetrical unspoken debt, behavioural seven-axis interpretation, distinct attention pattern and ripple-cost path. The behavioural axes (honour, ambition, cynicism, paranoia, mercy, greed and constitutional/Compact loyalty) remain distinct from the existing relationship axes (trust, standing, deterrence, respect, loyalty, affection and resentment). No profile score or relationship value is changed by authorial prose.
-
-The five additional power figures who are not Electors receive three-stage campaign chains: Edric's unauthenticated testament and independent claim; Hadran's winter readiness and supply returns; Seraphine's patronage and court access; Nadir's fiscal savings and displaced labour; Zahra's enforceable guarantees and treaty remedies. The 15 new stages / 45 choices use the existing authored-event, NPC-delta, personal-consequence, Chronicle, branch-flag and save/load pipeline. They have no sovereign/Elector deltas and do not change votes, force totals, offices, treaty status, jurisdiction, route permissions or succession.
-
-The original fifteen sovereign/Elector arcs and ten regional polity arcs are preserved. The seventeen scene paths are author-only supplemental history; they are not automatic NPC memories or completed 10,001-word biographies.
-
-
-## Volume XLIV — The Prices Without a Master · 24 December 2026
-
-[**XLIV — The Prices Without a Master**](../manuscript/character-development/expanded-journeys/44-the-prices-without-a-master.md) adds eighteen viewpoint records: seventeen living sovereign, Elector and senior figures plus one bounded historical Aldric III relay scene. It gives Arslan, Yseld, Talia, Ysra, Maelin, all seven Electors, Edric, Hadran, Seraphine, Nadir and Zahra new material conflicts without duplicating the Rovan/Darius Volume XLIII work. Seventeen new three-stage campaign chains use the existing event engine; Aldric's scene is dossier-only because he is deceased at Campaign Day 1.
-
-The volume applies material scarcity, adversarial counter-positions, craft-specific hinges, ripple costs, physical/time/money/information invariants, the behavioural seven, asymmetric debt ledgers, subtext, in-media-res hooks and anti-trope logic review. It preserves existing offices, votes, force totals, territory, jurisdiction, treaty and succession boundaries. The prose is author-only history, not automatic NPC memory or a claim of completed 10,001-word biographies.
-
-## Volume XLV — Eldar's relationship and consequence cycle
-
-The supplementary [People Who Knew Him Before Crowns](../manuscript/character-development/expanded-journeys/45-the-people-who-knew-him-before-crowns.md) links existing Eldar biographies and relationships to seven conditional campaign chains: Halvar's Outer Hall parley; the evidence-bounded Bitterglass custody review; Vane/Serella family memory; Roderic's constitutional model; the Valedorn claimant hearing; Mirelle/Aliya jurisdiction and the causeway; and Darian's supervised dispatch lesson.
-
-Rovan III and Darius Varkhan remain in Volume XLIII and keep their existing gameplay chains; Volume XLV adds no duplicates. The seven new arcs use directed relationship deltas, attributed personal consequences, Chronicle entries and existing save/load paths. The claimant hearing is gated by the existing Crimson-Sealed Letter courier resolution. Harrow and the unnamed Custody Warden remain evidence-limited historical subjects, not new active NPCs.
-
-**Boundaries:** Vane retains exactly two established lessons; Roderan and Elira remain historical figures; Halvar remains external and independent; four of seven Electors remain necessary; Darian remains a protected child; Mirelle's status remains prospective; Aliya's Writ remains civil; Toğrul's directed 100/100 loyalty remains unchanged. No automatic memory, treaty, vote, office, troop, route, resource pool or predetermined ending is created.

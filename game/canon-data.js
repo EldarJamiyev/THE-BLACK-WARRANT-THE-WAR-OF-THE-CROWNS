@@ -7,7 +7,6 @@
  */
 
 import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
-import { ALDRIC_III_CANON } from './aldric-iii-canon.js';
 import { CHARACTER_LINEAGE_MAP } from './political-registry.js';
 import { TOGRUL_GARAMOV_PORTRAIT, TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 import { HALVAR_GARAMOV_PORTRAIT } from './halvar-garamov-canon.js';
@@ -811,7 +810,7 @@ export const LOCATION_112_ART_ASSETS = Object.freeze({ ...LOCATION_50_ART_ASSETS
 
 /**
  * Bidirectional Canonical ID Alias Bridge:
- * Guarantees 100% compatibility between legacy simulation/save IDs and master_world_data.json IDs.
+ * Guarantees 100% compatibility between legacy simulation/save IDs and canonical gazetteer masterId records.
  */
 export const POLITY_ID_ALIASES = Object.freeze({
   GARAM_DOMAIN: 'garamov_domain',
@@ -909,10 +908,16 @@ export const CANON_SETTLEMENTS = [
     x: 5680, y: 3120,
     population: 4400,
     garrison: 240,
+    keepPopulation: 650,
+    keepGarrison: 420,
+    wardPopulation: 4400,
+    wardGarrison: 180,
     fortLevel: 5,
     terrain: 'mountain_keep',
     isDomainInterior: true,
+    isOutsideBoundary: false,
     closedFrontier: true,
+    sealed: false,
     storyCardId: 1,
     art: ART_ASSETS.locations.blackthorneKeep,
     hasIllustratedPlate: true,
@@ -1086,7 +1091,7 @@ export const CANON_SETTLEMENTS = [
     art: ART_ASSETS.locations.theMonolith,
     hasIllustratedPlate: true,
     resources: ['stone', 'timber'],
-    presentCharacters: ['valric_thornwall', 'hadran_keld'],
+    presentCharacters: ['valric_thornwall'],
     description: 'Layered northern rampart sections, earthworks, and watch-forts guarding Garam\'s northern reach.'
   },
 
@@ -1381,6 +1386,12 @@ export const CANON_SETTLEMENTS = [
       if (!anchor.infrastructure) anchor.infrastructure = g.infrastructure;
       anchor.x = g.x;
       anchor.y = g.y;
+      anchor.isDomainInterior = Boolean(g.isDomainInterior);
+      anchor.isOutsideBoundary = Boolean(g.isOutsideBoundary);
+      anchor.closedFrontier = Boolean(g.closedFrontier);
+      anchor.sealed = Boolean(g.sealed);
+      anchor.gazetteerPopulation = g.population;
+      anchor.gazetteerGarrison = g.garrison;
       if (['river_port', 'alpine_pass', 'coastal', 'port', 'harbor'].includes(g.terrain) || !anchor.terrain) {
         anchor.terrain = g.terrain;
       }
@@ -1396,7 +1407,6 @@ export const CANON_SETTLEMENTS = [
     }
     const pol = POLITIES.find(p => p.id === g.polityId);
     const extraPresence = {
-      thornwall_keep: ['valric_thornwall'],
       vukovic_watch: ['dragomir_vukovic', 'sorin_blackwater'],
       wolfhaven: ['boren_kael'],
       frostgate_outer_hall: ['maren_coldwell'],
@@ -1408,7 +1418,7 @@ export const CANON_SETTLEMENTS = [
       saltspire: ['torbjorn_saltbeard'],
       reefwatch_light: ['astrid_kelp_eye'],
       hearth_oath: ['brenna_moss'],
-      redmill_market: ['aldric_bell', 'lysa_quill']
+      redmill_market: ['aldric_bell']
     };
     CANON_SETTLEMENTS.push({
       ...g,
@@ -2357,13 +2367,6 @@ export const CORE_CHARACTERS_72 = [
     personality: { honour: 72, ambition: 66, cynicism: 62, paranoia: 58, mercy: 54, greed: 30, compactLoyalty: 74 },
     publicStance: 'Balanced rivals for decades; his death triggered the disputed Lion Crown succession.',
     hiddenThought: 'Written seals outlive mortal kings—unless the realm tears its own compacts to pieces.',
-    biography: ALDRIC_III_CANON.biography,
-    reignRecord: ALDRIC_III_CANON.reign,
-    historicalRelationships: ALDRIC_III_CANON.relationships,
-    psychologicalAxes: ALDRIC_III_CANON.psychology,
-    materialConstraints: ALDRIC_III_CANON.materialConstraints,
-    unspokenDebtLedger: ALDRIC_III_CANON.unspokenDebtLedger,
-    legacyThreads: ALDRIC_III_CANON.documentaryMysteries,
     initialRelation: { trust: 58, standing: 68, deterrence: 64 }
   },
   {

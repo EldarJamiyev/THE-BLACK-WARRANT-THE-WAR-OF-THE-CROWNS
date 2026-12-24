@@ -2,7 +2,8 @@ import { getPeakWorldPresence } from './eldar-sovereign-canon.js';
 
 /**
  * Authoritative 120-Location Continental Gazetteer & 190-Corridor Route Network
- * Canon-projected from master_world_data.json onto the 16,384 × 8,192 world map.
+ * Canonical 16,384 × 8,192 world projection reconciled via WORLD_ATLAS_SEVEN_EMPIRES.md
+ * and game/world-geography-contract.js.
  * Strictly zero external dependencies — pure ES6 module for browser & Node.
  */
 

@@ -39,14 +39,6 @@ const NPC_SHORT_LABELS = {
   aurelian_ix: 'Aurelian IX',
   ysra_hald: 'Ysra Hald',
   edric_aldricson: 'Edric',
-  yseld_avarenne: 'Yseld',
-  maelin_thornhart: 'Maelin',
-  valric_thornwall: 'Valric',
-  lysa_quill: 'Lysa Quill',
-  hadran_keld: 'Hadran Keld',
-  seraphine_varkhan: 'Seraphine',
-  nadir_varkhan: 'Nadir',
-  zahra_khalid: 'Zahra',
   roderic_vael: 'Roderic Vael',
   maerwynn_solmere: 'Maerwynn',
   arslan_temur: 'Arslan',
@@ -76,9 +68,7 @@ const NPC_SHORT_LABELS = {
   garran_holt: 'Garran Holt',
   mistress_elowen: 'Mistress Elowen',
   korvin_varga: 'Korvin Varga',
-  torren_reed: 'Torren Reed',
-  halvar_garamov: 'Halvar Garamov',
-  darian_garamov: 'Darian Garamov'
+  torren_reed: 'Torren Reed'
 };
 
 const STORY_FLAG_LABELS = {

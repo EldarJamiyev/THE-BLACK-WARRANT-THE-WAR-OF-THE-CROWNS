@@ -272,79 +272,7 @@ const HISTORY_XLI_IDS = new Set([
   'torvan_keld','hadran_keld','rovan_iii','zahra_khalid','nadir_varkhan','darius_varkhan'
 ]);
 const HISTORY_XLI_DOCUMENT = 'manuscript/character-development/expanded-journeys/41-the-roads-must-answer.md';
-
-const HISTORY_XLII_IDS = new Set([
-  'arslan_temur','yseld_avarenne','talia_ordel','ysra_hald','maelin_thornhart',
-  'aurelian_ix','cedric_ashbourne','valric_thornwall','elsbeth_goldmere',
-  'othmar_veyrmark','oswin_ironholt','lysa_quill','edric_aldricson',
-  'hadran_keld','seraphine_varkhan','nadir_varkhan','zahra_khalid'
-]);
-const HISTORY_XLII_DOCUMENT = 'manuscript/character-development/expanded-journeys/42-the-people-beneath-the-seal.md';
-const HISTORY_XLIII_IDS = new Set(['rovan_iii','darius_varkhan']);
-const HISTORY_XLIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/43-the-crown-and-the-measure.md';
-const HISTORY_XLIV_IDS = new Set(["arslan_temur","yseld_avarenne","talia_ordel","ysra_hald","maelin_thornhart","aurelian_ix","cedric_ashbourne","valric_thornwall","elsbeth_goldmere","othmar_veyrmark","oswin_ironholt","lysa_quill","edric_aldricson","hadran_keld","seraphine_varkhan","nadir_varkhan","zahra_khalid","aldric_iii"]);
-const HISTORY_XLIV_DOCUMENT = 'manuscript/character-development/expanded-journeys/44-the-prices-without-a-master.md';
-const HISTORY_XLV_IDS = new Set(['vane_garamov','eldar_garamov','halvar_garamov','aliya_jamiyeva','serella_garamov','cassian_garamov','togrul_garamov','darian_garamov','mirelle_ashcombe','roderic_vael','isolde_valemont','edric_aldricson','maerwynn_solmere','odran_voss','lucien_veyne','cedric_ravenshield','aldwin_crowe','harlan_wycliffe','halric_sorne']);
-const HISTORY_XLV_DOCUMENT = 'manuscript/character-development/expanded-journeys/45-the-people-who-knew-him-before-crowns.md';
-const VOLUME_XLV_STORY_GUIDANCE = Object.freeze({
-  vane_garamov: 'Volume XLV is author-only. Preserve exactly two established lessons to Eldar, no new office, and unresolved genealogy from Maelor to Vane.',
-  eldar_garamov: 'Volume XLV is author-only until a player decision records a campaign consequence. Preserve Eldar\'s absolute honour and capability; no automatic reconciliation or secret knowledge.',
-  halvar_garamov: 'Volume XLV is author-only. Halvar remains an independent external NPC; preserve his vow, party, evidence limits and the closed frontier.',
-  darian_garamov: 'Volume XLV is author-only. Darian remains thirteen at Campaign Day 1, protected and outside succession or military command assumptions.',
-  roderic_vael: 'Volume XLV is author-only. Preserve Roderic\'s coherent central-order model without making him treacherous or granting jurisdiction by map.',
-  isolde_valemont: 'Volume XLV is author-only. Preserve Isolde\'s incumbent duties, the unresolved claim and the four-of-seven recognition rule.',
-  maerwynn_solmere: 'Volume XLV is author-only. Preserve lineage and documentary uncertainty; no unverified claim becomes authenticated.',
-  mirelle_ashcombe: 'Volume XLV is author-only. Preserve Mirelle\'s independent Warden jurisdiction and prospective, unratified second-wife status.',
-  aliya_jamiyeva: 'Volume XLV is author-only. Preserve Aliya\'s independent civil authority and existing marriage; no consent is presumed.',
-  odran_voss: 'Volume XLV is author-only. Preserve corroboration thresholds, source protection and the unnamed Custody Warden boundary.'
-});
-const POWER_FIGURE_STORY_GUIDANCE = Object.freeze({
-  arslan_temur: 'Volume XLII is author-only. Preserve clan autonomy, seasonal water access, Tumar Bek rivalry and the prohibition on permanent stone borders; no unverified cistern volume or alliance.',
-  yseld_avarenne: 'Volume XLII is author-only. Keep engineering inspection, toll jurisdiction, Pass Council authority, Grey Pass history and House Garamov mountain jurisdiction distinct; a drawing is not an open road.',
-  talia_ordel: 'Volume XLII is author-only. Keep gauge, manifest, received cargo and accepted receipt distinct; preserve Cassander Ordel as an independent adviser and the existential-war-only Crown Sluice boundary.',
-  ysra_hald: 'Volume XLII is author-only. A fleet register is not seaworthiness; keep Kraken’s Reach sovereignty, Articles of Sea, pilot uncertainty and Eira Hald’s established relationship boundaries.',
-  maelin_thornhart: 'Volume XLII is author-only. Guest Right has finite beds, fuel, food and staff; no supernatural forest event or automatic innocence, guilt or sanctuary outcome.',
-  aurelian_ix: 'Volume XLII is author-only. Keep sanctuary capacity, Church authority and political recognition separate; no supernatural proof or automatic endorsement.',
-  cedric_ashbourne: 'Volume XLII is author-only. Require an actual Western Houses mandate before shields or commitments; never confuse Cedric Ashbourne with Cedric Ravenshield.',
-  valric_thornwall: 'Volume XLII is author-only. Separate road condition, inspection, repair duty, patrol availability and village mandate; no sabotage finding from a damaged road.',
-  elsbeth_goldmere: 'Volume XLII is author-only. Separate stock, commitments, forecast, dispatch, receipt and household access; never exchange grain for an Elector vote.',
-  othmar_veyrmark: 'Volume XLII is author-only. Neutrality requires named duties, credible enforcement and remedy; collateral solvency does not prove military compliance.',
-  oswin_ironholt: 'Volume XLII is author-only. Separate received fuel, safe furnace hours, skilled labour, inspected output and accepted delivery; no production by decree.',
-  lysa_quill: 'Volume XLII is author-only. Preserve the original petition, dissenting mandates and charter jurisdiction; Nera’s private recollection is not public consent.',
-  edric_aldricson: 'Volume XLII is author-only. Keep the Last Testament unauthenticated until evidence establishes otherwise; preserve Edric’s independent judgement and leave succession outcomes unresolved.',
-  hadran_keld: 'Volume XLII is author-only. Preserve the 29,000 established army total as a total, not readiness; distinguish route, food, medical, animal and dated availability. No new units or unauthorized mobilization.',
-  seraphine_varkhan: 'Volume XLII is author-only. Patronage is not appointment or command; do not invent secret alliances, marriage outcomes, universal court control or Black Banner authority.',
-  nadir_varkhan: 'Volume XLII is author-only. Keep fiscal restraint distinct from virtue and quantify displaced labour and service; do not grant treasury or military command or decide succession.',
-  zahra_khalid: 'Volume XLII is author-only. Separate assay, custody, receipt, collateral, enforcement and treaty remedy; a draft creates no alliance or passage right.'
-});
-const SOVEREIGN_MEASURE_STORY_GUIDANCE = Object.freeze({
-  rovan_iii: 'Volume XLIII is author-only. Keep ferry load capacity separate from route availability, one shared ox team separate from two household entries, and net usable salt separate from gross sack weight. The foreign-looking assay mark is unresolved; do not infer counterfeit, Ashen authority, a Compact amendment or a supply transfer.',
-  darius_varkhan: 'Volume XLIII is author-only. Keep a cracked bell separate from a sabotage finding, seasonal absence separate from census evasion, and bridge construction separate from mortar cure and accepted load. The frontier assay docket is incomplete and does not give Darius knowledge of Rimegard or authority over its markets.'
-});
-
-const VOLUME_XLIV_STORY_GUIDANCE = Object.freeze({
-  "arslan_temur": "Volume XLIV is author-only. Keep gross salt weight separate from net usable supply; preserve seasonal clan consent and do not create a permanent allocation.",
-  "yseld_avarenne": "Volume XLIV is author-only. A frost-shifted boundary marker is not a territorial transfer; preserve both surveys, witnesses, Pass Council authority and Garamov jurisdiction.",
-  "talia_ordel": "Volume XLIV is author-only. A gate repair estimate is not an accepted mechanism or a reopened lock; do not change river allocation, trade flow or authority.",
-  "ysra_hald": "Volume XLIV is author-only. Beacon oil and wick condition are separate from signal status; no new fleet readiness, signal code or maritime authority is created.",
-  "maelin_thornhart": "Volume XLIV is author-only. A fallen tree does not settle forest ownership or customary rights; preserve finite woodland and household needs.",
-  "aurelian_ix": "Volume XLIV is author-only. Bell casting is a material craft matter, not supernatural proof or Electoral endorsement.",
-  "cedric_ashbourne": "Volume XLIV is author-only. Wardship is not ownership; preserve the heir, tenants, estate records and existing court authority without deciding a House mandate.",
-  "valric_thornwall": "Volume XLIV is author-only. Pannage depends on actual mast and woodland condition; do not convert a seasonal restriction into permanent customary law.",
-  "elsbeth_goldmere": "Volume XLIV is author-only. Coin wear, clipping, assay and face value remain distinct; do not create a monetary standard or treat market practice as proof of fraud.",
-  "othmar_veyrmark": "Volume XLIV is author-only. Wool weight, moisture, grease and grade are distinct; do not rewrite contracts or change Veyrmark tariff authority.",
-  "oswin_ironholt": "Volume XLIV is author-only. A measured pattern is not a certified cast or guaranteed industrial output; preserve foundry skill, material and labour limits.",
-  "lysa_quill": "Volume XLIV is author-only. A court deadline, market calendar and filing date remain distinct; do not create a city-wide reform or presume deliberate obstruction.",
-  "edric_aldricson": "Volume XLIV is author-only. A gift is not an appointment, audience or political promise; preserve Edric's independent judgement and the unresolved succession.",
-  "hadran_keld": "Volume XLIV is author-only. Signal standardization is not military readiness or a march order; preserve established force totals and command boundaries.",
-  "seraphine_varkhan": "Volume XLIV is author-only. A defective textile does not prove a conspiracy or appointment scheme; preserve court protocol and the supplier's right to evidence.",
-  "nadir_varkhan": "Volume XLIV is author-only. Labour dues are not costless payment; do not grant Nadir treasury or military command or create automatic fiscal savings.",
-  "zahra_khalid": "Volume XLIV is author-only. A risk estimate is not verified route capacity, collateral receipt, safe-conduct or treaty enforcement.",
-  "aldric_iii": "Volume XLIV is historical and author-only. The relay-horse vignette belongs within the Machinery of the Crown phase; Aldric remains deceased at Campaign Day 1 with no posthumous agency."
-});
 const HISTORY_ROUTES = [
-  [HISTORY_XLIV_IDS, HISTORY_XLIV_DOCUMENT],
-  [HISTORY_XLV_IDS, HISTORY_XLV_DOCUMENT],
   [HISTORY_XXIII_IDS, HISTORY_XXIII_DOCUMENT],
   [HISTORY_XXIV_IDS, HISTORY_XXIV_DOCUMENT],
   [HISTORY_XXV_IDS, HISTORY_XXV_DOCUMENT],
@@ -362,9 +290,7 @@ const HISTORY_ROUTES = [
   [HISTORY_XXXVIII_IDS, HISTORY_XXXVIII_DOCUMENT],
   [HISTORY_XL_PEAK_SIX_IDS, HISTORY_XL_PEAK_SIX_DOCUMENT],
   [HISTORY_XL_SOVEREIGN_IDS, HISTORY_XL_SOVEREIGN_DOCUMENT],
-  [HISTORY_XLI_IDS, HISTORY_XLI_DOCUMENT],
-  [HISTORY_XLII_IDS, HISTORY_XLII_DOCUMENT],
-  [HISTORY_XLIII_IDS, HISTORY_XLIII_DOCUMENT]
+  [HISTORY_XLI_IDS, HISTORY_XLI_DOCUMENT]
 ];
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
@@ -372,7 +298,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     ...HISTORY_ROUTES.filter(([ids]) => ids.has(characterId)).map(([, document]) => document),
     ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
   ];
-  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XL_PEAK_SIX_DOCUMENT && document !== HISTORY_XL_SOVEREIGN_DOCUMENT && document !== HISTORY_XLI_DOCUMENT && document !== HISTORY_XLII_DOCUMENT && document !== HISTORY_XLIII_DOCUMENT && document !== HISTORY_XLIV_DOCUMENT && document !== HISTORY_XLV_DOCUMENT).at(-1) || null;
+  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XL_PEAK_SIX_DOCUMENT && document !== HISTORY_XL_SOVEREIGN_DOCUMENT && document !== HISTORY_XLI_DOCUMENT).at(-1) || null;
   return [characterId, Object.freeze({
     characterId,
     document: characterId === 'edran_thalen' ? 'docs/BLACKTHORNE_ACADEMY_CANON.md' : FILES[volume],
@@ -389,10 +315,6 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XL_PEAK_SIX_IDS.has(characterId) ? [HISTORY_XL_PEAK_SIX_DOCUMENT] : []),
       ...(HISTORY_XL_SOVEREIGN_IDS.has(characterId) ? [HISTORY_XL_SOVEREIGN_DOCUMENT] : []),
       ...(HISTORY_XLI_IDS.has(characterId) ? [HISTORY_XLI_DOCUMENT] : []),
-      ...(HISTORY_XLII_IDS.has(characterId) ? [HISTORY_XLII_DOCUMENT] : []),
-      ...(HISTORY_XLIII_IDS.has(characterId) ? [HISTORY_XLIII_DOCUMENT] : []),
-      ...(HISTORY_XLIV_IDS.has(characterId) ? [HISTORY_XLIV_DOCUMENT] : []),
-      ...(HISTORY_XLV_IDS.has(characterId) ? [HISTORY_XLV_DOCUMENT] : []),
       ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
@@ -412,7 +334,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     supplementalHistoryDocuments,
     supplementalHistoryDocument,
     dossierSummary,
-    runtimeGuidance: [runtimeGuidance, POWER_FIGURE_STORY_GUIDANCE[characterId], SOVEREIGN_MEASURE_STORY_GUIDANCE[characterId], VOLUME_XLIV_STORY_GUIDANCE[characterId], VOLUME_XLV_STORY_GUIDANCE[characterId]].filter(Boolean).join(' ')
+    runtimeGuidance
   })];
 })));
 
@@ -499,28 +421,13 @@ const SUPPLEMENTAL_JOURNEYS = Object.freeze({
     campaignDocument: CAMPAIGN_STORY_FILE,
     relationshipDocument: RELATIONSHIP_STORY_FILE,
     storyCycleDocument: 'manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md',
-    supplementalStoryCycleDocuments: ['manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md', HISTORY_XLV_DOCUMENT],
+    supplementalStoryCycleDocuments: ['manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md'],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: null,
-    supplementalHistoryDocuments: ['manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md', HISTORY_XLV_DOCUMENT],
+    supplementalHistoryDocuments: ['manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md'],
     supplementalHistoryDocument: 'manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md',
     dossierSummary: 'Halvar’s paternal kinship, the Ashen Hearth, a twelve-event operational record, the independent Unpardoned and his unresolved vendetta against Bastian Harrow.',
-    runtimeGuidance: 'Present Halvar as sober, disciplined and evidence-bounded. He is a supplemental external NPC at Wolfhaven/Rimegard, not a Domain resident, official soldier or sovereign subordinate. He can provide limited reports, refuse an operation and attend a supervised Frostgate Outer Hall parley after the staged campaign events. Never grant omniscient knowledge of Harrow or the unnamed Bitterglass Custody Warden; preserve the Rimegard two-survivor ledger, all force totals and the closed frontier. His grief explains but does not excuse his crimes. Authorial scenes are guidance, not automatic shared NPC memories. Volume XLV also supplies a branch-gated Eldar/uncle relationship arc; its events do not grant Halvar Domain entry or command.'
-  }),
-  aldric_iii: Object.freeze({
-    characterId: 'aldric_iii',
-    document: 'manuscript/king-aldric-iii/README.md',
-    foundationDocument: 'game/aldric-iii-canon.js',
-    campaignDocument: CAMPAIGN_STORY_FILE,
-    relationshipDocument: RELATIONSHIP_STORY_FILE,
-    storyCycleDocument: MAIN_STORY_CYCLE_FILE,
-    supplementalStoryCycleDocuments: [HISTORY_XLIV_DOCUMENT],
-    mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
-    biographicalManuscriptDocument: null,
-    supplementalHistoryDocuments: [HISTORY_XLIV_DOCUMENT],
-    supplementalHistoryDocument: HISTORY_XLIV_DOCUMENT,
-    dossierSummary: 'Deceased historical King Aldric III, the Last Lion. His thirty-year reign is reconstructed through bounded documents and witnesses; Volume XLIV adds one relay-horse scene within the Machinery of the Crown phase.',
-    runtimeGuidance: VOLUME_XLIV_STORY_GUIDANCE.aldric_iii
+    runtimeGuidance: 'Present Halvar as sober, disciplined and evidence-bounded. He is a supplemental external NPC at Wolfhaven/Rimegard, not a Domain resident, official soldier or sovereign subordinate. He can provide limited reports, refuse an operation and attend a supervised Frostgate Outer Hall parley after the staged campaign events. Never grant omniscient knowledge of Harrow or the unnamed Bitterglass Custody Warden; preserve the Rimegard two-survivor ledger, all force totals and the closed frontier. His grief explains but does not excuse his crimes. Authorial scenes are guidance, not automatic shared NPC memories.'
   })
 });
 

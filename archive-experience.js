@@ -466,10 +466,6 @@ renderDossier=function(id){
    ['Seat / location',c.locationName||record.locationId],
    ['Species',record.species],['Companion to',record.companionTo],
    ['Public stance',record.publicStance],['Starting context',record.startSummary],
-   ['Historical biography',record.biography?.summary],['Reign record',record.reignRecord],
-   ['Historical relationships',record.historicalRelationships],['Psychological axes',record.psychologicalAxes],
-   ['Material constraints',record.materialConstraints],['Unspoken debt ledger',record.unspokenDebtLedger],
-   ['Legacy mysteries',record.legacyThreads],
    ['Personality',record.personality],['Attributes',record.attributes],
    ['Initial relations',record.initialRelation],['Capability boundary',c.capabilityRegistry]
   ];

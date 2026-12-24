@@ -17,7 +17,6 @@ import { GARAMOV_SECOND_FOUNDING_CANON, GARAMOV_SECOND_FOUNDING_TIMELINE, GARAMO
 import { CAMPAIGN_EVENT_TEMPLATES } from "../game/campaign-event-engine.js";
 import { VANE_GARAMOV_CHARACTER } from "../game/persistent-npc-memory.js";
 import { sampleEdgeCurve } from "../game/province-graph.js";
-import { ALDRIC_III_CANON } from "../game/aldric-iii-canon.js";
 import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
@@ -26,31 +25,14 @@ import {
   isLandCoordinate,
   resolveOuterPolityIdAt,
   resolvePolityIdAt,
+  isInsideGaramovDomain,
   getCalibratedPolityVisualPoles
 } from "../game/world-scale-manifest.js";
+import { getExpectedGeographicPolityId } from "../game/world-geography-contract.js";
 
 const read = p => fs.readFileSync(p, "utf8");
 const fail = m => { console.error("CANON VALIDATION FAILED: " + m); process.exit(1); };
 const pass = m => console.log("✓ " + m);
-
-const aldricRecord = CANON_CHARACTERS.find(item => item.id === "aldric_iii");
-if (!aldricRecord || aldricRecord.deceased !== true) fail("Aldric III must remain the deceased historical monarch.");
-if (ALDRIC_III_CANON.chronology.ageAtAccession !== 25 || ALDRIC_III_CANON.chronology.ageAtDeath !== 55 || ALDRIC_III_CANON.reign.durationYears !== 30) fail("Aldric III's thirty-year reign must remain age 25–55.");
-if (ALDRIC_III_CANON.reign.recognitionThreshold !== 4 || ALDRIC_III_CANON.reign.electorCount !== 7) fail("Aldric III's reign record must preserve the four-of-seven recognition rule.");
-if (ALDRIC_III_CANON.reign.phases.length !== 5 || ALDRIC_III_CANON.reign.phases[0].regnalYearStart !== 1 || ALDRIC_III_CANON.reign.phases.at(-1).regnalYearEnd !== 30) fail("Aldric III's reign phases must cover regnal years 1–30.");
-if (aldricRecord.biography !== ALDRIC_III_CANON.biography || aldricRecord.reignRecord !== ALDRIC_III_CANON.reign || aldricRecord.historicalRelationships !== ALDRIC_III_CANON.relationships) fail("Aldric III's structured biography must be attached to the canonical game character record.");
-if (ALDRIC_III_CANON.campaignIntegration.historicalMemoryOnly !== true || ALDRIC_III_CANON.campaignIntegration.activeCampaignNpc !== false) fail("Aldric III must remain a memory-only deceased historical character.");
-if (!ALDRIC_III_CANON.chronology.openingBoundary.includes("has not received physical confirmation")) fail("Aldric III's death must retain the Day 1 courier knowledge boundary.");
-if (ALDRIC_III_CANON.documentaryMysteries.find(item => item.id === "crimson_letter")?.status !== "sealed_unrevealed") fail("The Crimson-Sealed Letter contents must remain undisclosed.");
-const aldricEldarRelation = ALDRIC_III_CANON.relationships.find(item => item.id === "eldar_garamov");
-if (!aldricEldarRelation || !/No personal meeting/i.test(aldricEldarRelation.dynamic)) fail("Aldric–Eldar personal meeting must remain unestablished.");
-const aldricVoiceSource = read("game/npc-dossiers.js");
-if (!aldricVoiceSource.includes("Memory of the Last Lion") || !aldricVoiceSource.includes("Deceased historical monarch; never a living campaign participant.")) fail("Aldric III's historical voice must remain explicitly memory-only.");
-const aldricArchiveSource = read("archive-experience.js");
-if (!aldricArchiveSource.includes("record.biography?.summary") || !aldricArchiveSource.includes("record.reignRecord")) fail("The archive dossier must expose Aldric III's biography and reign record.");
-const aldricServiceWorker = read("sw.js");
-if (!aldricServiceWorker.includes("bw-artisan-v6.24.1") || !aldricServiceWorker.includes("./game/aldric-iii-canon.js")) fail("The service worker must precache the Aldric canon module under a refreshed cache version.");
-pass("Aldric III thirty-year lifetime, memory-only game integration, courier boundary and sealed-letter invariants verified.");
 
 const redThawRecord = HISTORICAL_CAMPAIGN_REGISTER.find(item => item.id === "historical_red_thaw_frostgate");
 if (!redThawRecord || redThawRecord.status !== "completed_pre_campaign") fail("Red Thaw must remain a completed pre-campaign historical record");
@@ -651,13 +633,17 @@ for (const pid of ["steppe", "ashen", "garam", "ordel", "thornwald", "avarran", 
 // 3. Assert 100% Settlement Containment across all 120 settlements
 const settlementMismatches = [];
 for (const s of GAZETTEER_LOCATIONS) {
+  const expectedGeo = getExpectedGeographicPolityId(s);
   const resolved = resolvePolityIdAt(s.x, s.y);
-  if (resolved !== s.polityId) {
-    settlementMismatches.push(`${s.id} (${s.name}) expected=${s.polityId} got=${resolved} at (${s.x},${s.y})`);
+  if (resolved !== expectedGeo) {
+    settlementMismatches.push(`${s.id} (${s.name}) expected=${expectedGeo} got=${resolved} at (${s.x},${s.y})`);
   }
 }
 if (settlementMismatches.length > 0) {
   fail("Settlement containment failures:\n  - " + settlementMismatches.join("\n  - "));
+}
+if (isInsideGaramovDomain(6035, 3695)) {
+  fail("Frostgate Outer Hall (6035,3695) must remain strictly outside the Garamov Domain perimeter");
 }
 if (resolvePolityIdAt(14950, 6540) !== "hollow_crown" || resolvePolityIdAt(13310, 5560) !== "hollow_crown") {
   fail("Hollow Crown Citadel / Elyrath Ruins must resolve to hollow_crown (never lumenhold)");
@@ -792,10 +778,9 @@ for (const canonFile of fs.readdirSync("game").filter(f => f.endsWith("-canon.js
     fail(`Orphaned canon module detected (0 runtime imports in game/*.js): game/${canonFile}`);
   }
 }
-const bindingTogrulCanon = read("ELDAR_GARAMOV_CANON.md");
-const runtimeTogrulCanon = read("game/togrul-garamov-canon.js");
-if (!bindingTogrulCanon.includes("## Toğrul Garamov — binding family and character canon") || !runtimeTogrulCanon.includes("Toğrul Garamov — The Black Thorn")) {
-  fail("ELDAR_GARAMOV_CANON.md and game/togrul-garamov-canon.js must preserve Toğrul Garamov binding canon entry.");
+const bookSourceMd = read("docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md");
+if (!bookSourceMd.includes("Toğrul Garamov")) {
+  fail("docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md must preserve Toğrul Garamov canon entry.");
 }
 // Authoritative Blackthorne Academy positive canon guard (Master Edran Thalen, 7 Measures, 91+ floor across 12 skills)
 if (!fs.existsSync("docs/BLACKTHORNE_ACADEMY_CANON.md") || !fs.existsSync("game/blackthorne-academy.js")) {

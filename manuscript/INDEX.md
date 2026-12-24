@@ -2,14 +2,13 @@
 
 **Book I — THE BLACK WARRANT: THE WAR OF THE CROWNS**
 
-This repository contains three deliberately separate narrative tracks. They must not be blended merely to simplify folder structure.
+This repository contains two deliberately separate narrative tracks. They must not be blended merely to simplify folder structure.
 
 ## Narrative tracks
 
 - **[Part I — The Straight Road Through Bone](./part-i/README.md):** the ancient-era Valedorn chronology. Its current 98 source installments are indexed with unique editorial IDs in the [source register](./part-i/CHAPTER-REGISTER.md), [architecture audit](./part-i/ARCHITECTURE-AUDIT.md) and [master outline](./part-i/MASTER-OUTLINE.md) and organized into candidate narrative movements in the [arc map](./part-i/ARCS.md).
 - **[Maelor Garamov — The Chain and the Measure](./maelor-garamov/the-chain-and-the-measure.md):** historical companion scenes for the Chain-Breaker and Measure-Keeper, dramatizing the defensive rising, the Three Hands, the reciprocal First Compact and the original Great Survey. It is a relative-chronology literary companion, not a registered 10,001-word viewpoint chapter or a source of new dates, genealogy or campaign outcomes.
 - **[Eldar Garamov: complete life](./eldar-garamov/README.md):** Eldar's lifetime narrative and canon requirements. This chronology is separate from the ancient-era Part I sequence. Its campaign-era supporting cast is documented in [The Crown in Pieces](./eldar-garamov/continental-court-character-arcs.md), a reference guide rather than a third chronology.
-- **[King Aldric III — The Last Lion](./king-aldric-iii/README.md):** a separate thirty-year lifetime and reign supplement (ages 25–55), with family, accession, friendships, rivalries, material constraints, the Seven Seals, the Crimson-Sealed Letter and strict pre-death chronology boundaries. It does not extend Book I beyond Aldric's final breath.
 
 ## Character development
 
@@ -89,9 +88,3 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Supplementary regional polity and corridor cycle
 
 - [**Volume XLI — The Roads Must Answer**](./character-development/expanded-journeys/41-the-roads-must-answer.md): ten conditional story arcs for existing Garam, Ashen, Marcher, Steppe, Avarran, Ordel, Skeld, Thornwald, Veyrmark and Lumenhold characters. The scenes connect local authority to measurable water, road, river, shipyard, forest, credit and sanctuary constraints. Their thirty events and ninety choices are wired into the existing authored-event engine; manuscript prose remains author-only and no branch outcome is prewritten.
-
-- **[Volume XLIV — The Prices Without a Master](./character-development/expanded-journeys/44-the-prices-without-a-master.md):** eighteen viewpoint records for seventeen living political and senior figures and one bounded historical Aldric III scene; seventeen branch-gated three-stage campaign chains; material scarcity, craft-specific conflict, institutional debt and strict state invariants. The volume preserves unresolved outcomes and does not create posthumous Aldric agency.
-
-## Eldar relationship and consequence cycle
-
-- [**Volume XLV — The People Who Knew Him Before Crowns**](./character-development/expanded-journeys/45-the-people-who-knew-him-before-crowns.md): seven branch-gated relationship arcs for Eldar's family, evidence obligations, constitutional disagreements, claimants and household duties. Gameplay uses existing NPC deltas, participant memory, Chronicle and save/load paths. It does not replace the already-merged Volume XLIII or XLIV cycles.

@@ -118,16 +118,3 @@ Do not average away a critical failure. A subject cannot be considered ready whi
 A regional story chain is accepted only when its three stages are discoverable through the existing event deck; each later stage requires the exact prior branch flag; all three choices have distinct consequences; the selected participant receives only the knowledge justified by the event; the Chronicle, directed relationship, personal-consequence record and local settlement/polity/institution state update through existing systems; and the chosen branch survives save/load. Regression tests must prove the state transition and the invariant, not merely that the story file exists.
 
 The thirteen-dimension rubric is an editorial audit, not a new runtime meter, eighth relationship axis, parallel quest system or automatic content generator.
-
-## Volume XLII — Power-ensemble application of the thirteen-dimension contract
-
-[Volume XLII](../manuscript/character-development/expanded-journeys/42-the-people-beneath-the-seal.md) applies all thirteen dimensions to seventeen existing characters. The behavioural seven and relationship seven remain separate; the unspoken ledger is narrative, not a new numeric axis. The author-only scenes do not become NPC memory. Five new three-stage player arcs use the existing event engine and branch flags. Their tests preserve the four-of-seven electoral rule, the established army total, the unauthenticated testament, office authority, route and treaty boundaries, and save/load. Structural verification is not a substitute for human literary review.
-
-
-## Volume XLIV — Seventeen player-contingent pressure chains
-
-[Volume XLIV](../manuscript/character-development/expanded-journeys/44-the-prices-without-a-master.md) adds seventeen three-stage chains for existing rulers, Electors and senior power figures. Each has a concrete material hinge, defensible counter-position, unspoken debt and delayed cost. Twelve chains append attributed counters to existing sovereign/Elector tracks; five use the current participant-specific NPC, personal-consequence and Chronicle paths. All later stages are gated by the exact prior branch and persist through save/load. Aldric III's relay scene is historical and dossier-only. The new branches are record-only at the world-state layer: they do not silently create resources, alter treasury, make repairs, certify delivery, change force readiness, transfer territory, settle treaties or grant office. No parallel quest system or numeric debt axis is introduced.
-
-## Volume XLV — Eldar relationship consequence integration
-
-[Volume XLV](../manuscript/character-development/expanded-journeys/45-the-people-who-knew-him-before-crowns.md) applies the thirteen-dimension contract to Eldar's family history, evidence obligations, constitutional disagreements, claimant hearings and household responsibilities. Its seven campaign arcs are conditional and branch-gated. They use existing NPC and personal-consequence records; they do not add a new relationship axis, automatic reconciliation, secret knowledge, authority, route, treaty, vote, force or resource pool. The Rovan/Darius viewpoint and campaign chains remain in Volume XLIII. Harrow and the unnamed Custody Warden remain outside the active NPC roster; Vane remains on the dedicated persistent-NPC path.
