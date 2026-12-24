@@ -22,6 +22,9 @@ export { TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 export const ART_ASSETS = {
   characters: {
     eldar: 'assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg',
+    maelor: 'assets/art/characters/Maelor Garamov, the legendary founder of the Garamov Domain known as The Chain-Breaker and The Measure-Keeper, a rugged, broad-shouldered former bonded mountain labourer turned founding leader.jpg',
+    roderan: 'assets/art/characters/Roderan Garamov, the common-born decorated veteran and Lord Marshal of the Frost-Vanguard—who rose through frontier service rather than inherited ducal title—is the late father of Serella, El.jpg',
+    elira: 'assets/art/characters/Elira Garamov, a composed, resilient common-born northern woman in her late thirties and field medical and supply-records keeper known as The Keeper of the Field Names.jpg',
     togrul: TOGRUL_GARAMOV_PORTRAIT,
     aliya: 'assets/art/characters/aliya-jamiyeva.jpg',
     cedric: 'assets/art/characters/cedric-ravenshield.jpg',
