@@ -28,7 +28,8 @@ export const ALLOWED_AI_COMMANDS = Object.freeze([
   'RESPOND_TO_PACT',
   'DISPATCH_TRADE_CONVOY',
   'COMMISSION_CHANCERY_INQUIRY',
-  'GOVERN_SETTLEMENT_ACTION'
+  'GOVERN_SETTLEMENT_ACTION',
+  'MONOLITH_ORDER'
 ]);
 
 const AI_COMMAND_ALIASES = Object.freeze({
@@ -1184,6 +1185,57 @@ export function normalizeAndValidateProposal(sim, act, trustedAuth, idx = 0) {
       reason: canAfford ? null : `Insufficient treasury (${treasurySM.toLocaleString()} SM available; ${costSM.toLocaleString()} SM required).`,
       forgedAuthority: false
     };
+  }
+
+  if (cmd === 'MONOLITH_ORDER') {
+    const order = String(rawParams.order || '').trim();
+    if (trustedAuth.actorId !== 'eldar_garamov' || trustedAuth.authorityLevel !== 'player_sovereign') {
+      return { ok:false, command:cmd, reason:'Only Eldar may request or withhold voluntary Domain grain for the Monolith. Aliya’s countersign is made independently by her civil-regency review.', forgedAuthority:false };
+    }
+    if (order === 'request_domain_grain') {
+      const tonnes = Number(rawParams.tonnes);
+      const available = Number(eco.grainStoresT);
+      if (!Number.isFinite(tonnes) || tonnes <= 0) return { ok:false, command:cmd, reason:'A positive grain tonnage is required.', forgedAuthority:false };
+      if (!Number.isFinite(available) || tonnes > available) return { ok:false, command:cmd, reason:'The Domain ledger does not contain the requested grain tonnage.', forgedAuthority:false };
+      return {
+        ok:true, duplicate:false, proposalId, command:cmd,
+        params:{ order, tonnes },
+        engineCommand:{ type:'MONOLITH_ORDER', order, tonnes },
+        title:`Request ${tonnes.toLocaleString()} t of Domain Grain for the Monolith`,
+        targetLabel:'The Monolith · Great Northern Rampart', executingActor,
+        resourcesRequired:[`${tonnes.toLocaleString()} t current Domain grain stores`],
+        prerequisites:['Eldar’s sovereign request is required.','Aliya independently reviews the request and may refuse if it would breach the protected 150-tonne Domain reserve.'],
+        directEffects:['Creates a pending civil-store request; no grain is deducted and no convoy departs until Aliya countersigns.'],
+        strategicRisks:['A successful countersign commits Domain stores for an eighteen-day wagon journey.'],
+        secondaryConsequences:['If refused, the request is recorded and the Domain retains its grain.'],
+        reversible:true, reversibilityNote:'Pending requests can be superseded by a new request after a refusal; dispatched convoys cannot be recalled by this order.',
+        failureModes:['Insufficient Domain grain at review time.','The requested tonnage would breach the protected reserve.'],
+        evaluatedDay:day, previewSnapshot:{order,tonnes,availableGrainT:available},
+        effectsSummary:`Request ${tonnes.toLocaleString()} tonnes; Aliya reviews the protected reserve before any deduction.`,
+        restrictions:'The Garamov Domain remains independent. No imperial requisition is created.',
+        reason:null, forgedAuthority:false
+      };
+    }
+    if (order === 'withhold_domain_grain') {
+      return {
+        ok:true, duplicate:false, proposalId, command:cmd,
+        params:{order},
+        engineCommand:{type:'MONOLITH_ORDER',order},
+        title:'Withhold Voluntary Domain Grain from the Monolith',
+        targetLabel:'Garamov Domain · Civil Stores', executingActor,
+        resourcesRequired:[], prerequisites:['Eldar’s sovereign decision is required.'],
+        directEffects:['Records that the Domain will not offer a voluntary grain convoy.'],
+        strategicRisks:['Leif must manage the frontier using existing Monolith stores or other costly options.'],
+        secondaryConsequences:['No Domain grain is deducted or dispatched.'],
+        reversible:true, reversibilityNote:'A later request may be made under the same reserve rules.',
+        failureModes:['The Domain is not under imperial requisition authority.'],
+        evaluatedDay:day, previewSnapshot:{order},
+        effectsSummary:'No voluntary grain convoy is offered.',
+        restrictions:'The Domain’s sovereign discretion and Aliya’s civil-store authority remain intact.',
+        reason:null, forgedAuthority:false
+      };
+    }
+    return {ok:false,command:cmd,reason:'Unknown or unauthorized Monolith supply order.',forgedAuthority:false};
   }
 
   if (cmd === 'GOVERN_SETTLEMENT_ACTION') {

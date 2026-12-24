@@ -90,21 +90,35 @@ test('a 600-person escort leaves 2,600 men on the line and exposes key passes', 
   assert.equal(state.garrison.keyPassesBlind, false);
 });
 
-test('Domain grain requires Eldar, Aliya countersign, actual stores and an 18-day journey', () => {
+test('Domain grain requires Eldar request, Aliya reserve review, actual stores and an 18-day journey', () => {
   const state = createInitialMonolithCommandState();
   const economy = { grainStoresT: 1900 };
-  assert.equal(applyMonolithCommandOrder(state, 'dispatch_grain_to_monolith', {
+  const result = applyMonolithCommandOrder(state, 'request_domain_grain', {
     issuerId: 'eldar_garamov', day: 1, tonnes: 120, economy
-  }).ok, false);
-  const result = applyMonolithCommandOrder(state, 'dispatch_grain_to_monolith', {
-    issuerId: 'eldar_garamov', authorizedBy: 'aliya_jamiyeva', day: 1, tonnes: 120, economy
   });
   assert.equal(result.ok, true);
+  assert.equal(economy.grainStoresT, 1900, 'Eldar’s request must not deduct grain before Aliya reviews it.');
+  assert.equal(state.pendingDecisions[0].status, 'awaiting_civil_regent');
+  const approvalEvents = tickMonolithCommandDaily(state, { day: 2, economy });
+  assert.ok(approvalEvents.some(message => /Aliya countersigned 120 tonnes/i.test(message)));
   assert.equal(economy.grainStoresT, 1780);
-  for (let day = 1; day <= 17; day++) tickMonolithCommandDaily(state, { day });
+  assert.equal(state.pendingDecisions[0].status, 'countersigned_and_dispatched');
+  assert.equal(state.pendingDispatches[0].daysRemaining, 18);
+  for (let day = 3; day <= 19; day++) tickMonolithCommandDaily(state, { day, economy });
   assert.equal(state.resources.receivedGrainT, 0);
-  tickMonolithCommandDaily(state, { day: 18 });
+  tickMonolithCommandDaily(state, { day: 20, economy });
   assert.equal(state.resources.receivedGrainT, 120);
+});
+
+test('Aliya refuses a release that breaches the protected 150-tonne Domain reserve', () => {
+  const state = createInitialMonolithCommandState();
+  const economy = { grainStoresT: 200 };
+  assert.equal(applyMonolithCommandOrder(state, 'request_domain_grain', { issuerId:'eldar_garamov', day:1, tonnes:100, economy }).ok, true);
+  const events = tickMonolithCommandDaily(state, { day:2, economy });
+  assert.ok(events.some(message => /Aliya refused/i.test(message)));
+  assert.equal(state.pendingDecisions[0].status, 'refused');
+  assert.equal(economy.grainStoresT, 200);
+  assert.equal(state.pendingDispatches.length, 0);
 });
 
 test('winter transitions record transport pressure rather than spawning free supplies', () => {

@@ -598,7 +598,8 @@ const SERVER_ALLOWED_AI_COMMANDS = [
   'RESPOND_TO_PACT',
   'DISPATCH_TRADE_CONVOY',
   'COMMISSION_CHANCERY_INQUIRY',
-  'GOVERN_SETTLEMENT_ACTION'
+  'GOVERN_SETTLEMENT_ACTION',
+  'MONOLITH_ORDER'
 ];
 
 const GEMINI_RESPONSE_SCHEMA = {
@@ -658,7 +659,8 @@ const GEMINI_RESPONSE_SCHEMA = {
               decision: { type: 'STRING' },
               targetId: { type: 'STRING' },
               subject: { type: 'STRING' },
-              costSM: { type: 'INTEGER' }
+              costSM: { type: 'INTEGER' },
+              order: { type: 'STRING' }
             }
           },
           justification: { type: 'STRING' }

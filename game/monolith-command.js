@@ -289,21 +289,22 @@ export function applyMonolithCommandOrder(rawState, order, context = {}) {
         privateReason: 'preserve the Monolith rotation'
       });
     }
-    case 'dispatch_grain_to_monolith': {
-      if (issuerId !== 'eldar_garamov' || context.authorizedBy !== 'aliya_jamiyeva') {
-        return fail('A Domain grain convoy requires Eldar’s sovereign dispatch and Aliya’s civil-store authorization.');
-      }
-      if (!Number.isFinite(tonnes) || tonnes <= 0) return fail('A grain convoy requires positive declared tonnage.');
+    case 'request_domain_grain': {
+      if (issuerId !== 'eldar_garamov') return fail('Only Grand Duke Eldar may request a voluntary Domain grain dispatch.');
+      if (!Number.isFinite(tonnes) || tonnes <= 0) return fail('A grain request requires positive declared tonnage.');
       if (!Number.isFinite(Number(economy.grainStoresT)) || Number(economy.grainStoresT) < tonnes) {
-        return fail('The Domain ledger does not contain the declared grain tonnage.');
+        return fail('The Domain ledger does not contain the requested grain tonnage.');
       }
-      economy.grainStoresT = Number(economy.grainStoresT) - tonnes;
-      const dispatchId = queueDispatch(state, {
-        day, fromId: 'garamov_domain', toId: 'the_monolith',
-        kind: 'grain_convoy', travelDays: 18, payload: { tonnes }
+      if (state.pendingDecisions.some(item => item.kind === 'domain_grain_request' && item.status === 'awaiting_civil_regent')) {
+        return fail('A Domain grain request is already awaiting Aliya’s civil-store review.');
+      }
+      const requestId = `monolith_grain_request_d${day}_${state.pendingDecisions.length + 1}`;
+      state.pendingDecisions.unshift({
+        id: requestId, kind: 'domain_grain_request', tonnes, status: 'awaiting_civil_regent',
+        requestedBy: 'eldar_garamov', requestedDay: day, decisionMakerId: 'aliya_jamiyeva'
       });
-      return succeed(`A ${tonnes.toLocaleString()}-tonne Domain grain convoy left for the Monolith. Receipt is not credited before its eighteen-day journey completes.`, {
-        dispatchId, tonnes, travelDays: 18, remainingDomainGrainT: economy.grainStoresT
+      return succeed(`Eldar requested ${tonnes.toLocaleString()} tonnes for the Monolith. Aliya will review the release against the Domain’s 150-tonne protected reserve; no grain has been deducted and no convoy has departed.`, {
+        requestId, tonnes, currentDomainGrainT: Number(economy.grainStoresT), protectedReserveT: 150
       });
     }
     case 'withhold_domain_grain': {
@@ -317,7 +318,7 @@ export function applyMonolithCommandOrder(rawState, order, context = {}) {
   }
 }
 
-export function tickMonolithCommandDaily(rawState, { day = 1, isWinter = false, isBlizzard = false } = {}) {
+export function tickMonolithCommandDaily(rawState, { day = 1, isWinter = false, isBlizzard = false, economy = null } = {}) {
   const state = ensureMonolithCommandState(rawState);
   const events = [];
   state.lastUpdatedDay = Math.max(1, Math.floor(Number(day) || 1));
@@ -366,6 +367,36 @@ export function tickMonolithCommandDaily(rawState, { day = 1, isWinter = false, 
       events.push(`A Domain grain convoy arrived after eighteen days; ${Number(dispatch.payload?.tonnes || 0).toLocaleString()} tonnes entered the receiving ledger.`);
     }
   }
+  // Aliya's independent civil-regency review occurs after the request is logged, not at the
+  // moment Eldar asks. A convoy is dispatched only if the actual Domain ledger retains 150 t.
+  for (const request of state.pendingDecisions) {
+    if (request.kind !== 'domain_grain_request' || request.status !== 'awaiting_civil_regent') continue;
+    const available = Number(economy?.grainStoresT);
+    const tonnes = Number(request.tonnes);
+    if (!Number.isFinite(available) || !Number.isFinite(tonnes) || tonnes <= 0 || available - tonnes < 150) {
+      request.status = 'refused';
+      request.decidedBy = 'aliya_jamiyeva';
+      request.decidedDay = state.lastUpdatedDay;
+      request.reason = 'The requested release would breach the Domain’s protected 150-tonne reserve or the current store ledger is unavailable.';
+      events.push(`Aliya refused the ${Number.isFinite(tonnes) ? tonnes.toLocaleString() : 'proposed'}-tonne Monolith request: the Domain’s protected 150-tonne reserve would be breached. No grain was deducted.`);
+      continue;
+    }
+    economy.grainStoresT = available - tonnes;
+    const dispatchId = queueDispatch(state, {
+      day: state.lastUpdatedDay, fromId: 'garamov_domain', toId: 'the_monolith',
+      kind: 'grain_convoy', travelDays: 18, payload: { tonnes, requestId: request.id, countersignedBy: 'aliya_jamiyeva' }
+    });
+    request.status = 'countersigned_and_dispatched';
+    request.decidedBy = 'aliya_jamiyeva';
+    request.decidedDay = state.lastUpdatedDay;
+    request.dispatchId = dispatchId;
+    request.reason = 'Aliya authorized the voluntary release after the protected reserve check.';
+    recordOrder(state, state.lastUpdatedDay, 'aliya_jamiyeva', 'countersign_domain_grain', `Aliya countersigned ${tonnes.toLocaleString()} tonnes for the Monolith; the eighteen-day convoy is now in transit.`, {
+      requestId: request.id, dispatchId, tonnes, remainingDomainGrainT: economy.grainStoresT, protectedReserveT: 150
+    });
+    events.push(`Aliya countersigned ${tonnes.toLocaleString()} tonnes for the Monolith. The Domain store fell to ${economy.grainStoresT.toLocaleString()} tonnes; the convoy has begun its eighteen-day journey.`);
+  }
+
   state.pendingDispatches = state.pendingDispatches.filter(item => item.status === 'in_transit').slice(-32);
   state.pendingDecisions = state.pendingDecisions.slice(0, 16);
   state.deliveredReports = state.deliveredReports.slice(0, 32);
