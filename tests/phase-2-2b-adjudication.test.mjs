@@ -66,6 +66,7 @@ function isolateStoryChain(chain) {
   simulation.state.politics.activeDilemma = null;
   simulation.state.meta.paused = false;
   const firstStage = DILEMMA_EVENTS.find(event => event.id === chain.stages[0]);
+  for (const flag of firstStage?.requiresFlag || []) simulation.state.politics.storyFlags[flag] = true;
   if (firstStage?.requiredLocationId) {
     simulation.state.logistics.playerParty.locationId = firstStage.requiredLocationId;
   }
