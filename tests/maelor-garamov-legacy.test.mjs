@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 
 import { MAELOR_GARAMOV_ARCHIVE_DOSSIER, MAELOR_GARAMOV_LEGACY, MAELOR_LEGACY_EVENT_TEMPLATES } from '../game/maelor-garamov-legacy.js';
 import {
@@ -49,7 +50,10 @@ test('Maelor archive separates binding history, interpretation and unresolved de
   assert.ok(MAELOR_GARAMOV_LEGACY.unresolved.some(item => item.includes('genealogy')));
   assert.ok(MAELOR_GARAMOV_LEGACY.unresolved.some(item => item.includes('lifespan')));
   assert.equal(MAELOR_GARAMOV_ARCHIVE_DOSSIER.id, 'maelor-chain-breaker');
+  assert.equal(MAELOR_GARAMOV_ARCHIVE_DOSSIER.portrait, 'assets/art/characters/Maelor Garamov, the legendary founder of the Garamov Domain known as The Chain-Breaker and The Measure-Keeper, a rugged, broad-shouldered former bonded mountain labourer turned founding leader.jpg');
   assert.equal(MAELOR_GARAMOV_ARCHIVE_DOSSIER.sections.length, 6);
+  const loreRenderer = fs.readFileSync(new URL('../fandom-lore.js', import.meta.url), 'utf8');
+  assert.match(loreRenderer, /entry\.portrait[\s\S]*fandom-lore-portrait/);
   assert.equal(MAELOR_LEGACY_EVENT_TEMPLATES.length, 3);
 });
 

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { GameSimulation } from '../game/engine-core.js';
-import { CANON_CHARACTERS } from '../game/canon-data.js';
+import { ART_ASSETS, CANON_CHARACTERS } from '../game/canon-data.js';
 import { buildFamilyTreeModel } from '../game/family-tree.js';
 import { selectCharacterDossier } from '../game/selectors/world-intelligence.js';
 import { renderCharacterDossierModalHTML } from '../game/ui/character-dossier.js';
@@ -29,17 +29,21 @@ test('Roderan and Elira open as read-only historical Family Tree dossiers', () =
     assert.equal(node.dossierAvailable, true);
     assert.equal(node.parleyAvailable, false);
     assert.equal(node.claim.code, 'barred');
+    const expectedPortrait = parent.id === 'roderan_garamov' ? ART_ASSETS.characters.roderan : ART_ASSETS.characters.elira;
+    assert.equal(node.art, expectedPortrait, parent.id + ' family-tree thumbnail must use its uploaded portrait');
 
     const dossier = selectCharacterDossier(sim, parent.id);
     assert.equal(dossier.available, true);
     assert.equal(dossier.historicalOnly, true);
     assert.equal(dossier.id, parent.id);
     assert.equal(dossier.legacyProfile.id, parent.id);
+    assert.equal(dossier.portrait, expectedPortrait, parent.id + ' dossier must use its uploaded portrait');
     assert.equal(dossier.characterLife, undefined, 'historical parents must not receive a live schedule');
     assert.equal(dossier.ambitions, undefined, 'historical parents must not receive live autonomous ambitions');
 
     const html = renderCharacterDossierModalHTML(sim, parent.id, { canGoBack: true });
     assert.ok(html.includes('data-historical-only="true"'));
+    assert.ok(html.includes(encodeURI(expectedPortrait)), 'historical dossier must display its official portrait');
     assert.ok(html.includes('READ-ONLY') || html.includes('Read-only record'));
     assert.ok(html.includes('data-action="read-dossier-manuscript"'));
     assert.ok(html.includes('roderan-and-elira-the-two-educations.md'));

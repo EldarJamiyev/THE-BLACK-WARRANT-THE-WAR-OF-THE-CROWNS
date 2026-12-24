@@ -53,7 +53,7 @@ No family member should exist only to validate Eldar. Each established character
 
 The companion scene [The Names at the Hearth](../manuscript/eldar-garamov/companion-scenes/eldar-the-names-at-the-hearth.md) dramatizes the family's present-day decision to distinguish public record from private memory. The existing [Quiet Winter Table](../manuscript/eldar-garamov/companion-scenes/eldar-the-quiet-winter-table.md) remains an ordinary family scene; its obsolete noble styles for Roderan and Elira are corrected without changing its events.
 
-The family-tree inspector now carries fuller, evidence-bounded service and legacy summaries for Roderan and Elira. Their portrait and live-parley slots remain empty because no canonical portrait or living NPC capability is supplied here. Literary profiles and journey references make both parents available as historical characters for authoring and reference without creating autonomous Day-1 NPCs.
+The family-tree inspector now carries fuller, evidence-bounded service and legacy summaries for Roderan and Elira. Their official uploaded portraits appear in the genealogy thumbnails and read-only historical dossiers; live-parley remains disabled because neither parent is a living Campaign Day 1 NPC. Literary profiles and journey references make both parents available as historical characters for authoring and reference without creating autonomous Day-1 NPCs. Maelor’s official portrait is attached to his existing historical archive dossier in the lore library; he is not inserted into the later family tree because the Maelor-to-Vane genealogy remains unproven.
 
 The optional three-stage **The Names at the Hearth** campaign arc uses the existing authored dynastic-event system and Serella's registered character identity:
 
