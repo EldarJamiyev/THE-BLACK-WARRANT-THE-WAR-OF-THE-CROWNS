@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "count": 40,
+  "songs": [
+    {
+      "title": "Celtic Music   For the King",
+      "file": "assets/songs/Celtic Music - For the King(MP3_320K).mp3",
+      "mood": "court"
+    },
+    {
+      "title": "Celtic Music   Prophecy",
+      "file": "assets/songs/Celtic Music - Prophecy(MP3_320K).mp3",
+      "mood": "court"
+    },
+    {
+      "title": "Celtic Music   Wolf Blood",
+      "file": "assets/songs/Celtic Music - Wolf Blood(MP3_320K).mp3",
+      "mood": "war"
+    },
+    {
+      "title": "Dark Magic Music    Salem s Secret",
+      "file": "assets/songs/Dark Magic Music -  Salem_s Secret(MP3_320K).mp3",
+      "mood": "title"
+    },
+    {
+      "title": "Dark Music   The Sealed Kingdom",
+      "file": "assets/songs/Dark Music - The Sealed Kingdom(MP3_320K).mp3",
+      "mood": "court"
+    },
+    {
+      "title": "Dark Vampire Music The Vampire Masquerade Waltz MusicMP3 320K",
+      "file": "assets/songs/Dark_Vampire_Music_The_Vampire_Masquerade_Waltz_MusicMP3_320K.mp3",
+      "mood": "title"
+    },
+    {
+      "title": "Fantasy Celtic Music   Spirit of the Wild",
+      "file": "assets/songs/Fantasy Celtic Music - Spirit of the Wild(MP3_320K).mp3",
+      "mood": "court"
+    },
+    {
+      "title": "Fantasy Medieval Music   Song of the North",
+      "file": "assets/songs/Fantasy Medieval Music - Song of the North(MP3_320K).mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "Fantasy Music The Realm of The Fallen King Feat SharmMP3 320K",
+      "file": "assets/songs/Fantasy_Music_The_Realm_of_The_Fallen_King_Feat_SharmMP3_320K.mp3",
+      "mood": "court"
+    },
+    {
+      "title": "Golden Brown   The Stranglers (slowed   reverb)",
+      "file": "assets/songs/Golden Brown - The Stranglers (slowed   reverb)(MP3_320K).mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "Magic Fantasy Music The Last of Her Kind Epic Emotional MP3 320K",
+      "file": "assets/songs/Magic_Fantasy_Music_The_Last_of_Her_Kind_Epic_Emotional_MP3_320K.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "Medieval Ballad   Winterwolf",
+      "file": "assets/songs/Medieval Ballad - Winterwolf(MP3_320K).mp3",
+      "mood": "war"
+    },
+    {
+      "title": "Most Epic Music Ever The Wolf And The Moon BrunuhVilleMP3 320K",
+      "file": "assets/songs/Most_Epic_Music_Ever_The_Wolf_And_The_Moon_BrunuhVilleMP3_320K.mp3",
+      "mood": "war"
+    },
+    {
+      "title": "Nordic Viking Music   Fólkvangr",
+      "file": "assets/songs/Nordic_Viking Music - Fólkvangr(MP3_320K).mp3",
+      "mood": "court"
+    },
+    {
+      "title": "Norse Viking Music Lady of the Dawn extended versionMP3 320K",
+      "file": "assets/songs/Norse_Viking_Music_Lady_of_the_Dawn_extended_versionMP3_320K.mp3",
+      "mood": "court"
+    },
+    {
+      "title": "Goëtia.   Dark Magic Music",
+      "file": "assets/songs/_Goëtia. _ Dark Magic Music(MP3_320K).mp3",
+      "mood": "title"
+    },
+    {
+      "title": "audiomachine guardians at the gate",
+      "file": "assets/songs/audiomachine-guardians-at-the-gate.mp3",
+      "mood": "war"
+    },
+    {
+      "title": "bannerlord main theme",
+      "file": "assets/songs/bannerlord-main-theme.mp3",
+      "mood": "war"
+    },
+    {
+      "title": "ck3 royal court",
+      "file": "assets/songs/ck3-royal-court.mp3",
+      "mood": "court"
+    },
+    {
+      "title": "ds3 firelink shrine",
+      "file": "assets/songs/ds3-firelink-shrine.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "ds3 gwyn lord of cinder",
+      "file": "assets/songs/ds3-gwyn-lord-of-cinder.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "ds3 main theme",
+      "file": "assets/songs/ds3-main-theme.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "got light of the seven",
+      "file": "assets/songs/got-light-of-the-seven.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "got rains of castamere",
+      "file": "assets/songs/got-rains-of-castamere.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "got the night king",
+      "file": "assets/songs/got-the-night-king.mp3",
+      "mood": "court"
+    },
+    {
+      "title": "kcd a wise ruler",
+      "file": "assets/songs/kcd-a-wise-ruler.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "kcd people of the land",
+      "file": "assets/songs/kcd-people-of-the-land.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "kcd royal counsel",
+      "file": "assets/songs/kcd-royal-counsel.mp3",
+      "mood": "court"
+    },
+    {
+      "title": "kcd sigismund army at gates",
+      "file": "assets/songs/kcd-sigismund-army-at-gates.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "kcd skalitz is dying",
+      "file": "assets/songs/kcd-skalitz-is-dying.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "max richter nature of daylight",
+      "file": "assets/songs/max-richter-nature-of-daylight.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "skyrim far horizons",
+      "file": "assets/songs/skyrim-far-horizons.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "tsfh blackheart",
+      "file": "assets/songs/tsfh-blackheart.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "tsfh victory",
+      "file": "assets/songs/tsfh-victory.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "wardruna helvegen",
+      "file": "assets/songs/wardruna-helvegen.mp3",
+      "mood": "war"
+    },
+    {
+      "title": "wardruna lyfjaberg",
+      "file": "assets/songs/wardruna-lyfjaberg.mp3",
+      "mood": "war"
+    },
+    {
+      "title": "witcher3 ard skellig",
+      "file": "assets/songs/witcher3-ard-skellig.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "witcher3 eredin wild hunt",
+      "file": "assets/songs/witcher3-eredin-wild-hunt.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "witcher3 silver for monsters",
+      "file": "assets/songs/witcher3-silver-for-monsters.mp3",
+      "mood": "campaign"
+    },
+    {
+      "title": "witcher3 yes i do",
+      "file": "assets/songs/witcher3-yes-i-do.mp3",
+      "mood": "campaign"
+    }
+  ],
+  "sfx": {
+    "crossbow-volley": "assets/audio/sfx/crossbow-volley.mp3",
+    "marching-hooves": "assets/audio/sfx/marching-hooves.mp3",
+    "parchment-unfold": "assets/audio/sfx/parchment-unfold.mp3",
+    "shieldwall-clash": "assets/audio/sfx/shieldwall-clash.mp3",
+    "war-horn": "assets/audio/sfx/war-horn.mp3",
+    "wax-seal": "assets/audio/sfx/wax-seal.mp3"
+  },
+  "ambience": {
+    "blackfen-marsh": "assets/audio/ambience/blackfen-marsh.mp3",
+    "great-hall-hearth": "assets/audio/ambience/great-hall-hearth.mp3",
+    "mountain-blizzard": "assets/audio/ambience/mountain-blizzard.mp3"
+  }
+}
