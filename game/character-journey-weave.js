@@ -252,12 +252,14 @@ const HISTORY_XXXVIII_IDS = new Set([
   'tavian_rusk','eldar_garamov','aliya_jamiyeva','serella_garamov','togrul_garamov'
 ]);
 const HISTORY_XXXVIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/38-the-accounts-that-survive.md';
-const HISTORY_XL_IDS = new Set([
+const HISTORY_XL_PEAK_SIX_IDS = new Set(['ilyan_serat','haldor_skarn','rhela_taryn','berric_kest','tavren_sarven','edran_sarven']);
+const HISTORY_XL_PEAK_SIX_DOCUMENT = 'manuscript/character-development/expanded-journeys/40-the-lives-between-oaths.md';
+const HISTORY_XL_SOVEREIGN_IDS = new Set([
   'rovan_iii','darius_varkhan','arslan_temur','yseld_avarenne','talia_ordel',
   'ysra_hald','maelin_thornhart','isolde_valemont','aurelian_ix','cedric_ashbourne',
   'valric_thornwall','elsbeth_goldmere','othmar_veyrmark','oswin_ironholt','lysa_quill'
 ]);
-const HISTORY_XL_DOCUMENT = 'manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md';
+const HISTORY_XL_SOVEREIGN_DOCUMENT = 'manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md';
 const HISTORY_ROUTES = [
   [HISTORY_XXIII_IDS, HISTORY_XXIII_DOCUMENT],
   [HISTORY_XXIV_IDS, HISTORY_XXIV_DOCUMENT],
@@ -274,7 +276,8 @@ const HISTORY_ROUTES = [
   [HISTORY_XXXIV_IDS, HISTORY_XXXIV_DOCUMENT],
   [HISTORY_XXXVII_IDS, HISTORY_XXXVII_DOCUMENT],
   [HISTORY_XXXVIII_IDS, HISTORY_XXXVIII_DOCUMENT],
-  [HISTORY_XL_IDS, HISTORY_XL_DOCUMENT]
+  [HISTORY_XL_PEAK_SIX_IDS, HISTORY_XL_PEAK_SIX_DOCUMENT],
+  [HISTORY_XL_SOVEREIGN_IDS, HISTORY_XL_SOVEREIGN_DOCUMENT]
 ];
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
@@ -282,7 +285,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     ...HISTORY_ROUTES.filter(([ids]) => ids.has(characterId)).map(([, document]) => document),
     ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
   ];
-  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XL_DOCUMENT).at(-1) || null;
+  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XL_PEAK_SIX_DOCUMENT && document !== HISTORY_XL_SOVEREIGN_DOCUMENT).at(-1) || null;
   return [characterId, Object.freeze({
     characterId,
     document: characterId === 'edran_thalen' ? 'docs/BLACKTHORNE_ACADEMY_CANON.md' : FILES[volume],
@@ -296,7 +299,8 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XXXII_IDS.has(characterId) ? [HISTORY_XXXII_DOCUMENT] : []),
       ...(HISTORY_XXXIII_IDS.has(characterId) ? [HISTORY_XXXIII_DOCUMENT] : []),
       ...(HISTORY_XXXVIII_IDS.has(characterId) ? [HISTORY_XXXVIII_DOCUMENT] : []),
-      ...(HISTORY_XL_IDS.has(characterId) ? [HISTORY_XL_DOCUMENT] : []),
+      ...(HISTORY_XL_PEAK_SIX_IDS.has(characterId) ? [HISTORY_XL_PEAK_SIX_DOCUMENT] : []),
+      ...(HISTORY_XL_SOVEREIGN_IDS.has(characterId) ? [HISTORY_XL_SOVEREIGN_DOCUMENT] : []),
       ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,

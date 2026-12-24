@@ -369,6 +369,17 @@ Chapter 19, [Toğrul Garamov — The Black Thorn](../manuscript/character-develo
 The gameplay integration also changes the tactical named-champion attachment from unconditional to presence-gated. The live Living Realm character-life record for `togrul_garamov` must place him at the player party's location and show him as available and not travelling, or a scripted scenario must explicitly set his presence. Absence removes only the name, portrait and champion modifier; the existing infantry division and total player manpower remain unchanged. Regression coverage includes present, absent, remote, travelling, recovering and scripted-override cases. The earlier 15 December aggregate figures above remain a historical snapshot, not the new chapter register total.
 
 
+## 24 December 2026 — Ensemble realism and Peak Six / wider-world gameplay integration
+
+The live population remains **139 cognitive characters** (127 canonical plus 12 regional leaders); the literary profile and journey registries contain **141 entries**, including the separate Vane Garamov and Evelyne Marcell records. The current authoritative chapter register is **27/27 completed files, 21 distinct viewpoint characters and 355,087 whitespace-delimited words**. Earlier population and chapter totals in this document are dated historical snapshots, not the current state.
+
+The six Peak Six characters now have six additional third-person-limited, pre-campaign ordinary-life scenes in Volume XL, routed to their existing dossier journeys but kept out of live NPC memory, and six distinct three-stage campaign arcs (18 authored event stages and 54 choices) covering documentary integrity, bounded delegation, household mandate, contract/muster integrity, credit for work performed and lawful fosterage.
+
+The five Volume XXXIX cross-realm chains are also registered in the live event expansion: 15 stages and 45 choices across threshold diplomacy, Compact courtesy, central-order debate, claimant document custody and protected public testimony. Together, Volume XXXIX and the Peak Six add **33 authored stages and 99 choices** through the existing event engine, NPC delta, personal-consequence, Chronicle and save/load paths. No new NPC, army, company muster, treaty, passage right, succession result, secret disclosure, resource pool or parallel quest/relationship engine is created.
+
+The six Peak Six full-length 10,001-word viewpoint manuscripts remain outstanding. Volume XL is supplementary history and must not be counted as completing them. The new [Character Realism, Causality and Ensemble Consequence Contract](./CHARACTER_REALISM_AND_ENSEMBLE_CONSEQUENCE_CONTRACT.md) consolidates the editorial and gameplay acceptance gates; automation verifies structure and state invariants, not emotional impact or literary superiority.
+
+
 ## 24 December 2026 — Sovereign and Elector story/gameplay integration
 
 Added [Volume XL — The Sovereign Debts and Seven Electoral Vows](../manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md), with fifteen viewpoint-bounded histories for the seven imperial rulers, Valedorn's incumbent Queen and all seven Electors. The new cycle emphasizes independent lives, distinct political cultures, status and obligation, material scarcity, subtext and character-specific decision boundaries. It is routed through the existing journey-weave and dossier archive pointers as author-only history.

@@ -1,0 +1,70 @@
+# Character Realism, Causality and Ensemble Consequence Contract
+
+**Status:** Authoring and gameplay quality contract; subordinate to `AGENTS.md`, `ELDAR_GARAMOV_CANON.md`, source-aware biographies and institutional charters.  
+**Scope:** Existing characters, historical figures, active NPCs, manuscripts, Story Cards, generated dialogue, authored events, dossiers and persistent campaign consequences.
+
+## 1. The character is not the job title
+
+A character's office, title, skill, combat score, faction and story-card count are context, not personality. For every principal and major supporting character, authoring should answer: who are they when nobody needs their professional service; what ordinary pleasure, private habit or harmless fixation do they protect; what small thing irritates them disproportionately; what accomplishment matters when no one is watching; which failure do they remember; who knows them better than they would prefer; what independent aim remains if the central war disappears; what do they refuse to admit; which person can disagree with them without becoming an enemy; and what evidence could genuinely change their judgment?
+
+Do not add a relative, lover, illness, crime, death, secret or formative event merely to fill a blank. Mark unknown facts as unknown; use ordinary present-day behavior where history is not established.
+
+## 2. Narrative causality: life → pressure → choice → cost → memory
+
+Every major scene or authored event must identify a canon-supported anchor and the viewpoint's actual knowledge, an immediate desire beyond simply helping or opposing Eldar, a specific obstacle, at least two defensible actions, a cost borne by a person or institution, a visible result, and a later scene or campaign state capable of remembering it.
+
+A profile seed or scene prompt is not an event. An author-only scene is not an NPC memory. A branch becomes campaign history only after the player selects it and the existing event engine records the consequence.
+
+## 3. Material scarcity and real-world hinges
+
+Use specific, local constraints rather than generic “resources are low” language. Distinguish forecast from inspected stock; order from payment; payment from physical delivery; dispatched cargo from cargo received and accepted; muster list from a dated, willing and equipped formation; repaired road from an inspected, lawful and currently passable route; medical treatment from recovery and fitness for duty; copied record from original, custody history and authenticated finding; invitation from safe-conduct, permission and physical passage; allegation from corroborated cause, lawful finding and remedy.
+
+A small discrepancy may arise from weather, delay, spoilage, copying, measurement, poor procedure or error. Do not turn the first missing mark into theft, conspiracy or treachery.
+
+## 4. Systems coupling and ripple costs
+
+When an event changes one system, identify every affected system with a credible causal link. Grain allocation can affect market prices, household meals, carrier obligations, store receipts and public confidence. Road repair can affect work schedules, safe passage, maintenance debt, toll collection and seasonal capacity. Military contracts can affect wages, equipment readiness, food, medical obligations, credit and future availability. Court and custody decisions can affect access, standing, trust, public record and witness participation. Family decisions can affect affection, resentment, obligations, household access and willingness to share information.
+
+Do not create free second-order effects. Every ripple needs a mechanism, an actor with authority and a cost or resource path. Preserve the existing event, relationship, memory, operation-ledger and save/load systems; do not introduce a parallel quest or relationship engine.
+
+## 5. Strict state and canon invariants
+
+- Eldar Garamov remains the singular absolute peak-human. His honour, intelligence, capability, courage, discipline and resolve are not weakened to manufacture drama. He remains human, not supernatural, omniscient, invulnerable or immune to time, law, terrain, injury, logistics or uncertainty.
+- The world remains strictly non-supernatural. Faith, rumour and folklore are human beliefs, not confirmed magic, ghosts, curses, prophecy or divine intervention.
+- No character knows authorial material merely because the reader has seen it. Information must travel through a witnessed event, credible courier, accessible record, direct observation or justified inference.
+- Keep the seven relationship axes distinct: trust, standing, deterrence, respect, loyalty, affection and resentment. Changes require a cause, participant-specific interpretation, memory and observable follow-through.
+- Preserve established office, jurisdiction, force total, age, chronology, kinship, route, population, resource and unresolved campaign outcome. Do not infer authority from proximity, marriage, rank or personal loyalty.
+- A character may fail, refuse, withdraw, misunderstand, be injured, lose reputation or make a costly choice when canon and simulation support it. Do not guarantee survival, victory, forgiveness or redemption.
+
+## 6. Unspoken debt and status ledger
+
+Important relationships should carry more than a numeric score. Where supported, record what each person believes is owed, what they believe they already paid, which humiliation or kindness remains unspoken, which promise is open, and who is allowed to know it. Keep each side's interpretation asymmetric. Forgiveness is neither a default branch nor a required improvement arc.
+
+The relationship system remains the existing seven-axis model. The unspoken ledger is demonstrated in authored scenes, personal consequences and memory summaries; it does not create an eighth numeric axis.
+
+## 7. Subtext, hooks and lived-in detail
+
+- Begin scenes inside a specific human problem, not with an encyclopedia introduction or generic prophecy.
+- Let dialogue reveal what a speaker notices, avoids, qualifies, corrects or refuses to say.
+- Use physical objects that matter to the action: a wet tally, a worn key cord, a chair moved for an aching joint, a meal gone cold, an unpaid receipt, a damaged strap.
+- Vary scene engines: domestic routine, professional disagreement, humour, travel, craft, private conversation, public hearing, failed plan, repair, aftermath and silence.
+- Vary syntax and rhythm by viewpoint. Do not make every character speak in clipped aphorisms or resolve scenes with the same reflective maxim.
+- Avoid repeated “report → audit → correction → lesson” structures unless that is genuinely the character's method and the scene changes it.
+
+## 8. Trope and melodrama audit
+
+Before accepting a major development, ask: Does it manufacture a villain from incomplete evidence? Does every friendship become a secret alliance, every disagreement a feud or every delay a conspiracy? Does tragedy exist only to make someone impressive? Does the protagonist solve the problem by ignoring law, evidence or cost? Does a character become omniscient because the plot needs it? Does a romance, betrayal, death, illness, prophecy or inheritance claim contradict an unresolved canon boundary? Could an ordinary explanation fit the evidence? Does the scene let a competent opponent make a legitimate argument? Is the outcome earned, or does plot armor protect a favorite character from an established cost?
+
+Remove melodrama, not consequence. A quiet refusal, delayed payment, damaged friendship, partial delivery or lawful loss may carry greater weight than another secret war.
+
+## 9. Gameplay acceptance gate
+
+An authored character arc is integrated only when it uses the existing event format; later stages require the exact branch flag selected earlier; each choice has a credible cost and existing consequence profile; NPC identity, relationship delta, participant memory, Chronicle entry and save/load behavior are testable; no effect grants a role, troop, legal right, stock, route, treaty, knowledge or outcome outside authority; later stages refer to the actual selected branch; and tests cover chain membership, choices, ordering, day gates and canon invariants.
+
+Structural tests prove wiring and state integrity, not literary excellence. Human scene review must still assess emotional impact, original voice, subtext, plausibility and lasting reader memory.
+
+## 10. Current execution priorities
+
+The six Peak Six characters now have individual three-stage gameplay arcs and a supplementary ordinary-life viewpoint cycle in Volume XL. Their six full-length 10,001-word manuscripts remain separate, outstanding editorial work; the new scenes do not masquerade as completed biographies.
+
+The five Volume XXXIX campaign arcs are wired into the existing authored event pipeline. Existing Domain-supporting arcs from Volumes XXIX–XXXVIII remain intact. Continue with scene-level consequence and gameplay review for Aveline Dorr, Halric Sorne, Dorrik Vask, Tavian Rusk, Mara Venn, Rellan Quist, Savin Merrow, Deren Kaust, Garran Holt, Mistress Elowen, Odran Voss, Torren Reed and underused household and continental counterparts. Do not add another large character wave.
