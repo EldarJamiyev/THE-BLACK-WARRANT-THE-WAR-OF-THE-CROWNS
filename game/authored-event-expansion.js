@@ -690,7 +690,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
 }
 
 function buildAuthoredEvent(seed, expansionIndex) {
-  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null, companyDeltas = null, operationDeltas = null, sovereignElectorDeltas = null] = seed.row;
+  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null, companyDeltas = null, operationDeltas = null, sovereignElectorDeltas = null, rawRequiresFlag = null] = seed.row;
   const domain = seed.domain;
   const config = DOMAIN_CONFIG[domain];
   if (!config) throw new Error(`Unknown authored event domain: ${domain}`);
@@ -707,9 +707,12 @@ function buildAuthoredEvent(seed, expansionIndex) {
   const stage = arcId ? Number(rawStage) : 0;
   const campaignStage = arcId && arcId.startsWith('war_') ? getWarCampaignStageSpec(arcId, stage) : null;
   const priorStage = arcId && stage > 1 ? chains.get(arcId)?.stages.get(stage - 1) : null;
+  if (rawRequiresFlag != null && (typeof rawRequiresFlag !== 'string' || !rawRequiresFlag.trim())) {
+    throw new Error(`Invalid external authored-event prerequisite in ${domain} at index ${seed.index}`);
+  }
   const requiresFlag = priorStage
     ? Object.freeze(priorStage.choiceLabels.map((_, choiceIndex) => choiceFlag(arcId, stage - 1, choiceIndex)))
-    : null;
+    : rawRequiresFlag ? Object.freeze([rawRequiresFlag]) : null;
   const followUpContexts = priorStage
     ? Object.freeze(priorStage.choiceLabels.map((priorChoice, choiceIndex) => Object.freeze({
       requiresFlag: choiceFlag(arcId, stage - 1, choiceIndex),
