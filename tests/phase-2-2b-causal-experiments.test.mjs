@@ -221,7 +221,7 @@ test('Phase 2.2B Gate A: Event library verified (791/2373/112), save schema v5, 
   assert.equal(DILEMMA_EVENTS.length, 791, 'Deck must contain all 791 events');
   const totalChoices = DILEMMA_EVENTS.reduce((sum, e) => sum + (e.choices?.length || 0), 0);
   assert.equal(totalChoices, 2373, 'Deck must contain all 2,373 choices');
-  assert.equal(AUTHORED_STORY_ARCS.length, 112, "Authored story arcs must include the current 95 three-stage arcs");
+  assert.equal(AUTHORED_STORY_ARCS.length, 112, "Authored story arcs must include the current 112 three-stage arcs");
   for (const arc of AUTHORED_STORY_ARCS) {
     assert.equal(arc.stages.length, 3, `Arc ${arc.id} must have 3 ordered stages`);
   }
@@ -553,7 +553,7 @@ test('Phase 2.2B Section 6: Exhaustive audit of all 112 ordered 3-stage authored
     });
   }
 
-  // Part A2: Reconcile all 100 three-stage chains (5 legacy + 112 authored = 100)
+  // Part A2: Reconcile all 117 three-stage chains (5 legacy + 112 authored = 117)
   const authoredIds = new Set(AUTHORED_STORY_ARCS.map(a => a.id));
   const legacyChains = STORY_ARC_CHAINS.filter(c => !authoredIds.has(c.id));
   assert.equal(STORY_ARC_CHAINS.length, 117, 'STORY_ARC_CHAINS must contain 5 legacy + 112 authored chains.');
