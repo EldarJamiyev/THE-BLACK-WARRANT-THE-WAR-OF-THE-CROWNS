@@ -175,3 +175,46 @@ Every scene must expose a real mechanism, not merely mention one:
 ## Completion boundary
 
 Volume XLIV supplies connective tissue between established biographies, relationship state and player-contingent campaign choices. It does not declare every proposed scene already canon, create automatic memories, or claim that a profile or route alone completes an emotional arc. Human editorial review and campaign play remain necessary.
+
+
+## Character journey routing markers — Volume XLIV
+
+**Character ID:** `eldar_garamov`
+
+**Character ID:** `halvar_garamov`
+
+**Character ID:** `aliya_jamiyeva`
+
+**Character ID:** `serella_garamov`
+
+**Character ID:** `cassian_garamov`
+
+**Character ID:** `togrul_garamov`
+
+**Character ID:** `darian_garamov`
+
+**Character ID:** `mirelle_ashcombe`
+
+**Character ID:** `rovan_iii`
+
+**Character ID:** `darius_varkhan`
+
+**Character ID:** `roderic_vael`
+
+**Character ID:** `isolde_valemont`
+
+**Character ID:** `edric_aldricson`
+
+**Character ID:** `maerwynn_solmere`
+
+**Character ID:** `odran_voss`
+
+**Character ID:** `lucien_veyne`
+
+**Character ID:** `cedric_ravenshield`
+
+**Character ID:** `aldwin_crowe`
+
+**Character ID:** `harlan_wycliffe`
+
+**Character ID:** `halric_sorne`
