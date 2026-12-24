@@ -260,6 +260,17 @@ const HISTORY_XL_SOVEREIGN_IDS = new Set([
   'valric_thornwall','elsbeth_goldmere','othmar_veyrmark','oswin_ironholt','lysa_quill'
 ]);
 const HISTORY_XL_SOVEREIGN_DOCUMENT = 'manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md';
+const HISTORY_XLI_IDS = new Set([
+  'dragomir_vukovic','gideon_marches','valric_thornwall',
+  'tumar_bek','saran_temur','arslan_temur',
+  'renna_vale','corin_avarenne','yseld_avarenne',
+  'jorin_vass','cassander_ordel','talia_ordel',
+  'hakon_strom','freya_skarsdottir','ysra_hald',
+  'rowena_briar','brennan_oakhart','maelin_thornhart',
+  'albrecht_silvermint','helena_veyrmark','othmar_veyrmark',
+  'sister_celeste_morn','arch_prelate_solon','aurelian_ix'
+]);
+const HISTORY_XLI_DOCUMENT = 'manuscript/character-development/expanded-journeys/41-the-roads-must-answer.md';
 const HISTORY_ROUTES = [
   [HISTORY_XXIII_IDS, HISTORY_XXIII_DOCUMENT],
   [HISTORY_XXIV_IDS, HISTORY_XXIV_DOCUMENT],
@@ -277,7 +288,8 @@ const HISTORY_ROUTES = [
   [HISTORY_XXXVII_IDS, HISTORY_XXXVII_DOCUMENT],
   [HISTORY_XXXVIII_IDS, HISTORY_XXXVIII_DOCUMENT],
   [HISTORY_XL_PEAK_SIX_IDS, HISTORY_XL_PEAK_SIX_DOCUMENT],
-  [HISTORY_XL_SOVEREIGN_IDS, HISTORY_XL_SOVEREIGN_DOCUMENT]
+  [HISTORY_XL_SOVEREIGN_IDS, HISTORY_XL_SOVEREIGN_DOCUMENT],
+  [HISTORY_XLI_IDS, HISTORY_XLI_DOCUMENT]
 ];
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
@@ -301,6 +313,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XXXVIII_IDS.has(characterId) ? [HISTORY_XXXVIII_DOCUMENT] : []),
       ...(HISTORY_XL_PEAK_SIX_IDS.has(characterId) ? [HISTORY_XL_PEAK_SIX_DOCUMENT] : []),
       ...(HISTORY_XL_SOVEREIGN_IDS.has(characterId) ? [HISTORY_XL_SOVEREIGN_DOCUMENT] : []),
+      ...(HISTORY_XLI_IDS.has(characterId) ? [HISTORY_XLI_DOCUMENT] : []),
       ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
