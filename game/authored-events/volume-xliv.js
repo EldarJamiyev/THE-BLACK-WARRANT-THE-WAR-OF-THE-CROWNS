@@ -665,6 +665,6 @@ const powerGroups = [
     ]
   }
 ];
-const makeSeeds = groups => groups.flatMap(group => group.stages.map((stage,index) => [stage.title,stage.summary,group.npc,group.loc,3,stage.choices,group.chain,group.arc,index+1,[77,93,109][index]]));
+const makeSeeds = groups => groups.flatMap(group => group.stages.map((stage,index) => [stage.title,stage.summary,group.npc,group.loc,3,stage.choices,group.chain,group.arc,index+1,[77,93,109][index],null,null,null,[{},{},{}],'record_only']));
 export const VOLUME_XLIV_SOVEREIGN_ELECTOR_EVENT_SEEDS = Object.freeze(makeSeeds(sovereignGroups));
 export const VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS = Object.freeze(Object.fromEntries(['dynastic','military','political','economic','diplomatic'].map(domain => [domain,Object.freeze(makeSeeds(powerGroups.filter(group => group.domain === domain)))])));
