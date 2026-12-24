@@ -261,7 +261,7 @@ const HISTORY_XL_SOVEREIGN_IDS = new Set([
 ]);
 const HISTORY_XL_SOVEREIGN_DOCUMENT = 'manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md';
 const HISTORY_XLI_IDS = new Set([
-  'dragomir_vukovic','gideon_marches','valric_thornwall',
+  'dragomir_vukovic','gideon_marches','sorin_blackwater',
   'tumar_bek','saran_temur','arslan_temur',
   'renna_vale','corin_avarenne','yseld_avarenne',
   'jorin_vass','cassander_ordel','talia_ordel',
