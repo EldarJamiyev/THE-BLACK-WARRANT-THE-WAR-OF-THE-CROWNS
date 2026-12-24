@@ -1061,9 +1061,9 @@ A ruler's decision should reflect their own goals, information, resources, oblig
 
 ## Events and consequences
 
-The authored **Royal Court & Frontier Dilemma Engine** contains **503 distinct canon-grounded dilemmas**: the original 28 campaign cards plus 475 additional authored events across political, military, economic, diplomatic, social, dynastic, and personal domains. The expansion adds **1,425 choice paths** and **17 new three-stage story arcs**, while retaining the four existing authored arcs.
+The authored **Royal Court & Frontier Dilemma Engine** contains **725 canon-grounded events**: the 31-event foundation plus 694 authored expansions across political, military, economic, diplomatic, social, dynastic, personal and sovereign domains. Each event has three choices, for **2,175 choice paths**. The authored expansion contains **90 three-stage story arcs (270 stages)**; with five legacy chains, the campaign recognizes 95 three-stage chains.
 
-The authored deck is selected through the existing deterministic campaign-day and story-flag path. Follow-up stages require a branch chosen in the preceding stage, and their summaries reflect that recorded decision. Every new choice carries supported simulation effects, a chronicle entry, a directed NPC relationship change, and a persistent personal-consequence record routed through the existing NPC memory system.
+The authored deck is selected through the existing deterministic campaign-day and story-flag path. Follow-up stages require the exact branch chosen in the preceding stage, and later summaries reflect that recorded decision. Each choice uses the existing consequence pathway for world-state, relationship, personal memory, Chronicle and save/load persistence. The ten Volume XLI regional polity arcs connect local mandates and material constraints across all seven living empires and the Marcher League, Veyrmark and Lumenhold without creating parallel quest or relationship systems.
 
 The separate condition-driven procedural event ecosystem remains intact and continues to generate recurring campaign developments after one-off authored cards are exhausted. The authored library expands that system rather than replacing it.
 

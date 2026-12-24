@@ -20,21 +20,21 @@ import {
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
   political: 115,
   military: 112,
-  economic: 106,
-  diplomatic: 69,
-  social: 78,
+  economic: 115,
+  diplomatic: 78,
+  social: 90,
   dynastic: 56,
   personal: 83,
   sovereign: 45
 });
 
-test('authored expansion contains 664 new entries and the complete 695-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 664);
-  assert.equal(DILEMMA_EVENTS.length, 695);
+test('authored expansion contains 694 new entries and the complete 725-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 694);
+  assert.equal(DILEMMA_EVENTS.length, 725);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 664);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 80);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 240);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 694);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 90);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 270);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -72,9 +72,9 @@ test('every authored event has three meaningful options and real NPC consequence
 });
 
 test('every authored arc has three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 80);
-  assert.equal(STORY_ARC_CHAINS.length, 85);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 85);
+  assert.equal(AUTHORED_STORY_ARCS.length, 90);
+  assert.equal(STORY_ARC_CHAINS.length, 95);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 95);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -293,7 +293,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 664 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 694 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
@@ -321,7 +321,7 @@ test('all 664 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 695, 'consequence profiles must not change the 695-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 725, 'consequence profiles must not change the 725-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
@@ -535,4 +535,56 @@ test('the six Peak Six personal-life arcs are live, branch-dependent and authori
     assert.equal(stages[1].requiresFlag.length, 3);
     assert.equal(stages[2].requiresFlag.length, 3);
   }
+});
+
+
+test('Volume XLI regional polity arcs are live, branch-specific and preserve local authority', () => {
+  const expected = {
+    marcher_mandate_and_riverwatch: ['dragomir_vukovic','sorin_blackwater','gideon_marches'],
+    steppe_cistern_and_remount_share: ['tumar_bek','saran_temur','arslan_temur'],
+    avarran_passchain_maintenance: ['renna_vale','corin_avarenne','yseld_avarenne'],
+    ordel_gauge_and_cargo_receipts: ['jorin_vass','cassander_ordel','talia_ordel'],
+    skeld_harbour_readiness: ['freya_skarsdottir','hakon_strom','ysra_hald'],
+    thornwald_guest_right_and_charcoal: ['rowena_briar','brennan_oakhart','maelin_thornhart'],
+    veyrmark_neutral_credit_and_safeconduct: ['albrecht_silvermint','helena_veyrmark','othmar_veyrmark'],
+    lumenhold_sanctuary_and_winter_almonry: ['sister_celeste_morn','arch_prelate_solon','aurelian_ix'],
+    garam_winter_watch_and_provisioning: ['torvan_keld','hadran_keld','rovan_iii'],
+    ashen_provincial_receipts_and_road_repair: ['zahra_khalid','nadir_varkhan','darius_varkhan']
+  };
+  for (const [id, participants] of Object.entries(expected)) {
+    const chain = AUTHORED_STORY_ARCS.find(item => item.id === id);
+    assert.ok(chain, 'missing regional polity arc: ' + id);
+    assert.equal(chain.stages.length, 3);
+    const stages = chain.stages.map(eventId => AUTHORED_EVENT_EXPANSION.find(event => event.id === eventId));
+    assert.deepEqual(stages.map(event => event.stage), [1,2,3]);
+    assert.deepEqual(stages.map(event => event.choices[0].effects.npcDelta.id), participants);
+    assert.ok(stages.every(event => event.choices.length === 3));
+    assert.ok(stages.every(event => event.minDay >= 249));
+    assert.ok(stages.every(event => event.choices.every(choice => {
+      const effects = choice.effects;
+      return effects.personalConsequence?.participants?.length === 1
+        && effects.chronicle
+        && effects.authoredOutcome?.settlementId
+        && effects.settlementDelta?.id === effects.authoredOutcome.settlementId
+        && effects.polityDelta?.id === effects.authoredOutcome.polityId
+        && effects.institutionDelta?.settlementId === effects.authoredOutcome.settlementId;
+    })), id + ' must use the existing persistent consequence pipeline');
+    assert.ok(stages[1].requiresFlag.length === 3 && stages[2].requiresFlag.length === 3);
+  }
+
+  const sim = new GameSimulation({ seed: 20261224 });
+  const first = AUTHORED_EVENT_EXPANSION.find(event => event.chainId === 'marcher_mandate_and_riverwatch' && event.stage === 1);
+  const selected = first.choices[1];
+  sim.state.politics.activeDilemma = first;
+  sim.state.politics.resolvedEventIds = sim.state.politics.resolvedEventIds.filter(id => id !== first.id);
+  const resolved = sim.enqueueCommand({ type: 'RESOLVE_DILEMMA', eventId: first.id, choiceId: selected.id });
+  assert.equal(resolved.ok, true);
+  assert.equal(sim.state.politics.storyFlags[selected.setsFlag], true);
+  const snapshot = sim.exportSnapshot();
+  const restored = new GameSimulation({ seed: 20261224 });
+  restored.importSnapshot(snapshot);
+  const second = AUTHORED_EVENT_EXPANSION.find(event => event.chainId === 'marcher_mandate_and_riverwatch' && event.stage === 2);
+  const contextual = resolveDynamicDilemmaEvent(second, restored.state);
+  assert.ok(contextual.summary.includes(selected.label));
+  assert.ok(restored.state.politics.authoredEventOutcomes?.marcher_mandate_and_riverwatch?.['1']);
 });
