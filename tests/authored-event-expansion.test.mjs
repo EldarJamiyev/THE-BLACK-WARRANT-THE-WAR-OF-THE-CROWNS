@@ -18,23 +18,23 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 118,
-  military: 115,
-  economic: 118,
-  diplomatic: 81,
+  political: 121,
+  military: 118,
+  economic: 121,
+  diplomatic: 84,
   social: 90,
-  dynastic: 59,
+  dynastic: 62,
   personal: 83,
-  sovereign: 45
+  sovereign: 81
 });
 
-test('authored expansion contains 709 new entries and the complete 740-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 709);
-  assert.equal(DILEMMA_EVENTS.length, 740);
+test('authored expansion contains 760 new entries and the complete 791-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 760);
+  assert.equal(DILEMMA_EVENTS.length, 791);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 709);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 95);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 285);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 760);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 112);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 336);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -293,7 +293,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 709 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 760 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
@@ -321,7 +321,7 @@ test('all 709 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 740, 'consequence profiles must not change the 740-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 791, 'consequence profiles must not change the 791-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
