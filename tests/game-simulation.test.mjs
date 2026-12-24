@@ -1936,7 +1936,7 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
   assert.equal(bb.totalSworn, 997, 'The sworn roll must not refill without an Academy induction');
   assert.equal(bb.replacementProgressDays, 13, 'The legacy counter now records open-vacancy duration only');
 
-  // 4) 70 Multi-Part Branching Story Chains (5 legacy + 80 authored arcs)
+  // 4) 109 Multi-Part Branching Story Chains (5 legacy + 104 authored arcs)
   const originalArcIds = new Set(['crimson_letter_conclave', 'shadow_cipher', 'seven_seals_inquiry', 'blackfen_winter_granary']);
   assert.equal(STORY_ARC_CHAINS.length, 109);
   assert.equal(STORY_ARC_CHAINS.filter(chain => originalArcIds.has(chain.id)).length, 4);
