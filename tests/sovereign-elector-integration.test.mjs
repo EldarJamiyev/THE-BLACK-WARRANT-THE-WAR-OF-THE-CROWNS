@@ -235,7 +235,7 @@ test('the shared weight remains two evidence-limited sovereign records with no a
   assert.match(rovan.summary, /foreign-looking impression into proof/i);
   assert.match(darius.summary, /no northern complaint/i);
   assert.match(rovan.summary, /neither the mark nor the readings establish fraud/i);
-  assert.match(darius.summary, /does not establish its present calibration or authority/i);
+  assert.match(darius.summary, /(?:does|do) not establish its present calibration or authority/i);
 
   for (const [event, characterId, counterIndex] of [[rovan,'rovan_iii',2],[darius,'darius_varkhan',2]]) {
     const sim = new GameSimulation({ seed: 20261224 });
