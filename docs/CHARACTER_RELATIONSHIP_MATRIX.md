@@ -427,3 +427,29 @@ The Five Measures remain roles with differentiated institutional incentives, not
 | Lysa Quill ↔ the Chartered Cities / Edwyn Marr | Civic representation must retain dissent and show who pays; evidentiary procedure can protect or delay a petition. | The original tally, corrected record, ward mandate and reasoned review. No automatic municipal unanimity or Electoral commitment. |
 
 **State rule:** These histories establish authorial context only. They do not alter initial trust, standing, deterrence, respect, loyalty, affection or resentment. Campaign changes remain directed, witnessed, participant-specific and evidence-gated; the event ledger records the player's choice but does not infer the private thoughts of absent characters.
+
+## Volume XLII — Directed relationship and unspoken-debt boundaries
+
+Volume XLII uses the existing relationship model without adding numeric edges or a new axis. The behavioural seven (honour, ambition, cynicism, paranoia, mercy, greed and constitutional/Compact loyalty) describe how a person approaches pressure; the directed relationship seven (trust, standing, deterrence, respect, loyalty, affection and resentment) describe a relationship between two named participants. They must not be merged.
+
+| Character | Asymmetric debt / status pressure to dramatize | Relationship boundary |
+|---|---|---|
+| Arslan Temur | Distant households believe maintenance labour purchased a fair hearing; Tumar Bek believes delay is charged to remount readiness. | Preserve the established Arslan–Tumar–Saran political/working relationships; no clan allegiance score inferred from a queue. |
+| Yseld Avarenne | Pass crews need an inspected route; local toll authority fears strategic necessity becoming jurisdictional transfer. | Keep Renna Vale, Davin Cragborn and Corin Avarenne in their recorded roles; no new marriage or vassal tie. |
+| Talia Ordel | Convoy operators need a timely receipt; downstream users believe water access has already been taken from them. | Cassander Ordel remains an independent brother/adviser; no automatic agreement or inherited river authority. |
+| Ysra Hald | Captains owe a truthful sailing report; merchants expect a usable tide schedule; crews need safe serviceability. | Preserve Ysra–Eira and existing Skeld command boundaries; no new fleet command or secret mutiny. |
+| Maelin Thornhart | Guests believe shelter is owed; the keeper bears the cost of finite fuel, beds and staff. | Keep Guest Right and clan consent distinct; no automatic feud, romance or betrayal. |
+| Aurelian IX | A petitioner may be owed sanctuary while no claimant is owed Church recognition. | Preserve Church independence and existing Aurelian/Church authority; no supernatural bond. |
+| Cedric Ashbourne | The Western Houses expect representation; the court expects a timely commitment; villages expect consultation. | Do not confuse Cedric Ashbourne with Cedric Ravenshield; no assumed mandate or force command. |
+| Valric Thornwall | A driver believes a safe road is owed; a patrol believes it owes accurate reporting, not an impossible guarantee. | Local complaints do not create a new village-wide relationship or mandate. |
+| Elsbeth Goldmere | Tenants expect access; merchants expect receipt clarity; storekeepers are accountable for actual stock. | The granary is not a ballot instrument; no grain-for-vote relationship. |
+| Othmar of Veyrmark | Traders need safe-conduct; the bank needs clear collateral; an envoy expects rank to shorten negotiation. | Preserve neutral-state authority and existing council/consort roles; no alliance from a draft. |
+| Oswin Ironholt | Workers need a safe schedule; buyers expect accepted delivery; the foundry owes truthful output. | Keep Varek Ironlung in the established professional role; no unrecorded guild authority. |
+| Lysa Quill | Wards expect a real mandate; guilds expect a timely rule; clerks need stable provenance. | Nera's private recollection is not public consent; do not invent additional family facts. |
+| Edric Aldricson | A son may long for paternal recognition while the court owes a fair evidentiary process. | Preserve Edric's independent judgement, Elenora's protection and Isolde's incumbent authority; no predetermined claimant outcome. |
+| Hadran Keld | Officers expect usable orders; quartermasters need accurate returns; households bear winter levies. | Preserve the 29,000 army total and established command hierarchy; no invented extra command. |
+| Seraphine Varkhan | An excluded guest may believe an introduction was owed; a steward needs an authorized instruction; a recommendation is not an appointment. | Preserve Darius/Nadir family boundaries and the distinction from Black Banner command. |
+| Nadir Varkhan | Treasury expects discipline; a foreman expects a workable schedule; a district bears displaced labour. | Preserve heir status; no automatic treasury, army or appointment authority. |
+| Zahra al-Khalid | The Emperor expects a usable instrument; the heir expects failure cost; the envoy expects respect; offices need enforceable duties. | Preserve Zahra's chancery remit; no alliance, passage right or vote from a draft. |
+
+These entries are authoring lenses, not new directed relationship records. Only a witnessed player-contingent event may apply an existing relationship delta. Each participant's interpretation remains asymmetric; forgiveness, reconciliation and improved scores are never guaranteed.

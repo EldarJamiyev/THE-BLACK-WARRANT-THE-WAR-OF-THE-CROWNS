@@ -17,6 +17,7 @@ import {
   ASH_VOICE_PUBLIC_RECORD_SEEDS
 } from './authored-events/garamov-domain-crossroads.js';
 import { SOVEREIGN_ELECTOR_EVENT_SEEDS } from './authored-events/sovereign-elector.js';
+import { POWER_FIGURE_EVENT_SEEDS } from './authored-events/power-figures.js';
 import { SOVEREIGN_ELECTOR_TRACKS } from './sovereign-elector-ledger.js';
 import { GARAMOV_FOUR_SOCIAL_EVENT_SEEDS, GARAMOV_FOUR_POLITICAL_EVENT_SEEDS, GARAMOV_FOUR_ECONOMIC_EVENT_SEEDS, GARAMOV_FOUR_MILITARY_EVENT_SEEDS } from './authored-events/garamov-four.js';
 import {
@@ -536,12 +537,12 @@ const INTEGRATED_GARAMOV_DOMAIN_SEEDS = Object.freeze({
 });
 
 const DOMAIN_SEEDS = Object.freeze([
-  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.political, ...CENTRAL_ORDER_WITHOUT_ANNEXATION_SEEDS, ...VALEDORN_CUSTODY_BEFORE_RECOGNITION_SEEDS]],
-  ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FIELD_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.military]],
-  ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_INDUSTRY_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.economic, ...REGIONAL_POLITY_EVENT_SEEDS.avarran, ...REGIONAL_POLITY_EVENT_SEEDS.ordel, ...REGIONAL_POLITY_EVENT_SEEDS.ashen]],
-  ['diplomatic', [...DIPLOMATIC_EVENT_SEEDS, ...GARAMOV_THRESHOLD_DIPLOMATIC_SEEDS, ...NORTHERN_COMPACT_COURTESY_SEEDS, ...REGIONAL_POLITY_EVENT_SEEDS.marcher, ...REGIONAL_POLITY_EVENT_SEEDS.skeld, ...REGIONAL_POLITY_EVENT_SEEDS.veyrmark]],
+  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.political, ...CENTRAL_ORDER_WITHOUT_ANNEXATION_SEEDS, ...VALEDORN_CUSTODY_BEFORE_RECOGNITION_SEEDS, ...POWER_FIGURE_EVENT_SEEDS.political]],
+  ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FIELD_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.military, ...POWER_FIGURE_EVENT_SEEDS.military]],
+  ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_INDUSTRY_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.economic, ...REGIONAL_POLITY_EVENT_SEEDS.avarran, ...REGIONAL_POLITY_EVENT_SEEDS.ordel, ...REGIONAL_POLITY_EVENT_SEEDS.ashen, ...POWER_FIGURE_EVENT_SEEDS.economic]],
+  ['diplomatic', [...DIPLOMATIC_EVENT_SEEDS, ...GARAMOV_THRESHOLD_DIPLOMATIC_SEEDS, ...NORTHERN_COMPACT_COURTESY_SEEDS, ...REGIONAL_POLITY_EVENT_SEEDS.marcher, ...REGIONAL_POLITY_EVENT_SEEDS.skeld, ...REGIONAL_POLITY_EVENT_SEEDS.veyrmark, ...POWER_FIGURE_EVENT_SEEDS.diplomatic]],
   ['social', [...SOCIAL_EVENT_SEEDS, ...GARAMOV_CIVIC_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.social, ...ASH_VOICE_PUBLIC_RECORD_SEEDS, ...REGIONAL_POLITY_EVENT_SEEDS.steppe, ...REGIONAL_POLITY_EVENT_SEEDS.thornwald, ...REGIONAL_POLITY_EVENT_SEEDS.lumenhold, ...REGIONAL_POLITY_EVENT_SEEDS.garam]],
-  ['dynastic', [...DYNASTIC_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.dynastic]],
+  ['dynastic', [...DYNASTIC_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.dynastic, ...POWER_FIGURE_EVENT_SEEDS.dynastic]],
   ['personal', [...PERSONAL_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.personal, ...PEAK_SIX_LIFE_EVENT_SEEDS]],
   ['sovereign', SOVEREIGN_ELECTOR_WITH_DELTAS]
 ]);
@@ -549,6 +550,12 @@ const DOMAIN_SEEDS = Object.freeze([
 const flatSeeds = DOMAIN_SEEDS.flatMap(([domain, seeds]) =>
   seeds.map((row, index) => ({ domain, row, index }))
 );
+
+// Keep every pre-existing default day gate stable when new authored seeds are appended.
+const INSERTED_POWER_EVENTS_BEFORE_DOMAIN = Object.freeze({
+  political:0, military:3, economic:6, diplomatic:9,
+  social:12, dynastic:12, personal:15, sovereign:15
+});
 
 function eventIdFor(domain, index) {
   return `evt_authored_${domain}_${String(index + 1).padStart(3, '0')}`;
@@ -690,7 +697,8 @@ function buildAuthoredEvent(seed, expansionIndex) {
     throw new Error(`Malformed authored event seed in ${domain} at index ${seed.index}`);
   }
   const scale = Math.max(1, Math.min(5, Number(rawScale) || 1));
-  const minDay = rawMinDay == null ? 29 + expansionIndex * 2 : Number(rawMinDay);
+  const stableExpansionIndex = expansionIndex - (INSERTED_POWER_EVENTS_BEFORE_DOMAIN[domain] || 0);
+  const minDay = rawMinDay == null ? 29 + stableExpansionIndex * 2 : Number(rawMinDay);
   if (!Number.isInteger(minDay) || minDay < 29) {
     throw new Error(`Invalid authored event minimum day in ${domain} at index ${seed.index}: ${rawMinDay}`);
   }

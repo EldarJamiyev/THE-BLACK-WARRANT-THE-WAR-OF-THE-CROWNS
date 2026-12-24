@@ -18,23 +18,23 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 115,
-  military: 112,
-  economic: 115,
-  diplomatic: 78,
+  political: 118,
+  military: 115,
+  economic: 118,
+  diplomatic: 81,
   social: 90,
-  dynastic: 56,
+  dynastic: 59,
   personal: 83,
   sovereign: 45
 });
 
 test('authored expansion contains 694 new entries and the complete 725-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 694);
-  assert.equal(DILEMMA_EVENTS.length, 725);
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 709);
+  assert.equal(DILEMMA_EVENTS.length, 740);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 694);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 90);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 270);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 709);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 95);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 285);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -72,9 +72,9 @@ test('every authored event has three meaningful options and real NPC consequence
 });
 
 test('every authored arc has three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 90);
-  assert.equal(STORY_ARC_CHAINS.length, 95);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 95);
+  assert.equal(AUTHORED_STORY_ARCS.length, 95);
+  assert.equal(STORY_ARC_CHAINS.length, 100);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 100);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -321,7 +321,7 @@ test('all 694 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 725, 'consequence profiles must not change the 725-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 740, 'consequence profiles must not change the 725-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
@@ -587,4 +587,43 @@ test('Volume XLI regional polity arcs are live, branch-specific and preserve loc
   const contextual = resolveDynamicDilemmaEvent(second, restored.state);
   assert.ok(contextual.summary.includes(selected.label));
   assert.ok(restored.state.politics.authoredEventOutcomes?.marcher_mandate_and_riverwatch?.['1']);
+});
+
+
+test('five additional power figures receive distinct three-stage, branch-gated campaigns without political authority', () => {
+  const expected = [
+    ['edric_aldricson_the_name_beneath_the_claim','edric_aldricson','dynastic'],
+    ['hadran_keld_the_winter_population','hadran_keld','military'],
+    ['seraphine_varkhan_the_second_court','seraphine_varkhan','political'],
+    ['nadir_varkhan_the_human_column','nadir_varkhan','economic'],
+    ['zahra_khalid_the_treaty_that_holds','zahra_khalid','diplomatic']
+  ];
+  for (const [arcId, characterId, domain] of expected) {
+    const arc = AUTHORED_STORY_ARCS.find(item => item.id === arcId);
+    assert.ok(arc, 'missing power-figure arc: ' + arcId);
+    assert.equal(arc.stages.length, 3);
+    const stages = arc.stages.map(id => DILEMMA_EVENTS.find(event => event.id === id));
+    assert.ok(stages.every(Boolean));
+    assert.deepEqual(stages.map(event => event.stage), [1,2,3]);
+    assert.ok(stages.every(event => event.authoredDomain === domain));
+    assert.deepEqual(stages.map(event => event.minDay), [73,89,105]);
+    for (const event of stages) {
+      assert.equal(event.choices.length, 3);
+      for (const choice of event.choices) {
+        assert.equal(choice.effects.npcDelta?.id, characterId);
+        assert.equal(choice.effects.personalConsequence?.participants?.[0]?.npcId, characterId);
+        assert.equal(choice.effects.sovereignElectorDelta, undefined);
+        assert.equal(choice.effects.warCampaignAction, undefined);
+        assert.equal(choice.effects.domainOperationDelta, undefined);
+        assert.equal(choice.effects.independentCompanyDelta, undefined);
+      }
+    }
+    assert.equal(stages[0].requiresFlag, null);
+    assert.equal(stages[1].requiresFlag.length, 3);
+    assert.equal(stages[2].requiresFlag.length, 3);
+    const firstFlags = new Set(stages[0].choices.map(choice => choice.setsFlag));
+    const secondFlags = new Set(stages[1].choices.map(choice => choice.setsFlag));
+    assert.ok(stages[1].requiresFlag.every(flag => firstFlags.has(flag)));
+    assert.ok(stages[2].requiresFlag.every(flag => secondFlags.has(flag)));
+  }
 });
