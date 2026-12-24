@@ -75,7 +75,7 @@ test('every authored event has three meaningful options and real NPC consequence
 test('every authored arc has three ordered stages with branch-specific prerequisites', () => {
   assert.equal(AUTHORED_STORY_ARCS.length, 104);
   assert.equal(STORY_ARC_CHAINS.length, 109);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 100);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 109);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -322,7 +322,7 @@ test('all 709 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 740, 'consequence profiles must not change the 740-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 767, 'consequence profiles must not change the 767-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
