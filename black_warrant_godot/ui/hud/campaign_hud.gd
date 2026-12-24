@@ -45,15 +45,12 @@ func _build_top_bar() -> void:
 	crest_box.add_theme_constant_override("separation", 10)
 	h.add_child(crest_box)
 
-	var crest_panel := PanelContainer.new()
-	crest_panel.add_theme_stylebox_override("panel", UITokens.make_button_style(UITokens.BLACK_IRON, UITokens.BRASS, 2))
-	crest_panel.custom_minimum_size = Vector2(44, 46)
 	var crest_ic := TextureRect.new()
-	crest_ic.texture = UITokens.icon("war_table")
+	crest_ic.texture = UITokens.icon("garamov_crest")
+	crest_ic.custom_minimum_size = Vector2(40, 44)
 	crest_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	crest_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	crest_panel.add_child(crest_ic)
-	crest_box.add_child(crest_panel)
+	crest_box.add_child(crest_ic)
 
 	var house_vb := VBoxContainer.new()
 	house_vb.alignment = BoxContainer.ALIGNMENT_CENTER

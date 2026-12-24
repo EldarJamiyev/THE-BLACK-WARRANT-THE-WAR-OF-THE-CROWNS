@@ -116,6 +116,27 @@ static func build_global_theme() -> Theme:
 	th.set_stylebox("focus", "LineEdit", make_button_style(BLACK_IRON, BRASS_BRIGHT, 2))
 	th.set_color("font_color", "LineEdit", IVORY)
 	th.set_color("font_placeholder_color", "LineEdit", IVORY_MUTED)
+
+	# Hammered-Brass HSlider Styling matching settings.jpeg
+	var sl_bg := StyleBoxFlat.new()
+	sl_bg.bg_color = Color(0.11, 0.12, 0.14, 1.0)
+	sl_bg.border_color = BRASS_MUTED
+	sl_bg.set_border_width_all(1)
+	sl_bg.set_corner_radius_all(4)
+	sl_bg.content_margin_top = 4
+	sl_bg.content_margin_bottom = 4
+	var sl_fill := StyleBoxFlat.new()
+	sl_fill.bg_color = BRASS
+	sl_fill.border_color = BRASS_BRIGHT
+	sl_fill.set_border_width_all(1)
+	sl_fill.set_corner_radius_all(4)
+	th.set_stylebox("slider", "HSlider", sl_bg)
+	th.set_stylebox("grabber_area", "HSlider", sl_fill)
+	th.set_stylebox("grabber_area_highlight", "HSlider", sl_fill)
+	var knob_tex: Texture2D = icon("slider_knob")
+	if knob_tex != null:
+		th.set_icon("grabber", "HSlider", knob_tex)
+		th.set_icon("grabber_highlight", "HSlider", knob_tex)
 	return th
 
 static func make_oak_bar_style(border_bottom_only: bool = false) -> StyleBoxFlat:
@@ -188,6 +209,62 @@ static func make_brass_primary_style() -> StyleBoxFlat:
 	sb.content_margin_top = 10
 	sb.content_margin_bottom = 10
 	return sb
+
+static func make_walnut_header_style() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.176, 0.125, 0.086, 0.99) # Rich Walnut Oak Header matching settings/domain/court plates
+	sb.border_color = BRASS
+	sb.border_width_bottom = 2
+	sb.content_margin_left = 20
+	sb.content_margin_right = 20
+	sb.content_margin_top = 12
+	sb.content_margin_bottom = 12
+	return sb
+
+static func make_slate_card_style() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.102, 0.122, 0.145, 0.96) # Deep Charcoal-Slate Control Card
+	sb.border_color = BRASS_MUTED
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(4)
+	sb.content_margin_left = 16
+	sb.content_margin_right = 16
+	sb.content_margin_top = 12
+	sb.content_margin_bottom = 12
+	return sb
+
+static func make_crimson_ribbon_style() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.455, 0.149, 0.165, 0.98)
+	sb.border_color = BRASS
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(2)
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 6
+	return sb
+
+static func make_brass_progress_bar(pct: float) -> ProgressBar:
+	var pb := ProgressBar.new()
+	pb.show_percentage = false
+	pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pb.custom_minimum_size = Vector2(140, 10)
+	pb.max_value = 100.0
+	pb.value = pct
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.28, 0.24, 0.18, 0.85)
+	bg.border_color = Color(0.54, 0.44, 0.28, 0.85)
+	bg.set_border_width_all(1)
+	bg.set_corner_radius_all(4)
+	var fg := StyleBoxFlat.new()
+	fg.bg_color = BRASS_BRIGHT
+	fg.border_color = Color(0.95, 0.87, 0.66, 0.9)
+	fg.set_border_width_all(1)
+	fg.set_corner_radius_all(4)
+	pb.add_theme_stylebox_override("background", bg)
+	pb.add_theme_stylebox_override("fill", fg)
+	return pb
 
 static func make_button_style(bg: Color, border: Color, bw: int = 1) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()

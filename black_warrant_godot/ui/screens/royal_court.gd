@@ -1,7 +1,10 @@
 class_name RoyalCourtScreen
 extends HBoxContainer
-## RoyalCourtScreen — Aristocratic 3-Column Sovereign Court & Candlelit Parley
-## Left: Searchable Portrait-Thumbnail Roster | Center: 3:4 Framed Portrait & Heraldry | Right: Stats & Vellum Parley.
+## RoyalCourtScreen — Aristocratic 3-Column Sovereign Court matching dossiers.jpeg:
+## Left: Wax-Crimson Active Roster Cards | Center: 3:4 Portrait + Eagle Crest + 2-Page Book Dossier CTA
+## Right: Watermarked Aged Vellum Standing & Candlelit Parley Chamber.
+
+signal dossier_book_requested(character: Dictionary)
 
 var _search: LineEdit
 var _list_vb: VBoxContainer
@@ -9,13 +12,11 @@ var _portrait_rect: TextureRect
 var _lbl_name: Label
 var _lbl_title: Label
 var _lbl_polity: Label
-var _lbl_bio_toggle_btn: Button
-var _lbl_bio: Label
 var _stats_hb: HBoxContainer
 var _parley_log: RichTextLabel
 var _parley_input: LineEdit
 var _active_char: Dictionary = {}
-var _bio_expanded: bool = false
+var _row_buttons: Dictionary = {}
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -27,14 +28,14 @@ func _ready() -> void:
 		select_character(Vault.characters[0] as Dictionary)
 
 func _build_columns() -> void:
-	# 1. Left Column (276px): Search + Portrait-Thumbnail Character Roster
+	# 1. Left Column (282px): Search + Framed Portrait-Thumbnail Cards
 	var col_l := VBoxContainer.new()
-	col_l.custom_minimum_size = Vector2(276, 0)
+	col_l.custom_minimum_size = Vector2(282, 0)
 	col_l.add_theme_constant_override("separation", 8)
 	add_child(col_l)
 
 	_search = LineEdit.new()
-	_search.placeholder_text = "Search 127 persons (Eldar, Aliya, Vane...)"
+	_search.placeholder_text = "Search 127 persons..."
 	_search.text_changed.connect(_populate_list)
 	col_l.add_child(_search)
 
@@ -44,17 +45,17 @@ func _build_columns() -> void:
 
 	_list_vb = VBoxContainer.new()
 	_list_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list_vb.add_theme_constant_override("separation", 5)
+	_list_vb.add_theme_constant_override("separation", 6)
 	scroll.add_child(_list_vb)
 
-	# 2. Center Column (316px): Large 3:4 Brass-Framed Portrait + Cinzel Title + Collapsible Bio
+	# 2. Center Column (316px): Ornate 3:4 Portrait + Cinzel Title + Dossier Book Button + Eagle Crest
 	var col_c := VBoxContainer.new()
 	col_c.custom_minimum_size = Vector2(316, 0)
 	col_c.add_theme_constant_override("separation", 10)
 	add_child(col_c)
 
 	var p_frame := PanelContainer.new()
-	p_frame.custom_minimum_size = Vector2(316, 396)
+	p_frame.custom_minimum_size = Vector2(316, 392)
 	p_frame.add_theme_stylebox_override("panel", UITokens.make_button_style(UITokens.BLACK_IRON, UITokens.BRASS, 2))
 	col_c.add_child(p_frame)
 
@@ -79,31 +80,53 @@ func _build_columns() -> void:
 	UITokens.style_ui_label(_lbl_polity, 11, UITokens.BRASS)
 	col_c.add_child(_lbl_polity)
 
-	_lbl_bio_toggle_btn = Button.new()
-	_lbl_bio_toggle_btn.text = "Read Dossier Summary"
-	_lbl_bio_toggle_btn.pressed.connect(func() -> void:
-		_bio_expanded = not _bio_expanded
-		_lbl_bio.visible = _bio_expanded
-		_lbl_bio_toggle_btn.text = "Hide Dossier Summary" if _bio_expanded else "Read Dossier Summary"
+	var btn_dossier := Button.new()
+	btn_dossier.text = "Read Dossier Summary"
+	btn_dossier.custom_minimum_size = Vector2(0, 38)
+	btn_dossier.pressed.connect(func() -> void:
+		if not _active_char.is_empty():
+			dossier_book_requested.emit(_active_char)
 	)
-	col_c.add_child(_lbl_bio_toggle_btn)
+	col_c.add_child(btn_dossier)
 
-	_lbl_bio = Label.new()
-	_lbl_bio.visible = false
-	_lbl_bio.autowrap_mode = TextServer.AUTOWRAP_WORD
-	UITokens.style_serif_label(_lbl_bio, 13, UITokens.IVORY_MUTED)
-	col_c.add_child(_lbl_bio)
+	var crest_wm := TextureRect.new()
+	crest_wm.texture = UITokens.icon("eagle_watermark")
+	crest_wm.custom_minimum_size = Vector2(110, 110)
+	crest_wm.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	crest_wm.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	crest_wm.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	crest_wm.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col_c.add_child(crest_wm)
 
-	# 3. Right Column (Expand): Aged Vellum Attribute Strip + Candlelit Parley Chamber
+	# 3. Right Column (Expand): Watermarked Aged Vellum Parley Chamber
 	var col_r := PanelContainer.new()
 	col_r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col_r.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col_r.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
 	add_child(col_r)
 
+	var overlay_root := Control.new()
+	overlay_root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	overlay_root.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col_r.add_child(overlay_root)
+
+	# Subtle Double-Headed Eagle Watermark centered behind Parley text (matching dossiers.jpeg)
+	var wm := TextureRect.new()
+	wm.texture = UITokens.icon("eagle_watermark")
+	wm.set_anchors_preset(Control.PRESET_CENTER)
+	wm.offset_left = -125
+	wm.offset_right = 125
+	wm.offset_top = -65
+	wm.offset_bottom = 185
+	wm.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	wm.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	wm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay_root.add_child(wm)
+
 	var rv := VBoxContainer.new()
+	rv.set_anchors_preset(Control.PRESET_FULL_RECT)
 	rv.add_theme_constant_override("separation", 12)
-	col_r.add_child(rv)
+	overlay_root.add_child(rv)
 
 	var hdr := SectionHeader.new()
 	rv.add_child(hdr)
@@ -127,7 +150,7 @@ func _build_columns() -> void:
 
 	_parley_input = LineEdit.new()
 	_parley_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_parley_input.placeholder_text = "Speak as Grand Duke Eldar Garamov (grain, electors, Deep Reach, war)..."
+	_parley_input.placeholder_text = "Speak as Grand Duke Eldar Garamov..."
 	_parley_input.text_submitted.connect(func(_t: String) -> void: _send_parley())
 	inp_hb.add_child(_parley_input)
 
@@ -141,16 +164,18 @@ func _build_columns() -> void:
 func _populate_list(query: String) -> void:
 	for c: Node in _list_vb.get_children():
 		c.queue_free()
+	_row_buttons.clear()
 	var q: String = query.strip_edges().to_lower()
 	var shown: int = 0
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
+		var cid: String = str(ch.get("id", ""))
 		var cname: String = str(ch.get("name", ""))
 		var role: String = str(ch.get("role", "")).replace("_", " ").capitalize()
 		if not q.is_empty() and not cname.to_lower().contains(q) and not role.to_lower().contains(q):
 			continue
 		var row_btn := Button.new()
-		row_btn.custom_minimum_size = Vector2(0, 44)
+		row_btn.custom_minimum_size = Vector2(0, 50)
 		row_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		row_btn.text = "  %s\n  %s" % [cname, role]
 		row_btn.add_theme_font_size_override("font_size", 12)
@@ -160,26 +185,30 @@ func _populate_list(query: String) -> void:
 			row_btn.expand_icon = true
 		row_btn.pressed.connect(func() -> void: select_character(ch))
 		_list_vb.add_child(row_btn)
+		_row_buttons[cid] = row_btn
 		shown += 1
 		if shown >= 32:
 			break
+	_refresh_active_row_highlight()
+
+func _refresh_active_row_highlight() -> void:
+	var active_id: String = str(_active_char.get("id", ""))
+	for cid: String in _row_buttons.keys():
+		var b: Button = _row_buttons[cid] as Button
+		if cid == active_id:
+			b.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+		else:
+			b.add_theme_stylebox_override("normal", UITokens.make_slate_card_style())
 
 func select_character(ch: Dictionary) -> void:
 	_active_char = ch
-	_bio_expanded = false
-	_lbl_bio.visible = false
-	_lbl_bio_toggle_btn.text = "Read Dossier Summary"
+	_refresh_active_row_highlight()
 
 	var cname: String = str(ch.get("name", ""))
 	_lbl_name.text = cname.to_upper()
 	_lbl_title.text = str(ch.get("title", ch.get("role", "")))
-	var pol_id: String = str(ch.get("polityId", ""))
-	_lbl_polity.text = Vault.get_polity_name(pol_id).to_upper()
-	var summary: String = str(ch.get("summary", ch.get("quote", "Sworn figure of the Seven Empires.")))
-	_lbl_bio.text = summary.substr(0, 260)
-
-	var tex: Texture2D = Vault.load_art_texture(str(ch.get("artPath", "")))
-	_portrait_rect.texture = tex
+	_lbl_polity.text = Vault.get_polity_name(str(ch.get("polityId", ""))).to_upper()
+	_portrait_rect.texture = Vault.load_art_texture(str(ch.get("artPath", "")))
 
 	for old: Node in _stats_hb.get_children():
 		old.queue_free()

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
+  <polygon points="14,3 30,3 41,14 41,30 30,41 14,41 3,30 3,14" fill="#5A462C" stroke="#C7A660" stroke-width="2.2"/>
+  <polygon points="15.8,6.5 28.2,6.5 37.5,15.8 37.5,28.2 28.2,37.5 15.8,37.5 6.5,28.2 6.5,15.8" fill="#3B2E1E" stroke="#DFC37E" stroke-width="1"/>
+  <text x="22" y="28" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="18" fill="#EFE0B8">II</text>
+</svg>

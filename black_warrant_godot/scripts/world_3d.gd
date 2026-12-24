@@ -748,13 +748,23 @@ func bind_labels_layer(ctrl: Control) -> void:
 		sb.content_margin_bottom = 2
 		pill.add_theme_stylebox_override("panel", sb)
 
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 5)
+		pill.add_child(row)
+		if sid == "blackthorne_keep":
+			var em := TextureRect.new()
+			em.texture = UITokens.icon("garamov_crest")
+			em.custom_minimum_size = Vector2(16, 18)
+			em.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			em.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			row.add_child(em)
 		var lbl := Label.new()
 		lbl.text = str(s.get("name", sid))
 		if sid == "blackthorne_keep" or is_cap:
 			UITokens.style_display_label(lbl, 12, UITokens.BRASS_BRIGHT if sid == "blackthorne_keep" else UITokens.IVORY)
 		else:
 			UITokens.style_ui_label(lbl, 11, UITokens.IVORY)
-		pill.add_child(lbl)
+		row.add_child(lbl)
 		labels_layer.add_child(pill)
 		_settlement_labels[sid] = { "panel": pill, "is_cap": is_cap or sid == "blackthorne_keep" }
 

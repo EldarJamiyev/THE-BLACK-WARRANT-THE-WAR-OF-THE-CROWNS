@@ -76,14 +76,15 @@ func _ready() -> void:
 	_art_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art_frame.add_child(_art_rect)
 
-	# 3-Tab Strip (Progressive Disclosure: Overview | Garrison | Economy)
+	# 4-Tab Strip matching ui.jpeg (Overview | Garrison | Economy | Infrastructure)
 	var tabs_hb := HBoxContainer.new()
-	tabs_hb.add_theme_constant_override("separation", 6)
+	tabs_hb.add_theme_constant_override("separation", 5)
 	vb.add_child(tabs_hb)
-	for tab_spec: Array in [["Overview", "overview"], ["Garrison", "garrison"], ["Economy", "economy"]]:
+	for tab_spec: Array in [["Overview", "overview"], ["Garrison", "garrison"], ["Economy", "economy"], ["Infra", "infra"]]:
 		var tb := Button.new()
 		tb.text = str(tab_spec[0])
 		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tb.add_theme_font_size_override("font_size", 12)
 		var tid: String = str(tab_spec[1])
 		tb.pressed.connect(func() -> void: _select_tab(tid))
 		tabs_hb.add_child(tb)
@@ -183,3 +184,8 @@ func _select_tab(tab_id: String) -> void:
 			_stat_b.configure("supply", "WINTER GRAIN", "%d t" % (CampaignState.winter_grain_t if _current_id == "blackthorne_keep" else int(max(80, pop / 12))), true)
 			_stat_c.configure("atlas", "CORRIDOR", "Surveyed" if is_dom else "Open", true)
 			_lbl_summary.text = "Toll ledgers, timber yards, and winter granaries supply regional convoys. Maintaining road security preserves autumn surplus."
+		"infra":
+			_stat_a.configure("keep", "CITADEL", "Tier III" if _current_id == "blackthorne_keep" else "Tier I", true)
+			_stat_b.configure("chronicle", "ARCHIVE", "Great Survey" if _current_id == "blackthorne_keep" else "Local Ledger", true)
+			_stat_c.configure("war_table", "ROADS", "Paved Pass" if is_dom else "Dirt Track", true)
+			_lbl_summary.text = "Graveglass Quarry masonry, Slate Widow roofing, winter cisterns, and watch-beacon relays anchor regional logistics."

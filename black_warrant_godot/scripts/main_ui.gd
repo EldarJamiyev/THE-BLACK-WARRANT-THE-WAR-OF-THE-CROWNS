@@ -13,6 +13,7 @@ const COURT_SCN: PackedScene = preload("res://ui/screens/royal_court.tscn")
 const ARCHIVE_SCN: PackedScene = preload("res://ui/screens/sovereign_archive.tscn")
 const DOMAIN_SCN: PackedScene = preload("res://ui/screens/domain_crowns_panel.tscn")
 const SETTINGS_SCN: PackedScene = preload("res://ui/screens/settings_screen.tscn")
+const DOSSIER_BOOK_SCN: PackedScene = preload("res://ui/screens/character_dossier_book.tscn")
 
 @onready var world_3d: Node3D = $"../World3D"
 @onready var battle_3d: Node3D = $"../Battle3D"
@@ -94,19 +95,31 @@ func _build_modal_shell() -> void:
 	add_child(modal_backdrop)
 
 	var frame := PanelContainer.new()
-	frame.anchor_left = 0.07
-	frame.anchor_right = 0.93
-	frame.anchor_top = 0.07
-	frame.anchor_bottom = 0.93
-	frame.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+	frame.anchor_left = 0.08
+	frame.anchor_right = 0.92
+	frame.anchor_top = 0.09
+	frame.anchor_bottom = 0.92
+	var frame_sb := StyleBoxFlat.new()
+	frame_sb.bg_color = Color(0.082, 0.094, 0.110, 0.98) # Deep Charcoal-Slate Modal Interior matching settings/domain/court plates
+	frame_sb.border_color = UITokens.BRASS
+	frame_sb.set_border_width_all(2)
+	frame_sb.set_corner_radius_all(4)
+	frame_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.72)
+	frame_sb.shadow_size = 18
+	frame.add_theme_stylebox_override("panel", frame_sb)
 	modal_backdrop.add_child(frame)
 
 	var root_vb := VBoxContainer.new()
-	root_vb.add_theme_constant_override("separation", 12)
+	root_vb.add_theme_constant_override("separation", 0)
 	frame.add_child(root_vb)
 
+	# Rich Walnut-Oak Header Bar matching settings.jpeg / domain.jpeg / dossiers.jpeg
+	var hdr_bar := PanelContainer.new()
+	hdr_bar.add_theme_stylebox_override("panel", UITokens.make_walnut_header_style())
+	root_vb.add_child(hdr_bar)
+
 	var hdr := HBoxContainer.new()
-	root_vb.add_child(hdr)
+	hdr_bar.add_child(hdr)
 
 	var tvb := VBoxContainer.new()
 	tvb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -114,28 +127,32 @@ func _build_modal_shell() -> void:
 	hdr.add_child(tvb)
 
 	modal_title = Label.new()
-	UITokens.style_display_label(modal_title, 26, UITokens.BRASS_BRIGHT)
+	UITokens.style_display_label(modal_title, 25, UITokens.BRASS_BRIGHT)
 	tvb.add_child(modal_title)
 
 	modal_sub = Label.new()
-	UITokens.style_ui_label(modal_sub, 12, UITokens.IVORY_MUTED)
+	UITokens.style_ui_label(modal_sub, 11, UITokens.IVORY_MUTED)
 	tvb.add_child(modal_sub)
 
 	var b_close := Button.new()
-	b_close.text = "Close [Esc]"
+	b_close.text = "Close (Esc)"
 	b_close.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
 	b_close.pressed.connect(_close_modal)
 	hdr.add_child(b_close)
 
-	var rule := ColorRect.new()
-	rule.color = UITokens.BRASS_MUTED
-	rule.custom_minimum_size = Vector2(0, 1)
-	root_vb.add_child(rule)
+	var body_pad := MarginContainer.new()
+	body_pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body_pad.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body_pad.add_theme_constant_override("margin_left", 20)
+	body_pad.add_theme_constant_override("margin_right", 20)
+	body_pad.add_theme_constant_override("margin_top", 16)
+	body_pad.add_theme_constant_override("margin_bottom", 16)
+	root_vb.add_child(body_pad)
 
 	modal_body = Control.new()
 	modal_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	modal_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root_vb.add_child(modal_body)
+	body_pad.add_child(modal_body)
 
 func _connect_signals() -> void:
 	title_screen.begin_campaign_requested.connect(_enter_campaign)
@@ -232,9 +249,16 @@ func _close_modal() -> void:
 
 func _open_court_screen(focus_char_id: String) -> void:
 	var scr: RoyalCourtScreen = COURT_SCN.instantiate() as RoyalCourtScreen
+	scr.dossier_book_requested.connect(_open_dossier_book_screen)
 	_open_modal("THE ROYAL COURT", "127 CANONICAL PERSONS · ARISTOCRATIC DOSSIERS & CANDLELIT PARLEY", scr)
 	if not focus_char_id.is_empty():
 		scr.select_by_id(focus_char_id)
+
+func _open_dossier_book_screen(ch: Dictionary) -> void:
+	var book: CharacterDossierBook = DOSSIER_BOOK_SCN.instantiate() as CharacterDossierBook
+	book.back_to_court_requested.connect(func() -> void: _open_court_screen(str(ch.get("id", ""))))
+	_open_modal("SOVEREIGN ARCHIVE · CHARACTER DOSSIER · %s" % str(ch.get("name", "")).to_upper(), "GARAMOV DOMAIN · BLACKTHORNE KEEP · CAMPAIGN DAY 1", book)
+	book.populate(ch)
 
 func _open_archive_screen() -> void:
 	var scr: SovereignArchiveScreen = ARCHIVE_SCN.instantiate() as SovereignArchiveScreen
@@ -423,17 +447,28 @@ func _run_automated_qa_captures() -> void:
 	print("[QA] Saved 07_walkable_keep_3d.png")
 
 	_set_keep_mode(false)
-	_open_archive_screen()
+	_open_domain_screen(false)
 	await get_tree().create_timer(0.4).timeout
-	get_viewport().get_texture().get_image().save_png(out_dir.path_join("08_grand_archive.png"))
-	print("[QA] Saved 08_grand_archive.png")
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("08_domain_deep_reach.png"))
+	print("[QA] Saved 08_domain_deep_reach.png")
+
+	_open_settings_screen()
+	await get_tree().create_timer(0.4).timeout
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("09_settings_sovereign.png"))
+	print("[QA] Saved 09_settings_sovereign.png")
+
+	if not Vault.characters.is_empty():
+		_open_dossier_book_screen(Vault.characters[0] as Dictionary)
+		await get_tree().create_timer(0.4).timeout
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("10_dossier_book.png"))
+		print("[QA] Saved 10_dossier_book.png")
 
 	_close_modal()
 	settlement_inspector.inspect_settlement("blackthorne_keep")
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	DisplayServer.window_set_size(Vector2i(1366, 768))
 	await get_tree().create_timer(0.5).timeout
-	get_viewport().get_texture().get_image().save_png(out_dir.path_join("09_campaign_768p.png"))
-	print("[QA] Saved 09_campaign_768p.png")
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("11_campaign_768p.png"))
+	print("[QA] Saved 11_campaign_768p.png")
 
 	get_tree().quit()
