@@ -268,7 +268,8 @@ const HISTORY_XLI_IDS = new Set([
   'hakon_strom','freya_skarsdottir','ysra_hald',
   'rowena_briar','brennan_oakhart','maelin_thornhart',
   'albrecht_silvermint','helena_veyrmark','othmar_veyrmark',
-  'sister_celeste_morn','arch_prelate_solon','aurelian_ix'
+  'sister_celeste_morn','arch_prelate_solon','aurelian_ix',
+  'torvan_keld','hadran_keld','rovan_iii','zahra_khalid','nadir_varkhan','darius_varkhan'
 ]);
 const HISTORY_XLI_DOCUMENT = 'manuscript/character-development/expanded-journeys/41-the-roads-must-answer.md';
 const HISTORY_ROUTES = [
