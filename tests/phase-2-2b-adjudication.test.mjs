@@ -66,6 +66,7 @@ function isolateStoryChain(chain) {
   simulation.state.politics.activeDilemma = null;
   simulation.state.meta.paused = false;
   const firstStage = DILEMMA_EVENTS.find(event => event.id === chain.stages[0]);
+  for (const flag of firstStage?.requiresFlag || []) simulation.state.politics.storyFlags[flag] = true;
   if (firstStage?.requiredLocationId) {
     simulation.state.logistics.playerParty.locationId = firstStage.requiredLocationId;
   }
@@ -224,13 +225,13 @@ test('Phase 2.2B: autonomous NPC ambition changes real action selection, relatio
 test('Phase 2.2B: every existing story chain and each authored branch prerequisite resolves through the live selector and command path', {
   timeout: 120000
 }, () => {
-  assert.equal(DILEMMA_EVENTS.length, 791, 'The canonical dilemma deck must contain 791 events.');
+  assert.equal(DILEMMA_EVENTS.length, 812, 'The canonical dilemma deck must contain 812 events.');
   assert.equal(
     DILEMMA_EVENTS.reduce((total, event) => total + event.choices.length, 0),
-    2_373,
-    'The canonical dilemma deck must include all 2,373 choices.'
+    2_436,
+    'The canonical dilemma deck must include all 2,436 choices.'
   );
-  assert.equal(STORY_ARC_CHAINS.length, 117);
+  assert.equal(STORY_ARC_CHAINS.length, 124);
   const allEventIds = new Set(DILEMMA_EVENTS.map(event => event.id));
   let completedPaths = 0;
   let appliedStages = 0;

@@ -1061,7 +1061,7 @@ A ruler's decision should reflect their own goals, information, resources, oblig
 
 ## Events and consequences
 
-The authored **Royal Court & Frontier Dilemma Engine** contains **791 canon-grounded events**: the 31-event foundation plus 760 authored expansions across political, military, economic, diplomatic, social, dynastic, personal and sovereign domains. Each event has three choices, for **2,373 choice paths**. The authored expansion contains **112 three-stage story arcs (336 stages)**; with five legacy chains, the campaign recognizes 117 three-stage chains.
+The authored **Royal Court & Frontier Dilemma Engine** contains **812 canon-grounded events**: the 31-event foundation plus 781 authored expansions across political, military, economic, diplomatic, social, dynastic, personal and sovereign domains. Each event has three choices, for **2,436 choice paths**. The authored expansion contains **119 three-stage story arcs (357 stages)**; with five legacy chains, the campaign recognizes 124 three-stage chains.
 
 The authored deck is selected through the existing deterministic campaign-day and story-flag path. Follow-up stages require the exact branch chosen in the preceding stage, and later summaries reflect that recorded decision. Each choice uses the existing consequence pathway for world-state, relationship, personal memory, Chronicle and save/load persistence. The ten Volume XLI regional polity arcs connect local mandates and material constraints across all seven living empires and the Marcher League, Veyrmark and Lumenhold without creating parallel quest or relationship systems.
 
@@ -1555,3 +1555,5 @@ The cognitive identity registry contains **100 characters** (88 canonical charac
 
 
 Volume XLIV adds seventeen player-contingent three-stage political and senior-figure chains through the existing authored-event engine. Twelve existing sovereign/Elector tracks receive additional attributed stage counters; five senior-figure chains use the existing NPC, Chronicle, branch-flag and save/load path. New choices record decisions and witnessed consequences without automatically changing treasury, force, route, territory, office, treaty, or delivered-resource state.
+
+**Volume XLV — The People Who Knew Him Before Crowns** adds seven player-contingent, three-stage Eldar relationship chains through the existing authored-event, participant-memory, Chronicle and save/load systems. It covers Halvar, the Bitterglass evidence record, Vane and Serella, Roderic Vael, the Valedorn claimants, Mirelle/Aliya and Darian. Rovan III and Darius Varkhan remain in Volume XLIII; the separate political-figure cycle remains Volume XLIV. The new claimant hearing requires the existing Crimson-Sealed Letter courier flag.
