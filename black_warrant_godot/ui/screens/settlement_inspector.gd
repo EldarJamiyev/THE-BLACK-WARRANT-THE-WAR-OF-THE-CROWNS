@@ -118,10 +118,7 @@ func _ready() -> void:
 	_btn_march.text = "March Banner"
 	_btn_march.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_btn_march.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
-	_btn_march.pressed.connect(func() -> void:
-		if not _current_id.is_empty():
-			march_requested.emit(_current_id)
-	)
+	_btn_march.pressed.connect(_on_primary_action_pressed)
 	act_hb.add_child(_btn_march)
 
 	var b_bat := Button.new()
@@ -153,6 +150,22 @@ func inspect_settlement(settlement_id: String) -> void:
 	_select_tab("overview")
 	visible = true
 
+func _on_primary_action_pressed() -> void:
+	if _current_id.is_empty():
+		return
+	match _active_tab:
+		"overview":
+			march_requested.emit(_current_id)
+		"garrison":
+			CampaignState.levy_banner_cadre(str(_current_rec.get("name", _current_id)))
+			_select_tab("garrison")
+		"economy":
+			CampaignState.procure_winter_grain()
+			_select_tab("economy")
+		"infra":
+			CampaignState.fortify_settlement(_current_id)
+			_select_tab("infra")
+
 func _select_tab(tab_id: String) -> void:
 	_active_tab = tab_id
 	for k: String in _tab_buttons.keys():
@@ -169,23 +182,27 @@ func _select_tab(tab_id: String) -> void:
 	var is_dom: bool = bool(_current_rec.get("isDomainInterior", false)) or _current_id == "blackthorne_keep"
 	match tab_id:
 		"overview":
+			_btn_march.text = "March Banner"
 			_stat_a.configure("host", "GARRISON", UITokens.format_int(gar), true)
 			_stat_b.configure("characters", "POPULATION", UITokens.format_int(pop), true)
 			_stat_c.configure("supply", "STORES", "Operational" if is_dom else "Regional", true)
 			var raw_sum: String = str(_current_rec.get("summary", "Strategic northern holding guarding winter roads and frontier passes."))
 			_lbl_summary.text = raw_sum.substr(0, 170) + ("..." if raw_sum.length() > 170 else "")
 		"garrison":
+			_btn_march.text = "Levy +30 Cadre (700 SM)"
 			_stat_a.configure("war_table", "WALLS", "Tier III" if _current_id == "blackthorne_keep" else "Fortified", true)
 			_stat_b.configure("host", "WATCH", "%d Men" % gar, true)
-			_stat_c.configure("keep", "READINESS", "100%" if is_dom else "78%", true)
-			_lbl_summary.text = "Defensive ramparts and watch braziers monitor the surrounding approaches. Sealed patrols report steady order along the pass."
+			_stat_c.configure("keep", "ACTIVE HOST", "%d / 1,000" % CampaignState.black_banner_active, true)
+			_lbl_summary.text = "Defensive ramparts and watch braziers monitor the surrounding approaches. Muster sworn veterans to reinforce the Black Banner."
 		"economy":
+			_btn_march.text = "Grain Convoy (+320 t)"
 			_stat_a.configure("treasury", "TAX YIELD", "+%d SM" % int(max(45, pop / 35)), true)
 			_stat_b.configure("supply", "WINTER GRAIN", "%d t" % (CampaignState.winter_grain_t if _current_id == "blackthorne_keep" else int(max(80, pop / 12))), true)
 			_stat_c.configure("atlas", "CORRIDOR", "Surveyed" if is_dom else "Open", true)
-			_lbl_summary.text = "Toll ledgers, timber yards, and winter granaries supply regional convoys. Maintaining road security preserves autumn surplus."
+			_lbl_summary.text = "Toll ledgers, timber yards, and winter granaries supply regional convoys. Procure Goldmere grain before Blackfrost seals the passes."
 		"infra":
+			_btn_march.text = "Fortify Watch (900 SM)"
 			_stat_a.configure("keep", "CITADEL", "Tier III" if _current_id == "blackthorne_keep" else "Tier I", true)
-			_stat_b.configure("chronicle", "ARCHIVE", "Great Survey" if _current_id == "blackthorne_keep" else "Local Ledger", true)
+			_stat_b.configure("chronicle", "GARRISON", "%d Men" % gar, true)
 			_stat_c.configure("war_table", "ROADS", "Paved Pass" if is_dom else "Dirt Track", true)
 			_lbl_summary.text = "Graveglass Quarry masonry, Slate Widow roofing, winter cisterns, and watch-beacon relays anchor regional logistics."

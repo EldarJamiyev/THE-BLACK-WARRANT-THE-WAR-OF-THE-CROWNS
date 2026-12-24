@@ -9,13 +9,16 @@ extends StaticBody3D
 @export var weapon_id: String = ""
 
 var rig: WeaponSocketRig = null
+var _base_yaw: float = 0.0
+var _track_target: Node3D = null
 
-func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: String = "", stance: StringName = &"councilor_formal", armor_tint: Color = Color(0.28, 0.27, 0.29)) -> void:
+func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: String = "", stance: StringName = &"councilor_formal", armor_tint: Color = Color(0.28, 0.27, 0.29), archetype: StringName = &"cedric") -> void:
 	character_id = cid
 	display_name = dname
 	role_title = rtitle
 	char_glb = glb
 	weapon_id = wid
+	_base_yaw = rotation.y
 	collision_layer = (1 << 5) # Layer 6: Interact
 	collision_mask = 0
 
@@ -30,7 +33,8 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	rig = WeaponSocketRig.new()
 	add_child(rig)
 	rig.setup_character(char_glb)
-	rig.apply_armor_palette(armor_tint, 0.55, 0.44)
+	rig.apply_armor_palette(armor_tint, 0.62, 0.40)
+	rig.apply_character_regalia(archetype)
 	rig.set_stance_mode(stance)
 	if not weapon_id.is_empty():
 		rig.equip_weapon(WeaponData.make_preset(weapon_id))
@@ -64,13 +68,24 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 
 var _sway_phase: float = 0.0
 
+func set_look_target(tgt: Node3D) -> void:
+	_track_target = tgt
+
 func _process(delta: float) -> void:
 	if rig == null or not is_visible_in_tree():
 		return
 	_sway_phase += delta
 	# Subtle grounded aristocratic breathing & weight shift
-	rig.position.y = sin(_sway_phase * 1.45 + global_position.x) * 0.012
-	rig.rotation.z = sin(_sway_phase * 0.72 + global_position.z) * 0.018
+	rig.position.y = sin(_sway_phase * 1.45 + global_position.x) * 0.010
+	rig.rotation.z = sin(_sway_phase * 0.72 + global_position.z) * 0.012
+	# Quiet deference: gently orient toward Eldar Garamov when he approaches within 6m
+	if _track_target != null and is_instance_valid(_track_target):
+		var to_p: Vector3 = _track_target.global_position - global_position
+		to_p.y = 0.0
+		var target_yaw: float = _base_yaw
+		if to_p.length() < 6.5 and to_p.length() > 0.4:
+			target_yaw = atan2(-to_p.x, -to_p.z)
+		rotation.y = lerp_angle(rotation.y, target_yaw, 1.0 - exp(-delta * 3.2))
 
 func get_interact_label() -> String:
 	return "Parley with %s" % display_name

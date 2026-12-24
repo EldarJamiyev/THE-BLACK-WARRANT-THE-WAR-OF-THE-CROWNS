@@ -143,8 +143,8 @@ func _build_bottom_orders() -> void:
 	bar.anchor_top = 1.0
 	bar.anchor_right = 0.5
 	bar.anchor_bottom = 1.0
-	bar.offset_left = -415
-	bar.offset_right = 415
+	bar.offset_left = -525
+	bar.offset_right = 525
 	bar.offset_top = -70
 	bar.offset_bottom = -16
 	bar.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
@@ -152,13 +152,13 @@ func _build_bottom_orders() -> void:
 
 	var hb := HBoxContainer.new()
 	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 8)
+	hb.add_theme_constant_override("separation", 6)
 	bar.add_child(hb)
 
 	for ord: Array in [["F1 Hold", "hold"], ["F2 Shieldwall", "shieldwall"], ["F3 Charge", "charge"], ["F4 Volley", "volley"]]:
 		var b := Button.new()
 		b.text = str(ord[0])
-		b.custom_minimum_size = Vector2(118, 36)
+		b.custom_minimum_size = Vector2(106, 36)
 		var oid: String = str(ord[1])
 		b.pressed.connect(func() -> void:
 			set_active_order(oid)
@@ -167,20 +167,26 @@ func _build_bottom_orders() -> void:
 		hb.add_child(b)
 		_order_buttons[oid] = b
 
-	var b_rally := Button.new()
-	b_rally.text = "[R] Rally Horn"
-	b_rally.custom_minimum_size = Vector2(138, 36)
-	b_rally.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
-	b_rally.add_theme_font_override("font", UITokens.font_display())
-	b_rally.add_theme_font_size_override("font_size", 13)
-	b_rally.pressed.connect(func() -> void:
-		order_issued.emit("rally")
-	)
-	hb.add_child(b_rally)
+	for spec: Array in [["[R] Rally", "rally"], ["[T] Brace", "brace"], ["[G] Fire", "fire_volley"]]:
+		var ab := Button.new()
+		ab.text = str(spec[0])
+		ab.custom_minimum_size = Vector2(98, 36)
+		ab.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+		ab.add_theme_font_override("font", UITokens.font_display())
+		ab.add_theme_font_size_override("font_size", 12)
+		var aid: String = str(spec[1])
+		ab.pressed.connect(func() -> void: order_issued.emit(aid))
+		hb.add_child(ab)
+
+	var b_slow := Button.new()
+	b_slow.text = "Slow-Mo"
+	b_slow.custom_minimum_size = Vector2(88, 36)
+	b_slow.pressed.connect(func() -> void: order_issued.emit("slow_mo"))
+	hb.add_child(b_slow)
 
 	var b_ret := Button.new()
-	b_ret.text = "Return to Atlas"
-	b_ret.custom_minimum_size = Vector2(132, 36)
+	b_ret.text = "Return"
+	b_ret.custom_minimum_size = Vector2(84, 36)
 	b_ret.pressed.connect(func() -> void: exit_requested.emit())
 	hb.add_child(b_ret)
 

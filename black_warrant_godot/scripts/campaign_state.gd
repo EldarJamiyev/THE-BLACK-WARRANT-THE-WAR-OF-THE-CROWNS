@@ -220,6 +220,29 @@ func procure_winter_grain() -> void:
 	AudioManager.play_sfx("parchment-unfold")
 	state_changed.emit()
 
+func levy_banner_cadre(settlement_name: String) -> void:
+	if treasury_sm < 700:
+		add_chronicle("Insufficient treasury (700 SM required) to muster additional Black Banner cadre.")
+		return
+	if black_banner_active >= black_banner_sworn:
+		add_chronicle("Black Banner active host is already at full sworn muster (%d / %d)." % [black_banner_active, black_banner_sworn])
+		return
+	treasury_sm -= 700
+	black_banner_active = mini(black_banner_sworn, black_banner_active + 30)
+	add_chronicle("Mustered +30 Black Banner veterans at %s (%d / %d active)." % [settlement_name, black_banner_active, black_banner_sworn])
+	AudioManager.play_sfx("war-horn")
+	state_changed.emit()
+
+func fortify_settlement(settlement_id: String) -> void:
+	if treasury_sm < 900 or not Vault.settlements_by_id.has(settlement_id):
+		return
+	treasury_sm -= 900
+	var rec: Dictionary = Vault.settlements_by_id[settlement_id] as Dictionary
+	rec["garrison"] = int(rec.get("garrison", 80)) + 40
+	add_chronicle("Watchworks fortified at %s: garrison expanded to %d men." % [str(rec.get("name", settlement_id)), int(rec["garrison"])])
+	AudioManager.play_sfx("wax-seal")
+	state_changed.emit()
+
 func fund_deep_reach_survey(stratum_idx: int) -> void:
 	if stratum_idx < 0 or stratum_idx >= deep_reach_survey_pct.size():
 		return

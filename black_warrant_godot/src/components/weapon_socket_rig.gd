@@ -12,6 +12,8 @@ const ANIM_FLINCH: StringName = &"Hit_Flinch"
 const ANIM_GRIP: StringName = &"Grip_Pose"
 
 static var _glb_template_cache: Dictionary = {}
+static var _armor_shader: Shader = null
+static var _cape_shader: Shader = null
 
 @export var character_glb_path: String = "res://assets/models/characters/char_eldar_garamov.glb"
 
@@ -106,14 +108,264 @@ func _cache_bone_rests() -> void:
 			"global_rest": skeleton.get_bone_global_rest(i)
 		}
 
-func apply_armor_palette(base_col: Color, metallic: float = 0.68, roughness: float = 0.36) -> void:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = base_col
-	mat.metallic = metallic
-	mat.roughness = roughness
+func apply_armor_palette(base_col: Color, metallic: float = 0.68, roughness: float = 0.36, trim_col: Color = Color(0.74, 0.58, 0.28)) -> void:
+	if _armor_shader == null:
+		_armor_shader = load("res://shaders/medieval_armor.gdshader") as Shader
+	var mat: Material = null
+	if _armor_shader != null:
+		var sm := ShaderMaterial.new()
+		sm.shader = _armor_shader
+		sm.set_shader_parameter("base_color", base_col)
+		sm.set_shader_parameter("trim_color", trim_col)
+		sm.set_shader_parameter("metallic_val", metallic)
+		sm.set_shader_parameter("roughness_val", roughness)
+		sm.set_shader_parameter("wear_amount", 0.48)
+		mat = sm
+	else:
+		var std := StandardMaterial3D.new()
+		std.albedo_color = base_col
+		std.metallic = metallic
+		std.roughness = roughness
+		mat = std
 	for mi: MeshInstance3D in _mesh_instances:
 		if is_instance_valid(mi):
 			mi.material_override = mat
+
+func apply_character_regalia(archetype: StringName) -> void:
+	## Attaches sculpted multi-material northern medieval fur mantles, flowing wind-animated capes,
+	## visored helms/circlets, heraldic chest plaques, belts, and fluted pauldrons via BoneAttachment3D.
+	if skeleton == null:
+		return
+	if _cape_shader == null:
+		_cape_shader = load("res://shaders/cape_cloth.gdshader") as Shader
+
+	var chest_att: BoneAttachment3D = _attach_socket(&"chest", "RegaliaChest")
+	var head_att: BoneAttachment3D = _attach_socket(&"head", "RegaliaHead")
+	var pelvis_att: BoneAttachment3D = _attach_socket(&"pelvis", "RegaliaPelvis")
+
+	var brass_mat := StandardMaterial3D.new()
+	brass_mat.albedo_color = Color(0.78, 0.61, 0.28)
+	brass_mat.metallic = 0.88
+	brass_mat.roughness = 0.28
+
+	var steel_mat := StandardMaterial3D.new()
+	steel_mat.albedo_color = Color(0.24, 0.26, 0.30)
+	steel_mat.metallic = 0.84
+	steel_mat.roughness = 0.32
+
+	var dark_fur_mat := StandardMaterial3D.new()
+	dark_fur_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/forest-floor.webp")
+	dark_fur_mat.albedo_color = Color(0.16, 0.14, 0.13)
+	dark_fur_mat.roughness = 0.96
+
+	var crimson_mat := StandardMaterial3D.new()
+	crimson_mat.albedo_color = Color(0.48, 0.11, 0.12)
+	crimson_mat.roughness = 0.82
+
+	var leather_mat := StandardMaterial3D.new()
+	leather_mat.albedo_color = Color(0.20, 0.13, 0.08)
+	leather_mat.roughness = 0.78
+
+	# 1. Leather War-Belt + Hammered-Brass Buckle on Pelvis (every warrior & noble)
+	var belt := MeshInstance3D.new()
+	var bm := CylinderMesh.new()
+	bm.top_radius = 0.195
+	bm.bottom_radius = 0.205
+	bm.height = 0.075
+	bm.radial_segments = 14
+	belt.mesh = bm
+	belt.material_override = leather_mat
+	belt.position = Vector3(0.0, 0.04, 0.0)
+	pelvis_att.add_child(belt)
+
+	var buckle := MeshInstance3D.new()
+	var bkm := BoxMesh.new()
+	bkm.size = Vector3(0.085, 0.068, 0.04)
+	buckle.mesh = bkm
+	buckle.material_override = brass_mat
+	buckle.position = Vector3(0.0, 0.04, 0.195)
+	pelvis_att.add_child(buckle)
+
+	# 2. Archetype-specific Mantle, Cape, Helmet/Circlet & Heraldic Accents
+	match archetype:
+		&"eldar":
+			# Thick black-wolf-fur northern shoulder mantle + twin brass clasp medallions
+			_add_fur_mantle(chest_att, dark_fur_mat, brass_mat, 1.08)
+			# Fluted blackened steel gorget & crimson-gold House Garamov chest crest
+			_add_chest_crest(chest_att, crimson_mat, brass_mat)
+			# Flowing wind-animated black & crimson-lined Sovereign Cape
+			_add_flowing_cape(chest_att, Color(0.08, 0.085, 0.10), Color(0.46, 0.10, 0.11), 1.32, 0.68)
+			# Sovereign Northern Brow-Crown & Steel Visor Band on head
+			_add_helm_crown(head_att, brass_mat, steel_mat, true)
+			# Sword scabbard slung cleanly at left hip
+			var scab := MeshInstance3D.new()
+			var scm := CylinderMesh.new()
+			scm.top_radius = 0.026
+			scm.bottom_radius = 0.016
+			scm.height = 0.82
+			scab.mesh = scm
+			scab.material_override = leather_mat
+			scab.position = Vector3(0.24, -0.26, -0.06)
+			scab.rotation_degrees = Vector3(-28.0, 0.0, 16.0)
+			pelvis_att.add_child(scab)
+		&"aliya":
+			var plum_fur := StandardMaterial3D.new()
+			plum_fur.albedo_color = Color(0.32, 0.11, 0.16)
+			plum_fur.roughness = 0.86
+			_add_fur_mantle(chest_att, plum_fur, brass_mat, 0.94)
+			_add_flowing_cape(chest_att, Color(0.24, 0.08, 0.12), Color(0.14, 0.06, 0.08), 1.24, 0.58)
+			# Golden Sovereign Consort Circlet
+			var circ := MeshInstance3D.new()
+			var cm := TorusMesh.new()
+			cm.inner_radius = 0.105
+			cm.outer_radius = 0.122
+			circ.mesh = cm
+			circ.material_override = brass_mat
+			circ.position = Vector3(0.0, 0.14, 0.0)
+			head_att.add_child(circ)
+		&"cedric":
+			_add_fur_mantle(chest_att, dark_fur_mat, brass_mat, 1.0)
+			_add_chest_crest(chest_att, crimson_mat, brass_mat)
+			_add_flowing_cape(chest_att, Color(0.10, 0.105, 0.12), Color(0.38, 0.10, 0.11), 1.22, 0.60)
+			_add_helm_crown(head_att, brass_mat, steel_mat, false)
+		&"korvin":
+			_add_fur_mantle(chest_att, leather_mat, brass_mat, 0.96)
+			# Rolled Deep Reach geological blueprint tube at hip
+			var tube := MeshInstance3D.new()
+			var tm := CylinderMesh.new()
+			tm.top_radius = 0.036
+			tm.bottom_radius = 0.036
+			tm.height = 0.42
+			tube.mesh = tm
+			var vmat := StandardMaterial3D.new()
+			vmat.albedo_color = Color(0.82, 0.76, 0.62)
+			tube.material_override = vmat
+			tube.position = Vector3(-0.22, -0.02, 0.05)
+			tube.rotation_degrees = Vector3(0.0, 0.0, 72.0)
+			pelvis_att.add_child(tube)
+			_add_flowing_cape(chest_att, Color(0.18, 0.16, 0.14), Color(0.28, 0.22, 0.16), 1.12, 0.52)
+		&"alistair":
+			_add_fur_mantle(chest_att, dark_fur_mat, brass_mat, 0.98)
+			# Chancellor's Golden Chain of Office across chest
+			var chain := MeshInstance3D.new()
+			var chm := TorusMesh.new()
+			chm.inner_radius = 0.13
+			chm.outer_radius = 0.16
+			chain.mesh = chm
+			chain.material_override = brass_mat
+			chain.position = Vector3(0.0, 0.08, 0.06)
+			chain.rotation_degrees = Vector3(-68.0, 0.0, 0.0)
+			chest_att.add_child(chain)
+			_add_flowing_cape(chest_att, Color(0.20, 0.13, 0.09), Color(0.42, 0.28, 0.14), 1.22, 0.58)
+		&"black_banner":
+			_add_helm_crown(head_att, brass_mat, steel_mat, false)
+			_add_flowing_cape(chest_att, Color(0.11, 0.12, 0.14), Color(0.42, 0.11, 0.11), 1.12, 0.54)
+		&"hostile":
+			# Spangenhelm iron ridge + crimson ragged war-cloak
+			var ridge := MeshInstance3D.new()
+			var rm := BoxMesh.new()
+			rm.size = Vector3(0.04, 0.18, 0.24)
+			ridge.mesh = rm
+			ridge.material_override = steel_mat
+			ridge.position = Vector3(0.0, 0.18, 0.0)
+			head_att.add_child(ridge)
+			_add_flowing_cape(chest_att, Color(0.36, 0.10, 0.10), Color(0.14, 0.06, 0.06), 1.10, 0.52)
+
+func _add_fur_mantle(chest_att: BoneAttachment3D, fur_mat: Material, brass_mat: Material, sc: float) -> void:
+	var torus := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.14 * sc
+	tm.outer_radius = 0.28 * sc
+	tm.rings = 16
+	tm.ring_segments = 10
+	torus.mesh = tm
+	torus.material_override = fur_mat
+	torus.position = Vector3(0.0, 0.15, 0.02)
+	torus.scale = Vector3(1.18, 0.72, 0.94)
+	chest_att.add_child(torus)
+
+	# Twin hammered-brass cloak clasp medallions on front collarbones
+	for sx: float in [-0.14, 0.14]:
+		var clasp := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.036
+		cm.bottom_radius = 0.036
+		cm.height = 0.022
+		clasp.mesh = cm
+		clasp.material_override = brass_mat
+		clasp.position = Vector3(sx * sc, 0.13, 0.15)
+		clasp.rotation_degrees = Vector3(82.0, 0.0, 0.0)
+		chest_att.add_child(clasp)
+
+func _add_chest_crest(chest_att: BoneAttachment3D, crimson_mat: Material, brass_mat: Material) -> void:
+	var frame := MeshInstance3D.new()
+	var fm := BoxMesh.new()
+	fm.size = Vector3(0.14, 0.17, 0.03)
+	frame.mesh = fm
+	frame.material_override = brass_mat
+	frame.position = Vector3(0.0, 0.02, 0.175)
+	chest_att.add_child(frame)
+
+	var core := MeshInstance3D.new()
+	var cm := BoxMesh.new()
+	cm.size = Vector3(0.11, 0.14, 0.034)
+	core.mesh = cm
+	core.material_override = crimson_mat
+	core.position = Vector3(0.0, 0.02, 0.178)
+	chest_att.add_child(core)
+
+func _add_helm_crown(head_att: BoneAttachment3D, brass_mat: Material, steel_mat: Material, is_sovereign: bool) -> void:
+	# Hammered-steel sallet kettle brim + forged visor bar + brass brow band
+	var brim := MeshInstance3D.new()
+	var bm := CylinderMesh.new()
+	bm.top_radius = 0.12
+	bm.bottom_radius = 0.165 if is_sovereign else 0.185
+	bm.height = 0.065
+	bm.radial_segments = 14
+	brim.mesh = bm
+	brim.material_override = steel_mat
+	brim.position = Vector3(0.0, 0.16, -0.01)
+	head_att.add_child(brim)
+
+	var band := MeshInstance3D.new()
+	var bdm := TorusMesh.new()
+	bdm.inner_radius = 0.112
+	bdm.outer_radius = 0.132
+	band.mesh = bdm
+	band.material_override = brass_mat
+	band.position = Vector3(0.0, 0.145, 0.0)
+	head_att.add_child(band)
+
+	if is_sovereign:
+		# Subtle dark steel T-visor bar + crown points for Eldar's Sovereign War-Helm (front +Z)
+		var visor := MeshInstance3D.new()
+		var vm := BoxMesh.new()
+		vm.size = Vector3(0.028, 0.12, 0.03)
+		visor.mesh = vm
+		visor.material_override = brass_mat
+		visor.position = Vector3(0.0, 0.095, 0.122)
+		head_att.add_child(visor)
+
+func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col: Color, length: float, width: float) -> void:
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(width, length)
+	pm.subdivide_width = 6
+	pm.subdivide_depth = 10
+	var cape := MeshInstance3D.new()
+	cape.name = "FlowingCape3D"
+	cape.mesh = pm
+	if _cape_shader != null:
+		var sm := ShaderMaterial.new()
+		sm.shader = _cape_shader
+		sm.set_shader_parameter("cloth_color", outer_col)
+		sm.set_shader_parameter("trim_color", inner_col)
+		sm.set_shader_parameter("wind_strength", 0.075)
+		sm.set_shader_parameter("wind_speed", 2.1)
+		cape.material_override = sm
+	# Hang vertically behind shoulders (-Z back) draping outward away from legs!
+	cape.rotation_degrees = Vector3(-82.0, 180.0, 0.0)
+	cape.position = Vector3(0.0, 0.14 - length * 0.48, -0.22)
+	chest_att.add_child(cape)
 
 func set_stance_mode(mode: StringName) -> void:
 	stance_mode = mode

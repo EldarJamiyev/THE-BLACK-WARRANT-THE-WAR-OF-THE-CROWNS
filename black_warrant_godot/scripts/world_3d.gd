@@ -8,8 +8,8 @@ signal settlement_right_clicked(settlement_id: String)
 const WORLD_W: float = 320.0
 const WORLD_H: float = 160.0
 const HEIGHT_SCALE: float = 20.0
-const MESH_X: int = 384
-const MESH_Z: int = 192
+const MESH_X: int = 512
+const MESH_Z: int = 256
 
 var height_img: Image
 var polity_img: Image
@@ -42,6 +42,9 @@ var _beacon_lights: Array = []
 var _sky_mat: ProceduralSkyMaterial
 var _world_env: Environment
 var _selection_ring: MeshInstance3D
+var _raven_mmi: MultiMeshInstance3D
+var _raven_orbits: Array[Dictionary] = []
+var _raider_nodes: Array[Dictionary] = []
 
 func _ready() -> void:
 	_setup_environment_and_sun()
@@ -52,7 +55,10 @@ func _ready() -> void:
 	_build_selection_ring()
 	_build_roads_3d()
 	_build_instanced_forests()
+	_build_soaring_ravens()
+	_build_alpine_valley_mist()
 	_build_player_army()
+	_build_frontier_raiders()
 	_setup_camera_and_snow()
 	focus_settlement("blackthorne_keep", true)
 
@@ -407,13 +413,19 @@ func _build_settlements_3d() -> void:
 		var custom_glb: Node3D = null
 
 		if sid == "blackthorne_keep":
-			# Tapered granite crag foundation tucked tightly beneath Blackthorne Keep walls
-			node.add_child(_make_crag_foundation(1.90, 3.15, 2.8))
-			custom_glb = _instantiate_glb_normalized("blackthorne-keep", 6.2, 0.38)
+			# Sculpted tiered granite crag + masonry buttress foundation embedding Blackthorne Keep cleanly into the cliffside
+			node.add_child(_make_crag_foundation(2.45, 3.85, 4.4))
+			for bx_ang: int in range(6):
+				var ang: float = float(bx_ang) * TAU / 6.0
+				var buttress := _make_crag_foundation(0.55, 1.05, 3.8)
+				buttress.position = Vector3(cos(ang) * 2.15, -2.0, sin(ang) * 2.15)
+				node.add_child(buttress)
+			custom_glb = _instantiate_glb_normalized("blackthorne-keep", 6.2, 0.34)
 			var brazier := _instantiate_glb_normalized("watch-brazier-heather", 0.42, 0.05)
 			if brazier:
 				brazier.position = Vector3(2.0, 0.05, 1.7)
 				node.add_child(brazier)
+			node.add_child(_make_woodsmoke_plume(Vector3(0.35, 1.65, -0.25)))
 			var fire := OmniLight3D.new()
 			fire.light_color = Color(1.0, 0.64, 0.28)
 			fire.light_energy = 2.8
@@ -422,8 +434,9 @@ func _build_settlements_3d() -> void:
 			node.add_child(fire)
 			_beacon_lights.append(fire)
 		elif sid == "frostgate":
-			node.add_child(_make_crag_foundation(1.45, 2.4, 2.4))
-			custom_glb = _instantiate_glb_normalized("frostgate-redoubt", 2.9, 0.45)
+			node.add_child(_make_crag_foundation(1.45, 2.4, 2.6))
+			custom_glb = _instantiate_glb_normalized("frostgate-redoubt", 2.9, 0.42)
+			node.add_child(_make_woodsmoke_plume(Vector3(0.0, 1.35, 0.2)))
 			var fire2 := OmniLight3D.new()
 			fire2.light_color = Color(1.0, 0.58, 0.24)
 			fire2.light_energy = 1.8
@@ -586,6 +599,176 @@ func _build_instanced_forests() -> void:
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	add_child(mmi)
 
+func _make_woodsmoke_plume(pos: Vector3) -> GPUParticles3D:
+	var gp := GPUParticles3D.new()
+	gp.position = pos
+	gp.amount = 24
+	gp.lifetime = 4.2
+	var pmat := ParticleProcessMaterial.new()
+	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+	pmat.emission_sphere_radius = 0.16
+	pmat.direction = Vector3(0.35, 1.0, 0.15)
+	pmat.spread = 14.0
+	pmat.initial_velocity_min = 0.32
+	pmat.initial_velocity_max = 0.65
+	pmat.gravity = Vector3(0.18, 0.08, 0.06)
+	pmat.scale_min = 0.28
+	pmat.scale_max = 0.95
+	var cgrad := Gradient.new()
+	cgrad.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
+	cgrad.colors = PackedColorArray([Color(0.75, 0.77, 0.80, 0.36), Color(0.68, 0.72, 0.76, 0.22), Color(0.65, 0.70, 0.75, 0.0)])
+	var cramp := GradientTexture1D.new()
+	cramp.gradient = cgrad
+	pmat.color_ramp = cramp
+	gp.process_material = pmat
+	var q := QuadMesh.new()
+	q.size = Vector2(0.75, 0.75)
+	var fgrad := Gradient.new()
+	fgrad.offsets = PackedFloat32Array([0.0, 0.6, 1.0])
+	fgrad.colors = PackedColorArray([Color(1, 1, 1, 0.85), Color(0.9, 0.92, 0.95, 0.32), Color(1, 1, 1, 0.0)])
+	var ftex := GradientTexture2D.new()
+	ftex.gradient = fgrad
+	ftex.fill = GradientTexture2D.FILL_RADIAL
+	ftex.fill_from = Vector2(0.5, 0.5)
+	ftex.fill_to = Vector2(0.5, 0.0)
+	ftex.width = 24
+	ftex.height = 24
+	var qmat := StandardMaterial3D.new()
+	qmat.albedo_texture = ftex
+	qmat.vertex_color_use_as_albedo = true
+	qmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	qmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	qmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	q.material = qmat
+	gp.draw_pass_1 = q
+	return gp
+
+func _build_soaring_ravens() -> void:
+	# 28 animated northern ravens circling Blackthorne Keep & alpine fjords in 1 GPU draw call!
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var c := Color(0.06, 0.06, 0.08)
+	# Swept V-wing bird silhouette
+	for tri: Array in [
+		[Vector3(0.0, 0.0, -0.18), Vector3(-0.34, 0.06, 0.06), Vector3(0.0, 0.0, 0.14)],
+		[Vector3(0.0, 0.0, -0.18), Vector3(0.0, 0.0, 0.14), Vector3(0.34, 0.06, 0.06)]
+	]:
+		for v: Vector3 in tri:
+			st.set_color(c)
+			st.set_normal(Vector3.UP)
+			st.add_vertex(v)
+	var bmesh: ArrayMesh = st.commit()
+	var bmat := StandardMaterial3D.new()
+	bmat.vertex_color_use_as_albedo = true
+	bmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	bmat.roughness = 0.85
+
+	var bk_pos: Vector3 = _settlement_positions.get("blackthorne_keep", Vector3.ZERO)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 900142
+	_raven_orbits.clear()
+	for _i: int in range(28):
+		var anchor: Vector3 = bk_pos + Vector3(rng.randf_range(-16.0, 16.0), rng.randf_range(4.5, 11.5), rng.randf_range(-14.0, 14.0))
+		_raven_orbits.append({
+			"center": anchor,
+			"rad": rng.randf_range(3.5, 10.5),
+			"spd": rng.randf_range(0.28, 0.55),
+			"phase": rng.randf_range(0.0, TAU),
+			"sc": rng.randf_range(0.65, 1.15)
+		})
+
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = bmesh
+	mm.instance_count = _raven_orbits.size()
+	_raven_mmi = MultiMeshInstance3D.new()
+	_raven_mmi.name = "NorthernRavens3D"
+	_raven_mmi.multimesh = mm
+	_raven_mmi.material_override = bmat
+	_raven_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_raven_mmi)
+
+func _build_alpine_valley_mist() -> void:
+	# Soft drifting low-altitude alpine mist clouds framing Blackthorne's waterfalls & passes
+	var bk_pos: Vector3 = _settlement_positions.get("blackthorne_keep", Vector3.ZERO)
+	var gp := GPUParticles3D.new()
+	gp.name = "AlpineValleyMist3D"
+	gp.position = bk_pos + Vector3(0.0, 0.4, 2.5)
+	gp.amount = 32
+	gp.lifetime = 12.0
+	var pmat := ParticleProcessMaterial.new()
+	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pmat.emission_box_extents = Vector3(16.0, 1.4, 14.0)
+	pmat.direction = Vector3(1.0, 0.04, 0.25)
+	pmat.spread = 22.0
+	pmat.initial_velocity_min = 0.25
+	pmat.initial_velocity_max = 0.55
+	pmat.gravity = Vector3.ZERO
+	pmat.scale_min = 2.8
+	pmat.scale_max = 5.4
+	var cgrad := Gradient.new()
+	cgrad.offsets = PackedFloat32Array([0.0, 0.28, 0.72, 1.0])
+	cgrad.colors = PackedColorArray([Color(0.84, 0.89, 0.95, 0.0), Color(0.84, 0.89, 0.95, 0.14), Color(0.84, 0.89, 0.95, 0.12), Color(0.84, 0.89, 0.95, 0.0)])
+	var cramp := GradientTexture1D.new()
+	cramp.gradient = cgrad
+	pmat.color_ramp = cramp
+	gp.process_material = pmat
+
+	var q := QuadMesh.new()
+	q.size = Vector2(2.6, 1.3)
+	var fgrad := Gradient.new()
+	fgrad.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	fgrad.colors = PackedColorArray([Color(1, 1, 1, 0.9), Color(0.92, 0.95, 1, 0.35), Color(1, 1, 1, 0.0)])
+	var ftex := GradientTexture2D.new()
+	ftex.gradient = fgrad
+	ftex.fill = GradientTexture2D.FILL_RADIAL
+	ftex.fill_from = Vector2(0.5, 0.5)
+	ftex.fill_to = Vector2(0.5, 0.0)
+	ftex.width = 32
+	ftex.height = 32
+	var qmat := StandardMaterial3D.new()
+	qmat.albedo_texture = ftex
+	qmat.vertex_color_use_as_albedo = true
+	qmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	qmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	qmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	qmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	q.material = qmat
+	gp.draw_pass_1 = q
+	add_child(gp)
+
+func _build_frontier_raiders() -> void:
+	# Visible rival frontier raiding columns patrolling near Greybridge & Frostgate (click to intercept into 3D Battle!)
+	var patrols: Array = [
+		["greybridge", "frostgate", "Northern Border Raiders", 0.25],
+		["widows_notch", "greybridge", "Valedorn Outriders", 0.65]
+	]
+	for p: Variant in patrols:
+		var a: Array = p as Array
+		var sid_a: String = str(a[0])
+		var sid_b: String = str(a[1])
+		if not _settlement_positions.has(sid_a) or not _settlement_positions.has(sid_b):
+			continue
+		var rnode := Node3D.new()
+		rnode.name = "RaiderColumn_" + sid_a
+		var rig := WeaponSocketRig.new()
+		rig.scale = Vector3.ONE * 0.84
+		rnode.add_child(rig)
+		if rig.setup_character("res://assets/models/characters/char_hostile_vanguard.glb"):
+			rig.apply_armor_palette(Color(0.42, 0.13, 0.13), 0.65, 0.40)
+			rig.apply_character_regalia(&"hostile")
+			rig.equip_weapon(WeaponData.make_preset("wpn_black_banner_halberd"))
+			rig.equip_weapon(WeaponData.make_preset("wpn_war_standard"))
+		add_child(rnode)
+		_raider_nodes.append({
+			"node": rnode,
+			"from": _settlement_positions[sid_a],
+			"to": _settlement_positions[sid_b],
+			"label": str(a[2]),
+			"t": float(a[3]),
+			"dir": 1.0
+		})
+
 func _build_player_army() -> void:
 	army_node = Node3D.new()
 	army_node.name = "BlackBannerArmy3D"
@@ -596,6 +779,9 @@ func _build_player_army() -> void:
 	eldar_rig.scale = Vector3.ONE * 0.92
 	army_node.add_child(eldar_rig)
 	if eldar_rig.setup_character("res://assets/models/characters/char_eldar_garamov.glb"):
+		eldar_rig.apply_armor_palette(Color(0.16, 0.18, 0.21), 0.82, 0.30)
+		eldar_rig.apply_character_regalia(&"eldar")
+		eldar_rig.set_stance_mode(&"sovereign_ready")
 		eldar_rig.equip_weapon(WeaponData.make_preset("wpn_garamov_longsword"))
 		eldar_rig.equip_weapon(WeaponData.make_preset("wpn_war_standard"))
 
@@ -605,6 +791,9 @@ func _build_player_army() -> void:
 		guard.position = Vector3(dx, 0.0, 0.55)
 		army_node.add_child(guard)
 		if guard.setup_character("res://assets/models/characters/char_black_banner_infantry.glb"):
+			guard.apply_armor_palette(Color(0.22, 0.24, 0.28), 0.72, 0.38)
+			guard.apply_character_regalia(&"black_banner")
+			guard.set_stance_mode(&"halberd_guard")
 			guard.equip_weapon(WeaponData.make_preset("wpn_black_banner_halberd"))
 			guard.equip_weapon(WeaponData.make_preset("wpn_kite_shield"))
 
@@ -703,11 +892,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			_dragging_rot = event.pressed
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
-				var hit := _pick_nearest_settlement(event.position)
-				if not hit.is_empty():
-					settlement_clicked.emit(hit)
+				var hit_raider := _pick_nearest_raider(event.position)
+				if not hit_raider.is_empty():
+					Events.battle_requested.emit(hit_raider)
 				else:
-					_dragging_pan = true
+					var hit := _pick_nearest_settlement(event.position)
+					if not hit.is_empty():
+						settlement_clicked.emit(hit)
+					else:
+						_dragging_pan = true
 			else:
 				_dragging_pan = false
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
@@ -723,6 +916,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			target_cam_pos -= fwd * event.relative.y * pan_scale
 		elif _dragging_rot:
 			target_cam_yaw -= event.relative.x * 0.005
+
+func _pick_nearest_raider(screen_pos: Vector2) -> String:
+	for rrec: Dictionary in _raider_nodes:
+		var rn: Node3D = rrec["node"] as Node3D
+		if rn == null or not rn.visible or camera.is_position_behind(rn.global_position):
+			continue
+		var sp := camera.unproject_position(rn.global_position + Vector3(0.0, 1.2, 0.0))
+		if sp.distance_to(screen_pos) < 38.0:
+			return str(rrec["label"])
+	return ""
 
 func _pick_nearest_settlement(screen_pos: Vector2) -> String:
 	var best_id := ""
@@ -771,6 +974,46 @@ func _process(delta: float) -> void:
 			_selection_ring.rotation.y = t * 0.35
 		else:
 			_selection_ring.visible = false
+
+	# Animate soaring northern ravens circling the alpine peaks
+	if _raven_mmi != null and _raven_mmi.multimesh != null:
+		var mm: MultiMesh = _raven_mmi.multimesh
+		for i: int in range(_raven_orbits.size()):
+			var o: Dictionary = _raven_orbits[i]
+			var ang: float = float(o["phase"]) + t * float(o["spd"])
+			var rad: float = float(o["rad"])
+			var ctr: Vector3 = o["center"] as Vector3
+			var pos_b := Vector3(ctr.x + cos(ang) * rad, ctr.y + sin(ang * 2.0) * 0.45, ctr.z + sin(ang) * rad)
+			var tangent := Vector3(-sin(ang), 0.0, cos(ang)).normalized()
+			var flap: float = 0.78 + 0.28 * sin(t * 7.5 + float(i))
+			var b: Basis = Basis.looking_at(tangent, Vector3.UP).scaled(Vector3(float(o["sc"]), float(o["sc"]) * flap, float(o["sc"])))
+			mm.set_instance_transform(i, Transform3D(b, pos_b))
+
+	# Animate patrolling frontier raider columns along northern roads
+	for rrec: Dictionary in _raider_nodes:
+		var rn: Node3D = rrec["node"] as Node3D
+		if rn == null:
+			continue
+		rn.visible = not title_orbit_mode
+		if CampaignState.speed > 0:
+			var r_t: float = float(rrec["t"]) + delta * 0.035 * float(CampaignState.speed) * float(rrec["dir"])
+			if r_t >= 1.0:
+				r_t = 1.0
+				rrec["dir"] = -1.0
+			elif r_t <= 0.0:
+				r_t = 0.0
+				rrec["dir"] = 1.0
+			rrec["t"] = r_t
+		var pa: Vector3 = rrec["from"] as Vector3
+		var pb: Vector3 = rrec["to"] as Vector3
+		var rp: Vector3 = pa.lerp(pb, float(rrec["t"]))
+		var ru: float = clampf(rp.x / WORLD_W + 0.5, 0.0, 1.0)
+		var rv: float = clampf(rp.z / WORLD_H + 0.5, 0.0, 1.0)
+		rp.y = maxf(0.25, sample_height_at_uv(ru, rv))
+		rn.position = rp
+		var look_tgt: Vector3 = pb if float(rrec["dir"]) > 0.0 else pa
+		if rp.distance_squared_to(look_tgt) > 0.05:
+			rn.look_at(Vector3(look_tgt.x, rp.y, look_tgt.z), Vector3.UP)
 
 	# Hide army capsules during cinematic Title Screen orbit so Blackthorne Keep commands the hero shot
 	if army_node != null:

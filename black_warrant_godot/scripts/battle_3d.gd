@@ -24,6 +24,9 @@ var _dragging_orbit: bool = false
 var _volley_timer: float = 0.0
 var _rally_cd: float = 0.0
 var _rally_buff_timer: float = 0.0
+var _brace_timer: float = 0.0
+var _slow_mo: bool = false
+var _cam_shake: float = 0.0
 var _brazier_lights: Array[OmniLight3D] = []
 var _eldar_ring: MeshInstance3D = null
 var _rally_wave: MeshInstance3D = null
@@ -273,6 +276,81 @@ func _build_battle_forest_and_boulders() -> void:
 	bmmi.multimesh = bmm
 	bmmi.material_override = rmat
 	add_child(bmmi)
+
+	# MultiMesh of 1,200 slender dark highland sedge & heather grass tufts carpeting both battle banks (1 draw call!)
+	var g_st := SurfaceTool.new()
+	g_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var g_bot := Color(0.09, 0.13, 0.07)
+	var g_top := Color(0.16, 0.22, 0.11)
+	for blade: int in range(6):
+		var ang: float = float(blade) * TAU / 6.0
+		var bx: float = cos(ang) * 0.09
+		var bz: float = sin(ang) * 0.09
+		var px: float = -sin(ang) * 0.035
+		var pz: float = cos(ang) * 0.035
+		g_st.set_color(g_bot); g_st.set_normal(Vector3.UP); g_st.add_vertex(Vector3(bx - px, 0.0, bz - pz))
+		g_st.set_color(g_bot); g_st.set_normal(Vector3.UP); g_st.add_vertex(Vector3(bx + px, 0.0, bz + pz))
+		g_st.set_color(g_top); g_st.set_normal(Vector3.UP); g_st.add_vertex(Vector3(bx * 1.9, 0.26, bz * 1.9))
+	var grass_mesh: ArrayMesh = g_st.commit()
+	var gmat := StandardMaterial3D.new()
+	gmat.vertex_color_use_as_albedo = true
+	gmat.roughness = 0.98
+	gmat.metallic = 0.0
+	gmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+
+	var g_xfs: Array[Transform3D] = []
+	for _g: int in range(2200):
+		if g_xfs.size() >= 1200:
+			break
+		var gx: float = rng.randf_range(-46.0, 46.0)
+		var gz: float = rng.randf_range(-38.0, 38.0)
+		var rc: float = sin(gx * 0.045) * 2.2
+		if absf(gz - rc) < 7.8:
+			continue
+		if absf(gx) < 3.4:
+			continue
+		var gy: float = _gorge_height(gx, gz)
+		var gsc: float = rng.randf_range(0.65, 1.55)
+		g_xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * gsc), Vector3(gx, gy - 0.04, gz)))
+	var gmm := MultiMesh.new()
+	gmm.transform_format = MultiMesh.TRANSFORM_3D
+	gmm.mesh = grass_mesh
+	gmm.instance_count = g_xfs.size()
+	for i: int in range(g_xfs.size()):
+		gmm.set_instance_transform(i, g_xfs[i])
+	var gmmi := MultiMeshInstance3D.new()
+	gmmi.name = "BattleGrassTufts3D"
+	gmmi.multimesh = gmm
+	gmmi.material_override = gmat
+	gmmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(gmmi)
+
+	# Atmospheric falling northern snow & drifting embers over Greybridge Crossing
+	var snow := GPUParticles3D.new()
+	snow.name = "BattleSnow3D"
+	snow.position = Vector3(0.0, 14.0, 0.0)
+	snow.amount = 380
+	snow.lifetime = 6.0
+	var spmat := ParticleProcessMaterial.new()
+	spmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	spmat.emission_box_extents = Vector3(28.0, 1.0, 24.0)
+	spmat.direction = Vector3(0.35, -1.0, 0.12)
+	spmat.initial_velocity_min = 2.0
+	spmat.initial_velocity_max = 3.6
+	spmat.gravity = Vector3(0.3, -0.5, 0.1)
+	spmat.scale_min = 0.04
+	spmat.scale_max = 0.09
+	snow.process_material = spmat
+	var fq := QuadMesh.new()
+	fq.size = Vector2(0.08, 0.08)
+	var fqmat := StandardMaterial3D.new()
+	fqmat.albedo_color = Color(0.92, 0.96, 1.0, 0.72)
+	fqmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	fqmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	fqmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	fq.material = fqmat
+	snow.draw_pass_1 = fq
+	add_child(snow)
 
 func _build_field_banners_and_barricades() -> void:
 	var oak_mat := StandardMaterial3D.new()
@@ -560,7 +638,8 @@ func start_battle(enemy_name: String) -> void:
 	eldar_data.move_speed = 5.4
 	eldar_soldier = _spawn_soldier(eldar_data, Vector3(0.0, 0.0, 10.2), idx)
 	if eldar_soldier.rig != null:
-		eldar_soldier.rig.apply_armor_palette(Color(0.14, 0.15, 0.18), 0.82, 0.30)
+		eldar_soldier.rig.apply_armor_palette(Color(0.14, 0.155, 0.19), 0.84, 0.28, Color(0.82, 0.65, 0.30))
+		eldar_soldier.rig.apply_character_regalia(&"eldar")
 	idx += 1
 
 	# 2. Black Banner Vanguard Halberdiers & Shieldwall (South Bank)
@@ -580,7 +659,8 @@ func start_battle(enemy_name: String) -> void:
 		d.max_hp = 125.0
 		var u: RiggedSoldier = _spawn_soldier(d, banner_positions[i], idx)
 		if u.rig != null:
-			u.rig.apply_armor_palette(Color(0.22, 0.24, 0.28), 0.72, 0.38)
+			u.rig.apply_armor_palette(Color(0.21, 0.23, 0.27), 0.74, 0.36)
+			u.rig.apply_character_regalia(&"black_banner")
 		idx += 1
 
 	# 3. Blackthorne Siege Crossbowmen (South-East Flank)
@@ -596,10 +676,11 @@ func start_battle(enemy_name: String) -> void:
 		cx.max_hp = 85.0
 		var xu: RiggedSoldier = _spawn_soldier(cx, pos_x, idx)
 		if xu.rig != null:
-			xu.rig.apply_armor_palette(Color(0.26, 0.25, 0.23), 0.45, 0.56)
+			xu.rig.apply_armor_palette(Color(0.25, 0.24, 0.22), 0.48, 0.54)
+			xu.rig.apply_character_regalia(&"black_banner")
 		idx += 1
 
-	# 4. Hostile Crimson-Iron Vanguard & Raiders (North Bank — grounded weathered crimson-steel, never neon!)
+	# 4. Hostile Crimson-Iron Vanguard & Raiders (North Bank — grounded weathered crimson-steel + spangenhelms + cloaks)
 	var enemy_positions: Array[Vector3] = [
 		Vector3(0.0, 0, -10.2), Vector3(-2.3, 0, -11.0), Vector3(2.3, 0, -11.0),
 		Vector3(-1.4, 0, -12.8), Vector3(1.4, 0, -12.8),
@@ -620,7 +701,8 @@ func start_battle(enemy_name: String) -> void:
 		var s: RiggedSoldier = _spawn_soldier(ed, enemy_positions[j], idx)
 		s.rotation_degrees.y = 180.0
 		if s.rig != null:
-			s.rig.apply_armor_palette(Color(0.38, 0.14, 0.14), 0.62, 0.42)
+			s.rig.apply_armor_palette(Color(0.38, 0.14, 0.14), 0.64, 0.42, Color(0.55, 0.50, 0.48))
+			s.rig.apply_character_regalia(&"hostile")
 		idx += 1
 
 func _spawn_soldier(data: UnitData, pos: Vector3, idx: int) -> RiggedSoldier:
@@ -646,6 +728,8 @@ func _clear_units() -> void:
 		vfx_pool.reset_pool()
 
 func end_battle_and_hide() -> void:
+	Engine.time_scale = 1.0
+	_slow_mo = false
 	active = false
 	visible = false
 	_clear_units()
@@ -690,6 +774,7 @@ func trigger_sovereign_rally() -> void:
 	_rally_cd = 12.0
 	_rally_buff_timer = 8.0
 	_rally_wave_t = 0.01
+	_cam_shake = 0.22 * GameSettings.camera_shake_scale
 	if _rally_wave != null:
 		_rally_wave.position = eldar_soldier.global_position + Vector3(0.0, 0.35, 0.0)
 		_rally_wave.visible = true
@@ -699,9 +784,58 @@ func trigger_sovereign_rally() -> void:
 			s.hp = minf(s.max_hp, s.hp + 28.0)
 	CampaignState.add_chronicle("Eldar Garamov sounded the Black Banner Rally Horn at Greybridge!")
 
+func trigger_shieldwall_brace() -> void:
+	if not active:
+		return
+	current_order = "shieldwall"
+	_brace_timer = 6.0
+	_cam_shake = 0.14 * GameSettings.camera_shake_scale
+	AudioManager.play_sfx("sword-draw")
+	for s: RiggedSoldier in soldiers:
+		if is_instance_valid(s) and not s.is_dead and s.unit_data != null and s.unit_data.friendly:
+			s.hp = minf(s.max_hp, s.hp + 14.0)
+			if s.rig != null:
+				s.rig.play_anim(WeaponSocketRig.ANIM_BLOCK, true)
+
+func trigger_fire_volley() -> void:
+	if not active:
+		return
+	_cam_shake = 0.18 * GameSettings.camera_shake_scale
+	AudioManager.play_sfx("crossbow-volley")
+	var enemies: Array[RiggedSoldier] = []
+	for s: RiggedSoldier in soldiers:
+		if is_instance_valid(s) and not s.is_dead and s.unit_data != null and not s.unit_data.friendly:
+			enemies.append(s)
+	if enemies.is_empty():
+		return
+	for i: int in range(mini(5, enemies.size())):
+		var tgt: RiggedSoldier = enemies[i]
+		vfx_pool.spawn_bolt(
+			Vector3(6.5 + float(i) * 0.9, 1.85, 12.2),
+			tgt.global_position + Vector3(0.0, 1.15, 0.0),
+			func() -> void:
+				if is_instance_valid(tgt):
+					tgt.apply_damage(34.0, WeaponData.DamageType.IMPACT, vfx_pool, true)
+		)
+
+func toggle_tactical_slow_mo() -> void:
+	if not active:
+		return
+	_slow_mo = not _slow_mo
+	Engine.time_scale = 0.28 if _slow_mo else 1.0
+
 func issue_order(order_id: String) -> void:
 	if order_id == "rally":
 		trigger_sovereign_rally()
+		return
+	if order_id == "brace":
+		trigger_shieldwall_brace()
+		return
+	if order_id == "fire_volley":
+		trigger_fire_volley()
+		return
+	if order_id == "slow_mo":
+		toggle_tactical_slow_mo()
 		return
 	current_order = order_id
 	if order_id == "charge":
@@ -762,8 +896,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		_cam_yaw -= mm.relative.x * 0.005
 		_cam_pitch = clampf(_cam_pitch - mm.relative.y * 0.004, -1.15, -0.22)
 	elif event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
-		if (event as InputEventKey).keycode == KEY_R:
+		var kc: Key = (event as InputEventKey).keycode
+		if kc == KEY_R:
 			trigger_sovereign_rally()
+		elif kc == KEY_T:
+			trigger_shieldwall_brace()
+		elif kc == KEY_G:
+			trigger_fire_volley()
+		elif kc == KEY_SPACE:
+			toggle_tactical_slow_mo()
 
 func _update_battle_camera(delta: float) -> void:
 	if battle_cam == null or _qa_closeup_active:
@@ -783,7 +924,11 @@ func _update_battle_camera(delta: float) -> void:
 		_cam_target.x = clampf(_cam_target.x, -26.0, 26.0)
 		_cam_target.z = clampf(_cam_target.z, -24.0, 24.0)
 	var offset := Vector3(0.0, sin(-_cam_pitch) * _cam_dist, cos(-_cam_pitch) * _cam_dist).rotated(Vector3.UP, _cam_yaw)
-	battle_cam.look_at_from_position(_cam_target + offset, _cam_target, Vector3.UP)
+	var shake_v := Vector3.ZERO
+	if _cam_shake > 0.005:
+		_cam_shake = maxf(0.0, _cam_shake - delta * 1.4)
+		shake_v = Vector3(randf_range(-1.0, 1.0), randf_range(-0.6, 0.6), randf_range(-1.0, 1.0)) * _cam_shake
+	battle_cam.look_at_from_position(_cam_target + offset + shake_v, _cam_target, Vector3.UP)
 
 func _physics_process(delta: float) -> void:
 	if not visible:
@@ -800,6 +945,7 @@ func _physics_process(delta: float) -> void:
 
 	_rally_cd = maxf(0.0, _rally_cd - delta)
 	_rally_buff_timer = maxf(0.0, _rally_buff_timer - delta)
+	_brace_timer = maxf(0.0, _brace_timer - delta)
 	if _rally_wave != null and _rally_wave.visible:
 		_rally_wave_t += delta * 2.4
 		var sc: float = 1.0 + _rally_wave_t * 12.0
@@ -830,6 +976,8 @@ func _physics_process(delta: float) -> void:
 				alive_e += 1
 
 	if alive_e == 0 or alive_f == 0:
+		Engine.time_scale = 1.0
+		_slow_mo = false
 		active = false
 		var victory: bool = (alive_e == 0)
 		var f_loss: int = 0

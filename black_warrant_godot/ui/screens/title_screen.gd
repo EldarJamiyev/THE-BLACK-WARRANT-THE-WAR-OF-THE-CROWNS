@@ -115,3 +115,14 @@ func _build_ui() -> void:
 	b_quit.custom_minimum_size = Vector2(360, 42)
 	b_quit.pressed.connect(func() -> void: exit_requested.emit())
 	vb.add_child(b_quit)
+
+	var foot := Label.new()
+	foot.text = "GODOT 4.8 VULKAN FORWARD+ · COLLECTOR'S SOVEREIGN EDITION"
+	foot.anchor_top = 1.0
+	foot.anchor_bottom = 1.0
+	foot.offset_left = 76
+	foot.offset_top = -34
+	foot.offset_bottom = -12
+	foot.offset_right = 620
+	UITokens.style_mono_label(foot, 11, UITokens.BRASS_MUTED)
+	add_child(foot)

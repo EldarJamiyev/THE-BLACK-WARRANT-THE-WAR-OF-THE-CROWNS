@@ -164,22 +164,25 @@ void fragment() {
 		terrain_col = mix(terrain_col, vellum, parchment_blend);
 	}
 
-	// Alpine Rivers + Dramatic Foaming White Waterfalls on Steep Cliffs!
-	float river_m = smoothstep(0.20, 0.58, rv.r) * v_land;
-	float river_bank = smoothstep(0.09, 0.24, rv.r) * (1.0 - river_m) * v_land;
-	float waterfall_m = smoothstep(0.11, 0.26, slope) * river_m;
+	// Alpine Rivers + Multi-Strand Cascading Mountain Waterfalls with Misty Blue-White Spray!
+	float river_m = smoothstep(0.24, 0.62, rv.r) * v_land;
+	float river_bank = smoothstep(0.11, 0.27, rv.r) * (1.0 - river_m) * v_land;
+	float waterfall_m = smoothstep(0.12, 0.28, slope) * river_m;
 
-	float flow_valley = fbm(world_uv * vec2(240.0, 120.0) + vec2(TIME * 0.28, TIME * 0.22));
-	float flow_fall = fbm(world_uv * vec2(320.0, 90.0) + vec2(0.0, -TIME * 1.65));
-	float fall_foam = smoothstep(0.28, 0.72, flow_fall);
+	float flow_valley = fbm(world_uv * vec2(260.0, 130.0) + vec2(TIME * 0.28, TIME * 0.22));
+	// Vertical multi-strand streaks so cliff waterfalls look like braided alpine cascades, not flat paint!
+	float strand_a = fbm(world_uv * vec2(620.0, 75.0) + vec2(0.0, -TIME * 1.95));
+	float strand_b = fbm(world_uv * vec2(340.0, 48.0) + vec2(0.4, -TIME * 1.35));
+	float braided = smoothstep(0.32, 0.72, strand_a * 0.6 + strand_b * 0.4);
 
-	vec3 valley_water = mix(vec3(0.05, 0.14, 0.20), vec3(0.16, 0.30, 0.36), flow_valley * 0.75);
-	// Bright frothy waterfall mist & whitewater cascade
-	vec3 fall_water = mix(vec3(0.56, 0.68, 0.76), vec3(0.94, 0.97, 1.0), fall_foam * 0.88);
+	vec3 valley_water = mix(vec3(0.045, 0.135, 0.195), vec3(0.14, 0.28, 0.35), flow_valley * 0.78);
+	// Translucent wet slate rock showing through braided whitewater streams
+	vec3 wet_cliff = dark_basalt * 0.58;
+	vec3 fall_water = mix(mix(wet_cliff, vec3(0.38, 0.52, 0.62), 0.55), vec3(0.84, 0.90, 0.96), braided * 0.86);
 	vec3 water_col = mix(valley_water, fall_water, waterfall_m);
 	// Wet dark river stones along shoreline
-	terrain_col = mix(terrain_col, dark_basalt * 0.72, river_bank * 0.75);
-	terrain_col = mix(terrain_col, water_col, river_m);
+	terrain_col = mix(terrain_col, dark_basalt * 0.68, river_bank * 0.78);
+	terrain_col = mix(terrain_col, water_col, river_m * mix(1.0, 0.55 + 0.45 * braided, waterfall_m));
 
 	vec3 seabed = vec3(0.025, 0.055, 0.095);
 	terrain_col = mix(seabed, terrain_col, smoothstep(0.15, 0.55, v_land));

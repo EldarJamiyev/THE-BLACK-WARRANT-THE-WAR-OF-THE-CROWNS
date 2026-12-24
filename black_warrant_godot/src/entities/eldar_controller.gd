@@ -58,12 +58,13 @@ func _ready() -> void:
 	stand_check.collision_mask = 1
 	add_child(stand_check)
 
-	# Real rigged Eldar Garamov with BoneAttachment3D weapon sockets & dignified ready stance
+	# Real rigged Eldar Garamov with BoneAttachment3D weapon sockets, fur mantle, cape & dignified ready stance
 	rig = WeaponSocketRig.new()
 	rig.name = "EldarKeepRig"
 	add_child(rig)
 	rig.setup_character("res://assets/models/characters/char_eldar_garamov.glb")
-	rig.apply_armor_palette(Color(0.16, 0.17, 0.20), 0.78, 0.32)
+	rig.apply_armor_palette(Color(0.16, 0.175, 0.21), 0.82, 0.30, Color(0.80, 0.64, 0.30))
+	rig.apply_character_regalia(&"eldar")
 	rig.set_stance_mode(&"sovereign_ready")
 
 	inventory = InventoryResource.new()
