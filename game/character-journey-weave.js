@@ -490,6 +490,21 @@ const SUPPLEMENTAL_JOURNEYS = Object.freeze({
     supplementalHistoryDocument: 'manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md',
     dossierSummary: 'Halvar’s paternal kinship, the Ashen Hearth, a twelve-event operational record, the independent Unpardoned and his unresolved vendetta against Bastian Harrow.',
     runtimeGuidance: 'Present Halvar as sober, disciplined and evidence-bounded. He is a supplemental external NPC at Wolfhaven/Rimegard, not a Domain resident, official soldier or sovereign subordinate. He can provide limited reports, refuse an operation and attend a supervised Frostgate Outer Hall parley after the staged campaign events. Never grant omniscient knowledge of Harrow or the unnamed Bitterglass Custody Warden; preserve the Rimegard two-survivor ledger, all force totals and the closed frontier. His grief explains but does not excuse his crimes. Authorial scenes are guidance, not automatic shared NPC memories.'
+  }),
+  aldric_iii: Object.freeze({
+    characterId: 'aldric_iii',
+    document: 'manuscript/king-aldric-iii/README.md',
+    foundationDocument: 'game/aldric-iii-canon.js',
+    campaignDocument: CAMPAIGN_STORY_FILE,
+    relationshipDocument: RELATIONSHIP_STORY_FILE,
+    storyCycleDocument: MAIN_STORY_CYCLE_FILE,
+    supplementalStoryCycleDocuments: [HISTORY_XLIV_DOCUMENT],
+    mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
+    biographicalManuscriptDocument: null,
+    supplementalHistoryDocuments: [HISTORY_XLIV_DOCUMENT],
+    supplementalHistoryDocument: HISTORY_XLIV_DOCUMENT,
+    dossierSummary: 'Deceased historical King Aldric III, the Last Lion. His thirty-year reign is reconstructed through bounded documents and witnesses; Volume XLIV adds one relay-horse scene within the Machinery of the Crown phase.',
+    runtimeGuidance: VOLUME_XLIV_STORY_GUIDANCE.aldric_iii
   })
 });
 
