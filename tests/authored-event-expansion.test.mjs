@@ -321,7 +321,7 @@ test('all 694 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 725, 'consequence profiles must not change the 719-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 725, 'consequence profiles must not change the 725-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
