@@ -1,7 +1,0 @@
-/* Local Offline Typography Fallback Sheet (Zero External Dependencies) */
-:root {
-  --font-display: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-  --font-prose: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-ui: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
-}

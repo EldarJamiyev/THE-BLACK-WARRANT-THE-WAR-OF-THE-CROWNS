@@ -1,0 +1,116 @@
+class_name TitleScreen
+extends Control
+## TitleScreen — Cinematic Live-3D Opening Over Blackthorne Keep (Packaged Cinzel Display + 4 Calm Actions).
+
+signal begin_campaign_requested()
+signal continue_campaign_requested()
+signal open_archive_requested()
+signal exit_requested()
+
+var _btn_continue: Button
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_build_ui()
+
+func _build_ui() -> void:
+	# Seamless oak-black horizontal fade over live 3D Blackthorne Keep
+	var scrim := TextureRect.new()
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.54, 1.0])
+	grad.colors = PackedColorArray([
+		Color(0.05, 0.04, 0.032, 0.90),
+		Color(0.05, 0.04, 0.032, 0.64),
+		Color(0.05, 0.04, 0.032, 0.0)
+	])
+	var gtex := GradientTexture2D.new()
+	gtex.gradient = grad
+	gtex.fill = GradientTexture2D.FILL_LINEAR
+	gtex.fill_from = Vector2(0.0, 0.5)
+	gtex.fill_to = Vector2(1.0, 0.5)
+	gtex.width = 256
+	gtex.height = 4
+	scrim.texture = gtex
+	scrim.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	scrim.stretch_mode = TextureRect.STRETCH_SCALE
+	scrim.anchor_right = 0.50
+	scrim.anchor_bottom = 1.0
+	add_child(scrim)
+
+	var vb := VBoxContainer.new()
+	vb.anchor_top = 0.5
+	vb.anchor_bottom = 0.5
+	vb.offset_left = 76
+	vb.offset_right = 510
+	vb.offset_top = -240
+	vb.offset_bottom = 240
+	vb.add_theme_constant_override("separation", 16)
+	add_child(vb)
+
+	var crest_row := HBoxContainer.new()
+	crest_row.add_theme_constant_override("separation", 10)
+	vb.add_child(crest_row)
+
+	var ic := TextureRect.new()
+	ic.texture = UITokens.icon("war_table")
+	ic.custom_minimum_size = Vector2(22, 22)
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	crest_row.add_child(ic)
+
+	var kicker := Label.new()
+	kicker.text = "HOUSE GARAMOV · THE VALEDORN CHRONICLE"
+	UITokens.style_ui_label(kicker, 12, UITokens.BRASS)
+	crest_row.add_child(kicker)
+
+	var h1 := Label.new()
+	h1.text = "THE BLACK\nWARRANT"
+	UITokens.style_display_label(h1, 56, UITokens.IVORY)
+	vb.add_child(h1)
+
+	var sub := Label.new()
+	sub.text = "THE WAR OF THE CROWNS"
+	UITokens.style_display_label(sub, 19, UITokens.BRASS_BRIGHT)
+	vb.add_child(sub)
+
+	var rule := ColorRect.new()
+	rule.color = UITokens.BRASS_MUTED
+	rule.custom_minimum_size = Vector2(0, 1)
+	vb.add_child(rule)
+
+	var intro := Label.new()
+	intro.text = "King Aldric III is dead. The High Throne stands vacant.\nCommand Eldar Garamov and the Black Banner."
+	UITokens.style_serif_label(intro, 15, UITokens.IVORY_MUTED, true)
+	vb.add_child(intro)
+
+	var spacer := Control.new()
+	spacer.custom_minimum_size = Vector2(0, 8)
+	vb.add_child(spacer)
+
+	var b_new := Button.new()
+	b_new.text = "Begin Day 1 Campaign"
+	b_new.custom_minimum_size = Vector2(360, 50)
+	b_new.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+	b_new.add_theme_font_override("font", UITokens.font_display())
+	b_new.add_theme_font_size_override("font_size", 16)
+	b_new.pressed.connect(func() -> void: begin_campaign_requested.emit())
+	vb.add_child(b_new)
+
+	_btn_continue = Button.new()
+	_btn_continue.text = "Continue Sealed Chronicle"
+	_btn_continue.custom_minimum_size = Vector2(360, 44)
+	_btn_continue.disabled = not CampaignState.has_save()
+	_btn_continue.pressed.connect(func() -> void: continue_campaign_requested.emit())
+	vb.add_child(_btn_continue)
+
+	var b_arch := Button.new()
+	b_arch.text = "The Grand Archive (1,025 Cards · 127 Persons)"
+	b_arch.custom_minimum_size = Vector2(360, 44)
+	b_arch.pressed.connect(func() -> void: open_archive_requested.emit())
+	vb.add_child(b_arch)
+
+	var b_quit := Button.new()
+	b_quit.text = "Exit to Desktop"
+	b_quit.custom_minimum_size = Vector2(360, 42)
+	b_quit.pressed.connect(func() -> void: exit_requested.emit())
+	vb.add_child(b_quit)

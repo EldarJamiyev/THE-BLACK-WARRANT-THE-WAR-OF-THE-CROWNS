@@ -97,7 +97,10 @@
       "path": "assets/design-refs/portraits/mathias-wrenford.jpg",
       "generator": "nano-banana-3",
       "inspected": true,
-      "targets": ["assets/art/extended/mathias-wrenford-steady-hand.webp", "game/canon-data.js"],
+      "targets": [
+        "assets/art/extended/mathias-wrenford-steady-hand.webp",
+        "game/canon-data.js"
+      ],
       "notes": "Flemish chiaroscuro oil portrait replacing SVG placeholder for Mathias Wrenford."
     },
     "portrait_isolde_fenwick": {
@@ -106,7 +109,10 @@
       "path": "assets/design-refs/portraits/isolde-fenwick.jpg",
       "generator": "nano-banana-3",
       "inspected": true,
-      "targets": ["assets/art/extended/isolde-fenwick-quiet-healer.webp", "game/canon-data.js"],
+      "targets": [
+        "assets/art/extended/isolde-fenwick-quiet-healer.webp",
+        "game/canon-data.js"
+      ],
       "notes": "Flemish chiaroscuro oil portrait replacing SVG placeholder for Isolde Fenwick."
     },
     "portrait_tristan_valehart": {
@@ -115,7 +121,10 @@
       "path": "assets/design-refs/portraits/tristan-valehart.jpg",
       "generator": "nano-banana-3",
       "inspected": true,
-      "targets": ["assets/art/extended/tristan-valehart-keeper-of-the-stables.webp", "game/canon-data.js"],
+      "targets": [
+        "assets/art/extended/tristan-valehart-keeper-of-the-stables.webp",
+        "game/canon-data.js"
+      ],
       "notes": "Flemish chiaroscuro oil portrait replacing SVG placeholder for Tristan Valehart."
     },
     "portrait_eveline_rosenthal": {
@@ -124,7 +133,10 @@
       "path": "assets/design-refs/portraits/eveline-rosenthal.jpg",
       "generator": "nano-banana-3",
       "inspected": true,
-      "targets": ["assets/art/extended/eveline-rosenthal-silver-envoy.webp", "game/canon-data.js"],
+      "targets": [
+        "assets/art/extended/eveline-rosenthal-silver-envoy.webp",
+        "game/canon-data.js"
+      ],
       "notes": "Flemish chiaroscuro oil portrait replacing SVG placeholder for Lady Eveline Rosenthal."
     },
     "portrait_malcolm_greymark": {
@@ -133,8 +145,24 @@
       "path": "assets/design-refs/portraits/malcolm-greymark.jpg",
       "generator": "nano-banana-3",
       "inspected": true,
-      "targets": ["assets/art/extended/malcolm-greymark-house-marshal.webp", "game/canon-data.js"],
+      "targets": [
+        "assets/art/extended/malcolm-greymark-house-marshal.webp",
+        "game/canon-data.js"
+      ],
       "notes": "Flemish chiaroscuro oil portrait replacing SVG placeholder for Malcolm Greymark (House Marshal)."
+    },
+    "northern_sovereign_godot_hud_v1": {
+      "id": "northern_sovereign_godot_hud_v1",
+      "domain": "ui",
+      "path": "assets/design-refs/ui/northern-sovereign-godot-hud-v1.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "black_warrant_godot/ui/theme/ui_tokens.gd",
+        "black_warrant_godot/ui/hud/campaign_hud.tscn",
+        "black_warrant_godot/ui/screens/settlement_inspector.tscn"
+      ],
+      "notes": "Northern Sovereign War Table 3D Godot HUD: 68px dark oak & brass top command bar with 4 JetBrains Mono resource chips, 80px vertical left rail with wax-crimson active badge, 390px collapsible aged vellum Blackthorne Keep dossier, and compact bottom-right map lens dock."
     }
   }
 }

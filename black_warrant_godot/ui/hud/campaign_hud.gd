@@ -1,0 +1,282 @@
+class_name CampaignHUD
+extends Control
+## CampaignHUD — The Northern Sovereign War Table (68px Top Command Bar, 80px Left Vertical Rail,
+## Bottom-Right Map Lens Dock — faithful to northern-sovereign-godot-hud-v1.jpg, 85%+ open 3D world).
+
+signal nav_selected(tab_id: String)
+signal lens_selected(lens_id: String)
+signal focus_home_requested()
+signal save_requested()
+
+var chip_treasury: ResourceChip
+var chip_grain: ResourceChip
+var chip_banner: ResourceChip
+var chip_electors: ResourceChip
+var lbl_date: Label
+var lbl_track: Label
+var btn_mute: Button
+var speed_buttons: Array[Button] = []
+var nav_buttons: Dictionary = {}
+var lens_buttons: Dictionary = {}
+var active_lens: String = "terrain"
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_build_top_bar()
+	_build_left_rail()
+	_build_lens_dock()
+	set_active_nav("war_table")
+	set_active_lens("terrain")
+
+func _build_top_bar() -> void:
+	var bar := PanelContainer.new()
+	bar.anchor_right = 1.0
+	bar.offset_bottom = 68
+	bar.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(true))
+	add_child(bar)
+
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 14)
+	bar.add_child(h)
+
+	# House Garamov Crest + Cinzel Title
+	var crest_box := HBoxContainer.new()
+	crest_box.add_theme_constant_override("separation", 10)
+	h.add_child(crest_box)
+
+	var crest_panel := PanelContainer.new()
+	crest_panel.add_theme_stylebox_override("panel", UITokens.make_button_style(UITokens.BLACK_IRON, UITokens.BRASS, 2))
+	crest_panel.custom_minimum_size = Vector2(44, 46)
+	var crest_ic := TextureRect.new()
+	crest_ic.texture = UITokens.icon("war_table")
+	crest_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	crest_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	crest_panel.add_child(crest_ic)
+	crest_box.add_child(crest_panel)
+
+	var house_vb := VBoxContainer.new()
+	house_vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	house_vb.add_theme_constant_override("separation", 0)
+	crest_box.add_child(house_vb)
+
+	var h_title := Label.new()
+	h_title.text = "HOUSE GARAMOV"
+	UITokens.style_display_label(h_title, 19, UITokens.BRASS_BRIGHT)
+	house_vb.add_child(h_title)
+
+	var h_sub := Label.new()
+	h_sub.text = "THE WAR TABLE"
+	UITokens.style_ui_label(h_sub, 10, UITokens.IVORY_MUTED)
+	house_vb.add_child(h_sub)
+
+	var sp_l := Control.new()
+	sp_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(sp_l)
+
+	# 4 Crafted Resource Chips (JetBrains Mono tabular data)
+	var chips_hb := HBoxContainer.new()
+	chips_hb.add_theme_constant_override("separation", 8)
+	h.add_child(chips_hb)
+
+	chip_treasury = ResourceChip.new()
+	chips_hb.add_child(chip_treasury)
+	chip_treasury.configure("treasury", "TREASURY", "38,500 SM")
+
+	chip_grain = ResourceChip.new()
+	chips_hb.add_child(chip_grain)
+	chip_grain.configure("supply", "WINTER GRAIN", "1,900 t")
+
+	chip_banner = ResourceChip.new()
+	chips_hb.add_child(chip_banner)
+	chip_banner.configure("host", "BLACK BANNER", "200 / 1,000")
+
+	chip_electors = ResourceChip.new()
+	chips_hb.add_child(chip_electors)
+	chip_electors.configure("realm", "ELECTORS", "1 / 7")
+
+	var sp_r := Control.new()
+	sp_r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(sp_r)
+
+	# Time / Speed Cluster + Date beneath (matching NB3 top-right cluster)
+	var time_vb := VBoxContainer.new()
+	time_vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	time_vb.add_theme_constant_override("separation", 2)
+	h.add_child(time_vb)
+
+	var speed_hb := HBoxContainer.new()
+	speed_hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	speed_hb.add_theme_constant_override("separation", 4)
+	time_vb.add_child(speed_hb)
+
+	var speed_labels: Array[String] = ["II", "1x", "2x", "3x"]
+	for i: int in range(4):
+		var sb := Button.new()
+		sb.text = speed_labels[i]
+		sb.custom_minimum_size = Vector2(34, 26)
+		sb.add_theme_font_override("font", UITokens.font_mono())
+		sb.add_theme_font_size_override("font_size", 12)
+		var spd_idx: int = i
+		sb.pressed.connect(func() -> void: CampaignState.set_speed(spd_idx))
+		speed_hb.add_child(sb)
+		speed_buttons.append(sb)
+
+	lbl_date = Label.new()
+	lbl_date.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UITokens.style_mono_label(lbl_date, 11, UITokens.IVORY_MUTED)
+	time_vb.add_child(lbl_date)
+
+	# Soundtrack Mute / Next Compact Control
+	var aud_vb := VBoxContainer.new()
+	aud_vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	aud_vb.add_theme_constant_override("separation", 1)
+	h.add_child(aud_vb)
+
+	var aud_hb := HBoxContainer.new()
+	aud_hb.add_theme_constant_override("separation", 4)
+	aud_vb.add_child(aud_hb)
+
+	btn_mute = Button.new()
+	btn_mute.icon = UITokens.icon("audio")
+	btn_mute.expand_icon = true
+	btn_mute.custom_minimum_size = Vector2(36, 30)
+	btn_mute.tooltip_text = "Toggle Soundtrack Mute"
+	btn_mute.pressed.connect(func() -> void:
+		var muted: bool = AudioManager.toggle_mute()
+		btn_mute.modulate = Color(0.55, 0.50, 0.45) if muted else Color.WHITE
+	)
+	aud_hb.add_child(btn_mute)
+
+	var btn_next := Button.new()
+	btn_next.text = "NEXT"
+	btn_next.custom_minimum_size = Vector2(46, 30)
+	btn_next.add_theme_font_size_override("font_size", 10)
+	btn_next.tooltip_text = "Next Track (40-Track Soundtrack)"
+	btn_next.pressed.connect(func() -> void: AudioManager.play_next_track())
+	aud_hb.add_child(btn_next)
+
+	lbl_track = Label.new()
+	lbl_track.text = "Dawn Watch"
+	lbl_track.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	UITokens.style_ui_label(lbl_track, 10, UITokens.BRASS)
+	aud_vb.add_child(lbl_track)
+
+func _build_left_rail() -> void:
+	var rail_panel := PanelContainer.new()
+	rail_panel.anchor_top = 0.0
+	rail_panel.offset_left = 10
+	rail_panel.offset_top = 82
+	rail_panel.offset_right = 94
+	rail_panel.offset_bottom = 626
+	rail_panel.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+	add_child(rail_panel)
+
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 5)
+	rail_panel.add_child(vb)
+
+	var items: Array = [
+		["war_table", "war_table", "War Table", "Living 3D Continent"],
+		["keep", "keep", "Keep", "Walk Blackthorne Great Hall [K]"],
+		["court", "court", "Court", "The Royal Court & Parley (127 Persons)"],
+		["domain", "realm", "Domain", "Garamov Domain, Granaries & Deep Reach"],
+		["host", "host", "Host", "The Black Banner — 3D Tactical Drill"],
+		["crowns", "diplomacy", "Crowns", "Foreign Crowns & Seven Electors"],
+		["archive", "chronicle", "Archive", "The Grand Archive (1,025 Story Cards)"],
+		["settings", "settings", "Settings", "Game, Vulkan & Accessibility"]
+	]
+	for entry: Variant in items:
+		var arr: Array = entry as Array
+		var tab_id: String = str(arr[0])
+		var btn := NavRailButton.new()
+		vb.add_child(btn)
+		btn.configure(str(arr[1]), str(arr[2]), str(arr[3]))
+		btn.pressed.connect(func() -> void: nav_selected.emit(tab_id))
+		nav_buttons[tab_id] = btn
+
+func _build_lens_dock() -> void:
+	var dock := PanelContainer.new()
+	dock.anchor_left = 1.0
+	dock.anchor_top = 1.0
+	dock.anchor_right = 1.0
+	dock.anchor_bottom = 1.0
+	dock.offset_left = -506
+	dock.offset_top = -62
+	dock.offset_right = -16
+	dock.offset_bottom = -14
+	dock.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+	add_child(dock)
+
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 6)
+	dock.add_child(hb)
+
+	for lens: Array in [["Terrain", "terrain"], ["Political", "political"], ["Parchment", "parchment"], ["Winter", "winter"]]:
+		var b := Button.new()
+		b.text = str(lens[0])
+		b.custom_minimum_size = Vector2(86, 32)
+		var lid: String = str(lens[1])
+		b.pressed.connect(func() -> void:
+			set_active_lens(lid)
+			lens_selected.emit(lid)
+		)
+		hb.add_child(b)
+		lens_buttons[lid] = b
+
+	var sep := ColorRect.new()
+	sep.color = UITokens.BRASS_MUTED
+	sep.custom_minimum_size = Vector2(1, 24)
+	sep.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hb.add_child(sep)
+
+	var b_home := Button.new()
+	b_home.icon = UITokens.icon("atlas")
+	b_home.expand_icon = true
+	b_home.custom_minimum_size = Vector2(38, 32)
+	b_home.tooltip_text = "Center on Blackthorne Keep [Home]"
+	b_home.pressed.connect(func() -> void: focus_home_requested.emit())
+	hb.add_child(b_home)
+
+	var b_save := Button.new()
+	b_save.icon = UITokens.icon("save")
+	b_save.expand_icon = true
+	b_save.custom_minimum_size = Vector2(38, 32)
+	b_save.tooltip_text = "Seal & Save Chronicle [F5]"
+	b_save.pressed.connect(func() -> void: save_requested.emit())
+	hb.add_child(b_save)
+
+func set_active_nav(tab_id: String) -> void:
+	for k: String in nav_buttons.keys():
+		var nb: NavRailButton = nav_buttons[k] as NavRailButton
+		nb.set_active(k == tab_id)
+
+func set_active_lens(lens_id: String) -> void:
+	active_lens = lens_id
+	for k: String in lens_buttons.keys():
+		var b: Button = lens_buttons[k] as Button
+		if k == lens_id:
+			b.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+		else:
+			b.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
+
+func refresh_state() -> void:
+	if chip_treasury == null:
+		return
+	chip_treasury.set_value("%s SM" % UITokens.format_int(CampaignState.treasury_sm))
+	var grain_col: Color = UITokens.WAX_CRIMSON_HOV if CampaignState.winter_grain_t < 600 else UITokens.IVORY
+	chip_grain.set_value("%s t" % UITokens.format_int(CampaignState.winter_grain_t), grain_col)
+	chip_banner.set_value("%d / %s" % [CampaignState.black_banner_active, UITokens.format_int(CampaignState.black_banner_sworn)])
+	chip_electors.set_value("%d / %d" % [CampaignState.electors_pledged, CampaignState.electors_total], UITokens.BRASS_BRIGHT)
+	lbl_date.text = "Day %d · %s · %02d:00" % [CampaignState.campaign_day, CampaignState.season, CampaignState.hour_of_day]
+
+	for i: int in range(speed_buttons.size()):
+		var sb: Button = speed_buttons[i]
+		if i == CampaignState.speed:
+			sb.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+		else:
+			sb.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
+
+func set_track_title(title_text: String) -> void:
+	if lbl_track != null:
+		lbl_track.text = title_text.substr(0, 22)

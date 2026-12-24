@@ -750,8 +750,10 @@ func bind_labels_layer(ctrl: Control) -> void:
 
 		var lbl := Label.new()
 		lbl.text = str(s.get("name", sid))
-		lbl.add_theme_font_size_override("font_size", 13 if (sid == "blackthorne_keep" or is_cap) else 11)
-		lbl.add_theme_color_override("font_color", Color(0.96, 0.88, 0.68) if sid == "blackthorne_keep" else Color(0.92, 0.89, 0.81))
+		if sid == "blackthorne_keep" or is_cap:
+			UITokens.style_display_label(lbl, 12, UITokens.BRASS_BRIGHT if sid == "blackthorne_keep" else UITokens.IVORY)
+		else:
+			UITokens.style_ui_label(lbl, 11, UITokens.IVORY)
 		pill.add_child(lbl)
 		labels_layer.add_child(pill)
 		_settlement_labels[sid] = { "panel": pill, "is_cap": is_cap or sid == "blackthorne_keep" }

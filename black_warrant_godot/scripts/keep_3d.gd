@@ -105,11 +105,19 @@ func _build_great_hall() -> void:
 
 	_hearth_light = OmniLight3D.new()
 	_hearth_light.light_color = Color(1.0, 0.62, 0.28)
-	_hearth_light.light_energy = 5.2
-	_hearth_light.omni_range = 24.0
+	_hearth_light.light_energy = 5.6
+	_hearth_light.omni_range = 26.0
 	_hearth_light.shadow_enabled = true
 	_hearth_light.position = Vector3(0.0, 2.2, -13.2)
 	add_child(_hearth_light)
+
+	# Warm front-fill royal chandelier light over War-Table so Eldar & Court armor reads crisply
+	var table_fill := OmniLight3D.new()
+	table_fill.light_color = Color(1.0, 0.84, 0.64)
+	table_fill.light_energy = 3.4
+	table_fill.omni_range = 18.0
+	table_fill.position = Vector3(0.0, 4.6, 3.0)
+	add_child(table_fill)
 
 	# Warm hammered-brass wall sconce lights & real 8K watch braziers
 	for sp: Vector3 in [Vector3(-6.2, 0.0, -5.5), Vector3(6.2, 0.0, -5.5), Vector3(-6.2, 0.0, 5.5), Vector3(6.2, 0.0, 5.5)]:

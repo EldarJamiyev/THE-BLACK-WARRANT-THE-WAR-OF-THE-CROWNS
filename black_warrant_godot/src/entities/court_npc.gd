@@ -32,18 +32,43 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	rig.setup_character(char_glb)
 	if not weapon_id.is_empty():
 		rig.equip_weapon(WeaponData.make_preset(weapon_id))
+	# Grounded contact shadow disc on slate flagstones
+	var sh := MeshInstance3D.new()
+	var sm := CylinderMesh.new()
+	sm.top_radius = 0.48
+	sm.bottom_radius = 0.52
+	sm.height = 0.012
+	sh.mesh = sm
+	var smat := StandardMaterial3D.new()
+	smat.albedo_color = Color(0.02, 0.015, 0.01, 0.58)
+	smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sh.material_override = smat
+	sh.position = Vector3(0.0, 0.015, 0.0)
+	add_child(sh)
 
-	# Clean floating oak-gold nameplate label in 3D space
+	# Clean floating Cinzel/oak-gold nameplate label in 3D space
 	var lbl := Label3D.new()
 	lbl.text = "%s\n%s" % [display_name, role_title]
-	lbl.font_size = 32
-	lbl.pixel_size = 0.0045
+	lbl.font = UITokens.font_display()
+	lbl.font_size = 28
+	lbl.pixel_size = 0.0042
 	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	lbl.modulate = Color(0.96, 0.89, 0.72)
-	lbl.outline_modulate = Color(0.08, 0.06, 0.04)
-	lbl.outline_size = 8
-	lbl.position = Vector3(0.0, 2.25, 0.0)
+	lbl.modulate = UITokens.IVORY
+	lbl.outline_modulate = Color(0.07, 0.055, 0.04)
+	lbl.outline_size = 7
+	lbl.position = Vector3(0.0, 2.22, 0.0)
 	add_child(lbl)
+
+var _sway_phase: float = 0.0
+
+func _process(delta: float) -> void:
+	if rig == null or not is_visible_in_tree():
+		return
+	_sway_phase += delta
+	# Subtle grounded aristocratic breathing & weight shift
+	rig.position.y = sin(_sway_phase * 1.45 + global_position.x) * 0.012
+	rig.rotation.z = sin(_sway_phase * 0.72 + global_position.z) * 0.018
 
 func get_interact_label() -> String:
 	return "Parley with %s" % display_name

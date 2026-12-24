@@ -17,3 +17,9 @@ All external code and 3D/texture/audio assets integrated into `black_warrant_god
 - **Halberd** (`77ca90fef77b45a99ff5865709bf293b`, by `Dasamura`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/halberd-77ca90fef77b45a99ff5865709bf293b)
 - **Medieval Kite Shield** (`ef454e3700a7462eb27af245e685529a`, by `iedalton`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/medieval-kite-shield-ef454e3700a7462eb27af245e685529a)
 - **Heavy Crossbow (Free)** (`1dc0b1e982a749c6a2fd595372b094c4`, by `wolfgar74`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/heavy-crossbow-free-1dc0b1e982a749c6a2fd595372b094c4)
+
+## Packaged Typography (SIL Open Font License 1.1)
+- **Cinzel** (`black_warrant_godot/assets/fonts/Cinzel-Bold.ttf`, Natanael Gama / Google Fonts) — **SIL OFL 1.1**
+- **Source Sans 3** (`black_warrant_godot/assets/fonts/SourceSans3-Regular.ttf`, Adobe / Google Fonts) — **SIL OFL 1.1**
+- **Source Serif 4** (`black_warrant_godot/assets/fonts/SourceSerif4-Regular.ttf` & `SourceSerif4-Italic.ttf`, Adobe / Google Fonts) — **SIL OFL 1.1**
+- **JetBrains Mono** (`black_warrant_godot/assets/fonts/JetBrainsMono-Medium.ttf`, JetBrains / Google Fonts) — **SIL OFL 1.1**

@@ -104,6 +104,10 @@ func get_polity_color(polity_id: String) -> Color:
 	var p: Dictionary = polities_by_id.get(polity_id, {})
 	return Color.html(str(p.get("color", "#c69f58")))
 
+func get_polity_name(polity_id: String) -> String:
+	var p: Dictionary = polities_by_id.get(polity_id, {})
+	return str(p.get("name", polity_id.replace("_", " ").capitalize()))
+
 func get_characters_at(settlement_id: String) -> Array:
 	var out: Array = []
 	for c in characters:

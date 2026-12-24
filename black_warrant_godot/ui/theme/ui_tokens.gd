@@ -1,0 +1,233 @@
+class_name UITokens
+extends RefCounted
+## UITokens — Single Source of Truth for The Northern Sovereign Interface (65/20/10/5 Palette,
+## Packaged SIL OFL Fonts, Antique-Brass SVG Icon Loader, and Double-Hairline StyleBox Builders).
+
+# 65% Primary Structural Surfaces (Dark Oak, Black Iron, Northern Slate)
+const IRON_OAK := Color(0.129, 0.102, 0.082, 0.96)       # #211A15
+const IRON_OAK_DARK := Color(0.086, 0.068, 0.055, 0.97)  # Deep Oak Rail
+const BLACK_IRON := Color(0.090, 0.094, 0.098, 0.96)     # #171819
+const NORTHERN_SLATE := Color(0.204, 0.220, 0.227, 0.95) # #34383A
+
+# 20% Scholarly Reading Surfaces (Aged Vellum & Sepia Ink)
+const AGED_VELLUM := Color(0.910, 0.871, 0.784, 0.98)    # #E8DEC8
+const VELLUM_WELL := Color(0.847, 0.800, 0.698, 0.98)    # Recessed Vellum Metric Tile
+const INK_DARK := Color(0.122, 0.094, 0.071, 1.0)        # #1F1812
+const INK_MUTED := Color(0.325, 0.267, 0.204, 1.0)       # Secondary Sepia Ink
+
+# 10% Royal Craftsmanship (Hammered Brass & Warm Ivory)
+const BRASS := Color(0.706, 0.576, 0.329, 1.0)           # #B49354
+const BRASS_BRIGHT := Color(0.863, 0.753, 0.525, 1.0)    # Highlight Brass
+const BRASS_MUTED := Color(0.490, 0.396, 0.227, 0.82)    # Subtle Divider Hairline
+const IVORY := Color(0.949, 0.918, 0.839, 1.0)           # Primary Light Text
+const IVORY_MUTED := Color(0.753, 0.702, 0.600, 1.0)     # Secondary Light Text
+
+# 5% Restraint & Authority (Wax Crimson & Status Tones)
+const WAX_CRIMSON := Color(0.475, 0.184, 0.196, 1.0)     # #792F32
+const WAX_CRIMSON_HOV := Color(0.580, 0.224, 0.239, 1.0)
+const STATUS_READY := Color(0.357, 0.522, 0.369, 1.0)
+
+static var _font_display: FontFile = null
+static var _font_ui: FontFile = null
+static var _font_serif: FontFile = null
+static var _font_serif_italic: FontFile = null
+static var _font_mono: FontFile = null
+static var _icon_cache: Dictionary = {}
+
+static func font_display() -> FontFile:
+	if _font_display == null:
+		_font_display = _load_font("res://assets/fonts/Cinzel-Bold.ttf")
+	return _font_display
+
+static func font_ui() -> FontFile:
+	if _font_ui == null:
+		_font_ui = _load_font("res://assets/fonts/SourceSans3-Regular.ttf")
+	return _font_ui
+
+static func font_serif() -> FontFile:
+	if _font_serif == null:
+		_font_serif = _load_font("res://assets/fonts/SourceSerif4-Regular.ttf")
+	return _font_serif
+
+static func font_serif_italic() -> FontFile:
+	if _font_serif_italic == null:
+		_font_serif_italic = _load_font("res://assets/fonts/SourceSerif4-Italic.ttf")
+	return _font_serif_italic
+
+static func font_mono() -> FontFile:
+	if _font_mono == null:
+		_font_mono = _load_font("res://assets/fonts/JetBrainsMono-Medium.ttf")
+	return _font_mono
+
+static func _load_font(res_path: String) -> FontFile:
+	if ResourceLoader.exists(res_path):
+		var f: FontFile = ResourceLoader.load(res_path) as FontFile
+		if f != null:
+			return f
+	var ff := FontFile.new()
+	var abs_p: String = ProjectSettings.globalize_path(res_path)
+	if FileAccess.file_exists(abs_p):
+		ff.load_dynamic_font(abs_p)
+	return ff
+
+static func icon(icon_name: String) -> Texture2D:
+	if _icon_cache.has(icon_name):
+		return _icon_cache[icon_name] as Texture2D
+	var res_path: String = "res://assets/icons/sovereign/%s.svg" % icon_name
+	var tex: Texture2D = null
+	if ResourceLoader.exists(res_path):
+		tex = ResourceLoader.load(res_path) as Texture2D
+	if tex == null:
+		var abs_p: String = ProjectSettings.globalize_path(res_path)
+		if FileAccess.file_exists(abs_p):
+			var img := Image.new()
+			if img.load_svg_from_string(FileAccess.get_file_as_string(abs_p), 2.0) == OK:
+				tex = ImageTexture.create_from_image(img)
+	_icon_cache[icon_name] = tex
+	return tex
+
+static func build_global_theme() -> Theme:
+	var th := Theme.new()
+	th.default_font = font_ui()
+	th.default_font_size = 15
+
+	var btn_norm: StyleBoxFlat = make_button_style(IRON_OAK_DARK, BRASS_MUTED, 1)
+	var btn_hov: StyleBoxFlat = make_button_style(Color(0.18, 0.145, 0.115, 0.98), BRASS_BRIGHT, 1)
+	var btn_prs: StyleBoxFlat = make_button_style(WAX_CRIMSON, BRASS_BRIGHT, 1)
+	var btn_foc: StyleBoxFlat = make_button_style(Color(0.17, 0.14, 0.11, 0.98), BRASS_BRIGHT, 2)
+	var btn_dis: StyleBoxFlat = make_button_style(Color(0.10, 0.09, 0.08, 0.55), Color(0.32, 0.28, 0.22, 0.45), 1)
+
+	th.set_stylebox("normal", "Button", btn_norm)
+	th.set_stylebox("hover", "Button", btn_hov)
+	th.set_stylebox("pressed", "Button", btn_prs)
+	th.set_stylebox("focus", "Button", btn_foc)
+	th.set_stylebox("disabled", "Button", btn_dis)
+	th.set_color("font_color", "Button", IVORY)
+	th.set_color("font_hover_color", "Button", BRASS_BRIGHT)
+	th.set_color("font_pressed_color", "Button", IVORY)
+	th.set_color("font_disabled_color", "Button", Color(0.55, 0.50, 0.44, 0.7))
+
+	var le_bg: StyleBoxFlat = make_button_style(BLACK_IRON, BRASS_MUTED, 1)
+	le_bg.content_margin_left = 12
+	le_bg.content_margin_right = 12
+	le_bg.content_margin_top = 8
+	le_bg.content_margin_bottom = 8
+	th.set_stylebox("normal", "LineEdit", le_bg)
+	th.set_stylebox("focus", "LineEdit", make_button_style(BLACK_IRON, BRASS_BRIGHT, 2))
+	th.set_color("font_color", "LineEdit", IVORY)
+	th.set_color("font_placeholder_color", "LineEdit", IVORY_MUTED)
+	return th
+
+static func make_oak_bar_style(border_bottom_only: bool = false) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = IRON_OAK
+	sb.border_color = BRASS
+	if border_bottom_only:
+		sb.border_width_bottom = 2
+	else:
+		sb.set_border_width_all(2)
+		sb.set_corner_radius_all(4)
+	sb.shadow_color = Color(0.0, 0.0, 0.0, 0.58)
+	sb.shadow_size = 10
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	return sb
+
+static func make_chip_style() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = IRON_OAK_DARK
+	sb.border_color = BRASS_MUTED
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(3)
+	sb.content_margin_left = 10
+	sb.content_margin_right = 12
+	sb.content_margin_top = 4
+	sb.content_margin_bottom = 4
+	return sb
+
+static func make_vellum_sheet_style() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = AGED_VELLUM
+	sb.border_color = BRASS
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(4)
+	sb.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
+	sb.shadow_size = 16
+	sb.content_margin_left = 16
+	sb.content_margin_right = 16
+	sb.content_margin_top = 14
+	sb.content_margin_bottom = 14
+	return sb
+
+static func make_vellum_well_style() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = VELLUM_WELL
+	sb.border_color = Color(0.62, 0.52, 0.34, 0.72)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(3)
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	return sb
+
+static func make_crimson_button_style() -> StyleBoxFlat:
+	var sb := make_button_style(WAX_CRIMSON, BRASS_BRIGHT, 1)
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	return sb
+
+static func make_brass_primary_style() -> StyleBoxFlat:
+	var sb := make_button_style(Color(0.58, 0.44, 0.21, 0.98), BRASS_BRIGHT, 2)
+	sb.content_margin_left = 16
+	sb.content_margin_right = 16
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	return sb
+
+static func make_button_style(bg: Color, border: Color, bw: int = 1) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(bw)
+	sb.set_corner_radius_all(3)
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 7
+	sb.content_margin_bottom = 7
+	return sb
+
+static func style_display_label(lbl: Label, size_px: int, col: Color = IVORY) -> void:
+	lbl.add_theme_font_override("font", font_display())
+	lbl.add_theme_font_size_override("font_size", size_px)
+	lbl.add_theme_color_override("font_color", col)
+
+static func style_ui_label(lbl: Label, size_px: int, col: Color = IVORY) -> void:
+	lbl.add_theme_font_override("font", font_ui())
+	lbl.add_theme_font_size_override("font_size", size_px)
+	lbl.add_theme_color_override("font_color", col)
+
+static func style_serif_label(lbl: Label, size_px: int, col: Color = INK_DARK, italic: bool = false) -> void:
+	lbl.add_theme_font_override("font", font_serif_italic() if italic else font_serif())
+	lbl.add_theme_font_size_override("font_size", size_px)
+	lbl.add_theme_color_override("font_color", col)
+
+static func style_mono_label(lbl: Label, size_px: int, col: Color = IVORY) -> void:
+	lbl.add_theme_font_override("font", font_mono())
+	lbl.add_theme_font_size_override("font_size", size_px)
+	lbl.add_theme_color_override("font_color", col)
+
+static func format_int(n: int) -> String:
+	var s: String = str(abs(n))
+	var out: String = ""
+	var cnt: int = 0
+	for i: int in range(s.length() - 1, -1, -1):
+		if cnt > 0 and cnt % 3 == 0:
+			out = "," + out
+		out = s[i] + out
+		cnt += 1
+	return ("-" + out) if n < 0 else out
