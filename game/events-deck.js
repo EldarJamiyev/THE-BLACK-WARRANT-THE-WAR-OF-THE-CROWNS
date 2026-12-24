@@ -76,7 +76,9 @@ const NPC_SHORT_LABELS = {
   garran_holt: 'Garran Holt',
   mistress_elowen: 'Mistress Elowen',
   korvin_varga: 'Korvin Varga',
-  torren_reed: 'Torren Reed'
+  torren_reed: 'Torren Reed',
+  halvar_garamov: 'Halvar Garamov',
+  darian_garamov: 'Darian Garamov'
 };
 
 const STORY_FLAG_LABELS = {
