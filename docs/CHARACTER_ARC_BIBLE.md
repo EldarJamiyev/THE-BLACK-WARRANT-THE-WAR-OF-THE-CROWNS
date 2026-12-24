@@ -590,3 +590,10 @@ The scene cycle gives each figure an individual material pressure, competent opp
 The five additional power figures who are not Electors receive three-stage campaign chains: Edric's unauthenticated testament and independent claim; Hadran's winter readiness and supply returns; Seraphine's patronage and court access; Nadir's fiscal savings and displaced labour; Zahra's enforceable guarantees and treaty remedies. The 15 new stages / 45 choices use the existing authored-event, NPC-delta, personal-consequence, Chronicle, branch-flag and save/load pipeline. They have no sovereign/Elector deltas and do not change votes, force totals, offices, treaty status, jurisdiction, route permissions or succession.
 
 The original fifteen sovereign/Elector arcs and ten regional polity arcs are preserved. The seventeen scene paths are author-only supplemental history; they are not automatic NPC memories or completed 10,001-word biographies.
+
+
+## Volume XLIV — The Prices Without a Master · 24 December 2026
+
+[**XLIV — The Prices Without a Master**](../manuscript/character-development/expanded-journeys/44-the-prices-without-a-master.md) adds eighteen viewpoint records: seventeen living sovereign, Elector and senior figures plus one bounded historical Aldric III relay scene. It gives Arslan, Yseld, Talia, Ysra, Maelin, all seven Electors, Edric, Hadran, Seraphine, Nadir and Zahra new material conflicts without duplicating the Rovan/Darius Volume XLIII work. Seventeen new three-stage campaign chains use the existing event engine; Aldric's scene is dossier-only because he is deceased at Campaign Day 1.
+
+The volume applies material scarcity, adversarial counter-positions, craft-specific hinges, ripple costs, physical/time/money/information invariants, the behavioural seven, asymmetric debt ledgers, subtext, in-media-res hooks and anti-trope logic review. It preserves existing offices, votes, force totals, territory, jurisdiction, treaty and succession boundaries. The prose is author-only history, not automatic NPC memory or a claim of completed 10,001-word biographies.

@@ -16,6 +16,8 @@ The behavioural seven—**honour, ambition, cynicism, paranoia, mercy, greed and
 
 ### 1. Great Khan Arslan Temur — The distance between two turns
 
+**Character ID:** `arslan_temur`
+
 The second bucket reached the trough before the first household had finished filling its skins. The keeper had moved the animal line forward; the distant households had not moved with it. Their walk was longer, and the hour assigned to them was already being spent on the ground.
 
 Arslan did not ask for the total first. He asked where the last household had stood when its turn began. Saran Temur could show the sequence in the register. He could not shorten the path. Tumar Bek said the remount line could not wait on every complaint from a distant camp. He was not wrong about delay. The households were not asking for more water; they were asking that a measured share remain reachable.
@@ -29,6 +31,8 @@ He asked for the keeper's measure, the households' travel time and the maintenan
 **Hinge and ripple:** queue distance → household labour and animal access → seasonal clan trust → caravan reliability. No water volume, permanent allocation or allegiance is created. Tumar's strongest argument must survive; do not turn every clan dispute into separatism.
 
 ### 2. Empress Yseld Avarenne — The gallery is not yet a road
+
+**Character ID:** `yseld_avarenne`
 
 The drawing curled where damp had reached the table. A clean line crossed the pass face; the drainage notes stopped halfway down the sheet. Yseld asked Renna Vale which part had been inspected in rock and which existed only as a proposal. Renna touched the untested section. The answer was not the one the council wanted.
 
@@ -44,6 +48,8 @@ She ordered the engineering and toll questions onto separate sheets. That gave t
 
 ### 3. Empress Talia Ordel — The receipt left blank
 
+**Character ID:** `talia_ordel`
+
 The gauge had fallen, but the cargo receipt still carried the old draft. Talia turned the paper sideways and asked why the receiving clerk had signed the quantity before the barge was unloaded. Cassander Ordel said the convoy could not wait for every office to argue over a column. The clerk said he had copied the departure manifest. Both statements could be true. Neither proved what had arrived.
 
 Talia knew the river by the work it permitted. A barge drawing too much water could scrape the bank; a lighter load could delay the interior; a sluice opened for one reach could send the cost downstream. The Broken Arch of Tiravel and the Crown Sluice-Gates belonged to crews, lock keepers, merchants and households who would never attend the audience.
@@ -58,6 +64,8 @@ The receipt stayed open. A merchant complained that an open receipt delayed paym
 
 ### 4. Sea-Empress Ysra Hald — The hull that was not ready
 
+**Character ID:** `ysra_hald`
+
 The pilot had marked the shoal in the margin, not on the clean chart. The official copy was easier to read and less useful at that tide. Ysra laid both sheets together and asked Eira Hald which sounding came from a vessel and which repeated an older mark. Eira did not pretend they were the same.
 
 A chain across the Iron Boom could control entry. It could not make a hull sound, a crew rested or a pilot certain. Hakon Strom wanted the harbour schedule kept. A captain asked for one tide window more to inspect a damaged fitting. Ysra knew the cost of delay. She also knew that a fleet register was a list, not a ship ready to sail.
@@ -71,6 +79,8 @@ The harbour remained open under its existing rules. The sailing entry remained u
 **Hinge and ripple:** pilot evidence and hull inspection → crew readiness and tide window → harbour throughput → trade and maritime confidence. Evidence decides whether a captain is cautious or avoiding duty. Do not invent piracy or a guaranteed voyage.
 
 ### 5. Empress Maelin Thornhart — The door and the account
+
+**Character ID:** `maelin_thornhart`
 
 There was room for one more pallet by the hearth, not two. Brenna Moss moved the stool to clear the passage and stopped when a guest asked whether the second door could be opened. The latch was sound. That did not create another bed, another measure of charcoal or another pair of hands.
 
@@ -90,6 +100,8 @@ She required the two claims to be heard separately and the available shelter to 
 
 ### 6. Pontiff-King Aurelian IX — Sanctuary before endorsement
 
+**Character ID:** `aurelian_ix`
+
 The sanctuary steward had placed a second blanket over the bench, though the first was still dry. The person at the outer door had not asked for a blessing. They had asked whether there was space to rest without being sent back onto the road before dawn.
 
 Aurelian read the capacity note. Beds, meal portions, attendants and cleaning time were finite. A clerk had attached a draft endorsement as though shelter and political recognition were one transaction. The Pontiff-King drew a line between the documents. The Church could decide whether its sanctuary obligations were met. It could not sell that duty as a claimant's vote.
@@ -101,6 +113,8 @@ Arch-Prelate Solon Vane asked whether separating the instruments would be unders
 **Hinge and ripple:** sanctuary capacity → stores and staff → safety → institutional trust; recognition remains separate. The steward's scarcity argument must stand. No supernatural sign or automatic endorsement.
 
 ### 7. Lord Paramount Cedric Ashbourne — The houses beneath the seal
+
+**Character ID:** `cedric_ashbourne`
 
 The shield list carried three house marks and one blank space. Cedric asked whose mark had been promised. The clerk replied that the western houses had been told to prepare. That was not a mandate to commit them.
 
@@ -116,6 +130,8 @@ The meeting ended without a promise of shields and without a refusal to help. A 
 
 ### 8. Marquess Valric Thornwall — The road used by the village
 
+**Character ID:** `valric_thornwall`
+
 The cart had been unloaded before the road warden arrived. Its left wheel left a deep rut; the driver laid a broken pin on the milestone so nobody could say he had hidden it. Valric asked how far the cart had travelled on the bad section. The driver knew the time it took to walk beside the wheel. He did not know who owned the repair duty.
 
 The petition accused the patrol of neglect. The patrol return recorded two inspections and no safe-passage order. The road could be legally open and practically dangerous. It could also be damaged by weather after an inspection. Valric refused to make the petition a finding against a named officer without the missing evidence.
@@ -127,6 +143,8 @@ A patrol sent to guard the road would leave another duty uncovered. A toll colle
 **Hinge and ripple:** road condition → repair labour and patrol availability → travel time/toll fairness → village willingness to answer future calls. A lawful road may still be dangerous; no extra force or fabricated village mandate.
 
 ### 9. Countess Elsbeth Goldmere — The warehouse door that stayed shut
+
+**Character ID:** `elsbeth_goldmere`
 
 The warehouse tally showed grain inside. The door stayed shut because the receiving marks did not match the dispatch list. Outside, a merchant called the delay a political statement. A tenant said the household allotment had been promised before the carts arrived. Neither statement established how much grain had crossed the threshold.
 
@@ -142,6 +160,8 @@ Elsbeth asked that confirmed quantity be separated from the disputed portion and
 
 ### 10. Grand Duke Othmar — The guarantee with no keeper
 
+**Character ID:** `othmar_veyrmark`
+
 The guarantee named coin, collateral and the honour of the sending court. It did not name the officer who would stop a convoy from being seized. Othmar read the final clause twice and placed the document beside Albrecht Silvermint's assay.
 
 Albrecht could say what the pledged metal was worth. He could not promise that an army would obey a safe-conduct. Helena asked whether returning the draft would insult the envoy. Othmar said the envoy could be insulted by refusal; the principality could be ruined by a promise with no remedy. Those risks were not equal.
@@ -153,6 +173,8 @@ He asked who would inspect the crossing, receive a complaint, respond if the gua
 **Hinge and ripple:** collateral assay → enforcement/remedy → convoy access → trade credit and credibility. Solvency is not military compliance; returning a draft is not concluding a treaty.
 
 ### 11. Lord Oswin Ironholt — The shift beneath the furnace number
+
+**Character ID:** `oswin_ironholt`
 
 The furnace board had been chalked before the charcoal cart arrived. Varek Ironlung rubbed the date with his thumb and left a black streak across the edge. Oswin asked how many hours the present stock could sustain at the planned heat. Varek gave a range, then pointed to the repair crew waiting for the same fuel.
 
@@ -167,6 +189,8 @@ He asked Varek to mark received fuel, safe operating time and existing contracts
 **Hinge and ripple:** received fuel and safe furnace hours → shifts and inspected batches → accepted deliveries → military/civil contracts. No steel, fuel or labour by decree; no flawless patriarch.
 
 ### 12. Magister Lysa Quill — The first figure must remain
+
+**Character ID:** `lysa_quill`
 
 The petition had one title and four different hands. The first page said the wards agreed. Attached notes showed disagreement over tolls, road labour and who had been asked to speak. Lysa put the original beside the clean copy and asked which version the city seal covered.
 
@@ -186,6 +210,8 @@ The hearing was set by constituency, not the loudest signatory. Lysa knew the pr
 
 ### 13. Prince Edric Aldricson — A person beneath the hereditary claim
 
+**Character ID:** `edric_aldricson`
+
 The clerk stopped before the line where the testament was supposed to name its witness. Edric asked him to read the sentence again. The wording was familiar; the blank was not. His mother's hand rested near the parchment, close enough to steady it and far enough not to take it from him.
 
 The copy could support a question. It could not authenticate itself. Edric wanted his father's recognition. He also wanted the right to decide what that recognition meant without every hesitation being described as weakness and every certainty used as proof.
@@ -199,6 +225,8 @@ A fold had worn pale where the parchment had been opened often. Edric pressed it
 **Hinge and ripple:** custody/original/witness → admissible evidence → court access and public statements → legitimacy and family standing. Preserve the Last Testament as unauthenticated until proper evidence establishes otherwise; do not decide succession.
 
 ### 14. Grand Constable Hadran Keld — An army is also a winter population
+
+**Character ID:** `hadran_keld`
 
 The food return arrived with the wrong road attached. The army's established strength was written at the top; the supply clerk had copied it into the column for men the route could serve. Hadran sent the paper back. A total was not a meal, and a meal was not at the post where it was needed.
 
@@ -214,6 +242,8 @@ He rubbed stiffness from his fingers and asked the next return to name the road,
 
 ### 15. Empress Seraphine Varkhan — The invitation list has two silences
 
+**Character ID:** `seraphine_varkhan`
+
 The invitation list was shorter than the room expected. Seraphine noticed the missing name because the servant had placed the empty card beside the tray instead of returning it to the drawer. An omission could be deliberate, accidental or a late correction. The list did not say which.
 
 She asked who supplied the names and whether the host approved the final seating. The steward named the office, not the person. Seraphine understood the distinction. An invitation could look like affection, promise, warning or access. A recommendation could help a capable person and still be mistaken for an appointment.
@@ -228,6 +258,8 @@ She did not add the name. She asked for the original list and instruction that c
 
 ### 16. Prince Nadir Varkhan — The saving begins in the wrong column
 
+**Character ID:** `nadir_varkhan`
+
 The proposed saving was written in a clean hand. The wage column was not. Nadir asked why the schedule counted reduced service as an economy before anyone priced the missed work. Zahra said the calculation was correct within the assumptions supplied. The assumptions were the problem.
 
 A clerk had moved repair hours into a separate account. The road would look cheaper if the crew's wages became someone else's cost. The district would lose service while the treasury recorded a saving. Nadir distrusted extravagant estimates; he was less practised at noticing a modest estimate that transferred its burden beyond the page.
@@ -241,6 +273,8 @@ Nadir drew a line beneath the saving and left the total open. He wanted the trea
 **Hinge and ripple:** budget assumption → labour and repair time → service availability → household cost and confidence in the treasury. Zahra is not a mouthpiece; Nadir receives no treasury or military command from this scene.
 
 ### 17. Vizier Zahra al-Khalid — The treaty whose arithmetic holds
+
+**Character ID:** `zahra_khalid`
 
 The guarantee had a value and no remedy. Zahra read the collateral schedule, then the clause requiring the other party to honour safe passage. The first could be assayed. The second depended on an office the draft did not name.
 

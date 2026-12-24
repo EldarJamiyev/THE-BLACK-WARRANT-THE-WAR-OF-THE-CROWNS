@@ -235,7 +235,7 @@ test('the shared weight remains two evidence-limited sovereign records with no a
   assert.match(rovan.summary, /foreign-looking impression into proof/i);
   assert.match(darius.summary, /no northern complaint/i);
   assert.match(rovan.summary, /neither the mark nor the readings establish fraud/i);
-  assert.match(darius.summary, /does not establish its present calibration or authority/i);
+  assert.match(darius.summary, /do not establish its present calibration or authority/i);
 
   for (const [event, characterId, counterIndex] of [[rovan,'rovan_iii',2],[darius,'darius_varkhan',2]]) {
     const sim = new GameSimulation({ seed: 20261224 });
@@ -255,5 +255,149 @@ test('the shared weight remains two evidence-limited sovereign records with no a
     const restored = expandSnapshotObject(JSON.parse(JSON.stringify(compactSnapshotObject(sim.state))));
     assert.deepEqual(getSovereignElectorLedger(restored), ledger, event.id + ' ledger survives save/load');
     assert.deepEqual(restored.npcMemories?.[characterId], sim.state.npcMemories?.[characterId], event.id + ' participant memory survives save/load');
+  }
+});
+
+
+test('Volume XLIV routes all seventeen living figures and Aldric III through the existing dossier registry', () => {
+  const document = 'manuscript/character-development/expanded-journeys/44-the-prices-without-a-master.md';
+  const ids = [
+    'arslan_temur','yseld_avarenne','talia_ordel','ysra_hald','maelin_thornhart',
+    'aurelian_ix','cedric_ashbourne','valric_thornwall','elsbeth_goldmere',
+    'othmar_veyrmark','oswin_ironholt','lysa_quill','edric_aldricson',
+    'hadran_keld','seraphine_varkhan','nadir_varkhan','zahra_khalid','aldric_iii'
+  ];
+  for (const characterId of ids) {
+    const journey = getExpandedCharacterJourney(characterId);
+    assert.ok(journey, 'missing existing dossier journey: ' + characterId);
+    assert.ok(journey.supplementalHistoryDocuments.includes(document), 'missing authorial history route: ' + characterId);
+    assert.ok(journey.supplementalStoryCycleDocuments.includes(document), 'missing story-cycle route: ' + characterId);
+    assert.match(journey.runtimeGuidance, /Volume XLIV/);
+  }
+  assert.equal(getExpandedCharacterJourney('aldric_iii').biographicalManuscriptDocument, null,
+    'the historical supplement must not impersonate a completed full-length biography');
+});
+
+test('Volume XLIV registers seventeen three-stage arcs with branch gates and record-only consequences', () => {
+  const sovereign = [
+    ['arslan_winter_salt_and_herd_reserve','arslan_temur','sovereigns'],
+    ['yseld_boundary_stones_and_survey','yseld_avarenne','sovereigns'],
+    ['talia_gate_mechanics_and_river_service','talia_ordel','sovereigns'],
+    ['ysra_headland_beacon_and_oil','ysra_hald','sovereigns'],
+    ['maelin_fallen_oak_and_woodland_rights','maelin_thornhart','sovereigns'],
+    ['aurelian_bell_foundry_and_sanctuary','aurelian_ix','electors'],
+    ['cedric_wardship_and_estate_keys','cedric_ashbourne','electors'],
+    ['valric_pannage_and_woodland_mast','valric_thornwall','electors'],
+    ['elsbeth_coin_weight_and_local_acceptance','elsbeth_goldmere','electors'],
+    ['othmar_wool_measure_and_contract','othmar_veyrmark','electors'],
+    ['oswin_apprentice_pattern_and_casting','oswin_ironholt','electors'],
+    ['lysa_court_calendar_and_deadline','lysa_quill','electors']
+  ];
+  const personal = [
+    ['edric_stable_gift_and_patronage','edric_aldricson'],
+    ['hadran_signal_standard_and_field_command','hadran_keld'],
+    ['seraphine_ceremonial_textile_and_court_status','seraphine_varkhan'],
+    ['nadir_labour_dues_and_household_cost','nadir_varkhan'],
+    ['zahra_caravan_risk_and_public_exposure','zahra_khalid']
+  ];
+  const forbiddenWorldEffects = [
+    'treasurySM','grainStoresT','pendingGrainImportsT','routeDelta','militaryDelta',
+    'settlementDelta','polityDelta','institutionDelta','independentCompanyDelta',
+    'domainOperationDelta','warCampaignAction'
+  ];
+
+  for (const [arcId,characterId,stream] of sovereign) {
+    const arc = AUTHORED_STORY_ARCS.find(item => item.id === arcId);
+    assert.ok(arc, 'missing Volume XLIV sovereign/Elector arc: ' + arcId);
+    assert.equal(arc.stages.length, 3, arcId);
+    const events = arc.stages.map(id => AUTHORED_EVENT_EXPANSION.find(item => item.id === id));
+    assert.deepEqual(events.map(event => event.stage), [1,2,3], arcId);
+    assert.deepEqual(events.map(event => event.minDay), [77,93,109], arcId);
+    assert.equal(events[0].requiresFlag, null, arcId);
+    assert.equal(events[1].requiresFlag.length, 3, arcId);
+    assert.equal(events[2].requiresFlag.length, 3, arcId);
+    const track = SOVEREIGN_ELECTOR_TRACKS.find(item => item.id === characterId && item.stream === stream);
+    assert.ok(track, 'missing existing attributed track: ' + characterId);
+    for (const event of events) {
+      for (const choice of event.choices) {
+        assert.equal(choice.effects.sovereignElectorDelta?.stream, stream, event.id);
+        assert.equal(choice.effects.sovereignElectorDelta?.characterId, characterId, event.id);
+        const key = track.counters[3 + event.stage - 1][0];
+        assert.deepEqual(choice.effects.sovereignElectorDelta?.counters, {[key]:1}, event.id);
+        assert.ok(choice.effects.personalConsequence, event.id);
+        assert.ok(choice.effects.chronicle, event.id);
+        for (const effect of forbiddenWorldEffects) {
+          assert.equal(Object.hasOwn(choice.effects, effect), false, event.id + ' cannot apply ' + effect);
+        }
+      }
+    }
+  }
+
+  for (const [arcId,characterId] of personal) {
+    const arc = AUTHORED_STORY_ARCS.find(item => item.id === arcId);
+    assert.ok(arc, 'missing Volume XLIV senior-figure arc: ' + arcId);
+    assert.equal(arc.stages.length, 3, arcId);
+    for (const id of arc.stages) {
+      const event = AUTHORED_EVENT_EXPANSION.find(item => item.id === id);
+      assert.ok(event, id);
+      assert.ok(event.minDay >= 77, id);
+      assert.equal(event.choices.length, 3, id);
+      for (const choice of event.choices) {
+        assert.equal(choice.effects.npcDelta?.id, characterId, id);
+        assert.equal(choice.effects.sovereignElectorDelta, undefined, id + ' must not acquire an Electoral or sovereign office');
+        assert.ok(choice.effects.personalConsequence, id);
+        assert.ok(choice.effects.chronicle, id);
+        for (const effect of forbiddenWorldEffects) {
+          assert.equal(Object.hasOwn(choice.effects, effect), false, id + ' cannot apply ' + effect);
+        }
+      }
+    }
+  }
+});
+
+test('Volume XLIV first-stage choices persist through the live command path without casting votes or creating resources', () => {
+  const arcs = [
+    ['arslan_winter_salt_and_herd_reserve','arslan_temur'],
+    ['yseld_boundary_stones_and_survey','yseld_avarenne'],
+    ['talia_gate_mechanics_and_river_service','talia_ordel'],
+    ['ysra_headland_beacon_and_oil','ysra_hald'],
+    ['maelin_fallen_oak_and_woodland_rights','maelin_thornhart'],
+    ['aurelian_bell_foundry_and_sanctuary','aurelian_ix'],
+    ['cedric_wardship_and_estate_keys','cedric_ashbourne'],
+    ['valric_pannage_and_woodland_mast','valric_thornwall'],
+    ['elsbeth_coin_weight_and_local_acceptance','elsbeth_goldmere'],
+    ['othmar_wool_measure_and_contract','othmar_veyrmark'],
+    ['oswin_apprentice_pattern_and_casting','oswin_ironholt'],
+    ['lysa_court_calendar_and_deadline','lysa_quill'],
+    ['edric_stable_gift_and_patronage','edric_aldricson'],
+    ['hadran_signal_standard_and_field_command','hadran_keld'],
+    ['seraphine_ceremonial_textile_and_court_status','seraphine_varkhan'],
+    ['nadir_labour_dues_and_household_cost','nadir_varkhan'],
+    ['zahra_caravan_risk_and_public_exposure','zahra_khalid']
+  ];
+  for (const [arcId,characterId] of arcs) {
+    const sim = new GameSimulation({ seed:20261224 });
+    sim.state.meta.paused = true;
+    const votesBefore = (sim.state.politics.electors || []).map(item => ({
+      id:item.id, leaning:item.leaning, eldarSupport:item.eldarSupport
+    }));
+    const forcesBefore = JSON.stringify(sim.state.logistics?.domainForces || {});
+    const treasuryBefore = sim.state.economy?.treasurySM;
+    const event = AUTHORED_EVENT_EXPANSION.find(item => item.chainId === arcId && item.stage === 1);
+    assert.ok(event, 'missing first-stage event: ' + arcId);
+    sim.state.politics.activeDilemma = event;
+    sim.state.politics.resolvedEventIds = (sim.state.politics.resolvedEventIds || []).filter(id => id !== event.id);
+    const choice = event.choices[0];
+    const result = sim.enqueueCommand({ type:'RESOLVE_DILEMMA', eventId:event.id, choiceId:choice.id });
+    assert.equal(result.ok, true, arcId);
+    assert.equal(sim.state.politics.storyFlags[choice.setsFlag], true, arcId + ' branch is recorded');
+    assert.deepEqual((sim.state.politics.electors || []).map(item => ({
+      id:item.id, leaning:item.leaning, eldarSupport:item.eldarSupport
+    })), votesBefore, arcId + ' cannot cast or alter an Elector vote');
+    assert.equal(JSON.stringify(sim.state.logistics?.domainForces || {}), forcesBefore, arcId + ' cannot alter force totals');
+    assert.equal(sim.state.economy?.treasurySM, treasuryBefore, arcId + ' cannot silently alter the treasury');
+    const restored = expandSnapshotObject(JSON.parse(JSON.stringify(compactSnapshotObject(sim.state))));
+    assert.equal(restored.politics.storyFlags[choice.setsFlag], true, arcId + ' selected branch survives save/load');
+    assert.deepEqual(restored.npcMemories?.[characterId], sim.state.npcMemories?.[characterId], arcId + ' participant memory survives save/load');
   }
 });

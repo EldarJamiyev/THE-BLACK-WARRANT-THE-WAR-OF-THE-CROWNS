@@ -62,6 +62,18 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
       [
         "arslan_clan_record_decisions",
         "Clan record decisions"
+      ],
+      [
+        "arslan_winter_salt_stage_1_decisions",
+        "Volume XLIV stage 1 decisions"
+      ],
+      [
+        "arslan_winter_salt_stage_2_decisions",
+        "Volume XLIV stage 2 decisions"
+      ],
+      [
+        "arslan_winter_salt_stage_3_decisions",
+        "Volume XLIV stage 3 decisions"
       ]
     ]
   },
@@ -82,6 +94,18 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
       [
         "yseld_toll_charter_decisions",
         "Toll charter decisions"
+      ],
+      [
+        "yseld_boundary_stones_stage_1_decisions",
+        "Volume XLIV stage 1 decisions"
+      ],
+      [
+        "yseld_boundary_stones_stage_2_decisions",
+        "Volume XLIV stage 2 decisions"
+      ],
+      [
+        "yseld_boundary_stones_stage_3_decisions",
+        "Volume XLIV stage 3 decisions"
       ]
     ]
   },
@@ -102,6 +126,18 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
       [
         "talia_cargo_receipt_decisions",
         "Cargo receipt decisions"
+      ],
+      [
+        "talia_gate_mechanics_stage_1_decisions",
+        "Volume XLIV stage 1 decisions"
+      ],
+      [
+        "talia_gate_mechanics_stage_2_decisions",
+        "Volume XLIV stage 2 decisions"
+      ],
+      [
+        "talia_gate_mechanics_stage_3_decisions",
+        "Volume XLIV stage 3 decisions"
       ]
     ]
   },
@@ -122,6 +158,18 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
       [
         "ysra_articles_hearing_decisions",
         "Articles hearing decisions"
+      ],
+      [
+        "ysra_headland_beacon_stage_1_decisions",
+        "Volume XLIV stage 1 decisions"
+      ],
+      [
+        "ysra_headland_beacon_stage_2_decisions",
+        "Volume XLIV stage 2 decisions"
+      ],
+      [
+        "ysra_headland_beacon_stage_3_decisions",
+        "Volume XLIV stage 3 decisions"
       ]
     ]
   },
@@ -142,6 +190,18 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
       [
         "maelin_guest_protection_decisions",
         "Guest protection decisions"
+      ],
+      [
+        "maelin_fallen_oak_stage_1_decisions",
+        "Volume XLIV stage 1 decisions"
+      ],
+      [
+        "maelin_fallen_oak_stage_2_decisions",
+        "Volume XLIV stage 2 decisions"
+      ],
+      [
+        "maelin_fallen_oak_stage_3_decisions",
+        "Volume XLIV stage 3 decisions"
       ]
     ]
   },
@@ -182,6 +242,18 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
       [
         "aurelian_recognition_process_decisions",
         "Recognition process decisions"
+      ],
+      [
+        "aurelian_bell_foundry_stage_1_decisions",
+        "Volume XLIV stage 1 decisions"
+      ],
+      [
+        "aurelian_bell_foundry_stage_2_decisions",
+        "Volume XLIV stage 2 decisions"
+      ],
+      [
+        "aurelian_bell_foundry_stage_3_decisions",
+        "Volume XLIV stage 3 decisions"
       ]
     ]
   },
@@ -202,6 +274,18 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
       [
         "cedric_shield_authorization_decisions",
         "Shield authorization decisions"
+      ],
+      [
+        "cedric_wardship_estate_stage_1_decisions",
+        "Volume XLIV stage 1 decisions"
+      ],
+      [
+        "cedric_wardship_estate_stage_2_decisions",
+        "Volume XLIV stage 2 decisions"
+      ],
+      [
+        "cedric_wardship_estate_stage_3_decisions",
+        "Volume XLIV stage 3 decisions"
       ]
     ]
   },
@@ -222,6 +306,18 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
       [
         "valric_northern_mandate_decisions",
         "Northern mandate decisions"
+      ],
+      [
+        "valric_pannage_stage_1_decisions",
+        "Volume XLIV stage 1 decisions"
+      ],
+      [
+        "valric_pannage_stage_2_decisions",
+        "Volume XLIV stage 2 decisions"
+      ],
+      [
+        "valric_pannage_stage_3_decisions",
+        "Volume XLIV stage 3 decisions"
       ]
     ]
   },
@@ -242,6 +338,18 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
       [
         "elsbeth_convoy_release_decisions",
         "Convoy release decisions"
+      ],
+      [
+        "elsbeth_coin_weight_stage_1_decisions",
+        "Volume XLIV stage 1 decisions"
+      ],
+      [
+        "elsbeth_coin_weight_stage_2_decisions",
+        "Volume XLIV stage 2 decisions"
+      ],
+      [
+        "elsbeth_coin_weight_stage_3_decisions",
+        "Volume XLIV stage 3 decisions"
       ]
     ]
   },
@@ -262,6 +370,18 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
       [
         "othmar_elector_mandate_decisions",
         "Elector mandate decisions"
+      ],
+      [
+        "othmar_wool_measure_stage_1_decisions",
+        "Volume XLIV stage 1 decisions"
+      ],
+      [
+        "othmar_wool_measure_stage_2_decisions",
+        "Volume XLIV stage 2 decisions"
+      ],
+      [
+        "othmar_wool_measure_stage_3_decisions",
+        "Volume XLIV stage 3 decisions"
       ]
     ]
   },
@@ -282,6 +402,18 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
       [
         "oswin_industrial_contract_decisions",
         "Industrial contract decisions"
+      ],
+      [
+        "oswin_apprentice_pattern_stage_1_decisions",
+        "Volume XLIV stage 1 decisions"
+      ],
+      [
+        "oswin_apprentice_pattern_stage_2_decisions",
+        "Volume XLIV stage 2 decisions"
+      ],
+      [
+        "oswin_apprentice_pattern_stage_3_decisions",
+        "Volume XLIV stage 3 decisions"
       ]
     ]
   },
@@ -302,6 +434,18 @@ export const SOVEREIGN_ELECTOR_TRACKS = Object.freeze([
       [
         "lysa_public_vote_record_decisions",
         "Public vote record decisions"
+      ],
+      [
+        "lysa_court_calendar_stage_1_decisions",
+        "Volume XLIV stage 1 decisions"
+      ],
+      [
+        "lysa_court_calendar_stage_2_decisions",
+        "Volume XLIV stage 2 decisions"
+      ],
+      [
+        "lysa_court_calendar_stage_3_decisions",
+        "Volume XLIV stage 3 decisions"
       ]
     ]
   }
