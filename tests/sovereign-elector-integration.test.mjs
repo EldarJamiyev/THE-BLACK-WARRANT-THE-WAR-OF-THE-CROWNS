@@ -186,3 +186,74 @@ test('the five additional power-figure branches persist without changing Elector
     assert.deepEqual(restored.npcMemories?.[characterId], sim.state.npcMemories?.[characterId], arcId + ' participant memory survives save/load');
   }
 });
+
+
+test('Volume XLIII routes Rovan and Darius as author-only supplementary histories', () => {
+  const document = 'manuscript/character-development/expanded-journeys/43-the-crown-and-the-measure.md';
+  for (const characterId of ['rovan_iii','darius_varkhan']) {
+    const journey = getExpandedCharacterJourney(characterId);
+    assert.ok(journey, 'missing existing journey for ' + characterId);
+    assert.ok(journey.supplementalHistoryDocuments.includes(document), 'missing Volume XLIII history route for ' + characterId);
+    assert.ok(journey.supplementalStoryCycleDocuments.includes(document), 'missing Volume XLIII story-cycle route for ' + characterId);
+    assert.match(journey.runtimeGuidance, /Volume XLIII is author-only/);
+    assert.equal(journey.biographicalManuscriptDocument, null, 'supplementary cycle must not masquerade as a completed biography');
+  }
+});
+
+test('Rovan and Darius material crises deepen their existing stages without adding arcs or outcomes', () => {
+  const rovan = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'rovan_northern_watch_and_levy').sort((a,b) => a.stage - b.stage);
+  const darius = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'darius_provincial_capacity_and_decree').sort((a,b) => a.stage - b.stage);
+  assert.equal(rovan.length, 3);
+  assert.equal(darius.length, 3);
+  assert.deepEqual(rovan.map(event => event.stage), [1,2,3]);
+  assert.deepEqual(darius.map(event => event.stage), [1,2,3]);
+
+  assert.match(rovan[0].summary, /ferry keeper restricts loaded crossings/i);
+  assert.match(rovan[0].summary, /sabotage is not established/i);
+  assert.match(rovan[1].summary, /one matched ox team and fitted yoke/i);
+  assert.match(rovan[1].summary, /not proven fraud/i);
+  assert.match(rovan[2].summary, /net usable quantity uncertain/i);
+  assert.match(rovan[2].summary, /three local readings differ/i);
+  assert.match(darius[0].summary, /bell cracked on the first test stroke/i);
+  assert.match(darius[1].summary, /seasonal shepherds and labourers/i);
+  assert.match(darius[1].summary, /does not distinguish them/i);
+  assert.match(darius[2].summary, /lime mortar is still curing/i);
+  assert.match(darius[2].summary, /receives no northern complaint/i);
+
+  for (const event of [...rovan, ...darius]) {
+    assert.equal(event.choices.length, 3, event.id);
+    assert.ok(event.choices.every(choice => choice.effects.sovereignElectorDelta), event.id + ' retains the existing attributed choice ledger');
+    assert.ok(event.choices.every(choice => choice.effects.personalConsequence), event.id + ' retains the witnessed consequence path');
+  }
+  assert.equal(AUTHORED_STORY_ARCS.filter(arc => ['rovan_northern_watch_and_levy','darius_provincial_capacity_and_decree'].includes(arc.id)).length, 2);
+});
+
+test('the shared weight remains two evidence-limited sovereign records with no automatic vote, force or jurisdiction change', () => {
+  const rovan = AUTHORED_EVENT_EXPANSION.find(event => event.chainId === 'rovan_northern_watch_and_levy' && event.stage === 3);
+  const darius = AUTHORED_EVENT_EXPANSION.find(event => event.chainId === 'darius_provincial_capacity_and_decree' && event.stage === 3);
+  assert.ok(rovan && darius);
+  assert.match(rovan.summary, /foreign-looking impression into proof/i);
+  assert.match(darius.summary, /no northern complaint/i);
+  assert.match(rovan.summary, /neither the mark nor the readings establish fraud/i);
+  assert.match(darius.summary, /does not establish its present calibration or authority/i);
+
+  for (const [event, characterId, counterIndex] of [[rovan,'rovan_iii',2],[darius,'darius_varkhan',2]]) {
+    const sim = new GameSimulation({ seed: 20261224 });
+    sim.state.meta.paused = true;
+    const votesBefore = (sim.state.politics.electors || []).map(item => ({ id:item.id, leaning:item.leaning, support:item.eldarSupport }));
+    const forcesBefore = JSON.stringify(sim.state.logistics?.domainForces || {});
+    sim.state.politics.activeDilemma = event;
+    sim.state.politics.resolvedEventIds = (sim.state.politics.resolvedEventIds || []).filter(id => id !== event.id);
+    const choice = event.choices[0];
+    const result = sim.enqueueCommand({ type:'RESOLVE_DILEMMA', eventId:event.id, choiceId:choice.id });
+    assert.equal(result.ok, true, event.id);
+    const track = SOVEREIGN_ELECTOR_TRACKS.find(item => item.id === characterId);
+    const ledger = getSovereignElectorLedger(sim.state);
+    assert.equal(ledger.streams.sovereigns[track.counters[counterIndex][0]], 1, event.id);
+    assert.deepEqual((sim.state.politics.electors || []).map(item => ({ id:item.id, leaning:item.leaning, support:item.eldarSupport })), votesBefore);
+    assert.equal(JSON.stringify(sim.state.logistics?.domainForces || {}), forcesBefore);
+    const restored = expandSnapshotObject(JSON.parse(JSON.stringify(compactSnapshotObject(sim.state))));
+    assert.deepEqual(getSovereignElectorLedger(restored), ledger, event.id + ' ledger survives save/load');
+    assert.deepEqual(restored.npcMemories?.[characterId], sim.state.npcMemories?.[characterId], event.id + ' participant memory survives save/load');
+  }
+});
