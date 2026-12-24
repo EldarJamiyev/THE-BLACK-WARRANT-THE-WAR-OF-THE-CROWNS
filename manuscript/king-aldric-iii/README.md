@@ -171,7 +171,7 @@ The King begins to understand that the archive and the Crown have a common weakn
 
 He does not discover the complete truth. He does not leave a magical key or a single document that settles every question. He leaves an obligation to investigate.
 
-### VIII. The Last Morning (age 55; regnal year 30)
+### VIII. The Last Morning (age boundaries 54–55; regnal year 30)
 
 The final year is shaped by illness, family division, political competition and the increasing difficulty of separating an observed fact from an interpretation.
 

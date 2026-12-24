@@ -35,6 +35,7 @@ export const ALDRIC_III_CANON = deepFreeze({
   },
   reign: {
     durationYears: 30,
+    ageBoundaryConvention: 'Reign phases use half-open age intervals [ageStart, ageEnd): the birthday ending one phase begins the next; the final interval ends at the 55th birthday.',
     accessionAge: 25,
     deathAge: 55,
     recognitionThreshold: 4,
@@ -102,7 +103,7 @@ export const ALDRIC_III_CANON = deepFreeze({
     eldarsKnowledgeAtOpening: 'No physical confirmation has reached Blackthorne Keep.',
     existingEventChain: [
       { day: 3, id: 'evt_chain_crimson_1_courier', role: 'Royal Herald arrives at Frostgate Outer Hall with the Crimson-Sealed Letter and duplicate Continuity Charter.' },
-      { day: 5, id: 'seven_seals_inquiry', role: 'Corvin Hale’s medical and archive anomaly is investigated without turning residue into proof of murder.' },
+      { day: 5, chainId: 'seven_seals_inquiry', role: 'Corvin Hale’s medical and archive anomaly is investigated without turning residue into proof of murder.' },
       { day: 6, id: 'evt_chain_crimson_2_challenge', role: 'Valedorn legitimacy challenge; player choices determine the response.' },
       { day: 10, id: 'evt_chain_crimson_3_caucus', role: 'Preliminary Elector caucus; no vote is preselected.' }
     ],
