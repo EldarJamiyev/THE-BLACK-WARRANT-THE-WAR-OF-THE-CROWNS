@@ -1109,3 +1109,25 @@ test('generated settlement steward dossiers show their recorded biography and pe
   assert.match(html, /Honour 82\/100/);
   assert.match(html, /Pragmatism 84\/100/);
 });
+
+
+test('Volume XLI regional journeys are discoverable from all existing character dossiers', () => {
+  const document = 'manuscript/character-development/expanded-journeys/41-the-roads-must-answer.md';
+  const ids = [
+    'dragomir_vukovic','gideon_marches','valric_thornwall',
+    'tumar_bek','saran_temur','arslan_temur',
+    'renna_vale','corin_avarenne','yseld_avarenne',
+    'jorin_vass','cassander_ordel','talia_ordel',
+    'freya_skarsdottir','hakon_strom','ysra_hald',
+    'rowena_briar','brennan_oakhart','maelin_thornhart',
+    'albrecht_silvermint','helena_veyrmark','othmar_veyrmark',
+    'sister_celeste_morn','arch_prelate_solon','aurelian_ix'
+  ];
+  assert.ok(existsSync(document));
+  for (const id of ids) {
+    const journey = getExpandedCharacterJourney(id);
+    assert.ok(journey, 'missing existing journey for ' + id);
+    assert.ok(journey.supplementalStoryCycleDocuments.includes(document), 'missing Volume XLI route for ' + id);
+    assert.ok(journey.supplementalHistoryDocuments.includes(document), 'missing Volume XLI history path for ' + id);
+  }
+});
