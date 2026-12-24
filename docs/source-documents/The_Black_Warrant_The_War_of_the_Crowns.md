@@ -846,7 +846,7 @@ Grand Duchess Aliya Jamiyeva — Eldar’s established wife and Grand Duchess by
 
 Lady Serella Garamov — Age 36; Eldar’s elder sister, Keeper of the Dynastic Register, and chair of the posthumous Regency Council.
 
-Toğrul Garamov — Eldar’s younger full brother, four years younger, Eldar’s personal household champion, known as The Black Thorn; he is not a sworn member of the Black Banner. Official portrait: assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN'S PERSONAL CHAMPION.jpg.
+Toğrul Garamov — Eldar’s younger full brother, four years younger, Eldar’s personal household champion, known as The Black Thorn; he is not a sworn member of the Black Banner. Official portrait: assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN'S PERSONAL CHAMPION.jpg. Repository portrait link: assets/art/characters/Toğrul%20Garamov%20%E2%80%94%20The%20Black%20Thorn%20%3B%20HOUSE%20GARAMOV%20%C2%B7%20THE%20YOUNGER%20BROTHER%20OF%20ELDAR%20%C2%B7%20THE%20SOVEREIGN%27S%20PERSONAL%20CHAMPION.jpg.
 
 Lord Cassian Garamov — Eldar’s cousin; publicly loyal within Blackthorne’s inner circle, secretly compromised by Master Severic Nhal of the Veiled Court.
 
