@@ -13,7 +13,7 @@ import {
   runAutonomousNpcDecisionPass
 } from '../game/living-realm.js';
 
-const CAMPAIGN_SEED = 2_220_201;
+const CAMPAIGN_SEED = 2_373_201;
 const VeyraEmergencyEventId = 'evt_veyra_broken_granaries';
 
 function resolveSelectedStage(simulation, expectedEventId, choiceIndex) {
@@ -88,7 +88,7 @@ function moveToNextSelectionWindow(simulation, previousResolutionDay, nextStage)
 }
 
 function runCassianAmbitionPass(usurpationWeight) {
-  const simulation = new GameSimulation({ seed: 2_220_202 });
+  const simulation = new GameSimulation({ seed: 2_373_202 });
   const agents = simulation.state.livingRealm.npcAgents;
   const cassian = agents.cassian_garamov;
   assert.ok(cassian, 'Cassian must exist as an authoritative autonomous agent.');
@@ -189,7 +189,7 @@ test('Phase 2.2B: autonomous NPC ambition changes real action selection, relatio
   );
 
   const snapshot = highPriority.simulation.exportSnapshot();
-  const restored = new GameSimulation({ seed: 2_220_202 });
+  const restored = new GameSimulation({ seed: 2_373_202 });
   restored.loadFromSnapshot(snapshot);
   const restoredActor = restored.state.livingRealm.npcAgents.cassian_garamov;
   assert.equal(restoredActor.lastActionType, 'FOMENT_CONSPIRACY');
@@ -227,7 +227,7 @@ test('Phase 2.2B: every existing story chain and each authored branch prerequisi
   assert.equal(DILEMMA_EVENTS.length, 791, 'The canonical dilemma deck must contain 791 events.');
   assert.equal(
     DILEMMA_EVENTS.reduce((total, event) => total + event.choices.length, 0),
-    2_220,
+    2_373,
     'The canonical dilemma deck must include all 2,373 choices.'
   );
   assert.equal(STORY_ARC_CHAINS.length, 117);
@@ -333,7 +333,7 @@ test('Phase 2.2B: every existing story chain and each authored branch prerequisi
 
 
 test('Phase 2.2B: schema-v4 saves with omitted optional ledgers restore and continue deterministically', () => {
-  const seed = 2_220_204;
+  const seed = 2_373_204;
   const source = new GameSimulation({ seed });
   for (let hour = 0; hour < 24; hour++) source.stepHour();
 
