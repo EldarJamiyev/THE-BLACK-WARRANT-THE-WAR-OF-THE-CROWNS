@@ -18,6 +18,7 @@ import { getTogrulKaelBondGuidance } from './togrul-kael-brotherhood.js';
 import { KORVIN_VARGA_CHARACTER } from './deep-reach.js';
 import { HALVAR_GARAMOV_CHARACTER } from './halvar-garamov-canon.js';
 import { CORVIN_GARAMOV_CHARACTER } from './lord-corvin-garamov-canon.js';
+import { LEIF_HALVORSSON_CHARACTER } from './monolith-command.js';
 
 const PRIVATE_ELDAR_AUTHORED_PROFILE_FIELDS = new Set([
   'biography',
@@ -680,6 +681,17 @@ export const VOICE_PROFILES = Object.freeze({
     fears: 'Dishonourable ambush breaking noble knightly code.',
     rivalries: 'Duke Roderic Vael\'s ruthless enforcers',
     politicalGoal: 'Guard Blackthorne\'s vanguard honour above southern cynicism.'
+  },
+  leif_halvorsson:{
+    toneTag:'Keeper of the Great Northern Rampart',pitchHz:106,
+    voice:'Gruff, compressed and materially exact. He speaks in salt, timber, boots, arrears, pass conditions and relief rosters; he feigns ignorance of court etiquette so envoys state demands plainly.',
+    vocabulary:'watch rotation, salt ration, tallow, bowstring, scrip, timber cut, charcoal, relay rider, pass condition, relief roster',
+    openerAction:'*keeps one gloved thumb on the granary column while sleet rattles against the eastern keep slit-window*',
+    openerLine:'The watch is never empty. Tell me what you want moved, how long the road takes, and which men you intend to leave cold.',
+    redLines:'Will not falsify a garrison return, accept an undelivered dispatch as lawful order, or leave a named post without a relief plan.',
+    fears:'A garrison starved by delayed silver; an audit that treats requests as deliveries; the Monolith abandoned for domestic war.',
+    rivalries:'Professional friction with Valric Thornwall over timber rights, levies and charcoal; no personal feud.',
+    politicalGoal:'Keep the Monolith supplied and watched without claiming Hadran Keld’s army command or Valric Thornwall’s political jurisdiction.'
   },
   hadran_keld: {
     toneTag: 'Garam Constable',
@@ -1958,6 +1970,12 @@ const NAMED_CHARACTER_SCHEDULES = Object.freeze({
   ...GARAMOV_FOUR_NAMED_CHARACTER_SCHEDULES,
   ...BLACKTHORNE_HOUSEHOLD_NAMED_SCHEDULES,
   ...BLACKTHORNE_COURT_NAMED_CHARACTER_SCHEDULES,
+  leif_halvorsson:[
+    {timeBlock:'dawn',hours:'06:00–11:59',activity:'Granary Ledger, Boot Inspection and Watch Roll',locationId:'the_monolith',purpose:'Reconcile received stores against requisitions; inspect boots, bowstrings, salt, tallow and the relief rotation.',participants:['hadran_keld'],availability:'command_duty',obligation:'Keep every post manned with verified stores.',interruptionTriggers:['frontier_alert','convoy_delay','royal_recall']},
+    {timeBlock:'midday',hours:'12:00–16:59',activity:'Eastern Sector, Sapper Works and Timber Review',locationId:'the_monolith',purpose:'Inspect the forty-mile direct sector, pass access, equipment and timber requisitions; record forester disputes.',participants:['valric_thornwall'],availability:'field_command',obligation:'Tie every repair to labour, timber and route capacity.',interruptionTriggers:['beacon_failure','frontier_alert','timber_dispute']},
+    {timeBlock:'dusk',hours:'17:00–20:59',activity:'Pay Arrears, Scrip Redemption and Night Ration Audit',locationId:'the_monolith',purpose:'Record silver received, scrip issued and redeemed, salt ration and relief names.',participants:[],availability:'command_duty',obligation:'Never record a warrant as wages received.',interruptionTriggers:['payroll_crisis','desertion_report','supply_arrival']},
+    {timeBlock:'night',hours:'21:00–05:59',activity:'Beacon Chain and Perimeter Watch',locationId:'the_monolith',purpose:'Verify signals and tower handover; a missed beacon remains unknown until a witness reports.',participants:[],availability:'frontier_watch',obligation:'Do not assume neighboring forts know what a failed signal concealed.',interruptionTriggers:['beacon_failure','blizzard','hostile_sighting']}
+  ],
   darian_garamov: [
     {
       timeBlock: 'dawn', hours: '06:30–09:30',
@@ -2952,7 +2970,7 @@ export function getFullCharacterProfile(character, simState = null) {
 
 export const ALL_COGNITIVE_NPCS = [...CANON_CHARACTERS, ...REGIONAL_LEADERS_12];
 
-export const SUPPLEMENTAL_COGNITIVE_NPCS = Object.freeze([KORVIN_VARGA_CHARACTER, HALVAR_GARAMOV_CHARACTER, CORVIN_GARAMOV_CHARACTER]);
+export const SUPPLEMENTAL_COGNITIVE_NPCS = Object.freeze([KORVIN_VARGA_CHARACTER, HALVAR_GARAMOV_CHARACTER, CORVIN_GARAMOV_CHARACTER, LEIF_HALVORSSON_CHARACTER]);
 export const SUPPLEMENTAL_CHARACTER_BY_ID_MAP = new Map([
   ...SUPPLEMENTAL_COGNITIVE_NPCS.map(c => [c.id, c]),
   [EVELYNE_MARCELL_STORYCARD_ONLY.id, EVELYNE_MARCELL_STORYCARD_ONLY]
@@ -3008,6 +3026,11 @@ export const SUPPLEMENTAL_CHARACTER_CAPABILITY_REGISTRY = Object.freeze({
     isGenerated: false, hasCognitiveProfile: true, hasPersistentMemory: true,
     canFullParley: true, searchable: true
   }),
+  leif_halvorsson:Object.freeze({
+    id:'leif_halvorsson',name:'Leif Halvorsson',polityId:'garam',locationId:'the_monolith',
+    registryTier:'supplemental_canonical_officer',isCanonical:true,isRegionalLeader:false,isGenerated:false,
+    hasCognitiveProfile:true,hasPersistentMemory:true,canFullParley:true,searchable:true
+  }),
   korvin_varga: Object.freeze({
     id: 'korvin_varga', name: 'Korvin Varga', polityId: 'garamov_domain', locationId: 'deep_reach',
     registryTier: 'supplemental_subsurface', isCanonical: false, isRegionalLeader: false,
@@ -3050,6 +3073,7 @@ export function getCharacterRegistrySummary(simState = null) {
     overlapCount: CANON_CHARACTERS.filter(c => REGIONAL_LEADER_ID_SET.has(c.id)).length,
     fullParleyCount: ALL_COGNITIVE_NPCS.filter(c => c.id !== 'eldar_garamov').length,
     persistentMemoryCount: ALL_COGNITIVE_NPCS.length,
+    supplementalCognitiveCount: SUPPLEMENTAL_COGNITIVE_NPCS.length,
     autonomousAgentCount: autonomousAgentIds.length,
     autonomousAgentIds
   };

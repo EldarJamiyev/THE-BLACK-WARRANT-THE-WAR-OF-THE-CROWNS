@@ -26,6 +26,7 @@ export const PERSISTENT_PRINCIPAL_IDS = Object.freeze([
   'cassian_garamov',
   'odran_voss',
   'rovan_iii',
+  'leif_halvorsson',
   'isolde_valemont',
   'aurelian_ix',
   'elsbeth_goldmere',
@@ -209,6 +210,15 @@ export const PRINCIPAL_MEMORY_PROFILES = Object.freeze({
         confidence: 'established',
         disputed: false
       }
+    ]
+  },
+  leif_halvorsson:{
+    characterId:'leif_halvorsson',familiarity:'commissioned_frontier_commander',officeStatus:'lord_commander_of_the_monolith',
+    establishedSphere:['monolith_watch','garrison_rotation','frontier_dispatches','winter_supply','timber_and_charcoal','imperial_payroll'],
+    hardKnowledgeBoundaries:['undelivered_orders','unverified_raid_reports','sealed_court_deliberations','domain_store_authorizations_not_received'],
+    autobiographical:[
+      {id:'leif_roderan_greywater_debt',topic:'frontier_service',summary:'At Leif’s age twenty-two, Roderan Garamov held a failing timber bridge at Greywater Ford for four hours so Leif’s wounded sappers could withdraw.',provenance:'witnessed',sourceActor:'leif_halvorsson',campaignDay:0,confidence:'established',disputed:false},
+      {id:'leif_hadran_commission',topic:'military_commission',summary:'Grand Constable Hadran Keld signed Leif’s Monolith commission over wealthier noble candidates.',provenance:'recorded',sourceActor:'leif_halvorsson',campaignDay:0,confidence:'established',disputed:false}
     ]
   },
   rovan_iii: {

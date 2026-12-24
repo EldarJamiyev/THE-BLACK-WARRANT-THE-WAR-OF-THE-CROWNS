@@ -13,6 +13,7 @@ import { recordDarianTrainingSession } from './blackthorne-academy.js';
 import { CANON_ANCHORS, CANON_SETTLEMENTS, SEVEN_ELECTORS, POLITIES, CANON_CHARACTERS, resolveLocationId } from './canon-data.js';
 import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
 import { createInitialPersistentNpcMemories, ensurePersistentNpcMemories } from './persistent-npc-memory.js';
+import { createInitialMonolithCommandState, ensureMonolithCommandState, applyMonolithCommandOrder, tickMonolithCommandDaily } from './monolith-command.js';
 import { sealBilateralTreaty, tickActiveTreatiesDaily, breachTreaty } from './treaty-engine.js';
 import { createInitialTimelapseState, ensureTimelapseState, recordTimelapseKeyframe } from './timelapse.js';
 import { createInitialDeepReachState, ensureDeepReachState, tickDeepReachDaily, applyDeepReachOrder, validateDeepReachState } from './deep-reach.js';
@@ -192,6 +193,7 @@ export const DIRTY_ALL       = 0x3ff;
 const COMMAND_DIRTY_MASK = Object.freeze({
   SET_TAX_RATE: DIRTY_ECONOMY,
   BLACKFROST_ORDER: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_ALERTS | DIRTY_CHRONICLE | DIRTY_MAP,
+  MONOLITH_ORDER: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_POLITICS | DIRTY_ALERTS | DIRTY_CHRONICLE,
   IMPORT_GRAIN: DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_CHRONICLE,
   DISPATCH_TRADE_CONVOY: DIRTY_ECONOMY | DIRTY_MAP | DIRTY_POLITICS | DIRTY_CHRONICLE,
   QUEUE_BUILDING: DIRTY_ECONOMY | DIRTY_CHRONICLE,
@@ -581,6 +583,7 @@ export class GameSimulation {
         activeAlert: 'Early frosts forming on Night\'s Crown (5,460 m). Frostgate Pass remains open.'
       },
       blackfrost: createInitialBlackfrostState(),
+      monolithCommand: createInitialMonolithCommandState(),
       logistics,
       economy,
       parties,
@@ -3127,6 +3130,22 @@ export class GameSimulation {
         break;
       }
 
+      case 'MONOLITH_ORDER': {
+        s.monolithCommand = ensureMonolithCommandState(s.monolithCommand);
+        const issuerId = String(s.meta?.playerCharacterId || 'eldar_garamov');
+        const result = applyMonolithCommandOrder(s.monolithCommand, cmd.order, {
+          issuerId,
+          day: (s.meta?.totalDaysElapsed || 0) + 1,
+          weather: s.weather,
+          economy: s.economy,
+          tonnes: cmd.tonnes
+        });
+        commandApplied = Boolean(result.ok);
+        feedback = result.message;
+        if (result.ok) this.logChronicle('Monolith Watch', result.message);
+        break;
+      }
+
       case 'DEEP_REACH_ORDER': {
         s.deepReach = ensureDeepReachState(s.deepReach);
         const result = applyDeepReachOrder(s.deepReach, cmd.order, {
@@ -3459,6 +3478,19 @@ export class GameSimulation {
     // 5. Daily Midnight Pulse (00:00)
     if (newDay) {
       this.updateSeasonAndWeather();
+      s.monolithCommand = ensureMonolithCommandState(s.monolithCommand);
+      const monolithReports = tickMonolithCommandDaily(s.monolithCommand, {
+        day: s.meta.totalDaysElapsed,
+        economy: s.economy,
+        isWinter: Boolean(s.weather?.isWinter),
+        isBlizzard: /blizzard|whiteout/i.test(String(s.weather?.activeAlert || ''))
+          || (Boolean(s.weather?.isWinter) && Number(s.weather?.northSnowFront || 0) >= 0.9)
+      });
+      for (const report of monolithReports) {
+        this.logChronicle('Monolith Watch', report);
+        s.alerts.unshift({ id: `monolith_d${s.meta.totalDaysElapsed}_${s.alerts.length + 1}`, kind: 'frontier', title: 'Monolith Watch', message: report, read: false });
+        if (s.alerts.length > 24) s.alerts.length = 24;
+      }
       s.blackfrost = ensureBlackfrostState(s.blackfrost);
       const blackfrostReports = tickBlackfrostDaily(s);
       for (const report of blackfrostReports) this.logChronicle('Blackfrost Watch', report.title + ': ' + report.text);
@@ -5113,6 +5145,7 @@ export class GameSimulation {
     };
     this.state.clock = parsed.clock ? { ...freshState.clock, ...parsed.clock } : freshState.clock;
     this.state.weather = parsed.weather ? { ...freshState.weather, ...parsed.weather } : freshState.weather;
+    this.state.monolithCommand = ensureMonolithCommandState(parsed.monolithCommand || freshState.monolithCommand);
     // Blackfrost is authoritative campaign state: restore the saved weather, road, crossing,
     // watch-network and incident ledgers rather than retaining the receiving instance defaults.
     this.state.blackfrost = ensureBlackfrostState(

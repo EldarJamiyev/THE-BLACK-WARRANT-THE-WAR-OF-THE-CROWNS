@@ -8,6 +8,10 @@
 
 [38 — Halvar Garamov: The Ash-Reaver](./38-halvar-the-ash-reaver.md) adds a campaign-contingent external-family journey for Halvar, Vane’s younger son and Roderan’s younger brother. It is not a new pre-war novel chapter, does not alter the 18-chapter manuscript endpoint, and does not add Halvar to the Black Banner or the Blackthorne Keep roster. The character’s evidence-bounded operational ledger and staged Outer Hall contact are integrated in `game/halvar-garamov-canon.js` and `game/campaign-event-engine.js`.
 
+## Supplemental northern command journey — Leif Halvorsson
+
+[46 — Leif Halvorsson: The Watch Is Never Empty](./46-leif-halvorsson-the-watch-is-never-empty.md) records the Monolith’s sole operational Lord Commander, its 3,200-person garrison, material scarcity, delayed dispatches, jurisdictional boundaries and the consequences of an unsustainable recall. Leif is a canon-authoritative supplemental officer: the 139-character cognitive core and the 1,025 Story Cards remain unchanged.
+
 ## Purpose
 
 The project now has a 139-character cognitive registry and 141 literary/journey entries, alongside role-specific dramatic scene engines. Those systems established aims, fears, voice patterns, red lines and scene prompts. The gap was that too many journey descriptions still shared a generic four-stage template. This expanded suite replaces that generic direction as the primary authoring guide with individually differentiated conflicts, private motivations, independent actions, relationship collisions, decision forks and remembered consequences.

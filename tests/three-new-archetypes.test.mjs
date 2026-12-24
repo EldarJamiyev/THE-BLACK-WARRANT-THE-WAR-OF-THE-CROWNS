@@ -23,8 +23,8 @@ test('the siege-engineering specialist and two independent archetypes remain can
   assert.equal(CANON_CHARACTERS.length, 127);
   assert.equal(ALL_COGNITIVE_NPCS.length, 139);
   assert.equal(new Set(ALL_COGNITIVE_NPCS.map(character => character.id)).size, 139);
-  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 64);
-  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 64);
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 65);
+  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 65);
 
   for (const expected of NEW_CHARACTERS) {
     const character = CANON_CHARACTERS.find(item => item.id === expected.id);

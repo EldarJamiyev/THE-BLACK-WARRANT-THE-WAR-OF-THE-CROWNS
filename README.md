@@ -60,7 +60,7 @@
 | **The Black Banner** | 1,000 sworn members · 200 active central cadre at campaign opening |
 | **World manifest** | 24,000 location records · 16,384 × 8,192 world field · 512 chunks (32 × 16) |
 | **Structured canon** | 10 constitutional core cards + 1,015 extended cards = **1,025 Story Cards** |
-| **Character simulation** | 139 registered cognitive profiles · 64 autonomous Living Realm agents |
+| **Character simulation** | 139 registered cognitive profiles · 65 autonomous Living Realm agents |
 | **Visual library** | 240 original artwork records · 77 derived WebP variants · 119 of 120 canonical settlements with dedicated plates |
 | **The chronicle** | 18 pre-game chapters across six parts; the novel ends at the campaign's opening crisis |
 

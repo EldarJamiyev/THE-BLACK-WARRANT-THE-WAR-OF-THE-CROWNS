@@ -57,8 +57,8 @@ test('the seven approved characters are canonical, unique and cognitively regist
 });
 
 test('seven new characters initialize independent memory, schedules and autonomous agent state', () => {
-  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 64);
-  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 64);
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 65);
+  assert.equal(new Set(AUTONOMOUS_AGENT_PROFILES.map(profile => profile.id)).size, 65);
   const sim = new GameSimulation({ seed: 20261217 });
   const brain = new CognitiveNPCBrain(sim.state);
   for (const expected of APPROVED) {

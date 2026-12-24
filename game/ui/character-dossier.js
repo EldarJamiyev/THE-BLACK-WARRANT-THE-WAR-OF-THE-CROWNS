@@ -17,8 +17,9 @@ import { selectCharacterDossier } from '../selectors/world-intelligence.js';
 import { getCharacterOrganizationBanner, renderHeraldicBannerHTML } from '../heraldry.js';
 import { renderEntityChronicleHistoryHTML } from './chronicle-history.js';
 import { getVisibleProvenanceLedger } from '../persistent-npc-memory.js';
+import { SUPPLEMENTAL_COGNITIVE_NPCS } from '../npc-dossiers.js';
 
-const CHAR_LOOKUP = new Map(CANON_CHARACTERS.map(c => [c.id, c]));
+const CHAR_LOOKUP = new Map([...CANON_CHARACTERS, ...SUPPLEMENTAL_COGNITIVE_NPCS].map(c => [c.id, c]));
 
 const TITLE_PREFIXES = new Set([
   'king', 'queen', 'emperor', 'empress', 'sea-empress', 'prince', 'princess',

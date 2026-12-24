@@ -7,6 +7,7 @@
  * Pure ES6, strictly 2D SVG/HTML helpers, zero runtime dependencies.
  */
 
+import { TITLE_REPUTATION_REGISTRY } from './title-reputation-registry.js';
 import {
   escapeHtmlText,
   highlightMatchingText,
@@ -619,6 +620,23 @@ export function buildHistoricalCodexEntries({ electors = [], surveySectors = [],
       ]
     }
   ];
+
+  for (const title of TITLE_REPUTATION_REGISTRY) {
+    const holder = title.holderName ? ` · ${title.holderName}` : '';
+    entries.push({
+      id: `codex_title_${title.id}`,
+      code: String(title.kind || 'title').replace(/_/g, ' ').toUpperCase(),
+      title: title.label,
+      subtitle: `${title.status.replace(/_/g, ' ')}${holder}`,
+      polityId: ['leif_halvorsson', 'hadran_keld', 'rovan_iii', 'valric_thornwall'].includes(title.holderId) ? 'garam' : null,
+      locationId: title.holderId === 'leif_halvorsson' ? 'the_monolith' : null,
+      summary: title.basis,
+      body: `${title.basis} Status rule: ${title.rule}`,
+      metaPairs: [['Status', title.status], ['Category', title.kind]],
+      category: 'glossary',
+      categoryLabel: 'Titles & Reputation'
+    });
+  }
 
   for (const term of glossaryTerms) {
     entries.push({

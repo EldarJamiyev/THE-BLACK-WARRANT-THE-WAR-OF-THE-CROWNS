@@ -580,7 +580,16 @@ export const AUTONOMOUS_AGENT_PROFILES = Object.freeze([
       { id: 'survival', weight: 78, label: 'Reconcile his own unrecorded working copy through a lawful process' },
       { id: 'dynastic_security', weight: 34, label: 'Prevent custody defects being used to manufacture a succession finding' }
     ]
-  }
+  },
+  {id:'leif_halvorsson',polityId:'garam',locationId:'the_monolith',
+   traits:{ambition:28,honor:82,cruelty:22,pragmatism:96,paranoia:58,piety:16,martial:72,diplomacy:24},
+   voiceProfile:{register:'Monolith Lord Commander',cadence:'Gruff, clipped, ledger-first; feigns courtly ignorance',formality:'frontier_procedural',forbiddenTone:'heroic certainty or empty honour speeches'},
+   goals:[
+    {id:'institutional_survival',weight:98,label:'Keep the 300-mile Watch operational without counting absent men as present'},
+    {id:'garrison_rotation',weight:94,label:'Preserve the 3,200-person watch and report verified strength'},
+    {id:'supply_security',weight:92,label:'Secure salt, grain, dry fuel, nails, boots and paid transport'},
+    {id:'frontier_continuity',weight:88,label:'Prevent an unrelieved post or blind signal sector'}
+   ]}
 ]);
 
 export const INITIAL_DIRECTED_EDGES = Object.freeze([
@@ -727,6 +736,13 @@ export const INITIAL_DIRECTED_EDGES = Object.freeze([
   { fromId: 'serella_garamov', toId: 'darian_garamov', trust: 84, loyalty: 88, affection: 88, respect: 96, fear: 0, rivalry: 0, bondType: 'dynastic_aunt_and_nephew', reason: 'Serella recognizes Darian’s acknowledged status without surrendering her office or succession responsibility.' },
   { fromId: 'darian_garamov', toId: 'garrick_vane', trust: 82, loyalty: 20, affection: 28, respect: 96, fear: 0, rivalry: 12, bondType: 'supervised_sparring_respect', reason: 'Darian won one supervised 3–2 points exhibition; Garrick remains the more experienced champion.' },
   { fromId: 'garrick_vane', toId: 'darian_garamov', trust: 90, loyalty: 28, affection: 42, respect: 96, fear: 0, rivalry: 8, bondType: 'supervised_sparring_respect', reason: 'Garrick acknowledges a promising technical point-win, not a battlefield superiority claim.' },
+  {fromId:'leif_halvorsson',toId:'hadran_keld',trust:76,loyalty:84,affection:18,respect:90,fear:8,rivalry:12,bondType:'commissioned_command',reason:'Hadran signed Leif’s commission over wealthier candidates; obedience is strong but not blind to logistics.'},
+  {fromId:'hadran_keld',toId:'leif_halvorsson',trust:78,loyalty:88,affection:22,respect:92,fear:6,rivalry:10,bondType:'commissioned_command',reason:'Hadran chose Leif for the Monolith after weighing capability over noble wealth.'},
+  {fromId:'leif_halvorsson',toId:'valric_thornwall',trust:48,loyalty:24,affection:10,respect:68,fear:4,rivalry:42,bondType:'jurisdictional_friction',reason:'Leif controls the watch; Valric controls forestry rights, levies and marcher political authority.'},
+  {fromId:'valric_thornwall',toId:'leif_halvorsson',trust:44,loyalty:20,affection:8,respect:72,fear:4,rivalry:38,bondType:'jurisdictional_friction',reason:'Valric requires Monolith timber demand to be measured and negotiated against regional rights.'},
+  {fromId:'leif_halvorsson',toId:'roderan_garamov',trust:96,loyalty:72,affection:44,respect:98,fear:0,rivalry:0,bondType:'unspoken_life_debt',reason:'Roderan held the failing Greywater Ford bridge for four hours so Leif’s wounded sappers could withdraw.'},
+  {fromId:'leif_halvorsson',toId:'eldar_garamov',trust:64,loyalty:28,affection:16,respect:78,fear:4,rivalry:8,bondType:'inherited_debt_not_fealty',reason:'Gratitude to Roderan does not create a command oath to Eldar or the Domain.'},
+  {fromId:'eldar_garamov',toId:'leif_halvorsson',trust:52,loyalty:12,affection:10,respect:74,fear:0,rivalry:6,bondType:'frontier_counterparty',reason:'Eldar may choose a voluntary Domain grain dispatch; Leif remains outside Eldar’s command.'}
 ]);
 
 const INITIAL_DIPLOMATIC_PACTS = Object.freeze([
@@ -1167,20 +1183,24 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
       goalStack: prof.goals.map((g, idx) => ({ ...g, priority: idx + 1 })),
       lastAction: null,
       lastActionDay: 0,
-      leverageScore: prof.id === 'cedric_ravenshield' ? 46 : prof.id === 'hadran_keld' ? 52 : prof.id === 'severan_korr' ? 50 : 35
+      leverageScore: prof.id === 'leif_halvorsson' ? 68 : prof.id === 'cedric_ravenshield' ? 46 : prof.id === 'hadran_keld' ? 52 : prof.id === 'severan_korr' ? 50 : 35
     };
     epistemicKnowledge[prof.id] = {
       knownFacts: [
         {
           id: `fact_dawn_${prof.id}`,
           eventId: 'ev_canon_dawn_watch',
-          summary: prof.polityId === 'garamov_domain'
-            ? 'Campaign Day 1 Dawn Watch: Eldar Garamov holds Blackthorne Keep with 200 active Black Banner cadre and 1,900 t winter grain.'
+          summary: prof.id === 'leif_halvorsson'
+            ? 'Campaign Day 1 Dawn Watch: the Monolith has 3,200 authorized garrison across a 300-mile network; local agricultural surplus is zero and the nearest river depot is an eighteen-day wagon journey.'
+            : prof.polityId === 'garamov_domain'
+              ? 'Campaign Day 1 Dawn Watch: Eldar Garamov holds Blackthorne Keep with 200 active Black Banner cadre and 1,900 t winter grain.'
             : (prof.locationId === 'valedorn_city' || prof.locationId === 'valedorn')
               ? 'King Aldric III has died in Valedorn at Dawn Watch; four of seven Elector votes are required for High Throne recognition.'
               : `Campaign Day 1 Dawn Watch at ${String(prof.locationId || prof.polityId || 'regional seat').replace(/_/g, ' ')}; awaiting sealed couriers from Valedorn and the continental roads.`,
-          source: prof.polityId === 'garamov_domain'
-            ? 'Blackthorne Keep Ledger'
+          source: prof.id === 'leif_halvorsson'
+            ? 'Monolith Watch and Granary Ledger'
+            : prof.polityId === 'garamov_domain'
+              ? 'Blackthorne Keep Ledger'
             : (prof.locationId === 'valedorn_city' || prof.locationId === 'valedorn')
               ? 'Valedorn Palace Watch'
               : 'Local Seat Ledger',
@@ -1188,7 +1208,7 @@ export function createInitialLivingRealmState(graph, economy, logistics, politic
           day: 1,
           confidence: 0.98,
           originNodeId: prof.locationId,
-          tags: ['canon_opening', 'succession']
+          tags: prof.id === 'leif_halvorsson' ? ['canon_opening','frontier_watch','logistics','local_garrison'] : ['canon_opening','succession']
         }
       ],
       knownRumors: prof.id === 'odran_voss' || prof.id === 'cassian_garamov'
