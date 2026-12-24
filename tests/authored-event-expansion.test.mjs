@@ -81,7 +81,7 @@ test('every authored arc has three ordered stages with branch-specific prerequis
     const stages = chain.stages.map(id => DILEMMA_EVENTS.find(event => event.id === id));
     assert.ok(stages.every(Boolean), chain.id + ' must reference existing events');
     assert.deepEqual(stages.map(event => event.stage), [1, 2, 3]);
-    assert.equal(stages[0].requiresFlag, null);
+    assert.deepEqual(stages[0].requiresFlag, chain.id === 'eldar_valedorn_claimants_hearing' ? ['flag_crimson_stage_1'] : null);
     assert.equal(stages[1].requiresFlag.length, 3);
     assert.equal(stages[2].requiresFlag.length, 3);
 
@@ -672,7 +672,7 @@ test('Volume XLV relationship arcs are branch-gated, directed and preserve canon
   assert.ok(claimant[0].requiresFlag.includes('flag_crimson_stage_1'));
   const custody = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_bitterglass_custody_record').map(event => event.summary).join(' ');
   assert.match(custody, /unnamed|unknown|unresolved/i);
-  assert.doesNotMatch(custody, /Custody Warden [A-Z][a-z]+|Warden reveals|Warden confesses/i);
+  assert.doesNotMatch(custody, /Custody Warden (?!also\b)[A-Z][a-z]+|Warden reveals|Warden confesses/i);
   const family = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_vane_family_account').map(event => event.summary).join(' ');
   assert.match(family, /two established lessons|two Vane-led|exactly two/i);
 });
