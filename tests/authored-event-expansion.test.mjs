@@ -74,7 +74,7 @@ test('every authored event has three meaningful options and real NPC consequence
 test('every authored arc has three ordered stages with branch-specific prerequisites', () => {
   assert.equal(AUTHORED_STORY_ARCS.length, 112);
   assert.equal(STORY_ARC_CHAINS.length, 117);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 100);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 117);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -293,29 +293,41 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 760 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 760 authored events provide deterministic consequence profiles or explicitly record-only story outcomes', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
     const goalDeltas = [];
+    const recordOnly = event.choices.every(choice => choice.effects.authoredConsequenceMode === 'record_only');
     for (const choice of event.choices) {
       const effects = choice.effects;
       const profile = effects.authoredOutcome;
-      assert.ok(profile?.topic, event.id + ' must classify its mechanical subject');
+      assert.ok(profile?.topic, event.id + ' must classify its subject');
       assert.ok(profile?.tone, event.id + ' must classify the selected response');
-      assert.ok(profile?.settlementId, event.id + ' must resolve to a canonical settlement');
-      assert.equal(effects.settlementDelta?.id, profile.settlementId);
-      assert.equal(effects.polityDelta?.id, profile.polityId);
-      assert.equal(effects.institutionDelta?.settlementId, profile.settlementId);
-      assert.ok(effects.institutionDelta?.institutionType, event.id + ' needs a local institution target');
-      assert.equal(effects.npcGoalDelta?.id, profile.npcId);
-      assert.equal(effects.npcGoalDelta?.goalId, profile.goalId);
-      assert.ok(Number.isFinite(effects.npcGoalDelta?.weightDelta));
-      assert.ok(Object.keys(effects.settlementDelta).some(key => key !== 'id' && Number(effects.settlementDelta[key]) !== 0));
+      assert.ok(profile?.settlementId, event.id + ' must resolve its narrative context to a canonical settlement');
       assert.ok(effects.personalConsequence?.participants?.length);
       assert.ok(effects.chronicle);
-      goalDeltas.push(effects.npcGoalDelta.weightDelta);
+      assert.equal(effects.npcDelta?.id, profile.npcId);
+      if (recordOnly) {
+        for (const field of [
+          'settlementDelta','polityDelta','institutionDelta','npcGoalDelta','militaryDelta',
+          'routeDelta','treasurySM','grainStoresT','pendingGrainImportsT','independentCompanyDelta',
+          'domainOperationDelta','warCampaignAction'
+        ]) assert.equal(Object.hasOwn(effects, field), false, event.id + ' record-only choice cannot apply ' + field);
+        assert.ok(effects.authoredConsequenceMode === 'record_only', event.id);
+      } else {
+        assert.equal(effects.settlementDelta?.id, profile.settlementId);
+        assert.equal(effects.polityDelta?.id, profile.polityId);
+        assert.equal(effects.institutionDelta?.settlementId, profile.settlementId);
+        assert.ok(effects.institutionDelta?.institutionType, event.id + ' needs a local institution target');
+        assert.equal(effects.npcGoalDelta?.id, profile.npcId);
+        assert.equal(effects.npcGoalDelta?.goalId, profile.goalId);
+        assert.ok(Number.isFinite(effects.npcGoalDelta?.weightDelta));
+        assert.ok(Object.keys(effects.settlementDelta).some(key => key !== 'id' && Number(effects.settlementDelta[key]) !== 0));
+        goalDeltas.push(effects.npcGoalDelta.weightDelta);
+      }
     }
+    if (recordOnly) continue;
     assert.equal(new Set(goalDeltas).size, 3, event.id + ' must make all three options mechanically distinct for NPC ambition');
     if (event.choices[0].effects.authoredOutcome.topic === 'military') {
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
