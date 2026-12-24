@@ -318,3 +318,8 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 ## Regional polity and corridor cycle — 24 December 2026
 
 [**Volume XLI — The Roads Must Answer**](./expanded-journeys/41-the-roads-must-answer.md) adds ten canon-bounded regional story chains for thirty existing characters across all seven living empires, the Marcher League, Veyrmark and Lumenhold. The material is linked to the existing character journey registry and the live authored-event engine. It adds **30 conditional campaign stages and 90 choices**, using existing event memory, Chronicle, settlement, polity, institution, relationship and save/load pathways. It does not create new NPCs, full-length viewpoint chapters, offices, military strength, routes, resource pools or predetermined political outcomes. The 27-file completed character chapter register remains unchanged.
+
+
+### Supplementary sovereign material-pressure cycle
+
+[Volume XLIII — The Crown and the Measure](./expanded-journeys/43-the-crown-and-the-measure.md) deepens Rovan III and Darius Varkhan through seven grounded material disputes and the separate evidence chains of a shared bronze-weight question. It is routed through their existing dossiers and campaign arcs; it does not replace either ruler's full-length viewpoint chapter or establish automatic NPC memories.

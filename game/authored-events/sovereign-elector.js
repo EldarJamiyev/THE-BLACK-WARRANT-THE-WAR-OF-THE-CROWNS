@@ -6,14 +6,14 @@
 export const SOVEREIGN_ELECTOR_EVENT_SEEDS = [
   [
     "The Monolith Report Has Three Columns",
-    "A northern report combines levy obligations, watch rotation and stores in one total. Rovan will not treat people assigned to one duty as spare capacity for another before the responsible officers identify what is actually available.",
+    "A northern report combines levy obligations, watch rotation and stores in one total, while a ferry keeper restricts loaded crossings after finding wear beneath the tarred outer hemp. The cable has not broken and sabotage is not established; its reported capacity must be reconciled with a physical inspection, actual load history and the cordage already committed elsewhere.",
     "rovan_iii",
     "Rimegard",
     3,
     [
-      "Separate the watch, levy and store returns and request independent confirmation",
-      "Keep current duties in force while commissioning a narrow inspection",
-      "Publish the total as ready strength and demand an immediate larger response"
+      "Separate the watch, levy and store returns; commission an independent cable and splice inspection",
+      "Keep existing duties while restricting the ferry to the keeper's stated load until it is tested",
+      "Publish the reported crossing capacity as ready and demand a larger response before the cable is examined"
     ],
     "rovan_northern_watch_and_levy",
     "Three Stores for One Northern Winter",
@@ -22,14 +22,14 @@ export const SOVEREIGN_ELECTOR_EVENT_SEEDS = [
   ],
   [
     "The Levy List Reaches a Household",
-    "Hadran Keld's review shows that a valid levy obligation still removes labour from a household and winter work. Amara asks whether the relief need can be measured without making an unapproved promise to Garamov.",
+    "Hadran Keld's review finds two households claiming use of one matched ox team and fitted yoke; the register counts two teams, but only one handler can work the pair. A levy summons would remove that handler during the planting window. The entries may reflect a shared arrangement or a mistaken classification, not proven fraud. Amara asks whether the burden can be measured without making an unapproved promise to Garamov.",
     "rovan_iii",
     "Rimegard",
     3,
     [
-      "Hear affected households and price a limited local relief schedule",
-      "Retain the levy while asking the Northern Assembly to review its burden",
-      "Require additional service immediately and leave household cost to the local lords"
+      "Hear both households, inspect the yoke and handler's work calendar, and price limited relief",
+      "Retain the levy while asking the Northern Assembly to review the burden and the doubled team entry",
+      "Require additional service immediately and leave the lost planting labour to the local lords"
     ],
     "rovan_northern_watch_and_levy",
     "Three Stores for One Northern Winter",
@@ -38,14 +38,14 @@ export const SOVEREIGN_ELECTOR_EVENT_SEEDS = [
   ],
   [
     "The Crown Must Publish What It Can Sustain",
-    "Rovan must answer the northern houses without pretending that a request, inspection or letter has created a Compact amendment, joint command or guaranteed supply transfer.",
+    "The winter store's salt tally matches gross sack weights, but damp cloth, an old tare and caked contents leave the net usable quantity uncertain. A merchant also presents a bronze test-weight bearing a worn device he claims is an Ashen assay mark; three local readings differ, and neither the mark nor the readings establish fraud. Rovan must publish what the Crown can sustain without turning a copied tally into stock or a foreign-looking impression into proof.",
     "rovan_iii",
     "Rimegard",
     3,
     [
-      "Publish a costed readiness account with each unfilled obligation visible",
-      "Issue a conditional request that requires a separate lawful answer from each authority",
-      "Announce a royal commitment before routes, stores and consent are verified"
+      "Publish only independently reweighed net salt and verified stores, attaching the unresolved weight complaint to its source record",
+      "Issue a provisional reserve range, keep duties bounded and order a second independent weighing",
+      "Announce the gross tally as usable stock and call the foreign-looking mark counterfeit before calibration"
     ],
     "rovan_northern_watch_and_levy",
     "Three Stores for One Northern Winter",
@@ -54,14 +54,14 @@ export const SOVEREIGN_ELECTOR_EVENT_SEEDS = [
   ],
   [
     "The Provincial Return Does Not Match the Road",
-    "A provincial office returns a correct report showing that the imperial timetable assumes a bridge, labour force and winter access that are not available. Darius must decide whether to treat the answer as obstruction or useful evidence.",
+    "A provincial warning station reports that its newly delivered bronze bell cracked on the first test stroke. The casting used scarce copper, tin, charcoal and skilled labour; the surviving mould and cooling notes do not establish whether the flaw came from alloy, thickness, cooling or an incomplete inspection. The station is not accepted as ready. Darius must decide whether to treat the returned report as obstruction or useful evidence.",
     "darius_varkhan",
     "Aurevannis",
     3,
     [
-      "Send an inspector and keep the provincial objection attached to the order",
-      "Allow a locally timed implementation under common safety standards",
-      "Enforce the original timetable and classify the returned report as disobedience"
+      "Send an independent founder or assayer and preserve the objection with the casting and material records",
+      "Allow a locally timed replacement under the common signal standard, recording metal and labour limits",
+      "Enforce the original timetable and classify the failed bell report as disobedience"
     ],
     "darius_provincial_capacity_and_decree",
     "The Province That Returned the Form",
@@ -70,14 +70,14 @@ export const SOVEREIGN_ELECTOR_EVENT_SEEDS = [
   ],
   [
     "Nadir's Saving Has a Human Column",
-    "Nadir and Zahra identify a proposed saving, while Severan Korr warns that the reduced schedule would transfer costs to crews and district households. The treasury can count coin more easily than lost work.",
+    "Nadir and Zahra find that a proposed road-maintenance saving relies on a census of registered hearths, not people currently resident or able to work. Seasonal shepherds and labourers are recorded as absent alongside households that may have left permanently; the copied return does not distinguish them. Severan Korr warns that the reduced schedule could transfer work to crews and district households still present. The treasury can count coin more easily than lost labour.",
     "darius_varkhan",
     "Aurevannis",
     3,
     [
-      "Require a distribution note identifying who loses wages, service or safety",
-      "Approve a capped trial with a dated review and a protected minimum service",
-      "Take the saving immediately and let the province absorb the interruption"
+      "Require a field return separating seasonal absence, permanent departure, unresolved identity and available labour",
+      "Use a provisional range with a dated census review and protect the minimum maintenance schedule",
+      "Freeze the quota, classify empty hearths as evasion and transfer the missed service to households still present"
     ],
     "darius_provincial_capacity_and_decree",
     "The Province That Returned the Form",
@@ -86,14 +86,14 @@ export const SOVEREIGN_ELECTOR_EVENT_SEEDS = [
   ],
   [
     "The Centre Audits Its Own Promise",
-    "The Emperor receives the first implementation account. A decree can coordinate offices, but it cannot certify a completed road, delivered material or compliant local authority by itself.",
+    "The provincial bridge appears as complete in the imperial dispatch, but the master mason refuses acceptance because the lime mortar is still curing in cold, wet weather; premature loading could damage the joints. A separate frontier assay docket describes a bronze measure that has already passed out of Ashen custody; its copied reading and familiar-looking mark do not establish its present calibration or authority. Darius receives no northern complaint or local decision. He must audit what the centre can actually certify.",
     "darius_varkhan",
     "Aurevannis",
     3,
     [
-      "Audit receipts, local consent and the actual work before calling the order complete",
-      "Accept a provisional return with unresolved measures clearly marked",
-      "Declare completion from the imperial dispatch and discipline the reporting office"
+      "Inspect the bridge's curing record and compare the sealed assay copy with the authenticated register before certifying either result",
+      "Accept a provisional road return, leave the lime and weight mark unresolved, and set a dated independent reinspection",
+      "Declare the bridge and measure complete from the dispatch, then discipline the province for returning a discrepancy"
     ],
     "darius_provincial_capacity_and_decree",
     "The Province That Returned the Form",
