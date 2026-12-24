@@ -622,6 +622,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
     ...effectProfile,
     ...(consequenceMode === 'record_only' ? {} : consequence.effects),
     authoredOutcome: consequence.outcome,
+    ...(consequenceMode ? { authoredConsequenceMode: consequenceMode } : {}),
     npcDelta: {
       id: npcId,
       ...relationship
