@@ -289,3 +289,40 @@ A profile field is not proof that a dimension has been dramatized.
 ## VI. Completion declaration
 
 This is a seventeen-person supplementary viewpoint cycle, not seventeen completed full-length biographies. It provides a distinct scene engine, material hinge, adversarial counter-position, behavioural interpretation, asymmetric debt ledger, systems ripple and explicit invariant for every person named in the prior audit. Human review remains necessary for emotional force, original voice, subtext and memorability; automated checks can prove routing and state safety, not literary excellence.
+
+
+## Character journey routing markers
+
+**Character ID:** `arslan_temur`
+
+**Character ID:** `yseld_avarenne`
+
+**Character ID:** `talia_ordel`
+
+**Character ID:** `ysra_hald`
+
+**Character ID:** `maelin_thornhart`
+
+**Character ID:** `aurelian_ix`
+
+**Character ID:** `cedric_ashbourne`
+
+**Character ID:** `valric_thornwall`
+
+**Character ID:** `elsbeth_goldmere`
+
+**Character ID:** `othmar_veyrmark`
+
+**Character ID:** `oswin_ironholt`
+
+**Character ID:** `lysa_quill`
+
+**Character ID:** `edric_aldricson`
+
+**Character ID:** `hadran_keld`
+
+**Character ID:** `seraphine_varkhan`
+
+**Character ID:** `nadir_varkhan`
+
+**Character ID:** `zahra_khalid`
