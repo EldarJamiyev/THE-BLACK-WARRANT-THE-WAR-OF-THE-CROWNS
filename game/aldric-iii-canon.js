@@ -58,7 +58,7 @@ export const ALDRIC_III_CANON = deepFreeze({
     { id: 'roderic_vael', person: 'Duke Roderic Vael', type: 'military_colleague_and_political_rival', status: 'living', dynamic: 'Aldric relies on Roderic’s military experience while resisting the conversion of temporary central command into unrestricted constitutional power.' },
     { id: 'darius_varkhan', person: 'Emperor Darius Varkhan', type: 'external_strategic_rival', status: 'living', dynamic: 'Their statecraft models differ: continental constitutional equilibrium versus stronger centralized imperial control. No personal feud or direct war is added.' },
     { id: 'rovan_iii', person: 'King Rovan III', type: 'sovereign_counterpart', status: 'living', dynamic: 'The relationship remains diplomatic and institutional. No new private friendship, treaty, troop transfer or joint command is asserted.' },
-    { id: 'eldar_garamov', person: 'Eldar Garamov', type: 'distant_northern_recipient', status: 'living', dynamic: 'Aldric knows of Eldar through reports, records and reputation. The final letter is a consequential choice, not evidence of an established personal friendship or meeting.' },
+    { id: 'eldar_garamov', person: 'Eldar Garamov', type: 'distant_northern_recipient', status: 'living', dynamic: 'Aldric knows of Eldar through reports, records and reputation. No personal meeting is established; the final letter is a consequential choice, not evidence of an established personal friendship.' },
     { id: 'othric_pell', person: 'Lord Chamberlain Othric Pell', type: 'palace_official_with_access_friction', status: 'unresolved_at_final_watch', dynamic: 'Aldric routes the private letter away from Pell’s clerk-desk. This restriction is not proof of Pell’s complicity in any crime.' }
   ],
   psychology: [
