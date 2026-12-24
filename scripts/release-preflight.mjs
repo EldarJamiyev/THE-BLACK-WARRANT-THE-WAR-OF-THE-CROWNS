@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { auditMissingKeys } from '../game/i18n.js';
+import { validate3dAssetsManifest } from './verify-3d-assets.mjs';
 
 const errors = [];
 const pass = (msg) => console.log(`✓ ${msg}`);
@@ -46,32 +47,25 @@ if (found3dInAtlas.length === 0) {
   fail(`Forbidden 3D/WebGL import in Pure-2D Atlas core: ${found3dInAtlas.join(', ')}`);
 }
 
-// 2B. Verify 8K Blender 3D Model QA Manifest (when assets/models_3d/manifest.json is present)
-const modelsManifestPath = 'assets/models_3d/manifest.json';
-if (fs.existsSync(modelsManifestPath)) {
-  const m3d = JSON.parse(fs.readFileSync(modelsManifestPath, 'utf8'));
-  const entries = Object.entries(m3d.models || {});
-  const badModels = [];
-  for (const [id, rec] of entries) {
-    const abs = rec.path ? path.resolve(rec.path) : '';
-    const root = path.resolve('.');
-    const contained = abs && abs.startsWith(`${root}${path.sep}`);
-    const fileOk = contained && fs.existsSync(abs);
-    const sizeOk = fileOk && (fs.statSync(abs).size / (1024 * 1024)) <= 20;
-    const qaOk = rec.qaPass === true && rec.nanVertices === 0 && rec.hasUvs === true && Number(rec.masterBakeRes || 0) >= 4096;
-    const resolutionOk = !['blackthorne_keep', 'widows_notch'].includes(id) || Number(rec.masterBakeRes || 0) === 8192;
-    const provenanceOk = Boolean(rec.sourceProvider);
-    if (!fileOk || !sizeOk || !qaOk || !resolutionOk || !provenanceOk) badModels.push(id);
-  }
-  const requiredIds = ['blackthorne_keep', 'widows_notch', 'black_pine', 'basalt_pillar', 'frontier_cairn', 'watch_brazier_heather'];
-  for (const id of requiredIds) if (!m3d.models?.[id]) badModels.push(`${id} (missing manifest record)`);
-  if (badModels.length === 0) {
-    pass(`8K Blender 3D runtime manifest verified: ${entries.length}/${entries.length} Draco GLB assets passed QA.`);
+// 2B. Verify 8K Blender 3D Model QA Manifest (unified single source of truth with verify:3d)
+const m3dCheck = validate3dAssetsManifest(path.resolve('.'));
+if (m3dCheck.ok) {
+  pass(`8K Blender 3D runtime manifest verified: ${m3dCheck.count}/${m3dCheck.count} Draco GLB assets passed QA.`);
+} else {
+  fail(`Unverified or invalid 3D GLB assets in assets/models_3d/manifest.json: ${m3dCheck.errors.join(' | ')}`);
+}
+
+// 2C. Verify Nano Banana 3 Design-First Reference Registry
+const designRefsManifestPath = 'assets/design-refs/manifest.json';
+if (fs.existsSync(designRefsManifestPath)) {
+  const dref = JSON.parse(fs.readFileSync(designRefsManifestPath, 'utf8'));
+  if (dref.policy === 'nano-banana-3-design-first' && Number(dref.protectedCanonArtworkBaseline) === 240) {
+    pass(`Nano Banana 3 Design-First manifest verified (${Object.keys(dref.references || {}).length} registered design plate(s), 240 canonical JPGs protected).`);
   } else {
-    fail(`Unverified or invalid 3D GLB assets in assets/models_3d/manifest.json: ${badModels.join(', ')}`);
+    fail('assets/design-refs/manifest.json is missing required nano-banana-3-design-first policy or 240 canonical baseline.');
   }
 } else {
-  fail('Required runtime 3D manifest is missing: assets/models_3d/manifest.json.');
+  fail('Required Nano Banana 3 design reference manifest is missing: assets/design-refs/manifest.json.');
 }
 
 // 3. Git tracked .env & secret hygiene check (with filesystem fallback if .git is absent)
@@ -161,6 +155,16 @@ if (fs.existsSync('manifest.webmanifest') && fs.existsSync('sw.js')) {
     pass('Offline-First PWA shell verified (manifest.webmanifest + tiered sw.js with /api/ network-only guard).');
   } else {
     fail('PWA manifest.webmanifest or sw.js /api/ network-only guard incomplete.');
+  }
+  if (fs.existsSync('game.html')) {
+    const gameHtml = fs.readFileSync('game.html', 'utf8');
+    const preloads = [...gameHtml.matchAll(/<link\s+rel=["']modulepreload["']\s+href=["']([^"']+)["']/gi)].map(m => m[1]);
+    const missingPreloads = preloads.filter(href => !swTxt.includes(`'${href}'`) && !swTxt.includes(`"${href}"`));
+    if (missingPreloads.length === 0 && preloads.length > 0) {
+      pass(`PWA offline boot graph verified: all ${preloads.length}/${preloads.length} game.html modulepreload ESM scripts precached in sw.js.`);
+    } else {
+      fail(`game.html modulepreload ESM scripts missing from sw.js PRECACHE_URLS: ${missingPreloads.join(', ')}`);
+    }
   }
 } else {
   fail('Missing manifest.webmanifest or sw.js for Offline-First PWA.');

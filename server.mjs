@@ -1554,6 +1554,15 @@ async function handleHttpRequest(req, res) {
       nodeVersion: process.versions.node,
       uptimeSec: Math.round(process.uptime()),
       activeSimSessions: SIM_BRIDGE_SESSIONS.size,
+      quotaGuard: {
+        activeCooldowns: getCooldownSnapshot().length,
+        nanoBananaEnabled: (process.env.NANO_BANANA_ENABLED || LOCAL_ENV.NANO_BANANA_ENABLED || '1') !== '0',
+        nanoBananaMode: process.env.NANO_BANANA_MODE || LOCAL_ENV.NANO_BANANA_MODE || 'subagent_first',
+        nanoBananaDailyCap: Number(process.env.NANO_BANANA_DAILY_CAP || LOCAL_ENV.NANO_BANANA_DAILY_CAP || 20),
+        geminiQuotaTier: process.env.GEMINI_QUOTA_TIER || LOCAL_ENV.GEMINI_QUOTA_TIER || 'free',
+        llmDailyRequestCap: Number(process.env.LLM_DAILY_REQUEST_CAP || LOCAL_ENV.LLM_DAILY_REQUEST_CAP || 250),
+        ttsDailyCharCap: Number(process.env.TTS_DAILY_CHAR_CAP || LOCAL_ENV.TTS_DAILY_CHAR_CAP || 20000)
+      },
       providersConfigured: {
         openrouter: Boolean(LOCAL_ENV.OPENROUTER_API_KEY),
         groq: Boolean(LOCAL_ENV.GROQ_API_KEY),

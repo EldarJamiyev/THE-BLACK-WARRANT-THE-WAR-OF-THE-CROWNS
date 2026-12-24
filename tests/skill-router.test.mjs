@@ -126,3 +126,29 @@ test('CLI Tools: skill-router --validate/--json and repo-map --symbol/--json exi
   const symJson = JSON.parse(execFileSync(process.execPath, [repoMapPath, '--symbol', 'initTitleScreen', '--json'], { encoding: 'utf8' }));
   assert.ok(Array.isArray(symJson) && symJson.some(s => s.file === 'game/main.js'));
 });
+
+test('Nano Banana 3 Design-First Gate: enforced on UI/Blender/Art routes and skills remain Black-Warrant native', () => {
+  const uiPlan = routeSkills({ task: 'Redesign title screen HUD buttons', files: ['game.html', 'game/artisan-theme.css'] });
+  assert.equal(uiPlan.mandatoryPreGate.id, 'nano-banana-3-design-first');
+  assert.equal(uiPlan.mandatoryPreGate.required, true);
+  assert.ok(uiPlan.contextFiles.includes('assets/design-refs/manifest.json'));
+
+  const blenderPlan = routeSkills({ task: 'Bake 8K GLB mesh for Frostgate in Blender 5.3', files: ['scripts/universal_8k_pipeline.py'] });
+  assert.equal(blenderPlan.mandatoryPreGate.required, true);
+  assert.ok(blenderPlan.mandatoryPreGate.triggeredBySkills.includes('blender-studio'));
+
+  const simPlan = routeSkills({ task: 'Fix polity utility AI flip-flop in economy loop', files: ['game/economy.js'] });
+  assert.equal(simPlan.mandatoryPreGate.required, false);
+
+  const savePlan = routeSkills({ task: 'Verify IndexedDB save migration', files: ['game/engine-core.js'] });
+  const saveSkill = savePlan.selectedSkills.find(s => s.id === 'save-systems');
+  assert.ok(saveSkill && /schema v5/i.test(saveSkill.reason), 'save-systems catalog reason must match schema v5');
+
+  const uiSkillMd = fs.readFileSync(path.resolve('.agents/skills/game-ui-ux/SKILL.md'), 'utf8');
+  const artSkillMd = fs.readFileSync(path.resolve('.agents/skills/create-game-assets/SKILL.md'), 'utf8');
+  for (const [label, body] of [['game-ui-ux', uiSkillMd], ['create-game-assets', artSkillMd]]) {
+    assert.doesNotMatch(body, /\b(godot|unity|roblox|pixijs|gdscript)\b/i, `${label} skill must not contain external engine boilerplate`);
+    assert.match(body, /Nano Banana 3/i, `${label} skill must enforce Nano Banana 3 Design-First gate`);
+  }
+  assert.match(artSkillMd, /240/, 'create-game-assets skill must enforce 240 canonical artwork protection');
+});

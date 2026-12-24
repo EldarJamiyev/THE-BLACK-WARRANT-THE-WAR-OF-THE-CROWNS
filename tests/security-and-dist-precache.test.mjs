@@ -11,7 +11,8 @@ import {
   prioritizeHealthy,
   resetSmartCooldowns
 } from '../server.mjs';
-import { buildStaticDist, verifyDistPrecacheIntegrity, extractSwPrecacheUrls } from '../scripts/package-static-dist.mjs';
+import { buildStaticDist, verifyDistPrecacheIntegrity, extractSwPrecacheUrls, isExcludedFromStaticDist } from '../scripts/package-static-dist.mjs';
+import { validate3dAssetsManifest } from '../scripts/verify-3d-assets.mjs';
 import { getVoiceSettings, saveVoiceSettings } from '../game/voice-narrator.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -134,4 +135,19 @@ test('Wave 1.7: static dist packager includes public/ and verifies 100% of sw.js
   assert.equal(check.ok, true, `Missing precache files in dist/: ${check.missing.join(', ')}`);
   assert.ok(fs.existsSync(path.join(ROOT, 'dist', 'public', 'assets', 'aistudio', 'main-menu_key_art_5909f077.jpeg')));
   assert.ok(!fs.existsSync(path.join(ROOT, 'dist', '.env')), '.env must never be copied to dist/');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'dist', 'assets', 'studio_8k_master')), '8K master archives must never be copied to dist/');
+  assert.equal(isExcludedFromStaticDist('assets/studio_8k_master/blackthorne-keep/albedo.png'), true);
+  assert.equal(isExcludedFromStaticDist('assets/raw_scene.blend'), true);
+  assert.equal(isExcludedFromStaticDist('assets/models_3d/blackthorne-keep.glb'), false);
+});
+
+test('Wave 1.8: unified 3D manifest validator & 3D diorama runtime hardening pass invariants', () => {
+  const res = validate3dAssetsManifest(ROOT);
+  assert.equal(res.ok, true, `3D manifest validation failed: ${res.errors.join('; ')}`);
+  assert.ok(res.count >= 6);
+
+  const dioramaSrc = fs.readFileSync(path.join(ROOT, 'game', 'scene3d', 'frontier-landmark-diorama-3d.js'), 'utf8');
+  assert.match(dioramaSrc, /function createSafeWebGLRenderer\(/);
+  assert.match(dioramaSrc, /function disposeObjectTree\(/);
+  assert.match(dioramaSrc, /template\.clone\(true\)/);
 });

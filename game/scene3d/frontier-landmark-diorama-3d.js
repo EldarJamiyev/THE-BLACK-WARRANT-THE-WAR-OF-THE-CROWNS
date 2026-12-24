@@ -108,6 +108,26 @@ function attachSkyEnvironment(renderer, scene, isWinter) {
   }
 }
 
+function disposeObjectTree(root) {
+  if (!root || typeof root.traverse !== 'function') return;
+  root.traverse((obj) => {
+    if (obj.geometry && typeof obj.geometry.dispose === 'function') obj.geometry.dispose();
+    if (obj.material) {
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      mats.forEach((m) => disposeMaterialAndTextures(m));
+    }
+  });
+}
+
+function createSafeWebGLRenderer(canvas, onStatus, fallbackMessage) {
+  try {
+    return new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  } catch {
+    if (typeof onStatus === 'function') onStatus(fallbackMessage);
+    return null;
+  }
+}
+
 export class FrontierLandmarkDiorama3D {
   constructor(canvas, sim, landmarkId = 'blackthorne_keep', onStatus = null) {
     this.canvas = canvas;
@@ -120,8 +140,17 @@ export class FrontierLandmarkDiorama3D {
     this.dracoLoader = null;
     this._envRenderTarget = null;
     this._loadedCount = 0;
+    this._templateScenes = new Map();
 
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    this.renderer = createSafeWebGLRenderer(
+      canvas,
+      onStatus,
+      'WebGL2 unavailable — Pure-2D Settlement View remains active.'
+    );
+    if (!this.renderer) {
+      this.disposed = true;
+      return;
+    }
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.12;
@@ -225,43 +254,66 @@ export class FrontierLandmarkDiorama3D {
     this.dracoLoader = draco;
     const loader = new GLTFLoader();
     loader.setDRACOLoader(draco);
-    const total = this.config.models.length;
+
+    const grouped = new Map();
+    for (const spec of this.config.models) {
+      if (!grouped.has(spec.path)) grouped.set(spec.path, []);
+      grouped.get(spec.path).push(spec);
+    }
+
+    const uniquePaths = Array.from(grouped.keys());
+    const total = uniquePaths.length;
     let settled = 0;
 
-    if (this.onStatus) this.onStatus(`Loading ${total} 8K-baked Draco GLB asset(s)…`);
+    if (this.onStatus) {
+      this.onStatus(`Loading ${total} unique 8K-baked Draco GLB asset(s) (${this.config.models.length} placements)…`);
+    }
 
-    for (const spec of this.config.models) {
+    const finalize = () => {
+      if (settled < total) return;
+      try { this.dracoLoader?.dispose?.(); this.dracoLoader = null; } catch {}
+      if (this.disposed) return;
+      if (this.onStatus) {
+        this.onStatus(
+          this._loadedCount > 0
+            ? `${this.config.title} · Drag to Orbit · Scroll to Zoom`
+            : '3D Landmark assets unavailable — Pure-2D Settlement View remains active.'
+        );
+      }
+    };
+
+    for (const [assetPath, specs] of grouped.entries()) {
       loader.load(
-        spec.path,
+        assetPath,
         (gltf) => {
           settled++;
-          if (this.disposed) return;
-          const root = gltf.scene;
-          root.position.set(...spec.pos);
-          root.scale.setScalar(spec.scale || 1);
-          root.rotation.y = spec.rotY || 0;
-          root.traverse((n) => {
-            if (n.isMesh) {
-              n.castShadow = true;
-              n.receiveShadow = true;
-            }
-          });
-          this.scene.add(root);
-          this._loadedCount++;
-          if (settled >= total) {
-            try { this.dracoLoader?.dispose?.(); this.dracoLoader = null; } catch {}
-            if (this.onStatus) this.onStatus(`${this.config.title} · Drag to Orbit · Scroll to Zoom`);
+          if (this.disposed) {
+            disposeObjectTree(gltf?.scene);
+            finalize();
+            return;
           }
+          const template = gltf.scene;
+          this._templateScenes.set(assetPath, template);
+          specs.forEach((spec, idx) => {
+            const root = idx === 0 ? template : template.clone(true);
+            root.position.set(...spec.pos);
+            root.scale.setScalar(spec.scale || 1);
+            root.rotation.y = spec.rotY || 0;
+            root.traverse((n) => {
+              if (n.isMesh) {
+                n.castShadow = true;
+                n.receiveShadow = true;
+              }
+            });
+            this.scene.add(root);
+            this._loadedCount++;
+          });
+          finalize();
         },
         undefined,
         () => {
           settled++;
-          if (settled >= total) {
-            try { this.dracoLoader?.dispose?.(); this.dracoLoader = null; } catch {}
-            if (this.onStatus && this._loadedCount === 0) {
-              this.onStatus('3D Landmark assets unavailable — Pure-2D Settlement View remains active.');
-            }
-          }
+          finalize();
         }
       );
     }
@@ -298,22 +350,17 @@ export class FrontierLandmarkDiorama3D {
   destroy() {
     this.disposed = true;
     cancelAnimationFrame(this.rafId);
-    window.removeEventListener('resize', this._onResize);
-    this.canvas?.removeEventListener('webglcontextlost', this._onContextLost, false);
-    this.canvas?.removeEventListener('webglcontextrestored', this._onContextRestored, false);
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+    if (this._onContextLost) this.canvas?.removeEventListener('webglcontextlost', this._onContextLost, false);
+    if (this._onContextRestored) this.canvas?.removeEventListener('webglcontextrestored', this._onContextRestored, false);
     try { this.dracoLoader?.dispose?.(); } catch {}
     this.dracoLoader = null;
     try { this._envRenderTarget?.dispose?.(); } catch {}
     this._envRenderTarget = null;
-    this.controls.dispose();
-    this.scene.traverse((obj) => {
-      if (obj.geometry) obj.geometry.dispose();
-      if (obj.material) {
-        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-        mats.forEach((m) => disposeMaterialAndTextures(m));
-      }
-    });
-    this.renderer.dispose();
+    this._templateScenes?.clear?.();
+    this.controls?.dispose?.();
+    disposeObjectTree(this.scene);
+    this.renderer?.dispose?.();
   }
 }
 
@@ -335,7 +382,15 @@ export class DeepReachCrossSection3D {
     this._envRenderTarget = null;
     this._stratumMeshes = [];
 
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    this.renderer = createSafeWebGLRenderer(
+      canvas,
+      onStatus,
+      'WebGL2 unavailable — Pure-2D Deep Reach ledger remains active.'
+    );
+    if (!this.renderer) {
+      this.disposed = true;
+      return;
+    }
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.08;
@@ -465,7 +520,11 @@ export class DeepReachCrossSection3D {
     loader.load(
       './assets/models_3d/basalt-pillar.glb',
       (gltf) => {
-        if (this.disposed) return;
+        if (this.disposed) {
+          disposeObjectTree(gltf?.scene);
+          try { this.dracoLoader?.dispose?.(); this.dracoLoader = null; } catch {}
+          return;
+        }
         const pillar = gltf.scene;
         pillar.position.set(-4.8, 3.5, 0);
         pillar.scale.setScalar(0.55);
@@ -491,21 +550,16 @@ export class DeepReachCrossSection3D {
   destroy() {
     this.disposed = true;
     cancelAnimationFrame(this.rafId);
-    window.removeEventListener('resize', this._onResize);
-    this.canvas?.removeEventListener('webglcontextlost', this._onContextLost, false);
-    this.canvas?.removeEventListener('webglcontextrestored', this._onContextRestored, false);
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+    if (this._onContextLost) this.canvas?.removeEventListener('webglcontextlost', this._onContextLost, false);
+    if (this._onContextRestored) this.canvas?.removeEventListener('webglcontextrestored', this._onContextRestored, false);
     try { this.dracoLoader?.dispose?.(); } catch {}
     this.dracoLoader = null;
     try { this._envRenderTarget?.dispose?.(); } catch {}
     this._envRenderTarget = null;
-    this.controls.dispose();
-    this.scene.traverse((obj) => {
-      if (obj.geometry) obj.geometry.dispose();
-      if (obj.material) {
-        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-        mats.forEach((m) => disposeMaterialAndTextures(m));
-      }
-    });
-    this.renderer.dispose();
+    this._templateScenes?.clear?.();
+    this.controls?.dispose?.();
+    disposeObjectTree(this.scene);
+    this.renderer?.dispose?.();
   }
 }

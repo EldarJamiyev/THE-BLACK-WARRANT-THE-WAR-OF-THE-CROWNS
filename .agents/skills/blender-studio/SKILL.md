@@ -5,6 +5,8 @@ description: Free-source, sequential Blender 5.3 asset acquisition, 8K bake, QA,
 
 # Blender 5.3 Local 8K Studio Pipeline
 
+**MANDATORY STAGE-0 NANO BANANA 3 DESIGN-FIRST GATE:** Never touch Blender (`bpy`, `.blend`, raw geometry, PBR bakes, or `.glb` exports) without FIRST generating and visually inspecting a **Nano Banana 3** orthographic + 3/4 design reference plate saved under `assets/design-refs/3d/<id>.png` and registered in `assets/design-refs/manifest.json`. Build/select geometry, silhouettes, and lighting strictly according to that inspected plate.
+
 Use one Blender process at a time for generation and baking. Never invoke paid cloud 3D generation by default. Keep `ALLOW_LAN=0` and `ALLOW_LOCAL_LLM=0`.
 
 ## Source priority
@@ -27,9 +29,9 @@ No API key alone establishes download permission. Prefer CC0; accept CC-BY only 
 4. Use actual geometric displacement selectively for scanned cliff/terrain surfaces. A normal-map bump alone is not geometric displacement.
 
 ## Acceptance
-- Required hero masters: 8192×8192; runtime textures: 4096; runtime Draco GLB <=20 MB.
-- Require non-empty geometry, valid UVs, zero NaN vertices, albedo standard deviation >0.008, grounding within 0.05 m, and accurate source provenance.
-- Generate and inspect fresh four-angle and wireframe QA sheets. Reject blank backgrounds, floating pieces, clipping, broken silhouettes, visible texture repetition, bad scale, and primitive-looking fallback castles.
+- Required hero/prop masters: 8192×8192; runtime textures: 4096 (hero/architecture) or 2048 (props/foliage); runtime Draco GLB `<= 8 MB` hero/architecture (hard cap `20 MB`), `<= 5 MB` foliage/props.
+- Require non-empty geometry, valid UVs, zero NaN vertices, albedo standard deviation >0.008, grounding within 0.05 m, KHR_draco_mesh_compression, glTF occlusionTexture, and accurate source provenance.
+- Generate and inspect fresh four-angle and wireframe QA sheets side-by-side with the Nano Banana 3 reference plate (`assets/design-refs/3d/<id>.png`). Reject blank backgrounds, floating pieces, clipping, broken silhouettes, visible texture repetition, bad scale, and primitive-looking fallback castles.
 - Do not replace a valid manifest model until the replacement passes every numeric and visual check.
 - Run `npm run verify:3d`; it must fail when required manifests or runtime assets are missing.
 

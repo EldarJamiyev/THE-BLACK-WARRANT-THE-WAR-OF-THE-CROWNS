@@ -8,7 +8,8 @@
  *   - Stale-While-Revalidate: static portraits, WebP thumbs, Blender seats, battlefields, banners, audio
  */
 
-const CACHE_VERSION = 'bw-artisan-v6.23.0';
+const CACHE_VERSION = 'bw-artisan-v6.24.0';
+const PRECACHE_CONCURRENCY = 6;
 const PRECACHE_URLS = [
   './game.html',
   './showcase.html',
@@ -22,9 +23,30 @@ const PRECACHE_URLS = [
   './game/artisan-theme.css',
   './game/showcase.css',
   './game/main.js',
+  './game/canon-data.js',
+  './game/world-scale-manifest.js',
+  './game/province-graph.js',
+  './game/story-card-bridge.js',
+  './game/living-realm.js',
+  './game/territorial-engine.js',
   './game/engine-core.js',
   './game/map-renderer.js',
   './game/terrain-baker.js',
+  './game/l5-settlement-renderer.js',
+  './game/tactical-battle.js',
+  './game/roleplay-engine.js',
+  './game/chronicle-book.js',
+  './game/ui-hud.js',
+  './game/ui/tooltip-engine.js',
+  './game/ui/title-heraldry-codex.js',
+  './game/ui/dossier-manuscript-reader.js',
+  './game/gemini-bridge.js',
+  './game/storage.js',
+  './game/audio.js',
+  './game/voice-narrator.js',
+  './game/telemetry.js',
+  './game/automation-bridge.js',
+  './game/onboarding.js',
   './game/i18n.js',
   './game/blackthorne-showcase.js',
   './game/blackfrost-system.js',
@@ -110,15 +132,24 @@ function createOfflineUnavailableResponse() {
 
 async function precacheTransactional(cacheName, urls) {
   const cache = await caches.open(cacheName);
+  const queue = [...urls];
+  let aborted = false;
   try {
-    for (const assetUrl of urls) {
-      const response = await fetch(assetUrl, { cache: 'reload' });
-      if (!response || !response.ok) {
-        throw new Error(`Precache failed for ${assetUrl} (HTTP ${response ? response.status : 'NETWORK_ERROR'})`);
+    const worker = async () => {
+      while (!aborted && queue.length > 0) {
+        const assetUrl = queue.shift();
+        const response = await fetch(assetUrl, { cache: 'reload' });
+        if (!response || !response.ok) {
+          aborted = true;
+          throw new Error(`Precache failed for ${assetUrl} (HTTP ${response ? response.status : 'NETWORK_ERROR'})`);
+        }
+        await cache.put(assetUrl, response.clone());
       }
-      await cache.put(assetUrl, response.clone());
-    }
+    };
+    const workerCount = Math.min(PRECACHE_CONCURRENCY, Math.max(1, urls.length));
+    await Promise.all(Array.from({ length: workerCount }, () => worker()));
   } catch (err) {
+    aborted = true;
     try {
       await caches.delete(cacheName);
     } catch {}

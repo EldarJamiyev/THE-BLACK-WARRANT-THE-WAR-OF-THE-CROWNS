@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "policy": "nano-banana-3-design-first",
+  "rule": "Generate and visually inspect a Nano Banana 3 design reference plate before touching Blender 5.3, 2D/3D assets, or UI/HUD/CSS design. Never overwrite any of the 240 canonical original JPG artworks in assets/art/.",
+  "protectedCanonArtworkBaseline": 240,
+  "references": {}
+}

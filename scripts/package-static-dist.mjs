@@ -70,13 +70,34 @@ export function verifyDistPrecacheIntegrity(distDir = DIST, swPath = path.join(R
   return { ok: missing.length === 0, total: urls.length, missing };
 }
 
-function copyRecursive(src, dest) {
+const EXCLUDED_DIST_PREFIXES = Object.freeze([
+  'assets/studio_8k_master',
+  'scratch'
+]);
+
+const EXCLUDED_DIST_EXT_RE = /\.(?:blend1?|psd|tmp)$/i;
+
+export function isExcludedFromStaticDist(relPosix = '') {
+  const norm = String(relPosix || '').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  if (!norm) return false;
+  const base = path.posix.basename(norm);
+  if (base.startsWith('.env') || base === '.git' || base === 'node_modules') return true;
+  if (EXCLUDED_DIST_EXT_RE.test(base)) return true;
+  for (const prefix of EXCLUDED_DIST_PREFIXES) {
+    if (norm === prefix || norm.startsWith(`${prefix}/`)) return true;
+  }
+  return false;
+}
+
+function copyRecursive(src, dest, relPosix = '') {
+  if (isExcludedFromStaticDist(relPosix)) return;
   const stat = fs.statSync(src);
   if (stat.isDirectory()) {
     fs.mkdirSync(dest, { recursive: true });
     for (const name of fs.readdirSync(src)) {
-      if (name.startsWith('.env') || name === '.git' || name === 'node_modules') continue;
-      copyRecursive(path.join(src, name), path.join(dest, name));
+      const childRel = relPosix ? `${relPosix}/${name}` : name;
+      if (isExcludedFromStaticDist(childRel)) continue;
+      copyRecursive(path.join(src, name), path.join(dest, name), childRel);
     }
   } else {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -92,14 +113,14 @@ export function buildStaticDist() {
   for (const rel of INCLUDE_FILES) {
     const src = path.join(ROOT, rel);
     if (fs.existsSync(src)) {
-      copyRecursive(src, path.join(DIST, rel));
+      copyRecursive(src, path.join(DIST, rel), rel);
       filesCopied++;
     }
   }
   for (const rel of INCLUDE_DIRS) {
     const src = path.join(ROOT, rel);
     if (fs.existsSync(src)) {
-      copyRecursive(src, path.join(DIST, rel));
+      copyRecursive(src, path.join(DIST, rel), rel);
       filesCopied++;
     }
   }

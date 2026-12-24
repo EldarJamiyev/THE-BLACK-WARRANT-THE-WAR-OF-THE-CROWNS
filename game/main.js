@@ -2,12 +2,12 @@
  * Main Bootstrap & Pure-2D Loop Controller for The Black Warrant: The War of the Crowns (v2.0)
  * Wires:
  *   - Title Screen -> ?autostart=1 / Enter / Space / Start CTA handshake
- *   - Static boot-time ingestion of all 1,009 Extended Story Cards from ./adventure-USN2mtkSgpdm-story-cards-548.json
+ *   - Static boot-time ingestion of all 1,015 Extended Story Cards (1,025 Total) from ./adventure-USN2mtkSgpdm-story-cards-548.json
  *   - 60 FPS decoupled Canvas2D WorldMapRenderer + discrete tick accumulator
  *   - Unified Input Hub (drag pan, wheel zoom, click settlement, war-room pen, all hotkeys including Tab & Ctrl+K)
- *   - Zero-3D Settlement Hub, 3-Column CRPG Parley Stage, Pure-2D Tactical War-Table, Pause Modal
- *   - 1,000-Node Mastery Matrix search/unlock, 1,019-Card search/filter, Dynasty Marriage Contracts & Royal Weddings
- *   - IndexedDB rolling autosaves & JSON save export/import
+ *   - Hybrid 2D/3D Settlement Hub (Pure-2D + authorized WebGL2 3D Diorama fallback), 3-Column CRPG Parley Stage, Pure-2D Tactical War-Table, Pause Modal
+ *   - 1,000-Node Mastery Matrix search/unlock, 1,025-Card search/filter, Dynasty Marriage Contracts & Royal Weddings
+ *   - IndexedDB rolling autosaves (schema v5) & JSON save export/import
  */
 
 import { ART_ASSETS, CANON_CHARACTERS, CANON_SETTLEMENTS, POLITIES, formatArtUrl, resolveLocationId } from './canon-data.js';
@@ -31,56 +31,6 @@ import {
   DIRTY_SELECTION,
   DIRTY_ALL
 } from './engine-core.js';
-
-
-function updateCourtPresenceFilter(root) {
-  if (!root) return;
-  const category = root.dataset.activeCourtFilter || 'all';
-  const query = String(root.querySelector('[data-court-search]')?.value || '').trim().toLocaleLowerCase();
-  let visible = 0;
-  for (const card of root.querySelectorAll('[data-court-person]')) {
-    const matchCategory = category === 'all' || card.dataset.courtCategory === category;
-    const text = String(card.dataset.courtSearchText || card.textContent || '').toLocaleLowerCase();
-    card.hidden = !(matchCategory && (!query || text.includes(query)));
-    if (!card.hidden) visible++;
-  }
-  for (const group of root.querySelectorAll('[data-court-subgroup]')) {
-    group.hidden = !group.querySelector('[data-court-person]:not([hidden])');
-  }
-  for (const section of root.querySelectorAll('[data-court-section]')) {
-    const hasVisible = Boolean(section.querySelector('[data-court-person]:not([hidden])'));
-    section.hidden = !hasVisible;
-    if (hasVisible && query) section.open = true;
-  }
-  const empty = root.querySelector('[data-court-empty]');
-  if (empty) empty.hidden = visible > 0;
-  for (const button of root.querySelectorAll('[data-court-filter]')) {
-    const active = button.dataset.courtFilter === category;
-    button.classList.toggle('is-active',active);
-    button.setAttribute('aria-pressed',active ? 'true' : 'false');
-  }
-}
-
-const DRAWER_DIRTY_MASK = Object.freeze({
-  court:        DIRTY_POLITICS | DIRTY_ALERTS | DIRTY_NPC,
-  realm:        DIRTY_POLITICS | DIRTY_ECONOMY,
-  dynasty:      DIRTY_DYNASTY | DIRTY_POLITICS,
-  pops:         DIRTY_ECONOMY,
-  budget:       DIRTY_ECONOMY | DIRTY_LOGISTICS,
-  production:   DIRTY_ECONOMY,
-  trade:        DIRTY_ECONOMY | DIRTY_POLITICS,
-  construction: DIRTY_ECONOMY,
-  diplomacy:    DIRTY_POLITICS | DIRTY_NPC | DIRTY_ALERTS,
-  intrigue:     DIRTY_POLITICS | DIRTY_ALERTS | DIRTY_NPC,
-  academy:      DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_CHRONICLE,
-  military:     DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_MAP,
-  chronicle:    DIRTY_CHRONICLE | DIRTY_POLITICS,
-  underworld:   DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_NPC | DIRTY_CHRONICLE,
-  character:    DIRTY_POLITICS | DIRTY_ECONOMY | DIRTY_LOGISTICS,
-  inventory:    DIRTY_LOGISTICS | DIRTY_ECONOMY,
-  encyclopedia: 0,
-  saves:        0
-});
 import { WorldMapRenderer } from './map-renderer.js';
 import { L5LivingSettlementController, L5_SUPPORTED_SETTLEMENTS } from './l5-settlement-renderer.js';
 import { WORLD_WIDTH, WORLD_HEIGHT } from './world-scale-manifest.js';
@@ -144,6 +94,55 @@ import { initLocaleFromEnvironment, setLocale, getLocale, getTextDirection, t } 
 import { telemetry, TELEMETRY_EVENTS } from './telemetry.js';
 import { installAutomationBridge } from './automation-bridge.js';
 import { OnboardingFunnelController, DAWN_WATCH_BEATS } from './onboarding.js';
+
+function updateCourtPresenceFilter(root) {
+  if (!root) return;
+  const category = root.dataset.activeCourtFilter || 'all';
+  const query = String(root.querySelector('[data-court-search]')?.value || '').trim().toLocaleLowerCase();
+  let visible = 0;
+  for (const card of root.querySelectorAll('[data-court-person]')) {
+    const matchCategory = category === 'all' || card.dataset.courtCategory === category;
+    const text = String(card.dataset.courtSearchText || card.textContent || '').toLocaleLowerCase();
+    card.hidden = !(matchCategory && (!query || text.includes(query)));
+    if (!card.hidden) visible++;
+  }
+  for (const group of root.querySelectorAll('[data-court-subgroup]')) {
+    group.hidden = !group.querySelector('[data-court-person]:not([hidden])');
+  }
+  for (const section of root.querySelectorAll('[data-court-section]')) {
+    const hasVisible = Boolean(section.querySelector('[data-court-person]:not([hidden])'));
+    section.hidden = !hasVisible;
+    if (hasVisible && query) section.open = true;
+  }
+  const empty = root.querySelector('[data-court-empty]');
+  if (empty) empty.hidden = visible > 0;
+  for (const button of root.querySelectorAll('[data-court-filter]')) {
+    const active = button.dataset.courtFilter === category;
+    button.classList.toggle('is-active',active);
+    button.setAttribute('aria-pressed',active ? 'true' : 'false');
+  }
+}
+
+const DRAWER_DIRTY_MASK = Object.freeze({
+  court:        DIRTY_POLITICS | DIRTY_ALERTS | DIRTY_NPC,
+  realm:        DIRTY_POLITICS | DIRTY_ECONOMY,
+  dynasty:      DIRTY_DYNASTY | DIRTY_POLITICS,
+  pops:         DIRTY_ECONOMY,
+  budget:       DIRTY_ECONOMY | DIRTY_LOGISTICS,
+  production:   DIRTY_ECONOMY,
+  trade:        DIRTY_ECONOMY | DIRTY_POLITICS,
+  construction: DIRTY_ECONOMY,
+  diplomacy:    DIRTY_POLITICS | DIRTY_NPC | DIRTY_ALERTS,
+  intrigue:     DIRTY_POLITICS | DIRTY_ALERTS | DIRTY_NPC,
+  academy:      DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_CHRONICLE,
+  military:     DIRTY_LOGISTICS | DIRTY_ECONOMY | DIRTY_MAP,
+  chronicle:    DIRTY_CHRONICLE | DIRTY_POLITICS,
+  underworld:   DIRTY_ECONOMY | DIRTY_LOGISTICS | DIRTY_NPC | DIRTY_CHRONICLE,
+  character:    DIRTY_POLITICS | DIRTY_ECONOMY | DIRTY_LOGISTICS,
+  inventory:    DIRTY_LOGISTICS | DIRTY_ECONOMY,
+  encyclopedia: 0,
+  saves:        0
+});
 import {
   arbitrateWarCouncilDecree,
   buildGreatGatheringSummitState,

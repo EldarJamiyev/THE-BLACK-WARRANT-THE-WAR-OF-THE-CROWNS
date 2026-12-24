@@ -14,6 +14,7 @@ All skills under `.agents/skills/` are **strictly advisory and subordinate** to:
 Apply automatically on every task (CLI: `npm run route:skills -- --task "..." --files ...`):
 
 ### Tier 1 — Always-On Passive Protocols (Zero Active-Slot Cost)
+- **`nano-banana-3-design-first` (HARD MANDATORY PRE-GATE):** **Without first designing with Nano Banana 3, DO NOT touch Blender and DO NOT touch UI/visual design.** Whenever `game-ui-ux`, `create-game-assets`, or `blender-studio` is routed (or a task modifies UI/HUD/CSS, 2D art, or 3D Blender assets), `skill-router.mjs` emits `mandatoryPreGate.required = true`. Generate and inspect a Nano Banana 3 reference plate under `assets/design-refs/` (`assets/design-refs/manifest.json`) first, then implement strictly to that plate without overwriting the 240 protected canonical JPGs.
 - **`context-token-optimization`**: respect `.antigravityignore`, use line-range reads (`<= 150` lines), never dump `adventure-USN2mtkSgpdm-story-cards-548.json`, binary `.blend`/`.glb`/`.png`/`.webp`/`.docx` files, or bulk `manuscript/`, mask verbose logs, and use Caveman Lite terse output.
 - **`repo-map`**: run `npm run repo:map -- --symbol <Name>` or `--filter <file>` before reading large modules.
 - **Astra → Opus Governance**: honor `PLAN_ONLY` read-only halts when requested; otherwise audit data flow + failure modes (`Astra`) before full-context surgical edits (`Opus/Fable`) and mandatory zero-trust verification.

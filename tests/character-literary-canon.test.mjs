@@ -1116,7 +1116,7 @@ test('generated settlement steward dossiers show their recorded biography and pe
 test('Volume XLI regional journeys are discoverable from all existing character dossiers', () => {
   const document = 'manuscript/character-development/expanded-journeys/41-the-roads-must-answer.md';
   const ids = [
-    'dragomir_vukovic','gideon_marches','valric_thornwall',
+    'dragomir_vukovic','gideon_marches','sorin_blackwater',
     'tumar_bek','saran_temur','arslan_temur',
     'renna_vale','corin_avarenne','yseld_avarenne',
     'jorin_vass','cassander_ordel','talia_ordel',

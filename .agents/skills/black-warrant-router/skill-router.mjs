@@ -8,6 +8,8 @@ const __dirname = path.dirname(__filename);
 const DEFAULT_ROOT = path.resolve(__dirname, '..', '..', '..');
 
 const PASSIVE_SKILLS = Object.freeze(['context-token-optimization', 'repo-map']);
+export const DESIGN_FIRST_SKILLS = Object.freeze(['game-ui-ux', 'create-game-assets', 'blender-studio']);
+export const DESIGN_FIRST_INTENT_RE = /\b(nano\s*banana|design|redesign|ui|ux|hud|modal|drawer|theme|layout|css|screen|interface|blender|bpy|3d|glb|gltf|bake|diorama|showcase|sprite|portrait|icon|banner|art|artwork|visual|concept|mockup)\b/i;
 export const MAX_FRONTMATTER_DESC_CHARS = 140;
 
 /**
@@ -77,7 +79,7 @@ export const SKILL_CATALOG = Object.freeze([
     pathPatterns: [/^game\/annals-exporter\.js$/i, /^game\/engine-core\.js$/i],
     contextFiles: ['game/engine-core.js', 'game/annals-exporter.js', 'tests/audit-hardening.test.mjs'],
     gates: ['npm run lint', 'npm test'],
-    reason: 'Atomic saves, schema v4 migrations, tamper digests, and round-trip integrity'
+    reason: 'Atomic saves, schema v5 migrations, tamper digests, and round-trip integrity'
   },
   {
     id: 'rpg',
@@ -294,8 +296,38 @@ export function routeSkills({
     }
   }
 
+  const triggeredDesignSkills = selectedSkills
+    .filter(s => DESIGN_FIRST_SKILLS.includes(s.id))
+    .map(s => s.id);
+  const designFileHit = normalizedFiles.some(f => {
+    const norm = String(f).replace(/\\/g, '/').replace(/^\.\//, '');
+    return /^(?:game\.html|index\.html|showcase\.html|game\/.*\.css|game\/ui|game\/scene3d\/|assets\/|scripts\/(?:bake-|universal_8k_pipeline|extract-artisan-sprites|generate-local-3d|generate_studio_hero_raws))/i.test(norm);
+  });
+  const designFirstRequired = triggeredDesignSkills.length > 0
+    || designFileHit
+    || DESIGN_FIRST_INTENT_RE.test(textLower);
+
+  const mandatoryPreGate = designFirstRequired
+    ? {
+        id: 'nano-banana-3-design-first',
+        required: true,
+        rule: 'MANDATORY NANO BANANA 3 DESIGN-FIRST GATE: Generate and visually inspect a Nano Banana 3 design reference image under assets/design-refs/ (registered in assets/design-refs/manifest.json) BEFORE touching Blender, 2D/3D assets, or UI/HUD/CSS design. Never overwrite any of the 240 canonical original JPG artworks in assets/art/.',
+        designRefDir: 'assets/design-refs/',
+        manifestPath: 'assets/design-refs/manifest.json',
+        triggeredBySkills: triggeredDesignSkills
+      }
+    : {
+        id: 'nano-banana-3-design-first',
+        required: false,
+        rule: 'Not required for pure simulation, canon-text, or backend-only tasks.',
+        designRefDir: 'assets/design-refs/',
+        manifestPath: 'assets/design-refs/manifest.json',
+        triggeredBySkills: []
+      };
+
   const contextFiles = Array.from(new Set([
     'AGENTS.md',
+    ...(designFirstRequired ? ['assets/design-refs/manifest.json'] : []),
     ...selectedSkills.flatMap(s => s.contextFiles)
   ]));
 
@@ -321,6 +353,7 @@ export function routeSkills({
   return {
     task: String(task || ''),
     files: normalizedFiles,
+    mandatoryPreGate,
     passiveProtocol: PASSIVE_SKILLS.map(id => ({
       id,
       path: installedById.get(id)?.path || `.agents/skills/${id}/SKILL.md`
@@ -410,6 +443,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
     console.log(JSON.stringify(plan, null, 2));
   } else {
     console.log(`Black Warrant Skill Router (${plan.budget.installedSkillCount} installed, ${plan.budget.discoveryFrontmatterTokens} startup frontmatter tok, ${plan.budget.tokenSavingsPct}% body token savings)`);
+    if (plan.mandatoryPreGate?.required) {
+      console.log(`MANDATORY PRE-GATE [${plan.mandatoryPreGate.id}]: ${plan.mandatoryPreGate.rule}`);
+    }
     console.log(`Passive: ${plan.passiveProtocol.map(p => p.id).join(', ')}`);
     console.log('Selected Skills:');
     for (const s of plan.selectedSkills) {

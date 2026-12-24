@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const dirs = ['game', 'scripts', 'tests'];
+const dirs = ['game', 'scripts', 'tests', path.join('.agents', 'skills')];
 const rootScripts = [
   'server.mjs',
   'sw.js',
@@ -112,8 +112,9 @@ for (const modFile of moduleScanFiles) {
   }
 }
 
-// Guard runtime browser code against unsafe dynamic code execution sinks
-const dangerousSinkRe = /\b(?:eval\s*\(|new\s+Function\s*\()/;
+// Guard runtime browser code against unsafe dynamic code execution & HTML injection sinks
+const dangerousSinkRe = /\b(?:eval\s*\(|new\s+Function\s*\(|document\.write(?:ln)?\s*\()/;
+const unsafeJsProtoRe = /(?:href|src)\s*=\s*['"]\s*javascript:/i;
 const runtimeBrowserFiles = [
   ...collectJsFiles('game'),
   ...rootScripts.filter(f => f !== 'server.mjs' && fs.existsSync(f))
@@ -122,7 +123,11 @@ for (const rf of runtimeBrowserFiles) {
   if (rf.replace(/\\/g, '/').startsWith('game/vendor/')) continue;
   const src = fs.readFileSync(rf, 'utf8');
   if (dangerousSinkRe.test(src)) {
-    console.error(`FORBIDDEN DYNAMIC CODE SINK (eval/new Function) in ${rf}`);
+    console.error(`FORBIDDEN DYNAMIC CODE / DOM SINK (eval/new Function/document.write) in ${rf}`);
+    failed++;
+  }
+  if (unsafeJsProtoRe.test(src)) {
+    console.error(`FORBIDDEN JAVASCRIPT: PROTOCOL SINK in ${rf}`);
     failed++;
   }
 }
