@@ -356,7 +356,8 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
     'manuscript/character-development/expanded-journeys/32-the-space-between-two-queens.md',
     'manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md',
     'manuscript/character-development/expanded-journeys/38-the-accounts-that-survive.md',
-    'manuscript/character-development/expanded-journeys/40-the-lives-between-oaths.md'
+    'manuscript/character-development/expanded-journeys/40-the-lives-between-oaths.md',
+    'manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md'
   ];
   const cycleContents = new Map(cycleFiles.map(file => [
     file,
@@ -367,6 +368,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
   const volumeXXXIIIds = new Set(['isolde_valemont','elenora_valemont','edric_aldricson','maerwynn_solmere','mirena_vaust','othric_pell']);
   const volumeXXXVIIIIds = new Set(['mara_venn','rellan_quist','savin_merrow','deren_kaust','garran_holt','mistress_elowen','harlan_wycliffe','dorrik_vask','hadrik_stonehand','ysabet_marlowe','torren_reed','aveline_dorr','halric_sorne','cedric_ravenshield','aldwin_crowe','kael_draven','tavian_rusk','eldar_garamov','aliya_jamiyeva','serella_garamov','togrul_garamov']);
   const volumeXLIds = new Set(['ilyan_serat','haldor_skarn','rhela_taryn','berric_kest','tavren_sarven','edran_sarven']);
+  const volumeXLSovereignIds = new Set(['rovan_iii','darius_varkhan','arslan_temur','yseld_avarenne','talia_ordel','ysra_hald','maelin_thornhart','isolde_valemont','aurelian_ix','cedric_ashbourne','valric_thornwall','elsbeth_goldmere','othmar_veyrmark','oswin_ironholt','lysa_quill']);
   const tick = String.fromCharCode(96);
   for (const character of registry) {
     const journey = getExpandedCharacterJourney(character.id);
@@ -380,7 +382,7 @@ test('the authored story cycles and Peak Six scenes cover every cognitive charac
       assert.ok(cycleContents.has(document), 'missing supplemental story-cycle route: ' + character.id);
       assert.ok(cycleContents.get(document).includes(marker), 'missing supplemental authored scene: ' + character.id);
     }
-    const expectedSceneCount = (character.id === 'tavian_rusk' ? 3 : volumeXXXIIds.has(character.id) ? 2 : 1) + (volumeXXXIIIds.has(character.id) ? 1 : 0) + (volumeXXXVIIIIds.has(character.id) ? 1 : 0) + (volumeXLIds.has(character.id) ? 1 : 0) + (character.id === 'togrul_garamov' ? 1 : 0);
+    const expectedSceneCount = (character.id === 'tavian_rusk' ? 3 : volumeXXXIIds.has(character.id) ? 2 : 1) + (volumeXXXIIIds.has(character.id) ? 1 : 0) + (volumeXXXVIIIIds.has(character.id) ? 1 : 0) + (volumeXLIds.has(character.id) ? 1 : 0) + (volumeXLSovereignIds.has(character.id) ? 1 : 0) + (character.id === 'togrul_garamov' ? 1 : 0);
     assert.equal([...cycleContents.values()].filter(content => content.includes(marker)).length, expectedSceneCount, 'unexpected duplicate authored scene: ' + character.id);
     allIds.push(character.id);
   }
@@ -1084,6 +1086,17 @@ test('Kael Draven Chapter 25, dossier route and literary guidance preserve canon
   const canon = readFileSync(new URL('../docs/KAEL_DRAVEN_CANON_EXPANSION.md', import.meta.url), 'utf8');
   assert.match(canon, /Conditional campaign scenarios — not pre-campaign history/);
   assert.match(canon, /The Deep Reach remains a lawful subsurface engineering/i);
+});
+
+test('generated settlement steward dossiers show their recorded biography and personality measures', () => {
+  const sim = new GameSimulation({ seed: 20261224 });
+  const html = renderCharacterDossierModalHTML(sim, 'steward_blackthorne_keep');
+  assert.match(html, /data-character-id="steward_blackthorne_keep"/);
+  assert.match(html, /Lawful resident .* stationed at Blackthorne Keep/);
+  assert.match(html, /data-testid="dossier-personality-snapshot"/);
+  assert.match(html, /Recorded temperament measures:/);
+  assert.match(html, /Honour 82\/100/);
+  assert.match(html, /Pragmatism 84\/100/);
 });
 
 test('generated settlement steward dossiers show their recorded biography and personality measures', () => {

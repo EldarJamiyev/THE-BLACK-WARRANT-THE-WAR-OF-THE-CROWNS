@@ -378,3 +378,16 @@ The six Peak Six characters now have six additional third-person-limited, pre-ca
 The five Volume XXXIX cross-realm chains are also registered in the live event expansion: 15 stages and 45 choices across threshold diplomacy, Compact courtesy, central-order debate, claimant document custody and protected public testimony. Together, Volume XXXIX and the Peak Six add **33 authored stages and 99 choices** through the existing event engine, NPC delta, personal-consequence, Chronicle and save/load paths. No new NPC, army, company muster, treaty, passage right, succession result, secret disclosure, resource pool or parallel quest/relationship engine is created.
 
 The six Peak Six full-length 10,001-word viewpoint manuscripts remain outstanding. Volume XL is supplementary history and must not be counted as completing them. The new [Character Realism, Causality and Ensemble Consequence Contract](./CHARACTER_REALISM_AND_ENSEMBLE_CONSEQUENCE_CONTRACT.md) consolidates the editorial and gameplay acceptance gates; automation verifies structure and state invariants, not emotional impact or literary superiority.
+
+
+## 24 December 2026 — Sovereign and Elector story/gameplay integration
+
+Added [Volume XL — The Sovereign Debts and Seven Electoral Vows](../manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md), with fifteen viewpoint-bounded histories for the seven imperial rulers, Valedorn's incumbent Queen and all seven Electors. The new cycle emphasizes independent lives, distinct political cultures, status and obligation, material scarcity, subtext and character-specific decision boundaries. It is routed through the existing journey-weave and dossier archive pointers as author-only history.
+
+Added fifteen three-stage authored campaign arcs: **45 stages and 135 choices**. The existing authored-event builder attaches the character-specific institutional counter to each branch. The simulation engine writes the chosen stage to politics.sovereignElectorLedger; the Royal Court displays the two political groups and their recent attributed decisions in Realm Intel. The ledger is bounded, attributed, save-persistent and additive to the existing event pipeline.
+
+Coverage: Rovan III, Darius Varkhan, Arslan Temur, Yseld Avarenne, Talia Ordel, Ysra Hald, Maelin Thornhart, Isolde Valemont, Aurelian IX, Cedric Ashbourne, Valric Thornwall, Elsbeth Goldmere, Othmar, Oswin Ironholt and Lysa Quill.
+
+**Invariant:** These are records of player decisions, not automatic outcomes. They do not cast Elector votes, recognize claimants, create treaties, transfer sovereignty, add troops, change resource baselines, guarantee cargo, approve roads or change jurisdiction. No private biography is injected into NPC memory or dialogue. The four-of-seven recognition rule, existing seven-axis directed relationship model, all role boundaries and all unresolved campaign outcomes remain intact.
+
+Regression coverage added in tests/sovereign-elector-integration.test.mjs. Authored-event deck expectations updated from 586 authored expansions / 54 authored arcs to **631 expansions / 69 arcs**; the full deck is **662 events / 1,986 choices** including the existing 31-event foundation. CI and full local validation must be checked before claiming the integration fully passes.

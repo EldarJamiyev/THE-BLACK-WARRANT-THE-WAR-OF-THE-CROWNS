@@ -17,6 +17,7 @@ import { sealBilateralTreaty, tickActiveTreatiesDaily, breachTreaty } from './tr
 import { createInitialTimelapseState, ensureTimelapseState, recordTimelapseKeyframe } from './timelapse.js';
 import { createInitialDeepReachState, ensureDeepReachState, tickDeepReachDaily, applyDeepReachOrder, validateDeepReachState } from './deep-reach.js';
 import { createInitialGaramovDomainOperations, ensureGaramovDomainOperations, applyGaramovDomainOperationDelta } from './garamov-domain-operations.js';
+import { applySovereignElectorDelta } from './sovereign-elector-ledger.js';
 import { recordEldarDecision } from './eldar-decision-ledger.js';
 import { ensureWarCouncilState, summonVassalCommander, issueMilitaryDirective, tickWarCouncilDaily } from './war-council-engine.js';
 import { recordBattleReplay, ensureBattleReplays } from './battle-replay.js';
@@ -2431,6 +2432,15 @@ export class GameSimulation {
             title: active.title,
             choiceLabel: choice.label,
             location: active.location || s.logistics?.playerParty?.locationId || 'blackthorne_keep'
+          });
+        }
+        if (eff.sovereignElectorDelta) {
+          applySovereignElectorDelta(s, eff.sovereignElectorDelta, {
+            day: (s.meta.totalDaysElapsed || 0) + 1,
+            eventId: active.id,
+            title: active.title,
+            choiceLabel: choice.label,
+            location: active.location || s.logistics?.playerParty?.locationId || 'valedorn'
           });
         }
         if (eff.blackfrostAction) {
