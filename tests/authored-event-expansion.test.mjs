@@ -73,8 +73,8 @@ test('every authored event has three meaningful options and real NPC consequence
 });
 
 test('every authored arc has three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 95);
-  assert.equal(STORY_ARC_CHAINS.length, 100);
+  assert.equal(AUTHORED_STORY_ARCS.length, 104);
+  assert.equal(STORY_ARC_CHAINS.length, 109);
   assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 100);
 
   for (const chain of AUTHORED_STORY_ARCS) {
