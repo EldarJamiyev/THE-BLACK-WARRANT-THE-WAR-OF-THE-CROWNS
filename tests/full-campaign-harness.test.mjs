@@ -1049,7 +1049,7 @@ test('Phase 2.2B: multi-year causal balance, event stress, paired outcomes and v
   const controlledArcContrasts = runAuthoredArcChoiceContrasts(733173);
 
   assert.equal(controlledArcContrasts.length, AUTHORED_STORY_ARCS.length,
-    'All 112 authored arcs must receive controlled real-choice contrasts.');
+    'All 119 authored arcs must receive controlled real-choice contrasts.');
 
   for (const seed of SEEDS) {
     const paired = [];
