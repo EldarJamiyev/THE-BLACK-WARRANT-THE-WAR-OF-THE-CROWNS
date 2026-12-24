@@ -52,3 +52,12 @@ test('death, succession and Seven Seals mysteries remain unresolved at the openi
     assert.equal(ALDRIC_III_CANON.documentaryMysteries.find(item => item.id === id).status, 'unresolved');
   }
 });
+
+
+test('Aldric history and nested registries are immutable canonical data', () => {
+  assert.ok(Object.isFrozen(ALDRIC_III_CANON));
+  assert.ok(Object.isFrozen(ALDRIC_III_CANON.reign));
+  assert.ok(Object.isFrozen(ALDRIC_III_CANON.reign.phases));
+  assert.ok(Object.isFrozen(ALDRIC_III_CANON.relationships));
+  assert.ok(Object.isFrozen(ALDRIC_III_CANON.documentaryMysteries));
+});
