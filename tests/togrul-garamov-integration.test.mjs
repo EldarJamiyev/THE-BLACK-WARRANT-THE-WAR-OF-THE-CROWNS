@@ -254,18 +254,15 @@ test('Toğrul combat attachment is gated by presence, medical clearance, equipme
   assert.equal(explicitlyAssigned.units.filter(unit => unit.side === 'player').reduce((sum, unit) => sum + unit.men, 0), 420);
 });
 
-test('Book source and canon archive expose the same official portrait and consistent registry checks', () => {
-  const novel = fs.readFileSync(path.resolve('docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md'), 'utf8');
+test('Toğrul companion biography and canon archive expose the official portrait and consistent registry checks', () => {
+  // Toğrul is documented in his dedicated companion biography and registered viewpoint chapter;
+  // do not require an unapproved insertion into the separate Book I source manuscript.
+  const biography = fs.readFileSync(path.resolve('manuscript/eldar-garamov/togrul-garamov-the-black-thorn.md'), 'utf8');
   const archive = fs.readFileSync(path.resolve('black_warrant_fandom_ultimate.html'), 'utf8');
-  assert.ok(novel.includes('Toğrul Garamov'));
-  assert.ok(novel.includes('The Black Thorn'));
-  const togrulFilename = TOGRUL_GARAMOV_PORTRAIT.split('/').pop()
-    .replace(/ /g, '%20')
-    .replace(/—/g, '%E2%80%94')
-    .replace(/;/g, '%3B')
-    .replace(/·/g, '%C2%B7')
-    .replace(/'/g, '%27');
-  assert.ok(novel.includes(togrulFilename), 'Novel source must link the official Toğrul portrait using its repository filename');
+  assert.ok(biography.includes('Toğrul Garamov'));
+  assert.ok(biography.includes('The Black Thorn'));
+  assert.ok(biography.includes(TOGRUL_GARAMOV_PORTRAIT));
+  assert.ok(fs.existsSync(TOGRUL_GARAMOV_PORTRAIT), 'Official Toğrul portrait must exist at its canon path');
   const togrulChapter = fs.readFileSync(path.resolve('manuscript/character-development/chapters/19-togrul-garamov-the-black-thorn.md'), 'utf8');
   assert.ok(togrulChapter.trim().split(/\s+/).length >= 10001, 'Toğrul viewpoint chapter must meet the 10,001-word minimum');
   assert.ok(fs.readFileSync(path.resolve('manuscript/character-development/chapters/README.md'), 'utf8').includes('19-togrul-garamov-the-black-thorn.md'));
@@ -273,7 +270,6 @@ test('Book source and canon archive expose the same official portrait and consis
   assert.ok(archive.includes('N.ALL_COGNITIVE_NPCS.length===139'));
   assert.ok(archive.includes('originalArtworks===240'));
 });
-
 
 test('Toğrul cognitive identity carries his actual volatile temperament and Eldar-only restraint authority', () => {
   const sim = new GameSimulation({ seed: 20261218 });
