@@ -590,3 +590,12 @@ The scene cycle gives each figure an individual material pressure, competent opp
 The five additional power figures who are not Electors receive three-stage campaign chains: Edric's unauthenticated testament and independent claim; Hadran's winter readiness and supply returns; Seraphine's patronage and court access; Nadir's fiscal savings and displaced labour; Zahra's enforceable guarantees and treaty remedies. The 15 new stages / 45 choices use the existing authored-event, NPC-delta, personal-consequence, Chronicle, branch-flag and save/load pipeline. They have no sovereign/Elector deltas and do not change votes, force totals, offices, treaty status, jurisdiction, route permissions or succession.
 
 The original fifteen sovereign/Elector arcs and ten regional polity arcs are preserved. The seventeen scene paths are author-only supplemental history; they are not automatic NPC memories or completed 10,001-word biographies.
+
+
+## Volume XLIV — Eldar's relationship and consequence cycle
+
+The supplementary [People Who Knew Him Before Crowns](../manuscript/character-development/expanded-journeys/44-the-people-who-knew-him-before-crowns.md) links Eldar's existing biographies and relationships to nine conditional campaign chains. It prioritizes Halvar's Outer Hall relationship, evidence-bounded Bitterglass review, Vane/Serella family memory, Rovan's winter obligations, Darius's inspection demand, Roderic's constitutional model, the Valedorn claimants, Mirelle/Aliya jurisdiction and Darian's supervised education.
+
+**Arc rule:** no relationship is completed by a matrix value or a single scene. Every change requires an event, a participant's knowledge path, the participant's own interpretation and a later visible consequence. A scene can increase respect while reducing affection, or preserve trust while increasing resentment about cost.
+
+**Boundaries:** Harrow and the unnamed Custody Warden are not created as live NPCs; Vane remains on his dedicated persistent-NPC path; Roderan and Elira remain historical figures; Halvar remains external and independent; Rovan is not assigned Arveth's crimes; the four-of-seven recognition requirement, Darian's protected childhood, Mirelle's prospective status, Aliya's civil Writ and Toğrul's immutable directed loyalty remain unchanged. The cycle adds no automatic memory, treaty, vote, office, troop, route, resource pool or predetermined ending.
