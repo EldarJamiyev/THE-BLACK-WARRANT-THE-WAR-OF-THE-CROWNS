@@ -15,6 +15,8 @@ No scene adds a treaty, alliance, command, force, office, territorial change, re
 
 ## I. King Rovan III — The rope beneath the river
 
+**Character ID:** `rovan_iii`
+
 The northern report counted the ferry as available.
 
 The keeper would not put a loaded wagon on it.
@@ -108,6 +110,8 @@ The Crown needed a number. The households needed salt. The ledger needed to say 
 ---
 
 ## IV. Emperor Darius Varkhan — The bell that cracked at the first note
+
+**Character ID:** `darius_varkhan`
 
 The bell cracked when the striker touched it.
 
