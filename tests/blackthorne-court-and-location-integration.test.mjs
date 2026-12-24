@@ -149,7 +149,7 @@ test('the 18 approved Blackthorne main characters are canonical, cognitive, auto
 
   assert.equal(CANON_CHARACTERS.length, 127);
   assert.equal(ALL_COGNITIVE_NPCS.length, 139);
-  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 64);
+  assert.equal(AUTONOMOUS_AGENT_PROFILES.length, 65);
   assert.equal(CHARACTER_LITERARY_PROFILE_IDS.length, 141);
   assert.equal(EXPANDED_CHARACTER_JOURNEY_IDS.length, 141);
   assert.equal(new Set(EXPANDED_CHARACTER_JOURNEY_IDS).size, 141);
