@@ -378,7 +378,7 @@ His father, Grand Duke Roderan Garamov, despised ornamental lordship. When Eldar
 
 “Because ink never feels cold,” Roderan answered, his breath pluming white between them. “A duke who governs from warm parchment discovers in mid-January that his pass is guarded by men who cannot pull a bowstring. Sovereignty is not a banner on a wall, Eldar. It is dry rye in the Winter Reserve Granaries, honest scales at the Garamov Mint, and the nerve to tell a king at your frontier pillar that the Compact still reads the same in snow as in summer.”
 
-From his mother, Duchess Elira Garamov, Eldar absorbed the quieter, harder half of the Domain. Twice every week she sat in the Hall of Petitions and High Court down in Blackthorne Ward—a deliberate step down from the fortress ridge into the seat-town of four thousand four hundred residents—hearing boundary quarrels from Thornwell, timber-lot petitions from Pinefall, charcoal-quota complaints from Emberfall, and widow-lease appeals from Grimwater.
+From his mother, Elira Garamov, Eldar absorbed the quieter, harder half of the Domain. Twice every week she sat in the Hall of Petitions and High Court down in Blackthorne Ward—a deliberate step down from the fortress ridge into the seat-town of four thousand four hundred residents—hearing boundary quarrels from Thornwell, timber-lot petitions from Pinefall, charcoal-quota complaints from Emberfall, and widow-lease appeals from Grimwater.
 
 Beside Elira sat Eldar’s elder sister, Lady Serella—four years older, dark-blond hair braided tightly back, steel-blue eyes already cool enough to make a dishonest bailiff forget his prepared speech—and their cousin, Lord Cassian Garamov, polite, attentive, always listening carefully to how foreign merchants spoke of House Garamov outside the Frostgate Exchange Yard.
 
@@ -845,6 +845,8 @@ His Sovereign Highness, Eldar Garamov — Age 32; Sovereign Grand Duke of the Ga
 Grand Duchess Aliya Jamiyeva — Eldar’s established wife and Grand Duchess by marriage; retains her own name and independent judgment; first civil Regent under the Standing Regency Writ.
 
 Lady Serella Garamov — Age 36; Eldar’s elder sister, Keeper of the Dynastic Register, and chair of the posthumous Regency Council.
+
+Toğrul Garamov — Eldar’s younger full brother, four years younger, Eldar’s personal household champion, known as The Black Thorn; he is not a sworn member of the Black Banner. Official portrait: assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN'S PERSONAL CHAMPION.jpg.
 
 Lord Cassian Garamov — Eldar’s cousin; publicly loyal within Blackthorne’s inner circle, secretly compromised by Master Severic Nhal of the Veiled Court.
 
