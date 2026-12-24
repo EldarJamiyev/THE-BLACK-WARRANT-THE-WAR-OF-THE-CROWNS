@@ -7,6 +7,7 @@
  */
 
 import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
+import { ALDRIC_III_CANON } from './aldric-iii-canon.js';
 import { CHARACTER_LINEAGE_MAP } from './political-registry.js';
 import { TOGRUL_GARAMOV_PORTRAIT, TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
 import { HALVAR_GARAMOV_PORTRAIT } from './halvar-garamov-canon.js';
@@ -2356,6 +2357,13 @@ export const CORE_CHARACTERS_72 = [
     personality: { honour: 72, ambition: 66, cynicism: 62, paranoia: 58, mercy: 54, greed: 30, compactLoyalty: 74 },
     publicStance: 'Balanced rivals for decades; his death triggered the disputed Lion Crown succession.',
     hiddenThought: 'Written seals outlive mortal kings—unless the realm tears its own compacts to pieces.',
+    biography: ALDRIC_III_CANON.biography,
+    reignRecord: ALDRIC_III_CANON.reign,
+    historicalRelationships: ALDRIC_III_CANON.relationships,
+    psychologicalAxes: ALDRIC_III_CANON.psychology,
+    materialConstraints: ALDRIC_III_CANON.materialConstraints,
+    unspokenDebtLedger: ALDRIC_III_CANON.unspokenDebtLedger,
+    legacyThreads: ALDRIC_III_CANON.documentaryMysteries,
     initialRelation: { trust: 58, standing: 68, deterrence: 64 }
   },
   {
