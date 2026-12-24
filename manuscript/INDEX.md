@@ -89,3 +89,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Supplementary regional polity and corridor cycle
 
 - [**Volume XLI — The Roads Must Answer**](./character-development/expanded-journeys/41-the-roads-must-answer.md): ten conditional story arcs for existing Garam, Ashen, Marcher, Steppe, Avarran, Ordel, Skeld, Thornwald, Veyrmark and Lumenhold characters. The scenes connect local authority to measurable water, road, river, shipyard, forest, credit and sanctuary constraints. Their thirty events and ninety choices are wired into the existing authored-event engine; manuscript prose remains author-only and no branch outcome is prewritten.
+
+
+## Eldar relationship and consequence cycle
+
+- [**Volume XLIV — The People Who Knew Him Before Crowns**](./character-development/expanded-journeys/44-the-people-who-knew-him-before-crowns.md): supplementary relationship scenes and nine conditional campaign arcs for Eldar's family, political counterparts, claimants and institutional circle. Gameplay branches use existing directed relationship, memory, Chronicle and save/load systems; proposed scenes do not become automatic historical facts.
