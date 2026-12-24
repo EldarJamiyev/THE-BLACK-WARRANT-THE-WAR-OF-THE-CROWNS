@@ -82,7 +82,7 @@ test('every authored arc has three ordered stages with branch-specific prerequis
     const stages = chain.stages.map(id => DILEMMA_EVENTS.find(event => event.id === id));
     assert.ok(stages.every(Boolean), chain.id + ' must reference existing events');
     assert.deepEqual(stages.map(event => event.stage), [1, 2, 3]);
-    assert.equal(stages[0].requiresFlag, null);
+    assert.deepEqual(stages[0].requiresFlag, arcId === 'eldar_valedorn_claimants_hearing' ? ['flag_crimson_stage_1'] : null);
     assert.equal(stages[1].requiresFlag.length, 3);
     assert.equal(stages[2].requiresFlag.length, 3);
 
@@ -691,4 +691,17 @@ test('Volume XLIV is discoverable through existing character journey references'
     assert.ok(journey.supplementalHistoryDocuments.includes(path));
     assert.ok(journey.supplementalStoryCycleDocuments.includes(path));
   }
+});
+
+test('Valedorn claimant hearing cannot surface before the Crimson-Sealed Letter is resolved', () => {
+  const arc = AUTHORED_STORY_ARCS.find(item => item.id === 'eldar_valedorn_claimants_hearing');
+  assert.ok(arc);
+  const first = AUTHORED_EVENT_EXPANSION.find(event => event.id === arc.stages[0]);
+  const courier = DILEMMA_EVENTS.find(event => event.id === 'evt_chain_crimson_1_courier');
+  assert.ok(courier);
+  assert.deepEqual(first.requiresFlag, ['flag_crimson_stage_1']);
+  assert.ok(courier.choices.every(choice =>
+    choice.effects?.setsFlag === 'flag_crimson_stage_1'
+    || choice.setsFlag === 'flag_crimson_stage_1'
+  ), 'Each courier decision must resolve the existing confirmation prerequisite.');
 });
