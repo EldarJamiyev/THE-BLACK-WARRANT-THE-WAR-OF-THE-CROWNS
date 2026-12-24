@@ -469,8 +469,22 @@ const SUPPLEMENTAL_JOURNEYS = Object.freeze({
   })
 });
 
+const ELDAR_RELATIONSHIP_CYCLE_FILE = 'manuscript/character-development/expanded-journeys/44-the-people-who-knew-him-before-crowns.md';
+const ELDAR_RELATIONSHIP_CYCLE_IDS = new Set([
+  'eldar_garamov','halvar_garamov','aliya_jamiyeva','serella_garamov','cassian_garamov',
+  'togrul_garamov','darian_garamov','mirelle_ashcombe','rovan_iii','darius_varkhan',
+  'roderic_vael','isolde_valemont','edric_aldricson','maerwynn_solmere','odran_voss',
+  'lucien_veyne','cedric_ravenshield','aldwin_crowe','harlan_wycliffe','halric_sorne'
+]);
+
 export function getExpandedCharacterJourney(characterId) {
   const id = String(characterId || '');
   const journey = JOURNEYS[id] || SUPPLEMENTAL_JOURNEYS[id];
-  return journey ? { ...journey } : null;
+  if (!journey) return null;
+  if (!ELDAR_RELATIONSHIP_CYCLE_IDS.has(id)) return { ...journey };
+  return {
+    ...journey,
+    supplementalHistoryDocuments: [...new Set([...(journey.supplementalHistoryDocuments || []), ELDAR_RELATIONSHIP_CYCLE_FILE])],
+    supplementalStoryCycleDocuments: [...new Set([...(journey.supplementalStoryCycleDocuments || []), ELDAR_RELATIONSHIP_CYCLE_FILE])]
+  };
 }
