@@ -610,17 +610,17 @@ for (const chain of chains.values()) {
   }
 }
 
-function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta = null, operationDelta = null, sovereignElectorDelta = null }) {
+function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta = null, operationDelta = null, sovereignElectorDelta = null, choiceEffectOverride = null, consequenceMode = null }) {
   const config = DOMAIN_CONFIG[domain];
   const choiceId = `${eventId}_${CHOICE_SUFFIXES[choiceIndex]}`;
-  const effectProfile = config.effects[choiceIndex](scale);
+  const effectProfile = choiceEffectOverride || config.effects[choiceIndex](scale);
   const relationship = config.relationship[choiceIndex](scale);
   const consequence = buildAuthoredEventConsequenceProfile({ domain, eventId, title, summary, location, npcId, choiceLabel, choiceIndex, scale });
   const choiceFlagKey = arcId && stage < 3 ? choiceFlag(arcId, stage, choiceIndex) : null;
   const completionFlag = arcId && stage === 3 ? `flag_authored_${arcId}_complete` : null;
   const effects = {
     ...effectProfile,
-    ...consequence.effects,
+    ...(consequenceMode === 'record_only' ? {} : consequence.effects),
     authoredOutcome: consequence.outcome,
     npcDelta: {
       id: npcId,
@@ -692,7 +692,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
 }
 
 function buildAuthoredEvent(seed, expansionIndex) {
-  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null, companyDeltas = null, operationDeltas = null, sovereignElectorDeltas = null] = seed.row;
+  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null, companyDeltas = null, operationDeltas = null, sovereignElectorDeltas = null, choiceEffectOverrides = null, consequenceMode = null] = seed.row;
   const domain = seed.domain;
   const config = DOMAIN_CONFIG[domain];
   if (!config) throw new Error(`Unknown authored event domain: ${domain}`);
@@ -720,7 +720,7 @@ function buildAuthoredEvent(seed, expansionIndex) {
     : Object.freeze([]);
 
   const choices = Object.freeze(choiceLabels.map((choiceLabel, choiceIndex) =>
-    buildAuthoredChoice({ domain, eventId: id, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta: Array.isArray(companyDeltas) ? companyDeltas[choiceIndex] : null, operationDelta: Array.isArray(operationDeltas) ? operationDeltas[choiceIndex] : null, sovereignElectorDelta: Array.isArray(sovereignElectorDeltas) ? sovereignElectorDeltas[choiceIndex] : null })
+    buildAuthoredChoice({ domain, eventId: id, title, summary, location, npcId, choiceLabel, choiceIndex, scale, arcId, stage, companyDelta: Array.isArray(companyDeltas) ? companyDeltas[choiceIndex] : null, operationDelta: Array.isArray(operationDeltas) ? operationDeltas[choiceIndex] : null, sovereignElectorDelta: Array.isArray(sovereignElectorDeltas) ? sovereignElectorDeltas[choiceIndex] : null, choiceEffectOverride: Array.isArray(choiceEffectOverrides) ? choiceEffectOverrides[choiceIndex] : null, consequenceMode })
   ));
 
   return Object.freeze({
