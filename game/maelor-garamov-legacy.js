@@ -84,6 +84,7 @@ export const MAELOR_GARAMOV_LEGACY = Object.freeze({
 
 export const MAELOR_GARAMOV_ARCHIVE_DOSSIER = Object.freeze({
   id: 'maelor-chain-breaker',
+  portrait: 'assets/art/characters/Maelor Garamov, the legendary founder of the Garamov Domain known as The Chain-Breaker and The Measure-Keeper, a rugged, broad-shouldered former bonded mountain labourer turned founding leader.jpg',
   category: 'History & Dynasties',
   title: 'Maelor Garamov — The Chain-Breaker and Measure-Keeper',
   subtitle: 'The War of the Broken Passes · The Three Hands · The First Compact',
