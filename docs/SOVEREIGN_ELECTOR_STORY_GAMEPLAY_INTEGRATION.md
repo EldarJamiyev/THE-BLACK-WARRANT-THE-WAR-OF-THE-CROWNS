@@ -62,9 +62,11 @@ The counters are institutional activity records, not personal attributes, relati
 
 ## Verification expectations
 
-The authored-event expansion baseline changes from 586 authored expansions / 54 arcs / 162 stages to 631 expansions / 69 arcs / 207 stages. The full dilemma deck changes from 617 events / 1,851 options to 662 events / 1,986 options. The 45 new choices add exactly 15 arcs × 3 stages × 3 choices. Existing legacy chains remain unchanged.
+The historical sovereign/Elector integration originally added 45 authored events across 15 arcs, producing a 631-expansion / 69-arc / 207-stage snapshot at that point in the repository's history. That figure is a historical integration baseline, not the current repository-wide count.
 
-CI must confirm event deck counts, stage prerequisites, engine command resolution, save/load parity and all prior canon tests before this branch is treated as fully validated. Structural tests establish integration and continuity assertions, not literary superiority; scene-level editorial review and campaign play remain necessary.
+The current repository-wide acceptance baseline is maintained by `tests/authored-event-expansion.test.mjs` and `tests/full-campaign-harness.test.mjs`: **709 authored expansions, 740 total dilemma events, 2,220 choices, 95 authored arcs and 285 authored stages** (with 100 total registered arc chains including legacy chains). The Crown and the Measure supplement is intentionally count-neutral: it revises six existing Rovan/Darius stage descriptions and choice labels, adds one author-only manuscript file and two existing-character dossier routes, and introduces no new event, choice, arc, stage, counter or runtime subsystem.
+
+CI must confirm current event-deck counts, stage prerequisites, engine command resolution, save/load parity, sovereign/Elector record integrity and all prior canon tests. Structural tests establish integration and continuity assertions, not literary superiority; scene-level editorial review and campaign play remain necessary.
 
 
 ## Supplementary material-pressure integration — Volume XLIII
