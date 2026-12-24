@@ -221,7 +221,7 @@ test('Phase 2.2B Gate A: Event library verified (767/2301/104), save schema v5, 
   assert.equal(DILEMMA_EVENTS.length, 767, 'Deck must contain all 767 events');
   const totalChoices = DILEMMA_EVENTS.reduce((sum, e) => sum + (e.choices?.length || 0), 0);
   assert.equal(totalChoices, 2301, 'Deck must contain all 2,301 choices');
-  assert.equal(AUTHORED_STORY_ARCS.length, 104, "Authored story arcs must include the current 95 three-stage arcs");
+  assert.equal(AUTHORED_STORY_ARCS.length, 104, "Authored story arcs must include the current 104 three-stage arcs");
   for (const arc of AUTHORED_STORY_ARCS) {
     assert.equal(arc.stages.length, 3, `Arc ${arc.id} must have 3 ordered stages`);
   }
