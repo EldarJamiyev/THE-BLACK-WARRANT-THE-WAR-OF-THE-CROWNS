@@ -65,3 +65,21 @@ The counters are institutional activity records, not personal attributes, relati
 The authored-event expansion baseline changes from 586 authored expansions / 54 arcs / 162 stages to 631 expansions / 69 arcs / 207 stages. The full dilemma deck changes from 617 events / 1,851 options to 662 events / 1,986 options. The 45 new choices add exactly 15 arcs × 3 stages × 3 choices. Existing legacy chains remain unchanged.
 
 CI must confirm event deck counts, stage prerequisites, engine command resolution, save/load parity and all prior canon tests before this branch is treated as fully validated. Structural tests establish integration and continuity assertions, not literary superiority; scene-level editorial review and campaign play remain necessary.
+
+
+## Supplementary material-pressure integration — Volume XLIII
+
+Volume XLIII, [The Crown and the Measure](../manuscript/character-development/expanded-journeys/43-the-crown-and-the-measure.md), deepens the two existing ruler arcs without adding chains or changing their schedule:
+
+| Existing arc | Existing stage | Integrated material evidence | Existing decision record |
+|---|---:|---|---|
+| Rovan — Three Stores for One Northern Winter | Day 29 | Inner hemp wear beneath a tarred ferry cable; reported route availability is not unrestricted load capacity. | `rovan_watch_evidence_decisions` |
+| Rovan — Three Stores for One Northern Winter | Day 45 | One matched ox team and handler appear under two household entries; shared use is not proof of levy fraud. | `rovan_levy_burden_decisions` |
+| Rovan — Three Stores for One Northern Winter | Day 61 | Gross sack weight is not net usable salt; an itinerant merchant's bronze weight and claimed Ashen mark remain unverified. | `rovan_northern_cost_decisions` |
+| Darius — The Province That Returned the Form | Day 29 | A warning bell cracks on its first test; casting inputs and inspection records do not identify a cause by themselves. | `darius_provincial_capacity_decisions` |
+| Darius — The Province That Returned the Form | Day 45 | Registered hearths do not prove current resident labour; seasonal absence, departure and evasion remain distinct. | `darius_local_schedule_decisions` |
+| Darius — The Province That Returned the Form | Day 61 | Bridge lime is still curing; a separate frontier assay docket lacks the current weight and its custody chain. | `darius_decree_audit_decisions` |
+
+The borrowed-seal matter is deliberately split. Rovan receives a merchant's copy and the disputed weight in Garam. Darius receives the frontier office's earlier assay entry in the Ashen administrative channel. Neither record transmits the other ruler's deliberation, and neither decision automatically changes trade rights, jurisdiction, the Compact, a treaty or a diplomatic relationship. The player still chooses independently within each existing stage.
+
+These are six revised stage descriptions and choice sets inside the same fifteen existing arcs. The 631-expansion / 69-arc / 207-stage baseline and the full dilemma-deck counts remain unchanged. The existing sovereign/elector counters, attributed decision history, personal consequences and save/load behavior are reused; no new tracker or event stage is introduced.
