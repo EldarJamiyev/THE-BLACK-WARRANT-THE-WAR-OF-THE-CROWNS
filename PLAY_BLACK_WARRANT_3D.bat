@@ -3,8 +3,9 @@ setlocal
 cd /d "%~dp0"
 
 if not exist "black_warrant_godot\data\characters.json" (
-  echo Exporting canonical Vault data for Godot 4.8...
-  node scripts\export-godot-vault.mjs
+  echo ERROR: Missing black_warrant_godot\data\characters.json!
+  pause
+  exit /b 1
 )
 
 if not exist "black_warrant_godot\assets_3d\blackthorne-keep.glb" (

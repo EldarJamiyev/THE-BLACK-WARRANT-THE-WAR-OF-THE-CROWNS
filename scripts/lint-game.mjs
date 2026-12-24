@@ -1,139 +1,54 @@
+#!/usr/bin/env node
+/**
+ * Godot-Only Repository Script Linter
+ * Syntax-checks all Node.js .mjs/.js tooling scripts and verifies relative imports.
+ */
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const dirs = ['game', 'scripts', 'tests', path.join('.agents', 'skills')];
-const rootScripts = [
-  'server.mjs',
-  'sw.js',
-  'world-map.js',
-  'archive-experience.js',
-  'chronicle-tools.js',
-  'fandom-lore.js',
-  'fandom-lore-data.js'
-];
-const htmlEntryFiles = [
-  'index.html',
-  'game.html',
-  'showcase.html',
-  'black_warrant_fandom_ultimate.html'
-];
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SCAN_DIRS = ['scripts', '.agents/skills'];
+const SKIP_DIRS = new Set(['node_modules', '.git', '.godot', 'scratch', '_ref']);
 
-let checked = 0;
-let inlineChecked = 0;
-let importsChecked = 0;
-let failed = 0;
-
-function collectJsFiles(dir) {
-  const out = [];
+function collectScripts(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      out.push(...collectJsFiles(full));
-    } else if (entry.name.endsWith('.js') || entry.name.endsWith('.mjs')) {
-      out.push(full);
-    }
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (SKIP_DIRS.has(ent.name)) continue;
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) collectScripts(full, out);
+    else if (/\.(mjs|js)$/i.test(ent.name)) out.push(full);
   }
   return out;
 }
 
-function checkSyntax(filePath, label = filePath) {
-  const res = spawnSync(process.execPath, ['--check', filePath], { encoding: 'utf8' });
-  checked++;
-  if (res.status !== 0) {
-    console.error(`SYNTAX ERROR in ${label}:\n${res.stderr || res.stdout}`);
-    failed++;
-  }
-}
+const files = [];
+for (const rel of SCAN_DIRS) collectScripts(path.join(ROOT, rel), files);
 
-const allJsFiles = [];
-for (const dir of dirs) {
-  for (const full of collectJsFiles(dir)) {
-    allJsFiles.push(full);
-    checkSyntax(full);
-  }
-}
-for (const rootFile of rootScripts) {
-  if (fs.existsSync(rootFile)) {
-    allJsFiles.push(rootFile);
-    checkSyntax(rootFile);
-  }
-}
+let checkedImports = 0;
+const errors = [];
 
-// Check inline <script> blocks inside HTML entry points
-const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bw-lint-html-'));
-try {
-  const scriptTagRe = /<script([^>]*)>([\s\S]*?)<\/script>/gi;
-  for (const htmlFile of htmlEntryFiles) {
-    if (!fs.existsSync(htmlFile)) continue;
-    const html = fs.readFileSync(htmlFile, 'utf8');
-    let match;
-    let idx = 0;
-    while ((match = scriptTagRe.exec(html)) !== null) {
-      const attrs = match[1] || '';
-      const body = match[2] || '';
-      if (/\bsrc\s*=/i.test(attrs)) continue;
-      if (/type\s*=\s*["'](?:application\/(?:ld\+)?json|importmap)["']/i.test(attrs)) continue;
-      if (!body.trim()) continue;
-      idx++;
-      const isModule = /type\s*=\s*["']module["']/i.test(attrs);
-      const tmpExt = isModule ? '.mjs' : '.cjs';
-      const tmpPath = path.join(tmpDir, `${path.basename(htmlFile, '.html')}-inline-${idx}${tmpExt}`);
-      fs.writeFileSync(tmpPath, body, 'utf8');
-      const res = spawnSync(process.execPath, ['--check', tmpPath], { encoding: 'utf8' });
-      inlineChecked++;
-      if (res.status !== 0) {
-        console.error(`INLINE SCRIPT SYNTAX ERROR in ${htmlFile} (<script> #${idx}):\n${res.stderr || res.stdout}`);
-        failed++;
-      }
-    }
+for (const file of files) {
+  try {
+    execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
+  } catch (err) {
+    errors.push(`Syntax error in ${path.relative(ROOT, file)}: ${err.stderr?.toString() || err.message}`);
+    continue;
   }
-} finally {
-  try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch {}
-}
-
-// Verify static relative ES module imports resolve to real files
-const importRe = /^\s*(?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"](\.\.?\/[^'"]+)['"]/gm;
-const moduleScanFiles = [...collectJsFiles('game'), 'server.mjs'].filter(f => fs.existsSync(f));
-for (const modFile of moduleScanFiles) {
-  const src = fs.readFileSync(modFile, 'utf8');
-  const dir = path.dirname(modFile);
-  let m;
-  while ((m = importRe.exec(src)) !== null) {
-    const spec = m[1].split(/[?#]/)[0];
-    const resolved = path.resolve(dir, spec);
-    importsChecked++;
-    if (!fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
-      console.error(`BROKEN RELATIVE IMPORT in ${modFile}: "${spec}" -> ${resolved}`);
-      failed++;
+  const src = fs.readFileSync(file, 'utf8');
+  for (const m of src.matchAll(/(?:import|export)\s+[^'"]*from\s+['"](\.[^'"]+)['"]/g)) {
+    checkedImports += 1;
+    const target = path.resolve(path.dirname(file), m[1]);
+    if (!fs.existsSync(target) && !fs.existsSync(`${target}.mjs`) && !fs.existsSync(`${target}.js`)) {
+      errors.push(`Broken relative import in ${path.relative(ROOT, file)} -> ${m[1]}`);
     }
   }
 }
 
-// Guard runtime browser code against unsafe dynamic code execution & HTML injection sinks
-const dangerousSinkRe = /\b(?:eval\s*\(|new\s+Function\s*\(|document\.write(?:ln)?\s*\()/;
-const unsafeJsProtoRe = /(?:href|src)\s*=\s*['"]\s*javascript:/i;
-const runtimeBrowserFiles = [
-  ...collectJsFiles('game'),
-  ...rootScripts.filter(f => f !== 'server.mjs' && fs.existsSync(f))
-];
-for (const rf of runtimeBrowserFiles) {
-  if (rf.replace(/\\/g, '/').startsWith('game/vendor/')) continue;
-  const src = fs.readFileSync(rf, 'utf8');
-  if (dangerousSinkRe.test(src)) {
-    console.error(`FORBIDDEN DYNAMIC CODE / DOM SINK (eval/new Function/document.write) in ${rf}`);
-    failed++;
-  }
-  if (unsafeJsProtoRe.test(src)) {
-    console.error(`FORBIDDEN JAVASCRIPT: PROTOCOL SINK in ${rf}`);
-    failed++;
-  }
-}
-
-if (failed > 0) {
-  console.error(`Lint failed with ${failed} error(s) across ${checked} scripts, ${inlineChecked} inline HTML scripts, and ${importsChecked} relative imports.`);
+if (errors.length > 0) {
+  console.error('✗ Lint failed:\n' + errors.join('\n'));
   process.exit(1);
 }
-console.log(`✓ Lint passed: ${checked} JS/MJS scripts, ${inlineChecked} inline HTML scripts, ${importsChecked} relative imports, 0 unsafe sinks.`);
+
+console.log(`✓ Lint passed: ${files.length} JS/MJS tooling scripts, ${checkedImports} relative imports, 0 errors.`);

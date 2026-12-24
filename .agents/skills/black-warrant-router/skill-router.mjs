@@ -8,8 +8,8 @@ const __dirname = path.dirname(__filename);
 const DEFAULT_ROOT = path.resolve(__dirname, '..', '..', '..');
 
 const PASSIVE_SKILLS = Object.freeze(['context-token-optimization', 'repo-map']);
-export const DESIGN_FIRST_SKILLS = Object.freeze(['game-ui-ux', 'create-game-assets', 'blender-studio']);
-export const DESIGN_FIRST_INTENT_RE = /\b(nano\s*banana|design|redesign|ui|ux|hud|modal|drawer|theme|layout|css|screen|interface|blender|bpy|3d|glb|gltf|bake|diorama|showcase|sprite|portrait|icon|banner|art|artwork|visual|concept|mockup)\b/i;
+export const DESIGN_FIRST_SKILLS = Object.freeze(['game-ui-ux', 'create-game-assets', 'blender-studio', 'blender-rig-auto']);
+export const DESIGN_FIRST_INTENT_RE = /\b(nano\s*banana|design|redesign|ui|ux|hud|modal|drawer|theme|layout|screen|interface|blender|bpy|rig|armature|3d|glb|gltf|bake|diorama|sprite|portrait|icon|banner|art|artwork|visual|concept|mockup|great\s*hall|keep)\b/i;
 export const MAX_FRONTMATTER_DESC_CHARS = 140;
 
 /**
@@ -17,6 +17,54 @@ export const MAX_FRONTMATTER_DESC_CHARS = 140;
  * to the minimal 1-3 relevant skills, AI_CONTEXT_INDEX.md targets, and gates.
  */
 export const SKILL_CATALOG = Object.freeze([
+  {
+    id: 'godot-4-strict',
+    keywords: ['godot', 'gdscript', 'project.godot', 'layer', 'inputmap', 'autoload', 'resource', 'tres', 'shader', 'gdshader', 'audio bus', 'vulkan', 'orphan', 'draw call'],
+    pathPatterns: [/^black_warrant_godot\//i, /\.gd$/i, /\.tscn$/i, /\.gdshader$/i],
+    contextFiles: ['AGENTS.md', 'black_warrant_godot/ARCHITECTURE.md', 'black_warrant_godot/KNOWLEDGE_BASE.md', 'black_warrant_godot/project.godot'],
+    gates: ['npm run lint', 'npm run release:check'],
+    reason: 'Strict Godot 4.8 GDScript 2.0 static typing, layers/InputMap/audio buses, and performance budgets'
+  },
+  {
+    id: 'blender-rig-auto',
+    keywords: ['rig', 'armature', 'bone', 'weight', 'weapon_socket', 'skinning', 'nla', 'grip_pose', 'rest_pose', 'humanoid', 'bpy'],
+    pathPatterns: [/^scripts\/blender_rig_auto\.py$/i, /^black_warrant_godot\/assets\/models\//i],
+    contextFiles: ['scripts/blender_rig_auto.py', 'black_warrant_godot/KNOWLEDGE_BASE.md'],
+    gates: ['npm run verify:3d'],
+    reason: 'Headless Blender 5.3 metric auto-rigging, non-deforming weapon sockets, 4-weight cap, and +Y Up GLB export'
+  },
+  {
+    id: 'godot-socket-grip',
+    keywords: ['socket', 'grip', 'boneattachment', 'weaponmount', 'skeleton3d', 'animationtree', 'ragdoll', 'hitbox', 'retarget', 'lookatmodifier'],
+    pathPatterns: [/^black_warrant_godot\/src\/components\/weapon_socket/i, /^black_warrant_godot\/tests\/test_socket_grip\.gd$/i],
+    contextFiles: ['black_warrant_godot/src/components/weapon_socket_rig.gd', 'black_warrant_godot/tests/test_socket_grip.gd'],
+    gates: ['npm run release:check'],
+    reason: 'BoneAttachment3D -> GripOffset -> WeaponMount hierarchy, AnimationTree masking, ragdolls, and <0.05m QA'
+  },
+  {
+    id: 'oss-github-miner',
+    keywords: ['oss', 'github', 'mine', 'clone', '_ref', 'addon', 'license', 'mit', 'cc0', 'quaternius', 'kenney', 'gut', 'phantom'],
+    pathPatterns: [/^scripts\/oss_mine_helper\.mjs$/i, /^black_warrant_godot\/THIRD_PARTY_LICENSES\.md$/i, /^black_warrant_godot\/ADDONS\.md$/i],
+    contextFiles: ['scripts/oss_mine_helper.mjs', 'black_warrant_godot/THIRD_PARTY_LICENSES.md', 'black_warrant_godot/ADDONS.md'],
+    gates: ['npm run release:check'],
+    reason: 'Isolated ../_ref/ MIT/Apache-2.0/BSD/CC0 mining, minimal Godot 4.x extraction, attribution, and cleanup'
+  },
+  {
+    id: 'godot-combat-controller',
+    keywords: ['controller', 'characterbody3d', 'springarm', 'keep', 'great hall', 'coyote', 'stair', 'crouch', 'melee', 'crossbow', 'hitstop', 'attacktoken', 'vfxpool', 'hitflash'],
+    pathPatterns: [/^black_warrant_godot\/src\/entities\//i, /^black_warrant_godot\/scripts\/battle_3d\.gd$/i],
+    contextFiles: ['black_warrant_godot/src/entities/eldar_controller.gd', 'black_warrant_godot/scripts/battle_3d.gd'],
+    gates: ['npm run release:check'],
+    reason: 'Grounded 3rd-person CharacterBody3D controller, medieval melee/crossbow combat, flanking AI, and pooled VFX'
+  },
+  {
+    id: 'godot-qa-memory',
+    keywords: ['gut', 'smoke-test', 'capture-qa', 'knowledge_base', 'scene_map', 'signal_graph', 'export-release', 'benchmark'],
+    pathPatterns: [/^black_warrant_godot\/tests\//i, /^black_warrant_godot\/KNOWLEDGE_BASE\.md$/i, /^scripts\/export-godot-release\.mjs$/i],
+    contextFiles: ['black_warrant_godot/ARCHITECTURE.md', 'black_warrant_godot/KNOWLEDGE_BASE.md', 'black_warrant_godot/docs/MEGA_RULES_500.md'],
+    gates: ['npm run lint', 'npm run release:check'],
+    reason: 'GUT unit tests, live --smoke-test & --capture-qa verification, error-memory KB, and release CI'
+  },
   {
     id: 'systematic-debugging-tdd',
     keywords: ['bug', 'fix', 'error', 'fail', 'failing', 'regression', 'broken', 'debug', 'test', 'tdd', 'lint', 'crash', 'nan', 'undefined'],
