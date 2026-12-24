@@ -1121,7 +1121,8 @@ test('Volume XLI regional journeys are discoverable from all existing character 
     'freya_skarsdottir','hakon_strom','ysra_hald',
     'rowena_briar','brennan_oakhart','maelin_thornhart',
     'albrecht_silvermint','helena_veyrmark','othmar_veyrmark',
-    'sister_celeste_morn','arch_prelate_solon','aurelian_ix'
+    'sister_celeste_morn','arch_prelate_solon','aurelian_ix',
+    'torvan_keld','hadran_keld','rovan_iii','zahra_khalid','nadir_varkhan','darius_varkhan'
   ];
   assert.ok(existsSync(document));
   for (const id of ids) {
