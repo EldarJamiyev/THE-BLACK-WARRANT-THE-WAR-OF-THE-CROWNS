@@ -13,12 +13,16 @@ var music_volume_db: float = -8.0
 var sfx_volume_db: float = -4.0
 
 func _ready() -> void:
+	AudioBusSetup.configure_buses()
 	music_player = AudioStreamPlayer.new()
+	music_player.bus = &"Music"
 	music_player.volume_db = music_volume_db
 	music_player.finished.connect(_on_track_finished)
 	add_child(music_player)
 
 	sfx_player = AudioStreamPlayer.new()
+	sfx_player.bus = &"SFX"
+	sfx_player.max_polyphony = 8
 	sfx_player.volume_db = sfx_volume_db
 	add_child(sfx_player)
 
@@ -72,6 +76,7 @@ func play_sfx(sfx_id: String) -> void:
 	if stream == null:
 		return
 	sfx_player.stream = stream
+	sfx_player.pitch_scale = randf_range(0.95, 1.05)
 	sfx_player.volume_db = sfx_volume_db
 	sfx_player.play()
 

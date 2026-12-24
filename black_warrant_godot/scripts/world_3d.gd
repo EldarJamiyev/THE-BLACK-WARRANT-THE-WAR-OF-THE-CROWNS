@@ -505,49 +505,23 @@ func _build_player_army() -> void:
 	army_node = Node3D.new()
 	army_node.name = "BlackBannerArmy3D"
 
-	var armor_mat := StandardMaterial3D.new()
-	armor_mat.albedo_color = Color(0.11, 0.12, 0.14)
-	armor_mat.metallic = 0.72
-	armor_mat.roughness = 0.35
+	# Rigged Grand Duke Eldar Garamov leading the Black Banner retinue on the 3D Continent Map
+	var eldar_rig := WeaponSocketRig.new()
+	eldar_rig.name = "EldarCampaignRig"
+	eldar_rig.scale = Vector3.ONE * 0.92
+	army_node.add_child(eldar_rig)
+	if eldar_rig.setup_character("res://assets/models/characters/char_eldar_garamov.glb"):
+		eldar_rig.equip_weapon(WeaponData.make_preset("wpn_garamov_longsword"))
+		eldar_rig.equip_weapon(WeaponData.make_preset("wpn_war_standard"))
 
-	var gold_mat := StandardMaterial3D.new()
-	gold_mat.albedo_color = Color(0.84, 0.68, 0.34)
-	gold_mat.metallic = 0.85
-	gold_mat.roughness = 0.28
-
-	# Vanguard shieldwall cluster + tall Black Banner standard
-	for dx in [-0.4, 0.0, 0.4]:
-		for dz in [-0.3, 0.3]:
-			var fig := MeshInstance3D.new()
-			var cm := CapsuleMesh.new()
-			cm.radius = 0.14
-			cm.height = 0.65
-			fig.mesh = cm
-			fig.material_override = armor_mat
-			fig.position = Vector3(dx, 0.35, dz)
-			army_node.add_child(fig)
-
-	var pole := MeshInstance3D.new()
-	var pm := CylinderMesh.new()
-	pm.top_radius = 0.03
-	pm.bottom_radius = 0.03
-	pm.height = 2.4
-	pole.mesh = pm
-	pole.material_override = gold_mat
-	pole.position = Vector3(0.0, 1.2, 0.0)
-	army_node.add_child(pole)
-
-	var banner := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(0.95, 0.62, 0.04)
-	banner.mesh = bm
-	var bmat := StandardMaterial3D.new()
-	bmat.albedo_color = Color(0.08, 0.08, 0.10)
-	bmat.emission_enabled = true
-	bmat.emission = Color(0.75, 0.58, 0.24) * 0.22
-	banner.material_override = bmat
-	banner.position = Vector3(0.48, 2.05, 0.0)
-	army_node.add_child(banner)
+	for dx: float in [-0.85, 0.85]:
+		var guard := WeaponSocketRig.new()
+		guard.scale = Vector3.ONE * 0.78
+		guard.position = Vector3(dx, 0.0, 0.55)
+		army_node.add_child(guard)
+		if guard.setup_character("res://assets/models/characters/char_black_banner_infantry.glb"):
+			guard.equip_weapon(WeaponData.make_preset("wpn_black_banner_halberd"))
+			guard.equip_weapon(WeaponData.make_preset("wpn_kite_shield"))
 
 	add_child(army_node)
 

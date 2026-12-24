@@ -10,3 +10,7 @@
 6. **Hard Square Near-Plane Snow Billboards:** Assign a radial alpha `GradientTexture2D` (`FILL_RADIAL`) to snow `QuadMesh` particle materials so close snowflakes stay soft circles.
 7. **Stretched BoxMesh Riverbank UVs:** Enable `uv1_triplanar = true` with uniform `uv1_scale` on long riverbank `StandardMaterial3D` surfaces.
 8. **Variant `:=` Type Inference Warnings in GDScript 2.0:** Never use `:=` with `Dictionary.get()`, `Array` untyped indexing, or `.instantiate()`; annotate explicit types (`var node: Node3D = scene.instantiate() as Node3D`).
+9. **Blender 5.3 Removed `bpy.ops.armature.calculate_rolls`:** Use `edit_bone.align_roll(Vector((0.0, 0.0, 1.0)))` directly in Edit Mode for deterministic `GLOBAL_POS_Z` rolls without operator context failures.
+10. **Godot 4.8 New `class_name` Parse Errors on Fresh CLI Runs:** Always run `godot --headless --path black_warrant_godot --import` after creating new `class_name` `.gd` scripts so `.godot/global_script_class_cache.cfg` refreshes cleanly.
+11. **Blender `img.scale()` + glTF `AUTO` Image Format Causes Godot `ERR_PARSE_ERROR`:** Always pass `export_image_format="PNG"` in `bpy.ops.export_scene.gltf()` and load imported GLBs as native `PackedScene`s via `ResourceLoader.load()` to prevent both decode errors and detached template leaks.
+12. **Blender `export_image_format="WEBP"` Fails Godot 4.8 glTF Import (`!texture_dict.has("source")`):** Use `export_image_format="JPEG"` in `bpy.ops.export_scene.gltf()` so every texture emits standard core glTF 2.0 `source` indices (not `EXT_texture_webp`).

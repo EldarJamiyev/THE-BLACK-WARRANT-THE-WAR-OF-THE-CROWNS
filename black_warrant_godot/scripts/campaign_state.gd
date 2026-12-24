@@ -206,9 +206,14 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String) -
 		return "%s (%s) weighs your words with respect before Eldar Garamov's authority: \"%s\" — \"%s\"" % [cname, role, quote, "State your writ, Your Sovereign Highness, and we shall measure what can truly be carried out."]
 	return "%s (%s) listens with measured focus in the firelight: \"Your Sovereign Highness, the roads are cold and rumours outpace couriers. Give your order by seal and ledger, and it will be answered without embellishment.\"" % [cname, role]
 
-func save_campaign() -> bool:
-	var payload := {
-		"schema": "bw_godot_v1",
+const SAVE_VERSION: int = 2
+var equipped_right_weapon: String = "wpn_garamov_longsword"
+var equipped_left_weapon: String = "wpn_kite_shield"
+
+func serialize_state() -> Dictionary:
+	return {
+		"save_version": SAVE_VERSION,
+		"schema": "bw_godot_v2",
 		"campaign_day": campaign_day,
 		"hour_of_day": hour_of_day,
 		"season": season,
@@ -219,29 +224,18 @@ func save_campaign() -> bool:
 		"black_banner_active": black_banner_active,
 		"electors_pledged": electors_pledged,
 		"player_location_id": player_location_id,
+		"equipped_right_weapon": equipped_right_weapon,
+		"equipped_left_weapon": equipped_left_weapon,
 		"elector_standings": elector_standings,
 		"deep_reach_survey_pct": deep_reach_survey_pct,
 		"chronicle": chronicle
 	}
-	var f := FileAccess.open("user://black_warrant_save.json", FileAccess.WRITE)
-	if f == null:
-		return false
-	f.store_string(JSON.stringify(payload, "  "))
-	f.close()
-	add_chronicle("Sovereign Chronicle sealed and saved.")
-	AudioManager.play_sfx("wax-seal")
-	return true
 
-func has_save() -> bool:
-	return FileAccess.file_exists("user://black_warrant_save.json")
-
-func load_campaign() -> bool:
-	if not has_save():
+func deserialize_state(parsed: Dictionary) -> bool:
+	if parsed.is_empty():
 		return false
-	var txt := FileAccess.get_file_as_string("user://black_warrant_save.json")
-	var parsed = JSON.parse_string(txt)
-	if typeof(parsed) != TYPE_DICTIONARY:
-		return false
+	# Backward-compatible migration from save_version 1 (bw_godot_v1) -> save_version 2
+	var ver: int = int(parsed.get("save_version", 1))
 	campaign_day = int(parsed.get("campaign_day", 1))
 	hour_of_day = int(parsed.get("hour_of_day", 6))
 	season = str(parsed.get("season", "Late Autumn"))
@@ -252,6 +246,12 @@ func load_campaign() -> bool:
 	black_banner_active = int(parsed.get("black_banner_active", 200))
 	electors_pledged = int(parsed.get("electors_pledged", 1))
 	player_location_id = str(parsed.get("player_location_id", "blackthorne_keep"))
+	if ver >= 2:
+		equipped_right_weapon = str(parsed.get("equipped_right_weapon", "wpn_garamov_longsword"))
+		equipped_left_weapon = str(parsed.get("equipped_left_weapon", "wpn_kite_shield"))
+	else:
+		equipped_right_weapon = "wpn_garamov_longsword"
+		equipped_left_weapon = "wpn_kite_shield"
 	if typeof(parsed.get("elector_standings")) == TYPE_DICTIONARY:
 		elector_standings = parsed["elector_standings"]
 	if typeof(parsed.get("deep_reach_survey_pct")) == TYPE_ARRAY:
@@ -260,3 +260,27 @@ func load_campaign() -> bool:
 		chronicle = parsed["chronicle"]
 	state_changed.emit()
 	return true
+
+func save_campaign() -> bool:
+	var payload: Dictionary = serialize_state()
+	var f := FileAccess.open("user://black_warrant_save.json", FileAccess.WRITE)
+	if f == null:
+		DebugLog.error("CampaignState", "Failed to open save file: %d" % FileAccess.get_open_error())
+		return false
+	f.store_string(JSON.stringify(payload, "  "))
+	f.close()
+	add_chronicle("Sovereign Chronicle sealed and saved (v%d)." % SAVE_VERSION)
+	AudioManager.play_sfx("wax-seal")
+	return true
+
+func has_save() -> bool:
+	return FileAccess.file_exists("user://black_warrant_save.json")
+
+func load_campaign() -> bool:
+	if not has_save():
+		return false
+	var txt: String = FileAccess.get_file_as_string("user://black_warrant_save.json")
+	var parsed: Variant = JSON.parse_string(txt)
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return false
+	return deserialize_state(parsed as Dictionary)

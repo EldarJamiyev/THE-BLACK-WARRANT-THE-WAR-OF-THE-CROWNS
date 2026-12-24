@@ -4,11 +4,18 @@ extends Control
 
 @onready var world_3d: Node3D = $"../World3D"
 @onready var battle_3d: Node3D = $"../Battle3D"
+@onready var keep_3d: Node3D = $"../Keep3D"
 
 var labels_layer: Control
 var title_overlay: Control
 var campaign_hud: Control
 var battle_hud: Control
+var keep_hud: Control
+var interact_prompt: PanelContainer
+var lbl_interact: Label
+var telemetry_overlay: TelemetryOverlay
+var dev_console: DevConsole
+var damage_numbers: DamageNumbersLayer
 var settlement_card: PanelContainer
 var modal_backdrop: ColorRect
 var modal_container: PanelContainer
@@ -42,19 +49,33 @@ func _ready() -> void:
 	_build_campaign_hud()
 	_build_settlement_card()
 	_build_battle_hud()
+	_build_keep_hud()
 	_build_modal_shell()
+
+	damage_numbers = DamageNumbersLayer.new()
+	add_child(damage_numbers)
+	telemetry_overlay = TelemetryOverlay.new()
+	add_child(telemetry_overlay)
+	dev_console = DevConsole.new()
+	add_child(dev_console)
 
 	world_3d.settlement_clicked.connect(_on_settlement_clicked)
 	world_3d.settlement_right_clicked.connect(_on_settlement_right_clicked)
 	battle_3d.battle_finished.connect(_on_battle_finished)
 	CampaignState.state_changed.connect(_refresh_hud)
 	AudioManager.track_changed.connect(_on_track_changed)
+	Events.interact_prompt_changed.connect(_on_interact_prompt_changed)
+	Events.parley_requested.connect(func(_cid: String) -> void: _open_court_modal())
+	Events.keep_mode_requested.connect(_set_keep_mode)
+	Events.battle_requested.connect(func(ename: String) -> void: _launch_battle(ename))
 
 	_refresh_hud()
 	AudioManager.play_mood("title")
 
-	# Automated visual QA screenshot capture mode (`-- --capture-qa`)
-	if OS.get_cmdline_user_args().has("--capture-qa"):
+	# Automated visual QA screenshot capture (`-- --capture-qa`) & invariant smoke test (`-- --smoke-test`)
+	if OS.get_cmdline_user_args().has("--smoke-test"):
+		_run_automated_smoke_test()
+	elif OS.get_cmdline_user_args().has("--capture-qa"):
 		_run_automated_qa_captures()
 
 func _apply_artisan_theme() -> void:
@@ -290,10 +311,12 @@ func _build_campaign_hud() -> void:
 
 	var nav_items := [
 		["♛ Court & Parley", func(): _open_court_modal()],
+		["🏰 Walk Blackthorne [K]", func(): _set_keep_mode(true)],
 		["♜ Realm & Deep Reach", func(): _open_realm_modal()],
 		["⚔ 3D Battle Drill", func(): _launch_battle("Hostile Frontier Column")],
 		["⚖ Seven Electors", func(): _open_electors_modal()],
-		["❖ Codex (1,025)", func(): _open_codex_modal()]
+		["❖ Codex (1,025)", func(): _open_codex_modal()],
+		["⚙ Settings", func(): _open_settings_modal()]
 	]
 	for item in nav_items:
 		var b := Button.new()
@@ -827,15 +850,180 @@ func _process(_delta: float) -> void:
 	if battle_hud.visible:
 		lbl_battle_status.text = battle_3d.get_summary_text()
 
+func _build_keep_hud() -> void:
+	keep_hud = Control.new()
+	keep_hud.set_anchors_preset(Control.PRESET_FULL_RECT)
+	keep_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	keep_hud.visible = false
+	add_child(keep_hud)
+
+	var top_bar := PanelContainer.new()
+	top_bar.anchor_left = 0.5
+	top_bar.anchor_right = 0.5
+	top_bar.offset_left = -360
+	top_bar.offset_right = 360
+	top_bar.offset_top = 14
+	top_bar.offset_bottom = 62
+	top_bar.add_theme_stylebox_override("panel", _make_oak_panel_style(true))
+	keep_hud.add_child(top_bar)
+
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 14)
+	top_bar.add_child(hb)
+
+	var lbl_k := Label.new()
+	lbl_k.text = "BLACKTHORNE KEEP GREAT HALL  ·  WASD Move · Right-Drag Orbit · [E] Parley / Armory · [F] Inspect"
+	lbl_k.add_theme_font_size_override("font_size", 13)
+	lbl_k.add_theme_color_override("font_color", Color(0.95, 0.90, 0.78))
+	hb.add_child(lbl_k)
+
+	var b_ret := Button.new()
+	b_ret.text = "Return to 3D Atlas [K]"
+	b_ret.pressed.connect(func() -> void: _set_keep_mode(false))
+	hb.add_child(b_ret)
+
+	interact_prompt = PanelContainer.new()
+	interact_prompt.anchor_left = 0.5
+	interact_prompt.anchor_right = 0.5
+	interact_prompt.anchor_top = 0.80
+	interact_prompt.anchor_bottom = 0.80
+	interact_prompt.offset_left = -180
+	interact_prompt.offset_right = 180
+	interact_prompt.offset_top = -22
+	interact_prompt.offset_bottom = 22
+	interact_prompt.visible = false
+	interact_prompt.add_theme_stylebox_override("panel", _make_oak_panel_style(true))
+	keep_hud.add_child(interact_prompt)
+
+	lbl_interact = Label.new()
+	lbl_interact.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl_interact.add_theme_color_override("font_color", Color(0.98, 0.86, 0.48))
+	interact_prompt.add_child(lbl_interact)
+
+func _on_interact_prompt_changed(prompt_text: String, vis: bool) -> void:
+	if interact_prompt == null:
+		return
+	lbl_interact.text = prompt_text
+	interact_prompt.visible = vis and keep_hud.visible
+
+func _set_keep_mode(active_keep: bool) -> void:
+	if damage_numbers != null:
+		damage_numbers.clear_all()
+	if active_keep:
+		_close_modal()
+		settlement_card.visible = false
+		title_overlay.visible = false
+		campaign_hud.visible = false
+		battle_hud.visible = false
+		battle_3d.visible = false
+		battle_3d.active = false
+		world_3d.visible = false
+		keep_hud.visible = true
+		keep_3d.enter_keep()
+	else:
+		keep_3d.exit_keep()
+		keep_hud.visible = false
+		world_3d.visible = true
+		world_3d.camera.make_current()
+		campaign_hud.visible = true
+		AudioManager.play_mood("campaign")
+
+func _open_settings_modal() -> void:
+	var root := _open_modal_root("SOVEREIGN ENGINE SETTINGS (GODOT 4.8 VULKAN FORWARD+)")
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 14)
+	root.add_child(vb)
+
+	var chk_vsync := CheckButton.new()
+	chk_vsync.text = "VSync (Lock Frame Pacing)"
+	chk_vsync.button_pressed = GameSettings.vsync_enabled
+	chk_vsync.toggled.connect(func(v: bool) -> void:
+		GameSettings.vsync_enabled = v
+		GameSettings.apply_settings()
+	)
+	vb.add_child(chk_vsync)
+
+	var chk_crouch := CheckButton.new()
+	chk_crouch.text = "Accessibility: Toggle Crouch (Off = Hold Ctrl)"
+	chk_crouch.button_pressed = GameSettings.toggle_crouch
+	chk_crouch.toggled.connect(func(v: bool) -> void:
+		GameSettings.toggle_crouch = v
+	)
+	vb.add_child(chk_crouch)
+
+	var chk_tel := CheckButton.new()
+	chk_tel.text = "Show Performance Telemetry Overlay (FPS, Draw Calls, Orphans)"
+	chk_tel.button_pressed = telemetry_overlay.visible
+	chk_tel.toggled.connect(func(v: bool) -> void:
+		Events.telemetry_toggled.emit(v)
+	)
+	vb.add_child(chk_tel)
+
+	var h_mus := HBoxContainer.new()
+	var l_mus := Label.new()
+	l_mus.text = "Music Bus Volume:"
+	l_mus.custom_minimum_size = Vector2(220, 0)
+	h_mus.add_child(l_mus)
+	var sl_mus := HSlider.new()
+	sl_mus.min_value = 0.0
+	sl_mus.max_value = 1.0
+	sl_mus.step = 0.05
+	sl_mus.value = GameSettings.music_vol
+	sl_mus.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sl_mus.value_changed.connect(func(val: float) -> void:
+		GameSettings.music_vol = val
+		GameSettings.apply_settings()
+	)
+	h_mus.add_child(sl_mus)
+	vb.add_child(h_mus)
+
+	var h_sfx := HBoxContainer.new()
+	var l_sfx := Label.new()
+	l_sfx.text = "SFX Bus Volume:"
+	l_sfx.custom_minimum_size = Vector2(220, 0)
+	h_sfx.add_child(l_sfx)
+	var sl_sfx := HSlider.new()
+	sl_sfx.min_value = 0.0
+	sl_sfx.max_value = 1.0
+	sl_sfx.step = 0.05
+	sl_sfx.value = GameSettings.sfx_vol
+	sl_sfx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sl_sfx.value_changed.connect(func(val: float) -> void:
+		GameSettings.sfx_vol = val
+		GameSettings.apply_settings()
+	)
+	h_sfx.add_child(sl_sfx)
+	vb.add_child(h_sfx)
+
+	var b_save_cfg := Button.new()
+	b_save_cfg.text = "Save Settings to user://settings.cfg"
+	b_save_cfg.pressed.connect(func() -> void:
+		GameSettings.save_settings()
+		_close_modal()
+	)
+	vb.add_child(b_save_cfg)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:
+		if event.keycode == KEY_QUOTELEFT:
+			Events.dev_console_toggled.emit(not dev_console.visible)
+			return
+		if event.keycode == KEY_F12:
+			Events.telemetry_toggled.emit(not telemetry_overlay.visible)
+			return
 		if event.keycode == KEY_ESCAPE:
-			if modal_backdrop.visible:
+			if dev_console.visible:
+				Events.dev_console_toggled.emit(false)
+			elif modal_backdrop.visible:
 				_close_modal()
+			elif keep_hud.visible:
+				_set_keep_mode(false)
 			elif battle_hud.visible:
 				_exit_battle()
 			elif settlement_card.visible:
 				settlement_card.visible = false
+		elif event.keycode == KEY_K and (campaign_hud.visible or keep_hud.visible) and not modal_backdrop.visible:
+			_set_keep_mode(not keep_hud.visible)
 		elif event.keycode == KEY_HOME and campaign_hud.visible:
 			world_3d.focus_settlement("blackthorne_keep", false)
 		elif event.keycode == KEY_F5 and campaign_hud.visible:
@@ -843,11 +1031,49 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_SPACE and campaign_hud.visible:
 			CampaignState.set_speed(0 if CampaignState.speed > 0 else 1)
 
+func _run_automated_smoke_test() -> void:
+	## Rule #225: Boots menu -> campaign -> walkable Keep -> rigged Battle -> asserts <0.05m grip, 0 orphans, <1500 draw calls!
+	var failed: bool = false
+	await get_tree().create_timer(0.6).timeout
+	_enter_campaign()
+	await get_tree().create_timer(0.4).timeout
+	_set_keep_mode(true)
+	await get_tree().create_timer(0.5).timeout
+	var keep_grip: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("right")
+	print("[SMOKE] Keep Eldar right-hand grip distance: %.5f m" % keep_grip)
+	if keep_grip >= 0.05:
+		push_error("[SMOKE] FAIL: Keep grip distance %.4f >= 0.05m" % keep_grip)
+		failed = true
+
+	_set_keep_mode(false)
+	_launch_battle("Smoke Test Vanguard")
+	await get_tree().create_timer(0.8).timeout
+	var battle_grip: float = battle_3d.get_max_socket_grip_error()
+	var draw_calls: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+	print("[SMOKE] Battle max hand-to-weapon grip distance: %.5f m | Draw Calls: %d" % [battle_grip, draw_calls])
+	if battle_grip >= 0.05:
+		push_error("[SMOKE] FAIL: Battle max grip distance %.4f >= 0.05m" % battle_grip)
+		failed = true
+	if draw_calls >= 1500:
+		push_error("[SMOKE] FAIL: Draw calls %d >= 1500" % draw_calls)
+		failed = true
+
+	_exit_battle()
+	await get_tree().create_timer(0.3).timeout
+	WeaponSocketRig.clear_template_cache()
+	var orphans: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	print("[SMOKE] Orphan Nodes: %d | Eldar Canon: %d/100" % [orphans, int(Vault.characters[0].get("stats", {}).get("honour", 0))])
+	if orphans > 0:
+		push_error("[SMOKE] FAIL: Orphan node count %d > 0" % orphans)
+		failed = true
+	print("[SMOKE] RESULT: %s" % ("PASS" if not failed else "FAIL"))
+	get_tree().quit(1 if failed else 0)
+
 func _run_automated_qa_captures() -> void:
 	var out_dir := Vault.resolve_repo_asset("scratch/godot_qa")
 	DirAccess.make_dir_recursive_absolute(out_dir)
 
-	await get_tree().create_timer(1.2).timeout
+	await get_tree().create_timer(1.0).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("01_title_3d.png"))
 	print("[QA] Saved 01_title_3d.png")
 
@@ -855,24 +1081,46 @@ func _run_automated_qa_captures() -> void:
 	world_3d.focus_settlement("blackthorne_keep", true)
 	world_3d.target_cam_dist = 24.0
 	world_3d.cam_dist = 24.0
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.7).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("02_campaign_map_3d.png"))
 	print("[QA] Saved 02_campaign_map_3d.png")
 
 	_show_settlement_card("blackthorne_keep")
 	world_3d.set_lens("parchment")
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.5).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("03_parchment_settlement_3d.png"))
 	print("[QA] Saved 03_parchment_settlement_3d.png")
 
 	world_3d.set_lens("terrain")
 	_open_court_modal()
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.5).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("04_court_parley.png"))
 	print("[QA] Saved 04_court_parley.png")
 
 	_launch_battle("Hostile Pass Vanguard")
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.9).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("05_tactical_battle_3d.png"))
 	print("[QA] Saved 05_tactical_battle_3d.png")
+
+	# 06: Close-up Eldar Garamov Hand-to-Weapon BoneAttachment3D Socket QA (<0.05m!)
+	battle_3d.focus_socket_qa_camera()
+	await get_tree().create_timer(0.4).timeout
+	var max_grip_err: float = battle_3d.get_max_socket_grip_error()
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("06_socket_grip_closeup.png"))
+	print("[QA] Saved 06_socket_grip_closeup.png (max_grip_dist=%.5f m)" % max_grip_err)
+
+	# 07: Walkable 3D Blackthorne Keep Great Hall (3rd-Person Eldar + Court NPCs)
+	_set_keep_mode(true)
+	await get_tree().create_timer(0.7).timeout
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("07_walkable_keep_3d.png"))
+	print("[QA] Saved 07_walkable_keep_3d.png")
+
+	# 08: Settings Modal + Live Telemetry Overlay
+	Events.telemetry_toggled.emit(true)
+	_open_settings_modal()
+	await get_tree().create_timer(0.4).timeout
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("08_settings_telemetry.png"))
+	print("[QA] Saved 08_settings_telemetry.png")
+
+	WeaponSocketRig.clear_template_cache()
 	get_tree().quit()

@@ -68,7 +68,9 @@ try {
 const nb3ManifestPath = path.join(ROOT, 'assets', 'design-refs', 'manifest.json');
 if (fs.existsSync(nb3ManifestPath)) {
   const nb3 = JSON.parse(fs.readFileSync(nb3ManifestPath, 'utf8'));
-  const count = Array.isArray(nb3.references) ? nb3.references.length : (Array.isArray(nb3.plates) ? nb3.plates.length : 0);
+  const count = Array.isArray(nb3.references)
+    ? nb3.references.length
+    : (nb3.references && typeof nb3.references === 'object' ? Object.keys(nb3.references).length : 0);
   ok(`Nano Banana 3 Design-First manifest verified (${count} registered design plate(s)).`);
 } else {
   fail('Missing assets/design-refs/manifest.json.');

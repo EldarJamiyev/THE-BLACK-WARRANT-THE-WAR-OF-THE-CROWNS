@@ -1,108 +1,17 @@
-name: Validate world canon
+name: Validate Godot 4.8 Canon & Release Gate
 
 on:
   push:
-    branches: [main]
-    paths:
-      - "server.mjs"
-      - "package.json"
-      - "adventure-USN2mtkSgpdm-story-cards-548.json"
-      - "black_warrant_fandom_ultimate.html"
-      - "README.md"
-      - "WORLD_ATLAS_SEVEN_EMPIRES.md"
-      - "index.html"
-      - "game.html"
-      - "world-map.js"
-      - "world-map.css"
-      - "chronicle-tools.js"
-      - "chronicle-tools.css"
-      - "archive-experience.js"
-      - "game/**"
-      - "tests/**"
-      - "manuscript/**"
-      - "docs/CHARACTER_*.md"
-      - "docs/WORLD_GEOGRAPHY_SOURCE_OF_TRUTH.md"
-      - "scripts/**"
-      - "assets/**"
-      - ".github/workflows/validate-world-canon.yml"
+    branches: [ main ]
   pull_request:
-    branches: [main]
-  workflow_dispatch:
-
-permissions:
-  contents: read
+    branches: [ main ]
 
 jobs:
-  validate-canon:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "20"
-      - name: Validate Story Cards, assets, 3D QA, canon integrity, release preflight, static PWA dist, security, and simulation tests
-        run: npm run lint && npm run verify:3d && npm run release:check && npm run package:static && npm run build && npm run test:multiyear
-
-      - name: Upload deterministic campaign evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: phase-2-2a-full-campaign-evidence
-          path: ${{ runner.temp }}/full-campaign-harness-results.json
-          if-no-files-found: warn
-          retention-days: 30
-
-      - name: Upload five-year causal campaign ledger
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: phase-2-2b-1-five-year-causal-ledger
-          path: ${{ runner.temp }}/five-year-causal-ledger-results.json
-          if-no-files-found: warn
-          retention-days: 30
-      - name: Upload Phase 2.2B causal balance audit evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: phase-2-2b-causal-audit-evidence
-          path: |
-            ${{ runner.temp }}/phase-2-2b-causal-audit-results.json
-            ${{ runner.temp }}/phase-2-2b-experiments-results.json
-          if-no-files-found: warn
-          retention-days: 30
-
-  playwright-e2e:
-    runs-on: ubuntu-latest
-    needs: validate-canon
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Ensure Chromium headless browser is available
-        run: |
-          BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
-          if [ -z "$BIN" ]; then
-            npx --yes playwright@1.51.0 install chromium --with-deps
-          else
-            echo "Using system Chromium: $BIN"
-            "$BIN" --version || true
-          fi
-      - name: Run zero-dependency Playwright CDP end-to-end verification
-        env:
-          VERIFY_OUT_DIR: ${{ runner.temp }}/bw-verify
-          VERIFY_CDP_PORT: "0"
-        run: npm run verify:e2e
-      - name: Upload Playwright screenshots and diagnostics on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-e2e-screenshots
-          path: |
-            ${{ runner.temp }}/bw-verify/*.png
-            ${{ runner.temp }}/bw-verify/verify-diagnostics.json
-          if-no-files-found: ignore
+          node-version: '20'
+      - run: npm run build

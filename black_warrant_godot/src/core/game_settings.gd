@@ -1,0 +1,66 @@
+class_name GameSettings
+extends RefCounted
+## GameSettings — Crash-safe ConfigFile persistence for graphics, audio, accessibility & controls (Rules #200, #221, #224).
+
+const CFG_PATH: String = "user://settings.cfg"
+
+static var vsync_enabled: bool = true
+static var fps_cap: int = 120
+static var resolution_scale: float = 1.0
+static var shadow_quality: int = 2
+static var master_vol: float = 0.85
+static var music_vol: float = 0.65
+static var sfx_vol: float = 0.85
+static var voice_vol: float = 0.90
+static var camera_shake_scale: float = 0.85
+static var subtitles_enabled: bool = true
+static var toggle_crouch: bool = true
+
+static func load_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(CFG_PATH) == OK:
+		vsync_enabled = bool(cfg.get_value("video", "vsync", true))
+		fps_cap = int(cfg.get_value("video", "fps_cap", 120))
+		resolution_scale = clampf(float(cfg.get_value("video", "resolution_scale", 1.0)), 0.5, 1.0)
+		shadow_quality = clampi(int(cfg.get_value("video", "shadow_quality", 2)), 0, 2)
+		master_vol = clampf(float(cfg.get_value("audio", "master", 0.85)), 0.0, 1.0)
+		music_vol = clampf(float(cfg.get_value("audio", "music", 0.65)), 0.0, 1.0)
+		sfx_vol = clampf(float(cfg.get_value("audio", "sfx", 0.85)), 0.0, 1.0)
+		voice_vol = clampf(float(cfg.get_value("audio", "voice", 0.90)), 0.0, 1.0)
+		camera_shake_scale = clampf(float(cfg.get_value("access", "camera_shake", 0.85)), 0.0, 1.0)
+		subtitles_enabled = bool(cfg.get_value("access", "subtitles", true))
+		toggle_crouch = bool(cfg.get_value("access", "toggle_crouch", true))
+	apply_settings()
+
+static func save_settings() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("video", "vsync", vsync_enabled)
+	cfg.set_value("video", "fps_cap", fps_cap)
+	cfg.set_value("video", "resolution_scale", resolution_scale)
+	cfg.set_value("video", "shadow_quality", shadow_quality)
+	cfg.set_value("audio", "master", master_vol)
+	cfg.set_value("audio", "music", music_vol)
+	cfg.set_value("audio", "sfx", sfx_vol)
+	cfg.set_value("audio", "voice", voice_vol)
+	cfg.set_value("access", "camera_shake", camera_shake_scale)
+	cfg.set_value("access", "subtitles", subtitles_enabled)
+	cfg.set_value("access", "toggle_crouch", toggle_crouch)
+	cfg.save(CFG_PATH)
+
+static func apply_settings() -> void:
+	DisplayServer.window_set_vsync_mode(
+		DisplayServer.VSYNC_ENABLED if vsync_enabled else DisplayServer.VSYNC_DISABLED
+	)
+	Engine.max_fps = fps_cap
+	_set_bus_linear("Master", master_vol)
+	_set_bus_linear("Music", music_vol)
+	_set_bus_linear("SFX", sfx_vol)
+	_set_bus_linear("Voice", voice_vol)
+
+static func _set_bus_linear(bus_name: String, vol: float) -> void:
+	var idx: int = AudioServer.get_bus_index(bus_name)
+	if idx == -1:
+		return
+	AudioServer.set_bus_mute(idx, vol <= 0.001)
+	if vol > 0.001:
+		AudioServer.set_bus_volume_db(idx, linear_to_db(vol))

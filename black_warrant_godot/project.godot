@@ -1,5 +1,5 @@
 ; Engine configuration file.
-; The Black Warrant: The War of the Crowns — Native Godot 4.8 Vulkan 3D Edition
+; The Black Warrant: The War of the Crowns — Native Godot 4.8 Vulkan Forward+ 3D Edition
 
 config_version=5
 
@@ -15,6 +15,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 Vault="*res://scripts/vault.gd"
 AudioManager="*res://scripts/audio_manager.gd"
 CampaignState="*res://scripts/campaign_state.gd"
+Events="*res://src/core/events.gd"
 
 [display]
 
@@ -24,6 +25,22 @@ window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/vsync/vsync_mode=1
+
+[layer_names]
+
+3d_physics/layer_1="World"
+3d_physics/layer_2="Player"
+3d_physics/layer_3="Ally"
+3d_physics/layer_4="Enemy"
+3d_physics/layer_5="Hitbox"
+3d_physics/layer_6="Interact"
+3d_physics/layer_7="Projectile"
+3d_physics/layer_8="Trigger"
+
+[physics]
+
+common/physics_ticks_per_second=60
+common/physics_interpolation=true
 
 [rendering]
 

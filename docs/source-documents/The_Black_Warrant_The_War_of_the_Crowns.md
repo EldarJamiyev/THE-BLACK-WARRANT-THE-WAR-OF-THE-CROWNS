@@ -852,6 +852,9 @@ Lord Cedric Ravenshield — Captain-General and second-in-command of the Black B
 
 Ser Aldwin Crowe & Ser Kael Draven — Senior Field Marshal (Crowe) and Personal Champion / Assault Commander (Draven) of the Black Banner.
 
+Toğrul Garamov — Age 28; Eldar’s younger full brother and youngest child of Roderan and Elira; House Garamov’s personal household champion and Eldar’s personal protector. His directed loyalty to Eldar is 100/100. He is not a Black Banner member, officer, assault commander, challenger or independent guard commander. His chosen brotherhood with Kael Draven is neither blood nor adoption, and does not transfer Kael’s command or enroll Toğrul in the Banner.
+
+
 Dame Seraphine Ashford & Lord Lucien Veyne — Elite Cavalry Knight Commander (Ashford) and Chief Strategist / Diplomatic Adviser (Veyne).
 
 Master Odran Voss & Household Officers — Spymaster (Voss), Castellan Garran Holt, Lord Treasurer Ysabet Marlowe, Lord Quartermaster Harlan Wycliffe, Master Smith Hadrik Stonehand, Chief Surgeon Mistress Elowen.

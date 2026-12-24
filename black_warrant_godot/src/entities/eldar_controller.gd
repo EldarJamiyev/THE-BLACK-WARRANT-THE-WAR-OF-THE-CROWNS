@@ -1,0 +1,215 @@
+class_name EldarController
+extends CharacterBody3D
+## EldarController — Grounded 3rd-Person CharacterBody3D Controller for Blackthorne Keep (Rules #126-#150).
+## Accel/friction curves, 0.12s coyote, 0.15s jump buffer, smooth crouch + ShapeCast3D stand check, SpringArm3D, [E] interact.
+
+const MOVE_SPEED: float = 4.8
+const SPRINT_SPEED: float = 7.4
+const CROUCH_SPEED: float = 2.6
+const GROUND_ACCEL: float = 30.0
+const GROUND_FRICTION: float = 12.0
+const AIR_ACCEL_MULT: float = 0.22
+const JUMP_VEL: float = 5.4
+const GRAVITY: float = 15.0
+const COYOTE_MAX: float = 0.12
+const JUMP_BUFFER_MAX: float = 0.15
+const BASE_FOV: float = 50.0
+
+var rig: WeaponSocketRig
+var yaw_pivot: Node3D
+var pitch_pivot: Node3D
+var spring_arm: SpringArm3D
+var camera: Camera3D
+var col_shape: CollisionShape3D
+var stand_check: ShapeCast3D
+var inventory: InventoryResource
+
+var active_control: bool = false
+var is_crouching: bool = false
+var _coyote_timer: float = 0.0
+var _jump_buffer: float = 0.0
+var _was_on_floor: bool = true
+var _cam_dip: float = 0.0
+var _yaw: float = 0.0
+var _pitch: float = -0.22
+var _current_interactable: Node = null
+
+func _ready() -> void:
+	collision_layer = (1 << 1) # Layer 2: Player
+	collision_mask = 1         # Layer 1: World
+	floor_snap_length = 0.3
+	floor_max_angle = deg_to_rad(46.0)
+
+	col_shape = CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.36
+	cap.height = 1.85
+	col_shape.shape = cap
+	col_shape.position = Vector3(0.0, 0.925, 0.0)
+	add_child(col_shape)
+
+	# Overhead stand clearance check (Rule #132)
+	stand_check = ShapeCast3D.new()
+	var sc_shape := SphereShape3D.new()
+	sc_shape.radius = 0.32
+	stand_check.shape = sc_shape
+	stand_check.position = Vector3(0.0, 1.35, 0.0)
+	stand_check.target_position = Vector3(0.0, 0.65, 0.0)
+	stand_check.collision_mask = 1
+	add_child(stand_check)
+
+	# Real rigged Eldar Garamov with BoneAttachment3D weapon sockets
+	rig = WeaponSocketRig.new()
+	rig.name = "EldarKeepRig"
+	add_child(rig)
+	rig.setup_character("res://assets/models/characters/char_eldar_garamov.glb")
+
+	inventory = InventoryResource.new()
+	inventory.populate_eldar_armory()
+	equip_weapon_id(CampaignState.equipped_right_weapon)
+	equip_weapon_id(CampaignState.equipped_left_weapon)
+
+	# Nested YawPivot -> PitchPivot -> SpringArm3D -> Camera3D (Rules #41, #396)
+	yaw_pivot = Node3D.new()
+	yaw_pivot.name = "YawPivot"
+	yaw_pivot.position = Vector3(0.0, 1.62, 0.0)
+	add_child(yaw_pivot)
+
+	pitch_pivot = Node3D.new()
+	pitch_pivot.name = "PitchPivot"
+	yaw_pivot.add_child(pitch_pivot)
+
+	spring_arm = SpringArm3D.new()
+	spring_arm.spring_length = 4.2
+	spring_arm.margin = 0.2
+	spring_arm.collision_mask = 1
+	pitch_pivot.add_child(spring_arm)
+
+	camera = Camera3D.new()
+	camera.fov = BASE_FOV
+	camera.far = 260.0
+	spring_arm.add_child(camera)
+
+func equip_weapon_id(wid: String) -> void:
+	if wid.is_empty() or rig == null:
+		return
+	var wd: WeaponData = WeaponData.make_preset(wid)
+	rig.equip_weapon(wd)
+	if wd.socket_bone == &"weapon_socket_l":
+		CampaignState.equipped_left_weapon = wid
+	else:
+		CampaignState.equipped_right_weapon = wid
+
+func cycle_armory_weapon() -> String:
+	if inventory == null or inventory.slots.is_empty():
+		return ""
+	var right_ids: Array[String] = ["wpn_garamov_longsword", "wpn_black_banner_halberd", "wpn_heavy_crossbow"]
+	var cur_idx: int = right_ids.find(CampaignState.equipped_right_weapon)
+	var next_id: String = right_ids[(cur_idx + 1) % right_ids.size()]
+	equip_weapon_id(next_id)
+	AudioManager.play_sfx("sword-draw")
+	return WeaponData.make_preset(next_id).display_name
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not active_control:
+		return
+	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		_yaw -= event.relative.x * 0.0045
+		_pitch = clampf(_pitch - event.relative.y * 0.0035, -0.85, 0.45)
+	elif event.is_action_pressed(&"crouch"):
+		if GameSettings.toggle_crouch:
+			_try_set_crouch(not is_crouching)
+		else:
+			_try_set_crouch(true)
+	elif event.is_action_released(&"crouch") and not GameSettings.toggle_crouch:
+		_try_set_crouch(false)
+	elif event.is_action_pressed(&"inspect_weapon"):
+		if rig != null:
+			rig.play_anim(WeaponSocketRig.ANIM_ATTACK, true)
+			AudioManager.play_sfx("sword-draw")
+	elif event.is_action_pressed(&"interact"):
+		if _current_interactable != null and is_instance_valid(_current_interactable):
+			if _current_interactable.has_method("on_interact"):
+				_current_interactable.call("on_interact", self)
+
+func _try_set_crouch(want: bool) -> void:
+	if not want and stand_check != null and stand_check.is_colliding():
+		return
+	is_crouching = want
+
+func _physics_process(delta: float) -> void:
+	if not active_control:
+		return
+	# Apply camera pivot transforms smoothly
+	yaw_pivot.rotation.y = _yaw
+	pitch_pivot.rotation.x = _pitch
+	var target_eye_y: float = (1.12 if is_crouching else 1.62) - _cam_dip
+	yaw_pivot.position.y = lerpf(yaw_pivot.position.y, target_eye_y, 1.0 - exp(-12.0 * delta))
+	_cam_dip = lerpf(_cam_dip, 0.0, 1.0 - exp(-10.0 * delta))
+
+	# Coyote & Jump Input Buffer (Rules #128, #129)
+	if is_on_floor():
+		if not _was_on_floor and velocity.y < -3.0:
+			_cam_dip = clampf(absf(velocity.y) * 0.04, 0.0, 0.25) * GameSettings.camera_shake_scale
+		_coyote_timer = COYOTE_MAX
+	else:
+		_coyote_timer = maxf(0.0, _coyote_timer - delta)
+		velocity.y -= GRAVITY * delta
+	_was_on_floor = is_on_floor()
+
+	if Input.is_action_just_pressed(&"jump"):
+		_jump_buffer = JUMP_BUFFER_MAX
+	else:
+		_jump_buffer = maxf(0.0, _jump_buffer - delta)
+
+	if _jump_buffer > 0.0 and _coyote_timer > 0.0:
+		velocity.y = JUMP_VEL
+		_jump_buffer = 0.0
+		_coyote_timer = 0.0
+
+	# Directional input relative to YawPivot
+	var inp: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
+	var wish_dir: Vector3 = (Basis(Vector3.UP, _yaw) * Vector3(inp.x, 0.0, inp.y)).normalized()
+	var sprinting: bool = Input.is_action_pressed(&"sprint") and not is_crouching and wish_dir.length() > 0.1
+	var max_spd: float = CROUCH_SPEED if is_crouching else (SPRINT_SPEED if sprinting else MOVE_SPEED)
+
+	var horiz := Vector3(velocity.x, 0.0, velocity.z)
+	if wish_dir.length() > 0.01:
+		var accel: float = GROUND_ACCEL if is_on_floor() else (GROUND_ACCEL * AIR_ACCEL_MULT)
+		horiz = horiz.move_toward(wish_dir * max_spd, accel * delta)
+		var target_b: Basis = Basis.looking_at(wish_dir, Vector3.UP)
+		rig.basis = rig.basis.slerp(target_b, 1.0 - exp(-12.0 * delta))
+		rig.play_anim(WeaponSocketRig.ANIM_RUN if sprinting else WeaponSocketRig.ANIM_WALK)
+	else:
+		if is_on_floor():
+			horiz = horiz.move_toward(Vector3.ZERO, GROUND_FRICTION * delta)
+		rig.play_anim(WeaponSocketRig.ANIM_IDLE)
+
+	velocity.x = horiz.x
+	velocity.z = horiz.z
+	move_and_slide()
+
+	# Smooth sprint FOV kick (Rule #137)
+	var target_fov: float = BASE_FOV + (6.0 if sprinting else 0.0)
+	camera.fov = lerpf(camera.fov, target_fov, 1.0 - exp(-8.0 * delta))
+
+	_update_interaction_ray()
+
+func _update_interaction_ray() -> void:
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var origin: Vector3 = global_position + Vector3(0.0, 1.25, 0.0)
+	var fwd: Vector3 = -rig.global_transform.basis.z.normalized()
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + fwd * 3.2, 1 << 5) # Layer 6: Interact
+	query.exclude = [get_rid()]
+	var hit: Dictionary = space.intersect_ray(query)
+	if not hit.is_empty():
+		var col_obj: Object = hit.get("collider")
+		if col_obj is Node and (col_obj as Node).has_method("get_interact_label"):
+			_current_interactable = col_obj as Node
+			var lbl: String = str(_current_interactable.call("get_interact_label"))
+			var key_hint: String = "[X]" if Events.using_gamepad else "[E]"
+			Events.interact_prompt_changed.emit("%s %s" % [key_hint, lbl], true)
+			return
+	if _current_interactable != null:
+		_current_interactable = null
+		Events.interact_prompt_changed.emit("", false)
