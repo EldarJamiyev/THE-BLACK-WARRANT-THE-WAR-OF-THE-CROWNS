@@ -282,6 +282,8 @@ const HISTORY_XLII_IDS = new Set([
 const HISTORY_XLII_DOCUMENT = 'manuscript/character-development/expanded-journeys/42-the-people-beneath-the-seal.md';
 const HISTORY_XLIII_IDS = new Set(['rovan_iii','darius_varkhan']);
 const HISTORY_XLIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/43-the-crown-and-the-measure.md';
+const HISTORY_XLIV_IDS = new Set(["arslan_temur","yseld_avarenne","talia_ordel","ysra_hald","maelin_thornhart","aurelian_ix","cedric_ashbourne","valric_thornwall","elsbeth_goldmere","othmar_veyrmark","oswin_ironholt","lysa_quill","edric_aldricson","hadran_keld","seraphine_varkhan","nadir_varkhan","zahra_khalid","aldric_iii"]);
+const HISTORY_XLIV_DOCUMENT = 'manuscript/character-development/expanded-journeys/44-the-prices-without-a-master.md';
 const POWER_FIGURE_STORY_GUIDANCE = Object.freeze({
   arslan_temur: 'Volume XLII is author-only. Preserve clan autonomy, seasonal water access, Tumar Bek rivalry and the prohibition on permanent stone borders; no unverified cistern volume or alliance.',
   yseld_avarenne: 'Volume XLII is author-only. Keep engineering inspection, toll jurisdiction, Pass Council authority, Grey Pass history and House Garamov mountain jurisdiction distinct; a drawing is not an open road.',
@@ -306,7 +308,28 @@ const SOVEREIGN_MEASURE_STORY_GUIDANCE = Object.freeze({
   darius_varkhan: 'Volume XLIII is author-only. Keep a cracked bell separate from a sabotage finding, seasonal absence separate from census evasion, and bridge construction separate from mortar cure and accepted load. The frontier assay docket is incomplete and does not give Darius knowledge of Rimegard or authority over its markets.'
 });
 
+const VOLUME_XLIV_STORY_GUIDANCE = Object.freeze({
+  "arslan_temur": "Volume XLIV is author-only. Keep gross salt weight separate from net usable supply; preserve seasonal clan consent and do not create a permanent allocation.",
+  "yseld_avarenne": "Volume XLIV is author-only. A frost-shifted boundary marker is not a territorial transfer; preserve both surveys, witnesses, Pass Council authority and Garamov jurisdiction.",
+  "talia_ordel": "Volume XLIV is author-only. A gate repair estimate is not an accepted mechanism or a reopened lock; do not change river allocation, trade flow or authority.",
+  "ysra_hald": "Volume XLIV is author-only. Beacon oil and wick condition are separate from signal status; no new fleet readiness, signal code or maritime authority is created.",
+  "maelin_thornhart": "Volume XLIV is author-only. A fallen tree does not settle forest ownership or customary rights; preserve finite woodland and household needs.",
+  "aurelian_ix": "Volume XLIV is author-only. Bell casting is a material craft matter, not supernatural proof or Electoral endorsement.",
+  "cedric_ashbourne": "Volume XLIV is author-only. Wardship is not ownership; preserve the heir, tenants, estate records and existing court authority without deciding a House mandate.",
+  "valric_thornwall": "Volume XLIV is author-only. Pannage depends on actual mast and woodland condition; do not convert a seasonal restriction into permanent customary law.",
+  "elsbeth_goldmere": "Volume XLIV is author-only. Coin wear, clipping, assay and face value remain distinct; do not create a monetary standard or treat market practice as proof of fraud.",
+  "othmar_veyrmark": "Volume XLIV is author-only. Wool weight, moisture, grease and grade are distinct; do not rewrite contracts or change Veyrmark tariff authority.",
+  "oswin_ironholt": "Volume XLIV is author-only. A measured pattern is not a certified cast or guaranteed industrial output; preserve foundry skill, material and labour limits.",
+  "lysa_quill": "Volume XLIV is author-only. A court deadline, market calendar and filing date remain distinct; do not create a city-wide reform or presume deliberate obstruction.",
+  "edric_aldricson": "Volume XLIV is author-only. A gift is not an appointment, audience or political promise; preserve Edric's independent judgement and the unresolved succession.",
+  "hadran_keld": "Volume XLIV is author-only. Signal standardization is not military readiness or a march order; preserve established force totals and command boundaries.",
+  "seraphine_varkhan": "Volume XLIV is author-only. A defective textile does not prove a conspiracy or appointment scheme; preserve court protocol and the supplier's right to evidence.",
+  "nadir_varkhan": "Volume XLIV is author-only. Labour dues are not costless payment; do not grant Nadir treasury or military command or create automatic fiscal savings.",
+  "zahra_khalid": "Volume XLIV is author-only. A risk estimate is not verified route capacity, collateral receipt, safe-conduct or treaty enforcement.",
+  "aldric_iii": "Volume XLIV is historical and author-only. The relay-horse vignette belongs within the Machinery of the Crown phase; Aldric remains deceased at Campaign Day 1 with no posthumous agency."
+});
 const HISTORY_ROUTES = [
+  [HISTORY_XLIV_IDS, HISTORY_XLIV_DOCUMENT],
   [HISTORY_XXIII_IDS, HISTORY_XXIII_DOCUMENT],
   [HISTORY_XXIV_IDS, HISTORY_XXIV_DOCUMENT],
   [HISTORY_XXV_IDS, HISTORY_XXV_DOCUMENT],
@@ -334,7 +357,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     ...HISTORY_ROUTES.filter(([ids]) => ids.has(characterId)).map(([, document]) => document),
     ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
   ];
-  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XL_PEAK_SIX_DOCUMENT && document !== HISTORY_XL_SOVEREIGN_DOCUMENT && document !== HISTORY_XLI_DOCUMENT && document !== HISTORY_XLII_DOCUMENT && document !== HISTORY_XLIII_DOCUMENT).at(-1) || null;
+  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XL_PEAK_SIX_DOCUMENT && document !== HISTORY_XL_SOVEREIGN_DOCUMENT && document !== HISTORY_XLI_DOCUMENT && document !== HISTORY_XLII_DOCUMENT && document !== HISTORY_XLIII_DOCUMENT && document !== HISTORY_XLIV_DOCUMENT).at(-1) || null;
   return [characterId, Object.freeze({
     characterId,
     document: characterId === 'edran_thalen' ? 'docs/BLACKTHORNE_ACADEMY_CANON.md' : FILES[volume],
@@ -353,6 +376,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XLI_IDS.has(characterId) ? [HISTORY_XLI_DOCUMENT] : []),
       ...(HISTORY_XLII_IDS.has(characterId) ? [HISTORY_XLII_DOCUMENT] : []),
       ...(HISTORY_XLIII_IDS.has(characterId) ? [HISTORY_XLIII_DOCUMENT] : []),
+      ...(HISTORY_XLIV_IDS.has(characterId) ? [HISTORY_XLIV_DOCUMENT] : []),
       ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
@@ -372,7 +396,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     supplementalHistoryDocuments,
     supplementalHistoryDocument,
     dossierSummary,
-    runtimeGuidance: [runtimeGuidance, POWER_FIGURE_STORY_GUIDANCE[characterId], SOVEREIGN_MEASURE_STORY_GUIDANCE[characterId]].filter(Boolean).join(' ')
+    runtimeGuidance: [runtimeGuidance, POWER_FIGURE_STORY_GUIDANCE[characterId], SOVEREIGN_MEASURE_STORY_GUIDANCE[characterId], VOLUME_XLIV_STORY_GUIDANCE[characterId]].filter(Boolean).join(' ')
   })];
 })));
 
