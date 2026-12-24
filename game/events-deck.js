@@ -149,6 +149,20 @@ const STORY_FLAG_LABELS = {
   flag_authored_lumenhold_sanctuary_and_winter_almonry_s2_balance: 'Lumenhold sanctuary and winter almonry · Stage 2 · bounded compromise',
   flag_authored_lumenhold_sanctuary_and_winter_almonry_s2_force: 'Lumenhold sanctuary and winter almonry · Stage 2 · coercive shortcut',
   flag_authored_lumenhold_sanctuary_and_winter_almonry_complete: 'Lumenhold sanctuary and winter almonry · completed branch record',
+  flag_authored_garam_winter_watch_and_provisioning_s1_charter: 'Garam winter watch and provisioning · Stage 1 · full mandate',
+  flag_authored_garam_winter_watch_and_provisioning_s1_balance: 'Garam winter watch and provisioning · Stage 1 · bounded compromise',
+  flag_authored_garam_winter_watch_and_provisioning_s1_force: 'Garam winter watch and provisioning · Stage 1 · coercive shortcut',
+  flag_authored_garam_winter_watch_and_provisioning_s2_charter: 'Garam winter watch and provisioning · Stage 2 · full mandate',
+  flag_authored_garam_winter_watch_and_provisioning_s2_balance: 'Garam winter watch and provisioning · Stage 2 · bounded compromise',
+  flag_authored_garam_winter_watch_and_provisioning_s2_force: 'Garam winter watch and provisioning · Stage 2 · coercive shortcut',
+  flag_authored_garam_winter_watch_and_provisioning_complete: 'Garam winter watch and provisioning · completed branch record',
+  flag_authored_ashen_provincial_receipts_and_road_repair_s1_charter: 'Ashen provincial receipts and road repair · Stage 1 · full mandate',
+  flag_authored_ashen_provincial_receipts_and_road_repair_s1_balance: 'Ashen provincial receipts and road repair · Stage 1 · bounded compromise',
+  flag_authored_ashen_provincial_receipts_and_road_repair_s1_force: 'Ashen provincial receipts and road repair · Stage 1 · coercive shortcut',
+  flag_authored_ashen_provincial_receipts_and_road_repair_s2_charter: 'Ashen provincial receipts and road repair · Stage 2 · full mandate',
+  flag_authored_ashen_provincial_receipts_and_road_repair_s2_balance: 'Ashen provincial receipts and road repair · Stage 2 · bounded compromise',
+  flag_authored_ashen_provincial_receipts_and_road_repair_s2_force: 'Ashen provincial receipts and road repair · Stage 2 · coercive shortcut',
+  flag_authored_ashen_provincial_receipts_and_road_repair_complete: 'Ashen provincial receipts and road repair · completed branch record',
 };
 
 function fmtSigned(n, unit = '') {
