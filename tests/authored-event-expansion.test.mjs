@@ -74,7 +74,7 @@ test('every authored event has three meaningful options and real NPC consequence
 test('every authored arc has three ordered stages with branch-specific prerequisites', () => {
   assert.equal(AUTHORED_STORY_ARCS.length, 119);
   assert.equal(STORY_ARC_CHAINS.length, 124);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 117);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 124);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -293,7 +293,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 760 authored events provide deterministic consequence profiles or explicitly record-only story outcomes', () => {
+test('all 781 authored events provide deterministic consequence profiles or explicitly record-only story outcomes', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
