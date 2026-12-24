@@ -772,9 +772,10 @@ for (const canonFile of fs.readdirSync("game").filter(f => f.endsWith("-canon.js
     fail(`Orphaned canon module detected (0 runtime imports in game/*.js): game/${canonFile}`);
   }
 }
-const bookSourceMd = read("docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md");
-if (!bookSourceMd.includes("Toğrul Garamov")) {
-  fail("docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md must preserve Toğrul Garamov canon entry.");
+const bindingTogrulCanon = read("ELDAR_GARAMOV_CANON.md");
+const runtimeTogrulCanon = read("game/togrul-garamov-canon.js");
+if (!bindingTogrulCanon.includes("## Toğrul Garamov — binding family and character canon") || !runtimeTogrulCanon.includes("Toğrul Garamov — The Black Thorn")) {
+  fail("ELDAR_GARAMOV_CANON.md and game/togrul-garamov-canon.js must preserve Toğrul Garamov binding canon entry.");
 }
 // Authoritative Blackthorne Academy positive canon guard (Master Edran Thalen, 7 Measures, 91+ floor across 12 skills)
 if (!fs.existsSync("docs/BLACKTHORNE_ACADEMY_CANON.md") || !fs.existsSync("game/blackthorne-academy.js")) {

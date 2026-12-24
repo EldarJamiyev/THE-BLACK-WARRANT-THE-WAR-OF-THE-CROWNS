@@ -272,6 +272,34 @@ const HISTORY_XLI_IDS = new Set([
   'torvan_keld','hadran_keld','rovan_iii','zahra_khalid','nadir_varkhan','darius_varkhan'
 ]);
 const HISTORY_XLI_DOCUMENT = 'manuscript/character-development/expanded-journeys/41-the-roads-must-answer.md';
+
+const HISTORY_XLII_IDS = new Set([
+  'arslan_temur','yseld_avarenne','talia_ordel','ysra_hald','maelin_thornhart',
+  'aurelian_ix','cedric_ashbourne','valric_thornwall','elsbeth_goldmere',
+  'othmar_veyrmark','oswin_ironholt','lysa_quill','edric_aldricson',
+  'hadran_keld','seraphine_varkhan','nadir_varkhan','zahra_khalid'
+]);
+const HISTORY_XLII_DOCUMENT = 'manuscript/character-development/expanded-journeys/42-the-people-beneath-the-seal.md';
+const POWER_FIGURE_STORY_GUIDANCE = Object.freeze({
+  arslan_temur: 'Volume XLII is author-only. Preserve clan autonomy, seasonal water access, Tumar Bek rivalry and the prohibition on permanent stone borders; no unverified cistern volume or alliance.',
+  yseld_avarenne: 'Volume XLII is author-only. Keep engineering inspection, toll jurisdiction, Pass Council authority, Grey Pass history and House Garamov mountain jurisdiction distinct; a drawing is not an open road.',
+  talia_ordel: 'Volume XLII is author-only. Keep gauge, manifest, received cargo and accepted receipt distinct; preserve Cassander Ordel as an independent adviser and the existential-war-only Crown Sluice boundary.',
+  ysra_hald: 'Volume XLII is author-only. A fleet register is not seaworthiness; keep Kraken’s Reach sovereignty, Articles of Sea, pilot uncertainty and Eira Hald’s established relationship boundaries.',
+  maelin_thornhart: 'Volume XLII is author-only. Guest Right has finite beds, fuel, food and staff; no supernatural forest event or automatic innocence, guilt or sanctuary outcome.',
+  aurelian_ix: 'Volume XLII is author-only. Keep sanctuary capacity, Church authority and political recognition separate; no supernatural proof or automatic endorsement.',
+  cedric_ashbourne: 'Volume XLII is author-only. Require an actual Western Houses mandate before shields or commitments; never confuse Cedric Ashbourne with Cedric Ravenshield.',
+  valric_thornwall: 'Volume XLII is author-only. Separate road condition, inspection, repair duty, patrol availability and village mandate; no sabotage finding from a damaged road.',
+  elsbeth_goldmere: 'Volume XLII is author-only. Separate stock, commitments, forecast, dispatch, receipt and household access; never exchange grain for an Elector vote.',
+  othmar_veyrmark: 'Volume XLII is author-only. Neutrality requires named duties, credible enforcement and remedy; collateral solvency does not prove military compliance.',
+  oswin_ironholt: 'Volume XLII is author-only. Separate received fuel, safe furnace hours, skilled labour, inspected output and accepted delivery; no production by decree.',
+  lysa_quill: 'Volume XLII is author-only. Preserve the original petition, dissenting mandates and charter jurisdiction; Nera’s private recollection is not public consent.',
+  edric_aldricson: 'Volume XLII is author-only. Keep the Last Testament unauthenticated until evidence establishes otherwise; preserve Edric’s independent judgement and leave succession outcomes unresolved.',
+  hadran_keld: 'Volume XLII is author-only. Preserve the 29,000 established army total as a total, not readiness; distinguish route, food, medical, animal and dated availability. No new units or unauthorized mobilization.',
+  seraphine_varkhan: 'Volume XLII is author-only. Patronage is not appointment or command; do not invent secret alliances, marriage outcomes, universal court control or Black Banner authority.',
+  nadir_varkhan: 'Volume XLII is author-only. Keep fiscal restraint distinct from virtue and quantify displaced labour and service; do not grant treasury or military command or decide succession.',
+  zahra_khalid: 'Volume XLII is author-only. Separate assay, custody, receipt, collateral, enforcement and treaty remedy; a draft creates no alliance or passage right.'
+});
+
 const HISTORY_ROUTES = [
   [HISTORY_XXIII_IDS, HISTORY_XXIII_DOCUMENT],
   [HISTORY_XXIV_IDS, HISTORY_XXIV_DOCUMENT],
@@ -290,7 +318,8 @@ const HISTORY_ROUTES = [
   [HISTORY_XXXVIII_IDS, HISTORY_XXXVIII_DOCUMENT],
   [HISTORY_XL_PEAK_SIX_IDS, HISTORY_XL_PEAK_SIX_DOCUMENT],
   [HISTORY_XL_SOVEREIGN_IDS, HISTORY_XL_SOVEREIGN_DOCUMENT],
-  [HISTORY_XLI_IDS, HISTORY_XLI_DOCUMENT]
+  [HISTORY_XLI_IDS, HISTORY_XLI_DOCUMENT],
+  [HISTORY_XLII_IDS, HISTORY_XLII_DOCUMENT]
 ];
 const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([characterId, row]) => {
   const [volume, dossierSummary, runtimeGuidance] = row;
@@ -298,7 +327,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     ...HISTORY_ROUTES.filter(([ids]) => ids.has(characterId)).map(([, document]) => document),
     ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
   ];
-  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XL_PEAK_SIX_DOCUMENT && document !== HISTORY_XL_SOVEREIGN_DOCUMENT && document !== HISTORY_XLI_DOCUMENT).at(-1) || null;
+  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XL_PEAK_SIX_DOCUMENT && document !== HISTORY_XL_SOVEREIGN_DOCUMENT && document !== HISTORY_XLI_DOCUMENT && document !== HISTORY_XLII_DOCUMENT).at(-1) || null;
   return [characterId, Object.freeze({
     characterId,
     document: characterId === 'edran_thalen' ? 'docs/BLACKTHORNE_ACADEMY_CANON.md' : FILES[volume],
@@ -315,6 +344,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XL_PEAK_SIX_IDS.has(characterId) ? [HISTORY_XL_PEAK_SIX_DOCUMENT] : []),
       ...(HISTORY_XL_SOVEREIGN_IDS.has(characterId) ? [HISTORY_XL_SOVEREIGN_DOCUMENT] : []),
       ...(HISTORY_XLI_IDS.has(characterId) ? [HISTORY_XLI_DOCUMENT] : []),
+      ...(HISTORY_XLII_IDS.has(characterId) ? [HISTORY_XLII_DOCUMENT] : []),
       ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
@@ -334,7 +364,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     supplementalHistoryDocuments,
     supplementalHistoryDocument,
     dossierSummary,
-    runtimeGuidance
+    runtimeGuidance: [runtimeGuidance, POWER_FIGURE_STORY_GUIDANCE[characterId]].filter(Boolean).join(' ')
   })];
 })));
 

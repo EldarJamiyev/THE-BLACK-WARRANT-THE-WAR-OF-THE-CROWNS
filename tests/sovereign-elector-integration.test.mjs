@@ -138,3 +138,51 @@ test('the bounded decision ledger retains unique IDs after its 80-record history
   assert.equal(new Set(ledger.history.map(item => item.id)).size, 80);
   assert.equal(ledger.streams.sovereigns[counter], 85);
 });
+
+
+test('Volume XLII routes all seventeen underwritten power figures through existing dossiers as author-only history', () => {
+  const document = 'manuscript/character-development/expanded-journeys/42-the-people-beneath-the-seal.md';
+  const ids = [
+    'arslan_temur','yseld_avarenne','talia_ordel','ysra_hald','maelin_thornhart',
+    'aurelian_ix','cedric_ashbourne','valric_thornwall','elsbeth_goldmere',
+    'othmar_veyrmark','oswin_ironholt','lysa_quill','edric_aldricson',
+    'hadran_keld','seraphine_varkhan','nadir_varkhan','zahra_khalid'
+  ];
+  for (const id of ids) {
+    const journey = getExpandedCharacterJourney(id);
+    assert.ok(journey, 'missing existing journey for ' + id);
+    assert.ok(journey.supplementalHistoryDocuments.includes(document), 'missing Volume XLII history route for ' + id);
+    assert.ok(journey.supplementalStoryCycleDocuments.includes(document), 'missing Volume XLII story route for ' + id);
+    assert.match(journey.runtimeGuidance, /Volume XLII is author-only/);
+    assert.equal(journey.biographicalManuscriptDocument, null, 'supplementary cycle must not masquerade as a completed biography: ' + id);
+  }
+});
+
+test('the five additional power-figure branches persist without changing Elector votes or force totals', () => {
+  const arcs = [
+    ['edric_aldricson_the_name_beneath_the_claim','edric_aldricson'],
+    ['hadran_keld_the_winter_population','hadran_keld'],
+    ['seraphine_varkhan_the_second_court','seraphine_varkhan'],
+    ['nadir_varkhan_the_human_column','nadir_varkhan'],
+    ['zahra_khalid_the_treaty_that_holds','zahra_khalid']
+  ];
+  for (const [arcId, characterId] of arcs) {
+    const sim = new GameSimulation({ seed: 20261224 });
+    sim.state.meta.paused = true;
+    const votesBefore = (sim.state.politics.electors || []).map(item => ({ id:item.id, leaning:item.leaning, eldarSupport:item.eldarSupport }));
+    const forcesBefore = JSON.stringify(sim.state.logistics?.domainForces || {});
+    const first = AUTHORED_EVENT_EXPANSION.find(event => event.chainId === arcId && event.stage === 1);
+    assert.ok(first, 'missing first stage: ' + arcId);
+    sim.state.politics.activeDilemma = first;
+    sim.state.politics.resolvedEventIds = (sim.state.politics.resolvedEventIds || []).filter(id => id !== first.id);
+    const selected = first.choices[1];
+    const result = sim.enqueueCommand({ type:'RESOLVE_DILEMMA', eventId:first.id, choiceId:selected.id });
+    assert.equal(result.ok, true, arcId);
+    assert.equal(sim.state.politics.storyFlags[selected.setsFlag], true, arcId + ' selected branch flag');
+    assert.deepEqual((sim.state.politics.electors || []).map(item => ({ id:item.id, leaning:item.leaning, eldarSupport:item.eldarSupport })), votesBefore, arcId + ' must not change votes');
+    assert.equal(JSON.stringify(sim.state.logistics?.domainForces || {}), forcesBefore, arcId + ' must not create or alter forces');
+    const restored = expandSnapshotObject(JSON.parse(JSON.stringify(compactSnapshotObject(sim.state))));
+    assert.equal(restored.politics.storyFlags[selected.setsFlag], true, arcId + ' branch flag survives save/load');
+    assert.deepEqual(restored.npcMemories?.[characterId], sim.state.npcMemories?.[characterId], arcId + ' participant memory survives save/load');
+  }
+});
