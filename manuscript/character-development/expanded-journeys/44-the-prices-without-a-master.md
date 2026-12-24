@@ -20,6 +20,8 @@ A material total is not a usable resource merely because it is written down. A l
 
 ### 1. Great Khan Arslan Temur — The Salt of Winter
 
+**Character ID:** `arslan_temur`
+
 The storekeeper broke the first cake of salt with the back of a knife. Its outer crust gave way; the centre held dampness and the smell of old cloth. The receiving tally was neat. It recorded sacks, gross weights and the merchant's mark. It did not tell Arslan how much dry salt could be used before the cold worsened.
 
 Tumar Bek would not let the remount animals wait while a second weighing was arranged. A weak horse lost in winter was not replaced by a line in a ledger. A household elder had another reason: salt preserved meat and protected stores that would otherwise be lost. The caravan master said the cargo had been weighed at departure and that damp might have entered after arrival. None of the accounts disproved the others.
@@ -37,6 +39,8 @@ No choice made another sack dry. The next caravan would remember whether the Kha
 
 ### 2. Empress Yseld Avarenne — The Stones That Moved
 
+**Character ID:** `yseld_avarenne`
+
 The two surveyors laid their chains against the same boundary stone. Their measurements differed by the length of a man's hand. Snowmelt had lifted one side of the marker; the ground beneath it was dark and soft, with a narrow seam where frost had opened the earth.
 
 Yseld did not ask which map was older until she knew which instrument had been used. One surveyor had copied the old bearing. The other had measured from a second point and recorded the angle. The local steward could name the families who had planted the fields on either side, but could not tell her where the original stone had stood before the last severe winter.
@@ -53,6 +57,8 @@ The stone remained where frost had pushed it. The map gained a question that cou
 **Ripple:** Physical marker → survey reliability → rent and maintenance claims → local adjudication → jurisdictional trust.
 
 ### 3. Empress Talia Ordel — The Weight of the Gate
+
+**Character ID:** `talia_ordel`
 
 The counterweight hung below the chalk mark. Hesper Vane placed one hand against the release housing and refused to pull the chain. The gate might rise. He could not promise that it would stop where the lock keeper expected.
 
@@ -73,6 +79,8 @@ The chain remained slack. A river gate was a machine, not a promise.
 
 ### 4. Sea-Empress Ysra Hald — The Last Lamp on the Headland
 
+**Character ID:** `ysra_hald`
+
 The keeper trimmed the wick and poured the final measure of clean oil into the lamp. Astrid Kelp-Eye read the station's note twice. The remaining oil would burn through the night. It would not carry the beacon through the next scheduled interval without a lower flame or fresh supply.
 
 The Admiralty wanted the published signal schedule maintained. A merchant captain had arranged passage by it. The keeper wanted to reduce the burn and preserve a reserve in case weather closed the route for several days. Astrid said a dim signal could be mistaken for a different condition. The keeper replied that a full flame with poor oil could smoke, gutter or fail before dawn.
@@ -89,6 +97,8 @@ The captain could be warned through the existing channel; the keeper could state
 **Ripple:** Usable lamp oil → signal reliability → sailing decisions → harbour flow → maritime confidence.
 
 ### 5. Empress Maelin Thornhart — The Tree Nobody Owned
+
+**Character ID:** `maelin_thornhart`
 
 The storm-felled oak lay across a clearing. Its roots had lifted a section of the path, and rain had packed dark soil into the exposed trunk. The forester had marked it for inspection. A village woodcutter had tied a strip of cloth around the lower branches. The estate steward had placed a small seal on the path-side stump.
 
@@ -111,6 +121,8 @@ A storm had left one tree on the ground. It had not given the Crown a new forest
 
 ### 6. Pontiff-King Aurelian IX — The Bell That Could Not Be Recast
 
+**Character ID:** `aurelian_ix`
+
 The bell gave a flat note and split along the shoulder. The founder laid the broken fragment on the bench; the sanctuary steward placed the old service schedule beside it. Aurelian saw that the debate had already become a question of memory. Some wanted the cracked bell preserved because it had rung for generations. Others wanted a new casting because the sanctuary needed a dependable signal for ordinary services and funerals.
 
 The founder explained that the bronze could be melted and recast, but the result was not guaranteed. The alloy, mould, fuel and cooling all mattered. The old bell might be a source of metal, but not every fragment would be suitable for the new pour. Recasting would also remove the object that the community wanted preserved. The steward said a ceremonial substitute would not serve the same daily purpose.
@@ -125,6 +137,8 @@ The Church's recognition of a ruler remained a separate constitutional matter. A
 **Ripple:** Bronze and craft → bell availability → daily worship and civic routine → institutional trust.
 
 ### 7. Lord Paramount Cedric Ashbourne — The Child Who Inherited the Fields
+
+**Character ID:** `cedric_ashbourne`
 
 Two sets of keys arrived at the estate gate. One steward said the western household had appointed him guardian. The other said the appointment had not been accepted by the family whose lands he was meant to administer. The tenants had stopped paying rent because neither man could show complete authority for collecting it.
 
@@ -143,6 +157,8 @@ The keys did not prove the right to hold them. The estate still needed repairs, 
 
 ### 8. Marquess Valric Thornwall — The Last Acorn
 
+**Character ID:** `valric_thornwall`
+
 The swineherd broke an acorn between two fingers. The shell was sound; the kernel had shrivelled. Along the woodland edge, pigs nosed through bare leaves where the autumn mast should have been thick.
 
 The village claimed its customary pannage rights. The forester asked for a restriction until the remaining mast could be assessed. A landlord wanted the customary fee collected as usual. Valric knew that a poor crop made every right harder to exercise. The village could pay the fee and still be left with animals that had nothing to eat.
@@ -159,6 +175,8 @@ A measured limit might still fall hardest on the poorest family. A suspension mi
 **Ripple:** Acorn yield → grazing access → livestock condition → household income → next-season woodland use.
 
 ### 9. Countess Elsbeth Goldmere — The Coin That Passed at the Gate
+
+**Character ID:** `elsbeth_goldmere`
 
 The merchant poured a handful of silver onto the counting table. The coins passed across the town gate at their declared value, but the receiving scale showed that several were light. The mint clerk said ordinary wear explained the difference. A buyer said his suppliers no longer accepted them without weighing each piece.
 
@@ -177,6 +195,8 @@ The purse on the table was not a political vote. It was a collection of payments
 
 ### 10. Grand Duke Othmar — The Wool Weighed Twice
 
+**Character ID:** `othmar_veyrmark`
+
 The bale was heavy because the fleece was damp. Othmar's steward placed the contract beside the scale ticket. The buyer spread the wool on the table and showed where water and grease had changed the measured weight. The estate said payment was due by the contract's stated measure. The buyer said the measure counted material that could not be sold as usable fleece.
 
 Albrecht Silvermint was asked to examine the scale, not to certify the quality of the wool. He could establish whether the weight was repeatable. He could not decide what the parties had meant by the word "weight" when the contract was written. A merchant proposed a deduction. The estate steward said the deduction had not been agreed.
@@ -191,6 +211,8 @@ The wool would still need drying and grading. The shepherds' work had already be
 **Ripple:** Fleece condition → valuation → estate receipts and buyer costs → seasonal credit → trade confidence.
 
 ### 11. Lord Oswin Ironholt — The Pattern That Belonged to the Apprentice
+
+**Character ID:** `oswin_ironholt`
 
 The apprentice placed the wooden casting pattern on the bench. The measurements matched the drawing. The master pattern-maker refused to sign the acceptance slip because the grain ran across the narrowest section. Oswin turned the pattern under the workshop light. He could see the cut. He could not tell from sight whether the mould would hold its shape through the pour.
 
@@ -208,6 +230,8 @@ The Lord of Ironvale had built his standing on output. He would have to accept t
 **Ripple:** Pattern approval → casting risk → accepted production → contract reliability → apprenticeship and future capacity.
 
 ### 12. Magister Lysa Quill — The Day the Court Closed
+
+**Character ID:** `lysa_quill`
 
 Two calendars lay beside the summons. The clerk had counted the deadline according to the court's rule. The merchant had counted it according to the market calendar, when the gates and weighing rooms were open. The difference was one day. The filing had arrived after the court's deadline and before the merchant believed it had begun.
 
@@ -230,6 +254,8 @@ She did not call it reform. The first figure in the docket was still the date th
 
 ### 13. Prince Edric Aldricson — The Horse He Could Not Accept
 
+**Character ID:** `edric_aldricson`
+
 The horse was led into the stable before the donor's letter had been opened. It was finely bred, clean of obvious injury and fitted with new tack. The groom asked where it should stand. The stablemaster said there was no empty stall that did not already belong to an animal with a current duty.
 
 Edric read the letter. The horse was called a private gift. The donor's household had also asked for a place at the next court audience. His adviser said acceptance would be read as courtesy. Another said refusal would appear to punish a family that had offered something valuable without asking for an office. The stablemaster did not argue politics. He wanted to know who would pay for feed, grooms, shoeing and care.
@@ -244,6 +270,8 @@ The groom held the reins while the Prince considered. The animal was not a contr
 **Ripple:** Gift decision → care and expense → court interpretation → patronage expectations → Edric's independent standing.
 
 ### 14. Grand Constable Hadran Keld — The Signal from the Wrong Ridge
+
+**Character ID:** `hadran_keld`
 
 The flag rose on the far ridge. One officer halted his file. Another began to move. The exercise was stopped before either reached the next marker. The signal had been understood in two different ways because the cloth was partly hidden by the angle of the slope.
 
@@ -262,6 +290,8 @@ He did not need an enemy to explain the problem. The two flags had been made of 
 
 ### 15. Empress Seraphine Varkhan — The Colour That Ran in the Rain
 
+**Character ID:** `seraphine_varkhan`
+
 Rain reached the ceremonial cloth before the procession began. A red line bled from the sleeve and stained the white cuff beneath it. Seraphine saw the mark before the chamberlain turned the garment toward the window.
 
 The cloth had been ordered for a ceremony associated with mourning and public standing. The merchant's invoice named the dye and the length. It said nothing about whether the colour would hold in wet weather. The chamberlain wanted the garments worn because the court had already announced the occasion. A senior attendant wanted them changed because the people required to wear them should not be made to carry a supplier's mistake.
@@ -279,6 +309,8 @@ The Empress knew that clothing could declare rank. She also knew that a person m
 
 ### 16. Prince Nadir Varkhan — The Tax Paid in Hands
 
+**Character ID:** `nadir_varkhan`
+
 The treasury marked the household as paid. At the village boundary, the same household was still carrying tools toward the road crew. Its obligation had been settled in labour, not coin.
 
 Nadir asked how many days each adult had worked and which days had been taken from the household's own fields. The district clerk had converted the labour into a monetary value. The schedule showed a reduced treasury cost. It did not show the harvest work left undone, the repair delayed at home, or the wages the household might otherwise have earned.
@@ -295,6 +327,8 @@ The Prince knew his father's treasury could not operate on sympathy alone. He al
 **Ripple:** Labour obligation → household time → private production → future capacity to pay → treasury credibility.
 
 ### 17. Vizier Zahra al-Khalid — The Price of an Unseen Journey
+
+**Character ID:** `zahra_khalid`
 
 The merchant's map showed a clean line between two markets. The route notes were older. A bridge inspection was missing, the condition of one ferry had not been confirmed and the promised safe-conduct named no official who would enforce it if the convoy were stopped.
 
@@ -314,6 +348,8 @@ A map could price distance. It could not guarantee obedience at a bridge.
 ---
 
 ## IV. Aldric III — The Horses Between Bells
+
+**Character ID:** `aldric_iii`
 
 The courier reached the relay station with the royal seal intact. The horse had worn through one shoe; a groom found the hoof hot and the nail holes widened. The station master would not send the animal onward until it had been examined.
 
