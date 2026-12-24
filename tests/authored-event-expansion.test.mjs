@@ -18,13 +18,14 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 154,
+  political: 109,
   military: 112,
   economic: 106,
   diplomatic: 63,
   social: 75,
   dynastic: 56,
-  personal: 65
+  personal: 65,
+  sovereign: 45
 });
 
 test('authored expansion contains exactly 631 authored entries and the expanded 662-event deck', () => {
