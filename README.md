@@ -21,7 +21,7 @@ The setting, manuscript, character canon, world records, artwork and soundtrack 
 | **Node.js** | Used for repository tooling and asset/validation scripts, not as the game engine |
 | **Node package dependencies** | No runtime npm dependencies are declared |
 
-The previous browser/Canvas2D description is obsolete. The active campaign is not launched from an HTML page or a Node.js web server.
+The active campaign is launched through Godot; Node.js is reserved for repository tooling and asset preparation.
 
 ## The game scene
 
@@ -104,7 +104,7 @@ The location data declares a **16,384 × 8,192** world-coordinate plane. The art
 | `npm run prepare:godot` | `scripts/prepare-godot-3d-assets.mjs` |
 | `npm run export:godot` | `scripts/export-godot-release.mjs` |
 
-Here, `npm run build` is the repository's validation pipeline; it is not a JavaScript bundler. The package manifest does not define `npm test` or a browser `verify:e2e` command, so neither is documented as an available command here. A command's presence is not evidence that its latest run passed; consult the repository's actual workflow runs for current results.
+Here, `npm run build` is the repository's validation pipeline; it is not a JavaScript bundler. A command's presence is not evidence that its latest run passed; consult the repository's actual workflow runs for current results.
 
 ## Repository map
 
