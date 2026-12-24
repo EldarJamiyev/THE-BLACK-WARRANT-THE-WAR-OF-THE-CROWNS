@@ -2,15 +2,21 @@
 
 ## Regional lives, working corridors and the cost of a public promise
 
-**Status:** Supplementary, canon-bounded story cycle for existing characters and existing polities. The eight arcs below are conditional campaign material, not events that have already happened. Their authored prose is available as reference; NPC memory changes only after a player-selected event branch passes through the existing campaign engine.
+**Status:** Supplementary, canon-bounded story cycle for existing characters and existing polities. The ten regional arcs below are conditional campaign material, not events that have already happened. Their authored prose is available as reference; NPC memory changes only after a player-selected event branch passes through the existing campaign engine.
 
-**Scope:** Marcher League, Eastern Steppe, Avarran High Empire, Ordel River Empire, Skeld Maritime Empire, Thornwald Empire, Veyrmark and Lumenhold. The seven living empires remain seven. Valedorn remains a kingdom; the Garamov Domain remains its own compact-governed jurisdiction; the Marcher League remains a confederation; Veyrmark and Lumenhold remain distinct sovereign entities.
+**Scope:** all seven living empires (Garam, Ashen, Eastern Steppe, Avarran High Empire, Ordel River Empire, Skeld Maritime Empire and Thornwald Empire), plus the Marcher League, Veyrmark and Lumenhold. The seven living empires remain seven. Valedorn remains a kingdom; the Garamov Domain remains its own compact-governed jurisdiction; the Marcher League remains a confederation; Veyrmark and Lumenhold remain distinct sovereign entities.
 
 **Narrative contract:** Each scene begins inside an immediate practical problem. Each actor has a mandate and an interest independent of Eldar. Estimates, promised cargo, paid accounts, inspected stock, physical delivery and accepted receipt remain separate. No event creates a troop, ship, horse, bed, coin, road, treaty, vote, passage right or legal authority merely by describing it. No route is treated as surveyed or passable beyond existing evidence. No branch decides a war, succession, future death, alliance, permanent law or final settlement.
 
 ---
 
 ## I. Marcher League — The League Must Name Its Own Price
+
+**Character ID:** `dragomir_vukovic`
+
+**Character ID:** `sorin_blackwater`
+
+**Character ID:** `gideon_marches`
 
 The dispatch arrived with its wax intact and its contribution column blank.
 
@@ -24,6 +30,12 @@ The three-stage chain asks whether the League will hear its towns, keep a watch 
 
 ## II. Eastern Steppe — A Fair Share Must Reach the Trough
 
+**Character ID:** `tumar_bek`
+
+**Character ID:** `saran_temur`
+
+**Character ID:** `arslan_temur`
+
 The salt ring was visible before the water.
 
 Tumar Bek crouched beside the cistern and rubbed the pale line between thumb and forefinger. The water had not vanished. It had become harder to divide. A caravan wanted its animals watered before departure; two smaller camps had arrived later than expected; the remount keeper had already marked several horses as recovering. A single figure on a seasonal table could not show the order in which the animals had reached the trough.
@@ -35,6 +47,12 @@ The chain follows the water from the physical trough to the remount roll and fin
 **Real-world hinge:** cistern measurement, seasonal pastoral allocation, animal fitness, remount inspection and clan consent.
 
 ## III. Avarran High Empire — The Pass Is a Structure, Not a Promise
+
+**Character ID:** `renna_vale`
+
+**Character ID:** `corin_avarenne`
+
+**Character ID:** `yseld_avarenne`
 
 The upper seam had opened by the width of a knife.
 
@@ -48,6 +66,12 @@ The chain moves from inspection to local consent and then to a reopening decisio
 
 ## IV. Ordel River Empire — The River Keeps Its Own Measure
 
+**Character ID:** `jorin_vass`
+
+**Character ID:** `cassander_ordel`
+
+**Character ID:** `talia_ordel`
+
 The manifest was dry. The gauge staff was not.
 
 Jorin Vass compared the barge captain's copied depth with the mark left on the river staff. One might be yesterday's reading. One might be measured at a different bend. Neither document carried the witness's name beside the hour. The convoy could not safely load by arithmetic alone.
@@ -59,6 +83,12 @@ The chain asks who may dispatch shallow-draft cargo, what the treasury is actual
 **Real-world hinge:** river gauges, barge draft, toll accounting, lock-and-weir operation, floodplain agriculture and the custody of receipts.
 
 ## V. Skeld Maritime Empire — A Fleet Exists Only When It Can Sail
+
+**Character ID:** `freya_skarsdottir`
+
+**Character ID:** `hakon_strom`
+
+**Character ID:** `ysra_hald`
 
 The keel was in the slipway; the ship was not ready.
 
@@ -72,6 +102,12 @@ The chain distinguishes a repaired hull from a ready ship, a roster from a crew 
 
 ## VI. Thornwald Empire — The Forest Is Not an Empty Store
 
+**Character ID:** `rowena_briar`
+
+**Character ID:** `brennan_oakhart`
+
+**Character ID:** `maelin_thornhart`
+
 The kiln tally counted the same coppice twice.
 
 Rowena Briar noticed the repeated boundary mark while the charcoal burners waited for their next assignment. She could keep the promised delivery by cutting from the next rotation, but the woodland would not recover on the schedule printed in the contract. Reducing the batch would also reduce wages already expected by the cutters.
@@ -84,6 +120,12 @@ Maelin Thornhart must keep hospitality separate from timber jurisdiction. The ch
 
 ## VII. Veyrmark — Neutrality Has a Balance Sheet
 
+**Character ID:** `albrecht_silvermint`
+
+**Character ID:** `helena_veyrmark`
+
+**Character ID:** `othmar_veyrmark`
+
 Three bills named the same cargo.
 
 Albrecht Silvermint placed the originals side by side and turned each toward the light. Their seals looked consistent. The collateral did not. One promised delivery had already been used to support another bill, and a third entry treated expected dues as coin on hand. The bank could lend against a proven asset; it could not make the asset exist twice.
@@ -95,6 +137,12 @@ The chain tests whether neutral credit remains solvent, whether custody is actua
 **Real-world hinge:** assay, bills of exchange, collateral priority, safe-conduct, custody handover and the operating cost of neutrality.
 
 ## VIII. Lumenhold — Sanctuary Must Name Its Capacity
+
+**Character ID:** `sister_celeste_morn`
+
+**Character ID:** `arch_prelate_solon`
+
+**Character ID:** `aurelian_ix`
 
 The lamp oil had been measured twice. The beds had not multiplied.
 
@@ -110,6 +158,12 @@ The chain asks how to allocate a limited shelter, how to state the doctrine with
 
 ## IX. Garam Empire — The Watch Must Eat Before It Marches
 
+**Character ID:** `torvan_keld`
+
+**Character ID:** `hadran_keld`
+
+**Character ID:** `rovan_iii`
+
 The rye had darkened at the edge of the sack.
 
 Torvan Keld noticed the smell before he noticed the split in the timber. He knew a storehouse could look full from the doorway and still hold less usable food than the inventory claimed. He could report the damp seam and ask for the keeper. He could not declare the whole bin spoiled, nor could his name as champion make the contents fit for issue.
@@ -121,6 +175,12 @@ The new chain builds on the established brotherhood and roles in Volume XXIV, *T
 **Real-world hinge:** winter grain inspection, dry-stock separation, watch relief rosters, fatigue, storehouse maintenance and the cost of levy service.
 
 ## X. Ashen Empire — The Province Must Return More Than a Number
+
+**Character ID:** `zahra_khalid`
+
+**Character ID:** `nadir_varkhan`
+
+**Character ID:** `darius_varkhan`
 
 The sum was exact. The dates were not.
 
