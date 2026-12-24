@@ -28,7 +28,7 @@ const EXPECTED_DOMAIN_COUNTS = Object.freeze({
   sovereign: 45
 });
 
-test('authored expansion contains 694 new entries and the complete 725-event deck', () => {
+test('authored expansion contains 709 new entries and the complete 740-event deck', () => {
   assert.equal(AUTHORED_EVENT_EXPANSION.length, 709);
   assert.equal(DILEMMA_EVENTS.length, 740);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
@@ -293,7 +293,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 694 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 709 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
@@ -321,7 +321,7 @@ test('all 694 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 740, 'consequence profiles must not change the 725-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 740, 'consequence profiles must not change the 740-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
