@@ -1,4 +1,4 @@
-> **Manuscript navigation:** [Complete manuscript index](./INDEX.md) · [Part I guide](./part-i/README.md) · [Architecture audit](./part-i/ARCHITECTURE-AUDIT.md) · [Master outline](./part-i/MASTER-OUTLINE.md) · [Source register](./part-i/CHAPTER-REGISTER.md) · [Candidate narrative movements](./part-i/ARCS.md)
+> **Manuscript navigation:** [Complete manuscript index](./INDEX.md) · [Part I guide](./part-i/README.md) · [Architecture audit](./part-i/ARCHITECTURE-AUDIT.md) · [Master outline](./part-i/MASTER-OUTLINE.md) · [Source register](./part-i/CHAPTER-REGISTER.md) · [Candidate narrative movements](./part-i/ARCS.md) · [King Aldric III — The Last Lion](./king-aldric-iii/README.md)
 
 # NON-NEGOTIABLE CANON REQUIREMENT: THE COMPLETE LIFE OF ELDAR GARAMOV
 

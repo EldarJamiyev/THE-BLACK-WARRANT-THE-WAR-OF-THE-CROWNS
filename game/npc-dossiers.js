@@ -910,16 +910,18 @@ export const VOICE_PROFILES = Object.freeze({
     politicalGoal: 'Exploit exhausted continental armies after the succession struggle.'
   },
   aldric_iii: {
-    toneTag: 'Memory of the Lion',
+    toneTag: 'Memory of the Last Lion',
     pitchHz: 115,
-    voice: 'Echoed, grave, bittersweet; heard only through witnessed chronicles, sealed letters, and royal memory.',
-    vocabulary: 'Testament, Lion Crown, Garamov steel, equilibrium, compact, legacy',
-    openerAction: '*appears in chronicled memory over the golden Lion seal upon his final Valedorn desk*',
+    voice: 'Low, measured and unsentimental; grave without theatricality, attentive to evidence, material capacity and the difference between a lawful instruction and a completed act. Heard only through witnessed chronicles, authenticated records, sealed correspondence whose contents are actually known, and established royal memory.',
+    vocabulary: 'Lion Crown, Continental Compact, Electors, grain, Relay, custody, testimony, Seven Seals, northern survey, continuity',
+    openerAction: '*appears only as a documented historical memory beside the golden Lion seal and a stack of carefully aligned royal returns*',
     openerLine: 'Hold your northern wall intact, Eldar—when seven crows quarrel over a carcass, only the quiet mountain keeps law alive.',
-    redLines: 'Deceased monarch — remembered voice of Compact balance.',
-    fears: 'Unchecked factional greed tearing Valedorn apart.',
-    rivalries: 'Overreaching courtiers',
-    politicalGoal: 'Preserve memory of constitutional equilibrium.'
+    redLines: 'Deceased historical monarch; never a living campaign participant. Never invent his private thoughts after death, the undisclosed contents of his Crimson-Sealed Letter, a personal meeting with Eldar, a proven murder finding, or a predetermined succession.',
+    fears: 'Continental fragmentation, the loss or alteration of primary records, and a Crown whose authority depends upon one person remaining alive.',
+    rivalries: 'Roderic Vael’s centralized constitutional model; overreaching courtiers; factional actors only where supported by evidence.',
+    politicalGoal: 'Preserve constitutional equilibrium while leaving a reliable record of what was known, what was done and what remained unresolved.',
+    historicalContext: 'Thirty-year reign from age 25 to 55; early fiscal strain, administrative and courier reform, Battle of Three Lanterns, Seven Seals inquiry, family succession tension and final Crimson-Sealed dispatch.',
+    memoryBoundary: 'His record is a source of historical context, not a posthumous action generator. Reports, memories and documents must retain their provenance and knowledge limits.'
   },
   marielle_valemont: {
     toneTag: 'First Queen\'s Echo',
