@@ -122,3 +122,8 @@ The thirteen-dimension rubric is an editorial audit, not a new runtime meter, ei
 ## Volume XLII — Power-ensemble application of the thirteen-dimension contract
 
 [Volume XLII](../manuscript/character-development/expanded-journeys/42-the-people-beneath-the-seal.md) applies all thirteen dimensions to seventeen existing characters. The behavioural seven and relationship seven remain separate; the unspoken ledger is narrative, not a new numeric axis. The author-only scenes do not become NPC memory. Five new three-stage player arcs use the existing event engine and branch flags. Their tests preserve the four-of-seven electoral rule, the established army total, the unauthenticated testament, office authority, route and treaty boundaries, and save/load. Structural verification is not a substitute for human literary review.
+
+
+## Volume XLIV — Eldar relationship consequence integration
+
+[Volume XLIV](../manuscript/character-development/expanded-journeys/44-the-people-who-knew-him-before-crowns.md) applies the thirteen-dimension contract to Eldar's family history, evidence obligations, sovereign diplomacy, claimant hearings and private household responsibilities. Its nine campaign arcs are conditional and branch-gated. They use existing NPC and personal-consequence records; they do not add a new relationship axis, automatic reconciliation, secret knowledge, authority, route, treaty, vote, force or resource pool. Harrow and the unnamed Custody Warden remain outside the active NPC roster; Vane remains on the dedicated persistent-NPC path.
