@@ -20,21 +20,21 @@ import {
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
   political: 115,
   military: 112,
-  economic: 112,
+  economic: 115,
   diplomatic: 78,
-  social: 87,
+  social: 90,
   dynastic: 56,
   personal: 83,
   sovereign: 45
 });
 
-test('authored expansion contains 688 new entries and the complete 719-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 688);
-  assert.equal(DILEMMA_EVENTS.length, 719);
+test('authored expansion contains 694 new entries and the complete 725-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 694);
+  assert.equal(DILEMMA_EVENTS.length, 725);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 688);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 88);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 264);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 694);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 90);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 270);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -72,9 +72,9 @@ test('every authored event has three meaningful options and real NPC consequence
 });
 
 test('every authored arc has three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 88);
-  assert.equal(STORY_ARC_CHAINS.length, 93);
-  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 93);
+  assert.equal(AUTHORED_STORY_ARCS.length, 90);
+  assert.equal(STORY_ARC_CHAINS.length, 95);
+  assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 95);
 
   for (const chain of AUTHORED_STORY_ARCS) {
     assert.equal(chain.stages.length, 3, chain.id);
@@ -293,7 +293,7 @@ test('a real authored choice applies through RESOLVE_DILEMMA and persists an NPC
 });
 
 
-test('all 688 authored events provide three deterministic, event-targeted consequence profiles', () => {
+test('all 694 authored events provide three deterministic, event-targeted consequence profiles', () => {
   const sim = new GameSimulation({ seed: 90733 });
   for (const event of AUTHORED_EVENT_EXPANSION) {
     assert.equal(event.choices.length, 3, event.id);
@@ -321,7 +321,7 @@ test('all 688 authored events provide three deterministic, event-targeted conseq
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 719, 'consequence profiles must not change the 719-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 725, 'consequence profiles must not change the 719-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
@@ -547,7 +547,9 @@ test('Volume XLI regional polity arcs are live, branch-specific and preserve loc
     skeld_harbour_readiness: ['freya_skarsdottir','hakon_strom','ysra_hald'],
     thornwald_guest_right_and_charcoal: ['rowena_briar','brennan_oakhart','maelin_thornhart'],
     veyrmark_neutral_credit_and_safeconduct: ['albrecht_silvermint','helena_veyrmark','othmar_veyrmark'],
-    lumenhold_sanctuary_and_winter_almonry: ['sister_celeste_morn','arch_prelate_solon','aurelian_ix']
+    lumenhold_sanctuary_and_winter_almonry: ['sister_celeste_morn','arch_prelate_solon','aurelian_ix'],
+    garam_winter_watch_and_provisioning: ['torvan_keld','hadran_keld','rovan_iii'],
+    ashen_provincial_receipts_and_road_repair: ['zahra_khalid','nadir_varkhan','darius_varkhan']
   };
   for (const [id, participants] of Object.entries(expected)) {
     const chain = AUTHORED_STORY_ARCS.find(item => item.id === id);
