@@ -342,6 +342,19 @@ export const EXPANDED_CHARACTER_JOURNEY_IDS = ALL_IDS;
 export const EXPANDED_CHARACTER_JOURNEYS = JOURNEYS;
 
 const SUPPLEMENTAL_JOURNEYS = Object.freeze({
+  leif_halvorsson:Object.freeze({
+    characterId:'leif_halvorsson',
+    document:'manuscript/character-development/expanded-journeys/46-leif-halvorsson-the-watch-is-never-empty.md',
+    foundationDocument:'manuscript/character-development/expanded-journeys/46-leif-halvorsson-the-watch-is-never-empty.md',
+    campaignDocument:CAMPAIGN_STORY_FILE,relationshipDocument:RELATIONSHIP_STORY_FILE,
+    storyCycleDocument:'manuscript/character-development/expanded-journeys/46-leif-halvorsson-the-watch-is-never-empty.md',
+    supplementalStoryCycleDocuments:['manuscript/character-development/expanded-journeys/46-leif-halvorsson-the-watch-is-never-empty.md'],
+    mainStoryCycleDocument:MAIN_STORY_CYCLE_FILE,biographicalManuscriptDocument:null,
+    supplementalHistoryDocuments:['manuscript/character-development/expanded-journeys/46-leif-halvorsson-the-watch-is-never-empty.md'],
+    supplementalHistoryDocument:'manuscript/character-development/expanded-journeys/46-leif-halvorsson-the-watch-is-never-empty.md',
+    dossierSummary:'The Monolith’s single operational commander: a 3,200-person watch constrained by arrears, zero local agricultural surplus, an eighteen-day depot journey, delayed dispatches and competing northern jurisdictions.',
+    runtimeGuidance:'Keep Leif the single Lord Commander of the Monolith. Hadran commands the Imperial Army, Valric the northern political remit, Rovan the Garam Crown, and Eldar/Aliya govern voluntary Domain grain releases. Every dispatch travels; every shortage leaves a cost. Private authorial thoughts are not automatic shared NPC knowledge.'
+  }),
   edran_thalen: Object.freeze({
     characterId: 'edran_thalen',
     document: 'docs/BLACKTHORNE_ACADEMY_CANON.md',

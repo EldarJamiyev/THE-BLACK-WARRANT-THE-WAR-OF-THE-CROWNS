@@ -5180,6 +5180,28 @@ const EXTENDED_CHARACTER_LITERARY_PROFILES = Object.freeze(Object.fromEntries(
 ));
 
 export const SUPPLEMENTAL_CHARACTER_LITERARY_PROFILES = Object.freeze({
+  leif_halvorsson:freezeProfile({
+    characterId:'leif_halvorsson',name:'Leif Halvorsson',tier:'major_supplemental_officer',
+    narrativeFunction:'The Monolith’s single operational commander; a frontier institutionalist whose decisions expose the difference between royal orders and a physically sustainable watch.',
+    establishedAnchors:[
+      'Age 54 on Campaign Day 1; Lord Commander of the Monolith and Keeper of the Great Northern Rampart.',
+      'The Monolith is a 300-mile network; Leif directly oversees a forty-mile sector and 3,200-person garrison.',
+      'Local agriculture produces zero surplus; the nearest river depot is an eighteen-day wagon journey. Dispatches to Hadran take nine to fourteen days in fair weather and up to twenty-six in a blizzard.',
+      'Garrison payroll is sixty to ninety days in arrears. Scrip is redeemable at Imperial salt-houses and timber yards but is not silver pay or official tender.',
+      'Roderan held the failing Greywater Ford bridge so Leif’s wounded sappers could withdraw; Hadran signed Leif’s commission over wealthier candidates.'
+    ],
+    centralTensions:['An 800-person recall can break a lawful rotation.','Eastern reinforcement consumes timber needed by foresters and smiths.','A logistics-first command can protect the rampart while treating conscripts and households as replaceable material.'],
+    independentAims:['Keep every Monolith post supplied and watched.','Never record requisition as delivery or absent soldiers as ready.','Preserve operational command separation from Marcher political authority.'],
+    dramaticQuestions:['What does a lawful order mean when the road cannot carry it?','When does protecting a valley justify sacrificing its hamlets?','Will he accept removal rather than leave a tower unrelieved?'],
+    privateVoiceLines:['The watch is never empty. The ledger tells me whether the men are still there.','A warrant is not a wage. A wagon on the road is not a sack in the storehouse.'],
+    dialogueRules:['Gruff, exact and unsentimental; use quantities, transit time, condition and named obligations.','Feign ignorance of court etiquette to make envoys state demands plainly.','No ornamental honour speeches or cost-free refusal.'],
+    canonBoundaries:['No heavy cavalry on ice-slick switchbacks.','No instant intelligence, secret tunnels, miraculous reinforcements or solo victory against a 20,000-man host.','Rovan is sovereign, Hadran commands the Imperial Army, Valric holds the northern political remit, and Leif commands the Monolith only.','Never double-count the 3,200 garrison.','Domain grain requires Eldar’s dispatch and Aliya’s civil-store authorization.'],
+    relationshipLenses:['Hadran signed Leif’s commission; obedience is professional but not blind.','Valric and Leif dispute timber and jurisdiction, not personal hatred.','Leif’s debt to Roderan is private gratitude, not fealty to Eldar.'],
+    behavioralAxes:{coreDrive:'Institutional survival of the Watch.',primaryFear:'A starving garrison and an audit written by people who never saw the pass.',stressResponse:'Inspects boots, bowstrings, salt, tallow and rotation rolls.',moralBlindSpot:'Treats conscripts and villagers as replaceable masonry; may burn a hamlet’s winter hay.',socialMask:'Feigns ignorance of court etiquette to elicit plain demands.',privateVice:'Dried orchard fruit, predecessor maps and watered plum brandy for an old hip injury.',breakingPoint:'Quiet mutiny if ordered to abandon the Monolith without relief.'},
+    unspokenLedger:['Roderan saved Leif’s wounded sappers at Greywater Ford.','Hadran chose Leif over wealthier candidates.','Leif never uses either debt as public leverage.'],
+    materialDecisionRules:['Separate request, authorization, dispatch, receipt and fit-for-use states.','An 800-person recall leaves 2,400 on line; thirty days at that strength triples frostbite risk without inventing casualties.','A 600-person escort leaves 2,600 and exposes key passes.','Eastern reinforcement raises timber demand, forester tension and charcoal scarcity.'],
+    adversarialFailureModes:['A silent beacon does not inform neighboring forts.','A delayed convoy may arrive after stores fail.','Raids create feuds; burned hay creates grievance; refusal creates mutiny and audit risk.','A 20,000-man host with siege engineers cannot be beaten in open battle by an underpaid 3,200-person garrison.']
+  }),
   roderan_garamov: freezeProfile({
     characterId: 'roderan_garamov', name: 'Roderan Garamov — The Frost Marshal', tier: 'historical_legacy',
     narrativeFunction: 'Eldar’s father: a common-born career officer whose authority was earned through service and whose refusal of punitive orders became a defining family rupture.',
