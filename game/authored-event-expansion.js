@@ -554,8 +554,8 @@ const flatSeeds = DOMAIN_SEEDS.flatMap(([domain, seeds]) =>
 
 // Keep every pre-existing default day gate stable when new authored seeds are appended.
 const INSERTED_POWER_EVENTS_BEFORE_DOMAIN = Object.freeze({
-  political:0, military:3, economic:6, diplomatic:9,
-  social:12, dynastic:12, personal:15, sovereign:15
+  political:0, military:9, economic:12, diplomatic:15,
+  social:27, dynastic:30, personal:39, sovereign:42
 });
 
 function eventIdFor(domain, index) {
