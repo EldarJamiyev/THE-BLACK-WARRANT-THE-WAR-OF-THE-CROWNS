@@ -108,6 +108,30 @@ The chain asks how to allocate a limited shelter, how to state the doctrine with
 
 ---
 
+## IX. Garam Empire — The Watch Must Eat Before It Marches
+
+The rye had darkened at the edge of the sack.
+
+Torvan Keld noticed the smell before he noticed the split in the timber. He knew a storehouse could look full from the doorway and still hold less usable food than the inventory claimed. He could report the damp seam and ask for the keeper. He could not declare the whole bin spoiled, nor could his name as champion make the contents fit for issue.
+
+Hadran Keld had a different responsibility. The relief roll listed men, not the hours they had already stood, the wounded still recovering or the hands assigned to transport. A watch figure could be arithmetically correct and still conceal an uncovered interval. Rovan III would have to decide whether to fund a narrower rotation, accept a visible gap or place a wider burden on the shires.
+
+The new chain builds on the established brotherhood and roles in Volume XXIV, *The Roof Over the Realms*, and the existing Rovan/Hadran history. It does not rewrite Torvan's family story, transfer command from Hadran, create an additional regiment or change the Garam Imperial Army's strength. It makes the winter watch a lived civic obligation rather than a heroic slogan.
+
+**Real-world hinge:** winter grain inspection, dry-stock separation, watch relief rosters, fatigue, storehouse maintenance and the cost of levy service.
+
+## X. Ashen Empire — The Province Must Return More Than a Number
+
+The sum was exact. The dates were not.
+
+Zahra al-Khalid placed the three provincial returns in a row and aligned their lower edges. One district had entered an expected toll beside received coin; another had included a levy that remained with the local receiver; the third had calculated its road repair allocation before the timber release had been confirmed. None of the clerks needed to be dishonest for the central figure to mislead.
+
+Nadir Varkhan could see the consequence at the bridge. The quota had been assigned, but the work order did not bring timber to the site. Darius Varkhan could insist that every province use the same safety standard; he would still have to decide whether the centre would fund the materials and time that the standard required.
+
+The chain follows the account from custody to a real worksite and then to an imperial decision. A capped budget preserves solvency but delays work. A limited repair protects the most exposed section but leaves another district waiting. A rigid quota keeps the central plan legible while transferring the shortfall to local offices. None of the choices proves an imperial conspiracy or decides a war.
+
+**Real-world hinge:** provincial tax receipts, treasury custody, assayed coin, road maintenance allocation, timber release and the political cost of uniform standards.
+
 ## Shared editorial and gameplay controls
 
 1. **First principles and scarcity:** every event separates stock, forecast, promise, payment, transport and receipt.
@@ -124,4 +148,4 @@ The chain asks how to allocate a limited shelter, how to state the doctrine with
 12. **Player agency:** all three-stage chains are conditional; the player owns each decision, and stage two or three requires the exact prior branch flag.
 13. **Persistent consequences:** the existing event engine records the selected branch in the NPC relationship/memory, Chronicle, settlement/polity/institution state and save/load outcome pathways. Authorial prose does not become shared NPC memory.
 
-These are supplementary regional story cycles, not new 10,001-word viewpoint chapters. They do not change the chapter completion register.
+These are supplementary regional story cycles, not new 10,001-word viewpoint chapters. They do not change the chapter completion register. Volume XLI now covers all seven living empires and three additional political communities; the existing ruler, champion and household histories remain the foundation, not material to overwrite.
