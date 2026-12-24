@@ -9,6 +9,7 @@
 import { GAZETTEER_LOCATIONS } from './world-gazetteer.js';
 import { CHARACTER_LINEAGE_MAP } from './political-registry.js';
 import { TOGRUL_GARAMOV_PORTRAIT, TOGRUL_GARAMOV_CANON } from './togrul-garamov-canon.js';
+import { ALDRIC_III_CANON } from './aldric-iii-canon.js';
 import { HALVAR_GARAMOV_PORTRAIT } from './halvar-garamov-canon.js';
 import { CORVIN_GARAMOV_PORTRAIT } from './lord-corvin-garamov-canon.js';
 import { PEAK_SIX_CHARACTERS } from './peak-six-character-canon.js';
@@ -2839,6 +2840,16 @@ export const TOGRUL_GARAMOV_CHARACTER = { ...TOGRUL_GARAMOV_CANON };
 export const CANON_SOCIAL_GROUPS = [...BLACKTHORNE_KEEP_SOCIAL_GROUPS_DATA];
 
 export const CANON_CHARACTERS = [...CORE_CHARACTERS_72, TOGRUL_GARAMOV_CHARACTER, ...EXPANDED_POLITICAL_CAST_15, ...PEAK_SIX_CHARACTERS, ...INDEPENDENT_CAST_4, ...GARAMOV_FOUR_CHARACTERS, ...BLACKTHORNE_HOUSEHOLD_CHARACTERS, ...BLACKTHORNE_COURT_CHARACTERS, ...GARAMOV_FAMILY_CHARACTERS, BLACKTHORNE_ACADEMY_HEADMASTER];
+
+// Attach the immutable historical Aldric III record to the existing deceased character.
+// This creates no living agent and preserves the sealed-letter boundary.
+const aldricHistoricalRecord = CANON_CHARACTERS.find(character => character.id === 'aldric_iii');
+if (aldricHistoricalRecord) {
+  aldricHistoricalRecord.biography = ALDRIC_III_CANON.biography;
+  aldricHistoricalRecord.reignRecord = ALDRIC_III_CANON.reign;
+  aldricHistoricalRecord.historicalRelationships = ALDRIC_III_CANON.relationships;
+  aldricHistoricalRecord.legacyThreads = ALDRIC_III_CANON.documentaryMysteries;
+}
 
 // Attach canonical house/family/institution metadata onto every character record
 for (const c of CANON_CHARACTERS) {
