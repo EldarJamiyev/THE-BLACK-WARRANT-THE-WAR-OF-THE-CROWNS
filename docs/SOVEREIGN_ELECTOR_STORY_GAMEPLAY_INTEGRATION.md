@@ -85,3 +85,17 @@ Volume XLIII, [The Crown and the Measure](../manuscript/character-development/ex
 The borrowed-seal matter is deliberately split. Rovan receives a merchant's copy and the disputed weight in Garam. Darius receives the frontier office's earlier assay entry in the Ashen administrative channel. Neither record transmits the other ruler's deliberation, and neither decision automatically changes trade rights, jurisdiction, the Compact, a treaty or a diplomatic relationship. The player still chooses independently within each existing stage.
 
 These are six revised stage descriptions and choice sets inside the same fifteen existing arcs. The 631-expansion / 69-arc / 207-stage baseline and the full dilemma-deck counts remain unchanged. The existing sovereign/elector counters, attributed decision history, personal consequences and save/load behavior are reused; no new tracker or event stage is introduced.
+
+
+## Supplementary material-pressure integration — Volume XLIV
+
+[Volume XLIV — The Prices Without a Master](../manuscript/character-development/expanded-journeys/44-the-prices-without-a-master.md) adds seventeen player-contingent three-stage chains for the five remaining underwritten rulers, all seven Electors and five senior power figures. It does not duplicate Rovan III and Darius Varkhan, whose current arcs were deepened in Volume XLIII. Stages become available at Campaign Days 77, 93 and 109 and each later stage requires the exact preceding branch choice.
+
+- Twelve chains reuse the current `SOVEREIGN_ELECTOR_TRACKS`; three stage counters are appended to each existing track. The owner map uses an explicit counter offset so the new counters cannot collide with existing chains.
+- Five chains for Edric, Hadran, Seraphine, Nadir and Zahra stay outside the Electoral ledger and use the existing participant-specific NPC, personal-consequence, Chronicle and save/load path.
+- All new choice effects are record-only at the world-state layer. The player's chosen branch, participant memory, Chronicle entry and attributed decision record persist, but a chosen inspection does not certify a repair, delivery, survey, safe route, training result, legal settlement or treaty.
+- Aldric III's relay scene is historical and dossier-only. Aldric remains deceased at Campaign Day 1; no posthumous agency or new player chain is added.
+
+The updated event registry is **760 authored expansions, 791 total events, 2,373 choices, 112 authored three-stage arcs / 336 stages, and 117 total chains including five legacy chains**. Updated domain counts: political 121, military 118, economic 121, diplomatic 84, social 90, dynastic 62, personal 83 and sovereign 81.
+
+Acceptance invariants: no Elector leaning or support change; no automatic recognition; no force, readiness or movement change; no treasury, grain, route, territory, jurisdiction, toll, treaty, office, ownership or delivery change. Authorial prose is not NPC memory, and the behavioural seven, relationship seven and unspoken-debt ledger remain separate.
