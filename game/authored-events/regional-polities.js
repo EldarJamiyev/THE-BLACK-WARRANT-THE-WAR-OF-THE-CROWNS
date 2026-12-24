@@ -7,6 +7,52 @@
  * legal right or treaty is created by this module.
  */
 export const REGIONAL_POLITY_EVENT_SEEDS = Object.freeze({
+  garam: [
+    ["The Storehouse Total Smells of Wet Rye",
+      "Torvan Keld notices a damp seam below the granary latch. The official total is neat, but a ledger cannot tell whether the sacks behind that door remain fit for winter issue. He can identify the smell and the damaged wood; he cannot certify the whole store without the keeper and an inspection.",
+      "torvan_keld", "Rimegard", 2,
+      ["Open the affected bay with the keeper and witness, then weigh and record only the inspected sacks",
+       "Isolate the damaged bay and issue a capped ration from separately inspected dry stock",
+       "Retain the recorded total until the scheduled audit rather than interrupting the storehouse"],
+      "garam_winter_watch_and_provisioning", "The Watch Must Eat Before It Marches", 1, 273],
+    ["The Relief Roll Counts Names, Not Available Hands",
+      "Hadran Keld compares the Monolith watch return with the relief schedule. Some names are assigned to stores, recovery or transport duties; they are not interchangeable with the men standing at the exposed posts. Extending a watch without relief preserves a number while exhausting the people behind it.",
+      "hadran_keld", "Rimegard", 3,
+      ["Publish the corrected duty roll and leave any uncovered interval visible until relief is confirmed",
+       "Fund a limited relief rotation from approved provisions and shorten the next training period",
+       "Keep the nominal watch strength and defer the correction until the next full return"],
+      "garam_winter_watch_and_provisioning", "The Watch Must Eat Before It Marches", 2, 275],
+    ["The King Will Not Spend the Next Winter Twice",
+      "Rovan receives the inspected store return and the corrected relief schedule. The figures agree on what is present, but not on how long the current stock will last if the watch is extended. A royal order can choose the burden; it cannot make a second winter's provisions arrive sooner.",
+      "rovan_iii", "Rimegard", 3,
+      ["Repair the storehouse after the measured inspection and keep unverified arrivals outside the available total",
+       "Use a shorter watch rotation and publish the posts that remain below the desired relief interval",
+       "Raise a wider levy immediately and leave each shire to settle the food and wage burden"],
+      "garam_winter_watch_and_provisioning", "The Watch Must Eat Before It Marches", 3, 277]
+  ],
+  ashen: [
+    ["The Provincial Return Arrived Before the Coin",
+      "Zahra al-Khalid receives three Aurevannis district returns whose combined totals look exact. One line is an expected road toll, another a levy already received, and the third a payment still held by a local receiver. The figures may be honest; their dates and custody are not the same.",
+      "zahra_khalid", "Aurevannis", 3,
+      ["Reconcile the dated receipts and identify the receiving office before certifying the total",
+       "Release a capped administrative budget against coin already assayed and hold the disputed remainder",
+       "Book the full forecast as received so provincial offices keep their published timetable"],
+      "ashen_provincial_receipts_and_road_repair", "The Province Must Return More Than a Number", 1, 276],
+    ["The Bridge Repair Has a Quota but No Timber Release",
+      "Nadir Varkhan compares the provincial quota with the bridge maintenance order. The order names labour and a completion window, but the timber release remains conditional and the local toll office has not received the repair allocation. A target is not a worksite.",
+      "nadir_varkhan", "Aurevannis", 2,
+      ["Separate the repair allocation from the levy forecast and require a received-material return",
+       "Approve a limited repair section using the timber and labour already inspected at the site",
+       "Keep the completion date and full quota unchanged while the district finds its own materials"],
+      "ashen_provincial_receipts_and_road_repair", "The Province Must Return More Than a Number", 2, 278],
+    ["The Emperor Must Price the Road He Ordered",
+      "Darius Varkhan receives the assayed receipt, the delayed timber release and the bridge engineer's revised condition. A uniform standard can make the Empire legible, but provincial bridges do not share one load, one crew or one river. The question is whether the centre will pay for the standard it demands.",
+      "darius_varkhan", "Aurevannis", 3,
+      ["Retain the common safety standard and let provinces submit dated capacity and cost returns before deadlines are set",
+       "Fund the most exposed bridge section first and publish the delay to the remaining districts",
+       "Enforce the original quota and completion schedule without changing the central allocation"],
+      "ashen_provincial_receipts_and_road_repair", "The Province Must Return More Than a Number", 3, 280]
+  ]
   marcher: [
     ["The Marcher Assembly Refuses a Blank Contribution",
       "A sealed request asks the League to provide river craft, road labour and a northern patrol commitment, but it names no town mandate, duration, compensation or receiving officer. Dragomir has the request; he does not have consent from every free town.",
