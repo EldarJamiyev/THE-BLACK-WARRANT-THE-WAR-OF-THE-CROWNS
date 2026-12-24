@@ -52,7 +52,7 @@ export const REGIONAL_POLITY_EVENT_SEEDS = Object.freeze({
        "Fund the most exposed bridge section first and publish the delay to the remaining districts",
        "Enforce the original quota and completion schedule without changing the central allocation"],
       "ashen_provincial_receipts_and_road_repair", "The Province Must Return More Than a Number", 3, 280]
-  ]
+  ],
   marcher: [
     ["The Marcher Assembly Refuses a Blank Contribution",
       "A sealed request asks the League to provide river craft, road labour and a northern patrol commitment, but it names no town mandate, duration, compensation or receiving officer. Dragomir has the request; he does not have consent from every free town.",
