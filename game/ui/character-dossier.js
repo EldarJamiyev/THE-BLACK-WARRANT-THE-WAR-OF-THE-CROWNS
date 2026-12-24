@@ -324,6 +324,7 @@ function renderHistoricalParentDossierHTML(dossier, navMeta = {}) {
           <section class="dossier-col artisan-book-page-left artisan-vellum-sheet">
             <div class="dossier-section" data-testid="historical-parent-identity">
               <h3 class="artisan-book-ribbon">Historical Identity</h3>
+              ${dossier.portrait ? `<figure class="historical-parent-portrait" style="margin:0 auto 1rem;max-width:320px;text-align:center"><img src="${esc(formatArtUrl(dossier.portrait))}" alt="${esc(dossier.name)} official portrait" loading="lazy" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(170,137,79,.55);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.28)"><figcaption class="intel-note">Official character portrait · Historical archive</figcaption></figure>` : ''}
               <h2 class="dossier-name">${esc(dossier.name.toUpperCase())}</h2>
               <div class="dossier-title">${esc(dossier.title)}</div>
               <p class="dossier-prose artisan-dropcap">${esc(dossier.summary)}</p>
