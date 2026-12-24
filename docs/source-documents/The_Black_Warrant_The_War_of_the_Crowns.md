@@ -370,15 +370,15 @@ Blackthorne Keep did not rise out of the rock to please a painter’s eye. Built
 
 It was beneath that summit that Eldar Garamov learned the arithmetic of sovereignty long before he could lift a full-sized war-blade.
 
-His father, Roderan Garamov, was a common-born career soldier who had risen to Lord Marshal of the Frost-Vanguard; he despised ornamental lordship. When Eldar was twelve, Roderan shook him awake two hours before dawn in deep midwinter, handed him double-layered sheepskin gauntlets, and marched him out along the Frostgate Watershed through horizontal sleet until the boy’s pale-blond hair froze into stiff needles beneath his wool hood.
+His father, Grand Duke Roderan Garamov, despised ornamental lordship. When Eldar was twelve, Roderan shook him awake two hours before dawn in deep midwinter, handed him double-layered sheepskin gauntlets, and marched him out along the Frostgate Watershed through horizontal sleet until the boy’s pale-blond hair froze into stiff needles beneath his wool hood.
 
 “Walk the timber gateworks,” Roderan ordered as they reached the outer inspection yard of Frostgate Citadel. “Count the salt-barrels from Black Salt Hollow. Ask the watch-sergeant how many boots have split soles, and do not look at his officer while he answers.”
 
 “Why not read the castellan’s quarterly roll back at the Keep?” Eldar asked. His teeth wanted to chatter, yet he locked his jaw tight to keep his voice level.
 
-“Because ink never feels cold,” Roderan answered, his breath pluming white between them. “A ruler who governs from warm parchment discovers in mid-January that his pass is guarded by men who cannot pull a bowstring. Sovereignty is not a banner on a wall, Eldar. It is dry rye in the Winter Reserve Granaries, honest scales at the Garamov Mint, and the nerve to tell a king at your frontier pillar that the Compact still reads the same in snow as in summer.”
+“Because ink never feels cold,” Roderan answered, his breath pluming white between them. “A duke who governs from warm parchment discovers in mid-January that his pass is guarded by men who cannot pull a bowstring. Sovereignty is not a banner on a wall, Eldar. It is dry rye in the Winter Reserve Granaries, honest scales at the Garamov Mint, and the nerve to tell a king at your frontier pillar that the Compact still reads the same in snow as in summer.”
 
-From his mother, Elira Garamov—a common-born field-medical and winter-supply records organiser—Eldar absorbed the quieter, harder half of public duty. Twice every week she worked in the Hall of Petitions and High Court down in Blackthorne Ward—a deliberate step down from the fortress ridge into the seat-town of four thousand four hundred residents—helping record boundary quarrels from Thornwell, timber-lot petitions from Pinefall, charcoal-quota complaints from Emberfall, and widow-lease appeals from Grimwater.
+From his mother, Duchess Elira Garamov, Eldar absorbed the quieter, harder half of the Domain. Twice every week she sat in the Hall of Petitions and High Court down in Blackthorne Ward—a deliberate step down from the fortress ridge into the seat-town of four thousand four hundred residents—hearing boundary quarrels from Thornwell, timber-lot petitions from Pinefall, charcoal-quota complaints from Emberfall, and widow-lease appeals from Grimwater.
 
 Beside Elira sat Eldar’s elder sister, Lady Serella—four years older, dark-blond hair braided tightly back, steel-blue eyes already cool enough to make a dishonest bailiff forget his prepared speech—and their cousin, Lord Cassian Garamov, polite, attentive, always listening carefully to how foreign merchants spoke of House Garamov outside the Frostgate Exchange Yard.
 
@@ -388,7 +388,7 @@ Eldar did not forget. He trained in the black-stone yard until his hands split t
 
 That winter brought Frostgate Relief—his first independent operational command.
 
-An early blizzard sheared a timber snow-gallery off the upper shoulder of the Rimegate Road, trapping forty-two Ironvein miners and winter travellers in an exposed ice-choked gorge above Gatewatch. At eighteen, Eldar took command of thirty mounted escorts and pack-mules laden with dry charcoal, wool blankets, and salt-meat. Roderan's lessons in frontier inspection remained with him: the work was to bring the trapped people home alive, not to win a song.
+An early blizzard sheared a timber snow-gallery off the upper shoulder of the Rimegate Road, trapping forty-two Ironvein miners and winter travellers in an exposed ice-choked gorge above Gatewatch. Grand Duke Roderan lay burning with lung-fever inside the Keep. Summoning his eighteen-year-old son to the bedside, Roderan gave him thirty mounted escorts, pack-mules laden with dry charcoal, wool blankets, and salt-meat, and a single flat charge: “Bring back living people, Eldar—not a song.”
 
 Eldar drove the relief column into wind that tore ice across the mules’ eyes. He reached the stranded company near dusk on the second day—men and women huddled beneath overturned ore-sledges, fingers turning wax-white. Immediately he read the western sky: a heavier snow-bank was already rolling off Blackfang Ridge. Within six hours the gorge behind them would seal solid.
 
@@ -404,13 +404,13 @@ When the town bell rang in celebration, Eldar was nowhere near the wine-tables. 
 
 “Two widows owe me nothing except an honest answer,” Eldar replied, his steel-blue gaze hard as river ice. “Reaching survivors is only half a mission. Next time, I walk the shale ledge myself before a single mule steps onto it.”
 
-Five years earlier, when Eldar was fifteen, King Arveth II and Lord Marshal Bastian Harrow had betrayed safe conduct under a truce flag and ordered Roderan's public execution at Frostgate Outer Hall. Elira was seized as a hostage in the same purge. At twenty, after five years of resistance, Eldar and allied mountain communities retook Blackthorne Keep; the Seven Hearths supported a provisional administration and gave him a public mandate as Provisional Warden and military protector. This was restoration, not hereditary succession. Formal recognition as Grand Duke followed at twenty-five through the Second Garamov Compact.
+Two winters later, when Eldar was twenty, Grand Duke Roderan returned from an inspection of the northern watch stations below Rimewatch Fort coughing bright blood into a folded cloth. There was no assassin’s dagger and no whispered conspiracy—only cold stone, merciless altitude, and a lifetime of refusing to rest. Within a sennight, Roderan was sealed inside the Garamov Family Vault, and the Domain High Court formally confirmed Eldar Garamov as His Sovereign Highness, Grand Duke of House Garamov.
 
-Following the announcement of the provisional administration, King Rovan III rode north from Rimegard with two hundred Direwolf lancers—and halted cleanly outside Frostgate Outer Hall, one pace shy of the surveyed boundary pillar.
+Before the mourning banners were even lowered, King Rovan III rode north from Rimegard with two hundred Direwolf lancers—and halted cleanly outside Frostgate Outer Hall, one pace shy of the surveyed boundary pillar.
 
 Eldar walked out to meet him in dark wool and plain blackened steel, already towering past seven feet, his face austere and unhurried.
 
-“Your father was an impossible man to move an inch, Provisional Warden,” Rovan said, his gaze direct and devoid of courtly games. “I rode north myself to honour him—and to learn whether his son intends to keep the same border.”
+“Your father was an impossible man to move an inch, Grand Duke,” Rovan said, his gaze direct and devoid of courtly games. “I rode north myself to honour him—and to learn whether his son intends to keep the same border.”
 
 “The hundred and twenty-one pillars have not shifted, Your Majesty,” Eldar answered evenly. “Our copy of the Great Survey matches the one resting in your Royal Archives at Rimegard to the cairn. Your envoys have my word of safe conduct here at the Outer Hall, your grain merchants have honest weight at the Exchange Yard, and your Imperial Army has my respect—on your side of the stones.”
 
@@ -543,13 +543,13 @@ Winter kills more households with damp grain and broken timber than any enemy sw
 
 When Eldar Garamov was twenty-seven, the enemy that broke through Blackthorne Keep’s walls carried no steel and sounded no horn.
 
-Confirmation reached Blackthorne that Elira Garamov had been killed by Arveth loyalists during a transfer in the Bitterglass custody network, under an order from Lord Marshal Bastian Harrow. The surviving records were fragmentary. They did not establish the exact transfer day, precise site, final witnesses, body disposition or Elira’s final words; Serella preserved the Field Names Ledger fragments with their provenance rather than filling the gaps.
+It arrived as a slow, dry autumn fever that settled deep into Duchess Elira’s chest after she spent three damp days inspecting flood-damaged cellar granaries down in Grimwater Basin. There was no whispered poison, no assassin’s phial slipped past Castellan Garran Holt’s gate-locks—only cold river mist, sixty years of unsparing service, and a lung-sickness that neither Mistress Elowen’s boiled willow-bark nor House physician Mistress Isolde Fenwick’s careful poultices could turn back.
 
-The news reached the family as a record of custody and loss, not as a body returned to Blackthorne or a complete account of Elira’s final hours. Eldar read the surviving fragments with Serella and refused to treat what was missing as permission to invent.
+For five weeks, Eldar sat beside his mother’s bed after the evening councils ended, silent in dark wool, watching her thin fingers rest atop the embroidered coverlet while Serella kept a quiet vigil across from him.
 
-No final words were recorded. What remained was the work Elira had left behind: names, last verified locations, custody transfers, missing soldiers, confiscated holdings and the orders attached to them.
+“Do not turn yourself wholly into stone when I am gone, Eldar,” Elira whispered on her final night, her breath rasping softly against the quiet pop of pine logs in the grate. “Your father gave you the walls and the Survey. Keep the hearths warm inside them—and let Serella tell you when your pride is making you deaf.”
 
-Eldar did not stage a burial or claim certainty the records did not provide. He arranged for the Field Names Ledger fragments to be preserved with their provenance, accepted the household’s quiet condolences, and at first light the next morning walked straight down into Blackthorne Ward with Mistress Ysabet Marlowe, his silver-threaded Lord Treasurer, and Lord Hugh Fenmere, Warden of the Lands.
+When her breathing stopped before dawn, Eldar did not make a spectacle of grief before the household. He stood silently at the sealing of the Garamov Family Vault, accepted his retainers’ bowed heads without a word, and at first light the very next morning walked straight down into Blackthorne Ward with Mistress Ysabet Marlowe, his silver-threaded Lord Treasurer, and Lord Hugh Fenmere, Warden of the Lands.
 
 “Open every bin in the Winter Reserve Granaries,” Eldar told them, his steel-blue eyes red-rimmed yet clear as winter glass. “Audit Blackthorn Infirmary’s herb-chests, check the salt allotments from Black Salt Hollow, and verify every village storehouse from Whitebarrow to Coldmere. From this season forward, no reeve in this Domain will ever conceal a shortfall out of fear of my temper—and no family will die because an account looked neat on parchment.”
 
@@ -845,8 +845,6 @@ His Sovereign Highness, Eldar Garamov — Age 32; Sovereign Grand Duke of the Ga
 Grand Duchess Aliya Jamiyeva — Eldar’s established wife and Grand Duchess by marriage; retains her own name and independent judgment; first civil Regent under the Standing Regency Writ.
 
 Lady Serella Garamov — Age 36; Eldar’s elder sister, Keeper of the Dynastic Register, and chair of the posthumous Regency Council.
-
-Toğrul Garamov — Age 28; youngest full sibling of Serella and Eldar, son of Roderan and Elira, known as The Black Thorn. He is Eldar’s household champion and personal protector, and Kael Draven’s chosen sword-brother. He is not a sworn Black Banner member, officer or commander and adds no personnel to the Banner or the separate Domain-security establishment. His immutable personal loyalty is directed to Eldar alone. [Official portrait](../../assets/art/characters/Toğrul%20Garamov%20%E2%80%94%20The%20Black%20Thorn%20%3B%20HOUSE%20GARAMOV%20%C2%B7%20THE%20YOUNGER%20BROTHER%20OF%20ELDAR%20%C2%B7%20THE%20SOVEREIGN%27S%20PERSONAL%20CHAMPION.jpg).
 
 Lord Cassian Garamov — Eldar’s cousin; publicly loyal within Blackthorne’s inner circle, secretly compromised by Master Severic Nhal of the Veiled Court.
 
