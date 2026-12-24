@@ -46,6 +46,8 @@ func play_next_track() -> void:
 	var next_idx := (current_track_index + 1) % Vault.songs.size()
 	play_track_index(next_idx)
 
+var _fade_tween: Tween = null
+
 func play_track_index(idx: int) -> void:
 	if idx < 0 or idx >= Vault.songs.size():
 		return
@@ -58,9 +60,17 @@ func play_track_index(idx: int) -> void:
 		return
 	current_track_index = idx
 	current_track_title = str(rec.get("title", "Sovereign Chronicle"))
+	if _fade_tween != null and _fade_tween.is_valid():
+		_fade_tween.kill()
 	music_player.stream = stream
-	music_player.volume_db = -80.0 if muted else music_volume_db
-	music_player.play()
+	if muted:
+		music_player.volume_db = -80.0
+		music_player.play()
+	else:
+		music_player.volume_db = -28.0
+		music_player.play()
+		_fade_tween = create_tween()
+		_fade_tween.tween_property(music_player, "volume_db", music_volume_db, 1.1)
 	track_changed.emit(current_track_title, str(rec.get("mood", "campaign")))
 
 func play_sfx(sfx_id: String) -> void:

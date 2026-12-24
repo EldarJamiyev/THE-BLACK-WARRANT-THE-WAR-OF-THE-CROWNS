@@ -141,6 +141,15 @@ func _build_great_hall() -> void:
 	# Centerpiece Carved Oak War Table with 3D Miniature Garamov Topographic Relief & Candlesticks
 	_build_sculpted_war_table(oak_mat, brass_mat, crimson_mat, stone_mat)
 
+	# Sovereign High-Backed Carved Oak & Brass Chair at the head of the War Table
+	_add_decor_box(Vector3(0.0, 0.52, -4.45), Vector3(0.95, 0.14, 0.85), oak_mat)
+	_add_decor_box(Vector3(0.0, 1.38, -4.82), Vector3(0.96, 1.75, 0.14), oak_mat)
+	_add_decor_box(Vector3(0.0, 1.42, -4.74), Vector3(0.76, 1.45, 0.06), crimson_mat)
+	_add_decor_box(Vector3(0.0, 2.30, -4.82), Vector3(1.04, 0.12, 0.18), brass_mat)
+	for arm_x: float in [-0.46, 0.46]:
+		_add_decor_box(Vector3(arm_x, 0.84, -4.45), Vector3(0.12, 0.10, 0.88), oak_mat)
+		_add_decor_box(Vector3(arm_x, 0.44, -4.08), Vector3(0.12, 0.86, 0.12), oak_mat)
+
 	# Roaring Sculpted Stone Hearth Fireplace at North End with Logs & GPUParticles3D Flames
 	_build_roaring_hearth(stone_mat, pillar_mat, brass_mat, crimson_mat, oak_mat)
 
@@ -732,12 +741,12 @@ func _spawn_eldar_and_court() -> void:
 	eldar.position = Vector3(0.0, 0.05, 4.4)
 	add_child(eldar)
 
-	# Councilors gathered naturally around the Carved Oak War Table wearing AAA regalia & tracking Eldar!
+	# Councilors gathered naturally around the Carved Oak War Table wearing AAA regalia & facing Eldar!
 	var npcs: Array = [
-		["aliya_jamiyeva", "Aliya Jamiyeva", "Sovereign Consort", Vector3(-3.0, 0.0, -3.5), 34.0, "res://assets/models/characters/char_black_banner_infantry.glb", "", &"councilor_formal", Color(0.32, 0.14, 0.19), &"aliya"],
-		["cedric_ravenshield", "Cedric Ravenshield", "Black Banner Marshal", Vector3(3.0, 0.0, -3.5), -34.0, "res://assets/models/characters/char_black_banner_infantry.glb", "wpn_black_banner_halberd", &"halberd_guard", Color(0.20, 0.22, 0.26), &"cedric"],
-		["korvin_varga", "Korvin Varga", "Deep Reach Master Engineer", Vector3(-3.5, 0.0, -0.4), 78.0, "res://assets/models/characters/char_blackthorne_crossbow.glb", "", &"councilor_formal", Color(0.30, 0.26, 0.21), &"korvin"],
-		["alistair_penrose", "Lord Alistair Penrose", "House Chancellor", Vector3(3.5, 0.0, -0.2), -78.0, "res://assets/models/characters/char_blackthorne_crossbow.glb", "", &"councilor_formal", Color(0.26, 0.20, 0.15), &"alistair"]
+		["aliya_jamiyeva", "Aliya Jamiyeva", "Sovereign Consort", Vector3(-3.0, 0.0, -3.5), 24.0, "res://assets/models/characters/char_black_banner_infantry.glb", "", &"councilor_formal", Color(0.32, 0.14, 0.19), &"aliya"],
+		["cedric_ravenshield", "Cedric Ravenshield", "Black Banner Marshal", Vector3(3.0, 0.0, -3.5), -24.0, "res://assets/models/characters/char_black_banner_infantry.glb", "wpn_black_banner_halberd", &"halberd_guard", Color(0.20, 0.22, 0.26), &"cedric"],
+		["korvin_varga", "Korvin Varga", "Deep Reach Master Engineer", Vector3(-3.5, 0.0, -0.4), 48.0, "res://assets/models/characters/char_blackthorne_crossbow.glb", "", &"councilor_formal", Color(0.30, 0.26, 0.21), &"korvin"],
+		["alistair_penrose", "Lord Alistair Penrose", "House Chancellor", Vector3(3.5, 0.0, -0.2), -48.0, "res://assets/models/characters/char_blackthorne_crossbow.glb", "", &"councilor_formal", Color(0.26, 0.20, 0.15), &"alistair"]
 	]
 	for spec: Variant in npcs:
 		var arr: Array = spec as Array

@@ -106,11 +106,14 @@ void fragment() {
 	vec2 macro_uv = world_uv * vec2(26.0, 13.0);
 	vec2 detail_uv = world_uv * vec2(260.0, 130.0);
 
-	// Rich Nordic PBR photogrammetry textures (cool basalt-granite, moss-heather, dark pine floor, crisp snow)
+	// Rich Nordic PBR photogrammetry textures (desaturated cold granite-slate, moss-heather, dark pine floor, crisp snow)
 	vec3 rock_raw = texture(tex_rock, tile_uv).rgb;
 	vec3 rock_macro = texture(tex_rock, macro_uv).rgb;
-	vec3 rock_albedo = mix(rock_raw, rock_macro, 0.35) * vec3(0.46, 0.49, 0.54);
-	vec3 dark_basalt = rock_albedo * vec3(0.56, 0.60, 0.66);
+	vec3 rock_mix = mix(rock_raw, rock_macro, 0.38);
+	float rock_luma = dot(rock_mix, vec3(0.299, 0.587, 0.114));
+	// Convert warm rock into crisp cold northern granite-slate (eliminates yellowish clay slopes!)
+	vec3 rock_albedo = mix(rock_mix, vec3(rock_luma), 0.72) * vec3(0.50, 0.54, 0.60);
+	vec3 dark_basalt = rock_albedo * vec3(0.54, 0.58, 0.65);
 
 	vec3 grass_albedo = texture(tex_grass, tile_uv).rgb * vec3(0.46, 0.56, 0.38);
 	vec3 heather_albedo = texture(tex_forest, tile_uv * 0.85).rgb * vec3(0.42, 0.44, 0.33);
@@ -144,8 +147,9 @@ void fragment() {
 	vec3 snow_lit = mix(snow_albedo * vec3(0.84, 0.90, 0.98), snow_albedo, smoothstep(0.25, 0.75, n_fine));
 	terrain_col = mix(terrain_col, snow_lit, snow_mask);
 
-	// Micro relief AO contrast
-	terrain_col *= (0.82 + n_fine * 0.30);
+	// Micro relief AO contrast + sweeping overhead Nordic cloud shadows across valleys & peaks!
+	float cloud_shadow = smoothstep(0.36, 0.76, fbm(world_uv * vec2(16.0, 8.0) + vec2(TIME * 0.014, TIME * 0.007)));
+	terrain_col *= (0.82 + n_fine * 0.30) * mix(1.0, 0.76, cloud_shadow * (1.0 - parchment_blend));
 
 	// Disciplined CK3 Political Overlay & Brass-Engraved Realm Borders
 	if (v_land > 0.5) {

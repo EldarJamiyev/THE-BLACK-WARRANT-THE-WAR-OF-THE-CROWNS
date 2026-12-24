@@ -205,6 +205,18 @@ func dispatch_elector_envoy(elector_id: String) -> void:
 		rec["pledged"] = true
 		electors_pledged += 1
 		add_chronicle("SEALED PLEDGE: %s now supports House Garamov's High Throne claim (%d / %d Electors)." % [rec["name"], electors_pledged, electors_total])
+		if electors_pledged >= electors_required:
+			speed = 0
+			dispatch_offered.emit({
+				"id": "high_throne_acclamation",
+				"title": "ACCLAMATION OF THE HIGH THRONE",
+				"subtitle": "Four of Seven Electors Sworn · Lawful Mandate Achieved",
+				"body": "Four of the Seven Electors have affixed their wax seals to Eldar Garamov's warrant. The northern bells of Blackthorne Keep ring across the closed frontier — Valedorn awaits your coronation.",
+				"choices": [
+					{ "label": "Accept the Crown in Lawful Order (+5,000 SM)", "grain": 0, "sm": 5000, "note": "Grand Duke Eldar Garamov accepted the lawful High Throne mandate by 4-of-7 Elector writ." },
+					{ "label": "Continue Securing the Northern Marches (+500 t Grain)", "grain": 500, "sm": 0, "note": "Eldar deferred coronation pomp to reinforce northern winter granaries first (+500 t)." }
+				]
+			})
 	else:
 		add_chronicle("Sealed envoy dispatched to %s (Standing now %d/100)." % [rec["name"], int(rec["standing"])])
 	AudioManager.play_sfx("wax-seal")

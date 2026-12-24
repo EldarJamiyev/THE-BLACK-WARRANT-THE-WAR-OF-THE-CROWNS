@@ -144,6 +144,28 @@ func _build_columns() -> void:
 	_parley_log.add_theme_color_override("default_color", UITokens.INK_DARK)
 	rv.add_child(_parley_log)
 
+	# 1-Click Canonical Quick-Parley Topic Chips above input
+	var topic_hb := HBoxContainer.new()
+	topic_hb.add_theme_constant_override("separation", 6)
+	rv.add_child(topic_hb)
+	for topic: Array in [
+		["Winter Grain", "Report our winter grain reserves and convoy security."],
+		["High Throne", "Where stand the Seven Electors of Valedorn?"],
+		["Deep Reach", "Report on Korvin Varga and the five Deep Reach strata."],
+		["Black Banner", "Assess readiness of the Black Banner and 31 watch stations."]
+	]:
+		var tb := Button.new()
+		tb.text = str(topic[0])
+		tb.add_theme_font_size_override("font_size", 11)
+		tb.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
+		tb.add_theme_color_override("font_color", UITokens.INK_DARK)
+		var q_line: String = str(topic[1])
+		tb.pressed.connect(func() -> void:
+			_parley_input.text = q_line
+			_send_parley()
+		)
+		topic_hb.add_child(tb)
+
 	var inp_hb := HBoxContainer.new()
 	inp_hb.add_theme_constant_override("separation", 8)
 	rv.add_child(inp_hb)

@@ -45,6 +45,8 @@ var _selection_ring: MeshInstance3D
 var _raven_mmi: MultiMeshInstance3D
 var _raven_orbits: Array[Dictionary] = []
 var _raider_nodes: Array[Dictionary] = []
+var _march_line_mi: MeshInstance3D
+var _march_line_mesh: ImmediateMesh
 
 func _ready() -> void:
 	_setup_environment_and_sun()
@@ -53,6 +55,7 @@ func _ready() -> void:
 	_preload_blender_models()
 	_build_settlements_3d()
 	_build_selection_ring()
+	_build_march_path_mesh()
 	_build_roads_3d()
 	_build_instanced_forests()
 	_build_soaring_ravens()
@@ -390,6 +393,21 @@ func _build_selection_ring() -> void:
 	_selection_ring.material_override = smat
 	_selection_ring.scale = Vector3(1.0, 0.18, 1.0)
 	add_child(_selection_ring)
+
+func _build_march_path_mesh() -> void:
+	_march_line_mesh = ImmediateMesh.new()
+	_march_line_mi = MeshInstance3D.new()
+	_march_line_mi.name = "MarchPath3D"
+	_march_line_mi.mesh = _march_line_mesh
+	var mmat := StandardMaterial3D.new()
+	mmat.albedo_color = Color(0.92, 0.74, 0.34)
+	mmat.emission_enabled = true
+	mmat.emission = Color(0.90, 0.70, 0.28) * 1.8
+	mmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_march_line_mi.material_override = mmat
+	_march_line_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_march_line_mi)
 
 func _build_settlements_3d() -> void:
 	var holder := Node3D.new()
@@ -1034,8 +1052,11 @@ func _process(delta: float) -> void:
 			mix_p.y = maxf(0.25, sample_height_at_uv(u, v))
 			army_node.position = mix_p
 			army_node.look_at(Vector3(b_pos.x, mix_p.y, b_pos.z), Vector3.UP)
+			_update_march_path_visual(mix_p, b_pos)
 		else:
 			army_node.position = a_pos + Vector3(2.2, 0.0, 1.8)
+			if _march_line_mesh != null:
+				_march_line_mesh.clear_surfaces()
 
 	# Camera controls & smooth damping
 	if title_orbit_mode:
@@ -1119,6 +1140,35 @@ func bind_labels_layer(ctrl: Control) -> void:
 		row.add_child(lbl)
 		labels_layer.add_child(pill)
 		_settlement_labels[sid] = { "panel": pill, "is_cap": is_cap or sid == "blackthorne_keep" }
+
+func _update_march_path_visual(from_p: Vector3, to_p: Vector3) -> void:
+	if _march_line_mesh == null:
+		return
+	_march_line_mesh.clear_surfaces()
+	var steps: int = 24
+	var w: float = 0.09
+	_march_line_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in range(steps):
+		if i % 2 == 1:
+			continue
+		var t0: float = float(i) / float(steps)
+		var t1: float = float(i + 1) / float(steps)
+		var p0: Vector3 = from_p.lerp(to_p, t0)
+		var p1: Vector3 = from_p.lerp(to_p, t1)
+		p0.y = maxf(0.24, sample_height_at_uv(clampf(p0.x / WORLD_W + 0.5, 0.0, 1.0), clampf(p0.z / WORLD_H + 0.5, 0.0, 1.0))) + 0.16
+		p1.y = maxf(0.24, sample_height_at_uv(clampf(p1.x / WORLD_W + 0.5, 0.0, 1.0), clampf(p1.z / WORLD_H + 0.5, 0.0, 1.0))) + 0.16
+		var fwd: Vector3 = p1 - p0
+		fwd.y = 0.0
+		if fwd.length_squared() < 0.0001:
+			continue
+		var side: Vector3 = Vector3(-fwd.z, 0.0, fwd.x).normalized() * w
+		_march_line_mesh.surface_add_vertex(p0 - side)
+		_march_line_mesh.surface_add_vertex(p1 + side)
+		_march_line_mesh.surface_add_vertex(p0 + side)
+		_march_line_mesh.surface_add_vertex(p0 - side)
+		_march_line_mesh.surface_add_vertex(p1 - side)
+		_march_line_mesh.surface_add_vertex(p1 + side)
+	_march_line_mesh.surface_end()
 
 func _update_screen_labels() -> void:
 	if labels_layer == null:

@@ -143,8 +143,8 @@ func _build_bottom_orders() -> void:
 	bar.anchor_top = 1.0
 	bar.anchor_right = 0.5
 	bar.anchor_bottom = 1.0
-	bar.offset_left = -525
-	bar.offset_right = 525
+	bar.offset_left = -580
+	bar.offset_right = 580
 	bar.offset_top = -70
 	bar.offset_bottom = -16
 	bar.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
@@ -158,7 +158,7 @@ func _build_bottom_orders() -> void:
 	for ord: Array in [["F1 Hold", "hold"], ["F2 Shieldwall", "shieldwall"], ["F3 Charge", "charge"], ["F4 Volley", "volley"]]:
 		var b := Button.new()
 		b.text = str(ord[0])
-		b.custom_minimum_size = Vector2(106, 36)
+		b.custom_minimum_size = Vector2(102, 36)
 		var oid: String = str(ord[1])
 		b.pressed.connect(func() -> void:
 			set_active_order(oid)
@@ -167,10 +167,10 @@ func _build_bottom_orders() -> void:
 		hb.add_child(b)
 		_order_buttons[oid] = b
 
-	for spec: Array in [["[R] Rally", "rally"], ["[T] Brace", "brace"], ["[G] Fire", "fire_volley"]]:
+	for spec: Array in [["[R] Rally", "rally"], ["[T] Brace", "brace"], ["[G] Fire", "fire_volley"], ["[V] Lead", "hero_mode"]]:
 		var ab := Button.new()
 		ab.text = str(spec[0])
-		ab.custom_minimum_size = Vector2(98, 36)
+		ab.custom_minimum_size = Vector2(94, 36)
 		ab.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
 		ab.add_theme_font_override("font", UITokens.font_display())
 		ab.add_theme_font_size_override("font_size", 12)

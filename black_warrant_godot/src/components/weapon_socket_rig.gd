@@ -272,46 +272,81 @@ func apply_character_regalia(archetype: StringName) -> void:
 			_add_flowing_cape(chest_att, Color(0.36, 0.10, 0.10), Color(0.14, 0.06, 0.06), 1.10, 0.52)
 
 func _add_fur_mantle(chest_att: BoneAttachment3D, fur_mat: Material, brass_mat: Material, sc: float) -> void:
-	var torus := MeshInstance3D.new()
-	var tm := TorusMesh.new()
-	tm.inner_radius = 0.14 * sc
-	tm.outer_radius = 0.28 * sc
-	tm.rings = 16
-	tm.ring_segments = 10
-	torus.mesh = tm
-	torus.material_override = fur_mat
-	torus.position = Vector3(0.0, 0.15, 0.02)
-	torus.scale = Vector3(1.18, 0.72, 0.94)
-	chest_att.add_child(torus)
+	# Sculpted 7-segment layered northern wolf-fur shoulder pelt (hugs collarbones naturally, zero thick torus ring!)
+	for i: int in range(7):
+		var frac: float = float(i) / 6.0 - 0.5
+		var ang: float = frac * PI * 1.15
+		var tuft := MeshInstance3D.new()
+		var sm := SphereMesh.new()
+		sm.radius = (0.095 - absf(frac) * 0.025) * sc
+		sm.height = 0.13 * sc
+		sm.radial_segments = 10
+		sm.rings = 6
+		tuft.mesh = sm
+		tuft.material_override = fur_mat
+		tuft.position = Vector3(sin(ang) * 0.21 * sc, 0.145 - absf(frac) * 0.03, -cos(ang) * 0.13 * sc + 0.02)
+		tuft.scale = Vector3(1.15, 0.78, 0.92)
+		chest_att.add_child(tuft)
+
+	# Fluted metallic shoulder pauldron caps with hammered-brass trim on left & right shoulders
+	var steel_cap := StandardMaterial3D.new()
+	steel_cap.albedo_color = Color(0.20, 0.22, 0.26)
+	steel_cap.metallic = 0.85
+	steel_cap.roughness = 0.30
+	for sx_s: float in [-1.0, 1.0]:
+		var pauld := MeshInstance3D.new()
+		var pm := SphereMesh.new()
+		pm.radius = 0.12 * sc
+		pm.height = 0.15 * sc
+		pm.radial_segments = 12
+		pm.rings = 6
+		pauld.mesh = pm
+		pauld.material_override = steel_cap
+		pauld.position = Vector3(sx_s * 0.24 * sc, 0.10, 0.0)
+		pauld.scale = Vector3(0.95, 0.72, 1.08)
+		chest_att.add_child(pauld)
+
+		var trim := MeshInstance3D.new()
+		var tm := TorusMesh.new()
+		tm.inner_radius = 0.095 * sc
+		tm.outer_radius = 0.112 * sc
+		trim.mesh = tm
+		trim.material_override = brass_mat
+		trim.position = Vector3(sx_s * 0.24 * sc, 0.055, 0.0)
+		trim.rotation_degrees = Vector3(0.0, 0.0, sx_s * 18.0)
+		chest_att.add_child(trim)
 
 	# Twin hammered-brass cloak clasp medallions on front collarbones
-	for sx: float in [-0.14, 0.14]:
+	for sx: float in [-0.125, 0.125]:
 		var clasp := MeshInstance3D.new()
 		var cm := CylinderMesh.new()
-		cm.top_radius = 0.036
-		cm.bottom_radius = 0.036
-		cm.height = 0.022
+		cm.top_radius = 0.030
+		cm.bottom_radius = 0.030
+		cm.height = 0.018
 		clasp.mesh = cm
 		clasp.material_override = brass_mat
-		clasp.position = Vector3(sx * sc, 0.13, 0.15)
+		clasp.position = Vector3(sx * sc, 0.125, 0.155)
 		clasp.rotation_degrees = Vector3(82.0, 0.0, 0.0)
 		chest_att.add_child(clasp)
 
 func _add_chest_crest(chest_att: BoneAttachment3D, crimson_mat: Material, brass_mat: Material) -> void:
+	# Pointed heraldic heater-shield crest on chestplate (upper block + tapered base diamond)
 	var frame := MeshInstance3D.new()
 	var fm := BoxMesh.new()
-	fm.size = Vector3(0.14, 0.17, 0.03)
+	fm.size = Vector3(0.115, 0.115, 0.024)
 	frame.mesh = fm
 	frame.material_override = brass_mat
-	frame.position = Vector3(0.0, 0.02, 0.175)
+	frame.position = Vector3(0.0, 0.02, 0.172)
+	frame.rotation_degrees = Vector3(0.0, 0.0, 45.0)
 	chest_att.add_child(frame)
 
 	var core := MeshInstance3D.new()
 	var cm := BoxMesh.new()
-	cm.size = Vector3(0.11, 0.14, 0.034)
+	cm.size = Vector3(0.088, 0.088, 0.028)
 	core.mesh = cm
 	core.material_override = crimson_mat
-	core.position = Vector3(0.0, 0.02, 0.178)
+	core.position = Vector3(0.0, 0.02, 0.175)
+	core.rotation_degrees = Vector3(0.0, 0.0, 45.0)
 	chest_att.add_child(core)
 
 func _add_helm_crown(head_att: BoneAttachment3D, brass_mat: Material, steel_mat: Material, is_sovereign: bool) -> void:
@@ -347,24 +382,46 @@ func _add_helm_crown(head_att: BoneAttachment3D, brass_mat: Material, steel_mat:
 		head_att.add_child(visor)
 
 func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col: Color, length: float, width: float) -> void:
-	var pm := PlaneMesh.new()
-	pm.size = Vector2(width, length)
-	pm.subdivide_width = 6
-	pm.subdivide_depth = 10
+	# Tapered trapezoidal medieval cloak (narrow at shoulder clasps, gracefully flared at hem!)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var cols: int = 6
+	var rows: int = 10
+	for r: int in range(rows):
+		var v0: float = float(r) / float(rows)
+		var v1: float = float(r + 1) / float(rows)
+		var w0: float = lerpf(width * 0.56, width * 1.05, v0)
+		var w1: float = lerpf(width * 0.56, width * 1.05, v1)
+		var y0: float = -v0 * length
+		var y1: float = -v1 * length
+		var z0: float = -0.17 - v0 * 0.14
+		var z1: float = -0.17 - v1 * 0.14
+		for c: int in range(cols):
+			var u0: float = float(c) / float(cols)
+			var u1: float = float(c + 1) / float(cols)
+			var p00 := Vector3((u0 - 0.5) * w0, y0, z0)
+			var p10 := Vector3((u1 - 0.5) * w0, y0, z0)
+			var p01 := Vector3((u0 - 0.5) * w1, y1, z1)
+			var p11 := Vector3((u1 - 0.5) * w1, y1, z1)
+			st.set_uv(Vector2(u0, v0)); st.set_normal(Vector3(0, 0, -1)); st.add_vertex(p00)
+			st.set_uv(Vector2(u1, v0)); st.set_normal(Vector3(0, 0, -1)); st.add_vertex(p10)
+			st.set_uv(Vector2(u1, v1)); st.set_normal(Vector3(0, 0, -1)); st.add_vertex(p11)
+			st.set_uv(Vector2(u0, v0)); st.set_normal(Vector3(0, 0, -1)); st.add_vertex(p00)
+			st.set_uv(Vector2(u1, v1)); st.set_normal(Vector3(0, 0, -1)); st.add_vertex(p11)
+			st.set_uv(Vector2(u0, v1)); st.set_normal(Vector3(0, 0, -1)); st.add_vertex(p01)
+	var cape_mesh: ArrayMesh = st.commit()
 	var cape := MeshInstance3D.new()
 	cape.name = "FlowingCape3D"
-	cape.mesh = pm
+	cape.mesh = cape_mesh
 	if _cape_shader != null:
 		var sm := ShaderMaterial.new()
 		sm.shader = _cape_shader
 		sm.set_shader_parameter("cloth_color", outer_col)
 		sm.set_shader_parameter("trim_color", inner_col)
-		sm.set_shader_parameter("wind_strength", 0.075)
-		sm.set_shader_parameter("wind_speed", 2.1)
+		sm.set_shader_parameter("wind_strength", 0.065)
+		sm.set_shader_parameter("wind_speed", 2.0)
 		cape.material_override = sm
-	# Hang vertically behind shoulders (-Z back) draping outward away from legs!
-	cape.rotation_degrees = Vector3(-82.0, 180.0, 0.0)
-	cape.position = Vector3(0.0, 0.14 - length * 0.48, -0.22)
+	cape.position = Vector3(0.0, 0.14, 0.0)
 	chest_att.add_child(cape)
 
 func set_stance_mode(mode: StringName) -> void:

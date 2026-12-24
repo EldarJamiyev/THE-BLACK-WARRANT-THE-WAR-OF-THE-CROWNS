@@ -26,7 +26,11 @@ var _rally_cd: float = 0.0
 var _rally_buff_timer: float = 0.0
 var _brace_timer: float = 0.0
 var _slow_mo: bool = false
+var _hero_direct_mode: bool = false
+var _hero_attack_cd: float = 0.0
+var _hero_yaw: float = 0.0
 var _cam_shake: float = 0.0
+var _hitstop_timer: float = 0.0
 var _brazier_lights: Array[OmniLight3D] = []
 var _eldar_ring: MeshInstance3D = null
 var _rally_wave: MeshInstance3D = null
@@ -612,6 +616,9 @@ func start_battle(enemy_name: String) -> void:
 	current_order = "shieldwall"
 	active = true
 	_qa_closeup_active = false
+	_hero_direct_mode = false
+	_hero_attack_cd = 0.0
+	_hero_yaw = 0.0
 	_rally_cd = 0.0
 	_rally_buff_timer = 0.0
 	_cam_target = _default_cam_target
@@ -824,6 +831,39 @@ func toggle_tactical_slow_mo() -> void:
 	_slow_mo = not _slow_mo
 	Engine.time_scale = 0.28 if _slow_mo else 1.0
 
+func toggle_hero_direct_mode() -> void:
+	if not active or eldar_soldier == null or not is_instance_valid(eldar_soldier) or eldar_soldier.is_dead:
+		return
+	_hero_direct_mode = not _hero_direct_mode
+	if _hero_direct_mode:
+		_hero_yaw = 0.0
+		CampaignState.add_chronicle("Direct Command: Grand Duke Eldar Garamov leads the vanguard (WASD Move · LMB Cleave · RMB Shield · V Tactical View).")
+	AudioManager.play_sfx("sword-draw")
+
+func _perform_eldar_cleave() -> void:
+	if _hero_attack_cd > 0.0 or eldar_soldier == null or not is_instance_valid(eldar_soldier) or eldar_soldier.is_dead:
+		return
+	_hero_attack_cd = 0.55
+	if eldar_soldier.rig != null:
+		eldar_soldier.rig.set_stance_mode(&"none")
+		eldar_soldier.rig.play_anim(WeaponSocketRig.ANIM_ATTACK, true)
+		eldar_soldier.rig.apply_spring_recoil(Vector3(0.0, 0.0, 0.14))
+	AudioManager.play_sfx("sword-draw")
+	var fwd: Vector3 = Vector3(sin(_hero_yaw), 0.0, -cos(_hero_yaw)).normalized()
+	var hit_any: bool = false
+	for s: RiggedSoldier in soldiers:
+		if not is_instance_valid(s) or s.is_dead or s.unit_data == null or s.unit_data.friendly:
+			continue
+		var diff: Vector3 = s.global_position - eldar_soldier.global_position
+		diff.y = 0.0
+		var d: float = diff.length()
+		if d <= 3.6 and (d < 1.2 or diff.normalized().dot(fwd) > 0.15):
+			s.apply_damage(54.0, WeaponData.DamageType.ARMOR_PIERCING, vfx_pool, true)
+			hit_any = true
+	if hit_any:
+		_cam_shake = 0.24 * GameSettings.camera_shake_scale
+		_hitstop_timer = 0.035
+
 func issue_order(order_id: String) -> void:
 	if order_id == "rally":
 		trigger_sovereign_rally()
@@ -836,6 +876,9 @@ func issue_order(order_id: String) -> void:
 		return
 	if order_id == "slow_mo":
 		toggle_tactical_slow_mo()
+		return
+	if order_id == "hero_mode":
+		toggle_hero_direct_mode()
 		return
 	current_order = order_id
 	if order_id == "charge":
@@ -885,6 +928,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
+		if _hero_direct_mode and mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
+			_perform_eldar_cleave()
+			return
 		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
 			_cam_dist = clampf(_cam_dist * 0.88, 12.0, 56.0)
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
@@ -893,8 +939,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			_dragging_orbit = mb.pressed
 	elif event is InputEventMouseMotion and _dragging_orbit:
 		var mm := event as InputEventMouseMotion
-		_cam_yaw -= mm.relative.x * 0.005
-		_cam_pitch = clampf(_cam_pitch - mm.relative.y * 0.004, -1.15, -0.22)
+		if _hero_direct_mode:
+			_hero_yaw -= mm.relative.x * 0.0055
+		else:
+			_cam_yaw -= mm.relative.x * 0.005
+			_cam_pitch = clampf(_cam_pitch - mm.relative.y * 0.004, -1.15, -0.22)
 	elif event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
 		var kc: Key = (event as InputEventKey).keycode
 		if kc == KEY_R:
@@ -905,10 +954,25 @@ func _unhandled_input(event: InputEvent) -> void:
 			trigger_fire_volley()
 		elif kc == KEY_SPACE:
 			toggle_tactical_slow_mo()
+		elif kc == KEY_V:
+			toggle_hero_direct_mode()
 
 func _update_battle_camera(delta: float) -> void:
 	if battle_cam == null or _qa_closeup_active:
 		return
+	var shake_v := Vector3.ZERO
+	if _cam_shake > 0.005:
+		_cam_shake = maxf(0.0, _cam_shake - delta * 1.4)
+		shake_v = Vector3(randf_range(-1.0, 1.0), randf_range(-0.6, 0.6), randf_range(-1.0, 1.0)) * _cam_shake
+
+	if _hero_direct_mode and eldar_soldier != null and is_instance_valid(eldar_soldier) and not eldar_soldier.is_dead:
+		var ep: Vector3 = eldar_soldier.global_position
+		var back_off := Vector3(-sin(_hero_yaw) * 4.8, 2.7, cos(_hero_yaw) * 4.8)
+		var desired_pos: Vector3 = ep + back_off + shake_v
+		battle_cam.global_position = battle_cam.global_position.lerp(desired_pos, 1.0 - exp(-9.0 * delta))
+		battle_cam.look_at(ep + Vector3(0.0, 1.35, 0.0), Vector3.UP)
+		return
+
 	var move := Vector3.ZERO
 	if Input.is_key_pressed(KEY_W):
 		move.z -= 1.0
@@ -924,11 +988,34 @@ func _update_battle_camera(delta: float) -> void:
 		_cam_target.x = clampf(_cam_target.x, -26.0, 26.0)
 		_cam_target.z = clampf(_cam_target.z, -24.0, 24.0)
 	var offset := Vector3(0.0, sin(-_cam_pitch) * _cam_dist, cos(-_cam_pitch) * _cam_dist).rotated(Vector3.UP, _cam_yaw)
-	var shake_v := Vector3.ZERO
-	if _cam_shake > 0.005:
-		_cam_shake = maxf(0.0, _cam_shake - delta * 1.4)
-		shake_v = Vector3(randf_range(-1.0, 1.0), randf_range(-0.6, 0.6), randf_range(-1.0, 1.0)) * _cam_shake
 	battle_cam.look_at_from_position(_cam_target + offset + shake_v, _cam_target, Vector3.UP)
+
+func _step_eldar_direct_control(delta: float) -> void:
+	if eldar_soldier == null or not is_instance_valid(eldar_soldier) or eldar_soldier.is_dead:
+		_hero_direct_mode = false
+		return
+	_hero_attack_cd = maxf(0.0, _hero_attack_cd - delta)
+	var inp := Vector2.ZERO
+	if Input.is_key_pressed(KEY_W): inp.y -= 1.0
+	if Input.is_key_pressed(KEY_S): inp.y += 1.0
+	if Input.is_key_pressed(KEY_A): inp.x -= 1.0
+	if Input.is_key_pressed(KEY_D): inp.x += 1.0
+	var spd: float = 7.4 if Input.is_key_pressed(KEY_SHIFT) else 5.2
+	if inp.length_squared() > 0.01:
+		var dir: Vector3 = Vector3(inp.x, 0.0, inp.y).normalized().rotated(Vector3.UP, _hero_yaw)
+		eldar_soldier.global_position += dir * spd * delta
+		eldar_soldier.global_position.x = clampf(eldar_soldier.global_position.x, -26.0, 26.0)
+		eldar_soldier.global_position.z = clampf(eldar_soldier.global_position.z, -20.0, 20.0)
+		eldar_soldier.rotation.y = lerp_angle(eldar_soldier.rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-12.0 * delta))
+		if eldar_soldier.rig != null and _hero_attack_cd <= 0.15:
+			eldar_soldier.rig.set_stance_mode(&"none")
+			eldar_soldier.rig.play_anim(WeaponSocketRig.ANIM_RUN if spd > 6.0 else WeaponSocketRig.ANIM_WALK)
+	elif eldar_soldier.rig != null and _hero_attack_cd <= 0.0:
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+			eldar_soldier.rig.set_stance_mode(&"none")
+			eldar_soldier.rig.play_anim(WeaponSocketRig.ANIM_BLOCK)
+		elif eldar_soldier.rig.stance_mode != &"sovereign_ready":
+			eldar_soldier.rig.set_stance_mode(&"sovereign_ready")
 
 func _physics_process(delta: float) -> void:
 	if not visible:
@@ -963,12 +1050,20 @@ func _physics_process(delta: float) -> void:
 		_volley_timer = 0.0
 		_trigger_manual_volley()
 
+	if _hitstop_timer > 0.0:
+		_hitstop_timer = maxf(0.0, _hitstop_timer - delta)
+		return
+
+	if _hero_direct_mode:
+		_step_eldar_direct_control(delta)
+
 	var alive_f: int = 0
 	var alive_e: int = 0
 	for s: RiggedSoldier in soldiers:
 		if not is_instance_valid(s):
 			continue
-		s.step_ai(delta, soldiers, current_order, token_manager, vfx_pool)
+		if not (_hero_direct_mode and s == eldar_soldier):
+			s.step_ai(delta, soldiers, current_order, token_manager, vfx_pool)
 		if not s.is_dead and s.unit_data != null:
 			if s.unit_data.friendly:
 				alive_f += 1

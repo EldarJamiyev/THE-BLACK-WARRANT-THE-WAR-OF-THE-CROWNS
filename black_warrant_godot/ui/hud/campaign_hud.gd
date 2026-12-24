@@ -6,6 +6,7 @@ extends Control
 signal nav_selected(tab_id: String)
 signal lens_selected(lens_id: String)
 signal focus_home_requested()
+signal bookmark_requested(settlement_id: String)
 signal save_requested()
 
 var chip_treasury: ResourceChip
@@ -25,6 +26,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_top_bar()
 	_build_left_rail()
+	_build_bookmark_strip()
 	_build_lens_dock()
 	set_active_nav("war_table")
 	set_active_lens("terrain")
@@ -191,6 +193,34 @@ func _build_left_rail() -> void:
 		btn.configure(str(arr[1]), str(arr[2]), str(arr[3]))
 		btn.pressed.connect(func() -> void: nav_selected.emit(tab_id))
 		nav_buttons[tab_id] = btn
+
+func _build_bookmark_strip() -> void:
+	# Compact bottom-left Sovereign Realm Quick-Jump Bookmarks (1-click jump across the 120-seat continent)
+	var strip := PanelContainer.new()
+	strip.anchor_left = 0.0
+	strip.anchor_top = 1.0
+	strip.anchor_right = 0.0
+	strip.anchor_bottom = 1.0
+	strip.offset_left = 108
+	strip.offset_top = -54
+	strip.offset_right = 574
+	strip.offset_bottom = -14
+	strip.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+	add_child(strip)
+
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 5)
+	strip.add_child(hb)
+
+	for bm: Array in [["Blackthorne", "blackthorne_keep"], ["Frostgate", "frostgate"], ["Greybridge", "greybridge"], ["Valedorn", "valedorn"], ["Aurevannis", "aurevannis"]]:
+		var b := Button.new()
+		b.text = str(bm[0])
+		b.custom_minimum_size = Vector2(84, 26)
+		b.add_theme_font_size_override("font_size", 11)
+		b.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
+		var sid: String = str(bm[1])
+		b.pressed.connect(func() -> void: bookmark_requested.emit(sid))
+		hb.add_child(b)
 
 func _build_lens_dock() -> void:
 	var dock := PanelContainer.new()

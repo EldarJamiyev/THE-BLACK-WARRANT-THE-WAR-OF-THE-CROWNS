@@ -34,6 +34,9 @@ var modal_backdrop: ColorRect
 var modal_title: Label
 var modal_sub: Label
 var modal_body: Control
+var _fade_veil: ColorRect
+var _fade_tween: Tween
+var _automated_run: bool = false
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -54,8 +57,10 @@ func _ready() -> void:
 	AudioManager.play_mood("title")
 
 	if OS.get_cmdline_user_args().has("--smoke-test"):
+		_automated_run = true
 		_run_automated_smoke_test()
 	elif OS.get_cmdline_user_args().has("--capture-qa"):
+		_automated_run = true
 		_run_automated_qa_captures()
 
 func _instantiate_modular_ui() -> void:
@@ -86,6 +91,21 @@ func _instantiate_modular_ui() -> void:
 	add_child(telemetry_overlay)
 	dev_console = DevConsole.new()
 	add_child(dev_console)
+
+	_fade_veil = ColorRect.new()
+	_fade_veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade_veil.color = Color(0.04, 0.03, 0.02, 0.0)
+	_fade_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_fade_veil)
+
+func _pulse_scene_fade() -> void:
+	if _automated_run or _fade_veil == null:
+		return
+	if _fade_tween != null and _fade_tween.is_valid():
+		_fade_tween.kill()
+	_fade_veil.color.a = 0.82
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(_fade_veil, "color:a", 0.0, 0.34).set_trans(Tween.TRANS_SINE)
 
 func _build_modal_shell() -> void:
 	modal_backdrop = ColorRect.new()
@@ -166,6 +186,11 @@ func _connect_signals() -> void:
 	campaign_hud.nav_selected.connect(_on_nav_selected)
 	campaign_hud.lens_selected.connect(func(lid: String) -> void: world_3d.set_lens(lid))
 	campaign_hud.focus_home_requested.connect(func() -> void: world_3d.focus_settlement("blackthorne_keep", false))
+	campaign_hud.bookmark_requested.connect(func(sid: String) -> void:
+		CampaignState.selected_settlement_id = sid
+		world_3d.focus_settlement(sid, false)
+		settlement_inspector.inspect_settlement(sid)
+	)
 	campaign_hud.save_requested.connect(func() -> void:
 		if CampaignState.save_campaign():
 			toast.show_message("Sovereign Chronicle sealed and saved.")
@@ -321,6 +346,7 @@ func _open_settings_screen() -> void:
 	_open_modal("GAME & ACCESSIBILITY", "GODOT 4.8 VULKAN FORWARD+ · AUDIO BUSES · CONTROLS", scr)
 
 func _launch_battle(enemy_name: String) -> void:
+	_pulse_scene_fade()
 	_close_modal()
 	settlement_inspector.visible = false
 	campaign_hud.visible = false
@@ -348,6 +374,7 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 	_exit_battle()
 
 func _set_keep_mode(active_keep: bool) -> void:
+	_pulse_scene_fade()
 	if damage_numbers != null:
 		damage_numbers.clear_all()
 	if active_keep:
@@ -405,6 +432,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif settlement_inspector.visible: settlement_inspector.visible = false
 		elif event.keycode == KEY_K and (campaign_hud.visible or keep_hud.visible) and not modal_backdrop.visible:
 			_set_keep_mode(not keep_hud.visible)
+		elif event.keycode == KEY_C and campaign_hud.visible and not modal_backdrop.visible:
+			_open_court_screen("")
+		elif event.keycode == KEY_M and campaign_hud.visible and not modal_backdrop.visible:
+			_open_archive_screen()
 		elif event.keycode == KEY_HOME and campaign_hud.visible:
 			world_3d.focus_settlement("blackthorne_keep", false)
 		elif event.keycode == KEY_F5 and campaign_hud.visible:

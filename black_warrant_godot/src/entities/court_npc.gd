@@ -78,14 +78,14 @@ func _process(delta: float) -> void:
 	# Subtle grounded aristocratic breathing & weight shift
 	rig.position.y = sin(_sway_phase * 1.45 + global_position.x) * 0.010
 	rig.rotation.z = sin(_sway_phase * 0.72 + global_position.z) * 0.012
-	# Quiet deference: gently orient toward Eldar Garamov when he approaches within 6m
+	# Quiet deference: gently orient toward Eldar Garamov (+Z character forward) when he approaches within 8.5m
 	if _track_target != null and is_instance_valid(_track_target):
 		var to_p: Vector3 = _track_target.global_position - global_position
 		to_p.y = 0.0
 		var target_yaw: float = _base_yaw
-		if to_p.length() < 6.5 and to_p.length() > 0.4:
-			target_yaw = atan2(-to_p.x, -to_p.z)
-		rotation.y = lerp_angle(rotation.y, target_yaw, 1.0 - exp(-delta * 3.2))
+		if to_p.length() < 8.5 and to_p.length() > 0.4:
+			target_yaw = atan2(to_p.x, to_p.z)
+		rotation.y = lerp_angle(rotation.y, target_yaw, 1.0 - exp(-delta * 3.8))
 
 func get_interact_label() -> String:
 	return "Parley with %s" % display_name
