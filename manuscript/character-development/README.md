@@ -313,3 +313,8 @@ The completed [15B companion chapter, *The Hours That Do Not Belong to the Banne
 ## Character realism and gameplay consequence contract
 
 The current authoring and gameplay standard is consolidated in [Character Realism, Causality and Ensemble Consequence Contract](../../docs/CHARACTER_REALISM_AND_ENSEMBLE_CONSEQUENCE_CONTRACT.md). It applies first-principles, material-scarcity, adversarial-stress, real-world hinge, systems-coupling, strict-invariant, seven-axis psychology, unspoken-debt, subtext, lived-in detail, varied-rhythm, zero-plot-armor and trope-audit requirements to existing characters and the current event engine. It adds no separate relationship or quest system.
+
+
+## Regional polity and corridor cycle — 24 December 2026
+
+[**Volume XLI — The Roads Must Answer**](./expanded-journeys/41-the-roads-must-answer.md) adds eight canon-bounded regional story chains for twenty-four existing characters across the Marcher League, Eastern Steppe, Avarran, Ordel, Skeld, Thornwald, Veyrmark and Lumenhold. The material is linked to the existing character journey registry and the live authored-event engine. It adds **24 conditional campaign stages and 72 choices**, using existing event memory, Chronicle, settlement, polity, institution, relationship and save/load pathways. It does not create new NPCs, full-length viewpoint chapters, offices, military strength, routes, resource pools or predetermined political outcomes. The 27-file completed character chapter register remains unchanged.
