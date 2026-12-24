@@ -33,17 +33,17 @@ void fragment() {
 	float w2 = vnoise(uv2);
 	float waves = (w1 + w2) * 0.5;
 
-	vec3 deep_sea = vec3(0.035, 0.085, 0.135);
-	vec3 shallow_sea = vec3(0.11, 0.24, 0.30);
+	vec3 deep_sea = vec3(0.028, 0.064, 0.105);
+	vec3 shallow_sea = vec3(0.078, 0.165, 0.215);
 	vec3 sea_col = mix(shallow_sea, deep_sea, smoothstep(0.0, 0.65, depth_raw));
 
-	// Coastal surf foam shimmer near shorelines
-	float coast = smoothstep(0.08, 0.55, rv.b) + (1.0 - smoothstep(0.0, 0.12, depth_raw)) * 0.55;
-	float foam = clamp(coast * (0.5 + 0.5 * sin(TIME * 2.2 + waves * 8.0)), 0.0, 0.85);
-	sea_col = mix(sea_col, vec3(0.76, 0.84, 0.89), foam * 0.52);
+	// Disciplined coastal surf foam shimmer strictly near shorelines
+	float coast = smoothstep(0.28, 0.72, rv.b) * 0.65 + (1.0 - smoothstep(0.0, 0.08, depth_raw)) * 0.42;
+	float foam = clamp(coast * (0.45 + 0.55 * sin(TIME * 2.0 + waves * 7.0)), 0.0, 0.65);
+	sea_col = mix(sea_col, vec3(0.58, 0.67, 0.73), foam * 0.44);
 
-	// Subtle sunlit wave highlights
-	sea_col += vec3(0.04, 0.06, 0.07) * smoothstep(0.55, 0.85, waves);
+	// Subtle sunlit wave glint
+	sea_col += vec3(0.025, 0.04, 0.05) * smoothstep(0.62, 0.88, waves);
 
 	if (parchment_blend > 0.01) {
 		vec3 chart_sea = mix(vec3(0.68, 0.64, 0.54), vec3(0.56, 0.53, 0.45), depth_raw);

@@ -16,61 +16,183 @@ func _ready() -> void:
 	visible = false
 	_build_arena()
 
+func _compute_mesh_aabb(node: Node3D, parent_xf: Transform3D = Transform3D.IDENTITY) -> Dictionary:
+	var has_box := false
+	var combined := AABB()
+	var cur_xf := parent_xf * node.transform
+	if node is MeshInstance3D:
+		var mi := node as MeshInstance3D
+		if mi.mesh != null:
+			var local_aabb := mi.mesh.get_aabb()
+			for i in range(8):
+				var corner := cur_xf * local_aabb.get_endpoint(i)
+				if not has_box:
+					combined = AABB(corner, Vector3.ZERO)
+					has_box = true
+				else:
+					combined = combined.expand(corner)
+	for child in node.get_children():
+		if child is Node3D:
+			var sub := _compute_mesh_aabb(child as Node3D, cur_xf)
+			if sub["valid"]:
+				if not has_box:
+					combined = sub["aabb"]
+					has_box = true
+				else:
+					combined = combined.merge(sub["aabb"])
+	return { "valid": has_box, "aabb": combined }
+
+func _load_glb_normalized(mid: String, target_span: float, sink_y: float = 0.15) -> Node3D:
+	var abs_p := ProjectSettings.globalize_path("res://assets_3d/%s.glb" % mid)
+	if not FileAccess.file_exists(abs_p):
+		return null
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	if doc.append_from_file(abs_p, state) != OK:
+		return null
+	var inst := doc.generate_scene(state)
+	if not (inst is Node3D):
+		return null
+	var n3 := inst as Node3D
+	var wrapper := Node3D.new()
+	wrapper.add_child(n3)
+	var res := _compute_mesh_aabb(n3)
+	if res["valid"]:
+		var aabb: AABB = res["aabb"]
+		var max_horiz := maxf(0.001, maxf(aabb.size.x, aabb.size.z))
+		var sc := target_span / max_horiz
+		n3.scale = Vector3.ONE * sc
+		var center := aabb.get_center()
+		n3.position = Vector3(-center.x * sc, -aabb.position.y * sc - sink_y, -center.z * sc)
+	return wrapper
+
 func _build_arena() -> void:
 	battle_cam = Camera3D.new()
-	battle_cam.fov = 46.0
+	battle_cam.fov = 42.0
+	battle_cam.far = 420.0
 	add_child(battle_cam)
-	battle_cam.look_at_from_position(Vector3(0.0, 26.0, 34.0), Vector3(0.0, 0.0, 0.0), Vector3.UP)
+	battle_cam.look_at_from_position(Vector3(24.0, 17.0, 26.0), Vector3(0.0, 1.4, 0.0), Vector3.UP)
 
 	var sun := DirectionalLight3D.new()
-	sun.light_color = Color(1.0, 0.86, 0.72)
-	sun.light_energy = 1.55
+	sun.light_color = Color(1.0, 0.87, 0.72)
+	sun.light_energy = 1.38
 	sun.shadow_enabled = true
-	sun.rotation_degrees = Vector3(-42.0, -35.0, 0.0)
+	sun.shadow_bias = 0.04
+	sun.rotation_degrees = Vector3(-36.0, -40.0, 0.0)
 	add_child(sun)
 
-	# Ground snowy highland battlefield floor
+	# Expansive textured highland river valley floor (no visible void edges!)
 	var ground := MeshInstance3D.new()
 	var gm := PlaneMesh.new()
-	gm.size = Vector2(96.0, 64.0)
+	gm.size = Vector2(360.0, 320.0)
 	ground.mesh = gm
 	var gmat := StandardMaterial3D.new()
-	gmat.albedo_color = Color(0.24, 0.25, 0.23)
+	gmat.albedo_texture = Vault.load_art_texture("assets/textures/micro/meadow-grass.webp")
+	gmat.albedo_color = Color(0.50, 0.56, 0.46)
+	gmat.uv1_scale = Vector3(36.0, 32.0, 1.0)
 	gmat.roughness = 0.92
 	ground.material_override = gmat
 	add_child(ground)
 
-	# Glacial river gorge cutting across the center
+	# Sculpted stone-gravel riverbanks flanking the glacial gorge (triplanar PBR, zero UV stretch!)
+	var bank_mat := StandardMaterial3D.new()
+	bank_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
+	bank_mat.albedo_color = Color(0.46, 0.45, 0.42)
+	bank_mat.uv1_triplanar = true
+	bank_mat.uv1_scale = Vector3(0.28, 0.28, 0.28)
+	bank_mat.roughness = 0.94
+	for bz in [-6.8, 6.8]:
+		var bank := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(360.0, 0.24, 3.6)
+		bank.mesh = bm
+		bank.material_override = bank_mat
+		bank.position = Vector3(0.0, 0.04, bz)
+		add_child(bank)
+
+	# Distant alpine mountain wall encircling the northern valley horizon
+	var ridge_mat := StandardMaterial3D.new()
+	ridge_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
+	ridge_mat.albedo_color = Color(0.32, 0.35, 0.40)
+	ridge_mat.roughness = 0.94
+	var snow_cap_mat := StandardMaterial3D.new()
+	snow_cap_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-snow.webp")
+	snow_cap_mat.albedo_color = Color(0.76, 0.80, 0.86)
+	snow_cap_mat.roughness = 0.88
+	var ridge_specs := [
+		[Vector3(-68, 12, -62), 28.0, 34.0],
+		[Vector3(-24, 15, -72), 32.0, 42.0],
+		[Vector3(28, 14, -68), 30.0, 38.0],
+		[Vector3(72, 11, -56), 26.0, 32.0],
+		[Vector3(-76, 10, -14), 24.0, 28.0],
+		[Vector3(-72, 10, 32), 24.0, 28.0],
+	]
+	for spec in ridge_specs:
+		var pos_r: Vector3 = spec[0]
+		var rad_r: float = spec[1]
+		var h_r: float = spec[2]
+		var mtn := MeshInstance3D.new()
+		var mm := CylinderMesh.new()
+		mm.top_radius = rad_r * 0.22
+		mm.bottom_radius = rad_r
+		mm.height = h_r
+		mm.radial_segments = 9
+		mtn.mesh = mm
+		mtn.material_override = ridge_mat
+		mtn.position = pos_r
+		add_child(mtn)
+
+	# Shimmering glacial river cutting cleanly beneath Greybridge
 	var river := MeshInstance3D.new()
 	var rm := BoxMesh.new()
-	rm.size = Vector2(96.0, 10.5).x * Vector3(1, 0, 0) + Vector3(0, 0.16, 10.5)
+	rm.size = Vector3(360.0, 0.16, 11.0)
 	river.mesh = rm
 	var rmat := StandardMaterial3D.new()
-	rmat.albedo_color = Color(0.11, 0.23, 0.30)
-	rmat.roughness = 0.15
-	rmat.metallic = 0.25
+	rmat.albedo_color = Color(0.08, 0.18, 0.25)
+	rmat.roughness = 0.14
+	rmat.metallic = 0.30
 	river.material_override = rmat
-	river.position = Vector3(0.0, 0.04, 0.0)
+	river.position = Vector3(0.0, 0.06, 0.0)
 	add_child(river)
 
-	# Place real 8K Blender Greybridge Crossing arch spanning the river
-	if ResourceLoader.exists("res://assets_3d/greybridge-crossing.glb"):
-		var bridge_scene = load("res://assets_3d/greybridge-crossing.glb")
-		if bridge_scene is PackedScene:
-			var bridge: Node3D = bridge_scene.instantiate()
-			bridge.scale = Vector3.ONE * 1.35
-			bridge.rotation_degrees = Vector3(0.0, 90.0, 0.0)
-			add_child(bridge)
+	# Real 8K Blender Greybridge Crossing — normalized to 16.5m span across the 11m river!
+	var bridge := _load_glb_normalized("greybridge-crossing", 16.5, 0.35)
+	if bridge != null:
+		bridge.rotation_degrees = Vector3(0.0, 90.0, 0.0)
+		add_child(bridge)
 
-	# Flank pines & basalt boundary cairns
-	if ResourceLoader.exists("res://assets_3d/black-pine.glb"):
-		var pine_scene = load("res://assets_3d/black-pine.glb")
-		if pine_scene is PackedScene:
-			for p in [Vector3(-24, 0, -14), Vector3(-18, 0, 15), Vector3(22, 0, -15), Vector3(25, 0, 14), Vector3(-28, 0, 6), Vector3(28, 0, -6)]:
-				var tree: Node3D = pine_scene.instantiate()
-				tree.position = p
-				tree.scale = Vector3.ONE * 1.4
-				add_child(tree)
+	# Real 8K Blender Watch Braziers with warm firelight flanking the bridgeheads
+	for bp in [Vector3(-4.4, 0.0, 7.2), Vector3(4.4, 0.0, 7.2), Vector3(-4.4, 0.0, -7.2), Vector3(4.4, 0.0, -7.2)]:
+		var bz := _load_glb_normalized("watch-brazier-heather", 1.15, 0.05)
+		if bz != null:
+			bz.position = bp
+			add_child(bz)
+		var bl := OmniLight3D.new()
+		bl.light_color = Color(1.0, 0.60, 0.24)
+		bl.light_energy = 2.6
+		bl.omni_range = 12.0
+		bl.position = bp + Vector3(0, 2.2, 0)
+		add_child(bl)
+
+	# Real 8K Blender Black Pines & Frontier Cairns framing the battlefield flanks
+	var pine_spots := [
+		Vector3(-22, 0, -14), Vector3(-16, 0, -19), Vector3(-28, 0, -24),
+		Vector3(-19, 0, 15), Vector3(-26, 0, 11), Vector3(-31, 0, 19),
+		Vector3(20, 0, -16), Vector3(26, 0, -22), Vector3(17, 0, -26),
+		Vector3(22, 0, 14), Vector3(29, 0, 10), Vector3(19, 0, 21),
+		Vector3(-34, 0, -8), Vector3(34, 0, -9)
+	]
+	for p in pine_spots:
+		var tree := _load_glb_normalized("black-pine", 4.4, 0.15)
+		if tree != null:
+			tree.position = p
+			tree.rotation_degrees.y = fmod(abs(p.x * 19.0 + p.z * 37.0), 360.0)
+			add_child(tree)
+	for cp2 in [Vector3(-11.5, 0, 9.8), Vector3(11.5, 0, -9.8)]:
+		var cairn := _load_glb_normalized("frontier-cairn", 1.5, 0.10)
+		if cairn != null:
+			cairn.position = cp2
+			add_child(cairn)
 
 func start_battle(enemy_name: String) -> void:
 	enemy_label = enemy_name
@@ -82,15 +204,17 @@ func start_battle(enemy_name: String) -> void:
 	AudioManager.play_mood("war")
 	AudioManager.play_sfx("war-horn")
 
-	# Spawn 3 Friendly Black Banner / Warden Companies (South side)
-	_spawn_company("Black Banner Vanguard", true, Vector3(0.0, 0.0, 14.0), 100, Color(0.10, 0.11, 0.13), Color(0.86, 0.70, 0.34))
-	_spawn_company("Domain Shieldwall", true, Vector3(-10.0, 0.0, 16.0), 90, Color(0.18, 0.24, 0.30), Color(0.76, 0.65, 0.36))
-	_spawn_company("Blackthorne Crossbows", true, Vector3(10.0, 0.0, 18.0), 75, Color(0.16, 0.15, 0.14), Color(0.84, 0.66, 0.30))
+	# Spawn 3 Friendly Black Banner / Warden Companies (South side of Greybridge)
+	_spawn_company("Black Banner Vanguard", true, Vector3(0.0, 0.0, 12.0), 100, Color(0.10, 0.11, 0.14), Color(0.88, 0.72, 0.34))
+	_spawn_company("Domain Shieldwall", true, Vector3(-9.5, 0.0, 13.5), 90, Color(0.16, 0.22, 0.28), Color(0.78, 0.66, 0.36))
+	_spawn_company("Blackthorne Crossbows", true, Vector3(9.5, 0.0, 14.5), 75, Color(0.16, 0.15, 0.14), Color(0.84, 0.66, 0.30))
 
-	# Spawn 3 Enemy Companies (North side)
-	_spawn_company("Enemy Heavy Foot", false, Vector3(0.0, 0.0, -14.0), 95, Color(0.48, 0.14, 0.14), Color(0.85, 0.45, 0.35))
-	_spawn_company("Enemy Raiders", false, Vector3(-11.0, 0.0, -16.0), 80, Color(0.42, 0.18, 0.12), Color(0.80, 0.40, 0.30))
-	_spawn_company("Enemy Bowmen", false, Vector3(11.0, 0.0, -18.0), 70, Color(0.38, 0.16, 0.16), Color(0.75, 0.38, 0.28))
+	# Spawn 3 Enemy Companies (North side of Greybridge)
+	_spawn_company("Enemy Heavy Foot", false, Vector3(0.0, 0.0, -12.0), 95, Color(0.52, 0.14, 0.14), Color(0.90, 0.42, 0.30))
+	_spawn_company("Enemy Raiders", false, Vector3(-9.5, 0.0, -13.5), 80, Color(0.45, 0.18, 0.12), Color(0.84, 0.38, 0.26))
+	_spawn_company("Enemy Bowmen", false, Vector3(9.5, 0.0, -14.5), 70, Color(0.40, 0.16, 0.16), Color(0.78, 0.36, 0.26))
+	_fire_volley(true)
+	_fire_volley(false)
 
 func _clear_units() -> void:
 	for u in units:
@@ -115,17 +239,55 @@ func _spawn_company(title: String, friendly: bool, pos: Vector3, hp: int, body_c
 	tmat.emission_enabled = true
 	tmat.emission = trim_col * 0.25
 
-	# 12 individual 3D soldier figures inside the company block
+	var steel_mat := StandardMaterial3D.new()
+	steel_mat.albedo_color = Color(0.68, 0.70, 0.74)
+	steel_mat.metallic = 0.85
+	steel_mat.roughness = 0.30
+
+	# 12 articulated medieval men-at-arms (armoured torso + steel helm + kite shield + angled pike)
 	for gx in range(-2, 2):
 		for gz in range(-1, 2):
-			var sol := MeshInstance3D.new()
-			var cm := CapsuleMesh.new()
-			cm.radius = 0.22
-			cm.height = 1.15
-			sol.mesh = cm
-			sol.material_override = bmat
-			sol.position = Vector3(float(gx) * 0.85 + 0.4, 0.6, float(gz) * 0.85)
-			root.add_child(sol)
+			var sx := float(gx) * 0.92 + 0.45
+			var sz := float(gz) * 0.92
+
+			var torso := MeshInstance3D.new()
+			var tm := CylinderMesh.new()
+			tm.top_radius = 0.20
+			tm.bottom_radius = 0.24
+			tm.height = 1.05
+			tm.radial_segments = 8
+			torso.mesh = tm
+			torso.material_override = bmat
+			torso.position = Vector3(sx, 0.56, sz)
+			root.add_child(torso)
+
+			var helm := MeshInstance3D.new()
+			var hm := SphereMesh.new()
+			hm.radius = 0.16
+			hm.height = 0.32
+			helm.mesh = hm
+			helm.material_override = steel_mat
+			helm.position = Vector3(sx, 1.24, sz)
+			root.add_child(helm)
+
+			var shield := MeshInstance3D.new()
+			var shm := BoxMesh.new()
+			shm.size = Vector3(0.46, 0.68, 0.08)
+			shield.mesh = shm
+			shield.material_override = tmat
+			shield.position = Vector3(sx, 0.68, sz + (-0.28 if friendly else 0.28))
+			root.add_child(shield)
+
+			var spear := MeshInstance3D.new()
+			var spm := CylinderMesh.new()
+			spm.top_radius = 0.022
+			spm.bottom_radius = 0.028
+			spm.height = 2.65
+			spear.mesh = spm
+			spear.material_override = steel_mat
+			spear.position = Vector3(sx + 0.24, 1.32, sz)
+			spear.rotation_degrees.x = -12.0 if friendly else 12.0
+			root.add_child(spear)
 
 	var flag := MeshInstance3D.new()
 	var fm := BoxMesh.new()

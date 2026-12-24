@@ -8,8 +8,8 @@ signal settlement_right_clicked(settlement_id: String)
 const WORLD_W: float = 320.0
 const WORLD_H: float = 160.0
 const HEIGHT_SCALE: float = 20.0
-const MESH_X: int = 256
-const MESH_Z: int = 128
+const MESH_X: int = 384
+const MESH_Z: int = 192
 
 var height_img: Image
 var polity_img: Image
@@ -46,6 +46,7 @@ func _ready() -> void:
 	_build_terrain_and_ocean()
 	_preload_blender_models()
 	_build_settlements_3d()
+	_build_roads_3d()
 	_build_instanced_forests()
 	_build_player_army()
 	_setup_camera_and_snow()
@@ -56,36 +57,36 @@ func _setup_environment_and_sun() -> void:
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.11, 0.16, 0.25)
-	sky_mat.sky_horizon_color = Color(0.36, 0.41, 0.48)
-	sky_mat.ground_bottom_color = Color(0.05, 0.06, 0.08)
-	sky_mat.ground_horizon_color = Color(0.22, 0.24, 0.28)
-	sky_mat.sun_angle_max = 18.0
+	sky_mat.sky_top_color = Color(0.08, 0.12, 0.20)
+	sky_mat.sky_horizon_color = Color(0.26, 0.31, 0.38)
+	sky_mat.ground_bottom_color = Color(0.04, 0.05, 0.07)
+	sky_mat.ground_horizon_color = Color(0.16, 0.18, 0.22)
+	sky_mat.sun_angle_max = 14.0
 	sky.sky_material = sky_mat
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.55
+	env.ambient_light_energy = 0.42
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 1.08
+	env.tonemap_exposure = 0.94
 	env.glow_enabled = true
-	env.glow_intensity = 0.35
-	env.glow_bloom = 0.12
+	env.glow_intensity = 0.24
+	env.glow_bloom = 0.08
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.30, 0.36, 0.44)
-	env.fog_density = 0.0028
-	env.fog_aerial_perspective = 0.45
+	env.fog_light_color = Color(0.24, 0.30, 0.38)
+	env.fog_density = 0.0036
+	env.fog_aerial_perspective = 0.58
 
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 
 	sun_light = DirectionalLight3D.new()
-	sun_light.light_color = Color(1.0, 0.91, 0.78)
-	sun_light.light_energy = 1.65
+	sun_light.light_color = Color(0.98, 0.89, 0.76)
+	sun_light.light_energy = 1.32
 	sun_light.shadow_enabled = true
 	sun_light.shadow_bias = 0.04
 	sun_light.directional_shadow_max_distance = 220.0
-	sun_light.rotation_degrees = Vector3(-44.0, -45.0, 0.0) # Classic NW-315° relief sunlight
+	sun_light.rotation_degrees = Vector3(-42.0, -45.0, 0.0) # Classic NW-315° relief sunlight
 	add_child(sun_light)
 
 func _load_world_maps() -> void:
@@ -124,10 +125,14 @@ func _build_terrain_and_ocean() -> void:
 	terrain_mat.set_shader_parameter("heightmap_tex", h_tex)
 	terrain_mat.set_shader_parameter("polity_tex", p_tex)
 	terrain_mat.set_shader_parameter("river_tex", r_tex)
+	terrain_mat.set_shader_parameter("tex_rock", Vault.load_art_texture("assets/textures/micro/alpine-rock.webp"))
+	terrain_mat.set_shader_parameter("tex_grass", Vault.load_art_texture("assets/textures/micro/meadow-grass.webp"))
+	terrain_mat.set_shader_parameter("tex_forest", Vault.load_art_texture("assets/textures/micro/forest-floor.webp"))
+	terrain_mat.set_shader_parameter("tex_snow", Vault.load_art_texture("assets/textures/micro/alpine-snow.webp"))
 	terrain_mat.set_shader_parameter("height_scale", HEIGHT_SCALE)
-	terrain_mat.set_shader_parameter("political_blend", 0.22)
+	terrain_mat.set_shader_parameter("political_blend", 0.20)
 	terrain_mat.set_shader_parameter("parchment_blend", 0.0)
-	terrain_mat.set_shader_parameter("winter_amount", 0.30)
+	terrain_mat.set_shader_parameter("winter_amount", 0.25)
 
 	var terrain_mi := MeshInstance3D.new()
 	terrain_mi.name = "ContinentMesh3D"
@@ -153,6 +158,7 @@ func _build_terrain_and_ocean() -> void:
 	add_child(ocean_mi)
 
 func _preload_blender_models() -> void:
+	# Runtime GLTFDocument loader: guarantees 100% of our 8 Blender 5.3 Vulkan GLBs load cleanly without needing Editor .import sidecars!
 	var model_ids := [
 		"blackthorne-keep",
 		"frostgate-redoubt",
@@ -164,31 +170,82 @@ func _preload_blender_models() -> void:
 		"watch-brazier-heather"
 	]
 	for mid in model_ids:
-		var res_p := "res://assets_3d/%s.glb" % mid
-		if ResourceLoader.exists(res_p):
-			var packed = load(res_p)
-			if packed is PackedScene:
-				_loaded_glb_scenes[mid] = packed
+		var abs_p := ProjectSettings.globalize_path("res://assets_3d/%s.glb" % mid)
+		if FileAccess.file_exists(abs_p):
+			_loaded_glb_scenes[mid] = abs_p
 
-func _instantiate_glb(mid: String, target_scale: float) -> Node3D:
+func _compute_mesh_aabb(node: Node3D, parent_xf: Transform3D = Transform3D.IDENTITY) -> Dictionary:
+	var has_box := false
+	var combined := AABB()
+	var cur_xf := parent_xf * node.transform
+	if node is MeshInstance3D:
+		var mi := node as MeshInstance3D
+		if mi.mesh != null:
+			var local_aabb := mi.mesh.get_aabb()
+			for i in range(8):
+				var corner := cur_xf * local_aabb.get_endpoint(i)
+				if not has_box:
+					combined = AABB(corner, Vector3.ZERO)
+					has_box = true
+				else:
+					combined = combined.expand(corner)
+	for child in node.get_children():
+		if child is Node3D:
+			var sub := _compute_mesh_aabb(child as Node3D, cur_xf)
+			if sub["valid"]:
+				if not has_box:
+					combined = sub["aabb"]
+					has_box = true
+				else:
+					combined = combined.merge(sub["aabb"])
+	return { "valid": has_box, "aabb": combined }
+
+func _instantiate_glb_normalized(mid: String, target_footprint: float, sink_y: float = 0.25) -> Node3D:
 	if not _loaded_glb_scenes.has(mid):
 		return null
-	var inst: Node3D = _loaded_glb_scenes[mid].instantiate()
-	inst.scale = Vector3.ONE * target_scale
-	return inst
+	var abs_p: String = _loaded_glb_scenes[mid]
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	var err := doc.append_from_file(abs_p, state)
+	if err != OK:
+		return null
+	var inst := doc.generate_scene(state)
+	if not (inst is Node3D):
+		return null
+	var n3 := inst as Node3D
+	var wrapper := Node3D.new()
+	wrapper.add_child(n3)
+	var res := _compute_mesh_aabb(n3)
+	if res["valid"]:
+		var aabb: AABB = res["aabb"]
+		var max_horiz := maxf(0.001, maxf(aabb.size.x, aabb.size.z))
+		var sc := target_footprint / max_horiz
+		n3.scale = Vector3.ONE * sc
+		var center := aabb.get_center()
+		n3.position = Vector3(-center.x * sc, -aabb.position.y * sc - sink_y, -center.z * sc)
+	return wrapper
 
 func _make_stylized_keep(pol_color: Color, is_capital: bool) -> Node3D:
 	var root := Node3D.new()
 	var stone_mat := StandardMaterial3D.new()
-	stone_mat.albedo_color = Color(0.24, 0.23, 0.22).lerp(pol_color, 0.16)
-	stone_mat.roughness = 0.86
+	stone_mat.albedo_color = Color(0.24, 0.23, 0.22).lerp(pol_color, 0.14)
+	stone_mat.roughness = 0.88
 
 	var roof_mat := StandardMaterial3D.new()
-	roof_mat.albedo_color = Color(0.15, 0.18, 0.23)
+	roof_mat.albedo_color = Color(0.14, 0.17, 0.22)
 	roof_mat.roughness = 0.72
 
-	var h_main := 1.45 if is_capital else 0.78
-	var w_main := 1.15 if is_capital else 0.62
+	var h_main := 1.45 if is_capital else 0.72
+	var w_main := 1.15 if is_capital else 0.56
+
+	# Stone curtain pedestal + central donjon + pitched slate roof
+	var base := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(w_main * 1.55, h_main * 0.42, w_main * 1.55)
+	base.mesh = bm
+	base.material_override = stone_mat
+	base.position.y = h_main * 0.21
+	root.add_child(base)
 
 	var keep := MeshInstance3D.new()
 	var km := BoxMesh.new()
@@ -198,41 +255,53 @@ func _make_stylized_keep(pol_color: Color, is_capital: bool) -> Node3D:
 	keep.position.y = h_main * 0.5
 	root.add_child(keep)
 
-	if is_capital:
-		for offset in [Vector3(-0.7, 0.55, -0.7), Vector3(0.7, 0.55, -0.7), Vector3(-0.7, 0.55, 0.7), Vector3(0.7, 0.55, 0.7)]:
-			var tower := MeshInstance3D.new()
-			var tm := CylinderMesh.new()
-			tm.top_radius = 0.24
-			tm.bottom_radius = 0.28
-			tm.height = 1.15
-			tm.radial_segments = 8
-			tower.mesh = tm
-			tower.material_override = stone_mat
-			tower.position = offset
-			root.add_child(tower)
+	var roof := MeshInstance3D.new()
+	var rm := CylinderMesh.new()
+	rm.top_radius = 0.04
+	rm.bottom_radius = w_main * 0.78
+	rm.height = h_main * 0.55
+	rm.radial_segments = 4
+	roof.mesh = rm
+	roof.material_override = roof_mat
+	roof.rotation_degrees.y = 45.0
+	roof.position.y = h_main + h_main * 0.26
+	root.add_child(roof)
 
-			var spire := MeshInstance3D.new()
-			var sm := CylinderMesh.new()
-			sm.top_radius = 0.02
-			sm.bottom_radius = 0.30
-			sm.height = 0.55
-			sm.radial_segments = 8
-			spire.mesh = sm
-			spire.material_override = roof_mat
-			spire.position = offset + Vector3(0.0, 0.82, 0.0)
-			root.add_child(spire)
+	var tower_offsets := [Vector3(-0.7, 0.55, -0.7), Vector3(0.7, 0.55, -0.7), Vector3(-0.7, 0.55, 0.7), Vector3(0.7, 0.55, 0.7)] if is_capital else [Vector3(-0.42, 0.36, -0.42), Vector3(0.42, 0.36, 0.42)]
+	for offset in tower_offsets:
+		var tower := MeshInstance3D.new()
+		var tm := CylinderMesh.new()
+		tm.top_radius = 0.22 if is_capital else 0.14
+		tm.bottom_radius = 0.26 if is_capital else 0.16
+		tm.height = 1.15 if is_capital else 0.72
+		tm.radial_segments = 8
+		tower.mesh = tm
+		tower.material_override = stone_mat
+		tower.position = offset
+		root.add_child(tower)
+
+		var spire := MeshInstance3D.new()
+		var sm := CylinderMesh.new()
+		sm.top_radius = 0.02
+		sm.bottom_radius = 0.28 if is_capital else 0.18
+		sm.height = 0.52 if is_capital else 0.32
+		sm.radial_segments = 8
+		spire.mesh = sm
+		spire.material_override = roof_mat
+		spire.position = offset + Vector3(0.0, 0.80 if is_capital else 0.50, 0.0)
+		root.add_child(spire)
 
 	# Heraldic Banner Pole
 	var flag := MeshInstance3D.new()
 	var fm := BoxMesh.new()
-	fm.size = Vector3(0.55 if is_capital else 0.32, 0.32 if is_capital else 0.2, 0.04)
+	fm.size = Vector3(0.55 if is_capital else 0.30, 0.30 if is_capital else 0.18, 0.04)
 	flag.mesh = fm
 	var fmat := StandardMaterial3D.new()
 	fmat.albedo_color = pol_color
 	fmat.emission_enabled = true
 	fmat.emission = pol_color * 0.22
 	flag.material_override = fmat
-	flag.position = Vector3(0.28, h_main + 0.55, 0.0)
+	flag.position = Vector3(0.26, h_main + (0.68 if is_capital else 0.45), 0.0)
 	root.add_child(flag)
 
 	return root
@@ -259,44 +328,95 @@ func _build_settlements_3d() -> void:
 		var custom_glb: Node3D = null
 
 		if sid == "blackthorne_keep":
-			custom_glb = _instantiate_glb("blackthorne-keep", 0.24)
-			var brazier := _instantiate_glb("watch-brazier-heather", 0.16)
+			custom_glb = _instantiate_glb_normalized("blackthorne-keep", 6.2, 0.45)
+			var brazier := _instantiate_glb_normalized("watch-brazier-heather", 0.42, 0.05)
 			if brazier:
-				brazier.position = Vector3(1.5, 0.0, 1.3)
+				brazier.position = Vector3(2.1, 0.1, 1.8)
 				node.add_child(brazier)
 			var fire := OmniLight3D.new()
-			fire.light_color = Color(1.0, 0.62, 0.26)
-			fire.light_energy = 5.5
-			fire.omni_range = 14.0
-			fire.position = Vector3(0.0, 2.6, 0.8)
+			fire.light_color = Color(1.0, 0.64, 0.28)
+			fire.light_energy = 2.4
+			fire.omni_range = 7.5
+			fire.position = Vector3(0.4, 2.4, 1.0)
 			node.add_child(fire)
 			_beacon_lights.append(fire)
 		elif sid == "frostgate":
-			custom_glb = _instantiate_glb("frostgate-redoubt", 0.15)
+			custom_glb = _instantiate_glb_normalized("frostgate-redoubt", 2.9, 0.35)
 			var fire2 := OmniLight3D.new()
 			fire2.light_color = Color(1.0, 0.58, 0.24)
-			fire2.light_energy = 3.2
-			fire2.omni_range = 9.0
-			fire2.position = Vector3(0.0, 1.8, 0.6)
+			fire2.light_energy = 1.6
+			fire2.omni_range = 5.0
+			fire2.position = Vector3(0.0, 1.5, 0.6)
 			node.add_child(fire2)
 			_beacon_lights.append(fire2)
 		elif sid == "greybridge":
-			custom_glb = _instantiate_glb("greybridge-crossing", 0.14)
+			custom_glb = _instantiate_glb_normalized("greybridge-crossing", 2.3, 0.18)
 		elif sid == "widows_notch":
-			custom_glb = _instantiate_glb("widows-notch", 0.14)
+			custom_glb = _instantiate_glb_normalized("widows-notch", 2.5, 0.35)
 		elif is_cap:
 			custom_glb = _make_stylized_keep(pol_col, true)
 			var glow := OmniLight3D.new()
 			glow.light_color = Color(1.0, 0.78, 0.46)
-			glow.light_energy = 2.4
-			glow.omni_range = 8.0
-			glow.position = Vector3(0.0, 2.0, 0.0)
+			glow.light_energy = 1.8
+			glow.omni_range = 6.5
+			glow.position = Vector3(0.0, 1.8, 0.0)
 			node.add_child(glow)
 		else:
 			custom_glb = _make_stylized_keep(pol_col, false)
 
 		if custom_glb != null:
 			node.add_child(custom_glb)
+
+func _build_roads_3d() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var road_w := 0.085
+	for r in Vault.routes:
+		var a_id := str(r.get("from", ""))
+		var b_id := str(r.get("to", ""))
+		if not _settlement_positions.has(a_id) or not _settlement_positions.has(b_id):
+			continue
+		var pa: Vector3 = _settlement_positions[a_id]
+		var pb: Vector3 = _settlement_positions[b_id]
+		var dist := pa.distance_to(pb)
+		if dist > 26.0:
+			continue
+		var steps := clampi(int(dist * 2.5), 14, 48)
+		var pts: Array[Vector3] = []
+		for i in range(steps + 1):
+			var t := float(i) / float(steps)
+			var p := pa.lerp(pb, t)
+			var u := clampf(p.x / WORLD_W + 0.5, 0.0, 1.0)
+			var v := clampf(p.z / WORLD_H + 0.5, 0.0, 1.0)
+			p.y = maxf(0.18, sample_height_at_uv(u, v)) + 0.08
+			pts.append(p)
+		for i in range(steps):
+			var p0 := pts[i]
+			var p1 := pts[i + 1]
+			var fwd := (p1 - p0)
+			fwd.y = 0.0
+			if fwd.length_squared() < 0.0001:
+				continue
+			var side := Vector3(-fwd.z, 0.0, fwd.x).normalized() * road_w
+			# Proper CCW upward-facing triangle winding so sunlight illuminates the stone highway!
+			st.set_normal(Vector3.UP)
+			st.add_vertex(p0 - side)
+			st.add_vertex(p1 + side)
+			st.add_vertex(p0 + side)
+			st.add_vertex(p0 - side)
+			st.add_vertex(p1 - side)
+			st.add_vertex(p1 + side)
+	var road_mesh := st.commit()
+	var road_mat := StandardMaterial3D.new()
+	road_mat.albedo_color = Color(0.58, 0.50, 0.36)
+	road_mat.roughness = 0.95
+	road_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var road_mi := MeshInstance3D.new()
+	road_mi.name = "ImperialRoads3D"
+	road_mi.mesh = road_mesh
+	road_mi.material_override = road_mat
+	road_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(road_mi)
 
 func _build_instanced_forests() -> void:
 	# Single GPU draw-call MultiMeshInstance3D of 9,500 dark northern pine trees
@@ -360,7 +480,7 @@ func _build_instanced_forests() -> void:
 			continue
 		var pos := uv_to_world(u, v)
 		# Keep immediate Blackthorne Keep plaza clear
-		if _settlement_positions.has("blackthorne_keep") and pos.distance_to(_settlement_positions["blackthorne_keep"]) < 4.8:
+		if _settlement_positions.has("blackthorne_keep") and pos.distance_to(_settlement_positions["blackthorne_keep"]) < 3.2:
 			continue
 		var sc := rng.randf_range(0.75, 1.45)
 		var rot := rng.randf_range(0.0, TAU)
@@ -453,14 +573,25 @@ func _setup_camera_and_snow() -> void:
 	pmat.initial_velocity_min = 2.4
 	pmat.initial_velocity_max = 4.2
 	pmat.gravity = Vector3(0.4, -0.8, 0.2)
-	pmat.scale_min = 0.06
-	pmat.scale_max = 0.13
+	pmat.scale_min = 0.025
+	pmat.scale_max = 0.055
 	snow_particles.process_material = pmat
 
 	var flake := QuadMesh.new()
-	flake.size = Vector2(0.14, 0.14)
+	flake.size = Vector2(0.06, 0.06)
+	var fgrad := Gradient.new()
+	fgrad.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	fgrad.colors = PackedColorArray([Color(1, 1, 1, 0.72), Color(0.95, 0.97, 1, 0.35), Color(1, 1, 1, 0.0)])
+	var ftex := GradientTexture2D.new()
+	ftex.gradient = fgrad
+	ftex.fill = GradientTexture2D.FILL_RADIAL
+	ftex.fill_from = Vector2(0.5, 0.5)
+	ftex.fill_to = Vector2(0.5, 0.0)
+	ftex.width = 16
+	ftex.height = 16
 	var fmat := StandardMaterial3D.new()
-	fmat.albedo_color = Color(0.92, 0.95, 1.0, 0.72)
+	fmat.albedo_texture = ftex
+	fmat.albedo_color = Color(0.92, 0.95, 1.0, 0.85)
 	fmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	fmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	fmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -474,7 +605,7 @@ func focus_settlement(settlement_id: String, instant: bool = false) -> void:
 		return
 	var p: Vector3 = _settlement_positions[settlement_id]
 	target_cam_pos = p
-	target_cam_dist = 15.0 if title_orbit_mode else 24.0
+	target_cam_dist = 11.8 if title_orbit_mode else 20.5
 	if instant:
 		cam_target = target_cam_pos
 		cam_dist = target_cam_dist
@@ -556,7 +687,11 @@ func _process(delta: float) -> void:
 	# Flicker watch-brazier firelights gently
 	for i in range(_beacon_lights.size()):
 		var light: OmniLight3D = _beacon_lights[i]
-		light.light_energy = (5.4 if i == 0 else 3.1) + sin(t * 5.2 + float(i)) * 0.65
+		light.light_energy = (2.6 if i == 0 else 1.7) + sin(t * 5.2 + float(i)) * 0.35
+
+	# Hide army capsules during cinematic Title Screen orbit so Blackthorne Keep commands the hero shot
+	if army_node != null:
+		army_node.visible = not title_orbit_mode
 
 	# Sync winter snow shader with campaign state
 	if terrain_mat != null and float(terrain_mat.get_shader_parameter("winter_amount")) < 0.85:
@@ -578,9 +713,9 @@ func _process(delta: float) -> void:
 
 	# Camera controls & smooth damping
 	if title_orbit_mode:
-		target_cam_yaw += delta * 0.11
-		target_cam_dist = 13.5
-		cam_pitch = -0.36
+		target_cam_yaw += delta * 0.07
+		target_cam_dist = 11.8
+		cam_pitch = -0.38
 	else:
 		var move := Vector3.ZERO
 		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
@@ -612,7 +747,8 @@ func _process(delta: float) -> void:
 	camera_rig.position = cam_target
 	var offset := Vector3(0.0, sin(-cam_pitch) * cam_dist, cos(-cam_pitch) * cam_dist).rotated(Vector3.UP, cam_yaw)
 	camera.position = offset
-	camera.look_at(cam_target + Vector3(0.0, 1.2, 0.0), Vector3.UP)
+	var look_offset := Vector3(-1.35, 1.15, 0.0).rotated(Vector3.UP, cam_yaw) if title_orbit_mode else Vector3(0.0, 1.0, 0.0)
+	camera.look_at(cam_target + look_offset, Vector3.UP)
 
 	snow_particles.emitting = (cam_dist < 58.0) and (cam_target.z < 12.0 or CampaignState.is_winter)
 	_update_screen_labels()

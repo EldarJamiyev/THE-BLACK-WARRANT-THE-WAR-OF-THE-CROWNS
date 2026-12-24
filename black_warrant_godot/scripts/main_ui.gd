@@ -116,10 +116,26 @@ func _build_title_overlay() -> void:
 	title_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(title_overlay)
 
-	# Subtle left vignette framing the live 3D Blackthorne Keep
-	var left_grad := ColorRect.new()
-	left_grad.color = Color(0.04, 0.035, 0.03, 0.76)
-	left_grad.anchor_right = 0.34
+	# Smooth horizontal oak-black gradient scrim fading seamlessly into live 3D Blackthorne Keep
+	var left_grad := TextureRect.new()
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.56, 1.0])
+	grad.colors = PackedColorArray([
+		Color(0.035, 0.03, 0.025, 0.88),
+		Color(0.035, 0.03, 0.025, 0.62),
+		Color(0.035, 0.03, 0.025, 0.0)
+	])
+	var gtex := GradientTexture2D.new()
+	gtex.gradient = grad
+	gtex.fill = GradientTexture2D.FILL_LINEAR
+	gtex.fill_from = Vector2(0.0, 0.5)
+	gtex.fill_to = Vector2(1.0, 0.5)
+	gtex.width = 256
+	gtex.height = 4
+	left_grad.texture = gtex
+	left_grad.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	left_grad.stretch_mode = TextureRect.STRETCH_SCALE
+	left_grad.anchor_right = 0.48
 	left_grad.anchor_bottom = 1.0
 	title_overlay.add_child(left_grad)
 
@@ -293,7 +309,7 @@ func _build_campaign_hud() -> void:
 	bot_panel.anchor_top = 1.0
 	bot_panel.anchor_right = 1.0
 	bot_panel.anchor_bottom = 1.0
-	bot_panel.offset_left = -560
+	bot_panel.offset_left = -640
 	bot_panel.offset_top = -62
 	bot_panel.offset_right = -18
 	bot_panel.offset_bottom = -16
@@ -566,12 +582,16 @@ func _open_court_modal(filter_settlement: String = "") -> void:
 		hero.add_theme_constant_override("separation", 18)
 		rv.add_child(hero)
 
+		var portrait_frame := PanelContainer.new()
+		portrait_frame.add_theme_stylebox_override("panel", _make_oak_panel_style(true))
+		hero.add_child(portrait_frame)
+
 		var portrait := TextureRect.new()
 		portrait.texture = Vault.load_art_texture(str(ch.get("artPath", "")))
 		portrait.custom_minimum_size = Vector2(220, 260)
 		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		hero.add_child(portrait)
+		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		portrait_frame.add_child(portrait)
 
 		var info := VBoxContainer.new()
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
