@@ -5,6 +5,7 @@ signal state_changed
 signal chronicle_logged(entry: String)
 signal march_started(target_settlement_id: String)
 signal battle_requested(scenario_id: String, enemy_name: String, settlement_id: String)
+signal dispatch_offered(dispatch: Dictionary)
 
 var campaign_day: int = 1
 var hour_of_day: int = 6
@@ -111,6 +112,64 @@ func _on_new_day() -> void:
 		season = "Late Autumn"
 		is_winter = false
 		winter_blend = 0.25
+	_check_frontier_dispatches()
+
+func _check_frontier_dispatches() -> void:
+	match campaign_day:
+		2:
+			speed = 0
+			dispatch_offered.emit({
+				"id": "frostgate_grain_audit",
+				"title": "FROSTGATE GRANARY DISPATCH",
+				"subtitle": "Campaign Day 2 · 31 Frontier Watch Stations",
+				"body": "Frostgate Warden reports an unscheduled Goldmere sleigh caravan at the outer toll gate offering 260 tonnes of dry winter grain at frontier cost before the first snowstorm closes Greybridge.",
+				"choices": [
+					{ "label": "Seal Purchase (+260 t Grain · -900 SM)", "grain": 260, "sm": -900, "elector": "", "note": "Frostgate granaries reinforced by +260 t ahead of winter squalls." },
+					{ "label": "Inspect & Levy Fair Toll (+380 SM)", "grain": 0, "sm": 380, "elector": "", "note": "Customs writ enforced along the northern pass (+380 SM)." }
+				]
+			})
+		4:
+			speed = 0
+			dispatch_offered.emit({
+				"id": "elector_envoy_goldmere",
+				"title": "SEALED ENVOY FROM HOUSE GOLDMERE",
+				"subtitle": "Campaign Day 4 · High Throne Succession",
+				"body": "Lady Elsbeth Goldmere's courier arrives under banner of truce, requesting Eldar Garamov's sworn guarantee of winter river-barge safety in exchange for her Elector voice.",
+				"choices": [
+					{ "label": "Guarantee Escort (Goldmere +18 Standing · -500 SM)", "grain": 0, "sm": -500, "elector": "goldmere", "note": "House Garamov guaranteed Goldmere grain barges; Elector standing surged." },
+					{ "label": "Offer Lawful Mutual Compact (+200 SM)", "grain": 0, "sm": 200, "elector": "", "note": "Eldar affirmed Second Compact trade parity without draining winter reserves." }
+				]
+			})
+		6:
+			speed = 0
+			dispatch_offered.emit({
+				"id": "deep_reach_seam",
+				"title": "DEEP REACH ENGINEERING REPORT",
+				"subtitle": "Campaign Day 6 · Korvin Varga's Writ",
+				"body": "Master Engineer Korvin Varga confirms a clean ironvein seam in Stratum III beneath Blackthorne — zero surface breach inside the Domain, fully compliant with the Lawful Writ.",
+				"choices": [
+					{ "label": "Fund Reinforced Timbering (+12% Stratum III · -450 SM)", "grain": 0, "sm": -450, "stratum": 2, "note": "Korvin Varga shored Stratum III Ironvein seam cleanly (+12%)." },
+					{ "label": "Seal & Log into Great Survey Archive (+450 SM)", "grain": 0, "sm": 450, "note": "Seam charted in the Great Survey Archive; surplus ore minted (+450 SM)." }
+				]
+			})
+
+func resolve_dispatch_choice(choice: Dictionary) -> void:
+	treasury_sm = max(0, treasury_sm + int(choice.get("sm", 0)))
+	winter_grain_t = max(0, winter_grain_t + int(choice.get("grain", 0)))
+	var el: String = str(choice.get("elector", ""))
+	if not el.is_empty() and elector_standings.has(el):
+		var rec: Dictionary = elector_standings[el]
+		rec["standing"] = min(100, int(rec["standing"]) + 18)
+		if int(rec["standing"]) >= 75 and not bool(rec["pledged"]):
+			rec["pledged"] = true
+			electors_pledged += 1
+	if choice.has("stratum"):
+		var sidx: int = int(choice["stratum"])
+		if sidx >= 0 and sidx < deep_reach_survey_pct.size():
+			deep_reach_survey_pct[sidx] = min(100, int(deep_reach_survey_pct[sidx]) + 12)
+	add_chronicle(str(choice.get("note", "Sovereign decree sealed.")))
+	AudioManager.play_sfx("wax-seal")
+	state_changed.emit()
 
 func get_date_label() -> String:
 	var watch := "Dawn Watch" if hour_of_day < 9 else ("Midday" if hour_of_day < 15 else ("Dusk Watch" if hour_of_day < 20 else "Night Watch"))

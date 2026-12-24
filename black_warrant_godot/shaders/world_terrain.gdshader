@@ -11,14 +11,16 @@ uniform sampler2D tex_forest : source_color, filter_linear_mipmap, repeat_enable
 uniform sampler2D tex_snow : source_color, filter_linear_mipmap, repeat_enable;
 
 uniform float height_scale = 20.0;
-uniform float political_blend : hint_range(0.0, 1.0) = 0.22;
+uniform float political_blend : hint_range(0.0, 1.0) = 0.14;
 uniform float parchment_blend : hint_range(0.0, 1.0) = 0.0;
-uniform float winter_amount : hint_range(0.0, 1.0) = 0.28;
+uniform float winter_amount : hint_range(0.0, 1.0) = 0.34;
 
 varying vec2 world_uv;
 varying float v_elev;
 varying float v_moist;
 varying float v_land;
+varying float v_world_slope;
+varying vec3 v_world_pos;
 
 float decode_height(vec4 h) {
 	return (h.r * 255.0 * 256.0 + h.g * 255.0) / 65535.0;
@@ -44,9 +46,21 @@ float vnoise(vec2 p) {
 float fbm(vec2 p) {
 	float v = 0.0;
 	float amp = 0.5;
-	for (int i = 0; i < 4; i++) {
+	for (int i = 0; i < 5; i++) {
 		v += amp * vnoise(p);
-		p *= 2.07;
+		p *= 2.04;
+		amp *= 0.5;
+	}
+	return v;
+}
+
+float ridged_fbm(vec2 p) {
+	float v = 0.0;
+	float amp = 0.5;
+	for (int i = 0; i < 4; i++) {
+		float n = 1.0 - abs(vnoise(p) * 2.0 - 1.0);
+		v += amp * n * n;
+		p *= 2.12;
 		amp *= 0.5;
 	}
 	return v;
@@ -58,68 +72,87 @@ void vertex() {
 	float h = decode_height(hm);
 	vec4 rv = texture(river_tex, UV);
 	float elev_land_v = clamp((h - 0.25) / 0.75, 0.0, 1.0);
-	float ridge_crag = (fbm(UV * vec2(140.0, 70.0)) - 0.45) * 0.036 * smoothstep(0.16, 0.52, elev_land_v) * hm.a;
-	float river_carve = rv.r * 0.026;
+	// Sharp alpine granite ridges + glacial valleys
+	float ridge_crag = (ridged_fbm(UV * vec2(150.0, 75.0)) - 0.42) * 0.044 * smoothstep(0.14, 0.48, elev_land_v) * hm.a;
+	float river_carve = rv.r * 0.032;
 	float disp = (h - 0.25 + ridge_crag - river_carve) * height_scale;
 	VERTEX.y += disp;
 
 	vec2 texel = vec2(1.0 / 1024.0, 1.0 / 512.0);
-	float hL = decode_height(texture(heightmap_tex, UV - vec2(texel.x, 0.0))) - texture(river_tex, UV - vec2(texel.x, 0.0)).r * 0.026;
-	float hR = decode_height(texture(heightmap_tex, UV + vec2(texel.x, 0.0))) - texture(river_tex, UV + vec2(texel.x, 0.0)).r * 0.026;
-	float hU = decode_height(texture(heightmap_tex, UV - vec2(0.0, texel.y))) - texture(river_tex, UV - vec2(0.0, texel.y)).r * 0.026;
-	float hD = decode_height(texture(heightmap_tex, UV + vec2(0.0, texel.y))) - texture(river_tex, UV + vec2(0.0, texel.y)).r * 0.026;
+	float hL = decode_height(texture(heightmap_tex, UV - vec2(texel.x, 0.0))) - texture(river_tex, UV - vec2(texel.x, 0.0)).r * 0.032;
+	float hR = decode_height(texture(heightmap_tex, UV + vec2(texel.x, 0.0))) - texture(river_tex, UV + vec2(texel.x, 0.0)).r * 0.032;
+	float hU = decode_height(texture(heightmap_tex, UV - vec2(0.0, texel.y))) - texture(river_tex, UV - vec2(0.0, texel.y)).r * 0.032;
+	float hD = decode_height(texture(heightmap_tex, UV + vec2(0.0, texel.y))) - texture(river_tex, UV + vec2(0.0, texel.y)).r * 0.032;
 
-	float crag_dx = (fbm((UV + vec2(texel.x, 0.0)) * vec2(140.0, 70.0)) - fbm((UV - vec2(texel.x, 0.0)) * vec2(140.0, 70.0))) * 0.045 * smoothstep(0.16, 0.52, elev_land_v);
-	float crag_dz = (fbm((UV + vec2(0.0, texel.y)) * vec2(140.0, 70.0)) - fbm((UV - vec2(0.0, texel.y)) * vec2(140.0, 70.0))) * 0.045 * smoothstep(0.16, 0.52, elev_land_v);
+	float crag_dx = (ridged_fbm((UV + vec2(texel.x, 0.0)) * vec2(150.0, 75.0)) - ridged_fbm((UV - vec2(texel.x, 0.0)) * vec2(150.0, 75.0))) * 0.055 * smoothstep(0.14, 0.48, elev_land_v);
+	float crag_dz = (ridged_fbm((UV + vec2(0.0, texel.y)) * vec2(150.0, 75.0)) - ridged_fbm((UV - vec2(0.0, texel.y)) * vec2(150.0, 75.0))) * 0.055 * smoothstep(0.14, 0.48, elev_land_v);
 
-	float dx = (hR - hL + crag_dx) * height_scale * 3.0;
-	float dz = (hD - hU + crag_dz) * height_scale * 3.0;
-	NORMAL = normalize(vec3(-dx, 1.0, -dz));
+	float dx = (hR - hL + crag_dx) * height_scale * 3.4;
+	float dz = (hD - hU + crag_dz) * height_scale * 3.4;
+	vec3 nrm = normalize(vec3(-dx, 1.0, -dz));
+	NORMAL = nrm;
 
 	v_elev = h;
 	v_moist = hm.b;
 	v_land = hm.a;
+	v_world_slope = clamp(1.0 - nrm.y, 0.0, 1.0);
+	v_world_pos = VERTEX;
 }
 
 void fragment() {
 	vec4 pol = texture(polity_tex, world_uv);
 	vec4 rv = texture(river_tex, world_uv);
-	vec2 tile_uv = world_uv * vec2(72.0, 36.0);
-	vec2 detail_uv = world_uv * vec2(220.0, 110.0);
+	vec2 tile_uv = world_uv * vec2(84.0, 42.0);
+	vec2 macro_uv = world_uv * vec2(26.0, 13.0);
+	vec2 detail_uv = world_uv * vec2(260.0, 130.0);
 
-	// Real 4K Poly Haven PBR Photogrammetry Albedo Sampling
-	vec3 rock_albedo = texture(tex_rock, tile_uv).rgb * vec3(0.52, 0.54, 0.58);
-	vec3 grass_albedo = texture(tex_grass, tile_uv).rgb * vec3(0.68, 0.74, 0.56);
-	vec3 forest_albedo = texture(tex_forest, tile_uv).rgb * vec3(0.44, 0.54, 0.42);
-	vec3 snow_albedo = texture(tex_snow, tile_uv * 0.7).rgb * vec3(0.76, 0.81, 0.88);
+	// Rich Nordic PBR photogrammetry textures (cool basalt-granite, moss-heather, dark pine floor, crisp snow)
+	vec3 rock_raw = texture(tex_rock, tile_uv).rgb;
+	vec3 rock_macro = texture(tex_rock, macro_uv).rgb;
+	vec3 rock_albedo = mix(rock_raw, rock_macro, 0.35) * vec3(0.46, 0.49, 0.54);
+	vec3 dark_basalt = rock_albedo * vec3(0.56, 0.60, 0.66);
+
+	vec3 grass_albedo = texture(tex_grass, tile_uv).rgb * vec3(0.46, 0.56, 0.38);
+	vec3 heather_albedo = texture(tex_forest, tile_uv * 0.85).rgb * vec3(0.42, 0.44, 0.33);
+	vec3 forest_albedo = texture(tex_forest, tile_uv).rgb * vec3(0.28, 0.38, 0.28);
+	vec3 snow_albedo = texture(tex_snow, tile_uv * 0.75).rgb * vec3(0.92, 0.95, 0.99);
+
 	float n_fine = fbm(detail_uv);
-
-	float slope = clamp(1.0 - NORMAL.y, 0.0, 1.0);
+	float n_crag = ridged_fbm(world_uv * vec2(190.0, 95.0));
+	float slope = v_world_slope;
 	float elev_land = clamp((v_elev - 0.25) / 0.75, 0.0, 1.0);
-	float lat_north = clamp(1.0 - world_uv.y * 1.6, 0.0, 1.0);
+	float lat_north = clamp(1.0 - world_uv.y * 1.45, 0.0, 1.0);
 
-	// Blend Meadow -> Deep Pine Forest -> Dark Basalt Cliffs -> Snow-Capped Alpine Peaks
-	vec3 col_coast = rock_albedo * 0.85 + vec3(0.06, 0.05, 0.03);
-	vec3 terrain_col = mix(col_coast, grass_albedo, smoothstep(0.01, 0.07, elev_land));
-	terrain_col = mix(terrain_col, forest_albedo, smoothstep(0.42, 0.65, v_moist) * smoothstep(0.04, 0.14, elev_land) * (1.0 - smoothstep(0.42, 0.58, elev_land)));
-	terrain_col = mix(terrain_col, rock_albedo * 0.78, smoothstep(0.26, 0.48, elev_land));
-	// Steep ridges show dramatic dark northern basalt crags
-	terrain_col = mix(terrain_col, rock_albedo * 0.55, smoothstep(0.08, 0.30, slope));
+	// Stratified northern biome blending: shingle coast -> mossy meadow -> heather -> pinewood -> granite scree -> basalt cliffs
+	vec3 col_coast = dark_basalt * 0.95 + vec3(0.04, 0.045, 0.05);
+	vec3 terrain_col = mix(col_coast, grass_albedo, smoothstep(0.008, 0.055, elev_land));
+	terrain_col = mix(terrain_col, heather_albedo, smoothstep(0.10, 0.28, elev_land) * (0.45 + 0.55 * n_fine));
+	terrain_col = mix(terrain_col, forest_albedo, smoothstep(0.38, 0.62, v_moist) * smoothstep(0.03, 0.14, elev_land) * (1.0 - smoothstep(0.38, 0.54, elev_land)));
+	terrain_col = mix(terrain_col, rock_albedo, smoothstep(0.24, 0.46, elev_land));
 
-	// Disciplined Alpine Snowline (peaks & sheltered ridges only — never washes out valleys!)
-	float snow_thresh = mix(0.62, 0.30, winter_amount) - lat_north * 0.14 + (n_fine - 0.5) * 0.14;
-	float snow_mask = smoothstep(snow_thresh - 0.05, snow_thresh + 0.09, elev_land) * (1.0 - smoothstep(0.22, 0.48, slope));
-	terrain_col = mix(terrain_col, snow_albedo, clamp(snow_mask, 0.0, 0.88));
+	// Steep northern granite cliffs & dark strata crevices
+	float cliff_mask = smoothstep(0.07, 0.24, slope);
+	float strata = 0.84 + 0.28 * sin(v_world_pos.y * 2.6 + n_crag * 4.0);
+	terrain_col = mix(terrain_col, dark_basalt * strata, cliff_mask * 0.92);
 
-	// Micro relief variation
-	terrain_col *= (0.85 + n_fine * 0.26);
+	// Crisp Glacier-White Alpine Snowline with windswept ridge dusting & shadowed snow troughs
+	float snow_thresh = mix(0.46, 0.22, winter_amount) - lat_north * 0.14 + (n_fine - 0.5) * 0.13;
+	float ridge_snow = smoothstep(snow_thresh - 0.06, snow_thresh + 0.07, elev_land) * (1.0 - smoothstep(0.24, 0.52, slope));
+	float crevice_snow = smoothstep(snow_thresh + 0.06, snow_thresh + 0.18, elev_land) * smoothstep(0.35, 0.75, n_crag) * 0.55;
+	float snow_mask = clamp(max(ridge_snow, crevice_snow), 0.0, 0.94);
+	// Cool ambient blue tint in snow micro-crevices
+	vec3 snow_lit = mix(snow_albedo * vec3(0.84, 0.90, 0.98), snow_albedo, smoothstep(0.25, 0.75, n_fine));
+	terrain_col = mix(terrain_col, snow_lit, snow_mask);
 
-	// Subtle CK3 Political Realm Overlay & Crisp Engraved Borders
+	// Micro relief AO contrast
+	terrain_col *= (0.82 + n_fine * 0.30);
+
+	// Disciplined CK3 Political Overlay & Brass-Engraved Realm Borders
 	if (v_land > 0.5) {
-		terrain_col = mix(terrain_col, mix(terrain_col, pol.rgb * 0.72, 0.52), political_blend);
+		terrain_col = mix(terrain_col, mix(terrain_col, pol.rgb * 0.74, 0.54), political_blend);
 		float border = smoothstep(0.28, 0.85, rv.g);
-		vec3 border_col = (pol.a > 0.9) ? vec3(0.86, 0.69, 0.34) : vec3(0.58, 0.46, 0.26);
-		terrain_col = mix(terrain_col, border_col, border * (0.48 + political_blend * 0.42));
+		vec3 border_col = (pol.a > 0.9) ? vec3(0.88, 0.71, 0.36) : vec3(0.58, 0.46, 0.26);
+		terrain_col = mix(terrain_col, border_col, border * (0.42 + political_blend * 0.48));
 	}
 
 	// Illuminated Parchment Atlas Lens mode
@@ -131,18 +164,39 @@ void fragment() {
 		terrain_col = mix(terrain_col, vellum, parchment_blend);
 	}
 
-	// Glacial Rivers carved deep into valleys with white bank shingle & slate water
-	float river_m = smoothstep(0.22, 0.62, rv.r) * v_land;
-	float river_bank = smoothstep(0.10, 0.25, rv.r) * (1.0 - river_m) * v_land;
-	float flow = vnoise(world_uv * vec2(220.0, 110.0) + vec2(TIME * 0.32, TIME * 0.18));
-	vec3 river_col = mix(vec3(0.08, 0.19, 0.25), vec3(0.32, 0.48, 0.56), flow * 0.58);
-	terrain_col = mix(terrain_col, rock_albedo * 1.12, river_bank * 0.65);
-	terrain_col = mix(terrain_col, river_col, river_m);
+	// Alpine Rivers + Dramatic Foaming White Waterfalls on Steep Cliffs!
+	float river_m = smoothstep(0.20, 0.58, rv.r) * v_land;
+	float river_bank = smoothstep(0.09, 0.24, rv.r) * (1.0 - river_m) * v_land;
+	float waterfall_m = smoothstep(0.11, 0.26, slope) * river_m;
 
-	vec3 seabed = vec3(0.03, 0.06, 0.10);
+	float flow_valley = fbm(world_uv * vec2(240.0, 120.0) + vec2(TIME * 0.28, TIME * 0.22));
+	float flow_fall = fbm(world_uv * vec2(320.0, 90.0) + vec2(0.0, -TIME * 1.65));
+	float fall_foam = smoothstep(0.28, 0.72, flow_fall);
+
+	vec3 valley_water = mix(vec3(0.05, 0.14, 0.20), vec3(0.16, 0.30, 0.36), flow_valley * 0.75);
+	// Bright frothy waterfall mist & whitewater cascade
+	vec3 fall_water = mix(vec3(0.56, 0.68, 0.76), vec3(0.94, 0.97, 1.0), fall_foam * 0.88);
+	vec3 water_col = mix(valley_water, fall_water, waterfall_m);
+	// Wet dark river stones along shoreline
+	terrain_col = mix(terrain_col, dark_basalt * 0.72, river_bank * 0.75);
+	terrain_col = mix(terrain_col, water_col, river_m);
+
+	vec3 seabed = vec3(0.025, 0.055, 0.095);
 	terrain_col = mix(seabed, terrain_col, smoothstep(0.15, 0.55, v_land));
 
+	// Procedural micro-bump normal perturbation so rock cliffs & ridges pop under directional sunlight!
+	float bump_h = mix(n_crag, n_fine, snow_mask) * (1.0 - river_m);
+	vec3 dpdx = dFdx(VERTEX);
+	vec3 dpdy = dFdy(VERTEX);
+	float dhdx = dFdx(bump_h);
+	float dhdy = dFdy(bump_h);
+	vec3 surf_grad = normalize(cross(dpdx, dpdy));
+	float bump_strength = mix(0.28, 0.07, snow_mask) * (1.0 - parchment_blend * 0.7);
+	NORMAL = normalize(NORMAL - (dpdx * dhdx + dpdy * dhdy) * bump_strength * 4.5 + surf_grad * 0.0001);
+
 	ALBEDO = terrain_col;
-	ROUGHNESS = mix(0.90, 0.16, river_m);
-	METALLIC = mix(0.03, 0.18, river_m);
+	float base_rough = mix(0.92, 0.62, snow_mask);
+	ROUGHNESS = mix(base_rough, mix(0.12, 0.38, waterfall_m), river_m);
+	METALLIC = mix(0.02, 0.24 * (1.0 - waterfall_m), river_m);
+	SPECULAR = mix(0.45, 0.85, max(river_m, snow_mask * 0.5));
 }

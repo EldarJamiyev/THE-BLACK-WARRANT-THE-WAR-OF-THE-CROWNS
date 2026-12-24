@@ -163,6 +163,55 @@
         "black_warrant_godot/ui/screens/settlement_inspector.tscn"
       ],
       "notes": "Northern Sovereign War Table 3D Godot HUD: 68px dark oak & brass top command bar with 4 JetBrains Mono resource chips, 80px vertical left rail with wax-crimson active badge, 390px collapsible aged vellum Blackthorne Keep dossier, and compact bottom-right map lens dock."
+    },
+    "companion_mortuus_destrier": {
+      "id": "companion_mortuus_destrier",
+      "domain": "characters",
+      "path": "assets/design-refs/characters/companion-mortuus-destrier.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "black_warrant_godot/assets/ui/companion_mortuus.jpg",
+        "black_warrant_godot/ui/screens/character_dossier_book.gd"
+      ],
+      "notes": "Flemish dark-medieval oil portrait of Mortuus (Eldar Garamov's black northern war-destrier in cold slate-steel barding)."
+    },
+    "companion_vargan_wolf": {
+      "id": "companion_vargan_wolf",
+      "domain": "characters",
+      "path": "assets/design-refs/characters/companion-vargan-wolf.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "black_warrant_godot/assets/ui/companion_vargan.jpg",
+        "black_warrant_godot/ui/screens/character_dossier_book.gd"
+      ],
+      "notes": "Flemish dark-medieval oil portrait of Vargan (Eldar Garamov's battle-scarred black highland wolf)."
+    },
+    "great_hall_interior_aaa_v2": {
+      "id": "great_hall_interior_aaa_v2",
+      "domain": "environments",
+      "path": "assets/design-refs/environments/great-hall-interior-aaa-v2.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "black_warrant_godot/scripts/keep_3d.gd",
+        "black_warrant_godot/src/components/weapon_socket_rig.gd"
+      ],
+      "notes": "Gothic vaulted stone Great Hall with ribbed arches, cool dawn lancet window light shafts, crimson carpet runner, 3D relief War Table, roaring carved hearth, crimson banners, and natural aristocratic councilor stances."
+    },
+    "world_map_aaa_v2": {
+      "id": "world_map_aaa_v2",
+      "domain": "environments",
+      "path": "assets/design-refs/environments/world-map-aaa-v2.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "black_warrant_godot/scripts/world_3d.gd",
+        "black_warrant_godot/shaders/world_terrain.gdshader",
+        "black_warrant_godot/shaders/ocean_water.gdshader"
+      ],
+      "notes": "Nordic alpine 3D strategic relief: crisp granite crags with glacial snowlines, foaming white alpine waterfalls, reflective emerald-navy fjords, grounded basalt citadel, dense tiered pines, and misty golden-blue dawn sky."
     }
   }
 }

@@ -52,15 +52,15 @@ func _build_ui() -> void:
 	vb.add_child(crest_row)
 
 	var ic := TextureRect.new()
-	ic.texture = UITokens.icon("war_table")
-	ic.custom_minimum_size = Vector2(22, 22)
+	ic.texture = UITokens.icon("garamov_crest")
+	ic.custom_minimum_size = Vector2(30, 34)
 	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	crest_row.add_child(ic)
 
 	var kicker := Label.new()
 	kicker.text = "HOUSE GARAMOV · THE VALEDORN CHRONICLE"
-	UITokens.style_ui_label(kicker, 12, UITokens.BRASS)
+	UITokens.style_ui_label(kicker, 13, UITokens.BRASS_BRIGHT)
 	crest_row.add_child(kicker)
 
 	var h1 := Label.new()
@@ -97,9 +97,10 @@ func _build_ui() -> void:
 	vb.add_child(b_new)
 
 	_btn_continue = Button.new()
-	_btn_continue.text = "Continue Sealed Chronicle"
+	_btn_continue.text = "Continue Sealed Chronicle" if CampaignState.has_save() else "Continue Sealed Chronicle (No Save Yet)"
 	_btn_continue.custom_minimum_size = Vector2(360, 44)
 	_btn_continue.disabled = not CampaignState.has_save()
+	_btn_continue.add_theme_color_override("font_disabled_color", Color(0.62, 0.57, 0.48, 0.72))
 	_btn_continue.pressed.connect(func() -> void: continue_campaign_requested.emit())
 	vb.add_child(_btn_continue)
 

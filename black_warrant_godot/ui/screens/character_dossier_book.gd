@@ -75,9 +75,10 @@ func populate(ch: Dictionary) -> void:
 	for ic_n: String in ["host", "realm", "war_table", "keep", "court"]:
 		var bp := PanelContainer.new()
 		bp.add_theme_stylebox_override("panel", UITokens.make_button_style(UITokens.BLACK_IRON, UITokens.BRASS, 1))
-		bp.custom_minimum_size = Vector2(30, 30)
+		bp.custom_minimum_size = Vector2(34, 34)
 		var bi := TextureRect.new()
 		bi.texture = UITokens.icon(ic_n)
+		bi.custom_minimum_size = Vector2(20, 20)
 		bi.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		bi.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		bp.add_child(bi)
@@ -103,15 +104,15 @@ func populate(ch: Dictionary) -> void:
 	lv.add_child(comp_hdr)
 
 	var comp_hb := HBoxContainer.new()
-	comp_hb.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	comp_hb.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	comp_hb.add_theme_constant_override("separation", 10)
 	lv.add_child(comp_hb)
 	if is_eldar:
-		comp_hb.add_child(_make_companion_card("Mortuus", "Destrier Warhorse · Imperial Charger", "Towering black northern destrier barded in cold slate steel; trained to endure lance impacts and winter mountain passes."))
-		comp_hb.add_child(_make_companion_card("Vargan", "Northern Wolf · Scarred Alpine Hound", "Battle-scarred black highland wolf bound solely to Eldar Garamov; shadows Blackthorne frontier patrols."))
+		comp_hb.add_child(_make_companion_card("Mortuus", "Destrier Warhorse · Imperial Charger", "Towering black northern destrier barded in cold slate steel; trained to endure lance impacts and winter mountain passes.", "res://assets/ui/companion_mortuus.jpg"))
+		comp_hb.add_child(_make_companion_card("Vargan", "Northern Wolf · Scarred Alpine Hound", "Battle-scarred black highland wolf bound solely to Eldar Garamov; shadows Blackthorne frontier patrols.", "res://assets/ui/companion_vargan.jpg"))
 	else:
-		comp_hb.add_child(_make_companion_card("Primary Seat", pol_name, "Recorded under the Great Survey Archive on Campaign Day 1 · Dawn Watch."))
-		comp_hb.add_child(_make_companion_card("Oath & Protocol", "Second Garamov Compact", "Strictly bound by feudal writ, winter supply law, and attested frontier records."))
+		comp_hb.add_child(_make_companion_card("Primary Seat", pol_name, "Recorded under the Great Survey Archive on Campaign Day 1 · Dawn Watch.", ""))
+		comp_hb.add_child(_make_companion_card("Oath & Protocol", "Second Garamov Compact", "Strictly bound by feudal writ, winter supply law, and attested frontier records.", ""))
 
 	var b_back := Button.new()
 	b_back.text = "Return to Royal Court"
@@ -208,13 +209,40 @@ func _make_crimson_ribbon(txt: String) -> PanelContainer:
 	p.add_child(l)
 	return p
 
-func _make_companion_card(title_text: String, sub: String, body: String) -> PanelContainer:
+func _make_companion_card(title_text: String, sub: String, body: String, img_path: String = "") -> PanelContainer:
 	var p := PanelContainer.new()
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	p.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 10)
+	p.add_child(hb)
+
+	if not img_path.is_empty():
+		var tex: Texture2D = null
+		if ResourceLoader.exists(img_path):
+			tex = ResourceLoader.load(img_path) as Texture2D
+		if tex == null:
+			var abs_p: String = ProjectSettings.globalize_path(img_path)
+			if FileAccess.file_exists(abs_p):
+				var im := Image.load_from_file(abs_p)
+				if im != null and not im.is_empty():
+					tex = ImageTexture.create_from_image(im)
+		if tex != null:
+			var pf := PanelContainer.new()
+			pf.custom_minimum_size = Vector2(102, 124)
+			pf.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+			pf.add_theme_stylebox_override("panel", UITokens.make_button_style(UITokens.BLACK_IRON, UITokens.BRASS, 2))
+			var tr := TextureRect.new()
+			tr.texture = tex
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			pf.add_child(tr)
+			hb.add_child(pf)
+
 	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 4)
-	p.add_child(vb)
+	hb.add_child(vb)
 	var t := Label.new()
 	t.text = title_text
 	UITokens.style_display_label(t, 15, UITokens.BRASS_BRIGHT)

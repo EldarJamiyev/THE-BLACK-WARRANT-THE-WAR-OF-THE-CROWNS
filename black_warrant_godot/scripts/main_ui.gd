@@ -187,6 +187,7 @@ func _connect_signals() -> void:
 	world_3d.settlement_right_clicked.connect(func(sid: String) -> void: CampaignState.command_march_to(sid))
 	battle_3d.battle_finished.connect(_on_battle_finished)
 	CampaignState.state_changed.connect(func() -> void: campaign_hud.refresh_state())
+	CampaignState.dispatch_offered.connect(_open_dispatch_modal)
 	CampaignState.chronicle_logged.connect(func(entry: String) -> void:
 		if campaign_hud.visible:
 			toast.show_message(entry)
@@ -196,6 +197,47 @@ func _connect_signals() -> void:
 	Events.parley_requested.connect(func(cid: String) -> void: _open_court_screen(cid))
 	Events.keep_mode_requested.connect(_set_keep_mode)
 	Events.battle_requested.connect(_launch_battle)
+
+func _open_dispatch_modal(dispatch: Dictionary) -> void:
+	if not campaign_hud.visible:
+		return
+	var sheet := PanelContainer.new()
+	sheet.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
+
+	var vb := VBoxContainer.new()
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_theme_constant_override("separation", 18)
+	sheet.add_child(vb)
+
+	var seal := TextureRect.new()
+	seal.texture = UITokens.icon("wax_seal")
+	seal.custom_minimum_size = Vector2(54, 54)
+	seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	vb.add_child(seal)
+
+	var body := Label.new()
+	body.text = str(dispatch.get("body", ""))
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UITokens.style_serif_label(body, 18, UITokens.INK_DARK)
+	vb.add_child(body)
+
+	var choices: Array = dispatch.get("choices", []) as Array
+	for idx: int in range(choices.size()):
+		var ch: Dictionary = choices[idx] as Dictionary
+		var btn := Button.new()
+		btn.text = str(ch.get("label", "Seal Decree"))
+		btn.custom_minimum_size = Vector2(460, 44)
+		btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		if idx == 0:
+			btn.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+		btn.pressed.connect(func() -> void:
+			CampaignState.resolve_dispatch_choice(ch)
+			_close_modal()
+		)
+		vb.add_child(btn)
+	_open_modal(str(dispatch.get("title", "FRONTIER DISPATCH")), str(dispatch.get("subtitle", "SEALED BY THE BLACK WARRANT")), sheet)
 
 func _sync_world_labels_visibility() -> void:
 	## Hard Invariant: 3D settlement pins ONLY show on the active 3D Campaign Map — NEVER inside Keep, Battle, Title, or Modals!

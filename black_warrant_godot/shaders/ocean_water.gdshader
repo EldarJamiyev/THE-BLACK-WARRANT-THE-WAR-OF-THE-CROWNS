@@ -22,28 +22,50 @@ float vnoise(vec2 p) {
 	);
 }
 
+float fbm(vec2 p) {
+	float v = 0.0;
+	float a = 0.5;
+	for (int i = 0; i < 4; i++) {
+		v += a * vnoise(p);
+		p *= 2.08;
+		a *= 0.5;
+	}
+	return v;
+}
+
 void fragment() {
 	vec4 hm = texture(heightmap_tex, UV);
 	vec4 rv = texture(river_tex, UV);
-	float depth_raw = clamp((0.25 - (hm.r * 255.0 * 256.0 + hm.g * 255.0) / 65535.0) * 5.0, 0.0, 1.0);
+	float depth_raw = clamp((0.25 - (hm.r * 255.0 * 256.0 + hm.g * 255.0) / 65535.0) * 5.2, 0.0, 1.0);
 
-	vec2 uv1 = UV * vec2(110.0, 55.0) + vec2(TIME * 0.055, TIME * 0.028);
-	vec2 uv2 = UV * vec2(190.0, 95.0) - vec2(TIME * 0.042, -TIME * 0.036);
-	float w1 = vnoise(uv1);
-	float w2 = vnoise(uv2);
+	vec2 uv1 = UV * vec2(130.0, 65.0) + vec2(TIME * 0.052, TIME * 0.026);
+	vec2 uv2 = UV * vec2(220.0, 110.0) - vec2(TIME * 0.038, -TIME * 0.044);
+	float w1 = fbm(uv1);
+	float w2 = fbm(uv2);
 	float waves = (w1 + w2) * 0.5;
 
-	vec3 deep_sea = vec3(0.028, 0.064, 0.105);
-	vec3 shallow_sea = vec3(0.078, 0.165, 0.215);
-	vec3 sea_col = mix(shallow_sea, deep_sea, smoothstep(0.0, 0.65, depth_raw));
+	// Deep Nordic fjord slate-indigo transitioning to glacial teal shallows
+	vec3 deep_sea = vec3(0.032, 0.072, 0.118);
+	vec3 mid_sea = vec3(0.058, 0.135, 0.188);
+	vec3 shallow_sea = vec3(0.115, 0.225, 0.268);
+	vec3 sea_col = mix(shallow_sea, mid_sea, smoothstep(0.0, 0.28, depth_raw));
+	sea_col = mix(sea_col, deep_sea, smoothstep(0.24, 0.78, depth_raw));
 
-	// Disciplined coastal surf foam shimmer strictly near shorelines
-	float coast = smoothstep(0.28, 0.72, rv.b) * 0.65 + (1.0 - smoothstep(0.0, 0.08, depth_raw)) * 0.42;
-	float foam = clamp(coast * (0.45 + 0.55 * sin(TIME * 2.0 + waves * 7.0)), 0.0, 0.65);
-	sea_col = mix(sea_col, vec3(0.58, 0.67, 0.73), foam * 0.44);
+	// Fresnel atmospheric sky reflection at grazing Nordic camera angles
+	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.2);
+	vec3 sky_refl = vec3(0.42, 0.50, 0.58);
+	sea_col = mix(sea_col, sky_refl, fresnel * 0.42);
 
-	// Subtle sunlit wave glint
-	sea_col += vec3(0.025, 0.04, 0.05) * smoothstep(0.62, 0.88, waves);
+	// Crisp animated shoreline surf foam
+	float coast = smoothstep(0.26, 0.70, rv.b) * 0.72 + (1.0 - smoothstep(0.0, 0.075, depth_raw)) * 0.52;
+	float foam_wave = sin(TIME * 2.2 + waves * 8.5 - depth_raw * 24.0) * 0.5 + 0.5;
+	float foam = clamp(coast * (0.40 + 0.60 * foam_wave) * smoothstep(0.32, 0.68, w2), 0.0, 0.78);
+	sea_col = mix(sea_col, vec3(0.76, 0.84, 0.89), foam * 0.62);
+
+	// Subtle animated wave normal ripples for real Vulkan sunlight sparkles
+	float nx = (vnoise(uv1 + vec2(0.08, 0.0)) - vnoise(uv1 - vec2(0.08, 0.0))) * 0.35;
+	float nz = (vnoise(uv2 + vec2(0.0, 0.08)) - vnoise(uv2 - vec2(0.0, 0.08))) * 0.35;
+	NORMAL = normalize(NORMAL + vec3(nx, 0.0, nz) * (1.0 - parchment_blend));
 
 	if (parchment_blend > 0.01) {
 		vec3 chart_sea = mix(vec3(0.68, 0.64, 0.54), vec3(0.56, 0.53, 0.45), depth_raw);
@@ -52,8 +74,8 @@ void fragment() {
 	}
 
 	ALBEDO = sea_col;
-	ROUGHNESS = mix(0.16, 0.72, parchment_blend);
-	METALLIC = mix(0.22, 0.0, parchment_blend);
-	SPECULAR = mix(0.75, 0.15, parchment_blend);
-	ALPHA = 0.94;
+	ROUGHNESS = mix(0.11 + foam * 0.32, 0.74, parchment_blend);
+	METALLIC = mix(0.26 * (1.0 - foam), 0.0, parchment_blend);
+	SPECULAR = mix(0.88, 0.15, parchment_blend);
+	ALPHA = 0.96;
 }

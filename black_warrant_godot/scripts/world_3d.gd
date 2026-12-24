@@ -39,6 +39,9 @@ var _settlement_positions: Dictionary = {}
 var _settlement_labels: Dictionary = {}
 var _loaded_glb_scenes: Dictionary = {}
 var _beacon_lights: Array = []
+var _sky_mat: ProceduralSkyMaterial
+var _world_env: Environment
+var _selection_ring: MeshInstance3D
 
 func _ready() -> void:
 	_setup_environment_and_sun()
@@ -46,6 +49,7 @@ func _ready() -> void:
 	_build_terrain_and_ocean()
 	_preload_blender_models()
 	_build_settlements_3d()
+	_build_selection_ring()
 	_build_roads_3d()
 	_build_instanced_forests()
 	_build_player_army()
@@ -57,36 +61,44 @@ func _setup_environment_and_sun() -> void:
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.08, 0.12, 0.20)
-	sky_mat.sky_horizon_color = Color(0.26, 0.31, 0.38)
-	sky_mat.ground_bottom_color = Color(0.04, 0.05, 0.07)
-	sky_mat.ground_horizon_color = Color(0.16, 0.18, 0.22)
-	sky_mat.sun_angle_max = 14.0
+	sky_mat.sky_top_color = Color(0.16, 0.25, 0.38)
+	sky_mat.sky_horizon_color = Color(0.64, 0.70, 0.76)
+	sky_mat.sky_curve = 0.14
+	sky_mat.ground_bottom_color = Color(0.08, 0.10, 0.13)
+	sky_mat.ground_horizon_color = Color(0.46, 0.52, 0.58)
+	sky_mat.sun_angle_max = 18.0
+	sky_mat.sun_curve = 0.08
 	sky.sky_material = sky_mat
+	_sky_mat = sky_mat
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.42
+	env.ambient_light_energy = 0.52
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 0.94
+	env.tonemap_exposure = 1.04
+	env.ssao_enabled = true
+	env.ssao_radius = 1.6
+	env.ssao_intensity = 1.15
 	env.glow_enabled = true
-	env.glow_intensity = 0.24
-	env.glow_bloom = 0.08
+	env.glow_intensity = 0.26
+	env.glow_bloom = 0.10
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.24, 0.30, 0.38)
-	env.fog_density = 0.0036
-	env.fog_aerial_perspective = 0.58
+	env.fog_light_color = Color(0.56, 0.63, 0.70)
+	env.fog_density = 0.0022
+	env.fog_aerial_perspective = 0.72
+	_world_env = env
 
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 
 	sun_light = DirectionalLight3D.new()
-	sun_light.light_color = Color(0.98, 0.89, 0.76)
-	sun_light.light_energy = 1.32
+	sun_light.light_color = Color(1.0, 0.91, 0.78)
+	sun_light.light_energy = 1.56
 	sun_light.shadow_enabled = true
-	sun_light.shadow_bias = 0.04
-	sun_light.directional_shadow_max_distance = 220.0
-	sun_light.rotation_degrees = Vector3(-42.0, -45.0, 0.0) # Classic NW-315° relief sunlight
+	sun_light.shadow_bias = 0.035
+	sun_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun_light.directional_shadow_max_distance = 210.0
+	sun_light.rotation_degrees = Vector3(-34.0, -42.0, 0.0) # Crisp Nordic dawn relief sunlight
 	add_child(sun_light)
 
 func _load_world_maps() -> void:
@@ -225,26 +237,55 @@ func _instantiate_glb_normalized(mid: String, target_footprint: float, sink_y: f
 		n3.position = Vector3(-center.x * sc, -aabb.position.y * sc - sink_y, -center.z * sc)
 	return wrapper
 
+func _make_crag_foundation(top_rad: float, bot_rad: float, height: float) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = top_rad
+	cm.bottom_radius = bot_rad
+	cm.height = height
+	cm.radial_segments = 11
+	mi.mesh = cm
+	var rock_mat := StandardMaterial3D.new()
+	rock_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
+	rock_mat.albedo_color = Color(0.34, 0.37, 0.42)
+	rock_mat.uv1_triplanar = true
+	rock_mat.uv1_scale = Vector3(0.45, 0.45, 0.45)
+	rock_mat.roughness = 0.94
+	mi.material_override = rock_mat
+	mi.position.y = -height * 0.5 - 0.16
+	return mi
+
 func _make_stylized_keep(pol_color: Color, is_capital: bool) -> Node3D:
 	var root := Node3D.new()
 	var stone_mat := StandardMaterial3D.new()
-	stone_mat.albedo_color = Color(0.24, 0.23, 0.22).lerp(pol_color, 0.14)
-	stone_mat.roughness = 0.88
+	stone_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
+	stone_mat.albedo_color = Color(0.36, 0.36, 0.38).lerp(pol_color, 0.10)
+	stone_mat.uv1_triplanar = true
+	stone_mat.uv1_scale = Vector3(0.9, 0.9, 0.9)
+	stone_mat.roughness = 0.90
 
 	var roof_mat := StandardMaterial3D.new()
-	roof_mat.albedo_color = Color(0.14, 0.17, 0.22)
-	roof_mat.roughness = 0.72
+	roof_mat.albedo_color = Color(0.14, 0.18, 0.24)
+	roof_mat.roughness = 0.68
 
-	var h_main := 1.45 if is_capital else 0.72
-	var w_main := 1.15 if is_capital else 0.56
+	var window_mat := StandardMaterial3D.new()
+	window_mat.albedo_color = Color(1.0, 0.72, 0.34)
+	window_mat.emission_enabled = true
+	window_mat.emission = Color(1.0, 0.62, 0.22) * 2.2
+
+	var h_main := 1.48 if is_capital else 0.76
+	var w_main := 1.15 if is_capital else 0.58
+
+	# Deep basalt plinth extending into steep terrain so keeps never float
+	root.add_child(_make_crag_foundation(w_main * 1.15, w_main * 1.65, 1.8 if is_capital else 1.2))
 
 	# Stone curtain pedestal + central donjon + pitched slate roof
 	var base := MeshInstance3D.new()
 	var bm := BoxMesh.new()
-	bm.size = Vector3(w_main * 1.55, h_main * 0.42, w_main * 1.55)
+	bm.size = Vector3(w_main * 1.60, h_main * 0.46, w_main * 1.60)
 	base.mesh = bm
 	base.material_override = stone_mat
-	base.position.y = h_main * 0.21
+	base.position.y = h_main * 0.23
 	root.add_child(base)
 
 	var keep := MeshInstance3D.new()
@@ -255,25 +296,35 @@ func _make_stylized_keep(pol_color: Color, is_capital: bool) -> Node3D:
 	keep.position.y = h_main * 0.5
 	root.add_child(keep)
 
+	# Warm glowing arrow-slit windows on donjon
+	for side_z: float in [-1.0, 1.0]:
+		var win := MeshInstance3D.new()
+		var wm := BoxMesh.new()
+		wm.size = Vector3(w_main * 0.16, h_main * 0.18, 0.05)
+		win.mesh = wm
+		win.material_override = window_mat
+		win.position = Vector3(0.0, h_main * 0.66, side_z * (w_main * 0.5 + 0.02))
+		root.add_child(win)
+
 	var roof := MeshInstance3D.new()
 	var rm := CylinderMesh.new()
-	rm.top_radius = 0.04
-	rm.bottom_radius = w_main * 0.78
-	rm.height = h_main * 0.55
+	rm.top_radius = 0.03
+	rm.bottom_radius = w_main * 0.80
+	rm.height = h_main * 0.56
 	rm.radial_segments = 4
 	roof.mesh = rm
 	roof.material_override = roof_mat
 	roof.rotation_degrees.y = 45.0
-	roof.position.y = h_main + h_main * 0.26
+	roof.position.y = h_main + h_main * 0.27
 	root.add_child(roof)
 
-	var tower_offsets := [Vector3(-0.7, 0.55, -0.7), Vector3(0.7, 0.55, -0.7), Vector3(-0.7, 0.55, 0.7), Vector3(0.7, 0.55, 0.7)] if is_capital else [Vector3(-0.42, 0.36, -0.42), Vector3(0.42, 0.36, 0.42)]
+	var tower_offsets := [Vector3(-0.74, 0.58, -0.74), Vector3(0.74, 0.58, -0.74), Vector3(-0.74, 0.58, 0.74), Vector3(0.74, 0.58, 0.74)] if is_capital else [Vector3(-0.44, 0.38, -0.44), Vector3(0.44, 0.38, 0.44)]
 	for offset in tower_offsets:
 		var tower := MeshInstance3D.new()
 		var tm := CylinderMesh.new()
 		tm.top_radius = 0.22 if is_capital else 0.14
-		tm.bottom_radius = 0.26 if is_capital else 0.16
-		tm.height = 1.15 if is_capital else 0.72
+		tm.bottom_radius = 0.26 if is_capital else 0.17
+		tm.height = 1.20 if is_capital else 0.76
 		tm.radial_segments = 8
 		tower.mesh = tm
 		tower.material_override = stone_mat
@@ -283,28 +334,56 @@ func _make_stylized_keep(pol_color: Color, is_capital: bool) -> Node3D:
 		var spire := MeshInstance3D.new()
 		var sm := CylinderMesh.new()
 		sm.top_radius = 0.02
-		sm.bottom_radius = 0.28 if is_capital else 0.18
-		sm.height = 0.52 if is_capital else 0.32
+		sm.bottom_radius = 0.29 if is_capital else 0.19
+		sm.height = 0.54 if is_capital else 0.34
 		sm.radial_segments = 8
 		spire.mesh = sm
 		spire.material_override = roof_mat
-		spire.position = offset + Vector3(0.0, 0.80 if is_capital else 0.50, 0.0)
+		spire.position = offset + Vector3(0.0, 0.84 if is_capital else 0.52, 0.0)
 		root.add_child(spire)
 
-	# Heraldic Banner Pole
+	# Heraldic Banner Pole + Flag
+	var pole := MeshInstance3D.new()
+	var pm2 := CylinderMesh.new()
+	pm2.top_radius = 0.02
+	pm2.bottom_radius = 0.025
+	pm2.height = 0.95 if is_capital else 0.62
+	pole.mesh = pm2
+	pole.material_override = roof_mat
+	pole.position = Vector3(0.0, h_main + (0.72 if is_capital else 0.48), 0.0)
+	root.add_child(pole)
+
 	var flag := MeshInstance3D.new()
 	var fm := BoxMesh.new()
-	fm.size = Vector3(0.55 if is_capital else 0.30, 0.30 if is_capital else 0.18, 0.04)
+	fm.size = Vector3(0.58 if is_capital else 0.34, 0.30 if is_capital else 0.18, 0.03)
 	flag.mesh = fm
 	var fmat := StandardMaterial3D.new()
 	fmat.albedo_color = pol_color
 	fmat.emission_enabled = true
-	fmat.emission = pol_color * 0.22
+	fmat.emission = pol_color * 0.28
 	flag.material_override = fmat
-	flag.position = Vector3(0.26, h_main + (0.68 if is_capital else 0.45), 0.0)
+	flag.position = Vector3(0.30 if is_capital else 0.18, h_main + (0.94 if is_capital else 0.62), 0.0)
 	root.add_child(flag)
 
 	return root
+
+func _build_selection_ring() -> void:
+	_selection_ring = MeshInstance3D.new()
+	_selection_ring.name = "SelectionRing3D"
+	var tm := TorusMesh.new()
+	tm.inner_radius = 1.92
+	tm.outer_radius = 1.99
+	tm.rings = 36
+	tm.ring_segments = 8
+	_selection_ring.mesh = tm
+	var smat := StandardMaterial3D.new()
+	smat.albedo_color = Color(0.84, 0.68, 0.34, 0.62)
+	smat.emission_enabled = true
+	smat.emission = Color(0.76, 0.58, 0.24) * 0.65
+	smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_selection_ring.material_override = smat
+	_selection_ring.scale = Vector3(1.0, 0.18, 1.0)
+	add_child(_selection_ring)
 
 func _build_settlements_3d() -> void:
 	var holder := Node3D.new()
@@ -328,36 +407,40 @@ func _build_settlements_3d() -> void:
 		var custom_glb: Node3D = null
 
 		if sid == "blackthorne_keep":
-			custom_glb = _instantiate_glb_normalized("blackthorne-keep", 6.2, 0.45)
+			# Tapered granite crag foundation tucked tightly beneath Blackthorne Keep walls
+			node.add_child(_make_crag_foundation(1.90, 3.15, 2.8))
+			custom_glb = _instantiate_glb_normalized("blackthorne-keep", 6.2, 0.38)
 			var brazier := _instantiate_glb_normalized("watch-brazier-heather", 0.42, 0.05)
 			if brazier:
-				brazier.position = Vector3(2.1, 0.1, 1.8)
+				brazier.position = Vector3(2.0, 0.05, 1.7)
 				node.add_child(brazier)
 			var fire := OmniLight3D.new()
 			fire.light_color = Color(1.0, 0.64, 0.28)
-			fire.light_energy = 2.4
-			fire.omni_range = 7.5
-			fire.position = Vector3(0.4, 2.4, 1.0)
+			fire.light_energy = 2.8
+			fire.omni_range = 8.5
+			fire.position = Vector3(0.4, 2.2, 0.9)
 			node.add_child(fire)
 			_beacon_lights.append(fire)
 		elif sid == "frostgate":
-			custom_glb = _instantiate_glb_normalized("frostgate-redoubt", 2.9, 0.35)
+			node.add_child(_make_crag_foundation(1.45, 2.4, 2.4))
+			custom_glb = _instantiate_glb_normalized("frostgate-redoubt", 2.9, 0.45)
 			var fire2 := OmniLight3D.new()
 			fire2.light_color = Color(1.0, 0.58, 0.24)
-			fire2.light_energy = 1.6
-			fire2.omni_range = 5.0
+			fire2.light_energy = 1.8
+			fire2.omni_range = 5.5
 			fire2.position = Vector3(0.0, 1.5, 0.6)
 			node.add_child(fire2)
 			_beacon_lights.append(fire2)
 		elif sid == "greybridge":
-			custom_glb = _instantiate_glb_normalized("greybridge-crossing", 2.3, 0.18)
+			custom_glb = _instantiate_glb_normalized("greybridge-crossing", 2.3, 0.22)
 		elif sid == "widows_notch":
-			custom_glb = _instantiate_glb_normalized("widows-notch", 2.5, 0.35)
+			node.add_child(_make_crag_foundation(1.25, 2.1, 2.2))
+			custom_glb = _instantiate_glb_normalized("widows-notch", 2.5, 0.42)
 		elif is_cap:
 			custom_glb = _make_stylized_keep(pol_col, true)
 			var glow := OmniLight3D.new()
 			glow.light_color = Color(1.0, 0.78, 0.46)
-			glow.light_energy = 1.8
+			glow.light_energy = 1.9
 			glow.omni_range = 6.5
 			glow.position = Vector3(0.0, 1.8, 0.0)
 			node.add_child(glow)
@@ -370,7 +453,7 @@ func _build_settlements_3d() -> void:
 func _build_roads_3d() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var road_w := 0.085
+	var road_w := 0.062
 	for r in Vault.routes:
 		var a_id := str(r.get("from", ""))
 		var b_id := str(r.get("to", ""))
@@ -381,14 +464,14 @@ func _build_roads_3d() -> void:
 		var dist := pa.distance_to(pb)
 		if dist > 26.0:
 			continue
-		var steps := clampi(int(dist * 2.5), 14, 48)
+		var steps := clampi(int(dist * 2.8), 16, 52)
 		var pts: Array[Vector3] = []
 		for i in range(steps + 1):
 			var t := float(i) / float(steps)
 			var p := pa.lerp(pb, t)
 			var u := clampf(p.x / WORLD_W + 0.5, 0.0, 1.0)
 			var v := clampf(p.z / WORLD_H + 0.5, 0.0, 1.0)
-			p.y = maxf(0.18, sample_height_at_uv(u, v)) + 0.08
+			p.y = maxf(0.18, sample_height_at_uv(u, v)) + 0.06
 			pts.append(p)
 		for i in range(steps):
 			var p0 := pts[i]
@@ -398,7 +481,6 @@ func _build_roads_3d() -> void:
 			if fwd.length_squared() < 0.0001:
 				continue
 			var side := Vector3(-fwd.z, 0.0, fwd.x).normalized() * road_w
-			# Proper CCW upward-facing triangle winding so sunlight illuminates the stone highway!
 			st.set_normal(Vector3.UP)
 			st.add_vertex(p0 - side)
 			st.add_vertex(p1 + side)
@@ -408,8 +490,8 @@ func _build_roads_3d() -> void:
 			st.add_vertex(p1 + side)
 	var road_mesh := st.commit()
 	var road_mat := StandardMaterial3D.new()
-	road_mat.albedo_color = Color(0.58, 0.50, 0.36)
-	road_mat.roughness = 0.95
+	road_mat.albedo_color = Color(0.28, 0.25, 0.20)
+	road_mat.roughness = 0.96
 	road_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var road_mi := MeshInstance3D.new()
 	road_mi.name = "ImperialRoads3D"
@@ -419,22 +501,25 @@ func _build_roads_3d() -> void:
 	add_child(road_mi)
 
 func _build_instanced_forests() -> void:
-	# Single GPU draw-call MultiMeshInstance3D of 9,500 dark northern pine trees
+	# Single GPU draw-call MultiMeshInstance3D of 14,000 multi-tier frost-dusted Nordic conifers
 	var pine_mesh := ArrayMesh.new()
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 
-	# 2-tier stylized low-poly pine crown (clean silhouette, ultra-fast on GPU)
+	# Dark spruce trunk + 3 lush layered pine bough tiers + frosted alpine crown tip
 	var tiers := [
-		[0.14, 0.34, 0.55, Color(0.08, 0.14, 0.09)],
-		[0.40, 0.24, 0.92, Color(0.11, 0.19, 0.13)]
+		[0.00, 0.08, 0.30, Color(0.14, 0.10, 0.07)],
+		[0.18, 0.38, 0.56, Color(0.09, 0.17, 0.11)],
+		[0.42, 0.30, 0.82, Color(0.12, 0.22, 0.15)],
+		[0.64, 0.20, 1.05, Color(0.18, 0.28, 0.22)],
+		[0.84, 0.11, 1.18, Color(0.56, 0.64, 0.66)]
 	]
 	for t in tiers:
 		var y_base: float = t[0]
 		var rad: float = t[1]
 		var y_top: float = t[2]
 		var col: Color = t[3]
-		var segs := 5
+		var segs := 7
 		for i in range(segs):
 			var a0 := float(i) * TAU / float(segs)
 			var a1 := float(i + 1) * TAU / float(segs)
@@ -453,16 +538,16 @@ func _build_instanced_forests() -> void:
 
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true
-	mat.roughness = 0.92
+	mat.roughness = 0.88
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 8420914
 	var transforms: Array[Transform3D] = []
-	var max_trees := 9500
+	var max_trees := 14000
 	var attempts := 0
 
-	while transforms.size() < max_trees and attempts < 45000:
+	while transforms.size() < max_trees and attempts < 62000:
 		attempts += 1
 		var u := rng.randf_range(0.04, 0.96)
 		var v := rng.randf_range(0.05, 0.95)
@@ -473,16 +558,16 @@ func _build_instanced_forests() -> void:
 			continue
 		var elev := (hm.r * 255.0 * 256.0 + hm.g * 255.0) / 65535.0
 		var elev_land := (elev - 0.25) / 0.75
-		if elev_land < 0.04 or elev_land > 0.46 or hm.b < 0.42:
+		if elev_land < 0.03 or elev_land > 0.44 or hm.b < 0.36:
 			continue
 		var rv := river_img.get_pixel(px, py)
-		if rv.r > 0.18:
+		if rv.r > 0.16:
 			continue
 		var pos := uv_to_world(u, v)
 		# Keep immediate Blackthorne Keep plaza clear
-		if _settlement_positions.has("blackthorne_keep") and pos.distance_to(_settlement_positions["blackthorne_keep"]) < 3.2:
+		if _settlement_positions.has("blackthorne_keep") and pos.distance_to(_settlement_positions["blackthorne_keep"]) < 3.6:
 			continue
-		var sc := rng.randf_range(0.75, 1.45)
+		var sc := rng.randf_range(0.70, 1.48)
 		var rot := rng.randf_range(0.0, TAU)
 		var xf := Transform3D(Basis(Vector3.UP, rot).scaled(Vector3.ONE * sc), pos)
 		transforms.append(xf)
@@ -658,10 +743,34 @@ func _process(delta: float) -> void:
 		return
 	var t := Time.get_ticks_msec() * 0.001
 
-	# Flicker watch-brazier firelights gently
+	# Flicker watch-brazier firelights gently & modulate dynamic Nordic time-of-day lighting
 	for i in range(_beacon_lights.size()):
 		var light: OmniLight3D = _beacon_lights[i]
-		light.light_energy = (2.6 if i == 0 else 1.7) + sin(t * 5.2 + float(i)) * 0.35
+		light.light_energy = (2.8 if i == 0 else 1.8) + sin(t * 5.2 + float(i)) * 0.38
+
+	if sun_light != null and _sky_mat != null and _world_env != null:
+		var hr: float = float(CampaignState.hour_of_day)
+		var day_factor: float = clampf(sin(clampf((hr - 4.0) / 16.0, 0.0, 1.0) * PI), 0.12, 1.0)
+		var dusk_t: float = clampf(1.0 - absf(hr - 18.0) / 4.0, 0.0, 1.0)
+		var target_sun_col: Color = Color(0.55, 0.66, 0.88).lerp(Color(1.0, 0.92, 0.78), day_factor).lerp(Color(1.0, 0.66, 0.42), dusk_t * 0.65)
+		sun_light.light_color = sun_light.light_color.lerp(target_sun_col, 1.0 - exp(-delta * 2.5))
+		sun_light.light_energy = lerpf(sun_light.light_energy, lerpf(0.68, 1.58, day_factor), 1.0 - exp(-delta * 2.5))
+		var hor_col: Color = Color(0.24, 0.30, 0.40).lerp(Color(0.64, 0.70, 0.76), day_factor).lerp(Color(0.68, 0.48, 0.38), dusk_t * 0.55)
+		_sky_mat.sky_horizon_color = _sky_mat.sky_horizon_color.lerp(hor_col, 1.0 - exp(-delta * 2.5))
+		_world_env.fog_light_color = _sky_mat.sky_horizon_color * 0.88
+
+	# Update subtle hammered-brass 3D selection ring around selected settlement (only when clicking non-default or active)
+	if _selection_ring != null:
+		var sel_id: String = CampaignState.selected_settlement_id
+		if not title_orbit_mode and sel_id != "blackthorne_keep" and _settlement_positions.has(sel_id):
+			var sp: Vector3 = _settlement_positions[sel_id]
+			_selection_ring.visible = true
+			_selection_ring.position = sp + Vector3(0.0, 0.08, 0.0)
+			var ring_sc: float = 0.72 + sin(t * 2.4) * 0.03
+			_selection_ring.scale = Vector3(ring_sc, 0.18, ring_sc)
+			_selection_ring.rotation.y = t * 0.35
+		else:
+			_selection_ring.visible = false
 
 	# Hide army capsules during cinematic Title Screen orbit so Blackthorne Keep commands the hero shot
 	if army_node != null:

@@ -10,7 +10,7 @@ extends StaticBody3D
 
 var rig: WeaponSocketRig = null
 
-func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: String = "") -> void:
+func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: String = "", stance: StringName = &"councilor_formal", armor_tint: Color = Color(0.28, 0.27, 0.29)) -> void:
 	character_id = cid
 	display_name = dname
 	role_title = rtitle
@@ -30,6 +30,8 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	rig = WeaponSocketRig.new()
 	add_child(rig)
 	rig.setup_character(char_glb)
+	rig.apply_armor_palette(armor_tint, 0.55, 0.44)
+	rig.set_stance_mode(stance)
 	if not weapon_id.is_empty():
 		rig.equip_weapon(WeaponData.make_preset(weapon_id))
 	# Grounded contact shadow disc on slate flagstones

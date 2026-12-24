@@ -58,11 +58,13 @@ func _ready() -> void:
 	stand_check.collision_mask = 1
 	add_child(stand_check)
 
-	# Real rigged Eldar Garamov with BoneAttachment3D weapon sockets
+	# Real rigged Eldar Garamov with BoneAttachment3D weapon sockets & dignified ready stance
 	rig = WeaponSocketRig.new()
 	rig.name = "EldarKeepRig"
 	add_child(rig)
 	rig.setup_character("res://assets/models/characters/char_eldar_garamov.glb")
+	rig.apply_armor_palette(Color(0.16, 0.17, 0.20), 0.78, 0.32)
+	rig.set_stance_mode(&"sovereign_ready")
 
 	inventory = InventoryResource.new()
 	inventory.populate_eldar_armory()
@@ -179,11 +181,13 @@ func _physics_process(delta: float) -> void:
 		horiz = horiz.move_toward(wish_dir * max_spd, accel * delta)
 		var target_b: Basis = Basis.looking_at(wish_dir, Vector3.UP)
 		rig.basis = rig.basis.slerp(target_b, 1.0 - exp(-12.0 * delta))
+		rig.set_stance_mode(&"none")
 		rig.play_anim(WeaponSocketRig.ANIM_RUN if sprinting else WeaponSocketRig.ANIM_WALK)
 	else:
 		if is_on_floor():
 			horiz = horiz.move_toward(Vector3.ZERO, GROUND_FRICTION * delta)
-		rig.play_anim(WeaponSocketRig.ANIM_IDLE)
+		if rig.stance_mode != &"sovereign_ready":
+			rig.set_stance_mode(&"sovereign_ready")
 
 	velocity.x = horiz.x
 	velocity.z = horiz.z

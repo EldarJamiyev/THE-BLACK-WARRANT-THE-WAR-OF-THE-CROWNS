@@ -28,11 +28,14 @@ var back_weapon_mount: Node3D = null
 
 var equipped_right: WeaponData = null
 var equipped_left: WeaponData = null
+var stance_mode: StringName = &"none"
 var _mesh_instances: Array[MeshInstance3D] = []
 var _flash_timer: float = 0.0
 var _recoil_offset: Vector3 = Vector3.ZERO
 var _recoil_vel: Vector3 = Vector3.ZERO
 var _current_anim: StringName = &""
+var _stance_phase: float = 0.0
+var _rest_pose_cache: Dictionary = {}
 
 static func clear_template_cache() -> void:
 	for k: String in _glb_template_cache.keys():
@@ -88,9 +91,79 @@ func setup_character(glb_path: String) -> bool:
 		return false
 
 	skeleton.unique_name_in_owner = true
+	_cache_bone_rests()
 	_create_socket_hierarchy()
 	play_anim(ANIM_IDLE)
 	return true
+
+func _cache_bone_rests() -> void:
+	_rest_pose_cache.clear()
+	if skeleton == null:
+		return
+	for i: int in range(skeleton.get_bone_count()):
+		_rest_pose_cache[skeleton.get_bone_name(i)] = {
+			"idx": i,
+			"global_rest": skeleton.get_bone_global_rest(i)
+		}
+
+func apply_armor_palette(base_col: Color, metallic: float = 0.68, roughness: float = 0.36) -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = base_col
+	mat.metallic = metallic
+	mat.roughness = roughness
+	for mi: MeshInstance3D in _mesh_instances:
+		if is_instance_valid(mi):
+			mi.material_override = mat
+
+func set_stance_mode(mode: StringName) -> void:
+	stance_mode = mode
+	if mode != &"none" and anim_player != null:
+		anim_player.stop()
+		_apply_natural_stance(0.0)
+
+func _aim_bone_direction(bname: String, child_name: String, desired_dir: Vector3) -> void:
+	if skeleton == null or not _rest_pose_cache.has(bname) or not _rest_pose_cache.has(child_name):
+		return
+	var b_info: Dictionary = _rest_pose_cache[bname]
+	var c_info: Dictionary = _rest_pose_cache[child_name]
+	var b_idx: int = int(b_info["idx"])
+	var b_rest: Transform3D = b_info["global_rest"] as Transform3D
+	var c_rest: Transform3D = c_info["global_rest"] as Transform3D
+	var rest_dir: Vector3 = (c_rest.origin - b_rest.origin).normalized()
+	if rest_dir.length_squared() < 0.001:
+		return
+	var tgt: Vector3 = desired_dir.normalized()
+	var world_delta := Quaternion(rest_dir, tgt)
+	var rest_q: Quaternion = b_rest.basis.get_rotation_quaternion()
+	var local_q: Quaternion = rest_q.inverse() * world_delta * rest_q
+	skeleton.set_bone_pose_rotation(b_idx, local_q)
+
+func _apply_natural_stance(t: float) -> void:
+	if skeleton == null or stance_mode == &"none":
+		return
+	var breath: float = sin(t * 1.65) * 0.025
+	match stance_mode:
+		&"sovereign_ready":
+			# Dignified regal standing stance: arms naturally lowered at sides, sword held low-ready, shield braced cleanly at hip
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.15, -0.98, -0.10))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.08, -0.84, -0.52))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.16, -0.97, -0.14))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.06, -0.80, -0.58))
+		&"councilor_formal":
+			# Dignified aristocratic standing stance: arms naturally down at sides, forearms gently folded forward
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.14, -0.98, -0.10))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.26, -0.78, -0.56))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.14, -0.98, -0.10))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.26, -0.78, -0.56))
+		&"halberd_guard":
+			# Marshal standing at attention holding halberd upright in right hand, left arm relaxed at side
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.90, -0.36))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.08, -0.15, -0.98))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.12, -0.98, -0.08))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.18, -0.84, -0.50))
+	if _rest_pose_cache.has("chest"):
+		var ch_idx: int = int((_rest_pose_cache["chest"] as Dictionary)["idx"])
+		skeleton.set_bone_pose_rotation(ch_idx, Quaternion.from_euler(Vector3(breath, 0.0, 0.0)))
 
 func _collect_rig_nodes(node: Node) -> void:
 	if node is Skeleton3D and skeleton == null:
@@ -204,6 +277,10 @@ func trigger_hit_flash() -> void:
 			mi.set_instance_shader_parameter(&"flash_amount", 1.0)
 
 func _physics_process(delta: float) -> void:
+	if stance_mode != &"none":
+		_stance_phase += delta
+		_apply_natural_stance(_stance_phase)
+
 	# Damped harmonic spring recoil on GripOffset (Rule #106)
 	if right_grip_offset != null and equipped_right != null:
 		var stiffness: float = 180.0

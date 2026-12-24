@@ -1,7 +1,8 @@
 extends Node3D
-## Battle3D — Real-Time 3D Tactical Battlefield (Greybridge Alpine Crossing)
-## Features real skeletal rigged medieval warriors (WeaponSocketRig / BoneAttachment3D <0.05m grip),
-## VfxPool ring buffers, AttackTokenManager, crossbow ballistics, hitstop & QA socket camera.
+## Battle3D — AAA Real-Time 3D Tactical Battlefield (Greybridge Alpine Gorge Crossing)
+## Sculpted curving highland river gorge, animated alpine rapids shader, 140 instanced Nordic conifers,
+## mossy granite boulders, fluttering war banners, roaring brazier flames, interactive tactical orbit/zoom camera,
+## Commander Rally Horn ([R]), hitstop, and real skeletal warriors (BoneAttachment3D <0.05m grip).
 
 signal battle_finished(victory: bool, enemy_name: String, friendly_losses: int, enemy_losses: int)
 
@@ -13,9 +14,21 @@ var current_order: String = "shieldwall"
 var active: bool = false
 var enemy_label: String = "Hostile Frontier Vanguard"
 var eldar_soldier: RiggedSoldier = null
-var _default_cam_pos: Vector3 = Vector3(20.0, 14.5, 22.0)
-var _default_cam_target: Vector3 = Vector3(0.0, 1.4, 0.0)
+var _default_cam_pos: Vector3 = Vector3(19.5, 13.8, 21.5)
+var _default_cam_target: Vector3 = Vector3(0.0, 1.3, 0.0)
+var _cam_target: Vector3 = Vector3(0.0, 1.3, 0.0)
+var _cam_yaw: float = 0.72
+var _cam_pitch: float = -0.46
+var _cam_dist: float = 29.0
+var _dragging_orbit: bool = false
 var _volley_timer: float = 0.0
+var _rally_cd: float = 0.0
+var _rally_buff_timer: float = 0.0
+var _brazier_lights: Array[OmniLight3D] = []
+var _eldar_ring: MeshInstance3D = null
+var _rally_wave: MeshInstance3D = null
+var _rally_wave_t: float = 0.0
+var _qa_closeup_active: bool = false
 
 func _ready() -> void:
 	visible = false
@@ -79,130 +92,404 @@ func _load_glb_normalized(mid: String, target_span: float, sink_y: float = 0.15)
 		n3.position = Vector3(-center.x * sc, -aabb.position.y * sc - sink_y, -center.z * sc)
 	return wrapper
 
+func _gorge_height(x: float, z: float) -> float:
+	# Winding river channel center curves smoothly across X
+	var river_center_z: float = sin(x * 0.045) * 2.2
+	var dist_river: float = absf(z - river_center_z)
+	# Bridge corridor kept level near x in [-6, 6] so warriors traverse smoothly onto the stone arch
+	var bridge_flat: float = 1.0 - smoothstep(3.0, 9.5, absf(x))
+	var gorge_carve: float = (1.0 - smoothstep(4.2, 8.8, dist_river)) * -1.85
+	var bank_ridge: float = smoothstep(14.0, 48.0, dist_river) * (4.2 + sin(x * 0.08 + z * 0.06) * 2.4)
+	var hills: float = (sin(x * 0.065) * cos(z * 0.075) + 0.5 * sin(x * 0.14 - z * 0.11)) * 1.45 * smoothstep(12.0, 32.0, Vector2(x, z).length())
+	var h: float = gorge_carve + (bank_ridge + hills) * (1.0 - bridge_flat * 0.82)
+	return h
+
+func _build_sculpted_gorge_terrain() -> void:
+	# 96x96 vertex-colored sculpted highland valley with cobble approaches, rocky banks & snow-dusted hills
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var grid_n: int = 84
+	var span_x: float = 190.0
+	var span_z: float = 170.0
+	var dx: float = span_x / float(grid_n)
+	var dz: float = span_z / float(grid_n)
+
+	var verts: Array[Vector3] = []
+	var cols: Array[Color] = []
+	var uvs: Array[Vector2] = []
+	verts.resize((grid_n + 1) * (grid_n + 1))
+	cols.resize((grid_n + 1) * (grid_n + 1))
+	uvs.resize((grid_n + 1) * (grid_n + 1))
+
+	for iz: int in range(grid_n + 1):
+		for ix: int in range(grid_n + 1):
+			var wx: float = -span_x * 0.5 + float(ix) * dx
+			var wz: float = -span_z * 0.5 + float(iz) * dz
+			var wy: float = _gorge_height(wx, wz)
+			var idx: int = iz * (grid_n + 1) + ix
+			verts[idx] = Vector3(wx, wy, wz)
+			uvs[idx] = Vector2(wx * 0.12, wz * 0.12)
+
+			var river_c: float = sin(wx * 0.045) * 2.2
+			var dr: float = absf(wz - river_c)
+			var road_mask: float = (1.0 - smoothstep(1.8, 3.8, absf(wx))) * smoothstep(5.5, 8.5, dr)
+			var c_grass := Color(0.24, 0.30, 0.21)
+			var c_moss := Color(0.19, 0.24, 0.17)
+			var c_rock := Color(0.32, 0.33, 0.35)
+			var c_road := Color(0.36, 0.32, 0.26)
+			var c_snow := Color(0.76, 0.81, 0.87)
+
+			var col: Color = c_grass.lerp(c_moss, 0.5 + 0.5 * sin(wx * 0.19 + wz * 0.15))
+			# Rocky riverbanks & gorge floor
+			col = col.lerp(c_rock * 0.82, 1.0 - smoothstep(4.5, 9.8, dr))
+			# Cobble highway leading onto Greybridge Crossing
+			col = col.lerp(c_road, road_mask * 0.85)
+			# Snow-dusted upper slopes
+			col = col.lerp(c_snow, smoothstep(3.8, 7.6, wy) * 0.72)
+			cols[idx] = col
+
+	for iz: int in range(grid_n):
+		for ix: int in range(grid_n):
+			var i00: int = iz * (grid_n + 1) + ix
+			var i10: int = i00 + 1
+			var i01: int = i00 + (grid_n + 1)
+			var i11: int = i01 + 1
+			for vi: int in [i00, i10, i11, i00, i11, i01]:
+				st.set_color(cols[vi])
+				st.set_uv(uvs[vi])
+				st.add_vertex(verts[vi])
+	st.generate_normals()
+	var terrain_mesh: ArrayMesh = st.commit()
+
+	var tmat := StandardMaterial3D.new()
+	tmat.albedo_texture = Vault.load_art_texture("assets/textures/micro/meadow-grass.webp")
+	tmat.vertex_color_use_as_albedo = true
+	tmat.roughness = 0.92
+	var terrain_mi := MeshInstance3D.new()
+	terrain_mi.name = "GorgeTerrain3D"
+	terrain_mi.mesh = terrain_mesh
+	terrain_mi.material_override = tmat
+	add_child(terrain_mi)
+
+func _build_battle_forest_and_boulders() -> void:
+	# MultiMesh of 140 lush snow-dusted Nordic conifers framing Greybridge Gorge (1 draw call!)
+	var pine_mesh := ArrayMesh.new()
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var tiers: Array = [
+		[0.0, 0.24, 1.1, Color(0.16, 0.11, 0.08)],
+		[0.85, 1.45, 2.75, Color(0.09, 0.18, 0.11)],
+		[2.1, 1.15, 4.1, Color(0.12, 0.22, 0.14)],
+		[3.2, 0.78, 5.2, Color(0.18, 0.29, 0.21)],
+		[4.2, 0.42, 6.0, Color(0.58, 0.66, 0.70)]
+	]
+	for t: Variant in tiers:
+		var arr: Array = t as Array
+		var yb: float = float(arr[0])
+		var rad: float = float(arr[1])
+		var yt: float = float(arr[2])
+		var col: Color = arr[3] as Color
+		for i: int in range(7):
+			var a0: float = float(i) * TAU / 7.0
+			var a1: float = float(i + 1) * TAU / 7.0
+			var p0 := Vector3(cos(a0) * rad, yb, sin(a0) * rad)
+			var p1 := Vector3(cos(a1) * rad, yb, sin(a1) * rad)
+			var pt := Vector3(0.0, yt, 0.0)
+			var n: Vector3 = (p1 - p0).cross(pt - p0).normalized()
+			st.set_color(col)
+			st.set_normal(n)
+			st.add_vertex(p0)
+			st.set_normal(n)
+			st.add_vertex(p1)
+			st.set_normal(n)
+			st.add_vertex(pt)
+	st.commit(pine_mesh)
+
+	var pmat := StandardMaterial3D.new()
+	pmat.vertex_color_use_as_albedo = true
+	pmat.roughness = 0.88
+	pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 407719
+	var xfs: Array[Transform3D] = []
+	for _i: int in range(420):
+		if xfs.size() >= 140:
+			break
+		var px: float = rng.randf_range(-78.0, 78.0)
+		var pz: float = rng.randf_range(-68.0, 68.0)
+		var river_c: float = sin(px * 0.045) * 2.2
+		if absf(pz - river_c) < 11.5:
+			continue
+		if absf(px) < 14.5 and absf(pz) < 18.0:
+			continue
+		var py: float = _gorge_height(px, pz)
+		var sc: float = rng.randf_range(0.75, 1.45)
+		xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * sc), Vector3(px, py - 0.15, pz)))
+
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = pine_mesh
+	mm.instance_count = xfs.size()
+	for i: int in range(xfs.size()):
+		mm.set_instance_transform(i, xfs[i])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.name = "BattleConifers3D"
+	mmi.multimesh = mm
+	mmi.material_override = pmat
+	add_child(mmi)
+
+	# MultiMesh of 48 mossy granite riverbank boulders (1 draw call!)
+	var rock_mesh := SphereMesh.new()
+	rock_mesh.radius = 0.72
+	rock_mesh.height = 0.95
+	rock_mesh.radial_segments = 7
+	rock_mesh.rings = 4
+	var rmat := StandardMaterial3D.new()
+	rmat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
+	rmat.albedo_color = Color(0.36, 0.38, 0.40)
+	rmat.roughness = 0.92
+	var b_xfs: Array[Transform3D] = []
+	for _k: int in range(180):
+		if b_xfs.size() >= 48:
+			break
+		var bx: float = rng.randf_range(-42.0, 42.0)
+		if absf(bx) < 6.2:
+			continue
+		var side_s: float = -1.0 if (rng.randf() < 0.5) else 1.0
+		var river_c: float = sin(bx * 0.045) * 2.2
+		var bz: float = river_c + side_s * rng.randf_range(5.4, 9.6)
+		var by: float = _gorge_height(bx, bz)
+		var bsc := Vector3(rng.randf_range(0.7, 1.8), rng.randf_range(0.45, 1.1), rng.randf_range(0.7, 1.6))
+		b_xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(bsc), Vector3(bx, by + 0.05, bz)))
+	var bmm := MultiMesh.new()
+	bmm.transform_format = MultiMesh.TRANSFORM_3D
+	bmm.mesh = rock_mesh
+	bmm.instance_count = b_xfs.size()
+	for i: int in range(b_xfs.size()):
+		bmm.set_instance_transform(i, b_xfs[i])
+	var bmmi := MultiMeshInstance3D.new()
+	bmmi.name = "RiverBoulders3D"
+	bmmi.multimesh = bmm
+	bmmi.material_override = rmat
+	add_child(bmmi)
+
+func _build_field_banners_and_barricades() -> void:
+	var oak_mat := StandardMaterial3D.new()
+	oak_mat.albedo_color = Color(0.24, 0.16, 0.10)
+	oak_mat.roughness = 0.90
+	var iron_mat := StandardMaterial3D.new()
+	iron_mat.albedo_color = Color(0.14, 0.15, 0.17)
+	iron_mat.metallic = 0.80
+	iron_mat.roughness = 0.42
+
+	# Defensive timber stakes flanking South & North bridgeheads
+	for sz: float in [8.8, -8.8]:
+		for sx: float in [-8.2, -6.4, 6.4, 8.2]:
+			for k: int in range(3):
+				var stake := MeshInstance3D.new()
+				var sm := CylinderMesh.new()
+				sm.top_radius = 0.02
+				sm.bottom_radius = 0.09
+				sm.height = 1.65
+				stake.mesh = sm
+				stake.material_override = oak_mat
+				stake.position = Vector3(sx + float(k - 1) * 0.45, 0.55, sz)
+				stake.rotation_degrees = Vector3(-34.0 if sz > 0.0 else 34.0, 0.0, float(k - 1) * 14.0)
+				add_child(stake)
+
+	# Tall Heraldic War Standards (House Garamov Crimson-Brass South, Hostile Iron-Crimson North)
+	for spec: Array in [
+		[Vector3(-4.8, 0.0, 9.6), Color(0.10, 0.10, 0.12), Color(0.82, 0.64, 0.28)],
+		[Vector3(4.8, 0.0, 9.6), Color(0.48, 0.12, 0.13), Color(0.82, 0.64, 0.28)],
+		[Vector3(-4.8, 0.0, -9.6), Color(0.55, 0.11, 0.10), Color(0.70, 0.68, 0.65)],
+		[Vector3(4.8, 0.0, -9.6), Color(0.55, 0.11, 0.10), Color(0.70, 0.68, 0.65)]
+	]:
+		var bp: Vector3 = spec[0] as Vector3
+		var pole := MeshInstance3D.new()
+		var pm := CylinderMesh.new()
+		pm.top_radius = 0.04
+		pm.bottom_radius = 0.055
+		pm.height = 4.6
+		pole.mesh = pm
+		pole.material_override = iron_mat
+		pole.position = bp + Vector3(0.0, 2.3, 0.0)
+		add_child(pole)
+
+		var cloth := MeshInstance3D.new()
+		var cm := BoxMesh.new()
+		cm.size = Vector3(0.05, 1.95, 0.92)
+		cloth.mesh = cm
+		var cmat := StandardMaterial3D.new()
+		cmat.albedo_color = spec[1] as Color
+		cmat.roughness = 0.85
+		cloth.material_override = cmat
+		cloth.position = bp + Vector3(0.0, 3.4, 0.48 if bp.z > 0.0 else -0.48)
+		add_child(cloth)
+
+		var trim := MeshInstance3D.new()
+		var tm := BoxMesh.new()
+		tm.size = Vector3(0.07, 0.14, 0.96)
+		trim.mesh = tm
+		var tmat := StandardMaterial3D.new()
+		tmat.albedo_color = spec[2] as Color
+		tmat.metallic = 0.82
+		tmat.roughness = 0.30
+		trim.material_override = tmat
+		trim.position = bp + Vector3(0.0, 4.35, 0.48 if bp.z > 0.0 else -0.48)
+		add_child(trim)
+
+func _make_brazier_flame(pos: Vector3) -> GPUParticles3D:
+	var gp := GPUParticles3D.new()
+	gp.position = pos
+	gp.amount = 34
+	gp.lifetime = 0.95
+	var pmat := ParticleProcessMaterial.new()
+	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+	pmat.emission_sphere_radius = 0.22
+	pmat.direction = Vector3(0.15, 1.0, 0.0)
+	pmat.spread = 18.0
+	pmat.initial_velocity_min = 0.9
+	pmat.initial_velocity_max = 1.8
+	pmat.gravity = Vector3(0.4, 0.5, 0.0)
+	pmat.scale_min = 0.16
+	pmat.scale_max = 0.36
+	gp.process_material = pmat
+	var q := QuadMesh.new()
+	q.size = Vector2(0.45, 0.55)
+	var fgrad := Gradient.new()
+	fgrad.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	fgrad.colors = PackedColorArray([Color(1.0, 0.82, 0.35, 0.92), Color(1.0, 0.42, 0.08, 0.58), Color(0.5, 0.12, 0.03, 0.0)])
+	var ftex := GradientTexture2D.new()
+	ftex.gradient = fgrad
+	ftex.fill = GradientTexture2D.FILL_RADIAL
+	ftex.fill_from = Vector2(0.5, 0.5)
+	ftex.fill_to = Vector2(0.5, 0.0)
+	ftex.width = 24
+	ftex.height = 24
+	var qmat := StandardMaterial3D.new()
+	qmat.albedo_texture = ftex
+	qmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	qmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	qmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	qmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	q.material = qmat
+	gp.draw_pass_1 = q
+	return gp
+
 func _build_arena() -> void:
 	battle_cam = Camera3D.new()
-	battle_cam.fov = 42.0
+	battle_cam.fov = 44.0
 	battle_cam.far = 420.0
 	add_child(battle_cam)
 	battle_cam.look_at_from_position(_default_cam_pos, _default_cam_target, Vector3.UP)
 
 	var sun := DirectionalLight3D.new()
-	sun.light_color = Color(1.0, 0.87, 0.72)
-	sun.light_energy = 1.38
+	sun.light_color = Color(1.0, 0.89, 0.74)
+	sun.light_energy = 1.52
 	sun.shadow_enabled = true
-	sun.shadow_bias = 0.04
-	sun.rotation_degrees = Vector3(-36.0, -40.0, 0.0)
+	sun.shadow_bias = 0.035
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.rotation_degrees = Vector3(-34.0, -44.0, 0.0)
 	add_child(sun)
 
-	# Expansive textured highland river valley floor + world collision layer 1
+	# Collision floor (Layer 1)
 	var ground_body := StaticBody3D.new()
 	ground_body.collision_layer = 1
 	var gcol := CollisionShape3D.new()
 	var gbox := BoxShape3D.new()
-	gbox.size = Vector3(360.0, 0.4, 320.0)
+	gbox.size = Vector3(220.0, 0.4, 200.0)
 	gcol.shape = gbox
 	gcol.position = Vector3(0.0, -0.2, 0.0)
 	ground_body.add_child(gcol)
 	add_child(ground_body)
 
-	var ground := MeshInstance3D.new()
-	var gm := PlaneMesh.new()
-	gm.size = Vector2(360.0, 320.0)
-	ground.mesh = gm
-	var gmat := StandardMaterial3D.new()
-	gmat.albedo_texture = Vault.load_art_texture("assets/textures/micro/meadow-grass.webp")
-	gmat.albedo_color = Color(0.50, 0.56, 0.46)
-	gmat.uv1_scale = Vector3(36.0, 32.0, 1.0)
-	gmat.roughness = 0.92
-	ground.material_override = gmat
-	add_child(ground)
+	_build_sculpted_gorge_terrain()
+	_build_battle_forest_and_boulders()
+	_build_field_banners_and_barricades()
 
-	# Triplanar stone-gravel riverbanks (zero UV stretch)
-	var bank_mat := StandardMaterial3D.new()
-	bank_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
-	bank_mat.albedo_color = Color(0.46, 0.45, 0.42)
-	bank_mat.uv1_triplanar = true
-	bank_mat.uv1_scale = Vector3(0.28, 0.28, 0.28)
-	bank_mat.roughness = 0.94
-	for bz: float in [-6.8, 6.8]:
-		var bank := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = Vector3(360.0, 0.24, 3.6)
-		bank.mesh = bm
-		bank.material_override = bank_mat
-		bank.position = Vector3(0.0, 0.04, bz)
-		add_child(bank)
-
-	# Distant alpine mountain wall encircling the valley horizon
+	# Distant alpine snow-capped mountain wall encircling the gorge horizon
 	var ridge_mat := StandardMaterial3D.new()
 	ridge_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
-	ridge_mat.albedo_color = Color(0.32, 0.35, 0.40)
-	ridge_mat.roughness = 0.94
+	ridge_mat.albedo_color = Color(0.42, 0.46, 0.52)
+	ridge_mat.roughness = 0.92
+	var cap_mat := StandardMaterial3D.new()
+	cap_mat.albedo_color = Color(0.84, 0.88, 0.94)
+	cap_mat.roughness = 0.78
 	var ridge_specs: Array = [
-		[Vector3(-68, 12, -62), 28.0, 34.0],
-		[Vector3(-24, 15, -72), 32.0, 42.0],
-		[Vector3(28, 14, -68), 30.0, 38.0],
-		[Vector3(72, 11, -56), 26.0, 32.0],
-		[Vector3(-76, 10, -14), 24.0, 28.0],
-		[Vector3(-72, 10, 32), 24.0, 28.0],
+		[Vector3(-68, 12, -62), 28.0, 36.0],
+		[Vector3(-24, 15, -72), 32.0, 44.0],
+		[Vector3(28, 14, -68), 30.0, 40.0],
+		[Vector3(72, 11, -56), 26.0, 34.0],
+		[Vector3(-76, 10, -14), 24.0, 30.0],
+		[Vector3(74, 10, -12), 25.0, 32.0],
 	]
 	for spec: Variant in ridge_specs:
 		var arr: Array = spec as Array
+		var pos_r: Vector3 = arr[0] as Vector3
+		var rad_r: float = float(arr[1])
+		var h_r: float = float(arr[2])
 		var mtn := MeshInstance3D.new()
 		var mm := CylinderMesh.new()
-		var rad_r: float = float(arr[1])
-		mm.top_radius = rad_r * 0.22
+		mm.top_radius = rad_r * 0.16
 		mm.bottom_radius = rad_r
-		mm.height = float(arr[2])
+		mm.height = h_r
 		mm.radial_segments = 9
 		mtn.mesh = mm
 		mtn.material_override = ridge_mat
-		mtn.position = arr[0] as Vector3
+		mtn.position = pos_r
 		add_child(mtn)
+		# Crisp snow-capped peak summit
+		var cap := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = rad_r * 0.15
+		cm.bottom_radius = rad_r * 0.46
+		cm.height = h_r * 0.34
+		cm.radial_segments = 9
+		cap.mesh = cm
+		cap.material_override = cap_mat
+		cap.position = pos_r + Vector3(0.0, h_r * 0.34, 0.0)
+		add_child(cap)
 
-	# Shimmering glacial river cutting beneath Greybridge
+	# Animated Rushing Alpine Gorge River beneath Greybridge Crossing!
 	var river := MeshInstance3D.new()
-	var rm := BoxMesh.new()
-	rm.size = Vector3(360.0, 0.16, 11.0)
+	var rm := PlaneMesh.new()
+	rm.size = Vector2(210.0, 16.5)
+	rm.subdivide_width = 48
+	rm.subdivide_depth = 8
 	river.mesh = rm
-	var rmat := StandardMaterial3D.new()
-	rmat.albedo_color = Color(0.08, 0.18, 0.25)
-	rmat.roughness = 0.14
-	rmat.metallic = 0.30
-	river.material_override = rmat
-	river.position = Vector3(0.0, 0.06, 0.0)
+	var rshader := ShaderMaterial.new()
+	rshader.shader = load("res://shaders/gorge_river.gdshader")
+	river.material_override = rshader
+	river.position = Vector3(0.0, -0.58, 0.0)
 	add_child(river)
 
 	# Real 8K Blender Greybridge Crossing arch
-	var bridge: Node3D = _load_glb_normalized("greybridge-crossing", 16.5, 0.35)
+	var bridge: Node3D = _load_glb_normalized("greybridge-crossing", 16.8, 0.36)
 	if bridge != null:
 		bridge.rotation_degrees = Vector3(0.0, 90.0, 0.0)
 		add_child(bridge)
 
-	# Real 8K Blender Watch Braziers flanking bridgeheads
+	# Real 8K Blender Watch Braziers with live GPUParticles3D fire flames flanking bridgeheads
 	for bp: Vector3 in [Vector3(-4.4, 0.0, 7.2), Vector3(4.4, 0.0, 7.2), Vector3(-4.4, 0.0, -7.2), Vector3(4.4, 0.0, -7.2)]:
-		var bz: Node3D = _load_glb_normalized("watch-brazier-heather", 1.15, 0.05)
+		var bz: Node3D = _load_glb_normalized("watch-brazier-heather", 1.18, 0.05)
 		if bz != null:
 			bz.position = bp
 			add_child(bz)
+		add_child(_make_brazier_flame(bp + Vector3(0.0, 1.85, 0.0)))
 		var bl := OmniLight3D.new()
-		bl.light_color = Color(1.0, 0.60, 0.24)
-		bl.light_energy = 2.6
-		bl.omni_range = 12.0
-		bl.position = bp + Vector3(0.0, 2.2, 0.0)
+		bl.light_color = Color(1.0, 0.58, 0.22)
+		bl.light_energy = 3.2
+		bl.omni_range = 14.0
+		bl.position = bp + Vector3(0.0, 2.3, 0.0)
 		add_child(bl)
+		_brazier_lights.append(bl)
 
-	# Real 8K Blender Black Pines & Frontier Cairns framing battlefield flanks
-	var pine_spots: Array[Vector3] = [
-		Vector3(-22, 0, -14), Vector3(-16, 0, -19), Vector3(-28, 0, -24),
-		Vector3(-19, 0, 15), Vector3(-26, 0, 11), Vector3(-31, 0, 19),
-		Vector3(20, 0, -16), Vector3(26, 0, -22), Vector3(17, 0, -26),
-		Vector3(22, 0, 14), Vector3(29, 0, 10), Vector3(19, 0, 21),
-	]
-	for p: Vector3 in pine_spots:
-		var tree: Node3D = _load_glb_normalized("black-pine", 4.4, 0.15)
+	# Real 8K Blender Black Pines & Frontier Cairns framing immediate bridge approaches
+	for p: Vector3 in [Vector3(-19, 0, -13), Vector3(19, 0, -14), Vector3(-18, 0, 14), Vector3(18, 0, 14)]:
+		var tree: Node3D = _load_glb_normalized("black-pine", 4.6, 0.15)
 		if tree != null:
-			tree.position = p
+			tree.position = Vector3(p.x, _gorge_height(p.x, p.z), p.z)
 			tree.rotation_degrees.y = fmod(absf(p.x * 19.0 + p.z * 37.0), 360.0)
 			add_child(tree)
 	for cp2: Vector3 in [Vector3(-11.5, 0, 9.8), Vector3(11.5, 0, -9.8)]:
@@ -211,13 +498,50 @@ func _build_arena() -> void:
 			cairn.position = cp2
 			add_child(cairn)
 
+	# Commander Aura Ring under Eldar Garamov + Expanding Rally Shockwave Ring
+	_eldar_ring = MeshInstance3D.new()
+	var et := TorusMesh.new()
+	et.inner_radius = 0.72
+	et.outer_radius = 0.84
+	_eldar_ring.mesh = et
+	var emat := StandardMaterial3D.new()
+	emat.albedo_color = Color(0.88, 0.72, 0.36, 0.85)
+	emat.emission_enabled = true
+	emat.emission = Color(0.84, 0.66, 0.28) * 1.5
+	emat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_eldar_ring.material_override = emat
+	_eldar_ring.scale = Vector3(1.0, 0.18, 1.0)
+	_eldar_ring.visible = false
+	add_child(_eldar_ring)
+
+	_rally_wave = MeshInstance3D.new()
+	var rt := TorusMesh.new()
+	rt.inner_radius = 0.90
+	rt.outer_radius = 1.05
+	_rally_wave.mesh = rt
+	var wmat := StandardMaterial3D.new()
+	wmat.albedo_color = Color(0.92, 0.76, 0.38, 0.85)
+	wmat.emission_enabled = true
+	wmat.emission = Color(0.95, 0.74, 0.30) * 2.4
+	wmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_rally_wave.material_override = wmat
+	_rally_wave.visible = false
+	add_child(_rally_wave)
+
 func start_battle(enemy_name: String) -> void:
 	enemy_label = enemy_name
 	_clear_units()
 	current_order = "shieldwall"
 	active = true
+	_qa_closeup_active = false
+	_rally_cd = 0.0
+	_rally_buff_timer = 0.0
+	_cam_target = _default_cam_target
+	_cam_yaw = 0.72
+	_cam_pitch = -0.46
+	_cam_dist = 29.0
 	visible = true
-	battle_cam.look_at_from_position(_default_cam_pos, _default_cam_target, Vector3.UP)
+	_update_battle_camera(1.0)
 	battle_cam.make_current()
 	AudioManager.play_mood("war")
 	AudioManager.play_sfx("war-horn")
@@ -232,9 +556,11 @@ func start_battle(enemy_name: String) -> void:
 	eldar_data.primary_weapon_id = CampaignState.equipped_right_weapon
 	eldar_data.offhand_weapon_id = CampaignState.equipped_left_weapon
 	eldar_data.armor_class = UnitData.ArmorClass.PLATE
-	eldar_data.max_hp = 220.0
+	eldar_data.max_hp = 240.0
 	eldar_data.move_speed = 5.4
 	eldar_soldier = _spawn_soldier(eldar_data, Vector3(0.0, 0.0, 10.2), idx)
+	if eldar_soldier.rig != null:
+		eldar_soldier.rig.apply_armor_palette(Color(0.14, 0.15, 0.18), 0.82, 0.30)
 	idx += 1
 
 	# 2. Black Banner Vanguard Halberdiers & Shieldwall (South Bank)
@@ -251,8 +577,10 @@ func start_battle(enemy_name: String) -> void:
 		d.primary_weapon_id = "wpn_black_banner_halberd" if (i % 2 == 0) else "wpn_garamov_longsword"
 		d.offhand_weapon_id = "wpn_war_standard" if (i == 0) else "wpn_kite_shield"
 		d.armor_class = UnitData.ArmorClass.SHIELDWALL
-		d.max_hp = 120.0
-		_spawn_soldier(d, banner_positions[i], idx)
+		d.max_hp = 125.0
+		var u: RiggedSoldier = _spawn_soldier(d, banner_positions[i], idx)
+		if u.rig != null:
+			u.rig.apply_armor_palette(Color(0.22, 0.24, 0.28), 0.72, 0.38)
 		idx += 1
 
 	# 3. Blackthorne Siege Crossbowmen (South-East Flank)
@@ -266,10 +594,12 @@ func start_battle(enemy_name: String) -> void:
 		cx.offhand_weapon_id = ""
 		cx.armor_class = UnitData.ArmorClass.MAIL
 		cx.max_hp = 85.0
-		_spawn_soldier(cx, pos_x, idx)
+		var xu: RiggedSoldier = _spawn_soldier(cx, pos_x, idx)
+		if xu.rig != null:
+			xu.rig.apply_armor_palette(Color(0.26, 0.25, 0.23), 0.45, 0.56)
 		idx += 1
 
-	# 4. Hostile Crimson Vanguard & Raiders (North Bank)
+	# 4. Hostile Crimson-Iron Vanguard & Raiders (North Bank — grounded weathered crimson-steel, never neon!)
 	var enemy_positions: Array[Vector3] = [
 		Vector3(0.0, 0, -10.2), Vector3(-2.3, 0, -11.0), Vector3(2.3, 0, -11.0),
 		Vector3(-1.4, 0, -12.8), Vector3(1.4, 0, -12.8),
@@ -289,6 +619,8 @@ func start_battle(enemy_name: String) -> void:
 		ed.move_speed = 4.0
 		var s: RiggedSoldier = _spawn_soldier(ed, enemy_positions[j], idx)
 		s.rotation_degrees.y = 180.0
+		if s.rig != null:
+			s.rig.apply_armor_palette(Color(0.38, 0.14, 0.14), 0.62, 0.42)
 		idx += 1
 
 func _spawn_soldier(data: UnitData, pos: Vector3, idx: int) -> RiggedSoldier:
@@ -302,6 +634,8 @@ func _spawn_soldier(data: UnitData, pos: Vector3, idx: int) -> RiggedSoldier:
 
 func _clear_units() -> void:
 	eldar_soldier = null
+	if _eldar_ring != null:
+		_eldar_ring.visible = false
 	for s: RiggedSoldier in soldiers:
 		if is_instance_valid(s):
 			s.queue_free()
@@ -317,14 +651,14 @@ func end_battle_and_hide() -> void:
 	_clear_units()
 
 func focus_socket_qa_camera() -> void:
-	## Pauses motion & frames Eldar Garamov cleanly from 2.9m front-right to verify <0.05m gauntlet grip!
 	if eldar_soldier == null or not is_instance_valid(eldar_soldier):
 		return
 	active = false
+	_qa_closeup_active = true
 	eldar_soldier.position = Vector3(-4.5, 0.0, 11.5)
 	eldar_soldier.rotation_degrees = Vector3(0.0, 25.0, 0.0)
 	if eldar_soldier.rig != null:
-		eldar_soldier.rig.play_anim(WeaponSocketRig.ANIM_GRIP, true)
+		eldar_soldier.rig.set_stance_mode(&"sovereign_ready")
 	var ep: Vector3 = eldar_soldier.global_position
 	var cam_pos: Vector3 = ep + Vector3(1.65, 1.32, 2.55)
 	var look_at_pt: Vector3 = ep + Vector3(0.0, 0.98, 0.0)
@@ -332,7 +666,12 @@ func focus_socket_qa_camera() -> void:
 	battle_cam.make_current()
 
 func restore_tactical_camera() -> void:
-	battle_cam.look_at_from_position(_default_cam_pos, _default_cam_target, Vector3.UP)
+	_qa_closeup_active = false
+	_cam_target = _default_cam_target
+	_cam_yaw = 0.72
+	_cam_pitch = -0.46
+	_cam_dist = 29.0
+	_update_battle_camera(1.0)
 	battle_cam.make_current()
 
 func get_max_socket_grip_error() -> float:
@@ -345,7 +684,25 @@ func get_max_socket_grip_error() -> float:
 				worst = maxf(worst, s.rig.measure_hand_to_weapon_distance("left"))
 	return worst
 
+func trigger_sovereign_rally() -> void:
+	if not active or _rally_cd > 0.0 or eldar_soldier == null or not is_instance_valid(eldar_soldier) or eldar_soldier.is_dead:
+		return
+	_rally_cd = 12.0
+	_rally_buff_timer = 8.0
+	_rally_wave_t = 0.01
+	if _rally_wave != null:
+		_rally_wave.position = eldar_soldier.global_position + Vector3(0.0, 0.35, 0.0)
+		_rally_wave.visible = true
+	AudioManager.play_sfx("war-horn")
+	for s: RiggedSoldier in soldiers:
+		if is_instance_valid(s) and not s.is_dead and s.unit_data != null and s.unit_data.friendly:
+			s.hp = minf(s.max_hp, s.hp + 28.0)
+	CampaignState.add_chronicle("Eldar Garamov sounded the Black Banner Rally Horn at Greybridge!")
+
 func issue_order(order_id: String) -> void:
+	if order_id == "rally":
+		trigger_sovereign_rally()
+		return
 	current_order = order_id
 	if order_id == "charge":
 		AudioManager.play_sfx("war-horn")
@@ -368,7 +725,7 @@ func _trigger_manual_volley() -> void:
 				tgt.global_position + Vector3(0.0, 1.15, 0.0),
 				func() -> void:
 					if is_instance_valid(tgt):
-						tgt.apply_damage(26.0, WeaponData.DamageType.ARMOR_PIERCING, vfx_pool, false)
+						tgt.apply_damage(28.0 if _rally_buff_timer > 0.0 else 24.0, WeaponData.DamageType.ARMOR_PIERCING, vfx_pool, false)
 			)
 
 func get_summary_text() -> String:
@@ -389,11 +746,74 @@ func get_summary_text() -> String:
 				e_alive += 1
 	return "Black Banner (%d warriors · %d HP)  |  %s (%d · %d HP)  |  Order: %s" % [f_alive, int(f_hp), enemy_label, e_alive, int(e_hp), current_order.to_upper()]
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible or _qa_closeup_active:
+		return
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
+			_cam_dist = clampf(_cam_dist * 0.88, 12.0, 56.0)
+		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
+			_cam_dist = clampf(_cam_dist * 1.12, 12.0, 56.0)
+		elif mb.button_index == MOUSE_BUTTON_RIGHT:
+			_dragging_orbit = mb.pressed
+	elif event is InputEventMouseMotion and _dragging_orbit:
+		var mm := event as InputEventMouseMotion
+		_cam_yaw -= mm.relative.x * 0.005
+		_cam_pitch = clampf(_cam_pitch - mm.relative.y * 0.004, -1.15, -0.22)
+	elif event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
+		if (event as InputEventKey).keycode == KEY_R:
+			trigger_sovereign_rally()
+
+func _update_battle_camera(delta: float) -> void:
+	if battle_cam == null or _qa_closeup_active:
+		return
+	var move := Vector3.ZERO
+	if Input.is_key_pressed(KEY_W):
+		move.z -= 1.0
+	if Input.is_key_pressed(KEY_S):
+		move.z += 1.0
+	if Input.is_key_pressed(KEY_A):
+		move.x -= 1.0
+	if Input.is_key_pressed(KEY_D):
+		move.x += 1.0
+	if move.length_squared() > 0.01:
+		move = move.normalized().rotated(Vector3.UP, _cam_yaw)
+		_cam_target += move * 18.0 * delta
+		_cam_target.x = clampf(_cam_target.x, -26.0, 26.0)
+		_cam_target.z = clampf(_cam_target.z, -24.0, 24.0)
+	var offset := Vector3(0.0, sin(-_cam_pitch) * _cam_dist, cos(-_cam_pitch) * _cam_dist).rotated(Vector3.UP, _cam_yaw)
+	battle_cam.look_at_from_position(_cam_target + offset, _cam_target, Vector3.UP)
+
 func _physics_process(delta: float) -> void:
+	if not visible:
+		return
+	var t: float = Time.get_ticks_msec() * 0.001
+	for i: int in range(_brazier_lights.size()):
+		_brazier_lights[i].light_energy = 3.0 + sin(t * 7.2 + float(i) * 1.5) * 0.45
+
+	if not _qa_closeup_active:
+		_update_battle_camera(delta)
+
 	if not active:
 		return
+
+	_rally_cd = maxf(0.0, _rally_cd - delta)
+	_rally_buff_timer = maxf(0.0, _rally_buff_timer - delta)
+	if _rally_wave != null and _rally_wave.visible:
+		_rally_wave_t += delta * 2.4
+		var sc: float = 1.0 + _rally_wave_t * 12.0
+		_rally_wave.scale = Vector3(sc, 0.18, sc)
+		if _rally_wave_t >= 1.0:
+			_rally_wave.visible = false
+
+	if _eldar_ring != null and eldar_soldier != null and is_instance_valid(eldar_soldier) and not eldar_soldier.is_dead:
+		_eldar_ring.visible = true
+		_eldar_ring.position = eldar_soldier.global_position + Vector3(0.0, 0.08, 0.0)
+		_eldar_ring.rotation.y = t * 0.8
+
 	_volley_timer += delta
-	if _volley_timer >= 2.2:
+	if _volley_timer >= (1.65 if _rally_buff_timer > 0.0 else 2.2):
 		_volley_timer = 0.0
 		_trigger_manual_volley()
 
