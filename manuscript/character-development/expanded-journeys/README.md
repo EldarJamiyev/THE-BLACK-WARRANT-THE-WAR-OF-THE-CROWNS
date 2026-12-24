@@ -305,3 +305,7 @@ The six ruler scenes deepen the existing **Three Stores for One Northern Winter*
 ## Supplementary political pressure cycle — Volume XLIV
 
 [**XLIV — The Prices Without a Master**](./44-the-prices-without-a-master.md) adds author-only scenes for seventeen living political and senior power figures plus a bounded historical Aldric III relay scene. It introduces seventeen player-contingent three-stage chains through the existing campaign event system, with branch flags, participant attribution, Chronicle and save/load. Five cross-cast braids connect measurement, land custom, command signals, legal procedure and skilled work without creating a universal conspiracy or transmitting private information between courts. The volume is not a set of full-length biographies, does not change the relationship model, and does not give Aldric posthumous agency.
+
+## Volume XLV — The People Who Knew Him Before Crowns
+
+[**Volume XLV — The People Who Knew Him Before Crowns**](./45-the-people-who-knew-him-before-crowns.md) adds seven conditional, three-stage campaign arcs connecting Eldar to Halvar, the Bitterglass evidence record, Vane/Serella, Roderic Vael, the Valedorn claimants, Mirelle/Aliya and Darian. It uses the current authored-event builder and existing memory, Chronicle and save/load pathways. Rovan and Darius remain in Volume XLIII; the political-figure cycles remain in Volume XLIV.

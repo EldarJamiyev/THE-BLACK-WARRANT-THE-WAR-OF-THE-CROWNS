@@ -859,12 +859,12 @@ function runCampaign(seed, policy) {
     assert.ok(campaignRecord.causalDomainChanges[domain] > 0,
       'The live choice transcript must show before/after changes in ' + domain + ' target state.');
   }
-  assert.equal(DILEMMA_EVENTS.length, 791, 'The authored event ecosystem must contain the current 791-event deck.');
-  assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 2373,
-    'The authored event ecosystem must contain 2,373 choices.');
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 760);
-  assert.equal(AUTHORED_STORY_ARCS.length, 112);
-  assert.equal(STORY_ARC_CHAINS.length, 117);
+  assert.equal(DILEMMA_EVENTS.length, 812, 'The authored event ecosystem must contain the current 812-event deck.');
+  assert.equal(DILEMMA_EVENTS.reduce((sum, event) => sum + event.choices.length, 0), 2436,
+    'The authored event ecosystem must contain 2,436 choices.');
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 781);
+  assert.equal(AUTHORED_STORY_ARCS.length, 119);
+  assert.equal(STORY_ARC_CHAINS.length, 124);
   const finalEventStats = {
     retainedHistory: simulation.state.eventEcosystem.history.length,
     historyLimit: CAMPAIGN_EVENT_HISTORY_LIMIT,

@@ -18,23 +18,23 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 121,
+  political: 127,
   military: 118,
   economic: 121,
-  diplomatic: 84,
-  social: 90,
-  dynastic: 62,
-  personal: 83,
+  diplomatic: 87,
+  social: 93,
+  dynastic: 68,
+  personal: 86,
   sovereign: 81
 });
 
-test('authored expansion contains 760 new entries and the complete 791-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 760);
-  assert.equal(DILEMMA_EVENTS.length, 791);
+test('authored expansion contains 781 new entries and the complete 812-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 781);
+  assert.equal(DILEMMA_EVENTS.length, 812);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 760);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 112);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 336);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 781);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 119);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 357);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -72,8 +72,8 @@ test('every authored event has three meaningful options and real NPC consequence
 });
 
 test('every authored arc has three ordered stages with branch-specific prerequisites', () => {
-  assert.equal(AUTHORED_STORY_ARCS.length, 112);
-  assert.equal(STORY_ARC_CHAINS.length, 117);
+  assert.equal(AUTHORED_STORY_ARCS.length, 119);
+  assert.equal(STORY_ARC_CHAINS.length, 124);
   assert.equal(new Set(STORY_ARC_CHAINS.map(chain => chain.id)).size, 117);
 
   for (const chain of AUTHORED_STORY_ARCS) {
@@ -333,7 +333,7 @@ test('all 760 authored events provide deterministic consequence profiles or expl
       assert.ok(event.choices.every(choice => choice.effects.militaryDelta), event.id + ' must affect the real military readiness state');
     }
   }
-  assert.equal(DILEMMA_EVENTS.length, 791, 'consequence profiles must not change the 791-event deck size');
+  assert.equal(DILEMMA_EVENTS.length, 812, 'consequence profiles must not change the 812-event deck size');
   assert.equal(sim.state.meta.schemaVersion, 5, 'consequence profiles must align with active save schema version 5');
 });
 
@@ -639,3 +639,50 @@ test('five additional power figures receive distinct three-stage, branch-gated c
     assert.ok(stages[2].requiresFlag.every(flag => secondFlags.has(flag)));
   }
 });
+
+
+test('Volume XLV relationship arcs are branch-gated, directed and preserve canon boundaries', () => {
+  const expected = {
+    eldar_halvar_gate_parley: ['halvar_garamov','halvar_garamov','halvar_garamov'],
+    eldar_bitterglass_custody_record: ['odran_voss','halvar_garamov','odran_voss'],
+    eldar_vane_family_account: ['serella_garamov','serella_garamov','serella_garamov'],
+    eldar_roderic_two_laws: ['roderic_vael','harlan_wycliffe','roderic_vael'],
+    eldar_valedorn_claimants_hearing: ['isolde_valemont','edric_aldricson','maerwynn_solmere'],
+    eldar_two_hearths_causeway: ['mirelle_ashcombe','aliya_jamiyeva','mirelle_ashcombe'],
+    eldar_darian_dispatch_lesson: ['darian_garamov','darian_garamov','darian_garamov']
+  };
+  for (const [arcId, participants] of Object.entries(expected)) {
+    const arc = AUTHORED_STORY_ARCS.find(item => item.id === arcId);
+    assert.ok(arc, 'missing Volume XLV arc: ' + arcId);
+    const stages = arc.stages.map(id => AUTHORED_EVENT_EXPANSION.find(event => event.id === id));
+    assert.deepEqual(stages.map(event => event.stage), [1,2,3]);
+    assert.deepEqual(stages.map(event => event.choices[0].effects.npcDelta.id), participants);
+    assert.ok(stages.every(event => event.choices.length === 3));
+    assert.ok(stages.every(event => event.choices.every(choice => choice.effects.personalConsequence?.participants?.length === 1 && choice.effects.chronicle)));
+    assert.deepEqual(stages[0].requiresFlag, arcId === 'eldar_valedorn_claimants_hearing' ? ['flag_crimson_stage_1'] : null);
+    assert.equal(stages[1].requiresFlag.length, 3);
+    assert.equal(stages[2].requiresFlag.length, 3);
+    const firstFlags = new Set(stages[0].choices.map(choice => choice.setsFlag));
+    const secondFlags = new Set(stages[1].choices.map(choice => choice.setsFlag));
+    assert.ok(stages[1].requiresFlag.every(flag => firstFlags.has(flag)));
+    assert.ok(stages[2].requiresFlag.every(flag => secondFlags.has(flag)));
+  }
+  const claimant = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_valedorn_claimants_hearing');
+  assert.ok(claimant.every(event => event.minDay >= 296));
+  assert.ok(claimant[0].requiresFlag.includes('flag_crimson_stage_1'));
+  const custody = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_bitterglass_custody_record').map(event => event.summary).join(' ');
+  assert.match(custody, /unnamed|unknown|unresolved/i);
+  assert.doesNotMatch(custody, /Custody Warden [A-Z][a-z]+|Warden reveals|Warden confesses/i);
+  const family = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_vane_family_account').map(event => event.summary).join(' ');
+  assert.match(family, /two established lessons|two Vane-led|exactly two/i);
+});
+
+test('Volume XLV claimant hearing requires the existing Crimson-Sealed Letter courier decision', () => {
+  const arc = AUTHORED_STORY_ARCS.find(item => item.id === 'eldar_valedorn_claimants_hearing');
+  const first = AUTHORED_EVENT_EXPANSION.find(event => event.id === arc.stages[0]);
+  const courier = DILEMMA_EVENTS.find(event => event.id === 'evt_chain_crimson_1_courier');
+  assert.deepEqual(first.requiresFlag, ['flag_crimson_stage_1']);
+  assert.ok(courier);
+  assert.ok(courier.choices.every(choice => choice.effects?.setsFlag === 'flag_crimson_stage_1' || choice.setsFlag === 'flag_crimson_stage_1'));
+});
+

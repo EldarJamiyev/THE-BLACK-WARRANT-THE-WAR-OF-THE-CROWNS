@@ -323,3 +323,7 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 ### Supplementary sovereign material-pressure cycle
 
 [Volume XLIII — The Crown and the Measure](./expanded-journeys/43-the-crown-and-the-measure.md) deepens Rovan III and Darius Varkhan through seven grounded material disputes and the separate evidence chains of a shared bronze-weight question. It is routed through their existing dossiers and campaign arcs; it does not replace either ruler's full-length viewpoint chapter or establish automatic NPC memories.
+
+## Eldar Garamov — relationship and consequence cycle
+
+The supplementary [Volume XLV — The People Who Knew Him Before Crowns](./expanded-journeys/45-the-people-who-knew-him-before-crowns.md) deepens existing relationships rather than adding another cast wave. Seven campaign chains connect Halvar, Odran, Serella, Roderic, Isolde, Edric, Maerwynn, Mirelle, Aliya and Darian through the existing event, directed relationship, personal consequence, Chronicle and save/load paths. Authorial scenes remain separate from live NPC knowledge; only player-selected campaign branches create memory.

@@ -1395,7 +1395,7 @@ test('28. Studio Perfection Audit: 2K Battlefields, Flanking/Abilities, 791 Dile
   assert.ok(enemy.morale < moraleBefore - 8, `Expected rear attack shock morale drop, got ${moraleBefore} -> ${enemy.morale}`);
 
   // 4) 791 Illustrated Dilemma Events (31 base + 760 authored expansion) & Deterministic Trigger/Resolution
-  assert.equal(DILEMMA_EVENTS.length, 791, 'Expected the current 791-event Royal Court, Frontier & Multi-Stage Arc deck');
+  assert.equal(DILEMMA_EVENTS.length, 812, 'Expected the current 812-event Royal Court, Frontier & Multi-Stage Arc deck');
   for (const ev of DILEMMA_EVENTS) {
     assert.ok(fs.existsSync(ev.art), `Missing canonical art for dilemma ${ev.id}: ${ev.art}`);
     assert.equal(ev.choices.length, 3, `Dilemma ${ev.id} must offer 3 choices`);
@@ -1542,8 +1542,8 @@ test('29. P0 Server Security: 127.0.0.1 Bind, Per-Launch Token, Origin/Referer G
 });
 
 test('30. P1 Dilemma Idempotency, 2,373-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
-  // 1) 100% deterministic preview-to-effect parity across all 791 dilemmas / 2,373 choices
-  assert.equal(DILEMMA_EVENTS.length, 791);
+  // 1) 100% deterministic preview-to-effect parity across all 812 dilemmas / 2,373 choices
+  assert.equal(DILEMMA_EVENTS.length, 812);
   let choiceCount = 0;
   for (const ev of DILEMMA_EVENTS) {
     assert.equal(ev.choices.length, 3);
@@ -1561,7 +1561,7 @@ test('30. P1 Dilemma Idempotency, 2,373-Choice Effect-to-Preview Parity & Rovan 
       );
     }
   }
-  assert.equal(choiceCount, 2373);
+  assert.equal(choiceCount, 2436);
 
   // 2) Rovan's Winter Dispatch fixes (no Clause IV, aligned cost/cart grain import, Rimegard counter-ciphers + 48h envoy delay + 2 Skill Pts)
   const rovanEv = DILEMMA_EVENTS.find(e => e.id === 'evt_rovan_winter_ultimatum');
@@ -1938,7 +1938,7 @@ test('34. Sprint 2 Audit: Reservist Labor Trade-Off, >30-Day Field Attrition, Bl
 
   // 4) 117 Multi-Part Branching Story Chains (5 legacy + 112 authored arcs)
   const originalArcIds = new Set(['crimson_letter_conclave', 'shadow_cipher', 'seven_seals_inquiry', 'blackfen_winter_granary']);
-  assert.equal(STORY_ARC_CHAINS.length, 117);
+  assert.equal(STORY_ARC_CHAINS.length, 124);
   assert.equal(STORY_ARC_CHAINS.filter(chain => originalArcIds.has(chain.id)).length, 4);
   for (const chain of STORY_ARC_CHAINS) {
     assert.equal(chain.stages.length, 3, `Story chain ${chain.id} must have 3 linked stages`);

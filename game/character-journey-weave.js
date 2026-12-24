@@ -284,6 +284,20 @@ const HISTORY_XLIII_IDS = new Set(['rovan_iii','darius_varkhan']);
 const HISTORY_XLIII_DOCUMENT = 'manuscript/character-development/expanded-journeys/43-the-crown-and-the-measure.md';
 const HISTORY_XLIV_IDS = new Set(["arslan_temur","yseld_avarenne","talia_ordel","ysra_hald","maelin_thornhart","aurelian_ix","cedric_ashbourne","valric_thornwall","elsbeth_goldmere","othmar_veyrmark","oswin_ironholt","lysa_quill","edric_aldricson","hadran_keld","seraphine_varkhan","nadir_varkhan","zahra_khalid","aldric_iii"]);
 const HISTORY_XLIV_DOCUMENT = 'manuscript/character-development/expanded-journeys/44-the-prices-without-a-master.md';
+const HISTORY_XLV_IDS = new Set(['vane_garamov','eldar_garamov','halvar_garamov','aliya_jamiyeva','serella_garamov','cassian_garamov','togrul_garamov','darian_garamov','mirelle_ashcombe','roderic_vael','isolde_valemont','edric_aldricson','maerwynn_solmere','odran_voss','lucien_veyne','cedric_ravenshield','aldwin_crowe','harlan_wycliffe','halric_sorne']);
+const HISTORY_XLV_DOCUMENT = 'manuscript/character-development/expanded-journeys/45-the-people-who-knew-him-before-crowns.md';
+const VOLUME_XLV_STORY_GUIDANCE = Object.freeze({
+  vane_garamov: 'Volume XLV is author-only. Preserve exactly two established lessons to Eldar, no new office, and unresolved genealogy from Maelor to Vane.',
+  eldar_garamov: 'Volume XLV is author-only until a player decision records a campaign consequence. Preserve Eldar\'s absolute honour and capability; no automatic reconciliation or secret knowledge.',
+  halvar_garamov: 'Volume XLV is author-only. Halvar remains an independent external NPC; preserve his vow, party, evidence limits and the closed frontier.',
+  darian_garamov: 'Volume XLV is author-only. Darian remains thirteen at Campaign Day 1, protected and outside succession or military command assumptions.',
+  roderic_vael: 'Volume XLV is author-only. Preserve Roderic\'s coherent central-order model without making him treacherous or granting jurisdiction by map.',
+  isolde_valemont: 'Volume XLV is author-only. Preserve Isolde\'s incumbent duties, the unresolved claim and the four-of-seven recognition rule.',
+  maerwynn_solmere: 'Volume XLV is author-only. Preserve lineage and documentary uncertainty; no unverified claim becomes authenticated.',
+  mirelle_ashcombe: 'Volume XLV is author-only. Preserve Mirelle\'s independent Warden jurisdiction and prospective, unratified second-wife status.',
+  aliya_jamiyeva: 'Volume XLV is author-only. Preserve Aliya\'s independent civil authority and existing marriage; no consent is presumed.',
+  odran_voss: 'Volume XLV is author-only. Preserve corroboration thresholds, source protection and the unnamed Custody Warden boundary.'
+});
 const POWER_FIGURE_STORY_GUIDANCE = Object.freeze({
   arslan_temur: 'Volume XLII is author-only. Preserve clan autonomy, seasonal water access, Tumar Bek rivalry and the prohibition on permanent stone borders; no unverified cistern volume or alliance.',
   yseld_avarenne: 'Volume XLII is author-only. Keep engineering inspection, toll jurisdiction, Pass Council authority, Grey Pass history and House Garamov mountain jurisdiction distinct; a drawing is not an open road.',
@@ -330,6 +344,7 @@ const VOLUME_XLIV_STORY_GUIDANCE = Object.freeze({
 });
 const HISTORY_ROUTES = [
   [HISTORY_XLIV_IDS, HISTORY_XLIV_DOCUMENT],
+  [HISTORY_XLV_IDS, HISTORY_XLV_DOCUMENT],
   [HISTORY_XXIII_IDS, HISTORY_XXIII_DOCUMENT],
   [HISTORY_XXIV_IDS, HISTORY_XXIV_DOCUMENT],
   [HISTORY_XXV_IDS, HISTORY_XXV_DOCUMENT],
@@ -357,7 +372,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     ...HISTORY_ROUTES.filter(([ids]) => ids.has(characterId)).map(([, document]) => document),
     ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
   ];
-  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XL_PEAK_SIX_DOCUMENT && document !== HISTORY_XL_SOVEREIGN_DOCUMENT && document !== HISTORY_XLI_DOCUMENT && document !== HISTORY_XLII_DOCUMENT && document !== HISTORY_XLIII_DOCUMENT && document !== HISTORY_XLIV_DOCUMENT).at(-1) || null;
+  const supplementalHistoryDocument = supplementalHistoryDocuments.filter(document => document !== HISTORY_XXXVII_DOCUMENT && document !== HISTORY_XXXVIII_DOCUMENT && document !== HISTORY_XL_PEAK_SIX_DOCUMENT && document !== HISTORY_XL_SOVEREIGN_DOCUMENT && document !== HISTORY_XLI_DOCUMENT && document !== HISTORY_XLII_DOCUMENT && document !== HISTORY_XLIII_DOCUMENT && document !== HISTORY_XLIV_DOCUMENT && document !== HISTORY_XLV_DOCUMENT).at(-1) || null;
   return [characterId, Object.freeze({
     characterId,
     document: characterId === 'edran_thalen' ? 'docs/BLACKTHORNE_ACADEMY_CANON.md' : FILES[volume],
@@ -377,6 +392,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
       ...(HISTORY_XLII_IDS.has(characterId) ? [HISTORY_XLII_DOCUMENT] : []),
       ...(HISTORY_XLIII_IDS.has(characterId) ? [HISTORY_XLIII_DOCUMENT] : []),
       ...(HISTORY_XLIV_IDS.has(characterId) ? [HISTORY_XLIV_DOCUMENT] : []),
+      ...(HISTORY_XLV_IDS.has(characterId) ? [HISTORY_XLV_DOCUMENT] : []),
       ...(characterId === 'togrul_garamov' ? ['manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md'] : []),
     ],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
@@ -396,7 +412,7 @@ const JOURNEYS = Object.freeze(Object.fromEntries(Object.entries(ROWS).map(([cha
     supplementalHistoryDocuments,
     supplementalHistoryDocument,
     dossierSummary,
-    runtimeGuidance: [runtimeGuidance, POWER_FIGURE_STORY_GUIDANCE[characterId], SOVEREIGN_MEASURE_STORY_GUIDANCE[characterId], VOLUME_XLIV_STORY_GUIDANCE[characterId]].filter(Boolean).join(' ')
+    runtimeGuidance: [runtimeGuidance, POWER_FIGURE_STORY_GUIDANCE[characterId], SOVEREIGN_MEASURE_STORY_GUIDANCE[characterId], VOLUME_XLIV_STORY_GUIDANCE[characterId], VOLUME_XLV_STORY_GUIDANCE[characterId]].filter(Boolean).join(' ')
   })];
 })));
 
@@ -483,13 +499,13 @@ const SUPPLEMENTAL_JOURNEYS = Object.freeze({
     campaignDocument: CAMPAIGN_STORY_FILE,
     relationshipDocument: RELATIONSHIP_STORY_FILE,
     storyCycleDocument: 'manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md',
-    supplementalStoryCycleDocuments: ['manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md'],
+    supplementalStoryCycleDocuments: ['manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md', HISTORY_XLV_DOCUMENT],
     mainStoryCycleDocument: MAIN_STORY_CYCLE_FILE,
     biographicalManuscriptDocument: null,
-    supplementalHistoryDocuments: ['manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md'],
+    supplementalHistoryDocuments: ['manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md', HISTORY_XLV_DOCUMENT],
     supplementalHistoryDocument: 'manuscript/character-development/expanded-journeys/38-halvar-the-ash-reaver.md',
     dossierSummary: 'Halvar’s paternal kinship, the Ashen Hearth, a twelve-event operational record, the independent Unpardoned and his unresolved vendetta against Bastian Harrow.',
-    runtimeGuidance: 'Present Halvar as sober, disciplined and evidence-bounded. He is a supplemental external NPC at Wolfhaven/Rimegard, not a Domain resident, official soldier or sovereign subordinate. He can provide limited reports, refuse an operation and attend a supervised Frostgate Outer Hall parley after the staged campaign events. Never grant omniscient knowledge of Harrow or the unnamed Bitterglass Custody Warden; preserve the Rimegard two-survivor ledger, all force totals and the closed frontier. His grief explains but does not excuse his crimes. Authorial scenes are guidance, not automatic shared NPC memories.'
+    runtimeGuidance: 'Present Halvar as sober, disciplined and evidence-bounded. He is a supplemental external NPC at Wolfhaven/Rimegard, not a Domain resident, official soldier or sovereign subordinate. He can provide limited reports, refuse an operation and attend a supervised Frostgate Outer Hall parley after the staged campaign events. Never grant omniscient knowledge of Harrow or the unnamed Bitterglass Custody Warden; preserve the Rimegard two-survivor ledger, all force totals and the closed frontier. His grief explains but does not excuse his crimes. Authorial scenes are guidance, not automatic shared NPC memories. Volume XLV also supplies a branch-gated Eldar/uncle relationship arc; its events do not grant Halvar Domain entry or command.'
   }),
   aldric_iii: Object.freeze({
     characterId: 'aldric_iii',

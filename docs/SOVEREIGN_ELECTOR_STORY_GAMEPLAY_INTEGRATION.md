@@ -99,3 +99,7 @@ These are six revised stage descriptions and choice sets inside the same fifteen
 The updated event registry is **760 authored expansions, 791 total events, 2,373 choices, 112 authored three-stage arcs / 336 stages, and 117 total chains including five legacy chains**. Updated domain counts: political 121, military 118, economic 121, diplomatic 84, social 90, dynastic 62, personal 83 and sovereign 81.
 
 Acceptance invariants: no Elector leaning or support change; no automatic recognition; no force, readiness or movement change; no treasury, grain, route, territory, jurisdiction, toll, treaty, office, ownership or delivery change. Authorial prose is not NPC memory, and the behavioural seven, relationship seven and unspoken-debt ledger remain separate.
+
+## Volume XLV — Eldar relationship consequences
+
+The seven new relationship chains are additive and do not change any sovereign/Elector counter, vote, treaty, force, jurisdiction or office. Rovan III and Darius Varkhan retain their existing Volume XLIII stories and gameplay chains. The claimant hearing is locked behind the existing Crimson-Sealed Letter courier decision; it does not preselect a claimant or Elector result.

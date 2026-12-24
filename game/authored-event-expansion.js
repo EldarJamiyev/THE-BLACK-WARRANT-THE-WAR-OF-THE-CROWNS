@@ -19,6 +19,7 @@ import {
 import { SOVEREIGN_ELECTOR_EVENT_SEEDS } from './authored-events/sovereign-elector.js';
 import { POWER_FIGURE_EVENT_SEEDS } from './authored-events/power-figures.js';
 import { VOLUME_XLIV_SOVEREIGN_ELECTOR_ARC_OWNERS, VOLUME_XLIV_SOVEREIGN_ELECTOR_EVENT_SEEDS, VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS } from './authored-events/volume-xliv.js';
+import { ELDAR_RELATIONSHIP_EVENT_SEEDS } from './authored-events/eldar-relationships.js';
 import { SOVEREIGN_ELECTOR_TRACKS } from './sovereign-elector-ledger.js';
 import { GARAMOV_FOUR_SOCIAL_EVENT_SEEDS, GARAMOV_FOUR_POLITICAL_EVENT_SEEDS, GARAMOV_FOUR_ECONOMIC_EVENT_SEEDS, GARAMOV_FOUR_MILITARY_EVENT_SEEDS } from './authored-events/garamov-four.js';
 import {
@@ -540,13 +541,13 @@ const INTEGRATED_GARAMOV_DOMAIN_SEEDS = Object.freeze({
 });
 
 const DOMAIN_SEEDS = Object.freeze([
-  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.political, ...CENTRAL_ORDER_WITHOUT_ANNEXATION_SEEDS, ...VALEDORN_CUSTODY_BEFORE_RECOGNITION_SEEDS, ...POWER_FIGURE_EVENT_SEEDS.political, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.political]],
+  ['political', [...POLITICAL_EVENT_SEEDS, ...GARAMOV_COURT_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.political, ...CENTRAL_ORDER_WITHOUT_ANNEXATION_SEEDS, ...VALEDORN_CUSTODY_BEFORE_RECOGNITION_SEEDS, ...POWER_FIGURE_EVENT_SEEDS.political, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.political, ...ELDAR_RELATIONSHIP_EVENT_SEEDS.political]],
   ['military', [...MILITARY_EVENT_SEEDS, ...GARAMOV_FIELD_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.military, ...POWER_FIGURE_EVENT_SEEDS.military, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.military]],
   ['economic', [...ECONOMIC_EVENT_SEEDS, ...GARAMOV_INDUSTRY_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.economic, ...REGIONAL_POLITY_EVENT_SEEDS.avarran, ...REGIONAL_POLITY_EVENT_SEEDS.ordel, ...REGIONAL_POLITY_EVENT_SEEDS.ashen, ...POWER_FIGURE_EVENT_SEEDS.economic, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.economic]],
-  ['diplomatic', [...DIPLOMATIC_EVENT_SEEDS, ...GARAMOV_THRESHOLD_DIPLOMATIC_SEEDS, ...NORTHERN_COMPACT_COURTESY_SEEDS, ...REGIONAL_POLITY_EVENT_SEEDS.marcher, ...REGIONAL_POLITY_EVENT_SEEDS.skeld, ...REGIONAL_POLITY_EVENT_SEEDS.veyrmark, ...POWER_FIGURE_EVENT_SEEDS.diplomatic, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.diplomatic]],
-  ['social', [...SOCIAL_EVENT_SEEDS, ...GARAMOV_CIVIC_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.social, ...ASH_VOICE_PUBLIC_RECORD_SEEDS, ...REGIONAL_POLITY_EVENT_SEEDS.steppe, ...REGIONAL_POLITY_EVENT_SEEDS.thornwald, ...REGIONAL_POLITY_EVENT_SEEDS.lumenhold, ...REGIONAL_POLITY_EVENT_SEEDS.garam]],
-  ['dynastic', [...DYNASTIC_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.dynastic, ...POWER_FIGURE_EVENT_SEEDS.dynastic, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.dynastic]],
-  ['personal', [...PERSONAL_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.personal, ...PEAK_SIX_LIFE_EVENT_SEEDS]],
+  ['diplomatic', [...DIPLOMATIC_EVENT_SEEDS, ...GARAMOV_THRESHOLD_DIPLOMATIC_SEEDS, ...NORTHERN_COMPACT_COURTESY_SEEDS, ...REGIONAL_POLITY_EVENT_SEEDS.marcher, ...REGIONAL_POLITY_EVENT_SEEDS.skeld, ...REGIONAL_POLITY_EVENT_SEEDS.veyrmark, ...POWER_FIGURE_EVENT_SEEDS.diplomatic, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.diplomatic, ...ELDAR_RELATIONSHIP_EVENT_SEEDS.diplomatic]],
+  ['social', [...SOCIAL_EVENT_SEEDS, ...GARAMOV_CIVIC_WITH_OPERATIONS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.social, ...ASH_VOICE_PUBLIC_RECORD_SEEDS, ...REGIONAL_POLITY_EVENT_SEEDS.steppe, ...REGIONAL_POLITY_EVENT_SEEDS.thornwald, ...REGIONAL_POLITY_EVENT_SEEDS.lumenhold, ...REGIONAL_POLITY_EVENT_SEEDS.garam, ...ELDAR_RELATIONSHIP_EVENT_SEEDS.social]],
+  ['dynastic', [...DYNASTIC_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.dynastic, ...POWER_FIGURE_EVENT_SEEDS.dynastic, ...VOLUME_XLIV_POWER_FIGURE_EVENT_SEEDS.dynastic, ...ELDAR_RELATIONSHIP_EVENT_SEEDS.dynastic]],
+  ['personal', [...PERSONAL_EVENT_SEEDS, ...INTEGRATED_GARAMOV_DOMAIN_SEEDS.personal, ...PEAK_SIX_LIFE_EVENT_SEEDS, ...ELDAR_RELATIONSHIP_EVENT_SEEDS.personal]],
   ['sovereign', SOVEREIGN_ELECTOR_WITH_DELTAS]
 ]);
 
@@ -556,8 +557,8 @@ const flatSeeds = DOMAIN_SEEDS.flatMap(([domain, seeds]) =>
 
 // Keep every pre-existing default day gate stable when new authored seeds are appended.
 const INSERTED_POWER_EVENTS_BEFORE_DOMAIN = Object.freeze({
-  political:0, military:3, economic:6, diplomatic:9,
-  social:12, dynastic:12, personal:15, sovereign:15
+  political:0, military:9, economic:12, diplomatic:15,
+  social:21, dynastic:24, personal:33, sovereign:36
 });
 
 function eventIdFor(domain, index) {
@@ -693,7 +694,7 @@ function buildAuthoredChoice({ domain, eventId, title, summary, location, npcId,
 }
 
 function buildAuthoredEvent(seed, expansionIndex) {
-  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null, companyDeltas = null, operationDeltas = null, sovereignElectorDeltas = null, choiceEffectOverrides = null, consequenceMode = null] = seed.row;
+  const [title, summary, npcId, location, rawScale, choiceLabels, arcId = null, arcTitle = null, rawStage = 0, rawMinDay = null, companyDeltas = null, operationDeltas = null, sovereignElectorDeltas = null, choiceEffectOverrides = null, consequenceMode = null, rawInitialRequiresFlag = null] = seed.row;
   const domain = seed.domain;
   const config = DOMAIN_CONFIG[domain];
   if (!config) throw new Error(`Unknown authored event domain: ${domain}`);
@@ -710,9 +711,12 @@ function buildAuthoredEvent(seed, expansionIndex) {
   const stage = arcId ? Number(rawStage) : 0;
   const campaignStage = arcId && arcId.startsWith('war_') ? getWarCampaignStageSpec(arcId, stage) : null;
   const priorStage = arcId && stage > 1 ? chains.get(arcId)?.stages.get(stage - 1) : null;
+  if (rawInitialRequiresFlag != null && (typeof rawInitialRequiresFlag !== 'string' || !rawInitialRequiresFlag.trim())) {
+    throw new Error(`Invalid initial authored-event prerequisite in ${domain} at index ${seed.index}`);
+  }
   const requiresFlag = priorStage
     ? Object.freeze(priorStage.choiceLabels.map((_, choiceIndex) => choiceFlag(arcId, stage - 1, choiceIndex)))
-    : null;
+    : rawInitialRequiresFlag ? Object.freeze([rawInitialRequiresFlag]) : null;
   const followUpContexts = priorStage
     ? Object.freeze(priorStage.choiceLabels.map((priorChoice, choiceIndex) => Object.freeze({
       requiresFlag: choiceFlag(arcId, stage - 1, choiceIndex),
