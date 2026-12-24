@@ -1543,7 +1543,7 @@ test('29. P0 Server Security: 127.0.0.1 Bind, Per-Launch Token, Origin/Referer G
 
 test('30. P1 Dilemma Idempotency, 2,373-Choice Effect-to-Preview Parity & Rovan Winter Dispatch Integrity', () => {
   // 1) 100% deterministic preview-to-effect parity across all 791 dilemmas / 2,373 choices
-  assert.equal(DILEMMA_EVENTS.length, 725);
+  assert.equal(DILEMMA_EVENTS.length, 791);
   let choiceCount = 0;
   for (const ev of DILEMMA_EVENTS) {
     assert.equal(ev.choices.length, 3);
