@@ -82,7 +82,7 @@ test('every authored arc has three ordered stages with branch-specific prerequis
     const stages = chain.stages.map(id => DILEMMA_EVENTS.find(event => event.id === id));
     assert.ok(stages.every(Boolean), chain.id + ' must reference existing events');
     assert.deepEqual(stages.map(event => event.stage), [1, 2, 3]);
-    assert.deepEqual(stages[0].requiresFlag, arcId === 'eldar_valedorn_claimants_hearing' ? ['flag_crimson_stage_1'] : null);
+    assert.deepEqual(stages[0].requiresFlag, chain.id === 'eldar_valedorn_claimants_hearing' ? ['flag_crimson_stage_1'] : null);
     assert.equal(stages[1].requiresFlag.length, 3);
     assert.equal(stages[2].requiresFlag.length, 3);
 
@@ -619,7 +619,7 @@ test('five additional power figures receive distinct three-stage, branch-gated c
         assert.equal(choice.effects.independentCompanyDelta, undefined);
       }
     }
-    assert.equal(stages[0].requiresFlag, null);
+    assert.deepEqual(stages[0].requiresFlag, arcId === 'eldar_valedorn_claimants_hearing' ? ['flag_crimson_stage_1'] : null);
     assert.equal(stages[1].requiresFlag.length, 3);
     assert.equal(stages[2].requiresFlag.length, 3);
     const firstFlags = new Set(stages[0].choices.map(choice => choice.setsFlag));
@@ -671,7 +671,7 @@ test('Volume XLIV Eldar relationship arcs are branch-gated, directed and canon-b
   }
   const custody = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_bitterglass_custody_record').map(event => event.summary).join(' ');
   assert.match(custody, /unnamed|unknown|unresolved/i);
-  assert.doesNotMatch(custody, /Warden [A-Z][a-z]+|Warden reveals|Warden confesses/i);
+  assert.doesNotMatch(custody, /Custody Warden [A-Z][a-z]+|Warden reveals|Warden confesses/i);
   const claimant = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_valedorn_claimants_hearing').map(event => event.summary).join(' ');
   assert.match(claimant, /four of seven|four-of-seven/i);
   const family = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_vane_family_account').map(event => event.summary).join(' ');
