@@ -5,6 +5,7 @@ import { GameSimulation } from '../game/engine-core.js';
 import { getDirectedRelationship } from '../game/living-realm.js';
 import { formatCapturedAuthoredEventOutcome } from '../game/authored-event-consequences.js';
 import { getAuthoritativeCharacter } from '../game/npc-dossiers.js';
+import { getExpandedCharacterJourney } from '../game/character-journey-weave.js';
 import {
   AUTHORED_EVENT_EXPANSION,
   AUTHORED_EVENT_EXPANSION_STATS,
@@ -18,23 +19,23 @@ import {
 } from '../game/events-deck.js';
 
 const EXPECTED_DOMAIN_COUNTS = Object.freeze({
-  political: 118,
+  political: 124,
   military: 115,
   economic: 118,
-  diplomatic: 81,
-  social: 90,
-  dynastic: 59,
-  personal: 83,
+  diplomatic: 90,
+  social: 93,
+  dynastic: 65,
+  personal: 86,
   sovereign: 45
 });
 
-test('authored expansion contains 709 new entries and the complete 740-event deck', () => {
-  assert.equal(AUTHORED_EVENT_EXPANSION.length, 709);
-  assert.equal(DILEMMA_EVENTS.length, 740);
+test('authored expansion contains 736 new entries and the complete 767-event deck', () => {
+  assert.equal(AUTHORED_EVENT_EXPANSION.length, 736);
+  assert.equal(DILEMMA_EVENTS.length, 767);
   assert.deepEqual(AUTHORED_EVENT_EXPANSION_STATS.byDomain, EXPECTED_DOMAIN_COUNTS);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 709);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 95);
-  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 285);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.total, 736);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcs, 104);
+  assert.equal(AUTHORED_EVENT_EXPANSION_STATS.storyArcStages, 312);
 
   const ids = DILEMMA_EVENTS.map(event => event.id);
   const titles = DILEMMA_EVENTS.map(event => event.title);
@@ -625,5 +626,69 @@ test('five additional power figures receive distinct three-stage, branch-gated c
     const secondFlags = new Set(stages[1].choices.map(choice => choice.setsFlag));
     assert.ok(stages[1].requiresFlag.every(flag => firstFlags.has(flag)));
     assert.ok(stages[2].requiresFlag.every(flag => secondFlags.has(flag)));
+  }
+});
+
+
+test('Volume XLIV Eldar relationship arcs are branch-gated, directed and canon-bounded', () => {
+  const expected = {
+    eldar_halvar_gate_parley: ['halvar_garamov','halvar_garamov','halvar_garamov'],
+    eldar_bitterglass_custody_record: ['odran_voss','halvar_garamov','odran_voss'],
+    eldar_vane_family_account: ['serella_garamov','serella_garamov','serella_garamov'],
+    eldar_rovan_winter_obligation: ['rovan_iii','rovan_iii','rovan_iii'],
+    eldar_darius_inspection_terms: ['darius_varkhan','darius_varkhan','darius_varkhan'],
+    eldar_roderic_two_laws: ['roderic_vael','harlan_wycliffe','roderic_vael'],
+    eldar_valedorn_claimants_hearing: ['isolde_valemont','edric_aldricson','maerwynn_solmere'],
+    eldar_two_hearths_causeway: ['mirelle_ashcombe','aliya_jamiyeva','mirelle_ashcombe'],
+    eldar_darian_dispatch_lesson: ['darian_garamov','darian_garamov','darian_garamov']
+  };
+  for (const [arcId, participants] of Object.entries(expected)) {
+    const arc = AUTHORED_STORY_ARCS.find(item => item.id === arcId);
+    assert.ok(arc, 'missing Volume XLIV relationship arc: ' + arcId);
+    assert.equal(arc.stages.length, 3);
+    const stages = arc.stages.map(id => AUTHORED_EVENT_EXPANSION.find(event => event.id === id));
+    assert.deepEqual(stages.map(event => event.stage), [1,2,3]);
+    assert.deepEqual(stages.map(event => event.choices[0].effects.npcDelta.id), participants);
+    assert.ok(stages.every(event => event.minDay >= 260));
+    assert.ok(stages.every(event => event.choices.length === 3));
+    assert.ok(stages.every(event => event.choices.every(choice => {
+      const effects = choice.effects;
+      return effects.personalConsequence?.participants?.length === 1
+        && effects.personalConsequence.participants[0].npcId === effects.npcDelta.id
+        && effects.chronicle
+        && effects.sovereignElectorDelta === undefined
+        && effects.warCampaignAction === undefined
+        && effects.domainOperationDelta === undefined
+        && effects.independentCompanyDelta === undefined;
+    })), arcId + ' must use the existing attributed consequence pipeline');
+    assert.equal(stages[0].requiresFlag, null);
+    assert.equal(stages[1].requiresFlag.length, 3);
+    assert.equal(stages[2].requiresFlag.length, 3);
+    const firstFlags = new Set(stages[0].choices.map(choice => choice.setsFlag));
+    const secondFlags = new Set(stages[1].choices.map(choice => choice.setsFlag));
+    assert.ok(stages[1].requiresFlag.every(flag => firstFlags.has(flag)));
+    assert.ok(stages[2].requiresFlag.every(flag => secondFlags.has(flag)));
+  }
+  const custody = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_bitterglass_custody_record').map(event => event.summary).join(' ');
+  assert.match(custody, /unnamed|unknown|unresolved/i);
+  assert.doesNotMatch(custody, /Warden [A-Z][a-z]+|Warden reveals|Warden confesses/i);
+  const claimant = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_valedorn_claimants_hearing').map(event => event.summary).join(' ');
+  assert.match(claimant, /four of seven|four-of-seven/i);
+  const family = AUTHORED_EVENT_EXPANSION.filter(event => event.chainId === 'eldar_vane_family_account').map(event => event.summary).join(' ');
+  assert.match(family, /two established lessons|two Vane-led|exactly two/i);
+});
+
+test('Volume XLIV is discoverable through existing character journey references', () => {
+  const path = 'manuscript/character-development/expanded-journeys/44-the-people-who-knew-him-before-crowns.md';
+  const ids = [
+    'eldar_garamov','halvar_garamov','serella_garamov','aliya_jamiyeva','darian_garamov',
+    'mirelle_ashcombe','rovan_iii','darius_varkhan','roderic_vael','isolde_valemont',
+    'edric_aldricson','maerwynn_solmere','odran_voss','harlan_wycliffe','togrul_garamov'
+  ];
+  for (const id of ids) {
+    const journey = getExpandedCharacterJourney(id);
+    assert.ok(journey, 'missing existing journey for ' + id);
+    assert.ok(journey.supplementalHistoryDocuments.includes(path));
+    assert.ok(journey.supplementalStoryCycleDocuments.includes(path));
   }
 });
