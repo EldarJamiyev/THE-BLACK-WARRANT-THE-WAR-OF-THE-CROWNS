@@ -56,6 +56,9 @@ function dossierCard(entry, index) {
   const related = (entry.related || []).length
     ? `<div class="fandom-lore-related"><strong>Connected entries:</strong> ${entry.related.map(escapeHTML).join(" · ")}</div>`
     : "";
+  const portrait = entry.portrait
+    ? `<figure class="fandom-lore-portrait" style="margin:0 auto 1.25rem;max-width:320px;text-align:center"><img src="${escapeHTML('./' + encodeURI(entry.portrait))}" alt="${escapeHTML(entry.title)} official portrait" loading="lazy" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(170,137,79,.55);border-radius:6px"><figcaption class="fandom-lore-chronology">Official character portrait · Historical archive</figcaption></figure>`
+    : "";
 
   return `<details class="fandom-lore-card" ${index === 0 ? "open" : ""} data-lore-card="${escapeHTML(entry.id)}">
     <summary>
@@ -68,6 +71,7 @@ function dossierCard(entry, index) {
       <p class="fandom-lore-card-summary">${escapeHTML(entry.summary)}</p>
     </summary>
     <div class="fandom-lore-card-body">
+      ${portrait}
       <p class="fandom-lore-chronology"><strong>Chronology:</strong> ${escapeHTML(entry.chronology)}</p>
       ${sections}
       ${related}
