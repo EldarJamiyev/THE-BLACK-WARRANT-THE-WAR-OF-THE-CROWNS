@@ -532,7 +532,7 @@ test('the six Peak Six personal-life arcs are live, branch-dependent and authori
     assert.ok(stages.every(event => event.location === location));
     assert.ok(stages.every(event => event.choices.length === 3));
     assert.ok(stages.every(event => event.choices.every(choice => choice.effects.npcDelta.id === participant)));
-    assert.equal(stages[0].requiresFlag, null);
+    assert.deepEqual(stages[0].requiresFlag, arcId === 'eldar_valedorn_claimants_hearing' ? ['flag_crimson_stage_1'] : null);
     assert.equal(stages[1].requiresFlag.length, 3);
     assert.equal(stages[2].requiresFlag.length, 3);
   }
