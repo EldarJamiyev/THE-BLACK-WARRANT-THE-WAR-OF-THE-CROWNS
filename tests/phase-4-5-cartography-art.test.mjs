@@ -48,7 +48,7 @@ test('Phase 4.5.2 — 13 512px WebP seats, 5 winter snow-cap seats, and 106/106 
     assert.ok(rel.endsWith('.webp'), `Expected .webp seat miniature: ${rel}`);
     assert.ok(fs.existsSync(path.join(ROOT, rel.replace(/^\.\//, ''))), `Missing seat WebP: ${rel}`);
   }
-  assert.equal(Object.keys(NAMED_SEAT_WINTER_SPRITE_PATHS).length, 5);
+  assert.equal(Object.keys(NAMED_SEAT_WINTER_SPRITE_PATHS).length, 13);
   for (const rel of Object.values(NAMED_SEAT_WINTER_SPRITE_PATHS)) {
     assert.ok(rel.endsWith('-winter.webp'), `Expected winter seat WebP: ${rel}`);
     assert.ok(fs.existsSync(path.join(ROOT, rel.replace(/^\.\//, ''))), `Missing winter seat WebP: ${rel}`);

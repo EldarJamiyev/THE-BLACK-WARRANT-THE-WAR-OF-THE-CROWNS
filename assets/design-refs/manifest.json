@@ -77,6 +77,64 @@
         "game/canon-data.js"
       ],
       "notes": "Flemish chiaroscuro painted oil portrait replacing SVG placeholder for Master Corvin Steelwright (Black Banner Master Armourer). Preserves all 240 canonical JPGs untouched."
+    },
+    "atlas_l3_blackthorne_relief": {
+      "id": "atlas_l3_blackthorne_relief",
+      "domain": "map",
+      "path": "assets/design-refs/map/atlas-l3-blackthorne-relief.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "game/map-renderer.js",
+        "game/terrain-baker.js",
+        "assets/sprites/seats/manifest.json"
+      ],
+      "notes": "NW-315 deg alpine snow-dusted basalt relief cartography plate with slate-glacial river bank highlights, dense northern pine framing, and double-bezel dark-oak & hammered-brass settlement nameplate ribbons."
+    },
+    "portrait_mathias_wrenford": {
+      "id": "portrait_mathias_wrenford",
+      "domain": "portraits",
+      "path": "assets/design-refs/portraits/mathias-wrenford.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": ["assets/art/extended/mathias-wrenford-steady-hand.webp", "game/canon-data.js"],
+      "notes": "Flemish chiaroscuro oil portrait replacing SVG placeholder for Mathias Wrenford."
+    },
+    "portrait_isolde_fenwick": {
+      "id": "portrait_isolde_fenwick",
+      "domain": "portraits",
+      "path": "assets/design-refs/portraits/isolde-fenwick.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": ["assets/art/extended/isolde-fenwick-quiet-healer.webp", "game/canon-data.js"],
+      "notes": "Flemish chiaroscuro oil portrait replacing SVG placeholder for Isolde Fenwick."
+    },
+    "portrait_tristan_valehart": {
+      "id": "portrait_tristan_valehart",
+      "domain": "portraits",
+      "path": "assets/design-refs/portraits/tristan-valehart.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": ["assets/art/extended/tristan-valehart-keeper-of-the-stables.webp", "game/canon-data.js"],
+      "notes": "Flemish chiaroscuro oil portrait replacing SVG placeholder for Tristan Valehart."
+    },
+    "portrait_eveline_rosenthal": {
+      "id": "portrait_eveline_rosenthal",
+      "domain": "portraits",
+      "path": "assets/design-refs/portraits/eveline-rosenthal.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": ["assets/art/extended/eveline-rosenthal-silver-envoy.webp", "game/canon-data.js"],
+      "notes": "Flemish chiaroscuro oil portrait replacing SVG placeholder for Lady Eveline Rosenthal."
+    },
+    "portrait_malcolm_greymark": {
+      "id": "portrait_malcolm_greymark",
+      "domain": "portraits",
+      "path": "assets/design-refs/portraits/malcolm-greymark.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": ["assets/art/extended/malcolm-greymark-house-marshal.webp", "game/canon-data.js"],
+      "notes": "Flemish chiaroscuro oil portrait replacing SVG placeholder for Malcolm Greymark (House Marshal)."
     }
   }
 }

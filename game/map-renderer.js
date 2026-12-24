@@ -2608,13 +2608,28 @@ export class WorldMapRenderer {
           });
 
           ctx.save();
-          ctx.fillStyle = isParchment ? 'rgba(241, 229, 198, 0.94)' : 'rgba(26, 20, 14, 0.93)';
-          ctx.strokeStyle = isSelected ? '#f7e1a0' : (terr?.isOccupied ? (occupierPol?.color || '#e5c16c') : (s.id === 'blackthorne_keep' || s.tier === 'capital' ? 'rgba(224, 190, 116, 0.85)' : (pol.border || pol.color || '#8f6c30')));
-          ctx.lineWidth = (isSelected || s.tier === 'capital' || terr?.isOccupied ? 1.5 : 1.05) / this.scale;
+          // Grounded drop shadow & double-bezel dark-oak/brass plaque (matched to assets/design-refs/map/atlas-l3-blackthorne-relief.jpg)
+          ctx.fillStyle = isParchment ? 'rgba(34, 24, 14, 0.22)' : 'rgba(4, 3, 2, 0.56)';
           ctx.beginPath();
-          ctx.roundRect(rx, ry, boxW, boxH, 2.5 / this.scale);
+          ctx.roundRect(rx + 1.2 / this.scale, ry + 1.8 / this.scale, boxW, boxH, 2.8 / this.scale);
+          ctx.fill();
+
+          ctx.fillStyle = isParchment ? 'rgba(241, 229, 198, 0.95)' : 'rgba(26, 20, 14, 0.95)';
+          ctx.strokeStyle = isSelected ? '#f7e1a0' : (terr?.isOccupied ? (occupierPol?.color || '#e5c16c') : (s.id === 'blackthorne_keep' || s.tier === 'capital' ? 'rgba(224, 190, 116, 0.90)' : (pol.border || pol.color || '#8f6c30')));
+          ctx.lineWidth = (isSelected || s.tier === 'capital' || terr?.isOccupied ? 1.6 : 1.1) / this.scale;
+          ctx.beginPath();
+          ctx.roundRect(rx, ry, boxW, boxH, 2.8 / this.scale);
           ctx.fill();
           ctx.stroke();
+
+          if (isSelected || s.id === 'blackthorne_keep' || s.tier === 'capital') {
+            const inset = 1.9 / this.scale;
+            ctx.strokeStyle = isParchment ? 'rgba(138, 102, 41, 0.42)' : 'rgba(245, 226, 181, 0.26)';
+            ctx.lineWidth = 0.7 / this.scale;
+            ctx.beginPath();
+            ctx.roundRect(rx + inset, ry + inset, Math.max(2, boxW - inset * 2), Math.max(2, boxH - inset * 2), 1.6 / this.scale);
+            ctx.stroke();
+          }
 
           ctx.fillStyle = terr?.isOccupied ? (occupierPol?.color || '#e5c16c') : (liveOwnerId === 'garamov_domain' ? '#e5c16c' : pol.color);
           ctx.beginPath();

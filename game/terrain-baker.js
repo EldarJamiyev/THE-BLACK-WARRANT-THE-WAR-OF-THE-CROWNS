@@ -143,8 +143,16 @@ export const LANDMARK_SEAT_SPRITE_PATHS = Object.freeze({
 export const NAMED_SEAT_WINTER_SPRITE_PATHS = Object.freeze({
   blackthorne_keep: './assets/sprites/seats/blackthorne-keep-winter.webp',
   frostgate: './assets/sprites/seats/frostgate-citadel-winter.webp',
+  valedorn_city: './assets/sprites/seats/valedorn-city-winter.webp',
   rimegard: './assets/sprites/seats/rimegard-winter.webp',
+  aurevannis: './assets/sprites/seats/aurevannis-winter.webp',
+  ordu_tengir: './assets/sprites/seats/ordu-tengir-winter.webp',
   falcrest: './assets/sprites/seats/falcrest-winter.webp',
+  tiravel: './assets/sprites/seats/tiravel-winter.webp',
+  krakens_reach: './assets/sprites/seats/krakens-reach-winter.webp',
+  thornhall: './assets/sprites/seats/thornhall-winter.webp',
+  silvercross: './assets/sprites/seats/silvercross-winter.webp',
+  lumenhold: './assets/sprites/seats/lumenhold-winter.webp',
   hollow_crown_citadel: './assets/sprites/seats/hollow-crown-citadel-winter.webp'
 });
 

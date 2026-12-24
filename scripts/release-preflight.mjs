@@ -134,8 +134,8 @@ const seats = JSON.parse(fs.readFileSync('assets/sprites/seats/manifest.json', '
 if (Object.keys(seats.seats || {}).length === 13 && seats.resolutionPx === 512) pass('Blender 5.3 512px WebP named seat miniatures: 13/13 verified.');
 else fail('Expected 13 bespoke 512px WebP named seat miniatures.');
 
-if (Object.keys(seats.winterSeats || {}).length === 5) pass('Blender 5.3 northern winter snow-cap seats: 5/5 verified.');
-else fail('Expected 5 northern winter snow-cap seat variants.');
+if (Object.keys(seats.winterSeats || {}).length === 13) pass('Blender 5.3 seasonal winter snow-cap seats: 13/13 verified.');
+else fail(`Expected 13 seasonal winter snow-cap seat variants, found ${Object.keys(seats.winterSeats || {}).length}.`);
 
 const thumbCov = artExt.portraitThumbCoverage || {};
 if (thumbCov.totalWebpThumbsCovered === 106 && thumbCov.totalCanonicalCharacterPortraits === 106) {
@@ -171,8 +171,8 @@ if (fs.existsSync('manifest.webmanifest') && fs.existsSync('sw.js')) {
 }
 
 const bfs = JSON.parse(fs.readFileSync('assets/battlefields/manifest.json', 'utf8'));
-if (Object.keys(bfs.battlefields || {}).length === 7) pass('Blender 5.3 2K tactical battlefields: 7/7 verified.');
-else fail('Expected 7 2K tactical battlefields.');
+if (Object.keys(bfs.battlefields || {}).length === 8) pass('Blender 5.3 2K tactical battlefields: 8/8 verified.');
+else fail(`Expected 8 2K tactical battlefields, found ${Object.keys(bfs.battlefields || {}).length}.`);
 
 const units = JSON.parse(fs.readFileSync('assets/sprites/units/manifest.json', 'utf8'));
 if (Object.keys(units.units || {}).length === 6) pass('Grounded 6-state 2D tactical unit sprite sheets: 6/6 verified.');

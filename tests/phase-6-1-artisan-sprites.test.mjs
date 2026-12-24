@@ -30,12 +30,12 @@ test('Phase 6.1 — All 17 extracted hand-inked architectural sprites are valid 
   }
 });
 
-test('Phase 6.1 — All 13 unified capital seats + 5 winter seats exist as 512px hand-inked WebPs', () => {
+test('Phase 6.1 — All 13 unified capital seats + 13 winter seats exist as 512px hand-inked WebPs', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/sprites/seats/manifest.json'), 'utf8'));
   assert.equal(manifest.style, 'hand-inked-artisan-2d');
   assert.equal(manifest.resolutionPx, 512);
   assert.equal(Object.keys(NAMED_SEAT_SPRITE_PATHS).length, 13);
-  assert.equal(Object.keys(NAMED_SEAT_WINTER_SPRITE_PATHS).length, 5);
+  assert.equal(Object.keys(NAMED_SEAT_WINTER_SPRITE_PATHS).length, 13);
 
   for (const rel of [...Object.values(NAMED_SEAT_SPRITE_PATHS), ...Object.values(NAMED_SEAT_WINTER_SPRITE_PATHS)]) {
     const abs = path.join(ROOT, rel.replace(/^\.\//, ''));

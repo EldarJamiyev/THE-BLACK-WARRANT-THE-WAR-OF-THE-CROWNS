@@ -69,12 +69,12 @@ test('Phase 3.3: 6 grounded 6-state 2D tactical unit sprite sheets & manifest', 
   }
 });
 
-test('Phase 3.3: All 7 Blender-baked WebP battlefields & battlefield manifest exist on disk', () => {
+test('Phase 3.3: All 8 Blender-baked WebP battlefields & battlefield manifest exist on disk', () => {
   const manifestPath = path.resolve('assets/battlefields/manifest.json');
   assert.ok(fs.existsSync(manifestPath), 'Missing assets/battlefields/manifest.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const keys = Object.keys(manifest.battlefields || {});
-  assert.equal(keys.length, 7);
+  assert.equal(keys.length, 8);
   for (const k of keys) {
     const p = path.resolve(manifest.battlefields[k].plate);
     assert.ok(fs.existsSync(p), `Missing baked battlefield WebP ${p}`);

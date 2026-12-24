@@ -71,6 +71,15 @@
       ],
       "hasChoke": true,
       "hasCover": true
+    },
+    "hollow_crown_crag": {
+      "plate": "assets/battlefields/hollow-crown-crag.webp",
+      "elevationRange": [
+        0,
+        4
+      ],
+      "hasChoke": true,
+      "hasCover": true
     }
   }
 }

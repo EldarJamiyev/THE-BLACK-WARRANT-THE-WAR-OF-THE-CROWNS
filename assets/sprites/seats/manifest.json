@@ -1,5 +1,5 @@
 {
-  "version": "6.1.0",
+  "version": "6.2.0",
   "style": "hand-inked-artisan-2d",
   "resolutionPx": 512,
   "format": "webp",
@@ -144,6 +144,62 @@
       "sprite": "assets/sprites/seats/hollow-crown-citadel-winter.webp",
       "resolutionPx": 512,
       "archetype": "ancient-ruin"
+    },
+    "valedorn_city": {
+      "id": "valedorn_city",
+      "slug": "valedorn-city-winter",
+      "sprite": "assets/sprites/seats/valedorn-city-winter.webp",
+      "resolutionPx": 512,
+      "archetype": "imperial-capital"
+    },
+    "aurevannis": {
+      "id": "aurevannis",
+      "slug": "aurevannis-winter",
+      "sprite": "assets/sprites/seats/aurevannis-winter.webp",
+      "resolutionPx": 512,
+      "archetype": "imperial-capital"
+    },
+    "ordu_tengir": {
+      "id": "ordu_tengir",
+      "slug": "ordu-tengir-winter",
+      "sprite": "assets/sprites/seats/ordu-tengir-winter.webp",
+      "resolutionPx": 512,
+      "archetype": "steppe-ordu"
+    },
+    "tiravel": {
+      "id": "tiravel",
+      "slug": "tiravel-winter",
+      "sprite": "assets/sprites/seats/tiravel-winter.webp",
+      "resolutionPx": 512,
+      "archetype": "river-port"
+    },
+    "krakens_reach": {
+      "id": "krakens_reach",
+      "slug": "krakens-reach-winter",
+      "sprite": "assets/sprites/seats/krakens-reach-winter.webp",
+      "resolutionPx": 512,
+      "archetype": "coastal-fortress"
+    },
+    "thornhall": {
+      "id": "thornhall",
+      "slug": "thornhall-winter",
+      "sprite": "assets/sprites/seats/thornhall-winter.webp",
+      "resolutionPx": 512,
+      "archetype": "walled-city"
+    },
+    "silvercross": {
+      "id": "silvercross",
+      "slug": "silvercross-winter",
+      "sprite": "assets/sprites/seats/silvercross-winter.webp",
+      "resolutionPx": 512,
+      "archetype": "fortress-crossing"
+    },
+    "lumenhold": {
+      "id": "lumenhold",
+      "slug": "lumenhold-winter",
+      "sprite": "assets/sprites/seats/lumenhold-winter.webp",
+      "resolutionPx": 512,
+      "archetype": "walled-city"
     }
   }
 }
