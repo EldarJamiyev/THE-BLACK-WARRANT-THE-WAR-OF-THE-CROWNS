@@ -4,7 +4,7 @@ extends HBoxContainer
 ## Left Page: Dark-Oak Portrait Plaque, Crimson Ribbon "I. Biography & Personality", Sworn Companions / Canonical Standing, Footer CTAs.
 ## Right Page: Live Trust & Loyalty Standing, Crimson Ribbon "II. Secrets & Intelligence (Epistemic Separation)", Chronicle & Story-Card Mentions, Historical Milestones.
 
-signal back_to_court_requested()
+signal back_requested()
 signal locate_on_atlas_requested(settlement_id: String)
 signal open_character_requested(character_id: String)
 
@@ -229,10 +229,10 @@ func populate(ch: Dictionary) -> void:
 	left_root.add_child(footer_hb)
 
 	var b_back := Button.new()
-	b_back.text = "Return to Royal Court"
+	b_back.text = "Return to Previous Record"
 	b_back.custom_minimum_size = Vector2(180, 36)
 	b_back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b_back.pressed.connect(func() -> void: back_to_court_requested.emit())
+	b_back.pressed.connect(func() -> void: back_requested.emit())
 	footer_hb.add_child(b_back)
 
 	var b_locate := Button.new()
