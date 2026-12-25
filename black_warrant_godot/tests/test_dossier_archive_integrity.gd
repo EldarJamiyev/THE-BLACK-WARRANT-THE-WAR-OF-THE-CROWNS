@@ -86,3 +86,24 @@ func test_known_principal_ages_are_recorded_without_guessing_unknown_ages() -> v
 	assert_eq(int(Vault.characters_by_id["eldar_garamov"].get("age", 0)), 32)
 	assert_eq(int(Vault.characters_by_id["togrul_garamov"].get("age", 0)), 28)
 	assert_eq(Vault.characters_by_id["korvin_varga"].get("age", null), null)
+
+func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
+	var source_backed: int = 0
+	var identity_only: int = 0
+	for ch_v: Variant in Vault.characters:
+		var ch: Dictionary = ch_v as Dictionary
+		match str(ch.get("biographyStatus", "")):
+			"source-backed": source_backed += 1
+			"identity-and-office-only": identity_only += 1
+			_: assert_true(false, "Every profile must declare its biography evidence status: %s" % str(ch.get("id", "")))
+	assert_eq(source_backed, 96)
+	assert_eq(identity_only, 32)
+
+func test_dossier_back_navigation_preserves_origin_context() -> void:
+	var main_source: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
+	var book_source: String = FileAccess.get_file_as_string("res://ui/screens/character_dossier_book.gd")
+	assert_true(main_source.contains("_restore_dossier_context"), "Dossier must restore its originating screen")
+	assert_true(main_source.contains('"kind": "archive"'), "Archive-opened dossiers must return to the Archive")
+	assert_true(main_source.contains('"kind": "domain"'), "Elector-opened dossiers must return to Foreign Crowns")
+	assert_true(main_source.contains('"kind": "dossier"'), "Related-character dossiers must retain the parent dossier")
+	assert_true(book_source.contains("signal back_requested()"), "Dossier must expose a generic back action")
