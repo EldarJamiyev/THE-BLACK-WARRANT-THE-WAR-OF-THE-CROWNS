@@ -379,6 +379,7 @@ func populate(ch: Dictionary) -> void:
 				continue
 			var relation: Dictionary = relation_v as Dictionary
 			var target_id: String = str(relation.get("targetId", ""))
+			var target_id_cap: String = target_id
 			var target: Dictionary = Vault.characters_by_id.get(target_id, {}) as Dictionary
 			var rel_row := PanelContainer.new()
 			rel_row.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
@@ -395,7 +396,7 @@ func populate(ch: Dictionary) -> void:
 				var rel_btn := Button.new()
 				rel_btn.text = "Open"
 				rel_btn.custom_minimum_size = Vector2(62, 28)
-				rel_btn.pressed.connect(func() -> void: open_character_requested.emit(target_id))
+				rel_btn.pressed.connect(func() -> void: open_character_requested.emit(target_id_cap))
 				rel_hb.add_child(rel_btn)
 			rv.add_child(rel_row)
 
@@ -463,20 +464,12 @@ func _trust_tier_label(val: int, is_eldar: bool) -> String:
 	return "Wary"
 
 func _resolve_epistemic_data(ch: Dictionary, cid: String, is_eldar: bool, pol_name: String, seat_name: String) -> Dictionary:
-	var fallback_facts: String = ""
-	var fallback_beliefs: String = "No unverified subjective convictions logged."
-	var fallback_rumors: String = "No active unconfirmed rumors recorded on Day 1 Dawn Watch."
-	if is_eldar:
-		fallback_facts = "Campaign Day 1 Dawn Watch at Blackthorne Keep: the 565 km closed frontier holds (121 pillars, 387 cairns, 31 watch stations); 200 active Black Banner central cadre stand at arms; no courier from Valedorn has reached Frostgate."
-		fallback_beliefs = "Lawful High Throne recognition requires four of seven Electors and audited winter grain across Greybridge and Frostgate."
-	elif str(ch.get("polityId", "")) == "garamov_domain":
-		fallback_facts = "Sworn under the Garamov Compact at %s (%s). On Campaign Day 1 Dawn Watch, the 565 km frontier remains lawfully closed and Blackthorne granaries stand audited." % [seat_name, pol_name]
-		fallback_beliefs = "Recognizes Grand Duke Eldar Garamov's sole authority over the Domain and the Black Banner."
-	else:
-		fallback_facts = "Stationed at %s within %s on Campaign Day 1 · Late Autumn. King Aldric III is dead; the High Throne of Valedorn awaits lawful recognition by four of seven Electors." % [seat_name, pol_name]
-		fallback_beliefs = "Measures House Garamov's closed northern frontier and winter supply discipline from afar."
+	var fallback_facts: String = "No individually attributed facts are recorded in this character's intelligence ledger."
+	var fallback_beliefs: String = "No personal belief is individually attributed to this character in the current record."
+	var fallback_rumors: String = "No unconfirmed rumor is individually attributed to this character in the current record."
 
-	if CampaignState.has_method("get_character_epistemic"):
+	# Do not substitute generic world knowledge for a character-specific knowledge record.
+	if CampaignState.has_method("get_character_epistemic") and CampaignState.epistemic_ledger.has(cid):
 		var raw_epi: Variant = CampaignState.call("get_character_epistemic", cid)
 		if typeof(raw_epi) == TYPE_DICTIONARY:
 			var epi_d: Dictionary = raw_epi as Dictionary
