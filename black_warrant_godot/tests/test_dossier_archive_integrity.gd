@@ -1,0 +1,57 @@
+extends GutTest
+## Regression coverage for player-facing dossier completeness and Archive integrity.
+
+func test_roster_has_minimum_player_facing_identity() -> void:
+	assert_eq(Vault.characters.size(), 128)
+	var seen: Dictionary = {}
+	for ch_v: Variant in Vault.characters:
+		var ch: Dictionary = ch_v as Dictionary
+		var cid: String = str(ch.get("id", ""))
+		assert_false(cid.is_empty(), "Every character needs a stable ID")
+		assert_false(seen.has(cid), "Character IDs must be unique: %s" % cid)
+		seen[cid] = true
+		assert_false(str(ch.get("summary", "")).strip_edges().is_empty(), "Every character needs a concise dossier identity: %s" % cid)
+		assert_true(typeof(ch.get("dossierStats", null)) == TYPE_DICTIONARY, "Every character needs a dossier aptitude profile: %s" % cid)
+		assert_true(typeof(ch.get("specialisms", null)) == TYPE_ARRAY, "Every character needs role-specific specialisms: %s" % cid)
+
+func test_korvin_is_a_normal_roster_entry_with_his_approved_portrait() -> void:
+	assert_true(Vault.characters_by_id.has("korvin_varga"))
+	var korvin: Dictionary = Vault.characters_by_id["korvin_varga"] as Dictionary
+	assert_eq(str(korvin.get("name", "")), "Korvin Varga")
+	assert_eq(str(korvin.get("role", "")), "engineer")
+	assert_eq(str(korvin.get("artPath", "")), "assets/art/characters/KORVIN VARGA — “THE FROST-LEDGER”.jpg")
+	assert_eq(str(korvin.get("primaryArchiveRecordId", "")), "ext_1016")
+
+func test_repaired_character_records_match_their_named_subjects() -> void:
+	var expected: Dictionary = {
+		"ext_1010": "TAVIAN RUSK — THE IRON THREAD.",
+		"ext_1011": "ROLEPLAY GUIDE — TAVIAN RUSK",
+		"ext_1012": "ARVEN TALM — THE HEARTH VOICE.",
+		"ext_1013": "ROLEPLAY GUIDE — ARVEN TALM",
+		"ext_1014": "KERRAN VALE — THE IRON WRIT.",
+		"ext_1015": "ROLEPLAY GUIDE — KERRAN VALE",
+		"ext_1016": "KORVIN VARGA — THE FROST-LEDGER."
+	}
+	for id_v: Variant in expected.keys():
+		var found: bool = false
+		for card_v: Variant in Vault.story_cards:
+			var card: Dictionary = card_v as Dictionary
+			if str(card.get("id", "")) == str(id_v):
+				found = str(card.get("entry", "")).begins_with(str(expected[id_v]))
+				break
+		assert_true(found, "Expected record with correct named subject: %s" % str(id_v))
+
+func test_archive_character_and_place_links_are_valid() -> void:
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		for entity_v: Variant in card.get("entityIds", []):
+			assert_true(Vault.characters_by_id.has(str(entity_v)), "Archive record %s links to unknown character %s" % [str(card.get("id", "")), str(entity_v)])
+		for location_v: Variant in card.get("locationIds", []):
+			assert_true(Vault.settlements_by_id.has(str(location_v)), "Archive record %s links to unknown location %s" % [str(card.get("id", "")), str(location_v)])
+
+func test_archive_uses_record_specific_provenance_and_selectable_chronicle() -> void:
+	var source: String = FileAccess.get_file_as_string("res://ui/screens/sovereign_archive.gd")
+	assert_false(source.contains("Authenticated under the Black Warrant Seal"), "Archive must not authenticate every record with one blanket footer")
+	assert_true(source.contains("_record_provenance_note"), "Archive must show record-specific provenance")
+	assert_true(source.contains("_matches_category"), "Archive semantic filters must be implemented")
+	assert_true(source.contains("_show_chronicle_entry"), "Chronicle entries must be individually selectable")
