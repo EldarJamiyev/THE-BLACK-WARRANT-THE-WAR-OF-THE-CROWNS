@@ -70,8 +70,14 @@ func _init_strategy_state() -> void:
 		polity_relations = strategy_engine.create_initial_polity_relations(Vault.polities)
 	if character_trust.is_empty():
 		character_trust = strategy_engine.create_initial_character_trust()
+	elif not character_trust.has("togrul_garamov"):
+		# Backward-compatible canon migration for saves created before the personal champion registry entry.
+		character_trust["togrul_garamov"] = 100
 	if epistemic_ledger.is_empty():
 		epistemic_ledger = strategy_engine.create_initial_epistemic_ledger()
+	elif not epistemic_ledger.has("togrul_garamov"):
+		var initial_knowledge: Dictionary = strategy_engine.create_initial_epistemic_ledger()
+		epistemic_ledger["togrul_garamov"] = (initial_knowledge.get("togrul_garamov", {}) as Dictionary).duplicate(true)
 	strategy_engine.watch_station_readiness = watch_station_readiness
 
 func _load_optional_env_keys() -> void:
