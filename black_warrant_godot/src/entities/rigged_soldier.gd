@@ -3,9 +3,9 @@ extends CharacterBody3D
 ## RiggedSoldier — Real Skeletal Medieval Combatant with BoneAttachment3D Weapon Sockets,
 ## Organic Scale/Anim Variance, Directional Flank Bonus (+35%), Shieldwall Mitigation, Morale & AttackTokenManager.
 
-const MIN_SEPARATION_DIST: float = 1.15
+const MIN_SEPARATION_DIST: float = 1.05
 const MELEE_DPS_SCALE: float = 0.28
-const BRIDGE_HALF_WIDTH: float = 2.15
+const BRIDGE_HALF_WIDTH: float = 2.20
 const RIVER_HALF_Z: float = 8.4
 
 @export var unit_data: UnitData = null
@@ -155,14 +155,20 @@ func _compute_separation(all_units: Array[RiggedSoldier]) -> Vector3:
 	return sep
 
 func _resolve_waypoint(target_pos: Vector3) -> Vector3:
-	# Always route across the Greybridge stone arch when crossing from south bank <-> north bank
+	# Route cleanly up onto and across the Greybridge stone arch center when crossing banks
 	var my_z: float = global_position.z
 	var tgt_z: float = target_pos.z
-	var needs_bridge: bool = (my_z > RIVER_HALF_Z * 0.85 and tgt_z < RIVER_HALF_Z * 0.65) or (my_z < -RIVER_HALF_Z * 0.85 and tgt_z > -RIVER_HALF_Z * 0.65)
-	if needs_bridge and absf(global_position.x) > BRIDGE_HALF_WIDTH * 0.88:
-		var entry_z: float = (RIVER_HALF_Z + 1.2) if my_z > 0.0 else -(RIVER_HALF_Z + 1.2)
-		var lane_x: float = clampf(_flank_sign * 0.85, -1.35, 1.35)
-		return Vector3(lane_x, global_position.y, entry_z)
+	var lane_x: float = clampf(float((unit_index % 3) - 1) * 0.95, -1.35, 1.35)
+	if my_z > 8.2 and tgt_z < 6.0:
+		if absf(global_position.x) > 1.85:
+			return Vector3(lane_x, global_position.y, 9.6)
+		return Vector3(lane_x, global_position.y, 0.0)
+	if my_z < -8.2 and tgt_z > -6.0:
+		if absf(global_position.x) > 1.85:
+			return Vector3(lane_x, global_position.y, -9.6)
+		return Vector3(lane_x, global_position.y, 0.0)
+	if absf(my_z) <= 8.2 and ((my_z > 0.0 and tgt_z < -2.0) or (my_z < 0.0 and tgt_z > 2.0)):
+		return Vector3(lane_x, global_position.y, clampf(tgt_z, -7.0, 7.0))
 	if nav_agent != null and nav_agent.is_inside_tree():
 		if _nav_repath_timer <= 0.0:
 			nav_agent.target_position = target_pos
@@ -233,11 +239,16 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 		var target_basis: Basis = Basis.looking_at(move_dir, Vector3.UP)
 		basis = basis.slerp(target_basis, 1.0 - exp(-9.0 * delta))
 
-		velocity = Vector3(move_dir.x * unit_data.move_speed * move_mult, 0.0, move_dir.z * unit_data.move_speed * move_mult)
-		move_and_slide()
-		# Hard corridor clamp when traversing bridge span so units NEVER enter river water
-		if absf(global_position.z) < RIVER_HALF_Z:
-			global_position.x = clampf(global_position.x, -BRIDGE_HALF_WIDTH, BRIDGE_HALF_WIDTH)
+		# Smooth arch-climbing locomotion constrained strictly to walkable bank & bridge corridor (zero river entry!)
+		var step_xz: Vector3 = Vector3(move_dir.x, 0.0, move_dir.z) * (unit_data.move_speed * move_mult * delta)
+		var next_pos: Vector3 = global_position + step_xz
+		if absf(next_pos.z) < RIVER_HALF_Z:
+			next_pos.x = clampf(next_pos.x, -BRIDGE_HALF_WIDTH + 0.18, BRIDGE_HALF_WIDTH - 0.18)
+		else:
+			next_pos.x = clampf(next_pos.x, -34.0, 34.0)
+			next_pos.z = clampf(next_pos.z, -24.0, 24.0)
+		global_position.x = next_pos.x
+		global_position.z = next_pos.z
 		snap_to_walkable_surface()
 
 		if rig != null:
@@ -250,10 +261,10 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 	else:
 		# Maintain clean personal spacing during melee clashes (zero 3m overlapping ball)
 		if sep.length_squared() > 0.01:
-			velocity = Vector3(sep.x * 1.45, 0.0, sep.z * 1.45)
-			move_and_slide()
+			global_position.x += sep.x * 1.35 * delta
+			global_position.z += sep.z * 1.35 * delta
 			if absf(global_position.z) < RIVER_HALF_Z:
-				global_position.x = clampf(global_position.x, -BRIDGE_HALF_WIDTH, BRIDGE_HALF_WIDTH)
+				global_position.x = clampf(global_position.x, -BRIDGE_HALF_WIDTH + 0.18, BRIDGE_HALF_WIDTH - 0.18)
 			snap_to_walkable_surface()
 
 		var face_basis: Basis = Basis.looking_at(dir_enemy, Vector3.UP)

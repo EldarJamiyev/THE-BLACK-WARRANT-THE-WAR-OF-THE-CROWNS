@@ -465,6 +465,8 @@ func _set_keep_mode(active_keep: bool) -> void:
 	_sync_world_labels_visibility()
 
 func _process(_delta: float) -> void:
+	if world_3d != null and world_3d.visible and settlement_inspector != null:
+		world_3d.set_inspector_occluder_rect(settlement_inspector.get_global_rect() if settlement_inspector.visible else Rect2())
 	if keep_hud.visible and keep_3d != null and keep_3d.eldar != null:
 		keep_hud.update_npc_nameplates(keep_3d.eldar.camera, keep_3d.get_projected_nameplates())
 	if battle_hud.visible:

@@ -214,6 +214,7 @@ func populate(ch: Dictionary) -> void:
 	right_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	right_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	right_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
 	right_page.add_child(right_scroll)
 
 	var rv := VBoxContainer.new()
@@ -626,7 +627,7 @@ func _make_companion_card(title_text: String, sub: String, body: String, img_pat
 	var b := Label.new()
 	b.text = body
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD
-	UITokens.style_serif_label(b, 12, UITokens.IVORY_MUTED)
+	UITokens.style_serif_label(b, 13, Color("#E8DFCE"))
 	vb.add_child(b)
 	return p
 
@@ -634,15 +635,15 @@ func _make_epistemic_row(hdr: String, body: String) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", UITokens.make_slate_card_style())
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 2)
+	vb.add_theme_constant_override("separation", 3)
 	p.add_child(vb)
 	var h := Label.new()
 	h.text = hdr
-	UITokens.style_ui_label(h, 11, UITokens.BRASS)
+	UITokens.style_ui_label(h, 11, UITokens.BRASS_BRIGHT)
 	vb.add_child(h)
 	var b := Label.new()
 	b.text = body
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD
-	UITokens.style_serif_label(b, 12, UITokens.IVORY_MUTED, true)
+	UITokens.style_serif_label(b, 13, Color("#E8DFCE"), true)
 	vb.add_child(b)
 	return p

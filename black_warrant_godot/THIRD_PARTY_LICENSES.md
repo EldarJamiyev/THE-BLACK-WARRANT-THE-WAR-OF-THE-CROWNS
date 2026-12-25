@@ -28,6 +28,8 @@ All external code and 3D/texture/audio assets integrated into `black_warrant_god
 - **Spruce tree** (`7a5db417827244d98827459bce0cc944`, by `intice184`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/spruce-tree-7a5db417827244d98827459bce0cc944)
 - **Spruce** (`a50a5df3164246a5af97992cec33a143`, by `evolveduk`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/spruce-a50a5df3164246a5af97992cec33a143)
 - **Modular Gothic Props** (`4bcd30eb561a4eccb9420cb63d7df83f`, by `hmkpong`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/modular-gothic-props-4bcd30eb561a4eccb9420cb63d7df83f)
+- **Peasant** (`cc029597c54e4b0ba8c4d0702f17629e`, by `jubabuba2512`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/peasant-cc029597c54e4b0ba8c4d0702f17629e)
+- **Panok ship (Panokseon)** (`c1ca5bb2964a49cfabb55e7e17b020e6`, by `heat_of_fusion`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/panok-ship-panokseon-c1ca5bb2964a49cfabb55e7e17b020e6)
 
 ## Packaged Typography (SIL Open Font License 1.1)
 - **Cinzel** (`black_warrant_godot/assets/fonts/Cinzel-Bold.ttf`, Natanael Gama / Google Fonts) — **SIL OFL 1.1**

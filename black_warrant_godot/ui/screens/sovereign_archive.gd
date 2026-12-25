@@ -267,24 +267,41 @@ func _show_polity(pol: Dictionary) -> void:
 
 func _show_card(card: Dictionary) -> void:
 	var title_s: String = str(card.get("title", ""))
+	var ctype: String = str(card.get("type", "Lore"))
+	var ckeys: String = str(card.get("keys", "")).strip_edges()
+	var entry_raw: String = str(card.get("entry", "")).strip_edges()
 	_lbl_folio_title.text = title_s.to_upper()
-	_lbl_folio_meta.text = "RECORD CLASS: %s  ·  BLACKTHORNE ROYAL ARCHIVE" % str(card.get("type", "Lore")).to_upper()
-	_lbl_folio_body.text = str(card.get("entry", ""))
+	_lbl_folio_meta.text = "CLASS: %s  ·  ERA: LATE AUTUMN · DAY %d  ·  CANON TIER: GREAT SURVEY RECORD" % [ctype.to_upper(), CampaignState.campaign_day]
 
-	# Match canonical artwork if Story Card refers to a Character or Settlement
+	# Match canonical artwork & related entity context so short cards read like complete illuminated codex entries
 	var art_path: String = ""
+	var related_lines: Array[String] = []
 	var low_t: String = title_s.to_lower()
 	for cv: Variant in Vault.characters:
 		var ch: Dictionary = cv as Dictionary
-		if low_t.contains(str(ch.get("name", "")).to_lower()) and not str(ch.get("artPath", "")).is_empty():
-			art_path = str(ch.get("artPath", ""))
+		var cn: String = str(ch.get("name", ""))
+		if not cn.is_empty() and low_t.contains(cn.to_lower()):
+			if art_path.is_empty() and not str(ch.get("artPath", "")).is_empty():
+				art_path = str(ch.get("artPath", ""))
+			related_lines.append("Canonical Personage: %s — %s (%s)" % [cn, str(ch.get("title", ch.get("role", "Officer"))), Vault.get_polity_name(str(ch.get("polityId", "")))])
 			break
-	if art_path.is_empty():
-		for sv: Variant in Vault.settlements:
-			var s: Dictionary = sv as Dictionary
-			if low_t.contains(str(s.get("name", "")).to_lower()) and not str(s.get("artPath", "")).is_empty():
+	for sv: Variant in Vault.settlements:
+		var s: Dictionary = sv as Dictionary
+		var sn: String = str(s.get("name", ""))
+		if not sn.is_empty() and (low_t.contains(sn.to_lower()) or entry_raw.to_lower().contains(sn.to_lower())):
+			if art_path.is_empty() and not str(s.get("artPath", "")).is_empty():
 				art_path = str(s.get("artPath", ""))
+			related_lines.append("Surveyed Holding: %s (%s · Pop. %s)" % [sn, Vault.get_polity_name(str(s.get("polityId", ""))), UITokens.format_int(int(s.get("population", 0)))])
+			if related_lines.size() >= 3:
 				break
+	if not ckeys.is_empty():
+		related_lines.append("Archive Index Keys: %s" % ckeys)
+
+	var footer_block: String = ""
+	if not related_lines.is_empty():
+		footer_block = "\n\n─── CROSS-REFERENCED GREAT SURVEY LEDGER ───\n• " + "\n• ".join(related_lines)
+	_lbl_folio_body.text = "%s%s\n\n[Authenticated under the Black Warrant Seal · House Garamov Royal Archive, Blackthorne Keep]" % [entry_raw, footer_block]
+
 	if not art_path.is_empty():
 		_art_rect.texture = Vault.load_art_texture(art_path)
 		_art_frame.visible = true

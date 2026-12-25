@@ -27,6 +27,25 @@ func _ready() -> void:
 	cols.add_child(col_l)
 
 	col_l.add_child(_make_ruled_title("DISPLAY & TELEMETRY"))
+	col_l.add_child(_make_option_card(
+		"Display Mode", "Borderless Fullscreen avoids Windows taskbar clipping",
+		["Windowed", "Borderless Fullscreen", "Exclusive Fullscreen"],
+		GameSettings.display_mode,
+		func(idx: int) -> void:
+			GameSettings.display_mode = idx
+			GameSettings.apply_settings()
+			_set_callout("Display Mode updated · Fullscreen prevents taskbar overlap on the bottom dock")
+	))
+	col_l.add_child(_make_option_card(
+		"Resolution / Shadow & Fog Preset", "Applies resolution in Windowed mode and volcanic fog density",
+		["Native · Balanced Fog", "1920x1080 · High Fog", "1600x900 · Crisp Medium", "1366x768 · Performance"],
+		GameSettings.resolution_preset,
+		func(idx: int) -> void:
+			GameSettings.resolution_preset = idx
+			GameSettings.fog_quality = 2 if idx == 1 else (0 if idx == 3 else 1)
+			GameSettings.apply_settings()
+			_set_callout("Display & Fog quality preset updated")
+	))
 	col_l.add_child(_make_toggle_card(
 		"VSync (Lock Frame Pacing)", "", GameSettings.vsync_enabled,
 		"VSync · Synchronizes frame pacing to monitor refresh rate",
@@ -41,7 +60,7 @@ func _ready() -> void:
 	))
 
 	var sp := Control.new()
-	sp.custom_minimum_size = Vector2(0, 8)
+	sp.custom_minimum_size = Vector2(0, 6)
 	col_l.add_child(sp)
 
 	col_l.add_child(_make_ruled_title("CONTROLS & ACCESSIBILITY"))
@@ -50,6 +69,13 @@ func _ready() -> void:
 		"Toggle Crouch · Press Ctrl once to kneel in Blackthorne Keep, or disable to hold",
 		func(on: bool) -> void: GameSettings.toggle_crouch = on
 	))
+	var sens_card := PanelContainer.new()
+	sens_card.add_theme_stylebox_override("panel", UITokens.make_slate_card_style())
+	sens_card.add_child(_make_slider_row("atlas", "Camera Sensitivity", (GameSettings.camera_sensitivity - 0.5) / 1.5, func(v: float) -> void:
+		GameSettings.camera_sensitivity = lerpf(0.5, 2.0, v)
+		_set_callout("Camera Sensitivity · Orbit & Keep look speed set to %.2fx" % GameSettings.camera_sensitivity)
+	))
+	col_l.add_child(sens_card)
 
 	# RIGHT COLUMN: Audio Buses Card
 	var col_r := VBoxContainer.new()
@@ -145,6 +171,38 @@ func _make_ruled_title(txt: String) -> HBoxContainer:
 	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(line)
 	return hb
+
+func _make_option_card(title_text: String, sub_text: String, items: Array[String], initial_idx: int, on_select: Callable) -> PanelContainer:
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UITokens.make_slate_card_style())
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 12)
+	card.add_child(hb)
+
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_theme_constant_override("separation", 2)
+	hb.add_child(vb)
+
+	var t := Label.new()
+	t.text = title_text
+	UITokens.style_ui_label(t, 15, UITokens.IVORY)
+	vb.add_child(t)
+
+	if not sub_text.is_empty():
+		var s := Label.new()
+		s.text = sub_text
+		UITokens.style_ui_label(s, 11, Color("#C8B79A"))
+		vb.add_child(s)
+
+	var opt := OptionButton.new()
+	opt.custom_minimum_size = Vector2(198, 34)
+	for it: String in items:
+		opt.add_item(it)
+	opt.selected = clampi(initial_idx, 0, maxi(0, items.size() - 1))
+	opt.item_selected.connect(func(idx: int) -> void: on_select.call(idx))
+	hb.add_child(opt)
+	return card
 
 func _make_toggle_card(title_text: String, sub_text: String, initial: bool, hint: String, on_change: Callable) -> PanelContainer:
 	var card := PanelContainer.new()

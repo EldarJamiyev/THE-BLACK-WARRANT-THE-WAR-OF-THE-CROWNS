@@ -20,6 +20,7 @@ func _ready() -> void:
 	visible = false
 	_build_great_hall()
 	_spawn_eldar_and_court()
+	_set_keep_collision_enabled(false)
 
 func _build_great_hall() -> void:
 	# Genuine CC0 Poly Haven 2K PBR Materials (Albedo + OpenGL Normal + Roughness — Fixes #65, #66, #68)
@@ -119,6 +120,12 @@ func _build_great_hall() -> void:
 			rib.position = Vector3(ax, arch_h, z_p)
 			rib.rotation.z = tilt
 			add_child(rib)
+
+	# Real Blender-sculpted Gothic Great Hall furniture, hearth crest & Modular Gothic stonework arches (Zero BoxMesh furniture!)
+	var hall_kit: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep_gothic_hall_kit.glb")
+	if hall_kit != null:
+		hall_kit.name = "GothicGreatHallKit3D"
+		add_child(hall_kit)
 
 	# Tall Gothic Lancet Windows on West Wall casting cool Nordic blue-silver dawn shafts!
 	_build_gothic_dawn_windows(pillar_mat)
@@ -244,6 +251,39 @@ func _build_gothic_dawn_windows(frame_mat: Material) -> void:
 		spot.look_at_from_position(Vector3(-10.2, 6.2, wz), Vector3(-1.8, 0.0, wz), Vector3.UP)
 		add_child(spot)
 
+		# Subtle translucent angled volumetric dawn light-shaft beam streaming from each lancet window
+		var shaft := MeshInstance3D.new()
+		var sm_q := QuadMesh.new()
+		sm_q.size = Vector2(2.2, 8.2)
+		shaft.mesh = sm_q
+		var bgrad := Gradient.new()
+		bgrad.offsets = PackedFloat32Array([0.0, 0.25, 0.85, 1.0])
+		bgrad.colors = PackedColorArray([
+			Color(0.66, 0.82, 1.0, 0.0),
+			Color(0.66, 0.82, 1.0, 0.085),
+			Color(0.62, 0.78, 0.98, 0.03),
+			Color(0.62, 0.78, 0.98, 0.0)
+		])
+		var btex := GradientTexture2D.new()
+		btex.gradient = bgrad
+		btex.fill = GradientTexture2D.FILL_LINEAR
+		btex.fill_from = Vector2(0.5, 0.0)
+		btex.fill_to = Vector2(0.5, 1.0)
+		btex.width = 16
+		btex.height = 64
+		var bmat := StandardMaterial3D.new()
+		bmat.albedo_texture = btex
+		bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		bmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		bmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		bmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		bmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		shaft.material_override = bmat
+		shaft.position = Vector3(-7.4, 3.2, wz)
+		shaft.rotation_degrees = Vector3(0.0, 0.0, 42.0)
+		shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(shaft)
+
 func _build_iron_chandelier(pos: Vector3, iron_mat: Material, brass_mat: Material) -> void:
 	var root := Node3D.new()
 	root.position = pos
@@ -284,67 +324,21 @@ func _build_iron_chandelier(pos: Vector3, iron_mat: Material, brass_mat: Materia
 		root.add_child(cup)
 		root.add_child(_make_flame_orb(cp + Vector3(0.0, 0.20, 0.0), 0.075))
 
-func _build_sculpted_war_table(oak_mat: Material, brass_mat: Material, crimson_mat: Material, stone_mat: Material) -> void:
+func _build_sculpted_war_table(_oak_mat: Material, _brass_mat: Material, _crimson_mat: Material, _stone_mat: Material) -> void:
 	var tz: float = -2.2
-	# Heavy carved oak trestle table top + beveled brass trim + twin sculpted trestle legs
-	_add_static_box("WarTableTop", Vector3(0.0, 1.04, tz), Vector3(4.8, 0.16, 2.8), oak_mat)
-	_add_decor_box(Vector3(0.0, 1.04, tz), Vector3(4.88, 0.06, 2.88), brass_mat)
+	# Solid physics collider matching Blender-sculpted Gothic Oak War Table in keep_gothic_hall_kit.glb (zero primitive BoxMesh visuals!)
+	var wt_body := StaticBody3D.new()
+	wt_body.name = "WarTableSolidBody"
+	wt_body.collision_layer = 1
+	wt_body.position = Vector3(0.0, 0.56, tz)
+	var wt_col := CollisionShape3D.new()
+	var wt_box := BoxShape3D.new()
+	wt_box.size = Vector3(4.9, 1.12, 2.9)
+	wt_col.shape = wt_box
+	wt_body.add_child(wt_col)
+	add_child(wt_body)
 	for lx: float in [-1.75, 1.75]:
-		_add_static_box("WarTableLeg", Vector3(lx, 0.50, tz), Vector3(0.42, 1.0, 1.9), oak_mat)
-		_add_decor_box(Vector3(lx, 0.12, tz), Vector3(0.68, 0.24, 2.35), oak_mat)
 		_add_contact_shadow(Vector3(lx, 0.022, tz), Vector2(1.25, 2.85), 0.52)
-	_add_decor_box(Vector3(0.0, 0.34, tz), Vector3(3.6, 0.18, 0.26), oak_mat)
-
-	# Illuminated Vellum Map Sheet pinned with brass corners
-	var vmat := StandardMaterial3D.new()
-	vmat.albedo_color = Color(0.84, 0.77, 0.62)
-	vmat.roughness = 0.82
-	_add_decor_box(Vector3(-0.2, 1.135, tz), Vector3(3.5, 0.025, 2.15), vmat)
-
-	# Carved 3D Miniature Mountain & Keep Relief Diorama on the War Table!
-	var relief_peaks: Array = [
-		[Vector3(-0.85, 1.24, tz - 0.35), 0.38, 0.24],
-		[Vector3(-0.25, 1.28, tz - 0.45), 0.45, 0.30],
-		[Vector3(0.42, 1.23, tz - 0.32), 0.34, 0.22],
-		[Vector3(-0.48, 1.21, tz + 0.12), 0.28, 0.18]
-	]
-	for rp: Variant in relief_peaks:
-		var a: Array = rp as Array
-		var pk := MeshInstance3D.new()
-		var pm := CylinderMesh.new()
-		pm.top_radius = 0.03
-		pm.bottom_radius = float(a[1])
-		pm.height = float(a[2])
-		pm.radial_segments = 6
-		pk.mesh = pm
-		pk.material_override = stone_mat
-		pk.position = a[0] as Vector3
-		add_child(pk)
-
-	# Miniature Blackthorne Citadel & Crimson/Brass Army Pawns on the table
-	_add_decor_box(Vector3(-0.18, 1.24, tz + 0.05), Vector3(0.28, 0.18, 0.22), brass_mat)
-	for pawn_pos: Vector3 in [Vector3(-1.15, 1.20, tz + 0.35), Vector3(0.75, 1.20, tz + 0.22), Vector3(0.22, 1.20, tz + 0.48)]:
-		var pw := MeshInstance3D.new()
-		var pwm := CylinderMesh.new()
-		pwm.top_radius = 0.035
-		pwm.bottom_radius = 0.055
-		pwm.height = 0.14
-		pw.mesh = pwm
-		pw.material_override = crimson_mat
-		pw.position = pawn_pos
-		add_child(pw)
-
-	# Rolled Parchment Scroll + Brass Candlesticks with live candle flames
-	var scroll := MeshInstance3D.new()
-	var scm := CylinderMesh.new()
-	scm.top_radius = 0.055
-	scm.bottom_radius = 0.055
-	scm.height = 0.95
-	scroll.mesh = scm
-	scroll.material_override = vmat
-	scroll.rotation_degrees = Vector3(90.0, 18.0, 0.0)
-	scroll.position = Vector3(1.85, 1.18, tz + 0.25)
-	add_child(scroll)
 
 	# Genuine CC0 Poly Haven Brass Candleholders grounded flush on War Table top (y=1.12)
 	for cpos: Vector3 in [Vector3(-2.08, 1.12, tz + 1.02), Vector3(2.02, 1.12, tz - 0.98), Vector3(-2.02, 1.12, tz - 0.98)]:
@@ -376,9 +370,7 @@ func _build_roaring_hearth(stone_mat: Material, pillar_mat: Material, brass_mat:
 	_add_decor_box(Vector3(0.0, 3.92, -14.32), Vector3(6.5, 0.16, 1.95), stone_mat)
 	_add_static_box("ChimneyBreast", Vector3(0.0, 7.2, -14.7), Vector3(4.6, 6.6, 1.3), stone_mat)
 
-	# Heraldic Shield Plaque over the Fireplace Mantle + flanking crimson wall banners
-	_add_decor_box(Vector3(0.0, 5.2, -14.0), Vector3(1.15, 1.35, 0.12), brass_mat)
-	_add_decor_box(Vector3(0.0, 5.2, -13.94), Vector3(0.95, 1.15, 0.10), crimson_mat)
+	# Flanking crimson wall banners (carved House Garamov crossed-swords hearth crest comes from keep_gothic_hall_kit.glb!)
 	for bx: float in [-4.5, 4.5]:
 		_add_decor_box(Vector3(bx, 5.4, -14.92), Vector3(1.2, 3.4, 0.06), crimson_mat)
 		_add_decor_box(Vector3(bx, 7.12, -14.90), Vector3(1.36, 0.10, 0.10), brass_mat)
@@ -424,13 +416,19 @@ func _build_roaring_hearth(stone_mat: Material, pillar_mat: Material, brass_mat:
 	_hearth_light.position = Vector3(0.0, 2.0, -13.1)
 	add_child(_hearth_light)
 
-func _build_armory_rack(oak_mat: Material, brass_mat: Material, dark_iron_mat: Material) -> void:
-	_add_static_box("ArmoryRackBase", Vector3(6.2, 0.14, 0.0), Vector3(0.75, 0.28, 3.0), oak_mat)
+func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat: Material) -> void:
+	# Solid collider matching Blender-sculpted Oak & Iron Armory Rack in keep_gothic_hall_kit.glb
+	var ar_body := StaticBody3D.new()
+	ar_body.name = "ArmoryRackSolidBody"
+	ar_body.collision_layer = 1
+	ar_body.position = Vector3(6.2, 0.95, 0.0)
+	var ar_col := CollisionShape3D.new()
+	var ar_box := BoxShape3D.new()
+	ar_box.size = Vector3(0.82, 1.9, 3.1)
+	ar_col.shape = ar_box
+	ar_body.add_child(ar_col)
+	add_child(ar_body)
 	_add_contact_shadow(Vector3(6.2, 0.008, 0.0), Vector2(1.25, 3.45), 0.52)
-	for rz: float in [-1.3, 1.3]:
-		_add_decor_box(Vector3(6.2, 1.05, rz), Vector3(0.24, 1.85, 0.20), oak_mat)
-	_add_decor_box(Vector3(6.2, 1.75, 0.0), Vector3(0.32, 0.14, 2.9), brass_mat)
-	_add_decor_box(Vector3(6.2, 0.95, 0.0), Vector3(0.28, 0.10, 2.8), dark_iron_mat)
 
 	# Mount actual 3D Blackthorne weapons visibly on the Armory Rack!
 	var rack_weapons: Array = [
@@ -711,29 +709,19 @@ func _make_interact_prop(n: String, pos: Vector3, sz: Vector3, label_text: Strin
 	body.set("_cb", cb)
 	return body
 
-func _build_archive_lectern(oak_mat: Material, brass_mat: Material) -> void:
+func _build_archive_lectern(_oak_mat: Material, _brass_mat: Material) -> void:
 	var lp := Vector3(-6.0, 0.0, 0.2)
-	_add_static_box("ArchiveLectern", lp + Vector3(0.0, 0.62, 0.0), Vector3(0.85, 1.24, 0.72), oak_mat)
+	var lc_body := StaticBody3D.new()
+	lc_body.name = "ArchiveLecternSolidBody"
+	lc_body.collision_layer = 1
+	lc_body.position = lp + Vector3(0.0, 0.65, 0.0)
+	var lc_col := CollisionShape3D.new()
+	var lc_box := BoxShape3D.new()
+	lc_box.size = Vector3(0.95, 1.3, 0.82)
+	lc_col.shape = lc_box
+	lc_body.add_child(lc_col)
+	add_child(lc_body)
 	_add_contact_shadow(lp, Vector2(1.30, 1.18), 0.52)
-	var desk := MeshInstance3D.new()
-	var dm := BoxMesh.new()
-	dm.size = Vector3(0.92, 0.10, 0.76)
-	desk.mesh = dm
-	desk.material_override = oak_mat
-	desk.position = lp + Vector3(0.0, 1.28, 0.0)
-	desk.rotation_degrees = Vector3(0.0, 0.0, -24.0)
-	add_child(desk)
-	var book := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(0.56, 0.06, 0.64)
-	book.mesh = bm
-	var vmat := StandardMaterial3D.new()
-	vmat.albedo_color = Color(0.88, 0.82, 0.68)
-	book.material_override = vmat
-	book.position = lp + Vector3(0.04, 1.35, 0.0)
-	book.rotation_degrees = Vector3(0.0, 0.0, -24.0)
-	add_child(book)
-	_add_decor_box(lp + Vector3(0.0, 1.22, 0.0), Vector3(0.95, 0.04, 0.80), brass_mat)
 
 	var lect_interact := _make_interact_prop("ArchiveLecternInteract", lp + Vector3(0.0, 1.0, 0.0), Vector3(1.8, 2.0, 1.8), "Consult Great Survey Archive (1,025 Cards)", func(_p: Node) -> void:
 		Events.keep_mode_requested.emit(false)
@@ -742,11 +730,11 @@ func _build_archive_lectern(oak_mat: Material, brass_mat: Material) -> void:
 	add_child(lect_interact)
 
 func _build_vargan_companion() -> void:
-	# Real sculpted Highland Wolf GLB resting on a woven hearth rug beside Blackthorne fireplace (clearly visible & lit!)
+	# Real sculpted Highland Wolf GLB resting on a woven hearth rug prominently visible beside the War Table & Hearth!
 	var root := Node3D.new()
 	root.name = "VarganWolf3D"
-	root.position = Vector3(-2.6, 0.025, -10.2)
-	root.rotation_degrees.y = 24.0
+	root.position = Vector3(-1.85, 0.025, -6.2)
+	root.rotation_degrees.y = 22.0
 	add_child(root)
 	_vargan_node = root
 	_add_contact_shadow(root.position, Vector2(1.45, 1.55), 0.56)
@@ -863,6 +851,7 @@ func _spawn_eldar_and_court() -> void:
 	eldar.name = "EldarGaramov3D"
 	eldar.position = Vector3(0.0, 0.028, 4.4)
 	add_child(eldar)
+	eldar.rig.rotation_degrees.y = 180.0
 
 	# Councilors gathered naturally around the Carved Oak War Table in authentic unhelmeted courtier attire!
 	var npcs: Array = [
@@ -895,7 +884,9 @@ func _spawn_eldar_and_court() -> void:
 func enter_keep() -> void:
 	active = true
 	visible = true
+	_set_keep_collision_enabled(true)
 	eldar.position = Vector3(0.0, 0.028, 4.4)
+	eldar.rig.rotation_degrees.y = 180.0
 	eldar.active_control = true
 	eldar.camera.make_current()
 	AudioManager.play_mood("court")
@@ -903,8 +894,20 @@ func enter_keep() -> void:
 func exit_keep() -> void:
 	active = false
 	visible = false
+	_set_keep_collision_enabled(false)
 	eldar.active_control = false
 	Events.interact_prompt_changed.emit("", false)
+
+func _set_keep_collision_enabled(enabled: bool) -> void:
+	for child: Node in get_children():
+		if child is StaticBody3D:
+			var sb: StaticBody3D = child as StaticBody3D
+			if sb is CourtNPC:
+				sb.collision_layer = (1 | (1 << 5)) if enabled else 0
+			elif sb.name.ends_with("Interact"):
+				sb.collision_layer = (1 << 5) if enabled else 0
+			else:
+				sb.collision_layer = 1 if enabled else 0
 
 func _process(_delta: float) -> void:
 	if not active:

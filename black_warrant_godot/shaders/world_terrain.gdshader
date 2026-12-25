@@ -168,12 +168,23 @@ void fragment() {
 		terrain_col = mix(terrain_col, border_col, border * (0.42 + political_blend * 0.48));
 	}
 
-	// Illuminated Parchment Atlas Lens mode
+	// True Illustrated Cartographic Vellum Parchment Lens (inked elevation contours, cross-hatch shading, sepia coasts & rivers)
 	if (parchment_blend > 0.01) {
-		float shade = clamp(dot(NORMAL, normalize(vec3(-0.62, 0.68, -0.52))), 0.18, 1.0);
-		vec3 vellum = mix(vec3(0.48, 0.40, 0.28), vec3(0.86, 0.79, 0.64), shade) * (0.88 + n_fine * 0.20);
-		vellum = mix(vellum, pol.rgb * 0.65 + vec3(0.20), 0.22);
-		vellum = mix(vellum, vec3(0.18, 0.12, 0.07), smoothstep(0.25, 0.85, rv.g) * 0.88);
+		float shade = clamp(dot(NORMAL, normalize(vec3(-0.62, 0.68, -0.52))), 0.20, 1.0);
+		float grain_v = fbm(world_uv * vec2(120.0, 60.0));
+		vec3 vellum = mix(vec3(0.56, 0.47, 0.34), vec3(0.88, 0.81, 0.66), shade) * (0.90 + grain_v * 0.16);
+		// Inked topographic contour lines every 8% elevation interval
+		float contour_phase = fract(elev_land * 14.0);
+		float contour_line = (1.0 - smoothstep(0.0, 0.065, min(contour_phase, 1.0 - contour_phase))) * smoothstep(0.05, 0.18, elev_land);
+		// Fine cartographic hachure hatching on steeper mountain slopes
+		float hachure = smoothstep(0.14, 0.34, slope) * (0.5 + 0.5 * sin((world_uv.x * 900.0 + world_uv.y * 520.0))) * 0.28;
+		// Dark sepia ink coastline outline
+		float coast_ink = smoothstep(0.24, 0.62, rv.b) * 0.72;
+		vellum = mix(vellum, pol.rgb * 0.52 + vec3(0.28, 0.24, 0.18), 0.24);
+		vec3 ink_col = vec3(0.17, 0.11, 0.06);
+		vellum = mix(vellum, ink_col, clamp(contour_line * 0.36 + hachure + coast_ink * 0.55, 0.0, 0.78));
+		vellum = mix(vellum, ink_col, smoothstep(0.25, 0.85, rv.g) * 0.86);
+		vellum = mix(vellum, vec3(0.22, 0.30, 0.36), smoothstep(0.22, 0.65, rv.r) * 0.65);
 		terrain_col = mix(terrain_col, vellum, parchment_blend);
 	}
 

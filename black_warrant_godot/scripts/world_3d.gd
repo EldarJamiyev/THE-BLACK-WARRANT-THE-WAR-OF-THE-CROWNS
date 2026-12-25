@@ -499,16 +499,82 @@ func _build_march_path_mesh() -> void:
 	_march_line_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_march_line_mi)
 
+var _biome_prefab_cache: Dictionary = {}
+var _settlement_footprints: Array[Dictionary] = []
+var _steppe_zones: Array[Vector3] = []
+
+func _get_biome_settlement_prefab(prefab_name: String, target_span: float, sink_y: float = 0.22) -> Node3D:
+	if not _biome_prefab_cache.has(prefab_name):
+		var abs_p: String = ProjectSettings.globalize_path("res://assets_3d/settlements/%s.glb" % prefab_name)
+		if FileAccess.file_exists(abs_p):
+			var doc := GLTFDocument.new()
+			var state := GLTFState.new()
+			if doc.append_from_file(abs_p, state) == OK:
+				var gen: Node = doc.generate_scene(state)
+				if gen is Node3D:
+					_biome_prefab_cache[prefab_name] = gen
+	var proto: Node3D = _biome_prefab_cache.get(prefab_name, null) as Node3D
+	if proto == null:
+		return null
+	var inst: Node3D = proto.duplicate() as Node3D
+	var wrapper := Node3D.new()
+	wrapper.add_child(inst)
+	var res: Dictionary = _compute_mesh_aabb(inst)
+	if bool(res["valid"]):
+		var aabb: AABB = res["aabb"] as AABB
+		var max_h: float = maxf(0.001, maxf(aabb.size.x, aabb.size.z))
+		var sc: float = target_span / max_h
+		inst.scale = Vector3.ONE * sc
+		var c: Vector3 = aabb.get_center()
+		inst.position = Vector3(-c.x * sc, -aabb.position.y * sc - sink_y, -c.z * sc)
+	return wrapper
+
+func _classify_settlement_biome_prefab(s: Dictionary, u: float, v: float, pos: Vector3) -> Dictionary:
+	var sid: String = str(s.get("id", "")).to_lower()
+	var sname: String = str(s.get("name", "")).to_lower()
+	var stype: String = str(s.get("type", s.get("tier", ""))).to_lower()
+	var pol_id: String = str(s.get("polityId", "")).to_lower()
+	var biome: String = str(s.get("biome", s.get("region", ""))).to_lower()
+	var pop: int = int(s.get("population", 0))
+	var is_cap: bool = bool(s.get("isCapital", false))
+	var is_port: bool = bool(s.get("isPort", false)) or sid.contains("hull") or sid.contains("kraken") or sname.contains("port") or sname.contains("harbor") or sname.contains("yard") or sname.contains("haven") or sname.contains("bay") or sname.contains("reach") or stype.contains("port") or stype.contains("naval")
+	var moist: float = 0.5
+	if height_img != null:
+		var px: int = clampi(int(u * float(height_img.get_width() - 1)), 0, height_img.get_width() - 1)
+		var py: int = clampi(int(v * float(height_img.get_height() - 1)), 0, height_img.get_height() - 1)
+		moist = height_img.get_pixel(px, py).b
+	var is_steppe: bool = sid.contains("kara") or sname.contains("kuduk") or biome.contains("steppe") or biome.contains("desert") or biome.contains("arid") or biome.contains("oasis") or pol_id.contains("khagan") or pol_id.contains("steppe") or pol_id.contains("qara") or (moist < 0.34 and pos.y < 3.0)
+
+	if is_port:
+		return { "prefab": "naval_harbor_with_docks", "span": 3.4 if pop >= 40000 else 2.5, "foot": 4.2, "coastal": true, "steppe": false }
+	if is_steppe:
+		return { "prefab": "steppe_citadel", "span": 3.2 if is_cap else 2.2, "foot": 3.6, "coastal": false, "steppe": true }
+	if is_cap or pop >= 50000 or sid == "tiravel" or sid == "thornhall" or sid == "valedorn" or sid == "aurevannis":
+		return { "prefab": "river_capital_walled", "span": 4.0 if (is_cap or pop >= 85000) else 3.2, "foot": 4.8, "coastal": false, "steppe": false }
+	if stype.contains("fort") or stype.contains("keep") or stype.contains("watch") or sname.contains("watch") or sname.contains("fort") or sname.contains("keep") or sname.contains("bastion") or sname.contains("hold"):
+		return { "prefab": "alpine_keep", "span": 2.1, "foot": 3.0, "coastal": false, "steppe": false }
+	return { "prefab": "village_hamlet", "span": 1.9, "foot": 2.8, "coastal": false, "steppe": false }
+
 func _build_settlements_3d() -> void:
 	var holder := Node3D.new()
 	holder.name = "Settlements3D"
 	add_child(holder)
+	_settlement_footprints.clear()
+	_steppe_zones.clear()
 
 	for s in Vault.settlements:
 		var sid := str(s.get("id", ""))
 		var u := float(s.get("nx", 0.5))
 		var v := float(s.get("ny", 0.5))
 		var pos := uv_to_world(u, v)
+		var is_cap: bool = bool(s.get("isCapital", false))
+		var pol_col: Color = Vault.get_polity_color(str(s.get("polityId", "")))
+		var spec: Dictionary = _classify_settlement_biome_prefab(s, u, v, pos)
+		# Clamp naval ports strictly to coastal water/landline so zero harbors float or drown
+		if bool(spec["coastal"]):
+			pos.y = clampf(pos.y, 0.22, 0.55)
+		if bool(spec["steppe"]):
+			_steppe_zones.append(pos)
 		_settlement_positions[sid] = pos
 
 		var node := Node3D.new()
@@ -517,15 +583,13 @@ func _build_settlements_3d() -> void:
 		node.rotation = Vector3.ZERO
 		holder.add_child(node)
 
-		var is_cap: bool = bool(s.get("isCapital", false))
-		var pol_col: Color = Vault.get_polity_color(str(s.get("polityId", "")))
-		var foot_rad: float = 3.2 if sid == "blackthorne_keep" else (1.5 if is_cap else 0.95)
-		var min_slope_y: float = _sample_footprint_min_y(u, v, foot_rad)
+		var foot_rad: float = 5.4 if sid == "blackthorne_keep" else float(spec["foot"])
+		_settlement_footprints.append({ "pos": pos, "rad": foot_rad })
+		var min_slope_y: float = _sample_footprint_min_y(u, v, minf(2.2, foot_rad * 0.55))
 		var slope_drop: float = maxf(0.0, pos.y - min_slope_y)
 		var custom_glb: Node3D = null
 
 		if sid == "blackthorne_keep":
-			# Sculpted tiered granite crag + masonry buttress foundation embedding Blackthorne Keep cleanly into the cliffside
 			var bk_depth: float = maxf(5.4, slope_drop + 3.0)
 			node.add_child(_make_crag_foundation(2.55, 4.10, bk_depth, 0.22))
 			for bx_ang: int in range(6):
@@ -542,8 +606,8 @@ func _build_settlements_3d() -> void:
 			node.add_child(_make_woodsmoke_plume(Vector3(0.35, 1.65, -0.25)))
 			var fire := OmniLight3D.new()
 			fire.light_color = Color(1.0, 0.64, 0.28)
-			fire.light_energy = 2.4
-			fire.omni_range = 8.5
+			fire.light_energy = 2.6
+			fire.omni_range = 9.0
 			fire.position = Vector3(0.4, 2.2, 0.9)
 			node.add_child(fire)
 			_beacon_lights.append(fire)
@@ -564,21 +628,29 @@ func _build_settlements_3d() -> void:
 		elif sid == "widows_notch":
 			node.add_child(_make_crag_foundation(1.18, 1.34, maxf(5.2, slope_drop + 3.8), 0.18))
 			custom_glb = _instantiate_glb_normalized("widows-notch", 2.5, 0.44)
-		elif is_cap:
-			custom_glb = _make_stylized_keep(pol_col, true, slope_drop)
-			var glow := OmniLight3D.new()
-			glow.light_color = Color(1.0, 0.78, 0.46)
-			glow.light_energy = 1.6
-			glow.omni_range = 6.5
-			glow.position = Vector3(0.0, 1.8, 0.0)
-			node.add_child(glow)
 		else:
-			# Sink hilltop watchtowers cleanly into slope center so retaining masonry plunges deep with zero underside gaps
-			node.position.y -= minf(0.32, slope_drop * 0.22 + 0.12)
-			custom_glb = _make_stylized_keep(pol_col, false, slope_drop)
+			if not bool(spec["coastal"]):
+				node.position.y -= minf(0.24, slope_drop * 0.18 + 0.08)
+			custom_glb = _get_biome_settlement_prefab(str(spec["prefab"]), float(spec["span"]), 0.16)
+			if custom_glb == null:
+				custom_glb = _make_stylized_keep(pol_col, is_cap, slope_drop)
+			if is_cap:
+				var glow := OmniLight3D.new()
+				glow.light_color = Color(1.0, 0.78, 0.46)
+				glow.light_energy = 1.6
+				glow.omni_range = 6.5
+				glow.position = Vector3(0.0, 1.8, 0.0)
+				node.add_child(glow)
 
 		if custom_glb != null:
 			node.add_child(custom_glb)
+
+	# Clean up cached unparented prototype nodes so zero orphan nodes remain!
+	for k: String in _biome_prefab_cache.keys():
+		var pn: Node3D = _biome_prefab_cache[k] as Node3D
+		if is_instance_valid(pn):
+			pn.free()
+	_biome_prefab_cache.clear()
 
 func _build_roads_3d() -> void:
 	# 55% narrower weathered dirt/parchment dashed trails recessed gently along terrain contours (max opacity 0.65, zero glow)
@@ -599,12 +671,19 @@ func _build_roads_3d() -> void:
 		var pts: Array[Vector3] = []
 		var dists: Array[float] = []
 		var accum: float = 0.0
+		# Smooth quadratic Bezier / Catmull-Rom curve offset eliminating sharp 90-degree zigzag road corners
+		var dir_ab: Vector3 = (pb - pa)
+		dir_ab.y = 0.0
+		var perp: Vector3 = Vector3(-dir_ab.z, 0.0, dir_ab.x).normalized() if dir_ab.length_squared() > 0.01 else Vector3.RIGHT
+		var curve_sign: float = 1.0 if ((a_id.hash() + b_id.hash()) % 2 == 0) else -1.0
+		var mid_ctrl: Vector3 = pa.lerp(pb, 0.5) + perp * (dist * 0.085 * curve_sign)
 		for i: int in range(steps + 1):
 			var t: float = float(i) / float(steps)
-			var p: Vector3 = pa.lerp(pb, t)
+			var omt: float = 1.0 - t
+			var p: Vector3 = pa * (omt * omt) + mid_ctrl * (2.0 * omt * t) + pb * (t * t)
 			var u: float = clampf(p.x / WORLD_W + 0.5, 0.0, 1.0)
 			var v: float = clampf(p.z / WORLD_H + 0.5, 0.0, 1.0)
-			p.y = maxf(0.16, _sample_surface_y(u, v)) + 0.018
+			p.y = maxf(0.16, _sample_surface_y(u, v)) + 0.022
 			if i > 0:
 				accum += pts[i - 1].distance_to(p)
 			pts.append(p)
@@ -728,7 +807,7 @@ func _build_alpine_waterfalls() -> void:
 					next_x = tx
 					next_z = tz
 					next_y = ty
-			if best_score < -100.0 or next_y <= 0.22:
+			if best_score < -100.0 or next_y <= 0.45:
 				break
 			var step_drop: float = cur_y - next_y
 			if step_drop < 0.09:
@@ -883,6 +962,11 @@ func _load_organic_pine_lod_mesh() -> Mesh:
 				var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
 				bm.cull_mode = BaseMaterial3D.CULL_DISABLED
 				bm.roughness = maxf(0.84, bm.roughness)
+				bm.backlight_enabled = true
+				bm.backlight = Color(0.18, 0.26, 0.14)
+				if bm.albedo_texture != null:
+					bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+					bm.alpha_scissor_threshold = 0.38
 				found_mesh.surface_set_material(s_i, bm)
 	return found_mesh
 
@@ -933,7 +1017,9 @@ func _build_instanced_forests() -> void:
 	var max_trees: int = 10500 if use_glb_pine else 14000
 	var attempts: int = 0
 
-	while transforms.size() < max_trees and attempts < 62000:
+	var rw_img: int = river_img.get_width()
+	var rh_img: int = river_img.get_height()
+	while transforms.size() < max_trees and attempts < 68000:
 		attempts += 1
 		var u := rng.randf_range(0.04, 0.96)
 		var v := rng.randf_range(0.05, 0.95)
@@ -944,16 +1030,43 @@ func _build_instanced_forests() -> void:
 			continue
 		var elev := (hm.r * 255.0 * 256.0 + hm.g * 255.0) / 65535.0
 		var elev_land := (elev - 0.25) / 0.75
-		if elev_land < 0.03 or elev_land > 0.44 or hm.b < 0.36:
+		# Strict alpine/temperate moisture gate (zero northern spruces in arid steppe/desert zones!)
+		if elev_land < 0.035 or elev_land > 0.44 or hm.b < 0.43:
 			continue
-		var rv := river_img.get_pixel(px, py)
-		if rv.r > 0.16:
+		# 3x3 river/coast buffer so ZERO trees spawn inside rivers or right on wet banks
+		var near_water: bool = false
+		for oy: int in [-2, 0, 2]:
+			for ox: int in [-2, 0, 2]:
+				var rx: int = clampi(px + ox, 0, rw_img - 1)
+				var ry: int = clampi(py + oy, 0, rh_img - 1)
+				var rv_n: Color = river_img.get_pixel(rx, ry)
+				if rv_n.r > 0.11 or rv_n.b > 0.35:
+					near_water = true
+					break
+			if near_water:
+				break
+		if near_water:
 			continue
 		var pos := uv_to_world(u, v)
-		# Keep immediate Blackthorne Keep plaza clear
-		if _settlement_positions.has("blackthorne_keep") and pos.distance_to(_settlement_positions["blackthorne_keep"]) < 3.6:
+		# Exclude arid steppe zones around Kara-Kuduk & desert citadels
+		var in_steppe: bool = false
+		for sz_p: Vector3 in _steppe_zones:
+			if pos.distance_squared_to(sz_p) < 81.0:
+				in_steppe = true
+				break
+		if in_steppe:
 			continue
-		var sc := rng.randf_range(1.15, 2.35) if use_glb_pine else rng.randf_range(0.70, 1.48)
+		# Strict tree exclusion radius around ALL 120 settlements (zero pines inside Tiravel/Thornhall walls!)
+		var in_settlement: bool = false
+		for fp: Dictionary in _settlement_footprints:
+			var fp_pos: Vector3 = fp["pos"] as Vector3
+			var fp_r: float = float(fp["rad"])
+			if pos.distance_squared_to(fp_pos) < fp_r * fp_r:
+				in_settlement = true
+				break
+		if in_settlement:
+			continue
+		var sc := rng.randf_range(1.25, 2.55) if use_glb_pine else rng.randf_range(0.70, 1.48)
 		var rot := rng.randf_range(0.0, TAU)
 		var xf := Transform3D(Basis(Vector3.UP, rot).scaled(Vector3.ONE * sc), pos - Vector3(0.0, 0.12, 0.0))
 		transforms.append(xf)
@@ -1063,56 +1176,61 @@ func _build_soaring_ravens() -> void:
 	add_child(_raven_mmi)
 
 func _build_alpine_valley_mist() -> void:
-	# Soft drifting low-altitude alpine mist clouds framing Blackthorne's waterfalls & passes
+	# Wide, ultra-low-alpha valley-banded mist ribbons with proximity fade (zero floating circular dot blotches!)
 	var bk_pos: Vector3 = _settlement_positions.get("blackthorne_keep", Vector3.ZERO)
 	var gp := GPUParticles3D.new()
 	gp.name = "AlpineValleyMist3D"
-	gp.position = bk_pos + Vector3(0.0, 0.4, 2.5)
-	gp.amount = 32
-	gp.lifetime = 12.0
+	gp.position = bk_pos + Vector3(0.0, -0.8, 3.2)
+	gp.amount = 18
+	gp.lifetime = 14.0
 	var pmat := ParticleProcessMaterial.new()
 	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	pmat.emission_box_extents = Vector3(16.0, 1.4, 14.0)
-	pmat.direction = Vector3(1.0, 0.04, 0.25)
-	pmat.spread = 22.0
-	pmat.initial_velocity_min = 0.25
-	pmat.initial_velocity_max = 0.55
+	pmat.emission_box_extents = Vector3(14.0, 0.45, 11.0)
+	pmat.direction = Vector3(1.0, 0.01, 0.20)
+	pmat.spread = 14.0
+	pmat.initial_velocity_min = 0.18
+	pmat.initial_velocity_max = 0.38
 	pmat.gravity = Vector3.ZERO
-	pmat.scale_min = 2.8
-	pmat.scale_max = 5.4
+	pmat.scale_min = 1.6
+	pmat.scale_max = 2.8
 	var cgrad := Gradient.new()
-	cgrad.offsets = PackedFloat32Array([0.0, 0.28, 0.72, 1.0])
-	cgrad.colors = PackedColorArray([Color(0.84, 0.89, 0.95, 0.0), Color(0.84, 0.89, 0.95, 0.14), Color(0.84, 0.89, 0.95, 0.12), Color(0.84, 0.89, 0.95, 0.0)])
+	cgrad.offsets = PackedFloat32Array([0.0, 0.30, 0.70, 1.0])
+	cgrad.colors = PackedColorArray([Color(0.84, 0.89, 0.95, 0.0), Color(0.84, 0.89, 0.95, 0.09), Color(0.84, 0.89, 0.95, 0.07), Color(0.84, 0.89, 0.95, 0.0)])
 	var cramp := GradientTexture1D.new()
 	cramp.gradient = cgrad
 	pmat.color_ramp = cramp
 	gp.process_material = pmat
 
 	var q := QuadMesh.new()
-	q.size = Vector2(2.6, 1.3)
+	q.size = Vector2(4.4, 1.1)
 	var fgrad := Gradient.new()
-	fgrad.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
-	fgrad.colors = PackedColorArray([Color(1, 1, 1, 0.9), Color(0.92, 0.95, 1, 0.35), Color(1, 1, 1, 0.0)])
+	fgrad.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	fgrad.colors = PackedColorArray([Color(1, 1, 1, 0.72), Color(0.92, 0.95, 1, 0.22), Color(1, 1, 1, 0.0)])
 	var ftex := GradientTexture2D.new()
 	ftex.gradient = fgrad
 	ftex.fill = GradientTexture2D.FILL_RADIAL
 	ftex.fill_from = Vector2(0.5, 0.5)
 	ftex.fill_to = Vector2(0.5, 0.0)
 	ftex.width = 32
-	ftex.height = 32
+	ftex.height = 16
 	var qmat := StandardMaterial3D.new()
 	qmat.albedo_texture = ftex
 	qmat.vertex_color_use_as_albedo = true
 	qmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	qmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	qmat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
 	qmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	qmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	qmat.proximity_fade_enabled = true
+	qmat.proximity_fade_distance = 3.5
+	qmat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	qmat.distance_fade_min_distance = 10.0
+	qmat.distance_fade_max_distance = 18.0
 	q.material = qmat
 	gp.draw_pass_1 = q
 	add_child(gp)
 
 func _build_frontier_raiders() -> void:
-	# Visible rival frontier raiding columns patrolling near Greybridge & Frostgate (click to intercept into 3D Battle!)
+	# Tabletop brass-and-crimson heraldic raider standards matched to settlement war-table scale!
 	var patrols: Array = [
 		["greybridge", "frostgate", "Northern Border Raiders", 0.25],
 		["widows_notch", "greybridge", "Valedorn Outriders", 0.65]
@@ -1125,14 +1243,10 @@ func _build_frontier_raiders() -> void:
 			continue
 		var rnode := Node3D.new()
 		rnode.name = "RaiderColumn_" + sid_a
-		var rig := WeaponSocketRig.new()
-		rig.scale = Vector3.ONE * 0.84
-		rnode.add_child(rig)
-		if rig.setup_character("res://assets/models/characters/char_hostile_vanguard.glb"):
-			rig.apply_armor_palette(Color(0.42, 0.13, 0.13), 0.65, 0.40)
-			rig.apply_character_regalia(&"hostile")
-			rig.equip_weapon(WeaponData.make_preset("wpn_black_banner_halberd"))
-			rig.equip_weapon(WeaponData.make_preset("wpn_war_standard"))
+		var piece: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/settlements/tabletop_war_banner.glb")
+		if piece != null:
+			piece.scale = Vector3.ONE * 0.72
+			rnode.add_child(piece)
 		add_child(rnode)
 		_raider_nodes.append({
 			"node": rnode,
@@ -1144,33 +1258,13 @@ func _build_frontier_raiders() -> void:
 		})
 
 func _build_player_army() -> void:
+	# Tabletop brass-and-enamel heraldic Black Banner war-table piece proportional to Blackthorne Keep (CK3/Total War scale)
 	army_node = Node3D.new()
 	army_node.name = "BlackBannerArmy3D"
-
-	# Rigged Grand Duke Eldar Garamov leading the Black Banner retinue on the 3D Continent Map
-	var eldar_rig := WeaponSocketRig.new()
-	eldar_rig.name = "EldarCampaignRig"
-	eldar_rig.scale = Vector3.ONE * 0.92
-	army_node.add_child(eldar_rig)
-	if eldar_rig.setup_character("res://assets/models/characters/char_eldar_garamov.glb"):
-		eldar_rig.apply_armor_palette(Color(0.16, 0.18, 0.21), 0.82, 0.30)
-		eldar_rig.apply_character_regalia(&"eldar")
-		eldar_rig.set_stance_mode(&"sovereign_ready")
-		eldar_rig.equip_weapon(WeaponData.make_preset("wpn_garamov_longsword"))
-		eldar_rig.equip_weapon(WeaponData.make_preset("wpn_war_standard"))
-
-	for dx: float in [-0.85, 0.85]:
-		var guard := WeaponSocketRig.new()
-		guard.scale = Vector3.ONE * 0.78
-		guard.position = Vector3(dx, 0.0, 0.55)
-		army_node.add_child(guard)
-		if guard.setup_character("res://assets/models/characters/char_black_banner_infantry.glb"):
-			guard.apply_armor_palette(Color(0.22, 0.24, 0.28), 0.72, 0.38)
-			guard.apply_character_regalia(&"black_banner")
-			guard.set_stance_mode(&"halberd_guard")
-			guard.equip_weapon(WeaponData.make_preset("wpn_black_banner_halberd"))
-			guard.equip_weapon(WeaponData.make_preset("wpn_kite_shield"))
-
+	var main_piece: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/settlements/tabletop_war_banner.glb")
+	if main_piece != null:
+		main_piece.scale = Vector3.ONE * 0.92
+		army_node.add_child(main_piece)
 	add_child(army_node)
 
 func _setup_camera_and_snow() -> void:
@@ -1443,9 +1537,9 @@ func _process(delta: float) -> void:
 	if camera != null and camera.attributes is CameraAttributesPractical:
 		(camera.attributes as CameraAttributesPractical).dof_blur_far_enabled = title_orbit_mode
 	if title_orbit_mode:
-		target_cam_yaw += delta * 0.05
-		target_cam_dist = 12.6
-		cam_pitch = -0.34
+		target_cam_yaw += delta * 0.045
+		target_cam_dist = 14.2
+		cam_pitch = -0.30
 	else:
 		var move := Vector3.ZERO
 		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
@@ -1553,6 +1647,11 @@ func _update_march_path_visual(from_p: Vector3, to_p: Vector3) -> void:
 		_march_line_mesh.surface_add_vertex(p1 + side)
 	_march_line_mesh.surface_end()
 
+var _inspector_occluder_rect: Rect2 = Rect2()
+
+func set_inspector_occluder_rect(r: Rect2) -> void:
+	_inspector_occluder_rect = r
+
 func _update_screen_labels() -> void:
 	if labels_layer == null:
 		return
@@ -1573,6 +1672,9 @@ func _update_screen_labels() -> void:
 		var sz := pill.size
 		var rect := Rect2(sp.x - sz.x * 0.5, sp.y - sz.y - 6.0, sz.x, sz.y)
 		if rect.position.x < 10.0 or rect.position.y < 60.0 or rect.end.x > vp.x - 10.0 or rect.end.y > vp.y - 50.0:
+			pill.visible = false
+			continue
+		if _inspector_occluder_rect.size.x > 10.0 and _inspector_occluder_rect.grow(8.0).intersects(rect):
 			pill.visible = false
 			continue
 		var overlap := false

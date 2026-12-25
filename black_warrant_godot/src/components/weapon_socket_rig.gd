@@ -73,7 +73,7 @@ static func load_glb_instance(res_path: String) -> Node3D:
 		generated.free()
 	return null
 
-func setup_character(glb_path: String) -> bool:
+func setup_character(glb_path: String, require_skeleton: bool = true) -> bool:
 	character_glb_path = glb_path
 	for child: Node in get_children():
 		child.queue_free()
@@ -89,8 +89,10 @@ func setup_character(glb_path: String) -> bool:
 
 	_collect_rig_nodes(char_root)
 	if skeleton == null:
-		DebugLog.error("WeaponSocketRig", "No Skeleton3D found inside %s" % glb_path)
-		return false
+		if require_skeleton and not glb_path.contains("_engineer") and not glb_path.contains("_chancellor"):
+			DebugLog.error("WeaponSocketRig", "No Skeleton3D found inside %s" % glb_path)
+			return false
+		return true
 
 	skeleton.unique_name_in_owner = true
 	_cache_bone_rests()
@@ -204,18 +206,15 @@ func apply_character_regalia(archetype: StringName) -> void:
 	match archetype:
 		&"eldar":
 			_add_flowing_cape(chest_att, Color(0.07, 0.075, 0.09), Color(0.42, 0.09, 0.10), 1.30, 0.62)
-		&"aliya":
-			_add_flowing_cape(chest_att, Color(0.24, 0.08, 0.12), Color(0.14, 0.06, 0.08), 1.24, 0.56)
 		&"cedric":
 			_add_flowing_cape(chest_att, Color(0.10, 0.105, 0.12), Color(0.36, 0.09, 0.10), 1.22, 0.58)
-		&"korvin":
-			_add_flowing_cape(chest_att, Color(0.18, 0.16, 0.14), Color(0.26, 0.20, 0.14), 1.12, 0.50)
-		&"alistair":
-			_add_flowing_cape(chest_att, Color(0.20, 0.13, 0.09), Color(0.38, 0.24, 0.12), 1.20, 0.56)
 		&"black_banner":
 			_add_flowing_cape(chest_att, Color(0.10, 0.11, 0.13), Color(0.38, 0.10, 0.10), 1.10, 0.52)
 		&"hostile":
 			_add_flowing_cape(chest_att, Color(0.34, 0.09, 0.09), Color(0.14, 0.06, 0.06), 1.10, 0.52)
+		_:
+			# Civilian/noble courtiers (Aliya, Korvin, Alistair) wear their authentic sculpted medieval garments cleanly
+			pass
 
 func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col: Color, length: float, width: float) -> void:
 	# Tapered trapezoidal medieval cloak (narrow at shoulder clasps, gracefully flared at hem!)

@@ -29,7 +29,7 @@ static func make_preset(id: String) -> WeaponData:
 			w.mesh_path = "res://assets/models/weapons/wpn_garamov_longsword.glb"
 			w.socket_bone = &"weapon_socket_r"
 			w.grip_offset_pos = Vector3(0.0, 0.0, 0.0)
-			w.grip_offset_rot_deg = Vector3(112.0, 0.0, -16.0)
+			w.grip_offset_rot_deg = Vector3(-62.0, 0.0, -14.0)
 			w.base_damage = 34.0
 			w.reach_meters = 1.75
 			w.block_mitigation = 0.65

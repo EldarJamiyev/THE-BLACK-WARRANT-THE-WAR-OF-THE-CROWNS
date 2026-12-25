@@ -5,6 +5,10 @@ extends RefCounted
 const CFG_PATH: String = "user://settings.cfg"
 
 static var vsync_enabled: bool = true
+static var display_mode: int = 1 # 0=Windowed, 1=Borderless Fullscreen, 2=Exclusive Fullscreen
+static var resolution_preset: int = 0 # 0=Native, 1=1920x1080, 2=1600x900, 3=1366x768
+static var fog_quality: int = 1 # 0=Low, 1=Medium, 2=High
+static var camera_sensitivity: float = 1.0
 static var fps_cap: int = 120
 static var resolution_scale: float = 1.0
 static var shadow_quality: int = 2
@@ -16,10 +20,20 @@ static var camera_shake_scale: float = 0.85
 static var subtitles_enabled: bool = true
 static var toggle_crouch: bool = true
 
+static func _is_automated_cli() -> bool:
+	if DisplayServer.get_name() == "headless":
+		return true
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	return args.has("--smoke-test") or args.has("--capture-qa")
+
 static func load_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(CFG_PATH) == OK:
 		vsync_enabled = bool(cfg.get_value("video", "vsync", true))
+		display_mode = clampi(int(cfg.get_value("video", "display_mode", 1)), 0, 2)
+		resolution_preset = clampi(int(cfg.get_value("video", "resolution_preset", 0)), 0, 3)
+		fog_quality = clampi(int(cfg.get_value("video", "fog_quality", 1)), 0, 2)
+		camera_sensitivity = clampf(float(cfg.get_value("access", "camera_sensitivity", 1.0)), 0.5, 2.0)
 		fps_cap = int(cfg.get_value("video", "fps_cap", 120))
 		resolution_scale = clampf(float(cfg.get_value("video", "resolution_scale", 1.0)), 0.5, 1.0)
 		shadow_quality = clampi(int(cfg.get_value("video", "shadow_quality", 2)), 0, 2)
@@ -35,6 +49,10 @@ static func load_settings() -> void:
 static func save_settings() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("video", "vsync", vsync_enabled)
+	cfg.set_value("video", "display_mode", display_mode)
+	cfg.set_value("video", "resolution_preset", resolution_preset)
+	cfg.set_value("video", "fog_quality", fog_quality)
+	cfg.set_value("access", "camera_sensitivity", camera_sensitivity)
 	cfg.set_value("video", "fps_cap", fps_cap)
 	cfg.set_value("video", "resolution_scale", resolution_scale)
 	cfg.set_value("video", "shadow_quality", shadow_quality)
@@ -51,6 +69,16 @@ static func apply_settings() -> void:
 	DisplayServer.window_set_vsync_mode(
 		DisplayServer.VSYNC_ENABLED if vsync_enabled else DisplayServer.VSYNC_DISABLED
 	)
+	if not _is_automated_cli():
+		match display_mode:
+			0:
+				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+				var sizes: Array[Vector2i] = [Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(1600, 900), Vector2i(1366, 768)]
+				DisplayServer.window_set_size(sizes[clampi(resolution_preset, 0, sizes.size() - 1)])
+			1:
+				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+			2:
+				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 	Engine.max_fps = fps_cap
 	_set_bus_linear("Master", master_vol)
 	_set_bus_linear("Music", music_vol)

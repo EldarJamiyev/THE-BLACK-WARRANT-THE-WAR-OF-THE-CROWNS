@@ -102,7 +102,7 @@ func _build_ui() -> void:
 	_btn_continue.text = "Continue Sealed Chronicle" if CampaignState.has_save() else "Continue Sealed Chronicle (No Save Yet)"
 	_btn_continue.custom_minimum_size = Vector2(360, 44)
 	_btn_continue.disabled = not CampaignState.has_save()
-	_btn_continue.add_theme_color_override("font_disabled_color", Color(0.76, 0.70, 0.60, 0.85))
+	_btn_continue.add_theme_color_override("font_disabled_color", Color(0.86, 0.80, 0.70, 0.94))
 	_btn_continue.pressed.connect(func() -> void: continue_campaign_requested.emit())
 	vb.add_child(_btn_continue)
 
@@ -126,5 +126,5 @@ func _build_ui() -> void:
 	foot.offset_top = -36
 	foot.offset_bottom = -12
 	foot.offset_right = 640
-	UITokens.style_mono_label(foot, 12, UITokens.IVORY_MUTED)
+	UITokens.style_mono_label(foot, 12, Color("#E2D6BE"))
 	add_child(foot)

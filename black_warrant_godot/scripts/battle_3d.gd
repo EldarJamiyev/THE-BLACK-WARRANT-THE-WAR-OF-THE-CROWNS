@@ -42,6 +42,12 @@ var _bridge_z_min: float = -8.6
 var _bridge_z_max: float = 8.6
 var _bridge_half_width: float = 2.35
 var _bridge_deck_min_y: float = 0.05
+var _arena_bodies: Array[StaticBody3D] = []
+
+func _set_arena_collision_enabled(enabled: bool) -> void:
+	for b: StaticBody3D in _arena_bodies:
+		if is_instance_valid(b):
+			b.collision_layer = 1 if enabled else 0
 
 func _ready() -> void:
 	visible = false
@@ -107,9 +113,15 @@ func _load_glb_normalized(mid: String, target_span: float, sink_y: float = 0.15)
 		n3.position = Vector3(-center.x * sc, -aabb.position.y * sc - sink_y, -center.z * sc)
 	return wrapper
 
+func _river_center_z(wx: float) -> float:
+	# Natural S-curved mountain gorge river passing cleanly beneath Greybridge Crossing at x = 0
+	var bend: float = sin(wx * 0.042) * 3.6 + sin(wx * 0.088) * 1.25
+	var center_straight: float = smoothstep(5.0, 16.0, absf(wx))
+	return bend * center_straight
+
 func _gorge_height(x: float, z: float) -> float:
 	# Winding river channel center curves smoothly across X
-	var river_center_z: float = sin(x * 0.045) * 2.2
+	var river_center_z: float = _river_center_z(x)
 	var dist_river: float = absf(z - river_center_z)
 	# Bridge corridor kept level near x in [-6, 6] so warriors traverse smoothly onto the stone arch
 	var bridge_flat: float = 1.0 - smoothstep(3.0, 9.5, absf(x))
@@ -145,7 +157,7 @@ func _build_sculpted_gorge_terrain() -> void:
 			verts[idx] = Vector3(wx, wy, wz)
 			uvs[idx] = Vector2(wx * 0.12, wz * 0.12)
 
-			var river_c: float = sin(wx * 0.045) * 2.2
+			var river_c: float = _river_center_z(wx)
 			var dr: float = absf(wz - river_c)
 			var road_mask: float = (1.0 - smoothstep(1.8, 3.8, absf(wx))) * smoothstep(5.5, 8.5, dr)
 			var c_grass := Color(0.24, 0.30, 0.21)
@@ -223,6 +235,12 @@ func _load_organic_pine_lod_mesh() -> Mesh:
 				var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
 				bm.cull_mode = BaseMaterial3D.CULL_DISABLED
 				bm.roughness = maxf(0.84, bm.roughness)
+				# Warm northern foliage backlight translucency so shaded spruce crowns never turn pitch black!
+				bm.backlight_enabled = true
+				bm.backlight = Color(0.20, 0.28, 0.15)
+				if bm.albedo_texture != null:
+					bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+					bm.alpha_scissor_threshold = 0.38
 				found_mesh.surface_set_material(s_i, bm)
 	return found_mesh
 
@@ -275,13 +293,13 @@ func _build_battle_forest_and_boulders() -> void:
 			break
 		var px: float = rng.randf_range(-78.0, 78.0)
 		var pz: float = rng.randf_range(-68.0, 68.0)
-		var river_c: float = sin(px * 0.045) * 2.2
-		if absf(pz - river_c) < 11.5:
+		var river_c: float = _river_center_z(px)
+		if absf(pz - river_c) < 12.2:
 			continue
 		if absf(px) < 14.5 and absf(pz) < 18.0:
 			continue
 		var py: float = _gorge_height(px, pz)
-		var sc: float = rng.randf_range(5.4, 9.6) if use_glb_pine else rng.randf_range(0.75, 1.45)
+		var sc: float = rng.randf_range(6.4, 11.2) if use_glb_pine else rng.randf_range(0.75, 1.45)
 		xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * sc), Vector3(px, py - 0.20, pz)))
 
 	var mm := MultiMesh.new()
@@ -312,7 +330,7 @@ func _build_battle_forest_and_boulders() -> void:
 		if absf(bx) < 6.2:
 			continue
 		var side_s: float = -1.0 if (rng.randf() < 0.5) else 1.0
-		var river_c: float = sin(bx * 0.045) * 2.2
+		var river_c: float = _river_center_z(bx)
 		var bz: float = river_c + side_s * rng.randf_range(5.4, 9.6)
 		var by: float = _gorge_height(bx, bz)
 		var bsc := Vector3(rng.randf_range(0.7, 1.8), rng.randf_range(0.45, 1.1), rng.randf_range(0.7, 1.6))
@@ -330,41 +348,70 @@ func _build_battle_forest_and_boulders() -> void:
 	bmmi.material_override = rmat
 	add_child(bmmi)
 
-	# MultiMesh of 1,200 slender dark highland sedge & heather grass tufts carpeting both battle banks (1 draw call!)
+	# MultiMesh of 1,400 alpha-tested crossed sedge grass tuft cards (zero solid jagged triangles!)
+	var gw: int = 64
+	var gh: int = 64
+	var gimg: Image = Image.create(gw, gh, false, Image.FORMAT_RGBA8)
+	gimg.fill(Color(0.0, 0.0, 0.0, 0.0))
+	var grng := RandomNumberGenerator.new()
+	grng.seed = 88421
+	for b_i: int in range(15):
+		var bx0: float = grng.randf_range(10.0, 54.0)
+		var lean: float = grng.randf_range(-16.0, 16.0)
+		var bh: float = grng.randf_range(34.0, 58.0)
+		var bw: float = grng.randf_range(2.2, 3.6)
+		var shade: float = grng.randf_range(0.78, 1.15)
+		for py_i: int in range(int(bh)):
+			var frac: float = float(py_i) / maxf(1.0, bh)
+			var cy: int = gh - 1 - py_i
+			var cx: float = bx0 + lean * (frac * frac)
+			var hw: float = maxf(0.5, bw * (1.0 - frac * 0.88))
+			var col_b := Color(0.16 * shade, 0.24 * shade, 0.11 * shade, 1.0).lerp(Color(0.32 * shade, 0.36 * shade, 0.18 * shade, 1.0), frac)
+			for px_i: int in range(maxi(0, int(cx - hw)), mini(gw - 1, int(cx + hw) + 1)):
+				gimg.set_pixel(px_i, cy, col_b)
+	var gtex := ImageTexture.create_from_image(gimg)
+
 	var g_st := SurfaceTool.new()
 	g_st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var g_bot := Color(0.09, 0.13, 0.07)
-	var g_top := Color(0.16, 0.22, 0.11)
-	for blade: int in range(6):
-		var ang: float = float(blade) * TAU / 6.0
-		var bx: float = cos(ang) * 0.09
-		var bz: float = sin(ang) * 0.09
-		var px: float = -sin(ang) * 0.035
-		var pz: float = cos(ang) * 0.035
-		g_st.set_color(g_bot); g_st.set_normal(Vector3.UP); g_st.add_vertex(Vector3(bx - px, 0.0, bz - pz))
-		g_st.set_color(g_bot); g_st.set_normal(Vector3.UP); g_st.add_vertex(Vector3(bx + px, 0.0, bz + pz))
-		g_st.set_color(g_top); g_st.set_normal(Vector3.UP); g_st.add_vertex(Vector3(bx * 1.9, 0.26, bz * 1.9))
+	for card_i: int in range(3):
+		var ang: float = float(card_i) * PI / 3.0
+		var dx_c: float = cos(ang) * 0.34
+		var dz_c: float = sin(ang) * 0.34
+		var p0 := Vector3(-dx_c, 0.0, -dz_c)
+		var p1 := Vector3(dx_c, 0.0, dz_c)
+		var p2 := Vector3(dx_c, 0.42, dz_c)
+		var p3 := Vector3(-dx_c, 0.42, -dz_c)
+		g_st.set_normal(Vector3.UP); g_st.set_uv(Vector2(0, 1)); g_st.add_vertex(p0)
+		g_st.set_normal(Vector3.UP); g_st.set_uv(Vector2(1, 1)); g_st.add_vertex(p1)
+		g_st.set_normal(Vector3.UP); g_st.set_uv(Vector2(1, 0)); g_st.add_vertex(p2)
+		g_st.set_normal(Vector3.UP); g_st.set_uv(Vector2(0, 1)); g_st.add_vertex(p0)
+		g_st.set_normal(Vector3.UP); g_st.set_uv(Vector2(1, 0)); g_st.add_vertex(p2)
+		g_st.set_normal(Vector3.UP); g_st.set_uv(Vector2(0, 0)); g_st.add_vertex(p3)
 	var grass_mesh: ArrayMesh = g_st.commit()
 	var gmat := StandardMaterial3D.new()
-	gmat.vertex_color_use_as_albedo = true
-	gmat.roughness = 0.98
+	gmat.albedo_texture = gtex
+	gmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	gmat.alpha_scissor_threshold = 0.42
+	gmat.roughness = 0.94
 	gmat.metallic = 0.0
+	gmat.backlight_enabled = true
+	gmat.backlight = Color(0.22, 0.28, 0.14)
 	gmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 	var g_xfs: Array[Transform3D] = []
-	for _g: int in range(2200):
-		if g_xfs.size() >= 1200:
+	for _g: int in range(2600):
+		if g_xfs.size() >= 1400:
 			break
 		var gx: float = rng.randf_range(-46.0, 46.0)
 		var gz: float = rng.randf_range(-38.0, 38.0)
-		var rc: float = sin(gx * 0.045) * 2.2
+		var rc: float = _river_center_z(gx)
 		if absf(gz - rc) < 7.8:
 			continue
-		if absf(gx) < 3.4:
+		if absf(gx) < 3.6:
 			continue
 		var gy: float = _gorge_height(gx, gz)
-		var gsc: float = rng.randf_range(0.65, 1.55)
-		g_xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * gsc), Vector3(gx, gy - 0.04, gz)))
+		var gsc: float = rng.randf_range(0.65, 1.35)
+		g_xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * gsc), Vector3(gx, gy - 0.03, gz)))
 	var gmm := MultiMesh.new()
 	gmm.transform_format = MultiMesh.TRANSFORM_3D
 	gmm.mesh = grass_mesh
@@ -655,6 +702,8 @@ func _build_arena() -> void:
 		rwall.position = Vector3(side_x, 1.5, 0.0)
 		ground_body.add_child(rwall)
 	add_child(ground_body)
+	_arena_bodies.append(ground_body)
+	ground_body.collision_layer = 0
 
 	_build_sculpted_gorge_terrain()
 	_build_battle_forest_and_boulders()
@@ -703,13 +752,33 @@ func _build_arena() -> void:
 		cap.position = pos_r + Vector3(0.0, h_r * 0.34, 0.0)
 		add_child(cap)
 
-	# Animated Rushing Alpine Gorge River with DEPTH_TEXTURE foam & dual scrolling normal maps!
+	# Animated Curved S-Spline Alpine Gorge River with DEPTH_TEXTURE foam & dual scrolling normal maps!
 	var river := MeshInstance3D.new()
-	var rm := PlaneMesh.new()
-	rm.size = Vector2(210.0, 16.5)
-	rm.subdivide_width = 48
-	rm.subdivide_depth = 8
-	river.mesh = rm
+	river.name = "CurvedGorgeRiver3D"
+	var r_st := SurfaceTool.new()
+	r_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var r_segs: int = 72
+	var r_half_w: float = 9.2
+	for i: int in range(r_segs):
+		var u0: float = float(i) / float(r_segs)
+		var u1: float = float(i + 1) / float(r_segs)
+		var x0: float = lerpf(-105.0, 105.0, u0)
+		var x1: float = lerpf(-105.0, 105.0, u1)
+		var zc0: float = _river_center_z(x0)
+		var zc1: float = _river_center_z(x1)
+		var w0: float = r_half_w + sin(x0 * 0.07) * 1.4
+		var w1: float = r_half_w + sin(x1 * 0.07) * 1.4
+		var p00 := Vector3(x0, -0.58, zc0 - w0)
+		var p10 := Vector3(x1, -0.58, zc1 - w1)
+		var p11 := Vector3(x1, -0.58, zc1 + w1)
+		var p01 := Vector3(x0, -0.58, zc0 + w0)
+		r_st.set_normal(Vector3.UP); r_st.set_uv(Vector2(u0, 0.0)); r_st.add_vertex(p00)
+		r_st.set_normal(Vector3.UP); r_st.set_uv(Vector2(u1, 0.0)); r_st.add_vertex(p10)
+		r_st.set_normal(Vector3.UP); r_st.set_uv(Vector2(u1, 1.0)); r_st.add_vertex(p11)
+		r_st.set_normal(Vector3.UP); r_st.set_uv(Vector2(u0, 0.0)); r_st.add_vertex(p00)
+		r_st.set_normal(Vector3.UP); r_st.set_uv(Vector2(u1, 1.0)); r_st.add_vertex(p11)
+		r_st.set_normal(Vector3.UP); r_st.set_uv(Vector2(u0, 1.0)); r_st.add_vertex(p01)
+	river.mesh = r_st.commit()
 	var rshader := ShaderMaterial.new()
 	rshader.shader = load("res://shaders/gorge_river.gdshader")
 	var wn1: Texture2D = Vault.load_pbr_tex("alpine_snow", "normal")
@@ -719,7 +788,6 @@ func _build_arena() -> void:
 		rshader.set_shader_parameter("normal_b", wn2)
 		rshader.set_shader_parameter("use_normal_maps", true)
 	river.material_override = rshader
-	river.position = Vector3(0.0, -0.58, 0.0)
 	add_child(river)
 
 	# Real 8K Blender Greybridge Crossing arch (sunk 0.50m into approach banks — Fix #29)
@@ -747,13 +815,16 @@ func _build_arena() -> void:
 		add_child(bl)
 		_brazier_lights.append(bl)
 
-	# Real 8K Blender Black Pines & Frontier Cairns framing immediate bridge approaches
+	# Real sculpted Nordic Spruces & Frontier Cairns framing immediate bridge approaches
+	var hero_pine: Mesh = _load_organic_pine_lod_mesh()
 	for p: Vector3 in [Vector3(-19, 0, -13), Vector3(19, 0, -14), Vector3(-18, 0, 14), Vector3(18, 0, 14)]:
-		var tree: Node3D = _load_glb_normalized("black-pine", 4.6, 0.15)
-		if tree != null:
-			tree.position = Vector3(p.x, _gorge_height(p.x, p.z), p.z)
-			tree.rotation_degrees.y = fmod(absf(p.x * 19.0 + p.z * 37.0), 360.0)
-			add_child(tree)
+		if hero_pine != null:
+			var tmi := MeshInstance3D.new()
+			tmi.mesh = hero_pine
+			tmi.position = Vector3(p.x, _gorge_height(p.x, p.z) - 0.15, p.z)
+			tmi.scale = Vector3.ONE * 9.5
+			tmi.rotation_degrees.y = fmod(absf(p.x * 19.0 + p.z * 37.0), 360.0)
+			add_child(tmi)
 	for cp2: Vector3 in [Vector3(-11.5, 0, 9.8), Vector3(11.5, 0, -9.8)]:
 		var cairn: Node3D = _load_glb_normalized("frontier-cairn", 1.5, 0.10)
 		if cairn != null:
@@ -792,6 +863,7 @@ func _build_arena() -> void:
 
 func start_battle(enemy_name: String) -> void:
 	enemy_label = enemy_name
+	_set_arena_collision_enabled(true)
 	_clear_units()
 	current_order = "shieldwall"
 	active = true
@@ -959,26 +1031,28 @@ func _collect_bridge_roadway_profile(bridge_node: Node3D) -> void:
 func _build_bridge_collision_and_navmesh(bridge_node: Node3D) -> void:
 	_collect_bridge_roadway_profile(bridge_node)
 
-	# 1. Walkable Bridge Deck Slabs + Solid Stone Parapet Barrier Walls (Layer 1)
+	# 1. Walkable Bridge Deck Slabs + Smooth Approach Ramps (z = -9.8..+9.8) + Solid Parapet Walls (Layer 1)
 	var b_body := StaticBody3D.new()
 	b_body.name = "GreybridgeCollision3D"
 	b_body.collision_layer = 1
-	var segs: int = 12
-	var seg_len: float = (_bridge_z_max - _bridge_z_min) / float(segs)
+	var segs: int = 14
+	var z_start: float = _bridge_z_min - 1.2
+	var z_end: float = _bridge_z_max + 1.2
+	var seg_len: float = (z_end - z_start) / float(segs)
 	for i: int in range(segs):
-		var z0: float = _bridge_z_min + float(i) * seg_len
+		var z0: float = z_start + float(i) * seg_len
 		var z1: float = z0 + seg_len
 		var z_mid: float = (z0 + z1) * 0.5
-		var y0: float = _sample_bridge_deck_y(z0)
-		var y1: float = _sample_bridge_deck_y(z1)
+		var y0: float = 0.0 if absf(z0) > _bridge_z_max else _sample_bridge_deck_y(z0)
+		var y1: float = 0.0 if absf(z1) > _bridge_z_max else _sample_bridge_deck_y(z1)
 		var y_mid: float = (y0 + y1) * 0.5
 		var slope_rad: float = atan2(y1 - y0, seg_len)
-		var slab_len: float = sqrt(seg_len * seg_len + (y1 - y0) * (y1 - y0)) + 0.14
+		var slab_len: float = sqrt(seg_len * seg_len + (y1 - y0) * (y1 - y0)) + 0.18
 		var scol := CollisionShape3D.new()
 		var sbox := BoxShape3D.new()
-		sbox.size = Vector3(_bridge_half_width * 2.15, 0.45, slab_len)
+		sbox.size = Vector3(_bridge_half_width * 2.10, 0.35, slab_len)
 		scol.shape = sbox
-		scol.position = Vector3(0.0, y_mid - 0.225, z_mid)
+		scol.position = Vector3(0.0, y_mid - 0.175, z_mid)
 		scol.rotation.x = -slope_rad
 		b_body.add_child(scol)
 
@@ -986,11 +1060,13 @@ func _build_bridge_collision_and_navmesh(bridge_node: Node3D) -> void:
 	for px_sign: float in [-1.0, 1.0]:
 		var pcol := CollisionShape3D.new()
 		var pbox := BoxShape3D.new()
-		pbox.size = Vector3(0.55, 3.6, (_bridge_z_max - _bridge_z_min) + 1.2)
+		pbox.size = Vector3(0.50, 3.6, (_bridge_z_max - _bridge_z_min) + 0.4)
 		pcol.shape = pbox
-		pcol.position = Vector3(px_sign * (_bridge_half_width + 0.18), 1.6, 0.0)
+		pcol.position = Vector3(px_sign * (_bridge_half_width + 0.25), 1.6, 0.0)
 		b_body.add_child(pcol)
 	add_child(b_body)
+	_arena_bodies.append(b_body)
+	b_body.collision_layer = 0
 
 	# 2. Deterministic Walkable NavigationRegion3D (South Bank + Arched Bridge Deck + North Bank; River EXCLUDED)
 	_nav_region = NavigationRegion3D.new()
@@ -1052,7 +1128,7 @@ func count_underwater_soldiers() -> int:
 		if not is_instance_valid(s) or s.is_dead:
 			continue
 		var p: Vector3 = s.global_position
-		var river_c: float = sin(p.x * 0.045) * 2.2
+		var river_c: float = _river_center_z(p.x)
 		var in_river_band: bool = absf(p.z - river_c) < 6.8
 		if in_river_band and (absf(p.x) > _bridge_half_width + 0.45 or p.y < _bridge_deck_min_y - 0.35):
 			bad += 1
@@ -1086,6 +1162,7 @@ func end_battle_and_hide() -> void:
 	_slow_mo = false
 	active = false
 	visible = false
+	_set_arena_collision_enabled(false)
 	_clear_units()
 
 func focus_socket_qa_camera() -> void:
