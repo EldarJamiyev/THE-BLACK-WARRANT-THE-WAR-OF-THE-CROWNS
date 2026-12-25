@@ -30,7 +30,12 @@ func test_repaired_character_records_match_their_named_subjects() -> void:
 		"ext_1013": "ROLEPLAY GUIDE — ARVEN TALM",
 		"ext_1014": "KERRAN VALE — THE IRON WRIT.",
 		"ext_1015": "ROLEPLAY GUIDE — KERRAN VALE",
-		"ext_1016": "KORVIN VARGA — THE FROST-LEDGER."
+		"ext_1016": "KORVIN VARGA — THE FROST-LEDGER.",
+		"ext_1017": "TOĞRUL GARAMOV — THE BLACK THORN.",
+		"ext_1018": "HALRIC SORNE — FIRST JUSTICIAR.",
+		"ext_1019": "AVELINE DORR — SPEAKER OF THE SEVEN HEARTHS.",
+		"ext_1020": "DORRIK VASK — FIRST MASTER OF THE IRONVEIN GUILDS.",
+		"ext_1021": "BERRIC KEST — CAPTAIN OF THE GREY PENNON COMPANY."
 	}
 	for id_v: Variant in expected.keys():
 		var found: bool = false
