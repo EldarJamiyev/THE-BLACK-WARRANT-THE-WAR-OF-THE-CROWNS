@@ -18,44 +18,19 @@ func _ready() -> void:
 	_spawn_eldar_and_court()
 
 func _build_great_hall() -> void:
-	var stone_mat := StandardMaterial3D.new()
-	stone_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
-	stone_mat.albedo_color = Color(0.38, 0.39, 0.42)
-	stone_mat.uv1_triplanar = true
-	stone_mat.uv1_scale = Vector3(0.32, 0.32, 0.32)
-	stone_mat.roughness = 0.88
-
-	var pillar_mat := StandardMaterial3D.new()
-	pillar_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
-	pillar_mat.albedo_color = Color(0.42, 0.43, 0.46)
-	pillar_mat.uv1_triplanar = true
-	pillar_mat.uv1_scale = Vector3(0.42, 0.42, 0.42)
-	pillar_mat.roughness = 0.82
-
-	var floor_mat := StandardMaterial3D.new()
-	floor_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
-	floor_mat.albedo_color = Color(0.28, 0.30, 0.33)
-	floor_mat.uv1_triplanar = true
-	floor_mat.uv1_scale = Vector3(0.45, 0.45, 0.45)
-	floor_mat.roughness = 0.68
-
-	var oak_mat := StandardMaterial3D.new()
-	oak_mat.albedo_color = Color(0.23, 0.145, 0.085)
-	oak_mat.roughness = 0.66
-
-	var dark_iron_mat := StandardMaterial3D.new()
-	dark_iron_mat.albedo_color = Color(0.11, 0.115, 0.125)
-	dark_iron_mat.metallic = 0.86
-	dark_iron_mat.roughness = 0.36
+	# Genuine CC0 Poly Haven 2K PBR Materials (Albedo + OpenGL Normal + Roughness — Fixes #65, #66, #68)
+	var stone_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.46, 0.47, 0.50), Vector3(0.28, 0.28, 0.28), true, 0.90, 0.02, 1.15)
+	var pillar_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.48, 0.50, 0.54), Vector3(0.36, 0.36, 0.36), true, 0.85, 0.02, 1.05)
+	var floor_mat: StandardMaterial3D = Vault.make_pbr_material("slate_floor", Color(0.44, 0.46, 0.50), Vector3(0.32, 0.32, 0.32), true, 0.72, 0.04, 1.10)
+	var oak_mat: StandardMaterial3D = Vault.make_pbr_material("dark_oak", Color(0.42, 0.32, 0.24), Vector3(0.65, 0.65, 0.65), true, 0.70, 0.02, 0.95)
+	var dark_iron_mat: StandardMaterial3D = Vault.make_pbr_material("forged_steel", Color(0.18, 0.19, 0.21), Vector3(1.2, 1.2, 1.2), true, 0.38, 0.78, 0.90)
 
 	var brass_mat := StandardMaterial3D.new()
 	brass_mat.albedo_color = Color(0.78, 0.61, 0.28)
-	brass_mat.metallic = 0.88
-	brass_mat.roughness = 0.28
+	brass_mat.metallic = 0.86
+	brass_mat.roughness = 0.30
 
-	var crimson_mat := StandardMaterial3D.new()
-	crimson_mat.albedo_color = Color(0.44, 0.11, 0.12)
-	crimson_mat.roughness = 0.86
+	var crimson_mat: StandardMaterial3D = Vault.make_pbr_material("wool_fabric", Color(0.42, 0.10, 0.11), Vector3(2.2, 2.2, 2.2), true, 0.90, 0.02, 0.90)
 
 	# Solid slate flagstone floor + outer Gothic basalt walls + high vaulted stone ceiling
 	_add_static_box("HallFloor", Vector3(0.0, -0.25, 0.0), Vector3(24.0, 0.5, 32.0), floor_mat)
@@ -65,15 +40,21 @@ func _build_great_hall() -> void:
 	_add_static_box("EastWall", Vector3(11.5, 5.5, 0.0), Vector3(1.0, 11.0, 32.0), stone_mat)
 	_add_static_box("VaultCeiling", Vector3(0.0, 10.8, 0.0), Vector3(25.0, 0.6, 33.0), stone_mat)
 
-	# Woven Crimson-and-Gold Royal Carpet Runner down the nave using custom Damascus brocade shader
+	# Woven Crimson-and-Gold Royal Carpet Runner with real Poly Haven fabric normal & roughness maps (Fix #66)
 	var carpet_mat := ShaderMaterial.new()
 	carpet_mat.shader = load("res://shaders/royal_carpet.gdshader")
+	var wnrm: Texture2D = Vault.load_pbr_tex("wool_fabric", "normal")
+	var wrgh: Texture2D = Vault.load_pbr_tex("wool_fabric", "roughness")
+	if wnrm != null and wrgh != null:
+		carpet_mat.set_shader_parameter("fabric_normal", wnrm)
+		carpet_mat.set_shader_parameter("fabric_rough", wrgh)
+		carpet_mat.set_shader_parameter("use_fabric_maps", true)
 	var carpet_mi := MeshInstance3D.new()
-	var cpm := PlaneMesh.new()
-	cpm.size = Vector2(5.4, 22.8)
+	var cpm := BoxMesh.new()
+	cpm.size = Vector3(5.4, 0.025, 22.8)
 	carpet_mi.mesh = cpm
 	carpet_mi.material_override = carpet_mat
-	carpet_mi.position = Vector3(0.0, 0.022, -1.5)
+	carpet_mi.position = Vector3(0.0, 0.015, -1.5)
 	add_child(carpet_mi)
 
 	# 8 Sculpted Gothic Basalt Pillars with Plinths, Capitals, Vaulted Ribbed Arches & Crimson Banners
@@ -160,14 +141,24 @@ func _build_great_hall() -> void:
 			brazier.position = sp
 			brazier.scale = Vector3.ONE * 0.52
 			add_child(brazier)
-		add_child(_make_fire_particles(sp + Vector3(0.0, 1.35, 0.0), 0.28, 36))
+		# Subtle 60%-scaled brazier fire so torches never obscure court space or labels (Fix #37)
+		add_child(_make_fire_particles(sp + Vector3(0.0, 1.32, 0.0), 0.16, 22))
 		var l := OmniLight3D.new()
 		l.light_color = Color(1.0, 0.66, 0.30)
-		l.light_energy = 2.6
+		l.light_energy = 2.4
 		l.omni_range = 14.0
 		l.position = sp + Vector3(0.0, 2.2, 0.0)
 		add_child(l)
 		_sconce_lights.append(l)
+
+	# Low-energy cool Nordic blue corner fill lights contrasting warm hearth firelight (Fix #54)
+	for cf_pos: Vector3 in [Vector3(-8.5, 4.2, -9.5), Vector3(8.5, 4.2, -9.5), Vector3(-8.5, 4.2, 7.5), Vector3(8.5, 4.2, 7.5)]:
+		var cool_fill := OmniLight3D.new()
+		cool_fill.light_color = Color(0.56, 0.72, 0.94)
+		cool_fill.light_energy = 0.38
+		cool_fill.omni_range = 14.0
+		cool_fill.position = cf_pos
+		add_child(cool_fill)
 
 	# Interactive Blackthorne Armory Weapon Rack with real mounted 3D weapons!
 	_build_armory_rack(oak_mat, brass_mat, dark_iron_mat)
@@ -217,10 +208,10 @@ func _build_great_hall() -> void:
 
 func _build_gothic_dawn_windows(frame_mat: Material) -> void:
 	var glass_mat := StandardMaterial3D.new()
-	glass_mat.albedo_color = Color(0.68, 0.80, 0.95)
+	glass_mat.albedo_color = Color(0.62, 0.74, 0.88)
 	glass_mat.emission_enabled = true
-	glass_mat.emission = Color(0.58, 0.74, 0.96) * 1.85
-	glass_mat.roughness = 0.20
+	glass_mat.emission = Color(0.54, 0.70, 0.92) * 1.40
+	glass_mat.roughness = 0.24
 
 	for wz: float in [-6.8, 0.0, 6.8]:
 		# Glowing leaded lancet glass pane recessed in West wall
@@ -343,22 +334,19 @@ func _build_sculpted_war_table(oak_mat: Material, brass_mat: Material, crimson_m
 	scroll.position = Vector3(1.85, 1.18, tz + 0.25)
 	add_child(scroll)
 
-	for cpos: Vector3 in [Vector3(-2.05, 1.28, tz + 0.95), Vector3(1.98, 1.28, tz - 0.92), Vector3(-1.95, 1.28, tz - 0.92)]:
-		var stick := MeshInstance3D.new()
-		var stm := CylinderMesh.new()
-		stm.top_radius = 0.04
-		stm.bottom_radius = 0.09
-		stm.height = 0.32
-		stick.mesh = stm
-		stick.material_override = brass_mat
-		stick.position = cpos
-		add_child(stick)
-		add_child(_make_flame_orb(cpos + Vector3(0.0, 0.24, 0.0), 0.055))
+	# Genuine CC0 Poly Haven Brass Candleholders on War Table corners (Fix #67)
+	for cpos: Vector3 in [Vector3(-2.05, 1.13, tz + 0.95), Vector3(1.98, 1.13, tz - 0.92), Vector3(-1.95, 1.13, tz - 0.92)]:
+		var candle_prop: Node3D = WeaponSocketRig.load_glb_instance("res://assets/models/props/prop_candle/prop_candle.gltf")
+		if candle_prop != null:
+			candle_prop.position = cpos
+			candle_prop.scale = Vector3.ONE * 1.15
+			add_child(candle_prop)
+		add_child(_make_flame_orb(cpos + Vector3(0.0, 0.36, 0.0), 0.042))
 		var cl := OmniLight3D.new()
 		cl.light_color = Color(1.0, 0.74, 0.38)
-		cl.light_energy = 1.1
+		cl.light_energy = 1.05
 		cl.omni_range = 4.5
-		cl.position = cpos + Vector3(0.0, 0.36, 0.0)
+		cl.position = cpos + Vector3(0.0, 0.45, 0.0)
 		add_child(cl)
 		_candle_lights.append(cl)
 
@@ -678,23 +666,33 @@ func _build_vargan_companion() -> void:
 	tail.rotation_degrees = Vector3(72.0, 0.0, 0.0)
 	root.add_child(tail)
 
-	var lbl := Label3D.new()
-	lbl.text = "VARGAN\nHIGHLAND HOUND-WOLF"
-	lbl.font = UITokens.font_display()
-	lbl.font_size = 24
-	lbl.pixel_size = 0.0036
-	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	lbl.modulate = UITokens.BRASS_BRIGHT
-	lbl.outline_modulate = Color(0.06, 0.05, 0.04)
-	lbl.outline_size = 6
-	lbl.position = Vector3(0.0, 1.38, 0.0)
-	root.add_child(lbl)
+	# Removed overlapping Vargan Label3D — projected cleanly via KeepHUD 2D nameplate overlay!
 
 	var v_interact := _make_interact_prop("VarganInteract", root.position + Vector3(0.0, 0.55, 0.0), Vector3(1.4, 1.2, 1.4), "Greet Vargan (Highland Hound-Wolf)", func(_p: Node) -> void:
 		CampaignState.add_chronicle("Vargan leans his scarred shoulder quietly against Eldar Garamov's gauntlet beside the hearth.")
 		AudioManager.play_sfx("parchment-unfold")
 	)
 	add_child(v_interact)
+
+func get_projected_nameplates() -> Array[Dictionary]:
+	## Returns world-space anchors for clean 2D screen-projected badges (zero torch-flame collision!).
+	var out: Array[Dictionary] = []
+	for npc: CourtNPC in _court_npcs:
+		if is_instance_valid(npc):
+			out.append({
+				"id": npc.character_id,
+				"name": npc.display_name,
+				"title": npc.role_title,
+				"pos": npc.global_position + Vector3(0.0, 2.28, 0.0)
+			})
+	if _vargan_node != null and is_instance_valid(_vargan_node):
+		out.append({
+			"id": "vargan",
+			"name": "Vargan",
+			"title": "Highland Hound-Wolf",
+			"pos": _vargan_node.global_position + Vector3(0.0, 1.32, 0.0)
+		})
+	return out
 
 func _build_hall_dust_motes() -> void:
 	var gp := GPUParticles3D.new()

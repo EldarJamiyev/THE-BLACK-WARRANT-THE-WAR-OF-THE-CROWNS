@@ -168,10 +168,19 @@ func _build_sculpted_gorge_terrain() -> void:
 	st.generate_normals()
 	var terrain_mesh: ArrayMesh = st.commit()
 
-	var tmat := StandardMaterial3D.new()
-	tmat.albedo_texture = Vault.load_art_texture("assets/textures/micro/meadow-grass.webp")
-	tmat.vertex_color_use_as_albedo = true
-	tmat.roughness = 0.92
+	var tmat := ShaderMaterial.new()
+	tmat.shader = load("res://shaders/battle_terrain.gdshader")
+	tmat.set_shader_parameter("grass_alb", Vault.load_pbr_tex("meadow_grass", "albedo"))
+	tmat.set_shader_parameter("grass_nrm", Vault.load_pbr_tex("meadow_grass", "normal"))
+	tmat.set_shader_parameter("grass_rgh", Vault.load_pbr_tex("meadow_grass", "roughness"))
+	tmat.set_shader_parameter("mud_alb", Vault.load_pbr_tex("wet_mud", "albedo"))
+	tmat.set_shader_parameter("mud_nrm", Vault.load_pbr_tex("wet_mud", "normal"))
+	tmat.set_shader_parameter("mud_rgh", Vault.load_pbr_tex("wet_mud", "roughness"))
+	tmat.set_shader_parameter("cobble_alb", Vault.load_pbr_tex("slate_floor", "albedo"))
+	tmat.set_shader_parameter("cobble_nrm", Vault.load_pbr_tex("slate_floor", "normal"))
+	tmat.set_shader_parameter("rock_alb", Vault.load_pbr_tex("granite_cliff", "albedo"))
+	tmat.set_shader_parameter("rock_nrm", Vault.load_pbr_tex("granite_cliff", "normal"))
+	tmat.set_shader_parameter("snow_alb", Vault.load_pbr_tex("alpine_snow", "albedo"))
 	var terrain_mi := MeshInstance3D.new()
 	terrain_mi.name = "GorgeTerrain3D"
 	terrain_mi.mesh = terrain_mesh
@@ -215,6 +224,8 @@ func _build_battle_forest_and_boulders() -> void:
 	var pmat := StandardMaterial3D.new()
 	pmat.vertex_color_use_as_albedo = true
 	pmat.roughness = 0.88
+	pmat.subsurf_scatter_enabled = true
+	pmat.subsurf_scatter_strength = 0.30
 	pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 	var rng := RandomNumberGenerator.new()
@@ -252,10 +263,7 @@ func _build_battle_forest_and_boulders() -> void:
 	rock_mesh.height = 0.95
 	rock_mesh.radial_segments = 7
 	rock_mesh.rings = 4
-	var rmat := StandardMaterial3D.new()
-	rmat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
-	rmat.albedo_color = Color(0.36, 0.38, 0.40)
-	rmat.roughness = 0.92
+	var rmat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.54, 0.56, 0.58), Vector3(1.5, 1.5, 1.5), true, 0.90, 0.02, 1.1)
 	var b_xfs: Array[Transform3D] = []
 	for _k: int in range(180):
 		if b_xfs.size() >= 48:
@@ -268,7 +276,8 @@ func _build_battle_forest_and_boulders() -> void:
 		var bz: float = river_c + side_s * rng.randf_range(5.4, 9.6)
 		var by: float = _gorge_height(bx, bz)
 		var bsc := Vector3(rng.randf_range(0.7, 1.8), rng.randf_range(0.45, 1.1), rng.randf_range(0.7, 1.6))
-		b_xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(bsc), Vector3(bx, by + 0.05, bz)))
+		# Embed river boulders 30% into ground so zero rocks float (Fix #69)
+		b_xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(bsc), Vector3(bx, by - 0.18, bz)))
 	var bmm := MultiMesh.new()
 	bmm.transform_format = MultiMesh.TRANSFORM_3D
 	bmm.mesh = rock_mesh
@@ -357,15 +366,13 @@ func _build_battle_forest_and_boulders() -> void:
 	add_child(snow)
 
 func _build_field_banners_and_barricades() -> void:
-	var oak_mat := StandardMaterial3D.new()
-	oak_mat.albedo_color = Color(0.24, 0.16, 0.10)
-	oak_mat.roughness = 0.90
-	var iron_mat := StandardMaterial3D.new()
-	iron_mat.albedo_color = Color(0.14, 0.15, 0.17)
-	iron_mat.metallic = 0.80
-	iron_mat.roughness = 0.42
+	var oak_mat: StandardMaterial3D = Vault.make_pbr_material("dark_oak", Color(0.55, 0.46, 0.38), Vector3(1.5, 1.5, 1.5), true, 0.88)
+	var iron_mat: StandardMaterial3D = Vault.make_pbr_material("forged_steel", Color(0.24, 0.26, 0.30), Vector3(1.5, 1.5, 1.5), true, 0.42, 0.75)
+	var cape_sh: Shader = load("res://shaders/cape_cloth.gdshader") as Shader
 
-	# Defensive timber stakes flanking South & North bridgeheads
+	# Randomized tilted defensive timber stakes flanking South & North bridgeheads (Fix #63)
+	var s_rng := RandomNumberGenerator.new()
+	s_rng.seed = 33192
 	for sz: float in [8.8, -8.8]:
 		for sx: float in [-8.2, -6.4, 6.4, 8.2]:
 			for k: int in range(3):
@@ -373,75 +380,89 @@ func _build_field_banners_and_barricades() -> void:
 				var sm := CylinderMesh.new()
 				sm.top_radius = 0.02
 				sm.bottom_radius = 0.09
-				sm.height = 1.65
+				sm.height = s_rng.randf_range(1.45, 1.82)
 				stake.mesh = sm
 				stake.material_override = oak_mat
-				stake.position = Vector3(sx + float(k - 1) * 0.45, 0.55, sz)
-				stake.rotation_degrees = Vector3(-34.0 if sz > 0.0 else 34.0, 0.0, float(k - 1) * 14.0)
+				stake.position = Vector3(sx + float(k - 1) * 0.45, 0.50, sz + s_rng.randf_range(-0.18, 0.18))
+				stake.rotation_degrees = Vector3((-34.0 if sz > 0.0 else 34.0) + s_rng.randf_range(-10.0, 10.0), s_rng.randf_range(-12.0, 12.0), float(k - 1) * 14.0)
 				add_child(stake)
 
-	# Tall Heraldic War Standards (House Garamov Crimson-Brass South, Hostile Iron-Crimson North)
+	# Genuine CC0 Poly Haven Battlefield Supply Crates, Barrels & River Boulders (Fixes #27, #70)
+	for prop_spec: Array in [
+		["res://assets/models/props/prop_barrel/prop_barrel.gltf", Vector3(-9.6, 0.0, 10.4), 1.15, 18.0],
+		["res://assets/models/props/prop_barrel/prop_barrel.gltf", Vector3(-10.5, 0.0, 10.9), 1.05, 64.0],
+		["res://assets/models/props/prop_crate/prop_crate.gltf", Vector3(9.4, 0.0, 10.6), 1.25, -22.0],
+		["res://assets/models/props/prop_crate/prop_crate.gltf", Vector3(-9.2, 0.0, -10.5), 1.20, 35.0],
+		["res://assets/models/props/prop_boulder/prop_boulder.gltf", Vector3(-8.4, -0.22, 6.4), 1.45, 42.0],
+		["res://assets/models/props/prop_boulder/prop_boulder.gltf", Vector3(8.8, -0.24, -6.6), 1.60, 118.0]
+	]:
+		var pnode: Node3D = WeaponSocketRig.load_glb_instance(str(prop_spec[0]))
+		if pnode != null:
+			var pv: Vector3 = prop_spec[1] as Vector3
+			pnode.position = Vector3(pv.x, _gorge_height(pv.x, pv.z) + pv.y, pv.z)
+			pnode.scale = Vector3.ONE * float(prop_spec[2])
+			pnode.rotation_degrees.y = float(prop_spec[3])
+			add_child(pnode)
+
+	# Tall Wind-Rippled Heraldic War Standards (Fixes #42 & #71)
 	for spec: Array in [
-		[Vector3(-4.8, 0.0, 9.6), Color(0.10, 0.10, 0.12), Color(0.82, 0.64, 0.28)],
-		[Vector3(4.8, 0.0, 9.6), Color(0.48, 0.12, 0.13), Color(0.82, 0.64, 0.28)],
-		[Vector3(-4.8, 0.0, -9.6), Color(0.55, 0.11, 0.10), Color(0.70, 0.68, 0.65)],
-		[Vector3(4.8, 0.0, -9.6), Color(0.55, 0.11, 0.10), Color(0.70, 0.68, 0.65)]
+		[Vector3(-4.8, 0.0, 9.6), Color(0.10, 0.10, 0.12), Color(0.48, 0.12, 0.13), 4.7],
+		[Vector3(4.8, 0.0, 9.6), Color(0.46, 0.11, 0.12), Color(0.14, 0.12, 0.11), 4.4],
+		[Vector3(-4.8, 0.0, -9.6), Color(0.50, 0.10, 0.10), Color(0.22, 0.07, 0.07), 4.6],
+		[Vector3(4.8, 0.0, -9.6), Color(0.50, 0.10, 0.10), Color(0.22, 0.07, 0.07), 4.3]
 	]:
 		var bp: Vector3 = spec[0] as Vector3
+		var ph: float = float(spec[3])
 		var pole := MeshInstance3D.new()
 		var pm := CylinderMesh.new()
 		pm.top_radius = 0.04
 		pm.bottom_radius = 0.055
-		pm.height = 4.6
+		pm.height = ph
 		pole.mesh = pm
 		pole.material_override = iron_mat
-		pole.position = bp + Vector3(0.0, 2.3, 0.0)
+		pole.position = bp + Vector3(0.0, ph * 0.5, 0.0)
 		add_child(pole)
 
 		var cloth := MeshInstance3D.new()
-		var cm := BoxMesh.new()
-		cm.size = Vector3(0.05, 1.95, 0.92)
+		var cm := PlaneMesh.new()
+		cm.size = Vector2(0.92, 1.95)
+		cm.subdivide_width = 6
+		cm.subdivide_depth = 10
 		cloth.mesh = cm
-		var cmat := StandardMaterial3D.new()
-		cmat.albedo_color = spec[1] as Color
-		cmat.roughness = 0.85
-		cloth.material_override = cmat
-		cloth.position = bp + Vector3(0.0, 3.4, 0.48 if bp.z > 0.0 else -0.48)
+		if cape_sh != null:
+			var cmat := ShaderMaterial.new()
+			cmat.shader = cape_sh
+			cmat.set_shader_parameter("cloth_color", spec[1] as Color)
+			cmat.set_shader_parameter("trim_color", spec[2] as Color)
+			cmat.set_shader_parameter("wind_strength", 0.11)
+			cmat.set_shader_parameter("wind_speed", 2.8)
+			cloth.material_override = cmat
+		cloth.rotation_degrees = Vector3(90.0, 90.0, 0.0)
+		cloth.position = bp + Vector3(0.0, ph - 1.15, 0.48 if bp.z > 0.0 else -0.48)
 		add_child(cloth)
 
-		var trim := MeshInstance3D.new()
-		var tm := BoxMesh.new()
-		tm.size = Vector3(0.07, 0.14, 0.96)
-		trim.mesh = tm
-		var tmat := StandardMaterial3D.new()
-		tmat.albedo_color = spec[2] as Color
-		tmat.metallic = 0.82
-		tmat.roughness = 0.30
-		trim.material_override = tmat
-		trim.position = bp + Vector3(0.0, 4.35, 0.48 if bp.z > 0.0 else -0.48)
-		add_child(trim)
-
 func _make_brazier_flame(pos: Vector3) -> GPUParticles3D:
+	# 60% smaller crisp flame core + rising hot ember sparks (Fix #36 — no oversized blurry sprites!)
 	var gp := GPUParticles3D.new()
 	gp.position = pos
-	gp.amount = 34
-	gp.lifetime = 0.95
+	gp.amount = 28
+	gp.lifetime = 0.78
 	var pmat := ParticleProcessMaterial.new()
 	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
-	pmat.emission_sphere_radius = 0.22
-	pmat.direction = Vector3(0.15, 1.0, 0.0)
-	pmat.spread = 18.0
-	pmat.initial_velocity_min = 0.9
-	pmat.initial_velocity_max = 1.8
-	pmat.gravity = Vector3(0.4, 0.5, 0.0)
-	pmat.scale_min = 0.16
-	pmat.scale_max = 0.36
+	pmat.emission_sphere_radius = 0.11
+	pmat.direction = Vector3(0.12, 1.0, 0.0)
+	pmat.spread = 14.0
+	pmat.initial_velocity_min = 0.65
+	pmat.initial_velocity_max = 1.35
+	pmat.gravity = Vector3(0.25, 0.4, 0.0)
+	pmat.scale_min = 0.06
+	pmat.scale_max = 0.15
 	gp.process_material = pmat
 	var q := QuadMesh.new()
-	q.size = Vector2(0.45, 0.55)
+	q.size = Vector2(0.26, 0.34)
 	var fgrad := Gradient.new()
-	fgrad.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
-	fgrad.colors = PackedColorArray([Color(1.0, 0.82, 0.35, 0.92), Color(1.0, 0.42, 0.08, 0.58), Color(0.5, 0.12, 0.03, 0.0)])
+	fgrad.offsets = PackedFloat32Array([0.0, 0.48, 1.0])
+	fgrad.colors = PackedColorArray([Color(1.0, 0.88, 0.44, 0.90), Color(1.0, 0.44, 0.08, 0.52), Color(0.5, 0.10, 0.02, 0.0)])
 	var ftex := GradientTexture2D.new()
 	ftex.gradient = fgrad
 	ftex.fill = GradientTexture2D.FILL_RADIAL
@@ -468,12 +489,22 @@ func _build_arena() -> void:
 
 	var sun := DirectionalLight3D.new()
 	sun.light_color = Color(1.0, 0.89, 0.74)
-	sun.light_energy = 1.52
+	sun.light_energy = 1.48
 	sun.shadow_enabled = true
-	sun.shadow_bias = 0.035
+	sun.shadow_bias = 0.03
+	sun.shadow_normal_bias = 1.5
+	sun.shadow_blur = 2.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun.rotation_degrees = Vector3(-34.0, -44.0, 0.0)
+	sun.rotation_degrees = Vector3(-28.0, -44.0, 0.0)
 	add_child(sun)
+
+	# Cool river-bounce fill light beneath the stone bridge arch (Fix #59)
+	var arch_bounce := OmniLight3D.new()
+	arch_bounce.light_color = Color(0.52, 0.72, 0.86)
+	arch_bounce.light_energy = 0.45
+	arch_bounce.omni_range = 10.0
+	arch_bounce.position = Vector3(0.0, 0.45, 0.0)
+	add_child(arch_bounce)
 
 	# Collision floor (Layer 1)
 	var ground_body := StaticBody3D.new()
@@ -533,7 +564,7 @@ func _build_arena() -> void:
 		cap.position = pos_r + Vector3(0.0, h_r * 0.34, 0.0)
 		add_child(cap)
 
-	# Animated Rushing Alpine Gorge River beneath Greybridge Crossing!
+	# Animated Rushing Alpine Gorge River with DEPTH_TEXTURE foam & dual scrolling normal maps!
 	var river := MeshInstance3D.new()
 	var rm := PlaneMesh.new()
 	rm.size = Vector2(210.0, 16.5)
@@ -542,12 +573,18 @@ func _build_arena() -> void:
 	river.mesh = rm
 	var rshader := ShaderMaterial.new()
 	rshader.shader = load("res://shaders/gorge_river.gdshader")
+	var wn1: Texture2D = Vault.load_pbr_tex("alpine_snow", "normal")
+	var wn2: Texture2D = Vault.load_pbr_tex("granite_cliff", "normal")
+	if wn1 != null and wn2 != null:
+		rshader.set_shader_parameter("normal_a", wn1)
+		rshader.set_shader_parameter("normal_b", wn2)
+		rshader.set_shader_parameter("use_normal_maps", true)
 	river.material_override = rshader
 	river.position = Vector3(0.0, -0.58, 0.0)
 	add_child(river)
 
-	# Real 8K Blender Greybridge Crossing arch
-	var bridge: Node3D = _load_glb_normalized("greybridge-crossing", 16.8, 0.36)
+	# Real 8K Blender Greybridge Crossing arch (sunk 0.50m into approach banks — Fix #29)
+	var bridge: Node3D = _load_glb_normalized("greybridge-crossing", 17.2, 0.50)
 	if bridge != null:
 		bridge.rotation_degrees = Vector3(0.0, 90.0, 0.0)
 		add_child(bridge)
@@ -788,7 +825,7 @@ func trigger_sovereign_rally() -> void:
 	AudioManager.play_sfx("war-horn")
 	for s: RiggedSoldier in soldiers:
 		if is_instance_valid(s) and not s.is_dead and s.unit_data != null and s.unit_data.friendly:
-			s.hp = minf(s.max_hp, s.hp + 28.0)
+			s.apply_rally_boost(28.0, 40.0)
 	CampaignState.add_chronicle("Eldar Garamov sounded the Black Banner Rally Horn at Greybridge!")
 
 func trigger_shieldwall_brace() -> void:

@@ -14,14 +14,14 @@ func _ready() -> void:
 	_build_ui()
 
 func _build_ui() -> void:
-	# Seamless oak-black horizontal fade over live 3D Blackthorne Keep
+	# Deeper oak-black gradient vignette ensuring crisp title/subtitle contrast over bright alpine snow (Fix #89)
 	var scrim := TextureRect.new()
 	var grad := Gradient.new()
-	grad.offsets = PackedFloat32Array([0.0, 0.54, 1.0])
+	grad.offsets = PackedFloat32Array([0.0, 0.58, 1.0])
 	grad.colors = PackedColorArray([
-		Color(0.05, 0.04, 0.032, 0.90),
-		Color(0.05, 0.04, 0.032, 0.64),
-		Color(0.05, 0.04, 0.032, 0.0)
+		Color(0.04, 0.032, 0.025, 0.94),
+		Color(0.04, 0.032, 0.025, 0.72),
+		Color(0.04, 0.032, 0.025, 0.0)
 	])
 	var gtex := GradientTexture2D.new()
 	gtex.gradient = grad
@@ -80,7 +80,9 @@ func _build_ui() -> void:
 
 	var intro := Label.new()
 	intro.text = "King Aldric III is dead. The High Throne stands vacant.\nCommand Eldar Garamov and the Black Banner."
-	UITokens.style_serif_label(intro, 15, UITokens.IVORY_MUTED, true)
+	intro.custom_minimum_size = Vector2(390, 0)
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(intro, 16, UITokens.IVORY, true)
 	vb.add_child(intro)
 
 	var spacer := Control.new()
@@ -100,7 +102,7 @@ func _build_ui() -> void:
 	_btn_continue.text = "Continue Sealed Chronicle" if CampaignState.has_save() else "Continue Sealed Chronicle (No Save Yet)"
 	_btn_continue.custom_minimum_size = Vector2(360, 44)
 	_btn_continue.disabled = not CampaignState.has_save()
-	_btn_continue.add_theme_color_override("font_disabled_color", Color(0.62, 0.57, 0.48, 0.72))
+	_btn_continue.add_theme_color_override("font_disabled_color", Color(0.76, 0.70, 0.60, 0.85))
 	_btn_continue.pressed.connect(func() -> void: continue_campaign_requested.emit())
 	vb.add_child(_btn_continue)
 
@@ -121,8 +123,8 @@ func _build_ui() -> void:
 	foot.anchor_top = 1.0
 	foot.anchor_bottom = 1.0
 	foot.offset_left = 76
-	foot.offset_top = -34
+	foot.offset_top = -36
 	foot.offset_bottom = -12
-	foot.offset_right = 620
-	UITokens.style_mono_label(foot, 11, UITokens.BRASS_MUTED)
+	foot.offset_right = 640
+	UITokens.style_mono_label(foot, 12, UITokens.IVORY_MUTED)
 	add_child(foot)

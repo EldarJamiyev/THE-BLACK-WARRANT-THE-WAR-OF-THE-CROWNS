@@ -53,18 +53,7 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	sh.position = Vector3(0.0, 0.015, 0.0)
 	add_child(sh)
 
-	# Clean floating Cinzel/oak-gold nameplate label in 3D space
-	var lbl := Label3D.new()
-	lbl.text = "%s\n%s" % [display_name, role_title]
-	lbl.font = UITokens.font_display()
-	lbl.font_size = 28
-	lbl.pixel_size = 0.0042
-	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	lbl.modulate = UITokens.IVORY
-	lbl.outline_modulate = Color(0.07, 0.055, 0.04)
-	lbl.outline_size = 7
-	lbl.position = Vector3(0.0, 2.22, 0.0)
-	add_child(lbl)
+	# Removed overlapping raw Label3D — KeepHUD projects clean 2D Control nameplates with distance fade & collision separation (Fix #37 & #77)!
 
 var _sway_phase: float = 0.0
 

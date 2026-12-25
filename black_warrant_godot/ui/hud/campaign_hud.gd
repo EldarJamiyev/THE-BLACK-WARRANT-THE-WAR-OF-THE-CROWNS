@@ -157,6 +157,9 @@ func _build_top_bar() -> void:
 
 	lbl_track = Label.new()
 	lbl_track.text = "Dawn Watch"
+	lbl_track.custom_minimum_size = Vector2(88, 0)
+	lbl_track.clip_text = true
+	lbl_track.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	lbl_track.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	UITokens.style_ui_label(lbl_track, 10, UITokens.BRASS)
 	aud_vb.add_child(lbl_track)
@@ -166,28 +169,33 @@ func _build_left_rail() -> void:
 	rail_panel.anchor_top = 0.0
 	rail_panel.offset_left = 10
 	rail_panel.offset_top = 82
-	rail_panel.offset_right = 94
-	rail_panel.offset_bottom = 626
+	rail_panel.offset_right = 98
+	rail_panel.offset_bottom = 648
 	rail_panel.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	add_child(rail_panel)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 5)
+	vb.add_theme_constant_override("separation", 6)
 	rail_panel.add_child(vb)
 
 	var items: Array = [
-		["war_table", "war_table", "War Table", "Living 3D Continent"],
-		["keep", "keep", "Keep", "Walk Blackthorne Great Hall [K]"],
-		["court", "court", "Court", "The Royal Court & Parley (127 Persons)"],
-		["domain", "realm", "Domain", "Garamov Domain, Granaries & Deep Reach"],
+		["war_table", "war_table", "War Table", "[1] Living 3D Continent"],
+		["keep", "keep", "Keep [K]", "[K] Walk Blackthorne Great Hall"],
+		["court", "court", "Court [C]", "[C] The Royal Court & Parley (127 Persons)"],
+		["domain", "realm", "Domain", "Garamov Domain, Academy & Deep Reach"],
 		["host", "host", "Host", "The Black Banner — 3D Tactical Drill"],
-		["crowns", "diplomacy", "Crowns", "Foreign Crowns & Seven Electors"],
-		["archive", "chronicle", "Archive", "The Grand Archive (1,025 Story Cards)"],
+		["crowns", "diplomacy", "Crowns", "Foreign Crowns & 13-Polity Treaties"],
+		["archive", "chronicle", "Archive", "[M] The Grand Archive (1,025 Story Cards)"],
 		["settings", "settings", "Settings", "Game, Vulkan & Accessibility"]
 	]
 	for entry: Variant in items:
 		var arr: Array = entry as Array
 		var tab_id: String = str(arr[0])
+		if tab_id == "settings":
+			var div := ColorRect.new()
+			div.color = UITokens.BRASS_MUTED
+			div.custom_minimum_size = Vector2(0, 1)
+			vb.add_child(div)
 		var btn := NavRailButton.new()
 		vb.add_child(btn)
 		btn.configure(str(arr[1]), str(arr[2]), str(arr[3]))
@@ -195,28 +203,29 @@ func _build_left_rail() -> void:
 		nav_buttons[tab_id] = btn
 
 func _build_bookmark_strip() -> void:
-	# Compact bottom-left Sovereign Realm Quick-Jump Bookmarks (1-click jump across the 120-seat continent)
+	# 42px Ergonomic Bottom-Left Sovereign Quick-Jump Bar (14px legible font + F1-F5 hotkey hints — Fix #79)
 	var strip := PanelContainer.new()
 	strip.anchor_left = 0.0
 	strip.anchor_top = 1.0
 	strip.anchor_right = 0.0
 	strip.anchor_bottom = 1.0
 	strip.offset_left = 108
-	strip.offset_top = -54
-	strip.offset_right = 574
+	strip.offset_top = -64
+	strip.offset_right = 684
 	strip.offset_bottom = -14
 	strip.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	add_child(strip)
 
 	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 5)
+	hb.add_theme_constant_override("separation", 6)
 	strip.add_child(hb)
 
-	for bm: Array in [["Blackthorne", "blackthorne_keep"], ["Frostgate", "frostgate"], ["Greybridge", "greybridge"], ["Valedorn", "valedorn"], ["Aurevannis", "aurevannis"]]:
+	for bm: Array in [["Blackthorne", "blackthorne_keep", "Home"], ["Frostgate", "frostgate", "North Pass"], ["Greybridge", "greybridge", "River Arch"], ["Valedorn", "valedorn", "High Throne"], ["Aurevannis", "aurevannis", "Ashen Capital"]]:
 		var b := Button.new()
 		b.text = str(bm[0])
-		b.custom_minimum_size = Vector2(84, 26)
-		b.add_theme_font_size_override("font_size", 11)
+		b.tooltip_text = "Center camera on %s (%s)" % [str(bm[0]), str(bm[2])]
+		b.custom_minimum_size = Vector2(106, 36)
+		b.add_theme_font_size_override("font_size", 14)
 		b.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
 		var sid: String = str(bm[1])
 		b.pressed.connect(func() -> void: bookmark_requested.emit(sid))
@@ -228,8 +237,8 @@ func _build_lens_dock() -> void:
 	dock.anchor_top = 1.0
 	dock.anchor_right = 1.0
 	dock.anchor_bottom = 1.0
-	dock.offset_left = -506
-	dock.offset_top = -62
+	dock.offset_left = -594
+	dock.offset_top = -64
 	dock.offset_right = -16
 	dock.offset_bottom = -14
 	dock.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
@@ -239,10 +248,19 @@ func _build_lens_dock() -> void:
 	hb.add_theme_constant_override("separation", 6)
 	dock.add_child(hb)
 
-	for lens: Array in [["Terrain", "terrain"], ["Political", "political"], ["Parchment", "parchment"], ["Winter", "winter"]]:
+	for lens: Array in [
+		["Terrain", "terrain", "lens_terrain", "Physical alpine relief, forests & rivers"],
+		["Political", "political", "lens_political", "13-Polity territorial borders & realm colors"],
+		["Parchment", "parchment", "lens_parchment", "Illuminated historical cartographic atlas"],
+		["Winter", "winter", "lens_winter", "Blackfrost snowline & winter attrition overlay"]
+	]:
 		var b := Button.new()
 		b.text = str(lens[0])
-		b.custom_minimum_size = Vector2(86, 32)
+		b.icon = UITokens.icon(str(lens[2]))
+		b.expand_icon = false
+		b.tooltip_text = str(lens[3])
+		b.custom_minimum_size = Vector2(112, 36)
+		b.add_theme_font_size_override("font_size", 14)
 		var lid: String = str(lens[1])
 		b.pressed.connect(func() -> void:
 			set_active_lens(lid)
@@ -291,10 +309,16 @@ func refresh_state() -> void:
 	if chip_treasury == null:
 		return
 	chip_treasury.set_value("%s SM" % UITokens.format_int(CampaignState.treasury_sm))
+	chip_treasury.tooltip_text = "Sovereign Treasury (Silver Marks)\nDaily Tax & Trade Yield: +185 SM/day\nUsed for grain convoys, Deep Reach surveys, levies & envoys."
 	var grain_col: Color = UITokens.WAX_CRIMSON_HOV if CampaignState.winter_grain_t < 600 else UITokens.IVORY
+	var daily_drain: int = 18 if CampaignState.is_winter else 11
+	var days_left: int = int(CampaignState.winter_grain_t / max(1, daily_drain))
 	chip_grain.set_value("%s t" % UITokens.format_int(CampaignState.winter_grain_t), grain_col)
+	chip_grain.tooltip_text = "Blackthorne Winter Grain Vaults\nCurrent Consumption: -%d t/day (%s)\nEstimated Reserves: %d days before winter rationing." % [daily_drain, CampaignState.season, days_left]
 	chip_banner.set_value("%d / %s" % [CampaignState.black_banner_active, UITokens.format_int(CampaignState.black_banner_sworn)])
+	chip_banner.tooltip_text = "The Black Banner\n%d active central cadre · %d sworn Domain total · %d Frontier Wardens across 31 watch stations." % [CampaignState.black_banner_active, CampaignState.black_banner_sworn, CampaignState.domain_wardens]
 	chip_electors.set_value("%d / %d" % [CampaignState.electors_pledged, CampaignState.electors_total], UITokens.BRASS_BRIGHT)
+	chip_electors.tooltip_text = "High Throne of Valedorn Succession\n%d of %d Electors pledged · 4 of 7 required by law for coronation." % [CampaignState.electors_pledged, CampaignState.electors_total]
 	lbl_date.text = "Day %d · %s · %02d:00" % [CampaignState.campaign_day, CampaignState.season, CampaignState.hour_of_day]
 
 	for i: int in range(speed_buttons.size()):

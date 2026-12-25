@@ -199,6 +199,7 @@ func _connect_signals() -> void:
 	settlement_inspector.march_requested.connect(func(sid: String) -> void: CampaignState.command_march_to(sid))
 	settlement_inspector.battle_requested.connect(_launch_battle)
 	settlement_inspector.court_requested.connect(func() -> void: _open_court_screen(""))
+	settlement_inspector.parley_character_requested.connect(func(cid: String) -> void: _open_court_screen(cid))
 
 	battle_hud.order_issued.connect(func(oid: String) -> void: battle_3d.issue_order(oid))
 	battle_hud.exit_requested.connect(_exit_battle)
@@ -306,6 +307,10 @@ func _open_modal(title_text: String, sub_text: String, content: Control) -> void
 	content.set_anchors_preset(Control.PRESET_FULL_RECT)
 	modal_body.add_child(content)
 	modal_backdrop.visible = true
+	if not _automated_run:
+		modal_backdrop.modulate.a = 0.0
+		var tw := create_tween()
+		tw.tween_property(modal_backdrop, "modulate:a", 1.0, 0.15).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_sync_world_labels_visibility()
 
 func _close_modal() -> void:
@@ -324,6 +329,14 @@ func _open_court_screen(focus_char_id: String) -> void:
 func _open_dossier_book_screen(ch: Dictionary) -> void:
 	var book: CharacterDossierBook = DOSSIER_BOOK_SCN.instantiate() as CharacterDossierBook
 	book.back_to_court_requested.connect(func() -> void: _open_court_screen(str(ch.get("id", ""))))
+	book.locate_on_atlas_requested.connect(func(sid: String) -> void:
+		_close_modal()
+		if keep_hud.visible:
+			_set_keep_mode(false)
+		CampaignState.selected_settlement_id = sid
+		world_3d.focus_settlement(sid, false)
+		settlement_inspector.inspect_settlement(sid)
+	)
 	_open_modal("SOVEREIGN ARCHIVE · CHARACTER DOSSIER · %s" % str(ch.get("name", "")).to_upper(), "GARAMOV DOMAIN · BLACKTHORNE KEEP · CAMPAIGN DAY 1", book)
 	book.populate(ch)
 
@@ -398,6 +411,8 @@ func _set_keep_mode(active_keep: bool) -> void:
 	_sync_world_labels_visibility()
 
 func _process(_delta: float) -> void:
+	if keep_hud.visible and keep_3d != null and keep_3d.eldar != null:
+		keep_hud.update_npc_nameplates(keep_3d.eldar.camera, keep_3d.get_projected_nameplates())
 	if battle_hud.visible:
 		var f_alive: int = 0
 		var e_alive: int = 0
@@ -405,9 +420,16 @@ func _process(_delta: float) -> void:
 		var f_max: float = 0.0
 		var e_hp: float = 0.0
 		var e_max: float = 0.0
+		var unit_dots: Array[Dictionary] = []
 		for s: RiggedSoldier in battle_3d.soldiers:
 			if not is_instance_valid(s) or s.unit_data == null:
 				continue
+			if not s.is_dead:
+				unit_dots.append({
+					"pos": s.global_position,
+					"friendly": s.unit_data.friendly,
+					"eldar": s.unit_data.unit_id == "eldar_garamov"
+				})
 			if s.unit_data.friendly:
 				f_hp += maxf(0.0, s.hp)
 				f_max += s.max_hp
@@ -416,7 +438,8 @@ func _process(_delta: float) -> void:
 				e_hp += maxf(0.0, s.hp)
 				e_max += s.max_hp
 				if not s.is_dead: e_alive += 1
-		battle_hud.update_forces(f_alive, f_hp, f_max, e_alive, e_hp, e_max, battle_3d.enemy_label)
+		battle_hud.update_forces(f_alive, f_hp, f_max, e_alive, e_hp, e_max, battle_3d.enemy_label, unit_dots)
+		battle_hud.set_slow_mo_visual(battle_3d._slow_mo)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:

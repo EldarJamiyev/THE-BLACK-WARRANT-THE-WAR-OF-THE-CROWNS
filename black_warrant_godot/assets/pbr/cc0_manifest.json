@@ -1,0 +1,32 @@
+{
+  "pbr": {
+    "granite_cliff": "rock_wall_10",
+    "alpine_snow": "snow_02",
+    "meadow_grass": "aerial_grass_rock",
+    "wet_mud": "mud_forest",
+    "castle_stone": "castle_brick_02_red",
+    "slate_floor": "cobblestone_floor_08",
+    "dark_oak": "dark_wood",
+    "wool_fabric": "fabric_pattern_07",
+    "forged_steel": "metal_plate"
+  },
+  "hdri": "kloofendal_48d_partly_cloudy_puresky",
+  "props": [
+    {
+      "slug": "prop_boulder",
+      "id": "boulder_01"
+    },
+    {
+      "slug": "prop_barrel",
+      "id": "wine_barrel_01"
+    },
+    {
+      "slug": "prop_crate",
+      "id": "wooden_crate_01"
+    },
+    {
+      "slug": "prop_candle",
+      "id": "brass_candleholders"
+    }
+  ]
+}

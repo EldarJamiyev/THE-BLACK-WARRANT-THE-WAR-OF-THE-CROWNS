@@ -1,11 +1,11 @@
 # ARCHITECTURE.md — *The Black Warrant: The War of the Crowns* (Godot 4.8 Vulkan Forward+)
 
 ## Single-Engine Runtime Overview
-`black_warrant_godot/` is the sole game runtime (Godot 4.8 Vulkan Forward+, GDScript 2.0 strict static typing, 1920×1080 `canvas_items`/`expand`, MSAA 2x, 4096px 4-split PSSM shadows, zero runtime npm dependencies). Launched via `PLAY_BLACK_WARRANT_3D.bat`.
+`black_warrant_godot/` is the sole game runtime (Godot 4.8 Vulkan Forward+, built-in **Jolt Physics** 3D engine, GDScript 2.0 strict static typing, 1920×1080 `canvas_items`/`expand`, MSAA 2x, 4096px 4-split PSSM shadows, ACES Filmic `tonemap_white=6.0`, SSAO+SSIL, Poly Haven CC0 2K PBR normal/roughness suites & Nordic HDRI, zero runtime npm dependencies). Launched via `PLAY_BLACK_WARRANT_3D.bat`. Visual lock enforced in `VISUAL_STYLE.md`.
 
 ## Autoloads (Strict Cap: 4)
-1. `Vault` (`res://scripts/vault.gd`): Standalone canonical JSON vault (`127` characters with Eldar Garamov `100/100` peak-human canon, `120` settlements, `13` polities with Aurevannis as Ashen Empire capital, `190` corridors, `1,025` Story Cards, `40` MP3 tracks, `31` frontier watch stations, `5` Deep Reach strata) and runtime texture loader resolving repo `../assets/`.
-2. `AudioManager` (`res://scripts/audio_manager.gd`): Routes all `40` MP3 tracks (`Music` bus) with smooth crossfades, combat/UI SFX (`SFX`/`UI` buses) via `AudioStreamRandomizer`, and voice clips (`Voice` bus) through `AudioServer` with soft limiting.
+1. `Vault` (`res://scripts/vault.gd`): Standalone canonical JSON vault (`127` characters with Eldar Garamov `100/100` peak-human canon, `120` settlements, `13` polities with Aurevannis as Ashen Empire capital, `190` corridors, `1,025` Story Cards, `40` MP3 tracks, `31` frontier watch stations, `5` Deep Reach strata), runtime texture loader (`../assets/`), and CC0 Poly Haven PBR/HDRI helpers (`load_pbr_tex`, `load_hdri_tex`, `make_pbr_material`).
+2. `AudioManager` (`res://scripts/audio_manager.gd`): Routes all `40` MP3 tracks (`Music` bus) with smooth crossfades, dual-layer contextual ambient soundscapes (`Ambient` bus: wind/hearth/battle), combat/UI SFX (`SFX`/`UI` buses) via `AudioStreamRandomizer`, and voice clips (`Voice` bus) through `AudioServer` with soft limiting.
 3. `CampaignState` (`res://scripts/campaign_state.gd`): Day 1 Dawn Watch (`06:00`, Late Autumn) grand strategy kernel (`blackthorne_keep`, `200/1,000` Black Banner, `7` Electors requiring `4`, winter grain, 5-stratum Deep Reach, offline/optional-AI parley, treaties, Blackthorne Academy & 31 Watch Stations readiness, Epistemic Separation ledger, and `save_version: 3` backward-compatible migration from v1/v2). Delegates A* routing and 13-polity daily Utility AI ticks to `GrandStrategyEngine` (`res://src/core/grand_strategy_engine.gd`).
 4. `Events` (`res://src/core/events.gd`): Global cross-system signal bus (`damage_dealt`, `unit_killed`, `weapon_equipped`, `location_entered`, `keep_mode_requested`, `parley_requested`, `interact_prompt_changed`, `battle_requested`, `telemetry_toggled`, `dev_console_toggled`).
 
@@ -20,12 +20,13 @@
 - **Northern Sovereign Interface (`MainUI` — `scripts/main_ui.gd` + `res://ui/`):** Modular `.tscn` HUDs and screens driven by `UITokens` (`65/20/10/5` oak/vellum/brass/crimson palette, SIL OFL fonts, antique-brass SVG icons, smooth fade veil). Hosts Campaign HUD, Settlement Inspector, Royal Court with Quick-Parley, **Collector's Edition 2-Page Illuminated Dossier Book** (`CharacterDossierBook` with Mortuus/Vargan companion cards and Epistemic Separation panel), Domain & Deep Reach 5-stratum cutaway, Sovereign Archive (1,025 cards), Settings (`user://settings.cfg`), Telemetry HUD, and Dev Console (`` ` ``).
 
 ## Shaders Inventory (`res://shaders/`)
-- `world_terrain.gdshader` — Triplanar alpine granite, snowline winter blend, drifting cloud shadows, polity tinting.
+- `world_terrain.gdshader` — Triplanar alpine granite, Poly Haven 2K normal maps, snowline winter blend, drifting cloud shadows, polity tinting.
+- `battle_terrain.gdshader` — 4-layer Greybridge PBR splatmap (meadow grass, wet shoreline mud, cobble road, granite cliffs, snow) with real normal/roughness maps.
 - `ocean_water.gdshader` — Cold northern sea waves, fresnel reflection, shoreline foam.
-- `gorge_river.gdshader` — Animated alpine gorge rapids with layered fBM foam and stone-channel flow.
-- `medieval_armor.gdshader` — Forged northern steel PBR with procedural wear, brass trim, and per-instance `flash_amount`.
-- `cape_cloth.gdshader` — Shoulder-pinned double-sided northern wool cloak vertex billow with crimson lining and gold hem.
-- `royal_carpet.gdshader` — Procedural Damascus diamond-weave crimson wool runner with hammered-gold borders.
+- `gorge_river.gdshader` — `DEPTH_TEXTURE` animated shoreline & bridge-pier foam, riverbed translucency, Fresnel sky reflection, dual scrolling normal maps.
+- `medieval_armor.gdshader` — Forged northern steel PBR (`forged_steel` normal/roughness maps, `metallic <= 0.78`, `roughness >= 0.36`, zero plastic shine) with per-instance `flash_amount`.
+- `cape_cloth.gdshader` — Shoulder-pinned double-sided northern wool cloak (`wool_fabric` normal/roughness maps) with crimson lining and gold hem.
+- `royal_carpet.gdshader` — Damascus diamond-weave crimson wool runner (`wool_fabric` normal/roughness maps) with hammered-gold borders.
 
 ## Verification & Quality Gates
 - **Static & Canon:** `godot --headless --check-only` (`0` errors/warnings), `npm run lint`, `npm run verify:canon`, `npm run verify:3d`, `npm run release:check`.

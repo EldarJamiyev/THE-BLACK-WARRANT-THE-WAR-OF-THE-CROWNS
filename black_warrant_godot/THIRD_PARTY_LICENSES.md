@@ -23,3 +23,13 @@ All external code and 3D/texture/audio assets integrated into `black_warrant_god
 - **Source Sans 3** (`black_warrant_godot/assets/fonts/SourceSans3-Regular.ttf`, Adobe / Google Fonts) — **SIL OFL 1.1**
 - **Source Serif 4** (`black_warrant_godot/assets/fonts/SourceSerif4-Regular.ttf` & `SourceSerif4-Italic.ttf`, Adobe / Google Fonts) — **SIL OFL 1.1**
 - **JetBrains Mono** (`black_warrant_godot/assets/fonts/JetBrainsMono-Medium.ttf`, JetBrains / Google Fonts) — **SIL OFL 1.1**
+
+## CC0 Poly Haven PBR Suites, Nordic HDRI & 3D Props (Added 2026-12-25)
+- **Source:** Poly Haven (https://polyhaven.com/) — **License: CC0 1.0 Universal (Public Domain)**
+  - PBR Texture Suites (`albedo`, `nor_gl`, `rough`): `rock_wall_10`, `snow_02`, `aerial_grass_rock`, `mud_forest`, `castle_brick_02_red`, `cobblestone_floor_08`, `dark_wood`, `fabric_pattern_07`, `metal_plate`.
+  - HDRI Skybox: `kloofendal_48d_partly_cloudy_puresky` (`nordic_dawn.hdr`).
+  - 3D Props (`res://assets/models/props/`): `boulder_01`, `wine_barrel_01`, `wooden_crate_01`, `brass_candleholders`.
+
+## Game-Icons.net Medieval SVG Pack (Added 2026-12-25)
+- **Source:** https://github.com/game-icons/icons (Lorc & Delapouite) — **License: CC BY 3.0**
+  - Recolored tactical & map-lens SVG icons in `res://assets/icons/sovereign/tac_*.svg` and `lens_*.svg`.

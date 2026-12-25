@@ -95,8 +95,43 @@ func setup_character(glb_path: String) -> bool:
 	skeleton.unique_name_in_owner = true
 	_cache_bone_rests()
 	_create_socket_hierarchy()
+	_add_ground_contact_shadow()
 	play_anim(ANIM_IDLE)
+	if anim_player != null and anim_player.is_playing():
+		anim_player.seek(randf() * maxf(0.1, anim_player.current_animation_length), true)
+		skeleton.force_update_all_bone_transforms()
+		if right_socket != null:
+			right_socket.on_skeleton_update()
+		if left_socket != null:
+			left_socket.on_skeleton_update()
 	return true
+
+func _add_ground_contact_shadow() -> void:
+	# Soft dark radial ground contact shadow anchoring character feet to floors & terrain (Fix #13)
+	var disc := MeshInstance3D.new()
+	disc.name = "GroundContactShadow"
+	var q := PlaneMesh.new()
+	q.size = Vector2(1.05, 1.05)
+	disc.mesh = q
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.52, 1.0])
+	grad.colors = PackedColorArray([Color(0.02, 0.015, 0.01, 0.62), Color(0.02, 0.015, 0.01, 0.28), Color(0.02, 0.015, 0.01, 0.0)])
+	var gtex := GradientTexture2D.new()
+	gtex.gradient = grad
+	gtex.fill = GradientTexture2D.FILL_RADIAL
+	gtex.fill_from = Vector2(0.5, 0.5)
+	gtex.fill_to = Vector2(0.5, 0.0)
+	gtex.width = 32
+	gtex.height = 32
+	var smat := StandardMaterial3D.new()
+	smat.albedo_texture = gtex
+	smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	smat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	disc.material_override = smat
+	disc.position = Vector3(0.0, 0.025, 0.0)
+	disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(disc)
 
 func _cache_bone_rests() -> void:
 	_rest_pose_cache.clear()
@@ -108,7 +143,7 @@ func _cache_bone_rests() -> void:
 			"global_rest": skeleton.get_bone_global_rest(i)
 		}
 
-func apply_armor_palette(base_col: Color, metallic: float = 0.68, roughness: float = 0.36, trim_col: Color = Color(0.74, 0.58, 0.28)) -> void:
+func apply_armor_palette(base_col: Color, metallic: float = 0.74, roughness: float = 0.40, trim_col: Color = Color(0.74, 0.58, 0.28)) -> void:
 	if _armor_shader == null:
 		_armor_shader = load("res://shaders/medieval_armor.gdshader") as Shader
 	var mat: Material = null
@@ -117,15 +152,21 @@ func apply_armor_palette(base_col: Color, metallic: float = 0.68, roughness: flo
 		sm.shader = _armor_shader
 		sm.set_shader_parameter("base_color", base_col)
 		sm.set_shader_parameter("trim_color", trim_col)
-		sm.set_shader_parameter("metallic_val", metallic)
-		sm.set_shader_parameter("roughness_val", roughness)
+		sm.set_shader_parameter("metallic_val", clampf(metallic, 0.0, 0.78))
+		sm.set_shader_parameter("roughness_val", maxf(0.36, roughness))
 		sm.set_shader_parameter("wear_amount", 0.48)
+		var fnrm: Texture2D = Vault.load_pbr_tex("forged_steel", "normal")
+		var frgh: Texture2D = Vault.load_pbr_tex("forged_steel", "roughness")
+		if fnrm != null and frgh != null:
+			sm.set_shader_parameter("normal_tex", fnrm)
+			sm.set_shader_parameter("rough_tex", frgh)
+			sm.set_shader_parameter("use_pbr_maps", true)
 		mat = sm
 	else:
 		var std := StandardMaterial3D.new()
 		std.albedo_color = base_col
-		std.metallic = metallic
-		std.roughness = roughness
+		std.metallic = minf(metallic, 0.75)
+		std.roughness = maxf(roughness, 0.38)
 		mat = std
 	for mi: MeshInstance3D in _mesh_instances:
 		if is_instance_valid(mi):
@@ -372,13 +413,24 @@ func _add_helm_crown(head_att: BoneAttachment3D, brass_mat: Material, steel_mat:
 	head_att.add_child(band)
 
 	if is_sovereign:
-		# Subtle dark steel T-visor bar + crown points for Eldar's Sovereign War-Helm (front +Z)
+		# Deep unshaded visor eye-slit cavity + forged brass nasal/visor bar (Fix #8)
+		var slit_mat := StandardMaterial3D.new()
+		slit_mat.albedo_color = Color(0.01, 0.01, 0.012)
+		slit_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		var slit := MeshInstance3D.new()
+		var slm := BoxMesh.new()
+		slm.size = Vector3(0.155, 0.032, 0.035)
+		slit.mesh = slm
+		slit.material_override = slit_mat
+		slit.position = Vector3(0.0, 0.115, 0.108)
+		head_att.add_child(slit)
+
 		var visor := MeshInstance3D.new()
 		var vm := BoxMesh.new()
-		vm.size = Vector3(0.028, 0.12, 0.03)
+		vm.size = Vector3(0.026, 0.125, 0.032)
 		visor.mesh = vm
 		visor.material_override = brass_mat
-		visor.position = Vector3(0.0, 0.095, 0.122)
+		visor.position = Vector3(0.0, 0.095, 0.124)
 		head_att.add_child(visor)
 
 func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col: Color, length: float, width: float) -> void:
@@ -420,6 +472,12 @@ func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col:
 		sm.set_shader_parameter("trim_color", inner_col)
 		sm.set_shader_parameter("wind_strength", 0.065)
 		sm.set_shader_parameter("wind_speed", 2.0)
+		var wnrm: Texture2D = Vault.load_pbr_tex("wool_fabric", "normal")
+		var wrgh: Texture2D = Vault.load_pbr_tex("wool_fabric", "roughness")
+		if wnrm != null and wrgh != null:
+			sm.set_shader_parameter("fabric_normal", wnrm)
+			sm.set_shader_parameter("fabric_rough", wrgh)
+			sm.set_shader_parameter("use_fabric_maps", true)
 		cape.material_override = sm
 	cape.position = Vector3(0.0, 0.14, 0.0)
 	chest_att.add_child(cape)
@@ -433,8 +491,8 @@ func set_stance_mode(mode: StringName) -> void:
 func _aim_bone_direction(bname: String, child_name: String, desired_dir: Vector3) -> void:
 	if skeleton == null or not _rest_pose_cache.has(bname) or not _rest_pose_cache.has(child_name):
 		return
-	var b_info: Dictionary = _rest_pose_cache[bname]
-	var c_info: Dictionary = _rest_pose_cache[child_name]
+	var b_info: Dictionary = _rest_pose_cache[bname] as Dictionary
+	var c_info: Dictionary = _rest_pose_cache[child_name] as Dictionary
 	var b_idx: int = int(b_info["idx"])
 	var b_rest: Transform3D = b_info["global_rest"] as Transform3D
 	var c_rest: Transform3D = c_info["global_rest"] as Transform3D
@@ -444,35 +502,54 @@ func _aim_bone_direction(bname: String, child_name: String, desired_dir: Vector3
 	var tgt: Vector3 = desired_dir.normalized()
 	var world_delta := Quaternion(rest_dir, tgt)
 	var rest_q: Quaternion = b_rest.basis.get_rotation_quaternion()
-	var local_q: Quaternion = rest_q.inverse() * world_delta * rest_q
+	var target_global_q: Quaternion = world_delta * rest_q
+	var parent_idx: int = skeleton.get_bone_parent(b_idx)
+	var parent_global_q: Quaternion = Quaternion.IDENTITY
+	if parent_idx >= 0:
+		skeleton.force_update_bone_child_transform(parent_idx)
+		parent_global_q = skeleton.get_bone_global_pose(parent_idx).basis.get_rotation_quaternion()
+	var local_q: Quaternion = (parent_global_q.inverse() * target_global_q).normalized()
 	skeleton.set_bone_pose_rotation(b_idx, local_q)
+	skeleton.force_update_bone_child_transform(b_idx)
 
 func _apply_natural_stance(t: float) -> void:
 	if skeleton == null or stance_mode == &"none":
 		return
 	var breath: float = sin(t * 1.65) * 0.025
+	if _rest_pose_cache.has("chest"):
+		var ch_idx: int = int((_rest_pose_cache["chest"] as Dictionary)["idx"])
+		var ch_rest_q: Quaternion = skeleton.get_bone_rest(ch_idx).basis.get_rotation_quaternion()
+		skeleton.set_bone_pose_rotation(ch_idx, ch_rest_q * Quaternion.from_euler(Vector3(breath, 0.0, 0.0)))
 	match stance_mode:
 		&"sovereign_ready":
 			# Dignified regal standing stance: arms naturally lowered at sides, sword held low-ready, shield braced cleanly at hip
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.15, -0.98, -0.10))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.08, -0.84, -0.52))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.16, -0.97, -0.14))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.06, -0.80, -0.58))
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.16, -0.96, -0.22))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.10, -0.68, -0.72))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.18, -0.95, -0.24))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.08, -0.62, -0.78))
+		&"shieldwall_brace":
+			# Battle-ready medieval shieldwall guard: shield arm raised diagonally across chest, weapon arm poised for thrust/slash
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.82, -0.52))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.06, -0.28, -0.95))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.16, -0.78, -0.60))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.55, -0.18, -0.81))
 		&"councilor_formal":
 			# Dignified aristocratic standing stance: arms naturally down at sides, forearms gently folded forward
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.14, -0.98, -0.10))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.26, -0.78, -0.56))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.14, -0.98, -0.10))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.26, -0.78, -0.56))
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.14, -0.98, -0.12))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.32, -0.72, -0.62))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.14, -0.98, -0.12))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.32, -0.72, -0.62))
 		&"halberd_guard":
 			# Marshal standing at attention holding halberd upright in right hand, left arm relaxed at side
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.90, -0.36))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.08, -0.15, -0.98))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.12, -0.98, -0.08))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.18, -0.84, -0.50))
-	if _rest_pose_cache.has("chest"):
-		var ch_idx: int = int((_rest_pose_cache["chest"] as Dictionary)["idx"])
-		skeleton.set_bone_pose_rotation(ch_idx, Quaternion.from_euler(Vector3(breath, 0.0, 0.0)))
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.88, -0.42))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.08, -0.18, -0.98))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.14, -0.98, -0.10))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.20, -0.80, -0.56))
+	skeleton.force_update_all_bone_transforms()
+	if right_socket != null:
+		right_socket.on_skeleton_update()
+	if left_socket != null:
+		left_socket.on_skeleton_update()
 
 func _collect_rig_nodes(node: Node) -> void:
 	if node is Skeleton3D and skeleton == null:
@@ -541,7 +618,9 @@ func equip_weapon(weapon: WeaponData) -> bool:
 	w_inst.scale = Vector3.ONE
 	mount.scale = Vector3.ONE
 	grip.position = weapon.grip_offset_pos
-	grip.rotation_degrees = weapon.grip_offset_rot_deg
+	# Add subtle outward 18-deg angle on left-hand shields so polearms never clip shields (Fix #14)
+	var extra_rot := Vector3(0.0, 18.0, 0.0) if (is_left and weapon.weapon_type == WeaponData.WeaponType.SHIELD) else Vector3.ZERO
+	grip.rotation_degrees = weapon.grip_offset_rot_deg + extra_rot
 	mount.add_child(w_inst)
 
 	# Standard TipMarker / MuzzlePoint inside weapon mount (Rule #104)
@@ -621,6 +700,8 @@ func measure_hand_to_weapon_distance(hand: String = "right") -> float:
 	var bidx: int = skeleton.find_bone(bname)
 	if bidx < 0:
 		return 999.0
+	skeleton.force_update_all_bone_transforms()
+	ba.on_skeleton_update()
 	var bone_world: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(bidx).origin
 	var mount_world: Vector3 = mount.global_position
 	return bone_world.distance_to(mount_world)

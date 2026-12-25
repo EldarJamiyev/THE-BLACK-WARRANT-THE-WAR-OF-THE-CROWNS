@@ -9,18 +9,19 @@ const IRON_OAK_DARK := Color(0.086, 0.068, 0.055, 0.97)  # Deep Oak Rail
 const BLACK_IRON := Color(0.090, 0.094, 0.098, 0.96)     # #171819
 const NORTHERN_SLATE := Color(0.204, 0.220, 0.227, 0.95) # #34383A
 
-# 20% Scholarly Reading Surfaces (Aged Vellum & Sepia Ink)
+# 20% Scholarly Reading Surfaces (Aged Vellum & Sepia Ink — Fix #1 Contrast)
 const AGED_VELLUM := Color(0.910, 0.871, 0.784, 0.98)    # #E8DEC8
 const VELLUM_WELL := Color(0.847, 0.800, 0.698, 0.98)    # Recessed Vellum Metric Tile
-const INK_DARK := Color(0.122, 0.094, 0.071, 1.0)        # #1F1812
+const INK_DARK := Color(0.137, 0.102, 0.071, 1.0)        # #231A12
 const INK_MUTED := Color(0.325, 0.267, 0.204, 1.0)       # Secondary Sepia Ink
 
 # 10% Royal Craftsmanship (Hammered Brass & Warm Ivory)
-const BRASS := Color(0.706, 0.576, 0.329, 1.0)           # #B49354
-const BRASS_BRIGHT := Color(0.863, 0.753, 0.525, 1.0)    # Highlight Brass
-const BRASS_MUTED := Color(0.490, 0.396, 0.227, 0.82)    # Subtle Divider Hairline
-const IVORY := Color(0.949, 0.918, 0.839, 1.0)           # Primary Light Text
-const IVORY_MUTED := Color(0.753, 0.702, 0.600, 1.0)     # Secondary Light Text
+const BRASS := Color(0.773, 0.608, 0.282, 1.0)           # #C59B48
+const BRASS_BRIGHT := Color(0.831, 0.686, 0.216, 1.0)    # #D4AF37 Gold Hover
+const BRASS_MUTED := Color(0.510, 0.415, 0.245, 0.88)    # Subtle Divider Hairline
+const BEVEL_TOP := Color(0.353, 0.290, 0.208, 0.95)      # #5A4A35 1px Top Inner Highlight
+const IVORY := Color(0.949, 0.918, 0.878, 1.0)           # #F2EAE0 Primary Warm Ivory
+const IVORY_MUTED := Color(0.722, 0.675, 0.608, 1.0)     # #B8AC9B Secondary Gold-Grey
 
 # 5% Restraint & Authority (Wax Crimson & Status Tones)
 const WAX_CRIMSON := Color(0.475, 0.184, 0.196, 1.0)     # #792F32
@@ -28,16 +29,26 @@ const WAX_CRIMSON_HOV := Color(0.580, 0.224, 0.239, 1.0)
 const STATUS_READY := Color(0.357, 0.522, 0.369, 1.0)
 
 static var _font_display: FontFile = null
+static var _font_display_tracked: FontVariation = null
 static var _font_ui: FontFile = null
 static var _font_serif: FontFile = null
 static var _font_serif_italic: FontFile = null
 static var _font_mono: FontFile = null
+static var _font_mono_tnum: FontVariation = null
 static var _icon_cache: Dictionary = {}
+static var _grain_tex: NoiseTexture2D = null
 
 static func font_display() -> FontFile:
 	if _font_display == null:
 		_font_display = _load_font("res://assets/fonts/Cinzel-Bold.ttf")
 	return _font_display
+
+static func font_display_tracked() -> Font:
+	if _font_display_tracked == null:
+		_font_display_tracked = FontVariation.new()
+		_font_display_tracked.base_font = font_display()
+		_font_display_tracked.spacing_glyph = 2
+	return _font_display_tracked
 
 static func font_ui() -> FontFile:
 	if _font_ui == null:
@@ -58,6 +69,32 @@ static func font_mono() -> FontFile:
 	if _font_mono == null:
 		_font_mono = _load_font("res://assets/fonts/JetBrainsMono-Medium.ttf")
 	return _font_mono
+
+static func font_mono_tnum() -> Font:
+	if _font_mono_tnum == null:
+		_font_mono_tnum = FontVariation.new()
+		_font_mono_tnum.base_font = font_mono()
+		# OpenType 'tnum' (1953396077) tabular lining figures so ticking currencies never jitter!
+		_font_mono_tnum.opentype_features = { 1953396077: 1 }
+	return _font_mono_tnum
+
+static func make_grain_overlay(alpha: float = 0.055) -> TextureRect:
+	if _grain_tex == null:
+		var fn := FastNoiseLite.new()
+		fn.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+		fn.frequency = 0.12
+		_grain_tex = NoiseTexture2D.new()
+		_grain_tex.width = 128
+		_grain_tex.height = 128
+		_grain_tex.seamless = true
+		_grain_tex.noise = fn
+	var tr := TextureRect.new()
+	tr.texture = _grain_tex
+	tr.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tr.stretch_mode = TextureRect.STRETCH_TILE
+	tr.modulate = Color(1.0, 0.96, 0.88, alpha)
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return tr
 
 static func _load_font(res_path: String) -> FontFile:
 	if ResourceLoader.exists(res_path):
@@ -92,10 +129,12 @@ static func build_global_theme() -> Theme:
 	th.default_font_size = 15
 
 	var btn_norm: StyleBoxFlat = make_button_style(IRON_OAK_DARK, BRASS_MUTED, 1)
-	var btn_hov: StyleBoxFlat = make_button_style(Color(0.18, 0.145, 0.115, 0.98), BRASS_BRIGHT, 1)
+	var btn_hov: StyleBoxFlat = make_button_style(Color(0.20, 0.16, 0.125, 0.98), BRASS_BRIGHT, 1)
 	var btn_prs: StyleBoxFlat = make_button_style(WAX_CRIMSON, BRASS_BRIGHT, 1)
-	var btn_foc: StyleBoxFlat = make_button_style(Color(0.17, 0.14, 0.11, 0.98), BRASS_BRIGHT, 2)
-	var btn_dis: StyleBoxFlat = make_button_style(Color(0.10, 0.09, 0.08, 0.55), Color(0.32, 0.28, 0.22, 0.45), 1)
+	btn_prs.content_margin_top = 8
+	btn_prs.content_margin_bottom = 6
+	var btn_foc: StyleBoxFlat = make_button_style(Color(0.18, 0.145, 0.115, 0.98), BRASS_BRIGHT, 2)
+	var btn_dis: StyleBoxFlat = make_button_style(Color(0.11, 0.095, 0.082, 0.72), Color(0.58, 0.48, 0.32, 0.48), 1)
 
 	th.set_stylebox("normal", "Button", btn_norm)
 	th.set_stylebox("hover", "Button", btn_hov)
@@ -105,7 +144,35 @@ static func build_global_theme() -> Theme:
 	th.set_color("font_color", "Button", IVORY)
 	th.set_color("font_hover_color", "Button", BRASS_BRIGHT)
 	th.set_color("font_pressed_color", "Button", IVORY)
-	th.set_color("font_disabled_color", "Button", Color(0.55, 0.50, 0.44, 0.7))
+	th.set_color("font_disabled_color", "Button", Color(0.72, 0.66, 0.56, 0.76))
+
+	# Hammered-Brass VScrollBar & HScrollBar on Dark Oak Tracks (Fix #90)
+	var sb_track := StyleBoxFlat.new()
+	sb_track.bg_color = Color(0.09, 0.075, 0.06, 0.92)
+	sb_track.border_color = Color(0.32, 0.26, 0.18, 0.65)
+	sb_track.set_border_width_all(1)
+	sb_track.set_corner_radius_all(4)
+	sb_track.content_margin_left = 3
+	sb_track.content_margin_right = 3
+	var sb_grab := StyleBoxFlat.new()
+	sb_grab.bg_color = BRASS
+	sb_grab.border_color = BRASS_BRIGHT
+	sb_grab.set_border_width_all(1)
+	sb_grab.set_corner_radius_all(4)
+	var sb_grab_hov := sb_grab.duplicate() as StyleBoxFlat
+	sb_grab_hov.bg_color = BRASS_BRIGHT
+	th.set_stylebox("scroll", "VScrollBar", sb_track)
+	th.set_stylebox("grabber", "VScrollBar", sb_grab)
+	th.set_stylebox("grabber_highlight", "VScrollBar", sb_grab_hov)
+	th.set_stylebox("grabber_pressed", "VScrollBar", sb_grab_hov)
+
+	# Rich TooltipPanel styling (CK3-style dark oak & hammered brass tooltips)
+	var tt_sb := make_oak_bar_style(false)
+	tt_sb.bg_color = Color(0.08, 0.068, 0.055, 0.96)
+	th.set_stylebox("panel", "TooltipPanel", tt_sb)
+	th.set_color("font_color", "TooltipLabel", IVORY)
+	th.set_font("font", "TooltipLabel", font_ui())
+	th.set_font_size("font_size", "TooltipLabel", 14)
 
 	var le_bg: StyleBoxFlat = make_button_style(BLACK_IRON, BRASS_MUTED, 1)
 	le_bg.content_margin_left = 12
@@ -279,7 +346,7 @@ static func make_button_style(bg: Color, border: Color, bw: int = 1) -> StyleBox
 	return sb
 
 static func style_display_label(lbl: Label, size_px: int, col: Color = IVORY) -> void:
-	lbl.add_theme_font_override("font", font_display())
+	lbl.add_theme_font_override("font", font_display_tracked())
 	lbl.add_theme_font_size_override("font_size", size_px)
 	lbl.add_theme_color_override("font_color", col)
 
@@ -294,7 +361,7 @@ static func style_serif_label(lbl: Label, size_px: int, col: Color = INK_DARK, i
 	lbl.add_theme_color_override("font_color", col)
 
 static func style_mono_label(lbl: Label, size_px: int, col: Color = IVORY) -> void:
-	lbl.add_theme_font_override("font", font_mono())
+	lbl.add_theme_font_override("font", font_mono_tnum())
 	lbl.add_theme_font_size_override("font_size", size_px)
 	lbl.add_theme_color_override("font_color", col)
 

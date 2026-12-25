@@ -88,6 +88,59 @@ func load_art_texture(rel_path: String) -> Texture2D:
 			return tex
 	return _get_fallback_texture()
 
+func load_pbr_tex(slug: String, map_name: String) -> Texture2D:
+	## Loads genuine CC0 Poly Haven PBR Albedo/Normal/Roughness map from res://assets/pbr/<slug>/<map_name>.jpg
+	var key: String = "pbr:%s:%s" % [slug, map_name]
+	if _texture_cache.has(key):
+		return _texture_cache[key] as Texture2D
+	var res_p: String = "res://assets/pbr/%s/%s.jpg" % [slug, map_name]
+	if ResourceLoader.exists(res_p):
+		var loaded: Texture2D = ResourceLoader.load(res_p) as Texture2D
+		if loaded != null:
+			_texture_cache[key] = loaded
+			return loaded
+	var abs_p: String = ProjectSettings.globalize_path(res_p)
+	if FileAccess.file_exists(abs_p):
+		var img := Image.new()
+		if img.load(abs_p) == OK and not img.is_empty():
+			var tex := ImageTexture.create_from_image(img)
+			_texture_cache[key] = tex
+			return tex
+	return null
+
+func load_hdri_tex(filename: String = "nordic_dawn.hdr") -> Texture2D:
+	var res_p: String = "res://assets/hdri/%s" % filename
+	if ResourceLoader.exists(res_p):
+		var loaded: Texture2D = ResourceLoader.load(res_p) as Texture2D
+		if loaded != null:
+			return loaded
+	var abs_p: String = ProjectSettings.globalize_path(res_p)
+	if FileAccess.file_exists(abs_p):
+		var img := Image.new()
+		if img.load(abs_p) == OK and not img.is_empty():
+			return ImageTexture.create_from_image(img)
+	return null
+
+func make_pbr_material(slug: String, tint: Color = Color.WHITE, uv_scale: Vector3 = Vector3.ONE, triplanar: bool = false, roughness_mult: float = 1.0, metallic_val: float = 0.0, normal_scale: float = 1.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = tint
+	var alb: Texture2D = load_pbr_tex(slug, "albedo")
+	if alb != null:
+		m.albedo_texture = alb
+	var nrm: Texture2D = load_pbr_tex(slug, "normal")
+	if nrm != null:
+		m.normal_enabled = true
+		m.normal_texture = nrm
+		m.normal_scale = normal_scale
+	var rgh: Texture2D = load_pbr_tex(slug, "roughness")
+	if rgh != null:
+		m.roughness_texture = rgh
+	m.roughness = roughness_mult
+	m.metallic = metallic_val
+	m.uv1_triplanar = triplanar
+	m.uv1_scale = uv_scale
+	return m
+
 func _get_fallback_texture() -> ImageTexture:
 	if _fallback_tex != null:
 		return _fallback_tex

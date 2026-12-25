@@ -69,45 +69,60 @@ func _setup_environment_and_sun() -> void:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
-	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.16, 0.25, 0.38)
-	sky_mat.sky_horizon_color = Color(0.64, 0.70, 0.76)
-	sky_mat.sky_curve = 0.14
-	sky_mat.ground_bottom_color = Color(0.08, 0.10, 0.13)
-	sky_mat.ground_horizon_color = Color(0.46, 0.52, 0.58)
-	sky_mat.sun_angle_max = 18.0
-	sky_mat.sun_curve = 0.08
-	sky.sky_material = sky_mat
-	_sky_mat = sky_mat
+	var hdri_tex: Texture2D = Vault.load_hdri_tex("nordic_dawn.hdr")
+	if hdri_tex != null:
+		var pano := PanoramaSkyMaterial.new()
+		pano.panorama = hdri_tex
+		pano.energy_multiplier = 0.82
+		sky.sky_material = pano
+	else:
+		var sky_mat := ProceduralSkyMaterial.new()
+		sky_mat.sky_top_color = Color(0.16, 0.25, 0.38)
+		sky_mat.sky_horizon_color = Color(0.64, 0.70, 0.76)
+		sky_mat.sky_curve = 0.14
+		sky_mat.ground_bottom_color = Color(0.08, 0.10, 0.13)
+		sky_mat.ground_horizon_color = Color(0.46, 0.52, 0.58)
+		sky_mat.sun_angle_max = 18.0
+		sky_mat.sun_curve = 0.08
+		sky.sky_material = sky_mat
+		_sky_mat = sky_mat
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.52
+	env.ambient_light_energy = 0.48
+	# ACES Filmic tonemapping + SSAO + SSIL + high-threshold soft bloom + atmospheric fog (Fixes #46-#51)
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 1.04
+	env.tonemap_white = 6.0
+	env.tonemap_exposure = 0.98
 	env.ssao_enabled = true
 	env.ssao_radius = 1.6
-	env.ssao_intensity = 1.15
+	env.ssao_intensity = 1.25
+	env.ssil_enabled = true
+	env.ssil_intensity = 0.55
 	env.glow_enabled = true
-	env.glow_intensity = 0.26
-	env.glow_bloom = 0.10
+	env.glow_hdr_threshold = 1.15
+	env.glow_intensity = 0.28
+	env.glow_bloom = 0.09
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.56, 0.63, 0.70)
-	env.fog_density = 0.0022
-	env.fog_aerial_perspective = 0.72
+	env.fog_light_color = Color(0.56, 0.63, 0.72)
+	env.fog_density = 0.0024
+	env.fog_aerial_perspective = 0.74
 	_world_env = env
 
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 
+	# Dramatic raking 25-degree alpine dawn sunlight with soft 4-split PSSM shadows (Fixes #50, #53, #55)
 	sun_light = DirectionalLight3D.new()
-	sun_light.light_color = Color(1.0, 0.91, 0.78)
-	sun_light.light_energy = 1.56
+	sun_light.light_color = Color(1.0, 0.90, 0.75)
+	sun_light.light_energy = 1.54
 	sun_light.shadow_enabled = true
-	sun_light.shadow_bias = 0.035
+	sun_light.shadow_bias = 0.03
+	sun_light.shadow_normal_bias = 1.5
+	sun_light.shadow_blur = 2.0
 	sun_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun_light.directional_shadow_max_distance = 210.0
-	sun_light.rotation_degrees = Vector3(-34.0, -42.0, 0.0) # Crisp Nordic dawn relief sunlight
+	sun_light.directional_shadow_max_distance = 220.0
+	sun_light.rotation_degrees = Vector3(-25.0, -44.0, 0.0)
 	add_child(sun_light)
 
 func _load_world_maps() -> void:
@@ -146,10 +161,14 @@ func _build_terrain_and_ocean() -> void:
 	terrain_mat.set_shader_parameter("heightmap_tex", h_tex)
 	terrain_mat.set_shader_parameter("polity_tex", p_tex)
 	terrain_mat.set_shader_parameter("river_tex", r_tex)
-	terrain_mat.set_shader_parameter("tex_rock", Vault.load_art_texture("assets/textures/micro/alpine-rock.webp"))
-	terrain_mat.set_shader_parameter("tex_grass", Vault.load_art_texture("assets/textures/micro/meadow-grass.webp"))
+	terrain_mat.set_shader_parameter("tex_rock", Vault.load_pbr_tex("granite_cliff", "albedo"))
+	terrain_mat.set_shader_parameter("tex_rock_nrm", Vault.load_pbr_tex("granite_cliff", "normal"))
+	terrain_mat.set_shader_parameter("tex_grass", Vault.load_pbr_tex("meadow_grass", "albedo"))
+	terrain_mat.set_shader_parameter("tex_grass_nrm", Vault.load_pbr_tex("meadow_grass", "normal"))
 	terrain_mat.set_shader_parameter("tex_forest", Vault.load_art_texture("assets/textures/micro/forest-floor.webp"))
-	terrain_mat.set_shader_parameter("tex_snow", Vault.load_art_texture("assets/textures/micro/alpine-snow.webp"))
+	terrain_mat.set_shader_parameter("tex_snow", Vault.load_pbr_tex("alpine_snow", "albedo"))
+	terrain_mat.set_shader_parameter("tex_snow_nrm", Vault.load_pbr_tex("alpine_snow", "normal"))
+	terrain_mat.set_shader_parameter("use_pbr_normals", Vault.load_pbr_tex("granite_cliff", "normal") != null)
 	terrain_mat.set_shader_parameter("height_scale", HEIGHT_SCALE)
 	terrain_mat.set_shader_parameter("political_blend", 0.20)
 	terrain_mat.set_shader_parameter("parchment_blend", 0.0)
@@ -570,6 +589,8 @@ func _build_instanced_forests() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true
 	mat.roughness = 0.88
+	mat.subsurf_scatter_enabled = true
+	mat.subsurf_scatter_strength = 0.30
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 	var rng := RandomNumberGenerator.new()
@@ -826,6 +847,13 @@ func _setup_camera_and_snow() -> void:
 	camera.fov = 44.0
 	camera.near = 0.2
 	camera.far = 520.0
+	# Subtle cinematic far Depth-of-Field enabled during Title Screen orbit (Fix #58)
+	var cam_attr := CameraAttributesPractical.new()
+	cam_attr.dof_blur_far_enabled = true
+	cam_attr.dof_blur_far_distance = 22.0
+	cam_attr.dof_blur_far_transition = 28.0
+	cam_attr.dof_blur_amount = 0.08
+	camera.attributes = cam_attr
 	camera_rig.add_child(camera)
 
 	# Atmospheric 3D Snow Flurries
@@ -1058,11 +1086,13 @@ func _process(delta: float) -> void:
 			if _march_line_mesh != null:
 				_march_line_mesh.clear_surfaces()
 
-	# Camera controls & smooth damping
+	# Camera controls & smooth damping (Title Screen frames Blackthorne Keep cleanly on right rule-of-thirds line!)
+	if camera != null and camera.attributes is CameraAttributesPractical:
+		(camera.attributes as CameraAttributesPractical).dof_blur_far_enabled = title_orbit_mode
 	if title_orbit_mode:
-		target_cam_yaw += delta * 0.07
-		target_cam_dist = 11.8
-		cam_pitch = -0.38
+		target_cam_yaw += delta * 0.05
+		target_cam_dist = 12.6
+		cam_pitch = -0.34
 	else:
 		var move := Vector3.ZERO
 		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
@@ -1094,7 +1124,7 @@ func _process(delta: float) -> void:
 	camera_rig.position = cam_target
 	var offset := Vector3(0.0, sin(-cam_pitch) * cam_dist, cos(-cam_pitch) * cam_dist).rotated(Vector3.UP, cam_yaw)
 	camera.position = offset
-	var look_offset := Vector3(-1.35, 1.15, 0.0).rotated(Vector3.UP, cam_yaw) if title_orbit_mode else Vector3(0.0, 1.0, 0.0)
+	var look_offset := Vector3(-2.35, 1.05, 0.0).rotated(Vector3.UP, cam_yaw) if title_orbit_mode else Vector3(0.0, 1.0, 0.0)
 	camera.look_at(cam_target + look_offset, Vector3.UP)
 
 	snow_particles.emitting = (cam_dist < 58.0) and (cam_target.z < 12.0 or CampaignState.is_winter)
@@ -1179,7 +1209,7 @@ func _update_screen_labels() -> void:
 		var rec: Dictionary = _settlement_labels[sid]
 		var pill: PanelContainer = rec["panel"]
 		var is_cap: bool = rec["is_cap"]
-		if title_orbit_mode or (not is_cap and cam_dist > 54.0):
+		if title_orbit_mode or (not is_cap and cam_dist > 34.0):
 			pill.visible = false
 			continue
 		var wp: Vector3 = _settlement_positions.get(sid, Vector3.ZERO)

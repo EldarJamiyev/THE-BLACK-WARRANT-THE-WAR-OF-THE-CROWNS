@@ -5,6 +5,9 @@ extends Control
 signal return_to_atlas_requested()
 
 var _lbl_weapons: Label = null
+var _lbl_resources: Label = null
+var _nameplates_layer: Control = null
+var _nameplate_panels: Dictionary = {}
 var _interact_host: CenterContainer = null
 var _interact_panel: PanelContainer = null
 var _lbl_interact_key: Label = null
@@ -20,15 +23,22 @@ func _ready() -> void:
 
 	_sync_weapons_from_campaign()
 
-	# Compact Top Sovereign Command Bar (< 3% viewport footprint, leaving 95%+ of the 3D Great Hall open)
+	# Clean 2D Screen-Projected NPC Nameplate Layer (zero torch-flame collision, distance fade — Fixes #37 & #77)
+	_nameplates_layer = Control.new()
+	_nameplates_layer.name = "KeepNpcNameplates"
+	_nameplates_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_nameplates_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_nameplates_layer)
+
+	# Compact Top Sovereign Command Bar (< 4% viewport footprint, leaving 95%+ of the 3D Great Hall open)
 	var top := PanelContainer.new()
 	top.name = "KeepCommandBar"
 	top.anchor_left = 0.5
 	top.anchor_right = 0.5
-	top.offset_left = -470
-	top.offset_right = 470
+	top.offset_left = -540
+	top.offset_right = 540
 	top.offset_top = 12
-	top.offset_bottom = 70
+	top.offset_bottom = 74
 	top.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	add_child(top)
 
@@ -68,6 +78,12 @@ func _ready() -> void:
 	UITokens.style_ui_label(_lbl_weapons, 12, UITokens.IVORY)
 	vb.add_child(_lbl_weapons)
 	_refresh_weapon_readout()
+
+	_lbl_resources = Label.new()
+	_lbl_resources.name = "KeepResourceStrip"
+	UITokens.style_mono_label(_lbl_resources, 11, UITokens.BRASS)
+	vb.add_child(_lbl_resources)
+	_refresh_resources()
 
 	var btn_bar := HBoxContainer.new()
 	btn_bar.add_theme_constant_override("separation", 8)
@@ -195,6 +211,78 @@ func _sync_weapons_from_campaign() -> void:
 		_right_weapon_id = right_val as String
 	if left_val is String and not (left_val as String).is_empty():
 		_left_weapon_id = left_val as String
+
+func _refresh_resources() -> void:
+	if _lbl_resources == null or CampaignState == null:
+		return
+	_lbl_resources.text = "Treasury: %s SM  ·  Grain: %s t  ·  Day %d (%02d:00)" % [
+		UITokens.format_int(CampaignState.treasury_sm),
+		UITokens.format_int(CampaignState.winter_grain_t),
+		CampaignState.campaign_day,
+		CampaignState.hour_of_day
+	]
+
+func update_npc_nameplates(cam: Camera3D, entries: Array[Dictionary]) -> void:
+	if _nameplates_layer == null or cam == null or not visible:
+		return
+	_refresh_resources()
+	var vp: Vector2 = get_viewport().get_visible_rect().size
+	var placed: Array[Rect2] = []
+	for e: Dictionary in entries:
+		var id: String = str(e.get("id", ""))
+		if not _nameplate_panels.has(id):
+			var p := PanelContainer.new()
+			p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color(0.085, 0.068, 0.052, 0.88)
+			sb.border_color = UITokens.BRASS_MUTED
+			sb.set_border_width_all(1)
+			sb.set_corner_radius_all(4)
+			sb.shadow_color = Color(0.0, 0.0, 0.0, 0.55)
+			sb.shadow_size = 6
+			sb.content_margin_left = 10
+			sb.content_margin_right = 10
+			sb.content_margin_top = 3
+			sb.content_margin_bottom = 3
+			p.add_theme_stylebox_override("panel", sb)
+			var nvb := VBoxContainer.new()
+			nvb.add_theme_constant_override("separation", 0)
+			nvb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			p.add_child(nvb)
+			var l1 := Label.new()
+			l1.text = str(e.get("name", "")).to_upper()
+			l1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			l1.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			UITokens.style_display_label(l1, 12, UITokens.IVORY)
+			nvb.add_child(l1)
+			var l2 := Label.new()
+			l2.text = str(e.get("title", ""))
+			l2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			l2.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			UITokens.style_ui_label(l2, 10, UITokens.BRASS)
+			nvb.add_child(l2)
+			_nameplates_layer.add_child(p)
+			_nameplate_panels[id] = p
+
+		var panel: PanelContainer = _nameplate_panels[id] as PanelContainer
+		var wp: Vector3 = e.get("pos", Vector3.ZERO) as Vector3
+		var dist: float = cam.global_position.distance_to(wp)
+		if cam.is_position_behind(wp) or dist > 20.0:
+			panel.visible = false
+			continue
+		var sp: Vector2 = cam.unproject_position(wp)
+		var sz: Vector2 = panel.size
+		var rx: float = clampf(sp.x - sz.x * 0.5, 14.0, vp.x - sz.x - 14.0)
+		var ry: float = clampf(sp.y - sz.y - 12.0, 84.0, vp.y - sz.y - 80.0)
+		var rect := Rect2(rx, ry, sz.x, sz.y)
+		# Collision separation so councilor badges never stack on each other
+		for prev: Rect2 in placed:
+			if prev.grow(4.0).intersects(rect):
+				rect.position.y = maxf(84.0, prev.position.y - sz.y - 6.0)
+		placed.append(rect)
+		panel.position = rect.position
+		panel.modulate.a = clampf(1.0 - maxf(0.0, (dist - 12.0) / 8.0), 0.25, 1.0)
+		panel.visible = true
 
 func _refresh_weapon_readout() -> void:
 	if _lbl_weapons == null:

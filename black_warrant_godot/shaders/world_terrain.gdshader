@@ -6,9 +6,13 @@ uniform sampler2D polity_tex : filter_linear, repeat_disable;
 uniform sampler2D river_tex : filter_linear, repeat_disable;
 
 uniform sampler2D tex_rock : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D tex_rock_nrm : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D tex_grass : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D tex_grass_nrm : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D tex_forest : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D tex_snow : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D tex_snow_nrm : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform bool use_pbr_normals = false;
 
 uniform float height_scale = 20.0;
 uniform float political_blend : hint_range(0.0, 1.0) = 0.14;
@@ -191,19 +195,20 @@ void fragment() {
 	vec3 seabed = vec3(0.025, 0.055, 0.095);
 	terrain_col = mix(seabed, terrain_col, smoothstep(0.15, 0.55, v_land));
 
-	// Procedural micro-bump normal perturbation so rock cliffs & ridges pop under directional sunlight!
-	float bump_h = mix(n_crag, n_fine, snow_mask) * (1.0 - river_m);
-	vec3 dpdx = dFdx(VERTEX);
-	vec3 dpdy = dFdy(VERTEX);
-	float dhdx = dFdx(bump_h);
-	float dhdy = dFdy(bump_h);
-	vec3 surf_grad = normalize(cross(dpdx, dpdy));
-	float bump_strength = mix(0.28, 0.07, snow_mask) * (1.0 - parchment_blend * 0.7);
-	NORMAL = normalize(NORMAL - (dpdx * dhdx + dpdy * dhdy) * bump_strength * 4.5 + surf_grad * 0.0001);
+	// True CC0 Poly Haven Normal Maps blended across Meadow, Granite Cliff (>38 deg) & Glacial Snow (Fixes #16, #18, #24, #25)
+	if (use_pbr_normals) {
+		vec3 n_grass_m = texture(tex_grass_nrm, tile_uv).rgb;
+		vec3 n_rock_m = texture(tex_rock_nrm, tile_uv * 0.9).rgb;
+		vec3 n_snow_m = texture(tex_snow_nrm, tile_uv * 0.75).rgb;
+		vec3 n_blend = mix(n_grass_m, n_rock_m, clamp(cliff_mask + smoothstep(0.24, 0.48, elev_land) * 0.7, 0.0, 1.0));
+		n_blend = mix(n_blend, n_snow_m, snow_mask * 0.85);
+		NORMAL_MAP = n_blend;
+		NORMAL_MAP_DEPTH = mix(1.05, 0.25, max(parchment_blend, river_m * 0.75));
+	}
 
 	ALBEDO = terrain_col;
-	float base_rough = mix(0.92, 0.62, snow_mask);
-	ROUGHNESS = mix(base_rough, mix(0.12, 0.38, waterfall_m), river_m);
+	float base_rough = mix(0.90, 0.65, snow_mask);
+	ROUGHNESS = mix(base_rough, mix(0.12, 0.36, waterfall_m), river_m);
 	METALLIC = mix(0.02, 0.24 * (1.0 - waterfall_m), river_m);
-	SPECULAR = mix(0.45, 0.85, max(river_m, snow_mask * 0.5));
+	SPECULAR = mix(0.45, 0.85, max(river_m, snow_mask * 0.45));
 }

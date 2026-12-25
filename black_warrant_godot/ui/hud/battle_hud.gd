@@ -1,7 +1,8 @@
 class_name BattleHUD
 extends Control
-## BattleHUD — Distinct Command Identity for Real-Time 3D Tactical Battles (Top Force Bars,
-## Compact Left Vanguard Card, Bottom Order Bar with Wax Crimson Active State, Right 3-Line Event Feed).
+## BattleHUD — Distinct Command Identity for Real-Time 3D Tactical Battles:
+## Metallic Balance-of-Power Bar, Live Tactical Minimap & Compass, 42px SVG Command Bar,
+## Clean 14px Source Sans Field Dispatch, and Slow-Mo Vignette Feedback.
 
 signal order_issued(order_id: String)
 signal exit_requested()
@@ -14,6 +15,9 @@ var _bar_enemy: ProgressBar
 var _lbl_order_badge: Label
 var _lbl_vanguard_info: Label
 var _lbl_events: Label
+var _minimap_canvas: Control
+var _minimap_units: Array[Dictionary] = []
+var _slowmo_vignette: ColorRect
 var _order_buttons: Dictionary = {}
 var _event_lines: Array[String] = []
 
@@ -21,21 +25,34 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
+	_build_slowmo_overlay()
 	_build_top_force_bar()
-	_build_left_vanguard_card()
+	_build_left_vanguard_and_minimap()
 	_build_bottom_orders()
 	_build_right_event_feed()
 	set_active_order("shieldwall")
 	Events.unit_killed.connect(_on_unit_killed)
 
+func _build_slowmo_overlay() -> void:
+	_slowmo_vignette = ColorRect.new()
+	_slowmo_vignette.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_slowmo_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_slowmo_vignette.color = Color(0.08, 0.14, 0.22, 0.18)
+	_slowmo_vignette.visible = false
+	add_child(_slowmo_vignette)
+
+func set_slow_mo_visual(active_slow: bool) -> void:
+	if _slowmo_vignette != null:
+		_slowmo_vignette.visible = active_slow
+
 func _build_top_force_bar() -> void:
 	var panel := PanelContainer.new()
 	panel.anchor_left = 0.5
 	panel.anchor_right = 0.5
-	panel.offset_left = -380
-	panel.offset_right = 380
+	panel.offset_left = -450
+	panel.offset_right = 450
 	panel.offset_top = 14
-	panel.offset_bottom = 82
+	panel.offset_bottom = 86
 	panel.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	add_child(panel)
 
@@ -50,28 +67,43 @@ func _build_top_force_bar() -> void:
 	vb.add_child(_lbl_title)
 
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", 10)
 	vb.add_child(row)
 
 	_lbl_friendly = Label.new()
-	UITokens.style_mono_label(_lbl_friendly, 12, UITokens.IVORY)
+	UITokens.style_mono_label(_lbl_friendly, 14, UITokens.IVORY)
 	row.add_child(_lbl_friendly)
+
+	var cap_l := ColorRect.new()
+	cap_l.color = UITokens.BRASS_BRIGHT
+	cap_l.custom_minimum_size = Vector2(3, 14)
+	row.add_child(cap_l)
 
 	_bar_friendly = _make_force_bar(UITokens.BRASS)
 	row.add_child(_bar_friendly)
 
+	var clash_pip := ColorRect.new()
+	clash_pip.color = UITokens.IVORY
+	clash_pip.custom_minimum_size = Vector2(3, 16)
+	row.add_child(clash_pip)
+
 	_bar_enemy = _make_force_bar(UITokens.WAX_CRIMSON_HOV)
 	row.add_child(_bar_enemy)
 
+	var cap_r := ColorRect.new()
+	cap_r.color = UITokens.BRASS_BRIGHT
+	cap_r.custom_minimum_size = Vector2(3, 14)
+	row.add_child(cap_r)
+
 	_lbl_enemy = Label.new()
-	UITokens.style_mono_label(_lbl_enemy, 12, Color(0.92, 0.62, 0.58))
+	UITokens.style_mono_label(_lbl_enemy, 14, Color(0.95, 0.65, 0.60))
 	row.add_child(_lbl_enemy)
 
 func _make_force_bar(fill_col: Color) -> ProgressBar:
 	var pb := ProgressBar.new()
 	pb.show_percentage = false
 	pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	pb.custom_minimum_size = Vector2(120, 12)
+	pb.custom_minimum_size = Vector2(130, 14)
 	pb.max_value = 100.0
 	pb.value = 100.0
 	var bg := StyleBoxFlat.new()
@@ -84,69 +116,102 @@ func _make_force_bar(fill_col: Color) -> ProgressBar:
 	pb.add_theme_stylebox_override("fill", fg)
 	return pb
 
-func _build_left_vanguard_card() -> void:
+func _build_left_vanguard_and_minimap() -> void:
 	var panel := PanelContainer.new()
 	panel.offset_left = 18
 	panel.offset_top = 98
-	panel.offset_right = 248
-	panel.offset_bottom = 198
+	panel.offset_right = 270
+	panel.offset_bottom = 336
 	panel.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	add_child(panel)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 4)
+	vb.add_theme_constant_override("separation", 6)
 	panel.add_child(vb)
 
 	var hdr := Label.new()
-	hdr.text = "THE BLACK BANNER"
-	UITokens.style_display_label(hdr, 13, UITokens.BRASS_BRIGHT)
+	hdr.text = "THE BLACK BANNER · TACTICAL MAP"
+	UITokens.style_display_label(hdr, 12, UITokens.BRASS_BRIGHT)
 	vb.add_child(hdr)
 
 	_lbl_vanguard_info = Label.new()
 	_lbl_vanguard_info.text = "Eldar Garamov · Vanguard & Arbalests"
-	UITokens.style_ui_label(_lbl_vanguard_info, 12, UITokens.IVORY_MUTED)
+	UITokens.style_ui_label(_lbl_vanguard_info, 13, UITokens.IVORY_MUTED)
 	vb.add_child(_lbl_vanguard_info)
 
 	_lbl_order_badge = Label.new()
-	UITokens.style_mono_label(_lbl_order_badge, 12, UITokens.BRASS_BRIGHT)
+	UITokens.style_mono_label(_lbl_order_badge, 13, UITokens.BRASS_BRIGHT)
 	vb.add_child(_lbl_order_badge)
+
+	# Live Orthogonal Tactical Minimap + N/S Compass over Greybridge Gorge
+	var map_frame := PanelContainer.new()
+	map_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	map_frame.add_theme_stylebox_override("panel", UITokens.make_button_style(Color(0.06, 0.08, 0.09, 0.96), UITokens.BRASS_MUTED, 1))
+	vb.add_child(map_frame)
+
+	_minimap_canvas = Control.new()
+	_minimap_canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_minimap_canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_minimap_canvas.draw.connect(_draw_tactical_minimap)
+	map_frame.add_child(_minimap_canvas)
+
+func _draw_tactical_minimap() -> void:
+	if _minimap_canvas == null:
+		return
+	var sz: Vector2 = _minimap_canvas.size
+	var mid_y: float = sz.y * 0.5
+	# River band + Greybridge Stone Arch center
+	_minimap_canvas.draw_rect(Rect2(0.0, mid_y - 12.0, sz.x, 24.0), Color(0.10, 0.22, 0.28, 0.85))
+	_minimap_canvas.draw_rect(Rect2(sz.x * 0.5 - 8.0, mid_y - 16.0, 16.0, 32.0), Color(0.56, 0.50, 0.40, 0.95))
+	# Compass N indicator
+	_minimap_canvas.draw_string(UITokens.font_display(), Vector2(sz.x * 0.5 - 4.0, 13.0), "N", HORIZONTAL_ALIGNMENT_CENTER, -1, 11, UITokens.BRASS_BRIGHT)
+	# Live unit positions mapped from world [-28..28] x [-22..22]
+	for u: Dictionary in _minimap_units:
+		var wp: Vector3 = u.get("pos", Vector3.ZERO) as Vector3
+		var px: float = clampf((wp.x / 56.0 + 0.5) * sz.x, 6.0, sz.x - 6.0)
+		var py: float = clampf((wp.z / 44.0 + 0.5) * sz.y, 6.0, sz.y - 6.0)
+		var col: Color = UITokens.BRASS_BRIGHT if bool(u.get("eldar", false)) else (Color(0.84, 0.72, 0.42) if bool(u.get("friendly", false)) else Color(0.82, 0.24, 0.22))
+		var rad: float = 4.2 if bool(u.get("eldar", false)) else 2.8
+		_minimap_canvas.draw_circle(Vector2(px, py), rad, col)
 
 func _build_right_event_feed() -> void:
 	var panel := PanelContainer.new()
 	panel.anchor_left = 1.0
 	panel.anchor_right = 1.0
-	panel.offset_left = -286
+	panel.offset_left = -312
 	panel.offset_right = -18
 	panel.offset_top = 98
-	panel.offset_bottom = 192
+	panel.offset_bottom = 204
 	panel.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	add_child(panel)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 4)
+	vb.add_theme_constant_override("separation", 5)
 	panel.add_child(vb)
 
 	var hdr := Label.new()
 	hdr.text = "FIELD DISPATCH"
-	UITokens.style_display_label(hdr, 12, UITokens.BRASS)
+	UITokens.style_display_label(hdr, 13, UITokens.BRASS_BRIGHT)
 	vb.add_child(hdr)
 
+	# Clean 14px Source Sans 3 Regular for maximum battlefield readability (Fix #86)
 	_lbl_events = Label.new()
 	_lbl_events.text = "Shieldwall formed on southern arch."
 	_lbl_events.autowrap_mode = TextServer.AUTOWRAP_WORD
-	UITokens.style_serif_label(_lbl_events, 12, UITokens.IVORY_MUTED, true)
+	UITokens.style_ui_label(_lbl_events, 14, UITokens.IVORY)
 	vb.add_child(_lbl_events)
 
 func _build_bottom_orders() -> void:
+	# 42px+ Ergonomic Bottom Tactical Command Bar with Crisp Hammered-Brass SVG Icons (Fix #84)
 	var bar := PanelContainer.new()
 	bar.anchor_left = 0.5
 	bar.anchor_top = 1.0
 	bar.anchor_right = 0.5
 	bar.anchor_bottom = 1.0
-	bar.offset_left = -580
-	bar.offset_right = 580
-	bar.offset_top = -70
-	bar.offset_bottom = -16
+	bar.offset_left = -635
+	bar.offset_right = 635
+	bar.offset_top = -74
+	bar.offset_bottom = -14
 	bar.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	add_child(bar)
 
@@ -155,10 +220,17 @@ func _build_bottom_orders() -> void:
 	hb.add_theme_constant_override("separation", 6)
 	bar.add_child(hb)
 
-	for ord: Array in [["F1 Hold", "hold"], ["F2 Shieldwall", "shieldwall"], ["F3 Charge", "charge"], ["F4 Volley", "volley"]]:
+	for ord: Array in [
+		["F1 Hold", "hold", "tac_hold"],
+		["F2 Shieldwall", "shieldwall", "tac_shieldwall"],
+		["F3 Charge", "charge", "tac_charge"],
+		["F4 Volley", "volley", "tac_volley"]
+	]:
 		var b := Button.new()
 		b.text = str(ord[0])
-		b.custom_minimum_size = Vector2(102, 36)
+		b.icon = UITokens.icon(str(ord[2]))
+		b.custom_minimum_size = Vector2(124, 42)
+		b.add_theme_font_size_override("font_size", 14)
 		var oid: String = str(ord[1])
 		b.pressed.connect(func() -> void:
 			set_active_order(oid)
@@ -167,26 +239,35 @@ func _build_bottom_orders() -> void:
 		hb.add_child(b)
 		_order_buttons[oid] = b
 
-	for spec: Array in [["[R] Rally", "rally"], ["[T] Brace", "brace"], ["[G] Fire", "fire_volley"], ["[V] Lead", "hero_mode"]]:
+	for spec: Array in [
+		["[R] Rally", "rally", "tac_rally"],
+		["[T] Brace", "brace", "tac_brace"],
+		["[G] Fire", "fire_volley", "tac_fire"],
+		["[V] Lead", "hero_mode", "tac_lead"]
+	]:
 		var ab := Button.new()
 		ab.text = str(spec[0])
-		ab.custom_minimum_size = Vector2(94, 36)
+		ab.icon = UITokens.icon(str(spec[2]))
+		ab.custom_minimum_size = Vector2(114, 42)
 		ab.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
 		ab.add_theme_font_override("font", UITokens.font_display())
-		ab.add_theme_font_size_override("font_size", 12)
+		ab.add_theme_font_size_override("font_size", 13)
 		var aid: String = str(spec[1])
 		ab.pressed.connect(func() -> void: order_issued.emit(aid))
 		hb.add_child(ab)
 
 	var b_slow := Button.new()
 	b_slow.text = "Slow-Mo"
-	b_slow.custom_minimum_size = Vector2(88, 36)
+	b_slow.icon = UITokens.icon("tac_slowmo")
+	b_slow.custom_minimum_size = Vector2(112, 42)
+	b_slow.add_theme_font_size_override("font_size", 14)
 	b_slow.pressed.connect(func() -> void: order_issued.emit("slow_mo"))
 	hb.add_child(b_slow)
 
 	var b_ret := Button.new()
 	b_ret.text = "Return"
-	b_ret.custom_minimum_size = Vector2(84, 36)
+	b_ret.custom_minimum_size = Vector2(88, 42)
+	b_ret.add_theme_font_size_override("font_size", 14)
 	b_ret.pressed.connect(func() -> void: exit_requested.emit())
 	hb.add_child(b_ret)
 
@@ -200,13 +281,19 @@ func set_active_order(oid: String) -> void:
 		else:
 			b.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
 
-func update_forces(f_alive: int, f_hp: float, f_max: float, e_alive: int, e_hp: float, e_max: float, enemy_name: String) -> void:
+func update_forces(f_alive: int, f_hp: float, f_max: float, e_alive: int, e_hp: float, e_max: float, enemy_name: String, unit_dots: Array[Dictionary] = []) -> void:
 	if _lbl_friendly == null:
 		return
 	_lbl_friendly.text = "BANNER %d" % f_alive
-	_lbl_enemy.text = "%s %d" % [enemy_name.substr(0, 14).to_upper(), e_alive]
+	var clean_enemy: String = enemy_name.to_upper()
+	if clean_enemy.length() > 16:
+		clean_enemy = "HOSTILE VANGUARD"
+	_lbl_enemy.text = "%s %d" % [clean_enemy, e_alive]
 	_bar_friendly.value = clampf((f_hp / maxf(1.0, f_max)) * 100.0, 0.0, 100.0)
 	_bar_enemy.value = clampf((e_hp / maxf(1.0, e_max)) * 100.0, 0.0, 100.0)
+	_minimap_units = unit_dots
+	if _minimap_canvas != null:
+		_minimap_canvas.queue_redraw()
 
 func _on_unit_killed(uname: String, friendly: bool, _pos: Vector3) -> void:
 	if not visible:
