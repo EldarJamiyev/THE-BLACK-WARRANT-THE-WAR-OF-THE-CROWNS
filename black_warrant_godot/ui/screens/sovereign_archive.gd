@@ -185,12 +185,19 @@ func _refresh_list() -> void:
 	_art_frame.visible = false
 	if _active_cat == "chronicle":
 		for c: Node in _list_vb.get_children(): c.queue_free()
-		_lbl_page.text = "%d Entries" % CampaignState.chronicle.size()
+		var chronicle_query: String = _search.text.strip_edges().to_lower()
+		var visible_indices: Array[int] = []
+		for entry_idx: int in range(CampaignState.chronicle.size()):
+			var entry: String = str(CampaignState.chronicle[entry_idx])
+			if not chronicle_query.is_empty() and not entry.to_lower().contains(chronicle_query):
+				continue
+			visible_indices.append(entry_idx)
+		_lbl_page.text = "%d Entries" % visible_indices.size()
 		_btn_prev.disabled = true
 		_btn_next.disabled = true
 		_lbl_folio_title.text = "THE SOVEREIGN CHRONICLE"
 		_lbl_folio_meta.text = "LIVE CAMPAIGN ANNALS · %s" % CampaignState.get_date_label().to_upper()
-		for entry_idx: int in range(CampaignState.chronicle.size()):
+		for entry_idx: int in visible_indices:
 			var entry: String = str(CampaignState.chronicle[entry_idx])
 			var b := Button.new()
 			b.text = entry.substr(0, 64)
@@ -198,13 +205,18 @@ func _refresh_list() -> void:
 			b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			b.add_theme_font_size_override("font_size", 12)
+			b.set_meta("chronicle_index", entry_idx)
 			var idx_cap: int = entry_idx
 			b.pressed.connect(func() -> void: _show_chronicle_entry(idx_cap))
 			_list_vb.add_child(b)
-		if not CampaignState.chronicle.is_empty():
-			_show_chronicle_entry(0)
-		else:
+		if not visible_indices.is_empty():
+			_show_chronicle_entry(visible_indices[0])
+		elif CampaignState.chronicle.is_empty():
 			_lbl_folio_body.text = "No campaign events have been recorded yet."
+		else:
+			_lbl_folio_title.text = "NO MATCHING CHRONICLE ENTRIES"
+			_lbl_folio_meta.text = "CHRONICLE SEARCH"
+			_lbl_folio_body.text = "No recorded campaign events match this search. Change the search text to see other entries."
 		return
 
 	if _active_cat == "polities":
@@ -338,7 +350,7 @@ func _show_chronicle_entry(index: int) -> void:
 	for i: int in range(_list_vb.get_child_count()):
 		var item: Button = _list_vb.get_child(i) as Button
 		if item != null:
-			if i == index:
+			if int(item.get_meta("chronicle_index", -1)) == index:
 				item.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
 			else:
 				item.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
