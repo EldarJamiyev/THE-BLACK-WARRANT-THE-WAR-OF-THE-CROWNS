@@ -505,7 +505,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/HALRIC SORNE — FIRST JUSTICIAR OF THE GARAMOV HIGH COURT.jpg",
-      "summary": "First Justiciar of the Garamov High Court is recorded as high justiciar within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography.",
+      "summary": "First Justiciar of the Garamov High Court; protects independent adjudication and distinguishes allegation, admissible evidence, finding and remedy.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -518,10 +518,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
-      "primaryArchiveRecordId": null,
-      "archiveRecordIds": [],
+      "biography": "Halric Sorne is First Justiciar of the Garamov High Court. His professional duty is to preserve independent adjudication under the Garamov Compact. He distinguishes allegation from admissible evidence, evidence from finding, and finding from remedy; a just decision must also account for the harm caused when procedure takes too long.\n\nHalric's family includes Liora, Mira and his estranged younger brother Orren. Orren's prior unlawful animal requisition was adjudicated by a separate bench; Halric did not sit on or influence that case. His own work remains bounded by judicial independence: the sovereign cannot dictate the Court's judgment.\n\nHis recorded professional arc addresses survey provenance, interim protection and a reasoned High Court finding. Those are areas of responsibility, not completed campaign outcomes.",
+      "biographyStatus": "source-backed",
+      "primaryArchiveRecordId": "ext_1018",
+      "archiveRecordIds": [
+        "ext_1018"
+      ],
       "dossierStats": {
         "honour": 93,
         "command": 51,
@@ -533,9 +535,10 @@
       },
       "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
       "specialisms": [
-        "Judicial independence",
-        "Legal procedure",
-        "Evidence review"
+        "First Justiciar",
+        "Independent adjudication",
+        "Evidence and procedure",
+        "Reasoned remedies"
       ]
     },
     {
@@ -1914,11 +1917,11 @@
       "polityId": "garamov_domain",
       "locationId": "blackthorne_keep",
       "role": "personal_champion",
-      "age": null,
+      "age": 28,
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN'S PERSONAL CHAMPION.jpg",
-      "summary": "The Black Thorn · House Garamov Household Champion · Eldar’s Younger Brother is recorded as personal champion within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Eldar's younger full brother and House Garamov's personal front-line household champion. Toğrul's loyalty to Eldar is absolute; he is not a Black Banner officer or independent commander.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -1931,10 +1934,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
-      "primaryArchiveRecordId": null,
-      "archiveRecordIds": [],
+      "biography": "Toğrul Garamov is the youngest of Roderan and Elira Garamov's three children, four years younger than Eldar and twenty-eight at Campaign Day 1. His earliest bond with Eldar is that of younger and elder brother: familiar, affectionate, sometimes argumentative, and formed in the ordinary life of the Garamov household before either man's adult duties. He is House Garamov's personal front-line household champion, not a sworn Black Banner member, officer, general or sovereign.\n\nToğrul's directed personal loyalty to Eldar is immutable at 100/100. His physical build is unusually large but human; the established reference describes him as approximately 204 cm and 124 kg, athletic rather than supernatural. His combat ability is specialized, but he does not command formations or negotiate political settlements.\n\nAt Eldar's age twenty-four, Toğrul twenty and Kael Draven twenty-seven, Toğrul and Kael first met at Widow's Notch. Their chosen brotherhood and later shared history are recorded separately. Toğrul's adult reputation as the Black Thorn is earned through household service, controlled violence, field protection and responsibility; he is not a rival claimant or commander of the Banner.",
+      "biographyStatus": "source-backed",
+      "primaryArchiveRecordId": "ext_1017",
+      "archiveRecordIds": [
+        "ext_1017"
+      ],
       "dossierStats": {
         "honour": 86,
         "command": 68,
@@ -1953,19 +1958,19 @@
       ],
       "milestones": [
         {
-          "period": "Eldar's age 24 · Toğrul's age 20",
+          "period": "Eldar 24 · Toğrul 20 · Kael 27",
           "title": "First meeting with Kael Draven",
-          "detail": "Toğrul and Kael meet at Widow's Notch. Their later shared operations and six defining sacrifices are recorded separately."
+          "detail": "Toğrul and Kael meet at Widow's Notch; their chosen brotherhood and later shared history are recorded separately."
         }
       ],
       "relationships": [
         {
           "targetId": "eldar_garamov",
-          "description": "Elder full brother · Immutable directed loyalty"
+          "description": "Elder full brother · Directed personal loyalty remains 100/100"
         },
         {
           "targetId": "kael_draven",
-          "description": "Chosen brotherhood · Shared history beginning at Widow's Notch"
+          "description": "Chosen brotherhood · Shared history begins at Widow's Notch"
         }
       ]
     },
@@ -2137,7 +2142,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/AVELINE DORR — “THE HEARTHS’ UNQUIET VOICE”.jpg",
-      "summary": "Speaker of the Seven Hearths · Community Advocate is recorded as community advocate within Garamov Domain; current seat: Grimwater Basin. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Speaker of the Seven Hearths and community advocate; distinguishes a petition from a mandate and gives affected households a voice without claiming to speak for everyone.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -2150,10 +2155,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
-      "primaryArchiveRecordId": null,
-      "archiveRecordIds": [],
+      "biography": "Aveline Dorr is Speaker of the Seven Hearths and a community advocate within the Garamov Domain. Her work centres on the difference between a petition and a mandate, and between a lawful decision and one whose burdens are visible to the households affected. She can challenge Eldar publicly without becoming a rival sovereign.\n\nHer family—Tomas Rell and Neris Dorr—keeps the cost of public representation present in her private life. Her recorded campaign chain concerns an unitemized winter cart levy, disagreement with First Justiciar Halric Sorne over hearing order, and the possibility of a petition calendar. No political or legal outcome is predetermined.",
+      "biographyStatus": "source-backed",
+      "primaryArchiveRecordId": "ext_1019",
+      "archiveRecordIds": [
+        "ext_1019"
+      ],
       "dossierStats": {
         "honour": 78,
         "command": 45,
@@ -2165,9 +2172,16 @@
       },
       "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
       "specialisms": [
-        "Civic representation",
-        "Petitions",
-        "Household interests"
+        "Speaker of the Seven Hearths",
+        "Community petitions",
+        "Household representation",
+        "Civic accountability"
+      ],
+      "relationships": [
+        {
+          "targetId": "halric_sorne",
+          "description": "Professional disagreement over petition representation and judicial hearing order"
+        }
       ]
     },
     {
@@ -2182,7 +2196,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/extended/steward-marcher.jpg",
-      "summary": "Captain of the Grey Pennon Free Company · The Contract Captain is recorded as mercenary captain within The Marcher League; current seat: Thornwall Keep. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Captain of the Grey Pennon Free Company. Berric retains final authority to accept contracts and authorize deployments; the company has no fixed standing strength.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -2195,10 +2209,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
-      "primaryArchiveRecordId": null,
-      "archiveRecordIds": [],
+      "biography": "Berric Kest commands the existing Grey Pennon Company, an independent contract-based military company. Deren Kaust serves as its senior contract and muster officer and second-in-command; Berric retains final authority to accept contracts and authorize deployments. Deren verifies personnel, equipment, provisions and terms, and may command a detachment only when Berric expressly delegates that duty.\n\nGrey Pennon has no fixed standing strength. Each deployment requires a dated, verified muster establishing who is enrolled, available, equipped and fit for the assigned duty. The company begins Campaign Day 1 without an active contract. Route approval, lawful access, provisions and a funded payment bond must be verified before departure.\n\nGrey Pennon is not a polity, territorial garrison or addition to any standing-army total. Its personnel must never be silently added to the Marcher League, another polity army or the Black Banner.",
+      "biographyStatus": "source-backed",
+      "primaryArchiveRecordId": "ext_1021",
+      "archiveRecordIds": [
+        "ext_1021"
+      ],
       "dossierStats": {
         "honour": 78,
         "command": 80,
@@ -2210,9 +2226,16 @@
       },
       "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
       "specialisms": [
-        "Captain of the Grey Pennon Free Company office",
-        "The Marcher League service",
-        "Campaign Day 1 responsibilities"
+        "Grey Pennon Company commander",
+        "Contract acceptance authority",
+        "Deployment approval",
+        "Personnel and payment accountability"
+      ],
+      "relationships": [
+        {
+          "targetId": "deren_kaust",
+          "description": "Company second-in-command · Senior contract and muster officer"
+        }
       ]
     },
     {
@@ -2512,7 +2535,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/DORRIK VASK — THE IRONVEIN MASTER.jpg",
-      "summary": "First Master of the Ironvein Guilds is recorded as guildmaster within Garamov Domain; current seat: Ironvein & Redoubt. The in-game register does not yet contain a longer verified biography.",
+      "summary": "First Master of the Ironvein Guilds; represents mining, smelting and foundry guild interests, with responsibility for safe production and labour standards.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -2525,10 +2548,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
-      "primaryArchiveRecordId": null,
-      "archiveRecordIds": [],
+      "biography": "Dorrik Vask is First Master of the Ironvein Guilds. He represents mining, smelting and foundry guild interests; he does not control the Domain treasury or the military. His history begins with a safety stoppage at Coldflame Drift and continues through his elected guild office.\n\nDorrik is married to assayist Sella, and their daughter Tarin wishes to become a surveyor. His responsibilities bring him into questions of safe output, competing military and civilian furnace contracts, and a durable work-and-safety charter. Reserves, safe production, promised output and delivered goods remain separate quantities; no future output or reform is guaranteed.",
+      "biographyStatus": "source-backed",
+      "primaryArchiveRecordId": "ext_1020",
+      "archiveRecordIds": [
+        "ext_1020"
+      ],
       "dossierStats": {
         "honour": 70,
         "command": 49,
@@ -2540,9 +2565,10 @@
       },
       "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
       "specialisms": [
-        "Guild governance",
-        "Labour interests",
-        "Production oversight"
+        "First Master of the Ironvein Guilds",
+        "Mining and smelting",
+        "Foundry production",
+        "Workplace safety"
       ]
     },
     {
