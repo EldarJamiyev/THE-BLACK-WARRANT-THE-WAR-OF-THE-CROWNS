@@ -12024,7 +12024,9 @@
       "type": "Character",
       "keys": "korvin_varga, deep_reach, frost-ledger, master engineer, five strata, lawful writ, ironvale",
       "entry": "KORVIN VARGA — THE FROST-LEDGER.\n\nKorvin Varga is the Master Engineer of the Deep Reach beneath the Garamov Domain. He directs the lawful five-stratum subsurface service under Eldar Garamov's writ and is responsible for engineering records, measured work, structural oversight and the integrity of the underground survey.\n\nThe Deep Reach is lawful subsurface infrastructure, not a criminal syndicate. All five engineering strata are recorded as operating under the sovereign writ, with zero registered surface entrances inside the Domain; Widow's Notch remains sealed. Korvin's role is technical and administrative. He does not hold independent sovereignty or authority to override Eldar's lawful orders.\n\nThe campaign begins with the Deep Reach's survey progress and engineering status still subject to ongoing reports and player decisions. A planned investigation, workforce audit or future reform must not be treated as a completed outcome.",
-      "entityIds": [],
+      "entityIds": [
+        "korvin_varga"
+      ],
       "locationIds": [
         "ironvale"
       ],
