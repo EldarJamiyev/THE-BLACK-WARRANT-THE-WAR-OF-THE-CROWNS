@@ -383,15 +383,23 @@ func select_character(ch: Dictionary) -> void:
 	_parley_log.text = "Audience Opened — %s\n\n%s" % [cname, intro]
 
 func _grant_royal_favor() -> void:
-	if _active_char.is_empty() or CampaignState.treasury_sm < 250:
+	if _active_char.is_empty():
 		return
 	var cid: String = str(_active_char.get("id", ""))
 	var cname: String = str(_active_char.get("name", ""))
+	var trust_before: int = int(CampaignState.call("get_character_trust", cid)) if CampaignState.has_method("get_character_trust") else 50
+	if trust_before >= 100:
+		_parley_log.text += "\n\n%s already stands at the maximum recorded trust; no favor is required." % cname
+		return
+	if CampaignState.treasury_sm < 250:
+		return
 	CampaignState.treasury_sm -= 250
 	if CampaignState.has_method("adjust_character_trust"):
 		CampaignState.call("adjust_character_trust", cid, 10, "Royal Favor bestowed by Grand Duke Eldar Garamov")
 	CampaignState.state_changed.emit()
-	_parley_log.text += "\n\n[Royal Seal Affixed — 250 SM]\n%s inclines their head deeply in gratitude for House Garamov's patronage (+10 Trust)." % cname
+	var trust_after: int = int(CampaignState.call("get_character_trust", cid)) if CampaignState.has_method("get_character_trust") else mini(100, trust_before + 10)
+	var trust_gain: int = maxi(0, trust_after - trust_before)
+	_parley_log.text += "\n\n[Royal Seal Affixed — 250 SM]\n%s receives Royal Favor; recorded trust changes by %+d (now %d/100)." % [cname, trust_gain, trust_after]
 	AudioManager.play_sfx("wax-seal")
 	select_character(_active_char)
 
