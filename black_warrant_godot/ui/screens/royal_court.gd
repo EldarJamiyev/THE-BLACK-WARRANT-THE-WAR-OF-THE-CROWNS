@@ -164,6 +164,12 @@ func _build_columns() -> void:
 	rv.add_child(hdr)
 	hdr.configure("SOVEREIGN STANDING & PARLEY", "CANDLELIT AUDIENCE CHAMBER", true)
 
+	var stats_note := Label.new()
+	stats_note.text = "ROLE APTITUDE PROFILE · DESCRIPTIVE ONLY · DOES NOT ALTER CAMPAIGN SIMULATION"
+	stats_note.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_mono_label(stats_note, 10, UITokens.BRASS)
+	rv.add_child(stats_note)
+
 	_stats_hb = HBoxContainer.new()
 	_stats_hb.add_theme_constant_override("separation", 8)
 	rv.add_child(_stats_hb)
