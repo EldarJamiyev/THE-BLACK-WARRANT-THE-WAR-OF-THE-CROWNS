@@ -57,7 +57,7 @@ func _build_columns() -> void:
 		_filter_buttons[fid] = fb
 
 	_search = LineEdit.new()
-	_search.placeholder_text = "Search 127 persons..."
+	_search.placeholder_text = "Search 128 persons..."
 	_search.text_changed.connect(_populate_list)
 	col_l.add_child(_search)
 
@@ -192,7 +192,7 @@ func _build_columns() -> void:
 	tv_l.add_theme_constant_override("separation", 3)
 	thb.add_child(tv_l)
 	var th_l := Label.new()
-	th_l.text = "PERSONAL TRAITS & STANDING"
+	th_l.text = "OFFICE & SPECIALISMS"
 	UITokens.style_display_label(th_l, 12, UITokens.INK_DARK)
 	tv_l.add_child(th_l)
 	_lbl_traits = Label.new()
@@ -350,7 +350,7 @@ func select_character(ch: Dictionary) -> void:
 
 	for old: Node in _stats_hb.get_children():
 		old.queue_free()
-	var st: Dictionary = ch.get("stats", {}) as Dictionary
+	var st: Dictionary = ch.get("dossierStats", ch.get("stats", {})) as Dictionary
 	var stat_defs: Array = [
 		["HONOUR", int(st.get("honour", 75)), "court"],
 		["COMMAND", int(st.get("command", 75)), "war_table"],
@@ -369,10 +369,9 @@ func select_character(ch: Dictionary) -> void:
 		_lbl_traits.text = "Peak-Human Sovereign (100/100) · Oath-Keeper · Master of the 565 km Frontier · Restorer of Blackthorne Keep"
 		_lbl_loyalty.text = "Sworn Loyalty: 100/100 · Companions: Mortuus (Destrier) & Vargan (Wolf) · Active Mandate: %d/7 Electors" % CampaignState.electors_pledged
 	else:
-		var traits_arr: Array = ch.get("traits", []) as Array
-		var tr_str: String = ", ".join(traits_arr) if not traits_arr.is_empty() else ("%s · Disciplined · Oath-Bound" % str(ch.get("role", "Officer")).replace("_", " ").capitalize())
-		_lbl_traits.text = tr_str
-		_lbl_loyalty.text = "Standing with House Garamov: %d/100 · Stationed: %s · Active Hook: Frontier Watch & Succession Ledger" % [trust_val, loc_name]
+		var specialisms: Array = ch.get("specialisms", []) as Array
+		_lbl_traits.text = " · ".join(specialisms) if not specialisms.is_empty() else str(ch.get("title", ch.get("role", "Recorded office")))
+		_lbl_loyalty.text = "Campaign trust: %d/100 · Current seat: %s · Office: %s" % [trust_val, loc_name, str(ch.get("title", "Recorded office"))]
 
 	var intro: String = CampaignState.generate_offline_parley_reply(ch, "")
 	_parley_log.text = "Audience Opened — %s\n\n%s" % [cname, intro]
@@ -403,23 +402,6 @@ func select_by_id(char_id: String) -> void:
 			select_character(ch)
 			_scroll_roster_to(str(ch.get("id", "")))
 			return
-	# Canonical Blackthorne Court fallback for Deep Reach Master Engineer Korvin Varga (canon figure in AGENTS.md)
-	if target_id == "korvin_varga" or target_id.contains("korvin"):
-		var korvin_rec: Dictionary = {
-			"id": "korvin_varga",
-			"name": "Korvin Varga",
-			"title": "Master Engineer of the Deep Reach",
-			"role": "master_engineer",
-			"polityId": "garamov_domain",
-			"locationId": "blackthorne_keep",
-			"artPath": "assets/art/characters/edric_stoneward.jpg",
-			"quote": "Five strata of lawful stone beneath Blackthorne — zero Domain surface entrances, and Widow's Notch stays sealed.",
-			"traits": ["Deep Reach Architect", "Lawful Discipline", "Oath-Bound to House Garamov"],
-			"stats": { "honour": 88, "command": 84, "martial": 74, "diplomacy": 78, "resolve": 94 }
-		}
-		select_character(korvin_rec)
-		return
-
 func _scroll_roster_to(cid: String) -> void:
 	if _roster_scroll == null or not _row_buttons.has(cid):
 		return
