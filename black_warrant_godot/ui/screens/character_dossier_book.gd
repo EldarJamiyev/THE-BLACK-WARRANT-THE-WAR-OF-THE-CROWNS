@@ -217,7 +217,8 @@ func populate(ch: Dictionary) -> void:
 			seat_sum = _truncate_clean(seat_sum, 145)
 		var stats_line: String = _summarize_top_stats(ch)
 		comp_hb.add_child(_make_companion_card(seat_name, pol_name, seat_sum, ""))
-		comp_hb.add_child(_make_companion_card(role_label, "Canonical Profile", stats_line, ""))
+		var profile_caption: String = "Peak-Human Canon" if is_eldar else "Role Aptitudes · Descriptive Only"
+		comp_hb.add_child(_make_companion_card(role_label, profile_caption, stats_line, ""))
 
 	# Left Page Footer Bar (Pinned cleanly below scroll area)
 	var footer_hb := HBoxContainer.new()
