@@ -66,7 +66,7 @@
         "stewardship": 100,
         "resolve": 100
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Peak-human sovereign canon",
         "Strategic and military command",
@@ -186,7 +186,7 @@
         "stewardship": 59,
         "resolve": 65
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Civil regency",
         "Household governance",
@@ -247,7 +247,7 @@
         "stewardship": 60,
         "resolve": 78
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Reconnaissance",
         "Frontier awareness",
@@ -295,7 +295,7 @@
         "stewardship": 59,
         "resolve": 65
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Court intelligence",
         "Diplomatic discretion",
@@ -345,7 +345,7 @@
         "stewardship": 62,
         "resolve": 80
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Operational command",
         "Force readiness",
@@ -393,7 +393,7 @@
         "stewardship": 64,
         "resolve": 82
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Military leadership",
         "Readiness",
@@ -441,7 +441,7 @@
         "stewardship": 64,
         "resolve": 82
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Lady of the Elite Knights office",
         "Garamov Domain service",
@@ -488,7 +488,7 @@
         "stewardship": 63,
         "resolve": 69
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Acknowledged Son of House Garamov office",
         "Garamov Domain service",
@@ -535,7 +535,7 @@
         "stewardship": 78,
         "resolve": 89
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "First Justiciar",
         "Independent adjudication",
@@ -583,7 +583,7 @@
         "stewardship": 88,
         "resolve": 81
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Household’s Courtesy office",
         "Garamov Domain service",
@@ -631,7 +631,7 @@
         "stewardship": 71,
         "resolve": 80
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Silver Envoy office",
         "Garamov Domain service",
@@ -678,7 +678,7 @@
         "stewardship": 91,
         "resolve": 84
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Literate Companion office",
         "Garamov Domain service",
@@ -726,7 +726,7 @@
         "stewardship": 86,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Keeper of the Seal office",
         "Garamov Domain service",
@@ -774,7 +774,7 @@
         "stewardship": 72,
         "resolve": 89
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Discipline administration",
         "Military order",
@@ -822,7 +822,7 @@
         "stewardship": 86,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Warden of the Lands office",
         "Garamov Domain service",
@@ -870,7 +870,7 @@
         "stewardship": 64,
         "resolve": 82
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Master of Strategic & Political Counsel office",
         "Garamov Domain service",
@@ -918,7 +918,7 @@
         "stewardship": 86,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Steady Hand office",
         "Garamov Domain service",
@@ -966,7 +966,7 @@
         "stewardship": 62,
         "resolve": 80
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Cavalry operations",
         "Mounted readiness",
@@ -1014,7 +1014,7 @@
         "stewardship": 64,
         "resolve": 82
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Military accounts",
         "Pay records",
@@ -1062,7 +1062,7 @@
         "stewardship": 60,
         "resolve": 78
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Armoury custody",
         "Equipment readiness",
@@ -1110,7 +1110,7 @@
         "stewardship": 60,
         "resolve": 78
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Military engineering",
         "Works coordination",
@@ -1158,7 +1158,7 @@
         "stewardship": 59,
         "resolve": 77
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Castellan of Blackthorne Keep & Chief Steward office",
         "Garamov Domain service",
@@ -1206,7 +1206,7 @@
         "stewardship": 60,
         "resolve": 78
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Master of Intelligence & Informant Network office",
         "Garamov Domain service",
@@ -1256,7 +1256,7 @@
         "stewardship": 63,
         "resolve": 81
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Keeper of Life office",
         "Garamov Domain service",
@@ -1304,7 +1304,7 @@
         "stewardship": 86,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Quiet Healer office",
         "Garamov Domain service",
@@ -1351,7 +1351,7 @@
         "stewardship": 91,
         "resolve": 84
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Quiet Routine office",
         "Garamov Domain service",
@@ -1399,7 +1399,7 @@
         "stewardship": 63,
         "resolve": 81
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Lord Treasurer of Blackthorne Keep office",
         "Garamov Domain service",
@@ -1447,7 +1447,7 @@
         "stewardship": 63,
         "resolve": 81
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Master of Field Deployments, Readiness & Drill office",
         "Garamov Domain service",
@@ -1495,7 +1495,7 @@
         "stewardship": 68,
         "resolve": 85
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Standard custody",
         "Formation identity",
@@ -1543,7 +1543,7 @@
         "stewardship": 61,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Weapons training",
         "Arms standards",
@@ -1591,7 +1591,7 @@
         "stewardship": 59,
         "resolve": 77
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Edge of the Black Banner office",
         "Garamov Domain service",
@@ -1649,7 +1649,7 @@
         "stewardship": 60,
         "resolve": 78
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The House Marshal office",
         "Garamov Domain service",
@@ -1697,7 +1697,7 @@
         "stewardship": 61,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Ranged formations",
         "Ammunition discipline",
@@ -1745,7 +1745,7 @@
         "stewardship": 86,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Shield at the Door office",
         "Garamov Domain service",
@@ -1793,7 +1793,7 @@
         "stewardship": 86,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Keeper of the Stables office",
         "Garamov Domain service",
@@ -1841,7 +1841,7 @@
         "stewardship": 65,
         "resolve": 71
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Keeper of the Dynastic Register & House Adviser office",
         "Garamov Domain service",
@@ -1889,7 +1889,7 @@
         "stewardship": 69,
         "resolve": 86
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Field continuity",
         "Personnel accountability",
@@ -1957,7 +1957,7 @@
         "stewardship": 46,
         "resolve": 90
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Household champion",
         "Personal protection",
@@ -2022,7 +2022,7 @@
         "stewardship": 71,
         "resolve": 85
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Religious office",
         "Pastoral duties",
@@ -2069,7 +2069,7 @@
         "stewardship": 71,
         "resolve": 85
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Religious office",
         "Pastoral duties",
@@ -2117,7 +2117,7 @@
         "stewardship": 68,
         "resolve": 82
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Lumenhold lay preacher",
         "Relief speaker",
@@ -2182,7 +2182,7 @@
         "stewardship": 69,
         "resolve": 75
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Speaker of the Seven Hearths",
         "Community petitions",
@@ -2236,7 +2236,7 @@
         "stewardship": 62,
         "resolve": 80
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Grey Pennon Company commander",
         "Contract acceptance authority",
@@ -2291,7 +2291,7 @@
         "stewardship": 59,
         "resolve": 77
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Commander of the Crown Guard office",
         "Valedorn Crownlands service",
@@ -2338,7 +2338,7 @@
         "stewardship": 86,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Chancery administration",
         "Policy coordination",
@@ -2386,7 +2386,7 @@
         "stewardship": 85,
         "resolve": 80
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Electoral authority",
         "Succession deliberation",
@@ -2434,7 +2434,7 @@
         "stewardship": 64,
         "resolve": 70
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Bridge That Held office",
         "Ordel River Empire service",
@@ -2482,7 +2482,7 @@
         "stewardship": 64,
         "resolve": 70
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Falcon's Last Wall office",
         "Avarran High Empire service",
@@ -2530,7 +2530,7 @@
         "stewardship": 89,
         "resolve": 82
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Muster Steward office",
         "The Marcher League service",
@@ -2577,7 +2577,7 @@
         "stewardship": 87,
         "resolve": 73
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "First Master of the Ironvein Guilds",
         "Mining and smelting",
@@ -2625,7 +2625,7 @@
         "stewardship": 70,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Negotiation",
         "Envoy relations",
@@ -2674,7 +2674,7 @@
         "stewardship": 80,
         "resolve": 82
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Dynastic claim",
         "Political coalition",
@@ -2721,7 +2721,7 @@
         "stewardship": 64,
         "resolve": 82
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Elder Son of House Sarven office",
         "Eastern Steppe Empire service",
@@ -2769,7 +2769,7 @@
         "stewardship": 65,
         "resolve": 71
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Master of Heralds office",
         "Valedorn Crownlands service",
@@ -2817,7 +2817,7 @@
         "stewardship": 81,
         "resolve": 83
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Navigator Beyond the Chart office",
         "Skeld Maritime Empire service",
@@ -2865,7 +2865,7 @@
         "stewardship": 83,
         "resolve": 85
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Sovereign governance",
         "Territorial administration",
@@ -2913,7 +2913,7 @@
         "stewardship": 80,
         "resolve": 82
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Sovereign governance",
         "Territorial administration",
@@ -2961,7 +2961,7 @@
         "stewardship": 61,
         "resolve": 67
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Empress Behind the Ashen Throne office",
         "Ashen Empire service",
@@ -3009,7 +3009,7 @@
         "stewardship": 81,
         "resolve": 83
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Sovereign governance",
         "Territorial administration",
@@ -3057,7 +3057,7 @@
         "stewardship": 81,
         "resolve": 83
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Sovereign governance",
         "Territorial administration",
@@ -3105,7 +3105,7 @@
         "stewardship": 61,
         "resolve": 67
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Thunder Stag office",
         "Thornwald Empire service",
@@ -3153,7 +3153,7 @@
         "stewardship": 83,
         "resolve": 78
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Electoral authority",
         "Succession deliberation",
@@ -3200,7 +3200,7 @@
         "stewardship": 82,
         "resolve": 84
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Sovereign governance",
         "Territorial administration",
@@ -3247,7 +3247,7 @@
         "stewardship": 92,
         "resolve": 78
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Guild governance",
         "Labour interests",
@@ -3295,7 +3295,7 @@
         "stewardship": 61,
         "resolve": 67
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Storm's Debt office",
         "Skeld Maritime Empire service",
@@ -3343,7 +3343,7 @@
         "stewardship": 65,
         "resolve": 83
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Grand Constable of Garam office",
         "Garam Empire service",
@@ -3392,7 +3392,7 @@
         "stewardship": 59,
         "resolve": 77
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Lord Quartermaster & Great Survey Keeper office",
         "Garamov Domain service",
@@ -3439,7 +3439,7 @@
         "stewardship": 65,
         "resolve": 83
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Naval command",
         "Fleet administration",
@@ -3486,7 +3486,7 @@
         "stewardship": 74,
         "resolve": 85
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Legal interpretation",
         "Procedure",
@@ -3533,7 +3533,7 @@
         "stewardship": 87,
         "resolve": 80
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Estate administration",
         "Resource accounting",
@@ -3580,7 +3580,7 @@
         "stewardship": 81,
         "resolve": 84
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Research",
         "Interpretation",
@@ -3627,7 +3627,7 @@
         "stewardship": 64,
         "resolve": 70
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Harbour Jarl of Sea-Wolf Cove office",
         "Skeld Maritime Empire service",
@@ -3674,7 +3674,7 @@
         "stewardship": 64,
         "resolve": 70
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Jarl of Frostspire Bastion office",
         "Garam Empire service",
@@ -3722,7 +3722,7 @@
         "stewardship": 60,
         "resolve": 78
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Military command",
         "Operational planning",
@@ -3770,7 +3770,7 @@
         "stewardship": 72,
         "resolve": 83
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Chief Registrar",
         "Crown Custody Examiner",
@@ -3832,7 +3832,7 @@
         "stewardship": 63,
         "resolve": 69
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Spear of the Open Sky office",
         "Eastern Steppe Empire service",
@@ -3879,7 +3879,7 @@
         "stewardship": 63,
         "resolve": 69
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The King Whose Death Broke the Crown office",
         "Valedorn Crownlands service",
@@ -3927,7 +3927,7 @@
         "stewardship": 78,
         "resolve": 80
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Sovereign governance",
         "Territorial administration",
@@ -3975,7 +3975,7 @@
         "stewardship": 65,
         "resolve": 71
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Widow of King Aldric III office",
         "Valedorn Crownlands service",
@@ -4023,7 +4023,7 @@
         "stewardship": 79,
         "resolve": 81
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Dynastic claim",
         "Political coalition",
@@ -4070,7 +4070,7 @@
         "stewardship": 61,
         "resolve": 67
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The First Queen office",
         "Valedorn Crownlands service",
@@ -4118,7 +4118,7 @@
         "stewardship": 61,
         "resolve": 67
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Noble Ward & Young Admirer of the Black Banner (Non-Romantic) office",
         "Valedorn Crownlands service",
@@ -4166,7 +4166,7 @@
         "stewardship": 83,
         "resolve": 85
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Dynastic claim",
         "Political coalition",
@@ -4213,7 +4213,7 @@
         "stewardship": 61,
         "resolve": 67
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Baroness of Blackfen Causeway & Moat Ashcombe office",
         "Valedorn Crownlands service",
@@ -4261,7 +4261,7 @@
         "stewardship": 67,
         "resolve": 85
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Source handling",
         "Threat assessment",
@@ -4308,7 +4308,7 @@
         "stewardship": 65,
         "resolve": 71
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Senior Forest Vassal of Stag's Leap office",
         "Thornwald Empire service",
@@ -4356,7 +4356,7 @@
         "stewardship": 63,
         "resolve": 69
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Lord Chamberlain office",
         "Valedorn Crownlands service",
@@ -4404,7 +4404,7 @@
         "stewardship": 81,
         "resolve": 76
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Electoral authority",
         "Succession deliberation",
@@ -4452,7 +4452,7 @@
         "stewardship": 80,
         "resolve": 75
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Electoral authority",
         "Succession deliberation",
@@ -4500,7 +4500,7 @@
         "stewardship": 82,
         "resolve": 77
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Electoral authority",
         "Succession deliberation",
@@ -4548,7 +4548,7 @@
         "stewardship": 65,
         "resolve": 71
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Sword That Reads office",
         "Ashen Empire service",
@@ -4596,7 +4596,7 @@
         "stewardship": 75,
         "resolve": 81
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Civilian coordination",
         "Petition work",
@@ -4644,7 +4644,7 @@
         "stewardship": 81,
         "resolve": 76
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Electoral authority",
         "Succession deliberation",
@@ -4692,7 +4692,7 @@
         "stewardship": 61,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Military command",
         "Operational planning",
@@ -4739,7 +4739,7 @@
         "stewardship": 90,
         "resolve": 76
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Credit administration",
         "Accounts",
@@ -4787,7 +4787,7 @@
         "stewardship": 59,
         "resolve": 65
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Medical practice",
         "Patient care",
@@ -4834,7 +4834,7 @@
         "stewardship": 59,
         "resolve": 65
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Officer education",
         "Training standards",
@@ -4882,7 +4882,7 @@
         "stewardship": 65,
         "resolve": 83
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Master Armorer & Warden Commander of Frostgate office",
         "Garamov Domain service",
@@ -4930,7 +4930,7 @@
         "stewardship": 61,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Covert assignments",
         "Discretion",
@@ -4978,7 +4978,7 @@
         "stewardship": 87,
         "resolve": 73
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Trade",
         "Contracts",
@@ -5025,7 +5025,7 @@
         "stewardship": 88,
         "resolve": 74
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Guild governance",
         "Labour interests",
@@ -5073,7 +5073,7 @@
         "stewardship": 80,
         "resolve": 75
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Electoral authority",
         "Succession deliberation",
@@ -5120,7 +5120,7 @@
         "stewardship": 82,
         "resolve": 84
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Highland Heir of Falcrest office",
         "Avarran High Empire service",
@@ -5168,7 +5168,7 @@
         "stewardship": 82,
         "resolve": 84
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Dynastic claim",
         "Political coalition",
@@ -5216,7 +5216,7 @@
         "stewardship": 80,
         "resolve": 82
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Heir Who Counts the Cost office",
         "Ashen Empire service",
@@ -5264,7 +5264,7 @@
         "stewardship": 77,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Funeral Singer office",
         "Thornwald Empire service",
@@ -5312,7 +5312,7 @@
         "stewardship": 82,
         "resolve": 84
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Dynastic claim",
         "Political coalition",
@@ -5360,7 +5360,7 @@
         "stewardship": 79,
         "resolve": 81
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Winter Reformer office",
         "Garam Empire service",
@@ -5407,7 +5407,7 @@
         "stewardship": 60,
         "resolve": 66
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Speaker of the Marcher Free Towns office",
         "The Marcher League service",
@@ -5455,7 +5455,7 @@
         "stewardship": 91,
         "resolve": 77
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Freight brokerage",
         "Carrier relations",
@@ -5503,7 +5503,7 @@
         "stewardship": 87,
         "resolve": 82
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Technical inspection",
         "Material assessment",
@@ -5550,7 +5550,7 @@
         "stewardship": 70,
         "resolve": 76
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Civic representation",
         "Petitions",
@@ -5598,7 +5598,7 @@
         "stewardship": 79,
         "resolve": 81
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Keeper of the Clans office",
         "Eastern Steppe Empire service",
@@ -5646,7 +5646,7 @@
         "stewardship": 84,
         "resolve": 87
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Witness testimony",
         "Source provenance",
@@ -5694,7 +5694,7 @@
         "stewardship": 83,
         "resolve": 85
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Sovereign governance",
         "Territorial administration",
@@ -5742,7 +5742,7 @@
         "stewardship": 62,
         "resolve": 68
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Medical practice",
         "Patient care",
@@ -5790,7 +5790,7 @@
         "stewardship": 59,
         "resolve": 77
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Unbent Lion office",
         "Valedorn Crownlands service",
@@ -5837,7 +5837,7 @@
         "stewardship": 93,
         "resolve": 79
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Guild governance",
         "Labour interests",
@@ -5884,7 +5884,7 @@
         "stewardship": 91,
         "resolve": 84
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Younger Son of House Sarven office",
         "Eastern Steppe Empire service",
@@ -5932,7 +5932,7 @@
         "stewardship": 63,
         "resolve": 69
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Commander of the Severed Legions office",
         "Hollow Crown Citadel service",
@@ -5980,7 +5980,7 @@
         "stewardship": 60,
         "resolve": 66
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Wolf at the Gate office",
         "Garam Empire service",
@@ -6029,7 +6029,7 @@
         "stewardship": 61,
         "resolve": 67
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Unbowed Clan Lord office",
         "Eastern Steppe Empire service",
@@ -6077,7 +6077,7 @@
         "stewardship": 65,
         "resolve": 71
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Empress Dowager office",
         "Ashen Empire service",
@@ -6127,7 +6127,7 @@
         "stewardship": 63,
         "resolve": 69
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "The Ashen Voice office",
         "Valedorn Crownlands service",
@@ -6179,7 +6179,7 @@
         "stewardship": 62,
         "resolve": 68
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Castellan of the Hollow Crown Citadel office",
         "Hollow Crown Citadel service",
@@ -6226,7 +6226,7 @@
         "stewardship": 89,
         "resolve": 82
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Chancery administration",
         "Policy coordination",
@@ -6274,7 +6274,7 @@
         "stewardship": 60,
         "resolve": 66
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Voivode of the River Marches office",
         "The Marcher League service",
@@ -6317,7 +6317,7 @@
         "stewardship": 91,
         "resolve": 94
       },
-      "dossierStatsBasis": "role-aptitude presentation profile; does not modify simulation stats",
+      "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Master Engineer of the Deep Reach",
         "Five-stratum engineering oversight",
