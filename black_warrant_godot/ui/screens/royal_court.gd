@@ -1,7 +1,7 @@
 class_name RoyalCourtScreen
 extends HBoxContainer
 ## RoyalCourtScreen — Aristocratic 3-Column Sovereign Court matching dossiers.jpeg:
-## Left: Faction Filter Pills + Full 127-Person Searchable Roster (with Ellipsis Clamping)
+## Left: Faction Filter Pills + Full 128-Person Searchable Roster (with Ellipsis Clamping)
 ## Center: Gold-Framed 3:4 Portrait + Status Pill + Eagle Crest + 2-Page Dossier Book CTA
 ## Right: Tactile Watermarked Aged Vellum Parley Chamber + Traits/Loyalty/Hooks Grid (Zero Dead Space!).
 
@@ -37,7 +37,7 @@ func _ready() -> void:
 		select_character(Vault.characters[0] as Dictionary)
 
 func _build_columns() -> void:
-	# 1. Left Column (292px): Faction Filter Pills + Search + 127-Person Roster
+	# 1. Left Column (292px): Faction Filter Pills + Search + 128-Person Roster
 	var col_l := VBoxContainer.new()
 	col_l.custom_minimum_size = Vector2(292, 0)
 	col_l.add_theme_constant_override("separation", 7)
