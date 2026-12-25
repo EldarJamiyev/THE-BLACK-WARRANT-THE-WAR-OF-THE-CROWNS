@@ -5,11 +5,11 @@
     {
       "file": "black_warrant_godot/assets/models/characters/char_eldar_garamov.glb",
       "type": "character",
-      "size_mb": 0.65,
-      "tris": 12341,
+      "size_mb": 0.9,
+      "tris": 18500,
       "dimensions_m": [
-        1.015,
-        0.405,
+        1.039,
+        0.427,
         1.85
       ],
       "min_z_m": -0.0,
@@ -18,7 +18,7 @@
       "has_weapon_socket_l": true,
       "has_back_socket": true,
       "has_hip_socket": true,
-      "max_weights_per_vertex": 4,
+      "max_weights_per_vertex": 3,
       "actions": [
         "Attack_Slash",
         "Block_Shieldwall",
@@ -34,11 +34,11 @@
     {
       "file": "black_warrant_godot/assets/models/characters/char_black_banner_infantry.glb",
       "type": "character",
-      "size_mb": 0.65,
-      "tris": 12341,
+      "size_mb": 1.02,
+      "tris": 14076,
       "dimensions_m": [
-        1.015,
-        0.405,
+        0.848,
+        0.384,
         1.85
       ],
       "min_z_m": -0.0,
@@ -92,11 +92,11 @@
     {
       "file": "black_warrant_godot/assets/models/characters/char_hostile_vanguard.glb",
       "type": "character",
-      "size_mb": 0.65,
-      "tris": 12341,
+      "size_mb": 1.02,
+      "tris": 14076,
       "dimensions_m": [
-        1.015,
-        0.405,
+        0.848,
+        0.384,
         1.85
       ],
       "min_z_m": -0.0,

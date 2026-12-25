@@ -62,18 +62,20 @@ void fragment() {
 	// Subtle hammered-brass trim line along breastplate edge
 	float trim_line = smoothstep(0.96, 0.995, sin(v_local_pos.y * 14.0 + 0.4)) * step(0.85, v_local_pos.y) * step(v_local_pos.y, 1.48);
 	col = mix(col, trim_color.rgb, trim_line * 0.62);
-	col += mix(base_color.rgb, vec3(0.76, 0.80, 0.86), 0.30) * fresnel * 0.18 * metallic_val;
+	// Strong directional rim contrast on steel edges (warm golden grazing glint + cool northern sky rim)
+	vec3 rim_tint = mix(vec3(0.45, 0.56, 0.72), vec3(0.95, 0.80, 0.58), upward);
+	col += rim_tint * fresnel * (0.28 + 0.24 * metallic_val);
 
 	// Hit-flash instance override
 	col = mix(col, vec3(1.0, 0.92, 0.78), flash_amount * 0.85);
 
 	if (use_pbr_maps) {
 		NORMAL_MAP = texture(normal_tex, pbr_uv).rgb;
-		NORMAL_MAP_DEPTH = 0.75;
+		NORMAL_MAP_DEPTH = 0.82;
 	}
 	ALBEDO = col;
-	METALLIC = clamp(metallic_val - plate_band * 0.25 + trim_line * 0.14, 0.0, 0.85);
-	ROUGHNESS = clamp(roughness_val * (0.72 + map_rough * 0.62) + plate_band * 0.20 - trim_line * 0.10, 0.28, 0.92);
-	SPECULAR = 0.52;
+	METALLIC = clamp(metallic_val - plate_band * 0.25 + trim_line * 0.14, 0.0, 0.78);
+	ROUGHNESS = clamp(roughness_val * (0.76 + map_rough * 0.56) + plate_band * 0.20 - trim_line * 0.08, 0.36, 0.92);
+	SPECULAR = 0.58;
 	EMISSION = vec3(1.0, 0.82, 0.55) * flash_amount * 1.4;
 }

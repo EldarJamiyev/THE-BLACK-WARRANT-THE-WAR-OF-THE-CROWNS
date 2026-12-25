@@ -50,6 +50,8 @@ func _ready() -> void:
 	_build_arena()
 
 func _compute_mesh_aabb(node: Node3D, parent_xf: Transform3D = Transform3D.IDENTITY) -> Dictionary:
+	if node.name.begins_with("FoundationSkirt"):
+		return { "valid": false, "aabb": AABB() }
 	var has_box: bool = false
 	var combined := AABB()
 	var cur_xf: Transform3D = parent_xf * node.transform
@@ -187,46 +189,77 @@ func _build_sculpted_gorge_terrain() -> void:
 	terrain_mi.material_override = tmat
 	add_child(terrain_mi)
 
-func _build_battle_forest_and_boulders() -> void:
-	# MultiMesh of 140 lush snow-dusted Nordic conifers framing Greybridge Gorge (1 draw call!)
-	var pine_mesh := ArrayMesh.new()
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var tiers: Array = [
-		[0.0, 0.24, 1.1, Color(0.16, 0.11, 0.08)],
-		[0.85, 1.45, 2.75, Color(0.09, 0.18, 0.11)],
-		[2.1, 1.15, 4.1, Color(0.12, 0.22, 0.14)],
-		[3.2, 0.78, 5.2, Color(0.18, 0.29, 0.21)],
-		[4.2, 0.42, 6.0, Color(0.58, 0.66, 0.70)]
-	]
-	for t: Variant in tiers:
-		var arr: Array = t as Array
-		var yb: float = float(arr[0])
-		var rad: float = float(arr[1])
-		var yt: float = float(arr[2])
-		var col: Color = arr[3] as Color
-		for i: int in range(7):
-			var a0: float = float(i) * TAU / 7.0
-			var a1: float = float(i + 1) * TAU / 7.0
-			var p0 := Vector3(cos(a0) * rad, yb, sin(a0) * rad)
-			var p1 := Vector3(cos(a1) * rad, yb, sin(a1) * rad)
-			var pt := Vector3(0.0, yt, 0.0)
-			var n: Vector3 = (p1 - p0).cross(pt - p0).normalized()
-			st.set_color(col)
-			st.set_normal(n)
-			st.add_vertex(p0)
-			st.set_normal(n)
-			st.add_vertex(p1)
-			st.set_normal(n)
-			st.add_vertex(pt)
-	st.commit(pine_mesh)
+func _load_organic_pine_lod_mesh() -> Mesh:
+	var lod_abs: String = ProjectSettings.globalize_path("res://assets_3d/black-pine-lod.glb")
+	if not FileAccess.file_exists(lod_abs):
+		return null
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	if doc.append_from_file(lod_abs, state) != OK:
+		return null
+	var inst: Node = doc.generate_scene(state)
+	if inst == null:
+		return null
+	var found_mesh: Mesh = null
+	var stack: Array[Node] = [inst]
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back() as Node
+		if cur is MeshInstance3D and (cur as MeshInstance3D).mesh != null:
+			found_mesh = (cur as MeshInstance3D).mesh.duplicate() as Mesh
+			break
+		for c: Node in cur.get_children():
+			stack.append(c)
+	inst.free()
+	if found_mesh != null:
+		for s_i: int in range(found_mesh.get_surface_count()):
+			var smat: Material = found_mesh.surface_get_material(s_i)
+			if smat is BaseMaterial3D:
+				var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
+				bm.cull_mode = BaseMaterial3D.CULL_DISABLED
+				bm.roughness = maxf(0.84, bm.roughness)
+				found_mesh.surface_set_material(s_i, bm)
+	return found_mesh
 
-	var pmat := StandardMaterial3D.new()
-	pmat.vertex_color_use_as_albedo = true
-	pmat.roughness = 0.88
-	pmat.subsurf_scatter_enabled = true
-	pmat.subsurf_scatter_strength = 0.30
-	pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+func _build_battle_forest_and_boulders() -> void:
+	# MultiMesh of 140 genuine Blender 5.3 organic Nordic conifers framing Greybridge Gorge (1 draw call!)
+	var pine_mesh: Mesh = _load_organic_pine_lod_mesh()
+	var use_glb_pine: bool = pine_mesh != null
+	var pmat: StandardMaterial3D = null
+	if not use_glb_pine:
+		var fallback := ArrayMesh.new()
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var tiers: Array = [
+			[0.0, 0.24, 1.1, Color(0.16, 0.11, 0.08)],
+			[0.85, 1.45, 2.75, Color(0.09, 0.18, 0.11)],
+			[2.1, 1.15, 4.1, Color(0.12, 0.22, 0.14)],
+			[3.2, 0.78, 5.2, Color(0.18, 0.29, 0.21)],
+			[4.2, 0.42, 6.0, Color(0.58, 0.66, 0.70)]
+		]
+		for t: Variant in tiers:
+			var arr: Array = t as Array
+			var yb: float = float(arr[0])
+			var rad: float = float(arr[1])
+			var yt: float = float(arr[2])
+			var col: Color = arr[3] as Color
+			for i: int in range(7):
+				var a0: float = float(i) * TAU / 7.0
+				var a1: float = float(i + 1) * TAU / 7.0
+				var p0 := Vector3(cos(a0) * rad, yb, sin(a0) * rad)
+				var p1 := Vector3(cos(a1) * rad, yb, sin(a1) * rad)
+				var pt := Vector3(0.0, yt, 0.0)
+				var n: Vector3 = (p1 - p0).cross(pt - p0).normalized()
+				st.set_color(col); st.set_normal(n); st.add_vertex(p0)
+				st.set_normal(n); st.add_vertex(p1)
+				st.set_normal(n); st.add_vertex(pt)
+		st.commit(fallback)
+		pine_mesh = fallback
+		pmat = StandardMaterial3D.new()
+		pmat.vertex_color_use_as_albedo = true
+		pmat.roughness = 0.88
+		pmat.subsurf_scatter_enabled = true
+		pmat.subsurf_scatter_strength = 0.30
+		pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 407719
@@ -242,8 +275,8 @@ func _build_battle_forest_and_boulders() -> void:
 		if absf(px) < 14.5 and absf(pz) < 18.0:
 			continue
 		var py: float = _gorge_height(px, pz)
-		var sc: float = rng.randf_range(0.75, 1.45)
-		xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * sc), Vector3(px, py - 0.15, pz)))
+		var sc: float = rng.randf_range(5.4, 9.6) if use_glb_pine else rng.randf_range(0.75, 1.45)
+		xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * sc), Vector3(px, py - 0.20, pz)))
 
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -254,7 +287,8 @@ func _build_battle_forest_and_boulders() -> void:
 	var mmi := MultiMeshInstance3D.new()
 	mmi.name = "BattleConifers3D"
 	mmi.multimesh = mm
-	mmi.material_override = pmat
+	if pmat != null:
+		mmi.material_override = pmat
 	add_child(mmi)
 
 	# MultiMesh of 48 mossy granite riverbank boulders (1 draw call!)
@@ -577,14 +611,14 @@ func _build_arena() -> void:
 	battle_cam.look_at_from_position(_default_cam_pos, _default_cam_target, Vector3.UP)
 
 	var sun := DirectionalLight3D.new()
-	sun.light_color = Color(1.0, 0.89, 0.74)
-	sun.light_energy = 1.48
+	sun.light_color = Color(1.0, 0.824, 0.616) # Warm 20-deg northern golden-hour sun (#FFD29D)
+	sun.light_energy = 1.68
 	sun.shadow_enabled = true
 	sun.shadow_bias = 0.03
 	sun.shadow_normal_bias = 1.5
 	sun.shadow_blur = 2.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun.rotation_degrees = Vector3(-28.0, -44.0, 0.0)
+	sun.rotation_degrees = Vector3(-20.0, -48.0, 0.0)
 	add_child(sun)
 
 	# Cool river-bounce fill light beneath the stone bridge arch (Fix #59)

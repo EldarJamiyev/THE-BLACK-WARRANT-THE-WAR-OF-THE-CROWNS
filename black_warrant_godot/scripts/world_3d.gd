@@ -14,6 +14,7 @@ const MESH_Z: int = 256
 var height_img: Image
 var polity_img: Image
 var river_img: Image
+var splat_img: Image
 var terrain_mat: ShaderMaterial
 var ocean_mat: ShaderMaterial
 var _road_mat: ShaderMaterial
@@ -89,48 +90,58 @@ func _setup_environment_and_sun() -> void:
 		sky.sky_material = sky_mat
 		_sky_mat = sky_mat
 	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.48
-	# ACES Filmic tonemapping + SSAO + SSIL + high-threshold soft bloom + atmospheric fog (Fixes #46-#51)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.227, 0.306, 0.424) # Deep Nordic slate-blue (#3A4E6C) vs golden-hour sun
+	env.ambient_light_sky_contribution = 0.65
+	env.ambient_light_energy = 0.52
+	# ACES Filmic tonemapping + SSAO + SSIL + high-threshold soft bloom + calibrated volumetric & distance fog
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_white = 6.0
-	env.tonemap_exposure = 0.98
+	env.tonemap_exposure = 1.02
 	env.ssao_enabled = true
-	env.ssao_radius = 1.6
-	env.ssao_intensity = 1.25
+	env.ssao_radius = 1.8
+	env.ssao_intensity = 1.35
 	env.ssil_enabled = true
-	env.ssil_intensity = 0.55
+	env.ssil_intensity = 0.58
 	env.glow_enabled = true
 	env.glow_hdr_threshold = 1.15
-	env.glow_intensity = 0.28
-	env.glow_bloom = 0.09
+	env.glow_intensity = 0.26
+	env.glow_bloom = 0.08
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.56, 0.63, 0.72)
-	env.fog_density = 0.0024
-	env.fog_aerial_perspective = 0.74
+	env.fog_light_color = Color(0.46, 0.54, 0.65)
+	env.fog_density = 0.0038
+	env.fog_aerial_perspective = 0.78
+	env.volumetric_fog_enabled = true
+	env.volumetric_fog_density = 0.009
+	env.volumetric_fog_albedo = Color(0.56, 0.64, 0.74)
+	env.volumetric_fog_emission = Color(0.02, 0.025, 0.035)
+	env.volumetric_fog_length = 145.0
 	_world_env = env
 
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 
-	# Dramatic raking 25-degree alpine dawn sunlight with soft 4-split PSSM shadows (Fixes #50, #53, #55)
+	# Dramatic raking 20-degree northern golden-hour sunlight (#FFD29D) with soft 4-split PSSM shadows
 	sun_light = DirectionalLight3D.new()
-	sun_light.light_color = Color(1.0, 0.90, 0.75)
-	sun_light.light_energy = 1.54
+	sun_light.light_color = Color(1.0, 0.824, 0.616)
+	sun_light.light_energy = 1.72
 	sun_light.shadow_enabled = true
 	sun_light.shadow_bias = 0.03
 	sun_light.shadow_normal_bias = 1.5
 	sun_light.shadow_blur = 2.0
 	sun_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun_light.directional_shadow_max_distance = 220.0
-	sun_light.rotation_degrees = Vector3(-25.0, -44.0, 0.0)
+	sun_light.rotation_degrees = Vector3(-20.0, -48.0, 0.0)
 	add_child(sun_light)
 
 func _load_world_maps() -> void:
 	height_img = Image.load_from_file(ProjectSettings.globalize_path("res://world/heightmap.png"))
 	polity_img = Image.load_from_file(ProjectSettings.globalize_path("res://world/polity_map.png"))
 	river_img = Image.load_from_file(ProjectSettings.globalize_path("res://world/river_map.png"))
+	var sp_abs: String = ProjectSettings.globalize_path("res://world/splatmap.png")
+	if FileAccess.file_exists(sp_abs):
+		splat_img = Image.load_from_file(sp_abs)
 
 func sample_height_at_uv(u: float, v: float) -> float:
 	if height_img == null:
@@ -201,6 +212,9 @@ func _build_terrain_and_ocean() -> void:
 	terrain_mat.set_shader_parameter("heightmap_tex", h_tex)
 	terrain_mat.set_shader_parameter("polity_tex", p_tex)
 	terrain_mat.set_shader_parameter("river_tex", r_tex)
+	if splat_img != null:
+		terrain_mat.set_shader_parameter("splatmap_tex", ImageTexture.create_from_image(splat_img))
+		terrain_mat.set_shader_parameter("use_splatmap", true)
 	terrain_mat.set_shader_parameter("tex_rock", Vault.load_pbr_tex("granite_cliff", "albedo"))
 	terrain_mat.set_shader_parameter("tex_rock_nrm", Vault.load_pbr_tex("granite_cliff", "normal"))
 	terrain_mat.set_shader_parameter("tex_grass", Vault.load_pbr_tex("meadow_grass", "albedo"))
@@ -255,6 +269,8 @@ func _preload_blender_models() -> void:
 			_loaded_glb_scenes[mid] = abs_p
 
 func _compute_mesh_aabb(node: Node3D, parent_xf: Transform3D = Transform3D.IDENTITY) -> Dictionary:
+	if node.name.begins_with("FoundationSkirt"):
+		return { "valid": false, "aabb": AABB() }
 	var has_box := false
 	var combined := AABB()
 	var cur_xf := parent_xf * node.transform
@@ -839,54 +855,83 @@ func _make_waterfall_basin_mist(pos: Vector3, idx: int) -> GPUParticles3D:
 	gp.draw_pass_1 = q
 	return gp
 
+func _load_organic_pine_lod_mesh() -> Mesh:
+	var lod_abs: String = ProjectSettings.globalize_path("res://assets_3d/black-pine-lod.glb")
+	if not FileAccess.file_exists(lod_abs):
+		return null
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	if doc.append_from_file(lod_abs, state) != OK:
+		return null
+	var inst: Node = doc.generate_scene(state)
+	if inst == null:
+		return null
+	var found_mesh: Mesh = null
+	var stack: Array[Node] = [inst]
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back() as Node
+		if cur is MeshInstance3D and (cur as MeshInstance3D).mesh != null:
+			found_mesh = (cur as MeshInstance3D).mesh.duplicate() as Mesh
+			break
+		for c: Node in cur.get_children():
+			stack.append(c)
+	inst.free()
+	if found_mesh != null:
+		for s_i: int in range(found_mesh.get_surface_count()):
+			var smat: Material = found_mesh.surface_get_material(s_i)
+			if smat is BaseMaterial3D:
+				var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
+				bm.cull_mode = BaseMaterial3D.CULL_DISABLED
+				bm.roughness = maxf(0.84, bm.roughness)
+				found_mesh.surface_set_material(s_i, bm)
+	return found_mesh
+
 func _build_instanced_forests() -> void:
-	# Single GPU draw-call MultiMeshInstance3D of 14,000 multi-tier frost-dusted Nordic conifers
-	var pine_mesh := ArrayMesh.new()
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-
-	# Dark spruce trunk + 3 lush layered pine bough tiers + frosted alpine crown tip
-	var tiers := [
-		[0.00, 0.08, 0.30, Color(0.14, 0.10, 0.07)],
-		[0.18, 0.38, 0.56, Color(0.09, 0.17, 0.11)],
-		[0.42, 0.30, 0.82, Color(0.12, 0.22, 0.15)],
-		[0.64, 0.20, 1.05, Color(0.18, 0.28, 0.22)],
-		[0.84, 0.11, 1.18, Color(0.56, 0.64, 0.66)]
-	]
-	for t in tiers:
-		var y_base: float = t[0]
-		var rad: float = t[1]
-		var y_top: float = t[2]
-		var col: Color = t[3]
-		var segs := 7
-		for i in range(segs):
-			var a0 := float(i) * TAU / float(segs)
-			var a1 := float(i + 1) * TAU / float(segs)
-			var p0 := Vector3(cos(a0) * rad, y_base, sin(a0) * rad)
-			var p1 := Vector3(cos(a1) * rad, y_base, sin(a1) * rad)
-			var pt := Vector3(0.0, y_top, 0.0)
-			var n := (p1 - p0).cross(pt - p0).normalized()
-			st.set_color(col)
-			st.set_normal(n)
-			st.add_vertex(p0)
-			st.set_normal(n)
-			st.add_vertex(p1)
-			st.set_normal(n)
-			st.add_vertex(pt)
-	st.commit(pine_mesh)
-
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.roughness = 0.88
-	mat.subsurf_scatter_enabled = true
-	mat.subsurf_scatter_strength = 0.30
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# Single GPU draw-call MultiMeshInstance3D using genuine Blender 5.3 organic conifer LOD (black-pine-lod.glb)
+	var pine_mesh: Mesh = _load_organic_pine_lod_mesh()
+	var use_glb_pine: bool = pine_mesh != null
+	var mat: StandardMaterial3D = null
+	if not use_glb_pine:
+		var fallback_mesh := ArrayMesh.new()
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var tiers := [
+			[0.00, 0.08, 0.30, Color(0.14, 0.10, 0.07)],
+			[0.18, 0.38, 0.56, Color(0.09, 0.17, 0.11)],
+			[0.42, 0.30, 0.82, Color(0.12, 0.22, 0.15)],
+			[0.64, 0.20, 1.05, Color(0.18, 0.28, 0.22)],
+			[0.84, 0.11, 1.18, Color(0.56, 0.64, 0.66)]
+		]
+		for t in tiers:
+			var y_base: float = t[0]
+			var rad: float = t[1]
+			var y_top: float = t[2]
+			var col: Color = t[3]
+			var segs := 7
+			for i in range(segs):
+				var a0 := float(i) * TAU / float(segs)
+				var a1 := float(i + 1) * TAU / float(segs)
+				var p0 := Vector3(cos(a0) * rad, y_base, sin(a0) * rad)
+				var p1 := Vector3(cos(a1) * rad, y_base, sin(a1) * rad)
+				var pt := Vector3(0.0, y_top, 0.0)
+				var n := (p1 - p0).cross(pt - p0).normalized()
+				st.set_color(col); st.set_normal(n); st.add_vertex(p0)
+				st.set_normal(n); st.add_vertex(p1)
+				st.set_normal(n); st.add_vertex(pt)
+		st.commit(fallback_mesh)
+		pine_mesh = fallback_mesh
+		mat = StandardMaterial3D.new()
+		mat.vertex_color_use_as_albedo = true
+		mat.roughness = 0.88
+		mat.subsurf_scatter_enabled = true
+		mat.subsurf_scatter_strength = 0.30
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 8420914
 	var transforms: Array[Transform3D] = []
-	var max_trees := 14000
-	var attempts := 0
+	var max_trees: int = 10500 if use_glb_pine else 14000
+	var attempts: int = 0
 
 	while transforms.size() < max_trees and attempts < 62000:
 		attempts += 1
@@ -908,9 +953,9 @@ func _build_instanced_forests() -> void:
 		# Keep immediate Blackthorne Keep plaza clear
 		if _settlement_positions.has("blackthorne_keep") and pos.distance_to(_settlement_positions["blackthorne_keep"]) < 3.6:
 			continue
-		var sc := rng.randf_range(0.70, 1.48)
+		var sc := rng.randf_range(1.15, 2.35) if use_glb_pine else rng.randf_range(0.70, 1.48)
 		var rot := rng.randf_range(0.0, TAU)
-		var xf := Transform3D(Basis(Vector3.UP, rot).scaled(Vector3.ONE * sc), pos)
+		var xf := Transform3D(Basis(Vector3.UP, rot).scaled(Vector3.ONE * sc), pos - Vector3(0.0, 0.12, 0.0))
 		transforms.append(xf)
 
 	var mm := MultiMesh.new()
@@ -923,7 +968,8 @@ func _build_instanced_forests() -> void:
 	var mmi := MultiMeshInstance3D.new()
 	mmi.name = "NorthernPineForests3D"
 	mmi.multimesh = mm
-	mmi.material_override = mat
+	if mat != null:
+		mmi.material_override = mat
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	add_child(mmi)
 
@@ -1278,6 +1324,12 @@ func _pick_nearest_settlement(screen_pos: Vector2) -> String:
 			best_d = d
 			best_id = sid
 	return best_id
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED and _world_env != null:
+		# Keep volumetric & distance fog active outdoors on World3D, off inside Keep3D interior
+		_world_env.volumetric_fog_enabled = visible
+		_world_env.fog_enabled = visible
 
 func _process(delta: float) -> void:
 	if not visible:

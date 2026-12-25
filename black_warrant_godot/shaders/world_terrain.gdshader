@@ -4,6 +4,8 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_sc
 uniform sampler2D heightmap_tex : filter_linear, repeat_disable;
 uniform sampler2D polity_tex : filter_linear, repeat_disable;
 uniform sampler2D river_tex : filter_linear, repeat_disable;
+uniform sampler2D splatmap_tex : filter_linear, repeat_disable;
+uniform bool use_splatmap = false;
 
 uniform sampler2D tex_rock : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D tex_rock_nrm : hint_normal, filter_linear_mipmap, repeat_enable;
@@ -76,8 +78,8 @@ void vertex() {
 	float h = decode_height(hm);
 	vec4 rv = texture(river_tex, UV);
 	float elev_land_v = clamp((h - 0.25) / 0.75, 0.0, 1.0);
-	// Sharp alpine granite ridges + glacial valleys
-	float ridge_crag = (ridged_fbm(UV * vec2(150.0, 75.0)) - 0.42) * 0.044 * smoothstep(0.14, 0.48, elev_land_v) * hm.a;
+	// Sculpted thermally eroded alpine ridges + gentle glacial crag micro-detail (no sharp faceted spikes)
+	float ridge_crag = (ridged_fbm(UV * vec2(140.0, 70.0)) - 0.44) * 0.020 * smoothstep(0.18, 0.52, elev_land_v) * hm.a;
 	float river_carve = rv.r * 0.032;
 	float disp = (h - 0.25 + ridge_crag - river_carve) * height_scale;
 	VERTEX.y += disp;
@@ -88,8 +90,8 @@ void vertex() {
 	float hU = decode_height(texture(heightmap_tex, UV - vec2(0.0, texel.y))) - texture(river_tex, UV - vec2(0.0, texel.y)).r * 0.032;
 	float hD = decode_height(texture(heightmap_tex, UV + vec2(0.0, texel.y))) - texture(river_tex, UV + vec2(0.0, texel.y)).r * 0.032;
 
-	float crag_dx = (ridged_fbm((UV + vec2(texel.x, 0.0)) * vec2(150.0, 75.0)) - ridged_fbm((UV - vec2(texel.x, 0.0)) * vec2(150.0, 75.0))) * 0.055 * smoothstep(0.14, 0.48, elev_land_v);
-	float crag_dz = (ridged_fbm((UV + vec2(0.0, texel.y)) * vec2(150.0, 75.0)) - ridged_fbm((UV - vec2(0.0, texel.y)) * vec2(150.0, 75.0))) * 0.055 * smoothstep(0.14, 0.48, elev_land_v);
+	float crag_dx = (ridged_fbm((UV + vec2(texel.x, 0.0)) * vec2(140.0, 70.0)) - ridged_fbm((UV - vec2(texel.x, 0.0)) * vec2(140.0, 70.0))) * 0.024 * smoothstep(0.18, 0.52, elev_land_v);
+	float crag_dz = (ridged_fbm((UV + vec2(0.0, texel.y)) * vec2(140.0, 70.0)) - ridged_fbm((UV - vec2(0.0, texel.y)) * vec2(140.0, 70.0))) * 0.024 * smoothstep(0.18, 0.52, elev_land_v);
 
 	float dx = (hR - hL + crag_dx) * height_scale * 3.4;
 	float dz = (hD - hU + crag_dz) * height_scale * 3.4;
@@ -130,23 +132,26 @@ void fragment() {
 	float elev_land = clamp((v_elev - 0.25) / 0.75, 0.0, 1.0);
 	float lat_north = clamp(1.0 - world_uv.y * 1.45, 0.0, 1.0);
 
-	// Stratified northern biome blending: shingle coast -> mossy meadow -> heather -> pinewood -> granite scree -> basalt cliffs
+	// Stratified northern biome blending driven by eroded Blender splatmap + Poly Haven 2K PBR maps
+	vec4 splat = use_splatmap ? texture(splatmap_tex, world_uv) : vec4(0.0);
 	vec3 col_coast = dark_basalt * 0.95 + vec3(0.04, 0.045, 0.05);
 	vec3 terrain_col = mix(col_coast, grass_albedo, smoothstep(0.008, 0.055, elev_land));
 	terrain_col = mix(terrain_col, heather_albedo, smoothstep(0.10, 0.28, elev_land) * (0.45 + 0.55 * n_fine));
-	terrain_col = mix(terrain_col, forest_albedo, smoothstep(0.38, 0.62, v_moist) * smoothstep(0.03, 0.14, elev_land) * (1.0 - smoothstep(0.38, 0.54, elev_land)));
-	terrain_col = mix(terrain_col, rock_albedo, smoothstep(0.24, 0.46, elev_land));
+	float forest_w = use_splatmap ? max(splat.a * 0.85, smoothstep(0.38, 0.62, v_moist) * smoothstep(0.03, 0.14, elev_land) * (1.0 - smoothstep(0.38, 0.54, elev_land))) : (smoothstep(0.38, 0.62, v_moist) * smoothstep(0.03, 0.14, elev_land) * (1.0 - smoothstep(0.38, 0.54, elev_land)));
+	terrain_col = mix(terrain_col, forest_albedo, clamp(forest_w, 0.0, 1.0));
+	terrain_col = mix(terrain_col, rock_albedo, use_splatmap ? clamp(splat.g * 0.72 + smoothstep(0.24, 0.46, elev_land) * 0.45, 0.0, 1.0) : smoothstep(0.24, 0.46, elev_land));
 
 	// Steep northern granite cliffs & dark strata crevices
-	float cliff_mask = smoothstep(0.07, 0.24, slope);
+	float cliff_mask = use_splatmap ? clamp(max(smoothstep(0.07, 0.24, slope), splat.g * 0.85), 0.0, 1.0) : smoothstep(0.07, 0.24, slope);
 	float strata = 0.84 + 0.28 * sin(v_world_pos.y * 2.6 + n_crag * 4.0);
-	terrain_col = mix(terrain_col, dark_basalt * strata, cliff_mask * 0.92);
+	terrain_col = mix(terrain_col, dark_basalt * strata, cliff_mask * 0.90);
 
-	// Crisp Glacier-White Alpine Snowline with windswept ridge dusting & shadowed snow troughs
+	// Crisp Glacier-White Alpine Snowline with eroded splatmap snowpack + windswept ridge dusting
 	float snow_thresh = mix(0.46, 0.22, winter_amount) - lat_north * 0.14 + (n_fine - 0.5) * 0.13;
 	float ridge_snow = smoothstep(snow_thresh - 0.06, snow_thresh + 0.07, elev_land) * (1.0 - smoothstep(0.24, 0.52, slope));
 	float crevice_snow = smoothstep(snow_thresh + 0.06, snow_thresh + 0.18, elev_land) * smoothstep(0.35, 0.75, n_crag) * 0.55;
-	float snow_mask = clamp(max(ridge_snow, crevice_snow), 0.0, 0.94);
+	float splat_snow = use_splatmap ? splat.b * mix(0.65, 1.0, winter_amount) * (0.78 + 0.22 * n_fine) : 0.0;
+	float snow_mask = clamp(max(max(ridge_snow, crevice_snow), splat_snow), 0.0, 0.94);
 	// Cool ambient blue tint in snow micro-crevices
 	vec3 snow_lit = mix(snow_albedo * vec3(0.84, 0.90, 0.98), snow_albedo, smoothstep(0.25, 0.75, n_fine));
 	terrain_col = mix(terrain_col, snow_lit, snow_mask);

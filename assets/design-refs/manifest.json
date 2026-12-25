@@ -212,6 +212,20 @@
         "black_warrant_godot/shaders/ocean_water.gdshader"
       ],
       "notes": "Nordic alpine 3D strategic relief: crisp granite crags with glacial snowlines, foaming white alpine waterfalls, reflective emerald-navy fjords, grounded basalt citadel, dense tiered pines, and misty golden-blue dawn sky."
+    },
+    "northern_medieval_knights_v1": {
+      "id": "northern_medieval_knights_v1",
+      "domain": "characters",
+      "path": "assets/design-refs/characters/northern-medieval-knights-v1.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "black_warrant_godot/assets/models/characters/char_eldar_garamov.glb",
+        "black_warrant_godot/assets/models/characters/char_black_banner_infantry.glb",
+        "black_warrant_godot/assets/models/characters/char_blackthorne_crossbow.glb",
+        "black_warrant_godot/assets/models/characters/char_hostile_vanguard.glb"
+      ],
+      "notes": "Grounded northern medieval realism turnaround plate for Eldar Garamov (fluted blackened gothic plate, wolf-fur mantle, crowned visored sallet), Black Banner Man-at-Arms (dark slate brigandine, kettle helm), Blackthorne Crossbowman (padded gambeson, riveted steel chestplate), and Hostile Frontier Vanguard (weathered crimson half-plate, spangenhelm)."
     }
   }
 }
