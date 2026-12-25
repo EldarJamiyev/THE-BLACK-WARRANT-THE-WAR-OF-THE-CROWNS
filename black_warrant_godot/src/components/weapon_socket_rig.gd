@@ -144,8 +144,14 @@ func _cache_bone_rests() -> void:
 		}
 
 func apply_armor_palette(base_col: Color, metallic: float = 0.74, roughness: float = 0.40, trim_col: Color = Color(0.74, 0.58, 0.28)) -> void:
-	# Preserve authentic multi-material PBR textures on sculpted knight GLBs (VISUAL_STYLE.md Slice 2).
-	# Ground roughness/metallic within medieval budgets; only use fallback shader if mesh has zero PBR textures.
+	# Preserve authentic multi-material PBR textures on sculpted knight GLBs (VISUAL_STYLE.md Slice 2)
+	# while applying grounded faction color grading (blackened steel for Eldar, crimson iron for Hostiles).
+	var tint := Color(
+		clampf(base_col.r * 1.65, 0.16, 0.92),
+		clampf(base_col.g * 1.65, 0.16, 0.92),
+		clampf(base_col.b * 1.65, 0.16, 0.92),
+		1.0
+	)
 	for mi: MeshInstance3D in _mesh_instances:
 		if not is_instance_valid(mi) or mi.mesh == null:
 			continue
@@ -158,8 +164,12 @@ func apply_armor_palette(base_col: Color, metallic: float = 0.74, roughness: flo
 				if std_m.albedo_texture != null or std_m.normal_texture != null or surf_cnt > 1:
 					has_textured_pbr = true
 					var dup: StandardMaterial3D = std_m.duplicate() as StandardMaterial3D
-					dup.metallic = minf(dup.metallic, 0.78)
-					dup.roughness = maxf(dup.roughness, 0.38)
+					# Multiply material albedo by grounded faction tint so white/pale meshes become blackened steel or crimson iron
+					var avg_luma: float = dup.albedo_color.r * 0.3 + dup.albedo_color.g * 0.59 + dup.albedo_color.b * 0.11
+					var grade_w: float = 0.86 if avg_luma > 0.60 else 0.55
+					dup.albedo_color = dup.albedo_color.lerp(dup.albedo_color * tint, grade_w)
+					dup.metallic = minf(dup.metallic, 0.76)
+					dup.roughness = maxf(dup.roughness, 0.40)
 					mi.set_surface_override_material(s_i, dup)
 		if has_textured_pbr:
 			mi.material_override = null
@@ -295,18 +305,24 @@ func _apply_natural_stance(t: float) -> void:
 		var ch_rest_q: Quaternion = skeleton.get_bone_rest(ch_idx).basis.get_rotation_quaternion()
 		skeleton.set_bone_pose_rotation(ch_idx, ch_rest_q * Quaternion.from_euler(Vector3(breath, 0.0, 0.0)))
 	match stance_mode:
+		&"keep_relaxed":
+			# Relaxed Great Hall stance: arms hung naturally at sides, blade angled gently down-outward (zero thigh/NPC clipping), shield vertical along outer left flank
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.96, -0.10))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.18, -0.96, -0.16))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.20, -0.97, -0.10))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.08, -0.95, -0.26))
 		&"sovereign_ready":
-			# Dignified regal standing stance: arms naturally lowered at sides, sword held low-ready, shield braced cleanly at hip
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.16, -0.96, -0.22))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.10, -0.68, -0.72))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.18, -0.95, -0.24))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.08, -0.62, -0.78))
+			# Dignified regal standing stance: sword held low-ready outward, shield braced vertically along outer left forearm
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.94, -0.22))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.16, -0.84, -0.50))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.20, -0.95, -0.18))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.06, -0.92, -0.36))
 		&"shieldwall_brace":
-			# Battle-ready medieval shieldwall guard: shield arm raised diagonally across chest, weapon arm poised for thrust/slash
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.82, -0.52))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.06, -0.28, -0.95))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.16, -0.78, -0.60))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.55, -0.18, -0.81))
+			# Battle-ready medieval shieldwall guard: left shield held vertically upright forward, polearm poised upward-forward
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.84, -0.48))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.08, 0.22, -0.96))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.20, -0.92, -0.34))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.02, -0.86, -0.50))
 		&"councilor_formal":
 			# Dignified aristocratic standing stance: arms naturally down at sides, forearms gently folded forward
 			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.14, -0.98, -0.12))

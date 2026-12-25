@@ -1041,14 +1041,14 @@ func _build_soaring_ravens() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 900142
 	_raven_orbits.clear()
-	for _i: int in range(28):
-		var anchor: Vector3 = bk_pos + Vector3(rng.randf_range(-16.0, 16.0), rng.randf_range(4.5, 11.5), rng.randf_range(-14.0, 14.0))
+	for _i: int in range(18):
+		var anchor: Vector3 = bk_pos + Vector3(rng.randf_range(-24.0, 24.0), rng.randf_range(2.2, 5.2), rng.randf_range(-20.0, 20.0))
 		_raven_orbits.append({
 			"center": anchor,
-			"rad": rng.randf_range(3.5, 10.5),
-			"spd": rng.randf_range(0.28, 0.55),
+			"rad": rng.randf_range(5.5, 13.0),
+			"spd": rng.randf_range(0.24, 0.48),
 			"phase": rng.randf_range(0.0, TAU),
-			"sc": rng.randf_range(0.65, 1.15)
+			"sc": rng.randf_range(0.11, 0.17) # 85% downscaled subtle distant silhouettes (zero black diamonds)
 		})
 
 	var mm := MultiMesh.new()
@@ -1327,9 +1327,13 @@ func _pick_nearest_settlement(screen_pos: Vector2) -> String:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_VISIBILITY_CHANGED and _world_env != null:
-		# Keep volumetric & distance fog active outdoors on World3D, off inside Keep3D interior
+		# Keep volumetric & distance fog & outdoor snow active strictly on World3D, off inside Keep3D interior
 		_world_env.volumetric_fog_enabled = visible
 		_world_env.fog_enabled = visible
+		if snow_particles != null:
+			snow_particles.visible = visible
+			if not visible:
+				snow_particles.emitting = false
 
 func _process(delta: float) -> void:
 	if not visible:
@@ -1365,18 +1369,23 @@ func _process(delta: float) -> void:
 		else:
 			_selection_ring.visible = false
 
-	# Animate soaring northern ravens circling the alpine peaks
+	# Animate subtle distant northern ravens with strict >= 25m camera-clearance exclusion (zero black diamond photobombs)
 	if _raven_mmi != null and _raven_mmi.multimesh != null:
 		var mm: MultiMesh = _raven_mmi.multimesh
+		var cam_wp: Vector3 = camera.global_position if camera != null else Vector3(0.0, 30.0, 30.0)
 		for i: int in range(_raven_orbits.size()):
 			var o: Dictionary = _raven_orbits[i]
 			var ang: float = float(o["phase"]) + t * float(o["spd"])
 			var rad: float = float(o["rad"])
 			var ctr: Vector3 = o["center"] as Vector3
-			var pos_b := Vector3(ctr.x + cos(ang) * rad, ctr.y + sin(ang * 2.0) * 0.45, ctr.z + sin(ang) * rad)
+			var pos_b := Vector3(ctr.x + cos(ang) * rad, minf(ctr.y + sin(ang * 2.0) * 0.35, cam_wp.y - 4.5), ctr.z + sin(ang) * rad)
+			if pos_b.distance_to(cam_wp) < 25.0 or title_orbit_mode:
+				mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), pos_b))
+				continue
 			var tangent := Vector3(-sin(ang), 0.0, cos(ang)).normalized()
 			var flap: float = 0.78 + 0.28 * sin(t * 7.5 + float(i))
-			var b: Basis = Basis.looking_at(tangent, Vector3.UP).scaled(Vector3(float(o["sc"]), float(o["sc"]) * flap, float(o["sc"])))
+			var sc_b: float = float(o["sc"])
+			var b: Basis = Basis.looking_at(tangent, Vector3.UP).scaled(Vector3(sc_b, sc_b * flap, sc_b))
 			mm.set_instance_transform(i, Transform3D(b, pos_b))
 
 	# Animate patrolling frontier raider columns along northern roads

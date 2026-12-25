@@ -24,6 +24,8 @@ var _lbl_loyalty: Label
 var _parley_input: LineEdit
 var _active_char: Dictionary = {}
 var _row_buttons: Dictionary = {}
+var _pending_icon_queue: Array[Dictionary] = []
+var _roster_scroll: ScrollContainer = null
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -59,14 +61,14 @@ func _build_columns() -> void:
 	_search.text_changed.connect(_populate_list)
 	col_l.add_child(_search)
 
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	col_l.add_child(scroll)
+	_roster_scroll = ScrollContainer.new()
+	_roster_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col_l.add_child(_roster_scroll)
 
 	_list_vb = VBoxContainer.new()
 	_list_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list_vb.add_theme_constant_override("separation", 6)
-	scroll.add_child(_list_vb)
+	_roster_scroll.add_child(_list_vb)
 
 	# 2. Center Column (316px): Gold-Framed 3:4 Portrait + Live Status + Dossier Book CTA + Eagle Crest
 	var col_c := VBoxContainer.new()
@@ -169,6 +171,8 @@ func _build_columns() -> void:
 	_parley_log = RichTextLabel.new()
 	_parley_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_parley_log.bbcode_enabled = false
+	_parley_log.scroll_active = true
+	_parley_log.scroll_following = true
 	_parley_log.add_theme_font_override("normal_font", UITokens.font_serif())
 	_parley_log.add_theme_font_size_override("normal_font_size", 15)
 	_parley_log.add_theme_color_override("default_color", UITokens.INK_DARK)
@@ -209,15 +213,15 @@ func _build_columns() -> void:
 	UITokens.style_ui_label(_lbl_loyalty, 13, UITokens.INK_DARK)
 	tv_r.add_child(_lbl_loyalty)
 
-	# 1-Click Canonical Quick-Parley Topic Chips + Sovereign Audience Actions
+	# 1-Click Canonical Quick-Parley Topic Chips with Explicit Topic Keys + Sovereign Audience Actions
 	var topic_hb := HBoxContainer.new()
 	topic_hb.add_theme_constant_override("separation", 6)
 	rv.add_child(topic_hb)
 	for topic: Array in [
-		["Winter Grain", "Report our winter grain reserves and convoy security."],
-		["High Throne", "Where stand the Seven Electors of Valedorn?"],
-		["Deep Reach", "Report on Korvin Varga and the five Deep Reach strata."],
-		["Black Banner", "Assess readiness of the Black Banner and 31 watch stations."]
+		["Winter Grain", "Report our winter grain reserves and convoy security.", "winter_grain"],
+		["High Throne", "Where stand the Seven Electors of Valedorn?", "high_throne"],
+		["Deep Reach", "Report on Korvin Varga and the five Deep Reach strata.", "deep_reach"],
+		["Black Banner", "Assess readiness of the Black Banner and 31 watch stations.", "black_banner"]
 	]:
 		var tb := Button.new()
 		tb.text = str(topic[0])
@@ -225,9 +229,9 @@ func _build_columns() -> void:
 		tb.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
 		tb.add_theme_color_override("font_color", UITokens.INK_DARK)
 		var q_line: String = str(topic[1])
+		var t_key: String = str(topic[2])
 		tb.pressed.connect(func() -> void:
-			_parley_input.text = q_line
-			_send_parley()
+			_send_parley_line(q_line, t_key)
 		)
 		topic_hb.add_child(tb)
 
@@ -269,6 +273,7 @@ func _populate_list(query: String) -> void:
 	for c: Node in _list_vb.get_children():
 		c.queue_free()
 	_row_buttons.clear()
+	_pending_icon_queue.clear()
 	var q: String = query.strip_edges().to_lower()
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -291,14 +296,31 @@ func _populate_list(query: String) -> void:
 		row_btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		row_btn.text = "  %s\n  %s" % [cname, role]
 		row_btn.add_theme_font_size_override("font_size", 13)
-		var tex: Texture2D = Vault.load_art_texture(str(ch.get("artPath", "")))
-		if tex != null:
-			row_btn.icon = tex
-			row_btn.expand_icon = true
+		row_btn.expand_icon = true
 		row_btn.pressed.connect(func() -> void: select_character(ch))
 		_list_vb.add_child(row_btn)
 		_row_buttons[cid] = row_btn
+		var art_p: String = str(ch.get("artPath", ""))
+		if not art_p.is_empty():
+			# Instant cached lookup if already loaded; otherwise lazy-load incrementally across frames (< 50 ms modal open!)
+			if Vault._texture_cache.has(art_p):
+				row_btn.icon = Vault._texture_cache[art_p] as Texture2D
+			else:
+				_pending_icon_queue.append({ "btn": row_btn, "path": art_p })
 	_refresh_active_row_highlight()
+
+func _process(_delta: float) -> void:
+	# Hydrate up to 2 portrait thumbnails per frame so opening Royal Court never freezes the main thread
+	if _pending_icon_queue.is_empty():
+		return
+	var budget: int = mini(2, _pending_icon_queue.size())
+	for _i: int in range(budget):
+		var item: Dictionary = _pending_icon_queue.pop_front() as Dictionary
+		var btn_v: Variant = item.get("btn")
+		if btn_v is Button and is_instance_valid(btn_v):
+			var tex: Texture2D = Vault.load_art_texture(str(item.get("path", "")))
+			if tex != null:
+				(btn_v as Button).icon = tex
 
 func _refresh_active_row_highlight() -> void:
 	var active_id: String = str(_active_char.get("id", ""))
@@ -375,11 +397,25 @@ func select_by_id(char_id: String) -> void:
 			select_character(ch)
 			return
 
+func _scroll_parley_to_bottom() -> void:
+	if _parley_log == null:
+		return
+	var vbar: VScrollBar = _parley_log.get_v_scroll_bar()
+	if vbar != null:
+		vbar.value = vbar.max_value
+	_parley_log.scroll_to_line(maxi(0, _parley_log.get_line_count() - 1))
+
 func _send_parley() -> void:
 	var txt: String = _parley_input.text.strip_edges()
 	if txt.is_empty() or _active_char.is_empty():
 		return
 	_parley_input.text = ""
-	var reply: String = CampaignState.generate_offline_parley_reply(_active_char, txt)
+	_send_parley_line(txt, "")
+
+func _send_parley_line(txt: String, topic_key: String) -> void:
+	if txt.is_empty() or _active_char.is_empty():
+		return
+	var reply: String = CampaignState.generate_offline_parley_reply(_active_char, txt, topic_key)
 	_parley_log.text += "\n\nEldar Garamov: \"%s\"\n%s" % [txt, reply]
+	call_deferred("_scroll_parley_to_bottom")
 	AudioManager.play_sfx("parchment-unfold")

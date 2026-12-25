@@ -3,9 +3,15 @@ extends CharacterBody3D
 ## RiggedSoldier — Real Skeletal Medieval Combatant with BoneAttachment3D Weapon Sockets,
 ## Organic Scale/Anim Variance, Directional Flank Bonus (+35%), Shieldwall Mitigation, Morale & AttackTokenManager.
 
+const MIN_SEPARATION_DIST: float = 1.15
+const MELEE_DPS_SCALE: float = 0.28
+const BRIDGE_HALF_WIDTH: float = 2.15
+const RIVER_HALF_Z: float = 8.4
+
 @export var unit_data: UnitData = null
 
 var rig: WeaponSocketRig = null
+var nav_agent: NavigationAgent3D = null
 var hp: float = 100.0
 var max_hp: float = 100.0
 var morale: float = 100.0
@@ -18,26 +24,39 @@ var _target_unit: RiggedSoldier = null
 var _death_collapse_t: float = 0.0
 var _bleed_timer: float = 0.0
 var _stagger_timer: float = 0.0
+var _ground_y_provider: Callable = Callable()
+var _nav_repath_timer: float = 0.0
 
-func configure(data: UnitData, idx: int) -> void:
+func configure(data: UnitData, idx: int, ground_y_cb: Callable = Callable()) -> void:
 	unit_data = data
 	unit_index = idx
 	max_hp = data.max_hp
 	hp = max_hp
 	morale = 100.0
 	_flank_sign = 1.0 if (idx % 2 == 0) else -1.0
+	_ground_y_provider = ground_y_cb
 
 	# Named physics layer assignment: Ally=3, Enemy=4, World=1
 	collision_layer = (1 << 2) if data.friendly else (1 << 3)
 	collision_mask = 1
+	floor_snap_length = 0.45
+	floor_max_angle = deg_to_rad(50.0)
 
 	var col := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
-	cap.radius = 0.35
+	cap.radius = 0.36
 	cap.height = 1.85
 	col.shape = cap
 	col.position = Vector3(0.0, 0.925, 0.0)
 	add_child(col)
+
+	nav_agent = NavigationAgent3D.new()
+	nav_agent.name = "NavAgent"
+	nav_agent.path_desired_distance = 0.85
+	nav_agent.target_desired_distance = 1.65
+	nav_agent.radius = 0.45
+	nav_agent.height = 1.85
+	add_child(nav_agent)
 
 	rig = WeaponSocketRig.new()
 	rig.name = "WeaponSocketRig"
@@ -105,27 +124,76 @@ func apply_damage(amount: float, dmg_type: WeaponData.DamageType, vfx_pool: VfxP
 		_death_collapse_t = 0.01
 		Events.unit_killed.emit(unit_data.display_name, unit_data.friendly, global_position)
 
+func snap_to_walkable_surface() -> void:
+	if not is_inside_tree():
+		return
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var ray_from := Vector3(global_position.x, global_position.y + 5.5, global_position.z)
+	var ray_to := Vector3(global_position.x, global_position.y - 6.0, global_position.z)
+	var query := PhysicsRayQueryParameters3D.create(ray_from, ray_to, 1) # Layer 1: Walkable World/Bridge Deck
+	query.exclude = [get_rid()]
+	var hit: Dictionary = space.intersect_ray(query)
+	if not hit.is_empty():
+		var hit_pos: Vector3 = hit.get("position", global_position) as Vector3
+		global_position.y = hit_pos.y
+		return
+	if _ground_y_provider.is_valid():
+		global_position.y = float(_ground_y_provider.call(global_position.x, global_position.z))
+
+func _compute_separation(all_units: Array[RiggedSoldier]) -> Vector3:
+	var sep := Vector3.ZERO
+	for other: RiggedSoldier in all_units:
+		if other == self or not is_instance_valid(other) or other.is_dead:
+			continue
+		var diff: Vector3 = global_position - other.global_position
+		diff.y = 0.0
+		var d2: float = diff.length_squared()
+		if d2 > 0.0001 and d2 < MIN_SEPARATION_DIST * MIN_SEPARATION_DIST:
+			var d: float = sqrt(d2)
+			var push: float = (MIN_SEPARATION_DIST - d) / MIN_SEPARATION_DIST
+			sep += (diff / d) * (push * 2.2)
+	return sep
+
+func _resolve_waypoint(target_pos: Vector3) -> Vector3:
+	# Always route across the Greybridge stone arch when crossing from south bank <-> north bank
+	var my_z: float = global_position.z
+	var tgt_z: float = target_pos.z
+	var needs_bridge: bool = (my_z > RIVER_HALF_Z * 0.85 and tgt_z < RIVER_HALF_Z * 0.65) or (my_z < -RIVER_HALF_Z * 0.85 and tgt_z > -RIVER_HALF_Z * 0.65)
+	if needs_bridge and absf(global_position.x) > BRIDGE_HALF_WIDTH * 0.88:
+		var entry_z: float = (RIVER_HALF_Z + 1.2) if my_z > 0.0 else -(RIVER_HALF_Z + 1.2)
+		var lane_x: float = clampf(_flank_sign * 0.85, -1.35, 1.35)
+		return Vector3(lane_x, global_position.y, entry_z)
+	if nav_agent != null and nav_agent.is_inside_tree():
+		if _nav_repath_timer <= 0.0:
+			nav_agent.target_position = target_pos
+			_nav_repath_timer = 0.25
+		if not nav_agent.is_navigation_finished():
+			var next_pt: Vector3 = nav_agent.get_next_path_position()
+			if next_pt.distance_squared_to(global_position) > 0.04:
+				return next_pt
+	return target_pos
+
 func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, tokens: AttackTokenManager, vfx_pool: VfxPool) -> void:
 	if unit_data == null:
 		return
 	active_order = order
 	if is_dead:
 		if _death_collapse_t < 1.0:
-			_death_collapse_t = minf(1.0, _death_collapse_t + delta * 2.8)
+			_death_collapse_t = minf(1.0, _death_collapse_t + delta * 2.4)
 			rotation_degrees.x = lerpf(0.0, -86.0, _death_collapse_t)
-			position.y = lerpf(0.0, 0.22, _death_collapse_t)
 		return
 
 	if _bleed_timer > 0.0:
 		_bleed_timer = maxf(0.0, _bleed_timer - delta)
-		hp = maxf(1.0, hp - 3.5 * delta)
+		hp = maxf(1.0, hp - 1.2 * delta)
 	if _stagger_timer > 0.0:
 		_stagger_timer = maxf(0.0, _stagger_timer - delta)
 		return
 
 	_attack_cd = maxf(0.0, _attack_cd - delta)
+	_nav_repath_timer = maxf(0.0, _nav_repath_timer - delta)
 
-	if _target_unit == null or not is_instance_valid(_target_unit) or _target_unit.is_dead or (Engine.get_physics_frames() % 4 == unit_index % 4):
+	if _target_unit == null or not is_instance_valid(_target_unit) or _target_unit.is_dead or (Engine.get_physics_frames() % 6 == unit_index % 6):
 		_target_unit = _find_nearest_enemy(all_units)
 
 	if _target_unit == null:
@@ -136,27 +204,42 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 	var to_enemy: Vector3 = _target_unit.global_position - global_position
 	to_enemy.y = 0.0
 	var dist: float = to_enemy.length()
-	var dir: Vector3 = to_enemy.normalized() if dist > 0.001 else Vector3.FORWARD
-
-	# Smooth quaternion facing (Rule #62)
-	var target_basis: Basis = Basis.looking_at(dir, Vector3.UP)
-	basis = basis.slerp(target_basis, 1.0 - exp(-10.0 * delta))
+	var dir_enemy: Vector3 = to_enemy.normalized() if dist > 0.001 else Vector3.FORWARD
 
 	var is_ranged: bool = (unit_data.primary_weapon_id == "wpn_heavy_crossbow")
-	var engage_dist: float = 16.5 if is_ranged else 2.15
+	var engage_dist: float = 16.5 if is_ranged else 2.25
+	var sep: Vector3 = _compute_separation(all_units)
 
 	if dist > engage_dist:
 		var move_mult: float = 1.0
 		if unit_data.friendly:
 			if order == "hold":
-				move_mult = 0.15
+				move_mult = 0.12
 			elif order == "charge":
-				move_mult = 1.38
+				move_mult = 1.25
 			elif order == "shieldwall":
-				move_mult = 0.72
-		var flank: Vector3 = Vector3(-dir.z, 0.0, dir.x) * (_flank_sign * 0.24 if dist > 5.0 else 0.0)
-		var move_dir: Vector3 = (dir + flank).normalized()
-		global_position += move_dir * unit_data.move_speed * move_mult * delta
+				move_mult = 0.70
+		var wp: Vector3 = _resolve_waypoint(_target_unit.global_position)
+		var to_wp: Vector3 = wp - global_position
+		to_wp.y = 0.0
+		var dir: Vector3 = to_wp.normalized() if to_wp.length_squared() > 0.01 else dir_enemy
+		var on_bridge: bool = absf(global_position.z) <= RIVER_HALF_Z + 0.6
+		var flank: Vector3 = Vector3.ZERO if on_bridge else (Vector3(-dir.z, 0.0, dir.x) * (_flank_sign * 0.18 if dist > 5.0 else 0.0))
+		var steer: Vector3 = (dir + flank + sep * 0.65)
+		steer.y = 0.0
+		var move_dir: Vector3 = steer.normalized() if steer.length_squared() > 0.001 else dir
+
+		# Smooth quaternion facing along movement direction
+		var target_basis: Basis = Basis.looking_at(move_dir, Vector3.UP)
+		basis = basis.slerp(target_basis, 1.0 - exp(-9.0 * delta))
+
+		velocity = Vector3(move_dir.x * unit_data.move_speed * move_mult, 0.0, move_dir.z * unit_data.move_speed * move_mult)
+		move_and_slide()
+		# Hard corridor clamp when traversing bridge span so units NEVER enter river water
+		if absf(global_position.z) < RIVER_HALF_Z:
+			global_position.x = clampf(global_position.x, -BRIDGE_HALF_WIDTH, BRIDGE_HALF_WIDTH)
+		snap_to_walkable_surface()
+
 		if rig != null:
 			if order == "shieldwall" and unit_data.friendly:
 				rig.play_anim(WeaponSocketRig.ANIM_BLOCK)
@@ -165,13 +248,24 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 			else:
 				rig.play_anim(WeaponSocketRig.ANIM_WALK)
 	else:
+		# Maintain clean personal spacing during melee clashes (zero 3m overlapping ball)
+		if sep.length_squared() > 0.01:
+			velocity = Vector3(sep.x * 1.45, 0.0, sep.z * 1.45)
+			move_and_slide()
+			if absf(global_position.z) < RIVER_HALF_Z:
+				global_position.x = clampf(global_position.x, -BRIDGE_HALF_WIDTH, BRIDGE_HALF_WIDTH)
+			snap_to_walkable_surface()
+
+		var face_basis: Basis = Basis.looking_at(dir_enemy, Vector3.UP)
+		basis = basis.slerp(face_basis, 1.0 - exp(-10.0 * delta))
+
 		if _attack_cd <= 0.0:
 			var got_token: bool = is_ranged or tokens.request_token(get_instance_id(), _target_unit.get_instance_id())
 			if got_token:
 				var w: WeaponData = rig.equipped_right if rig != null else null
-				var base_dmg: float = w.base_damage if w != null else 22.0
+				var base_dmg: float = (w.base_damage if w != null else 22.0) * MELEE_DPS_SCALE
 				var dmg_type: WeaponData.DamageType = w.damage_type if w != null else WeaponData.DamageType.PHYSICAL
-				_attack_cd = (w.attack_cooldown if w != null else 1.0) * (0.82 if unit_data.friendly else 1.15)
+				_attack_cd = (w.attack_cooldown if w != null else 1.0) * (1.15 if unit_data.friendly else 1.45)
 				if rig != null:
 					rig.play_anim(WeaponSocketRig.ANIM_ATTACK, true)
 					rig.apply_spring_recoil(Vector3(0.0, 0.0, 0.08))
@@ -183,10 +277,10 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 						target_ref.global_position + Vector3(0.0, 1.15, 0.0),
 						func() -> void:
 							if is_instance_valid(target_ref):
-								target_ref.apply_damage(base_dmg, dmg_type, vfx_pool, false, origin_p)
+								target_ref.apply_damage(base_dmg * 1.15, dmg_type, vfx_pool, false, origin_p)
 					)
 				else:
-					var bonus: float = 1.25 if (unit_data.friendly and order == "charge") else 1.0
+					var bonus: float = 1.20 if (unit_data.friendly and order == "charge") else 1.0
 					if morale < 35.0:
 						bonus *= 0.80
 					_target_unit.apply_damage(base_dmg * bonus, dmg_type, vfx_pool, unit_data.unit_id == "eldar_garamov", global_position)

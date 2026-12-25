@@ -51,20 +51,20 @@ void fragment() {
 	vec3 sea_col = mix(shallow_sea, mid_sea, smoothstep(0.0, 0.28, depth_raw));
 	sea_col = mix(sea_col, deep_sea, smoothstep(0.24, 0.78, depth_raw));
 
-	// Fresnel atmospheric sky reflection at grazing Nordic camera angles
-	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.2);
-	vec3 sky_refl = vec3(0.42, 0.50, 0.58);
-	sea_col = mix(sea_col, sky_refl, fresnel * 0.42);
+	// Restrained Fresnel sky reflection (zero blown-out white ACES sun glare across northern sea)
+	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.6);
+	vec3 sky_refl = vec3(0.32, 0.40, 0.48);
+	sea_col = mix(sea_col, sky_refl, fresnel * 0.26);
 
 	// Crisp animated shoreline surf foam
 	float coast = smoothstep(0.26, 0.70, rv.b) * 0.72 + (1.0 - smoothstep(0.0, 0.075, depth_raw)) * 0.52;
 	float foam_wave = sin(TIME * 2.2 + waves * 8.5 - depth_raw * 24.0) * 0.5 + 0.5;
 	float foam = clamp(coast * (0.40 + 0.60 * foam_wave) * smoothstep(0.32, 0.68, w2), 0.0, 0.78);
-	sea_col = mix(sea_col, vec3(0.76, 0.84, 0.89), foam * 0.62);
+	sea_col = mix(sea_col, vec3(0.72, 0.80, 0.85), foam * 0.54);
 
-	// Subtle animated wave normal ripples for real Vulkan sunlight sparkles
-	float nx = (vnoise(uv1 + vec2(0.08, 0.0)) - vnoise(uv1 - vec2(0.08, 0.0))) * 0.35;
-	float nz = (vnoise(uv2 + vec2(0.0, 0.08)) - vnoise(uv2 - vec2(0.0, 0.08))) * 0.35;
+	// Subtle animated wave normal ripples without razor-sharp specular white clipping
+	float nx = (vnoise(uv1 + vec2(0.08, 0.0)) - vnoise(uv1 - vec2(0.08, 0.0))) * 0.26;
+	float nz = (vnoise(uv2 + vec2(0.0, 0.08)) - vnoise(uv2 - vec2(0.0, 0.08))) * 0.26;
 	NORMAL = normalize(NORMAL + vec3(nx, 0.0, nz) * (1.0 - parchment_blend));
 
 	if (parchment_blend > 0.01) {
@@ -74,8 +74,8 @@ void fragment() {
 	}
 
 	ALBEDO = sea_col;
-	ROUGHNESS = mix(0.11 + foam * 0.32, 0.74, parchment_blend);
-	METALLIC = mix(0.26 * (1.0 - foam), 0.0, parchment_blend);
-	SPECULAR = mix(0.88, 0.15, parchment_blend);
+	ROUGHNESS = mix(clamp(0.24 + foam * 0.28 + waves * 0.06, 0.22, 0.68), 0.76, parchment_blend);
+	METALLIC = mix(0.05 * (1.0 - foam), 0.0, parchment_blend);
+	SPECULAR = mix(0.34, 0.12, parchment_blend);
 	ALPHA = 0.96;
 }

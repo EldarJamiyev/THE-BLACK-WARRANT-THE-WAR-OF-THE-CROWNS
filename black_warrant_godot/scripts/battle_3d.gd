@@ -36,6 +36,12 @@ var _eldar_ring: MeshInstance3D = null
 var _rally_wave: MeshInstance3D = null
 var _rally_wave_t: float = 0.0
 var _qa_closeup_active: bool = false
+var _nav_region: NavigationRegion3D = null
+var _bridge_deck_profile: PackedFloat32Array = PackedFloat32Array()
+var _bridge_z_min: float = -8.6
+var _bridge_z_max: float = 8.6
+var _bridge_half_width: float = 2.35
+var _bridge_deck_min_y: float = 0.05
 
 func _ready() -> void:
 	visible = false
@@ -629,15 +635,25 @@ func _build_arena() -> void:
 	arch_bounce.position = Vector3(0.0, 0.45, 0.0)
 	add_child(arch_bounce)
 
-	# Collision floor (Layer 1)
+	# Collision floor for North & South banks (riverbed excluded so units NEVER walk underwater)
 	var ground_body := StaticBody3D.new()
+	ground_body.name = "BankWalkableCollision"
 	ground_body.collision_layer = 1
-	var gcol := CollisionShape3D.new()
-	var gbox := BoxShape3D.new()
-	gbox.size = Vector3(220.0, 0.4, 200.0)
-	gcol.shape = gbox
-	gcol.position = Vector3(0.0, -0.2, 0.0)
-	ground_body.add_child(gcol)
+	for bank_z: float in [48.5, -48.5]:
+		var gcol := CollisionShape3D.new()
+		var gbox := BoxShape3D.new()
+		gbox.size = Vector3(180.0, 0.6, 80.0)
+		gcol.shape = gbox
+		gcol.position = Vector3(0.0, -0.3, bank_z)
+		ground_body.add_child(gcol)
+	# Impassable riverbank water exclusion walls flanking east/west of the stone bridge
+	for side_x: float in [-28.5, 28.5]:
+		var rwall := CollisionShape3D.new()
+		var rbox := BoxShape3D.new()
+		rbox.size = Vector3(51.8, 5.0, 16.8)
+		rwall.shape = rbox
+		rwall.position = Vector3(side_x, 1.5, 0.0)
+		ground_body.add_child(rwall)
 	add_child(ground_body)
 
 	_build_sculpted_gorge_terrain()
@@ -709,8 +725,12 @@ func _build_arena() -> void:
 	# Real 8K Blender Greybridge Crossing arch (sunk 0.50m into approach banks — Fix #29)
 	var bridge: Node3D = _load_glb_normalized("greybridge-crossing", 17.2, 0.50)
 	if bridge != null:
+		bridge.name = "GreybridgeCrossingGLB"
 		bridge.rotation_degrees = Vector3(0.0, 90.0, 0.0)
 		add_child(bridge)
+		_build_bridge_collision_and_navmesh(bridge)
+	else:
+		_build_bridge_collision_and_navmesh(null)
 
 	# Real 8K Blender Watch Braziers with crisp flame cores, rising embers & bounded 0.85-1.15 warm flicker
 	for bp: Vector3 in [Vector3(-4.4, 0.0, 7.2), Vector3(4.4, 0.0, 7.2), Vector3(-4.4, 0.0, -7.2), Vector3(4.4, 0.0, -7.2)]:
@@ -857,14 +877,14 @@ func start_battle(enemy_name: String) -> void:
 	for j: int in range(enemy_positions.size()):
 		var ed := UnitData.new()
 		ed.unit_id = "hostile_vanguard"
-		ed.display_name = "Hostile Frontier Vanguard"
+		ed.display_name = "Iron Arbalest" if (j >= 8) else ("Crimson Halberdier" if (j % 2 == 0) else "Ashen Vanguard")
 		ed.friendly = false
 		ed.character_glb = "res://assets/models/characters/char_hostile_vanguard.glb"
 		ed.primary_weapon_id = "wpn_heavy_crossbow" if (j >= 8) else ("wpn_black_banner_halberd" if (j % 2 == 0) else "wpn_garamov_longsword")
 		ed.offhand_weapon_id = "" if (j >= 8) else "wpn_kite_shield"
 		ed.armor_class = UnitData.ArmorClass.MAIL
-		ed.max_hp = 95.0
-		ed.move_speed = 4.0
+		ed.max_hp = 105.0
+		ed.move_speed = 3.6
 		var s: RiggedSoldier = _spawn_soldier(ed, enemy_positions[j], idx)
 		s.rotation_degrees.y = 180.0
 		if s.rig != null:
@@ -872,12 +892,179 @@ func start_battle(enemy_name: String) -> void:
 			s.rig.apply_character_regalia(&"hostile")
 		idx += 1
 
+func sample_walkable_height(wx: float, wz: float) -> float:
+	if absf(wz) <= _bridge_z_max + 0.4 and absf(wx) <= _bridge_half_width + 0.35:
+		return _sample_bridge_deck_y(wz)
+	return maxf(0.0, _gorge_height(wx, wz))
+
+func _sample_bridge_deck_y(wz: float) -> float:
+	if _bridge_deck_profile.is_empty():
+		var t_norm: float = clampf(1.0 - absf(wz) / maxf(1.0, _bridge_z_max), 0.0, 1.0)
+		return 0.12 + pow(t_norm, 0.85) * 1.45
+	var n: int = _bridge_deck_profile.size()
+	var u: float = clampf((wz - _bridge_z_min) / maxf(0.01, _bridge_z_max - _bridge_z_min), 0.0, 1.0) * float(n - 1)
+	var i0: int = clampi(int(floor(u)), 0, n - 1)
+	var i1: int = clampi(i0 + 1, 0, n - 1)
+	return lerpf(_bridge_deck_profile[i0], _bridge_deck_profile[i1], u - float(i0))
+
+func _collect_bridge_roadway_profile(bridge_node: Node3D) -> void:
+	const BINS: int = 17
+	_bridge_deck_profile.resize(BINS)
+	var counts: PackedInt32Array = PackedInt32Array()
+	counts.resize(BINS)
+	var max_ys: PackedFloat32Array = PackedFloat32Array()
+	max_ys.resize(BINS)
+	for i: int in range(BINS):
+		max_ys[i] = -999.0
+		counts[i] = 0
+
+	if bridge_node != null:
+		var stack: Array[Array] = [[bridge_node, bridge_node.transform]]
+		while not stack.is_empty():
+			var item: Array = stack.pop_back() as Array
+			var cur: Node = item[0] as Node
+			var xf: Transform3D = item[1] as Transform3D
+			if cur.name.begins_with("FoundationSkirt"):
+				continue
+			if cur is MeshInstance3D:
+				var mi: MeshInstance3D = cur as MeshInstance3D
+				if mi.mesh != null:
+					for surf: int in range(mi.mesh.get_surface_count()):
+						var arrays: Array = mi.mesh.surface_get_arrays(surf)
+						if arrays.size() > Mesh.ARRAY_VERTEX and arrays[Mesh.ARRAY_VERTEX] is PackedVector3Array:
+							var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array
+							for v: Vector3 in verts:
+								var wv: Vector3 = xf * v
+								# Sample strictly center roadway (between stone parapets)
+								if absf(wv.x) <= 1.25 and wv.z >= _bridge_z_min and wv.z <= _bridge_z_max and wv.y > -0.15 and wv.y < 3.4:
+									var b_idx: int = clampi(int(roundf(((wv.z - _bridge_z_min) / (_bridge_z_max - _bridge_z_min)) * float(BINS - 1))), 0, BINS - 1)
+									if wv.y > max_ys[b_idx]:
+										max_ys[b_idx] = wv.y
+									counts[b_idx] += 1
+			for c: Node in cur.get_children():
+				if c is Node3D:
+					stack.append([c, xf * (c as Node3D).transform])
+
+	_bridge_deck_min_y = 999.0
+	for i: int in range(BINS):
+		var z_val: float = lerpf(_bridge_z_min, _bridge_z_max, float(i) / float(BINS - 1))
+		var arch_fallback: float = 0.08 + pow(clampf(1.0 - absf(z_val) / _bridge_z_max, 0.0, 1.0), 0.9) * 1.35
+		var y_val: float = clampf(max_ys[i], 0.05, 2.8) if counts[i] > 0 else arch_fallback
+		# Keep bridge ends smoothly aligned to approach ground height
+		var end_blend: float = smoothstep(0.65, 1.0, absf(z_val) / _bridge_z_max)
+		y_val = lerpf(y_val, maxf(0.04, _gorge_height(0.0, z_val)), end_blend * 0.85)
+		_bridge_deck_profile[i] = y_val
+		_bridge_deck_min_y = minf(_bridge_deck_min_y, y_val)
+
+func _build_bridge_collision_and_navmesh(bridge_node: Node3D) -> void:
+	_collect_bridge_roadway_profile(bridge_node)
+
+	# 1. Walkable Bridge Deck Slabs + Solid Stone Parapet Barrier Walls (Layer 1)
+	var b_body := StaticBody3D.new()
+	b_body.name = "GreybridgeCollision3D"
+	b_body.collision_layer = 1
+	var segs: int = 12
+	var seg_len: float = (_bridge_z_max - _bridge_z_min) / float(segs)
+	for i: int in range(segs):
+		var z0: float = _bridge_z_min + float(i) * seg_len
+		var z1: float = z0 + seg_len
+		var z_mid: float = (z0 + z1) * 0.5
+		var y0: float = _sample_bridge_deck_y(z0)
+		var y1: float = _sample_bridge_deck_y(z1)
+		var y_mid: float = (y0 + y1) * 0.5
+		var slope_rad: float = atan2(y1 - y0, seg_len)
+		var slab_len: float = sqrt(seg_len * seg_len + (y1 - y0) * (y1 - y0)) + 0.14
+		var scol := CollisionShape3D.new()
+		var sbox := BoxShape3D.new()
+		sbox.size = Vector3(_bridge_half_width * 2.15, 0.45, slab_len)
+		scol.shape = sbox
+		scol.position = Vector3(0.0, y_mid - 0.225, z_mid)
+		scol.rotation.x = -slope_rad
+		b_body.add_child(scol)
+
+	# Impassable East & West Bridge Parapet Walls preventing units from clipping through stone sides
+	for px_sign: float in [-1.0, 1.0]:
+		var pcol := CollisionShape3D.new()
+		var pbox := BoxShape3D.new()
+		pbox.size = Vector3(0.55, 3.6, (_bridge_z_max - _bridge_z_min) + 1.2)
+		pcol.shape = pbox
+		pcol.position = Vector3(px_sign * (_bridge_half_width + 0.18), 1.6, 0.0)
+		b_body.add_child(pcol)
+	add_child(b_body)
+
+	# 2. Deterministic Walkable NavigationRegion3D (South Bank + Arched Bridge Deck + North Bank; River EXCLUDED)
+	_nav_region = NavigationRegion3D.new()
+	_nav_region.name = "GreybridgeNavRegion3D"
+	var nav_mesh := NavigationMesh.new()
+	var verts := PackedVector3Array()
+	var polys: Array[PackedInt32Array] = []
+
+	var add_quad := func(a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
+		var base: int = verts.size()
+		verts.append(a); verts.append(b); verts.append(c); verts.append(d)
+		polys.append(PackedInt32Array([base, base + 1, base + 2, base + 3]))
+
+	# Bridge arch deck strip (connected seamlessly to both banks)
+	var bw: float = _bridge_half_width - 0.15
+	var b_steps: int = 8
+	for i: int in range(b_steps):
+		var z0: float = lerpf(_bridge_z_min, _bridge_z_max, float(i) / float(b_steps))
+		var z1: float = lerpf(_bridge_z_min, _bridge_z_max, float(i + 1) / float(b_steps))
+		var y0: float = _sample_bridge_deck_y(z0)
+		var y1: float = _sample_bridge_deck_y(z1)
+		add_quad.call(Vector3(-bw, y0, z0), Vector3(bw, y0, z0), Vector3(bw, y1, z1), Vector3(-bw, y1, z1))
+
+	# South Bank walkable apron (3 strips so center connects directly to bridge edges)
+	var sb_xs: Array[float] = [-30.0, -bw, bw, 30.0]
+	for ix: int in range(sb_xs.size() - 1):
+		var x0: float = sb_xs[ix]
+		var x1: float = sb_xs[ix + 1]
+		var ys0: float = _sample_bridge_deck_y(_bridge_z_max) if (ix == 1) else maxf(0.0, _gorge_height(x0, _bridge_z_max))
+		var ys1: float = _sample_bridge_deck_y(_bridge_z_max) if (ix == 1) else maxf(0.0, _gorge_height(x1, _bridge_z_max))
+		add_quad.call(
+			Vector3(x0, ys0, _bridge_z_max),
+			Vector3(x1, ys1, _bridge_z_max),
+			Vector3(x1, maxf(0.0, _gorge_height(x1, 24.0)), 24.0),
+			Vector3(x0, maxf(0.0, _gorge_height(x0, 24.0)), 24.0)
+		)
+	# North Bank walkable apron
+	for ix: int in range(sb_xs.size() - 1):
+		var x0: float = sb_xs[ix]
+		var x1: float = sb_xs[ix + 1]
+		var yn0: float = _sample_bridge_deck_y(_bridge_z_min) if (ix == 1) else maxf(0.0, _gorge_height(x0, _bridge_z_min))
+		var yn1: float = _sample_bridge_deck_y(_bridge_z_min) if (ix == 1) else maxf(0.0, _gorge_height(x1, _bridge_z_min))
+		add_quad.call(
+			Vector3(x0, maxf(0.0, _gorge_height(x0, -24.0)), -24.0),
+			Vector3(x1, maxf(0.0, _gorge_height(x1, -24.0)), -24.0),
+			Vector3(x1, yn1, _bridge_z_min),
+			Vector3(x0, yn0, _bridge_z_min)
+		)
+
+	nav_mesh.set_vertices(verts)
+	for p: PackedInt32Array in polys:
+		nav_mesh.add_polygon(p)
+	_nav_region.navigation_mesh = nav_mesh
+	add_child(_nav_region)
+
+func count_underwater_soldiers() -> int:
+	var bad: int = 0
+	for s: RiggedSoldier in soldiers:
+		if not is_instance_valid(s) or s.is_dead:
+			continue
+		var p: Vector3 = s.global_position
+		var river_c: float = sin(p.x * 0.045) * 2.2
+		var in_river_band: bool = absf(p.z - river_c) < 6.8
+		if in_river_band and (absf(p.x) > _bridge_half_width + 0.45 or p.y < _bridge_deck_min_y - 0.35):
+			bad += 1
+	return bad
+
 func _spawn_soldier(data: UnitData, pos: Vector3, idx: int) -> RiggedSoldier:
 	var s := RiggedSoldier.new()
 	s.name = "Unit_%s_%d" % [data.unit_id, idx]
-	s.position = pos
+	s.position = Vector3(pos.x, sample_walkable_height(pos.x, pos.z), pos.z)
 	add_child(s)
-	s.configure(data, idx)
+	s.configure(data, idx, Callable(self, "sample_walkable_height"))
+	s.snap_to_walkable_surface()
 	soldiers.append(s)
 	return s
 
@@ -982,7 +1169,7 @@ func trigger_fire_volley() -> void:
 			tgt.global_position + Vector3(0.0, 1.15, 0.0),
 			func() -> void:
 				if is_instance_valid(tgt):
-					tgt.apply_damage(34.0, WeaponData.DamageType.IMPACT, vfx_pool, true)
+					tgt.apply_damage(14.0, WeaponData.DamageType.IMPACT, vfx_pool, true)
 		)
 
 func toggle_tactical_slow_mo() -> void:
@@ -1062,7 +1249,7 @@ func _trigger_manual_volley() -> void:
 				tgt.global_position + Vector3(0.0, 1.15, 0.0),
 				func() -> void:
 					if is_instance_valid(tgt):
-						tgt.apply_damage(28.0 if _rally_buff_timer > 0.0 else 24.0, WeaponData.DamageType.ARMOR_PIERCING, vfx_pool, false)
+						tgt.apply_damage(12.0 if _rally_buff_timer > 0.0 else 9.0, WeaponData.DamageType.ARMOR_PIERCING, vfx_pool, false)
 			)
 
 func get_summary_text() -> String:
@@ -1163,9 +1350,13 @@ func _step_eldar_direct_control(delta: float) -> void:
 	var spd: float = 7.4 if Input.is_key_pressed(KEY_SHIFT) else 5.2
 	if inp.length_squared() > 0.01:
 		var dir: Vector3 = Vector3(inp.x, 0.0, inp.y).normalized().rotated(Vector3.UP, _hero_yaw)
-		eldar_soldier.global_position += dir * spd * delta
+		eldar_soldier.velocity = Vector3(dir.x * spd, 0.0, dir.z * spd)
+		eldar_soldier.move_and_slide()
 		eldar_soldier.global_position.x = clampf(eldar_soldier.global_position.x, -26.0, 26.0)
 		eldar_soldier.global_position.z = clampf(eldar_soldier.global_position.z, -20.0, 20.0)
+		if absf(eldar_soldier.global_position.z) < _bridge_z_max:
+			eldar_soldier.global_position.x = clampf(eldar_soldier.global_position.x, -_bridge_half_width + 0.2, _bridge_half_width - 0.2)
+		eldar_soldier.snap_to_walkable_surface()
 		eldar_soldier.rotation.y = lerp_angle(eldar_soldier.rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-12.0 * delta))
 		if eldar_soldier.rig != null and _hero_attack_cd <= 0.15:
 			eldar_soldier.rig.set_stance_mode(&"none")
@@ -1207,7 +1398,7 @@ func _physics_process(delta: float) -> void:
 		_eldar_ring.rotation.y = t * 0.8
 
 	_volley_timer += delta
-	if _volley_timer >= (1.65 if _rally_buff_timer > 0.0 else 2.2):
+	if _volley_timer >= (2.8 if _rally_buff_timer > 0.0 else 3.8):
 		_volley_timer = 0.0
 		_trigger_manual_volley()
 

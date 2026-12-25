@@ -14,32 +14,55 @@ func _ready() -> void:
 	_init_bolt_pool()
 
 func _init_spark_pool() -> void:
+	# Crisp directional metallic steel-clash sparks (zero oversized yellow dot confetti)
 	var quad := QuadMesh.new()
-	quad.size = Vector2(0.14, 0.14)
+	quad.size = Vector2(0.022, 0.14)
+	var sgrad := Gradient.new()
+	sgrad.offsets = PackedFloat32Array([0.0, 0.35, 0.80, 1.0])
+	sgrad.colors = PackedColorArray([
+		Color(1.0, 0.96, 0.82, 0.95),
+		Color(1.0, 0.72, 0.28, 0.82),
+		Color(0.82, 0.32, 0.06, 0.35),
+		Color(0.30, 0.08, 0.02, 0.0)
+	])
+	var stex := GradientTexture2D.new()
+	stex.gradient = sgrad
+	stex.fill = GradientTexture2D.FILL_LINEAR
+	stex.fill_from = Vector2(0.5, 0.0)
+	stex.fill_to = Vector2(0.5, 1.0)
+	stex.width = 8
+	stex.height = 24
+
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(1.0, 0.78, 0.36, 0.95)
-	mat.emission_enabled = true
-	mat.emission = Color(1.0, 0.65, 0.22) * 2.2
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.albedo_texture = stex
+	mat.vertex_color_use_as_albedo = true
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	quad.material = mat
 
 	var pmat := ParticleProcessMaterial.new()
-	pmat.direction = Vector3(0.0, 1.0, 0.0)
-	pmat.spread = 65.0
-	pmat.initial_velocity_min = 2.5
-	pmat.initial_velocity_max = 6.0
-	pmat.gravity = Vector3(0.0, -9.8, 0.0)
-	pmat.scale_min = 0.4
-	pmat.scale_max = 1.0
+	pmat.particle_flag_align_y = true
+	pmat.direction = Vector3(0.0, 0.75, 0.0)
+	pmat.spread = 78.0
+	pmat.initial_velocity_min = 3.2
+	pmat.initial_velocity_max = 7.4
+	pmat.gravity = Vector3(0.0, -14.0, 0.0)
+	pmat.scale_min = 0.55
+	pmat.scale_max = 1.15
+	var c_ramp := GradientTexture1D.new()
+	c_ramp.gradient = sgrad
+	pmat.color_ramp = c_ramp
 
 	for i: int in range(SPARK_POOL_SIZE):
 		var gp := GPUParticles3D.new()
 		gp.name = "Spark_%d" % i
-		gp.amount = 14
-		gp.lifetime = 0.42
+		gp.amount = 10
+		gp.lifetime = 0.26
 		gp.one_shot = true
-		gp.explosiveness = 0.92
+		gp.explosiveness = 0.95
 		gp.emitting = false
 		gp.process_material = pmat
 		gp.draw_pass_1 = quad

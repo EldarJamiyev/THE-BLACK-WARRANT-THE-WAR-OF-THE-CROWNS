@@ -19,13 +19,14 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	char_glb = glb
 	weapon_id = wid
 	_base_yaw = rotation.y
-	collision_layer = (1 << 5) # Layer 6: Interact
+	# Solid Layer 1 World blocker (prevents Eldar walking through councilors) + Layer 6 Interactable
+	collision_layer = 1 | (1 << 5)
 	collision_mask = 0
 
 	var col := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
-	cap.radius = 0.55
-	cap.height = 1.9
+	cap.radius = 0.46
+	cap.height = 1.90
 	col.shape = cap
 	col.position = Vector3(0.0, 0.95, 0.0)
 	add_child(col)
@@ -33,7 +34,8 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	rig = WeaponSocketRig.new()
 	add_child(rig)
 	rig.setup_character(char_glb)
-	rig.apply_armor_palette(armor_tint, 0.62, 0.40)
+	if archetype == &"cedric":
+		rig.apply_armor_palette(armor_tint, 0.62, 0.40)
 	rig.apply_character_regalia(archetype)
 	rig.set_stance_mode(stance)
 	if not weapon_id.is_empty():

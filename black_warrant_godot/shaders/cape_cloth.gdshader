@@ -7,26 +7,30 @@ uniform vec4 gold_hem : source_color = vec4(0.74, 0.58, 0.27, 1.0);
 uniform sampler2D fabric_normal : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D fabric_rough : filter_linear_mipmap, repeat_enable;
 uniform bool use_fabric_maps = false;
-uniform float wind_strength : hint_range(0.0, 0.4) = 0.055;
-uniform float wind_speed : hint_range(0.5, 6.0) = 1.85;
+uniform float wind_strength : hint_range(0.0, 0.4) = 0.042;
+uniform float wind_speed : hint_range(0.5, 6.0) = 1.65;
+uniform float move_sway : hint_range(0.0, 1.0) = 0.0;
 
 varying vec2 v_uv;
 
 void vertex() {
 	v_uv = UV;
-	// Smooth cubic shoulder pin & broad low-frequency wave eliminating harsh vertical crease ridges
-	float pin = pow(smoothstep(0.06, 0.95, UV.y), 1.35);
-	float ph1 = TIME * wind_speed + UV.x * 2.1 + UV.y * 2.6;
-	float ph2 = TIME * (wind_speed * 1.28) - UV.x * 1.5 + UV.y * 3.4;
-	float disp_z = (sin(ph1) * 0.68 + cos(ph2) * 0.32) * wind_strength * pin;
-	float disp_x = sin(TIME * wind_speed * 0.75 + UV.y * 2.8) * wind_strength * 0.22 * pin;
-	VERTEX.z += disp_z;
+	// Natural wool gravity drape (pulls hem smoothly downward instead of rigid plywood projection) + walk lag sway
+	float pin = pow(smoothstep(0.05, 0.96, UV.y), 1.45);
+	float gravity_drop = pin * (0.14 * (1.0 - move_sway * 0.55));
+	float walk_trail = pin * move_sway * 0.16;
+	float ph1 = TIME * (wind_speed + move_sway * 2.2) + UV.x * 2.4 + UV.y * 3.1;
+	float ph2 = TIME * (wind_speed * 1.32) - UV.x * 1.8 + UV.y * 4.0;
+	float amp = wind_strength * (1.0 + move_sway * 1.4);
+	float disp_z = (sin(ph1) * 0.65 + cos(ph2) * 0.35) * amp * pin - walk_trail;
+	float disp_x = sin(TIME * (wind_speed * 0.85 + move_sway * 1.6) + UV.y * 3.0) * amp * 0.35 * pin;
+	VERTEX.y -= gravity_drop;
+	VERTEX.z = mix(VERTEX.z, VERTEX.z * 0.45, pin * (1.0 - move_sway * 0.5)) + disp_z;
 	VERTEX.x += disp_x;
 
-	// Analytical smooth normal update matching the displaced wool drape
-	float dz_du = (cos(ph1) * 2.1 * 0.68 + sin(ph2) * 1.5 * 0.32) * wind_strength * pin;
-	float dz_dv = (cos(ph1) * 2.6 * 0.68 - sin(ph2) * 3.4 * 0.32) * wind_strength * pin;
-	NORMAL = normalize(vec3(-dz_du * 0.55, -dz_dv * 0.30, -1.0));
+	float dz_du = (cos(ph1) * 2.4 * 0.65 + sin(ph2) * 1.8 * 0.35) * amp * pin;
+	float dz_dv = (cos(ph1) * 3.1 * 0.65 - sin(ph2) * 4.0 * 0.35) * amp * pin;
+	NORMAL = normalize(vec3(-dz_du * 0.50, -dz_dv * 0.28, -1.0));
 }
 
 void fragment() {

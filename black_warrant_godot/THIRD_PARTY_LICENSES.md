@@ -12,6 +12,7 @@ All external code and 3D/texture/audio assets integrated into `black_warrant_god
 - **GUT (Godot Unit Test)** (`black_warrant_godot/addons/gut`, commit `cf45f66`) — **MIT** (https://github.com/bitwes/Gut.git)
 
 - **Phantom Camera** (`black_warrant_godot/addons/phantom_camera`, commit `83f3b1a`) — **MIT** (https://github.com/ramokz/phantom-camera.git)
+- **ProtonScatter** (`black_warrant_godot/addons/proton_scatter`, commit `7198cc0`) — **MIT** (https://github.com/HungryProton/scatter.git)
 - **Medieval Knight Armour** (`5d076bc757674b94b55735791b35a995`, by `Graph VFX`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/medieval-knight-armour-5d076bc757674b94b55735791b35a995)
 - **Sable Knight** (`24b0e97779124e42ab68f44df383b3b7`, by `Blue Spirit`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/sable-knight-24b0e97779124e42ab68f44df383b3b7)
 - **Knight armor** (`2353f53f8bd04a9ab7b036a007daf7fc`, by `SlagPerch 3D`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/knight-armor-2353f53f8bd04a9ab7b036a007daf7fc)
@@ -19,6 +20,14 @@ All external code and 3D/texture/audio assets integrated into `black_warrant_god
 - **Halberd** (`77ca90fef77b45a99ff5865709bf293b`, by `Dasamura`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/halberd-77ca90fef77b45a99ff5865709bf293b)
 - **Medieval Kite Shield** (`ef454e3700a7462eb27af245e685529a`, by `iedalton`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/medieval-kite-shield-ef454e3700a7462eb27af245e685529a)
 - **Heavy Crossbow (Free)** (`1dc0b1e982a749c6a2fd595372b094c4`, by `wolfgar74`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/heavy-crossbow-free-1dc0b1e982a749c6a2fd595372b094c4)
+- **Wolf** (`f53173981deb44559419fd0370d5a4c8`, by `AX-7YK`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/wolf-f53173981deb44559419fd0370d5a4c8)
+- **Medieval poor woman** (`24db154842a84717bfecea3ace0f7cfa`, by `carmenpaloma`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/medieval-poor-woman-24db154842a84717bfecea3ace0f7cfa)
+- **Virtual model wool tunic Svend** (`3431fac5452347c2b5291bf3d6d2ba50`, by `chambersu1996`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/virtual-model-wool-tunic-svend-3431fac5452347c2b5291bf3d6d2ba50)
+- **Virtual model linen tunic Svend** (`1da6ed53db67461eb0d36b80ddcf6ffb`, by `chambersu1996`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/virtual-model-linen-tunic-svend-1da6ed53db67461eb0d36b80ddcf6ffb)
+- **Medieval Village House 2** (`053065f24c74465596503da43a6f6ade`, by `bagatir`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/medieval-village-house-2-053065f24c74465596503da43a6f6ade)
+- **Spruce tree** (`7a5db417827244d98827459bce0cc944`, by `intice184`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/spruce-tree-7a5db417827244d98827459bce0cc944)
+- **Spruce** (`a50a5df3164246a5af97992cec33a143`, by `evolveduk`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/spruce-a50a5df3164246a5af97992cec33a143)
+- **Modular Gothic Props** (`4bcd30eb561a4eccb9420cb63d7df83f`, by `hmkpong`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/modular-gothic-props-4bcd30eb561a4eccb9420cb63d7df83f)
 
 ## Packaged Typography (SIL Open Font License 1.1)
 - **Cinzel** (`black_warrant_godot/assets/fonts/Cinzel-Bold.ttf`, Natanael Gama / Google Fonts) — **SIL OFL 1.1**

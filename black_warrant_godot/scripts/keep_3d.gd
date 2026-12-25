@@ -742,95 +742,56 @@ func _build_archive_lectern(oak_mat: Material, brass_mat: Material) -> void:
 	add_child(lect_interact)
 
 func _build_vargan_companion() -> void:
-	# Sculpted grounded black highland wolf seated alertly beside the hearth firelight
+	# Real sculpted Highland Wolf GLB resting on a woven hearth rug beside Blackthorne fireplace (clearly visible & lit!)
 	var root := Node3D.new()
 	root.name = "VarganWolf3D"
-	root.position = Vector3(-2.6, 0.0, -10.8)
-	root.rotation_degrees.y = 26.0
+	root.position = Vector3(-2.6, 0.025, -10.2)
+	root.rotation_degrees.y = 24.0
 	add_child(root)
 	_vargan_node = root
-	_add_contact_shadow(root.position, Vector2(1.15, 1.25), 0.54)
+	_add_contact_shadow(root.position, Vector2(1.45, 1.55), 0.56)
 
-	var fur_mat := StandardMaterial3D.new()
-	fur_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/forest-floor.webp")
-	fur_mat.albedo_color = Color(0.11, 0.11, 0.13)
-	fur_mat.roughness = 0.94
-	var eye_mat := StandardMaterial3D.new()
-	eye_mat.albedo_color = Color(0.92, 0.68, 0.22)
-	eye_mat.emission_enabled = true
-	eye_mat.emission = Color(0.85, 0.58, 0.14) * 1.4
+	# Woven northern wolf-rug beneath Vargan so his dark pelt reads crisply against the slate flagstones
+	var rug := MeshInstance3D.new()
+	var rm := CylinderMesh.new()
+	rm.top_radius = 1.05
+	rm.bottom_radius = 1.08
+	rm.height = 0.024
+	rm.radial_segments = 16
+	rug.mesh = rm
+	var rug_mat := StandardMaterial3D.new()
+	rug_mat.albedo_color = Color(0.36, 0.25, 0.17)
+	rug_mat.roughness = 0.94
+	rug.material_override = rug_mat
+	rug.position = Vector3(0.0, 0.012, 0.0)
+	root.add_child(rug)
 
-	# Seated wolf torso, chest ruff, haunches, forelegs, head, pointed ears & bushy tail
-	var body := MeshInstance3D.new()
-	var bm := CapsuleMesh.new()
-	bm.radius = 0.24
-	bm.height = 0.82
-	body.mesh = bm
-	body.material_override = fur_mat
-	body.position = Vector3(0.0, 0.44, -0.05)
-	body.rotation_degrees = Vector3(38.0, 0.0, 0.0)
-	root.add_child(body)
+	var wolf_glb: Node3D = _load_glb_grounded("res://assets/models/characters/char_vargan_wolf.glb", 1.18, 0.0)
+	if wolf_glb != null:
+		wolf_glb.position = Vector3(0.0, 0.024, 0.0)
+		root.add_child(wolf_glb)
 
-	var head := MeshInstance3D.new()
-	var hm := SphereMesh.new()
-	hm.radius = 0.17
-	head.mesh = hm
-	head.material_override = fur_mat
-	head.position = Vector3(0.0, 0.88, 0.22)
-	head.scale = Vector3(0.92, 0.88, 1.15)
-	root.add_child(head)
+	# Subtle warm hearth rim fill light illuminating Vargan's highland pelt silhouette
+	var v_rim := OmniLight3D.new()
+	v_rim.light_color = Color(1.0, 0.72, 0.42)
+	v_rim.light_energy = 1.15
+	v_rim.omni_range = 3.8
+	v_rim.position = Vector3(0.65, 1.35, 0.75)
+	root.add_child(v_rim)
 
-	var snout := MeshInstance3D.new()
-	var sm := BoxMesh.new()
-	sm.size = Vector3(0.12, 0.10, 0.20)
-	snout.mesh = sm
-	snout.material_override = fur_mat
-	snout.position = Vector3(0.0, 0.84, 0.38)
-	root.add_child(snout)
+	var v_col := StaticBody3D.new()
+	v_col.name = "VarganSolidBody"
+	v_col.collision_layer = 1
+	v_col.position = root.position + Vector3(0.0, 0.55, 0.0)
+	var vc_shape := CollisionShape3D.new()
+	var vcap := CapsuleShape3D.new()
+	vcap.radius = 0.52
+	vcap.height = 1.15
+	vc_shape.shape = vcap
+	v_col.add_child(vc_shape)
+	add_child(v_col)
 
-	for sx: float in [-0.08, 0.08]:
-		var ear := MeshInstance3D.new()
-		var em := CylinderMesh.new()
-		em.top_radius = 0.008
-		em.bottom_radius = 0.045
-		em.height = 0.14
-		ear.mesh = em
-		ear.material_override = fur_mat
-		ear.position = Vector3(sx, 1.03, 0.20)
-		ear.rotation_degrees = Vector3(0.0, 0.0, -14.0 if sx > 0.0 else 14.0)
-		root.add_child(ear)
-
-		var eye := MeshInstance3D.new()
-		var eym := SphereMesh.new()
-		eym.radius = 0.022
-		eye.mesh = eym
-		eye.material_override = eye_mat
-		eye.position = Vector3(sx * 0.72, 0.90, 0.35)
-		root.add_child(eye)
-
-		var leg := MeshInstance3D.new()
-		var lm := CylinderMesh.new()
-		lm.top_radius = 0.055
-		lm.bottom_radius = 0.045
-		lm.height = 0.56
-		leg.mesh = lm
-		leg.material_override = fur_mat
-		leg.position = Vector3(sx * 1.45, 0.28, 0.22)
-		root.add_child(leg)
-
-	var tail := MeshInstance3D.new()
-	var tm := CapsuleMesh.new()
-	tm.radius = 0.065
-	tm.height = 0.52
-	tail.mesh = tm
-	tail.material_override = fur_mat
-	tail.position = Vector3(0.0, 0.16, -0.44)
-	tail.rotation_degrees = Vector3(72.0, 0.0, 0.0)
-	root.add_child(tail)
-
-	# Removed overlapping Vargan Label3D — projected cleanly via KeepHUD 2D nameplate overlay!
-
-	var v_interact := _make_interact_prop("VarganInteract", root.position + Vector3(0.0, 0.55, 0.0), Vector3(1.4, 1.2, 1.4), "Greet Vargan (Highland Hound-Wolf)", func(_p: Node) -> void:
+	var v_interact := _make_interact_prop("VarganInteract", root.position + Vector3(0.0, 0.65, 0.0), Vector3(1.6, 1.4, 1.6), "Greet Vargan (Highland Hound-Wolf)", func(_p: Node) -> void:
 		CampaignState.add_chronicle("Vargan leans his scarred shoulder quietly against Eldar Garamov's gauntlet beside the hearth.")
 		AudioManager.play_sfx("parchment-unfold")
 	)
@@ -857,27 +818,28 @@ func get_projected_nameplates() -> Array[Dictionary]:
 	return out
 
 func _build_hall_dust_motes() -> void:
+	# Subtle low-alpha dust motes restricted strictly inside the West lancet window sunbeams (no indoor snow specks)
 	var gp := GPUParticles3D.new()
 	gp.name = "HallDustMotes3D"
-	gp.position = Vector3(0.0, 4.2, -1.0)
-	gp.amount = 140
-	gp.lifetime = 8.5
+	gp.position = Vector3(-7.4, 3.6, -2.0)
+	gp.amount = 36
+	gp.lifetime = 9.0
 	var pmat := ParticleProcessMaterial.new()
 	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	pmat.emission_box_extents = Vector3(8.5, 3.6, 11.5)
-	pmat.direction = Vector3(0.2, 0.15, 0.1)
-	pmat.spread = 180.0
-	pmat.initial_velocity_min = 0.06
-	pmat.initial_velocity_max = 0.18
-	pmat.gravity = Vector3(0.0, -0.02, 0.0)
-	pmat.scale_min = 0.018
-	pmat.scale_max = 0.042
+	pmat.emission_box_extents = Vector3(2.2, 2.4, 7.2)
+	pmat.direction = Vector3(0.15, -0.05, 0.04)
+	pmat.spread = 35.0
+	pmat.initial_velocity_min = 0.03
+	pmat.initial_velocity_max = 0.09
+	pmat.gravity = Vector3(0.0, -0.01, 0.0)
+	pmat.scale_min = 0.012
+	pmat.scale_max = 0.026
 	gp.process_material = pmat
 	var q := QuadMesh.new()
-	q.size = Vector2(0.06, 0.06)
+	q.size = Vector2(0.045, 0.045)
 	var fgrad := Gradient.new()
 	fgrad.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
-	fgrad.colors = PackedColorArray([Color(1.0, 0.90, 0.70, 0.55), Color(0.95, 0.85, 0.65, 0.22), Color(1, 1, 1, 0.0)])
+	fgrad.colors = PackedColorArray([Color(1.0, 0.90, 0.72, 0.14), Color(0.95, 0.85, 0.65, 0.06), Color(1, 1, 1, 0.0)])
 	var ftex := GradientTexture2D.new()
 	ftex.gradient = fgrad
 	ftex.fill = GradientTexture2D.FILL_RADIAL
@@ -888,9 +850,10 @@ func _build_hall_dust_motes() -> void:
 	var qmat := StandardMaterial3D.new()
 	qmat.albedo_texture = ftex
 	qmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	qmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	qmat.blend_mode = BaseMaterial3D.BLEND_MODE_MIX
 	qmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	qmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	qmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	q.material = qmat
 	gp.draw_pass_1 = q
 	add_child(gp)
@@ -901,12 +864,12 @@ func _spawn_eldar_and_court() -> void:
 	eldar.position = Vector3(0.0, 0.028, 4.4)
 	add_child(eldar)
 
-	# Councilors gathered naturally around the Carved Oak War Table wearing AAA regalia & facing Eldar!
+	# Councilors gathered naturally around the Carved Oak War Table in authentic unhelmeted courtier attire!
 	var npcs: Array = [
-		["aliya_jamiyeva", "Aliya Jamiyeva", "Sovereign Consort", Vector3(-3.0, 0.0, -3.5), 24.0, "res://assets/models/characters/char_black_banner_infantry.glb", "", &"councilor_formal", Color(0.32, 0.14, 0.19), &"aliya"],
+		["aliya_jamiyeva", "Aliya Jamiyeva", "Sovereign Consort", Vector3(-3.0, 0.0, -3.5), 24.0, "res://assets/models/characters/char_aliya_noble.glb", "", &"councilor_formal", Color(0.38, 0.16, 0.21), &"aliya"],
 		["cedric_ravenshield", "Cedric Ravenshield", "Black Banner Marshal", Vector3(3.0, 0.0, -3.5), -24.0, "res://assets/models/characters/char_black_banner_infantry.glb", "wpn_black_banner_halberd", &"halberd_guard", Color(0.20, 0.22, 0.26), &"cedric"],
-		["korvin_varga", "Korvin Varga", "Deep Reach Master Engineer", Vector3(-3.5, 0.0, -0.4), 48.0, "res://assets/models/characters/char_blackthorne_crossbow.glb", "", &"councilor_formal", Color(0.30, 0.26, 0.21), &"korvin"],
-		["alistair_penrose", "Lord Alistair Penrose", "House Chancellor", Vector3(3.5, 0.0, -0.2), -48.0, "res://assets/models/characters/char_blackthorne_crossbow.glb", "", &"councilor_formal", Color(0.26, 0.20, 0.15), &"alistair"]
+		["korvin_varga", "Korvin Varga", "Deep Reach Master Engineer", Vector3(-3.5, 0.0, -0.4), 48.0, "res://assets/models/characters/char_korvin_engineer.glb", "", &"councilor_formal", Color(0.30, 0.26, 0.21), &"korvin"],
+		["alistair_penrose", "Lord Alistair Penrose", "House Chancellor", Vector3(3.5, 0.0, -0.2), -48.0, "res://assets/models/characters/char_alistair_chancellor.glb", "", &"councilor_formal", Color(0.26, 0.20, 0.15), &"alistair"]
 	]
 	_npc_head_bones.clear()
 	_npc_head_rests.clear()

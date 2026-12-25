@@ -65,7 +65,7 @@ func _ready() -> void:
 	rig.setup_character("res://assets/models/characters/char_eldar_garamov.glb")
 	rig.apply_armor_palette(Color(0.16, 0.175, 0.21), 0.82, 0.30, Color(0.80, 0.64, 0.30))
 	rig.apply_character_regalia(&"eldar")
-	rig.set_stance_mode(&"sovereign_ready")
+	rig.set_stance_mode(&"keep_relaxed")
 
 	inventory = InventoryResource.new()
 	inventory.populate_eldar_armory()
@@ -187,8 +187,14 @@ func _physics_process(delta: float) -> void:
 	else:
 		if is_on_floor():
 			horiz = horiz.move_toward(Vector3.ZERO, GROUND_FRICTION * delta)
-		if rig.stance_mode != &"sovereign_ready":
-			rig.set_stance_mode(&"sovereign_ready")
+		if rig.stance_mode != &"keep_relaxed":
+			rig.set_stance_mode(&"keep_relaxed")
+
+	# Drive smooth cape walk-lag sway based on horizontal speed
+	var cape_node: Node = rig.find_child("FlowingCape3D", true, false)
+	if cape_node is MeshInstance3D and (cape_node as MeshInstance3D).material_override is ShaderMaterial:
+		var csm: ShaderMaterial = (cape_node as MeshInstance3D).material_override as ShaderMaterial
+		csm.set_shader_parameter("move_sway", clampf(horiz.length() / SPRINT_SPEED, 0.0, 1.0))
 
 	velocity.x = horiz.x
 	velocity.z = horiz.z
@@ -201,20 +207,58 @@ func _physics_process(delta: float) -> void:
 	_update_interaction_ray()
 
 func _update_interaction_ray() -> void:
+	# Scored forward-cone interactable selector (never targets NPCs behind Eldar or mis-selects War Table over Korvin)
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
-	var origin: Vector3 = global_position + Vector3(0.0, 1.25, 0.0)
-	var fwd: Vector3 = -rig.global_transform.basis.z.normalized()
-	var query := PhysicsRayQueryParameters3D.create(origin, origin + fwd * 3.2, 1 << 5) # Layer 6: Interact
-	query.exclude = [get_rid()]
-	var hit: Dictionary = space.intersect_ray(query)
-	if not hit.is_empty():
-		var col_obj: Object = hit.get("collider")
-		if col_obj is Node and (col_obj as Node).has_method("get_interact_label"):
-			_current_interactable = col_obj as Node
-			var lbl: String = str(_current_interactable.call("get_interact_label"))
-			var key_hint: String = "[X]" if Events.using_gamepad else "[E]"
-			Events.interact_prompt_changed.emit("%s %s" % [key_hint, lbl], true)
-			return
+	var sphere := SphereShape3D.new()
+	sphere.radius = 3.5
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = sphere
+	q.transform = Transform3D(Basis.IDENTITY, global_position + Vector3(0.0, 1.0, 0.0))
+	q.collision_mask = (1 << 5) # Layer 6: Interact
+	q.exclude = [get_rid()]
+	var hits: Array[Dictionary] = space.intersect_shape(q, 16)
+
+	var fwd: Vector3 = -rig.global_transform.basis.z
+	fwd.y = 0.0
+	if fwd.length_squared() < 0.001:
+		fwd = Vector3.FORWARD
+	fwd = fwd.normalized()
+	var cam_fwd: Vector3 = -camera.global_transform.basis.z if camera != null else fwd
+	cam_fwd.y = 0.0
+	cam_fwd = cam_fwd.normalized() if cam_fwd.length_squared() > 0.001 else fwd
+	var aim_fwd: Vector3 = (fwd * 0.55 + cam_fwd * 0.45).normalized()
+
+	var best_node: Node = null
+	var best_score: float = 9999.0
+	for h: Dictionary in hits:
+		var col_obj: Object = h.get("collider")
+		if not (col_obj is Node3D):
+			continue
+		var n3: Node3D = col_obj as Node3D
+		if not n3.has_method("get_interact_label"):
+			continue
+		var delta_v: Vector3 = n3.global_position - global_position
+		delta_v.y = 0.0
+		var dist: float = delta_v.length()
+		if dist > 3.6:
+			continue
+		var facing_dot: float = 1.0 if dist < 0.45 else aim_fwd.dot(delta_v / dist)
+		if facing_dot <= 0.35:
+			continue
+		# Prioritize direct NPC conversations slightly over large ambient War Table box when standing face-to-face
+		var npc_bonus: float = -0.55 if (n3 is CourtNPC) else 0.0
+		var score: float = dist - (facing_dot * 1.8) + npc_bonus
+		if score < best_score:
+			best_score = score
+			best_node = n3
+
+	if best_node != null:
+		_current_interactable = best_node
+		var lbl: String = str(_current_interactable.call("get_interact_label"))
+		var key_hint: String = "[X]" if Events.using_gamepad else "[E]"
+		Events.interact_prompt_changed.emit("%s %s" % [key_hint, lbl], true)
+		return
+
 	if _current_interactable != null:
 		_current_interactable = null
 		Events.interact_prompt_changed.emit("", false)

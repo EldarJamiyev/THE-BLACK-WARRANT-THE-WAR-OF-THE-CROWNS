@@ -521,20 +521,24 @@ func add_chronicle(entry: String) -> void:
 		chronicle.resize(60)
 	chronicle_logged.emit(entry)
 
-func generate_offline_parley_reply(character: Dictionary, player_line: String) -> String:
+func generate_offline_parley_reply(character: Dictionary, player_line: String, topic_key: String = "") -> String:
 	if polity_relations.is_empty():
 		_init_strategy_state()
 	var cid: String = str(character.get("id", ""))
-	var cname: String = str(character.get("name", "Councilor"))
-	var role: String = str(character.get("title", character.get("role", "House Officer")))
+	var cname: String = str(character.get("name", "Councilor")).strip_edges()
+	var role_raw: String = str(character.get("title", character.get("role", "House Officer"))).strip_edges()
+	var role: String = role_raw.replace("_", " ").capitalize() if not role_raw.contains(" ") else role_raw
 	var polity_id: String = str(character.get("polityId", "garamov_domain"))
 	var trust: int = get_character_trust(cid)
-	var q: String = player_line.to_lower()
+	var q: String = player_line.strip_edges().to_lower()
+	var key: String = topic_key.strip_edges().to_lower()
 
 	if cid == "eldar_garamov":
-		return "\"Honour without vanity. Strength without arrogance. Loyalty without blindness.\" Grand Duke Eldar Garamov reviews the 565-kilometer frontier ledger (Watch Readiness %d%% · Academy Tier %d) with unhurried peak precision." % [
-			watch_station_readiness, academy_training_level
-		]
+		if q.is_empty() and key.is_empty():
+			return "\"Honour without vanity. Strength without arrogance. Loyalty without blindness.\" Grand Duke Eldar Garamov reviews the 565-kilometer frontier ledger (Watch Readiness %d%% · Academy Tier %d) with unhurried precision." % [
+				watch_station_readiness, academy_training_level
+			]
+		return "Grand Duke Eldar Garamov weighs the matter in quiet command: \"Every writ along our 565 km frontier is answered by steel, grain, and lawful seal—not rumor.\""
 
 	var tone_phrase: String = "with steadfast loyalty" if trust >= 80 else ("with measured respect" if trust >= 50 else "with guarded caution")
 	var rel: Dictionary = polity_relations.get(polity_id, {}) as Dictionary
@@ -546,59 +550,71 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String) -
 			var tspec: Dictionary = strategy_engine.get_treaty_spec(str(t_var))
 			labels.append(str(tspec.get("label", str(t_var))))
 		treaty_summary = " Our sealed %s with %s remains in force." % [", ".join(labels), Vault.get_polity_name(polity_id)]
-	else:
-		var yields: Dictionary = strategy_engine.compute_daily_treaty_yields(polity_relations)
-		var total_treaties: int = int(yields.get("active_treaties", 0))
-		if total_treaties > 0:
-			treaty_summary = " (%d realm treaties currently sealed under House Garamov's wax.)" % total_treaties
 
+	# Strict exact-name match for Archive excerpt so unrelated Story Cards NEVER bleed into another NPC's voice
 	var lore_snippet: String = ""
-	var matched_cards: Array = Vault.search_story_cards(cname, 2)
-	if not matched_cards.is_empty():
-		var card: Dictionary = matched_cards[0] as Dictionary
-		var entry_text: String = str(card.get("entry", "")).strip_edges().replace("\n", " ")
-		if not entry_text.is_empty():
-			var dot_idx: int = entry_text.find(".")
-			var excerpt: String = entry_text.substr(0, dot_idx + 1) if (dot_idx > 16 and dot_idx < 140) else entry_text.substr(0, mini(120, entry_text.length()))
-			lore_snippet = " [Archive — %s: %s]" % [str(card.get("title", cname)), excerpt]
+	var matched_cards: Array = Vault.search_story_cards(cname, 4)
+	for cv: Variant in matched_cards:
+		var card: Dictionary = cv as Dictionary
+		var ctitle: String = str(card.get("title", "")).strip_edges()
+		if ctitle.to_lower().begins_with(cname.to_lower()):
+			var entry_text: String = str(card.get("entry", "")).strip_edges().replace("\n", " ").replace("\"", "'")
+			if not entry_text.is_empty():
+				var dot_idx: int = entry_text.find(".")
+				var excerpt: String = entry_text.substr(0, dot_idx + 1) if (dot_idx > 16 and dot_idx < 140) else entry_text.substr(0, mini(120, entry_text.length()))
+				lore_snippet = " [Archive — %s: %s]" % [ctitle, excerpt]
+			break
 
 	var epistemic: Dictionary = get_character_epistemic(cid)
 	var facts: Array = epistemic.get("facts", []) as Array
 	var beliefs: Array = epistemic.get("beliefs", []) as Array
 
-	if q.contains("grain") or q.contains("winter") or q.contains("supply"):
-		return "%s (%s · Trust %d/100) sets a hand on the granary tally %s: \"We hold %d tonnes in the vaults against %s, Your Sovereign Highness, while watch stations stand at %d%% readiness.%s\"%s" % [
-			cname, role, trust, tone_phrase, winter_grain_t, season, watch_station_readiness, treaty_summary, lore_snippet
+	# Clean opening audience greeting (empty player_line)
+	if q.is_empty() and key.is_empty():
+		var clean_quote: String = str(character.get("quote", "")).strip_edges().trim_prefix("\"").trim_suffix("\"")
+		if not clean_quote.is_empty():
+			return "%s (%s · Trust %d/100) inclines their head %s in the candlelight: \"%s\"%s" % [
+				cname, role, trust, tone_phrase, clean_quote, lore_snippet
+			]
+		var opener: String = str(beliefs[0]) if not beliefs.is_empty() else (str(facts[0]) if not facts.is_empty() else "The candlelit chamber is yours, Your Sovereign Highness. Name the writ or ledger you wish examined.")
+		return "%s (%s · Trust %d/100) greets you %s: \"%s\"%s" % [
+			cname, role, trust, tone_phrase, opener.strip_edges().trim_prefix("\"").trim_suffix("\""), lore_snippet
+		]
+
+	# Explicit topic-chip routing (guarantees zero duplicate replies across distinct chips)
+	if key == "winter_grain" or q.contains("grain") or q.contains("winter") or q.contains("supply") or q.contains("convoy"):
+		return "%s (%s · Trust %d/100) sets a hand on the granary tally %s: \"Blackthorne vaults currently hold %s tonnes of winter grain against %s, while Goldmere convoys remain guarded along the southern road.%s\"" % [
+			cname, role, trust, tone_phrase, UITokens.format_int(winter_grain_t), season, treaty_summary
+		]
+	if key == "high_throne" or q.contains("elector") or q.contains("throne") or q.contains("valedorn") or q.contains("crown"):
+		return "%s (%s · Trust %d/100) answers %s before Eldar's stature: \"Four of the Seven Electors are required by imperial law; House Garamov holds %d pledged seals today.%s Valedorn watches whether we bring lawful order rather than usurpation.\"" % [
+			cname, role, trust, tone_phrase, electors_pledged, treaty_summary
+		]
+	if key == "deep_reach" or q.contains("deep reach") or q.contains("korvin") or q.contains("tunnel") or q.contains("strata"):
+		return "%s (%s · Trust %d/100) lowers their voice %s: \"Master Engineer Korvin Varga keeps all five engineering strata disciplined and lawful under your writ—zero registered entrances inside our surveyed Domain, and Widow's Notch stays sealed stone.\"" % [
+			cname, role, trust, tone_phrase
+		]
+	if key == "black_banner" or q.contains("banner") or q.contains("readiness") or q.contains("watch") or q.contains("frontier") or q.contains("war") or q.contains("army"):
+		return "%s (%s · Trust %d/100) meets Eldar's gaze %s: \"%d sworn men of the central Black Banner cadre stand ready at arms (%d sworn across the Domain), reinforced by %d Wardens across 31 watch stations at %d%% readiness and Blackthorne Academy Tier %d.\"" % [
+			cname, role, trust, tone_phrase, black_banner_active, black_banner_sworn, domain_wardens, watch_station_readiness, academy_training_level
 		]
 	if q.contains("treaty") or q.contains("compact") or q.contains("diploma") or q.contains("trade") or q.contains("ashen") or q.contains("aurevannis"):
 		var stance_txt: String = str(rel.get("stance", "Neutral"))
-		return "%s (%s · Trust %d/100) speaks %s: \"%s stands %s toward Blackthorne while Aurevannis presses its own winter designs.%s\"%s" % [
-			cname, role, trust, tone_phrase, Vault.get_polity_name(polity_id), stance_txt, treaty_summary, lore_snippet
+		return "%s (%s · Trust %d/100) speaks %s: \"%s currently stands %s toward Blackthorne while Aurevannis presses its own winter designs across the southern marches.%s\"" % [
+			cname, role, trust, tone_phrase, Vault.get_polity_name(polity_id), stance_txt, treaty_summary
 		]
-	if q.contains("academy") or q.contains("thalen") or q.contains("drill") or q.contains("watch") or q.contains("frontier"):
-		return "%s (%s · Trust %d/100) answers %s: \"Blackthorne Academy stands at Tier %d under Master Edran Thalen (%d cadets drilled), keeping the 31 watch stations along our 565 km frontier at %d%% readiness.\"%s" % [
-			cname, role, trust, tone_phrase, academy_training_level, strategy_engine.academy_cadets_trained, watch_station_readiness, lore_snippet
+	if q.contains("academy") or q.contains("thalen") or q.contains("drill"):
+		return "%s (%s · Trust %d/100) answers %s: \"Blackthorne Academy stands at Tier %d under Master Edran Thalen (%d cadets drilled), forging disciplined officers for our 565 km frontier.\"" % [
+			cname, role, trust, tone_phrase, academy_training_level, strategy_engine.academy_cadets_trained
 		]
-	if q.contains("elector") or q.contains("throne") or q.contains("valedorn") or q.contains("crown"):
-		return "%s (%s · Trust %d/100) inclines their head %s before Eldar's stature: \"Four of the Seven Electors are required by law; we hold %d today.%s Valedorn watches whether House Garamov brings lawful order.\"%s" % [
-			cname, role, trust, tone_phrase, electors_pledged, treaty_summary, lore_snippet
+	if q == "hello" or q.begins_with("hello ") or q.begins_with("hail") or q.begins_with("greetings") or q.contains("good morning") or q.contains("good morrow") or q == "hi":
+		return "%s (%s · Trust %d/100) bows %s: \"Dawn Watch upon you, Your Sovereign Highness. The hour stands at %02d:00 on Day %d of %s—speak your command for Blackthorne Keep and it shall be carried out.\"" % [
+			cname, role, trust, tone_phrase, hour_of_day, campaign_day, season
 		]
-	if q.contains("deep reach") or q.contains("korvin") or q.contains("tunnel"):
-		return "%s (%s · Trust %d/100) lowers their voice %s: \"Korvin Varga keeps the five engineering strata disciplined and lawful under your writ—zero registered entrances inside our surveyed Domain, and Widow's Notch stays sealed stone.\"%s" % [
-			cname, role, trust, tone_phrase, lore_snippet
-		]
-	if q.contains("banner") or q.contains("war") or q.contains("battle") or q.contains("army"):
-		return "%s (%s · Trust %d/100) meets Eldar's gaze %s: \"%d sworn men of the central cadre stand ready at arms, backed by %d sworn across the Domain, Academy Tier %d officers, and %d Wardens at %d%% watch readiness.\"%s" % [
-			cname, role, trust, tone_phrase, black_banner_active, black_banner_sworn, academy_training_level, domain_wardens, watch_station_readiness, lore_snippet
-		]
-	var quote: String = str(character.get("quote", ""))
-	if not quote.is_empty():
-		return "%s (%s · Trust %d/100) weighs your words %s: \"%s\" — \"Watch readiness holds at %d%% and Academy drill stands at Tier %d.%s\"%s" % [
-			cname, role, trust, tone_phrase, quote, watch_station_readiness, academy_training_level, treaty_summary, lore_snippet
-		]
-	var mind_line: String = str(beliefs[0]) if not beliefs.is_empty() else (str(facts[0]) if not facts.is_empty() else "Give your order by seal and ledger.")
-	return "%s (%s · Trust %d/100) answers %s in the firelight: \"%s Watch stations hold at %d%% readiness and Blackthorne Academy stands at Tier %d.%s\"%s" % [
-		cname, role, trust, tone_phrase, mind_line, watch_station_readiness, academy_training_level, treaty_summary, lore_snippet
+
+	var mind_line: String = str(beliefs[0]) if not beliefs.is_empty() else (str(facts[0]) if not facts.is_empty() else "Name your decree by seal and ledger, Your Sovereign Highness.")
+	return "%s (%s · Trust %d/100) considers your words (\"%s\") %s: \"%s Watch readiness stands at %d%% and our treasury holds %s SM.%s\"" % [
+		cname, role, trust, player_line.strip_edges().substr(0, 60), tone_phrase, mind_line.strip_edges().trim_prefix("\"").trim_suffix("\""), watch_station_readiness, UITokens.format_int(treasury_sm), treaty_summary
 	]
 
 const SAVE_VERSION: int = 3

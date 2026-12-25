@@ -28,7 +28,8 @@ static func make_preset(id: String) -> WeaponData:
 			w.damage_type = DamageType.ARMOR_PIERCING
 			w.mesh_path = "res://assets/models/weapons/wpn_garamov_longsword.glb"
 			w.socket_bone = &"weapon_socket_r"
-			w.grip_offset_rot_deg = Vector3(24.0, 0.0, -14.0)
+			w.grip_offset_pos = Vector3(0.0, 0.0, 0.0)
+			w.grip_offset_rot_deg = Vector3(112.0, 0.0, -16.0)
 			w.base_damage = 34.0
 			w.reach_meters = 1.75
 			w.block_mitigation = 0.65
@@ -48,8 +49,8 @@ static func make_preset(id: String) -> WeaponData:
 			w.damage_type = DamageType.IMPACT
 			w.mesh_path = "res://assets/models/weapons/wpn_kite_shield.glb"
 			w.socket_bone = &"weapon_socket_l"
-			w.grip_offset_pos = Vector3(0.02, 0.0, 0.02)
-			w.grip_offset_rot_deg = Vector3(8.0, 68.0, -10.0)
+			w.grip_offset_pos = Vector3(0.02, 0.0, 0.01)
+			w.grip_offset_rot_deg = Vector3(18.0, 92.0, -78.0)
 			w.base_damage = 12.0
 			w.block_mitigation = 0.82
 		"wpn_heavy_crossbow":

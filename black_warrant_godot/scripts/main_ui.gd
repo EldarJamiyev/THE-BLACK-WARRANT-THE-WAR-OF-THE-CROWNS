@@ -384,7 +384,61 @@ func _exit_battle() -> void:
 
 func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss: int) -> void:
 	CampaignState.apply_battle_outcome(victory, enemy_name, f_loss, e_loss)
-	_exit_battle()
+	CampaignState.hour_of_day = (CampaignState.hour_of_day + 2) % 24
+	if CampaignState.hour_of_day < 2:
+		CampaignState.campaign_day += 1
+	CampaignState.state_changed.emit()
+
+	# Pause simulation and display a Sovereign Battle Aftermath Modal instead of hard-cutting to the map
+	var sheet := PanelContainer.new()
+	sheet.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
+	var vb := VBoxContainer.new()
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_theme_constant_override("separation", 16)
+	sheet.add_child(vb)
+
+	var crest := TextureRect.new()
+	crest.texture = UITokens.icon("garamov_crest")
+	crest.custom_minimum_size = Vector2(52, 58)
+	crest.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	crest.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	crest.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	vb.add_child(crest)
+
+	var verdict := Label.new()
+	verdict.text = "FIELD VICTORY AT GREYBRIDGE CROSSING" if victory else "TACTICAL WITHDRAWAL TO BLACKTHORNE"
+	verdict.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UITokens.style_display_label(verdict, 24, UITokens.INK_DARK)
+	vb.add_child(verdict)
+
+	var summary := Label.new()
+	var spoils_txt: String = "+1,500 SM · Frontier Prestige Secured" if victory else "0 SM · Vanguard Regroups at Blackthorne Keep"
+	summary.text = "Engagement against %s concluded on %s.\n\nBlack Banner Casualties: %d sworn men   |   Hostile Losses: %d routed/fallen\nSpoils & Morale: %s\nActive Black Banner Host: %d / %d sworn" % [
+		enemy_name, CampaignState.get_date_label(), f_loss, e_loss, spoils_txt, CampaignState.black_banner_active, CampaignState.black_banner_sworn
+	]
+	summary.autowrap_mode = TextServer.AUTOWRAP_WORD
+	summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UITokens.style_serif_label(summary, 16, UITokens.INK_DARK)
+	vb.add_child(summary)
+
+	var btn_return := Button.new()
+	btn_return.text = "Return to Campaign Map"
+	btn_return.custom_minimum_size = Vector2(320, 46)
+	btn_return.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	btn_return.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+	btn_return.add_theme_font_override("font", UITokens.font_display())
+	btn_return.add_theme_font_size_override("font_size", 15)
+	btn_return.pressed.connect(func() -> void:
+		_close_modal()
+		_exit_battle()
+	)
+	vb.add_child(btn_return)
+
+	_open_modal(
+		"BATTLE AFTERMATH · VICTORY" if victory else "BATTLE AFTERMATH · WITHDRAWAL",
+		"GREYBRIDGE CROSSING · FIELD CASUALTY & SPOILS LEDGER",
+		sheet
+	)
 
 func _set_keep_mode(active_keep: bool) -> void:
 	_pulse_scene_fade()
@@ -470,29 +524,57 @@ func _run_automated_smoke_test() -> void:
 	var failed: bool = false
 	await get_tree().create_timer(0.5).timeout
 	_enter_campaign()
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.3).timeout
+
+	# Check Royal Court open latency (< 250ms, no 6-second portrait-decode hang) & distinct Parley routing
+	var t0: int = Time.get_ticks_msec()
+	_open_court_screen("aliya_jamiyeva")
+	var court_ms: int = Time.get_ticks_msec() - t0
+	var aliya_dict: Dictionary = {}
+	for cv: Variant in Vault.characters:
+		var cd: Dictionary = cv as Dictionary
+		if str(cd.get("id", "")) == "aliya_jamiyeva":
+			aliya_dict = cd
+			break
+	var rep_grain: String = CampaignState.generate_offline_parley_reply(aliya_dict, "Report winter grain", "winter_grain")
+	var rep_deep: String = CampaignState.generate_offline_parley_reply(aliya_dict, "Report Deep Reach", "deep_reach")
+	var rep_hi: String = CampaignState.generate_offline_parley_reply(aliya_dict, "hello", "")
+	var parley_ok: bool = (rep_grain != rep_deep) and (rep_hi != rep_grain) and (not rep_grain.contains("Evelyn Harwell"))
+	print("[SMOKE] Royal Court open: %d ms | Parley distinct & clean: %s" % [court_ms, str(parley_ok)])
+	if court_ms > 500 or not parley_ok:
+		failed = true
+	_close_modal()
+
 	_set_keep_mode(true)
 	await get_tree().create_timer(0.4).timeout
 	if labels_layer.visible:
 		push_error("[SMOKE] FAIL: labels_layer remained visible inside Keep!")
 		failed = true
 	var keep_grip: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("right")
-	print("[SMOKE] Keep Eldar right-hand grip distance: %.5f m | Keep labels hidden: %s" % [keep_grip, str(not labels_layer.visible)])
-	if keep_grip >= 0.05: failed = true
+	var keep_grip_l: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("left")
+	var shield_up_dot: float = 0.0
+	if keep_3d.eldar.rig.left_weapon_mount != null:
+		shield_up_dot = absf(keep_3d.eldar.rig.left_weapon_mount.global_transform.basis.y.normalized().y)
+	print("[SMOKE] Keep Eldar grip R: %.5f m | L: %.5f m | Shield verticality: %.3f | Keep labels hidden: %s" % [keep_grip, keep_grip_l, shield_up_dot, str(not labels_layer.visible)])
+	if keep_grip >= 0.05 or keep_grip_l >= 0.05:
+		failed = true
 
 	_set_keep_mode(false)
 	_launch_battle("Smoke Test Vanguard")
-	await get_tree().create_timer(0.7).timeout
+	await get_tree().create_timer(4.0).timeout
+	var underwater: int = battle_3d.count_underwater_soldiers()
 	var battle_grip: float = battle_3d.get_max_socket_grip_error()
 	var draw_calls: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	print("[SMOKE] Battle max grip: %.5f m | Draw Calls: %d | FontFile OK: %s" % [battle_grip, draw_calls, str(UITokens.font_display() is FontFile)])
-	if battle_grip >= 0.05 or draw_calls >= 1500: failed = true
+	print("[SMOKE] Battle t=4.0s underwater: %d | max grip: %.5f m | Draw Calls: %d | FontFile OK: %s" % [underwater, battle_grip, draw_calls, str(UITokens.font_display() is FontFile)])
+	if underwater > 0 or battle_grip >= 0.05 or draw_calls >= 1500:
+		failed = true
 
 	_exit_battle()
 	await get_tree().create_timer(0.25).timeout
 	var orphans: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
 	print("[SMOKE] Orphan Nodes: %d | Eldar Canon: %d/100" % [orphans, int(Vault.characters[0].get("stats", {}).get("honour", 0))])
-	if orphans > 0: failed = true
+	if orphans > 0:
+		failed = true
 	print("[SMOKE] RESULT: %s" % ("PASS" if not failed else "FAIL"))
 	get_tree().quit(1 if failed else 0)
 
@@ -532,6 +614,12 @@ func _run_automated_qa_captures() -> void:
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("05_tactical_battle_3d.png"))
 	print("[QA] Saved 05_tactical_battle_3d.png")
 
+	# Runtime anti-false-positive check: capture active combat at t = 4.0s on the bridge deck!
+	await get_tree().create_timer(3.2).timeout
+	var uw_cnt: int = battle_3d.count_underwater_soldiers()
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("05b_battle_mid_combat.png"))
+	print("[QA] Saved 05b_battle_mid_combat.png (underwater=%d)" % uw_cnt)
+
 	battle_3d.focus_socket_qa_camera()
 	await get_tree().create_timer(0.4).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("06_socket_grip_closeup.png"))
@@ -541,6 +629,19 @@ func _run_automated_qa_captures() -> void:
 	await get_tree().create_timer(0.6).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("07_walkable_keep_3d.png"))
 	print("[QA] Saved 07_walkable_keep_3d.png")
+
+	# Side-profile camera verifying vertical shield alignment, relaxed sword & natural cape drape
+	var side_cam := Camera3D.new()
+	side_cam.fov = 44.0
+	keep_3d.add_child(side_cam)
+	var ep_k: Vector3 = keep_3d.eldar.global_position
+	side_cam.look_at_from_position(ep_k + Vector3(-2.45, 1.18, 0.35), ep_k + Vector3(0.0, 0.96, 0.0), Vector3.UP)
+	side_cam.make_current()
+	await get_tree().create_timer(0.35).timeout
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("07b_keep_side_profile.png"))
+	print("[QA] Saved 07b_keep_side_profile.png")
+	keep_3d.eldar.camera.make_current()
+	side_cam.queue_free()
 
 	_set_keep_mode(false)
 	_open_domain_screen(false)

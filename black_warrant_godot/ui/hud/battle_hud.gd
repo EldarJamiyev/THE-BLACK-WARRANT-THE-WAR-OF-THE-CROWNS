@@ -298,7 +298,10 @@ func update_forces(f_alive: int, f_hp: float, f_max: float, e_alive: int, e_hp: 
 func _on_unit_killed(uname: String, friendly: bool, _pos: Vector3) -> void:
 	if not visible:
 		return
-	var msg: String = ("%s fell." % uname) if friendly else ("%s routed." % uname)
+	var clean_name: String = uname.strip_edges()
+	while clean_name.begins_with("Hostile Hostile "):
+		clean_name = clean_name.substr(8)
+	var msg: String = ("%s fell." % clean_name) if friendly else ("%s routed." % clean_name)
 	_event_lines.push_front(msg)
 	if _event_lines.size() > 3:
 		_event_lines.resize(3)
