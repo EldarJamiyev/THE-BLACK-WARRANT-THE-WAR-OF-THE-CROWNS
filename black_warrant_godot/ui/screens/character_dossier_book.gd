@@ -125,7 +125,7 @@ func populate(ch: Dictionary) -> void:
 
 	var bio := Label.new()
 	bio.autowrap_mode = TextServer.AUTOWRAP_WORD
-	bio.text = _compose_canonical_biography(ch, cname, ctitle, role_label, pol_name, seat_name, matching_cards)
+	bio.text = _compose_canonical_biography(ch, cname, ctitle, role_label, pol_name, seat_name)
 	UITokens.style_serif_label(bio, 14, UITokens.INK_DARK)
 	lv.add_child(bio)
 
@@ -511,7 +511,7 @@ func _find_character_archive_cards(ch: Dictionary) -> Array:
 			found.append(card)
 	return found
 
-func _compose_canonical_biography(ch: Dictionary, cname: String, ctitle: String, role_label: String, pol_name: String, seat_name: String, matching_cards: Array) -> String:
+func _compose_canonical_biography(ch: Dictionary, cname: String, ctitle: String, role_label: String, pol_name: String, seat_name: String) -> String:
 	var direct_summary: String = str(ch.get("summary", "")).strip_edges()
 	if not direct_summary.is_empty():
 		return direct_summary
