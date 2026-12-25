@@ -445,9 +445,16 @@ func select_elector(eid: String) -> void:
 	if _elector_detail_title != null:
 		_elector_detail_title.text = "ELECTOR DOSSIER · %s (%d/100)" % [sname.to_upper(), sstand]
 	if _elector_detail_mods != null:
-		_elector_detail_mods.text = "Opinion Modifiers:  +15 Eldar Garamov Oath-Keeper  ·  +10 Frontier Order (31 Watch Stations)  ·  %s" % [
-			"+25 Sworn Succession Writ" if spledged else "-10 Closed Northern Frontier Tariff  ·  -8 Imperial Succession Uncertainty"
-		]
+		var recorded_positions: Dictionary = {
+			"garamov_domain":"House Garamov holds the Domain's sovereign seat and one recorded Elector pledge.",
+			"valedorn":"Queen Isolde is the incumbent claimant; the High Throne remains contested after King Aldric III's death.",
+			"garam":"King Rovan III rules from Rimegard and holds an Elector voice. His recorded concern is keeping winter trade passages open for Garam's furs and timber.",
+			"veyrmark":"Veyrmark is an autonomous principality with its own seat at Silvercross and an Elector's role under the old compact.",
+			"lumenhold":"Arch-Prelate Solon Vane represents Lumenhold's religious authority. A separate personal voting condition is not established in this dossier.",
+			"marcher":"Voivode Dragomir governs the flood-prone River Marches, where crossings and contested routes affect regional security.",
+			"goldmere":"Countess Elsbeth holds an Elector seat and oversees critical winter river-grain barges."
+		}
+		_elector_detail_mods.text = "RECORDED POSITION & INTERESTS\n%s\n\nThe displayed standing is the live campaign value. Where a personal condition is not documented, none is inferred." % str(recorded_positions.get(eid, "No separate public position is indexed for this Elector."))
 	if _elector_detail_preview != null:
 		var next_stand: int = mini(100, sstand + 14)
 		_elector_detail_preview.text = "Diplomatic Envoy Preview (800 SM): Raises standing to %d/100%s" % [
