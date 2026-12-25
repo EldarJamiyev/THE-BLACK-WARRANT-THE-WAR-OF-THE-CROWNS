@@ -60,3 +60,15 @@ func test_archive_uses_record_specific_provenance_and_selectable_chronicle() -> 
 	assert_true(source.contains("_record_provenance_note"), "Archive must show record-specific provenance")
 	assert_true(source.contains("_matches_category"), "Archive semantic filters must be implemented")
 	assert_true(source.contains("_show_chronicle_entry"), "Chronicle entries must be individually selectable")
+
+func test_togrul_personal_loyalty_remains_immutable_at_one_hundred() -> void:
+	assert_eq(CampaignState.get_character_trust("togrul_garamov"), 100)
+	CampaignState.adjust_character_trust("togrul_garamov", -30, "Regression test: attempted trust reduction")
+	assert_eq(CampaignState.get_character_trust("togrul_garamov"), 100)
+	var knowledge: Dictionary = CampaignState.get_character_epistemic("togrul_garamov")
+	assert_true((knowledge.get("facts", []) as Array).size() >= 4, "Toğrul must have an individual epistemic profile")
+
+func test_known_principal_ages_are_recorded_without_guessing_unknown_ages() -> void:
+	assert_eq(int(Vault.characters_by_id["eldar_garamov"].get("age", 0)), 32)
+	assert_eq(int(Vault.characters_by_id["togrul_garamov"].get("age", 0)), 28)
+	assert_eq(Vault.characters_by_id["korvin_varga"].get("age", null), null)
