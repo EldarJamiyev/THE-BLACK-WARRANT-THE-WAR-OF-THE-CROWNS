@@ -177,6 +177,7 @@ func _build_modal_shell() -> void:
 	body_pad.add_child(modal_body)
 
 func _connect_signals() -> void:
+	Events.archive_requested.connect(_open_archive_screen)
 	title_screen.begin_campaign_requested.connect(_enter_campaign)
 	title_screen.continue_campaign_requested.connect(func() -> void:
 		if CampaignState.load_campaign():
@@ -328,7 +329,7 @@ func _close_modal() -> void:
 func _open_court_screen(focus_char_id: String) -> void:
 	var scr: RoyalCourtScreen = COURT_SCN.instantiate() as RoyalCourtScreen
 	scr.dossier_book_requested.connect(_open_dossier_book_screen)
-	_open_modal("THE ROYAL COURT", "127 CANONICAL PERSONS · ARISTOCRATIC DOSSIERS & CANDLELIT PARLEY", scr)
+	_open_modal("THE ROYAL COURT", "%d CANONICAL PERSONS · ARISTOCRATIC DOSSIERS & CANDLELIT PARLEY" % Vault.characters.size(), scr)
 	_active_court_screen = scr
 	if not focus_char_id.is_empty():
 		scr.select_by_id(focus_char_id)
@@ -336,6 +337,7 @@ func _open_court_screen(focus_char_id: String) -> void:
 func _open_dossier_book_screen(ch: Dictionary) -> void:
 	var book: CharacterDossierBook = DOSSIER_BOOK_SCN.instantiate() as CharacterDossierBook
 	book.back_to_court_requested.connect(func() -> void: _open_court_screen(str(ch.get("id", ""))))
+	book.open_character_requested.connect(_open_character_dossier_by_id)
 	book.locate_on_atlas_requested.connect(func(sid: String) -> void:
 		_close_modal()
 		if keep_hud.visible:
@@ -347,6 +349,11 @@ func _open_dossier_book_screen(ch: Dictionary) -> void:
 	_open_modal("SOVEREIGN ARCHIVE · CHARACTER DOSSIER · %s" % str(ch.get("name", "")).to_upper(), "GARAMOV DOMAIN · BLACKTHORNE KEEP · CAMPAIGN DAY 1", book)
 	book.populate(ch)
 
+func _open_character_dossier_by_id(character_id: String) -> void:
+	var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+	if not character.is_empty():
+		_open_dossier_book_screen(character)
+
 func _open_archive_screen() -> void:
 	var scr: SovereignArchiveScreen = ARCHIVE_SCN.instantiate() as SovereignArchiveScreen
 	scr.locate_settlement_requested.connect(func(sid: String) -> void:
@@ -357,11 +364,12 @@ func _open_archive_screen() -> void:
 		world_3d.focus_settlement(sid, false)
 		settlement_inspector.inspect_settlement(sid)
 	)
-	scr.open_character_requested.connect(func(cid: String) -> void: _open_court_screen(cid))
-	_open_modal("THE GRAND ARCHIVE", "1,025 CANONICAL STORY CARDS · BLACKTHORNE ROYAL ARCHIVE & CHRONICLE", scr)
+	scr.open_character_requested.connect(_open_character_dossier_by_id)
+	_open_modal("THE GRAND ARCHIVE", "%d CANONICAL RECORDS · BLACKTHORNE ROYAL ARCHIVE & CHRONICLE" % Vault.story_cards.size(), scr)
 
 func _open_domain_screen(show_crowns: bool) -> void:
 	var scr: DomainCrownsPanel = DOMAIN_SCN.instantiate() as DomainCrownsPanel
+	scr.open_character_requested.connect(_open_character_dossier_by_id)
 	_active_domain_screen = scr
 	if show_crowns:
 		_open_modal("FOREIGN CROWNS", "SEVEN ELECTORS OF VALEDORN · HIGH THRONE SUCCESSION", scr)
