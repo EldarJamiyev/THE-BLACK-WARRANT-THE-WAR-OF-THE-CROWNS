@@ -12106,6 +12106,486 @@
         "thornwall_keep"
       ],
       "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1022",
+      "tier": "extended",
+      "title": "Darian Garamov — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "darian_garamov, Darian Garamov, dynastic family youth, Garamov Domain, Blackthorne Keep",
+      "entry": "IDENTITY REGISTER — DARIAN GARAMOV.\n\nDarian Garamov is entered in the gameplay character register as The Acknowledged Son of House Garamov. The record identifies the character's role as dynastic family youth within Garamov Domain, with a current registered seat at Blackthorne Keep. The roster records the character as age 13 at the current campaign opening. The Day 1 character registry marks this person as present at Blackthorne Keep. Recorded office specialisms: The Acknowledged Son of House Garamov office; Garamov Domain service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "darian_garamov"
+      ],
+      "locationIds": [
+        "blackthorne_keep"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1023",
+      "tier": "extended",
+      "title": "Lady Beatrice Fenwick — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "beatrice_fenwick, Lady Beatrice Fenwick, household lady, Garamov Domain, Blackthorne Keep",
+      "entry": "IDENTITY REGISTER — LADY BEATRICE FENWICK.\n\nLady Beatrice Fenwick is entered in the gameplay character register as The Household’s Courtesy · Senior Lady of the Inner Household. The record identifies the character's role as household lady within Garamov Domain, with a current registered seat at Blackthorne Keep. The Day 1 character registry marks this person as present at Blackthorne Keep. Recorded office specialisms: The Household’s Courtesy office; Garamov Domain service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "beatrice_fenwick"
+      ],
+      "locationIds": [
+        "blackthorne_keep"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1024",
+      "tier": "extended",
+      "title": "Lady Ysoria Vale — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "ysoria_vale, Lady Ysoria Vale, household companion, Garamov Domain, Blackthorne Keep",
+      "entry": "IDENTITY REGISTER — LADY YSORIA VALE.\n\nLady Ysoria Vale is entered in the gameplay character register as The Literate Companion · Lady of the Inner Household. The record identifies the character's role as household companion within Garamov Domain, with a current registered seat at Blackthorne Keep. The Day 1 character registry marks this person as present at Blackthorne Keep. Recorded office specialisms: The Literate Companion office; Garamov Domain service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "ysoria_vale"
+      ],
+      "locationIds": [
+        "blackthorne_keep"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1025",
+      "tier": "extended",
+      "title": "Mistress Nella Reed — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "nella_reed, Mistress Nella Reed, senior household attendant, Garamov Domain, Blackthorne Keep",
+      "entry": "IDENTITY REGISTER — MISTRESS NELLA REED.\n\nMistress Nella Reed is entered in the gameplay character register as The Quiet Routine · Senior Household Attendant. The record identifies the character's role as senior household attendant within Garamov Domain, with a current registered seat at Blackthorne Keep. The Day 1 character registry marks this person as present at Blackthorne Keep. Recorded office specialisms: The Quiet Routine office; Garamov Domain service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "nella_reed"
+      ],
+      "locationIds": [
+        "blackthorne_keep"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1026",
+      "tier": "extended",
+      "title": "Abbess Celeste Morn — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "sister_celeste_morn, Abbess Celeste Morn, cleric, Theocracy of Lumenhold, Saint's Rest Abbey",
+      "entry": "IDENTITY REGISTER — ABBESS CELESTE MORN.\n\nAbbess Celeste Morn is entered in the gameplay character register as Head of the Merciful Lantern Almoners · Saint's Rest Abbey. The record identifies the character's role as cleric within Theocracy of Lumenhold, with a current registered seat at Saint's Rest Abbey. The register records the person's current location as Saint's Rest Abbey. Recorded office specialisms: Religious office; Pastoral duties; Institutional service.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "sister_celeste_morn"
+      ],
+      "locationIds": [
+        "saints_rest"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1027",
+      "tier": "extended",
+      "title": "Arch-Prelate Solon Vane — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "arch_prelate_solon, Arch-Prelate Solon Vane, cleric, Theocracy of Lumenhold, Lumenhold",
+      "entry": "IDENTITY REGISTER — ARCH-PRELATE SOLON VANE.\n\nArch-Prelate Solon Vane is entered in the gameplay character register as Senior Canonist of the Orthodox Lantern Wing · Lumenhold. The record identifies the character's role as cleric within Theocracy of Lumenhold, with a current registered seat at Lumenhold. The register records the person's current location as Lumenhold. Recorded office specialisms: Religious office; Pastoral duties; Institutional service.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "arch_prelate_solon"
+      ],
+      "locationIds": [
+        "lumenhold"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1028",
+      "tier": "extended",
+      "title": "Chancellor Lady Mira Solen — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "mira_solen, Chancellor Lady Mira Solen, chancellor, Avarran High Empire, Falcrest",
+      "entry": "IDENTITY REGISTER — CHANCELLOR LADY MIRA SOLEN.\n\nChancellor Lady Mira Solen is entered in the gameplay character register as Imperial Chancellor of Avarra · Chair of the Pass Council. The record identifies the character's role as chancellor within Avarran High Empire, with a current registered seat at Falcrest. The register records the person's current location as Falcrest. Recorded office specialisms: Chancery administration; Policy coordination; Official records.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "mira_solen"
+      ],
+      "locationIds": [
+        "falcrest"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1029",
+      "tier": "extended",
+      "title": "Duchess-Consort Helena of Veyrmark — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "helena_veyrmark, Duchess-Consort Helena of Veyrmark, diplomat, Principality of Veyrmark, Silvercross",
+      "entry": "IDENTITY REGISTER — DUCHESS-CONSORT HELENA OF VEYRMARK.\n\nDuchess-Consort Helena of Veyrmark is entered in the gameplay character register as Mistress of the Neutrality Chancery · Silvercross. The record identifies the character's role as diplomat within Principality of Veyrmark, with a current registered seat at Silvercross. The register records the person's current location as Silvercross. Recorded office specialisms: Negotiation; Envoy relations; Treaty process.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "helena_veyrmark"
+      ],
+      "locationIds": [
+        "silvercross"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1030",
+      "tier": "extended",
+      "title": "Edran Sarven — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "edran_sarven, Edran Sarven, warrior heir, Eastern Steppe Empire, Ordu-Tengir",
+      "entry": "IDENTITY REGISTER — EDRAN SARVEN.\n\nEdran Sarven is entered in the gameplay character register as Elder Son of House Sarven · The Heir of Two Fires. The record identifies the character's role as warrior heir within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Elder Son of House Sarven office; Eastern Steppe Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "edran_sarven"
+      ],
+      "locationIds": [
+        "ordu_tengir"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1031",
+      "tier": "extended",
+      "title": "Great Khan Arslan Temur — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "arslan_temur, Great Khan Arslan Temur, ruler, Eastern Steppe Empire, Ordu-Tengir",
+      "entry": "IDENTITY REGISTER — GREAT KHAN ARSLAN TEMUR.\n\nGreat Khan Arslan Temur is entered in the gameplay character register as Great Khan of the Eastern Steppe Empire. The record identifies the character's role as ruler within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Sovereign governance; Territorial administration; Diplomacy.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "arslan_temur"
+      ],
+      "locationIds": [
+        "ordu_tengir"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1032",
+      "tier": "extended",
+      "title": "Guildmistress Verena Bargewell — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "verena_bargewell, Guildmistress Verena Bargewell, guildmaster, Ordel River Empire, Five-Mouths Port",
+      "entry": "IDENTITY REGISTER — GUILDMISTRESS VERENA BARGEWELL.\n\nGuildmistress Verena Bargewell is entered in the gameplay character register as Chair of the Five-Mouths Delta Syndicate. The record identifies the character's role as guildmaster within Ordel River Empire, with a current registered seat at Five-Mouths Port. The register records the person's current location as Five-Mouths Port. Recorded office specialisms: Guild governance; Labour interests; Production oversight.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "verena_bargewell"
+      ],
+      "locationIds": [
+        "five_mouths"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1033",
+      "tier": "extended",
+      "title": "High Admiral Hakon Strom — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "hakon_strom, High Admiral Hakon Strom, admiral, Skeld Maritime Empire, Kraken's Reach",
+      "entry": "IDENTITY REGISTER — HIGH ADMIRAL HAKON STROM.\n\nHigh Admiral Hakon Strom is entered in the gameplay character register as Commander of the Iron-Boom Fleet · Skeld Admiralty. The record identifies the character's role as admiral within Skeld Maritime Empire, with a current registered seat at Kraken's Reach. The register records the person's current location as Kraken's Reach. Recorded office specialisms: Naval command; Fleet administration; Maritime logistics.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "hakon_strom"
+      ],
+      "locationIds": [
+        "krakens_reach"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1034",
+      "tier": "extended",
+      "title": "High Justiciar Edwyn Marr — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "edwyn_marr, High Justiciar Edwyn Marr, jurist, Valedorn Crownlands, Valedorn",
+      "entry": "IDENTITY REGISTER — HIGH JUSTICIAR EDWYN MARR.\n\nHigh Justiciar Edwyn Marr is entered in the gameplay character register as High Justiciar of Valedorn · Senior Jurist of the High Throne. The record identifies the character's role as jurist within Valedorn Crownlands, with a current registered seat at Valedorn. The register records the person's current location as Valedorn. Recorded office specialisms: Legal interpretation; Procedure; Adjudication.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "edwyn_marr"
+      ],
+      "locationIds": [
+        "valedorn_city"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1035",
+      "tier": "extended",
+      "title": "High Steward Cassander Ordel — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "cassander_ordel, High Steward Cassander Ordel, steward, Ordel River Empire, Tiravel",
+      "entry": "IDENTITY REGISTER — HIGH STEWARD CASSANDER ORDEL.\n\nHigh Steward Cassander Ordel is entered in the gameplay character register as Imperial High Steward · Brother to Empress Talia Ordel. The record identifies the character's role as steward within Ordel River Empire, with a current registered seat at Tiravel. The register records the person's current location as Tiravel. Recorded office specialisms: Estate administration; Resource accounting; Household governance.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "cassander_ordel"
+      ],
+      "locationIds": [
+        "tiravel"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1036",
+      "tier": "extended",
+      "title": "Ilyan Serat — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "ilyan_serat, Ilyan Serat, scholar interpreter, Principality of Veyrmark, Silvercross",
+      "entry": "IDENTITY REGISTER — ILYAN SERAT.\n\nIlyan Serat is entered in the gameplay character register as Comparative Jurist & Interpreter · The Two-Ledger Witness. The record identifies the character's role as scholar interpreter within Principality of Veyrmark, with a current registered seat at Silvercross. The register records the person's current location as Silvercross. Recorded office specialisms: Research; Interpretation; Documentary context.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "ilyan_serat"
+      ],
+      "locationIds": [
+        "silvercross"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1037",
+      "tier": "extended",
+      "title": "Jarl Haldor Skarn — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "haldor_skarn, Jarl Haldor Skarn, local sovereign, Skeld Maritime Empire, Sea-Wolf Cove",
+      "entry": "IDENTITY REGISTER — JARL HALDOR SKARN.\n\nJarl Haldor Skarn is entered in the gameplay character register as Harbour Jarl of Sea-Wolf Cove · Keeper of the Articles. The record identifies the character's role as local sovereign within Skeld Maritime Empire, with a current registered seat at Sea-Wolf Cove. The register records the person's current location as Sea-Wolf Cove. Recorded office specialisms: Harbour Jarl of Sea-Wolf Cove office; Skeld Maritime Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "haldor_skarn"
+      ],
+      "locationIds": [
+        "seawolf_cove"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1038",
+      "tier": "extended",
+      "title": "Jarl Torsten Frostmane — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "torsten_frostmane, Jarl Torsten Frostmane, regional lord, Garam Empire, Frostspire Bastion",
+      "entry": "IDENTITY REGISTER — JARL TORSTEN FROSTMANE.\n\nJarl Torsten Frostmane is entered in the gameplay character register as Jarl of Frostspire Bastion · Northern Assembly Spokesman. The record identifies the character's role as regional lord within Garam Empire, with a current registered seat at Frostspire Bastion. The register records the person's current location as Frostspire Bastion. Recorded office specialisms: Jarl of Frostspire Bastion office; Garam Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "torsten_frostmane"
+      ],
+      "locationIds": [
+        "frostspire_bastion"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1039",
+      "tier": "extended",
+      "title": "King Aldric III (Deceased) — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "aldric_iii, King Aldric III (Deceased), historical monarch, Valedorn Crownlands, Valedorn",
+      "entry": "IDENTITY REGISTER — KING ALDRIC III (DECEASED).\n\nKing Aldric III (Deceased) is entered in the gameplay character register as The King Whose Death Broke the Crown. The record identifies the character's role as historical monarch within Valedorn Crownlands, with a current registered seat at Valedorn. The register records the person's current location as Valedorn. Recorded office specialisms: The King Whose Death Broke the Crown office; Valedorn Crownlands service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "aldric_iii"
+      ],
+      "locationIds": [
+        "valedorn_city"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1040",
+      "tier": "extended",
+      "title": "Queen Marielle Valemont (Deceased) — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "marielle_valemont, Queen Marielle Valemont (Deceased), historical monarch, Valedorn Crownlands, Valedorn",
+      "entry": "IDENTITY REGISTER — QUEEN MARIELLE VALEMONT (DECEASED).\n\nQueen Marielle Valemont (Deceased) is entered in the gameplay character register as The First Queen · Mother of Queen Isolde. The record identifies the character's role as historical monarch within Valedorn Crownlands, with a current registered seat at Valedorn. The register records the person's current location as Valedorn. Recorded office specialisms: The First Queen office; Valedorn Crownlands service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "marielle_valemont"
+      ],
+      "locationIds": [
+        "valedorn_city"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1041",
+      "tier": "extended",
+      "title": "Lady Mirelle Ashcombe — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "mirelle_ashcombe, Lady Mirelle Ashcombe, regional lord, Valedorn Crownlands, Blackfen",
+      "entry": "IDENTITY REGISTER — LADY MIRELLE ASHCOMBE.\n\nLady Mirelle Ashcombe is entered in the gameplay character register as Baroness of Blackfen Causeway & Moat Ashcombe. The record identifies the character's role as regional lord within Valedorn Crownlands, with a current registered seat at Blackfen. The register records the person's current location as Blackfen. Recorded office specialisms: Baroness of Blackfen Causeway & Moat Ashcombe office; Valedorn Crownlands service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "mirelle_ashcombe"
+      ],
+      "locationIds": [
+        "blackfen"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1042",
+      "tier": "extended",
+      "title": "Lord Brennan Oakhart — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "brennan_oakhart, Lord Brennan Oakhart, regional lord, Thornwald Empire, Stag's Leap Keep",
+      "entry": "IDENTITY REGISTER — LORD BRENNAN OAKHART.\n\nLord Brennan Oakhart is entered in the gameplay character register as Senior Forest Vassal of Stag's Leap · Thornwald Moot. The record identifies the character's role as regional lord within Thornwald Empire, with a current registered seat at Stag's Leap Keep. The register records the person's current location as Stag's Leap Keep. Recorded office specialisms: Senior Forest Vassal of Stag's Leap office; Thornwald Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "brennan_oakhart"
+      ],
+      "locationIds": [
+        "stags_leap"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1043",
+      "tier": "extended",
+      "title": "Master Banker Albrecht Silvermint — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "albrecht_silvermint, Master Banker Albrecht Silvermint, banker, Principality of Veyrmark, Silvercross",
+      "entry": "IDENTITY REGISTER — MASTER BANKER ALBRECHT SILVERMINT.\n\nMaster Banker Albrecht Silvermint is entered in the gameplay character register as Senior Assayist of the Silvercross Banking Guild. The record identifies the character's role as banker within Principality of Veyrmark, with a current registered seat at Silvercross. The register records the person's current location as Silvercross. Recorded office specialisms: Credit administration; Accounts; Commercial risk.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "albrecht_silvermint"
+      ],
+      "locationIds": [
+        "silvercross"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1044",
+      "tier": "extended",
+      "title": "Master Edran Thalen — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "edran_thalen, Master Edran Thalen, academy headmaster, Garamov Domain, Blackthorne Ward",
+      "entry": "IDENTITY REGISTER — MASTER EDRAN THALEN.\n\nMaster Edran Thalen is entered in the gameplay character register as The Last Measure · First Preceptor · Keeper of the Seven Courts. The record identifies the character's role as academy headmaster within Garamov Domain, with a current registered seat at Blackthorne Ward. The register records the person's current location as Blackthorne Ward. Recorded office specialisms: Officer education; Training standards; Institutional stewardship.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "edran_thalen"
+      ],
+      "locationIds": [
+        "blackthorne_ward"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1045",
+      "tier": "extended",
+      "title": "Mistress Rowena Briar — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "rowena_briar, Mistress Rowena Briar, guildmaster, Thornwald Empire, Thornhall",
+      "entry": "IDENTITY REGISTER — MISTRESS ROWENA BRIAR.\n\nMistress Rowena Briar is entered in the gameplay character register as Factor-General of the Thornwald Timber & Charcoal Guild. The record identifies the character's role as guildmaster within Thornwald Empire, with a current registered seat at Thornhall. The register records the person's current location as Thornhall. Recorded office specialisms: Guild governance; Labour interests; Production oversight.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "rowena_briar"
+      ],
+      "locationIds": [
+        "thornhall"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1046",
+      "tier": "extended",
+      "title": "Pontiff-King Aurelian IX — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "aurelian_ix, Pontiff-King Aurelian IX, elector, Theocracy of Lumenhold, Lumenhold",
+      "entry": "IDENTITY REGISTER — PONTIFF-KING AURELIAN IX.\n\nPontiff-King Aurelian IX is entered in the gameplay character register as Elector of the Church of First Light · Ruler of Lumenhold. The record identifies the character's role as elector within Theocracy of Lumenhold, with a current registered seat at Lumenhold. The register records the person's current location as Lumenhold. Recorded office specialisms: Electoral authority; Succession deliberation; Territorial interests.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "aurelian_ix"
+      ],
+      "locationIds": [
+        "lumenhold"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1047",
+      "tier": "extended",
+      "title": "Prince Corin Avarenne — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "corin_avarenne, Prince Corin Avarenne, royal heir, Avarran High Empire, Falcrest",
+      "entry": "IDENTITY REGISTER — PRINCE CORIN AVARENNE.\n\nPrince Corin Avarenne is entered in the gameplay character register as Highland Heir of Falcrest · Warden of the Pass-Guard. The record identifies the character's role as royal heir within Avarran High Empire, with a current registered seat at Falcrest. The register records the person's current location as Falcrest. Recorded office specialisms: Highland Heir of Falcrest office; Avarran High Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "corin_avarenne"
+      ],
+      "locationIds": [
+        "falcrest"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1048",
+      "tier": "extended",
+      "title": "Provost Gideon of the River Ford — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "gideon_marches, Provost Gideon of the River Ford, official, The Marcher League, Thornwall Keep",
+      "entry": "IDENTITY REGISTER — PROVOST GIDEON OF THE RIVER FORD.\n\nProvost Gideon of the River Ford is entered in the gameplay character register as Speaker of the Marcher Free Towns · League Assembly. The record identifies the character's role as official within The Marcher League, with a current registered seat at Thornwall Keep. The register records the person's current location as Thornwall Keep. Recorded office specialisms: Speaker of the Marcher Free Towns office; The Marcher League service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "gideon_marches"
+      ],
+      "locationIds": [
+        "thornwall_keep"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1049",
+      "tier": "extended",
+      "title": "Rhela Taryn — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "rhela_taryn, Rhela Taryn, community advocate, Ordel River Empire, Troutmarket",
+      "entry": "IDENTITY REGISTER — RHELA TARYN.\n\nRhela Taryn is entered in the gameplay character register as Troutmarket Customary-Rights Advocate · The River Oath. The record identifies the character's role as community advocate within Ordel River Empire, with a current registered seat at Troutmarket. The register records the person's current location as Troutmarket. Recorded office specialisms: Civic representation; Petitions; Household interests.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "rhela_taryn"
+      ],
+      "locationIds": [
+        "troutmarket"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1050",
+      "tier": "extended",
+      "title": "Shipwright-Matron Freya Skarsdottir — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "freya_skarsdottir, Shipwright-Matron Freya Skarsdottir, guildmaster, Skeld Maritime Empire, Saltspire Port",
+      "entry": "IDENTITY REGISTER — SHIPWRIGHT-MATRON FREYA SKARSDOTTIR.\n\nShipwright-Matron Freya Skarsdottir is entered in the gameplay character register as Master of the Saltspire Slipways · Skeld Hull Guild. The record identifies the character's role as guildmaster within Skeld Maritime Empire, with a current registered seat at Saltspire Port. The register records the person's current location as Saltspire Port. Recorded office specialisms: Guild governance; Labour interests; Production oversight.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "freya_skarsdottir"
+      ],
+      "locationIds": [
+        "saltspire"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1051",
+      "tier": "extended",
+      "title": "Tavren Sarven — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "tavren_sarven, Tavren Sarven, household steward, Eastern Steppe Empire, Ordu-Tengir",
+      "entry": "IDENTITY REGISTER — TAVREN SARVEN.\n\nTavren Sarven is entered in the gameplay character register as Younger Son of House Sarven · Keeper of the Household. The record identifies the character's role as household steward within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Younger Son of House Sarven office; Eastern Steppe Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "tavren_sarven"
+      ],
+      "locationIds": [
+        "ordu_tengir"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1052",
+      "tier": "extended",
+      "title": "Vhalzareth (Unconfirmed) — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "vhalzareth, Vhalzareth (Unconfirmed), ancient threat, Hollow Crown Citadel, Hollow Crown Citadel",
+      "entry": "IDENTITY REGISTER — VHALZARETH (UNCONFIRMED).\n\nVhalzareth (Unconfirmed) is entered in the gameplay character register as Castellan of the Hollow Crown Citadel. The record identifies the character's role as ancient threat within Hollow Crown Citadel, with a current registered seat at Hollow Crown Citadel. The register records the person's current location as Hollow Crown Citadel. Recorded office specialisms: Castellan of the Hollow Crown Citadel office; Hollow Crown Citadel service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "vhalzareth"
+      ],
+      "locationIds": [
+        "hollow_crown_citadel"
+      ],
+      "recordKind": "curated-person-record"
+    },
+    {
+      "id": "ext_1053",
+      "tier": "extended",
+      "title": "Vizier Zahra al-Khalid — Identity Register",
+      "type": "Character Register Entry",
+      "keys": "zahra_khalid, Vizier Zahra al-Khalid, chancellor, Ashen Empire, Aurevannis",
+      "entry": "IDENTITY REGISTER — VIZIER ZAHRA AL-KHALID.\n\nVizier Zahra al-Khalid is entered in the gameplay character register as Grand Vizier of the Aurevannis Chancery · Ashen Treasury. The record identifies the character's role as chancellor within Ashen Empire, with a current registered seat at Aurevannis. The register records the person's current location as Aurevannis. Recorded office specialisms: Chancery administration; Policy coordination; Official records.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entityIds": [
+        "zahra_khalid"
+      ],
+      "locationIds": [
+        "aurevannis"
+      ],
+      "recordKind": "curated-person-record"
     }
   ]
 }
