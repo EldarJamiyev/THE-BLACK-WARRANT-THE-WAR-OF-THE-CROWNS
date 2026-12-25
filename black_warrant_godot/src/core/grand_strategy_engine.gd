@@ -737,6 +737,7 @@ func compute_daily_treaty_yields(polity_relations: Dictionary) -> Dictionary:
 func create_initial_character_trust() -> Dictionary:
 	return {
 		"eldar_garamov": 100,
+		"togrul_garamov": 100,
 		"aliya_jamiyeva": 96,
 		"cedric_ravenshield": 94,
 		"korvin_varga": 92,
@@ -783,6 +784,16 @@ func create_initial_epistemic_ledger() -> Dictionary:
 			"rumors": [
 				"Ashen couriers from Aurevannis are sounding southern Valedorn toll-keepers."
 			]
+		},
+		"togrul_garamov": {
+			"facts": [
+				"Toğrul Garamov is Eldar's full younger brother, four years younger and twenty-eight at Campaign Day 1.",
+				"Toğrul is House Garamov's personal household champion, not a sworn Black Banner member or independent commander.",
+				"His directed personal loyalty to Eldar is established at 100/100.",
+				"Toğrul and Kael Draven first met at Widow's Notch when Eldar was twenty-four, Toğrul twenty and Kael twenty-seven."
+			],
+			"beliefs": [],
+			"rumors": []
 		},
 		"aliya_jamiyeva": {
 			"facts": [
