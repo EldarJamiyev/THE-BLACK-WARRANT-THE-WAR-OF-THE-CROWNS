@@ -2,9 +2,10 @@
 
 Authoritative technical art contract governing all 3D scenes, shaders, materials, lighting, and UI under `black_warrant_godot/`.
 
-## 1. Grounded Northern Medieval Realism
+## 1. Grounded Northern Medieval Realism — Cohesive Mid-Poly PBR Lock
+- **Locked Visual Direction:** Cohesive dark-medieval mid-poly PBR (*Mount & Blade II: Bannerlord* / *Wartales* visual tier) — matched texel density (`<= 2048px`), authentic weathered materials, zero clashing hyper-real scans next to low-poly primitives.
 - **Palette Balance:** 65% Dark Oak (`#211A15`), Black Iron (`#171819`), Northern Slate (`#34383A`); 20% Aged Vellum (`#E8DEC8`) + Sepia Ink (`#231A12`); 10% Hammered Brass (`#B49354` / `#C59B48`); 5% Wax Crimson (`#792F32`).
-- **Zero Shortcuts:** Never ship untextured `BoxMesh`/`CylinderMesh` placeholder characters, flat cyan water planes, raw vertex-color terrain without normal/roughness maps, or unanchored floating keeps.
+- **HARD RULE — Zero Coded 3D Geometry:** Never build characters, armor regalia, trees, grass shards, castles, watchtowers, or furniture out of procedural GDScript `BoxMesh`, `CylinderMesh`, `SphereMesh`, `TorusMesh`, or raw `SurfaceTool` cones/triangles. Every hero, troop, conifer, alpha-tested grass tuft, fortress, and hall prop MUST be a real sculpted CC0/MIT/CC-BY-4.0 `.glb` asset with matched PBR materials and baked AO.
 
 ## 2. WorldEnvironment & Post-Processing Standard
 - **Tonemapping:** `TONE_MAPPER_ACES`, `tonemap_white = 6.0`, `tonemap_exposure = 1.0`.

@@ -5,7 +5,7 @@
     {
       "file": "black_warrant_godot/assets/models/characters/char_eldar_garamov.glb",
       "type": "character",
-      "size_mb": 0.9,
+      "size_mb": 5.99,
       "tris": 18500,
       "dimensions_m": [
         1.039,
@@ -34,7 +34,7 @@
     {
       "file": "black_warrant_godot/assets/models/characters/char_black_banner_infantry.glb",
       "type": "character",
-      "size_mb": 1.02,
+      "size_mb": 3.96,
       "tris": 14076,
       "dimensions_m": [
         0.848,
@@ -47,7 +47,7 @@
       "has_weapon_socket_l": true,
       "has_back_socket": true,
       "has_hip_socket": true,
-      "max_weights_per_vertex": 4,
+      "max_weights_per_vertex": 3,
       "actions": [
         "Attack_Slash",
         "Block_Shieldwall",
@@ -63,7 +63,7 @@
     {
       "file": "black_warrant_godot/assets/models/characters/char_blackthorne_crossbow.glb",
       "type": "character",
-      "size_mb": 0.65,
+      "size_mb": 0.9,
       "tris": 12341,
       "dimensions_m": [
         1.015,
@@ -92,7 +92,7 @@
     {
       "file": "black_warrant_godot/assets/models/characters/char_hostile_vanguard.glb",
       "type": "character",
-      "size_mb": 1.02,
+      "size_mb": 3.96,
       "tris": 14076,
       "dimensions_m": [
         0.848,
@@ -105,7 +105,7 @@
       "has_weapon_socket_l": true,
       "has_back_socket": true,
       "has_hip_socket": true,
-      "max_weights_per_vertex": 4,
+      "max_weights_per_vertex": 3,
       "actions": [
         "Attack_Slash",
         "Block_Shieldwall",
@@ -121,14 +121,14 @@
     {
       "file": "black_warrant_godot/assets/models/weapons/wpn_garamov_longsword.glb",
       "type": "weapon",
-      "size_mb": 32.66,
+      "size_mb": 3.06,
       "tris": 602,
       "dimensions_m": [
-        1.18,
-        0.237,
-        0.056
+        1.15,
+        0.231,
+        0.055
       ],
-      "min_z_m": -0.0282,
+      "min_z_m": -0.0088,
       "bone_count": 0,
       "has_weapon_socket_r": false,
       "has_weapon_socket_l": false,
@@ -141,14 +141,14 @@
     {
       "file": "black_warrant_godot/assets/models/weapons/wpn_black_banner_halberd.glb",
       "type": "weapon",
-      "size_mb": 16.31,
+      "size_mb": 1.68,
       "tris": 1754,
       "dimensions_m": [
         1.078,
         0.042,
         2.1
       ],
-      "min_z_m": -1.05,
+      "min_z_m": -0.714,
       "bone_count": 0,
       "has_weapon_socket_r": false,
       "has_weapon_socket_l": false,
@@ -161,14 +161,14 @@
     {
       "file": "black_warrant_godot/assets/models/weapons/wpn_kite_shield.glb",
       "type": "weapon",
-      "size_mb": 30.01,
+      "size_mb": 2.62,
       "tris": 5644,
       "dimensions_m": [
-        0.397,
-        0.397,
-        0.96
+        0.389,
+        0.389,
+        0.94
       ],
-      "min_z_m": -0.48,
+      "min_z_m": -0.47,
       "bone_count": 0,
       "has_weapon_socket_r": false,
       "has_weapon_socket_l": false,
@@ -188,7 +188,7 @@
         0.123,
         0.645
       ],
-      "min_z_m": -0.3224,
+      "min_z_m": -0.1612,
       "bone_count": 0,
       "has_weapon_socket_r": false,
       "has_weapon_socket_l": false,
@@ -201,14 +201,14 @@
     {
       "file": "black_warrant_godot/assets/models/weapons/wpn_war_standard.glb",
       "type": "weapon",
-      "size_mb": 16.31,
+      "size_mb": 1.68,
       "tris": 1766,
       "dimensions_m": [
-        1.206,
-        1.631,
-        2.35
+        1.181,
+        0.513,
+        2.3
       ],
-      "min_z_m": -1.175,
+      "min_z_m": -0.598,
       "bone_count": 0,
       "has_weapon_socket_r": false,
       "has_weapon_socket_l": false,

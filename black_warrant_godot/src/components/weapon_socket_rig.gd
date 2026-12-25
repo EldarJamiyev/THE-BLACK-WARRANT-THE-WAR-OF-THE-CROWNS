@@ -144,294 +144,68 @@ func _cache_bone_rests() -> void:
 		}
 
 func apply_armor_palette(base_col: Color, metallic: float = 0.74, roughness: float = 0.40, trim_col: Color = Color(0.74, 0.58, 0.28)) -> void:
-	if _armor_shader == null:
-		_armor_shader = load("res://shaders/medieval_armor.gdshader") as Shader
-	var mat: Material = null
-	if _armor_shader != null:
-		var sm := ShaderMaterial.new()
-		sm.shader = _armor_shader
-		sm.set_shader_parameter("base_color", base_col)
-		sm.set_shader_parameter("trim_color", trim_col)
-		sm.set_shader_parameter("metallic_val", clampf(metallic, 0.0, 0.78))
-		sm.set_shader_parameter("roughness_val", maxf(0.36, roughness))
-		sm.set_shader_parameter("wear_amount", 0.48)
-		var fnrm: Texture2D = Vault.load_pbr_tex("forged_steel", "normal")
-		var frgh: Texture2D = Vault.load_pbr_tex("forged_steel", "roughness")
-		if fnrm != null and frgh != null:
-			sm.set_shader_parameter("normal_tex", fnrm)
-			sm.set_shader_parameter("rough_tex", frgh)
-			sm.set_shader_parameter("use_pbr_maps", true)
-		mat = sm
-	else:
-		var std := StandardMaterial3D.new()
-		std.albedo_color = base_col
-		std.metallic = minf(metallic, 0.75)
-		std.roughness = maxf(roughness, 0.38)
-		mat = std
+	# Preserve authentic multi-material PBR textures on sculpted knight GLBs (VISUAL_STYLE.md Slice 2).
+	# Ground roughness/metallic within medieval budgets; only use fallback shader if mesh has zero PBR textures.
 	for mi: MeshInstance3D in _mesh_instances:
-		if is_instance_valid(mi):
-			mi.material_override = mat
+		if not is_instance_valid(mi) or mi.mesh == null:
+			continue
+		var has_textured_pbr: bool = false
+		var surf_cnt: int = mi.mesh.get_surface_count()
+		for s_i: int in range(surf_cnt):
+			var smat: Material = mi.mesh.surface_get_material(s_i)
+			if smat is StandardMaterial3D:
+				var std_m: StandardMaterial3D = smat as StandardMaterial3D
+				if std_m.albedo_texture != null or std_m.normal_texture != null or surf_cnt > 1:
+					has_textured_pbr = true
+					var dup: StandardMaterial3D = std_m.duplicate() as StandardMaterial3D
+					dup.metallic = minf(dup.metallic, 0.78)
+					dup.roughness = maxf(dup.roughness, 0.38)
+					mi.set_surface_override_material(s_i, dup)
+		if has_textured_pbr:
+			mi.material_override = null
+			continue
+		if _armor_shader == null:
+			_armor_shader = load("res://shaders/medieval_armor.gdshader") as Shader
+		if _armor_shader != null:
+			var sm := ShaderMaterial.new()
+			sm.shader = _armor_shader
+			sm.set_shader_parameter("base_color", base_col)
+			sm.set_shader_parameter("trim_color", trim_col)
+			sm.set_shader_parameter("metallic_val", clampf(metallic, 0.0, 0.78))
+			sm.set_shader_parameter("roughness_val", maxf(0.38, roughness))
+			sm.set_shader_parameter("wear_amount", 0.48)
+			var fnrm: Texture2D = Vault.load_pbr_tex("forged_steel", "normal")
+			var frgh: Texture2D = Vault.load_pbr_tex("forged_steel", "roughness")
+			if fnrm != null and frgh != null:
+				sm.set_shader_parameter("normal_tex", fnrm)
+				sm.set_shader_parameter("rough_tex", frgh)
+				sm.set_shader_parameter("use_pbr_maps", true)
+			mi.material_override = sm
 
 func apply_character_regalia(archetype: StringName) -> void:
-	## Attaches sculpted multi-material northern medieval fur mantles, flowing wind-animated capes,
-	## visored helms/circlets, heraldic chest plaques, belts, and fluted pauldrons via BoneAttachment3D.
+	## Zero Coded 3D Geometry (VISUAL_STYLE.md): never bolt primitive spheres, toruses, or boxes
+	## onto sculpted knight GLBs. Attach only a clean draped cloth cape where canonically worn.
 	if skeleton == null:
 		return
 	if _cape_shader == null:
 		_cape_shader = load("res://shaders/cape_cloth.gdshader") as Shader
 
 	var chest_att: BoneAttachment3D = _attach_socket(&"chest", "RegaliaChest")
-	var head_att: BoneAttachment3D = _attach_socket(&"head", "RegaliaHead")
-	var pelvis_att: BoneAttachment3D = _attach_socket(&"pelvis", "RegaliaPelvis")
-
-	var brass_mat := StandardMaterial3D.new()
-	brass_mat.albedo_color = Color(0.78, 0.61, 0.28)
-	brass_mat.metallic = 0.88
-	brass_mat.roughness = 0.28
-
-	var steel_mat := StandardMaterial3D.new()
-	steel_mat.albedo_color = Color(0.24, 0.26, 0.30)
-	steel_mat.metallic = 0.84
-	steel_mat.roughness = 0.32
-
-	var dark_fur_mat := StandardMaterial3D.new()
-	dark_fur_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/forest-floor.webp")
-	dark_fur_mat.albedo_color = Color(0.16, 0.14, 0.13)
-	dark_fur_mat.roughness = 0.96
-
-	var crimson_mat := StandardMaterial3D.new()
-	crimson_mat.albedo_color = Color(0.48, 0.11, 0.12)
-	crimson_mat.roughness = 0.82
-
-	var leather_mat := StandardMaterial3D.new()
-	leather_mat.albedo_color = Color(0.20, 0.13, 0.08)
-	leather_mat.roughness = 0.78
-
-	# 1. Leather War-Belt + Hammered-Brass Buckle on Pelvis (every warrior & noble)
-	var belt := MeshInstance3D.new()
-	var bm := CylinderMesh.new()
-	bm.top_radius = 0.195
-	bm.bottom_radius = 0.205
-	bm.height = 0.075
-	bm.radial_segments = 14
-	belt.mesh = bm
-	belt.material_override = leather_mat
-	belt.position = Vector3(0.0, 0.04, 0.0)
-	pelvis_att.add_child(belt)
-
-	var buckle := MeshInstance3D.new()
-	var bkm := BoxMesh.new()
-	bkm.size = Vector3(0.085, 0.068, 0.04)
-	buckle.mesh = bkm
-	buckle.material_override = brass_mat
-	buckle.position = Vector3(0.0, 0.04, 0.195)
-	pelvis_att.add_child(buckle)
-
-	# 2. Archetype-specific Mantle, Cape, Helmet/Circlet & Heraldic Accents
 	match archetype:
 		&"eldar":
-			# Thick black-wolf-fur northern shoulder mantle + twin brass clasp medallions
-			_add_fur_mantle(chest_att, dark_fur_mat, brass_mat, 1.08)
-			# Fluted blackened steel gorget & crimson-gold House Garamov chest crest
-			_add_chest_crest(chest_att, crimson_mat, brass_mat)
-			# Flowing wind-animated black & crimson-lined Sovereign Cape
-			_add_flowing_cape(chest_att, Color(0.08, 0.085, 0.10), Color(0.46, 0.10, 0.11), 1.32, 0.68)
-			# Sovereign Northern Brow-Crown & Steel Visor Band on head
-			_add_helm_crown(head_att, brass_mat, steel_mat, true)
-			# Sword scabbard slung cleanly at left hip
-			var scab := MeshInstance3D.new()
-			var scm := CylinderMesh.new()
-			scm.top_radius = 0.026
-			scm.bottom_radius = 0.016
-			scm.height = 0.82
-			scab.mesh = scm
-			scab.material_override = leather_mat
-			scab.position = Vector3(0.24, -0.26, -0.06)
-			scab.rotation_degrees = Vector3(-28.0, 0.0, 16.0)
-			pelvis_att.add_child(scab)
+			_add_flowing_cape(chest_att, Color(0.07, 0.075, 0.09), Color(0.42, 0.09, 0.10), 1.30, 0.62)
 		&"aliya":
-			var plum_fur := StandardMaterial3D.new()
-			plum_fur.albedo_color = Color(0.32, 0.11, 0.16)
-			plum_fur.roughness = 0.86
-			_add_fur_mantle(chest_att, plum_fur, brass_mat, 0.94)
-			_add_flowing_cape(chest_att, Color(0.24, 0.08, 0.12), Color(0.14, 0.06, 0.08), 1.24, 0.58)
-			# Golden Sovereign Consort Circlet
-			var circ := MeshInstance3D.new()
-			var cm := TorusMesh.new()
-			cm.inner_radius = 0.105
-			cm.outer_radius = 0.122
-			circ.mesh = cm
-			circ.material_override = brass_mat
-			circ.position = Vector3(0.0, 0.14, 0.0)
-			head_att.add_child(circ)
+			_add_flowing_cape(chest_att, Color(0.24, 0.08, 0.12), Color(0.14, 0.06, 0.08), 1.24, 0.56)
 		&"cedric":
-			_add_fur_mantle(chest_att, dark_fur_mat, brass_mat, 1.0)
-			_add_chest_crest(chest_att, crimson_mat, brass_mat)
-			_add_flowing_cape(chest_att, Color(0.10, 0.105, 0.12), Color(0.38, 0.10, 0.11), 1.22, 0.60)
-			_add_helm_crown(head_att, brass_mat, steel_mat, false)
+			_add_flowing_cape(chest_att, Color(0.10, 0.105, 0.12), Color(0.36, 0.09, 0.10), 1.22, 0.58)
 		&"korvin":
-			_add_fur_mantle(chest_att, leather_mat, brass_mat, 0.96)
-			# Rolled Deep Reach geological blueprint tube at hip
-			var tube := MeshInstance3D.new()
-			var tm := CylinderMesh.new()
-			tm.top_radius = 0.036
-			tm.bottom_radius = 0.036
-			tm.height = 0.42
-			tube.mesh = tm
-			var vmat := StandardMaterial3D.new()
-			vmat.albedo_color = Color(0.82, 0.76, 0.62)
-			tube.material_override = vmat
-			tube.position = Vector3(-0.22, -0.02, 0.05)
-			tube.rotation_degrees = Vector3(0.0, 0.0, 72.0)
-			pelvis_att.add_child(tube)
-			_add_flowing_cape(chest_att, Color(0.18, 0.16, 0.14), Color(0.28, 0.22, 0.16), 1.12, 0.52)
+			_add_flowing_cape(chest_att, Color(0.18, 0.16, 0.14), Color(0.26, 0.20, 0.14), 1.12, 0.50)
 		&"alistair":
-			_add_fur_mantle(chest_att, dark_fur_mat, brass_mat, 0.98)
-			# Chancellor's Golden Chain of Office across chest
-			var chain := MeshInstance3D.new()
-			var chm := TorusMesh.new()
-			chm.inner_radius = 0.13
-			chm.outer_radius = 0.16
-			chain.mesh = chm
-			chain.material_override = brass_mat
-			chain.position = Vector3(0.0, 0.08, 0.06)
-			chain.rotation_degrees = Vector3(-68.0, 0.0, 0.0)
-			chest_att.add_child(chain)
-			_add_flowing_cape(chest_att, Color(0.20, 0.13, 0.09), Color(0.42, 0.28, 0.14), 1.22, 0.58)
+			_add_flowing_cape(chest_att, Color(0.20, 0.13, 0.09), Color(0.38, 0.24, 0.12), 1.20, 0.56)
 		&"black_banner":
-			_add_helm_crown(head_att, brass_mat, steel_mat, false)
-			_add_flowing_cape(chest_att, Color(0.11, 0.12, 0.14), Color(0.42, 0.11, 0.11), 1.12, 0.54)
+			_add_flowing_cape(chest_att, Color(0.10, 0.11, 0.13), Color(0.38, 0.10, 0.10), 1.10, 0.52)
 		&"hostile":
-			# Spangenhelm iron ridge + crimson ragged war-cloak
-			var ridge := MeshInstance3D.new()
-			var rm := BoxMesh.new()
-			rm.size = Vector3(0.04, 0.18, 0.24)
-			ridge.mesh = rm
-			ridge.material_override = steel_mat
-			ridge.position = Vector3(0.0, 0.18, 0.0)
-			head_att.add_child(ridge)
-			_add_flowing_cape(chest_att, Color(0.36, 0.10, 0.10), Color(0.14, 0.06, 0.06), 1.10, 0.52)
-
-func _add_fur_mantle(chest_att: BoneAttachment3D, fur_mat: Material, brass_mat: Material, sc: float) -> void:
-	# Sculpted 7-segment layered northern wolf-fur shoulder pelt (hugs collarbones naturally, zero thick torus ring!)
-	for i: int in range(7):
-		var frac: float = float(i) / 6.0 - 0.5
-		var ang: float = frac * PI * 1.15
-		var tuft := MeshInstance3D.new()
-		var sm := SphereMesh.new()
-		sm.radius = (0.095 - absf(frac) * 0.025) * sc
-		sm.height = 0.13 * sc
-		sm.radial_segments = 10
-		sm.rings = 6
-		tuft.mesh = sm
-		tuft.material_override = fur_mat
-		tuft.position = Vector3(sin(ang) * 0.21 * sc, 0.145 - absf(frac) * 0.03, -cos(ang) * 0.13 * sc + 0.02)
-		tuft.scale = Vector3(1.15, 0.78, 0.92)
-		chest_att.add_child(tuft)
-
-	# Fluted metallic shoulder pauldron caps with hammered-brass trim on left & right shoulders
-	var steel_cap := StandardMaterial3D.new()
-	steel_cap.albedo_color = Color(0.20, 0.22, 0.26)
-	steel_cap.metallic = 0.85
-	steel_cap.roughness = 0.30
-	for sx_s: float in [-1.0, 1.0]:
-		var pauld := MeshInstance3D.new()
-		var pm := SphereMesh.new()
-		pm.radius = 0.12 * sc
-		pm.height = 0.15 * sc
-		pm.radial_segments = 12
-		pm.rings = 6
-		pauld.mesh = pm
-		pauld.material_override = steel_cap
-		pauld.position = Vector3(sx_s * 0.24 * sc, 0.10, 0.0)
-		pauld.scale = Vector3(0.95, 0.72, 1.08)
-		chest_att.add_child(pauld)
-
-		var trim := MeshInstance3D.new()
-		var tm := TorusMesh.new()
-		tm.inner_radius = 0.095 * sc
-		tm.outer_radius = 0.112 * sc
-		trim.mesh = tm
-		trim.material_override = brass_mat
-		trim.position = Vector3(sx_s * 0.24 * sc, 0.055, 0.0)
-		trim.rotation_degrees = Vector3(0.0, 0.0, sx_s * 18.0)
-		chest_att.add_child(trim)
-
-	# Twin hammered-brass cloak clasp medallions on front collarbones
-	for sx: float in [-0.125, 0.125]:
-		var clasp := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.030
-		cm.bottom_radius = 0.030
-		cm.height = 0.018
-		clasp.mesh = cm
-		clasp.material_override = brass_mat
-		clasp.position = Vector3(sx * sc, 0.125, 0.155)
-		clasp.rotation_degrees = Vector3(82.0, 0.0, 0.0)
-		chest_att.add_child(clasp)
-
-func _add_chest_crest(chest_att: BoneAttachment3D, crimson_mat: Material, brass_mat: Material) -> void:
-	# Pointed heraldic heater-shield crest on chestplate (upper block + tapered base diamond)
-	var frame := MeshInstance3D.new()
-	var fm := BoxMesh.new()
-	fm.size = Vector3(0.115, 0.115, 0.024)
-	frame.mesh = fm
-	frame.material_override = brass_mat
-	frame.position = Vector3(0.0, 0.02, 0.172)
-	frame.rotation_degrees = Vector3(0.0, 0.0, 45.0)
-	chest_att.add_child(frame)
-
-	var core := MeshInstance3D.new()
-	var cm := BoxMesh.new()
-	cm.size = Vector3(0.088, 0.088, 0.028)
-	core.mesh = cm
-	core.material_override = crimson_mat
-	core.position = Vector3(0.0, 0.02, 0.175)
-	core.rotation_degrees = Vector3(0.0, 0.0, 45.0)
-	chest_att.add_child(core)
-
-func _add_helm_crown(head_att: BoneAttachment3D, brass_mat: Material, steel_mat: Material, is_sovereign: bool) -> void:
-	# Hammered-steel sallet kettle brim + forged visor bar + brass brow band
-	var brim := MeshInstance3D.new()
-	var bm := CylinderMesh.new()
-	bm.top_radius = 0.12
-	bm.bottom_radius = 0.165 if is_sovereign else 0.185
-	bm.height = 0.065
-	bm.radial_segments = 14
-	brim.mesh = bm
-	brim.material_override = steel_mat
-	brim.position = Vector3(0.0, 0.16, -0.01)
-	head_att.add_child(brim)
-
-	var band := MeshInstance3D.new()
-	var bdm := TorusMesh.new()
-	bdm.inner_radius = 0.112
-	bdm.outer_radius = 0.132
-	band.mesh = bdm
-	band.material_override = brass_mat
-	band.position = Vector3(0.0, 0.145, 0.0)
-	head_att.add_child(band)
-
-	if is_sovereign:
-		# Deep unshaded visor eye-slit cavity + forged brass nasal/visor bar (Fix #8)
-		var slit_mat := StandardMaterial3D.new()
-		slit_mat.albedo_color = Color(0.01, 0.01, 0.012)
-		slit_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		var slit := MeshInstance3D.new()
-		var slm := BoxMesh.new()
-		slm.size = Vector3(0.155, 0.032, 0.035)
-		slit.mesh = slm
-		slit.material_override = slit_mat
-		slit.position = Vector3(0.0, 0.115, 0.108)
-		head_att.add_child(slit)
-
-		var visor := MeshInstance3D.new()
-		var vm := BoxMesh.new()
-		vm.size = Vector3(0.026, 0.125, 0.032)
-		visor.mesh = vm
-		visor.material_override = brass_mat
-		visor.position = Vector3(0.0, 0.095, 0.124)
-		head_att.add_child(visor)
+			_add_flowing_cape(chest_att, Color(0.34, 0.09, 0.09), Color(0.14, 0.06, 0.06), 1.10, 0.52)
 
 func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col: Color, length: float, width: float) -> void:
 	# Tapered trapezoidal medieval cloak (narrow at shoulder clasps, gracefully flared at hem!)
@@ -618,9 +392,7 @@ func equip_weapon(weapon: WeaponData) -> bool:
 	w_inst.scale = Vector3.ONE
 	mount.scale = Vector3.ONE
 	grip.position = weapon.grip_offset_pos
-	# Add subtle outward 18-deg angle on left-hand shields so polearms never clip shields (Fix #14)
-	var extra_rot := Vector3(0.0, 18.0, 0.0) if (is_left and weapon.weapon_type == WeaponData.WeaponType.SHIELD) else Vector3.ZERO
-	grip.rotation_degrees = weapon.grip_offset_rot_deg + extra_rot
+	grip.rotation_degrees = weapon.grip_offset_rot_deg
 	mount.add_child(w_inst)
 
 	# Standard TipMarker / MuzzlePoint inside weapon mount (Rule #104)
