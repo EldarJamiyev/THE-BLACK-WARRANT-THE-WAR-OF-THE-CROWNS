@@ -165,7 +165,7 @@ func _build_columns() -> void:
 	hdr.configure("SOVEREIGN STANDING & PARLEY", "CANDLELIT AUDIENCE CHAMBER", true)
 
 	var stats_note := Label.new()
-	stats_note.text = "ROLE APTITUDE PROFILE · DESCRIPTIVE ONLY · DOES NOT ALTER CAMPAIGN SIMULATION"
+	stats_note.text = "PROVISIONAL ROLE PROFILE · EDITORIAL ESTIMATE · NOT CANON ABILITY OR A CAMPAIGN STAT"
 	stats_note.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_mono_label(stats_note, 10, UITokens.BRASS)
 	rv.add_child(stats_note)
