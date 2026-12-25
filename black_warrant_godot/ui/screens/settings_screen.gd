@@ -63,21 +63,7 @@ func _ready() -> void:
 	sp.custom_minimum_size = Vector2(0, 6)
 	col_l.add_child(sp)
 
-	col_l.add_child(_make_ruled_title("CONTROLS & ACCESSIBILITY"))
-	col_l.add_child(_make_toggle_card(
-		"Accessibility: Toggle Crouch", "Off = Hold Ctrl", GameSettings.toggle_crouch,
-		"Toggle Crouch · Press Ctrl once to kneel in Blackthorne Keep, or disable to hold",
-		func(on: bool) -> void: GameSettings.toggle_crouch = on
-	))
-	var sens_card := PanelContainer.new()
-	sens_card.add_theme_stylebox_override("panel", UITokens.make_slate_card_style())
-	sens_card.add_child(_make_slider_row("atlas", "Camera Sensitivity", (GameSettings.camera_sensitivity - 0.5) / 1.5, func(v: float) -> void:
-		GameSettings.camera_sensitivity = lerpf(0.5, 2.0, v)
-		_set_callout("Camera Sensitivity · Orbit & Keep look speed set to %.2fx" % GameSettings.camera_sensitivity)
-	))
-	col_l.add_child(sens_card)
-
-	# RIGHT COLUMN: Audio Buses Card
+	# RIGHT COLUMN: Audio Buses + Controls & Accessibility (Balanced 2-Column Height!)
 	var col_r := VBoxContainer.new()
 	col_r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col_r.add_theme_constant_override("separation", 12)
@@ -90,7 +76,7 @@ func _ready() -> void:
 	col_r.add_child(aud_card)
 
 	var avb := VBoxContainer.new()
-	avb.add_theme_constant_override("separation", 20)
+	avb.add_theme_constant_override("separation", 16)
 	aud_card.add_child(avb)
 
 	avb.add_child(_make_slider_row("audio", "Master Audio Bus", GameSettings.master_vol, func(v: float) -> void:
@@ -109,7 +95,22 @@ func _ready() -> void:
 		_set_callout("SFX Bus · Grounded steel clashes, war horns, hooves, and wax seals (%d%%)" % int(roundf(v * 100.0)))
 	))
 
-	# BOTTOM AGED VELLUM CONTEXT CALLOUT BANNER (matching settings.jpeg)
+	col_r.add_child(_make_ruled_title("CONTROLS & ACCESSIBILITY"))
+	col_r.add_child(_make_toggle_card(
+		"Accessibility: Toggle Crouch", "Off = Hold Ctrl", GameSettings.toggle_crouch,
+		"Toggle Crouch · Press Ctrl once to kneel in Blackthorne Keep, or disable to hold",
+		func(on: bool) -> void: GameSettings.toggle_crouch = on
+	))
+	var sens_card := PanelContainer.new()
+	sens_card.add_theme_stylebox_override("panel", UITokens.make_slate_card_style())
+	sens_card.mouse_entered.connect(func() -> void: _set_callout("Camera Sensitivity · Scales orbit & third-person look speed"))
+	sens_card.add_child(_make_slider_row("atlas", "Camera Sensitivity", (GameSettings.camera_sensitivity - 0.5) / 1.5, func(v: float) -> void:
+		GameSettings.camera_sensitivity = lerpf(0.5, 2.0, v)
+		_set_callout("Camera Sensitivity · Orbit & Keep look speed set to %.2fx" % GameSettings.camera_sensitivity)
+	))
+	col_r.add_child(sens_card)
+
+	# BOTTOM AGED VELLUM CONTEXT CALLOUT BANNER (dynamically updates on hover, zero debug engine badge)
 	var vellum := PanelContainer.new()
 	vellum.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
 	add_child(vellum)
@@ -119,18 +120,10 @@ func _ready() -> void:
 	vellum.add_child(vhb)
 
 	_lbl_callout = Label.new()
-	_lbl_callout.text = "VSync · Synchronizes frame pacing to monitor refresh rate"
+	_lbl_callout.text = "Hover or adjust any option above to preview its effect across the realm."
 	_lbl_callout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UITokens.style_serif_label(_lbl_callout, 15, UITokens.INK_DARK)
 	vhb.add_child(_lbl_callout)
-
-	var eng_badge := PanelContainer.new()
-	eng_badge.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
-	var eb_lbl := Label.new()
-	eb_lbl.text = "GODOT 4.8 · VULKAN FORWARD+"
-	UITokens.style_display_label(eb_lbl, 11, UITokens.INK_MUTED)
-	eng_badge.add_child(eb_lbl)
-	vhb.add_child(eng_badge)
 
 	# FOOTER BAR: Profile Caption + Hammered-Brass Save CTA
 	var foot := HBoxContainer.new()

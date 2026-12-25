@@ -3,7 +3,9 @@ extends PanelContainer
 ## NotificationToast — Restrained Oak-Brass-Crimson Chronicle Notification Banner (Auto-Fades Cleanly).
 
 var _lbl: Label
-var _timer: float = 0.0
+var _fade_tween: Tween = null
+var _elapsed: float = 0.0
+var _duration: float = 3.5
 
 func _ready() -> void:
 	visible = false
@@ -28,22 +30,36 @@ func _ready() -> void:
 	hb.add_child(ic)
 
 	_lbl = Label.new()
+	_lbl.clip_text = true
+	_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	UITokens.style_serif_label(_lbl, 14, UITokens.IVORY, true)
 	hb.add_child(_lbl)
 
-func show_message(msg: String, duration: float = 3.6) -> void:
+func show_message(msg: String, duration: float = 3.5) -> void:
 	if _lbl == null:
 		return
+	if _fade_tween != null and _fade_tween.is_valid():
+		_fade_tween.kill()
 	_lbl.text = msg
-	_timer = duration
+	_duration = minf(duration, 3.5)
+	_elapsed = 0.0
 	modulate.a = 1.0
 	visible = true
+	_fade_tween = create_tween()
+	_fade_tween.tween_interval(maxf(0.4, _duration - 0.55))
+	_fade_tween.tween_property(self, "modulate:a", 0.0, 0.55).set_trans(Tween.TRANS_SINE)
+	_fade_tween.tween_callback(func() -> void: visible = false)
+
+func dismiss_immediately() -> void:
+	if _fade_tween != null and _fade_tween.is_valid():
+		_fade_tween.kill()
+	visible = false
+	modulate.a = 0.0
 
 func _process(delta: float) -> void:
 	if not visible:
 		return
-	_timer -= delta
-	if _timer <= 0.0:
-		visible = false
-	elif _timer < 0.6:
-		modulate.a = clampf(_timer / 0.6, 0.0, 1.0)
+	# Hard failsafe so a toast can NEVER stay stuck on screen > 3.8s even across scene transitions
+	_elapsed += delta
+	if _elapsed >= _duration + 0.25:
+		dismiss_immediately()

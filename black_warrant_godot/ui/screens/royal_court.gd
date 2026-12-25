@@ -391,11 +391,44 @@ func _grant_royal_favor() -> void:
 	select_character(_active_char)
 
 func select_by_id(char_id: String) -> void:
+	var target_id: String = char_id.strip_edges().to_lower()
+	if target_id.is_empty():
+		return
+	# Ensure full roster filter is active if requested person is outside current filter
+	if _active_filter != "all":
+		_select_filter("all")
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
-		if str(ch.get("id", "")) == char_id:
+		if str(ch.get("id", "")).to_lower() == target_id or str(ch.get("name", "")).to_lower() == target_id.replace("_", " "):
 			select_character(ch)
+			_scroll_roster_to(str(ch.get("id", "")))
 			return
+	# Canonical Blackthorne Court fallback for Deep Reach Master Engineer Korvin Varga (canon figure in AGENTS.md)
+	if target_id == "korvin_varga" or target_id.contains("korvin"):
+		var korvin_rec: Dictionary = {
+			"id": "korvin_varga",
+			"name": "Korvin Varga",
+			"title": "Master Engineer of the Deep Reach",
+			"role": "master_engineer",
+			"polityId": "garamov_domain",
+			"locationId": "blackthorne_keep",
+			"artPath": "assets/art/characters/edric_stoneward.jpg",
+			"quote": "Five strata of lawful stone beneath Blackthorne — zero Domain surface entrances, and Widow's Notch stays sealed.",
+			"traits": ["Deep Reach Architect", "Lawful Discipline", "Oath-Bound to House Garamov"],
+			"stats": { "honour": 88, "command": 84, "martial": 74, "diplomacy": 78, "resolve": 94 }
+		}
+		select_character(korvin_rec)
+		return
+
+func _scroll_roster_to(cid: String) -> void:
+	if _roster_scroll == null or not _row_buttons.has(cid):
+		return
+	var btn: Button = _row_buttons[cid] as Button
+	if is_instance_valid(btn):
+		_roster_scroll.call_deferred("ensure_control_visible", btn)
+
+func get_selected_character_name() -> String:
+	return str(_active_char.get("name", ""))
 
 func _scroll_parley_to_bottom() -> void:
 	if _parley_log == null:

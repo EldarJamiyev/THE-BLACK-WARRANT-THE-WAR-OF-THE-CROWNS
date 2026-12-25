@@ -34,6 +34,8 @@ var modal_backdrop: ColorRect
 var modal_title: Label
 var modal_sub: Label
 var modal_body: Control
+var _active_court_screen: RoyalCourtScreen
+var _active_domain_screen: DomainCrownsPanel
 var _fade_veil: ColorRect
 var _fade_tween: Tween
 var _automated_run: bool = false
@@ -215,8 +217,8 @@ func _connect_signals() -> void:
 	CampaignState.state_changed.connect(func() -> void: campaign_hud.refresh_state())
 	CampaignState.dispatch_offered.connect(_open_dispatch_modal)
 	CampaignState.chronicle_logged.connect(func(entry: String) -> void:
-		if campaign_hud.visible:
-			toast.show_message(entry)
+		if campaign_hud.visible or keep_hud.visible:
+			toast.show_message(entry, 3.5)
 	)
 	AudioManager.track_changed.connect(func(t: String, _m: String) -> void: campaign_hud.set_track_title(t))
 	Events.interact_prompt_changed.connect(func(p: String, v: bool) -> void: keep_hud.set_interact_prompt(p, v))
@@ -300,6 +302,8 @@ func _on_nav_selected(tab_id: String) -> void:
 			_open_settings_screen()
 
 func _open_modal(title_text: String, sub_text: String, content: Control) -> void:
+	if toast != null:
+		toast.dismiss_immediately()
 	for c: Node in modal_body.get_children():
 		c.queue_free()
 	modal_title.text = title_text
@@ -315,6 +319,8 @@ func _open_modal(title_text: String, sub_text: String, content: Control) -> void
 
 func _close_modal() -> void:
 	modal_backdrop.visible = false
+	_active_court_screen = null
+	_active_domain_screen = null
 	if campaign_hud.visible:
 		campaign_hud.set_active_nav("war_table")
 	_sync_world_labels_visibility()
@@ -323,6 +329,7 @@ func _open_court_screen(focus_char_id: String) -> void:
 	var scr: RoyalCourtScreen = COURT_SCN.instantiate() as RoyalCourtScreen
 	scr.dossier_book_requested.connect(_open_dossier_book_screen)
 	_open_modal("THE ROYAL COURT", "127 CANONICAL PERSONS · ARISTOCRATIC DOSSIERS & CANDLELIT PARLEY", scr)
+	_active_court_screen = scr
 	if not focus_char_id.is_empty():
 		scr.select_by_id(focus_char_id)
 
@@ -342,10 +349,20 @@ func _open_dossier_book_screen(ch: Dictionary) -> void:
 
 func _open_archive_screen() -> void:
 	var scr: SovereignArchiveScreen = ARCHIVE_SCN.instantiate() as SovereignArchiveScreen
+	scr.locate_settlement_requested.connect(func(sid: String) -> void:
+		_close_modal()
+		if keep_hud.visible:
+			_set_keep_mode(false)
+		CampaignState.selected_settlement_id = sid
+		world_3d.focus_settlement(sid, false)
+		settlement_inspector.inspect_settlement(sid)
+	)
+	scr.open_character_requested.connect(func(cid: String) -> void: _open_court_screen(cid))
 	_open_modal("THE GRAND ARCHIVE", "1,025 CANONICAL STORY CARDS · BLACKTHORNE ROYAL ARCHIVE & CHRONICLE", scr)
 
 func _open_domain_screen(show_crowns: bool) -> void:
 	var scr: DomainCrownsPanel = DOMAIN_SCN.instantiate() as DomainCrownsPanel
+	_active_domain_screen = scr
 	if show_crowns:
 		_open_modal("FOREIGN CROWNS", "SEVEN ELECTORS OF VALEDORN · HIGH THRONE SUCCESSION", scr)
 		scr.show_crowns()
@@ -383,43 +400,80 @@ func _exit_battle() -> void:
 	_sync_world_labels_visibility()
 
 func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss: int) -> void:
+	# Clear all floating damage numbers immediately so zero stray numbers (e.g. "18") linger over the Victory modal!
+	if damage_numbers != null:
+		damage_numbers.clear_all()
 	CampaignState.apply_battle_outcome(victory, enemy_name, f_loss, e_loss)
 	CampaignState.hour_of_day = (CampaignState.hour_of_day + 2) % 24
 	if CampaignState.hour_of_day < 2:
 		CampaignState.campaign_day += 1
 	CampaignState.state_changed.emit()
 
-	# Pause simulation and display a Sovereign Battle Aftermath Modal instead of hard-cutting to the map
+	# Compact centered 860px Sovereign Battle Aftermath Ledger (side-by-side force cards, zero 88% empty void!)
+	var center_host := CenterContainer.new()
 	var sheet := PanelContainer.new()
+	sheet.custom_minimum_size = Vector2(860, 0)
 	sheet.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
+	center_host.add_child(sheet)
+
 	var vb := VBoxContainer.new()
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_theme_constant_override("separation", 16)
 	sheet.add_child(vb)
 
+	var hdr_hb := HBoxContainer.new()
+	hdr_hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	hdr_hb.add_theme_constant_override("separation", 14)
+	vb.add_child(hdr_hb)
+
 	var crest := TextureRect.new()
 	crest.texture = UITokens.icon("garamov_crest")
-	crest.custom_minimum_size = Vector2(52, 58)
-	crest.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	crest.custom_minimum_size = Vector2(44, 50)
 	crest.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	crest.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	vb.add_child(crest)
+	hdr_hb.add_child(crest)
 
 	var verdict := Label.new()
 	verdict.text = "FIELD VICTORY AT GREYBRIDGE CROSSING" if victory else "TACTICAL WITHDRAWAL TO BLACKTHORNE"
-	verdict.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UITokens.style_display_label(verdict, 24, UITokens.INK_DARK)
-	vb.add_child(verdict)
+	UITokens.style_display_label(verdict, 23, UITokens.INK_DARK)
+	hdr_hb.add_child(verdict)
 
-	var summary := Label.new()
-	var spoils_txt: String = "+1,500 SM · Frontier Prestige Secured" if victory else "0 SM · Vanguard Regroups at Blackthorne Keep"
-	summary.text = "Engagement against %s concluded on %s.\n\nBlack Banner Casualties: %d sworn men   |   Hostile Losses: %d routed/fallen\nSpoils & Morale: %s\nActive Black Banner Host: %d / %d sworn" % [
-		enemy_name, CampaignState.get_date_label(), f_loss, e_loss, spoils_txt, CampaignState.black_banner_active, CampaignState.black_banner_sworn
-	]
-	summary.autowrap_mode = TextServer.AUTOWRAP_WORD
-	summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UITokens.style_serif_label(summary, 16, UITokens.INK_DARK)
-	vb.add_child(summary)
+	var forces_hb := HBoxContainer.new()
+	forces_hb.add_theme_constant_override("separation", 14)
+	vb.add_child(forces_hb)
+
+	for fcard_spec: Array in [
+		["THE BLACK BANNER", "Eldar Garamov · South Arch", "Deployed: 11 Sworn Vanguard\nCasualties: %d men\nActive Host: %d / %d" % [f_loss, CampaignState.black_banner_active, CampaignState.black_banner_sworn], UITokens.BRASS_BRIGHT],
+		[enemy_name.to_upper(), "Northern Assault Column", "Deployed: 10 Hostile Vanguard\nRouted / Fallen: %d men\nStatus: %s" % [e_loss, "BROKEN" if victory else "CONTESTED"], Color(0.92, 0.54, 0.50)]
+	]:
+		var fc := PanelContainer.new()
+		fc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fc.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+		forces_hb.add_child(fc)
+		var fvb := VBoxContainer.new()
+		fvb.add_theme_constant_override("separation", 6)
+		fc.add_child(fvb)
+		var ft := Label.new()
+		ft.text = str(fcard_spec[0])
+		UITokens.style_display_label(ft, 15, fcard_spec[3] as Color)
+		fvb.add_child(ft)
+		var fs := Label.new()
+		fs.text = str(fcard_spec[1])
+		UITokens.style_ui_label(fs, 12, Color("#C8B79A"))
+		fvb.add_child(fs)
+		var fb := Label.new()
+		fb.text = str(fcard_spec[2])
+		UITokens.style_mono_label(fb, 13, Color("#E8DFCE"))
+		fvb.add_child(fb)
+
+	var spoils_card := PanelContainer.new()
+	spoils_card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+	vb.add_child(spoils_card)
+	var slbl := Label.new()
+	slbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	slbl.text = ("Spoils & Prestige: +1,500 SM  ·  Greybridge Crossing Held  ·  Tactical MVP: Grand Duke Eldar Garamov" if victory else "Vanguard Regroups at Blackthorne Keep  ·  0 SM Spoils  ·  Chronicle Updated (%s)" % CampaignState.get_date_label())
+	UITokens.style_serif_label(slbl, 15, UITokens.INK_DARK)
+	spoils_card.add_child(slbl)
 
 	var btn_return := Button.new()
 	btn_return.text = "Return to Campaign Map"
@@ -437,7 +491,7 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 	_open_modal(
 		"BATTLE AFTERMATH · VICTORY" if victory else "BATTLE AFTERMATH · WITHDRAWAL",
 		"GREYBRIDGE CROSSING · FIELD CASUALTY & SPOILS LEDGER",
-		sheet
+		center_host
 	)
 
 func _set_keep_mode(active_keep: bool) -> void:
@@ -528,10 +582,33 @@ func _run_automated_smoke_test() -> void:
 	_enter_campaign()
 	await get_tree().create_timer(0.3).timeout
 
-	# Check Royal Court open latency (< 250ms, no 6-second portrait-decode hang) & distinct Parley routing
+	# 1. Zero transparent/ghost settlement materials in World3D
+	var trans_settle: int = world_3d.count_transparent_settlement_materials()
+	print("[SMOKE] World3D transparent settlement materials: %d" % trans_settle)
+	if trans_settle > 0:
+		push_error("[SMOKE] FAIL: Found %d transparent settlement materials!" % trans_settle)
+		failed = true
+
+	# 2. Foreign Crowns Elector click updates Elector Dossier to Arch-Prelate Solon Vane (lumenhold)
+	_open_domain_screen(true)
+	await get_tree().create_timer(0.15).timeout
+	var elector_title: String = ""
+	if is_instance_valid(_active_domain_screen):
+		_active_domain_screen.select_elector("Arch-Prelate Solon Vane")
+		elector_title = _active_domain_screen.get_active_elector_dossier_title()
+	var elector_ok: bool = elector_title.to_upper().contains("SOLON VANE")
+	print("[SMOKE] Foreign Crowns Elector click -> '%s' | OK: %s" % [elector_title, str(elector_ok)])
+	if not elector_ok:
+		push_error("[SMOKE] FAIL: Clicking Arch-Prelate Solon Vane did not update Elector Dossier!")
+		failed = true
+	_close_modal()
+
+	# 3. Royal Court open latency (< 500ms), distinct clean Parley routing & Korvin Varga selection (NOT Eldar!)
 	var t0: int = Time.get_ticks_msec()
-	_open_court_screen("aliya_jamiyeva")
+	_open_court_screen("korvin_varga")
 	var court_ms: int = Time.get_ticks_msec() - t0
+	var korvin_sel: String = _active_court_screen.get_selected_character_name() if is_instance_valid(_active_court_screen) else ""
+	var korvin_ok: bool = korvin_sel.to_lower().contains("korvin varga")
 	var aliya_dict: Dictionary = {}
 	for cv: Variant in Vault.characters:
 		var cd: Dictionary = cv as Dictionary
@@ -541,34 +618,37 @@ func _run_automated_smoke_test() -> void:
 	var rep_grain: String = CampaignState.generate_offline_parley_reply(aliya_dict, "Report winter grain", "winter_grain")
 	var rep_deep: String = CampaignState.generate_offline_parley_reply(aliya_dict, "Report Deep Reach", "deep_reach")
 	var rep_hi: String = CampaignState.generate_offline_parley_reply(aliya_dict, "hello", "")
-	var parley_ok: bool = (rep_grain != rep_deep) and (rep_hi != rep_grain) and (not rep_grain.contains("Evelyn Harwell"))
-	print("[SMOKE] Royal Court open: %d ms | Parley distinct & clean: %s" % [court_ms, str(parley_ok)])
-	if court_ms > 500 or not parley_ok:
+	var parley_ok: bool = (rep_grain != rep_deep) and (rep_hi != rep_grain) and (not rep_grain.contains("Evelyn Harwell")) and (not rep_grain.contains("[Archive"))
+	print("[SMOKE] Royal Court open: %d ms | Korvin sel: '%s' (%s) | Parley distinct & clean: %s" % [court_ms, korvin_sel, str(korvin_ok), str(parley_ok)])
+	if court_ms > 500 or not korvin_ok or not parley_ok:
 		failed = true
 	_close_modal()
 
+	# 4. Keep3D checks: labels hidden, Vargan visible with AABB > 0.05, courtiers non-T/A-pose (< 35 deg), weapon sockets < 0.05m
 	_set_keep_mode(true)
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.45).timeout
 	if labels_layer.visible:
 		push_error("[SMOKE] FAIL: labels_layer remained visible inside Keep!")
 		failed = true
+	var vargan_vol: float = keep_3d.get_vargan_aabb_volume()
+	var max_arm_deg: float = keep_3d.get_courtier_max_arm_angle_deg()
 	var keep_grip: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("right")
 	var keep_grip_l: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("left")
-	var shield_up_dot: float = 0.0
-	if keep_3d.eldar.rig.left_weapon_mount != null:
-		shield_up_dot = absf(keep_3d.eldar.rig.left_weapon_mount.global_transform.basis.y.normalized().y)
-	print("[SMOKE] Keep Eldar grip R: %.5f m | L: %.5f m | Shield verticality: %.3f | Keep labels hidden: %s" % [keep_grip, keep_grip_l, shield_up_dot, str(not labels_layer.visible)])
-	if keep_grip >= 0.05 or keep_grip_l >= 0.05:
+	print("[SMOKE] Keep Vargan AABB vol: %.4f m3 | Courtier max arm angle: %.1f deg | Grip R: %.5f m | L: %.5f m" % [vargan_vol, max_arm_deg, keep_grip, keep_grip_l])
+	if vargan_vol <= 0.05 or max_arm_deg >= 35.0 or keep_grip >= 0.05 or keep_grip_l >= 0.05:
+		push_error("[SMOKE] FAIL: Keep3D rig/vargan check failed!")
 		failed = true
 
+	# 5. Battle3D active combat checks: 0 underwater soldiers, < 0.05m grip, <= 0.15m dead corpse float error, < 1500 draw calls
 	_set_keep_mode(false)
 	_launch_battle("Smoke Test Vanguard")
-	await get_tree().create_timer(4.0).timeout
+	await get_tree().create_timer(4.2).timeout
 	var underwater: int = battle_3d.count_underwater_soldiers()
 	var battle_grip: float = battle_3d.get_max_socket_grip_error()
+	var corpse_float: float = battle_3d.get_max_corpse_float_error()
 	var draw_calls: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	print("[SMOKE] Battle t=4.0s underwater: %d | max grip: %.5f m | Draw Calls: %d | FontFile OK: %s" % [underwater, battle_grip, draw_calls, str(UITokens.font_display() is FontFile)])
-	if underwater > 0 or battle_grip >= 0.05 or draw_calls >= 1500:
+	print("[SMOKE] Battle t=4.2s underwater: %d | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | FontFile OK: %s" % [underwater, battle_grip, corpse_float, draw_calls, str(UITokens.font_display() is FontFile)])
+	if underwater > 0 or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 1500:
 		failed = true
 
 	_exit_battle()

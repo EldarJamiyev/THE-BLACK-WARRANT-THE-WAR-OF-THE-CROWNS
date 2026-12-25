@@ -58,7 +58,7 @@ func _ready() -> void:
 	stand_check.collision_mask = 1
 	add_child(stand_check)
 
-	# Real rigged Eldar Garamov with BoneAttachment3D weapon sockets, fur mantle, cape & dignified ready stance
+	# Real rigged Eldar Garamov in dignified sheathed Keep stance (zero horizontal tray shield or drawn sword in his own hall!)
 	rig = WeaponSocketRig.new()
 	rig.name = "EldarKeepRig"
 	add_child(rig)
@@ -71,8 +71,9 @@ func _ready() -> void:
 	inventory.populate_eldar_armory()
 	equip_weapon_id(CampaignState.equipped_right_weapon)
 	equip_weapon_id(CampaignState.equipped_left_weapon)
+	rig.set_keep_sheathed(true)
 
-	# Nested YawPivot -> PitchPivot -> SpringArm3D -> Camera3D (Rules #41, #396)
+	# Nested YawPivot -> PitchPivot -> SpringArm3D (with SphereShape3D sweep so pillars NEVER clip camera!)
 	yaw_pivot = Node3D.new()
 	yaw_pivot.name = "YawPivot"
 	yaw_pivot.position = Vector3(0.0, 1.62, 0.0)
@@ -83,9 +84,13 @@ func _ready() -> void:
 	yaw_pivot.add_child(pitch_pivot)
 
 	spring_arm = SpringArm3D.new()
+	var cam_sphere := SphereShape3D.new()
+	cam_sphere.radius = 0.28
+	spring_arm.shape = cam_sphere
 	spring_arm.spring_length = 4.2
-	spring_arm.margin = 0.2
+	spring_arm.margin = 0.30
 	spring_arm.collision_mask = 1
+	spring_arm.add_excluded_object(get_rid())
 	pitch_pivot.add_child(spring_arm)
 
 	camera = Camera3D.new()
@@ -102,6 +107,8 @@ func equip_weapon_id(wid: String) -> void:
 		CampaignState.equipped_left_weapon = wid
 	else:
 		CampaignState.equipped_right_weapon = wid
+	if rig.is_keep_sheathed:
+		rig.set_keep_sheathed(true)
 
 func cycle_armory_weapon() -> String:
 	if inventory == null or inventory.slots.is_empty():
@@ -110,6 +117,10 @@ func cycle_armory_weapon() -> String:
 	var cur_idx: int = right_ids.find(CampaignState.equipped_right_weapon)
 	var next_id: String = right_ids[(cur_idx + 1) % right_ids.size()]
 	equip_weapon_id(next_id)
+	# Briefly draw the newly equipped weapon so the player sees it clearly in Eldar's hand!
+	if rig != null:
+		rig.set_keep_sheathed(false)
+		rig.play_anim(WeaponSocketRig.ANIM_ATTACK, true)
 	AudioManager.play_sfx("sword-draw")
 	return WeaponData.make_preset(next_id).display_name
 
@@ -117,8 +128,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not active_control:
 		return
 	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-		_yaw -= event.relative.x * 0.0045
-		_pitch = clampf(_pitch - event.relative.y * 0.0035, -0.85, 0.45)
+		_yaw -= event.relative.x * 0.0045 * GameSettings.camera_sensitivity
+		_pitch = clampf(_pitch - event.relative.y * 0.0035 * GameSettings.camera_sensitivity, -0.85, 0.45)
 	elif event.is_action_pressed(&"crouch"):
 		if GameSettings.toggle_crouch:
 			_try_set_crouch(not is_crouching)

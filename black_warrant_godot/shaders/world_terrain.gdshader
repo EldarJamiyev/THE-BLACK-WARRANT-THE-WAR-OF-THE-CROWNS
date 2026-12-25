@@ -160,12 +160,12 @@ void fragment() {
 	float cloud_shadow = smoothstep(0.36, 0.76, fbm(world_uv * vec2(16.0, 8.0) + vec2(TIME * 0.014, TIME * 0.007)));
 	terrain_col *= (0.82 + n_fine * 0.30) * mix(1.0, 0.76, cloud_shadow * (1.0 - parchment_blend));
 
-	// Disciplined CK3 Political Overlay & Brass-Engraved Realm Borders
+	// Disciplined CK3 Political Overlay & Subtle Realm Borders (avoid harsh orange 90-deg pixel-grid borders in Terrain lens)
 	if (v_land > 0.5) {
 		terrain_col = mix(terrain_col, mix(terrain_col, pol.rgb * 0.74, 0.54), political_blend);
-		float border = smoothstep(0.28, 0.85, rv.g);
-		vec3 border_col = (pol.a > 0.9) ? vec3(0.88, 0.71, 0.36) : vec3(0.58, 0.46, 0.26);
-		terrain_col = mix(terrain_col, border_col, border * (0.42 + political_blend * 0.48));
+		float border = smoothstep(0.36, 0.88, rv.g);
+		vec3 border_col = (pol.a > 0.9) ? vec3(0.76, 0.62, 0.34) : vec3(0.46, 0.38, 0.24);
+		terrain_col = mix(terrain_col, border_col, border * (0.14 + political_blend * 0.74));
 	}
 
 	// True Illustrated Cartographic Vellum Parchment Lens (inked elevation contours, cross-hatch shading, sepia coasts & rivers)
@@ -188,24 +188,23 @@ void fragment() {
 		terrain_col = mix(terrain_col, vellum, parchment_blend);
 	}
 
-	// Alpine Rivers + Wet Darkened Cliff Chutes (3D semi-transparent cascade ribbons handle aerated waterfall foam)
-	float river_m = smoothstep(0.24, 0.62, rv.r) * v_land;
-	float river_bank = smoothstep(0.11, 0.27, rv.r) * (1.0 - river_m) * v_land;
-	float waterfall_m = smoothstep(0.10, 0.26, slope) * river_m;
+	// Smooth Alpine Rivers + Wet Darkened Shoreline (eliminates pixelated white sawtooth zipper artifacts)
+	float river_m = smoothstep(0.28, 0.72, rv.r) * v_land;
+	float river_bank = smoothstep(0.10, 0.34, rv.r) * (1.0 - river_m * 0.85) * v_land;
+	float waterfall_m = smoothstep(0.16, 0.36, slope) * river_m;
 
-	float flow_valley = fbm(world_uv * vec2(260.0, 130.0) + vec2(TIME * 0.28, TIME * 0.22));
-	// World-space vertical trickle (zero UV stretching on steep cliffs, no solid white painted bands)
-	vec2 cliff_flow_uv = vec2((v_world_pos.x + v_world_pos.z) * 1.85, v_world_pos.y * 0.85 - TIME * 1.45);
-	float rivulet = smoothstep(0.46, 0.78, fbm(cliff_flow_uv));
+	float flow_valley = fbm(world_uv * vec2(180.0, 90.0) + vec2(TIME * 0.22, TIME * 0.18));
+	// Soft world-space mineral sheen on wet cliff chutes (zero bright white jagged edge stripes)
+	vec2 cliff_flow_uv = vec2((v_world_pos.x + v_world_pos.z) * 1.45, v_world_pos.y * 0.75 - TIME * 1.25);
+	float rivulet = smoothstep(0.52, 0.84, fbm(cliff_flow_uv));
 
-	vec3 valley_water = mix(vec3(0.045, 0.135, 0.195), vec3(0.14, 0.28, 0.35), flow_valley * 0.78);
-	// Wet dark basalt rock beneath waterfalls with only faint damp mineral sheen
-	vec3 wet_cliff = dark_basalt * 0.46;
-	vec3 fall_rock = mix(wet_cliff, vec3(0.24, 0.33, 0.40), 0.26 + rivulet * 0.22);
+	vec3 valley_water = mix(vec3(0.038, 0.115, 0.170), vec3(0.095, 0.215, 0.285), flow_valley * 0.65);
+	vec3 wet_cliff = dark_basalt * 0.48;
+	vec3 fall_rock = mix(wet_cliff, vec3(0.18, 0.26, 0.33), 0.22 + rivulet * 0.18);
 	vec3 water_col = mix(valley_water, fall_rock, waterfall_m);
-	// Wet dark river stones along shoreline
-	terrain_col = mix(terrain_col, dark_basalt * 0.64, river_bank * 0.80);
-	terrain_col = mix(terrain_col, water_col, river_m * mix(1.0, 0.78, waterfall_m));
+	// Softly feathered wet dark-slate riverbanks
+	terrain_col = mix(terrain_col, dark_basalt * 0.56, river_bank * 0.72);
+	terrain_col = mix(terrain_col, water_col, river_m * mix(0.92, 0.74, waterfall_m));
 
 	vec3 seabed = vec3(0.025, 0.055, 0.095);
 	terrain_col = mix(seabed, terrain_col, smoothstep(0.15, 0.55, v_land));

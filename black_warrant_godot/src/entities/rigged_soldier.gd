@@ -26,6 +26,10 @@ var _bleed_timer: float = 0.0
 var _stagger_timer: float = 0.0
 var _ground_y_provider: Callable = Callable()
 var _nav_repath_timer: float = 0.0
+var _death_start_basis: Basis = Basis.IDENTITY
+var _death_target_basis: Basis = Basis.IDENTITY
+var _death_target_y: float = 0.0
+var _death_initialized: bool = false
 
 func configure(data: UnitData, idx: int, ground_y_cb: Callable = Callable()) -> void:
 	unit_data = data
@@ -122,7 +126,53 @@ func apply_damage(amount: float, dmg_type: WeaponData.DamageType, vfx_pool: VfxP
 	if hp <= 0.0:
 		is_dead = true
 		_death_collapse_t = 0.01
+		_death_initialized = false
 		Events.unit_killed.emit(unit_data.display_name, unit_data.friendly, global_position)
+
+func _init_surface_aligned_death() -> void:
+	_death_initialized = true
+	_death_start_basis = basis
+	# Dual raycast (feet + forward fall point) so fallen soldiers align flush to sloped bridge steps & NEVER hover mid-air!
+	var fall_dir: Vector3 = -global_transform.basis.z
+	fall_dir.y = 0.0
+	fall_dir = fall_dir.normalized() if fall_dir.length_squared() > 0.01 else Vector3.BACK
+	var hit_n: Vector3 = Vector3.UP
+	var y_feet: float = global_position.y
+	var y_head: float = global_position.y
+	if is_inside_tree():
+		var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+		var q1 := PhysicsRayQueryParameters3D.create(global_position + Vector3(0, 3.0, 0), global_position + Vector3(0, -4.0, 0), 1)
+		q1.exclude = [get_rid()]
+		var h1: Dictionary = space.intersect_ray(q1)
+		if not h1.is_empty():
+			y_feet = (h1.get("position", global_position) as Vector3).y
+			hit_n = (h1.get("normal", Vector3.UP) as Vector3).normalized()
+		var head_xz: Vector3 = global_position + fall_dir * 1.15
+		var q2 := PhysicsRayQueryParameters3D.create(head_xz + Vector3(0, 3.0, 0), head_xz + Vector3(0, -4.0, 0), 1)
+		q2.exclude = [get_rid()]
+		var h2: Dictionary = space.intersect_ray(q2)
+		if not h2.is_empty():
+			y_head = (h2.get("position", head_xz) as Vector3).y
+	var slope_vec: Vector3 = Vector3(fall_dir.x * 1.15, y_head - y_feet, fall_dir.z * 1.15).normalized()
+	var right_v: Vector3 = slope_vec.cross(hit_n).normalized()
+	if right_v.length_squared() < 0.01:
+		right_v = Vector3.RIGHT
+	var surf_up: Vector3 = right_v.cross(slope_vec).normalized()
+	# Lay character back cleanly flush onto the sloped surface normal (head along slope_vec, chest facing surf_up)
+	_death_target_basis = Basis(right_v, slope_vec, -surf_up).orthonormalized()
+	_death_target_y = minf(y_feet, (y_feet + y_head) * 0.5) + 0.11
+
+func get_corpse_float_error() -> float:
+	if not is_dead or not is_inside_tree():
+		return 0.0
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var q := PhysicsRayQueryParameters3D.create(global_position + Vector3(0, 3.0, 0), global_position + Vector3(0, -4.0, 0), 1)
+	q.exclude = [get_rid()]
+	var h: Dictionary = space.intersect_ray(q)
+	if h.is_empty():
+		return 0.0
+	var surf_y: float = (h.get("position", global_position) as Vector3).y
+	return maxf(0.0, global_position.y - (surf_y + 0.15))
 
 func snap_to_walkable_surface() -> void:
 	if not is_inside_tree():
@@ -184,9 +234,13 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 		return
 	active_order = order
 	if is_dead:
+		if not _death_initialized:
+			_init_surface_aligned_death()
 		if _death_collapse_t < 1.0:
-			_death_collapse_t = minf(1.0, _death_collapse_t + delta * 2.4)
-			rotation_degrees.x = lerpf(0.0, -86.0, _death_collapse_t)
+			_death_collapse_t = minf(1.0, _death_collapse_t + delta * 2.6)
+			var ease_t: float = 1.0 - pow(1.0 - _death_collapse_t, 2.0)
+			basis = _death_start_basis.slerp(_death_target_basis, ease_t)
+			global_position.y = lerpf(global_position.y, _death_target_y, ease_t)
 		return
 
 	if _bleed_timer > 0.0:
@@ -218,14 +272,32 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 
 	if dist > engage_dist:
 		var move_mult: float = 1.0
+		var desired_target: Vector3 = _target_unit.global_position
 		if unit_data.friendly:
 			if order == "hold":
-				move_mult = 0.12
+				move_mult = 0.20
 			elif order == "charge":
-				move_mult = 1.25
-			elif order == "shieldwall":
-				move_mult = 0.70
-		var wp: Vector3 = _resolve_waypoint(_target_unit.global_position)
+				move_mult = 1.28
+			elif order == "shieldwall" and not is_ranged:
+				# Disciplined 2-rank Shieldwall holding the southern bridge crest (no blind dogpile!)
+				var slot_col: int = unit_index % 3
+				var slot_row: int = mini(2, int(unit_index / 3))
+				var slot_x: float = float(slot_col - 1) * 1.15
+				var slot_z: float = 1.4 + float(slot_row) * 1.35
+				var slot_pos := Vector3(slot_x, global_position.y, slot_z)
+				if global_position.distance_to(slot_pos) > 1.05 and _target_unit.global_position.z < slot_z + 1.5:
+					desired_target = slot_pos
+					move_mult = 0.88
+				elif dist > 3.6 and _target_unit.global_position.z < slot_z - 1.5:
+					# Hold crest shieldwall line while hostiles advance across the arch!
+					var face_b: Basis = Basis.looking_at(dir_enemy, Vector3.UP)
+					basis = basis.slerp(face_b, 1.0 - exp(-10.0 * delta))
+					if rig != null:
+						rig.play_anim(WeaponSocketRig.ANIM_BLOCK)
+					return
+				else:
+					move_mult = 0.78
+		var wp: Vector3 = _resolve_waypoint(desired_target)
 		var to_wp: Vector3 = wp - global_position
 		to_wp.y = 0.0
 		var dir: Vector3 = to_wp.normalized() if to_wp.length_squared() > 0.01 else dir_enemy

@@ -1,7 +1,10 @@
 class_name SovereignArchiveScreen
 extends HBoxContainer
 ## SovereignArchiveScreen — Scholarly 2-Column Royal Institution (The Grand Archive & Realm Almanac):
-## Full 1,025-Card Pagination, 13-Polity Almanac, Chronicle Export (.md), and Framed Card Oil Artwork.
+## Full 1,025-Card Pagination, Clickable Cross-Reference Links, 13-Polity Almanac, and Chronicle Export (.md).
+
+signal locate_settlement_requested(settlement_id: String)
+signal open_character_requested(character_id: String)
 
 const PAGE_SIZE: int = 24
 
@@ -149,11 +152,20 @@ func _build_layout() -> void:
 	fv.add_child(_art_frame)
 
 	_lbl_folio_body = RichTextLabel.new()
+	_lbl_folio_body.bbcode_enabled = true
 	_lbl_folio_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_lbl_folio_body.add_theme_font_override("normal_font", UITokens.font_serif())
 	_lbl_folio_body.add_theme_font_size_override("normal_font_size", 16)
 	_lbl_folio_body.add_theme_color_override("default_color", UITokens.INK_DARK)
+	_lbl_folio_body.meta_clicked.connect(_on_folio_link_clicked)
 	fv.add_child(_lbl_folio_body)
+
+func _on_folio_link_clicked(meta: Variant) -> void:
+	var m: String = str(meta)
+	if m.begins_with("seat:"):
+		locate_settlement_requested.emit(m.substr(5))
+	elif m.begins_with("char:"):
+		open_character_requested.emit(m.substr(5))
 
 func _select_category(cid: String) -> void:
 	_active_cat = cid
@@ -280,27 +292,30 @@ func _show_card(card: Dictionary) -> void:
 	for cv: Variant in Vault.characters:
 		var ch: Dictionary = cv as Dictionary
 		var cn: String = str(ch.get("name", ""))
-		if not cn.is_empty() and low_t.contains(cn.to_lower()):
+		var cid: String = str(ch.get("id", ""))
+		if not cn.is_empty() and (low_t.contains(cn.to_lower()) or entry_raw.to_lower().contains(cn.to_lower())):
 			if art_path.is_empty() and not str(ch.get("artPath", "")).is_empty():
 				art_path = str(ch.get("artPath", ""))
-			related_lines.append("Canonical Personage: %s — %s (%s)" % [cn, str(ch.get("title", ch.get("role", "Officer"))), Vault.get_polity_name(str(ch.get("polityId", "")))])
-			break
+			related_lines.append("Personage: [color=#6e1b1e][url=char:%s][u]%s[/u][/url][/color] — %s (%s)" % [cid, cn, str(ch.get("title", ch.get("role", "Officer"))), Vault.get_polity_name(str(ch.get("polityId", "")))])
+			if related_lines.size() >= 2:
+				break
 	for sv: Variant in Vault.settlements:
 		var s: Dictionary = sv as Dictionary
 		var sn: String = str(s.get("name", ""))
+		var sid: String = str(s.get("id", ""))
 		if not sn.is_empty() and (low_t.contains(sn.to_lower()) or entry_raw.to_lower().contains(sn.to_lower())):
 			if art_path.is_empty() and not str(s.get("artPath", "")).is_empty():
 				art_path = str(s.get("artPath", ""))
-			related_lines.append("Surveyed Holding: %s (%s · Pop. %s)" % [sn, Vault.get_polity_name(str(s.get("polityId", ""))), UITokens.format_int(int(s.get("population", 0)))])
-			if related_lines.size() >= 3:
+			related_lines.append("Holding: [color=#6e1b1e][url=seat:%s][u]%s[/u][/url][/color] (%s · Pop. %s)" % [sid, sn, Vault.get_polity_name(str(s.get("polityId", ""))), UITokens.format_int(int(s.get("population", 0)))])
+			if related_lines.size() >= 5:
 				break
 	if not ckeys.is_empty():
 		related_lines.append("Archive Index Keys: %s" % ckeys)
 
 	var footer_block: String = ""
 	if not related_lines.is_empty():
-		footer_block = "\n\n─── CROSS-REFERENCED GREAT SURVEY LEDGER ───\n• " + "\n• ".join(related_lines)
-	_lbl_folio_body.text = "%s%s\n\n[Authenticated under the Black Warrant Seal · House Garamov Royal Archive, Blackthorne Keep]" % [entry_raw, footer_block]
+		footer_block = "\n\n[b]CROSS-REFERENCED GREAT SURVEY LEDGER (CLICK TO INSPECT)[/b]\n• " + "\n• ".join(related_lines)
+	_lbl_folio_body.text = "%s%s\n\n[i]Authenticated under the Black Warrant Seal · House Garamov Royal Archive, Blackthorne Keep.[/i]" % [entry_raw.replace("[", "(").replace("]", ")"), footer_block]
 
 	if not art_path.is_empty():
 		_art_rect.texture = Vault.load_art_texture(art_path)

@@ -70,9 +70,13 @@ func resolve_repo_asset(rel_path: String) -> String:
 func load_art_texture(rel_path: String) -> Texture2D:
 	if rel_path.is_empty():
 		return _get_fallback_texture()
-	if _texture_cache.has(rel_path):
-		return _texture_cache[rel_path]
-	var abs_path := resolve_repo_asset(rel_path)
+	# Runtime visual fix: rimegard.jpg depicts ocean waves rather than an alpine capital; redirect without altering protected assets/art/
+	var eff_path: String = rel_path
+	if eff_path.to_lower().ends_with("/rimegard.jpg") or eff_path.to_lower() == "rimegard.jpg":
+		eff_path = "assets/art/locations/Frostspire Bastion — The Frozen Mountain Stronghold.jpeg"
+	if _texture_cache.has(eff_path):
+		return _texture_cache[eff_path]
+	var abs_path := resolve_repo_asset(eff_path)
 	if not FileAccess.file_exists(abs_path):
 		# Try .webp or .jpg fallback if path had .svg
 		if abs_path.ends_with(".svg"):
@@ -84,7 +88,7 @@ func load_art_texture(rel_path: String) -> Texture2D:
 		var err := img.load(abs_path)
 		if err == OK and not img.is_empty():
 			var tex := ImageTexture.create_from_image(img)
-			_texture_cache[rel_path] = tex
+			_texture_cache[eff_path] = tex
 			return tex
 	return _get_fallback_texture()
 

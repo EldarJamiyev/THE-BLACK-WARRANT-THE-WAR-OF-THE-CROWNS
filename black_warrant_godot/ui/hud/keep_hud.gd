@@ -274,15 +274,15 @@ func update_npc_nameplates(cam: Camera3D, entries: Array[Dictionary]) -> void:
 		var sp: Vector2 = cam.unproject_position(wp)
 		var sz: Vector2 = panel.size
 		var rx: float = clampf(sp.x - sz.x * 0.5, 14.0, vp.x - sz.x - 14.0)
-		var ry: float = clampf(sp.y - sz.y - 12.0, 84.0, vp.y - sz.y - 80.0)
+		var ry: float = clampf(sp.y - sz.y - 6.0, 84.0, vp.y - sz.y - 80.0)
 		var rect := Rect2(rx, ry, sz.x, sz.y)
-		# Collision separation so councilor badges never stack on each other
+		# Gentle vertical nudge only when directly overlapping (never drift Alistair's label away to the fireplace!)
 		for prev: Rect2 in placed:
-			if prev.grow(4.0).intersects(rect):
-				rect.position.y = maxf(84.0, prev.position.y - sz.y - 6.0)
+			if prev.grow(2.0).intersects(rect):
+				rect.position.y = clampf(prev.position.y - sz.y - 4.0, 84.0, sp.y)
 		placed.append(rect)
 		panel.position = rect.position
-		panel.modulate.a = clampf(1.0 - maxf(0.0, (dist - 7.5) / 6.5), 0.0, 1.0)
+		panel.modulate.a = clampf(1.0 - maxf(0.0, (dist - 8.5) / 6.0), 0.0, 1.0)
 		panel.visible = panel.modulate.a > 0.08
 
 func _refresh_weapon_readout() -> void:

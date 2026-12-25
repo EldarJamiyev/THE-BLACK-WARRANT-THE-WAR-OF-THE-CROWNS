@@ -1199,6 +1199,13 @@ func get_max_socket_grip_error() -> float:
 				worst = maxf(worst, s.rig.measure_hand_to_weapon_distance("left"))
 	return worst
 
+func get_max_corpse_float_error() -> float:
+	var worst: float = 0.0
+	for s: RiggedSoldier in soldiers:
+		if is_instance_valid(s) and s.is_dead:
+			worst = maxf(worst, s.get_corpse_float_error())
+	return worst
+
 func trigger_sovereign_rally() -> void:
 	if not active or _rally_cd > 0.0 or eldar_soldier == null or not is_instance_valid(eldar_soldier) or eldar_soldier.is_dead:
 		return

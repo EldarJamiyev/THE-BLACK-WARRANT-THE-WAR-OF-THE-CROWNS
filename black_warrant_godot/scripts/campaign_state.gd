@@ -551,34 +551,21 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 			labels.append(str(tspec.get("label", str(t_var))))
 		treaty_summary = " Our sealed %s with %s remains in force." % [", ".join(labels), Vault.get_polity_name(polity_id)]
 
-	# Strict exact-name match for Archive excerpt so unrelated Story Cards NEVER bleed into another NPC's voice
-	var lore_snippet: String = ""
-	var matched_cards: Array = Vault.search_story_cards(cname, 4)
-	for cv: Variant in matched_cards:
-		var card: Dictionary = cv as Dictionary
-		var ctitle: String = str(card.get("title", "")).strip_edges()
-		if ctitle.to_lower().begins_with(cname.to_lower()):
-			var entry_text: String = str(card.get("entry", "")).strip_edges().replace("\n", " ").replace("\"", "'")
-			if not entry_text.is_empty():
-				var dot_idx: int = entry_text.find(".")
-				var excerpt: String = entry_text.substr(0, dot_idx + 1) if (dot_idx > 16 and dot_idx < 140) else entry_text.substr(0, mini(120, entry_text.length()))
-				lore_snippet = " [Archive — %s: %s]" % [ctitle, excerpt]
-			break
-
+	# Clean complete-sentence helper (never dumps raw [Archive — ...] or cuts off mid-word!)
 	var epistemic: Dictionary = get_character_epistemic(cid)
 	var facts: Array = epistemic.get("facts", []) as Array
 	var beliefs: Array = epistemic.get("beliefs", []) as Array
 
 	# Clean opening audience greeting (empty player_line)
 	if q.is_empty() and key.is_empty():
-		var clean_quote: String = str(character.get("quote", "")).strip_edges().trim_prefix("\"").trim_suffix("\"")
+		var clean_quote: String = _sanitize_complete_sentence(str(character.get("quote", "")))
 		if not clean_quote.is_empty():
-			return "%s (%s · Trust %d/100) inclines their head %s in the candlelight: \"%s\"%s" % [
-				cname, role, trust, tone_phrase, clean_quote, lore_snippet
+			return "%s (%s · Trust %d/100) inclines their head %s in the candlelight:\n\"%s\"" % [
+				cname, role, trust, tone_phrase, clean_quote
 			]
-		var opener: String = str(beliefs[0]) if not beliefs.is_empty() else (str(facts[0]) if not facts.is_empty() else "The candlelit chamber is yours, Your Sovereign Highness. Name the writ or ledger you wish examined.")
-		return "%s (%s · Trust %d/100) greets you %s: \"%s\"%s" % [
-			cname, role, trust, tone_phrase, opener.strip_edges().trim_prefix("\"").trim_suffix("\""), lore_snippet
+		var raw_open: String = str(beliefs[0]) if not beliefs.is_empty() else (str(facts[0]) if not facts.is_empty() else "The candlelit chamber is yours, Your Sovereign Highness. Name the writ or ledger you wish examined.")
+		return "%s (%s · Trust %d/100) greets you %s:\n\"%s\"" % [
+			cname, role, trust, tone_phrase, _sanitize_complete_sentence(raw_open)
 		]
 
 	# Explicit topic-chip routing (guarantees zero duplicate replies across distinct chips)
@@ -616,6 +603,25 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 	return "%s (%s · Trust %d/100) considers your words (\"%s\") %s: \"%s Watch readiness stands at %d%% and our treasury holds %s SM.%s\"" % [
 		cname, role, trust, player_line.strip_edges().substr(0, 60), tone_phrase, mind_line.strip_edges().trim_prefix("\"").trim_suffix("\""), watch_station_readiness, UITokens.format_int(treasury_sm), treaty_summary
 	]
+
+func _sanitize_complete_sentence(raw: String) -> String:
+	var s: String = raw.strip_edges().replace("\n", " ").trim_prefix("\"").trim_suffix("\"").strip_edges()
+	if s.is_empty():
+		return ""
+	if s.length() > 190:
+		var cut: int = s.rfind(".", 190)
+		if cut < 40:
+			cut = s.rfind("!", 190)
+		if cut < 40:
+			cut = s.rfind("?", 190)
+		if cut >= 40:
+			s = s.substr(0, cut + 1)
+		else:
+			var sp: int = s.rfind(" ", 185)
+			s = (s.substr(0, sp) if sp > 20 else s.substr(0, 185)) + "."
+	if not (s.ends_with(".") or s.ends_with("!") or s.ends_with("?")):
+		s += "."
+	return s
 
 const SAVE_VERSION: int = 3
 var equipped_right_weapon: String = "wpn_garamov_longsword"

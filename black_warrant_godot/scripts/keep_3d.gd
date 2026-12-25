@@ -73,7 +73,7 @@ func _build_great_hall() -> void:
 			col_body.position = Vector3(x_p, 5.0, z_p)
 			var cshape := CollisionShape3D.new()
 			var cbox := BoxShape3D.new()
-			cbox.size = Vector3(1.3, 10.0, 1.3)
+			cbox.size = Vector3(1.78, 10.0, 1.78) # Matches full stone plinth so SpringArm3D never clips inside columns!
 			cshape.shape = cbox
 			col_body.add_child(cshape)
 			var shaft := MeshInstance3D.new()
@@ -251,26 +251,23 @@ func _build_gothic_dawn_windows(frame_mat: Material) -> void:
 		spot.look_at_from_position(Vector3(-10.2, 6.2, wz), Vector3(-1.8, 0.0, wz), Vector3.UP)
 		add_child(spot)
 
-		# Subtle translucent angled volumetric dawn light-shaft beam streaming from each lancet window
+		# Softly feathered radial-linear volumetric dawn beam (zero razor-sharp flat blue triangle edges!)
 		var shaft := MeshInstance3D.new()
 		var sm_q := QuadMesh.new()
-		sm_q.size = Vector2(2.2, 8.2)
+		sm_q.size = Vector2(2.6, 8.0)
 		shaft.mesh = sm_q
-		var bgrad := Gradient.new()
-		bgrad.offsets = PackedFloat32Array([0.0, 0.25, 0.85, 1.0])
-		bgrad.colors = PackedColorArray([
-			Color(0.66, 0.82, 1.0, 0.0),
-			Color(0.66, 0.82, 1.0, 0.085),
-			Color(0.62, 0.78, 0.98, 0.03),
-			Color(0.62, 0.78, 0.98, 0.0)
-		])
-		var btex := GradientTexture2D.new()
-		btex.gradient = bgrad
-		btex.fill = GradientTexture2D.FILL_LINEAR
-		btex.fill_from = Vector2(0.5, 0.0)
-		btex.fill_to = Vector2(0.5, 1.0)
-		btex.width = 16
-		btex.height = 64
+		var b_w: int = 32
+		var b_h: int = 64
+		var bimg: Image = Image.create(b_w, b_h, false, Image.FORMAT_RGBA8)
+		for by: int in range(b_h):
+			var vy: float = float(by) / float(b_h - 1)
+			var v_fade: float = smoothstep(0.0, 0.22, vy) * smoothstep(1.0, 0.28, vy)
+			for bx: int in range(b_w):
+				var ux: float = absf((float(bx) / float(b_w - 1)) - 0.5) * 2.0
+				var h_fade: float = pow(clampf(1.0 - ux, 0.0, 1.0), 2.2)
+				var alpha: float = v_fade * h_fade * 0.055
+				bimg.set_pixel(bx, by, Color(0.64, 0.80, 0.98, alpha))
+		var btex := ImageTexture.create_from_image(bimg)
 		var bmat := StandardMaterial3D.new()
 		bmat.albedo_texture = btex
 		bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -730,11 +727,11 @@ func _build_archive_lectern(_oak_mat: Material, _brass_mat: Material) -> void:
 	add_child(lect_interact)
 
 func _build_vargan_companion() -> void:
-	# Real sculpted Highland Wolf GLB resting on a woven hearth rug prominently visible beside the War Table & Hearth!
+	# Real sculpted Highland Wolf GLB resting visibly in clear foreground sightline beside the War Table & hearth glow!
 	var root := Node3D.new()
 	root.name = "VarganWolf3D"
-	root.position = Vector3(-1.85, 0.025, -6.2)
-	root.rotation_degrees.y = 22.0
+	root.position = Vector3(-4.15, 0.025, -4.4)
+	root.rotation_degrees.y = 32.0
 	add_child(root)
 	_vargan_node = root
 	_add_contact_shadow(root.position, Vector2(1.45, 1.55), 0.56)
@@ -794,16 +791,32 @@ func get_projected_nameplates() -> Array[Dictionary]:
 				"id": npc.character_id,
 				"name": npc.display_name,
 				"title": npc.role_title,
-				"pos": npc.global_position + Vector3(0.0, 2.28, 0.0)
+				"pos": npc.global_position + Vector3(0.0, 2.02, 0.0)
 			})
 	if _vargan_node != null and is_instance_valid(_vargan_node):
 		out.append({
 			"id": "vargan",
 			"name": "Vargan",
 			"title": "Highland Hound-Wolf",
-			"pos": _vargan_node.global_position + Vector3(0.0, 1.32, 0.0)
+			"pos": _vargan_node.global_position + Vector3(0.0, 1.25, 0.0)
 		})
 	return out
+
+func get_vargan_aabb_volume() -> float:
+	if _vargan_node == null or not is_instance_valid(_vargan_node) or not _vargan_node.is_visible_in_tree():
+		return 0.0
+	var res: Dictionary = _compute_mesh_aabb(_vargan_node)
+	if not bool(res["valid"]):
+		return 0.0
+	var sz: Vector3 = (res["aabb"] as AABB).size
+	return sz.x * sz.y * sz.z
+
+func get_courtier_max_arm_angle_deg() -> float:
+	var worst: float = 0.0
+	for npc: CourtNPC in _court_npcs:
+		if is_instance_valid(npc) and npc.rig != null and npc.character_id != "cedric_ravenshield":
+			worst = maxf(worst, npc.rig.get_upper_arm_angle_from_vertical_deg())
+	return worst
 
 func _build_hall_dust_motes() -> void:
 	# Subtle low-alpha dust motes restricted strictly inside the West lancet window sunbeams (no indoor snow specks)

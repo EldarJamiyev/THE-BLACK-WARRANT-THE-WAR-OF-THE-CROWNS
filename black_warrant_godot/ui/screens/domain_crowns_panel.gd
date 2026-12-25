@@ -8,6 +8,10 @@ extends VBoxContainer
 var _content_box: VBoxContainer
 var _crowns_tab: String = "electors"
 var _selected_elector_id: String = ""
+var _elector_row_buttons: Dictionary = {}
+var _elector_detail_title: Label = null
+var _elector_detail_mods: Label = null
+var _elector_detail_preview: Label = null
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -139,6 +143,7 @@ func show_domain() -> void:
 	split.add_child(right_vb)
 
 	var cut_frame := PanelContainer.new()
+	cut_frame.custom_minimum_size = Vector2(0, 175)
 	cut_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	cut_frame.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
 	right_vb.add_child(cut_frame)
@@ -157,8 +162,10 @@ func show_domain() -> void:
 				cut_tex.texture = ImageTexture.create_from_image(im)
 	cut_frame.add_child(cut_tex)
 
-	# Compact Northern Institutions Strip: 31 Watch Stations & Blackthorne Academy (Master Edran Thalen)
+	# Compact Northern Institutions Strip strictly bounded below cutaway (zero overlap at 1080p & 768p!)
 	var inst_hb := HBoxContainer.new()
+	inst_hb.size_flags_vertical = Control.SIZE_SHRINK_END
+	inst_hb.custom_minimum_size = Vector2(0, 92)
 	inst_hb.add_theme_constant_override("separation", 8)
 	right_vb.add_child(inst_hb)
 
@@ -211,8 +218,15 @@ func show_domain() -> void:
 	)
 	av.add_child(ab)
 
-	# Bottom Supply Status + Wax Crimson Grain Convoy CTA
+	# Bottom Supply Status + Wax Crimson Grain Convoy CTA (pinned cleanly at bottom with separation rule)
+	var sep_rule := ColorRect.new()
+	sep_rule.color = UITokens.BRASS_MUTED
+	sep_rule.custom_minimum_size = Vector2(0, 1)
+	vb.add_child(sep_rule)
+
 	var foot := HBoxContainer.new()
+	foot.custom_minimum_size = Vector2(0, 42)
+	foot.size_flags_vertical = Control.SIZE_SHRINK_END
 	foot.add_theme_constant_override("separation", 10)
 	vb.add_child(foot)
 
@@ -227,7 +241,9 @@ func show_domain() -> void:
 	var sup_lbl := Label.new()
 	sup_lbl.text = "SUPPLY STATUS: OPERATIONAL · GOLDMERE SUPPLY ROUTE SECURED"
 	sup_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	UITokens.style_ui_label(sup_lbl, 12, UITokens.INK_MUTED)
+	sup_lbl.clip_text = true
+	sup_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	UITokens.style_ui_label(sup_lbl, 12, Color("#4A3F35"))
 	foot.add_child(sup_lbl)
 
 	var b_grain := Button.new()
@@ -282,9 +298,20 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 	vb.add_child(hdr)
 	hdr.configure("THE SEVEN ELECTORS OF VALEDORN", "PLEDGED: %d / %d  ·  4 REQUIRED FOR LAWFUL HIGH THRONE ASCENSION" % [CampaignState.electors_pledged, CampaignState.electors_total], true)
 
+	_elector_row_buttons.clear()
 	var keys: Array = CampaignState.elector_standings.keys()
-	if _selected_elector_id.is_empty() and not keys.is_empty():
+	if (_selected_elector_id.is_empty() or not CampaignState.elector_standings.has(_selected_elector_id)) and not keys.is_empty():
 		_selected_elector_id = str(keys[0])
+
+	var list_scroll := ScrollContainer.new()
+	list_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	list_scroll.size_flags_stretch_ratio = 1.45
+	vb.add_child(list_scroll)
+
+	var list_vb := VBoxContainer.new()
+	list_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list_vb.add_theme_constant_override("separation", 6)
+	list_scroll.add_child(list_vb)
 
 	for eid_v: Variant in keys:
 		var eid: String = str(eid_v)
@@ -293,7 +320,7 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 		var standing: int = int(rec.get("standing", 50))
 		var card := PanelContainer.new()
 		card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
-		vb.add_child(card)
+		list_vb.add_child(card)
 
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 12)
@@ -305,18 +332,10 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 		sel_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		sel_btn.add_theme_font_override("font", UITokens.font_serif())
 		sel_btn.add_theme_font_size_override("font_size", 15)
-		if eid == _selected_elector_id:
-			sel_btn.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
-			sel_btn.add_theme_color_override("font_color", UITokens.IVORY)
-		else:
-			sel_btn.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
-			sel_btn.add_theme_color_override("font_color", UITokens.INK_DARK)
 		var eid_cap: String = eid
-		sel_btn.pressed.connect(func() -> void:
-			_selected_elector_id = eid_cap
-			show_crowns()
-		)
+		sel_btn.pressed.connect(func() -> void: select_elector(eid_cap))
 		row.add_child(sel_btn)
+		_elector_row_buttons[eid] = sel_btn
 
 		var bar: ProgressBar = UITokens.make_brass_progress_bar(float(standing))
 		bar.custom_minimum_size = Vector2(150, 10)
@@ -341,57 +360,87 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 			)
 			row.add_child(b)
 
-	# Selected Elector Detail & Opinion Modifiers Pane (eliminates bottom 45% dead whitespace!)
-	if CampaignState.elector_standings.has(_selected_elector_id):
-		var srec: Dictionary = CampaignState.elector_standings[_selected_elector_id] as Dictionary
-		var sname: String = str(srec.get("name", _selected_elector_id))
-		var sstand: int = int(srec.get("standing", 50))
-		var spledged: bool = bool(srec.get("pledged", false))
-		var detail := PanelContainer.new()
-		detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		detail.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
-		vb.add_child(detail)
+	# Live-Updating Elector Dossier Pane (updates in-place whenever any Elector row is clicked!)
+	var detail := PanelContainer.new()
+	detail.custom_minimum_size = Vector2(0, 118)
+	detail.size_flags_vertical = Control.SIZE_SHRINK_END
+	detail.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+	vb.add_child(detail)
 
-		var dhb := HBoxContainer.new()
-		dhb.add_theme_constant_override("separation", 16)
-		detail.add_child(dhb)
+	var dhb := HBoxContainer.new()
+	dhb.add_theme_constant_override("separation", 16)
+	detail.add_child(dhb)
 
-		var crest := TextureRect.new()
-		crest.texture = UITokens.icon("garamov_crest")
-		crest.custom_minimum_size = Vector2(56, 64)
-		crest.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		crest.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		crest.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		dhb.add_child(crest)
+	var crest := TextureRect.new()
+	crest.texture = UITokens.icon("garamov_crest")
+	crest.custom_minimum_size = Vector2(54, 62)
+	crest.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	crest.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	crest.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	dhb.add_child(crest)
 
-		var dvb := VBoxContainer.new()
-		dvb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		dvb.add_theme_constant_override("separation", 6)
-		dhb.add_child(dvb)
+	var dvb := VBoxContainer.new()
+	dvb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dvb.add_theme_constant_override("separation", 5)
+	dhb.add_child(dvb)
 
-		var dl1 := Label.new()
-		dl1.text = "ELECTOR DOSSIER · %s (%d/100)" % [sname.to_upper(), sstand]
-		UITokens.style_display_label(dl1, 15, UITokens.BRASS_BRIGHT)
-		dvb.add_child(dl1)
+	_elector_detail_title = Label.new()
+	UITokens.style_display_label(_elector_detail_title, 15, UITokens.BRASS_BRIGHT)
+	dvb.add_child(_elector_detail_title)
 
-		var mods_txt: String = "Opinion Modifiers:  +15 Eldar Garamov Oath-Keeper  ·  +10 Frontier Order (31 Watch Stations)  ·  %s" % [
+	_elector_detail_mods = Label.new()
+	_elector_detail_mods.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_ui_label(_elector_detail_mods, 13, Color("#E8DFCE"))
+	dvb.add_child(_elector_detail_mods)
+
+	_elector_detail_preview = Label.new()
+	_elector_detail_preview.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(_elector_detail_preview, 13, Color("#D8C7A6"), true)
+	dvb.add_child(_elector_detail_preview)
+
+	select_elector(_selected_elector_id)
+
+func select_elector(eid: String) -> void:
+	if not CampaignState.elector_standings.has(eid):
+		# Also allow matching by display name substring (e.g. "Arch-Prelate Julian Vane")
+		for k_v: Variant in CampaignState.elector_standings.keys():
+			var k: String = str(k_v)
+			var r: Dictionary = CampaignState.elector_standings[k] as Dictionary
+			if str(r.get("name", "")).to_lower().contains(eid.to_lower()):
+				eid = k
+				break
+	if not CampaignState.elector_standings.has(eid):
+		return
+	_selected_elector_id = eid
+	for k: String in _elector_row_buttons.keys():
+		var sb: Button = _elector_row_buttons[k] as Button
+		if not is_instance_valid(sb):
+			continue
+		if k == eid:
+			sb.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+			sb.add_theme_color_override("font_color", UITokens.IVORY)
+		else:
+			sb.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
+			sb.add_theme_color_override("font_color", UITokens.INK_DARK)
+	var srec: Dictionary = CampaignState.elector_standings[eid] as Dictionary
+	var sname: String = str(srec.get("name", eid))
+	var sstand: int = int(srec.get("standing", 50))
+	var spledged: bool = bool(srec.get("pledged", false))
+	if _elector_detail_title != null:
+		_elector_detail_title.text = "ELECTOR DOSSIER · %s (%d/100)" % [sname.to_upper(), sstand]
+	if _elector_detail_mods != null:
+		_elector_detail_mods.text = "Opinion Modifiers:  +15 Eldar Garamov Oath-Keeper  ·  +10 Frontier Order (31 Watch Stations)  ·  %s" % [
 			"+25 Sworn Succession Writ" if spledged else "-10 Closed Northern Frontier Tariff  ·  -8 Imperial Succession Uncertainty"
 		]
-		var dl2 := Label.new()
-		dl2.text = mods_txt
-		dl2.autowrap_mode = TextServer.AUTOWRAP_WORD
-		UITokens.style_ui_label(dl2, 13, Color("#E8DFCE"))
-		dvb.add_child(dl2)
-
+	if _elector_detail_preview != null:
 		var next_stand: int = mini(100, sstand + 14)
-		var dl3 := Label.new()
-		dl3.text = "Diplomatic Envoy Preview (800 SM): Raises standing to %d/100%s" % [
+		_elector_detail_preview.text = "Diplomatic Envoy Preview (800 SM): Raises standing to %d/100%s" % [
 			next_stand,
 			" — SEALS ELECTOR PLEDGE (75+ threshold reached!)" if (not spledged and next_stand >= 75) else (" — Pledge already sealed." if spledged else " (requires 75/100 for formal High Throne pledge).")
 		]
-		dl3.autowrap_mode = TextServer.AUTOWRAP_WORD
-		UITokens.style_serif_label(dl3, 13, Color("#D8C7A6"), true)
-		dvb.add_child(dl3)
+
+func get_active_elector_dossier_title() -> String:
+	return _elector_detail_title.text if _elector_detail_title != null else ""
 
 func _build_polities_treaties_view(vb: VBoxContainer) -> void:
 	var hdr := SectionHeader.new()
@@ -447,9 +496,19 @@ func _build_polities_treaties_view(vb: VBoxContainer) -> void:
 
 		var tr_txt: String = "No active treaties" if treaties.is_empty() else ("Treaties: " + ", ".join(treaties))
 		var l_sub := Label.new()
-		l_sub.text = "%s · Standing %+d · %s" % [stance, standing, tr_txt]
-		UITokens.style_ui_label(l_sub, 11, UITokens.INK_MUTED)
+		l_sub.text = "Standing %+d · %s" % [standing, tr_txt]
+		UITokens.style_ui_label(l_sub, 11, Color("#4A3F35"))
 		info_vb.add_child(l_sub)
+
+		# Color-coded Diplomatic Status Pill (Allied / Neutral / Rival / Treaty Active)
+		var pill := PanelContainer.new()
+		var pill_col: Color = Color(0.16, 0.34, 0.20, 0.95) if (standing >= 35 or not treaties.is_empty()) else (Color(0.46, 0.14, 0.14, 0.95) if standing < -10 else Color(0.24, 0.22, 0.18, 0.95))
+		pill.add_theme_stylebox_override("panel", UITokens.make_button_style(pill_col, UITokens.BRASS, 1))
+		var plbl := Label.new()
+		plbl.text = ("TREATY ACTIVE" if not treaties.is_empty() else stance.to_upper())
+		UITokens.style_mono_label(plbl, 10, UITokens.IVORY)
+		pill.add_child(plbl)
+		row.add_child(pill)
 
 		if pid != "garamov_domain":
 			for tspec: Array in [["Trade Writ (500)", "trade_writ"], ["Grain Compact (600)", "grain_compact"], ["Non-Aggression (700)", "non_aggression"]]:
@@ -458,8 +517,15 @@ func _build_polities_treaties_view(vb: VBoxContainer) -> void:
 				var tb := Button.new()
 				tb.text = "Signed" if has_t else str(tspec[0])
 				tb.disabled = has_t
+				tb.custom_minimum_size = Vector2(126, 32)
 				tb.add_theme_font_size_override("font_size", 11)
-				if not has_t:
+				if has_t:
+					tb.add_theme_stylebox_override("disabled", UITokens.make_button_style(Color(0.16, 0.28, 0.18, 0.90), UITokens.BRASS_MUTED, 1))
+					tb.add_theme_color_override("font_disabled_color", Color("#D8E6D4"))
+				else:
+					tb.add_theme_stylebox_override("normal", UITokens.make_button_style(Color(0.16, 0.14, 0.12, 0.98), UITokens.BRASS, 1))
+					tb.add_theme_stylebox_override("hover", UITokens.make_crimson_button_style())
+					tb.add_theme_color_override("font_color", UITokens.IVORY)
 					tb.pressed.connect(func() -> void:
 						if CampaignState.has_method("negotiate_treaty"):
 							CampaignState.call("negotiate_treaty", pid, tkey)

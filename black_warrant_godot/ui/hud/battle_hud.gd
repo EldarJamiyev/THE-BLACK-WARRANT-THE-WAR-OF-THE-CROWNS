@@ -143,13 +143,16 @@ func _build_left_vanguard_and_minimap() -> void:
 	UITokens.style_mono_label(_lbl_order_badge, 13, UITokens.BRASS_BRIGHT)
 	vb.add_child(_lbl_order_badge)
 
-	# Live Orthogonal Tactical Minimap + N/S Compass over Greybridge Gorge
+	# Live Orthogonal Tactical Minimap locked to fixed aspect bounds (never collapses!)
 	var map_frame := PanelContainer.new()
+	map_frame.custom_minimum_size = Vector2(228, 128)
+	map_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	map_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	map_frame.add_theme_stylebox_override("panel", UITokens.make_button_style(Color(0.06, 0.08, 0.09, 0.96), UITokens.BRASS_MUTED, 1))
 	vb.add_child(map_frame)
 
 	_minimap_canvas = Control.new()
+	_minimap_canvas.custom_minimum_size = Vector2(220, 120)
 	_minimap_canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_minimap_canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_minimap_canvas.draw.connect(_draw_tactical_minimap)
@@ -159,13 +162,23 @@ func _draw_tactical_minimap() -> void:
 	if _minimap_canvas == null:
 		return
 	var sz: Vector2 = _minimap_canvas.size
+	if sz.x < 40.0 or sz.y < 40.0:
+		return
 	var mid_y: float = sz.y * 0.5
-	# River band + Greybridge Stone Arch center
-	_minimap_canvas.draw_rect(Rect2(0.0, mid_y - 12.0, sz.x, 24.0), Color(0.10, 0.22, 0.28, 0.85))
-	_minimap_canvas.draw_rect(Rect2(sz.x * 0.5 - 8.0, mid_y - 16.0, 16.0, 32.0), Color(0.56, 0.50, 0.40, 0.95))
+	# Draw actual S-curved alpine river matching Battle3D._river_center_z(wx)
+	var r_pts: PackedVector2Array = PackedVector2Array()
+	for i: int in range(25):
+		var u: float = float(i) / 24.0
+		var wx: float = lerpf(-28.0, 28.0, u)
+		var bend: float = (sin(wx * 0.042) * 3.6 + sin(wx * 0.088) * 1.25) * smoothstep(5.0, 16.0, absf(wx))
+		var py_r: float = clampf((bend / 44.0 + 0.5) * sz.y, 16.0, sz.y - 16.0)
+		r_pts.append(Vector2(u * sz.x, py_r))
+	_minimap_canvas.draw_polyline(r_pts, Color(0.11, 0.26, 0.34, 0.92), 20.0, true)
+	# Greybridge Stone Arch center
+	_minimap_canvas.draw_rect(Rect2(sz.x * 0.5 - 9.0, mid_y - 17.0, 18.0, 34.0), Color(0.58, 0.51, 0.40, 0.96))
 	# Compass N indicator
 	_minimap_canvas.draw_string(UITokens.font_display(), Vector2(sz.x * 0.5 - 4.0, 13.0), "N", HORIZONTAL_ALIGNMENT_CENTER, -1, 11, UITokens.BRASS_BRIGHT)
-	# Live unit positions mapped from world [-28..28] x [-22..22]
+	# Live unit positions mapped from fixed world [-28..28] x [-22..22]
 	for u: Dictionary in _minimap_units:
 		var wp: Vector3 = u.get("pos", Vector3.ZERO) as Vector3
 		var px: float = clampf((wp.x / 56.0 + 0.5) * sz.x, 6.0, sz.x - 6.0)

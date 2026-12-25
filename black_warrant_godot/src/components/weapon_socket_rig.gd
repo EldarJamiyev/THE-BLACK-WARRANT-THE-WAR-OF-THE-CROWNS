@@ -31,6 +31,7 @@ var back_weapon_mount: Node3D = null
 var equipped_right: WeaponData = null
 var equipped_left: WeaponData = null
 var stance_mode: StringName = &"none"
+var is_keep_sheathed: bool = false
 var _mesh_instances: Array[MeshInstance3D] = []
 var _flash_timer: float = 0.0
 var _recoil_offset: Vector3 = Vector3.ZERO
@@ -265,8 +266,41 @@ func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col:
 	cape.position = Vector3(0.0, 0.14, 0.0)
 	chest_att.add_child(cape)
 
+func set_keep_sheathed(sheathed: bool) -> void:
+	## Inside Blackthorne Keep Great Hall, Eldar keeps arms holstered/sheathed cleanly on his back/flank
+	## (eliminating drawn cross-body sword swing and horizontal tray shield indoors while keeping BoneAttachment3D <0.05m intact).
+	is_keep_sheathed = sheathed
+	if right_weapon_mount != null:
+		right_weapon_mount.visible = not sheathed
+	if left_weapon_mount != null:
+		left_weapon_mount.visible = not sheathed
+
+func get_upper_arm_angle_from_vertical_deg() -> float:
+	## QA Helper: returns average angle (degrees) of upper_arm.L/R away from world -Y (T-pose=90, A-pose=45+, relaxed<30).
+	if skeleton == null:
+		return 0.0
+	skeleton.force_update_all_bone_transforms()
+	var sum_deg: float = 0.0
+	var cnt: int = 0
+	for pair: Array in [["upper_arm.L", "lower_arm.L"], ["upper_arm.R", "lower_arm.R"]]:
+		var bi: int = skeleton.find_bone(str(pair[0]))
+		var ci: int = skeleton.find_bone(str(pair[1]))
+		if bi >= 0 and ci >= 0:
+			var p0: Vector3 = skeleton.get_bone_global_pose(bi).origin
+			var p1: Vector3 = skeleton.get_bone_global_pose(ci).origin
+			var d: Vector3 = (p1 - p0).normalized()
+			if d.length_squared() > 0.01:
+				sum_deg += rad_to_deg(acos(clampf(d.dot(Vector3.DOWN), -1.0, 1.0)))
+				cnt += 1
+	return (sum_deg / float(cnt)) if cnt > 0 else 0.0
+
 func set_stance_mode(mode: StringName) -> void:
 	stance_mode = mode
+	if mode == &"councilor_formal":
+		# Relaxed courtier GLBs already have baked Idle-loop breathing in natural lowered-arm rest pose!
+		if anim_player != null and anim_player.has_animation("Idle-loop"):
+			play_anim(ANIM_IDLE)
+			return
 	if mode != &"none" and anim_player != null:
 		anim_player.stop()
 		_apply_natural_stance(0.0)
@@ -452,7 +486,7 @@ func trigger_hit_flash() -> void:
 			mi.set_instance_shader_parameter(&"flash_amount", 1.0)
 
 func _physics_process(delta: float) -> void:
-	if stance_mode != &"none":
+	if stance_mode != &"none" and stance_mode != &"councilor_formal":
 		_stance_phase += delta
 		_apply_natural_stance(_stance_phase)
 

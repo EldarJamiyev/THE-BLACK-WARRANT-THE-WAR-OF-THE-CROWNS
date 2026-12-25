@@ -10,7 +10,10 @@ var _is_active: bool = false
 func _ready() -> void:
 	custom_minimum_size = Vector2(74, 62)
 	text = ""
-	focus_mode = Control.FOCUS_ALL
+	focus_mode = Control.FOCUS_NONE
+	mouse_exited.connect(_clear_stuck_tooltip)
+	pressed.connect(_clear_stuck_tooltip)
+	visibility_changed.connect(_clear_stuck_tooltip)
 
 	var vb := VBoxContainer.new()
 	vb.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -43,12 +46,25 @@ func _ready() -> void:
 
 	_apply_visual()
 
+var _stored_tip: String = ""
+
 func configure(icon_name: String, label_text: String, tip: String = "") -> void:
 	if _icon_rect != null:
 		_icon_rect.texture = UITokens.icon(icon_name)
 	if _lbl != null:
 		_lbl.text = label_text
-	tooltip_text = tip
+	_stored_tip = tip
+	# Only expose tooltip while mouse is actively inside button so Windows fullscreen tooltips NEVER freeze mid-screen
+	tooltip_text = ""
+	if not mouse_entered.is_connected(_on_hover_enter):
+		mouse_entered.connect(_on_hover_enter)
+
+func _on_hover_enter() -> void:
+	tooltip_text = _stored_tip
+
+func _clear_stuck_tooltip() -> void:
+	tooltip_text = ""
+	release_focus()
 
 func set_active(active_state: bool) -> void:
 	_is_active = active_state
