@@ -85,7 +85,10 @@ func populate(ch: Dictionary) -> void:
 	phb.add_child(pinfo)
 
 	var l_loc := Label.new()
+	var age_value: Variant = ch.get("age", null)
 	l_loc.text = "%s · %s" % [pol_name, seat_name]
+	if typeof(age_value) == TYPE_INT and int(age_value) > 0:
+		l_loc.text += " · AGE %d" % int(age_value)
 	l_loc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_ui_label(l_loc, 12, UITokens.BRASS)
 	pinfo.add_child(l_loc)
