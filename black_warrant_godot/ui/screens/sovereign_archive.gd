@@ -1,7 +1,7 @@
 class_name SovereignArchiveScreen
 extends HBoxContainer
 ## SovereignArchiveScreen — Scholarly 2-Column Royal Institution (The Grand Archive & Realm Almanac):
-## Full 1,031-Record Pagination, Clickable Cross-Reference Links, 13-Polity Almanac, and Chronicle Export (.md).
+## Full 1,063-Record Pagination, Clickable Cross-Reference Links, 13-Polity Almanac, and Chronicle Export (.md).
 
 signal locate_settlement_requested(settlement_id: String)
 signal open_character_requested(character_id: String)
@@ -39,7 +39,7 @@ func _build_layout() -> void:
 	add_child(col_l)
 
 	_search = LineEdit.new()
-	_search.placeholder_text = "Search 1,026 records, people, places and documents..."
+	_search.placeholder_text = "Search %d records, people, places and documents..." % Vault.story_cards.size()
 	_search.text_changed.connect(func(_q: String) -> void:
 		_page_idx = 0
 		_refresh_list()
@@ -74,7 +74,7 @@ func _build_layout() -> void:
 	_list_vb.add_theme_constant_override("separation", 5)
 	scroll.add_child(_list_vb)
 
-	# Pagination Footer (browses all 1,031 Archive records cleanly!)
+	# Pagination Footer (browses all 1,063 Archive records cleanly!)
 	var pag_hb := HBoxContainer.new()
 	pag_hb.add_theme_constant_override("separation", 6)
 	col_l.add_child(pag_hb)
