@@ -78,12 +78,12 @@ The following counts are read from the current JSON data files and artwork manif
 
 | Data source | Current records |
 |---|---:|
-| [Characters](./black_warrant_godot/data/characters.json) | 127 |
+| [Characters](./black_warrant_godot/data/characters.json) | 128 |
 | [Settlements](./black_warrant_godot/data/locations.json) | 120 |
 | [Polities](./black_warrant_godot/data/locations.json) | 13 |
 | [Routes](./black_warrant_godot/data/locations.json) | 190 |
 | [Deep Reach strata](./black_warrant_godot/data/locations.json) | 5 |
-| [Story Cards](./black_warrant_godot/data/story_cards.json) | 1,025 |
+| [Story Cards](./black_warrant_godot/data/story_cards.json) | 1,063 |
 | [Soundtrack entries](./black_warrant_godot/data/songs.json) | 40 |
 | [Original artwork records](./assets/art/manifest.json) | 240 |
 | [Derived WebP artwork variants](./assets/art/manifest.json) | 77 |

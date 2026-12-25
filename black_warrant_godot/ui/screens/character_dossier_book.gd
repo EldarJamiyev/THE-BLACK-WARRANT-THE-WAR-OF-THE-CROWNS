@@ -4,8 +4,9 @@ extends HBoxContainer
 ## Left Page: Dark-Oak Portrait Plaque, Crimson Ribbon "I. Biography & Personality", Sworn Companions / Canonical Standing, Footer CTAs.
 ## Right Page: Live Trust & Loyalty Standing, Crimson Ribbon "II. Secrets & Intelligence (Epistemic Separation)", Chronicle & Story-Card Mentions, Historical Milestones.
 
-signal back_to_court_requested()
+signal back_requested()
 signal locate_on_atlas_requested(settlement_id: String)
+signal open_character_requested(character_id: String)
 
 func populate(ch: Dictionary) -> void:
 	for c: Node in get_children():
@@ -29,7 +30,7 @@ func populate(ch: Dictionary) -> void:
 		loc_id = "blackthorne_keep"
 	var seat_dict: Dictionary = Vault.settlements_by_id.get(loc_id, {}) as Dictionary
 	var seat_name: String = str(seat_dict.get("name", loc_id.replace("_", " ").capitalize()))
-	var matching_cards: Array = Vault.search_story_cards(cname, 3)
+	var matching_cards: Array = _find_character_archive_cards(ch)
 
 	# =========================================================================
 	# LEFT ILLUMINATED VELLUM PAGE
@@ -84,7 +85,10 @@ func populate(ch: Dictionary) -> void:
 	phb.add_child(pinfo)
 
 	var l_loc := Label.new()
+	var age_value: Variant = ch.get("age", null)
 	l_loc.text = "%s · %s" % [pol_name, seat_name]
+	if typeof(age_value) == TYPE_INT and int(age_value) > 0:
+		l_loc.text += " · AGE %d" % int(age_value)
 	l_loc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_ui_label(l_loc, 12, UITokens.BRASS)
 	pinfo.add_child(l_loc)
@@ -121,12 +125,39 @@ func populate(ch: Dictionary) -> void:
 
 	var bio := Label.new()
 	bio.autowrap_mode = TextServer.AUTOWRAP_WORD
-	if is_eldar:
-		bio.text = "Eldar Garamov is the stern, unyielding sovereign of Blackthorne Keep and Grand Duke of the Garamov Domain (100/100 peak-human across Honour, Command, Martial, Diplomacy, and Resolve). Born to the cold northern marches, he restored Blackthorne at twenty, founded the Black Banner at twenty-one, and won formal compact recognition at twenty-five; Day 1 opens at age thirty-two."
-	else:
-		bio.text = _compose_canonical_biography(ch, cname, ctitle, role_label, pol_name, seat_name, matching_cards)
+	bio.text = _compose_canonical_biography(ch, cname, ctitle, role_label, pol_name, seat_name)
 	UITokens.style_serif_label(bio, 14, UITokens.INK_DARK)
 	lv.add_child(bio)
+
+	var full_bio: String = str(ch.get("biography", "")).strip_edges()
+	if not full_bio.is_empty() and full_bio != bio.text:
+		var full_panel := PanelContainer.new()
+		full_panel.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+		var full_vb := VBoxContainer.new()
+		full_vb.add_theme_constant_override("separation", 6)
+		full_panel.add_child(full_vb)
+		var full_btn := Button.new()
+		full_btn.text = "Read the complete biographical record"
+		full_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		full_btn.add_theme_font_size_override("font_size", 12)
+		full_vb.add_child(full_btn)
+		var full_lbl := Label.new()
+		full_lbl.text = full_bio
+		full_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		full_lbl.visible = false
+		UITokens.style_serif_label(full_lbl, 13, UITokens.INK_DARK)
+		full_vb.add_child(full_lbl)
+		full_btn.pressed.connect(func() -> void:
+			full_lbl.visible = not full_lbl.visible
+			full_btn.text = "Hide complete biographical record" if full_lbl.visible else "Read the complete biographical record"
+		)
+		lv.add_child(full_panel)
+	elif str(ch.get("biographyStatus", "")) == "identity-and-office-only":
+		var note := Label.new()
+		note.text = "Longer verified life-history material is not yet indexed in this gameplay dossier. No unverified biography has been substituted."
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(note, 12, UITokens.INK_MUTED, true)
+		lv.add_child(note)
 
 	# Canonical Quote Plaque (when present on character record)
 	var quote_txt: String = str(ch.get("quote", "")).strip_edges()
@@ -157,6 +188,17 @@ func populate(ch: Dictionary) -> void:
 		if not tr_str.is_empty():
 			tag_flow.add_child(_make_vellum_tag(tr_str.to_upper()))
 
+	# Office and expertise are displayed separately from personality claims.
+	var specialisms: Array = ch.get("specialisms", []) as Array
+	if not specialisms.is_empty():
+		lv.add_child(_make_crimson_ribbon("Office & Specialisms"))
+		var spec_flow := HFlowContainer.new()
+		spec_flow.add_theme_constant_override("h_separation", 6)
+		spec_flow.add_theme_constant_override("v_separation", 6)
+		lv.add_child(spec_flow)
+		for item: Variant in specialisms:
+			spec_flow.add_child(_make_vellum_tag(str(item).to_upper()))
+
 	# Sworn Companions / Canonical House Standing Strip
 	var comp_hdr := Label.new()
 	comp_hdr.text = "Sworn War-Mount & Hound Companion" if is_eldar else "Sworn Seat & Recorded Standing"
@@ -178,7 +220,8 @@ func populate(ch: Dictionary) -> void:
 			seat_sum = _truncate_clean(seat_sum, 145)
 		var stats_line: String = _summarize_top_stats(ch)
 		comp_hb.add_child(_make_companion_card(seat_name, pol_name, seat_sum, ""))
-		comp_hb.add_child(_make_companion_card(role_label, "Canonical Profile", stats_line, ""))
+		var profile_caption: String = "Peak-Human Canon" if is_eldar else "Provisional Role Profile · Editorial Estimate"
+		comp_hb.add_child(_make_companion_card(role_label, profile_caption, stats_line, ""))
 
 	# Left Page Footer Bar (Pinned cleanly below scroll area)
 	var footer_hb := HBoxContainer.new()
@@ -186,10 +229,10 @@ func populate(ch: Dictionary) -> void:
 	left_root.add_child(footer_hb)
 
 	var b_back := Button.new()
-	b_back.text = "Return to Royal Court"
+	b_back.text = "Return to Previous Record"
 	b_back.custom_minimum_size = Vector2(180, 36)
 	b_back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b_back.pressed.connect(func() -> void: back_to_court_requested.emit())
+	b_back.pressed.connect(func() -> void: back_requested.emit())
 	footer_hb.add_child(b_back)
 
 	var b_locate := Button.new()
@@ -294,7 +337,7 @@ func populate(ch: Dictionary) -> void:
 	ev.add_child(_make_epistemic_row("CHARACTER BELIEFS", beliefs_txt))
 	ev.add_child(_make_epistemic_row("UNCONFIRMED RUMORS", rumors_txt))
 
-	# Chronicle & Story-Card Mentions (from 1,025 Story Cards + Live Campaign Chronicle)
+	# Chronicle & Story-Card Mentions (from 1,063 Archive records + Live Campaign Chronicle)
 	var men_hdr := Label.new()
 	men_hdr.text = "Chronicle & Story-Card Mentions"
 	UITokens.style_display_label(men_hdr, 14, UITokens.INK_DARK)
@@ -324,6 +367,39 @@ func populate(ch: Dictionary) -> void:
 			var card: Dictionary = card_v as Dictionary
 			rv.add_child(_make_story_mention_card(card))
 
+	# Relationships are navigable and always point to registered character IDs.
+	var relationships: Array = ch.get("relationships", []) as Array
+	if not relationships.is_empty():
+		var rel_hdr := Label.new()
+		rel_hdr.text = "Relationships & Institutional Connections"
+		UITokens.style_display_label(rel_hdr, 14, UITokens.INK_DARK)
+		rv.add_child(rel_hdr)
+		for relation_v: Variant in relationships:
+			if typeof(relation_v) != TYPE_DICTIONARY:
+				continue
+			var relation: Dictionary = relation_v as Dictionary
+			var target_id: String = str(relation.get("targetId", ""))
+			var target_id_cap: String = target_id
+			var target: Dictionary = Vault.characters_by_id.get(target_id, {}) as Dictionary
+			var rel_row := PanelContainer.new()
+			rel_row.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+			var rel_hb := HBoxContainer.new()
+			rel_hb.add_theme_constant_override("separation", 8)
+			rel_row.add_child(rel_hb)
+			var rel_text := Label.new()
+			rel_text.text = "%s — %s" % [str(target.get("name", target_id.replace("_", " ").capitalize())), str(relation.get("description", "Recorded connection"))]
+			rel_text.autowrap_mode = TextServer.AUTOWRAP_WORD
+			rel_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			UITokens.style_serif_label(rel_text, 12, UITokens.INK_DARK)
+			rel_hb.add_child(rel_text)
+			if not target.is_empty():
+				var rel_btn := Button.new()
+				rel_btn.text = "Open"
+				rel_btn.custom_minimum_size = Vector2(62, 28)
+				rel_btn.pressed.connect(func() -> void: open_character_requested.emit(target_id_cap))
+				rel_hb.add_child(rel_btn)
+			rv.add_child(rel_row)
+
 	# Traumas, Scars & Historical Milestones
 	var sc_hdr := Label.new()
 	sc_hdr.text = "Historical Milestones & Scars"
@@ -331,6 +407,12 @@ func populate(ch: Dictionary) -> void:
 	rv.add_child(sc_hdr)
 
 	var milestones: Array = _build_milestones(ch, is_eldar, cname, ctitle, role_label, pol_name, seat_name)
+	if milestones.is_empty():
+		var no_milestones := Label.new()
+		no_milestones.text = "No separately verified life-history milestones are currently indexed for this character. Consult the linked archive references for the records that are available."
+		no_milestones.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(no_milestones, 12, UITokens.INK_MUTED, true)
+		rv.add_child(no_milestones)
 	for m: Variant in milestones:
 		var a: Array = m as Array
 		var mcard := PanelContainer.new()
@@ -382,20 +464,12 @@ func _trust_tier_label(val: int, is_eldar: bool) -> String:
 	return "Wary"
 
 func _resolve_epistemic_data(ch: Dictionary, cid: String, is_eldar: bool, pol_name: String, seat_name: String) -> Dictionary:
-	var fallback_facts: String = ""
-	var fallback_beliefs: String = "No unverified subjective convictions logged."
-	var fallback_rumors: String = "No active unconfirmed rumors recorded on Day 1 Dawn Watch."
-	if is_eldar:
-		fallback_facts = "Campaign Day 1 Dawn Watch at Blackthorne Keep: the 565 km closed frontier holds (121 pillars, 387 cairns, 31 watch stations); 200 active Black Banner central cadre stand at arms; no courier from Valedorn has reached Frostgate."
-		fallback_beliefs = "Lawful High Throne recognition requires four of seven Electors and audited winter grain across Greybridge and Frostgate."
-	elif str(ch.get("polityId", "")) == "garamov_domain":
-		fallback_facts = "Sworn under the Garamov Compact at %s (%s). On Campaign Day 1 Dawn Watch, the 565 km frontier remains lawfully closed and Blackthorne granaries stand audited." % [seat_name, pol_name]
-		fallback_beliefs = "Recognizes Grand Duke Eldar Garamov's sole authority over the Domain and the Black Banner."
-	else:
-		fallback_facts = "Stationed at %s within %s on Campaign Day 1 · Late Autumn. King Aldric III is dead; the High Throne of Valedorn awaits lawful recognition by four of seven Electors." % [seat_name, pol_name]
-		fallback_beliefs = "Measures House Garamov's closed northern frontier and winter supply discipline from afar."
+	var fallback_facts: String = "No individually attributed facts are recorded in this character's intelligence ledger."
+	var fallback_beliefs: String = "No personal belief is individually attributed to this character in the current record."
+	var fallback_rumors: String = "No unconfirmed rumor is individually attributed to this character in the current record."
 
-	if CampaignState.has_method("get_character_epistemic"):
+	# Do not substitute generic world knowledge for a character-specific knowledge record.
+	if CampaignState.has_method("get_character_epistemic") and CampaignState.epistemic_ledger.has(cid):
 		var raw_epi: Variant = CampaignState.call("get_character_epistemic", cid)
 		if typeof(raw_epi) == TYPE_DICTIONARY:
 			var epi_d: Dictionary = raw_epi as Dictionary
@@ -426,34 +500,26 @@ func _join_epistemic_field(val: Variant) -> String:
 		return " · ".join(parts)
 	return ""
 
-func _compose_canonical_biography(ch: Dictionary, cname: String, ctitle: String, role_label: String, pol_name: String, seat_name: String, matching_cards: Array) -> String:
+func _find_character_archive_cards(ch: Dictionary) -> Array:
+	var ids: Array = ch.get("archiveRecordIds", []) as Array
+	var primary_id: Variant = ch.get("primaryArchiveRecordId", null)
+	var found: Array = []
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		var card_id: Variant = card.get("id", null)
+		if (primary_id != null and card_id == primary_id) or ids.has(card_id):
+			found.append(card)
+	return found
+
+func _compose_canonical_biography(ch: Dictionary, cname: String, ctitle: String, role_label: String, pol_name: String, seat_name: String) -> String:
 	var direct_summary: String = str(ch.get("summary", "")).strip_edges()
 	if not direct_summary.is_empty():
 		return direct_summary
 	var direct_bio: String = str(ch.get("bio", "")).strip_edges()
 	if not direct_bio.is_empty():
-		return direct_bio
-
-	# Pull clean canonical excerpt from the best matching Story Card if available
-	var best_card: Dictionary = {}
-	var cname_low: String = cname.to_lower()
-	for cv: Variant in matching_cards:
-		var card: Dictionary = cv as Dictionary
-		var t_low: String = str(card.get("title", "")).to_lower()
-		var ctype: String = str(card.get("type", "")).to_lower()
-		if t_low.contains(cname_low) or ctype.contains("character"):
-			best_card = card
-			break
-	if best_card.is_empty() and not matching_cards.is_empty():
-		best_card = matching_cards[0] as Dictionary
-
-	if not best_card.is_empty():
-		var cleaned: String = _strip_canon_tags(str(best_card.get("entry", "")))
-		if not cleaned.is_empty():
-			return _truncate_clean(cleaned, 300)
-
+		return _truncate_clean(direct_bio, 245)
 	var presence: String = "Present at Blackthorne Keep on Campaign Day 1 Dawn Watch." if bool(ch.get("atBlackthorneDay1", false)) else "Recorded at %s under %s on Campaign Day 1 Dawn Watch." % [seat_name, pol_name]
-	return "%s serves as %s (%s) within %s. %s" % [cname, ctitle, role_label, pol_name, presence]
+	return "%s is recorded as %s within %s. %s No longer verified biography is displayed in place of missing history." % [cname, ctitle, pol_name, presence]
 
 func _strip_canon_tags(raw: String) -> String:
 	var txt: String = raw.strip_edges()
@@ -478,14 +544,12 @@ func _truncate_clean(txt: String, max_len: int) -> String:
 	return slice + "..."
 
 func _summarize_top_stats(ch: Dictionary) -> String:
-	var st_raw: Variant = ch.get("stats", {})
+	var st_raw: Variant = ch.get("dossierStats", ch.get("stats", {}))
 	var st: Dictionary = st_raw as Dictionary if typeof(st_raw) == TYPE_DICTIONARY else {}
-	return "Honour %d · Command %d · Martial %d · Diplomacy %d · Resolve %d" % [
-		int(st.get("honour", 65)),
-		int(st.get("command", 65)),
-		int(st.get("martial", 65)),
-		int(st.get("diplomacy", 65)),
-		int(st.get("resolve", 65))
+	return "Honour %d · Command %d · Martial %d · Diplomacy %d · Intrigue %d · Stewardship %d · Resolve %d" % [
+		int(st.get("honour", 65)), int(st.get("command", 65)), int(st.get("martial", 65)),
+		int(st.get("diplomacy", 65)), int(st.get("intrigue", 65)),
+		int(st.get("stewardship", 65)), int(st.get("resolve", 65))
 	]
 
 func _find_chronicle_mentions(cname: String) -> Array:
@@ -504,16 +568,36 @@ func _find_chronicle_mentions(cname: String) -> Array:
 func _build_milestones(ch: Dictionary, is_eldar: bool, cname: String, ctitle: String, role_label: String, pol_name: String, seat_name: String) -> Array:
 	if is_eldar:
 		return [
-			["I", "Frostgate Betrayal (Age 15)", "Truce-flag execution of Roderan at Frostgate Outer Hall; forged iron resolve."],
-			["II", "Restoration of Blackthorne (Age 20)", "Rebuilt ancestral citadel from Graveglass Quarry stone and Slate Widow roofing."],
-			["III", "Founding of the Black Banner (Age 21)", "Swore 1,000 disciplined northern soldiers (200 central cadre on active watch)."]
+			["I", "Frostgate Betrayal (Age 15)", "Truce-flag execution of Roderan at Frostgate Outer Hall; the event is part of Eldar's established history."],
+			["II", "Restoration of Blackthorne (Age 20)", "Eldar restored the ancestral citadel and established the base of House Garamov's renewed authority."],
+			["III", "Founding of the Black Banner (Age 21)", "Eldar founded the sworn military brotherhood; 200 central cadre are active at Campaign Day 1."],
+			["IV", "Second Garamov Compact (Age 25)", "Formal compact recognition established Eldar's restored sovereign office."],
+			["V", "Marriage to Aliya (Age 31)", "Aliya became Grand Duchess by marriage while retaining her name and independent judgement."]
 		]
-	var day1_note: String = "Attending Grand Duke Eldar Garamov at Blackthorne Keep on Campaign Day 1 Dawn Watch." if bool(ch.get("atBlackthorneDay1", false)) else "Holding station at %s (%s) as the Valedorn interregnum opens." % [seat_name, pol_name]
-	return [
-		["I", "Recorded Office", "%s holds commission as %s (%s)." % [cname, ctitle, role_label]],
-		["II", "Polity & Seat", "Bound to %s with primary seat at %s under the Great Survey Archive." % [pol_name, seat_name]],
-		["III", "Day 1 Dawn Watch", day1_note]
-	]
+	var out: Array = []
+	var raw: Variant = ch.get("milestones", [])
+	if typeof(raw) != TYPE_ARRAY:
+		return out
+	var index: int = 0
+	for milestone_v: Variant in raw:
+		if typeof(milestone_v) == TYPE_DICTIONARY:
+			var m: Dictionary = milestone_v as Dictionary
+			index += 1
+			out.append([_roman_numeral(index), str(m.get("period", "Recorded")), "%s — %s" % [str(m.get("title", "Milestone")), str(m.get("detail", ""))]])
+		elif typeof(milestone_v) == TYPE_ARRAY:
+			out.append(milestone_v)
+	return out
+
+func _roman_numeral(value: int) -> String:
+	var numerals: Array = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]]
+	var remaining: int = value
+	var result: String = ""
+	for pair_v: Variant in numerals:
+		var pair: Array = pair_v as Array
+		while remaining >= int(pair[0]):
+			result += str(pair[1])
+			remaining -= int(pair[0])
+	return result
 
 func _make_story_mention_card(card: Dictionary) -> PanelContainer:
 	var p := PanelContainer.new()

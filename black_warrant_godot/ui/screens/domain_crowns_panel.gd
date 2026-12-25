@@ -1,5 +1,7 @@
 class_name DomainCrownsPanel
 extends VBoxContainer
+
+signal open_character_requested(character_id: String)
 ## DomainCrownsPanel — Crafted Royal Ledger matching domain.jpeg + Full 13-Polity Diplomacy Hall:
 ## Domain: 4 Dark-Slate Metric Cards, Aged Vellum 5-Stratum Deep Reach with Roman Medallions (I-V),
 ## Sepia Cutaway, 31 Watch Stations & Blackthorne Academy (Master Edran Thalen), Grain Convoy Footer.
@@ -12,6 +14,9 @@ var _elector_row_buttons: Dictionary = {}
 var _elector_detail_title: Label = null
 var _elector_detail_mods: Label = null
 var _elector_detail_preview: Label = null
+var _elector_detail_profile: Label = null
+var _elector_profile_button: Button = null
+var _elector_profile_character_id: String = ""
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -362,7 +367,7 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 
 	# Live-Updating Elector Dossier Pane (updates in-place whenever any Elector row is clicked!)
 	var detail := PanelContainer.new()
-	detail.custom_minimum_size = Vector2(0, 118)
+	detail.custom_minimum_size = Vector2(0, 162)
 	detail.size_flags_vertical = Control.SIZE_SHRINK_END
 	detail.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	vb.add_child(detail)
@@ -395,8 +400,19 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 
 	_elector_detail_preview = Label.new()
 	_elector_detail_preview.autowrap_mode = TextServer.AUTOWRAP_WORD
-	UITokens.style_serif_label(_elector_detail_preview, 13, Color("#D8C7A6"), true)
+	UITokens.style_serif_label(_elector_detail_preview, 12, Color("#D8C7A6"), true)
 	dvb.add_child(_elector_detail_preview)
+
+	_elector_detail_profile = Label.new()
+	_elector_detail_profile.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(_elector_detail_profile, 12, Color("#E8DFCE"))
+	dvb.add_child(_elector_detail_profile)
+
+	_elector_profile_button = Button.new()
+	_elector_profile_button.text = "Open full character dossier"
+	_elector_profile_button.custom_minimum_size = Vector2(0, 28)
+	_elector_profile_button.pressed.connect(_open_selected_elector_profile)
+	dvb.add_child(_elector_profile_button)
 
 	select_elector(_selected_elector_id)
 
@@ -429,15 +445,41 @@ func select_elector(eid: String) -> void:
 	if _elector_detail_title != null:
 		_elector_detail_title.text = "ELECTOR DOSSIER · %s (%d/100)" % [sname.to_upper(), sstand]
 	if _elector_detail_mods != null:
-		_elector_detail_mods.text = "Opinion Modifiers:  +15 Eldar Garamov Oath-Keeper  ·  +10 Frontier Order (31 Watch Stations)  ·  %s" % [
-			"+25 Sworn Succession Writ" if spledged else "-10 Closed Northern Frontier Tariff  ·  -8 Imperial Succession Uncertainty"
-		]
+		var recorded_positions: Dictionary = {
+			"garamov_domain":"House Garamov holds the Domain's sovereign seat and one recorded Elector pledge.",
+			"valedorn":"Queen Isolde is the incumbent claimant; the High Throne remains contested after King Aldric III's death.",
+			"garam":"King Rovan III rules from Rimegard and holds an Elector voice. His recorded concern is keeping winter trade passages open for Garam's furs and timber.",
+			"veyrmark":"Veyrmark is an autonomous principality with its own seat at Silvercross and an Elector's role under the old compact.",
+			"lumenhold":"Arch-Prelate Solon Vane represents Lumenhold's religious authority. A separate personal voting condition is not established in this dossier.",
+			"marcher":"Voivode Dragomir governs the flood-prone River Marches, where crossings and contested routes affect regional security.",
+			"goldmere":"Countess Elsbeth holds an Elector seat and oversees critical winter river-grain barges."
+		}
+		_elector_detail_mods.text = "RECORDED POSITION & INTERESTS\n%s\n\nThe displayed standing is the live campaign value. Where a personal condition is not documented, none is inferred." % str(recorded_positions.get(eid, "No separate public position is indexed for this Elector."))
 	if _elector_detail_preview != null:
 		var next_stand: int = mini(100, sstand + 14)
 		_elector_detail_preview.text = "Diplomatic Envoy Preview (800 SM): Raises standing to %d/100%s" % [
 			next_stand,
 			" — SEALS ELECTOR PLEDGE (75+ threshold reached!)" if (not spledged and next_stand >= 75) else (" — Pledge already sealed." if spledged else " (requires 75/100 for formal High Throne pledge).")
 		]
+	var character_ids: Dictionary = {
+		"garamov_domain":"eldar_garamov",
+		"valedorn":"isolde_valemont",
+		"garam":"rovan_iii",
+		"veyrmark":"othmar_veyrmark",
+		"lumenhold":"arch_prelate_solon",
+		"marcher":"dragomir_vukovic",
+		"goldmere":"elsbeth_goldmere"
+	}
+	_elector_profile_character_id = str(character_ids.get(eid, ""))
+	var person: Dictionary = Vault.characters_by_id.get(_elector_profile_character_id, {}) as Dictionary
+	if _elector_detail_profile != null:
+		_elector_detail_profile.text = str(person.get("summary", "No linked character biography is indexed for this Elector.")) if not person.is_empty() else "No linked character profile is indexed for this Elector."
+	if _elector_profile_button != null:
+		_elector_profile_button.visible = not person.is_empty()
+
+func _open_selected_elector_profile() -> void:
+	if not _elector_profile_character_id.is_empty():
+		open_character_requested.emit(_elector_profile_character_id)
 
 func get_active_elector_dossier_title() -> String:
 	return _elector_detail_title.text if _elector_detail_title != null else ""

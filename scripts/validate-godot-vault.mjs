@@ -33,10 +33,10 @@ const polities = Array.isArray(locsDoc.polities) ? locsDoc.polities : [];
 const cards = Array.isArray(cardsDoc.cards) ? cardsDoc.cards : [];
 const tracks = Array.isArray(songsDoc.songs) ? songsDoc.songs : (Array.isArray(songsDoc.tracks) ? songsDoc.tracks : []);
 
-if (chars.length < 127) fail(`Expected >= 127 characters, found ${chars.length}`);
+if (chars.length < 128) fail(`Expected >= 128 characters, found ${chars.length}`);
 if (settlements.length < 120) fail(`Expected >= 120 settlements, found ${settlements.length}`);
 if (polities.length < 13) fail(`Expected >= 13 polities, found ${polities.length}`);
-if (cards.length < 1025) fail(`Expected >= 1025 Story Cards, found ${cards.length}`);
+if (cards.length < 1063) fail(`Expected >= 1063 Story Cards, found ${cards.length}`);
 if (tracks.length < 40) fail(`Expected >= 40 MP3 tracks, found ${tracks.length}`);
 
 // Verify Eldar Garamov 100/100 Peak-Human Canon

@@ -107,7 +107,7 @@ func _build_ui() -> void:
 	vb.add_child(_btn_continue)
 
 	var b_arch := Button.new()
-	b_arch.text = "The Grand Archive (1,025 Cards · 127 Persons)"
+	b_arch.text = "The Grand Archive (%d Records · %d Persons)" % [Vault.story_cards.size(), Vault.characters.size()]
 	b_arch.custom_minimum_size = Vector2(360, 44)
 	b_arch.pressed.connect(func() -> void: open_archive_requested.emit())
 	vb.add_child(b_arch)

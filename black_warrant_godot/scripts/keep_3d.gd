@@ -720,9 +720,10 @@ func _build_archive_lectern(_oak_mat: Material, _brass_mat: Material) -> void:
 	add_child(lc_body)
 	_add_contact_shadow(lp, Vector2(1.30, 1.18), 0.52)
 
-	var lect_interact := _make_interact_prop("ArchiveLecternInteract", lp + Vector3(0.0, 1.0, 0.0), Vector3(1.8, 2.0, 1.8), "Consult Great Survey Archive (1,025 Cards)", func(_p: Node) -> void:
+	var lect_interact := _make_interact_prop("ArchiveLecternInteract", lp + Vector3(0.0, 1.0, 0.0), Vector3(1.8, 2.0, 1.8), "Consult Great Survey Archive (%d Records)" % Vault.story_cards.size(), func(_p: Node) -> void:
 		Events.keep_mode_requested.emit(false)
 		CampaignState.add_chronicle("Eldar consulted the Great Survey Archive lectern inside Blackthorne Keep.")
+		Events.archive_requested.emit()
 	)
 	add_child(lect_interact)
 
