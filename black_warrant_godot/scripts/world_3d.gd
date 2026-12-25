@@ -16,6 +16,7 @@ var polity_img: Image
 var river_img: Image
 var terrain_mat: ShaderMaterial
 var ocean_mat: ShaderMaterial
+var _road_mat: ShaderMaterial
 
 var camera_rig: Node3D
 var camera: Camera3D
@@ -57,6 +58,7 @@ func _ready() -> void:
 	_build_selection_ring()
 	_build_march_path_mesh()
 	_build_roads_3d()
+	_build_alpine_waterfalls()
 	_build_instanced_forests()
 	_build_soaring_ravens()
 	_build_alpine_valley_mist()
@@ -133,11 +135,49 @@ func _load_world_maps() -> void:
 func sample_height_at_uv(u: float, v: float) -> float:
 	if height_img == null:
 		return 0.0
-	var px := clampi(int(u * float(height_img.get_width() - 1)), 0, height_img.get_width() - 1)
-	var py := clampi(int(v * float(height_img.get_height() - 1)), 0, height_img.get_height() - 1)
-	var c := height_img.get_pixel(px, py)
-	var h := (c.r * 255.0 * 256.0 + c.g * 255.0) / 65535.0
-	return (h - 0.25) * HEIGHT_SCALE
+	var w: int = height_img.get_width()
+	var h_img: int = height_img.get_height()
+	var fx: float = clampf(u, 0.0, 1.0) * float(w - 1)
+	var fy: float = clampf(v, 0.0, 1.0) * float(h_img - 1)
+	var x0: int = clampi(int(floor(fx)), 0, w - 1)
+	var y0: int = clampi(int(floor(fy)), 0, h_img - 1)
+	var x1: int = mini(x0 + 1, w - 1)
+	var y1: int = mini(y0 + 1, h_img - 1)
+	var tx: float = fx - float(x0)
+	var ty: float = fy - float(y0)
+	var c00: Color = height_img.get_pixel(x0, y0)
+	var c10: Color = height_img.get_pixel(x1, y0)
+	var c01: Color = height_img.get_pixel(x0, y1)
+	var c11: Color = height_img.get_pixel(x1, y1)
+	var h00: float = (c00.r * 255.0 * 256.0 + c00.g * 255.0) / 65535.0
+	var h10: float = (c10.r * 255.0 * 256.0 + c10.g * 255.0) / 65535.0
+	var h01: float = (c01.r * 255.0 * 256.0 + c01.g * 255.0) / 65535.0
+	var h11: float = (c11.r * 255.0 * 256.0 + c11.g * 255.0) / 65535.0
+	var h_val: float = lerpf(lerpf(h00, h10, tx), lerpf(h01, h11, tx), ty)
+	return (h_val - 0.25) * HEIGHT_SCALE
+
+func _sample_river_at_uv(u: float, v: float) -> float:
+	if river_img == null:
+		return 0.0
+	var px: int = clampi(int(clampf(u, 0.0, 1.0) * float(river_img.get_width() - 1)), 0, river_img.get_width() - 1)
+	var py: int = clampi(int(clampf(v, 0.0, 1.0) * float(river_img.get_height() - 1)), 0, river_img.get_height() - 1)
+	return river_img.get_pixel(px, py).r
+
+func _sample_surface_y(u: float, v: float) -> float:
+	var h_raw: float = sample_height_at_uv(u, v)
+	var r_carve: float = _sample_river_at_uv(u, v) * 0.032 * HEIGHT_SCALE
+	return h_raw - r_carve
+
+func _sample_footprint_min_y(u: float, v: float, world_radius: float) -> float:
+	var min_y: float = _sample_surface_y(u, v)
+	var du: float = world_radius / WORLD_W
+	var dv: float = world_radius / WORLD_H
+	for i: int in range(8):
+		var ang: float = float(i) * TAU / 8.0
+		var su: float = clampf(u + cos(ang) * du, 0.0, 1.0)
+		var sv: float = clampf(v + sin(ang) * dv, 0.0, 1.0)
+		min_y = minf(min_y, _sample_surface_y(su, sv))
+	return min_y
 
 func uv_to_world(u: float, v: float) -> Vector3:
 	var wx := (u - 0.5) * WORLD_W
@@ -265,25 +305,27 @@ func _instantiate_glb_normalized(mid: String, target_footprint: float, sink_y: f
 		n3.position = Vector3(-center.x * sc, -aabb.position.y * sc - sink_y, -center.z * sc)
 	return wrapper
 
-func _make_crag_foundation(top_rad: float, bot_rad: float, height: float) -> MeshInstance3D:
+func _make_crag_foundation(top_rad: float, bot_rad: float, depth: float, overlap_top: float = 0.18) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
+	var total_h: float = maxf(2.2, depth) + overlap_top
 	var cm := CylinderMesh.new()
 	cm.top_radius = top_rad
 	cm.bottom_radius = bot_rad
-	cm.height = height
+	cm.height = total_h
 	cm.radial_segments = 11
 	mi.mesh = cm
 	var rock_mat := StandardMaterial3D.new()
 	rock_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
-	rock_mat.albedo_color = Color(0.34, 0.37, 0.42)
+	rock_mat.albedo_color = Color(0.32, 0.35, 0.40)
 	rock_mat.uv1_triplanar = true
 	rock_mat.uv1_scale = Vector3(0.45, 0.45, 0.45)
 	rock_mat.roughness = 0.94
 	mi.material_override = rock_mat
-	mi.position.y = -height * 0.5 - 0.16
+	# Top embeds cleanly into the structure base (+overlap_top); skirt plunges >=2.2m into steep slopes
+	mi.position.y = overlap_top - total_h * 0.5
 	return mi
 
-func _make_stylized_keep(pol_color: Color, is_capital: bool) -> Node3D:
+func _make_stylized_keep(pol_color: Color, is_capital: bool, slope_drop: float = 0.0) -> Node3D:
 	var root := Node3D.new()
 	var stone_mat := StandardMaterial3D.new()
 	stone_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
@@ -299,13 +341,26 @@ func _make_stylized_keep(pol_color: Color, is_capital: bool) -> Node3D:
 	var window_mat := StandardMaterial3D.new()
 	window_mat.albedo_color = Color(1.0, 0.72, 0.34)
 	window_mat.emission_enabled = true
-	window_mat.emission = Color(1.0, 0.62, 0.22) * 2.2
+	window_mat.emission = Color(1.0, 0.62, 0.22) * 1.45
 
-	var h_main := 1.48 if is_capital else 0.76
-	var w_main := 1.15 if is_capital else 0.58
+	var h_main: float = 1.48 if is_capital else 0.76
+	var w_main: float = 1.15 if is_capital else 0.58
 
-	# Deep basalt plinth extending into steep terrain so keeps never float
-	root.add_child(_make_crag_foundation(w_main * 1.15, w_main * 1.65, 1.8 if is_capital else 1.2))
+	# Upright dressed-stone retaining plinth + deep vertical-tapered basalt pier plunging cleanly into steep cliffs
+	var skirt_depth: float = maxf(4.6 if is_capital else 4.4, slope_drop + 3.6)
+	var plinth_h: float = clampf(slope_drop * 0.60 + 0.65, 0.65, 1.65)
+	var plinth := MeshInstance3D.new()
+	var plm := CylinderMesh.new()
+	plm.top_radius = w_main * 1.12
+	plm.bottom_radius = w_main * 1.18
+	plm.height = plinth_h + 0.18
+	plm.radial_segments = 8
+	plinth.mesh = plm
+	plinth.material_override = stone_mat
+	plinth.position.y = 0.18 - (plinth_h + 0.18) * 0.5
+	root.add_child(plinth)
+
+	root.add_child(_make_crag_foundation(w_main * 1.16, w_main * 1.24, skirt_depth, 0.14))
 
 	# Stone curtain pedestal + central donjon + pitched slate roof
 	var base := MeshInstance3D.new()
@@ -443,19 +498,25 @@ func _build_settlements_3d() -> void:
 		var node := Node3D.new()
 		node.name = "Seat_" + sid
 		node.position = pos
+		node.rotation = Vector3.ZERO
 		holder.add_child(node)
 
-		var is_cap := bool(s.get("isCapital", false))
-		var pol_col := Vault.get_polity_color(str(s.get("polityId", "")))
+		var is_cap: bool = bool(s.get("isCapital", false))
+		var pol_col: Color = Vault.get_polity_color(str(s.get("polityId", "")))
+		var foot_rad: float = 3.2 if sid == "blackthorne_keep" else (1.5 if is_cap else 0.95)
+		var min_slope_y: float = _sample_footprint_min_y(u, v, foot_rad)
+		var slope_drop: float = maxf(0.0, pos.y - min_slope_y)
 		var custom_glb: Node3D = null
 
 		if sid == "blackthorne_keep":
 			# Sculpted tiered granite crag + masonry buttress foundation embedding Blackthorne Keep cleanly into the cliffside
-			node.add_child(_make_crag_foundation(2.45, 3.85, 4.4))
+			var bk_depth: float = maxf(5.4, slope_drop + 3.0)
+			node.add_child(_make_crag_foundation(2.55, 4.10, bk_depth, 0.22))
 			for bx_ang: int in range(6):
 				var ang: float = float(bx_ang) * TAU / 6.0
-				var buttress := _make_crag_foundation(0.55, 1.05, 3.8)
-				buttress.position = Vector3(cos(ang) * 2.15, -2.0, sin(ang) * 2.15)
+				var buttress: MeshInstance3D = _make_crag_foundation(0.58, 1.15, bk_depth, 0.14)
+				buttress.position.x = cos(ang) * 2.15
+				buttress.position.z = sin(ang) * 2.15
 				node.add_child(buttress)
 			custom_glb = _instantiate_glb_normalized("blackthorne-keep", 6.2, 0.34)
 			var brazier := _instantiate_glb_normalized("watch-brazier-heather", 0.42, 0.05)
@@ -465,90 +526,318 @@ func _build_settlements_3d() -> void:
 			node.add_child(_make_woodsmoke_plume(Vector3(0.35, 1.65, -0.25)))
 			var fire := OmniLight3D.new()
 			fire.light_color = Color(1.0, 0.64, 0.28)
-			fire.light_energy = 2.8
+			fire.light_energy = 2.4
 			fire.omni_range = 8.5
 			fire.position = Vector3(0.4, 2.2, 0.9)
 			node.add_child(fire)
 			_beacon_lights.append(fire)
 		elif sid == "frostgate":
-			node.add_child(_make_crag_foundation(1.45, 2.4, 2.6))
+			node.add_child(_make_crag_foundation(1.38, 1.56, maxf(4.6, slope_drop + 3.4), 0.18))
 			custom_glb = _instantiate_glb_normalized("frostgate-redoubt", 2.9, 0.42)
 			node.add_child(_make_woodsmoke_plume(Vector3(0.0, 1.35, 0.2)))
 			var fire2 := OmniLight3D.new()
 			fire2.light_color = Color(1.0, 0.58, 0.24)
-			fire2.light_energy = 1.8
+			fire2.light_energy = 1.6
 			fire2.omni_range = 5.5
 			fire2.position = Vector3(0.0, 1.5, 0.6)
 			node.add_child(fire2)
 			_beacon_lights.append(fire2)
 		elif sid == "greybridge":
-			custom_glb = _instantiate_glb_normalized("greybridge-crossing", 2.3, 0.22)
+			node.add_child(_make_crag_foundation(0.95, 1.10, maxf(4.2, slope_drop + 3.2), 0.14))
+			custom_glb = _instantiate_glb_normalized("greybridge-crossing", 2.3, 0.28)
 		elif sid == "widows_notch":
-			node.add_child(_make_crag_foundation(1.25, 2.1, 2.2))
-			custom_glb = _instantiate_glb_normalized("widows-notch", 2.5, 0.42)
+			node.add_child(_make_crag_foundation(1.18, 1.34, maxf(5.2, slope_drop + 3.8), 0.18))
+			custom_glb = _instantiate_glb_normalized("widows-notch", 2.5, 0.44)
 		elif is_cap:
-			custom_glb = _make_stylized_keep(pol_col, true)
+			custom_glb = _make_stylized_keep(pol_col, true, slope_drop)
 			var glow := OmniLight3D.new()
 			glow.light_color = Color(1.0, 0.78, 0.46)
-			glow.light_energy = 1.9
+			glow.light_energy = 1.6
 			glow.omni_range = 6.5
 			glow.position = Vector3(0.0, 1.8, 0.0)
 			node.add_child(glow)
 		else:
-			custom_glb = _make_stylized_keep(pol_col, false)
+			# Sink hilltop watchtowers cleanly into slope center so retaining masonry plunges deep with zero underside gaps
+			node.position.y -= minf(0.32, slope_drop * 0.22 + 0.12)
+			custom_glb = _make_stylized_keep(pol_col, false, slope_drop)
 
 		if custom_glb != null:
 			node.add_child(custom_glb)
 
 func _build_roads_3d() -> void:
+	# 55% narrower weathered dirt/parchment dashed trails recessed gently along terrain contours (max opacity 0.65, zero glow)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var road_w := 0.062
+	var road_w: float = 0.028
 	for r in Vault.routes:
-		var a_id := str(r.get("from", ""))
-		var b_id := str(r.get("to", ""))
+		var a_id: String = str(r.get("from", ""))
+		var b_id: String = str(r.get("to", ""))
 		if not _settlement_positions.has(a_id) or not _settlement_positions.has(b_id):
 			continue
 		var pa: Vector3 = _settlement_positions[a_id]
 		var pb: Vector3 = _settlement_positions[b_id]
-		var dist := pa.distance_to(pb)
+		var dist: float = pa.distance_to(pb)
 		if dist > 26.0:
 			continue
-		var steps := clampi(int(dist * 2.8), 16, 52)
+		var steps: int = clampi(int(dist * 4.5), 24, 96)
 		var pts: Array[Vector3] = []
-		for i in range(steps + 1):
-			var t := float(i) / float(steps)
-			var p := pa.lerp(pb, t)
-			var u := clampf(p.x / WORLD_W + 0.5, 0.0, 1.0)
-			var v := clampf(p.z / WORLD_H + 0.5, 0.0, 1.0)
-			p.y = maxf(0.18, sample_height_at_uv(u, v)) + 0.06
+		var dists: Array[float] = []
+		var accum: float = 0.0
+		for i: int in range(steps + 1):
+			var t: float = float(i) / float(steps)
+			var p: Vector3 = pa.lerp(pb, t)
+			var u: float = clampf(p.x / WORLD_W + 0.5, 0.0, 1.0)
+			var v: float = clampf(p.z / WORLD_H + 0.5, 0.0, 1.0)
+			p.y = maxf(0.16, _sample_surface_y(u, v)) + 0.018
+			if i > 0:
+				accum += pts[i - 1].distance_to(p)
 			pts.append(p)
-		for i in range(steps):
-			var p0 := pts[i]
-			var p1 := pts[i + 1]
-			var fwd := (p1 - p0)
+			dists.append(accum)
+		for i: int in range(steps):
+			var p0: Vector3 = pts[i]
+			var p1: Vector3 = pts[i + 1]
+			var fwd: Vector3 = p1 - p0
 			fwd.y = 0.0
 			if fwd.length_squared() < 0.0001:
 				continue
-			var side := Vector3(-fwd.z, 0.0, fwd.x).normalized() * road_w
-			st.set_normal(Vector3.UP)
-			st.add_vertex(p0 - side)
-			st.add_vertex(p1 + side)
-			st.add_vertex(p0 + side)
-			st.add_vertex(p0 - side)
-			st.add_vertex(p1 - side)
-			st.add_vertex(p1 + side)
-	var road_mesh := st.commit()
-	var road_mat := StandardMaterial3D.new()
-	road_mat.albedo_color = Color(0.28, 0.25, 0.20)
-	road_mat.roughness = 0.96
-	road_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+			var side: Vector3 = Vector3(-fwd.z, 0.0, fwd.x).normalized() * road_w
+			var v0: float = dists[i]
+			var v1: float = dists[i + 1]
+			st.set_normal(Vector3.UP); st.set_uv(Vector2(0.0, v0)); st.add_vertex(p0 - side)
+			st.set_normal(Vector3.UP); st.set_uv(Vector2(1.0, v1)); st.add_vertex(p1 + side)
+			st.set_normal(Vector3.UP); st.set_uv(Vector2(1.0, v0)); st.add_vertex(p0 + side)
+			st.set_normal(Vector3.UP); st.set_uv(Vector2(0.0, v0)); st.add_vertex(p0 - side)
+			st.set_normal(Vector3.UP); st.set_uv(Vector2(0.0, v1)); st.add_vertex(p1 - side)
+			st.set_normal(Vector3.UP); st.set_uv(Vector2(1.0, v1)); st.add_vertex(p1 + side)
+	var road_mesh: ArrayMesh = st.commit()
+	_road_mat = ShaderMaterial.new()
+	_road_mat.shader = load("res://shaders/campaign_road.gdshader") as Shader
+	_road_mat.set_shader_parameter("parchment_blend", 0.0)
+	_road_mat.set_shader_parameter("dash_frequency", 1.35)
+	_road_mat.set_shader_parameter("max_opacity", 0.62)
 	var road_mi := MeshInstance3D.new()
 	road_mi.name = "ImperialRoads3D"
 	road_mi.mesh = road_mesh
-	road_mi.material_override = road_mat
+	road_mi.material_override = _road_mat
 	road_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(road_mi)
+
+func _build_alpine_waterfalls() -> void:
+	# Procedurally detect steep alpine river cascades flanking & below Blackthorne Keep,
+	# build dual-layer semi-transparent animated foam ribbons, and anchor basin mist GPUParticles3D.
+	if height_img == null or river_img == null or not _settlement_positions.has("blackthorne_keep"):
+		return
+	var bk_pos: Vector3 = _settlement_positions["blackthorne_keep"]
+	var rw: int = river_img.get_width()
+	var rh: int = river_img.get_height()
+	var candidates: Array[Dictionary] = []
+
+	var u_min: float = clampf((bk_pos.x - 28.0) / WORLD_W + 0.5, 0.02, 0.98)
+	var u_max: float = clampf((bk_pos.x + 28.0) / WORLD_W + 0.5, 0.02, 0.98)
+	var v_min: float = clampf((bk_pos.z - 26.0) / WORLD_H + 0.5, 0.02, 0.98)
+	var v_max: float = clampf((bk_pos.z + 26.0) / WORLD_H + 0.5, 0.02, 0.98)
+
+	var ix0: int = int(u_min * float(rw - 1))
+	var ix1: int = int(u_max * float(rw - 1))
+	var iy0: int = int(v_min * float(rh - 1))
+	var iy1: int = int(v_max * float(rh - 1))
+	var du_step: float = 1.0 / float(rw)
+	var dv_step: float = 1.0 / float(rh)
+
+	for py: int in range(iy0, iy1 + 1, 2):
+		for px: int in range(ix0, ix1 + 1, 2):
+			var rval: float = river_img.get_pixel(px, py).r
+			if rval < 0.34:
+				continue
+			var u: float = float(px) / float(rw - 1)
+			var v: float = float(py) / float(rh - 1)
+			var h_c: float = _sample_surface_y(u, v)
+			if h_c < 0.9:
+				continue
+			var gx: float = (_sample_surface_y(u + du_step, v) - _sample_surface_y(u - du_step, v)) * 0.5
+			var gz: float = (_sample_surface_y(u, v + dv_step) - _sample_surface_y(u, v - dv_step)) * 0.5
+			var grad_len: float = sqrt(gx * gx + gz * gz)
+			if grad_len > 0.16:
+				candidates.append({
+					"pos": Vector3((u - 0.5) * WORLD_W, h_c, (v - 0.5) * WORLD_H),
+					"u": u,
+					"v": v,
+					"y": h_c,
+					"grad": grad_len
+				})
+
+	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["y"]) > float(b["y"]))
+
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var claimed_pts: Array[Vector3] = []
+	var basin_positions: Array[Vector3] = []
+	var built_chutes: int = 0
+
+	for cand: Dictionary in candidates:
+		if built_chutes >= 7:
+			break
+		var start_p: Vector3 = cand["pos"] as Vector3
+		var too_close: bool = false
+		for cp: Vector3 in claimed_pts:
+			if Vector2(cp.x - start_p.x, cp.z - start_p.z).length() < 2.2:
+				too_close = true
+				break
+		if too_close:
+			continue
+
+		# Trace steepest descent along river channel from crest to plunge basin
+		var path: Array[Vector3] = [start_p]
+		var cur_x: float = start_p.x
+		var cur_z: float = start_p.z
+		var cur_y: float = start_p.y
+		var flat_streak: int = 0
+		for _step: int in range(44):
+			var best_score: float = -999.0
+			var next_x: float = cur_x
+			var next_z: float = cur_z
+			var next_y: float = cur_y
+			for d_i: int in range(12):
+				var ang: float = float(d_i) * TAU / 12.0
+				var tx: float = cur_x + cos(ang) * 0.48
+				var tz: float = cur_z + sin(ang) * 0.48
+				var tu: float = clampf(tx / WORLD_W + 0.5, 0.01, 0.99)
+				var tv: float = clampf(tz / WORLD_H + 0.5, 0.01, 0.99)
+				var ty: float = _sample_surface_y(tu, tv)
+				var drop_step: float = cur_y - ty
+				var rv_next: float = _sample_river_at_uv(tu, tv)
+				var score: float = drop_step * 2.2 + rv_next * 0.65
+				if drop_step > 0.02 and score > best_score:
+					best_score = score
+					next_x = tx
+					next_z = tz
+					next_y = ty
+			if best_score < -100.0 or next_y <= 0.22:
+				break
+			var step_drop: float = cur_y - next_y
+			if step_drop < 0.09:
+				flat_streak += 1
+				if flat_streak >= 2:
+					break
+			else:
+				flat_streak = 0
+			cur_x = next_x
+			cur_z = next_z
+			cur_y = next_y
+			path.append(Vector3(cur_x, cur_y, cur_z))
+
+		var total_drop: float = start_p.y - path[path.size() - 1].y
+		if path.size() < 5 or total_drop < 1.35:
+			continue
+
+		built_chutes += 1
+		for pp: Vector3 in path:
+			claimed_pts.append(pp)
+
+		# Emit smooth contour-following ribbon offset cleanly above wet cliff rock
+		var n_pts: int = path.size()
+		for i: int in range(n_pts - 1):
+			var p0: Vector3 = path[i]
+			var p1: Vector3 = path[i + 1]
+			var flow_dir: Vector3 = (p1 - p0).normalized()
+			var horiz_flow: Vector3 = Vector3(flow_dir.x, 0.0, flow_dir.z)
+			if horiz_flow.length_squared() < 0.0001:
+				horiz_flow = Vector3(0.0, 0.0, 1.0)
+			horiz_flow = horiz_flow.normalized()
+			var right_v: Vector3 = Vector3(-horiz_flow.z, 0.0, horiz_flow.x).normalized()
+			var out_nrm: Vector3 = right_v.cross(flow_dir).normalized()
+			if out_nrm.y < 0.0:
+				out_nrm = -out_nrm
+
+			var v0: float = float(i) / float(n_pts - 1)
+			var v1: float = float(i + 1) / float(n_pts - 1)
+			var w0: float = lerpf(0.42, 0.78, v0)
+			var w1: float = lerpf(0.42, 0.78, v1)
+			var lift0: Vector3 = out_nrm * lerpf(0.14, 0.24, sin(v0 * PI))
+			var lift1: Vector3 = out_nrm * lerpf(0.14, 0.24, sin(v1 * PI))
+
+			var q00: Vector3 = p0 - right_v * w0 + lift0
+			var q10: Vector3 = p0 + right_v * w0 + lift0
+			var q01: Vector3 = p1 - right_v * w1 + lift1
+			var q11: Vector3 = p1 + right_v * w1 + lift1
+
+			st.set_normal(out_nrm); st.set_uv(Vector2(0.0, v0)); st.add_vertex(q00)
+			st.set_normal(out_nrm); st.set_uv(Vector2(1.0, v0)); st.add_vertex(q10)
+			st.set_normal(out_nrm); st.set_uv(Vector2(1.0, v1)); st.add_vertex(q11)
+			st.set_normal(out_nrm); st.set_uv(Vector2(0.0, v0)); st.add_vertex(q00)
+			st.set_normal(out_nrm); st.set_uv(Vector2(1.0, v1)); st.add_vertex(q11)
+			st.set_normal(out_nrm); st.set_uv(Vector2(0.0, v1)); st.add_vertex(q01)
+
+		basin_positions.append(path[n_pts - 1])
+
+	if built_chutes > 0:
+		var wf_mesh: ArrayMesh = st.commit()
+		var wf_mat := ShaderMaterial.new()
+		wf_mat.shader = load("res://shaders/waterfall_cascade.gdshader") as Shader
+		wf_mat.set_shader_parameter("flow_speed", 1.55)
+		wf_mat.set_shader_parameter("max_alpha", 0.72)
+		var wf_mi := MeshInstance3D.new()
+		wf_mi.name = "AlpineWaterfalls3D"
+		wf_mi.mesh = wf_mesh
+		wf_mi.material_override = wf_mat
+		wf_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(wf_mi)
+
+		for idx_b: int in range(basin_positions.size()):
+			var mist: GPUParticles3D = _make_waterfall_basin_mist(basin_positions[idx_b] + Vector3(0.0, 0.25, 0.0), idx_b)
+			add_child(mist)
+
+func _make_waterfall_basin_mist(pos: Vector3, idx: int) -> GPUParticles3D:
+	var gp := GPUParticles3D.new()
+	gp.name = "WaterfallMist_%d" % idx
+	gp.position = pos
+	gp.amount = 22
+	gp.lifetime = 3.4
+	var pmat := ParticleProcessMaterial.new()
+	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+	pmat.emission_sphere_radius = 0.55
+	pmat.direction = Vector3(0.0, 1.0, 0.15)
+	pmat.spread = 58.0
+	pmat.initial_velocity_min = 0.25
+	pmat.initial_velocity_max = 0.62
+	pmat.gravity = Vector3(0.06, 0.14, 0.04)
+	pmat.scale_min = 0.85
+	pmat.scale_max = 1.85
+	var cgrad := Gradient.new()
+	cgrad.offsets = PackedFloat32Array([0.0, 0.28, 0.72, 1.0])
+	cgrad.colors = PackedColorArray([
+		Color(0.84, 0.90, 0.96, 0.0),
+		Color(0.84, 0.90, 0.96, 0.18),
+		Color(0.80, 0.87, 0.94, 0.11),
+		Color(0.80, 0.87, 0.94, 0.0)
+	])
+	var cramp := GradientTexture1D.new()
+	cramp.gradient = cgrad
+	pmat.color_ramp = cramp
+	gp.process_material = pmat
+
+	var q := QuadMesh.new()
+	q.size = Vector2(1.45, 1.25)
+	var fgrad := Gradient.new()
+	fgrad.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	fgrad.colors = PackedColorArray([Color(1, 1, 1, 0.85), Color(0.92, 0.96, 1.0, 0.30), Color(1, 1, 1, 0.0)])
+	var ftex := GradientTexture2D.new()
+	ftex.gradient = fgrad
+	ftex.fill = GradientTexture2D.FILL_RADIAL
+	ftex.fill_from = Vector2(0.5, 0.5)
+	ftex.fill_to = Vector2(0.5, 0.0)
+	ftex.width = 32
+	ftex.height = 32
+	var qmat := StandardMaterial3D.new()
+	qmat.albedo_texture = ftex
+	qmat.vertex_color_use_as_albedo = true
+	qmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	qmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	qmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	qmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	q.material = qmat
+	gp.draw_pass_1 = q
+	return gp
 
 func _build_instanced_forests() -> void:
 	# Single GPU draw-call MultiMeshInstance3D of 14,000 multi-tier frost-dusted Nordic conifers
@@ -907,6 +1196,9 @@ func focus_settlement(settlement_id: String, instant: bool = false) -> void:
 func set_lens(mode: String) -> void:
 	if terrain_mat == null or ocean_mat == null:
 		return
+	var pb: float = 0.92 if mode == "parchment" else 0.0
+	if _road_mat != null:
+		_road_mat.set_shader_parameter("parchment_blend", pb)
 	match mode:
 		"terrain":
 			terrain_mat.set_shader_parameter("political_blend", 0.12)

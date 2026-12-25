@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_back, specular_schlick_ggx;
+render_mode blend_mix, depth_draw_never, cull_back, specular_schlick_ggx;
 
 uniform sampler2D depth_tex : hint_depth_texture, filter_linear_mipmap;
 uniform sampler2D normal_a : hint_normal, filter_linear_mipmap, repeat_enable;
@@ -35,7 +35,7 @@ float fbm(vec2 p) {
 }
 
 void fragment() {
-	// True depth-based water depth from DEPTH_TEXTURE (Fixes #33, #34, #35)
+	// True depth-based water depth from DEPTH_TEXTURE (Vulkan Forward+ Reverse-Z)
 	float scene_depth_raw = texture(depth_tex, SCREEN_UV).r;
 	vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, scene_depth_raw);
 	vec4 view_scene = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
@@ -43,44 +43,56 @@ void fragment() {
 	float water_depth = max(0.0, (-view_scene.z) - (-VERTEX.z));
 
 	// Dual scrolling flow coordinates rushing beneath Greybridge Crossing
-	vec2 uv1 = UV * vec2(32.0, 4.8) + vec2(-TIME * 0.58, TIME * 0.03);
-	vec2 uv2 = UV * vec2(54.0, 9.2) + vec2(-TIME * 0.92, -TIME * 0.05);
+	vec2 uv1 = UV * vec2(38.0, 6.4) + vec2(-TIME * 0.62, TIME * 0.04);
+	vec2 uv2 = UV * vec2(66.0, 11.8) + vec2(-TIME * 0.98, -TIME * 0.06);
 	float n1 = fbm(uv1);
 	float n2 = fbm(uv2);
-	float rapids = (n1 + n2) * 0.5;
+	float rapids = n1 * 0.55 + n2 * 0.45;
 
-	// Depth-based riverbed translucency & deep glacial slate-emerald current
-	vec3 shallow_bed = vec3(0.11, 0.21, 0.22);
-	vec3 mid_current = vec3(0.05, 0.14, 0.19);
-	vec3 deep_gorge = vec3(0.025, 0.075, 0.115);
-	vec3 water_col = mix(shallow_bed, mid_current, smoothstep(0.08, 0.85, water_depth));
-	water_col = mix(water_col, deep_gorge, smoothstep(0.75, 2.6, water_depth));
+	// Deep northern riverbed depth tinting (linear space: dark olive-slate bed -> glacial emerald -> deep gorge)
+	vec3 shallow_bed = vec3(0.032, 0.056, 0.058);
+	vec3 mid_current = vec3(0.016, 0.044, 0.064);
+	vec3 deep_gorge = vec3(0.008, 0.022, 0.038);
+	vec3 water_col = mix(shallow_bed, mid_current, smoothstep(0.06, 0.72, water_depth));
+	water_col = mix(water_col, deep_gorge, smoothstep(0.65, 2.35, water_depth));
 
-	// Crisp animated shoreline & bridge-pier foam where depth < 0.45m
-	float shore_foam = (1.0 - smoothstep(0.02, 0.48, water_depth)) * smoothstep(0.28, 0.68, n2 + sin(TIME * 3.0 - water_depth * 14.0) * 0.15);
-	float pier_eddy = exp(-pow((UV.x - 0.5) * 24.0, 2.0)) * smoothstep(0.36, 0.72, rapids) * 0.80;
-	float crest_foam = smoothstep(0.70, 0.88, rapids) * 0.42;
-	float whitewater = clamp(shore_foam * 0.95 + pier_eddy + crest_foam, 0.0, 0.92);
+	// Soft feathered shoreline foam (zero hard white edge bands)
+	float shore_env = smoothstep(0.01, 0.14, water_depth) * (1.0 - smoothstep(0.14, 0.68, water_depth));
+	float shore_lace = smoothstep(0.36, 0.74, n2 * 0.65 + n1 * 0.35 + sin(TIME * 2.4 - water_depth * 9.0) * 0.09);
+	float shore_foam = shore_env * shore_lace * 0.56;
 
-	// Fresnel atmospheric sky reflection
-	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.4);
-	water_col = mix(water_col, vec3(0.46, 0.56, 0.65), fresnel * 0.52);
-	water_col = mix(water_col, vec3(0.86, 0.91, 0.95), whitewater);
+	// Localized soft bridge-pier & abutment eddies (confined to bridge flanks, never a solid stripe)
+	float bridge_x = exp(-pow((UV.x - 0.503) * 42.0, 2.0));
+	float downstream_x = exp(-pow((UV.x - 0.488) * 28.0, 2.0)) * 0.55;
+	float pier_flanks = smoothstep(0.20, 0.34, abs(UV.y - 0.5)) * (1.0 - smoothstep(0.38, 0.48, abs(UV.y - 0.5)));
+	float pier_eddy = (bridge_x + downstream_x) * pier_flanks * smoothstep(0.38, 0.74, rapids) * 0.42;
 
+	// Subtle sunlit wave crest flecks in mid-stream
+	float crest_foam = smoothstep(0.68, 0.88, rapids) * smoothstep(0.18, 0.55, water_depth) * 0.24;
+	float whitewater = clamp(shore_foam + pier_eddy + crest_foam, 0.0, 0.74);
+
+	// Dual-normal wave distortion + procedural micro-ripples so liquid flow reads unmistakably
+	float rx = (vnoise(uv1 * 1.45 + vec2(0.09, 0.0)) - vnoise(uv1 * 1.45 - vec2(0.09, 0.0))) * 0.55;
+	float rz = (vnoise(uv2 * 1.35 + vec2(0.0, 0.09)) - vnoise(uv2 * 1.35 - vec2(0.0, 0.09))) * 0.55;
 	if (use_normal_maps) {
-		vec3 nm1 = texture(normal_a, uv1 * 0.35).rgb;
-		vec3 nm2 = texture(normal_b, uv2 * 0.28).rgb;
-		NORMAL_MAP = normalize(mix(nm1, nm2, 0.5));
-		NORMAL_MAP_DEPTH = 0.65;
+		vec3 nm1 = texture(normal_a, uv1 * 0.62).rgb;
+		vec3 nm2 = texture(normal_b, uv2 * 0.50).rgb;
+		vec3 nm_mix = mix(nm1, nm2, 0.5);
+		nm_mix.xy = clamp(nm_mix.xy + vec2(rx, rz) * 0.32, vec2(0.05), vec2(0.95));
+		NORMAL_MAP = nm_mix;
+		NORMAL_MAP_DEPTH = 1.05;
 	} else {
-		float nx = (vnoise(uv1 + vec2(0.08, 0.0)) - vnoise(uv1 - vec2(0.08, 0.0))) * 0.42;
-		float nz = (vnoise(uv2 + vec2(0.0, 0.08)) - vnoise(uv2 - vec2(0.0, 0.08))) * 0.42;
-		NORMAL = normalize(NORMAL + vec3(nx, 0.0, nz));
+		NORMAL = normalize(NORMAL + vec3(rx, 0.0, rz));
 	}
 
+	// Restrained cool Nordic sky Fresnel reflection (preserves dark riverbed depth)
+	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.8);
+	water_col = mix(water_col, vec3(0.22, 0.30, 0.36), fresnel * 0.36);
+	water_col = mix(water_col, vec3(0.68, 0.74, 0.80), whitewater);
+
 	ALBEDO = water_col;
-	ROUGHNESS = mix(0.08, 0.46, whitewater);
-	METALLIC = mix(0.24, 0.02, whitewater);
-	SPECULAR = 0.90;
-	ALPHA = clamp(smoothstep(0.02, 0.32, water_depth) * 0.88 + whitewater * 0.45 + 0.12, 0.38, 0.98);
+	ROUGHNESS = mix(0.07, 0.44, whitewater);
+	METALLIC = mix(0.14, 0.02, whitewater);
+	SPECULAR = 0.85;
+	ALPHA = clamp(smoothstep(0.0, 0.24, water_depth) * 0.88 + whitewater * 0.32 + 0.08, 0.12, 0.96);
 }

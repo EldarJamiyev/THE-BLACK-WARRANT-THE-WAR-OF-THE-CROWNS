@@ -74,14 +74,14 @@ void fragment() {
 	nrm = mix(nrm, n_rock, cliff_m * 0.90);
 	col = mix(col, c_snow, snow_m * 0.78);
 
-	// Wet shoreline darkening & mirror-damp sheen (roughness = 0.16 right beside water!)
-	float wet_edge = 1.0 - smoothstep(4.2, 6.8, dist_r);
-	col *= mix(1.0, 0.62, wet_edge);
+	// Wet shoreline darkening & mirror-damp sheen matching softened river edge
+	float wet_edge = 1.0 - smoothstep(4.0, 7.6, dist_r);
+	col *= mix(1.0, 0.54, wet_edge);
 
 	float r_base = mix(texture(grass_rgh, uv).r, texture(mud_rgh, uv * 1.2).r, wet_bank);
 	ALBEDO = col * (0.86 + detail * 0.24);
 	NORMAL_MAP = nrm;
 	NORMAL_MAP_DEPTH = 0.92;
-	ROUGHNESS = mix(clamp(0.78 + r_base * 0.18, 0.65, 0.95), 0.16, wet_edge);
+	ROUGHNESS = mix(clamp(0.78 + r_base * 0.18, 0.65, 0.95), 0.18, wet_edge);
 	METALLIC = 0.02;
 }

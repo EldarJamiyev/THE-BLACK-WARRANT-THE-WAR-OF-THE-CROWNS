@@ -172,25 +172,24 @@ void fragment() {
 		terrain_col = mix(terrain_col, vellum, parchment_blend);
 	}
 
-	// Alpine Rivers + Multi-Strand Cascading Mountain Waterfalls with Misty Blue-White Spray!
+	// Alpine Rivers + Wet Darkened Cliff Chutes (3D semi-transparent cascade ribbons handle aerated waterfall foam)
 	float river_m = smoothstep(0.24, 0.62, rv.r) * v_land;
 	float river_bank = smoothstep(0.11, 0.27, rv.r) * (1.0 - river_m) * v_land;
-	float waterfall_m = smoothstep(0.12, 0.28, slope) * river_m;
+	float waterfall_m = smoothstep(0.10, 0.26, slope) * river_m;
 
 	float flow_valley = fbm(world_uv * vec2(260.0, 130.0) + vec2(TIME * 0.28, TIME * 0.22));
-	// Vertical multi-strand streaks so cliff waterfalls look like braided alpine cascades, not flat paint!
-	float strand_a = fbm(world_uv * vec2(620.0, 75.0) + vec2(0.0, -TIME * 1.95));
-	float strand_b = fbm(world_uv * vec2(340.0, 48.0) + vec2(0.4, -TIME * 1.35));
-	float braided = smoothstep(0.32, 0.72, strand_a * 0.6 + strand_b * 0.4);
+	// World-space vertical trickle (zero UV stretching on steep cliffs, no solid white painted bands)
+	vec2 cliff_flow_uv = vec2((v_world_pos.x + v_world_pos.z) * 1.85, v_world_pos.y * 0.85 - TIME * 1.45);
+	float rivulet = smoothstep(0.46, 0.78, fbm(cliff_flow_uv));
 
 	vec3 valley_water = mix(vec3(0.045, 0.135, 0.195), vec3(0.14, 0.28, 0.35), flow_valley * 0.78);
-	// Translucent wet slate rock showing through braided whitewater streams
-	vec3 wet_cliff = dark_basalt * 0.58;
-	vec3 fall_water = mix(mix(wet_cliff, vec3(0.38, 0.52, 0.62), 0.55), vec3(0.84, 0.90, 0.96), braided * 0.86);
-	vec3 water_col = mix(valley_water, fall_water, waterfall_m);
+	// Wet dark basalt rock beneath waterfalls with only faint damp mineral sheen
+	vec3 wet_cliff = dark_basalt * 0.46;
+	vec3 fall_rock = mix(wet_cliff, vec3(0.24, 0.33, 0.40), 0.26 + rivulet * 0.22);
+	vec3 water_col = mix(valley_water, fall_rock, waterfall_m);
 	// Wet dark river stones along shoreline
-	terrain_col = mix(terrain_col, dark_basalt * 0.68, river_bank * 0.78);
-	terrain_col = mix(terrain_col, water_col, river_m * mix(1.0, 0.55 + 0.45 * braided, waterfall_m));
+	terrain_col = mix(terrain_col, dark_basalt * 0.64, river_bank * 0.80);
+	terrain_col = mix(terrain_col, water_col, river_m * mix(1.0, 0.78, waterfall_m));
 
 	vec3 seabed = vec3(0.025, 0.055, 0.095);
 	terrain_col = mix(seabed, terrain_col, smoothstep(0.15, 0.55, v_land));
@@ -203,12 +202,12 @@ void fragment() {
 		vec3 n_blend = mix(n_grass_m, n_rock_m, clamp(cliff_mask + smoothstep(0.24, 0.48, elev_land) * 0.7, 0.0, 1.0));
 		n_blend = mix(n_blend, n_snow_m, snow_mask * 0.85);
 		NORMAL_MAP = n_blend;
-		NORMAL_MAP_DEPTH = mix(1.05, 0.25, max(parchment_blend, river_m * 0.75));
+		NORMAL_MAP_DEPTH = mix(1.05, 0.35, max(parchment_blend, river_m * (1.0 - waterfall_m * 0.5) * 0.75));
 	}
 
 	ALBEDO = terrain_col;
 	float base_rough = mix(0.90, 0.65, snow_mask);
-	ROUGHNESS = mix(base_rough, mix(0.12, 0.36, waterfall_m), river_m);
+	ROUGHNESS = mix(base_rough, mix(0.12, 0.24, waterfall_m), river_m);
 	METALLIC = mix(0.02, 0.24 * (1.0 - waterfall_m), river_m);
-	SPECULAR = mix(0.45, 0.85, max(river_m, snow_mask * 0.45));
+	SPECULAR = mix(0.45, 0.82, max(river_m, snow_mask * 0.45));
 }

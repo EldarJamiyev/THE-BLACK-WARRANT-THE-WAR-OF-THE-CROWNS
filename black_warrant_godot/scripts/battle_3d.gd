@@ -355,12 +355,24 @@ func _build_battle_forest_and_boulders() -> void:
 	spmat.scale_max = 0.09
 	snow.process_material = spmat
 	var fq := QuadMesh.new()
-	fq.size = Vector2(0.08, 0.08)
+	fq.size = Vector2(0.07, 0.07)
+	var sf_grad := Gradient.new()
+	sf_grad.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	sf_grad.colors = PackedColorArray([Color(1.0, 1.0, 1.0, 0.85), Color(0.92, 0.96, 1.0, 0.35), Color(1.0, 1.0, 1.0, 0.0)])
+	var sf_tex := GradientTexture2D.new()
+	sf_tex.gradient = sf_grad
+	sf_tex.fill = GradientTexture2D.FILL_RADIAL
+	sf_tex.fill_from = Vector2(0.5, 0.5)
+	sf_tex.fill_to = Vector2(0.5, 0.0)
+	sf_tex.width = 16
+	sf_tex.height = 16
 	var fqmat := StandardMaterial3D.new()
-	fqmat.albedo_color = Color(0.92, 0.96, 1.0, 0.72)
+	fqmat.albedo_texture = sf_tex
+	fqmat.albedo_color = Color(0.92, 0.96, 1.0, 0.68)
 	fqmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	fqmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	fqmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	fqmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	fq.material = fqmat
 	snow.draw_pass_1 = fq
 	add_child(snow)
@@ -441,44 +453,121 @@ func _build_field_banners_and_barricades() -> void:
 		cloth.position = bp + Vector3(0.0, ph - 1.15, 0.48 if bp.z > 0.0 else -0.48)
 		add_child(cloth)
 
-func _make_brazier_flame(pos: Vector3) -> GPUParticles3D:
-	# 60% smaller crisp flame core + rising hot ember sparks (Fix #36 — no oversized blurry sprites!)
-	var gp := GPUParticles3D.new()
-	gp.position = pos
-	gp.amount = 28
-	gp.lifetime = 0.78
+func _make_flame_tongue_texture() -> ImageTexture:
+	# Crisp tapered vertical flame-tongue silhouette (zero oversized circular billboard spheres)
+	var w: int = 32
+	var h: int = 48
+	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
+	for y: int in range(h):
+		var vy: float = float(y) / float(h - 1) # 0 = top tip, 1 = bottom base
+		var taper: float = clampf(sin(pow(vy, 0.72) * PI), 0.0, 1.0)
+		var half_w: float = maxf(0.03, taper * 0.40 * (0.35 + 0.65 * vy))
+		for x: int in range(w):
+			var ux: float = (float(x) / float(w - 1)) - 0.5
+			var radial: float = absf(ux) / half_w
+			var shape: float = clampf(1.0 - radial * radial, 0.0, 1.0)
+			shape *= smoothstep(0.02, 0.22, vy) * smoothstep(1.0, 0.78, vy)
+			var core: float = clampf((1.0 - radial * 1.45) * smoothstep(0.35, 0.85, vy), 0.0, 1.0)
+			var col := Color(1.0, lerpf(0.36, 0.90, core), lerpf(0.06, 0.42, core), pow(shape, 1.35))
+			img.set_pixel(x, y, col)
+	return ImageTexture.create_from_image(img)
+
+func _make_brazier_flame(pos: Vector3) -> Node3D:
+	# Crisp tapered vertical flame core + rising hot ember sparks (no oversized blurry spheres)
+	var root := Node3D.new()
+	root.position = pos
+
+	var flame := GPUParticles3D.new()
+	flame.name = "FlameCore"
+	flame.amount = 24
+	flame.lifetime = 0.56
 	var pmat := ParticleProcessMaterial.new()
-	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
-	pmat.emission_sphere_radius = 0.11
-	pmat.direction = Vector3(0.12, 1.0, 0.0)
-	pmat.spread = 14.0
-	pmat.initial_velocity_min = 0.65
-	pmat.initial_velocity_max = 1.35
-	pmat.gravity = Vector3(0.25, 0.4, 0.0)
-	pmat.scale_min = 0.06
-	pmat.scale_max = 0.15
-	gp.process_material = pmat
+	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_RING
+	pmat.emission_ring_radius = 0.065
+	pmat.emission_ring_inner_radius = 0.0
+	pmat.emission_ring_height = 0.03
+	pmat.direction = Vector3(0.08, 1.0, 0.0)
+	pmat.spread = 8.0
+	pmat.initial_velocity_min = 0.42
+	pmat.initial_velocity_max = 0.92
+	pmat.gravity = Vector3(0.16, 0.35, 0.0)
+	pmat.scale_min = 0.55
+	pmat.scale_max = 0.95
+	var sc_curve := Curve.new()
+	sc_curve.add_point(Vector2(0.0, 0.80))
+	sc_curve.add_point(Vector2(0.35, 1.0))
+	sc_curve.add_point(Vector2(1.0, 0.20))
+	var sc_tex := CurveTexture.new()
+	sc_tex.curve = sc_curve
+	pmat.scale_curve = sc_tex
+	var cgrad := Gradient.new()
+	cgrad.offsets = PackedFloat32Array([0.0, 0.45, 0.82, 1.0])
+	cgrad.colors = PackedColorArray([
+		Color(1.0, 0.86, 0.42, 0.78),
+		Color(0.96, 0.42, 0.08, 0.58),
+		Color(0.58, 0.14, 0.02, 0.22),
+		Color(0.20, 0.04, 0.01, 0.0)
+	])
+	var cramp := GradientTexture1D.new()
+	cramp.gradient = cgrad
+	pmat.color_ramp = cramp
+	flame.process_material = pmat
+
 	var q := QuadMesh.new()
-	q.size = Vector2(0.26, 0.34)
-	var fgrad := Gradient.new()
-	fgrad.offsets = PackedFloat32Array([0.0, 0.48, 1.0])
-	fgrad.colors = PackedColorArray([Color(1.0, 0.88, 0.44, 0.90), Color(1.0, 0.44, 0.08, 0.52), Color(0.5, 0.10, 0.02, 0.0)])
-	var ftex := GradientTexture2D.new()
-	ftex.gradient = fgrad
-	ftex.fill = GradientTexture2D.FILL_RADIAL
-	ftex.fill_from = Vector2(0.5, 0.5)
-	ftex.fill_to = Vector2(0.5, 0.0)
-	ftex.width = 24
-	ftex.height = 24
+	q.size = Vector2(0.15, 0.34)
 	var qmat := StandardMaterial3D.new()
-	qmat.albedo_texture = ftex
+	qmat.albedo_texture = _make_flame_tongue_texture()
+	qmat.vertex_color_use_as_albedo = true
 	qmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	qmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	qmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	qmat.blend_mode = BaseMaterial3D.BLEND_MODE_MIX
+	qmat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
 	qmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	qmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	q.material = qmat
-	gp.draw_pass_1 = q
-	return gp
+	flame.draw_pass_1 = q
+	root.add_child(flame)
+
+	# Small crisp rising ember sparks drifting into the cold alpine wind
+	var sparks := GPUParticles3D.new()
+	sparks.name = "EmberSparks"
+	sparks.amount = 20
+	sparks.lifetime = 1.35
+	var smat := ParticleProcessMaterial.new()
+	smat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+	smat.emission_sphere_radius = 0.08
+	smat.direction = Vector3(0.22, 1.0, 0.08)
+	smat.spread = 24.0
+	smat.initial_velocity_min = 0.85
+	smat.initial_velocity_max = 1.75
+	smat.gravity = Vector3(0.32, 0.15, 0.08)
+	smat.scale_min = 0.65
+	smat.scale_max = 1.20
+	var egrad := Gradient.new()
+	egrad.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	egrad.colors = PackedColorArray([
+		Color(1.0, 0.82, 0.34, 0.95),
+		Color(1.0, 0.42, 0.08, 0.72),
+		Color(0.55, 0.12, 0.02, 0.0)
+	])
+	var eramp := GradientTexture1D.new()
+	eramp.gradient = egrad
+	smat.color_ramp = eramp
+	sparks.process_material = smat
+
+	var eq := QuadMesh.new()
+	eq.size = Vector2(0.026, 0.036)
+	var eqmat := StandardMaterial3D.new()
+	eqmat.vertex_color_use_as_albedo = true
+	eqmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	eqmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	eqmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	eqmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	eqmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	eq.material = eqmat
+	sparks.draw_pass_1 = eq
+	root.add_child(sparks)
+
+	return root
 
 func _build_arena() -> void:
 	battle_cam = Camera3D.new()
@@ -589,18 +678,18 @@ func _build_arena() -> void:
 		bridge.rotation_degrees = Vector3(0.0, 90.0, 0.0)
 		add_child(bridge)
 
-	# Real 8K Blender Watch Braziers with live GPUParticles3D fire flames flanking bridgeheads
+	# Real 8K Blender Watch Braziers with crisp flame cores, rising embers & bounded 0.85-1.15 warm flicker
 	for bp: Vector3 in [Vector3(-4.4, 0.0, 7.2), Vector3(4.4, 0.0, 7.2), Vector3(-4.4, 0.0, -7.2), Vector3(4.4, 0.0, -7.2)]:
 		var bz: Node3D = _load_glb_normalized("watch-brazier-heather", 1.18, 0.05)
 		if bz != null:
 			bz.position = bp
 			add_child(bz)
-		add_child(_make_brazier_flame(bp + Vector3(0.0, 1.85, 0.0)))
+		add_child(_make_brazier_flame(bp + Vector3(0.0, 1.50, 0.0)))
 		var bl := OmniLight3D.new()
 		bl.light_color = Color(1.0, 0.58, 0.22)
-		bl.light_energy = 3.2
-		bl.omni_range = 14.0
-		bl.position = bp + Vector3(0.0, 2.3, 0.0)
+		bl.light_energy = 1.0
+		bl.omni_range = 10.5
+		bl.position = bp + Vector3(0.0, 2.0, 0.0)
 		add_child(bl)
 		_brazier_lights.append(bl)
 
@@ -1059,7 +1148,8 @@ func _physics_process(delta: float) -> void:
 		return
 	var t: float = Time.get_ticks_msec() * 0.001
 	for i: int in range(_brazier_lights.size()):
-		_brazier_lights[i].light_energy = 3.0 + sin(t * 7.2 + float(i) * 1.5) * 0.45
+		var flicker: float = 1.0 + sin(t * 7.2 + float(i) * 1.5) * 0.10 + sin(t * 13.7 + float(i) * 2.3) * 0.05
+		_brazier_lights[i].light_energy = clampf(flicker, 0.85, 1.15)
 
 	if not _qa_closeup_active:
 		_update_battle_camera(delta)
