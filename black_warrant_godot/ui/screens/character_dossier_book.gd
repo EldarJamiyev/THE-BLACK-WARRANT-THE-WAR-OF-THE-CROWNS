@@ -337,7 +337,7 @@ func populate(ch: Dictionary) -> void:
 	ev.add_child(_make_epistemic_row("CHARACTER BELIEFS", beliefs_txt))
 	ev.add_child(_make_epistemic_row("UNCONFIRMED RUMORS", rumors_txt))
 
-	# Chronicle & Story-Card Mentions (from 1,025 Story Cards + Live Campaign Chronicle)
+	# Chronicle & Story-Card Mentions (from 1,031 Archive records + Live Campaign Chronicle)
 	var men_hdr := Label.new()
 	men_hdr.text = "Chronicle & Story-Card Mentions"
 	UITokens.style_display_label(men_hdr, 14, UITokens.INK_DARK)
