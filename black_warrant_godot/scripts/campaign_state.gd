@@ -404,6 +404,12 @@ func adjust_character_trust(char_id: String, delta: int, reason: String) -> void
 			strategy_engine.record_epistemic_entry(epistemic_ledger, "eldar_garamov", "facts", reason)
 		state_changed.emit()
 		return
+	if char_id == "togrul_garamov":
+		character_trust["togrul_garamov"] = 100
+		if not reason.is_empty():
+			strategy_engine.record_epistemic_entry(epistemic_ledger, "togrul_garamov", "facts", reason)
+		state_changed.emit()
+		return
 	var current_val: int = int(character_trust.get(char_id, 50))
 	var updated_val: int = clampi(current_val + delta, 0, 100)
 	character_trust[char_id] = updated_val
@@ -426,7 +432,7 @@ func get_character_epistemic(char_id: String) -> Dictionary:
 	return strategy_engine.get_character_epistemic(epistemic_ledger, char_id)
 
 func get_character_trust(char_id: String) -> int:
-	if char_id == "eldar_garamov":
+	if char_id == "eldar_garamov" or char_id == "togrul_garamov":
 		return 100
 	if character_trust.is_empty():
 		_init_strategy_state()
