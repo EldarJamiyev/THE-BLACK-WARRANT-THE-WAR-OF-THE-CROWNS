@@ -13,6 +13,7 @@ func test_roster_has_minimum_player_facing_identity() -> void:
 		assert_false(str(ch.get("summary", "")).strip_edges().is_empty(), "Every character needs a concise dossier identity: %s" % cid)
 		assert_true(typeof(ch.get("dossierStats", null)) == TYPE_DICTIONARY, "Every character needs a dossier aptitude profile: %s" % cid)
 		assert_true(typeof(ch.get("specialisms", null)) == TYPE_ARRAY, "Every character needs role-specific specialisms: %s" % cid)
+		assert_false(str(ch.get("primaryArchiveRecordId", "")).is_empty(), "Every roster character needs an Archive record: %s" % cid)
 
 func test_korvin_is_a_normal_roster_entry_with_his_approved_portrait() -> void:
 	assert_true(Vault.characters_by_id.has("korvin_varga"))
@@ -45,6 +46,18 @@ func test_repaired_character_records_match_their_named_subjects() -> void:
 				found = str(card.get("entry", "")).begins_with(str(expected[id_v]))
 				break
 		assert_true(found, "Expected record with correct named subject: %s" % str(id_v))
+
+func test_archive_contains_a_registered_record_for_every_character() -> void:
+	for ch_v: Variant in Vault.characters:
+		var ch: Dictionary = ch_v as Dictionary
+		var record_id: String = str(ch.get("primaryArchiveRecordId", ""))
+		var found: bool = false
+		for card_v: Variant in Vault.story_cards:
+			var card: Dictionary = card_v as Dictionary
+			if str(card.get("id", "")) == record_id and (card.get("entityIds", []) as Array).has(str(ch.get("id", ""))):
+				found = true
+				break
+		assert_true(found, "Character %s must link to a correctly associated Archive entry" % str(ch.get("id", "")))
 
 func test_archive_character_and_place_links_are_valid() -> void:
 	for card_v: Variant in Vault.story_cards:
