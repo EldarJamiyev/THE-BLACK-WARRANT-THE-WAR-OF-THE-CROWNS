@@ -1365,6 +1365,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - **Korvin Varga:** Master Engineer · Deep Reach under the sovereign writ
 **Primary Story Card:** #ext_548
 **Related archive records:** #1, #ext_524, #ext_548, #ext_643
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `protagonist`
+
+**Age field:** 32
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** true
+
+**Artwork asset:** `assets/art/characters/His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov, Sovereign Ruler of the Garamov Domain, Commander and Sole Authority of the Black Banner, the Black Warrant, the Crown of Steel, and Principal Claim.jpg`
+
 **Record ID:** `eldar_garamov`
 </details>
 
@@ -1404,6 +1420,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - **Eldar Garamov:** Spouse · Independent civil partner
 **Primary Story Card:** #ext_494
 **Related archive records:** #ext_494, #ext_611
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `companion_spouse`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/aliya-jamiyeva.jpg`
+
 **Record ID:** `aliya_jamiyeva`
 </details>
 
@@ -1437,6 +1469,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Route reporting
 **Primary Story Card:** #ext_476
 **Related archive records:** #ext_476, #ext_599
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `banner_scoutmaster`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/CAPTAIN TORREN REED — “MASTER OF SCOUTS · BLACK BANNER RECONNAISSANCE CAPTAIN”.jpg`
+
 **Record ID:** `torren_reed`
 </details>
 
@@ -1468,6 +1516,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Dynastic relations
 **Primary Story Card:** #ext_485
 **Related archive records:** #ext_485, #ext_603
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `companion_intrigue`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/cassian-garamov.jpg`
+
 **Record ID:** `cassian_garamov`
 </details>
 
@@ -1501,6 +1565,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Military continuity
 **Primary Story Card:** #ext_419
 **Related archive records:** #ext_419, #ext_581, #ext_647, #ext_708
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `companion_marshal`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/cedric-ravenshield.jpg`
+
 **Record ID:** `cedric_ravenshield`
 </details>
 
@@ -1530,6 +1610,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Officer development
 **Primary Story Card:** #ext_460
 **Related archive records:** #ext_460, #ext_590
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `banner_senior_officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/COMMANDER HALRIC VOSS — “THE RELUCTANT VETERAN · SENIOR BANNER OFFICER”.jpg`
+
 **Record ID:** `halric_voss`
 </details>
 
@@ -1559,6 +1655,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_507
 **Related archive records:** #ext_507, #ext_615
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/seraphine-ashford.jpg`
+
 **Record ID:** `seraphine_ashford`
 </details>
 
@@ -1583,6 +1695,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1022
 **Related archive records:** #ext_1022
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `dynastic_family_youth`
+
+**Age field:** 13
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Darian Garamov — The Acknowledged Son of House Garamov.jpg`
+
 **Record ID:** `darian_garamov`
 </details>
 
@@ -1615,6 +1743,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Reasoned remedies
 **Primary Story Card:** #ext_1018
 **Related archive records:** #ext_1018
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `high_justiciar`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/HALRIC SORNE — FIRST JUSTICIAR OF THE GARAMOV HIGH COURT.jpg`
+
 **Record ID:** `halric_sorne`
 </details>
 
@@ -1639,6 +1783,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1023
 **Related archive records:** #ext_1023
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `household_lady`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/LADY BEATRICE FENWICK — “THE HOUSEHOLD'S COURTESY · SENIOR LADY OF THE INNER HOUSEHOLD”.jpg`
+
 **Record ID:** `beatrice_fenwick`
 </details>
 
@@ -1672,6 +1832,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_411
 **Related archive records:** #ext_411, #ext_573
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `household_envoy`
+
+**Age field:** 31
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/LADY EVELINE ROSENTHAL — “THE SILVER ENVOY · PRINCIPAL ENVOY OF HOUSE GARAMOV”.jpg`
+
 **Record ID:** `eveline_rosenthal`
 </details>
 
@@ -1696,6 +1872,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1024
 **Related archive records:** #ext_1024
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `household_companion`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/LADY YSORIA VALE — “THE LITERATE COMPANION · LADY OF THE INNER HOUSEHOLD”.jpg`
+
 **Record ID:** `ysoria_vale`
 </details>
 
@@ -1729,6 +1921,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_416
 **Related archive records:** #ext_416, #ext_578
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `house_chancellor`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/LORD ALISTAIR PENROSE — “KEEPER OF THE SEAL · CHANCELLOR OF HOUSE GARAMOV”.jpg`
+
 **Record ID:** `alistair_penrose`
 </details>
 
@@ -1760,6 +1968,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Personnel process
 **Primary Story Card:** #ext_422
 **Related archive records:** #ext_422, #ext_584
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `banner_provost_marshal`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/LORD GARRICK MORN — “THE BLACK GAVEL · PROVOST MARSHAL OF THE BLACK BANNER”.jpg`
+
 **Record ID:** `garrick_morn`
 </details>
 
@@ -1793,6 +2017,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_413
 **Related archive records:** #ext_413, #ext_575
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `estate_warden`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/LORD HUGH FENMERE — “WARDEN OF THE LANDS · ESTATE AND RURAL WARDEN”.jpg`
+
 **Record ID:** `hugh_fenmere`
 </details>
 
@@ -1826,6 +2066,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_510
 **Related archive records:** #ext_510, #ext_618
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/lucien-veyne.jpg`
+
 **Record ID:** `lucien_veyne`
 </details>
 
@@ -1859,6 +2115,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_418
 **Related archive records:** #ext_418, #ext_580
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `household_seneschal`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/LORD MATHIAS WRENFORD — “THE STEADY HAND”.jpg`
+
 **Record ID:** `mathias_wrenford`
 </details>
 
@@ -1892,6 +2164,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Field command
 **Primary Story Card:** #ext_426
 **Related archive records:** #ext_426, #ext_588
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `banner_cavalry_commander`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/LORD RODERIC VALE — “THE BLACK SPUR · COMMANDER OF THE BANNER CAVALRY”.jpg`
+
 **Record ID:** `roderic_vale`
 </details>
 
@@ -1925,6 +2213,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Supply accountability
 **Primary Story Card:** #ext_420
 **Related archive records:** #ext_420, #ext_582
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `banner_paymaster`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/MASTER BENEDICT CROWNHALL — “KEEPER OF THE PURSE · BLACK BANNER PAYMASTER”.jpg`
+
 **Record ID:** `benedict_crownhall`
 </details>
 
@@ -1958,6 +2262,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Inventory control
 **Primary Story Card:** #ext_421
 **Related archive records:** #ext_421, #ext_583
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `banner_armoury_custodian`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/MASTER CORVIN STEELWRIGHT — “THE STEEL KEEPER · BANNER ARMOURY CUSTODIAN”.jpg`
+
 **Record ID:** `corvin_steelwright`
 </details>
 
@@ -1991,6 +2311,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Material readiness
 **Primary Story Card:** #ext_425
 **Related archive records:** #ext_425, #ext_587
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `banner_engineering_chief`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/MASTER EDRIC STONEWARD — “THE STONEBREAKER · BANNER MASTER OF ENGINEERS”.jpg`
+
 **Record ID:** `edric_stoneward`
 </details>
 
@@ -2024,6 +2360,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_492
 **Related archive records:** #ext_492, #ext_610
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/garran-holt.jpg`
+
 **Record ID:** `garran_holt`
 </details>
 
@@ -2059,6 +2411,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_511
 **Related archive records:** #ext_511, #ext_619
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/odran-voss.jpg`
+
 **Record ID:** `odran_voss`
 </details>
 
@@ -2092,6 +2460,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_424
 **Related archive records:** #ext_424, #ext_513, #ext_586, #ext_621
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/mistress-elowen.jpg`
+
 **Record ID:** `mistress_elowen`
 </details>
 
@@ -2125,6 +2509,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_414
 **Related archive records:** #ext_414, #ext_576
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `household_physician`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/MISTRESS ISOLDE FENWICK — “THE QUIET HEALER”.jpg`
+
 **Record ID:** `isolde_fenwick`
 </details>
 
@@ -2149,6 +2549,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1025
 **Related archive records:** #ext_1025
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `senior_household_attendant`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/MISTRESS NELLA REED — “THE QUIET ROUTINE · SENIOR HOUSEHOLD ATTENDANT”.jpg`
+
 **Record ID:** `nella_reed`
 </details>
 
@@ -2184,6 +2600,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_491
 **Related archive records:** #ext_491, #ext_609
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/ysabet-marlowe.jpg`
+
 **Record ID:** `ysabet_marlowe`
 </details>
 
@@ -2219,6 +2651,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_505
 **Related archive records:** #ext_505, #ext_613
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/aldwin-crowe.jpg`
+
 **Record ID:** `aldwin_crowe`
 </details>
 
@@ -2248,6 +2696,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Field signals
 **Primary Story Card:** #ext_469
 **Related archive records:** #ext_469, #ext_594
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `banner_standard_bearer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/SER BRYNN CALDER — “THE STANDARD-BEARER · KEEPER OF THE CROWNED RAVEN”.jpg`
+
 **Record ID:** `brynn_calder`
 </details>
 
@@ -2281,6 +2745,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Combat instruction
 **Primary Story Card:** #ext_427
 **Related archive records:** #ext_427, #ext_589
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `banner_master_of_arms`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/SER GARETH BLACKTHORN — “THE IRON HAND · MASTER OF ARMS”.jpg`
+
 **Record ID:** `gareth_blackthorn`
 </details>
 
@@ -2318,6 +2798,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - **Toğrul Garamov:** Chosen brotherhood · Shared history
 **Primary Story Card:** #ext_509
 **Related archive records:** #ext_509, #ext_617
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/kael-draven.jpg`
+
 **Record ID:** `kael_draven`
 </details>
 
@@ -2351,6 +2847,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_412
 **Related archive records:** #ext_412, #ext_574
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `house_marshal`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/SER MALCOLM GREYMARK — “THE HOUSE MARSHAL · MARSHAL OF HOUSE GARAMOV”.jpg`
+
 **Record ID:** `malcolm_greymark`
 </details>
 
@@ -2384,6 +2896,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Field command
 **Primary Story Card:** #ext_423
 **Related archive records:** #ext_423, #ext_585
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `banner_ranged_commander`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/SER OSWIN FLETCHER — “THE RAVEN'S REACH · COMMANDER OF THE BANNER ARCHERS”.jpg`
+
 **Record ID:** `oswin_fletcher`
 </details>
 
@@ -2413,6 +2941,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_417
 **Related archive records:** #ext_417, #ext_579
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `household_guard_captain`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/SER ROLAND ASHCOMBE — “THE SHIELD AT THE DOOR · CAPTAIN OF THE HOUSEHOLD GUARD”.jpg`
+
 **Record ID:** `roland_ashcombe`
 </details>
 
@@ -2446,6 +2990,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_415
 **Related archive records:** #ext_415, #ext_577
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `household_stablemaster`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/SER TRISTAN VALEHART — “KEEPER OF THE STABLES”.jpg`
+
 **Record ID:** `tristan_valehart`
 </details>
 
@@ -2479,6 +3039,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_486
 **Related archive records:** #ext_486, #ext_604
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `companion_advisor`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/serella-garamov.jpg`
+
 **Record ID:** `serella_garamov`
 </details>
 
@@ -2514,6 +3090,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - **Ser Kael Draven:** Assault command
 **Primary Story Card:** #ext_1010
 **Related archive records:** #ext_1010, #ext_1011
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `banner_sergeant_major`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/TAVIAN RUSK — “THE IRON THREAD”.jpg`
+
 **Record ID:** `tavian_rusk`
 </details>
 
@@ -2553,6 +3145,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - **Ser Kael Draven:** Chosen brotherhood · Shared history begins at Widow's Notch
 **Primary Story Card:** #ext_1017
 **Related archive records:** #ext_1017
+**Epithet:** The Black Thorn
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `personal_champion`
+
+**Age field:** 28
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Toğrul Garamov — The Black Thorn ; HOUSE GARAMOV · THE YOUNGER BROTHER OF ELDAR · THE SOVEREIGN'S PERSONAL CHAMPION.jpg`
+
 **Record ID:** `togrul_garamov`
 </details>
 
@@ -2577,6 +3185,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Institutional service
 **Primary Story Card:** #ext_1026
 **Related archive records:** #ext_1026
+**Epithet:** Not separately supplied
+
+**Polity:** Theocracy of Lumenhold
+
+**Recorded location:** Saint's Rest Abbey
+
+**Runtime role:** `cleric`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Abbess Celeste Morn.jpg`
+
 **Record ID:** `sister_celeste_morn`
 </details>
 
@@ -2601,6 +3225,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Institutional service
 **Primary Story Card:** #ext_1027
 **Related archive records:** #ext_1027
+**Epithet:** Not separately supplied
+
+**Polity:** Theocracy of Lumenhold
+
+**Recorded location:** Lumenhold
+
+**Runtime role:** `cleric`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Arch-Prelate Solon Vane — Senior Canonist of the Orthodox Lantern Wing · Lumenhold.jpg`
+
 **Record ID:** `arch_prelate_solon`
 </details>
 
@@ -2636,6 +3276,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - **Arch-Prelate Solon Vane:** Religious authority · Distinct lay and ordained remits
 **Primary Story Card:** #ext_1012
 **Related archive records:** #ext_1012, #ext_1013
+**Epithet:** Not separately supplied
+
+**Polity:** Theocracy of Lumenhold
+
+**Recorded location:** Lumenhold
+
+**Runtime role:** `lay_preacher`
+
+**Age field:** 38
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/ARVEN TALM — “THE HEARTH VOICE”.jpg`
+
 **Record ID:** `arven_talm`
 </details>
 
@@ -2669,6 +3325,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - **Halric Sorne:** Professional disagreement over petition representation and judicial hearing order
 **Primary Story Card:** #ext_1019
 **Related archive records:** #ext_1019
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Grimwater Basin
+
+**Runtime role:** `community_advocate`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/AVELINE DORR — “THE HEARTHS’ UNQUIET VOICE”.jpg`
+
 **Record ID:** `aveline_dorr`
 </details>
 
@@ -2704,6 +3376,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - **Deren Kaust:** Company second-in-command · Senior contract and muster officer
 **Primary Story Card:** #ext_1021
 **Related archive records:** #ext_1021
+**Epithet:** Not separately supplied
+
+**Polity:** The Marcher League
+
+**Recorded location:** Thornwall Keep
+
+**Runtime role:** `mercenary_captain`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/extended/steward-marcher.jpg`
+
 **Record ID:** `berric_kest`
 </details>
 
@@ -2733,6 +3421,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_480
 **Related archive records:** #ext_480, #ext_601
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Captain Maeron Dusk — Commander of the Crown Guard · Royal Palace Defence.jpg`
+
 **Record ID:** `maeron_dusk`
 </details>
 
@@ -2757,6 +3461,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Official records
 **Primary Story Card:** #ext_1028
 **Related archive records:** #ext_1028
+**Epithet:** Not separately supplied
+
+**Polity:** Avarran High Empire
+
+**Recorded location:** Falcrest
+
+**Runtime role:** `chancellor`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Chancellor Lady Mira Solen — Imperial Chancellor of Avarra · Chair of the Pass Council.jpg`
+
 **Record ID:** `mira_solen`
 </details>
 
@@ -2788,6 +3508,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Territorial interests
 **Primary Story Card:** #ext_541
 **Related archive records:** #ext_541, #ext_636
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Goldmere
+
+**Runtime role:** `elector`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/countess-elsbeth-of-goldmere.jpg`
+
 **Record ID:** `elsbeth_goldmere`
 </details>
 
@@ -2831,6 +3567,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_394
 **Related archive records:** #ext_394, #ext_566
+**Epithet:** Not separately supplied
+
+**Polity:** Ordel River Empire
+
+**Recorded location:** Tiravel
+
+**Runtime role:** `challenger`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/dain-orrow.jpg`
+
 **Record ID:** `dain_orrow`
 </details>
 
@@ -2874,6 +3626,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_395
 **Related archive records:** #ext_395, #ext_567
+**Epithet:** Not separately supplied
+
+**Polity:** Avarran High Empire
+
+**Recorded location:** Falcrest
+
+**Runtime role:** `challenger`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/caelia-varden.jpg`
+
 **Record ID:** `caelia_varden`
 </details>
 
@@ -2909,6 +3677,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1004
 **Related archive records:** #ext_1004, #ext_1008
+**Epithet:** Not separately supplied
+
+**Polity:** The Marcher League
+
+**Recorded location:** Thornwall Keep
+
+**Runtime role:** `company_contract_steward`
+
+**Age field:** 40
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/DEREN KAUST — “THE MUSTER STEWARD”.jpg`
+
 **Record ID:** `deren_kaust`
 </details>
 
@@ -2939,6 +3723,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Workplace safety
 **Primary Story Card:** #ext_1020
 **Related archive records:** #ext_1020
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Ironvein & Redoubt
+
+**Runtime role:** `guildmaster`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/DORRIK VASK — THE IRONVEIN MASTER.jpg`
+
 **Record ID:** `dorrik_vask`
 </details>
 
@@ -2963,6 +3763,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Treaty process
 **Primary Story Card:** #ext_1029
 **Related archive records:** #ext_1029
+**Epithet:** Not separately supplied
+
+**Polity:** Principality of Veyrmark
+
+**Recorded location:** Silvercross
+
+**Runtime role:** `diplomat`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Duchess-Consort Helena of Veyrmark — Mistress of the Neutrality Chancery · Silvercross.jpeg`
+
 **Record ID:** `helena_veyrmark`
 </details>
 
@@ -2992,6 +3808,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Public legitimacy
 **Primary Story Card:** #ext_520
 **Related archive records:** #ext_520, #ext_624, #ext_663
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `claimant`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/duke-roderic-vael.jpg`
+
 **Record ID:** `roderic_vael`
 </details>
 
@@ -3016,6 +3848,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1030
 **Related archive records:** #ext_1030
+**Epithet:** Not separately supplied
+
+**Polity:** Eastern Steppe Empire
+
+**Recorded location:** Ordu-Tengir
+
+**Runtime role:** `warrior_heir`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg`
+
 **Record ID:** `edran_sarven`
 </details>
 
@@ -3045,6 +3893,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_461
 **Related archive records:** #ext_461, #ext_591
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `official`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Edrin Vale — Master of Heralds · Keeper of Noble Charters.jpg`
+
 **Record ID:** `edrin_vale`
 </details>
 
@@ -3080,6 +3944,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_378
 **Related archive records:** #ext_378, #ext_552
+**Epithet:** Not separately supplied
+
+**Polity:** Skeld Maritime Empire
+
+**Recorded location:** Kraken's Reach
+
+**Runtime role:** `royal_heir`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/eira-hald.jpg`
+
 **Record ID:** `eira_hald`
 </details>
 
@@ -3115,6 +3995,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Diplomacy
 **Primary Story Card:** #ext_512
 **Related archive records:** #ext_512, #ext_620
+**Epithet:** Not separately supplied
+
+**Polity:** Ashen Empire
+
+**Recorded location:** Aurevannis
+
+**Runtime role:** `ruler`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/darius-varkhan.jpg`
+
 **Record ID:** `darius_varkhan`
 </details>
 
@@ -3152,6 +4048,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Diplomacy
 **Primary Story Card:** #ext_377
 **Related archive records:** #ext_377, #ext_551
+**Epithet:** Not separately supplied
+
+**Polity:** Thornwald Empire
+
+**Recorded location:** Thornhall
+
+**Runtime role:** `ruler`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/maelin-thornhart.jpg`
+
 **Record ID:** `maelin_thornhart`
 </details>
 
@@ -3181,6 +4093,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_544
 **Related archive records:** #ext_544, #ext_639
+**Epithet:** Not separately supplied
+
+**Polity:** Ashen Empire
+
+**Recorded location:** Aurevannis
+
+**Runtime role:** `royal_court`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/empress-seraphine-varkhan.jpg`
+
 **Record ID:** `seraphine_varkhan`
 </details>
 
@@ -3220,6 +4148,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Diplomacy
 **Primary Story Card:** #ext_382
 **Related archive records:** #ext_382, #ext_556
+**Epithet:** Not separately supplied
+
+**Polity:** Ordel River Empire
+
+**Recorded location:** Tiravel
+
+**Runtime role:** `ruler`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/talia-ordel.jpg`
+
 **Record ID:** `talia_ordel`
 </details>
 
@@ -3259,6 +4203,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Diplomacy
 **Primary Story Card:** #ext_384
 **Related archive records:** #ext_384, #ext_558
+**Epithet:** Not separately supplied
+
+**Polity:** Avarran High Empire
+
+**Recorded location:** Falcrest
+
+**Runtime role:** `ruler`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/yseld-avarenne.jpg`
+
 **Record ID:** `yseld_avarenne`
 </details>
 
@@ -3300,6 +4260,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_392
 **Related archive records:** #ext_392, #ext_564
+**Epithet:** Not separately supplied
+
+**Polity:** Thornwald Empire
+
+**Recorded location:** Thornhall
+
+**Runtime role:** `challenger`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/garran-veld.jpg`
+
 **Record ID:** `garran_veld`
 </details>
 
@@ -3331,6 +4307,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Territorial interests
 **Primary Story Card:** #ext_540
 **Related archive records:** #ext_540, #ext_635
+**Epithet:** Not separately supplied
+
+**Polity:** Principality of Veyrmark
+
+**Recorded location:** Silvercross
+
+**Runtime role:** `elector`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/grand-duke-othmar-of-veyrmark.jpg`
+
 **Record ID:** `othmar_veyrmark`
 </details>
 
@@ -3355,6 +4347,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Diplomacy
 **Primary Story Card:** #ext_1031
 **Related archive records:** #ext_1031
+**Epithet:** Not separately supplied
+
+**Polity:** Eastern Steppe Empire
+
+**Recorded location:** Ordu-Tengir
+
+**Runtime role:** `ruler`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/arslan-temur.jpg`
+
 **Record ID:** `arslan_temur`
 </details>
 
@@ -3379,6 +4387,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Production oversight
 **Primary Story Card:** #ext_1032
 **Related archive records:** #ext_1032
+**Epithet:** Not separately supplied
+
+**Polity:** Ordel River Empire
+
+**Recorded location:** Five-Mouths Port
+
+**Runtime role:** `guildmaster`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Guildmistress Verena Bargewell — Chair of the Five-Mouths Delta Syndicate.jpg`
+
 **Record ID:** `verena_bargewell`
 </details>
 
@@ -3422,6 +4446,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_393
 **Related archive records:** #ext_393, #ext_565
+**Epithet:** Not separately supplied
+
+**Polity:** Skeld Maritime Empire
+
+**Recorded location:** Kraken's Reach
+
+**Runtime role:** `challenger`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/haakon-greywake.jpg`
+
 **Record ID:** `haakon_greywake`
 </details>
 
@@ -3461,6 +4501,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_388
 **Related archive records:** #ext_388, #ext_562
+**Epithet:** Not separately supplied
+
+**Polity:** Garam Empire
+
+**Recorded location:** Rimegard
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/hadran-keld.jpg`
+
 **Record ID:** `hadran_keld`
 </details>
 
@@ -3494,6 +4550,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_489
 **Related archive records:** #ext_489, #ext_607, #ext_653
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Frostgate Outer Hall
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/harlan-wycliffe.jpg`
+
 **Record ID:** `harlan_wycliffe`
 </details>
 
@@ -3518,6 +4590,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Maritime logistics
 **Primary Story Card:** #ext_1033
 **Related archive records:** #ext_1033
+**Epithet:** Not separately supplied
+
+**Polity:** Skeld Maritime Empire
+
+**Recorded location:** Kraken's Reach
+
+**Runtime role:** `admiral`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/High Admiral Hakon Strom — Commander of the Iron-Boom Fleet · Skeld Admiralty.jpg`
+
 **Record ID:** `hakon_strom`
 </details>
 
@@ -3542,6 +4630,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Adjudication
 **Primary Story Card:** #ext_1034
 **Related archive records:** #ext_1034
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `jurist`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Edwyn Marr — The High Justiciar · Senior Jurist of the High Throne.jpg`
+
 **Record ID:** `edwyn_marr`
 </details>
 
@@ -3566,6 +4670,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Household governance
 **Primary Story Card:** #ext_1035
 **Related archive records:** #ext_1035
+**Epithet:** Not separately supplied
+
+**Polity:** Ordel River Empire
+
+**Recorded location:** Tiravel
+
+**Runtime role:** `steward`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/High Steward Cassander Ordel — Imperial High Steward · Brother to Empress Talia Ordel.jpeg`
+
 **Record ID:** `cassander_ordel`
 </details>
 
@@ -3590,6 +4710,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Documentary context
 **Primary Story Card:** #ext_1036
 **Related archive records:** #ext_1036
+**Epithet:** Not separately supplied
+
+**Polity:** Principality of Veyrmark
+
+**Recorded location:** Silvercross
+
+**Runtime role:** `scholar_interpreter`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Master Banker Albrecht Silvermint — Senior Assayist of the Silvercross Banking Guild.jpg`
+
 **Record ID:** `ilyan_serat`
 </details>
 
@@ -3614,6 +4750,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1037
 **Related archive records:** #ext_1037
+**Epithet:** Not separately supplied
+
+**Polity:** Skeld Maritime Empire
+
+**Recorded location:** Sea-Wolf Cove
+
+**Runtime role:** `local_sovereign`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/extended/steward-skeld.jpg`
+
 **Record ID:** `haldor_skarn`
 </details>
 
@@ -3638,6 +4790,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1038
 **Related archive records:** #ext_1038
+**Epithet:** Not separately supplied
+
+**Polity:** Garam Empire
+
+**Recorded location:** Frostspire Bastion
+
+**Runtime role:** `regional_lord`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Jarl Torsten Frostmane.jpg`
+
 **Record ID:** `torsten_frostmane`
 </details>
 
@@ -3673,6 +4841,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Force readiness
 **Primary Story Card:** #ext_381
 **Related archive records:** #ext_381, #ext_555
+**Epithet:** Not separately supplied
+
+**Polity:** Ordel River Empire
+
+**Recorded location:** Tiravel
+
+**Runtime role:** `marshal`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Jorin Vass — The River Marshal · Commander of Ordel Flotillas.jpg`
+
 **Record ID:** `jorin_vass`
 </details>
 
@@ -3707,6 +4891,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - **High Justiciar Edwyn Marr:** High Justiciar · Lawful registration and publication review
 **Primary Story Card:** #ext_1014
 **Related archive records:** #ext_1014, #ext_1015
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `crown_custody_examiner`
+
+**Age field:** 45
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/KERRAN VALE — “THE IRON WRIT”.jpg`
+
 **Record ID:** `kerran_vale`
 </details>
 
@@ -3750,6 +4950,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_396
 **Related archive records:** #ext_396, #ext_568
+**Epithet:** Not separately supplied
+
+**Polity:** Eastern Steppe Empire
+
+**Recorded location:** Ordu-Tengir
+
+**Runtime role:** `challenger`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/khasar-tegin.jpg`
+
 **Record ID:** `khasar_tegin`
 </details>
 
@@ -3774,6 +4990,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1039
 **Related archive records:** #ext_1039
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `historical_monarch`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/king-aldric-iii.jpg`
+
 **Record ID:** `aldric_iii`
 </details>
 
@@ -3803,6 +5035,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Diplomacy
 **Primary Story Card:** #ext_408
 **Related archive records:** #ext_408, #ext_571
+**Epithet:** Not separately supplied
+
+**Polity:** Garam Empire
+
+**Recorded location:** Rimegard
+
+**Runtime role:** `ruler`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/king-rovan-iii.jpg`
+
 **Record ID:** `rovan_iii`
 </details>
 
@@ -3832,6 +5080,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_546
 **Related archive records:** #ext_546, #ext_641
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `royal_court`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/queen-dowager-elenora-of-valedorn.jpg`
+
 **Record ID:** `elenora_valemont`
 </details>
 
@@ -3863,6 +5127,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Public legitimacy
 **Primary Story Card:** #ext_506
 **Related archive records:** #ext_506, #ext_614
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `claimant`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/queen-isolde-valemont.jpg`
+
 **Record ID:** `isolde_valemont`
 </details>
 
@@ -3887,6 +5167,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1040
 **Related archive records:** #ext_1040
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `historical_monarch`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/queen-marielle-valemont.jpg`
+
 **Record ID:** `marielle_valemont`
 </details>
 
@@ -3924,6 +5220,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_410
 **Related archive records:** #ext_410, #ext_572
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `ward`
+
+**Age field:** 14
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Lady Evelia Rosethorne — The Rose of Blackthorne.jpg`
+
 **Record ID:** `evelia_rosethorne`
 </details>
 
@@ -3953,6 +5265,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Public legitimacy
 **Primary Story Card:** #ext_521
 **Related archive records:** #ext_521, #ext_625
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `claimant`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/lady-maerwynn-solmere.jpg`
+
 **Record ID:** `maerwynn_solmere`
 </details>
 
@@ -3977,6 +5305,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1041
 **Related archive records:** #ext_1041
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Blackfen
+
+**Runtime role:** `regional_lord`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/baroness-mirelle-ashcombe.jpg`
+
 **Record ID:** `mirelle_ashcombe`
 </details>
 
@@ -4006,6 +5350,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Information security
 **Primary Story Card:** #ext_533
 **Related archive records:** #ext_533, #ext_632
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `intelligence`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Lady Mirena Vaust — The Queen's Master of Whispers · Royal Intelligence Chief.jpg`
+
 **Record ID:** `mirena_vaust`
 </details>
 
@@ -4030,6 +5390,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1042
 **Related archive records:** #ext_1042
+**Epithet:** Not separately supplied
+
+**Polity:** Thornwald Empire
+
+**Recorded location:** Stag's Leap Keep
+
+**Runtime role:** `regional_lord`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Lord Brennan Oakhart.jpg`
+
 **Record ID:** `brennan_oakhart`
 </details>
 
@@ -4059,6 +5435,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_462
 **Related archive records:** #ext_462, #ext_592
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `official`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Lord Chamberlain Othric Pell — Master of the Valedorn Household.jpg`
+
 **Record ID:** `othric_pell`
 </details>
 
@@ -4088,6 +5480,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Territorial interests
 **Primary Story Card:** #ext_473
 **Related archive records:** #ext_473, #ext_596
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Ironvale
+
+**Runtime role:** `elector`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/lord-oswin-ironholt.jpg`
+
 **Record ID:** `oswin_ironholt`
 </details>
 
@@ -4117,6 +5525,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Territorial interests
 **Primary Story Card:** #ext_542
 **Related archive records:** #ext_542, #ext_637
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `elector`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/lord-paramount-cedric-ashbourne.jpg`
+
 **Record ID:** `cedric_ashbourne`
 </details>
 
@@ -4146,6 +5570,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Territorial interests
 **Primary Story Card:** #ext_472
 **Related archive records:** #ext_472, #ext_595
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `elector`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/MAGISTER LYSA QUILL ; Voice of the Chartered Cities · Elector of Valedorn.jpg`
+
 **Record ID:** `lysa_quill`
 </details>
 
@@ -4189,6 +5629,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_397
 **Related archive records:** #ext_397, #ext_569
+**Epithet:** Not separately supplied
+
+**Polity:** Ashen Empire
+
+**Recorded location:** Aurevannis
+
+**Runtime role:** `challenger`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/mahir-qadren.jpg`
+
 **Record ID:** `mahir_qadren`
 </details>
 
@@ -4222,6 +5678,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Community needs
 **Primary Story Card:** #ext_1001
 **Related archive records:** #ext_1001, #ext_1005
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Redmill Market
+
+**Runtime role:** `civilian_organizer`
+
+**Age field:** 34
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/MARA VENN — “THE GRAIN MEASURE”.jpg`
+
 **Record ID:** `mara_venn`
 </details>
 
@@ -4251,6 +5723,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Territorial interests
 **Primary Story Card:** #ext_539
 **Related archive records:** #ext_539, #ext_634
+**Epithet:** Not separately supplied
+
+**Polity:** Garam Empire
+
+**Recorded location:** The Monolith (Great Northern Rampart)
+
+**Runtime role:** `elector`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/MARQUESS VALRIC THORNWALL ; Warden of the North.jpg`
+
 **Record ID:** `valric_thornwall`
 </details>
 
@@ -4280,6 +5768,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Force readiness
 **Primary Story Card:** #ext_525
 **Related archive records:** #ext_525, #ext_627
+**Epithet:** Not separately supplied
+
+**Polity:** Ashen Empire
+
+**Recorded location:** Aurevannis
+
+**Runtime role:** `marshal`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/marshal-severan-korr.jpg`
+
 **Record ID:** `severan_korr`
 </details>
 
@@ -4304,6 +5808,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Commercial risk
 **Primary Story Card:** #ext_1043
 **Related archive records:** #ext_1043
+**Epithet:** Not separately supplied
+
+**Polity:** Principality of Veyrmark
+
+**Recorded location:** Silvercross
+
+**Runtime role:** `banker`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Master Banker Albrecht Silvermint — Senior Assayist of the Silvercross Banking Guild.jpg`
+
 **Record ID:** `albrecht_silvermint`
 </details>
 
@@ -4333,6 +5853,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Recovery
 **Primary Story Card:** #ext_532
 **Related archive records:** #ext_532, #ext_631
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `physician`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Master Corvin Hale — The King's Last Physician · Senior Scholar-Practitioner.jpg`
+
 **Record ID:** `corvin_hale`
 </details>
 
@@ -4357,6 +5893,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Institutional stewardship
 **Primary Story Card:** #ext_1044
 **Related archive records:** #ext_1044
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Ward
+
+**Runtime role:** `academy_headmaster`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/extended/edran-thalen.webp`
+
 **Record ID:** `edran_thalen`
 </details>
 
@@ -4390,6 +5942,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_490
 **Related archive records:** #ext_490, #ext_608
+**Epithet:** Not separately supplied
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Frostgate Citadel & Outer Hall
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/hadrik-stonehand.jpg`
+
 **Record ID:** `hadrik_stonehand`
 </details>
 
@@ -4419,6 +5987,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Source protection
 **Primary Story Card:** #ext_479
 **Related archive records:** #ext_479, #ext_600
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `operative`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Master Severic Nhal — The Veiled Court's Hand · Discreet Intermediary.jpg`
+
 **Record ID:** `severic_nhal`
 </details>
 
@@ -4454,6 +6038,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Transport and supply
 **Primary Story Card:** #ext_380
 **Related archive records:** #ext_380, #ext_554
+**Epithet:** Not separately supplied
+
+**Polity:** Ordel River Empire
+
+**Recorded location:** Tiravel
+
+**Runtime role:** `merchant`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Mina Pell — The Merchant's Ledger · Heir of Ordel Transport Guilds.jpg`
+
 **Record ID:** `mina_pell`
 </details>
 
@@ -4478,6 +6078,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Production oversight
 **Primary Story Card:** #ext_1045
 **Related archive records:** #ext_1045
+**Epithet:** Not separately supplied
+
+**Polity:** Thornwald Empire
+
+**Recorded location:** Thornhall
+
+**Runtime role:** `guildmaster`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Mistress Rowena Briar — Factor-General of the Thornwald Timber & Charcoal Guild.jpg`
+
 **Record ID:** `rowena_briar`
 </details>
 
@@ -4502,6 +6118,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Territorial interests
 **Primary Story Card:** #ext_1046
 **Related archive records:** #ext_311, #ext_1046
+**Epithet:** Not separately supplied
+
+**Polity:** Theocracy of Lumenhold
+
+**Recorded location:** Lumenhold
+
+**Runtime role:** `elector`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/his-holiness-aurelian-ix.jpg`
+
 **Record ID:** `aurelian_ix`
 </details>
 
@@ -4526,6 +6158,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1047
 **Related archive records:** #ext_1047
+**Epithet:** Not separately supplied
+
+**Polity:** Avarran High Empire
+
+**Recorded location:** Falcrest
+
+**Runtime role:** `royal_heir`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Prince Corin Avarenne — Highland Heir of Falcrest · Warden of the Pass-Guard.jpg`
+
 **Record ID:** `corin_avarenne`
 </details>
 
@@ -4555,6 +6203,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Public legitimacy
 **Primary Story Card:** #ext_519
 **Related archive records:** #ext_519, #ext_623
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `claimant`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/prince-edric-aldricson.jpg`
+
 **Record ID:** `edric_aldricson`
 </details>
 
@@ -4594,6 +6258,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_387
 **Related archive records:** #ext_387, #ext_561
+**Epithet:** Not separately supplied
+
+**Polity:** Ashen Empire
+
+**Recorded location:** Aurevannis
+
+**Runtime role:** `royal_heir`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/prince-nadir-varkhan.jpg`
+
 **Record ID:** `nadir_varkhan`
 </details>
 
@@ -4627,6 +6307,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_376
 **Related archive records:** #ext_376, #ext_550
+**Epithet:** Not separately supplied
+
+**Polity:** Thornwald Empire
+
+**Recorded location:** Thornhall
+
+**Runtime role:** `royal_heir`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/prince-orren-thornhart.jpg`
+
 **Record ID:** `orren_thornhart`
 </details>
 
@@ -4656,6 +6352,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Public legitimacy
 **Primary Story Card:** #ext_522
 **Related archive records:** #ext_522, #ext_626
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `claimant`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/prince-tomas-veyr.jpg`
+
 **Record ID:** `tomas_veyr`
 </details>
 
@@ -4697,6 +6409,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_389
 **Related archive records:** #ext_389, #ext_563
+**Epithet:** Not separately supplied
+
+**Polity:** Garam Empire
+
+**Recorded location:** Rimegard
+
+**Runtime role:** `royal_heir`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/princess-amara-garam.jpg`
+
 **Record ID:** `amara_garam`
 </details>
 
@@ -4721,6 +6449,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1048
 **Related archive records:** #ext_1048
+**Epithet:** Not separately supplied
+
+**Polity:** The Marcher League
+
+**Recorded location:** Thornwall Keep
+
+**Runtime role:** `official`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Provost Gideon of the River Ford — Speaker of the Marcher Free Towns · League Assembly.jpg`
+
 **Record ID:** `gideon_marches`
 </details>
 
@@ -4754,6 +6498,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Commercial risk
 **Primary Story Card:** #ext_1002
 **Related archive records:** #ext_1002, #ext_1006
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Blackfen
+
+**Runtime role:** `independent_broker`
+
+**Age field:** 41
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/RELLAN QUIST — “THE LANTERN BROKER”.jpg`
+
 **Record ID:** `rellan_quist`
 </details>
 
@@ -4789,6 +6549,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Works safety
 **Primary Story Card:** #ext_383
 **Related archive records:** #ext_383, #ext_557
+**Epithet:** Not separately supplied
+
+**Polity:** Avarran High Empire
+
+**Recorded location:** Falcrest
+
+**Runtime role:** `engineer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Renna Vale — The Engineer Who Opened the Pass · Imperial Roadwright.jpg`
+
 **Record ID:** `renna_vale`
 </details>
 
@@ -4813,6 +6589,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Household interests
 **Primary Story Card:** #ext_1049
 **Related archive records:** #ext_1049
+**Epithet:** Not separately supplied
+
+**Polity:** Ordel River Empire
+
+**Recorded location:** Troutmarket
+
+**Runtime role:** `community_advocate`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/extended/steward-ordel.jpg`
+
 **Record ID:** `rhela_taryn`
 </details>
 
@@ -4852,6 +6644,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_386
 **Related archive records:** #ext_386, #ext_560
+**Epithet:** Not separately supplied
+
+**Polity:** Eastern Steppe Empire
+
+**Recorded location:** Ordu-Tengir
+
+**Runtime role:** `royal_heir`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/saran-temur.jpg`
+
 **Record ID:** `saran_temur`
 </details>
 
@@ -4887,6 +6695,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Chronicle preservation
 **Primary Story Card:** #ext_1003
 **Related archive records:** #ext_1003, #ext_1007
+**Epithet:** Not separately supplied
+
+**Polity:** Ordel River Empire
+
+**Recorded location:** Tiravel
+
+**Runtime role:** `independent_annalist`
+
+**Age field:** 46
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/SAVIN MERROW — “THE ROADSIDE ANNALIST”.jpg`
+
 **Record ID:** `savin_merrow`
 </details>
 
@@ -4926,6 +6750,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Diplomacy
 **Primary Story Card:** #ext_379
 **Related archive records:** #ext_379, #ext_553
+**Epithet:** Not separately supplied
+
+**Polity:** Skeld Maritime Empire
+
+**Recorded location:** Kraken's Reach
+
+**Runtime role:** `ruler`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/ysra-hald.jpg`
+
 **Record ID:** `ysra_hald`
 </details>
 
@@ -4961,6 +6801,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Recovery
 **Primary Story Card:** #ext_375
 **Related archive records:** #ext_375, #ext_549
+**Epithet:** Not separately supplied
+
+**Polity:** Thornwald Empire
+
+**Recorded location:** Thornhall
+
+**Runtime role:** `physician`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Sela Fen — The Field Surgeon's Oath · Thornwald Triage Surgeon.jpg`
+
 **Record ID:** `sela_fen`
 </details>
 
@@ -4994,6 +6850,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_531
 **Related archive records:** #ext_531, #ext_630
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Valedorn
+
+**Runtime role:** `officer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/garrick-vane.jpg`
+
 **Record ID:** `garrick_vane`
 </details>
 
@@ -5018,6 +6890,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Production oversight
 **Primary Story Card:** #ext_1050
 **Related archive records:** #ext_1050
+**Epithet:** Not separately supplied
+
+**Polity:** Skeld Maritime Empire
+
+**Recorded location:** Saltspire Port
+
+**Runtime role:** `guildmaster`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Shipwright-Matron Freya Skarsdottir — Master of the Saltspire Slipways · Skeld Hull Guild.jpg`
+
 **Record ID:** `freya_skarsdottir`
 </details>
 
@@ -5042,6 +6930,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1051
 **Related archive records:** #ext_1051
+**Epithet:** Not separately supplied
+
+**Polity:** Eastern Steppe Empire
+
+**Recorded location:** Ordu-Tengir
+
+**Runtime role:** `household_steward`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg`
+
 **Record ID:** `tavren_sarven`
 </details>
 
@@ -5077,6 +6981,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_474
 **Related archive records:** #ext_474, #ext_597
+**Epithet:** Not separately supplied
+
+**Polity:** Hollow Crown Citadel
+
+**Recorded location:** Hollow Crown Citadel
+
+**Runtime role:** `ancient_threat`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/the-pale-marshal.jpg`
+
 **Record ID:** `pale_marshal`
 </details>
 
@@ -5122,6 +7042,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_398
 **Related archive records:** #ext_398, #ext_570
+**Epithet:** Not separately supplied
+
+**Polity:** Garam Empire
+
+**Recorded location:** Rimegard
+
+**Runtime role:** `challenger`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/torvan-keld.jpg`
+
 **Record ID:** `torvan_keld`
 </details>
 
@@ -5157,6 +7093,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_385
 **Related archive records:** #ext_385, #ext_559, #ext_691
+**Epithet:** Not separately supplied
+
+**Polity:** Eastern Steppe Empire
+
+**Recorded location:** Ordu-Tengir
+
+**Runtime role:** `clan_lord`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Tumar Bek — The Unbowed Clan Lord · Eastern Steppe Grazing League.jpg`
+
 **Record ID:** `tumar_bek`
 </details>
 
@@ -5186,6 +7138,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_538
 **Related archive records:** #ext_538, #ext_633
+**Epithet:** Not separately supplied
+
+**Polity:** Ashen Empire
+
+**Recorded location:** Aurevannis
+
+**Runtime role:** `royal_court`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/vaelora-varkhan.jpg`
+
 **Record ID:** `vaelora_varkhan`
 </details>
 
@@ -5215,6 +7183,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_529
 **Related archive records:** #ext_529, #ext_629, #ext_675, #ext_746
+**Epithet:** Not separately supplied
+
+**Polity:** Valedorn Crownlands
+
+**Recorded location:** Blackfen
+
+**Runtime role:** `revolutionary`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/veyra-sorn.jpg`
+
 **Record ID:** `veyra_sorn`
 </details>
 
@@ -5239,6 +7223,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1052
 **Related archive records:** #ext_390, #ext_481, #ext_547, #ext_642, #ext_771, #ext_1052
+**Epithet:** Not separately supplied
+
+**Polity:** Hollow Crown Citadel
+
+**Recorded location:** Hollow Crown Citadel
+
+**Runtime role:** `ancient_threat`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/vhalzareth.jpg`
+
 **Record ID:** `vhalzareth`
 </details>
 
@@ -5263,6 +7263,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Official records
 **Primary Story Card:** #ext_1053
 **Related archive records:** #ext_1053
+**Epithet:** Not separately supplied
+
+**Polity:** Ashen Empire
+
+**Recorded location:** Aurevannis
+
+**Runtime role:** `chancellor`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/Vizier Zahra al-Khalid — Grand Vizier of the Aurevannis Chancery · Ashen Treasury.jpeg`
+
 **Record ID:** `zahra_khalid`
 </details>
 
@@ -5292,6 +7308,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_543
 **Related archive records:** #ext_543, #ext_638
+**Epithet:** Not separately supplied
+
+**Polity:** The Marcher League
+
+**Recorded location:** Vuković Riverwatch
+
+**Runtime role:** `regional_leader`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** false
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/VOIVODE DRAGOMIR VUKOVIĆ ; The Warden of the River Marches.jpg`
+
 **Record ID:** `dragomir_vukovic`
 </details>
 
@@ -5332,6 +7364,22 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 - **Eldar Garamov:** Sovereign authority over the lawful Deep Reach
 **Primary Story Card:** #ext_1016
 **Related archive records:** #ext_1016
+**Epithet:** The Frost-Ledger
+
+**Polity:** Garamov Domain
+
+**Recorded location:** Blackthorne Keep
+
+**Runtime role:** `engineer`
+
+**Age field:** not supplied
+
+**At Blackthorne on Day 1:** true
+
+**Eldar identity flag:** false
+
+**Artwork asset:** `assets/art/characters/KORVIN VARGA — “THE FROST-LEDGER”.jpg`
+
 **Record ID:** `korvin_varga`
 </details>
 
@@ -5339,23 +7387,23 @@ _Basis:_ provisional role-based editorial estimate; not canon-established person
 
 ## The polities
 
-The structured world register contains 13 political entities. The seven living empires are only seven of them; the High Capital, protected Domain and smaller sovereign or civic entities are counted separately.
+The structured world register contains 13 political entities. The seven living empires are only seven of them; the High Capital, protected Domain and smaller sovereign or civic entities are counted separately. Names, short names, seats, rulers, elector-seat flags and heraldic colour values below come from the committed polity data.
 
-| Polity | Seat / capital | Ruler / authority | Elector seat |
-|---|---|---|---|
-| Garamov Domain | Blackthorne Keep | Eldar Garamov | No |
-| Garam Empire | Rimegard | King Rovan III | No |
-| Valedorn Crownlands | Valedorn | Queen Isolde Valemont | No |
-| Ashen Empire | Aurevannis | Emperor Darius Varkhan | No |
-| Eastern Steppe Empire | Ordu-Tengir | Great Khan Arslan Temur | No |
-| Avarran High Empire | Falcrest | Empress Yseld Avarenne | No |
-| Ordel River Empire | Tiravel | Empress Talia Ordel | No |
-| Skeld Maritime Empire | Kraken's Reach | Sea-Empress Ysra Hald | No |
-| Thornwald Empire | Thornhall | Empress Maelin Thornhart | No |
-| Principality of Veyrmark | Silvercross | Grand Duke Othmar | No |
-| Theocracy of Lumenhold | Lumenhold | Pontiff-King Aurelian IX | No |
-| The Marcher League | Thornwall Keep | Lord Paramount Cedric Ashbourne | No |
-| Hollow Crown Citadel | Hollow Crown Citadel | Vhalzareth (Unconfirmed) | No |
+| Polity | Short name | Capital / seat | Ruler / authority | Elector seat | Record colors |
+|---|---|---|---|---|---|
+| Garamov Domain | Garamov | Blackthorne Keep | Eldar Garamov | No | #c8a258 / #ebd294 |
+| Garam Empire | Garam | Rimegard | King Rovan III | No | #5c7c92 / #9cc0d6 |
+| Valedorn Crownlands | Valedorn | Valedorn | Queen Isolde Valemont | No | #a8474b / #df8c8f |
+| Ashen Empire | Ashen | Aurevannis | Emperor Darius Varkhan | No | #9b5c43 / #d6977d |
+| Eastern Steppe Empire | Steppe | Ordu-Tengir | Great Khan Arslan Temur | No | #b48b48 / #e5c683 |
+| Avarran High Empire | Avarra | Falcrest | Empress Yseld Avarenne | No | #5a7396 / #a5bddf |
+| Ordel River Empire | Ordel | Tiravel | Empress Talia Ordel | No | #467c79 / #8ec4be |
+| Skeld Maritime Empire | Skeld | Kraken's Reach | Sea-Empress Ysra Hald | No | #3f6c78 / #84b7c4 |
+| Thornwald Empire | Thornwald | Thornhall | Empress Maelin Thornhart | No | #506f49 / #98ba8e |
+| Principality of Veyrmark | Veyrmark | Silvercross | Grand Duke Othmar | No | #6d28d9 / #bbb5d1 |
+| Theocracy of Lumenhold | Lumenhold | Lumenhold | Pontiff-King Aurelian IX | No | #ca8a04 / #fde68a |
+| The Marcher League | Marcher League | Thornwall Keep | Lord Paramount Cedric Ashbourne | No | #4d7c0f / #bef264 |
+| Hollow Crown Citadel | Hollow Crown | Hollow Crown Citadel | Vhalzareth (Unconfirmed) | No | #593d4a / #ad8496 |
 
 ---
 
@@ -5366,7 +7414,11 @@ All **120 settlement records** are included below. Each entry preserves its reco
 <details>
 <summary><strong>001 · Blackthorne Keep</strong> — capital · Population 4,400 · Garrison 240</summary>
 Eldar Garamov's ancestral fortress built of Graveglass Quarry stone and Slate Widow roofing above Blackthorne Ward (4,400 residents), housing the Great Survey Archive, Garamov Mint, Garamov Family Vault, Winter Reserve Granaries, Blackthorne Infirmary, Black Banner Bastion, and Aliya's Rose Garden.
-**Polity:** Garamov Domain · **Terrain:** mountain_keep · **Record ID:** `blackthorne_keep`
+**Polity:** Garamov Domain · **Terrain:** mountain_keep · **Normalized map coordinates:** nx 0.34668, ny 0.380859
+
+**Artwork asset:** `assets/art/locations/blackthorne-keep.jpg`
+
+**Record ID:** `blackthorne_keep`
 **Status:** Capital · Inside the surveyed Garamov Domain
 **World coordinates:** x 5680, y 3120 (map plane 16384 × 8192)
 **Characters listed as present:** Eldar Garamov, Aliya Jamiyeva, vane_garamov, Cedric Ravenshield, Serella Garamov, Cassian Garamov, Master Garran Holt, Lord Lucien Veyne, Master Odran Voss, Ser Kael Draven, Ser Aldwin Crowe, Mistress Ysabet Marlowe, Mistress Elowen, Dame Seraphine Ashford, Lord Mathias Wrenford, Mistress Isolde Fenwick, Ser Tristan Valehart, Lady Eveline Rosenthal, Darian Garamov, Ser Malcolm Greymark, Lord Hugh Fenmere, Lord Alistair Penrose, Ser Roland Ashcombe, Master Benedict Crownhall, Master Corvin Steelwright, Lord Garrick Morn, Ser Oswin Fletcher, Master Edric Stoneward, Lord Roderic Vale, Ser Gareth Blackthorn, Commander Halric Voss, Ser Brynn Calder, Captain Torren Reed, evelyne_marcell, Lady Beatrice Fenwick, Mistress Nella Reed, Lady Ysoria Vale, Toğrul Garamov, Tavian Rusk, Halric Sorne
@@ -5375,7 +7427,11 @@ Eldar Garamov's ancestral fortress built of Graveglass Quarry stone and Slate Wi
 <details>
 <summary><strong>002 · Frostgate Citadel &amp; Outer Hall</strong> — city · Population 3,600 · Garrison 180</summary>
 Southern gate-town guarding Frostgate Watershed (3,600 residents) along the climbing Rimegate Road and Gatewatch. Site of Eldar's 14-hour Frostgate Relief rescue at age 18; envoys meet strictly at the Outer Hall while caravans trade at the external Exchange Yard.
-**Polity:** Garamov Domain · **Terrain:** alpine_pass · **Record ID:** `frostgate`
+**Polity:** Garamov Domain · **Terrain:** alpine_pass · **Normalized map coordinates:** nx 0.359497, ny 0.432129
+
+**Artwork asset:** `assets/art/locations/Frostgate Citadel — The Main Authorized Entrance · Mountain-Pass Inspection Fortress.jpeg`
+
+**Record ID:** `frostgate`
 **Status:** Inside the surveyed Garamov Domain · Crossing / controlled passage
 **World coordinates:** x 5890, y 3540 (map plane 16384 × 8192)
 **Characters listed as present:** Master Hadrik Stonehand
@@ -5384,7 +7440,11 @@ Southern gate-town guarding Frostgate Watershed (3,600 residents) along the clim
 <details>
 <summary><strong>003 · Ironvein &amp; Redoubt</strong> — town · Population 2,900 · Garrison 110</summary>
 Industrial heart of the Domain (2,900 residents), tied to Deep Crown Mine, Redvein Mine, Moonless Vault, and Coldflame Drift.
-**Polity:** Garamov Domain · **Terrain:** highland_mines · **Record ID:** `ironvein`
+**Polity:** Garamov Domain · **Terrain:** highland_mines · **Normalized map coordinates:** nx 0.328369, ny 0.407715
+
+**Artwork asset:** `assets/art/locations/Ironvein Redoubt — Garamov Domain · Mining and Industrial Junction.jpeg`
+
+**Record ID:** `ironvein`
 **Status:** Inside the surveyed Garamov Domain
 **World coordinates:** x 5380, y 3340 (map plane 16384 × 8192)
 **Characters listed as present:** Dorrik Vask
@@ -5393,7 +7453,11 @@ Industrial heart of the Domain (2,900 residents), tied to Deep Crown Mine, Redve
 <details>
 <summary><strong>004 · Grimwater Basin</strong> — town · Population 2,200 · Garrison 80</summary>
 Valley mills, sawmills, tanneries, and winter fodder terraces along the Grimwater Causeway (2,200 residents).
-**Polity:** Garamov Domain · **Terrain:** valley_river · **Record ID:** `grimwater`
+**Polity:** Garamov Domain · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.36499, ny 0.388184
+
+**Artwork asset:** `assets/art/locations/Grimwater Basin — The Mill-Sluice.jpeg`
+
+**Record ID:** `grimwater`
 **Status:** Inside the surveyed Garamov Domain
 **World coordinates:** x 5980, y 3180 (map plane 16384 × 8192)
 **Characters listed as present:** Aveline Dorr
@@ -5402,7 +7466,11 @@ Valley mills, sawmills, tanneries, and winter fodder terraces along the Grimwate
 <details>
 <summary><strong>005 · Greybridge Bastion</strong> — town · Population 1,350 · Garrison 90</summary>
 Western stone bridge and bastion controlling Crowglass Forest timber routes and western entry permits (1,350 residents). Site of the four-day Greybridge Supply Operation (Eldar age 28), prompting Marshal Severan Korr's note: "He chose the bridge over the glory."
-**Polity:** Garamov Domain · **Terrain:** bridge_crossing · **Record ID:** `greybridge`
+**Polity:** Garamov Domain · **Terrain:** bridge_crossing · **Normalized map coordinates:** nx 0.318604, ny 0.373535
+
+**Artwork asset:** `assets/art/locations/Greybridge Bastion — Western River Defence · Guardian of the Crossing.jpeg`
+
+**Record ID:** `greybridge`
 **Status:** Inside the surveyed Garamov Domain · Crossing / controlled passage
 **World coordinates:** x 5220, y 3060 (map plane 16384 × 8192)
 </details>
@@ -5410,7 +7478,11 @@ Western stone bridge and bastion controlling Crowglass Forest timber routes and 
 <details>
 <summary><strong>006 · Rimewatch Fort &amp; Night's Crown</strong> — fort · Population 480 · Garrison 95</summary>
 High observation shelter beneath Night's Crown (5,460 m) coordinating the 11 permanent signal towers and 20 seasonal watch posts across the 565.0 km perimeter.
-**Polity:** Garamov Domain · **Terrain:** alpine_pass · **Record ID:** `rimewatch_fort`
+**Polity:** Garamov Domain · **Terrain:** alpine_pass · **Normalized map coordinates:** nx 0.343018, ny 0.334473
+
+**Artwork asset:** `assets/art/locations/Rimewatch Fort — Northern Observation and Emergency Shelter.jpeg`
+
+**Record ID:** `rimewatch_fort`
 **Status:** Inside the surveyed Garamov Domain
 **World coordinates:** x 5620, y 2740 (map plane 16384 × 8192)
 </details>
@@ -5418,7 +7490,11 @@ High observation shelter beneath Night's Crown (5,460 m) coordinating the 11 per
 <details>
 <summary><strong>007 · Widow's Notch Sealfort</strong> — fort · Population 220 · Garrison 75</summary>
 Guards Pillar P-116 and the condemned 19 km Widow's Notch Track—permanently barred to lawful traffic under Domain law. Site of the brutal 9-hour night defence (Eldar age 24) memorialized in the Chronicle of Fallen Names.
-**Polity:** Garamov Domain · **Terrain:** alpine_pass · **Record ID:** `widows_notch`
+**Polity:** Garamov Domain · **Terrain:** alpine_pass · **Normalized map coordinates:** nx 0.324097, ny 0.344238
+
+**Artwork asset:** `assets/art/locations/Widow's Notch Sealfort — The Closed Frontier and Condemned Track.jpeg`
+
+**Record ID:** `widows_notch`
 **Status:** Inside the surveyed Garamov Domain · Crossing / controlled passage
 **World coordinates:** x 5310, y 2820 (map plane 16384 × 8192)
 </details>
@@ -5426,7 +7502,11 @@ Guards Pillar P-116 and the condemned 19 km Widow's Notch Track—permanently ba
 <details>
 <summary><strong>008 · Rimegard</strong> — capital · Population 118,000 · Garrison 4,800</summary>
 Fortified winter capital of the Garam Empire and seat of King Rovan III, Princess Amara Garam, and Grand Constable Hadran Keld. Anchored by the Grand Timber Sledge-Ramp, Storehouse Oath granaries, and the third authenticated copy of the Great Garamov Survey.
-**Polity:** Garam Empire · **Terrain:** winter_city · **Record ID:** `rimegard`
+**Polity:** Garam Empire · **Terrain:** winter_city · **Normalized map coordinates:** nx 0.268555, ny 0.266113
+
+**Artwork asset:** `assets/art/locations/rimegard.jpg`
+
+**Record ID:** `rimegard`
 **Status:** Capital
 **World coordinates:** x 4400, y 2180 (map plane 16384 × 8192)
 **Characters listed as present:** King Rovan III, Princess Amara Garam, Hadran Keld, Torvan Keld
@@ -5435,7 +7515,11 @@ Fortified winter capital of the Garam Empire and seat of King Rovan III, Princes
 <details>
 <summary><strong>009 · The Monolith (Great Northern Rampart)</strong> — fort · Population 14,000 · Garrison 3,200</summary>
 Layered northern rampart sections, earthworks, and watch-forts guarding Garam's northern reach.
-**Polity:** Garam Empire · **Terrain:** winter_fort · **Record ID:** `the_monolith`
+**Polity:** Garam Empire · **Terrain:** winter_fort · **Normalized map coordinates:** nx 0.372314, ny 0.148926
+
+**Artwork asset:** `assets/art/locations/the-monolith.jpg`
+
+**Record ID:** `the_monolith`
 **World coordinates:** x 6100, y 1220 (map plane 16384 × 8192)
 **Characters listed as present:** Marquess Valric Thornwall
 </details>
@@ -5443,7 +7527,11 @@ Layered northern rampart sections, earthworks, and watch-forts guarding Garam's 
 <details>
 <summary><strong>010 · Valedorn</strong> — capital · Population 240,000 · Garrison 5,200</summary>
 High Capital of the known world—framing Lion Square, Redmill Market, the Cathedral of the First Light, and High Justiciar Edwyn Marr's Court of Heralds. Upon King Aldric III's death at Dawn Watch, five claimants contest the Lion Crown while the Seven Electors weigh Recognition.
-**Polity:** Valedorn Crownlands · **Terrain:** walled_city · **Record ID:** `valedorn_city`
+**Polity:** Valedorn Crownlands · **Terrain:** walled_city · **Normalized map coordinates:** nx 0.429688, ny 0.494385
+
+**Artwork asset:** `assets/art/locations/Valedorn — The High Capital · Exterior Panorama of the High Throne.jpeg`
+
+**Record ID:** `valedorn_city`
 **Status:** Capital
 **World coordinates:** x 7040, y 4050 (map plane 16384 × 8192)
 **Characters listed as present:** Queen Isolde Valemont, Prince Edric Aldricson, Duke Roderic Vael, Lady Maerwynn Solmere, Prince Tomas Veyr, Queen Dowager Elenora of Valedorn, Lord Paramount Cedric Ashbourne, Ser Garrick Vane, Magister Lysa Quill, High Justiciar Edwyn Marr, Master Corvin Hale, Lady Mirena Vaust, Captain Maeron Dusk, Lord Chamberlain Othric Pell, Edrin Vale, Master Severic Nhal, Lady Evelia Rosethorne, Kerran Vale
@@ -5452,7 +7540,11 @@ High Capital of the known world—framing Lion Square, Redmill Market, the Cathe
 <details>
 <summary><strong>011 · Blackfen</strong> — city · Population 28,500 · Garrison 1,850</summary>
 Marshland barony controlling the fortified stone bridge, causeway toll bar, Twin Basalt Watchtowers, and Grand Sounding-Post between Valedorn, Goldmere, and Ironvale.
-**Polity:** Valedorn Crownlands · **Terrain:** blackfen_bridge · **Record ID:** `blackfen`
+**Polity:** Valedorn Crownlands · **Terrain:** blackfen_bridge · **Normalized map coordinates:** nx 0.463867, ny 0.563965
+
+**Artwork asset:** `assets/art/locations/blackfen.jpg`
+
+**Record ID:** `blackfen`
 **World coordinates:** x 7600, y 4620 (map plane 16384 × 8192)
 **Characters listed as present:** Lady Mirelle Ashcombe, Veyra Sorn, Rellan Quist
 </details>
@@ -5460,7 +7552,11 @@ Marshland barony controlling the fortified stone bridge, causeway toll bar, Twin
 <details>
 <summary><strong>012 · Goldmere</strong> — city · Population 74,000 · Garrison 2,200</summary>
 Fertile agricultural breadbasket under Countess Elsbeth—whose weighhouses and grain convoys sustain cities and winter realms across the continent.
-**Polity:** Valedorn Crownlands · **Terrain:** fertile_plains · **Record ID:** `goldmere`
+**Polity:** Valedorn Crownlands · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.532227, ny 0.628662
+
+**Artwork asset:** `assets/art/locations/goldmere.jpg`
+
+**Record ID:** `goldmere`
 **World coordinates:** x 8720, y 5150 (map plane 16384 × 8192)
 **Characters listed as present:** Countess Elsbeth of Goldmere
 </details>
@@ -5468,7 +7564,11 @@ Fertile agricultural breadbasket under Countess Elsbeth—whose weighhouses and 
 <details>
 <summary><strong>013 · Ironvale</strong> — city · Population 52,000 · Garrison 2,100</summary>
 Water-powered bellows and trip-hammers of Lord Oswin Ironholt—primary source of smelted iron, plate harness repairs, and siege hardware.
-**Polity:** Valedorn Crownlands · **Terrain:** highland_mines · **Record ID:** `ironvale`
+**Polity:** Valedorn Crownlands · **Terrain:** highland_mines · **Normalized map coordinates:** nx 0.355225, ny 0.616455
+
+**Artwork asset:** `assets/art/locations/Ironvale — Elector Territory under the High Throne · The Mining and Foundry Centre.jpeg`
+
+**Record ID:** `ironvale`
 **World coordinates:** x 5820, y 5050 (map plane 16384 × 8192)
 **Characters listed as present:** Lord Oswin Ironholt
 </details>
@@ -5476,7 +7576,11 @@ Water-powered bellows and trip-hammers of Lord Oswin Ironholt—primary source o
 <details>
 <summary><strong>014 · Lumenhold</strong> — capital · Population 68,000 · Garrison 2,600</summary>
 Seat of the Church of First Light, holding one of the Seven Elector votes and authenticating coronation oaths.
-**Polity:** Theocracy of Lumenhold · **Terrain:** walled_city · **Record ID:** `lumenhold`
+**Polity:** Theocracy of Lumenhold · **Terrain:** walled_city · **Normalized map coordinates:** nx 0.551758, ny 0.50293
+
+**Artwork asset:** `assets/art/locations/Lumenhold — The Theocratic Crown-State · Seat of the Pontiff-King.jpeg`
+
+**Record ID:** `lumenhold`
 **Status:** Capital
 **World coordinates:** x 9040, y 4120 (map plane 16384 × 8192)
 **Characters listed as present:** Pontiff-King Aurelian IX, Arch-Prelate Solon Vane, Arven Talm
@@ -5485,7 +7589,11 @@ Seat of the Church of First Light, holding one of the Seven Elector votes and au
 <details>
 <summary><strong>015 · Aurevannis</strong> — capital · Population 215,000 · Garrison 6,200</summary>
 Capital of Emperor Darius Varkhan, Empress Seraphine Varkhan, Prince Nadir, and Marshal Severan Korr—ivory stone, copper-lit avenues, medical academy, and paved supply depots, wholly distinct from Vhalzareth's Severed Legions.
-**Polity:** Ashen Empire · **Terrain:** walled_city · **Record ID:** `aurevannis`
+**Polity:** Ashen Empire · **Terrain:** walled_city · **Normalized map coordinates:** nx 0.269165, ny 0.670166
+
+**Artwork asset:** `assets/art/factions/Aurevannis — Modern Ashen Empire · The Imperial Seat of Darius Varkhan.jpg`
+
+**Record ID:** `aurevannis`
 **Status:** Capital
 **World coordinates:** x 4410, y 5490 (map plane 16384 × 8192)
 **Characters listed as present:** Emperor Darius Varkhan, Empress Seraphine Varkhan, Prince Nadir Varkhan, Marshal Severan Korr, Vaelora Varkhan, Mahir Qadren, Vizier Zahra al-Khalid
@@ -5494,7 +7602,11 @@ Capital of Emperor Darius Varkhan, Empress Seraphine Varkhan, Prince Nadir, and 
 <details>
 <summary><strong>016 · Ordu-Tengir</strong> — capital · Population 64,000 · Garrison 3,800</summary>
 Recognized seasonal assembly ground of Great Khan Arslan Temur, built around the Sun-Dial Citadel and steppe caravan wells.
-**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Record ID:** `ordu_tengir`
+**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Normalized map coordinates:** nx 0.678711, ny 0.292969
+
+**Artwork asset:** `assets/art/locations/Ordu-Tengir — Eastern Steppe Imperial Assembly Seat · The City That Moves with the Seasons.jpeg`
+
+**Record ID:** `ordu_tengir`
 **Status:** Capital
 **World coordinates:** x 11120, y 2400 (map plane 16384 × 8192)
 **Characters listed as present:** Great Khan Arslan Temur, Saran Temur, Khasar Tegin, Tumar Bek, Tavren Sarven, Edran Sarven
@@ -5503,7 +7615,11 @@ Recognized seasonal assembly ground of Great Khan Arslan Temur, built around the
 <details>
 <summary><strong>017 · Falcrest</strong> — capital · Population 82,000 · Garrison 3,900</summary>
 Terraced cliffside fortress of Empress Yseld Avarenne guarding the Avarran Passchain.
-**Polity:** Avarran High Empire · **Terrain:** cliff_pass · **Record ID:** `falcrest`
+**Polity:** Avarran High Empire · **Terrain:** cliff_pass · **Normalized map coordinates:** nx 0.230103, ny 0.494385
+
+**Artwork asset:** `assets/art/locations/Falcrest — Avarran High Empire · The Fortress Capital of the Mountain Passes.jpeg`
+
+**Record ID:** `falcrest`
 **Status:** Capital
 **World coordinates:** x 3770, y 4050 (map plane 16384 × 8192)
 **Characters listed as present:** Empress Yseld Avarenne, Dame Caelia Varden, Renna Vale, Prince Corin Avarenne, Chancellor Lady Mira Solen
@@ -5512,7 +7628,11 @@ Terraced cliffside fortress of Empress Yseld Avarenne guarding the Avarran Passc
 <details>
 <summary><strong>018 · Tiravel</strong> — capital · Population 165,000 · Garrison 4,200</summary>
 River capital of Empress Talia Ordel, guarded by the Broken Arch aqueduct-gate and Crown Sluice-Gates.
-**Polity:** Ordel River Empire · **Terrain:** valley_river · **Record ID:** `tiravel`
+**Polity:** Ordel River Empire · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.681152, ny 0.57251
+
+**Artwork asset:** `assets/art/locations/Tiravel — Ordel River Empire · The Great River Capital.jpeg`
+
+**Record ID:** `tiravel`
 **Status:** Capital
 **World coordinates:** x 11160, y 4690 (map plane 16384 × 8192)
 **Characters listed as present:** Empress Talia Ordel, Dain Orrow, Jorin Vass, Mina Pell, High Steward Cassander Ordel, Savin Merrow
@@ -5521,7 +7641,11 @@ River capital of Empress Talia Ordel, guarded by the Broken Arch aqueduct-gate a
 <details>
 <summary><strong>019 · Kraken's Reach</strong> — capital · Population 92,000 · Garrison 3,400</summary>
 Safe harbour of Sea-Empress Ysra Hald protected by a stone breakwater and mechanically raised Iron Boom.
-**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Record ID:** `krakens_reach`
+**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.109009, ny 0.350464
+
+**Artwork asset:** `assets/art/locations/Kraken's Reach — Skeld Maritime Empire · The Great Northern Harbour Capital.jpeg`
+
+**Record ID:** `krakens_reach`
 **Status:** Capital
 **World coordinates:** x 1786, y 2871 (map plane 16384 × 8192)
 **Characters listed as present:** Sea-Empress Ysra Hald, Eira Hald, Haakon Greywake, High Admiral Hakon Strom
@@ -5530,7 +7654,11 @@ Safe harbour of Sea-Empress Ysra Hald protected by a stone breakwater and mechan
 <details>
 <summary><strong>020 · Thornhall</strong> — capital · Population 105,000 · Garrison 4,100</summary>
 Ancient oak-and-stone seat of Empress Maelin Thornhart, Prince Orren Thornhart, and field surgeon Sela Fen, shielded by the flooded ditches and timber obstacles of the Charcoal Trenches and sacred Guest-Right law.
-**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Record ID:** `thornhall`
+**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Normalized map coordinates:** nx 0.513306, ny 0.725098
+
+**Artwork asset:** `assets/art/locations/Thornhall — Thornwald Empire · The Capital Beneath the Ancient Forest.jpeg`
+
+**Record ID:** `thornhall`
 **Status:** Capital
 **World coordinates:** x 8410, y 5940 (map plane 16384 × 8192)
 **Characters listed as present:** Empress Maelin Thornhart, Prince Orren Thornhart, Garran Veld, Sela Fen, Mistress Rowena Briar
@@ -5539,7 +7667,11 @@ Ancient oak-and-stone seat of Empress Maelin Thornhart, Prince Orren Thornhart, 
 <details>
 <summary><strong>021 · Silvercross</strong> — capital · Population 76,000 · Garrison 2,500</summary>
 Neutral crown-state of Grand Duke Othmar under the Veyrmark Neutrality Statute, holding one of the Seven Elector votes.
-**Polity:** Principality of Veyrmark · **Terrain:** fertile_plains · **Record ID:** `silvercross`
+**Polity:** Principality of Veyrmark · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.628052, ny 0.469971
+
+**Artwork asset:** `assets/art/locations/Silvercross — Sovereign Crown of Veyrmark · The Grand Duke's Seat.jpeg`
+
+**Record ID:** `silvercross`
 **Status:** Capital
 **World coordinates:** x 10290, y 3850 (map plane 16384 × 8192)
 **Characters listed as present:** Grand Duke Othmar, Duchess-Consort Helena of Veyrmark, Master Banker Albrecht Silvermint, Ilyan Serat
@@ -5548,14 +7680,22 @@ Neutral crown-state of Grand Duke Othmar under the Veyrmark Neutrality Statute, 
 <details>
 <summary><strong>022 · Elyrath (Ruined First Capital)</strong> — ruin · Population 340 · Garrison 180</summary>
 Shattered terraced capital of Vhalzareth's Forgotten First Empire, broken after eleven winters of coalition attrition led in part by river-captain Orren of the Low Fords—primary evidence source for the unresolved Seven Seals.
-**Polity:** Hollow Crown Citadel · **Terrain:** ruined_steppe · **Record ID:** `elyrath_ruins`
+**Polity:** Hollow Crown Citadel · **Terrain:** ruined_steppe · **Normalized map coordinates:** nx 0.812378, ny 0.678711
+
+**Artwork asset:** `assets/art/locations/Elyrath Ruins — Sunken First Seat.jpeg`
+
+**Record ID:** `elyrath_ruins`
 **World coordinates:** x 13310, y 5560 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>023 · Hollow Crown Citadel</strong> — fort · Population 4,200 · Garrison 3,100</summary>
 Remote fortress tied to Vhalzareth, the Pale Marshal, and disputed records of the Severed Legions. Finite garrison and routes; not an eighth living empire.
-**Polity:** Hollow Crown Citadel · **Terrain:** cliff_pass · **Record ID:** `hollow_crown_citadel`
+**Polity:** Hollow Crown Citadel · **Terrain:** cliff_pass · **Normalized map coordinates:** nx 0.912476, ny 0.79834
+
+**Artwork asset:** `assets/art/locations/hollow-crown-citadel.jpg`
+
+**Record ID:** `hollow_crown_citadel`
 **World coordinates:** x 14950, y 6540 (map plane 16384 × 8192)
 **Characters listed as present:** Vhalzareth (Unconfirmed), The Pale Marshal
 </details>
@@ -5563,7 +7703,11 @@ Remote fortress tied to Vhalzareth, the Pale Marshal, and disputed records of th
 <details>
 <summary><strong>024 · Blackthorne Ward</strong> — town · Population 4,400 · Garrison 180</summary>
 Blackthorne Ward (The Seat-Town Below) — Town in Blackthorn Vale. Pop 4,400, Garrison 180. Garamov Mint, Hall of Petitions, Infirmary, Winter Granaries. Peak presence — BLACKTHORNE WARD: Peak Prosperous • Peak Orderly • Peak Fortified • Peak Bustling • Peak Picturesque. The prosperous seat-town below the Keep, with courts, mint, workshops, infirmary, granaries, guarded approaches, busy markets and a lived-in civic order.
-**Polity:** Garamov Domain · **Terrain:** highland_mines · **Record ID:** `blackthorne_ward`
+**Polity:** Garamov Domain · **Terrain:** highland_mines · **Normalized map coordinates:** nx 0.350037, ny 0.391235
+
+**Artwork asset:** `assets/art/locations/Blackthorne Ward — The Seat-Town Below.jpeg`
+
+**Record ID:** `blackthorne_ward`
 **Status:** Inside the surveyed Garamov Domain
 **World coordinates:** x 5735, y 3205 (map plane 16384 × 8192)
 </details>
@@ -5571,7 +7715,11 @@ Blackthorne Ward (The Seat-Town Below) — Town in Blackthorn Vale. Pop 4,400, G
 <details>
 <summary><strong>025 · Frostgate Outer Hall</strong> — crossing · Population 280 · Garrison 40</summary>
 Frostgate Outer Hall — The Uncrossed Threshold. This existing crossing node remains outside the surveyed Domain: envoys, Rimegard clerks and merchants conduct business here without entering. The flagstone where King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Frost Marshal Roderan’s public execution is retained, edged with white quartz as the Flagstone Stain. Harlan Wycliffe is stationed here off-roster, auditing military grain, fodder and iron consignments separately from civil trade. The Outer Hall is not a Domain entrance, garrison expansion or new settlement. Peak presence — FROSTGATE OUTER HALL: Peak Distinguished • Peak Secure • Peak Grand • Peak Ceremonial • Peak Authoritative. A supervised diplomatic hall outside the surveyed Domain boundary. Ceremony, guards, records and strict protocol project House authority without unlawfully admitting envoys.
-**Polity:** Garamov Domain · **Terrain:** fertile_plains · **Record ID:** `frostgate_outer_hall`
+**Polity:** Garamov Domain · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.368347, ny 0.45105
+
+**Artwork asset:** `assets/art/locations/Frostgate Outer Hall — The Uncrossed Threshold.jpeg`
+
+**Record ID:** `frostgate_outer_hall`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 6035, y 3695 (map plane 16384 × 8192)
 **Characters listed as present:** maren_coldwell
@@ -5580,7 +7728,11 @@ Frostgate Outer Hall — The Uncrossed Threshold. This existing crossing node re
 <details>
 <summary><strong>026 · Ashen Stair Fort</strong> — fort · Population 160 · Garrison 50</summary>
 Ashen Stair Fort (The High-Pass Lock) — Fort in Frostwall. Pop 160, Garrison 50. Black Stair Reserve Storehouse, Seasonal Crossing Gate.
-**Polity:** Garamov Domain · **Terrain:** cliff_pass · **Record ID:** `ashen_stair`
+**Polity:** Garamov Domain · **Terrain:** cliff_pass · **Normalized map coordinates:** nx 0.367432, ny 0.371094
+
+**Artwork asset:** `assets/art/locations/Ashen Stair Fort — Seasonal High-Pass Defence · Keeper of the Black Stair Road.jpeg`
+
+**Record ID:** `ashen_stair`
 **Status:** Inside the surveyed Garamov Domain · Crossing / controlled passage
 **World coordinates:** x 6020, y 3040 (map plane 16384 × 8192)
 </details>
@@ -5588,7 +7740,11 @@ Ashen Stair Fort (The High-Pass Lock) — Fort in Frostwall. Pop 160, Garrison 5
 <details>
 <summary><strong>027 · Thornwell</strong> — village · Population 1,150 · Garrison 20</summary>
 Thornwell (Vale of Barley) — Village in Blackthorn Vale. Pop 1,150, Garrison 20. Shared Mill, Village Charter, Grain Tithe Ledger.
-**Polity:** Garamov Domain · **Terrain:** fertile_plains · **Record ID:** `thornwell`
+**Polity:** Garamov Domain · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.34729, ny 0.412598
+
+**Artwork asset:** `assets/art/locations/Thornwell — Vale of Barley.jpeg`
+
+**Record ID:** `thornwell`
 **Status:** Inside the surveyed Garamov Domain
 **World coordinates:** x 5690, y 3380 (map plane 16384 × 8192)
 </details>
@@ -5596,7 +7752,11 @@ Thornwell (Vale of Barley) — Village in Blackthorn Vale. Pop 1,150, Garrison 2
 <details>
 <summary><strong>028 · Pinefall</strong> — village · Population 920 · Garrison 20</summary>
 Pinefall — The Resin Stand. An existing Crowglass Forest village, not a new forest pin. During Eldar’s ages fifteen to twenty mountain resistance, tracks around Pinefall, Wolfcross and the Longdark locality sheltered scouts and couriers while occupied keeps remained in Crown hands. Matriarch Brenna Wolfwalker’s trackers read wind-scoured snow and wolf sign; charcoal-burner Hobb Kettlefold supplies frontier watch fuel. Lantern-Law requires a horn-lantern and sworn guide after dusk; porch tinder and broth are left for lost Wardens. Blind Fog is a grounded valley-weather condition, not a haunting. The Vanished Patrol’s stacked belt-buckles remain unexplained without supernatural inference. Smugglers’ Blaze concerns unlicensed trail marks and the choice between seizure and lawful auxiliary guide service.
-**Polity:** Garamov Domain · **Terrain:** fertile_plains · **Record ID:** `pinefall`
+**Polity:** Garamov Domain · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.325928, ny 0.385742
+
+**Artwork asset:** `assets/art/locations/Pinefall — The Resin Stand.jpeg`
+
+**Record ID:** `pinefall`
 **Status:** Inside the surveyed Garamov Domain
 **World coordinates:** x 5340, y 3160 (map plane 16384 × 8192)
 </details>
@@ -5604,7 +7764,11 @@ Pinefall — The Resin Stand. An existing Crowglass Forest village, not a new fo
 <details>
 <summary><strong>029 · Whitebarrow</strong> — village · Population 1,080 · Garrison 25</summary>
 Whitebarrow — The Scarred Granary. The existing Frostgate Reach village was scarred when Arveth II’s Red Thaw vanguard burned its communal winter granary and massacred villagers. Reeve Aldous Barrowman survived and helped rebuild the stone grain terraces; Elspeth of Gatewatch leads the seamstresses and maintains winter signal-flags. Each harvest’s First-Sack Tithe seals the first barley sack before the village. One scorched foundation stone, the Ash-Grain Cellar, remains at the rebuilt granary threshold. Gatewatch is an existing watch-post landmark, not a new settlement. In the Whitebarrow Restitution Envoy dilemma a defeated Lesser Crown offers discounted silver for quiet settlement; Eldar may take the money or require full public grain restitution for the families. Population and garrison baselines remain unchanged.
-**Polity:** Garamov Domain · **Terrain:** fertile_plains · **Record ID:** `whitebarrow`
+**Polity:** Garamov Domain · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.356445, ny 0.419922
+
+**Artwork asset:** `assets/art/locations/Whitebarrow — Terrace of Seed.jpeg`
+
+**Record ID:** `whitebarrow`
 **Status:** Inside the surveyed Garamov Domain
 **World coordinates:** x 5840, y 3440 (map plane 16384 × 8192)
 </details>
@@ -5612,7 +7776,11 @@ Whitebarrow — The Scarred Granary. The existing Frostgate Reach village was sc
 <details>
 <summary><strong>030 · Wolfcross</strong> — village · Population 740 · Garrison 20</summary>
 Wolfcross — Trackers’ Oath. The existing Crowglass Forest village houses guides whose authority depends on knowledge, consent and reliable route marks. Brenna Wolfwalker keeps a carved tally of scouts who did not return from the fog; the record does not establish how they died. The Longdark is a forest locality and trail, not an additional settlement, garrison or map marker. In Smugglers’ Blaze, Eldar may suppress unlicensed blazes and risk losing local reconnaissance trust, or enroll Brenna’s trackers as Domain Warden auxiliaries without creating a new military formation.
-**Polity:** Garamov Domain · **Terrain:** fertile_plains · **Record ID:** `wolfcross`
+**Polity:** Garamov Domain · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.333252, ny 0.397949
+
+**Artwork asset:** `assets/art/locations/Wolfcross — Trackers' Oath.jpeg`
+
+**Record ID:** `wolfcross`
 **Status:** Inside the surveyed Garamov Domain
 **World coordinates:** x 5460, y 3260 (map plane 16384 × 8192)
 </details>
@@ -5620,7 +7788,11 @@ Wolfcross — Trackers’ Oath. The existing Crowglass Forest village houses gui
 <details>
 <summary><strong>031 · Frostspire Bastion</strong> — fort · Population 3,100 · Garrison 1,400</summary>
 Frostspire Bastion (The Western Anchor) — Fort in Frost-Spire Mountains. Pop 3,100, Garrison 1,400. Monolith West Terminus, Beacon Chain, Mountain Garrison.
-**Polity:** Garam Empire · **Terrain:** alpine_pass · **Record ID:** `frostspire_bastion`
+**Polity:** Garam Empire · **Terrain:** alpine_pass · **Normalized map coordinates:** nx 0.292969, ny 0.241699
+
+**Artwork asset:** `assets/art/locations/Frostspire Bastion — The Frozen Mountain Stronghold.jpeg`
+
+**Record ID:** `frostspire_bastion`
 **World coordinates:** x 4800, y 1980 (map plane 16384 × 8192)
 **Characters listed as present:** Jarl Torsten Frostmane
 </details>
@@ -5628,35 +7800,55 @@ Frostspire Bastion (The Western Anchor) — Fort in Frost-Spire Mountains. Pop 3
 <details>
 <summary><strong>032 · Greysea Watch</strong> — fort · Population 3,400 · Garrison 1,500</summary>
 Greysea Watch (Salt-Frost Terminus) — Fort in Eastern Monolith. Pop 3,400, Garrison 1,500. Monolith East Terminus, Grave-Watch Naval Pier.
-**Polity:** Garam Empire · **Terrain:** fertile_plains · **Record ID:** `greysea_rampart`
+**Polity:** Garam Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.340637, ny 0.216919
+
+**Artwork asset:** `assets/art/locations/Greysea Watch — The Northern Coastal Sentinel.jpeg`
+
+**Record ID:** `greysea_rampart`
 **World coordinates:** x 5581, y 1777 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>033 · Direwatch</strong> — city · Population 34,000 · Garrison 3,000</summary>
 Direwatch (The Constable's Seat) — Secondary City in Central Garam. Pop 34,000, Garrison 3,000. Grand Constable Hadran Keld's Muster Yard, Winter Ledger Hall.
-**Polity:** Garam Empire · **Terrain:** fertile_plains · **Record ID:** `direwatch_city`
+**Polity:** Garam Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.299316, ny 0.306519
+
+**Artwork asset:** `assets/art/locations/Direwatch — Garam Empire · The Northern Sentinel City.jpeg`
+
+**Record ID:** `direwatch_city`
 **World coordinates:** x 4904, y 2511 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>034 · Ironcrag</strong> — city · Population 24,000 · Garrison 1,800</summary>
 Ironcrag (Hammer of the North) — Secondary City in Frost-Spire Foothills. Pop 24,000, Garrison 1,800. Imperial Foundry, Mountain Pass Arsenal.
-**Polity:** Garam Empire · **Terrain:** highland_mines · **Record ID:** `ironcrag_hold`
+**Polity:** Garam Empire · **Terrain:** highland_mines · **Normalized map coordinates:** nx 0.281982, ny 0.286865
+
+**Artwork asset:** `assets/art/locations/Ironcrag — Garam Empire · The Mountain Stronghold of the Iron Ridges.jpeg`
+
+**Record ID:** `ironcrag_hold`
 **World coordinates:** x 4620, y 2350 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>035 · Keld's Ford</strong> — town · Population 11,500 · Garrison 900</summary>
 Keld's Ford (The Wolf's Crossing) — Town in South-East Garam. Pop 11,500, Garrison 900. Fortified Timber-and-Stone Bridge, Steppe Border Customs.
-**Polity:** Garam Empire · **Terrain:** valley_river · **Record ID:** `kelds_ford`
+**Polity:** Garam Empire · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.305481, ny 0.362793
+
+**Artwork asset:** `assets/art/locations/Keld's Ford — The Wolf's Crossing.jpeg`
+
+**Record ID:** `kelds_ford`
 **World coordinates:** x 5005, y 2972 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>036 · Wolfhaven</strong> — town · Population 14,200 · Garrison 750</summary>
 Wolfhaven (The Sledge-Town) — Town in Rimegard Reach. Pop 14,200, Garrison 750. Lower Sledge-Ramp Freight Terminal, Cartwright Guild.
-**Polity:** Garam Empire · **Terrain:** highland_mines · **Record ID:** `wolfhaven`
+**Polity:** Garam Empire · **Terrain:** highland_mines · **Normalized map coordinates:** nx 0.253296, ny 0.288086
+
+**Artwork asset:** `assets/art/locations/Wolfhaven — The Sledge-Town.jpeg`
+
+**Record ID:** `wolfhaven`
 **World coordinates:** x 4150, y 2360 (map plane 16384 × 8192)
 **Characters listed as present:** boren_kael
 </details>
@@ -5664,7 +7856,11 @@ Wolfhaven (The Sledge-Town) — Town in Rimegard Reach. Pop 14,200, Garrison 750
 <details>
 <summary><strong>037 · Palehorn Crossing</strong> — crossing · Population 6,200 · Garrison 1,100</summary>
 Palehorn Crossing (Gate of the South) — Crossing in Southern Garam. Pop 6,200, Garrison 1,100. Northern Crown Corridor Waystation, Royal Customs Gate.
-**Polity:** Garam Empire · **Terrain:** fertile_plains · **Record ID:** `palehorn_crossing`
+**Polity:** Garam Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.250977, ny 0.387451
+
+**Artwork asset:** `assets/art/locations/Palehorn Crossing — Gate of the South.jpeg`
+
+**Record ID:** `palehorn_crossing`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 4112, y 3174 (map plane 16384 × 8192)
 </details>
@@ -5672,28 +7868,44 @@ Palehorn Crossing (Gate of the South) — Crossing in Southern Garam. Pop 6,200,
 <details>
 <summary><strong>038 · Snowveil Abbey</strong> — village · Population 2,800 · Garrison 150</summary>
 Snowveil Abbey (Hospice of the Cold) — Village in Western Garam. Pop 2,800, Garrison 150. Winter Hospice, Monastic Storehouse, Pilgrim Relay.
-**Polity:** Garam Empire · **Terrain:** highland_vale · **Record ID:** `snowveil_abbey`
+**Polity:** Garam Empire · **Terrain:** highland_vale · **Normalized map coordinates:** nx 0.267334, ny 0.302734
+
+**Artwork asset:** `assets/art/locations/Snowveil Abbey — Hospice of the Cold.jpeg`
+
+**Record ID:** `snowveil_abbey`
 **World coordinates:** x 4380, y 2480 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>039 · Ashpine Vale</strong> — village · Population 4,100 · Garrison 200</summary>
 Ashpine Vale (The Woodcutters' Ring) — Village in Eastern Garam Woods. Pop 4,100, Garrison 200. Imperial Logging Camp, Fodder Barns.
-**Polity:** Garam Empire · **Terrain:** fertile_plains · **Record ID:** `ashpine_vale`
+**Polity:** Garam Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.328308, ny 0.283691
+
+**Artwork asset:** `assets/art/locations/Ashpine Vale — The Woodcutters' Ring.jpeg`
+
+**Record ID:** `ashpine_vale`
 **World coordinates:** x 5379, y 2324 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>040 · Northmark Depot</strong> — port · Population 5,600 · Garrison 1,200</summary>
 Northmark Depot (The Frozen Pantry) — Port-Depot in Monolith Supply Belt. Pop 5,600, Garrison 1,200. Grave-Watch Central Supply Depot, Heated Cisterns.
-**Polity:** Garam Empire · **Terrain:** harbour_coast · **Record ID:** `northmark_depot`
+**Polity:** Garam Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.271118, ny 0.220093
+
+**Artwork asset:** `assets/art/locations/Northmark Depot — The Frozen Pantry.jpeg`
+
+**Record ID:** `northmark_depot`
 **World coordinates:** x 4442, y 1803 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>041 · Moat Ashcombe</strong> — fort · Population 4,200 · Garrison 850</summary>
 Moat Ashcombe (The Twin Basalt Fangs) — Fort in Blackfen Marshes. Pop 4,200, Garrison 850. Twin Basalt Watchtowers, Drawbridge, Baroness Ashcombe's Seat.
-**Polity:** Valedorn Crownlands · **Terrain:** fertile_plains · **Record ID:** `moat_ashcombe`
+**Polity:** Valedorn Crownlands · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.38208, ny 0.545166
+
+**Artwork asset:** `assets/art/locations/Moat Ashcombe — The Twin Basalt Watchtowers · Blackfen Marsh Causeway.jpeg`
+
+**Record ID:** `moat_ashcombe`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 6260, y 4466 (map plane 16384 × 8192)
 </details>
@@ -5701,21 +7913,33 @@ Moat Ashcombe (The Twin Basalt Fangs) — Fort in Blackfen Marshes. Pop 4,200, G
 <details>
 <summary><strong>042 · Crownbridge</strong> — town · Population 18,500 · Garrison 950</summary>
 Crownbridge (The Royal Span) — Town in North Crownlands. Pop 18,500, Garrison 950. Stone Arch Bridge, North Crown Waystation, Milepost Zero.
-**Polity:** Valedorn Crownlands · **Terrain:** blackfen_bridge · **Record ID:** `crownbridge`
+**Polity:** Valedorn Crownlands · **Terrain:** blackfen_bridge · **Normalized map coordinates:** nx 0.437622, ny 0.435669
+
+**Artwork asset:** `assets/art/locations/Crownbridge — The Royal Span.jpeg`
+
+**Record ID:** `crownbridge`
 **World coordinates:** x 7170, y 3569 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>043 · Highmeadow</strong> — town · Population 14,000 · Garrison 450</summary>
 Highmeadow (The King's Pasture) — Town in Central Crownlands. Pop 14,000, Garrison 450. Royal Stud Farms, Granary Relay.
-**Polity:** Valedorn Crownlands · **Terrain:** fertile_plains · **Record ID:** `highmeadow`
+**Polity:** Valedorn Crownlands · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.452698, ny 0.476929
+
+**Artwork asset:** `assets/art/locations/Highmeadow — The King's Pasture.jpeg`
+
+**Record ID:** `highmeadow`
 **World coordinates:** x 7417, y 3907 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>044 · Redmill Market</strong> — town · Population 16,500 · Garrison 500</summary>
 Redmill Market (The Charter Crossroads) — Town in East Crownlands. Pop 16,500, Garrison 500. Chartered Cities Market Hall, Magister Lysa Quill's Hub.
-**Polity:** Valedorn Crownlands · **Terrain:** fertile_plains · **Record ID:** `redmill_market`
+**Polity:** Valedorn Crownlands · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.478088, ny 0.500732
+
+**Artwork asset:** `assets/art/locations/Redmill Market — The Charter Crossroads.jpeg`
+
+**Record ID:** `redmill_market`
 **World coordinates:** x 7833, y 4102 (map plane 16384 × 8192)
 **Characters listed as present:** aldric_bell, Mara Venn
 </details>
@@ -5723,28 +7947,44 @@ Redmill Market (The Charter Crossroads) — Town in East Crownlands. Pop 16,500,
 <details>
 <summary><strong>045 · King's Reach</strong> — port · Population 26,000 · Garrison 1,100</summary>
 King's Reach (The Lion's Pier) — River-Port Depot on the Westcrown Barge River. Pop 26,000, Garrison 1,100. Royal River-Barge Quay, Inland Customs Lock, Westcrown Warehouses.
-**Polity:** Valedorn Crownlands · **Terrain:** river_port · **Record ID:** `kings_reach_port`
+**Polity:** Valedorn Crownlands · **Terrain:** river_port · **Normalized map coordinates:** nx 0.343201, ny 0.489624
+
+**Artwork asset:** `assets/art/locations/King's Reach — The Lion's Pier.jpeg`
+
+**Record ID:** `kings_reach_port`
 **World coordinates:** x 5623, y 4011 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>046 · Lion's Rest</strong> — village · Population 4,600 · Garrison 180</summary>
 Lion's Rest (The Old Testament Cloister) — Village in North-West Crownlands. Pop 4,600, Garrison 180. Historic Royal Abbey, Treaty Vault.
-**Polity:** Valedorn Crownlands · **Terrain:** fertile_plains · **Record ID:** `lions_rest_abbey`
+**Polity:** Valedorn Crownlands · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.397949, ny 0.462646
+
+**Artwork asset:** `assets/art/locations/Lion's Rest — The Old Testament Cloister.jpeg`
+
+**Record ID:** `lions_rest_abbey`
 **World coordinates:** x 6520, y 3790 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>047 · Southwatch Keep</strong> — fort · Population 5,100 · Garrison 900</summary>
 Southwatch Keep (The Green Gate) — Fort in South Crownlands. Pop 5,100, Garrison 900. Thornwald Approach Citadel, Signal Tower.
-**Polity:** Valedorn Crownlands · **Terrain:** fertile_plains · **Record ID:** `southwatch_keep`
+**Polity:** Valedorn Crownlands · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.416199, ny 0.556274
+
+**Artwork asset:** `assets/art/locations/Southwatch Keep — The Southern Royal Approach.jpeg`
+
+**Record ID:** `southwatch_keep`
 **World coordinates:** x 6819, y 4557 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>048 · Grey Pass Bastion</strong> — fort · Population 6,800 · Garrison 2,200</summary>
 Grey Pass Bastion (Yseld's Scar) — Fort in Eastern Passchain. Pop 6,800, Garrison 2,200. Pass-Lord Fortress, Renna Vale's New Switchbacks, Beacon Tower.
-**Polity:** Avarran High Empire · **Terrain:** cliff_pass · **Record ID:** `grey_pass_bastion`
+**Polity:** Avarran High Empire · **Terrain:** cliff_pass · **Normalized map coordinates:** nx 0.279297, ny 0.526001
+
+**Artwork asset:** `assets/art/locations/Grey Pass Bastion — The Stone Gate of the High Mountains.jpeg`
+
+**Record ID:** `grey_pass_bastion`
 **World coordinates:** x 4576, y 4309 (map plane 16384 × 8192)
 **Characters listed as present:** davin_cragborn
 </details>
@@ -5752,35 +7992,55 @@ Grey Pass Bastion (Yseld's Scar) — Fort in Eastern Passchain. Pop 6,800, Garri
 <details>
 <summary><strong>049 · Cloudbridge</strong> — city · Population 36,000 · Garrison 2,400</summary>
 Cloudbridge (City of Nine Arches) — Secondary City in Central Avarra. Pop 36,000, Garrison 2,400. Suspended Stone Viaducts, Engineering Guildhall.
-**Polity:** Avarran High Empire · **Terrain:** fertile_plains · **Record ID:** `cloudbridge_city`
+**Polity:** Avarran High Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.245056, ny 0.569946
+
+**Artwork asset:** `assets/art/locations/Cloudbridge — Avarran High Empire · The City Above the Ravine.jpeg`
+
+**Record ID:** `cloudbridge_city`
 **World coordinates:** x 4015, y 4669 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>050 · Cliffhaven</strong> — port · Population 22,000 · Garrison 1,300</summary>
 Cliffhaven (The Cold Anchorage) — Port-Depot in Western Cliffs. Pop 22,000, Garrison 1,300. Cliff-Cut Harbour, Hoist Cranes, Northern Reach Patrols.
-**Polity:** Avarran High Empire · **Terrain:** harbour_coast · **Record ID:** `cliffhaven`
+**Polity:** Avarran High Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.179138, ny 0.548828
+
+**Artwork asset:** `assets/art/locations/Cliffhaven — The Cold Anchorage.jpeg`
+
+**Record ID:** `cliffhaven`
 **World coordinates:** x 2935, y 4496 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>051 · Slatepeak</strong> — town · Population 12,500 · Garrison 800</summary>
 Slatepeak (The Silver Vein) — Town in Northern Highlands. Pop 12,500, Garrison 800. Highland Mining Camp, Fortified Ore-Inns.
-**Polity:** Avarran High Empire · **Terrain:** highland_mines · **Record ID:** `slatepeak_mines`
+**Polity:** Avarran High Empire · **Terrain:** highland_mines · **Normalized map coordinates:** nx 0.26123, ny 0.422363
+
+**Artwork asset:** `assets/art/locations/Slatepeak — The Silver Vein.jpeg`
+
+**Record ID:** `slatepeak_mines`
 **World coordinates:** x 4280, y 3460 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>052 · Falcon's Nest</strong> — fort · Population 7,400 · Garrison 1,900</summary>
 Falcon's Nest (The Knights' Roost) — Fort in South-West Spine. Pop 7,400, Garrison 1,900. Order of the Falcon Training Citadel, Dame Caelia's Seat.
-**Polity:** Avarran High Empire · **Terrain:** fertile_plains · **Record ID:** `falcons_nest`
+**Polity:** Avarran High Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.198486, ny 0.561157
+
+**Artwork asset:** `assets/art/locations/Falcon's Nest — The High-Eyrie Fortress.jpeg`
+
+**Record ID:** `falcons_nest`
 **World coordinates:** x 3252, y 4597 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>053 · High-Wind Wayhouse</strong> — crossing · Population 2,400 · Garrison 400</summary>
 High-Wind Wayhouse (The Sheltered Turn) — Crossing in Avarran Passchain. Pop 2,400, Garrison 400. Fortified Mountain Inn, Pass Closure Gate.
-**Polity:** Avarran High Empire · **Terrain:** fertile_plains · **Record ID:** `highwind_inn`
+**Polity:** Avarran High Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.255615, ny 0.476807
+
+**Artwork asset:** `assets/art/locations/High-Wind Wayhouse — The Sheltered Turn.jpeg`
+
+**Record ID:** `highwind_inn`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 4188, y 3906 (map plane 16384 × 8192)
 </details>
@@ -5788,7 +8048,11 @@ High-Wind Wayhouse (The Sheltered Turn) — Crossing in Avarran Passchain. Pop 2
 <details>
 <summary><strong>054 · Coldbrook Gorge</strong> — crossing · Population 5,400 · Garrison 1,100</summary>
 Coldbrook Gorge (The Iron Span) — Crossing in South Avarra Border. Pop 5,400, Garrison 1,100. Fortified Gorge Bridge, Ashen Border Tollbar.
-**Polity:** Avarran High Empire · **Terrain:** fertile_plains · **Record ID:** `coldbrook_gorge`
+**Polity:** Avarran High Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.236267, ny 0.629761
+
+**Artwork asset:** `assets/art/locations/Coldbrook Gorge — The Iron Span.jpeg`
+
+**Record ID:** `coldbrook_gorge`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 3871, y 5159 (map plane 16384 × 8192)
 </details>
@@ -5796,28 +8060,44 @@ Coldbrook Gorge (The Iron Span) — Crossing in South Avarra Border. Pop 5,400, 
 <details>
 <summary><strong>055 · Eagle-Roost Beacon</strong> — fort · Population 1,800 · Garrison 600</summary>
 Eagle-Roost Beacon (The Cloud-Eye) — Fort in East Ridge. Pop 1,800, Garrison 600. Primary Passchain Beacon Tower, Courier Stables.
-**Polity:** Avarran High Empire · **Terrain:** fertile_plains · **Record ID:** `eagle_roost`
+**Polity:** Avarran High Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.274048, ny 0.591064
+
+**Artwork asset:** `assets/art/locations/Eagle-Roost Beacon — The Mountain Signal Tower.jpeg`
+
+**Record ID:** `eagle_roost`
 **World coordinates:** x 4490, y 4842 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>056 · Stoneherd</strong> — village · Population 4,200 · Garrison 150</summary>
 Stoneherd (The Goat-Terraces) — Village in West Valleys. Pop 4,200, Garrison 150. Terraced Mountain Village, Guide Charter.
-**Polity:** Avarran High Empire · **Terrain:** highland_vale · **Record ID:** `stoneherd_village`
+**Polity:** Avarran High Empire · **Terrain:** highland_vale · **Normalized map coordinates:** nx 0.203857, ny 0.505493
+
+**Artwork asset:** `assets/art/locations/Stoneherd — The Goat-Terraces.jpeg`
+
+**Record ID:** `stoneherd_village`
 **World coordinates:** x 3340, y 4141 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>057 · Iron-Arch</strong> — town · Population 13,800 · Garrison 900</summary>
 Iron-Arch (The Passwrights' Town) — Town in Central Passchain. Pop 13,800, Garrison 900. Bridge-Builders' Guild, Capstan Workshops.
-**Polity:** Avarran High Empire · **Terrain:** fertile_plains · **Record ID:** `iron_arch_town`
+**Polity:** Avarran High Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.207275, ny 0.515503
+
+**Artwork asset:** `assets/art/locations/Iron-Arch — The Passwrights' Town.jpeg`
+
+**Record ID:** `iron_arch_town`
 **World coordinates:** x 3396, y 4223 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>058 · Quillspire</strong> — city · Population 84,000 · Garrison 4,200</summary>
 Quillspire (City of Nine Ledgers) — Secondary City in North Ashen. Pop 84,000, Garrison 4,200. Imperial Chancery, Central Relay Hub, Great Library.
-**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Record ID:** `quillspire`
+**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.300781, ny 0.615723
+
+**Artwork asset:** `assets/art/locations/Quillspire — Ashen Empire · The City of Scholars and Imperial Records.jpeg`
+
+**Record ID:** `quillspire`
 **World coordinates:** x 4928, y 5044 (map plane 16384 × 8192)
 **Characters listed as present:** qadir_al_senn
 </details>
@@ -5825,7 +8105,11 @@ Quillspire (City of Nine Ledgers) — Secondary City in North Ashen. Pop 84,000,
 <details>
 <summary><strong>059 · Cinderforge</strong> — city · Population 64,000 · Garrison 3,800</summary>
 Cinderforge (The Smokestack City) — Secondary City in Ashen Foundry Belt. Pop 64,000, Garrison 3,800. Foundry Guilds, Imperial Armory, Road-Pavers' Yard.
-**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Record ID:** `cinderforge`
+**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.315735, ny 0.680664
+
+**Artwork asset:** `assets/art/locations/Cinderforge — Ashen Empire · The Great Foundry Settlement.jpeg`
+
+**Record ID:** `cinderforge`
 **World coordinates:** x 5173, y 5576 (map plane 16384 × 8192)
 **Characters listed as present:** varek_ironlung
 </details>
@@ -5833,28 +8117,44 @@ Cinderforge (The Smokestack City) — Secondary City in Ashen Foundry Belt. Pop 
 <details>
 <summary><strong>060 · Solis-Vane</strong> — city · Population 58,000 · Garrison 2,800</summary>
 Solis-Vane (The Southern Granary) — Secondary City in Sunlit Plains. Pop 58,000, Garrison 2,800. Imperial Grain Warehouses, Agricultural Irrigation Canals.
-**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Record ID:** `solis_vane`
+**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.242798, ny 0.72998
+
+**Artwork asset:** `assets/art/locations/Solis-Vane — Ashen Empire · The Sunward City of the High Plateau.jpeg`
+
+**Record ID:** `solis_vane`
 **World coordinates:** x 3978, y 5980 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>061 · Copperhaven</strong> — port · Population 46,000 · Garrison 2,600</summary>
 Copperhaven (The Burnt-Copper Port) — Port-Depot in Grey Sea South. Pop 46,000, Garrison 2,600. Deepwater Imperial Quays, Salt-Road Customs House.
-**Polity:** Ashen Empire · **Terrain:** harbour_coast · **Record ID:** `copper_bay`
+**Polity:** Ashen Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.218628, ny 0.732544
+
+**Artwork asset:** `assets/art/locations/Copperhaven — The Burnt-Copper Port.jpeg`
+
+**Record ID:** `copper_bay`
 **World coordinates:** x 3582, y 6001 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>062 · Emberwatch Citadel</strong> — fort · Population 12,000 · Garrison 4,500</summary>
 Emberwatch Citadel (Marshal Korr's Gate) — Fort in North-East Frontier. Pop 12,000, Garrison 4,500. Ashen Third Legion Camp, Southern Supply Road Depot.
-**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Record ID:** `emberwatch`
+**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.336853, ny 0.626221
+
+**Artwork asset:** `assets/art/locations/Emberwatch Citadel — The Furnace-Ridge Defence.jpeg`
+
+**Record ID:** `emberwatch`
 **World coordinates:** x 5519, y 5130 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>063 · Varkhan's Crossing</strong> — crossing · Population 14,500 · Garrison 2,200</summary>
 Varkhan's Crossing (The Paved Ford) — Crossing in North-West Frontier. Pop 14,500, Garrison 2,200. Six-Lane Stone Bridge, Imperial Relay Station #1.
-**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Record ID:** `varkhans_crossing`
+**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.264771, ny 0.571777
+
+**Artwork asset:** `assets/art/locations/Varkhan's Crossing — The Paved Ford.jpeg`
+
+**Record ID:** `varkhans_crossing`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 4338, y 4684 (map plane 16384 × 8192)
 </details>
@@ -5862,49 +8162,77 @@ Varkhan's Crossing (The Paved Ford) — Crossing in North-West Frontier. Pop 14,
 <details>
 <summary><strong>064 · Ashmarket</strong> — town · Population 24,000 · Garrison 1,100</summary>
 Ashmarket (The Brass Scales) — Town in Central Ashen. Pop 24,000, Garrison 1,100. Grand Caravanserai, Banking Houses.
-**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Record ID:** `ashmarket`
+**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.283203, ny 0.71936
+
+**Artwork asset:** `assets/art/locations/Ashmarket — The Brass Scales.jpeg`
+
+**Record ID:** `ashmarket`
 **World coordinates:** x 4640, y 5893 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>065 · Redstone</strong> — town · Population 13,200 · Garrison 800</summary>
 Redstone (The Builders' Pit) — Town in West Hills. Pop 13,200, Garrison 800. Imperial Road-Stone Quarries, Masonry Depot.
-**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Record ID:** `redstone_quarry`
+**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.238403, ny 0.613892
+
+**Artwork asset:** `assets/art/locations/Redstone — The Builders' Pit.jpeg`
+
+**Record ID:** `redstone_quarry`
 **World coordinates:** x 3906, y 5029 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>066 · Dustgate Fort</strong> — fort · Population 8,400 · Garrison 3,100</summary>
 Dustgate Fort (The Thorn-Shield) — Fort in Thornwald Frontier. Pop 8,400, Garrison 3,100. Border Legion Garrison, Watchtower Chain.
-**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Record ID:** `dustgate_fort`
+**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.343872, ny 0.71582
+
+**Artwork asset:** `assets/art/locations/Dustgate Fort — The Fortified Frontier Road.jpeg`
+
+**Record ID:** `dustgate_fort`
 **World coordinates:** x 5634, y 5864 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>067 · Scholars' Ford</strong> — town · Population 15,800 · Garrison 700</summary>
 Scholars' Ford (The Ink-Bridge) — Town in Central Valley. Pop 15,800, Garrison 700. Water-Powered Paper Mills, Provincial College.
-**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Record ID:** `scholars_ford`
+**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.293762, ny 0.654297
+
+**Artwork asset:** `assets/art/locations/Scholars' Ford — The Ink-Bridge.jpeg`
+
+**Record ID:** `scholars_ford`
 **World coordinates:** x 4813, y 5360 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>068 · Sunwell</strong> — village · Population 6,400 · Garrison 350</summary>
 Sunwell (The Cistern-Hamlet) — Village in Dry Uplands. Pop 6,400, Garrison 350. Deep Aqueduct Cisterns, Caravan Water Stop.
-**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Record ID:** `sunwell_village`
+**Polity:** Ashen Empire · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.262268, ny 0.744995
+
+**Artwork asset:** `assets/art/locations/Sunwell — The Cistern-Hamlet.jpeg`
+
+**Record ID:** `sunwell_village`
 **World coordinates:** x 4297, y 6103 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>069 · Southcape Beacon</strong> — port · Population 19,500 · Garrison 1,400</summary>
 Southcape Beacon (The Southern Lantern) — Port-Depot in Southern Ocean Coast. Pop 19,500, Garrison 1,400. Southern Ocean Fleet Station, Coastal Lighthouse.
-**Polity:** Ashen Empire · **Terrain:** harbour_coast · **Record ID:** `southcape_port`
+**Polity:** Ashen Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.298645, ny 0.772461
+
+**Artwork asset:** `assets/art/locations/Southcape Beacon — The Southern Lantern.jpeg`
+
+**Record ID:** `southcape_port`
 **World coordinates:** x 4893, y 6328 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>070 · Kara-Kuduk</strong> — town · Population 16,500 · Garrison 1,800</summary>
 Kara-Kuduk (The Seven Deep Cisterns) — Town in Western Steppe. Pop 16,500, Garrison 1,800. Fortified Oasis Wells, Caravan Toll Ledger, Horse Relay.
-**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Record ID:** `kara_kuduk`
+**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Normalized map coordinates:** nx 0.600464, ny 0.28064
+
+**Artwork asset:** `assets/art/locations/Kara-Kuduk — The Seven Deep Cisterns.jpeg`
+
+**Record ID:** `kara_kuduk`
 **World coordinates:** x 9838, y 2299 (map plane 16384 × 8192)
 **Characters listed as present:** aga_baysal
 </details>
@@ -5912,28 +8240,44 @@ Kara-Kuduk (The Seven Deep Cisterns) — Town in Western Steppe. Pop 16,500, Gar
 <details>
 <summary><strong>071 · Altai-Bazar</strong> — city · Population 32,000 · Garrison 2,400</summary>
 Altai-Bazar (Market of Ten Banners) — Secondary City in South-West Steppe. Pop 32,000, Garrison 2,400. Permanent Caravan City, Clan Exchange Yards, Ordel Trade Gate.
-**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Record ID:** `altai_bazar`
+**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Normalized map coordinates:** nx 0.613647, ny 0.37207
+
+**Artwork asset:** `assets/art/locations/Altai-Bazar — Eastern Steppe · The Great Caravan and Horse Market.jpeg`
+
+**Record ID:** `altai_bazar`
 **World coordinates:** x 10054, y 3048 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>072 · Temur's Stand</strong> — fort · Population 9,200 · Garrison 2,600</summary>
 Temur's Stand (The Spear-Mound) — Fort in North-West Steppe. Pop 9,200, Garrison 2,600. Northern Steppe Rampart, Garam Border Watch.
-**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Record ID:** `temurs_stand`
+**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Normalized map coordinates:** nx 0.607544, ny 0.197998
+
+**Artwork asset:** `assets/art/locations/Temur's Stand — The Fortified Steppe Encampment.jpeg`
+
+**Record ID:** `temurs_stand`
 **World coordinates:** x 9954, y 1622 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>073 · Red-Grass Encampment</strong> — village · Population 14,000 · Garrison 2,200</summary>
 Red-Grass Encampment (Tumar Bek's Pasture) — Village in Far East Plains. Pop 14,000, Garrison 2,200. Seasonal Summer Ordu of Rival Clan Lord Tumar Bek.
-**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Record ID:** `red_grass_camp`
+**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Normalized map coordinates:** nx 0.754272, ny 0.268311
+
+**Artwork asset:** `assets/art/locations/Red-Grass Encampment — Tumar Bek's Pasture.jpeg`
+
+**Record ID:** `red_grass_camp`
 **World coordinates:** x 12358, y 2198 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>074 · Windhorse Ford</strong> — crossing · Population 7,800 · Garrison 1,400</summary>
 Windhorse Ford (The Dust-Gate) — Crossing in Valedorn-Steppe Border. Pop 7,800, Garrison 1,400. Shallow River Ford, Neutral Parley Stones.
-**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Record ID:** `windhorse_crossing`
+**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Normalized map coordinates:** nx 0.567078, ny 0.328125
+
+**Artwork asset:** `assets/art/locations/Windhorse Ford — The Dust-Gate.jpeg`
+
+**Record ID:** `windhorse_crossing`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 9291, y 2688 (map plane 16384 × 8192)
 </details>
@@ -5941,28 +8285,44 @@ Windhorse Ford (The Dust-Gate) — Crossing in Valedorn-Steppe Border. Pop 7,800
 <details>
 <summary><strong>075 · Qara-Tash</strong> — fort · Population 6,400 · Garrison 1,900</summary>
 Qara-Tash (Black-Stone Fort) — Fort in North-East Steppe. Pop 6,400, Garrison 1,900. Hilltop Stone Watchfort facing Hollow Crown Approaches.
-**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Record ID:** `qara_tash`
+**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Normalized map coordinates:** nx 0.710327, ny 0.192749
+
+**Artwork asset:** `assets/art/locations/Qara-Tash — The Black Stone Stronghold.jpeg`
+
+**Record ID:** `qara_tash`
 **World coordinates:** x 11638, y 1579 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>076 · Saltpan Waystation</strong> — village · Population 5,200 · Garrison 750</summary>
 Saltpan Waystation (The White Wells) — Village in South-East Steppe. Pop 5,200, Garrison 750. Caravan Wells, Salt Pans, Signal Mound.
-**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Record ID:** `saltpan_station`
+**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Normalized map coordinates:** nx 0.73407, ny 0.36853
+
+**Artwork asset:** `assets/art/locations/Saltpan Waystation — The White Wells.jpeg`
+
+**Record ID:** `saltpan_station`
 **World coordinates:** x 12027, y 3019 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>077 · Golden Stirrup</strong> — town · Population 11,800 · Garrison 1,400</summary>
 Golden Stirrup (The Horse-Breeders' Vale) — Town in Central Pastures. Pop 11,800, Garrison 1,400. Imperial Stud Pastures, Winter Corrals.
-**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Record ID:** `golden_stirrup`
+**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Normalized map coordinates:** nx 0.656738, ny 0.238525
+
+**Artwork asset:** `assets/art/locations/Golden Stirrup — The Horse-Breeders' Vale.jpeg`
+
+**Record ID:** `golden_stirrup`
 **World coordinates:** x 10760, y 1954 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>078 · Iron-Hoof Ford</strong> — crossing · Population 6,900 · Garrison 1,200</summary>
 Iron-Hoof Ford (The Ordel Approach) — Crossing in Steppe-Ordel Frontier. Pop 6,900, Garrison 1,200. Timber Ferry & Horse-Swim Crossing into Ordel.
-**Polity:** Eastern Steppe Empire · **Terrain:** valley_river · **Record ID:** `iron_hoof_ford`
+**Polity:** Eastern Steppe Empire · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.661987, ny 0.387939
+
+**Artwork asset:** `assets/art/locations/Iron-Hoof Ford — The Ordel Approach.jpeg`
+
+**Record ID:** `iron_hoof_ford`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 10846, y 3178 (map plane 16384 × 8192)
 </details>
@@ -5970,14 +8330,22 @@ Iron-Hoof Ford (The Ordel Approach) — Crossing in Steppe-Ordel Frontier. Pop 6
 <details>
 <summary><strong>079 · Eastwind Ridge</strong> — fort · Population 3,800 · Garrison 950</summary>
 Eastwind Ridge (Horizon's Edge) — Fort in Far Eastern Rim. Pop 3,800, Garrison 950. Easternmost Steppe Scout Post, Courier Station.
-**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Record ID:** `eastwind_beacon`
+**Polity:** Eastern Steppe Empire · **Terrain:** steppe_plains · **Normalized map coordinates:** nx 0.767822, ny 0.320557
+
+**Artwork asset:** `assets/art/locations/Eastwind Ridge — The Exposed Steppe Signal Position.jpeg`
+
+**Record ID:** `eastwind_beacon`
 **World coordinates:** x 12580, y 2626 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>080 · Sluicehaven</strong> — city · Population 44,000 · Garrison 2,800</summary>
 Sluicehaven (Gate of the Current) — Secondary City in Upper Ordel. Pop 44,000, Garrison 2,800. Crown Sluice-Gates of the Ordel River, Water-Warden Citadel.
-**Polity:** Ordel River Empire · **Terrain:** valley_river · **Record ID:** `crown_sluice`
+**Polity:** Ordel River Empire · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.650391, ny 0.528564
+
+**Artwork asset:** `assets/art/locations/Sluicehaven — Ordel Empire · The Great Waterworks City.jpeg`
+
+**Record ID:** `crown_sluice`
 **World coordinates:** x 10656, y 4330 (map plane 16384 × 8192)
 **Characters listed as present:** hesper_vane
 </details>
@@ -5985,7 +8353,11 @@ Sluicehaven (Gate of the Current) — Secondary City in Upper Ordel. Pop 44,000,
 <details>
 <summary><strong>081 · Five-Mouths Port</strong> — city · Population 76,000 · Garrison 3,400</summary>
 Five-Mouths Port (The Delta Crown) — Secondary City in Ordel Estuary. Pop 76,000, Garrison 3,400. Five-Channel Estuary Docks, Sea-Barge Shipyards, Lighthouses.
-**Polity:** Ordel River Empire · **Terrain:** harbour_coast · **Record ID:** `five_mouths`
+**Polity:** Ordel River Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.728455, ny 0.714355
+
+**Artwork asset:** `assets/art/locations/Five-Mouths Port — Ordel Empire · The Great Estuary and River Junction.jpeg`
+
+**Record ID:** `five_mouths`
 **World coordinates:** x 11935, y 5852 (map plane 16384 × 8192)
 **Characters listed as present:** Guildmistress Verena Bargewell
 </details>
@@ -5993,7 +8365,11 @@ Five-Mouths Port (The Delta Crown) — Secondary City in Ordel Estuary. Pop 76,0
 <details>
 <summary><strong>082 · Troutmarket</strong> — city · Population 52,000 · Garrison 2,100</summary>
 Troutmarket (The Silver Scales) — Secondary City in Central Delta. Pop 52,000, Garrison 2,100. Mina Pell's Merchant Guildhall, River Exchange.
-**Polity:** Ordel River Empire · **Terrain:** valley_river · **Record ID:** `troutmarket`
+**Polity:** Ordel River Empire · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.7005, ny 0.623535
+
+**Artwork asset:** `assets/art/locations/Troutmarket — Ordel Empire · The River Fisheries and Grain Exchange.jpeg`
+
+**Record ID:** `troutmarket`
 **World coordinates:** x 11477, y 5108 (map plane 16384 × 8192)
 **Characters listed as present:** Rhela Taryn
 </details>
@@ -6001,35 +8377,55 @@ Troutmarket (The Silver Scales) — Secondary City in Central Delta. Pop 52,000,
 <details>
 <summary><strong>083 · Silverford</strong> — fort · Population 14,800 · Garrison 2,600</summary>
 Silverford (Marshal Vass's Bridge) — Fort in West Ordel. Pop 14,800, Garrison 2,600. Fortified Stone Bridge, River Marshal Jorin Vass's Garrison.
-**Polity:** Ordel River Empire · **Terrain:** valley_river · **Record ID:** `silverford`
+**Polity:** Ordel River Empire · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.634583, ny 0.584839
+
+**Artwork asset:** `assets/art/locations/Silverford — The Guarded River Crossing.jpeg`
+
+**Record ID:** `silverford`
 **World coordinates:** x 10397, y 4791 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>084 · Millreach</strong> — town · Population 21,000 · Garrison 900</summary>
 Millreach (The Hundred Wheels) — Town in North-East Ordel. Pop 21,000, Garrison 900. Floating Watermills, Flood Embankments.
-**Polity:** Ordel River Empire · **Terrain:** valley_river · **Record ID:** `millreach`
+**Polity:** Ordel River Empire · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.725952, ny 0.539063
+
+**Artwork asset:** `assets/art/locations/Millreach — The Hundred Wheels.jpeg`
+
+**Record ID:** `millreach`
 **World coordinates:** x 11894, y 4416 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>085 · Bargehaven</strong> — port · Population 28,000 · Garrison 1,400</summary>
 Bargehaven (The Rope-Yards) — Port-Depot in East Delta Channel. Pop 28,000, Garrison 1,400. Barge-Building Yards, Eastern Coastal Anchorage.
-**Polity:** Ordel River Empire · **Terrain:** harbour_coast · **Record ID:** `bargehaven`
+**Polity:** Ordel River Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.765869, ny 0.715332
+
+**Artwork asset:** `assets/art/locations/Bargehaven — The Rope-Yards.jpeg`
+
+**Record ID:** `bargehaven`
 **World coordinates:** x 12548, y 5860 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>086 · Floodgate Keep</strong> — fort · Population 8,600 · Garrison 1,700</summary>
 Floodgate Keep (Dain's Span) — Fort in Upper Crossing. Pop 8,600, Garrison 1,700. River-Gauge Citadel, Dain Orrow's Bridgehead.
-**Polity:** Ordel River Empire · **Terrain:** blackfen_bridge · **Record ID:** `floodgate_keep`
+**Polity:** Ordel River Empire · **Terrain:** blackfen_bridge · **Normalized map coordinates:** nx 0.673218, ny 0.509277
+
+**Artwork asset:** `assets/art/locations/Floodgate Keep — The Guardian of the River Gates.jpeg`
+
+**Record ID:** `floodgate_keep`
 **World coordinates:** x 11030, y 4172 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>087 · Willowbend Ferries</strong> — crossing · Population 11,200 · Garrison 800</summary>
 Willowbend Ferries (The Broad Crossing) — Crossing in South-West Ordel. Pop 11,200, Garrison 800. Chain-Ferry Docks, Thornwald Trade Link.
-**Polity:** Ordel River Empire · **Terrain:** valley_river · **Record ID:** `willowbend`
+**Polity:** Ordel River Empire · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.661926, ny 0.649658
+
+**Artwork asset:** `assets/art/locations/Willowbend Ferries — The Broad Crossing.jpeg`
+
+**Record ID:** `willowbend`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 10845, y 5322 (map plane 16384 × 8192)
 </details>
@@ -6037,35 +8433,55 @@ Willowbend Ferries (The Broad Crossing) — Crossing in South-West Ordel. Pop 11
 <details>
 <summary><strong>088 · Grainlock</strong> — town · Population 16,400 · Garrison 850</summary>
 Grainlock (The Dry Silos) — Town in East Floodplain. Pop 16,400, Garrison 850. Raised Brick Granaries, Flood-Safe Causeways.
-**Polity:** Ordel River Empire · **Terrain:** valley_river · **Record ID:** `grainlock_depot`
+**Polity:** Ordel River Empire · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.74353, ny 0.57605
+
+**Artwork asset:** `assets/art/locations/Grainlock — The Dry Silos.jpeg`
+
+**Record ID:** `grainlock_depot`
 **World coordinates:** x 12182, y 4719 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>089 · Oarsman's Rest</strong> — village · Population 6,800 · Garrison 300</summary>
 Oarsman's Rest (The Reed-Hamlet) — Village in Western Estuary. Pop 6,800, Garrison 300. Delta Fishing Village, Sounding Pilots.
-**Polity:** Ordel River Empire · **Terrain:** valley_river · **Record ID:** `oarsmans_rest`
+**Polity:** Ordel River Empire · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.687317, ny 0.681519
+
+**Artwork asset:** `assets/art/locations/Oarsman's Rest — The Reed-Hamlet.jpeg`
+
+**Record ID:** `oarsmans_rest`
 **World coordinates:** x 11261, y 5583 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>090 · Redbank</strong> — village · Population 7,400 · Garrison 550</summary>
 Redbank (The Clay-Dyke) — Village in West Border. Pop 7,400, Garrison 550. River Compact Toll-Post, Embankment Wardens.
-**Polity:** Ordel River Empire · **Terrain:** valley_river · **Record ID:** `redbank_tolls`
+**Polity:** Ordel River Empire · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.61261, ny 0.547852
+
+**Artwork asset:** `assets/art/locations/Redbank — The Clay-Dyke.jpeg`
+
+**Record ID:** `redbank_tolls`
 **World coordinates:** x 10037, y 4488 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>091 · Charcoal Line</strong> — fort · Population 7,600 · Garrison 2,900</summary>
 Charcoal Line (The Scorched Ditch) — Fort in Western Forest Border. Pop 7,600, Garrison 2,900. Charcoal Trenches of Thornwald, Concealed Listening Posts.
-**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Record ID:** `charcoal_line`
+**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Normalized map coordinates:** nx 0.454407, ny 0.71106
+
+**Artwork asset:** `assets/art/locations/Charcoal Line — The Woodland Defensive Belt.jpeg`
+
+**Record ID:** `charcoal_line`
 **World coordinates:** x 7445, y 5825 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>092 · Stag's Leap Keep</strong> — city · Population 34,000 · Garrison 3,200</summary>
 Stag's Leap Keep (The Thunder-Hold) — Secondary City in Northern Deepwood. Pop 34,000, Garrison 3,200. Garran Veld's Muster Citadel, Valedorn Approach.
-**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Record ID:** `stags_leap`
+**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Normalized map coordinates:** nx 0.494873, ny 0.663574
+
+**Artwork asset:** `assets/art/locations/Stag's Leap Keep — Thornwald Empire · The Forest Cliff Stronghold.jpeg`
+
+**Record ID:** `stags_leap`
 **World coordinates:** x 8108, y 5436 (map plane 16384 × 8192)
 **Characters listed as present:** Lord Brennan Oakhart
 </details>
@@ -6073,14 +8489,22 @@ Stag's Leap Keep (The Thunder-Hold) — Secondary City in Northern Deepwood. Pop
 <details>
 <summary><strong>093 · Rainshadow</strong> — city · Population 38,000 · Garrison 2,400</summary>
 Rainshadow (The Wet Market) — Secondary City in South-East Woods. Pop 38,000, Garrison 2,400. Covered Timber Market, River-Track Junction.
-**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Record ID:** `rainshadow`
+**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Normalized map coordinates:** nx 0.563416, ny 0.742676
+
+**Artwork asset:** `assets/art/locations/Rainshadow — Thornwald Empire · The Sheltered Forest City.jpeg`
+
+**Record ID:** `rainshadow`
 **World coordinates:** x 9231, y 6084 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>094 · Hearth-Oath Wayhouse</strong> — crossing · Population 5,400 · Garrison 700</summary>
 Hearth-Oath Wayhouse (The Guest-Sanctuary) — Crossing in North-East Road. Pop 5,400, Garrison 700. Thornwald Guest Wayhouse, Safe-Conduct Registry.
-**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Record ID:** `hearth_oath`
+**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Normalized map coordinates:** nx 0.557251, ny 0.679443
+
+**Artwork asset:** `assets/art/locations/Hearth-Oath Wayhouse — The Guest-Sanctuary.jpeg`
+
+**Record ID:** `hearth_oath`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 9130, y 5566 (map plane 16384 × 8192)
 **Characters listed as present:** brenna_moss
@@ -6089,14 +8513,22 @@ Hearth-Oath Wayhouse (The Guest-Sanctuary) — Crossing in North-East Road. Pop 
 <details>
 <summary><strong>095 · Deepwood Mill</strong> — town · Population 14,500 · Garrison 850</summary>
 Deepwood Mill (The Great Felling) — Town in Central Forest. Pop 14,500, Garrison 850. Water-Sawmills, Logging Sled-Tracks.
-**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Record ID:** `deepwood_camp`
+**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Normalized map coordinates:** nx 0.488708, ny 0.758545
+
+**Artwork asset:** `assets/art/locations/Deepwood Mill — The Great Felling.jpeg`
+
+**Record ID:** `deepwood_camp`
 **World coordinates:** x 8007, y 6214 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>096 · Mossbridge</strong> — crossing · Population 9,200 · Garrison 1,200</summary>
 Mossbridge (The Green Span) — Crossing in Eastern Forest Border. Pop 9,200, Garrison 1,200. Fortified Timber Bridge to Ordel, Sela Fen's Field Hospice.
-**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Record ID:** `mossbridge`
+**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Normalized map coordinates:** nx 0.590637, ny 0.719849
+
+**Artwork asset:** `assets/art/locations/Mossbridge — The Green Span.jpeg`
+
+**Record ID:** `mossbridge`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 9677, y 5897 (map plane 16384 × 8192)
 </details>
@@ -6104,49 +8536,77 @@ Mossbridge (The Green Span) — Crossing in Eastern Forest Border. Pop 9,200, Ga
 <details>
 <summary><strong>097 · Briarwatch Fort</strong> — fort · Population 6,800 · Garrison 2,100</summary>
 Briarwatch Fort (The Root-Wall) — Fort in South-West Border. Pop 6,800, Garrison 2,100. Southern Border Palisade, Ranger Barracks.
-**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Record ID:** `briarwatch`
+**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Normalized map coordinates:** nx 0.449158, ny 0.770752
+
+**Artwork asset:** `assets/art/locations/Briarwatch Fort — The Thornwood Sentinel.jpeg`
+
+**Record ID:** `briarwatch`
 **World coordinates:** x 7359, y 6314 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>098 · Stormcoast Cove</strong> — port · Population 18,500 · Garrison 1,500</summary>
 Stormcoast Cove (The Timber-Slip) — Port-Depot in Southern Ocean Coast. Pop 18,500, Garrison 1,500. Sheltered Forest Harbour, Coastal Trade Slip.
-**Polity:** Thornwald Empire · **Terrain:** harbour_coast · **Record ID:** `stormcoast_cove`
+**Polity:** Thornwald Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.523682, ny 0.859985
+
+**Artwork asset:** `assets/art/locations/Stormcoast Cove — The Timber-Slip.jpeg`
+
+**Record ID:** `stormcoast_cove`
 **World coordinates:** x 8580, y 7045 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>099 · Ironbark Hollow</strong> — village · Population 6,200 · Garrison 400</summary>
 Ironbark Hollow (The Charcoal Vale) — Village in West Deepwood. Pop 6,200, Garrison 400. Charcoal Clamps, Ranger Trailhead.
-**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Record ID:** `ironbark_hollow`
+**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Normalized map coordinates:** nx 0.46759, ny 0.675903
+
+**Artwork asset:** `assets/art/locations/Ironbark Hollow — The Charcoal Vale.jpeg`
+
+**Record ID:** `ironbark_hollow`
 **World coordinates:** x 7661, y 5537 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>100 · Huntsman's Rest</strong> — village · Population 5,800 · Garrison 350</summary>
 Huntsman's Rest (The Antler Shrine) — Village in South Deepwood. Pop 5,800, Garrison 350. Feud-Settlement Clearing, Tracking Guild.
-**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Record ID:** `huntsmans_rest`
+**Polity:** Thornwald Empire · **Terrain:** deep_forest · **Normalized map coordinates:** nx 0.545837, ny 0.793701
+
+**Artwork asset:** `assets/art/locations/Huntsman's Rest — The Antler Shrine.jpeg`
+
+**Record ID:** `huntsmans_rest`
 **World coordinates:** x 8943, y 6502 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>101 · Island of Exiles</strong> — fort · Population 3,400 · Garrison 1,100</summary>
 Island of Exiles (The Salt-Chain Rock) — Fort in Outer Western Sea. Pop 3,400, Garrison 1,100. Exile Citadel, Storm-Cliff Anchorage, Watch-Beacon.
-**Polity:** Skeld Maritime Empire · **Terrain:** sea_cliff_fort · **Record ID:** `island_of_exiles`
+**Polity:** Skeld Maritime Empire · **Terrain:** sea_cliff_fort · **Normalized map coordinates:** nx 0.081116, ny 0.506226
+
+**Artwork asset:** `assets/art/locations/The Island of Exiles — Remote Penal Island and Guarded Landing.jpeg`
+
+**Record ID:** `island_of_exiles`
 **World coordinates:** x 1329, y 4147 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>102 · Stormkeel</strong> — city · Population 38,000 · Garrison 2,600</summary>
 Stormkeel (The Great Slipways) — Secondary City in North-East Sound. Pop 38,000, Garrison 2,600. Imperial Drydocks, Ropewalks, Navigator's Hall (Eira Hald).
-**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Record ID:** `stormkeel`
+**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.147095, ny 0.322754
+
+**Artwork asset:** `assets/art/locations/Stormkeel — Skeld Empire · The Northern Shipbuilding City.jpeg`
+
+**Record ID:** `stormkeel`
 **World coordinates:** x 2410, y 2644 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>103 · Saltspire Port</strong> — city · Population 34,000 · Garrison 2,200</summary>
 Saltspire Port (Head of the Salt Road) — Secondary City in East Skeld Isle. Pop 34,000, Garrison 2,200. Salt-Evaporation Pans, Salt Road Maritime Terminal.
-**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Record ID:** `saltspire`
+**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.157593, ny 0.391602
+
+**Artwork asset:** `assets/art/locations/Saltspire Port — Skeld Empire · The Great Salt and Maritime Trading Port.jpeg`
+
+**Record ID:** `saltspire`
 **World coordinates:** x 2582, y 3208 (map plane 16384 × 8192)
 **Characters listed as present:** torbjorn_saltbeard, Shipwright-Matron Freya Skarsdottir
 </details>
@@ -6154,35 +8614,55 @@ Saltspire Port (Head of the Salt Road) — Secondary City in East Skeld Isle. Po
 <details>
 <summary><strong>104 · Iron-Tide Fortress</strong> — fort · Population 8,200 · Garrison 2,400</summary>
 Iron-Tide Fortress (The Strait-Chain) — Fort in Central Strait. Pop 8,200, Garrison 2,400. Coastal Artillery Towers, Sea-Lane Checkpoint.
-**Polity:** Skeld Maritime Empire · **Terrain:** sea_cliff_fort · **Record ID:** `iron_tide`
+**Polity:** Skeld Maritime Empire · **Terrain:** sea_cliff_fort · **Normalized map coordinates:** nx 0.132202, ny 0.432983
+
+**Artwork asset:** `assets/art/locations/Iron-Tide Fortress — The Iron Coast Defence.jpeg`
+
+**Record ID:** `iron_tide`
 **World coordinates:** x 2166, y 3547 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>105 · Greywake Haven</strong> — town · Population 14,800 · Garrison 1,400</summary>
 Greywake Haven (Haakon's Anchorage) — Town in North Archipelago. Pop 14,800, Garrison 1,400. Storm-Shelter Cove, Haakon Greywake's Fleet Base.
-**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Record ID:** `greywake_haven`
+**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.110657, ny 0.315674
+
+**Artwork asset:** `assets/art/locations/Greywake Haven — Haakon's Anchorage.jpeg`
+
+**Record ID:** `greywake_haven`
 **World coordinates:** x 1813, y 2586 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>106 · Driftwood Bay</strong> — town · Population 12,600 · Garrison 900</summary>
 Driftwood Bay (The Salvage Market) — Town in South-West Isles. Pop 12,600, Garrison 900. Safe-Harbour Arbitrator's Court, Free-Captains' Quay.
-**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Record ID:** `driftwood_isle`
+**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.095825, ny 0.401855
+
+**Artwork asset:** `assets/art/locations/Driftwood Bay — The Salvage Market.jpeg`
+
+**Record ID:** `driftwood_isle`
 **World coordinates:** x 1570, y 3292 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>107 · Black-Hull Yards</strong> — port · Population 16,200 · Garrison 1,500</summary>
 Black-Hull Yards (The Tar-Pits) — Port-Depot in South Archipelago. Pop 16,200, Garrison 1,500. Repair Slips, Southern Ocean Convoy Escorts.
-**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Record ID:** `blackhull_docks`
+**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.117065, ny 0.495972
+
+**Artwork asset:** `assets/art/locations/Black-Hull Yards — The Tar-Pits.jpeg`
+
+**Record ID:** `blackhull_docks`
 **World coordinates:** x 1918, y 4063 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>108 · Reefwatch</strong> — crossing · Population 2,400 · Garrison 500</summary>
 Reefwatch (The Sounding-Lantern) — Crossing in Grey Sea Shoals. Pop 2,400, Garrison 500. Skeld Sounding Post, Shoal Lighthouse, Mainland Pilot Ferry.
-**Polity:** Skeld Maritime Empire · **Terrain:** sea_cliff_fort · **Record ID:** `reefwatch_light`
+**Polity:** Skeld Maritime Empire · **Terrain:** sea_cliff_fort · **Normalized map coordinates:** nx 0.172974, ny 0.334595
+
+**Artwork asset:** `assets/art/locations/Reefwatch — The Sounding-Lantern.jpeg`
+
+**Record ID:** `reefwatch_light`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 2834, y 2741 (map plane 16384 × 8192)
 **Characters listed as present:** astrid_kelp_eye
@@ -6191,14 +8671,22 @@ Reefwatch (The Sounding-Lantern) — Crossing in Grey Sea Shoals. Pop 2,400, Gar
 <details>
 <summary><strong>109 · Herring's Rest</strong> — village · Population 5,800 · Garrison 250</summary>
 Herring's Rest (The Smokehouse Isle) — Village in Inner Sound. Pop 5,800, Garrison 250. Fishing Flotilla Quay, Drying Racks.
-**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Record ID:** `herrings_rest`
+**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.136841, ny 0.353027
+
+**Artwork asset:** `assets/art/locations/Herring's Rest — The Smokehouse Isle.jpeg`
+
+**Record ID:** `herrings_rest`
 **World coordinates:** x 2242, y 2892 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>110 · Sea-Wolf Cove</strong> — village · Population 4,600 · Garrison 600</summary>
 Sea-Wolf Cove (The Reavers' Shelf) — Village in Far West Isle. Pop 4,600, Garrison 600. Semi-Autonomous Clan Harbour, Articles-of-Sea Dispute Site.
-**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Record ID:** `seawolf_cove`
+**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.09082, ny 0.370361
+
+**Artwork asset:** `assets/art/locations/Sea-Wolf Cove — The Reavers' Shelf.jpeg`
+
+**Record ID:** `seawolf_cove`
 **World coordinates:** x 1488, y 3034 (map plane 16384 × 8192)
 **Characters listed as present:** Jarl Haldor Skarn
 </details>
@@ -6206,14 +8694,22 @@ Sea-Wolf Cove (The Reavers' Shelf) — Village in Far West Isle. Pop 4,600, Garr
 <details>
 <summary><strong>111 · Outer Sounding</strong> — port · Population 3,200 · Garrison 650</summary>
 Outer Sounding (The Chart-Rock) — Port-Depot in Northern Sea Lane. Pop 3,200, Garrison 650. Northern Reach Waystation linking Avarran & Skeld.
-**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Record ID:** `outer_sounding`
+**Polity:** Skeld Maritime Empire · **Terrain:** harbour_coast · **Normalized map coordinates:** nx 0.126038, ny 0.251953
+
+**Artwork asset:** `assets/art/locations/Outer Sounding — The Chart-Rock.jpeg`
+
+**Record ID:** `outer_sounding`
 **World coordinates:** x 2065, y 2064 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>112 · Othmar's Ford</strong> — crossing · Population 9,400 · Garrison 1,100</summary>
 Othmar's Ford (The Old Charter Span) — Crossing in North Veyrmark. Pop 9,400, Garrison 1,100. Fortified Toll-Bridge, Veyrmark Levy Post.
-**Polity:** Principality of Veyrmark · **Terrain:** fertile_plains · **Record ID:** `othmars_ford`
+**Polity:** Principality of Veyrmark · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.616943, ny 0.449341
+
+**Artwork asset:** `assets/art/locations/Othmar's Ford — The Old Charter Span.jpeg`
+
+**Record ID:** `othmars_ford`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 10108, y 3681 (map plane 16384 × 8192)
 </details>
@@ -6221,21 +8717,33 @@ Othmar's Ford (The Old Charter Span) — Crossing in North Veyrmark. Pop 9,400, 
 <details>
 <summary><strong>113 · Whitebridge</strong> — town · Population 14,200 · Garrison 1,200</summary>
 Whitebridge (The Quarry Crossing) — Town in West Veyrmark. Pop 14,200, Garrison 1,200. Civic Militia Barracks, Guild Weighhouse.
-**Polity:** Principality of Veyrmark · **Terrain:** fertile_plains · **Record ID:** `whitebridge`
+**Polity:** Principality of Veyrmark · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.605042, ny 0.481079
+
+**Artwork asset:** `assets/art/locations/Whitebridge — The Quarry Crossing.jpeg`
+
+**Record ID:** `whitebridge`
 **World coordinates:** x 9913, y 3941 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>114 · Markstone</strong> — village · Population 6,800 · Garrison 750</summary>
 Markstone (The Estate-Hold) — Village in South Veyrmark. Pop 6,800, Garrison 750. Noble Estates, Border Beacon.
-**Polity:** Principality of Veyrmark · **Terrain:** fertile_plains · **Record ID:** `markstone`
+**Polity:** Principality of Veyrmark · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.63916, ny 0.489014
+
+**Artwork asset:** `assets/art/locations/Markstone — The Estate-Hold.jpeg`
+
+**Record ID:** `markstone`
 **World coordinates:** x 10472, y 4006 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>115 · Pilgrim's Crossing</strong> — crossing · Population 8,400 · Garrison 600</summary>
 Pilgrim's Crossing (The Sanctuary Ford) — Crossing in North Lumenhold. Pop 8,400, Garrison 600. Clerical Hospice, Escort Guardhouse.
-**Polity:** Theocracy of Lumenhold · **Terrain:** fertile_plains · **Record ID:** `pilgrims_crossing`
+**Polity:** Theocracy of Lumenhold · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.558899, ny 0.469604
+
+**Artwork asset:** `assets/art/locations/Pilgrim's Crossing — The Sanctuary Ford.jpeg`
+
+**Record ID:** `pilgrims_crossing`
 **Status:** Crossing / controlled passage
 **World coordinates:** x 9157, y 3847 (map plane 16384 × 8192)
 </details>
@@ -6243,7 +8751,11 @@ Pilgrim's Crossing (The Sanctuary Ford) — Crossing in North Lumenhold. Pop 8,4
 <details>
 <summary><strong>116 · Saint's Rest Abbey</strong> — town · Population 12,500 · Garrison 550</summary>
 Saint's Rest Abbey (The Silent Scriptorium) — Town in East Lumenhold. Pop 12,500, Garrison 550. Monastic Library, Infirmary, Sanctuary Walls.
-**Polity:** Theocracy of Lumenhold · **Terrain:** fertile_plains · **Record ID:** `saints_rest`
+**Polity:** Theocracy of Lumenhold · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.573975, ny 0.512451
+
+**Artwork asset:** `assets/art/extended/saints-rest.jpg`
+
+**Record ID:** `saints_rest`
 **World coordinates:** x 9404, y 4198 (map plane 16384 × 8192)
 **Characters listed as present:** Abbess Celeste Morn
 </details>
@@ -6251,14 +8763,22 @@ Saint's Rest Abbey (The Silent Scriptorium) — Town in East Lumenhold. Pop 12,5
 <details>
 <summary><strong>117 · Bell-Tower Vale</strong> — village · Population 7,200 · Garrison 350</summary>
 Bell-Tower Vale (The Tithe-Grange) — Village in South Lumenhold. Pop 7,200, Garrison 350. Church Granaries, Bell-Signal Tower.
-**Polity:** Theocracy of Lumenhold · **Terrain:** fertile_plains · **Record ID:** `belltower_vale`
+**Polity:** Theocracy of Lumenhold · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.546204, ny 0.533081
+
+**Artwork asset:** `assets/art/locations/Bell-Tower Vale — The Tithe-Grange.jpeg`
+
+**Record ID:** `belltower_vale`
 **World coordinates:** x 8949, y 4367 (map plane 16384 × 8192)
 </details>
 
 <details>
 <summary><strong>118 · Thornwall Keep</strong> — fort · Population 11,500 · Garrison 2,200</summary>
 Thornwall Keep (The North March Gate) — Fort in Northern Marches. Pop 11,500, Garrison 2,200. Marquess Valric Thornwall's Seat, Marcher Patrols & Supply Road.
-**Polity:** The Marcher League · **Terrain:** cliff_pass · **Record ID:** `thornwall_keep`
+**Polity:** The Marcher League · **Terrain:** cliff_pass · **Normalized map coordinates:** nx 0.41626, ny 0.358887
+
+**Artwork asset:** `assets/art/locations/Thornwall Keep — The Frontier Council Stronghold.jpeg`
+
+**Record ID:** `thornwall_keep`
 **World coordinates:** x 6820, y 2940 (map plane 16384 × 8192)
 **Characters listed as present:** Provost Gideon of the River Ford, Berric Kest, Deren Kaust
 </details>
@@ -6266,7 +8786,11 @@ Thornwall Keep (The North March Gate) — Fort in Northern Marches. Pop 11,500, 
 <details>
 <summary><strong>119 · Vuković Riverwatch</strong> — fort · Population 9,800 · Garrison 1,900</summary>
 Vuković Riverwatch (The Voivode's Bend) — Fort in Eastern River Marches. Pop 9,800, Garrison 1,900. Voivode Dragomir Vuković's Frontier Fort, Reconnaissance Boats.
-**Polity:** The Marcher League · **Terrain:** valley_river · **Record ID:** `vukovic_watch`
+**Polity:** The Marcher League · **Terrain:** valley_river · **Normalized map coordinates:** nx 0.582275, ny 0.50293
+
+**Artwork asset:** `assets/art/locations/Vuković Riverwatch — The River Marches' Fortified Crossing.jpeg`
+
+**Record ID:** `vukovic_watch`
 **World coordinates:** x 9540, y 4120 (map plane 16384 × 8192)
 **Characters listed as present:** Voivode Dragomir Vuković, sorin_blackwater
 </details>
@@ -6274,7 +8798,11 @@ Vuković Riverwatch (The Voivode's Bend) — Fort in Eastern River Marches. Pop 
 <details>
 <summary><strong>120 · Ashbourne Hold</strong> — fort · Population 13,400 · Garrison 2,400</summary>
 Ashbourne Hold (The Paramount's Table) — Fort in Western Marches. Pop 13,400, Garrison 2,400. Lord Paramount Cedric Ashbourne's Seat, Marcher Council Hall.
-**Polity:** The Marcher League · **Terrain:** fertile_plains · **Record ID:** `ashbourne_hold`
+**Polity:** The Marcher League · **Terrain:** fertile_plains · **Normalized map coordinates:** nx 0.350342, ny 0.483398
+
+**Artwork asset:** `assets/art/locations/Ashbourne Hold — The Western Frontier Seat.jpeg`
+
+**Record ID:** `ashbourne_hold`
 **World coordinates:** x 5740, y 3960 (map plane 16384 × 8192)
 </details>
 
