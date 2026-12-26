@@ -26,14 +26,22 @@ var _active_char: Dictionary = {}
 var _row_buttons: Dictionary = {}
 var _pending_icon_queue: Array[Dictionary] = []
 var _roster_scroll: ScrollContainer = null
+var initial_focus_id: String = ""
+var _style_row_normal: StyleBoxFlat = null
+var _style_row_selected: StyleBoxFlat = null
+var _highlighted_cid: String = ""
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_theme_constant_override("separation", 18)
+	_style_row_normal = UITokens.make_slate_card_style()
+	_style_row_selected = UITokens.make_crimson_button_style()
 	_build_columns()
 	_select_filter("all")
-	if not Vault.characters.is_empty():
+	if not initial_focus_id.is_empty():
+		select_by_id(initial_focus_id)
+	elif not Vault.characters.is_empty():
 		select_character(Vault.characters[0] as Dictionary)
 
 func _build_columns() -> void:
@@ -302,6 +310,7 @@ func _populate_list(query: String) -> void:
 		row_btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		row_btn.text = "  %s\n  %s" % [cname, role]
 		row_btn.add_theme_font_size_override("font_size", 13)
+		row_btn.add_theme_stylebox_override("normal", _style_row_normal)
 		row_btn.expand_icon = true
 		row_btn.pressed.connect(func() -> void: select_character(ch))
 		_list_vb.add_child(row_btn)
@@ -330,12 +339,15 @@ func _process(_delta: float) -> void:
 
 func _refresh_active_row_highlight() -> void:
 	var active_id: String = str(_active_char.get("id", ""))
-	for cid: String in _row_buttons.keys():
-		var b: Button = _row_buttons[cid] as Button
-		if cid == active_id:
-			b.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
-		else:
-			b.add_theme_stylebox_override("normal", UITokens.make_slate_card_style())
+	if not _highlighted_cid.is_empty() and _row_buttons.has(_highlighted_cid):
+		var prev_b: Button = _row_buttons[_highlighted_cid] as Button
+		if is_instance_valid(prev_b):
+			prev_b.add_theme_stylebox_override("normal", _style_row_normal)
+	if not active_id.is_empty() and _row_buttons.has(active_id):
+		var cur_b: Button = _row_buttons[active_id] as Button
+		if is_instance_valid(cur_b):
+			cur_b.add_theme_stylebox_override("normal", _style_row_selected)
+	_highlighted_cid = active_id
 
 func select_character(ch: Dictionary) -> void:
 	_active_char = ch

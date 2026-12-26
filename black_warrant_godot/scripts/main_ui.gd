@@ -334,11 +334,10 @@ func _close_modal() -> void:
 
 func _open_court_screen(focus_char_id: String) -> void:
 	var scr: RoyalCourtScreen = COURT_SCN.instantiate() as RoyalCourtScreen
+	scr.initial_focus_id = focus_char_id
 	scr.dossier_book_requested.connect(_open_dossier_book_screen)
 	_open_modal("THE ROYAL COURT", "%d CANONICAL PERSONS · ARISTOCRATIC DOSSIERS & CANDLELIT PARLEY" % Vault.characters.size(), scr)
 	_active_court_screen = scr
-	if not focus_char_id.is_empty():
-		scr.select_by_id(focus_char_id)
 
 func _open_dossier_book_screen(ch: Dictionary, back_context: Dictionary = {}) -> void:
 	var context_copy: Dictionary = back_context.duplicate(true)
