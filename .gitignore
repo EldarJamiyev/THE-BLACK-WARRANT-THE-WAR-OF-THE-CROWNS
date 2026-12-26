@@ -18,3 +18,9 @@ scratch/pbr-cache/
 scratch/sketchfab/
 scratch/qa/
 black_warrant_godot/.godot/
+
+# Google Drive for Desktop temp and metadata files
+.tmp.driveupload/
+.tmp.drivedownload/
+.shortcut-targets-by-id/
+desktop.ini
