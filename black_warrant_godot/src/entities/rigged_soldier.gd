@@ -4,7 +4,7 @@ extends CharacterBody3D
 ## Organic Scale/Anim Variance, Directional Flank Bonus (+35%), Shieldwall Mitigation, Morale & AttackTokenManager.
 
 const MIN_SEPARATION_DIST: float = 0.88
-const MELEE_DPS_SCALE: float = 0.28
+const MELEE_DPS_SCALE: float = 0.18
 const BRIDGE_HALF_WIDTH: float = 2.65
 const RIVER_HALF_Z: float = 8.4
 
@@ -19,6 +19,8 @@ var is_dead: bool = false
 var unit_index: int = 0
 var active_order: String = "shieldwall"
 var last_attacker_name: String = ""
+var damage_dealt_total: float = 0.0
+var kills_total: int = 0
 var damage_interceptor: Callable = Callable()
 var _stuck_timer: float = 0.0
 var _last_check_pos: Vector3 = Vector3.ZERO
@@ -411,7 +413,11 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 					if morale < 35.0:
 						bonus *= 0.80
 					_target_unit.last_attacker_name = unit_data.display_name
+					var pre_hp: float = _target_unit.hp
 					_target_unit.apply_damage(base_dmg * bonus, dmg_type, vfx_pool, unit_data.unit_id == "eldar_garamov", global_position)
+					damage_dealt_total += maxf(0.0, pre_hp - _target_unit.hp)
+					if _target_unit.is_dead:
+						kills_total += 1
 					tokens.release_token(get_instance_id(), _target_unit.get_instance_id())
 		elif rig != null and order == "shieldwall" and unit_data.friendly:
 			rig.play_anim(WeaponSocketRig.ANIM_BLOCK)

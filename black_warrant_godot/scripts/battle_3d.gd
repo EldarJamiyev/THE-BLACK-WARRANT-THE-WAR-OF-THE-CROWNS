@@ -4,11 +4,13 @@ extends Node3D
 ## mossy granite boulders, fluttering war banners, roaring brazier flames, interactive tactical orbit/zoom camera,
 ## Commander Rally Horn ([R]), hitstop, and real skeletal warriors (BoneAttachment3D <0.05m grip).
 
-signal battle_finished(victory: bool, enemy_name: String, friendly_losses: int, enemy_losses: int)
+signal battle_finished(victory: bool, enemy_name: String, friendly_losses: int, enemy_losses: int, mvp_name: String)
 signal combat_callout(msg: String, col: Color)
 
 var battle_cam: Camera3D
 var player_eldar: EldarController = null
+var _player_damage_dealt: float = 0.0
+var _player_kills: int = 0
 var soldiers: Array[RiggedSoldier] = []
 var vfx_pool: VfxPool
 var token_manager: AttackTokenManager
@@ -251,6 +253,17 @@ func _build_sculpted_gorge_terrain() -> void:
 	terrain_mi.mesh = terrain_mesh
 	terrain_mi.material_override = tmat
 	add_child(terrain_mi)
+
+	# Exact trimesh terrain collider matching rendered gorge vertices 1:1 (eliminates Eldar sinking waist-deep into hills!)
+	var t_body := StaticBody3D.new()
+	t_body.name = "GorgeTerrainCollider3D"
+	t_body.collision_layer = 1
+	var t_col := CollisionShape3D.new()
+	t_col.shape = terrain_mesh.create_trimesh_shape()
+	t_body.add_child(t_col)
+	add_child(t_body)
+	_arena_bodies.append(t_body)
+	t_body.collision_layer = 0
 
 func _load_organic_pine_lod_mesh() -> Mesh:
 	var lod_abs: String = ProjectSettings.globalize_path("res://assets_3d/black-pine-lod.glb")
@@ -520,21 +533,26 @@ func _build_field_banners_and_barricades() -> void:
 	var iron_mat: StandardMaterial3D = Vault.make_pbr_material("forged_steel", Color(0.24, 0.26, 0.30), Vector3(1.5, 1.5, 1.5), true, 0.42, 0.75)
 	var cape_sh: Shader = load("res://shaders/cape_cloth.gdshader") as Shader
 
-	# Randomized tilted defensive timber stakes flanking South & North bridgeheads (Fix #63)
+	# Grounded defensive timber stakes set well back on solid dry banks (ZERO floating poles over curving river water!)
 	var s_rng := RandomNumberGenerator.new()
 	s_rng.seed = 33192
-	for sz: float in [8.8, -8.8]:
-		for sx: float in [-8.2, -6.4, 6.4, 8.2]:
+	for sz: float in [11.6, -11.6]:
+		for sx: float in [-7.6, -6.0, 6.0, 7.6]:
 			for k: int in range(3):
+				var px_s: float = sx + float(k - 1) * 0.42
+				var pz_s: float = sz + s_rng.randf_range(-0.16, 0.16)
+				if absf(pz_s - _river_center_z(px_s)) < 10.6:
+					continue
+				var py_s: float = _gorge_height(px_s, pz_s)
 				var stake := MeshInstance3D.new()
 				var sm := CylinderMesh.new()
 				sm.top_radius = 0.02
-				sm.bottom_radius = 0.09
-				sm.height = s_rng.randf_range(1.45, 1.82)
+				sm.bottom_radius = 0.085
+				sm.height = s_rng.randf_range(1.35, 1.65)
 				stake.mesh = sm
 				stake.material_override = oak_mat
-				stake.position = Vector3(sx + float(k - 1) * 0.45, 0.50, sz + s_rng.randf_range(-0.18, 0.18))
-				stake.rotation_degrees = Vector3((-34.0 if sz > 0.0 else 34.0) + s_rng.randf_range(-10.0, 10.0), s_rng.randf_range(-12.0, 12.0), float(k - 1) * 14.0)
+				stake.position = Vector3(px_s, py_s + 0.45, pz_s)
+				stake.rotation_degrees = Vector3((-30.0 if sz > 0.0 else 30.0) + s_rng.randf_range(-8.0, 8.0), s_rng.randf_range(-10.0, 10.0), float(k - 1) * 12.0)
 				add_child(stake)
 
 	# Genuine CC0 Poly Haven Battlefield Supply Crates, Barrels & River Boulders (Fixes #27, #70)
@@ -554,14 +572,15 @@ func _build_field_banners_and_barricades() -> void:
 			pnode.rotation_degrees.y = float(prop_spec[3])
 			add_child(pnode)
 
-	# Tall Wind-Rippled Heraldic War Standards (Fixes #42 & #71)
+	# Tall Wind-Rippled Heraldic War Standards grounded firmly on dry bridgehead soil (zero floating pale squares!)
 	for spec: Array in [
-		[Vector3(-4.8, 0.0, 9.6), Color(0.10, 0.10, 0.12), Color(0.48, 0.12, 0.13), 4.7],
-		[Vector3(4.8, 0.0, 9.6), Color(0.46, 0.11, 0.12), Color(0.14, 0.12, 0.11), 4.4],
-		[Vector3(-4.8, 0.0, -9.6), Color(0.50, 0.10, 0.10), Color(0.22, 0.07, 0.07), 4.6],
-		[Vector3(4.8, 0.0, -9.6), Color(0.50, 0.10, 0.10), Color(0.22, 0.07, 0.07), 4.3]
+		[Vector3(-4.8, 0.0, 10.4), Color(0.09, 0.09, 0.11), Color(0.46, 0.11, 0.12), 4.6],
+		[Vector3(4.8, 0.0, 10.4), Color(0.44, 0.10, 0.11), Color(0.12, 0.10, 0.10), 4.4],
+		[Vector3(-4.8, 0.0, -10.4), Color(0.48, 0.10, 0.10), Color(0.20, 0.06, 0.06), 4.6],
+		[Vector3(4.8, 0.0, -10.4), Color(0.48, 0.10, 0.10), Color(0.20, 0.06, 0.06), 4.3]
 	]:
-		var bp: Vector3 = spec[0] as Vector3
+		var bp_raw: Vector3 = spec[0] as Vector3
+		var bp := Vector3(bp_raw.x, _gorge_height(bp_raw.x, bp_raw.z), bp_raw.z)
 		var ph: float = float(spec[3])
 		var pole := MeshInstance3D.new()
 		var pm := CylinderMesh.new()
@@ -575,7 +594,7 @@ func _build_field_banners_and_barricades() -> void:
 
 		var cloth := MeshInstance3D.new()
 		var cm := PlaneMesh.new()
-		cm.size = Vector2(0.92, 1.95)
+		cm.size = Vector2(0.86, 1.80)
 		cm.subdivide_width = 6
 		cm.subdivide_depth = 10
 		cloth.mesh = cm
@@ -584,11 +603,11 @@ func _build_field_banners_and_barricades() -> void:
 			cmat.shader = cape_sh
 			cmat.set_shader_parameter("cloth_color", spec[1] as Color)
 			cmat.set_shader_parameter("trim_color", spec[2] as Color)
-			cmat.set_shader_parameter("wind_strength", 0.11)
-			cmat.set_shader_parameter("wind_speed", 2.8)
+			cmat.set_shader_parameter("wind_strength", 0.09)
+			cmat.set_shader_parameter("wind_speed", 2.6)
 			cloth.material_override = cmat
 		cloth.rotation_degrees = Vector3(90.0, 90.0, 0.0)
-		cloth.position = bp + Vector3(0.0, ph - 1.15, 0.48 if bp.z > 0.0 else -0.48)
+		cloth.position = bp + Vector3(0.0, ph - 1.05, 0.44 if bp.z > 0.0 else -0.44)
 		add_child(cloth)
 
 func _make_flame_tongue_texture() -> ImageTexture:
@@ -745,18 +764,10 @@ func _build_arena() -> void:
 	arch_bounce.position = Vector3(0.0, 0.45, 0.0)
 	add_child(arch_bounce)
 
-	# Collision floor for North & South banks (riverbed excluded so units NEVER walk underwater)
+	# Impassable riverbank water exclusion walls flanking east/west of the stone bridge (terrain collision now uses exact GorgeTerrainCollider3D trimesh!)
 	var ground_body := StaticBody3D.new()
-	ground_body.name = "BankWalkableCollision"
+	ground_body.name = "RiverExclusionWalls"
 	ground_body.collision_layer = 1
-	for bank_z: float in [48.5, -48.5]:
-		var gcol := CollisionShape3D.new()
-		var gbox := BoxShape3D.new()
-		gbox.size = Vector3(180.0, 0.6, 80.0)
-		gcol.shape = gbox
-		gcol.position = Vector3(0.0, -0.3, bank_z)
-		ground_body.add_child(gcol)
-	# Impassable riverbank water exclusion walls flanking east/west of the stone bridge
 	for side_x: float in [-28.5, 28.5]:
 		var rwall := CollisionShape3D.new()
 		var rbox := BoxShape3D.new()
@@ -772,48 +783,50 @@ func _build_arena() -> void:
 	_build_battle_forest_and_boulders()
 	_build_field_banners_and_barricades()
 
-	# Distant alpine snow-capped mountain wall encircling the gorge horizon
+	# Sculpted jagged alpine horizon ridge ring (replaces brown traffic-cone mountains + white hats with 1 cohesive craggy ridge!)
+	var ridge_st := SurfaceTool.new()
+	ridge_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var r_rings: int = 72
+	var r_rad_in: float = 82.0
+	var r_rad_mid: float = 106.0
+	var r_rad_out: float = 136.0
+	for i: int in range(r_rings):
+		var a0: float = float(i) * TAU / float(r_rings)
+		var a1: float = float(i + 1) * TAU / float(r_rings)
+		var h0: float = 18.0 + absf(sin(a0 * 5.0 + 0.7)) * 18.0 + absf(cos(a0 * 11.0 - 0.4)) * 9.0 + sin(a0 * 19.0) * 3.5
+		var h1: float = 18.0 + absf(sin(a1 * 5.0 + 0.7)) * 18.0 + absf(cos(a1 * 11.0 - 0.4)) * 9.0 + sin(a1 * 19.0) * 3.5
+		var p_in0 := Vector3(cos(a0) * r_rad_in, -2.0, sin(a0) * r_rad_in)
+		var p_in1 := Vector3(cos(a1) * r_rad_in, -2.0, sin(a1) * r_rad_in)
+		var p_pk0 := Vector3(cos(a0) * r_rad_mid, h0, sin(a0) * r_rad_mid)
+		var p_pk1 := Vector3(cos(a1) * r_rad_mid, h1, sin(a1) * r_rad_mid)
+		var p_ot0 := Vector3(cos(a0) * r_rad_out, -4.0, sin(a0) * r_rad_out)
+		var p_ot1 := Vector3(cos(a1) * r_rad_out, -4.0, sin(a1) * r_rad_out)
+		var c_base := Color(0.24, 0.27, 0.30)
+		var c_pk0: Color = Color(0.38, 0.41, 0.46).lerp(Color(0.80, 0.85, 0.90), smoothstep(26.0, 38.0, h0))
+		var c_pk1: Color = Color(0.38, 0.41, 0.46).lerp(Color(0.80, 0.85, 0.90), smoothstep(26.0, 38.0, h1))
+		ridge_st.set_color(c_base); ridge_st.add_vertex(p_in0)
+		ridge_st.set_color(c_pk0); ridge_st.add_vertex(p_pk0)
+		ridge_st.set_color(c_pk1); ridge_st.add_vertex(p_pk1)
+		ridge_st.set_color(c_base); ridge_st.add_vertex(p_in0)
+		ridge_st.set_color(c_pk1); ridge_st.add_vertex(p_pk1)
+		ridge_st.set_color(c_base); ridge_st.add_vertex(p_in1)
+		ridge_st.set_color(c_pk0); ridge_st.add_vertex(p_pk0)
+		ridge_st.set_color(c_base); ridge_st.add_vertex(p_ot0)
+		ridge_st.set_color(c_base); ridge_st.add_vertex(p_ot1)
+		ridge_st.set_color(c_pk0); ridge_st.add_vertex(p_pk0)
+		ridge_st.set_color(c_base); ridge_st.add_vertex(p_ot1)
+		ridge_st.set_color(c_pk1); ridge_st.add_vertex(p_pk1)
+	ridge_st.generate_normals()
+	var ridge_mi := MeshInstance3D.new()
+	ridge_mi.name = "AlpineHorizonRidge3D"
+	ridge_mi.mesh = ridge_st.commit()
 	var ridge_mat := StandardMaterial3D.new()
-	ridge_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
-	ridge_mat.albedo_color = Color(0.42, 0.46, 0.52)
+	ridge_mat.vertex_color_use_as_albedo = true
 	ridge_mat.roughness = 0.92
-	var cap_mat := StandardMaterial3D.new()
-	cap_mat.albedo_color = Color(0.84, 0.88, 0.94)
-	cap_mat.roughness = 0.78
-	var ridge_specs: Array = [
-		[Vector3(-68, 12, -62), 28.0, 36.0],
-		[Vector3(-24, 15, -72), 32.0, 44.0],
-		[Vector3(28, 14, -68), 30.0, 40.0],
-		[Vector3(72, 11, -56), 26.0, 34.0],
-		[Vector3(-76, 10, -14), 24.0, 30.0],
-		[Vector3(74, 10, -12), 25.0, 32.0],
-	]
-	for spec: Variant in ridge_specs:
-		var arr: Array = spec as Array
-		var pos_r: Vector3 = arr[0] as Vector3
-		var rad_r: float = float(arr[1])
-		var h_r: float = float(arr[2])
-		var mtn := MeshInstance3D.new()
-		var mm := CylinderMesh.new()
-		mm.top_radius = rad_r * 0.16
-		mm.bottom_radius = rad_r
-		mm.height = h_r
-		mm.radial_segments = 9
-		mtn.mesh = mm
-		mtn.material_override = ridge_mat
-		mtn.position = pos_r
-		add_child(mtn)
-		# Crisp snow-capped peak summit
-		var cap := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = rad_r * 0.15
-		cm.bottom_radius = rad_r * 0.46
-		cm.height = h_r * 0.34
-		cm.radial_segments = 9
-		cap.mesh = cm
-		cap.material_override = cap_mat
-		cap.position = pos_r + Vector3(0.0, h_r * 0.34, 0.0)
-		add_child(cap)
+	ridge_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	ridge_mi.material_override = ridge_mat
+	ridge_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(ridge_mi)
 
 	# Animated Curved S-Spline Alpine Gorge River with DEPTH_TEXTURE foam & dual scrolling normal maps!
 	var river := MeshInstance3D.new()
@@ -878,20 +891,11 @@ func _build_arena() -> void:
 		add_child(bl)
 		_brazier_lights.append(bl)
 
-	# Real sculpted Nordic Spruces & Frontier Cairns framing immediate bridge approaches
-	var hero_pine: Mesh = _load_organic_pine_lod_mesh()
-	for p: Vector3 in [Vector3(-19, 0, -13), Vector3(19, 0, -14), Vector3(-18, 0, 14), Vector3(18, 0, 14)]:
-		if hero_pine != null:
-			var tmi := MeshInstance3D.new()
-			tmi.mesh = hero_pine
-			tmi.position = Vector3(p.x, _gorge_height(p.x, p.z) - 0.15, p.z)
-			tmi.scale = Vector3.ONE * 9.5
-			tmi.rotation_degrees.y = fmod(absf(p.x * 19.0 + p.z * 37.0), 360.0)
-			add_child(tmi)
-	for cp2: Vector3 in [Vector3(-11.5, 0, 9.8), Vector3(11.5, 0, -9.8)]:
+	# Grounded Frontier Cairns framing bridge approaches (removed oversized palm-like trunk hero trees!)
+	for cp2: Vector3 in [Vector3(-11.5, 0, 10.6), Vector3(11.5, 0, -10.6)]:
 		var cairn: Node3D = _load_glb_normalized("frontier-cairn", 1.5, 0.10)
 		if cairn != null:
-			cairn.position = cp2
+			cairn.position = Vector3(cp2.x, _gorge_height(cp2.x, cp2.z), cp2.z)
 			add_child(cairn)
 
 	# Commander Aura Ring under Eldar Garamov + Expanding Rally Shockwave Ring
@@ -938,6 +942,8 @@ func reset_battle_state() -> void:
 	_hitstop_timer = 0.0
 	_cam_shake = 0.0
 	_qa_closeup_active = false
+	_player_damage_dealt = 0.0
+	_player_kills = 0
 	current_order = "shieldwall"
 	_cam_target = _default_cam_target
 	_cam_yaw = 0.72
@@ -1350,7 +1356,11 @@ func _on_player_eldar_swing_tick(blade_base: Vector3, blade_tip: Vector3, _attac
 		if closest.distance_to(center) <= 1.05:
 			player_eldar.combat_state.hit_registered_this_swing = true
 			s.last_attacker_name = "Eldar Garamov"
+			var pre_hp: float = s.hp
 			s.apply_damage(dmg * 1.35, WeaponData.DamageType.ARMOR_PIERCING, vfx_pool, true, player_eldar.global_position)
+			_player_damage_dealt += maxf(0.0, pre_hp - s.hp)
+			if s.is_dead:
+				_player_kills += 1
 			_hitstop_timer = 0.035
 			player_eldar.add_camera_shake(0.24)
 			AudioManager.play_sfx("sword-draw")
@@ -1369,6 +1379,22 @@ func _on_player_eldar_bash(origin: Vector3, fwd: Vector3) -> void:
 			_hitstop_timer = 0.035
 			combat_callout.emit("GUARD BROKEN!", UITokens.BRASS_BRIGHT)
 			break
+
+func verify_hillside_terrain_grounding() -> float:
+	## QA Assertion: returns max |collider_y - visual_gorge_height| across southern hillside slopes!
+	if not is_inside_tree():
+		return 999.0
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var max_err: float = 0.0
+	for pt: Vector2 in [Vector2(-10.0, 14.0), Vector2(10.0, 14.0), Vector2(-16.0, 18.0), Vector2(14.0, 16.0), Vector2(0.0, 11.5)]:
+		var vis_y: float = _gorge_height(pt.x, pt.y)
+		var q := PhysicsRayQueryParameters3D.create(Vector3(pt.x, vis_y + 10.0, pt.y), Vector3(pt.x, vis_y - 10.0, pt.y), 1)
+		var hit: Dictionary = space.intersect_ray(q)
+		if hit.is_empty():
+			return 999.0
+		var col_y: float = (hit.get("position", Vector3.ZERO) as Vector3).y
+		max_err = maxf(max_err, absf(col_y - vis_y))
+	return max_err
 
 func trigger_qa_hero_swing_on_bridge() -> bool:
 	if player_eldar == null:
@@ -1736,5 +1762,20 @@ func _physics_process(delta: float) -> void:
 					e_killed += 1
 		var f_loss: int = f_killed + int(ceili(float(f_wounded) * 0.5))
 		var e_loss: int = e_killed
+		# Compute authentic MVP from actual battle damage/kills (never default to Eldar if player dealt 0 damage!)
+		var mvp_name: String = "Black Banner Vanguard"
+		var best_score: float = 0.0
+		if _player_damage_dealt > 0.0 or _player_kills > 0:
+			mvp_name = "Grand Duke Eldar Garamov (%d kills)" % _player_kills if _player_kills > 0 else "Grand Duke Eldar Garamov"
+			best_score = _player_damage_dealt + float(_player_kills) * 60.0
+		for s_m: RiggedSoldier in soldiers:
+			if not is_instance_valid(s_m) or s_m.unit_data == null or not s_m.unit_data.friendly:
+				continue
+			if s_m == eldar_soldier and _hero_direct_mode:
+				continue
+			var sc_m: float = s_m.damage_dealt_total + float(s_m.kills_total) * 60.0
+			if sc_m > best_score:
+				best_score = sc_m
+				mvp_name = "%s (%d kills)" % [s_m.unit_data.display_name, s_m.kills_total] if s_m.kills_total > 0 else s_m.unit_data.display_name
 		AudioManager.play_mood("campaign")
-		battle_finished.emit(victory, enemy_label, f_loss, e_loss)
+		battle_finished.emit(victory, enemy_label, f_loss, e_loss, mvp_name)

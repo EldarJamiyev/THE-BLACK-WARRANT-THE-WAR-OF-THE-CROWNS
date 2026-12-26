@@ -178,12 +178,12 @@ func cycle_armory_weapon() -> String:
 	var cur_idx: int = right_ids.find(CampaignState.equipped_right_weapon)
 	var next_id: String = right_ids[(cur_idx + 1) % right_ids.size()]
 	equip_weapon_id(next_id)
-	# Briefly draw ONLY the newly equipped right-hand weapon indoors for 3.5s (never pop out a sideways shield in Keep3D!)
+	# Briefly draw ONLY the newly equipped right-hand weapon indoors in upright guard stance (never clips into flagstones!)
 	if rig != null:
 		rig.set_keep_sheathed(true)
 		if rig.right_weapon_mount != null:
 			rig.right_weapon_mount.visible = true
-		rig.play_anim(WeaponSocketRig.ANIM_ATTACK, true)
+		rig.set_stance_mode(&"halberd_guard")
 		_armory_preview_timer = 3.5
 	AudioManager.play_sfx("sword-draw")
 	return WeaponData.make_preset(next_id).display_name
@@ -350,10 +350,12 @@ func _physics_process(delta: float) -> void:
 			_armory_preview_timer = maxf(0.0, _armory_preview_timer - delta)
 			if is_zero_approx(_armory_preview_timer) and rig != null:
 				rig.set_keep_sheathed(true)
+				rig.set_stance_mode(&"keep_relaxed")
 
 	# Drive real locomotion + arms-down posture & FPS viewmodel!
 	var speed_ratio: float = clampf(horiz.length() / SPRINT_SPEED, 0.0, 1.0)
-	rig.update_locomotion_blend(speed_ratio)
+	if _armory_preview_timer <= 0.0 or combat_enabled:
+		rig.update_locomotion_blend(speed_ratio)
 	rig.set_cape_motion(speed_ratio)
 	if fps_viewmodel != null and fps_viewmodel.visible:
 		fps_viewmodel.update_viewmodel(delta, speed_ratio, combat_state if combat_enabled else null, combat_enabled or _armory_preview_timer > 0.0)
@@ -403,10 +405,10 @@ func _update_interaction_ray() -> void:
 		var delta_v: Vector3 = n3.global_position - global_position
 		delta_v.y = 0.0
 		var dist: float = delta_v.length()
-		if dist > 3.0:
+		if dist > 2.75:
 			continue
 		var facing_dot: float = 1.0 if dist < 0.55 else cam_fwd.dot(delta_v / dist)
-		var min_dot: float = 0.58 if dist < 1.35 else 0.72
+		var min_dot: float = 0.65 if dist < 1.25 else 0.78
 		if facing_dot <= min_dot:
 			continue
 		# Line-of-sight check against solid architecture (Layer 1) without letting a prop's own solid body occlude its trigger!

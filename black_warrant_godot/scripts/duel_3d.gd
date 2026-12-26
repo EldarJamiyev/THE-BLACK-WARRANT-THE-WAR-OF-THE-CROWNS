@@ -177,48 +177,84 @@ func _build_duel_arena() -> void:
 		add_child(bl)
 		_brazier_lights.append(bl)
 
-	# Single-draw-call Nordic Spruce backdrop ring (black-pine-lod.glb)
-	var pine_inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/black-pine-lod.glb")
-	if pine_inst != null:
-		var pine_mesh: Mesh = null
-		var stack: Array[Node] = [pine_inst]
-		while not stack.is_empty():
-			var cur: Node = stack.pop_back() as Node
-			if cur is MeshInstance3D and (cur as MeshInstance3D).mesh != null:
-				pine_mesh = (cur as MeshInstance3D).mesh.duplicate() as Mesh
-				break
-			for c: Node in cur.get_children():
-				stack.append(c)
-		pine_inst.free()
-		if pine_mesh != null:
-			for s_i: int in range(pine_mesh.get_surface_count()):
-				var smat: Material = pine_mesh.surface_get_material(s_i)
-				if smat is BaseMaterial3D:
-					var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
-					bm.cull_mode = BaseMaterial3D.CULL_DISABLED
-					bm.roughness = maxf(0.84, bm.roughness)
-					bm.backlight_enabled = true
-					bm.backlight = Color(0.20, 0.28, 0.15)
-					if bm.albedo_texture != null:
-						bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-						bm.alpha_scissor_threshold = 0.38
-					pine_mesh.surface_set_material(s_i, bm)
-			var rng := RandomNumberGenerator.new()
-			rng.seed = 202624
-			var mm := MultiMesh.new()
-			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.mesh = pine_mesh
-			mm.instance_count = 32
-			for i: int in range(32):
-				var ang: float = float(i) * TAU / 32.0 + rng.randf_range(-0.08, 0.08)
-				var dist_t: float = rng.randf_range(16.5, 28.0)
-				var sc: float = rng.randf_range(7.2, 11.2)
-				var xf := Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(sc * 1.4, sc * 0.92, sc * 1.4)), Vector3(cos(ang) * dist_t, -0.2, sin(ang) * dist_t))
-				mm.set_instance_transform(i, xf)
-			var mmi := MultiMeshInstance3D.new()
-			mmi.name = "DuelForestRing3D"
-			mmi.multimesh = mm
-			add_child(mmi)
+	# Blackthorne Castle Courtyard Battlement Stone Wall Ring + Crenellations + North Arched Gatehouse (1 batched draw call!)
+	var wall_st := SurfaceTool.new()
+	wall_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var wall_r: float = RING_RADIUS + 4.4
+	var wall_segs: int = 20
+	var wall_seg_box := BoxMesh.new()
+	wall_seg_box.size = Vector3(4.95, 5.2, 1.35)
+	var merlon_box := BoxMesh.new()
+	merlon_box.size = Vector3(1.15, 1.05, 1.42)
+	for wi: int in range(wall_segs):
+		var wa: float = float(wi) * TAU / float(wall_segs)
+		var wp := Vector3(cos(wa) * wall_r, 2.6, sin(wa) * wall_r)
+		var wb := Basis(Vector3.UP, -wa + PI * 0.5)
+		wall_st.append_from(wall_seg_box, 0, Transform3D(wb, wp))
+		for mi_k: int in [-1.5, 0.0, 1.5]:
+			var mp: Vector3 = wp + wb.x * mi_k + Vector3(0.0, 3.05, 0.0)
+			wall_st.append_from(merlon_box, 0, Transform3D(wb, mp))
+	# Twin flanking stone gatehouse towers on the north courtyard horizon
+	var tower_box := BoxMesh.new()
+	tower_box.size = Vector3(3.4, 9.2, 3.4)
+	wall_st.append_from(tower_box, 0, Transform3D(Basis.IDENTITY, Vector3(-3.8, 4.6, -wall_r)))
+	wall_st.append_from(tower_box, 0, Transform3D(Basis.IDENTITY, Vector3(3.8, 4.6, -wall_r)))
+	var lintel_box := BoxMesh.new()
+	lintel_box.size = Vector3(5.2, 2.2, 2.6)
+	wall_st.append_from(lintel_box, 0, Transform3D(Basis.IDENTITY, Vector3(0.0, 6.4, -wall_r)))
+	var courtyard_walls := MeshInstance3D.new()
+	courtyard_walls.name = "BlackthorneCourtyardWalls3D"
+	courtyard_walls.mesh = wall_st.commit()
+	courtyard_walls.material_override = stone_mat
+	add_child(courtyard_walls)
+
+	# Single-draw-call real alpha-card Nordic Spruce backdrop ring BEHIND courtyard walls (loaded directly via GLTFDocument — ZERO stacked cones!)
+	var lod_abs: String = ProjectSettings.globalize_path("res://assets_3d/black-pine-lod.glb")
+	if FileAccess.file_exists(lod_abs):
+		var doc := GLTFDocument.new()
+		var state := GLTFState.new()
+		if doc.append_from_file(lod_abs, state) == OK:
+			var pine_inst: Node = doc.generate_scene(state)
+			if pine_inst != null:
+				var pine_mesh: Mesh = null
+				var stack: Array[Node] = [pine_inst]
+				while not stack.is_empty():
+					var cur: Node = stack.pop_back() as Node
+					if cur is MeshInstance3D and (cur as MeshInstance3D).mesh != null:
+						pine_mesh = (cur as MeshInstance3D).mesh.duplicate() as Mesh
+						break
+					for c: Node in cur.get_children():
+						stack.append(c)
+				pine_inst.free()
+				if pine_mesh != null:
+					for s_i: int in range(pine_mesh.get_surface_count()):
+						var smat: Material = pine_mesh.surface_get_material(s_i)
+						if smat is BaseMaterial3D:
+							var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
+							bm.cull_mode = BaseMaterial3D.CULL_DISABLED
+							bm.roughness = maxf(0.84, bm.roughness)
+							bm.backlight_enabled = true
+							bm.backlight = Color(0.20, 0.28, 0.15)
+							if bm.albedo_texture != null:
+								bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+								bm.alpha_scissor_threshold = 0.36
+							pine_mesh.surface_set_material(s_i, bm)
+					var rng := RandomNumberGenerator.new()
+					rng.seed = 202624
+					var mm := MultiMesh.new()
+					mm.transform_format = MultiMesh.TRANSFORM_3D
+					mm.mesh = pine_mesh
+					mm.instance_count = 30
+					for i: int in range(30):
+						var ang: float = float(i) * TAU / 30.0 + rng.randf_range(-0.08, 0.08)
+						var dist_t: float = rng.randf_range(21.5, 31.0)
+						var sc: float = rng.randf_range(8.4, 12.2)
+						var xf := Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(sc * 1.38, sc * 0.94, sc * 1.38)), Vector3(cos(ang) * dist_t, -0.2, sin(ang) * dist_t))
+						mm.set_instance_transform(i, xf)
+					var mmi := MultiMeshInstance3D.new()
+					mmi.name = "DuelForestRing3D"
+					mmi.multimesh = mm
+					add_child(mmi)
 
 	# 6 Watching Black Banner Soldiers standing outside the rope ring reacting to hits & parries!
 	for s_ang_deg: float in [20.0, 72.0, 160.0, 200.0, 288.0, 340.0]:
@@ -328,6 +364,29 @@ func get_opponent_hp_ratio() -> float:
 
 func is_fps_viewmodel_visible() -> bool:
 	return eldar != null and eldar.fps_viewmodel != null and eldar.fps_viewmodel.has_visible_viewmodel_meshes()
+
+func count_cone_pine_meshes() -> int:
+	## QA Assertion: zero primitive stacked-cone pine meshes exist in Duel3D!
+	var bad: int = 0
+	var mmi: MultiMeshInstance3D = get_node_or_null("DuelForestRing3D") as MultiMeshInstance3D
+	if mmi != null and mmi.multimesh != null and mmi.multimesh.mesh != null:
+		var has_alpha_card: bool = false
+		for s_i: int in range(mmi.multimesh.mesh.get_surface_count()):
+			var sm: Material = mmi.multimesh.mesh.surface_get_material(s_i)
+			if sm is BaseMaterial3D and (sm as BaseMaterial3D).albedo_texture != null:
+				has_alpha_card = true
+		if not has_alpha_card:
+			bad += 1
+	return bad
+
+func verify_blocking_shield_forward_dot() -> float:
+	if eldar == null or eldar.rig == null:
+		return 0.0
+	eldar.combat_state.begin_block(BannerlordCombatState.AttackDir.RIGHT)
+	eldar.rig.set_combat_upper_body_pose(true, int(BannerlordCombatState.CombatPhase.BLOCKING), int(BannerlordCombatState.AttackDir.RIGHT), 0.0, true)
+	eldar.rig._apply_combat_upper_body_pose()
+	var cam_fwd: Vector3 = -eldar.camera.global_transform.basis.z
+	return eldar.rig.get_shield_block_alignment_dot(cam_fwd)
 
 func trigger_qa_player_strike() -> bool:
 	## Smoke-test helper: moves Eldar into duel range, launches a directional swing & verifies hit or block resolution!
@@ -472,6 +531,7 @@ func _physics_process(delta: float) -> void:
 			duel_finished.emit(_duel_victory, {
 				"opponent_name": str(_duel_spec.get("opponent_name", "Challenger")),
 				"is_spar": bool(_duel_spec.get("is_spar", false)),
+				"is_rematch": bool(_duel_spec.get("is_rematch", false)),
 				"party_id": str(_duel_spec.get("party_id", "")),
 				"hits_landed": _stat_hits_landed,
 				"perfect_parries": _stat_perfect_parries,
@@ -482,15 +542,15 @@ func _physics_process(delta: float) -> void:
 
 	_step_duelist_ai(delta)
 
-	# Check win/loss conditions
+	# Check win/loss conditions (flush ground collapse — never sinks half-underground!)
 	if opp_combat.hp <= 0.0:
 		_duel_ended = true
 		_duel_victory = true
 		_end_delay = 1.15
 		_cheer_timer = 3.0
 		opp_rig.set_combat_upper_body_pose(false)
-		opp_root.rotation_degrees.x = -76.0
-		opp_root.position.y = 0.16
+		opp_root.rotation_degrees.x = -84.0
+		opp_root.position.y = 0.24
 		combat_callout.emit("HONOR DUEL VICTORY!", UITokens.BRASS_BRIGHT)
 		AudioManager.play_sfx("war-horn")
 	elif eldar.combat_state.hp <= 0.0:
@@ -534,14 +594,14 @@ func _step_duelist_ai(delta: float) -> void:
 	if opp_rig != null:
 		opp_rig.update_locomotion_blend(clampf(move_v.length() / 4.5, 0.0, 1.0))
 
-	# Reactive shield guard when player chambers close by!
-	if eldar.combat_state.phase == BannerlordCombatState.CombatPhase.CHAMBER and dist < 2.8 and opp_combat.phase == BannerlordCombatState.CombatPhase.IDLE and _ai_block_timer <= 0.0:
-		if randf() < 0.55:
+	# Active Bannerlord duelist guard: raises shield promptly against telegraphed player strikes & counters!
+	if (eldar.combat_state.phase == BannerlordCombatState.CombatPhase.CHAMBER or eldar.combat_state.phase == BannerlordCombatState.CombatPhase.ACTIVE) and dist < 3.0 and opp_combat.phase == BannerlordCombatState.CombatPhase.IDLE and _ai_block_timer <= 0.0:
+		if randf() < 0.72:
 			opp_combat.begin_block(eldar.combat_state.active_dir)
-			_ai_block_timer = 0.62
+			_ai_block_timer = 0.56
 
-	# Readable 4-directional telegraphed chamber -> occasional feint -> release swing!
-	if opp_combat.phase == BannerlordCombatState.CombatPhase.IDLE and dist < 2.55 and _ai_decision_timer <= 0.0:
+	# Readable 4-directional telegraphed chamber -> occasional feint -> active counter cadence (20-35s duels!)
+	if opp_combat.phase == BannerlordCombatState.CombatPhase.IDLE and dist < 2.65 and _ai_decision_timer <= 0.0:
 		var dirs: Array[BannerlordCombatState.AttackDir] = [
 			BannerlordCombatState.AttackDir.LEFT,
 			BannerlordCombatState.AttackDir.RIGHT,
@@ -550,9 +610,9 @@ func _step_duelist_ai(delta: float) -> void:
 		]
 		var chosen: BannerlordCombatState.AttackDir = dirs[randi() % dirs.size()]
 		if opp_combat.begin_chamber(chosen):
-			_ai_chamber_hold = randf_range(0.42, 0.54) # Readable 0.45s windup so player can time RMB Perfect Parry!
+			_ai_chamber_hold = randf_range(0.40, 0.52) # Readable windup so player can time RMB Perfect Parry!
 			_ai_strafe_sign = -_ai_strafe_sign if randf() < 0.45 else _ai_strafe_sign
-			_ai_decision_timer = randf_range(0.85, 1.35)
+			_ai_decision_timer = randf_range(0.58, 0.96)
 	elif opp_combat.phase == BannerlordCombatState.CombatPhase.CHAMBER:
 		# Occasional feint switch
 		if _ai_feint_cd <= 0.0 and opp_combat.phase_time > 0.22 and randf() < 0.14:

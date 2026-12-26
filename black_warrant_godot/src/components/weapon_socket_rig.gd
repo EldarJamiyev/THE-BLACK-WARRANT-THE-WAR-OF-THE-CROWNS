@@ -629,63 +629,67 @@ func trigger_hit_flash() -> void:
 func _apply_combat_upper_body_pose() -> void:
 	if skeleton == null:
 		return
-	# Phase indices mirror BannerlordCombatState.CombatPhase:
-	# 0=IDLE, 1=CHAMBER, 2=ACTIVE, 3=RECOVERY, 4=BLOCKING, 5=BASHING, 6=STAGGERED
-	# Dir indices mirror AttackDir: 0=LEFT, 1=RIGHT, 2=OVERHEAD, 3=THRUST
-	var r_up := Vector3(-0.22, -0.92, -0.26)
-	var r_lo := Vector3(-0.14, -0.78, -0.58)
-	var l_up := Vector3(0.20, -0.92, -0.24)
-	var l_lo := Vector3(0.06, -0.82, -0.54)
+	# NOTE: char_eldar_garamov.glb is +Z FORWARD in skeleton local space (-Z is backward toward cape!).
+	# All combat arm targets aim cleanly FORWARD (+Z) with tight shoulder discipline (zero T-pose flare or cape pass-through!).
+	# Phase: 0=IDLE, 1=CHAMBER, 2=ACTIVE, 3=RECOVERY, 4=BLOCKING, 5=BASHING, 6=STAGGERED
+	# Dir: 0=LEFT, 1=RIGHT, 2=OVERHEAD, 3=THRUST
+	var r_up := Vector3(-0.16, -0.88, 0.44)
+	var r_lo := Vector3(-0.10, -0.58, 0.80)
+	var l_up := Vector3(0.18, -0.86, 0.46)
+	var l_lo := Vector3(-0.08, -0.62, 0.78)
+	var blocking_shield: bool = false
 	match _combat_pose_phase:
-		1: # CHAMBER — clearly telegraphed 4-directional windup!
+		1: # CHAMBER — tight articulated 4-directional windups in front/beside torso (zero T-pose!)
 			match _combat_pose_dir:
-				0: # LEFT slash windup (draw sword back-right)
-					r_up = Vector3(-0.78, -0.35, 0.35)
-					r_lo = Vector3(-0.85, 0.15, 0.18)
-				1: # RIGHT slash windup (draw sword across chest-left)
-					r_up = Vector3(0.42, -0.52, -0.72)
-					r_lo = Vector3(0.68, 0.12, -0.68)
-				2: # OVERHEAD chop windup (raise sword high above helmet)
-					r_up = Vector3(-0.18, 0.88, -0.22)
-					r_lo = Vector3(-0.12, 0.85, 0.38)
-				3: # THRUST windup (pull hilt back tight at shoulder/hip)
-					r_up = Vector3(-0.34, -0.64, 0.68)
-					r_lo = Vector3(-0.12, -0.18, -0.96)
-		2: # ACTIVE — sweeping strike arc across target!
+				0: # LEFT slash windup (coil right arm neatly at right shoulder)
+					r_up = Vector3(-0.46, -0.58, 0.66)
+					r_lo = Vector3(-0.36, 0.28, 0.88)
+				1: # RIGHT slash windup (bring sword across front-left chest)
+					r_up = Vector3(0.24, -0.64, 0.72)
+					r_lo = Vector3(0.56, 0.16, 0.81)
+				2: # OVERHEAD chop windup (raise hilt cleanly above right brow)
+					r_up = Vector3(-0.22, 0.72, 0.66)
+					r_lo = Vector3(-0.14, 0.82, 0.55)
+				3: # THRUST windup (draw hilt back close to right rib)
+					r_up = Vector3(-0.26, -0.78, -0.55)
+					r_lo = Vector3(-0.12, -0.22, 0.96)
+		2: # ACTIVE — crisp forward strike arcs across front!
 			var s: float = clampf(_combat_pose_t, 0.0, 1.0)
 			match _combat_pose_dir:
-				0: # LEFT -> sweep right-to-left across front
-					r_up = Vector3(-0.78, -0.35, 0.35).lerp(Vector3(0.45, -0.45, -0.78), s)
-					r_lo = Vector3(-0.85, 0.15, 0.18).lerp(Vector3(0.72, -0.18, -0.64), s)
-				1: # RIGHT -> sweep left-to-right across front
-					r_up = Vector3(0.42, -0.52, -0.72).lerp(Vector3(-0.78, -0.38, -0.36), s)
-					r_lo = Vector3(0.68, 0.12, -0.68).lerp(Vector3(-0.82, -0.22, -0.48), s)
-				2: # OVERHEAD -> chop straight down!
-					r_up = Vector3(-0.18, 0.88, -0.22).lerp(Vector3(-0.14, -0.82, -0.54), s)
-					r_lo = Vector3(-0.12, 0.85, 0.38).lerp(Vector3(-0.08, -0.72, -0.68), s)
-				3: # THRUST -> lunge forward!
-					r_up = Vector3(-0.34, -0.64, 0.68).lerp(Vector3(-0.12, -0.18, -0.97), s)
-					r_lo = Vector3(-0.12, -0.18, -0.96).lerp(Vector3(-0.04, 0.02, -0.99), s)
-		3: # RECOVERY — smooth return to guard
-			r_up = Vector3(-0.26, -0.86, -0.42)
-			r_lo = Vector3(-0.16, -0.70, -0.68)
-		4: # BLOCKING — raised kite shield forward-center OR directional weapon parry!
+				0: # LEFT -> sweep right-to-left in front
+					r_up = Vector3(-0.46, -0.58, 0.66).lerp(Vector3(0.32, -0.56, 0.76), s)
+					r_lo = Vector3(-0.36, 0.28, 0.88).lerp(Vector3(0.58, -0.18, 0.79), s)
+				1: # RIGHT -> sweep left-to-right in front
+					r_up = Vector3(0.24, -0.64, 0.72).lerp(Vector3(-0.48, -0.56, 0.68), s)
+					r_lo = Vector3(0.56, 0.16, 0.81).lerp(Vector3(-0.56, -0.18, 0.80), s)
+				2: # OVERHEAD -> chop downward cleanly in front
+					r_up = Vector3(-0.22, 0.72, 0.66).lerp(Vector3(-0.16, -0.76, 0.62), s)
+					r_lo = Vector3(-0.14, 0.82, 0.55).lerp(Vector3(-0.08, -0.58, 0.80), s)
+				3: # THRUST -> lunge blade straight forward (+Z)!
+					r_up = Vector3(-0.26, -0.78, -0.55).lerp(Vector3(-0.12, -0.22, 0.96), s)
+					r_lo = Vector3(-0.12, -0.22, 0.96).lerp(Vector3(-0.04, 0.04, 0.99), s)
+		3: # RECOVERY — tight guard return
+			r_up = Vector3(-0.20, -0.84, 0.50)
+			r_lo = Vector3(-0.12, -0.54, 0.83)
+		4: # BLOCKING — kite shield held VERTICALLY straight in front of chest (zero cape pass-through!)
 			if _combat_has_shield:
-				l_up = Vector3(0.18, -0.55, -0.82)
-				l_lo = Vector3(-0.42, 0.18, -0.88)
-				r_up = Vector3(-0.28, -0.84, -0.44)
-				r_lo = Vector3(-0.20, -0.55, -0.80)
+				blocking_shield = true
+				l_up = Vector3(0.14, -0.56, 0.81)
+				l_lo = Vector3(-0.44, 0.10, 0.89)
+				r_up = Vector3(-0.24, -0.82, 0.52)
+				r_lo = Vector3(-0.16, -0.52, 0.84)
 			else:
-				r_up = Vector3(0.12, 0.35, -0.92)
-				r_lo = Vector3(-0.35, 0.45, -0.82)
-		5: # BASHING — shove kite shield straight forward!
-			l_up = Vector3(0.08, -0.24, -0.96)
-			l_lo = Vector3(-0.18, 0.08, -0.98)
-		6: # STAGGERED — knocked wide open!
-			r_up = Vector3(-0.68, -0.48, 0.48)
-			r_lo = Vector3(-0.72, -0.35, 0.52)
-			l_up = Vector3(0.68, -0.48, 0.48)
-			l_lo = Vector3(0.72, -0.35, 0.52)
+				r_up = Vector3(0.12, 0.28, 0.95)
+				r_lo = Vector3(-0.34, 0.36, 0.87)
+		5: # BASHING — shove kite shield straight forward (+Z)!
+			blocking_shield = _combat_has_shield
+			l_up = Vector3(0.08, -0.22, 0.97)
+			l_lo = Vector3(-0.24, 0.06, 0.97)
+		6: # STAGGERED — compact recoiled guard (zero wide T-pose flare!)
+			r_up = Vector3(-0.34, -0.80, 0.48)
+			r_lo = Vector3(-0.38, -0.44, 0.81)
+			l_up = Vector3(0.34, -0.80, 0.48)
+			l_lo = Vector3(0.38, -0.44, 0.81)
 	_aim_bone_direction("upper_arm.R", "lower_arm.R", r_up)
 	_aim_bone_direction("lower_arm.R", "hand.R", r_lo)
 	_aim_bone_direction("upper_arm.L", "lower_arm.L", l_up)
@@ -695,6 +699,27 @@ func _apply_combat_upper_body_pose() -> void:
 		right_socket.on_skeleton_update()
 	if left_socket != null:
 		left_socket.on_skeleton_update()
+		# Align kite shield vertically perpendicular to character forward (+Z) during BLOCKING so it never flips sideways!
+		if left_grip_offset != null and equipped_left != null:
+			if blocking_shield:
+				var char_fwd_w: Vector3 = global_transform.basis.z.normalized()
+				var char_up_w: Vector3 = Vector3.UP
+				var char_right_w: Vector3 = char_up_w.cross(char_fwd_w).normalized()
+				# Shield local +Y = up, local +Z = outer face pointing toward opponent (+char_fwd_w)
+				var desired_world_b := Basis(char_right_w, char_up_w, char_fwd_w).orthonormalized()
+				var sock_b: Basis = left_socket.global_transform.basis.orthonormalized()
+				left_grip_offset.basis = (sock_b.inverse() * desired_world_b).orthonormalized()
+				left_grip_offset.position = Vector3(0.0, 0.0, 0.04)
+			else:
+				left_grip_offset.position = equipped_left.grip_offset_pos
+				left_grip_offset.rotation_degrees = equipped_left.grip_offset_rot_deg
+
+func get_shield_block_alignment_dot(cam_fwd: Vector3) -> float:
+	## QA Helper: returns dot(shield_outer_normal, cam_fwd). When blocking forward toward opponent, dot should be > 0.75 (or < -0.75 against -cam_fwd).
+	if left_weapon_mount == null:
+		return 0.0
+	var shield_out: Vector3 = left_weapon_mount.global_transform.basis.z.normalized()
+	return (-shield_out).dot(cam_fwd.normalized())
 
 func _process(delta: float) -> void:
 	if _combat_pose_active:

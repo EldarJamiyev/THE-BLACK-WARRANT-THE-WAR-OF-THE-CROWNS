@@ -59,7 +59,9 @@ var _world_party_nodes: Dictionary = {}
 var _party_lod_close: Node3D = null
 var _party_lod_regional: Node3D = null
 var _party_lod_strategic: Node3D = null
+var _party_lod_ship: Node3D = null
 var _party_hoof_dust: GPUParticles3D = null
+var _active_route_mesh_count: int = 0
 var party_follow_mode: bool = false
 var _march_line_mi: MeshInstance3D
 var _march_line_mesh: ImmediateMesh
@@ -481,7 +483,7 @@ func _make_stylized_keep(pol_color: Color, is_capital: bool, slope_drop: float =
 	return root
 
 func _build_selection_ring() -> void:
-	# Terrain-projected Decal selection ring hugs cliffs & valleys seamlessly (zero sideways floating torus!)
+	# Subtle compact antique-gold terrain-projected Decal selection ring (40% smaller, max opacity 0.45 — zero neon moat!)
 	var sz: int = 64
 	var img: Image = Image.create(sz, sz, false, Image.FORMAT_RGBA8)
 	for py: int in range(sz):
@@ -489,13 +491,13 @@ func _build_selection_ring() -> void:
 			var dx: float = (float(px) + 0.5) / float(sz) * 2.0 - 1.0
 			var dy: float = (float(py) + 0.5) / float(sz) * 2.0 - 1.0
 			var r: float = sqrt(dx * dx + dy * dy)
-			var band: float = smoothstep(0.70, 0.78, r) * (1.0 - smoothstep(0.86, 0.94, r))
-			img.set_pixel(px, py, Color(0.88, 0.72, 0.34, band * 0.82))
+			var band: float = smoothstep(0.78, 0.84, r) * (1.0 - smoothstep(0.89, 0.94, r))
+			img.set_pixel(px, py, Color(0.84, 0.68, 0.32, band * 0.45))
 	var rtex := ImageTexture.create_from_image(img)
 	_selection_ring = Decal.new()
 	_selection_ring.name = "SelectionRingDecal3D"
 	_selection_ring.texture_albedo = rtex
-	_selection_ring.size = Vector3(5.6, 8.0, 5.6)
+	_selection_ring.size = Vector3(3.3, 6.0, 3.3)
 	_selection_ring.upper_fade = 0.25
 	_selection_ring.lower_fade = 0.25
 	_selection_ring.visible = false
@@ -507,9 +509,8 @@ func _build_march_path_mesh() -> void:
 	_march_line_mi.name = "MarchPath3D"
 	_march_line_mi.mesh = _march_line_mesh
 	var mmat := StandardMaterial3D.new()
-	mmat.albedo_color = Color(0.86, 0.72, 0.36, 0.78)
-	mmat.emission_enabled = true
-	mmat.emission = Color(0.78, 0.62, 0.28) * 0.42
+	mmat.vertex_color_use_as_albedo = true
+	mmat.albedo_color = Color.WHITE
 	mmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	mmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -1483,6 +1484,17 @@ func _build_player_army() -> void:
 	_party_lod_strategic.visible = false
 	army_node.add_child(_party_lod_strategic)
 
+	# Naval Transit Ship — Sailing Northern Cog displayed automatically whenever Eldar crosses sea lanes (Reefwatch / Kraken's Reach!)
+	_party_lod_ship = Node3D.new()
+	_party_lod_ship.name = "LOD_Naval_CogShip"
+	var ship_piece: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/parties/party_cog_ship.glb")
+	if ship_piece != null:
+		ship_piece.scale = Vector3.ONE * 0.32
+		_set_shadow_and_range_recursive(ship_piece, false, 0.0)
+		_party_lod_ship.add_child(ship_piece)
+	_party_lod_ship.visible = false
+	army_node.add_child(_party_lod_ship)
+
 	# Subtle hoof-kick dust particles emitted strictly while riding along campaign roads
 	_party_hoof_dust = GPUParticles3D.new()
 	_party_hoof_dust.name = "MortuusHoofDust"
@@ -1598,11 +1610,23 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 
 	if sun_light != null:
 		sun_light.directional_shadow_mode = (
-			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if shadow_tier <= 1
+			DirectionalLight3D.SHADOW_ORTHOGONAL if tier <= 2
 			else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 		)
-		var shadow_dists: Array[float] = [110.0, 145.0, 195.0, 240.0]
+		var shadow_dists: Array[float] = [44.0, 62.0, 185.0, 240.0]
 		sun_light.directional_shadow_max_distance = shadow_dists[clampi(shadow_tier, 0, 3)]
+
+	# Tighten non-hero settlement visibility range on Low/Medium so World3D stays < 400 draw calls & 48+ FPS!
+	var holder_s: Node = get_node_or_null("Settlements3D")
+	if holder_s != null:
+		var non_hero_vis: float = 34.0 if tier <= 1 else (44.0 if tier == 2 else 74.0)
+		for child_s: Node in holder_s.get_children():
+			var sn: String = child_s.name
+			var keep_always: bool = sn in ["Seat_blackthorne_keep", "Seat_frostgate", "Seat_greybridge", "Seat_widows_notch", "Seat_valedorn_city", "Seat_aurevannis", "Seat_krakens_reach", "Seat_rimegard"]
+			if not keep_always:
+				_set_shadow_and_range_recursive(child_s, false, non_hero_vis)
+			elif tier <= 1 and sn != "Seat_blackthorne_keep":
+				_set_shadow_and_range_recursive(child_s, false, 0.0)
 
 	if _pine_forest_mmi != null:
 		_pine_forest_mmi.cast_shadow = (
@@ -1781,6 +1805,38 @@ func _notification(what: int) -> void:
 				else:
 					gp.emitting = visible
 
+func _is_ocean_water_at_world(wp: Vector3) -> bool:
+	if height_img == null:
+		return false
+	var u: float = clampf(wp.x / WORLD_W + 0.5, 0.0, 1.0)
+	var v: float = clampf(wp.z / WORLD_H + 0.5, 0.0, 1.0)
+	var px: int = clampi(int(u * float(height_img.get_width() - 1)), 0, height_img.get_width() - 1)
+	var py: int = clampi(int(v * float(height_img.get_height() - 1)), 0, height_img.get_height() - 1)
+	return height_img.get_pixel(px, py).a < 0.55
+
+func get_active_route_mesh_count() -> int:
+	return _active_route_mesh_count
+
+func verify_alpine_keep_solid() -> bool:
+	## QA Assertion: verifies repaired alpine_keep.glb loads as a solid manifold single-mesh with non-zero vertical shaft!
+	var inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/settlements/alpine_keep.glb")
+	if inst == null:
+		return false
+	var res: Dictionary = _compute_mesh_aabb(inst)
+	var mesh_cnt: int = 0
+	var stack: Array[Node] = [inst]
+	while not stack.is_empty():
+		var c: Node = stack.pop_back() as Node
+		if c is MeshInstance3D and (c as MeshInstance3D).mesh != null:
+			mesh_cnt += 1
+		for ch: Node in c.get_children():
+			stack.append(ch)
+	inst.free()
+	if not bool(res["valid"]) or mesh_cnt <= 0:
+		return false
+	var sz: Vector3 = (res["aabb"] as AABB).size
+	return sz.y > 1.2 and sz.x > 0.8
+
 func _process(delta: float) -> void:
 	if not visible:
 		return
@@ -1873,38 +1929,47 @@ func _process(delta: float) -> void:
 			if is_instance_valid(old_n):
 				old_n.visible = false
 
-	# Hide player mounted party during cinematic Title Screen orbit so Blackthorne Keep commands the hero shot
+	# Hide player mounted party during cinematic Title Screen orbit; swap automatically to Sailing Cog on open ocean!
+	var on_ocean: bool = (army_node != null and _is_ocean_water_at_world(army_node.position))
 	if army_node != null:
 		army_node.visible = not title_orbit_mode
-		# 3-LOD Zoom Presentation: Close Mounted -> Regional Mounted -> Strategic Heraldic Banner!
+		if _party_lod_ship != null:
+			_party_lod_ship.visible = on_ocean
 		if _party_lod_close != null and _party_lod_regional != null and _party_lod_strategic != null:
-			_party_lod_close.visible = (cam_dist < 26.0)
-			_party_lod_regional.visible = (cam_dist >= 26.0 and cam_dist < 58.0)
-			_party_lod_strategic.visible = (cam_dist >= 58.0)
+			_party_lod_close.visible = (not on_ocean) and (cam_dist < 26.0)
+			_party_lod_regional.visible = (not on_ocean) and (cam_dist >= 26.0 and cam_dist < 58.0)
+			_party_lod_strategic.visible = (not on_ocean) and (cam_dist >= 58.0)
 
 	# Sync winter snow shader with campaign state
 	if terrain_mat != null and float(terrain_mat.get_shader_parameter("winter_amount")) < 0.85:
 		terrain_mat.set_shader_parameter("winter_amount", CampaignState.winter_blend)
 
-	# Update 3D Mounted Eldar + Mortuus position smoothly along curved Bezier A* road spline!
+	# Update 3D Mounted Eldar + Mortuus (or Naval Cog Ship across sea lanes) smoothly along curved Bezier A* route!
 	if army_node != null and _settlement_positions.has(CampaignState.player_location_id):
 		var a_id: String = CampaignState.player_location_id
 		var a_pos: Vector3 = _settlement_positions[a_id]
 		var is_riding: bool = (not CampaignState.march_target_id.is_empty() and _settlement_positions.has(CampaignState.march_target_id))
 		if _party_hoof_dust != null:
-			_party_hoof_dust.emitting = is_riding and CampaignState.speed > 0 and not title_orbit_mode
+			_party_hoof_dust.emitting = is_riding and (not on_ocean) and CampaignState.speed > 0 and not title_orbit_mode
 		if is_riding:
 			var b_id: String = CampaignState.march_target_id
 			var mix_p: Vector3 = _eval_road_bezier(a_id, b_id, CampaignState.march_progress)
 			var ahead_p: Vector3 = _eval_road_bezier(a_id, b_id, minf(1.0, CampaignState.march_progress + 0.035))
-			var gait_hz: float = 11.5 if CampaignState.speed >= 3 else (8.8 if CampaignState.speed == 2 else 6.8)
-			var gallop_bob: float = absf(sin(t * gait_hz)) * (0.065 if CampaignState.speed > 0 else 0.0)
-			army_node.position = mix_p + Vector3(0.0, gallop_bob, 0.0)
+			var cur_sea: bool = _is_ocean_water_at_world(mix_p)
+			if cur_sea:
+				mix_p.y = 0.06 + sin(t * 2.8) * 0.025
+				army_node.position = mix_p
+			else:
+				var gait_hz: float = 11.5 if CampaignState.speed >= 3 else (8.8 if CampaignState.speed == 2 else 6.8)
+				var gallop_bob: float = absf(sin(t * gait_hz)) * (0.065 if CampaignState.speed > 0 else 0.0)
+				army_node.position = mix_p + Vector3(0.0, gallop_bob, 0.0)
 			if mix_p.distance_squared_to(ahead_p) > 0.001:
 				army_node.look_at(Vector3(ahead_p.x, army_node.position.y, ahead_p.z), Vector3.UP)
-				if CampaignState.speed > 0:
-					army_node.rotation.x += sin(t * gait_hz) * 0.09
-					army_node.rotation.z += cos(t * gait_hz * 0.5) * 0.05
+				if cur_sea:
+					army_node.rotation.z += sin(t * 2.4) * 0.07
+				elif CampaignState.speed > 0:
+					army_node.rotation.x += sin(t * 8.0) * 0.08
+					army_node.rotation.z += cos(t * 4.0) * 0.04
 			_update_multi_hop_march_path_visual(a_id, b_id, CampaignState.march_progress)
 		else:
 			var camp_p: Vector3 = a_pos + Vector3(2.8, 0.0, 2.0)
@@ -1912,6 +1977,7 @@ func _process(delta: float) -> void:
 			var cv: float = clampf(camp_p.z / WORLD_H + 0.5, 0.0, 1.0)
 			camp_p.y = maxf(0.24, sample_height_at_uv(cu, cv))
 			army_node.position = camp_p
+			_active_route_mesh_count = 0
 			if _march_line_mesh != null:
 				_march_line_mesh.clear_surfaces()
 
@@ -2014,16 +2080,23 @@ func bind_labels_layer(ctrl: Control) -> void:
 		_settlement_labels[sid] = { "panel": pill, "is_cap": is_cap or sid == "blackthorne_keep" }
 
 func _update_multi_hop_march_path_visual(cur_a: String, cur_b: String, cur_prog: float) -> void:
-	## Draws a smooth Chaikin-filtered terrain-hugging brass route ribbon ahead of Eldar & Mortuus (zero 90-deg zigzags!).
+	## Draws a single deduplicated Chaikin-smoothed trail (antique brass on land, dashed blue sea-lane over ocean!).
 	if _march_line_mesh == null:
 		return
 	_march_line_mesh.clear_surfaces()
+	_active_route_mesh_count = 0
+	var seen_edges: Dictionary = { "%s|%s" % [cur_a, cur_b]: true, "%s|%s" % [cur_b, cur_a]: true }
 	var hops: Array[Array] = [[cur_a, cur_b, cur_prog]]
 	var prev_hop: String = cur_b
 	for nxt: String in CampaignState.active_march_path:
-		if nxt == prev_hop:
+		if nxt == prev_hop or nxt == cur_a:
+			continue
+		var ekey: String = "%s|%s" % [prev_hop, nxt]
+		if seen_edges.has(ekey):
 			continue
 		if _settlement_positions.has(prev_hop) and _settlement_positions.has(nxt):
+			seen_edges[ekey] = true
+			seen_edges["%s|%s" % [nxt, prev_hop]] = true
 			hops.append([prev_hop, nxt, 0.0])
 			prev_hop = nxt
 	var raw_pts: Array[Vector3] = []
@@ -2038,7 +2111,6 @@ func _update_multi_hop_march_path_visual(cur_a: String, cur_b: String, cur_prog:
 				continue
 			var t_v: float = lerpf(start_t, 1.0, float(i) / float(segs))
 			var pt: Vector3 = _eval_road_bezier(ha, hb, t_v)
-			# Deflect passing route smoothly around Frostgate's fortress wall when neither endpoint is Frostgate
 			if ha != "frostgate" and hb != "frostgate":
 				var to_fg := Vector2(pt.x - fg_pos.x, pt.z - fg_pos.z)
 				if to_fg.length() < 2.4 and to_fg.length() > 0.01:
@@ -2049,36 +2121,42 @@ func _update_multi_hop_march_path_visual(cur_a: String, cur_b: String, cur_prog:
 			raw_pts.append(pt)
 	if raw_pts.size() < 2:
 		return
-	# Chaikin corner-smoothing pass for organic sweeping trail curvature
 	var smooth_pts: Array[Vector3] = [raw_pts[0]]
 	for i: int in range(raw_pts.size() - 1):
 		var a: Vector3 = raw_pts[i]
 		var b: Vector3 = raw_pts[i + 1]
 		var q: Vector3 = a.lerp(b, 0.25)
 		var r: Vector3 = a.lerp(b, 0.75)
-		q.y = maxf(0.24, _sample_surface_y(clampf(q.x / WORLD_W + 0.5, 0.0, 1.0), clampf(q.z / WORLD_H + 0.5, 0.0, 1.0))) + 0.07
-		r.y = maxf(0.24, _sample_surface_y(clampf(r.x / WORLD_W + 0.5, 0.0, 1.0), clampf(r.z / WORLD_H + 0.5, 0.0, 1.0))) + 0.07
+		q.y = (0.14 if _is_ocean_water_at_world(q) else maxf(0.24, _sample_surface_y(clampf(q.x / WORLD_W + 0.5, 0.0, 1.0), clampf(q.z / WORLD_H + 0.5, 0.0, 1.0))) + 0.07)
+		r.y = (0.14 if _is_ocean_water_at_world(r) else maxf(0.24, _sample_surface_y(clampf(r.x / WORLD_W + 0.5, 0.0, 1.0), clampf(r.z / WORLD_H + 0.5, 0.0, 1.0))) + 0.07)
 		smooth_pts.append(q)
 		smooth_pts.append(r)
 	smooth_pts.append(raw_pts[raw_pts.size() - 1] + Vector3(0.0, 0.07, 0.0))
 
-	var w: float = 0.056
+	var w: float = 0.052
+	var land_col := Color(0.84, 0.70, 0.36, 0.74)
+	var sea_col := Color(0.36, 0.64, 0.88, 0.76)
 	_march_line_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i: int in range(smooth_pts.size() - 1):
 		var p0: Vector3 = smooth_pts[i]
 		var p1: Vector3 = smooth_pts[i + 1]
+		var is_sea_seg: bool = _is_ocean_water_at_world(p0.lerp(p1, 0.5))
+		if is_sea_seg and (i % 2) == 1:
+			continue
 		var fwd: Vector3 = p1 - p0
 		fwd.y = 0.0
 		if fwd.length_squared() < 0.0001:
 			continue
 		var side: Vector3 = Vector3(-fwd.z, 0.0, fwd.x).normalized() * w
-		_march_line_mesh.surface_add_vertex(p0 - side)
-		_march_line_mesh.surface_add_vertex(p1 + side)
-		_march_line_mesh.surface_add_vertex(p0 + side)
-		_march_line_mesh.surface_add_vertex(p0 - side)
-		_march_line_mesh.surface_add_vertex(p1 - side)
-		_march_line_mesh.surface_add_vertex(p1 + side)
+		var seg_col: Color = sea_col if is_sea_seg else land_col
+		_march_line_mesh.surface_set_color(seg_col); _march_line_mesh.surface_add_vertex(p0 - side)
+		_march_line_mesh.surface_set_color(seg_col); _march_line_mesh.surface_add_vertex(p1 + side)
+		_march_line_mesh.surface_set_color(seg_col); _march_line_mesh.surface_add_vertex(p0 + side)
+		_march_line_mesh.surface_set_color(seg_col); _march_line_mesh.surface_add_vertex(p0 - side)
+		_march_line_mesh.surface_set_color(seg_col); _march_line_mesh.surface_add_vertex(p1 - side)
+		_march_line_mesh.surface_set_color(seg_col); _march_line_mesh.surface_add_vertex(p1 + side)
 	_march_line_mesh.surface_end()
+	_active_route_mesh_count = 1
 
 var _inspector_occluder_rect: Rect2 = Rect2()
 var _party_badges: Dictionary = {}

@@ -37,6 +37,9 @@ void fragment() {
 	vec4 hm = texture(heightmap_tex, UV);
 	vec4 rv = texture(river_tex, UV);
 	float depth_raw = clamp((0.25 - (hm.r * 255.0 * 256.0 + hm.g * 255.0) / 65535.0) * 5.2, 0.0, 1.0);
+	// Clamp non-island open-sea depth strictly deep (>= 0.30) so seabed noise NEVER produces white circular donut rings in open sea!
+	float shore_mask = smoothstep(0.28, 0.76, rv.b);
+	depth_raw = mix(max(depth_raw, 0.32), depth_raw, shore_mask);
 
 	vec2 uv1 = UV * vec2(130.0, 65.0) + vec2(TIME * 0.052, TIME * 0.026);
 	vec2 uv2 = UV * vec2(220.0, 110.0) - vec2(TIME * 0.038, -TIME * 0.044);
@@ -56,11 +59,11 @@ void fragment() {
 	vec3 sky_refl = vec3(0.32, 0.40, 0.48);
 	sea_col = mix(sea_col, sky_refl, fresnel * 0.26);
 
-	// Crisp animated shoreline surf foam
-	float coast = smoothstep(0.26, 0.70, rv.b) * 0.72 + (1.0 - smoothstep(0.0, 0.075, depth_raw)) * 0.52;
+	// Crisp animated shoreline surf foam strictly gated to real island/continent coastlines (zero open-sea donut rings!)
+	float coast = shore_mask * (0.68 + 0.32 * (1.0 - smoothstep(0.0, 0.09, depth_raw)));
 	float foam_wave = sin(TIME * 2.2 + waves * 8.5 - depth_raw * 24.0) * 0.5 + 0.5;
-	float foam = clamp(coast * (0.40 + 0.60 * foam_wave) * smoothstep(0.32, 0.68, w2), 0.0, 0.78);
-	sea_col = mix(sea_col, vec3(0.72, 0.80, 0.85), foam * 0.54);
+	float foam = clamp(coast * (0.36 + 0.58 * foam_wave) * smoothstep(0.34, 0.70, w2), 0.0, 0.72);
+	sea_col = mix(sea_col, vec3(0.72, 0.80, 0.85), foam * 0.50);
 
 	// Subtle animated wave normal ripples without razor-sharp specular white clipping
 	float nx = (vnoise(uv1 + vec2(0.08, 0.0)) - vnoise(uv1 - vec2(0.08, 0.0))) * 0.26;

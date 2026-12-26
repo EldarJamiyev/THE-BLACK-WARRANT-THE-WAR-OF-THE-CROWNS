@@ -780,16 +780,22 @@ func _exit_duel() -> void:
 		AudioManager.play_mood("campaign")
 		_sync_world_labels_visibility()
 
+var _duel_claimed_party_ids: Dictionary = {}
+
 func _on_duel_finished(victory: bool, stats: Dictionary) -> void:
 	if damage_numbers != null:
 		damage_numbers.clear_all()
 	var is_spar: bool = bool(stats.get("is_spar", false))
+	var is_rematch: bool = bool(stats.get("is_rematch", false))
 	var pid: String = str(stats.get("party_id", ""))
 	var opp_name: String = str(stats.get("opponent_name", "Challenger"))
-	if not is_spar and victory and not pid.is_empty():
+	var awarded_gold: int = 0
+	if not is_spar and not is_rematch and victory and not pid.is_empty() and not _duel_claimed_party_ids.has(pid):
+		_duel_claimed_party_ids[pid] = true
 		if CampaignState.party_manager != null:
 			CampaignState.party_manager.remove_party(pid)
 		CampaignState.treasury_sm += 350
+		awarded_gold = 350
 		CampaignState.add_chronicle("Eldar Garamov defeated %s in single combat; the hostile column routed with zero Black Banner casualties (+350 SM)." % opp_name)
 		CampaignState.state_changed.emit()
 
@@ -824,7 +830,8 @@ func _on_duel_finished(victory: bool, stats: Dictionary) -> void:
 	spoil_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	spoil_lbl.text = (
 		"Training Spar Complete · Zero Black Banner Casualties" if is_spar else
-		("Hostile Warband Routed · Zero Casualties · +350 SM Spoils" if victory else "Eldar Regroups with His Escort · 0 SM Spoils")
+		("Honor Rematch Complete · 0 Additional Spoils (Warband Already Routed)" if is_rematch else
+		("Hostile Warband Routed · Zero Casualties · +%d SM Spoils" % awarded_gold if victory else "Eldar Regroups with His Escort · 0 SM Spoils"))
 	)
 	UITokens.style_serif_label(spoil_lbl, 14, UITokens.INK_DARK, true)
 	vb.add_child(spoil_lbl)
@@ -835,21 +842,28 @@ func _on_duel_finished(victory: bool, stats: Dictionary) -> void:
 	vb.add_child(b_hb)
 
 	var b_rematch := Button.new()
-	b_rematch.text = "Rematch"
-	b_rematch.custom_minimum_size = Vector2(150, 42)
+	b_rematch.text = "Rematch (Spar)"
+	b_rematch.custom_minimum_size = Vector2(160, 42)
 	b_rematch.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+	b_rematch.add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 1))
 	b_rematch.add_theme_color_override("font_color", Color("#FFF8EA"))
+	b_rematch.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 	b_rematch.pressed.connect(func() -> void:
 		_close_modal()
-		_launch_duel(_last_duel_spec)
+		var rematch_spec: Dictionary = _last_duel_spec.duplicate(true)
+		rematch_spec["is_rematch"] = true
+		_launch_duel(rematch_spec)
 	)
 	b_hb.add_child(b_rematch)
 
 	var b_ret := Button.new()
 	b_ret.text = "Return to Great Hall" if _duel_return_to_keep else "Return to Campaign Map"
-	b_ret.custom_minimum_size = Vector2(220, 42)
+	b_ret.custom_minimum_size = Vector2(224, 42)
 	b_ret.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
-	b_ret.add_theme_color_override("font_color", Color("#1A120C"))
+	b_ret.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.68, 0.53, 0.27, 1.0), UITokens.BRASS_BRIGHT, 2))
+	b_ret.add_theme_color_override("font_color", Color("#1E1915"))
+	b_ret.add_theme_color_override("font_hover_color", Color("#120C07"))
+	b_ret.add_theme_color_override("font_pressed_color", Color("#1E1915"))
 	b_ret.pressed.connect(func() -> void:
 		_close_modal()
 		_exit_duel()
@@ -858,7 +872,7 @@ func _on_duel_finished(victory: bool, stats: Dictionary) -> void:
 
 	_open_modal("1v1 HONOR DUEL · AFTERMATH", "BLACKTHORNE RING · SINGLE COMBAT LEDGER", sheet, true)
 
-func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss: int) -> void:
+func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss: int, mvp_name: String = "Black Banner Vanguard") -> void:
 	# Clear all floating damage numbers immediately so zero stray numbers (e.g. "18") linger over the Victory modal!
 	if damage_numbers != null:
 		damage_numbers.clear_all()
@@ -929,7 +943,7 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 	vb.add_child(spoils_card)
 	var slbl := Label.new()
 	slbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	slbl.text = ("Spoils & Prestige: +1,500 SM  ·  Greybridge Crossing Held  ·  Tactical MVP: Grand Duke Eldar Garamov" if victory else "Vanguard Regroups at Blackthorne Keep  ·  0 SM Spoils  ·  Chronicle Updated (%s)" % CampaignState.get_date_label())
+	slbl.text = ("Spoils & Prestige: +1,500 SM  ·  Greybridge Crossing Held  ·  Tactical MVP: %s" % mvp_name if victory else "Vanguard Regroups at Blackthorne Keep  ·  0 SM Spoils  ·  Chronicle Updated (%s)" % CampaignState.get_date_label())
 	UITokens.style_serif_label(slbl, 15, UITokens.INK_DARK)
 	spoils_card.add_child(slbl)
 
@@ -938,6 +952,10 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 	btn_return.custom_minimum_size = Vector2(320, 46)
 	btn_return.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	btn_return.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+	btn_return.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.68, 0.53, 0.27, 1.0), UITokens.BRASS_BRIGHT, 2))
+	btn_return.add_theme_color_override("font_color", Color("#1A120C"))
+	btn_return.add_theme_color_override("font_hover_color", Color("#120C07"))
+	btn_return.add_theme_color_override("font_pressed_color", Color("#1A120C"))
 	btn_return.add_theme_font_override("font", UITokens.font_display())
 	btn_return.add_theme_font_size_override("font_size", 15)
 	btn_return.pressed.connect(func() -> void:
@@ -1136,11 +1154,13 @@ func _run_automated_smoke_test() -> void:
 	settlement_inspector.visible = false
 	await get_tree().process_frame
 	var world_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	print("[SMOKE] World3D DC: %d | Trans: %d | KrakenHarbor: %s | Toast(len=%d,vis=%s,hid=%s,overlap='%s') | FrostgateInsp(Xok=%s,tabsOk=%s) | AG: %s (ArcTier=%d, DRS@32ms=%.2f) | TelOverlap(dock=%s,insp=%s) | PausedAI=%.4f | UnpauseSpd=%d | Rode: %.2fm (prog=%.2f)" % [
-		world_dc, trans_settle, str(kraken_ok), toast_txt.length(), str(toast_vis_now), str(toast_dismissed), toast_overlapped_by, str(fg_close_ok), str(all_tabs_ok), ag_badge, arc_tier, drs_sim_scale, str(tel_overlaps_dock), str(tel_overlaps_insp), ai_paused_delta, unpaused_spd, rode_dist, m_prog
+	var alpine_solid: bool = world_3d.verify_alpine_keep_solid()
+	var route_cnt: int = world_3d.get_active_route_mesh_count()
+	print("[SMOKE] World3D DC: %d | AlpineSolid: %s | Routes: %d | Trans: %d | KrakenHarbor: %s | Toast(len=%d,vis=%s,hid=%s,overlap='%s') | FrostgateInsp(Xok=%s,tabsOk=%s) | AG: %s (ArcTier=%d, DRS@32ms=%.2f) | TelOverlap(dock=%s,insp=%s) | PausedAI=%.4f | UnpauseSpd=%d | Rode: %.2fm (prog=%.2f)" % [
+		world_dc, str(alpine_solid), route_cnt, trans_settle, str(kraken_ok), toast_txt.length(), str(toast_vis_now), str(toast_dismissed), toast_overlapped_by, str(fg_close_ok), str(all_tabs_ok), ag_badge, arc_tier, drs_sim_scale, str(tel_overlaps_dock), str(tel_overlaps_insp), ai_paused_delta, unpaused_spd, rode_dist, m_prog
 	])
-	if trans_settle > 0 or not kraken_ok or toast_txt.length() <= 5 or not toast_vis_now or not toast_dismissed or not toast_overlapped_by.is_empty() or not fg_close_ok or not all_tabs_ok or world_dc >= 550 or arc_tier != AdaptiveGraphics.TIER_MEDIUM or drs_sim_scale >= 1.0 or tel_overlaps_dock or tel_overlaps_insp or not lod_ok or ai_party_cnt < 15 or ai_paused_delta > 0.0001 or unpaused_spd < 1 or rode_dist < 2.0:
-		push_error("[SMOKE] FAIL: Milestone 1.5c World3D/Toast/Inspector/Kraken/DRS/DrawCalls/Pause/Ride/Telemetry check failed!")
+	if trans_settle > 0 or not alpine_solid or route_cnt > 1 or not kraken_ok or toast_txt.length() <= 5 or not toast_vis_now or not toast_dismissed or not toast_overlapped_by.is_empty() or not fg_close_ok or not all_tabs_ok or world_dc >= 400 or arc_tier != AdaptiveGraphics.TIER_MEDIUM or drs_sim_scale >= 1.0 or tel_overlaps_dock or tel_overlaps_insp or not lod_ok or ai_party_cnt < 15 or ai_paused_delta > 0.0001 or unpaused_spd < 1 or rode_dist < 2.0:
+		push_error("[SMOKE] FAIL: Milestone 2A.5 World3D/Alpine/Toast/Inspector/Kraken/DRS/DrawCalls(<400)/Pause/Ride/Telemetry check failed!")
 		failed = true
 
 	# 1b. Assertion: Road Encounter -> Engage in 3D Battle transitions cleanly into active Battle3D!
@@ -1229,6 +1249,7 @@ func _run_automated_smoke_test() -> void:
 	var walk_leg_rad: float = leg_q0.angle_to(leg_q1)
 	var eldar_walk_arm_deg: float = keep_3d.eldar.rig.get_upper_arm_angle_from_vertical_deg()
 	var throne_clip: bool = keep_3d.does_eldar_intersect_throne_chair()
+	var furn_blocks: bool = keep_3d.verify_furniture_blocks_eldar()
 	keep_3d.eldar.rig.update_locomotion_blend(0.0)
 	var keep_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 	var vargan_vol: float = keep_3d.get_vargan_aabb_volume()
@@ -1237,12 +1258,12 @@ func _run_automated_smoke_test() -> void:
 	var eldar_interact: bool = keep_3d.has_eldar_in_interactables()
 	var keep_grip: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("right")
 	var keep_grip_l: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("left")
-	print("[SMOKE] Keep3D DC: %d | WalkLegRad: %.3f | WalkArmDeg: %.1f | ThroneClip: %s | Vargan vol: %.4f m3 | CourtArmDeg: %.1f | Stands: %s | EldarInteract: %s | Grip R: %.5f L: %.5f" % [keep_dc, walk_leg_rad, eldar_walk_arm_deg, str(throne_clip), vargan_vol, max_arm_deg, str(has_stands), str(eldar_interact), keep_grip, keep_grip_l])
-	if keep_dc >= 320 or walk_leg_rad <= 0.01 or eldar_walk_arm_deg >= 25.0 or throne_clip or vargan_vol <= 0.05 or max_arm_deg >= 35.0 or has_stands or eldar_interact or keep_grip >= 0.05 or keep_grip_l >= 0.05:
-		push_error("[SMOKE] FAIL: Keep3D DC/WalkLeg/WalkArm/ThroneClip/rig/vargan/stand/interact check failed!")
+	print("[SMOKE] Keep3D DC: %d | WalkLegRad: %.3f | WalkArmDeg: %.1f | ThroneClip: %s | FurnBlocks: %s | Vargan vol: %.4f m3 | CourtArmDeg: %.1f | Stands: %s | EldarInteract: %s | Grip R: %.5f L: %.5f" % [keep_dc, walk_leg_rad, eldar_walk_arm_deg, str(throne_clip), str(furn_blocks), vargan_vol, max_arm_deg, str(has_stands), str(eldar_interact), keep_grip, keep_grip_l])
+	if keep_dc >= 320 or walk_leg_rad <= 0.01 or eldar_walk_arm_deg >= 25.0 or throne_clip or not furn_blocks or vargan_vol <= 0.05 or max_arm_deg >= 35.0 or has_stands or eldar_interact or keep_grip >= 0.05 or keep_grip_l >= 0.05:
+		push_error("[SMOKE] FAIL: Keep3D DC/WalkLeg/WalkArm/ThroneClip/FurnBlocks/rig/vargan/stand/interact check failed!")
 		failed = true
 
-	# 4b. Milestone 2A Duel3D Check: 1v1 Honor Duel launch, directional strike, Perfect Parry block, [R] FPS viewmodel visible while head culled, DC < 500!
+	# 4b. Milestone 2A.5 Duel3D Check: 1v1 Honor Duel launch, shield forward dot < -0.75, 0 cone pines, Rematch 0 duplicate gold, strike/parry/FPS viewmodel, DC < 500!
 	_launch_duel({
 		"opponent_name": "Marshal Cedric Ravenshield",
 		"is_spar": true,
@@ -1250,6 +1271,9 @@ func _run_automated_smoke_test() -> void:
 		"opponent_hp": 140.0
 	})
 	await get_tree().create_timer(0.35).timeout
+	var duel_shield_dot: float = duel_3d.verify_blocking_shield_forward_dot()
+	var duel_cone_pines: int = duel_3d.count_cone_pine_meshes()
+	duel_3d.eldar.combat_state.end_block()
 	var duel_strike_ok: bool = duel_3d.trigger_qa_player_strike()
 	var duel_parry_out: String = duel_3d.trigger_qa_ai_strike_into_player_block()
 	duel_3d.eldar.set_first_person_mode(true)
@@ -1257,16 +1281,22 @@ func _run_automated_smoke_test() -> void:
 	var duel_fps_vm_ok: bool = duel_3d.is_fps_viewmodel_visible()
 	var duel_head_culled: bool = duel_3d.eldar.rig._head_hidden
 	var duel_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	print("[SMOKE] Duel3D DC: %d | StrikeOK: %s | ParryOutcome: '%s' | FPSViewmodelVis: %s | HeadCulled: %s" % [duel_dc, str(duel_strike_ok), duel_parry_out, str(duel_fps_vm_ok), str(duel_head_culled)])
-	if duel_dc >= 500 or not duel_strike_ok or duel_parry_out != "perfect_parry" or not duel_fps_vm_ok or not duel_head_culled:
-		push_error("[SMOKE] FAIL: Milestone 2A Duel3D strike/parry/FPS viewmodel/DC check failed!")
+	# Verify Rematch awards 0 duplicate gold on an already-routed road encounter!
+	var gold_pre: int = CampaignState.treasury_sm
+	_on_duel_finished(true, { "opponent_name": "Test Warlord", "is_spar": false, "is_rematch": true, "party_id": "smoke_raider", "hits_landed": 5, "perfect_parries": 1, "guard_breaks": 0, "damage_dealt": 160 })
+	var rematch_gold_delta: int = CampaignState.treasury_sm - gold_pre
+	_close_modal()
+	print("[SMOKE] Duel3D DC: %d | ShieldDot: %.2f | ConePines: %d | RematchGoldDelta: %d | StrikeOK: %s | ParryOutcome: '%s' | FPSViewmodelVis: %s | HeadCulled: %s" % [duel_dc, duel_shield_dot, duel_cone_pines, rematch_gold_delta, str(duel_strike_ok), duel_parry_out, str(duel_fps_vm_ok), str(duel_head_culled)])
+	if duel_dc >= 500 or duel_shield_dot > -0.75 or duel_cone_pines > 0 or rematch_gold_delta != 0 or not duel_strike_ok or duel_parry_out != "perfect_parry" or not duel_fps_vm_ok or not duel_head_culled:
+		push_error("[SMOKE] FAIL: Milestone 2A.5 Duel3D shield/pines/rematch/strike/parry/FPS viewmodel/DC check failed!")
 		failed = true
 	_exit_duel()
 	await get_tree().process_frame
 
-	# 5. Battle3D active combat + F3 Charge stair unjam check (t=4.0s -> 0 living Black Banner units south of z > 4.5!) + Playable Hero swing + DC < 700 + Battle #2 state-leak check
+	# 5. Battle3D active combat + hillside trimesh grounding (<0.08m) + F3 Charge stair unjam (t=4.0s -> 0 stranded z>4.5) + Playable Hero swing + DC < 720
 	_set_keep_mode(false)
 	_launch_battle("Smoke Test Vanguard")
+	var hill_err: float = battle_3d.verify_hillside_terrain_grounding()
 	battle_3d.issue_order("charge")
 	battle_hud.set_active_order("charge")
 	await get_tree().create_timer(4.0).timeout
@@ -1282,8 +1312,8 @@ func _run_automated_smoke_test() -> void:
 	battle_3d.set_hero_direct_mode(false)
 	await get_tree().process_frame
 	var draw_calls: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	print("[SMOKE] Battle t=4.0s Charge strandedSouth(z>4.5): %d | underwater: %d | HeroSwingOK: %s | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | TelDispatchOverlap: %s | FontFile OK: %s" % [stranded_south, underwater, str(hero_swing_ok), battle_grip, corpse_float, draw_calls, str(tel_overlaps_dispatch), str(UITokens.font_display() is FontFile)])
-	if stranded_south > 0 or underwater > 0 or not hero_swing_ok or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 720 or tel_overlaps_dispatch:
+	print("[SMOKE] Battle t=4.0s HillErr: %.4fm | Charge strandedSouth(z>4.5): %d | underwater: %d | HeroSwingOK: %s | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | TelDispatchOverlap: %s | FontFile OK: %s" % [hill_err, stranded_south, underwater, str(hero_swing_ok), battle_grip, corpse_float, draw_calls, str(tel_overlaps_dispatch), str(UITokens.font_display() is FontFile)])
+	if hill_err >= 0.08 or stranded_south > 0 or underwater > 0 or not hero_swing_ok or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 720 or tel_overlaps_dispatch:
 		failed = true
 
 	# Trigger order change + synthetic dispatch event in Battle #1, exit, launch Battle #2 and assert ZERO state leak!

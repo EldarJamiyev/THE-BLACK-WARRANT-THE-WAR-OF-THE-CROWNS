@@ -166,14 +166,14 @@ func _build_great_hall() -> void:
 	# Centerpiece Carved Oak War Table with 3D Miniature Garamov Topographic Relief & Candlesticks
 	_build_sculpted_war_table(oak_mat, brass_mat, crimson_mat, stone_mat)
 
-	# Sovereign High-Backed Carved Oak & Brass Chair at the head of the War Table + solid Layer-1 collider (zero spawn/walk clip!)
+	# Sovereign High-Backed Carved Oak & Brass Chair at the head of the War Table + solid Layer-1 collider (blocks walking & climbing!)
 	var chair_body := StaticBody3D.new()
 	chair_body.name = "ThroneChairSolidBody"
 	chair_body.collision_layer = 1
-	chair_body.position = Vector3(0.0, 1.15, -4.45)
+	chair_body.position = Vector3(0.0, 1.25, -4.45)
 	var chair_col := CollisionShape3D.new()
 	var chair_box := BoxShape3D.new()
-	chair_box.size = Vector3(1.15, 2.30, 1.10)
+	chair_box.size = Vector3(1.48, 2.50, 1.48)
 	chair_col.shape = chair_box
 	chair_body.add_child(chair_col)
 	add_child(chair_body)
@@ -456,6 +456,18 @@ func _build_roaring_hearth(stone_mat: Material, pillar_mat: Material, brass_mat:
 		_add_decor_box(Vector3(bx, 5.4, -14.92), Vector3(1.2, 3.4, 0.06), crimson_mat)
 		_add_decor_box(Vector3(bx, 7.12, -14.90), Vector3(1.36, 0.10, 0.10), brass_mat)
 
+	# Solid Hearth Firebox Barrier (Layer 1) so Eldar can NEVER walk into burning oak logs & flames!
+	var hearth_body := StaticBody3D.new()
+	hearth_body.name = "HearthFireSolidBody"
+	hearth_body.collision_layer = 1
+	hearth_body.position = Vector3(0.0, 1.40, -14.15)
+	var hcol := CollisionShape3D.new()
+	var hbox := BoxShape3D.new()
+	hbox.size = Vector3(4.8, 2.8, 1.95)
+	hcol.shape = hbox
+	hearth_body.add_child(hcol)
+	add_child(hearth_body)
+
 	# Dark charred fireback recess + stacked firewood logs + glowing ember bed
 	var char_mat := StandardMaterial3D.new()
 	char_mat.albedo_color = Color(0.06, 0.045, 0.04)
@@ -499,14 +511,14 @@ func _build_roaring_hearth(stone_mat: Material, pillar_mat: Material, brass_mat:
 	add_child(_hearth_light)
 
 func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat: Material) -> void:
-	# Solid collider matching Blender-sculpted Oak & Iron Armory Rack + outer camera clearance margin (zero rail/shield clipping!)
+	# Solid collider matching Blender-sculpted Oak & Iron Armory Rack + wide outer clearance (zero rack/plinth/shield clipping!)
 	var ar_body := StaticBody3D.new()
 	ar_body.name = "ArmoryRackSolidBody"
 	ar_body.collision_layer = 1
-	ar_body.position = Vector3(6.25, 1.10, 0.0)
+	ar_body.position = Vector3(6.10, 1.25, 0.0)
 	var ar_col := CollisionShape3D.new()
 	var ar_box := BoxShape3D.new()
-	ar_box.size = Vector3(1.58, 2.40, 3.68)
+	ar_box.size = Vector3(2.05, 2.50, 3.85)
 	ar_col.shape = ar_box
 	ar_body.add_child(ar_col)
 	add_child(ar_body)
@@ -1082,6 +1094,26 @@ func does_eldar_intersect_throne_chair() -> bool:
 	var chair_pos := Vector3(0.0, 0.0, -4.45)
 	var d_xz: float = Vector2(eldar.position.x - chair_pos.x, eldar.position.z - chair_pos.z).length()
 	return d_xz < 1.15
+
+func verify_furniture_blocks_eldar() -> bool:
+	## QA Assertion: PhysicsShape/Motion test confirms ArmoryRackSolidBody, ThroneChairSolidBody & HearthFireSolidBody physically block Eldar!
+	if eldar == null or not is_instance_valid(eldar) or not is_inside_tree():
+		return false
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var targets: Array[Array] = [
+		[Vector3(4.5, 0.9, 0.0), Vector3(6.1, 0.9, 0.0), "ArmoryRackSolidBody"],
+		[Vector3(0.0, 0.9, -6.2), Vector3(0.0, 0.9, -4.45), "ThroneChairSolidBody"],
+		[Vector3(0.0, 0.9, -11.5), Vector3(0.0, 0.9, -14.15), "HearthFireSolidBody"]
+	]
+	for t_spec: Array in targets:
+		var q := PhysicsRayQueryParameters3D.create(t_spec[0] as Vector3, t_spec[1] as Vector3, 1, [eldar.get_rid()])
+		var h: Dictionary = space.intersect_ray(q)
+		if h.is_empty():
+			return false
+		var col_n: Node = h.get("collider") as Node
+		if col_n == null or col_n.name != str(t_spec[2]):
+			return false
+	return true
 
 func exit_keep() -> void:
 	active = false
