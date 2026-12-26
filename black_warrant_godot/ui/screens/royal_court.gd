@@ -31,7 +31,7 @@ var _style_row_normal: StyleBoxFlat = null
 var _style_row_selected: StyleBoxFlat = null
 var _highlighted_cid: String = ""
 var _topic_buttons: Array[Button] = []
-var _topic_bar: HBoxContainer = null
+var _topic_bar: HFlowContainer = null
 var _input_bar: HBoxContainer = null
 var _btn_favor: Button = null
 var _parley_exchange_count: int = 0
@@ -234,9 +234,12 @@ func _build_columns() -> void:
 	UITokens.style_ui_label(_lbl_loyalty, 13, UITokens.INK_DARK)
 	tv_r.add_child(_lbl_loyalty)
 
-	# 1-Click Canonical Quick-Parley Topic Chips with Explicit Topic Keys + Sovereign Audience Actions
-	_topic_bar = HBoxContainer.new()
-	_topic_bar.add_theme_constant_override("separation", 6)
+	# 1-Click Canonical Quick-Parley Topic Chips with High-Contrast Dark-Oak & Hammered-Brass Styling
+	_topic_bar = HFlowContainer.new()
+	_topic_bar.custom_minimum_size = Vector2(0, 38)
+	_topic_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_topic_bar.add_theme_constant_override("h_separation", 8)
+	_topic_bar.add_theme_constant_override("v_separation", 6)
 	rv.add_child(_topic_bar)
 	for topic: Array in [
 		["Winter Grain", "Report our winter grain reserves and convoy security.", "winter_grain"],
@@ -247,9 +250,14 @@ func _build_columns() -> void:
 		var tb := Button.new()
 		tb.text = str(topic[0])
 		tb.focus_mode = Control.FOCUS_NONE
-		tb.add_theme_font_size_override("font_size", 12)
-		tb.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
-		tb.add_theme_color_override("font_color", UITokens.INK_DARK)
+		tb.custom_minimum_size = Vector2(108, 34)
+		tb.add_theme_font_size_override("font_size", 13)
+		tb.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1))
+		tb.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.24, 0.19, 0.14, 0.98), UITokens.BRASS_BRIGHT, 1))
+		tb.add_theme_stylebox_override("pressed", UITokens.make_crimson_button_style())
+		tb.add_theme_color_override("font_color", Color("#FFF6E0"))
+		tb.add_theme_color_override("font_hover_color", UITokens.BRASS_BRIGHT)
+		tb.add_theme_color_override("font_pressed_color", Color("#FFFFFF"))
 		var q_line: String = str(topic[1])
 		var t_key: String = str(topic[2])
 		tb.pressed.connect(func() -> void:
@@ -261,8 +269,12 @@ func _build_columns() -> void:
 	_btn_favor = Button.new()
 	_btn_favor.text = "Royal Favor (-250 SM)"
 	_btn_favor.focus_mode = Control.FOCUS_NONE
-	_btn_favor.add_theme_font_size_override("font_size", 12)
+	_btn_favor.custom_minimum_size = Vector2(158, 34)
+	_btn_favor.add_theme_font_size_override("font_size", 13)
 	_btn_favor.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+	_btn_favor.add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 1))
+	_btn_favor.add_theme_color_override("font_color", Color("#FFF8EA"))
+	_btn_favor.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 	_btn_favor.pressed.connect(_grant_royal_favor)
 	_topic_bar.add_child(_btn_favor)
 
@@ -464,6 +476,12 @@ func get_selected_character_name() -> String:
 
 func get_topic_chip_count() -> int:
 	return _topic_buttons.size()
+
+func get_topic_bar_rect() -> Rect2:
+	return _topic_bar.get_global_rect() if _topic_bar != null else Rect2()
+
+func is_topic_bar_visible_in_tree() -> bool:
+	return _topic_bar != null and _topic_bar.is_visible_in_tree()
 
 func get_parley_exchange_count() -> int:
 	return _parley_exchange_count

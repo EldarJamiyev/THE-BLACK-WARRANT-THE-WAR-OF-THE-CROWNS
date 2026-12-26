@@ -34,6 +34,7 @@ var _cam_dip: float = 0.0
 var _yaw: float = 0.0
 var _pitch: float = -0.22
 var _current_interactable: Node = null
+var _armory_preview_timer: float = 0.0
 
 func _ready() -> void:
 	collision_layer = (1 << 1) # Layer 2: Player
@@ -130,12 +131,24 @@ func cycle_armory_weapon() -> String:
 	var cur_idx: int = right_ids.find(CampaignState.equipped_right_weapon)
 	var next_id: String = right_ids[(cur_idx + 1) % right_ids.size()]
 	equip_weapon_id(next_id)
-	# Briefly draw the newly equipped weapon so the player sees it clearly in Eldar's hand!
+	# Briefly draw ONLY the newly equipped right-hand weapon indoors for 3.5s (never pop out a sideways shield in Keep3D!)
 	if rig != null:
-		rig.set_keep_sheathed(false)
+		rig.set_keep_sheathed(true)
+		if rig.right_weapon_mount != null:
+			rig.right_weapon_mount.visible = true
 		rig.play_anim(WeaponSocketRig.ANIM_ATTACK, true)
+		_armory_preview_timer = 3.5
 	AudioManager.play_sfx("sword-draw")
 	return WeaponData.make_preset(next_id).display_name
+
+func get_focused_interactable_id() -> String:
+	if _current_interactable == null or not is_instance_valid(_current_interactable):
+		return ""
+	if _current_interactable is CourtNPC:
+		return (_current_interactable as CourtNPC).character_id
+	if _current_interactable.name == "VarganInteract":
+		return "vargan"
+	return ""
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not active_control:
@@ -231,6 +244,10 @@ func _physics_process(delta: float) -> void:
 			horiz = horiz.move_toward(Vector3.ZERO, GROUND_FRICTION * delta)
 
 	# Drive real AnimationTree locomotion blendspace + natural arms-down posture (zero frozen A-pose glide!)
+	if _armory_preview_timer > 0.0:
+		_armory_preview_timer = maxf(0.0, _armory_preview_timer - delta)
+		if is_zero_approx(_armory_preview_timer) and rig != null:
+			rig.set_keep_sheathed(true)
 	var speed_ratio: float = clampf(horiz.length() / SPRINT_SPEED, 0.0, 1.0)
 	rig.update_locomotion_blend(speed_ratio)
 	rig.set_cape_motion(speed_ratio)
@@ -279,10 +296,10 @@ func _update_interaction_ray() -> void:
 		var delta_v: Vector3 = n3.global_position - global_position
 		delta_v.y = 0.0
 		var dist: float = delta_v.length()
-		if dist > 3.5:
+		if dist > 3.0:
 			continue
 		var facing_dot: float = 1.0 if dist < 0.55 else cam_fwd.dot(delta_v / dist)
-		var min_dot: float = 0.55 if dist < 2.2 else 0.65
+		var min_dot: float = 0.58 if dist < 1.35 else 0.72
 		if facing_dot <= min_dot:
 			continue
 		# Line-of-sight check against solid architecture (Layer 1) without letting a prop's own solid body occlude its trigger!
@@ -294,8 +311,8 @@ func _update_interaction_ray() -> void:
 			var hit_pos: Vector3 = los_hit.get("position", target_pt) as Vector3
 			if hit_col != n3 and hit_pos.distance_to(target_pt) > 0.72:
 				continue
-		var npc_bonus: float = -0.45 if (n3 is CourtNPC) else 0.0
-		var score: float = dist - (facing_dot * 2.1) + npc_bonus
+		var npc_bonus: float = -0.35 if (n3 is CourtNPC) else 0.0
+		var score: float = dist - (facing_dot * 3.2) + npc_bonus
 		if score < best_score:
 			best_score = score
 			best_node = n3

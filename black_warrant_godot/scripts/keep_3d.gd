@@ -489,14 +489,14 @@ func _build_roaring_hearth(stone_mat: Material, pillar_mat: Material, brass_mat:
 	add_child(_hearth_light)
 
 func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat: Material) -> void:
-	# Solid collider matching Blender-sculpted Oak & Iron Armory Rack in keep_gothic_hall_kit.glb
+	# Solid collider matching Blender-sculpted Oak & Iron Armory Rack (encloses rack & mounted weapons so Eldar/SpringArm NEVER clip!)
 	var ar_body := StaticBody3D.new()
 	ar_body.name = "ArmoryRackSolidBody"
 	ar_body.collision_layer = 1
-	ar_body.position = Vector3(6.2, 0.95, 0.0)
+	ar_body.position = Vector3(6.15, 1.05, 0.0)
 	var ar_col := CollisionShape3D.new()
 	var ar_box := BoxShape3D.new()
-	ar_box.size = Vector3(0.82, 1.9, 3.1)
+	ar_box.size = Vector3(1.18, 2.2, 3.45)
 	ar_col.shape = ar_box
 	ar_body.add_child(ar_col)
 	add_child(ar_body)
@@ -892,22 +892,25 @@ func _build_vargan_companion() -> void:
 	add_child(v_interact)
 
 func get_projected_nameplates() -> Array[Dictionary]:
-	## Returns world-space anchors for clean 2D screen-projected badges (zero torch-flame collision!).
+	## Returns world-space anchors for clean 2D screen-projected badges (synced with Eldar's active look-ray target!).
 	var out: Array[Dictionary] = []
+	var focused_id: String = eldar.get_focused_interactable_id() if (eldar != null and is_instance_valid(eldar)) else ""
 	for npc: CourtNPC in _court_npcs:
 		if is_instance_valid(npc):
 			out.append({
 				"id": npc.character_id,
 				"name": npc.display_name,
 				"title": npc.role_title,
-				"pos": npc.global_position + Vector3(0.0, 2.02, 0.0)
+				"pos": npc.global_position + Vector3(0.0, 2.02, 0.0),
+				"focused": (focused_id == npc.character_id)
 			})
 	if _vargan_node != null and is_instance_valid(_vargan_node):
 		out.append({
 			"id": "vargan",
 			"name": "Vargan",
 			"title": "Highland Hound-Wolf",
-			"pos": _vargan_node.global_position + Vector3(0.0, 1.25, 0.0)
+			"pos": _vargan_node.global_position + Vector3(0.0, 1.25, 0.0),
+			"focused": (focused_id == "vargan")
 		})
 	return out
 

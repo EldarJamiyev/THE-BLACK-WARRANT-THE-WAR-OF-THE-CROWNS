@@ -296,6 +296,12 @@ func update_npc_nameplates(cam: Camera3D, entries: Array[Dictionary]) -> void:
 			_nameplate_panels[id] = p
 
 		var panel: PanelContainer = _nameplate_panels[id] as PanelContainer
+		var is_focused: bool = bool(e.get("focused", false))
+		var p_sb: StyleBox = panel.get_theme_stylebox("panel")
+		if p_sb is StyleBoxFlat:
+			var sbf: StyleBoxFlat = p_sb as StyleBoxFlat
+			sbf.border_color = UITokens.BRASS_BRIGHT if is_focused else UITokens.BRASS_MUTED
+			sbf.set_border_width_all(2 if is_focused else 1)
 		var wp: Vector3 = e.get("pos", Vector3.ZERO) as Vector3
 		var dist: float = cam.global_position.distance_to(wp)
 		if cam.is_position_behind(wp) or dist > 7.0:

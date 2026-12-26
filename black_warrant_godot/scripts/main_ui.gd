@@ -38,6 +38,7 @@ var modal_sub: Label
 var modal_body: Control
 var _active_court_screen: RoyalCourtScreen
 var _active_domain_screen: DomainCrownsPanel
+var _active_encounter_fight_btn: Button = null
 var _fade_veil: ColorRect
 var _fade_tween: Tween
 var _automated_run: bool = false
@@ -248,9 +249,10 @@ func _connect_signals() -> void:
 	Events.keep_mode_requested.connect(_set_keep_mode)
 	Events.battle_requested.connect(_launch_battle)
 
-func _open_party_encounter_modal(party: Dictionary) -> void:
-	if not campaign_hud.visible or modal_backdrop.visible or _automated_run:
+func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) -> void:
+	if not force_open and (not campaign_hud.visible or modal_backdrop.visible or _automated_run):
 		return
+	_active_encounter_fight_btn = null
 	CampaignState.set_speed(0) # Smart Pause during road encounter!
 	var pid: String = str(party.get("id", ""))
 	var pname: String = str(party.get("name", "Traveling Party"))
@@ -292,12 +294,21 @@ func _open_party_encounter_modal(party: Dictionary) -> void:
 
 	if hostile:
 		var b_fight := Button.new()
+		_active_encounter_fight_btn = b_fight
 		b_fight.text = "Engage in 3D Battle"
+		b_fight.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+		b_fight.focus_mode = Control.FOCUS_NONE
 		b_fight.custom_minimum_size = Vector2(188, 42)
 		b_fight.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+		b_fight.add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 1))
+		b_fight.add_theme_stylebox_override("pressed", UITokens.make_crimson_button_style())
 		b_fight.add_theme_color_override("font_color", Color("#FFF8EA"))
+		b_fight.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
+		b_fight.add_theme_color_override("font_pressed_color", Color("#FFF8EA"))
 		b_fight.pressed.connect(func() -> void:
-			CampaignState.party_manager.set_party_cooldown(pid, 24.0)
+			if CampaignState.party_manager != null:
+				CampaignState.party_manager.set_party_cooldown(pid, 24.0)
+			_active_encounter_fight_btn = null
 			_close_modal()
 			_launch_battle(pname)
 		)
@@ -305,9 +316,15 @@ func _open_party_encounter_modal(party: Dictionary) -> void:
 
 		var b_yield := Button.new()
 		b_yield.text = "Demand Surrender (Honour 100)"
+		b_yield.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+		b_yield.focus_mode = Control.FOCUS_NONE
 		b_yield.custom_minimum_size = Vector2(228, 42)
 		b_yield.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+		b_yield.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.68, 0.53, 0.27, 1.0), UITokens.BRASS_BRIGHT, 2))
+		b_yield.add_theme_stylebox_override("pressed", UITokens.make_brass_primary_style())
 		b_yield.add_theme_color_override("font_color", Color("#1A120C"))
+		b_yield.add_theme_color_override("font_hover_color", Color("#120C07"))
+		b_yield.add_theme_color_override("font_pressed_color", Color("#1A120C"))
 		b_yield.pressed.connect(func() -> void:
 			CampaignState.resolve_world_encounter(pid, "parley_yield")
 			_close_modal()
@@ -338,12 +355,16 @@ func _open_party_encounter_modal(party: Dictionary) -> void:
 
 	var b_ride := Button.new()
 	b_ride.text = "Break Contact & Ride On" if hostile else "Bid Safe Passage"
+	b_ride.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	b_ride.focus_mode = Control.FOCUS_NONE
 	b_ride.custom_minimum_size = Vector2(196, 42)
 	b_ride.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
-	b_ride.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.76, 0.70, 0.58, 1.0), UITokens.BRASS_BRIGHT, 1))
+	b_ride.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.80, 0.74, 0.62, 1.0), UITokens.BRASS_BRIGHT, 1))
+	b_ride.add_theme_stylebox_override("pressed", UITokens.make_button_style(Color(0.72, 0.66, 0.54, 1.0), UITokens.BRASS, 1))
 	b_ride.add_theme_color_override("font_color", Color("#1E1915"))
-	b_ride.add_theme_color_override("font_hover_color", Color("#1E1915"))
-	b_ride.add_theme_color_override("font_pressed_color", Color("#1E1915"))
+	b_ride.add_theme_color_override("font_hover_color", Color("#14100C"))
+	b_ride.add_theme_color_override("font_pressed_color", Color("#14100C"))
+	b_ride.add_theme_color_override("font_focus_color", Color("#1E1915"))
 	b_ride.pressed.connect(func() -> void:
 		CampaignState.resolve_world_encounter(pid, "evade")
 		_close_modal()
@@ -798,10 +819,27 @@ func _run_automated_smoke_test() -> void:
 	_enter_campaign()
 	await get_tree().create_timer(0.3).timeout
 
-	# 1. Milestone 1.5b: Toast text & auto-dismiss, Kraken's Reach harbor, World3D DC, Arc->Medium + live DRS, Pause/Ride, & Telemetry zero overlap!
+	# 1. Milestone 1.5c: Toast text, auto-dismiss & ZERO sibling overlap (even with Telemetry ON), SettlementInspector Frostgate [X] & 4 tabs, Kraken's Reach harbor, World3D DC, Arc->Medium + live DRS, Pause/Ride!
+	var vp_size: Vector2 = get_viewport().get_visible_rect().size
+	telemetry_overlay.visible = true
 	toast.show_message("Black Banner marching toward Greybridge.", 1.6)
+	await get_tree().process_frame
 	var toast_txt: String = toast.get_displayed_text()
 	var toast_vis_now: bool = toast.visible
+	var toast_center_rect: Rect2 = toast.get_global_rect().grow(-8.0)
+	var toast_overlapped_by: String = ""
+	for sib: Node in get_children():
+		if sib == toast or sib == labels_layer or sib == damage_numbers or sib == _fade_veil or not (sib is Control):
+			continue
+		var sc: Control = sib as Control
+		if not sc.is_visible_in_tree():
+			continue
+		if sc == campaign_hud or sc == keep_hud or sc == battle_hud or sc == modal_backdrop:
+			continue
+		if sc.get_global_rect().intersects(toast_center_rect):
+			toast_overlapped_by = sc.name
+			break
+	telemetry_overlay.visible = false
 	await get_tree().create_timer(1.85).timeout
 	var toast_dismissed: bool = not toast.visible
 	var kraken_ok: bool = world_3d.verify_krakens_reach_harbor()
@@ -830,21 +868,52 @@ func _run_automated_smoke_test() -> void:
 	CampaignState.march_progress = 0.0
 	CampaignState.active_march_path.clear()
 	CampaignState.player_location_id = "blackthorne_keep"
-	settlement_inspector.inspect_settlement("valedorn_city")
+	# Assertion: SettlementInspector [X] fits strictly inside viewport on long-named Frostgate AND primary action text non-empty on all 4 tabs!
+	settlement_inspector.inspect_settlement("frostgate")
 	telemetry_overlay.visible = true
 	await get_tree().process_frame
+	var fg_close_rect: Rect2 = settlement_inspector.get_close_button_rect()
+	var fg_close_ok: bool = fg_close_rect.size.x > 10.0 and fg_close_rect.end.x <= vp_size.x - 4.0
+	var all_tabs_ok: bool = true
+	for tid: String in ["overview", "garrison", "economy", "infra"]:
+		settlement_inspector.select_tab_for_qa(tid)
+		if settlement_inspector.get_primary_action_text().strip_edges().is_empty():
+			all_tabs_ok = false
 	var tel_rect: Rect2 = telemetry_overlay.get_global_rect()
 	var tel_overlaps_dock: bool = tel_rect.intersects(campaign_hud.get_quick_jump_rect())
 	var tel_overlaps_insp: bool = tel_rect.intersects(settlement_inspector.get_global_rect())
-	var world_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 	telemetry_overlay.visible = false
 	settlement_inspector.visible = false
-	print("[SMOKE] World3D DC: %d | Trans: %d | KrakenHarbor: %s | Toast(len=%d,vis=%s,hid=%s) | AG: %s (ArcTier=%d, DRS@32ms=%.2f) | TelOverlap(dock=%s,insp=%s) | PausedAI=%.4f | UnpauseSpd=%d | Rode: %.2fm (prog=%.2f)" % [
-		world_dc, trans_settle, str(kraken_ok), toast_txt.length(), str(toast_vis_now), str(toast_dismissed), ag_badge, arc_tier, drs_sim_scale, str(tel_overlaps_dock), str(tel_overlaps_insp), ai_paused_delta, unpaused_spd, rode_dist, m_prog
+	await get_tree().process_frame
+	var world_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+	print("[SMOKE] World3D DC: %d | Trans: %d | KrakenHarbor: %s | Toast(len=%d,vis=%s,hid=%s,overlap='%s') | FrostgateInsp(Xok=%s,tabsOk=%s) | AG: %s (ArcTier=%d, DRS@32ms=%.2f) | TelOverlap(dock=%s,insp=%s) | PausedAI=%.4f | UnpauseSpd=%d | Rode: %.2fm (prog=%.2f)" % [
+		world_dc, trans_settle, str(kraken_ok), toast_txt.length(), str(toast_vis_now), str(toast_dismissed), toast_overlapped_by, str(fg_close_ok), str(all_tabs_ok), ag_badge, arc_tier, drs_sim_scale, str(tel_overlaps_dock), str(tel_overlaps_insp), ai_paused_delta, unpaused_spd, rode_dist, m_prog
 	])
-	if trans_settle > 0 or not kraken_ok or toast_txt.length() <= 5 or not toast_vis_now or not toast_dismissed or world_dc >= 550 or arc_tier != AdaptiveGraphics.TIER_MEDIUM or drs_sim_scale >= 1.0 or tel_overlaps_dock or tel_overlaps_insp or not lod_ok or ai_party_cnt < 15 or ai_paused_delta > 0.0001 or unpaused_spd < 1 or rode_dist < 2.0:
-		push_error("[SMOKE] FAIL: Milestone 1.5b World3D/Toast/Kraken/DRS/DrawCalls/Pause/Ride/Telemetry check failed!")
+	if trans_settle > 0 or not kraken_ok or toast_txt.length() <= 5 or not toast_vis_now or not toast_dismissed or not toast_overlapped_by.is_empty() or not fg_close_ok or not all_tabs_ok or world_dc >= 550 or arc_tier != AdaptiveGraphics.TIER_MEDIUM or drs_sim_scale >= 1.0 or tel_overlaps_dock or tel_overlaps_insp or not lod_ok or ai_party_cnt < 15 or ai_paused_delta > 0.0001 or unpaused_spd < 1 or rode_dist < 2.0:
+		push_error("[SMOKE] FAIL: Milestone 1.5c World3D/Toast/Inspector/Kraken/DRS/DrawCalls/Pause/Ride/Telemetry check failed!")
 		failed = true
+
+	# 1b. Assertion: Road Encounter -> Engage in 3D Battle transitions cleanly into active Battle3D!
+	_open_party_encounter_modal({
+		"id": "smoke_raider",
+		"name": "Northern Border Raiders",
+		"kind": "raider",
+		"hostile": true,
+		"strength": 54
+	}, true)
+	await get_tree().process_frame
+	var enc_battle_ok: bool = false
+	if _active_encounter_fight_btn != null and is_instance_valid(_active_encounter_fight_btn):
+		_active_encounter_fight_btn.emit_signal("pressed")
+		await get_tree().process_frame
+		enc_battle_ok = battle_3d.visible and battle_hud.visible and not modal_backdrop.visible
+	print("[SMOKE] Road Encounter -> Engage in 3D Battle OK: %s" % str(enc_battle_ok))
+	if not enc_battle_ok:
+		push_error("[SMOKE] FAIL: Road Encounter 'Engage in 3D Battle' did not launch Battle3D!")
+		failed = true
+	if battle_3d.visible:
+		_exit_battle()
+		await get_tree().process_frame
 
 	# 2. Foreign Crowns Elector click updates Elector Dossier to Arch-Prelate Solon Vane (lumenhold)
 	_open_domain_screen(true)
@@ -860,12 +929,16 @@ func _run_automated_smoke_test() -> void:
 		failed = true
 	_close_modal()
 
-	# 3. Royal Court open latency (< 500ms), Korvin Varga selection, >= 3 topic chips, & clean prose (no "Trust XX/100" prefix!)
+	# 3. Royal Court open latency (< 500ms), Korvin Varga selection, >= 3 topic chips VISIBLY on-screen (size.y >= 28 inside viewport), & clean prose!
 	var t0: int = Time.get_ticks_msec()
 	_open_court_screen("korvin_varga")
 	var court_ms: int = Time.get_ticks_msec() - t0
+	await get_tree().process_frame
 	var korvin_sel: String = _active_court_screen.get_selected_character_name() if is_instance_valid(_active_court_screen) else ""
 	var topic_chips: int = _active_court_screen.get_topic_chip_count() if is_instance_valid(_active_court_screen) else 0
+	var topic_vis: bool = _active_court_screen.is_topic_bar_visible_in_tree() if is_instance_valid(_active_court_screen) else false
+	var topic_rect: Rect2 = _active_court_screen.get_topic_bar_rect() if is_instance_valid(_active_court_screen) else Rect2()
+	var topic_onscreen_ok: bool = topic_vis and topic_rect.size.y >= 28.0 and topic_rect.position.y >= 0.0 and topic_rect.end.y <= vp_size.y
 	var korvin_ok: bool = korvin_sel.to_lower().contains("korvin varga")
 	# Assertion: Clicking a Royal Court topic chip increments parley exchange count by EXACTLY 1 (never 2!)
 	var ex_before: int = _active_court_screen.get_parley_exchange_count() if is_instance_valid(_active_court_screen) else -1
@@ -885,8 +958,8 @@ func _run_automated_smoke_test() -> void:
 	var rep_hey: String = CampaignState.generate_offline_parley_reply(aliya_dict, "hey", "")
 	var rep_gib: String = CampaignState.generate_offline_parley_reply(aliya_dict, "weqe", "")
 	var parley_ok: bool = (rep_grain != rep_deep) and (rep_hi != rep_grain) and (rep_hi != rep_gib) and (rep_hey != rep_gib) and (not rep_grain.contains("Evelyn Harwell")) and (not rep_grain.contains("[Archive")) and (not rep_grain.contains("Trust "))
-	print("[SMOKE] Royal Court open: %d ms | Korvin: '%s' (%s) | Chips: %d | ChipDelta: %d | Parley clean: %s" % [court_ms, korvin_sel, str(korvin_ok), topic_chips, chip_delta, str(parley_ok)])
-	if court_ms > 500 or not korvin_ok or topic_chips < 3 or chip_delta != 1 or not parley_ok:
+	print("[SMOKE] Royal Court open: %d ms | Korvin: '%s' (%s) | Chips: %d (vis=%s,h=%.0f,onscreen=%s) | ChipDelta: %d | Parley clean: %s" % [court_ms, korvin_sel, str(korvin_ok), topic_chips, str(topic_vis), topic_rect.size.y, str(topic_onscreen_ok), chip_delta, str(parley_ok)])
+	if court_ms > 500 or not korvin_ok or topic_chips < 3 or not topic_onscreen_ok or chip_delta != 1 or not parley_ok:
 		failed = true
 	_close_modal()
 
@@ -985,7 +1058,7 @@ func _run_automated_qa_captures() -> void:
 	world_3d.set_lens("terrain")
 	campaign_hud.set_active_lens("terrain")
 	settlement_inspector.visible = false
-	_open_court_screen("eldar_garamov")
+	_open_court_screen("aliya_jamiyeva")
 	await get_tree().create_timer(0.5).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("04_court_parley.png"))
 	print("[QA] Saved 04_court_parley.png")
@@ -1042,7 +1115,8 @@ func _run_automated_qa_captures() -> void:
 		print("[QA] Saved 10_dossier_book.png")
 
 	_close_modal()
-	settlement_inspector.inspect_settlement("blackthorne_keep")
+	settlement_inspector.inspect_settlement("frostgate")
+	settlement_inspector.select_tab_for_qa("economy")
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	DisplayServer.window_set_size(Vector2i(1366, 768))
 	await get_tree().create_timer(0.5).timeout

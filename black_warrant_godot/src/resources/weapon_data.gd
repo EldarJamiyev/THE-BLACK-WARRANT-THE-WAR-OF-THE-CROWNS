@@ -39,7 +39,8 @@ static func make_preset(id: String) -> WeaponData:
 			w.damage_type = DamageType.ARMOR_PIERCING
 			w.mesh_path = "res://assets/models/weapons/wpn_black_banner_halberd.glb"
 			w.socket_bone = &"weapon_socket_r"
-			w.grip_offset_rot_deg = Vector3(-42.0, 0.0, -18.0)
+			w.grip_offset_pos = Vector3(0.0, 0.0, 0.0)
+			w.grip_offset_rot_deg = Vector3(132.0, 0.0, 10.0)
 			w.base_damage = 30.0
 			w.reach_meters = 2.45
 			w.attack_cooldown = 1.15
@@ -50,7 +51,7 @@ static func make_preset(id: String) -> WeaponData:
 			w.mesh_path = "res://assets/models/weapons/wpn_kite_shield.glb"
 			w.socket_bone = &"weapon_socket_l"
 			w.grip_offset_pos = Vector3(0.02, 0.0, 0.01)
-			w.grip_offset_rot_deg = Vector3(18.0, 92.0, -78.0)
+			w.grip_offset_rot_deg = Vector3(14.0, 94.0, -82.0)
 			w.base_damage = 12.0
 			w.block_mitigation = 0.82
 		"wpn_heavy_crossbow":

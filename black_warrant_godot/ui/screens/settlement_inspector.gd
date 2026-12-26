@@ -26,9 +26,11 @@ var _lbl_summary: Label
 var _notables_box: VBoxContainer
 var _notables_pills_hb: HBoxContainer
 var _btn_march: Button
+var _btn_close: Button
 
 func _ready() -> void:
 	visible = false
+	custom_minimum_size = Vector2(390, 0)
 	anchor_left = 1.0
 	anchor_right = 1.0
 	anchor_top = 0.0
@@ -40,11 +42,14 @@ func _ready() -> void:
 	add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
 
 	var vb: VBoxContainer = VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 7)
 	add_child(vb)
 
 	# Header Row: Cinzel Holding Name + Crimson Wax Close Seal
 	var top: HBoxContainer = HBoxContainer.new()
+	top.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_theme_constant_override("separation", 8)
 	vb.add_child(top)
 
 	var title_vb: VBoxContainer = VBoxContainer.new()
@@ -53,18 +58,28 @@ func _ready() -> void:
 	top.add_child(title_vb)
 
 	_lbl_name = Label.new()
-	UITokens.style_display_label(_lbl_name, 20, UITokens.INK_DARK)
+	_lbl_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_lbl_name.clip_text = true
+	_lbl_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	UITokens.style_display_label(_lbl_name, 18, UITokens.INK_DARK)
 	title_vb.add_child(_lbl_name)
 
 	_lbl_sub = Label.new()
+	_lbl_sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_lbl_sub.clip_text = true
+	_lbl_sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	UITokens.style_ui_label(_lbl_sub, 11, UITokens.INK_MUTED)
 	title_vb.add_child(_lbl_sub)
 
 	var btn_x: Button = Button.new()
+	_btn_close = btn_x
 	btn_x.text = "X"
 	btn_x.custom_minimum_size = Vector2(30, 30)
+	btn_x.size_flags_horizontal = Control.SIZE_SHRINK_END
 	btn_x.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
 	btn_x.add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 1))
+	btn_x.add_theme_color_override("font_color", Color("#FFF8EA"))
+	btn_x.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 	btn_x.pressed.connect(func() -> void:
 		visible = false
 		closed.emit()
@@ -158,8 +173,15 @@ func _ready() -> void:
 	_btn_march = Button.new()
 	_btn_march.text = "March Banner"
 	_btn_march.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_btn_march.clip_text = true
+	_btn_march.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_btn_march.add_theme_font_size_override("font_size", 13)
 	_btn_march.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
 	_btn_march.add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 1))
+	_btn_march.add_theme_stylebox_override("pressed", UITokens.make_crimson_button_style())
+	_btn_march.add_theme_color_override("font_color", Color("#FFF8EA"))
+	_btn_march.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
+	_btn_march.add_theme_color_override("font_pressed_color", Color("#FFF8EA"))
 	_btn_march.pressed.connect(_on_primary_action_pressed)
 	act_hb.add_child(_btn_march)
 
@@ -239,23 +261,32 @@ func _select_tab(tab_id: String) -> void:
 			_lbl_summary.text = raw_sum.substr(0, 148) + ("..." if raw_sum.length() > 148 else "")
 			_populate_present_notables(_current_id)
 		"garrison":
-			_btn_march.text = "Levy +30 Cadre (700 SM)"
+			_btn_march.text = "Levy +30 (700 SM)"
 			_stat_a.configure("war_table", "WALLS", "Tier III" if _current_id == "blackthorne_keep" else "Fortified", true)
 			_stat_b.configure("host", "WATCH", "%d Men" % gar, true)
 			_stat_c.configure("keep", "ACTIVE HOST", "%d / 1,000" % CampaignState.black_banner_active, true)
 			_lbl_summary.text = "Defensive ramparts and watch braziers monitor the surrounding approaches. Muster sworn veterans to reinforce the Black Banner."
 		"economy":
-			_btn_march.text = "Grain Convoy (+320 t)"
+			_btn_march.text = "Grain (+320 t)"
 			_stat_a.configure("treasury", "TAX YIELD", "+%d SM" % int(max(45, pop / 35)), true)
 			_stat_b.configure("supply", "WINTER GRAIN", "%d t" % (CampaignState.winter_grain_t if _current_id == "blackthorne_keep" else int(max(80, pop / 12))), true)
 			_stat_c.configure("atlas", "CORRIDOR", "Surveyed" if is_dom else "Open", true)
 			_lbl_summary.text = "Toll ledgers, timber yards, and winter granaries supply regional convoys. Procure Goldmere grain before Blackfrost seals the passes."
 		"infra":
-			_btn_march.text = "Fortify Watch (900 SM)"
+			_btn_march.text = "Fortify (900 SM)"
 			_stat_a.configure("keep", "CITADEL", "Tier III" if _current_id == "blackthorne_keep" else "Tier I", true)
 			_stat_b.configure("chronicle", "GARRISON", "%d Men" % gar, true)
 			_stat_c.configure("war_table", "ROADS", "Paved Pass" if is_dom else "Dirt Track", true)
 			_lbl_summary.text = "Graveglass Quarry masonry, Slate Widow roofing, winter cisterns, and watch-beacon relays anchor regional logistics."
+
+func select_tab_for_qa(tab_id: String) -> void:
+	_select_tab(tab_id)
+
+func get_close_button_rect() -> Rect2:
+	return _btn_close.get_global_rect() if _btn_close != null else Rect2()
+
+func get_primary_action_text() -> String:
+	return _btn_march.text if _btn_march != null else ""
 
 func _format_route_preview(settlement_id: String) -> String:
 	if not CampaignState.has_method("get_route_preview"):

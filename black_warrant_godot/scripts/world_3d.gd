@@ -642,7 +642,7 @@ func _grade_settlement_albedo(node: Node, tint: Color, min_rough: float = 0.88) 
 		_grade_settlement_albedo(c, tint, min_rough)
 
 func verify_krakens_reach_harbor() -> bool:
-	## Smoke-test helper: confirms Seat_krakens_reach has visible naval harbor meshes above y = 0.
+	## Smoke-test helper: confirms Seat_krakens_reach has visible coastal naval harbor meshes above water.
 	var holder: Node = get_node_or_null("Settlements3D")
 	if holder == null:
 		return false
@@ -653,7 +653,7 @@ func verify_krakens_reach_harbor() -> bool:
 	if not bool(res["valid"]):
 		return false
 	var aabb: AABB = res["aabb"] as AABB
-	return aabb.size.length() > 1.5 and (aabb.position.y + aabb.size.y) > 0.40
+	return aabb.size.length() > 3.5 and (aabb.position.y + aabb.size.y) > 0.45
 
 func _get_biome_settlement_prefab(prefab_name: String, target_span: float, sink_y: float = 0.22) -> Node3D:
 	if not _biome_prefab_cache.has(prefab_name):
@@ -700,8 +700,8 @@ func _classify_settlement_biome_prefab(s: Dictionary, u: float, v: float, pos: V
 	var is_steppe: bool = sid.contains("kara") or sname.contains("kuduk") or sid.contains("ordo") or sname.contains("tengir") or sid.contains("altai") or sname.contains("bazar") or sname.contains("bazaar") or biome.contains("steppe") or biome.contains("desert") or biome.contains("arid") or biome.contains("oasis") or pol_id.contains("khagan") or pol_id.contains("steppe") or pol_id.contains("qara")
 
 	if is_port:
-		var port_span: float = 5.4 if (sid == "krakens_reach" or is_cap or pop >= 40000) else 3.2
-		return { "prefab": "naval_harbor_with_docks", "span": port_span, "foot": 4.8, "coastal": true, "steppe": false }
+		var port_span: float = 7.2 if sid == "krakens_reach" else (5.4 if (is_cap or pop >= 40000) else 3.4)
+		return { "prefab": "naval_harbor_with_docks", "span": port_span, "foot": 5.4, "coastal": true, "steppe": false }
 	if is_steppe:
 		return { "prefab": "steppe_citadel", "span": 3.1 if is_cap else 2.3, "foot": 3.6, "coastal": false, "steppe": true }
 	# Grand Imperial Cathedral Capitals (Valedorn & Aurevannis) get unique Gothic Cathedral Citadel silhouette!
@@ -739,7 +739,7 @@ func _build_settlements_3d() -> void:
 			u = shore_uv.x
 			v = shore_uv.y
 			pos = uv_to_world(u, v)
-			pos.y = maxf(0.38, sample_height_at_uv(u, v))
+			pos.y = 0.34 if sid == "krakens_reach" else maxf(0.36, sample_height_at_uv(u, v))
 		if bool(spec["steppe"]):
 			_steppe_zones.append(pos)
 		_settlement_positions[sid] = pos
@@ -799,11 +799,11 @@ func _build_settlements_3d() -> void:
 			var is_coastal_seat: bool = bool(spec["coastal"])
 			if not is_coastal_seat:
 				node.position.y -= minf(0.24, slope_drop * 0.18 + 0.08)
-			custom_glb = _get_biome_settlement_prefab(str(spec["prefab"]), float(spec["span"]), 0.04 if is_coastal_seat else 0.16)
+			custom_glb = _get_biome_settlement_prefab(str(spec["prefab"]), float(spec["span"]), 0.0 if is_coastal_seat else 0.16)
 			if custom_glb == null:
 				custom_glb = _make_stylized_keep(pol_col, is_cap, slope_drop)
 			var is_hero_seat: bool = sid == "valedorn_city" or sid == "aurevannis" or sid == "krakens_reach" or sid == "rimegard"
-			var vis_end: float = 0.0 if (is_cap or is_hero_seat) else 72.0
+			var vis_end: float = 0.0 if (is_cap or is_hero_seat) else 62.0
 			_set_shadow_and_range_recursive(custom_glb, is_hero_seat, vis_end)
 			if is_cap:
 				var glow := OmniLight3D.new()
@@ -1244,7 +1244,9 @@ func _build_instanced_forests() -> void:
 			continue
 		var sc := rng.randf_range(1.25, 2.55) if use_glb_pine else rng.randf_range(0.70, 1.48)
 		var rot := rng.randf_range(0.0, TAU)
-		var xf := Transform3D(Basis(Vector3.UP, rot).scaled(Vector3.ONE * sc), pos - Vector3(0.0, 0.12, 0.0))
+		# Fuller northern conifer crown width so Low/Medium forests read as lush boreal woods (not bare sticks!)
+		var scale_v := Vector3(sc * 1.42, sc * 0.90, sc * 1.42) if use_glb_pine else Vector3.ONE * sc
+		var xf := Transform3D(Basis(Vector3.UP, rot).scaled(scale_v), pos - Vector3(0.0, 0.12, 0.0))
 		transforms.append(xf)
 
 	var mm := MultiMesh.new()
@@ -2012,7 +2014,7 @@ func bind_labels_layer(ctrl: Control) -> void:
 		_settlement_labels[sid] = { "panel": pill, "is_cap": is_cap or sid == "blackthorne_keep" }
 
 func _update_multi_hop_march_path_visual(cur_a: String, cur_b: String, cur_prog: float) -> void:
-	## Draws the entire multi-hop A* Bezier corridor ahead of Eldar & Mortuus as a crisp antique-brass dotted path!
+	## Draws a smooth Chaikin-filtered terrain-hugging brass route ribbon ahead of Eldar & Mortuus (zero 90-deg zigzags!).
 	if _march_line_mesh == null:
 		return
 	_march_line_mesh.clear_surfaces()
@@ -2024,43 +2026,139 @@ func _update_multi_hop_march_path_visual(cur_a: String, cur_b: String, cur_prog:
 		if _settlement_positions.has(prev_hop) and _settlement_positions.has(nxt):
 			hops.append([prev_hop, nxt, 0.0])
 			prev_hop = nxt
-	var w: float = 0.048
-	_march_line_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	var raw_pts: Array[Vector3] = []
+	var fg_pos: Vector3 = _settlement_positions.get("frostgate", Vector3(9999.0, 0.0, 9999.0))
 	for hop: Array in hops:
 		var ha: String = str(hop[0])
 		var hb: String = str(hop[1])
 		var start_t: float = float(hop[2])
-		var segs: int = 64
-		for i: int in range(segs):
-			if (i % 3) == 2:
+		var segs: int = 24
+		for i: int in range(segs + 1):
+			if i == 0 and not raw_pts.is_empty():
 				continue
-			var t0: float = lerpf(start_t, 1.0, float(i) / float(segs))
-			var t1: float = lerpf(start_t, 1.0, float(i + 1) / float(segs))
-			var p0: Vector3 = _eval_road_bezier(ha, hb, t0) + Vector3(0.0, 0.06, 0.0)
-			var p1: Vector3 = _eval_road_bezier(ha, hb, t1) + Vector3(0.0, 0.06, 0.0)
-			var fwd: Vector3 = p1 - p0
-			fwd.y = 0.0
-			if fwd.length_squared() < 0.0001:
-				continue
-			var side: Vector3 = Vector3(-fwd.z, 0.0, fwd.x).normalized() * w
-			_march_line_mesh.surface_add_vertex(p0 - side)
-			_march_line_mesh.surface_add_vertex(p1 + side)
-			_march_line_mesh.surface_add_vertex(p0 + side)
-			_march_line_mesh.surface_add_vertex(p0 - side)
-			_march_line_mesh.surface_add_vertex(p1 - side)
-			_march_line_mesh.surface_add_vertex(p1 + side)
+			var t_v: float = lerpf(start_t, 1.0, float(i) / float(segs))
+			var pt: Vector3 = _eval_road_bezier(ha, hb, t_v)
+			# Deflect passing route smoothly around Frostgate's fortress wall when neither endpoint is Frostgate
+			if ha != "frostgate" and hb != "frostgate":
+				var to_fg := Vector2(pt.x - fg_pos.x, pt.z - fg_pos.z)
+				if to_fg.length() < 2.4 and to_fg.length() > 0.01:
+					var push_v: Vector2 = to_fg.normalized() * 2.45
+					pt.x = fg_pos.x + push_v.x
+					pt.z = fg_pos.z + push_v.y
+					pt.y = maxf(0.24, _sample_surface_y(clampf(pt.x / WORLD_W + 0.5, 0.0, 1.0), clampf(pt.z / WORLD_H + 0.5, 0.0, 1.0)))
+			raw_pts.append(pt)
+	if raw_pts.size() < 2:
+		return
+	# Chaikin corner-smoothing pass for organic sweeping trail curvature
+	var smooth_pts: Array[Vector3] = [raw_pts[0]]
+	for i: int in range(raw_pts.size() - 1):
+		var a: Vector3 = raw_pts[i]
+		var b: Vector3 = raw_pts[i + 1]
+		var q: Vector3 = a.lerp(b, 0.25)
+		var r: Vector3 = a.lerp(b, 0.75)
+		q.y = maxf(0.24, _sample_surface_y(clampf(q.x / WORLD_W + 0.5, 0.0, 1.0), clampf(q.z / WORLD_H + 0.5, 0.0, 1.0))) + 0.07
+		r.y = maxf(0.24, _sample_surface_y(clampf(r.x / WORLD_W + 0.5, 0.0, 1.0), clampf(r.z / WORLD_H + 0.5, 0.0, 1.0))) + 0.07
+		smooth_pts.append(q)
+		smooth_pts.append(r)
+	smooth_pts.append(raw_pts[raw_pts.size() - 1] + Vector3(0.0, 0.07, 0.0))
+
+	var w: float = 0.056
+	_march_line_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in range(smooth_pts.size() - 1):
+		var p0: Vector3 = smooth_pts[i]
+		var p1: Vector3 = smooth_pts[i + 1]
+		var fwd: Vector3 = p1 - p0
+		fwd.y = 0.0
+		if fwd.length_squared() < 0.0001:
+			continue
+		var side: Vector3 = Vector3(-fwd.z, 0.0, fwd.x).normalized() * w
+		_march_line_mesh.surface_add_vertex(p0 - side)
+		_march_line_mesh.surface_add_vertex(p1 + side)
+		_march_line_mesh.surface_add_vertex(p0 + side)
+		_march_line_mesh.surface_add_vertex(p0 - side)
+		_march_line_mesh.surface_add_vertex(p1 - side)
+		_march_line_mesh.surface_add_vertex(p1 + side)
 	_march_line_mesh.surface_end()
 
 var _inspector_occluder_rect: Rect2 = Rect2()
+var _party_badges: Dictionary = {}
 
 func set_inspector_occluder_rect(r: Rect2) -> void:
 	_inspector_occluder_rect = r
+
+func _ensure_party_badge(key: String, border_col: Color) -> PanelContainer:
+	if _party_badges.has(key):
+		return _party_badges[key] as PanelContainer
+	var pill := PanelContainer.new()
+	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.07, 0.055, 0.045, 0.88)
+	sb.border_color = border_col
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(3)
+	sb.content_margin_left = 6
+	sb.content_margin_right = 6
+	sb.content_margin_top = 1
+	sb.content_margin_bottom = 1
+	pill.add_theme_stylebox_override("panel", sb)
+	var lbl := Label.new()
+	lbl.name = "CountLbl"
+	UITokens.style_mono_label(lbl, 11, UITokens.IVORY)
+	pill.add_child(lbl)
+	labels_layer.add_child(pill)
+	_party_badges[key] = pill
+	return pill
+
+func _update_party_badges(vp: Vector2) -> void:
+	if labels_layer == null or camera == null:
+		return
+	var used: Dictionary = {}
+	if not title_orbit_mode and army_node != null and army_node.visible and not camera.is_position_behind(army_node.position):
+		var b_pl: PanelContainer = _ensure_party_badge("__player__", UITokens.BRASS_BRIGHT)
+		(b_pl.get_node("CountLbl") as Label).text = "%d" % CampaignState.black_banner_active
+		var sp_p: Vector2 = camera.unproject_position(army_node.position + Vector3(0.0, 1.15, 0.0))
+		var r_p := Rect2(sp_p.x - b_pl.size.x * 0.5, sp_p.y - b_pl.size.y - 4.0, b_pl.size.x, b_pl.size.y)
+		var vis_p: bool = (r_p.position.x > 8.0 and r_p.position.y > 72.0 and r_p.end.x < vp.x - 8.0 and r_p.end.y < vp.y - 68.0)
+		if _inspector_occluder_rect.size.x > 10.0 and _inspector_occluder_rect.grow(6.0).intersects(r_p):
+			vis_p = false
+		b_pl.position = r_p.position
+		b_pl.visible = vis_p
+		used["__player__"] = true
+
+	if not title_orbit_mode and cam_dist < 42.0 and CampaignState.party_manager != null:
+		for p: Dictionary in CampaignState.party_manager.parties:
+			var pid: String = str(p.get("id", ""))
+			if not _world_party_nodes.has(pid):
+				continue
+			var pn: Node3D = _world_party_nodes[pid] as Node3D
+			if pn == null or not pn.visible or camera.is_position_behind(pn.position):
+				continue
+			if pn.position.distance_to(camera.global_position) > 34.0:
+				continue
+			var b_col: Color = Color(0.84, 0.24, 0.22, 0.92) if bool(p.get("hostile", false)) else Color(0.62, 0.52, 0.34, 0.80)
+			var badge: PanelContainer = _ensure_party_badge(pid, b_col)
+			(badge.get_node("CountLbl") as Label).text = "%d" % int(p.get("strength", 24))
+			var sp_ai: Vector2 = camera.unproject_position(pn.position + Vector3(0.0, 0.95, 0.0))
+			var r_ai := Rect2(sp_ai.x - badge.size.x * 0.5, sp_ai.y - badge.size.y - 4.0, badge.size.x, badge.size.y)
+			var vis_ai: bool = (r_ai.position.x > 8.0 and r_ai.position.y > 72.0 and r_ai.end.x < vp.x - 8.0 and r_ai.end.y < vp.y - 68.0)
+			if _inspector_occluder_rect.size.x > 10.0 and _inspector_occluder_rect.grow(6.0).intersects(r_ai):
+				vis_ai = false
+			badge.position = r_ai.position
+			badge.visible = vis_ai
+			used[pid] = true
+
+	for k: Variant in _party_badges.keys():
+		if not used.has(k):
+			var old_b: PanelContainer = _party_badges[k] as PanelContainer
+			if is_instance_valid(old_b):
+				old_b.visible = false
 
 func _update_screen_labels() -> void:
 	if labels_layer == null:
 		return
 	var placed: Array[Rect2] = []
 	var vp := get_viewport().get_visible_rect().size
+	_update_party_badges(vp)
 	for sid in _settlement_labels.keys():
 		var rec: Dictionary = _settlement_labels[sid]
 		var pill: PanelContainer = rec["panel"]

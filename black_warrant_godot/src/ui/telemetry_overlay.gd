@@ -7,8 +7,9 @@ var _timer: float = 0.0
 
 func _ready() -> void:
 	visible = false
+	z_index = 90
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Slim top-center telemetry pill safely below top resource/battle bars — NEVER overlaps Inspector [X], Close (Esc), FIELD DISPATCH, or quick-jump dock!
+	# Slim top-center telemetry pill safely below CampaignHUD (68px) & KeepHUD (74px) and ABOVE NotificationToast (110..148) — ZERO overlap!
 	set_anchors_preset(Control.PRESET_TOP_WIDE)
 	anchor_left = 0.5
 	anchor_right = 0.5
@@ -16,8 +17,8 @@ func _ready() -> void:
 	anchor_bottom = 0.0
 	offset_left = -255
 	offset_right = 255
-	offset_top = 92
-	offset_bottom = 122
+	offset_top = 78
+	offset_bottom = 104
 
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.05, 0.045, 0.04, 0.86)

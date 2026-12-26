@@ -9,6 +9,7 @@ var _duration: float = 3.5
 
 func _ready() -> void:
 	visible = false
+	z_index = 95
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_TOP_WIDE)
 	anchor_left = 0.5
@@ -17,8 +18,8 @@ func _ready() -> void:
 	anchor_bottom = 0.0
 	offset_left = -330
 	offset_right = 330
-	offset_top = 76
-	offset_bottom = 114
+	offset_top = 110
+	offset_bottom = 148
 	add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 
 	var hb := HBoxContainer.new()

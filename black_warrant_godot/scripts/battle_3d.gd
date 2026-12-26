@@ -968,8 +968,8 @@ func start_battle(enemy_name: String) -> void:
 
 	# 2. Black Banner Vanguard Halberdiers & Shieldwall aligned cleanly with the widened south stair corridor (zero stair-cheek wedging!)
 	var banner_positions: Array[Vector3] = [
-		Vector3(-1.8, 0, 9.8), Vector3(1.8, 0, 9.8), Vector3(-1.2, 0, 11.4), Vector3(1.2, 0, 11.4),
-		Vector3(-2.4, 0, 12.6), Vector3(0.0, 0, 12.4), Vector3(2.4, 0, 12.6)
+		Vector3(-1.5, 0, 9.4), Vector3(1.5, 0, 9.4), Vector3(-1.0, 0, 10.6), Vector3(1.0, 0, 10.6),
+		Vector3(-1.7, 0, 11.8), Vector3(0.0, 0, 11.6), Vector3(1.7, 0, 11.8)
 	]
 	for i: int in range(banner_positions.size()):
 		var d := UnitData.new()
@@ -980,7 +980,7 @@ func start_battle(enemy_name: String) -> void:
 		d.primary_weapon_id = "wpn_black_banner_halberd" if (i % 2 == 0) else "wpn_garamov_longsword"
 		d.offhand_weapon_id = "wpn_war_standard" if (i == 0) else "wpn_kite_shield"
 		d.armor_class = UnitData.ArmorClass.SHIELDWALL
-		d.max_hp = 125.0
+		d.max_hp = 96.0
 		var u: RiggedSoldier = _spawn_soldier(d, banner_positions[i], idx)
 		if u.rig != null:
 			u.rig.apply_armor_palette(Color(0.21, 0.23, 0.27), 0.74, 0.36)
@@ -1020,8 +1020,8 @@ func start_battle(enemy_name: String) -> void:
 		ed.primary_weapon_id = "wpn_heavy_crossbow" if (j >= 8) else ("wpn_black_banner_halberd" if (j % 2 == 0) else "wpn_garamov_longsword")
 		ed.offhand_weapon_id = "" if (j >= 8) else "wpn_kite_shield"
 		ed.armor_class = UnitData.ArmorClass.MAIL
-		ed.max_hp = 105.0
-		ed.move_speed = 3.6
+		ed.max_hp = 118.0
+		ed.move_speed = 3.9
 		var s: RiggedSoldier = _spawn_soldier(ed, enemy_positions[j], idx)
 		s.rotation_degrees.y = 180.0
 		if s.rig != null:
@@ -1115,7 +1115,7 @@ func _build_bridge_collision_and_navmesh(bridge_node: Node3D) -> void:
 		var slab_len: float = sqrt(seg_len * seg_len + (y1 - y0) * (y1 - y0)) + 0.18
 		var scol := CollisionShape3D.new()
 		var sbox := BoxShape3D.new()
-		sbox.size = Vector3(_bridge_half_width * 2.10, 0.35, slab_len)
+		sbox.size = Vector3(maxf(3.8, _bridge_half_width * 2.15), 0.35, slab_len)
 		scol.shape = sbox
 		scol.position = Vector3(0.0, y_mid - 0.175, z_mid)
 		scol.rotation.x = -slope_rad
@@ -1188,13 +1188,13 @@ func _build_bridge_collision_and_navmesh(bridge_node: Node3D) -> void:
 	add_child(_nav_region)
 
 func count_stranded_south_infantry() -> int:
-	## Smoke-test helper: returns count of living friendly melee infantry still stuck south of bridge entry (z > 8.6).
+	## Smoke-test helper: returns count of living friendly melee infantry still south of bridge crest (z > 1.5) after F3 Charge.
 	var stranded: int = 0
 	for s: RiggedSoldier in soldiers:
 		if not is_instance_valid(s) or s.is_dead or s.unit_data == null:
 			continue
 		if s.unit_data.friendly and s.unit_data.primary_weapon_id != "wpn_heavy_crossbow":
-			if s.global_position.z > _bridge_z_max:
+			if s.global_position.z > 1.5:
 				stranded += 1
 	return stranded
 

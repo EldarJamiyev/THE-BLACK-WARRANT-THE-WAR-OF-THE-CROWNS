@@ -215,19 +215,19 @@ func _compute_separation(all_units: Array[RiggedSoldier]) -> Vector3:
 	return sep
 
 func _resolve_waypoint(target_pos: Vector3) -> Vector3:
-	# Clean 2-abreast funnel onto the widened Greybridge stairs & arch (zero parapet wedging!)
+	# Clean widened bridge stair funnel: strictly forward centerline through south/north stairs (zero stair-lip deadlock!)
 	var my_z: float = global_position.z
 	var tgt_z: float = target_pos.z
-	var lane_x: float = clampf(float((unit_index % 4) - 1.5) * 0.78, -1.65, 1.65)
-	if my_z > 8.0 and tgt_z < 6.0:
-		if absf(global_position.x) > 1.85:
-			return Vector3(lane_x, global_position.y, 9.4)
-		return Vector3(lane_x, global_position.y, 0.0)
-	if my_z < -8.0 and tgt_z > -6.0:
-		if absf(global_position.x) > 1.85:
-			return Vector3(lane_x, global_position.y, -9.4)
-		return Vector3(lane_x, global_position.y, 0.0)
-	if absf(my_z) <= 8.2 and ((my_z > 0.0 and tgt_z < -2.0) or (my_z < 0.0 and tgt_z > 2.0)):
+	var lane_x: float = clampf(float((unit_index % 4) - 1.5) * 0.72, -1.55, 1.55)
+	if my_z > 5.5 and tgt_z < 4.5:
+		if absf(global_position.x) > 1.95 and my_z > 8.2:
+			return Vector3(lane_x, global_position.y, 8.8)
+		return Vector3(lane_x, global_position.y, -1.2)
+	if my_z < -5.5 and tgt_z > -4.5:
+		if absf(global_position.x) > 1.95 and my_z < -8.2:
+			return Vector3(lane_x, global_position.y, -8.8)
+		return Vector3(lane_x, global_position.y, 1.2)
+	if absf(my_z) <= 8.2 and ((my_z > 0.0 and tgt_z < -1.5) or (my_z < 0.0 and tgt_z > 1.5)):
 		return Vector3(lane_x, global_position.y, clampf(tgt_z, -7.0, 7.0))
 	if nav_agent != null and nav_agent.is_inside_tree():
 		if _nav_repath_timer <= 0.0:
@@ -323,10 +323,13 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 		var to_wp: Vector3 = wp - global_position
 		to_wp.y = 0.0
 		var dir: Vector3 = to_wp.normalized() if to_wp.length_squared() > 0.01 else dir_enemy
-		var on_bridge_or_stairs: bool = absf(global_position.z) <= RIVER_HALF_Z + 3.2
+		var on_bridge_or_stairs: bool = absf(global_position.z) <= RIVER_HALF_Z + 4.4
+		if nav_agent != null:
+			nav_agent.avoidance_enabled = not on_bridge_or_stairs
 		var flank: Vector3 = Vector3.ZERO if on_bridge_or_stairs else (Vector3(-dir.z, 0.0, dir.x) * (_flank_sign * 0.16 if dist > 5.0 else 0.0))
-		var sep_weight: float = 0.32 if on_bridge_or_stairs else 0.60
-		var steer: Vector3 = (dir + flank + sep * sep_weight + stuck_nudge)
+		# Inside bridge stair corridor, NEVER allow separation to push rear soldiers backward down the stairs!
+		var sep_eff: Vector3 = Vector3(sep.x * 0.22, 0.0, 0.0) if on_bridge_or_stairs else (sep * 0.60)
+		var steer: Vector3 = (dir + flank + sep_eff + stuck_nudge)
 		steer.y = 0.0
 		var move_dir: Vector3 = steer.normalized() if steer.length_squared() > 0.001 else dir
 
@@ -371,7 +374,7 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 				var w: WeaponData = rig.equipped_right if rig != null else null
 				var base_dmg: float = (w.base_damage if w != null else 22.0) * MELEE_DPS_SCALE
 				var dmg_type: WeaponData.DamageType = w.damage_type if w != null else WeaponData.DamageType.PHYSICAL
-				_attack_cd = (w.attack_cooldown if w != null else 1.0) * (1.15 if unit_data.friendly else 1.45)
+				_attack_cd = (w.attack_cooldown if w != null else 1.0) * (1.15 if unit_data.friendly else 1.16)
 				if rig != null:
 					rig.play_anim(WeaponSocketRig.ANIM_ATTACK, true)
 					rig.apply_spring_recoil(Vector3(0.0, 0.0, 0.08))

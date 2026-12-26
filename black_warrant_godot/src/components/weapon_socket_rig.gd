@@ -404,18 +404,18 @@ func _apply_natural_stance(t: float) -> void:
 		skeleton.set_bone_pose_rotation(ch_idx, ch_rest_q * Quaternion.from_euler(Vector3(breath, 0.0, 0.0)))
 	match stance_mode:
 		&"keep_relaxed":
-			# Relaxed Great Hall stance: arms hung naturally close to sides (zero wide A-pose flare!)
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.09, -0.99, -0.06))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.06, -0.97, -0.18))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.09, -0.99, -0.06))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.06, -0.97, -0.18))
+			# Relaxed Great Hall stance: arms hung naturally beside hips (zero outward A-pose flare!)
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.04, -0.996, -0.05))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.03, -0.985, -0.15))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.04, -0.996, -0.05))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.03, -0.985, -0.15))
 		&"keep_walk_arms":
-			# Natural arms-down stride swing synchronized with Walk/Run BlendSpace1D (eliminates stiff flared jazz-hands!)
-			var swing: float = sin(t * 7.2) * 0.24
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.08, -0.96, -0.08 + swing))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.06, -0.90, -0.24 + swing * 0.85))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.08, -0.96, -0.08 - swing))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.06, -0.90, -0.24 - swing * 0.85))
+			# Natural arms-down stride swing pulled 25-deg inward beside hips (eliminates flared walk arms!)
+			var swing: float = sin(t * 7.2) * 0.22
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.03, -0.975, -0.06 + swing))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.02, -0.94, -0.20 + swing * 0.80))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.03, -0.975, -0.06 - swing))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.02, -0.94, -0.20 - swing * 0.80))
 		&"sovereign_ready":
 			# Dignified regal standing stance: sword held low-ready outward, shield braced vertically along outer left forearm
 			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.94, -0.22))
