@@ -31,6 +31,12 @@ var _style_row_normal: StyleBoxFlat = null
 var _style_row_selected: StyleBoxFlat = null
 var _highlighted_cid: String = ""
 var _topic_buttons: Array[Button] = []
+var _topic_bar: HBoxContainer = null
+var _input_bar: HBoxContainer = null
+var _btn_favor: Button = null
+var _parley_exchange_count: int = 0
+var _last_parley_msec: int = -1
+var _last_parley_sig: String = ""
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -229,9 +235,9 @@ func _build_columns() -> void:
 	tv_r.add_child(_lbl_loyalty)
 
 	# 1-Click Canonical Quick-Parley Topic Chips with Explicit Topic Keys + Sovereign Audience Actions
-	var topic_hb := HBoxContainer.new()
-	topic_hb.add_theme_constant_override("separation", 6)
-	rv.add_child(topic_hb)
+	_topic_bar = HBoxContainer.new()
+	_topic_bar.add_theme_constant_override("separation", 6)
+	rv.add_child(_topic_bar)
 	for topic: Array in [
 		["Winter Grain", "Report our winter grain reserves and convoy security.", "winter_grain"],
 		["High Throne", "Where stand the Seven Electors of Valedorn?", "high_throne"],
@@ -240,6 +246,7 @@ func _build_columns() -> void:
 	]:
 		var tb := Button.new()
 		tb.text = str(topic[0])
+		tb.focus_mode = Control.FOCUS_NONE
 		tb.add_theme_font_size_override("font_size", 12)
 		tb.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
 		tb.add_theme_color_override("font_color", UITokens.INK_DARK)
@@ -248,32 +255,34 @@ func _build_columns() -> void:
 		tb.pressed.connect(func() -> void:
 			_send_parley_line(q_line, t_key)
 		)
-		topic_hb.add_child(tb)
+		_topic_bar.add_child(tb)
 		_topic_buttons.append(tb)
 
-	var b_favor := Button.new()
-	b_favor.text = "Royal Favor (-250 SM)"
-	b_favor.add_theme_font_size_override("font_size", 12)
-	b_favor.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
-	b_favor.pressed.connect(_grant_royal_favor)
-	topic_hb.add_child(b_favor)
+	_btn_favor = Button.new()
+	_btn_favor.text = "Royal Favor (-250 SM)"
+	_btn_favor.focus_mode = Control.FOCUS_NONE
+	_btn_favor.add_theme_font_size_override("font_size", 12)
+	_btn_favor.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+	_btn_favor.pressed.connect(_grant_royal_favor)
+	_topic_bar.add_child(_btn_favor)
 
-	var inp_hb := HBoxContainer.new()
-	inp_hb.add_theme_constant_override("separation", 8)
-	rv.add_child(inp_hb)
+	_input_bar = HBoxContainer.new()
+	_input_bar.add_theme_constant_override("separation", 8)
+	rv.add_child(_input_bar)
 
 	_parley_input = LineEdit.new()
 	_parley_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_parley_input.placeholder_text = "Speak as Grand Duke Eldar Garamov..."
 	_parley_input.text_submitted.connect(func(_t: String) -> void: _send_parley())
-	inp_hb.add_child(_parley_input)
+	_input_bar.add_child(_parley_input)
 
 	var b_say := Button.new()
 	b_say.text = "Speak"
+	b_say.focus_mode = Control.FOCUS_NONE
 	b_say.custom_minimum_size = Vector2(96, 40)
 	b_say.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
 	b_say.pressed.connect(_send_parley)
-	inp_hb.add_child(b_say)
+	_input_bar.add_child(b_say)
 
 func _select_filter(fid: String) -> void:
 	_active_filter = fid
@@ -393,8 +402,21 @@ func select_character(ch: Dictionary) -> void:
 		_lbl_traits.text = " · ".join(specialisms) if not specialisms.is_empty() else str(ch.get("title", ch.get("role", "Recorded office")))
 		_lbl_loyalty.text = "Campaign trust: %d/100 · Current seat: %s · Office: %s" % [trust_val, loc_name, str(ch.get("title", "Recorded office"))]
 
+	var is_self: bool = (cid == "eldar_garamov")
+	if _topic_bar != null:
+		_topic_bar.visible = not is_self
+	if _input_bar != null:
+		_input_bar.visible = not is_self
+	_parley_exchange_count = 0
 	var intro: String = CampaignState.generate_offline_parley_reply(ch, "")
-	_parley_log.text = "Audience Opened — %s\n\n%s" % [cname, intro]
+	if is_self:
+		_parley_log.text = "Sovereign Command Ledger — Grand Duke Eldar Garamov\n\n%s\n\n• Active Central Cadre: %d / %d Sworn Black Banner\n• Frontier Readiness: %d%% across 31 Watch Stations (565 km)\n• High Throne Electors Pledged: %d / %d (4 Required by Law)\n• Treasury & Winter Stores: %s SM · %s t Grain\n• Select any councilor, Elector, or envoy in the roster to hold Candlelit Parley." % [
+			intro, CampaignState.black_banner_active, CampaignState.black_banner_sworn,
+			CampaignState.watch_station_readiness, CampaignState.electors_pledged, CampaignState.electors_total,
+			UITokens.format_int(CampaignState.treasury_sm), UITokens.format_int(CampaignState.winter_grain_t)
+		]
+	else:
+		_parley_log.text = "Audience Opened — %s\n\n%s" % [cname, intro]
 
 func _grant_royal_favor() -> void:
 	if _active_char.is_empty():
@@ -443,6 +465,13 @@ func get_selected_character_name() -> String:
 func get_topic_chip_count() -> int:
 	return _topic_buttons.size()
 
+func get_parley_exchange_count() -> int:
+	return _parley_exchange_count
+
+func trigger_topic_chip(idx: int) -> void:
+	if idx >= 0 and idx < _topic_buttons.size() and is_instance_valid(_topic_buttons[idx]):
+		_topic_buttons[idx].emit_signal("pressed")
+
 func _scroll_parley_to_bottom() -> void:
 	if _parley_log == null:
 		return
@@ -461,6 +490,14 @@ func _send_parley() -> void:
 func _send_parley_line(txt: String, topic_key: String) -> void:
 	if txt.is_empty() or _active_char.is_empty():
 		return
+	# Strict duplicate-event guard: prevents any single click/focus bounce from double-posting!
+	var now_ms: int = Time.get_ticks_msec()
+	var sig: String = "%s|%s|%s" % [str(_active_char.get("id", "")), topic_key, txt]
+	if sig == _last_parley_sig and (now_ms - _last_parley_msec) < 120:
+		return
+	_last_parley_sig = sig
+	_last_parley_msec = now_ms
+	_parley_exchange_count += 1
 	var reply: String = CampaignState.generate_offline_parley_reply(_active_char, txt, topic_key)
 	_parley_log.text += "\n\nEldar Garamov: \"%s\"\n%s" % [txt, reply]
 	call_deferred("_scroll_parley_to_bottom")

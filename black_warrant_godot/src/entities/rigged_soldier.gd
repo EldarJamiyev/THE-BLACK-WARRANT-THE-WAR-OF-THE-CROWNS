@@ -168,8 +168,8 @@ func _init_surface_aligned_death() -> void:
 	if right_v.length_squared() < 0.01:
 		right_v = Vector3.RIGHT
 	var surf_up: Vector3 = right_v.cross(slope_vec).normalized()
-	# Lay character back cleanly flush onto the sloped surface normal (head along slope_vec, chest facing surf_up)
-	_death_target_basis = Basis(right_v, slope_vec, -surf_up).orthonormalized()
+	# Ensure strictly right-handed (det == +1.0) orthonormal Basis so Quaternion slerp NEVER logs a warning!
+	_death_target_basis = Basis(-right_v, slope_vec, -surf_up).orthonormalized()
 	_death_target_y = minf(y_feet, (y_feet + y_head) * 0.5) + 0.11
 
 func get_corpse_float_error() -> float:
@@ -249,7 +249,9 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 		if _death_collapse_t < 1.0:
 			_death_collapse_t = minf(1.0, _death_collapse_t + delta * 2.6)
 			var ease_t: float = 1.0 - pow(1.0 - _death_collapse_t, 2.0)
-			basis = _death_start_basis.slerp(_death_target_basis, ease_t)
+			var q0: Quaternion = _death_start_basis.get_rotation_quaternion()
+			var q1: Quaternion = _death_target_basis.get_rotation_quaternion()
+			basis = Basis(q0.slerp(q1, ease_t))
 			global_position.y = lerpf(global_position.y, _death_target_y, ease_t)
 		return
 
@@ -289,31 +291,32 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 			elif order == "charge":
 				move_mult = 1.32
 			elif order == "shieldwall" and not is_ranged:
-				# Disciplined 2-rank Shieldwall holding southern bridge crest without freezing rear ranks!
-				var slot_col: int = unit_index % 3
-				var slot_row: int = mini(1, int(unit_index / 3))
-				var slot_x: float = float(slot_col - 1) * 1.15
-				var slot_z: float = 1.8 + float(slot_row) * 1.35
+				# Unique non-overlapping 2-rank Shieldwall slots across the southern bridge crest (zero stalling rear ranks!)
+				var local_i: int = maxi(0, unit_index)
+				var slot_col: int = local_i % 4
+				var slot_row: int = mini(1, int(local_i / 4))
+				var slot_x: float = lerpf(-1.60, 1.60, float(slot_col) / 3.0)
+				var slot_z: float = 1.85 + float(slot_row) * 1.45
 				var slot_pos := Vector3(slot_x, global_position.y, slot_z)
-				if global_position.distance_to(slot_pos) > 1.10 and dist > 5.2:
+				if global_position.distance_to(slot_pos) > 0.95 and dist > 4.4:
 					desired_target = slot_pos
-					move_mult = 0.96
-				elif dist > 5.2 and _target_unit.global_position.z < -4.5:
-					# Hold crest shieldwall line while hostiles are still far on north bank
+					move_mult = 1.05
+				elif dist > 4.4 and _target_unit.global_position.z < -4.2:
+					# Hold disciplined 2-rank crest shieldwall until hostiles enter the stone arch
 					var face_b: Basis = Basis.looking_at(dir_enemy, Vector3.UP)
 					basis = basis.slerp(face_b, 1.0 - exp(-10.0 * delta))
 					if rig != null:
 						rig.play_anim(WeaponSocketRig.ANIM_BLOCK)
 					return
 				else:
-					move_mult = 0.90
-		# Stuck-unit watchdog: if moving soldier stalls > 1.1s, nudge cleanly toward bridge centerline (x = 0)
+					move_mult = 0.95
+		# Responsive stuck-unit watchdog (0.65s): eliminates north/south rear units freezing during bridge fights!
 		_stuck_timer += delta
 		var stuck_nudge: Vector3 = Vector3.ZERO
-		if _stuck_timer >= 1.1:
-			if global_position.distance_to(_last_check_pos) < 0.22:
+		if _stuck_timer >= 0.65:
+			if global_position.distance_to(_last_check_pos) < 0.20:
 				_nav_repath_timer = 0.0
-				stuck_nudge = Vector3(-signf(global_position.x) * 0.75, 0.0, -signf(global_position.z) * 0.65)
+				stuck_nudge = Vector3(-signf(global_position.x) * 0.95, 0.0, -signf(global_position.z) * 0.85)
 			_last_check_pos = global_position
 			_stuck_timer = 0.0
 		var wp: Vector3 = _resolve_waypoint(desired_target)

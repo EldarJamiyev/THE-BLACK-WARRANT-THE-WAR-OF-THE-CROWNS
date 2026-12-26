@@ -23,23 +23,23 @@ func initialize_default_parties(settlements_by_id: Dictionary, routes: Array) ->
 	# Canonical seed routes spanning Garamov Domain, Valedorn, Garam, Veyrmark, Goldmere, Lumenhold, Ashen Empire & Steppe
 	var seeds: Array[Array] = [
 		["patrol_blackthorne_north", "Black Banner North Patrol", "patrol", "garamov_domain", false, 48, ["blackthorne_keep", "frostgate", "greybridge"], 0.25],
-		["patrol_widows_notch", "Black Banner Gorge Wardens", "patrol", "garamov_domain", false, 42, ["blackthorne_keep", "widows_notch", "greybridge"], 0.62],
-		["patrol_frostgate_escort", "Frostgate Watch Outriders", "patrol", "garamov_domain", false, 36, ["frostgate", "rimegard", "blackthorne_keep"], 0.40],
+		["patrol_widows_notch", "Black Banner Gorge Wardens", "patrol", "garamov_domain", false, 42, ["frostgate", "greybridge", "goldmere"], 0.62],
+		["patrol_frostgate_escort", "Frostgate Watch Outriders", "patrol", "garamov_domain", false, 36, ["frostgate", "rimegard", "direwatch_city"], 0.40],
 		["caravan_goldmere_grain", "Goldmere Winter Grain Convoy", "caravan", "goldmere", false, 24, ["goldmere", "greybridge", "frostgate"], 0.30],
-		["caravan_valedorn_salt", "Valedorn Imperial Salt Train", "caravan", "valedorn", false, 28, ["valedorn", "lumenhold", "tiravel"], 0.55],
+		["caravan_valedorn_salt", "Valedorn Imperial Salt Train", "caravan", "valedorn", false, 28, ["valedorn_city", "lumenhold", "tiravel"], 0.55],
 		["caravan_rimegard_furs", "Rimegard Timber & Fur Sleighs", "caravan", "garam", false, 22, ["rimegard", "wolfhaven", "direwatch_city"], 0.20],
-		["caravan_ashen_iron", "Aurevannis Iron Freight", "caravan", "ashen", false, 34, ["aurevannis", "thornhall", "valedorn"], 0.70],
-		["caravan_steppe_silk", "Altai Bazar Steppe Caravan", "caravan", "khagan", false, 26, ["kara_kuduk", "ordo_tengir", "tiravel"], 0.45],
-		["retinue_isolde", "Queen Isolde's Royal Escort", "retinue", "valedorn", false, 95, ["valedorn", "goldmere", "lumenhold"], 0.18],
+		["caravan_ashen_iron", "Aurevannis Iron Freight", "caravan", "ashen", false, 34, ["aurevannis", "thornhall", "valedorn_city"], 0.70],
+		["caravan_steppe_silk", "Altai Bazar Steppe Caravan", "caravan", "khagan", false, 26, ["kara_kuduk", "altai_bazar", "ordo_tengir"], 0.45],
+		["retinue_isolde", "Queen Isolde's Royal Escort", "retinue", "valedorn", false, 95, ["valedorn_city", "goldmere", "lumenhold"], 0.18],
 		["retinue_rovan", "King Rovan III Winter Column", "retinue", "garam", false, 110, ["rimegard", "frostspire_bastion", "direwatch_city"], 0.52],
-		["retinue_solon", "Arch-Prelate Solon's Legation", "retinue", "lumenhold", false, 64, ["lumenhold", "valedorn", "thornhall"], 0.78],
-		["messenger_elector_west", "High Throne Sealed Courier", "messenger", "valedorn", false, 12, ["valedorn", "greybridge", "blackthorne_keep"], 0.35],
-		["messenger_ashen_south", "Ashen Diplomatic Dispatch", "messenger", "ashen", false, 14, ["aurevannis", "lumenhold", "valedorn"], 0.60],
-		["raider_northern_pass", "Northern Border Raiders", "raider", "hostile", true, 54, ["greybridge", "frostgate", "widows_notch"], 0.42],
+		["retinue_solon", "Arch-Prelate Solon's Legation", "retinue", "lumenhold", false, 64, ["lumenhold", "valedorn_city", "thornhall"], 0.78],
+		["messenger_elector_west", "High Throne Sealed Courier", "messenger", "valedorn", false, 12, ["valedorn_city", "greybridge", "frostgate"], 0.35],
+		["messenger_ashen_south", "Ashen Diplomatic Dispatch", "messenger", "ashen", false, 14, ["aurevannis", "lumenhold", "valedorn_city"], 0.60],
+		["raider_northern_pass", "Northern Border Raiders", "raider", "hostile", true, 54, ["greybridge", "frostgate", "thornwell"], 0.42],
 		["raider_ashen_vanguard", "Ashen Marches Skirmishers", "raider", "ashen", true, 76, ["aurevannis", "thornhall", "greybridge"], 0.28],
 		["raider_frostspire_wolves", "Frost-Spire Freebooters", "raider", "hostile", true, 48, ["frostspire_bastion", "wolfhaven", "greybridge"], 0.68],
-		["raider_steppe_outriders", "Steppe Border Outriders", "raider", "khagan", true, 62, ["kara_kuduk", "tiravel", "thornhall"], 0.50],
-		["raider_river_reavers", "Greywater River Reavers", "raider", "hostile", true, 44, ["widows_notch", "greybridge", "goldmere"], 0.80]
+		["raider_steppe_outriders", "Steppe Border Outriders", "raider", "khagan", true, 62, ["kara_kuduk", "altai_bazar", "thornhall"], 0.50],
+		["raider_river_reavers", "Greywater River Reavers", "raider", "hostile", true, 44, ["greybridge", "goldmere", "frostgate"], 0.80]
 	]
 
 	# Build fallback adjacency list from Vault.routes so every party always resolves valid existing settlement IDs

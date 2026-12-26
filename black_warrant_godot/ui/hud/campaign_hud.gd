@@ -203,9 +203,33 @@ func _build_left_rail() -> void:
 		nav_buttons[tab_id] = btn
 
 var _bookmark_strip: PanelContainer = null
+var _tooltip_controls: Array[Control] = []
+
+func _bind_non_sticky_tooltip(ctrl: Control, tip: String) -> void:
+	ctrl.set_meta(&"stored_tip", tip)
+	ctrl.tooltip_text = ""
+	if not _tooltip_controls.has(ctrl):
+		_tooltip_controls.append(ctrl)
+	if not ctrl.mouse_entered.is_connected(_on_ctrl_tip_enter):
+		ctrl.mouse_entered.connect(_on_ctrl_tip_enter.bind(ctrl))
+	if not ctrl.mouse_exited.is_connected(_on_ctrl_tip_exit):
+		ctrl.mouse_exited.connect(_on_ctrl_tip_exit.bind(ctrl))
+	if ctrl is BaseButton:
+		var bb: BaseButton = ctrl as BaseButton
+		if not bb.pressed.is_connected(_on_ctrl_tip_exit):
+			bb.pressed.connect(_on_ctrl_tip_exit.bind(ctrl))
+
+func _on_ctrl_tip_enter(ctrl: Control) -> void:
+	if is_instance_valid(ctrl) and ctrl.has_meta(&"stored_tip"):
+		ctrl.tooltip_text = str(ctrl.get_meta(&"stored_tip"))
+
+func _on_ctrl_tip_exit(ctrl: Control) -> void:
+	if is_instance_valid(ctrl):
+		ctrl.tooltip_text = ""
+		ctrl.release_focus()
 
 func _build_bookmark_strip() -> void:
-	# 42px Ergonomic Bottom-Left Sovereign Quick-Jump Bar (14px legible font + F1-F5 hotkey hints — Fix #79)
+	# 42px Ergonomic Bottom-Left Sovereign Quick-Jump Bar (14px legible font + exact Vault settlement IDs!)
 	var strip := PanelContainer.new()
 	_bookmark_strip = strip
 	strip.anchor_left = 0.0
@@ -223,15 +247,19 @@ func _build_bookmark_strip() -> void:
 	hb.add_theme_constant_override("separation", 6)
 	strip.add_child(hb)
 
-	for bm: Array in [["Blackthorne", "blackthorne_keep", "Home"], ["Frostgate", "frostgate", "North Pass"], ["Greybridge", "greybridge", "River Arch"], ["Valedorn", "valedorn", "High Throne"], ["Aurevannis", "aurevannis", "Ashen Capital"]]:
+	for bm: Array in [["Blackthorne", "blackthorne_keep", "Home"], ["Frostgate", "frostgate", "North Pass"], ["Greybridge", "greybridge", "River Arch"], ["Valedorn", "valedorn_city", "High Throne"], ["Aurevannis", "aurevannis", "Ashen Capital"]]:
 		var b := Button.new()
 		b.text = str(bm[0])
-		b.tooltip_text = "Center camera on %s (%s)" % [str(bm[0]), str(bm[2])]
+		b.focus_mode = Control.FOCUS_NONE
+		_bind_non_sticky_tooltip(b, "Center camera on %s (%s)" % [str(bm[0]), str(bm[2])])
 		b.custom_minimum_size = Vector2(106, 36)
 		b.add_theme_font_size_override("font_size", 14)
 		b.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
 		var sid: String = str(bm[1])
-		b.pressed.connect(func() -> void: bookmark_requested.emit(sid))
+		b.pressed.connect(func() -> void:
+			clear_all_rail_tooltips()
+			bookmark_requested.emit(sid)
+		)
 		hb.add_child(b)
 
 func get_quick_jump_rect() -> Rect2:
@@ -242,6 +270,13 @@ func clear_all_rail_tooltips() -> void:
 		var nb: NavRailButton = nav_buttons[k] as NavRailButton
 		if is_instance_valid(nb):
 			nb._clear_stuck_tooltip()
+	for ctrl: Control in _tooltip_controls:
+		if is_instance_valid(ctrl):
+			ctrl.tooltip_text = ""
+			ctrl.release_focus()
+	var vp: Viewport = get_viewport()
+	if vp != null:
+		vp.gui_release_focus()
 
 func _build_lens_dock() -> void:
 	var dock := PanelContainer.new()
@@ -270,11 +305,13 @@ func _build_lens_dock() -> void:
 		b.text = str(lens[0])
 		b.icon = UITokens.icon(str(lens[2]))
 		b.expand_icon = false
-		b.tooltip_text = str(lens[3])
+		b.focus_mode = Control.FOCUS_NONE
+		_bind_non_sticky_tooltip(b, str(lens[3]))
 		b.custom_minimum_size = Vector2(112, 36)
 		b.add_theme_font_size_override("font_size", 14)
 		var lid: String = str(lens[1])
 		b.pressed.connect(func() -> void:
+			clear_all_rail_tooltips()
 			set_active_lens(lid)
 			lens_selected.emit(lid)
 		)
@@ -290,17 +327,25 @@ func _build_lens_dock() -> void:
 	var b_home := Button.new()
 	b_home.icon = UITokens.icon("atlas")
 	b_home.expand_icon = true
+	b_home.focus_mode = Control.FOCUS_NONE
 	b_home.custom_minimum_size = Vector2(38, 32)
-	b_home.tooltip_text = "Center on Blackthorne Keep [Home]"
-	b_home.pressed.connect(func() -> void: focus_home_requested.emit())
+	_bind_non_sticky_tooltip(b_home, "Center on Blackthorne Keep [Home]")
+	b_home.pressed.connect(func() -> void:
+		clear_all_rail_tooltips()
+		focus_home_requested.emit()
+	)
 	hb.add_child(b_home)
 
 	var b_save := Button.new()
 	b_save.icon = UITokens.icon("save")
 	b_save.expand_icon = true
+	b_save.focus_mode = Control.FOCUS_NONE
 	b_save.custom_minimum_size = Vector2(38, 32)
-	b_save.tooltip_text = "Seal & Save Chronicle [F5]"
-	b_save.pressed.connect(func() -> void: save_requested.emit())
+	_bind_non_sticky_tooltip(b_save, "Seal & Save Chronicle [F5]")
+	b_save.pressed.connect(func() -> void:
+		clear_all_rail_tooltips()
+		save_requested.emit()
+	)
 	hb.add_child(b_save)
 
 func set_active_nav(tab_id: String) -> void:

@@ -15,6 +15,7 @@ var _bar_enemy: ProgressBar
 var _lbl_order_badge: Label
 var _lbl_vanguard_info: Label
 var _lbl_events: RichTextLabel
+var _dispatch_panel: PanelContainer = null
 var _minimap_canvas: Control
 var _minimap_units: Array[Dictionary] = []
 var _slowmo_vignette: ColorRect
@@ -189,6 +190,7 @@ func _draw_tactical_minimap() -> void:
 
 func _build_right_event_feed() -> void:
 	var panel := PanelContainer.new()
+	_dispatch_panel = panel
 	panel.anchor_left = 1.0
 	panel.anchor_right = 1.0
 	panel.offset_left = -312
@@ -322,6 +324,9 @@ func reset_hud_state() -> void:
 
 func get_dispatch_event_count() -> int:
 	return _event_lines.size()
+
+func get_field_dispatch_rect() -> Rect2:
+	return _dispatch_panel.get_global_rect() if _dispatch_panel != null else Rect2()
 
 func _on_unit_killed(uname: String, friendly: bool, _pos: Vector3) -> void:
 	if not visible:

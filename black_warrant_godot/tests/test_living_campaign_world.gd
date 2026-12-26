@@ -11,13 +11,22 @@ func test_continuous_mounted_travel_and_smart_pause_arrival() -> void:
 	CampaignState.active_march_path.clear()
 	var grain_start: int = CampaignState.winter_grain_t
 
+	# Verify paused clock (speed == 0) strictly freezes all AI parties (0.0 displacement)
+	CampaignState.speed = 0
+	var paused_p0: float = float(CampaignState.party_manager.parties[0].get("progress", 0.0)) if CampaignState.party_manager != null and not CampaignState.party_manager.parties.is_empty() else 0.0
+	CampaignState.step_living_world(0.5)
+	var paused_p1: float = float(CampaignState.party_manager.parties[0].get("progress", 0.0)) if CampaignState.party_manager != null and not CampaignState.party_manager.parties.is_empty() else 0.0
+	assert_eq(paused_p0, paused_p1, "Paused clock (speed == 0) must keep all AI parties strictly frozen")
+
 	CampaignState.command_march_to("greybridge")
 	assert_eq(CampaignState.speed, 1, "Marching from pause auto-engages 1x travel speed")
 	assert_false(CampaignState.march_target_id.is_empty(), "Active hop must be populated")
 
-	# Step continuous simulation until Eldar arrives at Greybridge
+	# Step continuous simulation until Eldar arrives at Greybridge (resuming if a Day-2 dispatch triggers Smart Pause)
 	var safety: int = 0
 	while not CampaignState.march_target_id.is_empty() and safety < 240:
+		if CampaignState.speed == 0:
+			CampaignState.speed = 1
 		CampaignState.step_living_world(0.25)
 		safety += 1
 

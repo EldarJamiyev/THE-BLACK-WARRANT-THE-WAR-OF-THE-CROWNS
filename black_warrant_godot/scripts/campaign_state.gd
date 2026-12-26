@@ -122,6 +122,8 @@ func _process(delta: float) -> void:
 
 func step_living_world(delta: float) -> void:
 	## Smooth frame-continuous campaign simulation: rides Mortuus smoothly along A* corridors, advances 18 AI parties & Epistemic rumors!
+	if speed <= 0 or delta <= 0.0:
+		return
 	var dt_hours: float = delta * float(maxi(1, speed)) * 1.45
 	if party_manager != null:
 		var new_rumors: Array[String] = party_manager.step_parties(dt_hours, is_winter, campaign_day, Vault.settlements_by_id)
@@ -138,7 +140,7 @@ func step_living_world(delta: float) -> void:
 	if not march_target_id.is_empty():
 		var spd_mult: float = compute_travel_speed_mult()
 		travel_gait = "Gallop" if (speed >= 3 and spd_mult >= 0.85) else ("Canter" if speed == 2 else ("Walk" if spd_mult < 0.72 else "Trot"))
-		march_progress = minf(1.0, march_progress + dt_hours * 0.14 * spd_mult)
+		march_progress = minf(1.0, march_progress + dt_hours * 0.16 * spd_mult)
 		party_fatigue = clampf(party_fatigue + dt_hours * 1.15, 0.0, 100.0)
 		if march_progress >= 1.0:
 			_complete_current_march_hop()
@@ -370,7 +372,9 @@ func get_route_preview(to_settlement_id: String) -> Dictionary:
 	}
 
 func command_march_to(settlement_id: String) -> void:
-	if settlement_id == player_location_id or not Vault.settlements_by_id.has(settlement_id):
+	if not Vault.settlements_by_id.has(settlement_id):
+		return
+	if settlement_id == player_location_id and march_target_id.is_empty():
 		return
 	var preview: Dictionary = get_route_preview(settlement_id)
 	var path: Array[String] = preview.get("path", []) as Array[String]
@@ -383,8 +387,8 @@ func command_march_to(settlement_id: String) -> void:
 		active_march_path.append(settlement_id)
 		march_target_id = settlement_id
 	march_progress = 0.02
-	if speed == 0:
-		speed = 1
+	if speed <= 0:
+		speed = 1 # Bannerlord Smart Pause: automatically unpause to 1x when march orders are issued!
 	var dest: Dictionary = Vault.settlements_by_id[settlement_id] as Dictionary
 	var hops: int = int(preview.get("hops", 1))
 	var dist_km: int = int(preview.get("distance_km", 40))
@@ -688,14 +692,22 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 		return "%s answers %s: \"Blackthorne Academy stands at Tier %d under Master Edran Thalen (%d cadets drilled), forging disciplined officers for our 565 km frontier.\"" % [
 			cname, tone_phrase, academy_training_level, strategy_engine.academy_cadets_trained
 		]
-	if q == "hello" or q.begins_with("hello ") or q.begins_with("hail") or q.begins_with("greetings") or q.contains("good morning") or q.contains("good morrow") or q == "hi":
+	var q_clean: String = q.replace("!", "").replace("?", "").replace(".", "").replace(",", "").strip_edges()
+	var is_greeting: bool = (
+		q_clean == "hi" or q_clean == "hii" or q_clean == "hiii" or q_clean == "hey" or q_clean == "heyy"
+		or q_clean == "hello" or q_clean == "hail" or q_clean == "greetings"
+		or q_clean.begins_with("hi ") or q_clean.begins_with("hey ") or q_clean.begins_with("hello ")
+		or q_clean.begins_with("hail ") or q_clean.begins_with("greetings ")
+		or q_clean.contains("good morning") or q_clean.contains("good morrow") or q_clean.contains("good evening")
+	)
+	if is_greeting:
 		return "%s bows %s: \"Dawn Watch upon you, Your Sovereign Highness. The hour stands at %02d:00 on Day %d of %s—speak your command for Blackthorne Keep and it shall be carried out.\"" % [
 			cname, tone_phrase, hour_of_day, campaign_day, season
 		]
 
-	var mind_line: String = str(beliefs[0]) if not beliefs.is_empty() else (str(facts[0]) if not facts.is_empty() else "Name your decree by seal and ledger, Your Sovereign Highness.")
-	return "%s considers your words (\"%s\") %s: \"%s Watch readiness stands at %d%% and our treasury holds %s SM.%s\"" % [
-		cname, player_line.strip_edges().substr(0, 60), tone_phrase, mind_line.strip_edges().trim_prefix("\"").trim_suffix("\""), watch_station_readiness, UITokens.format_int(treasury_sm), treaty_summary
+	# Distinct in-character clarification for unrecognized / garbled free-text input (never echoes generic grain bio!)
+	return "%s inclines their head %s over the parchment ledger: \"Your meaning on '%s' is unclear, Your Sovereign Highness—ask of winter grain, the Seven Electors, the Black Banner, treaties, or Korvin Varga's Deep Reach.\"" % [
+		cname, tone_phrase, player_line.strip_edges().substr(0, 42)
 	]
 
 func _sanitize_complete_sentence(raw: String) -> String:

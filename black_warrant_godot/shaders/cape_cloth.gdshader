@@ -35,13 +35,14 @@ void vertex() {
 
 void fragment() {
 	vec2 f_uv = v_uv * vec2(3.5, 6.0);
-	float weave = sin(v_uv.x * 160.0) * sin(v_uv.y * 220.0) * 0.022;
-	vec3 col = FRONT_FACING ? cloth_color.rgb : trim_color.rgb;
-	float hem_crimson = smoothstep(0.86, 0.885, v_uv.y);
-	float hem_gold = smoothstep(0.845, 0.86, v_uv.y) * (1.0 - smoothstep(0.875, 0.892, v_uv.y));
-	float side_gold = (1.0 - smoothstep(0.02, 0.048, min(v_uv.x, 1.0 - v_uv.x))) * 0.65;
-	col = mix(col, trim_color.rgb, hem_crimson * 0.85);
-	col = mix(col, gold_hem.rgb, max(hem_gold, side_gold * 0.5));
+	float weave = sin(v_uv.x * 160.0) * sin(v_uv.y * 220.0) * 0.020;
+	// Consistent dark wool exterior with crimson lining only on underside (zero jagged crimson/black patch bleed!)
+	vec3 col = FRONT_FACING ? cloth_color.rgb : mix(cloth_color.rgb, trim_color.rgb, 0.65);
+	float hem_crimson = smoothstep(0.87, 0.90, v_uv.y);
+	float hem_gold = smoothstep(0.855, 0.87, v_uv.y) * (1.0 - smoothstep(0.885, 0.902, v_uv.y));
+	float side_gold = (1.0 - smoothstep(0.02, 0.045, min(v_uv.x, 1.0 - v_uv.x))) * 0.55;
+	col = mix(col, trim_color.rgb, hem_crimson * 0.80);
+	col = mix(col, gold_hem.rgb, max(hem_gold, side_gold * 0.45));
 	col *= (0.95 + weave);
 
 	if (use_fabric_maps) {

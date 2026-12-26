@@ -69,13 +69,13 @@ func _ready() -> void:
 	title_row.add_child(t1)
 
 	var t_hint := Label.new()
-	t_hint.text = "· WASD Move · [E] Interact · [F] Inspect"
-	UITokens.style_ui_label(t_hint, 11, UITokens.IVORY_MUTED)
+	t_hint.text = "· WASD Move · [E] Interact · [R] FPS/TPS · [Alt] Cursor"
+	UITokens.style_ui_label(t_hint, 11, Color("#E4D8C0"))
 	title_row.add_child(t_hint)
 
 	_lbl_weapons = Label.new()
 	_lbl_weapons.name = "EquippedWeaponReadout"
-	UITokens.style_ui_label(_lbl_weapons, 12, UITokens.IVORY)
+	UITokens.style_ui_label(_lbl_weapons, 13, Color("#FFF3D4"))
 	vb.add_child(_lbl_weapons)
 	_refresh_weapon_readout()
 
@@ -267,22 +267,24 @@ func update_npc_nameplates(cam: Camera3D, entries: Array[Dictionary]) -> void:
 		var panel: PanelContainer = _nameplate_panels[id] as PanelContainer
 		var wp: Vector3 = e.get("pos", Vector3.ZERO) as Vector3
 		var dist: float = cam.global_position.distance_to(wp)
-		if cam.is_position_behind(wp) or dist > 16.0:
+		if cam.is_position_behind(wp) or dist > 7.0:
 			panel.visible = false
 			continue
-		# Anti-clutter: show full nameplate cleanly for nearby/targeted councilors (< 8.5m), gentle fade further out
 		var sp: Vector2 = cam.unproject_position(wp)
+		# Strictly hide off-screen NPCs instead of clamping them into bottom-left/bottom-right edge pileups!
+		if sp.x < 24.0 or sp.x > vp.x - 24.0 or sp.y < 84.0 or sp.y > vp.y - 84.0:
+			panel.visible = false
+			continue
 		var sz: Vector2 = panel.size
-		var rx: float = clampf(sp.x - sz.x * 0.5, 14.0, vp.x - sz.x - 14.0)
+		var rx: float = clampf(sp.x - sz.x * 0.5, 16.0, vp.x - sz.x - 16.0)
 		var ry: float = clampf(sp.y - sz.y - 6.0, 84.0, vp.y - sz.y - 80.0)
 		var rect := Rect2(rx, ry, sz.x, sz.y)
-		# Gentle vertical nudge only when directly overlapping (never drift Alistair's label away to the fireplace!)
 		for prev: Rect2 in placed:
 			if prev.grow(2.0).intersects(rect):
 				rect.position.y = clampf(prev.position.y - sz.y - 4.0, 84.0, sp.y)
 		placed.append(rect)
 		panel.position = rect.position
-		panel.modulate.a = clampf(1.0 - maxf(0.0, (dist - 8.5) / 6.0), 0.0, 1.0)
+		panel.modulate.a = clampf(1.0 - maxf(0.0, (dist - 5.2) / 1.8), 0.0, 1.0)
 		panel.visible = panel.modulate.a > 0.08
 
 func _refresh_weapon_readout() -> void:

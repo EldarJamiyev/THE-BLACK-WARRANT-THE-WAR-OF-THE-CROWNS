@@ -83,10 +83,10 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 	var p_ratio: float = clampf(float(prof.get("particle_ratio", 1.0)), 0.30, 1.0)
 	if _battle_sun != null:
 		_battle_sun.directional_shadow_mode = (
-			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if shadow_tier <= 0
+			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if shadow_tier <= 1
 			else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 		)
-		var dists: Array[float] = [95.0, 135.0, 175.0, 210.0]
+		var dists: Array[float] = [85.0, 120.0, 165.0, 200.0]
 		_battle_sun.directional_shadow_max_distance = dists[clampi(shadow_tier, 0, 3)]
 	if _grass_mmi != null:
 		var grass_ranges: Array[float] = [46.0, 66.0, 84.0, 110.0]
@@ -324,8 +324,8 @@ func _build_battle_forest_and_boulders() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 407719
 	var xfs: Array[Transform3D] = []
-	for _i: int in range(420):
-		if xfs.size() >= 140:
+	for _i: int in range(520):
+		if xfs.size() >= 175:
 			break
 		var px: float = rng.randf_range(-78.0, 78.0)
 		var pz: float = rng.randf_range(-68.0, 68.0)
@@ -335,8 +335,10 @@ func _build_battle_forest_and_boulders() -> void:
 		if absf(px) < 14.5 and absf(pz) < 18.0:
 			continue
 		var py: float = _gorge_height(px, pz)
-		var sc: float = rng.randf_range(6.4, 11.2) if use_glb_pine else rng.randf_range(0.75, 1.45)
-		xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * sc), Vector3(px, py - 0.20, pz)))
+		var sc: float = rng.randf_range(6.8, 11.4) if use_glb_pine else rng.randf_range(0.85, 1.55)
+		# Fuller wide northern spruce canopy proportions (eliminates spindly telephone-pole twigs!)
+		var scale_v := Vector3(sc * 1.44, sc * 0.92, sc * 1.44) if use_glb_pine else Vector3.ONE * sc
+		xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(scale_v), Vector3(px, py - 0.35, pz)))
 
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -465,27 +467,27 @@ func _build_battle_forest_and_boulders() -> void:
 	add_child(gmmi)
 	_grass_mmi = gmmi
 
-	# Atmospheric falling northern snow & drifting embers over Greybridge Crossing
+	# Delicate alpine snow flurries kept small & subtle (eliminates stray floating blurry white orbs over the river!)
 	var snow := GPUParticles3D.new()
 	snow.name = "BattleSnow3D"
-	snow.position = Vector3(0.0, 14.0, 0.0)
-	snow.amount = 380
-	snow.lifetime = 6.0
+	snow.position = Vector3(0.0, 15.0, -4.0)
+	snow.amount = 180
+	snow.lifetime = 5.0
 	var spmat := ParticleProcessMaterial.new()
 	spmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	spmat.emission_box_extents = Vector3(28.0, 1.0, 24.0)
+	spmat.emission_box_extents = Vector3(26.0, 1.0, 18.0)
 	spmat.direction = Vector3(0.35, -1.0, 0.12)
 	spmat.initial_velocity_min = 2.0
-	spmat.initial_velocity_max = 3.6
-	spmat.gravity = Vector3(0.3, -0.5, 0.1)
-	spmat.scale_min = 0.04
-	spmat.scale_max = 0.09
+	spmat.initial_velocity_max = 3.2
+	spmat.gravity = Vector3(0.25, -0.5, 0.1)
+	spmat.scale_min = 0.022
+	spmat.scale_max = 0.038
 	snow.process_material = spmat
 	var fq := QuadMesh.new()
-	fq.size = Vector2(0.07, 0.07)
+	fq.size = Vector2(0.036, 0.036)
 	var sf_grad := Gradient.new()
 	sf_grad.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
-	sf_grad.colors = PackedColorArray([Color(1.0, 1.0, 1.0, 0.85), Color(0.92, 0.96, 1.0, 0.35), Color(1.0, 1.0, 1.0, 0.0)])
+	sf_grad.colors = PackedColorArray([Color(1.0, 1.0, 1.0, 0.45), Color(0.92, 0.96, 1.0, 0.18), Color(1.0, 1.0, 1.0, 0.0)])
 	var sf_tex := GradientTexture2D.new()
 	sf_tex.gradient = sf_grad
 	sf_tex.fill = GradientTexture2D.FILL_RADIAL
@@ -495,7 +497,7 @@ func _build_battle_forest_and_boulders() -> void:
 	sf_tex.height = 16
 	var fqmat := StandardMaterial3D.new()
 	fqmat.albedo_texture = sf_tex
-	fqmat.albedo_color = Color(0.92, 0.96, 1.0, 0.68)
+	fqmat.albedo_color = Color(0.92, 0.96, 1.0, 0.36)
 	fqmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	fqmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	fqmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -682,8 +684,19 @@ func _make_brazier_flame(pos: Vector3) -> Node3D:
 	sparks.process_material = smat
 
 	var eq := QuadMesh.new()
-	eq.size = Vector2(0.026, 0.036)
+	eq.size = Vector2(0.028, 0.028)
+	var em_grad := Gradient.new()
+	em_grad.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	em_grad.colors = PackedColorArray([Color(1.0, 0.94, 0.76, 1.0), Color(1.0, 0.50, 0.10, 0.65), Color(0.55, 0.10, 0.02, 0.0)])
+	var em_tex := GradientTexture2D.new()
+	em_tex.gradient = em_grad
+	em_tex.fill = GradientTexture2D.FILL_RADIAL
+	em_tex.fill_from = Vector2(0.5, 0.5)
+	em_tex.fill_to = Vector2(0.5, 0.0)
+	em_tex.width = 16
+	em_tex.height = 16
 	var eqmat := StandardMaterial3D.new()
+	eqmat.albedo_texture = em_tex
 	eqmat.vertex_color_use_as_albedo = true
 	eqmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	eqmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
@@ -1365,6 +1378,9 @@ func issue_order(order_id: String) -> void:
 		toggle_hero_direct_mode()
 		return
 	current_order = order_id
+	for s: RiggedSoldier in soldiers:
+		if is_instance_valid(s) and not s.is_dead:
+			s.force_repath()
 	if order_id == "charge":
 		AudioManager.play_sfx("war-horn")
 	elif order_id == "volley":

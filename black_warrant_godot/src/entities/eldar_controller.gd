@@ -26,6 +26,7 @@ var inventory: InventoryResource
 
 var active_control: bool = false
 var is_crouching: bool = false
+var first_person_mode: bool = false
 var _coyote_timer: float = 0.0
 var _jump_buffer: float = 0.0
 var _was_on_floor: bool = true
@@ -144,6 +145,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			set_keep_mouse_captured(false)
 		elif active_control:
 			set_keep_mouse_captured(true)
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
+		first_person_mode = not first_person_mode
+		spring_arm.spring_length = 0.0 if first_person_mode else 4.2
+		if rig != null:
+			rig.set_first_person_culled(first_person_mode)
+		CampaignState.add_chronicle("Camera View: First-Person (FPS) inside Blackthorne Keep." if first_person_mode else "Camera View: Third-Person (TPS) inside Blackthorne Keep.")
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not _mouse_captured_in_keep and not GameSettings._is_automated_cli():
 		set_keep_mouse_captured(true)
 	if event is InputEventMouseMotion and (_mouse_captured_in_keep or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)):
@@ -200,12 +207,12 @@ func _physics_process(delta: float) -> void:
 		_jump_buffer = 0.0
 		_coyote_timer = 0.0
 
-	# Smooth camera clearance & anti-helmet-clipping guard (Godot 4.8 SpringArm3D has no min_arm_length property)
-	var hit_len: float = spring_arm.get_hit_length()
-	var shoulder_shift: float = lerpf(0.28, 0.0, clampf((hit_len - 0.55) / 0.65, 0.0, 1.0))
+	# Smooth camera clearance & zero-clipping guard (culls entire body to SHADOWS_ONLY whenever arm < 0.88m or FPS mode active!)
+	var hit_len: float = 0.0 if first_person_mode else spring_arm.get_hit_length()
+	var shoulder_shift: float = 0.0 if first_person_mode else lerpf(0.32, 0.0, clampf((hit_len - 0.65) / 0.70, 0.0, 1.0))
 	pitch_pivot.position.x = lerpf(pitch_pivot.position.x, shoulder_shift, 1.0 - exp(-12.0 * delta))
 	if rig != null:
-		rig.set_head_visible(hit_len >= 0.75)
+		rig.set_first_person_culled(first_person_mode or hit_len < 0.88)
 
 	# Directional input relative to YawPivot
 	var inp: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
@@ -272,17 +279,20 @@ func _update_interaction_ray() -> void:
 		var delta_v: Vector3 = n3.global_position - global_position
 		delta_v.y = 0.0
 		var dist: float = delta_v.length()
-		if dist > 3.2:
+		if dist > 3.5:
 			continue
-		var facing_dot: float = 1.0 if dist < 0.45 else cam_fwd.dot(delta_v / dist)
-		if facing_dot <= 0.65:
+		var facing_dot: float = 1.0 if dist < 0.55 else cam_fwd.dot(delta_v / dist)
+		var min_dot: float = 0.55 if dist < 2.2 else 0.65
+		if facing_dot <= min_dot:
 			continue
-		# Line-of-sight check against solid architecture (Layer 1) so walls/pillars block through-wall prompts
-		var los_q := PhysicsRayQueryParameters3D.create(eye_pos, n3.global_position + Vector3(0.0, 1.05, 0.0), 1, [get_rid()])
+		# Line-of-sight check against solid architecture (Layer 1) without letting a prop's own solid body occlude its trigger!
+		var target_pt: Vector3 = n3.global_position + Vector3(0.0, 0.85, 0.0)
+		var los_q := PhysicsRayQueryParameters3D.create(eye_pos, target_pt, 1, [get_rid()])
 		var los_hit: Dictionary = space.intersect_ray(los_q)
 		if not los_hit.is_empty():
 			var hit_col: Object = los_hit.get("collider")
-			if hit_col != n3:
+			var hit_pos: Vector3 = los_hit.get("position", target_pt) as Vector3
+			if hit_col != n3 and hit_pos.distance_to(target_pt) > 0.72:
 				continue
 		var npc_bonus: float = -0.45 if (n3 is CourtNPC) else 0.0
 		var score: float = dist - (facing_dot * 2.1) + npc_bonus

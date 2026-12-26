@@ -12,7 +12,10 @@ var _candle_lights: Array[OmniLight3D] = []
 var _court_npcs: Array[CourtNPC] = []
 var _vargan_node: Node3D = null
 var _flame_tongue_tex: ImageTexture = null
+var _ember_soft_tex: GradientTexture2D = null
 var _contact_shadow_tex: GradientTexture2D = null
+var _decor_batches: Dictionary = {}
+var _vargan_greet_timer: float = 0.0
 var _npc_head_bones: Array[int] = []
 var _npc_head_rests: Array[Quaternion] = []
 var _dawn_fill: DirectionalLight3D = null
@@ -42,14 +45,13 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 	var shadow_tier: int = int(prof.get("shadow_tier", 1))
 	var p_ratio: float = clampf(float(prof.get("particle_ratio", 1.0)), 0.30, 1.0)
 	if _hearth_light != null:
-		_hearth_light.shadow_enabled = (shadow_tier >= 1)
+		# Keep cubemap omni shadows disabled indoors so Keep3D stays < 260 draw calls and 60 FPS!
+		_hearth_light.shadow_enabled = false
 	if _dawn_fill != null:
-		_dawn_fill.directional_shadow_mode = (
-			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if shadow_tier <= 0
-			else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-		)
+		_dawn_fill.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+		_dawn_fill.directional_shadow_max_distance = 36.0
 	if _keep_probe != null:
-		_keep_probe.enable_shadows = (shadow_tier >= 2)
+		_keep_probe.enable_shadows = (shadow_tier >= 3)
 	for gp: GPUParticles3D in _keep_particles:
 		if is_instance_valid(gp):
 			gp.amount_ratio = p_ratio
@@ -116,6 +118,7 @@ func _build_great_hall() -> void:
 			sm.radial_segments = 8
 			shaft.mesh = sm
 			shaft.material_override = pillar_mat
+			shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			col_body.add_child(shaft)
 			add_child(col_body)
 
@@ -136,27 +139,21 @@ func _build_great_hall() -> void:
 			_add_decor_box(Vector3(bracket_x, 3.05, z_p + 0.55), Vector3(0.30, 0.08, 0.08), dark_iron_mat)
 			_add_decor_box(Vector3(torch_x, 3.16, z_p + 0.55), Vector3(0.11, 0.54, 0.11), dark_iron_mat)
 			_add_decor_box(Vector3(torch_x, 3.44, z_p + 0.55), Vector3(0.18, 0.07, 0.18), dark_iron_mat)
-			add_child(_make_crisp_flame_assembly(Vector3(torch_x, 3.50, z_p + 0.55), 0.56, 14, true))
+			add_child(_make_crisp_flame_assembly(Vector3(torch_x, 3.50, z_p + 0.55), 0.56, 12, false))
 
-		# Gothic Pointed Vault Arch spanning East-West between paired pillars
+		# Gothic Pointed Vault Arch spanning East-West between paired pillars (batched into 1 draw call via _add_decor_box_xform!)
 		for arch_seg: int in range(7):
 			var frac: float = float(arch_seg) / 6.0
 			var ax: float = lerpf(-7.2, 7.2, frac)
 			var arch_h: float = 8.4 + sin(frac * PI) * 2.1
 			var tilt: float = cos(frac * PI) * 0.42
-			var rib := MeshInstance3D.new()
-			var rbm := BoxMesh.new()
-			rbm.size = Vector3(2.6, 0.58, 0.68)
-			rib.mesh = rbm
-			rib.material_override = pillar_mat
-			rib.position = Vector3(ax, arch_h, z_p)
-			rib.rotation.z = tilt
-			add_child(rib)
+			_add_decor_box_xform(Transform3D(Basis(Vector3.FORWARD, -tilt), Vector3(ax, arch_h, z_p)), Vector3(2.6, 0.58, 0.68), pillar_mat)
 
 	# Real Blender-sculpted Gothic Great Hall furniture, hearth crest & Modular Gothic stonework arches (Zero BoxMesh furniture!)
 	var hall_kit: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep_gothic_hall_kit.glb")
 	if hall_kit != null:
 		hall_kit.name = "GothicGreatHallKit3D"
+		_set_shadows_recursive(hall_kit, false)
 		add_child(hall_kit)
 
 	# Tall Gothic Lancet Windows on West Wall casting cool Nordic blue-silver dawn shafts!
@@ -186,9 +183,10 @@ func _build_great_hall() -> void:
 		var brazier: Node3D = _load_glb_grounded("res://assets_3d/watch-brazier-heather.glb", 0.52, 0.01)
 		if brazier != null:
 			brazier.position = sp
+			_set_shadows_recursive(brazier, false)
 			add_child(brazier)
 		_add_contact_shadow(sp, Vector2(1.25, 1.25), 0.55)
-		add_child(_make_crisp_flame_assembly(sp + Vector3(0.0, 1.12, 0.0), 0.72, 18, true))
+		add_child(_make_crisp_flame_assembly(sp + Vector3(0.0, 1.12, 0.0), 0.72, 16, false))
 		var l := OmniLight3D.new()
 		l.light_color = Color(1.0, 0.62, 0.26)
 		l.light_energy = 1.35
@@ -218,17 +216,20 @@ func _build_great_hall() -> void:
 	# Floating Golden Dust Motes drifting peacefully through the Great Hall dawn light & firelight
 	_build_hall_dust_motes()
 
-	# Cool Nordic Dawn Ambient Fill + Restrained Warm Overhead Key (ACES Filmic, zero clipped specular whites)
+	# Cool Nordic Dawn Ambient Fill + Restrained Warm Overhead Key (single orthogonal shadow split = <260 draw calls!)
 	var dawn_fill := DirectionalLight3D.new()
 	dawn_fill.light_color = Color(0.62, 0.76, 0.95)
 	dawn_fill.light_energy = 0.34
 	dawn_fill.shadow_enabled = true
+	dawn_fill.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	dawn_fill.directional_shadow_max_distance = 36.0
 	dawn_fill.shadow_bias = 0.03
 	dawn_fill.shadow_normal_bias = 1.5
 	dawn_fill.shadow_blur = 2.0
 	dawn_fill.rotation_degrees = Vector3(-34.0, -68.0, 0.0)
 	add_child(dawn_fill)
 	_dawn_fill = dawn_fill
+	_flush_decor_batches()
 
 	var table_fill := OmniLight3D.new()
 	table_fill.light_color = Color(1.0, 0.82, 0.60)
@@ -341,20 +342,37 @@ func _build_iron_chandelier(pos: Vector3, iron_mat: Material, brass_mat: Materia
 	ring.material_override = iron_mat
 	root.add_child(ring)
 
-	# 8 candles around the wheel
+	# 8 candles around the wheel (batched into 2 meshes per chandelier instead of 16!)
+	var cup_st := SurfaceTool.new()
+	cup_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var orb_st := SurfaceTool.new()
+	orb_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var cupm := CylinderMesh.new()
+	cupm.top_radius = 0.07
+	cupm.bottom_radius = 0.05
+	cupm.height = 0.24
+	var orbm := SphereMesh.new()
+	orbm.radius = 0.075 * 0.72
+	orbm.height = 0.075 * 2.6
 	for i: int in range(8):
 		var ang: float = float(i) * TAU / 8.0
 		var cp := Vector3(cos(ang) * 1.34, 0.18, sin(ang) * 1.34)
-		var cup := MeshInstance3D.new()
-		var cupm := CylinderMesh.new()
-		cupm.top_radius = 0.07
-		cupm.bottom_radius = 0.05
-		cupm.height = 0.24
-		cup.mesh = cupm
-		cup.material_override = brass_mat
-		cup.position = cp
-		root.add_child(cup)
-		root.add_child(_make_flame_orb(cp + Vector3(0.0, 0.20, 0.0), 0.075))
+		cup_st.append_from(cupm, 0, Transform3D(Basis.IDENTITY, cp))
+		orb_st.append_from(orbm, 0, Transform3D(Basis.IDENTITY, cp + Vector3(0.0, 0.20, 0.0)))
+	var cups_mi := MeshInstance3D.new()
+	cups_mi.mesh = cup_st.commit()
+	cups_mi.material_override = brass_mat
+	cups_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(cups_mi)
+	var orbs_mi := MeshInstance3D.new()
+	orbs_mi.mesh = orb_st.commit()
+	var fm := StandardMaterial3D.new()
+	fm.albedo_color = Color(1.0, 0.78, 0.36)
+	fm.emission_enabled = true
+	fm.emission = Color(1.0, 0.54, 0.14) * 1.85
+	orbs_mi.material_override = fm
+	orbs_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(orbs_mi)
 
 func _build_sculpted_war_table(_oak_mat: Material, _brass_mat: Material, _crimson_mat: Material, _stone_mat: Material) -> void:
 	var tz: float = -2.2
@@ -377,6 +395,7 @@ func _build_sculpted_war_table(_oak_mat: Material, _brass_mat: Material, _crimso
 		var candle_prop: Node3D = _load_glb_grounded("res://assets/models/props/prop_candle/prop_candle.gltf", 1.12, 0.004)
 		if candle_prop != null:
 			candle_prop.position = cpos
+			_set_shadows_recursive(candle_prop, false)
 			add_child(candle_prop)
 		add_child(_make_flame_orb(cpos + Vector3(0.0, 0.36, 0.0), 0.028))
 		var cl := OmniLight3D.new()
@@ -427,6 +446,7 @@ func _build_roaring_hearth(stone_mat: Material, pillar_mat: Material, brass_mat:
 		lg.material_override = oak_mat
 		lg.position = log_spec[0] as Vector3
 		lg.rotation_degrees = log_spec[1] as Vector3
+		lg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(lg)
 
 	# Glowing red-amber coal bed beneath logs (grounded ember glow without clipped white bloom)
@@ -444,7 +464,7 @@ func _build_roaring_hearth(stone_mat: Material, pillar_mat: Material, brass_mat:
 	_hearth_light.light_color = Color(1.0, 0.54, 0.20)
 	_hearth_light.light_energy = 4.2
 	_hearth_light.omni_range = 24.0
-	_hearth_light.shadow_enabled = true
+	_hearth_light.shadow_enabled = false
 	_hearth_light.position = Vector3(0.0, 2.0, -13.1)
 	add_child(_hearth_light)
 
@@ -474,6 +494,7 @@ func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat
 		if w_inst != null:
 			w_inst.position = a[1] as Vector3
 			w_inst.rotation_degrees = a[2] as Vector3
+			_set_shadows_recursive(w_inst, false)
 			add_child(w_inst)
 
 	var armory_interact := _make_interact_prop("ArmoryInteract", Vector3(6.0, 1.0, 0.0), Vector3(1.8, 2.2, 3.2), "Swap Weapon at Blackthorne Armory", func(p: Node) -> void:
@@ -588,6 +609,21 @@ func _get_flame_tongue_texture() -> ImageTexture:
 	_flame_tongue_tex = ImageTexture.create_from_image(img)
 	return _flame_tongue_tex
 
+func _get_soft_ember_texture() -> GradientTexture2D:
+	if _ember_soft_tex != null:
+		return _ember_soft_tex
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.42, 1.0])
+	grad.colors = PackedColorArray([Color(1.0, 0.94, 0.78, 1.0), Color(1.0, 0.52, 0.12, 0.65), Color(0.6, 0.12, 0.02, 0.0)])
+	_ember_soft_tex = GradientTexture2D.new()
+	_ember_soft_tex.gradient = grad
+	_ember_soft_tex.fill = GradientTexture2D.FILL_RADIAL
+	_ember_soft_tex.fill_from = Vector2(0.5, 0.5)
+	_ember_soft_tex.fill_to = Vector2(0.5, 0.0)
+	_ember_soft_tex.width = 24
+	_ember_soft_tex.height = 24
+	return _ember_soft_tex
+
 func _make_crisp_flame_assembly(pos: Vector3, scale_mult: float, count: int, with_sparks: bool = true) -> Node3D:
 	var root := Node3D.new()
 	root.position = pos
@@ -666,8 +702,9 @@ func _make_crisp_flame_assembly(pos: Vector3, scale_mult: float, count: int, wit
 		sparks.process_material = smat
 
 		var eq := QuadMesh.new()
-		eq.size = Vector2(0.022, 0.032)
+		eq.size = Vector2(0.024, 0.024)
 		var eqmat := StandardMaterial3D.new()
+		eqmat.albedo_texture = _get_soft_ember_texture()
 		eqmat.vertex_color_use_as_albedo = true
 		eqmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		eqmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
@@ -693,16 +730,51 @@ func _make_flame_orb(pos: Vector3, rad: float) -> MeshInstance3D:
 	fm.emission = Color(1.0, 0.54, 0.14) * 1.85
 	mi.material_override = fm
 	mi.position = pos
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
 
+func _set_shadows_recursive(node: Node, enabled: bool) -> void:
+	if node is MeshInstance3D:
+		(node as MeshInstance3D).cast_shadow = (
+			GeometryInstance3D.SHADOW_CASTING_SETTING_ON if enabled
+			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		)
+	for c: Node in node.get_children():
+		_set_shadows_recursive(c, enabled)
+
 func _add_decor_box(pos: Vector3, sz: Vector3, mat: Material) -> void:
-	var mi := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = sz
-	mi.mesh = bm
-	mi.material_override = mat
-	mi.position = pos
-	add_child(mi)
+	_add_decor_box_xform(Transform3D(Basis.IDENTITY, pos), sz, mat)
+
+func _add_decor_box_xform(xf: Transform3D, sz: Vector3, mat: Material) -> void:
+	# Batch decorative hall geometry per material so 140+ boxes & vault ribs collapse into ~6 GPU draw calls!
+	var key: int = mat.get_instance_id() if mat != null else 0
+	if not _decor_batches.has(key):
+		_decor_batches[key] = { "mat": mat, "items": [] }
+	(_decor_batches[key]["items"] as Array).append([xf, sz])
+
+func _flush_decor_batches() -> void:
+	for key: Variant in _decor_batches.keys():
+		var rec: Dictionary = _decor_batches[key] as Dictionary
+		var mat: Material = rec["mat"] as Material
+		var items: Array = rec["items"] as Array
+		if items.is_empty():
+			continue
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for entry: Variant in items:
+			var arr: Array = entry as Array
+			var xf: Transform3D = arr[0] as Transform3D
+			var sz: Vector3 = arr[1] as Vector3
+			var bm := BoxMesh.new()
+			bm.size = sz
+			st.append_from(bm, 0, xf)
+		var mi := MeshInstance3D.new()
+		mi.name = "DecorBatch_%d" % int(key)
+		mi.mesh = st.commit()
+		mi.material_override = mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+	_decor_batches.clear()
 
 func _add_static_box(n: String, pos: Vector3, sz: Vector3, mat: Material) -> void:
 	var body := StaticBody3D.new()
@@ -719,26 +791,20 @@ func _add_static_box(n: String, pos: Vector3, sz: Vector3, mat: Material) -> voi
 	bm.size = sz
 	mi.mesh = bm
 	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	body.add_child(mi)
 	add_child(body)
 
-func _make_interact_prop(n: String, pos: Vector3, sz: Vector3, label_text: String, cb: Callable) -> StaticBody3D:
-	var body := StaticBody3D.new()
+func _make_interact_prop(n: String, pos: Vector3, sz: Vector3, label_text: String, cb: Callable) -> KeepInteractable:
+	var body := KeepInteractable.new()
 	body.name = n
-	body.collision_layer = (1 << 5) # Layer 6: Interact
-	body.collision_mask = 0
 	body.position = pos
+	body.configure(label_text, cb)
 	var col := CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = sz
 	col.shape = b
 	body.add_child(col)
-	var script := GDScript.new()
-	script.source_code = "extends StaticBody3D\nvar _lbl: String = ''\nvar _cb: Callable\nfunc get_interact_label() -> String:\n\treturn _lbl\nfunc on_interact(p: Node) -> void:\n\tif _cb.is_valid():\n\t\t_cb.call(p)\n"
-	script.reload()
-	body.set_script(script)
-	body.set("_lbl", label_text)
-	body.set("_cb", cb)
 	return body
 
 func _build_archive_lectern(_oak_mat: Material, _brass_mat: Material) -> void:
@@ -798,9 +864,10 @@ func _build_vargan_companion() -> void:
 	v_col.add_child(vc_shape)
 	add_child(v_col)
 
-	var v_interact := _make_interact_prop("VarganInteract", root.position + Vector3(0.0, 0.65, 0.0), Vector3(1.6, 1.4, 1.6), "Greet Vargan (Highland Hound-Wolf)", func(_p: Node) -> void:
-		CampaignState.add_chronicle("Vargan leans his scarred shoulder quietly against Eldar Garamov's gauntlet beside the hearth.")
-		AudioManager.play_sfx("parchment-unfold")
+	var v_interact := _make_interact_prop("VarganInteract", root.position + Vector3(0.0, 0.65, 0.0), Vector3(1.8, 1.5, 1.8), "Greet Vargan (Highland Hound-Wolf)", func(_p: Node) -> void:
+		_vargan_greet_timer = 1.8
+		CampaignState.add_chronicle("Vargan lets out a low loyal rumble and leans his scarred shoulder against Eldar Garamov's gauntlet beside the hearth.")
+		AudioManager.play_sfx("war-horn")
 	)
 	add_child(v_interact)
 
@@ -1006,7 +1073,14 @@ func _process(_delta: float) -> void:
 	for j: int in range(_candle_lights.size()):
 		_candle_lights[j].light_energy = 0.72 + sin(t * 8.4 + float(j) * 2.1) * 0.09
 	if _vargan_node != null:
-		_vargan_node.scale.y = 1.0 + sin(t * 1.8) * 0.018
+		var perk: float = 0.045 * sin(_vargan_greet_timer * 7.5) if _vargan_greet_timer > 0.0 else 0.0
+		_vargan_greet_timer = maxf(0.0, _vargan_greet_timer - 0.016)
+		_vargan_node.scale.y = 1.0 + sin(t * 1.8) * 0.022 + absf(perk)
+		if eldar != null and is_instance_valid(eldar):
+			var to_eldar: Vector3 = eldar.global_position - _vargan_node.global_position
+			to_eldar.y = 0.0
+			var desired_yaw: float = atan2(to_eldar.x, to_eldar.z) if (to_eldar.length() < 5.0 or _vargan_greet_timer > 0.0) else deg_to_rad(32.0)
+			_vargan_node.rotation.y = lerp_angle(_vargan_node.rotation.y, desired_yaw, 0.08)
 	# Subtle asynchronous breathing & head-look idle motion on Court Councilors (never perturbs weapon sockets)
 	for k: int in range(_court_npcs.size()):
 		var npc: CourtNPC = _court_npcs[k]

@@ -133,6 +133,10 @@ func show_domain() -> void:
 		var b := Button.new()
 		b.text = "Survey (600 SM)"
 		b.custom_minimum_size = Vector2(126, 32)
+		b.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1))
+		b.add_theme_stylebox_override("hover", UITokens.make_crimson_button_style())
+		b.add_theme_color_override("font_color", Color("#F5ECD8"))
+		b.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 		var idx_cap: int = i
 		b.pressed.connect(func() -> void:
 			CampaignState.fund_deep_reach_survey(idx_cap)
@@ -190,6 +194,10 @@ func show_domain() -> void:
 	var wb := Button.new()
 	wb.text = "Reinforce Watch (650 SM)"
 	wb.add_theme_font_size_override("font_size", 11)
+	wb.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1))
+	wb.add_theme_stylebox_override("hover", UITokens.make_crimson_button_style())
+	wb.add_theme_color_override("font_color", Color("#F5ECD8"))
+	wb.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 	wb.pressed.connect(func() -> void:
 		if CampaignState.has_method("reinforce_watch_stations"):
 			CampaignState.call("reinforce_watch_stations")
@@ -211,11 +219,15 @@ func show_domain() -> void:
 	av.add_child(al)
 	var asub := Label.new()
 	asub.text = "Master Edran Thalen"
-	UITokens.style_serif_label(asub, 11, UITokens.INK_MUTED, true)
+	UITokens.style_serif_label(asub, 11, Color("#3A2E24"), true)
 	av.add_child(asub)
 	var ab := Button.new()
 	ab.text = "Officer Drill (550 SM)"
 	ab.add_theme_font_size_override("font_size", 11)
+	ab.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1))
+	ab.add_theme_stylebox_override("hover", UITokens.make_crimson_button_style())
+	ab.add_theme_color_override("font_color", Color("#F5ECD8"))
+	ab.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 	ab.pressed.connect(func() -> void:
 		if CampaignState.has_method("commission_academy_drill"):
 			CampaignState.call("commission_academy_drill")
@@ -434,10 +446,14 @@ func select_elector(eid: String) -> void:
 			continue
 		if k == eid:
 			sb.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
-			sb.add_theme_color_override("font_color", UITokens.IVORY)
+			sb.add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 2))
+			sb.add_theme_color_override("font_color", Color("#FFF8E8"))
+			sb.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 		else:
 			sb.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
+			sb.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.24, 0.18, 0.14, 0.94), UITokens.BRASS_BRIGHT, 1))
 			sb.add_theme_color_override("font_color", UITokens.INK_DARK)
+			sb.add_theme_color_override("font_hover_color", Color("#FFF8E8"))
 	var srec: Dictionary = CampaignState.elector_standings[eid] as Dictionary
 	var sname: String = str(srec.get("name", eid))
 	var sstand: int = int(srec.get("standing", 50))

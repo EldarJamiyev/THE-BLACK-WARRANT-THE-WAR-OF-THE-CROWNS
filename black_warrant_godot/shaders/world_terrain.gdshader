@@ -72,23 +72,42 @@ float ridged_fbm(vec2 p) {
 	return v;
 }
 
+float sample_smooth_river(vec2 uv) {
+	vec2 px = vec2(1.0 / 1024.0, 1.0 / 512.0) * 1.45;
+	float c = texture(river_tex, uv).r * 0.28;
+	float orth = (
+		texture(river_tex, uv + vec2(px.x, 0.0)).r +
+		texture(river_tex, uv - vec2(px.x, 0.0)).r +
+		texture(river_tex, uv + vec2(0.0, px.y)).r +
+		texture(river_tex, uv - vec2(0.0, px.y)).r
+	) * 0.12;
+	float diag = (
+		texture(river_tex, uv + vec2(px.x, px.y)).r +
+		texture(river_tex, uv + vec2(-px.x, px.y)).r +
+		texture(river_tex, uv + vec2(px.x, -px.y)).r +
+		texture(river_tex, uv + vec2(-px.x, -px.y)).r
+	) * 0.06;
+	return c + orth + diag;
+}
+
 void vertex() {
 	world_uv = UV;
 	vec4 hm = texture(heightmap_tex, UV);
 	float h = decode_height(hm);
-	vec4 rv = texture(river_tex, UV);
+	float rv_smooth = sample_smooth_river(UV);
 	float elev_land_v = clamp((h - 0.25) / 0.75, 0.0, 1.0);
 	// Sculpted thermally eroded alpine ridges + gentle glacial crag micro-detail (no sharp faceted spikes)
 	float ridge_crag = (ridged_fbm(UV * vec2(140.0, 70.0)) - 0.44) * 0.020 * smoothstep(0.18, 0.52, elev_land_v) * hm.a;
-	float river_carve = rv.r * 0.032;
+	// Softly blurred shallow riverbed carve eliminates diagonal stair-stepped sawtooth zipper trenches!
+	float river_carve = smoothstep(0.12, 0.72, rv_smooth) * 0.014;
 	float disp = (h - 0.25 + ridge_crag - river_carve) * height_scale;
 	VERTEX.y += disp;
 
 	vec2 texel = vec2(1.0 / 1024.0, 1.0 / 512.0);
-	float hL = decode_height(texture(heightmap_tex, UV - vec2(texel.x, 0.0))) - texture(river_tex, UV - vec2(texel.x, 0.0)).r * 0.032;
-	float hR = decode_height(texture(heightmap_tex, UV + vec2(texel.x, 0.0))) - texture(river_tex, UV + vec2(texel.x, 0.0)).r * 0.032;
-	float hU = decode_height(texture(heightmap_tex, UV - vec2(0.0, texel.y))) - texture(river_tex, UV - vec2(0.0, texel.y)).r * 0.032;
-	float hD = decode_height(texture(heightmap_tex, UV + vec2(0.0, texel.y))) - texture(river_tex, UV + vec2(0.0, texel.y)).r * 0.032;
+	float hL = decode_height(texture(heightmap_tex, UV - vec2(texel.x, 0.0))) - sample_smooth_river(UV - vec2(texel.x, 0.0)) * 0.014;
+	float hR = decode_height(texture(heightmap_tex, UV + vec2(texel.x, 0.0))) - sample_smooth_river(UV + vec2(texel.x, 0.0)) * 0.014;
+	float hU = decode_height(texture(heightmap_tex, UV - vec2(0.0, texel.y))) - sample_smooth_river(UV - vec2(0.0, texel.y)) * 0.014;
+	float hD = decode_height(texture(heightmap_tex, UV + vec2(0.0, texel.y))) - sample_smooth_river(UV + vec2(0.0, texel.y)) * 0.014;
 
 	float crag_dx = (ridged_fbm((UV + vec2(texel.x, 0.0)) * vec2(140.0, 70.0)) - ridged_fbm((UV - vec2(texel.x, 0.0)) * vec2(140.0, 70.0))) * 0.024 * smoothstep(0.18, 0.52, elev_land_v);
 	float crag_dz = (ridged_fbm((UV + vec2(0.0, texel.y)) * vec2(140.0, 70.0)) - ridged_fbm((UV - vec2(0.0, texel.y)) * vec2(140.0, 70.0))) * 0.024 * smoothstep(0.18, 0.52, elev_land_v);
@@ -188,23 +207,22 @@ void fragment() {
 		terrain_col = mix(terrain_col, vellum, parchment_blend);
 	}
 
-	// Smooth Alpine Rivers + Wet Darkened Shoreline (eliminates pixelated white sawtooth zipper artifacts)
-	float river_m = smoothstep(0.28, 0.72, rv.r) * v_land;
-	float river_bank = smoothstep(0.10, 0.34, rv.r) * (1.0 - river_m * 0.85) * v_land;
-	float waterfall_m = smoothstep(0.16, 0.36, slope) * river_m;
+	// Smooth Gaussian-filtered Alpine Rivers + Wet Darkened Shoreline (zero pixelated sawtooth zipper trenches!)
+	float rv_blur = sample_smooth_river(world_uv);
+	float river_m = smoothstep(0.24, 0.62, rv_blur) * v_land;
+	float river_bank = smoothstep(0.08, 0.30, rv_blur) * (1.0 - river_m * 0.88) * v_land;
+	float waterfall_m = smoothstep(0.18, 0.38, slope) * river_m;
 
-	float flow_valley = fbm(world_uv * vec2(180.0, 90.0) + vec2(TIME * 0.22, TIME * 0.18));
-	// Soft world-space mineral sheen on wet cliff chutes (zero bright white jagged edge stripes)
+	float flow_valley = fbm(world_uv * vec2(160.0, 80.0) + vec2(TIME * 0.20, TIME * 0.16));
 	vec2 cliff_flow_uv = vec2((v_world_pos.x + v_world_pos.z) * 1.45, v_world_pos.y * 0.75 - TIME * 1.25);
-	float rivulet = smoothstep(0.52, 0.84, fbm(cliff_flow_uv));
+	float rivulet = smoothstep(0.54, 0.86, fbm(cliff_flow_uv));
 
-	vec3 valley_water = mix(vec3(0.038, 0.115, 0.170), vec3(0.095, 0.215, 0.285), flow_valley * 0.65);
-	vec3 wet_cliff = dark_basalt * 0.48;
-	vec3 fall_rock = mix(wet_cliff, vec3(0.18, 0.26, 0.33), 0.22 + rivulet * 0.18);
+	vec3 valley_water = mix(vec3(0.028, 0.095, 0.145), vec3(0.075, 0.185, 0.245), flow_valley * 0.62);
+	vec3 wet_cliff = dark_basalt * 0.46;
+	vec3 fall_rock = mix(wet_cliff, vec3(0.15, 0.23, 0.30), 0.20 + rivulet * 0.14);
 	vec3 water_col = mix(valley_water, fall_rock, waterfall_m);
-	// Softly feathered wet dark-slate riverbanks
-	terrain_col = mix(terrain_col, dark_basalt * 0.56, river_bank * 0.72);
-	terrain_col = mix(terrain_col, water_col, river_m * mix(0.92, 0.74, waterfall_m));
+	terrain_col = mix(terrain_col, dark_basalt * 0.54, river_bank * 0.68);
+	terrain_col = mix(terrain_col, water_col, river_m * mix(0.90, 0.70, waterfall_m));
 
 	vec3 seabed = vec3(0.025, 0.055, 0.095);
 	terrain_col = mix(seabed, terrain_col, smoothstep(0.15, 0.55, v_land));

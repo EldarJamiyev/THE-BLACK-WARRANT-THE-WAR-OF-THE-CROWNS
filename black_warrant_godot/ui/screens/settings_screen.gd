@@ -8,6 +8,7 @@ extends VBoxContainer
 signal saved_and_closed()
 
 var _lbl_callout: Label
+var _lbl_gpu_cap: Label = null
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -164,10 +165,12 @@ func _ready() -> void:
 	add_child(foot)
 
 	var cap := Label.new()
+	cap.name = "GpuProfileCaption"
 	cap.text = "Detected GPU: %s  ·  Active Profile: %s" % [AdaptiveGraphics.detected_gpu_name, AdaptiveGraphics.get_summary_badge()]
 	cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UITokens.style_ui_label(cap, 13, UITokens.IVORY_MUTED)
 	foot.add_child(cap)
+	_lbl_gpu_cap = cap
 
 	var b_save := Button.new()
 	b_save.text = "  SAVE SOVEREIGN SETTINGS"
@@ -315,3 +318,5 @@ func _make_slider_row(icon_name: String, title_text: String, initial: float, on_
 func _set_callout(txt: String) -> void:
 	if _lbl_callout != null:
 		_lbl_callout.text = txt
+	if _lbl_gpu_cap != null:
+		_lbl_gpu_cap.text = "Detected GPU: %s  ·  Active Profile: %s" % [AdaptiveGraphics.detected_gpu_name, AdaptiveGraphics.get_summary_badge()]

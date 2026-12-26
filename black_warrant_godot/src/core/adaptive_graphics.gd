@@ -128,26 +128,26 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 		TIER_MEDIUM:
 			return {
 				"tier": TIER_MEDIUM,
-				"base_scale": 0.85,
-				"min_scale": 0.65,
+				"base_scale": 0.80,
+				"min_scale": 0.55,
 				"max_scale": 1.00,
 				"default_upscaler": 0, # FSR 2.2 temporal upscaling + anti-aliasing
 				"msaa": Viewport.MSAA_DISABLED,
 				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
-				"mesh_lod": 1.5,
+				"mesh_lod": 1.65,
 				"dir_shadow_size": 2048,
-				"pos_shadow_size": 2048,
-				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
-				"ssao": true,
-				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_LOW,
+				"pos_shadow_size": 1024,
+				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_LOW,
+				"ssao": false,
+				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_VERY_LOW,
 				"ssil": false,
 				"ssil_q": RenderingServer.ENV_SSIL_QUALITY_VERY_LOW,
-				"vol_fog": true,
-				"vol_fog_scale": 0.70,
+				"vol_fog": false,
+				"vol_fog_scale": 0.0,
 				"dof": false,
-				"particle_ratio": 0.70,
+				"particle_ratio": 0.65,
 				"shadow_tier": 1,
-				"fog_tier": 1
+				"fog_tier": 0
 			}
 		TIER_HIGH:
 			return {
@@ -177,9 +177,9 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 			return {
 				"tier": TIER_ULTRA,
 				"base_scale": 1.00,
-				"min_scale": 0.85,
+				"min_scale": 0.65,
 				"max_scale": 1.00,
-				"default_upscaler": 3, # Native 100% + 4x MSAA
+				"default_upscaler": 3, # Native 100% + 4x MSAA (DRS can still rescue down to 65% if enabled)
 				"msaa": Viewport.MSAA_4X,
 				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
 				"mesh_lod": 0.7,
@@ -216,12 +216,15 @@ static func evaluate_drs_step(
 	var next_under: float = under_s
 	var changed: bool = false
 
-	if smoothed_ms > budget_ms * 1.12:
+	if smoothed_ms > budget_ms * 1.15:
 		next_over += dt
 		next_under = 0.0
-		if next_over >= 1.5:
+		var severe: bool = smoothed_ms > budget_ms * 1.45
+		var trigger_s: float = 0.9 if severe else 1.5
+		if next_over >= trigger_s:
 			next_over = 0.0
-			var stepped: float = maxf(min_scale, snappedf(next_scale - 0.05, 0.05))
+			var step_down: float = 0.10 if severe else 0.05
+			var stepped: float = maxf(min_scale, snappedf(next_scale - step_down, 0.05))
 			if not is_equal_approx(stepped, next_scale):
 				next_scale = stepped
 				changed = true
@@ -393,21 +396,13 @@ func _process(delta: float) -> void:
 	_under_budget_time = float(drs["under_s"])
 
 	if bool(drs["changed"]):
-		current_scale = float(drs["scale"])
-		var vp: Viewport = get_viewport()
-		if vp != null:
-			# Ensure a smooth upscaler is active whenever DRS scales below 1.0
-			if current_scale < 0.99 and GameSettings.upscaler_mode == 3:
-				vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
-				vp.fsr_sharpness = 0.25
-				active_upscaler_label = "FSR 1.0"
-			vp.scaling_3d_scale = current_scale
+		_apply_drs_scale(float(drs["scale"]))
 
 	# Stage-2 Emergency Post-Process Relief if already at minimum resolution scale and still heavily over budget
 	var budget_ms: float = 1000.0 / float(maxi(30, target_fps))
 	if current_scale <= min_sc + 0.005 and ema_frame_ms > budget_ms * 1.25:
 		_emergency_time += delta
-		if _emergency_time >= 3.0 and emergency_relief_stage < 3:
+		if _emergency_time >= 2.2 and emergency_relief_stage < 3:
 			_emergency_time = 0.0
 			emergency_relief_stage += 1
 			_apply_to_scenes(prof)
@@ -419,6 +414,46 @@ func _process(delta: float) -> void:
 			_apply_to_scenes(prof)
 	else:
 		_emergency_time = maxf(0.0, _emergency_time - delta * 0.5)
+
+func _apply_drs_scale(new_scale: float) -> void:
+	current_scale = clampf(new_scale, 0.50, 1.00)
+	var vp: Viewport = get_viewport()
+	if vp != null:
+		if current_scale < 0.99 and vp.scaling_3d_mode == Viewport.SCALING_3D_MODE_BILINEAR and GameSettings.upscaler_mode == 3:
+			vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+			vp.fsr_sharpness = 0.25
+			vp.msaa_3d = Viewport.MSAA_DISABLED
+			active_upscaler_label = "FSR 2.2"
+		vp.scaling_3d_scale = current_scale
+
+func verify_drs_response_for_sim_ms(sim_ema_ms: float, total_sec: float = 2.0) -> float:
+	## Deterministic smoke-test hook proving live DRS actively lowers viewport.scaling_3d_scale < 1.0 when over budget.
+	var prev_scale: float = current_scale
+	var prev_ema: float = ema_frame_ms
+	var prev_over: float = _over_budget_time
+	var prev_under: float = _under_budget_time
+	var prof: Dictionary = get_profile_for_tier(effective_tier)
+	var min_sc: float = float(prof["min_scale"])
+	var max_sc: float = float(prof["max_scale"])
+	var target_fps: int = GameSettings.target_fps if GameSettings.target_fps > 0 else 60
+	var sim_scale: float = 1.0
+	var sim_over: float = 0.0
+	var sim_under: float = 0.0
+	var steps: int = maxi(1, int(roundf(total_sec / 0.1)))
+	for _i: int in range(steps):
+		var drs: Dictionary = evaluate_drs_step(sim_scale, sim_ema_ms, target_fps, min_sc, max_sc, sim_over, sim_under, 0.1)
+		sim_scale = float(drs["scale"])
+		sim_over = float(drs["over_s"])
+		sim_under = float(drs["under_s"])
+		if bool(drs["changed"]):
+			_apply_drs_scale(sim_scale)
+	var observed_vp_scale: float = get_viewport().scaling_3d_scale if get_viewport() != null else sim_scale
+	# Restore pre-test state cleanly so QA captures stay crisp
+	_over_budget_time = prev_over
+	_under_budget_time = prev_under
+	ema_frame_ms = prev_ema
+	_apply_drs_scale(prev_scale)
+	return observed_vp_scale
 
 static func get_summary_badge() -> String:
 	var t_idx: int = clampi(effective_tier, TIER_LOW, TIER_ULTRA)

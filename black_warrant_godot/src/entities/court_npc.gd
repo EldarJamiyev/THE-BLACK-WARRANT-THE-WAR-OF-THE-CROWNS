@@ -95,7 +95,7 @@ func get_interact_label() -> String:
 	return "Parley with %s" % display_name
 
 func _apply_courtier_garb_palette(node: Node, archetype: StringName) -> void:
-	## Applies grounded medieval fabric/leather albedo grading per Nano Banana 3 plate (preserving skin/eyes!)
+	## Applies grounded medieval fabric/leather albedo grading ONLY to clothing slots (NEVER darkens human skin/face slots!).
 	if node is MeshInstance3D:
 		var mi: MeshInstance3D = node as MeshInstance3D
 		if mi.mesh != null:
@@ -104,26 +104,52 @@ func _apply_courtier_garb_palette(node: Node, archetype: StringName) -> void:
 				if smat is BaseMaterial3D:
 					var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
 					var mn: String = bm.resource_name.to_lower()
-					if mn.contains("eye") or mn.contains("face") or mn.contains("bodymat"):
+					# Ensure faces/skin stay naturally lit & opaque across all courtiers!
+					if mn.contains("facemap") or mn.contains("face") or mn == "bodymat":
+						bm.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+						bm.albedo_color = Color(0.95, 0.84, 0.76)
+						bm.roughness = 0.70
+						bm.metallic = 0.0
+						mi.set_surface_override_material(s_i, bm)
+						continue
+					if mn.contains("eye"):
+						bm.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+						mi.set_surface_override_material(s_i, bm)
 						continue
 					if mn.contains("brass"):
 						bm.albedo_color = Color(0.86, 0.68, 0.30)
-						bm.metallic = 0.84
+						bm.metallic = 0.82
 						bm.roughness = 0.32
-					elif archetype == &"aliya":
+						mi.set_surface_override_material(s_i, bm)
+						continue
+					if archetype == &"aliya":
 						if mn.contains("material0003") or mn.contains("hair"):
-							bm.albedo_color = Color(0.14, 0.10, 0.09)
+							bm.albedo_color = Color(0.10, 0.075, 0.065)
 							bm.roughness = 0.82
+						elif mn.contains("bodymat.1") or mn.contains("collar"):
+							# Replace bright white nun-like collar/trim with rich dark plum velvet!
+							bm.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+							bm.albedo_color = Color(0.24, 0.09, 0.12)
+							bm.roughness = 0.86
 						else:
-							bm.albedo_color = Color(0.28, 0.10, 0.14)
-							bm.roughness = 0.88
+							bm.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+							bm.albedo_color = Color(0.38, 0.10, 0.15)
+							bm.roughness = 0.86
+						mi.set_surface_override_material(s_i, bm)
 					elif archetype == &"korvin":
-						bm.albedo_color = Color(0.24, 0.27, 0.32)
-						bm.roughness = 0.82
+						if mn.contains("coat") or mn.contains("pant") or mn.contains("cloth") or mn.contains("fabric") or mn.contains("tunic"):
+							bm.albedo_color = Color(0.26, 0.30, 0.36)
+							bm.roughness = 0.82
+							mi.set_surface_override_material(s_i, bm)
+						elif mn.contains("belt"):
+							bm.albedo_color = Color(0.24, 0.15, 0.09)
+							bm.roughness = 0.78
+							mi.set_surface_override_material(s_i, bm)
 					elif archetype == &"alistair":
-						bm.albedo_color = Color(0.46, 0.14, 0.18)
-						bm.roughness = 0.86
-					mi.set_surface_override_material(s_i, bm)
+						if mn.contains("coat") or mn.contains("pant") or mn.contains("cloth") or mn.contains("fabric") or mn.contains("robe"):
+							bm.albedo_color = Color(0.48, 0.14, 0.18)
+							bm.roughness = 0.84
+							mi.set_surface_override_material(s_i, bm)
 	for c: Node in node.get_children():
 		_apply_courtier_garb_palette(c, archetype)
 

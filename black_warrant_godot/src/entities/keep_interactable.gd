@@ -1,0 +1,19 @@
+class_name KeepInteractable
+extends StaticBody3D
+## KeepInteractable — Strongly-typed Layer-6 Great Hall interactable trigger (Armory, Vargan, War Table, Archive Lectern).
+
+var interact_label: String = ""
+var interact_callback: Callable = Callable()
+
+func configure(label_text: String, cb: Callable) -> void:
+	interact_label = label_text
+	interact_callback = cb
+	collision_layer = (1 << 5) # Layer 6: Interact
+	collision_mask = 0
+
+func get_interact_label() -> String:
+	return interact_label
+
+func on_interact(player: Node) -> void:
+	if interact_callback.is_valid():
+		interact_callback.call(player)

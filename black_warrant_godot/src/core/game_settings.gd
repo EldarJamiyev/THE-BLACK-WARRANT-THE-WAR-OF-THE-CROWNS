@@ -3,6 +3,7 @@ extends RefCounted
 ## GameSettings — Crash-safe ConfigFile persistence for graphics, audio, accessibility & controls (Rules #200, #221, #224).
 
 const CFG_PATH: String = "user://settings.cfg"
+const SETTINGS_VERSION: int = 2
 
 static var vsync_enabled: bool = true
 static var display_mode: int = 1 # 0=Windowed, 1=Borderless Fullscreen, 2=Exclusive Fullscreen
@@ -33,12 +34,25 @@ static func _is_automated_cli() -> bool:
 static func load_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(CFG_PATH) == OK:
+		var ver: int = int(cfg.get_value("meta", "version", 1))
 		vsync_enabled = bool(cfg.get_value("video", "vsync", true))
 		display_mode = clampi(int(cfg.get_value("video", "display_mode", 1)), 0, 2)
 		resolution_preset = clampi(int(cfg.get_value("video", "resolution_preset", 0)), 0, 3)
 		graphics_preset = clampi(int(cfg.get_value("video", "graphics_preset", 0)), 0, 4)
 		upscaler_mode = clampi(int(cfg.get_value("video", "upscaler_mode", 0)), 0, 3)
 		adaptive_scaling_enabled = bool(cfg.get_value("video", "adaptive_scaling", true))
+		# One-time migration from legacy v1 settings that defaulted integrated/laptop GPUs to Ultra (4)
+		if ver < SETTINGS_VERSION and graphics_preset == 4:
+			var hw_tier: int = AdaptiveGraphics.classify_hardware_tier(
+				RenderingServer.get_video_adapter_name(),
+				RenderingServer.get_video_adapter_vendor(),
+				OS.get_processor_count()
+			)
+			if hw_tier <= AdaptiveGraphics.TIER_MEDIUM:
+				graphics_preset = 0 # Auto (Adaptive -> Medium + FSR 2.2 + live DRS)
+				upscaler_mode = 0
+				adaptive_scaling_enabled = true
+				save_settings()
 		target_fps = clampi(int(cfg.get_value("video", "target_fps", 60)), 0, 240)
 		fog_quality = clampi(int(cfg.get_value("video", "fog_quality", 1)), 0, 2)
 		camera_sensitivity = clampf(float(cfg.get_value("access", "camera_sensitivity", 1.0)), 0.5, 2.0)
@@ -56,6 +70,7 @@ static func load_settings() -> void:
 
 static func save_settings() -> void:
 	var cfg := ConfigFile.new()
+	cfg.set_value("meta", "version", SETTINGS_VERSION)
 	cfg.set_value("video", "vsync", vsync_enabled)
 	cfg.set_value("video", "display_mode", display_mode)
 	cfg.set_value("video", "resolution_preset", resolution_preset)

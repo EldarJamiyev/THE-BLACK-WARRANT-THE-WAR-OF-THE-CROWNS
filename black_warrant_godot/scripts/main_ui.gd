@@ -61,6 +61,8 @@ func _ready() -> void:
 	add_child(adaptive_graphics)
 
 	campaign_hud.refresh_state()
+	keep_3d.process_mode = Node.PROCESS_MODE_DISABLED
+	battle_3d.process_mode = Node.PROCESS_MODE_DISABLED
 	_sync_world_labels_visibility()
 	AudioManager.play_mood("title")
 
@@ -543,7 +545,10 @@ func _launch_battle(enemy_name: String) -> void:
 	campaign_hud.visible = false
 	keep_hud.visible = false
 	keep_3d.exit_keep()
+	keep_3d.process_mode = Node.PROCESS_MODE_DISABLED
 	world_3d.visible = false
+	world_3d.process_mode = Node.PROCESS_MODE_DISABLED
+	battle_3d.process_mode = Node.PROCESS_MODE_INHERIT
 	battle_hud.visible = true
 	battle_hud.reset_hud_state()
 	battle_3d.start_battle(enemy_name)
@@ -551,9 +556,11 @@ func _launch_battle(enemy_name: String) -> void:
 
 func _exit_battle() -> void:
 	battle_3d.end_battle_and_hide()
+	battle_3d.process_mode = Node.PROCESS_MODE_DISABLED
 	battle_hud.visible = false
 	if damage_numbers != null:
 		damage_numbers.clear_all()
+	world_3d.process_mode = Node.PROCESS_MODE_INHERIT
 	world_3d.visible = true
 	world_3d.camera.make_current()
 	campaign_hud.visible = true
@@ -667,12 +674,17 @@ func _set_keep_mode(active_keep: bool) -> void:
 		campaign_hud.visible = false
 		battle_hud.visible = false
 		battle_3d.end_battle_and_hide()
+		battle_3d.process_mode = Node.PROCESS_MODE_DISABLED
 		world_3d.visible = false
+		world_3d.process_mode = Node.PROCESS_MODE_DISABLED
+		keep_3d.process_mode = Node.PROCESS_MODE_INHERIT
 		keep_hud.visible = true
 		keep_3d.enter_keep()
 	else:
 		keep_3d.exit_keep()
+		keep_3d.process_mode = Node.PROCESS_MODE_DISABLED
 		keep_hud.visible = false
+		world_3d.process_mode = Node.PROCESS_MODE_INHERIT
 		world_3d.visible = true
 		world_3d.camera.make_current()
 		campaign_hud.visible = true
@@ -714,6 +726,8 @@ func _process(_delta: float) -> void:
 		battle_hud.set_slow_mo_visual(battle_3d._slow_mo)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and campaign_hud != null and campaign_hud.visible:
+		campaign_hud.clear_all_rail_tooltips()
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_QUOTELEFT:
 			Events.dev_console_toggled.emit(not dev_console.visible)
@@ -744,14 +758,24 @@ func _run_automated_smoke_test() -> void:
 	_enter_campaign()
 	await get_tree().create_timer(0.3).timeout
 
-	# 1. Zero transparent/ghost settlement materials in World3D, AdaptiveGraphics active, Telemetry zero overlap, & Milestone 1 Living World!
+	# 1. Zero transparent/ghost settlement materials in World3D, AdaptiveGraphics Arc->Medium + live DRS drop, Telemetry zero overlap, & Milestone 1.5 Pause/Ride!
 	var trans_settle: int = world_3d.count_transparent_settlement_materials()
 	var ag_badge: String = AdaptiveGraphics.get_summary_badge()
+	var arc_tier: int = AdaptiveGraphics.classify_hardware_tier("Intel(R) Arc(TM) Graphics", "Intel", 12)
+	var drs_sim_scale: float = adaptive_graphics.verify_drs_response_for_sim_ms(32.0, 2.0)
 	var lod_ok: bool = world_3d.has_three_lod_mounted_party()
 	var ai_party_cnt: int = CampaignState.party_manager.parties.size() if CampaignState.party_manager != null else 0
+	# Assertion: While paused (speed == 0), AI party displacement == 0.0m!
+	CampaignState.set_speed(0)
+	var ai_before_prog: float = float(CampaignState.party_manager.parties[0].get("progress", 0.0)) if ai_party_cnt > 0 else 0.0
+	await get_tree().create_timer(0.25).timeout
+	var ai_after_prog: float = float(CampaignState.party_manager.parties[0].get("progress", 0.0)) if ai_party_cnt > 0 else 0.0
+	var ai_paused_delta: float = absf(ai_after_prog - ai_before_prog)
+	# Assertion: Clicking March Banner auto-unpauses (speed >= 1) and rides Eldar > 2.0m!
 	var p_before: Vector3 = world_3d.army_node.position
 	CampaignState.command_march_to("greybridge")
-	await get_tree().create_timer(0.55).timeout
+	var unpaused_spd: int = CampaignState.speed
+	await get_tree().create_timer(0.95).timeout
 	var p_after: Vector3 = world_3d.army_node.position
 	var rode_dist: float = p_before.distance_to(p_after)
 	var m_prog: float = CampaignState.march_progress
@@ -760,15 +784,20 @@ func _run_automated_smoke_test() -> void:
 	CampaignState.march_progress = 0.0
 	CampaignState.active_march_path.clear()
 	CampaignState.player_location_id = "blackthorne_keep"
+	settlement_inspector.inspect_settlement("valedorn_city")
 	telemetry_overlay.visible = true
 	await get_tree().process_frame
-	var tel_overlaps_dock: bool = telemetry_overlay.get_global_rect().intersects(campaign_hud.get_quick_jump_rect())
+	var tel_rect: Rect2 = telemetry_overlay.get_global_rect()
+	var tel_overlaps_dock: bool = tel_rect.intersects(campaign_hud.get_quick_jump_rect())
+	var tel_overlaps_insp: bool = tel_rect.intersects(settlement_inspector.get_global_rect())
+	var world_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 	telemetry_overlay.visible = false
-	print("[SMOKE] World3D transparent mats: %d | AdaptiveGraphics: %s | Telemetry overlaps dock: %s | M1 Mounted3LOD: %s | AIParties: %d | Rode: %.2fm (prog=%.2f)" % [
-		trans_settle, ag_badge, str(tel_overlaps_dock), str(lod_ok), ai_party_cnt, rode_dist, m_prog
+	settlement_inspector.visible = false
+	print("[SMOKE] World3D DC: %d | Trans: %d | AG: %s (ArcTier=%d, DRS@32ms=%.2f) | TelOverlap(dock=%s,insp=%s) | PausedAI=%.4f | UnpauseSpd=%d | Rode: %.2fm (prog=%.2f)" % [
+		world_dc, trans_settle, ag_badge, arc_tier, drs_sim_scale, str(tel_overlaps_dock), str(tel_overlaps_insp), ai_paused_delta, unpaused_spd, rode_dist, m_prog
 	])
-	if trans_settle > 0 or tel_overlaps_dock or not lod_ok or ai_party_cnt < 15 or rode_dist < 0.05 or AdaptiveGraphics.effective_tier < AdaptiveGraphics.TIER_LOW or AdaptiveGraphics.effective_tier > AdaptiveGraphics.TIER_ULTRA:
-		push_error("[SMOKE] FAIL: World3D material, Telemetry overlap, Milestone 1 Living World, or graphics tier check failed!")
+	if trans_settle > 0 or world_dc >= 550 or arc_tier != AdaptiveGraphics.TIER_MEDIUM or drs_sim_scale >= 1.0 or tel_overlaps_dock or tel_overlaps_insp or not lod_ok or ai_party_cnt < 15 or ai_paused_delta > 0.0001 or unpaused_spd < 1 or rode_dist < 2.0:
+		push_error("[SMOKE] FAIL: Milestone 1.5 World3D/DRS/DrawCalls/Pause/Ride/Telemetry check failed!")
 		failed = true
 
 	# 2. Foreign Crowns Elector click updates Elector Dossier to Arch-Prelate Solon Vane (lumenhold)
@@ -792,6 +821,12 @@ func _run_automated_smoke_test() -> void:
 	var korvin_sel: String = _active_court_screen.get_selected_character_name() if is_instance_valid(_active_court_screen) else ""
 	var topic_chips: int = _active_court_screen.get_topic_chip_count() if is_instance_valid(_active_court_screen) else 0
 	var korvin_ok: bool = korvin_sel.to_lower().contains("korvin varga")
+	# Assertion: Clicking a Royal Court topic chip increments parley exchange count by EXACTLY 1 (never 2!)
+	var ex_before: int = _active_court_screen.get_parley_exchange_count() if is_instance_valid(_active_court_screen) else -1
+	if is_instance_valid(_active_court_screen):
+		_active_court_screen.trigger_topic_chip(0)
+	var ex_after: int = _active_court_screen.get_parley_exchange_count() if is_instance_valid(_active_court_screen) else -1
+	var chip_delta: int = ex_after - ex_before
 	var aliya_dict: Dictionary = {}
 	for cv: Variant in Vault.characters:
 		var cd: Dictionary = cv as Dictionary
@@ -800,40 +835,47 @@ func _run_automated_smoke_test() -> void:
 			break
 	var rep_grain: String = CampaignState.generate_offline_parley_reply(aliya_dict, "Report winter grain", "winter_grain")
 	var rep_deep: String = CampaignState.generate_offline_parley_reply(aliya_dict, "Report Deep Reach", "deep_reach")
-	var rep_hi: String = CampaignState.generate_offline_parley_reply(aliya_dict, "hello", "")
-	var parley_ok: bool = (rep_grain != rep_deep) and (rep_hi != rep_grain) and (not rep_grain.contains("Evelyn Harwell")) and (not rep_grain.contains("[Archive")) and (not rep_grain.contains("Trust "))
-	print("[SMOKE] Royal Court open: %d ms | Korvin sel: '%s' (%s) | Topic chips: %d | Parley clean: %s" % [court_ms, korvin_sel, str(korvin_ok), topic_chips, str(parley_ok)])
-	if court_ms > 500 or not korvin_ok or topic_chips < 3 or not parley_ok:
+	var rep_hi: String = CampaignState.generate_offline_parley_reply(aliya_dict, "hi", "")
+	var rep_hey: String = CampaignState.generate_offline_parley_reply(aliya_dict, "hey", "")
+	var rep_gib: String = CampaignState.generate_offline_parley_reply(aliya_dict, "weqe", "")
+	var parley_ok: bool = (rep_grain != rep_deep) and (rep_hi != rep_grain) and (rep_hi != rep_gib) and (rep_hey != rep_gib) and (not rep_grain.contains("Evelyn Harwell")) and (not rep_grain.contains("[Archive")) and (not rep_grain.contains("Trust "))
+	print("[SMOKE] Royal Court open: %d ms | Korvin: '%s' (%s) | Chips: %d | ChipDelta: %d | Parley clean: %s" % [court_ms, korvin_sel, str(korvin_ok), topic_chips, chip_delta, str(parley_ok)])
+	if court_ms > 500 or not korvin_ok or topic_chips < 3 or chip_delta != 1 or not parley_ok:
 		failed = true
 	_close_modal()
 
-	# 4. Keep3D checks: labels hidden, Vargan visible, courtiers non-T/A-pose, ZERO circular stands, Eldar excluded from interactables, grip < 0.05m
+	# 4. Keep3D checks: labels hidden, World3D disabled, Keep3D DC < 300, Vargan visible, courtiers non-T/A-pose, ZERO circular stands, Eldar excluded, grip < 0.05m
 	_set_keep_mode(true)
 	await get_tree().create_timer(0.45).timeout
-	if labels_layer.visible:
-		push_error("[SMOKE] FAIL: labels_layer remained visible inside Keep!")
+	if labels_layer.visible or world_3d.visible or world_3d.process_mode != Node.PROCESS_MODE_DISABLED:
+		push_error("[SMOKE] FAIL: labels_layer or World3D remained active inside Keep!")
 		failed = true
+	var keep_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 	var vargan_vol: float = keep_3d.get_vargan_aabb_volume()
 	var max_arm_deg: float = keep_3d.get_courtier_max_arm_angle_deg()
 	var has_stands: bool = keep_3d.has_any_circular_base_stands()
 	var eldar_interact: bool = keep_3d.has_eldar_in_interactables()
 	var keep_grip: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("right")
 	var keep_grip_l: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("left")
-	print("[SMOKE] Keep Vargan vol: %.4f m3 | Arm deg: %.1f | Stands: %s | Eldar interact: %s | Grip R: %.5f L: %.5f" % [vargan_vol, max_arm_deg, str(has_stands), str(eldar_interact), keep_grip, keep_grip_l])
-	if vargan_vol <= 0.05 or max_arm_deg >= 35.0 or has_stands or eldar_interact or keep_grip >= 0.05 or keep_grip_l >= 0.05:
-		push_error("[SMOKE] FAIL: Keep3D rig/vargan/stand/interact check failed!")
+	print("[SMOKE] Keep3D DC: %d | Vargan vol: %.4f m3 | Arm deg: %.1f | Stands: %s | Eldar interact: %s | Grip R: %.5f L: %.5f" % [keep_dc, vargan_vol, max_arm_deg, str(has_stands), str(eldar_interact), keep_grip, keep_grip_l])
+	if keep_dc >= 300 or vargan_vol <= 0.05 or max_arm_deg >= 35.0 or has_stands or eldar_interact or keep_grip >= 0.05 or keep_grip_l >= 0.05:
+		push_error("[SMOKE] FAIL: Keep3D DC/rig/vargan/stand/interact check failed!")
 		failed = true
 
-	# 5. Battle3D active combat + Battle #1 -> Battle #2 state-leak check (dispatch empty & order reset to shieldwall!)
+	# 5. Battle3D active combat + Telemetry zero overlap with FIELD DISPATCH + Battle #1 -> Battle #2 state-leak check
 	_set_keep_mode(false)
 	_launch_battle("Smoke Test Vanguard")
 	await get_tree().create_timer(4.2).timeout
+	telemetry_overlay.visible = true
+	await get_tree().process_frame
+	var tel_overlaps_dispatch: bool = telemetry_overlay.get_global_rect().intersects(battle_hud.get_field_dispatch_rect())
+	telemetry_overlay.visible = false
 	var underwater: int = battle_3d.count_underwater_soldiers()
 	var battle_grip: float = battle_3d.get_max_socket_grip_error()
 	var corpse_float: float = battle_3d.get_max_corpse_float_error()
 	var draw_calls: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	print("[SMOKE] Battle t=4.2s underwater: %d | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | FontFile OK: %s" % [underwater, battle_grip, corpse_float, draw_calls, str(UITokens.font_display() is FontFile)])
-	if underwater > 0 or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 1500:
+	print("[SMOKE] Battle t=4.2s underwater: %d | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | TelDispatchOverlap: %s | FontFile OK: %s" % [underwater, battle_grip, corpse_float, draw_calls, str(tel_overlaps_dispatch), str(UITokens.font_display() is FontFile)])
+	if underwater > 0 or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 1500 or tel_overlaps_dispatch:
 		failed = true
 
 	# Trigger order change + synthetic dispatch event in Battle #1, exit, launch Battle #2 and assert ZERO state leak!

@@ -38,6 +38,12 @@ var target_cam_yaw: float = 0.45
 
 var _dragging_pan: bool = false
 var _dragging_rot: bool = false
+var _lmb_down_pos: Vector2 = Vector2.ZERO
+var _glide_active: bool = false
+var _glide_t: float = 0.0
+var _glide_duration: float = 0.58
+var _glide_start_pos: Vector3 = Vector3.ZERO
+var _glide_start_dist: float = 22.0
 var _settlement_positions: Dictionary = {}
 var _settlement_labels: Dictionary = {}
 var _loaded_glb_scenes: Dictionary = {}
@@ -345,6 +351,7 @@ func _make_crag_foundation(top_rad: float, bot_rad: float, depth: float, overlap
 	var rock_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.56, 0.55, 0.52), Vector3(0.45, 0.45, 0.45), true, 0.94, 0.01, 0.90)
 	mi.material_override = rock_mat
 	mi.position.y = overlap_top - 0.14 - total_h * 0.5
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
 
 func _make_stylized_keep(pol_color: Color, is_capital: bool, slope_drop: float = 0.0) -> Node3D:
@@ -509,8 +516,19 @@ var _biome_prefab_cache: Dictionary = {}
 var _settlement_footprints: Array[Dictionary] = []
 var _steppe_zones: Array[Vector3] = []
 
+func _set_shadow_and_range_recursive(node: Node, cast_shadows: bool, max_vis_range: float = 0.0) -> void:
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if max_vis_range > 0.0:
+			mi.visibility_range_end = max_vis_range
+			mi.visibility_range_end_margin = 12.0
+			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	for child: Node in node.get_children():
+		_set_shadow_and_range_recursive(child, cast_shadows, max_vis_range)
+
 func _enforce_opaque_settlement_materials(node: Node) -> void:
-	## Hard Invariant: zero ghost/X-ray translucent stonework on any watchtower or settlement mesh!
+	## Hard Invariant: zero ghost/X-ray translucent stonework & zero blown-out rocket-thruster tower glow!
 	if node is MeshInstance3D:
 		var mi: MeshInstance3D = node as MeshInstance3D
 		if mi.mesh != null:
@@ -522,6 +540,8 @@ func _enforce_opaque_settlement_materials(node: Node) -> void:
 					bm.cull_mode = BaseMaterial3D.CULL_BACK
 					bm.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
 					bm.roughness = maxf(0.68, bm.roughness)
+					if bm.emission_enabled:
+						bm.emission_energy_multiplier = minf(bm.emission_energy_multiplier, 0.45)
 					mi.set_surface_override_material(s_i, bm)
 	for child: Node in node.get_children():
 		_enforce_opaque_settlement_materials(child)
@@ -614,7 +634,8 @@ func _classify_settlement_biome_prefab(s: Dictionary, u: float, v: float, pos: V
 	var is_steppe: bool = sid.contains("kara") or sname.contains("kuduk") or sid.contains("ordo") or sname.contains("tengir") or sid.contains("altai") or sname.contains("bazar") or sname.contains("bazaar") or biome.contains("steppe") or biome.contains("desert") or biome.contains("arid") or biome.contains("oasis") or pol_id.contains("khagan") or pol_id.contains("steppe") or pol_id.contains("qara")
 
 	if is_port:
-		return { "prefab": "naval_harbor_with_docks", "span": 3.4 if pop >= 40000 else 2.5, "foot": 4.2, "coastal": true, "steppe": false }
+		var port_span: float = 4.4 if (sid == "krakens_reach" or is_cap or pop >= 40000) else 2.8
+		return { "prefab": "naval_harbor_with_docks", "span": port_span, "foot": 4.4, "coastal": true, "steppe": false }
 	if is_steppe:
 		return { "prefab": "steppe_citadel", "span": 3.1 if is_cap else 2.3, "foot": 3.6, "coastal": false, "steppe": true }
 	# Grand Imperial Cathedral Capitals (Valedorn & Aurevannis) get unique Gothic Cathedral Citadel silhouette!
@@ -646,9 +667,9 @@ func _build_settlements_3d() -> void:
 		var is_cap: bool = bool(s.get("isCapital", false))
 		var pol_col: Color = Vault.get_polity_color(str(s.get("polityId", "")))
 		var spec: Dictionary = _classify_settlement_biome_prefab(s, u, v, pos)
-		# Clamp naval ports strictly to coastal water/landline so zero harbors float or drown
+		# Clamp naval ports cleanly above OceanWater3D (y=0.14) so Kraken's Reach piers & cogs sit visibly on the shoreline!
 		if bool(spec["coastal"]):
-			pos.y = clampf(pos.y, 0.22, 0.55)
+			pos.y = clampf(pos.y, 0.36, 0.58)
 		if bool(spec["steppe"]):
 			_steppe_zones.append(pos)
 		_settlement_positions[sid] = pos
@@ -683,37 +704,46 @@ func _build_settlements_3d() -> void:
 			node.add_child(fire)
 			_beacon_lights.append(fire)
 		elif sid == "frostgate":
-			node.add_child(_make_crag_foundation(1.38, 1.56, maxf(4.6, slope_drop + 3.4), 0.18))
+			node.add_child(_make_crag_foundation(1.18, 1.38, maxf(4.2, slope_drop + 3.0), 0.08))
 			custom_glb = _instantiate_glb_normalized("frostgate-redoubt", 2.9, 0.42)
-			node.add_child(_make_woodsmoke_plume(Vector3(0.0, 1.35, 0.2)))
+			if custom_glb != null:
+				_enforce_opaque_settlement_materials(custom_glb)
+			node.add_child(_make_woodsmoke_plume(Vector3(0.0, 1.25, 0.15)))
 			var fire2 := OmniLight3D.new()
-			fire2.light_color = Color(1.0, 0.58, 0.24)
-			fire2.light_energy = 1.6
-			fire2.omni_range = 5.5
-			fire2.position = Vector3(0.0, 1.5, 0.6)
+			fire2.light_color = Color(1.0, 0.62, 0.28)
+			fire2.light_energy = 0.65
+			fire2.omni_range = 3.4
+			fire2.position = Vector3(0.0, 1.3, 0.4)
 			node.add_child(fire2)
 			_beacon_lights.append(fire2)
 		elif sid == "greybridge":
-			node.add_child(_make_crag_foundation(0.95, 1.10, maxf(4.2, slope_drop + 3.2), 0.14))
-			custom_glb = _instantiate_glb_normalized("greybridge-crossing", 2.3, 0.28)
+			# Compact sunken abutment foundation (eliminates grey circular crater disc below Greybridge Bastion!)
+			node.add_child(_make_crag_foundation(0.50, 0.62, maxf(3.6, slope_drop + 2.8), -0.18))
+			custom_glb = _instantiate_glb_normalized("greybridge-crossing", 2.3, 0.34)
 		elif sid == "widows_notch":
-			node.add_child(_make_crag_foundation(1.18, 1.34, maxf(5.2, slope_drop + 3.8), 0.18))
+			node.add_child(_make_crag_foundation(1.05, 1.22, maxf(4.8, slope_drop + 3.4), 0.06))
 			custom_glb = _instantiate_glb_normalized("widows-notch", 2.5, 0.44)
 		else:
-			if not bool(spec["coastal"]):
+			var is_coastal_seat: bool = bool(spec["coastal"])
+			if not is_coastal_seat:
 				node.position.y -= minf(0.24, slope_drop * 0.18 + 0.08)
-			custom_glb = _get_biome_settlement_prefab(str(spec["prefab"]), float(spec["span"]), 0.16)
+			custom_glb = _get_biome_settlement_prefab(str(spec["prefab"]), float(spec["span"]), 0.04 if is_coastal_seat else 0.16)
 			if custom_glb == null:
 				custom_glb = _make_stylized_keep(pol_col, is_cap, slope_drop)
+			var is_hero_seat: bool = sid == "valedorn_city" or sid == "aurevannis" or sid == "krakens_reach" or sid == "rimegard"
+			var vis_end: float = 0.0 if (is_cap or is_hero_seat) else 72.0
+			_set_shadow_and_range_recursive(custom_glb, is_hero_seat, vis_end)
 			if is_cap:
 				var glow := OmniLight3D.new()
 				glow.light_color = Color(1.0, 0.78, 0.46)
-				glow.light_energy = 1.6
-				glow.omni_range = 6.5
-				glow.position = Vector3(0.0, 1.8, 0.0)
+				glow.light_energy = 1.15
+				glow.omni_range = 5.5
+				glow.position = Vector3(0.0, 1.6, 0.0)
 				node.add_child(glow)
 
 		if custom_glb != null:
+			if sid == "greybridge" or sid == "widows_notch":
+				_set_shadow_and_range_recursive(custom_glb, true, 120.0)
 			node.add_child(custom_glb)
 
 	# Clean up cached unparented prototype nodes so zero orphan nodes remain!
@@ -1162,29 +1192,30 @@ func _build_instanced_forests() -> void:
 	_pine_forest_mmi = mmi
 
 func _make_woodsmoke_plume(pos: Vector3) -> GPUParticles3D:
+	# Subtle wispy hearth woodsmoke (85% reduced from oversized orange/grey plumes!)
 	var gp := GPUParticles3D.new()
 	gp.position = pos
-	gp.amount = 24
-	gp.lifetime = 4.2
+	gp.amount = 8
+	gp.lifetime = 2.4
 	var pmat := ParticleProcessMaterial.new()
 	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
-	pmat.emission_sphere_radius = 0.16
-	pmat.direction = Vector3(0.35, 1.0, 0.15)
-	pmat.spread = 14.0
-	pmat.initial_velocity_min = 0.32
-	pmat.initial_velocity_max = 0.65
-	pmat.gravity = Vector3(0.18, 0.08, 0.06)
-	pmat.scale_min = 0.28
-	pmat.scale_max = 0.95
+	pmat.emission_sphere_radius = 0.08
+	pmat.direction = Vector3(0.25, 1.0, 0.10)
+	pmat.spread = 10.0
+	pmat.initial_velocity_min = 0.16
+	pmat.initial_velocity_max = 0.34
+	pmat.gravity = Vector3(0.08, 0.04, 0.03)
+	pmat.scale_min = 0.12
+	pmat.scale_max = 0.28
 	var cgrad := Gradient.new()
 	cgrad.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
-	cgrad.colors = PackedColorArray([Color(0.76, 0.78, 0.82, 0.055), Color(0.68, 0.72, 0.76, 0.032), Color(0.65, 0.70, 0.75, 0.0)])
+	cgrad.colors = PackedColorArray([Color(0.76, 0.78, 0.82, 0.024), Color(0.68, 0.72, 0.76, 0.014), Color(0.65, 0.70, 0.75, 0.0)])
 	var cramp := GradientTexture1D.new()
 	cramp.gradient = cgrad
 	pmat.color_ramp = cramp
 	gp.process_material = pmat
 	var q := QuadMesh.new()
-	q.size = Vector2(0.75, 0.75)
+	q.size = Vector2(0.32, 0.32)
 	var fgrad := Gradient.new()
 	fgrad.offsets = PackedFloat32Array([0.0, 0.6, 1.0])
 	fgrad.colors = PackedColorArray([Color(1, 1, 1, 0.85), Color(0.9, 0.92, 0.95, 0.32), Color(1, 1, 1, 0.0)])
@@ -1265,6 +1296,11 @@ func _eval_road_bezier(a_id: String, b_id: String, t_val: float) -> Vector3:
 	var perp: Vector3 = Vector3(-dir_ab.z, 0.0, dir_ab.x).normalized() if dir_ab.length_squared() > 0.01 else Vector3.RIGHT
 	var curve_sign: float = 1.0 if ((a_id.hash() + b_id.hash()) % 2 == 0) else -1.0
 	var mid_ctrl: Vector3 = pa.lerp(pb, 0.5) + perp * (dist * 0.085 * curve_sign)
+	# Keep road Bezier curves out of steep alpine waterfall chutes!
+	var mu: float = clampf(mid_ctrl.x / WORLD_W + 0.5, 0.0, 1.0)
+	var mv: float = clampf(mid_ctrl.z / WORLD_H + 0.5, 0.0, 1.0)
+	if _sample_river_at_uv(mu, mv) > 0.22:
+		mid_ctrl = pa.lerp(pb, 0.5) - perp * (dist * 0.12 * curve_sign)
 	var t: float = clampf(t_val, 0.0, 1.0)
 	var omt: float = 1.0 - t
 	var p: Vector3 = pa * (omt * omt) + mid_ctrl * (2.0 * omt * t) + pb * (t * t)
@@ -1309,10 +1345,11 @@ func _build_frontier_raiders() -> void:
 		var proto: Node3D = proto_caravan if kind == "caravan" else proto_warband
 		if proto != null:
 			var inst: Node3D = proto.duplicate() as Node3D
-			var sc: float = 0.28 if kind == "messenger" else (0.34 if kind == "caravan" else 0.36)
+			var sc: float = 0.18 if kind == "messenger" else (0.21 if kind == "caravan" else 0.22)
 			inst.scale = Vector3.ONE * sc
-			var col: Color = Color(0.68, 0.14, 0.14) if hostile else (Color(0.84, 0.68, 0.30) if kind == "caravan" else Vault.get_polity_color(str(p.get("polity_id", "garamov_domain"))))
+			var col: Color = Color(0.62, 0.13, 0.13) if hostile else (Color(0.76, 0.60, 0.26) if kind == "caravan" else Vault.get_polity_color(str(p.get("polity_id", "garamov_domain"))))
 			_tint_party_mesh(inst, col)
+			_set_shadow_and_range_recursive(inst, false, 115.0)
 			pnode.add_child(inst)
 		holder.add_child(pnode)
 		_world_party_nodes[pid] = pnode
@@ -1322,25 +1359,27 @@ func _build_frontier_raiders() -> void:
 		proto_warband.free()
 
 func _build_player_army() -> void:
-	## 3-LOD Mounted Eldar Garamov on Mortuus + Escort Party (Close Tracking -> Regional Ride -> Strategic Banner)!
+	## 3-LOD Mounted Eldar Garamov on Mortuus + Escort Party (scaled 55% down to grounded tabletop proportions, matte slate-steel!)
 	army_node = Node3D.new()
 	army_node.name = "MountedParty3D"
 
-	# LOD 0 — Close Tracking (cam_dist < 24): Full detailed Eldar on Mortuus + 2 Black Banner outriders + hoof dust
+	# LOD 0 — Close Tracking (cam_dist < 26): Grounded scale Eldar on Mortuus + 2 Black Banner outriders + hoof dust
 	_party_lod_close = Node3D.new()
 	_party_lod_close.name = "LOD_Close_Mounted"
 	var mounted_close: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/parties/mounted_eldar_mortuus.glb")
 	if mounted_close != null:
-		mounted_close.scale = Vector3.ONE * 0.44
+		mounted_close.scale = Vector3.ONE * 0.20
+		_set_shadow_and_range_recursive(mounted_close, false, 0.0)
 		_party_lod_close.add_child(mounted_close)
 	army_node.add_child(_party_lod_close)
 
-	# LOD 1 — Regional Zoom (24 <= cam_dist < 58): Crisp mounted rider + standard at elevated regional scale
+	# LOD 1 — Regional Zoom (26 <= cam_dist < 58): Crisp mounted rider + standard at elevated regional scale
 	_party_lod_regional = Node3D.new()
 	_party_lod_regional.name = "LOD_Regional_Mounted"
 	if mounted_close != null:
 		var mounted_reg: Node3D = mounted_close.duplicate() as Node3D
-		mounted_reg.scale = Vector3.ONE * 0.62
+		mounted_reg.scale = Vector3.ONE * 0.28
+		_set_shadow_and_range_recursive(mounted_reg, false, 0.0)
 		_party_lod_regional.add_child(mounted_reg)
 	_party_lod_regional.visible = false
 	army_node.add_child(_party_lod_regional)
@@ -1350,7 +1389,8 @@ func _build_player_army() -> void:
 	_party_lod_strategic.name = "LOD_Strategic_Banner"
 	var strat_piece: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/settlements/tabletop_war_banner.glb")
 	if strat_piece != null:
-		strat_piece.scale = Vector3.ONE * 0.56
+		strat_piece.scale = Vector3.ONE * 0.42
+		_set_shadow_and_range_recursive(strat_piece, false, 0.0)
 		_party_lod_strategic.add_child(strat_piece)
 	_party_lod_strategic.visible = false
 	army_node.add_child(_party_lod_strategic)
@@ -1470,15 +1510,15 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 
 	if sun_light != null:
 		sun_light.directional_shadow_mode = (
-			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if shadow_tier <= 0
+			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if shadow_tier <= 1
 			else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 		)
-		var shadow_dists: Array[float] = [140.0, 185.0, 220.0, 260.0]
+		var shadow_dists: Array[float] = [110.0, 145.0, 195.0, 240.0]
 		sun_light.directional_shadow_max_distance = shadow_dists[clampi(shadow_tier, 0, 3)]
 
 	if _pine_forest_mmi != null:
 		_pine_forest_mmi.cast_shadow = (
-			GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if tier <= 1
+			GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if tier <= 2
 			else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		)
 
@@ -1493,8 +1533,15 @@ func focus_settlement(settlement_id: String, instant: bool = false) -> void:
 	target_cam_pos = p
 	target_cam_dist = 11.8 if title_orbit_mode else 20.5
 	if instant:
+		_glide_active = false
 		cam_target = target_cam_pos
 		cam_dist = target_cam_dist
+	else:
+		# Fast 0.58s cubic ease-out glide across the continent (never 16-second sluggish crawl!)
+		_glide_start_pos = cam_target
+		_glide_start_dist = cam_dist
+		_glide_t = 0.0
+		_glide_active = true
 
 func set_lens(mode: String) -> void:
 	if terrain_mat == null or ocean_mat == null:
@@ -1541,6 +1588,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_dragging_rot = event.pressed
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
+				_lmb_down_pos = event.position
 				var hit_party: Dictionary = _pick_nearest_world_party(event.position)
 				if not hit_party.is_empty():
 					party_encounter_clicked.emit(hit_party)
@@ -1551,15 +1599,22 @@ func _unhandled_input(event: InputEvent) -> void:
 						settlement_clicked.emit(hit)
 					else:
 						_dragging_pan = true
+						_glide_active = false
 						party_follow_mode = false
 			else:
+				var was_click: bool = _dragging_pan and event.position.distance_to(_lmb_down_pos) < 7.0
 				_dragging_pan = false
+				if was_click:
+					_command_click_to_ride_terrain(event.position)
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 			var hit_r := _pick_nearest_settlement(event.position)
 			if not hit_r.is_empty():
 				settlement_right_clicked.emit(hit_r)
+			else:
+				_command_click_to_ride_terrain(event.position)
 	elif event is InputEventMouseMotion:
 		if _dragging_pan:
+			_glide_active = false
 			var pan_scale := cam_dist * 0.0018
 			var right := camera.global_transform.basis.x
 			var fwd := Vector3(-right.z, 0.0, right.x).normalized()
@@ -1567,6 +1622,33 @@ func _unhandled_input(event: InputEvent) -> void:
 			target_cam_pos -= fwd * event.relative.y * pan_scale
 		elif _dragging_rot:
 			target_cam_yaw -= event.relative.x * 0.005
+
+func _command_click_to_ride_terrain(screen_pos: Vector2) -> void:
+	## Bannerlord Smart-Pause Click-to-Ride: clicking open road/terrain rides Eldar & Mortuus toward the clicked region!
+	if camera == null:
+		return
+	var ray_o: Vector3 = camera.project_ray_origin(screen_pos)
+	var ray_d: Vector3 = camera.project_ray_normal(screen_pos)
+	if absf(ray_d.y) < 0.001:
+		return
+	var plane_y: float = maxf(0.4, cam_target.y)
+	var t_hit: float = (plane_y - ray_o.y) / ray_d.y
+	if t_hit <= 0.0 or t_hit > 420.0:
+		return
+	var hit_p: Vector3 = ray_o + ray_d * t_hit
+	var best_sid: String = ""
+	var best_d2: float = 999999.0
+	for sid_v: Variant in _settlement_positions.keys():
+		var sid: String = str(sid_v)
+		if sid == CampaignState.player_location_id:
+			continue
+		var sp: Vector3 = _settlement_positions[sid] as Vector3
+		var d2: float = Vector2(sp.x - hit_p.x, sp.z - hit_p.z).length_squared()
+		if d2 < best_d2:
+			best_d2 = d2
+			best_sid = sid
+	if not best_sid.is_empty() and best_d2 < 36.0 * 36.0:
+		CampaignState.command_march_to(best_sid)
 
 func _pick_nearest_world_party(screen_pos: Vector2) -> Dictionary:
 	if CampaignState.party_manager == null:
@@ -1631,10 +1713,11 @@ func _process(delta: float) -> void:
 		_sky_mat.sky_horizon_color = _sky_mat.sky_horizon_color.lerp(hor_col, 1.0 - exp(-delta * 2.5))
 		_world_env.fog_light_color = _sky_mat.sky_horizon_color * 0.88
 
-	# Update subtle hammered-brass 3D selection ring around selected settlement (only when clicking non-default or active)
+	# Show subtle brass selection ring ONLY while the Settlement Inspector is open (eliminates stray floating ring near Aurevannis!)
 	if _selection_ring != null:
 		var sel_id: String = CampaignState.selected_settlement_id
-		if not title_orbit_mode and sel_id != "blackthorne_keep" and _settlement_positions.has(sel_id):
+		var inspector_open: bool = _inspector_occluder_rect.size.x > 10.0
+		if not title_orbit_mode and inspector_open and _settlement_positions.has(sel_id):
 			var sp: Vector3 = _settlement_positions[sel_id]
 			_selection_ring.visible = true
 			_selection_ring.position = sp + Vector3(0.0, 0.08, 0.0)
@@ -1688,6 +1771,8 @@ func _process(delta: float) -> void:
 			pn.position = rp + Vector3(0.0, bob, 0.0)
 			if rp.distance_squared_to(ahead) > 0.001:
 				pn.look_at(Vector3(ahead.x, pn.position.y, ahead.z), Vector3.UP)
+				if CampaignState.speed > 0:
+					pn.rotation.x += sin(t * 7.5 + float(pid.hash() % 11)) * 0.07
 			pn.visible = (not title_orbit_mode) and (camera == null or pn.position.distance_to(camera.global_position) < 135.0)
 			# Dynamic Smart-Pause encounter check when Eldar rides within 2.4m of a hostile warband!
 			if not title_orbit_mode and not GameSettings._is_automated_cli() and CampaignState.speed > 0 and not CampaignState.march_target_id.is_empty():
@@ -1726,10 +1811,13 @@ func _process(delta: float) -> void:
 			var mix_p: Vector3 = _eval_road_bezier(a_id, b_id, CampaignState.march_progress)
 			var ahead_p: Vector3 = _eval_road_bezier(a_id, b_id, minf(1.0, CampaignState.march_progress + 0.035))
 			var gait_hz: float = 11.5 if CampaignState.speed >= 3 else (8.8 if CampaignState.speed == 2 else 6.8)
-			var gallop_bob: float = absf(sin(t * gait_hz)) * (0.07 if CampaignState.speed > 0 else 0.0)
+			var gallop_bob: float = absf(sin(t * gait_hz)) * (0.065 if CampaignState.speed > 0 else 0.0)
 			army_node.position = mix_p + Vector3(0.0, gallop_bob, 0.0)
 			if mix_p.distance_squared_to(ahead_p) > 0.001:
 				army_node.look_at(Vector3(ahead_p.x, army_node.position.y, ahead_p.z), Vector3.UP)
+				if CampaignState.speed > 0:
+					army_node.rotation.x += sin(t * gait_hz) * 0.09
+					army_node.rotation.z += cos(t * gait_hz * 0.5) * 0.05
 			_update_multi_hop_march_path_visual(a_id, b_id, CampaignState.march_progress)
 		else:
 			var camp_p: Vector3 = a_pos + Vector3(2.8, 0.0, 2.0)
@@ -1762,10 +1850,12 @@ func _process(delta: float) -> void:
 		if Input.is_key_pressed(KEY_E):
 			target_cam_yaw -= delta * 1.25 * GameSettings.camera_sensitivity
 		if move.length() > 0.01:
+			_glide_active = false
 			party_follow_mode = false
 			move = move.normalized().rotated(Vector3.UP, cam_yaw)
 			target_cam_pos += move * cam_dist * 0.85 * delta
 		elif party_follow_mode and army_node != null:
+			_glide_active = false
 			target_cam_pos = Vector3(army_node.position.x, 0.0, army_node.position.z)
 
 		target_cam_pos.x = clampf(target_cam_pos.x, -WORLD_W * 0.48, WORLD_W * 0.48)
@@ -1773,10 +1863,18 @@ func _process(delta: float) -> void:
 		var zoom_t := clampf((cam_dist - 9.0) / 125.0, 0.0, 1.0)
 		cam_pitch = lerpf(-0.30, -1.18, pow(zoom_t, 0.82))
 
-	var damp := 1.0 - exp(-delta * 7.5)
-	cam_target = cam_target.lerp(target_cam_pos, damp)
-	cam_dist = lerpf(cam_dist, target_cam_dist, damp)
-	cam_yaw = lerpf(cam_yaw, target_cam_yaw, damp)
+	if _glide_active:
+		_glide_t = minf(1.0, _glide_t + delta / maxf(0.1, _glide_duration))
+		var ease_out: float = 1.0 - pow(1.0 - _glide_t, 3.0)
+		cam_target = _glide_start_pos.lerp(target_cam_pos, ease_out)
+		cam_dist = lerpf(_glide_start_dist, target_cam_dist, ease_out)
+		if _glide_t >= 1.0:
+			_glide_active = false
+	else:
+		var damp := 1.0 - exp(-delta * 7.5)
+		cam_target = cam_target.lerp(target_cam_pos, damp)
+		cam_dist = lerpf(cam_dist, target_cam_dist, damp)
+	cam_yaw = lerpf(cam_yaw, target_cam_yaw, 1.0 - exp(-delta * 7.5))
 
 	camera_rig.position = cam_target
 	var offset := Vector3(0.0, sin(-cam_pitch) * cam_dist, cos(-cam_pitch) * cam_dist).rotated(Vector3.UP, cam_yaw)

@@ -279,34 +279,25 @@ func set_cape_motion(speed_ratio: float) -> void:
 		csm.set_shader_parameter("wind_speed", lerpf(1.7, 3.6, clampf(speed_ratio, 0.0, 1.0)))
 
 func set_head_visible(vis: bool) -> void:
-	## Hides Helmet/Head surfaces whenever SpringArm3D pulls < 0.75m so camera NEVER clips inside Eldar's helmet!
-	var want_hidden: bool = not vis
-	if _head_hidden == want_hidden:
+	set_first_person_culled(not vis)
+
+func set_first_person_culled(culled: bool) -> void:
+	## Sets Eldar's meshes to SHADOWS_ONLY whenever camera pulls < 0.88m or FPS mode is active (0% helmet/pauldron/neck clipping!).
+	if _head_hidden == culled:
 		return
-	_head_hidden = want_hidden
+	_head_hidden = culled
+	var shadow_mode: GeometryInstance3D.ShadowCastingSetting = (
+		GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if culled
+		else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	)
 	for mi: MeshInstance3D in _mesh_instances:
-		if not is_instance_valid(mi) or mi.mesh == null:
-			continue
-		for s_i: int in range(mi.mesh.get_surface_count()):
-			var mat: Material = mi.get_active_material(s_i)
-			var mname: String = mat.resource_name.to_lower() if mat != null else ""
-			var sname: String = mi.mesh.surface_get_name(s_i).to_lower()
-			var key: String = "%d:%d" % [mi.get_instance_id(), s_i]
-			if want_hidden:
-				if mname.contains("helmet") or mname.contains("head") or sname.contains("helmet") or sname.contains("head"):
-					_hidden_head_saved_mats[key] = mi.get_surface_override_material(s_i)
-					var invis := StandardMaterial3D.new()
-					invis.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-					invis.albedo_color = Color(0.0, 0.0, 0.0, 0.0)
-					invis.cull_mode = BaseMaterial3D.CULL_FRONT
-					invis.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-					mi.set_surface_override_material(s_i, invis)
-			elif _hidden_head_saved_mats.has(key):
-				mi.set_surface_override_material(s_i, _hidden_head_saved_mats[key] as Material)
-				_hidden_head_saved_mats.erase(key)
+		if is_instance_valid(mi):
+			mi.cast_shadow = shadow_mode
+	if _cape_mesh_node != null and is_instance_valid(_cape_mesh_node):
+		_cape_mesh_node.visible = not culled
 
 func setup_locomotion_blend_tree() -> void:
-	## Builds a Godot 4.8 AnimationTree BlendSpace1D (Idle-loop <-> Walk-loop <-> Run-loop) driven by velocity.
+	## Builds a Godot 4.8 AnimationTree BlendSpace1D (Idle-loop <-> Walk-loop <-> Run-loop) bound to CharacterModel's exact root_node!
 	if anim_player == null or _anim_tree != null:
 		return
 	if not (anim_player.has_animation("Idle-loop") and anim_player.has_animation("Walk-loop") and anim_player.has_animation("Run-loop")):
@@ -322,12 +313,16 @@ func setup_locomotion_blend_tree() -> void:
 	var n_walk := AnimationNodeAnimation.new(); n_walk.animation = &"Walk-loop"
 	var n_run := AnimationNodeAnimation.new(); n_run.animation = &"Run-loop"
 	bs.add_blend_point(n_idle, 0.0)
-	bs.add_blend_point(n_walk, 0.55)
+	bs.add_blend_point(n_walk, 0.50)
 	bs.add_blend_point(n_run, 1.0)
 	var tree := AnimationTree.new()
 	tree.name = "LocomotionAnimTree"
 	tree.tree_root = bs
+	var root_target: Node = anim_player.get_node_or_null(anim_player.root_node)
+	if root_target == null:
+		root_target = anim_player.get_parent()
 	add_child(tree)
+	tree.root_node = tree.get_path_to(root_target)
 	tree.anim_player = tree.get_path_to(anim_player)
 	tree.active = true
 	_anim_tree = tree
@@ -335,8 +330,9 @@ func setup_locomotion_blend_tree() -> void:
 func update_locomotion_blend(speed_ratio: float) -> void:
 	if _anim_tree != null and is_instance_valid(_anim_tree):
 		_anim_tree.set(&"parameters/blend_position", clampf(speed_ratio, 0.0, 1.0))
-	if speed_ratio > 0.05:
-		stance_mode = &"keep_walk_arms"
+	if speed_ratio > 0.06:
+		# Let genuine skeletal Walk-loop / Run-loop drive legs & arms smoothly without manual bone-override lock!
+		stance_mode = &"none"
 	else:
 		stance_mode = &"keep_relaxed"
 
