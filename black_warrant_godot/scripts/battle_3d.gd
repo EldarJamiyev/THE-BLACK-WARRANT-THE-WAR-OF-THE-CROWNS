@@ -40,7 +40,7 @@ var _nav_region: NavigationRegion3D = null
 var _bridge_deck_profile: PackedFloat32Array = PackedFloat32Array()
 var _bridge_z_min: float = -8.6
 var _bridge_z_max: float = 8.6
-var _bridge_half_width: float = 2.35
+var _bridge_half_width: float = 2.75
 var _bridge_deck_min_y: float = 0.05
 var _arena_bodies: Array[StaticBody3D] = []
 var _battle_sun: DirectionalLight3D = null
@@ -966,10 +966,10 @@ func start_battle(enemy_name: String) -> void:
 		eldar_soldier.rig.apply_character_regalia(&"eldar")
 	idx += 1
 
-	# 2. Black Banner Vanguard Halberdiers & Shieldwall (South Bank)
+	# 2. Black Banner Vanguard Halberdiers & Shieldwall aligned cleanly with the widened south stair corridor (zero stair-cheek wedging!)
 	var banner_positions: Array[Vector3] = [
-		Vector3(-2.4, 0, 10.8), Vector3(2.4, 0, 10.8), Vector3(-1.3, 0, 12.6), Vector3(1.3, 0, 12.6),
-		Vector3(-7.8, 0, 11.4), Vector3(-5.8, 0, 11.4), Vector3(-6.8, 0, 13.2)
+		Vector3(-1.8, 0, 9.8), Vector3(1.8, 0, 9.8), Vector3(-1.2, 0, 11.4), Vector3(1.2, 0, 11.4),
+		Vector3(-2.4, 0, 12.6), Vector3(0.0, 0, 12.4), Vector3(2.4, 0, 12.6)
 	]
 	for i: int in range(banner_positions.size()):
 		var d := UnitData.new()
@@ -1186,6 +1186,17 @@ func _build_bridge_collision_and_navmesh(bridge_node: Node3D) -> void:
 		nav_mesh.add_polygon(p)
 	_nav_region.navigation_mesh = nav_mesh
 	add_child(_nav_region)
+
+func count_stranded_south_infantry() -> int:
+	## Smoke-test helper: returns count of living friendly melee infantry still stuck south of bridge entry (z > 8.6).
+	var stranded: int = 0
+	for s: RiggedSoldier in soldiers:
+		if not is_instance_valid(s) or s.is_dead or s.unit_data == null:
+			continue
+		if s.unit_data.friendly and s.unit_data.primary_weapon_id != "wpn_heavy_crossbow":
+			if s.global_position.z > _bridge_z_max:
+				stranded += 1
+	return stranded
 
 func count_underwater_soldiers() -> int:
 	var bad: int = 0

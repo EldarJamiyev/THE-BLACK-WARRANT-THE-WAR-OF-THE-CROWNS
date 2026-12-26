@@ -266,7 +266,11 @@ func show_domain() -> void:
 	var b_grain := Button.new()
 	b_grain.text = "  Procure Goldmere Grain Convoy (+320 t · 1,200 SM)"
 	b_grain.icon = UITokens.icon("supply")
+	b_grain.add_theme_font_size_override("font_size", 13)
 	b_grain.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+	b_grain.add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 1))
+	b_grain.add_theme_color_override("font_color", Color("#FFF8EA"))
+	b_grain.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 	b_grain.pressed.connect(func() -> void:
 		CampaignState.procure_winter_grain()
 		show_domain()

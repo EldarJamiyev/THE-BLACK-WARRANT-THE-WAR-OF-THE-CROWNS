@@ -390,6 +390,26 @@ func _build_sculpted_war_table(_oak_mat: Material, _brass_mat: Material, _crimso
 	for lx: float in [-1.75, 1.75]:
 		_add_contact_shadow(Vector3(lx, 0.022, tz), Vector2(1.25, 2.85), 0.52)
 
+	# Carved Garamov Domain Topographic Relief Map + Miniature Realm Markers & Rolled Scrolls atop the Oak War Table!
+	var map_mat := StandardMaterial3D.new()
+	map_mat.albedo_color = Color(0.68, 0.61, 0.47)
+	map_mat.roughness = 0.88
+	_add_decor_box(Vector3(0.0, 1.135, tz), Vector3(3.35, 0.024, 1.75), map_mat)
+	# Miniature carved alpine ridge & Blackthorne bastion relief pieces
+	var ridge_m := StandardMaterial3D.new()
+	ridge_m.albedo_color = Color(0.32, 0.30, 0.28)
+	ridge_m.roughness = 0.90
+	_add_decor_box(Vector3(-0.45, 1.19, tz - 0.18), Vector3(0.75, 0.09, 0.48), ridge_m)
+	_add_decor_box(Vector3(0.55, 1.18, tz + 0.14), Vector3(0.62, 0.07, 0.42), ridge_m)
+	_add_decor_box(Vector3(-0.35, 1.24, tz - 0.12), Vector3(0.24, 0.10, 0.22), _stone_mat)
+	# Brass & crimson tactical army tokens + rolled parchment scrolls along table edge
+	for tok_p: Vector3 in [Vector3(-0.85, 1.18, tz + 0.28), Vector3(0.22, 1.18, tz - 0.34), Vector3(0.95, 1.18, tz - 0.16)]:
+		_add_decor_box(tok_p, Vector3(0.09, 0.09, 0.09), _crimson_mat)
+	for tok_b: Vector3 in [Vector3(-0.18, 1.18, tz + 0.32), Vector3(0.62, 1.18, tz + 0.38)]:
+		_add_decor_box(tok_b, Vector3(0.08, 0.11, 0.08), _brass_mat)
+	_add_decor_box(Vector3(1.52, 1.155, tz + 0.56), Vector3(0.62, 0.05, 0.09), map_mat)
+	_add_decor_box(Vector3(-1.48, 1.155, tz - 0.58), Vector3(0.54, 0.05, 0.09), map_mat)
+
 	# Genuine CC0 Poly Haven Brass Candleholders grounded flush on War Table top (y=1.12)
 	for cpos: Vector3 in [Vector3(-2.08, 1.12, tz + 1.02), Vector3(2.02, 1.12, tz - 0.98), Vector3(-2.02, 1.12, tz - 0.98)]:
 		var candle_prop: Node3D = _load_glb_grounded("res://assets/models/props/prop_candle/prop_candle.gltf", 1.12, 0.004)
@@ -1004,7 +1024,7 @@ func _spawn_eldar_and_court() -> void:
 
 	# Councilors gathered naturally around the Carved Oak War Table in authentic unhelmeted courtier attire!
 	var npcs: Array = [
-		["aliya_jamiyeva", "Aliya Jamiyeva", "Sovereign Consort", Vector3(-3.0, 0.0, -3.5), 24.0, "res://assets/models/characters/char_aliya_noble.glb", "", &"councilor_formal", Color(0.38, 0.16, 0.21), &"aliya"],
+		["aliya_jamiyeva", "Aliya Jamiyeva", "Sovereign Consort", Vector3(-3.0, 0.0, -3.5), 24.0, "res://assets/models/characters/char_aliya_noble.glb", "", &"aliya_regal", Color(0.38, 0.16, 0.21), &"aliya"],
 		["cedric_ravenshield", "Cedric Ravenshield", "Black Banner Marshal", Vector3(3.0, 0.0, -3.5), -24.0, "res://assets/models/characters/char_black_banner_infantry.glb", "wpn_black_banner_halberd", &"halberd_guard", Color(0.20, 0.22, 0.26), &"cedric"],
 		["korvin_varga", "Korvin Varga", "Deep Reach Master Engineer", Vector3(-3.5, 0.0, -0.4), 48.0, "res://assets/models/characters/char_korvin_engineer.glb", "", &"councilor_formal", Color(0.30, 0.26, 0.21), &"korvin"],
 		["alistair_penrose", "Lord Alistair Penrose", "House Chancellor", Vector3(3.5, 0.0, -0.2), -48.0, "res://assets/models/characters/char_alistair_chancellor.glb", "", &"councilor_formal", Color(0.26, 0.20, 0.15), &"alistair"]

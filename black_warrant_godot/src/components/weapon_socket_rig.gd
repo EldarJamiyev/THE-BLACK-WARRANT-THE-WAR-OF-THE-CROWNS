@@ -234,8 +234,9 @@ func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col:
 		var w1: float = lerpf(width * 0.56, width * 1.05, v1)
 		var y0: float = -v0 * length
 		var y1: float = -v1 * length
-		var z0: float = -0.17 - v0 * 0.14
-		var z1: float = -0.17 - v1 * 0.14
+		# Offset cleanly behind torso & calves so walking legs NEVER clip black holes through the cape!
+		var z0: float = -0.22 - v0 * 0.17
+		var z1: float = -0.22 - v1 * 0.17
 		for c: int in range(cols):
 			var u0: float = float(c) / float(cols)
 			var u1: float = float(c + 1) / float(cols)
@@ -267,7 +268,7 @@ func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col:
 			sm.set_shader_parameter("fabric_rough", wrgh)
 			sm.set_shader_parameter("use_fabric_maps", true)
 		cape.material_override = sm
-	cape.position = Vector3(0.0, 0.14, 0.0)
+	cape.position = Vector3(0.0, 0.14, -0.04)
 	chest_att.add_child(cape)
 	_cape_mesh_node = cape
 
@@ -297,44 +298,38 @@ func set_first_person_culled(culled: bool) -> void:
 		_cape_mesh_node.visible = not culled
 
 func setup_locomotion_blend_tree() -> void:
-	## Builds a Godot 4.8 AnimationTree BlendSpace1D (Idle-loop <-> Walk-loop <-> Run-loop) bound to CharacterModel's exact root_node!
-	if anim_player == null or _anim_tree != null:
+	## Configures looping locomotion tracks directly on CharacterModel's AnimationPlayer so thigh/shin/foot bone tracks always animate!
+	if anim_player == null:
 		return
-	if not (anim_player.has_animation("Idle-loop") and anim_player.has_animation("Walk-loop") and anim_player.has_animation("Run-loop")):
-		return
-	for aname: String in ["Idle-loop", "Walk-loop", "Run-loop"]:
-		var a: Animation = anim_player.get_animation(aname)
-		if a != null:
-			a.loop_mode = Animation.LOOP_LINEAR
-	var bs := AnimationNodeBlendSpace1D.new()
-	bs.min_space = 0.0
-	bs.max_space = 1.0
-	var n_idle := AnimationNodeAnimation.new(); n_idle.animation = &"Idle-loop"
-	var n_walk := AnimationNodeAnimation.new(); n_walk.animation = &"Walk-loop"
-	var n_run := AnimationNodeAnimation.new(); n_run.animation = &"Run-loop"
-	bs.add_blend_point(n_idle, 0.0)
-	bs.add_blend_point(n_walk, 0.50)
-	bs.add_blend_point(n_run, 1.0)
-	var tree := AnimationTree.new()
-	tree.name = "LocomotionAnimTree"
-	tree.tree_root = bs
-	var root_target: Node = anim_player.get_node_or_null(anim_player.root_node)
-	if root_target == null:
-		root_target = anim_player.get_parent()
-	add_child(tree)
-	tree.root_node = tree.get_path_to(root_target)
-	tree.anim_player = tree.get_path_to(anim_player)
-	tree.active = true
-	_anim_tree = tree
+	for aname: String in ["Idle", "Walk", "Run", "Idle-loop", "Walk-loop", "Run-loop"]:
+		if anim_player.has_animation(aname):
+			var a: Animation = anim_player.get_animation(aname)
+			if a != null:
+				a.loop_mode = Animation.LOOP_LINEAR
+	play_anim(ANIM_IDLE)
 
 func update_locomotion_blend(speed_ratio: float) -> void:
-	if _anim_tree != null and is_instance_valid(_anim_tree):
-		_anim_tree.set(&"parameters/blend_position", clampf(speed_ratio, 0.0, 1.0))
-	if speed_ratio > 0.06:
-		# Let genuine skeletal Walk-loop / Run-loop drive legs & arms smoothly without manual bone-override lock!
-		stance_mode = &"none"
+	var sr: float = clampf(speed_ratio, 0.0, 1.0)
+	if sr > 0.06:
+		stance_mode = &"keep_walk_arms"
+		if anim_player != null:
+			var want_anim: StringName = ANIM_RUN if sr > 0.68 else ANIM_WALK
+			anim_player.speed_scale = lerpf(0.95, 1.45, sr)
+			play_anim(want_anim)
 	else:
 		stance_mode = &"keep_relaxed"
+		if anim_player != null and anim_player.is_playing():
+			anim_player.stop()
+			_current_anim = &""
+		_apply_natural_stance(_stance_phase)
+
+func get_leg_bone_rotation(bone_name: String = "thigh.L") -> Quaternion:
+	if skeleton == null:
+		return Quaternion.IDENTITY
+	var idx: int = skeleton.find_bone(bone_name)
+	if idx < 0:
+		return Quaternion.IDENTITY
+	return skeleton.get_bone_pose_rotation(idx)
 
 func set_keep_sheathed(sheathed: bool) -> void:
 	## Inside Blackthorne Keep Great Hall, Eldar keeps arms holstered/sheathed cleanly on his back/flank
@@ -439,6 +434,12 @@ func _apply_natural_stance(t: float) -> void:
 			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.32, -0.72, -0.62))
 			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.14, -0.98, -0.12))
 			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.32, -0.72, -0.62))
+		&"aliya_regal":
+			# Graceful poised noblewoman stance: eliminates outward chicken-wing elbow flare completely!
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.08, -0.99, -0.06))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.22, -0.84, -0.48))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.08, -0.99, -0.06))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.22, -0.84, -0.48))
 		&"halberd_guard":
 			# Marshal standing at attention holding halberd upright in right hand, left arm relaxed at side
 			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.88, -0.42))
@@ -520,8 +521,8 @@ func equip_weapon(weapon: WeaponData) -> bool:
 	grip.position = weapon.grip_offset_pos
 	grip.rotation_degrees = weapon.grip_offset_rot_deg
 	mount.add_child(w_inst)
-	# Enforce grounded matte dark-iron/oak PBR on shields so respawned soldiers NEVER show blown-out pure white shields!
-	if weapon.weapon_id == "wpn_kite_shield":
+	# Enforce grounded matte dark-iron/oak PBR on shields & weapons so Cedric's halberd & shields NEVER glow pure white!
+	if weapon.weapon_id == "wpn_kite_shield" or weapon.weapon_id == "wpn_black_banner_halberd" or weapon.weapon_id == "wpn_garamov_longsword":
 		_enforce_matte_shield_materials(w_inst)
 
 	# Standard TipMarker / MuzzlePoint inside weapon mount (Rule #104)
@@ -579,9 +580,10 @@ func play_anim(anim_name: StringName, force_restart: bool = false) -> void:
 	if not force_restart and _current_anim == StringName(target) and anim_player.is_playing():
 		return
 	var anim: Animation = anim_player.get_animation(target)
-	if anim != null and target.ends_with("-loop"):
+	if anim != null and (target.ends_with("-loop") or target == "Idle" or target == "Walk" or target == "Run"):
 		anim.loop_mode = Animation.LOOP_LINEAR
-	anim_player.play(target, 0.12)
+	# Use 0.0 blend so Godot 4.8 AnimationMixer immediately activates skeletal leg tracks without blend-lock!
+	anim_player.play(target, 0.0)
 	_current_anim = StringName(target)
 
 func apply_spring_recoil(impulse: Vector3) -> void:

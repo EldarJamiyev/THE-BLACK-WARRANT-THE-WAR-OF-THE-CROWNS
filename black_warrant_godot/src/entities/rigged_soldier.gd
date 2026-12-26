@@ -3,9 +3,9 @@ extends CharacterBody3D
 ## RiggedSoldier — Real Skeletal Medieval Combatant with BoneAttachment3D Weapon Sockets,
 ## Organic Scale/Anim Variance, Directional Flank Bonus (+35%), Shieldwall Mitigation, Morale & AttackTokenManager.
 
-const MIN_SEPARATION_DIST: float = 1.05
+const MIN_SEPARATION_DIST: float = 0.88
 const MELEE_DPS_SCALE: float = 0.28
-const BRIDGE_HALF_WIDTH: float = 2.20
+const BRIDGE_HALF_WIDTH: float = 2.65
 const RIVER_HALF_Z: float = 8.4
 
 @export var unit_data: UnitData = null
@@ -63,9 +63,9 @@ func configure(data: UnitData, idx: int, ground_y_cb: Callable = Callable()) -> 
 
 	nav_agent = NavigationAgent3D.new()
 	nav_agent.name = "NavAgent"
-	nav_agent.path_desired_distance = 0.85
-	nav_agent.target_desired_distance = 1.65
-	nav_agent.radius = 0.45
+	nav_agent.path_desired_distance = 0.75
+	nav_agent.target_desired_distance = 1.55
+	nav_agent.radius = 0.32
 	nav_agent.height = 1.85
 	add_child(nav_agent)
 
@@ -215,17 +215,17 @@ func _compute_separation(all_units: Array[RiggedSoldier]) -> Vector3:
 	return sep
 
 func _resolve_waypoint(target_pos: Vector3) -> Vector3:
-	# Route cleanly up onto and across the Greybridge stone arch center when crossing banks
+	# Clean 2-abreast funnel onto the widened Greybridge stairs & arch (zero parapet wedging!)
 	var my_z: float = global_position.z
 	var tgt_z: float = target_pos.z
-	var lane_x: float = clampf(float((unit_index % 3) - 1) * 0.95, -1.35, 1.35)
-	if my_z > 8.2 and tgt_z < 6.0:
+	var lane_x: float = clampf(float((unit_index % 4) - 1.5) * 0.78, -1.65, 1.65)
+	if my_z > 8.0 and tgt_z < 6.0:
 		if absf(global_position.x) > 1.85:
-			return Vector3(lane_x, global_position.y, 9.6)
+			return Vector3(lane_x, global_position.y, 9.4)
 		return Vector3(lane_x, global_position.y, 0.0)
-	if my_z < -8.2 and tgt_z > -6.0:
+	if my_z < -8.0 and tgt_z > -6.0:
 		if absf(global_position.x) > 1.85:
-			return Vector3(lane_x, global_position.y, -9.6)
+			return Vector3(lane_x, global_position.y, -9.4)
 		return Vector3(lane_x, global_position.y, 0.0)
 	if absf(my_z) <= 8.2 and ((my_z > 0.0 and tgt_z < -2.0) or (my_z < 0.0 and tgt_z > 2.0)):
 		return Vector3(lane_x, global_position.y, clampf(tgt_z, -7.0, 7.0))
@@ -289,20 +289,20 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 			if order == "hold":
 				move_mult = 0.25
 			elif order == "charge":
-				move_mult = 1.32
+				move_mult = 1.42
 			elif order == "shieldwall" and not is_ranged:
-				# Unique non-overlapping 2-rank Shieldwall slots across the southern bridge crest (zero stalling rear ranks!)
+				# Disciplined 2-rank Shieldwall HOLDS its defensive line on the south bridge crest until hostiles engage or CHARGE is issued!
 				var local_i: int = maxi(0, unit_index)
 				var slot_col: int = local_i % 4
 				var slot_row: int = mini(1, int(local_i / 4))
-				var slot_x: float = lerpf(-1.60, 1.60, float(slot_col) / 3.0)
-				var slot_z: float = 1.85 + float(slot_row) * 1.45
+				var slot_x: float = lerpf(-1.65, 1.65, float(slot_col) / 3.0)
+				var slot_z: float = 3.2 + float(slot_row) * 1.35
 				var slot_pos := Vector3(slot_x, global_position.y, slot_z)
-				if global_position.distance_to(slot_pos) > 0.95 and dist > 4.4:
+				if global_position.distance_to(slot_pos) > 0.85 and dist > 3.8:
 					desired_target = slot_pos
 					move_mult = 1.05
-				elif dist > 4.4 and _target_unit.global_position.z < -4.2:
-					# Hold disciplined 2-rank crest shieldwall until hostiles enter the stone arch
+				elif dist > 3.8 and _target_unit.global_position.z < 1.0:
+					# Hold tight defensive shieldwall on south crest (does NOT charge up the arch at spawn!)
 					var face_b: Basis = Basis.looking_at(dir_enemy, Vector3.UP)
 					basis = basis.slerp(face_b, 1.0 - exp(-10.0 * delta))
 					if rig != null:
@@ -310,22 +310,23 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 					return
 				else:
 					move_mult = 0.95
-		# Responsive stuck-unit watchdog (0.65s): eliminates north/south rear units freezing during bridge fights!
+		# Responsive stuck-unit watchdog (0.55s): eliminates north/south rear units freezing on bridge stairs!
 		_stuck_timer += delta
 		var stuck_nudge: Vector3 = Vector3.ZERO
-		if _stuck_timer >= 0.65:
+		if _stuck_timer >= 0.55:
 			if global_position.distance_to(_last_check_pos) < 0.20:
 				_nav_repath_timer = 0.0
-				stuck_nudge = Vector3(-signf(global_position.x) * 0.95, 0.0, -signf(global_position.z) * 0.85)
+				stuck_nudge = Vector3(-signf(global_position.x) * 1.05, 0.0, -signf(global_position.z) * 0.95)
 			_last_check_pos = global_position
 			_stuck_timer = 0.0
 		var wp: Vector3 = _resolve_waypoint(desired_target)
 		var to_wp: Vector3 = wp - global_position
 		to_wp.y = 0.0
 		var dir: Vector3 = to_wp.normalized() if to_wp.length_squared() > 0.01 else dir_enemy
-		var on_bridge: bool = absf(global_position.z) <= RIVER_HALF_Z + 0.6
-		var flank: Vector3 = Vector3.ZERO if on_bridge else (Vector3(-dir.z, 0.0, dir.x) * (_flank_sign * 0.18 if dist > 5.0 else 0.0))
-		var steer: Vector3 = (dir + flank + sep * 0.65 + stuck_nudge)
+		var on_bridge_or_stairs: bool = absf(global_position.z) <= RIVER_HALF_Z + 3.2
+		var flank: Vector3 = Vector3.ZERO if on_bridge_or_stairs else (Vector3(-dir.z, 0.0, dir.x) * (_flank_sign * 0.16 if dist > 5.0 else 0.0))
+		var sep_weight: float = 0.32 if on_bridge_or_stairs else 0.60
+		var steer: Vector3 = (dir + flank + sep * sep_weight + stuck_nudge)
 		steer.y = 0.0
 		var move_dir: Vector3 = steer.normalized() if steer.length_squared() > 0.001 else dir
 

@@ -207,12 +207,12 @@ func _physics_process(delta: float) -> void:
 		_jump_buffer = 0.0
 		_coyote_timer = 0.0
 
-	# Smooth camera clearance & zero-clipping guard (culls entire body to SHADOWS_ONLY whenever arm < 0.88m or FPS mode active!)
+	# Smooth camera clearance & zero-clipping guard (culls entire body to SHADOWS_ONLY whenever arm < 0.92m or FPS mode active!)
 	var hit_len: float = 0.0 if first_person_mode else spring_arm.get_hit_length()
 	var shoulder_shift: float = 0.0 if first_person_mode else lerpf(0.32, 0.0, clampf((hit_len - 0.65) / 0.70, 0.0, 1.0))
 	pitch_pivot.position.x = lerpf(pitch_pivot.position.x, shoulder_shift, 1.0 - exp(-12.0 * delta))
 	if rig != null:
-		rig.set_first_person_culled(first_person_mode or hit_len < 0.88)
+		rig.set_first_person_culled(first_person_mode or hit_len < 0.92)
 
 	# Directional input relative to YawPivot
 	var inp: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")

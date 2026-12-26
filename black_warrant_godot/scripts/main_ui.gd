@@ -32,6 +32,7 @@ var dev_console: DevConsole
 var adaptive_graphics: AdaptiveGraphics
 
 var modal_backdrop: ColorRect
+var _modal_frame: PanelContainer
 var modal_title: Label
 var modal_sub: Label
 var modal_body: Control
@@ -125,6 +126,7 @@ func _build_modal_shell() -> void:
 	add_child(modal_backdrop)
 
 	var frame := PanelContainer.new()
+	_modal_frame = frame
 	frame.anchor_left = 0.08
 	frame.anchor_right = 0.92
 	frame.anchor_top = 0.09
@@ -207,7 +209,10 @@ func _connect_signals() -> void:
 			toast.show_message("Sovereign Chronicle sealed and saved.")
 	)
 
-	settlement_inspector.march_requested.connect(func(sid: String) -> void: CampaignState.command_march_to(sid))
+	settlement_inspector.march_requested.connect(func(sid: String) -> void:
+		settlement_inspector.visible = false
+		CampaignState.command_march_to(sid)
+	)
 	settlement_inspector.battle_requested.connect(_launch_battle)
 	settlement_inspector.court_requested.connect(func() -> void: _open_court_screen(""))
 	settlement_inspector.parley_character_requested.connect(func(cid: String) -> void: _open_court_screen(cid))
@@ -221,7 +226,13 @@ func _connect_signals() -> void:
 		settlement_inspector.inspect_settlement(sid)
 		world_3d.focus_settlement(sid, false)
 	)
-	world_3d.settlement_right_clicked.connect(func(sid: String) -> void: CampaignState.command_march_to(sid))
+	world_3d.settlement_right_clicked.connect(func(sid: String) -> void:
+		settlement_inspector.visible = false
+		CampaignState.command_march_to(sid)
+	)
+	world_3d.terrain_march_clicked.connect(func() -> void:
+		settlement_inspector.visible = false
+	)
 	world_3d.party_encounter_clicked.connect(_open_party_encounter_modal)
 	battle_3d.battle_finished.connect(_on_battle_finished)
 	CampaignState.state_changed.connect(func() -> void: campaign_hud.refresh_state())
@@ -247,11 +258,10 @@ func _open_party_encounter_modal(party: Dictionary) -> void:
 	var hostile: bool = bool(party.get("hostile", false))
 	var strength: int = int(party.get("strength", 40))
 
-	var center_host := CenterContainer.new()
 	var sheet := PanelContainer.new()
-	sheet.custom_minimum_size = Vector2(760, 0)
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sheet.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
-	center_host.add_child(sheet)
 
 	var vb := VBoxContainer.new()
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -261,7 +271,7 @@ func _open_party_encounter_modal(party: Dictionary) -> void:
 	var title_l := Label.new()
 	title_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_l.text = ("%s · HOSTILE INTERCEPT" % pname.to_upper()) if hostile else ("%s · ROAD PARLEY" % pname.to_upper())
-	UITokens.style_display_label(title_l, 20, UITokens.WAX_CRIMSON if hostile else UITokens.INK_DARK)
+	UITokens.style_display_label(title_l, 19, UITokens.WAX_CRIMSON if hostile else UITokens.INK_DARK)
 	vb.add_child(title_l)
 
 	var desc := Label.new()
@@ -272,19 +282,20 @@ func _open_party_encounter_modal(party: Dictionary) -> void:
 		if hostile else
 		"Eldar Garamov's outriders hail %s (%d men · %s) along the northern highway. Choose how the Black Banner responds." % [pname, strength, kind.capitalize()]
 	)
-	UITokens.style_serif_label(desc, 16, UITokens.INK_DARK)
+	UITokens.style_serif_label(desc, 15, UITokens.INK_DARK)
 	vb.add_child(desc)
 
 	var btn_hb := HBoxContainer.new()
 	btn_hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	btn_hb.add_theme_constant_override("separation", 12)
+	btn_hb.add_theme_constant_override("separation", 10)
 	vb.add_child(btn_hb)
 
 	if hostile:
 		var b_fight := Button.new()
 		b_fight.text = "Engage in 3D Battle"
-		b_fight.custom_minimum_size = Vector2(210, 44)
+		b_fight.custom_minimum_size = Vector2(188, 42)
 		b_fight.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+		b_fight.add_theme_color_override("font_color", Color("#FFF8EA"))
 		b_fight.pressed.connect(func() -> void:
 			CampaignState.party_manager.set_party_cooldown(pid, 24.0)
 			_close_modal()
@@ -294,8 +305,9 @@ func _open_party_encounter_modal(party: Dictionary) -> void:
 
 		var b_yield := Button.new()
 		b_yield.text = "Demand Surrender (Honour 100)"
-		b_yield.custom_minimum_size = Vector2(240, 44)
+		b_yield.custom_minimum_size = Vector2(228, 42)
 		b_yield.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+		b_yield.add_theme_color_override("font_color", Color("#1A120C"))
 		b_yield.pressed.connect(func() -> void:
 			CampaignState.resolve_world_encounter(pid, "parley_yield")
 			_close_modal()
@@ -304,8 +316,9 @@ func _open_party_encounter_modal(party: Dictionary) -> void:
 	else:
 		var b_trade := Button.new()
 		b_trade.text = "Escort & Acquire Grain (+120 t · 450 SM)" if kind == "caravan" else "Escort & Inspect Column"
-		b_trade.custom_minimum_size = Vector2(260, 44)
+		b_trade.custom_minimum_size = Vector2(250, 42)
 		b_trade.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+		b_trade.add_theme_color_override("font_color", Color("#1A120C"))
 		b_trade.pressed.connect(func() -> void:
 			CampaignState.resolve_world_encounter(pid, "escort_trade")
 			_close_modal()
@@ -314,8 +327,9 @@ func _open_party_encounter_modal(party: Dictionary) -> void:
 
 		var b_intel := Button.new()
 		b_intel.text = "Gather Road Intelligence"
-		b_intel.custom_minimum_size = Vector2(210, 44)
+		b_intel.custom_minimum_size = Vector2(198, 42)
 		b_intel.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1))
+		b_intel.add_theme_color_override("font_color", Color("#F5ECD8"))
 		b_intel.pressed.connect(func() -> void:
 			CampaignState.resolve_world_encounter(pid, "intel")
 			_close_modal()
@@ -324,16 +338,19 @@ func _open_party_encounter_modal(party: Dictionary) -> void:
 
 	var b_ride := Button.new()
 	b_ride.text = "Break Contact & Ride On" if hostile else "Bid Safe Passage"
-	b_ride.custom_minimum_size = Vector2(200, 44)
+	b_ride.custom_minimum_size = Vector2(196, 42)
 	b_ride.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
-	b_ride.add_theme_color_override("font_color", UITokens.INK_DARK)
+	b_ride.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.76, 0.70, 0.58, 1.0), UITokens.BRASS_BRIGHT, 1))
+	b_ride.add_theme_color_override("font_color", Color("#1E1915"))
+	b_ride.add_theme_color_override("font_hover_color", Color("#1E1915"))
+	b_ride.add_theme_color_override("font_pressed_color", Color("#1E1915"))
 	b_ride.pressed.connect(func() -> void:
 		CampaignState.resolve_world_encounter(pid, "evade")
 		_close_modal()
 	)
 	btn_hb.add_child(b_ride)
 
-	_open_modal("ROAD ENCOUNTER · LIVING WORLD", "%s · %s" % [pname.to_upper(), CampaignState.get_date_label().to_upper()], center_host)
+	_open_modal("ROAD ENCOUNTER · LIVING WORLD", "%s · %s" % [pname.to_upper(), CampaignState.get_date_label().to_upper()], sheet, true)
 
 func _open_dispatch_modal(dispatch: Dictionary) -> void:
 	if not campaign_hud.visible:
@@ -374,7 +391,7 @@ func _open_dispatch_modal(dispatch: Dictionary) -> void:
 			_close_modal()
 		)
 		vb.add_child(btn)
-	_open_modal(str(dispatch.get("title", "FRONTIER DISPATCH")), str(dispatch.get("subtitle", "SEALED BY THE BLACK WARRANT")), sheet)
+	_open_modal(str(dispatch.get("title", "FRONTIER DISPATCH")), str(dispatch.get("subtitle", "SEALED BY THE BLACK WARRANT")), sheet, true)
 
 func _sync_world_labels_visibility() -> void:
 	## Hard Invariant: 3D settlement pins ONLY show on the active 3D Campaign Map — NEVER inside Keep, Battle, Title, or Modals!
@@ -410,7 +427,7 @@ func _on_nav_selected(tab_id: String) -> void:
 		"settings":
 			_open_settings_screen()
 
-func _open_modal(title_text: String, sub_text: String, content: Control) -> void:
+func _open_modal(title_text: String, sub_text: String, content: Control, compact: bool = false) -> void:
 	if toast != null:
 		toast.dismiss_immediately()
 	if campaign_hud != null:
@@ -419,6 +436,28 @@ func _open_modal(title_text: String, sub_text: String, content: Control) -> void
 		keep_3d.eldar.set_keep_mouse_captured(false)
 	for c: Node in modal_body.get_children():
 		c.queue_free()
+	if _modal_frame != null:
+		if compact:
+			# Crisp centered 680px dialog card over subtle dimmed live 3D scene (zero black void!)
+			modal_backdrop.color = Color(0.03, 0.025, 0.02, 0.46)
+			_modal_frame.anchor_left = 0.5
+			_modal_frame.anchor_right = 0.5
+			_modal_frame.anchor_top = 0.5
+			_modal_frame.anchor_bottom = 0.5
+			_modal_frame.offset_left = -360
+			_modal_frame.offset_right = 360
+			_modal_frame.offset_top = -200
+			_modal_frame.offset_bottom = 200
+		else:
+			modal_backdrop.color = Color(0.03, 0.025, 0.02, 0.72)
+			_modal_frame.anchor_left = 0.08
+			_modal_frame.anchor_right = 0.92
+			_modal_frame.anchor_top = 0.09
+			_modal_frame.anchor_bottom = 0.92
+			_modal_frame.offset_left = 0
+			_modal_frame.offset_right = 0
+			_modal_frame.offset_top = 0
+			_modal_frame.offset_bottom = 0
 	modal_title.text = title_text
 	modal_sub.text = sub_text
 	content.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -578,12 +617,11 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 		CampaignState.campaign_day += 1
 	CampaignState.state_changed.emit()
 
-	# Compact centered 860px Sovereign Battle Aftermath Ledger (side-by-side force cards, zero 88% empty void!)
-	var center_host := CenterContainer.new()
+	# Compact centered Sovereign Battle Aftermath Ledger (side-by-side force cards over subtle dimmed live battlefield!)
 	var sheet := PanelContainer.new()
-	sheet.custom_minimum_size = Vector2(860, 0)
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sheet.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
-	center_host.add_child(sheet)
 
 	var vb := VBoxContainer.new()
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -660,7 +698,8 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 	_open_modal(
 		"BATTLE AFTERMATH · VICTORY" if victory else "BATTLE AFTERMATH · WITHDRAWAL",
 		"GREYBRIDGE CROSSING · FIELD CASUALTY & SPOILS LEDGER",
-		center_host
+		sheet,
+		true
 	)
 
 func _set_keep_mode(active_keep: bool) -> void:
@@ -696,6 +735,7 @@ func _process(_delta: float) -> void:
 	if world_3d != null and world_3d.visible and settlement_inspector != null:
 		world_3d.set_inspector_occluder_rect(settlement_inspector.get_global_rect() if settlement_inspector.visible else Rect2())
 	if keep_hud.visible and keep_3d != null and keep_3d.eldar != null:
+		keep_hud.set_fps_mode(keep_3d.eldar.first_person_mode)
 		keep_hud.update_npc_nameplates(keep_3d.eldar.camera, keep_3d.get_projected_nameplates())
 	if battle_hud.visible:
 		var f_alive: int = 0
@@ -758,7 +798,13 @@ func _run_automated_smoke_test() -> void:
 	_enter_campaign()
 	await get_tree().create_timer(0.3).timeout
 
-	# 1. Zero transparent/ghost settlement materials in World3D, AdaptiveGraphics Arc->Medium + live DRS drop, Telemetry zero overlap, & Milestone 1.5 Pause/Ride!
+	# 1. Milestone 1.5b: Toast text & auto-dismiss, Kraken's Reach harbor, World3D DC, Arc->Medium + live DRS, Pause/Ride, & Telemetry zero overlap!
+	toast.show_message("Black Banner marching toward Greybridge.", 1.6)
+	var toast_txt: String = toast.get_displayed_text()
+	var toast_vis_now: bool = toast.visible
+	await get_tree().create_timer(1.85).timeout
+	var toast_dismissed: bool = not toast.visible
+	var kraken_ok: bool = world_3d.verify_krakens_reach_harbor()
 	var trans_settle: int = world_3d.count_transparent_settlement_materials()
 	var ag_badge: String = AdaptiveGraphics.get_summary_badge()
 	var arc_tier: int = AdaptiveGraphics.classify_hardware_tier("Intel(R) Arc(TM) Graphics", "Intel", 12)
@@ -793,11 +839,11 @@ func _run_automated_smoke_test() -> void:
 	var world_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 	telemetry_overlay.visible = false
 	settlement_inspector.visible = false
-	print("[SMOKE] World3D DC: %d | Trans: %d | AG: %s (ArcTier=%d, DRS@32ms=%.2f) | TelOverlap(dock=%s,insp=%s) | PausedAI=%.4f | UnpauseSpd=%d | Rode: %.2fm (prog=%.2f)" % [
-		world_dc, trans_settle, ag_badge, arc_tier, drs_sim_scale, str(tel_overlaps_dock), str(tel_overlaps_insp), ai_paused_delta, unpaused_spd, rode_dist, m_prog
+	print("[SMOKE] World3D DC: %d | Trans: %d | KrakenHarbor: %s | Toast(len=%d,vis=%s,hid=%s) | AG: %s (ArcTier=%d, DRS@32ms=%.2f) | TelOverlap(dock=%s,insp=%s) | PausedAI=%.4f | UnpauseSpd=%d | Rode: %.2fm (prog=%.2f)" % [
+		world_dc, trans_settle, str(kraken_ok), toast_txt.length(), str(toast_vis_now), str(toast_dismissed), ag_badge, arc_tier, drs_sim_scale, str(tel_overlaps_dock), str(tel_overlaps_insp), ai_paused_delta, unpaused_spd, rode_dist, m_prog
 	])
-	if trans_settle > 0 or world_dc >= 550 or arc_tier != AdaptiveGraphics.TIER_MEDIUM or drs_sim_scale >= 1.0 or tel_overlaps_dock or tel_overlaps_insp or not lod_ok or ai_party_cnt < 15 or ai_paused_delta > 0.0001 or unpaused_spd < 1 or rode_dist < 2.0:
-		push_error("[SMOKE] FAIL: Milestone 1.5 World3D/DRS/DrawCalls/Pause/Ride/Telemetry check failed!")
+	if trans_settle > 0 or not kraken_ok or toast_txt.length() <= 5 or not toast_vis_now or not toast_dismissed or world_dc >= 550 or arc_tier != AdaptiveGraphics.TIER_MEDIUM or drs_sim_scale >= 1.0 or tel_overlaps_dock or tel_overlaps_insp or not lod_ok or ai_party_cnt < 15 or ai_paused_delta > 0.0001 or unpaused_spd < 1 or rode_dist < 2.0:
+		push_error("[SMOKE] FAIL: Milestone 1.5b World3D/Toast/Kraken/DRS/DrawCalls/Pause/Ride/Telemetry check failed!")
 		failed = true
 
 	# 2. Foreign Crowns Elector click updates Elector Dossier to Arch-Prelate Solon Vane (lumenhold)
@@ -844,12 +890,20 @@ func _run_automated_smoke_test() -> void:
 		failed = true
 	_close_modal()
 
-	# 4. Keep3D checks: labels hidden, World3D disabled, Keep3D DC < 300, Vargan visible, courtiers non-T/A-pose, ZERO circular stands, Eldar excluded, grip < 0.05m
+	# 4. Keep3D checks: labels hidden, World3D disabled, Keep3D DC < 300, active Walk leg motion, Vargan visible, courtiers non-T/A-pose, ZERO circular stands, Eldar excluded, grip < 0.05m
 	_set_keep_mode(true)
 	await get_tree().create_timer(0.45).timeout
 	if labels_layer.visible or world_3d.visible or world_3d.process_mode != Node.PROCESS_MODE_DISABLED:
 		push_error("[SMOKE] FAIL: labels_layer or World3D remained active inside Keep!")
 		failed = true
+	# Assertion: Eldar's Walk-loop actively rotates leg bones (thigh.L) when moving!
+	keep_3d.eldar.rig.update_locomotion_blend(0.65)
+	var leg_q0: Quaternion = keep_3d.eldar.rig.get_leg_bone_rotation("thigh.L")
+	if keep_3d.eldar.rig.anim_player != null:
+		keep_3d.eldar.rig.anim_player.advance(0.28)
+	var leg_q1: Quaternion = keep_3d.eldar.rig.get_leg_bone_rotation("thigh.L")
+	var walk_leg_rad: float = leg_q0.angle_to(leg_q1)
+	keep_3d.eldar.rig.update_locomotion_blend(0.0)
 	var keep_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 	var vargan_vol: float = keep_3d.get_vargan_aabb_volume()
 	var max_arm_deg: float = keep_3d.get_courtier_max_arm_angle_deg()
@@ -857,25 +911,28 @@ func _run_automated_smoke_test() -> void:
 	var eldar_interact: bool = keep_3d.has_eldar_in_interactables()
 	var keep_grip: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("right")
 	var keep_grip_l: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("left")
-	print("[SMOKE] Keep3D DC: %d | Vargan vol: %.4f m3 | Arm deg: %.1f | Stands: %s | Eldar interact: %s | Grip R: %.5f L: %.5f" % [keep_dc, vargan_vol, max_arm_deg, str(has_stands), str(eldar_interact), keep_grip, keep_grip_l])
-	if keep_dc >= 300 or vargan_vol <= 0.05 or max_arm_deg >= 35.0 or has_stands or eldar_interact or keep_grip >= 0.05 or keep_grip_l >= 0.05:
-		push_error("[SMOKE] FAIL: Keep3D DC/rig/vargan/stand/interact check failed!")
+	print("[SMOKE] Keep3D DC: %d | WalkLegRad: %.3f | Vargan vol: %.4f m3 | Arm deg: %.1f | Stands: %s | Eldar interact: %s | Grip R: %.5f L: %.5f" % [keep_dc, walk_leg_rad, vargan_vol, max_arm_deg, str(has_stands), str(eldar_interact), keep_grip, keep_grip_l])
+	if keep_dc >= 300 or walk_leg_rad <= 0.01 or vargan_vol <= 0.05 or max_arm_deg >= 35.0 or has_stands or eldar_interact or keep_grip >= 0.05 or keep_grip_l >= 0.05:
+		push_error("[SMOKE] FAIL: Keep3D DC/WalkLeg/rig/vargan/stand/interact check failed!")
 		failed = true
 
-	# 5. Battle3D active combat + Telemetry zero overlap with FIELD DISPATCH + Battle #1 -> Battle #2 state-leak check
+	# 5. Battle3D active combat + F3 Charge stair unjam check (t=5.0s -> 0 stranded south infantry) + Telemetry zero overlap + Battle #2 state-leak check
 	_set_keep_mode(false)
 	_launch_battle("Smoke Test Vanguard")
-	await get_tree().create_timer(4.2).timeout
+	battle_3d.issue_order("charge")
+	battle_hud.set_active_order("charge")
+	await get_tree().create_timer(5.0).timeout
 	telemetry_overlay.visible = true
 	await get_tree().process_frame
 	var tel_overlaps_dispatch: bool = telemetry_overlay.get_global_rect().intersects(battle_hud.get_field_dispatch_rect())
 	telemetry_overlay.visible = false
+	var stranded_south: int = battle_3d.count_stranded_south_infantry()
 	var underwater: int = battle_3d.count_underwater_soldiers()
 	var battle_grip: float = battle_3d.get_max_socket_grip_error()
 	var corpse_float: float = battle_3d.get_max_corpse_float_error()
 	var draw_calls: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	print("[SMOKE] Battle t=4.2s underwater: %d | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | TelDispatchOverlap: %s | FontFile OK: %s" % [underwater, battle_grip, corpse_float, draw_calls, str(tel_overlaps_dispatch), str(UITokens.font_display() is FontFile)])
-	if underwater > 0 or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 1500 or tel_overlaps_dispatch:
+	print("[SMOKE] Battle t=5.0s Charge strandedSouth: %d | underwater: %d | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | TelDispatchOverlap: %s | FontFile OK: %s" % [stranded_south, underwater, battle_grip, corpse_float, draw_calls, str(tel_overlaps_dispatch), str(UITokens.font_display() is FontFile)])
+	if stranded_south > 0 or underwater > 0 or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 1500 or tel_overlaps_dispatch:
 		failed = true
 
 	# Trigger order change + synthetic dispatch event in Battle #1, exit, launch Battle #2 and assert ZERO state leak!

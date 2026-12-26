@@ -6,6 +6,8 @@ signal return_to_atlas_requested()
 
 var _lbl_weapons: Label = null
 var _lbl_resources: Label = null
+var _fps_reticle: ColorRect = null
+var _fps_badge: Label = null
 var _nameplates_layer: Control = null
 var _nameplate_panels: Dictionary = {}
 var _interact_host: CenterContainer = null
@@ -75,9 +77,16 @@ func _ready() -> void:
 
 	_lbl_weapons = Label.new()
 	_lbl_weapons.name = "EquippedWeaponReadout"
-	UITokens.style_ui_label(_lbl_weapons, 13, Color("#FFF3D4"))
+	UITokens.style_ui_label(_lbl_weapons, 14, Color("#FFF7E2"))
+	_lbl_weapons.add_theme_color_override("font_color", Color("#FFF7E2"))
 	vb.add_child(_lbl_weapons)
 	_refresh_weapon_readout()
+
+	_fps_badge = Label.new()
+	_fps_badge.text = "[FPS VIEW]"
+	_fps_badge.visible = false
+	UITokens.style_mono_label(_fps_badge, 12, UITokens.BRASS_BRIGHT)
+	title_row.add_child(_fps_badge)
 
 	_lbl_resources = Label.new()
 	_lbl_resources.name = "KeepResourceStrip"
@@ -153,6 +162,28 @@ func _ready() -> void:
 
 	if not Events.weapon_equipped.is_connected(_on_weapon_equipped):
 		Events.weapon_equipped.connect(_on_weapon_equipped)
+
+	# Minimalist center-screen dot reticle shown ONLY while [R] First-Person View is active
+	_fps_reticle = ColorRect.new()
+	_fps_reticle.name = "FpsCenterReticle"
+	_fps_reticle.color = Color(0.95, 0.86, 0.62, 0.88)
+	_fps_reticle.anchor_left = 0.5
+	_fps_reticle.anchor_right = 0.5
+	_fps_reticle.anchor_top = 0.5
+	_fps_reticle.anchor_bottom = 0.5
+	_fps_reticle.offset_left = -2
+	_fps_reticle.offset_right = 2
+	_fps_reticle.offset_top = -2
+	_fps_reticle.offset_bottom = 2
+	_fps_reticle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fps_reticle.visible = false
+	add_child(_fps_reticle)
+
+func set_fps_mode(enabled: bool) -> void:
+	if _fps_reticle != null:
+		_fps_reticle.visible = enabled
+	if _fps_badge != null:
+		_fps_badge.visible = enabled
 
 func _exit_tree() -> void:
 	if Events != null and Events.weapon_equipped.is_connected(_on_weapon_equipped):

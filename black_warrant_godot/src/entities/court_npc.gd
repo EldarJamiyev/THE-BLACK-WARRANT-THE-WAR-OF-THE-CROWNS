@@ -25,7 +25,7 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 
 	var col := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
-	cap.radius = 0.46
+	cap.radius = 0.62
 	cap.height = 1.90
 	col.shape = cap
 	col.position = Vector3(0.0, 0.95, 0.0)

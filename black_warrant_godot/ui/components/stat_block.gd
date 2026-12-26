@@ -36,5 +36,10 @@ func configure(icon_name: String, title_text: String, val_text: String, on_vellu
 	_icon_rect.modulate = UITokens.INK_DARK if on_vellum else UITokens.BRASS_BRIGHT
 	_lbl_title.text = title_text
 	_lbl_val.text = val_text
-	UITokens.style_ui_label(_lbl_title, 11, Color("#261D15") if on_vellum else Color("#D8C7A6"))
-	UITokens.style_mono_label(_lbl_val, 15, UITokens.INK_DARK if on_vellum else UITokens.IVORY)
+	if on_vellum:
+		UITokens.style_display_label(_lbl_title, 12, Color("#261D15"))
+		_lbl_title.add_theme_color_override("font_color", Color("#261D15"))
+	else:
+		UITokens.style_ui_label(_lbl_title, 11, Color("#E4D5B8"))
+		_lbl_title.add_theme_color_override("font_color", Color("#E4D5B8"))
+	UITokens.style_mono_label(_lbl_val, 15, Color("#1A120C") if on_vellum else UITokens.IVORY)

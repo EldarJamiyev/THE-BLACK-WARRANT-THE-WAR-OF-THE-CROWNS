@@ -654,13 +654,24 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 	var facts: Array = epistemic.get("facts", []) as Array
 	var beliefs: Array = epistemic.get("beliefs", []) as Array
 
-	# Clean opening audience greeting (literary prose — zero robotic "(Role · Trust XX/100)" database dumps!)
+	# Clean opening audience greeting (distinct sovereign voice for foreign monarchs & leaders — zero generic winter-grain copy-paste!)
 	if q.is_empty() and key.is_empty():
 		var clean_quote: String = _sanitize_complete_sentence(str(character.get("quote", "")))
 		if not clean_quote.is_empty():
 			return "%s inclines their head %s in the candlelight:\n\"%s\"" % [
 				cname, tone_phrase, clean_quote
 			]
+		var pname_open: String = Vault.get_polity_name(polity_id)
+		if cid.contains("darius") or cid.contains("varkhan") or polity_id == "ashen":
+			return "%s regards Blackthorne's envoy from the iron throne of Aurevannis %s:\n\"The Ashen Empire measures northern dukes by frontier steel and treaties kept in ink—not courtly flatteries, Grand Duke Garamov.\"" % [cname, tone_phrase]
+		elif polity_id == "valedorn":
+			return "%s speaks from the vacant shadow of Valedorn's High Throne %s:\n\"With King Aldric III gone, every Elector seal carries the weight of succession. Speak plainly of what House Garamov intends.\"" % [cname, tone_phrase]
+		elif polity_id == "garam":
+			return "%s greets you %s beneath the pine-and-iron banners of Rimegard:\n\"Garam watches the northern passes closely this late autumn; open roads and kept oaths bind our two houses.\"" % [cname, tone_phrase]
+		elif polity_id == "khagan" or polity_id.contains("steppe"):
+			return "%s receives your dispatch %s from the eastern steppe roads:\n\"Caravans between Altai-Bazar and the western marches prize certainty over crowns. Name the compact you propose.\"" % [cname, tone_phrase]
+		elif polity_id != "garamov_domain":
+			return "%s meets your envoy %s on behalf of %s:\n\"Word of Blackthorne's closed frontier travels far. State the writ %s should weigh before winter seals the roads.\"" % [cname, tone_phrase, pname_open, pname_open]
 		var raw_open: String = str(beliefs[0]) if not beliefs.is_empty() else (str(facts[0]) if not facts.is_empty() else "The candlelit chamber is yours, Your Sovereign Highness. Name the writ or ledger you wish examined.")
 		return "%s greets you %s:\n\"%s\"" % [
 			cname, tone_phrase, _sanitize_complete_sentence(raw_open)

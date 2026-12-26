@@ -5,6 +5,7 @@ extends Node3D
 signal settlement_clicked(settlement_id: String)
 signal settlement_right_clicked(settlement_id: String)
 signal party_encounter_clicked(party: Dictionary)
+signal terrain_march_clicked()
 
 const WORLD_W: float = 320.0
 const WORLD_H: float = 160.0
@@ -50,7 +51,7 @@ var _loaded_glb_scenes: Dictionary = {}
 var _beacon_lights: Array = []
 var _sky_mat: ProceduralSkyMaterial
 var _world_env: Environment
-var _selection_ring: MeshInstance3D
+var _selection_ring: Decal
 var _raven_mmi: MultiMeshInstance3D
 var _raven_orbits: Array[Dictionary] = []
 var _raider_nodes: Array[Dictionary] = []
@@ -480,21 +481,24 @@ func _make_stylized_keep(pol_color: Color, is_capital: bool, slope_drop: float =
 	return root
 
 func _build_selection_ring() -> void:
-	_selection_ring = MeshInstance3D.new()
-	_selection_ring.name = "SelectionRing3D"
-	var tm := TorusMesh.new()
-	tm.inner_radius = 1.92
-	tm.outer_radius = 1.99
-	tm.rings = 36
-	tm.ring_segments = 8
-	_selection_ring.mesh = tm
-	var smat := StandardMaterial3D.new()
-	smat.albedo_color = Color(0.84, 0.68, 0.34, 0.62)
-	smat.emission_enabled = true
-	smat.emission = Color(0.76, 0.58, 0.24) * 0.65
-	smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_selection_ring.material_override = smat
-	_selection_ring.scale = Vector3(1.0, 0.18, 1.0)
+	# Terrain-projected Decal selection ring hugs cliffs & valleys seamlessly (zero sideways floating torus!)
+	var sz: int = 64
+	var img: Image = Image.create(sz, sz, false, Image.FORMAT_RGBA8)
+	for py: int in range(sz):
+		for px: int in range(sz):
+			var dx: float = (float(px) + 0.5) / float(sz) * 2.0 - 1.0
+			var dy: float = (float(py) + 0.5) / float(sz) * 2.0 - 1.0
+			var r: float = sqrt(dx * dx + dy * dy)
+			var band: float = smoothstep(0.70, 0.78, r) * (1.0 - smoothstep(0.86, 0.94, r))
+			img.set_pixel(px, py, Color(0.88, 0.72, 0.34, band * 0.82))
+	var rtex := ImageTexture.create_from_image(img)
+	_selection_ring = Decal.new()
+	_selection_ring.name = "SelectionRingDecal3D"
+	_selection_ring.texture_albedo = rtex
+	_selection_ring.size = Vector3(5.6, 8.0, 5.6)
+	_selection_ring.upper_fade = 0.25
+	_selection_ring.lower_fade = 0.25
+	_selection_ring.visible = false
 	add_child(_selection_ring)
 
 func _build_march_path_mesh() -> void:
@@ -503,9 +507,11 @@ func _build_march_path_mesh() -> void:
 	_march_line_mi.name = "MarchPath3D"
 	_march_line_mi.mesh = _march_line_mesh
 	var mmat := StandardMaterial3D.new()
-	mmat.albedo_color = Color(0.92, 0.74, 0.34)
+	mmat.albedo_color = Color(0.86, 0.72, 0.36, 0.78)
 	mmat.emission_enabled = true
-	mmat.emission = Color(0.90, 0.70, 0.28) * 1.8
+	mmat.emission = Color(0.78, 0.62, 0.28) * 0.42
+	mmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	mmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_march_line_mi.material_override = mmat
@@ -568,26 +574,86 @@ func count_transparent_settlement_materials() -> int:
 	return bad
 
 func _nudge_out_of_river(u: float, v: float) -> Vector2:
-	# Ensure zero watchtowers or towns ever spawn inside river channels (river_clearance >= 8m equivalent)
+	# Ensure zero watchtowers or capitals (including Valedorn) sit inside or straddling a river fork!
 	if river_img == null:
 		return Vector2(u, v)
 	var rw: int = river_img.get_width()
 	var rh: int = river_img.get_height()
 	var px0: int = clampi(int(u * float(rw - 1)), 0, rw - 1)
 	var py0: int = clampi(int(v * float(rh - 1)), 0, rh - 1)
-	if river_img.get_pixel(px0, py0).r < 0.18:
+	var max_r: float = 0.0
+	for oy: int in [-2, 0, 2]:
+		for ox: int in [-2, 0, 2]:
+			max_r = maxf(max_r, river_img.get_pixel(clampi(px0 + ox, 0, rw - 1), clampi(py0 + oy, 0, rh - 1)).r)
+	if max_r < 0.12:
 		return Vector2(u, v)
-	for rad: int in range(2, 16, 2):
-		for d_i: int in range(12):
-			var ang: float = float(d_i) * TAU / 12.0
-			var tx: int = clampi(px0 + int(roundf(cos(ang) * float(rad))), 2, rw - 3)
-			var ty: int = clampi(py0 + int(roundf(sin(ang) * float(rad))), 2, rh - 3)
-			if river_img.get_pixel(tx, ty).r < 0.08:
+	for rad: int in range(3, 22, 2):
+		for d_i: int in range(16):
+			var ang: float = float(d_i) * TAU / 16.0
+			var tx: int = clampi(px0 + int(roundf(cos(ang) * float(rad))), 3, rw - 4)
+			var ty: int = clampi(py0 + int(roundf(sin(ang) * float(rad))), 3, rh - 4)
+			var local_max: float = 0.0
+			for oy2: int in [-2, 0, 2]:
+				for ox2: int in [-2, 0, 2]:
+					local_max = maxf(local_max, river_img.get_pixel(tx + ox2, ty + oy2).r)
+			if local_max < 0.06:
 				var tu: float = float(tx) / float(rw - 1)
 				var tv: float = float(ty) / float(rh - 1)
 				if height_img != null and height_img.get_pixel(tx, ty).a > 0.9:
 					return Vector2(tu, tv)
 	return Vector2(u, v)
+
+func _snap_to_coastal_shoreline(u: float, v: float) -> Vector2:
+	# Finds visible waterfront land/sea edge for coastal ports (so Kraken's Reach docks NEVER bury inside island hills!)
+	if height_img == null:
+		return Vector2(u, v)
+	var hw: int = height_img.get_width()
+	var hh: int = height_img.get_height()
+	var px0: int = clampi(int(u * float(hw - 1)), 2, hw - 3)
+	var py0: int = clampi(int(v * float(hh - 1)), 2, hh - 3)
+	var cur_y: float = sample_height_at_uv(u, v)
+	if cur_y >= 0.25 and cur_y <= 0.85:
+		return Vector2(u, v)
+	for rad: int in range(2, 26, 2):
+		for d_i: int in range(16):
+			var ang: float = float(d_i) * TAU / 16.0
+			var tx: int = clampi(px0 + int(roundf(cos(ang) * float(rad))), 2, hw - 3)
+			var ty: int = clampi(py0 + int(roundf(sin(ang) * float(rad))), 2, hh - 3)
+			var tu: float = float(tx) / float(hw - 1)
+			var tv: float = float(ty) / float(hh - 1)
+			var hy: float = sample_height_at_uv(tu, tv)
+			if hy >= 0.22 and hy <= 0.88:
+				return Vector2(tu, tv)
+	return Vector2(u, v)
+
+func _grade_settlement_albedo(node: Node, tint: Color, min_rough: float = 0.88) -> void:
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi.mesh != null:
+			for s_i: int in range(mi.mesh.get_surface_count()):
+				var smat: Material = mi.get_active_material(s_i)
+				if smat is BaseMaterial3D:
+					var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
+					bm.albedo_color = Color(bm.albedo_color.r * tint.r, bm.albedo_color.g * tint.g, bm.albedo_color.b * tint.b, 1.0)
+					bm.roughness = maxf(bm.roughness, min_rough)
+					bm.metallic = minf(bm.metallic, 0.12)
+					mi.set_surface_override_material(s_i, bm)
+	for c: Node in node.get_children():
+		_grade_settlement_albedo(c, tint, min_rough)
+
+func verify_krakens_reach_harbor() -> bool:
+	## Smoke-test helper: confirms Seat_krakens_reach has visible naval harbor meshes above y = 0.
+	var holder: Node = get_node_or_null("Settlements3D")
+	if holder == null:
+		return false
+	var kr: Node3D = holder.get_node_or_null("Seat_krakens_reach") as Node3D
+	if kr == null or not kr.visible:
+		return false
+	var res: Dictionary = _compute_mesh_aabb(kr)
+	if not bool(res["valid"]):
+		return false
+	var aabb: AABB = res["aabb"] as AABB
+	return aabb.size.length() > 1.5 and (aabb.position.y + aabb.size.y) > 0.40
 
 func _get_biome_settlement_prefab(prefab_name: String, target_span: float, sink_y: float = 0.22) -> Node3D:
 	if not _biome_prefab_cache.has(prefab_name):
@@ -634,8 +700,8 @@ func _classify_settlement_biome_prefab(s: Dictionary, u: float, v: float, pos: V
 	var is_steppe: bool = sid.contains("kara") or sname.contains("kuduk") or sid.contains("ordo") or sname.contains("tengir") or sid.contains("altai") or sname.contains("bazar") or sname.contains("bazaar") or biome.contains("steppe") or biome.contains("desert") or biome.contains("arid") or biome.contains("oasis") or pol_id.contains("khagan") or pol_id.contains("steppe") or pol_id.contains("qara")
 
 	if is_port:
-		var port_span: float = 4.4 if (sid == "krakens_reach" or is_cap or pop >= 40000) else 2.8
-		return { "prefab": "naval_harbor_with_docks", "span": port_span, "foot": 4.4, "coastal": true, "steppe": false }
+		var port_span: float = 5.4 if (sid == "krakens_reach" or is_cap or pop >= 40000) else 3.2
+		return { "prefab": "naval_harbor_with_docks", "span": port_span, "foot": 4.8, "coastal": true, "steppe": false }
 	if is_steppe:
 		return { "prefab": "steppe_citadel", "span": 3.1 if is_cap else 2.3, "foot": 3.6, "coastal": false, "steppe": true }
 	# Grand Imperial Cathedral Capitals (Valedorn & Aurevannis) get unique Gothic Cathedral Citadel silhouette!
@@ -667,9 +733,13 @@ func _build_settlements_3d() -> void:
 		var is_cap: bool = bool(s.get("isCapital", false))
 		var pol_col: Color = Vault.get_polity_color(str(s.get("polityId", "")))
 		var spec: Dictionary = _classify_settlement_biome_prefab(s, u, v, pos)
-		# Clamp naval ports cleanly above OceanWater3D (y=0.14) so Kraken's Reach piers & cogs sit visibly on the shoreline!
+		# Snap coastal harbors cleanly to the visible shoreline ABOVE land & water (never buried inside island hills!)
 		if bool(spec["coastal"]):
-			pos.y = clampf(pos.y, 0.36, 0.58)
+			var shore_uv: Vector2 = _snap_to_coastal_shoreline(u, v)
+			u = shore_uv.x
+			v = shore_uv.y
+			pos = uv_to_world(u, v)
+			pos.y = maxf(0.38, sample_height_at_uv(u, v))
 		if bool(spec["steppe"]):
 			_steppe_zones.append(pos)
 		_settlement_positions[sid] = pos
@@ -708,6 +778,8 @@ func _build_settlements_3d() -> void:
 			custom_glb = _instantiate_glb_normalized("frostgate-redoubt", 2.9, 0.42)
 			if custom_glb != null:
 				_enforce_opaque_settlement_materials(custom_glb)
+				# Darken bright salmon-orange walls 45% to weathered charcoal-slate stone matching Blackthorne Keep!
+				_grade_settlement_albedo(custom_glb, Color(0.46, 0.49, 0.56), 0.90)
 			node.add_child(_make_woodsmoke_plume(Vector3(0.0, 1.25, 0.15)))
 			var fire2 := OmniLight3D.new()
 			fire2.light_color = Color(1.0, 0.62, 0.28)
@@ -1306,7 +1378,21 @@ func _eval_road_bezier(a_id: String, b_id: String, t_val: float) -> Vector3:
 	var p: Vector3 = pa * (omt * omt) + mid_ctrl * (2.0 * omt * t) + pb * (t * t)
 	var u: float = clampf(p.x / WORLD_W + 0.5, 0.0, 1.0)
 	var v: float = clampf(p.z / WORLD_H + 0.5, 0.0, 1.0)
-	p.y = maxf(0.24, sample_height_at_uv(u, v))
+	# Deflect road-traveling riders & caravans laterally out of river channels (zero water-skiing carts!)
+	if _sample_river_at_uv(u, v) > 0.14:
+		for step_k: int in range(1, 7):
+			var off_d: float = float(step_k) * 0.65
+			var cand_a: Vector3 = p + perp * off_d
+			var ua: float = clampf(cand_a.x / WORLD_W + 0.5, 0.0, 1.0)
+			var va: float = clampf(cand_a.z / WORLD_H + 0.5, 0.0, 1.0)
+			if _sample_river_at_uv(ua, va) < 0.09:
+				p = cand_a; u = ua; v = va; break
+			var cand_b: Vector3 = p - perp * off_d
+			var ub: float = clampf(cand_b.x / WORLD_W + 0.5, 0.0, 1.0)
+			var vb: float = clampf(cand_b.z / WORLD_H + 0.5, 0.0, 1.0)
+			if _sample_river_at_uv(ub, vb) < 0.09:
+				p = cand_b; u = ub; v = vb; break
+	p.y = maxf(0.24, _sample_surface_y(u, v))
 	return p
 
 func _tint_party_mesh(node: Node, banner_col: Color) -> void:
@@ -1345,7 +1431,7 @@ func _build_frontier_raiders() -> void:
 		var proto: Node3D = proto_caravan if kind == "caravan" else proto_warband
 		if proto != null:
 			var inst: Node3D = proto.duplicate() as Node3D
-			var sc: float = 0.18 if kind == "messenger" else (0.21 if kind == "caravan" else 0.22)
+			var sc: float = 0.13 if kind == "messenger" else (0.15 if kind == "caravan" else 0.16)
 			inst.scale = Vector3.ONE * sc
 			var col: Color = Color(0.62, 0.13, 0.13) if hostile else (Color(0.76, 0.60, 0.26) if kind == "caravan" else Vault.get_polity_color(str(p.get("polity_id", "garamov_domain"))))
 			_tint_party_mesh(inst, col)
@@ -1363,12 +1449,12 @@ func _build_player_army() -> void:
 	army_node = Node3D.new()
 	army_node.name = "MountedParty3D"
 
-	# LOD 0 — Close Tracking (cam_dist < 26): Grounded scale Eldar on Mortuus + 2 Black Banner outriders + hoof dust
+	# LOD 0 — Close Tracking (cam_dist < 26): Grounded compact scale Eldar on Mortuus + 2 outriders
 	_party_lod_close = Node3D.new()
 	_party_lod_close.name = "LOD_Close_Mounted"
 	var mounted_close: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/parties/mounted_eldar_mortuus.glb")
 	if mounted_close != null:
-		mounted_close.scale = Vector3.ONE * 0.20
+		mounted_close.scale = Vector3.ONE * 0.13
 		_set_shadow_and_range_recursive(mounted_close, false, 0.0)
 		_party_lod_close.add_child(mounted_close)
 	army_node.add_child(_party_lod_close)
@@ -1378,7 +1464,7 @@ func _build_player_army() -> void:
 	_party_lod_regional.name = "LOD_Regional_Mounted"
 	if mounted_close != null:
 		var mounted_reg: Node3D = mounted_close.duplicate() as Node3D
-		mounted_reg.scale = Vector3.ONE * 0.28
+		mounted_reg.scale = Vector3.ONE * 0.19
 		_set_shadow_and_range_recursive(mounted_reg, false, 0.0)
 		_party_lod_regional.add_child(mounted_reg)
 	_party_lod_regional.visible = false
@@ -1389,7 +1475,7 @@ func _build_player_army() -> void:
 	_party_lod_strategic.name = "LOD_Strategic_Banner"
 	var strat_piece: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/settlements/tabletop_war_banner.glb")
 	if strat_piece != null:
-		strat_piece.scale = Vector3.ONE * 0.42
+		strat_piece.scale = Vector3.ONE * 0.30
 		_set_shadow_and_range_recursive(strat_piece, false, 0.0)
 		_party_lod_strategic.add_child(strat_piece)
 	_party_lod_strategic.visible = false
@@ -1648,6 +1734,7 @@ func _command_click_to_ride_terrain(screen_pos: Vector2) -> void:
 			best_d2 = d2
 			best_sid = sid
 	if not best_sid.is_empty() and best_d2 < 36.0 * 36.0:
+		terrain_march_clicked.emit()
 		CampaignState.command_march_to(best_sid)
 
 func _pick_nearest_world_party(screen_pos: Vector2) -> Dictionary:
@@ -1713,16 +1800,14 @@ func _process(delta: float) -> void:
 		_sky_mat.sky_horizon_color = _sky_mat.sky_horizon_color.lerp(hor_col, 1.0 - exp(-delta * 2.5))
 		_world_env.fog_light_color = _sky_mat.sky_horizon_color * 0.88
 
-	# Show subtle brass selection ring ONLY while the Settlement Inspector is open (eliminates stray floating ring near Aurevannis!)
+	# Show terrain-projected brass Decal ring ONLY while the Settlement Inspector is open (hugs cliffs, zero floating!)
 	if _selection_ring != null:
 		var sel_id: String = CampaignState.selected_settlement_id
 		var inspector_open: bool = _inspector_occluder_rect.size.x > 10.0
 		if not title_orbit_mode and inspector_open and _settlement_positions.has(sel_id):
 			var sp: Vector3 = _settlement_positions[sel_id]
 			_selection_ring.visible = true
-			_selection_ring.position = sp + Vector3(0.0, 0.08, 0.0)
-			var ring_sc: float = 0.72 + sin(t * 2.4) * 0.03
-			_selection_ring.scale = Vector3(ring_sc, 0.18, ring_sc)
+			_selection_ring.position = sp + Vector3(0.0, 0.4, 0.0)
 			_selection_ring.rotation.y = t * 0.35
 		else:
 			_selection_ring.visible = false
@@ -1939,20 +2024,20 @@ func _update_multi_hop_march_path_visual(cur_a: String, cur_b: String, cur_prog:
 		if _settlement_positions.has(prev_hop) and _settlement_positions.has(nxt):
 			hops.append([prev_hop, nxt, 0.0])
 			prev_hop = nxt
-	var w: float = 0.085
+	var w: float = 0.048
 	_march_line_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for hop: Array in hops:
 		var ha: String = str(hop[0])
 		var hb: String = str(hop[1])
 		var start_t: float = float(hop[2])
-		var segs: int = 18
+		var segs: int = 64
 		for i: int in range(segs):
-			if i % 2 == 1:
+			if (i % 3) == 2:
 				continue
 			var t0: float = lerpf(start_t, 1.0, float(i) / float(segs))
 			var t1: float = lerpf(start_t, 1.0, float(i + 1) / float(segs))
-			var p0: Vector3 = _eval_road_bezier(ha, hb, t0) + Vector3(0.0, 0.14, 0.0)
-			var p1: Vector3 = _eval_road_bezier(ha, hb, t1) + Vector3(0.0, 0.14, 0.0)
+			var p0: Vector3 = _eval_road_bezier(ha, hb, t0) + Vector3(0.0, 0.06, 0.0)
+			var p1: Vector3 = _eval_road_bezier(ha, hb, t1) + Vector3(0.0, 0.06, 0.0)
 			var fwd: Vector3 = p1 - p0
 			fwd.y = 0.0
 			if fwd.length_squared() < 0.0001:
