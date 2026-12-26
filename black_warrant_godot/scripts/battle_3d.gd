@@ -43,6 +43,9 @@ var _bridge_z_max: float = 8.6
 var _bridge_half_width: float = 2.35
 var _bridge_deck_min_y: float = 0.05
 var _arena_bodies: Array[StaticBody3D] = []
+var _battle_sun: DirectionalLight3D = null
+var _grass_mmi: MultiMeshInstance3D = null
+var _battle_particles: Array[GPUParticles3D] = []
 
 func _set_arena_collision_enabled(enabled: bool) -> void:
 	for b: StaticBody3D in _arena_bodies:
@@ -60,6 +63,39 @@ func _ready() -> void:
 	add_child(vfx_pool)
 
 	_build_arena()
+	_collect_battle_particles(self)
+	_set_battle_particles_emitting(false)
+
+func _collect_battle_particles(n: Node) -> void:
+	if n is GPUParticles3D:
+		_battle_particles.append(n as GPUParticles3D)
+	for c: Node in n.get_children():
+		_collect_battle_particles(c)
+
+func _set_battle_particles_emitting(on: bool) -> void:
+	for gp: GPUParticles3D in _battle_particles:
+		if is_instance_valid(gp):
+			gp.emitting = on
+
+func apply_graphics_profile(prof: Dictionary) -> void:
+	var tier: int = int(prof.get("tier", 2))
+	var shadow_tier: int = int(prof.get("shadow_tier", 1))
+	var p_ratio: float = clampf(float(prof.get("particle_ratio", 1.0)), 0.30, 1.0)
+	if _battle_sun != null:
+		_battle_sun.directional_shadow_mode = (
+			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if shadow_tier <= 0
+			else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+		)
+		var dists: Array[float] = [95.0, 135.0, 175.0, 210.0]
+		_battle_sun.directional_shadow_max_distance = dists[clampi(shadow_tier, 0, 3)]
+	if _grass_mmi != null:
+		var grass_ranges: Array[float] = [46.0, 66.0, 84.0, 110.0]
+		_grass_mmi.visibility_range_end = grass_ranges[clampi(tier - 1, 0, 3)]
+		_grass_mmi.visibility_range_end_margin = 8.0
+		_grass_mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	for gp: GPUParticles3D in _battle_particles:
+		if is_instance_valid(gp):
+			gp.amount_ratio = p_ratio
 
 func _compute_mesh_aabb(node: Node3D, parent_xf: Transform3D = Transform3D.IDENTITY) -> Dictionary:
 	if node.name.begins_with("FoundationSkirt"):
@@ -423,7 +459,11 @@ func _build_battle_forest_and_boulders() -> void:
 	gmmi.multimesh = gmm
 	gmmi.material_override = gmat
 	gmmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	gmmi.visibility_range_end = 78.0
+	gmmi.visibility_range_end_margin = 8.0
+	gmmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	add_child(gmmi)
+	_grass_mmi = gmmi
 
 	# Atmospheric falling northern snow & drifting embers over Greybridge Crossing
 	var snow := GPUParticles3D.new()
@@ -673,6 +713,7 @@ func _build_arena() -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.rotation_degrees = Vector3(-20.0, -48.0, 0.0)
 	add_child(sun)
+	_battle_sun = sun
 
 	# Cool river-bounce fill light beneath the stone bridge arch (Fix #59)
 	var arch_bounce := OmniLight3D.new()
@@ -864,6 +905,7 @@ func _build_arena() -> void:
 func start_battle(enemy_name: String) -> void:
 	enemy_label = enemy_name
 	_set_arena_collision_enabled(true)
+	_set_battle_particles_emitting(true)
 	_clear_units()
 	current_order = "shieldwall"
 	active = true
@@ -1162,6 +1204,7 @@ func end_battle_and_hide() -> void:
 	_slow_mo = false
 	active = false
 	visible = false
+	_set_battle_particles_emitting(false)
 	_set_arena_collision_enabled(false)
 	_clear_units()
 

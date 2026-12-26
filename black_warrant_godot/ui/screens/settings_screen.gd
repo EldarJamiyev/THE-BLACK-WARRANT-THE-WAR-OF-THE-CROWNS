@@ -26,37 +26,58 @@ func _ready() -> void:
 	col_l.add_theme_constant_override("separation", 12)
 	cols.add_child(col_l)
 
-	col_l.add_child(_make_ruled_title("DISPLAY & TELEMETRY"))
+	col_l.add_child(_make_ruled_title("ADAPTIVE GRAPHICS & DISPLAY"))
+	col_l.add_child(_make_option_card(
+		"Graphics Quality Preset", "Auto detects your GPU/CPU and adapts quality dynamically",
+		["Auto (Adaptive)", "Low (Integrated GPU)", "Medium (Balanced)", "High (Dedicated GPU)", "Ultra (Sovereign)"],
+		GameSettings.graphics_preset,
+		"Graphics Preset · Preserves ACES lighting & PBR realism while scaling shadows, fog, SSAO, LOD & particles",
+		func(idx: int) -> void:
+			GameSettings.graphics_preset = idx
+			GameSettings.apply_settings()
+			_set_callout("Graphics Quality set to %s · Active profile: %s" % [AdaptiveGraphics.TIER_NAMES[idx], AdaptiveGraphics.get_summary_badge()])
+	))
+	col_l.add_child(_make_option_card(
+		"3D Resolution Upscaler", "Keeps 2D UI crisp at native resolution while accelerating 3D",
+		["AMD FSR 2.2 (Temporal)", "AMD FSR 1.0 (Spatial)", "Bilinear Scaling", "Native 100% (Off)"],
+		GameSettings.upscaler_mode,
+		"Upscaler · AMD FSR 2.2 delivers crisp temporal anti-aliasing & major GPU savings on mid/low hardware",
+		func(idx: int) -> void:
+			GameSettings.upscaler_mode = idx
+			GameSettings.apply_settings()
+			_set_callout("3D Upscaler updated · Active: %s" % AdaptiveGraphics.get_summary_badge())
+	))
+	col_l.add_child(_make_toggle_card(
+		"Adaptive Resolution Scaling (DRS)", "Smoothly scales 3D render scale to lock target FPS",
+		GameSettings.adaptive_scaling_enabled,
+		"Dynamic Resolution · Automatically adjusts 3D scale (55%-100%) with hysteresis to prevent frame drops",
+		func(on: bool) -> void:
+			GameSettings.adaptive_scaling_enabled = on
+			GameSettings.apply_settings()
+	))
+	var fps_choices: Array[int] = [60, 30, 90, 120, 0]
+	var fps_idx: int = fps_choices.find(GameSettings.target_fps)
+	if fps_idx == -1:
+		fps_idx = 0
 	col_l.add_child(_make_option_card(
 		"Display Mode", "Borderless Fullscreen avoids Windows taskbar clipping",
-		["Windowed", "Borderless Fullscreen", "Exclusive Fullscreen"],
-		GameSettings.display_mode,
+		["Borderless Fullscreen", "Windowed", "Exclusive Fullscreen"],
+		0 if GameSettings.display_mode == 1 else (1 if GameSettings.display_mode == 0 else 2),
+		"Display Mode · Borderless Fullscreen prevents taskbar clipping and enables instant Alt+Tab",
 		func(idx: int) -> void:
-			GameSettings.display_mode = idx
+			GameSettings.display_mode = 1 if idx == 0 else (0 if idx == 1 else 2)
 			GameSettings.apply_settings()
 			_set_callout("Display Mode updated · Fullscreen prevents taskbar overlap on the bottom dock")
 	))
 	col_l.add_child(_make_option_card(
-		"Resolution / Shadow & Fog Preset", "Applies resolution in Windowed mode and volcanic fog density",
-		["Native · Balanced Fog", "1920x1080 · High Fog", "1600x900 · Crisp Medium", "1366x768 · Performance"],
-		GameSettings.resolution_preset,
+		"Target Frame Rate", "Sets frame pacing target for Adaptive Resolution & limiter",
+		["60 FPS (Recommended)", "30 FPS (Battery / Low-End)", "90 FPS", "120 FPS", "Uncapped"],
+		fps_idx,
+		"Target Frame Rate · Governs Dynamic Resolution budget & frame rate cap for smooth pacing",
 		func(idx: int) -> void:
-			GameSettings.resolution_preset = idx
-			GameSettings.fog_quality = 2 if idx == 1 else (0 if idx == 3 else 1)
+			GameSettings.target_fps = fps_choices[clampi(idx, 0, fps_choices.size() - 1)]
 			GameSettings.apply_settings()
-			_set_callout("Display & Fog quality preset updated")
-	))
-	col_l.add_child(_make_toggle_card(
-		"VSync (Lock Frame Pacing)", "", GameSettings.vsync_enabled,
-		"VSync · Synchronizes frame pacing to monitor refresh rate",
-		func(on: bool) -> void:
-			GameSettings.vsync_enabled = on
-			GameSettings.apply_settings()
-	))
-	col_l.add_child(_make_toggle_card(
-		"Performance Telemetry Overlay", "FPS · Draw Calls · Orphan Nodes", false,
-		"Telemetry · Displays live Vulkan frame time, draw calls (<1,500), and zero-orphan status",
-		func(on: bool) -> void: Events.telemetry_toggled.emit(on)
+			_set_callout("Target FPS updated · Adaptive Governor now targets %s" % ("Uncapped" if GameSettings.target_fps == 0 else "%d FPS" % GameSettings.target_fps))
 	))
 
 	var sp := Control.new()
@@ -95,7 +116,19 @@ func _ready() -> void:
 		_set_callout("SFX Bus · Grounded steel clashes, war horns, hooves, and wax seals (%d%%)" % int(roundf(v * 100.0)))
 	))
 
-	col_r.add_child(_make_ruled_title("CONTROLS & ACCESSIBILITY"))
+	col_r.add_child(_make_ruled_title("CONTROLS & SYSTEM"))
+	col_r.add_child(_make_toggle_card(
+		"VSync (Lock Frame Pacing)", "Eliminates screen tearing", GameSettings.vsync_enabled,
+		"VSync · Synchronizes frame pacing to monitor refresh rate",
+		func(on: bool) -> void:
+			GameSettings.vsync_enabled = on
+			GameSettings.apply_settings()
+	))
+	col_r.add_child(_make_toggle_card(
+		"Performance Telemetry Overlay", "FPS · Adaptive Tier · Draw Calls · Orphans", false,
+		"Telemetry · Displays live Vulkan FPS, active FSR resolution scale, draw calls (<1,500), and zero-orphan status",
+		func(on: bool) -> void: Events.telemetry_toggled.emit(on)
+	))
 	col_r.add_child(_make_toggle_card(
 		"Accessibility: Toggle Crouch", "Off = Hold Ctrl", GameSettings.toggle_crouch,
 		"Toggle Crouch · Press Ctrl once to kneel in Blackthorne Keep, or disable to hold",
@@ -131,7 +164,7 @@ func _ready() -> void:
 	add_child(foot)
 
 	var cap := Label.new()
-	cap.text = "All changes apply instantly upon saving · Profile: Sovereign Default"
+	cap.text = "Detected GPU: %s  ·  Active Profile: %s" % [AdaptiveGraphics.detected_gpu_name, AdaptiveGraphics.get_summary_badge()]
 	cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UITokens.style_ui_label(cap, 13, UITokens.IVORY_MUTED)
 	foot.add_child(cap)
@@ -165,9 +198,11 @@ func _make_ruled_title(txt: String) -> HBoxContainer:
 	hb.add_child(line)
 	return hb
 
-func _make_option_card(title_text: String, sub_text: String, items: Array[String], initial_idx: int, on_select: Callable) -> PanelContainer:
+func _make_option_card(title_text: String, sub_text: String, items: Array[String], initial_idx: int, hint: String, on_select: Callable) -> PanelContainer:
 	var card := PanelContainer.new()
 	card.add_theme_stylebox_override("panel", UITokens.make_slate_card_style())
+	if not hint.is_empty():
+		card.mouse_entered.connect(func() -> void: _set_callout(hint))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	card.add_child(hb)
@@ -200,6 +235,8 @@ func _make_option_card(title_text: String, sub_text: String, items: Array[String
 func _make_toggle_card(title_text: String, sub_text: String, initial: bool, hint: String, on_change: Callable) -> PanelContainer:
 	var card := PanelContainer.new()
 	card.add_theme_stylebox_override("panel", UITokens.make_slate_card_style())
+	if not hint.is_empty():
+		card.mouse_entered.connect(func() -> void: _set_callout(hint))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	card.add_child(hb)

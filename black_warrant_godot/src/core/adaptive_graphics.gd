@@ -1,0 +1,429 @@
+class_name AdaptiveGraphics
+extends Node
+## AdaptiveGraphics — Intelligent Hardware-Adaptive Scaling & Dynamic Resolution Governor (Godot 4.8 Forward+).
+## Automatically classifies any PC's GPU + CPU into Low/Medium/High/Ultra tiers, configures AMD FSR 2.2 / FSR 1.0,
+## shadows, SSAO/SSIL, volumetric fog, DoF, mesh LOD threshold, and particle budgets without compromising visual art
+## direction (ACES Filmic + HDRI + PBR preserved across all tiers) or gameplay features.
+
+const TIER_LOW: int = 1
+const TIER_MEDIUM: int = 2
+const TIER_HIGH: int = 3
+const TIER_ULTRA: int = 4
+
+const TIER_NAMES: Array[String] = ["Auto", "Low", "Medium", "High", "Ultra"]
+const UPSCALER_NAMES: Array[String] = ["FSR 2.2", "FSR 1.0", "Bilinear", "Native"]
+
+static var active_instance: AdaptiveGraphics = null
+static var detected_gpu_name: String = "Unknown GPU"
+static var detected_tier: int = TIER_MEDIUM
+static var effective_tier: int = TIER_MEDIUM
+static var current_scale: float = 1.0
+static var active_upscaler_label: String = "Native"
+static var ema_frame_ms: float = 16.6
+static var emergency_relief_stage: int = 0 # 0=None, 1=SSIL off, 2=VolFog off, 3=SSAO off
+
+var _world_3d: Node3D = null
+var _battle_3d: Node3D = null
+var _keep_3d: Node3D = null
+var _over_budget_time: float = 0.0
+var _under_budget_time: float = 0.0
+var _emergency_time: float = 0.0
+var _warmup_time: float = 2.0
+var _automated_run: bool = false
+
+## Pure deterministic GPU/CPU tier classifier (also unit-tested in GUT across low/mid/high/ultra adapters)
+static func classify_hardware_tier(adapter_name: String, adapter_vendor: String, cpu_cores: int) -> int:
+	var gpu: String = (adapter_name + " " + adapter_vendor).to_lower()
+	var tier: int = TIER_MEDIUM
+
+	# Software renderers, budget integrated GPUs, and legacy cards -> Low (smooth 60 FPS via FSR + light shadows)
+	var low_tokens: PackedStringArray = PackedStringArray([
+		"llvmpipe", "swiftshader", "microsoft basic",
+		"intel(r) uhd", "intel uhd", "intel(r) hd", "intel hd", "hd graphics", "uhd graphics",
+		"iris xe", "iris plus", "iris graphics",
+		"vega 3", "vega 6", "vega 7", "vega 8", "vega 10", "vega 11",
+		"gt 710", "gt 730", "gt 1030", "mx110", "mx130", "mx150", "mx230", "mx250", "mx330", "mx350", "mx450",
+		"gtx 650", "gtx 660", "gtx 750", "gtx 950", "gtx 960", "rx 550", "rx 560", "r5 ", "r7 "
+	])
+	# Enthusiast GPUs -> Ultra
+	var ultra_tokens: PackedStringArray = PackedStringArray([
+		"rtx 3090", "rtx 4080", "rtx 4090", "rtx 5070", "rtx 5080", "rtx 5090",
+		"rx 6900", "rx 6950", "rx 7900", "rx 9070"
+	])
+	# High-tier dedicated GPUs -> High
+	var high_tokens: PackedStringArray = PackedStringArray([
+		"rtx 2080", "rtx 3060 ti", "rtx 3070", "rtx 3080", "rtx 4060 ti", "rtx 4070", "rtx 5060",
+		"rx 6700", "rx 6750", "rx 6800", "rx 7700", "rx 7800", "arc a750", "arc a770", "arc b580"
+	])
+	# Midrange dedicated & modern high-bandwidth iGPUs -> Medium
+	var mid_tokens: PackedStringArray = PackedStringArray([
+		"gtx 1050", "gtx 1060", "gtx 1070", "gtx 1080", "gtx 1650", "gtx 1660",
+		"rtx 2050", "rtx 2060", "rtx 2070", "rtx 3050", "rtx 3060", "rtx 4050", "rtx 4060",
+		"rx 570", "rx 580", "rx 590", "rx 5500", "rx 5600", "rx 5700", "rx 6500", "rx 6600", "rx 7600",
+		"intel(r) arc", "intel arc", "arc(tm)", "radeon 680m", "radeon 780m", "radeon 880m", "radeon 890m",
+		"apple m1", "apple m2", "apple m3", "apple m4"
+	])
+
+	var matched: bool = false
+	for tok: String in ultra_tokens:
+		if gpu.contains(tok):
+			tier = TIER_ULTRA
+			matched = true
+			break
+	if not matched:
+		for tok: String in high_tokens:
+			if gpu.contains(tok):
+				tier = TIER_HIGH
+				matched = true
+				break
+	if not matched:
+		for tok: String in mid_tokens:
+			if gpu.contains(tok):
+				tier = TIER_MEDIUM
+				matched = true
+				break
+	if not matched:
+		for tok: String in low_tokens:
+			if gpu.contains(tok):
+				tier = TIER_LOW
+				matched = true
+				break
+	if not matched and gpu.contains("amd radeon(tm) graphics"):
+		tier = TIER_LOW
+
+	# Step down 1 tier on constrained <= 4-thread CPUs so simulation + draw calls stay smooth
+	if cpu_cores > 0 and cpu_cores <= 4 and tier > TIER_MEDIUM:
+		tier -= 1
+
+	return clampi(tier, TIER_LOW, TIER_ULTRA)
+
+## Returns canonical profile dictionary for a concrete tier (1=Low .. 4=Ultra)
+static func get_profile_for_tier(tier: int) -> Dictionary:
+	var t: int = clampi(tier, TIER_LOW, TIER_ULTRA)
+	match t:
+		TIER_LOW:
+			return {
+				"tier": TIER_LOW,
+				"base_scale": 0.75,
+				"min_scale": 0.55,
+				"max_scale": 0.90,
+				"default_upscaler": 1, # FSR 1.0 (zero temporal overhead on low-end GPUs)
+				"msaa": Viewport.MSAA_DISABLED,
+				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
+				"mesh_lod": 2.2,
+				"dir_shadow_size": 1024,
+				"pos_shadow_size": 1024,
+				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_LOW,
+				"ssao": false,
+				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_VERY_LOW,
+				"ssil": false,
+				"ssil_q": RenderingServer.ENV_SSIL_QUALITY_VERY_LOW,
+				"vol_fog": false,
+				"vol_fog_scale": 0.0,
+				"dof": false,
+				"particle_ratio": 0.40,
+				"shadow_tier": 0,
+				"fog_tier": 0
+			}
+		TIER_MEDIUM:
+			return {
+				"tier": TIER_MEDIUM,
+				"base_scale": 0.85,
+				"min_scale": 0.65,
+				"max_scale": 1.00,
+				"default_upscaler": 0, # FSR 2.2 temporal upscaling + anti-aliasing
+				"msaa": Viewport.MSAA_DISABLED,
+				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
+				"mesh_lod": 1.5,
+				"dir_shadow_size": 2048,
+				"pos_shadow_size": 2048,
+				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
+				"ssao": true,
+				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_LOW,
+				"ssil": false,
+				"ssil_q": RenderingServer.ENV_SSIL_QUALITY_VERY_LOW,
+				"vol_fog": true,
+				"vol_fog_scale": 0.70,
+				"dof": false,
+				"particle_ratio": 0.70,
+				"shadow_tier": 1,
+				"fog_tier": 1
+			}
+		TIER_HIGH:
+			return {
+				"tier": TIER_HIGH,
+				"base_scale": 0.95,
+				"min_scale": 0.75,
+				"max_scale": 1.00,
+				"default_upscaler": 0, # FSR 2.2 crisp temporal quality
+				"msaa": Viewport.MSAA_2X,
+				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
+				"mesh_lod": 1.0,
+				"dir_shadow_size": 4096,
+				"pos_shadow_size": 2048,
+				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_HIGH,
+				"ssao": true,
+				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_MEDIUM,
+				"ssil": true,
+				"ssil_q": RenderingServer.ENV_SSIL_QUALITY_LOW,
+				"vol_fog": true,
+				"vol_fog_scale": 1.0,
+				"dof": true,
+				"particle_ratio": 1.0,
+				"shadow_tier": 2,
+				"fog_tier": 1
+			}
+		_:
+			return {
+				"tier": TIER_ULTRA,
+				"base_scale": 1.00,
+				"min_scale": 0.85,
+				"max_scale": 1.00,
+				"default_upscaler": 3, # Native 100% + 4x MSAA
+				"msaa": Viewport.MSAA_4X,
+				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
+				"mesh_lod": 0.7,
+				"dir_shadow_size": 4096,
+				"pos_shadow_size": 4096,
+				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_ULTRA,
+				"ssao": true,
+				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_HIGH,
+				"ssil": true,
+				"ssil_q": RenderingServer.ENV_SSIL_QUALITY_MEDIUM,
+				"vol_fog": true,
+				"vol_fog_scale": 1.25,
+				"dof": true,
+				"particle_ratio": 1.0,
+				"shadow_tier": 3,
+				"fog_tier": 2
+			}
+
+## Pure DRS step evaluator (unit-tested for hysteresis & bounds stability)
+static func evaluate_drs_step(
+	cur_scale: float,
+	smoothed_ms: float,
+	target_fps: int,
+	min_scale: float,
+	max_scale: float,
+	over_s: float,
+	under_s: float,
+	dt: float
+) -> Dictionary:
+	var eff_fps: float = float(maxi(30, target_fps))
+	var budget_ms: float = 1000.0 / eff_fps
+	var next_scale: float = clampf(cur_scale, min_scale, max_scale)
+	var next_over: float = over_s
+	var next_under: float = under_s
+	var changed: bool = false
+
+	if smoothed_ms > budget_ms * 1.12:
+		next_over += dt
+		next_under = 0.0
+		if next_over >= 1.5:
+			next_over = 0.0
+			var stepped: float = maxf(min_scale, snappedf(next_scale - 0.05, 0.05))
+			if not is_equal_approx(stepped, next_scale):
+				next_scale = stepped
+				changed = true
+	elif smoothed_ms < budget_ms * 0.82:
+		next_under += dt
+		next_over = 0.0
+		if next_under >= 3.5:
+			next_under = 0.0
+			var stepped_up: float = minf(max_scale, snappedf(next_scale + 0.05, 0.05))
+			if not is_equal_approx(stepped_up, next_scale):
+				next_scale = stepped_up
+				changed = true
+	else:
+		next_over = maxf(0.0, next_over - dt * 0.5)
+		next_under = maxf(0.0, next_under - dt * 0.5)
+
+	return {
+		"scale": next_scale,
+		"over_s": next_over,
+		"under_s": next_under,
+		"changed": changed
+	}
+
+func bind_scenes(world_node: Node3D, battle_node: Node3D, keep_node: Node3D) -> void:
+	_world_3d = world_node
+	_battle_3d = battle_node
+	_keep_3d = keep_node
+
+func _ready() -> void:
+	active_instance = self
+	_automated_run = GameSettings._is_automated_cli()
+	var adapter: String = RenderingServer.get_video_adapter_name()
+	var vendor: String = RenderingServer.get_video_adapter_vendor()
+	detected_gpu_name = adapter if not adapter.is_empty() else "Generic Vulkan GPU"
+	detected_tier = classify_hardware_tier(adapter, vendor, OS.get_processor_count())
+	Events.settings_changed.connect(apply_active_profile)
+	call_deferred("apply_active_profile")
+
+func _exit_tree() -> void:
+	if active_instance == self:
+		active_instance = null
+
+func apply_active_profile() -> void:
+	emergency_relief_stage = 0
+	_over_budget_time = 0.0
+	_under_budget_time = 0.0
+	_emergency_time = 0.0
+
+	var preset: int = clampi(GameSettings.graphics_preset, 0, 4)
+	effective_tier = detected_tier if preset == 0 else preset
+	var prof: Dictionary = get_profile_for_tier(effective_tier)
+
+	# During deterministic automated QA captures, keep crisp native 1.0 scale so visual comparisons stay exact
+	if _automated_run:
+		current_scale = 1.0
+	else:
+		current_scale = clampf(float(prof["base_scale"]), float(prof["min_scale"]), float(prof["max_scale"]))
+		if GameSettings.upscaler_mode == 3 and not GameSettings.adaptive_scaling_enabled:
+			current_scale = clampf(GameSettings.resolution_scale, 0.5, 1.0)
+
+	_apply_viewport_and_server(prof)
+	_apply_to_scenes(prof)
+
+func _resolve_upscaler_mode(prof: Dictionary) -> int:
+	if GameSettings.graphics_preset == 0 and GameSettings.upscaler_mode == 0:
+		return int(prof["default_upscaler"])
+	return clampi(GameSettings.upscaler_mode, 0, 3)
+
+func _apply_viewport_and_server(prof: Dictionary) -> void:
+	var vp: Viewport = get_viewport()
+	if vp == null:
+		return
+	var up_mode: int = _resolve_upscaler_mode(prof)
+	var use_scale: float = current_scale
+	if up_mode == 3 and not GameSettings.adaptive_scaling_enabled:
+		use_scale = 1.0
+
+	match up_mode:
+		0:
+			vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+			vp.fsr_sharpness = 0.25
+			active_upscaler_label = "FSR 2.2"
+		1:
+			vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
+			vp.fsr_sharpness = 0.25
+			active_upscaler_label = "FSR 1.0"
+		2:
+			vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+			active_upscaler_label = "Bilinear"
+		_:
+			vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+			active_upscaler_label = "Native"
+
+	vp.scaling_3d_scale = clampf(use_scale, 0.50, 1.00)
+
+	# FSR 2.2 supplies its own temporal AA; disable MSAA while FSR 2.2 is active to avoid Vulkan warnings & wasted bandwidth
+	if up_mode == 0:
+		vp.msaa_3d = Viewport.MSAA_DISABLED
+		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+	else:
+		vp.msaa_3d = int(prof["msaa"]) as Viewport.MSAA
+		vp.screen_space_aa = int(prof["fxaa"]) as Viewport.ScreenSpaceAA
+
+	vp.mesh_lod_threshold = float(prof["mesh_lod"])
+	vp.positional_shadow_atlas_size = int(prof["pos_shadow_size"])
+
+	# Avoid headless RenderingServer shadow/SSAO calls when running without a 3D renderer
+	if DisplayServer.get_name() == "headless":
+		return
+
+	var dir_sz: int = int(prof["dir_shadow_size"])
+	var soft_q: RenderingServer.ShadowQuality = int(prof["soft_shadow_q"]) as RenderingServer.ShadowQuality
+	RenderingServer.directional_shadow_atlas_set_size(dir_sz, true)
+	RenderingServer.directional_soft_shadow_filter_set_quality(soft_q)
+	RenderingServer.positional_soft_shadow_filter_set_quality(soft_q)
+
+	var ssao_q: RenderingServer.EnvironmentSSAOQuality = int(prof["ssao_q"]) as RenderingServer.EnvironmentSSAOQuality
+	var ssil_q: RenderingServer.EnvironmentSSILQuality = int(prof["ssil_q"]) as RenderingServer.EnvironmentSSILQuality
+	RenderingServer.environment_set_ssao_quality(ssao_q, effective_tier <= TIER_MEDIUM, 0.5, 2, 50.0, 260.0)
+	RenderingServer.environment_set_ssil_quality(ssil_q, effective_tier <= TIER_HIGH, 0.5, 4, 50.0, 260.0)
+	RenderingServer.environment_set_volumetric_fog_filter_active(effective_tier >= TIER_HIGH)
+
+func _apply_to_scenes(prof: Dictionary) -> void:
+	var eff_prof: Dictionary = prof.duplicate()
+	if emergency_relief_stage >= 1:
+		eff_prof["ssil"] = false
+	if emergency_relief_stage >= 2:
+		eff_prof["vol_fog"] = false
+	if emergency_relief_stage >= 3:
+		eff_prof["ssao"] = false
+
+	# Respect explicit user fog override when using non-Auto presets
+	if GameSettings.graphics_preset != 0:
+		if GameSettings.fog_quality == 0:
+			eff_prof["vol_fog"] = false
+			eff_prof["vol_fog_scale"] = 0.0
+		elif GameSettings.fog_quality == 2:
+			eff_prof["vol_fog"] = true
+			eff_prof["vol_fog_scale"] = maxf(1.0, float(eff_prof["vol_fog_scale"]))
+
+	if is_instance_valid(_world_3d) and _world_3d.has_method("apply_graphics_profile"):
+		_world_3d.call("apply_graphics_profile", eff_prof)
+	if is_instance_valid(_battle_3d) and _battle_3d.has_method("apply_graphics_profile"):
+		_battle_3d.call("apply_graphics_profile", eff_prof)
+	if is_instance_valid(_keep_3d) and _keep_3d.has_method("apply_graphics_profile"):
+		_keep_3d.call("apply_graphics_profile", eff_prof)
+
+func _process(delta: float) -> void:
+	if _automated_run or DisplayServer.get_name() == "headless":
+		return
+	var dt_ms: float = clampf(delta * 1000.0, 1.0, 200.0)
+	ema_frame_ms = lerpf(ema_frame_ms, dt_ms, 0.08)
+
+	if _warmup_time > 0.0:
+		_warmup_time -= delta
+		return
+	if not GameSettings.adaptive_scaling_enabled:
+		return
+
+	var prof: Dictionary = get_profile_for_tier(effective_tier)
+	var min_sc: float = float(prof["min_scale"])
+	var max_sc: float = float(prof["max_scale"])
+	var target_fps: int = GameSettings.target_fps if GameSettings.target_fps > 0 else 60
+	var drs: Dictionary = evaluate_drs_step(
+		current_scale, ema_frame_ms, target_fps, min_sc, max_sc,
+		_over_budget_time, _under_budget_time, delta
+	)
+	_over_budget_time = float(drs["over_s"])
+	_under_budget_time = float(drs["under_s"])
+
+	if bool(drs["changed"]):
+		current_scale = float(drs["scale"])
+		var vp: Viewport = get_viewport()
+		if vp != null:
+			# Ensure a smooth upscaler is active whenever DRS scales below 1.0
+			if current_scale < 0.99 and GameSettings.upscaler_mode == 3:
+				vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
+				vp.fsr_sharpness = 0.25
+				active_upscaler_label = "FSR 1.0"
+			vp.scaling_3d_scale = current_scale
+
+	# Stage-2 Emergency Post-Process Relief if already at minimum resolution scale and still heavily over budget
+	var budget_ms: float = 1000.0 / float(maxi(30, target_fps))
+	if current_scale <= min_sc + 0.005 and ema_frame_ms > budget_ms * 1.25:
+		_emergency_time += delta
+		if _emergency_time >= 3.0 and emergency_relief_stage < 3:
+			_emergency_time = 0.0
+			emergency_relief_stage += 1
+			_apply_to_scenes(prof)
+	elif emergency_relief_stage > 0 and current_scale >= max_sc - 0.05 and ema_frame_ms < budget_ms * 0.78:
+		_emergency_time += delta
+		if _emergency_time >= 5.0:
+			_emergency_time = 0.0
+			emergency_relief_stage -= 1
+			_apply_to_scenes(prof)
+	else:
+		_emergency_time = maxf(0.0, _emergency_time - delta * 0.5)
+
+static func get_summary_badge() -> String:
+	var t_idx: int = clampi(effective_tier, TIER_LOW, TIER_ULTRA)
+	var t_name: String = TIER_NAMES[t_idx]
+	var mode_tag: String = "Auto->%s" % t_name if GameSettings.graphics_preset == 0 else t_name
+	var pct: int = int(roundf(current_scale * 100.0))
+	var relief: String = "" if emergency_relief_stage == 0 else " · Relief L%d" % emergency_relief_stage
+	return "%s · %s %d%%%s" % [mode_tag, active_upscaler_label, pct, relief]

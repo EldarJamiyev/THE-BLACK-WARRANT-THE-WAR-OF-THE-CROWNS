@@ -15,12 +15,44 @@ var _flame_tongue_tex: ImageTexture = null
 var _contact_shadow_tex: GradientTexture2D = null
 var _npc_head_bones: Array[int] = []
 var _npc_head_rests: Array[Quaternion] = []
+var _dawn_fill: DirectionalLight3D = null
+var _keep_probe: ReflectionProbe = null
+var _keep_particles: Array[GPUParticles3D] = []
 
 func _ready() -> void:
 	visible = false
 	_build_great_hall()
 	_spawn_eldar_and_court()
+	_collect_keep_particles(self)
+	_set_keep_particles_emitting(false)
 	_set_keep_collision_enabled(false)
+
+func _collect_keep_particles(n: Node) -> void:
+	if n is GPUParticles3D:
+		_keep_particles.append(n as GPUParticles3D)
+	for c: Node in n.get_children():
+		_collect_keep_particles(c)
+
+func _set_keep_particles_emitting(on: bool) -> void:
+	for gp: GPUParticles3D in _keep_particles:
+		if is_instance_valid(gp):
+			gp.emitting = on
+
+func apply_graphics_profile(prof: Dictionary) -> void:
+	var shadow_tier: int = int(prof.get("shadow_tier", 1))
+	var p_ratio: float = clampf(float(prof.get("particle_ratio", 1.0)), 0.30, 1.0)
+	if _hearth_light != null:
+		_hearth_light.shadow_enabled = (shadow_tier >= 1)
+	if _dawn_fill != null:
+		_dawn_fill.directional_shadow_mode = (
+			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if shadow_tier <= 0
+			else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+		)
+	if _keep_probe != null:
+		_keep_probe.enable_shadows = (shadow_tier >= 2)
+	for gp: GPUParticles3D in _keep_particles:
+		if is_instance_valid(gp):
+			gp.amount_ratio = p_ratio
 
 func _build_great_hall() -> void:
 	# Genuine CC0 Poly Haven 2K PBR Materials (Albedo + OpenGL Normal + Roughness — Fixes #65, #66, #68)
@@ -196,6 +228,7 @@ func _build_great_hall() -> void:
 	dawn_fill.shadow_blur = 2.0
 	dawn_fill.rotation_degrees = Vector3(-34.0, -68.0, 0.0)
 	add_child(dawn_fill)
+	_dawn_fill = dawn_fill
 
 	var table_fill := OmniLight3D.new()
 	table_fill.light_color = Color(1.0, 0.82, 0.60)
@@ -206,11 +239,13 @@ func _build_great_hall() -> void:
 
 	# Box-Projected ReflectionProbe for realistic dark steel & hammered brass sheen (Rule #182)
 	var probe := ReflectionProbe.new()
+	probe.update_mode = ReflectionProbe.UPDATE_ONCE
 	probe.box_projection = true
 	probe.size = Vector3(24.0, 11.0, 32.0)
 	probe.position = Vector3(0.0, 5.2, 0.0)
 	probe.intensity = 0.82
 	add_child(probe)
+	_keep_probe = probe
 
 	# Great Hall Acoustic Reverb Zone (Rule #293)
 	var rev_area := Area3D.new()
@@ -898,6 +933,7 @@ func _spawn_eldar_and_court() -> void:
 func enter_keep() -> void:
 	active = true
 	visible = true
+	_set_keep_particles_emitting(true)
 	_set_keep_collision_enabled(true)
 	eldar.position = Vector3(0.0, 0.028, 4.4)
 	eldar.rig.rotation_degrees.y = 180.0
@@ -908,6 +944,7 @@ func enter_keep() -> void:
 func exit_keep() -> void:
 	active = false
 	visible = false
+	_set_keep_particles_emitting(false)
 	_set_keep_collision_enabled(false)
 	eldar.active_control = false
 	Events.interact_prompt_changed.emit("", false)

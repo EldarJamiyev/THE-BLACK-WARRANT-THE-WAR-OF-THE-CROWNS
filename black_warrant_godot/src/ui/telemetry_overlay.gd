@@ -10,8 +10,8 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	offset_left = 18
-	offset_right = 338
-	offset_top = -126
+	offset_right = 380
+	offset_top = -142
 	offset_bottom = -18
 
 	var sb := StyleBoxFlat.new()
@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 	var frame_ms: float = Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
 	var orphans: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
 	var draw_calls: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	var vp_str: String = "Godot 4.8 Vulkan Forward+"
-	lbl_metrics.text = "%s\nFPS: %.0f  (%.1f ms)\nDraw Calls: %d / 1500\nOrphan Nodes: %d  |  Input: %s" % [
-		vp_str, fps, frame_ms, draw_calls, orphans, "Gamepad" if Events.using_gamepad else "KBM"
+	var ag_str: String = AdaptiveGraphics.get_summary_badge()
+	lbl_metrics.text = "Godot 4.8 Vulkan Forward+ · %s\nFPS: %.0f  (%.1f ms · EMA %.1f ms)\nDraw Calls: %d / 1500\nOrphan Nodes: %d  |  Input: %s" % [
+		ag_str, fps, frame_ms, AdaptiveGraphics.ema_frame_ms, draw_calls, orphans, "Gamepad" if Events.using_gamepad else "KBM"
 	]

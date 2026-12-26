@@ -29,6 +29,7 @@ var toast: NotificationToast
 var damage_numbers: DamageNumbersLayer
 var telemetry_overlay: TelemetryOverlay
 var dev_console: DevConsole
+var adaptive_graphics: AdaptiveGraphics
 
 var modal_backdrop: ColorRect
 var modal_title: Label
@@ -53,6 +54,11 @@ func _ready() -> void:
 
 	_instantiate_modular_ui()
 	_connect_signals()
+
+	adaptive_graphics = AdaptiveGraphics.new()
+	adaptive_graphics.name = "AdaptiveGraphics"
+	adaptive_graphics.bind_scenes(world_3d, battle_3d, keep_3d)
+	add_child(adaptive_graphics)
 
 	campaign_hud.refresh_state()
 	_sync_world_labels_visibility()
@@ -630,11 +636,12 @@ func _run_automated_smoke_test() -> void:
 	_enter_campaign()
 	await get_tree().create_timer(0.3).timeout
 
-	# 1. Zero transparent/ghost settlement materials in World3D
+	# 1. Zero transparent/ghost settlement materials in World3D & AdaptiveGraphics active
 	var trans_settle: int = world_3d.count_transparent_settlement_materials()
-	print("[SMOKE] World3D transparent settlement materials: %d" % trans_settle)
-	if trans_settle > 0:
-		push_error("[SMOKE] FAIL: Found %d transparent settlement materials!" % trans_settle)
+	var ag_badge: String = AdaptiveGraphics.get_summary_badge()
+	print("[SMOKE] World3D transparent settlement materials: %d | AdaptiveGraphics: %s (%s)" % [trans_settle, ag_badge, AdaptiveGraphics.detected_gpu_name])
+	if trans_settle > 0 or AdaptiveGraphics.effective_tier < AdaptiveGraphics.TIER_LOW or AdaptiveGraphics.effective_tier > AdaptiveGraphics.TIER_ULTRA:
+		push_error("[SMOKE] FAIL: Found %d transparent settlement materials or invalid graphics tier!" % trans_settle)
 		failed = true
 
 	# 2. Foreign Crowns Elector click updates Elector Dossier to Arch-Prelate Solon Vane (lumenhold)

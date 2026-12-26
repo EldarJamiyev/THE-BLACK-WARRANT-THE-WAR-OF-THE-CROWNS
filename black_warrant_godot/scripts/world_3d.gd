@@ -49,6 +49,10 @@ var _raven_orbits: Array[Dictionary] = []
 var _raider_nodes: Array[Dictionary] = []
 var _march_line_mi: MeshInstance3D
 var _march_line_mesh: ImmediateMesh
+var _profile_volumetric_fog: bool = true
+var _pine_forest_mmi: MultiMeshInstance3D = null
+var _cam_attr: CameraAttributesPractical = null
+var _world_particles: Array[GPUParticles3D] = []
 
 func _ready() -> void:
 	_setup_environment_and_sun()
@@ -1144,6 +1148,7 @@ func _build_instanced_forests() -> void:
 		mmi.material_override = mat
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	add_child(mmi)
+	_pine_forest_mmi = mmi
 
 func _make_woodsmoke_plume(pos: Vector3) -> GPUParticles3D:
 	var gp := GPUParticles3D.new()
@@ -1291,6 +1296,7 @@ func _setup_camera_and_snow() -> void:
 	cam_attr.dof_blur_far_distance = 22.0
 	cam_attr.dof_blur_far_transition = 28.0
 	cam_attr.dof_blur_amount = 0.08
+	_cam_attr = cam_attr
 	camera.attributes = cam_attr
 	camera_rig.add_child(camera)
 
@@ -1331,6 +1337,48 @@ func _setup_camera_and_snow() -> void:
 	snow_particles.draw_pass_1 = flake
 	camera_rig.add_child(snow_particles)
 	snow_particles.position = Vector3(0.0, 14.0, 0.0)
+	_collect_world_particles(self)
+
+func _collect_world_particles(n: Node) -> void:
+	if n is GPUParticles3D:
+		_world_particles.append(n as GPUParticles3D)
+	for c: Node in n.get_children():
+		_collect_world_particles(c)
+
+func apply_graphics_profile(prof: Dictionary) -> void:
+	var tier: int = int(prof.get("tier", 2))
+	var shadow_tier: int = int(prof.get("shadow_tier", 1))
+	var p_ratio: float = clampf(float(prof.get("particle_ratio", 1.0)), 0.25, 1.0)
+	_profile_volumetric_fog = bool(prof.get("vol_fog", true))
+
+	if _world_env != null:
+		_world_env.ssao_enabled = bool(prof.get("ssao", true))
+		_world_env.ssil_enabled = bool(prof.get("ssil", false))
+		_world_env.volumetric_fog_enabled = visible and _profile_volumetric_fog
+		_world_env.volumetric_fog_density = 0.0052 * float(prof.get("vol_fog_scale", 1.0))
+		_world_env.fog_density = 0.0024 if not _profile_volumetric_fog else 0.0020
+		_world_env.glow_enabled = true # Preserve ACES highlight roll-off across all tiers
+
+	if _cam_attr != null:
+		_cam_attr.dof_blur_far_enabled = bool(prof.get("dof", false))
+
+	if sun_light != null:
+		sun_light.directional_shadow_mode = (
+			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if shadow_tier <= 0
+			else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+		)
+		var shadow_dists: Array[float] = [140.0, 185.0, 220.0, 260.0]
+		sun_light.directional_shadow_max_distance = shadow_dists[clampi(shadow_tier, 0, 3)]
+
+	if _pine_forest_mmi != null:
+		_pine_forest_mmi.cast_shadow = (
+			GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if tier <= 1
+			else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		)
+
+	for gp: GPUParticles3D in _world_particles:
+		if is_instance_valid(gp):
+			gp.amount_ratio = p_ratio
 
 func focus_settlement(settlement_id: String, instant: bool = false) -> void:
 	if not _settlement_positions.has(settlement_id):
@@ -1430,13 +1478,16 @@ func _pick_nearest_settlement(screen_pos: Vector2) -> String:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_VISIBILITY_CHANGED and _world_env != null:
-		# Keep volumetric & distance fog & outdoor snow active strictly on World3D, off inside Keep3D interior
-		_world_env.volumetric_fog_enabled = visible
+		# Keep volumetric & distance fog & outdoor particles active strictly on World3D, off inside Keep3D/Battle3D
+		_world_env.volumetric_fog_enabled = visible and _profile_volumetric_fog
 		_world_env.fog_enabled = visible
-		if snow_particles != null:
-			snow_particles.visible = visible
-			if not visible:
-				snow_particles.emitting = false
+		for gp: GPUParticles3D in _world_particles:
+			if is_instance_valid(gp):
+				if gp == snow_particles:
+					gp.visible = visible
+					gp.emitting = visible and (cam_dist < 58.0) and (cam_target.z < 12.0 or CampaignState.is_winter)
+				else:
+					gp.emitting = visible
 
 func _process(delta: float) -> void:
 	if not visible:
