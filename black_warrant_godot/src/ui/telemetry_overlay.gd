@@ -8,11 +8,12 @@ var _timer: float = 0.0
 func _ready() -> void:
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	offset_left = 18
-	offset_right = 380
-	offset_top = -142
-	offset_bottom = -18
+	# Anchor cleanly at top-right below the Campaign Clock so bottom-left quick-jump dock is NEVER blocked!
+	set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	offset_left = -396
+	offset_right = -16
+	offset_top = 74
+	offset_bottom = 186
 
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.05, 0.045, 0.04, 0.86)

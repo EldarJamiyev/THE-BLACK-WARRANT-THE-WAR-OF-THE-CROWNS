@@ -1,0 +1,71 @@
+extends GutTest
+## Automated GUT suite for Milestone 1 — Living Campaign World:
+## Verifies continuous mounted travel along A* corridors, terrain/weather speed, 18 living AI parties,
+## Epistemic road-rumor generation, and Save/Load persistence round-trip.
+
+func test_continuous_mounted_travel_and_smart_pause_arrival() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	CampaignState.player_location_id = "blackthorne_keep"
+	CampaignState.march_target_id = ""
+	CampaignState.march_progress = 0.0
+	CampaignState.active_march_path.clear()
+	var grain_start: int = CampaignState.winter_grain_t
+
+	CampaignState.command_march_to("greybridge")
+	assert_eq(CampaignState.speed, 1, "Marching from pause auto-engages 1x travel speed")
+	assert_false(CampaignState.march_target_id.is_empty(), "Active hop must be populated")
+
+	# Step continuous simulation until Eldar arrives at Greybridge
+	var safety: int = 0
+	while not CampaignState.march_target_id.is_empty() and safety < 240:
+		CampaignState.step_living_world(0.25)
+		safety += 1
+
+	assert_eq(CampaignState.player_location_id, "greybridge", "Eldar & Mortuus must arrive cleanly at Greybridge")
+	assert_eq(CampaignState.speed, 0, "Bannerlord Smart Pause must pause clock on destination arrival")
+	assert_lt(CampaignState.winter_grain_t, grain_start, "Marching along corridors must consume real winter grain")
+	assert_gt(CampaignState.party_fatigue, 0.0, "Continuous riding must accumulate travel fatigue")
+
+	CampaignState.deserialize_state(backup)
+
+func test_living_ai_parties_epistemic_rumors_and_save_persistence() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var pm := CampaignPartyManager.new()
+	pm.initialize_default_parties(Vault.settlements_by_id, Vault.routes)
+	assert_gte(pm.parties.size(), 18, "Living sandbox world must spawn at least 18 AI parties across the Seven Empires")
+
+	var p0_before: float = float(pm.parties[0].get("progress", 0.0))
+	for _i: int in range(12):
+		pm.step_parties(0.5, false, 1, Vault.settlements_by_id)
+	var p0_after: float = float(pm.parties[0].get("progress", 0.0))
+	assert_ne(p0_before, p0_after, "AI parties must actively travel along road corridors")
+
+	# Verify Roads-Have-Memory + Epistemic rumor trigger when a hostile raider intersects a caravan on the same edge
+	var r_route: Array = ["greybridge", "frostgate"]
+	pm.parties[0]["kind"] = "raider"
+	pm.parties[0]["hostile"] = true
+	pm.parties[0]["route"] = r_route
+	pm.parties[0]["hop_idx"] = 0
+	pm.parties[0]["progress"] = 0.50
+	pm.parties[1]["kind"] = "caravan"
+	pm.parties[1]["hostile"] = false
+	pm.parties[1]["route"] = r_route
+	pm.parties[1]["hop_idx"] = 0
+	pm.parties[1]["progress"] = 0.51
+	pm._rumor_cooldown = 0.0
+	var rumors: Array[String] = pm.step_parties(0.1, false, 2, Vault.settlements_by_id)
+	assert_gte(rumors.size(), 1, "Raider intercepting caravan must emit delayed Epistemic road rumor")
+	assert_true(pm.is_road_contested("greybridge", "frostgate"), "Intercepted corridor must be marked Contested")
+
+	# Verify full Save/Load round-trip of living world parties & contested roads
+	CampaignState.party_manager = pm
+	CampaignState.party_follow_active = true
+	var snap: Dictionary = CampaignState.serialize_state()
+	CampaignState.party_manager = CampaignPartyManager.new()
+	CampaignState.party_follow_active = false
+	assert_true(CampaignState.deserialize_state(snap))
+	assert_true(CampaignState.party_follow_active, "Party-follow preference must persist across save/reload")
+	assert_true(CampaignState.party_manager.is_road_contested("greybridge", "frostgate"), "Contested road memory must survive save/reload")
+	assert_eq(CampaignState.party_manager.parties.size(), pm.parties.size(), "All living AI parties must survive save/reload")
+
+	CampaignState.deserialize_state(backup)

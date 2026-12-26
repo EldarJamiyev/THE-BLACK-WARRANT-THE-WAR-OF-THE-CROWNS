@@ -331,7 +331,7 @@ func populate(ch: Dictionary) -> void:
 	fact_lbl.text = "ESTABLISHED FACTS (VERIFIED RECORD)\n%s" % facts_txt
 	fact_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
 	fact_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	UITokens.style_ui_label(fact_lbl, 12, UITokens.IVORY)
+	UITokens.style_ui_label(fact_lbl, 13, Color("#F2EBDC"))
 	fact_hb.add_child(fact_lbl)
 
 	ev.add_child(_make_epistemic_row("CHARACTER BELIEFS", beliefs_txt))
@@ -501,13 +501,16 @@ func _join_epistemic_field(val: Variant) -> String:
 	return ""
 
 func _find_character_archive_cards(ch: Dictionary) -> Array:
-	var ids: Array = ch.get("archiveRecordIds", []) as Array
-	var primary_id: Variant = ch.get("primaryArchiveRecordId", null)
+	var ids_raw: Array = ch.get("archiveRecordIds", []) as Array
+	var id_strs: Dictionary = {}
+	for iv: Variant in ids_raw:
+		id_strs[str(iv)] = true
+	var primary_str: String = str(ch.get("primaryArchiveRecordId", "")) if ch.get("primaryArchiveRecordId", null) != null else ""
 	var found: Array = []
 	for card_v: Variant in Vault.story_cards:
 		var card: Dictionary = card_v as Dictionary
-		var card_id: Variant = card.get("id", null)
-		if (primary_id != null and card_id == primary_id) or ids.has(card_id):
+		var card_id_str: String = str(card.get("id", ""))
+		if (not primary_str.is_empty() and card_id_str == primary_str) or id_strs.has(card_id_str):
 			found.append(card)
 	return found
 

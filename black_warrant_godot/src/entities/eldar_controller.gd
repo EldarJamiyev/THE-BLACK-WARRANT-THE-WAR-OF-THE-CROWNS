@@ -36,7 +36,7 @@ var _current_interactable: Node = null
 
 func _ready() -> void:
 	collision_layer = (1 << 1) # Layer 2: Player
-	collision_mask = 1         # Layer 1: World
+	collision_mask = 1 | (1 << 2) # Layer 1: World + Layer 3: Ally/CourtNPC (keeps SpringArm3D on Layer 1 only!)
 	floor_snap_length = 0.3
 	floor_max_angle = deg_to_rad(46.0)
 
@@ -98,6 +98,18 @@ func _ready() -> void:
 	camera.far = 260.0
 	spring_arm.add_child(camera)
 
+	# Build real AnimationTree BlendSpace1D (Idle-loop <-> Walk-loop <-> Run-loop) on Eldar's rig
+	rig.setup_locomotion_blend_tree()
+
+var _mouse_captured_in_keep: bool = false
+
+func set_keep_mouse_captured(captured: bool) -> void:
+	if GameSettings._is_automated_cli():
+		_mouse_captured_in_keep = false
+		return
+	_mouse_captured_in_keep = captured
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if captured else Input.MOUSE_MODE_VISIBLE
+
 func equip_weapon_id(wid: String) -> void:
 	if wid.is_empty() or rig == null:
 		return
@@ -127,7 +139,14 @@ func cycle_armory_weapon() -> String:
 func _unhandled_input(event: InputEvent) -> void:
 	if not active_control:
 		return
-	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+	if event is InputEventKey and event.keycode == KEY_ALT:
+		if event.pressed:
+			set_keep_mouse_captured(false)
+		elif active_control:
+			set_keep_mouse_captured(true)
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not _mouse_captured_in_keep and not GameSettings._is_automated_cli():
+		set_keep_mouse_captured(true)
+	if event is InputEventMouseMotion and (_mouse_captured_in_keep or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)):
 		_yaw -= event.relative.x * 0.0045 * GameSettings.camera_sensitivity
 		_pitch = clampf(_pitch - event.relative.y * 0.0035 * GameSettings.camera_sensitivity, -0.85, 0.45)
 	elif event.is_action_pressed(&"crouch"):
@@ -181,6 +200,13 @@ func _physics_process(delta: float) -> void:
 		_jump_buffer = 0.0
 		_coyote_timer = 0.0
 
+	# Smooth camera clearance & anti-helmet-clipping guard (Godot 4.8 SpringArm3D has no min_arm_length property)
+	var hit_len: float = spring_arm.get_hit_length()
+	var shoulder_shift: float = lerpf(0.28, 0.0, clampf((hit_len - 0.55) / 0.65, 0.0, 1.0))
+	pitch_pivot.position.x = lerpf(pitch_pivot.position.x, shoulder_shift, 1.0 - exp(-12.0 * delta))
+	if rig != null:
+		rig.set_head_visible(hit_len >= 0.75)
+
 	# Directional input relative to YawPivot
 	var inp: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	var wish_dir: Vector3 = (Basis(Vector3.UP, _yaw) * Vector3(inp.x, 0.0, inp.y)).normalized()
@@ -193,19 +219,14 @@ func _physics_process(delta: float) -> void:
 		horiz = horiz.move_toward(wish_dir * max_spd, accel * delta)
 		var target_b: Basis = Basis.looking_at(wish_dir, Vector3.UP)
 		rig.basis = rig.basis.slerp(target_b, 1.0 - exp(-12.0 * delta))
-		rig.set_stance_mode(&"none")
-		rig.play_anim(WeaponSocketRig.ANIM_RUN if sprinting else WeaponSocketRig.ANIM_WALK)
 	else:
 		if is_on_floor():
 			horiz = horiz.move_toward(Vector3.ZERO, GROUND_FRICTION * delta)
-		if rig.stance_mode != &"keep_relaxed":
-			rig.set_stance_mode(&"keep_relaxed")
 
-	# Drive smooth cape walk-lag sway based on horizontal speed
-	var cape_node: Node = rig.find_child("FlowingCape3D", true, false)
-	if cape_node is MeshInstance3D and (cape_node as MeshInstance3D).material_override is ShaderMaterial:
-		var csm: ShaderMaterial = (cape_node as MeshInstance3D).material_override as ShaderMaterial
-		csm.set_shader_parameter("move_sway", clampf(horiz.length() / SPRINT_SPEED, 0.0, 1.0))
+	# Drive real AnimationTree locomotion blendspace + natural arms-down posture (zero frozen A-pose glide!)
+	var speed_ratio: float = clampf(horiz.length() / SPRINT_SPEED, 0.0, 1.0)
+	rig.update_locomotion_blend(speed_ratio)
+	rig.set_cape_motion(speed_ratio)
 
 	velocity.x = horiz.x
 	velocity.z = horiz.z
@@ -218,10 +239,10 @@ func _physics_process(delta: float) -> void:
 	_update_interaction_ray()
 
 func _update_interaction_ray() -> void:
-	# Scored forward-cone interactable selector (never targets NPCs behind Eldar or mis-selects War Table over Korvin)
+	# Strict camera-forward cone + Layer-1 LOS interactable selector (NEVER targets Eldar or NPCs behind camera!)
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var sphere := SphereShape3D.new()
-	sphere.radius = 3.5
+	sphere.radius = 3.2
 	var q := PhysicsShapeQueryParameters3D.new()
 	q.shape = sphere
 	q.transform = Transform3D(Basis.IDENTITY, global_position + Vector3(0.0, 1.0, 0.0))
@@ -229,36 +250,42 @@ func _update_interaction_ray() -> void:
 	q.exclude = [get_rid()]
 	var hits: Array[Dictionary] = space.intersect_shape(q, 16)
 
-	var fwd: Vector3 = -rig.global_transform.basis.z
-	fwd.y = 0.0
-	if fwd.length_squared() < 0.001:
-		fwd = Vector3.FORWARD
-	fwd = fwd.normalized()
-	var cam_fwd: Vector3 = -camera.global_transform.basis.z if camera != null else fwd
+	var cam_fwd: Vector3 = -camera.global_transform.basis.z if camera != null else -rig.global_transform.basis.z
 	cam_fwd.y = 0.0
-	cam_fwd = cam_fwd.normalized() if cam_fwd.length_squared() > 0.001 else fwd
-	var aim_fwd: Vector3 = (fwd * 0.55 + cam_fwd * 0.45).normalized()
+	cam_fwd = cam_fwd.normalized() if cam_fwd.length_squared() > 0.001 else Vector3.FORWARD
+	var eye_pos: Vector3 = global_position + Vector3(0.0, 1.35, 0.0)
 
 	var best_node: Node = null
 	var best_score: float = 9999.0
 	for h: Dictionary in hits:
 		var col_obj: Object = h.get("collider")
-		if not (col_obj is Node3D):
+		if not (col_obj is Node3D) or col_obj == self:
 			continue
 		var n3: Node3D = col_obj as Node3D
 		if not n3.has_method("get_interact_label"):
 			continue
+		if n3 is CourtNPC and (n3 as CourtNPC).character_id == "eldar_garamov":
+			continue
+		var lbl_chk: String = str(n3.call("get_interact_label"))
+		if lbl_chk.contains("Eldar Garamov"):
+			continue
 		var delta_v: Vector3 = n3.global_position - global_position
 		delta_v.y = 0.0
 		var dist: float = delta_v.length()
-		if dist > 3.6:
+		if dist > 3.2:
 			continue
-		var facing_dot: float = 1.0 if dist < 0.45 else aim_fwd.dot(delta_v / dist)
-		if facing_dot <= 0.35:
+		var facing_dot: float = 1.0 if dist < 0.45 else cam_fwd.dot(delta_v / dist)
+		if facing_dot <= 0.65:
 			continue
-		# Prioritize direct NPC conversations slightly over large ambient War Table box when standing face-to-face
-		var npc_bonus: float = -0.55 if (n3 is CourtNPC) else 0.0
-		var score: float = dist - (facing_dot * 1.8) + npc_bonus
+		# Line-of-sight check against solid architecture (Layer 1) so walls/pillars block through-wall prompts
+		var los_q := PhysicsRayQueryParameters3D.create(eye_pos, n3.global_position + Vector3(0.0, 1.05, 0.0), 1, [get_rid()])
+		var los_hit: Dictionary = space.intersect_ray(los_q)
+		if not los_hit.is_empty():
+			var hit_col: Object = los_hit.get("collider")
+			if hit_col != n3:
+				continue
+		var npc_bonus: float = -0.45 if (n3 is CourtNPC) else 0.0
+		var score: float = dist - (facing_dot * 2.1) + npc_bonus
 		if score < best_score:
 			best_score = score
 			best_node = n3

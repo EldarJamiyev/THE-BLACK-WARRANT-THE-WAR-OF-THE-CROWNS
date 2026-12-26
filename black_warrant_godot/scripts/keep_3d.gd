@@ -766,30 +766,16 @@ func _build_vargan_companion() -> void:
 	# Real sculpted Highland Wolf GLB resting visibly in clear foreground sightline beside the War Table & hearth glow!
 	var root := Node3D.new()
 	root.name = "VarganWolf3D"
-	root.position = Vector3(-4.15, 0.025, -4.4)
+	root.position = Vector3(-4.15, 0.0, -4.4)
 	root.rotation_degrees.y = 32.0
 	add_child(root)
 	_vargan_node = root
-	_add_contact_shadow(root.position, Vector2(1.45, 1.55), 0.56)
-
-	# Woven northern wolf-rug beneath Vargan so his dark pelt reads crisply against the slate flagstones
-	var rug := MeshInstance3D.new()
-	var rm := CylinderMesh.new()
-	rm.top_radius = 1.05
-	rm.bottom_radius = 1.08
-	rm.height = 0.024
-	rm.radial_segments = 16
-	rug.mesh = rm
-	var rug_mat := StandardMaterial3D.new()
-	rug_mat.albedo_color = Color(0.36, 0.25, 0.17)
-	rug_mat.roughness = 0.94
-	rug.material_override = rug_mat
-	rug.position = Vector3(0.0, 0.012, 0.0)
-	root.add_child(rug)
+	_add_contact_shadow(root.position, Vector2(1.45, 1.55), 0.62)
 
 	var wolf_glb: Node3D = _load_glb_grounded("res://assets/models/characters/char_vargan_wolf.glb", 1.18, 0.0)
 	if wolf_glb != null:
-		wolf_glb.position = Vector3(0.0, 0.024, 0.0)
+		wolf_glb.position = Vector3.ZERO
+		_tint_node_materials(wolf_glb, Color(0.14, 0.14, 0.16), 0.90)
 		root.add_child(wolf_glb)
 
 	# Subtle warm hearth rim fill light illuminating Vargan's highland pelt silhouette
@@ -847,12 +833,59 @@ func get_vargan_aabb_volume() -> float:
 	var sz: Vector3 = (res["aabb"] as AABB).size
 	return sz.x * sz.y * sz.z
 
+func _tint_node_materials(node: Node, tint: Color, rough_min: float = 0.86) -> void:
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi.mesh != null:
+			for s_i: int in range(mi.mesh.get_surface_count()):
+				var smat: Material = mi.get_active_material(s_i)
+				if smat is BaseMaterial3D:
+					var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
+					bm.albedo_color = tint
+					bm.roughness = maxf(bm.roughness, rough_min)
+					bm.metallic = minf(bm.metallic, 0.08)
+					mi.set_surface_override_material(s_i, bm)
+	for c: Node in node.get_children():
+		_tint_node_materials(c, tint, rough_min)
+
 func get_courtier_max_arm_angle_deg() -> float:
 	var worst: float = 0.0
 	for npc: CourtNPC in _court_npcs:
 		if is_instance_valid(npc) and npc.rig != null and npc.character_id != "cedric_ravenshield":
 			worst = maxf(worst, npc.rig.get_upper_arm_angle_from_vertical_deg())
 	return worst
+
+func has_any_circular_base_stands() -> bool:
+	## QA Assertion: zero raised CylinderMesh action-figure stands beneath Vargan or any CourtNPC!
+	var roots: Array[Node] = []
+	if _vargan_node != null and is_instance_valid(_vargan_node):
+		roots.append(_vargan_node)
+	for npc: CourtNPC in _court_npcs:
+		if is_instance_valid(npc):
+			roots.append(npc)
+	while not roots.is_empty():
+		var cur: Node = roots.pop_back() as Node
+		if cur is MeshInstance3D:
+			var mi: MeshInstance3D = cur as MeshInstance3D
+			if mi.mesh is CylinderMesh:
+				return true
+			var nm: String = mi.name.to_lower()
+			if nm.contains("stand") or nm.contains("plinth") or nm.contains("pedestal"):
+				return true
+		for c: Node in cur.get_children():
+			roots.append(c)
+	return false
+
+func has_eldar_in_interactables() -> bool:
+	## QA Assertion: Eldar Garamov is NEVER registered as a Layer-6 Keep interactable!
+	for child: Node in get_children():
+		if child is StaticBody3D and ((child as StaticBody3D).collision_layer & (1 << 5)) != 0:
+			if child is CourtNPC and (child as CourtNPC).character_id == "eldar_garamov":
+				return true
+			if child.has_method("get_interact_label"):
+				if str(child.call("get_interact_label")).contains("Eldar Garamov"):
+					return true
+	return false
 
 func _build_hall_dust_motes() -> void:
 	# Subtle low-alpha dust motes restricted strictly inside the West lancet window sunbeams (no indoor snow specks)
@@ -938,6 +971,7 @@ func enter_keep() -> void:
 	eldar.position = Vector3(0.0, 0.028, 4.4)
 	eldar.rig.rotation_degrees.y = 180.0
 	eldar.active_control = true
+	eldar.set_keep_mouse_captured(true)
 	eldar.camera.make_current()
 	AudioManager.play_mood("court")
 
@@ -947,6 +981,7 @@ func exit_keep() -> void:
 	_set_keep_particles_emitting(false)
 	_set_keep_collision_enabled(false)
 	eldar.active_control = false
+	eldar.set_keep_mouse_captured(false)
 	Events.interact_prompt_changed.emit("", false)
 
 func _set_keep_collision_enabled(enabled: bool) -> void:
@@ -954,7 +989,7 @@ func _set_keep_collision_enabled(enabled: bool) -> void:
 		if child is StaticBody3D:
 			var sb: StaticBody3D = child as StaticBody3D
 			if sb is CourtNPC:
-				sb.collision_layer = (1 | (1 << 5)) if enabled else 0
+				sb.collision_layer = ((1 << 2) | (1 << 5)) if enabled else 0
 			elif sb.name.ends_with("Interact"):
 				sb.collision_layer = (1 << 5) if enabled else 0
 			else:

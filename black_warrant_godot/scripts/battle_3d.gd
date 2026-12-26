@@ -902,23 +902,33 @@ func _build_arena() -> void:
 	_rally_wave.visible = false
 	add_child(_rally_wave)
 
-func start_battle(enemy_name: String) -> void:
-	enemy_label = enemy_name
-	_set_arena_collision_enabled(true)
-	_set_battle_particles_emitting(true)
-	_clear_units()
-	current_order = "shieldwall"
-	active = true
-	_qa_closeup_active = false
+func reset_battle_state() -> void:
+	## Centralized deterministic reset preventing ANY state leak between consecutive battles.
+	Engine.time_scale = 1.0
+	_slow_mo = false
 	_hero_direct_mode = false
 	_hero_attack_cd = 0.0
 	_hero_yaw = 0.0
 	_rally_cd = 0.0
 	_rally_buff_timer = 0.0
+	_brace_timer = 0.0
+	_volley_timer = 0.0
+	_hitstop_timer = 0.0
+	_cam_shake = 0.0
+	_qa_closeup_active = false
+	current_order = "shieldwall"
 	_cam_target = _default_cam_target
 	_cam_yaw = 0.72
 	_cam_pitch = -0.46
 	_cam_dist = 29.0
+	_clear_units()
+
+func start_battle(enemy_name: String) -> void:
+	enemy_label = enemy_name
+	reset_battle_state()
+	_set_arena_collision_enabled(true)
+	_set_battle_particles_emitting(true)
+	active = true
 	visible = true
 	_update_battle_camera(1.0)
 	battle_cam.make_current()
@@ -1554,15 +1564,21 @@ func _physics_process(delta: float) -> void:
 		_slow_mo = false
 		active = false
 		var victory: bool = (alive_e == 0)
-		var f_loss: int = 0
-		var e_loss: int = 0
+		var f_killed: int = 0
+		var f_wounded: int = 0
+		var e_killed: int = 0
 		for s: RiggedSoldier in soldiers:
 			if not is_instance_valid(s) or s.unit_data == null:
 				continue
-			if s.is_dead:
-				if s.unit_data.friendly:
-					f_loss += 4
-				else:
-					e_loss += 6
+			if s.unit_data.friendly:
+				if s.is_dead:
+					f_killed += 1
+				elif s.hp < s.max_hp * 0.72:
+					f_wounded += 1
+			else:
+				if s.is_dead:
+					e_killed += 1
+		var f_loss: int = f_killed + int(ceili(float(f_wounded) * 0.5))
+		var e_loss: int = e_killed
 		AudioManager.play_mood("campaign")
 		battle_finished.emit(victory, enemy_label, f_loss, e_loss)

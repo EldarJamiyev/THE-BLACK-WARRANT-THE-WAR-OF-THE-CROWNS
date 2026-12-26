@@ -202,9 +202,12 @@ func _build_left_rail() -> void:
 		btn.pressed.connect(func() -> void: nav_selected.emit(tab_id))
 		nav_buttons[tab_id] = btn
 
+var _bookmark_strip: PanelContainer = null
+
 func _build_bookmark_strip() -> void:
 	# 42px Ergonomic Bottom-Left Sovereign Quick-Jump Bar (14px legible font + F1-F5 hotkey hints — Fix #79)
 	var strip := PanelContainer.new()
+	_bookmark_strip = strip
 	strip.anchor_left = 0.0
 	strip.anchor_top = 1.0
 	strip.anchor_right = 0.0
@@ -230,6 +233,15 @@ func _build_bookmark_strip() -> void:
 		var sid: String = str(bm[1])
 		b.pressed.connect(func() -> void: bookmark_requested.emit(sid))
 		hb.add_child(b)
+
+func get_quick_jump_rect() -> Rect2:
+	return _bookmark_strip.get_global_rect() if _bookmark_strip != null else Rect2()
+
+func clear_all_rail_tooltips() -> void:
+	for k: Variant in nav_buttons.keys():
+		var nb: NavRailButton = nav_buttons[k] as NavRailButton
+		if is_instance_valid(nb):
+			nb._clear_stuck_tooltip()
 
 func _build_lens_dock() -> void:
 	var dock := PanelContainer.new()

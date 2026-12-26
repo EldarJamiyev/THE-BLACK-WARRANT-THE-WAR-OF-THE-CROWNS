@@ -6,6 +6,7 @@ signal chronicle_logged(entry: String)
 signal march_started(target_settlement_id: String)
 signal battle_requested(scenario_id: String, enemy_name: String, settlement_id: String)
 signal dispatch_offered(dispatch: Dictionary)
+signal encounter_triggered(party: Dictionary)
 
 var campaign_day: int = 1
 var hour_of_day: int = 6
@@ -47,7 +48,11 @@ var chronicle: Array = [
 ]
 
 var strategy_engine: GrandStrategyEngine = GrandStrategyEngine.new()
+var party_manager: CampaignPartyManager = CampaignPartyManager.new()
 var active_march_path: Array[String] = []
+var party_fatigue: float = 0.0
+var party_follow_active: bool = false
+var travel_gait: String = "Trot"
 var polity_relations: Dictionary = {}
 var character_trust: Dictionary = {}
 var epistemic_ledger: Dictionary = {}
@@ -79,6 +84,10 @@ func _init_strategy_state() -> void:
 		var initial_knowledge: Dictionary = strategy_engine.create_initial_epistemic_ledger()
 		epistemic_ledger["togrul_garamov"] = (initial_knowledge.get("togrul_garamov", {}) as Dictionary).duplicate(true)
 	strategy_engine.watch_station_readiness = watch_station_readiness
+	if party_manager == null:
+		party_manager = CampaignPartyManager.new()
+	if party_manager.parties.is_empty():
+		party_manager.initialize_default_parties(Vault.settlements_by_id, Vault.routes)
 
 func _load_optional_env_keys() -> void:
 	var env_path: String = Vault.resolve_repo_asset(".env")
@@ -95,46 +104,119 @@ func _load_optional_env_keys() -> void:
 		if not v.is_empty():
 			_env_keys[k] = v
 
+func compute_travel_speed_mult() -> float:
+	## Terrain, winter weather, road memory (contested corridors), and party fatigue govern mounted travel pace.
+	var mult: float = 1.0
+	if is_winter:
+		mult *= 0.74
+	if not march_target_id.is_empty() and party_manager != null and party_manager.is_road_contested(player_location_id, march_target_id):
+		mult *= 0.80
+	if party_fatigue > 65.0:
+		mult *= 0.82
+	return clampf(mult, 0.45, 1.25)
+
 func _process(delta: float) -> void:
 	if speed <= 0:
 		return
-	var step_sec: float = 1.4 / float(speed)
-	_accum += delta
-	if _accum >= step_sec:
-		_accum = 0.0
+	step_living_world(delta)
+
+func step_living_world(delta: float) -> void:
+	## Smooth frame-continuous campaign simulation: rides Mortuus smoothly along A* corridors, advances 18 AI parties & Epistemic rumors!
+	var dt_hours: float = delta * float(maxi(1, speed)) * 1.45
+	if party_manager != null:
+		var new_rumors: Array[String] = party_manager.step_parties(dt_hours, is_winter, campaign_day, Vault.settlements_by_id)
+		for r_txt: String in new_rumors:
+			add_chronicle(r_txt)
+			if epistemic_ledger.has("eldar_garamov"):
+				var eld_e: Dictionary = epistemic_ledger["eldar_garamov"] as Dictionary
+				var rum_arr: Array = eld_e.get("rumors", []) as Array
+				rum_arr.push_front(r_txt)
+				if rum_arr.size() > 6:
+					rum_arr.resize(6)
+				eld_e["rumors"] = rum_arr
+
+	if not march_target_id.is_empty():
+		var spd_mult: float = compute_travel_speed_mult()
+		travel_gait = "Gallop" if (speed >= 3 and spd_mult >= 0.85) else ("Canter" if speed == 2 else ("Walk" if spd_mult < 0.72 else "Trot"))
+		march_progress = minf(1.0, march_progress + dt_hours * 0.14 * spd_mult)
+		party_fatigue = clampf(party_fatigue + dt_hours * 1.15, 0.0, 100.0)
+		if march_progress >= 1.0:
+			_complete_current_march_hop()
+	else:
+		travel_gait = "Camp"
+		party_fatigue = maxf(0.0, party_fatigue - dt_hours * 2.8)
+
+	_accum += dt_hours
+	if _accum >= 2.0:
+		_accum -= 2.0
 		_advance_hour()
+
+func _complete_current_march_hop() -> void:
+	var prev_loc: String = player_location_id
+	player_location_id = march_target_id
+	var hop_path: Array[String] = [prev_loc, player_location_id]
+	var hop_km: int = strategy_engine.compute_route_distance_km(hop_path, Vault.settlements_by_id)
+	var hop_grain: int = _compute_march_grain_cost(hop_km)
+	winter_grain_t = maxi(0, winter_grain_t - hop_grain)
+	if not active_march_path.is_empty() and active_march_path[0] == march_target_id:
+		active_march_path.remove_at(0)
+	var dest: Dictionary = Vault.settlements_by_id.get(player_location_id, {}) as Dictionary
+	var dest_name: String = str(dest.get("name", player_location_id))
+	if not active_march_path.is_empty():
+		march_target_id = active_march_path[0]
+		march_progress = 0.01
+		var next_rec: Dictionary = Vault.settlements_by_id.get(march_target_id, {}) as Dictionary
+		add_chronicle("Eldar & Mortuus passed %s (%d km · -%d t grain · %s), riding toward %s." % [
+			dest_name, hop_km, hop_grain, travel_gait, str(next_rec.get("name", march_target_id))
+		])
+	else:
+		add_chronicle("Eldar Garamov and the Black Banner arrived at %s (-%d t grain)." % [dest_name, hop_grain])
+		march_target_id = ""
+		march_progress = 0.0
+		speed = 0 # Bannerlord Smart Pause on destination arrival!
+		AudioManager.play_sfx("wax-seal")
+	state_changed.emit()
 
 func _advance_hour() -> void:
 	hour_of_day += 2
-	if not march_target_id.is_empty():
-		march_progress = minf(1.0, march_progress + 0.14)
-		if march_progress >= 1.0:
-			var prev_loc: String = player_location_id
-			player_location_id = march_target_id
-			var hop_path: Array[String] = [prev_loc, player_location_id]
-			var hop_km: int = strategy_engine.compute_route_distance_km(hop_path, Vault.settlements_by_id)
-			var hop_grain: int = _compute_march_grain_cost(hop_km)
-			winter_grain_t = maxi(0, winter_grain_t - hop_grain)
-			if not active_march_path.is_empty() and active_march_path[0] == march_target_id:
-				active_march_path.remove_at(0)
-			var dest: Dictionary = Vault.settlements_by_id.get(player_location_id, {}) as Dictionary
-			var dest_name: String = str(dest.get("name", player_location_id))
-			if not active_march_path.is_empty():
-				march_target_id = active_march_path[0]
-				march_progress = 0.02
-				var next_rec: Dictionary = Vault.settlements_by_id.get(march_target_id, {}) as Dictionary
-				add_chronicle("Vanguard passed %s (%d km · -%d t grain), pressing on toward %s." % [
-					dest_name, hop_km, hop_grain, str(next_rec.get("name", march_target_id))
-				])
-			else:
-				add_chronicle("Eldar Garamov and the Black Banner vanguard arrived at %s." % dest_name)
-				march_target_id = ""
-				march_progress = 0.0
-				AudioManager.play_sfx("wax-seal")
 	if hour_of_day >= 24:
 		hour_of_day = 0
 		campaign_day += 1
 		_on_new_day()
+	state_changed.emit()
+
+func resolve_world_encounter(party_id: String, action: String) -> void:
+	if party_manager == null:
+		return
+	var target: Dictionary = {}
+	for p: Dictionary in party_manager.parties:
+		if str(p.get("id", "")) == party_id:
+			target = p
+			break
+	if target.is_empty():
+		return
+	var pname: String = str(target.get("name", "Road Party"))
+	party_manager.set_party_cooldown(party_id, 14.0)
+	match action:
+		"escort_trade":
+			if treasury_sm >= 450:
+				treasury_sm -= 450
+				winter_grain_t += 120
+				add_chronicle("Black Banner escorted %s; acquired +120 t dry winter grain (-450 SM)." % pname)
+			else:
+				add_chronicle("Black Banner escorted %s safely through the pass." % pname)
+			AudioManager.play_sfx("wax-seal")
+		"intel":
+			watch_station_readiness = mini(100, watch_station_readiness + 2)
+			add_chronicle("Scoutmasters gathered fresh road intelligence from %s (Watch Readiness %d%%)." % [pname, watch_station_readiness])
+			AudioManager.play_sfx("parchment-unfold")
+		"parley_yield":
+			treasury_sm += 320
+			party_manager.remove_party(party_id)
+			add_chronicle("%s yielded under Eldar Garamov's authority without bloodshed (+320 SM seized)." % pname)
+			AudioManager.play_sfx("wax-seal")
+		"evade":
+			add_chronicle("Black Banner outriders broke contact with %s and held the road." % pname)
 	state_changed.emit()
 
 func _on_new_day() -> void:
@@ -568,52 +650,52 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 	var facts: Array = epistemic.get("facts", []) as Array
 	var beliefs: Array = epistemic.get("beliefs", []) as Array
 
-	# Clean opening audience greeting (empty player_line)
+	# Clean opening audience greeting (literary prose — zero robotic "(Role · Trust XX/100)" database dumps!)
 	if q.is_empty() and key.is_empty():
 		var clean_quote: String = _sanitize_complete_sentence(str(character.get("quote", "")))
 		if not clean_quote.is_empty():
-			return "%s (%s · Trust %d/100) inclines their head %s in the candlelight:\n\"%s\"" % [
-				cname, role, trust, tone_phrase, clean_quote
+			return "%s inclines their head %s in the candlelight:\n\"%s\"" % [
+				cname, tone_phrase, clean_quote
 			]
 		var raw_open: String = str(beliefs[0]) if not beliefs.is_empty() else (str(facts[0]) if not facts.is_empty() else "The candlelit chamber is yours, Your Sovereign Highness. Name the writ or ledger you wish examined.")
-		return "%s (%s · Trust %d/100) greets you %s:\n\"%s\"" % [
-			cname, role, trust, tone_phrase, _sanitize_complete_sentence(raw_open)
+		return "%s greets you %s:\n\"%s\"" % [
+			cname, tone_phrase, _sanitize_complete_sentence(raw_open)
 		]
 
 	# Explicit topic-chip routing (guarantees zero duplicate replies across distinct chips)
 	if key == "winter_grain" or q.contains("grain") or q.contains("winter") or q.contains("supply") or q.contains("convoy"):
-		return "%s (%s · Trust %d/100) sets a hand on the granary tally %s: \"Blackthorne vaults currently hold %s tonnes of winter grain against %s, while Goldmere convoys remain guarded along the southern road.%s\"" % [
-			cname, role, trust, tone_phrase, UITokens.format_int(winter_grain_t), season, treaty_summary
+		return "%s sets a hand on the granary tally %s: \"Blackthorne vaults currently hold %s tonnes of winter grain against %s, while Goldmere convoys remain guarded along the southern road.%s\"" % [
+			cname, tone_phrase, UITokens.format_int(winter_grain_t), season, treaty_summary
 		]
 	if key == "high_throne" or q.contains("elector") or q.contains("throne") or q.contains("valedorn") or q.contains("crown"):
-		return "%s (%s · Trust %d/100) answers %s before Eldar's stature: \"Four of the Seven Electors are required by imperial law; House Garamov holds %d pledged seals today.%s Valedorn watches whether we bring lawful order rather than usurpation.\"" % [
-			cname, role, trust, tone_phrase, electors_pledged, treaty_summary
+		return "%s answers %s before Eldar's stature: \"Four of the Seven Electors are required by imperial law; House Garamov holds %d pledged seals today.%s Valedorn watches whether we bring lawful order rather than usurpation.\"" % [
+			cname, tone_phrase, electors_pledged, treaty_summary
 		]
 	if key == "deep_reach" or q.contains("deep reach") or q.contains("korvin") or q.contains("tunnel") or q.contains("strata"):
-		return "%s (%s · Trust %d/100) lowers their voice %s: \"Master Engineer Korvin Varga keeps all five engineering strata disciplined and lawful under your writ—zero registered entrances inside our surveyed Domain, and Widow's Notch stays sealed stone.\"" % [
-			cname, role, trust, tone_phrase
+		return "%s lowers their voice %s: \"Master Engineer Korvin Varga keeps all five engineering strata disciplined and lawful under your writ—zero registered entrances inside our surveyed Domain, and Widow's Notch stays sealed stone.\"" % [
+			cname, tone_phrase
 		]
 	if key == "black_banner" or q.contains("banner") or q.contains("readiness") or q.contains("watch") or q.contains("frontier") or q.contains("war") or q.contains("army"):
-		return "%s (%s · Trust %d/100) meets Eldar's gaze %s: \"%d sworn men of the central Black Banner cadre stand ready at arms (%d sworn across the Domain), reinforced by %d Wardens across 31 watch stations at %d%% readiness and Blackthorne Academy Tier %d.\"" % [
-			cname, role, trust, tone_phrase, black_banner_active, black_banner_sworn, domain_wardens, watch_station_readiness, academy_training_level
+		return "%s meets Eldar's gaze %s: \"%d sworn men of the central Black Banner cadre stand ready at arms (%d sworn across the Domain), reinforced by %d Wardens across 31 watch stations at %d%% readiness and Blackthorne Academy Tier %d.\"" % [
+			cname, tone_phrase, black_banner_active, black_banner_sworn, domain_wardens, watch_station_readiness, academy_training_level
 		]
 	if q.contains("treaty") or q.contains("compact") or q.contains("diploma") or q.contains("trade") or q.contains("ashen") or q.contains("aurevannis"):
 		var stance_txt: String = str(rel.get("stance", "Neutral"))
-		return "%s (%s · Trust %d/100) speaks %s: \"%s currently stands %s toward Blackthorne while Aurevannis presses its own winter designs across the southern marches.%s\"" % [
-			cname, role, trust, tone_phrase, Vault.get_polity_name(polity_id), stance_txt, treaty_summary
+		return "%s speaks %s: \"%s currently stands %s toward Blackthorne while Aurevannis presses its own winter designs across the southern marches.%s\"" % [
+			cname, tone_phrase, Vault.get_polity_name(polity_id), stance_txt, treaty_summary
 		]
 	if q.contains("academy") or q.contains("thalen") or q.contains("drill"):
-		return "%s (%s · Trust %d/100) answers %s: \"Blackthorne Academy stands at Tier %d under Master Edran Thalen (%d cadets drilled), forging disciplined officers for our 565 km frontier.\"" % [
-			cname, role, trust, tone_phrase, academy_training_level, strategy_engine.academy_cadets_trained
+		return "%s answers %s: \"Blackthorne Academy stands at Tier %d under Master Edran Thalen (%d cadets drilled), forging disciplined officers for our 565 km frontier.\"" % [
+			cname, tone_phrase, academy_training_level, strategy_engine.academy_cadets_trained
 		]
 	if q == "hello" or q.begins_with("hello ") or q.begins_with("hail") or q.begins_with("greetings") or q.contains("good morning") or q.contains("good morrow") or q == "hi":
-		return "%s (%s · Trust %d/100) bows %s: \"Dawn Watch upon you, Your Sovereign Highness. The hour stands at %02d:00 on Day %d of %s—speak your command for Blackthorne Keep and it shall be carried out.\"" % [
-			cname, role, trust, tone_phrase, hour_of_day, campaign_day, season
+		return "%s bows %s: \"Dawn Watch upon you, Your Sovereign Highness. The hour stands at %02d:00 on Day %d of %s—speak your command for Blackthorne Keep and it shall be carried out.\"" % [
+			cname, tone_phrase, hour_of_day, campaign_day, season
 		]
 
 	var mind_line: String = str(beliefs[0]) if not beliefs.is_empty() else (str(facts[0]) if not facts.is_empty() else "Name your decree by seal and ledger, Your Sovereign Highness.")
-	return "%s (%s · Trust %d/100) considers your words (\"%s\") %s: \"%s Watch readiness stands at %d%% and our treasury holds %s SM.%s\"" % [
-		cname, role, trust, player_line.strip_edges().substr(0, 60), tone_phrase, mind_line.strip_edges().trim_prefix("\"").trim_suffix("\""), watch_station_readiness, UITokens.format_int(treasury_sm), treaty_summary
+	return "%s considers your words (\"%s\") %s: \"%s Watch readiness stands at %d%% and our treasury holds %s SM.%s\"" % [
+		cname, player_line.strip_edges().substr(0, 60), tone_phrase, mind_line.strip_edges().trim_prefix("\"").trim_suffix("\""), watch_station_readiness, UITokens.format_int(treasury_sm), treaty_summary
 	]
 
 func _sanitize_complete_sentence(raw: String) -> String:
@@ -668,7 +750,10 @@ func serialize_state() -> Dictionary:
 		"epistemic_ledger": epistemic_ledger.duplicate(true),
 		"watch_station_readiness": watch_station_readiness,
 		"academy_training_level": academy_training_level,
-		"academy_cadets_trained": strategy_engine.academy_cadets_trained
+		"academy_cadets_trained": strategy_engine.academy_cadets_trained,
+		"party_fatigue": party_fatigue,
+		"party_follow_active": party_follow_active,
+		"world_parties": party_manager.serialize() if party_manager != null else {}
 	}
 
 func deserialize_state(parsed: Dictionary) -> bool:
@@ -740,6 +825,12 @@ func deserialize_state(parsed: Dictionary) -> bool:
 		strategy_engine.academy_cadets_trained = GrandStrategyEngine.DEFAULT_CADETS_TRAINED
 
 	strategy_engine.watch_station_readiness = watch_station_readiness
+	party_fatigue = clampf(float(parsed.get("party_fatigue", 0.0)), 0.0, 100.0)
+	party_follow_active = bool(parsed.get("party_follow_active", false))
+	if party_manager == null:
+		party_manager = CampaignPartyManager.new()
+	var wp_dict: Dictionary = parsed.get("world_parties", {}) as Dictionary if typeof(parsed.get("world_parties")) == TYPE_DICTIONARY else {}
+	party_manager.deserialize(wp_dict, Vault.settlements_by_id, Vault.routes)
 	state_changed.emit()
 	return true
 

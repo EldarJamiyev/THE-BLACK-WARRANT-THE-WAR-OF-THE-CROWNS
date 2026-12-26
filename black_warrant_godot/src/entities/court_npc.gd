@@ -19,8 +19,8 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	char_glb = glb
 	weapon_id = wid
 	_base_yaw = rotation.y
-	# Solid Layer 1 World blocker (prevents Eldar walking through councilors) + Layer 6 Interactable
-	collision_layer = 1 | (1 << 5)
+	# Layer 3 (Ally/NPC solid body blocks Eldar walking through councilors without collapsing Layer 1 SpringArm3D!) + Layer 6 Interactable
+	collision_layer = (1 << 2) | (1 << 5)
 	collision_mask = 0
 
 	var col := CollisionShape3D.new()
@@ -36,23 +36,36 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	rig.setup_character(char_glb)
 	if archetype == &"cedric":
 		rig.apply_armor_palette(armor_tint, 0.62, 0.40)
+	else:
+		_apply_courtier_garb_palette(rig, archetype)
 	rig.apply_character_regalia(archetype)
 	rig.set_stance_mode(stance)
 	if not weapon_id.is_empty():
 		rig.equip_weapon(WeaponData.make_preset(weapon_id))
-	# Grounded contact shadow disc on slate flagstones
+	# Flat radial contact shadow decal flush on flagstones (zero raised plastic action-figure cylinder stand!)
 	var sh := MeshInstance3D.new()
-	var sm := CylinderMesh.new()
-	sm.top_radius = 0.48
-	sm.bottom_radius = 0.52
-	sm.height = 0.012
-	sh.mesh = sm
+	sh.name = "ContactShadowDecal"
+	var qm := QuadMesh.new()
+	qm.size = Vector2(0.95, 0.95)
+	qm.orientation = PlaneMesh.FACE_Y
+	sh.mesh = qm
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	grad.colors = PackedColorArray([Color(0.01, 0.01, 0.01, 0.52), Color(0.01, 0.01, 0.01, 0.22), Color(0.01, 0.01, 0.01, 0.0)])
+	var gtex := GradientTexture2D.new()
+	gtex.gradient = grad
+	gtex.fill = GradientTexture2D.FILL_RADIAL
+	gtex.fill_from = Vector2(0.5, 0.5)
+	gtex.fill_to = Vector2(0.5, 0.0)
+	gtex.width = 64
+	gtex.height = 64
 	var smat := StandardMaterial3D.new()
-	smat.albedo_color = Color(0.02, 0.015, 0.01, 0.58)
+	smat.albedo_texture = gtex
 	smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	smat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	sh.material_override = smat
-	sh.position = Vector3(0.0, 0.015, 0.0)
+	sh.position = Vector3(0.0, 0.005, 0.0)
 	add_child(sh)
 
 	# Removed overlapping raw Label3D — KeepHUD projects clean 2D Control nameplates with distance fade & collision separation (Fix #37 & #77)!
@@ -80,6 +93,39 @@ func _process(delta: float) -> void:
 
 func get_interact_label() -> String:
 	return "Parley with %s" % display_name
+
+func _apply_courtier_garb_palette(node: Node, archetype: StringName) -> void:
+	## Applies grounded medieval fabric/leather albedo grading per Nano Banana 3 plate (preserving skin/eyes!)
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi.mesh != null:
+			for s_i: int in range(mi.mesh.get_surface_count()):
+				var smat: Material = mi.get_active_material(s_i)
+				if smat is BaseMaterial3D:
+					var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
+					var mn: String = bm.resource_name.to_lower()
+					if mn.contains("eye") or mn.contains("face") or mn.contains("bodymat"):
+						continue
+					if mn.contains("brass"):
+						bm.albedo_color = Color(0.86, 0.68, 0.30)
+						bm.metallic = 0.84
+						bm.roughness = 0.32
+					elif archetype == &"aliya":
+						if mn.contains("material0003") or mn.contains("hair"):
+							bm.albedo_color = Color(0.14, 0.10, 0.09)
+							bm.roughness = 0.82
+						else:
+							bm.albedo_color = Color(0.28, 0.10, 0.14)
+							bm.roughness = 0.88
+					elif archetype == &"korvin":
+						bm.albedo_color = Color(0.24, 0.27, 0.32)
+						bm.roughness = 0.82
+					elif archetype == &"alistair":
+						bm.albedo_color = Color(0.46, 0.14, 0.18)
+						bm.roughness = 0.86
+					mi.set_surface_override_material(s_i, bm)
+	for c: Node in node.get_children():
+		_apply_courtier_garb_palette(c, archetype)
 
 func on_interact(_player: Node) -> void:
 	Events.parley_requested.emit(character_id)

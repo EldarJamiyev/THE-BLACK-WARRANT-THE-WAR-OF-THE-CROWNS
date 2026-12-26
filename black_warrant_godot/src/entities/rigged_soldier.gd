@@ -18,6 +18,13 @@ var morale: float = 100.0
 var is_dead: bool = false
 var unit_index: int = 0
 var active_order: String = "shieldwall"
+var last_attacker_name: String = ""
+var _stuck_timer: float = 0.0
+var _last_check_pos: Vector3 = Vector3.ZERO
+
+func force_repath() -> void:
+	_nav_repath_timer = 0.0
+	_stuck_timer = 0.0
 var _attack_cd: float = 0.0
 var _flank_sign: float = 1.0
 var _target_unit: RiggedSoldier = null
@@ -127,11 +134,14 @@ func apply_damage(amount: float, dmg_type: WeaponData.DamageType, vfx_pool: VfxP
 		is_dead = true
 		_death_collapse_t = 0.01
 		_death_initialized = false
-		Events.unit_killed.emit(unit_data.display_name, unit_data.friendly, global_position)
+		var kill_label: String = unit_data.display_name
+		if not last_attacker_name.is_empty():
+			kill_label = "%s -> %s" % [last_attacker_name, unit_data.display_name]
+		Events.unit_killed.emit(kill_label, unit_data.friendly, global_position)
 
 func _init_surface_aligned_death() -> void:
 	_death_initialized = true
-	_death_start_basis = basis
+	_death_start_basis = basis.orthonormalized()
 	# Dual raycast (feet + forward fall point) so fallen soldiers align flush to sloped bridge steps & NEVER hover mid-air!
 	var fall_dir: Vector3 = -global_transform.basis.z
 	fall_dir.y = 0.0
@@ -267,7 +277,7 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 	var dir_enemy: Vector3 = to_enemy.normalized() if dist > 0.001 else Vector3.FORWARD
 
 	var is_ranged: bool = (unit_data.primary_weapon_id == "wpn_heavy_crossbow")
-	var engage_dist: float = 16.5 if is_ranged else 2.25
+	var engage_dist: float = (10.5 if order == "charge" else 16.5) if is_ranged else 2.25
 	var sep: Vector3 = _compute_separation(all_units)
 
 	if dist > engage_dist:
@@ -275,35 +285,44 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 		var desired_target: Vector3 = _target_unit.global_position
 		if unit_data.friendly:
 			if order == "hold":
-				move_mult = 0.20
+				move_mult = 0.25
 			elif order == "charge":
-				move_mult = 1.28
+				move_mult = 1.32
 			elif order == "shieldwall" and not is_ranged:
-				# Disciplined 2-rank Shieldwall holding the southern bridge crest (no blind dogpile!)
+				# Disciplined 2-rank Shieldwall holding southern bridge crest without freezing rear ranks!
 				var slot_col: int = unit_index % 3
-				var slot_row: int = mini(2, int(unit_index / 3))
+				var slot_row: int = mini(1, int(unit_index / 3))
 				var slot_x: float = float(slot_col - 1) * 1.15
-				var slot_z: float = 1.4 + float(slot_row) * 1.35
+				var slot_z: float = 1.8 + float(slot_row) * 1.35
 				var slot_pos := Vector3(slot_x, global_position.y, slot_z)
-				if global_position.distance_to(slot_pos) > 1.05 and _target_unit.global_position.z < slot_z + 1.5:
+				if global_position.distance_to(slot_pos) > 1.10 and dist > 5.2:
 					desired_target = slot_pos
-					move_mult = 0.88
-				elif dist > 3.6 and _target_unit.global_position.z < slot_z - 1.5:
-					# Hold crest shieldwall line while hostiles advance across the arch!
+					move_mult = 0.96
+				elif dist > 5.2 and _target_unit.global_position.z < -4.5:
+					# Hold crest shieldwall line while hostiles are still far on north bank
 					var face_b: Basis = Basis.looking_at(dir_enemy, Vector3.UP)
 					basis = basis.slerp(face_b, 1.0 - exp(-10.0 * delta))
 					if rig != null:
 						rig.play_anim(WeaponSocketRig.ANIM_BLOCK)
 					return
 				else:
-					move_mult = 0.78
+					move_mult = 0.90
+		# Stuck-unit watchdog: if moving soldier stalls > 1.1s, nudge cleanly toward bridge centerline (x = 0)
+		_stuck_timer += delta
+		var stuck_nudge: Vector3 = Vector3.ZERO
+		if _stuck_timer >= 1.1:
+			if global_position.distance_to(_last_check_pos) < 0.22:
+				_nav_repath_timer = 0.0
+				stuck_nudge = Vector3(-signf(global_position.x) * 0.75, 0.0, -signf(global_position.z) * 0.65)
+			_last_check_pos = global_position
+			_stuck_timer = 0.0
 		var wp: Vector3 = _resolve_waypoint(desired_target)
 		var to_wp: Vector3 = wp - global_position
 		to_wp.y = 0.0
 		var dir: Vector3 = to_wp.normalized() if to_wp.length_squared() > 0.01 else dir_enemy
 		var on_bridge: bool = absf(global_position.z) <= RIVER_HALF_Z + 0.6
 		var flank: Vector3 = Vector3.ZERO if on_bridge else (Vector3(-dir.z, 0.0, dir.x) * (_flank_sign * 0.18 if dist > 5.0 else 0.0))
-		var steer: Vector3 = (dir + flank + sep * 0.65)
+		var steer: Vector3 = (dir + flank + sep * 0.65 + stuck_nudge)
 		steer.y = 0.0
 		var move_dir: Vector3 = steer.normalized() if steer.length_squared() > 0.001 else dir
 
@@ -355,17 +374,20 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 				if is_ranged and vfx_pool != null:
 					var target_ref: RiggedSoldier = _target_unit
 					var origin_p: Vector3 = global_position
+					var attacker_lbl: String = unit_data.display_name
 					vfx_pool.spawn_bolt(
 						global_position + Vector3(0.0, 1.45, 0.0),
 						target_ref.global_position + Vector3(0.0, 1.15, 0.0),
 						func() -> void:
 							if is_instance_valid(target_ref):
+								target_ref.last_attacker_name = attacker_lbl
 								target_ref.apply_damage(base_dmg * 1.15, dmg_type, vfx_pool, false, origin_p)
 					)
 				else:
 					var bonus: float = 1.20 if (unit_data.friendly and order == "charge") else 1.0
 					if morale < 35.0:
 						bonus *= 0.80
+					_target_unit.last_attacker_name = unit_data.display_name
 					_target_unit.apply_damage(base_dmg * bonus, dmg_type, vfx_pool, unit_data.unit_id == "eldar_garamov", global_position)
 					tokens.release_token(get_instance_id(), _target_unit.get_instance_id())
 		elif rig != null and order == "shieldwall" and unit_data.friendly:

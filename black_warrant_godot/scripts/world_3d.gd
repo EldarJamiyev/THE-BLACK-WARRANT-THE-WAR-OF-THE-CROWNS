@@ -4,6 +4,7 @@ extends Node3D
 
 signal settlement_clicked(settlement_id: String)
 signal settlement_right_clicked(settlement_id: String)
+signal party_encounter_clicked(party: Dictionary)
 
 const WORLD_W: float = 320.0
 const WORLD_H: float = 160.0
@@ -47,6 +48,12 @@ var _selection_ring: MeshInstance3D
 var _raven_mmi: MultiMeshInstance3D
 var _raven_orbits: Array[Dictionary] = []
 var _raider_nodes: Array[Dictionary] = []
+var _world_party_nodes: Dictionary = {}
+var _party_lod_close: Node3D = null
+var _party_lod_regional: Node3D = null
+var _party_lod_strategic: Node3D = null
+var _party_hoof_dust: GPUParticles3D = null
+var party_follow_mode: bool = false
 var _march_line_mi: MeshInstance3D
 var _march_line_mesh: ImmediateMesh
 var _profile_volumetric_fog: bool = true
@@ -325,25 +332,19 @@ func _instantiate_glb_normalized(mid: String, target_footprint: float, sink_y: f
 		n3.position = Vector3(-center.x * sc, -aabb.position.y * sc - sink_y, -center.z * sc)
 	return wrapper
 
-func _make_crag_foundation(top_rad: float, bot_rad: float, depth: float, overlap_top: float = 0.18) -> MeshInstance3D:
+func _make_crag_foundation(top_rad: float, bot_rad: float, depth: float, overlap_top: float = 0.0) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
-	var total_h: float = maxf(2.2, depth) + overlap_top
+	var total_h: float = maxf(2.2, depth)
 	var cm := CylinderMesh.new()
-	cm.top_radius = top_rad
+	cm.top_radius = top_rad * 0.88
 	cm.bottom_radius = bot_rad
 	cm.height = total_h
-	cm.radial_segments = 11
+	cm.radial_segments = 9
 	mi.mesh = cm
-	var rock_mat := StandardMaterial3D.new()
-	rock_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
-	# Warm highland granite hue matching mountain slope rock (eliminates harsh burnt-cookie dark brown pancake!)
-	rock_mat.albedo_color = Color(0.54, 0.53, 0.50)
-	rock_mat.uv1_triplanar = true
-	rock_mat.uv1_scale = Vector3(0.45, 0.45, 0.45)
-	rock_mat.roughness = 0.94
+	# Genuine Poly Haven granite_cliff PBR (permanently eliminates missing/striped circular "helipad" disc!)
+	var rock_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.56, 0.55, 0.52), Vector3(0.45, 0.45, 0.45), true, 0.94, 0.01, 0.90)
 	mi.material_override = rock_mat
-	# Top embeds cleanly into the structure base (+overlap_top); skirt plunges >=2.2m into steep slopes
-	mi.position.y = overlap_top - total_h * 0.5
+	mi.position.y = overlap_top - 0.14 - total_h * 0.5
 	return mi
 
 func _make_stylized_keep(pol_color: Color, is_capital: bool, slope_drop: float = 0.0) -> Node3D:
@@ -609,18 +610,22 @@ func _classify_settlement_biome_prefab(s: Dictionary, u: float, v: float, pos: V
 		var px: int = clampi(int(u * float(height_img.get_width() - 1)), 0, height_img.get_width() - 1)
 		var py: int = clampi(int(v * float(height_img.get_height() - 1)), 0, height_img.get_height() - 1)
 		moist = height_img.get_pixel(px, py).b
-	# Reserve steppe_citadel strictly for genuine arid/steppe seats (NEVER northern forts like Rimegard!)
-	var is_steppe: bool = sid.contains("kara") or sname.contains("kuduk") or sid.contains("ordo") or sname.contains("tengir") or biome.contains("steppe") or biome.contains("desert") or biome.contains("arid") or biome.contains("oasis") or pol_id.contains("khagan") or pol_id.contains("steppe") or pol_id.contains("qara")
+	# Reserve steppe_citadel for genuine steppe/bazaar seats (Altai Bazar, Kara-Kuduk, Ordo-Tengir, etc.)
+	var is_steppe: bool = sid.contains("kara") or sname.contains("kuduk") or sid.contains("ordo") or sname.contains("tengir") or sid.contains("altai") or sname.contains("bazar") or sname.contains("bazaar") or biome.contains("steppe") or biome.contains("desert") or biome.contains("arid") or biome.contains("oasis") or pol_id.contains("khagan") or pol_id.contains("steppe") or pol_id.contains("qara")
 
 	if is_port:
 		return { "prefab": "naval_harbor_with_docks", "span": 3.4 if pop >= 40000 else 2.5, "foot": 4.2, "coastal": true, "steppe": false }
 	if is_steppe:
-		return { "prefab": "steppe_citadel", "span": 3.2 if is_cap else 2.2, "foot": 3.6, "coastal": false, "steppe": true }
-	if is_cap or pop >= 50000 or sid == "tiravel" or sid == "thornhall" or sid == "valedorn" or sid == "valedorn_city" or sid == "aurevannis" or sid == "rimegard":
-		return { "prefab": "river_capital_walled", "span": 4.0 if (is_cap or pop >= 85000) else 3.2, "foot": 4.8, "coastal": false, "steppe": false }
+		return { "prefab": "steppe_citadel", "span": 3.1 if is_cap else 2.3, "foot": 3.6, "coastal": false, "steppe": true }
+	# Grand Imperial Cathedral Capitals (Valedorn & Aurevannis) get unique Gothic Cathedral Citadel silhouette!
+	if sid == "valedorn" or sid == "valedorn_city" or sid == "aurevannis":
+		return { "prefab": "imperial_capital_cathedral", "span": 4.4, "foot": 5.2, "coastal": false, "steppe": false }
+	if is_cap or pop >= 50000 or sid == "tiravel" or sid == "thornhall" or sid == "rimegard" or sid == "lumenhold":
+		return { "prefab": "river_capital_walled", "span": 3.8 if (is_cap or pop >= 85000) else 3.0, "foot": 4.6, "coastal": false, "steppe": false }
+	# Compact alpine watchtowers scaled down 40% so they NEVER dwarf Blackthorne Keep!
 	if stype.contains("fort") or stype.contains("keep") or stype.contains("watch") or sname.contains("watch") or sname.contains("fort") or sname.contains("keep") or sname.contains("bastion") or sname.contains("hold") or sname.contains("spire"):
-		return { "prefab": "alpine_keep", "span": 2.1, "foot": 3.0, "coastal": false, "steppe": false }
-	return { "prefab": "village_hamlet", "span": 1.9, "foot": 2.8, "coastal": false, "steppe": false }
+		return { "prefab": "alpine_keep", "span": 1.25, "foot": 2.4, "coastal": false, "steppe": false }
+	return { "prefab": "village_hamlet", "span": 1.75, "foot": 2.6, "coastal": false, "steppe": false }
 
 func _build_settlements_3d() -> void:
 	var holder := Node3D.new()
@@ -651,7 +656,10 @@ func _build_settlements_3d() -> void:
 		var node := Node3D.new()
 		node.name = "Seat_" + sid
 		node.position = pos
-		node.rotation = Vector3.ZERO
+		# Deterministic per-settlement yaw variation so towns & keeps NEVER look like identically stamped clones!
+		var seed_h: int = abs(sid.hash())
+		var yaw_deg: float = 0.0 if (sid == "blackthorne_keep" or sid == "frostgate" or sid == "greybridge" or sid == "widows_notch") else float(seed_h % 360)
+		node.rotation = Vector3(0.0, deg_to_rad(yaw_deg), 0.0)
 		holder.add_child(node)
 
 		var foot_rad: float = 5.4 if sid == "blackthorne_keep" else float(spec["foot"])
@@ -965,8 +973,8 @@ func _make_waterfall_basin_mist(pos: Vector3, idx: int) -> GPUParticles3D:
 	cgrad.offsets = PackedFloat32Array([0.0, 0.30, 0.72, 1.0])
 	cgrad.colors = PackedColorArray([
 		Color(0.84, 0.90, 0.96, 0.0),
-		Color(0.84, 0.90, 0.96, 0.08),
-		Color(0.80, 0.87, 0.94, 0.05),
+		Color(0.84, 0.90, 0.96, 0.032),
+		Color(0.80, 0.87, 0.94, 0.020),
 		Color(0.80, 0.87, 0.94, 0.0)
 	])
 	var cramp := GradientTexture1D.new()
@@ -1093,17 +1101,18 @@ func _build_instanced_forests() -> void:
 			continue
 		var elev := (hm.r * 255.0 * 256.0 + hm.g * 255.0) / 65535.0
 		var elev_land := (elev - 0.25) / 0.75
-		# Strict alpine/temperate moisture gate (zero northern spruces in arid steppe/desert zones!)
-		if elev_land < 0.035 or elev_land > 0.44 or hm.b < 0.43:
+		# Organic noise-perturbed moisture & elevation boundary (eliminates razor-straight forest cut!)
+		var edge_noise: float = sin(u * 47.0 + v * 31.0) * 0.045 + cos(u * 83.0 - v * 59.0) * 0.035
+		if elev_land < (0.035 + edge_noise * 0.25) or elev_land > (0.44 + edge_noise * 0.35) or hm.b < (0.43 + edge_noise):
 			continue
-		# 3x3 river/coast buffer so ZERO trees spawn inside rivers or right on wet banks
+		# Wide 5-pixel river/coast clearance (river_half_width + 5m equivalent) so ZERO trees ever spawn in waterways!
 		var near_water: bool = false
-		for oy: int in [-2, 0, 2]:
-			for ox: int in [-2, 0, 2]:
+		for oy: int in [-4, -2, 0, 2, 4]:
+			for ox: int in [-4, -2, 0, 2, 4]:
 				var rx: int = clampi(px + ox, 0, rw_img - 1)
 				var ry: int = clampi(py + oy, 0, rh_img - 1)
 				var rv_n: Color = river_img.get_pixel(rx, ry)
-				if rv_n.r > 0.11 or rv_n.b > 0.35:
+				if rv_n.r > 0.06 or rv_n.b > 0.30:
 					near_water = true
 					break
 			if near_water:
@@ -1111,19 +1120,21 @@ func _build_instanced_forests() -> void:
 		if near_water:
 			continue
 		var pos := uv_to_world(u, v)
-		# Exclude arid steppe zones around Kara-Kuduk & desert citadels
+		var radial_jitter: float = sin(pos.x * 0.42 + pos.z * 0.37) * 1.4 + cos(pos.x * 0.19 - pos.z * 0.51) * 0.9
+		# Exclude arid steppe zones around Kara-Kuduk, Altai Bazar & desert citadels (organic jagged rim)
 		var in_steppe: bool = false
 		for sz_p: Vector3 in _steppe_zones:
-			if pos.distance_squared_to(sz_p) < 81.0:
+			var st_r: float = 9.0 + radial_jitter
+			if pos.distance_squared_to(sz_p) < st_r * st_r:
 				in_steppe = true
 				break
 		if in_steppe:
 			continue
-		# Strict tree exclusion radius around ALL 120 settlements (zero pines inside Tiravel/Thornhall walls!)
+		# Organic noise-perturbed tree exclusion radius around ALL 120 settlements (zero razor-cut circles!)
 		var in_settlement: bool = false
 		for fp: Dictionary in _settlement_footprints:
 			var fp_pos: Vector3 = fp["pos"] as Vector3
-			var fp_r: float = float(fp["rad"])
+			var fp_r: float = maxf(2.0, float(fp["rad"]) + radial_jitter * 0.55)
 			if pos.distance_squared_to(fp_pos) < fp_r * fp_r:
 				in_settlement = true
 				break
@@ -1167,7 +1178,7 @@ func _make_woodsmoke_plume(pos: Vector3) -> GPUParticles3D:
 	pmat.scale_max = 0.95
 	var cgrad := Gradient.new()
 	cgrad.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
-	cgrad.colors = PackedColorArray([Color(0.76, 0.78, 0.82, 0.18), Color(0.68, 0.72, 0.76, 0.10), Color(0.65, 0.70, 0.75, 0.0)])
+	cgrad.colors = PackedColorArray([Color(0.76, 0.78, 0.82, 0.055), Color(0.68, 0.72, 0.76, 0.032), Color(0.65, 0.70, 0.75, 0.0)])
 	var cramp := GradientTexture1D.new()
 	cramp.gradient = cgrad
 	pmat.color_ramp = cramp
@@ -1243,43 +1254,138 @@ func _build_alpine_valley_mist() -> void:
 	# Removed circular floating mist blob puddles (clean atmospheric horizon fog handles mountain depth!)
 	pass
 
+func _eval_road_bezier(a_id: String, b_id: String, t_val: float) -> Vector3:
+	if not _settlement_positions.has(a_id) or not _settlement_positions.has(b_id):
+		return Vector3.ZERO
+	var pa: Vector3 = _settlement_positions[a_id]
+	var pb: Vector3 = _settlement_positions[b_id]
+	var dist: float = pa.distance_to(pb)
+	var dir_ab: Vector3 = pb - pa
+	dir_ab.y = 0.0
+	var perp: Vector3 = Vector3(-dir_ab.z, 0.0, dir_ab.x).normalized() if dir_ab.length_squared() > 0.01 else Vector3.RIGHT
+	var curve_sign: float = 1.0 if ((a_id.hash() + b_id.hash()) % 2 == 0) else -1.0
+	var mid_ctrl: Vector3 = pa.lerp(pb, 0.5) + perp * (dist * 0.085 * curve_sign)
+	var t: float = clampf(t_val, 0.0, 1.0)
+	var omt: float = 1.0 - t
+	var p: Vector3 = pa * (omt * omt) + mid_ctrl * (2.0 * omt * t) + pb * (t * t)
+	var u: float = clampf(p.x / WORLD_W + 0.5, 0.0, 1.0)
+	var v: float = clampf(p.z / WORLD_H + 0.5, 0.0, 1.0)
+	p.y = maxf(0.24, sample_height_at_uv(u, v))
+	return p
+
+func _tint_party_mesh(node: Node, banner_col: Color) -> void:
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi.mesh != null:
+			for s_i: int in range(mi.mesh.get_surface_count()):
+				var smat: Material = mi.get_active_material(s_i)
+				if smat is BaseMaterial3D:
+					var mn: String = smat.resource_name.to_lower()
+					if mn.contains("banner") or mn.contains("cloth"):
+						var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
+						bm.albedo_color = banner_col
+						mi.set_surface_override_material(s_i, bm)
+	for c: Node in node.get_children():
+		_tint_party_mesh(c, banner_col)
+
 func _build_frontier_raiders() -> void:
-	# Tabletop brass-and-crimson heraldic raider standards matched to settlement war-table scale!
-	var patrols: Array = [
-		["greybridge", "frostgate", "Northern Border Raiders", 0.25],
-		["widows_notch", "greybridge", "Valedorn Outriders", 0.65]
-	]
-	for p: Variant in patrols:
-		var a: Array = p as Array
-		var sid_a: String = str(a[0])
-		var sid_b: String = str(a[1])
-		if not _settlement_positions.has(sid_a) or not _settlement_positions.has(sid_b):
-			continue
-		var rnode := Node3D.new()
-		rnode.name = "RaiderColumn_" + sid_a
-		var piece: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/settlements/tabletop_war_banner.glb")
-		if piece != null:
-			piece.scale = Vector3.ONE * 0.72
-			rnode.add_child(piece)
-		add_child(rnode)
-		_raider_nodes.append({
-			"node": rnode,
-			"from": _settlement_positions[sid_a],
-			"to": _settlement_positions[sid_b],
-			"label": str(a[2]),
-			"t": float(a[3]),
-			"dir": 1.0
-		})
+	## Spawns all 18 living AI campaign parties (patrols, caravans, noble retinues, messengers & hostile raiders) from CampaignPartyManager!
+	_world_party_nodes.clear()
+	_raider_nodes.clear()
+	if CampaignState.party_manager == null or CampaignState.party_manager.parties.is_empty():
+		return
+	var holder := Node3D.new()
+	holder.name = "LivingWorldParties3D"
+	add_child(holder)
+
+	var proto_caravan: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/parties/party_caravan.glb")
+	var proto_warband: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/parties/party_warband.glb")
+	for p: Dictionary in CampaignState.party_manager.parties:
+		var pid: String = str(p.get("id", ""))
+		var kind: String = str(p.get("kind", "patrol"))
+		var hostile: bool = bool(p.get("hostile", false))
+		var pnode := Node3D.new()
+		pnode.name = "WorldParty_" + pid
+		var proto: Node3D = proto_caravan if kind == "caravan" else proto_warband
+		if proto != null:
+			var inst: Node3D = proto.duplicate() as Node3D
+			var sc: float = 0.28 if kind == "messenger" else (0.34 if kind == "caravan" else 0.36)
+			inst.scale = Vector3.ONE * sc
+			var col: Color = Color(0.68, 0.14, 0.14) if hostile else (Color(0.84, 0.68, 0.30) if kind == "caravan" else Vault.get_polity_color(str(p.get("polity_id", "garamov_domain"))))
+			_tint_party_mesh(inst, col)
+			pnode.add_child(inst)
+		holder.add_child(pnode)
+		_world_party_nodes[pid] = pnode
+	if proto_caravan != null:
+		proto_caravan.free()
+	if proto_warband != null:
+		proto_warband.free()
 
 func _build_player_army() -> void:
-	# Compact brass-and-enamel tabletop war-banner piece (55% downscaled so it never blocks Blackthorne's waterfall!)
+	## 3-LOD Mounted Eldar Garamov on Mortuus + Escort Party (Close Tracking -> Regional Ride -> Strategic Banner)!
 	army_node = Node3D.new()
-	army_node.name = "BlackBannerArmy3D"
-	var main_piece: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/settlements/tabletop_war_banner.glb")
-	if main_piece != null:
-		main_piece.scale = Vector3.ONE * 0.42
-		army_node.add_child(main_piece)
+	army_node.name = "MountedParty3D"
+
+	# LOD 0 — Close Tracking (cam_dist < 24): Full detailed Eldar on Mortuus + 2 Black Banner outriders + hoof dust
+	_party_lod_close = Node3D.new()
+	_party_lod_close.name = "LOD_Close_Mounted"
+	var mounted_close: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/parties/mounted_eldar_mortuus.glb")
+	if mounted_close != null:
+		mounted_close.scale = Vector3.ONE * 0.44
+		_party_lod_close.add_child(mounted_close)
+	army_node.add_child(_party_lod_close)
+
+	# LOD 1 — Regional Zoom (24 <= cam_dist < 58): Crisp mounted rider + standard at elevated regional scale
+	_party_lod_regional = Node3D.new()
+	_party_lod_regional.name = "LOD_Regional_Mounted"
+	if mounted_close != null:
+		var mounted_reg: Node3D = mounted_close.duplicate() as Node3D
+		mounted_reg.scale = Vector3.ONE * 0.62
+		_party_lod_regional.add_child(mounted_reg)
+	_party_lod_regional.visible = false
+	army_node.add_child(_party_lod_regional)
+
+	# LOD 2 — Strategic Continent Zoom (cam_dist >= 58): Clean heraldic Black Banner tabletop piece
+	_party_lod_strategic = Node3D.new()
+	_party_lod_strategic.name = "LOD_Strategic_Banner"
+	var strat_piece: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/settlements/tabletop_war_banner.glb")
+	if strat_piece != null:
+		strat_piece.scale = Vector3.ONE * 0.56
+		_party_lod_strategic.add_child(strat_piece)
+	_party_lod_strategic.visible = false
+	army_node.add_child(_party_lod_strategic)
+
+	# Subtle hoof-kick dust particles emitted strictly while riding along campaign roads
+	_party_hoof_dust = GPUParticles3D.new()
+	_party_hoof_dust.name = "MortuusHoofDust"
+	_party_hoof_dust.amount = 18
+	_party_hoof_dust.lifetime = 0.9
+	_party_hoof_dust.emitting = false
+	var dpmat := ParticleProcessMaterial.new()
+	dpmat.direction = Vector3(0.0, 0.6, 1.0)
+	dpmat.spread = 32.0
+	dpmat.initial_velocity_min = 0.25
+	dpmat.initial_velocity_max = 0.55
+	dpmat.gravity = Vector3(0.0, -0.3, 0.0)
+	dpmat.scale_min = 0.14
+	dpmat.scale_max = 0.32
+	_party_hoof_dust.process_material = dpmat
+	var dq := QuadMesh.new()
+	dq.size = Vector2(0.28, 0.28)
+	var dmat := StandardMaterial3D.new()
+	dmat.albedo_color = Color(0.62, 0.56, 0.48, 0.26)
+	dmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	dmat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	dmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	dq.material = dmat
+	_party_hoof_dust.draw_pass_1 = dq
+	_party_hoof_dust.position = Vector3(0.0, 0.15, 0.45)
+	army_node.add_child(_party_hoof_dust)
+
 	add_child(army_node)
+
+func has_three_lod_mounted_party() -> bool:
+	return _party_lod_close != null and _party_lod_regional != null and _party_lod_strategic != null
 
 func _setup_camera_and_snow() -> void:
 	camera_rig = Node3D.new()
@@ -1418,6 +1524,14 @@ func set_lens(mode: String) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if title_orbit_mode or not visible:
 		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_F:
+			party_follow_mode = not party_follow_mode
+			CampaignState.party_follow_active = party_follow_mode
+			CampaignState.add_chronicle("Campaign camera locked to Eldar & Mortuus." if party_follow_mode else "Campaign camera freed for strategic pan.")
+		elif event.keycode == KEY_HOME and army_node != null:
+			target_cam_pos = Vector3(army_node.position.x, 0.0, army_node.position.z)
+			target_cam_dist = 18.0
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
 			target_cam_dist = clampf(target_cam_dist * 0.86, 9.0, 155.0)
@@ -1427,15 +1541,17 @@ func _unhandled_input(event: InputEvent) -> void:
 			_dragging_rot = event.pressed
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
-				var hit_raider := _pick_nearest_raider(event.position)
-				if not hit_raider.is_empty():
-					Events.battle_requested.emit(hit_raider)
+				var hit_party: Dictionary = _pick_nearest_world_party(event.position)
+				if not hit_party.is_empty():
+					party_encounter_clicked.emit(hit_party)
 				else:
 					var hit := _pick_nearest_settlement(event.position)
 					if not hit.is_empty():
+						party_follow_mode = false
 						settlement_clicked.emit(hit)
 					else:
 						_dragging_pan = true
+						party_follow_mode = false
 			else:
 				_dragging_pan = false
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
@@ -1452,15 +1568,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif _dragging_rot:
 			target_cam_yaw -= event.relative.x * 0.005
 
-func _pick_nearest_raider(screen_pos: Vector2) -> String:
-	for rrec: Dictionary in _raider_nodes:
-		var rn: Node3D = rrec["node"] as Node3D
-		if rn == null or not rn.visible or camera.is_position_behind(rn.global_position):
+func _pick_nearest_world_party(screen_pos: Vector2) -> Dictionary:
+	if CampaignState.party_manager == null:
+		return {}
+	for p: Dictionary in CampaignState.party_manager.parties:
+		var pid: String = str(p.get("id", ""))
+		if not _world_party_nodes.has(pid):
 			continue
-		var sp := camera.unproject_position(rn.global_position + Vector3(0.0, 1.2, 0.0))
-		if sp.distance_to(screen_pos) < 38.0:
-			return str(rrec["label"])
-	return ""
+		var pn: Node3D = _world_party_nodes[pid] as Node3D
+		if pn == null or not pn.visible or camera.is_position_behind(pn.global_position):
+			continue
+		var sp := camera.unproject_position(pn.global_position + Vector3(0.0, 0.85, 0.0))
+		if sp.distance_to(screen_pos) < 34.0:
+			return p
+	return {}
 
 func _pick_nearest_settlement(screen_pos: Vector2) -> String:
 	var best_id := ""
@@ -1544,58 +1665,82 @@ func _process(delta: float) -> void:
 			var b: Basis = Basis.looking_at(tangent, Vector3.UP).scaled(Vector3(sc_b, sc_b * flap, sc_b))
 			mm.set_instance_transform(i, Transform3D(b, pos_b))
 
-	# Animate patrolling frontier raider columns along northern roads
-	for rrec: Dictionary in _raider_nodes:
-		var rn: Node3D = rrec["node"] as Node3D
-		if rn == null:
-			continue
-		rn.visible = not title_orbit_mode
-		if CampaignState.speed > 0:
-			var r_t: float = float(rrec["t"]) + delta * 0.035 * float(CampaignState.speed) * float(rrec["dir"])
-			if r_t >= 1.0:
-				r_t = 1.0
-				rrec["dir"] = -1.0
-			elif r_t <= 0.0:
-				r_t = 0.0
-				rrec["dir"] = 1.0
-			rrec["t"] = r_t
-		var pa: Vector3 = rrec["from"] as Vector3
-		var pb: Vector3 = rrec["to"] as Vector3
-		var rp: Vector3 = pa.lerp(pb, float(rrec["t"]))
-		var ru: float = clampf(rp.x / WORLD_W + 0.5, 0.0, 1.0)
-		var rv: float = clampf(rp.z / WORLD_H + 0.5, 0.0, 1.0)
-		rp.y = maxf(0.25, sample_height_at_uv(ru, rv))
-		rn.position = rp
-		var look_tgt: Vector3 = pb if float(rrec["dir"]) > 0.0 else pa
-		if rp.distance_squared_to(look_tgt) > 0.05:
-			rn.look_at(Vector3(look_tgt.x, rp.y, look_tgt.z), Vector3.UP)
+	# Animate all 18 living AI campaign parties smoothly along Bezier road splines + detect Smart-Pause road encounters!
+	var active_ids: Dictionary = {}
+	if CampaignState.party_manager != null:
+		for p: Dictionary in CampaignState.party_manager.parties:
+			var pid: String = str(p.get("id", ""))
+			active_ids[pid] = true
+			if not _world_party_nodes.has(pid):
+				continue
+			var pn: Node3D = _world_party_nodes[pid] as Node3D
+			if not is_instance_valid(pn):
+				continue
+			var eps: Array[String] = CampaignState.party_manager.get_party_endpoints(p)
+			if eps[0].is_empty() or not _settlement_positions.has(eps[0]) or not _settlement_positions.has(eps[1]):
+				pn.visible = false
+				continue
+			var prog: float = float(p.get("progress", 0.0))
+			var rp: Vector3 = _eval_road_bezier(eps[0], eps[1], prog)
+			var dir_s: float = 1.0 if int(p.get("dir", 1)) >= 0 else -1.0
+			var ahead: Vector3 = _eval_road_bezier(eps[0], eps[1], clampf(prog + 0.03 * dir_s, 0.0, 1.0))
+			var bob: float = absf(sin(t * 7.5 + float(pid.hash() % 11))) * 0.04 if CampaignState.speed > 0 else 0.0
+			pn.position = rp + Vector3(0.0, bob, 0.0)
+			if rp.distance_squared_to(ahead) > 0.001:
+				pn.look_at(Vector3(ahead.x, pn.position.y, ahead.z), Vector3.UP)
+			pn.visible = (not title_orbit_mode) and (camera == null or pn.position.distance_to(camera.global_position) < 135.0)
+			# Dynamic Smart-Pause encounter check when Eldar rides within 2.4m of a hostile warband!
+			if not title_orbit_mode and not GameSettings._is_automated_cli() and CampaignState.speed > 0 and not CampaignState.march_target_id.is_empty():
+				if bool(p.get("hostile", false)) and float(p.get("cooldown", 0.0)) <= 0.0 and army_node != null:
+					if army_node.position.distance_to(rp) <= 2.4:
+						CampaignState.party_manager.set_party_cooldown(pid, 12.0)
+						CampaignState.encounter_triggered.emit(p)
+	for existing_pid: Variant in _world_party_nodes.keys():
+		if not active_ids.has(existing_pid):
+			var old_n: Node3D = _world_party_nodes[existing_pid] as Node3D
+			if is_instance_valid(old_n):
+				old_n.visible = false
 
-	# Hide army capsules during cinematic Title Screen orbit so Blackthorne Keep commands the hero shot
+	# Hide player mounted party during cinematic Title Screen orbit so Blackthorne Keep commands the hero shot
 	if army_node != null:
 		army_node.visible = not title_orbit_mode
+		# 3-LOD Zoom Presentation: Close Mounted -> Regional Mounted -> Strategic Heraldic Banner!
+		if _party_lod_close != null and _party_lod_regional != null and _party_lod_strategic != null:
+			_party_lod_close.visible = (cam_dist < 26.0)
+			_party_lod_regional.visible = (cam_dist >= 26.0 and cam_dist < 58.0)
+			_party_lod_strategic.visible = (cam_dist >= 58.0)
 
 	# Sync winter snow shader with campaign state
 	if terrain_mat != null and float(terrain_mat.get_shader_parameter("winter_amount")) < 0.85:
 		terrain_mat.set_shader_parameter("winter_amount", CampaignState.winter_blend)
 
-	# Update 3D Black Banner army position
+	# Update 3D Mounted Eldar + Mortuus position smoothly along curved Bezier A* road spline!
 	if army_node != null and _settlement_positions.has(CampaignState.player_location_id):
-		var a_pos: Vector3 = _settlement_positions[CampaignState.player_location_id]
-		if not CampaignState.march_target_id.is_empty() and _settlement_positions.has(CampaignState.march_target_id):
-			var b_pos: Vector3 = _settlement_positions[CampaignState.march_target_id]
-			var mix_p := a_pos.lerp(b_pos, CampaignState.march_progress)
-			var u := clampf(mix_p.x / WORLD_W + 0.5, 0.0, 1.0)
-			var v := clampf(mix_p.z / WORLD_H + 0.5, 0.0, 1.0)
-			mix_p.y = maxf(0.25, sample_height_at_uv(u, v))
-			army_node.position = mix_p
-			army_node.look_at(Vector3(b_pos.x, mix_p.y, b_pos.z), Vector3.UP)
-			_update_march_path_visual(mix_p, b_pos)
+		var a_id: String = CampaignState.player_location_id
+		var a_pos: Vector3 = _settlement_positions[a_id]
+		var is_riding: bool = (not CampaignState.march_target_id.is_empty() and _settlement_positions.has(CampaignState.march_target_id))
+		if _party_hoof_dust != null:
+			_party_hoof_dust.emitting = is_riding and CampaignState.speed > 0 and not title_orbit_mode
+		if is_riding:
+			var b_id: String = CampaignState.march_target_id
+			var mix_p: Vector3 = _eval_road_bezier(a_id, b_id, CampaignState.march_progress)
+			var ahead_p: Vector3 = _eval_road_bezier(a_id, b_id, minf(1.0, CampaignState.march_progress + 0.035))
+			var gait_hz: float = 11.5 if CampaignState.speed >= 3 else (8.8 if CampaignState.speed == 2 else 6.8)
+			var gallop_bob: float = absf(sin(t * gait_hz)) * (0.07 if CampaignState.speed > 0 else 0.0)
+			army_node.position = mix_p + Vector3(0.0, gallop_bob, 0.0)
+			if mix_p.distance_squared_to(ahead_p) > 0.001:
+				army_node.look_at(Vector3(ahead_p.x, army_node.position.y, ahead_p.z), Vector3.UP)
+			_update_multi_hop_march_path_visual(a_id, b_id, CampaignState.march_progress)
 		else:
-			army_node.position = a_pos + Vector3(3.2, 0.0, 2.2)
+			var camp_p: Vector3 = a_pos + Vector3(2.8, 0.0, 2.0)
+			var cu: float = clampf(camp_p.x / WORLD_W + 0.5, 0.0, 1.0)
+			var cv: float = clampf(camp_p.z / WORLD_H + 0.5, 0.0, 1.0)
+			camp_p.y = maxf(0.24, sample_height_at_uv(cu, cv))
+			army_node.position = camp_p
 			if _march_line_mesh != null:
 				_march_line_mesh.clear_surfaces()
 
-	# Camera controls & smooth damping (Title Screen frames Blackthorne Keep cleanly on right rule-of-thirds line!)
+	# Camera controls & smooth damping (360-deg Q/E/MMB orbit, coupled zoom-pitch, [F] Party-Follow!)
 	if camera != null and camera.attributes is CameraAttributesPractical:
 		(camera.attributes as CameraAttributesPractical).dof_blur_far_enabled = title_orbit_mode
 	if title_orbit_mode:
@@ -1613,17 +1758,20 @@ func _process(delta: float) -> void:
 		if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
 			move.x += 1.0
 		if Input.is_key_pressed(KEY_Q):
-			target_cam_yaw += delta * 1.1
+			target_cam_yaw += delta * 1.25 * GameSettings.camera_sensitivity
 		if Input.is_key_pressed(KEY_E):
-			target_cam_yaw -= delta * 1.1
+			target_cam_yaw -= delta * 1.25 * GameSettings.camera_sensitivity
 		if move.length() > 0.01:
+			party_follow_mode = false
 			move = move.normalized().rotated(Vector3.UP, cam_yaw)
 			target_cam_pos += move * cam_dist * 0.85 * delta
+		elif party_follow_mode and army_node != null:
+			target_cam_pos = Vector3(army_node.position.x, 0.0, army_node.position.z)
 
 		target_cam_pos.x = clampf(target_cam_pos.x, -WORLD_W * 0.48, WORLD_W * 0.48)
 		target_cam_pos.z = clampf(target_cam_pos.z, -WORLD_H * 0.48, WORLD_H * 0.48)
-		var zoom_t := clampf((cam_dist - 9.0) / 120.0, 0.0, 1.0)
-		cam_pitch = lerpf(-0.46, -1.16, zoom_t)
+		var zoom_t := clampf((cam_dist - 9.0) / 125.0, 0.0, 1.0)
+		cam_pitch = lerpf(-0.30, -1.18, pow(zoom_t, 0.82))
 
 	var damp := 1.0 - exp(-delta * 7.5)
 	cam_target = cam_target.lerp(target_cam_pos, damp)
@@ -1680,33 +1828,44 @@ func bind_labels_layer(ctrl: Control) -> void:
 		labels_layer.add_child(pill)
 		_settlement_labels[sid] = { "panel": pill, "is_cap": is_cap or sid == "blackthorne_keep" }
 
-func _update_march_path_visual(from_p: Vector3, to_p: Vector3) -> void:
+func _update_multi_hop_march_path_visual(cur_a: String, cur_b: String, cur_prog: float) -> void:
+	## Draws the entire multi-hop A* Bezier corridor ahead of Eldar & Mortuus as a crisp antique-brass dotted path!
 	if _march_line_mesh == null:
 		return
 	_march_line_mesh.clear_surfaces()
-	var steps: int = 24
-	var w: float = 0.09
+	var hops: Array[Array] = [[cur_a, cur_b, cur_prog]]
+	var prev_hop: String = cur_b
+	for nxt: String in CampaignState.active_march_path:
+		if nxt == prev_hop:
+			continue
+		if _settlement_positions.has(prev_hop) and _settlement_positions.has(nxt):
+			hops.append([prev_hop, nxt, 0.0])
+			prev_hop = nxt
+	var w: float = 0.085
 	_march_line_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i: int in range(steps):
-		if i % 2 == 1:
-			continue
-		var t0: float = float(i) / float(steps)
-		var t1: float = float(i + 1) / float(steps)
-		var p0: Vector3 = from_p.lerp(to_p, t0)
-		var p1: Vector3 = from_p.lerp(to_p, t1)
-		p0.y = maxf(0.24, sample_height_at_uv(clampf(p0.x / WORLD_W + 0.5, 0.0, 1.0), clampf(p0.z / WORLD_H + 0.5, 0.0, 1.0))) + 0.16
-		p1.y = maxf(0.24, sample_height_at_uv(clampf(p1.x / WORLD_W + 0.5, 0.0, 1.0), clampf(p1.z / WORLD_H + 0.5, 0.0, 1.0))) + 0.16
-		var fwd: Vector3 = p1 - p0
-		fwd.y = 0.0
-		if fwd.length_squared() < 0.0001:
-			continue
-		var side: Vector3 = Vector3(-fwd.z, 0.0, fwd.x).normalized() * w
-		_march_line_mesh.surface_add_vertex(p0 - side)
-		_march_line_mesh.surface_add_vertex(p1 + side)
-		_march_line_mesh.surface_add_vertex(p0 + side)
-		_march_line_mesh.surface_add_vertex(p0 - side)
-		_march_line_mesh.surface_add_vertex(p1 - side)
-		_march_line_mesh.surface_add_vertex(p1 + side)
+	for hop: Array in hops:
+		var ha: String = str(hop[0])
+		var hb: String = str(hop[1])
+		var start_t: float = float(hop[2])
+		var segs: int = 18
+		for i: int in range(segs):
+			if i % 2 == 1:
+				continue
+			var t0: float = lerpf(start_t, 1.0, float(i) / float(segs))
+			var t1: float = lerpf(start_t, 1.0, float(i + 1) / float(segs))
+			var p0: Vector3 = _eval_road_bezier(ha, hb, t0) + Vector3(0.0, 0.14, 0.0)
+			var p1: Vector3 = _eval_road_bezier(ha, hb, t1) + Vector3(0.0, 0.14, 0.0)
+			var fwd: Vector3 = p1 - p0
+			fwd.y = 0.0
+			if fwd.length_squared() < 0.0001:
+				continue
+			var side: Vector3 = Vector3(-fwd.z, 0.0, fwd.x).normalized() * w
+			_march_line_mesh.surface_add_vertex(p0 - side)
+			_march_line_mesh.surface_add_vertex(p1 + side)
+			_march_line_mesh.surface_add_vertex(p0 + side)
+			_march_line_mesh.surface_add_vertex(p0 - side)
+			_march_line_mesh.surface_add_vertex(p1 - side)
+			_march_line_mesh.surface_add_vertex(p1 + side)
 	_march_line_mesh.surface_end()
 
 var _inspector_occluder_rect: Rect2 = Rect2()

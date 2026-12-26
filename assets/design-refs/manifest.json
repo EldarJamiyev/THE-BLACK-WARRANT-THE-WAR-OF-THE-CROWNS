@@ -226,6 +226,21 @@
         "black_warrant_godot/assets/models/characters/char_hostile_vanguard.glb"
       ],
       "notes": "Grounded northern medieval realism turnaround plate for Eldar Garamov (fluted blackened gothic plate, wolf-fur mantle, crowned visored sallet), Black Banner Man-at-Arms (dark slate brigandine, kettle helm), Blackthorne Crossbowman (padded gambeson, riveted steel chestplate), and Hostile Frontier Vanguard (weathered crimson half-plate, spangenhelm)."
+    },
+    "blackthorne_court_and_vargan_m0": {
+      "id": "blackthorne_court_and_vargan_m0",
+      "domain": "characters",
+      "path": "assets/design-refs/characters/blackthorne-court-and-vargan.jpg",
+      "generator": "nano-banana-3",
+      "inspected": true,
+      "targets": [
+        "black_warrant_godot/assets/models/characters/char_aliya_noble.glb",
+        "black_warrant_godot/assets/models/characters/char_korvin_engineer.glb",
+        "black_warrant_godot/assets/models/characters/char_alistair_chancellor.glb",
+        "black_warrant_godot/assets/models/characters/char_vargan_wolf.glb",
+        "black_warrant_godot/assets_3d/keep_gothic_hall_kit.glb"
+      ],
+      "notes": "Milestone 0 grounded medieval turnaround plate: Aliya Jamiyeva in dark burgundy-charcoal velvet gown, Korvin Varga in slate-leather engineer coat, Lord Alistair Penrose in crimson-plum brocade chancellor robe, Vargan as matte charcoal-black scarred highland wolf (zero blue-white husky tint, zero circular bases), and carved oak Gothic Archive Lectern."
     }
   }
 }

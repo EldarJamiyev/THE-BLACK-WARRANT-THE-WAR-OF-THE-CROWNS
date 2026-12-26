@@ -30,6 +30,7 @@ var initial_focus_id: String = ""
 var _style_row_normal: StyleBoxFlat = null
 var _style_row_selected: StyleBoxFlat = null
 var _highlighted_cid: String = ""
+var _topic_buttons: Array[Button] = []
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -248,6 +249,7 @@ func _build_columns() -> void:
 			_send_parley_line(q_line, t_key)
 		)
 		topic_hb.add_child(tb)
+		_topic_buttons.append(tb)
 
 	var b_favor := Button.new()
 	b_favor.text = "Royal Favor (-250 SM)"
@@ -437,6 +439,9 @@ func _scroll_roster_to(cid: String) -> void:
 
 func get_selected_character_name() -> String:
 	return str(_active_char.get("name", ""))
+
+func get_topic_chip_count() -> int:
+	return _topic_buttons.size()
 
 func _scroll_parley_to_bottom() -> void:
 	if _parley_log == null:

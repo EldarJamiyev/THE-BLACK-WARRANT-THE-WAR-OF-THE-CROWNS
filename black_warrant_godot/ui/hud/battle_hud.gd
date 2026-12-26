@@ -14,7 +14,7 @@ var _bar_friendly: ProgressBar
 var _bar_enemy: ProgressBar
 var _lbl_order_badge: Label
 var _lbl_vanguard_info: Label
-var _lbl_events: Label
+var _lbl_events: RichTextLabel
 var _minimap_canvas: Control
 var _minimap_units: Array[Dictionary] = []
 var _slowmo_vignette: ColorRect
@@ -207,11 +207,16 @@ func _build_right_event_feed() -> void:
 	UITokens.style_display_label(hdr, 13, UITokens.BRASS_BRIGHT)
 	vb.add_child(hdr)
 
-	# Clean 14px Source Sans 3 Regular for maximum battlefield readability (Fix #86)
-	_lbl_events = Label.new()
-	_lbl_events.text = "Shieldwall formed on southern arch."
-	_lbl_events.autowrap_mode = TextServer.AUTOWRAP_WORD
-	UITokens.style_ui_label(_lbl_events, 14, UITokens.IVORY)
+	# Color-coded live Kill Feed & Field Dispatch (cleared cleanly on every new battle launch!)
+	_lbl_events = RichTextLabel.new()
+	_lbl_events.bbcode_enabled = true
+	_lbl_events.fit_content = true
+	_lbl_events.scroll_active = false
+	_lbl_events.custom_minimum_size = Vector2(260, 62)
+	_lbl_events.add_theme_font_override("normal_font", UITokens.font_ui())
+	_lbl_events.add_theme_font_size_override("normal_font_size", 13)
+	_lbl_events.add_theme_color_override("default_color", UITokens.IVORY)
+	_lbl_events.text = ""
 	vb.add_child(_lbl_events)
 
 func _build_bottom_orders() -> void:
@@ -308,15 +313,28 @@ func update_forces(f_alive: int, f_hp: float, f_max: float, e_alive: int, e_hp: 
 	if _minimap_canvas != null:
 		_minimap_canvas.queue_redraw()
 
+func reset_hud_state() -> void:
+	## Clears all leftover dispatch kill-feed entries and resets active order to SHIELDWALL between battles!
+	_event_lines.clear()
+	if _lbl_events != null:
+		_lbl_events.text = ""
+	set_active_order("shieldwall")
+
+func get_dispatch_event_count() -> int:
+	return _event_lines.size()
+
 func _on_unit_killed(uname: String, friendly: bool, _pos: Vector3) -> void:
 	if not visible:
 		return
 	var clean_name: String = uname.strip_edges()
 	while clean_name.begins_with("Hostile Hostile "):
 		clean_name = clean_name.substr(8)
-	var msg: String = ("%s fell." % clean_name) if friendly else ("%s routed." % clean_name)
+	var col_hex: String = "#E67268" if friendly else "#E2C178"
+	var msg: String = "[color=%s]%s[/color]" % [col_hex, clean_name] if clean_name.contains("->") else (
+		"[color=%s]%s fell.[/color]" % [col_hex, clean_name] if friendly else "[color=%s]%s defeated.[/color]" % [col_hex, clean_name]
+	)
 	_event_lines.push_front(msg)
-	if _event_lines.size() > 3:
-		_event_lines.resize(3)
+	if _event_lines.size() > 4:
+		_event_lines.resize(4)
 	if _lbl_events != null:
 		_lbl_events.text = "\n".join(_event_lines)

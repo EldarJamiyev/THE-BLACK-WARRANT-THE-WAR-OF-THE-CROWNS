@@ -32,6 +32,10 @@ var equipped_right: WeaponData = null
 var equipped_left: WeaponData = null
 var stance_mode: StringName = &"none"
 var is_keep_sheathed: bool = false
+var _anim_tree: AnimationTree = null
+var _head_hidden: bool = false
+var _hidden_head_saved_mats: Dictionary = {}
+var _cape_mesh_node: MeshInstance3D = null
 var _mesh_instances: Array[MeshInstance3D] = []
 var _flash_timer: float = 0.0
 var _recoil_offset: Vector3 = Vector3.ZERO
@@ -265,6 +269,76 @@ func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col:
 		cape.material_override = sm
 	cape.position = Vector3(0.0, 0.14, 0.0)
 	chest_att.add_child(cape)
+	_cape_mesh_node = cape
+
+func set_cape_motion(speed_ratio: float) -> void:
+	if _cape_mesh_node != null and is_instance_valid(_cape_mesh_node) and _cape_mesh_node.material_override is ShaderMaterial:
+		var csm: ShaderMaterial = _cape_mesh_node.material_override as ShaderMaterial
+		csm.set_shader_parameter("move_sway", clampf(speed_ratio, 0.0, 1.0))
+		csm.set_shader_parameter("wind_strength", lerpf(0.045, 0.135, clampf(speed_ratio, 0.0, 1.0)))
+		csm.set_shader_parameter("wind_speed", lerpf(1.7, 3.6, clampf(speed_ratio, 0.0, 1.0)))
+
+func set_head_visible(vis: bool) -> void:
+	## Hides Helmet/Head surfaces whenever SpringArm3D pulls < 0.75m so camera NEVER clips inside Eldar's helmet!
+	var want_hidden: bool = not vis
+	if _head_hidden == want_hidden:
+		return
+	_head_hidden = want_hidden
+	for mi: MeshInstance3D in _mesh_instances:
+		if not is_instance_valid(mi) or mi.mesh == null:
+			continue
+		for s_i: int in range(mi.mesh.get_surface_count()):
+			var mat: Material = mi.get_active_material(s_i)
+			var mname: String = mat.resource_name.to_lower() if mat != null else ""
+			var sname: String = mi.mesh.surface_get_name(s_i).to_lower()
+			var key: String = "%d:%d" % [mi.get_instance_id(), s_i]
+			if want_hidden:
+				if mname.contains("helmet") or mname.contains("head") or sname.contains("helmet") or sname.contains("head"):
+					_hidden_head_saved_mats[key] = mi.get_surface_override_material(s_i)
+					var invis := StandardMaterial3D.new()
+					invis.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+					invis.albedo_color = Color(0.0, 0.0, 0.0, 0.0)
+					invis.cull_mode = BaseMaterial3D.CULL_FRONT
+					invis.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+					mi.set_surface_override_material(s_i, invis)
+			elif _hidden_head_saved_mats.has(key):
+				mi.set_surface_override_material(s_i, _hidden_head_saved_mats[key] as Material)
+				_hidden_head_saved_mats.erase(key)
+
+func setup_locomotion_blend_tree() -> void:
+	## Builds a Godot 4.8 AnimationTree BlendSpace1D (Idle-loop <-> Walk-loop <-> Run-loop) driven by velocity.
+	if anim_player == null or _anim_tree != null:
+		return
+	if not (anim_player.has_animation("Idle-loop") and anim_player.has_animation("Walk-loop") and anim_player.has_animation("Run-loop")):
+		return
+	for aname: String in ["Idle-loop", "Walk-loop", "Run-loop"]:
+		var a: Animation = anim_player.get_animation(aname)
+		if a != null:
+			a.loop_mode = Animation.LOOP_LINEAR
+	var bs := AnimationNodeBlendSpace1D.new()
+	bs.min_space = 0.0
+	bs.max_space = 1.0
+	var n_idle := AnimationNodeAnimation.new(); n_idle.animation = &"Idle-loop"
+	var n_walk := AnimationNodeAnimation.new(); n_walk.animation = &"Walk-loop"
+	var n_run := AnimationNodeAnimation.new(); n_run.animation = &"Run-loop"
+	bs.add_blend_point(n_idle, 0.0)
+	bs.add_blend_point(n_walk, 0.55)
+	bs.add_blend_point(n_run, 1.0)
+	var tree := AnimationTree.new()
+	tree.name = "LocomotionAnimTree"
+	tree.tree_root = bs
+	add_child(tree)
+	tree.anim_player = tree.get_path_to(anim_player)
+	tree.active = true
+	_anim_tree = tree
+
+func update_locomotion_blend(speed_ratio: float) -> void:
+	if _anim_tree != null and is_instance_valid(_anim_tree):
+		_anim_tree.set(&"parameters/blend_position", clampf(speed_ratio, 0.0, 1.0))
+	if speed_ratio > 0.05:
+		stance_mode = &"keep_walk_arms"
+	else:
+		stance_mode = &"keep_relaxed"
 
 func set_keep_sheathed(sheathed: bool) -> void:
 	## Inside Blackthorne Keep Great Hall, Eldar keeps arms holstered/sheathed cleanly on his back/flank
@@ -339,11 +413,18 @@ func _apply_natural_stance(t: float) -> void:
 		skeleton.set_bone_pose_rotation(ch_idx, ch_rest_q * Quaternion.from_euler(Vector3(breath, 0.0, 0.0)))
 	match stance_mode:
 		&"keep_relaxed":
-			# Relaxed Great Hall stance: arms hung naturally at sides, blade angled gently down-outward (zero thigh/NPC clipping), shield vertical along outer left flank
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.96, -0.10))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.18, -0.96, -0.16))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.20, -0.97, -0.10))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.08, -0.95, -0.26))
+			# Relaxed Great Hall stance: arms hung naturally close to sides (zero wide A-pose flare!)
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.09, -0.99, -0.06))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.06, -0.97, -0.18))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.09, -0.99, -0.06))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.06, -0.97, -0.18))
+		&"keep_walk_arms":
+			# Natural arms-down stride swing synchronized with Walk/Run BlendSpace1D (eliminates stiff flared jazz-hands!)
+			var swing: float = sin(t * 7.2) * 0.24
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.08, -0.96, -0.08 + swing))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.06, -0.90, -0.24 + swing * 0.85))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.08, -0.96, -0.08 - swing))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.06, -0.90, -0.24 - swing * 0.85))
 		&"sovereign_ready":
 			# Dignified regal standing stance: sword held low-ready outward, shield braced vertically along outer left forearm
 			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.94, -0.22))
@@ -443,6 +524,9 @@ func equip_weapon(weapon: WeaponData) -> bool:
 	grip.position = weapon.grip_offset_pos
 	grip.rotation_degrees = weapon.grip_offset_rot_deg
 	mount.add_child(w_inst)
+	# Enforce grounded matte dark-iron/oak PBR on shields so respawned soldiers NEVER show blown-out pure white shields!
+	if weapon.weapon_id == "wpn_kite_shield":
+		_enforce_matte_shield_materials(w_inst)
 
 	# Standard TipMarker / MuzzlePoint inside weapon mount (Rule #104)
 	var tip := Marker3D.new()
@@ -456,6 +540,34 @@ func equip_weapon(weapon: WeaponData) -> bool:
 		equipped_right = weapon
 	Events.weapon_equipped.emit(weapon.weapon_id, "left" if is_left else "right")
 	return true
+
+func _enforce_matte_shield_materials(node: Node) -> void:
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi.mesh != null:
+			for s_i: int in range(mi.mesh.get_surface_count()):
+				var smat: Material = mi.get_active_material(s_i)
+				if smat is BaseMaterial3D:
+					var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
+					var mname: String = bm.resource_name.to_lower()
+					bm.albedo_color = Color(
+						minf(bm.albedo_color.r, 0.42),
+						minf(bm.albedo_color.g, 0.40),
+						minf(bm.albedo_color.b, 0.38),
+						1.0
+					)
+					if mname.contains("wood") or mname.contains("leather"):
+						bm.albedo_color = Color(0.24, 0.17, 0.12)
+						bm.metallic = 0.08
+						bm.roughness = 0.76
+					else:
+						bm.metallic = minf(bm.metallic, 0.42)
+						bm.roughness = maxf(bm.roughness, 0.52)
+					bm.metallic_specular = 0.32
+					bm.emission_enabled = false
+					mi.set_surface_override_material(s_i, bm)
+	for c: Node in node.get_children():
+		_enforce_matte_shield_materials(c)
 
 func play_anim(anim_name: StringName, force_restart: bool = false) -> void:
 	if anim_player == null:
