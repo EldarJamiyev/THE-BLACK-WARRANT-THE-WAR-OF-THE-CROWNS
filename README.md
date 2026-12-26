@@ -137,6 +137,15 @@ Valedorn is the kingdom and High Capital where the High Throne sits; it is not a
 
 These are current records in the committed Godot data vault—not claims that every entry has a unique 3D model or a fully playable scene.
 
+## Canon archives
+
+The reader guides are generated from the committed source records. Use the original files when you need the full structured data:
+
+- [1,063 Story Cards](./black_warrant_godot/data/story_cards.json)
+- [128 character records](./black_warrant_godot/data/characters.json)
+- [120 settlements, 13 polities and 190 routes](./black_warrant_godot/data/locations.json)
+- [Complete manuscript index](./manuscript/INDEX.md)
+
 ## Start the game
 
 The active project is a native **Godot 4.8** game using the **Forward+ 3D renderer**. The story and canon vault sit alongside the game.
