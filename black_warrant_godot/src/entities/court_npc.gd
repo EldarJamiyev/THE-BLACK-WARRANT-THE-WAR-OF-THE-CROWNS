@@ -92,6 +92,8 @@ func _process(delta: float) -> void:
 		rotation.y = lerp_angle(rotation.y, target_yaw, 1.0 - exp(-delta * 3.8))
 
 func get_interact_label() -> String:
+	if character_id == "cedric_ravenshield":
+		return "Parley or 1v1 Honor Spar with %s" % display_name
 	return "Parley with %s" % display_name
 
 func _apply_courtier_garb_palette(node: Node, archetype: StringName) -> void:
@@ -154,4 +156,7 @@ func _apply_courtier_garb_palette(node: Node, archetype: StringName) -> void:
 		_apply_courtier_garb_palette(c, archetype)
 
 func on_interact(_player: Node) -> void:
+	if character_id == "cedric_ravenshield":
+		Events.cedric_choice_requested.emit()
+		return
 	Events.parley_requested.emit(character_id)

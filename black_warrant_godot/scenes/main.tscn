@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/world_3d.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/battle_3d.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/main_ui.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/keep_3d.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/duel_3d.gd" id="5"]
 
 [node name="Main" type="Node"]
 
@@ -15,6 +16,9 @@ script = ExtResource("2")
 
 [node name="Keep3D" type="Node3D" parent="."]
 script = ExtResource("4")
+
+[node name="Duel3D" type="Node3D" parent="."]
+script = ExtResource("5")
 
 [node name="MainUI" type="Control" parent="."]
 layout_mode = 3

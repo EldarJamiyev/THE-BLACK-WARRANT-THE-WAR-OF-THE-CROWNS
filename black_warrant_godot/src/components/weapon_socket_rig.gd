@@ -43,6 +43,11 @@ var _recoil_vel: Vector3 = Vector3.ZERO
 var _current_anim: StringName = &""
 var _stance_phase: float = 0.0
 var _rest_pose_cache: Dictionary = {}
+var _combat_pose_active: bool = false
+var _combat_pose_phase: int = 0
+var _combat_pose_dir: int = 0
+var _combat_pose_t: float = 0.0
+var _combat_has_shield: bool = true
 
 static func clear_template_cache() -> void:
 	for k: String in _glb_template_cache.keys():
@@ -298,15 +303,41 @@ func set_first_person_culled(culled: bool) -> void:
 		_cape_mesh_node.visible = not culled
 
 func setup_locomotion_blend_tree() -> void:
-	## Configures looping locomotion tracks directly on CharacterModel's AnimationPlayer so thigh/shin/foot bone tracks always animate!
+	## Clones AnimationLibrary per-rig and disables upper-arm/forearm/hand tracks on Walk/Run so AnimationPlayer NEVER
+	## overrides our natural arms-down stride or 4-directional Bannerlord combat poses with a 45-deg scarecrow A-pose!
 	if anim_player == null:
 		return
-	for aname: String in ["Idle", "Walk", "Run", "Idle-loop", "Walk-loop", "Run-loop"]:
-		if anim_player.has_animation(aname):
-			var a: Animation = anim_player.get_animation(aname)
-			if a != null:
+	anim_player.callback_mode_process = AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+	var lib_names: Array[StringName] = anim_player.get_animation_library_list()
+	for lib_name: StringName in lib_names:
+		var orig_lib: AnimationLibrary = anim_player.get_animation_library(lib_name)
+		if orig_lib == null:
+			continue
+		var dup_lib := AnimationLibrary.new()
+		for anim_name: StringName in orig_lib.get_animation_list():
+			var src_anim: Animation = orig_lib.get_animation(anim_name)
+			if src_anim == null:
+				continue
+			var a: Animation = src_anim.duplicate(true) as Animation
+			var astr: String = String(anim_name)
+			if astr in ["Idle", "Walk", "Run", "Idle-loop", "Walk-loop", "Run-loop"]:
 				a.loop_mode = Animation.LOOP_LINEAR
+			if astr in ["Walk", "Run", "Walk-loop", "Run-loop"]:
+				for t_i: int in range(a.get_track_count()):
+					var tp: String = str(a.track_get_path(t_i))
+					if tp.contains("upper_arm") or tp.contains("lower_arm") or tp.contains("hand.") or tp.contains("shoulder"):
+						a.track_set_enabled(t_i, false)
+			dup_lib.add_animation(anim_name, a)
+		anim_player.remove_animation_library(lib_name)
+		anim_player.add_animation_library(lib_name, dup_lib)
 	play_anim(ANIM_IDLE)
+
+func set_combat_upper_body_pose(active_combat: bool, phase: int = 0, attack_dir: int = 0, norm_t: float = 0.0, has_shield: bool = true) -> void:
+	_combat_pose_active = active_combat
+	_combat_pose_phase = phase
+	_combat_pose_dir = attack_dir
+	_combat_pose_t = clampf(norm_t, 0.0, 1.0)
+	_combat_has_shield = has_shield
 
 func update_locomotion_blend(speed_ratio: float) -> void:
 	var sr: float = clampf(speed_ratio, 0.0, 1.0)
@@ -523,7 +554,7 @@ func equip_weapon(weapon: WeaponData) -> bool:
 	mount.add_child(w_inst)
 	# Enforce grounded matte dark-iron/oak PBR on shields & weapons so Cedric's halberd & shields NEVER glow pure white!
 	if weapon.weapon_id == "wpn_kite_shield" or weapon.weapon_id == "wpn_black_banner_halberd" or weapon.weapon_id == "wpn_garamov_longsword":
-		_enforce_matte_shield_materials(w_inst)
+		apply_matte_weapon_materials(w_inst)
 
 	# Standard TipMarker / MuzzlePoint inside weapon mount (Rule #104)
 	var tip := Marker3D.new()
@@ -538,7 +569,7 @@ func equip_weapon(weapon: WeaponData) -> bool:
 	Events.weapon_equipped.emit(weapon.weapon_id, "left" if is_left else "right")
 	return true
 
-func _enforce_matte_shield_materials(node: Node) -> void:
+static func apply_matte_weapon_materials(node: Node) -> void:
 	if node is MeshInstance3D:
 		var mi: MeshInstance3D = node as MeshInstance3D
 		if mi.mesh != null:
@@ -564,7 +595,7 @@ func _enforce_matte_shield_materials(node: Node) -> void:
 					bm.emission_enabled = false
 					mi.set_surface_override_material(s_i, bm)
 	for c: Node in node.get_children():
-		_enforce_matte_shield_materials(c)
+		apply_matte_weapon_materials(c)
 
 func play_anim(anim_name: StringName, force_restart: bool = false) -> void:
 	if anim_player == null:
@@ -595,8 +626,87 @@ func trigger_hit_flash() -> void:
 		if is_instance_valid(mi):
 			mi.set_instance_shader_parameter(&"flash_amount", 1.0)
 
+func _apply_combat_upper_body_pose() -> void:
+	if skeleton == null:
+		return
+	# Phase indices mirror BannerlordCombatState.CombatPhase:
+	# 0=IDLE, 1=CHAMBER, 2=ACTIVE, 3=RECOVERY, 4=BLOCKING, 5=BASHING, 6=STAGGERED
+	# Dir indices mirror AttackDir: 0=LEFT, 1=RIGHT, 2=OVERHEAD, 3=THRUST
+	var r_up := Vector3(-0.22, -0.92, -0.26)
+	var r_lo := Vector3(-0.14, -0.78, -0.58)
+	var l_up := Vector3(0.20, -0.92, -0.24)
+	var l_lo := Vector3(0.06, -0.82, -0.54)
+	match _combat_pose_phase:
+		1: # CHAMBER — clearly telegraphed 4-directional windup!
+			match _combat_pose_dir:
+				0: # LEFT slash windup (draw sword back-right)
+					r_up = Vector3(-0.78, -0.35, 0.35)
+					r_lo = Vector3(-0.85, 0.15, 0.18)
+				1: # RIGHT slash windup (draw sword across chest-left)
+					r_up = Vector3(0.42, -0.52, -0.72)
+					r_lo = Vector3(0.68, 0.12, -0.68)
+				2: # OVERHEAD chop windup (raise sword high above helmet)
+					r_up = Vector3(-0.18, 0.88, -0.22)
+					r_lo = Vector3(-0.12, 0.85, 0.38)
+				3: # THRUST windup (pull hilt back tight at shoulder/hip)
+					r_up = Vector3(-0.34, -0.64, 0.68)
+					r_lo = Vector3(-0.12, -0.18, -0.96)
+		2: # ACTIVE — sweeping strike arc across target!
+			var s: float = clampf(_combat_pose_t, 0.0, 1.0)
+			match _combat_pose_dir:
+				0: # LEFT -> sweep right-to-left across front
+					r_up = Vector3(-0.78, -0.35, 0.35).lerp(Vector3(0.45, -0.45, -0.78), s)
+					r_lo = Vector3(-0.85, 0.15, 0.18).lerp(Vector3(0.72, -0.18, -0.64), s)
+				1: # RIGHT -> sweep left-to-right across front
+					r_up = Vector3(0.42, -0.52, -0.72).lerp(Vector3(-0.78, -0.38, -0.36), s)
+					r_lo = Vector3(0.68, 0.12, -0.68).lerp(Vector3(-0.82, -0.22, -0.48), s)
+				2: # OVERHEAD -> chop straight down!
+					r_up = Vector3(-0.18, 0.88, -0.22).lerp(Vector3(-0.14, -0.82, -0.54), s)
+					r_lo = Vector3(-0.12, 0.85, 0.38).lerp(Vector3(-0.08, -0.72, -0.68), s)
+				3: # THRUST -> lunge forward!
+					r_up = Vector3(-0.34, -0.64, 0.68).lerp(Vector3(-0.12, -0.18, -0.97), s)
+					r_lo = Vector3(-0.12, -0.18, -0.96).lerp(Vector3(-0.04, 0.02, -0.99), s)
+		3: # RECOVERY — smooth return to guard
+			r_up = Vector3(-0.26, -0.86, -0.42)
+			r_lo = Vector3(-0.16, -0.70, -0.68)
+		4: # BLOCKING — raised kite shield forward-center OR directional weapon parry!
+			if _combat_has_shield:
+				l_up = Vector3(0.18, -0.55, -0.82)
+				l_lo = Vector3(-0.42, 0.18, -0.88)
+				r_up = Vector3(-0.28, -0.84, -0.44)
+				r_lo = Vector3(-0.20, -0.55, -0.80)
+			else:
+				r_up = Vector3(0.12, 0.35, -0.92)
+				r_lo = Vector3(-0.35, 0.45, -0.82)
+		5: # BASHING — shove kite shield straight forward!
+			l_up = Vector3(0.08, -0.24, -0.96)
+			l_lo = Vector3(-0.18, 0.08, -0.98)
+		6: # STAGGERED — knocked wide open!
+			r_up = Vector3(-0.68, -0.48, 0.48)
+			r_lo = Vector3(-0.72, -0.35, 0.52)
+			l_up = Vector3(0.68, -0.48, 0.48)
+			l_lo = Vector3(0.72, -0.35, 0.52)
+	_aim_bone_direction("upper_arm.R", "lower_arm.R", r_up)
+	_aim_bone_direction("lower_arm.R", "hand.R", r_lo)
+	_aim_bone_direction("upper_arm.L", "lower_arm.L", l_up)
+	_aim_bone_direction("lower_arm.L", "hand.L", l_lo)
+	skeleton.force_update_all_bone_transforms()
+	if right_socket != null:
+		right_socket.on_skeleton_update()
+	if left_socket != null:
+		left_socket.on_skeleton_update()
+
+func _process(delta: float) -> void:
+	if _combat_pose_active:
+		_apply_combat_upper_body_pose()
+	elif stance_mode != &"none" and stance_mode != &"councilor_formal":
+		_stance_phase += delta
+		_apply_natural_stance(_stance_phase)
+
 func _physics_process(delta: float) -> void:
-	if stance_mode != &"none" and stance_mode != &"councilor_formal":
+	if _combat_pose_active:
+		_apply_combat_upper_body_pose()
+	elif stance_mode != &"none" and stance_mode != &"councilor_formal":
 		_stance_phase += delta
 		_apply_natural_stance(_stance_phase)
 

@@ -1,7 +1,11 @@
 class_name EldarController
 extends CharacterBody3D
-## EldarController — Grounded 3rd-Person CharacterBody3D Controller for Blackthorne Keep (Rules #126-#150).
-## Accel/friction curves, 0.12s coyote, 0.15s jump buffer, smooth crouch + ShapeCast3D stand check, SpringArm3D, [E] interact.
+## EldarController — Shared Bannerlord Action Controller for Keep3D, Duel3D & Battle3D (Rules #126-#150).
+## Supports [R] FPS/TPS toggle with visible First-Person gauntlets+weapon viewmodel, 4-directional mouse-vector
+## melee attacks, RMB directional shield block + 0.22s Perfect Parry, feint-cancel, [E] Shield Bash & Keep interaction.
+
+signal combat_swing_tick(blade_base: Vector3, blade_tip: Vector3, attack_dir: int, damage: float)
+signal combat_bash_triggered(origin: Vector3, forward_dir: Vector3)
 
 const MOVE_SPEED: float = 4.8
 const SPRINT_SPEED: float = 7.4
@@ -20,11 +24,14 @@ var yaw_pivot: Node3D
 var pitch_pivot: Node3D
 var spring_arm: SpringArm3D
 var camera: Camera3D
+var fps_viewmodel: FpsViewmodelRig
 var col_shape: CollisionShape3D
 var stand_check: ShapeCast3D
 var inventory: InventoryResource
+var combat_state: BannerlordCombatState = BannerlordCombatState.new()
 
 var active_control: bool = false
+var combat_enabled: bool = false
 var is_crouching: bool = false
 var first_person_mode: bool = false
 var _coyote_timer: float = 0.0
@@ -35,6 +42,9 @@ var _yaw: float = 0.0
 var _pitch: float = -0.22
 var _current_interactable: Node = null
 var _armory_preview_timer: float = 0.0
+var _lmb_held: bool = false
+var _rmb_held: bool = false
+var _hit_shake: float = 0.0
 
 func _ready() -> void:
 	collision_layer = (1 << 1) # Layer 2: Player
@@ -100,8 +110,43 @@ func _ready() -> void:
 	camera.far = 260.0
 	spring_arm.add_child(camera)
 
-	# Build real AnimationTree BlendSpace1D (Idle-loop <-> Walk-loop <-> Run-loop) on Eldar's rig
+	# Authentic First-Person Viewmodel attached to Camera3D (visible in [R] FPS mode, never an empty camera!)
+	fps_viewmodel = FpsViewmodelRig.new()
+	fps_viewmodel.name = "FpsViewmodelRig"
+	camera.add_child(fps_viewmodel)
+	fps_viewmodel.sync_equipped_weapons(CampaignState.equipped_right_weapon, CampaignState.equipped_left_weapon, combat_enabled)
+
+	# Build per-rig cloned locomotion tracks (upper arms unlocked so Walk NEVER forces 45-deg scarecrow arms!)
 	rig.setup_locomotion_blend_tree()
+	combat_state.reset(160.0, not CampaignState.equipped_left_weapon.is_empty())
+
+func set_combat_mode(enabled: bool, max_hp_val: float = 160.0) -> void:
+	combat_enabled = enabled
+	_lmb_held = false
+	_rmb_held = false
+	var has_sh: bool = not CampaignState.equipped_left_weapon.is_empty()
+	combat_state.reset(max_hp_val, has_sh)
+	if rig != null:
+		rig.set_keep_sheathed(not enabled)
+		rig.set_combat_upper_body_pose(enabled, int(combat_state.phase), int(combat_state.selected_dir), 0.0, has_sh)
+		if not enabled:
+			rig.set_stance_mode(&"keep_relaxed")
+	if fps_viewmodel != null:
+		fps_viewmodel.sync_equipped_weapons(CampaignState.equipped_right_weapon, CampaignState.equipped_left_weapon, enabled)
+
+func set_first_person_mode(fps_on: bool) -> void:
+	first_person_mode = fps_on
+	if spring_arm != null:
+		spring_arm.spring_length = 0.0 if first_person_mode else (3.65 if combat_enabled else 4.2)
+	if rig != null:
+		rig.set_first_person_culled(first_person_mode)
+	if fps_viewmodel != null:
+		fps_viewmodel.visible = first_person_mode
+		var show_w: bool = combat_enabled or _armory_preview_timer > 0.0
+		fps_viewmodel.sync_equipped_weapons(CampaignState.equipped_right_weapon, CampaignState.equipped_left_weapon, show_w)
+
+func add_camera_shake(amount: float) -> void:
+	_hit_shake = maxf(_hit_shake, amount * GameSettings.camera_shake_scale)
 
 var _mouse_captured_in_keep: bool = false
 
@@ -121,8 +166,10 @@ func equip_weapon_id(wid: String) -> void:
 		CampaignState.equipped_left_weapon = wid
 	else:
 		CampaignState.equipped_right_weapon = wid
-	if rig.is_keep_sheathed:
+	if rig.is_keep_sheathed and not combat_enabled:
 		rig.set_keep_sheathed(true)
+	if fps_viewmodel != null:
+		fps_viewmodel.sync_equipped_weapons(CampaignState.equipped_right_weapon, CampaignState.equipped_left_weapon, combat_enabled or _armory_preview_timer > 0.0)
 
 func cycle_armory_weapon() -> String:
 	if inventory == null or inventory.slots.is_empty():
@@ -159,16 +206,36 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif active_control:
 			set_keep_mouse_captured(true)
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
-		first_person_mode = not first_person_mode
-		spring_arm.spring_length = 0.0 if first_person_mode else 4.2
-		if rig != null:
-			rig.set_first_person_culled(first_person_mode)
-		CampaignState.add_chronicle("Camera View: First-Person (FPS) inside Blackthorne Keep." if first_person_mode else "Camera View: Third-Person (TPS) inside Blackthorne Keep.")
-	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not _mouse_captured_in_keep and not GameSettings._is_automated_cli():
-		set_keep_mouse_captured(true)
-	if event is InputEventMouseMotion and (_mouse_captured_in_keep or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)):
-		_yaw -= event.relative.x * 0.0045 * GameSettings.camera_sensitivity
-		_pitch = clampf(_pitch - event.relative.y * 0.0035 * GameSettings.camera_sensitivity, -0.85, 0.45)
+		set_first_person_mode(not first_person_mode)
+		CampaignState.add_chronicle("Camera View: First-Person (FPS) Viewmodel Active." if first_person_mode else "Camera View: Third-Person (TPS) Action Camera.")
+	elif event is InputEventMouseButton:
+		var mb: InputEventMouseButton = event as InputEventMouseButton
+		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and not _mouse_captured_in_keep and not GameSettings._is_automated_cli():
+			set_keep_mouse_captured(true)
+			if not combat_enabled:
+				return
+		if combat_enabled:
+			if mb.button_index == MOUSE_BUTTON_LEFT:
+				_lmb_held = mb.pressed
+				if mb.pressed:
+					if combat_state.begin_chamber(combat_state.selected_dir):
+						AudioManager.play_sfx("sword-draw")
+				else:
+					combat_state.release_swing()
+			elif mb.button_index == MOUSE_BUTTON_RIGHT:
+				_rmb_held = mb.pressed
+				if mb.pressed:
+					combat_state.begin_block(combat_state.selected_dir)
+				else:
+					combat_state.end_block()
+	elif event is InputEventMouseMotion and (_mouse_captured_in_keep or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)):
+		var mm: InputEventMouseMotion = event as InputEventMouseMotion
+		_yaw -= mm.relative.x * 0.0045 * GameSettings.camera_sensitivity
+		_pitch = clampf(_pitch - mm.relative.y * 0.0035 * GameSettings.camera_sensitivity, -0.85, 0.45)
+		if combat_enabled and (combat_state.phase == BannerlordCombatState.CombatPhase.IDLE or combat_state.phase == BannerlordCombatState.CombatPhase.BLOCKING):
+			combat_state.selected_dir = BannerlordCombatState.select_direction_from_mouse(mm.relative, combat_state.selected_dir)
+			if combat_state.phase == BannerlordCombatState.CombatPhase.BLOCKING:
+				combat_state.block_dir = combat_state.selected_dir
 	elif event.is_action_pressed(&"crouch"):
 		if GameSettings.toggle_crouch:
 			_try_set_crouch(not is_crouching)
@@ -177,11 +244,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_released(&"crouch") and not GameSettings.toggle_crouch:
 		_try_set_crouch(false)
 	elif event.is_action_pressed(&"inspect_weapon"):
-		if rig != null:
+		if combat_enabled:
+			if combat_state.trigger_shield_bash():
+				AudioManager.play_sfx("sword-draw")
+				combat_bash_triggered.emit(global_position + Vector3(0.0, 1.15, 0.0), -Basis(Vector3.UP, _yaw).z)
+		elif rig != null:
 			rig.play_anim(WeaponSocketRig.ANIM_ATTACK, true)
 			AudioManager.play_sfx("sword-draw")
 	elif event.is_action_pressed(&"interact"):
-		if _current_interactable != null and is_instance_valid(_current_interactable):
+		if combat_enabled:
+			if combat_state.trigger_shield_bash():
+				AudioManager.play_sfx("sword-draw")
+				combat_bash_triggered.emit(global_position + Vector3(0.0, 1.15, 0.0), -Basis(Vector3.UP, _yaw).z)
+		elif _current_interactable != null and is_instance_valid(_current_interactable):
 			if _current_interactable.has_method("on_interact"):
 				_current_interactable.call("on_interact", self)
 
@@ -193,7 +268,9 @@ func _try_set_crouch(want: bool) -> void:
 func _physics_process(delta: float) -> void:
 	if not active_control:
 		return
-	# Apply camera pivot transforms smoothly
+	# Apply camera pivot transforms smoothly (with subtle combat impact shake)
+	_hit_shake = maxf(0.0, _hit_shake - delta * 3.8)
+	var shake_off := Vector3(randf_range(-1.0, 1.0), randf_range(-0.8, 0.8), 0.0) * _hit_shake * 0.08
 	yaw_pivot.rotation.y = _yaw
 	pitch_pivot.rotation.x = _pitch
 	var target_eye_y: float = (1.12 if is_crouching else 1.62) - _cam_dip
@@ -220,37 +297,66 @@ func _physics_process(delta: float) -> void:
 		_jump_buffer = 0.0
 		_coyote_timer = 0.0
 
-	# Smooth camera clearance & zero-clipping guard (culls entire body to SHADOWS_ONLY whenever arm < 0.92m or FPS mode active!)
+	# Smooth camera clearance & zero-clipping guard (culls body & shows FPS viewmodel whenever arm < 0.92m or FPS mode active!)
 	var hit_len: float = 0.0 if first_person_mode else spring_arm.get_hit_length()
-	var shoulder_shift: float = 0.0 if first_person_mode else lerpf(0.32, 0.0, clampf((hit_len - 0.65) / 0.70, 0.0, 1.0))
-	pitch_pivot.position.x = lerpf(pitch_pivot.position.x, shoulder_shift, 1.0 - exp(-12.0 * delta))
+	var shoulder_shift: float = 0.0 if first_person_mode else (0.42 if combat_enabled else lerpf(0.32, 0.0, clampf((hit_len - 0.65) / 0.70, 0.0, 1.0)))
+	pitch_pivot.position.x = lerpf(pitch_pivot.position.x, shoulder_shift, 1.0 - exp(-12.0 * delta)) + shake_off.x
+	pitch_pivot.position.y = shake_off.y
+	var show_fps: bool = first_person_mode or hit_len < 0.92
 	if rig != null:
-		rig.set_first_person_culled(first_person_mode or hit_len < 0.92)
+		rig.set_first_person_culled(show_fps)
+	if fps_viewmodel != null:
+		fps_viewmodel.visible = show_fps
 
-	# Directional input relative to YawPivot
+	# Directional input relative to YawPivot (full 8-way locomotion)
 	var inp: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	var wish_dir: Vector3 = (Basis(Vector3.UP, _yaw) * Vector3(inp.x, 0.0, inp.y)).normalized()
-	var sprinting: bool = Input.is_action_pressed(&"sprint") and not is_crouching and wish_dir.length() > 0.1
-	var max_spd: float = CROUCH_SPEED if is_crouching else (SPRINT_SPEED if sprinting else MOVE_SPEED)
+	var sprinting: bool = Input.is_action_pressed(&"sprint") and not is_crouching and wish_dir.length() > 0.1 and (not combat_enabled or combat_state.phase == BannerlordCombatState.CombatPhase.IDLE)
+	var block_slow: float = 0.68 if (combat_enabled and combat_state.phase == BannerlordCombatState.CombatPhase.BLOCKING) else 1.0
+	var max_spd: float = (CROUCH_SPEED if is_crouching else (SPRINT_SPEED if sprinting else MOVE_SPEED)) * block_slow
 
 	var horiz := Vector3(velocity.x, 0.0, velocity.z)
 	if wish_dir.length() > 0.01:
 		var accel: float = GROUND_ACCEL if is_on_floor() else (GROUND_ACCEL * AIR_ACCEL_MULT)
 		horiz = horiz.move_toward(wish_dir * max_spd, accel * delta)
-		var target_b: Basis = Basis.looking_at(wish_dir, Vector3.UP)
-		rig.basis = rig.basis.slerp(target_b, 1.0 - exp(-12.0 * delta))
+		if not combat_enabled:
+			var target_b: Basis = Basis.looking_at(wish_dir, Vector3.UP)
+			rig.basis = rig.basis.slerp(target_b, 1.0 - exp(-12.0 * delta))
 	else:
 		if is_on_floor():
 			horiz = horiz.move_toward(Vector3.ZERO, GROUND_FRICTION * delta)
 
-	# Drive real AnimationTree locomotion blendspace + natural arms-down posture (zero frozen A-pose glide!)
-	if _armory_preview_timer > 0.0:
-		_armory_preview_timer = maxf(0.0, _armory_preview_timer - delta)
-		if is_zero_approx(_armory_preview_timer) and rig != null:
-			rig.set_keep_sheathed(true)
+	# In combat mode, Eldar (+Z character forward) always faces straight toward his camera aim (-Z) cleanly!
+	if combat_enabled and rig != null:
+		var aim_fwd: Vector3 = -Basis(Vector3.UP, _yaw).z
+		rig.basis = rig.basis.slerp(Basis.looking_at(-aim_fwd, Vector3.UP), 1.0 - exp(-16.0 * delta))
+
+	# Step Bannerlord 4-directional combat state & emit active swept weapon-blade segment checks
+	if combat_enabled:
+		if _rmb_held and combat_state.phase == BannerlordCombatState.CombatPhase.IDLE:
+			combat_state.begin_block(combat_state.selected_dir)
+		combat_state.step(delta)
+		if rig != null:
+			rig.set_combat_upper_body_pose(true, int(combat_state.phase), int(combat_state.active_dir if combat_state.phase == BannerlordCombatState.CombatPhase.CHAMBER or combat_state.phase == BannerlordCombatState.CombatPhase.ACTIVE else combat_state.selected_dir), combat_state.get_active_swing_progress(), combat_state.has_shield and combat_state.shield_hp > 0.0)
+		if combat_state.phase == BannerlordCombatState.CombatPhase.ACTIVE and not combat_state.hit_registered_this_swing:
+			var wd: WeaponData = rig.equipped_right if (rig != null and rig.equipped_right != null) else WeaponData.make_preset("wpn_garamov_longsword")
+			var aim_f: Vector3 = -Basis(Vector3.UP, _yaw).z
+			var blade_base: Vector3 = global_position + Vector3(0.0, 1.25, 0.0) + aim_f * 0.35
+			var blade_tip: Vector3 = blade_base + aim_f * maxf(1.65, wd.reach_meters)
+			var dmg: float = combat_state.compute_strike_damage(wd.base_damage, horiz.length(), combat_state.active_dir)
+			combat_swing_tick.emit(blade_base, blade_tip, int(combat_state.active_dir), dmg)
+	else:
+		if _armory_preview_timer > 0.0:
+			_armory_preview_timer = maxf(0.0, _armory_preview_timer - delta)
+			if is_zero_approx(_armory_preview_timer) and rig != null:
+				rig.set_keep_sheathed(true)
+
+	# Drive real locomotion + arms-down posture & FPS viewmodel!
 	var speed_ratio: float = clampf(horiz.length() / SPRINT_SPEED, 0.0, 1.0)
 	rig.update_locomotion_blend(speed_ratio)
 	rig.set_cape_motion(speed_ratio)
+	if fps_viewmodel != null and fps_viewmodel.visible:
+		fps_viewmodel.update_viewmodel(delta, speed_ratio, combat_state if combat_enabled else null, combat_enabled or _armory_preview_timer > 0.0)
 
 	velocity.x = horiz.x
 	velocity.z = horiz.z
@@ -260,7 +366,8 @@ func _physics_process(delta: float) -> void:
 	var target_fov: float = BASE_FOV + (6.0 if sprinting else 0.0)
 	camera.fov = lerpf(camera.fov, target_fov, 1.0 - exp(-8.0 * delta))
 
-	_update_interaction_ray()
+	if not combat_enabled:
+		_update_interaction_ray()
 
 func _update_interaction_ray() -> void:
 	# Strict camera-forward cone + Layer-1 LOS interactable selector (NEVER targets Eldar or NPCs behind camera!)

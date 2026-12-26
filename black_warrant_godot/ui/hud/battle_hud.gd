@@ -260,10 +260,10 @@ func _build_bottom_orders() -> void:
 		_order_buttons[oid] = b
 
 	for spec: Array in [
-		["[R] Rally", "rally", "tac_rally"],
+		["[Q] Rally", "rally", "tac_rally"],
 		["[T] Brace", "brace", "tac_brace"],
 		["[G] Fire", "fire_volley", "tac_fire"],
-		["[V] Lead", "hero_mode", "tac_lead"]
+		["[Tab] Cam", "hero_mode", "tac_lead"]
 	]:
 		var ab := Button.new()
 		ab.text = str(spec[0])

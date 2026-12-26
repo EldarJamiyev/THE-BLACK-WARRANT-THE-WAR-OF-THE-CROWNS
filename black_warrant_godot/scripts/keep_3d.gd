@@ -166,7 +166,17 @@ func _build_great_hall() -> void:
 	# Centerpiece Carved Oak War Table with 3D Miniature Garamov Topographic Relief & Candlesticks
 	_build_sculpted_war_table(oak_mat, brass_mat, crimson_mat, stone_mat)
 
-	# Sovereign High-Backed Carved Oak & Brass Chair at the head of the War Table
+	# Sovereign High-Backed Carved Oak & Brass Chair at the head of the War Table + solid Layer-1 collider (zero spawn/walk clip!)
+	var chair_body := StaticBody3D.new()
+	chair_body.name = "ThroneChairSolidBody"
+	chair_body.collision_layer = 1
+	chair_body.position = Vector3(0.0, 1.15, -4.45)
+	var chair_col := CollisionShape3D.new()
+	var chair_box := BoxShape3D.new()
+	chair_box.size = Vector3(1.15, 2.30, 1.10)
+	chair_col.shape = chair_box
+	chair_body.add_child(chair_col)
+	add_child(chair_body)
 	_add_decor_box(Vector3(0.0, 0.52, -4.45), Vector3(0.95, 0.14, 0.85), oak_mat)
 	_add_decor_box(Vector3(0.0, 1.38, -4.82), Vector3(0.96, 1.75, 0.14), oak_mat)
 	_add_decor_box(Vector3(0.0, 1.42, -4.74), Vector3(0.76, 1.45, 0.06), crimson_mat)
@@ -489,20 +499,20 @@ func _build_roaring_hearth(stone_mat: Material, pillar_mat: Material, brass_mat:
 	add_child(_hearth_light)
 
 func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat: Material) -> void:
-	# Solid collider matching Blender-sculpted Oak & Iron Armory Rack (encloses rack & mounted weapons so Eldar/SpringArm NEVER clip!)
+	# Solid collider matching Blender-sculpted Oak & Iron Armory Rack + outer camera clearance margin (zero rail/shield clipping!)
 	var ar_body := StaticBody3D.new()
 	ar_body.name = "ArmoryRackSolidBody"
 	ar_body.collision_layer = 1
-	ar_body.position = Vector3(6.15, 1.05, 0.0)
+	ar_body.position = Vector3(6.25, 1.10, 0.0)
 	var ar_col := CollisionShape3D.new()
 	var ar_box := BoxShape3D.new()
-	ar_box.size = Vector3(1.18, 2.2, 3.45)
+	ar_box.size = Vector3(1.58, 2.40, 3.68)
 	ar_col.shape = ar_box
 	ar_body.add_child(ar_col)
 	add_child(ar_body)
 	_add_contact_shadow(Vector3(6.2, 0.008, 0.0), Vector2(1.25, 3.45), 0.52)
 
-	# Mount actual 3D Blackthorne weapons visibly on the Armory Rack!
+	# Mount actual 3D Blackthorne weapons visibly on the Armory Rack (with matte dark-iron/oak PBR on shield — never glowing white!)
 	var rack_weapons: Array = [
 		["res://assets/models/weapons/wpn_garamov_longsword.glb", Vector3(6.1, 1.05, -0.72), Vector3(0.0, 90.0, 12.0)],
 		["res://assets/models/weapons/wpn_black_banner_halberd.glb", Vector3(6.1, 0.95, 0.0), Vector3(0.0, 90.0, 8.0)],
@@ -514,6 +524,7 @@ func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat
 		if w_inst != null:
 			w_inst.position = a[1] as Vector3
 			w_inst.rotation_degrees = a[2] as Vector3
+			WeaponSocketRig.apply_matte_weapon_materials(w_inst)
 			_set_shadows_recursive(w_inst, false)
 			add_child(w_inst)
 
@@ -1021,7 +1032,7 @@ func _build_hall_dust_motes() -> void:
 func _spawn_eldar_and_court() -> void:
 	eldar = EldarController.new()
 	eldar.name = "EldarGaramov3D"
-	eldar.position = Vector3(0.0, 0.028, 4.4)
+	eldar.position = Vector3(0.0, 0.028, 6.2)
 	add_child(eldar)
 	eldar.rig.rotation_degrees.y = 180.0
 
@@ -1058,12 +1069,19 @@ func enter_keep() -> void:
 	visible = true
 	_set_keep_particles_emitting(true)
 	_set_keep_collision_enabled(true)
-	eldar.position = Vector3(0.0, 0.028, 4.4)
+	eldar.position = Vector3(0.0, 0.028, 6.2)
 	eldar.rig.rotation_degrees.y = 180.0
 	eldar.active_control = true
 	eldar.set_keep_mouse_captured(true)
 	eldar.camera.make_current()
 	AudioManager.play_mood("court")
+
+func does_eldar_intersect_throne_chair() -> bool:
+	if eldar == null or not is_instance_valid(eldar):
+		return false
+	var chair_pos := Vector3(0.0, 0.0, -4.45)
+	var d_xz: float = Vector2(eldar.position.x - chair_pos.x, eldar.position.z - chair_pos.z).length()
+	return d_xz < 1.15
 
 func exit_keep() -> void:
 	active = false

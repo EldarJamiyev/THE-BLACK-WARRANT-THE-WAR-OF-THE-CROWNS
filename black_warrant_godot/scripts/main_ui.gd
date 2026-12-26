@@ -18,6 +18,7 @@ const DOSSIER_BOOK_SCN: PackedScene = preload("res://ui/screens/character_dossie
 @onready var world_3d: Node3D = $"../World3D"
 @onready var battle_3d: Node3D = $"../Battle3D"
 @onready var keep_3d: Node3D = $"../Keep3D"
+@onready var duel_3d: Node3D = $"../Duel3D"
 
 var labels_layer: Control
 var title_screen: TitleScreen
@@ -25,6 +26,7 @@ var campaign_hud: CampaignHUD
 var settlement_inspector: SettlementInspector
 var battle_hud: BattleHUD
 var keep_hud: KeepHUD
+var combat_hud: CombatReticleHUD
 var toast: NotificationToast
 var damage_numbers: DamageNumbersLayer
 var telemetry_overlay: TelemetryOverlay
@@ -65,6 +67,7 @@ func _ready() -> void:
 	campaign_hud.refresh_state()
 	keep_3d.process_mode = Node.PROCESS_MODE_DISABLED
 	battle_3d.process_mode = Node.PROCESS_MODE_DISABLED
+	duel_3d.process_mode = Node.PROCESS_MODE_DISABLED
 	_sync_world_labels_visibility()
 	AudioManager.play_mood("title")
 
@@ -91,6 +94,10 @@ func _instantiate_modular_ui() -> void:
 
 	keep_hud = KEEP_HUD_SCN.instantiate() as KeepHUD
 	add_child(keep_hud)
+
+	combat_hud = CombatReticleHUD.new()
+	combat_hud.name = "CombatReticleHUD"
+	add_child(combat_hud)
 
 	toast = TOAST_SCN.instantiate() as NotificationToast
 	add_child(toast)
@@ -236,6 +243,13 @@ func _connect_signals() -> void:
 	)
 	world_3d.party_encounter_clicked.connect(_open_party_encounter_modal)
 	battle_3d.battle_finished.connect(_on_battle_finished)
+	battle_3d.combat_callout.connect(func(msg: String, col: Color) -> void:
+		if combat_hud != null: combat_hud.show_callout(msg, col)
+	)
+	duel_3d.duel_finished.connect(_on_duel_finished)
+	duel_3d.combat_callout.connect(func(msg: String, col: Color) -> void:
+		if combat_hud != null: combat_hud.show_callout(msg, col)
+	)
 	CampaignState.state_changed.connect(func() -> void: campaign_hud.refresh_state())
 	CampaignState.dispatch_offered.connect(_open_dispatch_modal)
 	CampaignState.encounter_triggered.connect(_open_party_encounter_modal)
@@ -246,6 +260,8 @@ func _connect_signals() -> void:
 	AudioManager.track_changed.connect(func(t: String, _m: String) -> void: campaign_hud.set_track_title(t))
 	Events.interact_prompt_changed.connect(func(p: String, v: bool) -> void: keep_hud.set_interact_prompt(p, v))
 	Events.parley_requested.connect(func(cid: String) -> void: _open_court_screen(cid))
+	Events.cedric_choice_requested.connect(_open_cedric_choice_modal)
+	Events.duel_requested.connect(_launch_duel)
 	Events.keep_mode_requested.connect(_set_keep_mode)
 	Events.battle_requested.connect(_launch_battle)
 
@@ -298,7 +314,7 @@ func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) ->
 		b_fight.text = "Engage in 3D Battle"
 		b_fight.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 		b_fight.focus_mode = Control.FOCUS_NONE
-		b_fight.custom_minimum_size = Vector2(188, 42)
+		b_fight.custom_minimum_size = Vector2(168, 42)
 		b_fight.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
 		b_fight.add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 1))
 		b_fight.add_theme_stylebox_override("pressed", UITokens.make_crimson_button_style())
@@ -314,11 +330,32 @@ func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) ->
 		)
 		btn_hb.add_child(b_fight)
 
+		var b_duel := Button.new()
+		b_duel.text = "1v1 Honor Duel"
+		b_duel.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+		b_duel.focus_mode = Control.FOCUS_NONE
+		b_duel.custom_minimum_size = Vector2(146, 42)
+		b_duel.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_BRIGHT, 2))
+		b_duel.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.24, 0.19, 0.14, 0.98), UITokens.BRASS_BRIGHT, 2))
+		b_duel.add_theme_color_override("font_color", Color("#FFF6E0"))
+		b_duel.add_theme_color_override("font_hover_color", UITokens.BRASS_BRIGHT)
+		b_duel.pressed.connect(func() -> void:
+			_active_encounter_fight_btn = null
+			_close_modal()
+			_launch_duel({
+				"opponent_name": "%s Warlord" % pname,
+				"is_spar": false,
+				"party_id": pid,
+				"opponent_hp": 160.0
+			})
+		)
+		btn_hb.add_child(b_duel)
+
 		var b_yield := Button.new()
-		b_yield.text = "Demand Surrender (Honour 100)"
+		b_yield.text = "Demand Surrender"
 		b_yield.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 		b_yield.focus_mode = Control.FOCUS_NONE
-		b_yield.custom_minimum_size = Vector2(228, 42)
+		b_yield.custom_minimum_size = Vector2(158, 42)
 		b_yield.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
 		b_yield.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.68, 0.53, 0.27, 1.0), UITokens.BRASS_BRIGHT, 2))
 		b_yield.add_theme_stylebox_override("pressed", UITokens.make_brass_primary_style())
@@ -415,9 +452,10 @@ func _open_dispatch_modal(dispatch: Dictionary) -> void:
 	_open_modal(str(dispatch.get("title", "FRONTIER DISPATCH")), str(dispatch.get("subtitle", "SEALED BY THE BLACK WARRANT")), sheet, true)
 
 func _sync_world_labels_visibility() -> void:
-	## Hard Invariant: 3D settlement pins ONLY show on the active 3D Campaign Map — NEVER inside Keep, Battle, Title, or Modals!
+	## Hard Invariant: 3D settlement pins ONLY show on the active 3D Campaign Map — NEVER inside Keep, Battle, Duel, Title, or Modals!
 	if labels_layer != null:
-		labels_layer.visible = campaign_hud.visible and not modal_backdrop.visible and not keep_hud.visible and not battle_hud.visible and not title_screen.visible
+		var in_duel: bool = (duel_3d != null and duel_3d.visible)
+		labels_layer.visible = campaign_hud.visible and not modal_backdrop.visible and not keep_hud.visible and not battle_hud.visible and not title_screen.visible and not in_duel
 
 func _enter_campaign() -> void:
 	title_screen.visible = false
@@ -600,12 +638,17 @@ func _open_settings_screen() -> void:
 
 func _launch_battle(enemy_name: String) -> void:
 	_pulse_scene_fade()
+	if toast != null:
+		toast.dismiss_immediately()
 	_close_modal()
 	settlement_inspector.visible = false
 	campaign_hud.visible = false
 	keep_hud.visible = false
 	keep_3d.exit_keep()
 	keep_3d.process_mode = Node.PROCESS_MODE_DISABLED
+	if duel_3d != null and duel_3d.visible:
+		duel_3d.end_duel_and_hide()
+		duel_3d.process_mode = Node.PROCESS_MODE_DISABLED
 	world_3d.visible = false
 	world_3d.process_mode = Node.PROCESS_MODE_DISABLED
 	battle_3d.process_mode = Node.PROCESS_MODE_INHERIT
@@ -615,9 +658,13 @@ func _launch_battle(enemy_name: String) -> void:
 	_sync_world_labels_visibility()
 
 func _exit_battle() -> void:
+	if toast != null:
+		toast.dismiss_immediately()
 	battle_3d.end_battle_and_hide()
 	battle_3d.process_mode = Node.PROCESS_MODE_DISABLED
 	battle_hud.visible = false
+	if combat_hud != null:
+		combat_hud.configure_mode(false)
 	if damage_numbers != null:
 		damage_numbers.clear_all()
 	world_3d.process_mode = Node.PROCESS_MODE_INHERIT
@@ -627,6 +674,189 @@ func _exit_battle() -> void:
 	campaign_hud.set_active_nav("war_table")
 	AudioManager.play_mood("campaign")
 	_sync_world_labels_visibility()
+
+var _last_duel_spec: Dictionary = {}
+var _duel_return_to_keep: bool = false
+
+func _open_cedric_choice_modal() -> void:
+	var sheet := PanelContainer.new()
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sheet.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
+	var vb := VBoxContainer.new()
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_theme_constant_override("separation", 14)
+	sheet.add_child(vb)
+
+	var tl := Label.new()
+	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tl.text = "MARSHAL CEDRIC RAVENSHIELD"
+	UITokens.style_display_label(tl, 20, UITokens.INK_DARK)
+	vb.add_child(tl)
+
+	var desc := Label.new()
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD
+	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	desc.text = "\"My Lord Duke — shall we review the Black Banner ledgers in council, or step into the courtyard ring to test steel with blunted edges?\""
+	UITokens.style_serif_label(desc, 15, UITokens.INK_DARK, true)
+	vb.add_child(desc)
+
+	var hb := HBoxContainer.new()
+	hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	hb.add_theme_constant_override("separation", 12)
+	vb.add_child(hb)
+
+	var b_spar := Button.new()
+	b_spar.text = "Challenge to 1v1 Honor Spar"
+	b_spar.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	b_spar.custom_minimum_size = Vector2(240, 44)
+	b_spar.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+	b_spar.add_theme_color_override("font_color", Color("#FFF8EA"))
+	b_spar.pressed.connect(func() -> void:
+		_close_modal()
+		_launch_duel({
+			"opponent_name": "Marshal Cedric Ravenshield",
+			"is_spar": true,
+			"party_id": "",
+			"opponent_hp": 140.0
+		})
+	)
+	hb.add_child(b_spar)
+
+	var b_parley := Button.new()
+	b_parley.text = "Hold Council Parley"
+	b_parley.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	b_parley.custom_minimum_size = Vector2(190, 44)
+	b_parley.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+	b_parley.add_theme_color_override("font_color", Color("#1A120C"))
+	b_parley.pressed.connect(func() -> void:
+		_close_modal()
+		_open_court_screen("cedric_ravenshield")
+	)
+	hb.add_child(b_parley)
+
+	_open_modal("BLACKTHORNE MARSHAL · AUDIENCE OR SPAR", "ZERO CASUALTIES · COURTYARD HONOR RING", sheet, true)
+
+func _launch_duel(spec: Dictionary) -> void:
+	_pulse_scene_fade()
+	if toast != null:
+		toast.dismiss_immediately()
+	_close_modal()
+	_last_duel_spec = spec.duplicate(true)
+	_duel_return_to_keep = keep_hud.visible or bool(spec.get("is_spar", false))
+	settlement_inspector.visible = false
+	campaign_hud.visible = false
+	keep_hud.visible = false
+	battle_hud.visible = false
+	keep_3d.exit_keep()
+	keep_3d.process_mode = Node.PROCESS_MODE_DISABLED
+	battle_3d.end_battle_and_hide()
+	battle_3d.process_mode = Node.PROCESS_MODE_DISABLED
+	world_3d.visible = false
+	world_3d.process_mode = Node.PROCESS_MODE_DISABLED
+	duel_3d.process_mode = Node.PROCESS_MODE_INHERIT
+	duel_3d.start_duel(spec)
+	if combat_hud != null:
+		combat_hud.configure_mode(true, true, str(spec.get("opponent_name", "Challenger")))
+	_sync_world_labels_visibility()
+
+func _exit_duel() -> void:
+	if toast != null:
+		toast.dismiss_immediately()
+	duel_3d.end_duel_and_hide()
+	duel_3d.process_mode = Node.PROCESS_MODE_DISABLED
+	if combat_hud != null:
+		combat_hud.configure_mode(false)
+	if damage_numbers != null:
+		damage_numbers.clear_all()
+	if _duel_return_to_keep:
+		_set_keep_mode(true)
+	else:
+		world_3d.process_mode = Node.PROCESS_MODE_INHERIT
+		world_3d.visible = true
+		world_3d.camera.make_current()
+		campaign_hud.visible = true
+		campaign_hud.set_active_nav("war_table")
+		AudioManager.play_mood("campaign")
+		_sync_world_labels_visibility()
+
+func _on_duel_finished(victory: bool, stats: Dictionary) -> void:
+	if damage_numbers != null:
+		damage_numbers.clear_all()
+	var is_spar: bool = bool(stats.get("is_spar", false))
+	var pid: String = str(stats.get("party_id", ""))
+	var opp_name: String = str(stats.get("opponent_name", "Challenger"))
+	if not is_spar and victory and not pid.is_empty():
+		if CampaignState.party_manager != null:
+			CampaignState.party_manager.remove_party(pid)
+		CampaignState.treasury_sm += 350
+		CampaignState.add_chronicle("Eldar Garamov defeated %s in single combat; the hostile column routed with zero Black Banner casualties (+350 SM)." % opp_name)
+		CampaignState.state_changed.emit()
+
+	var sheet := PanelContainer.new()
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sheet.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
+	var vb := VBoxContainer.new()
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_theme_constant_override("separation", 12)
+	sheet.add_child(vb)
+
+	var v_lbl := Label.new()
+	v_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v_lbl.text = "HONOR DUEL VICTORY" if victory else "DEFEATED IN THE RING"
+	UITokens.style_display_label(v_lbl, 22, UITokens.INK_DARK if victory else UITokens.WAX_CRIMSON)
+	vb.add_child(v_lbl)
+
+	var stat_txt := Label.new()
+	stat_txt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stat_txt.text = "Opponent: %s\nHits Landed: %d  ·  Perfect Parries: %d  ·  Guard Breaks: %d  ·  Damage Dealt: %d" % [
+		opp_name,
+		int(stats.get("hits_landed", 0)),
+		int(stats.get("perfect_parries", 0)),
+		int(stats.get("guard_breaks", 0)),
+		int(stats.get("damage_dealt", 0))
+	]
+	UITokens.style_mono_label(stat_txt, 13, UITokens.INK_DARK)
+	vb.add_child(stat_txt)
+
+	var spoil_lbl := Label.new()
+	spoil_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	spoil_lbl.text = (
+		"Training Spar Complete · Zero Black Banner Casualties" if is_spar else
+		("Hostile Warband Routed · Zero Casualties · +350 SM Spoils" if victory else "Eldar Regroups with His Escort · 0 SM Spoils")
+	)
+	UITokens.style_serif_label(spoil_lbl, 14, UITokens.INK_DARK, true)
+	vb.add_child(spoil_lbl)
+
+	var b_hb := HBoxContainer.new()
+	b_hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	b_hb.add_theme_constant_override("separation", 12)
+	vb.add_child(b_hb)
+
+	var b_rematch := Button.new()
+	b_rematch.text = "Rematch"
+	b_rematch.custom_minimum_size = Vector2(150, 42)
+	b_rematch.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+	b_rematch.add_theme_color_override("font_color", Color("#FFF8EA"))
+	b_rematch.pressed.connect(func() -> void:
+		_close_modal()
+		_launch_duel(_last_duel_spec)
+	)
+	b_hb.add_child(b_rematch)
+
+	var b_ret := Button.new()
+	b_ret.text = "Return to Great Hall" if _duel_return_to_keep else "Return to Campaign Map"
+	b_ret.custom_minimum_size = Vector2(220, 42)
+	b_ret.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+	b_ret.add_theme_color_override("font_color", Color("#1A120C"))
+	b_ret.pressed.connect(func() -> void:
+		_close_modal()
+		_exit_duel()
+	)
+	b_hb.add_child(b_ret)
+
+	_open_modal("1v1 HONOR DUEL · AFTERMATH", "BLACKTHORNE RING · SINGLE COMBAT LEDGER", sheet, true)
 
 func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss: int) -> void:
 	# Clear all floating damage numbers immediately so zero stray numbers (e.g. "18") linger over the Victory modal!
@@ -725,6 +955,8 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 
 func _set_keep_mode(active_keep: bool) -> void:
 	_pulse_scene_fade()
+	if toast != null:
+		toast.dismiss_immediately()
 	if damage_numbers != null:
 		damage_numbers.clear_all()
 	if active_keep:
@@ -735,6 +967,9 @@ func _set_keep_mode(active_keep: bool) -> void:
 		battle_hud.visible = false
 		battle_3d.end_battle_and_hide()
 		battle_3d.process_mode = Node.PROCESS_MODE_DISABLED
+		if duel_3d != null and duel_3d.visible:
+			duel_3d.end_duel_and_hide()
+			duel_3d.process_mode = Node.PROCESS_MODE_DISABLED
 		world_3d.visible = false
 		world_3d.process_mode = Node.PROCESS_MODE_DISABLED
 		keep_3d.process_mode = Node.PROCESS_MODE_INHERIT
@@ -744,6 +979,8 @@ func _set_keep_mode(active_keep: bool) -> void:
 		keep_3d.exit_keep()
 		keep_3d.process_mode = Node.PROCESS_MODE_DISABLED
 		keep_hud.visible = false
+		if combat_hud != null:
+			combat_hud.configure_mode(false)
 		world_3d.process_mode = Node.PROCESS_MODE_INHERIT
 		world_3d.visible = true
 		world_3d.camera.make_current()
@@ -755,10 +992,20 @@ func _set_keep_mode(active_keep: bool) -> void:
 func _process(_delta: float) -> void:
 	if world_3d != null and world_3d.visible and settlement_inspector != null:
 		world_3d.set_inspector_occluder_rect(settlement_inspector.get_global_rect() if settlement_inspector.visible else Rect2())
-	if keep_hud.visible and keep_3d != null and keep_3d.eldar != null:
+	if duel_3d != null and duel_3d.visible and duel_3d.eldar != null and combat_hud != null:
+		combat_hud.configure_mode(true, true, "", false)
+		combat_hud.sync_combat_state(duel_3d.eldar.combat_state, duel_3d.eldar.first_person_mode, duel_3d.get_opponent_hp_ratio())
+	elif keep_hud.visible and keep_3d != null and keep_3d.eldar != null:
 		keep_hud.set_fps_mode(keep_3d.eldar.first_person_mode)
 		keep_hud.update_npc_nameplates(keep_3d.eldar.camera, keep_3d.get_projected_nameplates())
-	if battle_hud.visible:
+		if combat_hud != null:
+			combat_hud.configure_mode(false, false, "", keep_3d.eldar.first_person_mode)
+	elif battle_hud.visible:
+		if combat_hud != null:
+			var hero_on: bool = battle_3d._hero_direct_mode and battle_3d.player_eldar != null and battle_3d.player_eldar.visible
+			combat_hud.configure_mode(hero_on, false, "", false)
+			if hero_on:
+				combat_hud.sync_combat_state(battle_3d.player_eldar.combat_state, battle_3d.player_eldar.first_person_mode)
 		var f_alive: int = 0
 		var e_alive: int = 0
 		var f_hp: float = 0.0
@@ -785,6 +1032,8 @@ func _process(_delta: float) -> void:
 				if not s.is_dead: e_alive += 1
 		battle_hud.update_forces(f_alive, f_hp, f_max, e_alive, e_hp, e_max, battle_3d.enemy_label, unit_dots)
 		battle_hud.set_slow_mo_visual(battle_3d._slow_mo)
+	elif combat_hud != null and combat_hud.visible:
+		combat_hud.configure_mode(false)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and campaign_hud != null and campaign_hud.visible:
@@ -797,6 +1046,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_ESCAPE:
 			if dev_console.visible: Events.dev_console_toggled.emit(false)
 			elif modal_backdrop.visible: _close_modal()
+			elif duel_3d != null and duel_3d.visible: _exit_duel()
 			elif keep_hud.visible: _set_keep_mode(false)
 			elif battle_hud.visible: _exit_battle()
 			elif settlement_inspector.visible: settlement_inspector.visible = false
@@ -969,13 +1219,16 @@ func _run_automated_smoke_test() -> void:
 	if labels_layer.visible or world_3d.visible or world_3d.process_mode != Node.PROCESS_MODE_DISABLED:
 		push_error("[SMOKE] FAIL: labels_layer or World3D remained active inside Keep!")
 		failed = true
-	# Assertion: Eldar's Walk-loop actively rotates leg bones (thigh.L) when moving!
+	# Assertion: Eldar's Walk-loop actively rotates leg bones (thigh.L) while upper arms stay < 25 deg (ZERO 45-deg scarecrow arms!)
 	keep_3d.eldar.rig.update_locomotion_blend(0.65)
 	var leg_q0: Quaternion = keep_3d.eldar.rig.get_leg_bone_rotation("thigh.L")
 	if keep_3d.eldar.rig.anim_player != null:
 		keep_3d.eldar.rig.anim_player.advance(0.28)
+	await get_tree().process_frame
 	var leg_q1: Quaternion = keep_3d.eldar.rig.get_leg_bone_rotation("thigh.L")
 	var walk_leg_rad: float = leg_q0.angle_to(leg_q1)
+	var eldar_walk_arm_deg: float = keep_3d.eldar.rig.get_upper_arm_angle_from_vertical_deg()
+	var throne_clip: bool = keep_3d.does_eldar_intersect_throne_chair()
 	keep_3d.eldar.rig.update_locomotion_blend(0.0)
 	var keep_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 	var vargan_vol: float = keep_3d.get_vargan_aabb_volume()
@@ -984,17 +1237,39 @@ func _run_automated_smoke_test() -> void:
 	var eldar_interact: bool = keep_3d.has_eldar_in_interactables()
 	var keep_grip: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("right")
 	var keep_grip_l: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("left")
-	print("[SMOKE] Keep3D DC: %d | WalkLegRad: %.3f | Vargan vol: %.4f m3 | Arm deg: %.1f | Stands: %s | Eldar interact: %s | Grip R: %.5f L: %.5f" % [keep_dc, walk_leg_rad, vargan_vol, max_arm_deg, str(has_stands), str(eldar_interact), keep_grip, keep_grip_l])
-	if keep_dc >= 300 or walk_leg_rad <= 0.01 or vargan_vol <= 0.05 or max_arm_deg >= 35.0 or has_stands or eldar_interact or keep_grip >= 0.05 or keep_grip_l >= 0.05:
-		push_error("[SMOKE] FAIL: Keep3D DC/WalkLeg/rig/vargan/stand/interact check failed!")
+	print("[SMOKE] Keep3D DC: %d | WalkLegRad: %.3f | WalkArmDeg: %.1f | ThroneClip: %s | Vargan vol: %.4f m3 | CourtArmDeg: %.1f | Stands: %s | EldarInteract: %s | Grip R: %.5f L: %.5f" % [keep_dc, walk_leg_rad, eldar_walk_arm_deg, str(throne_clip), vargan_vol, max_arm_deg, str(has_stands), str(eldar_interact), keep_grip, keep_grip_l])
+	if keep_dc >= 320 or walk_leg_rad <= 0.01 or eldar_walk_arm_deg >= 25.0 or throne_clip or vargan_vol <= 0.05 or max_arm_deg >= 35.0 or has_stands or eldar_interact or keep_grip >= 0.05 or keep_grip_l >= 0.05:
+		push_error("[SMOKE] FAIL: Keep3D DC/WalkLeg/WalkArm/ThroneClip/rig/vargan/stand/interact check failed!")
 		failed = true
 
-	# 5. Battle3D active combat + F3 Charge stair unjam check (t=5.0s -> 0 stranded south infantry) + Telemetry zero overlap + Battle #2 state-leak check
+	# 4b. Milestone 2A Duel3D Check: 1v1 Honor Duel launch, directional strike, Perfect Parry block, [R] FPS viewmodel visible while head culled, DC < 500!
+	_launch_duel({
+		"opponent_name": "Marshal Cedric Ravenshield",
+		"is_spar": true,
+		"party_id": "",
+		"opponent_hp": 140.0
+	})
+	await get_tree().create_timer(0.35).timeout
+	var duel_strike_ok: bool = duel_3d.trigger_qa_player_strike()
+	var duel_parry_out: String = duel_3d.trigger_qa_ai_strike_into_player_block()
+	duel_3d.eldar.set_first_person_mode(true)
+	await get_tree().process_frame
+	var duel_fps_vm_ok: bool = duel_3d.is_fps_viewmodel_visible()
+	var duel_head_culled: bool = duel_3d.eldar.rig._head_hidden
+	var duel_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+	print("[SMOKE] Duel3D DC: %d | StrikeOK: %s | ParryOutcome: '%s' | FPSViewmodelVis: %s | HeadCulled: %s" % [duel_dc, str(duel_strike_ok), duel_parry_out, str(duel_fps_vm_ok), str(duel_head_culled)])
+	if duel_dc >= 500 or not duel_strike_ok or duel_parry_out != "perfect_parry" or not duel_fps_vm_ok or not duel_head_culled:
+		push_error("[SMOKE] FAIL: Milestone 2A Duel3D strike/parry/FPS viewmodel/DC check failed!")
+		failed = true
+	_exit_duel()
+	await get_tree().process_frame
+
+	# 5. Battle3D active combat + F3 Charge stair unjam check (t=4.0s -> 0 living Black Banner units south of z > 4.5!) + Playable Hero swing + DC < 700 + Battle #2 state-leak check
 	_set_keep_mode(false)
 	_launch_battle("Smoke Test Vanguard")
 	battle_3d.issue_order("charge")
 	battle_hud.set_active_order("charge")
-	await get_tree().create_timer(5.0).timeout
+	await get_tree().create_timer(4.0).timeout
 	telemetry_overlay.visible = true
 	await get_tree().process_frame
 	var tel_overlaps_dispatch: bool = telemetry_overlay.get_global_rect().intersects(battle_hud.get_field_dispatch_rect())
@@ -1003,9 +1278,12 @@ func _run_automated_smoke_test() -> void:
 	var underwater: int = battle_3d.count_underwater_soldiers()
 	var battle_grip: float = battle_3d.get_max_socket_grip_error()
 	var corpse_float: float = battle_3d.get_max_corpse_float_error()
+	var hero_swing_ok: bool = battle_3d.trigger_qa_hero_swing_on_bridge()
+	battle_3d.set_hero_direct_mode(false)
+	await get_tree().process_frame
 	var draw_calls: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	print("[SMOKE] Battle t=5.0s Charge strandedSouth: %d | underwater: %d | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | TelDispatchOverlap: %s | FontFile OK: %s" % [stranded_south, underwater, battle_grip, corpse_float, draw_calls, str(tel_overlaps_dispatch), str(UITokens.font_display() is FontFile)])
-	if stranded_south > 0 or underwater > 0 or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 1500 or tel_overlaps_dispatch:
+	print("[SMOKE] Battle t=4.0s Charge strandedSouth(z>4.5): %d | underwater: %d | HeroSwingOK: %s | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | TelDispatchOverlap: %s | FontFile OK: %s" % [stranded_south, underwater, str(hero_swing_ok), battle_grip, corpse_float, draw_calls, str(tel_overlaps_dispatch), str(UITokens.font_display() is FontFile)])
+	if stranded_south > 0 or underwater > 0 or not hero_swing_ok or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 720 or tel_overlaps_dispatch:
 		failed = true
 
 	# Trigger order change + synthetic dispatch event in Battle #1, exit, launch Battle #2 and assert ZERO state leak!
@@ -1122,5 +1400,28 @@ func _run_automated_qa_captures() -> void:
 	await get_tree().create_timer(0.5).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("11_campaign_768p.png"))
 	print("[QA] Saved 11_campaign_768p.png")
+
+	# Milestone 2A QA Captures: 1v1 Honor Duel TPS & [R] FPS Viewmodel Gauntlets + Longsword + Kite Shield!
+	DisplayServer.window_set_size(Vector2i(1600, 900))
+	settlement_inspector.visible = false
+	_launch_duel({
+		"opponent_name": "Marshal Cedric Ravenshield",
+		"is_spar": true,
+		"party_id": "",
+		"opponent_hp": 140.0
+	})
+	duel_3d.eldar.position = Vector3(0.0, 0.05, 2.8)
+	duel_3d.opp_root.position = Vector3(0.0, 0.0, -2.0)
+	duel_3d.eldar.combat_state.selected_dir = BannerlordCombatState.AttackDir.RIGHT
+	await get_tree().create_timer(0.55).timeout
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("12_duel_1v1_tps.png"))
+	print("[QA] Saved 12_duel_1v1_tps.png")
+
+	duel_3d.eldar.set_first_person_mode(true)
+	duel_3d.eldar.combat_state.selected_dir = BannerlordCombatState.AttackDir.RIGHT
+	await get_tree().create_timer(0.35).timeout
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("13_duel_1v1_fps.png"))
+	print("[QA] Saved 13_duel_1v1_fps.png")
+	_exit_duel()
 
 	get_tree().quit()

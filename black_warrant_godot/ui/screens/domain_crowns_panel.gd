@@ -193,10 +193,10 @@ func show_domain() -> void:
 	wv.add_child(UITokens.make_brass_progress_bar(float(watch_ready)))
 	var wb := Button.new()
 	wb.text = "Reinforce Watch (650 SM)"
-	wb.add_theme_font_size_override("font_size", 11)
+	wb.add_theme_font_size_override("font_size", 12)
 	wb.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1))
 	wb.add_theme_stylebox_override("hover", UITokens.make_crimson_button_style())
-	wb.add_theme_color_override("font_color", Color("#F5ECD8"))
+	wb.add_theme_color_override("font_color", Color("#FFF8EA"))
 	wb.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 	wb.pressed.connect(func() -> void:
 		if CampaignState.has_method("reinforce_watch_stations"):
@@ -223,10 +223,10 @@ func show_domain() -> void:
 	av.add_child(asub)
 	var ab := Button.new()
 	ab.text = "Officer Drill (550 SM)"
-	ab.add_theme_font_size_override("font_size", 11)
+	ab.add_theme_font_size_override("font_size", 12)
 	ab.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1))
 	ab.add_theme_stylebox_override("hover", UITokens.make_crimson_button_style())
-	ab.add_theme_color_override("font_color", Color("#F5ECD8"))
+	ab.add_theme_color_override("font_color", Color("#FFF8EA"))
 	ab.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 	ab.pressed.connect(func() -> void:
 		if CampaignState.has_method("commission_academy_drill"):
@@ -260,7 +260,7 @@ func show_domain() -> void:
 	sup_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sup_lbl.clip_text = true
 	sup_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	UITokens.style_ui_label(sup_lbl, 12, Color("#4A3F35"))
+	UITokens.style_ui_label(sup_lbl, 12, UITokens.INK_DARK)
 	foot.add_child(sup_lbl)
 
 	var b_grain := Button.new()

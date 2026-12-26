@@ -19,6 +19,7 @@ var is_dead: bool = false
 var unit_index: int = 0
 var active_order: String = "shieldwall"
 var last_attacker_name: String = ""
+var damage_interceptor: Callable = Callable()
 var _stuck_timer: float = 0.0
 var _last_check_pos: Vector3 = Vector3.ZERO
 
@@ -101,6 +102,16 @@ func apply_rally_boost(hp_restore: float, morale_restore: float) -> void:
 func apply_damage(amount: float, dmg_type: WeaponData.DamageType, vfx_pool: VfxPool, is_crit: bool = false, attacker_pos: Vector3 = Vector3.INF) -> void:
 	if is_dead or unit_data == null:
 		return
+	if damage_interceptor.is_valid():
+		var res: Dictionary = damage_interceptor.call(amount, attacker_pos) as Dictionary
+		if bool(res.get("handled", false)):
+			hp = float(res.get("hp", hp))
+			if hp <= 0.0:
+				is_dead = true
+				_death_collapse_t = 0.01
+				_death_initialized = false
+				Events.unit_killed.emit(unit_data.display_name, unit_data.friendly, global_position)
+			return
 	var mult: float = UnitData.compute_damage_multiplier(dmg_type, unit_data.armor_class)
 	var flanked: bool = false
 	if attacker_pos != Vector3.INF:
@@ -279,30 +290,35 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 	var dir_enemy: Vector3 = to_enemy.normalized() if dist > 0.001 else Vector3.FORWARD
 
 	var is_ranged: bool = (unit_data.primary_weapon_id == "wpn_heavy_crossbow")
-	var engage_dist: float = (10.5 if order == "charge" else 16.5) if is_ranged else 2.25
+	# On F3 Charge, ALL units (including crossbowmen) climb onto the bridge arch crest to fight/fire point-blank (zero frozen rear cluster!)
+	var engage_dist: float = (2.65 if order == "charge" else 16.5) if is_ranged else 2.25
 	var sep: Vector3 = _compute_separation(all_units)
 
-	if dist > engage_dist:
+	if dist > engage_dist or (unit_data.friendly and order == "charge" and global_position.z > 4.2):
 		var move_mult: float = 1.0
 		var desired_target: Vector3 = _target_unit.global_position
 		if unit_data.friendly:
 			if order == "hold":
 				move_mult = 0.25
 			elif order == "charge":
-				move_mult = 1.42
+				move_mult = 1.52
+				# Explicit bridge-crest intermediate waypoint (x=lane_x, z=0.0) so 100% of south-bank units climb cleanly onto the arch!
+				if global_position.z > 3.5:
+					var lane_cx: float = clampf(float((unit_index % 4) - 1.5) * 0.68, -1.5, 1.5)
+					desired_target = Vector3(lane_cx, global_position.y, 0.0)
 			elif order == "shieldwall" and not is_ranged:
-				# Disciplined 2-rank Shieldwall HOLDS its defensive line on the south bridge crest until hostiles engage or CHARGE is issued!
+				# Disciplined 2-rank Shieldwall HOLDS firmly at the south bridgehead crest (z = 5.4..6.6) until hostiles enter melee range!
 				var local_i: int = maxi(0, unit_index)
 				var slot_col: int = local_i % 4
 				var slot_row: int = mini(1, int(local_i / 4))
-				var slot_x: float = lerpf(-1.65, 1.65, float(slot_col) / 3.0)
-				var slot_z: float = 3.2 + float(slot_row) * 1.35
+				var slot_x: float = lerpf(-1.60, 1.60, float(slot_col) / 3.0)
+				var slot_z: float = 5.4 + float(slot_row) * 1.25
 				var slot_pos := Vector3(slot_x, global_position.y, slot_z)
-				if global_position.distance_to(slot_pos) > 0.85 and dist > 3.8:
+				if global_position.distance_to(slot_pos) > 0.75 and dist > 3.4:
 					desired_target = slot_pos
 					move_mult = 1.05
-				elif dist > 3.8 and _target_unit.global_position.z < 1.0:
-					# Hold tight defensive shieldwall on south crest (does NOT charge up the arch at spawn!)
+				elif dist > 3.4 and _target_unit.global_position.z < 2.2:
+					# Hold tight defensive shieldwall on south crest (does NOT rush up the arch!)
 					var face_b: Basis = Basis.looking_at(dir_enemy, Vector3.UP)
 					basis = basis.slerp(face_b, 1.0 - exp(-10.0 * delta))
 					if rig != null:

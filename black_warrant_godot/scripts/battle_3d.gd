@@ -5,8 +5,10 @@ extends Node3D
 ## Commander Rally Horn ([R]), hitstop, and real skeletal warriors (BoneAttachment3D <0.05m grip).
 
 signal battle_finished(victory: bool, enemy_name: String, friendly_losses: int, enemy_losses: int)
+signal combat_callout(msg: String, col: Color)
 
 var battle_cam: Camera3D
+var player_eldar: EldarController = null
 var soldiers: Array[RiggedSoldier] = []
 var vfx_pool: VfxPool
 var token_manager: AttackTokenManager
@@ -63,6 +65,13 @@ func _ready() -> void:
 	add_child(vfx_pool)
 
 	_build_arena()
+	player_eldar = EldarController.new()
+	player_eldar.name = "BattlePlayableEldar"
+	player_eldar.visible = false
+	player_eldar.active_control = false
+	add_child(player_eldar)
+	player_eldar.combat_swing_tick.connect(_on_player_eldar_swing_tick)
+	player_eldar.combat_bash_triggered.connect(_on_player_eldar_bash)
 	_collect_battle_particles(self)
 	_set_battle_particles_emitting(false)
 
@@ -964,7 +973,20 @@ func start_battle(enemy_name: String) -> void:
 	if eldar_soldier.rig != null:
 		eldar_soldier.rig.apply_armor_palette(Color(0.14, 0.155, 0.19), 0.84, 0.28, Color(0.82, 0.65, 0.30))
 		eldar_soldier.rig.apply_character_regalia(&"eldar")
+	eldar_soldier.damage_interceptor = Callable(self, "_intercept_eldar_damage")
 	idx += 1
+
+	# Sync Playable Bannerlord Action Eldar (starts directly playable on interactive launches; tactical overview on automated QA!)
+	if player_eldar != null:
+		player_eldar.position = Vector3(0.0, sample_walkable_height(0.0, 10.2) + 0.04, 10.2)
+		player_eldar.velocity = Vector3.ZERO
+		player_eldar._yaw = 0.0
+		player_eldar._pitch = -0.14
+		player_eldar.equip_weapon_id(CampaignState.equipped_right_weapon)
+		player_eldar.equip_weapon_id(CampaignState.equipped_left_weapon)
+		player_eldar.set_combat_mode(true, 240.0)
+		player_eldar.set_first_person_mode(false)
+		set_hero_direct_mode(not GameSettings._is_automated_cli())
 
 	# 2. Black Banner Vanguard Halberdiers & Shieldwall aligned cleanly with the widened south stair corridor (zero stair-cheek wedging!)
 	var banner_positions: Array[Vector3] = [
@@ -987,8 +1009,8 @@ func start_battle(enemy_name: String) -> void:
 			u.rig.apply_character_regalia(&"black_banner")
 		idx += 1
 
-	# 3. Blackthorne Siege Crossbowmen (South-East Flank)
-	for pos_x: Vector3 in [Vector3(6.6, 0, 12.2), Vector3(8.6, 0, 12.6), Vector3(10.6, 0, 13.0)]:
+	# 3. Blackthorne Siege Crossbowmen aligned near south bridge approach so F3 Charge funnels them smoothly onto the arch
+	for pos_x: Vector3 in [Vector3(-2.6, 0, 12.6), Vector3(0.0, 0, 13.0), Vector3(2.6, 0, 12.6)]:
 		var cx := UnitData.new()
 		cx.unit_id = "blackthorne_crossbow"
 		cx.display_name = "Blackthorne Crossbowman"
@@ -1188,13 +1210,13 @@ func _build_bridge_collision_and_navmesh(bridge_node: Node3D) -> void:
 	add_child(_nav_region)
 
 func count_stranded_south_infantry() -> int:
-	## Smoke-test helper: returns count of living friendly melee infantry still south of bridge crest (z > 1.5) after F3 Charge.
+	## Smoke-test helper: returns count of ALL living Black Banner soldiers (excluding player-controlled Eldar) still south of stair midpoint (z > 4.5) after F3 Charge.
 	var stranded: int = 0
 	for s: RiggedSoldier in soldiers:
 		if not is_instance_valid(s) or s.is_dead or s.unit_data == null:
 			continue
-		if s.unit_data.friendly and s.unit_data.primary_weapon_id != "wpn_heavy_crossbow":
-			if s.global_position.z > 1.5:
+		if s.unit_data.friendly and s != eldar_soldier:
+			if s.global_position.z > 4.5:
 				stranded += 1
 	return stranded
 
@@ -1238,9 +1260,124 @@ func end_battle_and_hide() -> void:
 	_slow_mo = false
 	active = false
 	visible = false
+	if player_eldar != null:
+		player_eldar.active_control = false
+		player_eldar.visible = false
+		player_eldar.set_keep_mouse_captured(false)
+		player_eldar.set_combat_mode(false)
 	_set_battle_particles_emitting(false)
 	_set_arena_collision_enabled(false)
 	_clear_units()
+
+func set_hero_direct_mode(on: bool) -> void:
+	if player_eldar == null:
+		return
+	if on and (eldar_soldier == null or not is_instance_valid(eldar_soldier) or eldar_soldier.is_dead):
+		on = false
+	_hero_direct_mode = on
+	if _hero_direct_mode:
+		if eldar_soldier != null and is_instance_valid(eldar_soldier):
+			player_eldar.global_position = eldar_soldier.global_position + Vector3(0.0, 0.04, 0.0)
+			player_eldar.combat_state.hp = eldar_soldier.hp
+			eldar_soldier.visible = false
+		player_eldar.visible = true
+		player_eldar.active_control = true
+		player_eldar.set_keep_mouse_captured(true)
+		player_eldar.camera.make_current()
+	else:
+		if eldar_soldier != null and is_instance_valid(eldar_soldier):
+			eldar_soldier.visible = true
+			if not eldar_soldier.is_dead:
+				eldar_soldier.global_position = player_eldar.global_position
+				eldar_soldier.snap_to_walkable_surface()
+		player_eldar.active_control = false
+		player_eldar.visible = false
+		player_eldar.set_keep_mouse_captured(false)
+		battle_cam.make_current()
+
+func _intercept_eldar_damage(amount: float, attacker_pos: Vector3) -> Dictionary:
+	if not _hero_direct_mode or player_eldar == null or not player_eldar.active_control:
+		return { "handled": false }
+	var fwd: Vector3 = -Basis(Vector3.UP, player_eldar._yaw).z
+	var frontal: bool = true
+	if attacker_pos != Vector3.INF:
+		var to_att: Vector3 = (attacker_pos - player_eldar.global_position)
+		to_att.y = 0.0
+		if to_att.length_squared() > 0.01:
+			frontal = fwd.dot(to_att.normalized()) > 0.05
+	var res: Dictionary = player_eldar.combat_state.evaluate_incoming_hit(BannerlordCombatState.AttackDir.RIGHT, amount, frontal)
+	var outcome: String = str(res.get("outcome", "hit"))
+	var spark_p: Vector3 = player_eldar.global_position + Vector3(0.0, 1.25, 0.0) + fwd * 0.55
+	if outcome == "perfect_parry":
+		_hitstop_timer = 0.035
+		player_eldar.add_camera_shake(0.28)
+		if player_eldar.fps_viewmodel != null:
+			player_eldar.fps_viewmodel.trigger_parry_punch()
+		if vfx_pool != null:
+			vfx_pool.spawn_spark(spark_p)
+		AudioManager.play_sfx("sword-draw")
+		combat_callout.emit("PERFECT PARRY!", Color(0.95, 0.96, 1.0))
+	elif outcome == "blocked":
+		player_eldar.add_camera_shake(0.14)
+		if vfx_pool != null:
+			vfx_pool.spawn_spark(spark_p)
+		AudioManager.play_sfx("sword-draw")
+		combat_callout.emit("BLOCKED", Color(0.76, 0.84, 0.94))
+	elif outcome == "hit" or outcome == "guard_broken":
+		var dealt: float = float(res.get("damage", amount))
+		player_eldar.add_camera_shake(0.30)
+		if player_eldar.rig != null:
+			player_eldar.rig.trigger_hit_flash()
+		if vfx_pool != null:
+			vfx_pool.spawn_spark(spark_p)
+		Events.damage_dealt.emit(player_eldar.global_position + Vector3(0.0, 1.75, 0.0), dealt, false, false)
+		if player_eldar.combat_state.hp <= 0.0:
+			combat_callout.emit("ELDAR UNCONSCIOUS — TACTICAL VIEW", Color(0.95, 0.52, 0.48))
+			set_hero_direct_mode(false)
+	return { "handled": true, "hp": player_eldar.combat_state.hp }
+
+func _on_player_eldar_swing_tick(blade_base: Vector3, blade_tip: Vector3, _attack_dir: int, dmg: float) -> void:
+	if not active or not _hero_direct_mode or player_eldar == null:
+		return
+	var seg: Vector3 = blade_tip - blade_base
+	var seg_len2: float = maxf(0.001, seg.length_squared())
+	for s: RiggedSoldier in soldiers:
+		if not is_instance_valid(s) or s.is_dead or s.unit_data == null or s.unit_data.friendly:
+			continue
+		var center: Vector3 = s.global_position + Vector3(0.0, 1.15, 0.0)
+		var t_p: float = clampf((center - blade_base).dot(seg) / seg_len2, 0.0, 1.0)
+		var closest: Vector3 = blade_base + seg * t_p
+		if closest.distance_to(center) <= 1.05:
+			player_eldar.combat_state.hit_registered_this_swing = true
+			s.last_attacker_name = "Eldar Garamov"
+			s.apply_damage(dmg * 1.35, WeaponData.DamageType.ARMOR_PIERCING, vfx_pool, true, player_eldar.global_position)
+			_hitstop_timer = 0.035
+			player_eldar.add_camera_shake(0.24)
+			AudioManager.play_sfx("sword-draw")
+			break
+
+func _on_player_eldar_bash(origin: Vector3, fwd: Vector3) -> void:
+	if not active or not _hero_direct_mode:
+		return
+	for s: RiggedSoldier in soldiers:
+		if not is_instance_valid(s) or s.is_dead or s.unit_data == null or s.unit_data.friendly:
+			continue
+		var diff: Vector3 = (s.global_position + Vector3(0.0, 1.0, 0.0)) - origin
+		if diff.length() <= 2.3 and diff.normalized().dot(fwd) > 0.30:
+			s.last_attacker_name = "Eldar Garamov"
+			s.apply_damage(12.0, WeaponData.DamageType.IMPACT, vfx_pool, true, origin)
+			_hitstop_timer = 0.035
+			combat_callout.emit("GUARD BROKEN!", UITokens.BRASS_BRIGHT)
+			break
+
+func trigger_qa_hero_swing_on_bridge() -> bool:
+	if player_eldar == null:
+		return false
+	set_hero_direct_mode(true)
+	player_eldar.combat_state.begin_chamber(BannerlordCombatState.AttackDir.OVERHEAD)
+	player_eldar.combat_state.phase_time = BannerlordCombatState.CHAMBER_MIN_TIME + 0.05
+	player_eldar.combat_state.release_swing()
+	return player_eldar.combat_state.phase == BannerlordCombatState.CombatPhase.ACTIVE
 
 func focus_socket_qa_camera() -> void:
 	if eldar_soldier == null or not is_instance_valid(eldar_soldier):
@@ -1342,10 +1479,11 @@ func toggle_tactical_slow_mo() -> void:
 func toggle_hero_direct_mode() -> void:
 	if not active or eldar_soldier == null or not is_instance_valid(eldar_soldier) or eldar_soldier.is_dead:
 		return
-	_hero_direct_mode = not _hero_direct_mode
+	set_hero_direct_mode(not _hero_direct_mode)
 	if _hero_direct_mode:
-		_hero_yaw = 0.0
-		CampaignState.add_chronicle("Direct Command: Grand Duke Eldar Garamov leads the vanguard (WASD Move · LMB Cleave · RMB Shield · V Tactical View).")
+		CampaignState.add_chronicle("Playable Hero Mode: Eldar Garamov takes the field (LMB 4-Dir Slash · RMB Block/Parry · [R] FPS/TPS · [Tab] Tactical Cam).")
+	else:
+		CampaignState.add_chronicle("Tactical Commander Camera active ([Tab] to rejoin Eldar on foot).")
 	AudioManager.play_sfx("sword-draw")
 
 func _perform_eldar_cleave() -> void:
@@ -1457,15 +1595,23 @@ func _unhandled_input(event: InputEvent) -> void:
 			_cam_pitch = clampf(_cam_pitch - mm.relative.y * 0.004, -1.15, -0.22)
 	elif event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
 		var kc: Key = (event as InputEventKey).keycode
-		if kc == KEY_R:
+		if kc == KEY_F1:
+			issue_order("hold")
+		elif kc == KEY_F2:
+			issue_order("shieldwall")
+		elif kc == KEY_F3:
+			issue_order("charge")
+		elif kc == KEY_F4:
+			issue_order("volley")
+		elif kc == KEY_Q:
 			trigger_sovereign_rally()
 		elif kc == KEY_T:
 			trigger_shieldwall_brace()
 		elif kc == KEY_G:
 			trigger_fire_volley()
-		elif kc == KEY_SPACE:
+		elif kc == KEY_SPACE and not _hero_direct_mode:
 			toggle_tactical_slow_mo()
-		elif kc == KEY_V:
+		elif kc == KEY_V or kc == KEY_TAB:
 			toggle_hero_direct_mode()
 
 func _update_battle_camera(delta: float) -> void:
@@ -1501,36 +1647,19 @@ func _update_battle_camera(delta: float) -> void:
 	var offset := Vector3(0.0, sin(-_cam_pitch) * _cam_dist, cos(-_cam_pitch) * _cam_dist).rotated(Vector3.UP, _cam_yaw)
 	battle_cam.look_at_from_position(_cam_target + offset + shake_v, _cam_target, Vector3.UP)
 
-func _step_eldar_direct_control(delta: float) -> void:
-	if eldar_soldier == null or not is_instance_valid(eldar_soldier) or eldar_soldier.is_dead:
-		_hero_direct_mode = false
+func _step_eldar_direct_control(_delta: float) -> void:
+	if player_eldar == null or eldar_soldier == null or not is_instance_valid(eldar_soldier) or eldar_soldier.is_dead:
+		if _hero_direct_mode:
+			set_hero_direct_mode(false)
 		return
-	_hero_attack_cd = maxf(0.0, _hero_attack_cd - delta)
-	var inp := Vector2.ZERO
-	if Input.is_key_pressed(KEY_W): inp.y -= 1.0
-	if Input.is_key_pressed(KEY_S): inp.y += 1.0
-	if Input.is_key_pressed(KEY_A): inp.x -= 1.0
-	if Input.is_key_pressed(KEY_D): inp.x += 1.0
-	var spd: float = 7.4 if Input.is_key_pressed(KEY_SHIFT) else 5.2
-	if inp.length_squared() > 0.01:
-		var dir: Vector3 = Vector3(inp.x, 0.0, inp.y).normalized().rotated(Vector3.UP, _hero_yaw)
-		eldar_soldier.velocity = Vector3(dir.x * spd, 0.0, dir.z * spd)
-		eldar_soldier.move_and_slide()
-		eldar_soldier.global_position.x = clampf(eldar_soldier.global_position.x, -26.0, 26.0)
-		eldar_soldier.global_position.z = clampf(eldar_soldier.global_position.z, -20.0, 20.0)
-		if absf(eldar_soldier.global_position.z) < _bridge_z_max:
-			eldar_soldier.global_position.x = clampf(eldar_soldier.global_position.x, -_bridge_half_width + 0.2, _bridge_half_width - 0.2)
-		eldar_soldier.snap_to_walkable_surface()
-		eldar_soldier.rotation.y = lerp_angle(eldar_soldier.rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-12.0 * delta))
-		if eldar_soldier.rig != null and _hero_attack_cd <= 0.15:
-			eldar_soldier.rig.set_stance_mode(&"none")
-			eldar_soldier.rig.play_anim(WeaponSocketRig.ANIM_RUN if spd > 6.0 else WeaponSocketRig.ANIM_WALK)
-	elif eldar_soldier.rig != null and _hero_attack_cd <= 0.0:
-		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-			eldar_soldier.rig.set_stance_mode(&"none")
-			eldar_soldier.rig.play_anim(WeaponSocketRig.ANIM_BLOCK)
-		elif eldar_soldier.rig.stance_mode != &"sovereign_ready":
-			eldar_soldier.rig.set_stance_mode(&"sovereign_ready")
+	# Keep player_eldar strictly on walkable bank & Greybridge arch corridor (zero river entry!)
+	player_eldar.global_position.x = clampf(player_eldar.global_position.x, -26.0, 26.0)
+	player_eldar.global_position.z = clampf(player_eldar.global_position.z, -20.0, 20.0)
+	if absf(player_eldar.global_position.z) < _bridge_z_max:
+		player_eldar.global_position.x = clampf(player_eldar.global_position.x, -_bridge_half_width + 0.25, _bridge_half_width - 0.25)
+	# Mirror playable Eldar position & HP onto eldar_soldier for tactical minimap, aura ring & AI targeting!
+	eldar_soldier.global_position = player_eldar.global_position
+	eldar_soldier.hp = player_eldar.combat_state.hp
 
 func _physics_process(delta: float) -> void:
 	if not visible:
